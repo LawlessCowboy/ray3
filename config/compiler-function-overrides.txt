@@ -65,3 +65,6 @@ INT_fn_bIntersectBoxWithBox 3.0.3-pad7b
 #
 # SCT/Sectdraw.c (3.0.1): SCT_fn_lSendSectorToViewportStatic matches only under 3.0.3 (retail hoists the 0.01f lui/ori and fills the bc1f delay slot). Under pad7b the unit keeps its 4 recorded matches but SCT_fn_vSendSectorWhereIAmToViewport goes from 1160 to 1144 bytes, so the unit stays on 3.0.1.
 SCT_fn_lSendSectorToViewportStatic 3.0.3-pad7b
+#
+# TEMPGRP/COL/Inters.c (3.0.1): INT_fn_bIntersectSegmentWithCylinder uses MTH_M_xMin (min.s); 3.0.1 adds a hazard nop after it (1392/1388) that retail and 3.0.3 omit. Under pad7b it is 1388/1388 with only float register rows left (permuter work). User-approved 2026-11-21.
+INT_fn_bIntersectSegmentWithCylinder 3.0.3-pad7b

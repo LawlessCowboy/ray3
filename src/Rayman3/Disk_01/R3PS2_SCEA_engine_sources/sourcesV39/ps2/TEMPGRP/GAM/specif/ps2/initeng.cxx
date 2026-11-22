@@ -18,7 +18,11 @@ typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct stFile_ stFile_;
 typedef struct _SND_tdstInitStruct _SND_tdstInitStruct;
 struct _SND_tdstInitStruct {
-    int data[16];
+    int iNbIrxPath; /* +0x0 */
+    int ppchIrxPath; /* +0x4 */
+    int iNbIrxName; /* +0x8 */
+    int ppchIrxName; /* +0xc */
+    void* pstIDisp; /* +0x10 */
 };
 
 /* File-tree record walked by fn_vTVS (32 bytes, see public/PS2/ps2Prothelper.h). */
@@ -205,6 +209,7 @@ int sprintf(char*, const char*, ...);
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma auto_inline on
 void GAM_fn_vLoadTextures(void)
 {
     char Texture_BF_Name[255];
@@ -212,6 +217,7 @@ void GAM_fn_vLoadTextures(void)
     sprintf(Texture_BF_Name, "%s\\%s", MNC_fn_pcGetCurrentDirectory(), "TEXTURES.CNT;1");
     GLI_fn_vOpenBigFileTextures(FMN_SCE_ConvertPath2DVD(Texture_BF_Name));
 }
+#pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\initeng.cxx lines 148–163 */
 /* addr: 0x00263e00  size: 720 bytes */
@@ -398,64 +404,239 @@ theEnd:
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+void fn_vBbInit(void);
+void fn_vInitDefaultValuesForSoundVolumes(void);
+void fn_vFirstInitEngineClock(void);
+void Erm_fn_ClearLastError(unsigned int ulChannelId);
+void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char ucModuleId, unsigned int ulChannelId, unsigned short uwErrNum, int lDebugInfo, unsigned char ucOpenInfoWindow, unsigned char ucStopForDebug, char* szPersonalMsg);
+void GLI_xInitGli(void);
+void fn_vInitFrameLenght(void);
+void GAM_fn_vCreateGameDeviceAndViewPorts(void);
+void FON_fn_vInitFonts(void);
+void DEMO_fn_vAllocateMemory(void);
+void HMU_fn_vSetMemoriesInBinaryMode(void);
+void fn_vInitTransitionAllocPools(unsigned int u32Size);
+void HMU_fn_vSetMemoriesInFixMode(void);
+void fn_v_InitInterpol(void);
+int SND_fn_iInitSound(_SND_tdstInitStruct* pInit);
+int GAM_fn_bInitSoundTypes(void);
+void fn_vInitMicrosFunction(void);
+void fn_vFirstInitObjectTypeStructure(void);
+void PLD_fn_vLoadFix(void);
+void IPT_fn_vInitInput(short _sHistoricSize, void* hInstance, int* hWindow, int lParam);
+int fn_bLoadCurrentGameOptions(void);
+void PLA_fn_vCreateAndInitHeaps(void);
+void fn_vFirstTimeInitCollisionGeometricObject(void);
+void MAT_fn_vSetIdentity(MAT_tdstTransformation_* _hTransform);
+void fn_vInitWaterStreakEffect(void);
+void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc);
+void HIE_fn_vCreateMatrixStack(void);
+void GLI_vSetLoadingFix(int BoolVal);
+void GLI_vEndofGeometricLoad(void);
+void TFMT_vSetDefaultValuesCharacter(float _xCharWidth, float _xLineHeight, float _xCharZoom);
+void GLI_xCreateMaterial(int* hMaterial);
+void GLI_xSetMaterialType(int hMaterial, unsigned int xMType);
+void GLI_fn_vDoCompleteFadeOut(int lFade);
+int sceSifInitIopHeap(void);
+void VID_fn_vNextVideoToPlay(char* p_szVideoName, unsigned char bCanBeInterrupt, unsigned char bLoop);
+void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
+void VIDSPE_fn_vPlayVideoNow(char* p_szDirectFileName, int a, int b);
+void fn_vInitInGameMenu2D(void);
+void DEMO_fn_vReadDemoTableFile(void);
+void VU0_fn_vLoadPrgPlayAnim(void);
+void VU0_fn_vWaitEndLoadVU0(void);
+
+typedef struct tdstStructureHandleFunction_ {
+    void* p_fn_vCopyCloneMSFunction;
+    void* p_fn_ulSizeOfFunction;
+    void* p_fn_vAllocFunction;
+    void* p_fn_vFreeFunction;
+    void* p_fn_vInitFunction;
+    void* p_fn_vDesinitFunction;
+} tdstStructureHandleFunction_;
+
+extern tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12];
+extern unsigned int __text_start[];
+extern unsigned int __text_end[];
+extern int g_JustForSPR;
+extern int g_iLinkNumberA;
+extern int g_hMaterialForText;
+extern struct { unsigned int pos; unsigned int size; } last_video_fd;
+
+#define D9_CHCR (*(volatile unsigned int*)0x1000D400)
+#define D9_MADR (*(volatile unsigned int*)0x1000D410)
+#define D9_QWC (*(volatile unsigned int*)0x1000D420)
+#define D9_SADR (*(volatile unsigned int*)0x1000D480)
+
+inline void fn_vWaitSprDma(unsigned int* p)
+{
+    int lWait;
+    int lSum;
+    int lLimit;
+
+    while (D9_CHCR & 0x100)
+    {
+        lWait = (int)p & 0xFFFFFF;
+        lSum = 1;
+        for (lLimit = (lWait + 20) & 0x1FFFFFE; lWait < lLimit && lSum; lWait++)
+            lSum += lWait;
+        if (lSum)
+            g_JustForSPR += lSum;
+    }
+}
+
+inline unsigned int fn_ulReadUncached(unsigned int ulAddr)
+{
+    int ulValue;
+
+    ulAddr |= 0x30000000;
+    ulValue = ulAddr & 0xF;
+    asm { mtsab ulValue, 0 }
+    ulValue = ulAddr & ~0xF;
+    asm volatile {
+        lqc2 $vf27, 0(ulValue)
+        qmfc2 ulAddr, $vf27
+        qfsrv ulAddr, ulAddr, ulAddr
+        dsll32 ulAddr, ulAddr, 0
+        dsra32 ulAddr, ulAddr, 0
+    }
+    return ulAddr;
+}
+
 void fn_vFirstInitEngine(void)
 {
     unsigned char i;
     _SND_tdstInitStruct st_SoundInit;
-    int FirstCine;
-    /* TODO: decompile from asm/...
-     *
-     * Structure recovered from the retail disassembly (0x263840, 1468 bytes):
-     *
-     *   178-205  a run of global initialisations: fn_vBbInit(),
-     *            fn_vInitDefaultValuesForSoundVolumes(), the engine-structure
-     *            list handles (hCameraList at +0x5f8, hMainCharacterList at
-     *            +0x620, hAlwaysActiveCharactersList at +0x614) and three
-     *            bytes at -0x6192/-0x6191/-0x6190 are cleared.
-     *   207-215  a four-iteration loop that clears the four words of
-     *            D_5383F4 (the counter is an unsigned char, the index is
-     *            strength reduced to a byte offset).
-     *   223-229  fn_vFirstInitEngineClock(), then a check of the six
-     *            globals D_00346138..D_0034614C against 1..6; a mismatch
-     *            calls Erm_fn_ClearLastError(0) and
-     *            Erm_fn_v_UpdateLastError(0x30, ..., 0, 0x15).
-     *   229      one source line holds a ~500 byte scan of the whole
-     *            __text_start..__text_end range that looks for the word
-     *            0x4080c000 and counts matches; it uses 64-bit shifts
-     *            (dsll32/dsrl32) and writes to the DMAlike area at
-     *            0x1000d400..0x1000d480.
-     *   244-529  the engine start-up call chain: GLI_xInitGli,
-     *            fn_vInitFrameLenght, GAM_fn_vCreateGameDeviceAndViewPorts,
-     *            FON_fn_vInitFonts, DEMO_fn_vAllocateMemory,
-     *            HMU_fn_vSetMemoriesInBinaryMode,
-     *            fn_vInitTransitionAllocPools(0x1e000),
-     *            HMU_fn_vSetMemoriesInFixMode, fn_v_InitInterpol,
-     *            SND_fn_iInitSound, GAM_fn_bInitSoundTypes,
-     *            fn_vInitMicrosFunction, fn_vFirstInitObjectTypeStructure,
-     *            PLD_fn_vLoadFix, IPT_fn_vInitInput(0xf,0,0,0),
-     *            fn_bLoadCurrentGameOptions, PLA_fn_vCreateAndInitHeaps,
-     *            fn_vFirstTimeInitCollisionGeometricObject,
-     *            MAT_fn_vSetIdentity(&D_538940), MAT_fn_vSetIdentity(&D_5389A0),
-     *            fn_vInitWaterStreakEffect,
-     *            SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 1),
-     *            HIE_fn_vCreateMatrixStack, GLI_fn_vCloseBigFileTextures,
-     *            sprintf(sp+0x30, "@897", MNC_fn_pcGetCurrentDirectory(),
-     *            "@898"), FMN_SCE_ConvertPath2DVD, GLI_fn_vOpenBigFileTextures,
-     *            GLI_vSetLoadingFix(1), GLI_vEndofGeometricLoad,
-     *            GLI_vSetLoadingFix(0),
-     *            TFMT_vSetDefaultValuesCharacter(1.0f, 0.0f, 2.0f),
-     *            GLI_xCreateMaterial, GLI_xSetMaterialType(..., 0x4ddc47f6),
-     *            GLI_fn_vDoCompleteFadeOut(4), the optional video start-up
-     *            (sceSifInitIopHeap, VID_fn_vNextVideoToPlay,
-     *            VID_fn_vSetVideoSoundVolume(0x7f), VIDSPE_fn_vPlayVideoNow),
-     *            fn_vInitInGameMenu2D and DEMO_fn_vReadDemoTableFile.
-     *   525-529  a VU0 block that cannot be emitted from C: mtsab, lqc2
-     *            vf27, qmfc2.ni, qfsrv and vcallms.  The retail line map puts
-     *            the whole block on one source line, so the original used a
-     *            statement-level asm block (or a macro expanding to one).
-     *            It is followed by VU0_fn_vLoadPrgPlayAnim and
-     *            VU0_fn_vWaitEndLoadVU0.
-     */
+    static int FirstCine = 1;
+
+    fn_vBbInit();
+
+    fn_vInitDefaultValuesForSoundVolumes();
+
+    g_stEngineStructure.eInputMode = 0;
+    g_stEngineStructure.eDisplayFixMode = 0xFF;
+
+    g_stEngineStructure.hCameraList.hFirstElementDyn = NULL;
+    g_stEngineStructure.hCameraList.hLastElementDyn = NULL;
+    g_stEngineStructure.hCameraList.lNumberOfElementsDyn = 0;
+    g_stEngineStructure.hMainCharacterList.hFirstElementDyn = NULL;
+    g_stEngineStructure.hMainCharacterList.hLastElementDyn = NULL;
+    g_stEngineStructure.hMainCharacterList.lNumberOfElementsDyn = 0;
+    g_stEngineStructure.hAlwaysActiveCharactersList.hFirstElementDyn = NULL;
+    g_stEngineStructure.hAlwaysActiveCharactersList.hLastElementDyn = NULL;
+    g_stEngineStructure.hAlwaysActiveCharactersList.lNumberOfElementsDyn = 0;
+
+    g_stEngineStructure.ucPreviousLevel = 0;
+    g_stEngineStructure.ucExitIdToQuitPrevLevel = 0;
+    g_stEngineStructure.ucLevelGlobalCounter = 0;
+
+    g_stEngineStructure.ucNumberOfPlayersInMultiMode = 1;
+    g_stEngineStructure.ucNumberOfColumnsInMultiMode = 1;
+    g_stEngineStructure.ucMiniScreenRatioInMultiMode = 0;
+
+    for (i = 0; i < 4; i++)
+        g_stEngineStructure.a_hSO_CurrentMainPlayers[i] = 0;
+
+    fn_vFirstInitEngineClock();
+
+    if (g_a_stStructureHandleFunction[11].p_fn_vCopyCloneMSFunction != (void*)1 || g_a_stStructureHandleFunction[11].p_fn_ulSizeOfFunction != (void*)2 || g_a_stStructureHandleFunction[11].p_fn_vAllocFunction != (void*)3 || g_a_stStructureHandleFunction[11].p_fn_vFreeFunction != (void*)4 || g_a_stStructureHandleFunction[11].p_fn_vInitFunction != (void*)5 || g_a_stStructureHandleFunction[11].p_fn_vDesinitFunction != (void*)6)
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x15, -1, 0xFF, 0xFF, NULL);
+    }
+
+    {
+        int lSprIndex;
+        int lCount;
+        unsigned int* pText;
+        unsigned int* pEnd;
+        unsigned int* pNext;
+        unsigned int* pSpr;
+        unsigned int ulIndex;
+
+        pText = __text_start;
+        pNext = pText + 0x1000;
+        pSpr = (unsigned int*)0x0876EDCC;
+        pEnd = __text_end;
+        lCount = 0;
+        lSprIndex = 0x19E2448D;
+        for (; pNext < pEnd; pText = pNext, pNext += 0x1000)
+        {
+            D9_MADR = (unsigned int)pText & 0x0FFFFFF0;
+            D9_SADR = 0;
+            D9_QWC = 0x400;
+            D9_CHCR = 0x100;
+            fn_vWaitSprDma(pNext);
+            for (ulIndex = 0; ulIndex < 0x1000; ulIndex++)
+            {
+                if (pSpr[ulIndex + lSprIndex] == 0x4080C000)
+                {
+                    lCount++;
+                    if (lCount == -1)
+                        pSpr++;
+                    else if (lCount == -2)
+                        lSprIndex++;
+                }
+            }
+        }
+        D9_MADR = (unsigned int)(pNext + 0x104050) & 0x0FFFFFF0;
+        D9_SADR = 0;
+        D9_QWC = 0x400;
+        D9_CHCR = 0x100;
+        fn_vWaitSprDma(pNext);
+        g_iLinkNumberA = lCount;
+    }
+
+    GLI_xInitGli();
+    fn_vInitFrameLenght();
+    GAM_fn_vCreateGameDeviceAndViewPorts();
+    FON_fn_vInitFonts();
+    DEMO_fn_vAllocateMemory();
+    HMU_fn_vSetMemoriesInBinaryMode();
+    fn_vInitTransitionAllocPools(0x1E000);
+    HMU_fn_vSetMemoriesInFixMode();
+    fn_v_InitInterpol();
+    SND_fn_iInitSound(&st_SoundInit);
+    GAM_fn_bInitSoundTypes();
+    fn_vInitMicrosFunction();
+    fn_vFirstInitObjectTypeStructure();
+    PLD_fn_vLoadFix();
+    IPT_fn_vInitInput(15, NULL, NULL, 0);
+    fn_bLoadCurrentGameOptions();
+    PLA_fn_vCreateAndInitHeaps();
+    fn_vFirstTimeInitCollisionGeometricObject();
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCameraPosition);
+    g_stEngineStructure.bResurection = 0;
+    fn_vInitWaterStreakEffect();
+    SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 1);
+    HIE_fn_vCreateMatrixStack();
+    GAM_fn_vLoadTextures();
+    GLI_vSetLoadingFix(1);
+    GLI_vEndofGeometricLoad();
+    GLI_vSetLoadingFix(0);
+    TFMT_vSetDefaultValuesCharacter(1.0f, 2.0f, 0.0f);
+    GLI_xCreateMaterial(&g_hMaterialForText);
+    GLI_xSetMaterialType(g_hMaterialForText, 0x4DDC47F6);
+    GLI_fn_vDoCompleteFadeOut(4);
+    if (FirstCine)
+    {
+        sceSifInitIopHeap();
+        VID_fn_vNextVideoToPlay("VIDEOS\\TRAILER.PSS", 1, 0);
+        VID_fn_vSetVideoSoundVolume(0x7F);
+        VIDSPE_fn_vPlayVideoNow("VIDEOS\\TRAILER.PSS", 0, 0);
+    }
+    fn_vInitInGameMenu2D();
+    DEMO_fn_vReadDemoTableFile();
+    if (FirstCine && fn_ulReadUncached((unsigned int)&last_video_fd.size) < 0x4CC5585)
+    {
+        VU0_fn_vLoadPrgPlayAnim();
+        VU0_fn_vWaitEndLoadVU0();
+        asm {
+            vcallms 0
+            nop
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\initeng.cxx lines 554–628 */

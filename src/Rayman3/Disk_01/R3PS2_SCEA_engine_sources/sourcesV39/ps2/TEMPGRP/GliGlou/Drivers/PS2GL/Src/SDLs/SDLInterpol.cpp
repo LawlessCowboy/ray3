@@ -144,7 +144,8 @@ int InterpolateMatrixAndTest(float* pDest, float* pSrc);
 /* The retail body is flagged as hand-written assembly (one debug line per
  * instruction and a hand-written "add v0,zero,zero" that MWCC would spell
  * "move v0,zero"), and the VU vector ops (vsub/vabs/vmax/vmulx .xyzw) have no
- * C form, so the VU sequence is written as inline asm blocks. */
+ * C form, so the body, including the result in v0, is one noreorder asm block
+ * (explicit nops after c.le.s and in the bc1t delay slot). */
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLInterpol.cpp lines 91–156 */
 /* addr: 0x002d8440  size: 184 bytes */
@@ -197,10 +198,9 @@ int InterpolateMatrixAndTest(float* pDest, float* pSrc)
 {
     float fLimit = 0.3f;
     float* pHalf = GLI_g_SDL_pHalfVect;
-    float fDist;
-    int Result;
 
-    asm {
+    asm volatile {
+        .set noreorder
         lqc2 vf1, 0x0(pHalf)
         lqc2 vf2, 0x0(pDest)
         lqc2 vf3, 0x10(pDest)
@@ -221,14 +221,14 @@ int InterpolateMatrixAndTest(float* pDest, float* pSrc)
         vmaxz.x vf10, vf10, vf10z
         vmaxy.x vf10, vf10, vf10y
         qmfc2.ni v0, vf10
-        mtc1 v0, fDist
-    }
-    Result = 0;
-    if (fDist > fLimit)
-    {
-        Result = 1;
-    }
-    asm {
+        mtc1 v0, $f1
+        add v0, zero, zero
+        c.le.s $f1, fLimit
+        nop
+        bc1t LNoChange
+        nop
+        addiu v0, zero, 1
+    LNoChange:
         vadd.xyzw vf2, vf2, vf6
         vadd.xyzw vf3, vf3, vf7
         vadd.xyzw vf4, vf4, vf8
@@ -241,8 +241,8 @@ int InterpolateMatrixAndTest(float* pDest, float* pSrc)
         sqc2 vf3, 0x10(pDest)
         sqc2 vf4, 0x20(pDest)
         sqc2 vf5, 0x30(pDest)
+        .set reorder
     }
-    return Result;
 }
 
 /* The retail body needs VU vector arithmetic (vsub.xyzw, vmul.xyz, vaddy.x,
@@ -673,27 +673,12 @@ extern "C" void GLI_vFinalUpdateAllNormalMatrix(float (*pCameraMatrix)[4][4])
         {
             if (p->bStore)
             {
-                unsigned int w0;
-                unsigned int w1;
-                int n;
-                unsigned int* pDst;
-                unsigned int* pSrc;
-                n = 8;
-                pDst = (unsigned int*)&p->OriginalModelView;
-                pSrc = (unsigned int*)g_LeftHandedIdentityMatrix;
-                for (n = 8; n > 0; n--)
-                {
-                    w0 = pSrc[0];
-                    w1 = pSrc[1];
-                    pDst[1] = w1;
-                    pDst[0] = w0;
-                    pDst += 2;
-                    pSrc += 2;
-                }
+                typedef struct { float m[4][4]; } tdstMat;
+                *(tdstMat*)p->OriginalModelView = *(tdstMat*)g_LeftHandedIdentityMatrix;
             }
             else
             {
-                p->pCameraMatrix = pCamMat[p->bMirror];
+                p->pCameraMatrix = ((tMatrix4x4**)(int)pCamMat)[p->bMirror];
             }
             VU1ReUpdateMatrice(p);
         }

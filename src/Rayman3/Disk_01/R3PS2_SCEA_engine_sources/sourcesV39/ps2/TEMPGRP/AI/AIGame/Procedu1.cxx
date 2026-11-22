@@ -6175,8 +6175,7 @@ tdstNodeInterpret_* fn_p_stSHWSetShadowMode(HIE_tdstSuperObject_* p_SuperObjPers
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(0x27, 0);
-        p_stResult = p_stTree;
-        break;
+        return p_stTree;
     }
     return p_stResult;
 }

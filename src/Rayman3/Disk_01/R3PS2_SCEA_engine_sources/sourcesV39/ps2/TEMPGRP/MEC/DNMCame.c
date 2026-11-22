@@ -1167,16 +1167,113 @@ float CAM_fn_xComputeVerticalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdst
  * compare a candidate object's line table as an extra checkpoint.
  */
 
+/* CAM_fn_xComputeVerticalAngle helpers */
+inline float CAM_M_xVecDot3(float _xX1, float _xX2, float _xY1, float _xY2, float _xZ1, float _xZ2)
+{
+    float _xR;
+    asm { mula.s _xX1, _xX2 }
+    asm { madda.s _xY1, _xY2 }
+    asm { madd.s _xR, _xZ1, _xZ2 }
+    return _xR;
+}
+
+#define CAM_M_xVecDot(_a, _b) CAM_M_xVecDot3((_a)->xX, (_b)->xX, (_a)->xY, (_b)->xY, (_a)->xZ, (_b)->xZ)
+
+inline float CAM_M_xAbs(float _xValue)
+{
+    float xAbs;
+    MTH_ABS_TO(xAbs, _xValue);
+    return xAbs;
+}
+
+#define CAM_M_bIsNullWithEpsilon(_x) (CAM_M_xAbs(_x) < 0.001f)
+
+inline unsigned char CAM_M_bIsNullVector(MTH3D_tdstVector_* _p_stV)
+{
+    return CAM_M_bIsNullWithEpsilon(_p_stV->xX) && CAM_M_bIsNullWithEpsilon(_p_stV->xY) && CAM_M_bIsNullWithEpsilon(_p_stV->xZ);
+}
+
+inline void CAM_M_vNormalizeVector(MTH3D_tdstVector_* _p_stV)
+{
+    float xX = _p_stV->xX;
+    float xZ = _p_stV->xZ;
+    float xY = _p_stV->xY;
+    float xSqr;
+    float xNorm;
+    MTH_SQR3_TO(xSqr, xX, xY, xZ);
+    MTH_SQRT_TO_SYNC(xNorm, xSqr);
+    if (xNorm != 0.0f)
+    {
+        float xInv = 1.0f / xNorm;
+        _p_stV->xX = xInv * xX;
+        _p_stV->xY = xInv * _p_stV->xY;
+        _p_stV->xZ = xInv * _p_stV->xZ;
+    }
+}
+
 float CAM_fn_xComputeVerticalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVector_* _p_stAxisZ)
 {
     float xNorm;
     MTH_stRotation stRotation;
     float xDestAngle;
     float xOrgAngle;
-    MTH3D_tdstVector_ stProj;
-    MTH3D_tdstVector_ stAxisZ;
     MTH3D_tdstVector_ stVector;
-    /* TODO: decompile from asm/... */
+    MTH3D_tdstVector_ stAxisZ;
+    MTH3D_tdstVector_ stProj;
+
+    MTH_COPY_VECTOR_WORDS(&stAxisZ, _p_stAxisZ);
+    MTH_COPY_VECTOR_WORDS(&stVector, _p_stOrgVector);
+    if (CAM_M_bIsNullWithEpsilon(CAM_M_xVecDot(&stVector, &stAxisZ)))
+    {
+        xOrgAngle = 0.0f;
+    }
+    else
+    {
+        MTH_fn_vVectorPlaneProjection(&stProj, &stVector, &stAxisZ, &stAxisZ);
+        if (!CAM_M_bIsNullVector(&stProj))
+        {
+            CAM_M_vNormalizeVector(&stVector);
+            CAM_M_vNormalizeVector(&stProj);
+            MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVector, &stProj);
+            xOrgAngle = stRotation.m_xAngle;
+            MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVector, &stAxisZ);
+            if (stRotation.m_xAngle > 1.5707964f)
+            {
+                xOrgAngle = -xOrgAngle;
+            }
+        }
+        else
+        {
+            xOrgAngle = 0.0f;
+        }
+    }
+
+    MTH_COPY_VECTOR_WORDS(&stVector, _p_stDestVector);
+    if (CAM_M_xVecDot(&stVector, &stAxisZ) == 0.0f)
+    {
+        xDestAngle = 0.0f;
+    }
+    else
+    {
+        MTH_fn_vVectorPlaneProjection(&stProj, &stVector, &stAxisZ, &stAxisZ);
+        if (!CAM_M_bIsNullVector(&stProj))
+        {
+            CAM_M_vNormalizeVector(&stVector);
+            CAM_M_vNormalizeVector(&stProj);
+            MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVector, &stProj);
+            xDestAngle = stRotation.m_xAngle;
+            MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVector, &stAxisZ);
+            if (stRotation.m_xAngle > 1.5707964f)
+            {
+                xDestAngle = -xDestAngle;
+            }
+        }
+        else
+        {
+            xDestAngle = 0.0f;
+        }
+    }
+    return xDestAngle - xOrgAngle;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMCame.c lines 207–237 */

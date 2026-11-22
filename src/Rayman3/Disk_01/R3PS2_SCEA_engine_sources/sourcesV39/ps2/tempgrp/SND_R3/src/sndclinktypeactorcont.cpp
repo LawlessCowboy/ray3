@@ -908,7 +908,9 @@ unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
 CLinkTypeActor* CLinkTypeActorCont::mfn_poGetActorTypeFromId(int s32_TypeId)
 {
     CLinkTypeActor* po_Answer = NULL;
-    iterator oIt = find(s32_TypeId);
+    iterator oIt;
+
+    oIt = find(s32_TypeId);
 
     if (oIt != end())
     {

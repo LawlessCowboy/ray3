@@ -1333,43 +1333,137 @@ void impPS2glAccum(unsigned int op, float value);
 
 void impPS2glBlendFunc(unsigned int sfactor, unsigned int dfactor)
 {
-    unsigned char FIX;
-    unsigned char D;
-    unsigned char C;
-    unsigned char B;
-    unsigned char A;
+    unsigned char A = 2;
+    unsigned char B = A;
+    unsigned char C = A;
+    unsigned char D = 0;
+    unsigned char FIX = 0;
 
-    /* TODO: decompile from asm/...
-     *
-     * Structure recovered from the retail code (0x0017d4f0, 1372 bytes):
-     *   g_PS2glContext.eBlendSrcFactor = sfactor;   (0x386b00)
-     *   g_PS2glContext.eBlendDstFactor = dfactor;   (0x386b04)
-     *   A = 2; B = A; C = A; D = 0; FIX = 0;
-     *   switch (sfactor) { GL_ZERO(0), GL_ONE(1), GL_SRC_ALPHA(0x302),
-     *       GL_ONE_MINUS_SRC_ALPHA(0x303), GL_DST_ALPHA(0x304),
-     *       GL_ONE_MINUS_DST_ALPHA(0x305) }
-     *     each case holds an inner switch on dfactor with the same six
-     *     values; the case bodies assign A/B/C/D (the GS ALPHA_1 field
-     *     codes) and the common tail writes
-     *       g_gsContext.ALPHA_1.A/B/C/D  (+0x100) and .FIX (+0x104)
-     *       g_gsContext.ModFlgs.ALPHA_1_Modified = 1;   (byte +0x1b4, bit 0)
-     *     or, when g_PS2glContext.iCurTextureSet (+0x6110) is non-zero,
-     *     the same for ALPHA_2 (+0x108 / +0x10c) and
-     *     ModFlgs.ALPHA_2_Modified (bit 1).
-     * Recovered (A,B,C,D) table, rows = sfactor, columns = dfactor
-     * 0x000, 0x001, 0x302, 0x303, 0x304, 0x305, invalid:
-     * 0x000: 2222  2221  1202  2101  1212  2111  2220
-     * 0x001: 2220  0221  1200  0101  1212  0111  2220
-     * 0x302: 0202  0202  1100  1100  1100  1100  2220
-     * 0x303: 1000  1000  1000  1000  1000  1000  2220
-     * 0x304: 0222  0222  1111  1111  1111  1111  2220
-     * 0x305: 1010  1010  1010  1010  1010  1010  2220
-     * (FIX = 0x80 only for sfactor = dfactor = GL_ONE, otherwise 0.)
-     * The per-case assignment order and the exact source expressions are
-     * still unknown: the retail code copies between the five locals
-     * (e.g. "B = A; D = 1; A = B") and masks some of them with 0xFF,
-     * which no single choice of local types reproduces for every case.
-     */
+    g_PS2glContext.eBlendSrcFactor = sfactor;
+    g_PS2glContext.eBlendDstFactor = dfactor;
+
+    switch (sfactor)
+    {
+    case 0:
+        switch (dfactor)
+        {
+        case 0:
+            A = B = C = D = 2;
+            break;
+        case 1:
+            A = B = C = 2; D = 1;
+            break;
+        case 0x302:
+            A = 1; C = 0; B = D = 2;
+            break;
+        case 0x303:
+            A = 2; B = D = 1; C = 0;
+            break;
+        case 0x304:
+            C = A = 1; B = D = 2;
+            break;
+        case 0x305:
+            A = 2; C = B = D = 1;
+        }
+        break;
+    case 1:
+        switch (dfactor)
+        {
+        case 0:
+            A = B = C = 2; D = 0;
+            break;
+        case 1:
+            A = 0; B = 2;
+            C = 2; D = 1; FIX = 0x80;
+            break;
+        case 0x302:
+            A = 1; B = 2; C = 0; D = 0;
+            break;
+        case 0x303:
+            A = 0; B = D = 1; C = 0;
+            break;
+        case 0x304:
+            C = A = 1; B = 2; D = 0;
+            break;
+        case 0x305:
+            A = 0; C = B = D = 1;
+        }
+        break;
+    case 0x302:
+        switch (dfactor)
+        {
+        case 0:
+            A = 0; B = D = 2; C = 0;
+            break;
+        case 1:
+            A = 0; B = 2;
+            C = 0; D = 1;
+            break;
+        case 0x302:
+        case 0x303:
+        case 0x304:
+        case 0x305:
+            A = 0; B = D = 1; C = 0;
+        }
+        break;
+    case 0x303:
+        switch (dfactor)
+        {
+        case 0:
+        case 1:
+        case 0x302:
+        case 0x303:
+        case 0x304:
+        case 0x305:
+            A = 1; B = D = 0; C = 0;
+        }
+        break;
+    case 0x304:
+        switch (dfactor)
+        {
+        case 0:
+            A = 0; B = D = 2; C = 1;
+            break;
+        case 1:
+            A = 0; B = 2;
+            D = C = 1;
+            break;
+        case 0x302:
+        case 0x303:
+        case 0x304:
+        case 0x305:
+            A = 0; C = B = D = 1;
+        }
+        break;
+    case 0x305:
+        switch (dfactor)
+        {
+        case 0:
+        case 1:
+        case 0x302:
+        case 0x303:
+        case 0x304:
+        case 0x305:
+            A = 1; B = D = 0; C = A;
+        }
+    }
+
+    if (g_PS2glContext.iCurTextureSet == 0)
+    {
+        g_gsContext.ALPHA_1.A = A; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+        g_gsContext.ALPHA_1.B = B; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+        g_gsContext.ALPHA_1.C = C; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+        g_gsContext.ALPHA_1.D = D; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+        g_gsContext.ALPHA_1.FIX = FIX; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+    }
+    else
+    {
+        g_gsContext.ALPHA_2.A = A; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+        g_gsContext.ALPHA_2.B = B; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+        g_gsContext.ALPHA_2.C = C; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+        g_gsContext.ALPHA_2.D = D; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+        g_gsContext.ALPHA_2.FIX = FIX; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+    }
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Fragment.c lines 219–239 */

@@ -1148,17 +1148,106 @@ tdstNodeInterpret_* fn_p_stCode4LitAxeZDx(HIE_tdstSuperObject_* p_SuperObjPerso,
  */
 tdstNodeInterpret_* fn_p_stCode4VecteurPointAxe(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    float xNorm;
-    MTH3D_tdstVector_ stPVector;
-    tdeFuncId_ eFuncId;
-    MTH3D_tdstVector_* param0;
-    MTH3D_tdstVector_* p_stOVector;
-    MTH3D_tdstVector_* p_stMVector;
-    MTH3D_tdstVector_ stdVector;
-    tdstGetSetParam_ stParam3;
-    tdstGetSetParam_ stParam2;
+    union { MTH3D_tdstVector_ stResult; unsigned int aResult[3]; };
     tdstGetSetParam_ stParam1;
-    /* TODO: decompile from asm/... */
+    tdstGetSetParam_ stParam2;
+    tdstGetSetParam_ stParam3;
+    MTH3D_tdstVector_ stdVector;
+    MTH3D_tdstVector_* p_stMVector;
+    MTH3D_tdstVector_* p_stOVector;
+    MTH3D_tdstVector_* param0;
+    tdeFuncId_ eFuncId;
+    float xNorm;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
+    p_stMVector = &stParam1.uParam.stVectorValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+    p_stOVector = &stParam2.uParam.stVectorValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam3);
+    param0 = &stParam3.uParam.stVectorValue;
+    switch (eFuncId) {
+    case 256: {
+        MTH3D_tdstVector_ stPVector = *param0;
+        stdVector.xX = p_stMVector->xX - p_stOVector->xX;
+        stdVector.xY = p_stMVector->xY - p_stOVector->xY;
+        stdVector.xZ = p_stMVector->xZ - p_stOVector->xZ;
+        param0->xX = param0->xX - p_stOVector->xX;
+        param0->xY = param0->xY - p_stOVector->xY;
+        param0->xZ = param0->xZ - p_stOVector->xZ;
+        if (MTH_xAbs(param0->xX) < 0.0001f && MTH_xAbs(param0->xY) < 0.0001f && MTH_xAbs(param0->xZ) < 0.0001f) {
+            stResult.xX = -stdVector.xX;
+            stResult.xY = -stdVector.xY;
+            stResult.xZ = -stdVector.xZ;
+            break;
+        }
+        xNorm = MTH_xSqrt(MTH_xSqr3(param0->xX, param0->xY, param0->xZ));
+        {
+            float xInv = MTH_xSqrt(MTH_xSqr3(param0->xX, param0->xY, param0->xZ));
+            if (xInv != 0.0f) {
+                xInv = 1.0f / xInv;
+                param0->xX = xInv * param0->xX;
+                param0->xY = xInv * param0->xY;
+                param0->xZ = xInv * param0->xZ;
+            }
+        }
+        {
+            float xDot = MTH3D_xScalarProduct(&stdVector, param0);
+            if (xDot < 0.0f) {
+                stResult.xX = -stdVector.xX;
+            stResult.xY = -stdVector.xY;
+            stResult.xZ = -stdVector.xZ;
+                break;
+            }
+            MTH3D_tdstVector_ stHVector;
+            MTH3D_M_vMulScalar(&stHVector, param0, xDot);
+            if (xDot > xNorm) {
+                stResult.xX = stPVector.xX - p_stMVector->xX;
+                stResult.xY = stPVector.xY - p_stMVector->xY;
+                stResult.xZ = stPVector.xZ - p_stMVector->xZ;
+            } else {
+                stResult.xX = stHVector.xX - stdVector.xX;
+                stResult.xY = stHVector.xY - stdVector.xY;
+                stResult.xZ = stHVector.xZ - stdVector.xZ;
+            }
+        }
+        break;
+    }
+    case 255:
+        stdVector.xX = p_stMVector->xX - p_stOVector->xX;
+        stdVector.xY = p_stMVector->xY - p_stOVector->xY;
+        stdVector.xZ = p_stMVector->xZ - p_stOVector->xZ;
+        if (MTH_xAbs(param0->xX) < 0.0001f && MTH_xAbs(param0->xY) < 0.0001f && MTH_xAbs(param0->xZ) < 0.0001f) {
+            stResult.xX = 0.0f;
+            stResult.xY = 0.0f;
+            stResult.xZ = 0.0f;
+            break;
+        }
+        {
+            float xInv = MTH_xSqrt(MTH_xSqr3(param0->xX, param0->xY, param0->xZ));
+            if (xInv != 0.0f) {
+                xInv = 1.0f / xInv;
+                param0->xX = xInv * param0->xX;
+                param0->xY = xInv * param0->xY;
+                param0->xZ = xInv * param0->xZ;
+            }
+        }
+        {
+            float xDot = MTH3D_xScalarProduct(&stdVector, param0);
+            stResult.xX = xDot * param0->xX - stdVector.xX;
+            stResult.xY = xDot * param0->xY - stdVector.xY;
+            stResult.xZ = xDot * param0->xZ - stdVector.xZ;
+        }
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, NULL);
+        return p_stTree;
+    }
+    ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = aResult[0];
+    ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = aResult[1];
+    ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = aResult[2];
+    p_stValue->eType = (tdeVariableType_)21;
+    return p_stTree;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Functio1.cxx lines 876–962 */
@@ -2626,18 +2715,135 @@ tdstNodeInterpret_* fn_p_stComputeRebondVector(HIE_tdstSuperObject_* p_SuperObjP
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* fn_p_stVectorAndAngle helpers */
+extern "C" tdstNodeInterpret_* fn_p_stSkipThisArgument(tdstNodeInterpret_*);
+extern "C" float acosf(float);
+/* R5900 accumulator a*b - c*d (mula.s/msub.s), which MWCC cannot emit from C. */
+inline float MTH_M_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
+{
+    float _xResult;
+    asm { mula.s _xA, _xB }
+    asm { msub.s _xResult, _xC, _xD }
+    return _xResult;
+}
 tdstNodeInterpret_* fn_p_stVectorAndAngle(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    float xNorm;
-    float xAngle;
-    float xCos;
-    float xSin;
-    MTH3D_tdstVector_ stVectorV;
-    MTH3D_tdstVector_ stVectorU;
-    unsigned char bASourceVectorIsNull;
-    unsigned char ucPlan;
     tdeFuncId_ eFuncId;
-    /* TODO: decompile from asm/... */
+    unsigned char ucPlan;
+    unsigned char bASourceVectorIsNull;
+    float xSin;
+    float xCos;
+    float xAngle;
+    float xNorm;
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    bASourceVectorIsNull = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    MTH3D_tdstVector_ stVectorU = p_stValue->uParam.stVectorValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    MTH3D_tdstVector_ stVectorV = p_stValue->uParam.stVectorValue;
+    if (!(MTH_xAbs(stVectorU.xX) < 1e-5f && MTH_xAbs(stVectorU.xY) < 1e-5f && MTH_xAbs(stVectorU.xZ) < 1e-5f)) {
+        xNorm = MTH_xSqrt(MTH_xSqr3(stVectorU.xX, stVectorU.xY, stVectorU.xZ));
+        if (xNorm != 0.0f) {
+            xNorm = 1.0f / xNorm;
+            stVectorU.xX = xNorm * stVectorU.xX;
+            stVectorU.xY = xNorm * stVectorU.xY;
+            stVectorU.xZ = xNorm * stVectorU.xZ;
+        }
+    } else {
+        bASourceVectorIsNull = 1;
+    }
+    if (!(MTH_xAbs(stVectorV.xX) < 1e-5f && MTH_xAbs(stVectorV.xY) < 1e-5f && MTH_xAbs(stVectorV.xZ) < 1e-5f)) {
+        xNorm = MTH_xSqrt(MTH_xSqr3(stVectorV.xX, stVectorV.xY, stVectorV.xZ));
+        if (xNorm != 0.0f) {
+            xNorm = 1.0f / xNorm;
+            stVectorV.xX = xNorm * stVectorV.xX;
+            stVectorV.xY = xNorm * stVectorV.xY;
+            stVectorV.xZ = xNorm * stVectorV.xZ;
+        }
+    } else {
+        bASourceVectorIsNull = 1;
+    }
+    switch (eFuncId) {
+    case 263:
+        if (bASourceVectorIsNull) {
+            p_stTree = fn_p_stSkipThisArgument(p_stTree);
+            xAngle = 0.0f;
+        } else {
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            ucPlan = *(unsigned char*)&p_stValue->uParam;
+            xCos = MTH3D_xScalarProduct(&stVectorU, &stVectorV);
+            if (xCos > 1.0f)
+                xCos = 1.0f;
+            else if (xCos < -1.0f)
+                xCos = -1.0f;
+            xAngle = acosf(xCos);
+            switch (ucPlan) {
+            case 0:
+                if (MTH_M_xMulSubMul(stVectorU.xX, stVectorV.xY, stVectorU.xY, stVectorV.xX) < 0.0f)
+                    xAngle = -xAngle;
+                break;
+            case 1:
+                if (MTH_M_xMulSubMul(stVectorU.xY, stVectorV.xZ, stVectorU.xZ, stVectorV.xY) < 0.0f)
+                    xAngle = -xAngle;
+                break;
+            case 2:
+                if (MTH_M_xMulSubMul(stVectorU.xZ, stVectorV.xX, stVectorU.xX, stVectorV.xZ) < 0.0f)
+                    xAngle = -xAngle;
+                break;
+            }
+            xAngle = 57.29578f * xAngle;
+        }
+        p_stValue->uParam.xValue = xAngle;
+        p_stValue->eType = (tdeVariableType_)8;
+        break;
+    case 264:
+        if (bASourceVectorIsNull) {
+            xCos = 1.0f;
+        } else {
+            xCos = MTH3D_xScalarProduct(&stVectorU, &stVectorV);
+            if (xCos > 1.0f)
+                xCos = 1.0f;
+            else if (xCos < -1.0f)
+                xCos = -1.0f;
+        }
+        p_stValue->uParam.xValue = xCos;
+        p_stValue->eType = (tdeVariableType_)8;
+        break;
+    case 265:
+        if (bASourceVectorIsNull) {
+            p_stTree = fn_p_stSkipThisArgument(p_stTree);
+            xSin = 0.0f;
+        } else {
+            MTH3D_tdstVector_ stVectorW;
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            stVectorW.xX = MTH_M_xMulSubMul(stVectorU.xY, stVectorV.xZ, stVectorU.xZ, stVectorV.xY);
+            stVectorW.xY = MTH_M_xMulSubMul(stVectorU.xZ, stVectorV.xX, stVectorU.xX, stVectorV.xZ);
+            stVectorW.xZ = MTH_M_xMulSubMul(stVectorU.xX, stVectorV.xY, stVectorU.xY, stVectorV.xX);
+            xSin = MTH_xSqrt(MTH_xSqr3(stVectorW.xX, stVectorW.xY, stVectorW.xZ));
+            switch (*(unsigned char*)&p_stValue->uParam) {
+            case 0:
+                if (stVectorW.xZ < 0.0f)
+                    xSin = -xSin;
+                break;
+            case 1:
+                if (stVectorW.xX < 0.0f)
+                    xSin = -xSin;
+                break;
+            case 2:
+                if (stVectorW.xY < 0.0f)
+                    xSin = -xSin;
+                break;
+            }
+            if (xSin > 1.0f)
+                xSin = 1.0f;
+            else if (xSin < -1.0f)
+                xSin = -1.0f;
+        }
+        p_stValue->uParam.xValue = xSin;
+        p_stValue->eType = (tdeVariableType_)8;
+        break;
+    }
+    return p_stTree;
 }
 
 extern "C" float tanf(float);

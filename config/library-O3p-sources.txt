@@ -27,3 +27,9 @@ src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_ListsRecPly.c
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Lists.c
 # PS2GL_BufferControl.c: +1 (PS2glClearBuffers; retail has loop-alignment nops from -O3,p), 0 lost (all 8 recorded matches probed).
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_BufferControl.c
+# PS2GL_Fragment.c: +2 (internalFullScreenQuadJeffSpecialNTSC_640_448, impPS2glClear; retail schedules differ without -O3,p), 0 lost (all 16 recorded matches probed).
+src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Fragment.c
+# PS2GL_PixelOperation.c: +1 (internalPS2glDrawRgbaPixels; retail has -O3,p branch-target alignment nops at +0x194/+0x224/+0x24c), 0 lost (all 47 recorded matches probed).
+src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PixelOperation.c
+# PS2GL_Matrix.c: +1 (PS2glInitContext; retail schedules the pointer-store block and memset arg setup per -O3,p), 0 lost (all 20 recorded matches probed).
+src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Matrix.c

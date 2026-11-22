@@ -421,15 +421,15 @@ void GLI_vRemovePointLightsAfterProcessing(void)
  */
 void TestAddAGOLight(void* pUnused, MTH3D_tdstVector_* pPosition, float* Color, float fardist)
 {
-    unsigned int uiIndex;
+    int i;
     if (AGO_g_ulNbLights < 8)
     {
-        uiIndex = AGO_g_ulNbLights * 12; ((float*)&AGO_g_pLightList[0].Position[0])[uiIndex] = pPosition->xX;
-        ((float*)&AGO_g_pLightList[0].Position[1])[uiIndex] = pPosition->xY;
-        ((float*)&AGO_g_pLightList[0].Position[2])[uiIndex] = pPosition->xZ;
-        ((float*)&AGO_g_pLightList[0].Color)[uiIndex + 0] = 0.5f * Color[0]; ((float*)&AGO_g_pLightList[0].Color)[uiIndex + 1] = 0.5f * Color[1]; ((float*)&AGO_g_pLightList[0].Color)[uiIndex + 2] = 0.5f * Color[2]; ((float*)&AGO_g_pLightList[0].Color)[uiIndex + 3] = 0.5f * Color[3];
-        ((float*)&AGO_g_pLightList[0].SqFar)[uiIndex] = fardist * fardist;
-        ((float*)&AGO_g_pLightList[0].Far)[uiIndex] = fardist;
+        AGO_g_pLightList[AGO_g_ulNbLights].Position[0] = pPosition->xX;
+        AGO_g_pLightList[AGO_g_ulNbLights].Position[1] = pPosition->xY;
+        AGO_g_pLightList[AGO_g_ulNbLights].Position[2] = pPosition->xZ;
+        for (i = 0; i < 4; i++) AGO_g_pLightList[AGO_g_ulNbLights].Color[i] = 0.5f * Color[i];
+        AGO_g_pLightList[AGO_g_ulNbLights].SqFar = fardist * fardist;
+        AGO_g_pLightList[AGO_g_ulNbLights].Far = fardist;
         AGO_g_ulNbLights++;
     }
 }

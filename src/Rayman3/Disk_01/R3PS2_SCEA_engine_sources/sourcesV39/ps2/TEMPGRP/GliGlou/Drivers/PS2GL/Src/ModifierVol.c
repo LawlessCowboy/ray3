@@ -1767,11 +1767,77 @@ void SwapShadowBuffers(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#define GLI_M_ShadowAlloc(size) ((int (*)(unsigned int))PS2glAllocator64)(size)
+
 void GLI_vStartDrawingShadowVolume(void)
 {
     unsigned int* pColor;
     unsigned int i;
-    /* TODO: decompile from asm/... */
+
+    if (GLI_g_GlobalShadowColorArray == 0)
+    {
+        GLI_g_GlobalShadowVertexArray[0][0] = GLI_M_ShadowAlloc(40000);
+        if (GLI_g_GlobalShadowVertexArray[0][0] == 0)
+            return;
+        GLI_g_GlobalShadowVertexArray[0][1] = GLI_M_ShadowAlloc(40000);
+        if (GLI_g_GlobalShadowVertexArray[0][1] == 0)
+        {
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[0][0]);
+            GLI_g_GlobalShadowVertexArray[0][0] = 0;
+            return;
+        }
+        GLI_g_GlobalShadowVertexArray[1][0] = GLI_M_ShadowAlloc(40000);
+        if (GLI_g_GlobalShadowVertexArray[1][0] == 0)
+        {
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[0][0]);
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[0][1]);
+            GLI_g_GlobalShadowVertexArray[0][0] = 0;
+            GLI_g_GlobalShadowVertexArray[0][1] = 0;
+            return;
+        }
+        GLI_g_GlobalShadowVertexArray[1][1] = GLI_M_ShadowAlloc(40000);
+        if (GLI_g_GlobalShadowVertexArray[1][1] == 0)
+        {
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[0][0]);
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[0][1]);
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[1][0]);
+            GLI_g_GlobalShadowVertexArray[0][0] = 0;
+            GLI_g_GlobalShadowVertexArray[0][1] = 0;
+            GLI_g_GlobalShadowVertexArray[1][0] = 0;
+            return;
+        }
+        GLI_g_GlobalShadowColorArray = GLI_M_ShadowAlloc(10000);
+        if (GLI_g_GlobalShadowColorArray == 0)
+        {
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[0][0]);
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[0][1]);
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[1][0]);
+            PS2glLiberator((void*)GLI_g_GlobalShadowVertexArray[1][1]);
+            GLI_g_GlobalShadowVertexArray[0][0] = 0;
+            GLI_g_GlobalShadowVertexArray[0][1] = 0;
+            GLI_g_GlobalShadowVertexArray[1][0] = 0;
+            GLI_g_GlobalShadowVertexArray[1][1] = 0;
+            return;
+        }
+
+        GLI_g_CurrentShadowArray = 0;
+        GLI_g_CurrentShadowVertexArrayFront = GLI_g_GlobalShadowVertexArray[0][0];
+        GLI_g_CurrentShadowVertexArrayBack = GLI_g_GlobalShadowVertexArray[0][1];
+
+        for (i = 0; i < 2500; i++)
+        {
+            ((float (*)[4])GLI_g_GlobalShadowVertexArray[0][0])[i][3] = 1.0f;
+            ((float (*)[4])GLI_g_GlobalShadowVertexArray[0][1])[i][3] = 1.0f;
+            ((float (*)[4])GLI_g_GlobalShadowVertexArray[1][0])[i][3] = 1.0f;
+            ((float (*)[4])GLI_g_GlobalShadowVertexArray[1][1])[i][3] = 1.0f;
+        }
+
+        pColor = (unsigned int*)GLI_g_GlobalShadowColorArray;
+        for (i = 0; i < 2500; i++)
+        {
+            *pColor++ = 0x80808080;
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\ModifierVol.c lines 419–429 */

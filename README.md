@@ -19,17 +19,17 @@ Checked with `python3 tools/match.py coverage` at each matching commit:
 
 | Scope | Functions | Code bytes |
 | --- | --- | --- |
-| **Game code** | **3,585 / 4,134** (+8 register-equivalent) | **811,036 / 1,507,864** (**53.7871%**) |
-| Library code | 1,140 / 1,200 (+2 register-equivalent) | 156,980 / 298,548 (52.5812%) |
-| **Total** | **4,725 / 5,334** (+10 register-equivalent) | **968,016 / 1,806,412** (**53.5878%**) |
+| **Game code** | **3,633 / 4,134** (+8 register-equivalent) | **845,740 / 1,507,864** (**56.0886%**) |
+| Library code | 1,151 / 1,200 (+2 register-equivalent) | 174,536 / 298,548 (58.4616%) |
+| **Total** | **4,784 / 5,334** (+10 register-equivalent) | **1,020,276 / 1,806,412** (**56.4808%**) |
 
 - Out of scope and excluded from these totals: 177 library header functions
   (Pustl STL, `CIdObjPtr`, MTH/PS2GL support headers) and 2,321 third-party
   library functions built without debug info (Sony SDK, C/C++ runtime, most
   of the harmonx `usnd` sound middleware, memory-card library). Library code
   above is only the PS2GL and harmonx sources with recovered debug info.
-- Translation units (`python3 tools/match.py tus --summary`): **181 / 354**
-  fully matched (game 175 / 332, library 6 / 22), with 168 more partially
+- Translation units (`python3 tools/match.py tus --summary`): **188 / 354**
+  fully matched (game 181 / 332, library 7 / 22), with 161 more partially
   matched. Only sources recovered into `src/Rayman3/` are counted, so SDK and
   runtime code without a source file is excluded.
 - Data: **23,302 / 141,992 bytes** (**16.4108%**) in scope, 713 / 1,881

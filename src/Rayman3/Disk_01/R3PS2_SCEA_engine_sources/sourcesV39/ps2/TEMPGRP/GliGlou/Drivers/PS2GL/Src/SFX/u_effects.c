@@ -2014,12 +2014,178 @@ void GLI_vProcessMirrorAfterEffect(void)
  */
 void AE_BlackAndWhite(void)
 {
-    float startV;
-    float startU;
-    float xx2;
+    /* startU = startU; startV = startV; below stop MWCC from keeping startU + 6.0f /
+     * startV + 5.0f in saved FPRs across the calls (retail recomputes them). */
+    float xx = FRR(0.92f, 1.0f);
     float x;
-    float xx;
-    /* TODO: decompile from asm/... */
+    float xx2;
+    float startU;
+    float startV;
+
+    PS2glColorMask(1, 1, 1, 1);
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glDepthMask(0);
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glBegin(4);
+    PS2glEnd();
+
+    AE_Begin();
+
+    AE_MoveGreenToAlpha();
+
+    AE_End();
+
+
+
+    PS2glColorMask(1, 1, 1, 0);
+
+
+
+    GLI_vSetFIXFullScreenOrthoProjection();
+
+
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.nLightBits &= ~0x400;
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x98, 0);
+
+    PS2glColorMask(1, 1, 1, 0);
+    PS2glBegin(4);
+    PS2glColor4f(0.4f * xx, 0.35f * xx, 0.25f * xx, 1.0f);
+
+    PS2glVertex2f(0.0f, 0.0f);
+    PS2glVertex2f(100.0f, 0.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+
+    PS2glVertex2f(0.0f, 0.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+    PS2glVertex2f(0.0f, 100.0f);
+
+    PS2glEnd();
+
+
+
+
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
+
+
+    if (FRR(0.0f, 1.0f) > 0.5f)
+    {
+        x = FRR(0.0f, 100.0f);
+        xx2 = FRR(0.5f, 0.8f);
+
+        PS2glBegin(4);
+        PS2glColor4f(xx2, xx2, xx2, xx2);
+        PS2glVertex2f(x, 0.0f);
+        PS2glVertex2f(x + 0.3f, 0.0f);
+        PS2glVertex2f(x + 0.3f, 100.0f);
+        PS2glVertex2f(x, 0.0f);
+        PS2glVertex2f(x + 0.3f, 100.0f);
+        PS2glVertex2f(x, 100.0f);
+        PS2glEnd();
+    }
+
+
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x28, 0);
+
+    AE_Filter_Glow(0.25f * xx, 0.15f * xx, 0.05f * xx, 0.5f);
+
+
+
+
+    ((unsigned int*)AGO_g_OldMovieMaterial)[0x24] |= 3;
+
+
+
+
+    xx2 = FRR(0.4f, 0.55f);
+
+    startU = FRR(0.0f, 1.0f);
+    startV = FRR(0.0f, 1.0f);
+
+
+
+    GLI_DRV_SendMaterialToViewport((void*)AGO_g_OldMovieMaterial);
+
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glDepthMask(0);
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
+
+    PS2glBegin(4);
+    PS2glColor4f(0.051f, 0.051f, 0.051f, 1.0f);
+
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glVertex2f(0.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV);
+    PS2glVertex2f(100.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glVertex2f(0.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV + 5.0f);
+    PS2glVertex2f(0.0f, 100.0f);
+
+    PS2glEnd();
+
+
+    startU = FRR(0.0f, 1.0f);
+    startV = FRR(0.0f, 1.0f);
+
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x68, 0);
+
+    PS2glBegin(4);
+    PS2glColor4f(0.051f, 0.051f, 0.051f, 1.0f);
+
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glVertex2f(0.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV);
+    PS2glVertex2f(100.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glVertex2f(0.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV + 5.0f);
+    PS2glVertex2f(0.0f, 100.0f);
+
+    PS2glEnd();
+
+    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 941–955 */
@@ -5687,7 +5853,27 @@ void AE_SimpleBlurWINDOWEDNoOptPAL(int Counter)
     float u2;
     float v1;
     float u1;
-    /* TODO: decompile from asm/... */
+
+    v1 = u1 = 10.0f * 0.01f;
+    u2 = v2 = 60.0f * 0.01f;
+
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 0.390625f, 60.0f, 60.0f - 0.390625f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    AE_DrawWindowWithoutOptimization(10.0f - 0.390625f, 10.0f, 60.0f - 0.390625f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    if (!--Counter)
+        return;
+
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 0.78125f, 60.0f, 60.0f - 0.78125f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    AE_DrawWindowWithoutOptimization(10.0f - 0.78125f, 10.0f, 60.0f - 0.78125f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    if (!--Counter)
+        return;
+
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 1.171875f, 60.0f, 60.0f + 1.171875f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    AE_DrawWindowWithoutOptimization(10.0f + 1.171875f, 10.0f, 60.0f + 1.171875f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 5330–5366 */

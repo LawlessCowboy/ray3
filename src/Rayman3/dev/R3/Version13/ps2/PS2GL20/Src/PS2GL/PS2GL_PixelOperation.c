@@ -2335,20 +2335,133 @@ void impPS2glDrawBuffer(unsigned int mode)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+int sceGsSetDefLoadImage(anon_38* lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
+int sceGsExecLoadImage(anon_38* lp, unsigned long* srcaddr);
+void FlushCache(int operation);
+
+#define PS2GL_LOAD_COLOR(x, y, w, h, src) \
+    { \
+        anon_38 stLoadImage; \
+        switch (g_PS2glContext.eDrawBuffer) \
+        { \
+            case 0x400: \
+            case 0x404: \
+            case 0x406: \
+                sceGsSetDefLoadImage(&stLoadImage, g_PS2glContext.iFrameBufferFront, 10, 0, x, y, w, h); \
+                break; \
+            case 0x408: \
+                sceGsSetDefLoadImage(&stLoadImage, g_PS2glContext.iFrameBufferFront, 10, 0, x, y, w, h); \
+                FlushCache(0); \
+                PS2glGsSyncPath(); \
+                sceGsExecLoadImage(&stLoadImage, (unsigned long*)(src)); \
+                PS2glGsSyncPath(); \
+            case 0x401: \
+            case 0x402: \
+            case 0x403: \
+            case 0x405: \
+            case 0x407: \
+                sceGsSetDefLoadImage(&stLoadImage, g_PS2glContext.iFrameBufferBack, 10, 0, x, y, w, h); \
+                break; \
+        } \
+        FlushCache(0); \
+        PS2glGsSyncPath(); \
+        sceGsExecLoadImage(&stLoadImage, (unsigned long*)(src)); \
+    }
+
+#define PS2GL_LOAD_DEPTH(x, y, w, h, src) \
+    { \
+        anon_38 stLoadImage; \
+        sceGsSetDefLoadImage(&stLoadImage, g_PS2glContext.iDepthBuffer, 10, 0x31, x, y, w, h); \
+        FlushCache(0); \
+        PS2glGsSyncPath(); \
+        sceGsExecLoadImage(&stLoadImage, (unsigned long*)(src)); \
+    }
+
 void internalPS2glDrawRgbaPixels(int x, int y, int width, int height, unsigned int format, unsigned int type, void* pixels)
 {
-    unsigned char* src;
-    int row;
-    int iScreenHeight;
-    int iScreenWidth;
-    unsigned char bClip;
+    int skipPixels = 0;
+    int skipRows = 0;
+    int drawWidth = width;
+    int drawHeight = height >> 1;
+    int destX = x;
     int destY;
-    int destX;
-    int drawHeight;
-    int drawWidth;
-    int skipRows;
-    int skipPixels;
-    /* TODO: decompile from asm/... */
+    unsigned char bClip = 0;
+    int iScreenWidth = g_stBufferInfo.iScreenWidth;
+    int iScreenHeight = g_stBufferInfo.iScreenWidth >> 1;
+    int row;
+    unsigned char* src;
+
+    destY = iScreenHeight - (y >> 1) - drawHeight;
+
+    if (destX < 0)
+    {
+        bClip = 1;
+        skipPixels -= destX;
+        drawWidth += destX;
+        destX = 0;
+    }
+
+    if (destX + drawWidth > iScreenWidth)
+    {
+        bClip = 1;
+        drawWidth -= destX + drawWidth - iScreenWidth;
+    }
+
+    if (drawWidth <= 0)
+        return;
+
+    if (destY < 0)
+    {
+        skipRows -= destY;
+        drawHeight += destY;
+        destY = 0;
+    }
+
+    if (destY + drawHeight > iScreenHeight)
+    {
+        drawHeight -= destY + drawHeight - iScreenHeight;
+    }
+
+    if (drawHeight <= 0)
+        return;
+
+    switch (format)
+    {
+        case 0x1908:
+        case 0x1902:
+            src = (unsigned char*)pixels + (skipRows * width + skipPixels) * 4;
+
+            if (bClip)
+            {
+                for (row = 0; row < drawHeight; row++)
+                {
+                    switch (format)
+                    {
+                        case 0x1908:
+                            PS2GL_LOAD_COLOR(x, destY, drawWidth, 1, src);
+                            break;
+                        case 0x1902:
+                            PS2GL_LOAD_DEPTH(x, destY, drawWidth, 1, src);
+                            break;
+                    }
+                    src += width * 4;
+                    destY++;
+                }
+            }
+            else
+            {
+                switch (format)
+                {
+                    case 0x1908:
+                        PS2GL_LOAD_COLOR(x, destY, drawWidth, drawHeight, src);
+                        break;
+                    case 0x1902:
+                        PS2GL_LOAD_DEPTH(x, destY, drawWidth, drawHeight, src);
+                        break;
+                }
+            }
+            break;
+    }
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 632–660 */
@@ -3333,20 +3446,132 @@ void impPS2glReadBuffer(unsigned int mode)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+int sceGsSetDefStoreImage(anon_46* sp, short sbp, short sbw, short spsm, short x, short y, short w, short h);
+int sceGsExecStoreImage(anon_46* sp, unsigned long* dstaddr);
+
+#define PS2GL_STORE_COLOR(x, y, w, h, dst) \
+    { \
+        anon_46 stStoreImage; \
+        switch (g_PS2glContext.eBufferReadMode) \
+        { \
+            case 0x400: \
+            case 0x404: \
+            case 0x406: \
+                sceGsSetDefStoreImage(&stStoreImage, g_PS2glContext.iFrameBufferFront, 10, 0, x, y, w, h); \
+                break; \
+            case 0x408: \
+                sceGsSetDefStoreImage(&stStoreImage, g_PS2glContext.iFrameBufferFront, 10, 0, x, y, w, h); \
+                FlushCache(0); \
+                PS2glGsSyncPath(); \
+                sceGsExecStoreImage(&stStoreImage, (unsigned long*)(dst)); \
+                PS2glGsSyncPath(); \
+            case 0x401: \
+            case 0x402: \
+            case 0x403: \
+            case 0x405: \
+            case 0x407: \
+                sceGsSetDefStoreImage(&stStoreImage, g_PS2glContext.iFrameBufferBack, 10, 0, x, y, w, h); \
+                break; \
+        } \
+        FlushCache(0); \
+        PS2glGsSyncPath(); \
+        sceGsExecStoreImage(&stStoreImage, (unsigned long*)(dst)); \
+    }
+
+#define PS2GL_STORE_DEPTH(x, y, w, h, dst) \
+    { \
+        anon_46 stStoreImage; \
+        sceGsSetDefStoreImage(&stStoreImage, g_PS2glContext.iDepthBuffer, 10, 0x31, x, y, w, h); \
+        FlushCache(0); \
+        PS2glGsSyncPath(); \
+        sceGsExecStoreImage(&stStoreImage, (unsigned long*)(dst)); \
+    }
+
 void internalReadFastRgbaPixels(int x, int y, int width, int height, unsigned int format, unsigned int type, void* pixels)
 {
-    unsigned char* src;
-    int row;
-    int iScreenHeight;
-    int iScreenWidth;
-    unsigned char bClip;
+    int skipPixels = 0;
+    int skipRows = 0;
+    int drawWidth = width;
+    int drawHeight = height >> 1;
+    int destX = x;
     int destY;
-    int destX;
-    int drawHeight;
-    int drawWidth;
-    int skipRows;
-    int skipPixels;
-    /* TODO: decompile from asm/... */
+    unsigned char bClip = 0;
+    int iScreenWidth = g_stBufferInfo.iScreenHeight;
+    int iScreenHeight = g_stBufferInfo.iScreenWidth >> 1;
+    int row;
+    unsigned char* src;
+
+    destY = iScreenHeight - (y >> 1) - drawHeight;
+
+    if (destX < 0)
+    {
+        bClip = 1;
+        skipPixels -= destX;
+        drawWidth += destX;
+        destX = 0;
+    }
+
+    if (destX + drawWidth > iScreenWidth)
+    {
+        bClip = 1;
+        drawWidth -= destX + drawWidth - iScreenWidth;
+    }
+
+    if (drawWidth <= 0)
+        return;
+
+    if (destY < 0)
+    {
+        skipRows -= destY;
+        drawHeight += destY;
+        destY = 0;
+    }
+
+    if (destY + drawHeight > iScreenHeight)
+    {
+        drawHeight -= destY + drawHeight - iScreenHeight;
+    }
+
+    if (drawHeight <= 0)
+        return;
+
+    switch (format)
+    {
+        case 0x1908:
+        case 0x1902:
+            src = (unsigned char*)pixels + (skipRows * width + skipPixels) * 4;
+
+            if (bClip)
+            {
+                for (row = 0; row < drawHeight; row++)
+                {
+                    switch (format)
+                    {
+                        case 0x1908:
+                            PS2GL_STORE_COLOR(x, destY, drawWidth, 1, src);
+                            break;
+                        case 0x1902:
+                            PS2GL_STORE_DEPTH(x, destY, drawWidth, 1, src);
+                            break;
+                    }
+                    src += width * 4;
+                    destY++;
+                }
+            }
+            else
+            {
+                switch (format)
+                {
+                    case 0x1908:
+                        PS2GL_STORE_COLOR(x, destY, drawWidth, drawHeight, src);
+                        break;
+                    case 0x1902:
+                        PS2GL_STORE_DEPTH(x, destY, drawWidth, drawHeight, src);
+                        break;
+                }
+            }
+            break;
+    }
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1258–1280 */
@@ -3703,6 +3928,8 @@ void impPS2glAccum(unsigned int op, float value)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma auto_inline on
+#pragma inline_depth(2)
 void AE_CopyScreen(void)
 {
     AE_DrawWindow(0.0f, 0.0f, 100.0f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
@@ -3815,8 +4042,8 @@ void AE_SimpleBlurWithOptimization(int Counter)
  */
 void AE_DrawWindow(float x1, float y1, float x2, float y2, float r, float g, float b, float a, float u1, float v1, float u2, float v2)
 {
-    y1 = 100.0f - y1;
-    y2 = 100.0f - y2;
+    float fY1 = 100.0f - y1;
+    float fY2 = 100.0f - y2;
     u1 *= (float)(g_stBufferInfo.iScreenWidth * 16);
     u2 *= (float)(g_stBufferInfo.iScreenWidth * 16);
     if (g_stBufferInfo.bPlainBufferMode)
@@ -3829,7 +4056,7 @@ void AE_DrawWindow(float x1, float y1, float x2, float y2, float r, float g, flo
         v1 *= (float)(g_stBufferInfo.iScreenHeight * 8);
         v2 *= (float)(g_stBufferInfo.iScreenHeight * 8);
     }
-    internalFullScreenQuadJeff(0x4000, x1, y1, x2, y2, r, g, b, a, u1, v1, u2, v2);
+    internalFullScreenQuadJeff(0x4000, x1, fY1, x2, fY2, r, g, b, a, u1, v1, u2, v2);
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1595–1612 */
@@ -4007,9 +4234,7 @@ void AE_End(void)
     g_gsContext.FRAME_1.FBP = AE_g_iOldBP; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
     g_gsContext.FRAME_1.PSM = AE_g_iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
     g_gsContext.FRAME_1.FBMSK = AE_g_iOldMSK; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
-    g_PS2glContext.bTexCubeChanged = 1;
-    g_PS2glContext.abTex2DChanged[0] = 1;
-    g_PS2glContext.abTex1DChanged[0] = 1;
+    g_PS2glContext.abTex1DChanged[0] = g_PS2glContext.abTex2DChanged[0] = g_PS2glContext.bTexCubeChanged = 1;
     if (AE_g_bOldDepthTest)
         PS2glEnable(0xB71);
     AE_g_qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &AE_g_qOldAlpha);
@@ -4404,12 +4629,63 @@ void AE_SetDrawTarget(int BufferID)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma auto_inline reset
+void impPS2glDepthMask(unsigned char flag);
+void internalFullScreenQuadJeffSpecialPAL_512_512(void);
+void internalFullScreenQuadJeffSpecialNTSC_640_448(void);
+
 void AE_MoveGreenToAlpha(void)
 {
     anon_3 qword;
-    unsigned long DestPSM;
     unsigned long DestBP;
-    /* TODO: decompile from asm/... */
+    unsigned long DestPSM;
+
+    impPS2glDepthMask(0);
+
+    AE_InternalGetBPandPSMFromID(0, &DestBP, &DestPSM);
+
+    g_gsContext.FRAME_1.FBP = DestBP; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+    g_gsContext.FRAME_1.FBMSK = 0; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+    g_gsContext.FRAME_1.PSM = 2; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+    g_gsContext.FRAME_1.FBW = g_stBufferInfo.iScreenWidth >> 6; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+
+    g_gsContext.ALPHA_1.A = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1; g_gsContext.ALPHA_1.B = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1; g_gsContext.ALPHA_1.C = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1; g_gsContext.ALPHA_1.D = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1; g_gsContext.ALPHA_1.FIX = 0x80; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+
+    qword.u64Data[0] = 0;
+    qword.u64Data[1] = 0;
+
+    qword.ubData[8] = 0x45; GsSendData(0xE, &qword);
+    qword.u64Data[0] = SCE_GS_SET_TEX0(DestBP << 5, g_stBufferInfo.iScreenWidth >> 6, 2, (g_stBufferInfo.iScreenWidth == 512) ? 9 : 10, 10, 1, 1, 0, 0, 0, 0, 0);
+    qword.ubData[8] = 6; GsSendData(0xE, &qword);
+    qword.u64Data[0] = 0;
+    qword.u64Data[1] = 0;
+    qword.ubData[8] = 0x14; GsSendData(0xE, &qword);
+
+    g_gsContext.SCISSOR_1.SCAX0 = 0; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    g_gsContext.SCISSOR_1.SCAX1 = g_stBufferInfo.iScreenWidth - 1; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    g_gsContext.SCISSOR_1.SCAY0 = 0; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    if (g_PS2glContext.bFrameMode == 1)
+    {
+        g_gsContext.SCISSOR_1.SCAY1 = g_stBufferInfo.iScreenHeight * 2 - 1; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    }
+    else
+    {
+        g_gsContext.SCISSOR_1.SCAY1 = g_stBufferInfo.iScreenHeight * 2 - 1; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    }
+    GsUpdate();
+    g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
+    GsUpdate();
+
+    if (g_stBufferInfo.iScreenWidth == 512)
+    {
+        internalFullScreenQuadJeffSpecialPAL_512_512();
+    }
+    else
+    {
+        internalFullScreenQuadJeffSpecialNTSC_640_448();
+    }
+
+    GsUpdate();
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1897–1904 */
@@ -4448,7 +4724,12 @@ void AE_MoveGreenToAlpha(void)
  */
 void AE_CopyBackBufferOnScreen(void)
 {
-    /* TODO: decompile from asm/... */
+    AE_Begin();
+    AE_SetTextureNoAlpha(0);
+    AE_SetDrawTarget(1);
+    AE_SetGS(0, 2, 2, 2, 0x80);
+    AE_CopyScreen();
+    AE_End();
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 507–507 */

@@ -7242,9 +7242,485 @@ void PS2glVU1TexCoordsCubeMappingVectorTo2D(tagGLcontext* pctx)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* impPS2glPushAttrib's attribute-stack node layouts (PS2GL_PushPopAttrib.c). */
+typedef struct defAttribNode defAttribNode;
+typedef struct defAttribEvalBit defAttribEvalBit;
+typedef struct defAttribColorBufferBit defAttribColorBufferBit;
+typedef struct defAttribFogBit defAttribFogBit;
+typedef struct defAttribPolygonBit defAttribPolygonBit;
+typedef struct defAttribLightingBit defAttribLightingBit;
+typedef struct defAttribLineBit defAttribLineBit;
+typedef struct defAttribTextureBit defAttribTextureBit;
+typedef struct defAttribListBit defAttribListBit;
+typedef struct defAttribCurrentBit defAttribCurrentBit;
+typedef struct defAttribTransformBit defAttribTransformBit;
+typedef struct defAttribScissorBit defAttribScissorBit;
+typedef struct defAttribDepthBufferBit defAttribDepthBufferBit;
+typedef struct defAttribPixelModeBit defAttribPixelModeBit;
+typedef struct defAttribEnableBit defAttribEnableBit;
+typedef struct defAttribPolygonStippleBit defAttribPolygonStippleBit;
+typedef struct defAttribPointBit defAttribPointBit;
+
+struct defAttribNode {
+    int iAttribType; /* +0x0 */
+    int EOP; /* +0x4 */
+    int DummyA; /* +0x8 */
+    defAttribNode* pNext; /* +0xc */
+};
+
+struct defAttribEvalBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nTexGenBits; /* +0x10 */
+};
+
+struct defAttribColorBufferBit {
+    defAttribNode AttribHead; /* +0x0 */
+    float vColorClearValue[4]; /* +0x10 */
+    unsigned int nEnableBits; /* +0x20 */
+    unsigned int eAlphaTestFunc; /* +0x24 */
+    float fAlphaTestRef; /* +0x28 */
+    unsigned int eBlendSrcFactor; /* +0x2c */
+    unsigned int eBlendDstFactor; /* +0x30 */
+    unsigned int eDrawBuffer; /* +0x34 */
+    unsigned char abColorMask[4]; /* +0x38 */
+    unsigned int eLogicOpCode; /* +0x3c */
+} __attribute__((aligned(16)));
+
+struct defAttribFogBit {
+    defAttribNode AttribHead; /* +0x0 */
+    int ivFogColor[4]; /* +0x10 */
+    unsigned int nEnableBits; /* +0x20 */
+    unsigned int eFogMode; /* +0x24 */
+    float fFogDensity; /* +0x28 */
+    float fFogLinearStart; /* +0x2c */
+    float fFogLinearEnd; /* +0x30 */
+    float fFogIndex; /* +0x34 */
+} __attribute__((aligned(16)));
+
+struct defAttribPolygonBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    unsigned int eCullFaceMode; /* +0x14 */
+    unsigned int eFrontFaceMode; /* +0x18 */
+    unsigned int ePolygonMode[2]; /* +0x1c */
+};
+
+struct defAttribLightingBit {
+    defAttribNode AttribHead; /* +0x0 */
+    float vAmbient[4]; /* +0x10 */
+    tag_GLlight Lights[8]; /* +0x20 */
+    tag_GLmaterial Materials[2]; /* +0x3a0 */
+    unsigned int nLightBits; /* +0x440 */
+    unsigned char bLocalViewer; /* +0x444 */
+    unsigned char bLightModelTwoSide; /* +0x445 */
+    unsigned int eColorControl; /* +0x448 */
+    unsigned char bLightModelDiffuseOnly; /* +0x44c */
+    unsigned int eColorMaterialFace; /* +0x450 */
+    unsigned int eColorMaterialMode; /* +0x454 */
+    unsigned int eShadeModel; /* +0x458 */
+} __attribute__((aligned(16)));
+
+struct defAttribLineBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    int iLineFactor; /* +0x14 */
+    unsigned short nLineMask; /* +0x18 */
+    float fLineWidth; /* +0x1c */
+};
+
+struct defAttribTextureBit {
+    defAttribNode AttribHead; /* +0x0 */
+    tag_GLtexture_set TextureSet[2]; /* +0x10 */
+    unsigned int nTexGenBits; /* +0xd0 */
+    tag_GLtexture_set* pCurTexture; /* +0xd4 */
+} __attribute__((aligned(16)));
+
+struct defAttribListBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int uiListBase; /* +0x10 */
+};
+
+struct defAttribCurrentBit {
+    defAttribNode AttribHead; /* +0x0 */
+    float vacurColor[2][4]; /* +0x10 */
+    float (*pvcurColor)[4]; /* +0x30 */
+    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x34..0x3f */
+    float vcurNormal[4]; /* +0x40 */
+    float vacurTexCoords[2][4]; /* +0x50 */
+    float RasterMultiTexCoords[2][4]; /* +0x70 */
+    float (*pvcurTextCoord)[4]; /* +0x90 */
+    float (*pvRasterTexCoord)[4]; /* +0x94 */
+    unsigned int iCurTextureSet; /* +0x98 */
+    unsigned char bRasterPosValid; /* +0x9c */
+    float fRasterPos[4]; /* +0xa0 */
+    float fRasterDistance; /* +0xb0 */
+    float fRasterColor[2][4]; /* +0xb4 */
+    unsigned char bEdgeFlag; /* +0xd4 */
+} __attribute__((aligned(16)));
+
+struct defAttribTransformBit {
+    defAttribNode AttribHead; /* +0x0 */
+    float avClipPlane[6][4]; /* +0x10 */
+    unsigned int nLightBits; /* +0x70 */
+    unsigned int nClipBits; /* +0x74 */
+    unsigned int eMatrixMode; /* +0x78 */
+    int iMaxClipPlanes; /* +0x7c */
+} __attribute__((aligned(16)));
+
+struct defAttribScissorBit {
+    defAttribNode AttribHead; /* +0x0 */
+    float vScissorBox[4]; /* +0x10 */
+    unsigned int nEnableBits; /* +0x20 */
+} __attribute__((aligned(16)));
+
+struct defAttribDepthBufferBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    unsigned char eDepthWriteMask; /* +0x14 */
+};
+
+struct defAttribPixelModeBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int eBufferReadMode; /* +0x10 */
+    unsigned char bMapColor; /* +0x14 */
+    unsigned char bMapStencil; /* +0x15 */
+    int iIndexShift; /* +0x18 */
+    int iIndexOffset; /* +0x1c */
+    float fRedBias; /* +0x20 */
+    float fRedScale; /* +0x24 */
+    float fGreenBias; /* +0x28 */
+    float fGreenScale; /* +0x2c */
+    float fBlueBias; /* +0x30 */
+    float fBlueScale; /* +0x34 */
+    float fAlphaBias; /* +0x38 */
+    float fAlphaScale; /* +0x3c */
+    float fDepthBias; /* +0x40 */
+    float fDepthScale; /* +0x44 */
+    float fPixelZoomX; /* +0x48 */
+    float fPixelZoomY; /* +0x4c */
+};
+
+struct defAttribEnableBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    unsigned int nLightBits; /* +0x14 */
+    unsigned int nTextureEnableBits; /* +0x18 */
+    unsigned int nTexGenBits; /* +0x1c */
+};
+
+struct defAttribPolygonStippleBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned char aPolygonMask[128]; /* +0x10 */
+};
+
+struct defAttribViewportBit {
+    defAttribNode AttribHead; /* +0x0 */
+    float ViewPort[4]; /* +0x10 */
+    float ViewOrg[2]; /* +0x20 */
+    float DepthRange[2]; /* +0x28 */
+} __attribute__((aligned(16)));
+
+struct defAttribPointBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    float fPointSize; /* +0x14 */
+};
+
+defAttribNode* pAttribListHead;
+
 void impPS2glPushAttrib(unsigned int mask)
 {
     defAttribViewportBit* pNew;
     int EOP;
-    /* TODO: decompile from asm/... */
+
+    EOP = 1;
+    if (mask & 0x200)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribNode));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x200;
+        pNew->AttribHead.EOP = EOP;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x4000)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribColorBufferBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x4000;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribColorBufferBit*)pNew)->nEnableBits = g_PS2glContext.nEnableBits;
+        ((defAttribColorBufferBit*)pNew)->eAlphaTestFunc = g_PS2glContext.eAlphaTestFunc;
+        ((defAttribColorBufferBit*)pNew)->eBlendDstFactor = g_PS2glContext.eBlendDstFactor;
+        ((defAttribColorBufferBit*)pNew)->eBlendSrcFactor = g_PS2glContext.eBlendSrcFactor;
+        ((defAttribColorBufferBit*)pNew)->eDrawBuffer = g_PS2glContext.eDrawBuffer;
+        ((defAttribColorBufferBit*)pNew)->eLogicOpCode = g_PS2glContext.eLogicOpCode;
+        ((defAttribColorBufferBit*)pNew)->fAlphaTestRef = g_PS2glContext.fAlphaTestRef;
+        *(__int128*)((defAttribColorBufferBit*)pNew)->vColorClearValue = *(__int128*)g_PS2glContext.vColorClearValue;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x1)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribCurrentBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x1;
+        pNew->AttribHead.EOP = EOP;
+        *(__int128*)((defAttribCurrentBit*)pNew)->vacurColor[0] = *(__int128*)g_PS2glContext.vacurColor[0]; *(__int128*)((defAttribCurrentBit*)pNew)->vacurColor[1] = *(__int128*)g_PS2glContext.vacurColor[1];
+        *(__int128*)((defAttribCurrentBit*)pNew)->vcurNormal = *(__int128*)g_PS2glContext.vcurNormal;
+        *(__int128*)((defAttribCurrentBit*)pNew)->vacurTexCoords[0] = *(__int128*)g_PS2glContext.vacurTexCoords[0]; *(__int128*)((defAttribCurrentBit*)pNew)->vacurTexCoords[1] = *(__int128*)g_PS2glContext.vacurTexCoords[1];
+        *(__int128*)((defAttribCurrentBit*)pNew)->RasterMultiTexCoords[0] = *(__int128*)g_PS2glContext.RasterMultiTexCoords[0]; *(__int128*)((defAttribCurrentBit*)pNew)->RasterMultiTexCoords[1] = *(__int128*)g_PS2glContext.RasterMultiTexCoords[1];
+        ((defAttribCurrentBit*)pNew)->pvcurTextCoord = g_PS2glContext.pvcurTextCoord;
+        ((defAttribCurrentBit*)pNew)->iCurTextureSet = g_PS2glContext.iCurTextureSet;
+        ((defAttribCurrentBit*)pNew)->pvRasterTexCoord = g_PS2glContext.pvRasterTexCoord;
+        ((defAttribCurrentBit*)pNew)->iCurTextureSet = g_PS2glContext.iCurTextureSet;
+        ((defAttribCurrentBit*)pNew)->bRasterPosValid = g_PS2glContext.bRasterPosValid;
+        ((defAttribCurrentBit*)pNew)->fRasterDistance = g_PS2glContext.fRasterDistance;
+        ((defAttribCurrentBit*)pNew)->fRasterDistance = g_PS2glContext.fRasterDistance;
+        *(__int128*)((defAttribCurrentBit*)pNew)->fRasterColor[0] = *(__int128*)g_PS2glContext.fRasterColor[0]; *(__int128*)((defAttribCurrentBit*)pNew)->fRasterColor[1] = *(__int128*)g_PS2glContext.fRasterColor[1];
+        ((defAttribCurrentBit*)pNew)->bEdgeFlag = g_PS2glContext.bEdgeFlag;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x100)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribDepthBufferBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x100;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribDepthBufferBit*)pNew)->nEnableBits = g_PS2glContext.nEnableBits;
+        ((defAttribDepthBufferBit*)pNew)->eDepthWriteMask = g_PS2glContext.eDepthWriteMask;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x2000)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribEnableBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x2000;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribEnableBit*)pNew)->nEnableBits = g_PS2glContext.nEnableBits;
+        ((defAttribEnableBit*)pNew)->nLightBits = g_PS2glContext.nLightBits;
+        ((defAttribEnableBit*)pNew)->nTextureEnableBits = g_PS2glContext.nTextureEnableBits;
+        ((defAttribEnableBit*)pNew)->nTexGenBits = g_PS2glContext.pCurTexture->nTexGenBits;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x10000)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribEvalBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x10000;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribEvalBit*)pNew)->nTexGenBits = g_PS2glContext.pCurTexture->nTexGenBits;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x80)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribFogBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x80;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribFogBit*)pNew)->nEnableBits = g_PS2glContext.nEnableBits;
+        ((defAttribFogBit*)pNew)->eFogMode = g_PS2glContext.eFogMode;
+        ((defAttribFogBit*)pNew)->fFogDensity = g_PS2glContext.fFogDensity;
+        ((defAttribFogBit*)pNew)->fFogIndex = g_PS2glContext.fFogIndex;
+        ((defAttribFogBit*)pNew)->fFogLinearEnd = g_PS2glContext.fFogLinearEnd;
+        ((defAttribFogBit*)pNew)->fFogLinearStart = g_PS2glContext.fFogLinearStart;
+        *(__int128*)((defAttribFogBit*)pNew)->ivFogColor = *(__int128*)g_PS2glContext.ivFogColor;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x8000)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribNode));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x8000;
+        pNew->AttribHead.EOP = EOP;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x40)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribLightingBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x40;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribLightingBit*)pNew)->nLightBits = g_PS2glContext.nLightBits;
+        ((defAttribLightingBit*)pNew)->bLightModelDiffuseOnly = g_PS2glContext.bLightModelDiffuseOnly;
+        ((defAttribLightingBit*)pNew)->bLightModelTwoSide = g_PS2glContext.bLightModelTwoSide;
+        ((defAttribLightingBit*)pNew)->bLocalViewer = g_PS2glContext.bLocalViewer;
+        ((defAttribLightingBit*)pNew)->eColorControl = g_PS2glContext.bLocalViewer;
+        ((defAttribLightingBit*)pNew)->eColorMaterialFace = g_PS2glContext.eColorMaterialFace;
+        ((defAttribLightingBit*)pNew)->eColorMaterialMode = g_PS2glContext.eColorMaterialMode;
+        ((defAttribLightingBit*)pNew)->eShadeModel = g_PS2glContext.eShadeModel;
+        memcpy(((defAttribLightingBit*)pNew)->Lights, g_PS2glContext.Lights, sizeof(g_PS2glContext.Lights));
+        memcpy(((defAttribLightingBit*)pNew)->Materials, g_PS2glContext.Materials, sizeof(g_PS2glContext.Materials));
+        *(__int128*)((defAttribLightingBit*)pNew)->vAmbient = *(__int128*)g_PS2glContext.vAmbient;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x4)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribLineBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x4;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribLineBit*)pNew)->nEnableBits = g_PS2glContext.nEnableBits;
+        ((defAttribLineBit*)pNew)->fLineWidth = g_PS2glContext.fLineWidth;
+        ((defAttribLineBit*)pNew)->iLineFactor = g_PS2glContext.iLineFactor;
+        ((defAttribLineBit*)pNew)->nLineMask = g_PS2glContext.nLineMask;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x20000)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribListBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x20000;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribListBit*)pNew)->uiListBase = g_PS2glContext.uiListBase;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x20)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribPixelModeBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x20;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribPixelModeBit*)pNew)->eBufferReadMode = g_PS2glContext.eBufferReadMode;
+        ((defAttribPixelModeBit*)pNew)->bMapColor = g_PS2glContext.bMapColor;
+        ((defAttribPixelModeBit*)pNew)->bMapStencil = g_PS2glContext.bMapStencil;
+        ((defAttribPixelModeBit*)pNew)->iIndexShift = g_PS2glContext.iIndexShift;
+        ((defAttribPixelModeBit*)pNew)->iIndexOffset = g_PS2glContext.iIndexOffset;
+        ((defAttribPixelModeBit*)pNew)->fRedBias = g_PS2glContext.fRedBias;
+        ((defAttribPixelModeBit*)pNew)->fRedScale = g_PS2glContext.fRedScale;
+        ((defAttribPixelModeBit*)pNew)->fGreenBias = g_PS2glContext.fGreenBias;
+        ((defAttribPixelModeBit*)pNew)->fGreenScale = g_PS2glContext.fGreenScale;
+        ((defAttribPixelModeBit*)pNew)->fBlueBias = g_PS2glContext.fBlueBias;
+        ((defAttribPixelModeBit*)pNew)->fBlueScale = g_PS2glContext.fBlueScale;
+        ((defAttribPixelModeBit*)pNew)->fAlphaBias = g_PS2glContext.fAlphaBias;
+        ((defAttribPixelModeBit*)pNew)->fAlphaScale = g_PS2glContext.fAlphaScale;
+        ((defAttribPixelModeBit*)pNew)->fDepthBias = g_PS2glContext.fDepthBias;
+        ((defAttribPixelModeBit*)pNew)->fDepthScale = g_PS2glContext.fDepthScale;
+        ((defAttribPixelModeBit*)pNew)->fPixelZoomX = g_PS2glContext.fPixelZoomX;
+        ((defAttribPixelModeBit*)pNew)->fPixelZoomY = g_PS2glContext.fPixelZoomY;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x2)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribPointBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x2;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribPointBit*)pNew)->nEnableBits = g_PS2glContext.nEnableBits;
+        ((defAttribPointBit*)pNew)->fPointSize = g_PS2glContext.fPointSize;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x8)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribPolygonBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x8;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribPolygonBit*)pNew)->nEnableBits = g_PS2glContext.nEnableBits;
+        ((defAttribPolygonBit*)pNew)->eCullFaceMode = g_PS2glContext.eCullFaceMode;
+        ((defAttribPolygonBit*)pNew)->eFrontFaceMode = g_PS2glContext.eCullFaceMode;
+        ((defAttribPolygonBit*)pNew)->ePolygonMode[0] = g_PS2glContext.ePolygonMode[0];
+        ((defAttribPolygonBit*)pNew)->ePolygonMode[1] = g_PS2glContext.ePolygonMode[1];
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x10)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribPolygonStippleBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x10;
+        pNew->AttribHead.EOP = EOP;
+        memcpy(((defAttribPolygonStippleBit*)pNew)->aPolygonMask, g_PS2glContext.aPolygonMask, sizeof(g_PS2glContext.aPolygonMask));
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x80000)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribScissorBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x80000;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribScissorBit*)pNew)->nEnableBits = g_PS2glContext.nEnableBits;
+        *(__int128*)((defAttribScissorBit*)pNew)->vScissorBox = *(__int128*)g_PS2glContext.vScissorBox;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x400)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribNode));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x400;
+        pNew->AttribHead.EOP = EOP;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x40000)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribTextureBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x40000;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribTextureBit*)pNew)->nTexGenBits = g_PS2glContext.pCurTexture->nTexGenBits;
+        ((defAttribTextureBit*)pNew)->pCurTexture = g_PS2glContext.pCurTexture;
+        memcpy(((defAttribTextureBit*)pNew)->TextureSet, g_PS2glContext.TextureSet, sizeof(g_PS2glContext.TextureSet));
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x1000)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribTransformBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x1000;
+        pNew->AttribHead.EOP = EOP;
+        ((defAttribTransformBit*)pNew)->nLightBits = g_PS2glContext.nLightBits;
+        *(__int128*)((defAttribTransformBit*)pNew)->avClipPlane[0] = *(__int128*)g_PS2glContext.avClipPlane[0]; *(__int128*)((defAttribTransformBit*)pNew)->avClipPlane[1] = *(__int128*)g_PS2glContext.avClipPlane[1]; *(__int128*)((defAttribTransformBit*)pNew)->avClipPlane[2] = *(__int128*)g_PS2glContext.avClipPlane[2]; *(__int128*)((defAttribTransformBit*)pNew)->avClipPlane[3] = *(__int128*)g_PS2glContext.avClipPlane[3]; *(__int128*)((defAttribTransformBit*)pNew)->avClipPlane[4] = *(__int128*)g_PS2glContext.avClipPlane[4]; *(__int128*)((defAttribTransformBit*)pNew)->avClipPlane[5] = *(__int128*)g_PS2glContext.avClipPlane[5];
+        ((defAttribTransformBit*)pNew)->nClipBits = g_PS2glContext.nClipBits;
+        ((defAttribTransformBit*)pNew)->eMatrixMode = g_PS2glContext.eMatrixMode;
+        ((defAttribTransformBit*)pNew)->iMaxClipPlanes = g_PS2glContext.iMaxClipPlanes;
+        if (EOP)
+            EOP = 0;
+    }
+    if (mask & 0x800)
+    {
+        pNew = (defAttribViewportBit*)PS2glAllocator(sizeof(defAttribViewportBit));
+        pNew->AttribHead.pNext = pAttribListHead;
+        pAttribListHead = (defAttribNode*)pNew;
+        pNew->AttribHead.iAttribType = 0x800;
+        pNew->AttribHead.EOP = EOP;
+        pNew->DepthRange[0] = g_PS2glContext.DepthRange[0];
+        pNew->DepthRange[1] = g_PS2glContext.DepthRange[1];
+        pNew->ViewOrg[0] = g_PS2glContext.ViewOrg[0];
+        pNew->ViewOrg[1] = g_PS2glContext.ViewOrg[1];
+        *(__int128*)pNew->ViewPort = *(__int128*)g_PS2glContext.ViewPort;
+    }
 }

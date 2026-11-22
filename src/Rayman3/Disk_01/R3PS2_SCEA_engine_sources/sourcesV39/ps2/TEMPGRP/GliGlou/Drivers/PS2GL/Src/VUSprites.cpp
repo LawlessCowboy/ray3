@@ -4730,24 +4730,130 @@ void CSpriteController::Sprite2DWithUV(GLD_tdstViewportAttributes_* _p_stViewpor
 
 void CSpriteController::Icon2D_Rotate_Percent_and_UVs(GLD_tdstViewportAttributes_* p_stViewport, float xXMin, float xXMax, float xYMin, float xYMax, float xU1, float xU2, float xV1, float xV2, float xAngle, GLI_tdstMaterial_* hMaterial)
 {
-    float fYm;
-    float fXm;
-    float fYc;
-    float fYs;
-    float fXs;
-    float fXc;
-    float fSin;
-    float fCos;
-    float fADC;
-    int Alpha;
-    float (*pV)[4];
-    unsigned int* pC;
-    unsigned int VMax;
-    unsigned int VMin;
-    unsigned int UMax;
-    unsigned int UMin;
     unsigned int Color;
-    /* TODO: decompile from asm/... */
+    unsigned int UMin;
+    unsigned int UMax;
+    unsigned int VMin;
+    unsigned int VMax;
+    unsigned int* pC;
+    float (*pV)[4];
+    int Alpha;
+    float fADC;
+    float fCos;
+    float fSin;
+    float fXc;
+    float fXs;
+    float fYs;
+    float fYc;
+    float fXm;
+    float fYm;
+
+    *(int*)&fADC = 0x8000;
+
+    if (!StartSpriteList(hMaterial, 5, 4)) return;
+
+    Alpha = (int)(128.0f * GLI_BIG_GLOBALS_xGlobalAlpha);
+    if (g_bDrawingBlackFrame)
+    {
+        Color = Alpha << 24;
+    }
+    else if (g_GLI_bForceAAAColor)
+    {
+        Color = (Alpha << 24) | (((int)(127.0f * g_GLI_ForcedAAAColor[2])) << 16) | (((int)(127.0f * g_GLI_ForcedAAAColor[1])) << 8) | ((int)(127.0f * g_GLI_ForcedAAAColor[0]));
+    }
+    else
+    {
+        Color = 0x808080 | (Alpha << 24);
+    }
+
+    pC = (unsigned int*)m_CurrentVC;
+    pC[0] = pC[1] = pC[2] = pC[3] = Color;
+    m_CurrentVC += 16;
+
+    UMin = (int)(4096.0f * xU1);
+    UMax = (int)(4096.0f * xU2);
+    VMin = (int)(4096.0f - 4096.0f * xV1);
+    VMax = (int)(4096.0f - 4096.0f * xV2);
+
+    pC = (unsigned int*)m_CurrentVT;
+    pC[0] = (VMin << 16) | UMin;
+    pC[1] = (VMin << 16) | UMax;
+    pC[2] = (VMax << 16) | UMin;
+    pC[3] = (VMax << 16) | UMax;
+    m_CurrentVT += 16;
+
+    pV = m_CurrentVP;
+
+    if (xAngle == 0.0f)
+    {
+        pV[0][0] = xXMin;
+        pV[0][1] = xYMin;
+        pV[0][2] = 1.0f;
+        pV[0][3] = fADC;
+
+        pV[1][0] = xXMax;
+        pV[1][1] = xYMin;
+        pV[1][2] = 1.0f;
+        pV[1][3] = fADC;
+
+        pV[2][0] = xXMin;
+        pV[2][1] = xYMax;
+        pV[2][2] = 1.0f;
+        pV[2][3] = 1.0f;
+
+        pV[3][0] = xXMax;
+        pV[3][1] = xYMax;
+        pV[3][2] = 1.0f;
+        pV[3][3] = 1.0f;
+    }
+    else
+    {
+        fCos = cosf(xAngle);
+        fSin = sinf(xAngle);
+
+        xXMin *= 6.4f;
+        xYMin *= 4.8f;
+        xXMax *= 6.4f;
+        xYMax *= 4.8f;
+
+        fXm = 0.5f * (xXMax + xXMin);
+        fYm = 0.5f * (xYMax + xYMin);
+
+        fXc = xXMax - fXm;
+        fYc = xYMax - fYm;
+
+        fXs = fXc * fSin;
+        fYs = -fYc * fSin;
+
+        fXc *= fCos;
+        fYc *= fCos;
+
+        pV[0][0] = 0.15625f * (fXm - fXc - fYs);
+        /* Permuter-found: re-spelling fYm's expression here (CSE'd back to
+         * fYm) gives retail's FPR allocation. */
+        pV[0][1] = 0.20833333f * (0.5f * (xYMax + xYMin) - fXs - fYc);
+        pV[0][2] = 1.0f;
+        pV[0][3] = fADC;
+
+        pV[1][0] = 0.15625f * (fXm + fXc - fYs);
+        pV[1][1] = 0.20833333f * (fYm + fXs - fYc);
+        pV[1][2] = 1.0f;
+        pV[1][3] = fADC;
+
+        pV[2][0] = 0.15625f * (fXm - fXc + fYs);
+        pV[2][1] = 0.20833333f * (fYm - fXs + fYc);
+        pV[2][2] = 1.0f;
+        pV[2][3] = 1.0f;
+
+        pV[3][0] = 0.15625f * (fXm + fXc + fYs);
+        pV[3][1] = 0.20833333f * (fYm + fXs + fYc);
+        pV[3][2] = 1.0f;
+        pV[3][3] = 1.0f;
+    }
+
+    m_CurrentVP += 4;
+
+    m_NbVertices += 4;
 }
 
 void CSpriteController::Icon2D_Percent(GLD_tdstViewportAttributes_* p_stViewport, float xXMin, float xYMin, float xXMax, float xYMax, GLI_tdstMaterial_* hMaterial)

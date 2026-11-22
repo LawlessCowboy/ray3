@@ -1341,15 +1341,15 @@ void MEC_fn_vAdjustScaleData(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation
 unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacle, DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* p_stSupObj, MAT_tdstTransformation_* p_stStartPosition, MAT_tdstTransformation_* p_stEndPosition, unsigned char bBackFace)
 {
     unsigned char bCollisionOk;
-    int lNbHandObstacle;
+    int lCounter;
     unsigned char bWaterFace;
+    DNM_stMecObstacle* p_stTmpObstacle;
+    int lNbHandObstacle;
     unsigned char bObstacleOk;
     MTH3D_tdstVector_ stMove;
     MTH3D_tdstVector_ stY;
     MTH3D_tdstVector_ stTmpHandVector;
     DNM_stMecObstacle stHandObstacle;
-    DNM_stMecObstacle* p_stTmpObstacle;
-    int lCounter;
 
     bCollisionOk = 0;
     bWaterFace = 0;

@@ -3425,10 +3425,52 @@ void GLI_vReinitViewport(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern void PS2glColor4f(float red, float green, float blue, float alpha);
+extern void PS2glVertex2f(float x, float y);
+
 void TakeCareOfCinemascopePS2(void)
 {
     float Height;
-    /* TODO: decompile from asm/... */
+
+    if (g_bCinemascopeOn) {
+        Height = (100 - g_a2_ulSize[1]) / 2;
+
+        PS2glMatrixMode(0x1701);
+        PS2glLoadIdentity();
+        PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+        PS2glMatrixMode(0x1700);
+        PS2glLoadIdentity();
+
+        g_PS2glContext.nTextureEnableBits &= g_PS2glContext.iCurTextureSet == 0 ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nLightBits &= ~0x400;
+        g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+
+        PS2glBlendFunc(0x302, 0x303);
+
+        PS2glBegin(4);
+        PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
+
+        PS2glVertex2f(0.0f, 0.0f);
+        PS2glVertex2f(100.0f, Height);
+        PS2glVertex2f(100.0f, 0.0f);
+
+        PS2glVertex2f(0.0f, 0.0f);
+        PS2glVertex2f(0.0f, Height);
+        PS2glVertex2f(100.0f, Height);
+
+        PS2glVertex2f(0.0f, 100.0f);
+        PS2glVertex2f(100.0f, 100.0f);
+        PS2glVertex2f(100.0f, Height = 100.0f - Height);
+
+        PS2glVertex2f(0.0f, 100.0f);
+        PS2glVertex2f(100.0f, Height);
+        PS2glVertex2f(0.0f, Height);
+
+        PS2glEnd();
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_draw.c lines 1032–1117 */
@@ -4326,10 +4368,112 @@ void GLI_vDisplayAllShadows(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+void CHEAP_DisplayAllSDLs(int bTransparent);
+void GrassFx_vProcessAndDisplay(void);
+void GLI_vDrawAllActors(unsigned int bTransparent);
+void WaterFx_vProcessAndDisplay(int bTransparent);
+void GLI_vSetOptimizedSDC(int flag);
+void FireFx_vProcess(void);
+void FireFx_vDisplay(void);
+void GT3_DisplayAllReflections(void);
+void DrawAllIndexedSprites(void);
+void GLI_vDisplayAllTransparentUnoptimizedMapElements(void);
+void GLI_vDisplayAllTransparentSpriteGens(void);
+void CHEAP_DisplayAllAuras(void);
+void PS2glReinitAfterSDLs(void);
+void DisplayAllUnOptChar(void);
+
+/* Retail writes COP0 register 24 (mtc0 zero, $24) around the draw passes;
+ * C cannot express it. Spelled with the R5900 alias mtbpc, MWCC schedules it
+ * like an ordinary instruction (delay slots, hazard nop) as retail did. */
+inline void GLI_vClearCop0Register24(void)
+{
+    asm volatile { mtbpc zero }
+}
+
+inline void GLI_vDrawAllDMADL(void)
+{
+    int i;
+    GLI_vSetOptimizedSDC(1);
+    for (i = 0; i < GLI_g_ListOfDMADL_Current; i++)
+        SDL_Draw(GLI_g_ListOfDMADL[i]);
+    GLI_g_ListOfDMADL_Current = 0;
+    GLI_vSetOptimizedSDC(0);
+}
+
 void GLI_DRV_SendAllTransparentEITs(void)
 {
     unsigned char zTst;
-    /* TODO: decompile from asm/... */
+
+    CHEAP_DisplayAllSDLs(0);
+
+    GrassFx_vProcessAndDisplay();
+
+    if (!SCT_g_DrawingMirrored)
+    {
+        GLI_vClearCop0Register24();
+        DisplayShadowVolumes();
+        GLI_vClearCop0Register24();
+    }
+
+    GLI_vClearCop0Register24();
+    GLI_vDrawAllActors(0);
+    GLI_vClearCop0Register24();
+
+    WaterFx_vProcessAndDisplay(0);
+
+    GLI_g_NbTransparentElements = 0;
+
+    GLI_g_HasLightMap = 0;
+
+    GLI_vClearCop0Register24();
+    GLI_vClearCop0Register24();
+    GLI_vDrawAllDMADL();
+    GLI_vClearCop0Register24();
+    GLI_vClearCop0Register24();
+
+    if (!SCT_g_DrawingMirrored)
+    {
+        FireFx_vProcess();
+        FireFx_vDisplay();
+    }
+
+    GT3_DisplayAllReflections();
+
+    CHEAP_DisplayAllSDLs(1);
+
+    GLI_vDisplayAllShadows();
+
+    WaterFx_vProcessAndDisplay(1);
+
+    DrawAllIndexedSprites();
+
+    GLI_vDisplayAllTransparentUnoptimizedMapElements();
+
+    GLI_vDisplayAllTransparentSpriteGens();
+
+    CHEAP_DisplayAllAuras();
+
+    GLI_DRV_vSetCommonGLRenderStates();
+
+    GLI_vClearCop0Register24();
+    GLI_vDrawAllActors(1);
+    GLI_vClearCop0Register24();
+
+    PS2glReinitAfterSDLs();
+
+    DisplayAllUnOptChar();
+
+    PS2glDepthMask(0);
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    { unsigned int m; int t; if (g_PS2glContext.iCurTextureSet == 0) m = ~2; else m = ~0x200; g_PS2glContext.nTextureEnableBits &= m; if (g_PS2glContext.nTextureEnableBits & 0xF) t = 1; else t = 0; g_gsContext.PRMODE.TME = t; } g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glColorMask(1, 1, 1, 0);
+    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    GLI_vClearSendMatStates();
+
+    g_PS2glContext.nEnableBits |= 0x800; zTst = 1; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+
+    GLI_vClearSendMatStates();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_draw.c lines 1751–1959 */

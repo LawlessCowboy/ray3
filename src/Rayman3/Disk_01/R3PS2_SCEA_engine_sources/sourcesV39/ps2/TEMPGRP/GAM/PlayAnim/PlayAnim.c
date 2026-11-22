@@ -3643,6 +3643,9 @@ int PLA_fn_bTestCurrentAction(HIE_tdstSuperObject_* p_stSuperObject, tdstState_*
     return h_FirstStateOfAction == p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_FirstStateOfAction;
 }
 
+#define MTH3D_M_vCopyVector(_VDst, _VSrc) \
+    { ((int*)(_VDst))[0] = ((int*)(_VSrc))[0]; ((int*)(_VDst))[1] = ((int*)(_VSrc))[1]; ((int*)(_VDst))[2] = ((int*)(_VSrc))[2]; }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\PlayAnim.c lines 2896–2985 */
 /* addr: 0x002759d0  size: 1452 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3721,17 +3724,91 @@ int PLA_fn_bTestCurrentAction(HIE_tdstSuperObject_* p_stSuperObject, tdstState_*
  */
 MTH3D_tdstVector_* PLA_fn_stGetLinearSpeedVector(HIE_tdstSuperObject_* p_stSuperObject, float xLastFrame)
 {
-    float xInvFramePassed;
+    int i;
+    tdst3dData_* h_Current3dData;
+    tdstAnim3d_* p_stCurrentAnim;
+    short wLastFrame;
     int iFramePassed;
-    MTH3D_tdstVector_ stCopy;
+    static MTH3D_tdstVector_ stSpeedVector;
     MTH3D_tdstVector_* p_stVector;
     float xRatio;
-    short wLastFrame;
-    int i;
-    tdstAnim3d_* p_stCurrentAnim;
-    tdst3dData_* h_Current3dData;
-    MTH3D_tdstVector_ stSpeedVector;
-    /* TODO: decompile from asm/... */
+    float xInvFramePassed;
+
+    wLastFrame = (short)xLastFrame;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+
+    p_stCurrentAnim = h_Current3dData->h_CurrentState->p_stAnim;
+
+    if (p_stCurrentAnim != NULL)
+    {
+        if (h_Current3dData->bDiscreetSpeed)
+        {
+            stSpeedVector.xX = 0.0f; stSpeedVector.xY = 0.0f; stSpeedVector.xZ = 0.0f;
+
+            for (i = wLastFrame + 2; i <= (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame); i++)
+            {
+                p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)i);
+                if (p_stVector != NULL)
+                {
+                    stSpeedVector.xX = stSpeedVector.xX + p_stVector->xX; stSpeedVector.xY = stSpeedVector.xY + p_stVector->xY; stSpeedVector.xZ = stSpeedVector.xZ + p_stVector->xZ;
+                }
+            }
+
+            p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)(wLastFrame + 1));
+            xRatio = 1.0f - (xLastFrame - (float)wLastFrame);
+            if (p_stVector != NULL && xRatio > 0.0f)
+            {
+                MTH3D_tdstVector_ stCopy;
+                MTH3D_M_vCopyVector(&stCopy, p_stVector);
+                stCopy.xX = xRatio * stCopy.xX; stCopy.xY = xRatio * stCopy.xY; stCopy.xZ = xRatio * stCopy.xZ;
+                stSpeedVector.xX = stSpeedVector.xX + stCopy.xX; stSpeedVector.xY = stSpeedVector.xY + stCopy.xY; stSpeedVector.xZ = stSpeedVector.xZ + stCopy.xZ;
+            }
+
+            p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)((unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame) + 1));
+            xRatio = h_Current3dData->xCurrentFrame - (float)(unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame);
+            if (p_stVector != NULL && xRatio > 0.0f)
+            {
+                MTH3D_tdstVector_ stCopy;
+                MTH3D_M_vCopyVector(&stCopy, p_stVector);
+                stCopy.xX = xRatio * stCopy.xX; stCopy.xY = xRatio * stCopy.xY; stCopy.xZ = xRatio * stCopy.xZ;
+                stSpeedVector.xX = stSpeedVector.xX + stCopy.xX; stSpeedVector.xY = stSpeedVector.xY + stCopy.xY; stSpeedVector.xZ = stSpeedVector.xZ + stCopy.xZ;
+            }
+
+            xInvFramePassed = 1.0f / ((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 1000.0f);
+            stSpeedVector.xX = xInvFramePassed * stSpeedVector.xX; stSpeedVector.xY = xInvFramePassed * stSpeedVector.xY; stSpeedVector.xZ = xInvFramePassed * stSpeedVector.xZ;
+        }
+        else
+        {
+            iFramePassed = 1;
+            p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame));
+            if (p_stVector != NULL)
+            {
+                MTH3D_M_vCopyVector(&stSpeedVector, p_stVector);
+            }
+            else
+            {
+                stSpeedVector.xX = 0.0f; stSpeedVector.xY = 0.0f; stSpeedVector.xZ = 0.0f;
+            }
+
+            for (i = wLastFrame + 1; i < (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame); i++, iFramePassed++)
+            {
+                p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)i);
+                if (p_stVector != NULL)
+                {
+                    stSpeedVector.xX = stSpeedVector.xX + p_stVector->xX; stSpeedVector.xY = stSpeedVector.xY + p_stVector->xY; stSpeedVector.xZ = stSpeedVector.xZ + p_stVector->xZ;
+                }
+            }
+
+            xInvFramePassed = 1.0f / (float)iFramePassed;
+            stSpeedVector.xX = xInvFramePassed * stSpeedVector.xX; stSpeedVector.xY = xInvFramePassed * stSpeedVector.xY; stSpeedVector.xZ = xInvFramePassed * stSpeedVector.xZ;
+
+            stSpeedVector.xX = stSpeedVector.xX * (float)h_Current3dData->ucFrameRate; stSpeedVector.xY = stSpeedVector.xY * (float)h_Current3dData->ucFrameRate; stSpeedVector.xZ = stSpeedVector.xZ * (float)h_Current3dData->ucFrameRate;
+        }
+        return &stSpeedVector;
+    }
+
+    return NULL;
 }
 
 /* PS2 MTH matrix helpers: the dot products use the R5900 accumulator ops
@@ -3752,8 +3829,6 @@ inline float MTH3D_M_xDotRow(float _xA0, float _xB0, float _xA1, float _xB1, flo
     { (_VDst)->xX = MTH3D_M_xDotRow((_M)->stCol_0.xX, (_VSrc)->xX, (_M)->stCol_1.xX, (_VSrc)->xY, (_M)->stCol_2.xX, (_VSrc)->xZ); \
       (_VDst)->xY = MTH3D_M_xDotRow((_M)->stCol_0.xY, (_VSrc)->xX, (_M)->stCol_1.xY, (_VSrc)->xY, (_M)->stCol_2.xY, (_VSrc)->xZ); \
       (_VDst)->xZ = MTH3D_M_xDotRow((_M)->stCol_0.xZ, (_VSrc)->xX, (_M)->stCol_1.xZ, (_VSrc)->xY, (_M)->stCol_2.xZ, (_VSrc)->xZ); }
-#define MTH3D_M_vCopyVector(_VDst, _VSrc) \
-    { ((int*)(_VDst))[0] = ((int*)(_VSrc))[0]; ((int*)(_VDst))[1] = ((int*)(_VSrc))[1]; ((int*)(_VDst))[2] = ((int*)(_VSrc))[2]; }
 #define MTH3D_M_vCopyMatrix(_MDst, _MSrc) \
     { MTH3D_M_vCopyVector(&(_MDst)->stCol_0, &(_MSrc)->stCol_0); \
       MTH3D_M_vCopyVector(&(_MDst)->stCol_1, &(_MSrc)->stCol_1); \

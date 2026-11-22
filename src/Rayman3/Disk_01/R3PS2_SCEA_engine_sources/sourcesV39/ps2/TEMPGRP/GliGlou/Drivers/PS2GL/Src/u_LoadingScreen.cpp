@@ -1704,10 +1704,10 @@ void LS_Process(void* pData)
 void LS_FinallyIThinkIOnlyHaveThisSizeLeftToLoad(int SizeLeft)
 {
     float Percent;
-    Percent = 2.0f * (float)(g_ProgressSizeHaveRead / 2) / (2.0f * (float)(g_ProgressSizeToRead / 2));
+    Percent = (float)g_ProgressSizeHaveRead / (float)g_ProgressSizeToRead;
     if (Percent > 0.99f)
         Percent = 0.99f;
-    if (Percent < 0.01f)
+    else if (Percent < 0.01f)
         Percent = 0.01f;
     g_ProgressSizeToRead = (int)((float)SizeLeft / (1.0f - Percent));
     g_ProgressSizeHaveRead = g_ProgressSizeToRead - SizeLeft;

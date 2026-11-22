@@ -637,15 +637,110 @@ unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVe
  */
 unsigned char INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, float* _p_xT)
 {
-    unsigned char bWithxT;
-    unsigned char bResult;
-    MTH3D_tdstVector_ stVertex2;
-    float* p_xT;
-    float xT;
-    unsigned int ulExploredPlan;
-    unsigned int ulVertex2Test;
     unsigned int ulVertex1Test;
-    /* TODO: decompile from asm/... */
+    unsigned int ulVertex2Test;
+    unsigned int ulExploredPlan;
+    float xT;
+    float* p_xT;
+    MTH3D_tdstVector_ stVertex2;
+    unsigned char bResult;
+    unsigned char bWithxT;
+
+    if (_p_xT == NULL) {
+        bWithxT = 0;
+        p_xT = &xT;
+    } else {
+        p_xT = _p_xT;
+        bWithxT = 1;
+    }
+
+    ulVertex1Test = INT_fn_ulGetPositionPointWithBox(p_stVertex1, p_stMinPoint, p_stMaxPoint);
+    if (ulVertex1Test == 0) {
+        *p_xT = 0.0f;
+        return 1;
+    }
+
+    stVertex2.xX = p_stVertex1->xX + p_stVect12->xX;
+    stVertex2.xY = p_stVertex1->xY + p_stVect12->xY;
+    stVertex2.xZ = p_stVertex1->xZ + p_stVect12->xZ;
+    ulVertex2Test = INT_fn_ulGetPositionPointWithBox(&stVertex2, p_stMinPoint, p_stMaxPoint);
+    if (ulVertex2Test == 0) {
+        *p_xT = 1.0f;
+        return 1;
+    }
+
+    if (ulVertex1Test & ulVertex2Test)
+        return 0;
+
+    ulExploredPlan = ulVertex1Test | ulVertex2Test;
+    if (!(ulExploredPlan & 0x0F)) {
+        if (!bWithxT)
+            return 1;
+        if (ulVertex1Test & 0x10)
+            *p_xT = p_stMinPoint->xZ - p_stVertex1->xZ;
+        else
+            *p_xT = p_stMaxPoint->xZ - p_stVertex1->xZ;
+        *p_xT /= p_stVect12->xZ;
+        return 1;
+    }
+    if (!(ulExploredPlan & 0x33)) {
+        if (!bWithxT)
+            return 1;
+        if (ulVertex1Test & 0x04)
+            *p_xT = p_stMinPoint->xY - p_stVertex1->xY;
+        else
+            *p_xT = p_stMaxPoint->xY - p_stVertex1->xY;
+        *p_xT /= p_stVect12->xY;
+        return 1;
+    }
+    if (!(ulExploredPlan & 0x3C)) {
+        if (!bWithxT)
+            return 1;
+        if (ulVertex1Test & 0x01)
+            *p_xT = p_stMinPoint->xX - p_stVertex1->xX;
+        else
+            *p_xT = p_stMaxPoint->xX - p_stVertex1->xX;
+        *p_xT /= p_stVect12->xX;
+        return 1;
+    }
+
+    if (ulVertex1Test & 0x01) {
+        *p_xT = p_stMinPoint->xX - p_stVertex1->xX;
+        *p_xT /= p_stVect12->xX;
+        if ((bResult = ucPlaneCrossingdetect(p_stVertex1, p_stVect12, p_stMinPoint, p_stMaxPoint, *p_xT, 'X')) < 2)
+            return bResult;
+    }
+    if (ulVertex1Test & 0x02) {
+        *p_xT = p_stMaxPoint->xX - p_stVertex1->xX;
+        *p_xT /= p_stVect12->xX;
+        if ((bResult = ucPlaneCrossingdetect(p_stVertex1, p_stVect12, p_stMinPoint, p_stMaxPoint, *p_xT, 'X')) < 2)
+            return bResult;
+    }
+    if (ulVertex1Test & 0x04) {
+        *p_xT = p_stMinPoint->xY - p_stVertex1->xY;
+        *p_xT /= p_stVect12->xY;
+        if ((bResult = ucPlaneCrossingdetect(p_stVertex1, p_stVect12, p_stMinPoint, p_stMaxPoint, *p_xT, 'Y')) < 2)
+            return bResult;
+    }
+    if (ulVertex1Test & 0x08) {
+        *p_xT = p_stMaxPoint->xY - p_stVertex1->xY;
+        *p_xT /= p_stVect12->xY;
+        if ((bResult = ucPlaneCrossingdetect(p_stVertex1, p_stVect12, p_stMinPoint, p_stMaxPoint, *p_xT, 'Y')) < 2)
+            return bResult;
+    }
+    if (ulVertex1Test & 0x10) {
+        *p_xT = p_stMinPoint->xZ - p_stVertex1->xZ;
+        *p_xT /= p_stVect12->xZ;
+        if ((bResult = ucPlaneCrossingdetect(p_stVertex1, p_stVect12, p_stMinPoint, p_stMaxPoint, *p_xT, 'Z')) < 2)
+            return bResult;
+    }
+    if (ulVertex1Test & 0x20) {
+        *p_xT = p_stMaxPoint->xZ - p_stVertex1->xZ;
+        *p_xT /= p_stVect12->xZ;
+        if ((bResult = ucPlaneCrossingdetect(p_stVertex1, p_stVect12, p_stMinPoint, p_stMaxPoint, *p_xT, 'Z')) < 2)
+            return bResult;
+    }
+    return 0;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\Inters.c lines 962–1033 */
@@ -820,7 +915,45 @@ unsigned char INT_fn_bGetPointInTriangle(MTH3D_tdstVector_* p_stPoint, MTH3D_tds
 unsigned char INT_fn_bFastRejectIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3)
 {
     unsigned char bGreaterZero;
-    /* TODO: decompile from asm/... */
+    float xSegment;
+    float xTriangle;
+    MTH3D_tdstVector_ stVertexB;
+
+    stVertexB.xX = p_stVertexA->xX + p_stVectAB->xX;
+    stVertexB.xY = p_stVertexA->xY + p_stVectAB->xY;
+    stVertexB.xZ = p_stVertexA->xZ + p_stVectAB->xZ;
+
+    bGreaterZero = p_stVectAB->xX > 0.0f;
+    xSegment = bGreaterZero ? p_stVertexA->xX : stVertexB.xX;
+    xTriangle = ((p_stVertex1->xX > p_stVertex2->xX && p_stVertex1->xX > p_stVertex3->xX) ? p_stVertex1->xX : (p_stVertex2->xX > p_stVertex3->xX ? p_stVertex2->xX : p_stVertex3->xX));
+    if (xTriangle < xSegment)
+        return 0;
+    xSegment = bGreaterZero ? stVertexB.xX : p_stVertexA->xX;
+    xTriangle = ((p_stVertex1->xX < p_stVertex2->xX && p_stVertex1->xX < p_stVertex3->xX) ? p_stVertex1->xX : (p_stVertex2->xX < p_stVertex3->xX ? p_stVertex2->xX : p_stVertex3->xX));
+    if (xSegment < xTriangle)
+        return 0;
+
+    bGreaterZero = p_stVectAB->xY > 0.0f;
+    xSegment = bGreaterZero ? p_stVertexA->xY : stVertexB.xY;
+    xTriangle = ((p_stVertex1->xY > p_stVertex2->xY && p_stVertex1->xY > p_stVertex3->xY) ? p_stVertex1->xY : (p_stVertex2->xY > p_stVertex3->xY ? p_stVertex2->xY : p_stVertex3->xY));
+    if (xTriangle < xSegment)
+        return 0;
+    xSegment = bGreaterZero ? stVertexB.xY : p_stVertexA->xY;
+    xTriangle = ((p_stVertex1->xY < p_stVertex2->xY && p_stVertex1->xY < p_stVertex3->xY) ? p_stVertex1->xY : (p_stVertex2->xY < p_stVertex3->xY ? p_stVertex2->xY : p_stVertex3->xY));
+    if (xSegment < xTriangle)
+        return 0;
+
+    bGreaterZero = p_stVectAB->xZ > 0.0f;
+    xSegment = bGreaterZero ? p_stVertexA->xZ : stVertexB.xZ;
+    xTriangle = ((p_stVertex1->xZ > p_stVertex2->xZ && p_stVertex1->xZ > p_stVertex3->xZ) ? p_stVertex1->xZ : (p_stVertex2->xZ > p_stVertex3->xZ ? p_stVertex2->xZ : p_stVertex3->xZ));
+    if (xTriangle < xSegment)
+        return 0;
+    xSegment = bGreaterZero ? stVertexB.xZ : p_stVertexA->xZ;
+    xTriangle = ((p_stVertex1->xZ < p_stVertex2->xZ && p_stVertex1->xZ < p_stVertex3->xZ) ? p_stVertex1->xZ : (p_stVertex2->xZ < p_stVertex3->xZ ? p_stVertex2->xZ : p_stVertex3->xZ));
+    if (xSegment < xTriangle)
+        return 0;
+
+    return 1;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\Inters.c lines 1154–1199 */
@@ -1458,12 +1591,112 @@ unsigned char INT_fn_bIntersectSegmentWithCylinder(MTH3D_tdstVector_* p_stVertex
     unsigned char bGreaterZero2;
     unsigned char bGreaterZero1;
     float xTmp;
-    float xT2;
     float xT1;
+    float xT2;
     float xB;
     float xM;
     float xTLine;
-    /* TODO: decompile from asm/... */
+    float xA;
+    float xC;
+    float xInvNorm;
+    float xDotV12;
+    float xDotV1A;
+    MTH3D_tdstVector_ stVertex2;
+    MTH3D_tdstVector_ stVertexB;
+    MTH3D_tdstVector_ stW;
+
+    stVertex2.xX = p_stVertex1->xX + p_stVect12->xX; stVertex2.xY = p_stVertex1->xY + p_stVect12->xY; stVertex2.xZ = p_stVertex1->xZ + p_stVect12->xZ;
+    stVertexB.xX = p_stVertexA->xX + p_stVectAB->xX; stVertexB.xY = p_stVertexA->xY + p_stVectAB->xY; stVertexB.xZ = p_stVertexA->xZ + p_stVectAB->xZ;
+
+    bGreaterZero1 = p_stVect12->xX > 0.0f;
+    bGreaterZero2 = p_stVectAB->xX > 0.0f;
+
+    xTmp = bGreaterZero1 ? p_stVertex1->xX : stVertex2.xX;
+    xB = bGreaterZero2 ? stVertexB.xX : p_stVertexA->xX; if (xB + xCylinderRadius < xTmp)
+        return 0;
+    xTmp = bGreaterZero1 ? stVertex2.xX : p_stVertex1->xX;
+    xB = bGreaterZero2 ? p_stVertexA->xX : stVertexB.xX; if (xTmp < xB - xCylinderRadius)
+        return 0;
+
+    bGreaterZero1 = p_stVect12->xY > 0.0f;
+    bGreaterZero2 = p_stVectAB->xY > 0.0f;
+
+    xTmp = bGreaterZero1 ? p_stVertex1->xY : stVertex2.xY;
+    xB = bGreaterZero2 ? stVertexB.xY : p_stVertexA->xY; if (xB + xCylinderRadius < xTmp)
+        return 0;
+    xTmp = bGreaterZero1 ? stVertex2.xY : p_stVertex1->xY;
+    xB = bGreaterZero2 ? p_stVertexA->xY : stVertexB.xY; if (xTmp < xB - xCylinderRadius)
+        return 0;
+
+    bGreaterZero1 = p_stVect12->xZ > 0.0f;
+    bGreaterZero2 = p_stVectAB->xZ > 0.0f;
+
+    xTmp = bGreaterZero1 ? p_stVertex1->xZ : stVertex2.xZ;
+    xB = bGreaterZero2 ? stVertexB.xZ : p_stVertexA->xZ; if (xB + xCylinderRadius < xTmp)
+        return 0;
+    xTmp = bGreaterZero1 ? stVertex2.xZ : p_stVertex1->xZ;
+    xB = bGreaterZero2 ? p_stVertexA->xZ : stVertexB.xZ; if (xTmp < xB - xCylinderRadius)
+        return 0;
+
+    stVertexB.xX = p_stVertex1->xX - p_stVertexA->xX; stVertexB.xY = p_stVertex1->xY - p_stVertexA->xY; stVertexB.xZ = p_stVertex1->xZ - p_stVertexA->xZ;
+
+    xA = MTH_xDot3R(p_stVectAB->xX, p_stVectAB->xX, p_stVectAB->xY, p_stVectAB->xY, p_stVectAB->xZ, p_stVectAB->xZ);
+    if (xA == 0.0f)
+        return 0;
+    xInvNorm = 1.0f / xA;
+    xDotV12 = MTH_xDot3R(p_stVectAB->xX, p_stVect12->xX, p_stVectAB->xY, p_stVect12->xY, p_stVectAB->xZ, p_stVect12->xZ);
+    xDotV1A = MTH_xDot3R(p_stVectAB->xX, stVertexB.xX, p_stVectAB->xY, stVertexB.xY, p_stVectAB->xZ, stVertexB.xZ);
+
+    xM = xDotV12 * xInvNorm;
+    stVertex2.xX = xM * p_stVectAB->xX; stVertex2.xY = xM * p_stVectAB->xY; stVertex2.xZ = xM * p_stVectAB->xZ;
+
+    if (!(stVertex2.xX == p_stVect12->xX && stVertex2.xY == p_stVect12->xY && stVertex2.xZ == p_stVect12->xZ))
+    {
+
+        stVertex2.xX -= p_stVect12->xX; stVertex2.xY -= p_stVect12->xY; stVertex2.xZ -= p_stVect12->xZ;
+
+        xM = xDotV1A * xInvNorm;
+        stW.xX = xM * p_stVectAB->xX; stW.xY = xM * p_stVectAB->xY; stW.xZ = xM * p_stVectAB->xZ;
+        stW.xX -= stVertexB.xX; stW.xY -= stVertexB.xY; stW.xZ -= stVertexB.xZ;
+
+        xA = MTH_xDot3R(stVertex2.xX, stVertex2.xX, stVertex2.xY, stVertex2.xY, stVertex2.xZ, stVertex2.xZ);
+        xB = MTH_xDot3R(stVertex2.xX, stW.xX, stVertex2.xY, stW.xY, stVertex2.xZ, stW.xZ);
+        xB += xB;
+        xC = MTH_xDot3R(stW.xX, stW.xX, stW.xY, stW.xY, stW.xZ, stW.xZ) - xCylinderRadius * xCylinderRadius;
+
+        switch (INT_fn_xTrinomeResolution(xA, xB, xC, &xT1, &xT2))
+        {
+        case 2:
+            *p_xTSegment = MTH_M_xMin(xT1, xT2);
+            if (*p_xTSegment < 0.0f || *p_xTSegment > 1.0f)
+                return 0;
+            break;
+        case 0:
+            return 0;
+        case 1:
+            if (xT1 >= 0.0f && xT1 <= 1.0f)
+                *p_xTSegment = xT1;
+            else
+                return 0;
+            break;
+        }
+
+        p_stHitSegment->xX = p_stVertex1->xX + *p_xTSegment * p_stVect12->xX;
+        p_stHitSegment->xY = p_stVertex1->xY + *p_xTSegment * p_stVect12->xY;
+        p_stHitSegment->xZ = p_stVertex1->xZ + *p_xTSegment * p_stVect12->xZ;
+
+        xTLine = xInvNorm * (xDotV1A + xDotV12 * *p_xTSegment);
+        if (xTLine >= 0.0f && xTLine <= 1.0f)
+        {
+            p_stHitLine->xX = p_stVertexA->xX + xTLine * p_stVectAB->xX;
+            p_stHitLine->xY = p_stVertexA->xY + xTLine * p_stVectAB->xY;
+            p_stHitLine->xZ = p_stVertexA->xZ + xTLine * p_stVectAB->xZ;
+            return 1;
+        }
+        else
+            return 0;
+    }
+    return 0;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\Inters.c lines 2043–2065 */

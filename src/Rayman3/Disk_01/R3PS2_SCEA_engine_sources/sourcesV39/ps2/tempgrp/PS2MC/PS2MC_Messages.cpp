@@ -1832,7 +1832,7 @@ unsigned int C_PS2MC_Message::GetAnswer(void)
  */
 void C_PS2MC_Message::CalculateMessagePosition(void)
 {
-    int NbLines = 1;
+    unsigned int NbLines = 1;
     char* pString;
 
     m_a3fMessagePosition[0] = 500.0f;
@@ -1849,7 +1849,7 @@ void C_PS2MC_Message::CalculateMessagePosition(void)
         {
             NbLines += 2;
         }
-        m_a3fMessagePosition[1] = 500.0f - (m_pCurrentMessage->iNbChoice ? 20.0f : 0.0f) * (float)(NbLines / 2) * 2.0f;
+        m_a3fMessagePosition[1] = 500.0f - 20.0f * NbLines;
     }
 }
 

@@ -2002,17 +2002,11 @@ extern "C" void* PS2GL_realloc(void* p, unsigned int size)
 
 extern "C" void CheckPS2GLMem(void)
 {
-    static unsigned int PreviousOne;
-    static signed char init;
-    unsigned int uiMaxMalloc = 0;
-    if (!init)
-    {
-        PreviousOne = 0;
-        init = 1;
-    }
-    { DMM_tdstFreeBloc_* pCur = PS2GL_pMemoryBloc->m_pFreeBlocsChain; while (pCur != NULL) { unsigned int uiAligned = ((unsigned int)((char*)pCur + 16) + PS2GL_pMemoryBloc->m_BlocAlignment - 1) & ~(PS2GL_pMemoryBloc->m_BlocAlignment - 1); unsigned int uiSize = (unsigned int)((char*)pCur + pCur->BlocSize) - uiAligned; if (uiSize > uiMaxMalloc) { uiMaxMalloc = uiSize; } pCur = pCur->pNext; } }
+    static unsigned int PreviousOne = 0;
+    unsigned int uiMaxMalloc;
+    { char* pCur = (char*)PS2GL_pMemoryBloc->m_pFreeBlocsChain; unsigned int uiAlign = PS2GL_pMemoryBloc->m_BlocAlignment; uiMaxMalloc = 0; while (pCur != NULL) { unsigned int uiSize = (unsigned int)(pCur + ((DMM_tdstFreeBloc_*)pCur)->BlocSize) - (((unsigned int)(pCur + 16) + (uiAlign - 1)) & ~(uiAlign - 1)); if (uiSize > uiMaxMalloc) uiMaxMalloc = uiSize; pCur = (char*)((DMM_tdstFreeBloc_*)pCur)->pNext; } }
     PreviousOne = PS2GL_pMemoryBloc->m_UsedMemory;
-    printf("m_UsedMemory = %d,%03d,%03d bytes, MaxMalloc=%d\n", PS2GL_pMemoryBloc->m_UsedMemory >> 20, (PS2GL_pMemoryBloc->m_UsedMemory & 0xFFFFF) >> 10, PS2GL_pMemoryBloc->m_UsedMemory & 0x3FF, uiMaxMalloc);
+    printf("m_UsedMemory = %d,%03d,%03d bytes, MaxMalloc=%d\n", PS2GL_pMemoryBloc->m_UsedMemory / (1024 * 1024), (PS2GL_pMemoryBloc->m_UsedMemory - (PS2GL_pMemoryBloc->m_UsedMemory / (1024 * 1024)) * (1024 * 1024)) / 1024, PS2GL_pMemoryBloc->m_UsedMemory - (PS2GL_pMemoryBloc->m_UsedMemory / 1024) * 1024, uiMaxMalloc);
 }
 
 void SetAllocMode(int mode)

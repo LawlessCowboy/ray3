@@ -65,3 +65,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Dri
 # d_stListOfSpheres[i].xCenterPoint +8 member offset unfolded, addiu a1,a1,8;
 # addu; lh 0(a1)); the other recorded matches in the file still MATCH, 0 lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HiePick.c
+# HdwTx_R3.c: +GLI_xLoadTextureTXR (retail keeps array field offset unfolded: addiu v0,a1,0x100; addu; lw 0(v0)); all 30 recorded matches probed under both pad7b and unfold, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/HdwTx_R3.c

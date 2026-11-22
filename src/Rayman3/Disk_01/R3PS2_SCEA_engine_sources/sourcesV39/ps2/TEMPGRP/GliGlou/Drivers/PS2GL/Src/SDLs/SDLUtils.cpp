@@ -277,13 +277,14 @@ void GLI_vGetVertexPointersFromSDCStructureForSinus(SDC_VertexArrays_* pSDC, uns
 void GLI_vGetVertexPointersFromSDCStructureSpriteGens(SDC_VertexArrays_* pSDC, unsigned int iElement, float ** pVOrg, float ** pUV1, float ** pUnused1, float ** pUnused2, float ** pNormals)
 {
     float (*pVA)[4];
-    float (*pUV)[4];
     unsigned int NbVertices;
     NbVertices = pSDC->pNbTrianglesPerElement[iElement] * 3;
     pVA = (float (*)[4])pSDC->pArrayOfVertexArrays[iElement];
     pVOrg[0] = (float*)pVA;
-    pUV = pVA + NbVertices;
-    pUV1[0] = (float*)pUV; pNormals[0] = (float*)(pUV + NbVertices);
+    pVA += NbVertices;
+    pUV1[0] = (float*)pVA;
+    pVA += NbVertices;
+    pNormals[0] = (float*)pVA;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLUtils.cpp lines 17–19 */

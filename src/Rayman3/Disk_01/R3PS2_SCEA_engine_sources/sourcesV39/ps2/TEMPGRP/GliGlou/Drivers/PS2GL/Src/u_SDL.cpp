@@ -2693,9 +2693,9 @@ void DestroyDummySDL(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma auto_inline on
 void GLI_vRemoveInstanceFromDisplay(_SDC_Instance_* pInstance)
 {
-    float (*pDestPV)[4];
     unsigned int i;
 
     for (i = 0; i < GLI_G_NumberOfInstancesToDisplay; i++)
@@ -2705,8 +2705,9 @@ void GLI_vRemoveInstanceFromDisplay(_SDC_Instance_* pInstance)
             GLI_G_InstancesToDisplay[i] = 0;
         }
     }
-    pDestPV = pInstance->pVertexArray; for (i = 0; i < GLI_g_NbVAToUpdate; i++) { if (GLI_VAToUpdate[i].pDestPV == pDestPV) { GLI_VAToUpdate[i].pDestPV = 0; } }
+    GLI_vRemoveCharacterVAFromProcessList(pInstance->pVertexArray);
 }
+#pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 243–309 */
 /* addr: 0x002cbaa0  size: 432 bytes */
@@ -2847,6 +2848,7 @@ void GLI_vUpdateCharacterVA(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma auto_inline on
 void GLI_vRemoveCharacterVAFromProcessList(float (*pDest)[4])
 {
     unsigned int i;
@@ -2858,6 +2860,7 @@ void GLI_vRemoveCharacterVAFromProcessList(float (*pDest)[4])
             p->pDestPV = NULL;
     }
 }
+#pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 399–431 */
 /* addr: 0x002cb890  size: 268 bytes */
@@ -3410,7 +3413,7 @@ void GLI_vRemoveAllInstances(GEO_tdstGeometricObject_* pObj)
                 while (pInstanceList->m_NbInstances)
                 {
                     pInstance = pInstanceList->m_pList[0];
-                    for (i = 0; i < GLI_G_NumberOfInstancesToDisplay; i++) { if ((_SDC_Instance_*)GLI_G_InstancesToDisplay[i] == pInstance) GLI_G_InstancesToDisplay[i] = 0; } GLI_vRemoveCharacterVAFromProcessList(pInstance->pVertexArray);
+                    GLI_vRemoveInstanceFromDisplay(pInstance);
                     pInstanceList->DeleteInstance(pInstance);
                 }
                 delete pInstanceList;

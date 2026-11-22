@@ -516,12 +516,12 @@ void PS2_fn_vWakeupMainThread(void)
  */
 void PS2_fn_vFlipThreadsPriority(void)
 {
-    int ft_id;
-    int bt_id;
-    int ft_priority;
-    int bt_priority;
-    int lt_priority;
     int et_priority;
+    int lt_priority;
+    int bt_priority;
+    int ft_priority;
+    int bt_id;
+    int ft_id;
     ThreadParam T;
     ReferThreadStatus(ETid, &T);
     et_priority = T.currentPriority;
@@ -529,17 +529,17 @@ void PS2_fn_vFlipThreadsPriority(void)
     lt_priority = T.currentPriority;
     if (lt_priority < et_priority)
     {
-        bt_id = LTid;
         bt_priority = et_priority;
-        ft_id = ETid;
         ft_priority = lt_priority;
+        bt_id = LTid;
+        ft_id = ETid;
     }
     else
     {
-        bt_id = ETid;
         bt_priority = lt_priority;
         ft_id = LTid;
         ft_priority = et_priority;
+        bt_id = ETid;
     }
     printf("dt <- %d\n", ft_id);
     printf("CTP(%d, %d\n", ft_id, ft_priority);

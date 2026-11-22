@@ -576,7 +576,7 @@ void PostponedPlay::fs_vSynchro(void)
     unsigned char bBak;
     while ((ms_uiCount < ms_uiMaxPlay) && ms_pLast)
     {
-        p = 0; e = ms_pLast; if (e) { ms_pLast = e->m_pPrev; if (ms_pLast) { p = e; ms_pLast->m_pNext = NULL; } else { ms_pFirst = NULL; } e->m_pNext = ms_pFree; ms_pFree = e; }
+        p = 0; e = ms_pLast; if (e) { ms_pLast = e->m_pPrev; p = e; if (ms_pLast) { ms_pLast->m_pNext = NULL; } else { ms_pFirst = NULL; } e->m_pNext = ms_pFree; ms_pFree = e; }
 
         bBak = g_bUseMarkersForNextRequest;
         g_bUseMarkersForNextRequest = (unsigned char)p->m_u32EngineContext;

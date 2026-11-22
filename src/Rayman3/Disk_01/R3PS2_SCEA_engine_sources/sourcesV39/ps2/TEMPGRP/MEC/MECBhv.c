@@ -1117,20 +1117,6 @@ float MEC_fn_xGetSlide(DNM_stDynamics* p_stDynamic, DNM_stMecObstacle* p_stObsta
  * compare a candidate object's line table as an extra checkpoint.
  */
 
-void MEC_fn_vWallObstacleManagement(MTH3D_tdstVector_* pstResultMove, DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* pstMove, MTH3D_tdstVector_* pstGroundNormal, MTH3D_tdstVector_* pstWallNormal, unsigned char bAngleLimit, float xDT)
-{
-    float xNorm;
-    float xFactor;
-    MAT_tdstTransformation_* hCurrentMatrix;
-    MTH3D_tdstVector_ stVector;
-    MTH3D_tdstVector_ stDirection;
-    /* TODO: decompile from asm/... */
-}
-
-extern void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecK);
-extern void MAT_fn_vInitTransformationAndType(MAT_tdstTransformation_* _hTransform, MAT_tdeTranformationType_ _eType, MTH3D_tdstVector_* _p_stI, MTH3D_tdstVector_* _p_stJ, MTH3D_tdstVector_* _p_stK, MTH3D_tdstVector_* _p_stTranslation);
-extern void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale);
-
 inline float MEC_M_xCrossComponent(float _xA, float _xB, float _xC, float _xD)
 {
     float _xResult;
@@ -1138,6 +1124,100 @@ inline float MEC_M_xCrossComponent(float _xA, float _xB, float _xC, float _xD)
     asm { msub.s _xResult, _xC, _xD }
     return _xResult;
 }
+
+inline unsigned char MEC_fn_bIsNullVectorWithEps(MTH3D_tdstVector_* p_stVector, float xEps)
+{
+    return (MTH_xAbs(p_stVector->xX) < xEps) && (MTH_xAbs(p_stVector->xY) < xEps) && (MTH_xAbs(p_stVector->xZ) < xEps);
+}
+
+inline void MEC_fn_vCrossProductVector(MTH3D_tdstVector_* p_stDest, MTH3D_tdstVector_* p_stA, MTH3D_tdstVector_* p_stB)
+{
+    p_stDest->xX = MEC_M_xCrossComponent(p_stA->xY, p_stB->xZ, p_stA->xZ, p_stB->xY);
+    p_stDest->xY = MEC_M_xCrossComponent(p_stA->xZ, p_stB->xX, p_stA->xX, p_stB->xZ);
+    p_stDest->xZ = MEC_M_xCrossComponent(p_stA->xX, p_stB->xY, p_stA->xY, p_stB->xX);
+}
+
+typedef union MEC_tduFloatBits
+{
+    float f;
+    unsigned int u;
+} MEC_tduFloatBits;
+
+inline float MEC_M_xSign(float _xValue)
+{
+    MEC_tduFloatBits uValue;
+    MEC_tduFloatBits uSign;
+
+    uValue.f = _xValue;
+    if ((uValue.u & 0x7FFFFFFF) == 0)
+        return 0.0f;
+    uSign.u = uValue.u;
+    uSign.u &= 0x80000000;
+    uSign.u |= 0x3F800000;
+    return uSign.f;
+}
+
+#define MEC_M_vNormalizeVector(_d, _s) { float _xN = MTH_xSqrt(MTH_xSqr3((_s)->xX, (_s)->xY, (_s)->xZ)); if (_xN != 0.0f) { _xN = 1.0f / _xN; (_d)->xX = _xN * (_s)->xX; (_d)->xY = _xN * (_s)->xY; (_d)->xZ = _xN * (_s)->xZ; } else { *(_d) = *(_s); } }
+
+void MEC_fn_vWallObstacleManagement(MTH3D_tdstVector_* pstResultMove, DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* pstMove, MTH3D_tdstVector_* pstGroundNormal, MTH3D_tdstVector_* pstWallNormal, unsigned char bAngleLimit, float xDT)
+{
+    float xNorm;
+    float xFactor;
+    MAT_tdstTransformation_* hCurrentMatrix;
+    MTH3D_tdstVector_ stDirection;
+    MTH3D_tdstVector_ stVector;
+
+    if (MEC_fn_bIsNullVectorWithEps(pstMove, 0.001f))
+    {
+        pstResultMove->xX = 0.0f; pstResultMove->xY = 0.0f; pstResultMove->xZ = 0.0f;
+        return;
+    }
+
+    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+    MEC_fn_vCrossProductVector(&stDirection, pstGroundNormal, pstWallNormal);
+
+    if (MEC_fn_bIsNullVectorWithEps(&stDirection, 0.001f))
+    {
+        pstResultMove->xX = 0.0f; pstResultMove->xY = 0.0f; pstResultMove->xZ = 0.0f;
+        return;
+    }
+
+    MEC_M_vNormalizeVector(&stDirection, &stDirection);
+
+    xFactor = MTH_xDot3(stDirection.xX, pstMove->xX, stDirection.xY, pstMove->xY, stDirection.xZ, pstMove->xZ);
+
+    if (bAngleLimit && (g_lCallCounter == 1))
+    {
+        if (!MEC_fn_bIsNullVectorWithEps(pstMove, 0.001f))
+        {
+            MEC_M_vNormalizeVector(&stVector, pstMove);
+        }
+        else
+        {
+            stVector.xX = 0.0f; stVector.xY = 0.0f; stVector.xZ = 0.0f;
+        }
+
+        xNorm = -MTH_xDot3(stVector.xX, pstWallNormal->xX, stVector.xY, pstWallNormal->xY, stVector.xZ, pstWallNormal->xZ);
+
+        xFactor = MTH_xSqrt(MTH_xSqr3(pstMove->xX, pstMove->xY, pstMove->xZ)) * MEC_M_xSign(xFactor);
+        if (xNorm > 0.92718f)
+            xFactor *= (1.0f - xNorm) / (1.0f - 0.92718f);
+    }
+
+    pstResultMove->xX = xFactor * stDirection.xX; pstResultMove->xY = xFactor * stDirection.xY; pstResultMove->xZ = xFactor * stDirection.xZ;
+
+    {
+        MTH3D_tdstVector_ stTmp;
+        stTmp.xX = pstWallNormal->xX * (0.01f * MTH_xSqrt(MTH_xSqr3(pstResultMove->xX, pstResultMove->xY, pstResultMove->xZ))); stTmp.xY = pstWallNormal->xY * (0.01f * MTH_xSqrt(MTH_xSqr3(pstResultMove->xX, pstResultMove->xY, pstResultMove->xZ))); stTmp.xZ = pstWallNormal->xZ * (0.01f * MTH_xSqrt(MTH_xSqr3(pstResultMove->xX, pstResultMove->xY, pstResultMove->xZ)));
+        pstResultMove->xX = pstResultMove->xX + stTmp.xX; pstResultMove->xY = pstResultMove->xY + stTmp.xY; pstResultMove->xZ = pstResultMove->xZ + stTmp.xZ;
+    }
+
+    MAT_fn_vTranslate(hCurrentMatrix, pstResultMove);
+}
+
+extern void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecK);
+extern void MAT_fn_vInitTransformationAndType(MAT_tdstTransformation_* _hTransform, MAT_tdeTranformationType_ _eType, MTH3D_tdstVector_* _p_stI, MTH3D_tdstVector_* _p_stJ, MTH3D_tdstVector_* _p_stK, MTH3D_tdstVector_* _p_stTranslation);
+extern void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale);
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBhv.c lines 723–752 */
 /* addr: 0x0030b150  size: 496 bytes */

@@ -1682,6 +1682,17 @@ void fn_vNextSnapShot(void)
     }
 }
 
+static inline void fn_vDrawInfoText(char* szText, float X, float Y)
+{
+    TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szText, X, Y, 0.0f, 0xFF7A7777);
+}
+
+static inline void fn_vDrawHelpText(char* szText, float Y)
+{
+    TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szText, 800.0f, Y, 0.0f, 0xFFED9E4F);
+}
+
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 2037–2112 */
 /* addr: 0x00290f10  size: 1408 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1812,13 +1823,86 @@ void fn_vNextSnapShot(void)
  */
 void fn_vDrawGlobalInfo(void)
 {
-    float XChar;
-    unsigned int ulNbCage;
-    unsigned int ulValue;
-    unsigned int ulScore;
-    char* szGlobalScore;
     char szTmp1[50];
-    /* TODO: decompile from asm/... */
+    char* szGlobalScore;
+    unsigned int ulScore;
+    unsigned int ulValue;
+    unsigned int ulNbCage;
+    float XChar;
+
+    szGlobalScore = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[61].hText);
+    XChar = 755.0f;
+    fn_vDrawInfoText(szGlobalScore, 750.0f, 220.0f);
+
+    ulScore = fn_ulR3GetEnvScore(0);
+
+    ulValue = ulScore / 100000;
+    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    fn_vDrawInfoText(szTmp1, XChar, 334.0f);
+    XChar += 29.0f;
+
+    ulScore -= ulValue * 100000;
+    ulValue = ulScore / 10000;
+    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    fn_vDrawInfoText(szTmp1, XChar, 334.0f);
+    XChar += 29.0f;
+
+    ulScore -= ulValue * 10000;
+    ulValue = ulScore / 1000;
+    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    fn_vDrawInfoText(szTmp1, XChar, 334.0f);
+    XChar += 29.0f;
+
+    ulScore -= ulValue * 1000;
+    ulValue = ulScore / 100;
+    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    fn_vDrawInfoText(szTmp1, XChar, 334.0f);
+    XChar += 29.0f;
+
+    ulScore -= ulValue * 100;
+    ulValue = ulScore / 10;
+    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    fn_vDrawInfoText(szTmp1, XChar, 334.0f);
+    XChar += 29.0f;
+
+    ulScore -= ulValue * 10;
+    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulScore);
+    fn_vDrawInfoText(szTmp1, XChar, 334.0f);
+
+    ulNbCage = fn_ulR3GetEnvNbCage(0);
+    fn_vDrawInfoText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[42].hText), 782.0f, 420.0f);
+
+    ulValue = ulNbCage / 10;
+    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    fn_vDrawInfoText(szTmp1, 861.0f, 422.0f);
+
+    ulNbCage -= ulValue * 10;
+    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulNbCage);
+    fn_vDrawInfoText(szTmp1, 890.0f, 422.0f);
+
+    if (g_CurrentIndSubMenu > -1)
+    {
+        fn_vDrawHelpText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[35].hText), 658.0f);
+    }
+    else if (g_CurrentMenu2DPage != g_StartMenuPage && g_2DMenuID != 1 && !g_ExitForbidden)
+    {
+        fn_vDrawHelpText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[34].hText), 634.0f);
+    }
+    if (!g_NoValidate)
+    {
+        TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[36].hText), 800.0f, 737.0f, 0.0f, 0xFFED9E4F);
+    }
+    if (g_2DMenuID != 1)
+    {
+        if (!g_NoBonusShortcut)
+        {
+            fn_vDrawHelpText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[43].hText), 818.0f);
+        }
+        if (!g_NoGameShortcut)
+        {
+            TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[55].hText), 800.0f, 899.0f, 0.0f, 0xFFED9E4F);
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 2115–2182 */

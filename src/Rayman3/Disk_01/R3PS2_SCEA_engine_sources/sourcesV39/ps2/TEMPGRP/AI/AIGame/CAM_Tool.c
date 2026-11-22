@@ -3894,6 +3894,61 @@ float Cam_fn_xComputeProjectionRail(MTH3D_tdstVector_* _p_stTargetedPersoPos, MT
     return xD1;
 }
 
+inline void CAM_M_vCopyVectorRail(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stSrc)
+{
+    ((int*)_p_stDest)[0] = ((int*)_p_stSrc)[0]; ((int*)_p_stDest)[1] = ((int*)_p_stSrc)[1]; ((int*)_p_stDest)[2] = ((int*)_p_stSrc)[2];
+}
+
+inline float CAM_M_xSqrDot(MTH3D_tdstVector_* _p_stA)
+{
+    return MTH_xDotProduct3(_p_stA->xX, _p_stA->xX, _p_stA->xY, _p_stA->xY, _p_stA->xZ, _p_stA->xZ);
+}
+
+inline void CAM_M_vSubVectorPlain(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    _p_stDest->xX = _p_stA->xX - _p_stB->xX; _p_stDest->xY = _p_stA->xY - _p_stB->xY; _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
+}
+
+inline void CAM_M_vMulScalarPlain(MTH3D_tdstVector_* _p_stDest, float _xK, MTH3D_tdstVector_* _p_stA)
+{
+    _p_stDest->xX = _xK * _p_stA->xX; _p_stDest->xY = _xK * _p_stA->xY; _p_stDest->xZ = _xK * _p_stA->xZ;
+}
+
+inline void CAM_M_vAddVectorPlain(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    _p_stDest->xX = _p_stA->xX + _p_stB->xX; _p_stDest->xY = _p_stA->xY + _p_stB->xY; _p_stDest->xZ = _p_stA->xZ + _p_stB->xZ;
+}
+
+inline float CAM_M_xDotPlain(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    return MTH_xDotProduct3(_p_stA->xX, _p_stB->xX, _p_stA->xY, _p_stB->xY, _p_stA->xZ, _p_stB->xZ);
+}
+
+inline float CAM_M_xVectorGapSqrRail(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    float xResult;
+    float xZ, xY, xX;
+    xZ = _p_stA->xZ - _p_stB->xZ; xY = _p_stA->xY - _p_stB->xY; xX = _p_stA->xX - _p_stB->xX;
+    MTH_SQR3_TO(xResult, xX, xY, xZ);
+    return xResult;
+}
+
+inline void CAM_M_vSubVectorRail(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    *(float*)&_p_stDest->xX = _p_stA->xX - _p_stB->xX; *(float*)&_p_stDest->xY = _p_stA->xY - _p_stB->xY; *(float*)&_p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
+}
+
+inline void CAM_M_vNormalizeVectorRail(MTH3D_tdstVector_* _p_stV)
+{
+    float xNorm;
+    xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(_p_stV)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; _p_stV->xX = xNorm * _p_stV->xX; _p_stV->xY = xNorm * _p_stV->xY; _p_stV->xZ = xNorm * _p_stV->xZ; }
+}
+
+inline void CAM_M_vMulAddVectorRail(MTH3D_tdstVector_* _p_stDest, float _xK, MTH3D_tdstVector_* _p_stV, MTH3D_tdstVector_* _p_stA)
+{
+    _p_stDest->xX = _p_stA->xX + _xK * _p_stV->xX; _p_stDest->xY = _p_stA->xY + _xK * _p_stV->xY; _p_stDest->xZ = _p_stA->xZ + _xK * _p_stV->xZ;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 643–745 */
 /* addr: 0x0020a090  size: 1096 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3968,9 +4023,85 @@ void Cam_fn_vComputeMovingOnRail(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstV
     char cCameraIsOnWp;
     float xSqrNorm;
     float xFactor;
-    MTH3D_tdstVector_ stWpDestination;
     MTH3D_tdstVector_ stRailAxis;
-    /* TODO: decompile from asm/... */
+    MTH3D_tdstVector_ stWpDestination;
+    MTH3D_tdstVector_ stA, stB, stP, stQ, stR;
+    float xMove;
+
+    cCameraIsOnWp = 0;
+    CAM_fn_vComputeReferencePoint(_p_stStruct);
+    CAM_M_vSubVectorPlain(&stA, _p_stWpPosition, &_p_stStruct->stCurrentCameraPos);
+    CAM_M_vCopyVectorRail(&stWpDestination, _p_stWpPosition);
+    CAM_M_vSubVectorPlain(&stB, &_p_stStruct->stTargetedPersoPos, &_p_stStruct->stCurrentCameraPos);
+
+    xSqrNorm = MTH3D_M_xSqrVector(&stA);
+    if (xSqrNorm == 0.0f)
+    {
+        CAM_M_vSubVectorPlain(&stA, &_p_stStruct->stCurrentCameraPos, _p_stPreviousWpPosition);
+        CAM_M_vCopyVectorRail(&stWpDestination, _p_stPreviousWpPosition);
+        xSqrNorm = MTH3D_M_xSqrVector(&stA);
+        cCameraIsOnWp = 1;
+        if (xSqrNorm == 0.0f)
+        {
+            MTH3D_M_vCopyVector(_p_stWantedPosition, &_p_stStruct->stCurrentCameraPos);
+            return;
+        }
+    }
+
+    xFactor = CAM_M_xDotPlain(&stA, &stB) / xSqrNorm;
+    if (MTH_xAbs(xFactor) < 1e-4f)
+        return;
+
+    if (cCameraIsOnWp)
+        CAM_M_vSubVectorPlain(&stA, &_p_stStruct->stCurrentCameraPos, &stWpDestination);
+    else
+        CAM_M_vSubVectorPlain(&stA, &stWpDestination, &_p_stStruct->stCurrentCameraPos);
+
+    CAM_M_vMulScalarPlain(&stP, xFactor, &stA);
+    CAM_M_vSubVectorPlain(&stQ, &stB, &stP);
+    xSqrNorm = MTH3D_M_xSqrVector(&stQ);
+    _xDistWanted = _xDistWanted * _xDistWanted;
+    CAM_M_vAddVectorPlain(&stR, &_p_stStruct->stCurrentCameraPos, &stP);
+    xNorm = MTH_xSqrt(CAM_M_xVectorGapSqrRail(&stR, &_p_stStruct->stCurrentCameraPos));
+
+    if (xSqrNorm <= _xDistWanted)
+    {
+        xMove = MTH_xSqrt(_xDistWanted - xSqrNorm);
+        if (xMove > xNorm)
+        {
+            xMove = xMove - xNorm;
+            if (xFactor > 0.0f)
+                CAM_M_vCopyVectorRail(&stWpDestination, _p_stPreviousWpPosition);
+            else if (cCameraIsOnWp)
+                return;
+        }
+        else
+        {
+            xMove = xNorm - xMove;
+            if (xFactor < 0.0f)
+                CAM_M_vCopyVectorRail(&stWpDestination, _p_stPreviousWpPosition);
+            else if (cCameraIsOnWp)
+                return;
+        }
+    }
+    else
+    {
+        if (xFactor < 0.0f)
+            CAM_M_vCopyVectorRail(&stWpDestination, _p_stPreviousWpPosition);
+        else if (cCameraIsOnWp)
+            return;
+        xMove = xNorm;
+    }
+
+    CAM_M_vSubVectorRail(&stRailAxis, &stWpDestination, &_p_stStruct->stCurrentCameraPos);
+    if (xMove > MTH_xSqrt(MTH3D_M_xSqrVector(&stRailAxis)))
+    {
+        CAM_M_vCopyVectorRail(_p_stWantedPosition, &stWpDestination);
+        return;
+    }
+
+    CAM_M_vNormalizeVectorRail(&stRailAxis);
+    CAM_M_vMulAddVectorRail(_p_stWantedPosition, xMove, &stRailAxis, &_p_stStruct->stCurrentCameraPos);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 761–828 */

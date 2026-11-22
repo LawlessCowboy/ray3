@@ -3775,6 +3775,24 @@ unsigned char fn_ucSubHitPointsMax(tdstEngineObject_* _p_stObject, unsigned char
 
 float WP_fnx_WayPoint_GetRadius(WP_tdstWayPoint_* hWayPoint);
 
+float sinf(float x);
+float cosf(float x);
+float RND_fn_xGetRealRandomValue(unsigned int _lIndexNumber, float _xMin, float _xMax);
+
+inline float MTH_M_xMin(float _xA, float _xB)
+{
+    float _xResult;
+    asm { min.s _xResult, _xA, _xB }
+    return _xResult;
+}
+
+inline float MTH_M_xMax(float _xA, float _xB)
+{
+    float _xResult;
+    asm { max.s _xResult, _xA, _xB }
+    return _xResult;
+}
+
 /* PS2 MTH helpers: sqrt.s and the R5900 accumulator ops have no C form under
  * MWCC; only those instructions are asm. */
 inline float MTH_xSqrt(float _xValue)
@@ -4890,7 +4908,90 @@ tdstNodeInterpret_* fn_p_stMathFunctionReal(HIE_tdstSuperObject_* p_SuperObjPers
     float xMin;
     float xFirstReal;
     tdeFuncId_ eFuncId;
-    /* TODO: decompile from asm/... */
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    xFirstReal = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+    switch (eFuncId)
+    {
+    case eFunc_Real:
+        break;
+    case eFunc_Sinus:
+        xFirstReal = sinf(0.017453292f * xFirstReal);
+        break;
+    case eFunc_Cosinus:
+        xFirstReal = cosf(0.017453292f * xFirstReal);
+        break;
+    case eFunc_Square:
+        xFirstReal = xFirstReal * xFirstReal;
+        break;
+    case eFunc_SquareRoot:
+        xFirstReal = MTH_xSqrt(xFirstReal);
+        break;
+    case eFunc_RandomReal:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        xFirstReal = RND_fn_xGetRealRandomValue(0, xFirstReal, (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue);
+        break;
+    case eFunc_Sign:
+        xFirstReal = (xFirstReal < 0.0f) ? -1.0f : ((xFirstReal > 0.0f) ? 1.0f : 0.0f);
+        break;
+    case eFunc_Cube:
+        xFirstReal = xFirstReal * (xFirstReal * xFirstReal);
+        break;
+    case eFunc_Modulo:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        xMin = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        xMax = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+        if (xMax < xMin)
+        {
+            xModulo = xMin;
+            xMin = xMax;
+            xMax = xModulo;
+        }
+        xModulo = xMax - xMin;
+        while (xFirstReal >= xMax)
+            xFirstReal -= xModulo;
+        while (xFirstReal < xMin)
+            xFirstReal += xModulo;
+        break;
+    case eFunc_MinimumReal:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        xFirstReal = MTH_M_xMin(xFirstReal, (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue);
+        break;
+    case eFunc_MaximumReal:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        xFirstReal = MTH_M_xMax(xFirstReal, (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue);
+        break;
+    case eFunc_DegreeToRadian:
+        xFirstReal = 0.017453292f * xFirstReal;
+        break;
+    case eFunc_RadianToDegree:
+        xFirstReal = 57.29578f * xFirstReal;
+        break;
+    case eFunc_LimitRealInRange:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        xMin = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+        if (xFirstReal < xMin)
+        {
+            xFirstReal = xMin;
+            p_stTree = fn_p_stSkipThisArgument(p_stTree);
+        }
+        else
+        {
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            xMax = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+            if (xFirstReal > xMax)
+                xFirstReal = xMax;
+        }
+        break;
+    default:
+        p_stValue->uDummy.uParam.xValue = xFirstReal;
+        p_stValue->eType = E_vt_Float;
+        return p_stTree;
+    }
+    p_stValue->uDummy.uParam.xValue = xFirstReal; p_stValue->eType = E_vt_Float;
+    return p_stTree;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1173–1184 */
@@ -5322,6 +5423,12 @@ tdstNodeInterpret_* fn_p_stListFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
     return p_stTree;
 }
 
+float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement_* _hEntryElement);
+void IPT_fn_vGetJoystickAxesForPadNumber(unsigned char ucPadNumber, IPT_tdstEntryElement_** p_hJoyAxeX, IPT_tdstEntryElement_** p_hJoyAxeY);
+void IPT_fn_vGetJoystickAxesForPadNumber2(unsigned char ucPadNumber, IPT_tdstEntryElement_** p_hJoyAxeX, IPT_tdstEntryElement_** p_hJoyAxeY);
+unsigned char IPT_fn_ucGetFirstValidJoystick(void);
+unsigned int IPT_fn_ulGetUniqueValueForHandle(IPT_tdstEntryElement_* _hElement);
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1592–1691 */
 /* addr: 0x00213af0  size: 1308 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -5393,10 +5500,104 @@ tdstNodeInterpret_* fn_p_stListFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
  */
 tdstNodeInterpret_* fn_p_stInputFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    IPT_tdstEntryElement_* hJoystickAxeY;
     IPT_tdstEntryElement_* hJoystickAxeX;
+    IPT_tdstEntryElement_* hJoystickAxeY;
     tdeFuncId_ eFuncId;
-    /* TODO: decompile from asm/... */
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    switch (eFuncId)
+    {
+    case eFunc_PAD2_GetLongDescValue:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        p_stValue->uDummy.uParam.ulValue = IPT_fn_ulGetUniqueValueForHandle((IPT_tdstEntryElement_*)p_stValue->uDummy.uParam.lValue);
+        p_stValue->eType = E_vt_Integer;
+        break;
+    case eFunc_InputAnalogicValueV:
+    case eFunc_InputRealAnalogicValueV:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        if (eFuncId == eFunc_InputAnalogicValueV)
+        {
+            p_stValue->uDummy.uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
+            p_stValue->eType = E_vt_Integer;
+        }
+        else if (eFuncId == eFunc_InputRealAnalogicValueV)
+        {
+            p_stValue->uDummy.uParam.xValue = IPT_fn_xGetAnalogicValue(hJoystickAxeX);
+            p_stValue->eType = E_vt_Float;
+        }
+        break;
+    case eFunc_InputAnalogicValueZ:
+    case eFunc_InputRealAnalogicValueZ:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        if (eFuncId == eFunc_InputAnalogicValueZ)
+        {
+            p_stValue->uDummy.uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
+            p_stValue->eType = E_vt_Integer;
+        }
+        else if (eFuncId == eFunc_InputRealAnalogicValueZ)
+        {
+            p_stValue->uDummy.uParam.xValue = IPT_fn_xGetAnalogicValue(hJoystickAxeY);
+            p_stValue->eType = E_vt_Float;
+        }
+        break;
+    case eFunc_InputAnalogicValue2:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        break;
+    case eFunc_InputAnalogicValueX:
+    case eFunc_InputRealAnalogicValueX:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        if (eFuncId == eFunc_InputAnalogicValueX)
+        {
+            p_stValue->uDummy.uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
+            p_stValue->eType = E_vt_Integer;
+        }
+        else if (eFuncId == eFunc_InputRealAnalogicValueX)
+        {
+            p_stValue->uDummy.uParam.xValue = IPT_fn_xGetAnalogicValue(hJoystickAxeX);
+            p_stValue->eType = E_vt_Float;
+        }
+        break;
+    case eFunc_InputAnalogicValueY:
+    case eFunc_InputRealAnalogicValueY:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        if (eFuncId == eFunc_InputAnalogicValueY)
+        {
+            p_stValue->uDummy.uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
+            p_stValue->eType = E_vt_Integer;
+        }
+        else if (eFuncId == eFunc_InputRealAnalogicValueY)
+        {
+            p_stValue->uDummy.uParam.xValue = IPT_fn_xGetAnalogicValue(hJoystickAxeY);
+            p_stValue->eType = E_vt_Float;
+        }
+        break;
+    case eFunc_InputAnalogicValue:
+    case eFunc_InputRealAnalogicValue:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        if (eFuncId == eFunc_InputAnalogicValue)
+        {
+            p_stValue->uDummy.uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue((IPT_tdstEntryElement_*)p_stValue->uDummy.uParam.lValue));
+            p_stValue->eType = E_vt_Integer;
+        }
+        else if (eFuncId == eFunc_InputRealAnalogicValue)
+        {
+            p_stValue->uDummy.uParam.xValue = IPT_fn_xGetAnalogicValue((IPT_tdstEntryElement_*)p_stValue->uDummy.uParam.lValue);
+            p_stValue->eType = E_vt_Float;
+        }
+        break;
+    case eFunc_GetFirstActivePad:
+        p_stValue->uDummy.uParam.lValue = IPT_fn_ucGetFirstValidJoystick();
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+
+    return p_stTree;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1699–1800 */
