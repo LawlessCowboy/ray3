@@ -431,10 +431,9 @@ inline float MTH_xAbs(float _xValue)
 /* Null vector test: the x component is kept in _value, the result is a byte flag. */
 #define MTH3D_M_bIsNullVectorWithEps(_p, _value, _eps, _bResult) \
     { \
-        unsigned char _bNull; \
         int _bTest; \
-        int _bTest2; \
         float _xAbs; \
+        (_bResult) = 0; \
         _value = (_p)->xX; \
         MTH_EPSILON_TO(_eps); \
         _bTest = 1; \
@@ -448,17 +447,16 @@ inline float MTH_xAbs(float _xValue)
             _xAbs = MTH_xAbs(_xAbs); \
             if (!(_xAbs < _eps)) { _bTest = 0; } \
         } \
-        _bNull = (unsigned char)(_bTest != 0); \
+        _bTest = (_bTest != 0); \
         if (_bTest != 0) \
         { \
-            _bTest2 = 1; \
+            _bTest = 1; \
             MTH_EPSILON_TO(_eps); \
             _xAbs = (_p)->xZ; \
             _xAbs = MTH_xAbs(_xAbs); \
-            if (!(_xAbs < _eps)) { _bTest2 = 0; } \
-            _bNull = (unsigned char)_bTest2; \
+            if (!(_xAbs < _eps)) { _bTest = 0; } \
+            (_bResult) = (unsigned char)_bTest; \
         } \
-        (_bResult) = _bNull; \
     }
 
 inline float MTH_xSqrt(float _xValue)
@@ -748,9 +746,10 @@ float CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_td
     if (bIsNull == 0)
     {
         { float y1 = stVect1.xY; float z1 = stVect1.xZ; MTH_SQR3_TO(xNorm, xValue, y1, z1); }
-        if (stVect1.xZ != 0.0f)
+        xNorm = MTH_xSqrt(xNorm);
+        if (xNorm != 0.0f)
         {
-            xZValue = 1.0f / stVect1.xZ;
+            xZValue = 1.0f / xNorm;
             stVect1.xX = xZValue * xValue;
             stVect1.xY = xZValue * stVect1.xY;
             stVect1.xZ = xZValue * stVect1.xZ;
@@ -766,9 +765,10 @@ float CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_td
     if (bIsNull == 0)
     {
         { float y2 = stVect2.xY; float z2 = stVect2.xZ; MTH_SQR3_TO(xNorm, xValue, y2, z2); }
-        if (stVect2.xZ != 0.0f)
+        xNorm = MTH_xSqrt(xNorm);
+        if (xNorm != 0.0f)
         {
-            xZValue = 1.0f / stVect2.xZ;
+            xZValue = 1.0f / xNorm;
             stVect2.xX = xZValue * xValue;
             stVect2.xY = xZValue * stVect2.xY;
             stVect2.xZ = xZValue * stVect2.xZ;

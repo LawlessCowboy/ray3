@@ -385,16 +385,15 @@ int CLinkMicroCont::mfn_s32AddMicroInstance(void)
 unsigned char CLinkMicroCont::mfn_bRemoveMicroInstance(int s32_MicroId)
 {
     unsigned char b_Answer = 0;
-    iterator it = _Tr.lower_bound(s32_MicroId);
+    CLinkMicro* pMicro = 0;
+    iterator it = find(int(s32_MicroId));
 
-    if (it == _Tr.end() || _Tr.key_compare(s32_MicroId, _Tr._Key(it._Mynode())))
+    if (it != iterator(_Tr._GetHead()))
     {
-        it = _Tr.end();
+        pMicro = (*it).second;
     }
-    if (it._Ptr != _Tr._GetHead())
+    if (pMicro != 0)
     {
-        CLinkMicro* pMicro = (*it).second;
-
         _Tr.erase(_Tr.find(s32_MicroId));
         usnd::CMicroManager::fs_roGetInst().f_bDeleteMicrophone(pMicro->mroMicro);
         usnd_free(pMicro);

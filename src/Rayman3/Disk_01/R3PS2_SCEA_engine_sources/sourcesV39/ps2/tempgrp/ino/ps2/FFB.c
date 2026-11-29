@@ -50,10 +50,11 @@ struct SVG_stMCStatus_ {
 static int INO_gs_EffectsArePaused;
 int INO_gs_a_bIsForceFeedBack[2];
 INO_stDIDevice INO_g_a_stDIDevice[2];
-SVG_stMCStatus_ g_axPadMapping;
+SVG_stMCStatus_ g_axPadMapping[2];
 int MENU_g_bVibration;
 
 extern int scePadGetState(int port, int slot);
+extern int scePadSetActDirect(int port, int slot, unsigned char* data);
 extern unsigned int fn_ulTimerWaitTicksPerSecond(void);
 extern void fn_vTimerWait(unsigned int ulTicksToWait);
 
@@ -518,28 +519,25 @@ signed char INO_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, stDevice* 
 {
     float xConstantValue;
     signed char cNewEffectNumber;
-
-    if (hDev == NULL) {
+    INO_stForceFeedBack* p_stFFB;
+    if (hDev == NULL || !INO_gs_a_bIsForceFeedBack[hDev->m_wPort]) {
         return -1;
     }
-    if (!INO_gs_a_bIsForceFeedBack[hDev->m_wPort]) {
-        return -1;
-    }
-    if (cEffectNumber == -1) {
-        return -1;
-    }
-    if (cEffectNumber >= 3) {
+    if (cEffectNumber == -1 || cEffectNumber >= 3) {
         return -1;
     }
 
-    xConstantValue = ((float)INO_g_a_stDIDevice[hDev->m_wPort].m_stForceFeedBack[cEffectNumber].m_ucConstantValue) * 2.0f / 255.0f;
+    p_stFFB = &INO_g_a_stDIDevice[hDev->m_wPort].m_stForceFeedBack[cEffectNumber];
+    xConstantValue = (float)(unsigned int)p_stFFB->m_ucConstantValue / 255.0f;
+
     cNewEffectNumber = INO_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, hDev, xConstantValue, 0.0f,
         xConstantValue, 0.0f, xFadeOutStopValue, xFadeOutTime);
 
     if ((hDev != NULL) && (INO_gs_a_bIsForceFeedBack[hDev->m_wPort])) {
         if ((cEffectNumber != -1) && (cEffectNumber < 3)) {
             if ((cEffectNumber != -1) && (cEffectNumber < 3)) {
-                INO_g_a_stDIDevice[hDev->m_wPort].m_stForceFeedBack[cEffectNumber].m_ulInUseUntil = ulCurrentTime;
+                p_stFFB = &INO_g_a_stDIDevice[(short)hDev->m_wPort].m_stForceFeedBack[cEffectNumber];
+                p_stFFB->m_ulInUseUntil = ulCurrentTime;
             }
         }
     }
@@ -670,40 +668,45 @@ int INO_fn_bIsSmallActuatorActivated(unsigned int _ulCurrentTime, INO_stForceFee
 void INO_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime, stDevice* hDev)
 {
     static unsigned char act_direct[6];
-    unsigned char _bSmallActuator;
-    short wTotalFFB;
-    short wDev;
     short i;
+    short wTotalFFB;
+    unsigned char _bSmallActuator = 0;
+    short wDev;
+    short wPort;
 
-    if (hDev == NULL) {
+    if (hDev == NULL || !INO_gs_a_bIsForceFeedBack[hDev->m_wPort]) {
         return;
     }
     wDev = hDev->m_wPort;
-    if (!INO_gs_a_bIsForceFeedBack[wDev]) {
-        return;
-    }
 
-    _bSmallActuator = 0;
+    i = 0;
     wTotalFFB = 0;
-    for (i = 0; i < 3; i++) {
+    for (; i < 3;) {
         _bSmallActuator |= (unsigned char)INO_fn_bIsSmallActuatorActivated(ulCurrentTime,
             &INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i]);
         wTotalFFB = (short)(wTotalFFB +
-            fn_ucFFBIntensityAtTime(&INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i], ulCurrentTime));
+            fn_ucFFBIntensityAtTime(&INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i++], ulCurrentTime));
+    }
+    for (i = 0; i < 20;) {
+        _bSmallActuator |= (unsigned char)INO_fn_bIsSmallActuatorActivated(ulCurrentTime,
+            &INO_g_a_stDIDevice[wDev].m_stForceFeedBackPrecreated[i]);
+        wTotalFFB = (short)(wTotalFFB +
+            fn_ucFFBIntensityAtTime(&INO_g_a_stDIDevice[wDev].m_stForceFeedBackPrecreated[i++], ulCurrentTime));
     }
 
-    if (wTotalFFB < 255) {
-        act_direct[0] = (_bSmallActuator != 0) ? 1 : 0;
-        act_direct[1] = (unsigned char)wTotalFFB;
-    } else {
-        act_direct[1] = 255;
-    }
+    wPort = hDev->m_wPort;
+    act_direct[0] = _bSmallActuator ? 1 : 0;
+    act_direct[1] = (wTotalFFB < 255) ? wTotalFFB : 255;
+    scePadSetActDirect(g_axPadMapping[wPort].iPort, g_axPadMapping[wPort].iSlot, act_direct);
 
     for (i = 0; i < 3; i++) {
-        INO_stForceFeedBack* p_stFFB = &INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i];
-        if ((p_stFFB->m_ulInUseUntil < ulCurrentTime) && (p_stFFB->m_ulInUseSince != 0)) {
+        unsigned int* pUntil;
+        INO_stForceFeedBack* p_stFFB;
+        p_stFFB = &INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i];
+        pUntil = &p_stFFB->m_ulInUseUntil;
+        if ((*pUntil < ulCurrentTime) && (p_stFFB->m_ulInUseSince != 0)) {
             p_stFFB->m_ulInUseSince = 0;
-            p_stFFB->m_ulInUseUntil = 0;
+            *pUntil = 0;
             p_stFFB->m_ucFadeInStartValue = 0;
             p_stFFB->m_ulFadeInTime = 0;
             p_stFFB->m_ucConstantValue = 0;

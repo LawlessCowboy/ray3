@@ -1832,34 +1832,45 @@ void MEC_fn_vCrashAnalysis(DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMec
     DNM_stMecObstacle* p_stGroundObstacle = NULL;
     DNM_stMecObstacle* p_stCeilObstacle = NULL;
 
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= 0xFFF7FFFF;
+    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= 0xFFF7FFFF);
 
     for (lCounter = 0; lCounter < lObstacle; lCounter++)
     {
         if ((unsigned char)(p_stTmpObstacle->m_xCollidedEntity != 99))
         {
-            if ((p_stGroundObstacle == NULL) && MEC_fn_bGroundNormal(p_stDynamic, &p_stTmpObstacle->m_stNorm))
+            if (p_stGroundObstacle == NULL)
             {
-                p_stGroundObstacle = p_stTmpObstacle;
+                if (MEC_fn_bGroundNormal(p_stDynamic, &p_stTmpObstacle->m_stNorm))
+                {
+                    p_stGroundObstacle = p_stTmpObstacle;
+                }
             }
-            if ((p_stCeilObstacle == NULL) && MEC_fn_bCeilObstacle(p_stDynamic, p_stTmpObstacle))
+            if (p_stCeilObstacle == NULL)
             {
-                p_stCeilObstacle = p_stTmpObstacle;
+                if (MEC_fn_bCeilObstacle(p_stDynamic, p_stTmpObstacle))
+                {
+                    p_stCeilObstacle = p_stTmpObstacle;
+                }
             }
         }
         p_stTmpObstacle++;
     }
 
-    if ((p_stCeilObstacle != NULL) && (p_stGroundObstacle != NULL))
+    switch ((int)p_stCeilObstacle)
     {
-        if ((p_stGroundObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stGroundObstacle))
+    default:
+        if (p_stGroundObstacle == NULL)
         {
-            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x80000;
+            return;
         }
-        else if ((p_stCeilObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stCeilObstacle))
+        if (((p_stGroundObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stGroundObstacle))
+            || ((p_stCeilObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stCeilObstacle)))
         {
-            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x80000;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x80000);
         }
+        break;
+    case 0:
+        break;
     }
 }
 

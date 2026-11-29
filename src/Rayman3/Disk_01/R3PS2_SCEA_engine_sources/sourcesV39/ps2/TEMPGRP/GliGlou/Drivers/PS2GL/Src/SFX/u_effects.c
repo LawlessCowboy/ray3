@@ -4406,7 +4406,79 @@ void GLIPS2_vMakeWaterEffect(void)
 void GLIPS2_Water2D_DisplayClippedTriangle(float* Pos2D0, float* Pos2D1, float* Pos2D2, float* Pos2D0u, float* Pos2D1u, float* Pos2D2u, float* C0, float* C1, float* C2)
 {
     unsigned long* curtag;
-    /* TODO: decompile from asm/... */
+    if (*(int*)0x70000000 >= 0x1f6) {
+        g_gsContext.iBufCount = *(int*)0x70000000;
+        g_gsContext.pCurTag = *(anon_3**)0x70000008;
+        g_gsContext.pqCurrent = *(anon_1**)0x70000004;
+        g_gsContext.iRegs = *(signed char*)0x7000000c;
+        if (g_gsContext.iBufCount > 1) {
+            g_gsContext.pCurTag->EOP = 1;
+            dmaSendGsPackage(g_gsContext.PackageBuffer, g_gsContext.iBufCount);
+        }
+        GsResetBuffer();
+        *(int*)0x70000000 = g_gsContext.iBufCount;
+        *(anon_3**)0x70000008 = g_gsContext.pCurTag;
+        *(anon_1**)0x70000004 = g_gsContext.pqCurrent;
+        *(signed char*)0x7000000c = g_gsContext.iRegs;
+    }
+    if (*(signed char*)0x7000000c >= 7) {
+        curtag = (unsigned long*)(*(anon_1**)0x70000004)++;
+        *(unsigned long**)0x70000008 = curtag;
+        curtag[1] &= 0xFFFFFFF000000000UL;
+        curtag[1] |= 0xEEEEEEEEEUL;
+        ((unsigned int*)curtag)[0] = 1;
+        ((unsigned int*)curtag)[1] = 0x90000000;
+        *(signed char*)0x7000000c = 9;
+        *(int*)0x70000000 += 10;
+    } else {
+        anon_3* tag = *(anon_3**)0x70000008;
+        *(unsigned long*)((char*)tag + 8) &= 0xFFFFFFF000000000UL;
+        *(unsigned long*)((char*)*(anon_3**)0x70000008 + 8) |= 0xEEEEEEEEEUL;
+        *(signed char*)0x7000000c = 9;
+        (*(anon_3**)0x70000008)->NREG = 9;
+        (*(anon_3**)0x70000008)->NLOOP = 1;
+        *(int*)0x70000000 += 9;
+    }
+    {
+        float* pf = (float*)0x70000050;
+        asm {
+            lqc2 $vf4, 0x0(Pos2D0); lqc2 $vf5, 0x0(Pos2D1); lqc2 $vf6, 0x0(Pos2D2);
+            lqc2 $vf1, 0x0(Pos2D0u); lqc2 $vf2, 0x0(Pos2D1u); lqc2 $vf3, 0x0(Pos2D2u);
+            vmul.xyzw $vf4, $vf4, $vf15; vmul.xyzw $vf5, $vf5, $vf15; vmul.xyzw $vf6, $vf6, $vf15;
+            vadd.xyzw $vf4, $vf4, $vf16; vadd.xyzw $vf5, $vf5, $vf16; vadd.xyzw $vf6, $vf6, $vf16;
+            vmul.xyzw $vf1, $vf1, $vf30; vmul.xyzw $vf2, $vf2, $vf30; vmul.xyzw $vf3, $vf3, $vf30;
+            sqc2 $vf4, 0x0(pf); sqc2 $vf5, 0x10(pf); sqc2 $vf6, 0x20(pf);
+            sqc2 $vf1, 0x30(pf); sqc2 $vf2, 0x40(pf); sqc2 $vf3, 0x50(pf)
+        }
+    }
+    {
+        anon_1* pRGBA = (anon_1*)0x700000b0;
+        anon_1* pUV = (anon_1*)0x700000d0;
+        anon_1* pXY = (anon_1*)0x700000c0;
+        unsigned int* pZ = (unsigned int*)0x700000c4;
+        anon_1** ppq = (anon_1**)0x70000004;
+        pUV->iData[0] = (int)*(float*)0x70000080 | ((int)*(float*)0x70000084 << 16);
+        pRGBA->iData[0] = (int)C0[0] | ((int)C0[1] << 8) | ((int)C0[2] << 16) | ((int)C0[3] << 24);
+        *(*ppq)++ = *pRGBA;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
+        pXY->iData[0] = (int)*(float*)0x70000050 | ((int)*(float*)0x70000054 << 16);
+        *pZ = (int)*(float*)0x70000058;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
+        *(int*)0x700000d0 = (int)*(float*)0x70000090 | ((int)*(float*)0x70000094 << 16);
+        *(int*)0x700000b0 = (int)C1[0] | ((int)C1[1] << 8) | ((int)C1[2] << 16) | ((int)C1[3] << 24);
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000b0;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
+        *(int*)0x700000c0 = (int)*(float*)0x70000060 | ((int)*(float*)0x70000064 << 16);
+        *(int*)0x700000c4 = (int)*(float*)0x70000068;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
+        *(int*)0x700000d0 = (int)*(float*)0x700000a0 | ((int)*(float*)0x700000a4 << 16);
+        *(int*)0x700000b0 = (int)C2[0] | ((int)C2[1] << 8) | ((int)C2[2] << 16) | ((int)C2[3] << 24);
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000b0;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
+        *(int*)0x700000c0 = (int)*(float*)0x70000070 | ((int)*(float*)0x70000074 << 16);
+        *(int*)0x700000c4 = (int)*(float*)0x70000078;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
+    }
 }
 
 inline void GLIPS2_vStoreVF9(float* p) { asm { sqc2 $vf9, 0x0(p) } }

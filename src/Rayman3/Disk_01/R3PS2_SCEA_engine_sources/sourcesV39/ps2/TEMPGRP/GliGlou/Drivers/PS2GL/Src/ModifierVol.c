@@ -1517,35 +1517,21 @@ void GLI_vStartDrawingShadowVolume(void);
 void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_* _p_stEIT, int _unused, GEO_tdstGeometricObject_* _p_stObj);
 
 /* Search the global edge list for the edge (iA,iB); append it when missing. */
-#define GLI_M_xGetEdgeIndex(lResult, iA, iB)                                                 \
-    do {                                                                                     \
-        GEO_tdstDoubledIndexDWORD_* pEdge;                                                    \
-        int lIdx;                                                                             \
-        short sA = (iA);                                                                      \
-        short sB = (iB);                                                                      \
-        long lA = sA;                                                                         \
-        long lB = sB;                                                                         \
-        pEdge = p_stListOfEdges;                                                              \
-        for (lIdx = 0; lIdx < (int)ulNbrEdge; lIdx++, pEdge++)                                \
-        {                                                                                     \
-            if ((pEdge->a2_xIndex[0] == lA && pEdge->a2_xIndex[1] == lB) ||                    \
-                (pEdge->a2_xIndex[0] == lB && pEdge->a2_xIndex[1] == lA))                       \
-            {                                                                                 \
-                break;                                                                        \
-            }                                                                                 \
-        }                                                                                     \
-        if (lIdx == (int)ulNbrEdge)                                                           \
-        {                                                                                     \
-            pEdge->a2_xIndex[0] = sA;                                                         \
-            pEdge->a2_xIndex[1] = sB;                                                         \
-            (lResult) = ulNbrEdge;                                                            \
-            ulNbrEdge++;                                                                      \
-        }                                                                                     \
-        else                                                                                  \
-        {                                                                                     \
-            (lResult) = lIdx;                                                                 \
-        }                                                                                     \
-    } while (0)
+static inline short GLI_xGetEdgeIndex(short sA, short sB, GEO_tdstDoubledIndexDWORD_* pList, unsigned int* pNbrEdge)
+{
+    unsigned int lIdx;
+    for (lIdx = 0; lIdx < *pNbrEdge; lIdx++, pList++)
+    {
+        if ((pList->a2_xIndex[0] == sA && pList->a2_xIndex[1] == sB) ||
+            (pList->a2_xIndex[0] == sB && pList->a2_xIndex[1] == sA))
+        {
+            return lIdx;
+        }
+    }
+    pList->a2_xIndex[0] = sA;
+    pList->a2_xIndex[1] = sB;
+    return (*pNbrEdge)++;
+}
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\ModifierVol.c lines 148–148 */
 /* addr: 0x002b3520  size: 8 bytes */
@@ -1617,6 +1603,18 @@ void GLI_vSetDynShadowParam(unsigned char bOnOff, void* pUnused, float fNewLengh
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+static inline int GLI_bIsShadowElement(GEO_tdstElementIndexedTriangles_* p_stEIT)
+{
+    if (p_stEIT->hVisualMaterial != NULL)
+    {
+        if (p_stEIT->hVisualMaterial->lMaterialAdditionnalType & 8)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 void GLI_vComputeEdges(void)
 {
     GEO_tdstTripledIndex_* p_stPointIndex;
@@ -1636,26 +1634,19 @@ void GLI_vComputeEdges(void)
         if (((short*)((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_xListOfElementsTypes)[xElementCounter] != 1)
             continue;
         p_stEIT = ((GEO_tdstElementIndexedTriangles_**)((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfElements)[xElementCounter];
-        bOk = 0;
-        if (p_stEIT->hVisualMaterial != NULL)
-        {
-            if (p_stEIT->hVisualMaterial->lMaterialAdditionnalType & 8)
-            {
-                bOk = 1;
-            }
-        }
+        bOk = GLI_bIsShadowElement(p_stEIT);
         if (bOk)
         {
-            p_stEdgeIndex = (GEO_tdstTripledIndexDWORD_*)HMU_fn_p_vMalloc(p_stEIT->xNbFaces * 3 * sizeof(GEO_tdstTripledIndexDWORD_), 1);
-            p_stEIT->d_stListOfFacesEdges = (GEO_tdstTripledIndex_*)p_stEdgeIndex;
             p_stPointIndex = p_stEIT->d_stListOfFacesTripled;
-            for (ulFaceIndex = 0; ulFaceIndex < p_stEIT->xNbFaces; ulFaceIndex++, p_stPointIndex++, p_stEdgeIndex++)
+            p_stEdgeIndex = (GEO_tdstTripledIndexDWORD_*)HMU_fn_p_vMalloc(p_stEIT->xNbFaces * sizeof(GEO_tdstTripledIndexDWORD_), 1);
+            p_stEIT->d_stListOfFacesEdges = (GEO_tdstTripledIndex_*)p_stEdgeIndex;
+            for (ulFaceIndex = 0; ulFaceIndex < p_stEIT->xNbFaces; p_stPointIndex++, ulFaceIndex++, p_stEdgeIndex++)
             {
-                GLI_M_xGetEdgeIndex(sResult, p_stPointIndex->a3_xIndex[0], p_stPointIndex->a3_xIndex[1]);
+                sResult = GLI_xGetEdgeIndex(p_stPointIndex->a3_xIndex[0], p_stPointIndex->a3_xIndex[1], p_stListOfEdges, &ulNbrEdge);
                 p_stEdgeIndex->a3_xIndex[0] = sResult;
-                GLI_M_xGetEdgeIndex(sResult, p_stPointIndex->a3_xIndex[1], p_stPointIndex->a3_xIndex[2]);
+                sResult = GLI_xGetEdgeIndex(p_stPointIndex->a3_xIndex[1], p_stPointIndex->a3_xIndex[2], p_stListOfEdges, &ulNbrEdge);
                 p_stEdgeIndex->a3_xIndex[1] = sResult;
-                GLI_M_xGetEdgeIndex(sResult, p_stPointIndex->a3_xIndex[2], p_stPointIndex->a3_xIndex[0]);
+                sResult = GLI_xGetEdgeIndex(p_stPointIndex->a3_xIndex[2], p_stPointIndex->a3_xIndex[0], p_stListOfEdges, &ulNbrEdge);
                 p_stEdgeIndex->a3_xIndex[2] = sResult;
             }
         }

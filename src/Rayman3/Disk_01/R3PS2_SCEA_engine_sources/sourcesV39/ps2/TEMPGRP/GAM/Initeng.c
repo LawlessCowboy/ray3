@@ -2224,6 +2224,16 @@ unsigned char EngineIsFrozen(void)
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c lines 13–114 */
 /* addr: 0x00262c30  size: 760 bytes */
+inline void MTH3D_M_vAddVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
+{
+    VectDest->xX = VectA->xX + VectB->xX; VectDest->xY = VectA->xY + VectB->xY; VectDest->xZ = VectA->xZ + VectB->xZ;
+}
+
+inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
+{
+    VectDest->xX = VectA->xX - VectB->xX; VectDest->xY = VectA->xY - VectB->xY; VectDest->xZ = VectA->xZ - VectB->xZ;
+}
+
 /* Target MWCC statement boundaries (code offset -> source line):
  *   +0x0000 -> line 13
  *   +0x0030 -> line 21
@@ -2282,26 +2292,27 @@ unsigned char EngineIsFrozen(void)
  */
 void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tdstVector_* p_stVector, unsigned int ulObstacleType, int ulMTIndex)
 {
-    short xNbFaceCollided;
-    MTH3D_tdstVector_ vXYZSpeed;
-    MTH3D_tdstVector_ vPt2;
-    MTH3D_tdstVector_ vPt1;
-    MTH3D_tdstVector_ vNorm;
-    union { MTH3D_tdstVector_ v; int i[3]; } vContact;
-    MTH3D_tdstVector_ vV12;
-    MTH3D_tdstVector_ vGlobalSpeed;
-    union { MTH4D_tdstVector_ v; int i[4]; } stContact;
-    MAT_tdstTransformation_ mGlobalToObst;
-    GLI_tdstDataOfElement_ stElement;
-    MAT_tdstTransformation_ mGlobalToPerso;
-    GEO_tdstGeometricObject_* hObject;
-    HIE_tdstSuperObject_* p_stObjectCollided;
-    DNM_stObstacle* p_stObstacle;
-    DNM_stDynamics* p_stDynamics;
-    tdstDynam_* h_Dynam;
-    DNM_stReport* p_stDynamReport;
     MTH4D_tdstVector_* pMat;
     MTH4D_tdstVector_* pVec;
+    DNM_stReport* p_stDynamReport;
+    tdstDynam_* h_Dynam;
+    DNM_stDynamics* p_stDynamics;
+    DNM_stObstacle* p_stObstacle;
+    HIE_tdstSuperObject_* p_stObjectCollided;
+    GEO_tdstGeometricObject_* hObject;
+    MAT_tdstTransformation_ mGlobalToPerso;
+    GLI_tdstDataOfElement_ stElement;
+    MAT_tdstTransformation_ mGlobalToObst;
+    union { MTH4D_tdstVector_ v; int i[4]; } stContact;
+    MTH3D_tdstVector_ vGlobalSpeed;
+    MTH3D_tdstVector_ vV12;
+    union { MTH3D_tdstVector_ v; int i[3]; } vContact;
+    MTH3D_tdstVector_ vNorm;
+    union { MTH3D_tdstVector_ v; int i[3]; } vPt1;
+    union { MTH3D_tdstVector_ v; int i[3]; } vPt2;
+    MTH3D_tdstVector_ vXYZSpeed;
+    short xNbFaceCollided;
+    int iX;
 
     p_stVector->xX = 0.0f;
     p_stVector->xY = 0.0f;
@@ -2321,6 +2332,10 @@ void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tds
 
     switch (ulObstacleType)
     {
+    default:
+        p_stObstacle = &p_stDynamReport->m_stObstacle;
+        break;
+
     case 1:
         p_stObstacle = &p_stDynamReport->m_stGround;
         break;
@@ -2340,10 +2355,6 @@ void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tds
     case 5:
         p_stObstacle = &p_stDynamReport->m_stCeil;
         break;
-
-    default:
-        p_stObstacle = &p_stDynamReport->m_stObstacle;
-        break;
     }
 
     if (GMT_fn_b_ulIsValid(p_stObstacle->hCollidedMaterial))
@@ -2357,8 +2368,8 @@ void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tds
         stContact.i[2] = ((int*)&p_stObstacle->m_stContact)[2];
 
         /* VU0 macro-mode matrix product: these instructions have no C form. */
-        pMat = &mGlobalToObst.stTransformMatrix.stCol_0;
         pVec = &stContact.v;
+        pMat = &mGlobalToObst.stTransformMatrix.stCol_0;
         asm {
             lqc2 vf1, 0x0(pVec)
             lqc2 vf2, 0x0(pMat)
@@ -2369,28 +2380,29 @@ void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tds
             vmadday.xyzw ACC, vf3, vf1y
             vmaddaz.xyzw ACC, vf4, vf1z
             vmaddw.xyzw vf6, vf5, vf0w
+            nop
+            nop
             sqc2 vf6, 0x0(pVec)
         }
 
         vContact.i[0] = stContact.i[0];
-        vContact.i[1] = stContact.i[1];
-        vContact.i[2] = stContact.i[2];
+        *(int*)&vContact.v.xY = stContact.i[1];
+        *(int*)&vContact.v.xZ = stContact.i[2];
 
         MAT_fn_vApplyOnVector(&vNorm, &mGlobalToObst, &p_stObstacle->m_stNorm);
 
-        vPt1.xX = vContact.v.xX + vNorm.xX;
-        vPt1.xY = vContact.v.xY + vNorm.xY;
-        vPt1.xZ = vContact.v.xZ + vNorm.xZ;
-
-        vPt2.xX = vContact.v.xX - vNorm.xX;
-        vPt2.xY = vContact.v.xY - vNorm.xY;
-        vPt2.xZ = vContact.v.xZ - vNorm.xZ;
-
-        vXYZSpeed.xX = vPt2.xX - vPt1.xX;
-        vXYZSpeed.xY = vPt2.xY - vPt1.xY;
-        vXYZSpeed.xZ = vPt2.xZ - vPt1.xZ;
-
-        if (INT_fn_bIntersectSegmentWithFaceOfGeometricObject(&vPt1, &vPt2, &vXYZSpeed, hObject, 1, &xNbFaceCollided, &stElement))
+        iX = vContact.i[0];
+        vPt1.i[0] = iX;
+        vPt1.i[1] = *(int*)&vContact.v.xY;
+        vPt1.i[2] = *(int*)&vContact.v.xZ;
+        vPt2.i[0] = iX;
+        vPt2.i[1] = *(int*)&vContact.v.xY;
+        vPt2.i[2] = *(int*)&vContact.v.xZ;
+        MTH3D_M_vAddVector(&vPt1.v, &vPt1.v, &vNorm);
+        MTH3D_M_vSubVector(&vPt2.v, &vPt2.v, &vNorm);
+        MTH3D_M_vSubVector(&vXYZSpeed, &vPt2.v, &vPt1.v);
+        INT_fn_bIntersectSegmentWithFaceOfGeometricObject(&vPt1.v, &vPt2.v, &vXYZSpeed, hObject, 1, &xNbFaceCollided, &stElement);
+        if (xNbFaceCollided)
         {
             if (GEO_vGetFaceSurfaceSpeed(hObject, stElement.xElements, stElement.xIndexOfFace, &vGlobalSpeed, ulMTIndex))
             {

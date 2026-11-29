@@ -3844,8 +3844,8 @@ tdstNodeInterpret_* LNK_fn_p_GetCutPoint(HIE_tdstSuperObject_* p_SuperObjPerso, 
         ((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue)->xX = ((tdstRawVector*)&vNullVector)->xX;
         ((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue)->xY = ((tdstRawVector*)&vNullVector)->xY;
         ((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue)->xZ = ((tdstRawVector*)&vNullVector)->xZ;
-        p_stValue->eType = (tdeVariableType_)0x15;
     }
+    p_stValue->eType = (tdeVariableType_)0x15;
     return p_stTree;
 }
 
@@ -4153,10 +4153,10 @@ void fn_StateConstructor(LinkActorType_* p_link)
 
     switch (p_link->State) {
     case LS_CheckCollision:
+        *(int*)&p_link->a_Cutpoint[1].Position.xX = *(int*)&p_link->a_Cutpoint[2].Position.xX;
+        *(int*)&p_link->a_Cutpoint[1].Position.xY = *(int*)&p_link->a_Cutpoint[2].Position.xY;
+        *(int*)&p_link->a_Cutpoint[1].Position.xZ = *(int*)&p_link->a_Cutpoint[2].Position.xZ;
         vPointK = &p_link->a_Cutpoint[1].Position;
-        *(int*)&vPointK->xX = *(int*)&p_link->a_Cutpoint[2].Position.xX;
-        *(int*)&vPointK->xY = *(int*)&p_link->a_Cutpoint[2].Position.xY;
-        *(int*)&vPointK->xZ = *(int*)&p_link->a_Cutpoint[2].Position.xZ;
         AGO_vAddParticle(45, vPointK, vPointK, hVisualMaterial[p_link->ui_Material], 4.0f);
         break;
     case LS_Launch:

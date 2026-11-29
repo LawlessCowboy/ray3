@@ -9,7 +9,7 @@ extern "C" void* usnd_malloc(unsigned int ui_Size);
 extern "C" int sprintf(char*, const char*, ...);
 extern "C" char* strcpy(char*, const char*);
 extern "C" char* FMN_SCE_AddBaseDirectory(char*);
-extern "C" int SND_fn_s32AddVolumeLineSound(void*);
+extern "C" int SND_fn_s32AddVolumeLineSound(void);
 extern "C" void __register_global_object(void*, void*);
 float int2dB(int s32_volume);
 void fs_vUppercase(char* pc_String);
@@ -83,6 +83,8 @@ struct stree : streebase {
     {
         _Init();
     }
+    ~stree(void);
+
     void _Init(void)
     {
         _HeadLink = _Buynode(&_NilElmt, _Red);
@@ -146,6 +148,8 @@ struct sstring {
 struct CUUID {
     unsigned int m_uiHighWord; /* +0x0 */
     unsigned int m_uiLowWord; /* +0x4 */
+    CUUID(void);
+    CUUID(char const* pc_Id) { f_bSetIdFromString(pc_Id); }
     unsigned char f_bSetIdFromString(char const* pc_Id);
 };
 
@@ -162,11 +166,14 @@ struct CPS2IdObjInfo {
 template <class T, int N> struct CIndexAllocator {
     CIndexAllocator(void);
     ~CIndexAllocator(void);
+    void* m_poAllocBlocks; /* +0x0 */
+    char m_cRootNodeBuffer[40]; /* +0x4 */
+    unsigned int m_uiNbAllocs; /* +0x2c */
 };
 
 struct CPS2IdObjLoader {
     smap<CUUID, CIdObj*, less<CUUID>, sallocator<CIdObj*> > m_oIdObjsCache;
-    smap<CUUID, CPS2IdObjInfo*, less<CUUID>, CIndexAllocator<CPS2IdObjInfo, 40> > m_oIndex;
+    smap<CUUID, CPS2IdObjInfo, less<CUUID>, CIndexAllocator<CPS2IdObjInfo, 40> > m_oIndex;
     unsigned char f_bLoadBank(char const* pc_FileName);
     void f_vPreloadObjects(CUUID* po_Id, unsigned int ui_Count);
     CIdObj* f_poLoadIdObj(CUUID const& ro_Id);
@@ -611,7 +618,13 @@ struct CPS2IdObjLoader {
 
 struct CBankDescCont : usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> > {
     usnd::CPS2IdObjLoader moLoader; /* +0x10 */
-    static CBankDescCont& mfn_roGetInstance(void);
+    CBankDescCont(void) : usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> >() {}
+    ~CBankDescCont();
+    static CBankDescCont& mfn_roGetInstance(void)
+    {
+        static CBankDescCont o_Singleton;
+        return o_Singleton;
+    }
 };
 
 struct slist {
@@ -848,11 +861,9 @@ unsigned char fn_u8GhostObjectReverb__Fi(void)
  */
 unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
 {
-    usnd::CUUID oId2Load[2];
     unsigned char bOk;
     usnd::CPS2IdObjLoader* gro_BankLoader;
     char szDataPath[1024];
-    signed char init;
 
     if (m_poMusicActorResData != NULL)
     {
@@ -863,14 +874,16 @@ unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
     strcpy(szDataPath, FMN_SCE_AddBaseDirectory(szDataPath));
     fs_vUppercase(szDataPath);
 
+    gro_BankLoader = &CBankDescCont::mfn_roGetInstance().moLoader;
     bOk = gro_BankLoader->f_bLoadBank(szDataPath);
     if (!bOk)
     {
         return 0;
     }
 
-    oId2Load[0].f_bSetIdFromString("2ACB4039-11EC-579D");
-    oId2Load[1].f_bSetIdFromString("2ACA41B9-C913-8EA1");
+    usnd::CUUID oId2Load[2];
+    oId2Load[0] = usnd::CUUID("2ACB4039-11EC-579D");
+    oId2Load[1] = usnd::CUUID("2ACA41B9-C913-8EA1");
     gro_BankLoader->f_vPreloadObjects(&oId2Load[0], 2);
 
     m_poMusicActorResData = (CActorResData*)gro_BankLoader->f_poLoadIdObj(oId2Load[0]);
@@ -881,8 +894,7 @@ unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
     }
 
     m_poStandardActorResData = (CActorResData*)(unsigned int)usnd::CClassFactory::fs_roGetInst().f_poCreateObj("CActorResData");
-    SND_fn_s32AddVolumeLineSound(m_poStandardActorResData);
-    mfn_s32AddActorType((int)(unsigned int)m_poStandardActorResData, NULL);
+    mfn_s32AddActorType(SND_fn_s32AddVolumeLineSound(), NULL);
 
     gro_BankLoader->f_vClearIndex();
     gro_BankLoader->fv_FlushCache();

@@ -4752,7 +4752,7 @@ tdstNodeInterpret_* fn_p_stHitPointsProcedure(HIE_tdstSuperObject_* p_SuperObjPe
         hPerso = stParam.uDummy.uParam.p_stEngObjValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         fn_vSetHitPoints(hPerso, (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uDummy.uParam.xValue) : stValue.uDummy.uParam.lValue);
-        return p_stTree;
+        break;
     }
     case eProc_SetHitPointsInit:
         hPerso1 = stParam.uDummy.uParam.p_stEngObjValue;

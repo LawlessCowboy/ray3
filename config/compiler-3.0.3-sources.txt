@@ -310,3 +310,9 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/initeng.cxx
 # CsSphElt.c: moved for the permuter. COL_fn_vCollideStaticSphereWithStaticSphere is 1612/1612 under 3.0.3 (1632/1612 under 3.0.1, which materialises &tmp for the swap copy) with 44 scheduling rows left around the inlined MAT_fn_vApplyOnVertex copy-out. The two recorded matches (COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes, ...WithStaticElements) still MATCH under 3.0.3.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/CsSphElt.c
+# Cond.c: moved so fn_p_st_UserEvent_IsSet matches (532/532 under 3.0.3; 548/532 under 3.0.1, which sends *(int*)&local.field copies through address registers). Sonnet/Opus worker rechecked all recorded Cond.c matches under 3.0.3: none lost (re-verified below).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Cond.c
+# SDLInterpol.cpp: trial under 3.0.3 (user-approved 2026-11-26) so GLI_vInterpolAllNormalMatrix gets retail delay-slot fills around the VU0 asm helper.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLInterpol.cpp
+# WatrPlan.c: trial under 3.0.3 (user-approved 2026-11-26): 3.0.1 materialises the punned local address in GLI_vSinusEffetOn3DVertex (272 vs 268 bytes).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/WatrPlan.c

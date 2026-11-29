@@ -1797,16 +1797,16 @@ void DMMBloc::add_FreeBloc(DMM_tdstFreeBloc_* pFreeBloc)
 
 void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
 {
-    unsigned int NewFreeBlocSize;
-    unsigned int AlignedSize;
-    void* pBlocPointer;
-    DMM_tdstAllocInfo_* pAllocInfo;
-    void* pBasePointer;
-    unsigned int Found;
-    DMM_tdstFreeBloc_* pNewFreeBloc;
-    DMM_tdstFreeBloc_* pFreeBloc;
-    unsigned int align_minus_one;
     unsigned int total_size;
+    unsigned int align_minus_one;
+    DMM_tdstFreeBloc_* pFreeBloc;
+    DMM_tdstFreeBloc_* pNewFreeBloc;
+    unsigned int Found;
+    void* pBasePointer;
+    DMM_tdstAllocInfo_* pAllocInfo;
+    void* pBlocPointer;
+    unsigned int AlignedSize;
+    unsigned int NewFreeBlocSize;
 
     align_minus_one = _alignment + (-1);
     AlignedSize = (_size + align_minus_one) & ~align_minus_one;
@@ -1842,8 +1842,8 @@ void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
     NewFreeBlocSize = pFreeBloc->BlocSize - ((unsigned int)pNewFreeBloc - (unsigned int)pFreeBloc);
     if (NewFreeBlocSize > 16)
     {
-        remove_from_hashtable(pFreeBloc);
         pNewFreeBloc->PADMarker1 = 0xC0DEC0DE;
+        remove_from_hashtable(pFreeBloc);
         pNewFreeBloc->BlocSize = NewFreeBlocSize;
         pNewFreeBloc->pNext = pFreeBloc->pNext;
         pNewFreeBloc->pPrevious = pFreeBloc->pPrevious;
@@ -1855,6 +1855,7 @@ void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
             m_pFreeBlocsChain = pNewFreeBloc;
         if (pNewFreeBloc->pNext == NULL)
             m_pFreeBlocsChainEnd = pNewFreeBloc;
+        if (pNewFreeBloc != NULL)
         {
             unsigned int uiHashIndex = ((unsigned int)pNewFreeBloc - (unsigned int)m_pMemoryBloc) >> 10;
             DMM_tdstFreeBloc_** ppHashSlot = &m_pHashTable[uiHashIndex];

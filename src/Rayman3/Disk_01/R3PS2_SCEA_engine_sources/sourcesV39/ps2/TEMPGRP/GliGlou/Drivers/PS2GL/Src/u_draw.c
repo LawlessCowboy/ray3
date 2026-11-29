@@ -3603,6 +3603,7 @@ void GLI_vInitGLProjectionMatrix(void)
  */
 void GLI_vSetFullScreenOrthoProjection(void)
 {
+    float zFar = 1.0f;
     if (GLI_g_ProjectionMode == 2) {
         return;
     }
@@ -3619,7 +3620,7 @@ void GLI_vSetFullScreenOrthoProjection(void)
     *(unsigned char*)g_PS2glContext.pbFogging = 0;
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
-    PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+    PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, zFar);
     PS2glMatrixMode(0x1702);
     PS2glLoadIdentity();
     PS2glMatrixMode(0x1700);
@@ -3879,9 +3880,9 @@ void GLI_vDMASendTransparentObject(unsigned int DisplayList)
  */
 void GLI_CalculateBoundingBoxForElement(GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_stMax)
 {
-    MTH3D_tdstVector_* p_stPoints;
-    unsigned int i;
     GEO_tdstTripledIndex_* p_stListOfFacesTripled;
+    unsigned int i;
+    MTH3D_tdstVector_* p_stPoints;
     float X;
     float Y;
     float Z;
@@ -3890,34 +3891,38 @@ void GLI_CalculateBoundingBoxForElement(GEO_tdstElementIndexedTriangles_* p_stEI
     float zMax;
     p_stListOfFacesTripled = p_stEIT->d_stListOfFacesTripled;
     p_stPoints = *(MTH3D_tdstVector_**)GLI_BIG_GLOBALS_p_stObj;
-    X = ((float *)((char *)p_stPoints + 0))[3 * p_stListOfFacesTripled->a3_xIndex[0]];
-    Y = ((float *)((char *)p_stPoints + 4))[3 * p_stListOfFacesTripled->a3_xIndex[0]];
-    Z = ((float *)((char *)p_stPoints + 8))[3 * p_stListOfFacesTripled->a3_xIndex[0]];
+    X = *(float*)((int)p_stPoints + 0 + 12 * p_stListOfFacesTripled->a3_xIndex[0]);
+    Y = *(float*)((int)p_stPoints + 4 + 12 * p_stListOfFacesTripled->a3_xIndex[0]);
+    Z = *(float*)((int)p_stPoints + 8 + 12 * p_stListOfFacesTripled->a3_xIndex[0]);
     xMax = X;
     yMax = Y;
     zMax = Z;
     for (i = p_stEIT->xNbFaces; i > 0; i--) {
-        MTH3D_tdstVector_* pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[0]];
-        if (pV->xX < X) X = pV->xX;
-        if (pV->xY < Y) Y = pV->xY;
-        if (pV->xZ < Z) Z = pV->xZ;
-        if (pV->xX > xMax) xMax = pV->xX;
-        if (pV->xY > yMax) yMax = pV->xY;
-        if (pV->xZ > zMax) zMax = pV->xZ;
+        MTH3D_tdstVector_* pV; float x, y, z;
+        pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[0]];
+        x = pV->xX; y = pV->xY; z = pV->xZ;
+        if (x < X) X = x;
+        if (y < Y) Y = y;
+        if (z < Z) Z = z;
+        if (x > xMax) xMax = x;
+        if (y > yMax) yMax = y;
+        if (z > zMax) zMax = z;
         pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[1]];
-        if (pV->xX < X) X = pV->xX;
-        if (pV->xY < Y) Y = pV->xY;
-        if (pV->xZ < Z) Z = pV->xZ;
-        if (pV->xX > xMax) xMax = pV->xX;
-        if (pV->xY > yMax) yMax = pV->xY;
-        if (pV->xZ > zMax) zMax = pV->xZ;
+        x = pV->xX; y = pV->xY; z = pV->xZ;
+        if (x < X) X = x;
+        if (y < Y) Y = y;
+        if (z < Z) Z = z;
+        if (x > xMax) xMax = x;
+        if (y > yMax) yMax = y;
+        if (z > zMax) zMax = z;
         pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[2]];
-        if (pV->xX < X) X = pV->xX;
-        if (pV->xY < Y) Y = pV->xY;
-        if (pV->xZ < Z) Z = pV->xZ;
-        if (pV->xX > xMax) xMax = pV->xX;
-        if (pV->xY > yMax) yMax = pV->xY;
-        if (pV->xZ > zMax) zMax = pV->xZ;
+        x = pV->xX; y = pV->xY; z = pV->xZ;
+        if (x < X) X = x;
+        if (y < Y) Y = y;
+        if (z < Z) Z = z;
+        if (x > xMax) xMax = x;
+        if (y > yMax) yMax = y;
+        if (z > zMax) zMax = z;
         p_stListOfFacesTripled++;
     }
     p_stMin->xX = X;

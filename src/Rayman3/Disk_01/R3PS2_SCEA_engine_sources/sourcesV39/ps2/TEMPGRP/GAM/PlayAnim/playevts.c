@@ -1333,75 +1333,77 @@ void fn_vDesInitAllEvents(HIE_tdstSuperObject_* p_stSuperObject, tdstState_* hNe
     tdstAnim3d_* p_stNextAnim;
     tdstEvent_* p_stNextEvent;
     tdstEvent_* p_stNextEvent2;
+    tdstEvent_* p_stInner;
     int bNeverPlayFound;
 
     h_3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
     if (h_3dData->h_CurrentState == NULL)
         return;
     p_stAnim = fn_p_stGetAnimInState(h_3dData->h_CurrentState);
-    if (p_stAnim == NULL)
-        goto Cleanup;
-    if (p_stAnim->ucNumberOfEvents == 0)
-        goto Cleanup;
-    uwFrameNumber = (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame);
-    if (uwFrameNumber >= p_stAnim->uwNumberOfFrames)
-        uwFrameNumber = p_stAnim->uwNumberOfFrames - 1;
-    p_stEvent = fn_p_GetEventsAddress(p_stAnim, uwFrameNumber, h_3dData->h_CurrentObjectsTable);
-    if (p_stEvent == NULL)
-        goto Cleanup;
-    if (bStopEvents == 0)
-        goto Cleanup;
-    if (hNextState == NULL)
-        goto Cleanup;
-    p_stNextAnim = fn_p_stGetAnimInState(hNextState);
-    if (p_stNextAnim == NULL)
-        goto PlayCurrentEvents;
-    if (p_stNextAnim->ucNumberOfEvents == 0)
-        goto PlayCurrentEvents;
-    p_stNextEvent = fn_p_GetEventsAddress(p_stNextAnim, 0, h_3dData->h_CurrentObjectsTable);
-    if (p_stNextEvent == NULL)
-        goto PlayCurrentEvents2;
-    p_stNextEvent2 = p_stNextEvent;
-    p_stEvent = fn_p_GetEventsAddress(p_stAnim, uwFrameNumber, h_3dData->h_CurrentObjectsTable);
-    for (i = 0; (short)i < p_stAnim->ucNumberOfEvents; i++, p_stEvent++)
+    if (p_stAnim != NULL && p_stAnim->ucNumberOfEvents != 0)
     {
-        if (p_stEvent->p_stfEventInTBL->ucFirstCall != 0xFF)
-            break;
-        bNeverPlayFound = 0;
-        for (j = 0; j < p_stNextAnim->ucNumberOfEvents; j++, p_stNextEvent2++)
+        uwFrameNumber = (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame);
+        if (uwFrameNumber >= p_stAnim->uwNumberOfFrames)
+            uwFrameNumber = p_stAnim->uwNumberOfFrames - 1;
+        p_stEvent = fn_p_GetEventsAddress(p_stAnim, uwFrameNumber, h_3dData->h_CurrentObjectsTable);
+        if (p_stEvent != NULL && bStopEvents != 0 && hNextState != NULL)
         {
-            if (p_stNextEvent2->p_stfEventInTBL->ucFirstCall != 0xFF)
-                continue;
-            if (p_stNextEvent2->p_stfEventInTBL->p_xEvent == p_stEvent->p_stfEventInTBL->p_xEvent)
+            p_stNextAnim = fn_p_stGetAnimInState(hNextState);
+            if (p_stNextAnim != NULL && p_stNextAnim->ucNumberOfEvents != 0)
             {
-                bNeverPlayFound = 1;
-                break;
+                p_stNextEvent = fn_p_GetEventsAddress(p_stNextAnim, 0, h_3dData->h_CurrentObjectsTable);
+                if (p_stNextEvent != NULL)
+                {
+                    p_stNextEvent2 = p_stNextEvent;
+                    p_stEvent = fn_p_GetEventsAddress(p_stAnim, uwFrameNumber, h_3dData->h_CurrentObjectsTable);
+                    p_stNextEvent = 0;
+                    for (i = 0; i < p_stAnim->ucNumberOfEvents; i++, p_stEvent++)
+                    {
+                        bNeverPlayFound = 0;
+                        if (p_stEvent->p_stfEventInTBL->ucFirstCall != 0xFF)
+                            break;
+                        p_stInner = p_stNextEvent2;
+                        for (j = 0; j < p_stNextAnim->ucNumberOfEvents; j++, p_stInner++)
+                        {
+                            if (p_stInner->p_stfEventInTBL->ucFirstCall != 0xFF)
+                                break;
+                            if (p_stEvent->p_stfEventInTBL->p_xEvent == p_stInner->p_stfEventInTBL->p_xEvent)
+                            {
+                                bNeverPlayFound = 1;
+                                break;
+                            }
+                        }
+                        if (!bNeverPlayFound)
+                            fn_vPlayEvent(p_stEvent, 2, p_stSuperObject);
+                    }
+                }
+                else
+                {
+                    p_stEvent = fn_p_GetEventsAddress(p_stAnim, 0, h_3dData->h_CurrentObjectsTable);
+                    for (i = 0; i < p_stAnim->ucNumberOfEvents; i++, p_stEvent++)
+                    {
+                        if (p_stEvent->p_stfEventInTBL->ucFirstCall == 0xFF)
+                            fn_vPlayEvent(p_stEvent, 2, p_stSuperObject);
+                    }
+                }
+            }
+            else
+            {
+                p_stEvent = fn_p_GetEventsAddress(p_stAnim, 0, h_3dData->h_CurrentObjectsTable);
+                for (i = 0; i < p_stAnim->ucNumberOfEvents; i++, p_stEvent++)
+                {
+                    if (p_stEvent->p_stfEventInTBL->ucFirstCall == 0xFF)
+                        fn_vPlayEvent(p_stEvent, 2, p_stSuperObject);
+                }
             }
         }
-        if (bNeverPlayFound)
-            fn_vPlayEvent(p_stEvent, 2, p_stSuperObject);
     }
-    goto Cleanup;
-PlayCurrentEvents2:
-    p_stEvent = fn_p_GetEventsAddress(p_stAnim, 0, h_3dData->h_CurrentObjectsTable);
-    for (i = 0; (short)i < p_stAnim->ucNumberOfEvents; i++, p_stEvent++)
-    {
-        if (p_stEvent->p_stfEventInTBL->ucFirstCall != 0xFF)
-            fn_vPlayEvent(p_stEvent, 2, p_stSuperObject);
-    }
-    goto Cleanup;
-PlayCurrentEvents:
-    p_stEvent = fn_p_GetEventsAddress(p_stAnim, 0, h_3dData->h_CurrentObjectsTable);
-    for (i = 0; (short)i < p_stAnim->ucNumberOfEvents; i++, p_stEvent++)
-    {
-        if (p_stEvent->p_stfEventInTBL->ucFirstCall != 0xFF)
-            fn_vPlayEvent(p_stEvent, 2, p_stSuperObject);
-    }
-Cleanup:
     h_3dData->ucNextEvent = 0;
     if (h_3dData->d_ucEventActivation != 0)
+    {
         HMU_fn_vFree((void**)&h_3dData->d_ucEventActivation, 1);
-    h_3dData->d_ucEventActivation = 0;
+        h_3dData->d_ucEventActivation = 0;
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\playevts.c lines 310–373 */
@@ -1902,20 +1904,14 @@ void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* _hCharacter, tdst
 {
     tdstEvent_* p_stEvent;
     unsigned char ucNumberOfEvents;
-    float xFrame;
 
     p_stEvent = fn_p_GetEventsAddress(hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim, 0, 0);
     if (p_stEvent != NULL)
     {
         ucNumberOfEvents = hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucNumberOfEvents;
-        while ((unsigned char)hNewSubAnimInUse->ucNextEvent != ucNumberOfEvents)
+        while ((unsigned char)hNewSubAnimInUse->ucNextEvent != ucNumberOfEvents &&
+               (float)(unsigned int)p_stEvent[hNewSubAnimInUse->ucNextEvent].uwFrameNumber <= hNewSubAnimInUse->xFrameNumber)
         {
-            if ((short)p_stEvent[hNewSubAnimInUse->ucNextEvent].uwFrameNumber >= 0)
-                xFrame = (float)p_stEvent[hNewSubAnimInUse->ucNextEvent].uwFrameNumber;
-            else
-                xFrame = (float)((short)p_stEvent[hNewSubAnimInUse->ucNextEvent].uwFrameNumber >> 1);
-            if (xFrame + xFrame > hNewSubAnimInUse->xFrameNumber)
-                break;
             if (hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] == 0)
             {
                 fn_vPlayEvent(&p_stEvent[hNewSubAnimInUse->ucNextEvent], 0, _hCharacter);

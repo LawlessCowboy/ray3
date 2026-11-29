@@ -1576,8 +1576,8 @@ int C_LoadingScreen::LoadTexture(char* TextureFileName, unsigned int** ppTexture
 {
     unsigned int SizeOfFile;
     int hFile;
-    S_TXR_Header_* pHeader;
     unsigned char* pData;
+    S_TXR_Header_* pHeader;
     hFile = CD_OpenFile(TextureFileName);
     if (hFile < 0) {
         return 0;
@@ -1586,9 +1586,9 @@ int C_LoadingScreen::LoadTexture(char* TextureFileName, unsigned int** ppTexture
     CD_Seek(hFile, 0, 0);
     *ppTextureData = (unsigned int*)PS2glAllocator64(SizeOfFile);
     CD_Read(hFile, (char*)*ppTextureData, (int)SizeOfFile);
+    PS2glGenTextures(1, pTextureName);
     pHeader = (S_TXR_Header_*)*ppTextureData;
     pData = (unsigned char*)pHeader + 0x10;
-    PS2glGenTextures(1, pTextureName);
     PS2glBindTexture(0xDE1, *pTextureName);
     g_PS2glContext.eTexUserMaintainMode = 2;
     g_PS2glContext.eTexConvMode = 3;

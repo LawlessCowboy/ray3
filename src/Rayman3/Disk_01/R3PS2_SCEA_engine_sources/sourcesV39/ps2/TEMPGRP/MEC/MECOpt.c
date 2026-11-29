@@ -395,6 +395,8 @@ inline unsigned char MEC_fn_bObstacleNotDeleted(DNM_stMecObstacle* p_stObstacle)
 
 static inline void MEC_vCopyVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s) { ((int*)(_d))[0] = ((int*)(_s))[0]; ((int*)(_d))[1] = ((int*)(_s))[1]; ((int*)(_d))[2] = ((int*)(_s))[2]; }
 
+static inline void MEC_vSubVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, MTH3D_tdstVector_* _b) { _d->xX = _a->xX - _b->xX; _d->xY = _a->xY - _b->xY; _d->xZ = _a->xZ - _b->xZ; }
+static inline void MEC_vAddVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, MTH3D_tdstVector_* _b) { _d->xX = _a->xX + _b->xX; _d->xY = _a->xY + _b->xY; _d->xZ = _a->xZ + _b->xZ; }
 static inline void MEC_vDivScalarVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, float _s) { (_d)->xX = (_a)->xX / _s; (_d)->xY = (_a)->xY / _s; (_d)->xZ = (_a)->xZ / _s; }
 inline float MTH_xDot3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2) { float _r; asm { mula.s _x1, _x2 } asm { madda.s _y1, _y2 } asm { madd.s _r, _z1, _z2 } return _r; }
 
@@ -428,19 +430,20 @@ static inline float MEC_M_xLimitSpeed(float _xMove, float _xMax)
 {
     float xScratch;
     union { float f; unsigned int i; } uSign;
-    unsigned long ulBits;
+    unsigned int ulBits;
     float xSign;
 
-    xSign = 0.0f;
     xScratch = _xMove;
-    ulBits = *(int*)&xScratch;
-    if (ulBits)
+    ulBits = *(unsigned int*)&xScratch;
+    if ((ulBits & 0x7FFFFFFF) == 0)
     {
-        uSign.i = (unsigned int)ulBits;
-        uSign.i &= 0x80000000;
-        uSign.i |= 0x3F800000;
-        xSign = uSign.f;
+        xSign = 0.0f;
+        return _xMax * xSign;
     }
+    uSign.i = ulBits;
+    uSign.i &= 0x80000000;
+    uSign.i |= 0x3F800000;
+    xSign = uSign.f;
     return _xMax * xSign;
 }
 
@@ -594,6 +597,23 @@ void MEC_fn_vInertia(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformat
     }
 }
 
+/* Set the translation of a matrix (MAT_M_vSetTranslation as an inline
+   function: the pointer parameters keep retail's address registers). */
+inline void MEC_vSetTranslationVector(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
+{
+    if (_hMatrix->eType == MAT_eTransform_Identity) _hMatrix->eType = MAT_eTransform_Translation;
+    *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX = ((int*)_p_stTrans)[0]; *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY = ((int*)_p_stTrans)[1]; *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ = ((int*)_p_stTrans)[2];
+    _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+
+/* R5900 sqrt.s; MWCC cannot emit it from plain C. */
+inline float MEC_M_xSqrt(float _xA)
+{
+    float _xResult;
+    asm { sqrt.s _xResult, _xA }
+    return _xResult;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 170–222 */
 /* addr: 0x00310190  size: 608 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -642,52 +662,42 @@ void MEC_fn_vInertia(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformat
 void MEC_fn_vAddTiltSpeed(DNM_stDynamics* p_stDynamic)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
-    MTH3D_tdstVector_ stI;
-    MTH3D_tdstVector_ stJ;
-    MTH3D_tdstVector_ stK;
-    MTH3D_tdstVector_ stInitialTranslation;
-    MTH3D_tdstVector_ stAngle;
-    MTH3D_tdstVector_ stTilt;
-    MTH3D_tdstVector_ stPosition;
-    float xDot;
-    float xSpeedNorm;
-    float xSqr;
-    float xTiltOrigin;
+    float xAngle;
+    float xTiltAngle;
+    float xInitTiltAngle;
     float xInertia;
-    float xNewAngle;
-    float xDiff;
+    MTH3D_tdstVector_ stPreviousI;
+    MTH3D_tdstVector_ stCurrentJ;
+    MTH3D_tdstVector_ stCurrentK;
+    MTH3D_tdstVector_ stInitialTranslation;
+    MTH3D_tdstVector_ stVector;
+    MTH3D_tdstVector_ stOriginTranslation;
+    MTH3D_tdstVector_ stPosition;
+    MTH3D_tdstVector_* p_stTrans;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     xInertia = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltInertia;
-    MAT_fn_vGetRotationVectorBaseI(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix, &stI);
-    MAT_fn_vGetRotationVectorBaseJ(hCurrentMatrix, &stJ);
-    MAT_fn_vGetRotationVectorBaseK(hCurrentMatrix, &stK);
-    xDot = MEC_M_xDotProduct(stI.xX, stI.xY, stI.xZ, stJ.xX, stJ.xY, stJ.xZ);
-    xSqr = MEC_M_xSqr3(p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ);
-    asm { sqrt.s xSpeedNorm, xSqr }
-    xNewAngle = xDot * p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltIntensity;
-    xNewAngle = xNewAngle * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
-    xNewAngle = xNewAngle / 10.0f;
-    xNewAngle = xNewAngle * (1.0f - xInertia) + p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltAngle * xInertia;
-    xDiff = xNewAngle - p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltAngle;
-    if (xDiff != 0.0f)
+    MAT_fn_vGetRotationVectorBaseI(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix, &stPreviousI);
+    MAT_fn_vGetRotationVectorBaseJ(hCurrentMatrix, &stCurrentJ);
+    MAT_fn_vGetRotationVectorBaseK(hCurrentMatrix, &stCurrentK);
+    xTiltAngle = MTH_xDot3(stPreviousI.xX, stCurrentJ.xX, stPreviousI.xY, stCurrentJ.xY, stPreviousI.xZ, stCurrentJ.xZ);
+    xTiltAngle = xTiltAngle * p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltIntensity * MEC_M_xSqrt(MEC_M_xSqr3(p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ));
+    xTiltAngle = xTiltAngle / 10.0f;
+    xInitTiltAngle = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltAngle;
+    xTiltAngle = xTiltAngle * (1.0f - xInertia) + xInitTiltAngle * xInertia;
+    xAngle = xTiltAngle - xInitTiltAngle;
+    if (xAngle != 0.0f)
     {
-        p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltAngle = xNewAngle;
-        stAngle.xX = 0.0f; stAngle.xY = 1.0f; stAngle.xZ = 0.0f;
-        xTiltOrigin = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin;
-        stTilt.xX = xTiltOrigin * stK.xX; stTilt.xY = xTiltOrigin * stK.xY; stTilt.xZ = xTiltOrigin * stK.xZ;
-        *(int*)&stInitialTranslation.xX = *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX; *(int*)&stInitialTranslation.xY = *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY; *(int*)&stInitialTranslation.xZ = *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ;
-        if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation;
-        *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = *(int*)&stTilt.xX; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = *(int*)&stTilt.xY; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&stTilt.xZ;
-        hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-        MAT_fn_vRotateAroundAxis(hCurrentMatrix, &stAngle, xDiff);
-        stAngle.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - stTilt.xX;
-        stAngle.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - stTilt.xY;
-        stAngle.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - stTilt.xZ;
-        stPosition.xX = stInitialTranslation.xX + stAngle.xX; stPosition.xY = stInitialTranslation.xY + stAngle.xY; stPosition.xZ = stInitialTranslation.xZ + stAngle.xZ;
-        if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation;
-        *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = *(int*)&stPosition.xX; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = *(int*)&stPosition.xY; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&stPosition.xZ;
-        hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+        p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltAngle = xTiltAngle;
+        stVector.xX = 0.0f; stVector.xY = 1.0f; stVector.xZ = 0.0f;
+        stOriginTranslation.xX = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xX; stOriginTranslation.xY = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xY; stOriginTranslation.xZ = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xZ;
+        MEC_vCopyVector(&stInitialTranslation, (MTH3D_tdstVector_*)&hCurrentMatrix->stTransformMatrix.stCol_3);
+        p_stTrans = (MTH3D_tdstVector_*)&hCurrentMatrix->stTransformMatrix.stCol_3;
+        MEC_vSetTranslationVector(hCurrentMatrix, &stOriginTranslation);
+        MAT_fn_vRotateAroundAxis(hCurrentMatrix, &stVector, xAngle);
+        MEC_vSubVector(&stVector, p_stTrans, &stOriginTranslation);
+        MEC_vAddVector(&stPosition, &stInitialTranslation, &stVector);
+        MEC_vSetTranslationVector(hCurrentMatrix, &stPosition);
     }
 }
 
@@ -742,7 +752,7 @@ void MEC_fn_vCancelTilt(DNM_stDynamics* p_stDynamic)
         MAT_fn_vGetRotationVectorBaseK(hCurrentMatrix, &stCurrentK);
         stVector.xX = 0.0f; stVector.xY = 1.0f; stVector.xZ = 0.0f;
         xTiltX = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xX; xTiltY = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xY; xTiltZ = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xZ;
-        MTH3D_M_vCopyVector(&stInitialTranslation, &hCurrentMatrix->stTransformMatrix.stCol_3);
+        MTH3D_M_vCopyVector(&stInitialTranslation, (MTH3D_tdstVector_*)&hCurrentMatrix->stTransformMatrix.stCol_3);
         hCurrentMatrix->stTransformMatrix.stCol_3.xX -= xTiltX; hCurrentMatrix->stTransformMatrix.stCol_3.xY -= xTiltY; hCurrentMatrix->stTransformMatrix.stCol_3.xZ -= xTiltZ;
         MAT_fn_vRotateAroundAxis(hCurrentMatrix, &stVector, -xAngle);
         if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = *(int*)&stInitialTranslation.xX; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = *(int*)&stInitialTranslation.xY; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&stInitialTranslation.xZ; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
@@ -1151,7 +1161,7 @@ void MEC_fn_vSpeedLimit(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransfor
     MAT_fn_vRotateVector(&stMove, hInvMatrix, &stMove);
     stMaxMove.i[0] = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stMaxSpeed.xX; stMaxMove.i[1] = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stMaxSpeed.xY; stMaxMove.i[2] = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stMaxSpeed.xZ;
     stMaxMove.v.xX = xDT * stMaxMove.v.xX; stMaxMove.v.xY = xDT * stMaxMove.v.xY; stMaxMove.v.xZ = xDT * stMaxMove.v.xZ;
-    stCorrectMove.i[0] = *(int*)&stMove.xX; stCorrectMove.i[1] = *(int*)&stMove.xY; stCorrectMove.i[2] = *(int*)&stMove.xZ;
+    MEC_vCopyVector(&stCorrectMove.v, &stMove);
     if (MTH_M_xAbs(stMove.xX) > stMaxMove.v.xX) stCorrectMove.v.xX = MEC_M_xLimitSpeed(stMove.xX, stMaxMove.v.xX);
     if (MTH_M_xAbs(stMove.xY) > stMaxMove.v.xY) stCorrectMove.v.xY = MEC_M_xLimitSpeed(stMove.xY, stMaxMove.v.xY);
     if (MTH_M_xAbs(stMove.xZ) > stMaxMove.v.xZ) stCorrectMove.v.xZ = MEC_M_xLimitSpeed(stMove.xZ, stMaxMove.v.xZ);
@@ -1457,8 +1467,8 @@ unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacl
                     bObstacleOk = (unsigned char)((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10) ? 1 : 0);
                 else if (MEC_fn_bMaterialIsSolid(p_stTmpObstacle->hCollidedMaterial))
                 {
-                    MEC_fn_vReportCollision(p_stDynamic, p_stSupObj, 1, p_stTmpObstacle, 0);
                     bObstacleOk = 0;
+                    MEC_fn_vReportCollision(p_stDynamic, p_stSupObj, 1, p_stTmpObstacle, 0);
                 }
                 else
                     bObstacleOk = 0;

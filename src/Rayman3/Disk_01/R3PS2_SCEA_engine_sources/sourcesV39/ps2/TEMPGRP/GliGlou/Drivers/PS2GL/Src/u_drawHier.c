@@ -2058,19 +2058,19 @@ void GLI_vInspectObjectForShadow(GEO_tdstGeometricObject_* p_stObj)
  */
 void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
 {
-    SECT_tdstSector_* hSectorObject;
-    int i;
-    GEO_tdstVisualSet_* hVisualSet;
-    tdstObjectsTablesList_* p_stObjectTable;
     tdstObjectsTableElement_* p_ObjectsTableElement;
-    PO_tdstPhysicalObject_* PO;
-    IPO_tdstInstanciatedPhysicalObject_* hIPO;
-    HIE_tdstSuperObject_* hChild;
     tdstEngineObject_* p_stCharacter;
+    GEO_tdstVisualSet_* hVisualSet;
+    int i;
+    SECT_tdstSector_* hSectorObject;
     tdst3dData_* p_st3dData;
     short iNbElement;
     int iNbLod;
     int iOffset;
+    PO_tdstPhysicalObject_* PO;
+    IPO_tdstInstanciatedPhysicalObject_* hIPO;
+    tdstObjectsTablesList_* p_stObjectTable;
+    HIE_tdstSuperObject_* hChild;
 
     if (_hSO != NULL) {
         iNbElement = 0;
@@ -2082,7 +2082,6 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
                 iNbElement++;
             } while (hChild != NULL);
         }
-    }
     if (_hSO->ulTypeOfLinkedObject == 2) {
         if (_hSO != NULL) {
             p_stCharacter = _hSO->hLinkedObject.p_stCharacter;
@@ -2091,10 +2090,11 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
                 if (p_st3dData != NULL) {
                     p_stObjectTable = p_st3dData->h_CurrentObjectsTable;
                     if (p_stObjectTable != NULL) {
-                        iNbElement = 0;
-                        if (p_stObjectTable->wNumberOfElement != 0) {
-                            p_ObjectsTableElement = p_stObjectTable->d_stObjectsTable;
-                            for (; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
+                        {
+                            if (p_stObjectTable->wNumberOfElement != 0) {
+                                p_ObjectsTableElement = p_stObjectTable->d_stObjectsTable;
+                            }
+                            for (iNbElement = 0; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
                                 if (p_ObjectsTableElement->wTypeOfTarget == 0) {
                                     hVisualSet = PO_fn_hGetVisualSet((PO_tdstPhysicalObject_*)p_ObjectsTableElement->h_Target);
                                     if (hVisualSet != NULL) {
@@ -2102,7 +2102,7 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
                                             if (hVisualSet->xNbLodDefinitions == 0) {
                                                 GLI_vInspectObjectForShadow(hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject);
                                             } else {
-                                                for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iNbLod++, iOffset += 4) {
+                                                for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iOffset += 4, iNbLod++) {
                                                     GLI_vInspectObjectForShadow(((GEO_tduVSObject_*)((char*)hVisualSet->d_p_stLodDefinitions + iOffset))->p_stGeometricObject);
                                                 }
                                             }
@@ -2138,6 +2138,7 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
         if (PO != NULL) {
             GLI_PS2GL_BuildSpecifForPO(PO);
         }
+    }
     }
 }
 
@@ -2397,10 +2398,9 @@ void GLI_vCleanDispTemporaryDataSPO(HIE_tdstSuperObject_* _hSprObj)
                     p_stObjectTable = p_st3dData->h_CurrentObjectsTable;
                     if (p_stObjectTable != NULL) {
                         if (p_stObjectTable->wNumberOfElement != 0) {
-                            iNbElement = 0;
                             p_ObjectsTableElement = p_stObjectTable->d_stObjectsTable;
                         }
-                        for (; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
+                        for (iNbElement = 0; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
                             if (p_ObjectsTableElement->wTypeOfTarget == 0) {
                                 hVisualSet = PO_fn_hGetVisualSet((PO_tdstPhysicalObject_*)p_ObjectsTableElement->h_Target);
                                 if (hVisualSet != NULL) {
@@ -2408,7 +2408,7 @@ void GLI_vCleanDispTemporaryDataSPO(HIE_tdstSuperObject_* _hSprObj)
                                         if (hVisualSet->xNbLodDefinitions == 0) {
                                             GLI_vCleanGeoObj(hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject);
                                         } else {
-                                            for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iNbLod++, iOffset += 4) {
+                                            for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iOffset += 4, iNbLod++) {
                                                 GLI_vCleanGeoObj(((GEO_tduVSObject_*)((char*)hVisualSet->d_p_stLodDefinitions + iOffset))->p_stGeometricObject);
                                             }
                                         }

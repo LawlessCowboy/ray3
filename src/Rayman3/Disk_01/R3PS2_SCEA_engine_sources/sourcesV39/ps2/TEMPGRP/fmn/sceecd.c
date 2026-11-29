@@ -204,26 +204,40 @@ char* pBuffer;
  * compare a candidate object's line table as an extra checkpoint.
  */
 #pragma opt_propagation off
+static inline int FindChild(stFile_** ppLevel, char* work)
+{
+    int numBytes;
+    int i;
+    stFile_* pLevel = *ppLevel;
+    if (pLevel->pChild == NULL) {
+        ReadDirInCache(pLevel);
+    }
+    if (pLevel->pChild != NULL) {
+        for (i = 0, numBytes = 0; i < pLevel->nb_sons; numBytes += 32, i++) {
+            if (strcmp(work, (char*)pLevel->pChild + numBytes + 0xC) == 0) {
+                *ppLevel = &pLevel->pChild[i];
+                return (*ppLevel)->length;
+            }
+        }
+    }
+    return -1;
+}
 int SCEECdSearchFile(anon_0* fp, char* name)
 {
-    char* namePtr;
     stFile_* pLevel;
     int level;
-    int i;
-    int numBytes;
     char* workPtr;
     char work[16];
     static int RootDirAlreadyLoaded;
     int lSize;
-    namePtr = name;
     if (name[0] != '\\') {
         return 0;
     }
     if (!RootDirAlreadyLoaded) {
         CDmode.trycount = 20;
-        g_NbSectRead++;
         CDmode.spindlctrl = 0;
         CDmode.datapattern = 0;
+        g_NbSectRead++;
         SearchSectorCache(0x10, loadbufRootDir);
         g_NbCacheFiles = 1;
         pRootDirCache = ax_FileCache;
@@ -235,31 +249,22 @@ int SCEECdSearchFile(anon_0* fp, char* name)
         RootDirAlreadyLoaded = 1;
     }
     pLevel = pRootDirCache;
-    for (level = 0; level < 8; level++) {
+    level = 0;
+    do {
         work[0] = 0;
         workPtr = work;
-        namePtr++;
-        while (*namePtr != '\\' && *namePtr != 0 && workPtr < work + 16) {
-            *workPtr = *namePtr;
-            namePtr++;
+        name++;
+        while (*name != '\\' && *name != 0 && workPtr < work + 16) {
+            *workPtr = *name;
+            name++;
             workPtr++;
         }
         if (workPtr >= work + 16) {
             return 0;
         }
         *workPtr = 0;
-        if (*namePtr == 0) {
-            if (pLevel->pChild == NULL) {
-                ReadDirInCache(pLevel);
-            }
-            for (i = 0, numBytes = 0; i < pLevel->nb_sons; i++, numBytes += 32) {
-                if (strcmp(work, *((char*)pLevel->pChild + numBytes + 0xC)) == 0) {
-                    pLevel = &pLevel->pChild[i];
-                    lSize = pLevel->length;
-                    break;
-                }
-                lSize = -1;
-            }
+        if (*name == 0) {
+            lSize = FindChild(&pLevel, work);
             if (lSize >= 0) {
                 fp->pos = pLevel->sector;
                 fp->size = lSize;
@@ -267,22 +272,12 @@ int SCEECdSearchFile(anon_0* fp, char* name)
             }
             return 0;
         } else {
-            if (pLevel->pChild == NULL) {
-                ReadDirInCache(pLevel);
-            }
-            for (i = 0, numBytes = 0; i < pLevel->nb_sons; i++, numBytes += 32) {
-                if (strcmp(work, *((char*)pLevel->pChild + numBytes + 0xC)) == 0) {
-                    pLevel = &pLevel->pChild[i];
-                    lSize = pLevel->length;
-                    break;
-                }
-                lSize = -1;
-            }
+            lSize = FindChild(&pLevel, work);
             if (lSize < 0) {
                 return 0;
             }
         }
-    }
+    } while (++level < 8);
     return 0;
 }
 #pragma opt_propagation reset
@@ -357,13 +352,13 @@ int ReadDirInCache(stFile_* pLevel)
     }
     for (i = 0; i < numSectors; i++) {
         last = 0;
-        uiSector = pLevel->sector;
+        uiSector = pLevel->sector + i;
         CDmode.trycount = 20;
         g_NbSectRead++;
         CDmode.spindlctrl = 0;
         CDmode.datapattern = 0;
-        SearchSectorCache((unsigned long)(uiSector + i), loadbuf);
-        for (first = loadbuf + last; first[0] != 0; first = loadbuf + last) {
+        SearchSectorCache((unsigned long)uiSector, loadbuf);
+        while (*(first = loadbuf + last) != 0) {
             l = first[0x20];
             n = last + 0x21;
             j = 0;

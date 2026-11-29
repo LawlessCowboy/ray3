@@ -234,8 +234,7 @@ void J_GetInterpolPointOnEdge(J_ParticleFace_* pFace, J_InterpolPoint_* pPoint, 
     else if (Edge == 2) { p1 = 2; p2 = 0; }
     else { p1 = 0; p2 = 1; }
 
-    pUV0 = &pFace->pUVs[0][0];
-    A[1] = (U - pUV0[p1 * 2]) / (pUV0[p2 * 2] - pUV0[p1 * 2]);
+    A[1] = (U - pFace->pUVs[p1][0]) / (pFace->pUVs[p2][0] - pFace->pUVs[p1][0]);
     A[0] = 1.0f - A[1];
     pPts1 = &pFace->pPoints[p1][0];
     pPts2 = &pFace->pPoints[p2][0];

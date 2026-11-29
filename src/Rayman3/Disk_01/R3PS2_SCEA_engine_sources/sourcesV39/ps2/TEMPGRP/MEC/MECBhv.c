@@ -1329,32 +1329,34 @@ void MEC_fn_vBaseObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperOb
     int lObstacle;
     unsigned int ulFlags;
 
-    hInitialMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags | 0x10;
     p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags;
     p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags;
     if (fn_ucCollSetGetCollComputeFrequencySO(hSupObj) > 1) {
         stInitialMatrix = p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
-        if (stInitialMatrix.eType == MAT_eTransform_Identity) {
-            stInitialMatrix.eType = MAT_eTransform_Translation;
+        hInitialMatrix = &stInitialMatrix;
+        if (hInitialMatrix->eType == MAT_eTransform_Identity) {
+            hInitialMatrix->eType = MAT_eTransform_Translation;
         }
-        *(int*)&stInitialMatrix.stTransformMatrix.stCol_3.xX = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xX;
-        *(int*)&stInitialMatrix.stTransformMatrix.stCol_3.xY = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xY;
-        *(int*)&stInitialMatrix.stTransformMatrix.stCol_3.xZ = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xZ;
-        stInitialMatrix.stTransformMatrix.stCol_3.xW = 1.0f;
+        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xX = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xX;
+        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xY = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xY;
+        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xZ;
+        hInitialMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    } else {
+        hInitialMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
     }
     if (MEC_fn_bCollision(&lObstacle,
                           g_a_stObstacle,
                           p_stDynamic,
                           hSupObj,
-                          NULL,
+                          hInitialMatrix,
                           hCurrentMatrix,
                           (unsigned char)((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x00400000) ? 1 : 0))) {
         MEC_fn_vEdgeAnalysis(p_stDynamic, lObstacle, g_a_stObstacle, NULL);
         MEC_fn_vCollideBaseMechanic(p_stDynamic, hSupObj, lObstacle, g_a_stObstacle, xDT);
     } else {
-        ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFF0000;
+        ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFEFFFF;
         p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags;
         p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags;
     }
@@ -2876,6 +2878,8 @@ void MEC_fn_vGroundGuess(DNM_stDynamics* p_stDynamic, float xDT)
     MTH3D_tdstVector_ stResult;
     MTH3D_tdstVector_* p_stNormal;
     MAT_tdstTransformation_* hCurrentMatrix;
+    MTH4D_tdstVector_* hPrev;
+    float xPrevX;
     float xSq;
     float xDot;
     float xDeltaX;
@@ -2887,16 +2891,17 @@ void MEC_fn_vGroundGuess(DNM_stDynamics* p_stDynamic, float xDT)
     float xInv;
 
     p_stNormal = &p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stGroundNormal;
-    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
-    if ((p_stNormal->xX == 0.0f) && (p_stNormal->xY == 0.0f) && (p_stNormal->xZ == 0.0f)) {
+    xNormalX = p_stNormal->xX;
+    if ((xNormalX == 0.0f) && (p_stNormal->xY == 0.0f) && (p_stNormal->xZ == 0.0f)) {
         return;
     }
+    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+    hPrev = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3;
     xDeltaX = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xX - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xX;
     xDeltaY = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xY - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xY;
     xDeltaZ = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xZ - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xZ;
-    xNormalX = p_stNormal->xX;
-    xNormalY = p_stNormal->xY;
     xNormalZ = p_stNormal->xZ;
+    xNormalY = p_stNormal->xY;
     MTH_DOT3_TO(xDot, xDeltaX, xNormalX, xDeltaY, xNormalY, xDeltaZ, xNormalZ);
     MTH_SQR3_TO(xSq, xNormalX, xNormalY, xNormalZ);
     MTH_SQRT_TO(xNorm, xSq);
@@ -2911,15 +2916,18 @@ void MEC_fn_vGroundGuess(DNM_stDynamics* p_stDynamic, float xDT)
     stVector.xX = xDot * stVector.xX;
     stVector.xY = xDot * stVector.xY;
     stVector.xZ = xDot * stVector.xZ;
-    stResult.xX = p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xX + (xDeltaX - stVector.xX);
-    stResult.xY = p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xY + (xDeltaY - stVector.xY);
-    stResult.xZ = p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xZ + (xDeltaZ - stVector.xZ);
+    xDeltaX = xDeltaX - stVector.xX;
+    xDeltaY = xDeltaY - stVector.xY;
+    xDeltaZ = xDeltaZ - stVector.xZ;
+    stResult.xX = p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xX + xDeltaX;
+    stResult.xY = hPrev->xY + xDeltaY;
+    stResult.xZ = hPrev->xZ + xDeltaZ;
     if (hCurrentMatrix->eType == MAT_eTransform_Identity) {
         hCurrentMatrix->eType = MAT_eTransform_Translation;
     }
-    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = *(int*)&stResult.xX;
-    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = *(int*)&stResult.xY;
-    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&stResult.xZ;
+    ((int*)&hCurrentMatrix->stTransformMatrix.stCol_3)[0] = ((int*)&stResult)[0];
+    ((int*)&hCurrentMatrix->stTransformMatrix.stCol_3)[1] = ((int*)&stResult)[1];
+    ((int*)&hCurrentMatrix->stTransformMatrix.stCol_3)[2] = ((int*)&stResult)[2];
     hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
     MEC_fn_vComputeSpeed(p_stDynamic, xDT);
 }

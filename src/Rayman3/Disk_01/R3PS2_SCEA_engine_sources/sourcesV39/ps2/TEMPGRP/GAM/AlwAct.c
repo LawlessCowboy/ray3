@@ -1599,9 +1599,8 @@ void fn_vDestroyAllHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
         } while (p_stChild != (HIE_tdstSuperObject_*)0);
     }
     HIE_fn_vIsolate(p_stSuperObject);
-    if (p_stSuperObject->ulTypeOfLinkedObject == 2)
+    switch (p_stSuperObject->ulTypeOfLinkedObject) { case 2: if (!fn_ucIsAnAlwaysObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
     {
-        if (!fn_ucIsAnAlwaysObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
         {
             if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
             {
@@ -1609,9 +1608,9 @@ void fn_vDestroyAllHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
             }
             else
             {
+                p_stCharacter = p_stSuperObject->hLinkedObject.p_stCharacter;
                 if (p_stSuperObject->ulTypeOfLinkedObject == 2)
                 {
-                    p_stCharacter = p_stSuperObject->hLinkedObject.p_stCharacter;
                     for (i = 10; i >= 0; i--)
                     {
                         if (((void**)p_stCharacter)[i] != 0)
@@ -1626,7 +1625,7 @@ void fn_vDestroyAllHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
                 }
             }
         }
-    }
+    } break; default: break; }
     if (p_stSuperObject->ulTypeOfLinkedObject == 2)
     {
         if (fn_ucIsAnAlwaysObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))

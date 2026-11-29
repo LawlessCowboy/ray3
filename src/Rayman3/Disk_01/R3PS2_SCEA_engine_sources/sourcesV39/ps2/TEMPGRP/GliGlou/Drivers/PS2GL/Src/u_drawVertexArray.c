@@ -788,6 +788,7 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
     do
     {
         asm {
+            .set noreorder
             vwaitq
             vmulq.xyz vf7, vf4, Q
             lqc2 vf4, 0(pTempArray)
@@ -811,12 +812,13 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
             addi v0, v0, -1
             lh v1, 0(pIndices)
             addi pIndices, pIndices, 2
-            li a0, 0x7fff
+            addiu a0, zero, 0x7fff
             and v1, v1, a0
             sll v1, v1, 2
             add v1, v1, pInstanceNormals
             bnez v0, again
             sw at, 0(v1)
+            .set reorder
           done:
         }
         xNbPoints--;

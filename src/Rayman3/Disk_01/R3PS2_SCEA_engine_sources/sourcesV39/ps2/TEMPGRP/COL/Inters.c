@@ -11,6 +11,20 @@
     asm { madd.s _result, _z, _z }
 
 /* sqrt.s has no C form under the baseline. */
+inline float MTH_xSqrtNoHazard(float _x)
+{
+    float _r;
+    asm { .set noreorder; sqrt.s _r, _x; .set reorder }
+    return _r;
+}
+
+inline float MTH_xDot3N(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)
+{
+    float _r;
+    asm { .set noreorder; mula.s _x1, _x2; madda.s _y1, _y2; madd.s _r, _z1, _z2; .set reorder }
+    return _r;
+}
+
 inline float MTH_xSqrt(float _x)
 {
     float _r;
@@ -139,27 +153,31 @@ short INT_fn_xTrinomeResolution(float xA, float xB, float xC, float* p_xT1, floa
 
 short INT_fn_xTrinomeResolution(float xA, float xB, float xC, float* p_xT1, float* p_xT2)
 {
-    float xDiv;
     float xDelta;
+    float xDeltaSqrt;
+    float xDiv;
 
     if (xA != 0.0f) {
         xDelta = xB * xB - 4.0f * (xA * xC);
         if (xDelta > 0.0f) {
-            xDelta = MTH_xSqrt(xDelta);
+            xDeltaSqrt = MTH_xSqrtNoHazard(xDelta);
             xDiv = 1.0f / (xA + xA);
-            *p_xT1 = xDiv * (-xB + xDelta);
-            *p_xT2 = xDiv * (-xB - xDelta);
+            *p_xT1 = xDiv * (-xB + xDeltaSqrt);
+            *p_xT2 = xDiv * (-xB - xDeltaSqrt);
             return 2;
-        }
-        if (xDelta < 0.0f)
+        } else if (xDelta < 0.0f) {
             return 0;
-        if (xDelta == 0.0f) {
+        } else if (xDelta == 0.0f) {
             *p_xT1 = -(xB / (xA + xA));
             return 1;
         }
-    } else if (xB != 0.0f) {
-        *p_xT1 = -(xC / xB);
-        return 1;
+    } else {
+        if (xB != 0.0f) {
+            *p_xT1 = -(xC / xB);
+            return 1;
+        } else {
+            return 0;
+        }
     }
     return 0;
 }
@@ -390,11 +408,108 @@ int INT_fn_bGetInclusionPointInBox(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVecto
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline int INT_M_bInBox2(float* p, float* mn, float* mx, int i, int j)
+{
+    if (p[i] < mn[i])
+        return 0;
+    if (p[i] > mx[i])
+        return 0;
+    if (p[j] < mn[j])
+        return 0;
+    return p[j] <= mx[j];
+}
+
 unsigned char INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, float* p_xT, MTH3D_tdstVector_* p_stHit, MTH3D_tdstVector_* p_stNormal)
 {
     unsigned int ulVertex2Test;
     unsigned int ulVertex1Test;
-    /* TODO: decompile from asm/... */
+
+    ulVertex1Test = INT_fn_ulGetPositionPointWithBox(p_stVertex1, p_stMinPoint, p_stMaxPoint);
+    if (ulVertex1Test == 0)
+        return 0;
+    ulVertex2Test = INT_fn_ulGetPositionPointWithBox(p_stVertex2, p_stMinPoint, p_stMaxPoint);
+    if (ulVertex1Test & ulVertex2Test)
+        return 0;
+
+    if (ulVertex1Test & 1) {
+        *p_xT = (p_stMinPoint->xX - p_stVertex1->xX) / p_stVect12->xX;
+        p_stHit->xX = p_stMinPoint->xX;
+        p_stHit->xY = p_stVertex1->xY + p_stVect12->xY * *p_xT;
+        p_stHit->xZ = p_stVertex1->xZ + p_stVect12->xZ * *p_xT;
+        if (INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 1, 2)) {
+            *(int*)&p_stNormal->xX = *(int*)&COL_g_a6_stBoxSidesNormal[0].xX;
+            *(int*)&p_stNormal->xY = *(int*)&COL_g_a6_stBoxSidesNormal[0].xY;
+            *(int*)&p_stNormal->xZ = *(int*)&COL_g_a6_stBoxSidesNormal[0].xZ;
+            return 1;
+        }
+    }
+
+    if (ulVertex1Test & 2) {
+        *p_xT = (p_stMaxPoint->xX - p_stVertex1->xX) / p_stVect12->xX;
+        p_stHit->xX = p_stMaxPoint->xX;
+        p_stHit->xY = p_stVertex1->xY + p_stVect12->xY * *p_xT;
+        p_stHit->xZ = p_stVertex1->xZ + p_stVect12->xZ * *p_xT;
+        if (INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 1, 2)) {
+            *(int*)&p_stNormal->xX = *(int*)&COL_g_a6_stBoxSidesNormal[1].xX;
+            *(int*)&p_stNormal->xY = *(int*)&COL_g_a6_stBoxSidesNormal[1].xY;
+            *(int*)&p_stNormal->xZ = *(int*)&COL_g_a6_stBoxSidesNormal[1].xZ;
+            return 1;
+        }
+    }
+
+    if (ulVertex1Test & 4) {
+        *p_xT = (p_stMinPoint->xY - p_stVertex1->xY) / p_stVect12->xY;
+        p_stHit->xX = p_stVertex1->xX + p_stVect12->xX * *p_xT;
+        p_stHit->xY = p_stMinPoint->xY;
+        p_stHit->xZ = p_stVertex1->xZ + p_stVect12->xZ * *p_xT;
+        if (INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 0, 2)) {
+            *(int*)&p_stNormal->xX = *(int*)&COL_g_a6_stBoxSidesNormal[2].xX;
+            *(int*)&p_stNormal->xY = *(int*)&COL_g_a6_stBoxSidesNormal[2].xY;
+            *(int*)&p_stNormal->xZ = *(int*)&COL_g_a6_stBoxSidesNormal[2].xZ;
+            return 1;
+        }
+    }
+
+    if (ulVertex1Test & 8) {
+        *p_xT = (p_stMaxPoint->xY - p_stVertex1->xY) / p_stVect12->xY;
+        p_stHit->xX = p_stVertex1->xX + p_stVect12->xX * *p_xT;
+        p_stHit->xY = p_stMaxPoint->xY;
+        p_stHit->xZ = p_stVertex1->xZ + p_stVect12->xZ * *p_xT;
+        if (INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 0, 2)) {
+            *(int*)&p_stNormal->xX = *(int*)&COL_g_a6_stBoxSidesNormal[3].xX;
+            *(int*)&p_stNormal->xY = *(int*)&COL_g_a6_stBoxSidesNormal[3].xY;
+            *(int*)&p_stNormal->xZ = *(int*)&COL_g_a6_stBoxSidesNormal[3].xZ;
+            return 1;
+        }
+    }
+
+    if (ulVertex1Test & 16) {
+        *p_xT = (p_stMinPoint->xZ - p_stVertex1->xZ) / p_stVect12->xZ;
+        p_stHit->xX = p_stVertex1->xX + p_stVect12->xX * *p_xT;
+        p_stHit->xY = p_stVertex1->xY + p_stVect12->xY * *p_xT;
+        p_stHit->xZ = p_stMinPoint->xZ;
+        if (INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 0, 1)) {
+            *(int*)&p_stNormal->xX = *(int*)&COL_g_a6_stBoxSidesNormal[4].xX;
+            *(int*)&p_stNormal->xY = *(int*)&COL_g_a6_stBoxSidesNormal[4].xY;
+            *(int*)&p_stNormal->xZ = *(int*)&COL_g_a6_stBoxSidesNormal[4].xZ;
+            return 1;
+        }
+    }
+
+    if (ulVertex1Test & 32) {
+        *p_xT = (p_stMaxPoint->xZ - p_stVertex1->xZ) / p_stVect12->xZ;
+        p_stHit->xX = p_stVertex1->xX + p_stVect12->xX * *p_xT;
+        p_stHit->xY = p_stVertex1->xY + p_stVect12->xY * *p_xT;
+        p_stHit->xZ = p_stMaxPoint->xZ;
+        if (INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 0, 1)) {
+            *(int*)&p_stNormal->xX = *(int*)&COL_g_a6_stBoxSidesNormal[5].xX;
+            *(int*)&p_stNormal->xY = *(int*)&COL_g_a6_stBoxSidesNormal[5].xY;
+            *(int*)&p_stNormal->xZ = *(int*)&COL_g_a6_stBoxSidesNormal[5].xZ;
+            return 1;
+        }
+    }
+
+    return 0;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\Inters.c lines 625–732 */
@@ -981,8 +1096,9 @@ unsigned char INT_fn_bFastRejectIntersectSegmentWithTriangle(MTH3D_tdstVector_* 
  */
 unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan, float* p_xT, MTH3D_tdstVector_* p_stHit)
 {
-    float xDivid;
     float xDot;
+    float xDivid;
+    float xT;
 
     if (!INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3))
         return 0;
@@ -990,21 +1106,19 @@ unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertex
     xDot = MTH_xDot3(p_stNormal->xX, p_stVectAB->xX, p_stNormal->xY, p_stVectAB->xY, p_stNormal->xZ, p_stVectAB->xZ);
     if (xDot < 0.0f)
     {
-        xDivid = xDPlan + MTH_xDot3(p_stNormal->xX, p_stVertexA->xX, p_stNormal->xY, p_stVertexA->xY, p_stNormal->xZ, p_stVertexA->xZ);
-        if (xDivid > 0.0f)
+        xDivid = xDPlan + MTH_xDot3R(p_stNormal->xX, p_stVertexA->xX, p_stNormal->xY, p_stVertexA->xY, p_stNormal->xZ, p_stVertexA->xZ);
+        if (xDivid > 0.0f && xDivid < -xDot)
         {
-            if (xDivid < -xDot)
             {
-                xDivid = xDivid / xDot;
-                xDivid = -xDivid;
+                xT = -(xDivid / xDot);
 
-                p_stHit->xX = p_stVertexA->xX + xDivid * p_stVectAB->xX;
-                p_stHit->xY = p_stVertexA->xY + xDivid * p_stVectAB->xY;
-                p_stHit->xZ = p_stVertexA->xZ + xDivid * p_stVectAB->xZ;
+                p_stHit->xX = p_stVertexA->xX + xT * p_stVectAB->xX;
+                p_stHit->xY = p_stVertexA->xY + xT * p_stVectAB->xY;
+                p_stHit->xZ = p_stVertexA->xZ + xT * p_stVectAB->xZ;
 
                 if (INT_fn_bGetPointInTriangle(p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal))
                 {
-                    *p_xT = xDivid;
+                    *p_xT = xT;
                     return 1;
                 }
                 return 0;
@@ -1047,11 +1161,12 @@ unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertex
 unsigned char INT_fn_bIntersectSegmentWithTriangle2(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan, float xDotProduct, float* p_xT, MTH3D_tdstVector_* p_stHit)
 {
     float xDivid;
+    float xT;
 
     if (!INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3))
         return 0;
 
-    xDivid = xDPlan + MTH_xDot3(p_stNormal->xX, p_stVertexA->xX, p_stNormal->xY, p_stVertexA->xY, p_stNormal->xZ, p_stVertexA->xZ);
+    xDivid = xDPlan + MTH_xDot3R(p_stNormal->xX, p_stVertexA->xX, p_stNormal->xY, p_stVertexA->xY, p_stNormal->xZ, p_stVertexA->xZ);
     if (MTH_xAbs(xDivid) < 0.001f)
     {
         if (xDotProduct < -0.001f)
@@ -1065,28 +1180,21 @@ unsigned char INT_fn_bIntersectSegmentWithTriangle2(MTH3D_tdstVector_* p_stVerte
     {
         if (xDivid < -xDotProduct)
         {
-            xDivid = xDivid / xDotProduct;
-            xDivid = -xDivid;
+            xT = -(xDivid / xDotProduct);
 
-            p_stHit->xX = p_stVertexA->xX + xDivid * p_stVectAB->xX;
-            p_stHit->xY = p_stVertexA->xY + xDivid * p_stVectAB->xY;
-            p_stHit->xZ = p_stVertexA->xZ + xDivid * p_stVectAB->xZ;
+            p_stHit->xX = p_stVertexA->xX + xT * p_stVectAB->xX;
+            p_stHit->xY = p_stVertexA->xY + xT * p_stVectAB->xY;
+            p_stHit->xZ = p_stVertexA->xZ + xT * p_stVectAB->xZ;
 
-            if (!INT_fn_bGetPointInTriangle(p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal))
-                return 0;
-
-            *p_xT = xDivid;
-            return 1;
-        }
-        else
-        {
+            if (INT_fn_bGetPointInTriangle(p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal))
+            {
+                *p_xT = xT;
+                return 1;
+            }
             return 0;
         }
     }
-    else
-    {
-        return 0;
-    }
+    return 0;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\Inters.c lines 1283–1322 */
@@ -1722,12 +1830,23 @@ float INT_fn_xDistancePointToLine(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector
 {
     if ((p_stVectAB->xX != 0.0f) || (p_stVectAB->xY != 0.0f) || (p_stVectAB->xZ != 0.0f))
     {
-        *p_xT = ((p_stPoint->xX - p_stVertexA->xX) * p_stVectAB->xX +
-                 (p_stPoint->xY - p_stVertexA->xY) * p_stVectAB->xY +
-                 (p_stPoint->xZ - p_stVertexA->xZ) * p_stVectAB->xZ) /
-                (p_stVectAB->xX * p_stVectAB->xX +
-                 p_stVectAB->xY * p_stVectAB->xY +
-                 p_stVectAB->xZ * p_stVectAB->xZ);
+        float xDx;
+        float xDy;
+        float xDz;
+        float xDen;
+        float xNum;
+        float xVx;
+        float xVy;
+        float xVz;
+        xDx = p_stPoint->xX - p_stVertexA->xX;
+        xDy = p_stPoint->xY - p_stVertexA->xY;
+        xDz = p_stPoint->xZ - p_stVertexA->xZ;
+        xNum = MTH_xDot3R(p_stVectAB->xX, xDx, p_stVectAB->xY, xDy, p_stVectAB->xZ, xDz);
+        xVx = p_stVectAB->xX;
+        xVy = p_stVectAB->xY;
+        xVz = p_stVectAB->xZ;
+        xDen = MTH_xDot3R(p_stVectAB->xX, p_stVectAB->xX, p_stVectAB->xY, p_stVectAB->xY, p_stVectAB->xZ, p_stVectAB->xZ);
+        *p_xT = xNum / xDen;
 
         p_stHit->xX = p_stVertexA->xX + *p_xT * p_stVectAB->xX;
         p_stHit->xY = p_stVertexA->xY + *p_xT * p_stVectAB->xY;
@@ -1736,10 +1855,12 @@ float INT_fn_xDistancePointToLine(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector
     else
     {
         *p_xT = 0.0f;
-        *p_stHit = *p_stVertexA;
+        *(unsigned int*)&p_stHit->xX = *(unsigned int*)&p_stVertexA->xX;
+        *(unsigned int*)&p_stHit->xY = *(unsigned int*)&p_stVertexA->xY;
+        *(unsigned int*)&p_stHit->xZ = *(unsigned int*)&p_stVertexA->xZ;
     }
 
-    return __builtin_sqrt((p_stHit->xX - p_stPoint->xX) * (p_stHit->xX - p_stPoint->xX) +
-                          (p_stHit->xY - p_stPoint->xY) * (p_stHit->xY - p_stPoint->xY) +
-                          (p_stHit->xZ - p_stPoint->xZ) * (p_stHit->xZ - p_stPoint->xZ));
+    return MTH_xSqrt(MTH_xDot3R(p_stHit->xX - p_stPoint->xX, p_stHit->xX - p_stPoint->xX,
+                                p_stHit->xY - p_stPoint->xY, p_stHit->xY - p_stPoint->xY,
+                                p_stHit->xZ - p_stPoint->xZ, p_stHit->xZ - p_stPoint->xZ));
 }

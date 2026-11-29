@@ -74,6 +74,12 @@ inline float MTH_xAbs(float _xValue)
     return xResult;
 }
 
+typedef struct { float xX; float xY; float xZ; float xW; } MAT_tdstVec4U_;
+inline void MAT_vCopyVec4(MTH4D_tdstVector_* _p_stDest, MTH4D_tdstVector_* _p_stSrc)
+{
+    *(MAT_tdstVec4U_*)_p_stDest = *(MAT_tdstVec4U_*)_p_stSrc;
+}
+
 void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor);
 void MAT_fn_vSetZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor);
 void MAT_fn_vQuatToMatrix(MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
@@ -130,10 +136,11 @@ void MAT_fn_vScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_s
 {
     MTH4D_tdstMatrix_* p_stMatrix;
     unsigned char bUniformScale;
-    float xScale;    if (MTH_xAbs(_p_stScale->xX - _p_stScale->xY) < 0.0001f)
+    float xScale;
+    if (MTH_xAbs(_p_stScale->xX - _p_stScale->xY) < 0.0001f
+        && MTH_xAbs(_p_stScale->xX - _p_stScale->xZ) < 0.0001f)
     {
-        if (MTH_xAbs(_p_stScale->xX - _p_stScale->xZ) < 0.0001f) { bUniformScale = 1; }
-        else { bUniformScale = 0; }
+        bUniformScale = 1;
     }
     else
     {
@@ -270,7 +277,6 @@ void MAT_fn_vSetZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
 {
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstMatrix_ TmpMat;
-    MTH4D_tdstMatrix_* p_stTmp;
     float xScale;
 
     if (MTH_xAbs(_xZoomFactor - 1.0f) < 0.0001f)
@@ -352,27 +358,11 @@ void MAT_fn_vSetZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
     case MAT_eTransform_ComplexRotationScale:
         MAT_fn_vQuatToMatrix(&TmpMat, _hTransform->stScaleVector.xX, _hTransform->stScaleVector.xY,
                             _hTransform->stScaleVector.xZ, _hTransform->stScaleVector.xW);
-        p_stTmp = &TmpMat;
-        p_stTmp->stCol_3.xX = p_stMatrix->stCol_3.xX;
-        p_stTmp->stCol_3.xY = p_stMatrix->stCol_3.xY;
-        p_stTmp->stCol_3.xZ = p_stMatrix->stCol_3.xZ;
-        p_stTmp->stCol_3.xW = p_stMatrix->stCol_3.xW;
-        p_stMatrix->stCol_0.xX = p_stTmp->stCol_0.xX;
-        p_stMatrix->stCol_0.xY = p_stTmp->stCol_0.xY;
-        p_stMatrix->stCol_0.xZ = p_stTmp->stCol_0.xZ;
-        p_stMatrix->stCol_0.xW = p_stTmp->stCol_0.xW;
-        p_stMatrix->stCol_1.xX = p_stTmp->stCol_1.xX;
-        p_stMatrix->stCol_1.xY = p_stTmp->stCol_1.xY;
-        p_stMatrix->stCol_1.xZ = p_stTmp->stCol_1.xZ;
-        p_stMatrix->stCol_1.xW = p_stTmp->stCol_1.xW;
-        p_stMatrix->stCol_2.xX = p_stTmp->stCol_2.xX;
-        p_stMatrix->stCol_2.xY = p_stTmp->stCol_2.xY;
-        p_stMatrix->stCol_2.xZ = p_stTmp->stCol_2.xZ;
-        p_stMatrix->stCol_2.xW = p_stTmp->stCol_2.xW;
-        p_stMatrix->stCol_3.xX = p_stTmp->stCol_3.xX;
-        p_stMatrix->stCol_3.xY = p_stTmp->stCol_3.xY;
-        p_stMatrix->stCol_3.xZ = p_stTmp->stCol_3.xZ;
-        p_stMatrix->stCol_3.xW = p_stTmp->stCol_3.xW;
+        MAT_vCopyVec4(&TmpMat.stCol_3, &p_stMatrix->stCol_3);
+        MAT_vCopyVec4(&p_stMatrix->stCol_0, &TmpMat.stCol_0);
+        MAT_vCopyVec4(&p_stMatrix->stCol_1, &TmpMat.stCol_1);
+        MAT_vCopyVec4(&p_stMatrix->stCol_2, &TmpMat.stCol_2);
+        MAT_vCopyVec4(&p_stMatrix->stCol_3, &TmpMat.stCol_3);
         p_stMatrix->stCol_0.xX = _xZoomFactor * p_stMatrix->stCol_0.xX;
         p_stMatrix->stCol_0.xY = _xZoomFactor * p_stMatrix->stCol_0.xY;
         p_stMatrix->stCol_0.xZ = _xZoomFactor * p_stMatrix->stCol_0.xZ;
@@ -680,10 +670,7 @@ void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation
         _hDest->stTransformMatrix.stCol_2.xY = 0.0f;
         _hDest->stTransformMatrix.stCol_2.xZ = 1.0f;
         _hDest->stTransformMatrix.stCol_2.xW = 0.0f;
-        _hDest->stTransformMatrix.stCol_3.xX = _hSource->stTransformMatrix.stCol_3.xX;
-        _hDest->stTransformMatrix.stCol_3.xY = _hSource->stTransformMatrix.stCol_3.xY;
-        _hDest->stTransformMatrix.stCol_3.xZ = _hSource->stTransformMatrix.stCol_3.xZ;
-        _hDest->stTransformMatrix.stCol_3.xW = _hSource->stTransformMatrix.stCol_3.xW;
+        MAT_vCopyVec4(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
         _hDest->stScaleVector.xX = 1.0f;
         _hDest->stScaleVector.xY = 1.0f;
         _hDest->stScaleVector.xZ = 1.0f;
@@ -708,10 +695,7 @@ void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation
         _hDest->stTransformMatrix.stCol_2.xY = xScaleConversion * _hSource->stTransformMatrix.stCol_2.xY;
         _hDest->stTransformMatrix.stCol_2.xZ = xScaleConversion * _hSource->stTransformMatrix.stCol_2.xZ;
         _hDest->stTransformMatrix.stCol_2.xW = 1.0f;
-        _hDest->stTransformMatrix.stCol_3.xX = _hSource->stTransformMatrix.stCol_3.xX;
-        _hDest->stTransformMatrix.stCol_3.xY = _hSource->stTransformMatrix.stCol_3.xY;
-        _hDest->stTransformMatrix.stCol_3.xZ = _hSource->stTransformMatrix.stCol_3.xZ;
-        _hDest->stTransformMatrix.stCol_3.xW = _hSource->stTransformMatrix.stCol_3.xW;
+        MAT_vCopyVec4(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
         _hDest->stTransformMatrix.stCol_2.xW = 0.0f;
         _hDest->stTransformMatrix.stCol_1.xW = 0.0f;
         _hDest->stTransformMatrix.stCol_0.xW = 0.0f;
@@ -725,26 +709,11 @@ void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation
         p_stMatrix = &_hDest->stTransformMatrix;
         MAT_fn_vQuatToMatrix(&TmpMat, _hDest->stScaleVector.xX, _hDest->stScaleVector.xY,
                             _hDest->stScaleVector.xZ, _hDest->stScaleVector.xW);
-        TmpMat.stCol_3.xX = p_stMatrix->stCol_3.xX;
-        TmpMat.stCol_3.xY = p_stMatrix->stCol_3.xY;
-        TmpMat.stCol_3.xZ = p_stMatrix->stCol_3.xZ;
-        TmpMat.stCol_3.xW = p_stMatrix->stCol_3.xW;
-        p_stMatrix->stCol_0.xX = TmpMat.stCol_0.xX;
-        p_stMatrix->stCol_0.xY = TmpMat.stCol_0.xY;
-        p_stMatrix->stCol_0.xZ = TmpMat.stCol_0.xZ;
-        p_stMatrix->stCol_0.xW = TmpMat.stCol_0.xW;
-        p_stMatrix->stCol_1.xX = TmpMat.stCol_1.xX;
-        p_stMatrix->stCol_1.xY = TmpMat.stCol_1.xY;
-        p_stMatrix->stCol_1.xZ = TmpMat.stCol_1.xZ;
-        p_stMatrix->stCol_1.xW = TmpMat.stCol_1.xW;
-        p_stMatrix->stCol_2.xX = TmpMat.stCol_2.xX;
-        p_stMatrix->stCol_2.xY = TmpMat.stCol_2.xY;
-        p_stMatrix->stCol_2.xZ = TmpMat.stCol_2.xZ;
-        p_stMatrix->stCol_2.xW = TmpMat.stCol_2.xW;
-        p_stMatrix->stCol_3.xX = TmpMat.stCol_3.xX;
-        p_stMatrix->stCol_3.xY = TmpMat.stCol_3.xY;
-        p_stMatrix->stCol_3.xZ = TmpMat.stCol_3.xZ;
-        p_stMatrix->stCol_3.xW = TmpMat.stCol_3.xW;
+        MAT_vCopyVec4(&TmpMat.stCol_3, &p_stMatrix->stCol_3);
+        MAT_vCopyVec4(&p_stMatrix->stCol_0, &TmpMat.stCol_0);
+        MAT_vCopyVec4(&p_stMatrix->stCol_1, &TmpMat.stCol_1);
+        MAT_vCopyVec4(&p_stMatrix->stCol_2, &TmpMat.stCol_2);
+        MAT_vCopyVec4(&p_stMatrix->stCol_3, &TmpMat.stCol_3);
         _hDest->stScaleVector.xX = 1.0f;
         _hDest->stScaleVector.xY = 1.0f;
         _hDest->stScaleVector.xZ = 1.0f;

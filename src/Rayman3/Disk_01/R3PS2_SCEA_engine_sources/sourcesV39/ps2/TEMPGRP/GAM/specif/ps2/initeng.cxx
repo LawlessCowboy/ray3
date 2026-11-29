@@ -253,65 +253,55 @@ void GAM_fn_vLoadTextures(void)
 void fn_vTVS(void)
 {
     char format[10] = ".I%sE%c%c";
-    stFile_* pCache;
-    stFile_* pCur;
-    stFile_* pFirst;
-    stFile_* pMid;
     stFile_* pFile;
+    stFile_* pCache;
+    stFile_* pFirst;
+    stFile_* pCur;
+    stFile_* pMid;
     float fTotal;
-    float fVal;
     int i;
 
     format[0] = 'V';
-
-    pFile = pFD(format, "D", 'O', 'S');
     g_iArraySizes = 0x4D8;
+    pFile = pFD(format, "D", 'O', 'S');
     fTotal = 0.0f;
 
     if (pFile != NULL)
     {
         pCache = pFile->pChild;
-
         if (pCache != NULL)
         {
-            if (pFile->nb_sons != 0)
+            i = pFile->nb_sons;
+            if (i != 0)
             {
-                pFirst = (stFile_*)((unsigned int)pCache | 0x20000000);
-                pCur = pFirst;
-
-                for (i = pFile->nb_sons - 1; i != 0; i--)
+                pCur = (stFile_*)((unsigned int)pCache | 0x20000000);
+                pFirst = pCur;
+                while (i-- != 0)
                 {
-                    fVal = (float)(pCur->length / 2) * 2.0f;
-                    fTotal += fVal;
-
+                    fTotal += (float)pCur->length;
                     if (pCur->nb_sons != 0)
                     {
                         fTotal += GetDS(pCur);
                     }
-
-                    if (pFirst < pCur)
+                    for (pMid = pFirst; pMid < pCur; pMid++)
                     {
-                        for (pMid = pFirst; pMid < pCur; pMid++)
+                        if (pMid->sector < pCur->sector)
                         {
-                            if (pMid->sector < pCur->sector)
+                            if (2048.0f * (float)pMid->sector + (float)pMid->length > 2048.0f * (float)pCur->sector)
                             {
-                                if ((2048.0f * ((float)(pMid->sector / 2) * 2.0f) + ((float)(pMid->length / 2) * 2.0f)) > (2048.0f * ((float)(pCur->sector / 2) * 2.0f)))
-                                {
-                                    fTotal = 0.0f;
-                                    goto theEnd;
-                                }
+                                fTotal = 0.0f;
+                                goto theEnd;
                             }
-                            else
+                        }
+                        else
+                        {
+                            if (2048.0f * (float)pCur->sector + (float)pCur->length > 2048.0f * (float)pMid->sector)
                             {
-                                if ((2048.0f * ((float)(pCur->sector / 2) * 2.0f) + ((float)(pCur->length / 2) * 2.0f)) > (2048.0f * ((float)(pMid->sector / 2) * 2.0f)))
-                                {
-                                    fTotal = 0.0f;
-                                    goto theEnd;
-                                }
+                                fTotal = 0.0f;
+                                goto theEnd;
                             }
                         }
                     }
-
                     pCur++;
                 }
             }
@@ -319,7 +309,7 @@ void fn_vTVS(void)
     }
 
 theEnd:
-    if (fTotal < 1316448357.0f)
+    if (fTotal < 1005001024.0f)
     {
     }
     else

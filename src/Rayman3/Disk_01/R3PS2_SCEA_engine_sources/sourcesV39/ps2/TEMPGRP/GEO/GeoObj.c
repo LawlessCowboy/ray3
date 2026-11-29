@@ -617,10 +617,13 @@ void GEO_vGetNormalOfGeometricObjectElement(GEO_tdstGeometricObject_* hObject, s
  */
 unsigned char GEO_vGetFaceSurfaceSpeed(GEO_tdstGeometricObject_* hObject, short xElement, short xFace, MTH3D_tdstVector_* p_vSpeed, int lMTIndex)
 {
+    float xZero;
+    float xNewU;
+    float xNewV;
     float det;
-    float xVSpeed;
-    float xUSpeed;
     int bScrollMode;
+    float xUSpeed;
+    float xVSpeed;
     ACP_tdst2DUVValues_* param0;
     ACP_tdst2DUVValues_* p_uvB;
     ACP_tdst2DUVValues_* p_uvA;
@@ -632,15 +635,17 @@ unsigned char GEO_vGetFaceSurfaceSpeed(GEO_tdstGeometricObject_* hObject, short 
 
     p_vSpeed->xX = 0.0f;
     p_vSpeed->xY = 0.0f;
-    p_vSpeed->xZ = 0.0f;
+    xZero = p_vSpeed->xZ = 0.0f;
     if (hObject->d_xListOfElementsTypes[xElement] != 1)
         return 0;
     p_stElement = (GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[xElement];
-    bScrollMode = 0;
-    xVSpeed = 0.0f;
-    xUSpeed = 0.0f;
     if (lMTIndex == -1)
         GLI_xGetMaterialTextureScrollingCoef(p_stElement->hVisualMaterial, 0, &bScrollMode, &xUSpeed, &xVSpeed);
+    else
+    {
+        bScrollMode = 1;
+        xUSpeed = xVSpeed = xZero;
+    }
     if (bScrollMode == 0)
         return 0;
     xUSpeed = 60.0f * -xUSpeed;
@@ -653,11 +658,11 @@ unsigned char GEO_vGetFaceSurfaceSpeed(GEO_tdstGeometricObject_* hObject, short 
     p_uvB = &p_stElement->d_stListOfElementUV[p_stElement->d_stListOfFacesTripledIndexUV[xFace].a3_xIndex[1]];
     param0 = &p_stElement->d_stListOfElementUV[p_stElement->d_stListOfFacesTripledIndexUV[xFace].a3_xIndex[2]];
     det = (p_uvB->xU - p_uvA->xU) * (param0->xV - p_uvA->xV) - (p_uvB->xV - p_uvA->xV) * (param0->xU - p_uvA->xU);
-    xUSpeed = xUSpeed * ((param0->xV - p_uvA->xV) / det) + xVSpeed * (-(param0->xU - p_uvA->xU) / det);
-    xVSpeed = xUSpeed * (-(p_uvB->xV - p_uvA->xV) / det) + xVSpeed * ((p_uvB->xU - p_uvA->xU) * (param0->xV - p_uvA->xV) / det);
-    p_vSpeed->xX = (p_vB->xX - p_vA->xX) * xUSpeed + (p_vC->xX - p_vA->xX) * xVSpeed + 0.0f * 0.0f;
-    p_vSpeed->xY = (p_vB->xY - p_vA->xY) * xUSpeed + (p_vC->xY - p_vA->xY) * xVSpeed + 0.0f * 0.0f;
-    p_vSpeed->xZ = (p_vB->xZ - p_vA->xZ) * xUSpeed + (p_vC->xZ - p_vA->xZ) * xVSpeed + 0.0f * 0.0f;
+    xNewU = xUSpeed * ((param0->xV - p_uvA->xV) / det) + xVSpeed * (-(param0->xU - p_uvA->xU) / det);
+    xNewV = xUSpeed * (-(p_uvB->xV - p_uvA->xV) / det) + xVSpeed * ((p_uvB->xU - p_uvA->xU) / det);
+    p_vSpeed->xX = (p_vB->xX - p_vA->xX) * xNewU + (p_vC->xX - p_vA->xX) * xNewV + xZero * xZero;
+    p_vSpeed->xY = (p_vB->xY - p_vA->xY) * xNewU + (p_vC->xY - p_vA->xY) * xNewV + 0.0f * xZero;
+    p_vSpeed->xZ = (p_vB->xZ - p_vA->xZ) * xNewU + (p_vC->xZ - p_vA->xZ) * xNewV + 0.0f * xZero;
     return 1;
 }
 

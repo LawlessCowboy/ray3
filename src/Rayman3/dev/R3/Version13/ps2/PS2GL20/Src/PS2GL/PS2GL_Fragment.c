@@ -3249,14 +3249,14 @@ void internalFullScreenQuadJeffSpecialPAL_512_512(void)
     qword.ubData[8] = 0x1b;
     GsSendData(0xE, &qword);
 
-    qword.ubData[0] = (unsigned char)((qword.ubData[0] & 0xf8) | 0x06);
+    qword.e.low3 = 6;
     qword.ubData[8] = 0;
     GsSendData(0xE, &qword);
 
-    qword.ubData[0] = 0x80;
-    qword.ubData[1] = 0x80;
-    qword.ubData[2] = 0x80;
-    qword.ubData[3] = 0x80;
+    qword.c.r = 0x80;
+    qword.c.g = 0x80;
+    qword.c.b = 0x80;
+    qword.c.a = 0x80;
     qword.ubData[8] = 1;
     GsSendData(0xE, &qword);
 
@@ -3265,41 +3265,37 @@ void internalFullScreenQuadJeffSpecialPAL_512_512(void)
     GsSendData(0xE, &qword);
 
     qword.usData[0] = 0x7080;
-    qword.usData[1] = 0x7000;
+    *(unsigned short *)(&qword.c.b) = 0x7000;
     qword.s.f5 = 0x1f40;
     qword.ubData[8] = 5;
     GsSendData(0xE, &qword);
 
-    qword.u64Data[0] = 0x3fff20083fff2008;
+    qword.u64Data[0] = 0x3fff2008;
     qword.ubData[8] = 3;
     GsSendData(0xE, &qword);
 
     qword.usData[0] = 0x9080;
-    qword.usData[1] = 0xaff9;
+    *(unsigned short *)(&qword.c.b) = 0xaff9;
     qword.s.f5 = 0x1f40;
     qword.ubData[8] = 5;
     GsSendData(0xE, &qword);
 
-    qword.u64Data[0] = ((unsigned long *)&g_gsContext.PRMODE)[0];
-    qword.u64Data[1] = ((unsigned long *)&g_gsContext.PRMODE)[1];
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext.PRMODE;
     qword.ubData[8] = 0x1b;
     GsSendData(0xE, &qword);
 
-    qword.u64Data[0] = ((unsigned long *)&g_gsContext)[0];
-    qword.u64Data[1] = ((unsigned long *)&g_gsContext)[1];
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext;
     qword.ubData[8] = 0;
     GsSendData(0xE, &qword);
 
-    qword.u64Data[0] = ((unsigned long *)&g_gsContext.TEST_1)[0];
-    qword.u64Data[1] = ((unsigned long *)&g_gsContext.TEST_1)[1];
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext.TEST_1;
     qword.ubData[8] = 0x47;
     GsSendData(0xE, &qword);
 
     qword.ubData[8] = 0x48;
     GsSendData(0xE, &qword);
 
-    qword.u64Data[0] = ((unsigned long *)&g_gsContext.RGBAQ)[0];
-    qword.u64Data[1] = ((unsigned long *)&g_gsContext.RGBAQ)[1];
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext.RGBAQ;
     qword.ubData[8] = 1;
     GsSendData(0xE, &qword);
 

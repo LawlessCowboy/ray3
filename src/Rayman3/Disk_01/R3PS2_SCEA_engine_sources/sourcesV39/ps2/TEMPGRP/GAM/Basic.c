@@ -1703,8 +1703,8 @@ char* fn_p_szGetFirstLevelName(void)
  */
 void fn_vSetLevelName(char* _szName)
 {
-    char* p_cDelimiter;
     char* p_cEntry;
+    char* p_cDelimiter;
     int lSubMap;
     int lEntry;
     char cChar;
@@ -1717,22 +1717,22 @@ void fn_vSetLevelName(char* _szName)
     }
     else
     {
-        *p_cDelimiter = 0;
+        *p_cDelimiter++ = 0;
         if (g_stEngineStructure.lSubMapNumber == 0)
         {
             lSubMap = 0;
         }
         else
         {
-            cChar = p_cDelimiter[1];
+            cChar = *p_cDelimiter;
             if (cChar < '0' && cChar > '9' && cChar != '+' && cChar != '-')
             {
                 Erm_fn_ClearLastError(0);
                 Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 24, -1, 255, 255, NULL);
             }
-            lSubMap = atoi(p_cDelimiter + 1);
+            lSubMap = atoi(p_cDelimiter);
         }
-        p_cEntry = Strchr(p_cDelimiter + 1, '$');
+        p_cEntry = Strchr(p_cDelimiter, '$');
         if (p_cEntry == NULL)
         {
             lEntry = 0;
@@ -1741,12 +1741,13 @@ void fn_vSetLevelName(char* _szName)
         {
             p_cEntry++;
             cChar = *p_cEntry;
+            p_cDelimiter = p_cEntry;
             if (cChar < '0' && cChar > '9' && cChar != '+' && cChar != '-')
             {
                 Erm_fn_ClearLastError(0);
                 Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 24, -1, 255, 255, NULL);
             }
-            lEntry = atoi(p_cEntry);
+            lEntry = atoi(p_cDelimiter);
         }
         g_stEngineStructure.lSubMapNumber = ((unsigned short)lSubMap << 16) + (unsigned short)lEntry;
     }

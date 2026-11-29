@@ -6225,8 +6225,8 @@ void fn_vReInitAllDynamicActors(void)
 #pragma auto_inline on
 void fn_vReinitActors(HIE_tdstSuperObject_* hSuperObj)
 {
-    HIE_tdstSuperObject_* hNextChild;
     HIE_tdstSuperObject_* hChild;
+    HIE_tdstSuperObject_* hNextChild;
 
     if (hSuperObj->ulTypeOfLinkedObject == 2)
     {

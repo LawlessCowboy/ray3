@@ -309,7 +309,7 @@ struct stree : streebase {
     void clear(void) { erase(iterator((sTreeNode*)_GetHead()->m_poLeft), iterator((sTreeNode*)_HeadLink)); }
     sTreeLink* _Lmost(void);
     sTreeLink* _Lbound(const K& ro_Key) const;
-    void insert(const V& ro_Value);
+    spair<iterator, bool> insert(const V& ro_Value);
     iterator begin(void) { return iterator((sTreeNode*)_Lmost()->m_poLeft); }
     iterator end(void) { return iterator((sTreeNode*)_HeadLink); }
     ALLOC allocator; /* +0xc */
@@ -374,6 +374,7 @@ struct CBankDesc : usnd::sset<CResData*, usnd::less<CResData*>, usnd::sallocator
     CPS2IdObjLoader* mroLoader; /* +0x10 */
     sstring mostringName; /* +0x14 */
     static void* operator new(size_t ui_Size) { return usnd_malloc(ui_Size); }
+    CBankDesc(CPS2IdObjLoader* ro_Loader, const char* pch_Name);
     ~CBankDesc();
 };
 
@@ -642,6 +643,8 @@ struct CTextFile {
     usnd::sstring mostringName; /* +0x28 */
     unsigned char m_bOpened; /* +0x2c */
     int eState; /* +0x30 */
+    CTextFile(const char* pch_FilePath);
+    inline bool f_bRead(char* p) { bool b = false; if (m_bOpened) b = m_File.fv_uiRead(p, 1, 0x400) == 0x400; return b; }
 };
 
 struct CTextFileSrc : CTextFile {
@@ -694,6 +697,8 @@ CBankDescCont::~CBankDescCont()
     _Tr.clear();
 }
 
+inline CBankDesc::CBankDesc(CPS2IdObjLoader* ro_Loader, const char* pch_Name) { mroLoader = ro_Loader; mostringName._Init(pch_Name, strlen(pch_Name)); }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeecbankdesccont.cpp lines 63–68 */
 /* addr: 0x0018cad0  size: 468 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -707,61 +712,59 @@ CBankDescCont::~CBankDescCont()
  */
 CBankDesc* CBankDescCont::mfn_poAddBankDesc(const char* pch_FileName)
 {
-    char* pch_Copy;
     CBankDesc* po_BankDesc;
     unsigned int ui_Len;
     usnd::sstring o_Key;
 
     ui_Len = strlen(pch_FileName);
-    if (ui_Len)
+    if (ui_Len == 0)
     {
-        pch_Copy = (char*)usnd_malloc(ui_Len + 1);
-        usnd_memcpy(pch_Copy, (void*)pch_FileName, ui_Len + 1);
+        o_Key.m_pcData = usnd::sstring::ms_czNil;
     }
     else
     {
-        pch_Copy = usnd::sstring::ms_czNil;
+        o_Key.m_pcData = (char*)usnd_malloc(ui_Len + 1);
+        usnd_memcpy(o_Key.m_pcData, (void*)pch_FileName, ui_Len + 1);
     }
 
-    po_BankDesc = new CBankDesc;
-    if (po_BankDesc)
+    po_BankDesc = new CBankDesc(&moLoader, pch_FileName);
+
     {
-        po_BankDesc->mroLoader = &moLoader;
-        po_BankDesc->mostringName._Init(pch_FileName, strlen(pch_FileName));
+        struct { usnd::sstring first; CBankDesc* second; } o_Pair;
+        char* pch_Key = o_Key.m_pcData;
+        struct TPair { usnd::sstring first; CBankDesc* second; }* p_Pair = (TPair*)&o_Pair;
+        p_Pair->first._Init(pch_Key, (unsigned short)(pch_Key ? strlen(pch_Key) : 0));
+        p_Pair->second = po_BankDesc;
+        _Tr.insert(*(TS_Pair*)p_Pair);
+        if (p_Pair->first.m_pcData != usnd::sstring::ms_czNil)
+            usnd_free(p_Pair->first.m_pcData);
     }
 
-    o_Key.m_pcData = pch_Copy;
     {
-        TS_Pair o_Pair;
-        ((usnd::sstring*)&o_Pair.first)->_Init(pch_Copy, (unsigned short)strlen(pch_Copy));
-        o_Pair.second = po_BankDesc;
-        _Tr.insert(o_Pair);
+        typedef usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> >::iterator TS_It;
+        TS_It it;
+        it = TS_It((TS_TreeNode*)_Tr._Lbound(o_Key));
+
+        po_BankDesc = (*((it == end() || o_Key < (*it).first) ? end() : it)).second;
     }
     if (o_Key.m_pcData != usnd::sstring::ms_czNil)
         usnd_free(o_Key.m_pcData);
 
-    {
-        usnd::streebase::sTreeLink* po_Link = _Tr._Lbound(o_Key);
-        usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> >::iterator it((TS_TreeNode*)po_Link);
-        usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> >::iterator itEnd((TS_TreeNode*)_Tr._HeadLink);
-
-        if (it == itEnd || o_Key < (*it).first)
-        {
-            po_BankDesc = NULL;
-        }
-        else
-        {
-            po_BankDesc = (*it).second;
-        }
-    }
-
     return po_BankDesc;
 }
 
-CTextFileSrc::CTextFileSrc(const char* pch_FilePath) { mostringName._Init(pch_FilePath, strlen(pch_FilePath)); m_bOpened = 0; unsigned short us_Len = mostringName.m_pcData ? (unsigned short)strlen(mostringName.m_pcData) : 0; if (us_Len) m_bOpened = m_File.f_bOpen(mostringName.m_pcData, E_RamLocation_RAM); mpchBuffer1 = &mchBuffer[0]; mpchBuffer2 = &mchBuffer[1024]; mpchBufferEnd = &mchBuffer[2048];
+inline CTextFile::CTextFile(const char* pch_FilePath) {
+    mostringName._Init(pch_FilePath, strlen(pch_FilePath));
+    m_bOpened = 0;
+    unsigned short us_Len = mostringName.m_pcData ? (unsigned short)strlen(mostringName.m_pcData) : 0;
+    if (us_Len) m_bOpened = m_File.f_bOpen(mostringName.m_pcData, E_RamLocation_RAM);
+}
 
+CTextFileSrc::CTextFileSrc(const char* pch_FilePath) : CTextFile(pch_FilePath) {
+    mpchBuffer1 = &mchBuffer[0];
+    mpchBuffer2 = &mchBuffer[1024];
+    mpchBufferEnd = &mchBuffer[2048];
     mdwPosition = 0;
     mpchCurrent = mpchBuffer1;
-    if (m_bOpened && m_File.fv_uiRead(mpchBuffer1, 1, 0x400) == 0x400)
-    { if (m_bOpened) { m_File.fv_uiRead(mpchBuffer2, 1, 0x400); } }
+    if (f_bRead(mpchBuffer1)) { f_bRead(mpchBuffer2); }
 }

@@ -150,13 +150,20 @@ template <class K, class V, class KFN, class CMP, class ALLOC>
  */
 void stree<K, V, KFN, CMP, ALLOC>::_Erase(typename stree<K, V, KFN, CMP, ALLOC>::sTreeNode* po_Node)
 {
-    if (po_Node == &_NilElmt)
-        return;
-    do
+    while (po_Node != (sTreeNode*)&_NilElmt)
     {
-        sTreeLink* poRight = po_Node->m_poRight; if (poRight != &_NilElmt) { do { _Erase((sTreeNode*)poRight->m_poRight); usnd_free(poRight); poRight = poRight->m_poLeft; } while (poRight != &_NilElmt); }
-        usnd_free(po_Node); po_Node = (sTreeNode*)po_Node->m_poLeft;
-    } while (po_Node != &_NilElmt);
+        sTreeNode* poR = (sTreeNode*)po_Node->m_poRight;
+        while (poR != (sTreeNode*)&_NilElmt)
+        {
+            _Erase((sTreeNode*)poR->m_poRight);
+            sTreeNode* poF = poR;
+            poR = (sTreeNode*)poR->m_poLeft;
+            usnd_free(poF);
+        }
+        sTreeNode* poF2 = po_Node;
+        po_Node = (sTreeNode*)po_Node->m_poLeft;
+        usnd_free(poF2);
+    }
 }
 
 template <class K, class V, class KFN, class CMP, class ALLOC>

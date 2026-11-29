@@ -233,29 +233,23 @@ void GLI_xAdjustCameraToViewport(short hDevice, short hViewport, GLI_tdstCamera_
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+typedef struct { int a, b, c; } IV3;
 void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVector_* p_stPos3D, float xRatioX, float xRatioY, float xSize)
 {
-    MAT_tdstTransformation_ stInvMatrix;
     MAT_tdstTransformation_ stMatrix;
+    MAT_tdstTransformation_ stInvMatrix;
     MTH3D_tdstVector_ stTemp;
-    float fCoeff;
-    float xScreen;
-    float fZ;
+    MTH3D_tdstVector_ stVec;
     GLI_tdstCamera_* p_stCam;
-    float fWidth;
+    float fRatio;
     float fX;
     float fY;
-    int lVal;
+    float xScreen;
 
-    if (p_stVpt->dwWidth >= 0) fWidth = (float)p_stVpt->dwWidth; else
-    {
-        lVal = (int)(((unsigned int)p_stVpt->dwWidth >> 1) | (p_stVpt->dwWidth & 1));
-        fWidth = (float)lVal + (float)lVal;
-    }
+    fRatio = (float)p_stVpt->dwWidth / 640.0f;
     p_stCam = *(GLI_tdstCamera_**)p_stVpt->p_vSpecificToXD;
-    fCoeff = fWidth / 1024.0f;
-    fX = 1024.0f * xRatioX;
-    fY = 0.5f * xRatioY;
+    fX = 640.0f * xRatioX;
+    fY = 480.0f * xRatioY;
 
     switch (p_stCam->lCameraMode)
     {
@@ -265,12 +259,7 @@ void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_t
         break;
     case 102:
     case 103:
-        if (p_stVpt->dwWidth >= 0) fWidth = (float)p_stVpt->dwWidth; else
-        {
-            lVal = (int)(((unsigned int)p_stVpt->dwWidth >> 1) | (p_stVpt->dwWidth & 1));
-            fWidth = (float)lVal + (float)lVal;
-        }
-        xScreen = (p_stCam->xScreen * fWidth) / 1024.0f;
+        xScreen = p_stCam->xScreen * (float)p_stVpt->dwWidth / 640.0f;
         break;
     default:
         p_stPos3D->xZ = 0.0f;
@@ -281,23 +270,21 @@ void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_t
 
     if (xSize != 0.0f)
     {
-        fCoeff = ((fX - p_stCam->stScale.xX) / p_stCam->stScale.xX) / xSize;
-        xScreen = xScreen * ((1.0f + xSize) / xSize);
-        fZ = 0.0f;
+        stVec.xX = ((fX - 320.0f) / p_stCam->stScale.xX) / xSize;
+        stVec.xY = ((fY - 240.0f) / p_stCam->stScale.xY) / xSize;
+        stVec.xZ = xScreen * ((1.0f + xSize) / xSize);
+        stVec.xZ = stVec.xZ / (fRatio * fRatio);
     }
     else
     {
-        fCoeff = (fX - p_stCam->stScale.xX) / p_stCam->stScale.xX;
-        xScreen = (fY - 240.0f) / p_stCam->stScale.xY;
-        fZ = 0.0f;
+        stVec.xX = (fX - 320.0f) / p_stCam->stScale.xX;
+        stVec.xY = (fY - 240.0f) / p_stCam->stScale.xY;
+        stVec.xZ = 0.0f;
     }
 
     stMatrix = p_stCam->stMatrix;
     MAT_fn_vInvert(&stInvMatrix, &stMatrix);
-
-    stTemp.xX = fCoeff;
-    stTemp.xY = xScreen;
-    stTemp.xZ = fZ;
+    stTemp = stVec;
     {
         float* pMat = (float*)&stInvMatrix.stTransformMatrix;
         float* pVec = (float*)&stTemp;
@@ -314,9 +301,7 @@ void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_t
             sqc2 $vf6, 0x0(pVec)
         }
     }
-    p_stPos3D->xX = stTemp.xX;
-    p_stPos3D->xY = stTemp.xY;
-    p_stPos3D->xZ = stTemp.xZ;
+    *p_stPos3D = stTemp;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\camera.cxx lines 242–424 */

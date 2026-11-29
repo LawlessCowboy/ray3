@@ -1596,7 +1596,8 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
     unsigned int NbLights = gs_CurrentNumberOfLightInViewport;
     unsigned char* Local_ucTableOfActiveLightsForChar = g_ucTableOfActiveLightsForChar;
     unsigned int iCpt;
-    GLI_tdstLight_* p_stLight;
+    int bFlag = 1;
+    float fHalf = 0.5f;
 
     {
         float* pZero = vZeroVect;
@@ -1621,31 +1622,21 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
         Diffuse[1] = pMat->stDiffuse.xG;
         Diffuse[2] = pMat->stDiffuse.xB;
         Diffuse[3] = pMat->stDiffuse.xA;
-        AmbientLight[0] = 0.5f * pMat->stAmbient.xR;
-        AmbientLight[1] = 0.5f * pMat->stAmbient.xG;
-        AmbientLight[2] = 0.5f * pMat->stAmbient.xB;
-        AmbientLight[3] = 0.5f * pMat->stAmbient.xA;
+        AmbientLight[0] = fHalf * pMat->stAmbient.xR;
+        AmbientLight[1] = fHalf * pMat->stAmbient.xG;
+        AmbientLight[2] = fHalf * pMat->stAmbient.xB;
+        AmbientLight[3] = fHalf * pMat->stAmbient.xA;
     }
 
-    for (iCpt = 0; iCpt < NbLights; iCpt++)
+    for (iCpt = 0; iCpt < NbLights && CurrentLightID < 4; iCpt++)
     {
-        p_stLight = p_stLightList[iCpt];
-        if (!p_stLight->b_lOnOff)
-            continue;
-        if (!p_stLight->bValid)
-            continue;
-        if (!Local_ucTableOfActiveLightsForChar[iCpt])
-            continue;
-        if (p_stLight->lTypeOfLight != 1)
-            continue;
-        if (CurrentLightID >= 4)
-            break;
-
+        if (p_stLightList[iCpt]->b_lOnOff && p_stLightList[iCpt]->bValid
+            && Local_ucTableOfActiveLightsForChar[iCpt]
+            && p_stLightList[iCpt]->lTypeOfLight == 1)
         {
-            float* pLightAxis = (float*)&p_stLight->stMatrix.stTransformMatrix.stCol_2;
+            float* pLightAxis = (float*)&p_stLightList[iCpt]->stMatrix.stTransformMatrix.stCol_2;
             float* pSlotPos = (float*)&LightPos[CurrentLightID];
             float* pSlotCol = (float*)&LightColor[CurrentLightID];
-            float xAlpha = p_stLight->stColor.xA;
 
             asm {
                 lqc2 vf1, 0x0(pLightAxis)
@@ -1654,26 +1645,26 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
                 sqc2 vf2, 0x0(pSlotPos)
             }
 
-            pSlotCol[0] = p_stLight->stColor.xR;
-            pSlotCol[1] = p_stLight->stColor.xG;
-            pSlotCol[2] = p_stLight->stColor.xB;
-            pSlotCol[3] = xAlpha;
+            pSlotCol[0] = p_stLightList[iCpt]->stColor.xR;
+            pSlotCol[1] = p_stLightList[iCpt]->stColor.xG;
+            pSlotCol[2] = p_stLightList[iCpt]->stColor.xB;
+            pSlotCol[3] = p_stLightList[iCpt]->stColor.xA;
 
             asm {
                 lqc2 vf1, 0x0(pSlotCol)
-                mfc1 $v0, xAlpha
+                mfc1 $v0, fHalf
                 qmtc2.ni $v0, $vf2
                 vmulx.xyzw vf1, vf1, $vf2x
                 sqc2 vf1, 0x0(pSlotCol)
             }
-        }
 
-        CurrentLightID++;
+            CurrentLightID++;
+        }
     }
 
     for (lLightsCounter = 0; lLightsCounter < NbLights; lLightsCounter++)
     {
-        p_stLight = p_stLightList[lLightsCounter];
+        GLI_tdstLight_* p_stLight = p_stLightList[lLightsCounter];
         if (!p_stLight->b_lOnOff)
             continue;
         if (!p_stLight->bValid)
@@ -1683,36 +1674,36 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
 
         if (p_stLight->lTypeOfLight == 4)
         {
+            bFlag = 0;
             AmbientLight[0] += p_stLight->stColor.xR;
             AmbientLight[1] += p_stLight->stColor.xG;
             AmbientLight[2] += p_stLight->stColor.xB;
             AmbientLight[3] += p_stLight->stColor.xA;
-            GLI_g_ExcluLightIsOn = 0;
         }
         else if (p_stLight->lTypeOfLight == 2)
         {
             if (CurrentLightID < 4)
             {
-                GLI_vSetSphericalLight(p_stLight, CurrentLightID, (float(*)[4][4])LightPos, (float(*)[4][4])LightColor, (float(*)[4])AmbientLight);
-                CurrentLightID++;
+                if (GLI_vSetSphericalLight(p_stLight, CurrentLightID, (float(*)[4][4])LightPos, (float(*)[4][4])LightColor, (float(*)[4])AmbientLight))
+                    CurrentLightID++;
             }
         }
         else if (p_stLight->lTypeOfLight == 7)
         {
             if (CurrentLightID < 4)
             {
-                GLI_vSetParaSphericalLight(p_stLight, CurrentLightID, (float(*)[4][4])LightPos, (float(*)[4][4])LightColor, (float(*)[4])AmbientLight);
-                CurrentLightID++;
+                if (GLI_vSetParaSphericalLight(p_stLight, CurrentLightID, (float(*)[4][4])LightPos, (float(*)[4][4])LightColor, (float(*)[4])AmbientLight))
+                    CurrentLightID++;
             }
         }
     }
 
     {
-        float* pHalf = (float*)&Diffuse[0];
+        float fHalf2 = 0.5f;
 
         asm {
             lqc2 vf1, 0x0(AmbientLight)
-            mtc1 $v0, $f1
+            mfc1 $v0, fHalf2
             qmtc2.ni $v0, $vf2
             vmulx.xyzw vf1, vf1, $vf2x
             sqc2 vf1, 0x0(AmbientLight)
@@ -1721,7 +1712,7 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
 
     if (GLI_g_ExcluLightIsOn)
     {
-        if (CurrentLightID != 0)
+        if (bFlag)
         {
             float* pColors = (float*)&LightColor[0][0];
 
@@ -2027,22 +2018,21 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
 {
     GLI_tdstLight_** ppLights = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight;
     unsigned char* pLightActivity = g_ucTableOfActiveLightsForChar;
-    float stAbsCenter[4];
-    float Vect[4];
     float xSquare;
-    float stDist;
-    int iCpt;
-    int iDist;
-    float* pCenter;
+    GLI_tdstLight_* pLight;
     float* pVect;
     MAT_tdstTransformation_* pMatrix;
+    int iDist;
+    float stAbsCenter[4];
+    float Vect[4];
+    float stDist;
+    int iCpt;
+    float* pCenter;
 
     if (_hSprObj->lIL_Status < 2 || _hSprObj->lIL_Status > 3)
     {
         if (bBoundingSphere)
         {
-            GLI_tdstLight_* pLight;
-
             pCenter = stAbsCenter;
             pVect = Vect;
             pMatrix = _hSprObj->hGlobalMatrix;
@@ -2069,15 +2059,15 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
                 }
             }
 
-            for (iCpt = 0; iCpt < gs_CurrentNumberOfLightInViewport; iCpt++)
+            for (iCpt = gs_CurrentNumberOfLightInViewport; iCpt != 0; iCpt--, ppLights++, pLightActivity++)
             {
-                pLight = ppLights[iCpt];
+                pLight = *ppLights;
                 if (pLight == NULL)
                     continue;
                 if (pLight->lTypeOfLight == 1 || pLight->lTypeOfLight == 4)
                 {
                     pLight->bValid = 1;
-                    pLightActivity[iCpt] = 1;
+                    *pLightActivity = 1;
                 }
                 else if (pLight->lTypeOfLight == 2 || pLight->lTypeOfLight == 7)
                 {
@@ -2100,24 +2090,24 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
                     if (stDist <= xSquare)
                     {
                         pLight->bValid = 1;
-                        pLightActivity[iCpt] = 1;
+                        *pLightActivity = 1;
                     }
                     else
                     {
                         pLight->bValid = 0;
-                        pLightActivity[iCpt] = 0;
+                        *pLightActivity = 0;
                     }
                 }
                 else
                 {
                     pLight->bValid = 0;
-                    pLightActivity[iCpt] = 0;
+                    *pLightActivity = 0;
                 }
             }
         }
         else
         {
-            GLI_xSetViewportLightsOnOff(_hSprObj->lIL_Status);
+            GLI_xSetViewportLightsOnOff(1);
             GLI_vResetTableOfActiveLightsForChar(1);
         }
 

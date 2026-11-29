@@ -447,7 +447,7 @@ void fn_vDisplayImage(void* _p_ImageBuffer, unsigned int _ulWidth, unsigned int 
     PS2glDepthMask(0);
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
-    PS2glOrtho(0.0f, 640.0f, 480.0f, 0.0f, -1.0f, 1.0f);
+    PS2glOrtho(0.0f, 640.0f, 448.0f, 0.0f, -1.0f, 1.0f);
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
     FlushCache(0);

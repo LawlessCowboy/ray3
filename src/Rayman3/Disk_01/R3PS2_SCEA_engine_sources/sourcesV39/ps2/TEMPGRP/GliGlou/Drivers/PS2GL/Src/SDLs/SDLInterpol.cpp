@@ -93,6 +93,26 @@ inline void PS2_M_vCopyMatrix(float (*_src)[4][4], float (*_dst)[4][4])
     }
 }
 
+/* VU0 macro-mode matrix * vector multiply. */
+inline void PS2_M_vMulNegMatrix(float* pNeg, float* pDiff, float* pDst)
+{
+    asm volatile {
+        lqc2 vf5, 0x0(pNeg)
+        lqc2 vf1, 0x0(pDiff)
+        lqc2 vf2, 0x10(pDiff)
+        lqc2 vf3, 0x20(pDiff)
+        lqc2 vf4, 0x30(pDiff)
+        vmul.xyzw vf1, vf1, vf5
+        vmul.xyzw vf2, vf2, vf5
+        vmul.xyzw vf3, vf3, vf5
+        vmul.xyzw vf4, vf4, vf5
+        sqc2 vf1, 0x0(pDst)
+        sqc2 vf2, 0x10(pDst)
+        sqc2 vf3, 0x20(pDst)
+        sqc2 vf4, 0x30(pDst)
+    }
+}
+
 unsigned int GLI_g_NumberOfPS2GLMatricesToInterpol;
 PS2GL_VU1_InterpolMatrixData_ GLI_g_MatricesToInterpol[1000];
 unsigned int GLI_g_bInterpol;
@@ -132,7 +152,7 @@ void* C_SdlRef::__nw(unsigned int Size)
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
-extern "C" void GLI_vFinalUpdateAllNormalMatrix(float (*pCameraMatrix)[4][4]);
+extern "C" void GLI_vFinalUpdateAllNormalMatrix(void);
 extern "C" void GLI_vInterpolAllNormalMatrix(void);
 extern "C" void GLI_AddNormalInterpolation(float (*ModelView)[4][4]);
 extern "C" void GLI_vUpdateAllMatricesOutSDL(void);
@@ -579,14 +599,12 @@ extern "C" void GLI_vInterpolAllNormalMatrix(void)
     tMatrix4x4* pCamMat[2];
     unsigned int i;
     PS2GL_VU1_InterpolMatrixData_* p;
-    tMatrix4x4* pMat;
 
-    pMat = &GLI_g_SDL_pInterpolatedCameraMatrix;
     if (GLI_g_NO_INTERPOLATION_FOR_NEXT_FRAME)
     {
-        GLI_vFinalUpdateAllNormalMatrix(pMat);
+        GLI_vFinalUpdateAllNormalMatrix();
+        return;
     }
-    else
     {
         pCamMat[0] = &GLI_g_SDL_pInterpolatedCameraMatrix;
         pCamMat[1] = (tMatrix4x4*)&GLI_g_SDL_pInterpolatedCameraMatrixMirror;
@@ -597,32 +615,12 @@ extern "C" void GLI_vInterpolAllNormalMatrix(void)
             {
                 if (p->bStore)
                 {
-                    float* pNeg;
-                    float* pDiff;
-                    float* pDst;
-                    pNeg = (float*)&GLI_g_NegVect[0];
-                    pDiff = (float*)&GLI_g_SDL_pInterpolatedCameraMatrixDifference[0][0];
-                    pDst = (float*)&p->OriginalModelView[0][0];
-                    asm {
-                        lqc2 vf5, 0x0(pNeg)
-                        lqc2 vf1, 0x0(pDiff)
-                        lqc2 vf2, 0x10(pDiff)
-                        lqc2 vf3, 0x20(pDiff)
-                        lqc2 vf4, 0x30(pDiff)
-                        vmul.xyzw vf1, vf1, vf5
-                        vmul.xyzw vf2, vf2, vf5
-                        vmul.xyzw vf3, vf3, vf5
-                        vmul.xyzw vf4, vf4, vf5
-                        sqc2 vf1, 0x0(pDst)
-                        sqc2 vf2, 0x10(pDst)
-                        sqc2 vf3, 0x20(pDst)
-                        sqc2 vf4, 0x30(pDst)
-                    }
+                    PS2_M_vMulNegMatrix((float*)&GLI_g_NegVect[0], (float*)&GLI_g_SDL_pInterpolatedCameraMatrixDifference[0][0], (float*)&p->OriginalModelView[0][0]);
                     p->OriginalModelView[3][3] = 1.0f;
                 }
                 else
                 {
-                    p->pCameraMatrix = pCamMat[p->bMirror];
+                    p->pCameraMatrix = ((tMatrix4x4**)(int)pCamMat)[p->bMirror];
                 }
                 VU1ReUpdateMatrice(p);
             }
@@ -658,7 +656,7 @@ extern "C" void GLI_vInterpolAllNormalMatrix(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-extern "C" void GLI_vFinalUpdateAllNormalMatrix(float (*pCameraMatrix)[4][4])
+extern "C" void GLI_vFinalUpdateAllNormalMatrix(void)
 {
     tMatrix4x4* pCamMat[2];
     unsigned int i;

@@ -890,16 +890,15 @@ void impPS2glDepthRange(double zNear, double zFar);
  */
 void PS2glGenRotationMatrix(float angle, float x, float y, float z, float (*m)[4])
 {
-    float mag;
-    float s;
-    float c;
-    float xs;
-    float ys;
-    float zs;
+    float rad;
     float one_c;
+    float c;
+    float s;
+    float mag;
 
-    s = sinf(angle * 0.017453292f);
-    c = cosf(angle * 0.017453292f);
+    rad = angle * 0.017453292f;
+    s = sinf(rad);
+    c = cosf(rad);
     mag = x * x + y * y + z * z;
     mag = PS2glSqrt(mag);
     if (mag == 0.0f)
@@ -907,21 +906,21 @@ void PS2glGenRotationMatrix(float angle, float x, float y, float z, float (*m)[4
         memcpy(m, matIdentity, 64);
         return;
     }
-    xs = x / mag;
-    ys = y / mag;
-    zs = z / mag;
+    x = x / mag;
+    y = y / mag;
+    z = z / mag;
     one_c = 1.0f - c;
-    m[0][0] = c + xs * xs * one_c;
-    m[1][0] = xs * ys * one_c - zs * s;
-    m[2][0] = zs * xs * one_c + ys * s;
+    m[0][0] = c + x * x * one_c;
+    m[1][0] = x * y * one_c - z * s;
+    m[2][0] = z * x * one_c + y * s;
     m[3][0] = 0.0f;
-    m[0][1] = xs * ys * one_c + zs * s;
-    m[1][1] = c + ys * ys * one_c;
-    m[2][1] = ys * zs * one_c - xs * s;
+    m[0][1] = x * y * one_c + z * s;
+    m[1][1] = c + y * y * one_c;
+    m[2][1] = y * z * one_c - x * s;
     m[3][1] = 0.0f;
-    m[0][2] = zs * xs * one_c - ys * s;
-    m[1][2] = ys * zs * one_c + xs * s;
-    m[2][2] = c + zs * zs * one_c;
+    m[0][2] = z * x * one_c - y * s;
+    m[1][2] = y * z * one_c + x * s;
+    m[2][2] = c + z * z * one_c;
     m[3][2] = 0.0f;
     m[0][3] = 0.0f;
     m[1][3] = 0.0f;
@@ -1430,68 +1429,62 @@ void impPS2glFrustum(double left, double right, double bottom, double top, doubl
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+typedef struct { __int128 q[4]; } M4Q;
+
 void PS2glBoundingSphereParameters(float fov, float aspect, float zNear, float zFar, float zNearTolerantCulling, float zFarTolerantCulling)
 {
     float fTemp;
-    float fFovX;
-    int iWindowHeight;
     int iWindowWidth;
-    float mGuardBandNormal[4][4];
+    int iWindowHeight;
     float mFrustumNormal[4][4];
+    float mGuardBandNormal[4][4];
     float fAngle;
     float fAngle2;
 
-    fFovX = (3.1415927f * fov) / 360.0f;
+    fov = (3.1415927f * fov) / 360.0f;
     iWindowWidth = g_stBufferInfo.iScreenWidth;
     iWindowHeight = g_stBufferInfo.iScreenHeight;
     if (g_stBufferInfo.bPlainBufferMode == 0 && iWindowHeight >= 0x1C0)
         iWindowHeight >>= 1;
-    fTemp = tanf(fFovX);
+    fTemp = tanf(fov);
     fAngle = atanf(aspect * fTemp);
     mFrustumNormal[0][0] = cosf(fAngle);
-    mFrustumNormal[0][1] = -cosf(fAngle);
-    mFrustumNormal[0][2] = 0.0f;
-    mFrustumNormal[0][3] = 0.0f;
     mFrustumNormal[1][0] = 0.0f;
-    mFrustumNormal[1][1] = 0.0f;
-    mFrustumNormal[1][2] = cosf(fFovX);
-    mFrustumNormal[1][3] = -cosf(fFovX);
     mFrustumNormal[2][0] = -sinf(fAngle);
-    mFrustumNormal[2][1] = -sinf(fAngle);
-    mFrustumNormal[2][2] = -sinf(fFovX);
-    mFrustumNormal[2][3] = -sinf(fFovX);
     mFrustumNormal[3][0] = 0.0f;
+    mFrustumNormal[0][1] = -mFrustumNormal[0][0];
+    mFrustumNormal[1][1] = 0.0f;
+    mFrustumNormal[2][1] = mFrustumNormal[2][0];
     mFrustumNormal[3][1] = 0.0f;
+    mFrustumNormal[0][2] = 0.0f;
+    mFrustumNormal[1][2] = cosf(fov);
+    mFrustumNormal[2][2] = -sinf(fov);
     mFrustumNormal[3][2] = 0.0f;
+    mFrustumNormal[0][3] = 0.0f;
+    mFrustumNormal[1][3] = -mFrustumNormal[1][2];
+    mFrustumNormal[2][3] = mFrustumNormal[2][2];
     mFrustumNormal[3][3] = 0.0f;
-    fTemp = fTemp * 4096.0f;
+    fTemp *= 4096.0f;
     fAngle = atanf(fTemp / (float)iWindowHeight);
-    fTemp = fTemp * aspect;
-    fAngle2 = atanf(fTemp / (float)iWindowWidth);
+    fAngle2 = atanf(fTemp * aspect / (float)iWindowWidth);
     mGuardBandNormal[0][0] = cosf(fAngle2);
-    mGuardBandNormal[0][1] = -cosf(fAngle2);
-    mGuardBandNormal[0][2] = 0.0f;
-    mGuardBandNormal[0][3] = 0.0f;
     mGuardBandNormal[1][0] = 0.0f;
-    mGuardBandNormal[1][1] = 0.0f;
-    mGuardBandNormal[1][2] = cosf(fAngle);
-    mGuardBandNormal[1][3] = -cosf(fAngle);
     mGuardBandNormal[2][0] = -sinf(fAngle2);
-    mGuardBandNormal[2][1] = -sinf(fAngle2);
-    mGuardBandNormal[2][2] = -sinf(fAngle);
-    mGuardBandNormal[2][3] = -sinf(fAngle);
     mGuardBandNormal[3][0] = 0.0f;
+    mGuardBandNormal[0][1] = -mGuardBandNormal[0][0];
+    mGuardBandNormal[1][1] = 0.0f;
+    mGuardBandNormal[2][1] = mGuardBandNormal[2][0];
     mGuardBandNormal[3][1] = 0.0f;
+    mGuardBandNormal[0][2] = 0.0f;
+    mGuardBandNormal[1][2] = cosf(fAngle);
+    mGuardBandNormal[2][2] = -sinf(fAngle);
     mGuardBandNormal[3][2] = 0.0f;
+    mGuardBandNormal[0][3] = 0.0f;
+    mGuardBandNormal[1][3] = -mGuardBandNormal[1][2];
+    mGuardBandNormal[2][3] = mGuardBandNormal[2][2];
     mGuardBandNormal[3][3] = 0.0f;
-    ((__int128*)g_PS2glContext.mFrustumNormal)[0] = ((__int128*)mFrustumNormal)[0];
-    ((__int128*)g_PS2glContext.mFrustumNormal)[1] = ((__int128*)mFrustumNormal)[1];
-    ((__int128*)g_PS2glContext.mFrustumNormal)[2] = ((__int128*)mFrustumNormal)[2];
-    ((__int128*)g_PS2glContext.mFrustumNormal)[3] = ((__int128*)mFrustumNormal)[3];
-    ((__int128*)g_PS2glContext.mGuardBandNormal)[0] = ((__int128*)mGuardBandNormal)[0];
-    ((__int128*)g_PS2glContext.mGuardBandNormal)[1] = ((__int128*)mGuardBandNormal)[1];
-    ((__int128*)g_PS2glContext.mGuardBandNormal)[2] = ((__int128*)mGuardBandNormal)[2];
-    ((__int128*)g_PS2glContext.mGuardBandNormal)[3] = ((__int128*)mGuardBandNormal)[3];
+    *(M4Q*)g_PS2glContext.mFrustumNormal = *(M4Q*)mFrustumNormal;
+    *(M4Q*)g_PS2glContext.mGuardBandNormal = *(M4Q*)mGuardBandNormal;
     g_PS2glContext.vZNearFar[0] = zNear;
     g_PS2glContext.vZNearFar[1] = zFar;
     g_PS2glContext.vZNearFar[2] = zNearTolerantCulling;

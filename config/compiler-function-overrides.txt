@@ -68,3 +68,11 @@ SCT_fn_lSendSectorToViewportStatic 3.0.3-pad7b
 #
 # TEMPGRP/COL/Inters.c (3.0.1): INT_fn_bIntersectSegmentWithCylinder uses MTH_M_xMin (min.s); 3.0.1 adds a hazard nop after it (1392/1388) that retail and 3.0.3 omit. Under pad7b it is 1388/1388 with only float register rows left (permuter work). User-approved 2026-11-21.
 INT_fn_bIntersectSegmentWithCylinder 3.0.3-pad7b
+#
+# TEMPGRP/COL/Inters.c (3.0.1): INT_fn_bIntersectSegmentWithTriangle, INT_fn_bIntersectSegmentWithTriangle2 and INT_fn_xDistancePointToLine all use the asm dot-product helpers. Under 3.0.1 the next constant's lui is scheduled after the add.s (and a hazard nop pair follows madd.s) where retail and 3.0.3 hoist it. Triangle2 matched byte for byte under pad7b (472/472). Same family as the existing Inters.c overrides above. User-approved 2026-11-22.
+INT_fn_bIntersectSegmentWithTriangle 3.0.3-pad7b
+INT_fn_bIntersectSegmentWithTriangle2 3.0.3-pad7b
+INT_fn_xDistancePointToLine 3.0.3-pad7b
+#
+# VID/Specif/vibuf.c (3.0.1): viBufPutTs stores f->ts[f->wt_ts].pts/dts/pos/len; retail applies the field offsets after the i*size multiply (addiu v0,v0,8/0x10/0x14 then 0(v0) stores). Only pad7b-unfold reproduces that (312/312, 3 relocs); 3.0.1 gives 300/312. User-approved 2026-11-26.
+viBufPutTs 3.0.3-pad7b-unfold

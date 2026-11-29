@@ -3372,7 +3372,9 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor);
 void* HMU_fn_p_vMalloc(unsigned int uiSize);
 extern unsigned int g_ulMode;
 void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSuperObject);
-void MEC_vImposeRotationMatrix(HIE_tdstSuperObject_* hSuperObject, HIE_tdstSuperObject_* hSuperObject2);
+void MEC_vImposeRotationMatrix(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation_* hRotationMatrix);
+extern DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_* h_Dynam);
+unsigned char fn_ucChangeComportIntell(tdstIntelligence_* p_stIntelligence, tdstComport_* p_stComport);
 void CINE_SendRequestsEndSounds(CINE_tdstCineActor_* hElement);
 HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGame);
 void fn_vDesInitAllSubEvents(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hNewSubAnimInUse);
@@ -3381,7 +3383,7 @@ unsigned char PLA_fn_bSetNewState(HIE_tdstSuperObject_* p_stSuperObject, tdstSta
 void fn_vInternalChangeComportProcedure(tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, tdstComport_* p_stComport, unsigned char _bContinueExecution);
 
 void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSuperObject);
-void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* hSuperObject, HIE_tdstSuperObject_* hSuperObject2);
+void HIE_fn_vComputeNewRelativeMatrix();
 void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject_* hSuperObject);
 void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject_* hSuperObject, unsigned int ulCurrentBits);
 void fn_vInitAllSubEvents(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hNewSubAnimInUse);
@@ -3449,6 +3451,15 @@ void CINE_fn_pResetCineList(void)
     g_stEngineStructure.stCineManager = NULL;
 }
 
+static inline HIE_tdstSuperObject_* CINE_GetChannelSupObject(tdst3dData_* h3d, unsigned short usChannel)
+{
+    if (h3d->hArrayOfChannels != NULL)
+    {
+        return h3d->hArrayOfChannels[usChannel].hSupObject;
+    }
+    return NULL;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 266–392 */
 /* addr: 0x00288320  size: 796 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3504,13 +3515,16 @@ void CINE_fn_pResetCineList(void)
  */
 void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
 {
-    tdstDynam_* hDynam;
+    HIE_tdstSuperObject_* hSuperObj;
     tdstStandardGame_* param0;
-    unsigned char bSubAnimRun;
-    tdstSubAnimInUse_* hNextSubAnimInUse;
-    HIE_tdstSuperObject_* hCharacter;
-    unsigned char bEnd;
+    tdstSubAnimInUse_* hSubAnimInUse;
     tdst3dData_* h_Current3dData;
+    tdstSubAnimInUse_* hNextSubAnimInUse;
+    unsigned char bEnd;
+    HIE_tdstSuperObject_* hCharacter;
+    tdstDynam_* hDynam;
+    unsigned char bSubAnimRun;
+    bEnd = 0;
 
     hCharacter = fn_h_StandardGameGetSuperObject(hCineActor->p_stActor->h_StandardGame);
     h_Current3dData = ((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_3dData;
@@ -3520,67 +3534,88 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
         {
             if (hCineActor->bIsASubAnim != 0)
             {
-                hNextSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn;
-                if (hNextSubAnimInUse != NULL)
+                hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn;
+                bSubAnimRun = 0;
+                if (hSubAnimInUse != NULL)
                 {
-                    hNextSubAnimInUse = hNextSubAnimInUse->hNextBrotherDyn;
+                    hNextSubAnimInUse = hSubAnimInUse->hNextBrotherDyn;
                 }
-                if (hNextSubAnimInUse != NULL)
+                else
                 {
-                    while (hNextSubAnimInUse != NULL)
+                    hNextSubAnimInUse = NULL;
+                }
+                while (hSubAnimInUse != NULL)
+                {
+                    if (hSubAnimInUse == h_Current3dData->h_CurrentCineActor->hSubAnimInUse)
                     {
-                        if (hNextSubAnimInUse == h_Current3dData->h_CurrentCineActor->hSubAnimInUse)
-                        {
-                            bSubAnimRun = 1;
-                            break;
-                        }
-                        hNextSubAnimInUse = hNextSubAnimInUse->hNextBrotherDyn;
+                        bSubAnimRun = 1;
                     }
+                    hSubAnimInUse = hNextSubAnimInUse;
+                    hNextSubAnimInUse = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL;
                 }
-            }
-            else
-            {
-                bSubAnimRun = 1;
-            }
-            if (bSubAnimRun == 0)
-            {
-                h_Current3dData->h_CurrentCineActor->bPlayingAnim = 0;
-            }
-            else
-            {
-                if ((h_Current3dData->ucFlagEndOfAnim != 0) && (h_Current3dData->ucFlagEndState == 0))
+                if (!bSubAnimRun)
                 {
                     h_Current3dData->h_CurrentCineActor->bPlayingAnim = 0;
+                    bEnd = 1;
+                }
+            }
+            else
+            {
+                if ((h_Current3dData->ucFlagEndOfAnim != 0) && (h_Current3dData->ucRepeatAnimation == 0))
+                {
+                    param0 = ((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_StandardGame;
+                    h_Current3dData->h_CurrentCineActor->bPlayingAnim = 0;
+                    bEnd = 1;
                     if (g_stEngineStructure.stCineManager->gp_stSPOHandleCamera == hCharacter)
                     {
                         g_stEngineStructure.stCineManager->gp_stSPOHandleCamera = NULL;
                     }
-                }
-            }
-            param0 = ((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_StandardGame;
-            if ((h_Current3dData->h_CurrentCineActor->bPreviousIAState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipIA != 0))
-            {
-                param0->ulCustomBits &= 0xFFFEFFFF;
-            }
-            if ((h_Current3dData->h_CurrentCineActor->bPreviousMecaState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipMeca != 0))
-            {
-                param0->ulCustomBits &= 0xFFFF7FFF;
-            }
-            param0->ulAICustomBits &= 0xFFFFBFFF;
-            if (h_Current3dData->h_CurrentCineActor->bMoveActorAtTheEnd != 0)
-            {
-                if (h_Current3dData->hArrayOfChannels != NULL)
-                {
-                    HIE_tdstSuperObject_* hSuperObj;
-                    hSuperObj = h_Current3dData->hArrayOfChannels[h_Current3dData->h_CurrentCineActor->usChannel].hSupObject;
-                    if (hSuperObj != NULL)
+                    if ((h_Current3dData->h_CurrentCineActor->bPreviousIAState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipIA != 0))
                     {
-                        hDynam = ((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Dynam;
-                        HIE_fn_vUpdateGlobalMatrix(hCharacter);
-                        HIE_fn_vUpdateGlobalMatrix(hSuperObj);
-                        MEC_vImposeRotationMatrix(hCharacter, hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->h_SuperObject);
+                        param0->ulCustomBits &= 0xFFFEFFFF;
+                    }
+                    if ((h_Current3dData->h_CurrentCineActor->bPreviousMecaState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipMeca != 0))
+                    {
+                        param0->ulCustomBits &= 0xFFFF7FFF;
+                    }
+                    param0->ulAICustomBits &= 0xFFBFFFFF;
+                    if (h_Current3dData->h_CurrentCineActor->bMoveActorAtTheEnd != 0)
+                    {
+                        hSuperObj = CINE_GetChannelSupObject(h_Current3dData, h_Current3dData->h_CurrentCineActor->usChannel);
+                        if (hSuperObj != NULL)
+                        {
+                            hDynam = ((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Dynam;
+                            HIE_fn_vUpdateGlobalMatrix(hCharacter);
+                            HIE_fn_vUpdateGlobalMatrix(hSuperObj);
+                            *hCharacter->hGlobalMatrix = *hSuperObj->hGlobalMatrix;
+                            HIE_fn_vComputeNewRelativeMatrix(hCharacter);
+                            if (hDynam != NULL)
+                            {
+                                MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hCharacter->hGlobalMatrix);
+                            }
+                        }
+                    }
+                    PLA_fn_bSetNewState(hCharacter, h_Current3dData->h_CurrentCineActor->p_stStateAfterCine, 1, 0, 0, 0, 0.0f, 0);
+                    if ((h_Current3dData->h_CurrentCineActor->bChangeComportEnd != 0) && (h_Current3dData->h_CurrentCineActor->p_stIntelEnd != NULL))
+                    {
+                        if (((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stIntelligence->p_stCurrentComport != h_Current3dData->h_CurrentCineActor->p_stIntelEnd)
+                        {
+                            fn_ucChangeComportIntell(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stIntelligence, h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
+                        }
+                    }
+                    if ((h_Current3dData->h_CurrentCineActor->bChangeReflexEnd != 0) && (h_Current3dData->h_CurrentCineActor->p_stReflexBegin != NULL))
+                    {
+                        if (((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stReflex->p_stCurrentComport != h_Current3dData->h_CurrentCineActor->p_stReflexEnd)
+                        {
+                            fn_ucChangeComportIntell(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stReflex, h_Current3dData->h_CurrentCineActor->p_stReflexEnd);
+                        }
                     }
                 }
+            }
+            if (bEnd)
+            {
+                CINE_SendRequestsEndSounds(h_Current3dData->h_CurrentCineActor);
+                h_Current3dData->h_CurrentCineActor->p_stStateDuringCine->p_stAnim = NULL;
             }
         }
     }
@@ -3897,6 +3932,21 @@ void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
     }
 }
 
+static inline unsigned char CINE_bCheckEndAllActors(CINE_tdstCine_* hCine)
+{
+    CINE_tdstCineActor_* hActor;
+
+    for (hActor = hCine->hActorList.hFirstElementDyn; hActor != NULL; hActor = hActor->hNextBrotherDyn)
+    {
+        CINE_CheckEndCineActor(hActor);
+        if (hActor->bPlayingAnim)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 677–782 */
 /* addr: 0x00287930  size: 796 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3948,116 +3998,107 @@ void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
  */
 void fn_vStopEngineCinematics(CINE_tdstCine_* hCine)
 {
-    AI_tdstMind_* p_stMind;
+    CINE_tdstCineActor_* hElement;
+    HIE_tdstSuperObject_* p_stSuperObjCine;
+    tdst3dData_* h_Current3dData;
     tdstStandardGame_* hStdGame;
+    AI_tdstMind_* p_stMind;
     tdstSubAnimInUse_* hNextSubAnimInUse;
     tdstSubAnimInUse_* hSubAnimInUse;
-    tdst3dData_* h_Current3dData;
-    HIE_tdstSuperObject_* p_stSuperObjCine;
-    CINE_tdstCineActor_* hElement;
-    int bFound;
+    int bTest;
 
-    /* The search loop assigns bFound on every exit path, so the flag stays in a
-     * caller-saved register (it is dead across the CINE_CheckEndCineActor call),
-     * which is what the retail code does. */
-    for (hElement = hCine->hActorList.hFirstElementDyn; hElement != NULL; hElement = hElement->hNextBrotherDyn)
+    if (CINE_bCheckEndAllActors(hCine))
     {
-        CINE_CheckEndCineActor(hElement);
-        if (hElement->bPlayingAnim)
+        hElement = hCine->hActorList.hFirstElementDyn;
+        while (hElement != NULL)
         {
-            bFound = 1;
-            break;
-        }
-        bFound = 0;
-    }
-    if (!bFound)
-    {
-        return;
-    }
-
-    hElement = hCine->hActorList.hFirstElementDyn;
-    while (hElement != NULL)
-    {
-        if (hElement->bPlayingAnim)
-        {
-            p_stSuperObjCine = fn_h_StandardGameGetSuperObject(hElement->p_stActor->h_StandardGame);
-            hStdGame = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_StandardGame;
-            if (hElement->bIsASubAnim)
+            if (hElement->bPlayingAnim)
             {
+                p_stSuperObjCine = fn_h_StandardGameGetSuperObject(hElement->p_stActor->h_StandardGame);
                 h_Current3dData = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_3dData;
-                hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn;
-                hNextSubAnimInUse = NULL;
-                if (hSubAnimInUse != NULL)
+                hStdGame = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_StandardGame;
+                if (hElement->bIsASubAnim)
                 {
-                    hNextSubAnimInUse = hSubAnimInUse->hNextBrotherDyn;
-                }
-                if (hSubAnimInUse == hElement->hSubAnimInUse)
-                {
-                    if (hElement->hSubAnimInUse->hNextBrotherDyn != NULL)
+                    hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn;
+                    hNextSubAnimInUse = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL;
+                    while (hSubAnimInUse != NULL)
                     {
-                        hElement->hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hElement->hSubAnimInUse->hPrevBrotherDyn;
-                    }
-                    if (hElement->hSubAnimInUse->hPrevBrotherDyn != NULL)
-                    {
-                        hElement->hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hElement->hSubAnimInUse->hNextBrotherDyn;
-                    }
-                    if (hElement->hSubAnimInUse->hFatherDyn != NULL)
-                    {
-                        hElement->hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--;
-                        if (hElement->hSubAnimInUse->hFatherDyn->hFirstElementDyn == hElement->hSubAnimInUse)
+                        if (hSubAnimInUse == hElement->hSubAnimInUse)
                         {
-                            hElement->hSubAnimInUse->hFatherDyn->hFirstElementDyn = hElement->hSubAnimInUse->hNextBrotherDyn;
+                            if (hElement->hSubAnimInUse->hNextBrotherDyn != NULL)
+                            {
+                                hElement->hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hElement->hSubAnimInUse->hPrevBrotherDyn;
+                            }
+                            if (hElement->hSubAnimInUse->hPrevBrotherDyn != NULL)
+                            {
+                                hElement->hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hElement->hSubAnimInUse->hNextBrotherDyn;
+                            }
+                            if (hElement->hSubAnimInUse->hFatherDyn != NULL)
+                            {
+                                hElement->hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--;
+                                if (hElement->hSubAnimInUse->hFatherDyn->hFirstElementDyn == hElement->hSubAnimInUse)
+                                {
+                                    hElement->hSubAnimInUse->hFatherDyn->hFirstElementDyn = hElement->hSubAnimInUse->hNextBrotherDyn;
+                                }
+                                if (hElement->hSubAnimInUse->hFatherDyn->hLastElementDyn == hElement->hSubAnimInUse)
+                                {
+                                    hElement->hSubAnimInUse->hFatherDyn->hLastElementDyn = hElement->hSubAnimInUse->hPrevBrotherDyn;
+                                }
+                            }
+                            hElement->hSubAnimInUse->hNextBrotherDyn = NULL;
+                            hElement->hSubAnimInUse->hPrevBrotherDyn = NULL;
+                            hElement->hSubAnimInUse->hFatherDyn = NULL;
+                            fn_vDesInitAllSubEvents(p_stSuperObjCine, hElement->hSubAnimInUse);
+                            HMU_fn_vFree((void**)&hElement->hSubAnimInUse, 1);
                         }
-                        if (hElement->hSubAnimInUse->hFatherDyn->hLastElementDyn == hElement->hSubAnimInUse)
-                        {
-                            hElement->hSubAnimInUse->hFatherDyn->hLastElementDyn = hElement->hSubAnimInUse->hNextBrotherDyn;
-                        }
+                        hSubAnimInUse = hNextSubAnimInUse;
+                        hNextSubAnimInUse = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL;
                     }
-                    hElement->hSubAnimInUse->hNextBrotherDyn = NULL;
-                    hElement->hSubAnimInUse->hPrevBrotherDyn = NULL;
-                    hElement->hSubAnimInUse->hFatherDyn = NULL;
                 }
-                fn_vDesInitAllSubEvents(p_stSuperObjCine, hElement->hSubAnimInUse);
-                HMU_fn_vFree((void**)&hElement->hSubAnimInUse, 1);
-                hSubAnimInUse = hNextSubAnimInUse;
-                if (hSubAnimInUse != NULL)
+                else
                 {
                     PLA_fn_bSetNewState(p_stSuperObjCine, hElement->p_stStateAfterCine, 1, 0, 0, 0, 0.0f, 0);
+                    if ((h_Current3dData->h_CurrentCineActor->bPreviousIAState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipIA != 0))
+                    {
+                        hStdGame->ulCustomBits &= 0xFFFEFFFF;
+                    }
+                    if ((h_Current3dData->h_CurrentCineActor->bPreviousMecaState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipMeca != 0))
+                    {
+                        hStdGame->ulCustomBits &= 0xFFFF7FFF;
+                    }
+                    if (hElement->bChangeComportEnd)
+                    {
+                        if (hElement->p_stIntelEnd != NULL)
+                        {
+                            p_stMind = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_Brain->p_stMind;
+                            bTest = 1;
+                            if (!p_stMind->bDoingIntel)
+                            {
+                                bTest = 0;
+                            }
+                            fn_vInternalChangeComportProcedure(p_stMind->p_stIntelligence, hElement->p_stIntelEnd, bTest);
+                        }
+                    }
+                    if (hElement->bChangeReflexEnd)
+                    {
+                        if (hElement->p_stReflexBegin != NULL)
+                        {
+                            p_stMind = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_Brain->p_stMind;
+                            bTest = 1;
+                            if (!p_stMind->bDoingIntel)
+                            {
+                                bTest = 0;
+                            }
+                            fn_vInternalChangeComportProcedure(p_stMind->p_stReflex, hElement->p_stReflexEnd, bTest);
+                        }
+                    }
                 }
+                CINE_SendRequestsEndSounds(hElement);
+                hStdGame->ulAICustomBits &= 0xFF7FFFFF;
+                hElement->p_stStateDuringCine->p_stAnim = NULL;
             }
-            else
-            {
-                PLA_fn_bSetNewState(p_stSuperObjCine, hElement->p_stStateAfterCine, 1, 0, 0, 0, 0.0f, 0);
-            }
-            if ((h_Current3dData->h_CurrentCineActor->bPreviousIAState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipIA != 0))
-            {
-                hStdGame->ulCustomBits &= 0xFFFEFFFF;
-            }
-            if ((h_Current3dData->h_CurrentCineActor->bPreviousMecaState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipMeca != 0))
-            {
-                hStdGame->ulCustomBits &= 0xFFFF7FFF;
-            }
-            if (hElement->bChangeComportEnd)
-            {
-                if (hElement->p_stIntelEnd != NULL)
-                {
-                    p_stMind = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_Brain->p_stMind;
-                    fn_vInternalChangeComportProcedure(p_stMind->p_stIntelligence, hElement->p_stIntelEnd, (unsigned char)(p_stMind->bDoingIntel != 0));
-                }
-            }
-            if (hElement->bChangeReflexEnd)
-            {
-                if (hElement->p_stReflexBegin != NULL)
-                {
-                    p_stMind = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_Brain->p_stMind;
-                    fn_vInternalChangeComportProcedure(p_stMind->p_stReflex, hElement->p_stReflexEnd, (unsigned char)(p_stMind->bDoingIntel != 0));
-                }
-            }
-            CINE_SendRequestsEndSounds(hElement);
-            hStdGame->ulAICustomBits &= 0xFF7FFFFF;
-            hElement->p_stStateDuringCine->p_stAnim = NULL;
+            hElement = hElement->hNextBrotherDyn;
         }
-        hElement = hElement->hNextBrotherDyn;
     }
 }
 

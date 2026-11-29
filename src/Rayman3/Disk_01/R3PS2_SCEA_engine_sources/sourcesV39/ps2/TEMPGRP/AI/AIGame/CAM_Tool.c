@@ -4104,6 +4104,31 @@ void Cam_fn_vComputeMovingOnRail(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstV
     CAM_M_vMulAddVectorRail(_p_stWantedPosition, xMove, &stRailAxis, &_p_stStruct->stCurrentCameraPos);
 }
 
+/* Not original source: CAM_fn_bPersoIsMoving written without its asm block so it can inline here. */
+inline unsigned char CAM_fn_bPersoIsMovingInline(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* _p_stMove)
+{
+    union { MTH3D_tdstVector_ v; int i[3]; } stMove;
+    float xNorm;
+
+    CAM_fn_vAverageSpeed(_p_stStruct->hCineinfo, CAM_g_stCameraConstants.xAverageForComputeLinearSpeed, &stMove.v);
+    xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(&stMove.v));
+    if (xNorm > CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso)
+    {
+        if (_p_stMove)
+        {
+            *(int*)&_p_stMove->xX = stMove.i[0]; *(int*)&_p_stMove->xY = stMove.i[1]; *(int*)&_p_stMove->xZ = stMove.i[2];
+        }
+        return 1;
+    }
+
+    if (_p_stMove)
+    {
+        *(int*)&_p_stMove->xX = 0; *(int*)&_p_stMove->xY = 0; *(int*)&_p_stMove->xZ = 0;
+    }
+
+    return 0;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 761–828 */
 /* addr: 0x00209dd0  size: 704 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -4141,7 +4166,7 @@ void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject_* _hSuperObjPerso, CAM_tdst
 {
     DNM_stDynamics* p_stDynamics;
     MAT_tdstTransformation_* pMatrix;
-    MTH3D_tdstVector_ stTempVector;
+    union { MTH3D_tdstVector_ v; int i[3]; } stTempVector;
 
     memset(_p_stStruct, 0, 0xD0);
     p_stDynamics = fn_p_stDynamGetDynamics(_hSuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam);
@@ -4154,9 +4179,33 @@ void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject_* _hSuperObjPerso, CAM_tdst
     _p_stStruct->hCineinfoVisibility = _hSuperObjPerso->hLinkedObject.p_stCharacter->h_Cineinfo->hVisibility;
     _p_stStruct->hSuperObjCamera = _hSuperObjPerso;
     pMatrix = _hSuperObjPerso->hGlobalMatrix; *(int*)&_p_stStruct->stCurrentCameraPos.xX = *(int*)&pMatrix->stTransformMatrix.stCol_3.xX; *(int*)&_p_stStruct->stCurrentCameraPos.xY = *(int*)&pMatrix->stTransformMatrix.stCol_3.xY; *(int*)&_p_stStruct->stCurrentCameraPos.xZ = *(int*)&pMatrix->stTransformMatrix.stCol_3.xZ;
-    if (_p_stStruct->hCineinfoCurrent->hSuperObjectTargeted)
+    if (_p_stStruct->hCineinfoWork->hSuperObjectTargeted)
     {
-        CAM_fn_vAverageSpeed(_p_stStruct->hCineinfo, CAM_g_stCameraConstants.xAverageForComputeLinearSpeed, &stTempVector);
+        _p_stStruct->cTgtPersoIsMovingAbsolute = CAM_fn_bPersoIsMovingInline(_p_stStruct, &_p_stStruct->stTgtPersoMoveAbsolute);
+        if (CAM_fn_hGetFather(_p_stStruct->hCineinfoWork->hSuperObjectTargeted) == NULL)
+        {
+            _p_stStruct->cTgtPersoIsMovingRelative = _p_stStruct->cTgtPersoIsMovingAbsolute;
+            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xX = *(int*)&_p_stStruct->stTgtPersoMoveAbsolute.xX;
+            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xY = *(int*)&_p_stStruct->stTgtPersoMoveAbsolute.xY;
+            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xZ = *(int*)&_p_stStruct->stTgtPersoMoveAbsolute.xZ;
+        }
+        else
+        {
+            p_stDynamics = fn_p_stDynamGetDynamics(_p_stStruct->hCineinfoWork->hSuperObjectTargeted->hLinkedObject.p_stCharacter->h_Dynam);
+            stTempVector.i[0] = *(int*)&p_stDynamics->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix.stTransformMatrix.stCol_3.xX;
+            stTempVector.i[1] = *(int*)&p_stDynamics->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix.stTransformMatrix.stCol_3.xY;
+            stTempVector.i[2] = *(int*)&p_stDynamics->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix.stTransformMatrix.stCol_3.xZ;
+            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xX = *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xX;
+            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xY = *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xY;
+            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xZ = *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xZ;
+            _p_stStruct->stTgtPersoMoveRelative.xX = stTempVector.v.xX - _p_stStruct->stTgtPersoMoveRelative.xX;
+            _p_stStruct->stTgtPersoMoveRelative.xY = stTempVector.v.xY - _p_stStruct->stTgtPersoMoveRelative.xY;
+            _p_stStruct->stTgtPersoMoveRelative.xZ = stTempVector.v.xZ - _p_stStruct->stTgtPersoMoveRelative.xZ;
+            if (MTH_xSqrt(MTH3D_M_xSqrVector(&_p_stStruct->stTgtPersoMoveRelative)) > CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso)
+                _p_stStruct->cTgtPersoIsMovingRelative = 1;
+            else
+                _p_stStruct->cTgtPersoIsMovingRelative = 0;
+        }
     }
 }
 

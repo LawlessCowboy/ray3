@@ -2715,14 +2715,14 @@ void ClearScreenAfterInit(void)
 {
     PS2glDepthMask(1);
     g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 1;
+    g_gsContext.TEST_1.ATE = 0;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
     g_PS2glContext.nLightBits &= ~0x400;
-    g_gsContext.PRMODE.FGE = 1;
     g_PS2glContext.nEnableBits &= ~0x80;
+    g_gsContext.PRMODE.FGE = 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     *g_PS2glContext.pbFogging = 0;
-    PS2glColorMask(1, 1, 1, 0);
+    PS2glColorMask(1, 1, 1, 1);
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     PS2glClear(0x4100);
     PS2glColorMask(1, 1, 1, 0);

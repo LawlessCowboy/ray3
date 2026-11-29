@@ -560,7 +560,7 @@ struct anon_10 {
 
 struct GEO_tdstSprite_ {
     short xNbSprites; /* +0x0 */
-    int d_xSpriteDrawMode; /* +0x4 */
+    short* d_xSpriteDrawMode; /* +0x4 */
     int d_xThresholds; /* +0x8 */
     MTH2D_tdstVector_* d_xSizeOfSprite; /* +0xc */
     MTH2D_tdstVector_* d_xDisplacementOfSprite; /* +0x10 */
@@ -2022,6 +2022,13 @@ void GLI_vEndWorldSprites(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline void GLI_CopyF3_(float* d, float* s)
+{
+    d[0] = s[0];
+    d[1] = s[1];
+    d[2] = s[2];
+}
+
 void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeometricObject_* p_stObj, GEO_tdstIndexedSprite_* p_stISpr)
 {
     MAT_tdstTransformation_ TempMatrix;
@@ -2032,14 +2039,17 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
     MTH4D_tdstVector_ CameraCenterPoint;
     MTH3D_tdstVector_ vecX;
     MTH3D_tdstVector_ vecY;
+    MTH3D_tdstVector_ t;
+    unsigned char bNoScale;
+    MAT_tdstTransformation_* pM;
     float x;
     float y;
     float z;
-    int i;
+    unsigned int i;
+    GLI_tdstMaterial_* hMat;
 
-    if (p_stISpr->hSprite == NULL) return;
-    if (p_stVpt == NULL) return;
-    if ((short)p_stISpr->hSprite->d_xSpriteDrawMode & 4) return;
+    if (p_stISpr->hSprite == NULL || p_stVpt == NULL || (*p_stISpr->hSprite->d_xSpriteDrawMode & 4))
+        return;
 
     MAT_fn_vInvert(&TempMatrix, (char*)*(void**)p_stVpt->p_vSpecificToXD + 0x10);
 
@@ -2051,31 +2061,27 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
     vecY.xX = TempMatrix.stTransformMatrix.stCol_1.xX * fScaleY;
     vecY.xY = TempMatrix.stTransformMatrix.stCol_1.xY * fScaleY;
     vecY.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * fScaleY;
-    if ((short)p_stISpr->hSprite->d_xSpriteDrawMode & 0x10) return;
-
-    switch (GLI_BIG_GLOBALS_gs_st_CurrentMatrix->eType)
+    if (!(*p_stISpr->hSprite->d_xSpriteDrawMode & 0x10))
     {
-    case 8: break;
-    case 6:
-    case 7:
-    case 3:
-    case 4:
-    default:
-        fScaleX = MAT_fn_xGetXScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix);
-        fScaleY = MAT_fn_xGetYScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix);
-        break;
+
+    pM = GLI_BIG_GLOBALS_gs_st_CurrentMatrix;
+    bNoScale = (pM->eType == 4 || pM->eType == 3 || pM->eType == 7 || pM->eType == 6 || pM->eType == 8);
+    if (!bNoScale)
+    {
+        MAT_fn_xGetXScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);
+        MAT_fn_xGetYScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);
     }
 
-    CenterPoint.xX = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xX;
-    CenterPoint.xY = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xY;
-    CenterPoint.xZ = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xZ;
-    *(int*)&CameraCenterPoint.xX = *(int*)&CenterPoint.xX;
-    *(int*)&CameraCenterPoint.xY = *(int*)&CenterPoint.xY;
-    *(int*)&CameraCenterPoint.xZ = *(int*)&CenterPoint.xY;
-
     {
-        float* pMat = (float*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrix->stTransformMatrix;
         float* pVec = (float*)&CameraCenterPoint;
+        float* pMat = (float*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrix->stTransformMatrix;
+    CenterPoint.xX = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xX;
+    CenterPoint.xY = *(float*)((int)&p_stObj->d_stListOfPoints->xY + p_stISpr->xCenterPoint * 12);
+    CenterPoint.xZ = *(float*)((int)&p_stObj->d_stListOfPoints->xZ + p_stISpr->xCenterPoint * 12);
+    *(int*)&CameraCenterPoint.xX = ((int*)&CenterPoint)[0];
+    *(int*)&CameraCenterPoint.xY = ((int*)&CenterPoint)[1];
+    *(int*)&CameraCenterPoint.xZ = ((int*)&CenterPoint)[2];
+
         asm {
             lqc2 $vf1, 0x0(pVec)
             lqc2 $vf2, 0x0(pMat)
@@ -2085,14 +2091,19 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
             vmulax.xyzw $ACC, $vf2, $vf1x
             vmadday.xyzw $ACC, $vf3, $vf1y
             vmaddaz.xyzw $ACC, $vf4, $vf1z
-            vmaddw.xyzw $vf6, $vf5, $vf1w
+            vmaddw.xyzw $vf6, $vf5, $vf0w
+            nop
+            nop
             sqc2 $vf6, 0x0(pVec)
         }
     }
 
-    x = CameraCenterPoint.xX;
-    y = CameraCenterPoint.xY;
-    z = CameraCenterPoint.xZ;
+    ((int*)&t)[0] = *(int*)&CameraCenterPoint.xX;
+    ((int*)&t)[1] = *(int*)&CameraCenterPoint.xY;
+    ((int*)&t)[2] = *(int*)&CameraCenterPoint.xZ;
+    x = t.xX;
+    y = t.xY;
+    z = t.xZ;
     coords[0][0] = vecY.xX + (x + vecX.xX);
     coords[0][1] = vecY.xY + (y + vecX.xY);
     coords[0][2] = vecY.xZ + (z + vecX.xZ);
@@ -2106,18 +2117,20 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
     coords[2][1] = (y - vecX.xY) - vecY.xY;
     coords[2][2] = (z - vecX.xZ) - vecY.xZ;
 
+    hMat = *p_stISpr->hSprite->d_hVisualMaterial;
     if (GLI_g_NbOfIndexedSprites < 25)
     {
         GLI_PS2GL_IndexedSprite_* pSpr = &GLI_g_IndexedSpriteList[GLI_g_NbOfIndexedSprites];
-        for (i = 0; i < 4; i++)
+        i = 0;
+        do
         {
-            pSpr->points[i][0] = coords[i][0];
-            pSpr->points[i][1] = coords[i][1];
-            pSpr->points[i][2] = coords[i][2];
-        }
-        pSpr->hVisualMaterial = *p_stISpr->hSprite->d_hVisualMaterial;
+            GLI_CopyF3_(pSpr->points[i], ((float(*)[3])(int)coords)[i]);
+            i++;
+        } while (i < 4);
+        pSpr->hVisualMaterial = hMat;
         pSpr->p_stVpt = p_stVpt;
         GLI_g_NbOfIndexedSprites++;
+    }
     }
 }
 

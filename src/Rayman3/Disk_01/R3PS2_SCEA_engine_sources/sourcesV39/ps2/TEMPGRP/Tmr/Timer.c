@@ -356,7 +356,7 @@ short TMR_fn_wReadTimer(short wTimerHandle, _stTimerCount* p_stTimerCount)
             unsigned long ulInitLow = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
             long ulInitHigh = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
 
-            if (p_stTimerCount->m_ulHighPart == ulInitHigh) { p_stTimerCount->m_ulLowPart = p_stTimerCount->m_ulLowPart - ulInitLow; p_stTimerCount->m_ulHighPart = 0; } else { if (p_stTimerCount->m_ulLowPart >= ulInitLow) { p_stTimerCount->m_ulLowPart = p_stTimerCount->m_ulLowPart - ulInitLow; } else { p_stTimerCount->m_ulLowPart = p_stTimerCount->m_ulLowPart + ((1UL << 32) - ulInitLow); p_stTimerCount->m_ulHighPart = p_stTimerCount->m_ulHighPart - 1UL; } p_stTimerCount->m_ulHighPart = p_stTimerCount->m_ulHighPart - ulInitHigh; }
+            if (p_stTimerCount->m_ulHighPart == ulInitHigh) { p_stTimerCount->m_ulLowPart -= ulInitLow; p_stTimerCount->m_ulHighPart = 0; } else { if (p_stTimerCount->m_ulLowPart >= ulInitLow) { p_stTimerCount->m_ulLowPart -= ulInitLow; } else { p_stTimerCount->m_ulLowPart += ((1UL << 32) - ulInitLow); p_stTimerCount->m_ulHighPart--; } p_stTimerCount->m_ulHighPart -= ulInitHigh; }
         }
         break;
 
@@ -367,7 +367,7 @@ short TMR_fn_wReadTimer(short wTimerHandle, _stTimerCount* p_stTimerCount)
             unsigned long ulInitLow = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
             long ulInitHigh = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
 
-            if (p_stTimerCount->m_ulHighPart == ulInitHigh) { p_stTimerCount->m_ulLowPart = p_stTimerCount->m_ulLowPart - ulInitLow; p_stTimerCount->m_ulHighPart = 0; } else { if (p_stTimerCount->m_ulLowPart >= ulInitLow) { p_stTimerCount->m_ulLowPart = p_stTimerCount->m_ulLowPart - ulInitLow; } else { p_stTimerCount->m_ulLowPart = p_stTimerCount->m_ulLowPart + ((1UL << 32) - ulInitLow); p_stTimerCount->m_ulHighPart = p_stTimerCount->m_ulHighPart - 1UL; } p_stTimerCount->m_ulHighPart = p_stTimerCount->m_ulHighPart - ulInitHigh; }
+            if (p_stTimerCount->m_ulHighPart == ulInitHigh) { p_stTimerCount->m_ulLowPart -= ulInitLow; p_stTimerCount->m_ulHighPart = 0; } else { if (p_stTimerCount->m_ulLowPart >= ulInitLow) { p_stTimerCount->m_ulLowPart -= ulInitLow; } else { p_stTimerCount->m_ulLowPart += ((1UL << 32) - ulInitLow); p_stTimerCount->m_ulHighPart--; } p_stTimerCount->m_ulHighPart -= ulInitHigh; }
         }
         break;
 
@@ -379,8 +379,7 @@ short TMR_fn_wReadTimer(short wTimerHandle, _stTimerCount* p_stTimerCount)
     }
 
     {
-        unsigned long ulTotalHigh = a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart;
-        unsigned long ulLow = p_stTimerCount->m_ulLowPart; long lSum = ulLow + a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart; if ((unsigned int)(int)lSum < ulLow) { p_stTimerCount->m_ulHighPart = p_stTimerCount->m_ulHighPart + 1; } p_stTimerCount->m_ulLowPart = (unsigned int)(int)lSum; p_stTimerCount->m_ulHighPart += ulTotalHigh;
+        unsigned long ulLow = p_stTimerCount->m_ulLowPart; unsigned long ulTotalHigh = a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart; long lSum = ulLow + a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart; if ((unsigned int)(int)lSum < ulLow) { p_stTimerCount->m_ulHighPart++; } p_stTimerCount->m_ulLowPart = (unsigned int)(int)lSum; p_stTimerCount->m_ulHighPart += ulTotalHigh;
     }
 
     return 0;
