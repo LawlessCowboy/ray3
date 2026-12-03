@@ -3215,6 +3215,75 @@ void PLA_fn_vRefreshGlobalMatrixUnderCharacter(HIE_tdstSuperObject_* _hSprObj)
     }
 }
 
+/* Not original source: retail expands PLA_bCheckDistForInterpol and
+   PLA_fn_vStopCurrentMorphAnim inline here (each on one source line) while
+   also emitting them out of line; these copies give the inlined forms. */
+inline unsigned char PLA_bCheckDistForInterpolInline(HIE_tdstSuperObject_* p_stActorSO)
+{
+    unsigned char i;
+    float xResult;
+    tdst3dData_* h_Current3dData;
+    float xZ, xY, xX;
+    float xSqrNorm, xNorm;
+    UV3 stDiff;
+    UV3 stCamPos;
+    HIE_tdstSuperObject_* hCam;
+
+    xResult = 3.402822e38f;
+    h_Current3dData = p_stActorSO->hLinkedObject.p_stCharacter->h_3dData;
+    for (i = 0; i < g_stEngineStructure.ucNumberOfPlayersInMultiMode; i++)
+    {
+        float *pZ;
+        float *pY;
+        hCam = CAM_fn_hGetActiveCamera(i);
+        {
+            int *pPos = (int *)&p_stActorSO->hGlobalMatrix->stTransformMatrix.stCol_3;
+            stDiff.i[0] = pPos[0];
+            stDiff.i[1] = pPos[1];
+            stDiff.i[2] = pPos[2];
+        }
+        {
+            int *pPos = (int *)&hCam->hGlobalMatrix->stTransformMatrix.stCol_3;
+            stCamPos.i[0] = pPos[0];
+            stCamPos.i[1] = pPos[1];
+            stCamPos.i[2] = pPos[2];
+        }
+        pY = &stDiff.v.xY;
+        pZ = &stDiff.v.xZ;
+        stDiff.v.xX -= stCamPos.v.xX;
+        *pY -= stCamPos.v.xY;
+        *pZ -= stCamPos.v.xZ;
+        xZ = *pZ; xY = *pY; xX = stDiff.v.xX;
+        MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
+        if (xNorm < xResult)
+            xResult = xNorm;
+    }
+    return (xResult < h_Current3dData->xDistNoInterpol);
+}
+
+inline unsigned int PLA_fn_ulFrameTime(unsigned int ulStartTime, float xFrame, tdstState_* h_State)
+{
+    return (unsigned int)((float)ulStartTime + 1000.0f * xFrame / (float)fn_scGetSpeedInState(h_State));
+}
+
+inline void PLA_fn_vStopCurrentMorphAnimInline(HIE_tdstSuperObject_* p_stSuperObject)
+{
+    tdst3dData_* h_Current3dData;
+    tdstAnim3d_* p_stCurrentAnim;
+    int i;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    p_stCurrentAnim = h_Current3dData->h_CurrentState->p_stAnim;
+
+    if (p_stCurrentAnim && p_stCurrentAnim->d_stMorphDataArray && h_Current3dData->stFrame3d.p_stArrayOfElts3d)
+    {
+        for (i = 0; i < p_stCurrentAnim->ucMaxNumberOfElements; i++)
+        {
+            MOR_fn_xStopMorph(p_stSuperObject, h_Current3dData->stFrame3d.p_stArrayOfElts3d[i].ucChannelNumber);
+        }
+    }
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\PlayAnim.c lines 2467–2648 */
 /* addr: 0x00276460  size: 2088 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3325,14 +3394,148 @@ void PLA_fn_vRefreshGlobalMatrixUnderCharacter(HIE_tdstSuperObject_* _hSprObj)
  */
 unsigned char PLA_fn_bSetNewState(HIE_tdstSuperObject_* p_stSuperObject, tdstState_* h_WantedState, unsigned char _bForce, unsigned char _bHandleSkippedEventsIfRelevant, unsigned char _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, float xNLParameter, unsigned char bProportionnal)
 {
-    float xForcedFrame;
-    int lNewStartTime;
-    float xFirstFrameInTargetState;
-    unsigned short uwFirstFrameInTargetState;
-    tdstTransition_* h_Transition;
-    tdstState_* h_ResultState;
+    tdstState_* h_CurrentState;
     tdst3dData_* h_Current3dData;
-    /* TODO: decompile from asm/... */
+    tdstState_* h_ResultState;
+    tdstTransition_* h_Transition;
+    unsigned short uwFirstFrameInTargetState;
+    float xFirstFrameInTargetState;
+    int lNewStartTime;
+    float xForcedFrame;
+    /* State.c prototypes; the file-scope fn_hIfExistTransitionalWithTargetState
+       declaration lacks the target-state parameter retail passes in a1. */
+    tdstState_* fn_hGetStateToGoInTransition(tdstTransition_* h_Transition);
+    unsigned char fn_ucGetLinkingTypeInTransition(tdstTransition_* h_Transition);
+    tdstTransition_* fn_hIfExistTransitionalWithTargetState(tdstState_* h_State, tdstState_* h_TargetState);
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+
+    if (h_WantedState == h_Current3dData->h_FirstStateOfAction && !_bForce)
+        return 1;
+
+    if (!_bIgnoreTransitions)
+    {
+        h_Transition = fn_hIfExistTransitionalWithTargetState(h_Current3dData->h_WantedState, h_WantedState);
+
+        if (!h_Transition)
+        {
+            h_CurrentState = h_Current3dData->h_CurrentState;
+            if (ulNbFrameForIntermAnim && h_CurrentState != h_WantedState && PLA_bCheckDistForInterpolInline(p_stSuperObject) && !h_CurrentState->p_stAnim->ucFlagMergeAnim)
+            {
+                xFirstFrameInTargetState = 0.0f;
+                uwFirstFrameInTargetState = 0;
+                if (fn_hIfExistProhibitedState(h_Current3dData->h_WantedState, h_WantedState))
+                    return 0;
+                if (h_Current3dData->h_WantedState->ucTransitionStatusFlag == 1)
+                    return 0;
+
+                if (bProportionnal == 1)
+                {
+                    xFirstFrameInTargetState = h_Current3dData->xCurrentFrame;
+                    xFirstFrameInTargetState *= (float)h_WantedState->p_stAnim->uwNumberOfFrames;
+                    xFirstFrameInTargetState /= (float)h_CurrentState->p_stAnim->uwNumberOfFrames;
+                    uwFirstFrameInTargetState = MTH_M_xRealToLong(xFirstFrameInTargetState) + ulNbFrameForIntermAnim;
+                    if (uwFirstFrameInTargetState >= h_WantedState->p_stAnim->uwNumberOfFrames)
+                        uwFirstFrameInTargetState = uwFirstFrameInTargetState % h_WantedState->p_stAnim->uwNumberOfFrames;
+                }
+                else if (bProportionnal == 2)
+                {
+                    float xCurrentFrame = h_Current3dData->xCurrentFrame;
+                    xFirstFrameInTargetState = 1.0f - xCurrentFrame / (float)h_CurrentState->p_stAnim->uwNumberOfFrames;
+                    xFirstFrameInTargetState *= (float)h_WantedState->p_stAnim->uwNumberOfFrames;
+                    uwFirstFrameInTargetState = MTH_M_xRealToLong(xFirstFrameInTargetState) + ulNbFrameForIntermAnim;
+                    if (uwFirstFrameInTargetState >= h_WantedState->p_stAnim->uwNumberOfFrames)
+                        uwFirstFrameInTargetState = uwFirstFrameInTargetState % h_WantedState->p_stAnim->uwNumberOfFrames;
+                }
+
+                h_ResultState = fn_hMergeAnimForInterpolation(h_CurrentState->p_stAnim, (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame), h_WantedState, uwFirstFrameInTargetState, p_stSuperObject, ulNbFrameForIntermAnim, xNLParameter);
+
+                if (!h_ResultState)
+                {
+                    if (bProportionnal)
+                    {
+                        if (xFirstFrameInTargetState > (float)(h_WantedState->p_stAnim->uwNumberOfFrames - 1))
+                            xFirstFrameInTargetState = (float)(h_WantedState->p_stAnim->uwNumberOfFrames - 1);
+                        h_Current3dData->xForcedFrame = xFirstFrameInTargetState;
+
+                        lNewStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime;
+                        lNewStartTime *= h_WantedState->p_stAnim->uwNumberOfFrames;
+                        lNewStartTime /= h_Current3dData->h_CurrentState->p_stAnim->uwNumberOfFrames;
+                        lNewStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - lNewStartTime;
+                        if (lNewStartTime < 0)
+                            lNewStartTime = 0;
+                        h_Current3dData->ulStartTime = lNewStartTime;
+
+                        h_Current3dData->xLastFrame = xFirstFrameInTargetState;
+
+                        h_Current3dData->ulTimePreviousFrame = PLA_fn_ulFrameTime(h_Current3dData->ulStartTime, xFirstFrameInTargetState, h_WantedState);
+                    }
+                    h_ResultState = h_WantedState;
+                }
+            }
+            else
+            {
+                if (fn_hIfExistProhibitedState(h_Current3dData->h_WantedState, h_WantedState))
+                    return 0;
+                if (h_Current3dData->h_WantedState->ucTransitionStatusFlag == 1)
+                    return 0;
+                h_ResultState = h_WantedState;
+            }
+        }
+        else
+        {
+            h_ResultState = fn_hGetStateToGoInTransition(h_Transition);
+        }
+    }
+    else
+    {
+        h_ResultState = h_WantedState;
+        h_Transition = NULL;
+    }
+
+    PLA_fn_vStopCurrentMorphAnimInline(p_stSuperObject);
+
+    if (h_Transition && fn_ucGetLinkingTypeInTransition(h_Transition) == 1)
+    {
+        xForcedFrame = h_Current3dData->xCurrentFrame;
+        xForcedFrame *= (float)h_ResultState->p_stAnim->uwNumberOfFrames;
+        xForcedFrame /= (float)h_Current3dData->h_CurrentState->p_stAnim->uwNumberOfFrames;
+        if (MTH_M_xRealToLong(xForcedFrame) >= h_ResultState->p_stAnim->uwNumberOfFrames)
+            xForcedFrame = (float)(h_ResultState->p_stAnim->uwNumberOfFrames - 1);
+
+        lNewStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime;
+        lNewStartTime *= h_ResultState->p_stAnim->uwNumberOfFrames;
+        lNewStartTime /= h_Current3dData->h_CurrentState->p_stAnim->uwNumberOfFrames;
+        lNewStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - lNewStartTime;
+        if (lNewStartTime < 0)
+            lNewStartTime = 0;
+        h_Current3dData->ulStartTime = lNewStartTime;
+
+        h_Current3dData->xForcedFrame = xForcedFrame;
+        h_Current3dData->xLastFrame = xForcedFrame;
+
+        h_Current3dData->ulTimePreviousFrame = PLA_fn_ulFrameTime(h_Current3dData->ulStartTime, xForcedFrame, h_ResultState);
+    }
+    else
+    {
+        h_Current3dData->ulTimeDelay = 0;
+        h_Current3dData->xCurrentFrame = 0.0f;
+        h_Current3dData->ulTimePreviousFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    }
+
+    h_Current3dData->bSkipCurrentFrame = 0;
+    h_Current3dData->uwNbEngineFrameSinceLastMechEvent = 0xFFFF;
+    h_Current3dData->h_StateInLastFrame = h_Current3dData->h_CurrentState;
+    h_Current3dData->h_WantedState = h_ResultState;
+    h_Current3dData->h_FirstStateOfAction = h_WantedState;
+    h_Current3dData->ucFlagModifState = 1;
+
+    if (h_ResultState->p_stAnim)
+        h_Current3dData->ucFlagEndOfAnim = (h_ResultState->p_stAnim->uwNumberOfFrames == MTH_M_xRealToLong(h_Current3dData->xForcedFrame));
+
+    PLA_fn_bDoAnimPlayerForCharacter(p_stSuperObject, 0, _bHandleSkippedEventsIfRelevant);
+
+    return 1;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\PlayAnim.c lines 2658–2695 */

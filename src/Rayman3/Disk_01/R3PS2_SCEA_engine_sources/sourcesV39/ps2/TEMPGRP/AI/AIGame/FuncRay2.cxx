@@ -191,6 +191,19 @@ inline void MTH3D_M_vNegVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
     R->xY = -A->xY;
     R->xZ = -A->xZ;
 }
+inline float MTH_M_xSqrNorm3(float _x, float _y, float _z) { return _x * _x + _y * _y + _z * _z; }
+inline void MTH3D_M_vNullVector(MTH3D_tdstVector_* R)
+{
+    *(int*)&R->xX = 0;
+    *(int*)&R->xY = 0;
+    *(int*)&R->xZ = 0;
+}
+inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
+{
+    R->xX = A->xX;
+    R->xY = A->xY;
+    R->xZ = A->xZ;
+}
 static HIE_tdstSuperObject_* g_hCharacterMaskedForResearch;
 unsigned char g_ucAIModuleId;
 float g_DistanceWaypointMin;
@@ -287,6 +300,7 @@ extern "C" void MEC_vImposeRotationMatrix(DNM_stDynamics* p_stDynamic, MAT_tdstT
 extern "C" int HIE_gs_lCurrentFrame;
 extern "C" float acosf(float x);
 extern "C" float cosf(float x);
+extern "C" int HIE_bDetectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, HIE_tdstSuperObject_* _hSprObj);
 extern "C" float sinf(float x);
 inline float MTH_xDot3(float _ax, float _bx, float _ay, float _by, float _az, float _bz) { float _r; asm { mula.s _ax, _bx } asm { madda.s _ay, _by } asm { madd.s _r, _az, _bz } return _r; }
 
@@ -2452,35 +2466,214 @@ tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject_* p_S
  */
 tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    tdstGetSetParam_ stParam;
-    MTH3D_tdstVector_ stPersoWaypointVector;
-    MTH3D_tdstVector_ stAxisVector;
-    HIE_tdstSuperObject_* hNewSuperObjPerso;
-    unsigned char bTestCollisionOk;
-    float xZWeight;
-    float xAngle;
-    HIE_tdstSuperObject_* hCurrentSectorPerso;
-    MTH3D_tdstVector_ stConeDir;
-    MTH3D_tdstVector_ stConeTop;
-    MTH3D_tdstVector_ stTempVector;
-    MTH3D_tdstVector_ stPosPerso;
-    MTH3D_tdstVector_ stCurrentWPVector;
-    float xDistMax;
-    float xDistMin;
-    float xTmp;
-    float xBestDist;
-    WP_tdstWayPoint_* hWayPoint2;
-    WP_tdstWayPoint_* hWayPoint1;
-    WP_tdstWayPoint_* hWayPoint;
-    WP_tdstWayPoint_* hBestWP;
-    WP_tdstGraph_* hGraph;
-    int lTypeOfWP;
-    int lTypeOfWPToTest;
-    int lNbWPInGraph;
-    int lIndex;
-    int lValue;
     tdeFuncId_ eFuncId;
-    /* TODO: decompile from asm/... */
+    int lValue;
+    int lIndex;
+    int lNbWPInGraph;
+    int lTypeOfWPToTest;
+    int lTypeOfWP;
+    WP_tdstGraph_* hGraph;
+    WP_tdstWayPoint_* hBestWP;
+    WP_tdstWayPoint_* hWayPoint;
+    WP_tdstWayPoint_* hWayPoint1;
+    WP_tdstWayPoint_* hWayPoint2;
+    float xBestDist;
+    float xTmp;
+    float xDistMin;
+    float xDistMax;
+    MTH3D_tdstVector_ stCurrentWPVector;
+    MTH3D_tdstVector_ stPosPerso;
+    MTH3D_tdstVector_ stTempVector;
+    MTH3D_tdstVector_ stConeTop;
+    MTH3D_tdstVector_ stConeDir;
+    HIE_tdstSuperObject_* hCurrentSectorPerso;
+    float xAngle;
+    float xZWeight;
+    unsigned char bTestCollisionOk;
+    HIE_tdstSuperObject_* hNewSuperObjPerso;
+    tdstGetSetParam_ stParam;
+
+    eFuncId = *((tdeFuncId_*)p_stTree - 2);
+    lValue = 0;
+    lTypeOfWPToTest = 0;
+    hBestWP = NULL;
+    hWayPoint = NULL;
+    hWayPoint1 = NULL;
+    hWayPoint2 = NULL;
+    xBestDist = -1.0f;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    xDistMax = fn_xGetDistanceWaypointMax();
+    xDistMin = fn_xGetDistanceWaypointMin();
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    hGraph = (WP_tdstGraph_*)p_stValue->uParam.pValue;
+    if (eFuncId != 175) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lValue = p_stValue->uParam.lValue;
+    }
+    xAngle = 0.0f;
+    MTH3D_M_vNullVector(&stConeDir);
+    if (eFuncId == 175) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        *(tduGetSetParam_*)&stConeTop = p_stValue->uParam;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        *(tduGetSetParam_*)&stConeDir = p_stValue->uParam;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        if (p_stValue->eType == 8) {
+            xAngle = p_stValue->uParam.xValue;
+        } else {
+            xAngle = (float)p_stValue->uParam.lValue;
+        }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lTypeOfWPToTest = p_stValue->uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        hWayPoint1 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        hWayPoint2 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
+    }
+    if (eFuncId == 169) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        xZWeight = p_stValue->uParam.xValue * p_stValue->uParam.xValue;
+    } else {
+        xZWeight = 1.0f;
+    }
+    switch (eFuncId) {
+    case 170:
+    case 171:
+    case 172:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lTypeOfWPToTest = p_stValue->uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        hWayPoint1 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        hWayPoint2 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
+    case 168:
+    case 169:
+    case 175:
+        if (hGraph == NULL) {
+            p_stValue->uParam.pValue = NULL;
+            p_stValue->eType = (tdeVariableType_)10;
+            return p_stTree;
+        }
+        {
+            MAT_tdstTransformation_* p_stMat = hNewSuperObjPerso->hGlobalMatrix;
+            ((unsigned int*)&stPosPerso)[0] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[0];
+            ((unsigned int*)&stPosPerso)[1] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[1];
+            ((unsigned int*)&stPosPerso)[2] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[2];
+        }
+        hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_SectInfo);
+        lNbWPInGraph = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
+        for (lIndex = 0; lIndex < lNbWPInGraph; lIndex++) {
+            hWayPoint = WPG_fn_hGetWaypointOfGraph(hGraph, lIndex, &lTypeOfWP);
+            if (eFuncId == 168
+                || (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && (lTypeOfWPToTest & lTypeOfWP) == lTypeOfWPToTest && eFuncId != 172)
+                || (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && lTypeOfWPToTest == lTypeOfWP && eFuncId == 172)) {
+                WP_fnv_WayPoint_ComputeLocation(hWayPoint, &stCurrentWPVector);
+                MTH3D_M_vSubVector(&stTempVector, &stCurrentWPVector, &stPosPerso);
+                xTmp = MTH_xSqrt(MTH_M_xSqrNorm3(stTempVector.xX, stTempVector.xY, stTempVector.xZ * xZWeight));
+                if (eFuncId != 175) {
+                    if (xBestDist == -1.0f || xTmp < xBestDist) {
+                        if (eFuncId == 171) {
+                            bTestCollisionOk = 0;
+                            if (xTmp <= WP_fnx_WayPoint_GetRadius(hWayPoint)) {
+                                if (xBestDist == -1.0f || xTmp < xBestDist) {
+                                    if (xDistMax == 0.0f || (xTmp <= xDistMax && xTmp >= xDistMin)) {
+                                        bTestCollisionOk = 1;
+                                    }
+                                }
+                            }
+                        } else {
+                            bTestCollisionOk = 1;
+                        }
+                        if ((xDistMax == 0.0f || (xTmp <= xDistMax && xTmp >= xDistMin)) && bTestCollisionOk) {
+                            if (lValue) {
+                                if (!HIE_bDetectIntersectSegmentWithSuperObject(&stPosPerso, &stTempVector, hCurrentSectorPerso)) {
+                                    xBestDist = MTH_xSqrt(MTH_xSqr3(stTempVector.xX, stTempVector.xY, stTempVector.xZ));
+                                    hBestWP = hWayPoint;
+                                }
+                            } else {
+                                xBestDist = MTH_xSqrt(MTH_xSqr3(stTempVector.xX, stTempVector.xY, stTempVector.xZ));
+                                hBestWP = hWayPoint;
+                            }
+                        }
+                    }
+                } else {
+                    if (xBestDist == -1.0f || xTmp < xBestDist) {
+                        if (xDistMax == 0.0f || (xTmp <= xDistMax && xTmp >= xDistMin)) {
+                            float xNorm;
+                            float xDot;
+                            MTH3D_M_vSubVector(&stTempVector, &stCurrentWPVector, &stConeTop);
+                            xNorm = MTH_xSqrt(MTH_xSqr3(stTempVector.xX, stTempVector.xY, stTempVector.xZ));
+                            xDot = MTH_xDot3(stTempVector.xX, stConeDir.xX, stTempVector.xY, stConeDir.xY, stTempVector.xZ, stConeDir.xZ);
+                            if (xNorm > 1.0e-5f) {
+                                if (xDot > MTH_xSqrt(MTH_xSqr3(stConeDir.xX, stConeDir.xY, stConeDir.xZ)) * (xNorm * cosf(0.017453292f * xAngle))) {
+                                    xBestDist = xTmp;
+                                    hBestWP = hWayPoint;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        p_stValue->uParam.pValue = hBestWP;
+        p_stValue->eType = (tdeVariableType_)10;
+        return p_stTree;
+    case 174:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lTypeOfWPToTest = p_stValue->uParam.lValue;
+    case 173: {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        hWayPoint1 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        hWayPoint2 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        MTH3D_tdstVector_ stAxisVector = stParam.uParam.stVectorValue;
+        MTH3D_tdstVector_ stPersoWaypointVector;
+        if (hGraph == NULL) {
+            p_stValue->uParam.pValue = NULL;
+            p_stValue->eType = (tdeVariableType_)10;
+            return p_stTree;
+        }
+        {
+            MAT_tdstTransformation_* p_stMat = hNewSuperObjPerso->hGlobalMatrix;
+            ((unsigned int*)&stPosPerso)[0] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[0];
+            ((unsigned int*)&stPosPerso)[1] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[1];
+            ((unsigned int*)&stPosPerso)[2] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[2];
+        }
+        hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_SectInfo);
+        lNbWPInGraph = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
+        hBestWP = NULL;
+        for (lIndex = 0; lIndex < lNbWPInGraph; lIndex++) {
+            hWayPoint = WPG_fn_hGetWaypointOfGraph(hGraph, lIndex, &lTypeOfWP);
+            if (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && (eFuncId != 174 || (lTypeOfWPToTest & lTypeOfWP) == lTypeOfWPToTest)) {
+                WP_fnv_WayPoint_ComputeLocation(hWayPoint, &stCurrentWPVector);
+                MTH3D_M_vSubVector(&stPersoWaypointVector, &stCurrentWPVector, &stPosPerso);
+                xTmp = MTH_xSqrt(MTH_xSqr3(stPersoWaypointVector.xX, stPersoWaypointVector.xY, stPersoWaypointVector.xZ));
+                if (xDistMax == 0.0f || (xTmp <= xDistMax && xTmp >= xDistMin)) {
+                    xAngle = MTH_xDot3(stAxisVector.xX, stPersoWaypointVector.xX, stAxisVector.xY, stPersoWaypointVector.xY, stAxisVector.xZ, stPersoWaypointVector.xZ) / xTmp;
+                    if (xBestDist == -1.0f || xAngle > xBestDist) {
+                        if (lValue) {
+                            if (!HIE_bDetectIntersectSegmentWithSuperObject(&stPosPerso, &stPersoWaypointVector, hCurrentSectorPerso)) {
+                                xBestDist = xAngle;
+                                hBestWP = hWayPoint;
+                            }
+                        } else {
+                            hBestWP = hWayPoint;
+                            xBestDist = xAngle;
+                        }
+                    }
+                }
+            }
+        }
+        p_stValue->uParam.pValue = hBestWP;
+        p_stValue->eType = (tdeVariableType_)10;
+        return p_stTree;
+    }
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, NULL);
+        break;
+    }
+    return p_stTree;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 2457–2697 */

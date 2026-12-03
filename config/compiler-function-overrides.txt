@@ -17,6 +17,10 @@ TXT_vAfficheSpecialWithTransparency 3.0.3-pad7b
 # DoFullScreenWaterEffectForMirror (3.0.3 schedules their int-to-float and
 # stack-array address setup differently), so the unit stays on 3.0.1.
 GLIPS2_vAE_PushPop 3.0.3-pad7b
+#
+# Same unit: GLI_vProcessMedalionAfterEffect converts float to unsigned inline
+# as retail does; 3.0.1 calls fptoui.
+GLI_vProcessMedalionAfterEffect 3.0.3-pad7b
 AE_PrepareMatrixEffect 3.0.3-pad7b
 # GLIPS2_Water2D_DisplayNearClippedTriangle is hand-written VU0 asm followed by
 # the ClipTriangleOverXLow call; 3.0.1 loads the stack argument C2 before the
@@ -76,3 +80,6 @@ INT_fn_xDistancePointToLine 3.0.3-pad7b
 #
 # VID/Specif/vibuf.c (3.0.1): viBufPutTs stores f->ts[f->wt_ts].pts/dts/pos/len; retail applies the field offsets after the i*size multiply (addiu v0,v0,8/0x10/0x14 then 0(v0) stores). Only pad7b-unfold reproduces that (312/312, 3 relocs); 3.0.1 gives 300/312. User-approved 2026-11-26.
 viBufPutTs 3.0.3-pad7b-unfold
+#
+# GliGlou/Drivers/PS2GL/Src/u_SDL.cpp (3.0.1): GLI_vProcessBigRain converts (long)(float) with __fixsfdi in retail; 3.0.1 inlines trunc.w.s whatever the spelling (2372/2404). Under pad7b it is 2404/2404 with relocs 119/119 and register rows left (permuter work). Moving the whole unit to 3.0.3 would break GLI_vProcessSinusEffectOnObject. User-approved 2026-12-02.
+GLI_vProcessBigRain 3.0.3-pad7b

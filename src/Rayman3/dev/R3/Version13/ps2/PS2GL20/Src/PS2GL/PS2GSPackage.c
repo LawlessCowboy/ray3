@@ -1379,8 +1379,8 @@ void GsSendData(signed char type, anon_10* pdata)
 {
     unsigned long ulCount;
     signed char cIndex;
-    anon_10* pTagRaw;
     anon_10* pDest;
+    anon_10* pTagRaw;
     if (g_gsContext.iBufCount >= 512) {
         if (g_gsContext.iBufCount > 1) {
             _sceDmaTag* pTag;
@@ -1435,9 +1435,9 @@ void GsSendData(signed char type, anon_10* pdata)
     pTagRaw->u64Data[1] |= ((unsigned long)type) << (cIndex * 4);
     g_gsContext.pCurTag->NREG = (++g_gsContext.iRegs) & 0xF;
     g_gsContext.pCurTag->NLOOP = 1;
-    pDest = g_gsContext.pqCurrent;
     g_gsContext.iBufCount++;
-    g_gsContext.pqCurrent = g_gsContext.pqCurrent + 16;
+    pDest = g_gsContext.pqCurrent;
+    g_gsContext.pqCurrent++;
     *pDest = *pdata;
 }
 

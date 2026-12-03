@@ -19,9 +19,9 @@ Checked with `python3 tools/match.py coverage` at each matching commit:
 
 | Scope | Functions | Code bytes |
 | --- | --- | --- |
-| **Game code** | **3,683 / 4,134** (+8 register-equivalent) | **869,544 / 1,507,864** (**57.6673%**) |
-| Library code | 1,155 / 1,200 (+2 register-equivalent) | 176,980 / 298,548 (59.2802%) |
-| **Total** | **4,838 / 5,334** (+10 register-equivalent) | **1,046,524 / 1,806,412** (**57.9338%**) |
+| **Game code** | **3,704 / 4,134** (+8 register-equivalent) | **913,024 / 1,507,864** (**60.5508%**) |
+| Library code | 1,160 / 1,200 (+2 register-equivalent) | 188,296 / 298,548 (63.0706%) |
+| **Total** | **4,864 / 5,334** (+10 register-equivalent) | **1,101,320 / 1,806,412** (**60.9673%**) |
 
 - Out of scope and excluded from these totals: 177 library header functions
   (Pustl STL, `CIdObjPtr`, MTH/PS2GL support headers) and 2,321 third-party

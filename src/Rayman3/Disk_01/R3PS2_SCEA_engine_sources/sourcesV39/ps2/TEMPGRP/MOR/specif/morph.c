@@ -2663,17 +2663,17 @@ GEO_tdstGeometricObject_* MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricO
 {
     short hElement;
     GEO_tdstGeometricObject_* hObject2;
-    short xNbEdges;
+    int xNbEdges;
     short xNbElements;
     short xNbPoints;
 
     xNbPoints = hObject1->xNbPoints;
     xNbElements = hObject1->xNbElements;
     xNbEdges = hObject1->xNbEdges;
-    if (xNbEdges == 0)
+    if (hObject1->xNbEdges == 0)
         GEO_vCreateTMPGeometricObject(&hObject2, xNbPoints, xNbElements);
     else
-        GEO_vCreateTMPGeometricObjectWithEdges(&hObject2, xNbPoints, xNbElements, xNbEdges);
+        GEO_vCreateTMPGeometricObjectWithEdges(&hObject2, xNbPoints, xNbElements, hObject1->xNbEdges);
 
     if (hObject2 == NULL)
         return hObject2;

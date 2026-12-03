@@ -1950,12 +1950,12 @@ void GLI_vDrawDynamicShadow(void)
     short xElementCounter;
     unsigned int FirstPointOfShadowFront;
     unsigned int FirstPointOfShadowBack;
-    float xSqr;
-    float xNorm;
-    float xInv;
-    float xLightX;
-    float xLightY;
     float xLightZ;
+    float xLightY;
+    float xLightX;
+    float xInv;
+    float xNorm;
+    float xSqr;
     unsigned int ulCount;
     int bOk;
 
@@ -1997,11 +1997,11 @@ void GLI_vDrawDynamicShadow(void)
     GLI_gs_stShadowLightDirectionObjMulLow[1] = 0.0f;
     GLI_gs_stShadowLightDirectionObjMulLow[2] = 0.0f;
     GLI_gs_stShadowLightDirectionObjMulLow[3] = 0.0f;
-    GLI_gs_stShadowLightDirectionObjF.xX = 20.0f * GLI_gs_stShadowLightDirectionObjN.xX;
     GLI_gs_stShadowLightDirectionObj[0] = GLI_gs_stShadowLightDirectionObjN.xX;
     GLI_gs_stShadowLightDirectionObj[1] = GLI_gs_stShadowLightDirectionObjN.xY;
     GLI_gs_stShadowLightDirectionObj[2] = GLI_gs_stShadowLightDirectionObjN.xZ;
-    GLI_gs_stShadowLightDirectionObjMulHigh[3] = 20.0f * GLI_gs_stShadowLightDirectionObj[2];
+    GLI_gs_stShadowLightDirectionObjF.xX = 20.0f * GLI_gs_stShadowLightDirectionObjN.xX;
+    GLI_gs_stShadowLightDirectionObjMulHigh[3] = 20.0f * GLI_gs_stShadowLightDirectionObj[3];
     GLI_gs_stShadowLightDirectionObjMulHigh[0] = 20.0f * GLI_gs_stShadowLightDirectionObj[0];
     GLI_gs_stShadowLightDirectionObjMulHigh[1] = 20.0f * GLI_gs_stShadowLightDirectionObj[1];
     GLI_gs_stShadowLightDirectionObjMulHigh[2] = 20.0f * GLI_gs_stShadowLightDirectionObj[2];
@@ -2010,7 +2010,10 @@ void GLI_vDrawDynamicShadow(void)
     GLI_gs_stShadowLightDirectionObjF.xZ = 20.0f * GLI_gs_stShadowLightDirectionObjN.xZ;
     GLI_gs_stShadowLightDirectionObjN.xY = 0.5f * GLI_gs_stShadowLightDirectionObjN.xY;
     GLI_gs_stShadowLightDirectionObjN.xZ = 0.5f * GLI_gs_stShadowLightDirectionObjN.xZ;
-    MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0((void*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint, (void*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix, ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfPoints, ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbPoints);
+    {
+        short sNb = ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbPoints;
+        MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0((void*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint, (void*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix, ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfPoints, sNb);
+    }
     GLI_g_EndOfCone[0] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_0.xX + GLI_gs_stShadowLightDirectionObjMulHigh[0];
     GLI_g_EndOfCone[1] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_1.xY + GLI_gs_stShadowLightDirectionObjMulHigh[1];
     GLI_g_EndOfCone[2] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_2.xZ + GLI_gs_stShadowLightDirectionObjMulHigh[2];
@@ -2024,20 +2027,13 @@ void GLI_vDrawDynamicShadow(void)
         }
         {
             GEO_tdstElementIndexedTriangles_* p_stEIT = ((GEO_tdstElementIndexedTriangles_**)((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfElements)[xElementCounter];
-            bOk = 0;
-            if (p_stEIT->hVisualMaterial != NULL)
-            {
-                if (p_stEIT->hVisualMaterial->lMaterialAdditionnalType & 8)
-                {
-                    bOk = 1;
-                }
-            }
+            bOk = GLI_bIsShadowElement(p_stEIT);
             if (bOk)
             {
                 if (GLI_g_ulDynShadowCpt + p_stEIT->xNbFaces * 4 <= 2500)
                 {
                     GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(p_stEIT, 0, (GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj);
-                    ulCount = (GLI_g_GlobalShadowNextPointBack < GLI_g_GlobalShadowNextPointFront) ? GLI_g_GlobalShadowNextPointBack : GLI_g_GlobalShadowNextPointFront;
+                    ulCount = (GLI_g_GlobalShadowNextPointFront > GLI_g_GlobalShadowNextPointBack) ? GLI_g_GlobalShadowNextPointFront : GLI_g_GlobalShadowNextPointBack;
                     GLI_g_ulDynShadowCpt = ulCount;
                 }
             }

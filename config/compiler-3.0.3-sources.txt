@@ -316,3 +316,10 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/C
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLInterpol.cpp
 # WatrPlan.c: trial under 3.0.3 (user-approved 2026-11-26): 3.0.1 materialises the punned local address in GLI_vSinusEffetOn3DVertex (272 vs 268 bytes).
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/WatrPlan.c
+# MSlight.c: trial under 3.0.3 (user-approved 2026-11-29): fn_vUpdateLight's retail frame, saved-register count and &local folding only line up under 3.0.3 (1784 vs 1780 bytes); all 28 recorded matches in the file still MATCH under 3.0.3-pad7b.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/MSlight.c
+# DisplayMenu2D.c: trial under 3.0.3 (user-approved 2026-12-01): fn_vDrawRecapPage matches under both compilers and all 16 recorded matches hold; fn_vDrawGlobalInfo drops from 69 to 8 rows, Cinematic 14, Classic 30.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c
+# MECCol.c: gains MEC_fn_vEdgeAnalysis (3.0.1 builds a base pointer for word
+# copies into stack vectors); no recorded match lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECCol.c

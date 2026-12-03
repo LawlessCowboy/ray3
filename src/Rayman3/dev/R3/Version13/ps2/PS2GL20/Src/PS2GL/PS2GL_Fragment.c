@@ -1,3 +1,6 @@
+/* Retail built this unit at optimization level 4: internalFullScreenQuad only schedules like retail there (user-approved 2026-11-29; a global -O4,p loses 38 recorded matches elsewhere). */
+#pragma optimization_level 4
+
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Fragment.c */
 /* Language: C */
 /* Compiler: MW MIPS C Compiler */
@@ -2271,16 +2274,100 @@ void impPS2glClear(unsigned int mask)
 void internalFullScreenQuad(unsigned int mask, float R, float G, float B, float A, float u1, float v1, float u2, float v2, unsigned char bBlend)
 {
     anon_35 qword;
-    /* TODO: decompile from asm/...
-     *
-     * Retail structure (0x0017bff0, 1880 bytes): the same GS packet
-     * builder as internalFullScreenQuadJeffSpecialPAL_512_512 - a 16-byte
-     * union in the stack frame, one GsSendData(0xE, buffer) call per GS
-     * register group with the command byte in buffer[8] - plus the
-     * RGBAQ/UV/XYZ payload built from the colour and texture-coordinate
-     * parameters.  The packet bit fields are the ones recovered in
-     * struct anon_35s.
-     */
+
+    if (((unsigned long long *)&g_gsContext)[0x36])
+    {
+        GsUpdate();
+    }
+
+    qword.u64Data[1] = 0;
+    qword.u64Data[0] = 0;
+
+    qword.s.f3 = 1;
+    qword.s.f4 = 1;
+
+    if ((mask & 0x4100) != 0x4100)
+    {
+        qword.s.f0 = 1;
+        qword.s.f1 = 0;
+        switch (mask & 0x4100)
+        {
+        case 0:
+            qword.s.f2 = 0;
+            break;
+        case 0x4000:
+            qword.s.f2 = 1;
+            break;
+        case 0x100:
+            qword.s.f2 = 2;
+            break;
+        }
+    }
+    qword.ubData[8] = 0x47;
+    GsSendData(0xE, &qword);
+
+    qword.u64Data[0] = 0x100;
+    if (bBlend & 1)
+        qword.u64Data[0] |= 0x40;
+    if (!(bBlend & 2))
+        qword.u64Data[0] |= 0x10;
+    qword.ubData[8] = 0x1b;
+    GsSendData(0xE, &qword);
+
+    qword.e.low3 = 6;
+    qword.ubData[8] = 0;
+    GsSendData(0xE, &qword);
+
+    R = (R < 0.0f) ? 0.0f : ((R > 1.0f) ? 1.0f : R);
+    qword.c.r = (unsigned char)(int)(255.0f * R);
+    G = (G < 0.0f) ? 0.0f : ((G > 1.0f) ? 1.0f : G);
+    qword.c.g = (unsigned char)(int)(255.0f * G);
+    B = (B < 0.0f) ? 0.0f : ((B > 1.0f) ? 1.0f : B);
+    qword.c.b = (unsigned char)(int)(255.0f * B);
+    A = (A < 0.0f) ? 0.0f : ((A > 1.0f) ? 1.0f : A);
+    qword.c.a = (unsigned char)(int)(255.0f * A);
+    qword.ubData[8] = 1;
+    GsSendData(0xE, &qword);
+
+    qword.u64Data[0] = (long)(int)u1 | ((long)(int)v1 << 16);
+    qword.ubData[8] = 3;
+    GsSendData(0xE, &qword);
+
+    qword.s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
+    qword.d.x = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[0] - 0.5f));
+    qword.d.y = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[1] - 0.5f));
+    qword.ubData[8] = 5;
+    GsSendData(0xE, &qword);
+
+    qword.u64Data[0] = (long)(int)u2 | ((long)(int)v2 << 16);
+    qword.ubData[8] = 3;
+    GsSendData(0xE, &qword);
+
+    qword.d.x = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[0] + g_PS2glContext.ViewPort[2] - 0.5f));
+    qword.d.y = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[1] + g_PS2glContext.ViewPort[3] - 0.5f));
+    qword.ubData[8] = 5;
+    GsSendData(0xE, &qword);
+
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext.PRMODE;
+    qword.ubData[8] = 0x1b;
+    GsSendData(0xE, &qword);
+
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext;
+    qword.ubData[8] = 0;
+    GsSendData(0xE, &qword);
+
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext.TEST_1;
+    qword.ubData[8] = 0x47;
+    GsSendData(0xE, &qword);
+
+    qword.ubData[8] = 0x48;
+    GsSendData(0xE, &qword);
+
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext.RGBAQ;
+    qword.ubData[8] = 1;
+    GsSendData(0xE, &qword);
+
+    GsFlushBuffer();
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Fragment.c lines 699–960 */
@@ -2878,14 +2965,107 @@ void internalFullScreenQuadJeff(unsigned int mask, float x1, float y1, float x2,
 void internalFullScreenQuadJeffWithoutOptimization(unsigned int mask, float x1, float y1, float x2, float y2, float R, float G, float B, float A, float u1, float v1, float u2, float v2)
 {
     anon_35 qword;
-    /* TODO: decompile from asm/...
-     *
-     * Retail structure (0x0017ab00, 2156 bytes): the unoptimized variant
-     * of the full-screen quad; it builds the same GS packets (16-byte
-     * union in the stack frame, GsSendData(0xE, buffer) per register group
-     * with the command byte in buffer[8]) but with the vertex coordinates
-     * given by the x1/y1/x2/y2 parameters instead of the screen size.
-     */
+
+    if (((unsigned long long *)&g_gsContext)[0x36])
+    {
+        GsUpdate();
+    }
+
+    qword.u64Data[1] = 0;
+    qword.u64Data[0] = 0;
+
+    qword.s.f3 = 1;
+    qword.s.f4 = 1;
+
+    if ((mask & 0x4100) != 0x4100)
+    {
+        qword.s.f0 = 1;
+        qword.s.f1 = 0;
+        switch (mask & 0x4100)
+        {
+        case 0:
+            qword.s.f2 = 0;
+            break;
+        case 0x4000:
+            qword.s.f2 = 1;
+            break;
+        case 0x100:
+            qword.s.f2 = 2;
+            break;
+        }
+    }
+    if (AE_g_UseAlphaTestValues)
+    {
+        qword.t.ate = AE_g_ATE;
+        qword.t.atst = AE_g_ATST;
+        qword.t.aref = AE_g_AREF;
+        qword.t.afail = AE_g_AFAIL;
+        qword.t.date = AE_g_DATE;
+        qword.t.datm = AE_g_DATM;
+    }
+    qword.ubData[8] = 0x47;
+    GsSendData(0xE, &qword);
+
+    qword.u64Data[0] = 0x150;
+    qword.ubData[8] = 0x1b;
+    GsSendData(0xE, &qword);
+
+    qword.e.low3 = 6;
+    qword.ubData[8] = 0;
+    GsSendData(0xE, &qword);
+
+    {
+        R = (R < 0.0f) ? 0.0f : ((R > 1.0f) ? 1.0f : R);
+        qword.c.r = (unsigned char)(int)(255.0f * R);
+        G = (G < 0.0f) ? 0.0f : ((G > 1.0f) ? 1.0f : G);
+        qword.c.g = (unsigned char)(int)(255.0f * G);
+        B = (B < 0.0f) ? 0.0f : ((B > 1.0f) ? 1.0f : B);
+        qword.c.b = (unsigned char)(int)(255.0f * B);
+        A = (A < 0.0f) ? 0.0f : ((A > 1.0f) ? 1.0f : A);
+        qword.c.a = (unsigned char)(int)(255.0f * A);
+    }
+    qword.ubData[8] = 1;
+    GsSendData(0xE, &qword);
+
+    qword.u64Data[0] = (long)(int)u1 | ((long)(int)v1 << 16);
+    qword.ubData[8] = 3;
+    GsSendData(0xE, &qword);
+
+    qword.s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
+    qword.d.x = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (x1 * g_PS2glContext.ViewPort[2]) - 0.5f));
+    qword.d.y = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (y1 * g_PS2glContext.ViewPort[3]) - 0.5f));
+    qword.ubData[8] = 5;
+    GsSendData(0xE, &qword);
+
+    qword.u64Data[0] = (long)(int)u2 | ((long)(int)v2 << 16);
+    qword.ubData[8] = 3;
+    GsSendData(0xE, &qword);
+
+    qword.d.x = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (x2 * g_PS2glContext.ViewPort[2]) - 0.5f));
+    qword.d.y = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (y2 * g_PS2glContext.ViewPort[3]) - 0.5f));
+    qword.ubData[8] = 5;
+    GsSendData(0xE, &qword);
+
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext.PRMODE;
+    qword.ubData[8] = 0x1b;
+    GsSendData(0xE, &qword);
+
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext;
+    qword.ubData[8] = 0;
+    GsSendData(0xE, &qword);
+
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext.TEST_1;
+    qword.ubData[8] = 0x47;
+    GsSendData(0xE, &qword);
+
+    qword.ubData[8] = 0x48;
+    GsSendData(0xE, &qword);
+
+    *(GSQword8 *)&qword = *(GSQword8 *)&g_gsContext.RGBAQ;
+    qword.ubData[8] = 1;
+    GsSendData(0xE, &qword);
+
+    GsFlushBuffer();
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Fragment.c lines 1072–1186 */

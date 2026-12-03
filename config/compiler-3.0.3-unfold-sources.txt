@@ -69,3 +69,6 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HiePick
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/HdwTx_R3.c
 # jparticle.c: +J_GetInterpolPointOnEdge (target keeps the unfolded addiu a2,a0,0x60 base on pFace->pUVs[p][0]; MATCH 276/276 under unfold, 272/276 under 3.0.3). Other recorded functions in the file checked under unfold, 0 lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/jparticle.c
+# SDLCheap.cpp (user-approved 2026-12-02): gains
+# HIE_fn_SendListOfFakeInstanceToViewport; all 12 recorded matches hold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLCheap.cpp

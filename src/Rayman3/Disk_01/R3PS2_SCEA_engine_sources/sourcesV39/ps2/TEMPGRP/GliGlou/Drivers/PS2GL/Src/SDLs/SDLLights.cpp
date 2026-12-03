@@ -1590,14 +1590,14 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
     unsigned int CurrentLightID = 0;
     float* AmbientLight = GLI_g_AmbientLight;
     float (*LightColor)[4] = GLI_g_LightColors;
-    GLI_tdstLight_** p_stLightList = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight;
     unsigned int lLightsCounter;
     float (*LightPos)[4] = GLI_g_LightPositions;
     unsigned int NbLights = gs_CurrentNumberOfLightInViewport;
     unsigned char* Local_ucTableOfActiveLightsForChar = g_ucTableOfActiveLightsForChar;
     unsigned int iCpt;
+    GLI_tdstLight_** pL;
+    GLI_tdstLight_** pL2;
     int bFlag = 1;
-    float fHalf = 0.5f;
 
     {
         float* pZero = vZeroVect;
@@ -1622,21 +1622,20 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
         Diffuse[1] = pMat->stDiffuse.xG;
         Diffuse[2] = pMat->stDiffuse.xB;
         Diffuse[3] = pMat->stDiffuse.xA;
-        AmbientLight[0] = fHalf * pMat->stAmbient.xR;
-        AmbientLight[1] = fHalf * pMat->stAmbient.xG;
-        AmbientLight[2] = fHalf * pMat->stAmbient.xB;
-        AmbientLight[3] = fHalf * pMat->stAmbient.xA;
+        AmbientLight[0] = 0.5f * pMat->stAmbient.xR;
+        AmbientLight[1] = 0.5f * pMat->stAmbient.xG;
+        AmbientLight[2] = 0.5f * pMat->stAmbient.xB;
+        AmbientLight[3] = 0.5f * pMat->stAmbient.xA;
     }
 
-    for (iCpt = 0; iCpt < NbLights && CurrentLightID < 4; iCpt++)
+    for (iCpt = 0, pL = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight; iCpt < NbLights && CurrentLightID < 4; iCpt++, pL++)
     {
-        if (p_stLightList[iCpt]->b_lOnOff && p_stLightList[iCpt]->bValid
+        if ((*pL)->b_lOnOff && (*pL)->bValid
             && Local_ucTableOfActiveLightsForChar[iCpt]
-            && p_stLightList[iCpt]->lTypeOfLight == 1)
+            && (*pL)->lTypeOfLight == 1)
         {
-            float* pLightAxis = (float*)&p_stLightList[iCpt]->stMatrix.stTransformMatrix.stCol_2;
             float* pSlotPos = (float*)&LightPos[CurrentLightID];
-            float* pSlotCol = (float*)&LightColor[CurrentLightID];
+            float* pLightAxis = (float*)&(*pL)->stMatrix.stTransformMatrix.stCol_2;
 
             asm {
                 lqc2 vf1, 0x0(pLightAxis)
@@ -1645,14 +1644,18 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
                 sqc2 vf2, 0x0(pSlotPos)
             }
 
-            pSlotCol[0] = p_stLightList[iCpt]->stColor.xR;
-            pSlotCol[1] = p_stLightList[iCpt]->stColor.xG;
-            pSlotCol[2] = p_stLightList[iCpt]->stColor.xB;
-            pSlotCol[3] = p_stLightList[iCpt]->stColor.xA;
+            float* pSlotCol = (float*)&LightColor[CurrentLightID];
+
+            pSlotCol[0] = (*pL)->stColor.xR;
+            pSlotCol[1] = (*pL)->stColor.xG;
+            pSlotCol[2] = (*pL)->stColor.xB;
+            pSlotCol[3] = (*pL)->stColor.xA;
+
+            float fHalf = 0.5f;
 
             asm {
-                lqc2 vf1, 0x0(pSlotCol)
                 mfc1 $v0, fHalf
+                lqc2 vf1, 0x0(pSlotCol)
                 qmtc2.ni $v0, $vf2
                 vmulx.xyzw vf1, vf1, $vf2x
                 sqc2 vf1, 0x0(pSlotCol)
@@ -1662,9 +1665,9 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
         }
     }
 
-    for (lLightsCounter = 0; lLightsCounter < NbLights; lLightsCounter++)
+    for (lLightsCounter = 0, pL2 = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight; lLightsCounter < NbLights; lLightsCounter++, pL2++)
     {
-        GLI_tdstLight_* p_stLight = p_stLightList[lLightsCounter];
+        GLI_tdstLight_* p_stLight = *pL2;
         if (!p_stLight->b_lOnOff)
             continue;
         if (!p_stLight->bValid)
@@ -1676,9 +1679,9 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
         {
             bFlag = 0;
             AmbientLight[0] += p_stLight->stColor.xR;
-            AmbientLight[1] += p_stLight->stColor.xG;
-            AmbientLight[2] += p_stLight->stColor.xB;
-            AmbientLight[3] += p_stLight->stColor.xA;
+            AmbientLight[1] += (*pL2)->stColor.xG;
+            AmbientLight[2] += (*pL2)->stColor.xB;
+            AmbientLight[3] += (*pL2)->stColor.xA;
         }
         else if (p_stLight->lTypeOfLight == 2)
         {
@@ -1699,11 +1702,11 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
     }
 
     {
-        float fHalf2 = 0.5f;
+        float fHalfB = 0.5f;
 
         asm {
+            mfc1 $v0, fHalfB
             lqc2 vf1, 0x0(AmbientLight)
-            mfc1 $v0, fHalf2
             qmtc2.ni $v0, $vf2
             vmulx.xyzw vf1, vf1, $vf2x
             sqc2 vf1, 0x0(AmbientLight)
@@ -1724,9 +1727,9 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
     }
 
     {
-        float* pDiffuse = Diffuse;
-
         sceVu0TransposeMatrix(LightPos, LightPos);
+
+        float* pDiffuse = Diffuse;
 
         asm {
             lqc2 vf1, 0x0(pDiffuse)

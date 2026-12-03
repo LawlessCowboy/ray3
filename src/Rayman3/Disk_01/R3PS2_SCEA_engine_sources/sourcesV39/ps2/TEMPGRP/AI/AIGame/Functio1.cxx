@@ -452,29 +452,28 @@ extern "C" int GMT_fn_hGetCollideMaterialIdentifier(int);
 struct SECT_tdstSectorElement_ {
     unsigned char ucField0; /* +0x0 */
     unsigned char ucField1; /* +0x1 */
-    unsigned char ucType; /* +0x2 */
+    signed char ucType; /* +0x2 */
     void* hSector; /* +0x4 */
-    void* hNext; /* +0x8 */
 };
 struct SECT_tdstCharElement_ {
     HIE_tdstSuperObject_* hSuperObject; /* +0x0 */
     struct SECT_tdstCharElement_* p_stNextElement; /* +0x4 */
 };
-struct SECT_tdstCharList_ {
+struct SECT_tdstBorderData_ {
     SECT_tdstCharElement_* p_stFirstElement; /* +0x0 */
-    struct SECT_tdstCharList_* p_stNextElement; /* +0x4 */
 };
 struct SECT_tdstBorder_ {
-    void* p_stBorder; /* +0x0 */
-    SECT_tdstCharList_* p_stCharacterList; /* +0x4 */
+    void* hField0; /* +0x0 */
+    SECT_tdstBorderData_* p_stBorder; /* +0x4 */
 };
 struct SECT_tdstSectorList_ {
     SECT_tdstCharElement_* p_stFirstElement; /* +0x0 */
+    char aPad[0x1c];
     SECT_tdstSectorElement_* p_aElement; /* +0x20 */
     unsigned int ulNbElement; /* +0x24 */
-    SECT_tdstBorder_* p_aBorder; /* +0x30 */
+    char aPad2[8];
+    SECT_tdstBorder_** p_aBorder; /* +0x30 */
     unsigned int ulNbBorder; /* +0x34 */
-    SECT_tdstCharList_* p_aCharacterList; /* +0x38 */
 };
 struct SECT_tdstSector_ {
     void* hField0; /* +0x0 */
@@ -647,17 +646,23 @@ extern "C" void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCol
 
 void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
 {
+    SECT_tdstSectorElement_* pElem;
+    int k;
+    SECT_tdstCharElement_* hList;
+    unsigned char bOk;
+    void* hSector1;
+    SECT_tdstBorder_* pB;
     SECT_tdstSector_* hSectorObject;
-    SECT_tdstSector_* hSector1;
-    MTH3D_tdstVector_ stMax;
-    MTH3D_tdstVector_ stMin;
-    GMT_tdstCollideMaterial_* hColMatHit;
     int i;
-    SECT_tdstCharList_* hInterList;
-    SECT_tdstCharList_* hList;
-    SECT_tdstCharElement_* hCharacterList;
+    SECT_tdstBorder_** ppB;
+    int m;
+    SECT_tdstCharElement_* hInterList;
+    HIE_tdstSuperObject_* hSO;
+    MTH3D_tdstVector_ stMin;
+    MTH3D_tdstVector_ stMax;
     HIE_tdstSuperObject_* hSuperObjectHit;
     GMT_tdstCollideMaterial_* spColMatHit;
+    spColMatHit = NULL;
     *(int*)&g_stCollideResultPoint.xX = 0;
     *(int*)&g_stCollideResultPoint.xY = 0;
     *(int*)&g_stCollideResultPoint.xZ = 0;
@@ -666,8 +671,7 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
     *(int*)&g_stCollideResultVector.xZ = 0;
     g_hSuperObjectHit = NULL;
     g_hColMatHit = NULL;
-    spColMatHit = NULL;
-    hColMatHit = NULL;
+    hSuperObjectHit = NULL;
     hSectorObject = SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector, &g_stCollideParameterPoint);
     if (g_ulMode != 1) {
         g_ulSpoMask = g_ulOverRideRayTraceSpoMask;
@@ -675,10 +679,12 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
             HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, SECT_hFatherSector, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &spColMatHit);
         } else {
             HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSectorObject, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &spColMatHit);
-            for (i = hSectorObject->p_stSectorList->ulNbElement; i > 0; i--) {
-                if (hSectorObject->p_stSectorList->p_aElement[i].ucType == 2) { break; }
-                if (!SECT_fn_bIsThisSectorVirtual(hSectorObject->p_stSectorList->p_aElement[i].hSector)) {
-                    HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSectorObject->p_stSectorList->p_aElement[i].hSector, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &spColMatHit);
+            pElem = hSectorObject->p_stSectorList->p_aElement;
+            for (k = hSectorObject->p_stSectorList->ulNbElement; k > 0; k--, pElem++) {
+                if (pElem->ucType == 2) { break; }
+                hSector1 = pElem->hSector;
+                if (!SECT_fn_bIsThisSectorVirtual(hSector1)) {
+                    HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSector1, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &spColMatHit);
                 }
             }
         }
@@ -687,16 +693,15 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
         }
     } else {
         g_ulSpoMask = 0;
-        hList = hSectorObject->p_stSectorList->p_aCharacterList;
-        while (hList != NULL) {
-            hCharacterList = hList->p_stFirstElement;
-            if (hCharacterList->hSuperObject != hSender) {
-                if ((fn_ulStandardGameGetCustomBitsSO(hCharacterList->hSuperObject) & 0x10) != 0) {
-                    if ((hCharacterList->hSuperObject->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) == 0) {
-                        if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCharacterList->hSuperObject, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &spColMatHit) != 0) {
-                            hSuperObjectHit = hCharacterList->hSuperObject;
+        m = 0;
+        for (hList = hSectorObject->p_stSectorList->p_stFirstElement; hList != NULL; hList = hList->p_stNextElement, m++) {
+            if ((hSO = hList->hSuperObject) != hSender) {
+                if ((fn_ulStandardGameGetCustomBitsSO(hSO) & 0x10) != 0) {
+                    bOk = (hSO->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0;
+                    if (bOk) {
+                        if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSO, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit, &spColMatHit) != 0) {
                             while ((hSuperObjectHit != NULL) && (hSuperObjectHit->ulTypeOfLinkedObject != 2)) {
-                                hSuperObjectHit = hSuperObjectHit->hNextBrotherDyn;
+                                hSuperObjectHit = hSuperObjectHit->hFatherDyn;
                             }
                             if (hSuperObjectHit != NULL) {
                                 g_hSuperObjectHit = hSuperObjectHit;
@@ -705,21 +710,22 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
                     }
                 }
             }
-            hList = hList->p_stNextElement;
         }
-        for (i = hSectorObject->p_stSectorList->ulNbBorder; i > 0; i--) {
-            SECT_fn_vGetMinPointInBorder(hSectorObject->p_stSectorList->p_aBorder[i - 1].p_stBorder, &stMin);
-            SECT_fn_vGetMaxPointInBorder(hSectorObject->p_stSectorList->p_aBorder[i - 1].p_stBorder, &stMax);
+        ppB = hSectorObject->p_stSectorList->p_aBorder;
+        for (i = hSectorObject->p_stSectorList->ulNbBorder; i > 0; i--, ppB++) {
+            pB = *ppB;
+            hSector1 = pB->p_stBorder;
+            SECT_fn_vGetMinPointInBorder(hSector1, &stMin);
+            SECT_fn_vGetMaxPointInBorder(hSector1, &stMax);
             if (INT_fn_bDetectIntersectSegmentWithBox(&g_stCollideParameterPoint, &g_stCollideParameterVector, &stMin, &stMax) != 0) {
-                hInterList = hSectorObject->p_stSectorList->p_aBorder[i - 1].p_stCharacterList;
-                while (hInterList != NULL) {
-                    hSuperObjectHit = hInterList->p_stFirstElement->hSuperObject;
-                    if (hSuperObjectHit != hSender) {
-                        if ((fn_ulStandardGameGetCustomBitsSO(hSuperObjectHit) & 0x10) != 0) {
-                            if ((hSuperObjectHit->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) == 0) {
-                                if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSuperObjectHit, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &spColMatHit) != 0) {
+                for (hInterList = pB->p_stBorder->p_stFirstElement; hInterList != NULL; hInterList = hInterList->p_stNextElement) {
+                    if ((hSO = hInterList->hSuperObject) != hSender) {
+                        if ((fn_ulStandardGameGetCustomBitsSO(hSO) & 0x10) != 0) {
+                            bOk = (hSO->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0;
+                    if (bOk) {
+                                if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSO, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit, &spColMatHit) != 0) {
                                     while ((hSuperObjectHit != NULL) && (hSuperObjectHit->ulTypeOfLinkedObject != 2)) {
-                                        hSuperObjectHit = hSuperObjectHit->hNextBrotherDyn;
+                                        hSuperObjectHit = hSuperObjectHit->hFatherDyn;
                                     }
                                     if (hSuperObjectHit != NULL) {
                                         g_hSuperObjectHit = hSuperObjectHit;
@@ -728,7 +734,6 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
                             }
                         }
                     }
-                    hInterList = hInterList->p_stNextElement;
                 }
             }
         }
@@ -2181,20 +2186,242 @@ tdstNodeInterpret_* fn_p_stNamesFunc(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern "C" int GMT_fn_b_ulIsValid(void*);
+extern "C" GMT_tdstCollideMaterial_* GMT_fn_hGetCollideMaterial(void*);
+extern "C" int GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(void*, short);
+extern "C" MTH3D_tdstVector_* GMT_fn_p_stGetCollideMaterialDirectionHandle(GMT_tdstCollideMaterial_*);
+extern "C" float GMT_fn_xGetCollideMaterialCoeff(GMT_tdstCollideMaterial_*);
+extern "C" unsigned short GMT_fn_wGetCollideMaterialTypeForAi(GMT_tdstCollideMaterial_*);
+#define MTH3D_M_vCopyVector(_d, _s) { ((int*)(_d))[0] = ((int*)(_s))[0]; ((int*)(_d))[1] = ((int*)(_s))[1]; ((int*)(_d))[2] = ((int*)(_s))[2]; }
+inline unsigned short fn_xGetObstacleMaterialId(DNM_stObstacle* p_stObstacle)
+{
+    void* hGameMat;
+    GMT_tdstCollideMaterial_* hColMat;
+    if (p_stObstacle != NULL) {
+        hGameMat = p_stObstacle->hCollidedMaterial;
+        if (GMT_fn_b_ulIsValid(hGameMat)) {
+            hColMat = GMT_fn_hGetCollideMaterial(hGameMat);
+            if (hColMat != NULL && hColMat != (GMT_tdstCollideMaterial_*)-1)
+                return (unsigned short)GMT_fn_hGetCollideMaterialIdentifier((int)hColMat);
+        }
+    }
+    return 0;
+}
 tdstNodeInterpret_* fn_p_stGetCollidePoint(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    GMT_tdstCollideMaterial_* hCollideMat;
-    MTH3D_tdstVector_ stVec;
-    DNM_stObstacle* p_stObstacle;
-    int lWhichObstacle;
-    MTH3D_tdstVector_ stNullVector;
-    unsigned int ulSurfState;
-    HIE_tdstSuperObject_* hNewSuperObjPerso;
-    unsigned short xMask;
+    tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
     DNM_stReport* p_stDynamReport;
-    tdeFuncId_ eFuncId;
-    /* TODO: decompile from asm/... */
+    unsigned short xMask = 0;
+    HIE_tdstSuperObject_* hNewSuperObjPerso;
+    unsigned int ulSurfState;
+    int lWhichObstacle;
+    DNM_stObstacle* p_stObstacle;
+    GMT_tdstCollideMaterial_* hCollideMat;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
+    switch (eFuncId) {
+    case 275:
+        if (fn_bIsTransitionInProgress()) {
+            p_stValue->uParam.ulValue = 0;
+            p_stValue->eType = (tdeVariableType_)26;
+            return p_stTree;
+        }
+        ulSurfState = p_stDynamReport->m_ulCurrSurfaceState;
+        if ((ulSurfState & 0x10000) == 0x10000) {
+            p_stObstacle = &p_stDynamReport->m_stCharacter;
+            xMask |= fn_xGetObstacleMaterialId(p_stObstacle);
+        }
+        if ((ulSurfState & 0x1) == 0x1) {
+            p_stObstacle = &p_stDynamReport->m_stGround;
+            xMask |= fn_xGetObstacleMaterialId(p_stObstacle);
+        }
+        if ((ulSurfState & 0x4) == 0x4) {
+            p_stObstacle = &p_stDynamReport->m_stWall;
+            xMask |= fn_xGetObstacleMaterialId(p_stObstacle);
+        }
+        if ((ulSurfState & 0x40) == 0x40) {
+            p_stObstacle = &p_stDynamReport->m_stWater;
+            xMask |= fn_xGetObstacleMaterialId(p_stObstacle);
+        }
+        if ((ulSurfState & 0x10) == 0x10) {
+            p_stObstacle = &p_stDynamReport->m_stCeil;
+            xMask |= fn_xGetObstacleMaterialId(p_stObstacle);
+        }
+        if (ulSurfState == 0) {
+            p_stObstacle = &p_stDynamReport->m_stObstacle;
+            xMask |= fn_xGetObstacleMaterialId(p_stObstacle);
+        }
+        p_stValue->uParam.ulValue = xMask;
+        p_stValue->eType = (tdeVariableType_)26;
+        return p_stTree;
+    case 276:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lWhichObstacle = p_stValue->uParam.lValue;
+        if (fn_bIsTransitionInProgress())
+            lWhichObstacle = 0xFFFF;
+        switch (lWhichObstacle) {
+        default:
+            p_stValue->uParam.ulValue = 0;
+            p_stValue->eType = (tdeVariableType_)26;
+            return p_stTree;
+        case 0:
+            p_stObstacle = &p_stDynamReport->m_stObstacle;
+            break;
+        case 1:
+            p_stObstacle = &p_stDynamReport->m_stGround;
+            break;
+        case 2:
+            p_stObstacle = &p_stDynamReport->m_stWall;
+            break;
+        case 3:
+            p_stObstacle = &p_stDynamReport->m_stCharacter;
+            break;
+        case 4:
+            p_stObstacle = &p_stDynamReport->m_stWater;
+            break;
+        case 5:
+            p_stObstacle = &p_stDynamReport->m_stCeil;
+            break;
+        }
+        xMask = fn_xGetObstacleMaterialId(p_stObstacle);
+        p_stValue->uParam.ulValue = xMask;
+        p_stValue->eType = (tdeVariableType_)26;
+        return p_stTree;
+    case 271:
+        {
+        MTH3D_tdstVector_ stVec = {0.0f, 0.0f, 0.0f};
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lWhichObstacle = p_stValue->uParam.lValue;
+        if (fn_bIsTransitionInProgress())
+            lWhichObstacle = 0xFFFF;
+        switch (lWhichObstacle) {
+        default:
+            MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &stVec);
+            p_stValue->eType = (tdeVariableType_)21;
+            return p_stTree;
+        case 0:
+            p_stObstacle = &p_stDynamReport->m_stObstacle;
+            break;
+        case 1:
+            p_stObstacle = &p_stDynamReport->m_stGround;
+            break;
+        case 2:
+            p_stObstacle = &p_stDynamReport->m_stWall;
+            break;
+        case 3:
+            p_stObstacle = &p_stDynamReport->m_stCharacter;
+            break;
+        case 4:
+            p_stObstacle = &p_stDynamReport->m_stWater;
+            break;
+        case 5:
+            p_stObstacle = &p_stDynamReport->m_stCeil;
+            break;
+        }
+        MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &p_stObstacle->m_stContact);
+        p_stValue->eType = (tdeVariableType_)21;
+        return p_stTree;
+        }
+    case 272:
+        p_stValue->eType = (tdeVariableType_)21;
+        p_stObstacle = &p_stDynamReport->m_stGround;
+        if (GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(p_stObstacle->hCollidedMaterial, 2)) {
+            p_stValue->uParam = *(tduGetSetParam_*)&p_stObstacle->m_stContact;
+        } else {
+            p_stValue->uParam.stVectorValue.xX = 0.0f;
+            p_stValue->uParam.stVectorValue.xY = 0.0f;
+            p_stValue->uParam.stVectorValue.xZ = 0.0f;
+        }
+        return p_stTree;
+    case 270:
+        MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &p_stDynamReport->m_stObstacle.m_stContact);
+        p_stValue->eType = (tdeVariableType_)21;
+        return p_stTree;
+    case 274:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        switch (p_stValue->uParam.lValue) {
+        default:
+            p_stValue->uParam.xValue = 0.0f;
+            p_stValue->eType = (tdeVariableType_)8;
+            return p_stTree;
+        case 0:
+            p_stObstacle = &p_stDynamReport->m_stObstacle;
+            break;
+        case 1:
+            p_stObstacle = &p_stDynamReport->m_stGround;
+            break;
+        case 2:
+            p_stObstacle = &p_stDynamReport->m_stWall;
+            break;
+        case 3:
+            p_stObstacle = &p_stDynamReport->m_stCharacter;
+            break;
+        case 4:
+            p_stObstacle = &p_stDynamReport->m_stWater;
+            break;
+        case 5:
+            p_stObstacle = &p_stDynamReport->m_stCeil;
+            break;
+        }
+        p_stValue->uParam.xValue = p_stObstacle->m_xRate;
+        p_stValue->eType = (tdeVariableType_)8;
+        return p_stTree;
+    case 273:
+        p_stValue->uParam.xValue = 1.0f; p_stValue->eType = (tdeVariableType_)8;
+        p_stValue->uParam.xValue = p_stDynamReport->m_stObstacle.m_xRate;
+        p_stValue->eType = (tdeVariableType_)8;
+        return p_stTree;
+    case 277:
+        {
+        MTH3D_tdstVector_ stNullVector;
+        stNullVector.xX = 0.0f; stNullVector.xY = 0.0f; stNullVector.xZ = 0.0f;
+        if (fn_bIsTransitionInProgress()) {
+            MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &stNullVector);
+            p_stValue->eType = (tdeVariableType_)21;
+            return p_stTree;
+        }
+        hCollideMat = GMT_fn_hGetCollideMaterial(p_stDynamReport->m_stObstacle.hCollidedMaterial);
+        if (hCollideMat != NULL && hCollideMat != (GMT_tdstCollideMaterial_*)-1) {
+            MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, GMT_fn_p_stGetCollideMaterialDirectionHandle(hCollideMat));
+            p_stValue->eType = (tdeVariableType_)21;
+        } else {
+            MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &stNullVector); p_stValue->eType = (tdeVariableType_)21;
+        }
+        return p_stTree;
+        }
+    case 278:
+        if (fn_bIsTransitionInProgress()) {
+            p_stValue->uParam.xValue = 0.0f;
+            p_stValue->eType = (tdeVariableType_)8;
+            return p_stTree;
+        }
+        hCollideMat = GMT_fn_hGetCollideMaterial(p_stDynamReport->m_stObstacle.hCollidedMaterial);
+        if (hCollideMat != NULL && hCollideMat != (GMT_tdstCollideMaterial_*)-1) {
+            p_stValue->uParam.xValue = GMT_fn_xGetCollideMaterialCoeff(hCollideMat); p_stValue->eType = (tdeVariableType_)8;
+        } else {
+            p_stValue->uParam.xValue = 0.0f; p_stValue->eType = (tdeVariableType_)8;
+        }
+        return p_stTree;
+    case 279:
+        if (fn_bIsTransitionInProgress()) {
+            p_stValue->uParam.lValue = 0;
+            p_stValue->eType = (tdeVariableType_)6;
+            return p_stTree;
+        }
+        hCollideMat = GMT_fn_hGetCollideMaterial(p_stDynamReport->m_stObstacle.hCollidedMaterial);
+        if (hCollideMat != NULL && hCollideMat != (GMT_tdstCollideMaterial_*)-1) {
+            p_stValue->uParam.lValue = GMT_fn_wGetCollideMaterialTypeForAi(hCollideMat); p_stValue->eType = (tdeVariableType_)6;
+        } else {
+            p_stValue->uParam.lValue = 0; p_stValue->eType = (tdeVariableType_)6;
+        }
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, NULL);
+        return p_stTree;
+    }
+    return p_stTree;
 }
+#undef MTH3D_M_vCopyVector
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Functio1.cxx lines 2035–2059 */
 /* addr: 0x00219e20  size: 172 bytes */

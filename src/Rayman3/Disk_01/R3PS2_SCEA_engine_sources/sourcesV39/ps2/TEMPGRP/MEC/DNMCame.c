@@ -1597,22 +1597,150 @@ float DNM_fn_xDynamicsCameraAngleParsing(float _xSpeed, float _xIncSpeed, float 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline void DNM_M_vCopyVectorWords(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stSrc)
+{
+    ((unsigned int*)_p_stDst)[0] = ((unsigned int*)_p_stSrc)[0];
+    ((unsigned int*)_p_stDst)[1] = ((unsigned int*)_p_stSrc)[1];
+    ((unsigned int*)_p_stDst)[2] = ((unsigned int*)_p_stSrc)[2];
+}
+
+inline float DNM_M_xNormVector(MTH3D_tdstVector_* _p_stV)
+{
+    float z = _p_stV->xZ;
+    float y = _p_stV->xY;
+    float x = _p_stV->xX;
+    float xSqr;
+    float xN;
+    MTH_SQR3_TO(xSqr, x, y, z);
+    MTH_SQRT_TO(xN, xSqr);
+    return xN;
+}
+
 DNM_stDynamics* DNM_p_stDynamicsCameraParsing(DNM_stDynamics* _p_stDynamics, HIE_tdstSuperObject_* _h_SupObj, DNM_stParsingDatas* _p_stExternData, float _xDT)
 {
-    float xNorm;
-    MTH3D_tdstVector_ stDNMTempVector;
-    MTH_stRotation stRotation;
-    MTH3D_tdstVector_ stTempVector2;
-    MTH3D_tdstVector_ stTempVector1;
-    float xSpeed;
-    MTH3D_tdstVector_ stYVector;
-    MTH3D_tdstVector_ stTempVector;
-    MTH3D_tdstVector_ stShiftingResult;
-    MTH3D_tdstVector_ stShiftingSrc;
-    MTH3D_tdstVector_ stPreviousPos;
-    DNM_stReport* p_stReport;
     stMACDPID* p_stDNMMACDPID;
-    /* TODO: decompile from asm/... */
+    DNM_stReport* p_stReport;
+    MTH3D_tdstVector_ stPreviousPos;
+    MTH3D_tdstVector_ stShiftingSrc;
+    MTH3D_tdstVector_ stShiftingResult;
+    MTH3D_tdstVector_ stTempVector;
+    MTH3D_tdstVector_ stYVector;
+    float xSpeed;
+    MTH3D_tdstVector_ stTempVector1;
+    MTH3D_tdstVector_ stTempVector2;
+    MTH_stRotation stRotation;
+    MTH3D_tdstVector_ stDNMTempVector;
+    float xNorm;
+    /* Not in the retail debug locals, but retail loads hGlobalMatrix once and
+       reuses its translation addresses in the 0x80 branch. */
+    MAT_tdstTransformation_* hMatrix;
+
+    hMatrix = _h_SupObj->hGlobalMatrix;
+    p_stReport = _p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
+    p_stDNMMACDPID = &_p_stDynamics->m_tdstDynamicsComplexBlock.m_stExternalDatas;
+    DNM_M_vCopyVectorWords(&stPreviousPos, (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3);
+    DNM_M_vCopyVectorWords(&stShiftingSrc, &p_stDNMMACDPID->m_stData2);
+    xSpeed = p_stDNMMACDPID->m_stData6.m_stAxis.xX;
+    xSpeed *= _xDT;
+    DNM_M_vCopyVectorWords(&stTempVector, &p_stReport->m_stAbsolutePrevSpeed.m_stLinear);
+    DNM_M_vCopyVectorWords(&stTempVector1, &_p_stExternData->stPosition);
+    DNM_fn_vDynamicsCameraPositionParsing(xSpeed, p_stDNMMACDPID->m_stData6.m_stAxis.xY, p_stDNMMACDPID->m_stData6.m_stAxis.xZ, DNM_M_xNormVector(&stTempVector), (char)(p_stDNMMACDPID->m_uwData9 & 1), (char)(p_stDNMMACDPID->m_uwData9 & 2), &stPreviousPos, &stShiftingSrc, &stTempVector1, &stShiftingResult);
+    DNM_M_vCopyVectorWords(&_p_stExternData->stPosition, &stTempVector1);
+
+    if (!(p_stDNMMACDPID->m_uwData9 & 4))
+    {
+        xSpeed = p_stDNMMACDPID->m_stData7.m_stAxis.xX;
+        xSpeed *= _xDT;
+        stTempVector.xX = p_stDNMMACDPID->m_stData10.xX - stPreviousPos.xX;
+        stTempVector.xY = p_stDNMMACDPID->m_stData10.xY - stPreviousPos.xY;
+        stTempVector.xZ = p_stDNMMACDPID->m_stData10.xZ - stPreviousPos.xZ;
+        if (!CAM_M_bIsNullVector(&stTempVector))
+        {
+            CAM_M_vNormalizeVector(&stTempVector);
+        }
+        DNM_M_vCopyVectorWords(&stTempVector1, &p_stDNMMACDPID->m_stData10);
+        DNM_M_vCopyVectorWords(&stTempVector2, &_p_stExternData->stPosition);
+        stTempVector1.xX = stTempVector1.xX - stTempVector2.xX;
+        stTempVector1.xY = stTempVector1.xY - stTempVector2.xY;
+        stTempVector1.xZ = stTempVector1.xZ - stTempVector2.xZ;
+        {
+            float z = stTempVector1.xZ;
+            float y = stTempVector1.xY;
+            float x = stTempVector1.xX;
+            float xSqr;
+            MTH_SQR3_TO(xSqr, x, y, z);
+            MTH_SQRT_TO_SYNC(xNorm, xSqr);
+            if (xNorm != 0.0f)
+            {
+                float xInv = 1.0f / xNorm;
+                stTempVector1.xX = xInv * x;
+                stTempVector1.xY = xInv * stTempVector1.xY;
+                stTempVector1.xZ = xInv * stTempVector1.xZ;
+            }
+        }
+        MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stTempVector, &stTempVector1);
+        _p_stExternData->xOutAlpha = DNM_fn_xDynamicsCameraAngleParsing(xSpeed, p_stDNMMACDPID->m_stData7.m_stAxis.xY, p_stDNMMACDPID->m_stData7.m_stAxis.xZ, stRotation.m_xAngle, _p_stExternData->xOutAlpha, (char)(p_stDNMMACDPID->m_uwData9 & 4), (char)(p_stDNMMACDPID->m_uwData9 & 8));
+        if (_p_stExternData->xOutAlpha)
+        {
+            stRotation.m_xAngle = _p_stExternData->xOutAlpha;
+            MTH_p_stRotationMulVector(&stRotation, &stTempVector, &stTempVector);
+        }
+        stTempVector.xX = xNorm * stTempVector.xX;
+        stTempVector.xY = xNorm * stTempVector.xY;
+        stTempVector.xZ = xNorm * stTempVector.xZ;
+        stTempVector.xX = -stTempVector.xX;
+        stTempVector.xY = -stTempVector.xY;
+        stTempVector.xZ = -stTempVector.xZ;
+        _p_stExternData->stPosition.xX = stTempVector.xX + p_stDNMMACDPID->m_stData10.xX;
+        _p_stExternData->stPosition.xY = stTempVector.xY + p_stDNMMACDPID->m_stData10.xY;
+        _p_stExternData->stPosition.xZ = stTempVector.xZ + p_stDNMMACDPID->m_stData10.xZ;
+    }
+
+    if (!(p_stDNMMACDPID->m_uwData9 & 1) || !(p_stDNMMACDPID->m_uwData9 & 4))
+    {
+        stTempVector.xX = _p_stExternData->stPosition.xX - stPreviousPos.xX;
+        stTempVector.xY = _p_stExternData->stPosition.xY - stPreviousPos.xY;
+        stTempVector.xZ = _p_stExternData->stPosition.xZ - stPreviousPos.xZ;
+        DNM_fn_vDynamicsTakeCareOfLastMove(&stTempVector, &p_stReport->m_stAbsolutePrevSpeed.m_stLinear, p_stDNMMACDPID->m_xData11);
+        _p_stExternData->stPosition.xX = stTempVector.xX + stPreviousPos.xX;
+        _p_stExternData->stPosition.xY = stTempVector.xY + stPreviousPos.xY;
+        _p_stExternData->stPosition.xZ = stTempVector.xZ + stPreviousPos.xZ;
+    }
+
+    if (p_stDNMMACDPID->m_uwData9 & 0x80)
+    {
+        MAT_fn_vGetRotationVectorBaseJ(hMatrix, &stYVector);
+        stYVector.xX = -stYVector.xX;
+        stYVector.xY = -stYVector.xY;
+        stYVector.xZ = -stYVector.xZ;
+        DNM_M_vCopyVectorWords(&stTempVector, (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3);
+        _p_stExternData->stVector.xX = stYVector.xX + stTempVector.xX;
+        _p_stExternData->stVector.xY = stYVector.xY + stTempVector.xY;
+        _p_stExternData->stVector.xZ = stYVector.xZ + stTempVector.xZ;
+        stShiftingResult.xX = 0.0f;
+        stShiftingResult.xY = 0.0f;
+        stShiftingResult.xZ = 0.0f;
+        DNM_M_vCopyVectorWords(&stDNMTempVector, &stShiftingResult); DNM_M_vCopyVectorWords(&p_stReport->m_stAbsolutePrevPosition.m_stLinear, &stDNMTempVector);
+    }
+    else
+    {
+        DNM_M_vCopyVectorWords(&stPreviousPos, &_p_stExternData->stVector);
+        stShiftingSrc.xX = p_stDNMMACDPID->m_stData1.xX - stPreviousPos.xX;
+        stShiftingSrc.xY = p_stDNMMACDPID->m_stData1.xY - stPreviousPos.xY;
+        stShiftingSrc.xZ = p_stDNMMACDPID->m_stData1.xZ - stPreviousPos.xZ;
+        xSpeed = p_stDNMMACDPID->m_stData3.xX;
+        xSpeed *= _xDT;
+        DNM_M_vCopyVectorWords(&stTempVector, &p_stReport->m_stAbsolutePrevPosition.m_stLinear);
+        DNM_M_vCopyVectorWords(&stTempVector1, &_p_stExternData->stVector);
+        DNM_fn_vDynamicsCameraPositionParsing(xSpeed, p_stDNMMACDPID->m_stData3.xY, p_stDNMMACDPID->m_stData3.xZ, DNM_M_xNormVector(&stTempVector), (char)(p_stDNMMACDPID->m_uwData9 & 0x10), (char)(p_stDNMMACDPID->m_uwData9 & 0x20), &stPreviousPos, &stShiftingSrc, &stTempVector1, &stShiftingResult);
+        DNM_fn_vDynamicsTakeCareOfLastMove(&stShiftingResult, &p_stReport->m_stAbsolutePrevPosition.m_stLinear, p_stDNMMACDPID->m_xData13);
+        _p_stExternData->stVector.xX = stShiftingResult.xX + stPreviousPos.xX;
+        _p_stExternData->stVector.xY = stShiftingResult.xY + stPreviousPos.xY;
+        _p_stExternData->stVector.xZ = stShiftingResult.xZ + stPreviousPos.xZ;
+        DNM_M_vCopyVectorWords(&p_stReport->m_stAbsolutePrevPosition.m_stLinear, &stShiftingResult);
+    }
+
+    return _p_stDynamics;
 }
 
 extern int COL_lHaveITakeSThgIntoTheMug(DNM_stMecObstacle* _a_stResultObstacle, HIE_tdstSuperObject_* _p_stSupObj, MAT_tdstTransformation_* _p_stStartPosition, MAT_tdstTransformation_* _p_stEndPosition);

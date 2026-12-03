@@ -6581,28 +6581,262 @@ void impPS2glGetColorTableParameterfvEXT(unsigned int target, unsigned int pname
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+void sceVu0ApplyMatrix(float v0[4], float m0[4][4], float v1[4]);
+void sceVu0CopyVector(float v0[4], float v1[4]);
+
 void PS2glVU1ListTexCoordsCubeMappingVectorTo2D(tagGLprimbuf* pPrimBuf)
 {
-    int iCubeMapFaceMask;
-    int iCubeMapFaces[3];
-    int iCubeMapType;
-    int bCubeMapAddition;
-    float CubeMapNSave[3][4];
-    float CubeMapAbsNSave[3][4];
-    float (*CubeMapTSave)[4];
-    float (*pNormalMatrix)[4][4];
-    float (*pCubeMapNSave)[4];
-    float (*pCubeMapAbsNSave)[4];
-    float (*pN)[4];
-    float vUnitVector[4];
-    int* piCubeMapFaces;
-    int nLoop;
-    int j;
-    int i;
-    float ma;
-    float tc;
     float sc;
-    /* TODO: decompile from asm/... */
+    float tc;
+    float ma;
+    int i;
+    int j;
+    int nLoop = pPrimBuf->tagGif.NLOOP;
+    int* piCubeMapFaces;
+    float vUnitVector[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+    float (*pN)[4] = (float (*)[4])&pPrimBuf->tagGif + (nLoop + 2);
+    float (*pNormalMatrix)[4][4] = &g_PS2glContext.NormalMatrix;
+    float (*pCubeMapAbsNSave)[4];
+    float (*pCubeMapNSave)[4];
+    float (*CubeMapTSave)[4] = (float (*)[4])&pPrimBuf->tagGif + (nLoop * 2 + 3);
+    float CubeMapAbsNSave[3][4];
+    float CubeMapNSave[3][4];
+    int bCubeMapAddition;
+    int iCubeMapType;
+    int iCubeMapFaces[3];
+    int iCubeMapFaceMask;
+
+    for (i = 0; i < nLoop / 3; i++)
+    {
+        pCubeMapAbsNSave = CubeMapAbsNSave;
+        pCubeMapNSave = CubeMapNSave;
+        piCubeMapFaces = iCubeMapFaces;
+        for (j = 0; j < 3; j++)
+        {
+            sceVu0ApplyMatrix(*pCubeMapNSave, *pNormalMatrix, *pN++);
+            (*pCubeMapAbsNSave)[0] = ((*pCubeMapNSave)[0] >= 0.0f) ? (*pCubeMapNSave)[0] : -(*pCubeMapNSave)[0];
+            (*pCubeMapAbsNSave)[1] = ((*pCubeMapNSave)[1] >= 0.0f) ? (*pCubeMapNSave)[1] : -(*pCubeMapNSave)[1];
+            (*pCubeMapAbsNSave)[2] = ((*pCubeMapNSave)[2] >= 0.0f) ? (*pCubeMapNSave)[2] : -(*pCubeMapNSave)[2];
+            if ((*pCubeMapAbsNSave)[0] > (*pCubeMapAbsNSave)[1] && (*pCubeMapAbsNSave)[0] > (*pCubeMapAbsNSave)[2])
+            {
+                if ((*pCubeMapNSave)[0] >= 0.0f)
+                    *piCubeMapFaces = 1;
+                else
+                    *piCubeMapFaces = 2;
+            }
+            else if ((*pCubeMapAbsNSave)[1] > (*pCubeMapAbsNSave)[2])
+            {
+                if ((*pCubeMapNSave)[1] >= 0.0f)
+                    *piCubeMapFaces = 4;
+                else
+                    *piCubeMapFaces = 8;
+            }
+            else
+            {
+                if ((*pCubeMapNSave)[2] >= 0.0f)
+                    *piCubeMapFaces = 16;
+                else
+                    *piCubeMapFaces = 32;
+            }
+            pCubeMapAbsNSave++;
+            pCubeMapNSave++;
+            piCubeMapFaces++;
+        }
+
+        pCubeMapAbsNSave = CubeMapAbsNSave;
+        pCubeMapNSave = CubeMapNSave;
+        piCubeMapFaces = iCubeMapFaces;
+        iCubeMapType = 0;
+        bCubeMapAddition = 0;
+        if (iCubeMapFaces[0] == iCubeMapFaces[1])
+        {
+            if (*piCubeMapFaces != iCubeMapFaces[2])
+            {
+                switch (*piCubeMapFaces | iCubeMapFaces[2])
+                {
+                case 0x22:
+                    bCubeMapAddition = 1;
+                    break;
+                case 0x0A:
+                    bCubeMapAddition = 1;
+                case 0x06:
+                case 0x09:
+                case 0x05:
+                    iCubeMapType = 1;
+                    break;
+                case 0x24:
+                    bCubeMapAddition = 1;
+                case 0x28:
+                case 0x18:
+                case 0x14:
+                    iCubeMapType = 2;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            if (*piCubeMapFaces == iCubeMapFaces[2])
+            {
+                iCubeMapFaceMask = iCubeMapFaces[1] | iCubeMapFaces[2];
+            }
+            else if (iCubeMapFaces[1] == iCubeMapFaces[2])
+            {
+                iCubeMapFaceMask = *piCubeMapFaces | iCubeMapFaces[2];
+            }
+            else
+            {
+                iCubeMapFaceMask = *piCubeMapFaces | iCubeMapFaces[1] | iCubeMapFaces[2];
+                sceVu0CopyVector(*pCubeMapAbsNSave, vUnitVector);
+                sceVu0CopyVector(*pCubeMapNSave, vUnitVector);
+                if (iCubeMapFaceMask & 2)
+                    (*pCubeMapNSave)[0] = -1.0f;
+                if (iCubeMapFaceMask & 8)
+                    (*pCubeMapNSave)[1] = -1.0f;
+                if (iCubeMapFaceMask & 0x20)
+                    (*pCubeMapNSave)[2] = -1.0f;
+                iCubeMapFaceMask &= ~*piCubeMapFaces;
+                *piCubeMapFaces = iCubeMapFaces[1];
+            }
+            switch (iCubeMapFaceMask)
+            {
+            case 0x22:
+                bCubeMapAddition = 1;
+                break;
+            case 0x0A:
+                bCubeMapAddition = 1;
+            case 0x06:
+            case 0x09:
+            case 0x05:
+                iCubeMapType = 1;
+                break;
+            case 0x24:
+                bCubeMapAddition = 1;
+            case 0x28:
+            case 0x18:
+            case 0x14:
+                iCubeMapType = 2;
+                break;
+            }
+        }
+
+        for (j = 0; j < 3; j++)
+        {
+            sceVu0CopyVector(*CubeMapTSave, vUnitVector);
+            switch (iCubeMapType)
+            {
+            case 0:
+                switch (*piCubeMapFaces)
+                {
+                case 1:
+                    tc = (*pCubeMapNSave)[1];
+                    ma = -0.125f / (*pCubeMapAbsNSave)[0];
+                    (*CubeMapTSave)[0] = 0.625f + (*pCubeMapNSave)[2] * ma;
+                    (*CubeMapTSave)[1] = 0.375f + tc * ma;
+                    break;
+                case 2:
+                    tc = (*pCubeMapNSave)[1];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[0];
+                    (*CubeMapTSave)[0] = 0.125f + (*pCubeMapNSave)[2] * ma;
+                    (*CubeMapTSave)[1] = 0.375f - tc * ma;
+                    if (bCubeMapAddition)
+                        (*CubeMapTSave)[0] += 1.0f;
+                    break;
+                case 4:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.375f + (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    break;
+                case 8:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.875f - (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    break;
+                case 16:
+                    tc = (*pCubeMapNSave)[1];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[2];
+                    (*CubeMapTSave)[0] = 0.375f + (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.375f - tc * ma;
+                    break;
+                case 32:
+                    tc = (*pCubeMapNSave)[1];
+                    ma = -0.125f / (*pCubeMapAbsNSave)[2];
+                    (*CubeMapTSave)[0] = 0.875f + (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.375f + tc * ma;
+                    break;
+                }
+                break;
+            case 1:
+                switch (*piCubeMapFaces)
+                {
+                case 1:
+                    sc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[0];
+                    (*CubeMapTSave)[0] = 0.625f - (*pCubeMapNSave)[1] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + sc * ma;
+                    break;
+                case 2:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[0];
+                    (*CubeMapTSave)[0] = 0.125f + (*pCubeMapNSave)[1] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    if (bCubeMapAddition)
+                        (*CubeMapTSave)[0] += 1.0f;
+                    break;
+                case 4:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.375f + (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    break;
+                case 8:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.875f - (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    break;
+                }
+                break;
+            case 2:
+                switch (*piCubeMapFaces)
+                {
+                case 4:
+                    tc = (*pCubeMapNSave)[0];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.125f + (*pCubeMapNSave)[2] * ma;
+                    (*CubeMapTSave)[1] = 0.625f + tc * ma;
+                    if (bCubeMapAddition)
+                        (*CubeMapTSave)[0] += 1.0f;
+                    break;
+                case 8:
+                    tc = (*pCubeMapNSave)[0];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.625f - (*pCubeMapNSave)[2] * ma;
+                    (*CubeMapTSave)[1] = 0.625f + tc * ma;
+                    break;
+                case 16:
+                    tc = (*pCubeMapNSave)[0];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[2];
+                    (*CubeMapTSave)[0] = 0.375f - (*pCubeMapNSave)[1] * ma;
+                    (*CubeMapTSave)[1] = 0.625f + tc * ma;
+                    break;
+                case 32:
+                    tc = (*pCubeMapNSave)[0];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[2];
+                    (*CubeMapTSave)[0] = 0.875f + (*pCubeMapNSave)[1] * ma;
+                    (*CubeMapTSave)[1] = 0.625f + tc * ma;
+                    break;
+                }
+                break;
+            }
+            CubeMapTSave++;
+            pCubeMapAbsNSave++;
+            pCubeMapNSave++;
+            piCubeMapFaces++;
+        }
+    }
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Texture.c lines 5134–5367 */
@@ -6871,26 +7105,257 @@ void PS2glVU1ListTexCoordsCubeMappingVectorTo2D(tagGLprimbuf* pPrimBuf)
  */
 void PS2glVU1TexCoordsCubeMappingVectorTo2D(tagGLcontext* pctx)
 {
-    int iCubeMapFaceMask;
-    int iCubeMapFaces[3];
-    int iCubeMapType;
-    int bCubeMapAddition;
-    float CubeMapNSave[3][4];
-    float CubeMapAbsNSave[3][4];
-    float (*CubeMapTSave)[4];
-    float (*pNormalMatrix)[4][4];
-    float (*pCubeMapNSave)[4];
-    float (*pCubeMapAbsNSave)[4];
-    float (*pN)[4];
-    float vUnitVector[4];
-    int* piCubeMapFaces;
-    int nLoop;
-    int j;
-    int i;
-    float ma;
-    float tc;
     float sc;
-    /* TODO: decompile from asm/... */
+    float tc;
+    float ma;
+    int i;
+    int j;
+    int nLoop = pctx->iBufCount;
+    int* piCubeMapFaces;
+    float vUnitVector[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+    float (*pN)[4] = (pctx->pVBuf < pctx->pVBuf1) ? pctx->pNBuf0 : pctx->pNBuf1;
+    float (*pNormalMatrix)[4][4] = &g_PS2glContext.NormalMatrix;
+    float (*pCubeMapAbsNSave)[4];
+    float (*pCubeMapNSave)[4];
+    float (*CubeMapTSave)[4] = (pctx->pVBuf < pctx->pVBuf1) ? pctx->pTBuf0 : pctx->pTBuf1;
+    float CubeMapAbsNSave[3][4];
+    float CubeMapNSave[3][4];
+    int bCubeMapAddition;
+    int iCubeMapType;
+    int iCubeMapFaces[3];
+    int iCubeMapFaceMask;
+
+    for (i = 0; i < nLoop / 3; i++)
+    {
+        pCubeMapAbsNSave = CubeMapAbsNSave;
+        pCubeMapNSave = CubeMapNSave;
+        piCubeMapFaces = iCubeMapFaces;
+        for (j = 0; j < 3; j++)
+        {
+            sceVu0ApplyMatrix(*pCubeMapNSave, *pNormalMatrix, *pN++);
+            (*pCubeMapAbsNSave)[0] = ((*pCubeMapNSave)[0] >= 0.0f) ? (*pCubeMapNSave)[0] : -(*pCubeMapNSave)[0];
+            (*pCubeMapAbsNSave)[1] = ((*pCubeMapNSave)[1] >= 0.0f) ? (*pCubeMapNSave)[1] : -(*pCubeMapNSave)[1];
+            (*pCubeMapAbsNSave)[2] = ((*pCubeMapNSave)[2] >= 0.0f) ? (*pCubeMapNSave)[2] : -(*pCubeMapNSave)[2];
+            if ((*pCubeMapAbsNSave)[0] > (*pCubeMapAbsNSave)[1] && (*pCubeMapAbsNSave)[0] > (*pCubeMapAbsNSave)[2])
+            {
+                if ((*pCubeMapNSave)[0] >= 0.0f)
+                    *piCubeMapFaces = 1;
+                else
+                    *piCubeMapFaces = 2;
+            }
+            else if ((*pCubeMapAbsNSave)[1] > (*pCubeMapAbsNSave)[2])
+            {
+                if ((*pCubeMapNSave)[1] >= 0.0f)
+                    *piCubeMapFaces = 4;
+                else
+                    *piCubeMapFaces = 8;
+            }
+            else
+            {
+                if ((*pCubeMapNSave)[2] >= 0.0f)
+                    *piCubeMapFaces = 16;
+                else
+                    *piCubeMapFaces = 32;
+            }
+            pCubeMapAbsNSave++;
+            pCubeMapNSave++;
+            piCubeMapFaces++;
+        }
+
+        pCubeMapAbsNSave = CubeMapAbsNSave;
+        pCubeMapNSave = CubeMapNSave;
+        piCubeMapFaces = iCubeMapFaces;
+        iCubeMapType = 0;
+        bCubeMapAddition = 0;
+        if (iCubeMapFaces[0] == iCubeMapFaces[1])
+        {
+            if (*piCubeMapFaces != iCubeMapFaces[2])
+            {
+                switch (*piCubeMapFaces | iCubeMapFaces[2])
+                {
+                case 0x22:
+                    bCubeMapAddition = 1;
+                    break;
+                case 0x0A:
+                    bCubeMapAddition = 1;
+                case 0x06:
+                case 0x09:
+                case 0x05:
+                    iCubeMapType = 1;
+                    break;
+                case 0x24:
+                    bCubeMapAddition = 1;
+                case 0x28:
+                case 0x18:
+                case 0x14:
+                    iCubeMapType = 2;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            if (*piCubeMapFaces == iCubeMapFaces[2])
+            {
+                iCubeMapFaceMask = iCubeMapFaces[1] | iCubeMapFaces[2];
+            }
+            else if (iCubeMapFaces[1] == iCubeMapFaces[2])
+            {
+                iCubeMapFaceMask = *piCubeMapFaces | iCubeMapFaces[2];
+            }
+            else
+            {
+                iCubeMapFaceMask = *piCubeMapFaces | iCubeMapFaces[1] | iCubeMapFaces[2];
+                sceVu0CopyVector(*pCubeMapAbsNSave, vUnitVector);
+                sceVu0CopyVector(*pCubeMapNSave, vUnitVector);
+                if (iCubeMapFaceMask & 2)
+                    (*pCubeMapNSave)[0] = -1.0f;
+                if (iCubeMapFaceMask & 8)
+                    (*pCubeMapNSave)[1] = -1.0f;
+                if (iCubeMapFaceMask & 0x20)
+                    (*pCubeMapNSave)[2] = -1.0f;
+                iCubeMapFaceMask &= ~*piCubeMapFaces;
+                *piCubeMapFaces = iCubeMapFaces[1];
+            }
+            switch (iCubeMapFaceMask)
+            {
+            case 0x22:
+                bCubeMapAddition = 1;
+                break;
+            case 0x0A:
+                bCubeMapAddition = 1;
+            case 0x06:
+            case 0x09:
+            case 0x05:
+                iCubeMapType = 1;
+                break;
+            case 0x24:
+                bCubeMapAddition = 1;
+            case 0x28:
+            case 0x18:
+            case 0x14:
+                iCubeMapType = 2;
+                break;
+            }
+        }
+
+        for (j = 0; j < 3; j++)
+        {
+            sceVu0CopyVector(*CubeMapTSave, vUnitVector);
+            switch (iCubeMapType)
+            {
+            case 0:
+                switch (*piCubeMapFaces)
+                {
+                case 1:
+                    tc = (*pCubeMapNSave)[1];
+                    ma = -0.125f / (*pCubeMapAbsNSave)[0];
+                    (*CubeMapTSave)[0] = 0.625f + (*pCubeMapNSave)[2] * ma;
+                    (*CubeMapTSave)[1] = 0.375f + tc * ma;
+                    break;
+                case 2:
+                    tc = (*pCubeMapNSave)[1];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[0];
+                    (*CubeMapTSave)[0] = 0.125f + (*pCubeMapNSave)[2] * ma;
+                    (*CubeMapTSave)[1] = 0.375f - tc * ma;
+                    if (bCubeMapAddition)
+                        (*CubeMapTSave)[0] += 1.0f;
+                    break;
+                case 4:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.375f + (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    break;
+                case 8:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.875f - (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    break;
+                case 16:
+                    tc = (*pCubeMapNSave)[1];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[2];
+                    (*CubeMapTSave)[0] = 0.375f + (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.375f - tc * ma;
+                    break;
+                case 32:
+                    tc = (*pCubeMapNSave)[1];
+                    ma = -0.125f / (*pCubeMapAbsNSave)[2];
+                    (*CubeMapTSave)[0] = 0.875f + (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.375f + tc * ma;
+                    break;
+                }
+                break;
+            case 1:
+                switch (*piCubeMapFaces)
+                {
+                case 1:
+                    sc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[0];
+                    (*CubeMapTSave)[0] = 0.625f - (*pCubeMapNSave)[1] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + sc * ma;
+                    break;
+                case 2:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[0];
+                    (*CubeMapTSave)[0] = 0.125f + (*pCubeMapNSave)[1] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    if (bCubeMapAddition)
+                        (*CubeMapTSave)[0] += 1.0f;
+                    break;
+                case 4:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.375f + (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    break;
+                case 8:
+                    tc = (*pCubeMapNSave)[2];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.875f - (*pCubeMapNSave)[0] * ma;
+                    (*CubeMapTSave)[1] = 0.125f + tc * ma;
+                    break;
+                }
+                break;
+            case 2:
+                switch (*piCubeMapFaces)
+                {
+                case 4:
+                    tc = (*pCubeMapNSave)[0];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.125f + (*pCubeMapNSave)[2] * ma;
+                    (*CubeMapTSave)[1] = 0.625f + tc * ma;
+                    if (bCubeMapAddition)
+                        (*CubeMapTSave)[0] += 1.0f;
+                    break;
+                case 8:
+                    tc = (*pCubeMapNSave)[0];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[1];
+                    (*CubeMapTSave)[0] = 0.625f - (*pCubeMapNSave)[2] * ma;
+                    (*CubeMapTSave)[1] = 0.625f + tc * ma;
+                    break;
+                case 16:
+                    tc = (*pCubeMapNSave)[0];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[2];
+                    (*CubeMapTSave)[0] = 0.375f - (*pCubeMapNSave)[1] * ma;
+                    (*CubeMapTSave)[1] = 0.625f + tc * ma;
+                    break;
+                case 32:
+                    tc = (*pCubeMapNSave)[0];
+                    ma = 0.125f / (*pCubeMapAbsNSave)[2];
+                    (*CubeMapTSave)[0] = 0.875f + (*pCubeMapNSave)[1] * ma;
+                    (*CubeMapTSave)[1] = 0.625f + tc * ma;
+                    break;
+                }
+                break;
+            }
+            CubeMapTSave++;
+            pCubeMapAbsNSave++;
+            pCubeMapNSave++;
+            piCubeMapFaces++;
+        }
+    }
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Texture.c lines 209–538 */

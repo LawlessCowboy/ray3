@@ -1003,6 +1003,11 @@ static inline float AGO2_xSqrNorm(float xX, float xY, float xZ)
     return xSqr;
 }
 
+static inline float AGO2_xSqrNormVector(MTH3D_tdstVector_* p_stVector)
+{
+    return AGO2_xSqrNorm(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
+}
+
 static inline float AGO2_xSqrt(float xValue)
 {
     float xResult;
@@ -1032,6 +1037,17 @@ static inline float AGO2_xDotVector(MTH3D_tdstVector_* p_stA, MTH3D_tdstVector_*
 {
     return AGO2_xDotProduct(p_stA->xX, p_stB->xX, p_stA->xY, p_stB->xY, p_stA->xZ, p_stB->xZ);
 }
+
+/* R5900 accumulator a*b - c*d (msub.s has no C form). */
+static inline float AGO2_xMulSubMul(float xA, float xB, float xC, float xD)
+{
+    float xResult;
+    asm { mula.s xA, xB }
+    asm { msub.s xResult, xC, xD }
+    return xResult;
+}
+
+#define AGO2_M_vCrossProductVector(p_stDst, p_stA, p_stB) { (p_stDst)->xX = AGO2_xMulSubMul((p_stA)->xY, (p_stB)->xZ, (p_stA)->xZ, (p_stB)->xY); (p_stDst)->xY = AGO2_xMulSubMul((p_stA)->xZ, (p_stB)->xX, (p_stA)->xX, (p_stB)->xZ); (p_stDst)->xZ = AGO2_xMulSubMul((p_stA)->xX, (p_stB)->xY, (p_stA)->xY, (p_stB)->xX); }
 
 #define AGO2_M_xRand(xMin, xMax) ((xMin) + ((xMax) - (xMin)) * (float)rand() / 2147483648.0f)
 AGO2_Part_* AGO2_bIsTypeAlreadyExists(unsigned int PartType);
@@ -1072,7 +1088,7 @@ void AGO2_ProcessBees(AGO2_Part_* p);
 unsigned char AGO2_CreateBees(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4D_* Position, AGO_V4D_* Direction, AGO_V4D_* Vector1, AGO_V4D_* Vector2, AGO_V4D_* Vector3, AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 void AGO2_DisplayLeaves(AGO2_Part_* p);
 void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2_Part_* p);
-unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4D_* Position, AGO_V4D_* Direction, unsigned int ParticleNumber);
+unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4D_* Position, AGO_V4D_* Direction, AGO_V4D_* Vector1, AGO_V4D_* Vector2, AGO_V4D_* Vector3, AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2_Part_* p);
 unsigned char AGO2_CreateSerialCameraParticleSnow(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4D_* Position, AGO_V4D_* Direction, AGO_V4D_* Vector1, AGO_V4D_* Vector2, AGO_V4D_* Vector3, AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 void AGO2_DisplayRainParticleSpriteGroup(AGO2_Part_* p);
@@ -3101,19 +3117,98 @@ void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4D_* Position, AGO_V4D_* Direction, unsigned int ParticleNumber)
+unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4D_* Position, AGO_V4D_* Direction, AGO_V4D_* Vector1, AGO_V4D_* Vector2, AGO_V4D_* Vector3, AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
 {
+    unsigned int i;
+    float RandomValue;
+    float RandomValueX;
+    float RandomValueY;
+    AGO2_LeavesParticle_* pParticleArray;
+    AGO2_LeavesParticle_* pParticleArrayOrg;
+    MTH3D_tdstVector_ V2;
+    float* p1;
     float xNorm;
     float* p2;
-    float* p1;
-    MTH3D_tdstVector_ V2;
-    AGO2_LeavesParticle_* pParticleArrayOrg;
-    AGO2_LeavesParticle_* pParticleArray;
-    float RandomValueY;
-    float RandomValueX;
-    float RandomValue;
-    unsigned int i;
-    /* TODO: decompile from asm/... */
+
+    p1 = (float*)&AGO_g_CameraCoordinatesForRain; p2 = (float*)&AGO_g_CameraDirectionForRain;
+    p1[0] = Position->xX; p1[1] = Position->xY; p1[2] = Position->xZ; p1[3] = Position->xW;
+    p2[0] = Direction->xX; p2[1] = Direction->xY; p2[2] = Direction->xZ; p2[3] = Direction->xW;
+
+    if (AGO2_bIsTypeAlreadyExists(ulParticleType))
+        return 0;
+
+    p->GroupNumber = ParticleNumber;
+    p->hGroup = AGO2_MEM_Alloc(ParticleNumber * sizeof(AGO2_LeavesParticle_));
+    if (p->hGroup == 0)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return 0;
+    }
+    pParticleArrayOrg = (AGO2_LeavesParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (pParticleArrayOrg == NULL)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return 0;
+    }
+    pParticleArray = pParticleArrayOrg;
+    i = 0;
+    p->xLimit = AGO_g_CameraCoordinatesForRain.xZ - 20.0f;
+    p->xTransparencySpeed = 0.0f;
+    p->xSize[0] = 0.5f;
+    p->xSize[1] = 0.5f;
+    p->xShrinkingSpeed = 0.0f;
+    for (; i < ParticleNumber; i++)
+    {
+        RandomValue = AGO2_M_xRand(10.0f, 100.0f);
+        RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
+        RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
+        pParticleArray->Pads[0] = AGO2_M_xRand(0.2f, 1.2f);
+        pParticleArray->Pads[1] = AGO2_M_xRand(-10.0f, 10.0f);
+        pParticleArray->Position.xX = RandomValueX + (Position->xX + RandomValue * Direction->xX);
+        pParticleArray->Position.xY = RandomValueY + (Position->xY + RandomValue * Direction->xY);
+        pParticleArray->Position.xZ = 15.0f + (Position->xZ + RandomValue * Direction->xZ);
+        pParticleArray->xTransparency = 150.0f;
+        pParticleArray->Direction.xX = AGO2_M_xRand(-6.0f, 6.0f);
+        pParticleArray->Direction.xY = AGO2_M_xRand(-6.0f, 6.0f);
+        pParticleArray->Direction.xZ = AGO2_M_xRand(-30.0f, -15.0f);
+        pParticleArray->Parameters.xX = AGO2_M_xRand(-2.0f, 2.0f);
+        pParticleArray->Parameters.xY = AGO2_M_xRand(-2.0f, 2.0f);
+        pParticleArray->Parameters.xZ = AGO2_M_xRand(-1.0f, 0.5f);
+        pParticleArray->Parameters.xW = AGO2_M_xRand(0.01f, 1.0f);
+        do
+        {
+            pParticleArray->V1.xX = AGO2_M_xRand(-1.0f, 1.0f);
+            pParticleArray->V1.xY = AGO2_M_xRand(-1.0f, 1.0f);
+            pParticleArray->V1.xZ = AGO2_M_xRand(-1.0f, 1.0f);
+        } while (AGO2_xSqrNormVector((MTH3D_tdstVector_*)&pParticleArray->V1) <= 0.0001f);
+        do
+        {
+            V2.xX = AGO2_M_xRand(-1.0f, 1.0f);
+            V2.xY = AGO2_M_xRand(-1.0f, 1.0f);
+            V2.xZ = AGO2_M_xRand(-1.0f, 1.0f);
+        } while (AGO2_xSqrNormVector(&V2) <= 0.01f);
+        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->V1);
+        /* Taking V2's address keeps it in memory (retail frame 0xb0) but
+           unaliased; without it MWCC register-promotes V2. Placement is free. */
+        p2 = (float*)&V2;
+        xNorm = AGO2_xSqrt(AGO2_xSqrNormVector(&V2));
+        if (xNorm != 0.0f)
+        {
+            xNorm = 1.0f / xNorm;
+            MTH3D_M_vMulScalarVector(&V2, xNorm, &V2);
+        }
+        AGO2_M_vCrossProductVector((MTH3D_tdstVector_*)&pParticleArray->V2, (MTH3D_tdstVector_*)&pParticleArray->V1, &V2);
+        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->V2);
+        pParticleArray->UsedV1 = pParticleArray->V1;
+        pParticleArray->UsedV2 = pParticleArray->V2;
+        pParticleArray->StillPosition.xX = pParticleArray->Position.xX;
+        pParticleArray->StillPosition.xY = pParticleArray->Position.xY;
+        pParticleArray->StillPosition.xZ = pParticleArray->Position.xZ;
+        pParticleArray->Flags = 0;
+        pParticleArray++;
+    }
+    return 1;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 1799–1954 */
@@ -3864,16 +3959,6 @@ unsigned char AGO2_CreateFireWall(int unused, AGO2_Part_* p, float xParam1)
     return 1;
 }
 
-/* R5900 accumulator a*b - c*d (msub.s has no C form). */
-static inline float AGO2_xMulSubMul(float xA, float xB, float xC, float xD)
-{
-    float xResult;
-    asm { mula.s xA, xB }
-    asm { msub.s xResult, xC, xD }
-    return xResult;
-}
-
-#define AGO2_M_vCrossProductVector(p_stDst, p_stA, p_stB) { (p_stDst)->xX = AGO2_xMulSubMul((p_stA)->xY, (p_stB)->xZ, (p_stA)->xZ, (p_stB)->xY); (p_stDst)->xY = AGO2_xMulSubMul((p_stA)->xZ, (p_stB)->xX, (p_stA)->xX, (p_stB)->xZ); (p_stDst)->xZ = AGO2_xMulSubMul((p_stA)->xX, (p_stB)->xY, (p_stA)->xY, (p_stB)->xX); }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 2462–2549 */
 /* addr: 0x001e49b0  size: 1136 bytes */

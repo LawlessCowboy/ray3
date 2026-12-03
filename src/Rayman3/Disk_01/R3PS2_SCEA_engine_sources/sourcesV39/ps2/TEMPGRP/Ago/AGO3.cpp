@@ -318,6 +318,8 @@ struct AGO3_LightExplosion : AGO3_Part {
     AGO3_LE_SpriteData m_a_stCloud[12]; /* +0x50 */
     AGO3_LE_SpriteData m_a_stParticle[20]; /* +0x200 */
     unsigned int m_a_ulParticleID[20]; /* +0x4d0 */
+    static float m_a_fCloudExpansionTrajectory1[];
+    static float m_a_fCloudExpansionTrajectory2[];
     static float m_a_fAnimatedCloud[][4];
     static float m_a_fParticleID[][4];
     void Display(GLD_tdstViewportAttributes_* hVp);
@@ -7177,6 +7179,19 @@ void AGO3_LightExplosion::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector
     }
 }
 
+inline float AGO3_LE_xInterpolate(float* p_fTable, float fValue)
+{
+    unsigned int ulIndex;
+    float fFirst;
+    float fFrac;
+
+    fValue = fValue < 0.0f ? 0.0f : (fValue > 9.0f ? 9.0f : fValue);
+    ulIndex = (unsigned int)fValue;
+    fFrac = fValue - (float)ulIndex;
+    fFirst = p_fTable[ulIndex];
+    return fFirst + fFrac * (p_fTable[ulIndex < 9 ? ulIndex + 1 : 9] - fFirst);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO3.cpp lines 4531–4647 */
 /* addr: 0x001f22e0  size: 2192 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -7331,9 +7346,81 @@ void AGO3_LightExplosion::Process(void)
     float fValue;
     float fPercentage;
     float fTransparency;
-    unsigned int i;
     AGO3_LE_SpriteData* pSpriteData;
-    /* TODO: decompile from asm/... */
+    unsigned int i;
+
+    if (m_bInit)
+    {
+        m_fDuration = 0.0f;
+        m_bInit = 0;
+    }
+    else
+        m_fDuration += g_fTimeDifference;
+
+    if (m_fDuration >= 1.0f)
+    {
+        m_Finished = 1;
+        return;
+    }
+
+    fPercentage = m_fDuration / 0.75f;
+    if (m_fDuration >= 0.55f)
+        fTransparency = 255.0f * ((0.75f - m_fDuration) / (0.75f - 0.55f));
+    else
+        fTransparency = 255.0f;
+
+    pSpriteData = m_a_stCloud;
+    fMultiplier = m_fSize * AGO3_LE_xInterpolate(m_a_fCloudExpansionTrajectory1, 10.0f * fPercentage);
+    fDirectionSpeed = 0.25f;
+    for (i = 0; i < 12; i += 2, pSpriteData += 2)
+    {
+        pSpriteData->stPosition.xX = m_Position.Vector[0] + pSpriteData->stDirection.xX * fMultiplier;
+        pSpriteData->stPosition.xY = m_Position.Vector[1] + pSpriteData->stDirection.xY * fMultiplier;
+        pSpriteData->stPosition.xZ = m_Position.Vector[2] + pSpriteData->stDirection.xZ * fMultiplier;
+        pSpriteData->fTransparency = fTransparency;
+        pSpriteData->fSize = (1.0f + 0.2f * fPercentage) * m_fSize;
+        pSpriteData->fAngle += g_fTimeDifference * fDirectionSpeed;
+        fDirectionSpeed *= -1.0f;
+    }
+
+    pSpriteData = &m_a_stCloud[1];
+    fMultiplier = m_fSize * AGO3_LE_xInterpolate(m_a_fCloudExpansionTrajectory2, 10.0f * (m_fDuration / 0.75f));
+    for (i = 1; i < 12; i += 2, pSpriteData += 2)
+    {
+        pSpriteData->stPosition.xX = m_Position.Vector[0] + pSpriteData->stDirection.xX * fMultiplier;
+        pSpriteData->stPosition.xY = m_Position.Vector[1] + pSpriteData->stDirection.xY * fMultiplier;
+        pSpriteData->stPosition.xZ = m_Position.Vector[2] + pSpriteData->stDirection.xZ * fMultiplier;
+        pSpriteData->fTransparency = fTransparency;
+        pSpriteData->fSize = 0.5f * ((1.0f + 0.2f * fPercentage) * m_fSize);
+        pSpriteData->fAngle += g_fTimeDifference * fDirectionSpeed;
+        fDirectionSpeed *= -1.0f;
+    }
+
+    if (m_fDuration < 0.15f)
+        fTransparency = 0.0f;
+    else if (m_fDuration >= 0.65f)
+        fTransparency = 255.0f * ((1.0f - m_fDuration) / (1.0f - 0.65f));
+    else
+        fTransparency = 255.0f;
+
+    fParticlePercentage = m_fDuration;
+    if (fParticlePercentage > 1.0f)
+        fParticlePercentage = 1.0f;
+    fParticlePercentage = 1.0f - fParticlePercentage;
+    fAttraction = m_fSize * (2.5f * fParticlePercentage * g_fTimeDifference);
+    fValue = 0.25f * (2.0f * (2.5f * (1.0f - fParticlePercentage) * g_fTimeDifference));
+    pSpriteData = m_a_stParticle;
+    for (i = 0; i < 20; i++)
+    {
+        pSpriteData->stPosition.xX += pSpriteData->stDirection.xX * fAttraction;
+        pSpriteData->stPosition.xY += pSpriteData->stDirection.xY * fAttraction;
+        pSpriteData->stPosition.xZ += pSpriteData->stDirection.xZ * fAttraction - fValue + 0.5f * (m_stDirection.xZ * fAttraction);
+        pSpriteData->fTransparency = fTransparency;
+        pSpriteData++;
+    }
+
+    m_ulCloudID = (unsigned int)(12.0f * fPercentage);
+    m_ulCloudID = m_ulCloudID > 11 ? 11 : m_ulCloudID;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO3.cpp lines 4651–4682 */

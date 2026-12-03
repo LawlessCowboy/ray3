@@ -3028,13 +3028,124 @@ void DrawTriangles(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern void GLI_vSaveCurrentBackBuffer(void);
+extern void AE_PostProcessShadow(void);
+extern void SwapShadowBuffers(void);
+extern void PS2glClearColor(float red, float green, float blue, float alpha);
+extern void PS2glClear(unsigned int mask);
+extern void PS2glColor3f(float red, float green, float blue);
+extern void PS2glSetGsRegister(int reg, unsigned long data, unsigned long mask);
+extern void PS2glNormalPointer(unsigned int type, int stride, void* ptr);
+extern void PS2glTexCoordPointer(unsigned int size, unsigned int type, int stride, void* ptr);
+extern void PS2glColorPointer(unsigned int size, unsigned int type, int stride, void* ptr);
+extern void PS2glVertexPointer(unsigned int size, unsigned int type, int stride, void* ptr);
+extern void PS2glDrawArrays(unsigned int mode, int first, unsigned int count);
+inline void GLI_vClearCop0Register24(void);
 void DisplayShadowVolumes(void)
 {
     unsigned char zTst;
     float CColor;
-    unsigned int CountB;
     unsigned int CountF;
-    /* TODO: decompile from asm/... */
+    unsigned int CountB;
+
+    DrawTriangles();
+
+    CountF = GLI_g_GlobalShadowNextPointFront;
+    if (GLI_g_GlobalShadowNextPointSavedMax < CountF) GLI_g_GlobalShadowNextPointSavedMax = CountF;
+    CountB = GLI_g_GlobalShadowNextPointBack;
+    if (GLI_g_GlobalShadowNextPointSavedMax < CountB) GLI_g_GlobalShadowNextPointSavedMax = CountB;
+
+    GLI_g_GlobalShadowNextPointFront = 0;
+    GLI_g_GlobalShadowNextPointBack = 0;
+
+    if (!GLI_g_NumberOfShadowVolumes)
+        return;
+
+    if (!bDrawShadow)
+    {
+        GLI_g_NumberOfShadowVolumes = 0;
+        return;
+    }
+
+    GLI_vClearCop0Register24();
+    GLI_vSaveCurrentBackBuffer();
+
+    GLI_vInitGLProjectionMatrix();
+    PS2glMatrixMode(0x1700);
+    PS2glLoadMatrixf(g_LeftHandedIdentityMatrix);
+
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0 ? ~2 : ~0x200); g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nLightBits &= ~0x400;
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.bCullfaceChanged = 1; g_PS2glContext.nEnableBits &= ~0x2000;
+
+    g_PS2glContext.eClippingFunction = 3;
+    PS2glColorMask(1, 1, 1, 0);
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glDepthMask(0);
+    PS2glSetGsRegister(0x46, 0, 0);
+    g_PS2glContext.nEnableBits &= ~0x200; g_gsContext.DTHE.DTHE = 0; g_gsContext.ModFlgs.DTHE_Modified = 1;
+
+    CColor = 0.47058827f;
+    PS2glClearColor(CColor, CColor, CColor, CColor);
+    PS2glClear(0x4000);
+
+    g_PS2glContext.uiFastPathBits = 1;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x111;
+
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glNormalPointer(0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glTexCoordPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glColorPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glVertexPointer(CountF, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayFront);
+    PS2glSetGsRegister(0x42, 0x800000068, 0);
+    PS2glDrawArrays(5, 0, CountF);
+
+    g_PS2glContext.usDontUpdateBits = 5;
+    PS2glVertexPointer(CountB, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayBack);
+    PS2glSetGsRegister(0x42, 0xF800000068, 0);
+    PS2glDrawArrays(5, 0, CountB);
+
+    g_PS2glContext.usDontUpdateBits = 5;
+    g_PS2glContext.nEnableBits |= 0x800;
+    zTst = 1;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    switch (g_PS2glContext.eDepthFunc) {
+    case 0x200: zTst = 0; break;
+    case 0x207: zTst = 1; break;
+    case 0x203: zTst = 2; break;
+    case 0x201: zTst = 3; break;
+    case 0x202:
+    case 0x204:
+    case 0x205:
+    case 0x206:
+        break;
+    }
+    g_gsContext.TEST_1.ZTST = zTst;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glNormalPointer(0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glTexCoordPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glColorPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glVertexPointer(CountF, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayFront);
+    PS2glSetGsRegister(0x42, 0xF800000068, 0);
+    PS2glDrawArrays(5, 0, CountF);
+
+    g_PS2glContext.usDontUpdateBits = 5;
+    PS2glVertexPointer(CountB, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayBack);
+    PS2glSetGsRegister(0x42, 0x800000068, 0);
+    PS2glDrawArrays(5, 0, CountB);
+
+    g_PS2glContext.usDontUpdateBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    PS2glSetGsRegister(0x46, 1, 0);
+    PS2glColor3f(0.15f, 0.15f, 0.15f);
+    PS2glColorMask(1, 1, 1, 0);
+    AE_PostProcessShadow();
+    GLI_vClearCop0Register24();
+    SwapShadowBuffers();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_draw.c lines 672–712 */
