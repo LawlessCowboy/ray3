@@ -219,6 +219,9 @@ struct MTH4D_tdstVector_ {
     float xY; /* +0x4 */
     float xZ; /* +0x8 */
     float xW; /* +0xc */
+    /* Retail emits __as__17MTH4D_tdstVector_FRC17MTH4D_tdstVector_ out of line in this
+       unit and GLI_c_DrawUnoptimizedMap calls it four times for a matrix copy. */
+    MTH4D_tdstVector_& operator=(const MTH4D_tdstVector_& v) { xX = v.xX; xY = v.xY; xZ = v.xZ; xW = v.xW; return *this; }
 } __attribute__((aligned(16)));
 
 struct GEO_tdstGeometricObject_ {
@@ -720,15 +723,16 @@ struct sceGsColclamp {
 };
 
 struct sceGsTest {
-    unsigned long ATE : 1; /* bit 0, byte +0x0 */
-    unsigned long ATST : 3; /* bit 1, byte +0x0 */
-    unsigned long AREF : 8; /* bit 4, byte +0x0 */
-    unsigned long AFAIL : 2; /* bit 12, byte +0x0 */
-    unsigned long DATE : 1; /* bit 14, byte +0x0 */
-    unsigned long DATM : 1; /* bit 15, byte +0x0 */
-    unsigned long ZTE : 1; /* bit 16, byte +0x0 */
-    unsigned long ZTST : 2; /* bit 17, byte +0x0 */
-    unsigned long pad19 : 45; /* bit 19, byte +0x0 */
+    unsigned short ATE : 1; /* bit 0, byte +0x0 */
+    unsigned short ATST : 3; /* bit 1, byte +0x0 */
+    unsigned short AREF : 8; /* bit 4, byte +0x0 */
+    unsigned short AFAIL : 2; /* bit 12, byte +0x0 */
+    unsigned short DATE : 1; /* bit 14, byte +0x0 */
+    unsigned short DATM : 1; /* bit 15, byte +0x0 */
+    unsigned char ZTE : 1; /* bit 16, byte +0x2 */
+    unsigned char ZTST : 2; /* bit 17, byte +0x2 */
+    unsigned char _pad19 : 5;
+    unsigned char _pad24[5];
 };
 
 struct sceGsPabe {
@@ -822,6 +826,64 @@ union QWORD {
     double dData[2]; /* +0x0 */
 };
 
+struct GS_tdstModFlgs {
+    unsigned char PRIM_Modified : 1; /* bit 0, byte +0x0 */
+    unsigned char RGBAQ_Modified : 1; /* bit 1, byte +0x0 */
+    unsigned char ST_Modified : 1; /* bit 2, byte +0x0 */
+    unsigned char UV_Modified : 1; /* bit 3, byte +0x0 */
+    unsigned char XYZF2_Modified : 1; /* bit 4, byte +0x0 */
+    unsigned char XYZ2_Modified : 1; /* bit 5, byte +0x0 */
+    unsigned char TEX0_1_Modified : 1; /* bit 6, byte +0x0 */
+    unsigned char TEX0_2_Modified : 1; /* bit 7, byte +0x0 */
+    unsigned char CLAMP_1_Modified : 1; /* bit 8, byte +0x0 */
+    unsigned char CLAMP_2_Modified : 1; /* bit 9, byte +0x0 */
+    unsigned char FOG_Modified : 1; /* bit 10, byte +0x0 */
+    unsigned char XYZF3_Modified : 1; /* bit 11, byte +0x0 */
+    unsigned char XYZ3_Modified : 1; /* bit 12, byte +0x0 */
+    unsigned char TEX1_1_Modified : 1; /* bit 13, byte +0x0 */
+    unsigned char TEX1_2_Modified : 1; /* bit 14, byte +0x0 */
+    unsigned char TEX2_1_Modified : 1; /* bit 15, byte +0x0 */
+    unsigned char TEX2_2_Modified : 1; /* bit 16, byte +0x0 */
+    unsigned char XYOFFSET_1_Modified : 1; /* bit 17, byte +0x0 */
+    unsigned char XYOFFSET_2_Modified : 1; /* bit 18, byte +0x0 */
+    unsigned char PRMODECONT_Modified : 1; /* bit 19, byte +0x0 */
+    unsigned char PRMODE_Modified : 1; /* bit 20, byte +0x0 */
+    unsigned char TEXCLUT_Modified : 1; /* bit 21, byte +0x0 */
+    unsigned char SCANMSK_Modified : 1; /* bit 22, byte +0x0 */
+    unsigned char MIPTBP1_1_Modified : 1; /* bit 23, byte +0x0 */
+    unsigned char MIPTBP1_2_Modified : 1; /* bit 24, byte +0x0 */
+    unsigned char MIPTBP2_1_Modified : 1; /* bit 25, byte +0x0 */
+    unsigned char MIPTBP2_2_Modified : 1; /* bit 26, byte +0x0 */
+    unsigned char TEXA_Modified : 1; /* bit 27, byte +0x0 */
+    unsigned char FOGCOL_Modified : 1; /* bit 28, byte +0x0 */
+    unsigned char TEXFLUSH_Modified : 1; /* bit 29, byte +0x0 */
+    unsigned char SCISSOR_1_Modified : 1; /* bit 30, byte +0x0 */
+    unsigned char SCISSOR_2_Modified : 1; /* bit 31, byte +0x0 */
+    unsigned char ALPHA_1_Modified : 1; /* bit 32, byte +0x0 */
+    unsigned char ALPHA_2_Modified : 1; /* bit 33, byte +0x0 */
+    unsigned char DIMX_Modified : 1; /* bit 34, byte +0x0 */
+    unsigned char DTHE_Modified : 1; /* bit 35, byte +0x0 */
+    unsigned char COLCLAMP_Modified : 1; /* bit 36, byte +0x0 */
+    unsigned char TEST_1_Modified : 1; /* bit 37, byte +0x0 */
+    unsigned char TEST_2_Modified : 1; /* bit 38, byte +0x0 */
+    unsigned char PABE_Modified : 1; /* bit 39, byte +0x0 */
+    unsigned char FBA_1_Modified : 1; /* bit 40, byte +0x0 */
+    unsigned char FBA_2_Modified : 1; /* bit 41, byte +0x0 */
+    unsigned char FRAME_1_Modified : 1; /* bit 42, byte +0x0 */
+    unsigned char FRAME_2_Modified : 1; /* bit 43, byte +0x0 */
+    unsigned char ZBUF_1_Modified : 1; /* bit 44, byte +0x0 */
+    unsigned char ZBUF_2_Modified : 1; /* bit 45, byte +0x0 */
+    unsigned char BITBLTBUF_Modified : 1; /* bit 46, byte +0x0 */
+    unsigned char TRXPOS_Modified : 1; /* bit 47, byte +0x0 */
+    unsigned char TRXREG_Modified : 1; /* bit 48, byte +0x0 */
+    unsigned char TRXDIR_Modified : 1; /* bit 49, byte +0x0 */
+    unsigned char HWREG_Modified : 1; /* bit 50, byte +0x0 */
+    unsigned char SIGNAL_Modified : 1; /* bit 51, byte +0x0 */
+    unsigned char FINISH_Modified : 1; /* bit 52, byte +0x0 */
+    unsigned char LABEL_Modified : 1; /* bit 53, byte +0x6 */
+    unsigned char _extractor_padding_00[1];
+};
+
 struct tagGScontext {
     sceGsPrim PRIM; /* +0x0 */
     sceGsRgbaq RGBAQ; /* +0x8 */
@@ -877,10 +939,8 @@ struct tagGScontext {
     sceGsSignal SIGNAL; /* +0x198 */
     tagsceGsReg FINISH; /* +0x1a0 */
     sceGsLabel LABEL; /* +0x1a8 */
-    /* aggregate */ int ModFlgs; /* +0x1b0 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x1b4..0x1b7 */
-    /* aggregate */ int GlobalModFlgs; /* +0x1b8 */
-    unsigned char _extractor_padding_01[4]; /* implicitly added by extractor; +0x1bc..0x1bf */
+    GS_tdstModFlgs ModFlgs; /* +0x1b0 */
+    GS_tdstModFlgs GlobalModFlgs; /* +0x1b8 */
     QWORD PackageBuffer[518]; /* +0x1c0 */
     int iBufCount; /* +0x2220 */
     QWORD* pqCurrent; /* +0x2224 */
@@ -2465,6 +2525,16 @@ extern "C" void MyglDeleteLists(unsigned int DisplayList);
 
 extern "C" void GLI_vInitGLProjectionMatrix(void);
 extern "C" void PS2glGetFloatv(unsigned int pname, float* params);
+extern "C" void PS2glDepthMask(unsigned char flag);
+extern "C" void PS2glBegin(unsigned int mode);
+extern "C" void PS2glEnd(void);
+extern "C" void PS2glColor4f(float r, float g, float b, float a);
+extern "C" void PS2glTexCoord2f(float s, float t);
+extern "C" void PS2glVertex3f(float x, float y, float z);
+extern "C" void PS2glVertex4f(float x, float y, float z, float w);
+extern "C" float cosf(float x);
+extern "C" float sinf(float x);
+extern "C" float fabsf(float x);
 
 extern "C" void sceVu0CopyMatrix(float (*m0)[4], float (*m1)[4]);
 extern "C" void GLI_vGetVertexPointersFromSDCStructure(SDC_VertexArrays_* pSDC, unsigned int iElement, float (**pVOrg)[4], float (**pUV1)[4], float (**pUV2)[4], float (**pUVChrome)[4], float (**pNormals)[4]);
@@ -2693,9 +2763,9 @@ void DestroyDummySDL(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma auto_inline on
 void GLI_vRemoveInstanceFromDisplay(_SDC_Instance_* pInstance)
 {
-    float (*pDestPV)[4];
     unsigned int i;
 
     for (i = 0; i < GLI_G_NumberOfInstancesToDisplay; i++)
@@ -2705,8 +2775,9 @@ void GLI_vRemoveInstanceFromDisplay(_SDC_Instance_* pInstance)
             GLI_G_InstancesToDisplay[i] = 0;
         }
     }
-    pDestPV = pInstance->pVertexArray; for (i = 0; i < GLI_g_NbVAToUpdate; i++) { if (GLI_VAToUpdate[i].pDestPV == pDestPV) { GLI_VAToUpdate[i].pDestPV = 0; } }
+    GLI_vRemoveCharacterVAFromProcessList(pInstance->pVertexArray);
 }
+#pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 243–309 */
 /* addr: 0x002cbaa0  size: 432 bytes */
@@ -2847,6 +2918,7 @@ void GLI_vUpdateCharacterVA(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma auto_inline on
 void GLI_vRemoveCharacterVAFromProcessList(float (*pDest)[4])
 {
     unsigned int i;
@@ -2858,6 +2930,7 @@ void GLI_vRemoveCharacterVAFromProcessList(float (*pDest)[4])
             p->pDestPV = NULL;
     }
 }
+#pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 399–431 */
 /* addr: 0x002cb890  size: 268 bytes */
@@ -3410,7 +3483,7 @@ void GLI_vRemoveAllInstances(GEO_tdstGeometricObject_* pObj)
                 while (pInstanceList->m_NbInstances)
                 {
                     pInstance = pInstanceList->m_pList[0];
-                    for (i = 0; i < GLI_G_NumberOfInstancesToDisplay; i++) { if ((_SDC_Instance_*)GLI_G_InstancesToDisplay[i] == pInstance) GLI_G_InstancesToDisplay[i] = 0; } GLI_vRemoveCharacterVAFromProcessList(pInstance->pVertexArray);
+                    GLI_vRemoveInstanceFromDisplay(pInstance);
                     pInstanceList->DeleteInstance(pInstance);
                 }
                 delete pInstanceList;
@@ -3722,6 +3795,28 @@ void GLI_CreateBigRain(void)
     /* TODO: decompile from asm/... */
 }
 
+/* VU0 column scaling: lqc2/vmul/sqc2 have no C form under MWCC. This parameter
+   order gives retail's v0/v1/a0 operand registers; retail still computes the
+   destination address first (known unsolved scheduling residual). */
+inline void PS2_M_vMulMatrixColumnsByVector(float* _vec, float (*_src)[4], float (*_dst)[4])
+{
+    asm volatile {
+        lqc2 vf5, 0x0(_vec)
+        lqc2 vf1, 0x0(_src)
+        lqc2 vf2, 0x10(_src)
+        lqc2 vf3, 0x20(_src)
+        lqc2 vf4, 0x30(_src)
+        vmul.xyzw vf1, vf1, vf5
+        vmul.xyzw vf2, vf2, vf5
+        vmul.xyzw vf3, vf3, vf5
+        vmul.xyzw vf4, vf4, vf5
+        sqc2 vf1, 0x0(_dst)
+        sqc2 vf2, 0x10(_dst)
+        sqc2 vf3, 0x20(_dst)
+        sqc2 vf4, 0x30(_dst)
+    }
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 1726–1911 */
 /* addr: 0x002c8f10  size: 2404 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3864,28 +3959,192 @@ void GLI_CreateBigRain(void)
  */
 void GLI_vProcessBigRain(void)
 {
-    unsigned char zTst;
-    float fADC;
-    float fDist;
-    float fAlpha;
-    float ValeurALaCon2;
-    float ValeurALaCon1;
-    float CurrentCamMatrix[4][4];
-    float U4;
-    float U3;
-    float V2;
-    float V1;
-    long lCurrY;
-    long lCurrX;
-    long lRainStep;
-    long lY;
-    long lX;
-    float fCurrY;
-    float fCurrX;
-    float fZ;
     float fY;
+    float fZ;
+    float fCurrX;
+    float fCurrY;
+    long lX;
+    long lY;
+    long lRainStep;
+    long lCurrX;
+    long lCurrY;
+    float V1;
+    float V2;
+    float U3;
+    float U4;
+    float CurrentCamMatrix[4][4];
+    float ValeurALaCon1;
+    float ValeurALaCon2;
+    float fAlpha;
+    float fDist;
+    float fADC;
+    unsigned char zTst;
     float fX;
-    /* TODO: decompile from asm/... */
+
+    if (!AGO_g_BigRainMaterial)
+        return;
+
+    *(unsigned int*)&fADC = 0x8000;
+    {
+        float fStep = 60.0f;
+        lRainStep = (long)fStep;
+    }
+
+    fX = gs_stCameraPosInGlobal.xX;
+    fY = gs_stCameraPosInGlobal.xY;
+
+    fZ = (float)(lRainStep * (long)(gs_stCameraPosInGlobal.xZ / 60.0f));
+    lX = lRainStep * (long)(fX / 60.0f);
+    lY = lRainStep * (long)(fY / 60.0f);
+
+    GLI_vInitGLProjectionMatrix();
+
+    PS2glMatrixMode(0x1700);
+    PS2_M_vMulMatrixColumnsByVector(GLI_g_NegVect, (float (*)[4])&((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CameraMatrix)->stTransformMatrix, CurrentCamMatrix); CurrentCamMatrix[3][3] = 1.0f;
+    PS2glLoadMatrixf(&CurrentCamMatrix[0][0]);
+
+    g_PS2glContext.nLightBits &= ~0x400;
+
+    GLI_DRV_SendMaterialToViewport((GLI_tdstMaterial_*)AGO_g_BigRainMaterial);
+
+    g_PS2glContext.eClippingFunction = 3;
+    g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glDepthMask(0);
+
+    PS2glBegin(5);
+
+    fCurrY = (float)lY;
+    lCurrX = -2;
+    do
+    {
+        fCurrX = (float)(lX + lCurrX * lRainStep);
+
+        ValeurALaCon1 = cosf(fCurrX) + sinf(fCurrY);
+
+        if ((long)(fCurrX / 60.0f) & 1) ValeurALaCon1 = -ValeurALaCon1;
+
+        ValeurALaCon2 = g_ffFrameTime * (2.0f + 3.0f * fabsf(ValeurALaCon1));
+        ValeurALaCon2 = ValeurALaCon2 - (float)(long)ValeurALaCon2;
+
+        U3 = -8.0f + ValeurALaCon1;
+        U4 = 8.0f + ValeurALaCon1;
+        V1 = -4.0f + ValeurALaCon2;
+        V2 = 4.0f + ValeurALaCon2;
+
+        fAlpha = 1.0f;
+
+        fDist = fabsf(fCurrX - fX);
+        if (fDist <= 20.0f)
+        {
+            fAlpha = 0.0f;
+        }
+        else if (fDist < 60.0f)
+        {
+            fAlpha = (fDist - 20.0f) / 40.0f;
+        }
+
+        PS2glColor4f(0.5f, 0.5f, 0.5f, fAlpha);
+
+        PS2glTexCoord2f(-8.0f, V1);
+        PS2glVertex4f(fCurrX, fCurrY - 200.0f, fZ - 20.0f, fADC);
+
+        PS2glTexCoord2f(8.0f, V1);
+        PS2glVertex4f(fCurrX, fCurrY + 200.0f, fZ - 20.0f, fADC);
+
+        PS2glTexCoord2f(U3, V2);
+        PS2glVertex3f(fCurrX, fCurrY - 200.0f, fZ + 100.0f);
+
+        PS2glTexCoord2f(U4, V2);
+        PS2glVertex3f(fCurrX, fCurrY + 200.0f, fZ + 100.0f);
+
+
+        PS2glColor4f(0.5f, 0.5f, 0.5f, fAlpha);
+
+        PS2glTexCoord2f(-8.0f, V1);
+        PS2glVertex4f(fCurrX, fCurrY - 200.0f, fZ + 100.0f, fADC);
+
+        PS2glTexCoord2f(8.0f, V1);
+        PS2glVertex4f(fCurrX, fCurrY + 200.0f, fZ + 100.0f, fADC);
+
+        PS2glColor4f(0.5f, 0.5f, 0.5f, 0.0f);
+        PS2glTexCoord2f(U3, V2);
+        PS2glVertex3f(fCurrX, fCurrY - 200.0f, fZ + 200.0f);
+
+        PS2glTexCoord2f(U4, V2);
+        PS2glVertex3f(fCurrX, fCurrY + 200.0f, fZ + 200.0f);
+        lCurrX++;
+    } while (lCurrX <= 2);
+
+    fCurrY = (float)lX;
+    lCurrY = -2;
+    do
+    {
+        fCurrX = (float)(lY + lCurrY * lRainStep);
+
+        ValeurALaCon1 = cosf(fCurrY) + sinf(fCurrX);
+
+        if ((long)(fCurrX / 60.0f) & 1) ValeurALaCon1 = -ValeurALaCon1;
+        ValeurALaCon2 = g_ffFrameTime * (2.0f + 3.0f * fabsf(ValeurALaCon1));
+        ValeurALaCon2 = ValeurALaCon2 - (float)(long)ValeurALaCon2;
+
+
+
+        U3 = -8.0f + ValeurALaCon1;
+        V1 = 8.0f + ValeurALaCon1;
+        U4 = -4.0f + ValeurALaCon2;
+        V2 = 4.0f + ValeurALaCon2;
+
+        fAlpha = 1.0f;
+
+        fDist = fabsf(fCurrX - fY);
+        if (fDist <= 20.0f)
+        {
+            fAlpha = 0.0f;
+        }
+        else if (fDist < 60.0f)
+        {
+            fAlpha = (fDist - 20.0f) / 40.0f;
+        }
+
+        PS2glColor4f(0.5f, 0.5f, 0.5f, fAlpha);
+
+        PS2glTexCoord2f(-8.0f, U4);
+        PS2glVertex4f(fCurrY - 200.0f, fCurrX, fZ - 20.0f, fADC);
+
+        PS2glTexCoord2f(8.0f, U4);
+        PS2glVertex4f(fCurrY + 200.0f, fCurrX, fZ - 20.0f, fADC);
+
+        PS2glTexCoord2f(U3, V2);
+        PS2glVertex3f(fCurrY - 200.0f, fCurrX, fZ + 100.0f);
+
+        PS2glTexCoord2f(V1, V2);
+        PS2glVertex3f(fCurrY + 200.0f, fCurrX, fZ + 100.0f);
+
+        PS2glColor4f(0.5f, 0.5f, 0.5f, fAlpha);
+
+        PS2glTexCoord2f(-8.0f, U4);
+        PS2glVertex4f(fCurrY - 200.0f, fCurrX, fZ + 100.0f, fADC);
+
+        PS2glTexCoord2f(8.0f, U4);
+        PS2glVertex4f(fCurrY + 200.0f, fCurrX, fZ + 100.0f, fADC);
+
+
+        PS2glColor4f(0.5f, 0.5f, 0.5f, 0.0f);
+
+        PS2glTexCoord2f(U3, V2);
+        PS2glVertex3f(fCurrY - 200.0f, fCurrX, fZ + 200.0f);
+
+        PS2glTexCoord2f(V1, V2);
+        PS2glVertex3f(fCurrY + 200.0f, fCurrX, fZ + 200.0f);
+
+        PS2glTexCoord2f(U3, V2);
+        PS2glVertex3f(fCurrY - 200.0f, fCurrX, fZ + 200.0f);
+
+        PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
+        lCurrY++;
+    } while (lCurrY <= 2);
+
+    PS2glEnd();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 1959–1989 */
@@ -4205,26 +4464,214 @@ void GLI_vDisplayAllTransparentUnoptimizedMapElements(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern "C" GLI_SpecificPS2GL_Structure_* GLI_pstGetSpecificStructureFromEIT(GEO_tdstElementIndexedTriangles_* p_stEIT);
+extern "C" GLI_SpecificPS2GL_Structure_* GLI_vAllocateSpecificStructure(unsigned int NbMultiTextureMaterials, GEO_tdstElementIndexedTriangles_* p_stEIT);
+extern "C" void GLI_CalculateBoundingBoxForElement(GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_stMax);
+extern "C" float SpriteGenCalculateNorm(MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_stMax);
+extern "C" void GLI_vGetVertexPointersFromSDCStructureSpriteGens(SDC_VertexArrays_* pSDC, unsigned int iElement, float (**pVOrg)[4], float (**pUV1)[4], float (**pUnused1)[4], float (**pUnused2)[4], float (**pNormals)[4]);
+extern "C" void GrassFx_vAddEITToDisplay(GEO_tdstElementIndexedTriangles_* p_stEIT, SDC_VertexArrays_* pSDC);
+extern "C" void WaterFx_vAddEITToDisplay(GEO_tdstElementIndexedTriangles_* p_stEIT);
+extern "C" char* strupr(char* s);
+extern "C" char* strstr(const char* s1, const char* s2);
+extern "C" void* memcpy(void* dst, const void* src, size_t n);
+
+/* At this inline depth MWCC calls the vector operator= instead of expanding it. */
+inline void MTH4D_M_vCopyMatrix(MTH4D_tdstMatrix_* d, MTH4D_tdstMatrix_* s) { *d = *s; }
+
+inline void GLI_vAddTransparentSpriteGen(float (*CurrentMatrix)[4], GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, int LightMapU, float (*pV1)[4], float (*pU1)[4], float** pVT)
+{
+    if (GLI_g_NbTransparentSpriteGens < 200)
+    {
+        sceVu0CopyMatrix(GLI_g_TransparentSpriteGens[GLI_g_NbTransparentSpriteGens].CurrentMatrix, CurrentMatrix);
+        GLI_g_TransparentSpriteGens[GLI_g_NbTransparentSpriteGens].p_stEIT = p_stEIT;
+        GLI_g_TransparentSpriteGens[GLI_g_NbTransparentSpriteGens].pRLIs = pRLIs;
+        GLI_g_TransparentSpriteGens[GLI_g_NbTransparentSpriteGens].LightMapU = LightMapU;
+        GLI_g_TransparentSpriteGens[GLI_g_NbTransparentSpriteGens].pV1 = pV1;
+        GLI_g_TransparentSpriteGens[GLI_g_NbTransparentSpriteGens].pU1 = pU1;
+        GLI_g_TransparentSpriteGens[GLI_g_NbTransparentSpriteGens].Norme = GLI_g_SpriteGenNorme;
+        GLI_g_TransparentSpriteGens[GLI_g_NbTransparentSpriteGens].pVT = pVT;
+        MTH4D_M_vCopyMatrix(&GLI_g_TransparentSpriteGens[GLI_g_NbTransparentSpriteGens].Matrix, &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
+        GLI_g_NbTransparentSpriteGens++;
+    }
+}
+
+inline void GT3_vAddReflection(GEO_tdstElementIndexedTriangles_* p_stEIT, SDC_VertexArrays_* pSDC, unsigned int iElement, unsigned int ReflectionType, MTH4D_tdstMatrix_* pMatrix)
+{
+    if (GLI_g_NbGT3_Reflections < 256)
+    {
+        GLI_g_GT3_Reflections[GLI_g_NbGT3_Reflections].ReflectionType = ReflectionType;
+        GLI_g_GT3_Reflections[GLI_g_NbGT3_Reflections].p_stEIT = p_stEIT;
+        GLI_g_GT3_Reflections[GLI_g_NbGT3_Reflections].pSDC = pSDC;
+        GLI_g_GT3_Reflections[GLI_g_NbGT3_Reflections].iElement = iElement;
+        memcpy(GLI_g_GT3_Reflections[GLI_g_NbGT3_Reflections].Matrix, pMatrix, sizeof(GLI_g_GT3_Reflections[0].Matrix));
+        GLI_g_NbGT3_Reflections++;
+    }
+}
+
 void GLI_c_DrawUnoptimizedMap(GEO_tdstGeometricObject_* pObj)
 {
-    GLI_tdstTexture_* p_stTexture;
-    GLI_SpecificPS2GL_Structure_* pSpecif;
-    GEO_tdstElementIndexedTriangles_* p_stEIT;
-    SDC_VertexArrays_* pSDC;
-    unsigned int NbStages;
-    float CurrentMatrix[4][4];
-    float (*pUsedUV)[4];
-    unsigned int bUsingStrips;
-    unsigned int OrgNbStages;
-    unsigned int NbVertices;
-    unsigned int stage;
-    float (*pColors)[4];
-    float (*pUVChrome)[4];
-    float (*pUV2)[4];
-    float (*pUV1)[4];
-    float (*pVOrg)[4];
     unsigned int iElement;
-    /* TODO: decompile from asm/... */
+    float (*pVOrg)[4] __attribute__((aligned(16)));
+    float (*pUV1)[4] __attribute__((aligned(16)));
+    float (*pUV2)[4] __attribute__((aligned(16)));
+    float (*pUVChrome)[4] __attribute__((aligned(16)));
+    float (*pColors)[4] __attribute__((aligned(16)));
+    unsigned int stage;
+    unsigned int NbVertices;
+    unsigned int OrgNbStages;
+    unsigned int bUsingStrips;
+    float (*pUsedUV)[4];
+    float CurrentMatrix[4][4];
+    unsigned int NbStages = 1;
+    SDC_VertexArrays_* pSDC;
+    GEO_tdstElementIndexedTriangles_* p_stEIT;
+    GLI_SpecificPS2GL_Structure_* pSpecif;
+    GLI_tdstTexture_* p_stTexture;
+
+    pSDC = pObj->pSDC;
+
+    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x341;
+    g_PS2glContext.nLightBits &= ~0x400;
+
+    GLI_vInitGLProjectionMatrix();
+
+    for (iElement = 0; iElement < pObj->xNbElements; iElement++)
+    {
+        if (pObj->d_xListOfElementsTypes[iElement] == 1)
+        {
+            p_stEIT = pObj->d_stListOfElements[iElement];
+
+            if (p_stEIT->hVisualMaterial && (p_stEIT->hVisualMaterial->lMaterialAdditionnalType & 2))
+            {
+                if (SCT_g_DrawingMirrored)
+                    return;
+
+                if ((pSpecif = GLI_pstGetSpecificStructureFromEIT(p_stEIT)) == NULL)
+                    pSpecif = GLI_vAllocateSpecificStructure(NbStages, p_stEIT);
+
+                if (!pSpecif->BoundingBoxValid)
+                {
+                    GLI_CalculateBoundingBoxForElement(p_stEIT, &pSpecif->stMin, &pSpecif->stMax);
+                    pSpecif->BoundingBoxValid = 1;
+                }
+
+                GLI_g_SpriteGenNorme = SpriteGenCalculateNorm(&pSpecif->stMin, &pSpecif->stMax);
+
+                if (pSDC->pbIsTransparent[iElement])
+                {
+                    PS2_M_vMulMatrixColumnsByVector(GLI_g_NegVect, (float (*)[4])&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix, CurrentMatrix); CurrentMatrix[3][3] = 1.0f;
+                    GLI_vGetVertexPointersFromSDCStructureSpriteGens(pSDC, iElement, &pVOrg, &pUV1, &pUV2, &pUVChrome, &pColors);
+                    GLI_vAddTransparentSpriteGen(CurrentMatrix, p_stEIT, (ISI_tdstColor_*)g_p_stRawRLIsForThisObject, g_p_stLightMapUForNextObjectToDraw, pVOrg, pUV1, (float**)pObj->d_dfVertexTransparency);
+                }
+                else
+                {
+                    PS2glMatrixMode(0x1700);
+                    PS2_M_vMulMatrixColumnsByVector(GLI_g_NegVect, (float (*)[4])&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix, CurrentMatrix); CurrentMatrix[3][3] = 1.0f;
+                    PS2glLoadMatrixf(&CurrentMatrix[0][0]);
+                    GLI_vGetVertexPointersFromSDCStructureSpriteGens(pSDC, iElement, &pVOrg, &pUV1, &pUV2, &pUVChrome, &pColors);
+                    GLI_vSendEITToSpriteGeneratorNew(p_stEIT, (ISI_tdstColor_*)g_p_stRawRLIsForThisObject, (float*)g_p_stLightMapUForNextObjectToDraw, pVOrg, pUV1, (float**)pObj->d_dfVertexTransparency);
+                }
+                return;
+            }
+
+            if ((pSDC->OptType & 0xf) == 4)
+            {
+                NbVertices = *(unsigned int*)pSDC->pArrayOfVertexArrays[iElement];
+                bUsingStrips = 1;
+            }
+            else
+            {
+                NbVertices = 3 * pSDC->pNbTrianglesPerElement[iElement];
+                bUsingStrips = 0;
+            }
+
+            GLI_vGetVertexPointersFromSDCStructure(pSDC, iElement, &pVOrg, &pUV1, &pUV2, &pUVChrome, &pColors);
+
+            if (pSDC->pArrayOfMaterials[iElement] && pSDC->pArrayOfMaterials[iElement]->ulNbTextureStages)
+                NbStages = pSDC->pArrayOfMaterials[iElement]->ulNbTextureStages;
+            else
+                NbStages = 0;
+            OrgNbStages = NbStages;
+            if (NbStages == 0)
+                NbStages++;
+
+            for (stage = 0; stage < NbStages; stage++)
+            {
+                if (OrgNbStages)
+                {
+                    switch (p_stEIT->hVisualMaterial->a_stMultiMaterial[stage].c_UVSource)
+                    {
+                    case 0: pUsedUV = pUV1; break;
+                    case 1: pUsedUV = pUV2; break;
+                    case 4: pUsedUV = pUVChrome; break;
+                    }
+                }
+                else
+                {
+                    pUsedUV = pUV1;
+                }
+
+                if (p_stEIT->hVisualMaterial)
+                {
+                    p_stTexture = p_stEIT->hVisualMaterial->ulNbTextureStages ? p_stEIT->hVisualMaterial->a_stMultiMaterial[stage].pst_Texture : p_stEIT->hVisualMaterial->p_stTexture;
+                    if (p_stTexture)
+                    {
+                        strupr(p_stTexture->a255_cFileName);
+                        if (strstr(p_stTexture->a255_cFileName, "_REFLECT1"))
+                        {
+                            GT3_vAddReflection(p_stEIT, pSDC, iElement, 1, &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
+                            return;
+                        }
+                        else if (strstr(p_stTexture->a255_cFileName, "_REFLECT2"))
+                        {
+                            GT3_vAddReflection(p_stEIT, pSDC, iElement, 2, &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
+                            return;
+                        }
+                        else if (strstr(p_stTexture->a255_cFileName, "_HEATFX"))
+                        {
+                            return;
+                        }
+                        else if (strstr(p_stTexture->a255_cFileName, "GRASSFX"))
+                        {
+                            GrassFx_vAddEITToDisplay(p_stEIT, pSDC);
+                            return;
+                        }
+                        else if (strstr(p_stTexture->a255_cFileName, "WATERFX"))
+                        {
+                            WaterFx_vAddEITToDisplay(p_stEIT);
+                            return;
+                        }
+                    }
+                }
+
+                if (pSDC->pbIsTransparent[iElement])
+                {
+                    GLI_vRegisterUnoptimizedMapTransparentElements(NbVertices, stage, &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix.stCol_0.xX, pSDC->pArrayOfMaterials[iElement], (float*)pColors, (float*)pUsedUV, (float*)pVOrg, bUsingStrips);
+                }
+                else
+                {
+                    GlobalAlphaVal = GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
+                    GLI_g_CurrentStage = stage;
+                    GLI_g_LastCyclingMode = 0xff;
+                    GLI_DRV_SendMaterialToViewport(pSDC->pArrayOfMaterials[iElement]);
+                    impPS2glColorPointer(NbVertices, 0x1406, -2, pColors);
+                    PS2glTexCoordPointer(NbVertices, 0x1406, -2, pUsedUV);
+                    PS2glVertexPointer(NbVertices, 0x1406, -2, pVOrg);
+                    PS2glMatrixMode(0x1700);
+                    PS2glLoadMatrixf(&((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix.stCol_0.xX);
+                    GLI_AddNormalInterpolation(&((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
+                    if (bUsingStrips)
+                        PS2glDrawArrays(5, 0, NbVertices);
+                    else
+                        PS2glDrawArrays(4, 0, NbVertices);
+                }
+            }
+            /* Retail increments twice after a drawn element (addiu s8 at +0x800 and +0x808). */
+            iElement++;
+        }
+    }
+
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
 }
 
 /* Not original source, needs cleaning up: 16-byte vertex-pointer slots (see SDLCheap.cpp CHEAP_UpdateDeformation). */
@@ -4809,33 +5256,355 @@ void GLI_vFreeAllSinusCopies(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern "C" void GLI_vGetVertexPointersFromSDCStructureForSinus(SDC_VertexArrays_* pSDC, unsigned int iElement, float (**pVOrg)[4], float** pVTSinus);
+extern "C" float PS2_dl_cosf(float x);
+extern "C" void* memcpy(void* dst, const void* src, size_t n);
+
+inline _Sinus_Copy_* GLI_pFindSinusCopy(float (*pVDest)[4])
+{
+    unsigned int i;
+
+    for (i = 0; i < GLI_G_NB_SINUS_COPIES; i++)
+    {
+        if (GLI_G_SINUS_COPIES[i].pVDest == pVDest)
+            return &GLI_G_SINUS_COPIES[i];
+    }
+    return NULL;
+}
+
+inline float (*GLI_pGetSinusCopy(float (*pVDest)[4], unsigned int NbVertices))[4]
+{
+    _Sinus_Copy_* p;
+
+    p = GLI_pFindSinusCopy(pVDest);
+    if (p)
+        return p->pVCopy;
+    if (GLI_G_NB_SINUS_COPIES >= 500)
+        return NULL;
+    p = &GLI_G_SINUS_COPIES[GLI_G_NB_SINUS_COPIES++];
+    p->pVDest = pVDest;
+    p->pVCopy = (float (*)[4])((void* (*)(unsigned int))PS2glAllocator64)(NbVertices * 16);
+    if (p->pVCopy == NULL)
+    {
+        GLI_G_NB_SINUS_COPIES--;
+        return NULL;
+    }
+    memcpy(p->pVCopy, p->pVDest, NbVertices * 16);
+    return p->pVCopy;
+}
+
+inline char GLI_cGetUVSource(anon_0* p)
+{
+    if (p)
+        return p->c_UVSource;
+    return 0;
+}
+
 void GLI_vProcessSinusEffectOnObject(GEO_tdstGeometricObject_* pObj)
 {
-    float (*Temp)[4];
-    float fFreq;
-    float Mulz[4];
-    float Muly[4];
-    float Mulx[4];
-    float Freq[4];
-    unsigned int i;
-    float (*pColors)[4];
-    float (*pUVChrome)[4];
-    float (*pUV2)[4];
-    float (*pUV1)[4];
-    float (*pVOrg)[4];
-    float (*DestSin)[4];
-    unsigned int* param0;
-    float* sintable;
-    float Amp[4];
-    float (*pVTemp)[4];
-    float* pVT;
-    unsigned int stage;
-    unsigned int NbVertices;
-    unsigned int iElement;
-    float (*pVDest)[4];
-    float (*pVCopy)[4];
     SDC_VertexArrays_* pSDC;
-    /* TODO: decompile from asm/... */
+    float (*pVCopy)[4];
+    float (*pVDest)[4];
+    unsigned int iElement;
+    unsigned int NbVertices;
+    unsigned int stage;
+    float* pVT = NULL;
+    float (*pVTemp)[4] __attribute__((aligned(16)));
+    unsigned int i;
+    float Freq[4];
+    float Amp[4];
+    float Mulx[4];
+    float Muly[4];
+    float Mulz[4];
+    float* sintable;
+    unsigned int* pInt;
+    float (*DestSin)[4];
+
+    pSDC = pObj->pSDC;
+
+    for (iElement = 0; iElement < pSDC->NbElements; iElement++)
+    {
+        pVDest = (float (*)[4])pSDC->pArrayOfVertexArrays[iElement];
+        if ((pSDC->OptType & 0xF) == 5)
+        {
+            NbVertices = *(unsigned int*)pVDest;
+            pVDest++;
+        }
+        else
+        {
+            NbVertices = pSDC->pNbTrianglesPerElement[iElement] * 3;
+        }
+
+        if (pObj->bVTForSinus)
+        {
+            GLI_vGetVertexPointersFromSDCStructureForSinus(pSDC, iElement, &pVTemp, &pVT);
+        }
+
+        pVCopy = GLI_pGetSinusCopy(pVDest, NbVertices);
+        if (pVCopy)
+        {
+            float* pMulx;
+            float* pMuly;
+            float* pMulz;
+            float* pFreq;
+            float* pAmp;
+
+            sintable = a64_fSinTable;
+            pInt = (unsigned int*)0x70000000;
+            DestSin = (float (*)[4])0x70000010;
+
+            Freq[0] = GLI_fF2pow24 + a3_xSinEffectBaseMesh[0];
+            Freq[1] = GLI_fF2pow24 + a3_xSinEffectBaseMesh[1];
+            Freq[2] = GLI_fF2pow24 + a3_xSinEffectBaseMesh[2];
+            Freq[3] = 0.0f;
+
+            Amp[0] = stSinEffectAmp.xX;
+            Amp[1] = stSinEffectAmp.xY;
+            Amp[2] = stSinEffectAmp.xZ;
+            Amp[3] = 1.0f;
+
+            Mulx[0] = 0.0f;
+            Mulx[1] = g_xSinusSizeMuly;
+            Mulx[2] = g_xSinusSizeMulz;
+            Mulx[3] = 0.0f;
+
+            Muly[0] = g_xSinusSizeMulx;
+            Muly[1] = 0.0f;
+            Muly[2] = g_xSinusSizeMulz;
+            Muly[3] = 0.0f;
+
+            Mulz[0] = g_xSinusSizeMulx;
+            Mulz[1] = g_xSinusSizeMuly;
+            Mulz[2] = 0.0f;
+            Mulz[3] = 0.0f;
+
+            DestSin[0][3] = 0.0f;
+
+            pMulx = Mulx;
+            pMuly = Muly;
+            pMulz = Mulz;
+            pFreq = Freq;
+            pAmp = Amp;
+
+            asm
+            {
+                lqc2 vf2, 0x0(pMulx)
+                lqc2 vf3, 0x0(pMuly)
+                lqc2 vf4, 0x0(pMulz)
+                lqc2 vf15, 0x0(pFreq)
+                lqc2 vf18, 0x0(pAmp)
+                vsub.xyzw vf16, vf0, vf0
+            }
+
+            if (pVT)
+            {
+                while (NbVertices)
+                {
+                    asm
+                    {
+                        lqc2 vf1, 0x0(pVCopy)
+                        vmul.xyz vf5, vf2, vf1
+                        vmul.xyz vf6, vf3, vf1
+                        vmul.xyz vf7, vf4, vf1
+
+                        vaddy.x vf5, vf5, vf5y
+                        vaddy.x vf6, vf6, vf6y
+                        vaddy.x vf7, vf7, vf7y
+
+                        vaddz.x vf5, vf5, vf5z
+                        vaddz.x vf6, vf6, vf6z
+                        vaddz.x vf7, vf7, vf7z
+
+                        vaddx.x vf16, vf0, vf5x
+                        vaddx.y vf16, vf0, vf6x
+                        vaddx.z vf16, vf0, vf7x
+
+                        vadd.xyz vf16, vf16, vf15
+                        sqc2 vf16, 0x0(pInt)
+                    }
+
+                    DestSin[0][0] = *pVT * sintable[pInt[0] & 0x1FF];
+                    DestSin[0][1] = *pVT * sintable[pInt[1] & 0x1FF];
+                    DestSin[0][2] = *pVT * sintable[pInt[2] & 0x1FF];
+
+                    pVT++;
+
+                    asm
+                    {
+                        lqc2 vf1, 0x0(DestSin)
+                        lqc2 vf19, 0x0(pVCopy)
+
+                        vmul.xyzw vf1, vf1, vf18
+                        vadd.xyz vf19, vf19, vf1
+                        sqc2 vf19, 0x0(pVDest)
+                    }
+
+                    pVCopy++;
+                    NbVertices--;
+                    pVDest++;
+                }
+            }
+            else
+            {
+                while (NbVertices)
+                {
+                    asm
+                    {
+                        lqc2 vf1, 0x0(pVCopy)
+                        vmul.xyz vf5, vf2, vf1
+                        vmul.xyz vf6, vf3, vf1
+                        vmul.xyz vf7, vf4, vf1
+
+                        vaddy.x vf5, vf5, vf5y
+                        vaddy.x vf6, vf6, vf6y
+                        vaddy.x vf7, vf7, vf7y
+
+                        vaddz.x vf5, vf5, vf5z
+                        vaddz.x vf6, vf6, vf6z
+                        vaddz.x vf7, vf7, vf7z
+
+                        vaddx.x vf16, vf0, vf5x
+                        vaddx.y vf16, vf0, vf6x
+                        vaddx.z vf16, vf0, vf7x
+
+                        vadd.xyz vf16, vf16, vf15
+                        sqc2 vf16, 0x0(pInt)
+                    }
+
+                    DestSin[0][0] = sintable[pInt[0] & 0x1FF];
+                    DestSin[0][1] = sintable[pInt[1] & 0x1FF];
+                    DestSin[0][2] = sintable[pInt[2] & 0x1FF];
+
+                    asm
+                    {
+                        lqc2 vf1, 0x0(DestSin)
+                        lqc2 vf19, 0x0(pVCopy)
+
+                        vmul.xyzw vf1, vf1, vf18
+                        vadd.xyz vf19, vf19, vf1
+                        sqc2 vf19, 0x0(pVDest)
+                    }
+
+                    pVCopy++;
+                    NbVertices--;
+                    pVDest++;
+                }
+            }
+        }
+
+        for (stage = 0; stage < pSDC->pArrayOfMaterials[iElement]->ulNbTextureStages; stage++)
+        {
+            if (GLI_cGetUVSource(&pSDC->pArrayOfMaterials[iElement]->a_stMultiMaterial[stage]) == 4)
+            {
+                float (*pVOrg)[4] __attribute__((aligned(16)));
+                float (*pUV1)[4] __attribute__((aligned(16)));
+                float (*pUV2)[4] __attribute__((aligned(16)));
+                float (*pUVChrome)[4] __attribute__((aligned(16)));
+                float (*pColors)[4] __attribute__((aligned(16)));
+                unsigned int i;
+                float Freq[4];
+                float Mulx[4];
+                float Muly[4];
+                float Mulz[4];
+                float fFreq;
+                float (*Temp)[4];
+                float* pMulx;
+                float* pMuly;
+                float* pMulz;
+                float* pFreq;
+
+                GLI_vGetVertexPointersFromSDCStructure(pSDC, iElement, &pVOrg, &pUV1, &pUV2, &pUVChrome, &pColors);
+
+                pVDest = (float (*)[4])pSDC->pArrayOfVertexArrays[iElement];
+                if ((pSDC->OptType & 0xF) == 5)
+                {
+                    NbVertices = *(unsigned int*)pVDest;
+                    pVDest++;
+                }
+                else
+                {
+                    NbVertices = pSDC->pNbTrianglesPerElement[iElement] * 3;
+                }
+
+                pVCopy = GLI_pGetSinusCopy(pVDest, NbVertices);
+                if (pVCopy)
+                {
+                    Temp = (float (*)[4])0x70000000;
+
+                    fFreq = g_ffFrameTime * GlobalMul;
+                    fFreq -= 6.2831855f * (float)(int)(fFreq * 1.5707964f);
+
+                    Freq[0] = fFreq;
+                    Freq[1] = fFreq;
+                    Freq[2] = fFreq;
+                    Freq[3] = 0.0f;
+
+                    Mulx[0] = 0.0f;
+                    Mulx[1] = g_xSinusSizeMuly;
+                    Mulx[2] = g_xSinusSizeMulz;
+                    Mulx[3] = 0.0f;
+
+                    Muly[0] = g_xSinusSizeMulx;
+                    Muly[1] = 0.0f;
+                    Muly[2] = g_xSinusSizeMulz;
+                    Muly[3] = 0.0f;
+
+                    Mulz[0] = g_xSinusSizeMulx;
+                    Mulz[1] = g_xSinusSizeMuly;
+                    Mulz[2] = 0.0f;
+                    Mulz[3] = 0.0f;
+
+                    pMulx = Mulx;
+                    pMuly = Muly;
+                    pMulz = Mulz;
+                    pFreq = Freq;
+
+                    asm
+                    {
+                        lqc2 vf2, 0x0(pMulx)
+                        lqc2 vf3, 0x0(pMuly)
+                        lqc2 vf4, 0x0(pMulz)
+                        lqc2 vf15, 0x0(pFreq)
+                        vsub.xyzw vf16, vf0, vf0
+                    }
+
+                    while (NbVertices)
+                    {
+                        asm
+                        {
+                            lqc2 vf1, 0x0(pVCopy)
+                            vmul.xyz vf5, vf2, vf1
+                            vmul.xyz vf6, vf3, vf1
+                            vmul.xyz vf7, vf4, vf1
+
+                            vaddy.x vf5, vf5, vf5y
+                            vaddy.x vf6, vf6, vf6y
+                            vaddy.x vf7, vf7, vf7y
+
+                            vaddz.x vf5, vf5, vf5z
+                            vaddz.x vf6, vf6, vf6z
+                            vaddz.x vf7, vf7, vf7z
+
+                            vaddx.x vf16, vf0, vf5x
+                            vaddx.y vf16, vf0, vf6x
+                            vaddx.z vf16, vf0, vf7x
+
+                            vadd.xyz vf16, vf16, vf15
+                            sqc2 vf16, 0x0(Temp)
+                        }
+
+                        pUVChrome[0][0] = PS2_dl_cosf(Temp[0][0]);
+                        pUVChrome[0][1] = PS2_dl_cosf(Temp[0][1]);
+                        pUVChrome[0][2] = PS2_dl_cosf(Temp[0][2]);
+
+                        NbVertices--;
+                        pVCopy++;
+                        pUVChrome++;
+                    }
+                }
+            }
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 3394–3394 */

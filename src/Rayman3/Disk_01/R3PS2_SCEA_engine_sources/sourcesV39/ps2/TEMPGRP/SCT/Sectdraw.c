@@ -1467,7 +1467,7 @@ void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositio
     GLI_vResetTableOfActiveLightsForChar(1);
     xNbLights = 0;
     SECT_fn_vSendFogToViewport(_p_stVpt, _hSprObjSector);
-    if ((_lDrawMask & 0x8000) && (_hSprObjSector->lDrawModeMask & 0x8000))
+    if (((unsigned int)_lDrawMask & 0x8000) && (_hSprObjSector->lDrawModeMask & 0x8000))
     {
         SECT_tdstSector_* hLightSector = _hSprObjSector->hLinkedObject.p_stSector;
         hStaticLightsElement = hLightSector->stListOfStaticLights.hFirstElementOpt;

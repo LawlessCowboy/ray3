@@ -890,16 +890,15 @@ void impPS2glDepthRange(double zNear, double zFar);
  */
 void PS2glGenRotationMatrix(float angle, float x, float y, float z, float (*m)[4])
 {
-    float mag;
-    float s;
-    float c;
-    float xs;
-    float ys;
-    float zs;
+    float rad;
     float one_c;
+    float c;
+    float s;
+    float mag;
 
-    s = sinf(angle * 0.017453292f);
-    c = cosf(angle * 0.017453292f);
+    rad = angle * 0.017453292f;
+    s = sinf(rad);
+    c = cosf(rad);
     mag = x * x + y * y + z * z;
     mag = PS2glSqrt(mag);
     if (mag == 0.0f)
@@ -907,21 +906,21 @@ void PS2glGenRotationMatrix(float angle, float x, float y, float z, float (*m)[4
         memcpy(m, matIdentity, 64);
         return;
     }
-    xs = x / mag;
-    ys = y / mag;
-    zs = z / mag;
+    x = x / mag;
+    y = y / mag;
+    z = z / mag;
     one_c = 1.0f - c;
-    m[0][0] = c + xs * xs * one_c;
-    m[1][0] = xs * ys * one_c - zs * s;
-    m[2][0] = zs * xs * one_c + ys * s;
+    m[0][0] = c + x * x * one_c;
+    m[1][0] = x * y * one_c - z * s;
+    m[2][0] = z * x * one_c + y * s;
     m[3][0] = 0.0f;
-    m[0][1] = xs * ys * one_c + zs * s;
-    m[1][1] = c + ys * ys * one_c;
-    m[2][1] = ys * zs * one_c - xs * s;
+    m[0][1] = x * y * one_c + z * s;
+    m[1][1] = c + y * y * one_c;
+    m[2][1] = y * z * one_c - x * s;
     m[3][1] = 0.0f;
-    m[0][2] = zs * xs * one_c - ys * s;
-    m[1][2] = ys * zs * one_c + xs * s;
-    m[2][2] = c + zs * zs * one_c;
+    m[0][2] = z * x * one_c - y * s;
+    m[1][2] = y * z * one_c + x * s;
+    m[2][2] = c + z * z * one_c;
     m[3][2] = 0.0f;
     m[0][3] = 0.0f;
     m[1][3] = 0.0f;
@@ -1430,68 +1429,62 @@ void impPS2glFrustum(double left, double right, double bottom, double top, doubl
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+typedef struct { __int128 q[4]; } M4Q;
+
 void PS2glBoundingSphereParameters(float fov, float aspect, float zNear, float zFar, float zNearTolerantCulling, float zFarTolerantCulling)
 {
     float fTemp;
-    float fFovX;
-    int iWindowHeight;
     int iWindowWidth;
-    float mGuardBandNormal[4][4];
+    int iWindowHeight;
     float mFrustumNormal[4][4];
+    float mGuardBandNormal[4][4];
     float fAngle;
     float fAngle2;
 
-    fFovX = (3.1415927f * fov) / 360.0f;
+    fov = (3.1415927f * fov) / 360.0f;
     iWindowWidth = g_stBufferInfo.iScreenWidth;
     iWindowHeight = g_stBufferInfo.iScreenHeight;
     if (g_stBufferInfo.bPlainBufferMode == 0 && iWindowHeight >= 0x1C0)
         iWindowHeight >>= 1;
-    fTemp = tanf(fFovX);
+    fTemp = tanf(fov);
     fAngle = atanf(aspect * fTemp);
     mFrustumNormal[0][0] = cosf(fAngle);
-    mFrustumNormal[0][1] = -cosf(fAngle);
-    mFrustumNormal[0][2] = 0.0f;
-    mFrustumNormal[0][3] = 0.0f;
     mFrustumNormal[1][0] = 0.0f;
-    mFrustumNormal[1][1] = 0.0f;
-    mFrustumNormal[1][2] = cosf(fFovX);
-    mFrustumNormal[1][3] = -cosf(fFovX);
     mFrustumNormal[2][0] = -sinf(fAngle);
-    mFrustumNormal[2][1] = -sinf(fAngle);
-    mFrustumNormal[2][2] = -sinf(fFovX);
-    mFrustumNormal[2][3] = -sinf(fFovX);
     mFrustumNormal[3][0] = 0.0f;
+    mFrustumNormal[0][1] = -mFrustumNormal[0][0];
+    mFrustumNormal[1][1] = 0.0f;
+    mFrustumNormal[2][1] = mFrustumNormal[2][0];
     mFrustumNormal[3][1] = 0.0f;
+    mFrustumNormal[0][2] = 0.0f;
+    mFrustumNormal[1][2] = cosf(fov);
+    mFrustumNormal[2][2] = -sinf(fov);
     mFrustumNormal[3][2] = 0.0f;
+    mFrustumNormal[0][3] = 0.0f;
+    mFrustumNormal[1][3] = -mFrustumNormal[1][2];
+    mFrustumNormal[2][3] = mFrustumNormal[2][2];
     mFrustumNormal[3][3] = 0.0f;
-    fTemp = fTemp * 4096.0f;
+    fTemp *= 4096.0f;
     fAngle = atanf(fTemp / (float)iWindowHeight);
-    fTemp = fTemp * aspect;
-    fAngle2 = atanf(fTemp / (float)iWindowWidth);
+    fAngle2 = atanf(fTemp * aspect / (float)iWindowWidth);
     mGuardBandNormal[0][0] = cosf(fAngle2);
-    mGuardBandNormal[0][1] = -cosf(fAngle2);
-    mGuardBandNormal[0][2] = 0.0f;
-    mGuardBandNormal[0][3] = 0.0f;
     mGuardBandNormal[1][0] = 0.0f;
-    mGuardBandNormal[1][1] = 0.0f;
-    mGuardBandNormal[1][2] = cosf(fAngle);
-    mGuardBandNormal[1][3] = -cosf(fAngle);
     mGuardBandNormal[2][0] = -sinf(fAngle2);
-    mGuardBandNormal[2][1] = -sinf(fAngle2);
-    mGuardBandNormal[2][2] = -sinf(fAngle);
-    mGuardBandNormal[2][3] = -sinf(fAngle);
     mGuardBandNormal[3][0] = 0.0f;
+    mGuardBandNormal[0][1] = -mGuardBandNormal[0][0];
+    mGuardBandNormal[1][1] = 0.0f;
+    mGuardBandNormal[2][1] = mGuardBandNormal[2][0];
     mGuardBandNormal[3][1] = 0.0f;
+    mGuardBandNormal[0][2] = 0.0f;
+    mGuardBandNormal[1][2] = cosf(fAngle);
+    mGuardBandNormal[2][2] = -sinf(fAngle);
     mGuardBandNormal[3][2] = 0.0f;
+    mGuardBandNormal[0][3] = 0.0f;
+    mGuardBandNormal[1][3] = -mGuardBandNormal[1][2];
+    mGuardBandNormal[2][3] = mGuardBandNormal[2][2];
     mGuardBandNormal[3][3] = 0.0f;
-    ((__int128*)g_PS2glContext.mFrustumNormal)[0] = ((__int128*)mFrustumNormal)[0];
-    ((__int128*)g_PS2glContext.mFrustumNormal)[1] = ((__int128*)mFrustumNormal)[1];
-    ((__int128*)g_PS2glContext.mFrustumNormal)[2] = ((__int128*)mFrustumNormal)[2];
-    ((__int128*)g_PS2glContext.mFrustumNormal)[3] = ((__int128*)mFrustumNormal)[3];
-    ((__int128*)g_PS2glContext.mGuardBandNormal)[0] = ((__int128*)mGuardBandNormal)[0];
-    ((__int128*)g_PS2glContext.mGuardBandNormal)[1] = ((__int128*)mGuardBandNormal)[1];
-    ((__int128*)g_PS2glContext.mGuardBandNormal)[2] = ((__int128*)mGuardBandNormal)[2];
-    ((__int128*)g_PS2glContext.mGuardBandNormal)[3] = ((__int128*)mGuardBandNormal)[3];
+    *(M4Q*)g_PS2glContext.mFrustumNormal = *(M4Q*)mFrustumNormal;
+    *(M4Q*)g_PS2glContext.mGuardBandNormal = *(M4Q*)mGuardBandNormal;
     g_PS2glContext.vZNearFar[0] = zNear;
     g_PS2glContext.vZNearFar[1] = zFar;
     g_PS2glContext.vZNearFar[2] = zNearTolerantCulling;
@@ -1792,16 +1785,82 @@ void impPS2glDepthRange(double zNear, double zFar)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+void* (*PS2glAllocator64)(unsigned int);
+void* memset(void*, int, unsigned int);
+int printf(const char*, ...);
+void gifSetTag(anon_0* pTag, unsigned short nLoop, unsigned char EOP, unsigned char PRE, unsigned short PRIM, unsigned short FLG, unsigned char nReg, unsigned char* pRegs);
+void InitVU1Package(tagGLcontext* pCtx);
+typedef struct { float m[4][4]; } __attribute__((aligned(16))) PS2glMatrix;
+
 void PS2glInitContext(tagGLcontext* pCtx)
 {
+    static tagGLcontext theDefaultContext;
+    static tag_GLlight theDefaultLight;
+    static float theLight0Diffuse[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+    static float theLight0Specular[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+    static tag_GLmaterial theDefaultMaterial;
+    /* Not original source: retail keeps this 4-byte static in .data (lui/%lo);
+     * -sdatathreshold 8 would put it in .sdata, so force the section. */
+    static tagGLtexblock theDefaultTexBlock __attribute__((section(".data"))) = { 0x3ff, 0, 604 };
+    static unsigned char regs[1];
     tagGsSetTex* pstGsSetTex;
     int I;
-    unsigned char regs[1];
-    tagGLtexblock theDefaultTexBlock;
-    tag_GLmaterial theDefaultMaterial;
-    float theLight0Specular[4];
-    float theLight0Diffuse[4];
-    tag_GLlight theDefaultLight;
-    tagGLcontext theDefaultContext;
-    /* TODO: decompile from asm/... */
+
+    *pCtx = theDefaultContext;
+    pCtx->ListPool.nFreeIndex = 1;
+    pCtx->clut = (int)PS2glAllocator64(0x400);
+    memset((void*)pCtx->clut, 0xff, 0x400);
+    for (I = 0; I < 8; I++)
+        pCtx->Lights[I] = theDefaultLight;
+    *(__int128*)pCtx->Lights[0].vDiffuse = *(__int128*)theLight0Diffuse;
+    *(__int128*)pCtx->Lights[0].vSpecular = *(__int128*)theLight0Specular;
+    pCtx->Materials[0] = theDefaultMaterial;
+    pCtx->Materials[1] = theDefaultMaterial;
+    for (I = 0; I < 2; I++)
+        *(PS2glMatrix*)pCtx->TextureMatrix[I] = *(PS2glMatrix*)matIdentity;
+    pCtx->aTexName[0].bAllocated = 1;
+    for (I = 0; I < 604; I++)
+        pCtx->aBlockMap[I] = theDefaultTexBlock;
+    pCtx->pCurTexture = &pCtx->TextureSet[0];
+    pCtx->pstCurGsSetTex = &pCtx->astGsSetTex[0];
+    pCtx->pCurMatrix = &pCtx->ModelViewMatrix;
+    pCtx->pCurStack = pCtx->ModelViewStack;
+    pCtx->piCurStackDepth = (int)&pCtx->nModelViewStackDepth;
+    pCtx->pvcurTextCoord = pCtx->vacurTexCoords;
+    pCtx->pvlistTexCoord = pCtx->valistTexCoords;
+    pCtx->pvRasterTexCoord = pCtx->RasterMultiTexCoords;
+    pCtx->pvcurColor = pCtx->vacurColor;
+    pCtx->pvlistColor = pCtx->valistColor;
+    pCtx->pTextureMatrix = pCtx->TextureMatrix;
+    pCtx->pnTextureStackDepth = (int)pCtx->nTextureStackDepths;
+    pCtx->pTextureStack = pCtx->TextureStacks[0];
+    memset(&pCtx->stGsLoadImage, 0, 0x50);
+    gifSetTag(&pCtx->stGsLoadImage.gifTag, 4, 1, 0, 0, 0, 1, regs);
+    pCtx->stGsLoadImage.bitbltbufaddr = 0x50;
+    pCtx->stGsLoadImage.trxposaddr = 0x51;
+    pCtx->stGsLoadImage.trxregaddr = 0x52;
+    pCtx->stGsLoadImage.trxdiraddr = 0x53;
+    for (I = 0; I < 2; I++)
+    {
+        pstGsSetTex = &pCtx->astGsSetTex[I];
+        memset(pstGsSetTex, 0, 0x70);
+        gifSetTag(&pstGsSetTex->gifTag, 6, 1, 0, 0, 0, 1, regs);
+        pstGsSetTex->texflushaddr = 0x3f;
+        pstGsSetTex->tex0addr = I == 0 ? 6 : 7;
+        pstGsSetTex->tex1addr = I == 0 ? 0x14 : 0x15;
+        pstGsSetTex->miptbp1addr = I == 0 ? 0x34 : 0x35;
+        pstGsSetTex->miptbp2addr = I == 0 ? 0x36 : 0x37;
+        pstGsSetTex->clampaddr = I == 0 ? 8 : 9;
+    }
+    InitVU1Package(pCtx);
+    *(unsigned char*)pCtx->pbFogging = (pCtx->nEnableBits & 0x80) ? 1 : 0;
+    *(unsigned char*)pCtx->pbNormalize = (pCtx->nLightBits & 0x100) ? 1 : 0;
+    *(int*)pCtx->pnColorMatMasks = 0x2c;
+    pCtx->pVBuf = pCtx->pVBuf0;
+    pCtx->pNBuf = pCtx->pNBuf0;
+    pCtx->pCBuf = pCtx->pCBuf0;
+    pCtx->pTBuf = pCtx->pTBuf0;
+    pCtx->pCBuf_b = pCtx->pCBuf0_b;
+    pCtx->pTBuf_b = pCtx->pTBuf0_b;
+    printf("\n\n");
 }

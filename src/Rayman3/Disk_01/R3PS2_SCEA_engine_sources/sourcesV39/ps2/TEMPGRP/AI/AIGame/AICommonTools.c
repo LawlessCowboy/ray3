@@ -3523,16 +3523,17 @@ float fn_xAngleVectorXOY(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* stVect
 {
     float xNorm;
     float xNorm2;
-    MTH3D_tdstVector_ vUtemp2;
     MTH3D_tdstVector_ vUtemp;
+    MTH3D_tdstVector_ vUtemp2;
     float xAngle;
     float xCos;
+    float xCross;
     vUtemp.xX = stVectorU->xX;
     vUtemp.xY = stVectorU->xY;
+    *(int*)&vUtemp2.xZ = 0;
     *(int*)&vUtemp.xZ = 0;
     vUtemp2.xX = stVectorV->xX;
     vUtemp2.xY = stVectorV->xY;
-    *(int*)&vUtemp2.xZ = 0;
     if (((vUtemp.xX == 0.0f) && (vUtemp.xY == 0.0f) && (vUtemp.xZ == 0.0f)) ||
         ((vUtemp2.xX == 0.0f) && (vUtemp2.xY == 0.0f) && (vUtemp2.xZ == 0.0f))) { return 0.0f; }
     MTH_SQR3_OF(xNorm, vUtemp);
@@ -3553,12 +3554,26 @@ float fn_xAngleVectorXOY(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* stVect
         vUtemp2.xY = xNorm2 * vUtemp2.xY;
         vUtemp2.xZ = xNorm2 * vUtemp2.xZ;
     }
-    MTH_DOT3_OF(xCos, vUtemp, vUtemp2);
+    {
+    float ay, az, by, bz, bx, ax;
+    bx = vUtemp2.xX;
+    ax = vUtemp.xX;
+    by = vUtemp2.xY;
+    ay = vUtemp.xY;
+    bz = vUtemp2.xZ;
+    az = vUtemp.xZ;
+    asm { mula.s ax, bx }
+    asm { madda.s ay, by }
+    asm { madd.s xCos, az, bz }
     if (xCos > 1.0f) { xCos = 1.0f; }
-    if (xCos < -1.0f) { xCos = -1.0f; }
+    else if (xCos < -1.0f) { xCos = -1.0f; }
     xAngle = acosf(xCos);
-    MTH_CROSS_Z_OF(xCos, vUtemp, vUtemp2);
-    if (xCos < 0.0f) { xAngle = -xAngle; }
+    ax = vUtemp.xX;
+    bx = vUtemp2.xX;
+    asm { mula.s ax, by }
+    asm { msub.s xCross, ay, bx }
+    }
+    if (xCross < 0.0f) { xAngle = -xAngle; }
     return xAngle;
 }
 

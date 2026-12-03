@@ -547,11 +547,28 @@ unsigned char COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(COL_tdstBoun
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+static inline unsigned char COL_fn_lHasDynamicType(COL_tdstGVForCollision_* p_stGV)
+{
+    COL_tdstCollideObject_* p_stObj = p_stGV->p_stDynamicColObj;
+    short lIndex;
+    for (lIndex = 0; lIndex < p_stObj->xNbElements; lIndex++)
+    {
+        switch (p_stObj->d_xListOfElementsTypes[lIndex])
+        {
+        case 1:
+        case 7:
+        case 8:
+            return 1;
+        }
+    }
+    return 0;
+}
+
 void COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(COL_tdstGVForCollision_* p_stGV)
 {
     short sType;
     short lIndex;
-    int lFound;
+    unsigned char lFound;
 
     MAT_fn_vSetIdentity(&p_stGV->stInvMatrix);
     MAT_fn_vSetIdentity(&p_stGV->stD2ST0TransformMatrix);
@@ -562,23 +579,9 @@ void COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(COL_tdstGVForCollision_* 
     MAT_fn_vCompose(&p_stGV->stD2ST0TransformMatrix, &p_stGV->stInvMatrix, p_stGV->p_stT0DynamicGeomObjMatrix);
     MAT_fn_vCompose(&p_stGV->stD2ST1TransformMatrix, &p_stGV->stInvMatrix, p_stGV->p_stT1DynamicGeomObjMatrix);
 
-    lIndex = 0;
-    lFound = 0;
-    while (lIndex < p_stGV->p_stDynamicColObj->xNbElements)
-    {
-        sType = p_stGV->p_stDynamicColObj->d_xListOfElementsTypes[lIndex];
-        if (sType != 8 && sType != 7 && sType != 1)
-        {
-            lIndex++;
-        }
-        else
-        {
-            lFound = 1;
-            break;
-        }
-    }
+    lFound = COL_fn_lHasDynamicType(p_stGV);
 
-    if (lFound == 0)
+    if (!lFound)
     {
         p_stGV->ulSelectedCollisionCases &= 0xFFFFFF0Fu;
         p_stGV->ulSelectedCollisionCases &= 0xFFFFFEFFu;

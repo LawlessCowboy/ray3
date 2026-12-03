@@ -871,7 +871,12 @@ tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso,
                 p_stResultOwnerPerso = p_SuperObjPerso;
             ucVectorId = p_stTree->uDummy.uParam.ucValue;
             p_stTree++;
-            stParam.uParam.stVectorValue = pstDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation;
+            {
+                MTH3D_tdstVector_* p = (MTH3D_tdstVector_*)&stParam.uParam;
+                p->xX = pstDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation.xX;
+                p->xY = pstDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation.xY;
+                p->xZ = pstDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation.xZ;
+            }
             stParam.eType = (tdeVariableType_)0x15;
             fn_ucSetDsgVar(ucVectorId, 0, p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam);
         } else {

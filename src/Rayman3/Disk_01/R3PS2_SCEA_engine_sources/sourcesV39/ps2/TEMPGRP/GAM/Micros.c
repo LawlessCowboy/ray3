@@ -1049,7 +1049,7 @@ DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_* h_Dynamic);
 int GMT_fn_hGetSoundMaterial(GMT_tdstGameMaterial_* h_Material);
 tdstMicro_* fn_hReturnHandleMicroFromIndex(int lIndex);
 HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGame);
-tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(HIE_tdstSuperObject_* h_Object);
+tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(void);
 HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(tdstNodeMainCharacter_* h_Node);
 tdstNodeMainCharacter_* MC_fn_hGetNextMainCharNode(tdstNodeMainCharacter_* h_Node);
 
@@ -1579,59 +1579,70 @@ int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId)
 void fn_s32ObjectTypeAnimationExtraCoef(int s32_ObjectId, _SND_tduRefEvt u_RefEvt, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
 {
     HIE_tdstSuperObject_* hParent;
-    int rTmpPan;
-    int rTmpVol;
-    int rTmpPitch;
-    MTH3D_tdstVector_ stVertex;
+    int rTmp;
+    union { MTH3D_tdstVector_ v; int i[3]; } stVertex;
     DNM_stDynamics* p_stDynamics;
     tdstEngineObject_* hObject;
-    float xSpeed;
-    float xValX;
-    float xValY;
-    float xValZ;
+    float xA;
+    float xB;
+    float xC;
+    float xZ;
+    float xY;
+    float xX;
 
-    hParent = (HIE_tdstSuperObject_*)s32_ObjectId;
-    while (hParent->ulTypeOfLinkedObject != 2) {
-        hParent = hParent->hFatherDyn;
-        if (hParent == NULL) {
-            break;
+    if (((HIE_tdstSuperObject_*)s32_ObjectId)->ulTypeOfLinkedObject != 2) {
+        s32_ObjectId = (int)((HIE_tdstSuperObject_*)s32_ObjectId)->hFatherDyn;
+        while (s32_ObjectId != 0 && ((HIE_tdstSuperObject_*)s32_ObjectId)->ulTypeOfLinkedObject != 2) {
+            s32_ObjectId = (int)((HIE_tdstSuperObject_*)s32_ObjectId)->hFatherDyn;
+        }
+        if (s32_ObjectId == 0) {
+            *pr_Pitch = 0;
+            *pr_Pan = 0;
+            *pr_Vol = 0;
+            return;
         }
     }
-    if (hParent == NULL) {
-        *pr_Pan = 0;
-        *pr_Vol = 0;
-        *pr_Pitch = 0;
-        return;
+    rTmp = 0;
+    while (pr_Pitch != NULL && rTmp == 0) {
+        hObject = ((HIE_tdstSuperObject_*)s32_ObjectId)->hLinkedObject.p_stCharacter;
+        if (hObject->h_Dynam == NULL) {
+            *pr_Pitch = 0;
+            break;
+        }
+        p_stDynamics = fn_p_stDynamGetDynamics(hObject->h_Dynam);
+        if (p_stDynamics == NULL) {
+            *pr_Pitch = 0;
+            break;
+        }
+        stVertex.i[0] = *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX;
+        stVertex.i[1] = *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY;
+        stVertex.i[2] = *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
+        xX = stVertex.v.xX;
+        xY = stVertex.v.xY;
+        xZ = stVertex.v.xZ;
+        MTH_SQR3_TO(xA, xX, xY, xZ);
+        asm { sqrt.s xA, xA }
+        MTH_SQR3_TO(xB, xX, xY, xZ);
+        asm { sqrt.s xB, xB }
+        MTH_SQR3_TO(xC, xX, xY, xZ);
+        asm { sqrt.s xC, xC }
+        rTmp = (int)((float)((int)xA << 16) + (xB - (float)(int)xC) * 65536.0f);
+        if (rTmp > 0xC80000) {
+            rTmp = 0xC80000;
+        } else if (rTmp < 0x1999) {
+            rTmp = 0x1999;
+        }
+        *pr_Pitch = rTmp >> 7;
     }
-    hObject = hParent->hLinkedObject.p_stCharacter;
-    if (hObject->h_Dynam == NULL) {
-        *pr_Pan = 0;
-        goto end;
+    rTmp = 0;
+    while (pr_Vol != NULL && rTmp == 0) {
+        rTmp = 0x10000;
+        *pr_Vol = rTmp;
     }
-    p_stDynamics = fn_p_stDynamGetDynamics(hObject->h_Dynam);
-    if (p_stDynamics == NULL) {
-        *pr_Pan = 0;
-        goto end;
-    }
-    stVertex.xX = p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX;
-    stVertex.xY = p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY;
-    stVertex.xZ = p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
-    xSpeed = 0.0f;
-    xValX = stVertex.xX;
-    xValY = stVertex.xY;
-    xValZ = stVertex.xZ;
-    MTH_SQR3_TO(xSpeed, xValX, xValY, xValZ);
-    rTmpPan = (int)(xSpeed * 65536.0f);
-    if (rTmpPan < 0x1999) {
-        rTmpPan = 0x1999;
-    }
-    *pr_Pan = rTmpPan >> 7;
-end:
-    if (*pr_Pitch == 0) {
-        *pr_Pitch = 0x10000;
-    }
-    if (*pr_Vol == 0) {
-        *pr_Vol = 0x10000;
+    rTmp = 0;
+    while (pr_Pan != NULL && rTmp == 0) {
+        rTmp = 0x10000;
+        *pr_Pan = rTmp;
     }
 }
 
@@ -1689,64 +1700,57 @@ int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
     unsigned int u32_State;
 
     s32_Answer = 0;
-    if (s32_InfoId == -1) {
-        return s32_Answer;
-    }
-    h_Object = NULL;
-    if (s32_ObjectId != 0 && s32_ObjectId != -1) {
-        HIE_tdstSuperObject_* h = (HIE_tdstSuperObject_*)s32_ObjectId;
-        while (h != NULL) {
-            if (h->ulTypeOfLinkedObject == 2) {
-                h_Object = h;
-                break;
+    if (s32_InfoId != -1) {
+        HIE_tdstSuperObject_* h_Found = NULL;
+        if (s32_ObjectId != 0 && s32_ObjectId != -1) {
+            HIE_tdstSuperObject_* h = (HIE_tdstSuperObject_*)s32_ObjectId;
+            while (h != NULL) {
+                if (h->ulTypeOfLinkedObject == 2) {
+                    h_Found = h;
+                    break;
+                }
+                h = h->hFatherDyn;
             }
-            h = h->hFatherDyn;
         }
-    }
-    if (h_Object == NULL) {
-        return s32_Answer;
-    }
-    h_Engine = ((HIE_tdstSuperObject_*)s32_ObjectId)->hLinkedObject.p_stCharacter;
-    if (h_Engine->h_MSSound != NULL) {
-        h_Micro = fn_hMSSoundGetMechaCharacter(h_Engine->h_MSSound);
-        if (h_Micro != NULL) {
-            h_Object = h_Micro;
+        if (h_Found != NULL) {
+            h_Object = (HIE_tdstSuperObject_*)s32_ObjectId;
+            h_Engine = h_Object->hLinkedObject.p_stCharacter;
+            if (h_Engine->h_MSSound != NULL) {
+                h_Micro = fn_hMSSoundGetMechaCharacter(h_Engine->h_MSSound);
+                if (h_Micro != NULL) {
+                    h_Object = h_Micro;
+                }
+            }
+            h_Engine = h_Object->hLinkedObject.p_stCharacter;
+            if (h_Engine->h_Dynam != NULL) {
+                pst_Dynamics = fn_p_stDynamGetDynamics(h_Engine->h_Dynam);
+                if (pst_Dynamics != NULL) {
+                    switch (s32_InfoId) {
+                    case 1:
+                    pst_Report = pst_Dynamics->m_tdstDynamicsBaseBlock.m_pstReport;
+                    if (pst_Report != NULL) {
+                        u32_State = pst_Report->m_ulCurrSurfaceState;
+                        if (u32_State & 1) {
+                            pst_Obstacle = &pst_Report->m_stGround;
+                        } else if (u32_State & 0x10) {
+                            pst_Obstacle = &pst_Report->m_stCeil;
+                        } else if (u32_State & 4) {
+                            pst_Obstacle = &pst_Report->m_stWall;
+                        } else {
+                            pst_Obstacle = NULL;
+                        }
+                        if (pst_Obstacle != NULL && pst_Obstacle->hCollidedMaterial != NULL) {
+                            int s32_Mat = GMT_fn_hGetSoundMaterial(pst_Obstacle->hCollidedMaterial);
+                            if (s32_Mat >= 0) {
+                                s32_Answer = s32_Mat;
+                            }
+                        }
+                    }
+                    break;
+                    }
+                }
+            }
         }
-    }
-    h_Engine = h_Object->hLinkedObject.p_stCharacter;
-    if (h_Engine->h_Dynam == NULL) {
-        return s32_Answer;
-    }
-    pst_Dynamics = fn_p_stDynamGetDynamics(h_Engine->h_Dynam);
-    if (pst_Dynamics == NULL) {
-        return s32_Answer;
-    }
-    if (s32_InfoId != 1) {
-        return s32_Answer;
-    }
-    pst_Report = pst_Dynamics->m_tdstDynamicsBaseBlock.m_pstReport;
-    if (pst_Report == NULL) {
-        return s32_Answer;
-    }
-    u32_State = pst_Report->m_ulCurrSurfaceState;
-    if (u32_State & 1) {
-        pst_Obstacle = &pst_Report->m_stGround;
-    } else if (u32_State & 0x10) {
-        pst_Obstacle = &pst_Report->m_stCeil;
-    } else if (u32_State & 4) {
-        pst_Obstacle = &pst_Report->m_stWall;
-    } else {
-        pst_Obstacle = NULL;
-    }
-    if (pst_Obstacle == NULL) {
-        return s32_Answer;
-    }
-    if (pst_Obstacle->hCollidedMaterial == NULL) {
-        return s32_Answer;
-    }
-    s32_Answer = GMT_fn_hGetSoundMaterial(pst_Obstacle->hCollidedMaterial);
-    if (s32_Answer < 0) {
-        return 0;
     }
     return s32_Answer;
 }
@@ -1807,18 +1811,17 @@ int fn_bObjectTypeAnimationLink(int objet, int micro)
     }
     hSuperObj = hParent->hLinkedObject.p_stCharacter;
     if (hSuperObj->h_SectInfo != NULL) {
-        fn_h_SectInfoGetCurrentSector(hSuperObj->h_SectInfo);
-        hMicroSector = (HIE_tdstSuperObject_*)fn_hReturnHandleMicroFromIndex(micro);
-        hMainActor = fn_h_StandardGameGetSuperObject((tdstStandardGame_*)hMicroSector->hLinkedObject.p_stCharacter);
-        hObjectSector = (HIE_tdstSuperObject_*)MC_fn_hGetFirstMainCharNode((HIE_tdstSuperObject_*)hMicroSector->hLinkedObject.p_stCharacter);
-        while (hObjectSector != NULL) {
-            if (MC_fn_hGetCharacterInMainCharacterNode((tdstNodeMainCharacter_*)hObjectSector) == hParent) {
+        hMicroSector = fn_h_SectInfoGetCurrentSector(hSuperObj->h_SectInfo);
+        hMainActor = fn_h_StandardGameGetSuperObject((tdstStandardGame_*)((HIE_tdstSuperObject_*)fn_hReturnHandleMicroFromIndex(micro))->hLinkedObject.p_stCharacter);
+        hMCN = MC_fn_hGetFirstMainCharNode();
+        while (hMCN != NULL) {
+            if (hParent == MC_fn_hGetCharacterInMainCharacterNode(hMCN)) {
                 return 1;
             }
-            hObjectSector = (HIE_tdstSuperObject_*)MC_fn_hGetNextMainCharNode((tdstNodeMainCharacter_*)hObjectSector);
+            hMCN = MC_fn_hGetNextMainCharNode(hMCN);
         }
         hObjectSector = fn_h_SectInfoGetCurrentSector((void*)hMainActor->hLinkedObject.p_stCharacter->h_SectInfo);
-        if (hObjectSector == hMicroSector) {
+        if (hMicroSector == hObjectSector) {
             return 1;
         }
         {
@@ -1891,49 +1894,44 @@ int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, _RollOffPar
  */
 int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
 {
-    char* pch_PersoName;
-    HIE_tduLinkedObject_ h_Link;
-    int b_Answer;
-    HIE_tdstSuperObject_* h_Object;
     union { float xValue; void* pVoid; } u_Link;
+    int b_Answer;
+    HIE_tdstSuperObject_* h_Link;
+    char* pch_PersoName;
 
-    h_Link.p_stSuperObject = NULL;
     b_Answer = 0;
+    h_Link = NULL;
     if (s32_ObjectId != 0 && s32_ObjectId != -1) {
-        h_Object = (HIE_tdstSuperObject_*)s32_ObjectId;
+        HIE_tdstSuperObject_* h_Object = (HIE_tdstSuperObject_*)s32_ObjectId;
         while (h_Object != NULL) {
             if (h_Object->ulTypeOfLinkedObject == 2) {
-                h_Link.p_stSuperObject = h_Object;
+                h_Link = h_Object;
                 break;
             }
             h_Object = h_Object->hFatherDyn;
         }
     }
-    if (h_Link.p_stSuperObject == NULL) {
-        if (s32_ObjectId == -1) {
-            b_Answer = (strncpy(pch_String, "Ghost Object", s32_Size) != 0);
+    if (h_Link != NULL) {
+        *(float*)&u_Link = h_Link->hLinkedObject.xFloat;
+        if (h_Link->hLinkedObject.p_stCharacter->h_3dData != NULL) {
+            if (u_Link.pVoid != NULL) {
+                if (strncpy(pch_String, "Perso:", s32_Size) != 0) {
+                    pch_PersoName = "Always";
+                    if (fn_ucIsAnAlwaysObject((HIE_tdstSuperObject_*)u_Link.pVoid) == 0) {
+                        if (((tdstEngineObject_*)u_Link.pVoid)->h_Brain != NULL) {
+                            pch_PersoName = "";
+                        } else {
+                            pch_PersoName = "No intelligence";
+                        }
+                    }
+                    if (strncat(pch_String, pch_PersoName, s32_Size - strlen(pch_String)) != 0) {
+                        b_Answer = 1;
+                    }
+                }
+            }
         }
-        return b_Answer;
-    }
-    u_Link.xValue = h_Link.p_stSuperObject->hLinkedObject.xFloat;
-    if (h_Link.p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData == NULL) {
-        return b_Answer;
-    }
-    if (u_Link.pVoid != NULL) {
-        if (strncpy(pch_String, "Perso:", s32_Size) != 0) {
-            pch_PersoName = "Always";
-        }
-    }
-    if (fn_ucIsAnAlwaysObject((HIE_tdstSuperObject_*)u_Link.pVoid) == 0) {
-        pch_String = pch_String;
-    }
-    if (h_Link.p_stCharacter->h_Brain != NULL) {
-        pch_PersoName = "";
-    } else {
-        pch_PersoName = "No intelligence";
-    }
-    if (strncat(pch_String, pch_PersoName, s32_Size - (int)strlen(pch_String)) != 0) {
-        b_Answer = 1;
+    } else if (s32_ObjectId == -1) {
+        b_Answer = (strncpy(pch_String, "Ghost Object", s32_Size) != 0);
     }
     return b_Answer;
 }

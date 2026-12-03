@@ -1132,7 +1132,7 @@ int MY_MSCNT[4];
 int MY_UNPACKR[4];
 tagGScontext g_gsContext;
 
-typedef struct { long long q[2]; } tagMSCNT;
+typedef struct { long long q[2]; } __attribute__((aligned(16))) tagMSCNT;
 void impPS2glBegin(unsigned int mode);
 void impPS2glEnd(void);
 unsigned int VU1BufferFreeSpace(void);
@@ -3393,10 +3393,10 @@ void impPS2glInterleavedArrays(unsigned int format, int stride, void* pointer)
 void PS2glInternalDrawSpriteArray(int count)
 {
     _sceDmaTag* aDmaTag;
-    _sceDmaTag* aDmaTagBegin;
     int I;
-    float (*pV)[4];
     unsigned int* pMyGifTag;
+    float (*pV)[4];
+    _sceDmaTag* aDmaTagBegin;
     unsigned char bFirst;
     float sx;
     float sy;
@@ -3419,24 +3419,20 @@ void PS2glInternalDrawSpriteArray(int count)
     g_aDmaTag = (int)g_PS2glContext.pVIFIBufTail;
     aDmaTagBegin = (_sceDmaTag*)g_aDmaTag;
     aDmaTag = aDmaTagBegin;
-    nOffset = 0;
     if (iSizeBlock > 0)
     {
+        nOffset = 0;
         do
         {
             pV[0][3] = sx;
             pV[2][3] = sy;
             if (bFirst)
             {
-                nSprite = 40;
-                if (iSizeBlock < 40)
-                    nSprite = iSizeBlock;
+                nSprite = (iSizeBlock < 40) ? iSizeBlock : 40;
             }
             else
             {
-                nSprite = 40;
-                if (iSizeBlock < 40)
-                    nSprite = iSizeBlock;
+                nSprite = (iSizeBlock < 40) ? iSizeBlock : 40;
             }
             if (iSizeBlock < 40)
                 nVertex = iSizeBlock;

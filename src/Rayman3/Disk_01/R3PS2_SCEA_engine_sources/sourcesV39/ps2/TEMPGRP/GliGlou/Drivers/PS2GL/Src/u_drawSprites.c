@@ -560,7 +560,7 @@ struct anon_10 {
 
 struct GEO_tdstSprite_ {
     short xNbSprites; /* +0x0 */
-    int d_xSpriteDrawMode; /* +0x4 */
+    short* d_xSpriteDrawMode; /* +0x4 */
     int d_xThresholds; /* +0x8 */
     MTH2D_tdstVector_* d_xSizeOfSprite; /* +0xc */
     MTH2D_tdstVector_* d_xDisplacementOfSprite; /* +0x10 */
@@ -1394,6 +1394,56 @@ MAT_tdstTransformation_* GLI_BIG_GLOBALS_gs_st_CurrentMatrix;
 MAT_tdstTransformation_ GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix;
 unsigned int GLI_g_CurrentStage;
 
+struct J_ParticleSprite_ {
+    float Pos[4]; /* +0x0 */
+    float Color[4]; /* +0x10 */
+    float FaceNormal[4]; /* +0x20 */
+    unsigned int Flags; /* +0x30 */
+    unsigned int bFirst; /* +0x34 */
+    unsigned int Pad[2]; /* +0x38 */
+};
+
+extern unsigned int g_UseFullMatrix;
+extern int GLI_g_p_stCurrentCam;
+extern int g_p_stCurrentViewport;
+extern int GLI_g_hVAContainer;
+extern int VAC_g_CurrentpT;
+extern int VAC_g_CurrentpC;
+extern int VAC_g_CurrentpV;
+extern unsigned int VAC_g_CurrentNbSprites;
+extern int VAC_g_NbSpritesLefts;
+extern MTH3D_tdstVector_ GLI_g_stYVect;
+extern MTH3D_tdstVector_ GLI_g_stXVect;
+extern float GLI_g_stYVecta[4];
+extern float GLI_g_stXVecta[4];
+void GLI_vTransformToGLMatrix();
+int VAC_Acquire();
+void VAC_UnAcquireAndDraw();
+
+inline void J_vAcquireSpriteVectors(GLI_tdstMaterial_* pMat, float sx, float sy)
+{
+    MAT_tdstTransformation_ TempMatrix;
+    float M[4][4];
+    GLI_g_p_stCurrentCam = *(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD;
+    if (g_UseFullMatrix)
+    {
+        GLI_vTransformToGLMatrix(M, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);
+        MAT_fn_vInvert(&TempMatrix);
+    }
+    else
+    {
+        GLI_vTransformToGLMatrix(M, GLI_g_p_stCurrentCam + 0x20);
+        MAT_fn_vInvert(&TempMatrix, GLI_g_p_stCurrentCam + 0x10);
+    }
+    VAC_Acquire(GLI_g_hVAContainer, M, pMat);
+    GLI_g_stXVect.xX = TempMatrix.stTransformMatrix.stCol_0.xX * sx;
+    GLI_g_stXVect.xY = TempMatrix.stTransformMatrix.stCol_0.xY * sx;
+    GLI_g_stXVect.xZ = TempMatrix.stTransformMatrix.stCol_0.xZ * sx;
+    GLI_g_stYVect.xX = TempMatrix.stTransformMatrix.stCol_1.xX * sy;
+    GLI_g_stYVect.xY = TempMatrix.stTransformMatrix.stCol_1.xY * sy;
+    GLI_g_stYVect.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * sy;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 160–334 */
 /* addr: 0x002bc760  size: 1048 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1530,21 +1580,150 @@ unsigned int GLI_g_CurrentStage;
  */
 void J_DrawSpriteGenList(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pParticleList, unsigned int NbSprites)
 {
-    float Uv4[4];
-    float Uv3[4];
-    float Uv2[4];
-    float Uv1[4];
-    float (*pV)[4];
-    float (*pColor)[4];
-    float (*pUV)[4];
-    float AddColor[4];
-    float MulColor[4];
-    unsigned int NbSpritesReal;
-    J_ParticleSprite_* p;
-    float sy;
-    float sx;
     unsigned int i;
-    /* TODO: decompile from asm/... */
+    float sx;
+    float sy;
+    J_ParticleSprite_* p;
+    unsigned int NbSpritesReal;
+    float MulColor[4];
+    float AddColor[4];
+    float (*pUV)[4];
+    float (*pColor)[4];
+    float (*pV)[4];
+    float Uv1[4];
+    float Uv2[4];
+    float Uv3[4];
+    float Uv4[4];
+
+    NbSpritesReal = 0;
+    if (NbSprites == 0)
+        return;
+
+    sx = 10.0f * pMat->stAmbient.xR;
+    sy = 10.0f * pMat->stAmbient.xG;
+    if (sx <= 0.0f)
+        sx = 0.01f;
+    if (sy <= 0.0f)
+        sy = 0.01f;
+
+    J_vAcquireSpriteVectors(pMat, sx, sy);
+
+    NbSprites = (NbSprites < VAC_g_NbSpritesLefts) ? NbSprites : VAC_g_NbSpritesLefts;
+    if (NbSprites == 0)
+    {
+        VAC_UnAcquireAndDraw(GLI_g_hVAContainer, 0);
+        return;
+    }
+
+    pUV = (float (*)[4])VAC_g_CurrentpT;
+    pColor = (float (*)[4])VAC_g_CurrentpC;
+    pV = (float (*)[4])VAC_g_CurrentpV;
+
+    if (pMat->a_stMultiMaterial[0].ulTextureProperties & 0x20)
+    {
+        MulColor[0] = MulColor[1] = MulColor[2] = 0.0f;
+        MulColor[3] = 1.0f;
+        AddColor[0] = AddColor[1] = AddColor[2] = 0.5f;
+        AddColor[3] = 0.0f;
+    }
+    else
+    {
+        MulColor[0] = MulColor[1] = MulColor[2] = MulColor[3] = 1.0f;
+        AddColor[0] = AddColor[1] = AddColor[2] = AddColor[3] = 0.0f;
+    }
+
+    Uv1[0] = 0.0f; Uv1[1] = 0.0f; Uv1[2] = 0.0f; Uv1[3] = 0.0f;
+    Uv2[0] = 1.0f; Uv2[1] = 0.0f; Uv2[2] = 0.0f; Uv2[3] = 0.0f;
+    Uv3[0] = 1.0f; Uv3[1] = 1.0f; Uv3[2] = 0.0f; Uv3[3] = 0.0f;
+    Uv4[0] = 0.0f; Uv4[1] = 1.0f; Uv4[2] = 0.0f; Uv4[3] = 0.0f;
+
+    GLI_g_stXVecta[0] = GLI_g_stXVect.xX;
+    GLI_g_stXVecta[1] = GLI_g_stXVect.xY;
+    GLI_g_stXVecta[2] = GLI_g_stXVect.xZ;
+    GLI_g_stXVecta[3] = 0.0f;
+
+    GLI_g_stYVecta[0] = GLI_g_stYVect.xX;
+    GLI_g_stYVecta[1] = GLI_g_stYVect.xY;
+    GLI_g_stYVecta[2] = GLI_g_stYVect.xZ;
+    GLI_g_stYVecta[3] = 0.0f;
+
+    {
+    float* pXV = GLI_g_stXVecta;
+    float* pYV = GLI_g_stYVecta;
+    float* pUv1 = Uv1;
+    float* pUv2 = Uv2;
+    float* pUv3 = Uv3;
+    float* pUv4 = Uv4;
+    float* pMul = MulColor;
+    float* pAdd = AddColor;
+    asm {
+        lqc2 vf4, 0x0(pXV)
+        lqc2 vf5, 0x0(pYV)
+        lqc2 vf17, 0x0(pUv1)
+        lqc2 vf18, 0x0(pUv2)
+        lqc2 vf19, 0x0(pUv3)
+        lqc2 vf20, 0x0(pUv4)
+
+        vsub.xyzw vf15, vf4, vf5
+        vadd.xyzw vf16, vf4, vf5
+
+        lqc2 vf21, 0x0(pMul)
+        lqc2 vf22, 0x0(pAdd)
+    }
+    }
+
+    for (i = 0; i < NbSprites; i++)
+    {
+        p = &pParticleList[i];
+        if (p->Flags != 2)
+        {
+            float* pCol = p->Color;
+            asm {
+                lqc2 vf1, 0x0(pCol)
+                lqc2 vf2, 0x0(p)
+
+                sqc2 vf17, 0x0(pUV)
+                sqc2 vf18, 0x10(pUV)
+                sqc2 vf19, 0x20(pUV)
+                sqc2 vf17, 0x30(pUV)
+                sqc2 vf19, 0x40(pUV)
+                sqc2 vf20, 0x50(pUV)
+
+                vmul.xyzw vf10, vf1, vf21
+                vadd.xyzw vf10, vf10, vf22
+
+                vsub.xyzw vf6, vf2, vf16
+                vadd.xyzw vf7, vf2, vf15
+                vadd.xyzw vf8, vf2, vf16
+                vsub.xyzw vf9, vf2, vf15
+
+                sqc2 vf10, 0x0(pColor)
+                sqc2 vf10, 0x10(pColor)
+                sqc2 vf10, 0x20(pColor)
+                sqc2 vf10, 0x30(pColor)
+                sqc2 vf10, 0x40(pColor)
+                sqc2 vf10, 0x50(pColor)
+
+                sqc2 vf6, 0x0(pV)
+                sqc2 vf7, 0x10(pV)
+                sqc2 vf8, 0x20(pV)
+                sqc2 vf6, 0x30(pV)
+                sqc2 vf8, 0x40(pV)
+                sqc2 vf9, 0x50(pV)
+            }
+            NbSpritesReal++;
+            pColor += 6;
+            pUV += 6;
+            pV += 6;
+        }
+    }
+
+    VAC_g_NbSpritesLefts -= NbSpritesReal;
+    VAC_g_CurrentNbSprites += NbSpritesReal;
+    VAC_g_CurrentpV += NbSpritesReal * 96;
+    VAC_g_CurrentpC += NbSpritesReal * 96;
+    VAC_g_CurrentpT += NbSpritesReal * 96;
+    VAC_UnAcquireAndDraw(GLI_g_hVAContainer, 0);
 }
 
 void PS2glColor4f(float red, float green, float blue, float alpha);
@@ -1843,6 +2022,13 @@ void GLI_vEndWorldSprites(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline void GLI_CopyF3_(float* d, float* s)
+{
+    d[0] = s[0];
+    d[1] = s[1];
+    d[2] = s[2];
+}
+
 void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeometricObject_* p_stObj, GEO_tdstIndexedSprite_* p_stISpr)
 {
     MAT_tdstTransformation_ TempMatrix;
@@ -1853,14 +2039,17 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
     MTH4D_tdstVector_ CameraCenterPoint;
     MTH3D_tdstVector_ vecX;
     MTH3D_tdstVector_ vecY;
+    MTH3D_tdstVector_ t;
+    unsigned char bNoScale;
+    MAT_tdstTransformation_* pM;
     float x;
     float y;
     float z;
-    int i;
+    unsigned int i;
+    GLI_tdstMaterial_* hMat;
 
-    if (p_stISpr->hSprite == NULL) return;
-    if (p_stVpt == NULL) return;
-    if ((short)p_stISpr->hSprite->d_xSpriteDrawMode & 4) return;
+    if (p_stISpr->hSprite == NULL || p_stVpt == NULL || (*p_stISpr->hSprite->d_xSpriteDrawMode & 4))
+        return;
 
     MAT_fn_vInvert(&TempMatrix, (char*)*(void**)p_stVpt->p_vSpecificToXD + 0x10);
 
@@ -1872,31 +2061,27 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
     vecY.xX = TempMatrix.stTransformMatrix.stCol_1.xX * fScaleY;
     vecY.xY = TempMatrix.stTransformMatrix.stCol_1.xY * fScaleY;
     vecY.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * fScaleY;
-    if ((short)p_stISpr->hSprite->d_xSpriteDrawMode & 0x10) return;
-
-    switch (GLI_BIG_GLOBALS_gs_st_CurrentMatrix->eType)
+    if (!(*p_stISpr->hSprite->d_xSpriteDrawMode & 0x10))
     {
-    case 8: break;
-    case 6:
-    case 7:
-    case 3:
-    case 4:
-    default:
-        fScaleX = MAT_fn_xGetXScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix);
-        fScaleY = MAT_fn_xGetYScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix);
-        break;
+
+    pM = GLI_BIG_GLOBALS_gs_st_CurrentMatrix;
+    bNoScale = (pM->eType == 4 || pM->eType == 3 || pM->eType == 7 || pM->eType == 6 || pM->eType == 8);
+    if (!bNoScale)
+    {
+        MAT_fn_xGetXScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);
+        MAT_fn_xGetYScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);
     }
 
-    CenterPoint.xX = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xX;
-    CenterPoint.xY = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xY;
-    CenterPoint.xZ = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xZ;
-    *(int*)&CameraCenterPoint.xX = *(int*)&CenterPoint.xX;
-    *(int*)&CameraCenterPoint.xY = *(int*)&CenterPoint.xY;
-    *(int*)&CameraCenterPoint.xZ = *(int*)&CenterPoint.xY;
-
     {
-        float* pMat = (float*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrix->stTransformMatrix;
         float* pVec = (float*)&CameraCenterPoint;
+        float* pMat = (float*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrix->stTransformMatrix;
+    CenterPoint.xX = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xX;
+    CenterPoint.xY = *(float*)((int)&p_stObj->d_stListOfPoints->xY + p_stISpr->xCenterPoint * 12);
+    CenterPoint.xZ = *(float*)((int)&p_stObj->d_stListOfPoints->xZ + p_stISpr->xCenterPoint * 12);
+    *(int*)&CameraCenterPoint.xX = ((int*)&CenterPoint)[0];
+    *(int*)&CameraCenterPoint.xY = ((int*)&CenterPoint)[1];
+    *(int*)&CameraCenterPoint.xZ = ((int*)&CenterPoint)[2];
+
         asm {
             lqc2 $vf1, 0x0(pVec)
             lqc2 $vf2, 0x0(pMat)
@@ -1906,14 +2091,19 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
             vmulax.xyzw $ACC, $vf2, $vf1x
             vmadday.xyzw $ACC, $vf3, $vf1y
             vmaddaz.xyzw $ACC, $vf4, $vf1z
-            vmaddw.xyzw $vf6, $vf5, $vf1w
+            vmaddw.xyzw $vf6, $vf5, $vf0w
+            nop
+            nop
             sqc2 $vf6, 0x0(pVec)
         }
     }
 
-    x = CameraCenterPoint.xX;
-    y = CameraCenterPoint.xY;
-    z = CameraCenterPoint.xZ;
+    ((int*)&t)[0] = *(int*)&CameraCenterPoint.xX;
+    ((int*)&t)[1] = *(int*)&CameraCenterPoint.xY;
+    ((int*)&t)[2] = *(int*)&CameraCenterPoint.xZ;
+    x = t.xX;
+    y = t.xY;
+    z = t.xZ;
     coords[0][0] = vecY.xX + (x + vecX.xX);
     coords[0][1] = vecY.xY + (y + vecX.xY);
     coords[0][2] = vecY.xZ + (z + vecX.xZ);
@@ -1927,18 +2117,20 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
     coords[2][1] = (y - vecX.xY) - vecY.xY;
     coords[2][2] = (z - vecX.xZ) - vecY.xZ;
 
+    hMat = *p_stISpr->hSprite->d_hVisualMaterial;
     if (GLI_g_NbOfIndexedSprites < 25)
     {
         GLI_PS2GL_IndexedSprite_* pSpr = &GLI_g_IndexedSpriteList[GLI_g_NbOfIndexedSprites];
-        for (i = 0; i < 4; i++)
+        i = 0;
+        do
         {
-            pSpr->points[i][0] = coords[i][0];
-            pSpr->points[i][1] = coords[i][1];
-            pSpr->points[i][2] = coords[i][2];
-        }
-        pSpr->hVisualMaterial = *p_stISpr->hSprite->d_hVisualMaterial;
+            GLI_CopyF3_(pSpr->points[i], ((float(*)[3])(int)coords)[i]);
+            i++;
+        } while (i < 4);
+        pSpr->hVisualMaterial = hMat;
         pSpr->p_stVpt = p_stVpt;
         GLI_g_NbOfIndexedSprites++;
+    }
     }
 }
 

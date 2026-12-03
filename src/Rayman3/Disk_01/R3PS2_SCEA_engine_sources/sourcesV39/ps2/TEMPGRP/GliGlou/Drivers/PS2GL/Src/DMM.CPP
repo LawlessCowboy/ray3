@@ -1797,16 +1797,16 @@ void DMMBloc::add_FreeBloc(DMM_tdstFreeBloc_* pFreeBloc)
 
 void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
 {
-    unsigned int NewFreeBlocSize;
-    unsigned int AlignedSize;
-    void* pBlocPointer;
-    DMM_tdstAllocInfo_* pAllocInfo;
-    void* pBasePointer;
-    unsigned int Found;
-    DMM_tdstFreeBloc_* pNewFreeBloc;
-    DMM_tdstFreeBloc_* pFreeBloc;
-    unsigned int align_minus_one;
     unsigned int total_size;
+    unsigned int align_minus_one;
+    DMM_tdstFreeBloc_* pFreeBloc;
+    DMM_tdstFreeBloc_* pNewFreeBloc;
+    unsigned int Found;
+    void* pBasePointer;
+    DMM_tdstAllocInfo_* pAllocInfo;
+    void* pBlocPointer;
+    unsigned int AlignedSize;
+    unsigned int NewFreeBlocSize;
 
     align_minus_one = _alignment + (-1);
     AlignedSize = (_size + align_minus_one) & ~align_minus_one;
@@ -1842,8 +1842,8 @@ void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
     NewFreeBlocSize = pFreeBloc->BlocSize - ((unsigned int)pNewFreeBloc - (unsigned int)pFreeBloc);
     if (NewFreeBlocSize > 16)
     {
-        remove_from_hashtable(pFreeBloc);
         pNewFreeBloc->PADMarker1 = 0xC0DEC0DE;
+        remove_from_hashtable(pFreeBloc);
         pNewFreeBloc->BlocSize = NewFreeBlocSize;
         pNewFreeBloc->pNext = pFreeBloc->pNext;
         pNewFreeBloc->pPrevious = pFreeBloc->pPrevious;
@@ -1855,6 +1855,7 @@ void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
             m_pFreeBlocsChain = pNewFreeBloc;
         if (pNewFreeBloc->pNext == NULL)
             m_pFreeBlocsChainEnd = pNewFreeBloc;
+        if (pNewFreeBloc != NULL)
         {
             unsigned int uiHashIndex = ((unsigned int)pNewFreeBloc - (unsigned int)m_pMemoryBloc) >> 10;
             DMM_tdstFreeBloc_** ppHashSlot = &m_pHashTable[uiHashIndex];
@@ -2002,17 +2003,11 @@ extern "C" void* PS2GL_realloc(void* p, unsigned int size)
 
 extern "C" void CheckPS2GLMem(void)
 {
-    static unsigned int PreviousOne;
-    static signed char init;
-    unsigned int uiMaxMalloc = 0;
-    if (!init)
-    {
-        PreviousOne = 0;
-        init = 1;
-    }
-    { DMM_tdstFreeBloc_* pCur = PS2GL_pMemoryBloc->m_pFreeBlocsChain; while (pCur != NULL) { unsigned int uiAligned = ((unsigned int)((char*)pCur + 16) + PS2GL_pMemoryBloc->m_BlocAlignment - 1) & ~(PS2GL_pMemoryBloc->m_BlocAlignment - 1); unsigned int uiSize = (unsigned int)((char*)pCur + pCur->BlocSize) - uiAligned; if (uiSize > uiMaxMalloc) { uiMaxMalloc = uiSize; } pCur = pCur->pNext; } }
+    static unsigned int PreviousOne = 0;
+    unsigned int uiMaxMalloc;
+    { char* pCur = (char*)PS2GL_pMemoryBloc->m_pFreeBlocsChain; unsigned int uiAlign = PS2GL_pMemoryBloc->m_BlocAlignment; uiMaxMalloc = 0; while (pCur != NULL) { unsigned int uiSize = (unsigned int)(pCur + ((DMM_tdstFreeBloc_*)pCur)->BlocSize) - (((unsigned int)(pCur + 16) + (uiAlign - 1)) & ~(uiAlign - 1)); if (uiSize > uiMaxMalloc) uiMaxMalloc = uiSize; pCur = (char*)((DMM_tdstFreeBloc_*)pCur)->pNext; } }
     PreviousOne = PS2GL_pMemoryBloc->m_UsedMemory;
-    printf("m_UsedMemory = %d,%03d,%03d bytes, MaxMalloc=%d\n", PS2GL_pMemoryBloc->m_UsedMemory >> 20, (PS2GL_pMemoryBloc->m_UsedMemory & 0xFFFFF) >> 10, PS2GL_pMemoryBloc->m_UsedMemory & 0x3FF, uiMaxMalloc);
+    printf("m_UsedMemory = %d,%03d,%03d bytes, MaxMalloc=%d\n", PS2GL_pMemoryBloc->m_UsedMemory / (1024 * 1024), (PS2GL_pMemoryBloc->m_UsedMemory - (PS2GL_pMemoryBloc->m_UsedMemory / (1024 * 1024)) * (1024 * 1024)) / 1024, PS2GL_pMemoryBloc->m_UsedMemory - (PS2GL_pMemoryBloc->m_UsedMemory / 1024) * 1024, uiMaxMalloc);
 }
 
 void SetAllocMode(int mode)

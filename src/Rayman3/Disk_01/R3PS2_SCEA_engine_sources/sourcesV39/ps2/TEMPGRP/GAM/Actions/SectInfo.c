@@ -1302,9 +1302,7 @@ void fn_vSectInfoInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectI
         if (fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame))
         {
             p_stObject->h_SectInfo->hSectorSynchroCharacter = NULL;
-            p_stPosition = (MTH3D_tdstVector_*)&p_stObject->h_3dData->stGLIObjectMatrix.stTransformMatrix.stCol_3;
-            h_SO = fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame);
-            fn_vSectInfoInitForSingleCharacter(h_SO, p_stPosition);
+            fn_vSectInfoInitForSingleCharacter(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), p_stPosition = (MTH3D_tdstVector_*)&p_stObject->h_3dData->stGLIObjectMatrix.stTransformMatrix.stCol_3);
             *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xX = *(int*)&p_stPosition->xX;
             *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
             *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;

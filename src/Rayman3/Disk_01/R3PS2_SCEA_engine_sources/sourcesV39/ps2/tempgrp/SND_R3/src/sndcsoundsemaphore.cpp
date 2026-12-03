@@ -69,8 +69,11 @@ struct stree : streebase {
     };
     struct iterator : iterator_base {
         iterator(void) {}
+        iterator(sTreeLink* po_Link) : iterator_base(po_Link) {}
         iterator(sTreeNode* po_Node);
         iterator(const iterator& ro_It);
+        iterator(iterator& ro_It) : iterator_base(ro_It._Ptr) {}
+        iterator operator++(int) { const iterator oTmp(*(const iterator*)this); ++*this; return oTmp; }
         V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
         void operator++(void);
         bool operator!=(const iterator& ro_It) const { return !(_Ptr == ro_It._Ptr); }
@@ -88,7 +91,7 @@ struct stree : streebase {
         _GetHead()->m_poRight = _HeadLink;
     }
     sTreeNode* _GetHead(void) const;
-    sTreeLink* _Lmost(void);
+    sTreeLink*& _Lmost(void);
     sTreeLink* _Buynode(sTreeLink* po_Parent, _Redbl e_Color)
     {
         sTreeNode* poNode = (sTreeNode*)usnd_malloc(sizeof(sTreeNode));
@@ -96,7 +99,7 @@ struct stree : streebase {
         poNode->m_eColor = e_Color;
         return poNode;
     }
-    iterator begin(void) { return iterator((sTreeNode*)_Lmost()->m_poLeft); }
+    iterator begin(void) { return iterator(_Lmost()); }
     iterator end(void);
     iterator erase(iterator o_First, iterator o_Last)
     {
@@ -107,20 +110,19 @@ struct stree : streebase {
         }
         return o_First;
     }
-    void erase(iterator o_It)
+    iterator erase(iterator o_It)
     {
         sTreeNode* poNode;
-        iterator oNode = o_It;
-        ++o_It;
-        poNode = (sTreeNode*)base_erase(oNode._Ptr);
+        poNode = (sTreeNode*)base_erase((o_It++)._Ptr);
         _Destroy(&poNode->m_oValue);
         allocator.deallocate(poNode, 1);
+        return o_It;
     }
     iterator lower_bound(const K& ro_Key);
     static const K& _Key(sTreeNode* po_Node);
     iterator find(const K& ro_Key)
     {
-        iterator oIt = lower_bound(ro_Key);
+        const iterator oIt = lower_bound(ro_Key);
         return (oIt == end() || key_compare(ro_Key, _Key(oIt._Mynode()))) ? end() : oIt;
     }
     void _Erase(sTreeNode* po_Node);
@@ -148,13 +150,20 @@ template <class K, class V, class KFN, class CMP, class ALLOC>
  */
 void stree<K, V, KFN, CMP, ALLOC>::_Erase(typename stree<K, V, KFN, CMP, ALLOC>::sTreeNode* po_Node)
 {
-    if (po_Node == &_NilElmt)
-        return;
-    do
+    while (po_Node != (sTreeNode*)&_NilElmt)
     {
-        sTreeLink* poRight = po_Node->m_poRight; if (poRight != &_NilElmt) { do { _Erase((sTreeNode*)poRight->m_poRight); usnd_free(poRight); poRight = poRight->m_poLeft; } while (poRight != &_NilElmt); }
-        usnd_free(po_Node); po_Node = (sTreeNode*)po_Node->m_poLeft;
-    } while (po_Node != &_NilElmt);
+        sTreeNode* poR = (sTreeNode*)po_Node->m_poRight;
+        while (poR != (sTreeNode*)&_NilElmt)
+        {
+            _Erase((sTreeNode*)poR->m_poRight);
+            sTreeNode* poF = poR;
+            poR = (sTreeNode*)poR->m_poLeft;
+            usnd_free(poF);
+        }
+        sTreeNode* poF2 = po_Node;
+        po_Node = (sTreeNode*)po_Node->m_poLeft;
+        usnd_free(poF2);
+    }
 }
 
 template <class K, class V, class KFN, class CMP, class ALLOC>
@@ -281,14 +290,14 @@ void CSoundSemaphore::f_vSynchro(void)
     /* The handles whose sound request finished are collected in a static
      * table (the retail object keeps it in .bss, not on the stack). */
     static int sauiHandlesToDelete[50];
-    unsigned int uiTemp;
-    CSoundSemaphoreInfo* ro_Info;
     int uiNbHandlesToDelete;
+    CSoundSemaphoreInfo* ro_Info;
+    unsigned int uiTemp;
     iterator it;
 
     uiNbHandlesToDelete = 0;
 
-    for (it = begin(); it != end(); it._Inc())
+    for (it = begin(); it != iterator(_Tr._HeadLink); it._Inc())
     {
         ro_Info = (*it).second;
         switch (SND_fn_s32GetSoundHandleState(ro_Info->ms32ObjectId, ro_Info->ms32TypeId, ro_Info->ms32HandleId))
@@ -309,12 +318,12 @@ void CSoundSemaphore::f_vSynchro(void)
 
     for (uiTemp = 0; uiTemp < (unsigned int)uiNbHandlesToDelete; uiTemp++)
     {
-        int s32HandleId = sauiHandlesToDelete[uiTemp];
-        iterator itFound = find(s32HandleId);
+        iterator itFound;
+        itFound = find((int)sauiHandlesToDelete[uiTemp]);
         if (itFound != _EndNode())
         {
             usnd_free((*itFound).second);
-            erase(itFound);
+            _Tr.erase(itFound);
         }
     }
 

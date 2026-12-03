@@ -181,18 +181,145 @@ short fn_wJoyGetJoystickState(short _wJoystickNum, stJoystickState* _p_stJoyStat
  * compare a candidate object's line table as an extra checkpoint.
  */
 
+int fn_bIsEngineInPause(void);
+int scePadRead(int port, int slot, unsigned char* rdata);
+inline short INOPS2_fn_wIsDualShockId(unsigned char _ucId);
+
+inline void INOPS2_fn_vDeadZone(unsigned char* _p_ucValue)
+{
+    unsigned char ucValue = *_p_ucValue;
+    float fValue;
+
+    if (ucValue < 168 && ucValue >= 87)
+        ucValue = 127;
+    else if (ucValue > 167)
+        ucValue = 127.0f + 128.0f * (ucValue - 167) / 88.0f;
+    else if (ucValue < 87)
+    {
+        fValue = ucValue;
+        ucValue = 127.0f * fValue / 87.0f;
+    }
+    *_p_ucValue = ucValue;
+}
+
 short fn_wJoyGetJoystickState(short _wJoystickNum, stJoystickState* _p_stJoyState, stJoystickCaps* _p_stJoyCaps)
 {
-    short xButton;
-    float* p_fButtonValue;
-    stButtonCaps* p_stButtonCaps;
-    unsigned char* p_ucButtonValue;
-    int lAxisCaps;
-    signed char cAxisValue;
-    int v2;
-    int v1;
     PS2_tdstControllerData_ stContData;
-    /* TODO: decompile from asm/... */
+    int v1;
+    int v2;
+    signed char cAxisValue;
+    int lAxisCaps;
+    unsigned char* p_ucButtonValue;
+    stButtonCaps* p_stButtonCaps;
+    float* p_fButtonValue;
+    short xButton;
+
+    if ((fn_bIsEngineInPause() && !g_EngineHasBeenPausedBecauseOfMC) || GLI_g_bInMenu || GLI_g_bInExpertRasters)
+        return 1;
+
+    if (scePadRead(g_axPadMapping[_wJoystickNum].iPort, g_axPadMapping[_wJoystickNum].iSlot, (unsigned char*)&stContData) != 32)
+    {
+        _p_stJoyState->m_a_fAxisValue[4] = _p_stJoyState->m_a_fAxisValue[3] = _p_stJoyState->m_a_fAxisValue[1] = _p_stJoyState->m_a_fAxisValue[0] = 0.0f;
+        return -1;
+    }
+
+    if (!INOPS2_fn_wIsDualShockId(stContData.ucControllerIDExt))
+        gs_a_DeconnectedJoy[_wJoystickNum] = 1;
+
+    INOPS2_fn_vDeadZone((unsigned char*)stContData.a2_cAnalogStickLeft);
+    INOPS2_fn_vDeadZone((unsigned char*)stContData.a2_cAnalogStickLeft + 1);
+    INOPS2_fn_vDeadZone((unsigned char*)stContData.a2_cAnalogStickRight);
+    INOPS2_fn_vDeadZone((unsigned char*)stContData.a2_cAnalogStickRight + 1);
+
+    if (stContData.ucStatus != 0)
+    {
+        _p_stJoyState->m_a_fAxisValue[4] = _p_stJoyState->m_a_fAxisValue[3] = _p_stJoyState->m_a_fAxisValue[1] = _p_stJoyState->m_a_fAxisValue[0] = 0.0f;
+        return 0;
+    }
+
+    _p_stJoyState->m_ulButtons = ~stContData.uwDigitalButtons;
+
+    if (((stContData.ucControllerIDExt >> 4) & 7) != 4)
+    {
+        cAxisValue = stContData.a2_cAnalogStickLeft[0] - 128;
+        lAxisCaps = _p_stJoyCaps->m_a_stAxisCaps[0].m_lRange;
+        if (lAxisCaps < cAxisValue)
+        {
+            _p_stJoyCaps->m_a_stAxisCaps[0].m_lRange = cAxisValue;
+            _p_stJoyState->m_a_fAxisValue[0] = 1.0f;
+        }
+        else if (lAxisCaps < -cAxisValue)
+        {
+            _p_stJoyCaps->m_a_stAxisCaps[0].m_lRange = -cAxisValue;
+            _p_stJoyState->m_a_fAxisValue[0] = -1.0f;
+        }
+        else
+            _p_stJoyState->m_a_fAxisValue[0] = (float)cAxisValue / (float)lAxisCaps;
+
+        cAxisValue = stContData.a2_cAnalogStickLeft[1] - 128;
+        lAxisCaps = _p_stJoyCaps->m_a_stAxisCaps[1].m_lRange;
+        if (lAxisCaps < cAxisValue)
+        {
+            _p_stJoyCaps->m_a_stAxisCaps[1].m_lRange = cAxisValue;
+            _p_stJoyState->m_a_fAxisValue[1] = 1.0f;
+        }
+        else if (lAxisCaps < -cAxisValue)
+        {
+            _p_stJoyCaps->m_a_stAxisCaps[1].m_lRange = -cAxisValue;
+            _p_stJoyState->m_a_fAxisValue[1] = -1.0f;
+        }
+        else
+            _p_stJoyState->m_a_fAxisValue[1] = (float)cAxisValue / (float)lAxisCaps;
+
+        cAxisValue = stContData.a2_cAnalogStickRight[0] - 128;
+        lAxisCaps = _p_stJoyCaps->m_a_stAxisCaps[3].m_lRange;
+        if (lAxisCaps < cAxisValue)
+        {
+            _p_stJoyCaps->m_a_stAxisCaps[3].m_lRange = cAxisValue;
+            _p_stJoyState->m_a_fAxisValue[3] = 1.0f;
+        }
+        else if (lAxisCaps < -cAxisValue)
+        {
+            _p_stJoyCaps->m_a_stAxisCaps[3].m_lRange = -cAxisValue;
+            _p_stJoyState->m_a_fAxisValue[3] = -1.0f;
+        }
+        else
+            _p_stJoyState->m_a_fAxisValue[3] = (float)cAxisValue / (float)lAxisCaps;
+
+        cAxisValue = stContData.a2_cAnalogStickRight[1] - 128;
+        lAxisCaps = _p_stJoyCaps->m_a_stAxisCaps[4].m_lRange;
+        if (lAxisCaps < cAxisValue)
+        {
+            _p_stJoyCaps->m_a_stAxisCaps[4].m_lRange = cAxisValue;
+            _p_stJoyState->m_a_fAxisValue[4] = 1.0f;
+        }
+        else if (lAxisCaps < -cAxisValue)
+        {
+            _p_stJoyCaps->m_a_stAxisCaps[4].m_lRange = -cAxisValue;
+            _p_stJoyState->m_a_fAxisValue[4] = -1.0f;
+        }
+        else
+            _p_stJoyState->m_a_fAxisValue[4] = (float)cAxisValue / (float)lAxisCaps;
+    }
+
+    if (stContData.ucControllerIDExt == 0x79)
+    {
+        p_stButtonCaps = _p_stJoyCaps->m_a_stButtonCaps;
+        p_ucButtonValue = (unsigned char*)stContData.a12_cAnalogButtons;
+        p_fButtonValue = _p_stJoyState->m_a_fButtonValue;
+        for (xButton = 12; xButton > 0; xButton--, p_ucButtonValue++, p_stButtonCaps++, p_fButtonValue++)
+        {
+            if (*p_ucButtonValue > p_stButtonCaps->m_lRange)
+            {
+                p_stButtonCaps->m_lRange = *p_ucButtonValue;
+                *p_fButtonValue = 1.0f;
+            }
+            else
+                *p_fButtonValue = (float)*p_ucButtonValue / (float)p_stButtonCaps->m_lRange;
+        }
+    }
+
+    return 1;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c lines 598–605 */

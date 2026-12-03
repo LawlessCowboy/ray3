@@ -841,6 +841,27 @@ def infer_anonymous_hi_lo_address(target_bytes: bytes, hi_offset: int,
     return (((hi_word & 0xFFFF) << 16) + signed16(lo_word & 0xFFFF)) & 0xFFFFFFFF
 
 
+_DUPLICATE_NAMES_CACHE: dict[int, set[str]] = {}
+
+
+def duplicate_symbol_names(target_symbols: list[Symbol]) -> set[str]:
+    """Names carried by more than one retail object or function symbol."""
+    key = id(target_symbols)
+    cached = _DUPLICATE_NAMES_CACHE.get(key)
+    if cached is None:
+        seen: set[str] = set()
+        cached = set()
+        for entry in target_symbols:
+            if not entry.name:
+                continue
+            if entry.name in seen:
+                cached.add(entry.name)
+            seen.add(entry.name)
+        _DUPLICATE_NAMES_CACHE.clear()
+        _DUPLICATE_NAMES_CACHE[key] = cached
+    return cached
+
+
 def local_static_base(name: str) -> str:
     """Base name of a function-local static: ``str$12`` and
     ``str$localstatic3$Func`` (the retail spelling in some units) give ``str``."""
@@ -1250,6 +1271,7 @@ def compare(entry: dict, verbose: bool = False, source_override: Path | None = N
     target_bytes = retail_image()[target_offset:target_offset + entry['size']]
     gp_symbol = target_names.get('_gp')
     gp = gp_symbol.value if gp_symbol else 0
+    duplicate_names = duplicate_symbol_names(target_symbols)
     unresolved = []
     relocations = []
     relocation_records = []
@@ -1276,6 +1298,27 @@ def compare(entry: dict, verbose: bool = False, source_override: Path | None = N
                 if retail_address != target_symbol.value:
                     target_symbol = next((other for other in target_symbols
                                           if other.name == symbol.name and other.value == retail_address),
+                                         target_symbol)
+            # Data symbols can also share a name across units: a file-scope
+            # static in one unit and a global in another (``StartFrame`` in
+            # disp.c and Init_PS2GL.c).  The by-name lookup binds to one of
+            # them, so pair the relocation through the address the retail
+            # instruction uses whenever a same-named symbol sits exactly there.
+            if (target_symbol is not None and symbol is not None and reloc_type in (5, 6, 7, 8)
+                    and '$' not in symbol.name[1:] and symbol.name in duplicate_names):
+                pair_offset = None
+                if reloc_type in (5, 6):
+                    others = [other[0] for other in section_relocations
+                              if other[2] == (6 if reloc_type == 5 else 5)
+                              and other[1] == symbol_index
+                              and (other[0] > offset if reloc_type == 5 else other[0] < offset)]
+                    if others:
+                        pair_offset = (min(others) if reloc_type == 5 else max(others)) - candidate.value
+                address = relocation_target_address(target_bytes, section.data[candidate.value:candidate.value + candidate.size],
+                                                    relative, reloc_type, pair_offset, gp)
+                if address is not None and address != target_symbol.value:
+                    target_symbol = next((other for other in target_symbols
+                                          if other.name == symbol.name and other.value == address),
                                          target_symbol)
             # A function-local static (``name$N``) is numbered per compilation,
             # so its exact name can belong to an unrelated retail static

@@ -1418,9 +1418,9 @@ extern int CD_OpenFileWithNameConversion(char*);
 
 inline unsigned int GLI_uiGetMipmapTextureSize(unsigned int SizeX, unsigned int SizeY)
 {
-    float fSize = 1.34f;
-    fSize *= (float)(SizeX * SizeY);
-    return (((unsigned int)fSize + 15) & ~15) + 0x400;
+    unsigned int Size = SizeX * SizeY;
+    Size = (unsigned int)(1.34f * (float)Size);
+    return ((Size + 15) & ~15) + 0x400;
 }
 
 void GLI_vOpenTXCFile(void);
@@ -2423,7 +2423,7 @@ int GLI_xLoadTextureTXR(GLI_tdstTexture_* p_stTexture, char* FileName)
             TBF_vCreateEmptyTexture();
             return 0;
         }
-        CD_Seek(GLI_g_TXC_File, *(int*)((int)&pTXCHeaders->PositionInFile + i * sizeof(ConcatFileHeader_)), 0);
+        CD_Seek(GLI_g_TXC_File, pTXCHeaders[i].PositionInFile, 0);
         CD_Read(GLI_g_TXC_File, GLI_g_CurrentTexture, 0x10);
         Header = *(S_TXR_Header_*)GLI_g_CurrentTexture;
         GLI_g_CurrentTexture += 0x10;

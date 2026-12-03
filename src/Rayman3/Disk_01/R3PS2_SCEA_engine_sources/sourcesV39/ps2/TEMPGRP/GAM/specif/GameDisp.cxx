@@ -16,7 +16,7 @@ struct MTH3D_tdstVector_ {
 };
 
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
-typedef struct GEO_tdstColor_ { float xR; float xG; float xB; float xA; } GEO_tdstColor_;
+typedef struct GEO_tdstColor_ { float xR; float xG; float xB; } GEO_tdstColor_;
 typedef struct GLD_tdstViewportAttributes_ { unsigned char _pad[0x70]; } GLD_tdstViewportAttributes_;
 typedef struct MAT_tdstTransformation_ { int eType; unsigned char _pad0[12]; struct { float a[12]; MTH3D_tdstVector_ stPos; float w; } stTransformMatrix; unsigned char _pad1[0x20]; } MAT_tdstTransformation_;
 typedef struct SECT_tdstSector_ {
@@ -29,7 +29,7 @@ typedef struct tdstEngineObject_ {
     int h_Dynam; /* +0x8 */
     int h_Brain; /* +0xc */
     int h_Cineinfo; /* +0x10 */
-    unsigned char _pad[0xc]; /* +0x14 */
+    unsigned char _pad[0x8]; /* +0x14 */
     int h_MSLight; /* +0x1c */
     int h_SectInfo; /* +0x20 */
 } tdstEngineObject_;
@@ -76,6 +76,12 @@ void IPO_fn_vFrameEndForRLITables(void);
 void SHW_fn_vInitShadowCounter(void);
 void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* p_stPos, short hDevice, short hViewport, GLD_tdstViewportAttributes_* p_stAttr, HIE_tdstSuperObject_* hSector, unsigned int ulDisplayMode);
 }
+inline unsigned int GAM_ulColorToRGB(GEO_tdstColor_* p)
+{
+    GEO_tdstColor_ c = *p;
+    return ((int)(c.xR * 255.0f) & 0xff) | ((int)(c.xG * 255.0f) & 0xff) << 8 | ((int)(c.xB * 255.0f) & 0xff) << 16;
+}
+struct GAM_tdstIntVector_ { int x; int y; int z; };
 inline GLD_tdstViewportAttributes_* GAM_p_stGetViewportAttr(unsigned char ucIndex)
 {
     return &g_stEngineStructure.a_stViewportAttr[ucIndex];
@@ -131,20 +137,20 @@ inline void GAM_vClearCop0Register24(void)
  */
 extern "C" char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
 {
-    HIE_tdstSuperObject_* hCamCurrentSector;
-    MTH3D_tdstVector_ stAbsolutePositionOfCamera;
-    HIE_tdstSuperObject_* hSprObjCamera;
-    char cReturn;
-    int bWriteEnabled;
-    GLI_tdstLight_** p_hLight;
-    SECT_tdstSector_* p_stSector;
-    short i;
     GEO_tdstColor_ stColor;
+    MTH3D_tdstVector_ stAbsolutePositionOfCamera;
+    int bWriteEnabled;
+    char cReturn;
+    HIE_tdstSuperObject_* hSprObjCamera;
+    HIE_tdstSuperObject_* hCamCurrentSector;
+    GLI_tdstLight_** p_hLight;
+    short i;
+    SECT_tdstSector_* p_stSector;
 
     cReturn = 1;
     GLD_bBeginWriteToDevice(g_stEngineStructure.hGLDDevice);
     GLI_xClearViewingList();
-    if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, GAM_hGetViewport(_ucIndex), GAM_p_stGetViewportAttr(_ucIndex), &bWriteEnabled))
+    if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], &bWriteEnabled))
     {
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 42, -1, 255, 255, NULL);
@@ -158,9 +164,7 @@ extern "C" char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
             GEO_fn_vMorphAddInMainLoop();
             GAM_vClearCop0Register24();
             hSprObjCamera = CAM_fn_hGetActiveCamera(_ucIndex);
-            ((int*)&stAbsolutePositionOfCamera)[0] = ((int*)&hSprObjCamera->hGlobalMatrix->stTransformMatrix.stPos)[0];
-            ((int*)&stAbsolutePositionOfCamera)[1] = ((int*)&hSprObjCamera->hGlobalMatrix->stTransformMatrix.stPos)[1];
-            ((int*)&stAbsolutePositionOfCamera)[2] = ((int*)&hSprObjCamera->hGlobalMatrix->stTransformMatrix.stPos)[2];
+            *(GAM_tdstIntVector_*)&stAbsolutePositionOfCamera = *(GAM_tdstIntVector_*)&hSprObjCamera->hGlobalMatrix->stTransformMatrix.stPos;
             hCamCurrentSector = fn_h_SectInfoGetCurrentSector(hSprObjCamera->hLinkedObject.p_stCharacter->h_SectInfo);
             CAM_fn_vApplyTransparencyOnSuperObject(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo);
             p_stSector = hCamCurrentSector->hLinkedObject.p_stSector;
@@ -170,19 +174,20 @@ extern "C" char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
                 if (GLI_lGetLightType(*p_hLight) == 6)
                 {
                     GLI_xGetLightBackgroundColor(*p_hLight, &stColor);
-                    GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), ((int)(stColor.xR * 255.0f) & 0xff) | ((int)(stColor.xG * 255.0f) & 0xff) << 8 | ((int)(stColor.xB * 255.0f) & 0xff) << 16);
+                    stColor = stColor;
+                    GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), ((int)(stColor.xG * 255.0f) & 0xff) << 8 | ((int)(stColor.xR * 255.0f) & 0xff) | ((int)(stColor.xB * 255.0f) & 0xff) << 16);
                     break;
                 }
             }
-            GLI_vClearViewportRegion(GAM_p_stGetViewportAttr(_ucIndex));
+            GLI_vClearViewportRegion(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             GAM_vClearCop0Register24();
             IPO_fn_vFrameInitForRLITables();
             SHW_fn_vInitShadowCounter();
-            SCT_fn_vSendSectorWhereIAmToViewportWithMirror(&stAbsolutePositionOfCamera, g_stEngineStructure.hGLDDevice, GAM_hGetViewport(_ucIndex), GAM_p_stGetViewportAttr(_ucIndex), hCamCurrentSector, g_stEngineStructure.ulDisplayMode);
+            SCT_fn_vSendSectorWhereIAmToViewportWithMirror(&stAbsolutePositionOfCamera, g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], hCamCurrentSector, g_stEngineStructure.ulDisplayMode);
             IPO_fn_vFrameEndForRLITables();
             GAM_vClearCop0Register24();
             CAM_fn_vRestoreTransparencyOnSuperObject(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo);
-            GLD_bEndWriteToDevice(g_stEngineStructure.hGLDDevice, GAM_p_stGetViewportAttr(_ucIndex));
+            GLD_bEndWriteToDevice(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             return cReturn;
         }
     }

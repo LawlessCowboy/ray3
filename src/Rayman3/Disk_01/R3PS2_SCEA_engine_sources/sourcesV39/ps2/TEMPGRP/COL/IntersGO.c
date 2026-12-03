@@ -394,11 +394,21 @@ void INT_fn_vViewAndAddFaceElementInList(short xNbMaxElements, short* p_xNbEleme
     if (bBack)
         return;
 
-    MTH_DISTANCE_TO(xDistance, p_stVertexA, p_stHit);
-
-    for (xFaceIndex = *p_xNbElements; xFaceIndex > 0 && xDistance < d_stDataOfElement[xFaceIndex-1].xDistance; xFaceIndex--)
     {
-        memcpy(&d_stDataOfElement[xFaceIndex], &d_stDataOfElement[xFaceIndex-1], sizeof(GLI_tdstDataOfElement_));
+        float dz = p_stHit->xZ - p_stVertexA->xZ;
+        float dy = p_stHit->xY - p_stVertexA->xY;
+        float dx = p_stHit->xX - p_stVertexA->xX;
+        float dn;
+        MTH_SQR3_TO(dn, dx, dy, dz);
+        MTH_SQRT_TO(xDistance, dn);
+    }
+
+    xFaceIndex = *p_xNbElements;
+    while (xFaceIndex > 0 && xDistance < d_stDataOfElement[xFaceIndex-1].xDistance)
+    {
+        if (xFaceIndex < xNbMaxElements)
+            memcpy(&d_stDataOfElement[xFaceIndex], &d_stDataOfElement[xFaceIndex-1], sizeof(GLI_tdstDataOfElement_));
+        xFaceIndex--;
     }
 
     if (xFaceIndex < xNbMaxElements)

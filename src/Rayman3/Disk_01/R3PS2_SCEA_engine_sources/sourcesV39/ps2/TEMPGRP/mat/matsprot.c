@@ -1238,6 +1238,29 @@ void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation_* _hTransform, MTH3D_
     }
 }
 
+static inline void MAT_vSwapFloats(float* a, float* b)
+{
+    float t = *a;
+    *a = *b;
+    *b = t;
+}
+
+static inline void MAT_vSetVec4(MTH4D_tdstVector_* d, float x, float y, float z, float w)
+{
+    d->xX = x;
+    d->xY = y;
+    d->xZ = z;
+    d->xW = w;
+}
+
+static inline void MAT_vSetRotVec(MTH4D_tdstVector_* d, MTH3D_tdstVector_* s)
+{
+    *(int*)&d->xX = *(int*)&s->xX;
+    *(int*)&d->xY = *(int*)&s->xY;
+    *(int*)&d->xZ = *(int*)&s->xZ;
+    d->xW = 1.0f;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matsprot.c lines 1039–1124 */
 /* addr: 0x002f8960  size: 792 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1279,11 +1302,9 @@ void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation_* _hTransform, MTH3D_
 void MAT_fn_vSetRotationMatrix(MAT_tdstTransformation_* _hTransform, MTH3D_tdstMatrix_* _p_stRotationMatrix)
 {
     MTH4D_tdstMatrix_ TmpMat;
-    float xQX;
-    float xQY;
-    float xQZ;
-    float xQW;
+    float xQX; float xQY; float xQZ; float xQW;
     float xZoom;
+    MTH4D_tdstMatrix_* pM;
 
     switch (_hTransform->eType)
     {
@@ -1320,16 +1341,22 @@ void MAT_fn_vSetRotationMatrix(MAT_tdstTransformation_* _hTransform, MTH3D_tdstM
         break;
 
     case MAT_eTransform_ComplexRotationScale:
+        pM = &_hTransform->stTransformMatrix;
         MAT_fn_vQuatToMatrix(&TmpMat, _hTransform->stScaleVector.xX, _hTransform->stScaleVector.xY, _hTransform->stScaleVector.xZ, _hTransform->stScaleVector.xW);
-        MAT_M_vTransposeRotationMatrix(TmpMat);
-        MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(&_hTransform->stTransformMatrix, &TmpMat, &_hTransform->stTransformMatrix);
-        MAT_M_vCopyRotationMatrix(TmpMat, _p_stRotationMatrix);
-        MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(&_hTransform->stTransformMatrix, &TmpMat, &_hTransform->stTransformMatrix);
+        MAT_vSwapFloats((float*)&TmpMat.stCol_0 + 1, (float*)&TmpMat.stCol_1);
+        MAT_vSwapFloats((float*)&TmpMat.stCol_0 + 2, (float*)&TmpMat.stCol_2);
+        MAT_vSwapFloats(&TmpMat.stCol_1.xZ, &TmpMat.stCol_2.xY);
+        MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(pM, &TmpMat, pM);
+        MAT_M_vSetRotationVector(TmpMat.stCol_0, &_p_stRotationMatrix->stCol_0);
+        MAT_vSetRotVec(&TmpMat.stCol_1, &_p_stRotationMatrix->stCol_1);
+        MAT_vSetRotVec(&TmpMat.stCol_2, &_p_stRotationMatrix->stCol_2);
+        TmpMat.stCol_3.xX = 0.0f;
+        TmpMat.stCol_3.xY = 0.0f;
+        TmpMat.stCol_3.xZ = 0.0f;
+        TmpMat.stCol_3.xW = 1.0f;
+        MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(pM, &TmpMat, pM);
         MAT_fn_v_MatrixToQuat(&TmpMat, &xQX, &xQY, &xQZ, &xQW);
-        _hTransform->stScaleVector.xX = xQX;
-        _hTransform->stScaleVector.xY = xQY;
-        _hTransform->stScaleVector.xZ = xQZ;
-        _hTransform->stScaleVector.xW = xQW;
+        MAT_vSetVec4(&_hTransform->stScaleVector, xQX, xQY, xQZ, xQW);
         break;
     }
 }

@@ -1034,6 +1034,53 @@ void MEC_fn_vFreePlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_*
     }
 }
 
+extern void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
+extern unsigned char MAT_fn_bAreRotationEquivalent(MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
+extern void MAT_fn_vGetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stI, MTH3D_tdstVector_* _p_stJ, MTH3D_tdstVector_* _p_stK);
+extern void MAT_fn_vInitTransformationAndType(MAT_tdstTransformation_* _hTransform, MAT_tdeTranformationType_ _eType, MTH3D_tdstVector_* _p_stI, MTH3D_tdstVector_* _p_stJ, MTH3D_tdstVector_* _p_stK, MTH3D_tdstVector_* _p_stTranslation);
+extern void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale);
+extern void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* _hSprObj);
+
+#define MEC_M_vPfmCopyCol3ToVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
+
+inline void MEC_vPfmSubVector(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    _p_stDst->xX = _p_stA->xX - _p_stB->xX;
+    _p_stDst->xY = _p_stA->xY - _p_stB->xY;
+    _p_stDst->xZ = _p_stA->xZ - _p_stB->xZ;
+}
+#define MEC_M_vPfmSubVector(_d, _a, _b) { (_d)->xX = (_a)->xX - (_b)->xX; (_d)->xY = (_a)->xY - (_b)->xY; (_d)->xZ = (_a)->xZ - (_b)->xZ; }
+
+inline float MEC_M_xPfmCrossComponent(float _xA, float _xB, float _xC, float _xD)
+{
+    float _xResult;
+    asm { mula.s _xA, _xB }
+    asm { msub.s _xResult, _xC, _xD }
+    return _xResult;
+}
+
+#define MEC_M_vPfmCross(_d, _a, _b)                                             \
+    {                                                                          \
+        (_d)->xX = MEC_M_xPfmCrossComponent((_a)->xY, (_b)->xZ, (_a)->xZ, (_b)->xY); \
+        (_d)->xY = MEC_M_xPfmCrossComponent((_a)->xZ, (_b)->xX, (_a)->xX, (_b)->xZ); \
+        (_d)->xZ = MEC_M_xPfmCrossComponent((_a)->xX, (_b)->xY, (_a)->xY, (_b)->xX); \
+    }
+
+inline float MEC_xPfmSqrt(float _x) { float _r; asm { sqrt.s _r, _x } return _r; }
+inline float MEC_xPfmSqr3(float _x, float _y, float _z) { float _r; asm { mula.s _x, _x } asm { madda.s _y, _y } asm { madd.s _r, _z, _z } return _r; }
+#define MEC_M_vPfmNormalize(_v)                                                \
+    {                                                                          \
+        float _xZ = (_v)->xZ, _xY = (_v)->xY, _xX = (_v)->xX; \
+        xNorm = MEC_xPfmSqrt(MEC_xPfmSqr3(_xX, _xY, _xZ)); \
+        if (xNorm != 0.0f)                                                     \
+        {                                                                      \
+            xNorm = 1.0f / xNorm;                                              \
+            (_v)->xX = xNorm * _xX;                                            \
+            (_v)->xY = xNorm * (_v)->xY;                                       \
+            (_v)->xZ = xNorm * (_v)->xZ;                                       \
+        }                                                                      \
+    }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECPfm.c lines 168–228 */
 /* addr: 0x00310870  size: 1048 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1086,14 +1133,50 @@ void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstS
 {
     float xNorm;
     MTH3D_tdstVector_* p_stContact;
-    MTH3D_tdstVector_ stK;
-    MTH3D_tdstVector_ stJ;
+    union { MTH3D_tdstVector_ v; unsigned int i[3]; } stVector;
     MTH3D_tdstVector_ stI;
-    MTH3D_tdstVector_ stVector;
-    MAT_tdstTransformation_* hCurrentDynamicMatrix;
+    MTH3D_tdstVector_ stJ;
+    MTH3D_tdstVector_ stK;
     MAT_tdstTransformation_* hPreviousDynamicMatrix;
+    MAT_tdstTransformation_* hCurrentDynamicMatrix;
     MAT_tdstTransformation_ stMatrix;
-    /* TODO: decompile from asm/... */
+
+    hPreviousDynamicMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
+    hCurrentDynamicMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+
+    MAT_fn_vCompose(&stMatrix, hCurrentMatrix, hInvPreviousMatrix);
+
+    p_stContact = &p_stDynamic->m_tdstDynamicsComplexBlock.m_stContact;
+    stVector.i[0] = ((unsigned int*)&hCurrentDynamicMatrix->stTransformMatrix.stCol_3)[0]; stVector.i[1] = ((unsigned int*)&hCurrentDynamicMatrix->stTransformMatrix.stCol_3)[1]; stVector.i[2] = ((unsigned int*)&hCurrentDynamicMatrix->stTransformMatrix.stCol_3)[2];
+    MEC_vPfmSubVector(&stVector.v, &stVector.v, p_stContact);
+    { MTH3D_tdstVector_* p = &stVector.v; p->xX = 0.0f; p->xY = 0.0f; }
+
+    MAT_fn_vCompose(hPreviousDynamicMatrix, &stMatrix, hPreviousDynamicMatrix);
+    MAT_fn_vCompose(hCurrentDynamicMatrix, &stMatrix, hCurrentDynamicMatrix);
+
+    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x1000) ? 1 : 0) && !MAT_fn_bAreRotationEquivalent(hPreviousMatrix, hCurrentMatrix))
+    {
+        MAT_fn_vGetRotationVectors(hPreviousDynamicMatrix, &stI, &stJ, &stK);
+        stJ.xZ = 0.0f;
+        MEC_M_vPfmNormalize(&stJ);
+        stK.xX = 0.0f; stK.xY = 0.0f; stK.xZ = 1.0f;
+        MEC_M_vPfmCross(&stI, &stJ, &stK);
+        { xNorm = MEC_xPfmSqrt(MEC_xPfmSqr3(stI.xX, stI.xY, stI.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; stI.xX = xNorm * stI.xX; stI.xY = xNorm * stI.xY; stI.xZ = xNorm * stI.xZ; } }
+        MAT_fn_vInitTransformationAndType(hPreviousDynamicMatrix, MAT_eTransform_Rotation, &stI, &stJ, &stK, (MTH3D_tdstVector_*)&hPreviousDynamicMatrix->stTransformMatrix.stCol_3);
+        MAT_fn_vSetScale(hPreviousDynamicMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale);
+
+        MAT_fn_vGetRotationVectors(hCurrentDynamicMatrix, &stI, &stJ, &stK);
+        stJ.xZ = 0.0f;
+        MEC_M_vPfmNormalize(&stJ);
+        stK.xX = 0.0f; stK.xY = 0.0f; stK.xZ = 1.0f;
+        MEC_M_vPfmCross(&stI, &stJ, &stK);
+        { xNorm = MEC_xPfmSqrt(MEC_xPfmSqr3(stI.xX, stI.xY, stI.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; stI.xX = xNorm * stI.xX; stI.xY = xNorm * stI.xY; stI.xZ = xNorm * stI.xZ; } }
+        MAT_fn_vInitTransformationAndType(hCurrentDynamicMatrix, MAT_eTransform_Rotation, &stI, &stJ, &stK, (MTH3D_tdstVector_*)&hCurrentDynamicMatrix->stTransformMatrix.stCol_3);
+        MAT_fn_vSetScale(hCurrentDynamicMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale);
+    }
+
+    *hSupObj->hGlobalMatrix = *hCurrentDynamicMatrix;
+    HIE_fn_vComputeNewRelativeMatrix(hSupObj);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECPfm.c lines 41–84 */

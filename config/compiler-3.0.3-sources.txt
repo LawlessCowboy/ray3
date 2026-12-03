@@ -298,3 +298,28 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/DNMMTH.
 # inline in the wait loops, c.le.s/trunc.w.s; 3.0.1 calls fptoui); other
 # recorded matches in the file still MATCH, 0 lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/ino/ps2/joyps2.c
+# u_draw.c: +GLI_DRV_SendAllTransparentEITs (retail fills jal delay slots with mtbpc; 3.0.1 emits mtbpc;nop;jal); all 23 other recorded matches in the file still MATCH, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_draw.c
+# MECPfm.c: +MEC_fn_vDynamicComputeAbsoluteMatrix (retail fills bc1t/jal delay slots with move a0; 3.0.1 puts addiu t1 there); other recorded matches in the file still MATCH, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECPfm.c
+# u_drawSprites.c: +J_DrawSpriteGenList (nop placement at +0x2ec/+0x38c differs under 3.0.1; MATCH 1048/1048 under 3.0.3). GLI_vEnd2DSpritesWithUVs, GLI_vEndWorldSprites still MATCH; DrawAllIndexedSprites has one mtc1 swap at +0x23c under both compilers.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSprites.c
+# StdGame.c: +fn_vStdGameInit (3.0.1 builds each &v.xX of an int-copied stack vector in a register, 1180 vs 1132 bytes; 3.0.3 folds it); every other function in the file checked under both compilers, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/StdGame.c
+# initeng.cxx: moved for the permuter. fn_vFirstInitEngine is EQUIVALENT under 3.0.3 (1468/1468; only an a0/v1 swap in inlined fn_ulReadUncached) but 1480/1468 under 3.0.1 (3.0.1 CSEs the 0x1000D4xx hardware addresses). The four recorded matches (GAM_fn_vLoadTextures, fn_vInitEngineWhenInitApplication, fn_vInitLevelLoop, fn_vDesInitLevelLoop) still MATCH under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/initeng.cxx
+# CsSphElt.c: moved for the permuter. COL_fn_vCollideStaticSphereWithStaticSphere is 1612/1612 under 3.0.3 (1632/1612 under 3.0.1, which materialises &tmp for the swap copy) with 44 scheduling rows left around the inlined MAT_fn_vApplyOnVertex copy-out. The two recorded matches (COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes, ...WithStaticElements) still MATCH under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/CsSphElt.c
+# Cond.c: moved so fn_p_st_UserEvent_IsSet matches (532/532 under 3.0.3; 548/532 under 3.0.1, which sends *(int*)&local.field copies through address registers). Sonnet/Opus worker rechecked all recorded Cond.c matches under 3.0.3: none lost (re-verified below).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Cond.c
+# SDLInterpol.cpp: trial under 3.0.3 (user-approved 2026-11-26) so GLI_vInterpolAllNormalMatrix gets retail delay-slot fills around the VU0 asm helper.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLInterpol.cpp
+# WatrPlan.c: trial under 3.0.3 (user-approved 2026-11-26): 3.0.1 materialises the punned local address in GLI_vSinusEffetOn3DVertex (272 vs 268 bytes).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/WatrPlan.c
+# MSlight.c: trial under 3.0.3 (user-approved 2026-11-29): fn_vUpdateLight's retail frame, saved-register count and &local folding only line up under 3.0.3 (1784 vs 1780 bytes); all 28 recorded matches in the file still MATCH under 3.0.3-pad7b.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/MSlight.c
+# DisplayMenu2D.c: trial under 3.0.3 (user-approved 2026-12-01): fn_vDrawRecapPage matches under both compilers and all 16 recorded matches hold; fn_vDrawGlobalInfo drops from 69 to 8 rows, Cinematic 14, Classic 30.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c
+# MECCol.c: gains MEC_fn_vEdgeAnalysis (3.0.1 builds a base pointer for word
+# copies into stack vectors); no recorded match lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECCol.c

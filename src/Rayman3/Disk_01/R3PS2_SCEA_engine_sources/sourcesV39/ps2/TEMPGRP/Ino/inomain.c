@@ -77,7 +77,9 @@ inline short INO_fn_wIsInit(void)
 inline short INO_fn_wIsHandleValid(stDevice* _hDev)
 {
     stDevice** p_hDevice;
+    stDevice** p_hDev2;
     short xIndex;
+    short xIdx2;
 
     if (_hDev && (INO_gs_ucINOInitOK ? 1 : 0))
     {
@@ -109,6 +111,7 @@ inline short INO_fn_wIsHandleValid(stDevice* _hDev)
 void INO_fn_vRelease(void)
 {
     short xIndex;
+    short xIdx2;
     stDevice* p_stDev;
 
     if (INO_gs_ucINOInitOK)
@@ -268,12 +271,14 @@ short INO_fn_wDeactivateDevice(stDevice* _hDev)
  */
 short INO_fn_wReadAllDevices(unsigned short _uwType, short _wMode)
 {
-    short wReadResult;
-    stDevice** p_hDevice;
     short xIndex;
+    stDevice** p_hDevice;
     short wResult;
     short wOneGood;
+    stDevice** p_hDev2;
+    short xIdx2;
     stDevice* hDev;
+    short wReadResult;
 
     wOneGood = -1;
     wResult = 1;
@@ -283,9 +288,9 @@ short INO_fn_wReadAllDevices(unsigned short _uwType, short _wMode)
         return wOneGood;
     }
 
-    for (xIndex = INO_gs_xNbDevice - 1, p_hDevice = (stDevice**)&INO_gs_a_tdhDevice[xIndex]; xIndex >= 0; xIndex--, p_hDevice--)
+    for (xIdx2 = INO_gs_xNbDevice - 1, p_hDev2 = (stDevice**)&INO_gs_a_tdhDevice[xIdx2]; xIdx2 >= 0; xIdx2--, p_hDev2--)
     {
-        INO_fn_wIsConnectedFast(*p_hDevice);
+        INO_fn_wIsConnectedFast(*p_hDev2);
     }
 
     for (xIndex = INO_gs_xNbDevice - 1, p_hDevice = (stDevice**)&INO_gs_a_tdhDevice[xIndex]; xIndex >= 0; xIndex--, p_hDevice--)
@@ -296,13 +301,14 @@ short INO_fn_wReadAllDevices(unsigned short _uwType, short _wMode)
             switch (_wMode)
             {
             case 1:
-                if (hDev->m_uwType != 0x10)
+                switch (hDev->m_uwType)
                 {
-                    wReadResult = -1;
-                }
-                else
-                {
+                case 0x10:
                     wReadResult = INO_fn_wIsJoystickConnectedFast(hDev);
+                    break;
+                default:
+                    wReadResult = -1;
+                    break;
                 }
                 if (wReadResult == 1)
                 {
@@ -317,45 +323,23 @@ short INO_fn_wReadAllDevices(unsigned short _uwType, short _wMode)
             default:
                 if (hDev->m_p_stState->m_ucStatus & 1)
                 {
-                    if (hDev->m_pfnRead)
-                    {
-                        wReadResult = hDev->m_pfnRead(hDev);
-                    }
-                    else
-                    {
-                        wReadResult = -1;
-                    }
+                    wReadResult = hDev->m_pfnRead ? hDev->m_pfnRead(hDev) : -1;
                     wOneGood = 1;
                     if (wResult != -1)
                     {
-                        if (wReadResult == -1)
-                        {
-                            wResult = -1;
-                        }
-                        else
-                        {
-                            wResult = wResult & wReadResult;
-                        }
+                        wResult = (wReadResult == -1) ? -1 : (wResult & wReadResult);
                     }
-                }
-                else
-                {
-                    hDev->m_p_stState->m_ucStatus &= ~1;
                 }
                 break;
             }
         }
     }
 
-    if (wOneGood != -1)
+    if (wOneGood == -1 && _wMode != 1)
     {
-        return wResult;
+        return INO_fn_wReadAllDevices(_uwType, 1);
     }
-    if (_wMode == 1)
-    {
-        return wResult;
-    }
-    return INO_fn_wReadAllDevices(_uwType, 1);
+    return wResult;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ino\inomain.c lines 422–450 */
@@ -426,7 +410,9 @@ short INO_fn_wIsConnectedFast(stDevice* _hDev)
 int INO_fn_wIsJoyConnected(int JoyNb)
 {
     short xIndex;
+    short xIdx2;
     stDevice** p_hDevice;
+    stDevice** p_hDev2;
     int iResult;
     stDevice* hDev;
 

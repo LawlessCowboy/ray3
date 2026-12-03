@@ -1388,6 +1388,13 @@ void GLI_v_CalculateVectorsFor3DRain(MAT_tdstTransformation_* param0, float* pDi
 extern void GLI_v_CalculateInverseCamMat(MAT_tdstTransformation_* pInvertedCam, GLD_tdstViewportAttributes_* pViewport);
 extern void GLI_v_CalculateVectorsFor3DRain(MAT_tdstTransformation_* pInvertedCam, float* pDirection, float sx, float sy);
 
+extern void PS2glBegin(int mode);
+extern void PS2glEnd(void);
+extern void PS2glColor4f(float r, float g, float b, float a);
+extern void PS2glTexCoord2f(float s, float t);
+extern void PS2glVertex3d(double x, double y, double z);
+extern int rand(void);
+
 extern void VAC_SetMaterial(void* hContainer, GLI_tdstMaterial_* pMat);
 extern void VAC_UnAcquireAndDraw(void* hContainer, unsigned int NbSprites);
 
@@ -1436,6 +1443,10 @@ inline float MTH_M_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
     asm { mula.s _xA, _xB }
     asm { msub.s _xResult, _xC, _xD }
     return _xResult;
+}
+inline float GLI_xRandom(float _xMin, float _xMax)
+{
+    return _xMin + (_xMax - _xMin) * ((float)rand() / 2147483648.0f);
 }
 #define MTH3D_M_vMulScalarVector(_d,_s,_v) { float _x = (_s); (_d)->xX = _x * (_v)->xX; (_d)->xY = _x * (_v)->xY; (_d)->xZ = _x * (_v)->xZ; }
 #define MTH3D_M_vCrossProductVector(_d, _a, _b)                                    \
@@ -1990,15 +2001,116 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes_* pViewport, MTH3D_tdstVe
     float xNorm;
     int i;
     float Length;
-    MTH3D_tdstVector_ PosCurrent;
-    MTH3D_tdstVector_ Pos3;
-    MTH3D_tdstVector_ Pos2;
-    MTH3D_tdstVector_ Pos1;
-    MTH3D_tdstVector_ DirectionStep;
-    MTH3D_tdstVector_ Direction2;
     MTH3D_tdstVector_ Direction;
+    MTH3D_tdstVector_ Direction2;
+    MTH3D_tdstVector_ DirectionStep;
+    MTH3D_tdstVector_ Pos1;
+    MTH3D_tdstVector_ Pos2;
+    MTH3D_tdstVector_ Pos3;
+    MTH3D_tdstVector_ PosCurrent;
     MAT_tdstTransformation_ InvertedCam;
-    /* TODO: decompile from asm/... */
+    /* Neither local is in the retail debug list. xAlpha keeps the random
+     * alpha in a register across the calls; the unused xRnd changes no
+     * instruction but is needed for retail's argument order in the
+     * PS2glTexCoord2f(1,0)/(0,1) calls (any extra declared local works). */
+    float xAlpha;
+    float xRnd;
+
+    Direction.xX = pDestination->xX - pSource->xX;
+    Direction.xY = pDestination->xY - pSource->xY;
+    Direction.xZ = pDestination->xZ - pSource->xZ;
+    ((int*)&DirectionStep)[0] = ((int*)&Direction)[0]; ((int*)&DirectionStep)[1] = ((int*)&Direction)[1]; ((int*)&DirectionStep)[2] = ((int*)&Direction)[2];
+    DirectionStep.xX /= 7.0f;
+    DirectionStep.xY /= 7.0f;
+    DirectionStep.xZ /= 7.0f;
+    Length = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction.xX, Direction.xY, Direction.xZ));
+    Length *= 1.0f / 14.0f;
+    xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction.xX, Direction.xY, Direction.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; Direction.xX = xNorm * Direction.xX; Direction.xY = xNorm * Direction.xY; Direction.xZ = xNorm * Direction.xZ; }
+    GLI_v_CalculateInverseCamMat(&InvertedCam, pViewport);
+    ((int*)&Pos1)[0] = ((int*)pSource)[0]; ((int*)&Pos1)[1] = ((int*)pSource)[1]; ((int*)&Pos1)[2] = ((int*)pSource)[2];
+    ((int*)&PosCurrent)[0] = ((int*)pSource)[0]; ((int*)&PosCurrent)[1] = ((int*)pSource)[1]; ((int*)&PosCurrent)[2] = ((int*)pSource)[2];
+
+    xAlpha = GLI_xRandom(0.0f, 1.0f);
+    GLI_BIG_GLOBALS_xGlobalAlpha = xAlpha;
+
+    PS2glBegin(4);
+    PS2glColor4f(0.5f, 0.5f, 0.5f, xAlpha);
+
+    i = 0;
+    do
+    {
+        Pos2.xX = PosCurrent.xX + DirectionStep.xX;
+        Pos2.xY = PosCurrent.xY + DirectionStep.xY;
+        Pos2.xZ = PosCurrent.xZ + DirectionStep.xZ;
+        ((int*)&PosCurrent)[0] = ((int*)&Pos2)[0]; ((int*)&PosCurrent)[1] = ((int*)&Pos2)[1]; ((int*)&PosCurrent)[2] = ((int*)&Pos2)[2];
+        if (i != 6)
+        {
+            Pos2.xX += -Length + (Length - -Length) * ((float)rand() / 2147483648.0f);
+            Pos2.xY += -Length + (Length - -Length) * ((float)rand() / 2147483648.0f);
+        }
+
+        Direction2.xX = Pos2.xX - Pos1.xX;
+        Direction2.xY = Pos2.xY - Pos1.xY;
+        Direction2.xZ = Pos2.xZ - Pos1.xZ;
+        xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction2.xX, Direction2.xY, Direction2.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; Direction2.xX = xNorm * Direction2.xX; Direction2.xY = xNorm * Direction2.xY; Direction2.xZ = xNorm * Direction2.xZ; }
+
+        GLI_v_CalculateVectorsFor3DRain(&InvertedCam, (float*)&Direction2, xSize, 1.0f);
+
+        PS2glColor4f(0.5f, 0.5f, 0.5f, xAlpha);
+        PS2glTexCoord2f(0.0f, 0.0f);
+        PS2glVertex3d(Pos1.xX - GLI_g_stXVect.xX, Pos1.xY - GLI_g_stXVect.xY, Pos1.xZ - GLI_g_stXVect.xZ);
+
+        PS2glTexCoord2f(1.0f, 0.0f);
+        PS2glVertex3d(Pos1.xX + GLI_g_stXVect.xX, Pos1.xY + GLI_g_stXVect.xY, Pos1.xZ + GLI_g_stXVect.xZ);
+
+        PS2glTexCoord2f(1.0f, 1.0f);
+        PS2glVertex3d(Pos2.xX + GLI_g_stXVect.xX, Pos2.xY + GLI_g_stXVect.xY, Pos2.xZ + GLI_g_stXVect.xZ);
+
+        PS2glTexCoord2f(0.0f, 0.0f);
+        PS2glVertex3d(Pos1.xX - GLI_g_stXVect.xX, Pos1.xY - GLI_g_stXVect.xY, Pos1.xZ - GLI_g_stXVect.xZ);
+
+        PS2glTexCoord2f(1.0f, 1.0f);
+        PS2glVertex3d(Pos2.xX + GLI_g_stXVect.xX, Pos2.xY + GLI_g_stXVect.xY, Pos2.xZ + GLI_g_stXVect.xZ);
+
+        PS2glTexCoord2f(0.0f, 1.0f);
+        PS2glVertex3d(Pos2.xX - GLI_g_stXVect.xX, Pos2.xY - GLI_g_stXVect.xY, Pos2.xZ - GLI_g_stXVect.xZ);
+
+        if (i != 6)
+        {
+            ((int*)&Pos3)[0] = ((int*)&Pos2)[0]; ((int*)&Pos3)[1] = ((int*)&Pos2)[1]; ((int*)&Pos3)[2] = ((int*)&Pos2)[2];
+            Pos3.xX += 2.0f * -Length + (2.0f * Length - 2.0f * -Length) * ((float)rand() / 2147483648.0f);
+            Pos3.xY += 2.0f * -Length + (2.0f * Length - 2.0f * -Length) * ((float)rand() / 2147483648.0f);
+            Pos3.xZ += 2.0f * -Length + (-Length - 2.0f * -Length) * ((float)rand() / 2147483648.0f);
+
+            PS2glColor4f(0.5f, 0.5f, 0.5f, 0.5f * xAlpha);
+            PS2glTexCoord2f(0.0f, 0.0f);
+            PS2glTexCoord2f(0.0f, 0.0f);
+            PS2glVertex3d(Pos2.xX - GLI_g_stXVect.xX, Pos2.xY - GLI_g_stXVect.xY, Pos2.xZ - GLI_g_stXVect.xZ);
+
+            PS2glTexCoord2f(1.0f, 0.0f);
+            PS2glVertex3d(Pos2.xX + GLI_g_stXVect.xX, Pos2.xY + GLI_g_stXVect.xY, Pos2.xZ + GLI_g_stXVect.xZ);
+
+            PS2glColor4f(0.5f, 0.5f, 0.5f, 0.0f);
+            PS2glTexCoord2f(1.0f, 1.0f);
+            PS2glVertex3d(Pos3.xX + GLI_g_stXVect.xX, Pos3.xY + GLI_g_stXVect.xY, Pos3.xZ + GLI_g_stXVect.xZ);
+
+            PS2glColor4f(0.5f, 0.5f, 0.5f, 0.5f * xAlpha);
+            PS2glTexCoord2f(0.0f, 0.0f);
+            PS2glVertex3d(Pos2.xX - GLI_g_stXVect.xX, Pos2.xY - GLI_g_stXVect.xY, Pos2.xZ - GLI_g_stXVect.xZ);
+
+            PS2glColor4f(0.5f, 0.5f, 0.5f, 0.0f);
+            PS2glTexCoord2f(1.0f, 1.0f);
+            PS2glVertex3d(Pos3.xX + GLI_g_stXVect.xX, Pos3.xY + GLI_g_stXVect.xY, Pos3.xZ + GLI_g_stXVect.xZ);
+
+            PS2glTexCoord2f(0.0f, 1.0f);
+            PS2glVertex3d(Pos3.xX - GLI_g_stXVect.xX, Pos3.xY - GLI_g_stXVect.xY, Pos3.xZ - GLI_g_stXVect.xZ);
+        }
+
+        i++;
+        ((int*)&Pos1)[0] = ((int*)&Pos2)[0]; ((int*)&Pos1)[1] = ((int*)&Pos2)[1]; ((int*)&Pos1)[2] = ((int*)&Pos2)[2];
+    } while (i < 7);
+
+    PS2glEnd();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawAGO2.c lines 817–921 */
@@ -2938,23 +3050,238 @@ void GLI_vDisplaySerialLeaves(GLD_tdstViewportAttributes_* pViewport, AGO2_Leave
  */
 void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeeParticle_* _pParticleArray_, int NumberOfParticles, void* pMaterial, float sx, float sy)
 {
-    AGO2_BeeParticle_* pParticleArray;
-    float YVZ;
-    float YVY;
-    float YVX;
-    float XVZ;
-    float XVY;
-    float XVX;
-    float PosZ;
-    float PosY;
-    float PosX;
-    float (*pT)[4];
-    float (*pC)[4];
-    float (*pV)[4];
-    MAT_tdstTransformation_ InvertedCam;
-    unsigned int NbSpritesReal;
     int i;
-    /* TODO: decompile from asm/... */
+    unsigned int NbSpritesReal;
+    MAT_tdstTransformation_ InvertedCam;
+    float (*pV)[4];
+    float (*pC)[4];
+    float (*pT)[4];
+    float PosX;
+    float PosY;
+    float PosZ;
+    float XVX;
+    float XVY;
+    float XVZ;
+    float YVX;
+    float YVY;
+    float YVZ;
+    AGO2_BeeParticle_* pParticleArray;
+    float M[4][4];
+    float M2[4][4];
+    float xRnd;
+    MTH3D_tdstVector_ stUp;
+    MTH3D_tdstVector_ stCross;
+    int NbParticles;
+    extern void GLI_vTransformToGLMatrix(float* a16_fWorldMatrix, MTH4D_tdstMatrix_* p_stWorldMatrix);
+    extern int rand(void);
+
+    NbSpritesReal = 0;
+    GLI_g_RainMaterial = (int)pMaterial;
+    GLI_g_p_stCurrentCam = *(int*)pViewport->p_vSpecificToXD;
+    GLI_vTransformToGLMatrix((float*)M, (MTH4D_tdstMatrix_*)(GLI_g_p_stCurrentCam + 0x20));
+    VAC_Acquire((void*)GLI_g_hVAContainer, &M, NULL);
+    if ((NbParticles = ((NumberOfParticles * 3 < VAC_g_NbSpritesLefts) ? NumberOfParticles * 3 : VAC_g_NbSpritesLefts) / 3) == 0)
+    {
+        { float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha; GLI_BIG_GLOBALS_xGlobalAlpha = 0.5f; GLI_g_CurrentStage = 0; VAC_SetMaterial((void*)GLI_g_hVAContainer, (GLI_tdstMaterial_*)GLI_g_RainMaterial); GLI_BIG_GLOBALS_xGlobalAlpha = savedalpha; VAC_UnAcquireAndDraw((void*)GLI_g_hVAContainer, 0); }
+        return;
+    }
+
+    pV = (float (*)[4])VAC_g_CurrentpV;
+    pC = (float (*)[4])VAC_g_CurrentpC;
+    pT = (float (*)[4])VAC_g_CurrentpT;
+    GLI_v_CalculateInverseCamMat(&InvertedCam, pViewport);
+    XVX = InvertedCam.stTransformMatrix.stCol_0.xX * sx;
+    XVY = InvertedCam.stTransformMatrix.stCol_0.xY * sx;
+    XVZ = InvertedCam.stTransformMatrix.stCol_0.xZ * sx;
+    YVX = InvertedCam.stTransformMatrix.stCol_1.xX * sy;
+    YVY = InvertedCam.stTransformMatrix.stCol_1.xY * sy;
+    YVZ = InvertedCam.stTransformMatrix.stCol_1.xZ * sy;
+    pParticleArray = _pParticleArray_;
+    i = NbParticles;
+    while (i != 0)
+    {
+        if (pParticleArray->Flags == 0)
+        {
+            unsigned char* pPrefetch;
+            pPrefetch = (unsigned char*)pParticleArray + 0xA0;
+            asm {
+                pref 0x0, 0x0(pPrefetch)
+            }
+            NbSpritesReal++;
+            PosX = pParticleArray->Position[0];
+            PosY = pParticleArray->Position[1];
+            PosZ = pParticleArray->Position[2];
+            pC[0][0] = pC[0][1] = pC[0][2] = 1.0f;
+            pC[0][3] = 1.0f;
+            pC[1][0] = pC[1][1] = pC[1][2] = 1.0f;
+            pC[1][3] = 1.0f;
+            pC[2][0] = pC[2][1] = pC[2][2] = 1.0f;
+            pC[2][3] = 1.0f;
+            pC[3][0] = pC[3][1] = pC[3][2] = 1.0f;
+            pC[3][3] = 1.0f;
+            pC[4][0] = pC[4][1] = pC[4][2] = 1.0f;
+            pC[4][3] = 1.0f;
+            pC[5][0] = pC[5][1] = pC[5][2] = 1.0f;
+            pC[5][3] = 1.0f;
+            pC += 6;
+            pT[0][0] = 0.0f; pT[0][1] = 1.0f; pT[0][2] = 0.0f; pT[0][3] = 0.0f;
+            pT[1][0] = 1.0f; pT[1][1] = 1.0f; pT[1][2] = 0.0f; pT[1][3] = 0.0f;
+            pT[2][0] = 1.0f; pT[2][1] = 0.0f; pT[2][2] = 0.0f; pT[2][3] = 0.0f;
+            pT[3][0] = 0.0f; pT[3][1] = 1.0f; pT[3][2] = 0.0f; pT[3][3] = 0.0f;
+            pT[4][0] = 1.0f; pT[4][1] = 0.0f; pT[4][2] = 0.0f; pT[4][3] = 0.0f;
+            pT[5][0] = 0.0f; pT[5][1] = 0.0f; pT[5][2] = 0.0f; pT[5][3] = 0.0f;
+            pT += 6;
+            pV[0][0] = PosX - XVX - YVX;
+            pV[0][1] = PosY - XVY - YVY;
+            pV[0][2] = PosZ - XVZ - YVZ;
+            pV[0][3] = 1.0f;
+            pV[1][0] = PosX + XVX - YVX;
+            pV[1][1] = PosY + XVY - YVY;
+            pV[1][2] = PosZ + XVZ - YVZ;
+            pV[1][3] = 1.0f;
+            pV[2][0] = PosX + XVX + YVX;
+            pV[2][1] = PosY + XVY + YVY;
+            pV[2][2] = PosZ + XVZ + YVZ;
+            pV[2][3] = 1.0f;
+            pV[3][0] = PosX - XVX - YVX;
+            pV[3][1] = PosY - XVY - YVY;
+            pV[3][2] = PosZ - XVZ - YVZ;
+            pV[3][3] = 1.0f;
+            pV[4][0] = PosX + XVX + YVX;
+            pV[4][1] = PosY + XVY + YVY;
+            pV[4][2] = PosZ + XVZ + YVZ;
+            pV[4][3] = 1.0f;
+            pV[5][0] = PosX - XVX + YVX;
+            pV[5][1] = PosY - XVY + YVY;
+            pV[5][2] = PosZ - XVZ + YVZ;
+            pV[5][3] = 1.0f;
+            pV += 6;
+        }
+        pParticleArray++;
+        i--;
+    }
+    VAC_g_NbSpritesLefts -= NbSpritesReal;
+    VAC_g_CurrentNbSprites += NbSpritesReal;
+    VAC_g_CurrentpV = (int)((unsigned char*)VAC_g_CurrentpV + 96 * NbSpritesReal);
+    VAC_g_CurrentpC = (int)((unsigned char*)VAC_g_CurrentpC + 96 * NbSpritesReal);
+    VAC_g_CurrentpT = (int)((unsigned char*)VAC_g_CurrentpT + 96 * NbSpritesReal);
+    { float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha; GLI_BIG_GLOBALS_xGlobalAlpha = 0.5f; GLI_g_CurrentStage = 0; VAC_SetMaterial((void*)GLI_g_hVAContainer, (GLI_tdstMaterial_*)GLI_g_RainMaterial); GLI_BIG_GLOBALS_xGlobalAlpha = savedalpha; VAC_UnAcquireAndDraw((void*)GLI_g_hVAContainer, 0); }
+
+    GLI_g_p_stCurrentCam = *(int*)pViewport->p_vSpecificToXD;
+    GLI_vTransformToGLMatrix((float*)M2, (MTH4D_tdstMatrix_*)(GLI_g_p_stCurrentCam + 0x20));
+    VAC_Acquire((void*)GLI_g_hVAContainer, &M2, NULL);
+    pV = (float (*)[4])VAC_g_CurrentpV;
+    NbSpritesReal = 0;
+    pC = (float (*)[4])VAC_g_CurrentpC;
+    pT = (float (*)[4])VAC_g_CurrentpT;
+    GLI_g_RainMaterial = (int)pMaterial;
+    while (NbParticles != 0)
+    {
+        if (_pParticleArray_->Flags == 0)
+        {
+            unsigned char* pPrefetch;
+            pPrefetch = (unsigned char*)_pParticleArray_ + 0xA0;
+            asm {
+                pref 0x0, 0x0(pPrefetch)
+            }
+            stUp.xX = 0.0f; stUp.xY = 0.0f; stUp.xZ = -1.0f;
+            NbSpritesReal += 2;
+            PosX = _pParticleArray_->Position[0];
+            PosY = _pParticleArray_->Position[1];
+            PosZ = _pParticleArray_->Position[2];
+            MTH3D_M_vCrossProductVector(&stCross, (MTH3D_tdstVector_*)_pParticleArray_->PreviousPosition, &stUp);
+            xRnd = -1.0f * sx + (sx - -1.0f * sx) * ((float)rand() / 2147483648.0f);
+            XVX = _pParticleArray_->Direction[0] * sx;
+            XVY = _pParticleArray_->Direction[1] * sx;
+            XVZ = _pParticleArray_->Direction[2] * sx;
+            stCross.xX *= 3.0f * sx;
+            stCross.xY *= 3.0f * sx;
+            stCross.xZ *= 3.0f * sx;
+            pC[0][0] = pC[0][1] = pC[0][2] = 1.0f; pC[0][3] = 1.0f;
+            pC[1][0] = pC[1][1] = pC[1][2] = 1.0f; pC[1][3] = 1.0f;
+            pC[2][0] = pC[2][1] = pC[2][2] = 1.0f; pC[2][3] = 1.0f;
+            pC[3][0] = pC[3][1] = pC[3][2] = 1.0f; pC[3][3] = 1.0f;
+            pC[4][0] = pC[4][1] = pC[4][2] = 1.0f; pC[4][3] = 1.0f;
+            pC[5][0] = pC[5][1] = pC[5][2] = 1.0f; pC[5][3] = 1.0f;
+            pC[6][0] = pC[6][1] = pC[6][2] = 1.0f; pC[6][3] = 1.0f;
+            pC[7][0] = pC[7][1] = pC[7][2] = 1.0f; pC[7][3] = 1.0f;
+            pC[8][0] = pC[8][1] = pC[8][2] = 1.0f; pC[8][3] = 1.0f;
+            pC[9][0] = pC[9][1] = pC[9][2] = 1.0f; pC[9][3] = 1.0f;
+            pC[10][0] = pC[10][1] = pC[10][2] = 1.0f; pC[10][3] = 1.0f;
+            pC[11][0] = pC[11][1] = pC[11][2] = 1.0f; pC[11][3] = 1.0f;
+            pC += 12;
+            pT[0][0] = 0.0f; pT[0][1] = 0.0f; pT[0][2] = 0.0f; pT[0][3] = 0.0f;
+            pT[1][0] = 0.0f; pT[1][1] = 1.0f; pT[1][2] = 0.0f; pT[1][3] = 0.0f;
+            pT[2][0] = 1.0f; pT[2][1] = 1.0f; pT[2][2] = 0.0f; pT[2][3] = 0.0f;
+            pT[3][0] = 0.0f; pT[3][1] = 0.0f; pT[3][2] = 0.0f; pT[3][3] = 0.0f;
+            pT[4][0] = 1.0f; pT[4][1] = 1.0f; pT[4][2] = 0.0f; pT[4][3] = 0.0f;
+            pT[5][0] = 1.0f; pT[5][1] = 0.0f; pT[5][2] = 0.0f; pT[5][3] = 0.0f;
+            pT[6][0] = 0.0f; pT[6][1] = 0.0f; pT[6][2] = 0.0f; pT[6][3] = 0.0f;
+            pT[7][0] = 0.0f; pT[7][1] = 1.0f; pT[7][2] = 0.0f; pT[7][3] = 0.0f;
+            pT[8][0] = 1.0f; pT[8][1] = 1.0f; pT[8][2] = 0.0f; pT[8][3] = 0.0f;
+            pT[9][0] = 0.0f; pT[9][1] = 0.0f; pT[9][2] = 0.0f; pT[9][3] = 0.0f;
+            pT[10][0] = 1.0f; pT[10][1] = 1.0f; pT[10][2] = 0.0f; pT[10][3] = 0.0f;
+            pT[11][0] = 1.0f; pT[11][1] = 0.0f; pT[11][2] = 0.0f; pT[11][3] = 0.0f;
+            pT += 12;
+            pV[0][0] = PosX - XVX;
+            pV[0][1] = PosY - XVY;
+            pV[0][2] = PosZ - XVZ;
+            pV[0][3] = 1.0f;
+            pV[1][0] = PosX + XVX;
+            pV[1][1] = PosY + XVY;
+            pV[1][2] = PosZ + XVZ;
+            pV[1][3] = 1.0f;
+            pV[2][0] = PosX + XVX + stCross.xX;
+            pV[2][1] = PosY + XVY + stCross.xY;
+            pV[2][2] = PosZ + XVZ + stCross.xZ + xRnd;
+            pV[2][3] = 1.0f;
+            pV[3][0] = PosX - XVX;
+            pV[3][1] = PosY - XVY;
+            pV[3][2] = PosZ - XVZ;
+            pV[3][3] = 1.0f;
+            pV[4][0] = PosX + XVX + stCross.xX;
+            pV[4][1] = PosY + XVY + stCross.xY;
+            pV[4][2] = PosZ + XVZ + stCross.xZ + xRnd;
+            pV[4][3] = 1.0f;
+            pV[5][0] = PosX - XVX + stCross.xX;
+            pV[5][1] = PosY - XVY + stCross.xY;
+            pV[5][2] = PosZ - XVZ + stCross.xZ + xRnd;
+            pV[5][3] = 1.0f;
+            pV[6][0] = PosX - XVX;
+            pV[6][1] = PosY - XVY;
+            pV[6][2] = PosZ - XVZ;
+            pV[6][3] = 1.0f;
+            pV[7][0] = PosX + XVX;
+            pV[7][1] = PosY + XVY;
+            pV[7][2] = PosZ + XVZ;
+            pV[7][3] = 1.0f;
+            pV[8][0] = PosX + XVX - stCross.xX;
+            pV[8][1] = PosY + XVY - stCross.xY;
+            pV[8][2] = PosZ + XVZ - stCross.xZ + xRnd;
+            pV[8][3] = 1.0f;
+            pV[9][0] = PosX - XVX;
+            pV[9][1] = PosY - XVY;
+            pV[9][2] = PosZ - XVZ;
+            pV[9][3] = 1.0f;
+            pV[10][0] = PosX + XVX - stCross.xX;
+            pV[10][1] = PosY + XVY - stCross.xY;
+            pV[10][2] = PosZ + XVZ - stCross.xZ + xRnd;
+            pV[10][3] = 1.0f;
+            pV[11][0] = PosX - XVX - stCross.xX;
+            pV[11][1] = PosY - XVY - stCross.xY;
+            pV[11][2] = PosZ - XVZ - stCross.xZ + xRnd;
+            pV[11][3] = 1.0f;
+            pV += 12;
+        }
+        _pParticleArray_++;
+        NbParticles--;
+    }
+    VAC_g_NbSpritesLefts -= NbSpritesReal;
+    VAC_g_CurrentNbSprites += NbSpritesReal;
+    VAC_g_CurrentpV = (int)((unsigned char*)VAC_g_CurrentpV + 96 * NbSpritesReal);
+    VAC_g_CurrentpC = (int)((unsigned char*)VAC_g_CurrentpC + 96 * NbSpritesReal);
+    VAC_g_CurrentpT = (int)((unsigned char*)VAC_g_CurrentpT + 96 * NbSpritesReal);
+    { float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha; GLI_BIG_GLOBALS_xGlobalAlpha = 0.5f; GLI_g_CurrentStage = 0; VAC_SetMaterial((void*)GLI_g_hVAContainer, (GLI_tdstMaterial_*)GLI_g_RainMaterial); GLI_BIG_GLOBALS_xGlobalAlpha = savedalpha; VAC_UnAcquireAndDraw((void*)GLI_g_hVAContainer, 0); }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawAGO2.c lines 1499–1499 */

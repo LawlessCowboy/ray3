@@ -247,17 +247,14 @@ unsigned int usnd_uiComputeRelativePath(char* szAbsFP1, char* szAbsFP2, char* sz
     }
     p2 = &((signed char*)szAbsFP2)[cIndexFirstDifferentCar];
     p1 = &((signed char*)szAbsFP1)[cIndexFirstDifferentCar];
-    while ((*p1 == *p2) && ((signed char*)szAbsFP1 < p1) && !(*p1 == '\\' && *p2 == '\\'))
+    while ((*--p1 == *--p2) && (p1 > (signed char*)szAbsFP1))
     {
-        p1--;
-        p2--;
+        if (*p1 == '\\' && *p2 == '\\') break;
     }
     param0 = (signed char*)szAbsFP1 + strlen(szAbsFP1);
-    p1++;
-    while (p1 < param0)
+    while (p1++ < param0)
     {
         if (*p1 == '\\') cRecursDir++;
-        p1++;
     }
     while (cRecursDir--)
     {
@@ -620,43 +617,24 @@ void usnd_vTimerLoop(void* arg)
 extern "C" unsigned int usnd_uiSetTimer(unsigned int uiDelay, void* pTimer, void (*pfnCallback)(unsigned int, unsigned int), unsigned int uiUserParam)
 {
     _usnd_STimerStruct* pSTS;
-    unsigned int uiThreadId;
-    unsigned int uiCS;
 
     pSTS = NULL;
     if (uiDelay != 0)
     {
         pSTS = (_usnd_STimerStruct*)usnd_malloc(0x20);
     }
-    if (pSTS == NULL)
+    if (pSTS != NULL)
     {
-        return 0;
-    }
-    pSTS->m_pfnCallback = pfnCallback;
-    pSTS->m_uiUserParam = uiUserParam;
-    pSTS->m_uiPeriod = (unsigned int)(((unsigned long long)uiDelay * 2500 * 0x10624DD3) >> 38);
-    pSTS->m_uiTime = usnd_guiTickT0 + pSTS->m_uiPeriod;
-    pSTS->m_bDelete = 0;
-    pSTS->m_bCall = 0;
-    uiThreadId = GetThreadId();
-    uiCS = g_uiCritSect;
-    if (gs_uiCSThread[uiCS - 1] == uiThreadId)
-    {
-        gs_uiCSCount[uiCS - 1]++;
-    }
-    else
-    {
-        WaitSema(uiCS - 1);
-        gs_uiCSThread[uiCS - 1] = uiThreadId;
-        gs_uiCSCount[uiCS - 1] = 1;
-    }
-    pSTS->m_next = (_usnd_STimerStruct*)g_sTimers;
-    g_sTimers = (int)pSTS;
-    gs_uiCSCount[g_uiCritSect - 1]--;
-    if (gs_uiCSCount[g_uiCritSect - 1] == 0)
-    {
-        gs_uiCSThread[g_uiCritSect - 1] = (unsigned int)-1;
-        SignalSema(g_uiCritSect - 1);
+        pSTS->m_pfnCallback = pfnCallback;
+        pSTS->m_uiUserParam = uiUserParam;
+        pSTS->m_uiPeriod = (uiDelay * 2500) / 1000;
+        pSTS->m_uiTime = usnd_guiTickT0 + pSTS->m_uiPeriod;
+        pSTS->m_bDelete = 0;
+        pSTS->m_bCall = 0;
+        fs_vEnterCritSect(g_uiCritSect);
+        pSTS->m_next = (_usnd_STimerStruct*)g_sTimers;
+        g_sTimers = (int)pSTS;
+        fs_vLeaveCritSect(g_uiCritSect);
     }
     return (unsigned int)pSTS;
 }
@@ -678,34 +656,16 @@ extern "C" unsigned int usnd_uiSetTimer(unsigned int uiDelay, void* pTimer, void
 extern "C" void usnd_vKillTimer(unsigned int uiTimerId)
 {
     _usnd_STimerStruct* pToBeKilled;
-    unsigned int uiThreadId;
-    unsigned int uiCS;
 
     pToBeKilled = (_usnd_STimerStruct*)uiTimerId;
-    if (uiTimerId == 0)
+    if (pToBeKilled == NULL)
     {
         return;
     }
-    uiThreadId = GetThreadId();
-    uiCS = g_uiCritSect;
-    if (gs_uiCSThread[uiCS - 1] == uiThreadId)
-    {
-        gs_uiCSCount[uiCS - 1]++;
-    }
-    else
-    {
-        WaitSema(uiCS - 1);
-        gs_uiCSThread[uiCS - 1] = uiThreadId;
-        gs_uiCSCount[uiCS - 1] = 1;
-    }
+    fs_vEnterCritSect(g_uiCritSect);
     pToBeKilled->m_bDelete = 1;
     SignalSema(g_uiTimerSem);
-    gs_uiCSCount[g_uiCritSect - 1]--;
-    if (gs_uiCSCount[g_uiCritSect - 1] == 0)
-    {
-        gs_uiCSThread[g_uiCritSect - 1] = (unsigned int)-1;
-        SignalSema(g_uiCritSect - 1);
-    }
+    fs_vLeaveCritSect(g_uiCritSect);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeethrd.cpp lines 617–633 */

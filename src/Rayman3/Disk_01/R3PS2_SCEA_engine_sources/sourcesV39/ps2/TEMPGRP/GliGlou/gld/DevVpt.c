@@ -480,24 +480,22 @@ int GLD_bCreateDevice(GLD_tdstDeviceAttributes_* pstDevAttrib, short* phDev)
     memset(pstDev, 0, sizeof(GLD_stDevice));
     pstDevAttrib->dwWidth = 0x280;
     pstDevAttrib->dwHeight = 0x1E0;
-    for (i = 0; i < 16L; i++)
+    for (i = 0; i < 16; i++)
     {
         if (g_pstGLDDevices[i] == NULL)
         {
             *phDev = i;
-            break;
+            goto found;
         }
     }
-    if (i == 16)
-    {
-        *phDev = -1;
-    }
+    *phDev = -1;
+found:
     g_pstGLDDevices[*phDev] = pstDev;
     pstDevAttrib->xPixelDimensionX = 1.0f / 3200.0f;
     pstDevAttrib->xPixelDimensionY = 1.0f / 3200.0f;
     pstDevAttrib->p_cVirtualScreen = 0;
-    memcpy(pstDev, pstDevAttrib, sizeof(GLD_tdstDeviceAttributes_));
     pstDevAttrib->lPitch = -1;
+    memcpy(pstDev, pstDevAttrib, sizeof(GLD_tdstDeviceAttributes_));
     pstDev->bIsLocked = 0;
     pstDev->dwBackgroundColor = 0;
     return 1;
@@ -589,23 +587,24 @@ int GLD_bGetDeviceAttributes(short hDev, GLD_tdstDeviceAttributes_* pstDevAttrib
 int GLD_bCreateViewport(short hDev, GLD_tdstViewportAttributes_* pstViewAttrib, short* phVP)
 {
     GLD_stViewport* pstVP;
+    short lVPIdx;
     GLD_stDevice* pstDev;
-    long lVPIdx;
     int bFound;
-    int i;
+    short i;
 
     pstDev = g_pstGLDDevices[hDev];
-    lVPIdx = -1;
-    bFound = 0;
     for (i = 0; i < 16; i++)
     {
         if (pstDev->pstViewports[i] == NULL)
         {
             lVPIdx = i;
             bFound = 1;
-            break;
+            goto done;
         }
     }
+    lVPIdx = -1;
+    bFound = 0;
+done:
     if (!bFound)
     {
         *phVP = -1;
@@ -629,10 +628,11 @@ int GLD_bCreateViewport(short hDev, GLD_tdstViewportAttributes_* pstViewAttrib, 
     pstVP->stViewAttrib.p_vSpecificToXD = 0;
     pstVP->stViewAttrib.p_cVirtualScreen = 0;
     pstVP->stViewAttrib.lPitch = -1;
+    pstVP->bIsLocked = 0;
     memcpy(pstViewAttrib, pstVP, sizeof(GLD_tdstViewportAttributes_));
     ((GLD_stViewport**)&g_pstGLDDevices[hDev]->pstViewports[0])[lVPIdx] = pstVP;
-    GLI_vInitSpritesForThisViewport(pstViewAttrib);
     *phVP = hDev * 16 + lVPIdx;
+    GLI_vInitSpritesForThisViewport(pstViewAttrib);
     return 1;
 }
 

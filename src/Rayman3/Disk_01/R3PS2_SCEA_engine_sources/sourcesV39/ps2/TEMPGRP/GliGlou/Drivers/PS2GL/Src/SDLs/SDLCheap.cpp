@@ -1279,9 +1279,15 @@ struct C_Sdl {
     int m_bIsBlinking; /* +0x44 */
     /* vtable pointer at +0x48 (retail __vt__5C_Sdl). */
     virtual void Start(void);
+    C_Sdl() { Init(); }
     ~C_Sdl() { Destruct(); }
+    void Init(void);
     void Destruct(void);
+    static void* operator new(unsigned int size);
     static void operator delete(void* p);
+    void End(void);
+    void Preprocess(void);
+    void UpdateFogs(void);
 
     void ProcessAllRefs(void);
     void Draw(int bProcessRefs);
@@ -1465,8 +1471,8 @@ struct MOR_stMorphObject_ {
     MOR_stMorphVector_* d_stMorphVector; /* +0x8 */
 };
 
-struct C_CharacterSdl {
-    /* C++ base C_Sdl at +0x0. */
+struct C_CharacterSdl : C_Sdl {
+    void PreprocessLightingForCheap(HIE_tdstSuperObject_* pSPO);
 };
 
 struct tdstAnim3d_ {
@@ -2272,8 +2278,6 @@ int g_p_stCurrentMatrix;
 int HIE_g_hCurrentMatrix;
 MAT_tdstTransformation_ PS2_MatStack[51];
 unsigned int PS2_MatStackIndex;
-int __vt__5C_Sdl;
-int __vt__14C_CharacterSdl;
 float g_LeftHandedIdentityMatrix[16];
 unsigned int GLI_g_NumberInList;
 unsigned int hCurrentSDL;
@@ -2346,7 +2350,7 @@ extern "C" void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMateria
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 extern "C" void CHEAP_DisplayAllAuras(void);
-extern "C" void HIE_fn_SendListOfFakeInstanceToViewport(_tdstCheapCharacterList* CharacterList);
+extern "C" void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdstViewportAttributes_* _hVpt, _tdstCheapCharacterList* CharacterList);
 extern "C" void HIE_fn_CleanAllListOfFakeInstanceToViewport(void);
 extern "C" void CHEAP_UpdateAllRefs(void);
 extern "C" void CHEAP_DisplayAllSDLs(int bTransparent);
@@ -3260,10 +3264,11 @@ void CHEAP_StoreMatrix__FPP17MTH4D_tdstMatrix_(MTH4D_tdstMatrix_** pCurrentMatri
 #pragma auto_inline on
 void HIE_fn_vFastPS2ForcedRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj)
 {
+    unsigned int i;
     HIE_tdstSuperObject_* hChild;
 
     HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(_hSprObj);
-    for (hChild = _hSprObj->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
+    for (hChild = _hSprObj->hFirstElementDyn, i = 0; hChild; hChild = hChild->hNextBrotherDyn, i++)
         HIE_fn_vFastPS2ForcedRefreshHierarchy(hChild);
     HIE_vFastPS2PopMatrix();
 }
@@ -3405,6 +3410,7 @@ void CHEAP_SendModulesToViewportRT(HIE_tdstSuperObject_* _hSprObj, MTH4D_tdstMat
     GEO_tdstVisualSet_* p_stVisualSet;
     GEO_tdstGeometricObject_* p_stObj;
     HIE_tdstSuperObject_* hChild;
+    unsigned int i;
 
     HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(_hSprObj);
     if (_hSprObj->ulTypeOfLinkedObject == 8)
@@ -3419,7 +3425,7 @@ void CHEAP_SendModulesToViewportRT(HIE_tdstSuperObject_* _hSprObj, MTH4D_tdstMat
             }
         }
     }
-    for (hChild = _hSprObj->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
+    for (hChild = _hSprObj->hFirstElementDyn, i = 0; hChild; hChild = hChild->hNextBrotherDyn, i++)
     {
         if (hChild->ulTypeOfLinkedObject != 2)
             CHEAP_SendModulesToViewportRT(hChild, ppCurrentMatrix);
@@ -3533,6 +3539,37 @@ void HIE_fn_CleanAllListOfFakeInstanceToViewport(void)
         }
     }
 }
+
+/* Retail writes COP0 register 24 (mtc0 zero, $24) at the start and on every
+ * exit; C cannot express it.  Spelled with the R5900 alias mtbpc, MWCC
+ * schedules it like an ordinary instruction (delay slots, hazard nop). */
+inline void CHEAP_vClearCop0Register24(void)
+{
+    asm volatile { mtbpc zero }
+}
+
+/* Same body as the out-of-line copy in SDLAccess.cpp; retail inlines one
+ * level of it here. */
+inline void CHEAP_CountMatrices(HIE_tdstSuperObject_* pSPO, unsigned int* pNbMatrices)
+{
+    HIE_tdstSuperObject_* hChild;
+    unsigned int i;
+
+    (*pNbMatrices)++;
+    for (hChild = pSPO->hFirstElementDyn, i = 0; hChild; hChild = hChild->hNextBrotherDyn, i++)
+    {
+        if (hChild->ulTypeOfLinkedObject != 2)
+        {
+            CHEAP_CountMatrices(hChild, pNbMatrices);
+        }
+    }
+}
+
+extern "C" void GLI_vSetGlobalAlpha(float Alpha);
+extern "C" void sceVu0UnitMatrix(float m0[4][4]);
+extern "C" void GLI_vCalculateLightingMatricesForCheap(HIE_tdstSuperObject_* _hSprObj, GLI_tdstMaterial_* pMat);
+extern "C" void fn_vComputeGeometricJobs(HIE_tdstSuperObject_* _hSprObj);
+extern "C" void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecI, MTH3D_tdstVector_* _p_stVecJ, MTH3D_tdstVector_* _p_stVecK);
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 753–1179 */
 /* addr: 0x002d9030  size: 2516 bytes */
@@ -3723,23 +3760,285 @@ void HIE_fn_CleanAllListOfFakeInstanceToViewport(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-void HIE_fn_SendListOfFakeInstanceToViewport(_tdstCheapCharacterList* CharacterList)
+void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdstViewportAttributes_* _hVpt, _tdstCheapCharacterList* CharacterList)
 {
-    MTH3D_tdstVector_ stVecK;
-    MTH3D_tdstVector_ stVecJ;
-    MTH3D_tdstVector_ stVecI;
-    void* pTempData;
-    MTH4D_tdstMatrix_* pSourceMatrix;
-    MTH4D_tdstMatrix_* param0;
-    MTH4D_tdstMatrix_* pStartMatrix;
-    MTH4D_tdstMatrix_* pCurrentMatrix;
-    unsigned int NbMatrices;
-    float MyVect[4];
-    HIE_tdstSuperObject_* g_hFakeInstance;
-    HIE_tdstSuperObject_* hChild;
-    unsigned int j;
     unsigned int i;
-    /* TODO: decompile from asm/... */
+    unsigned int j;
+    HIE_tdstSuperObject_* hChild;
+    HIE_tdstSuperObject_* g_hFakeInstance;
+    float MyVect[4];
+    unsigned int NbMatrices;
+    MTH4D_tdstMatrix_* pCurrentMatrix;
+    MTH4D_tdstMatrix_* pStartMatrix;
+    MTH4D_tdstMatrix_* param0;
+    MTH4D_tdstMatrix_* pSourceMatrix;
+    void* pTempData;
+
+    if (CharacterList->MaxNumberOfCheapCharacter == 0)
+        return;
+
+    if (CharacterList->hAuraVisualMaterial && !SCT_g_DrawingMirrored)
+    {
+        CharacterList->bAurasNeedToBeDrawn = 1;
+    }
+
+    CHEAP_vClearCop0Register24();
+
+    g_hFakeInstance = CharacterList->pReferenceObject;
+    CHEAP_CurrentSO = (int)g_hFakeInstance;
+    GLI_vSetGlobalAlpha(255.0f);
+    GLI_g_CurrentSkinIndex = -1;
+    GLI_g_CurrentSkinMaterial = 0;
+    sceVu0UnitMatrix((float (*)[4])&PS2_MatStack[0].stTransformMatrix);
+    PS2_MatStackIndex = 1;
+
+    {
+        float* pDst = MyVect;
+        MTH4D_tdstVector_* pSrc = &g_hFakeInstance->hLocalMatrix->stTransformMatrix.stCol_3;
+        asm {
+            lqc2 vf1, 0x0(pSrc)
+            sqc2 vf1, 0x0(pDst)
+        }
+    }
+
+    CHEAP_CurrentMaterial = 0;
+    for (hChild = g_hFakeInstance->hFirstElementDyn, j = 0; hChild; hChild = hChild->hNextBrotherDyn, j++)
+    {
+        if (hChild->ulTypeOfLinkedObject != 2)
+            CHEAP_SearchMaterial__FP20HIE_tdstSuperObject_PP17MTH4D_tdstMatrix_Pc(hChild, &pCurrentMatrix, &CharacterList->List[0].cActivity);
+    }
+
+    Global_pCurrentActor = 0;
+    GLI_vCalculateLightingMatricesForCheap((HIE_tdstSuperObject_*)CHEAP_CurrentSO, (GLI_tdstMaterial_*)CHEAP_CurrentMaterial);
+
+    if (!CharacterList->SDL)
+    {
+        NbMatrices = 0;
+        CHEAP_CountMatrices(g_hFakeInstance, &NbMatrices);
+        CharacterList->NbMatrices = NbMatrices * CharacterList->MaxNumberOfCheapCharacter;
+        CharacterList->pMatrixList = (MTH4D_tdstMatrix_*)PS2glAllocator64(CharacterList->MaxNumberOfCheapCharacter * (NbMatrices * sizeof(MTH4D_tdstMatrix_)));
+        pCurrentMatrix = CharacterList->pMatrixList;
+        pTempData = PS2glAllocator64(0x19640);
+        if (!pTempData || !CharacterList->pMatrixList)
+        {
+            if (CharacterList->pMatrixList)
+            {
+                PS2glLiberator(CharacterList->pMatrixList);
+                CharacterList->pMatrixList = NULL;
+            }
+            if (pTempData)
+                PS2glLiberator(pTempData);
+            return;
+        }
+        if (pTempData)
+            PS2glLiberator(pTempData);
+
+        pCheapSDL = (int)new C_CharacterSdl;
+        GLI_g_NumberInList = 0;
+        hCurrentSDL = pCheapSDL;
+        ((C_Sdl*)pCheapSDL)->m_SDL_InitSize = 6000;
+        ((C_Sdl*)pCheapSDL)->m_bReduce = 1;
+        ((C_Sdl*)pCheapSDL)->m_bIsTransparent = 0;
+        ((C_Sdl*)pCheapSDL)->Start();
+        PS2glEnable(0xB50);
+        PS2glMatrixMode(0x1700);
+        PS2glLoadMatrixf(g_LeftHandedIdentityMatrix);
+        CharacterList->SDL = pCheapSDL;
+        CHEAP_LastpSDC = 0;
+        CHEAP_IS_NOT_VALID = 0;
+
+        for (i = 0; i < CharacterList->MaxNumberOfCheapCharacter; i++)
+        {
+            {
+                MTH4D_tdstVector_* pDst = &g_hFakeInstance->hLocalMatrix->stTransformMatrix.stCol_3;
+                MTH4D_tdstVector_* pSrc = &CharacterList->List[i].stPosition;
+                asm {
+                    lqc2 vf1, 0x0(pSrc)
+                    sqc2 vf1, 0x0(pDst)
+                }
+            }
+            HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(g_hFakeInstance);
+            for (hChild = g_hFakeInstance->hFirstElementDyn, j = 0; hChild; hChild = hChild->hNextBrotherDyn, j++)
+            {
+                if (hChild->ulTypeOfLinkedObject != 2)
+                    CHEAP_SendModulesToViewport(hChild, &pCurrentMatrix, &CharacterList->List[i].cActivity);
+            }
+            HIE_vFastPS2PopMatrix();
+        }
+
+        if (CHEAP_LastpSDC)
+            CHEAP_DrawLastSDC__Fv();
+        CHEAP_LastpSDC = 0;
+        ((C_Sdl*)pCheapSDL)->End();
+
+        if ((unsigned int)((C_Sdl*)pCheapSDL)->m_pListData->pDmaBuffer == 1)
+        {
+            delete (C_CharacterSdl*)pCheapSDL;
+            CharacterList->SDL = 0;
+            pCheapSDL = 0;
+            CHEAP_vClearCop0Register24();
+            return;
+        }
+
+        ((C_Sdl*)pCheapSDL)->Preprocess();
+        printf("CheapChar size = %d\n", ((C_Sdl*)pCheapSDL)->m_SDL_Size);
+        if (((C_Sdl*)pCheapSDL)->m_SDL_Size >= 6000)
+            printf("CheapList is too BIG !!\n");
+        if (CHEAP_IS_NOT_VALID)
+            ((C_Sdl*)pCheapSDL)->m_pListData = 0;
+    }
+    else
+    {
+        pCheapSDL = CharacterList->SDL;
+        if (!((C_Sdl*)pCheapSDL)->m_pListData)
+        {
+            CHEAP_vClearCop0Register24();
+            return;
+        }
+
+        NbMatrices = 0;
+        CHEAP_CountMatrices(g_hFakeInstance, &NbMatrices);
+        if (CharacterList->NbMatrices != NbMatrices * CharacterList->MaxNumberOfCheapCharacter)
+        {
+            printf("Oula !! Not the same number of matrices !! What's that ?!?!?!\n");
+            CHEAP_vClearCop0Register24();
+            return;
+        }
+
+        pCurrentMatrix = CharacterList->pMatrixList;
+        CHEAP_vClearCop0Register24();
+        CHEAP_vClearCop0Register24();
+        fn_vComputeGeometricJobs(g_hFakeInstance);
+        CHEAP_vClearCop0Register24();
+        CHEAP_vClearCop0Register24();
+        CHEAP_UpdateDeformation__FP20HIE_tdstSuperObject_(g_hFakeInstance);
+        ((C_CharacterSdl*)pCheapSDL)->PreprocessLightingForCheap(g_hFakeInstance);
+
+        if (G_IsLept15)
+        {
+            for (i = 0; i < CharacterList->MaxNumberOfCheapCharacter; i++)
+            {
+                MTH3D_tdstVector_ stVecI;
+                MTH3D_tdstVector_ stVecJ;
+                MTH3D_tdstVector_ stVecK;
+
+                stVecI.xX = -CharacterList->List[i].stDirection.xY;
+                stVecI.xY = CharacterList->List[i].stDirection.xX;
+                stVecI.xZ = 0.0f;
+
+                stVecJ.xX = -CharacterList->List[i].stDirection.xX;
+                stVecJ.xY = -CharacterList->List[i].stDirection.xY;
+                stVecJ.xZ = 0.0f;
+
+                stVecK.xX = 0.0f;
+                stVecK.xY = 0.0f;
+                stVecK.xZ = 1.0f;
+
+                MAT_fn_vSetRotationVectors(g_hFakeInstance->hLocalMatrix, &stVecI, &stVecJ, &stVecK);
+
+                {
+                    MTH4D_tdstVector_* pDst = &g_hFakeInstance->hLocalMatrix->stTransformMatrix.stCol_3;
+                    MTH4D_tdstVector_* pSrc = &CharacterList->List[i].stPosition;
+                    asm {
+                        lqc2 vf10, 0x0(pSrc)
+                        sqc2 vf10, 0x0(pDst)
+                    }
+                }
+
+                HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(g_hFakeInstance);
+                for (hChild = g_hFakeInstance->hFirstElementDyn, j = 0; hChild; hChild = hChild->hNextBrotherDyn, j++)
+                {
+                    if (hChild->ulTypeOfLinkedObject != 2)
+                        CHEAP_SendModulesToViewportRT(hChild, &pCurrentMatrix);
+                }
+                PS2_MatStackIndex--;
+            }
+        }
+        else
+        {
+            pStartMatrix = pCurrentMatrix;
+            {
+                MTH4D_tdstVector_* pDst = &g_hFakeInstance->hLocalMatrix->stTransformMatrix.stCol_3;
+                asm {
+                    sqc2 vf0, 0x0(pDst)
+                }
+            }
+
+            HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(g_hFakeInstance);
+            for (hChild = g_hFakeInstance->hFirstElementDyn, j = 0; hChild; hChild = hChild->hNextBrotherDyn, j++)
+            {
+                if (hChild->ulTypeOfLinkedObject != 2)
+                    CHEAP_SendModulesToViewportRT(hChild, &pCurrentMatrix);
+            }
+            PS2_MatStackIndex--;
+
+            param0 = pCurrentMatrix;
+            for (i = 1; i < CharacterList->MaxNumberOfCheapCharacter; i++)
+            {
+                {
+                    MTH4D_tdstVector_* pSrc = &CharacterList->List[i].stPosition;
+                    asm {
+                        lqc2 vf10, 0x0(pSrc)
+                    }
+                }
+                for (pSourceMatrix = pStartMatrix; pSourceMatrix < param0; pSourceMatrix++)
+                {
+                    MTH4D_tdstMatrix_* pDst = pCurrentMatrix;
+                    asm {
+                        lqc2 vf4, 0x30(pSourceMatrix)
+                        lqc2 vf1, 0x0(pSourceMatrix)
+                        lqc2 vf2, 0x10(pSourceMatrix)
+                        lqc2 vf3, 0x20(pSourceMatrix)
+                        vadd.xyz vf4, vf4, vf10
+                        sqc2 vf1, 0x0(pDst)
+                        sqc2 vf2, 0x10(pDst)
+                        sqc2 vf3, 0x20(pDst)
+                        sqc2 vf4, 0x30(pDst)
+                    }
+                    pCurrentMatrix++;
+                }
+            }
+
+            {
+                MTH4D_tdstVector_* pSrc = &CharacterList->List[0].stPosition;
+                asm {
+                    lqc2 vf10, 0x0(pSrc)
+                }
+            }
+            for (pSourceMatrix = pStartMatrix; pSourceMatrix < param0; pSourceMatrix++)
+            {
+                asm {
+                    lqc2 vf4, 0x30(pSourceMatrix)
+                    vadd.xyz vf4, vf4, vf10
+                    sqc2 vf4, 0x30(pSourceMatrix)
+                }
+            }
+        }
+    }
+
+    pCheapSDL = CharacterList->SDL;
+    if (CharacterList->ulOptionFlags & 2)
+        ((C_Sdl*)pCheapSDL)->m_bIsTransparent = 1;
+    if (!((C_Sdl*)pCheapSDL)->m_pListData)
+    {
+        CHEAP_vClearCop0Register24();
+        return;
+    }
+
+    if (GLI_g_CurrentNbCheapSDLs < 64)
+        GLI_g_CheapSDLs[GLI_g_CurrentNbCheapSDLs++] = (C_Sdl*)pCheapSDL;
+    ((C_Sdl*)pCheapSDL)->UpdateFogs();
+
+    {
+        float* pSrc = MyVect;
+        MTH4D_tdstVector_* pDst = &g_hFakeInstance->hLocalMatrix->stTransformMatrix.stCol_3;
+        asm {
+            lqc2 vf1, 0x0(pSrc)
+            sqc2 vf1, 0x0(pDst)
+        }
+    }
+    HIE_fn_vFastPS2ForcedRefreshHierarchy(g_hFakeInstance);
+    CHEAP_vClearCop0Register24();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 1290–1332 */

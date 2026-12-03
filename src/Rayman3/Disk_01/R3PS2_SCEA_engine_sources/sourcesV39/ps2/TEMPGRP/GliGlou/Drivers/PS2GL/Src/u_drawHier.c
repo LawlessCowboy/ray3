@@ -1756,6 +1756,8 @@ void GLI_g_CheckForFire(GEO_tdstGeometricObject_* pObj);
 void FireFx_vAddObject(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* hVisualMaterial, GEO_tdstGeometricObject_* pObj);
 char* strupr(char*);
 char* strstr(const char*, const char*);
+void GrassFx_vCreateEffectFromObjectAndEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT);
+void WaterFx_vAddObjectEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT);
 #define M_MIN(a, b) ((a) < (b) ? (a) : (b))
 void GLI_vDMABufferParseTreeForThisSector(HIE_tdstSuperObject_* pSO);
 void GLI_vDMABufferParseTree(HIE_tdstSuperObject_* pSO);
@@ -1887,45 +1889,38 @@ void BuildAllSDLs(void)
 void GLI_PS2GL_BuildSpecifForPO(PO_tdstPhysicalObject_* PO)
 {
     GEO_tdstElementIndexedTriangles_* p_stEIT;
-    int j;
-    GEO_tdstGeometricObject_* pObj;
-    short i;
-    short xNbLodDefinitions;
     GEO_tdstVisualSet_* hVisualSet;
-    int iLodOffset;
-    int iTypeOffset;
-    int iElementOffset;
+    short xNbLodDefinitions;
+    short i;
+    GEO_tdstGeometricObject_* pObj;
+    int j;
 
-    if (PO != NULL) {
-        hVisualSet = PO->_hVisualSet;
-        if (hVisualSet != NULL) {
-            xNbLodDefinitions = hVisualSet->xNbLodDefinitions;
-            if (xNbLodDefinitions == 0) {
-                xNbLodDefinitions = 1;
-            }
-            for (i = 0, iLodOffset = 0;
-                 i < xNbLodDefinitions;
-                 i++, iLodOffset += 4) {
-                pObj = *(GEO_tdstGeometricObject_**)((int)hVisualSet->d_p_stLodDefinitions + iLodOffset);
-                if (pObj != NULL) {
-                    pObj->glDisplayList = 0;
-                    j = 0;
-                    pObj->bIsStatic = 0;
-                    iTypeOffset = 0;
-                    GLI_BIG_GLOBALS_p_stObj = (int)pObj;
-                    iElementOffset = 0;
-                    for (; j < pObj->xNbElements;
-                         iTypeOffset += 2, iElementOffset += 4, j++) {
-                        if (*(short*)(pObj->d_xListOfElementsTypes + iTypeOffset) != 1) {
-                            continue;
-                        }
-                        p_stEIT = *(GEO_tdstElementIndexedTriangles_**)(pObj->d_stListOfElements + iElementOffset);
-                        if (p_stEIT == NULL) {
-                            continue;
-                        }
-                        p_stEIT->glDisplayList = 0;
-                    }
+    if (PO == NULL) {
+        return;
+    }
+    hVisualSet = PO->_hVisualSet;
+    if (hVisualSet == NULL) {
+        return;
+    }
+    xNbLodDefinitions = hVisualSet->xNbLodDefinitions;
+    if (xNbLodDefinitions == 0) {
+        xNbLodDefinitions = 1;
+    }
+    for (i = 0; i < xNbLodDefinitions; i++) {
+        pObj = hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject;
+        if (pObj != NULL) {
+            pObj->glDisplayList = 0;
+            pObj->bIsStatic = 0;
+            GLI_BIG_GLOBALS_p_stObj = (int)pObj;
+            for (j = 0; j < pObj->xNbElements; j++) {
+                if (((short*)pObj->d_xListOfElementsTypes)[j] != 1) {
+                    continue;
                 }
+                p_stEIT = ((GEO_tdstElementIndexedTriangles_**)pObj->d_stListOfElements)[j];
+                if (p_stEIT == NULL) {
+                    continue;
+                }
+                p_stEIT->glDisplayList = 0;
             }
         }
     }
@@ -2063,19 +2058,19 @@ void GLI_vInspectObjectForShadow(GEO_tdstGeometricObject_* p_stObj)
  */
 void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
 {
-    SECT_tdstSector_* hSectorObject;
-    int i;
-    GEO_tdstVisualSet_* hVisualSet;
-    tdstObjectsTablesList_* p_stObjectTable;
     tdstObjectsTableElement_* p_ObjectsTableElement;
-    PO_tdstPhysicalObject_* PO;
-    IPO_tdstInstanciatedPhysicalObject_* hIPO;
-    HIE_tdstSuperObject_* hChild;
     tdstEngineObject_* p_stCharacter;
+    GEO_tdstVisualSet_* hVisualSet;
+    int i;
+    SECT_tdstSector_* hSectorObject;
     tdst3dData_* p_st3dData;
     short iNbElement;
     int iNbLod;
     int iOffset;
+    PO_tdstPhysicalObject_* PO;
+    IPO_tdstInstanciatedPhysicalObject_* hIPO;
+    tdstObjectsTablesList_* p_stObjectTable;
+    HIE_tdstSuperObject_* hChild;
 
     if (_hSO != NULL) {
         iNbElement = 0;
@@ -2087,7 +2082,6 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
                 iNbElement++;
             } while (hChild != NULL);
         }
-    }
     if (_hSO->ulTypeOfLinkedObject == 2) {
         if (_hSO != NULL) {
             p_stCharacter = _hSO->hLinkedObject.p_stCharacter;
@@ -2096,10 +2090,11 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
                 if (p_st3dData != NULL) {
                     p_stObjectTable = p_st3dData->h_CurrentObjectsTable;
                     if (p_stObjectTable != NULL) {
-                        iNbElement = 0;
-                        if (p_stObjectTable->wNumberOfElement != 0) {
-                            p_ObjectsTableElement = p_stObjectTable->d_stObjectsTable;
-                            for (; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
+                        {
+                            if (p_stObjectTable->wNumberOfElement != 0) {
+                                p_ObjectsTableElement = p_stObjectTable->d_stObjectsTable;
+                            }
+                            for (iNbElement = 0; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
                                 if (p_ObjectsTableElement->wTypeOfTarget == 0) {
                                     hVisualSet = PO_fn_hGetVisualSet((PO_tdstPhysicalObject_*)p_ObjectsTableElement->h_Target);
                                     if (hVisualSet != NULL) {
@@ -2107,7 +2102,7 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
                                             if (hVisualSet->xNbLodDefinitions == 0) {
                                                 GLI_vInspectObjectForShadow(hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject);
                                             } else {
-                                                for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iNbLod++, iOffset += 4) {
+                                                for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iOffset += 4, iNbLod++) {
                                                     GLI_vInspectObjectForShadow(((GEO_tduVSObject_*)((char*)hVisualSet->d_p_stLodDefinitions + iOffset))->p_stGeometricObject);
                                                 }
                                             }
@@ -2143,6 +2138,7 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
         if (PO != NULL) {
             GLI_PS2GL_BuildSpecifForPO(PO);
         }
+    }
     }
 }
 
@@ -2402,10 +2398,9 @@ void GLI_vCleanDispTemporaryDataSPO(HIE_tdstSuperObject_* _hSprObj)
                     p_stObjectTable = p_st3dData->h_CurrentObjectsTable;
                     if (p_stObjectTable != NULL) {
                         if (p_stObjectTable->wNumberOfElement != 0) {
-                            iNbElement = 0;
                             p_ObjectsTableElement = p_stObjectTable->d_stObjectsTable;
                         }
-                        for (; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
+                        for (iNbElement = 0; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
                             if (p_ObjectsTableElement->wTypeOfTarget == 0) {
                                 hVisualSet = PO_fn_hGetVisualSet((PO_tdstPhysicalObject_*)p_ObjectsTableElement->h_Target);
                                 if (hVisualSet != NULL) {
@@ -2413,7 +2408,7 @@ void GLI_vCleanDispTemporaryDataSPO(HIE_tdstSuperObject_* _hSprObj)
                                         if (hVisualSet->xNbLodDefinitions == 0) {
                                             GLI_vCleanGeoObj(hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject);
                                         } else {
-                                            for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iNbLod++, iOffset += 4) {
+                                            for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iOffset += 4, iNbLod++) {
                                                 GLI_vCleanGeoObj(((GEO_tduVSObject_*)((char*)hVisualSet->d_p_stLodDefinitions + iOffset))->p_stGeometricObject);
                                             }
                                         }
@@ -3096,15 +3091,128 @@ void GLI_g_CheckForFire(GEO_tdstGeometricObject_* pObj)
  */
 void GLI_vDMAPreparePO(HIE_tdstSuperObject_* pSO, PO_tdstPhysicalObject_* PO)
 {
-    GLI_tdstTexture_* p_stTexture;
-    GEO_tdstElementIndexedTriangles_* p_stEIT;
-    SDC_VertexArrays_* pSDC_VA;
-    int j;
-    GEO_tdstGeometricObject_* pObj;
-    short i;
-    short xNbLodDefinitions;
     GEO_tdstVisualSet_* hVisualSet;
-    /* TODO: decompile from asm/... */
+    short xNbLodDefinitions;
+    short i;
+    GEO_tdstGeometricObject_* pObj;
+    int j;
+    SDC_VertexArrays_* pSDC_VA;
+    GEO_tdstElementIndexedTriangles_* p_stEIT;
+    GLI_tdstTexture_* p_stTexture;
+
+    if (PO == NULL)
+    {
+        GLI_g_DMAObjectWasRejected = 1;
+        return;
+    }
+    hVisualSet = PO->_hVisualSet;
+    if (hVisualSet == NULL)
+    {
+        GLI_g_DMAObjectWasRejected = 1;
+        return;
+    }
+    G_pSO = (int)pSO;
+    xNbLodDefinitions = hVisualSet->xNbLodDefinitions;
+    if (xNbLodDefinitions == 0)
+        xNbLodDefinitions = 1;
+    else
+        xNbLodDefinitions = 1;
+
+    for (i = 0; i < xNbLodDefinitions; i++)
+    {
+        pObj = hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject;
+        if (pObj == NULL)
+            continue;
+
+        GLI_BIG_GLOBALS_p_stObj = (int)pObj;
+        pObj->glDisplayList = 0;
+        pObj->bIsStatic = 0;
+        if (!GLI_vDMAObjectIsCompliant(pObj))
+        {
+            GLI_g_CheckForFire(pObj);
+            GLI_g_DMAObjectWasRejected = 1;
+            return;
+        }
+
+        if (pObj->pSDC_Data == 0)
+            return;
+        if ((((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType & 0xF) != 2 && (((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType & 0xF) != 5)
+            return;
+
+        for (j = 0; j < pObj->xNbElements; j++)
+        {
+            if (((short*)pObj->d_xListOfElementsTypes)[j] != 1)
+                continue;
+            p_stEIT = ((GEO_tdstElementIndexedTriangles_**)pObj->d_stListOfElements)[j];
+            if (p_stEIT == NULL)
+                continue;
+            if (p_stEIT->hVisualMaterial == NULL)
+                continue;
+
+            if (p_stEIT->hVisualMaterial->ulNbTextureStages == 2)
+                p_stTexture = p_stEIT->hVisualMaterial->a_stMultiMaterial[1].pst_Texture;
+            else
+                p_stTexture = p_stEIT->hVisualMaterial->p_stTexture;
+
+            if (p_stTexture == NULL)
+                continue;
+
+            strupr(p_stTexture->a255_cFileName);
+            if (strstr(p_stTexture->a255_cFileName, "_REFLECT"))
+            {
+                ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType &= ~0xF;
+                ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType |= 4;
+                return;
+            }
+            if (strstr(p_stTexture->a255_cFileName, "_HEATFX"))
+            {
+                ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType &= ~0xF;
+                ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType |= 4;
+                return;
+            }
+            if (strstr(p_stTexture->a255_cFileName, "GRASSFX"))
+            {
+                ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType &= ~0xF;
+                ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType |= 4;
+                GrassFx_vCreateEffectFromObjectAndEIT(pObj, p_stEIT);
+                return;
+            }
+            if (strstr(p_stTexture->a255_cFileName, "WATERFX"))
+            {
+                ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType &= ~0xF;
+                ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType |= 4;
+                WaterFx_vAddObjectEIT(pObj, p_stEIT);
+                return;
+            }
+        }
+
+        pObj->bIsStatic = 1;
+        pSDC_VA = (SDC_VertexArrays_*)pObj->pSDC_Data;
+        for (j = 0; j < pSDC_VA->NbElements; j++)
+        {
+            if (((((int*)pSDC_VA->pbIsTransparent)[j] & 1) && GLI_g_DMA_PreparingOpaque == 0) ||
+                (!(((int*)pSDC_VA->pbIsTransparent)[j] & 1) && GLI_g_DMA_PreparingOpaque == 1))
+            {
+                if (GLI_g_DMA_PreparingOpaque == 1)
+                {
+                    if (pSDC_VA->pArrayOfMaterials[j] != NULL &&
+                        (pSDC_VA->pArrayOfMaterials[j]->a_stMultiMaterial[0].ulTextureProperties & 0x40))
+                    {
+                        if (GLI_g_DMA_DrawingAllNZ)
+                            GLI_vDMABufferDrawEIT(pObj, NULL, NULL, j);
+                    }
+                    else if (!GLI_g_DMA_DrawingAllNZ)
+                    {
+                        GLI_vDMABufferDrawEIT(pObj, NULL, NULL, j);
+                    }
+                }
+                else
+                {
+                    GLI_vDMABufferDrawEIT(pObj, NULL, NULL, j);
+                }
+            }
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 1641–1680 */

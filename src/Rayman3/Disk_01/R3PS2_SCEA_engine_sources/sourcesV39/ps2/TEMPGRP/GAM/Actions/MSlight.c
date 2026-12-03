@@ -182,10 +182,13 @@ struct tdstMSLight_ {
 struct MAT_tdstTransformation_ {
     int eType; /* +0x0 */
     unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    int stTransformMatrix; /* +0x10 */
-    unsigned char _extractor_padding_01[60]; /* implicitly added by extractor; +0x14..0x4f */
-    int stScaleVector; /* +0x50 */
-};
+    unsigned char stTransformMatrix[48]; /* +0x10 */
+    float xTransX; /* +0x40 */
+    float xTransY; /* +0x44 */
+    float xTransZ; /* +0x48 */
+    float xTransW; /* +0x4c */
+    float stScaleVector[4]; /* +0x50 */
+} __attribute__((aligned(16)));
 
 struct tdst3dData_ {
     tdstState_* h_InitialState; /* +0x0 */
@@ -1064,7 +1067,7 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
         case OTI_AlwaysCreated:
         {
             hMSLight = p_stObject->h_MSLight; GLI_vStoreLightForInit(hMSLight->p_stLight, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stOffsetVect, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stAngle, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bPulsing, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepPulse, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xMaxRangePulse, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bOnlyLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bGiroPhare, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepGiro, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xGiroAngle, 0x32);
-            if (3 == GLI_lGetLightType(p_stObject->h_MSLight->p_stLight))
+            if (3 != GLI_lGetLightType(p_stObject->h_MSLight->p_stLight))
             {
                 p_stObject->h_MSLight->p_stVisuLight = fn_pCreateSphere(p_stObject->h_MSLight->stOffsetVect.xX, p_stObject->h_MSLight->stOffsetVect.xY, p_stObject->h_MSLight->stOffsetVect.xZ, 0.2f);
             }
@@ -1437,6 +1440,24 @@ float fn_xComputeAngleOfPerso(HIE_tdstSuperObject_* p_SuperObjPerso)
     return xAngle;
 }
 
+#define LIGHT_OF(_s) (((_s)->ulTypeOfLinkedObject != 2 ? NULL : (_s)->hLinkedObject.p_stCharacter)->h_MSLight)
+void* memcpy(void* d, const void* s, unsigned int n);
+void fn_vTurnMatrixX(MAT_tdstTransformation_* _p_stMatrix, float _xAngle);
+void fn_vTurnMatrixY(MAT_tdstTransformation_* _p_stMatrix, float _xAngle);
+void fn_vTurnMatrixZ(MAT_tdstTransformation_* _p_stMatrix, float _xAngle);
+#define MTH3D_M_vCopyVector(_d, _s) { ((int*)(_d))[0] = ((int*)(_s))[0]; ((int*)(_d))[1] = ((int*)(_s))[1]; ((int*)(_d))[2] = ((int*)(_s))[2]; }
+static inline void LU_vSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
+{
+    if (_hMatrix->eType == MAT_eTransform_Identity) _hMatrix->eType = MAT_eTransform_Translation;
+    MTH3D_M_vCopyVector((MTH3D_tdstVector_*)&_hMatrix->xTransX, _p_stTrans);
+    _hMatrix->xTransW = 1.0f;
+}
+#define MTH3D_M_vAddVector(VectDest, VectA, VectB) { (VectDest)->xX = (VectA)->xX + (VectB)->xX; (VectDest)->xY = (VectA)->xY + (VectB)->xY; (VectDest)->xZ = (VectA)->xZ + (VectB)->xZ; }
+static inline void LU_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
+{
+    MTH3D_M_vCopyVector(_p_stTrans, (MTH3D_tdstVector_*)&_hMatrix->xTransX);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1159–1256 */
 /* addr: 0x0026ff10  size: 1780 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1530,18 +1551,106 @@ float fn_xComputeAngleOfPerso(HIE_tdstSuperObject_* p_SuperObjPerso)
  */
 void fn_vUpdateLight(HIE_tdstSuperObject_* hSupObject)
 {
-    float xAnglePerso;
-    MTH3D_tdstVector_ stOffsetVect;
-    MTH3D_tdstVector_ stTransVect;
-    MTH3D_tdstVector_ stDirection;
+    static float z;
+    static float y;
+    static float step;
+    static float x;
     MAT_tdstTransformation_ stMatrixD;
     MAT_tdstTransformation_ stMatrix3;
     MAT_tdstTransformation_ stMatrix2;
-    float x;
-    float step;
-    float y;
-    float z;
-    /* TODO: decompile from asm/... */
+    MTH3D_tdstVector_ stDirection;
+    MTH3D_tdstVector_ stTransVect;
+    MTH3D_tdstVector_ stOffsetVect;
+    int lOnOff;
+    float xNear;
+    float xFar;
+    float xAnglePerso;
+    MAT_tdstTransformation_* hGlobalMatrix;
+
+    if (LIGHT_OF(hSupObject))
+    {
+        GLI_xGetLightState(LIGHT_OF(hSupObject)->p_stLight, (unsigned char*)&lOnOff);
+        if ((unsigned char)lOnOff)
+        {
+            xAnglePerso = fn_xComputeAngleOfPerso(hSupObject);
+            hGlobalMatrix = hSupObject->hGlobalMatrix;
+            stMatrixD = *hGlobalMatrix;
+            memcpy(&stOffsetVect, &LIGHT_OF(hSupObject)->stOffsetVect, sizeof(MTH3D_tdstVector_));
+            MAT_fn_vSetIdentity(&stMatrix3);
+            LU_vSetTranslation(&stMatrix3, &stOffsetVect);
+            fn_vTurnMatrixZ(&stMatrix3, xAnglePerso);
+            LU_vGetTranslation(&stMatrix3, &stOffsetVect);
+            LU_vGetTranslation(hGlobalMatrix, &stTransVect);
+            MTH3D_M_vAddVector(&stTransVect, &stTransVect, (MTH3D_tdstVector_*)&stOffsetVect);
+            {
+                MTH3D_tdstVector_* p_stAngle = &LIGHT_OF(hSupObject)->stAngle;
+                x = p_stAngle->xX;
+                y = p_stAngle->xY;
+                z = p_stAngle->xZ;
+            }
+            fn_vTurnMatrixZ(&stMatrixD, z);
+            fn_vTurnMatrixX(&stMatrixD, x);
+            if (y)
+            {
+                fn_vTurnMatrixY(&stMatrixD, y);
+            }
+            LU_vSetTranslation(&stMatrixD, &stTransVect);
+            if (g_bShowLight)
+            {
+                stDirection.xX = -1.0f;
+                stDirection.xY = 0.0f;
+                stDirection.xZ = 0.0f;
+                MAT_fn_vSetIdentity(&stMatrix2);
+                LU_vSetTranslation(&stMatrix2, (MTH3D_tdstVector_*)&stDirection);
+                fn_vTurnMatrixX(&stMatrix2, x);
+                fn_vTurnMatrixY(&stMatrix2, y);
+                fn_vTurnMatrixZ(&stMatrix2, z);
+            }
+            if (LIGHT_OF(hSupObject)->bGiroPhare)
+            {
+                fn_vTurnMatrixZ(&stMatrixD, y = LIGHT_OF(hSupObject)->xGiroAngle);
+                if (g_bShowLight)
+                {
+                    fn_vTurnMatrixZ(&stMatrix2, y);
+                }
+                LU_vSetTranslation(&stMatrixD, &stTransVect);
+                y = y + LIGHT_OF(hSupObject)->xStepGiro;
+                if (y > 6.2831855f)
+                {
+                    y = 0.0f;
+                }
+                LIGHT_OF(hSupObject)->xGiroAngle = y;
+            }
+            if (LIGHT_OF(hSupObject)->bPulsing)
+            {
+                GLI_vGetLightNearFar(LIGHT_OF(hSupObject)->p_stLight, &xNear, &xFar);
+                x = xFar;
+                step = LIGHT_OF(hSupObject)->xStepPulse;
+                /* Code-free branch on step (probably a debug check compiled out in release): it stops MWCC copying step into a second FPR (1784 -> 1780 bytes). */
+                if (step > 0.0f)
+                {
+                }
+                else
+                {
+                }
+                x = x + step;
+                if ((x > LIGHT_OF(hSupObject)->xMaxRangePulse) || (x < 0.0f))
+                {
+                    step = -step;
+                    x = x + 2.0f * step;
+                }
+                LIGHT_OF(hSupObject)->xStepPulse = step;
+                GLI_vSetLightNearFar(LIGHT_OF(hSupObject)->p_stLight, 0.0f, x);
+            }
+            GLI_xSetLightMatrix(LIGHT_OF(hSupObject)->p_stLight, &stMatrixD);
+            if (g_bShowLight)
+            {
+                LU_vGetTranslation(&stMatrix2, (MTH3D_tdstVector_*)&stDirection);
+                MTH3D_M_vAddVector(&stDirection, &stDirection, &LIGHT_OF(hSupObject)->stOffsetVect);
+                GEO_vSetPointOfObject(LIGHT_OF(hSupObject)->p_stVisuLight, &stDirection, 1);
+            }
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1308–1313 */

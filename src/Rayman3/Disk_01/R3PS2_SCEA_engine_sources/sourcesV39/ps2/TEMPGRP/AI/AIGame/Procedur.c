@@ -4752,7 +4752,7 @@ tdstNodeInterpret_* fn_p_stHitPointsProcedure(HIE_tdstSuperObject_* p_SuperObjPe
         hPerso = stParam.uDummy.uParam.p_stEngObjValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         fn_vSetHitPoints(hPerso, (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uDummy.uParam.xValue) : stValue.uDummy.uParam.lValue);
-        return p_stTree;
+        break;
     }
     case eProc_SetHitPointsInit:
         hPerso1 = stParam.uDummy.uParam.p_stEngObjValue;
@@ -9877,29 +9877,38 @@ tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(HIE_tdstSuperObject_* p_SuperObjPer
         return p_stTree;
 
     case eProc_SAV2_GetValueStringIndex:
+    {
+        unsigned int lIndex;
+
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        i = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
+        if (stParam.eType == E_vt_Float)
+            lIndex = MTH_M_xRealToLong(stParam.uDummy.uParam.xValue);
+        else
+            lIndex = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        SAV2_fn_xGetAValueAtIndex(p_szElementName, i, &stParam);
+        SAV2_fn_xGetAValueAtIndex(p_szElementName, lIndex, &stParam);
         return p_stTree;
+    }
 
     case eProc_SAV2_GetArray:
     {
         HIE_tdstSuperObject_* p_stOwner;
+        AI_tdstMind_* p_stOwnerMind;
+        unsigned char ucOwnerArrayId;
 
         if (p_stTree->eType == 2)
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stOwner);
         else
             p_stOwner = p_SuperObjPerso;
-        ucArrayId = p_stTree->uDummy.uParam.ucValue;
-        p_stMind = p_stOwner->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-        p_stArray = (tdstArray_*)(p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucArrayId].ulOffsetInDsgMem);
+        ucOwnerArrayId = p_stTree->uDummy.uParam.ucValue;
+        p_stOwnerMind = p_stOwner->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+        p_stArray = (tdstArray_*)(p_stOwnerMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stOwnerMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucOwnerArrayId].ulOffsetInDsgMem);
         ulMyVarSize = p_stArray->ucMaxSize;
         for (i = 0; i < ulMyVarSize; i++)
         {
-            fn_ucGetDsgVar(ucArrayId, i, p_stMind, &stParam);
+            fn_ucGetDsgVar(ucOwnerArrayId, i, p_stOwnerMind, &stParam);
             SAV2_fn_xGetAValueAtIndex(p_szElementName, i, &stParam);
-            fn_ucSetDsgVar(ucArrayId, i, p_stMind, &stParam);
+            fn_ucSetDsgVar(ucOwnerArrayId, i, p_stOwnerMind, &stParam);
         }
         SAV2_fn_vDeletePipelineElement(p_szElementName);
         return p_stTree + 1;

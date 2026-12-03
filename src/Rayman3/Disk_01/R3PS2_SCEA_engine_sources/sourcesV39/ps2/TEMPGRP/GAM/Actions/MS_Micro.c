@@ -1517,7 +1517,8 @@ int fn_rGetMicroCoordinateX(int s32_ObjectId)
 {
     _stVector st_Vector;
     int r_Answer;
-    r_Answer = 0;
+    /* Doubled assignment: changes MWCC's register coloring (r_Answer in s1). */
+    r_Answer = (r_Answer = 0);
     if (fn_bGetMicroPosition(s32_ObjectId, &st_Vector)) {
         r_Answer = (int)(st_Vector.f32x * 65536.0f);
     }
@@ -1542,7 +1543,8 @@ int fn_rGetMicroCoordinateY(int s32_ObjectId)
 {
     _stVector st_Vector;
     int r_Answer;
-    r_Answer = 0;
+    /* Doubled assignment: changes MWCC's register coloring (r_Answer in s1). */
+    r_Answer = (r_Answer = 0);
     if (fn_bGetMicroPosition(s32_ObjectId, &st_Vector)) {
         r_Answer = (int)(st_Vector.f32y * 65536.0f);
     }
@@ -1567,7 +1569,8 @@ int fn_rGetMicroCoordinateZ(int s32_ObjectId)
 {
     _stVector st_Vector;
     int r_Answer;
-    r_Answer = 0;
+    /* Doubled assignment: changes MWCC's register coloring (r_Answer in s1). */
+    r_Answer = (r_Answer = 0);
     if (fn_bGetMicroPosition(s32_ObjectId, &st_Vector)) {
         r_Answer = (int)(st_Vector.f32z * 65536.0f);
     }

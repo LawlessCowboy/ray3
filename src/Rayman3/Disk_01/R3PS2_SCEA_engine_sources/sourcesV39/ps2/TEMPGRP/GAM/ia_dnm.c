@@ -1625,7 +1625,7 @@ void fn_vMakeCharacterThink(HIE_tdstSuperObject_* p_stSuperObj)
                     {
                         if ((h_Brain = p_stSuperObj->hLinkedObject.p_stCharacter->h_Brain) != NULL)
                         {
-                            if (h_Brain->p_stMind != NULL)
+                            if ((p_stMind = h_Brain->p_stMind) != NULL)
                             {
                                 fn_bDoIntelligencePerso(p_stSuperObj);
                             }

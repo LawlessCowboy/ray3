@@ -1918,7 +1918,15 @@ void GAM_MultiVP_fn_vInitMultiPlayerMode(void)
     g_stEngineStructure.a_hSO_CurrentMainPlayers[0] = 0; g_stEngineStructure.a_hSO_CurrentMainPlayers[1] = 0; g_stEngineStructure.a_hSO_CurrentMainPlayers[2] = 0; g_stEngineStructure.a_hSO_CurrentMainPlayers[3] = 0;
     if (g_stEngineStructure.h_DbgCamCharacter == NULL)
     {
-        iColumns = g_stEngineStructure.ucNumberOfColumnsInMultiMode; iPlayers = g_stEngineStructure.ucNumberOfPlayersInMultiMode; if ((unsigned char)iPlayers <= 0) { iPlayers = 1; } if ((unsigned char)iColumns <= 0) { iColumns = 1; } if ((unsigned char)iPlayers < 5) { g_stEngineStructure.ucNumberOfPlayersInMultiMode = (unsigned char)iPlayers; } else { g_stEngineStructure.ucNumberOfPlayersInMultiMode = 4; } g_stEngineStructure.ucNumberOfColumnsInMultiMode = (unsigned char)iColumns; GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
+        int iPlay;
+        int iCols;
+        iCols = g_stEngineStructure.ucNumberOfColumnsInMultiMode;
+        iPlay = g_stEngineStructure.ucNumberOfPlayersInMultiMode;
+        if (iPlay <= 0) { iPlay = 1; }
+        if ((unsigned char)iCols <= 0) { iCols = 1; }
+        if ((unsigned char)iPlay < 5) { g_stEngineStructure.ucNumberOfPlayersInMultiMode = iPlay; } else { g_stEngineStructure.ucNumberOfPlayersInMultiMode = 4; }
+        g_stEngineStructure.ucNumberOfColumnsInMultiMode = (unsigned char)iCols;
+        GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
     }
     else
     {

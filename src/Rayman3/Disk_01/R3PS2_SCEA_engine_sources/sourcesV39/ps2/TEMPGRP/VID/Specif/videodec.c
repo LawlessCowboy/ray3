@@ -355,44 +355,45 @@ int videoDecPutTs(anon_0* vd, long pts_val, long dts_val, unsigned char* start, 
  */
 int videoDecFlush(anon_0* vd)
 {
-    int d1;
+    unsigned char* pd0;
+    unsigned char* pd1;
+    union { float f; unsigned char b[4]; } u;
     int d0;
-    float seq_f;
-    unsigned char* seq_end_code = (unsigned char*)&seq_f;
+    int d1;
     unsigned char* pd1Unc;
     unsigned char* pd0Unc;
-    unsigned char* pd1;
-    unsigned char* pd0;
+    int n0;
     int size;
 
-    seq_f = -7.68899917602539e-06f;
+    u.f = -7.68899917602539e-06f;
     viBufBeginPut(&vd->vibuf, &pd0, &d0, &pd1, &d1);
-    if (d0 + d1 < 4)
+    n0 = d0;
+    if (n0 + d1 < 4)
         return 0;
 
     pd0Unc = (unsigned char*)(((unsigned int)pd0 & 0xFFFFFFF) | 0x20000000);
     pd1Unc = (unsigned char*)(((unsigned int)pd1 & 0xFFFFFFF) | 0x20000000);
-    if (d0 + d1 < 4)
+    if (n0 + d1 < 4)
     {
         size = 0;
     }
-    else if (d0 < 5)
+    else if (n0 < 5)
     {
-        memcpy(pd0Unc, seq_end_code, d0);
-        memcpy(pd1Unc, seq_end_code + d0, 4 - d0);
-        memcpy(pd1Unc + 4 - d0, 0, 0);
+        memcpy(pd0Unc, u.b, n0);
+        memcpy(pd1Unc, u.b + n0, 4 - n0);
+        memcpy(pd1Unc + 4 - n0, 0, 0);
         size = 4;
     }
-    else if (d0 - 4 <= 0)
+    else if (0 >= n0 - 4)
     {
-        memcpy(pd0Unc, seq_end_code, 4);
-        memcpy(pd0Unc + 4, 0, d0 - 4);
-        memcpy(pd1Unc, 0, -(d0 - 4));
+        memcpy(pd0Unc, u.b, 4);
+        memcpy(pd0Unc + 4, 0, n0 - 4);
+        memcpy(pd1Unc, (void*)(n0 - 4), -(n0 - 4));
         size = 4;
     }
     else
     {
-        memcpy(pd0Unc, seq_end_code, 4);
+        memcpy(pd0Unc, u.b, 4);
         memcpy(pd0Unc + 4, 0, 0);
         size = 4;
     }

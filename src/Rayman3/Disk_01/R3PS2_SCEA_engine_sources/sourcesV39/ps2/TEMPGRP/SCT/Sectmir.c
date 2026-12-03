@@ -847,6 +847,53 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
     /* TODO: decompile from asm/... */
 }
 
+typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
+typedef union GEO_tduVSObject_ GEO_tduVSObject_;
+union GEO_tduVSObject_ {
+    GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
+};
+struct GEO_tdstVisualSet_ {
+    float xLastDistance; /* +0x0 */
+    short xNbLodDefinitions; /* +0x4 */
+    short xType; /* +0x6 */
+    int d_xThresholdsTable; /* +0x8 */
+    GEO_tduVSObject_* d_p_stLodDefinitions; /* +0xc */
+    int d_hRLI; /* +0x10 */
+    int lNumberOfRLI; /* +0x14 */
+};
+
+void* memcpy(void*, const void*, unsigned int);
+inline void SCT_vCopyVec3(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stSrc)
+{
+    ((int*)_p_stDst)[0] = ((int*)_p_stSrc)[0];
+    ((int*)_p_stDst)[1] = ((int*)_p_stSrc)[1];
+    ((int*)_p_stDst)[2] = ((int*)_p_stSrc)[2];
+}
+inline void SCT_vSubVec3(MTH3D_tdstVector_* _p_stR, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    _p_stR->xX = _p_stA->xX - _p_stB->xX;
+    _p_stR->xY = _p_stA->xY - _p_stB->xY;
+    _p_stR->xZ = _p_stA->xZ - _p_stB->xZ;
+}
+HIE_tdstSuperObject_* fn_hGetPortalCamera(HIE_tdstSuperObject_* _hSprObj);
+HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(HIE_tdstSuperObject_* _hCharacter);
+PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(IPO_tdstInstanciatedPhysicalObject_* _hIPO);
+GEO_tdstVisualSet_* PO_fn_hGetVisualSet(PO_tdstPhysicalObject_* _hPhysicalObject);
+void GEO_vSetElementVisibleInPortalFlag(GEO_tdstGeometricObject_* hObject, short hElement, unsigned char bVisible);
+int GEO_lGetIndexedTriangleNbFaces(GEO_tdstGeometricObject_* hObject, short hElement);
+void GEO_vGetFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short* p_xPoint1, short* p_xPoint2, short* p_xPoint3);
+void GEO_vGetPointOfObject(GEO_tdstGeometricObject_* hObject, MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint);
+
+inline float MTH3D_xDotProductVector(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    float xResult, xBX, xAX, xBY, xAY, xBZ, xAZ;
+    xBX = _p_stB->xX; xAX = _p_stA->xX; xBY = _p_stB->xY; xAY = _p_stA->xY; xBZ = _p_stB->xZ; xAZ = _p_stA->xZ;
+    asm { mula.s xAX, xBX }
+    asm { madda.s xAY, xBY }
+    asm { madd.s xResult, xAZ, xBZ }
+    return xResult;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c lines 874–929 */
 /* addr: 0x0031aac0  size: 684 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -890,23 +937,69 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
  */
 void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror)
 {
-    short idxPt3;
-    short idxPt2;
-    short idxPt1;
-    short xNbFaces;
-    short k;
-    short i;
-    MTH3D_tdstVector_ stNormal;
-    MTH3D_tdstVector_ stPosCam;
-    MTH3D_tdstVector_ stVector;
-    MTH3D_tdstVector_ stPoint;
-    MAT_tdstTransformation_ stTransMatrix;
-    GEO_tdstGeometricObject_* p_stObject;
-    PO_tdstPhysicalObject_* hPO;
-    HIE_tdstSuperObject_* hSprObjPortalSector;
-    HIE_tdstSuperObject_* hChild;
     HIE_tdstSuperObject_* hPortalCamera;
-    /* TODO: decompile from asm/... */
+    HIE_tdstSuperObject_* hChild;
+    HIE_tdstSuperObject_* hSprObjPortalSector;
+    PO_tdstPhysicalObject_* hPO;
+    GEO_tdstGeometricObject_* p_stObject;
+    MAT_tdstTransformation_ stTransMatrix;
+    union { MTH3D_tdstVector_ v; int i[3]; } stPoint;
+    union { MTH3D_tdstVector_ v; int i[3]; } stVector;
+    union { MTH3D_tdstVector_ v; int i[3]; } stPosCam;
+    union { MTH3D_tdstVector_ v; int i[3]; } stNormal;
+    short i;
+    short k;
+    short xNbFaces;
+    short idxPt1;
+    short idxPt2;
+    short idxPt3;
+    hPortalCamera = fn_hGetPortalCamera(_hIPOMirror->hLinkedObject.p_stSuperObject);
+    if (hPortalCamera)
+    {
+        memcpy(&stTransMatrix, hPortalCamera->hGlobalMatrix, sizeof(MAT_tdstTransformation_));
+        stPoint.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[0]; stPoint.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[1]; stPoint.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[2];
+        stNormal.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[0]; stNormal.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[1]; stNormal.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[2];
+        stVector.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[0]; stVector.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[1]; stVector.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[2];
+        stPosCam.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[0]; stPosCam.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[1]; stPosCam.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[2];
+        hSprObjPortalSector = GAM_fn_hGetCurrentSector(hPortalCamera);
+        for (hChild = hSprObjPortalSector->hFirstElementDyn, i = 0; hChild; hChild = hChild->hNextBrotherDyn, i++)
+        {
+            if (hChild->ulTypeOfLinkedObject & 0x20)
+            {
+                hPO = IPO_fn_hGetPhysicalObject(hChild->hLinkedObject.p_stInstanciatedPhysicalObject);
+                if (PO_fn_hGetVisualSet(hPO)->xType != 0)
+                    return;
+                p_stObject = PO_fn_hGetVisualSet(hPO)->d_p_stLodDefinitions->p_stGeometricObject;
+                for (i = 0; i < p_stObject->xNbElements; i++)
+                {
+                    switch (((short*)p_stObject->d_xListOfElementsTypes)[i])
+                    {
+                    case 1:
+                    {
+                        GEO_vSetElementVisibleInPortalFlag(p_stObject, i, 0);
+                        xNbFaces = GEO_lGetIndexedTriangleNbFaces(p_stObject, i);
+                        for (k = 0; k < xNbFaces; k++)
+                        {
+                            GEO_vGetFaceOfIndexedTriangles(p_stObject, i, k, &idxPt1, &idxPt2, &idxPt3);
+                            GEO_vGetPointOfObject(p_stObject, &stPoint.v, idxPt1);
+                            stVector.v.xX = stPosCam.v.xX - stPoint.v.xX;
+                            stVector.v.xY = stPosCam.v.xY - stPoint.v.xY;
+                            stVector.v.xZ = stPosCam.v.xZ - stPoint.v.xZ;
+                            if (MTH3D_xDotProductVector(&stNormal.v, &stVector.v) > 0.0f)
+                            {
+                                GEO_vSetElementVisibleInPortalFlag(p_stObject, i, 1);
+                                break;
+                            }
+                        }
+                    }
+                        break;
+                    default:
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c lines 932–943 */

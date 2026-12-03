@@ -456,31 +456,32 @@ void PS2M2D_vReinitMenuTextures(void)
 int PS2M2D_vCheckMaterialInCache(GLI_tdstMaterial_* pMaterial)
 {
     unsigned int i;
+    unsigned int j;
     unsigned int MinIndex;
 
     i = 1;
-    if (pMaterial != NULL)
+    if (pMaterial == NULL) return;
     {
-        while (i < 16 && g_MenuTextureCache[i].pAssociatedMaterial != pMaterial) i++;
+        for (; i < 16 && g_MenuTextureCache[i].pAssociatedMaterial != pMaterial; i++) ;
         if (i < 16)
         {
             g_MenuTextureCache[i].UsedTime = gs_ulTextureCacheFrameNumber;
             return 0;
         }
         MinIndex = 1;
-        while (MinIndex < 16 && g_MenuTextureCache[MinIndex].pAssociatedMaterial != NULL) MinIndex++;
+        for (; MinIndex < 16 && g_MenuTextureCache[MinIndex].pAssociatedMaterial != NULL; MinIndex++) ;
         if (MinIndex == 16)
         {
             MinIndex = 1;
-            for (i = 2; i < 16; i++)
+            for (j = 2; j < 16; j++)
             {
-                if (g_MenuTextureCache[i].UsedTime < g_MenuTextureCache[MinIndex].UsedTime)
-                    MinIndex = i;
+                if (g_MenuTextureCache[j].UsedTime < g_MenuTextureCache[MinIndex].UsedTime)
+                    MinIndex = j;
             }
         }
         g_MenuTextureCache[MinIndex].pAssociatedMaterial = pMaterial;
         g_MenuTextureCache[MinIndex].UsedTime = gs_ulTextureCacheFrameNumber;
-        GLI_vReloadMenuTextureData(pMaterial, g_MenuTextureCache[MinIndex].pAssociatedMaterial,
+        GLI_vReloadMenuTextureData(pMaterial, (void*)g_MenuTextureCache[MinIndex].pDataAddress,
                                    g_MenuTextureCache[MinIndex].TextureName,
                                    g_MenuTextureCache[MinIndex].MaxSize);
         return 1;
@@ -545,35 +546,40 @@ void CheckMenu2DTextures(void)
     int loaded;
     GLI_tdstMaterial_* pMat;
 
+    char* pPal;
+
     loaded = 0;
     pMat = (GLI_tdstMaterial_*)g_hBGMaterialForMenu2D;
     if (g_MenuTextureCache[0].pAssociatedMaterial != pMat)
     {
         ClearScreenAndWait2Frames();
+        g_MenuTextureCache[0].pAssociatedMaterial = pMat;
+        g_MenuTextureCache[0].UsedTime = gs_ulTextureCacheFrameNumber;
+        GLI_vReloadMenuTextureData(pMat, (void*)g_MenuTextureCache[0].pDataAddress, g_MenuTextureCache[0].TextureName,
+                                   g_MenuTextureCache[0].MaxSize);
+        loaded++;
+        EndOfDMAList1 = (char*)PS2GL_fn_pvEndOfDMABuffer(0);
+        EndOfDMAList1 = (char*)((unsigned int)EndOfDMAList1 & ~63);
+        *(unsigned int*)(EndOfDMAList1 - 16) = 0xF0F1F2F3;
+        memcpy(g_BackgroundPalette, (void*)((int)EndOfDMAList1 - 0x40420), sizeof(g_BackgroundPalette));
+        *((unsigned int*)EndOfDMAList1 - 0x1010C) = 0xF0F1F2F3;
     }
-    g_MenuTextureCache[0].pAssociatedMaterial = pMat;
-    g_MenuTextureCache[0].UsedTime = gs_ulTextureCacheFrameNumber;
-    GLI_vReloadMenuTextureData(pMat, &g_MenuTextureCache[0], g_MenuTextureCache[0].TextureName,
-                               g_MenuTextureCache[0].MaxSize);
-    EndOfDMAList1 = (char*)PS2GL_fn_pvEndOfDMABuffer(0);
-    loaded++;
-    EndOfDMAList1 = (char*)((unsigned int)EndOfDMAList1 & ~63);
-    *(unsigned int*)(EndOfDMAList1 - 16) = 0xF0F1F2F3;
-    memcpy(EndOfDMAList1 - 0x40420, g_BackgroundPalette, 0x400);
-    *(unsigned int*)(EndOfDMAList1 - 0x40430) = 0xF0F1F2F3;
     EndOfDMAList2 = (char*)PS2GL_fn_pvEndOfDMABuffer(0);
     EndOfDMAList2 = (char*)((unsigned int)EndOfDMAList2 & ~63);
-    if (*(unsigned int*)(EndOfDMAList2 - 16) != 0xF0F1F2F3)
+    EndOfDMAList1 = (char*)(EndOfDMAList2 - 16);
+    if (*(unsigned int*)EndOfDMAList1 != 0xF0F1F2F3)
     {
         ClearScreenAndWait2Frames();
         memcpy(EndOfDMAList2, g_BackgroundPalette, 0x400);
-        *(unsigned int*)(EndOfDMAList2 - 16) = 0xF0F1F2F3;
+        *(unsigned int*)EndOfDMAList1 = 0xF0F1F2F3;
     }
-    if (*(unsigned int*)(EndOfDMAList2 - 0x40420 - 0x10) != 0xF0F1F2F3)
+    pPal = EndOfDMAList2 - 0x40420;
+    EndOfDMAList1 = (char*)(pPal - 16);
+    if (*(unsigned int*)(pPal - 16) != 0xF0F1F2F3)
     {
         ClearScreenAndWait2Frames();
         memcpy(EndOfDMAList2 - 0x40420, g_BackgroundPalette, 0x400);
-        *(unsigned int*)(EndOfDMAList2 - 0x40420 - 0x10) = 0xF0F1F2F3;
+        *(unsigned int*)EndOfDMAList1 = 0xF0F1F2F3;
     }
     loaded += PS2M2D_vCheckMaterialInCache((GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     loaded += PS2M2D_vCheckMaterialInCache(aMenu2DPages[g_CurrentMenu2DPage].hMaterial);

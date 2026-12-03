@@ -457,6 +457,124 @@ struct CActorModifiers {
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+struct CLinkMicro;
+inline void* operator new(size_t, void* pv_Ptr) { return pv_Ptr; }
+extern "C" void usnd_free(void* pv_Ptr);
+
+namespace usnd {
+struct streebase {
+    enum _Redbl {
+        _Red = 0,
+        _Black = 1
+    };
+    struct sTreeLink {
+        sTreeLink* m_poLeft; /* +0x0 */
+        sTreeLink* m_poParent; /* +0x4 */
+        sTreeLink* m_poRight; /* +0x8 */
+        _Redbl m_eColor; /* +0xc */
+    };
+    struct iterator_base {
+        iterator_base(void) {}
+        iterator_base(sTreeLink* po_Link) : _Ptr(po_Link) {}
+        sTreeLink* _Ptr; /* +0x0 */
+    };
+    streebase(bool b_Multi) : _Multi(b_Multi) {}
+    void base_insert(sTreeLink* po_X, sTreeLink* po_Y, sTreeLink* po_Z);
+    static sTreeLink _NilElmt;
+    sTreeLink* _HeadLink; /* +0x0 */
+    unsigned char _Multi; /* +0x4 */
+    unsigned int _Size; /* +0x8 */
+};
+
+template <class T> struct binary_function {
+};
+
+template <class T> struct less : binary_function<T> {
+    bool operator()(const T& ro_Left, const T& ro_Right) const { return ro_Left < ro_Right; }
+};
+
+template <class T> struct sallocator {
+};
+
+template <class T1, class T2> struct spair {
+    spair(void) {}
+    spair(const T1& ro_First, const T2& ro_Second) : first(ro_First), second(ro_Second) {}
+    T1 first;
+    T2 second;
+};
+
+template <class K, class V, class KFN, class CMP, class ALLOC>
+struct stree : streebase {
+    struct sTreeNode : sTreeLink {
+        V m_oValue; /* +0x10 */
+    };
+    struct iterator : iterator_base {
+        iterator(void) {}
+        iterator(sTreeLink* po_Link) : iterator_base(po_Link) {}
+    };
+    sTreeLink* _GetHead(void) const { return _HeadLink; }
+    sTreeLink* _Buynode(sTreeLink* po_Parent, _Redbl e_Color)
+    {
+        sTreeNode* poNode = (sTreeNode*)usnd_malloc(sizeof(sTreeNode));
+        poNode->m_poParent = po_Parent;
+        poNode->m_eColor = e_Color;
+        return poNode;
+    }
+    sTreeLink*& _Lmost(void) { return _GetHead()->m_poLeft; }
+    sTreeLink*& _Rmost(void) { return _GetHead()->m_poRight; }
+    sTreeLink*& _Root(void) { return _GetHead()->m_poParent; }
+    static const K& _Key(sTreeNode* po_Node) { return po_Node->m_oValue.first; }
+    iterator _Insert(sTreeNode* po_X, sTreeNode* po_Y, const V& ro_Value);
+    ALLOC allocator; /* +0xc */
+    CMP key_compare; /* +0xd */
+};
+
+template <class K, class V, class KFN, class CMP, class ALLOC>
+typename stree<K, V, KFN, CMP, ALLOC>::iterator
+stree<K, V, KFN, CMP, ALLOC>::_Insert(sTreeNode* po_X, sTreeNode* po_Y, const V& ro_Value)
+{
+    sTreeNode* poZ = (sTreeNode*)_Buynode(po_Y, _Red);
+    poZ->m_poLeft = &_NilElmt;
+    poZ->m_poRight = &_NilElmt;
+    new (&poZ->m_oValue) V(ro_Value);
+    ++_Size;
+    if (po_Y == _HeadLink || po_X != &_NilElmt || key_compare(ro_Value.first, _Key(po_Y)))
+    {
+        po_Y->m_poLeft = poZ;
+        if (po_Y == _HeadLink)
+        {
+            _Root() = poZ;
+            _Rmost() = poZ;
+        }
+        else if (po_Y == _Lmost())
+        {
+            _Lmost() = poZ;
+        }
+    }
+    else
+    {
+        po_Y->m_poRight = poZ;
+        if (po_Y == _Rmost())
+        {
+            _Rmost() = poZ;
+        }
+    }
+    base_insert(po_X, po_Y, poZ);
+    return iterator(poZ);
+}
+
+template <class K, class T, class CMP, class ALLOC>
+struct smap {
+    struct _Kfn {
+    };
+    typedef stree<K, spair<const K, T>, _Kfn, CMP, ALLOC> _Imp;
+    _Imp _Tr; /* +0x0 */
+};
+
+typedef smap<int, CLinkMicro*, less<int>, sallocator<CLinkMicro*> > tMicroMap;
+template struct stree<int, spair<const int, CLinkMicro*>, tMicroMap::_Kfn, less<int>, sallocator<CLinkMicro*> >;
+}
+
 /* The retail symbol at 0x001d0210 is the mangled template
  * _Insert__Q24usnd179stree<i, usnd::spair<const int, CLinkMicro*>, ...>::_Insert;
  * the extractor named it after the PostponedPlay data member ms_uiMaxPlay.
@@ -542,7 +660,8 @@ unsigned char PostponedPlay::fs_bPlay(const CEventResData& ro_EventResData, int 
     }
     else
     {
-        e = ms_pFree; if (e) { PostponedPlay* pFirst = ms_pFirst; ms_pFree = e->m_pNext; e->m_pData = &ro_EventResData; e->m_pNext = pFirst; e->m_pPrev = NULL; e->m_pEActor = pEActor; e->m_s32Handle = s32_Handle; e->m_s32LastCmd = -1; e->m_pProc = pfn_Proc; } else { e = (PostponedPlay*)usnd_malloc(0x20); if (e) { e->f_vSet(ro_EventResData, s32_Handle, pfn_Proc, pEActor, ms_pFirst, NULL); } } e->m_u32EngineContext = g_bUseMarkersForNextRequest; if (ms_pFirst) ms_pFirst->m_pPrev = e; ms_pFirst = e; if (!ms_pLast) { ms_pLast = ms_pFirst; }
+        /* retail reloads ms_pFirst before ms_pLast = ms_pFirst (volatile read reproduces it) */
+        e = ms_pFree; if (e) { PostponedPlay* pFirst = ms_pFirst; ms_pFree = e->m_pNext; e->m_pData = &ro_EventResData; e->m_pNext = pFirst; e->m_pPrev = NULL; e->m_pEActor = pEActor; e->m_s32Handle = s32_Handle; e->m_s32LastCmd = -1; e->m_pProc = pfn_Proc; } else { e = (PostponedPlay*)usnd_malloc(0x20); if (e) { e->f_vSet(ro_EventResData, s32_Handle, pfn_Proc, pEActor, ms_pFirst, NULL); } } e->m_u32EngineContext = g_bUseMarkersForNextRequest; if (ms_pFirst) ms_pFirst->m_pPrev = e; ms_pFirst = e; if (!ms_pLast) { ms_pLast = *(PostponedPlay* volatile*)&ms_pFirst; }
     }
 
     ms_uiCount++;
@@ -576,7 +695,7 @@ void PostponedPlay::fs_vSynchro(void)
     unsigned char bBak;
     while ((ms_uiCount < ms_uiMaxPlay) && ms_pLast)
     {
-        p = 0; e = ms_pLast; if (e) { ms_pLast = e->m_pPrev; if (ms_pLast) { p = e; ms_pLast->m_pNext = NULL; } else { ms_pFirst = NULL; } e->m_pNext = ms_pFree; ms_pFree = e; }
+        p = 0; e = ms_pLast; if (e) { ms_pLast = e->m_pPrev; p = e; if (ms_pLast) { ms_pLast->m_pNext = NULL; } else { ms_pFirst = NULL; } e->m_pNext = ms_pFree; ms_pFree = e; }
 
         bBak = g_bUseMarkersForNextRequest;
         g_bUseMarkersForNextRequest = (unsigned char)p->m_u32EngineContext;

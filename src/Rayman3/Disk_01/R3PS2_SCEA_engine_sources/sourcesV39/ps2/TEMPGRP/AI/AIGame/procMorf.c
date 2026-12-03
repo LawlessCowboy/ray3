@@ -3426,12 +3426,12 @@ tdstNodeInterpret_* fn_p_stMorphingMT(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     {
         if (fn_ucGetDsgVar(ucArrayId1, i, p_stMind1, &stParam) == 1)
         {
-            axEndIndexInObjectTable[i] = stParam.uDummy.uParam.wValue - 1;
+            ((short*)(int)axEndIndexInObjectTable)[i] = stParam.uDummy.uParam.wValue - 1;
         }
 
-        if (fn_ucGetDsgVar(ucArrayId1, i, p_stMind2, &stParam) == 1)
+        if (fn_ucGetDsgVar(ucArrayId2, i, p_stMind2, &stParam) == 1)
         {
-            axRatio[i] = 0.01f * stParam.uDummy.uParam.lValue;
+            ((float*)(int)axRatio)[i] = 0.01f * stParam.uDummy.uParam.lValue;
         }
     }
 

@@ -1854,6 +1854,7 @@ void PS2auxInitPosition(int x, int y, int w, int h)
 unsigned int PS2auxInitWindow(void)
 {
     _GL_BUFFERINFO stBufferInfo;
+    unsigned int r;
     if (!g_bInitDisplayModeInvoked && !g_bEnvInitialized)
     {
         PS2glInit();
@@ -1872,21 +1873,20 @@ unsigned int PS2auxInitWindow(void)
     }
     else
     {
-        g_PS2glContext.iAccumDepth = 0;
-        stBufferInfo.iAccumBufferDepth = 0;
+        stBufferInfo.iAccumBufferDepth = g_PS2glContext.iAccumDepth = 0;
     }
     stBufferInfo.iAuxBufferBase = (g_eDisplayMode & 0x80) ? 1 : 0;
     stBufferInfo.bDoubleBufferMode = (g_eDisplayMode & 2) ? 1 : 0;
     stBufferInfo.bPlainBufferMode = (g_eDisplayMode & 0x800) ? 1 : 0;
     stBufferInfo.iScreenWidth = g_iScreenWidth;
     stBufferInfo.iScreenHeight = g_iScreenHeight;
+    stBufferInfo.iSuperWidth = g_iSuperWidth;
+    stBufferInfo.iSuperHeight = g_iSuperHeight;
     stBufferInfo.iSecondBufferWidth = g_iSecondBufferWidth;
     stBufferInfo.iSecondBufferHeight = g_iSecondBufferHeight;
     stBufferInfo.iSecondBufferWidthPower = g_iSecondBufferWidthPower;
     stBufferInfo.iSecondBufferHeightPower = g_iSecondBufferHeightPower;
-    stBufferInfo.iSuperWidth = g_iSuperWidth;
-    stBufferInfo.iSuperHeight = g_iSuperHeight;
-    PS2glInitBuffers(&stBufferInfo);
+    r = PS2glInitBuffers(&stBufferInfo);
     if (!g_bEnvInitialized)
     {
         g_bEnvInitialized = 1;
@@ -1897,7 +1897,7 @@ unsigned int PS2auxInitWindow(void)
         MouseMoveFunc = (int)MouseLoc;
         KeyDownFunc = (int)KeyDown;
     }
-    return 0;
+    return r;
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 177–215 */

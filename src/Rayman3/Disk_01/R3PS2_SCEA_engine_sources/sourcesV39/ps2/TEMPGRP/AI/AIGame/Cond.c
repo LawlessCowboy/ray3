@@ -4793,64 +4793,69 @@ tdstNodeInterpret_* fn_p_st_HandledCondition(HIE_tdstSuperObject_* p_SuperObjPer
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
+{
+    *(int*)&_p_stTrans->xX = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; *(int*)&_p_stTrans->xY = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; *(int*)&_p_stTrans->xZ = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
+}
 tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* _p_lValue)
 {
     tdstGetSetParam_ stParam;
     MAT_tdstTransformation_ stGlobalMatrix;
     MTH3D_tdstVector_ stPosition;
     MTH3D_tdstVector_ stSighting;
-    tdeCondId_ eCondId;
-    unsigned char ucVarId2;
-    unsigned char ucVarId;
     unsigned char ucEventIndex;
+    unsigned char ucVarId;
+    unsigned char ucVarId2;
+    tdeCondId_ eCondId;
 
+    ucEventIndex = 0;
     ucVarId = 0;
     eCondId = p_stTree[-1].uDummy.uId.eCondId;
+
     switch (eCondId) {
     case eCond_UserEvent_IsSet:
     case eCond_UserEvent_IsSet2:
     case eCond_UserEvent_IsSet3:
-        ucEventIndex = 0;
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if ((eCondId == eCond_UserEvent_IsSet2) || (eCondId == eCond_UserEvent_IsSet3)) {
-            ucEventIndex = p_stTree->uDummy.uParam.ucValue;
-            p_stTree++;
-            if (eCondId == eCond_UserEvent_IsSet3) {
-                ucVarId = p_stTree->uDummy.uParam.ucValue;
-                p_stTree++;
-            }
-        }
-        if ((stParam.uDummy.uParam.ucValue & 0xFF) <= 7) {
-            *_p_lValue = fn_b3dDataGetUserEventFlag(p_SuperObjPerso->hLinkedObject.p_stCharacter->h_3dData, stParam.uDummy.uParam.ucValue, &stGlobalMatrix);
-            if ((*_p_lValue != 0) && ((eCondId == eCond_UserEvent_IsSet2) || (eCondId == eCond_UserEvent_IsSet3))) {
-                *(int*)&stPosition.xX = *(int*)&((MTH3D_tdstVector_*)&stGlobalMatrix.stTransformMatrix.stCol_3)->xX;
-                *(int*)&stPosition.xY = *(int*)&((MTH3D_tdstVector_*)&stGlobalMatrix.stTransformMatrix.stCol_3)->xY;
-                *(int*)&stPosition.xZ = *(int*)&((MTH3D_tdstVector_*)&stGlobalMatrix.stTransformMatrix.stCol_3)->xZ;
-                *(int*)&stParam.uDummy.uParam.vValue.xX = *(int*)&stPosition.xX;
-                *(int*)&stParam.uDummy.uParam.vValue.xY = *(int*)&stPosition.xY;
-                *(int*)&stParam.uDummy.uParam.vValue.xZ = *(int*)&stPosition.xZ;
-                stParam.eType = E_vt_Vector;
-                if (!fn_ucSetDsgVar(ucEventIndex, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam))
-                    *_p_lValue = 0;
-            }
-            if ((*_p_lValue != 0) && (eCondId == eCond_UserEvent_IsSet3)) {
-                stSighting.xX = 0.0f;
-                stSighting.xY = -1.0f;
-                stSighting.xZ = 0.0f;
-                MAT_fn_vApplyOnVector(&stSighting, &stGlobalMatrix, &stSighting);
-                *(int*)&stParam.uDummy.uParam.vValue.xX = *(int*)&stSighting.xX;
-                *(int*)&stParam.uDummy.uParam.vValue.xY = *(int*)&stSighting.xY;
-                *(int*)&stParam.uDummy.uParam.vValue.xZ = *(int*)&stSighting.xZ;
-                stParam.eType = E_vt_Vector;
-                if (!fn_ucSetDsgVar(ucVarId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam))
-                    *_p_lValue = 0;
-            }
-        } else {
-            *_p_lValue = 0;
-        }
         break;
     default:
-        break;
+        return p_stTree;
+    }
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucVarId2 = stParam.uDummy.uParam.ucValue;
+    if ((eCondId == eCond_UserEvent_IsSet2) || (eCondId == eCond_UserEvent_IsSet3)) {
+        ucEventIndex = p_stTree->uDummy.uParam.ucValue;
+        p_stTree++;
+    }
+    if (eCondId == eCond_UserEvent_IsSet3) {
+        ucVarId = p_stTree->uDummy.uParam.ucValue;
+        p_stTree++;
+    }
+    if ((ucVarId2 & 0xFF) <= 7) {
+        *_p_lValue = fn_b3dDataGetUserEventFlag(p_SuperObjPerso->hLinkedObject.p_stCharacter->h_3dData, ucVarId2, &stGlobalMatrix);
+        if ((*_p_lValue != 0) && ((eCondId == eCond_UserEvent_IsSet2) || (eCondId == eCond_UserEvent_IsSet3))) {
+            MAT_M_vGetTranslation(&stGlobalMatrix, &stPosition);
+            *(int*)&stParam.uDummy.uParam.vValue.xX = *(int*)&stPosition.xX;
+            *(int*)&stParam.uDummy.uParam.vValue.xY = *(int*)&stPosition.xY;
+            *(int*)&stParam.uDummy.uParam.vValue.xZ = *(int*)&stPosition.xZ;
+            stParam.eType = E_vt_Vector;
+            if (fn_ucSetDsgVar(ucEventIndex, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam) == 0)
+                *_p_lValue = 0;
+        }
+        if ((*_p_lValue != 0) && (eCondId == eCond_UserEvent_IsSet3)) {
+            stSighting.xX = 0.0f;
+            stSighting.xY = -1.0f;
+            stSighting.xZ = 0.0f;
+            MAT_fn_vApplyOnVector(&stSighting, &stGlobalMatrix, &stSighting);
+            ((int*)&stParam.uDummy.uParam.vValue)[0] = ((int*)&stSighting)[0];
+            ((int*)&stParam.uDummy.uParam.vValue)[1] = ((int*)&stSighting)[1];
+            ((int*)&stParam.uDummy.uParam.vValue)[2] = ((int*)&stSighting)[2];
+            stParam.eType = E_vt_Vector;
+            if (fn_ucSetDsgVar(ucVarId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam) == 0)
+                *_p_lValue = 0;
+        }
+    } else {
+        *_p_lValue = 0;
     }
     return p_stTree;
 }

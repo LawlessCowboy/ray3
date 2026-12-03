@@ -2014,12 +2014,178 @@ void GLI_vProcessMirrorAfterEffect(void)
  */
 void AE_BlackAndWhite(void)
 {
-    float startV;
-    float startU;
-    float xx2;
+    /* startU = startU; startV = startV; below stop MWCC from keeping startU + 6.0f /
+     * startV + 5.0f in saved FPRs across the calls (retail recomputes them). */
+    float xx = FRR(0.92f, 1.0f);
     float x;
-    float xx;
-    /* TODO: decompile from asm/... */
+    float xx2;
+    float startU;
+    float startV;
+
+    PS2glColorMask(1, 1, 1, 1);
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glDepthMask(0);
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glBegin(4);
+    PS2glEnd();
+
+    AE_Begin();
+
+    AE_MoveGreenToAlpha();
+
+    AE_End();
+
+
+
+    PS2glColorMask(1, 1, 1, 0);
+
+
+
+    GLI_vSetFIXFullScreenOrthoProjection();
+
+
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.nLightBits &= ~0x400;
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x98, 0);
+
+    PS2glColorMask(1, 1, 1, 0);
+    PS2glBegin(4);
+    PS2glColor4f(0.4f * xx, 0.35f * xx, 0.25f * xx, 1.0f);
+
+    PS2glVertex2f(0.0f, 0.0f);
+    PS2glVertex2f(100.0f, 0.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+
+    PS2glVertex2f(0.0f, 0.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+    PS2glVertex2f(0.0f, 100.0f);
+
+    PS2glEnd();
+
+
+
+
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
+
+
+    if (FRR(0.0f, 1.0f) > 0.5f)
+    {
+        x = FRR(0.0f, 100.0f);
+        xx2 = FRR(0.5f, 0.8f);
+
+        PS2glBegin(4);
+        PS2glColor4f(xx2, xx2, xx2, xx2);
+        PS2glVertex2f(x, 0.0f);
+        PS2glVertex2f(x + 0.3f, 0.0f);
+        PS2glVertex2f(x + 0.3f, 100.0f);
+        PS2glVertex2f(x, 0.0f);
+        PS2glVertex2f(x + 0.3f, 100.0f);
+        PS2glVertex2f(x, 100.0f);
+        PS2glEnd();
+    }
+
+
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x28, 0);
+
+    AE_Filter_Glow(0.25f * xx, 0.15f * xx, 0.05f * xx, 0.5f);
+
+
+
+
+    ((unsigned int*)AGO_g_OldMovieMaterial)[0x24] |= 3;
+
+
+
+
+    xx2 = FRR(0.4f, 0.55f);
+
+    startU = FRR(0.0f, 1.0f);
+    startV = FRR(0.0f, 1.0f);
+
+
+
+    GLI_DRV_SendMaterialToViewport((void*)AGO_g_OldMovieMaterial);
+
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glDepthMask(0);
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
+
+    PS2glBegin(4);
+    PS2glColor4f(0.051f, 0.051f, 0.051f, 1.0f);
+
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glVertex2f(0.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV);
+    PS2glVertex2f(100.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glVertex2f(0.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV + 5.0f);
+    PS2glVertex2f(0.0f, 100.0f);
+
+    PS2glEnd();
+
+
+    startU = FRR(0.0f, 1.0f);
+    startV = FRR(0.0f, 1.0f);
+
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x68, 0);
+
+    PS2glBegin(4);
+    PS2glColor4f(0.051f, 0.051f, 0.051f, 1.0f);
+
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glVertex2f(0.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV);
+    PS2glVertex2f(100.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glVertex2f(0.0f, 0.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV + 5.0f);
+    PS2glVertex2f(0.0f, 100.0f);
+
+    PS2glEnd();
+
+    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 941–955 */
@@ -4240,20 +4406,132 @@ void GLIPS2_vMakeWaterEffect(void)
 void GLIPS2_Water2D_DisplayClippedTriangle(float* Pos2D0, float* Pos2D1, float* Pos2D2, float* Pos2D0u, float* Pos2D1u, float* Pos2D2u, float* C0, float* C1, float* C2)
 {
     unsigned long* curtag;
-    /* TODO: decompile from asm/... */
+    if (*(int*)0x70000000 >= 0x1f6) {
+        g_gsContext.iBufCount = *(int*)0x70000000;
+        g_gsContext.pCurTag = *(anon_3**)0x70000008;
+        g_gsContext.pqCurrent = *(anon_1**)0x70000004;
+        g_gsContext.iRegs = *(signed char*)0x7000000c;
+        if (g_gsContext.iBufCount > 1) {
+            g_gsContext.pCurTag->EOP = 1;
+            dmaSendGsPackage(g_gsContext.PackageBuffer, g_gsContext.iBufCount);
+        }
+        GsResetBuffer();
+        *(int*)0x70000000 = g_gsContext.iBufCount;
+        *(anon_3**)0x70000008 = g_gsContext.pCurTag;
+        *(anon_1**)0x70000004 = g_gsContext.pqCurrent;
+        *(signed char*)0x7000000c = g_gsContext.iRegs;
+    }
+    if (*(signed char*)0x7000000c >= 7) {
+        curtag = (unsigned long*)(*(anon_1**)0x70000004)++;
+        *(unsigned long**)0x70000008 = curtag;
+        curtag[1] &= 0xFFFFFFF000000000UL;
+        curtag[1] |= 0xEEEEEEEEEUL;
+        ((unsigned int*)curtag)[0] = 1;
+        ((unsigned int*)curtag)[1] = 0x90000000;
+        *(signed char*)0x7000000c = 9;
+        *(int*)0x70000000 += 10;
+    } else {
+        anon_3* tag = *(anon_3**)0x70000008;
+        *(unsigned long*)((char*)tag + 8) &= 0xFFFFFFF000000000UL;
+        *(unsigned long*)((char*)*(anon_3**)0x70000008 + 8) |= 0xEEEEEEEEEUL;
+        *(signed char*)0x7000000c = 9;
+        (*(anon_3**)0x70000008)->NREG = 9;
+        (*(anon_3**)0x70000008)->NLOOP = 1;
+        *(int*)0x70000000 += 9;
+    }
+    {
+        float* pf = (float*)0x70000050;
+        asm {
+            lqc2 $vf4, 0x0(Pos2D0); lqc2 $vf5, 0x0(Pos2D1); lqc2 $vf6, 0x0(Pos2D2);
+            lqc2 $vf1, 0x0(Pos2D0u); lqc2 $vf2, 0x0(Pos2D1u); lqc2 $vf3, 0x0(Pos2D2u);
+            vmul.xyzw $vf4, $vf4, $vf15; vmul.xyzw $vf5, $vf5, $vf15; vmul.xyzw $vf6, $vf6, $vf15;
+            vadd.xyzw $vf4, $vf4, $vf16; vadd.xyzw $vf5, $vf5, $vf16; vadd.xyzw $vf6, $vf6, $vf16;
+            vmul.xyzw $vf1, $vf1, $vf30; vmul.xyzw $vf2, $vf2, $vf30; vmul.xyzw $vf3, $vf3, $vf30;
+            sqc2 $vf4, 0x0(pf); sqc2 $vf5, 0x10(pf); sqc2 $vf6, 0x20(pf);
+            sqc2 $vf1, 0x30(pf); sqc2 $vf2, 0x40(pf); sqc2 $vf3, 0x50(pf)
+        }
+    }
+    {
+        anon_1* pRGBA = (anon_1*)0x700000b0;
+        anon_1* pUV = (anon_1*)0x700000d0;
+        anon_1* pXY = (anon_1*)0x700000c0;
+        unsigned int* pZ = (unsigned int*)0x700000c4;
+        anon_1** ppq = (anon_1**)0x70000004;
+        pUV->iData[0] = (int)*(float*)0x70000080 | ((int)*(float*)0x70000084 << 16);
+        pRGBA->iData[0] = (int)C0[0] | ((int)C0[1] << 8) | ((int)C0[2] << 16) | ((int)C0[3] << 24);
+        *(*ppq)++ = *pRGBA;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
+        pXY->iData[0] = (int)*(float*)0x70000050 | ((int)*(float*)0x70000054 << 16);
+        *pZ = (int)*(float*)0x70000058;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
+        *(int*)0x700000d0 = (int)*(float*)0x70000090 | ((int)*(float*)0x70000094 << 16);
+        *(int*)0x700000b0 = (int)C1[0] | ((int)C1[1] << 8) | ((int)C1[2] << 16) | ((int)C1[3] << 24);
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000b0;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
+        *(int*)0x700000c0 = (int)*(float*)0x70000060 | ((int)*(float*)0x70000064 << 16);
+        *(int*)0x700000c4 = (int)*(float*)0x70000068;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
+        *(int*)0x700000d0 = (int)*(float*)0x700000a0 | ((int)*(float*)0x700000a4 << 16);
+        *(int*)0x700000b0 = (int)C2[0] | ((int)C2[1] << 8) | ((int)C2[2] << 16) | ((int)C2[3] << 24);
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000b0;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
+        *(int*)0x700000c0 = (int)*(float*)0x70000070 | ((int)*(float*)0x70000074 << 16);
+        *(int*)0x700000c4 = (int)*(float*)0x70000078;
+        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
+    }
 }
 
 inline void GLIPS2_vStoreVF9(float* p) { asm { sqc2 $vf9, 0x0(p) } }
 inline void GLIPS2_vStoreVF12(float* p) { asm { sqc2 $vf12, 0x0(p) } }
 inline void GLIPS2_vStoreVF13(float* p) { asm { sqc2 $vf13, 0x0(p) } }
 inline void GLIPS2_vStoreVF14(float* p) { asm { sqc2 $vf14, 0x0(p) } }
-#define GLIPS2_M_CLIP_EDGE(A, B, UA, UB, CA, CB, RPos, RU, RC, Limit, Axis) { \
+/* Hand-written VU0 screen-edge clip, as in the Water2D near clip below:
+ * fValue = (Limit - UB[axis]) / DirU[axis] with hard FPU registers (div.s
+ * into the callee-saved f20) and the interpolation of position, UV and colour. */
+inline void GLIPS2_vClipLerpX(float* DirU, float* UB, float Limit)
+{
+    asm {
+        .set noreorder
+        sqc2 $vf9, 0x0(DirU)
+        lwc1 $f2, 0x0(UB)
+        sub.s $f1, Limit, $f2
+        lwc1 $f0, 0x0(DirU)
+        div.s $f20, $f1, $f0
+        mfc1 $t0, $f20
+        qmtc2 $t0, $vf11
+        vmulx.xyz $vf8, $vf8, $vf11x
+        vadd.xyzw $vf12, $vf8, $vf2
+        vmulx.xyz $vf9, $vf9, $vf11x
+        vadd.xyzw $vf13, $vf9, $vf4
+        vmulx.xyzw $vf10, $vf10, $vf11x
+        vadd.xyzw $vf14, $vf10, $vf6
+        vsubw.w $vf14, $vf14, $vf14
+    }
+}
+inline void GLIPS2_vClipLerpY(float* DirU, float* UB, float Limit)
+{
+    asm {
+        .set noreorder
+        sqc2 $vf9, 0x0(DirU)
+        lwc1 $f2, 0x4(UB)
+        sub.s $f1, Limit, $f2
+        lwc1 $f0, 0x4(DirU)
+        div.s $f20, $f1, $f0
+        mfc1 $t0, $f20
+        qmtc2 $t0, $vf11
+        vmulx.xyz $vf8, $vf8, $vf11x
+        vadd.xyzw $vf12, $vf8, $vf2
+        vmulx.xyz $vf9, $vf9, $vf11x
+        vadd.xyzw $vf13, $vf9, $vf4
+        vmulx.xyzw $vf10, $vf10, $vf11x
+        vadd.xyzw $vf14, $vf10, $vf6
+        vsubw.w $vf14, $vf14, $vf14
+    }
+}
+#define GLIPS2_M_CLIP_EDGE(A, B, UA, UB, CA, CB, RPos, RU, RC, Limit, Lerp) { \
     asm { lqc2 $vf1, 0x0(A); lqc2 $vf2, 0x0(B); lqc2 $vf3, 0x0(UA); lqc2 $vf4, 0x0(UB); lqc2 $vf5, 0x0(CA); lqc2 $vf6, 0x0(CB); \
           vsub.xyzw $vf8, $vf1, $vf2; vsub.xyzw $vf9, $vf3, $vf4; vsub.xyzw $vf10, $vf5, $vf6 } \
-    GLIPS2_vStoreVF9(DirU); \
-    fValue = (Limit - (UB)[Axis]) / DirU[Axis]; \
-    asm { mfc1 $t0, fValue; qmtc2 $t0, $vf11; vmulx.xyz $vf8, $vf8, $vf11x; vadd.xyzw $vf12, $vf8, $vf2; vmulx.xyz $vf9, $vf9, $vf11x; \
-          vadd.xyzw $vf13, $vf9, $vf4; vmulx.xyzw $vf10, $vf10, $vf11x; vadd.xyzw $vf14, $vf10, $vf6; vsubw.w $vf14, $vf14, $vf14 } \
+    Lerp(DirU, UB, Limit); \
     GLIPS2_vStoreVF12(RPos); GLIPS2_vStoreVF13(RU); GLIPS2_vStoreVF14(RC); }
 
 
@@ -4320,23 +4598,96 @@ inline void GLIPS2_vStoreVF14(float* p) { asm { sqc2 $vf14, 0x0(p) } }
  */
 void ClipTriangleOverYHigh(float* Pos0, float* Pos1, float* Pos2, float* U0, float* U1, float* U2, float* C0, float* C1, float* C2)
 {
-    float fValue;
-    float DirU[4];
-    float Pos2x[4];
-    float Pos1x[4];
-    float Pos0x[4];
-    float U2x[4];
-    float U1x[4];
-    float U0x[4];
-    float C2x[4];
-    float C1x[4];
-    float C0x[4];
-    unsigned int Edge;
-    unsigned int Total;
-    unsigned int p2;
-    unsigned int p1;
     unsigned int p0;
-    /* TODO: decompile from asm/... */
+    unsigned int p1;
+    unsigned int p2;
+    unsigned int Total;
+    unsigned int Edge;
+    float C0x[4];
+    float C1x[4];
+    float C2x[4];
+    float U0x[4];
+    float U1x[4];
+    float U2x[4];
+    float Pos0x[4];
+    float Pos1x[4];
+    float Pos2x[4];
+    float DirU[4];
+
+    if (((int*)U0)[1] > 0x3F800000) p0 = 1; else p0 = 0;
+    if (((int*)U1)[1] > 0x3F800000) p1 = 1; else p1 = 0;
+    if (((int*)U2)[1] > 0x3F800000) p2 = 1; else p2 = 0;
+
+    Total = p0 + p1 + p2;
+
+    if (Total == 3)
+        return;
+
+    if (Total == 0)
+    {
+        GLIPS2_Water2D_DisplayClippedTriangle(Pos0, Pos1, Pos2, U0, U1, U2, C0, C1, C2);
+        return;
+    }
+
+    if (Total == 2)
+    {
+        if (p0)
+        {
+            if (p1) Edge = 0;
+            else if (p2)
+                Edge = 2;
+        }
+        else Edge = 1;
+
+        if (Edge == 0)
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos2, U0, U2, C0, C2, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_Water2D_DisplayClippedTriangle(Pos2, Pos0x, Pos1x, U2, U0x, U1x, C2, C0x, C1x);
+        }
+        else if (Edge == 1)
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_Water2D_DisplayClippedTriangle(Pos0, Pos1x, Pos2x, U0, U1x, U2x, C0, C1x, C2x);
+        }
+        else
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_Water2D_DisplayClippedTriangle(Pos1, Pos0x, Pos2x, U1, U0x, U2x, C1, C0x, C2x);
+        }
+    }
+    else if (Total == 1)
+    {
+        if (p0)
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_Water2D_DisplayClippedTriangle(Pos0x, Pos1, Pos2, U0x, U1, U2, C0x, C1, C2);
+            GLIPS2_Water2D_DisplayClippedTriangle(Pos0x, Pos2, Pos2x, U0x, U2, U2x, C0x, C2, C2x);
+        }
+        else if (p1)
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_Water2D_DisplayClippedTriangle(Pos1x, Pos0, Pos2, U1x, U0, U2, C1x, C0, C2);
+            GLIPS2_Water2D_DisplayClippedTriangle(Pos1x, Pos2, Pos2x, U1x, U2, U2x, C1x, C2, C2x);
+        }
+        else
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_Water2D_DisplayClippedTriangle(Pos2x, Pos0, Pos1, U2x, U0, U1, C2x, C0, C1);
+            GLIPS2_Water2D_DisplayClippedTriangle(Pos2x, Pos1, Pos1x, U2x, U1, U1x, C2x, C1, C1x);
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 3203–3336 */
@@ -4398,23 +4749,96 @@ void ClipTriangleOverYHigh(float* Pos0, float* Pos1, float* Pos2, float* U0, flo
  */
 void ClipTriangleOverYLow(float* Pos0, float* Pos1, float* Pos2, float* U0, float* U1, float* U2, float* C0, float* C1, float* C2)
 {
-    float fValue;
-    float DirU[4];
-    float Pos2x[4];
-    float Pos1x[4];
-    float Pos0x[4];
-    float U2x[4];
-    float U1x[4];
-    float U0x[4];
-    float C2x[4];
-    float C1x[4];
-    float C0x[4];
-    unsigned int Edge;
-    unsigned int Total;
-    unsigned int p2;
-    unsigned int p1;
     unsigned int p0;
-    /* TODO: decompile from asm/... */
+    unsigned int p1;
+    unsigned int p2;
+    unsigned int Total;
+    unsigned int Edge;
+    float C0x[4];
+    float C1x[4];
+    float C2x[4];
+    float U0x[4];
+    float U1x[4];
+    float U2x[4];
+    float Pos0x[4];
+    float Pos1x[4];
+    float Pos2x[4];
+    float DirU[4];
+
+    if (((int*)U0)[1] < 0) p0 = 1; else p0 = 0;
+    if (((int*)U1)[1] < 0) p1 = 1; else p1 = 0;
+    if (((int*)U2)[1] < 0) p2 = 1; else p2 = 0;
+
+    Total = p0 + p1 + p2;
+
+    if (Total == 3)
+        return;
+
+    if (Total == 0)
+    {
+        ClipTriangleOverYHigh(Pos0, Pos1, Pos2, U0, U1, U2, C0, C1, C2);
+        return;
+    }
+
+    if (Total == 2)
+    {
+        if (p0)
+        {
+            if (p1) Edge = 0;
+            else if (p2)
+                Edge = 2;
+        }
+        else Edge = 1;
+
+        if (Edge == 0)
+        {
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos2, U0, U2, C0, C2, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpY)
+            ClipTriangleOverYHigh(Pos2, Pos0x, Pos1x, U2, U0x, U1x, C2, C0x, C1x);
+        }
+        else if (Edge == 1)
+        {
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            ClipTriangleOverYHigh(Pos0, Pos1x, Pos2x, U0, U1x, U2x, C0, C1x, C2x);
+        }
+        else
+        {
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            ClipTriangleOverYHigh(Pos1, Pos0x, Pos2x, U1, U0x, U2x, C1, C0x, C2x);
+        }
+    }
+    else if (Total == 1)
+    {
+        if (p0)
+        {
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            ClipTriangleOverYHigh(Pos0x, Pos1, Pos2, U0x, U1, U2, C0x, C1, C2);
+            ClipTriangleOverYHigh(Pos0x, Pos2, Pos2x, U0x, U2, U2x, C0x, C2, C2x);
+        }
+        else if (p1)
+        {
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            ClipTriangleOverYHigh(Pos1x, Pos0, Pos2, U1x, U0, U2, C1x, C0, C2);
+            ClipTriangleOverYHigh(Pos1x, Pos2, Pos2x, U1x, U2, U2x, C1x, C2, C2x);
+        }
+        else
+        {
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpY)
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpY)
+            ClipTriangleOverYHigh(Pos2x, Pos0, Pos1, U2x, U0, U1, C2x, C0, C1);
+            ClipTriangleOverYHigh(Pos2x, Pos1, Pos1x, U2x, U1, U1x, C2x, C1, C1x);
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 3340–3472 */
@@ -4480,23 +4904,96 @@ void ClipTriangleOverYLow(float* Pos0, float* Pos1, float* Pos2, float* U0, floa
  */
 void ClipTriangleOverXHigh(float* Pos0, float* Pos1, float* Pos2, float* U0, float* U1, float* U2, float* C0, float* C1, float* C2)
 {
-    float fValue;
-    float DirU[4];
-    float Pos2x[4];
-    float Pos1x[4];
-    float Pos0x[4];
-    float U2x[4];
-    float U1x[4];
-    float U0x[4];
-    float C2x[4];
-    float C1x[4];
-    float C0x[4];
-    unsigned int Edge;
-    unsigned int Total;
-    unsigned int p2;
-    unsigned int p1;
     unsigned int p0;
-    /* TODO: decompile from asm/... */
+    unsigned int p1;
+    unsigned int p2;
+    unsigned int Total;
+    unsigned int Edge;
+    float C0x[4];
+    float C1x[4];
+    float C2x[4];
+    float U0x[4];
+    float U1x[4];
+    float U2x[4];
+    float Pos0x[4];
+    float Pos1x[4];
+    float Pos2x[4];
+    float DirU[4];
+
+    if (*(int*)U0 > 0x3F800000) p0 = 1; else p0 = 0;
+    if (*(int*)U1 > 0x3F800000) p1 = 1; else p1 = 0;
+    if (*(int*)U2 > 0x3F800000) p2 = 1; else p2 = 0;
+
+    Total = p0 + p1 + p2;
+
+    if (Total == 3)
+        return;
+
+    if (Total == 0)
+    {
+        ClipTriangleOverYLow(Pos0, Pos1, Pos2, U0, U1, U2, C0, C1, C2);
+        return;
+    }
+
+    if (Total == 2)
+    {
+        if (p0)
+        {
+            if (p1) Edge = 0;
+            else if (p2)
+                Edge = 2;
+        }
+        else Edge = 1;
+
+        if (Edge == 0)
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos2, U0, U2, C0, C2, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpX)
+            ClipTriangleOverYLow(Pos2, Pos0x, Pos1x, U2, U0x, U1x, C2, C0x, C1x);
+        }
+        else if (Edge == 1)
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
+            ClipTriangleOverYLow(Pos0, Pos1x, Pos2x, U0, U1x, U2x, C0, C1x, C2x);
+        }
+        else
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
+            ClipTriangleOverYLow(Pos1, Pos0x, Pos2x, U1, U0x, U2x, C1, C0x, C2x);
+        }
+    }
+    else if (Total == 1)
+    {
+        if (p0)
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
+            ClipTriangleOverYLow(Pos0x, Pos1, Pos2, U0x, U1, U2, C0x, C1, C2);
+            ClipTriangleOverYLow(Pos0x, Pos2, Pos2x, U0x, U2, U2x, C0x, C2, C2x);
+        }
+        else if (p1)
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
+            ClipTriangleOverYLow(Pos1x, Pos0, Pos2, U1x, U0, U2, C1x, C0, C2);
+            ClipTriangleOverYLow(Pos1x, Pos2, Pos2x, U1x, U2, U2x, C1x, C2, C2x);
+        }
+        else
+        {
+            float fValue = 1.0f;
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpX)
+            ClipTriangleOverYLow(Pos2x, Pos0, Pos1, U2x, U0, U1, C2x, C0, C1);
+            ClipTriangleOverYLow(Pos2x, Pos1, Pos1x, U2x, U1, U1x, C2x, C1, C1x);
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 3475–3606 */
@@ -4573,7 +5070,6 @@ void ClipTriangleOverXLow(float* Pos0, float* Pos1, float* Pos2, float* U0, floa
     float Pos1x[4];
     float Pos2x[4];
     float DirU[4];
-    float fValue;
 
     if (*(int*)U0 < 0) p0 = 1; else p0 = 0;
     if (*(int*)U1 < 0) p1 = 1; else p1 = 0;
@@ -4602,20 +5098,23 @@ void ClipTriangleOverXLow(float* Pos0, float* Pos1, float* Pos2, float* U0, floa
 
         if (Edge == 0)
         {
-            GLIPS2_M_CLIP_EDGE(Pos0, Pos2, U0, U2, C0, C2, Pos0x, U0x, C0x, 0.0f, 0)
-            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, 0.0f, 0)
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos2, U0, U2, C0, C2, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpX)
             ClipTriangleOverXHigh(Pos2, Pos0x, Pos1x, U2, U0x, U1x, C2, C0x, C1x);
         }
         else if (Edge == 1)
         {
-            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, 0.0f, 0)
-            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, 0.0f, 0)
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
             ClipTriangleOverXHigh(Pos0, Pos1x, Pos2x, U0, U1x, U2x, C0, C1x, C2x);
         }
         else
         {
-            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, 0.0f, 0)
-            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, 0.0f, 0)
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
             ClipTriangleOverXHigh(Pos1, Pos0x, Pos2x, U1, U0x, U2x, C1, C0x, C2x);
         }
     }
@@ -4623,22 +5122,25 @@ void ClipTriangleOverXLow(float* Pos0, float* Pos1, float* Pos2, float* U0, floa
     {
         if (p0)
         {
-            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, 0.0f, 0)
-            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, 0.0f, 0)
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
             ClipTriangleOverXHigh(Pos0x, Pos1, Pos2, U0x, U1, U2, C0x, C1, C2);
             ClipTriangleOverXHigh(Pos0x, Pos2, Pos2x, U0x, U2, U2x, C0x, C2, C2x);
         }
         else if (p1)
         {
-            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, 0.0f, 0)
-            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, 0.0f, 0)
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
             ClipTriangleOverXHigh(Pos1x, Pos0, Pos2, U1x, U0, U2, C1x, C0, C2);
             ClipTriangleOverXHigh(Pos1x, Pos2, Pos2x, U1x, U2, U2x, C1x, C2, C2x);
         }
         else
         {
-            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, 0.0f, 0)
-            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, 0.0f, 0)
+            float fValue = 0.0f;
+            GLIPS2_M_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue, GLIPS2_vClipLerpX)
+            GLIPS2_M_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue, GLIPS2_vClipLerpX)
             ClipTriangleOverXHigh(Pos2x, Pos0, Pos1, U2x, U0, U1, C2x, C0, C1);
             ClipTriangleOverXHigh(Pos2x, Pos1, Pos1x, U2x, U1, U1x, C2x, C1, C1x);
         }
@@ -4840,6 +5342,36 @@ void GLIPS2_Water2D_DisplayNearClippedTriangle(float* Pos0, float* Pos1, float* 
     ClipTriangleOverXLow(p0, p1, p2, p0u, p1u, p2u, C0, C1, C2);
 }
 
+/* Hand-written VU0 near-plane edge clip: stores the UV direction (vf9) into
+ * DirU, computes fValue = (Limit - UB.z) / DirU.z with hard FPU registers
+ * (f20 is callee-saved, so the caller's prologue saves it) and interpolates
+ * position, UV and colour by it. */
+inline void GLIPS2_vWater2DNearClipLerp(float* DirU, float* UB, float Limit)
+{
+    asm {
+        .set noreorder
+        sqc2 $vf9, 0x0(DirU)
+        lwc1 $f2, 0x8(UB)
+        sub.s $f1, Limit, $f2
+        lwc1 $f0, 0x8(DirU)
+        div.s $f20, $f1, $f0
+        mfc1 $t0, $f20
+        qmtc2 $t0, $vf11
+        vmulx.xyz $vf8, $vf8, $vf11x
+        vadd.xyzw $vf12, $vf8, $vf2
+        vmulx.xyz $vf9, $vf9, $vf11x
+        vadd.xyzw $vf13, $vf9, $vf4
+        vmulx.xyzw $vf10, $vf10, $vf11x
+        vadd.xyzw $vf14, $vf10, $vf6
+        vsubw.w $vf14, $vf14, $vf14
+    }
+}
+#define GLIPS2_M_NEAR_CLIP_EDGE(A, B, UA, UB, CA, CB, RPos, RU, RC, Limit) { \
+    asm { lqc2 $vf1, 0x0(A); lqc2 $vf2, 0x0(B); lqc2 $vf3, 0x0(UA); lqc2 $vf4, 0x0(UB); lqc2 $vf5, 0x0(CA); lqc2 $vf6, 0x0(CB); \
+          vsub.xyzw $vf8, $vf1, $vf2; vsub.xyzw $vf9, $vf3, $vf4; vsub.xyzw $vf10, $vf5, $vf6 } \
+    GLIPS2_vWater2DNearClipLerp(DirU, UB, Limit); \
+    GLIPS2_vStoreVF12(RPos); GLIPS2_vStoreVF13(RU); GLIPS2_vStoreVF14(RC); }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 3807–3901 */
 /* addr: 0x002e17b0  size: 2072 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -4900,23 +5432,104 @@ void GLIPS2_Water2D_DisplayNearClippedTriangle(float* Pos0, float* Pos1, float* 
  */
 void GLIPS2_Water2D_DisplayTriangle(float* Pos0, float* Pos1, float* Pos2, float* U0, float* U1, float* U2, float* C0, float* C1, float* C2)
 {
-    float fValue;
-    float DirU[4];
-    float Pos2x[4];
-    float Pos1x[4];
-    float Pos0x[4];
-    float U2x[4];
-    float U1x[4];
-    float U0x[4];
-    float C2x[4];
-    float C1x[4];
-    float C0x[4];
-    unsigned int Edge;
-    unsigned int Total;
-    unsigned int p2;
-    unsigned int p1;
     unsigned int p0;
-    /* TODO: decompile from asm/... */
+    unsigned int p1;
+    unsigned int p2;
+    unsigned int Total;
+    unsigned int Edge;
+    float C0x[4];
+    float C1x[4];
+    float C2x[4];
+    float U0x[4];
+    float U1x[4];
+    float U2x[4];
+    float Pos0x[4];
+    float Pos1x[4];
+    float Pos2x[4];
+    float DirU[4];
+
+    /* pN = (UN.z > -3.0f), compared on the raw float bits. */
+    asm {
+        .set noreorder
+        lui $t1, 0xC040
+        lw $t0, 0x8(U0)
+        lw $t2, 0x8(U1)
+        lw $t3, 0x8(U2)
+        sltu p0, $t0, $t1
+        sltu p1, $t2, $t1
+        sltu p2, $t3, $t1
+        add Total, p1, p0
+        add Total, Total, p2
+        .set reorder
+    }
+
+    if (Total == 0)
+    {
+        GLIPS2_Water2D_DisplayNearClippedTriangle(Pos0, Pos1, Pos2, U0, U1, U2, C0, C1, C2);
+        return;
+    }
+    if (Total == 3)
+        return;
+
+    if (Total == 2)
+    {
+        if (p0)
+        {
+            if (p1) Edge = 0;
+            else if (p2)
+                Edge = 2;
+        }
+        else Edge = 1;
+
+        if (Edge == 0)
+        {
+            float fValue = -3.0f;
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos0, Pos2, U0, U2, C0, C2, Pos0x, U0x, C0x, fValue)
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue)
+            GLIPS2_Water2D_DisplayNearClippedTriangle(Pos2, Pos0x, Pos1x, U2, U0x, U1x, C2, C0x, C1x);
+        }
+        else if (Edge == 1)
+        {
+            float fValue = -3.0f;
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue)
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue)
+            GLIPS2_Water2D_DisplayNearClippedTriangle(Pos0, Pos1x, Pos2x, U0, U1x, U2x, C0, C1x, C2x);
+        }
+        else
+        {
+            float fValue = -3.0f;
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue)
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue)
+            GLIPS2_Water2D_DisplayNearClippedTriangle(Pos1, Pos0x, Pos2x, U1, U0x, U2x, C1, C0x, C2x);
+        }
+    }
+    else if (Total == 1)
+    {
+        if (p0)
+        {
+            float fValue = -3.0f;
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos0, Pos1, U0, U1, C0, C1, Pos0x, U0x, C0x, fValue)
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue)
+            GLIPS2_Water2D_DisplayNearClippedTriangle(Pos0x, Pos1, Pos2, U0x, U1, U2, C0x, C1, C2);
+            GLIPS2_Water2D_DisplayNearClippedTriangle(Pos0x, Pos2, Pos2x, U0x, U2, U2x, C0x, C2, C2x);
+        }
+        else if (p1)
+        {
+            float fValue = -3.0f;
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos1, Pos0, U1, U0, C1, C0, Pos1x, U1x, C1x, fValue)
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos2, Pos1, U2, U1, C2, C1, Pos2x, U2x, C2x, fValue)
+            GLIPS2_Water2D_DisplayNearClippedTriangle(Pos1x, Pos0, Pos2, U1x, U0, U2, C1x, C0, C2);
+            GLIPS2_Water2D_DisplayNearClippedTriangle(Pos1x, Pos2, Pos2x, U1x, U2, U2x, C1x, C2, C2x);
+        }
+        else
+        {
+            float fValue = -3.0f;
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos2, Pos0, U2, U0, C2, C0, Pos2x, U2x, C2x, fValue)
+            GLIPS2_M_NEAR_CLIP_EDGE(Pos1, Pos2, U1, U2, C1, C2, Pos1x, U1x, C1x, fValue)
+            GLIPS2_Water2D_DisplayNearClippedTriangle(Pos2x, Pos0, Pos1, U2x, U0, U1, C2x, C0, C1);
+            GLIPS2_Water2D_DisplayNearClippedTriangle(Pos2x, Pos1, Pos1x, U2x, U1, U1x, C2x, C1, C1x);
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 3972–4430 */
@@ -5687,7 +6300,27 @@ void AE_SimpleBlurWINDOWEDNoOptPAL(int Counter)
     float u2;
     float v1;
     float u1;
-    /* TODO: decompile from asm/... */
+
+    v1 = u1 = 10.0f * 0.01f;
+    u2 = v2 = 60.0f * 0.01f;
+
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 0.390625f, 60.0f, 60.0f - 0.390625f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    AE_DrawWindowWithoutOptimization(10.0f - 0.390625f, 10.0f, 60.0f - 0.390625f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    if (!--Counter)
+        return;
+
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 0.78125f, 60.0f, 60.0f - 0.78125f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    AE_DrawWindowWithoutOptimization(10.0f - 0.78125f, 10.0f, 60.0f - 0.78125f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    if (!--Counter)
+        return;
+
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 1.171875f, 60.0f, 60.0f + 1.171875f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    AE_DrawWindowWithoutOptimization(10.0f + 1.171875f, 10.0f, 60.0f + 1.171875f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 5330–5366 */
@@ -6992,7 +7625,126 @@ void GLIPS2_vAE_PushPop(unsigned int param)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Permuter-found (verified MATCH under 3.0.3-pad7b): fSize/lAlpha, the
+ * do-while return and the empty if only steer MWCC 3.0.3 scheduling of the
+ * constant argument loads; the plain-literal form differs in register
+ * order only. Needs a 3.0.3-pad7b function override (inline fptoui). */
 void GLI_vProcessMedalionAfterEffect(void)
 {
-    /* TODO: decompile from asm/... */
+    float fSize;
+    long lAlpha;
+    if (GLI_g_CartoonBlendVal == 0)
+    {
+        do { return; } while (0);
+    }
+    PS2glColorMask(1, 1, 1, 1);
+    g_PS2glContext.nEnableBits &= ~0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.ZTST = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glDepthMask(0);
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glBegin(4);
+    PS2glEnd();
+    AE_Begin();
+    PS2glDepthMask(0);
+    PS2glDisable(0xB71);
+    AE_SetDrawTarget(2);
+    PS2glEnable(0xBD0);
+    AE_SetTexture(0);
+    AE_SetGS(0, 2, 2, 2, 0x80);
+    AE_DrawWindowWithoutOptimization(0.0f, 0.0f, 100.0f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+    AE_End();
+    PS2glDisable(0xBD0);
+    AE_Begin();
+    PS2glDepthMask(0);
+    PS2glDisable(0xB71);
+    AE_SetDrawTarget(0);
+    AE_SetTexture(0);
+    AE_SetGS(2, 0, 2, 1, 0x80);
+    AE_DrawWindowWithoutOptimization(0.0f, 0.0f, 100.0f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.005f, 0.005f, 1.005f, 1.005f);
+    AE_End();
+    PS2glColorMask(1, 1, 1, 0);
+    GLI_vSetFIXFullScreenOrthoProjection();
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? (~0x2) : (~0x200);
+    g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? (1) : (0);
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x80;
+    g_gsContext.PRMODE.FGE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    *((unsigned char *) g_PS2glContext.pbFogging) = 0;
+    g_PS2glContext.nLightBits &= ~0x400;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    fSize = 100.0f;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, (((unsigned long) 0x80) << 32) | 0x98, 0);
+    PS2glColorMask(1, 1, 1, 0);
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, (((unsigned long) 0xAF) << 32) | 0xA9, 0);
+    PS2glBegin(5);
+    PS2glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+    PS2glVertex2f(0.0f, 0.0f);
+    PS2glVertex2f(fSize, 0.0f);
+    PS2glVertex2f(0.0f, fSize);
+    PS2glVertex2f(fSize, fSize);
+    PS2glVertex2f(0.0f, 0.0f);
+    PS2glVertex2f(fSize, 0.0f);
+    PS2glVertex2f(0.0f, fSize);
+    PS2glVertex2f(fSize, fSize);
+    PS2glEnd();
+    PS2glColorMask(1, 1, 1, 1);
+    lAlpha = 0;
+    AE_Begin();
+    AE_MoveGreenToAlpha();
+    AE_End();
+    PS2glColorMask(1, 1, 1, 0);
+    GLI_vSetFIXFullScreenOrthoProjection();
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? (~0x2) : (~0x200);
+    if (!g_PS2glContext.iCurTextureSet)
+    {
+    }
+    g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? (1) : (0);
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x80;
+    g_gsContext.PRMODE.FGE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    *((unsigned char *) g_PS2glContext.pbFogging) = 0;
+    g_PS2glContext.nLightBits &= ~0x400;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, (((unsigned long) 0x80) << 32) | 0x98, 0);
+    PS2glColorMask(1, 1, 1, lAlpha);
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? (~0x2) : (~0x200);
+    g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? (1) : (0);
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, (((unsigned long) 0x40) << 32) | 0x12, 0);
+    PS2glBegin(5);
+    PS2glColor4f(0.3f, 0.4f, 0.5f, 1.0f);
+    PS2glTexCoord2f(0.0f, 0.0f);
+    PS2glVertex2f(0.0f, 0.0f);
+    PS2glTexCoord2f(2.0f, 0.0f);
+    PS2glVertex2f(fSize, 0.0f);
+    PS2glTexCoord2f(0.0f, 1.0f);
+    PS2glVertex2f(0.0f, fSize);
+    PS2glTexCoord2f(2.0f, 1.0f);
+    PS2glVertex2f(fSize, fSize);
+    PS2glEnd();
+    AE_Begin();
+    PS2glDepthMask(0);
+    PS2glDisable(0xB71);
+    AE_SetDrawTarget(0);
+    AE_SetTexture(2);
+    AE_SetGS(0, 1, 2, 1, (unsigned int) (53.0f + (75.0f * (1.0f - GLI_g_CartoonBlendVal))));
+    AE_DrawWindowWithoutOptimization(0.0f, 0.0f, fSize, fSize, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+    AE_End();
 }

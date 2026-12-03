@@ -1652,6 +1652,7 @@ inline void TRA_vChangeFather(HIE_tdstSuperObject_* hFather, HIE_tdstSuperObject
  */
 void fn_vInitTransitionHierarchy(void)
 {
+    HIE_tdstSuperObject_* hActualWorld; /* permuter: a local alias for the third TRA_vChangeFather argument matches the register allocation */
     SECT_tdstSector_* hTransitionSector;
     HIE_tdstSuperObject_* hTransitionSectorSO;
 
@@ -1666,7 +1667,8 @@ void fn_vInitTransitionHierarchy(void)
     ((HIE_tdstSuperObject_*)gp_stActualWorld)->hFirstElementDyn = 0; ((HIE_tdstSuperObject_*)gp_stActualWorld)->hLastElementDyn = 0; ((HIE_tdstSuperObject_*)gp_stActualWorld)->lNumberOfElementsDyn = 0;
     TRA_vChangeFather((HIE_tdstSuperObject_*)gp_stActualWorld, (HIE_tdstSuperObject_*)gp_stDynamicWorld);
     TRA_vChangeFather((HIE_tdstSuperObject_*)gp_stActualWorld, (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld);
-    TRA_vChangeFather((HIE_tdstSuperObject_*)gp_stActualWorld, hTransitionSectorSO);
+    hActualWorld = (HIE_tdstSuperObject_*)gp_stActualWorld;
+    TRA_vChangeFather(hActualWorld, hTransitionSectorSO);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 331–341 */

@@ -2122,13 +2122,13 @@ void fn_vKillAllAlwaysSDLs(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma opt_strength_reduction off
 void fn_vKillAllAlways(void)
 {
-    tdstEngineObject_* p_stEngineObject;
-    unsigned int i;
-    HIE_tdstSuperObject_* p_stAlwaysSuperObject;
     HIE_tdstSuperObject_* p_stAlwaysModel;
-    HIE_tdstSuperObject_** p_hGenerator;
+    HIE_tdstSuperObject_* p_stAlwaysSuperObject;
+    unsigned int i;
+    tdstEngineObject_* p_stEngineObject;
 
     for (i = 0; i < g_stAlways.ulMaxNumberOfAlways; i++)
     {
@@ -2137,28 +2137,27 @@ void fn_vKillAllAlways(void)
         if ((unsigned char)(p_stAlwaysSuperObject->ulFlags & 0x20))
         {
             HIE_fn_SO_vClearSuperimposedFlag(p_stAlwaysSuperObject);
-            p_stEngineObject = p_stAlwaysSuperObject->hLinkedObject.p_stCharacter;
-            fn_vSectInfoSetCurrentSector(p_stEngineObject->h_SectInfo, fn_h_SectInfoGetCurrentSector(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter->h_SectInfo));
-            fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(p_stEngineObject->h_SectInfo), p_stAlwaysSuperObject);
+            fn_vSectInfoSetCurrentSector((p_stEngineObject = p_stAlwaysSuperObject->hLinkedObject.p_stCharacter)->h_SectInfo, fn_h_SectInfoGetCurrentSector(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter->h_SectInfo));
+            fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(p_stAlwaysSuperObject->hLinkedObject.p_stCharacter->h_SectInfo), p_stAlwaysSuperObject);
         }
         p_stEngineObject = p_stAlwaysSuperObject->hLinkedObject.p_stCharacter;
         if (p_stEngineObject->h_StandardGame != NULL)
         {
-            p_hGenerator = g_stAlways.d_hAlwaysGenerator;
+            if (g_stAlways.d_hAlwaysGenerator[i] != NULL || p_stAlwaysSuperObject->hNextBrotherDyn != NULL)
+            {
+                fn_vKillAlwaysByPersonalType(p_stEngineObject->h_StandardGame->otObjectPersonalType);
+            }
+            p_stAlwaysModel = &g_stAlways.d_stAlwaysSuperObject[p_stEngineObject->h_StandardGame->otObjectPersonalType - 0x10000];
+            p_stEngineObject = p_stAlwaysModel->hLinkedObject.p_stCharacter;
+            p_stEngineObject->h_StandardGame->otObjectPersonalType = 0x10000;
+            PLA_fn_vDesInitAllChildOfCharacter(p_stAlwaysModel, p_stAlwaysModel->hLinkedObject.p_stCharacter);
+            fn_vFreeMorphList(&p_stEngineObject->h_3dData->hMorphChannelList);
+            PLA_fn_vCleanMorphTargets(p_stEngineObject);
+            memset(p_stEngineObject, 0, 0x2C);
         }
-        if (p_hGenerator[i] != NULL || p_stAlwaysSuperObject->hNextBrotherDyn != NULL)
-        {
-            fn_vKillAlwaysByPersonalType(p_stEngineObject->h_StandardGame->otObjectPersonalType);
-        }
-        p_stAlwaysModel = &g_stAlways.d_stAlwaysSuperObject[p_stEngineObject->h_StandardGame->otObjectPersonalType - 0x10000];
-        p_stEngineObject = p_stAlwaysModel->hLinkedObject.p_stCharacter;
-        p_stEngineObject->h_StandardGame->otObjectPersonalType = 0x10000;
-        PLA_fn_vDesInitAllChildOfCharacter(p_stAlwaysModel, p_stEngineObject);
-        fn_vFreeMorphList(&p_stEngineObject->h_3dData->hMorphChannelList);
-        PLA_fn_vCleanMorphTargets(p_stEngineObject);
-        memset(p_stEngineObject, 0, 0x2C);
     }
 }
+#pragma opt_strength_reduction reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 1053–1071 */
 /* addr: 0x0025b340  size: 116 bytes */

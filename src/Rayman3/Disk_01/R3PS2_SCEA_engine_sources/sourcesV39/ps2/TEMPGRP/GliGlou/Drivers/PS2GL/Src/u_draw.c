@@ -3028,13 +3028,124 @@ void DrawTriangles(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern void GLI_vSaveCurrentBackBuffer(void);
+extern void AE_PostProcessShadow(void);
+extern void SwapShadowBuffers(void);
+extern void PS2glClearColor(float red, float green, float blue, float alpha);
+extern void PS2glClear(unsigned int mask);
+extern void PS2glColor3f(float red, float green, float blue);
+extern void PS2glSetGsRegister(int reg, unsigned long data, unsigned long mask);
+extern void PS2glNormalPointer(unsigned int type, int stride, void* ptr);
+extern void PS2glTexCoordPointer(unsigned int size, unsigned int type, int stride, void* ptr);
+extern void PS2glColorPointer(unsigned int size, unsigned int type, int stride, void* ptr);
+extern void PS2glVertexPointer(unsigned int size, unsigned int type, int stride, void* ptr);
+extern void PS2glDrawArrays(unsigned int mode, int first, unsigned int count);
+inline void GLI_vClearCop0Register24(void);
 void DisplayShadowVolumes(void)
 {
     unsigned char zTst;
     float CColor;
-    unsigned int CountB;
     unsigned int CountF;
-    /* TODO: decompile from asm/... */
+    unsigned int CountB;
+
+    DrawTriangles();
+
+    CountF = GLI_g_GlobalShadowNextPointFront;
+    if (GLI_g_GlobalShadowNextPointSavedMax < CountF) GLI_g_GlobalShadowNextPointSavedMax = CountF;
+    CountB = GLI_g_GlobalShadowNextPointBack;
+    if (GLI_g_GlobalShadowNextPointSavedMax < CountB) GLI_g_GlobalShadowNextPointSavedMax = CountB;
+
+    GLI_g_GlobalShadowNextPointFront = 0;
+    GLI_g_GlobalShadowNextPointBack = 0;
+
+    if (!GLI_g_NumberOfShadowVolumes)
+        return;
+
+    if (!bDrawShadow)
+    {
+        GLI_g_NumberOfShadowVolumes = 0;
+        return;
+    }
+
+    GLI_vClearCop0Register24();
+    GLI_vSaveCurrentBackBuffer();
+
+    GLI_vInitGLProjectionMatrix();
+    PS2glMatrixMode(0x1700);
+    PS2glLoadMatrixf(g_LeftHandedIdentityMatrix);
+
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0 ? ~2 : ~0x200); g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nLightBits &= ~0x400;
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.bCullfaceChanged = 1; g_PS2glContext.nEnableBits &= ~0x2000;
+
+    g_PS2glContext.eClippingFunction = 3;
+    PS2glColorMask(1, 1, 1, 0);
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glDepthMask(0);
+    PS2glSetGsRegister(0x46, 0, 0);
+    g_PS2glContext.nEnableBits &= ~0x200; g_gsContext.DTHE.DTHE = 0; g_gsContext.ModFlgs.DTHE_Modified = 1;
+
+    CColor = 0.47058827f;
+    PS2glClearColor(CColor, CColor, CColor, CColor);
+    PS2glClear(0x4000);
+
+    g_PS2glContext.uiFastPathBits = 1;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x111;
+
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glNormalPointer(0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glTexCoordPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glColorPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glVertexPointer(CountF, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayFront);
+    PS2glSetGsRegister(0x42, 0x800000068, 0);
+    PS2glDrawArrays(5, 0, CountF);
+
+    g_PS2glContext.usDontUpdateBits = 5;
+    PS2glVertexPointer(CountB, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayBack);
+    PS2glSetGsRegister(0x42, 0xF800000068, 0);
+    PS2glDrawArrays(5, 0, CountB);
+
+    g_PS2glContext.usDontUpdateBits = 5;
+    g_PS2glContext.nEnableBits |= 0x800;
+    zTst = 1;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    switch (g_PS2glContext.eDepthFunc) {
+    case 0x200: zTst = 0; break;
+    case 0x207: zTst = 1; break;
+    case 0x203: zTst = 2; break;
+    case 0x201: zTst = 3; break;
+    case 0x202:
+    case 0x204:
+    case 0x205:
+    case 0x206:
+        break;
+    }
+    g_gsContext.TEST_1.ZTST = zTst;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glNormalPointer(0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glTexCoordPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glColorPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glVertexPointer(CountF, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayFront);
+    PS2glSetGsRegister(0x42, 0xF800000068, 0);
+    PS2glDrawArrays(5, 0, CountF);
+
+    g_PS2glContext.usDontUpdateBits = 5;
+    PS2glVertexPointer(CountB, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayBack);
+    PS2glSetGsRegister(0x42, 0x800000068, 0);
+    PS2glDrawArrays(5, 0, CountB);
+
+    g_PS2glContext.usDontUpdateBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    PS2glSetGsRegister(0x46, 1, 0);
+    PS2glColor3f(0.15f, 0.15f, 0.15f);
+    PS2glColorMask(1, 1, 1, 0);
+    AE_PostProcessShadow();
+    GLI_vClearCop0Register24();
+    SwapShadowBuffers();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_draw.c lines 672–712 */
@@ -3425,10 +3536,52 @@ void GLI_vReinitViewport(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern void PS2glColor4f(float red, float green, float blue, float alpha);
+extern void PS2glVertex2f(float x, float y);
+
 void TakeCareOfCinemascopePS2(void)
 {
     float Height;
-    /* TODO: decompile from asm/... */
+
+    if (g_bCinemascopeOn) {
+        Height = (100 - g_a2_ulSize[1]) / 2;
+
+        PS2glMatrixMode(0x1701);
+        PS2glLoadIdentity();
+        PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+        PS2glMatrixMode(0x1700);
+        PS2glLoadIdentity();
+
+        g_PS2glContext.nTextureEnableBits &= g_PS2glContext.iCurTextureSet == 0 ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nLightBits &= ~0x400;
+        g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+
+        PS2glBlendFunc(0x302, 0x303);
+
+        PS2glBegin(4);
+        PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
+
+        PS2glVertex2f(0.0f, 0.0f);
+        PS2glVertex2f(100.0f, Height);
+        PS2glVertex2f(100.0f, 0.0f);
+
+        PS2glVertex2f(0.0f, 0.0f);
+        PS2glVertex2f(0.0f, Height);
+        PS2glVertex2f(100.0f, Height);
+
+        PS2glVertex2f(0.0f, 100.0f);
+        PS2glVertex2f(100.0f, 100.0f);
+        PS2glVertex2f(100.0f, Height = 100.0f - Height);
+
+        PS2glVertex2f(0.0f, 100.0f);
+        PS2glVertex2f(100.0f, Height);
+        PS2glVertex2f(0.0f, Height);
+
+        PS2glEnd();
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_draw.c lines 1032–1117 */
@@ -3561,6 +3714,7 @@ void GLI_vInitGLProjectionMatrix(void)
  */
 void GLI_vSetFullScreenOrthoProjection(void)
 {
+    float zFar = 1.0f;
     if (GLI_g_ProjectionMode == 2) {
         return;
     }
@@ -3577,7 +3731,7 @@ void GLI_vSetFullScreenOrthoProjection(void)
     *(unsigned char*)g_PS2glContext.pbFogging = 0;
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
-    PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+    PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, zFar);
     PS2glMatrixMode(0x1702);
     PS2glLoadIdentity();
     PS2glMatrixMode(0x1700);
@@ -3837,9 +3991,9 @@ void GLI_vDMASendTransparentObject(unsigned int DisplayList)
  */
 void GLI_CalculateBoundingBoxForElement(GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_stMax)
 {
-    MTH3D_tdstVector_* p_stPoints;
-    unsigned int i;
     GEO_tdstTripledIndex_* p_stListOfFacesTripled;
+    unsigned int i;
+    MTH3D_tdstVector_* p_stPoints;
     float X;
     float Y;
     float Z;
@@ -3848,34 +4002,38 @@ void GLI_CalculateBoundingBoxForElement(GEO_tdstElementIndexedTriangles_* p_stEI
     float zMax;
     p_stListOfFacesTripled = p_stEIT->d_stListOfFacesTripled;
     p_stPoints = *(MTH3D_tdstVector_**)GLI_BIG_GLOBALS_p_stObj;
-    X = ((float *)((char *)p_stPoints + 0))[3 * p_stListOfFacesTripled->a3_xIndex[0]];
-    Y = ((float *)((char *)p_stPoints + 4))[3 * p_stListOfFacesTripled->a3_xIndex[0]];
-    Z = ((float *)((char *)p_stPoints + 8))[3 * p_stListOfFacesTripled->a3_xIndex[0]];
+    X = *(float*)((int)p_stPoints + 0 + 12 * p_stListOfFacesTripled->a3_xIndex[0]);
+    Y = *(float*)((int)p_stPoints + 4 + 12 * p_stListOfFacesTripled->a3_xIndex[0]);
+    Z = *(float*)((int)p_stPoints + 8 + 12 * p_stListOfFacesTripled->a3_xIndex[0]);
     xMax = X;
     yMax = Y;
     zMax = Z;
     for (i = p_stEIT->xNbFaces; i > 0; i--) {
-        MTH3D_tdstVector_* pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[0]];
-        if (pV->xX < X) X = pV->xX;
-        if (pV->xY < Y) Y = pV->xY;
-        if (pV->xZ < Z) Z = pV->xZ;
-        if (pV->xX > xMax) xMax = pV->xX;
-        if (pV->xY > yMax) yMax = pV->xY;
-        if (pV->xZ > zMax) zMax = pV->xZ;
+        MTH3D_tdstVector_* pV; float x, y, z;
+        pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[0]];
+        x = pV->xX; y = pV->xY; z = pV->xZ;
+        if (x < X) X = x;
+        if (y < Y) Y = y;
+        if (z < Z) Z = z;
+        if (x > xMax) xMax = x;
+        if (y > yMax) yMax = y;
+        if (z > zMax) zMax = z;
         pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[1]];
-        if (pV->xX < X) X = pV->xX;
-        if (pV->xY < Y) Y = pV->xY;
-        if (pV->xZ < Z) Z = pV->xZ;
-        if (pV->xX > xMax) xMax = pV->xX;
-        if (pV->xY > yMax) yMax = pV->xY;
-        if (pV->xZ > zMax) zMax = pV->xZ;
+        x = pV->xX; y = pV->xY; z = pV->xZ;
+        if (x < X) X = x;
+        if (y < Y) Y = y;
+        if (z < Z) Z = z;
+        if (x > xMax) xMax = x;
+        if (y > yMax) yMax = y;
+        if (z > zMax) zMax = z;
         pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[2]];
-        if (pV->xX < X) X = pV->xX;
-        if (pV->xY < Y) Y = pV->xY;
-        if (pV->xZ < Z) Z = pV->xZ;
-        if (pV->xX > xMax) xMax = pV->xX;
-        if (pV->xY > yMax) yMax = pV->xY;
-        if (pV->xZ > zMax) zMax = pV->xZ;
+        x = pV->xX; y = pV->xY; z = pV->xZ;
+        if (x < X) X = x;
+        if (y < Y) Y = y;
+        if (z < Z) Z = z;
+        if (x > xMax) xMax = x;
+        if (y > yMax) yMax = y;
+        if (z > zMax) zMax = z;
         p_stListOfFacesTripled++;
     }
     p_stMin->xX = X;
@@ -4326,10 +4484,112 @@ void GLI_vDisplayAllShadows(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+void CHEAP_DisplayAllSDLs(int bTransparent);
+void GrassFx_vProcessAndDisplay(void);
+void GLI_vDrawAllActors(unsigned int bTransparent);
+void WaterFx_vProcessAndDisplay(int bTransparent);
+void GLI_vSetOptimizedSDC(int flag);
+void FireFx_vProcess(void);
+void FireFx_vDisplay(void);
+void GT3_DisplayAllReflections(void);
+void DrawAllIndexedSprites(void);
+void GLI_vDisplayAllTransparentUnoptimizedMapElements(void);
+void GLI_vDisplayAllTransparentSpriteGens(void);
+void CHEAP_DisplayAllAuras(void);
+void PS2glReinitAfterSDLs(void);
+void DisplayAllUnOptChar(void);
+
+/* Retail writes COP0 register 24 (mtc0 zero, $24) around the draw passes;
+ * C cannot express it. Spelled with the R5900 alias mtbpc, MWCC schedules it
+ * like an ordinary instruction (delay slots, hazard nop) as retail did. */
+inline void GLI_vClearCop0Register24(void)
+{
+    asm volatile { mtbpc zero }
+}
+
+inline void GLI_vDrawAllDMADL(void)
+{
+    int i;
+    GLI_vSetOptimizedSDC(1);
+    for (i = 0; i < GLI_g_ListOfDMADL_Current; i++)
+        SDL_Draw(GLI_g_ListOfDMADL[i]);
+    GLI_g_ListOfDMADL_Current = 0;
+    GLI_vSetOptimizedSDC(0);
+}
+
 void GLI_DRV_SendAllTransparentEITs(void)
 {
     unsigned char zTst;
-    /* TODO: decompile from asm/... */
+
+    CHEAP_DisplayAllSDLs(0);
+
+    GrassFx_vProcessAndDisplay();
+
+    if (!SCT_g_DrawingMirrored)
+    {
+        GLI_vClearCop0Register24();
+        DisplayShadowVolumes();
+        GLI_vClearCop0Register24();
+    }
+
+    GLI_vClearCop0Register24();
+    GLI_vDrawAllActors(0);
+    GLI_vClearCop0Register24();
+
+    WaterFx_vProcessAndDisplay(0);
+
+    GLI_g_NbTransparentElements = 0;
+
+    GLI_g_HasLightMap = 0;
+
+    GLI_vClearCop0Register24();
+    GLI_vClearCop0Register24();
+    GLI_vDrawAllDMADL();
+    GLI_vClearCop0Register24();
+    GLI_vClearCop0Register24();
+
+    if (!SCT_g_DrawingMirrored)
+    {
+        FireFx_vProcess();
+        FireFx_vDisplay();
+    }
+
+    GT3_DisplayAllReflections();
+
+    CHEAP_DisplayAllSDLs(1);
+
+    GLI_vDisplayAllShadows();
+
+    WaterFx_vProcessAndDisplay(1);
+
+    DrawAllIndexedSprites();
+
+    GLI_vDisplayAllTransparentUnoptimizedMapElements();
+
+    GLI_vDisplayAllTransparentSpriteGens();
+
+    CHEAP_DisplayAllAuras();
+
+    GLI_DRV_vSetCommonGLRenderStates();
+
+    GLI_vClearCop0Register24();
+    GLI_vDrawAllActors(1);
+    GLI_vClearCop0Register24();
+
+    PS2glReinitAfterSDLs();
+
+    DisplayAllUnOptChar();
+
+    PS2glDepthMask(0);
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    { unsigned int m; int t; if (g_PS2glContext.iCurTextureSet == 0) m = ~2; else m = ~0x200; g_PS2glContext.nTextureEnableBits &= m; if (g_PS2glContext.nTextureEnableBits & 0xF) t = 1; else t = 0; g_gsContext.PRMODE.TME = t; } g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glColorMask(1, 1, 1, 0);
+    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    GLI_vClearSendMatStates();
+
+    g_PS2glContext.nEnableBits |= 0x800; zTst = 1; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+
+    GLI_vClearSendMatStates();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_draw.c lines 1751–1959 */

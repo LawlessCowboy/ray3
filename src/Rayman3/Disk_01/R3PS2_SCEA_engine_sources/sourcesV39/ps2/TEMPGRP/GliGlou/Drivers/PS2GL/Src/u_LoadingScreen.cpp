@@ -222,8 +222,10 @@ struct tagstVIFCode {
     unsigned char CMD; /* +0x3 */
 };
 
+extern void* (*PS2glAllocator64)(int size);
 struct C_LoadingScreen {
     C_LoadingScreen();
+    void* operator new(unsigned int size) { return PS2glAllocator64(size); }
     unsigned int m_bDataIsValid; /* +0x0 */
     unsigned int* m_ModelTextureData; /* +0x4 */
     unsigned int m_ModelTextureName; /* +0x8 */
@@ -630,8 +632,13 @@ struct tagGScontext {
         unsigned int TEXFLUSH_Modified : 1; /* bit 29 */
         unsigned int SCISSOR_1_Modified : 1; /* bit 30 */
         unsigned int SCISSOR_2_Modified : 1; /* bit 31 */
+        unsigned char ALPHA_1_Modified : 1; /* bit 32, byte +0x4 */
+        unsigned char ALPHA_2_Modified : 1; /* bit 33, byte +0x4 */
+        unsigned char DIMX_Modified : 1; /* bit 34, byte +0x4 */
+        unsigned char DTHE_Modified : 1; /* bit 35, byte +0x4 */
+        unsigned char COLCLAMP_Modified : 1; /* bit 36, byte +0x4 */
+        unsigned char TEST_1_Modified : 1; /* bit 37, byte +0x4 */
     } ModFlgs; /* +0x1b0 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x1b4..0x1b7 */
     /* aggregate */ int GlobalModFlgs; /* +0x1b8 */
     unsigned char _extractor_padding_01[4]; /* implicitly added by extractor; +0x1bc..0x1bf */
     QWORD PackageBuffer[518]; /* +0x1c0 */
@@ -1139,7 +1146,7 @@ extern "C" void PS2glMatrixMode(unsigned int mode);
 extern "C" void PS2glLoadIdentity(void);
 extern "C" void PS2glOrtho(float left, float right, float bottom, float top, float near, float far);
 extern "C" void PS2glBindTexture(unsigned int target, unsigned int texture);
-extern "C" void PS2glSetGsRegister(unsigned int what, unsigned int index, unsigned int len, unsigned char data);
+extern "C" void PS2glSetGsRegister(int address, unsigned long value, unsigned long mask);
 extern "C" float sinf(float x);
 extern "C" float cosf(float x);
 extern "C" int rand(void);
@@ -1384,45 +1391,46 @@ void C_LoadingScreen::DrawQuad(float X1, float Y1, float X2, float Y2, float U1,
  */
 void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fSpeed)
 {
-    int i;
-    float c1;
-    float s1;
-    float Coords[4][2];
-    float size;
-    float y;
     float x;
+    float y;
+    float size;
+    float Coords[4][2];
+    float s1;
+    float c1;
+    int i;
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
-    PS2glOrtho(0.0f, 640.0f, 480.0f, 0.0f, -1.0f, 1.0f);
+    PS2glOrtho(0.0f, 640.0f, 480.0f, 0.0f, 0.0f - 1.0f, 1.0f);
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
     PS2glMatrixMode(0x1702);
     PS2glLoadIdentity();
-    g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet != 0) ? 0x200 : 2;
+    g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
     g_gsContext.PRMODE.TME = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glBindTexture(0xDE1, m_ModelTextureName);
     g_PS2glContext.nEnableBits |= 0x100;
     g_gsContext.PRMODE.ABE = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    PS2glSetGsRegister(0x42, 0x44, 0, g_gsContext.ModFlgs.PRMODE_Modified);
+    PS2glSetGsRegister(0x42, 0x44, 0);
     PS2glBegin(4);
     PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
-    size = (640.0f * fSize) / 100.0f;
     x = (640.0f * XX) / 100.0f;
     y = (480.0f * YY) / 100.0f;
+    size = (640.0f * fSize) / 100.0f;
     s1 = sinf(m_fTime * fSpeed);
     c1 = cosf(m_fTime * fSpeed);
     Coords[0][0] = -size; Coords[0][1] = -size;
     Coords[1][0] = size; Coords[1][1] = -size;
     Coords[2][0] = size; Coords[2][1] = size;
     Coords[3][0] = -size; Coords[3][1] = size;
-    for (i = 0; i < 4; i++) {
-        float x1 = Coords[i][0];
-        float y1 = Coords[i][1];
-        Coords[i][0] = x1 * c1 + y1 * s1;
-        Coords[i][1] = x1 * s1 - y1 * c1;
-    }
+    i = 0;
+    do {
+        float fTemp = s1 * ((float (*)[2])(int)Coords)[i][0] - c1 * ((float (*)[2])(int)Coords)[i][1];
+        ((float (*)[2])(int)Coords)[i][0] = c1 * ((float (*)[2])(int)Coords)[i][0] + s1 * ((float (*)[2])(int)Coords)[i][1];
+        ((float (*)[2])(int)Coords)[i][1] = fTemp;
+        i++;
+    } while (i < 4);
     PS2glTexCoord2f(0.0f, 0.0f); PS2glVertex2f(x + Coords[0][0], y + Coords[0][1]);
     PS2glTexCoord2f(1.0f, 0.0f); PS2glVertex2f(x + Coords[1][0], y + Coords[1][1]);
     PS2glTexCoord2f(1.0f, 1.0f); PS2glVertex2f(x + Coords[2][0], y + Coords[2][1]);
@@ -1584,10 +1592,104 @@ void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fS
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern "C" void PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
+extern "C" void PS2glDepthMask(unsigned char flag);
+extern "C" void PS2glClearColor(float red, float green, float blue, float alpha);
+extern "C" void PS2glClear(unsigned int mask);
+extern "C" void GLI_vReinitViewport(void);
+extern "C" void GLI_DRV_vSetCommonGLRenderStates(void);
+extern "C" int fn_bAutoSaveFinished(void);
+extern "C" void GLI_vDoCompleteFade(int bFadeOut, float* pRGBColor, float fTimeInSeconds);
+extern "C" int SignalSema(int sid);
+extern "C" void PS2MC_fn_vUpdateStatus(void);
+extern "C" void PS2MC_DisplayCurrentMessage(void);
+extern "C" void GLI_vEndWorldSprites(void);
+extern "C" void GLI_vReinitSprites(void);
+
 void C_LoadingScreen::Display(void)
 {
-    float pRGBColor[4];
-    /* TODO: decompile from asm/... */
+    if (!m_bDataIsValid)
+        return;
+    if (!LoadingInProgress && m_Finished == 1)
+        return;
+    LoadingInProgress;
+    PS2glColorMask(1, 1, 1, 1);
+    PS2glDepthMask(1);
+    PS2glClearColor(49.0f / 255.0f, 24.0f / 255.0f, 0.0f, 0.0f);
+    PS2glClear(0x4100);
+    GLI_vReinitViewport();
+    GLI_DRV_vSetCommonGLRenderStates();
+    PS2glMatrixMode(0x1701);
+    PS2glLoadIdentity();
+    PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+    PS2glMatrixMode(0x1700);
+    PS2glLoadIdentity();
+    PS2glMatrixMode(0x1702);
+    PS2glLoadIdentity();
+    g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glBindTexture(0xDE1, m_BackGroundTextureName);
+    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nLightBits &= ~0x400;
+    PS2glDepthMask(0);
+
+    DrawQuad(0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.5f, 0.5f, 0.5f, 1.0f);
+
+    DisplayWheelWork(80.0f, 80.0f, 6.0f, 1.0f);
+    DisplayWheelWork(89.0f, 81.3f, 2.5f, 4.0f);
+    DisplayWheelWork(86.3f, 86.3f, 4.5f, -2.0f);
+
+    PS2glMatrixMode(0x1701);
+    PS2glLoadIdentity();
+    PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+    PS2glMatrixMode(0x1700);
+    PS2glLoadIdentity();
+    PS2glMatrixMode(0x1702);
+    PS2glLoadIdentity();
+
+    if ((m_FadeValue > 0.0f && LoadingInProgress) || (m_FadeValue <= 1.0f && !LoadingInProgress))
+    {
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glSetGsRegister(0x42, 0x44, 0);
+
+        DrawQuad(0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, m_FadeValue);
+
+        if (LoadingInProgress || !fn_bAutoSaveFinished())
+        {
+            m_FadeValue -= 1.0f / 60.0f;
+            if (m_FadeValue < 0.0f)
+                m_FadeValue = 0.0f;
+        }
+        else
+        {
+            m_FadeValue += 1.0f / 60.0f;
+            if (m_FadeValue >= 1.0f)
+            {
+                float pRGBColor[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                m_Finished = 1;
+                m_FadeValue = 1.0f;
+                PS2auxSwapBuffers();
+                g_ffFrameTime = 0;
+                GLI_vDoCompleteFade(0, pRGBColor, 1.0f);
+                g_BlackScreenUntilNextMap = 5;
+                SignalSema(m_SemaPhore);
+            }
+        }
+    }
+
+    m_fTime += 1.0f / 60.0f;
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, 0x44, 0);
+
+    PS2MC_fn_vUpdateStatus();
+
+    PS2MC_DisplayCurrentMessage();
+
+    GLI_vEndWorldSprites();
+    GLI_vReinitSprites();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 663–684 */
@@ -1618,15 +1720,15 @@ void LS_Create(void)
     static char stack[4096];
     PS2glFlush();
     PS2glFinish();
-    C_LoadingScreen* p = (C_LoadingScreen*)PS2glAllocator64(sizeof(C_LoadingScreen)); if (p) p->C_LoadingScreen(); pLS = p;
+    (pLS) = (C_LoadingScreen*)(new C_LoadingScreen);
     if (!pLS->m_bDataIsValid)
     {
-        if (pLS) { LoadingInProgress = 0; WaitSema(pLS->m_SemaPhore); TerminateThread(LS_iThreadID); DeleteThread(LS_iThreadID); PS2auxSwapBuffers(); PS2auxSwapBuffers(); { C_LoadingScreen* q = pLS; if (q) { q->m_bDataIsValid = 0; DeleteSema(q->m_SemaPhore); q->FreeTexture(&q->m_ModelTextureData, &q->m_ModelTextureName); q->FreeTexture(&q->m_BackGroundTextureData, &q->m_BackGroundTextureName); PS2MC_RemoveCurrentMessage(); PS2glLiberator(q); } } pLS = NULL; PS2glGsSyncPath(); }
+        LoadingInProgress = 0; if (pLS) { WaitSema(pLS->m_SemaPhore); TerminateThread(LS_iThreadID); DeleteThread(LS_iThreadID); PS2auxSwapBuffers(); PS2auxSwapBuffers(); { C_LoadingScreen* q = pLS; if (q) { q->m_bDataIsValid = 0; DeleteSema(q->m_SemaPhore); q->FreeTexture(&q->m_ModelTextureData, &q->m_ModelTextureName); q->FreeTexture(&q->m_BackGroundTextureData, &q->m_BackGroundTextureName); PS2MC_RemoveCurrentMessage(); PS2glLiberator(q); } } pLS = NULL; PS2glGsSyncPath(); }
+        return;
     }
-    else
     {
         LoadingInProgress = 1;
-        Thread.entry = LS_Process; Thread.stack = (int)stack; Thread.stackSize = 0x1000; Thread.gpReg = (int)(&_gp); Thread.initPriority = 10;
+        Thread.entry = LS_Process; Thread.stack = (int)stack; Thread.stackSize = 0x1000; Thread.initPriority = 10; Thread.gpReg = (int)(&_gp);
         LS_iThreadID = CreateThread(&Thread);
         StartThread(LS_iThreadID, 0);
         Semaphore.initCount = 0;
@@ -1704,10 +1806,10 @@ void LS_Process(void* pData)
 void LS_FinallyIThinkIOnlyHaveThisSizeLeftToLoad(int SizeLeft)
 {
     float Percent;
-    Percent = 2.0f * (float)(g_ProgressSizeHaveRead / 2) / (2.0f * (float)(g_ProgressSizeToRead / 2));
+    Percent = (float)g_ProgressSizeHaveRead / (float)g_ProgressSizeToRead;
     if (Percent > 0.99f)
         Percent = 0.99f;
-    if (Percent < 0.01f)
+    else if (Percent < 0.01f)
         Percent = 0.01f;
     g_ProgressSizeToRead = (int)((float)SizeLeft / (1.0f - Percent));
     g_ProgressSizeHaveRead = g_ProgressSizeToRead - SizeLeft;

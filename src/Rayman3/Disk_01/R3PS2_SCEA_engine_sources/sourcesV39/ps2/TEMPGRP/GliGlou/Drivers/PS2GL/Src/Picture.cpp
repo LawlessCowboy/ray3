@@ -1211,25 +1211,99 @@ void GLI_vGsStoreFrameBufferInto128x128x16(unsigned short* _pDestinationBuffer, 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-void GLI_vGsStoreFrameBufferIntoCompressed256x256__FPUcsiis(unsigned char* _pDestinationBuffer, short _ScreenRam, int _WIDTH, short _CurrentPSM)
+extern "C" sceDmaChan* sceDmaGetChan(int id);
+extern "C" int sceGsSetDefStoreImage(sceGsStoreImage* sp, short sbp, short sbw, short spsm, short x, short y, short w, short h);
+extern "C" int sceGsExecStoreImage(sceGsStoreImage* sp, void* dstaddr);
+extern "C" void FlushCache(int operation);
+extern "C" void InvalidDCache(void* start, void* end);
+extern "C" void* malloc(size_t size);
+extern "C" void free(void* ptr);
+
+void GLI_vGsStoreFrameBufferIntoCompressed256x256(unsigned char* _pDestinationBuffer, short _ScreenRam, int _WIDTH, int _HEIGHT, short _CurrentPSM)
 {
+    sceGsStoreImage gssi;
+    unsigned char* pUV;
+    unsigned char* pTempLine;
+    int y;
+    int x;
+    sceDmaChan* d1;
+    unsigned char* pRam;
+    unsigned char* param0;
+    unsigned char* pDestUV;
+    float V1[4];
+    float V2[4];
+    float V3[4];
+    float V4[4];
+    float V5[4];
     float VRGB[4];
     float VYUV[4];
-    float V5[4];
-    float V4[4];
-    float V3[4];
-    float V2[4];
-    float V1[4];
-    unsigned char* pDestUV;
-    unsigned char* param0;
-    unsigned char* pRam;
-    sceDmaChan* d1;
-    int x;
-    int y;
-    unsigned char* pTempLine;
-    unsigned char* pUV;
-    sceGsStoreImage gssi;
-    /* TODO: decompile from asm/... */
+
+    d1 = sceDmaGetChan(1);
+    sceDmaGetChan(2);
+
+    pUV = _pDestinationBuffer + 0x10000;
+    pTempLine = (unsigned char*)malloc(640 * 4);
+
+    V1[0] = 0.0f; V1[1] = 128.0f; V1[2] = 128.0f; V1[3] = 0.0f;
+    V5[0] = 255.0f; V5[1] = 255.0f; V5[2] = 255.0f; V5[3] = 255.0f;
+    V2[0] = 0.299f;
+    V2[1] = -0.169f;
+    V2[2] = 0.5f;
+    V3[0] = 0.587f; V4[0] = 0.114f;
+    V3[1] = -0.332f; V4[1] = 0.5f;
+    V3[2] = -0.419f; V4[2] = -0.0813f;
+
+    {
+        float* p1 = V1; float* p2 = V2; float* p3 = V3; float* p4 = V4; float* p5 = V5;
+        asm {
+            lqc2 vf1, 0(p1)
+            lqc2 vf2, 0(p2)
+            lqc2 vf3, 0(p3)
+            lqc2 vf4, 0(p4)
+            lqc2 vf5, 0(p5)
+        }
+    }
+
+    for (y = 0; y < 256; y++)
+    {
+        sceGsSetDefStoreImage(&gssi, _ScreenRam, _WIDTH >> 6, _CurrentPSM, 0, y, _WIDTH, 1);
+        FlushCache(0);
+        sceGsExecStoreImage(&gssi, pTempLine);
+        sceGsSyncPath(0, 0);
+        InvalidDCache(pTempLine, pTempLine + _WIDTH * 4);
+        d1->chcr.TTE = 1;
+
+        param0 = _pDestinationBuffer + y * 256;
+        pDestUV = pUV + (y >> 1) * 128;
+
+        for (x = 0; x < 256; x++)
+        {
+            pRam = pTempLine + x * 4;
+
+            VYUV[0] = (unsigned int)pRam[2];
+            VYUV[1] = (unsigned int)pRam[1];
+            VYUV[2] = (unsigned int)pRam[0];
+
+            {
+                float* p1 = VYUV; float* p2 = VRGB;
+                asm {
+                    lqc2 vf6, 0(p1)
+                    vmulax.xyzw ACC, vf2, vf6x
+                    vmadday.xyzw ACC, vf3, vf6y
+                    vmaddz.xyzw vf7, vf4, vf6z
+                    vadd.xyzw vf7, vf7, vf1
+                    vmini.xyzw vf7, vf7, vf5
+                    vmax.xyzw vf7, vf7, vf0
+                    sqc2 vf7, 0(p2)
+                }
+            }
+
+            param0[x] = (unsigned int)VRGB[0];
+            pDestUV[x >> 1] = ((unsigned char)(unsigned int)VRGB[1] & 0xF0) | ((unsigned char)(unsigned int)VRGB[2] >> 4);
+        }
+    }
+
+    free(pTempLine);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\Picture.cpp lines 398–482 */

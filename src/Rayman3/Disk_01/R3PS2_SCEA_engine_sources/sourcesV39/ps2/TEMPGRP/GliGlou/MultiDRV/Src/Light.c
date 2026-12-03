@@ -504,16 +504,15 @@ void GLI_vAddInternalLightToViewport(int lUnused, MTH3D_tdstVector_* pAmbientCol
     GLI_g_IL_Ambient.stColor.xG = pAmbientColor->xY;
     GLI_g_IL_Ambient.stColor.xB = pAmbientColor->xZ;
     GLI_g_IL_Ambient.stColor.xA = 0.5f;
+    GLI_g_IL_Ambient.ucObjectLighted = 2;
     GLI_g_IL_Ambient.stZBuffer.p_stZBufferMap = 0;
     GLI_g_IL_Ambient.bValid = 1;
     GLI_g_IL_Ambient.bIsPainting = 0;
     GLI_g_IL_Ambient.bCreatesShadows = 0;
-    GLI_g_IL_Ambient.ucObjectLighted = 2;
     if (gs_CurrentNumberOfLightInViewport != 300)
     {
         gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport] = (int)p_stAmbient;
         gs_CurrentNumberOfLightInViewport++;
-    }
     p_stParallel = &GLI_g_IL_Parallel;
     GLI_g_IL_Parallel.lTypeOfLight = 1;
     MAT_fn_vSetIdentity(&GLI_g_IL_Parallel.stMatrix);
@@ -534,6 +533,7 @@ void GLI_vAddInternalLightToViewport(int lUnused, MTH3D_tdstVector_* pAmbientCol
     {
         gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport] = (int)p_stParallel;
         gs_CurrentNumberOfLightInViewport++;
+    }
     }
 }
 
@@ -620,21 +620,20 @@ void GLI_vAddInternalLightToViewportGhost(void)
     p_stAmbient = &GLI_g_IL_Ambient;
     GLI_g_IL_Ambient.lTypeOfLight = 4;
     MAT_fn_vSetIdentity(&GLI_g_IL_Ambient.stMatrix);
+    GLI_g_IL_Ambient.stColor.xA = 0.0f;
     GLI_g_IL_Ambient.b_lOnOff = 1;
     GLI_g_IL_Ambient.stColor.xR = 0.5f;
+    GLI_g_IL_Ambient.ucObjectLighted = 2;
     GLI_g_IL_Ambient.stColor.xG = 0.5f;
     GLI_g_IL_Ambient.stColor.xB = 0.5f;
-    GLI_g_IL_Ambient.stColor.xA = 0.0f;
     GLI_g_IL_Ambient.stZBuffer.p_stZBufferMap = 0;
     GLI_g_IL_Ambient.bValid = 1;
     GLI_g_IL_Ambient.bIsPainting = 0;
     GLI_g_IL_Ambient.bCreatesShadows = 0;
-    GLI_g_IL_Ambient.ucObjectLighted = 2;
     if (gs_CurrentNumberOfLightInViewport != 300)
     {
         gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport] = (int)p_stAmbient;
         gs_CurrentNumberOfLightInViewport++;
-    }
     p_stParallel = &GLI_g_IL_Parallel;
     GLI_g_IL_Parallel.lTypeOfLight = 1;
     MAT_fn_vSetIdentity(&GLI_g_IL_Parallel.stMatrix);
@@ -655,6 +654,7 @@ void GLI_vAddInternalLightToViewportGhost(void)
     {
         gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport] = (int)p_stParallel;
         gs_CurrentNumberOfLightInViewport++;
+    }
     }
 }
 

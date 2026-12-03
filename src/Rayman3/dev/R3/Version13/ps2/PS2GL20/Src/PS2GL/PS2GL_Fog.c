@@ -1101,15 +1101,7 @@ void impPS2glFogfv(unsigned int pname, float* params);
 #pragma auto_inline on
 static float fogClamp01(float x)
 {
-    if (x < 0.0f)
-    {
-        x = 0.0f;
-    }
-    else if (x > 1.0f)
-    {
-        x = 1.0f;
-    }
-    return x;
+    return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
 }
 #pragma auto_inline reset
 
@@ -1137,6 +1129,8 @@ static float fogClamp01(float x)
 void impPS2glFogfv(unsigned int pname, float* params)
 {
     int ivFogColor[4];
+    float fValue;
+    unsigned int uMode;
 
     if (pname == 0x0B66) /* GL_FOG_COLOR */
     {
@@ -1144,57 +1138,37 @@ void impPS2glFogfv(unsigned int pname, float* params)
         ivFogColor[1] = (int)(255.0f * fogClamp01(params[1]));
         ivFogColor[2] = (int)(255.0f * fogClamp01(params[2]));
 
-        *(tag_int4*)&g_PS2glContext.ivFogColor = *(tag_int4*)ivFogColor;
-
-        g_gsContext.FOGCOL.FCR = (char)ivFogColor[0]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
-        g_gsContext.FOGCOL.FCG = (char)ivFogColor[1]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
-        g_gsContext.FOGCOL.FCB = (char)ivFogColor[2]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
-
-        /* The retail binary keeps a second, unreachable copy of the fog
-         * parameter switch here: it reads the colour array that was just
-         * filled instead of params[].  The test is always false in this
-         * branch, but the retail compiler still emits it. */
-        if (pname != 0x0B66)
+        if (pname == 0x0B66)
+        {
+            *(tag_int4*)&g_PS2glContext.ivFogColor = *(tag_int4*)ivFogColor;
+            g_gsContext.FOGCOL.FCR = (char)ivFogColor[0]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
+            g_gsContext.FOGCOL.FCG = (char)ivFogColor[1]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
+            g_gsContext.FOGCOL.FCB = (char)ivFogColor[2]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
+        }
+        else
         {
             switch (pname)
             {
-            case 0x0B65: /* GL_FOG_MODE */
-                g_PS2glContext.eFogMode = ivFogColor[0];
-                break;
-            case 0x0B62: /* GL_FOG_DENSITY */
-                g_PS2glContext.fFogDensity = (float)ivFogColor[0];
-                break;
-            case 0x0B63: /* GL_FOG_START */
-                g_PS2glContext.fFogLinearStart = (float)ivFogColor[0];
-                break;
-            case 0x0B64: /* GL_FOG_END */
-                g_PS2glContext.fFogLinearEnd = (float)ivFogColor[0];
-                break;
-            case 0x0B61: /* GL_FOG_INDEX */
-                g_PS2glContext.fFogIndex = (float)ivFogColor[0];
-                break;
-            default:
-                return;
+            case 0x0B65: g_PS2glContext.eFogMode = ivFogColor[0]; break;
+            case 0x0B62: g_PS2glContext.fFogDensity = (float)ivFogColor[0]; break;
+            case 0x0B63: g_PS2glContext.fFogLinearStart = (float)ivFogColor[0]; break;
+            case 0x0B64: g_PS2glContext.fFogLinearEnd = (float)ivFogColor[0]; break;
+            case 0x0B61: g_PS2glContext.fFogIndex = (float)ivFogColor[0]; break;
+            default: goto fogDone;
             }
             g_PS2glContext.bFogChanged = 1;
+        fogDone:
+            ;
         }
     }
     else
     {
-        float fValue = params[0];
+        fValue = params[0];
         switch (pname)
         {
         case 0x0B65: /* GL_FOG_MODE */
-            /* The retail code inlines the float-to-unsigned conversion; spell
-             * it out so the compiler does not call fptoui. */
-            if (2147483648.0f <= fValue)
-            {
-                g_PS2glContext.eFogMode = 0x80000000u | (unsigned int)(int)(fValue - 2147483648.0f);
-            }
-            else
-            {
-                g_PS2glContext.eFogMode = (unsigned int)(int)fValue;
-            }
+            if (fValue < 2147483648.0f) uMode = (unsigned int)(int)fValue; else uMode = (unsigned int)(int)(fValue - 2147483648.0f) | 0x80000000u;
+            g_PS2glContext.eFogMode = uMode;
             break;
         case 0x0B62: /* GL_FOG_DENSITY */
             g_PS2glContext.fFogDensity = fValue;
@@ -1209,9 +1183,11 @@ void impPS2glFogfv(unsigned int pname, float* params)
             g_PS2glContext.fFogIndex = fValue;
             break;
         default:
-            return;
+            goto fogDone2;
         }
         g_PS2glContext.bFogChanged = 1;
+    fogDone2:
+        ;
     }
 }
 
