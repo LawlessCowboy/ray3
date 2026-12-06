@@ -3211,6 +3211,44 @@ unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType,
     return 1;
 }
 
+/* Helpers for AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit.
+   The dead 'float* d = (float*)p;' stores keep the stack vectors (Norm, V2,
+   v1) in memory without making MWCC treat them as aliased: a cast address
+   '(MTH3D_tdstVector_*)&v1' passed to a helper stops promotion too, but then
+   every store reloads the particle fields (and Position.xZ before the
+   xLimit test). Folding the sqrt into AGO2_xNorm3 gives retail's FPR order
+   for the Norm and v1 normalizations. */
+static inline float AGO2_xNorm3(float xX, float xY, float xZ)
+{
+    float xSqr;
+    float xNorm;
+    MTH_SQR3_TO(xSqr, xX, xY, xZ);
+    MTH_SQRT_TO(xNorm, xSqr);
+    return xNorm;
+}
+
+static inline void AGO2_vNormalizeVector3(MTH3D_tdstVector_* p_stVector)
+{
+    float xNorm = AGO2_xNorm3(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
+    if (xNorm != 0.0f)
+        MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector);
+}
+
+static inline void AGO2_vNormalizeV4D(AGO_V4D_* p_stVector)
+{
+    float* d = (float*)p_stVector;
+    float xNorm = AGO2_xNorm3(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
+    if (xNorm != 0.0f)
+        MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector);
+}
+
+static inline void AGO2_vCrossProductVector(MTH3D_tdstVector_* p_stDst, MTH3D_tdstVector_* p_stA, MTH3D_tdstVector_* p_stB)
+{
+    float* d = (float*)p_stDst;
+    float* b = (float*)p_stB;
+    AGO2_M_vCrossProductVector(p_stDst, p_stA, p_stB);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 1799–1954 */
 /* addr: 0x001e5e20  size: 3104 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3326,22 +3364,112 @@ unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType,
  */
 void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2_Part_* p)
 {
-    float xNorm;
-    MTH3D_tdstVector_ V2;
-    float RandomValueZ;
-    float RandomValueY;
-    float RandomValueX;
-    float RandomValue;
-    float sin1;
-    float cos1;
-    MTH3D_tdstVector_ Norm;
-    float Dot2;
-    float Dot1;
-    AGO_V4D_ v1;
-    float TimeDiff;
-    int i;
     AGO2_LeavesParticle_* pParticleArray;
-    /* TODO: decompile from asm/... */
+    int i;
+    float TimeDiff;
+    AGO_V4D_ v1;
+    float Dot1;
+    float Dot2;
+    MTH3D_tdstVector_ Norm;
+    MTH3D_tdstVector_ V2;
+    float cos1;
+    float sin1;
+    float RandomValue;
+    float RandomValueX;
+    float RandomValueY;
+    float RandomValueZ;
+    float xNorm;
+
+    if (!p->hGroup)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return;
+    }
+    pParticleArray = (AGO2_LeavesParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!pParticleArray)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return;
+    }
+    TimeDiff = (g_fTimeDifference > 0.033333335f) ? 0.033333335f : g_fTimeDifference;
+    for (i = p->GroupNumber; i != 0; pParticleArray++, i--)
+    {
+        if (pParticleArray->Flags & 1)
+            continue;
+        pParticleArray->Direction.xZ -= 3.5f * pParticleArray->Parameters.xW * TimeDiff;
+        AGO2_vCrossProductVector(&Norm, (MTH3D_tdstVector_*)&pParticleArray->UsedV1, (MTH3D_tdstVector_*)&pParticleArray->UsedV2);
+        AGO2_vNormalizeVector3(&Norm);
+        Dot1 = AGO2_xDotProduct(Norm.xX, 0.0f, Norm.xY, 0.0f, Norm.xZ, -1.0f);
+        Dot1 = Dot1 * Dot1;
+        Dot2 = 1.0f - Dot1;
+        Dot2 = Dot2 * Dot2;
+        pParticleArray->StillPosition.xX += Dot1 * (pParticleArray->Direction.xX * TimeDiff);
+        pParticleArray->StillPosition.xY += Dot1 * (pParticleArray->Direction.xY * TimeDiff);
+        pParticleArray->StillPosition.xZ += Dot2 * (pParticleArray->Direction.xZ * TimeDiff);
+        pParticleArray->Pads[0] += 2.0f * TimeDiff;
+        cos1 = PS2_dl_cosf(pParticleArray->Pads[0]);
+        sin1 = PS2_dl_sinf(pParticleArray->Pads[0]);
+        pParticleArray->Position.xX = pParticleArray->StillPosition.xX + pParticleArray->Parameters.xX * sin1;
+        pParticleArray->Position.xY = pParticleArray->StillPosition.xY + pParticleArray->Parameters.xX * cos1;
+        pParticleArray->Position.xZ = pParticleArray->StillPosition.xZ;
+        pParticleArray->UsedV1.xX = pParticleArray->V1.xX * sin1;
+        pParticleArray->UsedV1.xY = pParticleArray->V1.xY * cos1;
+        pParticleArray->UsedV1.xZ = pParticleArray->V1.xZ * sin1 * cos1;
+        pParticleArray->UsedV2.xX = pParticleArray->V2.xX * sin1;
+        pParticleArray->UsedV2.xY = pParticleArray->V2.xY * cos1;
+        pParticleArray->UsedV2.xZ = pParticleArray->V2.xZ * sin1 * cos1;
+        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->UsedV1);
+        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->UsedV2);
+        MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
+        AGO2_vNormalizeV4D(&v1);
+        if (pParticleArray->Position.xZ < p->xLimit || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ) < 0.8f)
+        {
+            RandomValue = AGO2_M_xRand(10.0f, 100.0f);
+            RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
+            RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
+            RandomValueZ = AGO2_M_xRand(-RandomValue, RandomValue);
+            pParticleArray->Pads[0] = AGO2_M_xRand(0.2f, 1.2f);
+            pParticleArray->Pads[1] = AGO2_M_xRand(-10.0f, 10.0f);
+            pParticleArray->Position.xX = RandomValueX + (AGO_g_CameraCoordinatesForRain.xX + RandomValue * AGO_g_CameraDirectionForRain.xX);
+            pParticleArray->Position.xY = RandomValueY + (AGO_g_CameraCoordinatesForRain.xY + RandomValue * AGO_g_CameraDirectionForRain.xY);
+            pParticleArray->Position.xZ = RandomValueZ + (AGO_g_CameraCoordinatesForRain.xZ + RandomValue * AGO_g_CameraDirectionForRain.xZ);
+            pParticleArray->xTransparency = 150.0f;
+            pParticleArray->Direction.xX = AGO2_M_xRand(-6.0f, 6.0f);
+            pParticleArray->Direction.xY = AGO2_M_xRand(-6.0f, 6.0f);
+            pParticleArray->Direction.xZ = AGO2_M_xRand(-30.0f, -15.0f);
+            pParticleArray->Parameters.xX = AGO2_M_xRand(-2.0f, 2.0f);
+            pParticleArray->Parameters.xY = AGO2_M_xRand(-2.0f, 2.0f);
+            pParticleArray->Parameters.xZ = AGO2_M_xRand(-1.0f, 0.5f);
+            pParticleArray->Parameters.xW = AGO2_M_xRand(0.01f, 1.0f);
+            do
+            {
+                pParticleArray->V1.xX = AGO2_M_xRand(-1.0f, 1.0f);
+                pParticleArray->V1.xY = AGO2_M_xRand(-1.0f, 1.0f);
+                pParticleArray->V1.xZ = AGO2_M_xRand(-1.0f, 1.0f);
+            } while (AGO2_xSqrNormVector((MTH3D_tdstVector_*)&pParticleArray->V1) <= 0.0001f);
+            do
+            {
+                V2.xX = AGO2_M_xRand(-1.0f, 1.0f);
+                V2.xY = AGO2_M_xRand(-1.0f, 1.0f);
+                V2.xZ = AGO2_M_xRand(-1.0f, 1.0f);
+            } while (AGO2_xSqrNormVector(&V2) <= 0.01f);
+            AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->V1);
+            xNorm = AGO2_xSqrt(AGO2_xSqrNormVector(&V2));
+            if (xNorm != 0.0f)
+            {
+                xNorm = 1.0f / xNorm;
+                MTH3D_M_vMulScalarVector(&V2, xNorm, &V2);
+            }
+            AGO2_vCrossProductVector((MTH3D_tdstVector_*)&pParticleArray->V2, (MTH3D_tdstVector_*)&pParticleArray->V1, &V2);
+            AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->V2);
+            pParticleArray->UsedV1 = pParticleArray->V1;
+            pParticleArray->UsedV2 = pParticleArray->V2;
+            pParticleArray->StillPosition.xX = pParticleArray->Position.xX;
+            pParticleArray->StillPosition.xY = pParticleArray->Position.xY;
+            pParticleArray->StillPosition.xZ = pParticleArray->Position.xZ;
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 1958–1975 */

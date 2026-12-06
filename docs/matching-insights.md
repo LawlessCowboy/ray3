@@ -2347,3 +2347,73 @@ compiler option, construct, and outcome.
 - [source-layout] When several branches build a temporary difference vector, declare it once in the enclosing block; a declaration per branch changes subtraction order and FP register choice. (2026-12-02)
 
 - [debug-format] In the asm-differ view a statement-level asm instruction (abs.s) moved by the scheduler can show as 'nop' against retail; check --diff-words before concluding it was dropped. (2026-12-02)
+
+- [compiler] Casting a pointer repeatedly across calls ((T*)p)->field keeps the field address in a saved register (addiu s,s0,off); a typed block local T* q = (T*)p avoids it. Same-named debug locals of different types in sibling blocks show only once in the scaffold. (2026-12-03)
+
+- [compiler] A 16-byte aligned struct copy (*(quad*)a = *(quad*)b) and an __int128 copy emit the same lq/sq but allocate registers differently; PS2GL retail matches the struct copy. (2026-12-03)
+
+- [compiler] Any type-punned aggregate store (or __memcpy) makes MWCC 3.0.x reload every local whose address is taken anywhere in the function; plain member stores and declaration-initialiser block copies do not. (2026-12-03)
+
+- [compiler] A dead store 'float* d = (float*)p_stDst;' inside an inline helper keeps the caller's stack vector in memory without treating it as aliased; casting &v1 (a V4D) to a vector pointer does alias it and forces reloads. (2026-12-03)
+
+- [compiler] Folding sqrt.s into one inline norm helper xNorm3(x,y,z), instead of Sqrt(SqrNorm(...)), can flip the x/y FPR order of a normalise. (2026-12-03)
+
+- [compiler] In u_effects.c, constant-load order (lui/ori/mtc1) of call arguments flips on spelling choices such as &x[0] vs x, even in a different, later function; recheck neighbouring matches after edits. (2026-12-03)
+
+- [compiler] For permuter runs on functions with __attribute__((aligned(16))) locals, use a file-scope aligned typedef instead: attribute stripping then does not remove it. (2026-12-03)
+
+- [compiler] MWCC assigns spill stack slots by local declaration order, and the order of float-to-int conversion statements decides their FP registers. (2026-12-03)
+
+- [compiler] When declaration order and statement placement cannot swap two callee-saved registers, a block-scoped local copy of a pointer passed at one call site can move which saved register it gets. (2026-12-03)
+
+- [compiler] Retail 'beq X; nop; bne X -> return' on one compare is reproduced by 'if (cond) {} else if (!cond) return;'; simpler forms drop the beq. (2026-12-03)
+
+- [compiler] Under pad7b, reading one element of a small local array through a cast pointer keeps the whole array in memory; those reads materialise addiu rN,sp,OFF while plain accesses fold. (2026-12-03)
+
+- [compiler] A #define parameter named f also replaces the f suffix of float literals in the macro body under MWCC 3.0.1; do not name macro parameters f. (2026-12-03)
+
+- [compiler] Whether a float constant argument is hoisted above a ternary argument's branch depends on the whole function (i64Data vs u64Data, an extra block local); a function-local static's scope can also change register choices in later deferred-inline code. (2026-12-03)
+
+- [compiler] Scheduling tie-breaks can carry state across functions in a TU: rewriting a statement or constant spelling in an earlier function (e.g. 'Counter--; if (!Counter)' vs 'if (!--Counter)', '1.0f*100.0f/256.0f' vs '0.390625f') changes how a later function schedules float call arguments. Fix near-copy functions in source order and recheck the whole unit afterwards (u_effects.c SimpleBlur family). (2026-12-03)
+
+- [compiler] Retail 'store before test, then b over the else arm' comes from spelling the value twice: if (p->x) v = p->x; else {...} (also if (m && m->n) n = m->n; else n = 0;). 'p = new X; if (p) f(p);' reproduces retail's second null check after new (u_SDL.cpp GLI_c_DrawActorInstance). (2026-12-03)
+
+- [compiler] MWCC (3.0.1, 3.0.3 variants, 3.0b22/b38): a local array held in memory gets register addresses for nonzero-offset elements and reuses those loads across calls, but element 0 always folds into OFF(sp) and reloads. Retail AE_DrawDeformedScreen/AE_DrawMatrixDeformation put index 0's address in a register too; no known spelling or build reproduces it. (2026-12-03)
+
+- [compiler] When an inline helper calls another inline helper and retail inlines both but the baseline leaves the inner one as jal, try #pragma inline_depth(2) (DisplayMenu2D.c fn_vDisplayInGameMenu2D help page). (2026-12-04)
+
+- [compiler] A wrapper inline's parameter order does not change the order MWCC materialises float-constant arguments of the call it forwards to (all 24 orders identical, DisplayMenu2D.c). (2026-12-04)
+
+- [compiler] Library 3.0 compiles *(unsigned long*)&global.member to addiu + ld 0(reg); 3.0.3 folds the member offset into %lo (ld off(at)). A union .u64 member folds under both (PS2GSPackage.c GsUpdateRegisters). (2026-12-04)
+
+- [compiler] A local vector filled by struct assignment from a global copies with ld/sd; retail's lwc1x3/swc1x3 through base registers with the vector kept in memory comes from a float-array destination: *(MTH3D_tdstVector_*)arr = global; (AGO.c AGO_vDisplayPart). (2026-12-05)
+
+- [debug-format] Retail .debug records give each local's GPR/FPR or stack offset, with same-named block scopes kept separate; declaring locals per block as recorded fixed 51 rows (PLA_fn_vDoFrame). (2026-12-05)
+
+- [compiler] A pointer with no debug record whose spill slot comes after inline-helper locals: assign it from an inline accessor's return value; a plain local gets a slot in declaration order. (2026-12-05)
+
+- [compiler] Vector copy from a global array element: retail lui at / %lo(sym+N)(at) reload per word is evidence for 3.0.3 (3.0.1 keeps the element address in a register). Separate early-return inline range helpers per axis pair, used directly in if(), give bc1t/daddiu/move with no andi 0xff (INT_fn_bIntersectSegmentWithBox; idea from the Rayman 2 PC decomp). (2026-12-05)
+
+- [source-layout] Large switch-dispatch AI condition/procedure functions: the Rayman 2 PC decomp's case-block layout (block-scoped locals, zero/NULL initial values, else-if order) carried over to MWCC byte for byte (fn_p_stZDECondition matched first compile). Check Rayman 2 first for other Cond.c/Procedur functions. (2026-12-06)
+
+- [compiler] When retail fills a sqrt.s hazard with GPR instructions (lui/li), a statement-level asm { sqrt.s r, x } macro built with 3.0.3 reproduces scheduling and registers; a value-returning inline helper or .set noreorder helper changes them (INT_fn_xTrinomeResolution). (2026-12-06)
+
+- [compiler] When a |a-b| helper gives the right instructions but wrong load order/registers, write the difference into a temp vector and take sqrt of its squared norm (subtract wanted-origin); the form schedules differently (CAM_fn_cCanResetConstraintMoveVisFailure; idea from the Rayman 2 PC decomp). (2026-12-06)
+
+- [compiler] Retail left-operand compare of a just-stored float global (swc1 kept before c.lt.s, mov.s fX,fX in the mtc1 hazard slot) is produced only by optimization_level 4; -O3 forwards the stored value and moves the store into the delay slot. Function-scoped #pragma push/optimization_level 4/pop matched fn_p_stCode4AirPointsProcedures; try it on other functions with this pattern (e.g. fn_vManageMenu2D). (2026-12-06)
+
+- [compiler] optimization_level 4 store-then-compare needs the store as its own statement: on fn_vManageMenu2D (3.0.3-pad7b-unfold) 'x -= k; if (x < lim)' gives retail's swc1 + mov.s hazard copy + empty bc1f slot under scoped #pragma optimization_level 4, while 'if ((x -= k) < lim)' still forwards the value (and O4 then also hoists constants into a beq slot, +16 bytes). Under O4 the function's conditional delay slots also stayed empty with a plain 'if (fn())' body, so the earlier 'switch (fn()) { default: ...; case 0: break; }' delay-slot workaround was no longer needed. Scope it per function with push/pop. (2026-12-06)
+
+- [compiler] MWCC fixes the operand order of a float add.s by the expression tree, not source operand order: k*a + b gives add b,mul; storing the product in a temp vector first gives add mul,b. A statement-level asm sqrt.s into a fresh local schedules right after its input; the value-returning MTH_xSqrt inline helper schedules one instruction later (Cam_fn_xComputeProjectionRail). (2026-12-06)
+
+- [compiler] When a near twin in another file matched only under pad7b-unfold, copy its exact source shape and test the unfold build before trying pragmas; source aliases that imitate the unfolded base under 3.0.3 can match size but put statements in the wrong order (J_New_GetInterpolPointOnEdge vs J_GetInterpolPointOnEdge). (2026-12-06)
+
+- [compiler] VU0 lqc2/sqc2 helper on a single line-map line: use the existing inline (MAT_fn_vApplyOnVertex). If stack-local addresses stay in registers where retail folds them into off(sp), try 3.0.3 before reshaping source; the order of pointer assignments inside the inline helper decides which registers its address values get (GLI_vGet3DVertexFromScreenPos). (2026-12-06)
+
+- [compiler] Retail msub.s scheduled apart from its mula/madda chain (call argument setup between madda.s and msub.s, msub.s in the jal delay slot) is compiler-generated, not asm: write the accumulator dot as an asm mula/madda/madd helper and subtract in C, 'dot(...) - r * r'. MWCC 3.0.1 fuses the madd.s and the product subtraction into madda.s + msub.s and schedules them like ordinary instructions. Matched INT_fn_bIntersectSemiAxeWithSphere (IntersEd.c) and, as a candidate, INT_fn_bIntersectSegmentWithSphere (Inters.c, MTH_xDot3R(...) - xSphereRadius * xSphereRadius). Supersedes the notes that call this an unreproducible asm-block scheduling difference. (2026-12-06)
+
+- [compiler] When an index/pointer variable's registers are swapped in one block only and declaration order does nothing, give that block its own block-scoped variable (separate live range and allocation order). Writing x = x == N ? 0 : x as a two-line if changes loop-tail scheduling (AGO3_HurricaneUpper::Process). (2026-12-06)
+
+- [compiler] A call to an unprototyped function made with no arguments leaves the tested value in v1; when retail tests it in a0 the real call takes that value as its argument (AGO3_DisplayTransitionMessage(viewport) in GLI_vProcessColoredFade). Float-constant order in call arguments (1.0f vs -1.0f) can depend on the preceding function's identical call: try the same spelling there (0.0f - 1.0f in PS2glOrtho calls). (2026-12-06)
+
+- [compiler] Registers for scalar-replaced struct fields follow the order the fields are first defined in source, not struct declaration order. Reordering definitions can fix register colouring but also changes load order; if both cannot be satisfied it is a permuter/EQUIVALENT case (INT_fn_bIntersectSegmentWithCylinder f19/f23). (2026-12-06)

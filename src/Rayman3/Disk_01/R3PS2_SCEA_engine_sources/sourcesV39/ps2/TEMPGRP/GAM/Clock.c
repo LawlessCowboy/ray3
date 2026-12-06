@@ -778,32 +778,6 @@ unsigned int fn_ulDetermineUsefulDT(void);
 short TMR_fn_wResetTimer(short wTimerHandle);
 void GLIPS2_vActualizeClock(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c lines 67–91 */
-/* addr: 0x0025de50  size: 212 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 67
- *   +0x0004 -> line 70
- *   +0x0008 -> line 67
- *   +0x001c -> line 70
- *   +0x0034 -> line 71
- *   +0x0038 -> line 70
- *   +0x003c -> line 71
- *   +0x0048 -> line 78
- *   +0x004c -> line 73
- *   +0x0050 -> line 83
- *   +0x0058 -> line 73
- *   +0x0060 -> line 74
- *   +0x006c -> line 75
- *   +0x0078 -> line 76
- *   +0x0084 -> line 77
- *   +0x0090 -> line 78
- *   +0x009c -> line 79
- *   +0x00a8 -> line 81
- *   +0x00b4 -> line 83
- *   +0x00c0 -> line 91
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
@@ -817,79 +791,8 @@ void fn_vActualizeEngineClock(void);
 void fn_vSaveEngineClock(void);
 void fn_vLoadEngineClock(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c lines 97–99 */
-/* addr: 0x0025e690  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 97
- *   +0x0008 -> line 99
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c lines 115–115 */
-/* addr: 0x0025e680  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 115
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c lines 159–226 */
-/* addr: 0x0025e420  size: 604 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 159
- *   +0x0004 -> line 168
- *   +0x0008 -> line 159
- *   +0x000c -> line 168
- *   +0x0010 -> line 159
- *   +0x0014 -> line 168
- *   +0x0018 -> line 159
- *   +0x0020 -> line 168
- *   +0x0024 -> line 173
- *   +0x0028 -> line 170
- *   +0x0030 -> line 173
- *   +0x0038 -> line 175
- *   +0x0040 -> line 176
- *   +0x0048 -> line 177
- *   +0x0070 -> line 178
- *   +0x0078 -> line 179
- *   +0x0084 -> line 183
- *   +0x00a0 -> line 184
- *   +0x00b0 -> line 185
- *   +0x00d4 -> line 186
- *   +0x00d8 -> line 191
- *   +0x0108 -> line 196
- *   +0x0128 -> line 198
- *   +0x012c -> line 197
- *   +0x0130 -> line 198
- *   +0x0134 -> line 197
- *   +0x0138 -> line 198
- *   +0x013c -> line 199
- *   +0x0148 -> line 201
- *   +0x014c -> line 204
- *   +0x015c -> line 207
- *   +0x0160 -> line 209
- *   +0x0164 -> line 208
- *   +0x0168 -> line 207
- *   +0x016c -> line 211
- *   +0x017c -> line 212
- *   +0x0180 -> line 211
- *   +0x018c -> line 212
- *   +0x0198 -> line 213
- *   +0x01b0 -> line 214
- *   +0x01b8 -> line 218
- *   +0x01bc -> line 217
- *   +0x01c0 -> line 218
- *   +0x01c8 -> line 220
- *   +0x01cc -> line 221
- *   +0x01d0 -> line 220
- *   +0x01e0 -> line 221
- *   +0x01ec -> line 222
- *   +0x0200 -> line 224
- *   +0x0244 -> line 226
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* Engine float-to-int macro: retail converts through f30. */
 inline int MTH_M_xRealToLong(float _xValue)
 {
@@ -902,155 +805,10 @@ inline int MTH_M_xRealToLong(float _xValue)
     return _lResult;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c lines 243–268 */
-/* addr: 0x0025e300  size: 276 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 243
- *   +0x0004 -> line 248
- *   +0x0008 -> line 243
- *   +0x000c -> line 248
- *   +0x0014 -> line 249
- *   +0x0020 -> line 250
- *   +0x0030 -> line 252
- *   +0x0040 -> line 253
- *   +0x0044 -> line 252
- *   +0x0050 -> line 253
- *   +0x0068 -> line 255
- *   +0x0074 -> line 258
- *   +0x0078 -> line 255
- *   +0x0080 -> line 258
- *   +0x0088 -> line 261
- *   +0x0090 -> line 263
- *   +0x0100 -> line 266
- *   +0x0108 -> line 268
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c lines 290–352 */
-/* addr: 0x0025e1f0  size: 272 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 290
- *   +0x0004 -> line 296
- *   +0x0008 -> line 290
- *   +0x000c -> line 295
- *   +0x0010 -> line 290
- *   +0x0014 -> line 296
- *   +0x0018 -> line 295
- *   +0x0020 -> line 296
- *   +0x0028 -> line 295
- *   +0x002c -> line 296
- *   +0x0034 -> line 301
- *   +0x007c -> line 310
- *   +0x0090 -> line 312
- *   +0x0094 -> line 320
- *   +0x0098 -> line 315
- *   +0x009c -> line 320
- *   +0x00a8 -> line 315
- *   +0x00ac -> line 318
- *   +0x00b0 -> line 315
- *   +0x00b4 -> line 318
- *   +0x00b8 -> line 320
- *   +0x00c0 -> line 321
- *   +0x00e0 -> line 322
- *   +0x00f4 -> line 323
- *   +0x0100 -> line 352
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c lines 370–455 */
-/* addr: 0x0025e060  size: 396 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 370
- *   +0x0004 -> line 394
- *   +0x0008 -> line 370
- *   +0x000c -> line 406
- *   +0x0010 -> line 394
- *   +0x0014 -> line 406
- *   +0x0018 -> line 394
- *   +0x001c -> line 406
- *   +0x0020 -> line 394
- *   +0x0024 -> line 406
- *   +0x002c -> line 408
- *   +0x0038 -> line 410
- *   +0x0040 -> line 411
- *   +0x0048 -> line 413
- *   +0x0058 -> line 420
- *   +0x006c -> line 422
- *   +0x0078 -> line 423
- *   +0x0080 -> line 426
- *   +0x0094 -> line 427
- *   +0x009c -> line 430
- *   +0x00a0 -> line 434
- *   +0x00a4 -> line 436
- *   +0x00ac -> line 440
- *   +0x00b8 -> line 434
- *   +0x00bc -> line 436
- *   +0x00cc -> line 438
- *   +0x00d0 -> line 436
- *   +0x00d4 -> line 441
- *   +0x00d8 -> line 438
- *   +0x00e0 -> line 440
- *   +0x00f0 -> line 441
- *   +0x0104 -> line 443
- *   +0x0110 -> line 444
- *   +0x0114 -> line 443
- *   +0x0118 -> line 448
- *   +0x011c -> line 444
- *   +0x0130 -> line 445
- *   +0x0140 -> line 450
- *   +0x0160 -> line 451
- *   +0x0168 -> line 453
- *   +0x0170 -> line 454
- *   +0x0180 -> line 455
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c lines 463–492 */
-/* addr: 0x0025dfb0  size: 172 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 463
- *   +0x0004 -> line 469
- *   +0x0008 -> line 463
- *   +0x000c -> line 469
- *   +0x0018 -> line 471
- *   +0x002c -> line 473
- *   +0x0038 -> line 474
- *   +0x0040 -> line 477
- *   +0x0054 -> line 478
- *   +0x005c -> line 481
- *   +0x0060 -> line 484
- *   +0x0070 -> line 486
- *   +0x0074 -> line 484
- *   +0x0080 -> line 486
- *   +0x00a0 -> line 492
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c lines 500–509 */
-/* addr: 0x0025df30  size: 116 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 500
- *   +0x0004 -> line 501
- *   +0x0008 -> line 500
- *   +0x000c -> line 501
- *   +0x001c -> line 502
- *   +0x0020 -> line 501
- *   +0x002c -> line 502
- *   +0x0030 -> line 503
- *   +0x0038 -> line 502
- *   +0x003c -> line 503
- *   +0x0044 -> line 505
- *   +0x0058 -> line 508
- *   +0x005c -> line 505
- *   +0x0060 -> line 508
- *   +0x0068 -> line 509
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void fn_vInitFrameLenght(void)
 {

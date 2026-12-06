@@ -655,19 +655,6 @@ static void mfn_vNameCSoundSemaphoreInfoContainer(void)
 
 static _tdstAllRetObjectSound gst_IGhostActor;
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 521–526 */
-/* addr: 0x001cb760  size: 60 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 521
- *   +0x0004 -> line 522
- *   +0x0008 -> line 521
- *   +0x0018 -> line 522
- *   +0x0020 -> line 523
- *   +0x0024 -> line 524
- *   +0x0028 -> line 526
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 sTreeNode* ms_czNil__Q24usnd7sstring(sTreeLink* _pParent, _Redbl _eColor)
 {
     sTreeNode* _pNode;
@@ -677,36 +664,11 @@ sTreeNode* ms_czNil__Q24usnd7sstring(sTreeLink* _pParent, _Redbl _eColor)
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 109–111 */
-/* addr: 0x001cc940  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 109
- *   +0x0004 -> line 110
- *   +0x000c -> line 109
- *   +0x0010 -> line 110
- *   +0x001c -> line 111
- *   +0x0020 -> line 110
- *   +0x0024 -> line 111
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_bGhostObjectInfo__FiiPci(int s32_Unused0, int s32_Unused1, char* pch_String, int s32_Size)
 {
     return strncpy(pch_String, "Nul string", s32_Size) != NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 99–108 */
-/* addr: 0x001cc970  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 99
- *   +0x0008 -> line 100
- *   +0x000c -> line 105
- *   +0x0010 -> line 101
- *   +0x0014 -> line 103
- *   +0x0018 -> line 108
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_bGhostObjectRollOff__FiiP13_RollOffParam(int s32_Unused0, int s32_Unused1, _RollOffParam* pst_RollOff)
 {
     int b_Answer;
@@ -720,30 +682,11 @@ int fn_bGhostObjectRollOff__FiiP13_RollOffParam(int s32_Unused0, int s32_Unused1
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 94–94 */
-/* addr: 0x001cc990  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 94
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_bGhostObjectLinkBis__Fiii(void)
 {
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 86–93 */
-/* addr: 0x001cc9a0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 86
- *   +0x0008 -> line 87
- *   +0x000c -> line 90
- *   +0x0010 -> line 88
- *   +0x0014 -> line 89
- *   +0x0018 -> line 93
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_bObjectPosition__FiiP9_stVector(int s32_Unused0, int s32_Unused1, _stVector* pst_Vector)
 {
     int b_Answer;
@@ -757,25 +700,11 @@ int fn_bObjectPosition__FiiP9_stVector(int s32_Unused0, int s32_Unused1, _stVect
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 81–81 */
-/* addr: 0x001cc9c0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 81
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_bGhostObjectLink__Fii(void)
 {
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 80–80 */
-/* addr: 0x001cc9d0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 80
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_s32GhostObjectSwitch__Fii(void)
 {
     return 0;
@@ -784,19 +713,6 @@ int fn_s32GhostObjectSwitch__Fii(void)
 /* The callback type and mangled signature retain the two unused leading
  * parameters; the target receives the output pointers in a2, a3 and t0. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 73–79 */
-/* addr: 0x001cc9e0  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 73
- *   +0x0008 -> line 74
- *   +0x000c -> line 75
- *   +0x0014 -> line 76
- *   +0x0018 -> line 77
- *   +0x0020 -> line 78
- *   +0x0024 -> line 79
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vGhostObjectExtraCoef__Fi14_SND_tduRefEvtPiPiPi(int Object, _SND_tduRefEvt Event, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
 {
     if (pr_Pitch)
@@ -807,58 +723,11 @@ void fn_vGhostObjectExtraCoef__Fi14_SND_tduRefEvtPiPiPi(int Object, _SND_tduRefE
         *pr_Vol = 4194304;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 71–71 */
-/* addr: 0x001cca10  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 71
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_u8GhostObjectReverb__Fi(void)
 {
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 148–254 */
-/* addr: 0x001cc710  size: 548 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 148
- *   +0x0014 -> line 149
- *   +0x0020 -> line 150
- *   +0x0028 -> line 177
- *   +0x0038 -> line 178
- *   +0x004c -> line 179
- *   +0x0054 -> line 189
- *   +0x0100 -> line 202
- *   +0x0104 -> line 189
- *   +0x0108 -> line 202
- *   +0x0114 -> line 203
- *   +0x011c -> line 211
- *   +0x0124 -> line 227
- *   +0x0134 -> line 228
- *   +0x0148 -> line 229
- *   +0x014c -> line 228
- *   +0x0150 -> line 229
- *   +0x0158 -> line 228
- *   +0x015c -> line 229
- *   +0x016c -> line 231
- *   +0x0178 -> line 229
- *   +0x0180 -> line 231
- *   +0x0188 -> line 233
- *   +0x0194 -> line 234
- *   +0x0198 -> line 233
- *   +0x019c -> line 234
- *   +0x01a8 -> line 238
- *   +0x01c0 -> line 239
- *   +0x01c8 -> line 241
- *   +0x01e0 -> line 248
- *   +0x01f8 -> line 250
- *   +0x0200 -> line 251
- *   +0x0208 -> line 253
- *   +0x020c -> line 254
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
 {
     unsigned char bOk;
@@ -901,22 +770,6 @@ unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 260–269 */
-/* addr: 0x001cc620  size: 240 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 260
- *   +0x0008 -> line 265
- *   +0x000c -> line 260
- *   +0x001c -> line 265
- *   +0x00a8 -> line 266
- *   +0x00ac -> line 265
- *   +0x00b0 -> line 266
- *   +0x00d0 -> line 267
- *   +0x00d8 -> line 268
- *   +0x00dc -> line 269
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 CLinkTypeActor* CLinkTypeActorCont::mfn_poGetActorTypeFromId(int s32_TypeId)
 {
     CLinkTypeActor* po_Answer = NULL;
@@ -931,25 +784,6 @@ CLinkTypeActor* CLinkTypeActorCont::mfn_poGetActorTypeFromId(int s32_TypeId)
     return po_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp lines 396–404 */
-/* addr: 0x001cbb50  size: 124 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 396
- *   +0x0004 -> line 401
- *   +0x0008 -> line 396
- *   +0x000c -> line 401
- *   +0x0010 -> line 397
- *   +0x001c -> line 398
- *   +0x0028 -> line 399
- *   +0x0030 -> line 401
- *   +0x0034 -> line 403
- *   +0x003c -> line 401
- *   +0x004c -> line 402
- *   +0x0060 -> line 403
- *   +0x0070 -> line 404
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CLinkTypeActorCont::mfn_vSetDefaultRolloff(const _RollOffParam* pst_RollOff)
 {
     moACPRolloff.rDistSatur = pst_RollOff->rDistSatur;

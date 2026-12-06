@@ -10,6 +10,9 @@
     asm { madda.s _y, _y }                 \
     asm { madd.s _result, _z, _z }
 
+/* Statement-level sqrt.s (INT_fn_xTrinomeResolution): MWCC schedules around its hazard. */
+#define MTH_SQRT_TO(_result, _value) asm { sqrt.s _result, _value }
+
 /* sqrt.s has no C form under the baseline. */
 inline float MTH_xSqrtNoHazard(float _x)
 {
@@ -156,14 +159,16 @@ short INT_fn_xTrinomeResolution(float xA, float xB, float xC, float* p_xT1, floa
     float xDelta;
     float xDeltaSqrt;
     float xDiv;
+    float xNegB;
 
     if (xA != 0.0f) {
         xDelta = xB * xB - 4.0f * (xA * xC);
         if (xDelta > 0.0f) {
-            xDeltaSqrt = MTH_xSqrtNoHazard(xDelta);
+            MTH_SQRT_TO(xDeltaSqrt, xDelta);
+            xNegB = -xB;
             xDiv = 1.0f / (xA + xA);
-            *p_xT1 = xDiv * (-xB + xDeltaSqrt);
-            *p_xT2 = xDiv * (-xB - xDeltaSqrt);
+            *p_xT1 = xDiv * (xNegB + xDeltaSqrt);
+            *p_xT2 = xDiv * (xNegB - xDeltaSqrt);
             return 2;
         } else if (xDelta < 0.0f) {
             return 0;
@@ -408,33 +413,50 @@ int INT_fn_bGetInclusionPointInBox(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVecto
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-inline unsigned char INT_M_bInBox2(float* p, float* mn, float* mx, int i, int j)
+inline unsigned char INT_fn_bInYZRange(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint)
 {
-    unsigned char b;
-    if (p[i] < mn[i])
-        b = 0;
-    else if (p[i] > mx[i])
-        b = 0;
-    else if (p[j] < mn[j])
-        b = 0;
-    else if (p[j] <= mx[j])
-        b = 1;
-    else
-        b = 0;
-    return b;
+    if (p_stPoint->xY < p_stMinPoint->xY)
+        return 0;
+    if (p_stPoint->xY > p_stMaxPoint->xY)
+        return 0;
+    if (p_stPoint->xZ < p_stMinPoint->xZ)
+        return 0;
+    if (p_stPoint->xZ > p_stMaxPoint->xZ)
+        return 0;
+    return 1;
 }
 
-inline void INT_M_vCopy(MTH3D_tdstVector_* d, MTH3D_tdstVector_* s)
+inline unsigned char INT_fn_bInXZRange(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint)
 {
-    int i;
-    for (i = 0; i < 3; i++)
-        ((int*)d)[i] = ((int*)s)[i];
+    if (p_stPoint->xX < p_stMinPoint->xX)
+        return 0;
+    if (p_stPoint->xX > p_stMaxPoint->xX)
+        return 0;
+    if (p_stPoint->xZ < p_stMinPoint->xZ)
+        return 0;
+    if (p_stPoint->xZ > p_stMaxPoint->xZ)
+        return 0;
+    return 1;
 }
+
+inline unsigned char INT_fn_bInXYRange(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint)
+{
+    if (p_stPoint->xX < p_stMinPoint->xX)
+        return 0;
+    if (p_stPoint->xX > p_stMaxPoint->xX)
+        return 0;
+    if (p_stPoint->xY < p_stMinPoint->xY)
+        return 0;
+    if (p_stPoint->xY > p_stMaxPoint->xY)
+        return 0;
+    return 1;
+}
+
+#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
 unsigned char INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, float* p_xT, MTH3D_tdstVector_* p_stHit, MTH3D_tdstVector_* p_stNormal)
 {
     unsigned int ulVertex2Test;
-    unsigned char ucIn;
     unsigned int ulVertex1Test;
 
     ulVertex1Test = INT_fn_ulGetPositionPointWithBox(p_stVertex1, p_stMinPoint, p_stMaxPoint);
@@ -449,9 +471,8 @@ unsigned char INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MT
         p_stHit->xX = p_stMinPoint->xX;
         p_stHit->xY = p_stVertex1->xY + p_stVect12->xY * *p_xT;
         p_stHit->xZ = p_stVertex1->xZ + p_stVect12->xZ * *p_xT;
-        ucIn = INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 1, 2);
-        if (ucIn) {
-            INT_M_vCopy(p_stNormal, &COL_g_a6_stBoxSidesNormal[0]);
+        if (INT_fn_bInYZRange(p_stHit, p_stMinPoint, p_stMaxPoint)) {
+            MTH3D_M_vCopyVector(p_stNormal, &COL_g_a6_stBoxSidesNormal[0]);
             return 1;
         }
     }
@@ -461,9 +482,8 @@ unsigned char INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MT
         p_stHit->xX = p_stMaxPoint->xX;
         p_stHit->xY = p_stVertex1->xY + p_stVect12->xY * *p_xT;
         p_stHit->xZ = p_stVertex1->xZ + p_stVect12->xZ * *p_xT;
-        ucIn = INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 1, 2);
-        if (ucIn) {
-            INT_M_vCopy(p_stNormal, &COL_g_a6_stBoxSidesNormal[1]);
+        if (INT_fn_bInYZRange(p_stHit, p_stMinPoint, p_stMaxPoint)) {
+            MTH3D_M_vCopyVector(p_stNormal, &COL_g_a6_stBoxSidesNormal[1]);
             return 1;
         }
     }
@@ -473,9 +493,8 @@ unsigned char INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MT
         p_stHit->xX = p_stVertex1->xX + p_stVect12->xX * *p_xT;
         p_stHit->xY = p_stMinPoint->xY;
         p_stHit->xZ = p_stVertex1->xZ + p_stVect12->xZ * *p_xT;
-        ucIn = INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 0, 2);
-        if (ucIn) {
-            INT_M_vCopy(p_stNormal, &COL_g_a6_stBoxSidesNormal[2]);
+        if (INT_fn_bInXZRange(p_stHit, p_stMinPoint, p_stMaxPoint)) {
+            MTH3D_M_vCopyVector(p_stNormal, &COL_g_a6_stBoxSidesNormal[2]);
             return 1;
         }
     }
@@ -485,9 +504,8 @@ unsigned char INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MT
         p_stHit->xX = p_stVertex1->xX + p_stVect12->xX * *p_xT;
         p_stHit->xY = p_stMaxPoint->xY;
         p_stHit->xZ = p_stVertex1->xZ + p_stVect12->xZ * *p_xT;
-        ucIn = INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 0, 2);
-        if (ucIn) {
-            INT_M_vCopy(p_stNormal, &COL_g_a6_stBoxSidesNormal[3]);
+        if (INT_fn_bInXZRange(p_stHit, p_stMinPoint, p_stMaxPoint)) {
+            MTH3D_M_vCopyVector(p_stNormal, &COL_g_a6_stBoxSidesNormal[3]);
             return 1;
         }
     }
@@ -497,9 +515,8 @@ unsigned char INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MT
         p_stHit->xX = p_stVertex1->xX + p_stVect12->xX * *p_xT;
         p_stHit->xY = p_stVertex1->xY + p_stVect12->xY * *p_xT;
         p_stHit->xZ = p_stMinPoint->xZ;
-        ucIn = INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 0, 1);
-        if (ucIn) {
-            INT_M_vCopy(p_stNormal, &COL_g_a6_stBoxSidesNormal[4]);
+        if (INT_fn_bInXYRange(p_stHit, p_stMinPoint, p_stMaxPoint)) {
+            MTH3D_M_vCopyVector(p_stNormal, &COL_g_a6_stBoxSidesNormal[4]);
             return 1;
         }
     }
@@ -509,9 +526,8 @@ unsigned char INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MT
         p_stHit->xX = p_stVertex1->xX + p_stVect12->xX * *p_xT;
         p_stHit->xY = p_stVertex1->xY + p_stVect12->xY * *p_xT;
         p_stHit->xZ = p_stMaxPoint->xZ;
-        ucIn = INT_M_bInBox2((float*)p_stHit, (float*)p_stMinPoint, (float*)p_stMaxPoint, 0, 1);
-        if (ucIn) {
-            INT_M_vCopy(p_stNormal, &COL_g_a6_stBoxSidesNormal[5]);
+        if (INT_fn_bInXYRange(p_stHit, p_stMinPoint, p_stMaxPoint)) {
+            MTH3D_M_vCopyVector(p_stNormal, &COL_g_a6_stBoxSidesNormal[5]);
             return 1;
         }
     }
@@ -1426,7 +1442,7 @@ unsigned char INT_fn_bIntersectSegmentWithSphere(MTH3D_tdstVector_* p_stVertex1,
 
     xB = MTH_xDot3R(p_stVect12->xX, stV1C.xX, p_stVect12->xY, stV1C.xY, p_stVect12->xZ, stV1C.xZ);
     xB += xB;
-    xC = MTH_xDot3MinusMul(stV1C.xX, stV1C.xX, stV1C.xY, stV1C.xY, stV1C.xZ, stV1C.xZ, xSphereRadius, xSphereRadius);
+    xC = MTH_xDot3R(stV1C.xX, stV1C.xX, stV1C.xY, stV1C.xY, stV1C.xZ, stV1C.xZ) - xSphereRadius * xSphereRadius;
 
     switch (INT_fn_xTrinomeResolution(xA, xB, xC, &xT1, &xT2))
     {

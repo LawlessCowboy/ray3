@@ -308,6 +308,24 @@ void COL_fn_vEnlargeSphereIfNecessary(COL_tdstGVForCollision_* p_stGV);
     asm { madda.s _y, _y }                 \
     asm { madd.s _result, _z, _z }
 
+/* The same helpers as inline functions taking float parameters: passing the
+   vector components straight in, then copying them to locals in z, y, x
+   order, gives retail's FPR assignment here. */
+inline float MTH_M_xSqrNorm(float _xX, float _xY, float _xZ)
+{
+    float _xResult;
+    asm { mula.s _xX, _xX }
+    asm { madda.s _xY, _xY }
+    asm { madd.s _xResult, _xZ, _xZ }
+    return _xResult;
+}
+inline float MTH_M_xSqrt(float _xA)
+{
+    float _xResult;
+    asm { sqrt.s _xResult, _xA }
+    return _xResult;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CsSphElt.c lines 134–164 */
 /* addr: 0x00252510  size: 208 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -342,7 +360,7 @@ void COL_fn_vEnlargeSphereIfNecessary(COL_tdstGVForCollision_* p_stGV)
     p_stGV->xSwapRadius = p_stGV->xDynamicRadius;
     *(int*)&p_stGV->stSwapDinST0Point.xX = *(int*)&p_stGV->stDinST0Point.xX; *(int*)&p_stGV->stSwapDinST0Point.xY = *(int*)&p_stGV->stDinST0Point.xY; *(int*)&p_stGV->stSwapDinST0Point.xZ = *(int*)&p_stGV->stDinST0Point.xZ;
 
-    xX = p_stGV->stDinST01Vector.xX; xY = p_stGV->stDinST01Vector.xY; xZ = p_stGV->stDinST01Vector.xZ; MTH_SQR3_TO(xSqrLength, xX, xY, xZ)
+    xSqrLength = MTH_M_xSqrNorm(p_stGV->stDinST01Vector.xX, p_stGV->stDinST01Vector.xY, p_stGV->stDinST01Vector.xZ); xZ = p_stGV->stDinST01Vector.xZ; xY = p_stGV->stDinST01Vector.xY; xX = p_stGV->stDinST01Vector.xX;
 
     if (xSqrLength < 0.001f)
     {
@@ -350,7 +368,7 @@ void COL_fn_vEnlargeSphereIfNecessary(COL_tdstGVForCollision_* p_stGV)
     }
     else
     {
-        MTH_SQRT_TO(xLength, xSqrLength)
+        xLength = MTH_M_xSqrt(xSqrLength);
         xNewRadius = (xLength + 2.0f * p_stGV->xDynamicRadius) / 2.0f;
         xY = 0.5f * xY;
         p_stGV->stDinST0Point.xX += 0.5f * xX; p_stGV->stDinST0Point.xY += xY; p_stGV->stDinST0Point.xZ += 0.5f * xZ;

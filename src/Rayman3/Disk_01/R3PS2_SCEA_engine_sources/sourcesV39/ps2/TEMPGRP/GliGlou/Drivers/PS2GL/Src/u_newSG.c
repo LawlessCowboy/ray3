@@ -204,9 +204,10 @@ void J_New_GetInterpolPointOnEdge(J_New_ParticleFace_* pFace, J_New_InterpolPoin
     else if (Edge == 2) { p1 = 2; p2 = 0; }
     else { p1 = 0; p2 = 1; }
 
-    pUV0 = &pFace->pUVs[0][0];
-    pUV1 = &pFace->pUVs[0][1];
-    A[1] = (U - pUV0[p1 * 2]) / (pUV0[p2 * 2] - pUV0[p1 * 2]);
+    /* Retail keeps the unfolded pUVs base (addiu a2,a0,0x60) and computes
+     * pUV1 after the VU0 block, as in J_GetInterpolPointOnEdge (jparticle.c);
+     * this matches under the 3.0.3 unfold build only. */
+    A[1] = (U - pFace->pUVs[p1][0]) / (pFace->pUVs[p2][0] - pFace->pUVs[p1][0]);
     A[0] = 1.0f - A[1];
     pPts1 = &pFace->pPoints[p1][0];
     pPts2 = &pFace->pPoints[p2][0];
@@ -233,6 +234,7 @@ void J_New_GetInterpolPointOnEdge(J_New_ParticleFace_* pFace, J_New_InterpolPoin
         sqc2 vf13, 0(pDstCol)
     }
 
+    pUV1 = &pFace->pUVs[0][1];
     pPoint->UVs[0] = U;
     pPoint->UVs[1] = pUV1[p1 * 2] * A[0] + pUV1[p2 * 2] * A[1];
 }

@@ -2497,6 +2497,7 @@ void BuildAllSDLs(void);
 void WaterFx_vInit(void);
 
 void TXT_vAfficheSimple(int stVpt, char *String, float x, float y, float z);
+void AGO3_DisplayTransitionMessage(int hVp);
 void PS2glInternalSetScreenCalebration(unsigned int target, unsigned int uiNewValue);
 void TR_Report(void);
 void GLI_vManageStuffForRasters(void);
@@ -3055,7 +3056,7 @@ void GLI_v_InformJustLoadedLevel(void)
 
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
-    PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+    PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, 0.0f - 1.0f, 1.0f);
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
 
@@ -3356,6 +3357,9 @@ void GLIPS2_vActualizeClock(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Retail stores the new fade value before the >= 1.0f compare (mov.s in the mtc1 hazard slot); MWCC emits that only at optimization level 4. */
+#pragma push
+#pragma optimization_level 4
 void GLI_vProcessColoredFade(void)
 {
     if (!g_InGameMenu2DActivated)
@@ -3371,13 +3375,13 @@ void GLI_vProcessColoredFade(void)
             {
                 PS2glMatrixMode(0x1701);
                 PS2glLoadIdentity();
-                PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+                PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, 0.0f - 1.0f, 1.0f);
                 PS2glMatrixMode(0x1700);
                 PS2glLoadIdentity();
                 GLI_DRV_vSetCommonGLRenderStates();
 
-                g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-                g_PS2glContext.nLightBits &= ~0x200; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; *(unsigned int*)g_PS2glContext.pnColorMatMasks &= ~1;
+                g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+                g_PS2glContext.nLightBits &= ~0x200; *(unsigned int*)g_PS2glContext.pnColorMatMasks &= ~1;
                 g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
                 g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
                 g_PS2glContext.nLightBits &= ~0x400;
@@ -3410,9 +3414,10 @@ void GLI_vProcessColoredFade(void)
     }
     if (g_p_stCurrentViewport)
     {
-        AGO3_DisplayTransitionMessage();
+        AGO3_DisplayTransitionMessage(g_p_stCurrentViewport);
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\Init_PS2GL.c lines 1760–2506 */
 /* addr: 0x002a63b0  size: 3280 bytes */

@@ -5194,6 +5194,9 @@ void AGO3_ScrollMatUV::Process(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Retail keeps the m_fSize swc1 before the compare and fills the mtc1 hazard slot with mov.s; MWCC emits that only at optimization level 4. */
+#pragma push
+#pragma optimization_level 4
 void AGO3_Chain::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_* p_stEndingPosition, GLI_tdstMaterial_* pMat1, float fLinkType)
 {
     float fSize;
@@ -5247,6 +5250,7 @@ void AGO3_Chain::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_
         m_fMainSize *= fInvSize;
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO3.cpp lines 2836–2852 */
 /* addr: 0x001f5160  size: 168 bytes */
@@ -5686,19 +5690,22 @@ void AGO3_HurricaneUpper::Process(void)
             }
             fPositionZ += 0.12f;
             ulSprite2 = ulSprite2 == 24 ? 0 : ulSprite2 + 1;
-            ulSprite2 = ulSprite2 == 25 ? 0 : ulSprite2;
+            if (ulSprite2 == 25)
+                ulSprite2 = 0;
             pSpriteData = &m_a_stSprite[ulSprite2];
             fPercentageUntilDeath -= 1.0f / 24.0f;
         }
         if (!ulDying && !(*pTime < 0.025f))
         {
+            /* A block-scoped index gives retail's t3/t4 register assignment for the shift loop. */
+            unsigned int ulIndex;
             *pTime -= 0.025f;
+
+            m_ulFirstSprite = ulIndex = (m_ulFirstSprite + 24) & 24;
+            pSpriteData = &m_a_stSprite[ulIndex];
             fMultiplier = fPercentageUntilTop - 1.0f;
-            fOneMinusMultiplier = 1.0f - fMultiplier;
-            ulSprite2 = (m_ulFirstSprite + 24) & 24;
-            m_ulFirstSprite = ulSprite2;
-            pSpriteData = &m_a_stSprite[ulSprite2];
-            pSpriteData->fSize = m_fMainSize * ((float)AGO3_C_HUShape[0] * fOneMinusMultiplier + (float)AGO3_C_HUShape[1] * fMultiplier);
+
+            pSpriteData->fSize = m_fMainSize * ((float)AGO3_C_HUShape[0] * (1.0f - fMultiplier) + (float)AGO3_C_HUShape[1] * fMultiplier);
             pSpriteData->fTransparency = 255.0f * fMultiplier;
             pSpriteData->fPositionZ = m_Position.xZ + 0.12f * fMultiplier;
             pInitialPos = m_a_stInitialPosition;
@@ -5707,9 +5714,10 @@ void AGO3_HurricaneUpper::Process(void)
             {
                 pSpriteData->pstInitialPosition = pInitialPos++;
                 pSpriteData->pstAdditionnalVector = pAdditionalVect++;
-                ulSprite2 = ulSprite2 == 24 ? 0 : ulSprite2 + 1;
-                ulSprite2 = ulSprite2 == 25 ? 0 : ulSprite2;
-                pSpriteData = &m_a_stSprite[ulSprite2];
+                ulIndex = ulIndex == 24 ? 0 : ulIndex + 1;
+                if (ulIndex == 25)
+                    ulIndex = 0;
+                pSpriteData = &m_a_stSprite[ulIndex];
             }
         }
         if (AGO_G_CurrentVU1Frame == 2)

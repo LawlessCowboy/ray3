@@ -1836,32 +1836,6 @@ void fn_vTestUnusedComport(void);
 void TFMT_vInitTextAfficheStructure(void);
 void GAM_MultiVP_fn_vInitMultiPlayerMode(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c lines 415–458 */
-/* addr: 0x00264f90  size: 184 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 415
- *   +0x0004 -> line 416
- *   +0x0008 -> line 415
- *   +0x0010 -> line 418
- *   +0x0018 -> line 425
- *   +0x0020 -> line 426
- *   +0x0028 -> line 429
- *   +0x0038 -> line 431
- *   +0x0048 -> line 432
- *   +0x0050 -> line 433
- *   +0x0058 -> line 435
- *   +0x0068 -> line 437
- *   +0x0070 -> line 438
- *   +0x0078 -> line 441
- *   +0x0080 -> line 447
- *   +0x0088 -> line 449
- *   +0x0090 -> line 452
- *   +0x0098 -> line 454
- *   +0x00a0 -> line 456
- *   +0x00a8 -> line 458
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vInitGameLoop(void)
 {
     unsigned char ucEngineMode;
@@ -1896,61 +1870,6 @@ void fn_vInitGameLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c lines 998–1122 */
-/* addr: 0x00264c10  size: 896 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 998
- *   +0x0004 -> line 1002
- *   +0x0008 -> line 998
- *   +0x000c -> line 1007
- *   +0x0010 -> line 998
- *   +0x0018 -> line 1002
- *   +0x001c -> line 1003
- *   +0x0024 -> line 1004
- *   +0x0028 -> line 1007
- *   +0x0030 -> line 1011
- *   +0x0038 -> line 1013
- *   +0x0040 -> line 1014
- *   +0x00b8 -> line 1017
- *   +0x00c0 -> line 1019
- *   +0x00d8 -> line 1020
- *   +0x0110 -> line 1021
- *   +0x0120 -> line 1023
- *   +0x0128 -> line 1025
- *   +0x0140 -> line 1026
- *   +0x0148 -> line 1027
- *   +0x0158 -> line 1032
- *   +0x0180 -> line 1034
- *   +0x0188 -> line 1036
- *   +0x01a4 -> line 1042
- *   +0x01b8 -> line 1044
- *   +0x01cc -> line 1046
- *   +0x01d4 -> line 1047
- *   +0x01dc -> line 1052
- *   +0x01e4 -> line 1053
- *   +0x01ec -> line 1056
- *   +0x01f4 -> line 1057
- *   +0x01fc -> line 1059
- *   +0x020c -> line 1062
- *   +0x0214 -> line 1064
- *   +0x0260 -> line 1071
- *   +0x0270 -> line 1073
- *   +0x02bc -> line 1080
- *   +0x02c0 -> line 1091
- *   +0x02c4 -> line 1080
- *   +0x02c8 -> line 1085
- *   +0x02e4 -> line 1092
- *   +0x02ec -> line 1096
- *   +0x0304 -> line 1106
- *   +0x0324 -> line 1108
- *   +0x0330 -> line 1109
- *   +0x034c -> line 1112
- *   +0x0354 -> line 1114
- *   +0x035c -> line 1116
- *   +0x036c -> line 1122
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vInitDeadLoop(void)
 {
     int i;
@@ -2029,17 +1948,6 @@ void fn_vInitDeadLoop(void)
     CAM_fn_vAssignCameraToAViewport(4, g_stEngineStructure.h_StdCamCaracter);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c lines 1136–1152 */
-/* addr: 0x00264be0  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1136
- *   +0x0008 -> line 1144
- *   +0x0010 -> line 1146
- *   +0x0018 -> line 1147
- *   +0x0020 -> line 1152
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vDesInitDeadLoop(void)
 {
     fn_vDestructAllFatherSonLinks();
@@ -2047,64 +1955,6 @@ void fn_vDesInitDeadLoop(void)
     AGO_vInit();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c lines 1235–1364 */
-/* addr: 0x002648b0  size: 808 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1235
- *   +0x0004 -> line 1243
- *   +0x0008 -> line 1235
- *   +0x0010 -> line 1243
- *   +0x0028 -> line 1246
- *   +0x0030 -> line 1249
- *   +0x0038 -> line 1254
- *   +0x0040 -> line 1257
- *   +0x0048 -> line 1259
- *   +0x0054 -> line 1260
- *   +0x0060 -> line 1261
- *   +0x0064 -> line 1262
- *   +0x006c -> line 1263
- *   +0x0074 -> line 1264
- *   +0x007c -> line 1265
- *   +0x0084 -> line 1267
- *   +0x00f8 -> line 1270
- *   +0x0100 -> line 1272
- *   +0x0118 -> line 1273
- *   +0x0150 -> line 1274
- *   +0x0160 -> line 1276
- *   +0x0168 -> line 1278
- *   +0x0180 -> line 1279
- *   +0x0188 -> line 1280
- *   +0x0198 -> line 1282
- *   +0x01a0 -> line 1287
- *   +0x01c8 -> line 1291
- *   +0x01d0 -> line 1293
- *   +0x01dc -> line 1295
- *   +0x01e8 -> line 1296
- *   +0x0204 -> line 1299
- *   +0x020c -> line 1303
- *   +0x0214 -> line 1310
- *   +0x0218 -> line 1313
- *   +0x021c -> line 1310
- *   +0x0234 -> line 1316
- *   +0x023c -> line 1318
- *   +0x0244 -> line 1324
- *   +0x024c -> line 1337
- *   +0x0290 -> line 1339
- *   +0x0298 -> line 1340
- *   +0x02a4 -> line 1342
- *   +0x02ac -> line 1343
- *   +0x02b8 -> line 1347
- *   +0x02c0 -> line 1349
- *   +0x02cc -> line 1353
- *   +0x02dc -> line 1354
- *   +0x02ec -> line 1355
- *   +0x02fc -> line 1358
- *   +0x0304 -> line 1360
- *   +0x030c -> line 1361
- *   +0x0314 -> line 1364
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vReinitTheMap(void)
 {
     unsigned char uc_ViewPortIndex;
@@ -2182,22 +2032,6 @@ void fn_vReinitTheMap(void)
     GLI_fn_vInitInstantFadeIn(4);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c lines 1378–1387 */
-/* addr: 0x002647e0  size: 208 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1378
- *   +0x0004 -> line 1382
- *   +0x0008 -> line 1378
- *   +0x000c -> line 1382
- *   +0x0010 -> line 1378
- *   +0x001c -> line 1382
- *   +0x0028 -> line 1383
- *   +0x0034 -> line 1385
- *   +0x00a8 -> line 1386
- *   +0x00b8 -> line 1387
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject_* hSuperObject)
 {
@@ -2209,21 +2043,12 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject_* hSuperObject)
 }
 #pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c lines 1418–1419 */
-/* addr: 0x002647d0  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1418
- *   +0x0004 -> line 1419
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char EngineIsFrozen(void)
 {
     return g_stEngineStructure.bEngineFrozen;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c lines 13–114 */
-/* addr: 0x00262c30  size: 760 bytes */
 inline void MTH3D_M_vAddVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
     VectDest->xX = VectA->xX + VectB->xX; VectDest->xY = VectA->xY + VectB->xY; VectDest->xZ = VectA->xZ + VectB->xZ;
@@ -2234,62 +2059,6 @@ inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* V
     VectDest->xX = VectA->xX - VectB->xX; VectDest->xY = VectA->xY - VectB->xY; VectDest->xZ = VectA->xZ - VectB->xZ;
 }
 
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 13
- *   +0x0030 -> line 21
- *   +0x003c -> line 24
- *   +0x004c -> line 27
- *   +0x005c -> line 30
- *   +0x0060 -> line 31
- *   +0x0068 -> line 36
- *   +0x00a4 -> line 40
- *   +0x00ac -> line 43
- *   +0x00b0 -> line 44
- *   +0x00b8 -> line 47
- *   +0x00bc -> line 48
- *   +0x00c4 -> line 51
- *   +0x00c8 -> line 52
- *   +0x00d0 -> line 55
- *   +0x00d4 -> line 56
- *   +0x00dc -> line 59
- *   +0x00e0 -> line 64
- *   +0x00f4 -> line 71
- *   +0x00f8 -> line 74
- *   +0x0100 -> line 85
- *   +0x0104 -> line 74
- *   +0x0108 -> line 85
- *   +0x0110 -> line 87
- *   +0x016c -> line 88
- *   +0x0170 -> line 87
- *   +0x0178 -> line 88
- *   +0x0180 -> line 87
- *   +0x0190 -> line 88
- *   +0x0198 -> line 90
- *   +0x019c -> line 93
- *   +0x01ac -> line 94
- *   +0x01b4 -> line 97
- *   +0x01c8 -> line 90
- *   +0x01cc -> line 97
- *   +0x01d0 -> line 90
- *   +0x01d4 -> line 93
- *   +0x01d8 -> line 97
- *   +0x01dc -> line 90
- *   +0x01e0 -> line 93
- *   +0x01e4 -> line 90
- *   +0x01ec -> line 91
- *   +0x0200 -> line 93
- *   +0x0220 -> line 94
- *   +0x0244 -> line 95
- *   +0x0270 -> line 97
- *   +0x0278 -> line 100
- *   +0x0284 -> line 103
- *   +0x02a4 -> line 107
- *   +0x02b4 -> line 109
- *   +0x02c0 -> line 111
- *   +0x02d0 -> line 114
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tdstVector_* p_stVector, unsigned int ulObstacleType, int ulMTIndex)
 {
     MTH4D_tdstVector_* pMat;

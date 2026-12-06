@@ -154,42 +154,6 @@ extern "C" void GLI_vGetVertexPointersFromSDCStructureForSinus(SDC_VertexArrays_
  * middle parameters were dropped by the debug extractor, so the recovered
  * "float ** pVOrg[4]" parameters are plain "float **" pointers. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLUtils.cpp lines 91–153 */
-/* addr: 0x002db230  size: 356 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 91
- *   +0x0008 -> line 94
- *   +0x000c -> line 91
- *   +0x0010 -> line 94
- *   +0x0014 -> line 96
- *   +0x0030 -> line 99
- *   +0x0034 -> line 100
- *   +0x0038 -> line 102
- *   +0x0040 -> line 105
- *   +0x0054 -> line 107
- *   +0x005c -> line 115
- *   +0x0060 -> line 117
- *   +0x0064 -> line 119
- *   +0x0070 -> line 121
- *   +0x0090 -> line 122
- *   +0x00a0 -> line 125
- *   +0x00a8 -> line 127
- *   +0x00b8 -> line 129
- *   +0x00e8 -> line 133
- *   +0x00f0 -> line 136
- *   +0x00f8 -> line 138
- *   +0x00fc -> line 140
- *   +0x0100 -> line 141
- *   +0x0110 -> line 142
- *   +0x0118 -> line 143
- *   +0x011c -> line 145
- *   +0x0130 -> line 146
- *   +0x0144 -> line 147
- *   +0x0154 -> line 149
- *   +0x015c -> line 153
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void GLI_vGetVertexPointersFromSDCStructureForSinus(SDC_VertexArrays_* pSDC, unsigned int iElement, float ** pVOrg[4], float** pVTSinus)
 {
@@ -256,24 +220,6 @@ void GLI_vGetVertexPointersFromSDCStructureForSinus(SDC_VertexArrays_* pSDC, uns
     *pVTSinus = (float*)(pVA + NbVerticesAlignedUVs * NbStages);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLUtils.cpp lines 167–189 */
-/* addr: 0x002db1f0  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 167
- *   +0x0004 -> line 172
- *   +0x0008 -> line 167
- *   +0x000c -> line 172
- *   +0x0010 -> line 167
- *   +0x0018 -> line 172
- *   +0x001c -> line 167
- *   +0x0020 -> line 175
- *   +0x0024 -> line 167
- *   +0x0028 -> line 177
- *   +0x0030 -> line 186
- *   +0x0038 -> line 189
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vGetVertexPointersFromSDCStructureSpriteGens(SDC_VertexArrays_* pSDC, unsigned int iElement, float ** pVOrg, float ** pUV1, float ** pUnused1, float ** pUnused2, float ** pNormals)
 {
     float (*pVA)[4];
@@ -287,17 +233,6 @@ void GLI_vGetVertexPointersFromSDCStructureSpriteGens(SDC_VertexArrays_* pSDC, u
     pNormals[0] = (float*)pVA;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLUtils.cpp lines 17–19 */
-/* addr: 0x002db1a0  size: 72 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 17
- *   +0x0004 -> line 18
- *   +0x0008 -> line 17
- *   +0x000c -> line 18
- *   +0x0038 -> line 19
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int SDL_GetNew(void)
 {
     return (unsigned int)new C_Sdl;

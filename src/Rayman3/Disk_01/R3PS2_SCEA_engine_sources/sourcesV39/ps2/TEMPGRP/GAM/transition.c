@@ -1480,117 +1480,47 @@ extern void PS2_fn_vFlipThreadsPriority(void);
 
 extern void fn_vMicroInit(tdstEngineObject_*, tdeObjectTreeInit_);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 80–80 */
-/* addr: 0x0028db30  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 80
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void fn_vSetDoTransition(unsigned char bValue)
 {
     g_bDoTransition = bValue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 92–92 */
-/* addr: 0x0028db20  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 92
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStopTransition(void)
 {
     g_bTransitionIsRunning = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 104–104 */
-/* addr: 0x0028db10  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 104
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bIsLoadInProgress(void)
 {
     return g_bLoadInProgress;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 111–111 */
-/* addr: 0x0028db00  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 111
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bIsTransitionInProgress(void)
 {
     return g_bTransitionInProgress;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 125–125 */
-/* addr: 0x0028daf0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 125
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bLevelHasTransitionMemory(void)
 {
     return g_bLevelHasTransitionMemory;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 130–130 */
-/* addr: 0x0028dae0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 130
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vSetLevelHasTransitionMemory(unsigned char bValue)
 {
     g_bLevelHasTransitionMemory = bValue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 137–137 */
-/* addr: 0x0028dad0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 137
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bLevelHadTransitionMemory(void)
 {
     return g_bLevelHadTransitionMemory;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 161–161 */
-/* addr: 0x0028dac0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 161
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bScriptTransitionDeallocationCondition(void)
 {
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 186–195 */
-/* addr: 0x0028d7d0  size: 60 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 186
- *   +0x0004 -> line 189
- *   +0x0008 -> line 186
- *   +0x000c -> line 189
- *   +0x0018 -> line 190
- *   +0x001c -> line 191
- *   +0x0028 -> line 192
- *   +0x0030 -> line 195
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vPlugMicroOnSO(HIE_tdstSuperObject_* hSO)
 {
     tdstEngineObject_* pEO;
@@ -1626,30 +1556,6 @@ inline void TRA_vChangeFather(HIE_tdstSuperObject_* hFather, HIE_tdstSuperObject
     
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 201–244 */
-/* addr: 0x0028d4f0  size: 728 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 201
- *   +0x0004 -> line 207
- *   +0x0008 -> line 201
- *   +0x0014 -> line 207
- *   +0x001c -> line 208
- *   +0x0020 -> line 207
- *   +0x0024 -> line 233
- *   +0x0028 -> line 210
- *   +0x0030 -> line 213
- *   +0x0034 -> line 214
- *   +0x0038 -> line 215
- *   +0x003c -> line 233
- *   +0x0048 -> line 237
- *   +0x0064 -> line 240
- *   +0x007c -> line 241
- *   +0x0140 -> line 242
- *   +0x0204 -> line 243
- *   +0x02c4 -> line 244
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vInitTransitionHierarchy(void)
 {
     HIE_tdstSuperObject_* hActualWorld; /* permuter: a local alias for the third TRA_vChangeFather argument matches the register allocation */
@@ -1671,21 +1577,6 @@ void fn_vInitTransitionHierarchy(void)
     TRA_vChangeFather(hActualWorld, hTransitionSectorSO);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 331–341 */
-/* addr: 0x0028d4a0  size: 80 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 331
- *   +0x0004 -> line 332
- *   +0x0008 -> line 331
- *   +0x000c -> line 332
- *   +0x0010 -> line 333
- *   +0x0014 -> line 334
- *   +0x0018 -> line 337
- *   +0x001c -> line 340
- *   +0x0044 -> line 341
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vBeginTransition(void)
 {
     g_bTransitionInProgress = 1;
@@ -1695,46 +1586,6 @@ void fn_vBeginTransition(void)
     g_bLoadingIsFinished = 0; ucCurrentNormalMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualNormalMemoryBlockUsed(); ucCurrentTempMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualTempMemoryBlockUsed(); PS2_fn_vLeaveGLCriticalSection(); PS2_fn_vTriggerTransitionOn(); PS2_fn_vFlipThreadsPriority();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 368–473 */
-/* addr: 0x0028d250  size: 588 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 368
- *   +0x0010 -> line 374
- *   +0x0014 -> line 376
- *   +0x001c -> line 406
- *   +0x0038 -> line 414
- *   +0x0040 -> line 418
- *   +0x0048 -> line 421
- *   +0x0060 -> line 423
- *   +0x0070 -> line 426
- *   +0x0080 -> line 427
- *   +0x0090 -> line 428
- *   +0x00a0 -> line 429
- *   +0x00c8 -> line 430
- *   +0x0198 -> line 433
- *   +0x01b0 -> line 440
- *   +0x01b4 -> line 434
- *   +0x01b8 -> line 435
- *   +0x01bc -> line 436
- *   +0x01c0 -> line 437
- *   +0x01c4 -> line 440
- *   +0x01c8 -> line 434
- *   +0x01cc -> line 435
- *   +0x01d0 -> line 436
- *   +0x01d4 -> line 441
- *   +0x01dc -> line 443
- *   +0x01f0 -> line 446
- *   +0x01f8 -> line 449
- *   +0x0200 -> line 461
- *   +0x0218 -> line 462
- *   +0x0220 -> line 463
- *   +0x0228 -> line 464
- *   +0x022c -> line 463
- *   +0x0230 -> line 464
- *   +0x0238 -> line 473
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vEndTransition(void)
 {
     tdstGraphChainedListNode_* p_GraphChainedListNode;
@@ -1775,42 +1626,16 @@ void fn_vEndTransition(void)
     g_stEngineStructure.stCineManager = (CINE_Manager_*)g_stNewCineManager;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 482–482 */
-/* addr: 0x0028d240  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 482
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_lGetTransitionBloc(void)
 {
     return g_lTransitionBloc;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 487–487 */
-/* addr: 0x0028d230  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 487
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vSetTransitionBloc(int lBloc)
 {
     g_lTransitionBloc = lBloc;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 504–519 */
-/* addr: 0x0028d1e0  size: 80 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 504
- *   +0x000c -> line 507
- *   +0x0014 -> line 514
- *   +0x0028 -> line 515
- *   +0x0038 -> line 517
- *   +0x0040 -> line 519
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vPushAllocModeAccordingToEngineObject(tdstEngineObject_* p_stObject)
 {
     GAM_eLoadingMode eCurrentMode;
@@ -1821,17 +1646,6 @@ void fn_vPushAllocModeAccordingToEngineObject(tdstEngineObject_* p_stObject)
         GAM_fn_vPushAllocMode(eCurrentMode);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 522–527 */
-/* addr: 0x0028d150  size: 132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 522
- *   +0x0008 -> line 523
- *   +0x0010 -> line 524
- *   +0x0020 -> line 526
- *   +0x0074 -> line 527
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vPushAllocModeAccordingToObject(void* _p_stSuperObject)
 {
     if (_p_stSuperObject == 0)
@@ -1841,13 +1655,6 @@ void fn_vPushAllocModeAccordingToObject(void* _p_stSuperObject)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c lines 101–101 */
-/* addr: 0x0028d140  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 101
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vBbInit(void)
 {
 }

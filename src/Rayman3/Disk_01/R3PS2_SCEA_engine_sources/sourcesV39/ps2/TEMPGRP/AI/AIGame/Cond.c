@@ -3340,6 +3340,11 @@ tdstNodeInterpret_* fn_p_stSwapNextParameter(tdstNodeInterpret_* p_stTree);
 unsigned char fn_bIsCharacterTWODetectedByCharacterOne(HIE_tdstSuperObject_* _hCharacterONE, HIE_tdstSuperObject_* _hCharacterTWO);
 unsigned char fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, HIE_tdstSuperObject_* _hCharacterTWO);
 unsigned char fn_ucAtLeastOnePersoInZdd(HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, short xZoneId);
+void GMT_fn_vResetEntireMask(unsigned short* p_xMask);
+unsigned char fn_ucAtLeastOnePersoInZde(HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, short xZoneId, unsigned short xMask);
+unsigned char fn_bThisZdeFromOneVsThisZdeFromTwo(HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacterForONE, unsigned char _ucChannelNumberForONE, HIE_tdstSuperObject_* _hCharacterTWO, unsigned char _ucModuleOrCharacterForTWO, unsigned char _ucChannelNumberForTWO);
+unsigned char fn_bThisZdeFromOneVsAllZdeFromTwo(HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, HIE_tdstSuperObject_* _hCharacterTWO, unsigned short _wMaterialMask);
+unsigned char fn_bThisTypeFromOneVsThisTypeFromTwo(HIE_tdstSuperObject_* _hCharacterONE, unsigned short _wMaterialMaskOfONE, HIE_tdstSuperObject_* _hCharacterTWO, unsigned short _wMaterialMaskOfTWO);
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 unsigned char IPT_fn_bIsValidated(IPT_tdstEntryElement_* _hEntryElement);
 unsigned char IPT_fn_bIsJustValidated(IPT_tdstEntryElement_* _hEntryElement);
@@ -3422,69 +3427,6 @@ static inline unsigned char fn_bIsTypeOfGMTCollide(HIE_tdstSuperObject_* p_Super
 #pragma opt_lifetimes reset
 #pragma opt_strength_reduction reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 115–242 */
-/* addr: 0x002111b0  size: 888 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 115
- *   +0x0004 -> line 116
- *   +0x0008 -> line 115
- *   +0x000c -> line 116
- *   +0x0010 -> line 115
- *   +0x0014 -> line 116
- *   +0x0018 -> line 115
- *   +0x0024 -> line 116
- *   +0x0040 -> line 117
- *   +0x0044 -> line 121
- *   +0x005c -> line 124
- *   +0x0060 -> line 125
- *   +0x006c -> line 127
- *   +0x0078 -> line 131
- *   +0x007c -> line 132
- *   +0x0084 -> line 133
- *   +0x008c -> line 135
- *   +0x00a8 -> line 138
- *   +0x010c -> line 139
- *   +0x0114 -> line 142
- *   +0x0180 -> line 152
- *   +0x0188 -> line 157
- *   +0x01b0 -> line 160
- *   +0x01c0 -> line 161
- *   +0x01c8 -> line 164
- *   +0x01d8 -> line 165
- *   +0x01e0 -> line 168
- *   +0x01ec -> line 169
- *   +0x01f4 -> line 172
- *   +0x0200 -> line 173
- *   +0x0208 -> line 176
- *   +0x0218 -> line 177
- *   +0x0220 -> line 180
- *   +0x0230 -> line 181
- *   +0x0238 -> line 187
- *   +0x023c -> line 190
- *   +0x0244 -> line 196
- *   +0x024c -> line 198
- *   +0x0264 -> line 199
- *   +0x0268 -> line 200
- *   +0x0270 -> line 203
- *   +0x0274 -> line 204
- *   +0x028c -> line 208
- *   +0x02b4 -> line 211
- *   +0x02c8 -> line 212
- *   +0x02d0 -> line 215
- *   +0x02e4 -> line 216
- *   +0x02ec -> line 219
- *   +0x0300 -> line 220
- *   +0x0308 -> line 223
- *   +0x031c -> line 224
- *   +0x0324 -> line 227
- *   +0x0338 -> line 228
- *   +0x0340 -> line 231
- *   +0x0354 -> line 232
- *   +0x035c -> line 238
- *   +0x0360 -> line 242
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 tdstNodeInterpret_* fn_p_stComparisonCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
@@ -3579,45 +3521,6 @@ tdstNodeInterpret_* fn_p_stComparisonCondition(HIE_tdstSuperObject_* p_SuperObjP
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 249–339 */
-/* addr: 0x00211020  size: 392 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 249
- *   +0x001c -> line 251
- *   +0x0020 -> line 254
- *   +0x0028 -> line 255
- *   +0x002c -> line 257
- *   +0x0030 -> line 254
- *   +0x0034 -> line 257
- *   +0x0060 -> line 260
- *   +0x006c -> line 263
- *   +0x0078 -> line 265
- *   +0x0080 -> line 266
- *   +0x0088 -> line 270
- *   +0x0094 -> line 271
- *   +0x00a8 -> line 276
- *   +0x00b0 -> line 280
- *   +0x00bc -> line 281
- *   +0x00c4 -> line 283
- *   +0x00cc -> line 287
- *   +0x00d8 -> line 291
- *   +0x00e4 -> line 293
- *   +0x00ec -> line 294
- *   +0x00f4 -> line 298
- *   +0x0100 -> line 299
- *   +0x0114 -> line 304
- *   +0x011c -> line 308
- *   +0x0128 -> line 309
- *   +0x0130 -> line 311
- *   +0x0138 -> line 315
- *   +0x0144 -> line 316
- *   +0x014c -> line 322
- *   +0x0150 -> line 323
- *   +0x015c -> line 324
- *   +0x0170 -> line 339
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 tdstNodeInterpret_* fn_p_stBooleanCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
@@ -3677,63 +3580,6 @@ tdstNodeInterpret_* fn_p_stBooleanCondition(HIE_tdstSuperObject_* p_SuperObjPers
 #pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 346–442 */
-/* addr: 0x00210d90  size: 652 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 346
- *   +0x0004 -> line 352
- *   +0x0008 -> line 346
- *   +0x0024 -> line 348
- *   +0x0028 -> line 352
- *   +0x008c -> line 357
- *   +0x0094 -> line 359
- *   +0x00a8 -> line 360
- *   +0x00b0 -> line 366
- *   +0x00b8 -> line 368
- *   +0x00cc -> line 369
- *   +0x00d4 -> line 375
- *   +0x00dc -> line 377
- *   +0x00f0 -> line 378
- *   +0x00f8 -> line 384
- *   +0x0100 -> line 386
- *   +0x0114 -> line 387
- *   +0x011c -> line 391
- *   +0x0124 -> line 392
- *   +0x0128 -> line 393
- *   +0x0138 -> line 394
- *   +0x0144 -> line 395
- *   +0x0148 -> line 396
- *   +0x0158 -> line 397
- *   +0x0168 -> line 398
- *   +0x0170 -> line 402
- *   +0x0178 -> line 403
- *   +0x017c -> line 404
- *   +0x018c -> line 405
- *   +0x0198 -> line 406
- *   +0x019c -> line 407
- *   +0x01ac -> line 408
- *   +0x01bc -> line 409
- *   +0x01c4 -> line 413
- *   +0x01cc -> line 414
- *   +0x01d0 -> line 415
- *   +0x01e0 -> line 416
- *   +0x01ec -> line 417
- *   +0x01f0 -> line 418
- *   +0x0200 -> line 419
- *   +0x0210 -> line 420
- *   +0x0218 -> line 424
- *   +0x0220 -> line 425
- *   +0x0224 -> line 426
- *   +0x0234 -> line 427
- *   +0x0240 -> line 428
- *   +0x0244 -> line 429
- *   +0x0254 -> line 430
- *   +0x0264 -> line 431
- *   +0x026c -> line 441
- *   +0x0270 -> line 442
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stButtonCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     unsigned char ucButtonNumber;
@@ -3809,41 +3655,6 @@ tdstNodeInterpret_* fn_p_stButtonCondition(HIE_tdstSuperObject_* p_SuperObjPerso
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 449–535 */
-/* addr: 0x00210c00  size: 400 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 449
- *   +0x0024 -> line 453
- *   +0x0028 -> line 456
- *   +0x0034 -> line 457
- *   +0x0040 -> line 459
- *   +0x0048 -> line 457
- *   +0x004c -> line 459
- *   +0x0054 -> line 461
- *   +0x0090 -> line 470
- *   +0x00a0 -> line 473
- *   +0x00a4 -> line 470
- *   +0x00a8 -> line 471
- *   +0x00ac -> line 473
- *   +0x00bc -> line 474
- *   +0x00c8 -> line 486
- *   +0x00d0 -> line 487
- *   +0x00ec -> line 489
- *   +0x00f0 -> line 491
- *   +0x00f8 -> line 497
- *   +0x0104 -> line 498
- *   +0x0114 -> line 499
- *   +0x0128 -> line 501
- *   +0x012c -> line 503
- *   +0x0134 -> line 513
- *   +0x0148 -> line 517
- *   +0x0150 -> line 518
- *   +0x0168 -> line 520
- *   +0x016c -> line 522
- *   +0x0170 -> line 535
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stZDDCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstGetSetParam_ stParam;
@@ -3891,169 +3702,144 @@ tdstNodeInterpret_* fn_p_stZDDCondition(HIE_tdstSuperObject_* p_SuperObjPerso, t
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 542–746 */
-/* addr: 0x002107b0  size: 1104 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 542
- *   +0x001c -> line 545
- *   +0x0020 -> line 542
- *   +0x0034 -> line 546
- *   +0x0038 -> line 548
- *   +0x0064 -> line 564
- *   +0x0074 -> line 565
- *   +0x0080 -> line 567
- *   +0x0088 -> line 565
- *   +0x008c -> line 567
- *   +0x0094 -> line 568
- *   +0x0098 -> line 570
- *   +0x00ac -> line 571
- *   +0x00b8 -> line 573
- *   +0x00c0 -> line 571
- *   +0x00c4 -> line 573
- *   +0x00d0 -> line 576
- *   +0x00dc -> line 580
- *   +0x00e4 -> line 582
- *   +0x00f0 -> line 586
- *   +0x00f8 -> line 587
- *   +0x0100 -> line 591
- *   +0x0108 -> line 592
- *   +0x0114 -> line 594
- *   +0x0118 -> line 595
- *   +0x011c -> line 598
- *   +0x012c -> line 599
- *   +0x014c -> line 601
- *   +0x0150 -> line 603
- *   +0x0158 -> line 617
- *   +0x0168 -> line 618
- *   +0x0174 -> line 620
- *   +0x017c -> line 618
- *   +0x0180 -> line 620
- *   +0x0188 -> line 621
- *   +0x018c -> line 623
- *   +0x01a0 -> line 624
- *   +0x01ac -> line 626
- *   +0x01b4 -> line 624
- *   +0x01b8 -> line 626
- *   +0x01c4 -> line 629
- *   +0x01d0 -> line 632
- *   +0x01d8 -> line 634
- *   +0x01e4 -> line 636
- *   +0x01e8 -> line 639
- *   +0x01f8 -> line 640
- *   +0x0214 -> line 642
- *   +0x0218 -> line 644
- *   +0x0220 -> line 661
- *   +0x0228 -> line 662
- *   +0x0230 -> line 664
- *   +0x0244 -> line 665
- *   +0x0250 -> line 667
- *   +0x0258 -> line 665
- *   +0x025c -> line 667
- *   +0x0268 -> line 668
- *   +0x0274 -> line 670
- *   +0x0280 -> line 671
- *   +0x0288 -> line 673
- *   +0x0294 -> line 675
- *   +0x02a0 -> line 677
- *   +0x02a8 -> line 675
- *   +0x02ac -> line 677
- *   +0x02b8 -> line 678
- *   +0x02bc -> line 679
- *   +0x02c4 -> line 682
- *   +0x02cc -> line 684
- *   +0x02d0 -> line 686
- *   +0x02e8 -> line 687
- *   +0x02f4 -> line 688
- *   +0x02fc -> line 690
- *   +0x0308 -> line 692
- *   +0x030c -> line 694
- *   +0x0324 -> line 695
- *   +0x0330 -> line 697
- *   +0x0338 -> line 695
- *   +0x033c -> line 697
- *   +0x0348 -> line 698
- *   +0x0350 -> line 702
- *   +0x0360 -> line 703
- *   +0x0380 -> line 705
- *   +0x0384 -> line 707
- *   +0x038c -> line 716
- *   +0x03a0 -> line 720
- *   +0x03b4 -> line 721
- *   +0x03c0 -> line 723
- *   +0x03c4 -> line 721
- *   +0x03c8 -> line 723
- *   +0x03d4 -> line 724
- *   +0x03d8 -> line 726
- *   +0x03e8 -> line 727
- *   +0x03ec -> line 729
- *   +0x03f4 -> line 730
- *   +0x0410 -> line 732
- *   +0x0414 -> line 734
- *   +0x041c -> line 744
- *   +0x0420 -> line 745
- *   +0x0424 -> line 746
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stZDECondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
-    unsigned short xMask;
-    unsigned char ucChannelNumber;
-    unsigned char ucModuleOrCharacter;
-    unsigned short xMask2;
-    unsigned short xMask1;
-    unsigned char ucModuleOrCharacter2;
-    unsigned char ucModuleOrCharacter1;
-    unsigned char ucChannelNumber2;
-    unsigned char ucChannelNumber1;
-    tdeCondId_ eCondId;
-    HIE_tdstSuperObject_* hCharacter2;
-    HIE_tdstSuperObject_* hCharacter1;
     tdstGetSetParam_ stParam;
-    /* TODO: decompile from asm/... */
+    HIE_tdstSuperObject_* hCharacter1 = NULL;
+    HIE_tdstSuperObject_* hCharacter2 = NULL;
+    tdeCondId_ eCondId = p_stTree[-1].uDummy.uId.eCondId;
+
+    switch (eCondId) {
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+        {
+            unsigned char ucChannelNumber1, ucChannelNumber2;
+            unsigned char ucModuleOrCharacter1 = 0, ucModuleOrCharacter2 = 0;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            ucChannelNumber1 = stParam.uDummy.uParam.ucValue;
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            ucChannelNumber2 = stParam.uDummy.uParam.ucValue;
+
+            if (eCondId == 15) {
+                ucModuleOrCharacter1 = 0;
+                ucModuleOrCharacter2 = 0;
+            } else if (eCondId == 16) {
+                ucModuleOrCharacter1 = 1;
+                ucModuleOrCharacter2 = 0;
+            } else if (eCondId == 17) {
+                ucModuleOrCharacter1 = 0;
+                ucModuleOrCharacter2 = 1;
+            } else if (eCondId == 18) {
+                ucModuleOrCharacter1 = 1;
+                ucModuleOrCharacter2 = 1;
+            }
+
+            if (hCharacter1 != NULL && hCharacter2 != NULL)
+                *p_lValue = fn_bThisZdeFromOneVsThisZdeFromTwo(hCharacter1, ucModuleOrCharacter1, ucChannelNumber1, hCharacter2, ucModuleOrCharacter2, ucChannelNumber2);
+            else
+                *p_lValue = 0;
+        }
+        return p_stTree;
+    case 19:
+    case 20:
+        {
+            unsigned char ucChannelNumber;
+            unsigned char ucModuleOrCharacter = 0;
+            unsigned short xMask;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            ucChannelNumber = stParam.uDummy.uParam.ucValue;
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            xMask = stParam.uDummy.uParam.xMask;
+
+            if (eCondId == 19) {
+                ucModuleOrCharacter = 0;
+            } else if (eCondId == 20) {
+                ucModuleOrCharacter = 1;
+            }
+            if (hCharacter1 != NULL && hCharacter2 != NULL)
+                *p_lValue = fn_bThisZdeFromOneVsAllZdeFromTwo(hCharacter1, ucModuleOrCharacter, ucChannelNumber, hCharacter2, xMask);
+            else
+                *p_lValue = 0;
+        }
+        return p_stTree;
+    case 21:
+    case 23:
+    case 22:
+    case 24:
+        {
+            unsigned short xMask1;
+            unsigned short xMask2;
+
+            GMT_fn_vResetEntireMask(&xMask1);
+            GMT_fn_vResetEntireMask(&xMask2);
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            if (eCondId == 22) {
+                hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            } else if (eCondId == 24) {
+                hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                xMask2 = stParam.uDummy.uParam.xMask;
+            } else if (eCondId == 23) {
+                xMask1 = stParam.uDummy.uParam.xMask;
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            } else if (eCondId == 21) {
+                xMask1 = stParam.uDummy.uParam.xMask;
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                xMask2 = stParam.uDummy.uParam.xMask;
+            }
+
+            if (hCharacter1 != NULL && hCharacter2 != NULL)
+                *p_lValue = fn_bThisTypeFromOneVsThisTypeFromTwo(hCharacter1, xMask1, hCharacter2, xMask2);
+            else
+                *p_lValue = 0;
+        }
+        return p_stTree;
+    case 25:
+    case 26:
+        {
+            unsigned char ucModuleOrCharacter = (eCondId == 25) ? 0 : 1;
+            unsigned char ucChannelNumber;
+            unsigned short xMask;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            ucChannelNumber = stParam.uDummy.uParam.ucValue;
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            xMask = stParam.uDummy.uParam.xMask;
+
+            if (hCharacter1 != NULL)
+                *p_lValue = fn_ucAtLeastOnePersoInZde(hCharacter1, ucModuleOrCharacter, ucChannelNumber, xMask);
+            else
+                *p_lValue = 0;
+        }
+        return p_stTree;
+    default:
+        break;
+    }
+    *p_lValue = 0;
+    return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 753–827 */
-/* addr: 0x00210670  size: 316 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 753
- *   +0x0020 -> line 755
- *   +0x0028 -> line 761
- *   +0x0040 -> line 763
- *   +0x0050 -> line 765
- *   +0x0054 -> line 766
- *   +0x005c -> line 770
- *   +0x0060 -> line 771
- *   +0x0088 -> line 774
- *   +0x008c -> line 775
- *   +0x0090 -> line 774
- *   +0x0098 -> line 775
- *   +0x00a0 -> line 779
- *   +0x00a4 -> line 780
- *   +0x00a8 -> line 779
- *   +0x00b0 -> line 780
- *   +0x00b8 -> line 784
- *   +0x00bc -> line 785
- *   +0x00c0 -> line 784
- *   +0x00c4 -> line 785
- *   +0x00cc -> line 799
- *   +0x00d0 -> line 800
- *   +0x00d4 -> line 799
- *   +0x00dc -> line 800
- *   +0x00e4 -> line 804
- *   +0x00e8 -> line 805
- *   +0x00ec -> line 804
- *   +0x00f8 -> line 805
- *   +0x0100 -> line 814
- *   +0x0104 -> line 815
- *   +0x0108 -> line 814
- *   +0x0110 -> line 815
- *   +0x0118 -> line 822
- *   +0x011c -> line 826
- *   +0x0120 -> line 827
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stReportOnSurfaceCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     unsigned int ulSurfState;
@@ -4094,27 +3880,6 @@ tdstNodeInterpret_* fn_p_stReportOnSurfaceCondition(HIE_tdstSuperObject_* p_Supe
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 831–869 */
-/* addr: 0x00210590  size: 212 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 831
- *   +0x001c -> line 843
- *   +0x0038 -> line 846
- *   +0x004c -> line 847
- *   +0x0058 -> line 849
- *   +0x006c -> line 851
- *   +0x0070 -> line 852
- *   +0x0078 -> line 855
- *   +0x008c -> line 859
- *   +0x0090 -> line 860
- *   +0x0098 -> line 862
- *   +0x00ac -> line 863
- *   +0x00b4 -> line 867
- *   +0x00b8 -> line 868
- *   +0x00bc -> line 869
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stReportThisPerso(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -4140,46 +3905,6 @@ tdstNodeInterpret_* fn_p_stReportThisPerso(HIE_tdstSuperObject_* p_SuperObjPerso
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 877–972 */
-/* addr: 0x002101d0  size: 948 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 877
- *   +0x002c -> line 882
- *   +0x0030 -> line 888
- *   +0x0048 -> line 891
- *   +0x0058 -> line 893
- *   +0x005c -> line 894
- *   +0x0064 -> line 899
- *   +0x006c -> line 897
- *   +0x0070 -> line 899
- *   +0x0078 -> line 900
- *   +0x007c -> line 902
- *   +0x00b0 -> line 905
- *   +0x00bc -> line 906
- *   +0x011c -> line 908
- *   +0x0120 -> line 909
- *   +0x0128 -> line 914
- *   +0x0138 -> line 915
- *   +0x0198 -> line 917
- *   +0x019c -> line 918
- *   +0x01a4 -> line 922
- *   +0x01ac -> line 924
- *   +0x01bc -> line 926
- *   +0x0220 -> line 927
- *   +0x022c -> line 928
- *   +0x0290 -> line 929
- *   +0x02a0 -> line 930
- *   +0x0304 -> line 933
- *   +0x030c -> line 935
- *   +0x0310 -> line 936
- *   +0x0318 -> line 956
- *   +0x0328 -> line 957
- *   +0x0388 -> line 959
- *   +0x038c -> line 960
- *   +0x0390 -> line 972
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stReportOnZDMSurfaceCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstGetSetParam_ stParam;
@@ -4238,31 +3963,6 @@ tdstNodeInterpret_* fn_p_stReportOnZDMSurfaceCondition(HIE_tdstSuperObject_* p_S
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 979–1020 */
-/* addr: 0x00210080  size: 328 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 979
- *   +0x0004 -> line 983
- *   +0x0008 -> line 979
- *   +0x0018 -> line 981
- *   +0x001c -> line 983
- *   +0x0050 -> line 987
- *   +0x006c -> line 988
- *   +0x0090 -> line 989
- *   +0x0098 -> line 994
- *   +0x00b0 -> line 995
- *   +0x00cc -> line 996
- *   +0x00d4 -> line 1000
- *   +0x00ec -> line 1001
- *   +0x0108 -> line 1002
- *   +0x0110 -> line 1007
- *   +0x0118 -> line 1008
- *   +0x0128 -> line 1009
- *   +0x0130 -> line 1019
- *   +0x0134 -> line 1020
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stListCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -4296,23 +3996,6 @@ tdstNodeInterpret_* fn_p_stListCondition(HIE_tdstSuperObject_* p_SuperObjPerso, 
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1027–1048 */
-/* addr: 0x00210000  size: 128 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1027
- *   +0x0004 -> line 1029
- *   +0x0008 -> line 1027
- *   +0x001c -> line 1029
- *   +0x0024 -> line 1032
- *   +0x002c -> line 1034
- *   +0x0030 -> line 1032
- *   +0x0034 -> line 1033
- *   +0x0038 -> line 1034
- *   +0x0040 -> line 1045
- *   +0x0068 -> line 1048
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stTimeCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstGetSetParam_ stParam;
@@ -4329,36 +4012,6 @@ tdstNodeInterpret_* fn_p_stTimeCondition(HIE_tdstSuperObject_* p_SuperObjPerso, 
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1055–1136 */
-/* addr: 0x0020fea0  size: 348 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1055
- *   +0x0018 -> line 1057
- *   +0x001c -> line 1063
- *   +0x0024 -> line 1069
- *   +0x0050 -> line 1072
- *   +0x0058 -> line 1073
- *   +0x0060 -> line 1077
- *   +0x006c -> line 1078
- *   +0x0074 -> line 1084
- *   +0x0078 -> line 1085
- *   +0x00e4 -> line 1091
- *   +0x00ec -> line 1095
- *   +0x00f4 -> line 1096
- *   +0x00fc -> line 1105
- *   +0x0104 -> line 1106
- *   +0x010c -> line 1112
- *   +0x0114 -> line 1113
- *   +0x011c -> line 1117
- *   +0x0124 -> line 1118
- *   +0x012c -> line 1123
- *   +0x0134 -> line 1124
- *   +0x013c -> line 1134
- *   +0x0140 -> line 1135
- *   +0x0144 -> line 1136
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stValidityCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstEngineObject_* hObject;
@@ -4415,64 +4068,6 @@ tdstNodeInterpret_* fn_p_stValidityCondition(HIE_tdstSuperObject_* p_SuperObjPer
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1143–1277 */
-/* addr: 0x0020fba0  size: 760 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1143
- *   +0x0020 -> line 1145
- *   +0x0024 -> line 1147
- *   +0x0050 -> line 1151
- *   +0x0054 -> line 1152
- *   +0x0058 -> line 1151
- *   +0x0064 -> line 1152
- *   +0x006c -> line 1159
- *   +0x0074 -> line 1160
- *   +0x0078 -> line 1159
- *   +0x007c -> line 1162
- *   +0x008c -> line 1165
- *   +0x00a0 -> line 1167
- *   +0x00a8 -> line 1172
- *   +0x00b0 -> line 1173
- *   +0x00e4 -> line 1175
- *   +0x00f0 -> line 1177
- *   +0x00f8 -> line 1187
- *   +0x0104 -> line 1189
- *   +0x0114 -> line 1191
- *   +0x0118 -> line 1192
- *   +0x0120 -> line 1197
- *   +0x012c -> line 1199
- *   +0x0130 -> line 1201
- *   +0x01a4 -> line 1202
- *   +0x01ac -> line 1204
- *   +0x01b0 -> line 1206
- *   +0x01b8 -> line 1217
- *   +0x01c4 -> line 1218
- *   +0x01d0 -> line 1222
- *   +0x01d8 -> line 1218
- *   +0x01dc -> line 1222
- *   +0x01e4 -> line 1223
- *   +0x0218 -> line 1226
- *   +0x0220 -> line 1227
- *   +0x0238 -> line 1229
- *   +0x023c -> line 1231
- *   +0x0244 -> line 1235
- *   +0x024c -> line 1236
- *   +0x0260 -> line 1237
- *   +0x0268 -> line 1250
- *   +0x0274 -> line 1251
- *   +0x0280 -> line 1253
- *   +0x028c -> line 1254
- *   +0x02b4 -> line 1258
- *   +0x02bc -> line 1260
- *   +0x02c0 -> line 1261
- *   +0x02c8 -> line 1263
- *   +0x02cc -> line 1265
- *   +0x02d4 -> line 1275
- *   +0x02d8 -> line 1276
- *   +0x02dc -> line 1277
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stMiscCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     unsigned short uwNbFrame;
@@ -4553,34 +4148,6 @@ tdstNodeInterpret_* fn_p_stMiscCondition(HIE_tdstSuperObject_* p_SuperObjPerso, 
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1305–1340 */
-/* addr: 0x0020fa70  size: 304 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1305
- *   +0x0020 -> line 1311
- *   +0x002c -> line 1312
- *   +0x003c -> line 1314
- *   +0x0048 -> line 1315
- *   +0x0058 -> line 1317
- *   +0x005c -> line 1319
- *   +0x0060 -> line 1317
- *   +0x0064 -> line 1319
- *   +0x006c -> line 1317
- *   +0x0090 -> line 1319
- *   +0x00a0 -> line 1320
- *   +0x00a8 -> line 1322
- *   +0x00b0 -> line 1324
- *   +0x00c4 -> line 1325
- *   +0x00cc -> line 1329
- *   +0x00dc -> line 1331
- *   +0x00e0 -> line 1333
- *   +0x00f8 -> line 1336
- *   +0x0100 -> line 1338
- *   +0x0110 -> line 1339
- *   +0x0114 -> line 1340
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bPerso1Point1IntersectPerso2Point2(HIE_tdstSuperObject_* hPerso1, MTH3D_tdstVector_* p_stVertex1, HIE_tdstSuperObject_* hPerso2, MTH3D_tdstVector_* p_stVertex2)
 {
     MTH3D_tdstVector_ stTempVector;
@@ -4611,25 +4178,6 @@ unsigned char fn_bPerso1Point1IntersectPerso2Point2(HIE_tdstSuperObject_* hPerso
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1347–1387 */
-/* addr: 0x0020f990  size: 220 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1347
- *   +0x0020 -> line 1349
- *   +0x0028 -> line 1354
- *   +0x0040 -> line 1357
- *   +0x0054 -> line 1361
- *   +0x0058 -> line 1365
- *   +0x006c -> line 1366
- *   +0x007c -> line 1370
- *   +0x0088 -> line 1371
- *   +0x0094 -> line 1374
- *   +0x00b0 -> line 1375
- *   +0x00bc -> line 1386
- *   +0x00c0 -> line 1387
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stSectorCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstGetSetParam_ stParam;
@@ -4657,27 +4205,6 @@ tdstNodeInterpret_* fn_p_stSectorCondition(HIE_tdstSuperObject_* p_SuperObjPerso
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1395–1429 */
-/* addr: 0x0020f890  size: 244 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1395
- *   +0x0028 -> line 1398
- *   +0x002c -> line 1396
- *   +0x0030 -> line 1404
- *   +0x0048 -> line 1408
- *   +0x0070 -> line 1409
- *   +0x0078 -> line 1411
- *   +0x00a0 -> line 1414
- *   +0x00a8 -> line 1415
- *   +0x00b0 -> line 1417
- *   +0x00b8 -> line 1418
- *   +0x00c0 -> line 1420
- *   +0x00cc -> line 1427
- *   +0x00d0 -> line 1428
- *   +0x00d4 -> line 1429
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stLightCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -4706,18 +4233,6 @@ tdstNodeInterpret_* fn_p_stLightCondition(HIE_tdstSuperObject_* p_SuperObjPerso,
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1437–1449 */
-/* addr: 0x0020f7f0  size: 156 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1437
- *   +0x001c -> line 1444
- *   +0x0038 -> line 1447
- *   +0x0068 -> line 1448
- *   +0x006c -> line 1447
- *   +0x0084 -> line 1449
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_ActivationCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -4727,16 +4242,6 @@ tdstNodeInterpret_* fn_p_st_ActivationCondition(HIE_tdstSuperObject_* p_SuperObj
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1457–1468 */
-/* addr: 0x0020f7a0  size: 72 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1457
- *   +0x0010 -> line 1460
- *   +0x0018 -> line 1466
- *   +0x0038 -> line 1468
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_HandledCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     struct { tdstEngineObject_* p_stEngObjValue; unsigned char pad[12]; } stParam;
@@ -4746,53 +4251,6 @@ tdstNodeInterpret_* fn_p_st_HandledCondition(HIE_tdstSuperObject_* p_SuperObjPer
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1475–1538 */
-/* addr: 0x0020f580  size: 532 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1475
- *   +0x0004 -> line 1482
- *   +0x0008 -> line 1475
- *   +0x0030 -> line 1478
- *   +0x0034 -> line 1479
- *   +0x0038 -> line 1482
- *   +0x0058 -> line 1488
- *   +0x0060 -> line 1494
- *   +0x0074 -> line 1496
- *   +0x008c -> line 1498
- *   +0x0090 -> line 1499
- *   +0x0094 -> line 1501
- *   +0x00a0 -> line 1503
- *   +0x00a4 -> line 1504
- *   +0x00a8 -> line 1508
- *   +0x00b8 -> line 1512
- *   +0x00cc -> line 1514
- *   +0x00f0 -> line 1516
- *   +0x0100 -> line 1518
- *   +0x0104 -> line 1519
- *   +0x010c -> line 1516
- *   +0x0120 -> line 1518
- *   +0x013c -> line 1519
- *   +0x015c -> line 1520
- *   +0x0160 -> line 1522
- *   +0x0178 -> line 1526
- *   +0x017c -> line 1527
- *   +0x0180 -> line 1526
- *   +0x0184 -> line 1527
- *   +0x018c -> line 1526
- *   +0x0190 -> line 1527
- *   +0x0198 -> line 1529
- *   +0x01a4 -> line 1530
- *   +0x01a8 -> line 1529
- *   +0x01ac -> line 1530
- *   +0x01b0 -> line 1529
- *   +0x01c0 -> line 1530
- *   +0x01e0 -> line 1533
- *   +0x01e8 -> line 1535
- *   +0x01ec -> line 1537
- *   +0x01f0 -> line 1538
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
 {
     *(int*)&_p_stTrans->xX = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; *(int*)&_p_stTrans->xY = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; *(int*)&_p_stTrans->xZ = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
@@ -4860,19 +4318,6 @@ tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(HIE_tdstSuperObject_* p_SuperObjPers
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1545–1573 */
-/* addr: 0x0020f4d0  size: 172 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1545
- *   +0x0020 -> line 1553
- *   +0x0038 -> line 1560
- *   +0x004c -> line 1567
- *   +0x0050 -> line 1569
- *   +0x0090 -> line 1572
- *   +0x0094 -> line 1573
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stAlw_IsMine(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstGetSetParam_ stParam;
@@ -4890,23 +4335,6 @@ tdstNodeInterpret_* fn_p_stAlw_IsMine(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1578–1595 */
-/* addr: 0x0020f470  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1578
- *   +0x0004 -> line 1582
- *   +0x0008 -> line 1578
- *   +0x000c -> line 1580
- *   +0x0010 -> line 1578
- *   +0x001c -> line 1579
- *   +0x0020 -> line 1582
- *   +0x0030 -> line 1585
- *   +0x0040 -> line 1592
- *   +0x0044 -> line 1594
- *   +0x0048 -> line 1595
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stRLITransitionCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -4922,23 +4350,6 @@ tdstNodeInterpret_* fn_p_stRLITransitionCondition(HIE_tdstSuperObject_* p_SuperO
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1598–1624 */
-/* addr: 0x0020f3c0  size: 168 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1598
- *   +0x0028 -> line 1600
- *   +0x002c -> line 1599
- *   +0x0030 -> line 1606
- *   +0x0048 -> line 1609
- *   +0x0064 -> line 1612
- *   +0x006c -> line 1613
- *   +0x0074 -> line 1615
- *   +0x0080 -> line 1621
- *   +0x0084 -> line 1623
- *   +0x0088 -> line 1624
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stAlwaysActiveCond(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -4960,27 +4371,6 @@ tdstNodeInterpret_* fn_p_stAlwaysActiveCond(HIE_tdstSuperObject_* p_SuperObjPers
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1627–1665 */
-/* addr: 0x0020f330  size: 132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1627
- *   +0x0004 -> line 1632
- *   +0x0008 -> line 1627
- *   +0x000c -> line 1629
- *   +0x0010 -> line 1627
- *   +0x001c -> line 1628
- *   +0x0020 -> line 1632
- *   +0x003c -> line 1635
- *   +0x0044 -> line 1637
- *   +0x0050 -> line 1641
- *   +0x0058 -> line 1643
- *   +0x0064 -> line 1650
- *   +0x0068 -> line 1662
- *   +0x006c -> line 1664
- *   +0x0070 -> line 1665
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stInputCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -5003,17 +4393,6 @@ tdstNodeInterpret_* fn_p_stInputCondition(HIE_tdstSuperObject_* p_SuperObjPerso,
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1671–1706 */
-/* addr: 0x0020f2f0  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1671
- *   +0x0004 -> line 1675
- *   +0x0024 -> line 1679
- *   +0x002c -> line 1703
- *   +0x0030 -> line 1706
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stScreenCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -5031,22 +4410,6 @@ tdstNodeInterpret_* fn_p_stScreenCondition(HIE_tdstSuperObject_* p_SuperObjPerso
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1711–1733 */
-/* addr: 0x0020f270  size: 124 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1711
- *   +0x001c -> line 1717
- *   +0x0020 -> line 1712
- *   +0x0024 -> line 1717
- *   +0x0030 -> line 1718
- *   +0x0038 -> line 1720
- *   +0x004c -> line 1723
- *   +0x0058 -> line 1730
- *   +0x005c -> line 1732
- *   +0x0060 -> line 1733
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stSAV2Condition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -5067,23 +4430,6 @@ tdstNodeInterpret_* fn_p_stSAV2Condition(HIE_tdstSuperObject_* p_SuperObjPerso, 
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1738–1765 */
-/* addr: 0x0020f1f0  size: 124 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1738
- *   +0x0004 -> line 1739
- *   +0x0008 -> line 1738
- *   +0x000c -> line 1739
- *   +0x0010 -> line 1738
- *   +0x0014 -> line 1739
- *   +0x0018 -> line 1738
- *   +0x0020 -> line 1739
- *   +0x003c -> line 1745
- *   +0x0054 -> line 1762
- *   +0x0068 -> line 1765
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stComparisonOfObjectsCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstGetSetParam_ stParam1 = {0};
@@ -5094,27 +4440,6 @@ tdstNodeInterpret_* fn_p_stComparisonOfObjectsCondition(HIE_tdstSuperObject_* p_
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1775–1804 */
-/* addr: 0x0020f160  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1775
- *   +0x0004 -> line 1784
- *   +0x0008 -> line 1775
- *   +0x0018 -> line 1782
- *   +0x001c -> line 1784
- *   +0x002c -> line 1788
- *   +0x0038 -> line 1789
- *   +0x0040 -> line 1791
- *   +0x0048 -> line 1792
- *   +0x0050 -> line 1794
- *   +0x005c -> line 1795
- *   +0x0064 -> line 1797
- *   +0x0068 -> line 1798
- *   +0x0070 -> line 1803
- *   +0x0074 -> line 1804
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stCineIsPlaying(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     CINE_tdstCine_* hCine;
@@ -5139,15 +4464,6 @@ tdstNodeInterpret_* fn_p_stCineIsPlaying(HIE_tdstSuperObject_* p_SuperObjPerso, 
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond.c lines 1814–1816 */
-/* addr: 0x0020dc30  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1814
- *   +0x0004 -> line 1815
- *   +0x0008 -> line 1816
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stDummyCondition(int lUnused, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     *p_lValue = 1;

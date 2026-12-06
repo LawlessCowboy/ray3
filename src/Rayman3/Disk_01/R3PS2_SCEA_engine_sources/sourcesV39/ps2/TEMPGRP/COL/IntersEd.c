@@ -273,7 +273,9 @@ short COL_g_xSelectedDepth;
     asm { madda.s _ay, _by }                                 \
     asm { madd.s _result, _az, _bz }
 
-/* |d|^2 - r^2 as one accumulator chain (original name unknown). */
+/* |d|^2 - r^2 (original name unknown). The subtraction stays in C: MWCC
+ * fuses "madd.s; x - r*r" into madda.s/msub.s itself and schedules the
+ * call's argument setup between them, where an asm msub.s does not move. */
 inline float MTH3D_M_xSqrNormMinusSqr(float _xX, float _xY, float _xZ, float _xR)
 {
     float _xResult;
@@ -281,10 +283,9 @@ inline float MTH3D_M_xSqrNormMinusSqr(float _xX, float _xY, float _xZ, float _xR
     {
         mula.s _xX, _xX
         madda.s _xY, _xY
-        madda.s _xZ, _xZ
-        msub.s _xResult, _xR, _xR
+        madd.s _xResult, _xZ, _xZ
     }
-    return _xResult;
+    return _xResult - _xR * _xR;
 }
 
 inline float MTH_M_xMin(float _xA, float _xB)
@@ -309,40 +310,6 @@ short INT_fn_xTrinomeResolution(float xA, float xB, float xC, float* p_xT1, floa
 unsigned char INT_fn_bIntersectSemiAxeWithSphere(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius, unsigned char* bBack, float* p_xT, MTH3D_tdstVector_* p_stHit, MTH3D_tdstVector_* p_stNormal);
 unsigned char INT_fn_bFastRejectIntersectSemiaxeWithSphere(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\IntersEd.c lines 439–490 */
-/* addr: 0x002555f0  size: 244 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 439
- *   +0x001c -> line 442
- *   +0x0020 -> line 441
- *   +0x0024 -> line 443
- *   +0x002c -> line 446
- *   +0x0030 -> line 447
- *   +0x0034 -> line 446
- *   +0x0038 -> line 450
- *   +0x0048 -> line 452
- *   +0x0050 -> line 456
- *   +0x006c -> line 459
- *   +0x0070 -> line 458
- *   +0x0074 -> line 460
- *   +0x007c -> line 463
- *   +0x0080 -> line 464
- *   +0x0084 -> line 463
- *   +0x0088 -> line 467
- *   +0x0098 -> line 469
- *   +0x00a0 -> line 473
- *   +0x00bc -> line 476
- *   +0x00c0 -> line 475
- *   +0x00c4 -> line 477
- *   +0x00cc -> line 480
- *   +0x00d0 -> line 481
- *   +0x00d4 -> line 480
- *   +0x00d8 -> line 484
- *   +0x00e8 -> line 486
- *   +0x00ec -> line 490
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 unsigned char INT_fn_bFastRejectIntersectSemiaxeWithSphere(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
 {
@@ -391,59 +358,6 @@ unsigned char INT_fn_bFastRejectIntersectSemiaxeWithSphere(MTH3D_tdstVector_* p_
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\IntersEd.c lines 509–573 */
-/* addr: 0x00255250  size: 916 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 509
- *   +0x0044 -> line 518
- *   +0x0054 -> line 519
- *   +0x005c -> line 521
- *   +0x0074 -> line 523
- *   +0x0078 -> line 521
- *   +0x007c -> line 523
- *   +0x0084 -> line 521
- *   +0x008c -> line 523
- *   +0x0098 -> line 524
- *   +0x00a4 -> line 525
- *   +0x00a8 -> line 526
- *   +0x00b0 -> line 529
- *   +0x00b4 -> line 526
- *   +0x00b8 -> line 529
- *   +0x00e8 -> line 532
- *   +0x00fc -> line 533
- *   +0x0118 -> line 535
- *   +0x011c -> line 538
- *   +0x0120 -> line 536
- *   +0x0124 -> line 538
- *   +0x0128 -> line 536
- *   +0x016c -> line 537
- *   +0x019c -> line 539
- *   +0x01bc -> line 540
- *   +0x01c4 -> line 544
- *   +0x01d8 -> line 545
- *   +0x01ec -> line 547
- *   +0x01f0 -> line 550
- *   +0x01f4 -> line 548
- *   +0x01f8 -> line 550
- *   +0x01fc -> line 548
- *   +0x0240 -> line 549
- *   +0x0270 -> line 551
- *   +0x0290 -> line 552
- *   +0x0298 -> line 557
- *   +0x02b4 -> line 559
- *   +0x02b8 -> line 563
- *   +0x02bc -> line 560
- *   +0x02c0 -> line 563
- *   +0x02c4 -> line 560
- *   +0x02c8 -> line 561
- *   +0x030c -> line 562
- *   +0x033c -> line 564
- *   +0x035c -> line 565
- *   +0x0364 -> line 572
- *   +0x0368 -> line 573
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char INT_fn_bIntersectSemiAxeWithSphere(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius, unsigned char* bBack, float* p_xT, MTH3D_tdstVector_* p_stHit, MTH3D_tdstVector_* p_stNormal)
 {
     float xInvR;

@@ -295,15 +295,6 @@ void GLI_vAddLightToViewport(int lUnused, GLI_tdstLight_* p_stLight);
 
 float tanf(float x);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 359–362 */
-/* addr: 0x002a92a0  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 359
- *   +0x0010 -> line 361
- *   +0x002c -> line 362
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void GLI_vAddLightToViewport(int lUnused, GLI_tdstLight_* p_stLight)
 {
@@ -314,16 +305,6 @@ void GLI_vAddLightToViewport(int lUnused, GLI_tdstLight_* p_stLight)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 373–376 */
-/* addr: 0x002a9270  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 373
- *   +0x000c -> line 374
- *   +0x0018 -> line 375
- *   +0x001c -> line 376
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vPopLightsInViewport(int lUnused, unsigned int lNbLightsToPop)
 {
     gs_CurrentNumberOfLightInViewport -= lNbLightsToPop;
@@ -331,30 +312,11 @@ void GLI_vPopLightsInViewport(int lUnused, unsigned int lNbLightsToPop)
         gs_CurrentNumberOfLightInViewport = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 388–388 */
-/* addr: 0x002a9260  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 388
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vClearListOfLightInViewport(void)
 {
     gs_CurrentNumberOfLightInViewport = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 402–405 */
-/* addr: 0x002a9210  size: 80 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 402
- *   +0x000c -> line 403
- *   +0x0010 -> line 402
- *   +0x0018 -> line 403
- *   +0x0024 -> line 404
- *   +0x0048 -> line 405
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xSetViewportLightsOnOff(unsigned char bOnOff)
 {
     int i;
@@ -363,36 +325,6 @@ void GLI_xSetViewportLightsOnOff(unsigned char bOnOff)
         ((GLI_tdstLight_*)gs_aDEF_p_CurrentListOfLight[i])->bValid = bOnOff;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 413–441 */
-/* addr: 0x002a9130  size: 216 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 413
- *   +0x0018 -> line 415
- *   +0x0028 -> line 416
- *   +0x0034 -> line 419
- *   +0x0038 -> line 421
- *   +0x0044 -> line 422
- *   +0x004c -> line 423
- *   +0x0050 -> line 435
- *   +0x0054 -> line 423
- *   +0x0058 -> line 422
- *   +0x005c -> line 423
- *   +0x0064 -> line 424
- *   +0x006c -> line 425
- *   +0x0074 -> line 426
- *   +0x007c -> line 428
- *   +0x0084 -> line 430
- *   +0x008c -> line 431
- *   +0x0094 -> line 433
- *   +0x009c -> line 435
- *   +0x00a4 -> line 437
- *   +0x00ac -> line 438
- *   +0x00b4 -> line 439
- *   +0x00bc -> line 440
- *   +0x00c4 -> line 441
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xCreateLight(GLI_tdstLight_** h_stLight, int lTypeOfLight)
 {
     *h_stLight = (GLI_tdstLight_*)HMU_fn_p_vMalloc(0x130, 0);
@@ -417,81 +349,11 @@ void GLI_xCreateLight(GLI_tdstLight_** h_stLight, int lTypeOfLight)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 445–445 */
-/* addr: 0x002a9120  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 445
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vCopyLight(GLI_tdstLight_* p_stLightDst, GLI_tdstLight_* p_stLightSrc)
 {
     memcpy(p_stLightDst, p_stLightSrc, 0x130);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 458–510 */
-/* addr: 0x002a8f50  size: 452 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 458
- *   +0x0004 -> line 463
- *   +0x0008 -> line 458
- *   +0x000c -> line 462
- *   +0x0010 -> line 458
- *   +0x0014 -> line 462
- *   +0x0018 -> line 458
- *   +0x0030 -> line 461
- *   +0x0034 -> line 462
- *   +0x0038 -> line 463
- *   +0x0044 -> line 464
- *   +0x0050 -> line 468
- *   +0x0054 -> line 465
- *   +0x005c -> line 477
- *   +0x0060 -> line 480
- *   +0x0068 -> line 465
- *   +0x006c -> line 466
- *   +0x0078 -> line 467
- *   +0x0084 -> line 468
- *   +0x008c -> line 477
- *   +0x0094 -> line 470
- *   +0x009c -> line 472
- *   +0x00a4 -> line 473
- *   +0x00ac -> line 475
- *   +0x00b0 -> line 480
- *   +0x00b8 -> line 482
- *   +0x00bc -> line 486
- *   +0x00c0 -> line 482
- *   +0x00cc -> line 484
- *   +0x00d0 -> line 482
- *   +0x00d4 -> line 485
- *   +0x00d8 -> line 482
- *   +0x00dc -> line 486
- *   +0x00e0 -> line 485
- *   +0x00e4 -> line 484
- *   +0x00e8 -> line 482
- *   +0x00ec -> line 486
- *   +0x00f4 -> line 488
- *   +0x00fc -> line 492
- *   +0x0100 -> line 505
- *   +0x0104 -> line 507
- *   +0x010c -> line 488
- *   +0x0110 -> line 489
- *   +0x011c -> line 490
- *   +0x0128 -> line 492
- *   +0x0130 -> line 493
- *   +0x013c -> line 494
- *   +0x0148 -> line 495
- *   +0x0154 -> line 500
- *   +0x015c -> line 505
- *   +0x0164 -> line 496
- *   +0x016c -> line 498
- *   +0x0174 -> line 501
- *   +0x017c -> line 503
- *   +0x0180 -> line 507
- *   +0x0188 -> line 509
- *   +0x01a8 -> line 510
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vAddInternalLightToViewport(int lUnused, MTH3D_tdstVector_* pAmbientColor, MTH3D_tdstVector_* pParallelDirection, MTH3D_tdstVector_* pParallelColor)
 {
     GLI_tdstLight_* p_stAmbient;
@@ -537,82 +399,6 @@ void GLI_vAddInternalLightToViewport(int lUnused, MTH3D_tdstVector_* pAmbientCol
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 514–581 */
-/* addr: 0x002a8dc0  size: 396 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 514
- *   +0x0004 -> line 519
- *   +0x0008 -> line 514
- *   +0x000c -> line 518
- *   +0x0010 -> line 514
- *   +0x0014 -> line 518
- *   +0x0018 -> line 514
- *   +0x001c -> line 519
- *   +0x0020 -> line 517
- *   +0x0024 -> line 518
- *   +0x0028 -> line 519
- *   +0x0030 -> line 524
- *   +0x0034 -> line 520
- *   +0x0038 -> line 524
- *   +0x003c -> line 521
- *   +0x0040 -> line 520
- *   +0x0044 -> line 533
- *   +0x0048 -> line 520
- *   +0x004c -> line 521
- *   +0x0054 -> line 533
- *   +0x005c -> line 522
- *   +0x0060 -> line 536
- *   +0x0064 -> line 522
- *   +0x0068 -> line 523
- *   +0x0070 -> line 526
- *   +0x0074 -> line 536
- *   +0x0078 -> line 526
- *   +0x007c -> line 528
- *   +0x0084 -> line 529
- *   +0x008c -> line 531
- *   +0x0090 -> line 536
- *   +0x0098 -> line 538
- *   +0x00a4 -> line 542
- *   +0x00a8 -> line 538
- *   +0x00ac -> line 540
- *   +0x00b0 -> line 538
- *   +0x00b4 -> line 541
- *   +0x00b8 -> line 538
- *   +0x00bc -> line 542
- *   +0x00c0 -> line 541
- *   +0x00c4 -> line 540
- *   +0x00c8 -> line 538
- *   +0x00cc -> line 542
- *   +0x00d4 -> line 559
- *   +0x00d8 -> line 561
- *   +0x00dc -> line 559
- *   +0x00e0 -> line 576
- *   +0x00e4 -> line 561
- *   +0x00e8 -> line 564
- *   +0x00ec -> line 561
- *   +0x00f0 -> line 560
- *   +0x00f4 -> line 563
- *   +0x00f8 -> line 560
- *   +0x00fc -> line 563
- *   +0x0104 -> line 571
- *   +0x010c -> line 576
- *   +0x0110 -> line 578
- *   +0x0114 -> line 576
- *   +0x0118 -> line 564
- *   +0x011c -> line 578
- *   +0x0120 -> line 564
- *   +0x0124 -> line 565
- *   +0x012c -> line 566
- *   +0x0134 -> line 567
- *   +0x013c -> line 569
- *   +0x0144 -> line 572
- *   +0x014c -> line 574
- *   +0x0150 -> line 578
- *   +0x0158 -> line 580
- *   +0x0178 -> line 581
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vAddInternalLightToViewportGhost(void)
 {
     GLI_tdstLight_* p_stAmbient;
@@ -658,26 +444,6 @@ void GLI_vAddInternalLightToViewportGhost(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 590–606 */
-/* addr: 0x002a8d00  size: 180 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 590
- *   +0x0014 -> line 591
- *   +0x001c -> line 595
- *   +0x0028 -> line 596
- *   +0x0034 -> line 597
- *   +0x0040 -> line 598
- *   +0x004c -> line 599
- *   +0x0058 -> line 600
- *   +0x0064 -> line 601
- *   +0x0070 -> line 602
- *   +0x007c -> line 603
- *   +0x0088 -> line 604
- *   +0x0094 -> line 605
- *   +0x00a0 -> line 606
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vStoreLightForInit(GLI_tdstLight_* p_stLight, unsigned int eUserFlags)
 {
     SAI_fn_bInsertLongInTable(p_stLight, eUserFlags);
@@ -694,26 +460,6 @@ void GLI_vStoreLightForInit(GLI_tdstLight_* p_stLight, unsigned int eUserFlags)
     SAI_fn_bInsertCharInTable(&p_stLight->ucObjectLighted, eUserFlags);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 609–625 */
-/* addr: 0x002a8c40  size: 180 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 609
- *   +0x0014 -> line 610
- *   +0x001c -> line 614
- *   +0x0028 -> line 615
- *   +0x0034 -> line 616
- *   +0x0040 -> line 617
- *   +0x004c -> line 618
- *   +0x0058 -> line 619
- *   +0x0064 -> line 620
- *   +0x0070 -> line 621
- *   +0x007c -> line 622
- *   +0x0088 -> line 623
- *   +0x0094 -> line 624
- *   +0x00a0 -> line 625
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vRemoveLightForInit(GLI_tdstLight_* p_stLight, unsigned int eUserFlags)
 {
     SAI_fn_bRemoveValueFromTable(p_stLight, eUserFlags);
@@ -730,39 +476,16 @@ void GLI_vRemoveLightForInit(GLI_tdstLight_* p_stLight, unsigned int eUserFlags)
     SAI_fn_bRemoveValueFromTable(&p_stLight->ucObjectLighted, eUserFlags);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 674–674 */
-/* addr: 0x002a8c30  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 674
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xSetLightState(GLI_tdstLight_* p_stLight, int b_lOnOff)
 {
     p_stLight->b_lOnOff = b_lOnOff;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 678–679 */
-/* addr: 0x002a8c20  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 678
- *   +0x0004 -> line 679
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xGetLightState(GLI_tdstLight_* p_stLight, int* pb_lOnOff)
 {
     *pb_lOnOff = p_stLight->b_lOnOff;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 686–687 */
-/* addr: 0x002a8bf0  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 686
- *   +0x001c -> line 687
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xSetLightColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_stColor)
 {
     /* line map: */
@@ -770,14 +493,6 @@ void GLI_xSetLightColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_stColor)
     *(GEO_tdstColor_* )((unsigned char*)p_stLight + 0x90) = *(GEO_tdstColor_*)p_stColor;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 691–692 */
-/* addr: 0x002a8bc0  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 691
- *   +0x001c -> line 692
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xGetLightColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_stColor)
 {
     /* line map: */
@@ -785,42 +500,17 @@ void GLI_xGetLightColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_stColor)
     *(GEO_tdstColor_*)p_stColor = *(GEO_tdstColor_* )((unsigned char*)p_stLight + 0x90);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 704–705 */
-/* addr: 0x002a8b80  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 704
- *   +0x002c -> line 705
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xSetLightMatrix(GLI_tdstLight_* p_stLight, MAT_tdstTransformation_* p_stMatrix)
 {
     p_stLight->stMatrix = *p_stMatrix;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 718–729 */
-/* addr: 0x002a8b70  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 718
- *   +0x0004 -> line 729
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vSetLightNearFar(GLI_tdstLight_* p_stLight, float xNear, float xFar)
 {
     p_stLight->xNear = xNear;
     p_stLight->xFar = xFar;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 733–735 */
-/* addr: 0x002a8b50  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 733
- *   +0x0008 -> line 734
- *   +0x000c -> line 735
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vGetLightNearFar(GLI_tdstLight_* p_stLight, float* p_xNear, float* p_xFar)
 {
     /* line map: */
@@ -829,23 +519,6 @@ void GLI_vGetLightNearFar(GLI_tdstLight_* p_stLight, float* p_xNear, float* p_xF
     *p_xFar = p_stLight->xFar;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 741–746 */
-/* addr: 0x002a8af0  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 741
- *   +0x0004 -> line 744
- *   +0x0008 -> line 741
- *   +0x000c -> line 744
- *   +0x0010 -> line 741
- *   +0x001c -> line 742
- *   +0x0020 -> line 744
- *   +0x0024 -> line 743
- *   +0x0028 -> line 744
- *   +0x0034 -> line 745
- *   +0x0048 -> line 746
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vSetLightAlphas(GLI_tdstLight_* p_stLight, float xLittleAlpha, float xBigAlpha)
 {
     p_stLight->xLittleAlpha = xLittleAlpha;
@@ -854,15 +527,6 @@ void GLI_vSetLightAlphas(GLI_tdstLight_* p_stLight, float xLittleAlpha, float xB
     p_stLight->xBigTangent = tanf(0.5f * xBigAlpha);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 750–752 */
-/* addr: 0x002a8ad0  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 750
- *   +0x0008 -> line 751
- *   +0x000c -> line 752
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vGetLightAlphas(GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha)
 {
     /* line map: */
@@ -871,39 +535,16 @@ void GLI_vGetLightAlphas(GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float
     *p_xBigAlpha = p_stLight->xBigAlpha;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 760–760 */
-/* addr: 0x002a8ac0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 760
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned short GLI_lGetLightType(GLI_tdstLight_* p_stLight)
 {
     return p_stLight->lTypeOfLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 764–765 */
-/* addr: 0x002a8ab0  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 764
- *   +0x0004 -> line 765
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vSetLightType(GLI_tdstLight_* p_stLight, unsigned short lNewType)
 {
     p_stLight->lTypeOfLight = lNewType;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 833–834 */
-/* addr: 0x002a8a80  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 833
- *   +0x001c -> line 834
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xGetLightBackgroundColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_stColor)
 {
     /* line map: */
@@ -911,117 +552,36 @@ void GLI_xGetLightBackgroundColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_s
     *(GEO_tdstColor_*)p_stColor = *(GEO_tdstColor_* )((unsigned char*)p_stLight + 0x110);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 904–904 */
-/* addr: 0x002a8a70  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 904
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char GLI_ucGetObjectLighted(GLI_tdstLight_* p_stLight)
 {
     return *(unsigned char*)((unsigned char*)p_stLight + 0xC5);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 937–937 */
-/* addr: 0x002a8a60  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 937
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float GLI_fn_xFogGetNear(GLI_tdstLight_* p_stLight)
 {
     return p_stLight->xNear;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 947–947 */
-/* addr: 0x002a8a50  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 947
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float GLI_fn_xFogGetFar(GLI_tdstLight_* p_stLight)
 {
     return p_stLight->xFar;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 957–957 */
-/* addr: 0x002a8a40  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 957
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float GLI_fn_xFogGetInfinite(GLI_tdstLight_* p_stLight)
 {
     return p_stLight->xLittleAlpha;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 967–967 */
-/* addr: 0x002a8a30  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 967
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float GLI_fn_xFogGetBlendNear(GLI_tdstLight_* p_stLight)
 {
     return p_stLight->xBigAlpha;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 977–977 */
-/* addr: 0x002a8a20  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 977
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float GLI_fn_xFogGetBlendFar(GLI_tdstLight_* p_stLight)
 {
     return *(float*)((unsigned char*)p_stLight + 0x108);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c lines 99–169 */
-/* addr: 0x002a88e0  size: 316 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 99
- *   +0x0008 -> line 103
- *   +0x0014 -> line 107
- *   +0x0024 -> line 108
- *   +0x0034 -> line 110
- *   +0x0040 -> line 111
- *   +0x0050 -> line 115
- *   +0x0064 -> line 121
- *   +0x0068 -> line 116
- *   +0x0070 -> line 121
- *   +0x0074 -> line 116
- *   +0x007c -> line 121
- *   +0x0088 -> line 132
- *   +0x008c -> line 124
- *   +0x0090 -> line 126
- *   +0x0094 -> line 132
- *   +0x009c -> line 133
- *   +0x00a4 -> line 134
- *   +0x00ac -> line 136
- *   +0x00b4 -> line 137
- *   +0x00bc -> line 138
- *   +0x00c4 -> line 139
- *   +0x00cc -> line 143
- *   +0x00d0 -> line 145
- *   +0x00ec -> line 152
- *   +0x00f8 -> line 164
- *   +0x0100 -> line 166
- *   +0x0104 -> line 164
- *   +0x0108 -> line 166
- *   +0x010c -> line 164
- *   +0x0120 -> line 166
- *   +0x0128 -> line 168
- *   +0x0130 -> line 169
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xInitGli(void)
 {
     static int lFirst = 1;

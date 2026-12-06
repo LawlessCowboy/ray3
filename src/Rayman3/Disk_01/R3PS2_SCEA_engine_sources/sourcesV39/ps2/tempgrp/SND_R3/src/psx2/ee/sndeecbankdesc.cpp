@@ -163,17 +163,6 @@ extern "C" void HMU_fn_pvSndMalloc(unsigned int u32Size);
  * emits them in reverse); these prototypes keep earlier calls valid. */
 extern "C" void usnd_malloc(unsigned int uiSize);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeecbankdesc.cpp lines 97–103 */
-/* addr: 0x0018afa0  size: 300 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 97
- *   +0x001c -> line 100
- *   +0x003c -> line 101
- *   +0x0058 -> line 102
- *   +0x0118 -> line 103
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 CBankDesc::~CBankDesc()
 {
     iterator it;
@@ -184,20 +173,6 @@ CBankDesc::~CBankDesc()
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeecbankdesc.cpp lines 72–92 */
-/* addr: 0x0018b2f0  size: 308 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 72
- *   +0x0018 -> line 75
- *   +0x0030 -> line 77
- *   +0x003c -> line 79
- *   +0x004c -> line 86
- *   +0x010c -> line 88
- *   +0x0118 -> line 91
- *   +0x011c -> line 92
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 CResData* CBankDesc::mfn_poAddCResDataAlone(const CUUID& ro_cuuid)
 {
@@ -218,13 +193,6 @@ CResData* CBankDesc::mfn_poAddCResDataAlone(const CUUID& ro_cuuid)
     return po_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeecbankdesc.cpp lines 57–57 */
-/* addr: 0x0018af90  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 57
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void usnd_malloc(unsigned int uiSize)
 {
     return HMU_fn_pvSndMalloc(uiSize);

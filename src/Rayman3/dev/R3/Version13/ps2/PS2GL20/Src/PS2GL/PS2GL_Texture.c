@@ -3317,6 +3317,62 @@ void PS2glComplanationCubeMap(unsigned char* pixels, tag_GLtexture_image* pTexIm
     /* TODO: decompile from asm/... */
 }
 
+/* Set the MIPTBP1/2 base pointers and widths of mip levels 1-6. */
+inline void PS2glTexSetMipTBP(int iBpp, int w, int h, int addr)
+{
+    if (iBpp == 3) iBpp = 4;
+    g_PS2glContext.pstCurGsSetTex->miptbp1.TBP1 = addr += (iBpp * w * h + 0xff) >> 8;
+    if (w > 1) w >>= 1;
+    if (h > 1) h >>= 1;
+    g_PS2glContext.pstCurGsSetTex->miptbp1.TBW1 = (w + 63) >> 6;
+    g_PS2glContext.pstCurGsSetTex->miptbp1.TBP2 = addr += (iBpp * w * h + 0xff) >> 8;
+    if (w > 1) w >>= 1;
+    if (h > 1) h >>= 1;
+    g_PS2glContext.pstCurGsSetTex->miptbp1.TBW2 = (w + 63) >> 6;
+    g_PS2glContext.pstCurGsSetTex->miptbp1.TBP3 = addr += (iBpp * w * h + 0xff) >> 8;
+    if (w > 1) w >>= 1;
+    if (h > 1) h >>= 1;
+    g_PS2glContext.pstCurGsSetTex->miptbp1.TBW3 = (w + 63) >> 6;
+    g_PS2glContext.pstCurGsSetTex->miptbp2.TBP4 = addr += (iBpp * w * h + 0xff) >> 8;
+    if (w > 1) w >>= 1;
+    if (h > 1) h >>= 1;
+    g_PS2glContext.pstCurGsSetTex->miptbp2.TBW4 = (w + 63) >> 6;
+    g_PS2glContext.pstCurGsSetTex->miptbp2.TBP5 = addr += (iBpp * w * h + 0xff) >> 8;
+    if (w > 1) w >>= 1;
+    if (h > 1) h >>= 1;
+    g_PS2glContext.pstCurGsSetTex->miptbp2.TBW5 = (w + 63) >> 6;
+    g_PS2glContext.pstCurGsSetTex->miptbp2.TBP6 = addr += (iBpp * w * h + 0xff) >> 8;
+    if (w > 1) w >>= 1;
+    if (h > 1) h >>= 1;
+    g_PS2glContext.pstCurGsSetTex->miptbp2.TBW6 = (w + 63) >> 6;
+
+    if (g_PS2glContext.pstCurGsSetTex->tex0.PSM == 0x14 || g_PS2glContext.pstCurGsSetTex->tex0.PSM == 0x13)
+    {
+        if (g_PS2glContext.pstCurGsSetTex->miptbp2.TBW6 < 2)
+        {
+            g_PS2glContext.pstCurGsSetTex->miptbp2.TBW6 = 2;
+            if (g_PS2glContext.pstCurGsSetTex->miptbp2.TBW5 < 2)
+            {
+                g_PS2glContext.pstCurGsSetTex->miptbp2.TBW5 = 2;
+                if (g_PS2glContext.pstCurGsSetTex->miptbp2.TBW4 < 2)
+                {
+                    g_PS2glContext.pstCurGsSetTex->miptbp2.TBW4 = 2;
+                    if (g_PS2glContext.pstCurGsSetTex->miptbp1.TBW3 < 2)
+                    {
+                        g_PS2glContext.pstCurGsSetTex->miptbp1.TBW3 = 2;
+                        if (g_PS2glContext.pstCurGsSetTex->miptbp1.TBW2 < 2)
+                        {
+                            g_PS2glContext.pstCurGsSetTex->miptbp1.TBW2 = 2;
+                            if (g_PS2glContext.pstCurGsSetTex->miptbp1.TBW1 < 2)
+                                g_PS2glContext.pstCurGsSetTex->miptbp1.TBW1 = 2;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Texture.c lines 2048–2208 */
 /* addr: 0x0016faf0  size: 3416 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3525,14 +3581,171 @@ void PS2glComplanationCubeMap(unsigned char* pixels, tag_GLtexture_image* pTexIm
  */
 void PS2glTexUpdateImage(tag_GLtexture_image* pTexImage, unsigned int level, unsigned char bResident)
 {
-    int iTexSize;
-    int addr;
-    int eth;
-    int etw;
-    int th;
-    int tw;
     unsigned char* pixels;
-    /* TODO: decompile from asm/... */
+    int tw;
+    int th;
+    int etw;
+    int eth;
+    int addr;
+    int iTexSize;
+    union { float f; int i; } uw;
+    union { float f; int i; } uh;
+    int iBpp;
+
+    pixels = (unsigned char*)pTexImage->pixels;
+
+    if (level >= 8)
+        return;
+
+    tw = pTexImage->width; th = pTexImage->height;
+    uw.f = tw; uh.f = th; etw = (uw.i >> 23) - 127; eth = (uh.i >> 23) - 127;
+
+    if (pTexImage->target == 0x8513)
+    {
+        tw *= 4; th *= 3;
+        etw += 2; eth += 2;
+    }
+
+    switch (pTexImage->format)
+    {
+    case 0x80E4: iBpp = 1; break;
+    case 0x80E5: iBpp = 1; break;
+    case 0x8057: iBpp = 2; break;
+    case 0x8051: iBpp = 3; break;
+    case 0x8058: iBpp = 4; break;
+    default: iBpp = 0; break;
+    }
+
+    if (level == 0)
+    {
+        addr = g_PS2glContext.pstCurGsSetTex->tex0.TBP0;
+
+        g_PS2glContext.pstCurGsSetTex->tex0.TBW = (tw + 63) >> 6;
+
+        switch (pTexImage->format)
+        {
+        case 0x80E4:
+            g_PS2glContext.pstCurGsSetTex->tex0.PSM = 0x14;
+            if (g_PS2glContext.pstCurGsSetTex->tex0.TBW < 2)
+                g_PS2glContext.pstCurGsSetTex->tex0.TBW = 2;
+            break;
+        case 0x80E5:
+            g_PS2glContext.pstCurGsSetTex->tex0.PSM = 0x13;
+            if (g_PS2glContext.pstCurGsSetTex->tex0.TBW < 2)
+                g_PS2glContext.pstCurGsSetTex->tex0.TBW = 2;
+            break;
+        case 0x8057:
+            g_PS2glContext.pstCurGsSetTex->tex0.PSM = 2;
+            break;
+        case 0x8051:
+            g_PS2glContext.pstCurGsSetTex->tex0.PSM = 1;
+            break;
+        case 0x8058:
+            g_PS2glContext.pstCurGsSetTex->tex0.PSM = 0;
+            break;
+        default:
+            printf("Unknown texture format %x\n", pTexImage->format);
+        }
+
+        g_PS2glContext.pstCurGsSetTex->tex0.TW = etw;
+        g_PS2glContext.pstCurGsSetTex->tex0.TH = eth;
+
+        if (g_PS2glContext.pstCurGsSetTex->tex1.MXL)
+            PS2glTexSetMipTBP(iBpp, tw, th, addr);
+    }
+
+    if (pTexImage->format == 0x8051)
+        g_PS2glContext.pstCurGsSetTex->tex0.TCC = 0;
+    else
+        g_PS2glContext.pstCurGsSetTex->tex0.TCC = 1;
+
+    if (bResident)
+    {
+        if (pTexImage->format == 0x80E4)
+        {
+        }
+        else if (pTexImage->format != 0x80E4)
+            return;
+    }
+
+    if (pTexImage->target == 0x8513)
+    {
+        if (pTexImage->pixelsChanged || !pTexImage->pixelsAux)
+        {
+            iTexSize = tw * th * iBpp;
+
+            if (pTexImage->pixelsAux && pTexImage->cbPixelsAux != iTexSize)
+            {
+                PS2glLiberator(pTexImage->pixelsAux);
+                pTexImage->pixelsAux = NULL;
+            }
+
+            if (!pTexImage->pixelsAux)
+            {
+                pTexImage->pixelsAux = ((void* (*)(int))PS2glAllocator64)(iTexSize);
+                pTexImage->cbPixelsAux = iTexSize;
+            }
+
+            PS2glComplanationCubeMap((unsigned char*)pTexImage->pixelsAux, pTexImage);
+            pTexImage->pixelsChanged = 0;
+        }
+        pixels = (unsigned char*)pTexImage->pixelsAux;
+    }
+
+    g_PS2glContext.stGsLoadImage.bitbltbuf.DPSM = g_PS2glContext.pstCurGsSetTex->tex0.PSM;
+
+    switch (level)
+    {
+    case 0:
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBP = g_PS2glContext.pstCurGsSetTex->tex0.TBP0;
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBW = g_PS2glContext.pstCurGsSetTex->tex0.TBW;
+        break;
+    case 1:
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBP = g_PS2glContext.pstCurGsSetTex->miptbp1.TBP1;
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBW = g_PS2glContext.pstCurGsSetTex->miptbp1.TBW1;
+        break;
+    case 2:
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBP = g_PS2glContext.pstCurGsSetTex->miptbp1.TBP2;
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBW = g_PS2glContext.pstCurGsSetTex->miptbp1.TBW2;
+        break;
+    case 3:
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBP = g_PS2glContext.pstCurGsSetTex->miptbp1.TBP3;
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBW = g_PS2glContext.pstCurGsSetTex->miptbp1.TBW3;
+        break;
+    case 4:
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBP = g_PS2glContext.pstCurGsSetTex->miptbp2.TBP4;
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBW = g_PS2glContext.pstCurGsSetTex->miptbp2.TBW4;
+        break;
+    case 5:
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBP = g_PS2glContext.pstCurGsSetTex->miptbp2.TBP5;
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBW = g_PS2glContext.pstCurGsSetTex->miptbp2.TBW5;
+        break;
+    case 6:
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBP = g_PS2glContext.pstCurGsSetTex->miptbp2.TBP6;
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBW = g_PS2glContext.pstCurGsSetTex->miptbp2.TBW6;
+        break;
+    }
+
+    g_PS2glContext.stGsLoadImage.trxdir.XDR = 0;
+    g_PS2glContext.stGsLoadImage.trxpos.DSAX = 0;
+    g_PS2glContext.stGsLoadImage.trxpos.DSAY = 0;
+    g_PS2glContext.stGsLoadImage.trxreg.RRW = tw;
+    g_PS2glContext.stGsLoadImage.trxreg.RRH = th;
+
+    if (pTexImage->bConverted)
+    {
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DPSM = 0;
+        g_PS2glContext.stGsLoadImage.bitbltbuf.DBW >>= 1;
+        g_PS2glContext.stGsLoadImage.trxreg.RRW >>= 1;
+        g_PS2glContext.stGsLoadImage.trxreg.RRH >>= 1;
+        if (g_PS2glContext.stGsLoadImage.bitbltbuf.DPSM == 0x14)
+            g_PS2glContext.stGsLoadImage.trxreg.RRH >>= 1;
+    }
+
+    if (pTexImage->format == 0x80E4)
+        GsTransferTexture(pixels, tw, th, -1);
+    else
+        GsTransferTexture(pixels, tw, th, iBpp);
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Texture.c lines 2211–2250 */

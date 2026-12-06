@@ -254,14 +254,15 @@ void fn_vDraw2DSelectedSpriteWithPercentAndUVs(GLD_tdstViewportAttributes_* p_st
 
 void GLI_vEnd2DSpritesWithUVs(void);
 void GLI_vSetGlobalAlpha(float Alpha);
-void GLI_vDraw2DRectangleWithColor(GLI_tdstMaterial_* hMaterial, unsigned int ulColor, float f1, float f2, float f3, float f4);
+void GLI_vDraw2DRectangleWithColor(float xXMin, float xXMax, float xYMin, float xYMax, GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
 
 static void fn_vDrawSelectedText(float X, float Y, char* szText);
+static void fn_vDrawTitleFrame(float xX1, float xY1, float xX2, float xY2);
 void fn_vDrawOnOff(float X, float Y, int State);
 
 void GLI_vEnd2DSpritesWithUVs(void);
 void GLI_vSetGlobalAlpha(float Alpha);
-void GLI_vDraw2DRectangleWithColor(GLI_tdstMaterial_* hMaterial, unsigned int ulColor, float f1, float f2, float f3, float f4);
+void GLI_vDraw2DRectangleWithColor(float xXMin, float xXMax, float xYMin, float xYMax, GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
 
 static inline void fn_vDrawSelectedText(float X, float Y, char* szText)
 {
@@ -303,11 +304,10 @@ static inline void fn_vDrawAreYouSureFrame(float fHalfWidth, float fRight, float
 {
     GLI_vEnd2DSpritesWithUVs();
     GLI_vSetGlobalAlpha(187.0f);
-    GLI_vDraw2DRectangleWithColor((GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xBB000000,
-        (40.0f - fHalfWidth) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+    GLI_vDraw2DRectangleWithColor((40.0f - fHalfWidth) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
         fRight * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
         30.0f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
-        fBottom * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f);
+        fBottom * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xBB000000);
     GLI_vEnd2DSpritesWithUVs();
     GLI_vSetGlobalAlpha(255.0f);
 }
@@ -1141,11 +1141,10 @@ void fn_vDrawGraduation(float xX, float yY, unsigned char NbGradOn)
         {
             GLI_vEnd2DSpritesWithUVs();
             GLI_vSetGlobalAlpha(255.0f);
-            GLI_vDraw2DRectangleWithColor((GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xFF9597B0,
-                (xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+            GLI_vDraw2DRectangleWithColor((xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
                 (1.5f + xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
                 yY * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
-                (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f);
+                (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xFF9597B0);
             GLI_vEnd2DSpritesWithUVs();
             GLI_vSetGlobalAlpha(255.0f);
         }
@@ -1153,11 +1152,10 @@ void fn_vDrawGraduation(float xX, float yY, unsigned char NbGradOn)
         {
             GLI_vEnd2DSpritesWithUVs();
             GLI_vSetGlobalAlpha(255.0f);
-            GLI_vDraw2DRectangleWithColor((GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xFFFFDA00,
-                (xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+            GLI_vDraw2DRectangleWithColor((xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
                 (1.5f + xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
                 yY * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
-                (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f);
+                (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xFFFFDA00);
             GLI_vEnd2DSpritesWithUVs();
             GLI_vSetGlobalAlpha(255.0f);
         }
@@ -1343,15 +1341,91 @@ void fn_vChangeCurrentSelectedChar(void)
 void fn_vDrawSavePage(void)
 {
     char szChar[50];
+    int l;
+    int i;
     char* szTmp;
     unsigned int j;
-    int N;
-    int i;
     int c;
-    int l;
-    float fH;
+    int N;
     float fL;
-    /* TODO: decompile from asm/... */
+    float fH;
+
+    szTmp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[39].hText);
+
+    N = strlen(szTmp);
+    l = 0; i = 0;
+
+    fn_vDrawTitleFrame(g_XText - 5.0f, 16.0f, g_XText + 50.0f, 28.0f);
+
+    sprintf(szChar, "\\z300:%s  ", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[40].hText));
+    fn_vDrawUnselectedText(szChar, 10.0f * g_XText, 250.0f);
+    TXT_fn_fComputePixelLengthOfString(szChar, &fL, &fH); fL = 100.0f * (fL / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth); fH = 100.0f * (fH / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight);
+    fL = 10.0f * fL;
+
+    for (j = 0; j < strlen(g_CurrentNameForSavePage); j++)
+    {
+        if (j == g_NbCharForSaveName - 1)
+        {
+            sprintf(szChar, "%c", g_CurrentNameForSavePage[j]);
+            fn_vDrawSelectedText(49.0f * j + (10.0f * g_XText + fL), 250.0f, szChar);
+        }
+        else
+        {
+            sprintf(szChar, "\\jc\\z300:%c", g_CurrentNameForSavePage[j]);
+            fn_vDrawUnselectedText(szChar, 49.0f * j + (10.0f * g_XText + fL), 250.0f);
+        }
+    }
+
+    for (j = strlen(g_CurrentNameForSavePage); j < g_NbCharForSaveName; j++)
+    {
+        if (j == strlen(g_CurrentNameForSavePage))
+        {
+            sprintf(szChar, "-");
+            fn_vDrawSelectedText(49.0f * j + (10.0f * g_XText + fL), 250.0f, szChar);
+        }
+        else
+        {
+            sprintf(szChar, "\\jc\\z300:-");
+            fn_vDrawUnselectedText(szChar, 49.0f * j + (10.0f * g_XText + fL), 250.0f);
+        }
+    }
+
+    if (g_CurrentLineForSelection < g_NbLineForSelection - 1)
+    {
+        if (g_CurrentColForSelection + g_CurrentLineForSelection * g_NbColForSelection >= N)
+        {
+            g_CurrentColForSelection = N - g_CurrentLineForSelection * g_NbColForSelection - 1;
+        }
+    }
+
+    while (i < N)
+    {
+        for (c = 0; c < g_NbColForSelection; c++)
+        {
+            if (c == g_CurrentColForSelection && l == g_CurrentLineForSelection)
+            {
+                sprintf(szChar, "%c", szTmp[i++]);
+                fn_vDrawSelectedText(10.0f * (g_XText + 4.9f * c), (float)((8 * l + 40) * 10), szChar);
+            }
+            else
+            {
+                sprintf(szChar, "\\jc\\z300:%c", szTmp[i++]);
+                fn_vDrawUnselectedText(szChar, 10.0f * (g_XText + 4.9f * c), (float)((8 * l + 40) * 10));
+            }
+        }
+        l++;
+    }
+
+    if (g_CurrentLineForSelection < g_NbLineForSelection - 1)
+    {
+        sprintf(szChar, "\\jc\\z300:%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[58].hText));
+        fn_vDrawUnselectedText(szChar, 390.0f, (float)((8 * l + 43) * 10));
+    }
+    else
+    {
+        sprintf(szChar, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[58].hText));
+        fn_vDrawSelectedText(390.0f, (float)((8 * l + 43) * 10), szChar);
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 1223–1254 */
@@ -2153,6 +2227,166 @@ void DrawTitle(void)
     }
 }
 
+void fn_vManageMenu2D(void);
+void GLI_vEndWorldSprites(void);
+void FreeMenu2DTextures(void);
+int GLI_Material_fn_lSetTextureOp(GLI_tdstMaterial_* _hVisualMat, int _lIndex, int _lTextureOp);
+void DisableAlphaTest(GLI_tdstMaterial_* p_stMaterial);
+void EnableAlphaTest(GLI_tdstMaterial_* p_stMaterial);
+void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(GLD_tdstViewportAttributes_* p_stVpt, float XMin, float YMin, float XMax, float YMax, float u1, float u2, float v1, float v2, float xAngle, GLI_tdstMaterial_* hMaterial);
+void fn_vDisplayScrollTextMenu2D(float X, float Y, float W, char* szText, unsigned int ulTextColor);
+void fn_vPlaySoundInGameMenu2D(unsigned int uiGameMenuSoundID);
+
+static inline void fn_vUpdateSelectedTextSize(void)
+{
+    if (g_IsUpdateSelectedTextSize && g_CurrentActionMenu2D != eActionAreYouSure && g_CurrentActionMenu2D != eActionHelp)
+    {
+        if (g_IsIncreaseSelectedTextSize)
+        {
+            g_CurrentSelectedTextSize += 5;
+            if (g_CurrentSelectedTextSize > 290)
+                g_IsIncreaseSelectedTextSize = 0;
+        }
+        else
+        {
+            g_CurrentSelectedTextSize -= 5;
+            if (g_CurrentSelectedTextSize < 210)
+                g_IsIncreaseSelectedTextSize = 1;
+        }
+    }
+}
+
+static inline void fn_vDrawBackground(void)
+{
+    GLI_Material_fn_lSetTextureOp((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D, 0, 2);
+    DisableAlphaTest((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
+    GLI_vSetGlobalAlpha(255.0f);
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, (GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
+    GLI_vEnd2DSpritesWithUVs();
+}
+
+static inline void fn_vDrawForeground(void)
+{
+    GLI_Material_fn_lSetTextureOp((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D, 0, 3);
+    EnableAlphaTest((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
+    GLI_vSetGlobalAlpha(255.0f);
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, (GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
+    GLI_vEnd2DSpritesWithUVs();
+}
+
+static inline void fn_vAnimeStamp(void)
+{
+    if (g_NumStepAnimeStamp < 5.0f)
+    {
+        g_NumStepAnimeStamp++;
+        g_XCenterStamp += 0.6f;
+        g_YCenterStamp += 4.6f;
+        g_ScaleStamp -= 1.0f;
+    }
+    else
+    {
+        g_CurrentActionMenu2D = eActionShakeCamera;
+        g_StepShake = 5.0f;
+        fn_vPlaySoundInGameMenu2D(0);
+    }
+}
+
+static inline void fn_vShakeCamera(void)
+{
+    ((GLD_tdstViewportAttributes_*)g_p_stVpt)->iOffsetPosX = (int)(g_SignStepShake * g_StepShake);
+    ((GLD_tdstViewportAttributes_*)g_p_stVpt)->iOffsetPosY = (int)(g_SignStepShake * g_StepShake);
+    if (g_StepShake < 0.5f)
+    {
+        ((GLD_tdstViewportAttributes_*)g_p_stVpt)->iOffsetPosX = 0;
+        ((GLD_tdstViewportAttributes_*)g_p_stVpt)->iOffsetPosY = 0;
+        g_CurrentActionMenu2D = eActionNothing;
+    }
+    g_StepShake -= g_StepShake / 2.0f;
+    g_SignStepShake -= 2 * g_SignStepShake;
+}
+
+static inline void fn_vDrawBlackScreen(void)
+{
+    GLI_vSetGlobalAlpha(255.0f);
+    GLI_vDraw2DRectangleWithColor(0.0f, (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth, 0.0f, (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight, NULL, 0xFF000000);
+}
+
+/* Retail inlines fn_vDrawSelectedText inside this helper (two levels). */
+#pragma inline_depth(2)
+static inline void fn_vDrawHelpPage(void)
+{
+    char szMsg[50];
+    float fL;
+    float fH;
+    float fY_Ok;
+
+    TXT_fn_fComputePixelLengthOfString((char*)g_szHelp, &fL, &fH);
+    fL = 100.0f * (fL / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth);
+    fH = 100.0f * (fH / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight);
+    fL = 5.0f + fL / 2.0f;
+
+    fn_vDrawAreYouSureFrame(fL, 40.0f + fL, 50.0f + fH);
+
+    fY_Ok = 10.0f * (50.0f + fH - 5.0f);
+    TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, (char*)g_szHelp, 400.0f, 400.0f, 0.0f, 0xFFF5E9CF);
+
+    sprintf(szMsg, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[58].hText));
+    fn_vDrawSelectedText(400.0f, fY_Ok, szMsg);
+}
+
+static inline void fn_vDrawStamp(void)
+{
+    if (g_hFixMaterialForMenu2D)
+    {
+        if (fn_ulR3GetEnvScore(g_CurrentMenu2DPage + 1) > g_aMaxHappyScoreByLevel[g_CurrentMenu2DPage])
+            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp, g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp, 0.0f, 0.28f, 0.28f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        else
+            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp, g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp, 0.0f, 0.28f, 0.0f, 0.28f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    }
+}
+
+static inline void fn_vDrawArrows(void)
+{
+    if (g_NotLeft)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 7.05f, 45.9f, 12.91f, 53.32f, 0.67f, 0.82f, 0.43f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    if (g_NotRight)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 65.62f, 51.17f, 71.48f, 58.0f, 0.83f, 1.0f, 0.42f, 0.55f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+}
+
+static inline void fn_vDrawButtons(void)
+{
+    if (g_CurrentMenu2DPage == g_StartMenuPage || (g_ExitForbidden && g_CurrentIndSubMenu == -1))
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.82f, 61.32f, 77.14f, 66.79f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    if (g_NoBonusShortcut)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 72.85f, 77.14f, 76.36f, 82.81f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    if (g_NoGameShortcut)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.43f, 85.15f, 77.14f, 91.01f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    if (g_NoValidate)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.04f, 69.14f, 76.56f, 74.8f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+}
+
+static inline void fn_vDrawGears(void)
+{
+    if (g_hFixMaterialForMenu2D)
+    {
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 48.5f, 84.0f, 63.0f, 103.5f, 0.5f, 0.83f, 0.63f, 0.98f, g_AngleGear1, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.9f, 84.6f, 49.4f, 98.4f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 24.41f, 94.33f, 35.91f, 108.13f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    }
+}
+
+static inline void fn_vDrawQuitPage(void)
+{
+    if (g_hFixMaterialForMenu2D)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 8.0f, 20.0f, 60.0f, 60.0f, 0.0f, 1.0f, 0.05f, 0.625f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    fn_vDrawUnselectedText("\\jcDo you really want", 400.0f, 380.0f);
+    fn_vDrawUnselectedText("\\jcto quit", 400.0f, 460.0f);
+    if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eSaveFileTypePage)
+        fn_vDrawUnselectedText("\\jcand load a new game ?", 400.0f, 540.0f);
+    else if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
+        fn_vDrawUnselectedText("\\jcand revisit ?", 400.0f, 540.0f);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 2436–2534 */
 /* addr: 0x0028dd40  size: 4424 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2208,7 +2442,87 @@ void DrawTitle(void)
  */
 void fn_vDisplayInGameMenu2D(GLD_tdstViewportAttributes_* p_stVpt)
 {
-    /* TODO: decompile from asm/... */
+    g_p_stVpt = (int)p_stVpt;
+    fn_vUpdateSelectedTextSize();
+
+    fn_vManageMenu2D();
+
+    if (g_InGameMenu2DActivated)
+    {
+        CheckMenu2DTextures();
+
+        GLI_vEndWorldSprites();
+
+        if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage != eEndOfGamePage)
+        {
+            fn_vDrawBackground();
+
+            switch (g_CurrentActionMenu2D)
+            {
+            case eActionBeginOfPage:
+                fn_vAnimeBeginPage();
+                break;
+            case eActionEndOfPage:
+                fn_vAnimeEndPage();
+                break;
+            case eActionAnimeStamp:
+                fn_vAnimeStamp();
+                break;
+            case eActionShakeCamera:
+                fn_vShakeCamera();
+                break;
+            case eActionNothing:
+                break;
+            }
+        }
+        else
+        {
+            g_CurrentActionMenu2D = eActionNothing;
+            fn_vDrawBlackScreen();
+        }
+
+        DrawCurrentPage();
+
+        if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage != eEndOfGamePage)
+        {
+            if (g_CurrentActionMenu2D == eActionAreYouSure)
+                fn_vDrawAreYouSurePage();
+
+            if (g_CurrentActionMenu2D == eActionHelp)
+                fn_vDrawHelpPage();
+
+            GLI_vEndWorldSprites();
+
+            if ((g_CurrentActionMenu2D == eActionNothing || g_CurrentActionMenu2D == eActionShakeCamera) && aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
+                fn_vDrawStamp();
+
+            GLI_vEndWorldSprites();
+
+            DrawTitle();
+            GLI_vEndWorldSprites();
+
+            fn_vDisplayScrollTextMenu2D(744.0f, 159.0f, 180.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[101].hText), 0xFF000000);
+            fn_vDrawForeground();
+            if (g_CurrentActionMenu2D == eActionAnimeStamp)
+                fn_vDrawStamp();
+            GLI_vEndWorldSprites();
+
+            fn_vDrawArrows();
+            fn_vDrawButtons();
+            GLI_vEndWorldSprites();
+
+            fn_vDrawGlobalInfo();
+
+            fn_vDrawGears();
+        }
+        GLI_vEndWorldSprites();
+
+        if (g_CurrentActionMenu2D == eActionValidateSelection)
+            fn_vDrawQuitPage();
+
+        if (!g_InGameMenu2DActivated)
+            FreeMenu2DTextures();
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 18–18 */

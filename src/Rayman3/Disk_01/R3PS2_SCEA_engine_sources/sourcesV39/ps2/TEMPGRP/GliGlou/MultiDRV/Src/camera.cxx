@@ -233,23 +233,49 @@ void GLI_xAdjustCameraToViewport(short hDevice, short hViewport, GLI_tdstCamera_
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-typedef struct { int a, b, c; } IV3;
+/* MatSp.h inline: the VU0 macro-mode instructions have no C form.
+ * Matches only under 3.0.3; p_stVtmp is assigned first (retail sets up the
+ * matrix pointer register after the Vtmp one). */
+inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
+{
+    MTH4D_tdstVector_ Vtmp;
+    MTH4D_tdstVector_* p_stVtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
+
+    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    asm {
+        lqc2 vf1, 0x0(p_stVtmp)
+        lqc2 vf2, 0x0(p_stMatrix)
+        lqc2 vf3, 0x10(p_stMatrix)
+        lqc2 vf4, 0x20(p_stMatrix)
+        lqc2 vf5, 0x30(p_stMatrix)
+        vmulax.xyzw ACC, vf2, vf1x
+        vmadday.xyzw ACC, vf3, vf1y
+        vmaddaz.xyzw ACC, vf4, vf1z
+        vmaddw.xyzw vf6, vf5, vf0w
+        nop
+        nop
+        sqc2 vf6, 0x0(p_stVtmp)
+    }
+    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+}
+
 void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVector_* p_stPos3D, float xRatioX, float xRatioY, float xSize)
 {
     MAT_tdstTransformation_ stMatrix;
     MAT_tdstTransformation_ stInvMatrix;
-    MTH3D_tdstVector_ stTemp;
     MTH3D_tdstVector_ stVec;
     GLI_tdstCamera_* p_stCam;
     float fRatio;
-    float fX;
-    float fY;
+    GLI_tdst2DVertex_ stPos2D;
     float xScreen;
 
     fRatio = (float)p_stVpt->dwWidth / 640.0f;
+    stPos2D.xX = 640.0f * xRatioX;
+    stPos2D.xY = 480.0f * xRatioY;
+
     p_stCam = *(GLI_tdstCamera_**)p_stVpt->p_vSpecificToXD;
-    fX = 640.0f * xRatioX;
-    fY = 480.0f * xRatioY;
 
     switch (p_stCam->lCameraMode)
     {
@@ -270,38 +296,21 @@ void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_t
 
     if (xSize != 0.0f)
     {
-        stVec.xX = ((fX - 320.0f) / p_stCam->stScale.xX) / xSize;
-        stVec.xY = ((fY - 240.0f) / p_stCam->stScale.xY) / xSize;
+        stVec.xX = ((stPos2D.xX - 320.0f) / p_stCam->stScale.xX) / xSize;
+        stVec.xY = ((stPos2D.xY - 240.0f) / p_stCam->stScale.xY) / xSize;
         stVec.xZ = xScreen * ((1.0f + xSize) / xSize);
         stVec.xZ = stVec.xZ / (fRatio * fRatio);
     }
     else
     {
-        stVec.xX = (fX - 320.0f) / p_stCam->stScale.xX;
-        stVec.xY = (fY - 240.0f) / p_stCam->stScale.xY;
+        stVec.xX = (stPos2D.xX - 320.0f) / p_stCam->stScale.xX;
+        stVec.xY = (stPos2D.xY - 240.0f) / p_stCam->stScale.xY;
         stVec.xZ = 0.0f;
     }
 
     stMatrix = p_stCam->stMatrix;
     MAT_fn_vInvert(&stInvMatrix, &stMatrix);
-    stTemp = stVec;
-    {
-        float* pMat = (float*)&stInvMatrix.stTransformMatrix;
-        float* pVec = (float*)&stTemp;
-        asm {
-            lqc2 $vf1, 0x0(pVec)
-            lqc2 $vf2, 0x0(pMat)
-            lqc2 $vf3, 0x10(pMat)
-            lqc2 $vf4, 0x20(pMat)
-            lqc2 $vf5, 0x30(pMat)
-            vmulax.xyzw $ACC, $vf2, $vf1x
-            vmadday.xyzw $ACC, $vf3, $vf1y
-            vmaddaz.xyzw $ACC, $vf4, $vf1z
-            vmaddw.xyzw $vf6, $vf5, $vf0w
-            sqc2 $vf6, 0x0(pVec)
-        }
-    }
-    *p_stPos3D = stTemp;
+    MAT_fn_vApplyOnVertex(p_stPos3D, &stInvMatrix, &stVec);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\camera.cxx lines 242–424 */

@@ -1298,60 +1298,13 @@ void PS2glInit(void);
 unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo);
 
 /* Signature completed from the same-TU declaration record (MWCC omits unreferenced parameters from definitions). */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 126
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 126–126 */
-/* addr: 0x001861f0  size: 8 bytes */
 void DefaultHandleExpose(int param0, int param1)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 129–163 */
-/* addr: 0x001860b0  size: 308 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 129
- *   +0x0010 -> line 135
- *   +0x0014 -> line 129
- *   +0x0038 -> line 135
- *   +0x0040 -> line 137
- *   +0x0058 -> line 139
- *   +0x005c -> line 138
- *   +0x0060 -> line 141
- *   +0x0064 -> line 140
- *   +0x0068 -> line 141
- *   +0x006c -> line 142
- *   +0x0078 -> line 143
- *   +0x007c -> line 144
- *   +0x0080 -> line 145
- *   +0x0090 -> line 147
- *   +0x0094 -> line 146
- *   +0x0098 -> line 149
- *   +0x009c -> line 148
- *   +0x00a0 -> line 149
- *   +0x00a4 -> line 150
- *   +0x00b0 -> line 151
- *   +0x00b4 -> line 152
- *   +0x00b8 -> line 153
- *   +0x00c8 -> line 155
- *   +0x00cc -> line 154
- *   +0x00d0 -> line 157
- *   +0x00d4 -> line 156
- *   +0x00d8 -> line 157
- *   +0x00dc -> line 158
- *   +0x00e8 -> line 159
- *   +0x00ec -> line 160
- *   +0x00f0 -> line 159
- *   +0x00f4 -> line 161
- *   +0x0108 -> line 162
- *   +0x010c -> line 163
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int MouseLoc(int x, int y, unsigned int button)
 {
     _AUX_EVENTREC info;
@@ -1392,47 +1345,6 @@ unsigned int MouseLoc(int x, int y, unsigned int button)
     return flag;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 166–200 */
-/* addr: 0x00185f70  size: 308 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 166
- *   +0x0010 -> line 172
- *   +0x0014 -> line 166
- *   +0x0038 -> line 172
- *   +0x0040 -> line 174
- *   +0x0058 -> line 176
- *   +0x005c -> line 175
- *   +0x0060 -> line 178
- *   +0x0064 -> line 177
- *   +0x0068 -> line 178
- *   +0x006c -> line 179
- *   +0x0078 -> line 180
- *   +0x007c -> line 181
- *   +0x0080 -> line 182
- *   +0x0090 -> line 184
- *   +0x0094 -> line 183
- *   +0x0098 -> line 186
- *   +0x009c -> line 185
- *   +0x00a0 -> line 186
- *   +0x00a4 -> line 187
- *   +0x00b0 -> line 188
- *   +0x00b4 -> line 189
- *   +0x00b8 -> line 190
- *   +0x00c8 -> line 192
- *   +0x00cc -> line 191
- *   +0x00d0 -> line 194
- *   +0x00d4 -> line 193
- *   +0x00d8 -> line 194
- *   +0x00dc -> line 195
- *   +0x00e8 -> line 196
- *   +0x00ec -> line 197
- *   +0x00f0 -> line 196
- *   +0x00f4 -> line 198
- *   +0x0108 -> line 199
- *   +0x010c -> line 200
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int MouseUp(int x, int y, unsigned int button)
 {
     _AUX_EVENTREC info;
@@ -1473,47 +1385,6 @@ unsigned int MouseUp(int x, int y, unsigned int button)
     return flag;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 203–237 */
-/* addr: 0x00185e30  size: 308 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 203
- *   +0x0010 -> line 209
- *   +0x0014 -> line 203
- *   +0x0038 -> line 209
- *   +0x0040 -> line 211
- *   +0x0058 -> line 213
- *   +0x005c -> line 212
- *   +0x0060 -> line 215
- *   +0x0064 -> line 214
- *   +0x0068 -> line 215
- *   +0x006c -> line 216
- *   +0x0078 -> line 217
- *   +0x007c -> line 218
- *   +0x0080 -> line 219
- *   +0x0090 -> line 221
- *   +0x0094 -> line 220
- *   +0x0098 -> line 223
- *   +0x009c -> line 222
- *   +0x00a0 -> line 223
- *   +0x00a4 -> line 224
- *   +0x00b0 -> line 225
- *   +0x00b4 -> line 226
- *   +0x00b8 -> line 227
- *   +0x00c8 -> line 229
- *   +0x00cc -> line 228
- *   +0x00d0 -> line 231
- *   +0x00d4 -> line 230
- *   +0x00d8 -> line 231
- *   +0x00dc -> line 232
- *   +0x00e8 -> line 233
- *   +0x00ec -> line 234
- *   +0x00f0 -> line 233
- *   +0x00f4 -> line 235
- *   +0x0108 -> line 236
- *   +0x010c -> line 237
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int MouseDown(int x, int y, unsigned int button)
 {
     _AUX_EVENTREC info;
@@ -1554,23 +1425,6 @@ unsigned int MouseDown(int x, int y, unsigned int button)
     return flag;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 240–257 */
-/* addr: 0x00185d80  size: 172 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 240
- *   +0x0024 -> line 245
- *   +0x0030 -> line 247
- *   +0x003c -> line 249
- *   +0x005c -> line 251
- *   +0x0068 -> line 252
- *   +0x006c -> line 253
- *   +0x0070 -> line 252
- *   +0x0074 -> line 254
- *   +0x0088 -> line 256
- *   +0x008c -> line 257
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int KeyDown(int key, unsigned int status)
 {
     unsigned int flag;
@@ -1591,29 +1445,11 @@ unsigned int KeyDown(int key, unsigned int status)
     return flag;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 337–337 */
-/* addr: 0x00185d70  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 337
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2auxSwapBuffers(void)
 {
     PS2glSwapBuffers();
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 471–482 */
-/* addr: 0x00185d40  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 471
- *   +0x0008 -> line 476
- *   +0x0014 -> line 478
- *   +0x0018 -> line 480
- *   +0x0020 -> line 482
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2auxInitDisplayMode(unsigned int eMode)
 {
     g_eDisplayMode = eMode;
@@ -1623,81 +1459,6 @@ void PS2auxInitDisplayMode(unsigned int eMode)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 495–580 */
-/* addr: 0x00185b50  size: 496 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 495
- *   +0x000c -> line 496
- *   +0x0018 -> line 497
- *   +0x0020 -> line 498
- *   +0x002c -> line 499
- *   +0x0038 -> line 500
- *   +0x0044 -> line 502
- *   +0x0048 -> line 504
- *   +0x0054 -> line 505
- *   +0x0060 -> line 506
- *   +0x0068 -> line 507
- *   +0x0074 -> line 508
- *   +0x0080 -> line 509
- *   +0x008c -> line 510
- *   +0x0094 -> line 511
- *   +0x00a0 -> line 512
- *   +0x00ac -> line 513
- *   +0x00b8 -> line 515
- *   +0x00bc -> line 517
- *   +0x00c8 -> line 519
- *   +0x00cc -> line 520
- *   +0x00d0 -> line 519
- *   +0x00d4 -> line 521
- *   +0x00dc -> line 522
- *   +0x00e4 -> line 524
- *   +0x00e8 -> line 525
- *   +0x00ec -> line 524
- *   +0x00f0 -> line 526
- *   +0x00f8 -> line 527
- *   +0x0104 -> line 529
- *   +0x0108 -> line 530
- *   +0x010c -> line 529
- *   +0x0110 -> line 531
- *   +0x0118 -> line 532
- *   +0x0120 -> line 535
- *   +0x0124 -> line 534
- *   +0x0128 -> line 536
- *   +0x0130 -> line 539
- *   +0x0134 -> line 540
- *   +0x0138 -> line 543
- *   +0x0144 -> line 545
- *   +0x0148 -> line 546
- *   +0x014c -> line 545
- *   +0x0150 -> line 547
- *   +0x0158 -> line 548
- *   +0x0160 -> line 551
- *   +0x0164 -> line 550
- *   +0x0168 -> line 552
- *   +0x0170 -> line 553
- *   +0x017c -> line 555
- *   +0x0180 -> line 556
- *   +0x0184 -> line 555
- *   +0x0188 -> line 557
- *   +0x0190 -> line 558
- *   +0x0198 -> line 561
- *   +0x019c -> line 560
- *   +0x01a0 -> line 562
- *   +0x01a8 -> line 563
- *   +0x01b4 -> line 565
- *   +0x01b8 -> line 566
- *   +0x01bc -> line 565
- *   +0x01c0 -> line 567
- *   +0x01c8 -> line 568
- *   +0x01d0 -> line 571
- *   +0x01d4 -> line 570
- *   +0x01d8 -> line 572
- *   +0x01e0 -> line 575
- *   +0x01e4 -> line 576
- *   +0x01e8 -> line 580
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2auxInitPosition(int x, int y, int w, int h)
 {
     if (w >= 0x280)
@@ -1782,75 +1543,6 @@ void PS2auxInitPosition(int x, int y, int w, int h)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 584–643 */
-/* addr: 0x001859c0  size: 400 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 584
- *   +0x0008 -> line 593
- *   +0x0014 -> line 597
- *   +0x0020 -> line 598
- *   +0x0028 -> line 604
- *   +0x0038 -> line 605
- *   +0x0040 -> line 608
- *   +0x0048 -> line 609
- *   +0x004c -> line 608
- *   +0x0050 -> line 609
- *   +0x005c -> line 608
- *   +0x0060 -> line 610
- *   +0x006c -> line 609
- *   +0x0070 -> line 611
- *   +0x0090 -> line 612
- *   +0x0098 -> line 613
- *   +0x00a8 -> line 615
- *   +0x00b8 -> line 616
- *   +0x00bc -> line 619
- *   +0x00c0 -> line 617
- *   +0x00c4 -> line 616
- *   +0x00cc -> line 617
- *   +0x00d0 -> line 616
- *   +0x00d4 -> line 618
- *   +0x00dc -> line 620
- *   +0x00e0 -> line 618
- *   +0x00e4 -> line 621
- *   +0x00e8 -> line 618
- *   +0x00ec -> line 623
- *   +0x00f0 -> line 624
- *   +0x00f4 -> line 622
- *   +0x00f8 -> line 617
- *   +0x00fc -> line 628
- *   +0x0100 -> line 619
- *   +0x0104 -> line 620
- *   +0x0108 -> line 623
- *   +0x010c -> line 624
- *   +0x0110 -> line 625
- *   +0x0114 -> line 626
- *   +0x0118 -> line 621
- *   +0x011c -> line 622
- *   +0x0120 -> line 625
- *   +0x0124 -> line 628
- *   +0x012c -> line 630
- *   +0x0138 -> line 634
- *   +0x013c -> line 632
- *   +0x0140 -> line 634
- *   +0x0144 -> line 635
- *   +0x0148 -> line 634
- *   +0x014c -> line 635
- *   +0x0150 -> line 636
- *   +0x0154 -> line 635
- *   +0x0158 -> line 636
- *   +0x015c -> line 637
- *   +0x0160 -> line 636
- *   +0x0164 -> line 637
- *   +0x0168 -> line 638
- *   +0x016c -> line 637
- *   +0x0170 -> line 638
- *   +0x0174 -> line 639
- *   +0x0178 -> line 638
- *   +0x017c -> line 639
- *   +0x0184 -> line 643
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int PS2auxInitWindow(void)
 {
     _GL_BUFFERINFO stBufferInfo;
@@ -1900,28 +1592,6 @@ unsigned int PS2auxInitWindow(void)
     return r;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 177–215 */
-/* addr: 0x00185930  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 177
- *   +0x0004 -> line 198
- *   +0x0008 -> line 177
- *   +0x0014 -> line 198
- *   +0x0024 -> line 199
- *   +0x002c -> line 200
- *   +0x003c -> line 201
- *   +0x0044 -> line 202
- *   +0x0050 -> line 204
- *   +0x0054 -> line 211
- *   +0x0058 -> line 204
- *   +0x005c -> line 212
- *   +0x0060 -> line 206
- *   +0x0068 -> line 211
- *   +0x0070 -> line 212
- *   +0x0078 -> line 215
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void VU1SendPackage(_sceDmaTag* pTag)
 {
     if (sceGsSyncPath(0, 0))

@@ -1385,14 +1385,6 @@ tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void);
 unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(HIE_tdstSuperObject_* hCharacter);
 unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterList(HIE_tdstSuperObject_* hCharacter);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\AlwAct.c lines 95–96 */
-/* addr: 0x0025b130  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 95
- *   +0x0018 -> line 96
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterList(HIE_tdstSuperObject_* hCharacter)
 {
@@ -1402,19 +1394,6 @@ unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterList(HIE_tdstSuperObjec
     return bReturn;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\AlwAct.c lines 103–113 */
-/* addr: 0x0025b0c0  size: 104 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 103
- *   +0x0024 -> line 105
- *   +0x0034 -> line 107
- *   +0x004c -> line 108
- *   +0x0050 -> line 109
- *   +0x005c -> line 110
- *   +0x0060 -> line 113
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(HIE_tdstSuperObject_* hCharacter)
 {
     tdstAlwaysActiveCharacter_* hCharNode;
@@ -1433,29 +1412,11 @@ unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActiv
     return bReturn;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\AlwAct.c lines 117–118 */
-/* addr: 0x0025b0b0  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 117
- *   +0x0004 -> line 118
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void)
 {
     return g_stEngineStructure.hAlwaysActiveCharactersList.hFirstElementDyn;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\AlwAct.c lines 125–132 */
-/* addr: 0x0025b070  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 125
- *   +0x0008 -> line 127
- *   +0x0010 -> line 128
- *   +0x0030 -> line 132
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(tdstAlwaysActiveCharacter_* hCharNode, unsigned char bTestDynamicAlwaysActive)
 {
     tdstAlwaysActiveCharacter_* hNextCharNode;
@@ -1467,26 +1428,6 @@ tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(tdstAlwaysActiveChar
     return hNextCharNode;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\AlwAct.c lines 137–168 */
-/* addr: 0x0025afd0  size: 152 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 137
- *   +0x0004 -> line 141
- *   +0x0008 -> line 137
- *   +0x000c -> line 141
- *   +0x0018 -> line 143
- *   +0x0024 -> line 146
- *   +0x0028 -> line 145
- *   +0x002c -> line 147
- *   +0x0030 -> line 148
- *   +0x0040 -> line 149
- *   +0x0048 -> line 154
- *   +0x0050 -> line 155
- *   +0x0074 -> line 156
- *   +0x008c -> line 168
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vChangeDynamicAlwaysActiveState(HIE_tdstSuperObject_* hCharacter, unsigned char bNewState)
 {
     char buffer[256];
@@ -1511,16 +1452,6 @@ void fn_vChangeDynamicAlwaysActiveState(HIE_tdstSuperObject_* hCharacter, unsign
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\AlwAct.c lines 174–178 */
-/* addr: 0x0025af90  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 174
- *   +0x0010 -> line 176
- *   +0x0014 -> line 177
- *   +0x0030 -> line 178
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vReInitAllDynamicAlwaysActiveState(void)
 {
     tdstAlwaysActiveCharacter_* hCharNode;
@@ -1531,16 +1462,6 @@ void fn_vReInitAllDynamicAlwaysActiveState(void)
     } while (hCharNode != (tdstAlwaysActiveCharacter_*)0);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\AlwAct.c lines 184–188 */
-/* addr: 0x0025af50  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 184
- *   +0x0010 -> line 186
- *   +0x0028 -> line 187
- *   +0x0038 -> line 188
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vReInitAllMiscFlagForAlwaysActiveState(void)
 {
     tdstAlwaysActiveCharacter_* hCharNode;
@@ -1551,27 +1472,6 @@ void fn_vReInitAllMiscFlagForAlwaysActiveState(void)
     } while (hCharNode != (tdstAlwaysActiveCharacter_*)0);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\AlwAct.c lines 90–135 */
-/* addr: 0x0025ad10  size: 568 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 90
- *   +0x0020 -> line 94
- *   +0x0034 -> line 96
- *   +0x003c -> line 97
- *   +0x0058 -> line 99
- *   +0x0060 -> line 101
- *   +0x0078 -> line 104
- *   +0x00a0 -> line 109
- *   +0x00d0 -> line 113
- *   +0x00fc -> line 114
- *   +0x0104 -> line 117
- *   +0x0184 -> line 126
- *   +0x01bc -> line 130
- *   +0x01ec -> line 132
- *   +0x0218 -> line 135
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vDestroyAllHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
 {
     HIE_tdstSuperObject_* p_stNextChild;

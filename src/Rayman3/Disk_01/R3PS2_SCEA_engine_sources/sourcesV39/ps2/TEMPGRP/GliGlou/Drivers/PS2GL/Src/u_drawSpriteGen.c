@@ -2629,69 +2629,86 @@ void J_DrawSpriteGenListAnimated(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pPa
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* MatSp.h inline: the VU0 macro-mode instructions have no C form. */
+inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
+{
+    MTH4D_tdstVector_ Vtmp;
+    MTH4D_tdstVector_* p_stVtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
+
+    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    asm {
+        lqc2 vf1, 0x0(p_stVtmp)
+        lqc2 vf2, 0x0(p_stMatrix)
+        lqc2 vf3, 0x10(p_stMatrix)
+        lqc2 vf4, 0x20(p_stMatrix)
+        lqc2 vf5, 0x30(p_stMatrix)
+        vmulax.xyzw ACC, vf2, vf1x
+        vmadday.xyzw ACC, vf3, vf1y
+        vmaddaz.xyzw ACC, vf4, vf1z
+        vmaddw.xyzw vf6, vf5, vf0w
+        nop
+        nop
+        sqc2 vf6, 0x0(p_stVtmp)
+    }
+    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+}
+
+inline float MTH3D_M_xSqrNormVector(MTH3D_tdstVector_* p_stVector)
+{
+    return MTH_M_xSqrNorm(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
+}
+
+#define MTH3D_M_vSetVectorElements(v, x, y, z) { (v)->xX = (x); (v)->xY = (y); (v)->xZ = (z); }
+
 float SpriteGenCalculateNorm(MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_stMax)
 {
-    float MinNorme;
-    MTH3D_tdstVector_ SourceVect;
     MTH3D_tdstVector_ DistVect;
+    MTH3D_tdstVector_ SourceVect;
+    float MinNorme;
+    float Norme;
 
-    SourceVect = *p_stMin;
-    SPRITEGEN_TRANSFORM_VERTEX(&DistVect, &SourceVect);
-    MinNorme = DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ;
+    MTH3D_M_vSetVectorElements(&SourceVect, p_stMin->xX, p_stMin->xY, p_stMin->xZ);
 
-    SourceVect.xX = p_stMax->xX;
-    SourceVect.xY = p_stMax->xY;
-    SourceVect.xZ = p_stMax->xZ;
-    SPRITEGEN_TRANSFORM_VERTEX(&DistVect, &SourceVect);
-    if (DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ < MinNorme)
-        MinNorme = DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ;
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect);
+    MinNorme = MTH3D_M_xSqrNormVector(&DistVect);
 
-    SourceVect.xX = p_stMin->xX;
-    SourceVect.xY = p_stMax->xY;
-    SourceVect.xZ = p_stMax->xZ;
-    SPRITEGEN_TRANSFORM_VERTEX(&DistVect, &SourceVect);
-    if (DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ < MinNorme)
-        MinNorme = DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ;
 
-    SourceVect.xX = p_stMin->xX;
-    SourceVect.xY = p_stMin->xY;
-    SourceVect.xZ = p_stMax->xZ;
-    SPRITEGEN_TRANSFORM_VERTEX(&DistVect, &SourceVect);
-    if (DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ < MinNorme)
-        MinNorme = DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ;
+    MTH3D_M_vSetVectorElements(&SourceVect, p_stMax->xX, p_stMax->xY, p_stMax->xZ);
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MTH3D_M_vSetVectorElements(&SourceVect, p_stMin->xX, p_stMax->xY, p_stMax->xZ);
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MTH3D_M_vSetVectorElements(&SourceVect, p_stMin->xX, p_stMin->xY, p_stMax->xZ);
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MTH3D_M_vSetVectorElements(&SourceVect, p_stMin->xX, p_stMax->xY, p_stMin->xZ);
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MTH3D_M_vSetVectorElements(&SourceVect, p_stMax->xX, p_stMin->xY, p_stMax->xZ);
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MTH3D_M_vSetVectorElements(&SourceVect, p_stMax->xX, p_stMax->xY, p_stMin->xZ);
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MTH3D_M_vSetVectorElements(&SourceVect, p_stMax->xX, p_stMin->xY, p_stMin->xZ);
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
 
-    SourceVect.xX = p_stMax->xX;
-    SourceVect.xY = p_stMin->xY;
-    SourceVect.xZ = p_stMax->xZ;
-    SPRITEGEN_TRANSFORM_VERTEX(&DistVect, &SourceVect);
-    if (DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ < MinNorme)
-        MinNorme = DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ;
+    MinNorme = MTH_M_xSqrt(MinNorme);
 
-    SourceVect.xX = p_stMax->xX;
-    SourceVect.xY = p_stMax->xY;
-    SourceVect.xZ = p_stMin->xZ;
-    SPRITEGEN_TRANSFORM_VERTEX(&DistVect, &SourceVect);
-    if (DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ < MinNorme)
-        MinNorme = DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ;
+    GLI_SpriteGenMustSkipEvery = 10000;
+    GLI_SpriteGenMustDisplayEvery = 0;
 
-    SourceVect.xX = p_stMax->xX;
-    SourceVect.xY = p_stMin->xY;
-    SourceVect.xZ = p_stMin->xZ;
-    SPRITEGEN_TRANSFORM_VERTEX(&DistVect, &SourceVect);
-    if (DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ < MinNorme)
-        MinNorme = DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ;
 
-    SourceVect.xX = p_stMin->xX;
-    SourceVect.xY = p_stMax->xY;
-    SourceVect.xZ = p_stMin->xZ;
-    SPRITEGEN_TRANSFORM_VERTEX(&DistVect, &SourceVect);
-    if (DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ < MinNorme)
-        MinNorme = DistVect.xX * DistVect.xX + DistVect.xY * DistVect.xY + DistVect.xZ * DistVect.xZ;
-
-    GLI_g_CurrentSpriteGenIndex = 0;
-    GLI_g_SpriteGenNorme = 10000;
-    return __builtin_sqrt(MinNorme);
+    return MinNorme;
 }
+
+unsigned int J_CreateParticlesOnFace(J_ParticleSprite_* pGeneratedSprites, unsigned int MaxParticles, J_ParticleFace_* pFace, float _fU, float _fV, float NoiseLevel);
+void J_RemoveRedundantSprites(J_ParticleSprite_* pList, unsigned int NbSprites);
+
+#define SPRITEGEN_LIGHT_COLOR(c, lm) \
+    { \
+        (c)[0] = (c)[0] * ((c)[0] * (lm)); if ((c)[0] < 0.0f) (c)[0] = 0.0f; if ((c)[0] > 1.0f) (c)[0] = 1.0f; \
+        (c)[1] = (c)[1] * ((c)[1] * (lm)); if ((c)[1] < 0.0f) (c)[1] = 0.0f; if ((c)[1] > 1.0f) (c)[1] = 1.0f; \
+        (c)[2] = (c)[2] * ((c)[2] * (lm)); if ((c)[2] < 0.0f) (c)[2] = 0.0f; if ((c)[2] > 1.0f) (c)[2] = 1.0f; \
+        if ((c)[3] < 0.0f) (c)[3] = 0.0f; if ((c)[3] > 1.0f) (c)[3] = 1.0f; \
+    }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSpriteGen.c lines 1015–1318 */
 /* addr: 0x002ba130  size: 3404 bytes */
@@ -2893,32 +2910,220 @@ float SpriteGenCalculateNorm(MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_st
  */
 void GLI_vSendEITToSpriteGeneratorNew(GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, float* LightMaps, float (*pV1)[4], float (*pU1)[4], float** pVertexTransparency)
 {
-    float ratio;
-    ISI_tdstColor_* param0;
-    float (*pV)[4];
-    float* LightMapU;
-    float LM3;
-    float LM2;
-    float LM1;
-    unsigned int NoScroll;
-    float Norme;
-    float NoiseLevel;
-    GEO_tdstTripledIndex_* p_stListOfFacesTripled;
-    GLI_SpecificPS2GL_Structure_* pSpecif;
-    unsigned int I3;
-    unsigned int I2;
-    unsigned int I1;
-    unsigned int* pNbGenSave;
-    unsigned int NbGenerated;
-    J_ParticleFace_ Face;
-    float TempParticleList[4096][4];
-    J_ParticleSprite_* ParticleList;
-    float DV;
-    float DU;
-    float fAddV;
-    float fAddU;
     unsigned int i;
-    /* TODO: decompile from asm/... */
+    float fAddU;
+    float fAddV;
+    float DU;
+    float DV;
+    J_ParticleSprite_* ParticleList;
+    float TempParticleList[4096][4];
+    J_ParticleFace_ Face;
+    unsigned int NbGenerated;
+    unsigned int* pNbGenSave;
+    unsigned int I1;
+    unsigned int I2;
+    unsigned int I3;
+    GLI_SpecificPS2GL_Structure_* pSpecif;
+    GEO_tdstTripledIndex_* p_stListOfFacesTripled;
+    float NoiseLevel;
+    float Norme;
+    unsigned int NoScroll;
+    float LM1;
+    float LM2;
+    float LM3;
+    float* LightMapU;
+    float (*pV)[4];
+    ISI_tdstColor_* param0;
+    float ratio;
+
+    NbGenerated = 0;
+    NoScroll = 0;
+    pSpecif = GLI_pstGetSpecificStructureFromEIT(p_stEIT);
+    Norme = 60.0f;
+    if (Norme <= 120.0f)
+    {
+        GLI_vClearCop0Register24();
+        if (p_stEIT->hVisualMaterial->uiFlags & 0x10)
+            GLI_g_Generate3DSpriteGens = 1;
+        else
+            GLI_g_Generate3DSpriteGens = 0;
+        if (p_stEIT->hVisualMaterial->uiFlags & 8)
+            g_AnimatedSpriteGen = 1;
+        else
+            g_AnimatedSpriteGen = 0;
+        GLI_BIG_GLOBALS_hCurrentMaterial = (int)p_stEIT->hVisualMaterial;
+        if (((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU == 0.0f && ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV == 0.0f)
+            NoScroll = 1;
+
+        if (!GLI_g_Generate3DSpriteGens && !g_AnimatedSpriteGen)
+        {
+            /* A block-local copy of LightMaps (not in the retail debug list) is what
+             * gives p_stEIT $fp and ParticleList $s7 as in retail. */
+            float* pLightMap = LightMaps;
+
+            GLI_vClearCop0Register24();
+            GLI_vSendEITToSpriteGeneratorNewSimple(p_stEIT, pRLIs, pLightMap, pV1, pU1, pVertexTransparency);
+            return;
+        }
+
+        if (!pSpecif->SpriteGenArray || !NoScroll)
+        {
+            ParticleList = (J_ParticleSprite_*)TempParticleList;
+            if (NoScroll)
+            {
+                pSpecif->SpriteGenArray = ((unsigned int (*)(unsigned int))PS2glAllocator64)(0x40010);
+                pNbGenSave = (unsigned int*)pSpecif->SpriteGenArray;
+                ParticleList = (J_ParticleSprite_*)((unsigned int)pNbGenSave + 0x10);
+                if (pNbGenSave == NULL)
+                {
+                    printf("\n\n\n\n\n\n\n*** NULL SpriteGenArray ***\n\n\n\n\n\n");
+                    GLI_vClearCop0Register24();
+                    return;
+                }
+            }
+
+            DU = ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->stDiffuse.xR;
+            DV = ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->stDiffuse.xG;
+            NoiseLevel = ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->stAmbient.xB;
+            if (DU <= 0.1f) DU = 0.1f;
+            if (DV <= 0.1f) DV = 0.1f;
+
+            p_stListOfFacesTripled = p_stEIT->d_stListOfFacesTripled;
+            ratio = 1000.0f * g_ffFrameTime;
+            fAddU = ratio * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU;
+            fAddV = ratio * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV;
+            LightMapU = (float*)g_p_stLightMapUForNextObjectToDraw;
+
+            for (i = 0; i < p_stEIT->xNbFaces; i++)
+            {
+                I1 = p_stListOfFacesTripled->a3_xIndex[0];
+                I2 = p_stListOfFacesTripled->a3_xIndex[1];
+                I3 = p_stListOfFacesTripled->a3_xIndex[2];
+                if (LightMapU)
+                {
+                    LM1 = LightMapU[I1];
+                    LM2 = LightMapU[I2];
+                    LM3 = LightMapU[I3];
+                }
+
+                Face.pPoints[0][0] = pV1[0][0];
+                Face.pPoints[0][1] = pV1[0][1];
+                Face.pPoints[0][2] = pV1[0][2];
+                Face.pPoints[1][0] = pV1[1][0];
+                Face.pPoints[1][1] = pV1[1][1];
+                Face.pPoints[1][2] = pV1[1][2];
+                Face.pPoints[2][0] = pV1[2][0];
+                Face.pPoints[2][1] = pV1[2][1];
+                Face.pPoints[2][2] = pV1[2][2];
+                pV1 += 3;
+
+                if (!pRLIs || pRLIs == NULL)
+                {
+                    Face.pColors[0][0] = 1.0f;
+                    Face.pColors[0][1] = 1.0f;
+                    Face.pColors[0][2] = 1.0f;
+                    Face.pColors[0][3] = 0.1f;
+
+                    Face.pColors[1][0] = 1.0f;
+                    Face.pColors[1][1] = 1.0f;
+                    Face.pColors[1][2] = 1.0f;
+                    Face.pColors[1][3] = 0.1f;
+
+                    Face.pColors[2][0] = 1.0f;
+                    Face.pColors[2][1] = 1.0f;
+                    Face.pColors[2][2] = 1.0f;
+                    Face.pColors[2][3] = 0.1f;
+                }
+                else
+                {
+                    param0 = &pRLIs[I1];
+                    Face.pColors[0][0] = 0.003921569f * (float)param0->xRed;
+                    Face.pColors[0][1] = 0.003921569f * (float)param0->xGreen;
+                    Face.pColors[0][2] = 0.003921569f * (float)param0->xBlue;
+                    Face.pColors[0][3] = 1.0f + 0.003921569f * (float)param0->xAlpha;
+
+                    SPRITEGEN_LIGHT_COLOR(Face.pColors[0], LM1);
+
+                    param0 = &pRLIs[I2];
+                    Face.pColors[1][0] = 0.003921569f * (float)param0->xRed;
+                    Face.pColors[1][1] = 0.003921569f * (float)param0->xGreen;
+                    Face.pColors[1][2] = 0.003921569f * (float)param0->xBlue;
+                    Face.pColors[1][3] = 1.0f + 0.003921569f * (float)param0->xAlpha;
+
+                    SPRITEGEN_LIGHT_COLOR(Face.pColors[1], LM2);
+
+                    param0 = &pRLIs[I3];
+                    Face.pColors[2][0] = 0.003921569f * (float)param0->xRed;
+                    Face.pColors[2][1] = 0.003921569f * (float)param0->xGreen;
+                    Face.pColors[2][2] = 0.003921569f * (float)param0->xBlue;
+                    Face.pColors[2][3] = 1.0f + 0.003921569f * (float)param0->xAlpha;
+
+                    SPRITEGEN_LIGHT_COLOR(Face.pColors[2], LM3);
+                }
+
+                Face.pUVs[0][0] = pU1[0][0] + fAddU;
+                Face.pUVs[0][1] = pU1[0][1] + fAddV;
+                Face.pUVs[1][0] = pU1[1][0] + fAddU;
+                Face.pUVs[1][1] = pU1[1][1] + fAddV;
+                Face.pUVs[2][0] = pU1[2][0] + fAddU;
+                Face.pUVs[2][1] = pU1[2][1] + fAddV;
+                pU1 += 3;
+
+                NbGenerated += J_CreateParticlesOnFace(&ParticleList[NbGenerated], 0xFFF - NbGenerated, &Face, DU, DV, NoiseLevel);
+                p_stListOfFacesTripled++;
+            }
+
+            if (GLI_g_SpriteGenCheckSame)
+                J_RemoveRedundantSprites(ParticleList, NbGenerated);
+
+            if (NoScroll)
+            {
+                ParticleList = (J_ParticleSprite_*)(pSpecif->SpriteGenArray + 0x10);
+                *pNbGenSave = NbGenerated;
+            }
+        }
+        else
+        {
+            NbGenerated = *(unsigned int*)pSpecif->SpriteGenArray;
+            ParticleList = (J_ParticleSprite_*)(pSpecif->SpriteGenArray + 0x10);
+        }
+
+        if (Norme <= 60.0f)
+            GLI_SpriteGenMustDisplayEvery = NbGenerated;
+        else
+        {
+            GLI_SpriteGenMustDisplayEvery = (unsigned int)((1.0f - (Norme - 60.0f) / 60.0f) * (float)NbGenerated);
+        }
+
+        GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
+        if (GLI_g_Generate3DSpriteGens)
+        {
+            if (g_AnimatedSpriteGen)
+            {
+                if (GLI_SpriteGenMustDisplayEvery)
+                    J_Draw3DSpriteGenListAnimated((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial, ParticleList, GLI_SpriteGenMustDisplayEvery);
+            }
+            else
+            {
+                if (GLI_SpriteGenMustDisplayEvery)
+                    J_Draw3DSpriteGenList((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial, ParticleList, GLI_SpriteGenMustDisplayEvery);
+            }
+        }
+        else
+        {
+            if (g_AnimatedSpriteGen)
+            {
+                if (GLI_SpriteGenMustDisplayEvery)
+                    J_DrawSpriteGenListAnimated((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial, ParticleList, GLI_SpriteGenMustDisplayEvery);
+            }
+            else
+            {
+                if (GLI_SpriteGenMustDisplayEvery)
+                    J_DrawSpriteGenList((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial, ParticleList, GLI_SpriteGenMustDisplayEvery);
+            }
+        }
+        GLI_vClearCop0Register24();
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSpriteGen.c lines 1359–1627 */

@@ -3908,13 +3908,149 @@ void impPS2glReadPixels(int x, int y, int width, int height, unsigned int format
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+struct tagAccumVector4 { float f[4]; } __attribute__((aligned(16)));
+void impPS2glFinish(void);
+void GsFlushBuffer(void);
+void internalFullScreenQuad(unsigned int mask, float R, float G, float B, float A, float u1, float v1, float u2, float v2, unsigned char bBlend);
+
 void impPS2glAccum(unsigned int op, float value)
 {
-    float vOldColor[4];
-    anon_3 qOldAlpha;
     anon_3 qword;
-    int iOldPSM;
-    /* TODO: decompile from asm/... */
+    anon_3 qOldAlpha;
+    float vOldColor[4];
+
+    if (g_stBufferInfo.iAccumBufferDepth)
+    {
+        static int iOldPSM;
+
+        switch (op)
+        {
+            case 0x100:
+            case 0x101:
+                value *= 0.5f;
+                iOldPSM = g_gsContext.FRAME_1.PSM;
+                g_gsContext.FRAME_1.FBP = g_stBufferInfo.iAccumBufferBase; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = g_stBufferInfo.iAccumBufferPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+
+                qOldAlpha = *(anon_3*)&g_gsContext.ALPHA_1;
+                g_gsContext.ALPHA_1.A = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.B = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.C = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.D = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.FIX = 0x80; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+
+                qword.i64Data[0] = SCE_GS_SET_TEX0((g_PS2glContext.eBufferReadMode == 0x404) ? g_PS2glContext.iFrameBufferFront : g_PS2glContext.iFrameBufferBack, g_stBufferInfo.iScreenWidth >> 6, iOldPSM, 10, 9, 1, 0, 0, 0, 0, 0, 0);
+
+                qword.ubData[8] = 6; GsSendData(0xE, &qword);
+                qword.u64Data[0] = 0;
+                qword.ubData[8] = 0x14; GsSendData(0xE, &qword);
+                g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
+                internalFullScreenQuad(0x4000, value, value, value, value, 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, (op == 0x101) ? 0 : 1);
+
+                qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
+
+                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == 0x404) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_PS2glContext.abTex1DChanged[0] = g_PS2glContext.abTex2DChanged[0] = g_PS2glContext.bTexCubeChanged = 1;
+                GsUpdate();
+                break;
+
+            case 0x104:
+                iOldPSM = g_gsContext.FRAME_1.PSM;
+                g_gsContext.FRAME_1.FBP = g_stBufferInfo.iAccumBufferBase; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = g_stBufferInfo.iAccumBufferPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+
+                qOldAlpha = *(anon_3*)&g_gsContext.ALPHA_1;
+
+                if (value > 0.0f)
+                {
+                    g_gsContext.ALPHA_1.A = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                    g_gsContext.ALPHA_1.B = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                }
+                else
+                {
+                    g_gsContext.ALPHA_1.A = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                    g_gsContext.ALPHA_1.B = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                    value = -value;
+                }
+                g_gsContext.ALPHA_1.C = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.D = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.FIX = 0x80; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                internalFullScreenQuad(0x4000, value, value, value, value, 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 3);
+
+                qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
+
+                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == 0x404) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                GsUpdate();
+                break;
+
+            case 0x103:
+                iOldPSM = g_gsContext.FRAME_1.PSM;
+                g_gsContext.FRAME_1.FBP = g_stBufferInfo.iAccumBufferBase; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = g_stBufferInfo.iAccumBufferPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+
+                qOldAlpha = *(anon_3*)&g_gsContext.ALPHA_1;
+                g_gsContext.ALPHA_1.A = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.B = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.C = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.D = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.FIX = (int)(80.0f * value); g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+
+                /* The black quad's colour goes through a block-scoped local:
+                 * with literal 0.0f arguments MWCC hoists the zero loads above
+                 * the bPlainBufferMode test, which retail does not. */
+                {
+                    float fC = 0.0f;
+                    internalFullScreenQuad(0x4000, fC, fC, fC, fC, 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 3);
+                }
+
+                qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
+
+                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == 0x404) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                GsUpdate();
+                break;
+
+            case 0x102:
+                if (g_PS2glContext.eDrawBuffer == 0x404)
+                {
+                    g_gsContext.FRAME_1.FBP = g_PS2glContext.iFrameBufferFront >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                }
+                impPS2glFinish();
+                value *= 0.5f;
+                qword.i64Data[0] = SCE_GS_SET_TEX0(g_stBufferInfo.iAccumBufferBase << 5, g_stBufferInfo.iScreenWidth >> 6, g_stBufferInfo.iAccumBufferPSM, 10, 9, 1, 0, 0, 0, 0, 0, 0);
+
+                qword.ubData[8] = 6; GsSendData(0xE, &qword);
+                qword.u64Data[0] = 0;
+                qword.ubData[8] = 0x14; GsSendData(0xE, &qword);
+                g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
+                internalFullScreenQuad(0x4000, value, value, value, value, 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 0);
+
+                g_PS2glContext.abTex1DChanged[0] = g_PS2glContext.abTex2DChanged[0] = g_PS2glContext.bTexCubeChanged = 1;
+
+                if (g_PS2glContext.eDrawBuffer == 0x404)
+                {
+                    g_gsContext.FRAME_1.FBP = g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                }
+                GsUpdate();
+                break;
+
+            case 0x1500:
+                iOldPSM = g_gsContext.FRAME_1.PSM;
+                g_gsContext.FRAME_1.FBP = g_stBufferInfo.iAccumBufferBase; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = g_stBufferInfo.iAccumBufferPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                *(struct tagAccumVector4*)vOldColor = *(struct tagAccumVector4*)g_PS2glContext.vColorClearValue;
+                *(struct tagAccumVector4*)g_PS2glContext.vColorClearValue = *(struct tagAccumVector4*)g_PS2glContext.vAccumClearValue;
+                GsUpdate();
+                impPS2glClear(0x4000);
+                *(struct tagAccumVector4*)g_PS2glContext.vColorClearValue = *(struct tagAccumVector4*)vOldColor;
+                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == 0x404) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                GsFlushBuffer();
+                break;
+        }
+    }
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1468–1470 */

@@ -373,7 +373,7 @@ struct tdst3dData_ {
     float xCurrentFrame; /* +0x84 */
     unsigned char ucRepeatAnimation; /* +0x88 */
     unsigned char ucNextEvent; /* +0x89 */
-    int d_ucEventActivation; /* +0x8c */
+    unsigned char* d_ucEventActivation; /* +0x8c */
     tdstCouple_* p_stCurrentHieCouples; /* +0x90 */
     unsigned short wCurrentHieNbCouples; /* +0x94 */
     unsigned short wSizeOfArrayOfElts3d; /* +0x96 */
@@ -1937,6 +1937,126 @@ void PLA_fn_vStopCurrentMorphAnim(HIE_tdstSuperObject_* p_stSuperObject)
     }
 }
 
+void* bsearch(const void* key, const void* base, unsigned int num, unsigned int width, int (*compare)(const void*, const void*));
+tdstA3dGENERAL_* fn_p_GetA3dGENERAL(unsigned short uwNum, unsigned int ulFrame);
+tdstA3dGENERAL_ForTransitions_* fn_p_GetA3dGENERALForTransitions(unsigned short uwIndex);
+void fn_vUpdateFrame(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);
+void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame, unsigned char _ucAnimLevel);
+void fn_vUpdateFrameMatrix(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, tdstAChannel_* d_stChannelArray);
+void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, float _xFrame, tdstAChannel_* d_stChannelArray, unsigned char _ucAnimLevel, unsigned char bMergeWithMainAnim);
+void fn_vComputeFinalFrameMatrix(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim3d_* _p_stAnim3d, float _xFrame);
+void fn_vPlayNewLipsSynchro(tdstAChannel_* p_stChannel, tdstFamilyList_* p_stFamily);
+void fn_vUpdateSPOFlagsOfChannelForActivation(HIE_tdstSuperObject_* _hSOChannel, unsigned char _bActivate);
+PO_tdstPhysicalObject_* fn_hGetMorphedObjectInChannel(LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel);
+short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType);
+short MOR_fn_xMorphing2(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType);
+PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(short _xIndex);
+void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale);
+void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSuperObject);
+void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* hSuperObject);
+unsigned int fn_ulStandardGameGetCustomBitsSO(HIE_tdstSuperObject_* hSupObj);
+
+/* Not original source: accessors for PLA_fn_vDoFrame. Retail has no debug
+   record for its frame and channel pointers and spills the frame pointer after
+   the inline helpers' locals, as an inline accessor's result does. */
+inline tdstFrame3d_* PLA_fn_p_stGetFrame3d(tdst3dData_* h_3dData)
+{
+    return &h_3dData->stFrame3d;
+}
+
+inline tdstAChannel_* PLA_fn_p_stGetChannel(tdst3dData_* h_3dData, unsigned char ucChannel)
+{
+    return &h_3dData->hArrayOfChannels[ucChannel];
+}
+
+/* Not original source: retail expands these helpers inline in PLA_fn_vDoFrame
+   (each on one source line). */
+inline stMorphData* PLA_fn_p_stGetMorphData(tdstAnim3d_* p_stAnim, int uwChannel, unsigned short uwFrame)
+{
+    stMorphData stKey;
+    tdstA3dGENERAL_ForTransitions_* p_stA3d;
+    int i;
+
+    if (!p_stAnim->ucFlagMergeAnim)
+    {
+        stKey.uwChannelNumber = uwChannel;
+        stKey.uwFrameNumber = uwFrame;
+        return (stMorphData*)bsearch(&stKey, p_stAnim->d_stMorphDataArray, fn_p_GetA3dGENERAL(p_stAnim->uwNumOfA3dGENERAL, uwFrame)->uwNumberOfMorphData, sizeof(stMorphData), (int (*)(const void*, const void*))fn_iCompareMorphData);
+    }
+    p_stA3d = fn_p_GetA3dGENERALForTransitions(p_stAnim->uwNumOfA3dGENERAL);
+    for (i = 0; i < p_stA3d->uwNumberOfMorphData; i++)
+    {
+        if (p_stAnim->d_stMorphDataArray[i].uwChannelNumber == uwChannel && p_stAnim->d_stMorphDataArray[i].uwFrameNumber == uwFrame)
+            return &p_stAnim->d_stMorphDataArray[i];
+    }
+    return NULL;
+}
+
+inline unsigned char PLA_bCheckDistForMorph(HIE_tdstSuperObject_* p_stActorSO)
+{
+    unsigned char i;
+    float xResult;
+    tdst3dData_* h_Current3dData;
+    float xZ, xY, xX;
+    float xSqrNorm, xNorm;
+    UV3 stDiff;
+    UV3 stCamPos;
+    HIE_tdstSuperObject_* hCam;
+
+    xResult = 3.402822e38f;
+    h_Current3dData = p_stActorSO->hLinkedObject.p_stCharacter->h_3dData;
+    for (i = 0; i < g_stEngineStructure.ucNumberOfPlayersInMultiMode; i++)
+    {
+        float *pZ;
+        float *pY;
+        hCam = CAM_fn_hGetActiveCamera(i);
+        {
+            int *pPos = (int *)&p_stActorSO->hGlobalMatrix->stTransformMatrix.stCol_3;
+            stDiff.i[0] = pPos[0];
+            stDiff.i[1] = pPos[1];
+            stDiff.i[2] = pPos[2];
+        }
+        {
+            int *pPos = (int *)&hCam->hGlobalMatrix->stTransformMatrix.stCol_3;
+            stCamPos.i[0] = pPos[0];
+            stCamPos.i[1] = pPos[1];
+            stCamPos.i[2] = pPos[2];
+        }
+        pY = &stDiff.v.xY;
+        pZ = &stDiff.v.xZ;
+        stDiff.v.xX -= stCamPos.v.xX;
+        *pY -= stCamPos.v.xY;
+        *pZ -= stCamPos.v.xZ;
+        xZ = *pZ; xY = *pY; xX = stDiff.v.xX;
+        MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
+        if (xNorm < xResult)
+            xResult = xNorm;
+    }
+    return (xResult < h_Current3dData->xDistNoMorphing);
+}
+
+static inline unsigned char PLA_fn_uDeformHelperForDoFrame(HIE_tdstSuperObject_* _hSprObj)
+{
+    if (_hSprObj->ulTypeOfLinkedObject == 2) {
+        if (_hSprObj->hLinkedObject.p_stCharacter->h_3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks != 0) { return 1; } else { return 0; }
+    }
+    return 0;
+}
+
+inline void PLA_fn_vRefreshGlobalMatrixUnderCharacterInline(HIE_tdstSuperObject_* _hSprObj)
+{
+    unsigned int lResult;
+    HIE_tdstSuperObject_* hChild;
+    if ((lResult = fn_ulStandardGameGetCustomBitsSO(_hSprObj) & 2) || PLA_fn_uDeformHelperForDoFrame(_hSprObj)) {
+        hChild = _hSprObj->hFirstElementDyn;
+        while (hChild != NULL) {
+            hChild->hFatherDyn = _hSprObj;
+            PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(hChild);
+            hChild = hChild->hNextBrotherDyn;
+        }
+    }
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\PlayAnim.c lines 366–862 */
 /* addr: 0x00279690  size: 5212 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2170,34 +2290,367 @@ void PLA_fn_vStopCurrentMorphAnim(HIE_tdstSuperObject_* p_stSuperObject)
  */
 void PLA_fn_vDoFrame(tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, HIE_tdstSuperObject_* p_stSuperObject)
 {
-    HIE_tdstSuperObject_* hChild;
-    CINE_tdstChannelLink_* hElement;
-    int bFound;
-    unsigned char uc2;
-    unsigned char ucAmount2;
-    unsigned char ucAmount1;
-    float xMorphingInterpolationRatio;
-    float axRatio[10];
-    unsigned char uc;
-    stMorphData* p_stMorphDataKF2;
-    short xMorphTaskIndex;
-    HIE_tdstSuperObject_* p_stSO_Child;
-    tdstAChannel_* p_stLipsChannel;
-    float xCurrentFrameForMorph;
-    int iCameraChannel;
-    unsigned short uwActualFrame;
-    tdstAnim3d_* p_stActualAnim;
-    tdstSubAnimInUse_* hSubAnimInUse;
-    int i;
-    PO_tdstPhysicalObject_* hPhysicalObject;
-    short wElement;
-    tdstObjectsTableElement_* p_stCurrentObjectsTableElement;
-    tdstObjectsTableElement_* d_stCurrentObjectsTable;
-    HIE_tdstSuperObject_* p_stTargetSO;
-    tdst3dData_* h_Current3dData;
-    tdstElement3d_* p_stElt3dStop;
     tdstElement3d_* p_stElt3d;
-    /* TODO: decompile from asm/... */
+    tdstElement3d_* p_stElt3dStop;
+    tdst3dData_* h_Current3dData;
+    HIE_tdstSuperObject_* p_stTargetSO;
+    tdstObjectsTableElement_* d_stCurrentObjectsTable;
+    tdstObjectsTableElement_* p_stCurrentObjectsTableElement;
+    short wElement;
+    PO_tdstPhysicalObject_* hPhysicalObject;
+    int i;
+    tdstSubAnimInUse_* hSubAnimInUse;
+    tdstAnim3d_* p_stActualAnim;
+    unsigned short uwActualFrame;
+    int iCameraChannel;
+    float xCurrentFrameForMorph;
+    tdstAChannel_* p_stLipsChannel;
+    HIE_tdstSuperObject_* p_stSO_Child;
+    short xMorphTaskIndex;
+    stMorphData* p_stMorphDataKF2;
+    CINE_tdstChannelLink_* hElement;
+    HIE_tdstSuperObject_* hChild;
+    /* Not in the recovered debug list. */
+    tdstAChannel_* p_stChannel;
+    stMorphData* p_stMorphDataKF1;
+    float xTransparency;
+    tdstFrame3d_* p_stFrame3d;
+
+    iCameraChannel = -1;
+    xCurrentFrameForMorph = xCurrentFrame;
+    p_stLipsChannel = NULL;
+
+    if (!p_stCurrentAnim->uwNumberOfFrames)
+        return;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    xTransparency = p_stSuperObject->fTransparenceLevel;
+    d_stCurrentObjectsTable = h_Current3dData->h_CurrentObjectsTable->d_stObjectsTable;
+    p_stFrame3d = PLA_fn_p_stGetFrame3d(h_Current3dData);
+
+    fn_vUpdateFrame(p_stSuperObject, p_stFrame3d, p_stCurrentAnim, (unsigned short)MTH_M_xRealToLong(xCurrentFrame));
+
+    hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn;
+    i = 0;
+    while (hSubAnimInUse)
+    {
+        fn_vUpdateFrameForSubAnim(p_stSuperObject, p_stFrame3d, hSubAnimInUse->p_stTheSubAnim->p_stSubAnim, (unsigned short)MTH_M_xRealToLong(hSubAnimInUse->xFrameNumber), (unsigned char)(i + 1));
+        hSubAnimInUse = hSubAnimInUse->hNextBrotherDyn; i++;
+    }
+
+    p_stElt3d = p_stFrame3d->p_stArrayOfElts3d;
+    p_stElt3dStop = p_stElt3d + p_stCurrentAnim->ucMaxNumberOfElements;
+
+    while (p_stElt3d != p_stElt3dStop)
+    {
+        if (p_stElt3d->ucChannelNumber == 0xFF)
+        {
+            p_stElt3d++; continue;
+        }
+
+        if (p_stElt3d->ucAnimLevel != 0)
+        {
+            for (i = 0, hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn; i < p_stElt3d->ucAnimLevel - 1; i++, hSubAnimInUse = hSubAnimInUse->hNextBrotherDyn);
+            if (!hSubAnimInUse)
+            {
+                p_stElt3d->ucAnimLevel = 0;
+                p_stActualAnim = p_stCurrentAnim;
+                uwActualFrame = (unsigned short)MTH_M_xRealToLong(xCurrentFrame);
+            }
+            else
+            {
+                p_stActualAnim = hSubAnimInUse->p_stTheSubAnim->p_stSubAnim;
+                xCurrentFrameForMorph = hSubAnimInUse->xFrameNumber; uwActualFrame = (unsigned short)MTH_M_xRealToLong(xCurrentFrameForMorph);
+            }
+        }
+        else
+        {
+            p_stActualAnim = p_stCurrentAnim;
+            uwActualFrame = (unsigned short)MTH_M_xRealToLong(xCurrentFrame);
+        }
+
+        p_stChannel = PLA_fn_p_stGetChannel(h_Current3dData, p_stElt3d->ucChannelNumber);
+
+        if (p_stChannel->bLipsChannel)
+            p_stLipsChannel = p_stChannel;
+
+        p_stTargetSO = p_stChannel->hSupObject;
+
+        if (p_stElt3d->eTypeOfElement == 0 && p_stElt3d->bf1ActiveStatus)
+        {
+            wElement = p_stElt3d->wElement;
+            p_stCurrentObjectsTableElement = d_stCurrentObjectsTable + wElement;
+            if (p_stCurrentObjectsTableElement->wTypeOfTarget != 0xFFFF)
+            {
+                if (p_stCurrentObjectsTableElement->p_stCustomZoom)
+                {
+                    if (!p_stChannel->hZoomSupObject)
+                    {
+                        p_stTargetSO->ulTypeOfLinkedObject = 1; p_stTargetSO->hLinkedObject.p_stSuperObject = NULL;
+                        p_stSO_Child = PLA_fn_hFindNextFreeSupObj();
+                        PLA_M_vIsolateSupObj(p_stSO_Child) p_stSO_Child->hNextBrotherDyn = NULL; p_stSO_Child->hPrevBrotherDyn = p_stTargetSO->hLastElementDyn; p_stSO_Child->hFatherDyn = p_stTargetSO; if (p_stTargetSO->hFirstElementDyn == NULL) p_stTargetSO->hFirstElementDyn = p_stSO_Child; else p_stTargetSO->hLastElementDyn->hNextBrotherDyn = p_stSO_Child; p_stTargetSO->hLastElementDyn = p_stSO_Child; p_stTargetSO->lNumberOfElementsDyn++;
+                        p_stChannel->hZoomSupObject = p_stSO_Child;
+                    }
+                    else
+                        p_stSO_Child = p_stChannel->hZoomSupObject;
+                    MAT_fn_vSetIdentity(p_stSO_Child->hLocalMatrix);
+                    MAT_fn_vSetScale(p_stSO_Child->hLocalMatrix, p_stCurrentObjectsTableElement->p_stCustomZoom);
+                    if (p_stCurrentObjectsTableElement->p_stCustomZoom->xX * (p_stCurrentObjectsTableElement->p_stCustomZoom->xY * p_stCurrentObjectsTableElement->p_stCustomZoom->xZ) < 0.0f)
+                    {
+                        p_stSO_Child->lDrawModeMask &= ~0x80000;
+                    }
+                    p_stTargetSO = p_stSO_Child;
+                }
+                else if (p_stChannel->hZoomSupObject)
+                {
+                    PLA_M_vIsolateSupObj(p_stChannel->hZoomSupObject)
+                    PLA_fn_vReleaseSupObjInHeap(p_stChannel->hZoomSupObject);
+                    p_stChannel->hZoomSupObject = NULL;
+                }
+
+                if (!p_stActualAnim->d_stMorphDataArray)
+                {
+                    if (p_stElt3d->ucAnimLevel)
+                        MOR_fn_xStopMorph(p_stSuperObject, p_stElt3d->ucChannelNumber);
+                    if (p_stCurrentObjectsTableElement->wTypeOfTarget == 0)
+                    {
+                        hPhysicalObject = fn_hGetMorphedObjectInChannel(h_Current3dData->hMorphChannelList, p_stElt3d->ucChannelNumber);
+                        if (!hPhysicalObject)
+                            hPhysicalObject = (PO_tdstPhysicalObject_*)p_stCurrentObjectsTableElement->h_Target;
+                        p_stTargetSO->ulTypeOfLinkedObject = hPhysicalObject ? 8 : 1;
+                        p_stTargetSO->hLinkedObject.p_stPhysicalObject = hPhysicalObject;
+                    }
+                    else if (p_stCurrentObjectsTableElement->wTypeOfTarget == 4)
+                    {
+                        p_stTargetSO->ulTypeOfLinkedObject = p_stCurrentObjectsTableElement->h_Target ? 0x10 : 1;
+                        p_stTargetSO->hLinkedObject.p_Void = p_stCurrentObjectsTableElement->h_Target;
+                    }
+                }
+                else
+                {
+                    if (p_stCurrentObjectsTableElement->wTypeOfTarget == 0)
+                    {
+                        p_stMorphDataKF1 = PLA_fn_p_stGetMorphData(p_stActualAnim, p_stElt3d->ucChannelNumber, uwActualFrame);
+                        if (uwActualFrame + 1 < p_stActualAnim->uwNumberOfFrames)
+                            p_stMorphDataKF2 = PLA_fn_p_stGetMorphData(p_stActualAnim, p_stElt3d->ucChannelNumber, uwActualFrame + 1);
+                        else
+                            p_stMorphDataKF2 = PLA_fn_p_stGetMorphData(p_stActualAnim, p_stElt3d->ucChannelNumber, uwActualFrame);
+
+                        if (!p_stMorphDataKF1 || !PLA_bCheckDistForMorph(p_stSuperObject))
+                        {
+                            MOR_fn_xStopMorph(p_stSuperObject, p_stElt3d->ucChannelNumber);
+                            p_stTargetSO->ulTypeOfLinkedObject = p_stCurrentObjectsTableElement->h_Target ? 8 : 1;
+                            p_stTargetSO->hLinkedObject.p_Void = p_stCurrentObjectsTableElement->h_Target;
+                        }
+                        else if (((PO_tdstPhysicalObject_*)d_stCurrentObjectsTable[p_stMorphDataKF1->a_xIndexTargetMT[0]].h_Target)->_hVisualSet->xType == 0)
+                        {
+                            if ((p_stMorphDataKF1 && p_stMorphDataKF1->a_ucMorphingAmountMT[0] < 100) || (p_stMorphDataKF2 && p_stMorphDataKF2->a_ucMorphingAmountMT[0] < 100) || p_stMorphDataKF1->ucNbTarget > 1)
+                            {
+                                unsigned char uc;
+                                float axRatio[10];
+                                float xMorphingInterpolationRatio;
+                                unsigned char ucAmount1;
+                                unsigned char ucAmount2;
+                                unsigned char uc2;
+                                int bFound;
+
+                                xMorphingInterpolationRatio = xCurrentFrameForMorph - (float)uwActualFrame;
+                                /* int round-trip keeps retail's hoisted, unfolded axRatio base */
+                                for (uc = 0; uc < p_stMorphDataKF1->ucNbTarget; uc++)
+                                {
+                                    bFound = 0;
+                                    for (uc2 = 0; p_stMorphDataKF2 && uc2 < p_stMorphDataKF2->ucNbTarget; uc2++)
+                                    {
+                                        if (p_stMorphDataKF1->a_xIndexTargetMT[uc] == p_stMorphDataKF2->a_xIndexTargetMT[uc2])
+                                        {
+                                            bFound = 1;
+                                            break;
+                                        }
+                                    }
+                                    ucAmount1 = p_stMorphDataKF1 ? p_stMorphDataKF1->a_ucMorphingAmountMT[uc] : 0;
+                                    if (bFound && p_stMorphDataKF2)
+                                        ucAmount2 = p_stMorphDataKF2->a_ucMorphingAmountMT[uc2];
+                                    else
+                                        ucAmount2 = 0;
+                                    ((float*)(int)axRatio)[uc] = ((float)ucAmount1 / 100.0f) * (1.0f - xMorphingInterpolationRatio);
+                                    ((float*)(int)axRatio)[uc] += ((float)ucAmount2 / 100.0f) * xMorphingInterpolationRatio;
+                                }
+                                xMorphTaskIndex = MOR_fn_xMorphing(p_stSuperObject, wElement, p_stMorphDataKF1->a_xIndexTargetMT, p_stMorphDataKF1->ucNbTarget, axRatio, p_stElt3d->ucChannelNumber, 4);
+                                if (xMorphTaskIndex != -1)
+                                {
+                                    hPhysicalObject = MOR_fn_hGetMorphedObject(xMorphTaskIndex);
+                                    p_stTargetSO->ulTypeOfLinkedObject = hPhysicalObject ? 8 : 1;
+                                    p_stTargetSO->hLinkedObject.p_stPhysicalObject = hPhysicalObject;
+                                }
+                                else
+                                {
+                                    p_stTargetSO->ulTypeOfLinkedObject = p_stCurrentObjectsTableElement->h_Target ? 8 : 1;
+                                    p_stTargetSO->hLinkedObject.p_Void = p_stCurrentObjectsTableElement->h_Target;
+                                }
+                            }
+                            else
+                            {
+                                MOR_fn_xStopMorph(p_stSuperObject, p_stElt3d->ucChannelNumber);
+                                hPhysicalObject = (PO_tdstPhysicalObject_*)d_stCurrentObjectsTable[p_stMorphDataKF1->a_xIndexTargetMT[0]].h_Target;
+                                p_stTargetSO->ulTypeOfLinkedObject = hPhysicalObject ? 8 : 1;
+                                p_stTargetSO->hLinkedObject.p_stPhysicalObject = hPhysicalObject;
+                            }
+                        }
+                        else
+                        {
+                            unsigned char uc;
+                            float axRatio[10];
+                            float xMorphingInterpolationRatio;
+                            unsigned char ucAmount1;
+                            unsigned char ucAmount2;
+                            unsigned char uc2;
+                            int bFound;
+
+                            xMorphingInterpolationRatio = xCurrentFrameForMorph - (float)uwActualFrame;
+                            for (uc = 0; uc < p_stMorphDataKF1->ucNbTarget; uc++)
+                            {
+                                bFound = 0;
+                                for (uc2 = 0; p_stMorphDataKF2 && uc2 < p_stMorphDataKF2->ucNbTarget; uc2++)
+                                {
+                                    if (p_stMorphDataKF1->a_xIndexTargetMT[uc] == p_stMorphDataKF2->a_xIndexTargetMT[uc2])
+                                    {
+                                        bFound = 1;
+                                        break;
+                                    }
+                                }
+                                ucAmount1 = p_stMorphDataKF1 ? p_stMorphDataKF1->a_ucMorphingAmountMT[uc] : 0;
+                                if (bFound && p_stMorphDataKF2)
+                                    ucAmount2 = p_stMorphDataKF2->a_ucMorphingAmountMT[uc2];
+                                else
+                                    ucAmount2 = 0;
+                                ((float*)(int)axRatio)[uc] = ((float)ucAmount1 / 100.0f) * (1.0f - xMorphingInterpolationRatio);
+                                ((float*)(int)axRatio)[uc] += ((float)ucAmount2 / 100.0f) * xMorphingInterpolationRatio;
+                            }
+                            MOR_fn_xMorphing2(p_stSuperObject, wElement, p_stMorphDataKF1->a_xIndexTargetMT, p_stMorphDataKF1->ucNbTarget, axRatio, p_stElt3d->ucChannelNumber, 5);
+                            p_stTargetSO->ulTypeOfLinkedObject = p_stCurrentObjectsTableElement->h_Target ? 8 : 1;
+                            p_stTargetSO->hLinkedObject.p_Void = p_stCurrentObjectsTableElement->h_Target;
+                        }
+                    }
+                    else if (p_stCurrentObjectsTableElement->wTypeOfTarget == 4)
+                    {
+                        p_stTargetSO->ulTypeOfLinkedObject = p_stCurrentObjectsTableElement->h_Target ? 0x10 : 1;
+                        p_stTargetSO->hLinkedObject.p_Void = p_stCurrentObjectsTableElement->h_Target;
+                    }
+                }
+                p_stTargetSO->hVisualBoundingVolume = 0;
+                p_stTargetSO->hCollideBoundingVolume = 0;
+            }
+            else
+            {
+                p_stTargetSO->ulTypeOfLinkedObject = 1;
+                p_stTargetSO->hLinkedObject.p_stSuperObject = NULL;
+            }
+        }
+        else if (p_stElt3d->eTypeOfElement == 6)
+        {
+            p_stTargetSO->ulTypeOfLinkedObject = 1;
+            p_stTargetSO->hLinkedObject.p_stSuperObject = NULL;
+            iCameraChannel = p_stElt3d->ucChannelNumber;
+        }
+
+        if (p_stElt3d->eTypeOfElement == 2 || p_stElt3d->eTypeOfElement == 3 || p_stElt3d->eTypeOfElement == 5 || !p_stElt3d->bf1ActiveStatus)
+        {
+            if (p_stChannel->hZoomSupObject)
+            {
+                PLA_M_vIsolateSupObj(p_stChannel->hZoomSupObject)
+                PLA_fn_vReleaseSupObjInHeap(p_stChannel->hZoomSupObject);
+                p_stChannel->hZoomSupObject = NULL;
+            }
+            p_stTargetSO->ulTypeOfLinkedObject = 1;
+            p_stTargetSO->hLinkedObject.p_stSuperObject = NULL;
+        }
+        else if ((p_stTargetSO->ulFlags & 0x10000) != 0x10000)
+        {
+            if ((p_stSuperObject->lDrawModeMask & 8) == 8)
+            {
+                if (p_stElt3d->ucTransparency == 0xFF)
+                {
+                    p_stTargetSO->fTransparenceLevel = xTransparency;
+                    p_stTargetSO->lDrawModeMask |= 8;
+                }
+                else
+                {
+                    p_stTargetSO->fTransparenceLevel = (float)p_stElt3d->ucTransparency;
+                    p_stTargetSO->lDrawModeMask &= ~8;
+                }
+            }
+            else
+            {
+                p_stTargetSO->fTransparenceLevel = xTransparency;
+            }
+        }
+
+        fn_vUpdateSPOFlagsOfChannelForActivation(p_stChannel->hZoomSupObject ? p_stChannel->hZoomSupObject : p_stChannel->hSupObject, p_stChannel->bActiveChannel);
+        p_stElt3d++;
+    }
+
+    if (xCurrentFrame >= (float)p_stCurrentAnim->uwNumberOfFrames)
+        xCurrentFrame = (float)p_stCurrentAnim->uwNumberOfFrames - 0.00001f;
+
+    fn_vUpdateFrameMatrix(p_stSuperObject, p_stFrame3d, p_stCurrentAnim, xCurrentFrame, h_Current3dData->bAnimMatrixChanged, h_Current3dData->hArrayOfChannels);
+
+    hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn;
+    i = 0;
+    while (hSubAnimInUse)
+    {
+        fn_vUpdateFrameMatrixForSubAnim(p_stSuperObject, p_stFrame3d, hSubAnimInUse->p_stTheSubAnim->p_stSubAnim, hSubAnimInUse->xFrameNumber, h_Current3dData->hArrayOfChannels, (unsigned char)(i + 1), hSubAnimInUse->bMerge);
+        hSubAnimInUse = hSubAnimInUse->hNextBrotherDyn; i++;
+    }
+
+    fn_vComputeFinalFrameMatrix(p_stSuperObject, p_stCurrentAnim, xCurrentFrame);
+
+    h_Current3dData->bAnimMatrixChanged = 0;
+
+    if (h_Current3dData->h_CurrentCineActor)
+    {
+        p_stElt3d = p_stFrame3d->p_stArrayOfElts3d;
+        p_stElt3dStop = p_stElt3d + p_stCurrentAnim->ucMaxNumberOfElements;
+        while (p_stElt3d != p_stElt3dStop)
+        {
+            hElement = h_Current3dData->h_CurrentCineActor->hChannelLink.hFirstElementDyn;
+            while (hElement)
+            {
+                if (hElement->lIndexOfChannel == p_stElt3d->ucChannelNumber && hElement->hSPOLinked)
+                {
+                    hChild = h_Current3dData->hArrayOfChannels[p_stElt3d->ucChannelNumber].hSupObject;
+                    HIE_fn_vUpdateGlobalMatrix(hElement->hSPOLinked);
+                    HIE_fn_vUpdateGlobalMatrix(hChild);
+                    *hElement->hSPOLinked->hGlobalMatrix = *hChild->hGlobalMatrix;
+                    HIE_fn_vComputeNewRelativeMatrix(hElement->hSPOLinked);
+                }
+                hElement = hElement->hNextBrotherDyn;
+            }
+            p_stElt3d++;
+        }
+    }
+
+    if (p_stLipsChannel)
+        fn_vPlayNewLipsSynchro(p_stLipsChannel, h_Current3dData->h_Family);
+
+    if (iCameraChannel >= 0)
+    {
+        hChild = p_stSuperObject->hFirstElementDyn;
+        while (hChild)
+        {
+            hChild->hFatherDyn = p_stSuperObject; PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(hChild);
+            hChild = hChild->hNextBrotherDyn;
+        }
+        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix = *h_Current3dData->hArrayOfChannels[(unsigned short)iCameraChannel].hSupObject->hGlobalMatrix;
+        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stTransformMatrix.stCol_0.xX /= g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
+        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stTransformMatrix.stCol_0.xY /= g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
+        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stTransformMatrix.stCol_0.xZ /= g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
+        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.eType = 5;
+        g_stEngineStructure.stCineManager->gp_stSPOHandleCamera = p_stSuperObject;
+    }
+    else
+    {
+        PLA_fn_vRefreshGlobalMatrixUnderCharacterInline(p_stSuperObject);
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\PlayAnim.c lines 872–942 */
@@ -2545,26 +2998,309 @@ void PLA_fn_vRefreshFrameNumber(HIE_tdstSuperObject_* p_stSuperObject)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+tdstA3dGENERAL_* fn_p_GetA3dGENERAL(unsigned short uwNum, unsigned int ulFrame);
+void fn_vPlayLastEventsBeforeRestart(HIE_tdstSuperObject_* p_stSuperObject);
+void fn_vPlayLastSubEventsBeforeRestart(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hNewSubAnimInUse);
+void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hNewSubAnimInUse);
+void fn_vPlayEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* p_stSuperObject);
+unsigned short fn_uwGetFrameInNextAnimForIntermAnim(tdstAnim3d_* p_stTempoAnim);
+void fn_h_TmpStateFree(tdstState_* h_State);
+void MOR_fn_vRemoveMorph2(HIE_tdstSuperObject_* hSuperObject);
+tdstEvent_* fn_p_GetEventsAddress(tdstAnim3d_* _p_stAnim3d, int lParam1, tdstObjectsTablesList_* p_stObjectsTable);
+unsigned char GAM_fn_ucGetTypeOfEvent(tdstEvent_* _p_stEvent);
+unsigned char GAM_fn_ucGetFirstCallOfEvent(tdstEvent_* _p_stEvent);
+float fn_xRModulus(float xValue, float xModulus);
+unsigned char GAM_fn_bIsEngineInTransitionMode(void);
+void GAM_fn_vSetEngineInTransitionMode(void);
+
 unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperObject, unsigned char bNoDisplay, unsigned char _bHandleSkippedEventsIfRelevant)
 {
-    unsigned int ulAnimLength;
-    unsigned char bBTLevel;
-    int lValue;
-    unsigned int ulAddFrame;
-    unsigned char ucEventCount;
-    int i;
-    tdstEvent_* p_stEvent;
-    unsigned char ucStateSpeed;
-    tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
-    tdstSubAnimInUse_* hNextSubAnim;
-    tdstSubAnimInUse_* hSubAnimInUse;
-    float xAddFrames2;
-    float xAddFrames;
-    unsigned char bDidChangeState;
+    tdst3dData_* h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    tdstState_* p_stCurrentState = h_Current3dData->h_CurrentState;
     tdstAnim3d_* p_stCurrentAnim;
-    tdstState_* p_stCurrentState;
-    tdst3dData_* h_Current3dData;
-    /* TODO: decompile from asm/... */
+    unsigned char bDidChangeState;
+    float xAddFrames = 0.0f;
+    float xAddFrames2;
+    tdstSubAnimInUse_* hSubAnimInUse;
+    tdstSubAnimInUse_* hNextSubAnim;
+    tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
+    unsigned char ucStateSpeed;
+    tdstEvent_* p_stEvent;
+    int i;
+    unsigned char ucEventCount;
+    unsigned int ulAddFrame;
+    int lValue;
+    unsigned char bBTLevel;
+    unsigned int ulAnimLength;
+
+    if (p_stCurrentState == NULL)
+    {
+        return 0;
+    }
+
+    fn_vChangeStorageBank(h_Current3dData->h_Family->ucStorageBank);
+
+    p_stCurrentAnim = p_stCurrentState->p_stAnim;
+    if (p_stCurrentAnim == NULL)
+    {
+        tdstState_* h_WantedState;
+
+        PLA_fn_vComputeNextFrame(p_stSuperObject);
+        h_WantedState = h_Current3dData->h_WantedState;
+        if (h_Current3dData->h_CurrentState != h_WantedState)
+        {
+            h_Current3dData->h_CurrentState = h_WantedState;
+            fn_vUpdateCurrentActivationForCharacter(p_stSuperObject);
+        }
+        return 1;
+    }
+
+    if (!p_stCurrentAnim->ucFlagMergeAnim)
+    {
+        p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(p_stCurrentAnim->uwNumOfA3dGENERAL, 0);
+        if (p_stCurrentA3dGENERAL->uwNumberOfMorphData > 0)
+            p_stCurrentAnim->d_stMorphDataArray = (stMorphData*)gp_stMorphData + p_stCurrentA3dGENERAL->uwNumOfFirstMorphData;
+        else
+            p_stCurrentAnim->d_stMorphDataArray = NULL;
+    }
+
+    if ((unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame) == p_stCurrentAnim->uwNumberOfFrames || h_Current3dData->ucFlagModifState == 1)
+    {
+        if (h_Current3dData->ucFlagModifState == 0)
+        {
+            fn_vPlayLastEventsBeforeRestart(p_stSuperObject);
+        }
+        else
+        {
+            fn_vDesInitAllEvents(p_stSuperObject, h_Current3dData->h_WantedState, 1);
+        }
+
+        if (h_Current3dData->ucRepeatAnimation > 0 && h_Current3dData->ucFlagModifState == 0)
+        {
+            if (g_bAnimConstantSpeed)
+                xAddFrames2 = h_Current3dData->xCurrentFrame + 1.0f;
+            else
+                xAddFrames2 = 0.001f * (float)(h_Current3dData->ucFrameRate * h_Current3dData->ulTimeDelay);
+            ulAnimLength = (unsigned int)xAddFrames2;
+            xAddFrames2 = (float)(ulAnimLength % p_stCurrentAnim->uwNumberOfFrames) + xAddFrames2 - (float)ulAnimLength;
+            lValue = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - (int)(1000.0f * xAddFrames2 / (float)h_Current3dData->ucFrameRate);
+            if (lValue < 0)
+                lValue = 0;
+            h_Current3dData->ulStartTime = lValue;
+            h_Current3dData->xCurrentFrame = xAddFrames2;
+            h_Current3dData->xLastFrame = -1.0f;
+            h_Current3dData->ucRepeatAnimation--;
+        }
+        else
+        {
+            tdstState_* h_NextState;
+
+            if (h_Current3dData->ucFlagModifState == 0)
+                h_Current3dData->h_WantedState = fn_hGetNextStateInState(h_Current3dData->h_CurrentState);
+
+            h_NextState = h_Current3dData->h_WantedState;
+            if (h_Current3dData->h_CurrentState != h_NextState && h_Current3dData->ucFlagModifState == 0)
+                fn_vDesInitAllEvents(p_stSuperObject, NULL, 0);
+
+            if (g_stEngineStructure.stCineManager != NULL && g_stEngineStructure.stCineManager->gp_stSPOHandleCamera == p_stSuperObject)
+                g_stEngineStructure.stCineManager->gp_stSPOHandleCamera = NULL;
+
+            if (h_Current3dData->ucFlagModifState)
+            {
+                for (hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn, hNextSubAnim = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL;
+                     hSubAnimInUse != NULL;
+                     hSubAnimInUse = hNextSubAnim, hNextSubAnim = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL)
+                {
+                    if (hSubAnimInUse->bStop)
+                    {
+                        fn_vPlayLastSubEventsBeforeRestart(p_stSuperObject, hSubAnimInUse);
+                        if (hSubAnimInUse->hNextBrotherDyn) hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hSubAnimInUse->hPrevBrotherDyn; if (hSubAnimInUse->hPrevBrotherDyn) hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hSubAnimInUse->hNextBrotherDyn; if (hSubAnimInUse->hFatherDyn) { hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--; if (hSubAnimInUse->hFatherDyn->hFirstElementDyn == hSubAnimInUse) hSubAnimInUse->hFatherDyn->hFirstElementDyn = hSubAnimInUse->hNextBrotherDyn; if (hSubAnimInUse->hFatherDyn->hLastElementDyn == hSubAnimInUse) hSubAnimInUse->hFatherDyn->hLastElementDyn = hSubAnimInUse->hPrevBrotherDyn; } hSubAnimInUse->hNextBrotherDyn = NULL; hSubAnimInUse->hPrevBrotherDyn = NULL; hSubAnimInUse->hFatherDyn = NULL;
+                        HMU_fn_vFree((void**)&hSubAnimInUse, 1);
+                    }
+                }
+            }
+
+            bDidChangeState = p_stCurrentState != h_NextState || h_Current3dData->ucFlagModifState == 1;
+            if (bDidChangeState)
+            {
+                if (p_stCurrentAnim->ucMaxNumberOfElements != h_NextState->p_stAnim->ucMaxNumberOfElements || h_Current3dData->stFrame3d.p_stArrayOfElts3d == NULL || h_NextState->p_stAnim->ucMaxNumberOfElements != h_Current3dData->wSizeOfArrayOfElts3d)
+                {
+                    bBTLevel = 0;
+                    if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+                    {
+                        GAM_fn_vSetEngineInFixMode();
+                        bBTLevel = 1;
+                    }
+                    fn_vAllocArrayOfElts3d(h_Current3dData, h_NextState->p_stAnim->ucMaxNumberOfElements);
+                    if (bBTLevel)
+                        GAM_fn_vSetEngineInLevelMode();
+                }
+
+                h_Current3dData->stFrame3d.p_stAnim = NULL;
+
+                if (p_stCurrentState->p_stAnim->ucFlagMergeAnim == 1 && h_NextState != p_stCurrentState)
+                {
+                    bBTLevel = 0;
+                    if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+                    {
+                        GAM_fn_vSetEngineInFixMode();
+                        bBTLevel = 1;
+                    }
+                    xAddFrames = (float)fn_uwGetFrameInNextAnimForIntermAnim(p_stCurrentState->p_stAnim);
+                    fn_vDeleteIntermediateAnimation(p_stCurrentState->p_stAnim);
+                    fn_h_TmpStateFree(p_stCurrentState);
+                    if (bBTLevel)
+                        GAM_fn_vSetEngineInLevelMode();
+                }
+
+                MOR_fn_vRemoveMorph2(p_stSuperObject);
+
+                h_Current3dData->h_CurrentState = h_NextState;
+                fn_vUpdateCurrentActivationForCharacter(p_stSuperObject);
+
+                p_stCurrentState = h_Current3dData->h_CurrentState;
+                p_stCurrentAnim = h_Current3dData->h_CurrentState->p_stAnim;
+                ucStateSpeed = fn_scGetSpeedInState(h_Current3dData->h_CurrentState);
+
+                if (_bHandleSkippedEventsIfRelevant)
+                {
+                    fn_vInitAllEvents(p_stSuperObject, 0);
+                    p_stEvent = fn_p_GetEventsAddress(p_stCurrentAnim, 0, h_Current3dData->h_CurrentObjectsTable);
+                    if (p_stEvent)
+                    {
+                        for (i = 0; i < p_stCurrentAnim->ucNumberOfEvents && MTH_M_xRealToLong(h_Current3dData->xForcedFrame) >= p_stEvent->uwFrameNumber; i++, p_stEvent++)
+                        {
+                            if (GAM_fn_ucGetTypeOfEvent(p_stEvent) == 0)
+                            {
+                                ucEventCount = GAM_fn_ucGetFirstCallOfEvent(p_stEvent);
+                                h_Current3dData->d_ucEventActivation[i] = (ucEventCount != 0) ? ucEventCount : 1;
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    fn_vInitAllEvents(p_stSuperObject, (unsigned short)MTH_M_xRealToLong(h_Current3dData->xForcedFrame));
+                }
+                fn_v3dDataSetFrameRate(h_Current3dData, ucStateSpeed);
+            }
+            else
+            {
+                ucStateSpeed = h_Current3dData->ucFrameRate;
+            }
+
+            if (g_bAnimConstantSpeed)
+                xAddFrames2 = h_Current3dData->xCurrentFrame + 1.0f;
+            else
+                xAddFrames2 = xAddFrames + 0.001f * (float)(ucStateSpeed * h_Current3dData->ulTimeDelay);
+
+            if (p_stCurrentState->h_NextState)
+            {
+                if (xAddFrames2 > 0.0f)
+                {
+                    ulAnimLength = (unsigned int)xAddFrames2;
+                    xAddFrames2 = (float)(ulAnimLength % p_stCurrentAnim->uwNumberOfFrames) + xAddFrames2 - (float)ulAnimLength;
+                }
+                if (xAddFrames2 >= (float)p_stCurrentAnim->uwNumberOfFrames)
+                    xAddFrames2 = (float)(p_stCurrentAnim->uwNumberOfFrames - 1);
+            }
+            else
+            {
+                if (xAddFrames2 >= (float)p_stCurrentAnim->uwNumberOfFrames)
+                    xAddFrames2 = (float)(p_stCurrentAnim->uwNumberOfFrames - 1);
+            }
+
+            if (bDidChangeState)
+                h_Current3dData->bStateJustModified = 1;
+
+            if (h_Current3dData->xForcedFrame != 0.0f)
+            {
+                h_Current3dData->xCurrentFrame = h_Current3dData->xForcedFrame;
+                h_Current3dData->xForcedFrame = 0.0f;
+            }
+            else
+            {
+                lValue = h_Current3dData->ulTimePreviousFrame - h_Current3dData->ulTimeDelay - (unsigned long long)(1000.0f * xAddFrames / (float)h_Current3dData->ucFrameRate);
+                if (lValue <= 0)
+                    lValue = 0;
+                h_Current3dData->ulStartTime = lValue;
+                h_Current3dData->xCurrentFrame = xAddFrames2;
+                h_Current3dData->xLastFrame = -1.0f;
+            }
+
+            h_Current3dData->ucRepeatAnimation = p_stCurrentState->ucRepeatAnimation;
+            h_Current3dData->ucFlagEndState = 0;
+            h_Current3dData->ucFlagModifState = 0;
+            h_Current3dData->h_WantedState = p_stCurrentState;
+        }
+    }
+
+    for (hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn, hNextSubAnim = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL;
+         hSubAnimInUse != NULL;
+         hSubAnimInUse = hNextSubAnim, hNextSubAnim = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL)
+    {
+        hSubAnimInUse->xFrameNumber = (float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - hSubAnimInUse->ulStartFrame) / 1000.0f * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims);
+        if (hSubAnimInUse->xFrameNumber >= (float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames)
+        {
+            if (hSubAnimInUse->ulLoop)
+            {
+                hSubAnimInUse->ulLoop--;
+                fn_vPlayLastSubEventsBeforeRestart(p_stSuperObject, hSubAnimInUse);
+                if (hSubAnimInUse->ulLoop == 0)
+                {
+                    /* Not original source, needs cleaning up: a block-scoped
+                       level flag keeps retail's register choice here. */
+                    unsigned char bBTLevel;
+
+                    if (hSubAnimInUse->hNextBrotherDyn) hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hSubAnimInUse->hPrevBrotherDyn; if (hSubAnimInUse->hPrevBrotherDyn) hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hSubAnimInUse->hNextBrotherDyn; if (hSubAnimInUse->hFatherDyn) { hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--; if (hSubAnimInUse->hFatherDyn->hFirstElementDyn == hSubAnimInUse) hSubAnimInUse->hFatherDyn->hFirstElementDyn = hSubAnimInUse->hNextBrotherDyn; if (hSubAnimInUse->hFatherDyn->hLastElementDyn == hSubAnimInUse) hSubAnimInUse->hFatherDyn->hLastElementDyn = hSubAnimInUse->hPrevBrotherDyn; } hSubAnimInUse->hNextBrotherDyn = NULL; hSubAnimInUse->hPrevBrotherDyn = NULL; hSubAnimInUse->hFatherDyn = NULL;
+                    bBTLevel = 0;
+                    if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+                    {
+                        if (GAM_fn_bIsEngineInTransitionMode())
+                            bBTLevel = 2;
+                        else
+                            bBTLevel = 1;
+                        GAM_fn_vSetEngineInFixMode();
+                    }
+                    HMU_fn_vFree((void**)&hSubAnimInUse, 1);
+                    if (bBTLevel == 1)
+                        GAM_fn_vSetEngineInLevelMode();
+                    else if (bBTLevel == 2)
+                        GAM_fn_vSetEngineInTransitionMode();
+                }
+                else
+                {
+                    hSubAnimInUse->xFrameNumber = fn_xRModulus(hSubAnimInUse->xFrameNumber, (float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames);
+                    ulAddFrame = MTH_M_xRealToLong(1000.0f * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)));
+                    while (hSubAnimInUse->ulStartFrame + ulAddFrame <= g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
+                        hSubAnimInUse->ulStartFrame += ulAddFrame;
+                }
+            }
+            else
+            {
+                hSubAnimInUse->xFrameNumber = fn_xRModulus(hSubAnimInUse->xFrameNumber, (float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames);
+                lValue = MTH_M_xRealToLong(1000.0f * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)));
+                while (hSubAnimInUse->ulStartFrame + lValue <= g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
+                    hSubAnimInUse->ulStartFrame += lValue;
+            }
+        }
+    }
+
+    if (!bNoDisplay)
+    {
+        PLA_fn_vInitAllChildInHeapNewAnim(p_stSuperObject, p_stCurrentAnim, (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame));
+        PLA_fn_vDoFrame(p_stCurrentAnim, h_Current3dData->xCurrentFrame, p_stSuperObject);
+    }
+
+    if (!_bHandleSkippedEventsIfRelevant)
+        fn_vPlayEventsSinceLastOneNoLoop(p_stSuperObject);
+
+    for (hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn; hSubAnimInUse != NULL; hSubAnimInUse = hSubAnimInUse->hNextBrotherDyn)
+        fn_vPlaySubEventsSinceLastOneNoLoop(p_stSuperObject, hSubAnimInUse);
+
+    fn_vTransferSpeedInformationPLA_DNM(p_stSuperObject, h_Current3dData->xLastFrame);
+    PLA_fn_vComputeNextFrame(p_stSuperObject);
+    return 1;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\PlayAnim.c lines 1519–1618 */
