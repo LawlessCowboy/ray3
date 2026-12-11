@@ -323,3 +323,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMen
 # MECCol.c: gains MEC_fn_vEdgeAnalysis (3.0.1 builds a base pointer for word
 # copies into stack vectors); no recorded match lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECCol.c
+# camera.cxx: gains GLI_vGet3DVertexFromScreenPos (3.0.1 keeps stack-local addresses in registers where retail folds them into off(sp), 664/652) and GLI_xAdjustCameraToViewport2 reaches its retail size; recorded GLI_xAdjustCameraToViewport still matches. Added under the standing no-loss rule, reported to the user 2026-12-06.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/camera.cxx

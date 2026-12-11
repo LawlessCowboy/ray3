@@ -1213,6 +1213,9 @@ tdstNodeInterpret_* fn_p_stCode4ChangeCaractere(HIE_tdstSuperObject_* p_SuperObj
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Retail keeps the swc1 before the compare and fills the mtc1 hazard slot with mov.s; MWCC emits that only at optimization level 4 (user-approved 2026-12-06). */
+#pragma push
+#pragma optimization_level 4
 tdstNodeInterpret_* fn_p_stCode4AirPointsProcedures(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     float xSign;
@@ -1235,17 +1238,17 @@ tdstNodeInterpret_* fn_p_stCode4AirPointsProcedures(HIE_tdstSuperObject_* p_Supe
     case 0x1ab:
         xSign = -1.0f;
     case 0x1a9:
-        stExtendDatas4Ray.xAirPoints4Ray += xSign * xAirPoints; xAirPoints = stExtendDatas4Ray.xAirPoints4Ray;
-        if (xAirPoints > stExtendDatas4Ray.xAirPointsMax4Ray)
+        stExtendDatas4Ray.xAirPoints4Ray = stExtendDatas4Ray.xAirPoints4Ray + xSign * xAirPoints;
+        if (stExtendDatas4Ray.xAirPoints4Ray > stExtendDatas4Ray.xAirPointsMax4Ray)
             stExtendDatas4Ray.xAirPoints4Ray = stExtendDatas4Ray.xAirPointsMax4Ray;
-        else if (xAirPoints < 0.0f)
+        else if (stExtendDatas4Ray.xAirPoints4Ray < 0.0f)
             stExtendDatas4Ray.xAirPoints4Ray = 0.0f;
         return p_stTree;
     case 0x1ac:
         xSign = -1.0f;
     case 0x1aa:
-        xAirPoints = stExtendDatas4Ray.xAirPointsMax4Ray + xSign * xAirPoints; stExtendDatas4Ray.xAirPointsMax4Ray = xAirPoints;
-        if (xAirPoints < 0.0f)
+        stExtendDatas4Ray.xAirPointsMax4Ray = stExtendDatas4Ray.xAirPointsMax4Ray + xSign * xAirPoints;
+        if (stExtendDatas4Ray.xAirPointsMax4Ray < 0.0f)
             stExtendDatas4Ray.xAirPointsMax4Ray = 0.0f;
         if (stExtendDatas4Ray.xAirPoints4Ray > stExtendDatas4Ray.xAirPointsMax4Ray)
             stExtendDatas4Ray.xAirPoints4Ray = stExtendDatas4Ray.xAirPointsMax4Ray;
@@ -1253,6 +1256,7 @@ tdstNodeInterpret_* fn_p_stCode4AirPointsProcedures(HIE_tdstSuperObject_* p_Supe
     }
     return p_stTree;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\ProcRay2.cxx lines 712–801 */
 /* addr: 0x0022e940  size: 332 bytes */

@@ -4745,11 +4745,13 @@ void fn_vChangeCurrentValue(char Value)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Retail stores each ScreenPos clamp before its compare (mov.s in the mtc1 hazard slot) and leaves conditional delay slots empty; MWCC emits that only at optimization level 4 (as in fn_p_stCode4AirPointsProcedures). */
+#pragma push
+#pragma optimization_level 4
 void fn_vManageMenu2D(void)
 {
-    switch (fn_vSpecificManageMenu2D())
+    if (fn_vSpecificManageMenu2D())
     {
-    default:
         if ((g_CurrentActionMenu2D != 2 && g_CurrentActionMenu2D != 3) ||
             IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_NextPage) == 1 ||
             IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_PrevPage) == 1)
@@ -4981,7 +4983,8 @@ void fn_vManageMenu2D(void)
                     switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
                     {
                     case 15:
-                        if ((GLI_g_ScreenPos_DX -= 10.0f) < -100.0f)
+                        GLI_g_ScreenPos_DX -= 10.0f;
+                        if (GLI_g_ScreenPos_DX < -100.0f)
                             GLI_g_ScreenPos_DX = -100.0f;
                         break;
                     case 21:
@@ -5026,7 +5029,8 @@ void fn_vManageMenu2D(void)
                     switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
                     {
                     case 15:
-                        if ((GLI_g_ScreenPos_DX += 10.0f) > 150.0f)
+                        GLI_g_ScreenPos_DX += 10.0f;
+                        if (GLI_g_ScreenPos_DX > 150.0f)
                             GLI_g_ScreenPos_DX = 150.0f;
                         break;
                     case 21:
@@ -5133,7 +5137,8 @@ void fn_vManageMenu2D(void)
                     switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
                     {
                     case 15:
-                        if ((GLI_g_ScreenPos_DY -= 2.0f) < -25.0f)
+                        GLI_g_ScreenPos_DY -= 2.0f;
+                        if (GLI_g_ScreenPos_DY < -25.0f)
                             GLI_g_ScreenPos_DY = -25.0f;
                         break;
                     }
@@ -5190,7 +5195,8 @@ void fn_vManageMenu2D(void)
                     switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
                     {
                     case 15:
-                        if ((GLI_g_ScreenPos_DY += 2.0f) > 25.0f)
+                        GLI_g_ScreenPos_DY += 2.0f;
+                        if (GLI_g_ScreenPos_DY > 25.0f)
                             GLI_g_ScreenPos_DY = 25.0f;
                         break;
                     }
@@ -5553,9 +5559,9 @@ void fn_vManageMenu2D(void)
                 {
                     if (g_CurrentMenu2DPage == g_ControlOptionPage)
                     {
-                        MENU_g_bVibration = MENU_g_bVibrationSaved;
                         MENU_g_bInversionVert = MENU_g_bInversionVertSaved;
                         MENU_g_bInversionHor = MENU_g_bInversionHorSaved;
+                        MENU_g_bVibration = MENU_g_bVibrationSaved;
                         if (MENU_g_bVibration)
                         {
                             if (g_MenuVibrationEffect != -1)
@@ -5603,11 +5609,9 @@ void fn_vManageMenu2D(void)
                 fn_vManagePalAndProgressiveVideoPage();
             }
         }
-        break;
-    case 0:
-        break;
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 156–209 */
 /* addr: 0x00296710  size: 640 bytes */

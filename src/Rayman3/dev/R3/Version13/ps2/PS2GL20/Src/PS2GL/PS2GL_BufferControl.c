@@ -1326,6 +1326,7 @@ void sceGsPutDrawEnv(void*, void*, void*, void*, void*);
 void GsSendData(int, void*);
 void internalFullScreenQuad(unsigned int mask, float R, float G, float B, float A, float u1, float v1, float u2, float v2, unsigned char bBlend);
 void impPS2glFinish(void);
+int sceGsSwapDBuffDc(void*, int);
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
@@ -2944,8 +2945,159 @@ unsigned int PS2glInternalGetScreenCalebration(unsigned int target)
  */
 void PS2glExecSwapBuffers(void)
 {
-    short odev;
-    /* TODO: decompile from asm/... */
+    static short odev;
+
+    PS2GLBufferIsInverted = 1;
+
+    if (g_PS2glContext.uiMotionBlurIntensity)
+        PS2glMotionBlur();
+
+    if (g_stBufferInfo.bPlainBufferMode)
+    {
+        if (g_iFrame & 1)
+        {
+            g_gsContext.ZBUF_1.ZBP = g_stDoubleBuf.draw01.zbuf1.ZBP;
+            g_gsContext.ZBUF_1.PSM = g_stDoubleBuf.draw01.zbuf1.PSM;
+            g_stDoubleBuf.draw01.zbuf1.ZMSK = g_gsContext.ZBUF_1.ZMSK;
+            
+            g_gsContext.ZBUF_2.ZBP = g_stDoubleBuf.draw02.zbuf2.ZBP;
+            g_gsContext.ZBUF_2.PSM = g_stDoubleBuf.draw02.zbuf2.PSM;
+            g_stDoubleBuf.draw02.zbuf2.ZMSK = g_gsContext.ZBUF_2.ZMSK;
+            
+            g_gsContext.FRAME_1.FBP = g_stDoubleBuf.draw01.frame1.FBP;
+            g_gsContext.FRAME_1.FBW = g_stDoubleBuf.draw01.frame1.FBW;
+            g_gsContext.FRAME_1.PSM = g_stDoubleBuf.draw01.frame1.PSM;
+            g_stDoubleBuf.draw01.frame1.FBMSK = g_gsContext.FRAME_1.FBMSK;
+            
+            g_gsContext.FRAME_2.FBP = g_stDoubleBuf.draw02.frame2.FBP;
+            g_gsContext.FRAME_2.FBW = g_stDoubleBuf.draw02.frame2.FBW;
+            g_gsContext.FRAME_2.PSM = g_stDoubleBuf.draw02.frame2.PSM;
+            g_stDoubleBuf.draw02.frame2.FBMSK = g_gsContext.FRAME_2.FBMSK;
+        }
+        else
+        {
+            g_gsContext.ZBUF_1.ZBP = g_stDoubleBuf.draw11.zbuf1.ZBP;
+            g_gsContext.ZBUF_1.PSM = g_stDoubleBuf.draw11.zbuf1.PSM;
+            g_stDoubleBuf.draw11.zbuf1.ZMSK = g_gsContext.ZBUF_1.ZMSK;
+            
+            g_gsContext.ZBUF_2.ZBP = g_stDoubleBuf.draw12.zbuf2.ZBP;
+            g_gsContext.ZBUF_2.PSM = g_stDoubleBuf.draw12.zbuf2.PSM;
+            g_stDoubleBuf.draw12.zbuf2.ZMSK = g_gsContext.ZBUF_2.ZMSK;
+            
+            g_gsContext.FRAME_1.FBP = g_stDoubleBuf.draw11.frame1.FBP;
+            g_gsContext.FRAME_1.FBW = g_stDoubleBuf.draw11.frame1.FBW;
+            g_gsContext.FRAME_1.PSM = g_stDoubleBuf.draw11.frame1.PSM;
+            g_stDoubleBuf.draw11.frame1.FBMSK = g_gsContext.FRAME_1.FBMSK;
+            
+            g_gsContext.FRAME_2.FBP = g_stDoubleBuf.draw12.frame2.FBP;
+            g_gsContext.FRAME_2.FBW = g_stDoubleBuf.draw12.frame2.FBW;
+            g_gsContext.FRAME_2.PSM = g_stDoubleBuf.draw12.frame2.PSM;
+            g_stDoubleBuf.draw12.frame2.FBMSK = g_gsContext.FRAME_2.FBMSK;
+        }
+    }
+    else
+    {
+        if ((g_iFrame & 1) == 0)
+        {
+            g_gsContext.ZBUF_1.ZBP = g_stDoubleBuf.draw01.zbuf1.ZBP;
+            g_gsContext.ZBUF_1.PSM = g_stDoubleBuf.draw01.zbuf1.PSM;
+            g_stDoubleBuf.draw01.zbuf1.ZMSK = g_gsContext.ZBUF_1.ZMSK;
+            
+            g_gsContext.ZBUF_2.ZBP = g_stDoubleBuf.draw02.zbuf2.ZBP;
+            g_gsContext.ZBUF_2.PSM = g_stDoubleBuf.draw02.zbuf2.PSM;
+            g_stDoubleBuf.draw02.zbuf2.ZMSK = g_gsContext.ZBUF_2.ZMSK;
+            
+            g_gsContext.FRAME_1.FBP = g_stDoubleBuf.draw01.frame1.FBP;
+            g_gsContext.FRAME_1.FBW = g_stDoubleBuf.draw01.frame1.FBW;
+            g_gsContext.FRAME_1.PSM = g_stDoubleBuf.draw01.frame1.PSM;
+            g_stDoubleBuf.draw01.frame1.FBMSK = g_gsContext.FRAME_1.FBMSK;
+            
+            g_gsContext.FRAME_2.FBP = g_stDoubleBuf.draw02.frame2.FBP;
+            g_gsContext.FRAME_2.FBW = g_stDoubleBuf.draw02.frame2.FBW;
+            g_gsContext.FRAME_2.PSM = g_stDoubleBuf.draw02.frame2.PSM;
+            g_stDoubleBuf.draw02.frame2.FBMSK = g_gsContext.FRAME_2.FBMSK;
+        }
+        else
+        {
+            g_gsContext.ZBUF_1.ZBP = g_stDoubleBuf.draw11.zbuf1.ZBP;
+            g_gsContext.ZBUF_1.PSM = g_stDoubleBuf.draw11.zbuf1.PSM;
+            g_stDoubleBuf.draw11.zbuf1.ZMSK = g_gsContext.ZBUF_1.ZMSK;
+            
+            g_gsContext.ZBUF_2.ZBP = g_stDoubleBuf.draw12.zbuf2.ZBP;
+            g_gsContext.ZBUF_2.PSM = g_stDoubleBuf.draw12.zbuf2.PSM;
+            g_stDoubleBuf.draw12.zbuf2.ZMSK = g_gsContext.ZBUF_1.ZMSK;
+            
+            g_gsContext.FRAME_1.FBP = g_stDoubleBuf.draw11.frame1.FBP;
+            g_gsContext.FRAME_1.FBW = g_stDoubleBuf.draw11.frame1.FBW;
+            g_gsContext.FRAME_1.PSM = g_stDoubleBuf.draw11.frame1.PSM;
+            g_stDoubleBuf.draw11.frame1.FBMSK = g_gsContext.FRAME_1.FBMSK;
+            
+            g_gsContext.FRAME_2.FBP = g_stDoubleBuf.draw12.frame2.FBP;
+            g_gsContext.FRAME_2.FBW = g_stDoubleBuf.draw12.frame2.FBW;
+            g_gsContext.FRAME_2.PSM = g_stDoubleBuf.draw12.frame2.PSM;
+            g_stDoubleBuf.draw12.frame2.FBMSK = g_gsContext.FRAME_2.FBMSK;
+        }
+    }
+
+    g_gsContext.ZBUF_2 = g_gsContext.ZBUF_1;
+    g_gsContext.FRAME_2 = g_gsContext.FRAME_1;
+
+    if (g_stBufferInfo.bPlainBufferMode)
+    {
+        if (g_PS2glContext.nEnableBits & 0x8000)
+        {
+            if (PS2glGsSyncPath())
+                printf("In PS2glSwapBuffer, SyncPath failure!\n");
+
+            if (g_UseOwnVBLHandler)
+                odev = !MyGsSyncV(0);
+            else
+                odev = !sceGsSyncV(0);
+
+            FlushCache(0);
+            MySwapBuff3Dc(&g_stDoubleBuf, g_iFrame);
+        }
+        else
+        {
+            if (PS2glGsSyncPath())
+                printf("In PS2glSwapBuffer, SyncPath failure!\n");
+
+            FlushCache(0);
+            MySwapBuff3Dc(&g_stDoubleBuf, g_iFrame);
+        }
+    }
+    else
+    {
+        if (g_PS2glContext.nEnableBits & 0x8000)
+        {
+            if (PS2glGsSyncPath())
+                printf("In PS2glSwapBuffer, SyncPath failure!\n");
+
+            if (g_UseOwnVBLHandler)
+                odev = !MyGsSyncV(0);
+            else
+                odev = !sceGsSyncV(0);
+
+            sceGsSetHalfOffset((g_iFrame & 1) ? (void*)&g_stDoubleBuf.draw11 : (void*)&g_stDoubleBuf.draw01, 0x800, 0x800, odev);
+            sceGsSetHalfOffset2((g_iFrame & 1) ? (void*)&g_stDoubleBuf.draw12 : (void*)&g_stDoubleBuf.draw02, 0x800, 0x800, odev);
+            FlushCache(0);
+            sceGsSwapDBuffDc(&g_stDoubleBuf, g_iFrame);
+        }
+        else
+        {
+            if (PS2glGsSyncPath())
+                printf("In PS2glSwapBuffer, SyncPath failure!\n");
+
+            FlushCache(0);
+            sceGsSwapDBuffDc(&g_stDoubleBuf, g_iFrame);
+        }
+    }
+
+    PS2glSetInteger(0x420, g_iFrame);
+    g_iFrame++;
+
+    if (SwapBufferNotifyFunc)
+        ((void (*)(void))SwapBufferNotifyFunc)();
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_BufferControl.c lines 1384–1392 */

@@ -4990,6 +4990,9 @@ void CAM_fn_vMakeAsNewIdealPosition(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_td
  */
 char CAM_fn_cCanResetConstraintMoveVisFailure(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* _p_stWanted)
 {
+    MTH3D_tdstVector_ stTempVector, stTempVector1;
+    float xNorm, xNorm1;
+
     if (_p_stStruct->hCineinfo->eState == 0)
         return 1;
 
@@ -4999,7 +5002,20 @@ char CAM_fn_cCanResetConstraintMoveVisFailure(CAM_tdstUpdateCamera_* _p_stStruct
     if (!(_p_stStruct->hCineinfo->ucPerIAFlags & 8))
         return 1;
 
-    return ((MTH3D_xVectorGap(&_p_stStruct->hCineinfo->stLastFailedOrigin, _p_stWanted) > 0.5f + MTH3D_xVectorGap(&_p_stStruct->hCineinfo->stLastFailedOrigin, &_p_stStruct->hCineinfo->stLastFailedWanted)) ? (char)0 : (char)1) ^ 1;
+    stTempVector.xX = _p_stWanted->xX - _p_stStruct->hCineinfo->stLastFailedOrigin.xX;
+    stTempVector.xY = _p_stWanted->xY - _p_stStruct->hCineinfo->stLastFailedOrigin.xY;
+    stTempVector.xZ = _p_stWanted->xZ - _p_stStruct->hCineinfo->stLastFailedOrigin.xZ;
+    xNorm = MTH_xSqrt(MTH3D_xSqrVector(&stTempVector));
+
+    stTempVector1.xX = _p_stStruct->hCineinfo->stLastFailedWanted.xX - _p_stStruct->hCineinfo->stLastFailedOrigin.xX;
+    stTempVector1.xY = _p_stStruct->hCineinfo->stLastFailedWanted.xY - _p_stStruct->hCineinfo->stLastFailedOrigin.xY;
+    stTempVector1.xZ = _p_stStruct->hCineinfo->stLastFailedWanted.xZ - _p_stStruct->hCineinfo->stLastFailedOrigin.xZ;
+    xNorm1 = MTH_xSqrt(MTH3D_xSqrVector(&stTempVector1));
+
+    if (xNorm <= xNorm1 + 0.5f)
+        return 0;
+
+    return 1;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Vis.c lines 1735–1774 */

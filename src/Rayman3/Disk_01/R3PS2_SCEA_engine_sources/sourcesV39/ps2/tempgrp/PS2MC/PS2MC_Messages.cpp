@@ -1481,35 +1481,6 @@ static C_PS2MC_Message PS2MC_g_MessageHandler;
 tdstEngineStructure_ g_stEngineStructure;
 tdst_EntryActions_ g_st_3DOS_EntryActions;
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MC_Messages.cpp lines 555–571 */
-/* addr: 0x00331dd0  size: 116 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 555
- *   +0x0004 -> line 562
- *   +0x0008 -> line 555
- *   +0x000c -> line 561
- *   +0x0010 -> line 556
- *   +0x0014 -> line 562
- *   +0x0018 -> line 557
- *   +0x001c -> line 570
- *   +0x0020 -> line 558
- *   +0x0024 -> line 571
- *   +0x0028 -> line 559
- *   +0x002c -> line 560
- *   +0x0030 -> line 561
- *   +0x0034 -> line 562
- *   +0x0038 -> line 563
- *   +0x0044 -> line 564
- *   +0x0050 -> line 566
- *   +0x0054 -> line 565
- *   +0x0058 -> line 566
- *   +0x0060 -> line 567
- *   +0x0064 -> line 568
- *   +0x0068 -> line 569
- *   +0x006c -> line 571
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 typedef struct sceMcStDateTime sceMcStDateTime;
 typedef struct sceMcIconSys sceMcIconSys;
 typedef struct sceMcTblGetDir sceMcTblGetDir;
@@ -1664,38 +1635,6 @@ extern "C" unsigned char IPT_fn_bIsJustValidated(IPT_tdstEntryElement_* _hEntryE
 extern "C" void IPT_fn_vReadInput(unsigned int ulCurrentTime);
 extern "C" int fn_bHasBeenPausedForController(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MC_Messages.cpp lines 3426–3490 */
-/* addr: 0x003321c0  size: 572 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 3426
- *   +0x0004 -> line 3430
- *   +0x0008 -> line 3426
- *   +0x0010 -> line 3430
- *   +0x0018 -> line 3433
- *   +0x0024 -> line 3435
- *   +0x0034 -> line 3443
- *   +0x0048 -> line 3446
- *   +0x0058 -> line 3447
- *   +0x0080 -> line 3448
- *   +0x008c -> line 3454
- *   +0x00c8 -> line 3456
- *   +0x00d8 -> line 3458
- *   +0x00f4 -> line 3460
- *   +0x0100 -> line 3461
- *   +0x0108 -> line 3465
- *   +0x0118 -> line 3468
- *   +0x0140 -> line 3469
- *   +0x014c -> line 3472
- *   +0x0188 -> line 3475
- *   +0x0198 -> line 3478
- *   +0x01a8 -> line 3480
- *   +0x01d0 -> line 3481
- *   +0x01dc -> line 3484
- *   +0x0218 -> line 3488
- *   +0x022c -> line 3490
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void C_PS2MC_Message::Display(void)
 {
@@ -1729,40 +1668,6 @@ void C_PS2MC_Message::Display(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MC_Messages.cpp lines 3577–3643 */
-/* addr: 0x00332000  size: 444 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 3577
- *   +0x000c -> line 3581
- *   +0x0020 -> line 3582
- *   +0x0034 -> line 3584
- *   +0x004c -> line 3587
- *   +0x0070 -> line 3590
- *   +0x0088 -> line 3593
- *   +0x0090 -> line 3594
- *   +0x0098 -> line 3595
- *   +0x00b0 -> line 3598
- *   +0x00bc -> line 3602
- *   +0x00e0 -> line 3605
- *   +0x00f8 -> line 3608
- *   +0x0100 -> line 3609
- *   +0x0108 -> line 3610
- *   +0x0120 -> line 3613
- *   +0x012c -> line 3618
- *   +0x0138 -> line 3620
- *   +0x0140 -> line 3621
- *   +0x0148 -> line 3622
- *   +0x015c -> line 3624
- *   +0x0164 -> line 3629
- *   +0x0180 -> line 3631
- *   +0x0190 -> line 3632
- *   +0x019c -> line 3635
- *   +0x01a0 -> line 3637
- *   +0x01a8 -> line 3642
- *   +0x01ac -> line 3643
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int C_PS2MC_Message::GetAnswer(void)
 {
     if (m_pCurrentMessage == NULL) { return 0; }
@@ -1808,28 +1713,6 @@ unsigned int C_PS2MC_Message::GetAnswer(void)
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MC_Messages.cpp lines 3656–3689 */
-/* addr: 0x00331f20  size: 216 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 3656
- *   +0x0004 -> line 3661
- *   +0x0008 -> line 3656
- *   +0x0014 -> line 3657
- *   +0x0018 -> line 3661
- *   +0x001c -> line 3663
- *   +0x0020 -> line 3665
- *   +0x002c -> line 3669
- *   +0x0030 -> line 3671
- *   +0x003c -> line 3672
- *   +0x0044 -> line 3675
- *   +0x0058 -> line 3676
- *   +0x0068 -> line 3679
- *   +0x0078 -> line 3681
- *   +0x007c -> line 3688
- *   +0x00c4 -> line 3689
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void C_PS2MC_Message::CalculateMessagePosition(void)
 {
     unsigned int NbLines = 1;
@@ -1853,25 +1736,11 @@ void C_PS2MC_Message::CalculateMessagePosition(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MC_Messages.cpp lines 3726–3726 */
-/* addr: 0x00331ea0  size: 120 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 3726
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2MC_SetDisplayMessage(PS2MC_tdeMessageID _MessageID, unsigned int _RequiredDataSize)
 {
     g_CurrentLanguage = g_stEngineStructure.ucCurrentLanguage; PS2MC_g_MessageHandler.m_pCurrentMessage = &PS2MC_g_MessageTable[g_CurrentLanguage][(unsigned char)_MessageID]; PS2MC_g_MessageHandler.m_iCurrentMessage = (unsigned char)_MessageID; PS2MC_g_MessageHandler.m_iCurrentChoice = PS2MC_g_MessageHandler.m_pCurrentMessage->iDefaultChoice; PS2MC_g_MessageHandler.m_uiSaveGameRequiredSize = _RequiredDataSize; PS2MC_g_MessageHandler.CalculateMessagePosition();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MC_Messages.cpp lines 3731–3731 */
-/* addr: 0x00331e90  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 3731
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma exceptions off
 void PS2MC_DisplayCurrentMessage(void)
 {
@@ -1879,13 +1748,6 @@ void PS2MC_DisplayCurrentMessage(void)
 }
 #pragma exceptions reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MC_Messages.cpp lines 3736–3736 */
-/* addr: 0x00331e80  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 3736
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma exceptions off
 unsigned int PS2MC_GetCurrentMessageAnswer(void)
 {
@@ -1893,27 +1755,11 @@ unsigned int PS2MC_GetCurrentMessageAnswer(void)
 }
 #pragma exceptions reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MC_Messages.cpp lines 3741–3742 */
-/* addr: 0x00331e70  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 3741
- *   +0x0004 -> line 3742
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2MC_SetRequiredDataSizeForMessages(unsigned int _Size)
 {
     PS2MC_g_MessageHandler.m_uiSaveGameRequiredSize = _Size;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MC_Messages.cpp lines 3746–3747 */
-/* addr: 0x00331e50  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 3746
- *   +0x000c -> line 3747
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2MC_RemoveCurrentMessage(void)
 {
     PS2MC_g_MessageHandler.m_pCurrentMessage = 0;

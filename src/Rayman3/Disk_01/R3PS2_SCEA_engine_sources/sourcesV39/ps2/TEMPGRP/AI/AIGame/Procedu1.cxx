@@ -1053,16 +1053,152 @@ tdstNodeInterpret_* fn_p_stCollideReinitCommunicationProc(HIE_tdstSuperObject_* 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern "C" void MAT_fn_vGetRotationVectors(MAT_tdstTransformation_*, MTH3D_tdstVector_*, MTH3D_tdstVector_*, MTH3D_tdstVector_*);
+#define AI_M_bIsNullVector(_v) ((_v).xX == 0.0f && (_v).xY == 0.0f && (_v).xZ == 0.0f)
+inline void AI_vNormalizeVector(MTH3D_tdstVector_* _p)
+{
+    float _xNorm = AI_xSqrt(AI_xSquareNorm(_p->xX, _p->xY, _p->xZ));
+    if (_xNorm != 0.0f) {
+        _xNorm = 1.0f / _xNorm;
+        _p->xX = _xNorm * _p->xX;
+        _p->xY = _xNorm * _p->xY;
+        _p->xZ = _xNorm * _p->xZ;
+    }
+}
+inline void AI_vNegateVector(MTH3D_tdstVector_* _p)
+{
+    _p->xX = -_p->xX;
+    _p->xY = -_p->xY;
+    _p->xZ = -_p->xZ;
+}
+inline void AI_vNormalizeVectorTo(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
+{
+    float _xX = _s->xX;
+    float _xY = _s->xY;
+    float _xZ = _s->xZ;
+    float _xNorm = AI_xSqrt(AI_xSquareNorm(_xX, _xY, _xZ));
+    if (_xNorm != 0.0f) {
+        _xNorm = 1.0f / _xNorm;
+        _d->xX = _xNorm * _xX;
+        _d->xY = _xNorm * _xY;
+        _d->xZ = _xNorm * _xZ;
+    } else {
+        AI_vCopyVector(_d, _s);
+    }
+}
+inline float AI_xCrossComponent(float _xA, float _xB, float _xC, float _xD)
+{
+    float _xResult;
+    asm { mula.s _xA, _xB }
+    asm { msub.s _xResult, _xC, _xD }
+    return _xResult;
+}
+#define AI_M_vCrossProduct(_d, _a, _b) \
+    { \
+        (_d).xX = AI_xCrossComponent((_a).xY, (_b).xZ, (_a).xZ, (_b).xY); \
+        (_d).xY = AI_xCrossComponent((_a).xZ, (_b).xX, (_a).xX, (_b).xZ); \
+        (_d).xZ = AI_xCrossComponent((_a).xX, (_b).xY, (_a).xY, (_b).xX); \
+    }
 void AI_vComputeNewRotationMatrix(MAT_tdstTransformation_* hMatrix, MTH3D_tdstVector_* p_stImposedAxis, MTH3D_tdstVector_* p_stProposedAxis, unsigned short uwMode)
 {
-    float xNorm;
-    MTH3D_tdstVector_ stTmp;
-    MTH3D_tdstVector_ stK;
-    MTH3D_tdstVector_ stJ;
+    MTH3D_tdstVector_ stImposedAxis = *p_stImposedAxis;
+    MTH3D_tdstVector_ stProposedAxis = *p_stProposedAxis;
     MTH3D_tdstVector_ stI;
-    MTH3D_tdstVector_ stProposedAxis;
-    MTH3D_tdstVector_ stImposedAxis;
-    /* TODO: decompile from asm/... */
+    MTH3D_tdstVector_ stJ;
+    MTH3D_tdstVector_ stK;
+    MTH3D_tdstVector_ stTmp;
+
+    MAT_fn_vGetRotationVectors(hMatrix, &stI, &stJ, &stK);
+    if (AI_M_bIsNullVector(stImposedAxis)) {
+        switch (uwMode) {
+        case 0:
+        case 1:
+            AI_vCopyVector(&stImposedAxis, &stJ);
+            break;
+        case 2:
+        case 3:
+            AI_vCopyVector(&stImposedAxis, &stK);
+            break;
+        case 4:
+        case 5:
+            AI_vCopyVector(&stImposedAxis, &stI);
+            break;
+        }
+    } else {
+        AI_vNormalizeVector(&stImposedAxis);
+        if (uwMode == 0 || uwMode == 1) {
+            AI_vNegateVector(&stImposedAxis);
+        }
+    }
+    if (AI_M_bIsNullVector(stProposedAxis)) {
+        switch (uwMode) {
+        case 0:
+        case 4:
+            AI_vCopyVector(&stProposedAxis, &stK);
+            break;
+        case 1:
+        case 3:
+            AI_vCopyVector(&stProposedAxis, &stI);
+            break;
+        case 2:
+        case 5:
+            AI_vCopyVector(&stProposedAxis, &stJ);
+            break;
+        }
+    } else {
+        AI_vNormalizeVector(&stProposedAxis);
+        if (uwMode == 2 || uwMode == 5) {
+            AI_vNegateVector(&stProposedAxis);
+        }
+    }
+
+    switch (uwMode) {
+    case 5:
+    default:
+        AI_M_vCrossProduct(stTmp, stImposedAxis, stProposedAxis);
+        if (!AI_M_bIsNullVector(stTmp))
+            AI_vNormalizeVectorTo(&stK, &stTmp);
+        AI_M_vCrossProduct(stJ, stK, stImposedAxis);
+        break;
+    case 4:
+        AI_M_vCrossProduct(stTmp, stProposedAxis, stImposedAxis);
+        if (!AI_M_bIsNullVector(stTmp))
+            AI_vNormalizeVectorTo(&stJ, &stTmp);
+        AI_M_vCrossProduct(stK, stImposedAxis, stJ);
+        break;
+    case 3:
+        AI_M_vCrossProduct(stTmp, stImposedAxis, stProposedAxis);
+        if (!AI_M_bIsNullVector(stTmp))
+            AI_vNormalizeVectorTo(&stJ, &stTmp);
+        AI_M_vCrossProduct(stI, stJ, stImposedAxis);
+        break;
+    case 2:
+        AI_M_vCrossProduct(stTmp, stProposedAxis, stImposedAxis);
+        if (!AI_M_bIsNullVector(stTmp))
+            AI_vNormalizeVectorTo(&stI, &stTmp);
+        AI_M_vCrossProduct(stJ, stImposedAxis, stI);
+        break;
+    case 1:
+        AI_M_vCrossProduct(stTmp, stProposedAxis, stImposedAxis);
+        if (!AI_M_bIsNullVector(stTmp))
+            AI_vNormalizeVectorTo(&stK, &stTmp);
+        AI_M_vCrossProduct(stI, stImposedAxis, stK);
+        break;
+    case 0:
+        AI_M_vCrossProduct(stTmp, stImposedAxis, stProposedAxis);
+        if (!AI_M_bIsNullVector(stTmp))
+            AI_vNormalizeVectorTo(&stI, &stTmp);
+        AI_M_vCrossProduct(stK, stI, stImposedAxis);
+        break;
+    }
+
+    if (uwMode < 2) {
+        MAT_fn_vSetRotationVectors(hMatrix, &stI, &stImposedAxis, &stK);
+    } else if (uwMode < 4) {
+        MAT_fn_vSetRotationVectors(hMatrix, &stI, &stJ, &stImposedAxis);
+    } else {
+        MAT_fn_vSetRotationVectors(hMatrix, &stImposedAxis, &stJ, &stK);
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Procedu1.cxx lines 878–1064 */
@@ -1789,6 +1925,89 @@ void AI_vBatchProccessOrder(void)
     AI_gs_uwNbrBatchOrder = 0;
 }
 
+extern "C" void MAT_fn_vRotateAroundAxisNoTranslation(MAT_tdstTransformation_*, MTH3D_tdstVector_*, float);
+extern "C" void MAT_fn_vRotateVector(MTH3D_tdstVector_*, MAT_tdstTransformation_*, MTH3D_tdstVector_*);
+extern "C" void MAT_fn_vSetScale(MAT_tdstTransformation_*, MTH3D_tdstVector_*);
+extern "C" void MEC_vImposeTranslation(DNM_stDynamics*, MTH3D_tdstVector_*);
+extern "C" float cosf(float);
+extern "C" float sinf(float);
+inline float AI_xAbs(float _xValue)
+{
+    float _xResult;
+    asm { abs.s _xResult, _xValue }
+    return _xResult;
+}
+typedef union AI_tduFloatBits_ { float f; unsigned int u; } AI_tduFloatBits_;
+inline float AI_xSign(float _xValue)
+{
+    AI_tduFloatBits_ uValue;
+    AI_tduFloatBits_ uSign;
+    uValue.f = _xValue;
+    if ((uValue.u & 0x7FFFFFFF) == 0)
+        return 0.0f;
+    uSign.u = uValue.u;
+    uSign.u &= 0x80000000;
+    uSign.u |= 0x3F800000;
+    return uSign.f;
+}
+/* MatSp.h MAT_fn_vApplyOnVertex: VU0 macro-mode instructions (no C form). */
+inline void AI_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
+{
+    MTH4D_tdstVector_ Vtmp;
+    MTH4D_tdstVector_* p_stMatrix;
+    MTH4D_tdstVector_* p_stVtmp;
+
+    p_stMatrix = &_hTransform->stData.stCol_1; p_stVtmp = &Vtmp;
+    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    asm {
+        lqc2 vf1, 0x0(p_stVtmp)
+        lqc2 vf2, 0x0(p_stMatrix)
+        lqc2 vf3, 0x10(p_stMatrix)
+        lqc2 vf4, 0x20(p_stMatrix)
+        lqc2 vf5, 0x30(p_stMatrix)
+        vmulax.xyzw ACC, vf2, vf1x
+        vmadday.xyzw ACC, vf3, vf1y
+        vmaddaz.xyzw ACC, vf4, vf1z
+        vmaddw.xyzw vf6, vf5, vf0w
+        nop
+        nop
+        sqc2 vf6, 0x0(p_stVtmp)
+    }
+    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+}
+inline void AI_vCopyVector3(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pSrc) { AI_tdstRawVector_* _pD = (AI_tdstRawVector_*)_pDst; AI_tdstRawVector_* _pS = (AI_tdstRawVector_*)_pSrc; _pD->ulXY = _pS->ulXY; _pD->xZ = _pS->xZ; }
+inline void AI_vAddVector(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pA, MTH3D_tdstVector_* _pB)
+{
+    _pDst->xX = _pA->xX + _pB->xX;
+    _pDst->xY = _pA->xY + _pB->xY;
+    _pDst->xZ = _pA->xZ + _pB->xZ;
+}
+inline void AI_vSetCol4(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stVector)
+{
+    unsigned int* _pY = (unsigned int*)(int)&_hMatrix->stData.stCol_4.xY;
+    unsigned int* _pZ = (unsigned int*)(int)&_hMatrix->stData.stCol_4.xZ;
+    ((unsigned int*)&_hMatrix->stData.stCol_4)[0] = ((unsigned int*)_p_stVector)[0];
+    *_pY = ((unsigned int*)_p_stVector)[1];
+    *_pZ = ((unsigned int*)_p_stVector)[2];
+}
+inline void AI_vGetCol4(MTH3D_tdstVector_* _p_stVector, MAT_tdstTransformation_* _hMatrix)
+{
+    unsigned int* _pY = (unsigned int*)(int)&_hMatrix->stData.stCol_4.xY;
+    unsigned int* _pZ = (unsigned int*)(int)&_hMatrix->stData.stCol_4.xZ;
+    ((unsigned int*)_p_stVector)[0] = ((unsigned int*)&_hMatrix->stData.stCol_4)[0];
+    ((unsigned int*)_p_stVector)[1] = *_pY;
+    ((unsigned int*)_p_stVector)[2] = *_pZ;
+}
+inline void AI_vCopyVectorW(MTH3D_tdstVector_* _pDst, MTH4D_tdstVector_* _pSrc)
+{
+    ((unsigned int*)_pDst)[0] = ((unsigned int*)_pSrc)[0];
+    ((unsigned int*)_pDst)[1] = ((unsigned int*)_pSrc)[1];
+    ((unsigned int*)_pDst)[2] = ((unsigned int*)_pSrc)[2];
+}
+#define AI_M_xGetRealParam(_st) ((_st).eType == E_vt_Float ? (_st).uParam.xValue : (float)(_st).uParam.lValue)
+#define AI_M_pChannelArray(_hSO) (*(char**)((char*)(_hSO)->hLinkedObject.p_stCharacter->h_3dData + 0xa8))
+#define AI_M_hChannelSO(_hSO, _uc) (*(HIE_tdstSuperObject_**)(AI_M_pChannelArray(_hSO) + (unsigned short)(_uc) * 0x8c))
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Procedu1.cxx lines 1617–2261 */
 /* addr: 0x002358d0  size: 5168 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2092,34 +2311,358 @@ void AI_vBatchProccessOrder(void)
  */
 tdstNodeInterpret_* fn_p_st3DProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    DNM_stDynamics* pstDynamic;
-    HIE_tdstSuperObject_* hChild;
-    float xNorm;
-    unsigned char b_ucKisUp;
-    MTH3D_tdstVector_ stK;
-    MTH3D_tdstVector_ stJ;
-    MTH3D_tdstVector_ stI;
-    float xDummy;
-    MTH3D_tdstVector_ stV3;
-    MTH3D_tdstVector_ stV2;
-    MTH3D_tdstVector_ stV1;
-    MTH3D_tdstVector_ stScale;
-    tdstDynam_* hDynam;
-    float xAngle;
-    unsigned char ucChannel;
-    unsigned char bScaleChanged;
-    unsigned char bTranslationChanged;
-    unsigned char bGlobalAxis;
-    MTH3D_tdstVector_ stGlobalTranslation;
-    MTH3D_tdstVector_ stTempVector;
-    MTH3D_tdstVector_ stPositionToReach;
-    MAT_tdstTransformation_ stPersoToWorldMatrix;
-    HIE_tdstSuperObject_* hCharSO;
-    HIE_tdstSuperObject_* hChannelSuperObject;
-    HIE_tdstSuperObject_* hNewSuperObjPerso;
-    tdeProcedureId_ eProcedureId;
     tdstGetSetParam_ stParam;
-    /* TODO: decompile from asm/... */
+    tdeProcedureId_ eProcedureId = p_stTree[-1].uDummy.uId.eProcedureId;
+    HIE_tdstSuperObject_* hNewSuperObjPerso = p_SuperObjPerso;
+    HIE_tdstSuperObject_* hChannelSuperObject = NULL;
+    HIE_tdstSuperObject_* hCharSO;
+    MAT_tdstTransformation_ stPersoToWorldMatrix;
+    MTH3D_tdstVector_ stPositionToReach = { 0.0f, 0.0f, 0.0f };
+    MTH3D_tdstVector_ stTempVector;
+    MTH3D_tdstVector_ stGlobalTranslation;
+    unsigned char bGlobalAxis;
+    unsigned char bTranslationChanged = 0, bScaleChanged = 0;
+    unsigned char ucChannel = 0xff;
+    float xAngle = 0.0f;
+    tdstDynam_* hDynam;
+    MTH3D_tdstVector_ stScale;
+    MTH3D_tdstVector_ stV1;
+    MTH3D_tdstVector_ stV2;
+    MTH3D_tdstVector_ stV3;
+    float xDummy;
+    MTH3D_tdstVector_ stI;
+    MTH3D_tdstVector_ stJ;
+    MTH3D_tdstVector_ stK;
+    unsigned char b_ucKisUp;
+    HIE_tdstSuperObject_* hChild;
+    DNM_stDynamics* pstDynamic;
+    MAT_tdstTransformation_* hMatrix;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    hCharSO = hNewSuperObjPerso;
+    hDynam = hCharSO->hLinkedObject.p_stCharacter->h_Dynam;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    switch (eProcedureId) {
+    case 0xf7:
+        ucChannel = stParam.uParam.ucValue;
+        if (ucChannel == 0xff)
+            return fn_p_stSwapNextParameter(p_stTree);
+        if (AI_M_pChannelArray(hNewSuperObjPerso))
+            hChannelSuperObject = AI_M_hChannelSO(hNewSuperObjPerso, ucChannel);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    case 0xb5:
+        AI_vCopyVector3(&stPositionToReach, &stParam.uParam.stVectorValue);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        xAngle = -(0.017453292f * AI_M_xGetRealParam(stParam));
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        AI_vCopyVector3(&stGlobalTranslation, &stParam.uParam.stVectorValue);
+        bGlobalAxis = 1;
+        bTranslationChanged = 1;
+        break;
+    case 0xf6:
+        ucChannel = stParam.uParam.ucValue;
+        if (ucChannel == 0xff)
+            return fn_p_stSwapNextParameter(p_stTree);
+        if (AI_M_pChannelArray(hNewSuperObjPerso))
+            hChannelSuperObject = AI_M_hChannelSO(hNewSuperObjPerso, ucChannel);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    case 0xb4:
+        AI_vCopyVector3(&stPositionToReach, &stParam.uParam.stVectorValue);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        xAngle = -(0.017453292f * AI_M_xGetRealParam(stParam));
+        bGlobalAxis = 1;
+        break;
+    case 0xac:
+        p_SuperObjPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject_*)stParam.uParam.pValue)->h_StandardGame);
+        if (p_SuperObjPerso == hNewSuperObjPerso)
+            return fn_p_stSwapNextParameter(p_stTree);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucChannel = stParam.uParam.ucValue;
+        if (ucChannel == 0xff)
+            return fn_p_stSwapNextParameter(p_stTree);
+        if (AI_M_pChannelArray(p_SuperObjPerso))
+            hChannelSuperObject = AI_M_hChannelSO(p_SuperObjPerso, ucChannel);
+        if (!hChannelSuperObject)
+            return fn_p_stSwapNextParameter(p_stTree);
+        bTranslationChanged = 1;
+        ucChannel = 0xff;
+        bGlobalAxis = 1;
+        break;
+    case 0xfd:
+        ucChannel = stParam.uParam.ucValue;
+        if (ucChannel == 0xff)
+            return fn_p_stSwapNextParameter(p_stTree);
+        if (AI_M_pChannelArray(hNewSuperObjPerso))
+            hChannelSuperObject = AI_M_hChannelSO(hNewSuperObjPerso, ucChannel);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    case 0xbb:
+        AI_vCopyVector3(&stPositionToReach, &stParam.uParam.stVectorValue);
+        bGlobalAxis = 1;
+        break;
+    case 0xf8:
+    case 0xf9:
+    case 0xfa:
+        ucChannel = stParam.uParam.ucValue;
+        if (ucChannel == 0xff)
+            return fn_p_stSwapNextParameter(p_stTree);
+        hChannelSuperObject = AI_M_pChannelArray(hNewSuperObjPerso) ? AI_M_hChannelSO(hNewSuperObjPerso, ucChannel) : NULL;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    case 0xb6:
+    case 0xb7:
+    case 0xb8:
+        xAngle = 0.017453292f * AI_M_xGetRealParam(stParam);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        AI_vCopyVector3(&stPositionToReach, &stParam.uParam.stVectorValue);
+        bTranslationChanged = 1;
+        bGlobalAxis = 1;
+        break;
+    case 0xf3:
+    case 0xf4:
+    case 0xf5:
+        ucChannel = stParam.uParam.ucValue;
+        if (ucChannel == 0xff)
+            return fn_p_stSwapNextParameter(p_stTree);
+        hChannelSuperObject = AI_M_pChannelArray(hNewSuperObjPerso) ? AI_M_hChannelSO(hNewSuperObjPerso, ucChannel) : NULL;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    case 0xb1:
+    case 0xb2:
+    case 0xb3:
+        xDummy = AI_M_xGetRealParam(stParam);
+        if (eProcedureId == 0xf3 || eProcedureId == 0xf4 || eProcedureId == 0xf5) {
+            if (AI_xAbs(xDummy) < 1.0f)
+                return p_stTree;
+        }
+        xAngle = 0.017453292f * xDummy;
+        bGlobalAxis = 1;
+        break;
+    case 0xab:
+        AI_vCopyVector3(&stPositionToReach, &stParam.uParam.stVectorValue);
+        bTranslationChanged = 1;
+        bGlobalAxis = 1;
+        break;
+    case 0xb0:
+    case 0xaf:
+        AI_vCopyVector3(&stPositionToReach, &stParam.uParam.stVectorValue);
+        if (eProcedureId == 0xb0) {
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            AI_vCopyVector3(&stGlobalTranslation, &stParam.uParam.stVectorValue);
+            bTranslationChanged = 1;
+        }
+        bGlobalAxis = 1;
+        break;
+    case 0xae:
+        AI_vCopyVector3(&stPositionToReach, &stParam.uParam.stVectorValue);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        bGlobalAxis = stParam.uParam.ucValue;
+        bTranslationChanged = 1;
+        break;
+    case 0xf2:
+    case 0xef:
+    case 0xf1:
+    case 0xf0:
+        AI_vCopyVector3(&stPositionToReach, &stParam.uParam.stVectorValue);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucChannel = stParam.uParam.ucValue;
+        if (ucChannel == 0xff)
+            return fn_p_stSwapNextParameter(p_stTree);
+        hChannelSuperObject = AI_M_pChannelArray(hNewSuperObjPerso) ? AI_M_hChannelSO(hNewSuperObjPerso, ucChannel) : NULL;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        bGlobalAxis = stParam.uParam.ucValue;
+        if (eProcedureId == 0xf2) {
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            AI_vCopyVector3(&stGlobalTranslation, &stParam.uParam.stVectorValue);
+            bTranslationChanged = 1;
+        }
+        break;
+    default:
+        return p_stTree;
+    }
+
+    if (ucChannel != 0xff) {
+        if (!hChannelSuperObject)
+            return p_stTree;
+        hNewSuperObjPerso = hChannelSuperObject;
+    }
+    HIE_fn_vUpdateGlobalMatrix(hNewSuperObjPerso);
+    hMatrix = hNewSuperObjPerso->hGlobalMatrix;
+    if (!bGlobalAxis)
+        stPersoToWorldMatrix = *hMatrix;
+
+    switch (eProcedureId) {
+    case 0xf7:
+    case 0xb5:
+        MAT_fn_vApplyOnVector(&stTempVector, hMatrix, &stGlobalTranslation);
+    case 0xf6:
+    case 0xb4:
+        AI_vNormalizeVector(&stPositionToReach);
+        MAT_fn_vRotateAroundAxisNoTranslation(hMatrix, &stPositionToReach, xAngle);
+        if (bTranslationChanged) {
+            MAT_fn_vApplyOnVector(&stPositionToReach, hMatrix, &stGlobalTranslation);
+            stPositionToReach.xX = stTempVector.xX - stPositionToReach.xX;
+            stPositionToReach.xY = stTempVector.xY - stPositionToReach.xY;
+            stPositionToReach.xZ = stTempVector.xZ - stPositionToReach.xZ;
+            goto ApplyTranslation;
+        }
+        break;
+    case 0xac:
+        *hMatrix = *hChannelSuperObject->hGlobalMatrix;
+        break;
+    case 0xbb:
+        bScaleChanged = 1;
+    case 0xfd:
+        if ((unsigned char)(hNewSuperObjPerso->ulFlags & 4))
+            return p_stTree;
+        if (hNewSuperObjPerso->ulFlags & 8) {
+            stPositionToReach.xY = stPositionToReach.xX;
+            stPositionToReach.xZ = stPositionToReach.xX;
+        }
+        if (ucChannel != 0xff || !hDynam) {
+            stScale = stPositionToReach;
+            MAT_fn_vSetScale(hMatrix, &stScale);
+        }
+        break;
+    case 0xf8:
+    case 0xf9:
+    case 0xfa:
+    case 0xb6:
+    case 0xb7:
+    case 0xb8:
+        MAT_fn_vApplyOnVector(&stTempVector, hMatrix, &stPositionToReach);
+    case 0xf3:
+    case 0xf4:
+    case 0xf5:
+    case 0xb1:
+    case 0xb2:
+    case 0xb3: {
+        float xCos;
+        float xSin;
+        xCos = cosf(xAngle);
+        xSin = sinf(xAngle);
+        switch (eProcedureId) {
+        case 0xf8:
+        case 0xb6:
+        case 0xf3:
+        case 0xb1:
+            stV1.xX = 1.0f; stV1.xY = 0.0f; stV1.xZ = 0.0f;
+            stV2.xX = 0.0f; stV2.xY = xCos; stV2.xZ = xSin;
+            stV3.xX = 0.0f; stV3.xY = -xSin; stV3.xZ = xCos;
+            break;
+        case 0xf4:
+        case 0xb2:
+        case 0xf9:
+        case 0xb7:
+            stV1.xX = xCos; stV1.xY = 0.0f; stV1.xZ = xSin;
+            stV2.xX = 0.0f; stV2.xY = 1.0f; stV2.xZ = 0.0f;
+            stV3.xX = -xSin; stV3.xY = 0.0f; stV3.xZ = xCos;
+            break;
+        case 0xf5:
+        case 0xb3:
+        case 0xfa:
+        case 0xb8:
+            stV1.xX = xCos; stV1.xY = xSin; stV1.xZ = 0.0f;
+            stV2.xX = -xSin; stV2.xY = xCos; stV2.xZ = 0.0f;
+            stV3.xX = 0.0f; stV3.xY = 0.0f; stV3.xZ = 1.0f;
+            break;
+        }
+        MAT_fn_vRotateVector(&stV1, hMatrix, &stV1);
+        MAT_fn_vRotateVector(&stV2, hMatrix, &stV2);
+        MAT_fn_vRotateVector(&stV3, hMatrix, &stV3);
+
+        MAT_fn_vSetRotationVectors(hMatrix, &stV1, &stV2, &stV3);
+        if (bTranslationChanged) {
+            MAT_fn_vApplyOnVector(&stPositionToReach, hMatrix, &stPositionToReach);
+            stPositionToReach.xX = stTempVector.xX - stPositionToReach.xX;
+            stPositionToReach.xY = stTempVector.xY - stPositionToReach.xY;
+            stPositionToReach.xZ = stTempVector.xZ - stPositionToReach.xZ;
+            goto ApplyTranslation;
+        }
+        break;
+    }
+    case 0xb0:
+    case 0xf2:
+        MAT_fn_vApplyOnVector(&stParam.uParam.stVectorValue, hMatrix, &stGlobalTranslation);
+    case 0xaf:
+    case 0xef:
+        MAT_fn_vGetRotationVectors(hMatrix, &stI, &stTempVector, &stK);
+        if (AI_M_bIsNullVector(stPositionToReach)) {
+            AI_vCopyVector3(&stJ, &stTempVector);
+        } else {
+            AI_vNegateVector(&stPositionToReach);
+            if (!bGlobalAxis)
+                MAT_fn_vApplyOnVector(&stPositionToReach, &stPersoToWorldMatrix, &stPositionToReach);
+            AI_vNormalizeVectorTo(&stJ, &stPositionToReach);
+        }
+        if (AI_xAbs(stJ.xX) < 0.001f && AI_xAbs(stJ.xY) < 0.001f) {
+            if (AI_xAbs(stTempVector.xX) < 0.001f && AI_xAbs(stTempVector.xY) < 0.001f) {
+                AI_vCopyVector3(&stTempVector, &stK);
+            }
+        } else {
+            stTempVector.xX = -stJ.xX;
+            stTempVector.xY = -stJ.xY;
+            stTempVector.xZ = stJ.xZ + 2.0f;
+        }
+        b_ucKisUp = AI_xSign(stK.xZ) >= 0.0f;
+        AI_M_vCrossProduct(stI, stTempVector, stJ);
+        stI.xZ = 0.0f;
+        AI_M_vCrossProduct(stK, stI, stJ);
+        if (b_ucKisUp != (AI_xSign(stK.xZ) >= 0.0f))
+            AI_vNegateVector(&stK);
+        AI_M_vCrossProduct(stI, stJ, stK);
+        AI_vNormalizeVector(&stI);
+        AI_vNormalizeVector(&stK);
+        MAT_fn_vSetRotationVectors(hMatrix, &stI, &stJ, &stK);
+        if (!bTranslationChanged)
+            break;
+        MAT_fn_vApplyOnVector(&stGlobalTranslation, hMatrix, &stGlobalTranslation);
+        stPositionToReach.xX = stParam.uParam.stVectorValue.xX - stGlobalTranslation.xX;
+        stPositionToReach.xY = stParam.uParam.stVectorValue.xY - stGlobalTranslation.xY;
+        stPositionToReach.xZ = stParam.uParam.stVectorValue.xZ - stGlobalTranslation.xZ;
+    case 0xf1:
+    case 0xae:
+    ApplyTranslation:
+        if (!bGlobalAxis)
+            MAT_fn_vApplyOnVector(&stPositionToReach, &stPersoToWorldMatrix, &stPositionToReach);
+        AI_vCopyVectorW(&stTempVector, &hMatrix->stData.stCol_4);
+        AI_vAddVector(&stPositionToReach, &stPositionToReach, &stTempVector);
+        goto SetTranslation;
+    case 0xf0:
+        if (!bGlobalAxis)
+            AI_vApplyOnVertex(&stPositionToReach, &stPersoToWorldMatrix, &stPositionToReach);
+    case 0xab:
+    SetTranslation:
+        AI_vGetCol4(&stGlobalTranslation, hMatrix);
+        if (*(unsigned int*)hMatrix == 1) *(unsigned int*)hMatrix = 2;
+        AI_vSetCol4(hMatrix, &stPositionToReach);
+        hMatrix->stData.stCol_4.xW = 1.0f;
+        if ((eProcedureId == 0xab || eProcedureId == 0xae) && hDynam && fn_p_stDynamGetDynamics(hDynam))
+            MEC_vImposeTranslation(fn_p_stDynamGetDynamics(hDynam), &stPositionToReach);
+        break;
+    default:
+        goto End;
+    }
+
+    HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
+    for (hChild = hNewSuperObjPerso->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+    {
+        HIE_fn_vInvalidateHierarchy(hChild);
+    }
+    if (ucChannel == 0xff && hDynam) {
+        pstDynamic = fn_p_stDynamGetDynamics(hDynam);
+        if (pstDynamic) {
+            if (bScaleChanged) {
+                pstDynamic->m_stScale.xX = stPositionToReach.xX;
+                pstDynamic->m_stScale.xY = stPositionToReach.xY;
+                pstDynamic->m_stScale.xZ = stPositionToReach.xZ;
+                pstDynamic->m_ulEndFlags = (pstDynamic->m_ulEndFlags |= 0x1000);
+            }
+            MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);
+        }
+    }
+End:
+    if (ucChannel != 0xff)
+        *(unsigned char*)((char*)hCharSO->hLinkedObject.p_stCharacter->h_3dData + 0x180) = 1;
+    return p_stTree;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Procedu1.cxx lines 2273–2343 */
@@ -4331,17 +4874,17 @@ tdstNodeInterpret_* fn_p_HierFatherLink(HIE_tdstSuperObject_* p_SuperObjPerso, t
  */
 tdstNodeInterpret_* fn_p_SetMechanicListParameter(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
+    tdstList_* p_stList;
+    MTH3D_tdstVector_* p_stVector;
     tdstGetSetParam_ stValue;
     tdstDynam_* h_Dynam;
     DNM_stDynamics* pstDynamic;
-    MTH3D_tdstVector_* p_stVector;
-    tdstList_* p_stList;
-    unsigned int ulCounter;
     unsigned int ulMaxList;
     int lNoDynam;
     tdeProcedureId_ eProcedureId;
     HIE_tdstSuperObject_* hSuperObject;
     tduVector3Words stVector;
+    unsigned int ulCounter;
     eProcedureId = p_stTree[-1].uDummy.uId.eProcedureId;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     p_stList = (tdstList_*)stValue.uParam.pValue;

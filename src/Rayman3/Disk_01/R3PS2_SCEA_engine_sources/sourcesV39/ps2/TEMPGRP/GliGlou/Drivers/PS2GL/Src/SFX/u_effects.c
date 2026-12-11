@@ -3043,20 +3043,164 @@ void GLI_vSaveCurrentBackBuffer(void)
  */
 void AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2])
 {
-    float vMul;
-    float uMul;
-    unsigned long V[4];
-    unsigned long U[4];
-    unsigned int Y[4];
-    unsigned int X[4];
-    unsigned int Indice;
-    int y;
-    int x;
-    anon_1 qworduv;
-    anon_1 qword2;
-    anon_1 qword1;
     anon_1 qword;
-    /* TODO: decompile from asm/... */
+    anon_1 qword1;
+    anon_1 qword2;
+    anon_1 qworduv;
+    int x;
+    int y;
+    unsigned int Indice;
+    unsigned int X[4];
+    unsigned int Y[4];
+    unsigned long U[4];
+    unsigned long V[4];
+    float uMul;
+    float vMul;
+
+    if (((unsigned long long *)&g_gsContext)[0x36])
+    {
+        GsUpdate();
+    }
+
+    qword.u64Data[1] = 0;
+    qword.u64Data[0] = 0;
+
+    ((anon_25*)&qword)->ZTE = 1;
+    ((anon_25*)&qword)->ZTST = 1;
+    ((anon_25*)&qword)->ATE = 1;
+    ((anon_25*)&qword)->ATST = 0;
+    ((anon_25*)&qword)->AFAIL = 1;
+    qword.ubData[8] = 0x47;
+    GsSendData(0xE, &qword);
+
+    qword.u64Data[0] = 0x150;
+    qword.ubData[8] = 0x1B;
+    GsSendData(0xE, &qword);
+
+    ((anon_42*)&qword)->PRIM = 3;
+    qword.ubData[8] = 0;
+    GsSendData(0xE, &qword);
+
+    qword.ubData[0] = 0x80;
+    qword.ubData[1] = 0x80;
+    qword.ubData[2] = 0x80;
+    qword.ubData[3] = 0x80;
+    qword.ubData[8] = 1;
+    GsSendData(0xE, &qword);
+
+    qword1.u64Data[1] = 0;
+    qword1.u64Data[0] = 0;
+    qword2.u64Data[1] = 0;
+    qword2.u64Data[0] = 0;
+    qworduv.u64Data[1] = 0;
+    qworduv.u64Data[0] = 0;
+
+    ((anon_35*)&qword1)->Z = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
+    ((anon_35*)&qword2)->Z = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
+
+    uMul = (float)(g_stBufferInfo.iScreenWidth * 16);
+    if (g_stBufferInfo.bPlainBufferMode)
+    {
+        vMul = (float)(g_stBufferInfo.iScreenHeight * 16);
+    }
+    else
+    {
+        vMul = (float)(g_stBufferInfo.iScreenHeight * 8);
+    }
+
+    for (y = 0; y < 4; y++)
+    {
+        for (x = 0; x < 4; x++)
+        {
+            Indice = y * 5 + x;
+            X[0] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
+            Y[0] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
+            U[0] = (unsigned int)(uMul * UVs[Indice][0]);
+            V[0] = (unsigned int)(vMul * UVs[Indice][1]);
+
+            Indice = y * 5 + x + 1;
+            X[1] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
+            Y[1] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
+            U[1] = (unsigned int)(uMul * UVs[Indice][0]);
+            V[1] = (unsigned int)(vMul * UVs[Indice][1]);
+
+            Indice = (y + 1) * 5 + x + 1;
+            X[2] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
+            Y[2] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
+            U[2] = (unsigned int)(uMul * UVs[Indice][0]);
+            V[2] = (unsigned int)(vMul * UVs[Indice][1]);
+
+            Indice = (y + 1) * 5 + x;
+            X[3] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
+            Y[3] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
+            U[3] = (unsigned int)(uMul * UVs[Indice][0]);
+            V[3] = (unsigned int)(vMul * UVs[Indice][1]);
+
+            qworduv.u64Data[0] = U[0] | (V[0] << 16);
+            qworduv.ubData[8] = 3;
+            GsSendData(0xE, &qworduv);
+            qword1.usData[0] = X[0];
+            qword1.usData[1] = Y[0];
+            qword1.ubData[8] = 5;
+            GsSendData(0xE, &qword1);
+
+            qworduv.u64Data[0] = U[1] | (V[1] << 16);
+            qworduv.ubData[8] = 3;
+            GsSendData(0xE, &qworduv);
+            qword1.usData[0] = X[1];
+            qword1.usData[1] = Y[1];
+            qword1.ubData[8] = 5;
+            GsSendData(0xE, &qword1);
+
+            qworduv.u64Data[0] = U[2] | (V[2] << 16);
+            qworduv.ubData[8] = 3;
+            GsSendData(0xE, &qworduv);
+            qword1.usData[0] = X[2];
+            qword1.usData[1] = Y[2];
+            qword1.ubData[8] = 5;
+            GsSendData(0xE, &qword1);
+
+            qworduv.u64Data[0] = U[0] | (V[0] << 16);
+            qworduv.ubData[8] = 3;
+            GsSendData(0xE, &qworduv);
+            qword1.usData[0] = X[0];
+            qword1.usData[1] = Y[0];
+            qword1.ubData[8] = 5;
+            GsSendData(0xE, &qword1);
+
+            qworduv.u64Data[0] = U[2] | (V[2] << 16);
+            qworduv.ubData[8] = 3;
+            GsSendData(0xE, &qworduv);
+            qword1.usData[0] = X[2];
+            qword1.usData[1] = Y[2];
+            qword1.ubData[8] = 5;
+            GsSendData(0xE, &qword1);
+
+            qworduv.u64Data[0] = U[3] | (V[3] << 16);
+            qworduv.ubData[8] = 3;
+            GsSendData(0xE, &qworduv);
+            qword1.usData[0] = X[3];
+            qword1.usData[1] = Y[3];
+            qword1.ubData[8] = 5;
+            GsSendData(0xE, &qword1);
+        }
+    }
+
+    qword = *(anon_1*)&g_gsContext.PRMODE;
+    qword.ubData[8] = 0x1B;
+    GsSendData(0xE, &qword);
+    qword = *(anon_1*)&g_gsContext.PRIM;
+    qword.ubData[8] = 0x00;
+    GsSendData(0xE, &qword);
+    qword = *(anon_1*)&g_gsContext.TEST_1;
+    qword.ubData[8] = 0x47;
+    GsSendData(0xE, &qword);
+    qword.ubData[8] = 0x48;
+    GsSendData(0xE, &qword);
+    qword = *(anon_1*)&g_gsContext.RGBAQ;
+    qword.ubData[8] = 0x01;
+    GsSendData(0xE, &qword);
+    GsFlushBuffer();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 1763–1814 */
@@ -3600,24 +3744,171 @@ void AE_PrepareMatrixEffect(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Needs 3.0.3 (retail inlines the float->unsigned conversions).  Residual
+ * under pad7b: retail keeps X/Y/U/V in memory with every element address
+ * materialised (addiu rN,sp,OFF; sw 0(rN), index 0 included) and reuses the
+ * loaded values across GsSendData; MWCC promotes these constant-index arrays
+ * to registers.  AE_DrawDeformedScreen shows the same pattern. */
 void AE_DrawMatrixDeformation(float Z, float x1, float y1f, float sx, float sy, float u1, float v1, float su, float sv, float AlphaCenter, float Angle)
 {
-    float VY2;
-    float VX2;
-    float vMul;
-    float uMul;
-    unsigned long V[5];
-    unsigned long U[5];
-    unsigned int Y[5];
-    unsigned int X[5];
-    anon_1 qworduv;
-    anon_1 qword2;
-    anon_1 qword1;
-    float sin1;
-    float cos1;
-    anon_1 qwordcZero;
     anon_1 qwordcOne;
-    /* TODO: decompile from asm/... */
+    anon_1 qwordcZero;
+    float cos1;
+    float sin1;
+    anon_1 qword1;
+    anon_1 qword2;
+    anon_1 qworduv;
+    unsigned int X[5];
+    unsigned int Y[5];
+    unsigned long U[5];
+    unsigned long V[5];
+    float uMul;
+    float vMul;
+    float VX2;
+    float VY2;
+
+    cos1 = cosf(Angle);
+    sin1 = sinf(Angle);
+
+    qwordcOne.u64Data[1] = 0; qwordcOne.u64Data[0] = 0;
+    qwordcZero.u64Data[1] = 0; qwordcZero.u64Data[0] = 0;
+
+    qwordcZero.ubData[0] = 0xA0;
+    qwordcZero.ubData[1] = 0xA0;
+    qwordcZero.ubData[2] = 0xA0;
+    qwordcZero.ubData[3] = (int)(128.0f * AlphaCenter);
+
+    qwordcOne.ubData[0] = 0x80;
+    qwordcOne.ubData[1] = 0x80;
+    qwordcOne.ubData[2] = 0x80;
+    qwordcOne.ubData[3] = 0x00;
+
+    qword1.u64Data[1] = 0; qword1.u64Data[0] = 0;
+    qword2.u64Data[1] = 0; qword2.u64Data[0] = 0;
+    qworduv.u64Data[1] = 0; qworduv.u64Data[0] = 0;
+
+    ((anon_35*)&qword1)->Z = (unsigned int)Z;
+    ((anon_35*)&qword2)->Z = (unsigned int)Z;
+
+    uMul = (float)(g_stBufferInfo.iScreenWidth * 16);
+    if (g_stBufferInfo.bPlainBufferMode) vMul = (float)(g_stBufferInfo.iScreenHeight * 16); else vMul = (float)(g_stBufferInfo.iScreenHeight * 8);
+
+    y1f = 100.0f - y1f;
+    VX2 = 16.0f * (0.01f * g_PS2glContext.ViewPort[2]);
+    VY2 = 16.0f * (0.01f * g_PS2glContext.ViewPort[3]);
+    x1 = 16.0f * (g_PS2glContext.ViewPort[0] - 0.5f) + VX2 * x1;
+    y1f = 16.0f * (g_PS2glContext.ViewPort[1] - 0.5f) + VY2 * y1f;
+
+    X[0] = (unsigned int)(x1 + VX2 * (-sx * cos1 + -sy * sin1));
+    Y[0] = (unsigned int)(y1f + VY2 * -(-sx * sin1 - -sy * cos1));
+    U[0] = (unsigned int)(uMul * (u1 + (-su * cos1 + -sv * sin1)));
+    V[0] = (unsigned int)(vMul * (v1 + (-su * sin1 - -sv * cos1)));
+
+    X[1] = (unsigned int)(x1 + VX2 * (sx * cos1 + -sy * sin1));
+    Y[1] = (unsigned int)(y1f + VY2 * -(sx * sin1 - -sy * cos1));
+    U[1] = (unsigned int)(uMul * (u1 + (su * cos1 + -sv * sin1)));
+    V[1] = (unsigned int)(vMul * (v1 + (su * sin1 - -sv * cos1)));
+
+    X[2] = (unsigned int)(x1 + VX2 * (sx * cos1 + sy * sin1));
+    Y[2] = (unsigned int)(y1f + VY2 * -(sx * sin1 - sy * cos1));
+    U[2] = (unsigned int)(uMul * (u1 + (su * cos1 + sv * sin1)));
+    V[2] = (unsigned int)(vMul * (v1 + (su * sin1 - sv * cos1)));
+
+    X[3] = (unsigned int)(x1 + VX2 * (-sx * cos1 + sy * sin1));
+    Y[3] = (unsigned int)(y1f + VY2 * -(-sx * sin1 - sy * cos1));
+    U[3] = (unsigned int)(uMul * (u1 + (-su * cos1 + sv * sin1)));
+    V[3] = (unsigned int)(vMul * (v1 + (-su * sin1 - sv * cos1)));
+
+    X[4] = (unsigned int)x1;
+    Y[4] = (unsigned int)y1f;
+    U[4] = (unsigned int)(u1 * uMul);
+    V[4] = (unsigned int)(v1 * vMul);
+
+    qworduv.u64Data[0] = U[0] | (V[0] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[0];
+    qword1.usData[1] = Y[0];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[1] | (V[1] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[1];
+    qword1.usData[1] = Y[1];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[4] | (V[4] << 16);
+    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[4];
+    qword1.usData[1] = Y[4];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[1] | (V[1] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[1];
+    qword1.usData[1] = Y[1];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[2] | (V[2] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[2];
+    qword1.usData[1] = Y[2];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[4] | (V[4] << 16);
+    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[4];
+    qword1.usData[1] = Y[4];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[2] | (V[2] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[2];
+    qword1.usData[1] = Y[2];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[3] | (V[3] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[3];
+    qword1.usData[1] = Y[3];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[4] | (V[4] << 16);
+    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[4];
+    qword1.usData[1] = Y[4];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[3] | (V[3] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[3];
+    qword1.usData[1] = Y[3];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[0] | (V[0] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[0];
+    qword1.usData[1] = Y[0];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = U[4] | (V[4] << 16);
+    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[4];
+    qword1.usData[1] = Y[4];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 2256–2271 */
@@ -6182,6 +6473,7 @@ void GLIPS2_vProcessRedEnviromentEffect(void)
  */
 void AE_SimpleBlurWINDOWED(int Counter)
 {
+    int iUnused;
     float v2;
     float u2;
     float v1;
@@ -6194,7 +6486,8 @@ void AE_SimpleBlurWINDOWED(int Counter)
 
     AE_DrawWindow(10.0f - 1.0f * 100.0f / 320.0f, 10.0f, 60.0f - 1.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
-    if (!--Counter)
+    Counter--;
+    if (!Counter)
         return;
 
     AE_DrawWindow(10.0f, 10.0f - 2.0f * 100.0f / 224.0f, 60.0f, 60.0f - 2.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
@@ -6239,6 +6532,7 @@ void AE_SimpleBlurWINDOWED(int Counter)
  */
 void AE_SimpleBlurWINDOWEDNoOpt(int Counter)
 {
+    int iUnused;
     float v2;
     float u2;
     float v1;
@@ -6251,7 +6545,8 @@ void AE_SimpleBlurWINDOWEDNoOpt(int Counter)
 
     AE_DrawWindowWithoutOptimization(10.0f - 1.0f * 100.0f / 320.0f, 10.0f, 60.0f - 1.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
-    if (!--Counter)
+    Counter--;
+    if (!Counter)
         return;
 
     AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 2.0f * 100.0f / 224.0f, 60.0f, 60.0f - 2.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
@@ -6296,6 +6591,7 @@ void AE_SimpleBlurWINDOWEDNoOpt(int Counter)
  */
 void AE_SimpleBlurWINDOWEDNoOptPAL(int Counter)
 {
+    int iUnused;
     float v2;
     float u2;
     float v1;
@@ -6304,23 +6600,24 @@ void AE_SimpleBlurWINDOWEDNoOptPAL(int Counter)
     v1 = u1 = 10.0f * 0.01f;
     u2 = v2 = 60.0f * 0.01f;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 0.390625f, 60.0f, 60.0f - 0.390625f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 1.0f * 100.0f / 256.0f, 60.0f, 60.0f - 1.0f * 100.0f / 256.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f - 0.390625f, 10.0f, 60.0f - 0.390625f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f - 1.0f * 100.0f / 256.0f, 10.0f, 60.0f - 1.0f * 100.0f / 256.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    Counter--;
+    if (!Counter)
+        return;
+
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 2.0f * 100.0f / 256.0f, 60.0f, 60.0f - 2.0f * 100.0f / 256.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    AE_DrawWindowWithoutOptimization(10.0f - 2.0f * 100.0f / 256.0f, 10.0f, 60.0f - 2.0f * 100.0f / 256.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
     if (!--Counter)
         return;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 0.78125f, 60.0f, 60.0f - 0.78125f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 3.0f * 100.0f / 256.0f, 60.0f, 60.0f + 3.0f * 100.0f / 256.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f - 0.78125f, 10.0f, 60.0f - 0.78125f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
-
-    if (!--Counter)
-        return;
-
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 1.171875f, 60.0f, 60.0f + 1.171875f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
-
-    AE_DrawWindowWithoutOptimization(10.0f + 1.171875f, 10.0f, 60.0f + 1.171875f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f + 3.0f * 100.0f / 256.0f, 10.0f, 60.0f + 3.0f * 100.0f / 256.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 5330–5366 */
@@ -6353,6 +6650,7 @@ void AE_SimpleBlurWINDOWEDNoOptPAL(int Counter)
  */
 void AE_SimpleBlurWINDOWEDNoOptWithDirection(int Counter)
 {
+    int iUnused;
     float v2;
     float u2;
     float v1;
@@ -6361,23 +6659,24 @@ void AE_SimpleBlurWINDOWEDNoOptWithDirection(int Counter)
     v1 = u1 = 10.0f * 0.01f;
     u2 = v2 = 60.0f * 0.01f;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 100.0f / 224.0f, 60.0f, 60.0f + 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 1.0f * 100.0f / 224.0f, 60.0f, 60.0f + 1.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f + 100.0f / 320.0f, 10.0f, 60.0f + 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f + 1.0f * 100.0f / 320.0f, 10.0f, 60.0f + 1.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    Counter--;
+    if (!Counter)
+        return;
+
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 2.0f * 100.0f / 224.0f, 60.0f, 60.0f + 2.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+
+    AE_DrawWindowWithoutOptimization(10.0f + 2.0f * 100.0f / 320.0f, 10.0f, 60.0f + 2.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
     if (!--Counter)
         return;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 200.0f / 224.0f, 60.0f, 60.0f + 200.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 3.0f * 100.0f / 224.0f, 60.0f, 60.0f + 3.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f + 200.0f / 320.0f, 10.0f, 60.0f + 200.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
-
-    if (!--Counter)
-        return;
-
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 300.0f / 224.0f, 60.0f, 60.0f + 300.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
-
-    AE_DrawWindowWithoutOptimization(10.0f + 300.0f / 320.0f, 10.0f, 60.0f + 300.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f + 3.0f * 100.0f / 320.0f, 10.0f, 60.0f + 3.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 5370–5407 */
@@ -6410,6 +6709,7 @@ void AE_SimpleBlurWINDOWEDNoOptWithDirection(int Counter)
  */
 void AE_SimpleBlurWINDOWEDNoOptWithDirectionPAL(int Counter)
 {
+    int iUnused;
     float v2;
     float u2;
     float v1;
@@ -6418,9 +6718,9 @@ void AE_SimpleBlurWINDOWEDNoOptWithDirectionPAL(int Counter)
     v1 = u1 = 10.0f * 0.01f;
     u2 = v2 = 60.0f * 0.01f;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 0.371f, 60.0f, 60.0f + 0.371f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.371f, 60.0f, 60.371f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f + 0.371f, 10.0f, 60.0f + 0.371f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.371f, 10.0f, 60.371f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
 
     if (!--Counter)
         return;
@@ -7242,31 +7542,238 @@ void GLIPS2_vSetMirrorAE_Blur(unsigned int bOnOff, float fVal)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+void PS2glHint(unsigned int target, unsigned int mode);
+void PS2glMatrixMode(unsigned int mode);
+void PS2glLoadMatrixf(float* m);
+void PS2glVertex4f(float x, float y, float z, float w);
+void impPS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
+
 void GLIPS2_vProcessWater2DEffect(void)
 {
-    float sin1;
-    float cos1;
-    float fSizeY;
-    float fSizeX;
-    float SY[4];
-    float SX[4];
-    float Pos4[4];
-    float Pos3[4];
-    float Pos2[4];
-    float Pos1[4];
-    float Pos0[4];
-    Water2DEffect_* param0;
-    unsigned char zTst;
-    float* costable;
-    float ZZ;
-    float Y2;
-    float X2;
-    float Y1;
-    float X1;
-    float fADC;
-    unsigned int i;
     float a16_fWorldMatrix[4][4];
-    /* TODO: decompile from asm/... */
+    unsigned int i;
+    float fADC;
+    float X1;
+    float Y1;
+    float X2;
+    float Y2;
+    float ZZ;
+    float* costable;
+    unsigned char zTst;
+    Water2DEffect_* param0;
+    float Pos0[4];
+    float Pos1[4];
+    float Pos2[4];
+    float Pos3[4];
+    float Pos4[4];
+    float SX[4];
+    float SY[4];
+    float fSizeX;
+    float fSizeY;
+    float cos1;
+    float sin1;
+
+    costable = AGO2_g_pfCosTable;
+
+    if (g_bHasWaterEffect == 1)
+    {
+        GLIPS2_vProcessWater2DEffectOLD();
+        return;
+    }
+
+    X1 = GLIPS2_WaterMin[0];
+    X2 = GLIPS2_WaterMax[0];
+    Y1 = GLIPS2_WaterMin[1];
+    Y2 = GLIPS2_WaterMax[1];
+    ZZ = GLIPS2_WaterMin[2];
+
+    if (GLIPS2_g_NbWater2DEffects)
+    {
+        ((int*)&fADC)[0] = 0x8000;
+
+        PS2glHint(0xF40, (unsigned int)&myColorRange2[0]);
+        PS2glHint(0xF41, (unsigned int)&myColorRange2[0]);
+
+        /* Hand-written VU0 code: world matrix columns times GLI_g_NegVect. */
+        {
+            float* pNeg;
+            float* pDst;
+            float* pSrc;
+
+            pDst = (float*)a16_fWorldMatrix;
+            pNeg = &GLI_g_NegVect[0];
+            pSrc = (float*)(*(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD + 0x20);
+            asm
+            {
+                .set noreorder
+                lqc2 $vf5, 0x0(pNeg)
+                lqc2 $vf1, 0x0(pSrc)
+                lqc2 $vf2, 0x10(pSrc)
+                lqc2 $vf3, 0x20(pSrc)
+                lqc2 $vf4, 0x30(pSrc)
+                vmul.xyzw $vf1, $vf1, $vf5
+                vmul.xyzw $vf2, $vf2, $vf5
+                vmul.xyzw $vf3, $vf3, $vf5
+                vmul.xyzw $vf4, $vf4, $vf5
+                sqc2 $vf1, 0x0(pDst)
+                sqc2 $vf2, 0x10(pDst)
+                sqc2 $vf3, 0x20(pDst)
+                sqc2 $vf4, 0x30(pDst)
+                .set reorder
+            }
+        }
+        a16_fWorldMatrix[3][3] = 1.0f;
+        GLI_g_ProjectionMode = 11;
+        GLI_vInitGLProjectionMatrix();
+        PS2glMatrixMode(0x1700);
+        PS2glLoadMatrixf((float*)a16_fWorldMatrix);
+
+        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.eClippingFunction = 3;
+        PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x44, 0);
+        PS2glDepthMask(0);
+        PS2glColorMask(0, 0, 0, 1);
+
+        g_PS2glContext.nLightBits &= ~0x400;
+        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        PS2glClear(0x4000);
+        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+
+        PS2glColorMask(0, 0, 0, 1);
+        PS2glBegin(5);
+
+        PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
+        PS2glVertex4f(X1, Y1, ZZ, fADC);
+        PS2glVertex4f(X2, Y1, ZZ, fADC);
+        PS2glVertex4f(X2, Y2, ZZ, 1.0f);
+
+        PS2glVertex4f(X1, Y1, ZZ, fADC);
+        PS2glVertex4f(X2, Y2, ZZ, fADC);
+        PS2glVertex4f(X1, Y2, ZZ, 1.0f);
+
+        PS2glEnd();
+
+        PS2glColorMask(1, 1, 1, 0);
+
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glColorMask(1, 1, 1, 0);
+        PS2glDepthMask(0);
+
+        AE_Begin();
+        impPS2glColorMask(1, 1, 1, 0);
+        AE_SetTexture(0);
+        AE_SetDrawTarget(0);
+        AE_SetGS(0, 1, 0, 1, 0x40);
+        AE_DrawWindowWithoutOptimization(0.0f, 0.66964287f, 100.0f, 100.66964f, 0.5f, 0.5f, 0.5f, 0.12f, 0.0f, 0.0f, 1.0f, 1.0f);
+        AE_DrawWindowWithoutOptimization(0.0f, 0.66964287f, 100.0f, 100.66964f, 0.5f, 0.5f, 0.5f, 0.12f, 0.0f, 0.0f, 1.0f, 1.0f);
+
+        AE_End();
+
+        g_PS2glContext.nEnableBits |= 0x80; g_gsContext.PRMODE.FGE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 1;
+
+        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 0x2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.eClippingFunction = 3;
+        PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x68, 0);
+        PS2glDepthMask(0);
+
+        g_PS2glContext.nLightBits &= ~0x400;
+
+        GLI_DRV_SendMaterialToViewport((void*)AGO_g_WaterLightMaterial);
+
+        PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x48, 0);
+
+        PS2glBegin(5);
+
+        for (i = 0; i < GLIPS2_g_NbWater2DEffects; i++)
+        {
+            param0 = &GLIPS2_g_Water2DEffects[i];
+
+            if (param0->fAlpha > 0.1f)
+            {
+                float* p0;
+                float* p1;
+                float* p2;
+                float* p3;
+                float* p4;
+                float* pSX;
+                float* pSY;
+
+                fSizeX = param0->fSizeX;
+                fSizeY = param0->fSizeY;
+
+                p0 = Pos0; p1 = Pos1; p2 = Pos2; p3 = Pos3; p4 = Pos4;
+
+                asm
+                {
+                    lqc2 vf9, 0x0(param0)
+                    sqc2 vf9, 0x0(p0)
+                    sqc2 vf9, 0x0(p1)
+                    sqc2 vf9, 0x0(p2)
+                    sqc2 vf9, 0x0(p3)
+                    sqc2 vf9, 0x0(p4)
+                }
+
+                pSX = SX;
+                pSY = SY;
+
+                cos1 = costable[((int)(81.487328f * (g_ffFrameTime * param0->fAngleSpeed))) & 0x1FF];
+                sin1 = costable[(((int)(81.487328f * (g_ffFrameTime * param0->fAngleSpeed))) + 0x80) & 0x1FF];
+
+                SX[0] = fSizeX * cos1;
+                SX[1] = fSizeX * sin1;
+                SX[2] = SX[3] = 0.0f;
+
+                SY[0] = fSizeY * sin1;
+                SY[1] = -fSizeY * cos1;
+                SY[2] = SY[3] = 0.0f;
+
+                asm
+                {
+                    lqc2 vf1, 0x0(pSX)
+                    lqc2 vf2, 0x0(pSY)
+                    lqc2 vf3, 0x0(p1)
+                    lqc2 vf4, 0x0(p2)
+                    lqc2 vf5, 0x0(p3)
+                    lqc2 vf6, 0x0(p4)
+                    vsub.xyzw vf3, vf3, vf1
+                    vsub.xyzw vf3, vf3, vf2
+                    vadd.xyzw vf4, vf4, vf1
+                    vsub.xyzw vf4, vf4, vf2
+                    vadd.xyzw vf5, vf5, vf1
+                    vadd.xyzw vf5, vf5, vf2
+                    vsub.xyzw vf6, vf6, vf1
+                    vadd.xyzw vf6, vf6, vf2
+                    sqc2 vf3, 0x0(p1)
+                    sqc2 vf4, 0x0(p2)
+                    sqc2 vf5, 0x0(p3)
+                    sqc2 vf6, 0x0(p4)
+                }
+
+                PS2glColor4f(0.5f, 0.5f, 0.5f, 0.1f * param0->fAlpha);
+                PS2glTexCoord2f(0.0f, 0.0f);
+                PS2glVertex4f(Pos1[0], Pos1[1], Pos1[2], fADC);
+                PS2glTexCoord2f(1.0f, 0.0f);
+                PS2glVertex4f(Pos2[0], Pos2[1], Pos2[2], fADC);
+                PS2glTexCoord2f(0.0f, 1.0f);
+                PS2glVertex4f(Pos4[0], Pos4[1], Pos4[2], 1.0f);
+                PS2glTexCoord2f(1.0f, 1.0f);
+                PS2glVertex4f(Pos3[0], Pos3[1], Pos3[2], 1.0f);
+            }
+        }
+
+        PS2glEnd();
+
+        PS2glHint(0xF40, (unsigned int)&myColorRange[0]);
+        PS2glHint(0xF41, (unsigned int)&myColorRange[0]);
+
+        GLIPS2_g_NbWater2DEffects = 0;
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 6053–6123 */

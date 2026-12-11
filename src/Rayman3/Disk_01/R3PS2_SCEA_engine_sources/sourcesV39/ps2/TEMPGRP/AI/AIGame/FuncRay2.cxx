@@ -35,9 +35,22 @@ struct MTH3D_tdstVector_ { float xX; float xY; float xZ; };
 struct MTH4D_tdstVector_ { float xX; float xY; float xZ; float xW; } __attribute__((aligned(16)));
 struct MTH4D_tdstMatrix_ { MTH4D_tdstVector_ stCol_0; MTH4D_tdstVector_ stCol_1; MTH4D_tdstVector_ stCol_2; MTH4D_tdstVector_ stCol_3; };
 struct MAT_tdstTransformation_ { int eType; MTH4D_tdstMatrix_ stTransformMatrix; MTH4D_tdstVector_ stScaleVector; };
-typedef union tduGetSetParam_ { int lValue; float xValue; MTH3D_tdstVector_ stVectorValue; void* pValue; } tduGetSetParam_;
+typedef union tduGetSetParam_ { int lValue; unsigned char ucValue; float xValue; MTH3D_tdstVector_ stVectorValue; void* pValue; } tduGetSetParam_;
 struct tdstGetSetParam_ { tduGetSetParam_ uParam; tdeVariableType_ eType; };
-typedef struct stTfmtStatus_ { unsigned char data[48]; } stTfmtStatus_;
+typedef struct stTfmtStatus_ {
+    float xScreenWidth; /* +0x0 */
+    float xBaseCharX; /* +0x4 */
+    float xBaseCharZ; /* +0x8 */
+    float xBaseToAddX; /* +0xc */
+    float xRandomPosRadius; /* +0x10 */
+    float xCharWidth; /* +0x14 */
+    float xLineHeight; /* +0x18 */
+    float xCharZoom; /* +0x1c */
+    float xCurCharZoom; /* +0x20 */
+    float xCurCharWidth; /* +0x24 */
+    void* hSourceObjectTable; /* +0x28 */
+    char cJustificationMode; /* +0x2c */
+} stTfmtStatus_;
 
 /* Recovered WP layouts, as in WParc.c. */
 struct LST2_tdstAnchorToWP_tdhGraphNodeDyn {
@@ -124,7 +137,9 @@ struct CINE_tdstCine_ {
 };
 
 struct tdstStandardGame_ {
-    unsigned char _pad_00[0x1c];
+    unsigned char _pad_00[4];
+    int lObjectModelType; /* +0x4 */
+    unsigned char _pad_08[0x14];
     unsigned char ucTractionFactor; /* +0x1c */
     unsigned char _pad_1d[3];
     unsigned int ulCustomBits; /* +0x20 */
@@ -148,7 +163,8 @@ struct tdstEngineObject_ {
     void* h_3dData; /* +0x0 */
     tdstStandardGame_* h_StandardGame; /* +0x4 */
     tdstDynam_* h_Dynam; /* +0x8 */
-    unsigned char _pad_0c[0xc];
+    struct tdstBrain_* h_Brain; /* +0xc */
+    unsigned char _pad_10[0x8];
     tdstMSWay_* h_MSWay; /* +0x18 */
     unsigned char _pad_1c[4];
     tdstSectInfo_* h_SectInfo; /* +0x20 */
@@ -470,7 +486,9 @@ inline unsigned char MAT_M_bTransformHasScale(MAT_tdstTransformation_* _hTransfo
 struct tdst3dData_ {
     unsigned char _pad_00[0x14];
     tdstFamilyList_* h_Family; /* +0x14 */
-    unsigned char _pad_18[0x98];
+    unsigned char _pad_18[0x8c];
+    unsigned char ucFlagEndState; /* +0xa4 */
+    unsigned char _pad_a5[0xb];
     struct tdstAChannel_* hFirstActiveChannel; /* +0xb0 */
 };
 inline float MTH_xSqr2(float _x, float _y) { float _r; asm { mula.s _x, _x } asm { madd.s _r, _y, _y } return _r; }
@@ -520,6 +538,75 @@ void fn_vSetDistanceActMin(float xDistACT)
 void fn_vSetDistanceActMax(float xDistACT)
 {
     g_DistanceActMax = xDistACT;
+}
+
+struct AI_tdstMind_;
+struct tdstBrain_ {
+    struct AI_tdstMind_* p_stMind; /* +0x0 */
+};
+struct stInfoTextAffiche_ {
+    int bFirstInit; /* +0x0 */
+    unsigned int ulCurrentDelay; /* +0x4 */
+    unsigned int ulTimer; /* +0x8 */
+    unsigned int ulEvent; /* +0xc */
+    short wCurrentLetterInString; /* +0x10 */
+};
+struct GLD_tdstViewportAttributes_ {
+    unsigned int dwInitialHeight; /* +0x0 */
+    unsigned int dwInitialWidth; /* +0x4 */
+    unsigned int dwHeight; /* +0x8 */
+    unsigned int dwWidth; /* +0xc */
+    unsigned char _pad_10[0x60];
+};
+struct tdstEngineTimerStructure_ {
+    unsigned int ulTrameNumber; /* +0x0 */
+    short sTimerHandle; /* +0x4 */
+    unsigned int ulCurrentTimerCount; /* +0x8 */
+};
+struct tdstEngineStructure_ {
+    unsigned char _pad_00[0x68];
+    tdstEngineTimerStructure_ stEngineTimer; /* +0x68 */
+    unsigned char _pad_74[0x360 - 0x74];
+    GLD_tdstViewportAttributes_ a_stFixViewportAttr[5]; /* +0x360 */
+};
+extern "C" tdstEngineStructure_ g_stEngineStructure;
+extern "C" stInfoTextAffiche_ g_stInfoTextAffiche[30];
+extern "C" int gp_SuperObjPersoGenerated[30];
+extern "C" HIE_tdstSuperObject_* gp_stDynamicWorld;
+extern "C" char TEXT_gc_ViewportFixed;
+extern "C" float TEXT_gaf_FloatParameters[10];
+extern "C" int TEXT_gai_IntParameters[10];
+extern "C" char* strcpy(char*, const char*);
+extern "C" size_t strlen(const char*);
+extern "C" int sprintf(char*, const char*, ...);
+extern "C" char* itoa(long value, char* buffer, int radix);
+extern "C" int atoi(const char*);
+extern "C" void TFMT_vUpdateSpacingTable(char* szText);
+extern "C" void TFMT_vUpdateScaleTable(char* szText);
+extern "C" unsigned char TFMT_ucSetNumber4CurrentTextAffiche(void);
+extern "C" unsigned char TFMT_ucNumberOfCurrentTextAffiche(HIE_tdstSuperObject_* p_SuperObjPersoTreated);
+extern "C" unsigned int TFMT_wPositionModulesAccordingToText2(stTfmtStatus_* _p_stStatus, HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, unsigned char* bFirstTimeZ, short* pwCurrentChar, unsigned int* ulDelay);
+extern "C" void TEXT_vComputeLengthOgString(char* p_szString, stTfmtStatus_* p_stStatus);
+extern "C" tdstNodeInterpret_* fn_p_stSkipThisArgument(tdstNodeInterpret_* p_stTree);
+extern "C" unsigned char fn_ucIsAnAlwaysModel(tdstEngineObject_* p_stEngineObject);
+extern "C" HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, HIE_tdstSuperObject_* p_stFatherSuperObject, HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, MAT_tdstTransformation_* p_stMatrix);
+extern "C" void MAT_fn_vSetIdentity(MAT_tdstTransformation_* _hMatrix);
+extern "C" void MAT_fn_vSetScale(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stScale);
+extern "C" unsigned char fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex, AI_tdstMind_* p_stPerso, tdstGetSetParam_* p_stGetSetParam);
+extern "C" void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject_* hSuperObject);
+extern "C" void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject_* hSuperObject);
+extern "C" void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVector_* p_stPos3D, float xRatioX, float xRatioY, float xSize);
+extern "C" void MEC_vInitTranslation(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, MTH3D_tdstVector_* p_stVector);
+extern "C" void PLA_fn_vRefreshGlobalMatrixUnderCharacter(HIE_tdstSuperObject_* hSuperObject);
+inline void MAT_M_vSetTranslation(MAT_tdstTransformation_* h, MTH3D_tdstVector_* v)
+{
+    if (h->eType == 1) {
+        h->eType = 2;
+    }
+    *(int*)&((MTH3D_tdstVector_*)&h->stTransformMatrix.stCol_3)->xX = ((int*)v)[0];
+    *(int*)&((MTH3D_tdstVector_*)&h->stTransformMatrix.stCol_3)->xY = ((int*)v)[1];
+    *(int*)&((MTH3D_tdstVector_*)&h->stTransformMatrix.stCol_3)->xZ = ((int*)v)[2];
+    h->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 95–523 */
@@ -773,45 +860,273 @@ void fn_vSetDistanceActMax(float xDistACT)
  */
 tdstNodeInterpret_* fn_p_stCode4TextAffiche(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    unsigned int ulCptDelay;
-    unsigned int ulTmpDelay;
-    DNM_stDynamics* p_stDynamics;
-    MTH3D_tdstVector_ stResolutionScale;
-    MAT_tdstTransformation_ stMatrix;
-    int i_Num;
-    char asz_Num[20];
-    char* psz_Copy;
-    char* psz_Temp;
-    char* param0;
-    unsigned char ViewPortIndex;
-    unsigned char DestinationViewport;
-    tdeFuncId_ eFuncId;
-    unsigned char bFirstTime;
-    short wPositionInString;
-    unsigned char ucDelayId;
-    unsigned char ucNumberOfCurrentTextAffiche;
-    unsigned char ucPersoId;
-    char szCopy[600];
-    char* p_szString;
-    unsigned int ulDelay;
-    unsigned int ulTimer;
-    float xxPosZ;
-    float xxPosY;
-    int lPosZ;
-    int lPosY;
-    int lPosX;
-    float xPosZ;
-    float xPosY;
-    MTH3D_tdstVector_ stTextPosition;
-    MTH3D_tdstVector_ stVertex;
-    stTfmtStatus_ stStatus;
-    tdstDynam_* h_Dynam;
-    HIE_tdstSuperObject_* p_SuperObjPersoTreated;
-    HIE_tdstSuperObject_* p_SuperObjPersoGenerated;
-    tdstEngineObject_* p_stEngineObject;
-    int ulEvent;
     tdstGetSetParam_ stParam;
-    /* TODO: decompile from asm/... */
+    int ulEvent;
+    tdstEngineObject_* p_stEngineObject;
+    HIE_tdstSuperObject_* p_SuperObjPersoGenerated;
+    tdstDynam_* h_Dynam;
+    stTfmtStatus_ stStatus;
+    MTH3D_tdstVector_ stTextPosition;
+    float xPosY;
+    float xPosZ;
+    int lPosX;
+    int lPosY;
+    int lPosZ;
+    float xxPosY;
+    float xxPosZ;
+    unsigned int ulTimer;
+    unsigned int ulDelay;
+    char* p_szString;
+    char szCopy[600];
+    unsigned char ucPersoId;
+    unsigned char ucNumberOfCurrentTextAffiche;
+    unsigned char ucDelayId;
+    short wPositionInString;
+    unsigned char bFirstTime;
+    tdeFuncId_ eFuncId;
+    unsigned char DestinationViewport;
+    unsigned char ViewPortIndex;
+    char* param0;
+    char* psz_Temp;
+    char* psz_Copy;
+    char asz_Num[20];
+    int i_Num;
+    MAT_tdstTransformation_ stMatrix;
+    DNM_stDynamics* p_stDynamics;
+    unsigned int ulTmpDelay;
+    unsigned int ulCptDelay;
+    HIE_tdstSuperObject_* p_SuperObjPersoTreated;
+
+    ucNumberOfCurrentTextAffiche = 0;
+    ulEvent = 0;
+    wPositionInString = 0;
+    bFirstTime = 1;
+    eFuncId = *((tdeFuncId_*)p_stTree - 2);
+    DestinationViewport = 0xFF;
+    ViewPortIndex = 4;
+
+    if (eFuncId == 227) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.uParam.ucValue == 0) {
+            ViewPortIndex = 4;
+        } else {
+            DestinationViewport = stParam.uParam.ucValue - 1;
+            if (DestinationViewport >= 4) {
+                DestinationViewport = 3;
+                ViewPortIndex = DestinationViewport;
+            } else {
+                ViewPortIndex = DestinationViewport;
+            }
+        }
+    }
+
+    ucPersoId = *(unsigned char*)p_stTree;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_SuperObjPersoTreated = NULL;
+    if (stParam.uParam.pValue != NULL) {
+        p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject(((tdstEngineObject_*)stParam.uParam.pValue)->h_StandardGame);
+    }
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stEngineObject = (tdstEngineObject_*)stParam.uParam.pValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    MTH3D_tdstVector_ stVertex = stParam.uParam.stVectorValue;
+    xPosY = stVertex.xY;
+    xPosZ = stVertex.xZ;
+    lPosX = (int)stVertex.xX;
+    lPosY = (int)xPosY;
+    lPosZ = (int)xPosZ;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
+    if (p_szString == NULL) {
+        p_szString = "No Text";
+    }
+
+    if (p_szString[0] == '/' && p_szString[1] == '-') {
+        psz_Temp = p_szString + 2;
+        switch (*psz_Temp) {
+        case 'W':
+        case 'w':
+            TFMT_vUpdateSpacingTable(psz_Temp + 1);
+            break;
+        case 'Z':
+        case 'z':
+            TFMT_vUpdateScaleTable(psz_Temp + 1);
+            break;
+        }
+        p_stValue->uParam.lValue = 0;
+        p_stValue->eType = (tdeVariableType_)6;
+        return fn_p_stSkipThisArgument(p_stTree);
+    }
+
+    strcpy(szCopy, p_szString);
+    psz_Copy = szCopy;
+    while (*p_szString) {
+        if (*p_szString == '/' && p_szString[1] == '%') {
+            switch (p_szString[2]) {
+            case 'i':
+            case 'I':
+                itoa(TEXT_gai_IntParameters[atoi(p_szString + 3)], asz_Num, 10);
+                strcpy(psz_Copy, asz_Num);
+                psz_Copy += strlen(asz_Num);
+                while (*p_szString != ':') {
+                    p_szString++;
+                }
+                p_szString++;
+                continue;
+            case 'f':
+            case 'F':
+                sprintf(asz_Num, "%.3f", TEXT_gaf_FloatParameters[atoi(p_szString + 3)]);
+                strcpy(psz_Copy, asz_Num);
+                psz_Copy += strlen(asz_Num);
+                while (*p_szString != ':') {
+                    p_szString++;
+                }
+                p_szString++;
+                continue;
+            }
+        }
+        *psz_Copy = *p_szString;
+        p_szString++;
+        psz_Copy++;
+    }
+    *psz_Copy = 0;
+
+    ucDelayId = *(unsigned char*)p_stTree;
+    p_szString = szCopy;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ulDelay = stParam.uParam.lValue;
+
+    if (p_SuperObjPersoTreated != NULL) {
+        ucNumberOfCurrentTextAffiche = TFMT_ucNumberOfCurrentTextAffiche(p_SuperObjPersoTreated);
+        wPositionInString = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].wCurrentLetterInString;
+        bFirstTime = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].bFirstInit;
+        ulEvent = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulEvent;
+        if (wPositionInString >= (short)strlen(p_szString)) {
+            p_stValue->uParam.lValue = ulEvent;
+            p_stValue->eType = (tdeVariableType_)6;
+            return p_stTree;
+        }
+    }
+
+    if (p_SuperObjPersoTreated == NULL) {
+        stTextPosition.xX = 1.0f;
+        stTextPosition.xY = 1.0f;
+        stTextPosition.xZ = 1.0f;
+        if (p_stEngineObject != NULL && fn_ucIsAnAlwaysModel(p_stEngineObject)) {
+            i_Num = p_stEngineObject->h_StandardGame->lObjectModelType;
+            MAT_fn_vSetIdentity(&stMatrix);
+            MAT_M_vSetTranslation(&stMatrix, &stTextPosition);
+            p_SuperObjPersoGenerated = fn_p_stAllocateAlways(i_Num, gp_stDynamicWorld, p_SuperObjPerso, 0, &stMatrix);
+            if (p_SuperObjPersoGenerated != NULL) {
+                MAT_tdstTransformation_* hMatrix;
+                ulCptDelay = ulDelay;
+                p_SuperObjPersoGenerated->ucSuperImposedOnWhichViewport = DestinationViewport;
+                ((tdst3dData_*)p_SuperObjPersoGenerated->hLinkedObject.p_stCharacter->h_3dData)->ucFlagEndState = 1;
+                ucNumberOfCurrentTextAffiche = TFMT_ucSetNumber4CurrentTextAffiche();
+                g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+                g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay = ulDelay;
+                gp_SuperObjPersoGenerated[ucNumberOfCurrentTextAffiche] = (int)p_SuperObjPersoGenerated;
+                stParam.uParam.pValue = (p_SuperObjPersoGenerated == NULL) ? NULL
+                    : (p_SuperObjPersoGenerated->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPersoGenerated->hLinkedObject.p_stCharacter;
+                stParam.eType = (tdeVariableType_)11;
+                fn_ucSetDsgVar(ucPersoId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam);
+                if (ulDelay == 0) {
+                    wPositionInString = -1;
+                    ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, 0, -1, &bFirstTime, &wPositionInString, &ulDelay);
+                    wPositionInString = strlen(p_szString);
+                } else {
+                    ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, 0, -1, &bFirstTime, &wPositionInString, &ulDelay);
+                }
+                if (ulDelay != ulCptDelay) {
+                    if ((int)ulDelay < 0) {
+                        ulDelay = -ulDelay;
+                    } else {
+                        g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay = ulDelay;
+                    }
+                }
+                TEXT_vComputeLengthOgString(p_szString, &stStatus);
+                h_Dynam = p_SuperObjPersoGenerated->hLinkedObject.p_stCharacter->h_Dynam;
+                hMatrix = p_SuperObjPersoGenerated->hGlobalMatrix;
+                if (TEXT_gc_ViewportFixed) {
+                    MTH3D_tdstVector_ stResolutionScale;
+                    stResolutionScale.xX = (float)g_stEngineStructure.a_stFixViewportAttr[ViewPortIndex].dwWidth / 640.0f;
+                    stResolutionScale.xY = 1.0f;
+                    stResolutionScale.xZ = (float)g_stEngineStructure.a_stFixViewportAttr[ViewPortIndex].dwHeight / 480.0f;
+                    HIE_fn_SO_vSetSuperimposedFlag(p_SuperObjPersoGenerated);
+                    xxPosY = (float)lPosY / 1000.0f;
+                    xxPosZ = (float)lPosZ / 1000.0f;
+                    if (stStatus.cJustificationMode == 'c') {
+                        GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[ViewPortIndex], &stTextPosition, 0.5f, xxPosY, xxPosZ);
+                        stTextPosition.xX = stTextPosition.xX - stStatus.xScreenWidth / 2.0f;
+                        stTextPosition.xX = stTextPosition.xX * stResolutionScale.xX;
+                    } else {
+                        GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[ViewPortIndex], &stTextPosition, (float)lPosX / 1000.0f, xxPosY, xxPosZ);
+                    }
+                    MAT_fn_vSetScale(hMatrix, &stResolutionScale);
+                } else {
+                    HIE_fn_SO_vClearSuperimposedFlag(p_SuperObjPersoGenerated);
+                    stTextPosition.xX = stVertex.xX;
+                    stTextPosition.xY = xPosY;
+                    stTextPosition.xZ = xPosZ;
+                }
+                MAT_M_vSetTranslation(hMatrix, &stTextPosition);
+                if (h_Dynam != NULL) {
+                    p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+                    if (p_stDynamics != NULL) {
+                        MEC_vInitTranslation(p_stDynamics, p_SuperObjPersoGenerated, &stTextPosition);
+                    }
+                }
+                HIE_fn_vComputeNewRelativeMatrix(p_SuperObjPersoGenerated);
+                PLA_fn_vRefreshGlobalMatrixUnderCharacter(p_SuperObjPersoGenerated);
+            }
+        }
+    } else {
+        ulTimer = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer;
+        bFirstTime = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].bFirstInit;
+        if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - ulTimer >= ulDelay) {
+            ulDelay = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay;
+            ulCptDelay = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay;
+            if (ulCptDelay == 0) {
+                while (wPositionInString < (short)strlen(p_szString) && ulDelay == 0) {
+                    ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoTreated, p_szString, 0, -1, &bFirstTime, &wPositionInString, &ulDelay);
+                }
+            } else {
+                ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoTreated, p_szString, 0, -1, &bFirstTime, &wPositionInString, &ulDelay);
+            }
+            ulTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+            g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = ulTimer;
+            if (ulDelay != ulCptDelay) {
+                if ((int)ulDelay < 0) {
+                    ulDelay = -ulDelay;
+                } else {
+                    g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay = ulDelay;
+                }
+            }
+            g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = ulTimer;
+        } else if (ulEvent != 0) {
+            ulCptDelay = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay;
+            ulTmpDelay = ulCptDelay;
+            ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoTreated, p_szString, 0, -1, &bFirstTime, &wPositionInString, &ulTmpDelay);
+            if (ulTmpDelay != ulCptDelay) {
+                if ((int)ulTmpDelay < 0) {
+                    ulTmpDelay = -ulTmpDelay;
+                } else {
+                    g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay = ulTmpDelay;
+                }
+                ulDelay = ulTmpDelay;
+            }
+        }
+    }
+
+    g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].bFirstInit = bFirstTime;
+    g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulEvent = ulEvent;
+    g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].wCurrentLetterInString = wPositionInString;
+    stParam.eType = (tdeVariableType_)6;
+    stParam.uParam.lValue = ulDelay;
+    fn_ucSetDsgVar(ucDelayId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam);
+    p_stValue->uParam.lValue = ulEvent;
+    p_stValue->eType = (tdeVariableType_)6;
+    return p_stTree;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 545–631 */

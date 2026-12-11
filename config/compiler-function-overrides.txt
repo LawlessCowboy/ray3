@@ -21,6 +21,10 @@ GLIPS2_vAE_PushPop 3.0.3-pad7b
 # Same unit: GLI_vProcessMedalionAfterEffect converts float to unsigned inline
 # as retail does; 3.0.1 calls fptoui.
 GLI_vProcessMedalionAfterEffect 3.0.3-pad7b
+#
+# Same unit (user-approved 2026-12-03): GLIPS2_vProcessWater2DEffect needs the
+# 3.0.3 loop-head nop, direct sp store and loop setup scheduling.
+GLIPS2_vProcessWater2DEffect 3.0.3-pad7b
 AE_PrepareMatrixEffect 3.0.3-pad7b
 # GLIPS2_Water2D_DisplayNearClippedTriangle is hand-written VU0 asm followed by
 # the ClipTriangleOverXLow call; 3.0.1 loads the stack argument C2 before the
@@ -83,3 +87,13 @@ viBufPutTs 3.0.3-pad7b-unfold
 #
 # GliGlou/Drivers/PS2GL/Src/u_SDL.cpp (3.0.1): GLI_vProcessBigRain converts (long)(float) with __fixsfdi in retail; 3.0.1 inlines trunc.w.s whatever the spelling (2372/2404). Under pad7b it is 2404/2404 with relocs 119/119 and register rows left (permuter work). Moving the whole unit to 3.0.3 would break GLI_vProcessSinusEffectOnObject. User-approved 2026-12-02.
 GLI_vProcessBigRain 3.0.3-pad7b
+# GliGlou/Drivers/PS2GL/Src/u_SDL.cpp (3.0.1): GLI_c_DrawActorInstance converts float to unsigned inline in retail; 3.0.1 calls fptoui (3664/3860). Matches 3860/3860 under pad7b. User-approved 2026-12-03.
+GLI_c_DrawActorInstance 3.0.3-pad7b
+# PS2GL/Src/PS2GL/PS2GSPackage.c (library 3.0): GsUpdateRegisters reads *(unsigned long*)&g_gsContext.member with the offset folded into %lo; 3.0 emits addiu + ld 0(r) (4964/4756). Matches 4756/4756 under pad7b. User-approved 2026-12-04.
+GsUpdateRegisters 3.0.3-pad7b
+# COL/Inters.c (3.0.1): INT_fn_bIntersectSegmentWithBox reloads the global array element address for each word of the normal copy; 3.0.1 keeps it in a register (1824/1728). Matches 1728/1728 under pad7b. User-approved 2026-12-05.
+INT_fn_bIntersectSegmentWithBox 3.0.3-pad7b
+# COL/Inters.c (3.0.1): INT_fn_xTrinomeResolution schedules lui/li before add.s after a plain asm sqrt.s; 3.0.1 emits two leading hazard nops and a different branch tail (260/232). Matches 232/232 under pad7b. User-approved 2026-12-06.
+INT_fn_xTrinomeResolution 3.0.3-pad7b
+# PS2GL/Src/u_newSG.c (3.0.3): J_New_GetInterpolPointOnEdge loads the pUVs base unfolded and computes pUV1 after the VU0 asm block; plain 3.0.3 gives 272/276. Matches 276/276 under pad7b-unfold, like its twin J_GetInterpolPointOnEdge (jparticle.c). User-approved 2026-12-06.
+J_New_GetInterpolPointOnEdge 3.0.3-pad7b-unfold

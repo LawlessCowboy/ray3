@@ -3841,6 +3841,24 @@ void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVec
     _p_stAxis->xX = -_p_stAxis->xX; _p_stAxis->xY = -_p_stAxis->xY; _p_stAxis->xZ = -_p_stAxis->xZ;
 }
 
+inline float CAM_M_xVectorGapProj(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    float xResult, xSqr, xZ, xY, xX;
+    xX = _p_stA->xX - _p_stB->xX; xY = _p_stA->xY - _p_stB->xY; xZ = _p_stA->xZ - _p_stB->xZ;
+    MTH_SQR3_TO(xSqr, xX, xY, xZ);
+    asm { sqrt.s xResult, xSqr }
+    return xResult;
+}
+
+inline float CAM_M_xVectorGapProjZ(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    float xResult, xSqr, xZ, xY, xX;
+    xZ = _p_stA->xZ - _p_stB->xZ; xY = _p_stA->xY - _p_stB->xY; xX = _p_stA->xX - _p_stB->xX;
+    MTH_SQR3_TO(xSqr, xX, xY, xZ);
+    asm { sqrt.s xResult, xSqr }
+    return xResult;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 598–628 */
 /* addr: 0x0020a4e0  size: 312 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3869,29 +3887,38 @@ void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVec
  */
 float Cam_fn_xComputeProjectionRail(MTH3D_tdstVector_* _p_stTargetedPersoPos, MTH3D_tdstVector_* _p_stWpPosition, MTH3D_tdstVector_* _p_stDestWpPosition)
 {
+    MTH3D_tdstVector_ stAxe;
+    MTH3D_tdstVector_ stTargetWp;
+    MTH3D_tdstVector_ stProjectedVector;
+    MTH3D_tdstVector_ stProjectedPoint;
     float xFactor;
-    float xAx, xAy, xAz, xBx, xBy, xBz, xNorm2, xD1, xD2, xX, xY, xZ, xSqr;
+    float xDotProduct;
+    float xSqrNorm;
+    float xD1, xD2;
 
-    xAx = _p_stTargetedPersoPos->xX - _p_stWpPosition->xX; xAy = _p_stTargetedPersoPos->xY - _p_stWpPosition->xY; xAz = _p_stTargetedPersoPos->xZ - _p_stWpPosition->xZ;
-    xBx = _p_stDestWpPosition->xX - _p_stWpPosition->xX; xBy = _p_stDestWpPosition->xY - _p_stWpPosition->xY; xBz = _p_stDestWpPosition->xZ - _p_stWpPosition->xZ;
+    stTargetWp.xX = _p_stTargetedPersoPos->xX - _p_stWpPosition->xX; stTargetWp.xY = _p_stTargetedPersoPos->xY - _p_stWpPosition->xY; stTargetWp.xZ = _p_stTargetedPersoPos->xZ - _p_stWpPosition->xZ;
+    stAxe.xX = _p_stDestWpPosition->xX - _p_stWpPosition->xX; stAxe.xY = _p_stDestWpPosition->xY - _p_stWpPosition->xY; stAxe.xZ = _p_stDestWpPosition->xZ - _p_stWpPosition->xZ;
 
-    MTH_SQR3_TO(xNorm2, xBx, xBy, xBz);
-    if (xNorm2 == 0.0f)
+    xSqrNorm = MTH_xDotProduct3(stAxe.xX, stAxe.xX, stAxe.xY, stAxe.xY, stAxe.xZ, stAxe.xZ);
+    if (xSqrNorm == 0.0f)
     {
         return 3.4028220466166163e+38f;
     }
-    xFactor = (xBx * xAx + xBy * xAy + xBz * xAz) / xNorm2;
+    xDotProduct = MTH_xDotProduct3(stAxe.xX, stTargetWp.xX, stAxe.xY, stTargetWp.xY, stAxe.xZ, stTargetWp.xZ);
+    xFactor = xDotProduct / xSqrNorm;
 
     if (xFactor < 0.0f)
     {
-        xX = _p_stWpPosition->xX - _p_stTargetedPersoPos->xX; xY = _p_stWpPosition->xY - _p_stTargetedPersoPos->xY; xZ = _p_stWpPosition->xZ - _p_stTargetedPersoPos->xZ; MTH_SQR3_TO(xSqr, xX, xY, xZ); asm { sqrt.s xD1, xSqr }
-        xX = _p_stDestWpPosition->xX - _p_stTargetedPersoPos->xX; xY = _p_stDestWpPosition->xY - _p_stTargetedPersoPos->xY; xZ = _p_stDestWpPosition->xZ - _p_stTargetedPersoPos->xZ; MTH_SQR3_TO(xSqr, xX, xY, xZ); asm { sqrt.s xD2, xSqr }
+        xD1 = CAM_M_xVectorGapProjZ(_p_stWpPosition, _p_stTargetedPersoPos);
+        xD2 = CAM_M_xVectorGapProjZ(_p_stDestWpPosition, _p_stTargetedPersoPos);
 
-        if (xD1 <= xD2) return xD1; else return xD2;
+        if (xD1 > xD2) return xD2; else return xD1;
     }
 
-    xZ = xFactor * xBz + _p_stWpPosition->xZ - _p_stTargetedPersoPos->xZ; xY = xFactor * xBy + _p_stWpPosition->xY - _p_stTargetedPersoPos->xY; xX = xFactor * xBx + _p_stWpPosition->xX - _p_stTargetedPersoPos->xX; MTH_SQR3_TO(xSqr, xX, xY, xZ); asm { sqrt.s xD1, xSqr }
-    return xD1;
+    stProjectedVector.xX = xFactor * stAxe.xX; stProjectedVector.xY = xFactor * stAxe.xY; stProjectedVector.xZ = xFactor * stAxe.xZ;
+    stProjectedPoint.xX = stProjectedVector.xX + _p_stWpPosition->xX; stProjectedPoint.xY = stProjectedVector.xY + _p_stWpPosition->xY; stProjectedPoint.xZ = stProjectedVector.xZ + _p_stWpPosition->xZ;
+    return CAM_M_xVectorGapProjZ(&stProjectedPoint, _p_stTargetedPersoPos);
+
 }
 
 inline void CAM_M_vCopyVectorRail(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stSrc)

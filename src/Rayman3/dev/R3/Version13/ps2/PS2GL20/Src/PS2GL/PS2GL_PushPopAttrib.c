@@ -876,468 +876,302 @@ void internalPS2glDrawRgbaPixels(int x, int y, int width, int height, unsigned i
 void impPS2glCopyPixels(int x, int y, int width, int height, unsigned int type);
 void impPS2glPopAttrib(void);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PushPopAttrib.c lines 541–867 */
-/* addr: 0x00167610  size: 2760 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 541
- *   +0x0008 -> line 546
- *   +0x0010 -> line 548
- *   +0x00e4 -> line 552
- *   +0x00e8 -> line 556
- *   +0x00f8 -> line 557
- *   +0x0108 -> line 559
- *   +0x0110 -> line 560
- *   +0x0120 -> line 561
- *   +0x0130 -> line 563
- *   +0x0138 -> line 564
- *   +0x0148 -> line 565
- *   +0x0158 -> line 567
- *   +0x0160 -> line 568
- *   +0x0170 -> line 569
- *   +0x0188 -> line 571
- *   +0x01a0 -> line 572
- *   +0x01a8 -> line 578
- *   +0x01b0 -> line 572
- *   +0x01b4 -> line 573
- *   +0x01c0 -> line 574
- *   +0x01cc -> line 575
- *   +0x01d8 -> line 576
- *   +0x01e4 -> line 577
- *   +0x01f0 -> line 578
- *   +0x01f4 -> line 580
- *   +0x01fc -> line 581
- *   +0x0200 -> line 587
- *   +0x0210 -> line 591
- *   +0x0214 -> line 593
- *   +0x021c -> line 595
- *   +0x0224 -> line 605
- *   +0x022c -> line 587
- *   +0x0238 -> line 591
- *   +0x023c -> line 593
- *   +0x0244 -> line 595
- *   +0x024c -> line 596
- *   +0x0250 -> line 605
- *   +0x0258 -> line 587
- *   +0x025c -> line 591
- *   +0x0264 -> line 593
- *   +0x0274 -> line 595
- *   +0x0284 -> line 596
- *   +0x028c -> line 597
- *   +0x0298 -> line 598
- *   +0x02a4 -> line 599
- *   +0x02b0 -> line 600
- *   +0x02bc -> line 601
- *   +0x02c8 -> line 602
- *   +0x02d4 -> line 605
- *   +0x02d8 -> line 609
- *   +0x02dc -> line 605
- *   +0x02e8 -> line 609
- *   +0x02ec -> line 611
- *   +0x02f4 -> line 612
- *   +0x02f8 -> line 616
- *   +0x0308 -> line 617
- *   +0x0318 -> line 619
- *   +0x0320 -> line 620
- *   +0x0328 -> line 622
- *   +0x0330 -> line 627
- *   +0x0344 -> line 629
- *   +0x034c -> line 630
- *   +0x0360 -> line 632
- *   +0x0368 -> line 633
- *   +0x0378 -> line 634
- *   +0x0388 -> line 636
- *   +0x0390 -> line 637
- *   +0x03a0 -> line 638
- *   +0x03b0 -> line 640
- *   +0x03b8 -> line 641
- *   +0x03c8 -> line 642
- *   +0x03d8 -> line 644
- *   +0x03e0 -> line 645
- *   +0x03f0 -> line 646
- *   +0x0400 -> line 648
- *   +0x0408 -> line 649
- *   +0x0418 -> line 650
- *   +0x0428 -> line 652
- *   +0x0430 -> line 653
- *   +0x043c -> line 654
- *   +0x0440 -> line 657
- *   +0x0448 -> line 656
- *   +0x044c -> line 655
- *   +0x0458 -> line 656
- *   +0x0460 -> line 657
- *   +0x046c -> line 659
- *   +0x0474 -> line 660
- *   +0x0488 -> line 662
- *   +0x0490 -> line 663
- *   +0x049c -> line 664
- *   +0x04a0 -> line 665
- *   +0x04ac -> line 667
- *   +0x04b4 -> line 668
- *   +0x04b8 -> line 672
- *   +0x04c4 -> line 674
- *   +0x04cc -> line 675
- *   +0x04d0 -> line 679
- *   +0x04e0 -> line 680
- *   +0x04f0 -> line 682
- *   +0x04f8 -> line 683
- *   +0x0500 -> line 688
- *   +0x0508 -> line 683
- *   +0x050c -> line 684
- *   +0x0518 -> line 685
- *   +0x0524 -> line 686
- *   +0x0530 -> line 687
- *   +0x053c -> line 688
- *   +0x0540 -> line 690
- *   +0x0548 -> line 697
- *   +0x0550 -> line 705
- *   +0x0560 -> line 697
- *   +0x0564 -> line 698
- *   +0x0570 -> line 699
- *   +0x057c -> line 700
- *   +0x0588 -> line 701
- *   +0x0594 -> line 702
- *   +0x05a0 -> line 703
- *   +0x05ac -> line 704
- *   +0x05b4 -> line 705
- *   +0x05bc -> line 706
- *   +0x05d0 -> line 707
- *   +0x05dc -> line 708
- *   +0x05e4 -> line 707
- *   +0x05e8 -> line 710
- *   +0x05f0 -> line 715
- *   +0x0600 -> line 716
- *   +0x0618 -> line 718
- *   +0x0630 -> line 719
- *   +0x0640 -> line 720
- *   +0x0658 -> line 722
- *   +0x0670 -> line 723
- *   +0x067c -> line 724
- *   +0x0688 -> line 725
- *   +0x0690 -> line 727
- *   +0x0698 -> line 732
- *   +0x06a0 -> line 734
- *   +0x06a8 -> line 739
- *   +0x06b4 -> line 740
- *   +0x06c0 -> line 741
- *   +0x06cc -> line 742
- *   +0x06d8 -> line 743
- *   +0x06e4 -> line 744
- *   +0x06f0 -> line 745
- *   +0x06fc -> line 746
- *   +0x0708 -> line 747
- *   +0x0714 -> line 748
- *   +0x0720 -> line 749
- *   +0x072c -> line 750
- *   +0x0738 -> line 751
- *   +0x0744 -> line 752
- *   +0x0750 -> line 753
- *   +0x075c -> line 754
- *   +0x0768 -> line 755
- *   +0x0770 -> line 757
- *   +0x0778 -> line 762
- *   +0x0788 -> line 763
- *   +0x07a0 -> line 765
- *   +0x07b8 -> line 766
- *   +0x07c0 -> line 768
- *   +0x07c8 -> line 773
- *   +0x07d8 -> line 774
- *   +0x07f0 -> line 776
- *   +0x0808 -> line 777
- *   +0x0818 -> line 778
- *   +0x0830 -> line 780
- *   +0x0848 -> line 781
- *   +0x0858 -> line 782
- *   +0x0870 -> line 784
- *   +0x0888 -> line 785
- *   +0x0894 -> line 786
- *   +0x08a0 -> line 787
- *   +0x08ac -> line 788
- *   +0x08b4 -> line 790
- *   +0x08bc -> line 791
- *   +0x08c0 -> line 795
- *   +0x08d4 -> line 797
- *   +0x08dc -> line 798
- *   +0x08e0 -> line 802
- *   +0x08f0 -> line 803
- *   +0x0900 -> line 805
- *   +0x0908 -> line 806
- *   +0x0914 -> line 808
- *   +0x091c -> line 811
- *   +0x0920 -> line 815
- *   +0x0928 -> line 817
- *   +0x092c -> line 815
- *   +0x0930 -> line 817
- *   +0x093c -> line 816
- *   +0x0940 -> line 815
- *   +0x0944 -> line 816
- *   +0x0948 -> line 817
- *   +0x0950 -> line 819
- *   +0x0958 -> line 824
- *   +0x0968 -> line 825
- *   +0x0980 -> line 827
- *   +0x0998 -> line 829
- *   +0x09d4 -> line 830
- *   +0x09d8 -> line 829
- *   +0x09fc -> line 830
- *   +0x0a04 -> line 831
- *   +0x0a10 -> line 832
- *   +0x0a18 -> line 834
- *   +0x0a20 -> line 843
- *   +0x0a24 -> line 839
- *   +0x0a2c -> line 843
- *   +0x0a30 -> line 844
- *   +0x0a34 -> line 839
- *   +0x0a38 -> line 840
- *   +0x0a44 -> line 841
- *   +0x0a50 -> line 842
- *   +0x0a5c -> line 843
- *   +0x0a60 -> line 844
- *   +0x0a64 -> line 843
- *   +0x0a68 -> line 844
- *   +0x0a6c -> line 850
- *   +0x0a70 -> line 851
- *   +0x0a80 -> line 854
- *   +0x0a8c -> line 856
- *   +0x0a94 -> line 861
- *   +0x0aa0 -> line 862
- *   +0x0aa4 -> line 866
- *   +0x0ab8 -> line 867
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+
+typedef struct { float f[4]; } __attribute__((aligned(16))) quad;
 
 void impPS2glPopAttrib(void)
 {
-    defAttribViewportBit* pSolidCurrent;
     defAttribNode* pTemp;
 
-    while ((pSolidCurrent = (defAttribViewportBit*)pAttribListHead) != NULL)
+    while (pAttribListHead)
     {
-        switch (pSolidCurrent->AttribHead.iAttribType)
+        switch (pAttribListHead->iAttribType)
         {
             case 0x200:
                 break;
             case 0x4000:
-                if (((defAttribColorBufferBit*)pSolidCurrent)->nEnableBits & 0x400)
+            {
+                defAttribColorBufferBit* pSolidCurrent = (defAttribColorBufferBit*)pAttribListHead;
+
+                if (pSolidCurrent->nEnableBits & 0x400)
                     impPS2glEnable(0xBC0);
                 else
                     impPS2glDisable(0xBC0);
-                if (((defAttribColorBufferBit*)pSolidCurrent)->nEnableBits & 0x100)
+                if (pSolidCurrent->nEnableBits & 0x100)
                     impPS2glEnable(0xBE2);
                 else
                     impPS2glDisable(0xBE2);
-                if (((defAttribColorBufferBit*)pSolidCurrent)->nEnableBits & 0x200)
+                if (pSolidCurrent->nEnableBits & 0x200)
                     impPS2glEnable(0xBD0);
                 else
                     impPS2glDisable(0xBE2);
-                if (((defAttribColorBufferBit*)pSolidCurrent)->nEnableBits & 0x1000)
+                if (pSolidCurrent->nEnableBits & 0x1000)
                     g_PS2glContext.nEnableBits |= 0x1000;
                 else
                     g_PS2glContext.nEnableBits &= ~0x1000;
-                g_PS2glContext.eAlphaTestFunc = ((defAttribColorBufferBit*)pSolidCurrent)->eAlphaTestFunc;
-                g_PS2glContext.eBlendDstFactor = ((defAttribColorBufferBit*)pSolidCurrent)->eBlendDstFactor;
-                g_PS2glContext.eBlendSrcFactor = ((defAttribColorBufferBit*)pSolidCurrent)->eBlendSrcFactor;
-                g_PS2glContext.eDrawBuffer = ((defAttribColorBufferBit*)pSolidCurrent)->eDrawBuffer;
-                g_PS2glContext.eLogicOpCode = ((defAttribColorBufferBit*)pSolidCurrent)->eLogicOpCode;
-                g_PS2glContext.fAlphaTestRef = ((defAttribColorBufferBit*)pSolidCurrent)->fAlphaTestRef;
-                *(__int128*)g_PS2glContext.vColorClearValue = *(__int128*)((defAttribColorBufferBit*)pSolidCurrent)->vColorClearValue;
+                g_PS2glContext.eAlphaTestFunc = pSolidCurrent->eAlphaTestFunc;
+                g_PS2glContext.eBlendDstFactor = pSolidCurrent->eBlendDstFactor;
+                g_PS2glContext.eBlendSrcFactor = pSolidCurrent->eBlendSrcFactor;
+                g_PS2glContext.eDrawBuffer = pSolidCurrent->eDrawBuffer;
+                g_PS2glContext.eLogicOpCode = pSolidCurrent->eLogicOpCode;
+                g_PS2glContext.fAlphaTestRef = pSolidCurrent->fAlphaTestRef;
+                *(quad*)g_PS2glContext.vColorClearValue = *(quad*)pSolidCurrent->vColorClearValue;
                 break;
+            }
             case 0x1:
-                *(__int128*)g_PS2glContext.vacurColor[0] = *(__int128*)((defAttribCurrentBit*)pSolidCurrent)->vacurColor[0]; *(__int128*)g_PS2glContext.vacurColor[1] = *(__int128*)((defAttribCurrentBit*)pSolidCurrent)->vacurColor[1];
-                *(__int128*)g_PS2glContext.vcurNormal = *(__int128*)((defAttribCurrentBit*)pSolidCurrent)->vcurNormal;
-                *(__int128*)g_PS2glContext.vacurTexCoords[0] = *(__int128*)((defAttribCurrentBit*)pSolidCurrent)->vacurTexCoords[0]; *(__int128*)g_PS2glContext.vacurTexCoords[1] = *(__int128*)((defAttribCurrentBit*)pSolidCurrent)->vacurTexCoords[1];
-                *(__int128*)g_PS2glContext.RasterMultiTexCoords[0] = *(__int128*)((defAttribCurrentBit*)pSolidCurrent)->RasterMultiTexCoords[0]; *(__int128*)g_PS2glContext.RasterMultiTexCoords[1] = *(__int128*)((defAttribCurrentBit*)pSolidCurrent)->RasterMultiTexCoords[1];
-                g_PS2glContext.pvcurTextCoord = ((defAttribCurrentBit*)pSolidCurrent)->pvcurTextCoord;
-                g_PS2glContext.iCurTextureSet = ((defAttribCurrentBit*)pSolidCurrent)->iCurTextureSet;
-                g_PS2glContext.pvRasterTexCoord = ((defAttribCurrentBit*)pSolidCurrent)->pvRasterTexCoord;
-                g_PS2glContext.iCurTextureSet = ((defAttribCurrentBit*)pSolidCurrent)->iCurTextureSet;
-                g_PS2glContext.bRasterPosValid = ((defAttribCurrentBit*)pSolidCurrent)->bRasterPosValid;
-                g_PS2glContext.fRasterDistance = ((defAttribCurrentBit*)pSolidCurrent)->fRasterDistance;
-                g_PS2glContext.fRasterDistance = ((defAttribCurrentBit*)pSolidCurrent)->fRasterDistance;
-                *(__int128*)g_PS2glContext.fRasterColor[0] = *(__int128*)((defAttribCurrentBit*)pSolidCurrent)->fRasterColor[0]; *(__int128*)g_PS2glContext.fRasterColor[1] = *(__int128*)((defAttribCurrentBit*)pSolidCurrent)->fRasterColor[1];
-                g_PS2glContext.bEdgeFlag = ((defAttribCurrentBit*)pSolidCurrent)->bEdgeFlag;
+            {
+                defAttribCurrentBit* pSolidCurrent = (defAttribCurrentBit*)pAttribListHead;
+
+                *(quad*)g_PS2glContext.vacurColor[0] = *(quad*)pSolidCurrent->vacurColor[0]; *(quad*)g_PS2glContext.vacurColor[1] = *(quad*)pSolidCurrent->vacurColor[1];
+                *(quad*)g_PS2glContext.vcurNormal = *(quad*)pSolidCurrent->vcurNormal;
+                *(quad*)g_PS2glContext.vacurTexCoords[0] = *(quad*)pSolidCurrent->vacurTexCoords[0]; *(quad*)g_PS2glContext.vacurTexCoords[1] = *(quad*)pSolidCurrent->vacurTexCoords[1];
+                *(quad*)g_PS2glContext.RasterMultiTexCoords[0] = *(quad*)pSolidCurrent->RasterMultiTexCoords[0]; *(quad*)g_PS2glContext.RasterMultiTexCoords[1] = *(quad*)pSolidCurrent->RasterMultiTexCoords[1];
+                g_PS2glContext.pvcurTextCoord = pSolidCurrent->pvcurTextCoord;
+                g_PS2glContext.iCurTextureSet = pSolidCurrent->iCurTextureSet;
+                g_PS2glContext.pvRasterTexCoord = pSolidCurrent->pvRasterTexCoord;
+                g_PS2glContext.iCurTextureSet = pSolidCurrent->iCurTextureSet;
+                g_PS2glContext.bRasterPosValid = pSolidCurrent->bRasterPosValid;
+                g_PS2glContext.fRasterDistance = pSolidCurrent->fRasterDistance;
+                g_PS2glContext.fRasterDistance = pSolidCurrent->fRasterDistance;
+                *(quad*)g_PS2glContext.fRasterColor[0] = *(quad*)pSolidCurrent->fRasterColor[0]; *(quad*)g_PS2glContext.fRasterColor[1] = *(quad*)pSolidCurrent->fRasterColor[1];
+                g_PS2glContext.bEdgeFlag = pSolidCurrent->bEdgeFlag;
                 break;
+            }
             case 0x100:
-                if (((defAttribDepthBufferBit*)pSolidCurrent)->nEnableBits & 0x800)
+            {
+                defAttribDepthBufferBit* pSolidCurrent = (defAttribDepthBufferBit*)pAttribListHead;
+
+                if (pSolidCurrent->nEnableBits & 0x800)
                     impPS2glEnable(0xB71);
                 else
                     impPS2glDisable(0xB71);
-                g_PS2glContext.eDepthWriteMask = ((defAttribDepthBufferBit*)pSolidCurrent)->eDepthWriteMask;
+                g_PS2glContext.eDepthWriteMask = pSolidCurrent->eDepthWriteMask;
                 break;
+            }
             case 0x2000:
-                if (((defAttribEnableBit*)pSolidCurrent)->nEnableBits != g_PS2glContext.nEnableBits)
+            {
+                defAttribEnableBit* pSolidCurrent = (defAttribEnableBit*)pAttribListHead;
+
+                if (pSolidCurrent->nEnableBits != g_PS2glContext.nEnableBits)
                 {
-                    if (((defAttribEnableBit*)pSolidCurrent)->nEnableBits & 0x20)
+                    if (pSolidCurrent->nEnableBits & 0x20)
                         impPS2glEnable(0xC11);
                     else
                         impPS2glDisable(0xC11);
-                    if (((defAttribEnableBit*)pSolidCurrent)->nEnableBits & 0x80)
+                    if (pSolidCurrent->nEnableBits & 0x80)
                         impPS2glEnable(0xB60);
                     else
                         impPS2glDisable(0xB60);
-                    if (((defAttribEnableBit*)pSolidCurrent)->nEnableBits & 0x100)
+                    if (pSolidCurrent->nEnableBits & 0x100)
                         impPS2glEnable(0xBE2);
                     else
                         impPS2glDisable(0xBE2);
-                    if (((defAttribEnableBit*)pSolidCurrent)->nEnableBits & 0x200)
+                    if (pSolidCurrent->nEnableBits & 0x200)
                         impPS2glEnable(0xBD0);
                     else
                         impPS2glDisable(0xBD0);
-                    if (((defAttribEnableBit*)pSolidCurrent)->nEnableBits & 0x400)
+                    if (pSolidCurrent->nEnableBits & 0x400)
                         impPS2glEnable(0xBC0);
                     else
                         impPS2glDisable(0xBC0);
-                    if (((defAttribEnableBit*)pSolidCurrent)->nEnableBits & 0x800)
+                    if (pSolidCurrent->nEnableBits & 0x800)
                         impPS2glEnable(0xB71);
                     else
                         impPS2glDisable(0xB71);
-                    g_PS2glContext.nEnableBits = ((defAttribEnableBit*)pSolidCurrent)->nEnableBits;
+                    g_PS2glContext.nEnableBits = pSolidCurrent->nEnableBits;
                 }
-                g_PS2glContext.nLightBits = ((defAttribEnableBit*)pSolidCurrent)->nLightBits;
+                g_PS2glContext.nLightBits = pSolidCurrent->nLightBits;
                 g_PS2glContext.bLightsChanged = 1;
-                if (((defAttribEnableBit*)pSolidCurrent)->nTextureEnableBits != g_PS2glContext.nTextureEnableBits)
+                if (pSolidCurrent->nTextureEnableBits != g_PS2glContext.nTextureEnableBits)
                 {
-                    if (((defAttribEnableBit*)pSolidCurrent)->nTextureEnableBits & 0x2)
+                    if (pSolidCurrent->nTextureEnableBits & 0x2)
                         impPS2glEnable(0xDE1);
                     else
                         impPS2glDisable(0xDE1);
-                    g_PS2glContext.nTextureEnableBits = ((defAttribEnableBit*)pSolidCurrent)->nTextureEnableBits;
+                    g_PS2glContext.nTextureEnableBits = pSolidCurrent->nTextureEnableBits;
                 }
-                g_PS2glContext.pCurTexture->nTexGenBits = ((defAttribEnableBit*)pSolidCurrent)->nTexGenBits;
+                g_PS2glContext.pCurTexture->nTexGenBits = pSolidCurrent->nTexGenBits;
                 break;
+            }
             case 0x10000:
-                g_PS2glContext.pCurTexture->nTexGenBits = ((defAttribEvalBit*)pSolidCurrent)->nTexGenBits;
+                g_PS2glContext.pCurTexture->nTexGenBits = ((defAttribEvalBit*)pAttribListHead)->nTexGenBits;
                 break;
             case 0x80:
-                if (((defAttribFogBit*)pSolidCurrent)->nEnableBits & 0x80)
+            {
+                defAttribFogBit* pSolidCurrent = (defAttribFogBit*)pAttribListHead;
+
+                if (pSolidCurrent->nEnableBits & 0x80)
                     impPS2glEnable(0xB60);
                 else
                     impPS2glDisable(0xB60);
-                g_PS2glContext.eFogMode = ((defAttribFogBit*)pSolidCurrent)->eFogMode;
-                g_PS2glContext.fFogDensity = ((defAttribFogBit*)pSolidCurrent)->fFogDensity;
-                g_PS2glContext.fFogIndex = ((defAttribFogBit*)pSolidCurrent)->fFogIndex;
-                g_PS2glContext.fFogLinearEnd = ((defAttribFogBit*)pSolidCurrent)->fFogLinearEnd;
-                g_PS2glContext.fFogLinearStart = ((defAttribFogBit*)pSolidCurrent)->fFogLinearStart;
-                *(__int128*)g_PS2glContext.ivFogColor = *(__int128*)((defAttribFogBit*)pSolidCurrent)->ivFogColor;
+                g_PS2glContext.eFogMode = pSolidCurrent->eFogMode;
+                g_PS2glContext.fFogDensity = pSolidCurrent->fFogDensity;
+                g_PS2glContext.fFogIndex = pSolidCurrent->fFogIndex;
+                g_PS2glContext.fFogLinearEnd = pSolidCurrent->fFogLinearEnd;
+                g_PS2glContext.fFogLinearStart = pSolidCurrent->fFogLinearStart;
+                *(quad*)g_PS2glContext.ivFogColor = *(quad*)pSolidCurrent->ivFogColor;
                 break;
+            }
             case 0x8000:
+            {
+                defAttribViewportBit* pSolidCurrent = (defAttribViewportBit*)pAttribListHead;
+
                 break;
+            }
             case 0x40:
-                g_PS2glContext.nLightBits = ((defAttribLightingBit*)pSolidCurrent)->nLightBits;
-                g_PS2glContext.bLightModelDiffuseOnly = ((defAttribLightingBit*)pSolidCurrent)->bLightModelDiffuseOnly;
-                g_PS2glContext.bLightModelTwoSide = ((defAttribLightingBit*)pSolidCurrent)->bLightModelTwoSide;
-                g_PS2glContext.bLocalViewer = ((defAttribLightingBit*)pSolidCurrent)->bLocalViewer;
-                g_PS2glContext.bLocalViewer = ((defAttribLightingBit*)pSolidCurrent)->eColorControl;
-                g_PS2glContext.eColorMaterialFace = ((defAttribLightingBit*)pSolidCurrent)->eColorMaterialFace;
-                g_PS2glContext.eColorMaterialMode = ((defAttribLightingBit*)pSolidCurrent)->eColorMaterialMode;
-                g_PS2glContext.eShadeModel = ((defAttribLightingBit*)pSolidCurrent)->eShadeModel;
-                memcpy(g_PS2glContext.Lights, ((defAttribLightingBit*)pSolidCurrent)->Lights, sizeof(g_PS2glContext.Lights));
-                memcpy(g_PS2glContext.Materials, ((defAttribLightingBit*)pSolidCurrent)->Materials, sizeof(g_PS2glContext.Materials));
-                *(__int128*)g_PS2glContext.vAmbient = *(__int128*)((defAttribLightingBit*)pSolidCurrent)->vAmbient;
+            {
+                defAttribLightingBit* pSolidCurrent = (defAttribLightingBit*)pAttribListHead;
+
+                g_PS2glContext.nLightBits = pSolidCurrent->nLightBits;
+                g_PS2glContext.bLightModelDiffuseOnly = pSolidCurrent->bLightModelDiffuseOnly;
+                g_PS2glContext.bLightModelTwoSide = pSolidCurrent->bLightModelTwoSide;
+                g_PS2glContext.bLocalViewer = pSolidCurrent->bLocalViewer;
+                g_PS2glContext.bLocalViewer = pSolidCurrent->eColorControl;
+                g_PS2glContext.eColorMaterialFace = pSolidCurrent->eColorMaterialFace;
+                g_PS2glContext.eColorMaterialMode = pSolidCurrent->eColorMaterialMode;
+                g_PS2glContext.eShadeModel = pSolidCurrent->eShadeModel;
+                memcpy(g_PS2glContext.Lights, pSolidCurrent->Lights, sizeof(g_PS2glContext.Lights));
+                memcpy(g_PS2glContext.Materials, pSolidCurrent->Materials, sizeof(g_PS2glContext.Materials));
+                *(quad*)g_PS2glContext.vAmbient = *(quad*)pSolidCurrent->vAmbient;
                 g_PS2glContext.bLightsChanged = 1;
                 break;
+            }
             case 0x4:
-                if (((defAttribLineBit*)pSolidCurrent)->nEnableBits & 0x2)
+            {
+                defAttribLineBit* pSolidCurrent = (defAttribLineBit*)pAttribListHead;
+
+                if (pSolidCurrent->nEnableBits & 0x2)
                     g_PS2glContext.nEnableBits |= 0x2;
                 else
                     g_PS2glContext.nEnableBits &= ~0x2;
-                if (((defAttribLineBit*)pSolidCurrent)->nEnableBits & 0x4)
+                if (pSolidCurrent->nEnableBits & 0x4)
                     g_PS2glContext.nEnableBits |= 0x4;
                 else
                     g_PS2glContext.nEnableBits &= ~0x4;
-                g_PS2glContext.fLineWidth = ((defAttribLineBit*)pSolidCurrent)->fLineWidth;
-                g_PS2glContext.iLineFactor = ((defAttribLineBit*)pSolidCurrent)->iLineFactor;
-                g_PS2glContext.nLineMask = ((defAttribLineBit*)pSolidCurrent)->nLineMask;
+                g_PS2glContext.fLineWidth = pSolidCurrent->fLineWidth;
+                g_PS2glContext.iLineFactor = pSolidCurrent->iLineFactor;
+                g_PS2glContext.nLineMask = pSolidCurrent->nLineMask;
                 break;
+            }
             case 0x20000:
-                g_PS2glContext.uiListBase = ((defAttribListBit*)pSolidCurrent)->uiListBase;
+                g_PS2glContext.uiListBase = ((defAttribListBit*)pAttribListHead)->uiListBase;
                 break;
             case 0x20:
-                g_PS2glContext.eBufferReadMode = ((defAttribPixelModeBit*)pSolidCurrent)->eBufferReadMode;
-                g_PS2glContext.bMapColor = ((defAttribPixelModeBit*)pSolidCurrent)->bMapColor;
-                g_PS2glContext.bMapStencil = ((defAttribPixelModeBit*)pSolidCurrent)->bMapStencil;
-                g_PS2glContext.iIndexShift = ((defAttribPixelModeBit*)pSolidCurrent)->iIndexShift;
-                g_PS2glContext.iIndexOffset = ((defAttribPixelModeBit*)pSolidCurrent)->iIndexOffset;
-                g_PS2glContext.fRedBias = ((defAttribPixelModeBit*)pSolidCurrent)->fRedBias;
-                g_PS2glContext.fRedScale = ((defAttribPixelModeBit*)pSolidCurrent)->fRedScale;
-                g_PS2glContext.fGreenBias = ((defAttribPixelModeBit*)pSolidCurrent)->fGreenBias;
-                g_PS2glContext.fGreenScale = ((defAttribPixelModeBit*)pSolidCurrent)->fGreenScale;
-                g_PS2glContext.fBlueBias = ((defAttribPixelModeBit*)pSolidCurrent)->fBlueBias;
-                g_PS2glContext.fBlueScale = ((defAttribPixelModeBit*)pSolidCurrent)->fBlueScale;
-                g_PS2glContext.fAlphaBias = ((defAttribPixelModeBit*)pSolidCurrent)->fAlphaBias;
-                g_PS2glContext.fAlphaScale = ((defAttribPixelModeBit*)pSolidCurrent)->fAlphaScale;
-                g_PS2glContext.fDepthBias = ((defAttribPixelModeBit*)pSolidCurrent)->fDepthBias;
-                g_PS2glContext.fDepthScale = ((defAttribPixelModeBit*)pSolidCurrent)->fDepthScale;
-                g_PS2glContext.fPixelZoomX = ((defAttribPixelModeBit*)pSolidCurrent)->fPixelZoomX;
-                g_PS2glContext.fPixelZoomY = ((defAttribPixelModeBit*)pSolidCurrent)->fPixelZoomY;
+            {
+                defAttribPixelModeBit* pSolidCurrent = (defAttribPixelModeBit*)pAttribListHead;
+
+                g_PS2glContext.eBufferReadMode = pSolidCurrent->eBufferReadMode;
+                g_PS2glContext.bMapColor = pSolidCurrent->bMapColor;
+                g_PS2glContext.bMapStencil = pSolidCurrent->bMapStencil;
+                g_PS2glContext.iIndexShift = pSolidCurrent->iIndexShift;
+                g_PS2glContext.iIndexOffset = pSolidCurrent->iIndexOffset;
+                g_PS2glContext.fRedBias = pSolidCurrent->fRedBias;
+                g_PS2glContext.fRedScale = pSolidCurrent->fRedScale;
+                g_PS2glContext.fGreenBias = pSolidCurrent->fGreenBias;
+                g_PS2glContext.fGreenScale = pSolidCurrent->fGreenScale;
+                g_PS2glContext.fBlueBias = pSolidCurrent->fBlueBias;
+                g_PS2glContext.fBlueScale = pSolidCurrent->fBlueScale;
+                g_PS2glContext.fAlphaBias = pSolidCurrent->fAlphaBias;
+                g_PS2glContext.fAlphaScale = pSolidCurrent->fAlphaScale;
+                g_PS2glContext.fDepthBias = pSolidCurrent->fDepthBias;
+                g_PS2glContext.fDepthScale = pSolidCurrent->fDepthScale;
+                g_PS2glContext.fPixelZoomX = pSolidCurrent->fPixelZoomX;
+                g_PS2glContext.fPixelZoomY = pSolidCurrent->fPixelZoomY;
                 break;
+            }
             case 0x2:
-                if (((defAttribPointBit*)pSolidCurrent)->nEnableBits & 0x1)
+            {
+                defAttribPointBit* pSolidCurrent = (defAttribPointBit*)pAttribListHead;
+
+                if (pSolidCurrent->nEnableBits & 0x1)
                     g_PS2glContext.nEnableBits |= 0x1;
                 else
                     g_PS2glContext.nEnableBits &= ~0x1;
-                g_PS2glContext.fPointSize = ((defAttribPointBit*)pSolidCurrent)->fPointSize;
+                g_PS2glContext.fPointSize = pSolidCurrent->fPointSize;
                 break;
+            }
             case 0x8:
-                if (((defAttribPolygonBit*)pSolidCurrent)->nEnableBits & 0x2000)
+            {
+                defAttribPolygonBit* pSolidCurrent = (defAttribPolygonBit*)pAttribListHead;
+
+                if (pSolidCurrent->nEnableBits & 0x2000)
                     g_PS2glContext.nEnableBits |= 0x2000;
                 else
                     g_PS2glContext.nEnableBits &= ~0x2000;
-                if (((defAttribPolygonBit*)pSolidCurrent)->nEnableBits & 0x8)
+                if (pSolidCurrent->nEnableBits & 0x8)
                     g_PS2glContext.nEnableBits |= 0x8;
                 else
                     g_PS2glContext.nEnableBits &= ~0x8;
-                if (((defAttribPolygonBit*)pSolidCurrent)->nEnableBits & 0x10)
+                if (pSolidCurrent->nEnableBits & 0x10)
                     g_PS2glContext.nEnableBits |= 0x10;
                 else
                     g_PS2glContext.nEnableBits &= ~0x10;
-                g_PS2glContext.eCullFaceMode = ((defAttribPolygonBit*)pSolidCurrent)->eCullFaceMode;
-                g_PS2glContext.eCullFaceMode = ((defAttribPolygonBit*)pSolidCurrent)->eFrontFaceMode;
-                g_PS2glContext.ePolygonMode[0] = ((defAttribPolygonBit*)pSolidCurrent)->ePolygonMode[0];
-                g_PS2glContext.ePolygonMode[1] = ((defAttribPolygonBit*)pSolidCurrent)->ePolygonMode[1];
+                g_PS2glContext.eCullFaceMode = pSolidCurrent->eCullFaceMode;
+                g_PS2glContext.eCullFaceMode = pSolidCurrent->eFrontFaceMode;
+                g_PS2glContext.ePolygonMode[0] = pSolidCurrent->ePolygonMode[0];
+                g_PS2glContext.ePolygonMode[1] = pSolidCurrent->ePolygonMode[1];
                 break;
+            }
             case 0x10:
-                memcpy(g_PS2glContext.aPolygonMask, ((defAttribPolygonStippleBit*)pSolidCurrent)->aPolygonMask, sizeof(g_PS2glContext.aPolygonMask));
+                memcpy(g_PS2glContext.aPolygonMask, ((defAttribPolygonStippleBit*)pAttribListHead)->aPolygonMask, sizeof(g_PS2glContext.aPolygonMask));
                 break;
             case 0x80000:
+            {
+                defAttribViewportBit* pSolidCurrent = (defAttribViewportBit*)pAttribListHead;
+
                 if (((defAttribScissorBit*)pSolidCurrent)->nEnableBits & 0x20)
                     impPS2glEnable(0xC11);
                 else
                     impPS2glDisable(0xC11);
-                *(__int128*)g_PS2glContext.vScissorBox = *(__int128*)((defAttribScissorBit*)pSolidCurrent)->vScissorBox;
+                *(quad*)g_PS2glContext.vScissorBox = *(quad*)((defAttribScissorBit*)pSolidCurrent)->vScissorBox;
                 break;
+            }
             case 0x400:
                 break;
             case 0x40000:
-                g_PS2glContext.pCurTexture->nTexGenBits = ((defAttribTextureBit*)pSolidCurrent)->nTexGenBits;
-                g_PS2glContext.pCurTexture = ((defAttribTextureBit*)pSolidCurrent)->pCurTexture;
-                memcpy(g_PS2glContext.TextureSet, ((defAttribTextureBit*)pSolidCurrent)->TextureSet, sizeof(g_PS2glContext.TextureSet));
+            {
+                defAttribTextureBit* pSolidCurrent = (defAttribTextureBit*)pAttribListHead;
+
+                g_PS2glContext.pCurTexture->nTexGenBits = pSolidCurrent->nTexGenBits;
+                g_PS2glContext.pCurTexture = pSolidCurrent->pCurTexture;
+                memcpy(g_PS2glContext.TextureSet, pSolidCurrent->TextureSet, sizeof(g_PS2glContext.TextureSet));
                 break;
+            }
             case 0x1000:
-                if (((defAttribTransformBit*)pSolidCurrent)->nLightBits & 0x100)
+            {
+                defAttribTransformBit* pSolidCurrent = (defAttribTransformBit*)pAttribListHead;
+
+                if (pSolidCurrent->nLightBits & 0x100)
                     g_PS2glContext.nLightBits |= 0x100;
                 else
                     g_PS2glContext.nLightBits &= ~0x100;
-                *(__int128*)g_PS2glContext.avClipPlane[0] = *(__int128*)((defAttribTransformBit*)pSolidCurrent)->avClipPlane[0]; *(__int128*)g_PS2glContext.avClipPlane[1] = *(__int128*)((defAttribTransformBit*)pSolidCurrent)->avClipPlane[1]; *(__int128*)g_PS2glContext.avClipPlane[2] = *(__int128*)((defAttribTransformBit*)pSolidCurrent)->avClipPlane[2]; *(__int128*)g_PS2glContext.avClipPlane[3] = *(__int128*)((defAttribTransformBit*)pSolidCurrent)->avClipPlane[3]; *(__int128*)g_PS2glContext.avClipPlane[4] = *(__int128*)((defAttribTransformBit*)pSolidCurrent)->avClipPlane[4]; *(__int128*)g_PS2glContext.avClipPlane[5] = *(__int128*)((defAttribTransformBit*)pSolidCurrent)->avClipPlane[5];
-                g_PS2glContext.nClipBits = ((defAttribTransformBit*)pSolidCurrent)->nClipBits;
-                g_PS2glContext.eMatrixMode = ((defAttribTransformBit*)pSolidCurrent)->eMatrixMode;
-                g_PS2glContext.iMaxClipPlanes = ((defAttribTransformBit*)pSolidCurrent)->iMaxClipPlanes;
+                *(quad*)g_PS2glContext.avClipPlane[0] = *(quad*)pSolidCurrent->avClipPlane[0]; *(quad*)g_PS2glContext.avClipPlane[1] = *(quad*)pSolidCurrent->avClipPlane[1]; *(quad*)g_PS2glContext.avClipPlane[2] = *(quad*)pSolidCurrent->avClipPlane[2]; *(quad*)g_PS2glContext.avClipPlane[3] = *(quad*)pSolidCurrent->avClipPlane[3]; *(quad*)g_PS2glContext.avClipPlane[4] = *(quad*)pSolidCurrent->avClipPlane[4]; *(quad*)g_PS2glContext.avClipPlane[5] = *(quad*)pSolidCurrent->avClipPlane[5];
+                g_PS2glContext.nClipBits = pSolidCurrent->nClipBits;
+                g_PS2glContext.eMatrixMode = pSolidCurrent->eMatrixMode;
+                g_PS2glContext.iMaxClipPlanes = pSolidCurrent->iMaxClipPlanes;
                 break;
+            }
             case 0x800:
+            {
+                defAttribViewportBit* pSolidCurrent = (defAttribViewportBit*)pAttribListHead;
+
                 g_PS2glContext.DepthRange[0] = pSolidCurrent->DepthRange[0];
                 g_PS2glContext.DepthRange[1] = pSolidCurrent->DepthRange[1];
                 g_PS2glContext.ViewOrg[0] = pSolidCurrent->ViewOrg[0];
                 g_PS2glContext.ViewOrg[1] = pSolidCurrent->ViewOrg[1];
-                *(__int128*)g_PS2glContext.ViewPort = *(__int128*)pSolidCurrent->ViewPort;
+                *(quad*)g_PS2glContext.ViewPort = *(quad*)pSolidCurrent->ViewPort;
                 g_PS2glContext.bMatrixChanged = 1;
                 break;
+            }
+            default:
+                continue;
         }
         if (pAttribListHead->EOP)
         {
             pTemp = pAttribListHead->pNext;
             PS2glLiberator(pAttribListHead);
             pAttribListHead = pTemp;
-            return;
+            break;
         }
         pTemp = pAttribListHead->pNext;
         PS2glLiberator(pAttribListHead);
@@ -1345,22 +1179,6 @@ void impPS2glPopAttrib(void)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PushPopAttrib.c lines 69–86 */
-/* addr: 0x00167490  size: 384 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 69
- *   +0x0030 -> line 73
- *   +0x0048 -> line 74
- *   +0x0068 -> line 77
- *   +0x0084 -> line 78
- *   +0x00d8 -> line 79
- *   +0x00e0 -> line 81
- *   +0x00fc -> line 82
- *   +0x0150 -> line 85
- *   +0x015c -> line 86
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glCopyPixels(int x, int y, int width, int height, unsigned int type)
 {
     void* pixels;

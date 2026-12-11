@@ -33,3 +33,6 @@ src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Fragment.c
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PixelOperation.c
 # PS2GL_Matrix.c: +1 (PS2glInitContext; retail schedules the pointer-store block and memset arg setup per -O3,p), 0 lost (all 20 recorded matches probed).
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Matrix.c
+# PS2GL_PushPopAttrib.c (3.0.1 plus -O3,p together): gains impPS2glPopAttrib;
+# impPS2glCopyPixels still matches.
+src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PushPopAttrib.c

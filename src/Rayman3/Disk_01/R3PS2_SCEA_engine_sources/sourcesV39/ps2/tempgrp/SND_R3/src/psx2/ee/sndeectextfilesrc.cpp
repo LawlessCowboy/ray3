@@ -284,21 +284,6 @@ struct CBankDesc : usnd::sset<CResData*, usnd::less<CResData*>, usnd::sallocator
 
 #define M_MIN(a, b) (((a) < (b)) ? (a) : (b))
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeectextfilesrc.cpp lines 44–59 */
-/* addr: 0x0018bd80  size: 296 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 44
- *   +0x0014 -> line 46
- *   +0x009c -> line 48
- *   +0x00a0 -> line 49
- *   +0x00a8 -> line 50
- *   +0x00e0 -> line 52
- *   +0x0104 -> line 55
- *   +0x0110 -> line 58
- *   +0x0114 -> line 59
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 unsigned char CTextFileSrc::mfn_bOpen(const char* pch_FilePath)
 {
@@ -316,29 +301,6 @@ unsigned char CTextFileSrc::mfn_bOpen(const char* pch_FilePath)
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeectextfilesrc.cpp lines 83–145 */
-/* addr: 0x0018bcd0  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 83
- *   +0x0014 -> line 97
- *   +0x0020 -> line 98
- *   +0x0024 -> line 97
- *   +0x0028 -> line 98
- *   +0x0030 -> line 100
- *   +0x0044 -> line 112
- *   +0x0054 -> line 114
- *   +0x005c -> line 120
- *   +0x0064 -> line 122
- *   +0x006c -> line 124
- *   +0x0074 -> line 126
- *   +0x007c -> line 132
- *   +0x0088 -> line 141
- *   +0x0098 -> line 145
- *   +0x009c -> line 143
- *   +0x00a0 -> line 145
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 char* CTextFileSrc::mfn_pchParseChar(void) const
 {
     char* pch_SlashR;
@@ -366,36 +328,6 @@ char* CTextFileSrc::mfn_pchParseChar(void) const
     return pch_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeectextfilesrc.cpp lines 148–192 */
-/* addr: 0x0018b910  size: 752 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 148
- *   +0x0030 -> line 152
- *   +0x003c -> line 153
- *   +0x0074 -> line 154
- *   +0x007c -> line 159
- *   +0x0088 -> line 160
- *   +0x0090 -> line 162
- *   +0x0098 -> line 163
- *   +0x0170 -> line 165
- *   +0x0178 -> line 167
- *   +0x017c -> line 168
- *   +0x0180 -> line 167
- *   +0x0184 -> line 169
- *   +0x0188 -> line 177
- *   +0x01a4 -> line 178
- *   +0x01c8 -> line 181
- *   +0x01d4 -> line 182
- *   +0x01f8 -> line 183
- *   +0x0200 -> line 186
- *   +0x0204 -> line 187
- *   +0x0210 -> line 188
- *   +0x0250 -> line 189
- *   +0x02c0 -> line 191
- *   +0x02c4 -> line 192
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char CTextFileSrc::mfn_bRead(sstring& ro_Sentence)
 {
     char* pch_StringNext;
@@ -441,26 +373,6 @@ unsigned char CTextFileSrc::mfn_bRead(sstring& ro_Sentence)
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeectextfilesrc.cpp lines 37–67 */
-/* addr: 0x0018b760  size: 424 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 37
- *   +0x0018 -> line 40
- *   +0x0030 -> line 41
- *   +0x003c -> line 43
- *   +0x004c -> line 44
- *   +0x0058 -> line 47
- *   +0x0078 -> line 49
- *   +0x0080 -> line 51
- *   +0x0090 -> line 52
- *   +0x009c -> line 53
- *   +0x00c0 -> line 61
- *   +0x0180 -> line 63
- *   +0x018c -> line 66
- *   +0x0190 -> line 67
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 CResData* CBankDesc::mfn_poAddCResData(const CUUID& ro_cuuid)
 {
     CResData* po_Answer;

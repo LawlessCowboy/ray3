@@ -1232,20 +1232,6 @@ HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(tdstNodeMainCharact
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 305–316 */
-/* addr: 0x00274a70  size: 276 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 305
- *   +0x0010 -> line 306
- *   +0x0018 -> line 307
- *   +0x0044 -> line 309
- *   +0x0050 -> line 310
- *   +0x007c -> line 313
- *   +0x00d4 -> line 315
- *   +0x0104 -> line 316
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void fn_vStdGameAlloc(tdstEngineObject_* p_stObject)
 {
@@ -1281,21 +1267,6 @@ void fn_vStdGameAlloc(tdstEngineObject_* p_stObject)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 352–366 */
-/* addr: 0x00274980  size: 240 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 352
- *   +0x0010 -> line 353
- *   +0x0018 -> line 354
- *   +0x0044 -> line 356
- *   +0x0050 -> line 357
- *   +0x007c -> line 359
- *   +0x009c -> line 361
- *   +0x00b8 -> line 362
- *   +0x00e0 -> line 366
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStdGameFree(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -1317,68 +1288,6 @@ void fn_vStdGameFree(tdstEngineObject_* p_stObject)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 380–487 */
-/* addr: 0x00274510  size: 1132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 380
- *   +0x0018 -> line 385
- *   +0x0020 -> line 386
- *   +0x004c -> line 388
- *   +0x0058 -> line 389
- *   +0x0084 -> line 392
- *   +0x0088 -> line 394
- *   +0x0094 -> line 396
- *   +0x00c4 -> line 398
- *   +0x00d0 -> line 399
- *   +0x00dc -> line 402
- *   +0x0100 -> line 405
- *   +0x0110 -> line 407
- *   +0x0120 -> line 408
- *   +0x0130 -> line 409
- *   +0x0138 -> line 410
- *   +0x0150 -> line 411
- *   +0x016c -> line 413
- *   +0x0174 -> line 415
- *   +0x0184 -> line 417
- *   +0x0194 -> line 418
- *   +0x019c -> line 419
- *   +0x01b4 -> line 420
- *   +0x01d0 -> line 422
- *   +0x01d8 -> line 424
- *   +0x0224 -> line 428
- *   +0x0230 -> line 429
- *   +0x0240 -> line 430
- *   +0x0248 -> line 431
- *   +0x0260 -> line 432
- *   +0x027c -> line 434
- *   +0x0284 -> line 436
- *   +0x0294 -> line 438
- *   +0x02a8 -> line 440
- *   +0x02e0 -> line 442
- *   +0x02e8 -> line 443
- *   +0x0300 -> line 444
- *   +0x031c -> line 446
- *   +0x0324 -> line 448
- *   +0x0344 -> line 449
- *   +0x0348 -> line 451
- *   +0x034c -> line 449
- *   +0x0358 -> line 451
- *   +0x036c -> line 452
- *   +0x038c -> line 454
- *   +0x03ac -> line 455
- *   +0x03d8 -> line 460
- *   +0x03dc -> line 462
- *   +0x03f0 -> line 465
- *   +0x03f8 -> line 467
- *   +0x03fc -> line 469
- *   +0x0404 -> line 472
- *   +0x0420 -> line 473
- *   +0x0428 -> line 477
- *   +0x043c -> line 479
- *   +0x0454 -> line 487
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stEngineObject);
 unsigned char fn_ucIsAnAlwaysModel(tdstEngineObject_* p_stEngineObject);
 unsigned char fn_bIsInFix(tdstEngineObject_* p_stObject);
@@ -1510,20 +1419,6 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
         h_StdGame->ucMiscFlags = (h_StdGame->ucMiscFlags & ~7) | h_StdGame->ucSaveMiscFlags;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 501–520 */
-/* addr: 0x00274430  size: 224 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 501
- *   +0x0014 -> line 502
- *   +0x001c -> line 503
- *   +0x0048 -> line 505
- *   +0x0054 -> line 506
- *   +0x0080 -> line 508
- *   +0x00bc -> line 515
- *   +0x00cc -> line 520
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStdGameDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
@@ -1545,66 +1440,26 @@ void fn_vStdGameDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjec
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 560–561 */
-/* addr: 0x00274420  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 560
- *   +0x0008 -> line 561
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vSetHitPointsToInitValue(tdstEngineObject_* _p_stObject)
 {
     _p_stObject->h_StandardGame->ucHitPoints = _p_stObject->h_StandardGame->ucSaveHitPoints;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 565–566 */
-/* addr: 0x00274410  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 565
- *   +0x0008 -> line 566
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vSetHitPointsMaxToInitValue(tdstEngineObject_* _p_stObject)
 {
     _p_stObject->h_StandardGame->ucHitPointsMax = _p_stObject->h_StandardGame->ucSaveHitPointsMax;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 586–586 */
-/* addr: 0x00274400  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 586
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStdGameCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _p_stObjectSrc)
 {
     memcpy(_p_stObjectDest->h_StandardGame, _p_stObjectSrc->h_StandardGame, sizeof(tdstStandardGame_));
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 603–604 */
-/* addr: 0x002743e0  size: 24 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 603
- *   +0x0010 -> line 604
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGame)
 {
     return h_StdGame != NULL ? h_StdGame->h_SuperObject : NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 609–615 */
-/* addr: 0x002743c0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 609
- *   +0x0008 -> line 611
- *   +0x0018 -> line 615
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStandardGameSetSuperObject(tdstStandardGame_* h_StdGame, HIE_tdstSuperObject_* h_SuperObject)
 {
     h_StdGame->h_SuperObject = h_SuperObject;
@@ -1614,54 +1469,21 @@ void fn_vStandardGameSetSuperObject(tdstStandardGame_* h_StdGame, HIE_tdstSuperO
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 619–620 */
-/* addr: 0x002743b0  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 619
- *   +0x0008 -> line 620
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int fn_ulStandardGameGetCustomBitsSO(HIE_tdstSuperObject_* hSupObj)
 {
     return hSupObj->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 624–625 */
-/* addr: 0x002743a0  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 624
- *   +0x0008 -> line 625
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStandardGameSetCustomBitsSO(HIE_tdstSuperObject_* hSupObj, unsigned int ulCustomBits)
 {
     hSupObj->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits = ulCustomBits;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 638–639 */
-/* addr: 0x00274380  size: 24 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 638
- *   +0x0010 -> line 639
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bStandardGameIsAPlatform(HIE_tdstSuperObject_* hSupObj)
 {
     return hSupObj->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType == 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 643–645 */
-/* addr: 0x00274350  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 643
- *   +0x0008 -> line 644
- *   +0x001c -> line 645
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucStandardGameGetTransparencyZoneMinSO(HIE_tdstSuperObject_* hSupObj)
 {
     tdstStandardGame_* hStdGame;
@@ -1669,15 +1491,6 @@ unsigned char fn_ucStandardGameGetTransparencyZoneMinSO(HIE_tdstSuperObject_* hS
     return hStdGame ? hStdGame->ucTransparencyZoneMin : 0x46;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 649–651 */
-/* addr: 0x00274320  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 649
- *   +0x0008 -> line 650
- *   +0x001c -> line 651
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(HIE_tdstSuperObject_* hSupObj)
 {
     tdstStandardGame_* hStdGame;
@@ -1685,16 +1498,6 @@ unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(HIE_tdstSuperObject_* hS
     return hStdGame ? hStdGame->ucTransparencyZoneMax : 0x50;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 655–660 */
-/* addr: 0x002742e0  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 655
- *   +0x0014 -> line 657
- *   +0x0034 -> line 659
- *   +0x0038 -> line 660
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float fn_xStandardGameGetCustomFloatSO(HIE_tdstSuperObject_* _hSO, long _lIndex)
 {
     tdstEngineObject_* p_stObject;
@@ -1708,15 +1511,6 @@ float fn_xStandardGameGetCustomFloatSO(HIE_tdstSuperObject_* _hSO, long _lIndex)
     else xValue = 0.0f; return xValue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 664–668 */
-/* addr: 0x002742a0  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 664
- *   +0x0014 -> line 666
- *   +0x0030 -> line 668
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject_* _hSO, long _lIndex, float _xValue)
 {
     tdstEngineObject_* p_stObject;
@@ -1728,15 +1522,6 @@ void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject_* _hSO, long _lIndex, 
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 672–677 */
-/* addr: 0x00274260  size: 60 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 672
- *   +0x0014 -> line 674
- *   +0x0034 -> line 677
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_lStandardGameGetCustomLongSO(HIE_tdstSuperObject_* _hSO, long _lIndex)
 {
     int lValue = 0;
@@ -1748,15 +1533,6 @@ int fn_lStandardGameGetCustomLongSO(HIE_tdstSuperObject_* _hSO, long _lIndex)
     return lValue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 681–685 */
-/* addr: 0x00274220  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 681
- *   +0x0014 -> line 683
- *   +0x0030 -> line 685
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStandardGameSetCustomLongSO(HIE_tdstSuperObject_* _hSO, long _lIndex, int _lValue)
 {
     tdstEngineObject_* p_stObject;
@@ -1768,17 +1544,6 @@ void fn_vStandardGameSetCustomLongSO(HIE_tdstSuperObject_* _hSO, long _lIndex, i
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 691–700 */
-/* addr: 0x002741c0  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 691
- *   +0x0014 -> line 694
- *   +0x001c -> line 696
- *   +0x003c -> line 697
- *   +0x0054 -> line 700
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStandardGameGetCustomVectorSO(HIE_tdstSuperObject_* _hSO, long _lIndex, MTH3D_tdstVector_* _p_stVec)
 {
     MTH3D_tdstVector_* p_stTmpVec;
@@ -1790,19 +1555,6 @@ void fn_vStandardGameGetCustomVectorSO(HIE_tdstSuperObject_* _hSO, long _lIndex,
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 706–715 */
-/* addr: 0x00274160  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 706
- *   +0x0014 -> line 709
- *   +0x001c -> line 711
- *   +0x0028 -> line 712
- *   +0x002c -> line 711
- *   +0x0040 -> line 712
- *   +0x0054 -> line 715
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject_* _hSO, long _lIndex, MTH3D_tdstVector_* _p_stVec)
 {
     MTH3D_tdstVector_* p_stTmpVec;
@@ -1814,26 +1566,11 @@ void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject_* _hSO, long _lIndex,
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 787–789 */
-/* addr: 0x00274150  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 787
- *   +0x0008 -> line 789
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucStdGameCheckValidity(HIE_tdstSuperObject_* _h_SprObj)
 {
     return _h_SprObj->hLinkedObject.p_stCharacter->h_StandardGame != 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\StdGame.c lines 129–129 */
-/* addr: 0x00274140  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 129
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int fn_ulSectInfoSizeOf(void)
 {
     return 0x18;

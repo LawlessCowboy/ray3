@@ -303,19 +303,6 @@ void DesinitGlDevice(void);
 int strFileClose(anon_8* file);
 void fn_vFreeInBinaryPreservingTheCurrentMode(void* p);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\main.c lines 127–139 */
-/* addr: 0x00130f90  size: 216 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 127
- *   +0x0010 -> line 129
- *   +0x0018 -> line 131
- *   +0x0034 -> line 133
- *   +0x00c0 -> line 139
- *   +0x00cc -> line 138
- *   +0x00d0 -> line 139
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 unsigned int movie(char* name, int interruptable, float fVolume)
 {
@@ -327,65 +314,6 @@ unsigned int movie(char* name, int interruptable, float fVolume)
     return controller_val;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\main.c lines 151–290 */
-/* addr: 0x00130cb0  size: 728 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 151
- *   +0x0004 -> line 166
- *   +0x0008 -> line 151
- *   +0x0024 -> line 161
- *   +0x0028 -> line 151
- *   +0x002c -> line 164
- *   +0x0030 -> line 151
- *   +0x0044 -> line 157
- *   +0x004c -> line 166
- *   +0x0050 -> line 158
- *   +0x0054 -> line 169
- *   +0x005c -> line 179
- *   +0x0064 -> line 182
- *   +0x007c -> line 184
- *   +0x0094 -> line 185
- *   +0x0098 -> line 191
- *   +0x00ac -> line 201
- *   +0x00c4 -> line 203
- *   +0x00cc -> line 210
- *   +0x00d4 -> line 211
- *   +0x00d8 -> line 218
- *   +0x00e4 -> line 219
- *   +0x00f8 -> line 221
- *   +0x0108 -> line 222
- *   +0x011c -> line 229
- *   +0x0124 -> line 231
- *   +0x0130 -> line 232
- *   +0x013c -> line 234
- *   +0x0144 -> line 235
- *   +0x014c -> line 236
- *   +0x0150 -> line 244
- *   +0x015c -> line 245
- *   +0x0168 -> line 248
- *   +0x0170 -> line 249
- *   +0x0178 -> line 251
- *   +0x0184 -> line 253
- *   +0x018c -> line 254
- *   +0x0194 -> line 257
- *   +0x01b4 -> line 261
- *   +0x01c0 -> line 262
- *   +0x01c4 -> line 264
- *   +0x01c8 -> line 266
- *   +0x01e4 -> line 268
- *   +0x01ec -> line 274
- *   +0x0214 -> line 276
- *   +0x021c -> line 278
- *   +0x0238 -> line 279
- *   +0x0254 -> line 282
- *   +0x025c -> line 285
- *   +0x0278 -> line 286
- *   +0x02a0 -> line 288
- *   +0x02a4 -> line 289
- *   +0x02a8 -> line 290
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
@@ -465,16 +393,6 @@ int readMpeg(anon_2* vd, anon_0* rb, anon_8* file, int interruptable)
 #pragma opt_loop_invariants reset
 #pragma opt_propagation reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\main.c lines 297–301 */
-/* addr: 0x00130c80  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 297
- *   +0x0008 -> line 299
- *   +0x001c -> line 300
- *   +0x0024 -> line 301
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void switchThread(void)
 {
@@ -485,51 +403,6 @@ void switchThread(void)
 }
 #pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\main.c lines 314–333 */
-/* addr: 0x00130b50  size: 300 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 314
- *   +0x0008 -> line 316
- *   +0x0018 -> line 317
- *   +0x0028 -> line 318
- *   +0x003c -> line 320
- *   +0x0040 -> line 319
- *   +0x0044 -> line 320
- *   +0x0054 -> line 321
- *   +0x0068 -> line 322
- *   +0x007c -> line 323
- *   +0x008c -> line 326
- *   +0x0090 -> line 323
- *   +0x0094 -> line 326
- *   +0x009c -> line 327
- *   +0x00a0 -> line 326
- *   +0x00a4 -> line 327
- *   +0x00a8 -> line 326
- *   +0x00b0 -> line 328
- *   +0x00b4 -> line 327
- *   +0x00b8 -> line 328
- *   +0x00bc -> line 327
- *   +0x00c4 -> line 329
- *   +0x00c8 -> line 328
- *   +0x00cc -> line 329
- *   +0x00d0 -> line 328
- *   +0x00d8 -> line 330
- *   +0x00dc -> line 329
- *   +0x00e0 -> line 330
- *   +0x00e4 -> line 329
- *   +0x00ec -> line 331
- *   +0x00f0 -> line 330
- *   +0x00f4 -> line 331
- *   +0x00f8 -> line 330
- *   +0x0100 -> line 332
- *   +0x0104 -> line 331
- *   +0x0108 -> line 332
- *   +0x010c -> line 331
- *   +0x0114 -> line 332
- *   +0x0120 -> line 333
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vAllocBuffers64(void)
 {
     a7_p_vBuffers64_Pointers[0] = fn_pvMallocInBinaryPreservingTheCurrentMode(0x104F);
@@ -549,61 +422,6 @@ void fn_vAllocBuffers64(void)
     readBuf = (anon_0*)(((int)a7_p_vBuffers64_Pointers[7] + 0x3F) & ~0x3F);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\main.c lines 372–485 */
-/* addr: 0x00130910  size: 564 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 372
- *   +0x0004 -> line 375
- *   +0x0008 -> line 372
- *   +0x000c -> line 376
- *   +0x0010 -> line 372
- *   +0x0030 -> line 375
- *   +0x0044 -> line 376
- *   +0x0048 -> line 382
- *   +0x0050 -> line 388
- *   +0x0058 -> line 394
- *   +0x0060 -> line 395
- *   +0x0090 -> line 406
- *   +0x00b0 -> line 413
- *   +0x0114 -> line 421
- *   +0x011c -> line 428
- *   +0x0124 -> line 436
- *   +0x0138 -> line 437
- *   +0x013c -> line 440
- *   +0x0148 -> line 441
- *   +0x014c -> line 442
- *   +0x0154 -> line 443
- *   +0x015c -> line 444
- *   +0x0160 -> line 445
- *   +0x0164 -> line 446
- *   +0x0168 -> line 437
- *   +0x016c -> line 440
- *   +0x0170 -> line 441
- *   +0x0178 -> line 442
- *   +0x017c -> line 443
- *   +0x0180 -> line 444
- *   +0x0184 -> line 446
- *   +0x0190 -> line 447
- *   +0x019c -> line 454
- *   +0x01a0 -> line 456
- *   +0x01a4 -> line 454
- *   +0x01a8 -> line 457
- *   +0x01ac -> line 454
- *   +0x01b0 -> line 460
- *   +0x01b4 -> line 455
- *   +0x01b8 -> line 459
- *   +0x01bc -> line 455
- *   +0x01c0 -> line 456
- *   +0x01c4 -> line 457
- *   +0x01c8 -> line 458
- *   +0x01cc -> line 460
- *   +0x01d8 -> line 461
- *   +0x01e8 -> line 476
- *   +0x0208 -> line 483
- *   +0x020c -> line 485
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void initAll(char* bsfilename, float fVolume)
 {
     ThreadParam th_param;
@@ -642,15 +460,6 @@ void initAll(char* bsfilename, float fVolume)
     while (strFileOpen(&infile, bsfilename) == 0) ; g_start_it = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\main.c lines 518–522 */
-/* addr: 0x001308e0  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 518
- *   +0x0008 -> line 521
- *   +0x0024 -> line 522
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void defMain(void)
 {
     ThreadParam th_param;
@@ -661,13 +470,6 @@ void defMain(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\main.c lines 531–531 */
-/* addr: 0x001308d0  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0004 -> line 531
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void ErrMessage(char* message)
 {
     printf("[ Error ] %s\n", message);
