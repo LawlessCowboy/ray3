@@ -736,10 +736,10 @@ extern "C" void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransfor
 inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
 {
     MTH4D_tdstVector_ Vtmp;
-    MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
     *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
@@ -2427,46 +2427,43 @@ tdstNodeInterpret_* fn_p_stTurnToPosition(HIE_tdstSuperObject_* p_SuperObjPerso,
 {
     tdeProcedureId_ eProcId;
     tdstGetSetParam_ stParam;
-    MTH3D_tdstVector_ stPosition;
-    MTH3D_tdstVector_ stLocalPosition;
-    float xMaxAngle;
-    float xAngle;
     MAT_tdstTransformation_ mGlobalToPerso;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
-    float xRefX;
-    float xRefY;
+    float xMaxAngle;
+    float xAngle;
+    MTH3D_tdstVector_ stRef;
 
     eProcId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    { unsigned long long* pSrc = (unsigned long long*)&stParam.uParam; unsigned long long* pDst = (unsigned long long*)&stPosition; float z = ((float*)pSrc)[2]; *pDst = *pSrc; ((float*)pDst)[2] = z; }
+    MTH3D_tdstVector_ stPosition = stParam.uParam.stVectorValue;
+    MTH3D_tdstVector_ stLocalPosition;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     xMaxAngle = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
     xMaxAngle = 0.017453292f * AI_xAbs(xMaxAngle);
     MAT_fn_vInvert(&mGlobalToPerso, hNewSuperObjPerso->hGlobalMatrix);
     MAT_fn_vApplyOnVertex(&stLocalPosition, &mGlobalToPerso, &stPosition);
-    xRefX = 0.0f;
-    if ((xRefX == stLocalPosition.xX) && (xRefX == stLocalPosition.xY) && (xRefX == stLocalPosition.xZ))
+    if ((0.0f == stLocalPosition.xX) && (0.0f == stLocalPosition.xY) && (0.0f == stLocalPosition.xZ))
         return p_stTree;
-    stLocalPosition.xZ = 0.0f;
-    xRefY = -1.0f;
+    stRef.xX = 0.0f; stRef.xY = -1.0f; stRef.xZ = 0.0f;
     {
-        float xX = stLocalPosition.xX;
-        float xY = stLocalPosition.xY;
+        stLocalPosition.xZ = 0.0f;
         float xZ = stLocalPosition.xZ;
+        float xY = stLocalPosition.xY;
+        float xX = stLocalPosition.xX;
         float xSq;
-        float xDot = AI_xDot3(xRefX, xX, xRefY, xY, xRefX, xZ);
+        xAngle = AI_xDot3(stRef.xX, xX, stRef.xY, xY, stRef.xZ, xZ);
         xSq = AI_xNorm3(xX, xY, xZ);
-        xDot = xDot / xSq; { float xA = acosf(xDot); xAngle = xA; }
+        xAngle = xAngle / xSq; xAngle = acosf(xAngle);
     }
     if ((int)eProcId == 0x20F)
         { float xK; float xK2; xK = xK2 = 0.001f; xMaxAngle = xMaxAngle * (xK * (float)*(unsigned int*)((char*)&g_stEngineStructure + 0xb8)); }
     xAngle = AI_xMin(xAngle, xMaxAngle);
     {
         float xZ;
-        AI_xCrossComponent(xRefY, stLocalPosition.xZ, xRefX, stLocalPosition.xY);
-        AI_xCrossComponent(xRefX, stLocalPosition.xX, xRefX, stLocalPosition.xZ);
-        xZ = AI_xCrossComponent(xRefX, stLocalPosition.xY, xRefY, stLocalPosition.xX);
+        AI_xCrossComponent(stRef.xY, stLocalPosition.xZ, stRef.xZ, stLocalPosition.xY);
+        AI_xCrossComponent(stRef.xZ, stLocalPosition.xX, stRef.xX, stLocalPosition.xZ);
+        xZ = AI_xCrossComponent(stRef.xX, stLocalPosition.xY, stRef.xY, stLocalPosition.xX);
         if (xZ < 0.0f)
             xAngle = -xAngle;
     }

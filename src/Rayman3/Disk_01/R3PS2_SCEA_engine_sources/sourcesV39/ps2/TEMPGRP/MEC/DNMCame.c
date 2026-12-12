@@ -1877,6 +1877,136 @@ int CAM_lHaveITakeSThgIntoTheMug(DNM_stMecObstacle* _p_stResultObstacle, HIE_tds
     return 0;
 }
 
+/* DNM_p_stObstacleCameraObstacle helpers */
+extern void MAT_fn_vSetIdentity(MAT_tdstTransformation_* _hTransform);
+
+#define CAM_M_vMulScalarVector(_p_stDst, _xScalar, _p_stSrc) \
+    do { \
+        (_p_stDst)->xX = (_xScalar) * (_p_stSrc)->xX; \
+        (_p_stDst)->xY = (_xScalar) * (_p_stSrc)->xY; \
+        (_p_stDst)->xZ = (_xScalar) * (_p_stSrc)->xZ; \
+    } while (0)
+
+inline void CAM_M_vAddVector(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    _p_stDst->xX = _p_stA->xX + _p_stB->xX;
+    _p_stDst->xY = _p_stA->xY + _p_stB->xY;
+    _p_stDst->xZ = _p_stA->xZ + _p_stB->xZ;
+}
+
+/* Reads Z first: MWCC then reuses a just-stored Z component instead of
+   reloading it, as retail does after the projection-vector subtraction. */
+inline void CAM_M_vNormalizeVectorZFirst(MTH3D_tdstVector_* _p_stV)
+{
+    float xZ = _p_stV->xZ;
+    float xY = _p_stV->xY;
+    float xX = _p_stV->xX;
+    float xSqr;
+    float xNorm;
+    MTH_SQR3_TO(xSqr, xX, xY, xZ);
+    MTH_SQRT_TO_SYNC(xNorm, xSqr);
+    if (xNorm != 0.0f)
+    {
+        float xInv = 1.0f / xNorm;
+        _p_stV->xX = xInv * xX;
+        _p_stV->xY = xInv * _p_stV->xY;
+        _p_stV->xZ = xInv * _p_stV->xZ;
+    }
+}
+
+inline void CAM_M_vNormalizeVectorTo(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stSrc)
+{
+    float xX = _p_stSrc->xX;
+    float xZ = _p_stSrc->xZ;
+    float xY = _p_stSrc->xY;
+    float xSqr;
+    float xNorm;
+    MTH_SQR3_TO(xSqr, xX, xY, xZ);
+    MTH_SQRT_TO_SYNC(xNorm, xSqr);
+    if (xNorm != 0.0f)
+    {
+        float xInv = 1.0f / xNorm;
+        _p_stDst->xX = xInv * xX;
+        _p_stDst->xY = xInv * _p_stSrc->xY;
+        _p_stDst->xZ = xInv * _p_stSrc->xZ;
+    }
+    else
+    {
+        *_p_stDst = *_p_stSrc;
+    }
+}
+
+inline float CAM_M_xCross(float _xA, float _xB, float _xC, float _xD)
+{
+    float xResult;
+    MTH_CROSS_TO(xResult, _xA, _xB, _xC, _xD);
+    return xResult;
+}
+
+#define CAM_M_vCrossProductVector(_p_stDst, _p_stA, _p_stB) \
+    do { \
+        if ((_p_stDst) == (_p_stA) || (_p_stDst) == (_p_stB)) \
+        { \
+            VectTmp.xX = CAM_M_xCross((_p_stA)->xY, (_p_stB)->xZ, (_p_stA)->xZ, (_p_stB)->xY); \
+            VectTmp.xY = CAM_M_xCross((_p_stA)->xZ, (_p_stB)->xX, (_p_stA)->xX, (_p_stB)->xZ); \
+            VectTmp.xZ = CAM_M_xCross((_p_stA)->xX, (_p_stB)->xY, (_p_stA)->xY, (_p_stB)->xX); \
+            MTH_COPY_VECTOR_WORDS((_p_stDst), &VectTmp); \
+        } \
+        else \
+        { \
+            MTH_CROSS_COMPONENT_TO((_p_stDst)->xX, (_p_stA)->xY, (_p_stB)->xZ, (_p_stA)->xZ, (_p_stB)->xY); \
+            MTH_CROSS_COMPONENT_TO((_p_stDst)->xY, (_p_stA)->xZ, (_p_stB)->xX, (_p_stA)->xX, (_p_stB)->xZ); \
+            MTH_CROSS_COMPONENT_TO((_p_stDst)->xZ, (_p_stA)->xX, (_p_stB)->xY, (_p_stA)->xY, (_p_stB)->xX); \
+        } \
+    } while (0)
+
+inline unsigned char CAM_fn_bVectorIsNull(MTH3D_tdstVector_* _p_stVector, float _xEpsilon)
+{
+    float xVal;
+
+    xVal = CAM_M_xAbs(_p_stVector->xX) + (CAM_M_xAbs(_p_stVector->xY) + CAM_M_xAbs(_p_stVector->xZ));
+    return CAM_M_xAbs(xVal) < _xEpsilon;
+}
+
+inline char CAM_fn_cCompareVectors(MTH3D_tdstVector_* _p_stFirst, MTH3D_tdstVector_* _p_stSecond, float _xEpsilon)
+{
+    MTH3D_tdstVector_ stTempPoint;
+
+    MTH_COPY_VECTOR_WORDS(&stTempPoint, _p_stFirst);
+    CAM_M_vSubVector(&stTempPoint, &stTempPoint, _p_stSecond);
+    return (char)CAM_fn_bVectorIsNull(&stTempPoint, _xEpsilon);
+}
+
+/* The int round-trip on the array base keeps retail's unfolded, hoisted
+   'addiu base,sp,off; addu base,base,index' addressing in the loop. */
+inline char CAM_fn_cNormalHere(MTH3D_tdstVector_* _p_stArray, MTH3D_tdstVector_* _p_stVector, unsigned int _uiNum)
+{
+    unsigned int uiIndex;
+
+    for (uiIndex = 0; uiIndex < _uiNum; uiIndex++)
+    {
+        if (_p_stVector->xX == ((MTH3D_tdstVector_*)(int)_p_stArray + uiIndex)->xX && _p_stVector->xY == ((MTH3D_tdstVector_*)(int)_p_stArray + uiIndex)->xY && _p_stVector->xZ == ((MTH3D_tdstVector_*)(int)_p_stArray + uiIndex)->xZ)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+inline void CAM_M_vSetTranslationVector(MAT_tdstTransformation_* _p_stMatrix, MTH3D_tdstVector_* _p_stVector)
+{
+    if (_p_stMatrix->eType == MAT_eTransform_Identity)
+    {
+        _p_stMatrix->eType = MAT_eTransform_Translation;
+    }
+    MTH_COPY_VECTOR_WORDS(&_p_stMatrix->stTransformMatrix.stCol_3, _p_stVector);
+    _p_stMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+
+#define CAM_M_bReportCollision(_p_stReport) (((_p_stReport)->m_cBitField & 1) ? 1 : 0)
+#define CAM_M_bEqualVector(_a, _b) ((_a)->xX == (_b)->xX && (_a)->xY == (_b)->xY && (_a)->xZ == (_b)->xZ)
+#define CAM_M_bIsExactNullVector(_a) (0.0f == (_a)->xX && 0.0f == (_a)->xY && 0.0f == (_a)->xZ)
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMCame.c lines 829–1209 */
 /* addr: 0x002ff190  size: 5772 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2095,29 +2225,243 @@ int CAM_lHaveITakeSThgIntoTheMug(DNM_stMecObstacle* _p_stResultObstacle, HIE_tds
    parameter that the debug record dropped. */
 DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(DNM_stMecObstacle* _p_stObstacle, DNM_stDynamics* _p_stDynamics, DNM_stParsingDatas* _p_stExternData, HIE_tdstSuperObject_* _hSupObj, MTH3D_tdstVector_* _p_stWantedPosition, MTH3D_tdstVector_* _p_stNewPosition, float _xDT)
 {
-    float xNorm;
-    MTH3D_tdstVector_ VectTmp;
-    MAT_tdstTransformation_ stEndMatrix;
-    MAT_tdstTransformation_ stBeginMatrix;
-    MTH3D_tdstVector_* p_stProjectedVector;
-    MTH3D_tdstVector_* p_stImpactVector;
-    MTH3D_tdstVector_* p_stComputedCurrentPosition;
-    MTH3D_tdstVector_* p_stTempVector1;
-    MTH3D_tdstVector_* p_stTempVector;
-    MTH3D_tdstVector_* p_stProjectionVector;
-    MTH3D_tdstVector_* p_stObstacleNorm;
-    MTH3D_tdstVector_ a_stVectors[11];
-    char cWantSecond;
-    unsigned int uiNumCross;
-    unsigned int uiNumNormals;
-    MTH3D_tdstVector_ a_stCross[5];
-    MTH3D_tdstVector_ a_stNormals[5];
-    float xAngle;
-    int lNbCollisions;
-    MTH_stRotation stRotation;
-    stMACDPID* p_stMACDPID;
     DNM_stReport* p_stReport;
-    /* TODO: decompile from asm/... */
+    stMACDPID* p_stMACDPID;
+    MTH_stRotation stRotation;
+    int lNbCollisions;
+    float xAngle;
+    float xNorm;
+    float xNormTempVector;
+    MTH3D_tdstVector_ a_stNormals[5];
+    MTH3D_tdstVector_ a_stCross[5];
+    unsigned int uiNumNormals = 0, uiNumCross = 0;
+    char cWantSecond, cNormalHere;
+
+    MTH3D_tdstVector_ a_stVectors[11];
+    MTH3D_tdstVector_* p_stObstacleNorm = a_stVectors;
+    MTH3D_tdstVector_* p_stProjectionVector = a_stVectors + 1;
+    MTH3D_tdstVector_* p_stTempVector = a_stVectors + 2;
+    MTH3D_tdstVector_* p_stTempVector1 = a_stVectors + 3;
+    MTH3D_tdstVector_* p_stComputedCurrentPosition = a_stVectors + 4;
+    MTH3D_tdstVector_* p_stComputedWantedPosition = a_stVectors + 5;
+    MTH3D_tdstVector_* p_stLastMoveVector = a_stVectors + 6;
+    MTH3D_tdstVector_* p_stCurrentPosition = a_stVectors + 7;
+    MTH3D_tdstVector_* p_stImpactVector = a_stVectors + 8;
+    MTH3D_tdstVector_* p_stProjectedVector = a_stVectors + 9;
+    MTH3D_tdstVector_* p_stLastComputedCurrentPosition = a_stVectors + 10;
+
+    MAT_tdstTransformation_ stBeginMatrix;
+    MAT_tdstTransformation_ stEndMatrix;
+    MTH3D_tdstVector_ VectTmp;
+
+    p_stReport = _p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
+    p_stMACDPID = &_p_stDynamics->m_tdstDynamicsComplexBlock.m_stExternalDatas;
+
+    DNM_M_vCopyVectorWords(p_stCurrentPosition, (MTH3D_tdstVector_*)&_hSupObj->hGlobalMatrix->stTransformMatrix.stCol_3);
+
+    MTH_COPY_VECTOR_WORDS(p_stComputedCurrentPosition, p_stCurrentPosition);
+    MTH_COPY_VECTOR_WORDS(p_stComputedWantedPosition, _p_stWantedPosition);
+
+    MTH_COPY_VECTOR_WORDS(p_stLastMoveVector, &p_stReport->m_stAbsolutePrevSpeed.m_stLinear);
+    if (!CAM_M_bIsNullVector(p_stLastMoveVector))
+    {
+        CAM_M_vNormalizeVector(p_stLastMoveVector);
+    }
+
+    p_stReport->m_cBitField &= ~1;
+    p_stReport->m_ulCurrSurfaceState = 0;
+    cWantSecond = 0;
+
+    if (p_stMACDPID->m_uwData9 & 0x40)
+    {
+        MTH_COPY_VECTOR_WORDS(p_stComputedCurrentPosition, _p_stWantedPosition);
+    }
+    else
+    {
+        MAT_fn_vSetIdentity(&stBeginMatrix);
+        MAT_fn_vSetIdentity(&stEndMatrix);
+
+        if (!CAM_fn_cCompareVectors(p_stComputedCurrentPosition, p_stComputedWantedPosition, 0.02f) || !(p_stMACDPID->m_uwData9 & 0x100))
+        {
+            do
+            {
+                CAM_M_vSetTranslationVector(&stBeginMatrix, p_stComputedCurrentPosition);
+                CAM_M_vSetTranslationVector(&stEndMatrix, p_stComputedWantedPosition);
+
+                lNbCollisions = CAM_lHaveITakeSThgIntoTheMug(_p_stObstacle, _hSupObj, &stBeginMatrix, &stEndMatrix);
+
+                if (lNbCollisions <= 0)
+                {
+                    MTH_COPY_VECTOR_WORDS(p_stComputedCurrentPosition, p_stComputedWantedPosition);
+                    break;
+                }
+
+                MTH_COPY_VECTOR_WORDS(&p_stReport->m_stObstacle.m_stNorm, &_p_stObstacle->m_stNorm);
+                MTH_COPY_VECTOR_WORDS(p_stObstacleNorm, &_p_stObstacle->m_stNorm);
+
+                CAM_M_vSubVector(p_stTempVector, _p_stWantedPosition, p_stCurrentPosition);
+                xNormTempVector = DNM_M_xNormVector(p_stTempVector);
+
+                if (!CAM_M_bReportCollision(p_stReport) && xNormTempVector != 0.0f)
+                {
+                    p_stReport->m_cBitField &= ~2;
+
+                    xAngle = CAM_M_xDotProduct(p_stTempVector, p_stObstacleNorm) / xNormTempVector;
+                    if (xAngle < -0.7f)
+                    {
+                        CAM_M_vSubVector(p_stTempVector1, &p_stMACDPID->m_stData10, p_stCurrentPosition);
+                        CAM_M_vMulScalarVector(p_stTempVector, 1.0f / xNormTempVector, p_stTempVector);
+                        CAM_M_vNormalizeVector(p_stTempVector1);
+                        xAngle = CAM_M_xDotProduct(p_stTempVector, p_stTempVector1);
+                        if (xAngle > 0.7f)
+                        {
+                            p_stReport->m_cBitField |= 2;
+                        }
+                    }
+                }
+
+                p_stReport->m_cBitField |= 1;
+                p_stReport->m_ulCurrSurfaceState = 4;
+
+                if (_p_stObstacle->m_xRate < 0.0f)
+                {
+                    MTH3D_tdstVector_ stDNMTempVector;
+                    p_stReport->m_cBitField |= 1;
+                    xAngle = DNM_M_xNormVector(&_p_stObstacle->m_stTranslation);
+                    CAM_M_vMulScalarVector(&stDNMTempVector, 1.0f / xAngle, &_p_stObstacle->m_stTranslation);
+                    xNorm = xAngle + 0.02f;
+                    CAM_M_vMulScalarVector(&stDNMTempVector, xNorm, &stDNMTempVector);
+                    CAM_M_vAddVector(p_stComputedCurrentPosition, &stDNMTempVector, p_stComputedWantedPosition);
+                    break;
+                }
+
+                CAM_M_vSubVector(p_stImpactVector, p_stComputedWantedPosition, p_stComputedCurrentPosition);
+                CAM_M_vMulScalarVector(p_stImpactVector, _p_stObstacle->m_xRate, p_stImpactVector);
+                CAM_M_vAddVector(p_stImpactVector, p_stImpactVector, p_stComputedCurrentPosition);
+
+                cNormalHere = CAM_fn_cNormalHere(a_stNormals, p_stObstacleNorm, uiNumNormals);
+                if (!cNormalHere)
+                {
+                    if (uiNumNormals == 5)
+                    {
+                        MTH_COPY_VECTOR_WORDS(p_stComputedCurrentPosition, p_stCurrentPosition);
+                        break;
+                    }
+
+                    MTH_COPY_VECTOR_WORDS((MTH3D_tdstVector_*)(int)a_stNormals + uiNumNormals, p_stObstacleNorm);
+                    uiNumNormals++;
+
+                    CAM_M_vSubVector(p_stProjectionVector, p_stImpactVector, &_p_stObstacle->m_stContact);
+                    CAM_M_vNormalizeVectorZFirst(p_stProjectionVector);
+
+                    MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, p_stProjectionVector, p_stObstacleNorm);
+                    xAngle = stRotation.m_xAngle;
+                    if (xAngle < 0.5235988f)
+                    {
+                        MTH_COPY_VECTOR_WORDS(p_stProjectionVector, p_stObstacleNorm);
+                    }
+
+                    CAM_M_vSubVector(p_stTempVector, p_stImpactVector, p_stComputedCurrentPosition);
+                    if (!CAM_M_bIsNullVector(p_stTempVector))
+                    {
+                        xNormTempVector = DNM_M_xNormVector(p_stTempVector);
+                        xNorm = xNormTempVector - 0.02f;
+                        if (xNorm < 0.0f)
+                        {
+                            p_stTempVector->xX = 0.0f;
+                            p_stTempVector->xY = 0.0f;
+                            p_stTempVector->xZ = 0.0f;
+                        }
+                        else
+                        {
+                            CAM_M_vMulScalarVector(p_stTempVector, xNorm / xNormTempVector, p_stTempVector);
+                        }
+                        MTH_COPY_VECTOR_WORDS(p_stLastComputedCurrentPosition, p_stComputedCurrentPosition);
+                        CAM_M_vAddVector(p_stComputedCurrentPosition, p_stComputedCurrentPosition, p_stTempVector);
+                    }
+
+                    CAM_M_vSubVector(p_stProjectedVector, _p_stWantedPosition, p_stComputedCurrentPosition);
+                    MTH_fn_vVectorPlaneProjection(p_stProjectedVector, p_stProjectedVector, p_stProjectionVector, p_stProjectionVector);
+
+                    if (!CAM_M_bIsNullVector(p_stLastMoveVector) && !CAM_M_bIsNullVector(p_stProjectedVector))
+                    {
+                        CAM_M_vNormalizeVectorTo(p_stTempVector, p_stProjectedVector);
+                        MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, p_stTempVector, p_stLastMoveVector);
+                        xAngle = stRotation.m_xAngle;
+                        if (xAngle > 2.6179938f)
+                        {
+                            cWantSecond = 1;
+                        }
+                    }
+                }
+
+                if (cWantSecond || cNormalHere)
+                {
+                    /* TODO: retail materialises the a_stNormals base first here and in the
+                       cross product's alias test ('addiu base,sp,0x1f0; addu base,base,off');
+                       MWCC folds &a_stNormals[n - 1] as 'addu off,sp; addiu 0x1f0'. The int
+                       round-trip used elsewhere unfolds it but loses the array's alias
+                       identity, so the cross product then reloads its first operand. */
+                    if (uiNumNormals <= 1 || CAM_M_bEqualVector(p_stObstacleNorm, &a_stNormals[uiNumNormals - 1]) || uiNumCross == 5)
+                    {
+                        p_stReport->m_cBitField |= 2;
+                        break;
+                    }
+
+                    MTH_COPY_VECTOR_WORDS(p_stProjectedVector, _p_stWantedPosition);
+                    CAM_M_vSubVector(p_stProjectedVector, p_stProjectedVector, p_stComputedCurrentPosition);
+
+                    CAM_M_vCrossProductVector(p_stTempVector, &a_stNormals[uiNumNormals - 1], p_stObstacleNorm);
+                    CAM_M_vNormalizeVector(p_stTempVector);
+
+                    if (CAM_fn_cNormalHere(a_stCross, p_stTempVector, uiNumCross))
+                    {
+                        break;
+                    }
+
+                    MTH_COPY_VECTOR_WORDS((MTH3D_tdstVector_*)(int)a_stCross + uiNumCross, p_stTempVector);
+                    uiNumCross++;
+
+                    MTH_fn_vVectorPlaneProjection(p_stTempVector1, p_stProjectedVector, p_stTempVector, p_stTempVector);
+                    CAM_M_vSubVector(p_stProjectedVector, p_stProjectedVector, p_stTempVector1);
+                }
+
+                if (CAM_M_bIsExactNullVector(p_stProjectedVector))
+                {
+                    p_stLastMoveVector->xX = 0.0f;
+                    p_stLastMoveVector->xY = 0.0f;
+                    p_stLastMoveVector->xZ = 0.0f;
+                }
+                else
+                {
+                    CAM_M_vAddVector(p_stComputedWantedPosition, p_stComputedCurrentPosition, p_stProjectedVector);
+                    CAM_M_vNormalizeVectorTo(p_stLastMoveVector, p_stProjectedVector);
+                }
+            } while (!CAM_fn_cCompareVectors(p_stComputedCurrentPosition, p_stComputedWantedPosition, 0.02f));
+        }
+    }
+
+    CAM_M_vSubVector(p_stTempVector, p_stComputedCurrentPosition, p_stCurrentPosition);
+    MTH_COPY_VECTOR_WORDS(&p_stReport->m_stAbsolutePrevSpeed.m_stLinear, p_stTempVector);
+
+    xAngle = 0.0f;
+    CAM_M_vSubVector(p_stTempVector, &p_stMACDPID->m_stData10, p_stCurrentPosition);
+    if (!CAM_M_bIsNullVector(p_stTempVector))
+    {
+        CAM_M_vNormalizeVector(p_stTempVector);
+        CAM_M_vSubVector(p_stTempVector1, &p_stMACDPID->m_stData10, p_stComputedCurrentPosition);
+        if (!CAM_M_bIsNullVector(p_stTempVector1))
+        {
+            CAM_M_vNormalizeVector(p_stTempVector1);
+            MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, p_stTempVector, p_stTempVector1);
+            xAngle = stRotation.m_xAngle;
+        }
+    }
+    _p_stExternData->xOutAlpha = xAngle;
+
+    MTH_COPY_VECTOR_WORDS(_p_stNewPosition, p_stComputedCurrentPosition);
+
+    return _p_stObstacle;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMCame.c lines 1236–1265 */

@@ -649,26 +649,36 @@ void COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision_* p_stGV, 
 /* Swap the enlarged sphere in (radius and centre) unless it is already used.
    The centre goes through a volatile int[3] stack temporary: retail stores it
    with sw 0(sp) and no materialised sp address, which a plain vector local
-   (addiu rX,sp,0) or a non-volatile int[3] (kept in registers) do not give. */
-#define COL_M_vUseEnlargeSphere(_p_stGV)                         \
-    if (!(_p_stGV)->bUseEnlargeSphere)                           \
-    {                                                            \
-        float _xRadius;                                          \
-        volatile int _stCenter[3];                               \
-        _xRadius = (_p_stGV)->xDynamicRadius;                    \
-        (_p_stGV)->xDynamicRadius = (_p_stGV)->xSwapRadius;      \
-        (_p_stGV)->xSwapRadius = _xRadius;                       \
-        _stCenter[0] = *(int*)&(_p_stGV)->stDinST0Point.xX; \
-        _stCenter[1] = *(int*)&(_p_stGV)->stDinST0Point.xY; \
-        _stCenter[2] = *(int*)&(_p_stGV)->stDinST0Point.xZ; \
-        *(int*)&(_p_stGV)->stDinST0Point.xX = *(int*)&(_p_stGV)->stSwapDinST0Point.xX; \
-        *(int*)&(_p_stGV)->stDinST0Point.xY = *(int*)&(_p_stGV)->stSwapDinST0Point.xY; \
-        *(int*)&(_p_stGV)->stDinST0Point.xZ = *(int*)&(_p_stGV)->stSwapDinST0Point.xZ; \
-        *(int*)&(_p_stGV)->stSwapDinST0Point.xX = _stCenter[0]; \
-        *(int*)&(_p_stGV)->stSwapDinST0Point.xY = _stCenter[1]; \
-        *(int*)&(_p_stGV)->stSwapDinST0Point.xZ = _stCenter[2]; \
-        (_p_stGV)->bUseEnlargeSphere = 1;                        \
+   (addiu rX,sp,0) or a non-volatile int[3] (kept in registers) do not give.
+   An inline function, not a macro: retail debug lists none of its locals in
+   the caller. The swap-in copy goes through one reused int temporary; three
+   independent int copies give identical code but a different register
+   allocation in the caller. */
+inline void COL_fn_vUseEnlargeSphere(COL_tdstGVForCollision_* p_stGV)
+{
+    if (!p_stGV->bUseEnlargeSphere)
+    {
+        float xRadius;
+        volatile int stCenter[3];
+        int lWord;
+        xRadius = p_stGV->xDynamicRadius;
+        p_stGV->xDynamicRadius = p_stGV->xSwapRadius;
+        p_stGV->xSwapRadius = xRadius;
+        stCenter[0] = *(int*)&p_stGV->stDinST0Point.xX;
+        stCenter[1] = *(int*)&p_stGV->stDinST0Point.xY;
+        stCenter[2] = *(int*)&p_stGV->stDinST0Point.xZ;
+        lWord = *(int*)&p_stGV->stSwapDinST0Point.xX;
+        *(int*)&p_stGV->stDinST0Point.xX = lWord;
+        lWord = *(int*)&p_stGV->stSwapDinST0Point.xY;
+        *(int*)&p_stGV->stDinST0Point.xY = lWord;
+        lWord = *(int*)&p_stGV->stSwapDinST0Point.xZ;
+        *(int*)&p_stGV->stDinST0Point.xZ = lWord;
+        *(int*)&p_stGV->stSwapDinST0Point.xX = stCenter[0];
+        *(int*)&p_stGV->stSwapDinST0Point.xY = stCenter[1];
+        *(int*)&p_stGV->stSwapDinST0Point.xZ = stCenter[2];
+        p_stGV->bUseEnlargeSphere = 1;
     }
+}
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CsSphElt.c lines 387–552 */
 /* addr: 0x00251aa0  size: 524 bytes */
@@ -770,15 +780,15 @@ void COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision_* p_stGV, 
  */
 unsigned char COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(COL_tdstGVForCollision_* p_stGV)
 {
-    short* pTriIndex;
-    MTH3D_tdstVector_* p_stVertex2;
-    float xRadius;
-    MTH3D_tdstVector_* p_stNormal;
-    int result;
-    MTH3D_tdstVector_* p_stVertex3;
-    MTH3D_tdstVector_* param0;
-    MTH3D_tdstVector_* pVertex;
     MTH3D_tdstVector_* p_stVertex1;
+    MTH3D_tdstVector_* p_stVertex2;
+    MTH3D_tdstVector_* p_stVertex3;
+    MTH3D_tdstVector_* p_stNormal;
+    float xRadius;
+    MTH3D_tdstVector_* pCenter;
+    int result;
+    short* pTriIndex;
+    MTH3D_tdstVector_* pVertex;
 
     result = 1;
 
@@ -791,9 +801,9 @@ unsigned char COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(C
     p_stVertex2 = &pVertex[pTriIndex[1]];
     p_stVertex3 = &pVertex[pTriIndex[2]];
 
-    COL_M_vUseEnlargeSphere(p_stGV);
+    COL_fn_vUseEnlargeSphere(p_stGV);
     xRadius = 1.01f * p_stGV->xDynamicRadius;
-    param0 = &p_stGV->stDinST0Point;
+    pCenter = &p_stGV->stDinST0Point;
 
     asm
     {
@@ -801,7 +811,7 @@ unsigned char COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(C
         lwc1 $f6, 0x0(p_stVertex1)
         lwc1 $f1, 0x0(p_stVertex2)
         lwc1 $f2, 0x0(p_stVertex3)
-        lwc1 $f9, 0x0(param0)
+        lwc1 $f9, 0x0(pCenter)
         mfc1 $a1, xRadius; mtc1 $a1, $f4
         max.s $f5, $f6, $f1
         min.s $f0, $f6, $f1
@@ -822,7 +832,7 @@ unsigned char COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(C
         lwc1 $f7, 0x4(p_stVertex1)
         lwc1 $f1, 0x4(p_stVertex2)
         lwc1 $f2, 0x4(p_stVertex3)
-        lwc1 $f10, 0x4(param0)
+        lwc1 $f10, 0x4(pCenter)
         max.s $f5, $f7, $f1
         min.s $f0, $f7, $f1
         max.s $f5, $f5, $f2
@@ -842,7 +852,7 @@ unsigned char COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(C
         lwc1 $f8, 0x8(p_stVertex1)
         lwc1 $f1, 0x8(p_stVertex2)
         lwc1 $f2, 0x8(p_stVertex3)
-        lwc1 $f11, 0x8(param0)
+        lwc1 $f11, 0x8(pCenter)
         max.s $f5, $f8, $f1
         min.s $f0, $f8, $f1
         max.s $f5, $f5, $f2

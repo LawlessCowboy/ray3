@@ -1521,6 +1521,37 @@ void* PS2GL_fn_pvEndOfDMABuffer(int BufferNb)
         (BufferNb + 1) * uiMaxVifDmaBufLength) & 0x0FFFFFFF);
 }
 
+struct _GL_BUFFERINFO {
+    int iFrameBufferDepth; /* +0x0 */
+    int iDepthBufferDepth; /* +0x4 */
+    int iStencilBufferDepth; /* +0x8 */
+    int iAccumBufferDepth; /* +0xc */
+    int iAuxBufferBase; /* +0x10 */
+    int iAuxBufferSize; /* +0x14 */
+    int iAuxBufferPSM; /* +0x18 */
+    int iAccumBufferBase; /* +0x1c */
+    int iAccumBufferPSM; /* +0x20 */
+    unsigned char bDoubleBufferMode; /* +0x24 */
+    unsigned char bPlainBufferMode; /* +0x25 */
+    int iScreenWidth; /* +0x28 */
+    int iScreenHeight; /* +0x2c */
+    int iSecondBufferWidth; /* +0x30 */
+    int iSecondBufferHeight; /* +0x34 */
+    int iSecondBufferWidthPower; /* +0x38 */
+    int iSecondBufferHeightPower; /* +0x3c */
+    int iSecondBufferBase; /* +0x40 */
+    int iSecondBufferZBase; /* +0x44 */
+    int iSecondBufferPSM; /* +0x48 */
+    int iSecondBufferZPSM; /* +0x4c */
+    int iSuperWidth; /* +0x50 */
+    int iSuperHeight; /* +0x54 */
+};
+extern struct _GL_BUFFERINFO g_stBufferInfo;
+struct tagGetVector4 { float f[4]; } __attribute__((aligned(16)));
+tagListData** PS2glSearchList(unsigned int list);
+unsigned int PS2glSDLModificationHelper(unsigned int pname, unsigned int* params);
+unsigned int PS2glInternalGetScreenCalebration(unsigned int target);
+
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_InitContext.c lines 17–1304 */
 /* addr: 0x0017e070  size: 7452 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2160,17 +2191,903 @@ void* PS2GL_fn_pvEndOfDMABuffer(int BufferNb)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Byte-matches only with MWCC 3.0.3-pad7b and -O3,p (the PS2GL_Fragment.c /
+ * PS2GL_Lists.c library profile): inline float->unsigned conversion, nop-filled
+ * compare-chain delay slots and jump-table case padding. */
 void PS2glGet(unsigned int type, unsigned int pname, void* params)
 {
-    tagListData** ppListData;
-    tagListData* pListData;
-    float ViewPort[4];
-    int I;
-    int length;
-    unsigned int rawType;
-    void* pValues;
-    unsigned int uiValue;
+    signed char Values[16] = {0};
     int iValue;
-    signed char Values[16];
-    /* TODO: decompile from asm/... */
+    unsigned int uiValue;
+    void* pValues = Values;
+    unsigned int rawType = 0x1400;
+    int length = 1;
+    int I;
+    float ViewPort[4];
+    tagListData* pListData;
+    tagListData** ppListData;
+
+    switch (pname) {
+    case 0xF21:
+        pValues = &uiValue;
+        ppListData = PS2glSearchList(*(unsigned int*)params);
+        if (ppListData) {
+            pListData = *ppListData;
+            if (pListData->pDmaBuffer)
+                uiValue = (unsigned int)pListData->pLastExecDmaBuffer;
+            else
+                uiValue = 0;
+        } else
+            uiValue = 0;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xF20:
+        pValues = &uiValue;
+        ppListData = PS2glSearchList(*(unsigned int*)params);
+        if (ppListData) {
+            pListData = *ppListData;
+            if (pListData->pDmaBuffer)
+                uiValue = (unsigned int)pListData->pDmaBuffer;
+            else
+                uiValue = 0;
+        } else
+            uiValue = 0;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xF15:
+        pValues = &iValue;
+        ppListData = PS2glSearchList(*(unsigned int*)params);
+        if (ppListData) {
+            pListData = *ppListData;
+            if (pListData->pDmaBuffer)
+                iValue = pListData->uiSDLSize;
+            else
+                iValue = 0;
+        } else
+            iValue = -1;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xF19:
+        pValues = &iValue;
+        ppListData = PS2glSearchList(*(unsigned int*)params);
+        if (ppListData) {
+            pListData = *ppListData;
+            if (pListData->pDmaBuffer)
+                iValue = pListData->uiSDLIndicesSize;
+            else
+                iValue = 0;
+        } else
+            iValue = -1;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xF18:
+        pValues = &iValue;
+        ppListData = PS2glSearchList(*(unsigned int*)params);
+        if (ppListData) {
+            pListData = *ppListData;
+            if (pListData->pDmaBuffer)
+                iValue = pListData->pSDLIndices;
+            else
+                iValue = 0;
+        } else
+            iValue = -1;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xF17:
+        pValues = &iValue;
+        ppListData = PS2glSearchList(*(unsigned int*)params);
+        if (ppListData) {
+            pListData = *ppListData;
+            if (pListData->pDmaBuffer)
+                iValue = pListData->ucSDLObjectReserveSize;
+            else
+                iValue = 0;
+        } else
+            iValue = -1;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xD5B:
+        pValues = &iValue;
+        if (!g_PS2glContext.iAccumDepth)
+            iValue = 0;
+        else if (g_PS2glContext.iAccumDepth == 16)
+            iValue = 1;
+        else
+            iValue = 8;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xD59:
+    case 0xD58:
+    case 0xD5A:
+        pValues = &iValue;
+        if (!g_PS2glContext.iAccumDepth)
+            iValue = 0;
+        else if (g_PS2glContext.iAccumDepth == 16)
+            iValue = 5;
+        else
+            iValue = 8;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xB80:
+        pValues = g_PS2glContext.vAccumClearValue;
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0x81A2:
+        pValues = &g_PS2glContext.iCurTextureSet;
+        rawType = 0x1404;
+        break;
+    case 0xD1D:
+        pValues = &g_PS2glContext.fAlphaBias;
+        rawType = 0x1406;
+        break;
+    case 0xD55:
+        pValues = &iValue;
+        iValue = (g_stBufferInfo.iFrameBufferDepth == 32) ? 8 : 1;
+        rawType = 0x1404;
+        length = 1;
+        break;
+    case 0xD1C:
+        break;
+    case 0xBC0:
+        Values[0] = (g_PS2glContext.nEnableBits & 0x400) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xBC1:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eAlphaTestFunc;
+        rawType = 0x1404;
+        break;
+    case 0xBC2:
+        pValues = &g_PS2glContext.fAlphaTestRef;
+        rawType = 0x1406;
+        break;
+    case 0xBB0:
+        pValues = &iValue;
+        iValue = 0xFFFF;
+        rawType = 0x1404;
+        break;
+    case 0xD80:
+        Values[0] = (g_PS2glContext.nEvaluatorBits & 0x10000000) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xC00:
+        pValues = &iValue;
+        iValue = g_stBufferInfo.iAuxBufferBase ? 1 : 0;
+        if (g_stBufferInfo.iSecondBufferBase)
+            iValue++;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xBE2:
+        Values[0] = (g_PS2glContext.nEnableBits & 0x100) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xBE0:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eBlendDstFactor;
+        rawType = 0x1404;
+        break;
+    case 0xBE1:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eBlendSrcFactor;
+        rawType = 0x1404;
+        break;
+    case 0xD1B:
+        pValues = &g_PS2glContext.fBlueBias;
+        rawType = 0x1406;
+        break;
+    case 0xD54:
+    case 0xD53:
+    case 0xD52:
+        pValues = &iValue;
+        iValue = (g_stBufferInfo.iFrameBufferDepth == 32) ? 8 : 5;
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xD1A:
+        pValues = &g_PS2glContext.fBlueScale;
+        rawType = 0x1406;
+        break;
+    case 0x81A3:
+        pValues = &g_PS2glContext.iCurClientTextureSet;
+        rawType = 0x1404;
+        break;
+    case 0x3000:
+    case 0x3001:
+    case 0x3002:
+    case 0x3003:
+    case 0x3004:
+    case 0x3005:
+        pValues = g_PS2glContext.avClipPlane[pname - 0x3000];
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xC22:
+        pValues = g_PS2glContext.vColorClearValue;
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xB57:
+        Values[0] = (g_PS2glContext.nLightBits & 0x200) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xB55:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eColorMaterialFace;
+        rawType = 0x1404;
+        break;
+    case 0xB56:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eColorMaterialMode;
+        rawType = 0x1404;
+        break;
+    case 0xC23:
+        pValues = g_PS2glContext.abColorMask;
+        rawType = 0x140B;
+        length = 4;
+        break;
+    case 0xB44:
+        Values[0] = (g_PS2glContext.nEnableBits & 0x2000) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xB45:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eCullFaceMode;
+        rawType = 0x1404;
+        break;
+    case 0xB00:
+        pValues = g_PS2glContext.vacurColor[g_PS2glContext.iCurTextureSet];
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xB01:
+        break;
+    case 0xB02:
+        pValues = g_PS2glContext.vcurNormal;
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xB03:
+        pValues = g_PS2glContext.vacurTexCoords[g_PS2glContext.iCurTextureSet];
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xD1F:
+        pValues = &g_PS2glContext.fDepthBias;
+        rawType = 0x1406;
+        break;
+    case 0xD56:
+        pValues = &iValue;
+        iValue = g_stBufferInfo.iDepthBufferDepth;
+        rawType = 0x1404;
+        break;
+    case 0xB73:
+        pValues = &g_PS2glContext.fDepthClearValue;
+        rawType = 0x1406;
+        break;
+    case 0xB74:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eDepthFunc;
+        rawType = 0x1404;
+        break;
+    case 0xB70:
+        pValues = g_PS2glContext.DepthRange;
+        length = 2;
+        rawType = 0x1406;
+        break;
+    case 0xD1E:
+        pValues = &g_PS2glContext.fDepthScale;
+        rawType = 0x1406;
+        break;
+    case 0xB71:
+        Values[0] = (g_PS2glContext.nEnableBits & 0x800) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xB72:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eDepthWriteMask;
+        rawType = 0x1404;
+        break;
+    case 0xBD0:
+        Values[0] = (g_PS2glContext.nEnableBits & 0x200) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xC32:
+        Values[0] = g_stBufferInfo.bDoubleBufferMode;
+        rawType = 0x140B;
+        break;
+    case 0xC01:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eDrawBuffer;
+        rawType = 0x1404;
+        break;
+    case 0xB43:
+        break;
+    case 0xB60:
+        Values[0] = (g_PS2glContext.nEnableBits & 0x80) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xB66:
+        pValues = g_PS2glContext.ivFogColor;
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xB62:
+        pValues = &g_PS2glContext.fFogDensity;
+        rawType = 0x1406;
+        break;
+    case 0xB64:
+        pValues = &g_PS2glContext.fFogLinearEnd;
+        rawType = 0x1406;
+        break;
+    case 0xC54:
+        break;
+    case 0xB61:
+        pValues = &g_PS2glContext.fFogIndex;
+        rawType = 0x1406;
+        break;
+    case 0xB65:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eFogMode;
+        rawType = 0x1404;
+        break;
+    case 0xB63:
+        pValues = &g_PS2glContext.fFogLinearStart;
+        rawType = 0x1406;
+        break;
+    case 0xB46:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eFrontFaceMode;
+        rawType = 0x1404;
+        break;
+    case 0xD19:
+        pValues = &g_PS2glContext.fGreenBias;
+        rawType = 0x1406;
+        break;
+    case 0xD18:
+        pValues = &g_PS2glContext.fGreenScale;
+        rawType = 0x1406;
+        break;
+    case 0xD51:
+    case 0xC20:
+    case 0xC30:
+    case 0xD13:
+    case 0xD12:
+    case 0xC21:
+        break;
+    /* Retail branches each light case straight to one shared tail (the
+     * last case falls into it); a nested switch or if-chain does not. */
+    case 0x4000:
+        Values[0] = (g_PS2glContext.nLightBits & 0x1) != 0;
+        goto Light;
+    case 0x4001:
+        Values[0] = (g_PS2glContext.nLightBits & 0x2) != 0;
+        goto Light;
+    case 0x4002:
+        Values[0] = (g_PS2glContext.nLightBits & 0x4) != 0;
+        goto Light;
+    case 0x4003:
+        Values[0] = (g_PS2glContext.nLightBits & 0x8) != 0;
+        goto Light;
+    case 0x4004:
+        Values[0] = (g_PS2glContext.nLightBits & 0x10) != 0;
+        goto Light;
+    case 0x4005:
+        Values[0] = (g_PS2glContext.nLightBits & 0x20) != 0;
+        goto Light;
+    case 0x4006:
+        Values[0] = (g_PS2glContext.nLightBits & 0x40) != 0;
+        goto Light;
+    case 0x4007:
+        Values[0] = (g_PS2glContext.nLightBits & 0x80) != 0;
+    Light:
+        pValues = Values;
+        rawType = 0x140B;
+        length = 1;
+        break;
+    case 0xB50:
+        Values[0] = (g_PS2glContext.nLightBits & 0x400) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xB53:
+        pValues = g_PS2glContext.vAmbient;
+        break;
+    case 0xB51:
+        break;
+    case 0xB52:
+        Values[0] = 1;
+        rawType = 0x140B;
+        break;
+    case 0xB20:
+    case 0xC52:
+    case 0xB24:
+    case 0xB25:
+    case 0xB26:
+        break;
+    case 0xB21:
+        pValues = &iValue;
+        iValue = 1;
+        rawType = 0x1404;
+        break;
+    case 0xB23:
+    case 0xB22:
+        break;
+    case 0xB32:
+        pValues = &iValue;
+        iValue = g_PS2glContext.uiListBase;
+        rawType = 0x1404;
+        break;
+    case 0xB33:
+        break;
+    case 0xB30:
+        pValues = &iValue;
+        iValue = g_PS2glContext.bFinalCompile ? 0x1301 : 0x1300;
+        rawType = 0x1404;
+        break;
+    case 0xBF1:
+    case 0xBF0:
+    case 0xD90:
+    case 0xDD0:
+    case 0xDD1:
+    case 0xD91:
+    case 0xD92:
+    case 0xD93:
+    case 0xD94:
+    case 0xD95:
+    case 0xD96:
+    case 0xD97:
+    case 0xD98:
+    case 0xDB0:
+    case 0xDD2:
+    case 0xDD3:
+    case 0xDB1:
+    case 0xDB2:
+    case 0xDB3:
+    case 0xDB4:
+    case 0xDB5:
+    case 0xDB6:
+    case 0xDB7:
+    case 0xDB8:
+    case 0xD10:
+    case 0xD11:
+        break;
+    case 0xBA0:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eMatrixMode;
+        rawType = 0x1404;
+        break;
+    case 0xD35:
+        pValues = &iValue;
+        iValue = 0xFFFF;
+        rawType = 0x1404;
+        break;
+    case 0xD32:
+    case 0xD30:
+        break;
+    case 0xD31:
+        pValues = &iValue;
+        iValue = 4;
+        rawType = 0x1404;
+        break;
+    case 0xB31:
+        break;
+    case 0xD36:
+        pValues = &iValue;
+        iValue = 16;
+        rawType = 0x1404;
+        break;
+    case 0xD37:
+    case 0xD34:
+        break;
+    case 0xD38:
+        pValues = &iValue;
+        iValue = 4;
+        rawType = 0x1404;
+        break;
+    case 0xD33:
+        pValues = &iValue;
+        iValue = 0x10000;
+        rawType = 0x1404;
+        break;
+    case 0x81A1:
+        pValues = &iValue;
+        iValue = 2;
+        rawType = 0x1404;
+        break;
+    case 0xD39:
+        pValues = &iValue;
+        iValue = 4;
+        rawType = 0x1404;
+        break;
+    case 0xD3A:
+        break;
+    case 0xF12:
+        pValues = g_PS2glContext.mFrustumNormal;
+        length = 16;
+        rawType = 0x1406;
+        break;
+    case 0xF13:
+        pValues = g_PS2glContext.mGuardBandNormal;
+        length = 16;
+        rawType = 0x1406;
+        break;
+    case 0xF14:
+        pValues = g_PS2glContext.vZNearFar;
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xBA6:
+        pValues = g_PS2glContext.ModelViewMatrix;
+        length = 16;
+        rawType = 0x1406;
+        break;
+    case 0xBA3:
+        pValues = &iValue;
+        iValue = g_PS2glContext.nModelViewStackDepth;
+        rawType = 0x1404;
+        break;
+    case 0xD70:
+        break;
+    case 0xBA1:
+        Values[0] = (g_PS2glContext.nLightBits & 0x100) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xD05:
+        pValues = &iValue;
+        iValue = 1;
+        rawType = 0x1404;
+        break;
+    case 0xD01:
+    case 0xD02:
+        break;
+    case 0xD04:
+        pValues = &iValue;
+        iValue = 0;
+        rawType = 0x1404;
+        break;
+    case 0xD03:
+        pValues = &iValue;
+        iValue = 0;
+        rawType = 0x1404;
+        break;
+    case 0xD00:
+    case 0xC50:
+    case 0xCB9:
+    case 0xCB8:
+    case 0xCB7:
+    case 0xCB5:
+    case 0xCB4:
+    case 0xCB3:
+    case 0xCB0:
+    case 0xCB2:
+    case 0xCB6:
+    case 0xCB1:
+    case 0xB11:
+    case 0xB13:
+    case 0xB12:
+    case 0xB10:
+    case 0xC51:
+        break;
+    case 0xB40:
+        ((int*)Values)[0] = 0x408;
+        ((int*)Values)[1] = 0x1B02;
+        length = 2;
+        rawType = 0x1404;
+        break;
+    case 0xB41:
+    case 0xC53:
+    case 0xB42:
+        break;
+    case 0xBA7:
+        pValues = g_PS2glContext.ProjectionMatrix;
+        length = 16;
+        rawType = 0x1406;
+        break;
+    case 0xBA4:
+        pValues = &iValue;
+        iValue = g_PS2glContext.nProjectionStackDepth;
+        rawType = 0x1404;
+        break;
+    case 0xC02:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eBufferReadMode;
+        rawType = 0x1404;
+        break;
+    case 0xD15:
+        pValues = &g_PS2glContext.fRedBias;
+        rawType = 0x1406;
+        break;
+    case 0xD14:
+        pValues = &g_PS2glContext.fRedScale;
+        rawType = 0x1406;
+        break;
+    case 0xC40:
+        pValues = &iValue;
+        iValue = 0x1C00;
+        rawType = 0x1404;
+        break;
+    case 0xC31:
+        Values[0] = 1;
+        rawType = 0x140B;
+        break;
+    case 0xC10:
+        pValues = g_PS2glContext.vScissorBox;
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xC11:
+        Values[0] = (g_PS2glContext.nEnableBits & 0x20) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xB54:
+        pValues = &iValue;
+        iValue = g_PS2glContext.eShadeModel;
+        rawType = 0x1404;
+        break;
+    case 0xD57:
+    case 0xB91:
+    case 0xB94:
+    case 0xB92:
+    case 0xB95:
+    case 0xB96:
+    case 0xB97:
+    case 0xB90:
+    case 0xB93:
+    case 0xB98:
+    case 0xC33:
+    case 0xD50:
+        break;
+    case 0xDE0:
+        Values[0] = (g_PS2glContext.nTextureEnableBits & ((g_PS2glContext.iCurTextureSet == 0) ? 0x1 : 0x100)) != 0;
+        rawType = 0x140B;
+        break;
+    case 0xDE1:
+        Values[0] = (g_PS2glContext.nTextureEnableBits & ((g_PS2glContext.iCurTextureSet == 0) ? 0x2 : 0x200)) != 0;
+        rawType = 0x140B;
+        break;
+    case 0x440:
+        pValues = &iValue;
+        iValue = g_PS2glContext.nTexMemBegin;
+        rawType = 0x1404;
+        break;
+    case 0x8513:
+        Values[0] = (g_PS2glContext.nTextureEnableBits & 0x8) != 0;
+        rawType = 0x140B;
+        break;
+    case 0x2201:
+    case 0x2200:
+    case 0xC60:
+    case 0xC61:
+    case 0xC62:
+    case 0xC63:
+        break;
+    case 0xBA8:
+        pValues = g_PS2glContext.TextureMatrix[g_PS2glContext.iCurTextureSet];
+        length = 16;
+        rawType = 0x1406;
+        break;
+    case 0xF07:
+        break;
+    case 0x448:
+        pValues = &iValue;
+        iValue = 0x3FFC00 - g_PS2glContext.nTexMemBegin;
+        rawType = 0x1404;
+        break;
+    case 0xF06:
+        pValues = &g_PS2glContext.uiCurrentDmaBuffer;
+        rawType = 0x1405;
+        break;
+    case 0xBA5:
+        pValues = &iValue;
+        iValue = g_PS2glContext.nTextureStackDepths[0];
+        rawType = 0x1404;
+        break;
+    case 0xCF5:
+        pValues = &iValue;
+        iValue = 4;
+        rawType = 0x1404;
+        break;
+    case 0xCF1:
+        break;
+    case 0xCF2:
+        pValues = &iValue;
+        iValue = 0;
+        rawType = 0x1404;
+        break;
+    case 0xCF4:
+        pValues = &iValue;
+        iValue = 0;
+        rawType = 0x1404;
+        break;
+    case 0xCF3:
+        pValues = &iValue;
+        iValue = 0;
+        rawType = 0x1404;
+        break;
+    case 0xCF0:
+        break;
+    case 0xBA2:
+        *(struct tagGetVector4*)ViewPort = *(struct tagGetVector4*)g_PS2glContext.ViewPort;
+        ViewPort[3] *= -1.0f;
+        ViewPort[0] -= g_PS2glContext.ViewOrg[0];
+        ViewPort[1] -= g_PS2glContext.ViewOrg[1] + ViewPort[3];
+        if (g_PS2glContext.bFrameMode)
+            ViewPort[3] *= 2.0f;
+        pValues = ViewPort;
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xD16:
+    case 0xD17:
+        pValues = Values;
+        *(float*)Values = 1.0f;
+        length = 1;
+        rawType = 0x1406;
+        break;
+    case 0x807A:
+        pValues = &g_PS2glContext.VertexArray.size;
+        rawType = 0x1404;
+        break;
+    case 0x807B:
+        pValues = &g_PS2glContext.VertexArray.type;
+        rawType = 0x1405;
+        break;
+    case 0x807C:
+        pValues = &g_PS2glContext.VertexArray.stride;
+        rawType = 0x1405;
+        break;
+    case 0x807E:
+        pValues = &g_PS2glContext.NormalArray.type;
+        rawType = 0x1405;
+        break;
+    case 0x807F:
+        pValues = &g_PS2glContext.NormalArray.stride;
+        rawType = 0x1405;
+        break;
+    case 0x8081:
+        pValues = &g_PS2glContext.ColorArray[g_PS2glContext.iCurClientTextureSet].size;
+        rawType = 0x1404;
+        break;
+    case 0x8082:
+        pValues = &g_PS2glContext.ColorArray[g_PS2glContext.iCurClientTextureSet].type;
+        rawType = 0x1405;
+        break;
+    case 0x8083:
+        pValues = &g_PS2glContext.ColorArray[g_PS2glContext.iCurClientTextureSet].stride;
+        rawType = 0x1405;
+        break;
+    case 0x8085:
+        pValues = &g_PS2glContext.IndexArray.type;
+        rawType = 0x1405;
+        break;
+    case 0x8086:
+        pValues = &g_PS2glContext.IndexArray.stride;
+        rawType = 0x1405;
+        break;
+    case 0x8088:
+        pValues = &g_PS2glContext.TexArray[g_PS2glContext.iCurClientTextureSet].size;
+        rawType = 0x1404;
+        break;
+    case 0x8089:
+        pValues = &g_PS2glContext.TexArray[g_PS2glContext.iCurClientTextureSet].type;
+        rawType = 0x1405;
+        break;
+    case 0x808A:
+        pValues = &g_PS2glContext.TexArray[g_PS2glContext.iCurClientTextureSet].stride;
+        rawType = 0x1405;
+        break;
+    case 0x808C:
+        pValues = &g_PS2glContext.EdgeFlagArray.stride;
+        rawType = 0x1405;
+        break;
+    case 0xB07:
+        pValues = g_PS2glContext.fRasterPos;
+        length = 4;
+        rawType = 0x1406;
+        break;
+    case 0xB08:
+        pValues = &g_PS2glContext.bRasterPosValid;
+        rawType = 0x140B;
+        break;
+    case 0xB09:
+        pValues = &g_PS2glContext.fRasterDistance;
+        rawType = 0x1406;
+        break;
+    case 0xB04:
+    case 0xB05:
+    case 0xB06:
+        break;
+    case 0x439:
+        pValues = &iValue;
+        iValue = g_PS2glContext.iMipMapCoeff + 0x800;
+        rawType = 0x1404;
+        break;
+    case 0xF31:
+    case 0xF32:
+    case 0xF33:
+    case 0xF34:
+    case 0xF35:
+    case 0xF36:
+    case 0xF37:
+    case 0xF38:
+        pValues = &uiValue;
+        uiValue = PS2glSDLModificationHelper(pname, params);
+        length = 1;
+        rawType = 0x1404;
+        break;
+    case 0xF43:
+    case 0xF44:
+    case 0xF45:
+    case 0xF46:
+        pValues = &uiValue;
+        uiValue = PS2glInternalGetScreenCalebration(pname);
+        length = 1;
+        rawType = 0x1404;
+        break;
+    }
+    for (I = 0; I < length; I++) {
+        switch (type) {
+        case 0x140B:
+            switch (rawType) {
+            case 0x140B: *(unsigned char*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (unsigned char*)params + 1; break;
+            case 0x1400: *(unsigned char*)params = *(signed char*)pValues; pValues = (signed char*)pValues + 1; params = (unsigned char*)params + 1; break;
+            case 0x1401: *(unsigned char*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (unsigned char*)params + 1; break;
+            case 0x1402: *(unsigned char*)params = *(short*)pValues; pValues = (short*)pValues + 1; params = (unsigned char*)params + 1; break;
+            case 0x1403: *(unsigned char*)params = *(unsigned short*)pValues; pValues = (unsigned short*)pValues + 1; params = (unsigned char*)params + 1; break;
+            case 0x1404: *(unsigned char*)params = *(int*)pValues; pValues = (int*)pValues + 1; params = (unsigned char*)params + 1; break;
+            case 0x1405: *(unsigned char*)params = *(unsigned int*)pValues; pValues = (unsigned int*)pValues + 1; params = (unsigned char*)params + 1; break;
+            case 0x1406: *(unsigned char*)params = *(float*)pValues; pValues = (float*)pValues + 1; params = (unsigned char*)params + 1; break;
+            case 0x140A: *(unsigned char*)params = *(double*)pValues; pValues = (double*)pValues + 1; params = (unsigned char*)params + 1; break;
+            }
+            break;
+        case 0x1404:
+            switch (rawType) {
+            case 0x140B: *(int*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (int*)params + 1; break;
+            case 0x1400: *(int*)params = *(signed char*)pValues; pValues = (signed char*)pValues + 1; params = (int*)params + 1; break;
+            case 0x1401: *(int*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (int*)params + 1; break;
+            case 0x1402: *(int*)params = *(short*)pValues; pValues = (short*)pValues + 1; params = (int*)params + 1; break;
+            case 0x1403: *(int*)params = *(unsigned short*)pValues; pValues = (unsigned short*)pValues + 1; params = (int*)params + 1; break;
+            case 0x1404: *(int*)params = *(int*)pValues; pValues = (int*)pValues + 1; params = (int*)params + 1; break;
+            case 0x1405: *(int*)params = *(unsigned int*)pValues; pValues = (unsigned int*)pValues + 1; params = (int*)params + 1; break;
+            case 0x1406: *(int*)params = *(float*)pValues; pValues = (float*)pValues + 1; params = (int*)params + 1; break;
+            case 0x140A: *(int*)params = *(double*)pValues; pValues = (double*)pValues + 1; params = (int*)params + 1; break;
+            }
+            break;
+        case 0x1406:
+            switch (rawType) {
+            case 0x140B: *(float*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (float*)params + 1; break;
+            case 0x1400: *(float*)params = *(signed char*)pValues; pValues = (signed char*)pValues + 1; params = (float*)params + 1; break;
+            case 0x1401: *(float*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (float*)params + 1; break;
+            case 0x1402: *(float*)params = *(short*)pValues; pValues = (short*)pValues + 1; params = (float*)params + 1; break;
+            case 0x1403: *(float*)params = *(unsigned short*)pValues; pValues = (unsigned short*)pValues + 1; params = (float*)params + 1; break;
+            case 0x1404: *(float*)params = *(int*)pValues; pValues = (int*)pValues + 1; params = (float*)params + 1; break;
+            case 0x1405: *(float*)params = *(unsigned int*)pValues; pValues = (unsigned int*)pValues + 1; params = (float*)params + 1; break;
+            case 0x1406: *(float*)params = *(float*)pValues; pValues = (float*)pValues + 1; params = (float*)params + 1; break;
+            case 0x140A: *(float*)params = *(double*)pValues; pValues = (double*)pValues + 1; params = (float*)params + 1; break;
+            }
+            break;
+        case 0x140A:
+            switch (rawType) {
+            case 0x140B: *(double*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (double*)params + 1; break;
+            case 0x1400: *(double*)params = *(signed char*)pValues; pValues = (signed char*)pValues + 1; params = (double*)params + 1; break;
+            case 0x1401: *(double*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (double*)params + 1; break;
+            case 0x1402: *(double*)params = *(short*)pValues; pValues = (short*)pValues + 1; params = (double*)params + 1; break;
+            case 0x1403: *(double*)params = *(unsigned short*)pValues; pValues = (unsigned short*)pValues + 1; params = (double*)params + 1; break;
+            case 0x1404: *(double*)params = *(int*)pValues; pValues = (int*)pValues + 1; params = (double*)params + 1; break;
+            case 0x1405: *(double*)params = *(unsigned int*)pValues; pValues = (unsigned int*)pValues + 1; params = (double*)params + 1; break;
+            case 0x1406: *(double*)params = *(float*)pValues; pValues = (float*)pValues + 1; params = (double*)params + 1; break;
+            case 0x140A: *(double*)params = *(double*)pValues; pValues = (double*)pValues + 1; params = (double*)params + 1; break;
+            }
+            break;
+        }
+    }
 }

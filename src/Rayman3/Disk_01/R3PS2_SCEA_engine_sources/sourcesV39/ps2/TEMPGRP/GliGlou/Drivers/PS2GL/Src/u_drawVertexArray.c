@@ -316,41 +316,41 @@ extern int printf(const char* format, ...);
 
 void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars)
 {
-    unsigned int* pAlignedDestEnd;
-    unsigned int* pAlignedDestStart;
-    unsigned int lWordsToCopy;
-    unsigned int* pSrcEnd;
-    unsigned int* pSrc;
-    unsigned int* pDest;
     unsigned int NbQW;
+    unsigned int lWordsToCopy;
+    unsigned int* pSrc;
+    unsigned int* pSrcEnd;
+    unsigned int* pAlignedDestStart;
+    unsigned int* pDest;
+    unsigned int* pAlignedDestEnd;
 
-    pSrc = (unsigned int*)pSrc_;
+    pDest = (unsigned int*)pDest_;
     pAlignedDestStart = (unsigned int*)(((unsigned int)pDest_ + 0x3F) & ~0x3F);
     pAlignedDestEnd = (unsigned int*)(((unsigned int)pDest_ + NbChars) & ~0x3F);
-    pDest = (unsigned int*)pDest_;
+    pSrc = (unsigned int*)pSrc_;
     while ((unsigned int*)pDest_ < pAlignedDestStart)
         *((unsigned int*)pDest_)++ = *pSrc++;
     NbQW = (pAlignedDestEnd - pAlignedDestStart) >> 4;
     if (NbQW != 0) {
         pSrcEnd = pSrc + NbQW * 16;
-        /* 64-byte blocks: lq/sq are 128-bit and have no C form; retail's
-           line map gives one source line per instruction. */
-        do {
-            asm {
-                lq v0, 0x0(pSrc)
-                lq v1, 0x10(pSrc)
-                lq a0, 0x20(pSrc)
-                lq a1, 0x30(pSrc)
-                addiu pSrc, pSrc, 0x40
-            }
-            asm {
-                sq v0, 0x0(pAlignedDestStart)
-                sq v1, 0x10(pAlignedDestStart)
-                sq a0, 0x20(pAlignedDestStart)
-                sq a1, 0x30(pAlignedDestStart)
-            }
-            pAlignedDestStart += 16;
-        } while (pSrc != pSrcEnd);
+        /* 64-byte blocks: lq/sq are 128-bit; retail's line map gives one
+           source line per instruction, including the bne and its delay slot. */
+        asm {
+            .set noreorder
+        loop:
+            lq v0, 0x0(pSrc)
+            lq v1, 0x10(pSrc)
+            lq a0, 0x20(pSrc)
+            lq a1, 0x30(pSrc)
+            addiu pSrc, pSrc, 0x40
+            sq v0, 0x0(pAlignedDestStart)
+            sq v1, 0x10(pAlignedDestStart)
+            sq a0, 0x20(pAlignedDestStart)
+            sq a1, 0x30(pAlignedDestStart)
+            bne pSrc, pSrcEnd, loop
+            addiu pAlignedDestStart, pAlignedDestStart, 0x40
+            .set reorder
+        }
     }
     pSrc = (unsigned int*)((char*)pSrc_ + ((char*)pAlignedDestEnd - (char*)pDest));
     lWordsToCopy = (NbChars - ((char*)pAlignedDestEnd - (char*)pDest)) >> 2;

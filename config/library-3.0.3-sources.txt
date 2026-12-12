@@ -16,3 +16,9 @@ src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Fragment.c
 # +1, 0 lost. PS2glListAllocNode needed '(int)pCurCalls->aNodes + cbNode'
 # because 3.0.3 folds the (char*) cast form into the store offset.
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Lists.c
+#
+# PS2GL_InitContext.c (3.0.3 plus -O3,p together; user approved 2026-12-08):
+# PS2glGet matches 7452/7452 only under both (inline float-to-unsigned,
+# alternating compare-chain delay-slot nops, jump-table case padding). The four
+# other recorded matches in the file still match; 0 lost.
+src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_InitContext.c

@@ -1684,24 +1684,38 @@ void GLI_v_CalculateVectorsFor3DSpriteGenVU0(MAT_tdstTransformation_* pInvertedC
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-void GLI_v_CalculateVectorsFor3DSpriteGen(MAT_tdstTransformation_* param0, J_ParticleSprite_* p, float sx, float sy)
+inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
 {
     float xNorm;
+    float xSqr;
+    asm { mula.s xX, xX }
+    asm { madda.s xY, xY }
+    asm { madd.s xSqr, xZ, xZ }
+    asm { sqrt.s xNorm, xSqr }
+    return xNorm;
+}
+
+/* Retail keeps V3.xX in $f5 and V3.xY in $f4 for the norm; MWCC allocates them that way only at optimization level 4. */
+#pragma push
+#pragma optimization_level 4
+void GLI_v_CalculateVectorsFor3DSpriteGen(MAT_tdstTransformation_* pInvertedCam, J_ParticleSprite_* p, float sx, float sy)
+{
     MTH3D_tdstVector_ V1;
     MTH3D_tdstVector_ V2;
     MTH3D_tdstVector_ V3;
+    float xNorm;
 
     V1.xX = 0.0f;
     V1.xY = 0.0f;
     V1.xZ = -1.0f;
-    MAT_fn_vApplyOnVector(&V2, param0, &V1);
+    MAT_fn_vApplyOnVector(&V2, pInvertedCam, &V1);
 
     GLI_g_stYVect.xX = p->FaceNormal[0];
     GLI_g_stYVect.xY = p->FaceNormal[1];
     GLI_g_stYVect.xZ = p->FaceNormal[2];
 
     MTH3D_M_vCrossProductVector(&V3, &GLI_g_stYVect, &V2);
-    xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(V3.xX, V3.xY, V3.xZ));
+    xNorm = MTH3D_M_xNorm3(V3.xX, V3.xY, V3.xZ);
     if (xNorm != 0.0f)
     {
         xNorm = 1.0f / xNorm;
@@ -1720,6 +1734,7 @@ void GLI_v_CalculateVectorsFor3DSpriteGen(MAT_tdstTransformation_* param0, J_Par
     GLI_g_stYVect.xY *= sy;
     GLI_g_stYVect.xZ *= sy;
 }
+#pragma pop
 
 /* retail keeps pParticleList in a 16-byte aligned stack slot */
 

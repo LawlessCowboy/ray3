@@ -1405,6 +1405,7 @@ int VAC_Acquire(void* hContainer, float (*pMatrix)[4][4], GLI_tdstMaterial_* pMa
 inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float (*_dst)[4])
 {
     asm {
+        .set noreorder
         lqc2 vf5, 0x0(_vec)
         lqc2 vf1, 0x0(_src)
         lqc2 vf2, 0x10(_src)
@@ -1418,6 +1419,7 @@ inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float
         sqc2 vf2, 0x10(_dst)
         sqc2 vf3, 0x20(_dst)
         sqc2 vf4, 0x30(_dst)
+        .set reorder
     }
 }
 
@@ -1447,6 +1449,15 @@ inline float MTH_M_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
 inline float GLI_xRandom(float _xMin, float _xMax)
 {
     return _xMin + (_xMax - _xMin) * ((float)rand() / 2147483648.0f);
+}
+/* sqrt.s in a norm helper of its own: the sqrt result then takes a lower FPR
+ * and the next mul.s is not hoisted above the store (retail line 332). */
+inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
+{
+    float xNorm;
+    float xSqr = MTH_M_xSqrNorm(xX, xY, xZ);
+    asm { sqrt.s xNorm, xSqr }
+    return xNorm;
 }
 #define MTH3D_M_vMulScalarVector(_d,_s,_v) { float _x = (_s); (_d)->xX = _x * (_v)->xX; (_d)->xY = _x * (_v)->xY; (_d)->xZ = _x * (_v)->xZ; }
 #define MTH3D_M_vCrossProductVector(_d, _a, _b)                                    \
@@ -1517,7 +1528,7 @@ void GLI_v_CalculateVectorsFor3DRain(MAT_tdstTransformation_* param0, float* pDi
 
     xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(GLI_g_stYVect.xX, GLI_g_stYVect.xY, GLI_g_stYVect.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; GLI_g_stYVect.xX = xNorm * GLI_g_stYVect.xX; GLI_g_stYVect.xY = xNorm * GLI_g_stYVect.xY; GLI_g_stYVect.xZ = xNorm * GLI_g_stYVect.xZ; }
     MTH3D_M_vCrossProductVector(&V3, &GLI_g_stYVect, &V2);
-    xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(V3.xX, V3.xY, V3.xZ)); if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; GLI_g_stXVect.xX = xInv * V3.xX; GLI_g_stXVect.xY = xInv * V3.xY; GLI_g_stXVect.xZ = xInv * V3.xZ; } else { GLI_g_stXVect = V3; }
+    xNorm = MTH3D_M_xNorm3(V3.xX, V3.xY, V3.xZ); if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; GLI_g_stXVect.xX = xInv * V3.xX; GLI_g_stXVect.xY = xInv * V3.xY; GLI_g_stXVect.xZ = xInv * V3.xZ; } else { GLI_g_stXVect = V3; }
 
     GLI_g_stXVect.xX *= sx;
     GLI_g_stXVect.xY *= sx;

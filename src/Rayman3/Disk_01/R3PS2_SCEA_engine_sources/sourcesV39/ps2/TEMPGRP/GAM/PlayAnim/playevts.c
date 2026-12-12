@@ -2018,7 +2018,7 @@ unsigned char PLA_bCheckDistForMorph(HIE_tdstSuperObject_* p_stActorSO)
     {
         float *pY;
         float *pZ;
-        hCam = CAM_fn_hGetActiveCamera();
+        hCam = CAM_fn_hGetActiveCamera(i);
         {
             int *pPos = (int *)&p_stActorSO->hGlobalMatrix->stTransformMatrix.stCol_3;
             stDiff.i[0] = pPos[0];

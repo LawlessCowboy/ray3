@@ -6361,50 +6361,512 @@ void GLIPS2_Water2D_DisplayTriangle(float* Pos0, float* Pos1, float* Pos2, float
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+void PS2glHint(unsigned int target, unsigned int mode);
+void PS2glMatrixMode(unsigned int mode);
+void PS2glLoadMatrixf(float* m);
+void PS2glVertex4f(float x, float y, float z, float w);
+void impPS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
+void PS2glLoadIdentity(void);
+void PS2glVertexPointer(int size, unsigned int type, int stride, unsigned char* pointer);
+void PS2glTexCoordPointer(int size, unsigned int type, int stride, unsigned char* pointer);
+void PS2glColorPointer(int size, unsigned int type, int stride, unsigned char* pointer);
+void PS2glDrawArrays(unsigned int mode, int first, int count);
+
+/* Near miss: size-correct (5424/5424) only under 3.0.3-pad7b, like
+ * GLIPS2_vProcessWater2DEffect (3.0.1 adds two instructions for the fADC
+ * store). Residual: pV/pC temp registers (+0xc0..0xcc) and the float
+ * constant / GLI_g_NegVect scheduling at +0x14c..0x1a8. Asm operands must be
+ * pointer locals: naming a local array in an asm block is an internal
+ * compiler error (CInline.c 465). */
 void GLIPS2_vProcessWater2DEffectOLD(void)
 {
     unsigned char zTst;
-    float fZVal;
-    float ratio;
-    float sin1;
-    float cos1;
-    float fSizeY;
-    float fSizeX;
-    float SY[4];
-    float SX[4];
-    float Pos4u[4];
-    float Pos3u[4];
-    float Pos2u[4];
-    float Pos1u[4];
-    float Pos0u[4];
-    float Pos4[4];
-    float Pos3[4];
-    float Pos2[4];
-    float Pos1[4];
-    float Pos0[4];
-    Water2DEffect_* p;
-    float v2DAdd[4];
-    float v2DMul[4];
-    float UvMul[4];
-    float Mulu1[4];
-    float Addu1[4];
-    float Add2[4];
-    float Mul1[4];
-    float Add1[4];
-    float* costable;
-    float ZZ;
-    float Y2;
-    float X2;
-    float Y1;
-    float X1;
-    float fADC;
-    unsigned int ADC;
-    unsigned int i;
-    unsigned int NbTri;
-    float (*pC)[4];
-    float (*pV)[4];
     float a16_fWorldMatrix[4][4];
-    /* TODO: decompile from asm/... */
+    float (*pV)[4];
+    float (*pC)[4];
+    unsigned int NbTri;
+    unsigned int i;
+    unsigned int ADC;
+    float fADC;
+    float X1;
+    float Y1;
+    float X2;
+    float Y2;
+    float ZZ;
+    float* costable;
+    float Add1[4];
+    float Mul1[4];
+    float Add2[4];
+    float Addu1[4];
+    float Mulu1[4];
+    float UvMul[4];
+    float v2DMul[4];
+    float v2DAdd[4];
+    Water2DEffect_* p;
+    float Pos0[4];
+    float Pos1[4];
+    float Pos2[4];
+    float Pos3[4];
+    float Pos4[4];
+    float Pos0u[4];
+    float Pos1u[4];
+    float Pos2u[4];
+    float Pos3u[4];
+    float Pos4u[4];
+    float SX[4];
+    float SY[4];
+    float fSizeX;
+    float fSizeY;
+    float cos1;
+    float sin1;
+    float ratio;
+    float fZVal;
+
+    ADC = 0x8000;
+
+    costable = AGO2_g_pfCosTable;
+
+    X1 = GLIPS2_WaterMin[0];
+    X2 = GLIPS2_WaterMax[0];
+    Y1 = GLIPS2_WaterMin[1];
+    Y2 = GLIPS2_WaterMax[1];
+    ZZ = GLIPS2_WaterMin[2];
+
+    if (GLIPS2_g_NbWater2DEffects)
+    {
+        *(int*)&fADC = ADC;
+
+        pV = WaterFXSecondPassVtx[WaterFrame];
+        pV = (float (*)[4])((unsigned int)pV | 0x30000000);
+        pC = (float (*)[4])((unsigned int)WaterFXSecondPassColor[WaterFrame] | 0x30000000);
+
+        NbTri = 0;
+
+        qwordcZero.u64Data[1] = 0; qwordcZero.u64Data[0] = 0;
+
+        uMul = (float)(g_stBufferInfo.iScreenWidth * 16);
+        if (g_stBufferInfo.bPlainBufferMode)
+        {
+            vMul = (float)(g_stBufferInfo.iScreenHeight * 16);
+        }
+        else
+        {
+            vMul = (float)(g_stBufferInfo.iScreenHeight * 8);
+        }
+
+        PS2glHint(0xF40, (unsigned int)&myColorRange2[0]);
+        PS2glHint(0xF41, (unsigned int)&myColorRange2[0]);
+
+        VX1 = 16.0f * (g_PS2glContext.ViewPort[0] - 0.5f);
+        VX2 = 16.0f * (0.01f * g_PS2glContext.ViewPort[2]);
+        VY1 = 16.0f * (g_PS2glContext.ViewPort[1] - 0.5f);
+        VY2 = 16.0f * (0.01f * g_PS2glContext.ViewPort[3]);
+
+        GLI_vMulMatrixByNegVect((float*)a16_fWorldMatrix, (float*)(*(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD + 0x20));
+        a16_fWorldMatrix[3][3] = 1.0f;
+        GLI_g_ProjectionMode = 11;
+        GLI_vInitGLProjectionMatrix();
+
+        PS2glGetFloatv(0xBA7, a16_fProjectionMatrix[0]);
+
+        PS2glMatrixMode(0x1700);
+        PS2glLoadMatrixf((float*)a16_fWorldMatrix);
+
+        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.eClippingFunction = 3;
+        PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x44, 0);
+        PS2glDepthMask(0);
+        PS2glColorMask(0, 0, 0, 1);
+
+        g_PS2glContext.nLightBits &= ~0x400;
+
+        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        PS2glClear(0x4000);
+        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+
+        PS2glBegin(5);
+
+        PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
+        PS2glVertex4f(X1, Y1, ZZ, fADC);
+        PS2glVertex4f(X2, Y1, ZZ, fADC);
+        PS2glVertex4f(X2, Y2, ZZ, 1.0f);
+
+        PS2glVertex4f(X1, Y1, ZZ, fADC);
+        PS2glVertex4f(X2, Y2, ZZ, fADC);
+        PS2glVertex4f(X1, Y2, ZZ, 1.0f);
+
+        PS2glEnd();
+
+        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
+        AE_Begin();
+        impPS2glColorMask(1, 1, 1, 1);
+        AE_SetTexture(0);
+        AE_SetDrawTarget(2);
+        AE_SetGS(0, 2, 2, 2, 0x80);
+        AE_DrawWindowWithoutOptimization(0.0f, 0.0f, 100.0f, 100.0f, 0.5f, 0.5f, 0.5f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f);
+
+        impPS2glColorMask(1, 1, 1, 0);
+        AE_SetTexture(2);
+        AE_SetDrawTarget(0);
+        AE_SetGS(0, 1, 0, 1, 0x80);
+
+        AE_PrepareMatrixEffect();
+
+        GsFlushBuffer();
+
+        *(int*)0x70000000 = g_gsContext.iBufCount; *(anon_3**)0x70000008 = g_gsContext.pCurTag; *(anon_1**)0x70000004 = g_gsContext.pqCurrent; *(signed char*)0x7000000c = g_gsContext.iRegs;
+
+        Add1[0] = 1.0f;
+        Add1[1] = 0.0f;
+        Add1[2] = 1.0f;
+        Add1[3] = 0.0f;
+
+        Mul1[0] = 50.0f;
+        Mul1[1] = -50.0f;
+        Mul1[2] = 0.5f * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]);
+        Mul1[3] = 1.0f;
+
+        Add2[0] = 0.0f;
+        Add2[1] = 50.0f;
+        Add2[2] = g_PS2glContext.DepthRange[0];
+        Add2[3] = 0.0f;
+
+        Mulu1[0] = 0.5f;
+        Mulu1[1] = -0.5f;
+        Mulu1[2] = 0.0f;
+        Mulu1[3] = 0.0f;
+
+        Addu1[0] = 0.5f;
+        Addu1[1] = 0.5f;
+        Addu1[2] = 0.0f;
+        Addu1[3] = 0.0f;
+
+        UvMul[0] = uMul;
+        UvMul[1] = vMul;
+        UvMul[2] = 0.0f;
+        UvMul[3] = 0.0f;
+
+        v2DMul[0] = VX2;
+        v2DMul[1] = -VY2;
+        v2DMul[2] = 1.0f;
+        v2DMul[3] = 1.0f;
+
+        v2DAdd[0] = VX1;
+        v2DAdd[1] = VY1 + 100.0f * VY2;
+        v2DAdd[2] = 0.0f;
+        v2DAdd[3] = 0.0f;
+
+        {
+            float* pa16_fWorldMatrix = (float*)a16_fWorldMatrix;
+            float* pa16_fProjectionMatrix = (float*)a16_fProjectionMatrix;
+            float* pAdd1 = Add1;
+            float* pMul1 = Mul1;
+            float* pAdd2 = Add2;
+            float* pMulu1 = Mulu1;
+            float* pAddu1 = Addu1;
+            float* pUvMul = UvMul;
+            float* pv2DMul = v2DMul;
+            float* pv2DAdd = v2DAdd;
+            asm
+            {
+                lqc2 $vf26, 0x0(pa16_fWorldMatrix)
+                lqc2 $vf27, 0x10(pa16_fWorldMatrix)
+                lqc2 $vf28, 0x20(pa16_fWorldMatrix)
+                lqc2 $vf29, 0x30(pa16_fWorldMatrix)
+                lqc2 $vf22, 0x0(pa16_fProjectionMatrix)
+                lqc2 $vf23, 0x10(pa16_fProjectionMatrix)
+                lqc2 $vf24, 0x20(pa16_fProjectionMatrix)
+                lqc2 $vf25, 0x30(pa16_fProjectionMatrix)
+                lqc2 $vf19, 0x0(pAdd1)
+                lqc2 $vf20, 0x0(pMul1)
+                lqc2 $vf21, 0x0(pAdd2)
+                lqc2 $vf17, 0x0(pMulu1)
+                lqc2 $vf18, 0x0(pAddu1)
+                lqc2 $vf30, 0x0(pUvMul)
+                lqc2 $vf15, 0x0(pv2DMul)
+                lqc2 $vf16, 0x0(pv2DAdd)
+            }
+        }
+
+        ((anon_1*)0x700000c0)->u64Data[1] = 0; ((anon_1*)0x700000c0)->u64Data[0] = 0;
+        ((anon_1*)0x700000d0)->u64Data[1] = 0; ((anon_1*)0x700000d0)->u64Data[0] = 0;
+        ((anon_1*)0x700000b0)->u64Data[1] = 0; ((anon_1*)0x700000b0)->u64Data[0] = 0;
+
+        ((anon_1*)0x700000b0)->ubData[8] = 1;
+        ((anon_1*)0x700000d0)->ubData[8] = 3;
+        ((anon_1*)0x700000c0)->ubData[8] = 5;
+
+        for (i = 0; i < GLIPS2_g_NbWater2DEffects; i++)
+        {
+            p = &GLIPS2_g_Water2DEffects[i];
+
+            if (p->fAlpha > 0.1f)
+            {
+                fSizeX = p->fSizeX;
+                fSizeY = p->fSizeY;
+
+                {
+                    float* pPos0 = Pos0;
+                    float* pPos1 = Pos1;
+                    float* pPos2 = Pos2;
+                    float* pPos3 = Pos3;
+                    float* pPos4 = Pos4;
+                    float* pPos0u = Pos0u;
+                    float* pPos1u = Pos1u;
+                    float* pPos2u = Pos2u;
+                    float* pPos3u = Pos3u;
+                    float* pPos4u = Pos4u;
+                    asm
+                    {
+                        lqc2 $vf8, 0x0(p)
+                        vmulax.xyzw $ACC, $vf26, $vf8x
+                        vmadday.xyzw $ACC, $vf27, $vf8y
+                        vmaddaz.xyzw $ACC, $vf28, $vf8z
+                        vmaddw.xyzw $vf9, $vf29, $vf8w
+                        sqc2 $vf9, 0x0(pPos0)
+                        sqc2 $vf9, 0x0(pPos1)
+                        sqc2 $vf9, 0x0(pPos2)
+                        sqc2 $vf9, 0x0(pPos3)
+                        sqc2 $vf9, 0x0(pPos4)
+                        sqc2 $vf9, 0x0(pPos0u)
+                        sqc2 $vf9, 0x0(pPos1u)
+                        sqc2 $vf9, 0x0(pPos2u)
+                        sqc2 $vf9, 0x0(pPos3u)
+                        sqc2 $vf9, 0x0(pPos4u)
+                    }
+                }
+
+                cos1 = costable[((int)(81.487328f * (g_ffFrameTime * p->fAngleSpeed))) & 0x1FF];
+                sin1 = costable[(((int)(81.487328f * (g_ffFrameTime * p->fAngleSpeed))) + 0x80) & 0x1FF];
+
+                SX[0] = fSizeX * cos1;
+                SX[1] = fSizeX * sin1;
+                SX[2] = SX[3] = 0.0f;
+
+                SY[0] = fSizeY * sin1;
+                SY[1] = -fSizeY * cos1;
+                SY[2] = SY[3] = 0.0f;
+
+                {
+                    float* pSX = SX;
+                    float* pSY = SY;
+                    float* pPos1 = Pos1;
+                    float* pPos2 = Pos2;
+                    float* pPos3 = Pos3;
+                    float* pPos4 = Pos4;
+                    asm
+                    {
+                        lqc2 $vf1, 0x0(pSX)
+                        lqc2 $vf2, 0x0(pSY)
+                        lqc2 $vf3, 0x0(pPos1)
+                        lqc2 $vf4, 0x0(pPos2)
+                        lqc2 $vf5, 0x0(pPos3)
+                        lqc2 $vf6, 0x0(pPos4)
+                        vmulax.xyzw $ACC, $vf26, $vf1x
+                        vmadday.xyzw $ACC, $vf27, $vf1y
+                        vmaddaz.xyzw $ACC, $vf28, $vf1z
+                        vmaddw.xyzw $vf1, $vf29, $vf1w
+                        vmulax.xyzw $ACC, $vf26, $vf2x
+                        vmadday.xyzw $ACC, $vf27, $vf2y
+                        vmaddaz.xyzw $ACC, $vf28, $vf2z
+                        vmaddw.xyzw $vf2, $vf29, $vf2w
+                        vsub.xyzw $vf3, $vf3, $vf1
+                        vsub.xyzw $vf3, $vf3, $vf2
+                        vadd.xyzw $vf4, $vf4, $vf1
+                        vsub.xyzw $vf4, $vf4, $vf2
+                        vadd.xyzw $vf5, $vf5, $vf1
+                        vadd.xyzw $vf5, $vf5, $vf2
+                        vsub.xyzw $vf6, $vf6, $vf1
+                        vadd.xyzw $vf6, $vf6, $vf2
+                        sqc2 $vf3, 0x0(pPos1)
+                        sqc2 $vf4, 0x0(pPos2)
+                        sqc2 $vf5, 0x0(pPos3)
+                        sqc2 $vf6, 0x0(pPos4)
+                    }
+                }
+
+                if (p->Type != 2)
+                {
+                    {
+                        float* pPos0 = Pos0;
+                        float* pColor0 = Color0;
+                        float* pColor1 = Color1;
+                        asm
+                        {
+                            lqc2 $vf1, 0x0(pPos0)
+                            lqc2 $vf7, 0x0(pColor0)
+                            lqc2 $vf8, 0x0(pColor1)
+
+                            sqc2 $vf3, 0x0(pV)
+                            sw ADC, 0xc(pV)
+                            sqc2 $vf4, 0x10(pV)
+                            sw ADC, 0x1c(pV)
+                            sqc2 $vf1, 0x20(pV)
+                            sqc2 $vf5, 0x30(pV)
+                            sqc2 $vf6, 0x40(pV)
+                            sqc2 $vf3, 0x50(pV)
+                            sw ADC, 0x5c(pV)
+                            sqc2 $vf1, 0x60(pV)
+
+                            sqc2 $vf7, 0x0(pC)
+                            sqc2 $vf7, 0x10(pC)
+                            sqc2 $vf8, 0x20(pC)
+                            sqc2 $vf7, 0x30(pC)
+                            sqc2 $vf7, 0x40(pC)
+                            sqc2 $vf7, 0x50(pC)
+                            sqc2 $vf8, 0x60(pC)
+                        }
+                    }
+
+                    NbTri += 7;
+                    pV += 7;
+                    pC += 7;
+                }
+
+                if (p->fAlpha == 1.0f)
+                {
+                    fZVal = -(Pos0[2] - (-3.0f));
+                    if (fZVal < 8.0f)
+                    {
+                        ratio = 0.0f;
+                    }
+                    else
+                    {
+                        if (fZVal > 60.0f)
+                            fZVal = 60.0f;
+                        ratio = 0.0125f * (fZVal - 8.0f);
+                    }
+
+                    ratio = (1.0f + ratio) * p->fSizeMultiplier - 1.0f;
+
+                    fSizeX *= (1.0f + ratio);
+                    fSizeY *= (1.0f + ratio);
+
+                    SX[0] = fSizeX * cos1;
+                    SX[1] = fSizeX * sin1;
+                    SX[2] = SX[3] = 0.0f;
+
+                    SY[0] = fSizeY * sin1;
+                    SY[1] = -fSizeY * cos1;
+                    SY[2] = SY[3] = 0.0f;
+
+                    {
+                        float* pSX = SX;
+                        float* pSY = SY;
+                        float* pPos1u = Pos1u;
+                        float* pPos2u = Pos2u;
+                        float* pPos3u = Pos3u;
+                        float* pPos4u = Pos4u;
+                        asm
+                        {
+                            lqc2 $vf1, 0x0(pSX)
+                            lqc2 $vf2, 0x0(pSY)
+                            lqc2 $vf3, 0x0(pPos1u)
+                            lqc2 $vf4, 0x0(pPos2u)
+                            lqc2 $vf5, 0x0(pPos3u)
+                            lqc2 $vf6, 0x0(pPos4u)
+                            vmulax.xyzw $ACC, $vf26, $vf1x
+                            vmadday.xyzw $ACC, $vf27, $vf1y
+                            vmaddaz.xyzw $ACC, $vf28, $vf1z
+                            vmaddw.xyzw $vf1, $vf29, $vf1w
+                            vmulax.xyzw $ACC, $vf26, $vf2x
+                            vmadday.xyzw $ACC, $vf27, $vf2y
+                            vmaddaz.xyzw $ACC, $vf28, $vf2z
+                            vmaddw.xyzw $vf2, $vf29, $vf2w
+                            vsub.xyzw $vf3, $vf3, $vf1
+                            vsub.xyzw $vf3, $vf3, $vf2
+                            vadd.xyzw $vf4, $vf4, $vf1
+                            vsub.xyzw $vf4, $vf4, $vf2
+                            vadd.xyzw $vf5, $vf5, $vf1
+                            vadd.xyzw $vf5, $vf5, $vf2
+                            vsub.xyzw $vf6, $vf6, $vf1
+                            vadd.xyzw $vf6, $vf6, $vf2
+                            sqc2 $vf3, 0x0(pPos1u)
+                            sqc2 $vf4, 0x0(pPos2u)
+                            sqc2 $vf5, 0x0(pPos3u)
+                            sqc2 $vf6, 0x0(pPos4u)
+                        }
+                    }
+
+                    if (p->Type == 2)
+                    {
+                        C12[3] = 128.0f * p->fAlpha;
+
+                        GLIPS2_Water2D_DisplayTriangle(Pos0, Pos1, Pos2, Pos0u, Pos1u, Pos2u, C12, C02, C02);
+                        GLIPS2_Water2D_DisplayTriangle(Pos0, Pos2, Pos3, Pos0u, Pos2u, Pos3u, C12, C02, C02);
+                        GLIPS2_Water2D_DisplayTriangle(Pos0, Pos3, Pos4, Pos0u, Pos3u, Pos4u, C12, C02, C02);
+                        GLIPS2_Water2D_DisplayTriangle(Pos0, Pos4, Pos1, Pos0u, Pos4u, Pos1u, C12, C02, C02);
+                    }
+                    else
+                    {
+                        C1[3] = 128.0f * p->fAlpha;
+
+                        GLIPS2_Water2D_DisplayTriangle(Pos0, Pos1, Pos2, Pos0u, Pos1u, Pos2u, C1, C0, C0);
+                        GLIPS2_Water2D_DisplayTriangle(Pos0, Pos2, Pos3, Pos0u, Pos2u, Pos3u, C1, C0, C0);
+                        GLIPS2_Water2D_DisplayTriangle(Pos0, Pos3, Pos4, Pos0u, Pos3u, Pos4u, C1, C0, C0);
+                        GLIPS2_Water2D_DisplayTriangle(Pos0, Pos4, Pos1, Pos0u, Pos4u, Pos1u, C1, C0, C0);
+                    }
+                }
+            }
+        }
+
+        g_gsContext.iBufCount = *(int*)0x70000000; g_gsContext.pCurTag = *(anon_3**)0x70000008; g_gsContext.pqCurrent = *(anon_1**)0x70000004; g_gsContext.iRegs = *(signed char*)0x7000000c;
+
+        AE_EndMatrixEffect();
+
+        if (g_BlurPool)
+        {
+            AE_End();
+
+            g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+            PS2glColorMask(1, 1, 1, 0);
+            PS2glDepthMask(0);
+
+            AE_Begin();
+            impPS2glColorMask(1, 1, 1, 0);
+            AE_SetTexture(0);
+            AE_SetDrawTarget(0);
+            AE_SetGS(0, 1, 0, 1, 0x40);
+            AE_DrawWindowWithoutOptimization(0.0f, 0.66964287f, 100.0f, 100.66964f, 0.5f, 0.5f, 0.5f, 0.12f, 0.0f, 0.0f, 1.0f, 1.0f);
+            AE_DrawWindowWithoutOptimization(0.0f, 0.66964287f, 100.0f, 100.66964f, 0.5f, 0.5f, 0.5f, 0.12f, 0.0f, 0.0f, 1.0f, 1.0f);
+        }
+
+        AE_End();
+
+        PS2glHint(0xF40, (unsigned int)&myColorRange[0]);
+        PS2glHint(0xF41, (unsigned int)&myColorRange[0]);
+
+        GLI_g_ProjectionMode = 11;
+        GLI_vInitGLProjectionMatrix();
+
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glDepthMask(0);
+        PS2glMatrixMode(0x1700);
+        PS2glLoadIdentity();
+
+        PS2glColorMask(1, 1, 1, 0);
+
+        PS2glColorPointer(NbTri, 0x1406, -2, (unsigned char*)WaterFXSecondPassColor[WaterFrame]);
+        PS2glTexCoordPointer(NbTri, 0x1406, -2, (unsigned char*)WaterFXSecondPassVtx[WaterFrame]);
+        PS2glVertexPointer(NbTri, 0x1406, -2, (unsigned char*)WaterFXSecondPassVtx[WaterFrame]);
+
+        g_PS2glContext.nLightBits &= ~0x400;
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x49, 0);
+        g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+        PS2glDepthMask(0);
+
+        PS2glDrawArrays(5, 0, NbTri);
+
+        GLIPS2_g_NbWater2DEffects = 0;
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 5056–5056 */

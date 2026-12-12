@@ -4592,16 +4592,14 @@ tdstNodeInterpret_* CAM_fn_p_stActivate(HIE_tdstSuperObject_* p_SuperObjPerso, t
  */
 tdstNodeInterpret_* CAM_fn_p_stAssociateViewport(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    tdstGetSetParam_ stValue;
-    int lViewport;
-    int lDeactived;
-    tdstCineinfo_* hNewCineInfo;
-    tdstCineinfo_* hOldCineInfo;
+    tdstCineinfo_* hNewCineInfo = NULL;
+    tdstCineinfo_* hOldCineInfo = NULL;
     HIE_tdstSuperObject_* hNewCamera;
     HIE_tdstSuperObject_* hOldCamera;
+    int lDeactived;
+    int lViewport;
+    tdstGetSetParam_ stValue;
 
-    hNewCineInfo = NULL;
-    hOldCineInfo = NULL;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     lViewport = stValue.uDummy.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -5073,11 +5071,12 @@ tdstNodeInterpret_* CAM_fn_p_stShowInfo(HIE_tdstSuperObject_* p_SuperObjPerso, t
  */
 tdstNodeInterpret_* CAM_fn_p_stChangeConstants(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    tdstGetSetParam_ stValue;
-    float xVal;
-    int lMode;
-    HIE_tdstSuperObject_* hCamera;
     tdstCineinfo_* hCineInfo;
+    HIE_tdstSuperObject_* hCamera;
+    int lMode;
+    float xVal;
+    tdstGetSetParam_ stValue;
+    int iValue;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator((p_stTree - 1)->uDummy.uId.eProcedureId), p_SuperObjPerso, &hCamera);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -5086,47 +5085,56 @@ tdstNodeInterpret_* CAM_fn_p_stChangeConstants(HIE_tdstSuperObject_* p_SuperObjP
     xVal = stValue.uDummy.uParam.xValue;
     if (lMode == 0x27)
     {
-        int lValue = (int)xVal;
-        short wValue = (short)lValue;
         hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
-        if (wValue & 2)
+        iValue = (int)xVal;
+        if ((short)iValue & 2)
         {
             hCineInfo->ucVolIAFlags &= ~1;
-            CAM_g_stCameraConstants.wFlags &= ~wValue;
+            CAM_g_stCameraConstants.wFlags &= ~((short)iValue);
+            return p_stTree;
         }
         else
         {
-            CAM_g_stCameraConstants.wFlags |= lValue;
+            CAM_g_stCameraConstants.wFlags |= iValue;
+            return p_stTree;
         }
     }
-    else if (lMode < 0x11)
+    if (lMode < 0x11)
     {
         ((float*)&CAM_g_stCameraConstants)[lMode - 1] = xVal;
+        return p_stTree;
     }
-    else if (lMode < 0x17)
+    if (lMode < 0x17)
     {
-        ((short*)&CAM_g_stCameraConstants.xNumRayCameraCanGo)[lMode - 0x11] = (short)(int)xVal;
+        iValue = (int)xVal;
+        ((short*)&CAM_g_stCameraConstants.xNumRayCameraCanGo)[lMode - 0x11] = (short)iValue;
+        return p_stTree;
     }
-    else if (lMode < 0x1e)
+    if (lMode < 0x1e)
     {
         return p_stTree;
     }
-    else if (lMode < 0x27)
+    if (lMode < 0x27)
     {
         ((float*)&CAM_g_stCameraConstants.xDynSpeed_LinearFactNorm)[lMode - 0x1e] = xVal;
+        return p_stTree;
     }
-    else if (lMode == 0x28)
+    if (lMode == 0x28)
     {
-        { int lV = (int)xVal; lV = ~lV; CAM_g_stCameraConstants.wFlags &= lV; }
+        iValue = (int)xVal;
+        CAM_g_stCameraConstants.wFlags &= ~((short)iValue);
+        return p_stTree;
     }
-    else if (lMode < 0x2c)
+    if (lMode < 0x2c)
     {
         ((float*)&CAM_g_stCameraConstants.xBaseCutAngle)[lMode - 0x29] = xVal;
+        return p_stTree;
     }
-    else if (lMode == 0x2c)
+    if (lMode == 0x2c)
     {
         hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
-        hCineInfo->bCanDoBestPos = (xVal != 0.0f) ? 1 : 0;
+        hCineInfo->bCanDoBestPos = xVal ? 1 : 0;
+        return p_stTree;
     }
     return p_stTree;
 }

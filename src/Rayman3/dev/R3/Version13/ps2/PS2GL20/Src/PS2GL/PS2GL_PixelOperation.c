@@ -2254,24 +2254,293 @@ void PS2glClearLastBits(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+struct tagDrawBufferVector4 { float f[4]; } __attribute__((aligned(16)));
+void PS2glSetInteger(unsigned int pname, int param);
+void PS2glViewOrg(float xOrg, float yOrg);
+void impPS2glViewport(int x, int y, int width, int height);
+void impPS2glDepthRange(double zNear, double zFar);
+void impPS2glDepthMask(unsigned char flag);
+void internalFullScreenQuad(unsigned int mask, float R, float G, float B, float A, float u1, float v1, float u2, float v2, unsigned char bBlend);
+
 void impPS2glDrawBuffer(unsigned int mode)
 {
-    float iOldA;
-    float iOldB;
-    float iOldG;
-    float iOldR;
-    anon_3 qOldAlpha;
+    static int iOldPSM;
+    static int iOldAux1PSM;
+    static int iOldColorClamp;
+    static int iOldZPSM;
+    static unsigned char iOldDepthFlag;
+    static float fOldDepthRange[2];
+    static float fOldViewOrg[2];
+    static float vOldViewPort[4];
+    unsigned int iOldMask = 0;
     anon_3 qword;
-    unsigned int iOldMask;
-    float fOldViewOrg[2];
-    float vOldViewPort[4];
-    float fOldDepthRange[2];
-    int iOldZPSM;
-    int iOldAux1PSM;
-    int iOldColorClamp;
-    unsigned char iOldDepthFlag;
-    int iOldPSM;
-    /* TODO: decompile from asm/... */
+    anon_3 qOldAlpha;
+    float iOldR = 0.0f, iOldG = 0.0f, iOldB = 0.0f, iOldA = 0.0f;
+
+    switch (mode)
+    {
+        case 0x409:
+            if (g_PS2glContext.eDrawBuffer == 0x40A)
+            {
+                g_gsContext.FRAME_1.FBW = g_stBufferInfo.iScreenWidth >> 6; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.XYOFFSET_1.OFX = g_stDoubleBuf.draw01.xyoffset1.OFX; g_gsContext.ModFlgs.XYOFFSET_1_Modified = 1;
+                g_gsContext.XYOFFSET_1.OFY = g_stDoubleBuf.draw01.xyoffset1.OFY; g_gsContext.ModFlgs.XYOFFSET_1_Modified = 1;
+                g_gsContext.ZBUF_1.ZBP = g_PS2glContext.iDepthBuffer >> 5; g_gsContext.ModFlgs.ZBUF_1_Modified = 1;
+                g_gsContext.ZBUF_1.PSM = iOldZPSM; g_gsContext.ModFlgs.ZBUF_1_Modified = 1;
+
+                qword.u64Data[0] = 0;
+                qword.ubData[8] = 8; GsSendData(0xE, &qword);
+
+                if (g_stBufferInfo.iDepthBufferDepth != 16)
+                {
+                    PS2glSetInteger(0x422, g_stBufferInfo.iDepthBufferDepth == 24 ? 24 : 16);
+                    g_PS2glContext.DepthRange[0] = fOldDepthRange[0];
+                    g_PS2glContext.DepthRange[1] = fOldDepthRange[1];
+                }
+
+                *(struct tagDrawBufferVector4*)g_PS2glContext.ViewPort = *(struct tagDrawBufferVector4*)vOldViewPort;
+                g_PS2glContext.ViewOrg[0] = fOldViewOrg[0];
+                g_PS2glContext.ViewOrg[1] = fOldViewOrg[1];
+                g_PS2glContext.bMatrixChanged = 1;
+
+                g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+                GsUpdate();
+            }
+
+            if (g_PS2glContext.eDrawBuffer != 0x409)
+            {
+                g_PS2glContext.eDrawBuffer = mode;
+
+                if (g_stBufferInfo.iAuxBufferSize)
+                    PS2glFreeTexBlockSafe(0, g_stBufferInfo.iAuxBufferSize);
+                iOldColorClamp = g_gsContext.COLCLAMP.CLAMP;
+                iOldMask = g_gsContext.FRAME_1.FBMSK;
+                g_gsContext.FRAME_1.FBMSK = 0; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                iOldPSM = g_gsContext.FRAME_1.PSM;
+                g_gsContext.FRAME_1.FBP = g_stBufferInfo.iAuxBufferBase; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = g_stBufferInfo.iAuxBufferPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+
+                if (!(g_PS2glContext.usDontUpdateBits & 8))
+                {
+                    GsUpdate();
+                    impPS2glClear(0x4000);
+                    iOldDepthFlag = g_PS2glContext.eDepthWriteMask;
+                    impPS2glDepthMask(0);
+                    g_gsContext.FRAME_1.FBMSK = iOldMask; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                }
+
+                g_gsContext.COLCLAMP.CLAMP = 0; g_gsContext.ModFlgs.COLCLAMP_Modified = 1;
+                GsUpdate();
+            }
+            break;
+
+        case 0x40A:
+            if (g_PS2glContext.eDrawBuffer != 0x40A && g_stBufferInfo.iSecondBufferBase)
+            {
+                g_PS2glContext.eDrawBuffer = mode;
+
+                if (g_PS2glContext.usDontUpdateBits & 0x10)
+                    break;
+
+                if (g_PS2glContext.eDrawBuffer != 0x409)
+                {
+                    iOldAux1PSM = g_gsContext.FRAME_1.PSM;
+                    iOldZPSM = g_gsContext.ZBUF_1.PSM;
+                }
+                else
+                {
+                    g_gsContext.COLCLAMP.CLAMP = 1; g_gsContext.ModFlgs.COLCLAMP_Modified = 1;
+                    iOldMask = g_gsContext.FRAME_1.FBMSK;
+                    g_gsContext.FRAME_1.FBMSK = 0x80808080; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                    iOldR = g_PS2glContext.vColorClearValue[0];
+                    iOldG = g_PS2glContext.vColorClearValue[1];
+                    iOldB = g_PS2glContext.vColorClearValue[2];
+                    iOldA = g_PS2glContext.vColorClearValue[3];
+                    impPS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GsUpdate();
+                    impPS2glClear(0x4000);
+                    g_gsContext.FRAME_1.FBMSK = 0; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                }
+
+                g_gsContext.FRAME_1.FBP = g_stBufferInfo.iSecondBufferBase; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.FBW = g_stBufferInfo.iSecondBufferWidth >> 6; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = g_stBufferInfo.iSecondBufferPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.XYOFFSET_1.OFX = (0x800 - (g_stBufferInfo.iSecondBufferWidth >> 1)) << 4; g_gsContext.ModFlgs.XYOFFSET_1_Modified = 1;
+                g_gsContext.XYOFFSET_1.OFY = (0x800 - (g_stBufferInfo.iSecondBufferHeight >> 1)) << 4; g_gsContext.ModFlgs.XYOFFSET_1_Modified = 1;
+                g_gsContext.ZBUF_1.ZBP = g_stBufferInfo.iSecondBufferZBase; g_gsContext.ModFlgs.ZBUF_1_Modified = 1;
+                g_gsContext.ZBUF_1.PSM = g_stBufferInfo.iSecondBufferZPSM; g_gsContext.ModFlgs.ZBUF_1_Modified = 1;
+
+                ((anon_35*)&qword)->SCAX0 = 0;
+                ((anon_35*)&qword)->SCAX1 = 0x800 - (g_stBufferInfo.iSecondBufferWidth >> 1);
+                ((anon_35*)&qword)->SCAY0 = 0;
+                ((anon_35*)&qword)->SCAY1 = 0x800 - (g_stBufferInfo.iSecondBufferHeight >> 1);
+                qword.ubData[8] = 0x40; GsSendData(0xE, &qword);
+
+                if (g_stBufferInfo.iDepthBufferDepth != 16)
+                {
+                    fOldDepthRange[0] = g_PS2glContext.DepthRange[0];
+                    fOldDepthRange[1] = g_PS2glContext.DepthRange[1];
+                    PS2glSetInteger(0x422, 16);
+                    impPS2glDepthRange(0.0, 1.0);
+                }
+
+                fOldViewOrg[0] = g_PS2glContext.ViewOrg[0];
+                fOldViewOrg[1] = g_PS2glContext.ViewOrg[1];
+                *(struct tagDrawBufferVector4*)vOldViewPort = *(struct tagDrawBufferVector4*)g_PS2glContext.ViewPort;
+                PS2glViewOrg((float)(0x800 - (g_stBufferInfo.iSecondBufferWidth >> 1)), (float)(0x800 - (g_stBufferInfo.iSecondBufferHeight >> 1)));
+                impPS2glViewport(0, 0, g_stBufferInfo.iSecondBufferWidth, g_PS2glContext.bFrameMode ? g_stBufferInfo.iSecondBufferHeight * 2 : g_stBufferInfo.iSecondBufferHeight);
+                g_PS2glContext.bMatrixChanged = 1;
+                GsUpdate();
+
+                if (g_PS2glContext.eDrawBuffer == 0x409)
+                {
+                    qOldAlpha = *(anon_3*)&g_gsContext.ALPHA_1;
+                    g_gsContext.ALPHA_1.A = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                    g_gsContext.ALPHA_1.B = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                    g_gsContext.ALPHA_1.C = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                    g_gsContext.ALPHA_1.D = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                    g_gsContext.ALPHA_1.FIX = 0x80; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                    qword.i64Data[0] = SCE_GS_SET_TEX0(g_stBufferInfo.iAuxBufferBase << 5, g_stBufferInfo.iScreenWidth >> 6, g_stBufferInfo.iAuxBufferPSM, 10, 9, 1, 0, 0, 0, 0, 0, 0);
+
+                    qword.ubData[8] = 6; GsSendData(0xE, &qword);
+                    qword.u64Data[0] = 0x60;
+                    qword.ubData[8] = 0x14; GsSendData(0xE, &qword);
+                    g_gsContext.FRAME_1.FBMSK = 0xFF000000; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                    g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
+
+                    internalFullScreenQuad(0x4000, g_PS2glContext.vacurColor[0][0], g_PS2glContext.vacurColor[0][1], g_PS2glContext.vacurColor[0][2], g_PS2glContext.vacurColor[0][3], 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 1);
+
+                    qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
+                    impPS2glDepthMask(iOldDepthFlag);
+                    g_PS2glContext.bTexCubeChanged = 1;
+                    g_PS2glContext.abTex2DChanged[0] = 1;
+                    g_PS2glContext.abTex1DChanged[0] = 1;
+
+                    g_PS2glContext.vColorClearValue[0] = iOldR;
+                    g_PS2glContext.vColorClearValue[1] = iOldG;
+                    g_PS2glContext.vColorClearValue[2] = iOldB;
+                    g_PS2glContext.vColorClearValue[3] = iOldA;
+                    g_gsContext.FRAME_1.FBMSK = iOldMask; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                    g_gsContext.COLCLAMP.CLAMP = iOldColorClamp; g_gsContext.ModFlgs.COLCLAMP_Modified = 1;
+                    GsUpdate();
+                }
+            }
+            break;
+
+        default:
+            if (g_PS2glContext.eDrawBuffer == 0x409)
+            {
+                g_PS2glContext.eDrawBuffer = mode;
+
+                if (!(g_PS2glContext.usDontUpdateBits & 8))
+                {
+                    g_gsContext.COLCLAMP.CLAMP = 1; g_gsContext.ModFlgs.COLCLAMP_Modified = 1;
+                    iOldMask = g_gsContext.FRAME_1.FBMSK;
+                    g_gsContext.FRAME_1.FBMSK = 0x80808080; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                    iOldR = g_PS2glContext.vColorClearValue[0];
+                    iOldG = g_PS2glContext.vColorClearValue[1];
+                    iOldB = g_PS2glContext.vColorClearValue[2];
+                    iOldA = g_PS2glContext.vColorClearValue[3];
+                    impPS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GsUpdate();
+                    impPS2glClear(0x4000);
+                    g_gsContext.FRAME_1.FBMSK = 0; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                }
+
+                g_gsContext.FRAME_1.FBP = g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+
+                qOldAlpha = *(anon_3*)&g_gsContext.ALPHA_1;
+                g_gsContext.ALPHA_1.A = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.B = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.C = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.D = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                g_gsContext.ALPHA_1.FIX = 0x80; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+                qword.i64Data[0] = SCE_GS_SET_TEX0(g_stBufferInfo.iAuxBufferBase << 5, g_stBufferInfo.iScreenWidth >> 6, g_stBufferInfo.iAuxBufferPSM, 10, 9, 1, 0, 0, 0, 0, 0, 0);
+
+                qword.ubData[8] = 6; GsSendData(0xE, &qword);
+                qword.u64Data[0] = 0x60;
+                qword.ubData[8] = 0x14; GsSendData(0xE, &qword);
+                g_gsContext.FRAME_1.FBMSK = 0xFF000000; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
+
+                internalFullScreenQuad(0x4000, g_PS2glContext.vacurColor[0][0], g_PS2glContext.vacurColor[0][1], g_PS2glContext.vacurColor[0][2], g_PS2glContext.vacurColor[0][3], 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 1);
+
+                qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
+                impPS2glDepthMask(iOldDepthFlag);
+                g_PS2glContext.bTexCubeChanged = 1;
+                g_PS2glContext.abTex2DChanged[0] = 1;
+                g_PS2glContext.abTex1DChanged[0] = 1;
+
+                g_PS2glContext.vColorClearValue[0] = iOldR;
+                g_PS2glContext.vColorClearValue[1] = iOldG;
+                g_PS2glContext.vColorClearValue[2] = iOldB;
+                g_PS2glContext.vColorClearValue[3] = iOldA;
+                g_gsContext.FRAME_1.FBMSK = iOldMask; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.COLCLAMP.CLAMP = iOldColorClamp; g_gsContext.ModFlgs.COLCLAMP_Modified = 1;
+                GsUpdate();
+            }
+            else if (g_PS2glContext.eDrawBuffer == 0x40A)
+            {
+                g_PS2glContext.eDrawBuffer = mode;
+
+                if (g_PS2glContext.usDontUpdateBits & 0x10)
+                {
+                    qword.i64Data[0] = SCE_GS_SET_TEX0(g_stBufferInfo.iSecondBufferBase << 5, g_stBufferInfo.iSecondBufferWidth >> 6, g_stBufferInfo.iSecondBufferPSM, g_stBufferInfo.iSecondBufferWidthPower, g_stBufferInfo.iSecondBufferHeightPower, 1, 0, 0, 0, 0, 0, 0);
+
+                    qword.ubData[8] = 6; GsSendData(0xE, &qword);
+                    qword.u64Data[0] = 0x60;
+                    qword.ubData[8] = 0x14; GsSendData(0xE, &qword);
+                    g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
+                    g_PS2glContext.bTexCubeChanged = 0;
+                    g_PS2glContext.abTex2DChanged[0] = 0;
+                    g_PS2glContext.abTex1DChanged[0] = 0;
+                    break;
+                }
+
+                g_gsContext.FRAME_1.FBP = g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.FBW = g_stBufferInfo.iScreenWidth >> 6; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.PSM = iOldAux1PSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.XYOFFSET_1.OFX = g_stDoubleBuf.draw01.xyoffset1.OFX; g_gsContext.ModFlgs.XYOFFSET_1_Modified = 1;
+                g_gsContext.XYOFFSET_1.OFY = g_stDoubleBuf.draw01.xyoffset1.OFY; g_gsContext.ModFlgs.XYOFFSET_1_Modified = 1;
+                g_gsContext.ZBUF_1.ZBP = g_PS2glContext.iDepthBuffer >> 5; g_gsContext.ModFlgs.ZBUF_1_Modified = 1;
+                g_gsContext.ZBUF_1.PSM = iOldZPSM; g_gsContext.ModFlgs.ZBUF_1_Modified = 1;
+
+                qword.u64Data[0] = 0;
+                qword.ubData[8] = 8; GsSendData(0xE, &qword);
+
+                qword.i64Data[0] = SCE_GS_SET_TEX0(g_stBufferInfo.iSecondBufferBase << 5, g_stBufferInfo.iSecondBufferWidth >> 6, g_stBufferInfo.iSecondBufferPSM, g_stBufferInfo.iSecondBufferWidthPower, g_stBufferInfo.iSecondBufferHeightPower, 1, 0, 0, 0, 0, 0, 0);
+
+                qword.ubData[8] = 6; GsSendData(0xE, &qword);
+                qword.u64Data[0] = 0x60;
+                qword.ubData[8] = 0x14; GsSendData(0xE, &qword);
+                g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
+
+                if (g_stBufferInfo.iDepthBufferDepth != 16)
+                {
+                    PS2glSetInteger(0x422, g_stBufferInfo.iDepthBufferDepth == 24 ? 24 : 16);
+                    g_PS2glContext.DepthRange[0] = fOldDepthRange[0];
+                    g_PS2glContext.DepthRange[1] = fOldDepthRange[1];
+                }
+
+                *(struct tagDrawBufferVector4*)g_PS2glContext.ViewPort = *(struct tagDrawBufferVector4*)vOldViewPort;
+                g_PS2glContext.ViewOrg[0] = fOldViewOrg[0];
+                g_PS2glContext.ViewOrg[1] = fOldViewOrg[1];
+                g_PS2glContext.bMatrixChanged = 1;
+
+                g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+                g_PS2glContext.bTexCubeChanged = 0;
+                g_PS2glContext.abTex2DChanged[0] = 0;
+                g_PS2glContext.abTex1DChanged[0] = 0;
+
+                GsUpdate();
+            }
+            else
+            {
+                g_PS2glContext.eDrawBuffer = mode;
+            }
+            break;
+    }
 }
 
 /* The debug record lists six parameters, but the retail body reads pixels from t2 (the seventh EABI
@@ -3997,13 +4266,7 @@ void impPS2glAccum(unsigned int op, float value)
                 g_gsContext.ALPHA_1.D = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
                 g_gsContext.ALPHA_1.FIX = (int)(80.0f * value); g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
 
-                /* The black quad's colour goes through a block-scoped local:
-                 * with literal 0.0f arguments MWCC hoists the zero loads above
-                 * the bPlainBufferMode test, which retail does not. */
-                {
-                    float fC = 0.0f;
-                    internalFullScreenQuad(0x4000, fC, fC, fC, fC, 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 3);
-                }
+                internalFullScreenQuad(0x4000, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 3);
 
                 qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
 

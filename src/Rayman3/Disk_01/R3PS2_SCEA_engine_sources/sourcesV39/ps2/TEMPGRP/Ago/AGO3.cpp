@@ -180,6 +180,7 @@ extern "C" void AGO2_MEM_FreeFromHandle(unsigned int Handle);
 
 struct C_Vector {
     float Vector[4]; /* +0x0 */
+    ~C_Vector(void) {}
 } __attribute__((aligned(16)));
 
 struct AGO3_Part {
@@ -194,6 +195,7 @@ struct AGO3_Part {
     virtual int Kill_Enabled(void);
     virtual void Process(void);
     virtual void Display(GLD_tdstViewportAttributes_* hVp);
+    void Init(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMat1);
 };
 
 struct MTH3D_tdstVector_ {
@@ -326,6 +328,7 @@ struct AGO3_LightExplosion : AGO3_Part {
     void Process(void);
     void Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, GLI_tdstMaterial_* pMat1, float fSize);
     void DesInit(void);
+    AGO3_LightExplosion(void);
 };
 
 struct AGO3_SBS_tdstSnowPart_ {
@@ -467,6 +470,7 @@ struct AGO3_CanRipple : AGO3_Part {
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
     void Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_* p_stDirection, GLI_tdstMaterial_* pMat1, float fStartStop);
+    AGO3_CanRipple(void);
 };
 
 struct AGO3_WEF_SpriteData {
@@ -492,6 +496,7 @@ struct AGO3_WaveEnvelopedFist : AGO3_Part {
     void Process(void);
     void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fColor);
     void DesInit(void);
+    AGO3_WaveEnvelopedFist(void);
 };
 
 union HIE_tduLinkedObject_ {
@@ -561,6 +566,7 @@ struct AGO3_FS_SpriteData {
     unsigned int a_ulType[6]; /* +0x1c4 */
     C_Vector a_stSpriteDirection[2]; /* +0x1e0 */
     unsigned int ulNbIntermediates; /* +0x200 */
+    AGO3_FS_SpriteData(void) {}
 };
 
 struct AGO3Smoke_InternalData_ {
@@ -572,6 +578,7 @@ struct AGO3Smoke_InternalData_ {
     float fSize; /* +0x2c */
     float fAnimationSpeed; /* +0x30 */
     float fCurrentAnimTime; /* +0x34 */
+    AGO3Smoke_InternalData_(void) {}
 };
 
 struct AGO3_Smoke : AGO3_Part {
@@ -618,6 +625,7 @@ struct AGO3_LinkChainComputing : AGO3_Part {
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
     void Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_* p_stEndingDirection, GLI_tdstMaterial_* pMat1, float fFist);
+    AGO3_LinkChainComputing(void);
 };
 
 struct AGO3_TFS_SpriteData {
@@ -629,6 +637,7 @@ struct AGO3_TFS_SpriteData {
     C_Vector a_stSpriteDirection[2]; /* +0x1e0 */
     unsigned int ulNbIntermediates; /* +0x200 */
     MTH3D_tdstVector_ a_stIntermediatePosition[5]; /* +0x204 */
+    AGO3_TFS_SpriteData(void) {}
 };
 
 struct tdstNodeCamera_ {
@@ -687,6 +696,8 @@ struct AGO3_Transition : AGO3_Part {
     static int m_hHandle;
     void DesInit(void);
     void Display(GLD_tdstViewportAttributes_* hVp);
+    AGO3_Transition(void);
+    void Init(void);
 };
 
 struct MTH3D_tdstMatrix_ {
@@ -740,6 +751,8 @@ struct AGO3_SwirlingBubbles : AGO3_Part {
     void Process(void);
     static int m_hHandle;
     void DesInit(void);
+    AGO3_SwirlingBubbles(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
 struct GEO_tdstGeometricObject_ {
@@ -824,6 +837,7 @@ struct AGO3_DigitalScoreDisplay : AGO3_Part {
     void DesInit(void);
     void SetSizes(float fContainerWidthPercentage);
     void Display(GLD_tdstViewportAttributes_* hVp);
+    AGO3_DigitalScoreDisplay(void);
 };
 
 struct SECT_tdstListOfSOSectorsInCollisionInteraction_ {
@@ -860,6 +874,7 @@ struct AGO3_SpriteDurationFade : AGO3_Part {
     float m_fInvFadeOutDurationAlpha; /* +0x54 */
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
 union _SND_tduRefEvt {
@@ -881,6 +896,7 @@ struct AGO3_SpriteZoom : AGO3_Part {
     float m_fCurrentSize; /* +0x44 */
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
 struct AGO3_SMUV_Scroll_ {
@@ -921,6 +937,7 @@ struct AGO3_WaveEnvelopedFist2 : AGO3_Part {
     /* The retail mangled name takes a direction too (debug lists 3 parameters). */
     void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fColor);
     void DesInit(void);
+    AGO3_WaveEnvelopedFist2(void);
 };
 
 struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn {
@@ -957,6 +974,7 @@ struct AGO3_GrowingUVAnimatedFireBall : AGO3_Part {
     float m_fAngleSpeed; /* +0x40 */
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
 struct tdstPLA_Hierarchy_ {
@@ -979,6 +997,8 @@ struct AGO3_OrientedTarget : AGO3_Part {
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
     void DesInit(void);
+    AGO3_OrientedTarget(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
 struct AGO3_BeamWithUVs : AGO3_Part {
@@ -988,6 +1008,7 @@ struct AGO3_BeamWithUVs : AGO3_Part {
     C_Vector m_Direction; /* +0x40 */
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fSize, float fRepetition);
 };
 
 struct GEO_tdstEdge_ {
@@ -1292,6 +1313,7 @@ struct AGO3_CustomRipple : AGO3_Part {
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
     void Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_* p_stDirection, GLI_tdstMaterial_* pMat1, float fStartStop);
+    AGO3_CustomRipple(void);
 };
 
 struct tdstSubAnimInUse_ {
@@ -1325,6 +1347,7 @@ struct AGO3_SpriteDurationFade2 : AGO3_Part {
     C_Vector m_BottomPos; /* +0x50 */
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
@@ -1399,6 +1422,7 @@ struct AGO3_GrowingUVAnimatedFireBallMoving : AGO3_Part {
     C_Vector m_Direction; /* +0x50 */
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
 struct AGO3_FistSmoke : AGO3_Part {
@@ -1413,6 +1437,7 @@ struct AGO3_FistSmoke : AGO3_Part {
     void Process(void);
     void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fForwardSpeed);
     void DesInit(void);
+    AGO3_FistSmoke(void);
 };
 
 struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
@@ -1487,6 +1512,7 @@ struct AGO3_SphericalRadiance : AGO3_Part {
     void DesInit(void);
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1);
 };
 
 struct tdstStandardGame_ {
@@ -1551,6 +1577,7 @@ struct AGO3_TurningFistSmoke : AGO3_Part {
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
     void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fForwardSpeed);
+    AGO3_TurningFistSmoke(void);
 };
 
 struct AGO3_ScrollMatUV : AGO3_Part {
@@ -1574,6 +1601,7 @@ struct AGO3_Target : AGO3_Part {
     float m_fOrientation; /* +0x34 */
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
+    void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
 struct AGO3_Snowboard_SnowEffect : AGO3_Part {
@@ -1606,6 +1634,7 @@ struct AGO3_Snowboard_SnowEffect : AGO3_Part {
     void Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, GLI_tdstMaterial_* pMat1, float fParameter);
     static int m_hHandle;
     void DesInit(void);
+    AGO3_Snowboard_SnowEffect(void);
 };
 
 struct CINE_Manager_ {
@@ -2730,7 +2759,9 @@ void AGO3_Smoke::Display(GLD_tdstViewportAttributes_* hVp)
         if (p->fTransparency > 0.0f)
         {
             GLI_vSetGlobalAlpha(p->fTransparency > 255.0f ? 255.0f : p->fTransparency);
-            GLI_vDrawWorldSpriteWithUVsOrientedOpt((MTH3D_tdstVector_*)&p->Position, m_pMat1, p->fSize, p->fSize, 0.0f, 1.0f, 1.0f, 0.0f, hVp, 1, p->fCurrentAngle);
+            u1 = v2 = 0.0f;
+            u2 = v1 = 1.0f;
+            GLI_vDrawWorldSpriteWithUVsOrientedOpt((MTH3D_tdstVector_*)&p->Position, m_pMat1, p->fSize, p->fSize, u1, v1, u2, v2, hVp, 1, p->fCurrentAngle);
         }
         p++;
     }
@@ -3715,13 +3746,7 @@ void AGO3_ShootSmoke::Display(GLD_tdstViewportAttributes_* hVp)
     float fAngle;
     float fRay;
     unsigned int i;
-    float* pY;
-    float* pZ;
-    float* pTable;
     int iAngle;
-    float fX;
-    float fY;
-    float fZ;
     fRayTime = m_fTime;
     if (fRayTime > 0.3f)
     {
@@ -3736,25 +3761,20 @@ void AGO3_ShootSmoke::Display(GLD_tdstViewportAttributes_* hVp)
     fAngle = 0.0f;
     for (i = 0; i < 14; i++)
     {
-        pTable = (float*)p_fCosTable;
-        pY = &stSpritePos.xY;
-        pZ = &stSpritePos.xZ;
+        float* pNoise = m_a_fXYNoise[i];
         iAngle = (int)(81.48733f * fAngle);
-        stSpritePos.xX = m_a_fXYNoise[i][0] + fRay * pTable[iAngle & 0x1ff];
-        *pY = m_a_fXYNoise[i][1];
-        *pZ = m_a_fXYNoise[i][2] + fRay * pTable[(iAngle + 0x80) & 0x1ff];
+        stSpritePos.xX = pNoise[0] + fRay * ((float*)p_fCosTable)[iAngle & 0x1ff];
+        stSpritePos.xY = pNoise[1];
+        stSpritePos.xZ = pNoise[2] + fRay * ((float*)p_fCosTable)[(iAngle + 0x80) & 0x1ff];
         ((int*)&Vtmp)[0] = ((int*)&stSpritePos)[0];
         ((int*)&Vtmp)[1] = ((int*)&stSpritePos)[1];
         ((int*)&Vtmp)[2] = ((int*)&stSpritePos)[2];
-        fX = Vtmp.xX;
-        fY = Vtmp.xY;
-        fZ = Vtmp.xZ;
-        stSpritePos.xX = AGO3_M_xDot3(m_stAxes.stCol_0.xX, fX, m_stAxes.stCol_1.xX, fY, m_stAxes.stCol_2.xX, fZ);
-        *pY = AGO3_M_xDot3(m_stAxes.stCol_0.xY, fX, m_stAxes.stCol_1.xY, fY, m_stAxes.stCol_2.xY, fZ);
-        *pZ = AGO3_M_xDot3(m_stAxes.stCol_0.xZ, fX, m_stAxes.stCol_1.xZ, fY, m_stAxes.stCol_2.xZ, fZ);
+        stSpritePos.xX = AGO3_M_xDot3(m_stAxes.stCol_0.xX, Vtmp.xX, m_stAxes.stCol_1.xX, Vtmp.xY, m_stAxes.stCol_2.xX, Vtmp.xZ);
+        stSpritePos.xY = AGO3_M_xDot3(m_stAxes.stCol_0.xY, Vtmp.xX, m_stAxes.stCol_1.xY, Vtmp.xY, m_stAxes.stCol_2.xY, Vtmp.xZ);
+        stSpritePos.xZ = AGO3_M_xDot3(m_stAxes.stCol_0.xZ, Vtmp.xX, m_stAxes.stCol_1.xZ, Vtmp.xY, m_stAxes.stCol_2.xZ, Vtmp.xZ);
         stSpritePos.xX += m_Position.Vector[0];
-        *pY += m_Position.Vector[1];
-        *pZ += m_Position.Vector[2];
+        stSpritePos.xY += m_Position.Vector[1];
+        stSpritePos.xZ += m_Position.Vector[2];
         GLI_vSetGlobalAlpha(m_fTransparency - m_a_fTransparency[i]);
         fScale = m_fScale * m_a_fScale[i];
         if (i < 7)
@@ -10557,6 +10577,320 @@ void AGO3_SphericalRadiance::DesInit(void)
     m_a_hHandle[m_hHandleID] = 0;
 }
 
+inline void* operator new(unsigned int, void* p)
+{
+    return p;
+}
+
+extern "C" float PS2_dl_cosf(float x);
+extern "C" void GLIPS2_vAddMatrixDeformationEffect(MTH3D_tdstVector_* pPosition, unsigned int ulType, float fSize, float fSize2);
+extern "C" void GLIPS2_vMakeWaterEffect(MTH3D_tdstVector_* pPosition);
+extern "C" unsigned int strlen(const char* s);
+
+#define AGO3_M_PartInit(pPos, pMat) m_Finished = 0; m_Position.Vector[0] = (pPos)->xX; m_Position.Vector[1] = (pPos)->xY; m_Position.Vector[2] = (pPos)->xZ; m_Position.Vector[3] = 1.0f; m_pMat1 = (pMat); m_fCreationTime = g_ffFrameTime;
+
+inline void AGO3_Part::Init(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMat1)
+{
+    AGO3_M_PartInit(pPosition, pMat1)
+}
+
+inline void AGO3_GrowingUVAnimatedFireBall::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+{
+    m_fAngleSpeed = AGO3_M_xRand(-5.0f, 5.0f);
+    m_fAnimationTime = AGO3_M_xRand(0.5f, 1.0f);
+    AGO3_M_PartInit(pPosition, pMat1)
+    m_fSize = AGO3_M_xRand(0.5f, 2.0f);
+}
+
+inline void AGO3_GrowingUVAnimatedFireBallMoving::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+{
+    m_fAngleSpeed = AGO3_M_xRand(-5.0f, 5.0f);
+    m_fAnimationTime = AGO3_M_xRand(0.5f, 1.0f);
+    AGO3_M_PartInit(pPosition, pMat1)
+    m_Direction.Vector[0] = pDirection->xX;
+    m_Direction.Vector[1] = pDirection->xY;
+    m_Direction.Vector[2] = pDirection->xZ;
+    m_fSize = AGO3_M_xRand(0.5f, 0.8f);
+}
+
+inline void AGO3_Target::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+{
+    float fCoef;
+
+    if (pDirection->xY == 0.0f)
+        fCoef = 0.75f;
+    else
+        fCoef = 0.01f * pDirection->xY;
+    AGO3_M_PartInit(pPosition, pMat1)
+    m_fSize = 0.25f * fParameter * PS2_dl_cosf(3.0f * g_ffFrameTime) + fParameter * fCoef;
+    m_fOrientation = pDirection->xX;
+}
+
+inline void AGO3_BeamWithUVs::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fSize, float fRepetition)
+{
+    AGO3_M_PartInit(pPosition, pMat1)
+    m_Direction.Vector[0] = pDirection->xX;
+    m_Direction.Vector[1] = pDirection->xY;
+    m_Direction.Vector[2] = pDirection->xZ;
+    m_fSize = fSize;
+    m_fRepetition = fRepetition;
+}
+
+inline void AGO3_SpriteDurationFade::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+{
+    AGO3_M_PartInit(pPosition, pMat1)
+    m_fMainSize = pDirection->xX;
+    m_fDisplayDuration = pDirection->xY + fParameter;
+    m_fFadeOutDuration = pDirection->xZ;
+    m_fFadeInDuration = fParameter;
+    if (m_fFadeInDuration != 0.0f)
+        m_fInvFadeInDurationAlpha = 255.0f * (1.0f / m_fFadeInDuration);
+    if (m_fFadeOutDuration != 0.0f)
+        m_fInvFadeOutDurationAlpha = 255.0f * (1.0f / m_fFadeOutDuration);
+    m_fCurrentTime = 0.0f;
+    m_fCurrentFadeOutTime = 0.0f;
+    m_fTransparency = 255.0f;
+}
+
+inline void AGO3_SpriteZoom::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+{
+    AGO3_M_PartInit(pPosition, pMat1)
+    m_fMainSize = pDirection->xX;
+    m_fCurrentSize = m_fMainSize;
+    m_fDisplayDuration = pDirection->xY;
+    m_fZoomPercentage = pDirection->xZ;
+    m_fCurrentTime = 0.0f;
+    m_fCurrentZoom = 1.0f;
+}
+
+inline AGO3_SwirlingBubbles::AGO3_SwirlingBubbles(void)
+{
+    m_fAngle = 0.0f;
+    m_ulNbBubbles = 0;
+    m_ulFirstFree = 0;
+    m_ulFirstSet = 0;
+    m_bAlive = 0;
+    m_bGenerationInProgress = 0;
+    m_stLastPos.xX = 0.0f;
+    m_stLastPos.xY = 0.0f;
+    m_stLastPos.xZ = 0.0f;
+}
+
+inline void AGO3_SwirlingBubbles::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+{
+    m_bAlive = 1;
+    if (m_bGenerationInProgress)
+    {
+        m_stLastPos.xX = m_Position.Vector[0];
+        m_stLastPos.xY = m_Position.Vector[1];
+        m_stLastPos.xZ = m_Position.Vector[2];
+    }
+    AGO3_M_PartInit(pPosition, pMat1)
+    m_stDirection.xX = pDirection->xX;
+    m_stDirection.xY = pDirection->xY;
+    m_stDirection.xZ = pDirection->xZ;
+}
+
+inline void AGO3_SphericalRadiance::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1)
+{
+    m_Position.Vector[0] = pPosition->xX;
+    m_Position.Vector[1] = pPosition->xY;
+    m_Position.Vector[2] = pPosition->xZ;
+    m_Position.Vector[3] = 1.0f;
+    m_pMat1 = pMat1;
+    if (pDirection->xX >= 0.0f)
+    {
+        m_ulNumRays = (unsigned int)pDirection->xX;
+        if (m_ulNumRays > 25)
+            m_ulNumRays = 25;
+    }
+    if (pDirection->xY >= 0.0f)
+        m_fInnerRadius = pDirection->xY;
+    if (pDirection->xZ >= 0.0f)
+        m_fOuterRadius = pDirection->xZ;
+}
+
+inline AGO3_OrientedTarget::AGO3_OrientedTarget(void)
+{
+    m_fTiltedAngle = 0.52359879f;
+}
+
+inline void AGO3_OrientedTarget::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+{
+    AGO3_M_PartInit(pPosition, pMat1)
+    m_stDirection.xX = pDirection->xX;
+    m_stDirection.xY = pDirection->xY;
+    m_stDirection.xZ = pDirection->xZ;
+    m_fSize = fParameter;
+    if (AGO_bPrevAGOWasExtraParam)
+        m_fTiltedAngle = 0.0174532924f * AGO_gExtraFloatParameter;
+}
+
+inline void AGO3_SpriteDurationFade2::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+{
+    AGO3_M_PartInit(pPosition, pMat1)
+    sceVu0CopyVector(&m_BottomPos, &m_Position);
+    m_BottomPos.Vector[2] -= fParameter;
+    m_fMainSize = pDirection->xX;
+    m_fDisplayDuration = pDirection->xY;
+    m_fFadeDuration = pDirection->xZ;
+    m_fCurrentTime = 0.0f;
+    m_fCurrentFadeTime = 0.0f;
+    m_fTransparency = 255.0f;
+}
+
+inline AGO3_Transition::AGO3_Transition(void)
+{
+    m_fFadeDelay = 1.0f;
+    m_fDelayBeforeMessage = 2.0f;
+    m_fTimeSinceLoadingMessage = 0.0f;
+    m_fTime = 0.0f;
+    m_dwNbDots = 0;
+    m_dwNbDots = strlen(m_szThreeDots);
+}
+
+inline void AGO3_Transition::Init(void)
+{
+    if (AGO_bPrevAGOWasExtraParam)
+    {
+        if (AGO_gExtraParameter1[0] != 0.0f)
+            m_fFadeDelay = AGO_gExtraParameter1[0];
+        if (AGO_gExtraParameter1[1] != 0.0f)
+            m_fDelayBeforeMessage = AGO_gExtraParameter1[1] + m_fFadeDelay;
+    }
+}
+
+inline AGO3_WaveEnvelopedFist::AGO3_WaveEnvelopedFist(void)
+{
+    m_a_ulNbAGOs[0] = m_a_ulNbAGOs[1] = 0;
+    m_a_ulFirstFree[0] = m_a_ulFirstFree[1] = 0;
+    m_a_ulFirstSet[0] = m_a_ulFirstSet[1] = 0;
+    m_fMainSize = 0.0166666694f;
+    if (AGO_bPrevAGOWasExtraParam)
+        m_fMainSize *= AGO_gExtraFloatParameter;
+}
+
+inline AGO3_WaveEnvelopedFist2::AGO3_WaveEnvelopedFist2(void)
+{
+    m_a_ulNbAGOs[0] = m_a_ulNbAGOs[1] = 0;
+    m_a_ulFirstFree[0] = m_a_ulFirstFree[1] = 0;
+    m_a_ulFirstSet[0] = m_a_ulFirstSet[1] = 0;
+    m_fMainSize = 0.00740740821f;
+    if (AGO_bPrevAGOWasExtraParam)
+        m_fMainSize *= AGO_gExtraFloatParameter;
+}
+
+inline AGO3_TurningFistSmoke::AGO3_TurningFistSmoke(void)
+{
+    m_pAGO3_TFS_Object = this;
+    m_a_ulNbAGOs[0] = m_a_ulNbAGOs[1] = 0;
+    m_a_ulFirstFree[0] = m_a_ulFirstFree[1] = 0;
+    m_a_ulFirstSet[0] = m_a_ulFirstSet[1] = 0;
+    m_fMainSize = 0.0148148164f;
+}
+
+inline AGO3_FistSmoke::AGO3_FistSmoke(void)
+{
+    m_hHandle = 0;
+    m_a_ulNbAGOs[0] = m_a_ulNbAGOs[1] = 0;
+    m_a_ulFirstFree[0] = m_a_ulFirstFree[1] = 0;
+    m_a_ulFirstSet[0] = m_a_ulFirstSet[1] = 0;
+    m_fMainSize = 0.0148148164f;
+}
+
+inline AGO3_CanRipple::AGO3_CanRipple(void)
+{
+    AGO3_CR_SpriteData* pSprite;
+    unsigned int i;
+
+    m_fMainSize = 0.4f;
+    m_fTime = 0.0f;
+    m_fTime2 = 0.0f;
+    m_bRegeneration = 1;
+    m_ulFirstSprite = 0;
+    pSprite = &m_a_stSprite[m_ulFirstSprite];
+    for (i = 0; i < 4; i++, pSprite++)
+        pSprite->ulType = (i == 0) ? 0 : 1;
+}
+
+inline AGO3_LightExplosion::AGO3_LightExplosion(void)
+{
+    m_fDuration = 0.0f;
+    m_ulCloudID = 0;
+}
+
+inline AGO3_DigitalScoreDisplay::AGO3_DigitalScoreDisplay(void)
+{
+    if (m_fContainerWidthPercentage == 0.0f)
+        SetSizes(16.25f);
+    m_bFirstTime = 1;
+    m_fInvComboSpeed = 1.0f;
+    m_fComboSpeed = 0.0f;
+    m_dwScore = 0;
+    m_fScore = 0.0f;
+    m_dwCarryScoreUp = m_dwCarryScoreDown = 0;
+    m_bPaused = 0;
+    m_fImpulse = 0.0f;
+}
+
+inline AGO3_Snowboard_SnowEffect::AGO3_Snowboard_SnowEffect(void)
+{
+    m_fWidth = 0.2f;
+    m_fLength = 2.0f;
+    m_fMaxVerticalAngle = 1.22173059f;
+    m_bFirstInit = 1;
+    m_fDistance = 0.0f;
+    m_fVPosition = 0.0f;
+    m_fUPosition = 0.0f;
+    m_dwNumSnowParts = 0;
+    m_dwFirstFreePart = 0;
+    m_dwFirstUsedPart = 0;
+    m_bOnAir = 0;
+}
+
+inline AGO3_CustomRipple::AGO3_CustomRipple(void)
+{
+    m_fMainSize = 0.4f;
+    m_fGlobalTime = 0.0f;
+    m_fTime2 = 0.0f;
+    m_fTime = 0.0f;
+    m_bRegeneration = 1;
+    m_dwNumRipples = 0;
+    m_ulFirstSprite = 0;
+    m_bFirstTime = 1;
+    m_fIntermediatePercentage = 1.0f;
+    m_fSpaceBetweenTwoSprites = 1.0f;
+    m_fTimeToReachNextLevel = 0.5f;
+    m_fRippleFadeInDistance = 1.0f;
+    m_fInvRippleFadeInDistance = 1.0f;
+    m_fStartEndRippleTime = 0.0f;
+    m_fTotalDuration = 0.0f;
+    m_dwAutoStartStop = 0;
+}
+
+inline AGO3_LinkChainComputing::AGO3_LinkChainComputing(void)
+{
+    m_fImpulseTime = 0.0f;
+}
+
+inline unsigned int AGO3_dwGetFreePart(void)
+{
+    unsigned int i;
+    unsigned int* pParts;
+
+    pParts = AGO3_g_Parts;
+    for (i = 0; (i < 2048) && pParts[i]; i++)
+    {
+    }
+    if (i < 2048)
+        return i;
+    return (unsigned int)-1;
+}
+
+#define AGO3_M_NewPart(Type) p = NULL; if (!g_bReInitAGO) { hParticle = AGO2_MEM_Alloc(sizeof(Type)); if (hParticle) { p = new ((void*)AGO2_MEM_GetPointerFromHandle(hParticle)) Type; AGO3_g_Parts[i] = hParticle; g_hLastAllocatedAGO3 = hParticle; g_ulNumberOfAgos3++; } else g_hLastAllocatedAGO3 = 0; } else { hParticle = g_dwAGOHandle; p = (AGO3_Part*)AGO2_MEM_GetPointerFromHandle(hParticle); } if (p)
+
+#define AGO3_M_SRID(x) (((x) > 9) ? 0 : (x))
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO3.cpp lines 7682–8292 */
 /* addr: 0x001ea710  size: 9840 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -10753,7 +11087,333 @@ extern "C" void AGO3_vAddPart(unsigned int PartNumber, MTH3D_tdstVector_* pPosit
     MTH3D_tdstVector_ Pos2;
     AGO3_Part* p;
     unsigned int hParticle;
-    /* TODO: decompile from asm/... */
+
+    i = AGO3_dwGetFreePart();
+    if (i == (unsigned int)-1)
+        return;
+
+    switch (PartNumber)
+    {
+    case 1:
+        AGO3_M_NewPart(AGO3_Part)
+        {
+            p->Init(pPosition, pMat1);
+        }
+        break;
+
+    case 2:
+        AGO3_M_NewPart(AGO3_SimpleSparks)
+        {
+            ((AGO3_SimpleSparks*)p)->Init(pPosition, pMat1, pDirection, fParam1);
+        }
+        break;
+
+    case 3:
+        GLIPS2_vAddMatrixDeformationEffect(pPosition, 0, 1.0f, 1.0f);
+        break;
+
+    case 4:
+        AGO3_M_NewPart(AGO3_GrowingFireBall)
+        {
+            ((AGO3_GrowingFireBall*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 5:
+        AGO3_M_NewPart(AGO3_Target)
+        {
+            ((AGO3_Target*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 6:
+        AGO_g_WeirdAura = 0;
+        break;
+
+    case 7:
+        GLIPS2_vMakeWaterEffect(pPosition);
+        break;
+
+    case 8:
+        for (i = 0; i < 4; i++)
+        {
+            Pos2.xX = pPosition->xX + AGO3_M_xRand(-1.0f, 1.0f);
+            Pos2.xY = pPosition->xY + AGO3_M_xRand(-1.0f, 1.0f);
+            Pos2.xZ = pPosition->xZ + AGO3_M_xRand(-1.0f, 1.0f);
+            GLIPS2_vAddMatrixDeformationEffect(&Pos2, 0, 1.2f, 1.2f);
+        }
+        break;
+
+    case 9:
+        AGO3_M_NewPart(AGO3_BeamWithUVs)
+        {
+            ((AGO3_BeamWithUVs*)p)->Init(pPosition, pDirection, pMat1, V1->xX, fParam1);
+        }
+        break;
+
+    case 10:
+        AGO3_M_NewPart(AGO3_GrowingUVAnimatedFireBallMoving)
+        {
+            ((AGO3_GrowingUVAnimatedFireBallMoving*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 11:
+    {
+        MTH3D_tdstVector_ Pos;
+
+        for (i = 0; i < 4; i++)
+        {
+            Pos.xX = pPosition->xX + AGO3_M_xRand(-1.0f, 1.0f);
+            Pos.xY = pPosition->xY + AGO3_M_xRand(-1.0f, 1.0f);
+            Pos.xZ = pPosition->xZ + AGO3_M_xRand(-1.0f, 1.0f);
+            GLIPS2_vAddMatrixDeformationEffect(&Pos, 0, 1.2f, 1.2f);
+        }
+        break;
+    }
+
+    case 12:
+        if (!AGO3_WaveEnvelopedFist::m_hHandle)
+        {
+            AGO3_M_NewPart(AGO3_WaveEnvelopedFist)
+            {
+                AGO3_WaveEnvelopedFist::m_hHandle = hParticle;
+                ((AGO3_WaveEnvelopedFist*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+        }
+        else
+            ((AGO3_WaveEnvelopedFist*)AGO2_MEM_GetPointerFromHandle(AGO3_WaveEnvelopedFist::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+        break;
+
+    case 13:
+        AGO3_M_NewPart(AGO3_ShootSmoke)
+        {
+            ((AGO3_ShootSmoke*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 14:
+        if (!AGO3_WaveEnvelopedFist2::m_hHandle)
+        {
+            AGO3_M_NewPart(AGO3_WaveEnvelopedFist2)
+            {
+                AGO3_WaveEnvelopedFist2::m_hHandle = hParticle;
+                ((AGO3_WaveEnvelopedFist2*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+        }
+        else
+            ((AGO3_WaveEnvelopedFist2*)AGO2_MEM_GetPointerFromHandle(AGO3_WaveEnvelopedFist2::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+        break;
+
+    case 15:
+        if (!AGO3_TurningFistSmoke::m_pAGO3_TFS_Object)
+        {
+            AGO3_M_NewPart(AGO3_TurningFistSmoke)
+            {
+                ((AGO3_TurningFistSmoke*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+        }
+        else
+            AGO3_TurningFistSmoke::m_pAGO3_TFS_Object->Init(pPosition, pDirection, pMat1, fParam1);
+        break;
+
+    case 16:
+        if (!AGO3_FistSmoke::m_hHandle)
+        {
+            AGO3_M_NewPart(AGO3_FistSmoke)
+            {
+                AGO3_FistSmoke::m_hHandle = hParticle;
+                ((AGO3_FistSmoke*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+        }
+        else
+            ((AGO3_FistSmoke*)AGO2_MEM_GetPointerFromHandle(AGO3_FistSmoke::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+        break;
+
+    case 17:
+        AGO3_M_NewPart(AGO3_SpriteDurationFade)
+        {
+            ((AGO3_SpriteDurationFade*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 18:
+        AGO3_M_NewPart(AGO3_SpriteZoom)
+        {
+            ((AGO3_SpriteZoom*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 19:
+        AGO3_M_NewPart(AGO3_ScrollMatUV)
+        {
+            ((AGO3_ScrollMatUV*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 20:
+        AGO3_M_NewPart(AGO3_Chain)
+        {
+            ((AGO3_Chain*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 21:
+        AGO3_M_NewPart(AGO3_Smoke)
+        {
+            ((AGO3_Smoke*)p)->Init(pPosition, pMat1, fParam1);
+        }
+        break;
+
+    case 22:
+        AGO3_M_NewPart(AGO3_HurricaneUpper)
+        {
+            ((AGO3_HurricaneUpper*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 23:
+        AGO3_M_NewPart(AGO3_CanRipple)
+        {
+            ((AGO3_CanRipple*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 24:
+        if (!AGO3_SwirlingBubbles::m_hHandle)
+        {
+            AGO3_M_NewPart(AGO3_SwirlingBubbles)
+            {
+                AGO3_SwirlingBubbles::m_hHandle = hParticle;
+                ((AGO3_SwirlingBubbles*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+        }
+        else
+            ((AGO3_SwirlingBubbles*)AGO2_MEM_GetPointerFromHandle(AGO3_SwirlingBubbles::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+        break;
+
+    case 25:
+    {
+        unsigned int ulID;
+
+        iParam1 = (int)fParam1;
+        ulID = (iParam1 < 0) ? -iParam1 : iParam1;
+        if ((iParam1 >= 0) && !AGO3_SphericalRadiance::m_a_hHandle[AGO3_M_SRID(ulID)])
+        {
+            AGO3_M_NewPart(AGO3_SphericalRadiance)
+            {
+                AGO3_SphericalRadiance::m_a_hHandle[((AGO3_SphericalRadiance*)p)->m_hHandleID = AGO3_M_SRID(ulID)] = hParticle;
+                ((AGO3_SphericalRadiance*)p)->Init(pPosition, pDirection, pMat1);
+            }
+        }
+        else
+        {
+            hParticle = AGO3_SphericalRadiance::m_a_hHandle[AGO3_M_SRID(ulID)];
+            if (hParticle)
+            {
+                if (iParam1 < 0)
+                    ((AGO3_Part*)AGO2_MEM_GetPointerFromHandle(hParticle))->DesInit();
+                else
+                    ((AGO3_SphericalRadiance*)AGO2_MEM_GetPointerFromHandle(hParticle))->Init(pPosition, pDirection, pMat1);
+            }
+        }
+        break;
+    }
+
+    case 26:
+        AGO3_M_NewPart(AGO3_LightExplosion)
+        {
+            ((AGO3_LightExplosion*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 27:
+        AGO3_M_NewPart(AGO3_ScoreDisplay)
+        {
+            ((AGO3_ScoreDisplay*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 28:
+        if (!AGO3_DigitalScoreDisplay::m_a_hHandle[0])
+        {
+            AGO3_M_NewPart(AGO3_DigitalScoreDisplay)
+            {
+                AGO3_DigitalScoreDisplay::m_a_hHandle[((AGO3_DigitalScoreDisplay*)p)->m_hHandleID = 0] = hParticle;
+                ((AGO3_DigitalScoreDisplay*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+        }
+        else
+            ((AGO3_DigitalScoreDisplay*)AGO2_MEM_GetPointerFromHandle(AGO3_DigitalScoreDisplay::m_a_hHandle[0]))->Init(pPosition, pDirection, pMat1, fParam1);
+        break;
+
+    case 29:
+        if (!AGO3_DigitalScoreDisplay::m_a_hHandle[1])
+        {
+            AGO3_M_NewPart(AGO3_DigitalScoreDisplay)
+            {
+                AGO3_DigitalScoreDisplay::m_a_hHandle[((AGO3_DigitalScoreDisplay*)p)->m_hHandleID = 1] = hParticle;
+                ((AGO3_DigitalScoreDisplay*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+        }
+        else
+            ((AGO3_DigitalScoreDisplay*)AGO2_MEM_GetPointerFromHandle(AGO3_DigitalScoreDisplay::m_a_hHandle[1]))->Init(pPosition, pDirection, pMat1, fParam1);
+        break;
+
+    case 30:
+        AGO3_M_NewPart(AGO3_Snowboard_SnowEffect)
+        {
+            ((AGO3_Snowboard_SnowEffect*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 31:
+        AGO3_M_NewPart(AGO3_SpriteDurationFade2)
+        {
+            ((AGO3_SpriteDurationFade2*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 32:
+        AGO3_M_NewPart(AGO3_CustomRipple)
+        {
+            ((AGO3_CustomRipple*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 33:
+        AGO3_M_NewPart(AGO3_OrientedTarget)
+        {
+            ((AGO3_OrientedTarget*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+        }
+        break;
+
+    case 34:
+        if (!AGO3_Transition::m_hHandle)
+        {
+            AGO3_M_NewPart(AGO3_Transition)
+            {
+                AGO3_Transition::m_hHandle = hParticle;
+                ((AGO3_Transition*)p)->Init();
+            }
+        }
+        else
+            ((AGO3_Transition*)AGO2_MEM_GetPointerFromHandle(AGO3_Transition::m_hHandle))->Init();
+        break;
+
+    case 999:
+        if (!AGO3_LinkChainComputing::m_hHandle)
+        {
+            AGO3_M_NewPart(AGO3_LinkChainComputing)
+            {
+                AGO3_LinkChainComputing::m_hHandle = hParticle;
+                ((AGO3_LinkChainComputing*)p)->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+        }
+        else
+            ((AGO3_LinkChainComputing*)AGO2_MEM_GetPointerFromHandle(AGO3_LinkChainComputing::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+        break;
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO3.cpp lines 8303–8303 */

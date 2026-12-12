@@ -3145,7 +3145,7 @@ inline long MTH_M_xRealToLong(float _xValue)
 
 DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_* h_Dynam);
 
-void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA);
+static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA);
 void MAT_fn_vInvertRotation(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSource);
 void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stSource);
 
@@ -3154,32 +3154,10 @@ void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_
  * fn_xExtendedDistanceBetweenPerso but inlines it into
  * fn_vGetCenterOfBoundingVolume, and MWCC's inline keyword cannot express
  * both at once: a file-scope '#pragma dont_inline on' suppresses every
- * inline in the unit.  Keep the plain out-of-line copy for the callers that
- * retail left out of line and the inline copy for the one it expanded. */
-void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
-{
-    MTH4D_tdstVector_ Vtmp;
-    MTH4D_tdstMatrix_* p_stMatrix;
-    MTH4D_tdstVector_* p_stVtmp;
-
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
-    *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
-    asm {
-        lqc2 vf1, 0x0(p_stVtmp)
-        lqc2 vf2, 0x0(p_stMatrix)
-        lqc2 vf3, 0x10(p_stMatrix)
-        lqc2 vf4, 0x20(p_stMatrix)
-        lqc2 vf5, 0x30(p_stMatrix)
-        vmulax.xyzw ACC, vf2, vf1x
-        vmadday.xyzw ACC, vf3, vf1y
-        vmaddaz.xyzw ACC, vf4, vf1z
-        vmaddw.xyzw vf6, vf5, vf0w
-        nop
-        nop
-        sqc2 vf6, 0x0(p_stVtmp)
-    }
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
-}
+ * inline in the unit.  Keep a static out-of-line copy, defined after
+ * fn_xExtendedDistanceBetweenPerso (retail places it just below that function)
+ * so MWCC compiles it first and knows it leaves t2/v0 alone, and the inline
+ * copy for the one caller retail expanded. */
 
 static inline void MAT_fn_vApplyOnVertexInlined(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
 {
@@ -3207,19 +3185,6 @@ static inline void MAT_fn_vApplyOnVertexInlined(MTH3D_tdstVector_* VectDest, MAT
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 133–145 */
-/* addr: 0x00201a20  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 133
- *   +0x0004 -> line 136
- *   +0x0008 -> line 133
- *   +0x000c -> line 136
- *   +0x0018 -> line 139
- *   +0x0020 -> line 140
- *   +0x002c -> line 142
- *   +0x0034 -> line 145
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 char* fn_szGetStringFromTextOrStringParam(tdstGetSetParam_* p_stValue)
 {
@@ -3234,17 +3199,6 @@ char* fn_szGetStringFromTextOrStringParam(tdstGetSetParam_* p_stValue)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 168–181 */
-/* addr: 0x00201970  size: 168 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 168
- *   +0x0004 -> line 171
- *   +0x000c -> line 174
- *   +0x007c -> line 175
- *   +0x0084 -> line 179
- *   +0x00a0 -> line 181
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject_* hPerso, MTH3D_tdstVector_* p_stVertex)
 {
     COL_tdstBoundingSphere_* hBoundingSphere;
@@ -3260,19 +3214,6 @@ void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject_* hPerso, MTH3D_tdstVecto
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 184–191 */
-/* addr: 0x002018e0  size: 144 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 184
- *   +0x0008 -> line 187
- *   +0x0010 -> line 188
- *   +0x0018 -> line 187
- *   +0x0028 -> line 188
- *   +0x0030 -> line 189
- *   +0x0068 -> line 190
- *   +0x0084 -> line 191
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject_* p_SuperObjPerso, WP_tdstWayPoint_* hWP)
 {
     MTH3D_tdstVector_ stVertex1;
@@ -3287,32 +3228,43 @@ float fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject_* p_SuperObjPerso, WP_td
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 229–255 */
-/* addr: 0x002016d0  size: 524 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 229
- *   +0x0004 -> line 234
- *   +0x0008 -> line 229
- *   +0x000c -> line 234
- *   +0x0010 -> line 229
- *   +0x0020 -> line 234
- *   +0x0028 -> line 236
- *   +0x0064 -> line 237
- *   +0x009c -> line 238
- *   +0x00a4 -> line 241
- *   +0x00c0 -> line 242
- *   +0x00dc -> line 244
- *   +0x00e0 -> line 248
- *   +0x00e4 -> line 244
- *   +0x00f4 -> line 248
- *   +0x00f8 -> line 244
- *   +0x0118 -> line 248
- *   +0x0120 -> line 251
- *   +0x012c -> line 252
- *   +0x013c -> line 254
- *   +0x01f4 -> line 255
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+/* The squared-norm inline below ends each 2D case with sqrt.s followed by two
+ * hazard nops, while the 3D case falls straight into the epilogue: retail
+ * schedules nothing into either, so both are written as noreorder asm. */
+#define MTH_SQRT_NOREORDER_TO(_result, _value) asm { .set noreorder; sqrt.s _result, _value; .set reorder }
+#define MTH_SQRT_NOREORDER_NOP2_TO(_result, _value) asm { .set noreorder; sqrt.s _result, _value; nop; nop; .set reorder }
+static inline float fn_xSpecificNorm(MTH3D_tdstVector_* p_stVector, unsigned char ucFlags)
+{
+    float xX, xY, xZ;
+    xX = p_stVector->xX; xY = p_stVector->xY; xZ = p_stVector->xZ;
+    switch (ucFlags) {
+    case 1:
+        return xX;
+    case 2:
+        return xY;
+    case 4:
+        return xZ;
+    case 3:
+        MTH_SQR2_TO(xX, xX, xY);
+        MTH_SQRT_NOREORDER_NOP2_TO(xX, xX);
+        return xX;
+    case 5:
+        MTH_SQR2_TO(xX, xX, xZ);
+        MTH_SQRT_NOREORDER_NOP2_TO(xX, xX);
+        return xX;
+    case 6:
+        MTH_SQR2_TO(xX, xY, xZ);
+        MTH_SQRT_NOREORDER_NOP2_TO(xX, xX);
+        return xX;
+    case 0:
+    default:
+        return 0.0f;
+    case 7:
+        MTH_SQR3_TO(xX, xX, xY, xZ);
+        MTH_SQRT_NOREORDER_TO(xX, xX);
+        return xX;
+    }
+}
 float fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject_* param0, HIE_tdstSuperObject_* p_SuperObjPerso2, unsigned char ucFlags)
 {
     MAT_tdstTransformation_ stMatrix;
@@ -3320,7 +3272,6 @@ float fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject_* param0, HIE_tdstSup
     MTH3D_tdstVector_ stVertex2;
     COL_tdstBoundingSphere_* hBoundingSphere;
     float xX, xY, xZ;
-    float xDist;
     if (ucFlags & 0x80) {
         hBoundingSphere = (COL_tdstBoundingSphere_*)param0->hCollideBoundingVolume;
         if (hBoundingSphere) {
@@ -3341,70 +3292,51 @@ float fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject_* param0, HIE_tdstSup
             ((unsigned int*)&stVertex2)[2] = p_ulPos[2];
         }
     } else {
-        unsigned int* p_ulPos1 = (unsigned int*)&param0->hGlobalMatrix->stTransformMatrix.stCol_3;
-        unsigned int* p_ulPos2 = (unsigned int*)&p_SuperObjPerso2->hGlobalMatrix->stTransformMatrix.stCol_3;
-        ((unsigned int*)&stVertex1)[0] = p_ulPos1[0];
-        ((unsigned int*)&stVertex1)[1] = p_ulPos1[1];
-        ((unsigned int*)&stVertex1)[2] = p_ulPos1[2];
-        ((unsigned int*)&stVertex2)[0] = p_ulPos2[0];
-        ((unsigned int*)&stVertex2)[1] = p_ulPos2[1];
-        ((unsigned int*)&stVertex2)[2] = p_ulPos2[2];
+        unsigned int* p_ulPos;
+        p_ulPos = (unsigned int*)&param0->hGlobalMatrix->stTransformMatrix.stCol_3;
+        ((unsigned int*)&stVertex1)[0] = p_ulPos[0];
+        ((unsigned int*)&stVertex1)[1] = p_ulPos[1];
+        ((unsigned int*)&stVertex1)[2] = p_ulPos[2];
+        p_ulPos = (unsigned int*)&p_SuperObjPerso2->hGlobalMatrix->stTransformMatrix.stCol_3;
+        ((unsigned int*)&stVertex2)[0] = p_ulPos[0];
+        ((unsigned int*)&stVertex2)[1] = p_ulPos[1];
+        ((unsigned int*)&stVertex2)[2] = p_ulPos[2];
     }
     xX = stVertex1.xX - stVertex2.xX; stVertex1.xX = xX; xY = stVertex1.xY - stVertex2.xY; stVertex1.xY = xY; xZ = stVertex1.xZ - stVertex2.xZ; stVertex1.xZ = xZ;
-    if ((ucFlags & 7) != 7) {
+    ucFlags &= 7;
+    if (ucFlags != 7) {
         MAT_fn_vInvertRotation(&stMatrix, p_SuperObjPerso2->hGlobalMatrix);
         MAT_fn_vApplyOnVector(&stVertex1, &stMatrix, &stVertex1);
     }
-    xZ = stVertex1.xZ; xX = stVertex1.xX; xY = stVertex1.xY;
-    switch (ucFlags & 7) {
-    case 1:
-        return xX;
-    case 2:
-        return xY;
-    case 4:
-        return xZ;
-    case 3:
-        MTH_SQR2_TO(xX, xX, xY);
-        break;
-    case 5:
-        MTH_SQR2_TO(xX, xX, xZ);
-        break;
-    case 6:
-        MTH_SQR2_TO(xX, xY, xZ);
-        break;
-    case 0:
-        return 0.0f;
-    case 7:
-        MTH_SQR3_TO(xX, xX, xY, xZ);
-        break;
+    return fn_xSpecificNorm(&stVertex1, ucFlags);
+}
+
+static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
+{
+    MTH4D_tdstVector_ Vtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
+    MTH4D_tdstVector_* p_stVtmp;
+
+    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
+    asm {
+        lqc2 vf1, 0x0(p_stVtmp)
+        lqc2 vf2, 0x0(p_stMatrix)
+        lqc2 vf3, 0x10(p_stMatrix)
+        lqc2 vf4, 0x20(p_stMatrix)
+        lqc2 vf5, 0x30(p_stMatrix)
+        vmulax.xyzw ACC, vf2, vf1x
+        vmadday.xyzw ACC, vf3, vf1y
+        vmaddaz.xyzw ACC, vf4, vf1z
+        vmaddw.xyzw vf6, vf5, vf0w
+        nop
+        nop
+        sqc2 vf6, 0x0(p_stVtmp)
     }
-    MTH_SQRT_TO(xDist, xX);
-    return xDist;
+    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 291–311 */
-/* addr: 0x00201540  size: 260 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 291
- *   +0x0008 -> line 298
- *   +0x000c -> line 291
- *   +0x0010 -> line 294
- *   +0x0014 -> line 298
- *   +0x0048 -> line 299
- *   +0x006c -> line 300
- *   +0x0074 -> line 303
- *   +0x009c -> line 304
- *   +0x00c8 -> line 308
- *   +0x00cc -> line 307
- *   +0x00d0 -> line 308
- *   +0x00d4 -> line 307
- *   +0x00d8 -> line 308
- *   +0x00dc -> line 307
- *   +0x00e0 -> line 308
- *   +0x00f4 -> line 311
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float fn_xComputeDirectionAngle(MTH3D_tdstVector_* p_stVector)
 {
     float xAngle;
@@ -3434,19 +3366,6 @@ float fn_xComputeDirectionAngle(MTH3D_tdstVector_* p_stVector)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 317–333 */
-/* addr: 0x002014b0  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 317
- *   +0x0004 -> line 318
- *   +0x001c -> line 320
- *   +0x003c -> line 322
- *   +0x0044 -> line 324
- *   +0x004c -> line 327
- *   +0x006c -> line 329
- *   +0x0080 -> line 333
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float fn_xComputeBestEcartDirectionAngle(float xAngleFollowed, float xAngleToFollow)
 {
     float xDeltaAngle;
@@ -3463,16 +3382,6 @@ float fn_xComputeBestEcartDirectionAngle(float xAngleFollowed, float xAngleToFol
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 362–371 */
-/* addr: 0x00201460  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 362
- *   +0x0008 -> line 366
- *   +0x0018 -> line 367
- *   +0x0020 -> line 369
- *   +0x0040 -> line 371
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 DNM_stReport* fn_pstGetDNMReport(HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     DNM_stDynamics* p_stDynamics;
@@ -3485,19 +3394,6 @@ DNM_stReport* fn_pstGetDNMReport(HIE_tdstSuperObject_* p_SuperObjPerso)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 380–396 */
-/* addr: 0x002013f0  size: 100 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 380
- *   +0x000c -> line 382
- *   +0x0010 -> line 383
- *   +0x0028 -> line 386
- *   +0x0038 -> line 388
- *   +0x003c -> line 389
- *   +0x0058 -> line 392
- *   +0x005c -> line 396
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float fn_xRealModuloAround(float xFrom, float xModulus, float xValue)
 {
     xValue -= xFrom;
@@ -3512,21 +3408,6 @@ float fn_xRealModuloAround(float xFrom, float xModulus, float xValue)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 413–430 */
-/* addr: 0x00201340  size: 164 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 413
- *   +0x0008 -> line 414
- *   +0x0014 -> line 415
- *   +0x001c -> line 419
- *   +0x0054 -> line 421
- *   +0x0064 -> line 422
- *   +0x007c -> line 423
- *   +0x0088 -> line 425
- *   +0x008c -> line 427
- *   +0x0098 -> line 430
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam_* p_stParam)
 {
     int lValue;
@@ -3552,20 +3433,6 @@ unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam_* p_stPar
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 434–451 */
-/* addr: 0x002012e0  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 434
- *   +0x000c -> line 435
- *   +0x0014 -> line 437
- *   +0x0024 -> line 439
- *   +0x002c -> line 441
- *   +0x0034 -> line 444
- *   +0x0040 -> line 445
- *   +0x0048 -> line 447
- *   +0x0054 -> line 451
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam_* p_stParam1, tdstGetSetParam_* p_stParam2)
 {
     unsigned char ucIsThereFloat;
@@ -3586,20 +3453,6 @@ unsigned char fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam_* p_stParam1, t
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 500–518 */
-/* addr: 0x00201290  size: 80 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 500
- *   +0x000c -> line 505
- *   +0x0014 -> line 507
- *   +0x001c -> line 509
- *   +0x0024 -> line 511
- *   +0x002c -> line 513
- *   +0x0034 -> line 514
- *   +0x003c -> line 517
- *   +0x0040 -> line 518
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucInternalTurn(HIE_tdstSuperObject_* p_SuperObjPerso, float xAngle)
 {
     tdstDynam_* h_Dynam;
@@ -3615,24 +3468,6 @@ unsigned char fn_ucInternalTurn(HIE_tdstSuperObject_* p_SuperObjPerso, float xAn
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 527–542 */
-/* addr: 0x00201040  size: 588 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 527
- *   +0x0030 -> line 528
- *   +0x008c -> line 529
- *   +0x0090 -> line 531
- *   +0x00c0 -> line 532
- *   +0x011c -> line 533
- *   +0x0120 -> line 535
- *   +0x0150 -> line 536
- *   +0x01ac -> line 537
- *   +0x01b0 -> line 539
- *   +0x01e4 -> line 540
- *   +0x0240 -> line 541
- *   +0x0244 -> line 542
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vConvertParamToColor(tdstGetSetParam_* p_stParam, GEO_tdstColor_* p_stColor)
 {
     float fValue;
@@ -3677,17 +3512,6 @@ void fn_vConvertParamToColor(tdstGetSetParam_* p_stParam, GEO_tdstColor_* p_stCo
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 546–551 */
-/* addr: 0x00200ed0  size: 364 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 546
- *   +0x0058 -> line 547
- *   +0x00b0 -> line 548
- *   +0x0108 -> line 549
- *   +0x0160 -> line 550
- *   +0x0164 -> line 551
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vConvertColorToParam(GEO_tdstColor_* p_stColor, tdstGetSetParam_* p_stParam)
 {
     p_stParam->uDummy.uParam.ColorValue.Component.Red = (unsigned int)(100.0f * p_stColor->xR);

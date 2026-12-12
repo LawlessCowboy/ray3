@@ -2888,22 +2888,41 @@ tdstNodeInterpret_* fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject_* p_SuperOb
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Copies a vector through a float pointer. Unlike a struct assignment, this
+ * keeps the destination local in memory rather than in FPRs, so it can be
+ * declared before stInitVector and take the lower stack slot, as in retail. */
+inline void MTH3D_M_vCopyVectorFloats(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
+{
+    float* d = (float*)_d;
+    float x, y, z;
+    x = _s->xX;
+    y = _s->xY;
+    z = _s->xZ;
+    d[2] = z;
+    d[1] = y;
+    d[0] = x;
+}
 tdstNodeInterpret_* fn_p_stComputeRebondVector(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    float xDot, xCoef, xNorm;
+    MTH3D_tdstVector_ stNormalVector;
+    float xReactionNorm;
+    float xCoefAbsorption;
+
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     MTH3D_tdstVector_ stInitVector = p_stValue->uParam.stVectorValue;
+
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    MTH3D_tdstVector_ stNormalVector = p_stValue->uParam.stVectorValue;
+    MTH3D_M_vCopyVectorFloats(&stNormalVector, &p_stValue->uParam.stVectorValue);
+
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    if (p_stValue->eType == 8) { xNorm = p_stValue->uParam.xValue; } else { xNorm = (float)p_stValue->uParam.lValue; }
-    xDot = MTH3D_xScalarProduct(&stInitVector, &stNormalVector);
+    if (p_stValue->eType == 8) { xCoefAbsorption = p_stValue->uParam.xValue; } else { xCoefAbsorption = (float)p_stValue->uParam.lValue; }
+
+    xReactionNorm = -2.0f * MTH3D_xScalarProduct(&stInitVector, &stNormalVector);
     MTH3D_tdstVector_ stReactionVector;
-    xCoef = -2.0f * xDot;
-    MTH3D_M_vMulScalar(&stReactionVector, &stNormalVector, xCoef);
+    MTH3D_M_vMulScalar(&stReactionVector, &stNormalVector, xReactionNorm);
     MTH3D_M_vAddVector(&stReactionVector, &stReactionVector, &stInitVector);
-    MTH3D_M_vMulScalar(&stReactionVector, &stReactionVector, xNorm);
-    *(int*)&p_stValue->uParam.stVectorValue.xX = *(int*)&stReactionVector.xX; *(int*)&p_stValue->uParam.stVectorValue.xY = *(int*)&stReactionVector.xY; *(int*)&p_stValue->uParam.stVectorValue.xZ = *(int*)&stReactionVector.xZ;
+    MTH3D_M_vMulScalar(&stReactionVector, &stReactionVector, xCoefAbsorption);
+    MTH3D_M_vCopyWords(&p_stValue->uParam.stVectorValue, &stReactionVector);
     p_stValue->eType = (tdeVariableType_)21;
     return p_stTree;
 }

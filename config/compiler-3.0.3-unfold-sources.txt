@@ -72,3 +72,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Mul
 # SDLCheap.cpp (user-approved 2026-12-02): gains
 # HIE_fn_SendListOfFakeInstanceToViewport; all 12 recorded matches hold.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLCheap.cpp
+# DisplayMenu2D.c (user-approved 2026-12-07): DrawCurrentPage control page needs retail's addiu v0,v0,0 (84 -> 79 rows); all 18 recorded matches hold under unfold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c

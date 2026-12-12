@@ -3761,13 +3761,28 @@ void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline void AGO_MTH3D_M_vCopyVector(MTH3D_tdstVector_* p_stDst, MTH3D_tdstVector_* p_stSrc)
+{
+    *(int*)&p_stDst->xX = *(int*)&p_stSrc->xX;
+    *(int*)&p_stDst->xY = *(int*)&p_stSrc->xY;
+    *(int*)&p_stDst->xZ = *(int*)&p_stSrc->xZ;
+}
+
+/* Squared length (R5900 accumulator ops) and sqrt.s: no C spelling under
+   the baseline, as in the MTH asm macros used elsewhere. */
+#define AGO_MTH_SQR3_TO(_result, _x, _y, _z) \
+    asm { mula.s _x, _x } \
+    asm { madda.s _y, _y } \
+    asm { madd.s _result, _z, _z }
+#define AGO_MTH_SQRT_TO(_result, _value) \
+    asm { sqrt.s _result, _value }
+
 void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p_stViewport)
 {
-    int k;
     MTH3D_tdstVector_ stPerp30;
     MTH3D_tdstVector_ stDir30;
     MTH3D_tdstVector_ stOldPos20;
-    MTH3D_tdstVector_ stPos20;
+    float fPos20[3];
     MTH3D_tdstVector_ stFrag20;
     MTH3D_tdstVector_ stDelta20;
     MTH3D_tdstVector_ stNorm20;
@@ -3804,7 +3819,7 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
     float A2;
     float Alpha;
     float xNorm;
-    MTH3D_tdstVector_ stV1;
+    float fV1[3];
     MTH3D_tdstVector_ stV2;
     MTH3D_tdstVector_ stV3;
     float Val1;
@@ -3839,23 +3854,23 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
 
     case 11:
     case 7:
-        Angle = p->a3_fInitialPosition[2] * (g_ffFrameTime - p->fCreationTime);
-        pp = p->a3_fPosition;
-        AddX = p->a3_fInitialPosition[0] * PS2_dl_sinf(Angle);
-        AddY = p->a3_fInitialPosition[0] * PS2_dl_cosf(Angle);
-        pp[0] += AddX;
-        pp[1] += AddY;
-        pp[2] += AddX + AddY;
+        AddX = AddY = p->a3_fInitialPosition[2] * (g_ffFrameTime - p->fCreationTime);
+        pp2 = p->a3_fPosition;
+        AddX = p->a3_fInitialPosition[0] * PS2_dl_sinf(AddX);
+        AddY = p->a3_fInitialPosition[0] * PS2_dl_cosf(AddY);
+        pp2[0] += AddX;
+        pp2[1] += AddY;
+        pp2[2] += AddX + AddY;
         break;
 
     case 8:
         pp = p->a3_fInitialPosition;
         pp2 = p->a3_fPosition;
-        Angle = p->a3_fDirection[2] + p->a3_fInitialPosition[2] * (g_ffFrameTime - p->fCreationTime);
-        AddX = pp[0] * PS2_dl_sinf(Angle);
-        AddY = pp[0] * PS2_dl_cosf(Angle);
-        AddX += pp[1] * PS2_dl_cosf(Angle);
-        AddZ = pp[1] * PS2_dl_sinf(Angle);
+        AddZ = p->a3_fDirection[2] + p->a3_fInitialPosition[2] * (g_ffFrameTime - p->fCreationTime);
+        AddX = pp[0] * PS2_dl_sinf(AddZ);
+        AddY = pp[0] * PS2_dl_cosf(AddZ);
+        AddX += pp[1] * PS2_dl_cosf(AddZ);
+        AddZ = pp[1] * PS2_dl_sinf(AddZ);
         pp2[0] += AddX;
         pp2[1] += AddY;
         pp2[2] += AddZ;
@@ -3926,7 +3941,14 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             stDelta20.xX = p->a3_fDirection[0] - p->a3_fPosition[0];
             stDelta20.xY = p->a3_fDirection[1] - p->a3_fPosition[1];
             stDelta20.xZ = p->a3_fDirection[2] - p->a3_fPosition[2];
-            xNorm = AGO_MTH_xSqrt(stDelta20.xX * stDelta20.xX + stDelta20.xY * stDelta20.xY + stDelta20.xZ * stDelta20.xZ);
+            {
+                float z = stDelta20.xZ;
+                float x = stDelta20.xX;
+                float y = stDelta20.xY;
+                float xSqr;
+                AGO_MTH_SQR3_TO(xSqr, x, y, z);
+                AGO_MTH_SQRT_TO(xNorm, xSqr);
+            }
             if (xNorm != 0.0f)
             {
                 xNorm = 1.0f / xNorm;
@@ -3937,24 +3959,24 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             else
                 stNorm20 = stDelta20;
             AGO_Define_OrthogonalVectors(&stNorm20, &stOrtho120, &stOrtho220);
-            for (k = 0; k < 3; k++) ((int*)&stOldPos20)[k] = ((int*)p->a3_fPosition)[k];
+            AGO_MTH3D_M_vCopyVector(&stOldPos20, (MTH3D_tdstVector_*)p->a3_fPosition);
             stDelta20.xX = 0.1f * stDelta20.xX;
             stDelta20.xY = 0.1f * stDelta20.xY;
             stDelta20.xZ = 0.1f * stDelta20.xZ;
-            for (k = 0; k < 3; k++) ((int*)&stPos20)[k] = ((int*)p->a3_fPosition)[k];
-            dt = 50.0f * g_ffFrameTime;
-            dt = dt - (float)(unsigned int)dt;
-            stPos20.xX += stDelta20.xX * dt;
-            stPos20.xY += stDelta20.xY * dt;
-            stPos20.xZ += stDelta20.xZ * dt;
+            AGO_MTH3D_M_vCopyVector((MTH3D_tdstVector_*)fPos20, (MTH3D_tdstVector_*)p->a3_fPosition);
+            Time = 50.0f * g_ffFrameTime;
+            dt = Time - (float)(unsigned int)Time;
+            fPos20[0] += stDelta20.xX * dt;
+            fPos20[1] += stDelta20.xY * dt;
+            fPos20[2] += stDelta20.xZ * dt;
             rand();
             for (i = 0; i < 10; i++)
             {
-                for (k = 0; k < 3; k++) ((int*)&stFrag20)[k] = ((int*)&stPos20)[k];
+                AGO_MTH3D_M_vCopyVector(&stFrag20, (MTH3D_tdstVector_*)fPos20);
                 stFrag20.xX += stDelta20.xX;
                 stFrag20.xY += stDelta20.xY;
                 stFrag20.xZ += stDelta20.xZ;
-                for (k = 0; k < 3; k++) ((int*)&stPos20)[k] = ((int*)&stFrag20)[k];
+                AGO_MTH3D_M_vCopyVector((MTH3D_tdstVector_*)fPos20, &stFrag20);
                 if (i < 5)
                 {
                     FragTransparency = 150.0f * (float)i / 5.0f;
@@ -3974,7 +3996,14 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             stDelta19.xX = p->a3_fDirection[0] - p->a3_fPosition[0];
             stDelta19.xY = p->a3_fDirection[1] - p->a3_fPosition[1];
             stDelta19.xZ = p->a3_fDirection[2] - p->a3_fPosition[2];
-            xNorm = AGO_MTH_xSqrt(stDelta19.xX * stDelta19.xX + stDelta19.xY * stDelta19.xY + stDelta19.xZ * stDelta19.xZ);
+            {
+                float z = stDelta19.xZ;
+                float x = stDelta19.xX;
+                float y = stDelta19.xY;
+                float xSqr;
+                AGO_MTH_SQR3_TO(xSqr, x, y, z);
+                AGO_MTH_SQRT_TO(xNorm, xSqr);
+            }
             if (xNorm != 0.0f)
             {
                 xNorm = 1.0f / xNorm;
@@ -3985,20 +4014,28 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             else
                 stNorm19 = stDelta19;
             AGO_Define_OrthogonalVectors(&stNorm19, &stOrtho119, &stOrtho219);
-            for (k = 0; k < 3; k++) ((int*)&stPrev19)[k] = ((int*)p->a3_fPosition)[k];
+            AGO_MTH3D_M_vCopyVector(&stPrev19, (MTH3D_tdstVector_*)p->a3_fPosition);
             stDelta19.xX = 0.2f * stDelta19.xX;
             stDelta19.xY = 0.2f * stDelta19.xY;
             stDelta19.xZ = 0.2f * stDelta19.xZ;
-            A2 = 0.2f * AGO_MTH_xSqrt(stDelta19.xX * stDelta19.xX + stDelta19.xY * stDelta19.xY + stDelta19.xZ * stDelta19.xZ);
-            for (k = 0; k < 3; k++) ((int*)&stBase19)[k] = ((int*)p->a3_fPosition)[k];
+            {
+                float z = stDelta19.xZ;
+                float x = stDelta19.xX;
+                float y = stDelta19.xY;
+                float xSqr;
+                AGO_MTH_SQR3_TO(xSqr, x, y, z);
+                AGO_MTH_SQRT_TO(xSqr, xSqr);
+                A2 = 0.2f * xSqr;
+            }
+            AGO_MTH3D_M_vCopyVector(&stBase19, (MTH3D_tdstVector_*)p->a3_fPosition);
             Angle = 20.0f + 180.0f * (float)rand() / 2147483648.0f;
             for (i = 0; i < 5; i++)
             {
-                for (k = 0; k < 3; k++) ((int*)&stCur19)[k] = ((int*)&stBase19)[k];
+                AGO_MTH3D_M_vCopyVector(&stCur19, &stBase19);
                 stCur19.xX += stDelta19.xX;
                 stCur19.xY += stDelta19.xY;
                 stCur19.xZ += stDelta19.xZ;
-                for (k = 0; k < 3; k++) ((int*)&stBase19)[k] = ((int*)&stCur19)[k];
+                AGO_MTH3D_M_vCopyVector(&stBase19, &stCur19);
                 if (i == 4)
                 {
                     dx = 0.0f;
@@ -4007,15 +4044,15 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 }
                 else
                 {
-                    dx = -A2 + 2.0f * A2 * (float)rand() / 2147483648.0f;
-                    dy = -A2 + 2.0f * A2 * (float)rand() / 2147483648.0f;
+                    dx = -A2 + (A2 - -A2) * (float)rand() / 2147483648.0f;
+                    dy = -A2 + (A2 - -A2) * (float)rand() / 2147483648.0f;
                     timet = Angle;
                 }
                 stCur19.xX += dx * stOrtho119.xX + dy * stOrtho219.xX;
                 stCur19.xY += dx * stOrtho119.xY + dy * stOrtho219.xY;
                 stCur19.xZ += dx * stOrtho119.xZ + dy * stOrtho219.xZ;
                 GLI_vDrawWorldSemiLookatSprite(&stPrev19, &stCur19, p->fScale[0], (float)p->AnimTime, (i == 0) ? 0.0f : Angle, timet, (GLI_tdstMaterial_*)p->VisualMaterial, _p_stViewport, 0);
-                for (k = 0; k < 3; k++) ((int*)&stPrev19)[k] = ((int*)&stCur19)[k];
+                AGO_MTH3D_M_vCopyVector(&stPrev19, &stCur19);
             }
         }
         else if ((p->ulType & 0xF0000000) == 0x40000000 || (p->ulType & 0xF0000000) == 0x50000000 || (p->ulType & 0xF0000000) == 0x60000000)
@@ -4076,19 +4113,17 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
         else if ((p->ulType & 0xff) == 0x14)
         {
             CosTable = AGO2_g_pfCosTable;
-            stV1.xX = AGO_g_stMainCharacterCurrentPosition.xX;
-            stV1.xY = AGO_g_stMainCharacterCurrentPosition.xY;
-            stV1.xZ = AGO_g_stMainCharacterCurrentPosition.xZ;
-            stV1.xZ += p->a3_fPosition[2];
+            *(MTH3D_tdstVector_*)fV1 = AGO_g_stMainCharacterCurrentPosition;
+            fV1[2] += p->a3_fPosition[2];
             dPos = p->a3_fDirection[2] / 10.0f;
             Z = p->fScale[1];
             Angle = p->a3_fDirection[0];
-            Val1 = stV1.xZ + dPos * (Angle / 0.6283185f);
+            Val1 = fV1[2] + dPos * (Angle / 0.6283185f);
             Alpha = p->Transparency;
             A2 = Alpha / p->a3_fAdditionnalVector[1];
             scale = p->fScale[0];
-            VX.xX = stV1.xX + scale * CosTable[((int)(81.48733f * Angle) + 128) & 511];
-            VX.xY = stV1.xY + scale * CosTable[(int)(81.48733f * Angle) & 511];
+            VX.xX = fV1[0] + scale * CosTable[((int)(81.48733f * Angle) + 128) & 511];
+            VX.xY = fV1[1] + scale * CosTable[(int)(81.48733f * Angle) & 511];
             VX.xZ = Val1;
             i = (int)p->a3_fAdditionnalVector[1];
             while (Angle - 0.6283185f >= p->a3_fAdditionnalVector[0] && i != 0)
@@ -4098,8 +4133,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 vDir.xZ = VX.xZ;
                 Angle -= 0.6283185f;
                 Val1 -= dPos;
-                VX.xX = stV1.xX + scale * CosTable[((int)(81.48733f * Angle) + 128) & 511];
-                VX.xY = stV1.xY + scale * CosTable[(int)(81.48733f * Angle) & 511];
+                VX.xX = fV1[0] + scale * CosTable[((int)(81.48733f * Angle) + 128) & 511];
+                VX.xY = fV1[1] + scale * CosTable[(int)(81.48733f * Angle) & 511];
                 VX.xZ = Val1;
                 vDir2.xX = vDir.xX;
                 vDir2.xY = vDir.xY;
@@ -4171,10 +4206,10 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             v2[2] = 0.0f;
             for (i = 0; i < 3; i++)
             {
-                x1[i] = p->a3_fPosition[i];
-                x2[i] = x1[i] + p->fScale[0] * v1[i];
-                x3[i] = x2[i] + p->fScale[1] * v2[i];
-                x4[i] = x1[i] + p->fScale[1] * v2[i];
+                ((float*)(int)x1)[i] = p->a3_fPosition[i];
+                ((float*)(int)x2)[i] = ((float*)(int)x1)[i] + p->fScale[0] * v1[i];
+                ((float*)(int)x3)[i] = ((float*)(int)x2)[i] + p->fScale[1] * v2[i];
+                ((float*)(int)x4)[i] = ((float*)(int)x1)[i] + p->fScale[1] * v2[i];
             }
             GLI_vSetGlobalAlpha(p->Transparency);
             GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector_*)x1, (MTH3D_tdstVector_*)x2, (MTH3D_tdstVector_*)x3, (MTH3D_tdstVector_*)x4, (GLI_tdstMaterial_*)p->VisualMaterial);
@@ -8923,23 +8958,25 @@ void AGO_Define_OrthogonalVectors(MTH3D_tdstVector_* p_stDirection, MTH3D_tdstVe
     float fNorm2;
     float fNorm1;
     float x, y, z;
-    float x1, y1, z1, x2, y2, z2, x3, y3, z3;
+    float x2, y2, z2, x3, y3, z3;
+    float fX, fNegZ, fY, fZ;
 
-    x1 = -p_stDirection->xY;
-    y1 = p_stDirection->xX;
-    z1 = 0.0f;
+    fY = p_stDirection->xY;
+    fX = p_stDirection->xX;
+    fZ = p_stDirection->xZ;
+    fNegZ = -fZ;
+    x = -fY;
+    y = fX;
+    z = 0.0f;
     x2 = 0.0f;
-    y2 = -p_stDirection->xZ;
-    z2 = p_stDirection->xY;
-    x3 = -p_stDirection->xZ;
+    y2 = fNegZ;
+    z2 = fY;
+    x3 = fNegZ;
     y3 = 0.0f;
-    z3 = p_stDirection->xX;
-    fNorm1 = x1 * x1 + y1 * y1 + z1 * z1;
+    z3 = fX;
+    fNorm1 = x * x + y * y + z * z;
     fNorm3 = x3 * x3 + y3 * y3 + z3 * z3;
     fNorm2 = x2 * x2 + y2 * y2 + z2 * z2;
-    x = x1;
-    y = y1;
-    z = z1;
     if (fNorm2 > fNorm1)
     {
         x = x2;
@@ -8958,7 +8995,7 @@ void AGO_Define_OrthogonalVectors(MTH3D_tdstVector_* p_stDirection, MTH3D_tdstVe
     x *= fNorm1;
     y *= fNorm1;
     z *= fNorm1;
-    p_stV2->xX = p_stDirection->xY * z - p_stDirection->xZ * y;
+    p_stV2->xX = fY * z - fZ * y;
     p_stV2->xY = p_stDirection->xZ * x - p_stDirection->xX * z;
     p_stV2->xZ = p_stDirection->xX * y - p_stDirection->xY * x;
     p_stV1->xX = x;
@@ -8992,15 +9029,17 @@ void AGO_Define_OrthogonalVectorsV1Flat(MTH3D_tdstVector_* p_stDirection, MTH3D_
 {
     float fNorm1;
     float x, y, z;
-    x = -p_stDirection->xY;
+    float fY;
+    fY = p_stDirection->xY;
+    x = -fY;
     y = p_stDirection->xX;
     z = 0.0f;
     fNorm1 = x * x + y * y + z * z;
-    AGO_MTH_INVSQRT_TO(fNorm1);
+    fNorm1 = 1.0f / AGO_MTH_xSqrt(fNorm1);
     x *= fNorm1;
     y *= fNorm1;
     z *= fNorm1;
-    p_stV2->xX = p_stDirection->xY * z - p_stDirection->xZ * y;
+    p_stV2->xX = fY * z - p_stDirection->xZ * y;
     p_stV2->xY = p_stDirection->xZ * x - p_stDirection->xX * z;
     p_stV2->xZ = p_stDirection->xX * y - p_stDirection->xY * x;
     p_stV1->xX = x;

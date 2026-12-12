@@ -64,6 +64,39 @@ typedef union un_gsreg_2 un_gsreg_2;
 typedef union un_gsreg_4 un_gsreg_4;
 typedef union un_gsreg_5 un_gsreg_5;
 typedef union un_gsreg_19 un_gsreg_19;
+typedef union un_gsreg_42 un_gsreg_42;
+typedef union un_gsreg_7 un_gsreg_7;
+typedef union un_gsreg_24 un_gsreg_24;
+typedef union un_gsreg_29 un_gsreg_29;
+typedef union un_gsreg_36 un_gsreg_36;
+typedef union un_gsreg_35 un_gsreg_35;
+typedef union un_gsreg_33 un_gsreg_33;
+typedef union un_gsreg_23 un_gsreg_23;
+typedef union un_gsreg_15 un_gsreg_15;
+typedef union un_gsreg_41 un_gsreg_41;
+typedef union un_gsreg_0 un_gsreg_0;
+typedef union un_gsreg_31 un_gsreg_31;
+typedef union un_gsreg_9 un_gsreg_9;
+typedef union un_gsreg_13 un_gsreg_13;
+typedef union un_gsreg_28 un_gsreg_28;
+typedef union un_gsreg_34 un_gsreg_34;
+typedef union un_gsreg_3 un_gsreg_3;
+typedef union un_gsreg_sceGsReg un_gsreg_sceGsReg;
+typedef union un_gsreg_17 un_gsreg_17;
+typedef union un_gsreg_32 un_gsreg_32;
+typedef union un_gsreg_6 un_gsreg_6;
+typedef union un_gsreg_30 un_gsreg_30;
+typedef union un_gsreg_26 un_gsreg_26;
+typedef union un_gsreg_40 un_gsreg_40;
+typedef union un_gsreg_8 un_gsreg_8;
+typedef union un_gsreg_21 un_gsreg_21;
+typedef union un_gsreg_39 un_gsreg_39;
+typedef union un_gsreg_14 un_gsreg_14;
+typedef union un_gsreg_20 un_gsreg_20;
+typedef union un_gsreg_25 un_gsreg_25;
+typedef union un_gsreg_18 un_gsreg_18;
+typedef union un_gsreg_22 un_gsreg_22;
+typedef union un_gsreg_27 un_gsreg_27;
 typedef union anon_10 anon_10;
 typedef struct tagGScontext tagGScontext;
 typedef struct anon_16 anon_16;
@@ -647,62 +680,194 @@ union un_gsreg_19 {
     anon_19 bits;
     unsigned long long u64;
 };
+union un_gsreg_42 {
+    anon_42 bits;
+    unsigned long long u64;
+};
+union un_gsreg_7 {
+    anon_7 bits;
+    unsigned long long u64;
+};
+union un_gsreg_24 {
+    anon_24 bits;
+    unsigned long long u64;
+};
+union un_gsreg_29 {
+    anon_29 bits;
+    unsigned long long u64;
+};
+union un_gsreg_36 {
+    anon_36 bits;
+    unsigned long long u64;
+};
+union un_gsreg_35 {
+    anon_35 bits;
+    unsigned long long u64;
+};
+union un_gsreg_33 {
+    anon_33 bits;
+    unsigned long long u64;
+};
+union un_gsreg_23 {
+    anon_23 bits;
+    unsigned long long u64;
+};
+union un_gsreg_15 {
+    anon_15 bits;
+    unsigned long long u64;
+};
+union un_gsreg_41 {
+    anon_41 bits;
+    unsigned long long u64;
+};
+union un_gsreg_0 {
+    anon_0 bits;
+    unsigned long long u64;
+};
+union un_gsreg_31 {
+    anon_31 bits;
+    unsigned long long u64;
+};
+union un_gsreg_9 {
+    anon_9 bits;
+    unsigned long long u64;
+};
+union un_gsreg_13 {
+    anon_13 bits;
+    unsigned long long u64;
+};
+union un_gsreg_28 {
+    anon_28 bits;
+    unsigned long long u64;
+};
+union un_gsreg_34 {
+    anon_34 bits;
+    unsigned long long u64;
+};
+union un_gsreg_3 {
+    anon_3 bits;
+    unsigned long long u64;
+};
+union un_gsreg_sceGsReg {
+    tagsceGsReg bits;
+    unsigned long long u64;
+};
+union un_gsreg_17 {
+    anon_17 bits;
+    unsigned long long u64;
+};
+union un_gsreg_32 {
+    anon_32 bits;
+    unsigned long long u64;
+};
+union un_gsreg_6 {
+    anon_6 bits;
+    unsigned long long u64;
+};
+union un_gsreg_30 {
+    anon_30 bits;
+    unsigned long long u64;
+};
+union un_gsreg_26 {
+    anon_26 bits;
+    unsigned long long u64;
+};
+union un_gsreg_40 {
+    anon_40 bits;
+    unsigned long long u64;
+};
+union un_gsreg_8 {
+    anon_8 bits;
+    unsigned long long u64;
+};
+union un_gsreg_21 {
+    anon_21 bits;
+    unsigned long long u64;
+};
+union un_gsreg_39 {
+    anon_39 bits;
+    unsigned long long u64;
+};
+union un_gsreg_14 {
+    anon_14 bits;
+    unsigned long long u64;
+};
+union un_gsreg_20 {
+    anon_20 bits;
+    unsigned long long u64;
+};
+union un_gsreg_25 {
+    anon_25 bits;
+    unsigned long long u64;
+};
+union un_gsreg_18 {
+    anon_18 bits;
+    unsigned long long u64;
+};
+union un_gsreg_22 {
+    anon_22 bits;
+    unsigned long long u64;
+};
+union un_gsreg_27 {
+    anon_27 bits;
+    unsigned long long u64;
+};
 
 struct tagGScontext {
-    anon_42 PRIM; /* +0x0 */
-    anon_7 RGBAQ; /* +0x8 */
-    anon_24 ST; /* +0x10 */
-    anon_29 UV; /* +0x18 */
-    anon_36 XYZF2; /* +0x20 */
-    anon_35 XYZ2; /* +0x28 */
-    anon_33 TEX0_1; /* +0x30 */
-    anon_33 TEX0_2; /* +0x38 */
-    anon_23 CLAMP_1; /* +0x40 */
-    anon_23 CLAMP_2; /* +0x48 */
-    anon_15 FOG; /* +0x50 */
-    anon_36 XYZF3; /* +0x58 */
-    anon_35 XYZ3; /* +0x60 */
-    anon_41 TEX1_1; /* +0x68 */
-    anon_41 TEX1_2; /* +0x70 */
-    anon_0 TEX2_1; /* +0x78 */
-    anon_0 TEX2_2; /* +0x80 */
-    anon_31 XYOFFSET_1; /* +0x88 */
-    anon_31 XYOFFSET_2; /* +0x90 */
+    un_gsreg_42 PRIM; /* +0x0 */
+    un_gsreg_7 RGBAQ; /* +0x8 */
+    un_gsreg_24 ST; /* +0x10 */
+    un_gsreg_29 UV; /* +0x18 */
+    un_gsreg_36 XYZF2; /* +0x20 */
+    un_gsreg_35 XYZ2; /* +0x28 */
+    un_gsreg_33 TEX0_1; /* +0x30 */
+    un_gsreg_33 TEX0_2; /* +0x38 */
+    un_gsreg_23 CLAMP_1; /* +0x40 */
+    un_gsreg_23 CLAMP_2; /* +0x48 */
+    un_gsreg_15 FOG; /* +0x50 */
+    un_gsreg_36 XYZF3; /* +0x58 */
+    un_gsreg_35 XYZ3; /* +0x60 */
+    un_gsreg_41 TEX1_1; /* +0x68 */
+    un_gsreg_41 TEX1_2; /* +0x70 */
+    un_gsreg_0 TEX2_1; /* +0x78 */
+    un_gsreg_0 TEX2_2; /* +0x80 */
+    un_gsreg_31 XYOFFSET_1; /* +0x88 */
+    un_gsreg_31 XYOFFSET_2; /* +0x90 */
     un_gsreg_4 PRMODECONT; /* +0x98 */
     un_gsreg_2 PRMODE; /* +0xa0 */
-    anon_9 TEXCLUT; /* +0xa8 */
-    anon_13 SCANMSK; /* +0xb0 */
-    anon_28 MIPTBP1_1; /* +0xb8 */
-    anon_28 MIPTBP1_2; /* +0xc0 */
-    anon_34 MIPTBP2_1; /* +0xc8 */
-    anon_34 MIPTBP2_2; /* +0xd0 */
-    anon_3 TEXA; /* +0xd8 */
+    un_gsreg_9 TEXCLUT; /* +0xa8 */
+    un_gsreg_13 SCANMSK; /* +0xb0 */
+    un_gsreg_28 MIPTBP1_1; /* +0xb8 */
+    un_gsreg_28 MIPTBP1_2; /* +0xc0 */
+    un_gsreg_34 MIPTBP2_1; /* +0xc8 */
+    un_gsreg_34 MIPTBP2_2; /* +0xd0 */
+    un_gsreg_3 TEXA; /* +0xd8 */
     un_gsreg_19 FOGCOL; /* +0xe0 */
-    tagsceGsReg TEXFLUSH; /* +0xe8 */
-    anon_17 SCISSOR_1; /* +0xf0 */
-    anon_17 SCISSOR_2; /* +0xf8 */
+    un_gsreg_sceGsReg TEXFLUSH; /* +0xe8 */
+    un_gsreg_17 SCISSOR_1; /* +0xf0 */
+    un_gsreg_17 SCISSOR_2; /* +0xf8 */
     un_gsreg_5 ALPHA_1; /* +0x100 */
-    anon_5 ALPHA_2; /* +0x108 */
-    anon_32 DIMX; /* +0x110 */
-    anon_6 DTHE; /* +0x118 */
-    anon_30 COLCLAMP; /* +0x120 */
-    anon_26 TEST_1; /* +0x128 */
-    anon_26 TEST_2; /* +0x130 */
-    anon_40 PABE; /* +0x138 */
-    anon_8 FBA_1; /* +0x140 */
-    anon_8 FBA_2; /* +0x148 */
-    anon_21 FRAME_1; /* +0x150 */
-    anon_21 FRAME_2; /* +0x158 */
-    anon_39 ZBUF_1; /* +0x160 */
-    anon_39 ZBUF_2; /* +0x168 */
-    anon_14 BITBLTBUF; /* +0x170 */
-    anon_20 TRXPOS; /* +0x178 */
-    anon_25 TRXREG; /* +0x180 */
-    anon_18 TRXDIR; /* +0x188 */
+    un_gsreg_5 ALPHA_2; /* +0x108 */
+    un_gsreg_32 DIMX; /* +0x110 */
+    un_gsreg_6 DTHE; /* +0x118 */
+    un_gsreg_30 COLCLAMP; /* +0x120 */
+    un_gsreg_26 TEST_1; /* +0x128 */
+    un_gsreg_26 TEST_2; /* +0x130 */
+    un_gsreg_40 PABE; /* +0x138 */
+    un_gsreg_8 FBA_1; /* +0x140 */
+    un_gsreg_8 FBA_2; /* +0x148 */
+    un_gsreg_21 FRAME_1; /* +0x150 */
+    un_gsreg_21 FRAME_2; /* +0x158 */
+    un_gsreg_39 ZBUF_1; /* +0x160 */
+    un_gsreg_39 ZBUF_2; /* +0x168 */
+    un_gsreg_14 BITBLTBUF; /* +0x170 */
+    un_gsreg_20 TRXPOS; /* +0x178 */
+    un_gsreg_25 TRXREG; /* +0x180 */
+    un_gsreg_18 TRXDIR; /* +0x188 */
     tagsceGsReg HWREG; /* +0x190 */
-    anon_22 SIGNAL; /* +0x198 */
+    un_gsreg_22 SIGNAL; /* +0x198 */
     tagsceGsReg FINISH; /* +0x1a0 */
-    anon_27 LABEL; /* +0x1a8 */
+    un_gsreg_27 LABEL; /* +0x1a8 */
     anon_37 ModFlgs; /* +0x1b0 */
     anon_37 GlobalModFlgs; /* +0x1b8 */
     anon_10 PackageBuffer[518]; /* +0x1c0 */
@@ -1556,11 +1721,92 @@ void GsSendData(signed char type, anon_10* pdata)
 void GsUpdate(void)
 {
     anon_10 qword;
-    anon_10* pqCurrent;
-    anon_1* pCurTag;
-    _sceDmaTag* pDmaTag;
     int iRegs;
-    /* TODO: decompile from asm/... */
+    _sceDmaTag* pDmaTag;
+    anon_1* pCurTag;
+    anon_10* pqCurrent;
+
+#define GS_UPDATE_PACK(reg, addr) \
+    if (g_gsContext.ModFlgs.bits.reg##_Modified) { iRegs++; qword.u64Data[0] = g_gsContext.reg.u64; qword.ubData[8] = addr; *pqCurrent = qword; pqCurrent++; g_gsContext.ModFlgs.bits.reg##_Modified = 0; }
+
+    pDmaTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail;
+    iRegs = 0;
+    qword.u64Data[1] = 0;
+    qword.u64Data[0] = 0;
+    pCurTag = (anon_1*)(pDmaTag + 1);
+    pqCurrent = (anon_10*)(pCurTag + 1);
+    if (VU1BufferFreeSpace() < 54)
+        impPS2glFlush();
+    g_gsContext.GlobalModFlgs.flags |= g_gsContext.ModFlgs.flags;
+    GS_UPDATE_PACK(PRMODE, 0x1B)
+    GS_UPDATE_PACK(FOGCOL, 0x3D)
+    GS_UPDATE_PACK(ALPHA_1, 0x42)
+    GS_UPDATE_PACK(TEST_1, 0x47)
+    GS_UPDATE_PACK(FRAME_1, 0x4C)
+    GS_UPDATE_PACK(ZBUF_1, 0x4E)
+    if (g_gsContext.ModFlgs.flags & ~0x0000142110100000)
+    {
+        GS_UPDATE_PACK(PRMODECONT, 0x1A)
+        GS_UPDATE_PACK(PRIM, 0x00)
+        GS_UPDATE_PACK(TEX0_1, 0x06)
+        GS_UPDATE_PACK(TEX0_2, 0x07)
+        GS_UPDATE_PACK(CLAMP_1, 0x08)
+        GS_UPDATE_PACK(CLAMP_2, 0x09)
+        GS_UPDATE_PACK(FOG, 0x0A)
+        GS_UPDATE_PACK(XYZF3, 0x0C)
+        GS_UPDATE_PACK(XYZ3, 0x0D)
+        GS_UPDATE_PACK(TEX1_1, 0x14)
+        GS_UPDATE_PACK(TEX1_2, 0x15)
+        GS_UPDATE_PACK(TEX2_1, 0x16)
+        GS_UPDATE_PACK(TEX2_2, 0x17)
+        GS_UPDATE_PACK(XYOFFSET_1, 0x18)
+        GS_UPDATE_PACK(XYOFFSET_2, 0x19)
+        GS_UPDATE_PACK(TEXCLUT, 0x1C)
+        GS_UPDATE_PACK(SCANMSK, 0x22)
+        GS_UPDATE_PACK(MIPTBP1_1, 0x34)
+        GS_UPDATE_PACK(MIPTBP1_2, 0x35)
+        GS_UPDATE_PACK(MIPTBP2_1, 0x36)
+        GS_UPDATE_PACK(MIPTBP2_2, 0x37)
+        GS_UPDATE_PACK(TEXA, 0x3B)
+        GS_UPDATE_PACK(SCISSOR_1, 0x40)
+        GS_UPDATE_PACK(SCISSOR_2, 0x41)
+        GS_UPDATE_PACK(ALPHA_2, 0x43)
+        GS_UPDATE_PACK(DIMX, 0x44)
+        GS_UPDATE_PACK(DTHE, 0x45)
+        GS_UPDATE_PACK(COLCLAMP, 0x46)
+        GS_UPDATE_PACK(TEST_2, 0x48)
+        GS_UPDATE_PACK(PABE, 0x49)
+        GS_UPDATE_PACK(FBA_1, 0x4A)
+        GS_UPDATE_PACK(FBA_2, 0x4B)
+        GS_UPDATE_PACK(FRAME_2, 0x4D)
+        GS_UPDATE_PACK(ZBUF_2, 0x4F)
+        GS_UPDATE_PACK(BITBLTBUF, 0x50)
+        GS_UPDATE_PACK(TRXPOS, 0x51)
+        GS_UPDATE_PACK(TRXREG, 0x52)
+        GS_UPDATE_PACK(TRXDIR, 0x53)
+        GS_UPDATE_PACK(SIGNAL, 0x60)
+        GS_UPDATE_PACK(LABEL, 0x62)
+        GS_UPDATE_PACK(RGBAQ, 0x01)
+        GS_UPDATE_PACK(ST, 0x02)
+        GS_UPDATE_PACK(UV, 0x03)
+        GS_UPDATE_PACK(XYZF2, 0x04)
+        GS_UPDATE_PACK(XYZ2, 0x05)
+        GS_UPDATE_PACK(TEXFLUSH, 0x3F)
+    }
+    ((anon_10*)pCurTag)->u64Data[0] = 0;
+    ((anon_10*)pCurTag)->u64Data[1] = 0;
+    pCurTag->NLOOP = iRegs;
+    pCurTag->EOP = 1;
+    pCurTag->FLG = 0;
+    pCurTag->NREG = 1;
+    pCurTag->REGS0 = 14;
+    pDmaTag->qwc = iRegs + 1;
+    pDmaTag->mark = 0;
+    pDmaTag->id = 0x10;
+    pDmaTag->p[0] = 0x11000000;
+    pDmaTag->p[1] = (iRegs + 1) | 0x50000000;
+    g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iRegs + 2);
+    if (g_gsContext.iBufCount > 1) { unsigned long iCount; _sceDmaTag* pNewTag; g_gsContext.pCurTag->EOP = 1; iCount = g_gsContext.iBufCount; pNewTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail; pNewTag->qwc = iCount; pNewTag->mark = 0; pNewTag->id = 0x10; pNewTag->p[0] = 0x11000000; pNewTag->p[1] = iCount | 0x50000000; memcpy(pNewTag + 1, g_gsContext.PackageBuffer, iCount * 16); g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iCount + 1); } g_gsContext.iRegs = 0; g_gsContext.iBufCount = 1; g_gsContext.pqCurrent = &g_gsContext.PackageBuffer[1]; g_gsContext.pCurTag = (anon_1*)&g_gsContext.PackageBuffer[0]; gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 509–546 */

@@ -16,13 +16,13 @@ typedef struct tagListData tagListData;
 typedef struct anon_28 anon_28;
 typedef struct anon_45 anon_45;
 typedef struct tag_stDoubleBufAdd tag_stDoubleBufAdd;
-typedef struct anon_3 anon_3;
+typedef union anon_3 anon_3;
 typedef union unFunction unFunction;
 typedef struct tagGLlistnode tagGLlistnode;
 typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_53 anon_53;
 typedef struct anon_10 anon_10;
-typedef struct anon_23 anon_23;
+typedef union anon_23 anon_23;
 typedef struct anon_27 anon_27;
 typedef struct anon_4 anon_4;
 typedef struct tagGLlistdatas tagGLlistdatas;
@@ -41,7 +41,7 @@ typedef struct anon_34 anon_34;
 typedef struct anon_7 anon_7;
 typedef struct anon_8 anon_8;
 typedef struct anon_52 anon_52;
-typedef struct anon_11 anon_11;
+typedef union anon_11 anon_11;
 typedef struct anon_31 anon_31;
 typedef struct anon_38 anon_38;
 typedef struct anon_46 anon_46;
@@ -246,7 +246,8 @@ struct tag_stDoubleBufAdd {
     } disp; /* +0x10 */
 };
 
-struct anon_3 {
+union anon_3 {
+    struct {
     unsigned int FBP : 9; /* bit 0, byte +0x0 */
     unsigned int FBW : 6; /* bit 9, byte +0x0 */
     unsigned int PSM : 5; /* bit 15, byte +0x0 */
@@ -254,6 +255,8 @@ struct anon_3 {
     unsigned int DBX : 11; /* bit 0, byte +0x4 */
     unsigned int DBY : 11; /* bit 11, byte +0x4 */
     unsigned int p1 : 10; /* bit 22, byte +0x4 */
+    };
+    unsigned long long u64;
 };
 
 union unFunction {
@@ -293,7 +296,8 @@ struct anon_10 {
     unsigned int p1; /* +0x4 */
 };
 
-struct anon_23 {
+union anon_23 {
+    struct {
     unsigned int DX : 12; /* bit 0, byte +0x0 */
     unsigned int DY : 11; /* bit 12, byte +0x0 */
     unsigned int MAGH : 4; /* bit 23, byte +0x0 */
@@ -302,6 +306,8 @@ struct anon_23 {
     unsigned int DW : 12; /* bit 0, byte +0x4 */
     unsigned int DH : 11; /* bit 12, byte +0x4 */
     unsigned int p1 : 9; /* bit 23, byte +0x4 */
+    };
+    unsigned long long u64;
 };
 
 struct anon_27 {
@@ -464,12 +470,15 @@ struct anon_52 {
     unsigned long pad11 : 53; /* bit 11, byte +0x0 */
 };
 
-struct anon_11 {
+union anon_11 {
+    struct {
     unsigned int R : 8; /* bit 0, byte +0x0 */
     unsigned int G : 8; /* bit 8, byte +0x0 */
     unsigned int B : 8; /* bit 16, byte +0x0 */
     unsigned int A : 8; /* bit 24, byte +0x0 */
     float Q; /* +0x4 */
+    };
+    unsigned long long u64;
 };
 
 struct anon_31 {
@@ -1305,8 +1314,8 @@ _GL_BUFFERINFO g_stBufferInfo;
 tagGScontext g_gsContext;
 tagGLcontext g_PS2glContext;
 int VBLCallback(int);
-int PS2glLiberator;
-int PS2glAllocator64;
+void (*PS2glLiberator)(void*);
+void* (*PS2glAllocator64)(unsigned int);
 void impPS2glFlush(void);
 void PS2glSetInteger(unsigned int pname, int param);
 void PS2glExecSwapBuffers(void);
@@ -1327,6 +1336,17 @@ void GsSendData(int, void*);
 void internalFullScreenQuad(unsigned int mask, float R, float G, float B, float A, float u1, float v1, float u2, float v2, unsigned char bBlend);
 void impPS2glFinish(void);
 int sceGsSwapDBuffDc(void*, int);
+void* memcpy(void*, const void*, unsigned int);
+void* memset(void*, int, unsigned int);
+int sceGsSyncVCallback(int (*)(int));
+int sceGsResetGraph(short mode, short inter, short omode, short ffmode);
+int sceGsSetDefDBuffDc(anon_33* db, short psm, short w, short h, short ztest, short zpsm, short clear);
+int sceGsSetDefLoadImage(anon_22* lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
+int sceGsExecLoadImage(anon_22* lp, void* srcaddr);
+void impPS2glDepthRange(double zNear, double zFar);
+void impPS2glDisable(unsigned int cap);
+void PS2glViewOrg(float xOrg, float yOrg);
+void PS2glViewport(int x, int y, int width, int height);
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
@@ -2179,20 +2199,436 @@ void PS2glClearBuffers(void)
  */
 unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo)
 {
-    unsigned int uiOldMontionBlurIntensity;
-    int j;
-    int i;
+    int iTextureBase, iBufferSpan32, iBufferSpan, iBufferSpanEnlarged, iSecondBufferSpan, iSecondBufferSpan32 = 0;
+    unsigned char bPAL, bInterlace, bEnlarge = 0;
     char* pEmptyMemory;
-    unsigned char bEnlarge;
-    unsigned char bInterlace;
-    unsigned char bPAL;
-    int iSecondBufferSpan32;
-    int iSecondBufferSpan;
-    int iBufferSpanEnlarged;
-    int iBufferSpan32;
-    int iBufferSpan;
-    int iTextureBase;
-    /* TODO: decompile from asm/... */
+    short j;
+    int i;
+
+    if (g_bEnvInitialized)
+    {
+        PS2glClearBuffers();
+    }
+
+    memcpy(&g_stBufferInfo, pBufferInfo, sizeof(_GL_BUFFERINFO));
+    pBufferInfo = &g_stBufferInfo;
+    if (g_stBufferInfo.iScreenHeight <= 288)
+        g_stBufferInfo.bPlainBufferMode = 1;
+    if (g_stBufferInfo.iAccumBufferDepth == 32 && g_stBufferInfo.iFrameBufferDepth == 16)
+        g_stBufferInfo.iAccumBufferDepth = 16;
+
+    if (g_stBufferInfo.iScreenHeight >= 512 || g_stBufferInfo.iScreenHeight == 256)
+        bPAL = 1;
+    else
+        bPAL = 0;
+    bInterlace = 0;
+    if (g_stBufferInfo.iScreenHeight > 288 && !PS2GL_g_bProgressiveScan)
+        bInterlace = 1;
+
+    g_iFrame = 0;
+
+    iBufferSpan = (g_stBufferInfo.iScreenWidth * g_stBufferInfo.iScreenHeight) >> 12;
+    if ((iBufferSpan << 12) != g_stBufferInfo.iScreenWidth * g_stBufferInfo.iScreenHeight)
+        iBufferSpan++;
+    iBufferSpan32 = iBufferSpan << 5;
+
+    if (g_stBufferInfo.iSecondBufferWidth && g_stBufferInfo.iSecondBufferHeight)
+    {
+        iSecondBufferSpan = (g_stBufferInfo.iSecondBufferWidth * g_stBufferInfo.iSecondBufferHeight) >> 12;
+        if ((iSecondBufferSpan << 12) != g_stBufferInfo.iSecondBufferWidth * g_stBufferInfo.iSecondBufferHeight)
+            iSecondBufferSpan++;
+        iSecondBufferSpan32 = iSecondBufferSpan << 5;
+
+        if (g_stBufferInfo.iSecondBufferHeight == 224 || g_stBufferInfo.iSecondBufferHeight == 288)
+        {
+            iSecondBufferSpan = (g_stBufferInfo.iSecondBufferWidth * (g_stBufferInfo.iSecondBufferHeight + 32)) >> 12;
+            if ((iSecondBufferSpan << 12) != g_stBufferInfo.iSecondBufferWidth * g_stBufferInfo.iSecondBufferHeight)
+                iSecondBufferSpan++;
+            iSecondBufferSpan32 = iSecondBufferSpan << 5;
+        }
+    }
+    else
+    {
+        iSecondBufferSpan = 0;
+    }
+
+    sceGsSyncVCallback(VBLCallback);
+
+    if (!g_bEnvInitialized)
+    {
+        anon_22 gsLoadImage;
+
+        pEmptyMemory = (char*)PS2glAllocator64(0x40000);
+        memset(pEmptyMemory, 0, 0x40000);
+
+        PS2glGsSyncPath();
+
+        if (g_UseOwnVBLHandler)
+            MyGsSyncV(0);
+        else
+            sceGsSyncV(0);
+
+        sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), bPAL ? 0 : (PS2GL_g_bProgressiveScan ? 1 : 0));
+
+        for (j = 0, i = 0; i < 16; i++) { sceGsSetDefLoadImage(&gsLoadImage, j, 4, 0, 0, 0, 256, 256); j += 0x400; FlushCache(0); PS2glGsSyncPath(); sceGsExecLoadImage(&gsLoadImage, pEmptyMemory); PS2glGsSyncPath(); }
+
+        sceGsSetDefDBuffDc(&g_stDoubleBuf, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x3A, 1);
+
+        g_stDoubleBuf.clear0.rgbaq.u64 = 0x3F80000080000000;
+        g_stDoubleBuf.clear1.rgbaq.u64 = 0x3F80000080000000;
+
+        FlushCache(0);
+
+        sceGsSwapDBuffDc(&g_stDoubleBuf, g_iFrame);
+        sceGsSwapDBuffDc(&g_stDoubleBuf, g_iFrame + 1);
+
+        PS2glLiberator(pEmptyMemory);
+    }
+
+    if (pBufferInfo->bPlainBufferMode)
+    {
+        if (g_stBufferInfo.iScreenHeight == 224 || g_stBufferInfo.iSecondBufferHeight == 288)
+        {
+            iBufferSpan = (g_stBufferInfo.iScreenWidth * (g_stBufferInfo.iScreenHeight + 32)) >> 12;
+            if ((iBufferSpan << 12) != g_stBufferInfo.iScreenWidth * g_stBufferInfo.iScreenHeight)
+                iBufferSpan++;
+            iBufferSpan32 = iBufferSpan << 5;
+        }
+
+        if (pBufferInfo->iFrameBufferDepth == 16)
+        {
+            sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), bPAL ? 0 : (PS2GL_g_bProgressiveScan ? 1 : 0));
+            sceGsSetDefDBuffDc(&g_stDoubleBuf, pBufferInfo->iDepthBufferDepth == 24 ? 0xA : 2, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x32, 0);
+
+            g_stDoubleBuf.disp[0].dispfb.FBP = 0;
+            g_stDoubleBuf.draw01.frame1.FBP = 0;
+            g_stDoubleBuf.draw02.frame2.FBP = 0;
+
+            if (pBufferInfo->bDoubleBufferMode)
+            {
+                g_stDoubleBuf.disp[1].dispfb.FBP = iBufferSpan;
+                g_stDoubleBuf.draw01.zbuf1.ZBP = iBufferSpan * 2;
+                g_stDoubleBuf.draw02.zbuf2.ZBP = iBufferSpan * 2;
+                g_stDoubleBuf.draw11.frame1.FBP = iBufferSpan;
+                g_stDoubleBuf.draw12.frame2.FBP = iBufferSpan;
+                g_stDoubleBuf.draw11.zbuf1.ZBP = iBufferSpan * 2;
+                g_stDoubleBuf.draw12.zbuf2.ZBP = iBufferSpan * 2;
+
+                iTextureBase = iBufferSpan32 * 512;
+                if (pBufferInfo->iDepthBufferDepth == 24)
+                    iTextureBase += iBufferSpan32 * 512;
+                else
+                    iTextureBase += iBufferSpan32 * 256;
+            }
+            else
+            {
+                g_stDoubleBuf.disp[1].dispfb.FBP = 0;
+                g_stDoubleBuf.draw01.zbuf1.ZBP = iBufferSpan;
+                g_stDoubleBuf.draw02.zbuf2.ZBP = iBufferSpan;
+                g_stDoubleBuf.draw11.frame1.FBP = 0;
+                g_stDoubleBuf.draw12.frame2.FBP = 0;
+                g_stDoubleBuf.draw11.zbuf1.ZBP = iBufferSpan;
+                g_stDoubleBuf.draw12.zbuf2.ZBP = iBufferSpan;
+
+                iTextureBase = iBufferSpan32 * 256;
+                if (pBufferInfo->iDepthBufferDepth == 24)
+                    iTextureBase += iBufferSpan32 * 512;
+                else
+                    iTextureBase += iBufferSpan32 * 256;
+            }
+
+            g_stDoubleBufAdd.fb.dispfb1q[0] = g_stDoubleBuf.disp[0].dispfb.u64;
+            g_stDoubleBufAdd.disp.display1q[0] = g_stDoubleBuf.disp[0].display.u64;
+            g_stDoubleBuf.disp[0].dispfb.DBY = 1;
+            g_stDoubleBuf.disp[0].display.DH = g_stDoubleBufAdd.disp.display1[0].DH - 1;
+
+            g_stDoubleBuf.disp[0].pmode.ALP = 0x80;
+            g_stDoubleBuf.disp[0].pmode.EN1 = 1;
+            g_stDoubleBuf.disp[0].pmode.EN2 = 1;
+
+            g_stDoubleBufAdd.fb.dispfb1q[1] = g_stDoubleBuf.disp[1].dispfb.u64;
+            g_stDoubleBufAdd.disp.display1q[1] = g_stDoubleBuf.disp[1].display.u64;
+            g_stDoubleBuf.disp[1].dispfb.DBY = 1;
+            g_stDoubleBuf.disp[1].display.DH = g_stDoubleBufAdd.disp.display1[1].DH - 1;
+
+            g_stDoubleBuf.disp[1].pmode.ALP = 0x80;
+            g_stDoubleBuf.disp[1].pmode.EN1 = 1;
+            g_stDoubleBuf.disp[1].pmode.EN2 = 1;
+
+            PS2glSetInteger(0x422, pBufferInfo->iDepthBufferDepth == 24 ? 24 : 16);
+            PS2glSetInteger(0x423, 16);
+            PS2glSetInteger(0x438, 0);
+        }
+        else
+        {
+            sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), bPAL ? 0 : (PS2GL_g_bProgressiveScan ? 1 : 0));
+            sceGsSetDefDBuffDc(&g_stDoubleBuf, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x3A, 0);
+
+            g_stDoubleBuf.disp[0].dispfb.FBP = 0;
+            g_stDoubleBuf.draw01.frame1.FBP = 0;
+            g_stDoubleBuf.draw02.frame2.FBP = 0;
+
+            if (pBufferInfo->bDoubleBufferMode)
+            {
+                g_stDoubleBuf.disp[1].dispfb.FBP = iBufferSpan * 2;
+                g_stDoubleBuf.draw01.zbuf1.ZBP = iBufferSpan * 4;
+                g_stDoubleBuf.draw02.zbuf2.ZBP = iBufferSpan * 4;
+                g_stDoubleBuf.draw11.frame1.FBP = iBufferSpan * 2;
+                g_stDoubleBuf.draw12.frame2.FBP = iBufferSpan * 2;
+                g_stDoubleBuf.draw11.zbuf1.ZBP = iBufferSpan * 4;
+                g_stDoubleBuf.draw12.zbuf2.ZBP = iBufferSpan * 4;
+
+                iTextureBase = iBufferSpan32 * 1024;
+                if (pBufferInfo->iDepthBufferDepth == 24)
+                    iTextureBase += iBufferSpan32 * 512;
+                else
+                    iTextureBase += iBufferSpan32 * 256;
+            }
+            else
+            {
+                g_stDoubleBuf.disp[1].dispfb.FBP = 0;
+                g_stDoubleBuf.draw01.zbuf1.ZBP = iBufferSpan * 4;
+                g_stDoubleBuf.draw02.zbuf2.ZBP = iBufferSpan * 4;
+                g_stDoubleBuf.draw11.frame1.FBP = iBufferSpan * 2;
+                g_stDoubleBuf.draw12.frame2.FBP = iBufferSpan * 2;
+                g_stDoubleBuf.draw11.zbuf1.ZBP = iBufferSpan * 4;
+                g_stDoubleBuf.draw12.zbuf2.ZBP = iBufferSpan * 4;
+
+                iTextureBase = iBufferSpan32 * 512;
+                if (pBufferInfo->iDepthBufferDepth == 24)
+                    iTextureBase += iBufferSpan32 * 512;
+                else
+                    iTextureBase += iBufferSpan32 * 256;
+            }
+
+            g_stDoubleBufAdd.fb.dispfb1q[0] = g_stDoubleBuf.disp[0].dispfb.u64;
+            g_stDoubleBufAdd.disp.display1q[0] = g_stDoubleBuf.disp[0].display.u64;
+            g_stDoubleBuf.disp[0].dispfb.DBY = 1;
+            g_stDoubleBuf.disp[0].display.DH = g_stDoubleBufAdd.disp.display1[0].DH - 1;
+
+            g_stDoubleBuf.disp[0].pmode.ALP = 0x80;
+            g_stDoubleBuf.disp[0].pmode.EN1 = 1;
+            g_stDoubleBuf.disp[0].pmode.EN2 = 1;
+
+            g_stDoubleBufAdd.fb.dispfb1q[1] = g_stDoubleBuf.disp[1].dispfb.u64;
+            g_stDoubleBufAdd.disp.display1q[1] = g_stDoubleBuf.disp[1].display.u64;
+            g_stDoubleBuf.disp[1].dispfb.DBY = 1;
+            g_stDoubleBuf.disp[1].display.DH = g_stDoubleBufAdd.disp.display1[1].DH - 1;
+
+            g_stDoubleBuf.disp[1].pmode.ALP = 0x80;
+            g_stDoubleBuf.disp[1].pmode.EN1 = 1;
+            g_stDoubleBuf.disp[1].pmode.EN2 = 1;
+
+            PS2glSetInteger(0x422, pBufferInfo->iDepthBufferDepth == 24 ? 24 : 16);
+            PS2glSetInteger(0x423, 32);
+            PS2glSetInteger(0x438, 0);
+        }
+
+        g_PS2glContext.vScissorBox[0] = 0;
+        g_PS2glContext.vScissorBox[1] = 0;
+        g_PS2glContext.vScissorBox[2] = (float)g_stBufferInfo.iScreenWidth;
+        g_PS2glContext.vScissorBox[3] = (float)g_stBufferInfo.iScreenHeight;
+
+        if (g_stBufferInfo.iAuxBufferBase)
+        {
+            g_stBufferInfo.iAuxBufferBase = iTextureBase >> 13;
+            iTextureBase += iBufferSpan32 << 8;
+            g_stBufferInfo.iAuxBufferSize = 0;
+        }
+        else
+        {
+            g_stBufferInfo.iAuxBufferSize = iBufferSpan32 << 8;
+        }
+
+        if (g_stDoubleBuf.draw01.zbuf1.PSM == 2)
+            g_stBufferInfo.iAuxBufferPSM = 2;
+        else
+            g_stBufferInfo.iAuxBufferPSM = 0xA;
+
+        if (g_stBufferInfo.iAccumBufferDepth)
+        {
+            g_stBufferInfo.iAccumBufferBase = iTextureBase >> 13;
+            iTextureBase += iBufferSpan32 << 8;
+            if (g_stBufferInfo.iAccumBufferDepth == 32)
+            {
+                iTextureBase += iBufferSpan32 << 8;
+                g_stBufferInfo.iAccumBufferPSM = 0;
+            }
+            else
+            {
+                g_stBufferInfo.iAccumBufferPSM = g_stBufferInfo.iAuxBufferPSM;
+            }
+        }
+    }
+    else
+    {
+        if (g_stBufferInfo.iScreenHeight == 448 || g_stBufferInfo.iScreenHeight == 576)
+            bEnlarge = 1;
+
+        if (pBufferInfo->iFrameBufferDepth == 16)
+        {
+            sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), 1);
+            sceGsSetDefDBuffDc(&g_stDoubleBuf, pBufferInfo->iDepthBufferDepth == 24 ? 0xA : 2, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight >> 1, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x32, 0);
+
+            PS2glSetInteger(0x422, pBufferInfo->iDepthBufferDepth == 24 ? 24 : 16);
+            PS2glSetInteger(0x423, 32);
+            PS2glSetInteger(0x438, 1);
+
+            iTextureBase = iBufferSpan32 * 256;
+            if (pBufferInfo->iDepthBufferDepth == 24 || bEnlarge)
+                iTextureBase += iBufferSpan32 * 256;
+            else
+                iTextureBase += iBufferSpan32 * 128;
+        }
+        else
+        {
+            sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), 1);
+            sceGsSetDefDBuffDc(&g_stDoubleBuf, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight >> 1, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x3A, 0);
+
+            PS2glSetInteger(0x422, pBufferInfo->iDepthBufferDepth == 24 ? 24 : 16);
+            PS2glSetInteger(0x423, 32);
+            PS2glSetInteger(0x438, 1);
+
+            iTextureBase = iBufferSpan32 * 512;
+            if (pBufferInfo->iDepthBufferDepth == 24 || bEnlarge)
+                iTextureBase += iBufferSpan32 * 256;
+            else
+                iTextureBase += iBufferSpan32 * 128;
+        }
+
+        g_PS2glContext.vScissorBox[0] = 0;
+        g_PS2glContext.vScissorBox[1] = 0;
+        g_PS2glContext.vScissorBox[2] = (float)g_stBufferInfo.iScreenWidth;
+        g_PS2glContext.vScissorBox[3] = (float)(g_stBufferInfo.iScreenHeight >> 1);
+
+        if (g_stBufferInfo.iAuxBufferBase)
+        {
+            g_stBufferInfo.iAuxBufferBase = iTextureBase >> 13;
+            iTextureBase += iBufferSpan32 << 7;
+            g_stBufferInfo.iAuxBufferSize = 0;
+        }
+        else
+        {
+            g_stBufferInfo.iAuxBufferSize = iBufferSpan32 << 8;
+        }
+
+        if (g_stDoubleBuf.draw01.zbuf1.PSM == 2)
+            g_stBufferInfo.iAuxBufferPSM = 2;
+        else
+            g_stBufferInfo.iAuxBufferPSM = 0xA;
+
+        if (g_stBufferInfo.iAccumBufferDepth)
+        {
+            g_stBufferInfo.iAccumBufferBase = iTextureBase >> 13;
+            iTextureBase += iBufferSpan32 << 7;
+            if (g_stBufferInfo.iAccumBufferDepth == 32)
+            {
+                iTextureBase += iBufferSpan32 << 7;
+                g_stBufferInfo.iAccumBufferPSM = 0;
+            }
+            else
+            {
+                g_stBufferInfo.iAccumBufferPSM = g_stBufferInfo.iAuxBufferPSM;
+            }
+        }
+    }
+
+    if (!g_stBufferInfo.iAuxBufferBase)
+    {
+        i = (iTextureBase + 14) >> 13;
+        g_stBufferInfo.iAuxBufferBase = i;
+        i = (i << 13) - iTextureBase;
+        i += g_stBufferInfo.iAuxBufferSize;
+        g_stBufferInfo.iAuxBufferSize = (i + 0xFFF) / 4096;
+    }
+
+    if (iSecondBufferSpan)
+    {
+        g_stBufferInfo.iSecondBufferBase = iTextureBase >> 13;
+        iTextureBase += iSecondBufferSpan32 << 8;
+        g_stBufferInfo.iSecondBufferZBase = iTextureBase >> 13;
+        iTextureBase += iSecondBufferSpan32 << 8;
+        g_stBufferInfo.iSecondBufferPSM = 2;
+        g_stBufferInfo.iSecondBufferZPSM = 2;
+    }
+    else
+    {
+        g_stBufferInfo.iSecondBufferBase = 0;
+    }
+
+    if (iTextureBase < 0x1A4000)
+        iTextureBase = 0x1A4000;
+    PS2glSetInteger(0x440, iTextureBase);
+
+    g_stDoubleBuf.draw01.dthe.DTHE = 1;
+    g_stDoubleBuf.draw02.dthe.DTHE = 1;
+    g_stDoubleBuf.draw11.dthe.DTHE = 1;
+    g_stDoubleBuf.draw12.dthe.DTHE = 1;
+    g_PS2glContext.nEnableBits |= 0x200;
+    g_gsContext.DTHE.DTHE = 1; g_gsContext.ModFlgs.DTHE_Modified = 1;
+    g_gsContext.DIMX.DIMX00 = 4; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX01 = 2; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX02 = 5; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX03 = 3; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX10 = 0; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX11 = 6; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX12 = 1; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX13 = 7; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX20 = 5; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX21 = 3; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX22 = 4; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX23 = 2; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX30 = 1; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX31 = 7; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX32 = 0; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX33 = 7; g_gsContext.ModFlgs.DIMX_Modified = 1;
+
+    g_stDoubleBuf.draw01.test1addr = g_stDoubleBuf.draw11.test1addr = 0xF;
+    g_stDoubleBuf.draw02.test2addr = g_stDoubleBuf.draw12.test2addr = 0xF;
+    g_stDoubleBuf.draw01.dtheaddr = g_stDoubleBuf.draw11.dtheaddr = 0xF;
+    g_stDoubleBuf.draw02.dtheaddr = g_stDoubleBuf.draw12.dtheaddr = 0xF;
+    g_stDoubleBuf.draw01.prmodecontaddr = g_stDoubleBuf.draw11.prmodecontaddr = 0xF;
+    g_stDoubleBuf.draw02.prmodecontaddr = g_stDoubleBuf.draw12.prmodecontaddr = 0xF;
+
+    impPS2glDepthRange(0.0, 1.0);
+    g_gsContext.TEXA.TA0 = 0; g_gsContext.ModFlgs.TEXA_Modified = 1;
+    g_gsContext.TEXA.TA1 = 0x80; g_gsContext.ModFlgs.TEXA_Modified = 1;
+
+    if (pBufferInfo->bPlainBufferMode)
+    {
+        PS2glSetInteger(0x430, g_stDoubleBuf.draw11.frame1.FBP << 5);
+        PS2glSetInteger(0x431, g_stDoubleBuf.draw01.frame1.FBP << 5);
+    }
+    else
+    {
+        PS2glSetInteger(0x430, g_stDoubleBuf.draw01.frame1.FBP << 5);
+        PS2glSetInteger(0x431, g_stDoubleBuf.draw11.frame1.FBP << 5);
+    }
+
+    g_gsContext.COLCLAMP.CLAMP = 1; g_gsContext.ModFlgs.COLCLAMP_Modified = 1;
+    PS2glSetInteger(0x421, g_stDoubleBuf.draw01.zbuf1.ZBP << 5);
+
+    PS2glViewOrg(g_stDoubleBuf.draw01.xyoffset1.OFX / 16.0f, g_stDoubleBuf.draw01.xyoffset1.OFY / 16.0f);
+    PS2glViewport(0, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight);
+
+    sceGsSyncVCallback(VBLCallback);
+
+    impPS2glFlush();
+
+    {
+        unsigned int uiOldMontionBlurIntensity = g_PS2glContext.uiMotionBlurIntensity;
+        g_PS2glContext.uiMotionBlurIntensity = 0;
+
+        PS2glExecSwapBuffers();
+        g_PS2glContext.uiMotionBlurIntensity = uiOldMontionBlurIntensity;
+    }
+
+    g_stDoubleBuf.draw01.scissor1addr = g_stDoubleBuf.draw11.scissor1addr = 0xF;
+    g_stDoubleBuf.draw02.scissor2addr = g_stDoubleBuf.draw12.scissor2addr = 0xF;
+
+    impPS2glDisable(0xC11);
+
+    return 1;
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_BufferControl.c lines 949–990 */

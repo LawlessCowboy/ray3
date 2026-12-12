@@ -1631,7 +1631,10 @@ void fn_vMakeCharacterThink(HIE_tdstSuperObject_* p_stSuperObj)
                             }
                         }
                     }
-                    GAM_vClearCop0Register24Sync();
+                    /* mtc0 zero, $24 (see GAM_vClearCop0Register24Sync). As a
+                     * volatile asm it keeps h_Brain live past the mind load, so
+                     * the second p_stMind test goes to a0 as in retail. */
+                    asm volatile { mtbpc zero }
                 }
             }
         }

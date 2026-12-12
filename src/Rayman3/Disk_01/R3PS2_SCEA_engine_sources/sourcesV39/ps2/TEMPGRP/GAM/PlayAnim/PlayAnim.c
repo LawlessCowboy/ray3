@@ -1852,7 +1852,7 @@ unsigned char PLA_bCheckDistForInterpol(HIE_tdstSuperObject_* p_stActorSO)
     {
         float *pY;
         float *pZ;
-        hCam = CAM_fn_hGetActiveCamera();
+        hCam = CAM_fn_hGetActiveCamera(i);
         {
             int *pPos = (int *)&p_stActorSO->hGlobalMatrix->stTransformMatrix.stCol_3;
             stDiff.i[0] = pPos[0];
@@ -3025,37 +3025,28 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
     tdstSubAnimInUse_* hNextSubAnim;
     tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
     unsigned char ucStateSpeed;
-    tdstEvent_* p_stEvent;
-    int i;
-    unsigned char ucEventCount;
-    unsigned int ulAddFrame;
-    int lValue;
-    unsigned char bBTLevel;
-    unsigned int ulAnimLength;
 
+    /* no current state: nothing to play */
     if (p_stCurrentState == NULL)
-    {
         return 0;
-    }
 
     fn_vChangeStorageBank(h_Current3dData->h_Family->ucStorageBank);
 
     p_stCurrentAnim = p_stCurrentState->p_stAnim;
     if (p_stCurrentAnim == NULL)
     {
-        tdstState_* h_WantedState;
-
         PLA_fn_vComputeNextFrame(p_stSuperObject);
-        h_WantedState = h_Current3dData->h_WantedState;
-        if (h_Current3dData->h_CurrentState != h_WantedState)
+        p_stCurrentState = h_Current3dData->h_WantedState;
+        if (h_Current3dData->h_CurrentState != p_stCurrentState)
         {
-            h_Current3dData->h_CurrentState = h_WantedState;
+            h_Current3dData->h_CurrentState = p_stCurrentState;
             fn_vUpdateCurrentActivationForCharacter(p_stSuperObject);
         }
         return 1;
     }
 
-    if (!p_stCurrentAnim->ucFlagMergeAnim)
+    /* morph data of the current animation */
+    if (p_stCurrentAnim->ucFlagMergeAnim == 0)
     {
         p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(p_stCurrentAnim->uwNumOfA3dGENERAL, 0);
         if (p_stCurrentA3dGENERAL->uwNumberOfMorphData > 0)
@@ -3064,25 +3055,25 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
             p_stCurrentAnim->d_stMorphDataArray = NULL;
     }
 
+    /* end of the animation, or state change requested */
     if ((unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame) == p_stCurrentAnim->uwNumberOfFrames || h_Current3dData->ucFlagModifState == 1)
     {
         if (h_Current3dData->ucFlagModifState == 0)
-        {
             fn_vPlayLastEventsBeforeRestart(p_stSuperObject);
-        }
         else
-        {
             fn_vDesInitAllEvents(p_stSuperObject, h_Current3dData->h_WantedState, 1);
-        }
 
         if (h_Current3dData->ucRepeatAnimation > 0 && h_Current3dData->ucFlagModifState == 0)
         {
-            if (g_bAnimConstantSpeed)
-                xAddFrames2 = h_Current3dData->xCurrentFrame + 1.0f;
-            else
-                xAddFrames2 = 0.001f * (float)(h_Current3dData->ucFrameRate * h_Current3dData->ulTimeDelay);
-            ulAnimLength = (unsigned int)xAddFrames2;
-            xAddFrames2 = (float)(ulAnimLength % p_stCurrentAnim->uwNumberOfFrames) + xAddFrames2 - (float)ulAnimLength;
+            /* repeat the same animation */
+            int lValue;
+            unsigned int ulAddFrame;
+
+            xAddFrames2 = g_bAnimConstantSpeed ? h_Current3dData->xCurrentFrame + 1.0f : 0.001f * (float)(h_Current3dData->ucFrameRate * h_Current3dData->ulTimeDelay);
+
+            ulAddFrame = (unsigned int)xAddFrames2 % p_stCurrentAnim->uwNumberOfFrames;
+            xAddFrames2 = (float)ulAddFrame + xAddFrames2 - (float)(unsigned int)xAddFrames2;
+
             lValue = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - (int)(1000.0f * xAddFrames2 / (float)h_Current3dData->ucFrameRate);
             if (lValue < 0)
                 lValue = 0;
@@ -3093,54 +3084,62 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
         }
         else
         {
-            tdstState_* h_NextState;
+            tdstState_* p_stNextState;
 
             if (h_Current3dData->ucFlagModifState == 0)
                 h_Current3dData->h_WantedState = fn_hGetNextStateInState(h_Current3dData->h_CurrentState);
 
-            h_NextState = h_Current3dData->h_WantedState;
-            if (h_Current3dData->h_CurrentState != h_NextState && h_Current3dData->ucFlagModifState == 0)
+            p_stNextState = h_Current3dData->h_WantedState;
+
+            if (h_Current3dData->h_CurrentState != p_stNextState && h_Current3dData->ucFlagModifState == 0)
                 fn_vDesInitAllEvents(p_stSuperObject, NULL, 0);
 
             if (g_stEngineStructure.stCineManager != NULL && g_stEngineStructure.stCineManager->gp_stSPOHandleCamera == p_stSuperObject)
                 g_stEngineStructure.stCineManager->gp_stSPOHandleCamera = NULL;
 
+            /* forced state change: drop the stopped sub-animations */
             if (h_Current3dData->ucFlagModifState)
             {
-                for (hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn, hNextSubAnim = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL;
+                for (hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn, hNextSubAnim = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
                      hSubAnimInUse != NULL;
-                     hSubAnimInUse = hNextSubAnim, hNextSubAnim = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL)
+                     hSubAnimInUse = hNextSubAnim, hNextSubAnim = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL)
                 {
                     if (hSubAnimInUse->bStop)
                     {
                         fn_vPlayLastSubEventsBeforeRestart(p_stSuperObject, hSubAnimInUse);
-                        if (hSubAnimInUse->hNextBrotherDyn) hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hSubAnimInUse->hPrevBrotherDyn; if (hSubAnimInUse->hPrevBrotherDyn) hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hSubAnimInUse->hNextBrotherDyn; if (hSubAnimInUse->hFatherDyn) { hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--; if (hSubAnimInUse->hFatherDyn->hFirstElementDyn == hSubAnimInUse) hSubAnimInUse->hFatherDyn->hFirstElementDyn = hSubAnimInUse->hNextBrotherDyn; if (hSubAnimInUse->hFatherDyn->hLastElementDyn == hSubAnimInUse) hSubAnimInUse->hFatherDyn->hLastElementDyn = hSubAnimInUse->hPrevBrotherDyn; } hSubAnimInUse->hNextBrotherDyn = NULL; hSubAnimInUse->hPrevBrotherDyn = NULL; hSubAnimInUse->hFatherDyn = NULL;
+                        PLA_M_vIsolateSupObj(hSubAnimInUse)
                         HMU_fn_vFree((void**)&hSubAnimInUse, 1);
                     }
                 }
             }
 
-            bDidChangeState = p_stCurrentState != h_NextState || h_Current3dData->ucFlagModifState == 1;
+            bDidChangeState = p_stCurrentState != p_stNextState || h_Current3dData->ucFlagModifState == 1;
+
             if (bDidChangeState)
             {
-                if (p_stCurrentAnim->ucMaxNumberOfElements != h_NextState->p_stAnim->ucMaxNumberOfElements || h_Current3dData->stFrame3d.p_stArrayOfElts3d == NULL || h_NextState->p_stAnim->ucMaxNumberOfElements != h_Current3dData->wSizeOfArrayOfElts3d)
+                if (p_stCurrentAnim->ucMaxNumberOfElements != p_stNextState->p_stAnim->ucMaxNumberOfElements
+                    || h_Current3dData->stFrame3d.p_stArrayOfElts3d == NULL
+                    || p_stNextState->p_stAnim->ucMaxNumberOfElements != h_Current3dData->wSizeOfArrayOfElts3d)
                 {
-                    bBTLevel = 0;
+                    unsigned char bBTLevel = 0;
+
                     if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
                     {
                         GAM_fn_vSetEngineInFixMode();
                         bBTLevel = 1;
                     }
-                    fn_vAllocArrayOfElts3d(h_Current3dData, h_NextState->p_stAnim->ucMaxNumberOfElements);
+                    fn_vAllocArrayOfElts3d(h_Current3dData, p_stNextState->p_stAnim->ucMaxNumberOfElements);
                     if (bBTLevel)
                         GAM_fn_vSetEngineInLevelMode();
                 }
 
                 h_Current3dData->stFrame3d.p_stAnim = NULL;
 
-                if (p_stCurrentState->p_stAnim->ucFlagMergeAnim == 1 && h_NextState != p_stCurrentState)
+                /* leaving an intermediate animation */
+                if (p_stCurrentState->p_stAnim->ucFlagMergeAnim == 1 && p_stNextState != p_stCurrentState)
                 {
-                    bBTLevel = 0;
+                    unsigned char bBTLevel = 0;
+
                     if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
                     {
                         GAM_fn_vSetEngineInFixMode();
@@ -3155,7 +3154,7 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
 
                 MOR_fn_vRemoveMorph2(p_stSuperObject);
 
-                h_Current3dData->h_CurrentState = h_NextState;
+                h_Current3dData->h_CurrentState = p_stNextState;
                 fn_vUpdateCurrentActivationForCharacter(p_stSuperObject);
 
                 p_stCurrentState = h_Current3dData->h_CurrentState;
@@ -3164,11 +3163,15 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
 
                 if (_bHandleSkippedEventsIfRelevant)
                 {
+                    tdstEvent_* p_stEvent;
+                    int i;
+                    unsigned char ucEventCount;
+
                     fn_vInitAllEvents(p_stSuperObject, 0);
                     p_stEvent = fn_p_GetEventsAddress(p_stCurrentAnim, 0, h_Current3dData->h_CurrentObjectsTable);
-                    if (p_stEvent)
+                    if (p_stEvent != NULL)
                     {
-                        for (i = 0; i < p_stCurrentAnim->ucNumberOfEvents && MTH_M_xRealToLong(h_Current3dData->xForcedFrame) >= p_stEvent->uwFrameNumber; i++, p_stEvent++)
+                        for (i = 0; i < p_stCurrentAnim->ucNumberOfEvents && p_stEvent->uwFrameNumber <= MTH_M_xRealToLong(h_Current3dData->xForcedFrame); i++, p_stEvent++)
                         {
                             if (GAM_fn_ucGetTypeOfEvent(p_stEvent) == 0)
                             {
@@ -3182,6 +3185,7 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
                 {
                     fn_vInitAllEvents(p_stSuperObject, (unsigned short)MTH_M_xRealToLong(h_Current3dData->xForcedFrame));
                 }
+
                 fn_v3dDataSetFrameRate(h_Current3dData, ucStateSpeed);
             }
             else
@@ -3189,25 +3193,22 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
                 ucStateSpeed = h_Current3dData->ucFrameRate;
             }
 
-            if (g_bAnimConstantSpeed)
-                xAddFrames2 = h_Current3dData->xCurrentFrame + 1.0f;
-            else
-                xAddFrames2 = xAddFrames + 0.001f * (float)(ucStateSpeed * h_Current3dData->ulTimeDelay);
+            xAddFrames2 = g_bAnimConstantSpeed ? h_Current3dData->xCurrentFrame + 1.0f : xAddFrames + 0.001f * (float)(ucStateSpeed * h_Current3dData->ulTimeDelay);
 
-            if (p_stCurrentState->h_NextState)
+            if (p_stCurrentState->h_NextState != NULL)
             {
                 if (xAddFrames2 > 0.0f)
                 {
-                    ulAnimLength = (unsigned int)xAddFrames2;
-                    xAddFrames2 = (float)(ulAnimLength % p_stCurrentAnim->uwNumberOfFrames) + xAddFrames2 - (float)ulAnimLength;
+                    unsigned int ulAddFrame = (unsigned int)xAddFrames2 % p_stCurrentAnim->uwNumberOfFrames;
+
+                    xAddFrames2 = (float)ulAddFrame + xAddFrames2 - (float)(unsigned int)xAddFrames2;
                 }
                 if (xAddFrames2 >= (float)p_stCurrentAnim->uwNumberOfFrames)
                     xAddFrames2 = (float)(p_stCurrentAnim->uwNumberOfFrames - 1);
             }
-            else
+            else if (xAddFrames2 >= (float)p_stCurrentAnim->uwNumberOfFrames)
             {
-                if (xAddFrames2 >= (float)p_stCurrentAnim->uwNumberOfFrames)
-                    xAddFrames2 = (float)(p_stCurrentAnim->uwNumberOfFrames - 1);
+                xAddFrames2 = (float)(p_stCurrentAnim->uwNumberOfFrames - 1);
             }
 
             if (bDidChangeState)
@@ -3220,7 +3221,8 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
             }
             else
             {
-                lValue = h_Current3dData->ulTimePreviousFrame - h_Current3dData->ulTimeDelay - (unsigned long long)(1000.0f * xAddFrames / (float)h_Current3dData->ucFrameRate);
+                int lValue = h_Current3dData->ulTimePreviousFrame - h_Current3dData->ulTimeDelay - (unsigned long long)(1000.0f * xAddFrames / (float)h_Current3dData->ucFrameRate);
+
                 if (lValue <= 0)
                     lValue = 0;
                 h_Current3dData->ulStartTime = lValue;
@@ -3235,9 +3237,10 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
         }
     }
 
-    for (hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn, hNextSubAnim = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL;
+    /* sub-animations */
+    for (hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn, hNextSubAnim = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
          hSubAnimInUse != NULL;
-         hSubAnimInUse = hNextSubAnim, hNextSubAnim = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL)
+         hSubAnimInUse = hNextSubAnim, hNextSubAnim = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL)
     {
         hSubAnimInUse->xFrameNumber = (float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - hSubAnimInUse->ulStartFrame) / 1000.0f * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims);
         if (hSubAnimInUse->xFrameNumber >= (float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames)
@@ -3248,11 +3251,9 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
                 fn_vPlayLastSubEventsBeforeRestart(p_stSuperObject, hSubAnimInUse);
                 if (hSubAnimInUse->ulLoop == 0)
                 {
-                    /* Not original source, needs cleaning up: a block-scoped
-                       level flag keeps retail's register choice here. */
                     unsigned char bBTLevel;
 
-                    if (hSubAnimInUse->hNextBrotherDyn) hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hSubAnimInUse->hPrevBrotherDyn; if (hSubAnimInUse->hPrevBrotherDyn) hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hSubAnimInUse->hNextBrotherDyn; if (hSubAnimInUse->hFatherDyn) { hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--; if (hSubAnimInUse->hFatherDyn->hFirstElementDyn == hSubAnimInUse) hSubAnimInUse->hFatherDyn->hFirstElementDyn = hSubAnimInUse->hNextBrotherDyn; if (hSubAnimInUse->hFatherDyn->hLastElementDyn == hSubAnimInUse) hSubAnimInUse->hFatherDyn->hLastElementDyn = hSubAnimInUse->hPrevBrotherDyn; } hSubAnimInUse->hNextBrotherDyn = NULL; hSubAnimInUse->hPrevBrotherDyn = NULL; hSubAnimInUse->hFatherDyn = NULL;
+                    PLA_M_vIsolateSupObj(hSubAnimInUse)
                     bBTLevel = 0;
                     if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
                     {
@@ -3270,18 +3271,22 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
                 }
                 else
                 {
+                    unsigned int ulAnimLength;
+
                     hSubAnimInUse->xFrameNumber = fn_xRModulus(hSubAnimInUse->xFrameNumber, (float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames);
-                    ulAddFrame = MTH_M_xRealToLong(1000.0f * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)));
-                    while (hSubAnimInUse->ulStartFrame + ulAddFrame <= g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
-                        hSubAnimInUse->ulStartFrame += ulAddFrame;
+                    ulAnimLength = MTH_M_xRealToLong(1000.0f * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)));
+                    while (hSubAnimInUse->ulStartFrame + ulAnimLength <= g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
+                        hSubAnimInUse->ulStartFrame += ulAnimLength;
                 }
             }
             else
             {
+                unsigned int ulAnimLength;
+
                 hSubAnimInUse->xFrameNumber = fn_xRModulus(hSubAnimInUse->xFrameNumber, (float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames);
-                lValue = MTH_M_xRealToLong(1000.0f * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)));
-                while (hSubAnimInUse->ulStartFrame + lValue <= g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
-                    hSubAnimInUse->ulStartFrame += lValue;
+                ulAnimLength = MTH_M_xRealToLong(1000.0f * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)));
+                while (hSubAnimInUse->ulStartFrame + ulAnimLength <= g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
+                    hSubAnimInUse->ulStartFrame += ulAnimLength;
             }
         }
     }

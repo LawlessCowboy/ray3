@@ -3665,74 +3665,75 @@ char CAM_fn_cSendSegment(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* MTH vector macros as used by CAM_fn_cSendMultiSegment (Rayman 2 MTH3D_M_* forms). */
+#define CAM_M_vSubVectorMS(VectDest, VectA, VectB) \
+    { (VectDest)->xX = (VectA)->xX - (VectB)->xX; (VectDest)->xY = (VectA)->xY - (VectB)->xY; (VectDest)->xZ = (VectA)->xZ - (VectB)->xZ; }
+#define CAM_M_vAddVectorMS(VectDest, VectA, VectB) \
+    { (VectDest)->xX = (VectA)->xX + (VectB)->xX; (VectDest)->xY = (VectA)->xY + (VectB)->xY; (VectDest)->xZ = (VectA)->xZ + (VectB)->xZ; }
+#define CAM_M_vMulScalarVectorMS(VectDest, x, VectA) \
+    { (VectDest)->xX = (x) * (VectA)->xX; (VectDest)->xY = (x) * (VectA)->xY; (VectDest)->xZ = (x) * (VectA)->xZ; }
+#define CAM_M_vNormalizeVectorMS(VectDest, VectA) \
+    { \
+        register float xNorm = MTH_xSqrt(MTH3D_xSqrVector(VectA)); \
+        if (xNorm != 0.0f) \
+        { \
+            xNorm = 1.0f / xNorm; \
+            CAM_M_vMulScalarVectorMS(VectDest, xNorm, VectA); \
+        } \
+    }
+#define CAM_M_vSetBaseIVectorMS(VectDest) { (VectDest)->xX = 1.0f; (VectDest)->xZ = (VectDest)->xY = 0.0f; }
+#define CAM_M_vSetBaseKVectorMS(VectDest) { (VectDest)->xY = (VectDest)->xX = 0.0f; (VectDest)->xZ = 1.0f; }
+#define CAM_M_vCrossProductVectorWithoutBufferMS(VectDest, VectA, VectB) \
+    { MTH_CROSS_COMPONENT_TO((VectDest)->xX, (VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY); \
+      MTH_CROSS_COMPONENT_TO((VectDest)->xY, (VectA)->xZ, (VectB)->xX, (VectA)->xX, (VectB)->xZ); \
+      MTH_CROSS_COMPONENT_TO((VectDest)->xZ, (VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX); }
+#define CAM_M_RotationSetAxisMS(_p_stRot, _p_stAxis) \
+    { ((int*)&(_p_stRot)->m_stAxis)[0] = ((int*)(_p_stAxis))[0]; ((int*)&(_p_stRot)->m_stAxis)[1] = ((int*)(_p_stAxis))[1]; ((int*)&(_p_stRot)->m_stAxis)[2] = ((int*)(_p_stAxis))[2]; }
+#define CAM_M_bIsNullVectorMS(VectA) (((VectA)->xX == 0.0f) && ((VectA)->xY == 0.0f) && ((VectA)->xZ == 0.0f))
+
 char CAM_fn_cSendMultiSegment(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* _p_stSourcePos, MTH3D_tdstVector_* _p_stTargetPos, float _xRadiusCamera, float _xRadiusTarget, int _lNbRay, tdstCineinfo_* _hCineinfo)
 {
-    float xNorm;
-    int i;
+    MTH3D_tdstVector_ stDirection;
+    MTH3D_tdstVector_ stPositionSource, stPositionSource1;
+    MTH3D_tdstVector_ stPositionTarget, stPositionTarget1;
     MTH_stRotation stRotation;
-    MTH3D_tdstVector_ stDir;
-    MTH3D_tdstVector_ stSourcePoint;
-    MTH3D_tdstVector_ stTargetPoint;
-    MTH3D_tdstVector_ stRot;
+    MTH3D_tdstVector_ stAxisZ, stVector;
+    int i;
 
     if (_lNbRay == 1)
     {
         return CAM_fn_cSendSegment(_p_stStruct, _p_stSourcePos, _p_stTargetPos, _hCineinfo);
     }
 
-    stDir.xX = _p_stTargetPos->xX - _p_stSourcePos->xX;
-    stDir.xY = _p_stTargetPos->xY - _p_stSourcePos->xY;
-    stDir.xZ = _p_stTargetPos->xZ - _p_stSourcePos->xZ;
-    xNorm = MTH_xSqrt(MTH3D_xSqrVector(&stDir));
-    if (xNorm != 0.0f)
-    {
-        xNorm = 1.0f / xNorm;
-        stDir.xX = xNorm * stDir.xX;
-        stDir.xY = xNorm * stDir.xY;
-        stDir.xZ = xNorm * stDir.xZ;
-    }
+    CAM_M_vSubVectorMS(&stDirection, _p_stTargetPos, _p_stSourcePos);
+    CAM_M_vNormalizeVectorMS(&stDirection, &stDirection);
 
-    MTH_CROSS_COMPONENT_TO(stRot.xX, stDir.xY, 1.0f, stDir.xZ, 0.0f);
-    MTH_CROSS_COMPONENT_TO(stRot.xY, stDir.xZ, 0.0f, stDir.xX, 1.0f);
-    MTH_CROSS_COMPONENT_TO(stRot.xZ, stDir.xX, 0.0f, stDir.xY, 0.0f);
-    if ((stRot.xX == 0.0f) && (stRot.xY == 0.0f) && (stRot.xZ == 0.0f))
+    CAM_M_vSetBaseKVectorMS(&stAxisZ);
+    CAM_M_vCrossProductVectorWithoutBufferMS(&stVector, &stDirection, &stAxisZ);
+    if (CAM_M_bIsNullVectorMS(&stVector))
     {
-        MTH_CROSS_COMPONENT_TO(stRot.xX, stDir.xY, 0.0f, stDir.xZ, 0.0f);
-        MTH_CROSS_COMPONENT_TO(stRot.xY, stDir.xZ, 1.0f, stDir.xX, 0.0f);
-        MTH_CROSS_COMPONENT_TO(stRot.xZ, stDir.xX, 0.0f, stDir.xY, 1.0f);
+        CAM_M_vSetBaseIVectorMS(&stAxisZ);
+        CAM_M_vCrossProductVectorWithoutBufferMS(&stVector, &stDirection, &stAxisZ);
     }
-    xNorm = MTH_xSqrt(MTH3D_xSqrVector(&stRot));
-    if (xNorm != 0.0f)
-    {
-        xNorm = 1.0f / xNorm;
-        stRot.xX = xNorm * stRot.xX;
-        stRot.xY = xNorm * stRot.xY;
-        stRot.xZ = xNorm * stRot.xZ;
-    }
+    CAM_M_vNormalizeVectorMS(&stVector, &stVector);
+    CAM_M_vMulScalarVectorMS(&stVector, _xRadiusCamera, &stVector);
 
-    stRot.xX = _xRadiusCamera * stRot.xX;
-    stRot.xY = _xRadiusCamera * stRot.xY;
-    stRot.xZ = _xRadiusCamera * stRot.xZ;
+    CAM_M_RotationSetAxisMS(&stRotation, &stDirection);
+
     stRotation.m_xAngle = 6.2831855f / (float)_lNbRay;
-    ((int*)&stRotation.m_stAxis)[0] = ((int*)&stDir)[0];
-    ((int*)&stRotation.m_stAxis)[1] = ((int*)&stDir)[1];
-    ((int*)&stRotation.m_stAxis)[2] = ((int*)&stDir)[2];
 
+    for (i = 0; i < _lNbRay; i++)
     {
-        for (i = 0; i < _lNbRay; i++)
-        {
-            stSourcePoint.xX = _xRadiusCamera * stRot.xX + _p_stSourcePos->xX;
-            stSourcePoint.xY = _xRadiusCamera * stRot.xY + _p_stSourcePos->xY;
-            stSourcePoint.xZ = _xRadiusCamera * stRot.xZ + _p_stSourcePos->xZ;
-            stTargetPoint.xX = _xRadiusTarget * stRot.xX + _p_stTargetPos->xX;
-            stTargetPoint.xY = _xRadiusTarget * stRot.xY + _p_stTargetPos->xY;
-            stTargetPoint.xZ = _xRadiusTarget * stRot.xZ + _p_stTargetPos->xZ;
-            if (CAM_fn_cSendSegment(_p_stStruct, &stSourcePoint, &stTargetPoint, _hCineinfo))
-            {
-                return 1;
-            }
-            MTH_p_stRotationMulVector(&stRotation, &stRot, &stRot);
-        }
+        CAM_M_vMulScalarVectorMS(&stPositionSource, _xRadiusCamera, &stVector);
+        CAM_M_vAddVectorMS(&stPositionSource1, &stPositionSource, _p_stSourcePos);
+
+        CAM_M_vMulScalarVectorMS(&stPositionTarget, _xRadiusTarget, &stVector);
+        CAM_M_vAddVectorMS(&stPositionTarget1, &stPositionTarget, _p_stTargetPos);
+
+        if (CAM_fn_cSendSegment(_p_stStruct, &stPositionSource1, &stPositionTarget1, _hCineinfo))
+            return 1;
+
+        MTH_p_stRotationMulVector(&stRotation, &stVector, &stVector);
     }
     return 0;
 }

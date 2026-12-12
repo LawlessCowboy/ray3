@@ -299,7 +299,7 @@ struct CMicroManager : CMicroFactory {
 };
 }
 
-extern "C" void fn_vConstructTdstAllRetMicroSound(_tdstAllRetMicroSound* pst_Dst);
+extern "C" void fn_vConstructTdstAllRetMicroSound(_tdstAllRetMicroSound* pst_Dst) throw();
 
 struct CLinkMicroCont : usnd::smap<int, CLinkMicro*, usnd::less<int>, usnd::sallocator<CLinkMicro*> > {
     CLinkMicroCont(void)

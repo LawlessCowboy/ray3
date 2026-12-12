@@ -97,3 +97,7 @@ INT_fn_bIntersectSegmentWithBox 3.0.3-pad7b
 INT_fn_xTrinomeResolution 3.0.3-pad7b
 # PS2GL/Src/u_newSG.c (3.0.3): J_New_GetInterpolPointOnEdge loads the pUVs base unfolded and computes pUV1 after the VU0 asm block; plain 3.0.3 gives 272/276. Matches 276/276 under pad7b-unfold, like its twin J_GetInterpolPointOnEdge (jparticle.c). User-approved 2026-12-06.
 J_New_GetInterpolPointOnEdge 3.0.3-pad7b-unfold
+# PS2GL/Src/PS2GL/PS2GL_Texture.c (3.0.1): PS2glTexCopyImage needs retail's inline float-to-unsigned (c.le.s 2^31, cvt.w.s, or 0x80000000); 3.0.1 emits jal fptoui ten times (5272/5636). 5636/5636 relocs 72/72 under 3.0.3-pad7b (about 33 FP register rows left). User-approved 2026-12-07.
+PS2glTexCopyImage 3.0.3-pad7b
+# PS2GL/Src/SFX/u_effects.c (3.0.1): GLIPS2_vProcessWater2DEffectOLD is 5432 bytes under 3.0.1 vs 5424 retail; 5424/5424 relocs 432/432 under 3.0.3-pad7b (19 register/scheduling rows left). User-approved 2026-12-09.
+GLIPS2_vProcessWater2DEffectOLD 3.0.3-pad7b

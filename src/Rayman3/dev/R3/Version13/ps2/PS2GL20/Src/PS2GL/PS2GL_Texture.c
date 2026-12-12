@@ -3129,6 +3129,251 @@ void GsTransferTexture(unsigned char* pixels, int iWidth, int iHeight, int iUnit
     g_PS2glContext.pVIFIBufTail = (float (*)[4])pPackage;
 }
 
+/* Cube-map face helpers for PS2glComplanationCubeMap (one set per texel size). */
+inline int PS2glCubeBpp(unsigned int format)
+{
+    switch (format)
+    {
+    case 0x80E4: return 1;
+    case 0x80E5: return 1;
+    case 0x8057: return 2;
+    case 0x8051: return 3;
+    case 0x8058: return 4;
+    }
+    return 0;
+}
+
+inline void PS2glCubeCopy32(unsigned char* pDst, int iFaceX, int iFaceY, unsigned char* pSrc, int iWidth, int iHeight)
+{
+    int y;
+    int iLine = iWidth * 4;
+    int iPitch = iLine * 4;
+    pDst += iFaceX * iLine + iFaceY * iWidth * iPitch;
+    for (y = 0; y < iHeight; y++)
+    {
+        memcpy(pDst, pSrc, iLine);
+        pSrc += iLine;
+        pDst += iPitch;
+    }
+}
+
+inline unsigned char* PS2glCubeDup32(unsigned char* pSrc, int iWidth)
+{
+    unsigned char* pDst = (unsigned char*)PS2glAllocator(iWidth * iWidth * 4);
+    memcpy(pDst, pSrc, iWidth * iWidth * 4);
+    return pDst;
+}
+
+inline void PS2glCubeFlipV32(unsigned char* pImage, int iWidth)
+{
+    int y;
+    unsigned char* pLine = (unsigned char*)PS2glAllocator(iWidth * 4);
+    unsigned char* pTop = pImage;
+    unsigned char* pBottom = pImage + (iWidth - 1) * iWidth * 4;
+    for (y = 0; y < iWidth >> 1; y++)
+    {
+        memcpy(pLine, pTop, iWidth * 4);
+        memcpy(pTop, pBottom, iWidth * 4);
+        memcpy(pBottom, pLine, iWidth * 4);
+        pTop += iWidth * 4;
+        pBottom -= iWidth * 4;
+    }
+    PS2glLiberator(pLine);
+}
+
+inline void PS2glCubeFlipH32(unsigned char* pImage, int iWidth)
+{
+    int x, y;
+    unsigned int t;
+    unsigned int* pLeft = (unsigned int*)pImage;
+    unsigned int* pRight;
+    for (y = 0; y < iWidth; y++)
+    {
+        pRight = pLeft + (iWidth - 1);
+        for (x = 0; x < iWidth >> 1; x++)
+        {
+            t = *pLeft;
+            *pLeft = *pRight;
+            *pRight = t;
+            pLeft++;
+            pRight--;
+        }
+        pLeft += iWidth >> 1;
+    }
+}
+
+inline unsigned char* PS2glCubeTranspose32(unsigned char* pSrc, int iWidth)
+{
+    int y, x;
+    unsigned int* pIn;
+    unsigned int* pOut = (unsigned int*)PS2glAllocator(iWidth * iWidth * 4);
+    unsigned char* pDst = (unsigned char*)pOut;
+    for (y = 0; y < iWidth; y++)
+    {
+        pIn = (unsigned int*)pSrc + y;
+        for (x = 0; x < iWidth; x++)
+        {
+            *pOut++ = *pIn;
+            pIn += iWidth;
+        }
+    }
+    return pDst;
+}
+
+inline void PS2glCubeCopy16(unsigned char* pDst, int iFaceX, int iFaceY, unsigned char* pSrc, int iWidth, int iHeight)
+{
+    int y;
+    int iLine = iWidth * 2;
+    int iPitch = iLine * 4;
+    pDst += iFaceX * iLine + iFaceY * iWidth * iPitch;
+    for (y = 0; y < iHeight; y++)
+    {
+        memcpy(pDst, pSrc, iLine);
+        pSrc += iLine;
+        pDst += iPitch;
+    }
+}
+
+inline unsigned char* PS2glCubeDup16(unsigned char* pSrc, int iWidth)
+{
+    unsigned char* pDst = (unsigned char*)PS2glAllocator(iWidth * iWidth * 2);
+    memcpy(pDst, pSrc, iWidth * iWidth * 2);
+    return pDst;
+}
+
+inline void PS2glCubeFlipV16(unsigned char* pImage, int iWidth)
+{
+    int y;
+    unsigned char* pLine = (unsigned char*)PS2glAllocator(iWidth * 2);
+    unsigned char* pTop = pImage;
+    unsigned char* pBottom = pImage + (iWidth - 1) * iWidth * 2;
+    for (y = 0; y < iWidth >> 1; y++)
+    {
+        memcpy(pLine, pTop, iWidth * 2);
+        memcpy(pTop, pBottom, iWidth * 2);
+        memcpy(pBottom, pLine, iWidth * 2);
+        pTop += iWidth * 2;
+        pBottom -= iWidth * 2;
+    }
+    PS2glLiberator(pLine);
+}
+
+inline void PS2glCubeFlipH16(unsigned char* pImage, int iWidth)
+{
+    int x, y;
+    unsigned short t;
+    unsigned short* pLeft = (unsigned short*)pImage;
+    unsigned short* pRight;
+    for (y = 0; y < iWidth; y++)
+    {
+        pRight = pLeft + (iWidth - 1);
+        for (x = 0; x < iWidth >> 1; x++)
+        {
+            t = *pLeft;
+            *pLeft = *pRight;
+            *pRight = t;
+            pLeft++;
+            pRight--;
+        }
+        pLeft += iWidth >> 1;
+    }
+}
+
+inline unsigned char* PS2glCubeTranspose16(unsigned char* pSrc, int iWidth)
+{
+    int y, x;
+    unsigned short* pIn;
+    unsigned short* pOut = (unsigned short*)PS2glAllocator(iWidth * iWidth * 2);
+    unsigned char* pDst = (unsigned char*)pOut;
+    for (y = 0; y < iWidth; y++)
+    {
+        pIn = (unsigned short*)pSrc + y;
+        for (x = 0; x < iWidth; x++)
+        {
+            *pOut++ = *pIn;
+            pIn += iWidth;
+        }
+    }
+    return pDst;
+}
+
+inline void PS2glCubeCopy8(unsigned char* pDst, int iFaceX, int iFaceY, unsigned char* pSrc, int iWidth, int iHeight)
+{
+    int y;
+    int iLine = iWidth;
+    int iPitch = iLine * 4;
+    pDst += iFaceX * iLine + iFaceY * iWidth * iPitch;
+    for (y = 0; y < iHeight; y++)
+    {
+        memcpy(pDst, pSrc, iLine);
+        pSrc += iLine;
+        pDst += iPitch;
+    }
+}
+
+inline unsigned char* PS2glCubeDup8(unsigned char* pSrc, int iWidth)
+{
+    unsigned char* pDst = (unsigned char*)PS2glAllocator(iWidth * iWidth);
+    memcpy(pDst, pSrc, iWidth * iWidth);
+    return pDst;
+}
+
+inline void PS2glCubeFlipV8(unsigned char* pImage, int iWidth)
+{
+    int y;
+    unsigned char* pLine = (unsigned char*)PS2glAllocator(iWidth);
+    unsigned char* pTop = pImage;
+    unsigned char* pBottom = pImage + (iWidth - 1) * iWidth;
+    for (y = 0; y < iWidth >> 1; y++)
+    {
+        memcpy(pLine, pTop, iWidth);
+        memcpy(pTop, pBottom, iWidth);
+        memcpy(pBottom, pLine, iWidth);
+        pTop += iWidth;
+        pBottom -= iWidth;
+    }
+    PS2glLiberator(pLine);
+}
+
+inline void PS2glCubeFlipH8(unsigned char* pImage, int iWidth)
+{
+    int x, y;
+    unsigned char t;
+    unsigned char* pLeft = (unsigned char*)pImage;
+    unsigned char* pRight;
+    for (y = 0; y < iWidth; y++)
+    {
+        pRight = pLeft + (iWidth - 1);
+        for (x = 0; x < iWidth >> 1; x++)
+        {
+            t = *pLeft;
+            *pLeft = *pRight;
+            *pRight = t;
+            pLeft++;
+            pRight--;
+        }
+        pLeft += iWidth >> 1;
+    }
+}
+
+inline unsigned char* PS2glCubeTranspose8(unsigned char* pSrc, int iWidth)
+{
+    int y, x;
+    unsigned char* pIn;
+    unsigned char* pOut = (unsigned char*)PS2glAllocator(iWidth * iWidth);
+    unsigned char* pDst = (unsigned char*)pOut;
+    for (y = 0; y < iWidth; y++)
+    {
+        pIn = (unsigned char*)pSrc + y;
+        for (x = 0; x < iWidth; x++)
+        {
+            *pOut++ = *pIn;
+            pIn += iWidth;
+        }
+    }
+    return pDst;
+}
+
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Texture.c lines 1863–2045 */
 /* addr: 0x00170850  size: 13032 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3309,12 +3554,194 @@ void PS2glComplanationCubeMap(unsigned char* pixels, tag_GLtexture_image* pTexIm
 {
     char* pTempSubImage1;
     char* pTempSubImage;
-    char* pSrcSubImage;
-    int iSrcSubImageSize;
     int iSubHeight;
-    int iSubWidth;
     int i;
-    /* TODO: decompile from asm/... */
+    int iSrcSubImageSize;
+    char* pSrcSubImage;
+    int iSubWidth;
+
+    /* The doubled assignment colours iSubWidth into s3 as retail does. */
+    iSubWidth = (iSubWidth = pTexImage->width); iSubHeight = pTexImage->height;
+    pSrcSubImage = (char*)pTexImage->pixels;
+    i = PS2glCubeBpp(pTexImage->format);
+
+    /* TODO: case 2 (32- and 16-bit): retail reuses the 1897 copy's pitch at
+     * 1900 and spills pTempSubImage1 instead (13032 vs 13040 bytes). */
+    iSrcSubImageSize = iSubWidth * i * iSubHeight;
+    if (i == 4)
+    {
+        for (i = 0; i < 6; i++)
+        {
+            switch (i)
+            {
+            case 0:
+                PS2glCubeCopy32(pixels, 0, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeDup32((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV32((unsigned char*)pTempSubImage, iSubWidth);
+                pTempSubImage1 = (char*)PS2glCubeTranspose32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glLiberator(pTempSubImage);
+                PS2glCubeCopy32(pixels, 0, 0, (unsigned char*)pTempSubImage1, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage1);
+                break;
+            case 1:
+                PS2glCubeCopy32(pixels, 2, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose32((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy32(pixels, 2, 0, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            case 2:
+                pTempSubImage = (char*)PS2glCubeDup32((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeFlipH32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy32(pixels, 1, 0, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                pTempSubImage1 = (char*)PS2glCubeTranspose32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glLiberator(pTempSubImage);
+                PS2glCubeCopy32(pixels, 0, 2, (unsigned char*)pTempSubImage1, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage1);
+                break;
+            case 3:
+                PS2glCubeCopy32(pixels, 3, 0, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose32((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeFlipH32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy32(pixels, 2, 2, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            case 4:
+                PS2glCubeCopy32(pixels, 3, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose32((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeFlipH32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy32(pixels, 3, 2, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            case 5:
+                PS2glCubeCopy32(pixels, 1, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose32((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeCopy32(pixels, 1, 2, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            }
+            pSrcSubImage += iSrcSubImageSize;
+        }
+        }
+    else if (i == 2)
+    {
+        for (i = 0; i < 6; i++)
+        {
+            switch (i)
+            {
+            case 0:
+                PS2glCubeCopy16(pixels, 0, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeDup16((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV16((unsigned char*)pTempSubImage, iSubWidth);
+                pTempSubImage1 = (char*)PS2glCubeTranspose16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glLiberator(pTempSubImage);
+                PS2glCubeCopy16(pixels, 0, 0, (unsigned char*)pTempSubImage1, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage1);
+                break;
+            case 1:
+                PS2glCubeCopy16(pixels, 2, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose16((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy16(pixels, 2, 0, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            case 2:
+                pTempSubImage = (char*)PS2glCubeDup16((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeFlipH16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy16(pixels, 1, 0, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                pTempSubImage1 = (char*)PS2glCubeTranspose16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glLiberator(pTempSubImage);
+                PS2glCubeCopy16(pixels, 0, 2, (unsigned char*)pTempSubImage1, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage1);
+                break;
+            case 3:
+                PS2glCubeCopy16(pixels, 3, 0, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose16((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeFlipH16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy16(pixels, 2, 2, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            case 4:
+                PS2glCubeCopy16(pixels, 3, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose16((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeFlipH16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy16(pixels, 3, 2, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            case 5:
+                PS2glCubeCopy16(pixels, 1, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose16((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeCopy16(pixels, 1, 2, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            }
+            pSrcSubImage += iSrcSubImageSize;
+        }
+        }
+    else if (i == 1)
+    {
+        for (i = 0; i < 6; i++)
+        {
+            switch (i)
+            {
+            case 0:
+                PS2glCubeCopy8(pixels, 0, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeDup8((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV8((unsigned char*)pTempSubImage, iSubWidth);
+                pTempSubImage1 = (char*)PS2glCubeTranspose8((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glLiberator(pTempSubImage);
+                PS2glCubeCopy8(pixels, 0, 0, (unsigned char*)pTempSubImage1, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage1);
+                break;
+            case 1:
+                PS2glCubeCopy8(pixels, 2, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose8((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV8((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy8(pixels, 2, 0, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            case 2:
+                pTempSubImage = (char*)PS2glCubeDup8((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV8((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeFlipH8((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy8(pixels, 1, 0, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                pTempSubImage1 = (char*)PS2glCubeTranspose8((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glLiberator(pTempSubImage);
+                PS2glCubeCopy8(pixels, 0, 2, (unsigned char*)pTempSubImage1, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage1);
+                break;
+            case 3:
+                PS2glCubeCopy8(pixels, 3, 0, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose8((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV8((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeFlipH8((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy8(pixels, 2, 2, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            case 4:
+                PS2glCubeCopy8(pixels, 3, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose8((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeFlipV8((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeFlipH8((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeCopy8(pixels, 3, 2, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            case 5:
+                PS2glCubeCopy8(pixels, 1, 1, (unsigned char*)pSrcSubImage, iSubWidth, iSubHeight);
+                pTempSubImage = (char*)PS2glCubeTranspose8((unsigned char*)pSrcSubImage, iSubWidth);
+                PS2glCubeCopy8(pixels, 1, 2, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
+                PS2glLiberator(pTempSubImage);
+                break;
+            }
+            pSrcSubImage += iSrcSubImageSize;
+        }
+        }
 }
 
 /* Set the MIPTBP1/2 base pointers and widths of mip levels 1-6. */
@@ -4647,31 +5074,456 @@ void PS2glUpdateTexture(unsigned int target)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Components per pixel of a client pixel format. */
+inline int PS2glTexFormatSize(unsigned int format)
+{
+    switch (format)
+    {
+    case 0x80E4:
+    case 0x80E5:
+    case 0x1900:
+    case 0x1903:
+    case 0x1904:
+    case 0x1905:
+    case 0x1906:
+        return 1;
+    case 0x1907:
+        return 3;
+    case 0x1908:
+        return 4;
+    case 0x80E0:
+        return 3;
+    case 0x80E1:
+        return 4;
+    case 0x1909:
+        return 1;
+    case 0x190A:
+        return 2;
+    case 0x2A10:
+    case 0x8055:
+    case 0x804F:
+    case 0x8050:
+    case 0x8056:
+    case 0x8057:
+        return 2;
+    }
+    return 0;
+}
+
+/* Bytes per component of a client pixel type. */
+inline int PS2glTexTypeSize(unsigned int type)
+{
+    switch (type)
+    {
+    case 0x1401:
+        return 1;
+    case 0x1400:
+        return 1;
+    case 0x1A00:
+        return 1;
+    case 0x1403:
+        return 2;
+    case 0x1402:
+        return 2;
+    case 0x1405:
+        return 4;
+    case 0x1404:
+        return 4;
+    case 0x1406:
+        return 4;
+    }
+    return 0;
+}
+
+/* Client line size in bytes, aligned to the unpack alignment. */
+inline int PS2glTexLineSize(int iCount, unsigned int type)
+{
+    int iSize;
+    int iTypeSize;
+
+    iTypeSize = PS2glTexTypeSize(type);
+    iSize = iTypeSize * iCount;
+    if (g_PS2glContext.iPackAlignment > 1 && (iSize & g_PS2glContext.iAlignMask))
+        iSize = g_PS2glContext.iAlignMask & (iSize + (~g_PS2glContext.iAlignMask + 1));
+    return iSize;
+}
+
+void FlushCache();
+
+/* Copy a block of client lines into uncached texture memory at pDst + iOffset. */
+inline void PS2glTexCopyLines(unsigned char* pSrc, unsigned char* pDst, int iOffset, int iDstSkip, int iSrcSkip, int iUnitSize, int iWidth, int iHeight)
+{
+    int i;
+    int iSize;
+
+    pDst += iOffset;
+    if (iDstSkip == iSrcSkip)
+    {
+        FlushCache(0);
+        memcpy((void*)((unsigned int)pDst | 0x30000000), pSrc, iUnitSize * (iWidth * iHeight));
+    }
+    else
+    {
+        iSize = iWidth * iUnitSize;
+        FlushCache(0);
+        for (i = 0; i < iHeight; i++)
+        {
+            memcpy((void*)((unsigned int)pDst | 0x30000000), pSrc, iSize);
+            pSrc += iSrcSkip;
+            pDst += iDstSkip;
+        }
+    }
+}
+
 void PS2glTexCopyImage(tag_GLtexture_image* pTexImage, unsigned char* pixels, int xOffset, int yOffset, int width, int height, int border, unsigned int format, unsigned int type)
 {
-    float a;
-    float b;
-    float g;
-    float r;
-    float* pPixel;
-    short s;
-    unsigned short u;
-    unsigned char* pdata;
-    int iTexSize;
-    int iUnitSize;
-    int th;
-    int tw;
-    int iStoreSkip;
-    unsigned char* pStoreLine;
-    int iLineSkip;
-    unsigned char bScaleOrBias;
-    unsigned char bShiftOffset;
-    unsigned char* pLine;
-    int hImg;
-    int wImg;
     int J;
     int I;
-    /* TODO: decompile from asm/... */
+    int wImg;
+    int hImg;
+    unsigned char* pLine;
+    unsigned char bShiftOffset;
+    unsigned char bScaleOrBias;
+    int iLineSkip;
+    unsigned char* pStoreLine;
+    int iStoreSkip;
+    int tw;
+    int th;
+    int iUnitSize;
+    int iStoreUnitSize;
+    int iTexSize;
+    unsigned char* pdata;
+
+    iUnitSize = PS2glTexFormatSize(format);
+
+    iLineSkip = PS2glTexLineSize(width * iUnitSize, type);
+
+    wImg = width - border * 2;
+    hImg = height - border * 2;
+
+    tw = pTexImage->width;
+    th = (pTexImage->target == 0x8513) ? pTexImage->height * 6 : pTexImage->height;
+
+    if (pTexImage->format == 0x80E5 || pTexImage->format == 0x80E4)
+    {
+        iStoreUnitSize = 1;
+        if (pTexImage->format == 0x80E4)
+        {
+            if (tw > 1)
+            {
+                wImg >>= 1; tw >>= 1; iLineSkip >>= 1;
+            }
+            else
+            {
+                hImg >>= 1; th >>= 1;
+            }
+            border = 0;
+        }
+    }
+    else if (pTexImage->format == 0x8057)
+        iStoreUnitSize = 2;
+    else if (pTexImage->format == 0x8051)
+        iStoreUnitSize = 3;
+    else if (pTexImage->format == 0x8058)
+        iStoreUnitSize = 4;
+    else
+        return;
+
+    iStoreSkip = tw * iStoreUnitSize;
+    iTexSize = iStoreUnitSize * (tw * th);
+
+    if (pTexImage->pixels && pTexImage->cbPixels != iTexSize)
+    {
+        if (!pTexImage->bUserMaintain)
+            PS2glLiberator(pTexImage->pixels);
+        pTexImage->pixels = 0;
+    }
+    if (!pTexImage->pixels)
+    {
+        pTexImage->pixels = ((void* (*)(int))PS2glAllocator64)(iTexSize);
+        pTexImage->cbPixels = iTexSize;
+    }
+
+    bShiftOffset = g_PS2glContext.iIndexShift != 0 || g_PS2glContext.iIndexOffset != 0;
+    /* Each partial result is truncated to an unsigned char (GLboolean). */
+    bScaleOrBias = (unsigned char)((unsigned char)((unsigned char)(g_PS2glContext.fRedScale != 1.0f || g_PS2glContext.fRedBias != 0.0f)
+        || g_PS2glContext.fGreenScale != 1.0f || g_PS2glContext.fGreenBias != 0.0f)
+        || g_PS2glContext.fBlueScale != 1.0f || g_PS2glContext.fBlueBias != 0.0f)
+        || g_PS2glContext.fAlphaScale != 1.0f || g_PS2glContext.fAlphaBias != 0.0f;
+
+    if (type == 0x1401 && !g_PS2glContext.bAlphaChannelReduce
+        && (format == pTexImage->format
+            || (format == 0x1900 && pTexImage->format == 0x80E5)
+            || (format == 0x1907 && pTexImage->format == 0x8051)
+            || (format == 0x8050 && pTexImage->format == 0x8057)
+            || (format == 0x1908 && pTexImage->format == 0x8058))
+        && (((pTexImage->format == 0x80E5 || pTexImage->format == 0x80E4) && !bShiftOffset) || !bScaleOrBias))
+    {
+        PS2glTexCopyLines(pixels += border * (iLineSkip + iUnitSize), (unsigned char*)pTexImage->pixels, yOffset * iStoreSkip + xOffset * iUnitSize, iStoreSkip, iLineSkip, iUnitSize, wImg, hImg);
+    }
+    else
+    {
+        pLine = pixels + border * iLineSkip;
+        pStoreLine = (unsigned char*)pTexImage->pixels + yOffset * iStoreSkip;
+        for (J = 0; J < hImg; J++)
+        {
+            pdata = pStoreLine + xOffset * iStoreUnitSize;
+            if (type == 0x1401)
+            {
+                unsigned char* pPixel;
+                unsigned char r;
+                unsigned char g;
+                unsigned char b;
+                unsigned char a;
+                unsigned short u;
+                short s;
+
+                pPixel = pLine + border * iUnitSize;
+                r = 0; g = 0; b = 0; a = 0xFF;
+
+                for (I = 0; I < wImg; I++)
+                {
+                    switch (format)
+                    {
+                    case 0x80E4:
+                        *pdata++ = *pPixel++;
+                        continue;
+                    case 0x1900:
+                    case 0x80E5:
+                        *pdata++ = bShiftOffset ? g_PS2glContext.iIndexOffset + (*pPixel++ << g_PS2glContext.iIndexShift) : *pPixel++;
+                        continue;
+                    case 0x2A10:
+                        u = *pPixel++;
+                        a = 0xFF;
+                        b = u & 0xC0;
+                        g = (u << 2) & 0xE0;
+                        r = (u << 5) & 0xE0;
+                        break;
+                    case 0x8055:
+                        u = *pPixel++;
+                        a = ((u >> 6) & 3) * 0x55;
+                        b = (u << 2) & 0xC0;
+                        g = (u << 4) & 0xC0;
+                        r = (u << 6) & 0xC0;
+                        break;
+                    case 0x804F:
+                        u = *(unsigned short*)pPixel; pPixel += 2;
+                        r = (u << 4) & 0xF0;
+                        g = u & 0xF0;
+                        b = (u >> 4) & 0xF0;
+                        a = 0xFF;
+                        break;
+                    case 0x8050:
+                        u = *(unsigned short*)pPixel; pPixel += 2;
+                        r = (u << 3) & 0xF8;
+                        g = (u >> 2) & 0xF8;
+                        b = (u >> 7) & 0xF8;
+                        a = 0xFF;
+                        break;
+                    case 0x8056:
+                        u = *(unsigned short*)pPixel; pPixel += 2;
+                        r = (u << 4) & 0xF0;
+                        g = u & 0xF0;
+                        b = (u >> 4) & 0xF0;
+                        a = ((u >> 12) & 0xF) * 0x11;
+                        break;
+                    case 0x8057:
+                        u = *(unsigned short*)pPixel; pPixel += 2;
+                        r = (u << 3) & 0xF8;
+                        g = (u >> 2) & 0xF8;
+                        b = (u >> 7) & 0xF8;
+                        a = -((u >> 15) & 1);
+                        break;
+                    case 0x1903:
+                        g = b = 0; a = 0xFF;
+                        r = *pPixel++;
+                        break;
+                    case 0x1904:
+                        r = b = 0; a = 0xFF;
+                        g = *pPixel++;
+                        break;
+                    case 0x1905:
+                        r = g = 0; a = 0xFF;
+                        b = *pPixel++;
+                        break;
+                    case 0x1906:
+                        r = g = b = 0;
+                        a = *pPixel++;
+                        break;
+                    case 0x1907:
+                        r = *pPixel++;
+                        g = *pPixel++;
+                        b = *pPixel++;
+                        a = 0xFF;
+                        break;
+                    case 0x1908:
+                        r = *pPixel++;
+                        g = *pPixel++;
+                        b = *pPixel++;
+                        a = *pPixel++;
+                        break;
+                    case 0x80E0:
+                        b = *pPixel++;
+                        g = *pPixel++;
+                        r = *pPixel++;
+                        a = 0xFF;
+                        break;
+                    case 0x80E1:
+                        b = *pPixel++;
+                        g = *pPixel++;
+                        r = *pPixel++;
+                        a = *pPixel++;
+                        break;
+                    case 0x1909:
+                        r = *pPixel++;
+                        g = b = r;
+                        a = 0xFF;
+                        break;
+                    case 0x190A:
+                        r = *pPixel++;
+                        g = b = r;
+                        a = *pPixel++;
+                        break;
+                    default:
+                        continue;
+                    }
+
+scale_bias:
+                    if (bScaleOrBias)
+                    {
+                        s = (int)(255.0f * g_PS2glContext.fRedBias) + (int)(r * g_PS2glContext.fRedScale);
+                        r = (s < 0) ? 0 : ((s > 255) ? 255 : s);
+                        s = (short)(int)(255.0f * g_PS2glContext.fGreenBias) + (short)(int)(g * g_PS2glContext.fGreenScale);
+                        g = (s < 0) ? 0 : ((s > 255) ? 255 : s);
+                        s = (short)(int)(255.0f * g_PS2glContext.fBlueBias) + (short)(int)(b * g_PS2glContext.fBlueScale);
+                        b = (s < 0) ? 0 : ((s > 255) ? 255 : s);
+                        s = (short)(int)(255.0f * g_PS2glContext.fAlphaBias) + (short)(int)(a * g_PS2glContext.fAlphaScale);
+                        a = (s < 0) ? 0 : ((s > 255) ? 255 : s);
+                    }
+
+                    if (g_PS2glContext.bAlphaChannelReduce == 1)
+                    {
+                        if (a != 0xFF)
+                            a = (int)a >> 1;
+                        else
+                            a = 0x80;
+                    }
+
+                    if (pTexImage->format == 0x8051)
+                    {
+                        pdata[0] = r;
+                        pdata[1] = g;
+                        pdata[2] = b;
+                        pdata += 3;
+                    }
+                    else if (pTexImage->format == 0x8058)
+                    {
+                        pdata[0] = r;
+                        pdata[1] = g;
+                        pdata[2] = b;
+                        pdata[3] = a;
+                        pdata += 4;
+                    }
+                    else
+                    {
+                        *(unsigned short*)pdata = ((r >> 3) & 0x1F) | (a ? 0x8000 : 0) | ((g << 2) & 0x3E0) | ((b << 7) & 0x7C00);
+                        pdata += 2;
+                    }
+                }
+            }
+            else if (type == 0x1406)
+            {
+                float* pPixel;
+                float r;
+                float g;
+                float b;
+                float a;
+
+                pPixel = (float*)pLine + border * iUnitSize;
+                for (I = 0; I < wImg; I++)
+                {
+                    switch (format)
+                    {
+                    case 0x1900:
+                    case 0x80E5:
+                        *pdata++ = bShiftOffset ? g_PS2glContext.iIndexShift + ((unsigned char)(255.0f * *pPixel++) << g_PS2glContext.iIndexShift) : (unsigned char)(255.0f * *pPixel++);
+                        continue;
+                    case 0x1903:
+                        r = *pPixel++;
+                        g = b = 0.0f;
+                        a = 255.0f;
+                        break;
+                    case 0x1904:
+                        g = *pPixel++;
+                        r = b = 0.0f;
+                        a = 255.0f;
+                        break;
+                    case 0x1905:
+                        b = *pPixel++;
+                        r = g = 0.0f;
+                        a = 255.0f;
+                        break;
+                    case 0x1906:
+                        a = *pPixel++;
+                        r = g = b = 0.0f;
+                        break;
+                    case 0x1907:
+                        r = *pPixel++;
+                        g = *pPixel++;
+                        b = *pPixel++;
+                        a = 255.0f;
+                        break;
+                    case 0x1908:
+                        r = *pPixel++;
+                        g = *pPixel++;
+                        b = *pPixel++;
+                        a = *pPixel++;
+                        break;
+                    case 0x80E0:
+                    case 0x80E1:
+                        goto scale_bias;
+                    case 0x1909:
+                        r = *pPixel++;
+                        g = b = r;
+                        a = 255.0f;
+                        break;
+                    case 0x190A:
+                        r = *pPixel++;
+                        g = b = r;
+                        a = *pPixel++;
+                        break;
+                    default:
+                        continue;
+                    }
+
+                    if (bScaleOrBias)
+                    {
+                        r = 255.0f * (g_PS2glContext.fRedBias + r * g_PS2glContext.fRedScale);
+                        g = 255.0f * (g_PS2glContext.fGreenBias + g * g_PS2glContext.fGreenScale);
+                        b = 255.0f * (g_PS2glContext.fBlueBias + b * g_PS2glContext.fBlueScale);
+                        pdata[0] = (unsigned char)((r < 0.0f) ? 0.0f : ((r > 255.0f) ? 255.0f : r));
+                        pdata[1] = (unsigned char)((g < 0.0f) ? 0.0f : ((g > 255.0f) ? 255.0f : g));
+                        pdata[2] = (unsigned char)((b < 0.0f) ? 0.0f : ((b > 255.0f) ? 255.0f : b));
+                        a = 128.0f * (g_PS2glContext.fAlphaBias + a * g_PS2glContext.fAlphaScale);
+                        pdata[3] = (unsigned char)((a < 0.0f) ? 0.0f : ((a > 128.0f) ? 128.0f : a));
+                        pdata += 4;
+                    }
+                    else
+                    {
+                        pdata[0] = (unsigned char)(255.0f * r);
+                        pdata[1] = (unsigned char)(255.0f * g);
+                        pdata[2] = (unsigned char)(255.0f * b);
+                        pdata[3] = (unsigned char)(128.0f * a);
+                        pdata += 4;
+                    }
+                }
+            }
+            pStoreLine += iStoreSkip;
+            pLine += iLineSkip;
+        }
+    }
+
+    pTexImage->pixelsChanged = 1;
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Texture.c lines 3111–3114 */

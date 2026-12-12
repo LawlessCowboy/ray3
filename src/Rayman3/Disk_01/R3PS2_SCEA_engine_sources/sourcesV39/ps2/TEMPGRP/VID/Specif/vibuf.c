@@ -240,6 +240,15 @@ int viBufReset(anon_3* f)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Not original source, needs cleaning up: found by the permuter.  Reading
+   readBytes through an inline accessor and taking f's address in the else
+   arm give retail's register choice for dmaN/readBytes (a1/a0) and the
+   operand order of the addu; either one alone does not. */
+static inline int viBufReadBytes(anon_3* f)
+{
+    return f->readBytes;
+}
+
 void viBufBeginPut(anon_3* f, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1)
 {
     int en;
@@ -247,10 +256,10 @@ void viBufBeginPut(anon_3* f, unsigned char** ptr0, int* len0, unsigned char** p
 
     WaitSema(f->sema);
 
-    en = (((f->dmaStart + f->dmaN) << 11) + f->readBytes) % f->buffSize;
-    es = (((f->n - 2) - f->dmaN) << 11) - f->readBytes;
+    en = (((f->dmaStart + f->dmaN) << 11) + viBufReadBytes(f)) % f->buffSize;
+    es = (((f->n - 2) - f->dmaN) << 11) - viBufReadBytes(f);
 
-    if (es <= f->buffSize - en)
+    if (f->buffSize - en >= es)
     {
         *ptr0 = (unsigned char*)(f->data + en);
         *len0 = es;
@@ -261,7 +270,7 @@ void viBufBeginPut(anon_3* f, unsigned char** ptr0, int* len0, unsigned char** p
     {
         *ptr0 = (unsigned char*)(f->data + en);
         *len0 = f->buffSize - en;
-        *ptr1 = (unsigned char*)f->data;
+        *ptr1 = (unsigned char*)(*&f)->data;
         *len1 = es - (f->buffSize - en);
     }
 

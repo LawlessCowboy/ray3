@@ -5000,6 +5000,11 @@ char* PLD_fn_pcLoadArea(_tdeAreaName _eAreaId, char* _szAreaName)
  */
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+/* Matches only under 3.0.3-pad7b. opt_loop_invariants off keeps the parse-time
+ * loop weight, so the goto dead loop gets no alignment nop after it; the font
+ * table base is then hoisted by hand, and routing the new cursor and the value
+ * through iTemp lets the base take v1 as retail's hoisted temp did. */
+#pragma opt_loop_invariants off
 void PLD_fn_vLoadFix(void)
 {
     unsigned int i;
@@ -5049,8 +5054,8 @@ void PLD_fn_vLoadFix(void)
     if (u32DataClass != g_ulEngineClass)
     {
         printf("fix data class (0x%08x) not equal to engine class (0x%08x)\n", u32DataClass, g_ulEngineClass);
-        while (1)
-            ;
+        L_Dead:
+        goto L_Dead;
     }
 
     pcCMBAddress = (char*)(g_pcFixTimeStamp = (int)pcCMBAddress) + 40;
@@ -5117,17 +5122,11 @@ void PLD_fn_vLoadFix(void)
     u32NbSoundEvent = M_READ(unsigned int);
     printf("Nb Sound Events in fix = %d\n", u32NbSoundEvent);
     pu32SoundEventIdArray = M_READ(unsigned int*);
-    i = 0;
-    goto L_SndTest;
-L_SndBody:
+    for (i = 0; i < u32NbSoundEvent; i++)
     {
         pulEvent = (unsigned int*)(pcStartCMBAddress + pu32SoundEventIdArray[iIndex = i]);
         *pulEvent = (unsigned int)SND_fn_pstGetBlockEventFromId(*pulEvent);
-        i++;
     }
-L_SndTest:
-    if (i < u32NbSoundEvent)
-        goto L_SndBody;
 
     g_ucNbFontBitmap = M_READ(unsigned char);
     g_NbFont = M_READ(unsigned char);
@@ -5137,8 +5136,17 @@ L_SndTest:
     iTemp = (int)pcCur & 3;
     if (iTemp)
         pcCMBAddress = pcCur + (4 - iTemp);
-    for (i = 0; i < g_ucNbFontBitmap; i++)
-        ((int*)&g_TabBitmapFont)[i] = M_READ(int);
+    {
+        int* piBase = (int*)&g_TabBitmapFont;
+        for (i = 0; i < g_ucNbFontBitmap; i++)
+        {
+            char* pcOld = pcCMBAddress;
+            iTemp = (int)(pcOld + 4);
+            pcCMBAddress = (char*)iTemp;
+            iTemp = *(int*)pcOld;
+            piBase[i] = iTemp;
+        }
+    }
 
     M_READ_STRUCT(&IPT_g_hInputStructure, 113);
     M_READ_STRUCT(&g_st_3DOS_EntryActions, 111);
@@ -5174,6 +5182,7 @@ L_SndTest:
 
     HMU_fn_vSetMemoriesInFixMode();
 }
+#pragma opt_loop_invariants reset
 #pragma opt_lifetimes reset
 #pragma opt_strength_reduction reset
 

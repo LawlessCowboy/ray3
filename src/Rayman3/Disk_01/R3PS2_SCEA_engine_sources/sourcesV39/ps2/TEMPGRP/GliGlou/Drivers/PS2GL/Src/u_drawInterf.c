@@ -2755,6 +2755,12 @@ void GLI_PrintDebugString(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Retail keeps the 0x110 frame for the unused GamedataDir buffer and calls
+ * strcpy with jal: built at optimization level 0 with scheduling on, where
+ * the frame is laid out before the dead level-menu code is dropped. */
+#pragma push
+#pragma optimization_level 0
+#pragma schedule on
 void AskForLevelStart(void)
 {
     unsigned int i;
@@ -2768,7 +2774,11 @@ void AskForLevelStart(void)
     int CurrentLevelNum;
 
     strcpy(g_stEngineStructure.szLevelName, "MENUMAP");
+    return;
+
+    sprintf(GamedataDir, "%s", "x");
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawInterf.c lines 1613–1616 */
 /* addr: 0x002b64e0  size: 36 bytes */

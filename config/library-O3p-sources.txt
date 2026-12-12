@@ -36,3 +36,6 @@ src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Matrix.c
 # PS2GL_PushPopAttrib.c (3.0.1 plus -O3,p together): gains impPS2glPopAttrib;
 # impPS2glCopyPixels still matches.
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PushPopAttrib.c
+# PS2GL_InitContext.c (together with library-3.0.3, user approved 2026-12-08):
+# gains PS2glGet; VBLCallback, MyGsSyncV, PS2glInit, PS2GL_fn_pvEndOfDMABuffer still match.
+src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_InitContext.c

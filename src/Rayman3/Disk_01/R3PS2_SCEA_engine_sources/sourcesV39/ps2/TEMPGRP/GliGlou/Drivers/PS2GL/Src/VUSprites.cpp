@@ -4104,10 +4104,10 @@ void CSpriteController::SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_
     unsigned int ColorOut;
     unsigned int ColorCenter;
     unsigned int* pC;
+    float (*pV)[4];
     int Alpha;
     float Position1[4];
     float Position2[4];
-    float (*pV)[4];
 
     if (!StartSpriteList(pMaterial, 4, 8)) return;
     pC = (unsigned int*)m_CurrentVC;

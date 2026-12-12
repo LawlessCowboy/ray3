@@ -106,6 +106,10 @@ unsigned char INT_fn_bFastRejectIntersectSegmentWithSphere(MTH3D_tdstVector_* p_
 unsigned char INT_fn_bGetInclusionPointInSphere(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);
 unsigned char INT_fn_bDetectIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan);
 unsigned char INT_fn_bIntersectSegmentWithTriangle2(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan, float xDotProduct, float* p_xT, MTH3D_tdstVector_* p_stHit);
+/* Scoped optimization_level 4 fixes 8 of retail's FPR rows (still register-
+ * EQUIVALENT: VectAB.x/xDot/zero/VertexA.x/VertexA.z rotated). */
+#pragma push
+#pragma optimization_level 4
 unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan, float* p_xT, MTH3D_tdstVector_* p_stHit);
 unsigned char INT_fn_bFastRejectIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3);
 unsigned char INT_fn_bGetPointInTriangle(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stVertex0, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stNormal);
@@ -186,6 +190,7 @@ short INT_fn_xTrinomeResolution(float xA, float xB, float xC, float* p_xT1, floa
     }
     return 0;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\Inters.c lines 108–120 */
 /* addr: 0x002550b0  size: 172 bytes */
@@ -1122,15 +1127,16 @@ unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertex
     float xDot;
     float xDivid;
     float xT;
+    float xNeg; /* named so the colouring is register-EQUIVALENT to retail */
 
     if (!INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3))
         return 0;
 
-    xDot = MTH_xDot3(p_stNormal->xX, p_stVectAB->xX, p_stNormal->xY, p_stVectAB->xY, p_stNormal->xZ, p_stVectAB->xZ);
+    xDot =MTH_xDot3(p_stNormal->xX, p_stVectAB->xX, p_stNormal->xY, p_stVectAB->xY, p_stNormal->xZ, p_stVectAB->xZ);
     if (xDot < 0.0f)
     {
         xDivid = xDPlan + MTH_xDot3R(p_stNormal->xX, p_stVertexA->xX, p_stNormal->xY, p_stVertexA->xY, p_stNormal->xZ, p_stVertexA->xZ);
-        if (xDivid > 0.0f && xDivid < -xDot)
+        if (xDivid > 0.0f && xDivid < (xNeg = -xDot))
         {
             {
                 xT = -(xDivid / xDot);
@@ -1326,6 +1332,11 @@ unsigned char INT_fn_bGetInclusionPointInSphere(MTH3D_tdstVector_* p_stPoint, MT
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Scoped optimization_level 4 gives retail's FPRs for p_stVect12->xZ (f9) and
+ * the first 0.0f (f10); at level 3 every local order and spelling tried swaps
+ * them (measured pragma sweep). */
+#pragma push
+#pragma optimization_level 4
 unsigned char INT_fn_bFastRejectIntersectSegmentWithSphere(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
 {
     MTH3D_tdstVector_ stV1C, stV2C;
@@ -1381,6 +1392,7 @@ unsigned char INT_fn_bFastRejectIntersectSegmentWithSphere(MTH3D_tdstVector_* p_
 
     return 1;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\Inters.c lines 1618–1675 */
 /* addr: 0x00252f60  size: 724 bytes */
@@ -1545,7 +1557,7 @@ unsigned char INT_fn_bDetectIntersectSegmentWithSphere(MTH3D_tdstVector_* p_stVe
     float xSpecialRadius;
     float xTemp;
     float xdist;
-    stAC.xX = p_stVertexA->xX - p_stSphereCenter->xX; stAC.xZ = p_stVertexA->xZ - p_stSphereCenter->xZ; stAC.xY = p_stVertexA->xY - p_stSphereCenter->xY;
+    stAC.xX = p_stVertexA->xX - p_stSphereCenter->xX; stAC.xY = p_stVertexA->xY - p_stSphereCenter->xY; stAC.xZ = p_stVertexA->xZ - p_stSphereCenter->xZ;
     stBC.xX = stAC.xX + p_stVectAB->xX; stBC.xY = stAC.xY + p_stVectAB->xY; stBC.xZ = stAC.xZ + p_stVectAB->xZ;
     xMinusRadius = -xSphereRadius;
 
@@ -1609,7 +1621,8 @@ unsigned char INT_fn_bDetectIntersectSegmentWithSphere(MTH3D_tdstVector_* p_stVe
         return 0;
 
     xdist = MTH_xDot3R(p_stVectAB->xX, p_stVectAB->xX, p_stVectAB->xY, p_stVectAB->xY, p_stVectAB->xZ, p_stVectAB->xZ);
-    if (-xTemp > xdist)
+    xMinusRadius = -xTemp;
+    if (xMinusRadius > xdist)
         return 0;
 
     xSpecialRadius *= xdist;
