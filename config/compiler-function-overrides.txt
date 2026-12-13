@@ -101,3 +101,11 @@ J_New_GetInterpolPointOnEdge 3.0.3-pad7b-unfold
 PS2glTexCopyImage 3.0.3-pad7b
 # PS2GL/Src/SFX/u_effects.c (3.0.1): GLIPS2_vProcessWater2DEffectOLD is 5432 bytes under 3.0.1 vs 5424 retail; 5424/5424 relocs 432/432 under 3.0.3-pad7b (19 register/scheduling rows left). User-approved 2026-12-09.
 GLIPS2_vProcessWater2DEffectOLD 3.0.3-pad7b
+#
+# SPO/HieSpObj.c (3.0.1; user-approved 2026-12-13): fn_xIntersectSegmentWithRepositioningSuperObject
+# inlines the MatSp.h vertex copy with its static-address stores folded into
+# lui at / %lo(...)(at), where 3.0.1 keeps &stVertexALocal / &stVectAB in
+# registers (1588/1580 bytes under 3.0.1, 1580/1580 under 3.0.3). The rest of
+# the unit needs 3.0.1: HIE_fn_vRefreshHierarchy, HIE_fn_vInvalidate... and
+# ApplyFunctionOnHierarchy drop to EQUIVALENT under 3.0.3.
+fn_xIntersectSegmentWithRepositioningSuperObject 3.0.3-pad7b

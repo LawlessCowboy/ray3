@@ -274,6 +274,13 @@ inline void GLI_vClearCop0Register24(void)
     asm { mtbpc zero }
 }
 
+/* Unscheduled spelling: retail has no hazard nop after these clears, which
+ * MWCC 3.0.1 adds after a schedulable mtbpc followed by C code. */
+inline void GLI_vClearCop0Register24NoReorder(void)
+{
+    asm { .set noreorder; mtc0 zero, $24; .set reorder }
+}
+
 void* memset(void* p, int c, unsigned int n);
 
 /* Callers pass NbVertices in t0 and pVBLWait in t1 (the callee saves t1); the debug record drops NbVertices. */
@@ -675,27 +682,28 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
     unsigned int FMask;
     unsigned int Mask;
     unsigned int Adder;
-    short* pIndices;
-    unsigned short* pIndexArray;
     float (*pTempArray)[4];
+    short* pIndices;
     void* pSPR;
     unsigned int i;
+    unsigned short* pIndexArray;
 
+    Adder = 0x20000000;
     pTempArray = GLI_g_TempArray;
     FMask = 0x7f7f7f7f;
     if (p_stEIT->d_stListOfFacesAdjacent == 0)
         return;
     Mask = 0xf;
-    GLI_vClearCop0Register24();
+    GLI_vClearCop0Register24NoReorder();
     pIndices = (short*)((char*)p_stEIT->d_stListOfFacesAdjacent + 4);
-    pInstanceNormals = (unsigned int*)((unsigned int)pInstanceNormals | 0x20000000);
-    if (*(volatile unsigned int*)pVBLWait == 0)
+    pInstanceNormals = (unsigned int*)((unsigned int)pInstanceNormals | Adder);
+    if (*pVBLWait == 0)
     {
         GLI_vClearCop0Register24();
         return;
     }
     memset(pTempArray, 0, xNbPoints << 4);
-    if (*(volatile unsigned int*)pVBLWait == 0)
+    if (*pVBLWait == 0)
     {
         GLI_vClearCop0Register24();
         return;
@@ -704,7 +712,7 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
     GLI_vClearCop0Register24();
     GLI_vClearCop0Register24();
     i = p_stEIT->xNbFaces;
-    while (i != 0 && *(volatile unsigned int*)pVBLWait != 0)
+    while (i != 0 && *pVBLWait != 0)
     {
         asm {
             sub at, at, at
@@ -767,13 +775,13 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
         i--;
     }
     GLI_vClearCop0Register24();
-    if (*(volatile unsigned int*)pVBLWait == 0)
+    if (*pVBLWait == 0)
         return;
-    GLI_vClearCop0Register24();
+    GLI_vClearCop0Register24NoReorder();
     {
         float* pPacker = GLI_g_NormalPacker;
         float* pMul = GLI_g_MulVal;
-        asm {
+        asm volatile {
             lqc2 vf15, 0(pPacker)
             lqc2 vf16, 0(pMul)
             lqc2 vf4, 0(pTempArray)
@@ -783,12 +791,8 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
             vrsqrt Q, vf0w, vf5x
             vwaitq
             addi pTempArray, pTempArray, 0x10
-        }
-    }
-    do
-    {
-        asm {
             .set noreorder
+          loop:
             vwaitq
             vmulq.xyz vf7, vf4, Q
             lqc2 vf4, 0(pTempArray)
@@ -818,14 +822,18 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
             add v1, v1, pInstanceNormals
             bnez v0, again
             sw at, 0(v1)
-            .set reorder
           done:
+            lw a0, 0(pVBLWait)
+            addi xNbPoints, xNbPoints, -1
+            beqz a0, out
+            nop
+            bnez xNbPoints, loop
+            addi pTempArray, pTempArray, 0x10
+          out:
+            nop
+            .set reorder
         }
-        xNbPoints--;
-        if (*(volatile unsigned int*)pVBLWait == 0)
-            break;
-        pTempArray += 1;
-    } while (xNbPoints != 0);
+    }
     GLI_vClearCop0Register24();
 }
 

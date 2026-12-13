@@ -1636,78 +1636,47 @@ int strcasecmp(const char* p_cS1, const char* p_cS2);
 void AskForLevelStart(void);
 int atoi(const char* p_cString);
 void fn_vChangeEngineMode(int eMode);
-int MC_fn_hGetFirstMainCharNode(int lIndex);
+int MC_fn_hGetFirstMainCharNode(void);
 HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(int hNode);
 MAT_tdstTransformation_* GAM_fn_hGetSubMapPosition(int lSubMap, int lEntry);
-void* SAI_fn_p_vGetTableValuePointerOf(void* p_vValue, unsigned short usFlags, void* p_vVector);
-void fn_vInitOneObject(void* p_stObject, int lType, void* p_vVector, void* p_vVector2);
+void* SAI_fn_p_vGetTableValuePointerOf(void* p_vValue, unsigned short usFlags);
+void fn_vInitOneObject(tdstEngineObject_* p_stObject, int eObjIniType);
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* p_stObject);
 void MEC_fn_vImposeActorMatrix(HIE_tdstSuperObject_* p_stObject);
-void fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject_* p_stObject, int lSector, int lOldSector);
+void fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject_* p_stObject, HIE_tdstSuperObject_* hSector, HIE_tdstSuperObject_* hOldSector);
 void fn_vSetLevelName(char* szName);
 HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int iIndex);
-void CAM_fn_vUpdateTargetPosition(int lHandle);
-void fn_vInitAveragePositionDatasIfNecessary(int lHandle);
-void CAM_fn_vForceCameraPos(HIE_tdstSuperObject_* p_stCamera, MTH4D_tdstVector_* p_vPosition, float* p_fY, float* p_fZ);
-void CAM_fn_vForceCameraTgt(HIE_tdstSuperObject_* p_stCamera, void* p_vTarget, MTH4D_tdstVector_* p_vDirection);
+void CAM_fn_vUpdateTargetPosition(tdstCineinfo_* hCineinfo);
+void fn_vInitAveragePositionDatasIfNecessary(tdstCineinfo_* hCineinfo);
+void CAM_fn_vForceCameraPos(HIE_tdstSuperObject_* p_stCamera, MTH3D_tdstVector_* p_stPosition);
+void CAM_fn_vForceCameraTgt(HIE_tdstSuperObject_* p_stCamera, MTH3D_tdstVector_* p_stTarget, MTH3D_tdstVector_* p_stZAxis);
+HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(HIE_tdstSuperObject_* _hCharacter);
+unsigned char fn_bLevelHasTransitionMemory(void);
 void CAM_fn_vForceBestPosition(HIE_tdstSuperObject_* p_stCamera);
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 508–508 */
-/* addr: 0x0025d440  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 508
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void fn_vInitAndRegisterAllScriptSections(void)
 {
     TXT_fn_vLoadInit();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 520–521 */
-/* addr: 0x0025d430  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 520
- *   +0x0004 -> line 521
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 char* fn_p_szGetFirstLevelName(void)
 {
     return g_stEngineStructure.szFirstLevelName;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 527–553 */
-/* addr: 0x0025d290  size: 404 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 527
- *   +0x000c -> line 530
- *   +0x0010 -> line 527
- *   +0x0014 -> line 530
- *   +0x0020 -> line 531
- *   +0x0034 -> line 532
- *   +0x003c -> line 535
- *   +0x0044 -> line 540
- *   +0x0048 -> line 541
- *   +0x0058 -> line 542
- *   +0x0060 -> line 544
- *   +0x00cc -> line 546
- *   +0x00d8 -> line 547
- *   +0x00e8 -> line 548
- *   +0x0154 -> line 549
- *   +0x016c -> line 552
- *   +0x0180 -> line 553
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+static inline int fn_lAToI(char* p_cString)
+{
+    if (*p_cString < '0' && *p_cString > '9' && *p_cString != '+' && *p_cString != '-')
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 24, -1, 255, 255, NULL);
+    }
+    return atoi(p_cString);
+}
+
 void fn_vSetLevelName(char* _szName)
 {
-    char* p_cEntry;
     char* p_cDelimiter;
-    int lSubMap;
-    int lEntry;
-    char cChar;
 
     strcpy(g_stEngineStructure.szLevelName, _szName);
     p_cDelimiter = Strchr(g_stEngineStructure.szLevelName, '$');
@@ -1717,55 +1686,25 @@ void fn_vSetLevelName(char* _szName)
     }
     else
     {
+        int lSubMap, lEntry;
+
         *p_cDelimiter++ = 0;
         if (g_stEngineStructure.lSubMapNumber == 0)
-        {
             lSubMap = 0;
-        }
         else
-        {
-            cChar = *p_cDelimiter;
-            if (cChar < '0' && cChar > '9' && cChar != '+' && cChar != '-')
-            {
-                Erm_fn_ClearLastError(0);
-                Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 24, -1, 255, 255, NULL);
-            }
-            lSubMap = atoi(p_cDelimiter);
-        }
-        p_cEntry = Strchr(p_cDelimiter, '$');
-        if (p_cEntry == NULL)
-        {
+            lSubMap = fn_lAToI(p_cDelimiter);
+
+        p_cDelimiter = Strchr(p_cDelimiter, '$');
+        if (p_cDelimiter == NULL)
             lEntry = 0;
-        }
         else
-        {
-            p_cEntry++;
-            cChar = *p_cEntry;
-            p_cDelimiter = p_cEntry;
-            if (cChar < '0' && cChar > '9' && cChar != '+' && cChar != '-')
-            {
-                Erm_fn_ClearLastError(0);
-                Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 24, -1, 255, 255, NULL);
-            }
-            lEntry = atoi(p_cDelimiter);
-        }
-        g_stEngineStructure.lSubMapNumber = ((unsigned short)lSubMap << 16) + (unsigned short)lEntry;
+            lEntry = fn_lAToI(++p_cDelimiter);
+        g_stEngineStructure.lSubMapNumber = ((lSubMap & 0xFFFF) << 16) + (lEntry & 0xFFFF);
     }
     strcpy(SAV2_g_LevelNameToSave, g_stEngineStructure.szLevelName);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 561–580 */
-/* addr: 0x0025d260  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 561
- *   +0x0008 -> line 569
- *   +0x0014 -> line 575
- *   +0x001c -> line 580
- *   +0x0020 -> line 579
- *   +0x0028 -> line 580
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+#pragma auto_inline on
 char* fn_p_szGetLevelName(void)
 {
     static int FirstTime = 1;
@@ -1777,110 +1716,32 @@ char* fn_p_szGetLevelName(void)
     return g_stEngineStructure.szLevelName;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 584–585 */
-/* addr: 0x0025d250  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 584
- *   +0x0004 -> line 585
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_lGetSubMapNumber(void)
 {
     return g_stEngineStructure.lSubMapNumber;
 }
+#pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 594–595 */
-/* addr: 0x0025d240  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 594
- *   +0x0004 -> line 595
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 char* fn_p_szGetNextLevelName(void)
 {
     return g_stEngineStructure.szNextLevelName;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 599–600 */
-/* addr: 0x0025d230  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 599
- *   +0x0004 -> line 600
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vFreeNextLevelName(void)
 {
     g_stEngineStructure.szNextLevelName[0] = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 605–608 */
-/* addr: 0x0025d210  size: 24 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 605
- *   +0x0010 -> line 608
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bIsNextLevelNameValid(void)
 {
     return (unsigned char)((g_stEngineStructure.szNextLevelName[0] == 0u) ^ 1u);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 662–662 */
-/* addr: 0x0025d1f0  size: 24 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0008 -> line 662
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue)
 {
     fn_vSetGLIDisplayFlag(&g_stEngineStructure.ulDisplayMode, ulFlag, ucValue);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 667–716 */
-/* addr: 0x0025d050  size: 412 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 667
- *   +0x0008 -> line 669
- *   +0x0018 -> line 670
- *   +0x002c -> line 673
- *   +0x0034 -> line 674
- *   +0x003c -> line 676
- *   +0x004c -> line 677
- *   +0x005c -> line 679
- *   +0x0068 -> line 680
- *   +0x0070 -> line 681
- *   +0x0078 -> line 683
- *   +0x0084 -> line 684
- *   +0x0094 -> line 686
- *   +0x00a0 -> line 687
- *   +0x00a8 -> line 688
- *   +0x00b0 -> line 690
- *   +0x00bc -> line 691
- *   +0x00cc -> line 693
- *   +0x00dc -> line 694
- *   +0x00e4 -> line 695
- *   +0x00f0 -> line 697
- *   +0x00fc -> line 698
- *   +0x010c -> line 700
- *   +0x0118 -> line 701
- *   +0x0120 -> line 702
- *   +0x0128 -> line 704
- *   +0x0134 -> line 705
- *   +0x0144 -> line 707
- *   +0x0150 -> line 708
- *   +0x0158 -> line 709
- *   +0x0164 -> line 711
- *   +0x016c -> line 712
- *   +0x0180 -> line 714
- *   +0x0194 -> line 716
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue)
 {
     if (ulFlag == 0)
@@ -1934,90 +1795,105 @@ void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, uns
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 724–889 */
-/* addr: 0x0025ca90  size: 1464 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 724
- *   +0x0020 -> line 729
- *   +0x0028 -> line 732
- *   +0x0030 -> line 736
- *   +0x0038 -> line 744
- *   +0x003c -> line 740
- *   +0x0040 -> line 744
- *   +0x0048 -> line 746
- *   +0x0050 -> line 747
- *   +0x0054 -> line 755
- *   +0x0060 -> line 756
- *   +0x0070 -> line 757
- *   +0x0078 -> line 767
- *   +0x0084 -> line 768
- *   +0x008c -> line 770
- *   +0x0094 -> line 773
- *   +0x0098 -> line 774
- *   +0x00c4 -> line 780
- *   +0x00d0 -> line 781
- *   +0x00d8 -> line 782
- *   +0x00e0 -> line 785
- *   +0x0148 -> line 786
- *   +0x0154 -> line 785
- *   +0x0158 -> line 786
- *   +0x0168 -> line 789
- *   +0x0178 -> line 793
- *   +0x017c -> line 789
- *   +0x0180 -> line 793
- *   +0x018c -> line 794
- *   +0x0194 -> line 797
- *   +0x019c -> line 800
- *   +0x0208 -> line 802
- *   +0x0214 -> line 803
- *   +0x021c -> line 810
- *   +0x0220 -> line 813
- *   +0x0224 -> line 814
- *   +0x0234 -> line 810
- *   +0x023c -> line 814
- *   +0x025c -> line 817
- *   +0x026c -> line 819
- *   +0x0280 -> line 821
- *   +0x033c -> line 822
- *   +0x0344 -> line 825
- *   +0x0404 -> line 829
- *   +0x0448 -> line 832
- *   +0x0454 -> line 835
- *   +0x045c -> line 838
- *   +0x0464 -> line 860
- *   +0x0570 -> line 863
- *   +0x057c -> line 866
- *   +0x0584 -> line 868
- *   +0x058c -> line 871
- *   +0x0594 -> line 889
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+#define HIE_M_vIsolateDyn(h)                                                        \
+{                                                                                   \
+    if ((h)->hNextBrotherDyn != NULL)                                               \
+        (h)->hNextBrotherDyn->hPrevBrotherDyn = (h)->hPrevBrotherDyn;               \
+    if ((h)->hPrevBrotherDyn != NULL)                                               \
+        (h)->hPrevBrotherDyn->hNextBrotherDyn = (h)->hNextBrotherDyn;               \
+    if ((h)->hFatherDyn != NULL)                                                    \
+    {                                                                               \
+        (h)->hFatherDyn->lNumberOfElementsDyn--;                                    \
+        if ((h)->hFatherDyn->hFirstElementDyn == (h))                               \
+            (h)->hFatherDyn->hFirstElementDyn = (h)->hNextBrotherDyn;               \
+        if ((h)->hFatherDyn->hLastElementDyn == (h))                                \
+            (h)->hFatherDyn->hLastElementDyn = (h)->hPrevBrotherDyn;                \
+    }                                                                               \
+    (h)->hNextBrotherDyn = NULL; (h)->hPrevBrotherDyn = NULL; (h)->hFatherDyn = NULL; \
+}
+
+static inline void HIE_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
+{
+    HIE_M_vIsolateDyn(_hSprObj);
+    _hSprObj->hNextBrotherDyn = NULL;
+    _hSprObj->hPrevBrotherDyn = _hNewFather->hLastElementDyn;
+    _hSprObj->hFatherDyn = _hNewFather;
+    if (_hNewFather->hFirstElementDyn == NULL)
+        _hNewFather->hFirstElementDyn = _hSprObj;
+    else
+        _hNewFather->hLastElementDyn->hNextBrotherDyn = _hSprObj;
+    _hNewFather->hLastElementDyn = _hSprObj;
+    _hNewFather->lNumberOfElementsDyn++;
+}
+
+static inline void HIE_fn_vSuperObjectAddHead(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
+{
+    HIE_M_vIsolateDyn(_hSprObj);
+    _hSprObj->hPrevBrotherDyn = NULL;
+    _hSprObj->hNextBrotherDyn = _hNewFather->hFirstElementDyn;
+    _hSprObj->hFatherDyn = _hNewFather;
+    if (_hNewFather->hLastElementDyn == NULL)
+        _hNewFather->hLastElementDyn = _hSprObj;
+    else
+        _hNewFather->hFirstElementDyn->hPrevBrotherDyn = _hSprObj;
+    _hNewFather->hFirstElementDyn = _hSprObj;
+    _hNewFather->lNumberOfElementsDyn++;
+}
+
+#define MAT_M_vApplyOnVertex(VectDest, _hTransform, VectA)                                \
+{                                                                                           \
+    MTH4D_tdstVector_ Vtmp;                                                                 \
+    MTH4D_tdstVector_* p_stVtmp;                                                            \
+    MTH4D_tdstMatrix_* p_stMatrix;                                                          \
+                                                                                            \
+    p_stVtmp = &Vtmp; p_stMatrix = &(_hTransform)->stTransformMatrix;                       \
+    *(unsigned int*)&Vtmp.xX = ((unsigned int*)(VectA))[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)(VectA))[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)(VectA))[2]; \
+    asm { .set noreorder; lqc2 vf1, 0x0(p_stVtmp); lqc2 vf2, 0x0(p_stMatrix); lqc2 vf3, 0x10(p_stMatrix); lqc2 vf4, 0x20(p_stMatrix); lqc2 vf5, 0x30(p_stMatrix); vmulax.xyzw ACC, vf2, vf1x; vmadday.xyzw ACC, vf3, vf1y; vmaddaz.xyzw ACC, vf4, vf1z; vmaddw.xyzw vf6, vf5, vf0w; nop; nop; sqc2 vf6, 0x0(p_stVtmp); .set reorder } \
+    ((unsigned int*)(VectDest))[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)(VectDest))[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)(VectDest))[2] = *(unsigned int*)&Vtmp.xZ; \
+}
+
+static inline void GAM_fn_vPlaceCameraAfterTeleport(HIE_tdstSuperObject_* _hCamera, MAT_tdstTransformation_* hGlobalMatrix)
+{
+    MTH3D_tdstVector_ stZAxis;
+    MTH3D_tdstVector_ stCameraPos;
+
+    CAM_fn_vUpdateTargetPosition(_hCamera->hLinkedObject.p_stCharacter->h_Cineinfo);
+    fn_vInitAveragePositionDatasIfNecessary(_hCamera->hLinkedObject.p_stCharacter->h_Cineinfo);
+    stCameraPos.xX = 0.0f;
+    stCameraPos.xY = 2.0f;
+    stCameraPos.xZ = 2.0f;
+    MAT_M_vApplyOnVertex(&stCameraPos, hGlobalMatrix, &stCameraPos);
+    CAM_fn_vForceCameraPos(_hCamera, &stCameraPos);
+    stZAxis.xX = 0.0f;
+    stZAxis.xY = 0.0f;
+    stZAxis.xZ = 1.0f;
+    CAM_fn_vForceCameraTgt(_hCamera, (MTH3D_tdstVector_*)&hGlobalMatrix->stTransformMatrix.stCol_3, &stZAxis);
+    CAM_fn_vForceBestPosition(_hCamera);
+}
+
+static inline MAT_tdstTransformation_* POS_fn_hCopyMatrix(MAT_tdstTransformation_* p_stDst, MAT_tdstTransformation_* p_stSrc)
+{
+    *p_stDst = *p_stSrc;
+    return p_stDst;
+}
+
 void GAM_fn_vAskToChangeLevel(char* szNewLevelName)
 {
+    int lSubMapNumber;
+    char szLevelName[80];
+    char* p_cDelimiter;
     HIE_tdstSuperObject_* hMaincharacter;
     MAT_tdstTransformation_* hNewPosition;
-    HIE_tdstSuperObject_* hCamera;
-    int lSectorAfterTeleport;
-    int lSectorBeforeTeleport;
-    MAT_tdstTransformation_* p_stSubMapPosition;
-    char* p_cDelimiter;
-    char* p_cEntry;
-    char szLevelName[80];
     int lEntryNumber;
-    int lSubMapNumber;
+    HIE_tdstSuperObject_* hSectorBeforeTeleport;
+    HIE_tdstSuperObject_* hSectorAfterTeleport;
     unsigned char uc_ViewPortIndex;
-    MTH4D_tdstVector_ stVector;
-    float (*p_stMatrix)[4];
-    float* p_fVector;
-    MTH4D_tdstVector_ stPosition;
-    MTH4D_tdstVector_ stDirection;
 
     SND_fn_vKillAllObjectSound();
     PS2MC_fn_vStopPrompts();
     fn_vSetDoTransition(0);
     g_BlackScreenUntilNextMap = 1;
-    if (g_bReInitAllDynamicActors != 0)
+    if (g_bReInitAllDynamicActors)
     {
         fn_vReInitAllDynamicActors();
         g_bReInitAllDynamicActors = 0;
@@ -2028,320 +1904,171 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName)
     {
         strcpy(g_stEngineStructure.szNextLevelName, szNewLevelName);
         fn_vChangeEngineMode(6);
-        return;
     }
-    *p_cDelimiter = 0;
-    /* TODO: the retail code also tests the file-scope "FirstTime" flag here
-       (it is a local static of fn_p_szGetLevelName in this reconstruction). */
-    if (strcasecmp(szLevelName, g_stEngineStructure.szLevelName) != 0)
+    else
     {
-        strcpy(g_stEngineStructure.szNextLevelName, szNewLevelName);
-        fn_vChangeEngineMode(6);
-        return;
-    }
-    p_cDelimiter++;
-    if (p_cDelimiter[0] < '0' && p_cDelimiter[0] > '9' && p_cDelimiter[0] != '+' && p_cDelimiter[0] != '-')
-    {
-                Erm_fn_ClearLastError(0);
-                Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 24, -1, 255, 255, NULL);
-    }
-    lSubMapNumber = atoi(p_cDelimiter);
-    if (lSubMapNumber != (int)(g_stEngineStructure.lSubMapNumber >> 16))
-    {
-        hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode(0));
-        p_cDelimiter++;
-        p_cEntry = Strchr(p_cDelimiter, '$');
-        if (p_cEntry != NULL)
+        *p_cDelimiter++ = 0;
+        if (strcasecmp(szLevelName, fn_p_szGetLevelName()))
         {
-            p_cEntry++;
-            if (p_cEntry[0] < '0' && p_cEntry[0] > '9' && p_cEntry[0] != '+' && p_cEntry[0] != '-')
-            {
-                Erm_fn_ClearLastError(0);
-                Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 24, -1, 255, 255, NULL);
-            }
-            lEntryNumber = atoi(p_cEntry);
+            strcpy(g_stEngineStructure.szNextLevelName, szNewLevelName);
+            fn_vChangeEngineMode(6);
         }
         else
         {
-            lEntryNumber = 0;
-        }
-        p_stSubMapPosition = GAM_fn_hGetSubMapPosition(lSubMapNumber, lEntryNumber);
-        if (p_stSubMapPosition != NULL)
-        {
-            hNewPosition = hMaincharacter->hGlobalMatrix;
-            lSectorBeforeTeleport = (int)hMaincharacter->hLinkedObject.p_stSuperObject;
-            lSectorAfterTeleport = *(int*)&lSectorBeforeTeleport;
-            *hNewPosition = *p_stSubMapPosition;
-            if (hMaincharacter->hFatherDyn != ((HIE_tdstSuperObject_*)gp_stDynamicWorld))
+            lSubMapNumber = fn_lAToI(p_cDelimiter);
+            if (lSubMapNumber != (int)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
             {
-                if (*(unsigned char*)&hMaincharacter->hLinkedObject.p_stSuperObject->hLinkedObject.p_stSuperObject->hNextBrotherDyn != 0)
+                hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+                p_cDelimiter = Strchr(++p_cDelimiter, '$');
+                if (p_cDelimiter == NULL)
                 {
-                    if (hMaincharacter->hNextBrotherDyn != NULL)
-                    {
-                        hMaincharacter->hNextBrotherDyn->hPrevBrotherDyn = hMaincharacter->hPrevBrotherDyn;
-                    }
-                    if (hMaincharacter->hPrevBrotherDyn != NULL)
-                    {
-                        hMaincharacter->hPrevBrotherDyn->hNextBrotherDyn = hMaincharacter->hNextBrotherDyn;
-                    }
-                    if (hMaincharacter->hFatherDyn != NULL)
-                    {
-                        hMaincharacter->hFatherDyn->lNumberOfElementsDyn--;
-                        if (hMaincharacter->hFatherDyn->hFirstElementDyn == hMaincharacter)
-                        {
-                            hMaincharacter->hFatherDyn->hFirstElementDyn = hMaincharacter->hNextBrotherDyn;
-                        }
-                        if (hMaincharacter->hFatherDyn->hLastElementDyn == hMaincharacter)
-                        {
-                            hMaincharacter->hFatherDyn->hLastElementDyn = hMaincharacter->hPrevBrotherDyn;
-                        }
-                    }
-                    hMaincharacter->hNextBrotherDyn = NULL;
-                    hMaincharacter->hPrevBrotherDyn = NULL;
-                    hMaincharacter->hFatherDyn = NULL;
-                    hMaincharacter->hPrevBrotherDyn = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn;
-                    hMaincharacter->hFatherDyn = (HIE_tdstSuperObject_*)gp_stDynamicWorld;
-                    if (((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hLastElementDyn == NULL)
-                    {
-                        ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hLastElementDyn = hMaincharacter;
-                    }
-                    else
-                    {
-                        ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn->hPrevBrotherDyn = hMaincharacter;
-                    }
-                    ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn = hMaincharacter;
-                    ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->lNumberOfElementsDyn++;
+                    lEntryNumber = 0;
                 }
                 else
                 {
-                    if (hMaincharacter->hNextBrotherDyn != NULL)
+                    lEntryNumber = fn_lAToI(++p_cDelimiter);
+                }
+                hNewPosition = GAM_fn_hGetSubMapPosition(lSubMapNumber, lEntryNumber);
+                if (hNewPosition)
+                {
+                    hSectorBeforeTeleport = hMaincharacter->hLinkedObject.p_stCharacter->h_SectInfo->hCurrentSector;
+                    hNewPosition = POS_fn_hCopyMatrix(hMaincharacter->hGlobalMatrix, hNewPosition);
+                    if (hMaincharacter->hFatherDyn != (HIE_tdstSuperObject_*)gp_stDynamicWorld)
                     {
-                        hMaincharacter->hNextBrotherDyn->hPrevBrotherDyn = hMaincharacter->hPrevBrotherDyn;
-                    }
-                    if (hMaincharacter->hPrevBrotherDyn != NULL)
-                    {
-                        hMaincharacter->hPrevBrotherDyn->hNextBrotherDyn = hMaincharacter->hNextBrotherDyn;
-                    }
-                    if (hMaincharacter->hFatherDyn != NULL)
-                    {
-                        hMaincharacter->hFatherDyn->lNumberOfElementsDyn--;
-                        if (hMaincharacter->hFatherDyn->hFirstElementDyn == hMaincharacter)
+                        if (hMaincharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType != 0)
                         {
-                            hMaincharacter->hFatherDyn->hFirstElementDyn = hMaincharacter->hNextBrotherDyn;
+                            HIE_fn_vSuperObjectAddHead((HIE_tdstSuperObject_*)gp_stDynamicWorld, hMaincharacter);
                         }
-                        if (hMaincharacter->hFatherDyn->hLastElementDyn == hMaincharacter)
+                        else
                         {
-                            hMaincharacter->hFatherDyn->hLastElementDyn = hMaincharacter->hPrevBrotherDyn;
+                            HIE_fn_vSuperObjectAddTail((HIE_tdstSuperObject_*)gp_stDynamicWorld, hMaincharacter);
                         }
                     }
-                    hMaincharacter->hNextBrotherDyn = NULL;
-                    hMaincharacter->hPrevBrotherDyn = NULL;
-                    hMaincharacter->hFatherDyn = NULL;
-                    hMaincharacter->hPrevBrotherDyn = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hLastElementDyn;
-                    hMaincharacter->hFatherDyn = (HIE_tdstSuperObject_*)gp_stDynamicWorld;
-                    if (((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn == NULL)
+                    *(MAT_tdstTransformation_*)SAI_fn_p_vGetTableValuePointerOf(&hMaincharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix, 0x32) = *hNewPosition;
+                    fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stCharacter, 3);
+                    HIE_fn_vComputeNewRelativeMatrix(hMaincharacter);
+                    MEC_fn_vImposeActorMatrix(hMaincharacter);
+                    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+                        GAM_fn_vPlaceCameraAfterTeleport(CAM_fn_hGetActiveCamera(uc_ViewPortIndex), hNewPosition);
+                    hSectorAfterTeleport = hMaincharacter->hLinkedObject.p_stCharacter->h_SectInfo->hCurrentSector;
+                    if (hSectorAfterTeleport != hSectorBeforeTeleport)
                     {
-                        ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn = hMaincharacter;
+                        fn_vInitObjectsWhenPlayerChangeSector(hMaincharacter, hSectorAfterTeleport, hSectorBeforeTeleport);
+                        fn_vSetLevelName(szNewLevelName);
                     }
-                    else
-                    {
-                        ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hLastElementDyn->hNextBrotherDyn = hMaincharacter;
-                    }
-                    ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hLastElementDyn = hMaincharacter;
-                    ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->lNumberOfElementsDyn++;
                 }
-            }
-            p_stSubMapPosition = SAI_fn_p_vGetTableValuePointerOf(hMaincharacter->hLinkedObject.p_stSuperObject->hGlobalMatrix, 0x32, &hNewPosition->stTransformMatrix.stCol_0);
-            *p_stSubMapPosition = *hNewPosition;
-            fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stSuperObject, 3, &hNewPosition->stTransformMatrix.stCol_0, &hNewPosition->stTransformMatrix.stCol_1);
-            HIE_fn_vComputeNewRelativeMatrix(hMaincharacter);
-            MEC_fn_vImposeActorMatrix(hMaincharacter);
-            for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
-            {
-                hCamera = CAM_fn_hGetActiveCamera(uc_ViewPortIndex);
-                p_stMatrix = (float (*)[4])&hNewPosition->stTransformMatrix;
-                p_fVector = (float*)&stVector;
-                CAM_fn_vUpdateTargetPosition(hCamera->hLinkedObject.p_stSuperObject->lNumberOfElementsDyn);
-                fn_vInitAveragePositionDatasIfNecessary(hCamera->hLinkedObject.p_stSuperObject->lNumberOfElementsDyn);
-                stPosition.xX = 0.0f;
-                stPosition.xY = 0.0f;
-                stPosition.xZ = 0.0f;
-                stPosition.xW = 0.0f;
-                stDirection.xX = 0.0f;
-                stDirection.xY = 0.0f;
-                stDirection.xZ = 0.0f;
-                stDirection.xW = 0.0f;
-                stVector.xX = stPosition.xX;
-                stVector.xY = stPosition.xY;
-                stVector.xZ = stPosition.xZ;
-                stVector.xW = stPosition.xW;
-                asm {
-                    lqc2 vf1, 0x0(p_fVector)
-                    lqc2 vf2, 0x0(p_stMatrix)
-                    lqc2 vf3, 0x10(p_stMatrix)
-                    lqc2 vf4, 0x20(p_stMatrix)
-                    lqc2 vf5, 0x30(p_stMatrix)
-                    vmulax.xyzw ACC, vf2, vf1x
-                    vmadday.xyzw ACC, vf3, vf1y
-                    vmaddaz.xyzw ACC, vf4, vf1z
-                    vmaddw.xyzw vf6, vf5, vf0w
-                    sqc2 vf6, 0x0(p_fVector)
-                }
-                stPosition.xX = stVector.xX;
-                stPosition.xY = stVector.xY;
-                stPosition.xZ = stVector.xZ;
-                CAM_fn_vForceCameraPos(hCamera, &stPosition, &stVector.xY, &stPosition.xZ);
-                stDirection.xX = 0.0f;
-                stDirection.xY = 0.0f;
-                stDirection.xZ = 0.0f;
-                stDirection.xW = 1.0f;
-                CAM_fn_vForceCameraTgt(hCamera, hNewPosition, &stDirection);
-                CAM_fn_vForceBestPosition(hCamera);
-            }
-            lSectorAfterTeleport = *(int*)&hMaincharacter->hLinkedObject.p_stSuperObject->hGlobalMatrix;
-            if (lSectorAfterTeleport != lSectorBeforeTeleport)
-            {
-                fn_vInitObjectsWhenPlayerChangeSector(hMaincharacter, lSectorAfterTeleport, lSectorBeforeTeleport);
-                fn_vSetLevelName(szNewLevelName);
             }
         }
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 893–1081 */
-/* addr: 0x0025c4a0  size: 1520 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 893
- *   +0x0024 -> line 903
- *   +0x002c -> line 905
- *   +0x0078 -> line 936
- *   +0x0084 -> line 938
- *   +0x008c -> line 939
- *   +0x0090 -> line 947
- *   +0x009c -> line 948
- *   +0x00ac -> line 949
- *   +0x00b4 -> line 959
- *   +0x00c0 -> line 960
- *   +0x00c8 -> line 962
- *   +0x00d0 -> line 965
- *   +0x00d4 -> line 966
- *   +0x0100 -> line 972
- *   +0x010c -> line 973
- *   +0x0114 -> line 974
- *   +0x011c -> line 977
- *   +0x0184 -> line 978
- *   +0x0190 -> line 977
- *   +0x0194 -> line 978
- *   +0x01a4 -> line 981
- *   +0x01b4 -> line 985
- *   +0x01b8 -> line 981
- *   +0x01bc -> line 985
- *   +0x01c8 -> line 986
- *   +0x01d0 -> line 989
- *   +0x01d8 -> line 992
- *   +0x0244 -> line 994
- *   +0x0250 -> line 995
- *   +0x0258 -> line 1002
- *   +0x025c -> line 1005
- *   +0x0260 -> line 1006
- *   +0x0270 -> line 1002
- *   +0x0278 -> line 1006
- *   +0x0298 -> line 1009
- *   +0x02a8 -> line 1011
- *   +0x02bc -> line 1013
- *   +0x0378 -> line 1014
- *   +0x0380 -> line 1017
- *   +0x0440 -> line 1021
- *   +0x0484 -> line 1024
- *   +0x0490 -> line 1027
- *   +0x0498 -> line 1030
- *   +0x04a0 -> line 1052
- *   +0x05a8 -> line 1055
- *   +0x05b4 -> line 1058
- *   +0x05bc -> line 1060
- *   +0x05c4 -> line 1063
- *   +0x05cc -> line 1081
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName)
 {
-    HIE_tdstSuperObject_* _hCamera;
-    unsigned char uc_ViewPortIndex;
-    HIE_tdstSuperObject_* hSectorAfterTeleport;
-    HIE_tdstSuperObject_* hSectorBeforeTeleport;
-    MTH3D_tdstVector_ stZAxis;
-    MTH3D_tdstVector_ stCameraPos;
-    int lEntryNumber;
-    MAT_tdstTransformation_* hNewPosition;
-    HIE_tdstSuperObject_* hMaincharacter;
-    char* p_cDelimiter;
+    int lSubMapNumber;
     char szLevelName[80];
-    int FirstTime;
-    /* TODO: decompile from asm/... */
+    char* p_cDelimiter;
+    HIE_tdstSuperObject_* hMaincharacter;
+    MAT_tdstTransformation_* hNewPosition;
+    int lEntryNumber;
+    HIE_tdstSuperObject_* hSectorBeforeTeleport;
+    HIE_tdstSuperObject_* hSectorAfterTeleport;
+    unsigned char uc_ViewPortIndex;
+
+    fn_vSetDoTransition(1);
+    if ((GAM_fn_hGetCurrentSector(g_stEngineStructure.h_StdCamCaracter)->xTransition
+         && GAM_fn_hGetCurrentSector(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))->xTransition)
+        || !fn_bLevelHasTransitionMemory())
+    {
+        if (g_bReInitAllDynamicActors)
+        {
+            fn_vReInitAllDynamicActors();
+            g_bReInitAllDynamicActors = 0;
+        }
+        strcpy(szLevelName, szNewLevelName);
+        p_cDelimiter = Strchr(szLevelName, '$');
+        if (p_cDelimiter == NULL)
+        {
+            strcpy(g_stEngineStructure.szNextLevelName, szNewLevelName);
+            fn_vChangeEngineMode(6);
+        }
+        else
+        {
+            *p_cDelimiter++ = 0;
+            if (strcasecmp(szLevelName, fn_p_szGetLevelName()))
+            {
+                strcpy(g_stEngineStructure.szNextLevelName, szNewLevelName);
+                fn_vChangeEngineMode(6);
+            }
+            else
+            {
+                lSubMapNumber = fn_lAToI(p_cDelimiter);
+                if (lSubMapNumber != (int)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
+                {
+                    hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+                    p_cDelimiter = Strchr(++p_cDelimiter, '$');
+                    if (p_cDelimiter == NULL)
+                    {
+                        lEntryNumber = 0;
+                    }
+                    else
+                    {
+                        lEntryNumber = fn_lAToI(++p_cDelimiter);
+                    }
+                    hNewPosition = GAM_fn_hGetSubMapPosition(lSubMapNumber, lEntryNumber);
+                    if (hNewPosition)
+                    {
+                        hSectorBeforeTeleport = hMaincharacter->hLinkedObject.p_stCharacter->h_SectInfo->hCurrentSector;
+                        hNewPosition = POS_fn_hCopyMatrix(hMaincharacter->hGlobalMatrix, hNewPosition);
+                        if (hMaincharacter->hFatherDyn != (HIE_tdstSuperObject_*)gp_stDynamicWorld)
+                        {
+                            if (hMaincharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType != 0)
+                            {
+                                HIE_fn_vSuperObjectAddHead((HIE_tdstSuperObject_*)gp_stDynamicWorld, hMaincharacter);
+                            }
+                            else
+                            {
+                                HIE_fn_vSuperObjectAddTail((HIE_tdstSuperObject_*)gp_stDynamicWorld, hMaincharacter);
+                            }
+                        }
+                        *(MAT_tdstTransformation_*)SAI_fn_p_vGetTableValuePointerOf(&hMaincharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix, 0x32) = *hNewPosition;
+                        fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stCharacter, 3);
+                        HIE_fn_vComputeNewRelativeMatrix(hMaincharacter);
+                        MEC_fn_vImposeActorMatrix(hMaincharacter);
+                        for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+                            GAM_fn_vPlaceCameraAfterTeleport(CAM_fn_hGetActiveCamera(uc_ViewPortIndex), hNewPosition);
+                        hSectorAfterTeleport = hMaincharacter->hLinkedObject.p_stCharacter->h_SectInfo->hCurrentSector;
+                        if (hSectorAfterTeleport != hSectorBeforeTeleport)
+                        {
+                            fn_vInitObjectsWhenPlayerChangeSector(hMaincharacter, hSectorAfterTeleport, hSectorBeforeTeleport);
+                            fn_vSetLevelName(szNewLevelName);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1089–1089 */
-/* addr: 0x0025c490  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1089
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned short GAM_fn_uwGetEngineLoading(void)
 {
     return (unsigned short)GAM_gs_tdeLoadingMode;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1118–1119 */
-/* addr: 0x0025c470  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1118
- *   +0x000c -> line 1119
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char GAM_fn_bIsEngineInFixMode(void)
 {
     return GAM_gs_tdeLoadingMode == GAM_eFixLoading ? 1 : 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1124–1125 */
-/* addr: 0x0025c440  size: 40 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1124
- *   +0x0020 -> line 1125
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char GAM_fn_bIsEngineInLevelMode(void)
 {
     return (GAM_gs_tdeLoadingMode == GAM_eLevelLoading) ? (char)1 : (char)0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1130–1131 */
-/* addr: 0x0025c420  size: 28 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1130
- *   +0x0014 -> line 1131
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char GAM_fn_bIsEngineInTransitionMode(void)
 {
     return GAM_gs_tdeLoadingMode == GAM_eTransitionLoading ? 1 : 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1135–1164 */
-/* addr: 0x0025c3f0  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1135
- *   +0x0008 -> line 1143
- *   +0x0010 -> line 1144
- *   +0x0020 -> line 1164
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vSetEngineInFixMode(void)
 {
     GAM_gs_tdeLoadingMode = GAM_eFixLoading;
@@ -2349,18 +2076,6 @@ void GAM_fn_vSetEngineInFixMode(void)
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock());
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1167–1199 */
-/* addr: 0x0025c3c0  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1167
- *   +0x0004 -> line 1168
- *   +0x0008 -> line 1167
- *   +0x000c -> line 1174
- *   +0x0014 -> line 1175
- *   +0x0024 -> line 1199
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vSetEngineInLevelMode(void)
 {
     GAM_gs_tdeLoadingMode = GAM_eLevelLoading;
@@ -2368,22 +2083,6 @@ void GAM_fn_vSetEngineInLevelMode(void)
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1205–1226 */
-/* addr: 0x0025c350  size: 112 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1205
- *   +0x0008 -> line 1206
- *   +0x0014 -> line 1209
- *   +0x0018 -> line 1215
- *   +0x002c -> line 1217
- *   +0x0034 -> line 1218
- *   +0x0044 -> line 1219
- *   +0x004c -> line 1222
- *   +0x0054 -> line 1223
- *   +0x0064 -> line 1226
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vSetEngineInTransitionMode(void)
 {
     if (g_bLevelHasTransitionMemory)
@@ -2402,42 +2101,12 @@ void GAM_fn_vSetEngineInTransitionMode(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1241–1248 */
-/* addr: 0x0025c290  size: 180 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1241
- *   +0x0004 -> line 1244
- *   +0x0008 -> line 1241
- *   +0x000c -> line 1244
- *   +0x0014 -> line 1246
- *   +0x0018 -> line 1244
- *   +0x002c -> line 1246
- *   +0x0030 -> line 1244
- *   +0x0034 -> line 1246
- *   +0x00a8 -> line 1248
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vPushAllocMode(GAM_eLoadingMode eMode)
 {
     g_a_cAllocModeStack[g_iAllocModePos++] = GAM_gs_tdeLoadingMode;
     if (GAM_gs_tdeLoadingMode != (unsigned short)eMode) switch ((unsigned short)eMode) { case GAM_eFixLoading: GAM_gs_tdeLoadingMode = GAM_eFixLoading; HMU_fn_vSetMemoriesInFixMode(); GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock()); break; case GAM_eLevelLoading: GAM_gs_tdeLoadingMode = GAM_eLevelLoading; HMU_fn_vSetMemoriesInLevelMode(); GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock()); break; case GAM_eTransitionLoading: GAM_fn_vSetEngineInTransitionMode(); break; }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1252–1260 */
-/* addr: 0x0025c1e0  size: 172 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1252
- *   +0x0004 -> line 1257
- *   +0x0008 -> line 1252
- *   +0x000c -> line 1257
- *   +0x0014 -> line 1259
- *   +0x0018 -> line 1257
- *   +0x002c -> line 1259
- *   +0x00a0 -> line 1260
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vPopAllocMode(void)
 {
     unsigned short usMode;
@@ -2446,20 +2115,6 @@ void GAM_fn_vPopAllocMode(void)
     if (GAM_gs_tdeLoadingMode != usMode) switch (usMode) { case GAM_eFixLoading: GAM_gs_tdeLoadingMode = GAM_eFixLoading; HMU_fn_vSetMemoriesInFixMode(); GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock()); break; case GAM_eLevelLoading: GAM_gs_tdeLoadingMode = GAM_eLevelLoading; HMU_fn_vSetMemoriesInLevelMode(); GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock()); break; case GAM_eTransitionLoading: GAM_fn_vSetEngineInTransitionMode(); break; }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1264–1279 */
-/* addr: 0x0025c130  size: 164 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1264
- *   +0x001c -> line 1268
- *   +0x0024 -> line 1271
- *   +0x0030 -> line 1273
- *   +0x004c -> line 1275
- *   +0x005c -> line 1276
- *   +0x0068 -> line 1278
- *   +0x0088 -> line 1279
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
 {
     char cI;
@@ -2479,30 +2134,11 @@ void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1284–1287 */
-/* addr: 0x0025c120  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1284
- *   +0x0008 -> line 1287
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag)
 {
     return (GAM_g_uwLoadingLevel & _uiLevelTag) != 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1292–1429 */
-/* addr: 0x0025c0d0  size: 68 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1292
- *   +0x0008 -> line 1396
- *   +0x0018 -> line 1398
- *   +0x0030 -> line 1399
- *   +0x0038 -> line 1429
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vTreatExeParameters(void)
 {
     g_cIsLevelOk = 0;
@@ -2512,33 +2148,11 @@ void GAM_fn_vTreatExeParameters(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1791–1792 */
-/* addr: 0x0025c0c0  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1791
- *   +0x0004 -> line 1792
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_bIsEngineInPause(void)
 {
     return g_stEngineStructure.bEngineIsInPaused;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1827–1840 */
-/* addr: 0x0025c080  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1827
- *   +0x0004 -> line 1828
- *   +0x0008 -> line 1827
- *   +0x000c -> line 1828
- *   +0x0014 -> line 1834
- *   +0x0018 -> line 1835
- *   +0x0020 -> line 1836
- *   +0x0028 -> line 1840
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vSetEngineInPaused(void)
 {
     g_stEngineStructure.bEngineIsInPaused = 1;
@@ -2547,20 +2161,6 @@ void fn_vSetEngineInPaused(void)
     SND_fn_vPauseSound();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1844–1865 */
-/* addr: 0x0025c050  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1844
- *   +0x0004 -> line 1845
- *   +0x0008 -> line 1844
- *   +0x000c -> line 1851
- *   +0x0010 -> line 1845
- *   +0x0014 -> line 1852
- *   +0x001c -> line 1853
- *   +0x0024 -> line 1865
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vResetEngineFromPaused(void)
 {
     HIE_gs_lCurrentFrame = g_lCurrentFrameSave;
@@ -2569,26 +2169,6 @@ void fn_vResetEngineFromPaused(void)
     SND_fn_vResumeSound();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 1868–1878 */
-/* addr: 0x0025bfd0  size: 128 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1868
- *   +0x0004 -> line 1872
- *   +0x0008 -> line 1868
- *   +0x0018 -> line 1870
- *   +0x001c -> line 1871
- *   +0x0020 -> line 1872
- *   +0x002c -> line 1874
- *   +0x0040 -> line 1875
- *   +0x0044 -> line 1874
- *   +0x0048 -> line 1875
- *   +0x0060 -> line 1876
- *   +0x0064 -> line 1875
- *   +0x0068 -> line 1876
- *   +0x006c -> line 1878
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
 {
     long lRandomValue;
@@ -2602,31 +2182,11 @@ void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 2111–2111 */
-/* addr: 0x0025bfc0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2111
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char GAM_fn_bLoadBitmapForAGO(void)
 {
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Basic.c lines 242–255 */
-/* addr: 0x0025bf80  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 242
- *   +0x0008 -> line 244
- *   +0x0010 -> line 246
- *   +0x0020 -> line 248
- *   +0x0024 -> line 249
- *   +0x002c -> line 250
- *   +0x0034 -> line 255
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vLastDesinitAlwaysStructure(void)
 {
     fn_vKillAllAlways();

@@ -335,3 +335,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_cal
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Micros.c
 # SectInfo.c (user-approved 2026-12-13): GAM_fn_vSectInfoTestChangeSectorForCharacter matches 1208/1208 only under 3.0.3 (3.0.1 keeps &stCurrentPosition in a register: 1236/1208); the 15 other recorded matches still hold.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/SectInfo.c
+# Basic.c (user-approved 2026-12-13): GAM_fn_vAskToChangeLevelWithTransition matches 1520/1520 with relocs 56/56 only under 3.0.3-pad7b (3.0.1: first difference +0x4d2, keeps &stCameraPos and the Vtmp element-0 address in registers where retail folds them into off(sp)). All 27 recorded Basic.c matches still MATCH under both compilers.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Basic.c

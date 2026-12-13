@@ -1543,24 +1543,127 @@ tdstNodeInterpret_* fn_p_stGetDTFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern "C" float acosf(float);
+inline void fn_vSetVertexParam(tdstGetSetParam_* p_stValue, MTH3D_tdstVector_* p_stVertex)
+{
+    ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = ((unsigned int*)p_stVertex)[0];
+    ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = ((unsigned int*)p_stVertex)[1];
+    ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = ((unsigned int*)p_stVertex)[2];
+    p_stValue->eType = (tdeVariableType_)21;
+}
+/* R5900 accumulator a*b - c*d (mula.s/msub.s), which MWCC cannot emit from C. */
+inline float MTH_M_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
+{
+    float _xResult;
+    asm { mula.s _xA, _xB }
+    asm { msub.s _xResult, _xC, _xD }
+    return _xResult;
+}
+#define MTH3D_M_vCrossProductVector(VectDest, VectA, VectB) { MTH3D_tdstVector_ VectTmp; VectTmp.xX = MTH_M_xMulSubMul((VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY); VectTmp.xY = MTH_M_xMulSubMul((VectA)->xZ, (VectB)->xX, (VectA)->xX, (VectB)->xZ); VectTmp.xZ = MTH_M_xMulSubMul((VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX); ((unsigned int*)(VectDest))[0] = ((unsigned int*)&VectTmp)[0]; ((unsigned int*)(VectDest))[1] = ((unsigned int*)&VectTmp)[1]; ((unsigned int*)(VectDest))[2] = ((unsigned int*)&VectTmp)[2]; }
 tdstNodeInterpret_* fn_p_stGetNormalCollideVector(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     float xNorm;
-    MTH3D_tdstVector_ VectTmp;
-    HIE_tdstSuperObject_* p_stResultOwnerPerso;
     tdstGetSetParam_ stParam;
-    AI_tdstMind_* p_stMind;
     unsigned char ucVarId;
+    AI_tdstMind_* p_stMind;
     float xTmp;
-    MTH3D_tdstVector_ stVertical;
     unsigned int ulSurfState;
     int lWhichObstacle;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdstSuperObject_* p_stResultOwnerPerso;
     DNM_stObstacle* p_stObstacle;
     DNM_stReport* p_stDynamReport;
     MTH3D_tdstVector_ stNormalVector;
     tdeFuncId_ eFuncId;
-    /* TODO: decompile from asm/... */
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    stNormalVector.xX = 0.0f; stNormalVector.xY = 0.0f; stNormalVector.xZ = 0.0f;
+    p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
+    switch (eFuncId) {
+    case 0x10D:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lWhichObstacle = p_stValue->uParam.lValue;
+        if (fn_bIsTransitionInProgress())
+            lWhichObstacle = 0xFFFF;
+        switch (lWhichObstacle) {
+        default:
+            fn_vSetVertexParam(p_stValue, &stNormalVector);
+            return p_stTree;
+        case 0:
+            p_stObstacle = &p_stDynamReport->m_stObstacle;
+            break;
+        case 1:
+            p_stObstacle = &p_stDynamReport->m_stGround;
+            break;
+        case 2:
+            p_stObstacle = &p_stDynamReport->m_stWall;
+            break;
+        case 3:
+            p_stObstacle = &p_stDynamReport->m_stCharacter;
+            break;
+        case 4:
+            p_stObstacle = &p_stDynamReport->m_stWater;
+            break;
+        case 5:
+            p_stObstacle = &p_stDynamReport->m_stCeil;
+            break;
+        }
+        fn_vSetVertexParam(p_stValue, &p_stObstacle->m_stNorm);
+        return p_stTree;
+    case 0x10A:
+    case 0x10B:
+    case 0x10C:
+        ulSurfState = p_stDynamReport->m_ulCurrSurfaceState;
+        if ((ulSurfState & 0x10000) == 0x10000) {
+            p_stObstacle = &p_stDynamReport->m_stCharacter;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if ((ulSurfState & 1) == 1) {
+            p_stObstacle = &p_stDynamReport->m_stGround;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if ((ulSurfState & 4) == 4) {
+            p_stObstacle = &p_stDynamReport->m_stWall;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if ((ulSurfState & 0x40) == 0x40) {
+            p_stObstacle = &p_stDynamReport->m_stWater;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if ((ulSurfState & 0x10) == 0x10) {
+            p_stObstacle = &p_stDynamReport->m_stCeil;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if (ulSurfState == 0) {
+            p_stObstacle = &p_stDynamReport->m_stObstacle;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if (!(stNormalVector.xX == 0.0f && stNormalVector.xY == 0.0f && stNormalVector.xZ == 0.0f)) {
+            xNorm = MTH_xSqrt(MTH_xSqr3(stNormalVector.xX, stNormalVector.xY, stNormalVector.xZ));
+            if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalar(&stNormalVector, &stNormalVector, xNorm); }
+        }
+        if (eFuncId == 0x10B || eFuncId == 0x10C) {
+            MTH3D_tdstVector_ stVertical = { 0.0f, 0.0f, 1.0f };
+            if (eFuncId == 0x10B)
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            if (p_stTree->eType == 2) p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso); else p_stResultOwnerPerso = p_SuperObjPerso; p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; ucVarId = *(unsigned char*)p_stTree; p_stTree++;
+            xTmp = acosf(MTH3D_xScalarProduct(&stVertical, &stNormalVector)) * 57.29578f;
+            MTH3D_M_vCrossProductVector(&stVertical, &stNormalVector, &stVertical);
+            MTH3D_M_vCrossProductVector(&stNormalVector, &stVertical, &stNormalVector);
+            if (!(stNormalVector.xX == 0.0f && stNormalVector.xY == 0.0f && stNormalVector.xZ == 0.0f)) {
+                xNorm = MTH_xSqrt(MTH_xSqr3(stNormalVector.xX, stNormalVector.xY, stNormalVector.xZ));
+                if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalar(&stNormalVector, &stNormalVector, xNorm); }
+            }
+            stParam.uParam.xValue = xTmp; stParam.eType = (tdeVariableType_)8;
+            fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+        }
+        fn_vSetVertexParam(p_stValue, &stNormalVector);
+        return p_stTree;
+    default:
+        break;
+    }
+    fn_vOnAIErm_M_UpdateLastError(39, NULL);
+    return p_stTree;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Functio1.cxx lines 1230–1290 */
@@ -3026,14 +3129,6 @@ tdstNodeInterpret_* fn_p_stComputeRebondVector(HIE_tdstSuperObject_* p_SuperObjP
 /* fn_p_stVectorAndAngle helpers */
 extern "C" tdstNodeInterpret_* fn_p_stSkipThisArgument(tdstNodeInterpret_*);
 extern "C" float acosf(float);
-/* R5900 accumulator a*b - c*d (mula.s/msub.s), which MWCC cannot emit from C. */
-inline float MTH_M_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
-{
-    float _xResult;
-    asm { mula.s _xA, _xB }
-    asm { msub.s _xResult, _xC, _xD }
-    return _xResult;
-}
 tdstNodeInterpret_* fn_p_stVectorAndAngle(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;

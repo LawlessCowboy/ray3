@@ -4177,30 +4177,120 @@ tdstNodeInterpret_* fn_p_stGetRadiusWP(HIE_tdstSuperObject_* p_SuperObjPerso, td
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#define M_GetDsgVarOwnerAndId(_ucVarId) { HIE_tdstSuperObject_* p_stResultOwnerPerso; if (p_stTree->eType == 2) p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso); else p_stResultOwnerPerso = p_SuperObjPerso; p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; _ucVarId = p_stTree->uDummy.uParam.ucValue; p_stTree++; }
+
+void WP_fnv_WayPoint_GetVertex(WP_tdstWayPoint_* _hWayPoint, MTH3D_tdstVector_* _p_stVertex);
+
+inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* VectA)
+{
+    float xZ = VectA->xZ; float xX = VectA->xX; float xY = VectA->xY;
+    asm { mula.s xX, xX } asm { madda.s xY, xY } asm { madd.s xZ, xZ, xZ }
+    return MTH_xSqrt(xZ);
+}
+
 tdstNodeInterpret_* fn_p_stBezierBt3WP(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    float xNorm;
-    HIE_tdstSuperObject_* p_stResultOwnerPerso;
-    /*type_0x83*/ int hNewSuperObjPerso;
-    MTH3D_tdstVector_ p_stDirection;
-    MTH3D_tdstVector_ p_stResult;
-    float xIncrementStepOfU;
-    float xU;
-    float xC;
-    float xB;
-    float xA;
-    MTH3D_tdstVector_ stParamatersVector;
-    MTH3D_tdstVector_ stPosNext;
-    MTH3D_tdstVector_ stP1;
-    MTH3D_tdstVector_ stPosPrevious;
-    WP_tdstWayPoint_* hNext;
-    WP_tdstWayPoint_* hCurrent;
-    WP_tdstWayPoint_* hPrevious;
-    AI_tdstMind_* p_stMind;
-    unsigned char ucVarId2;
-    unsigned char ucVarId1;
     tdstGetSetParam_ stParam;
-    /* TODO: decompile from asm/... */
+    unsigned char ucVarId1;
+    unsigned char ucVarId2;
+    AI_tdstMind_* p_stMind;
+    WP_tdstWayPoint_* hPrevious;
+    WP_tdstWayPoint_* hCurrent;
+    WP_tdstWayPoint_* hNext;
+    MTH3D_tdstVector_ stPosPrevious;
+    MTH3D_tdstVector_ stP1;
+    MTH3D_tdstVector_ stPosNext;
+    MTH3D_tdstVector_ stParamatersVector;
+    float xA;
+    float xB;
+    float xC;
+    float xU;
+    float xIncrementStepOfU;
+    MTH3D_tdstVector_ p_stResult;
+    MTH3D_tdstVector_ p_stDirection;
+    HIE_tdstSuperObject_* hNewSuperObjPerso;
+    float xNorm;
+    MTH3D_tdstVector_ stP0;
+    MTH3D_tdstVector_ stP2;
+
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator((p_stTree - 1)->uDummy.uId.eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    M_GetDsgVarOwnerAndId(ucVarId1);
+    M_GetDsgVarOwnerAndId(ucVarId2);
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    hPrevious = p_stValue->uDummy.uParam.m_hWayPoint;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    hCurrent = p_stValue->uDummy.uParam.m_hWayPoint;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    hNext = p_stValue->uDummy.uParam.m_hWayPoint;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    stParamatersVector = p_stValue->uDummy.uParam.stVectorValue;
+    xU = stParamatersVector.xX;
+    xIncrementStepOfU = stParamatersVector.xY;
+
+    if (xU < 0.0f || xU >= 1.0f)
+    {
+        p_stValue->uDummy.uParam.xValue = -1.0f; p_stValue->eType = E_vt_Float;
+        return p_stTree;
+    }
+
+    if (xIncrementStepOfU <= 0.0f || xU >= 1.0f)
+    {
+        p_stValue->uDummy.uParam.xValue = -2.0f; p_stValue->eType = E_vt_Float;
+        return p_stTree;
+    }
+
+    if (hNext == NULL || hPrevious == NULL || hCurrent == NULL)
+    {
+        p_stValue->uDummy.uParam.xValue = -3.0f; p_stValue->eType = E_vt_Float;
+        return p_stTree;
+    }
+
+    WP_fnv_WayPoint_GetVertex(hPrevious, &stPosPrevious);
+    WP_fnv_WayPoint_GetVertex(hCurrent, &stP1);
+    WP_fnv_WayPoint_GetVertex(hNext, &stPosNext);
+
+    stP0.xX = stPosPrevious.xX + (stP1.xX - stPosPrevious.xX) / 2.0f; stP0.xY = stPosPrevious.xY + (stP1.xY - stPosPrevious.xY) / 2.0f; stP0.xZ = stPosPrevious.xZ + (stP1.xZ - stPosPrevious.xZ) / 2.0f;
+    stP2.xX = stP1.xX + (stPosNext.xX - stP1.xX) / 2.0f; stP2.xY = stP1.xY + (stPosNext.xY - stP1.xY) / 2.0f; stP2.xZ = stP1.xZ + (stPosNext.xZ - stP1.xZ) / 2.0f;
+
+    xA = 1.0f - xU;
+    xB = 2.0f * xU * xA;
+    xA = xA * xA;
+    xC = xU * xU;
+
+    p_stResult.xX = stP0.xX * xA + stP1.xX * xB + stP2.xX * xC;
+    p_stResult.xY = stP0.xY * xA + stP1.xY * xB + stP2.xY * xC;
+    p_stResult.xZ = stP0.xZ * xA + stP1.xZ * xB + stP2.xZ * xC;
+
+    xU = xU + xIncrementStepOfU;
+    if (xU > 1.0f)
+        xU = 1.0f;
+
+    xA = 1.0f - xU;
+    xB = 2.0f * xU * xA;
+    xA = xA * xA;
+    xC = xU * xU;
+
+    p_stDirection.xX = stP0.xX * xA + stP1.xX * xB + stP2.xX * xC;
+    p_stDirection.xY = stP0.xY * xA + stP1.xY * xB + stP2.xY * xC;
+    p_stDirection.xZ = stP0.xZ * xA + stP1.xZ * xB + stP2.xZ * xC;
+
+    MTH3D_M_vSubVector(&p_stDirection, &p_stDirection, &p_stResult);
+    { xNorm = MTH3D_M_xNormVector(&p_stDirection); if
+ (xNorm != 0.0f) { xNorm = 1.0f / xNorm; p_stDirection.xX = xNorm * p_stDirection.xX; p_stDirection.xY = xNorm * p_stDirection.xY; p_stDirection.xZ = xNorm * p_stDirection.xZ; } }
+
+    MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &p_stResult); stParam.eType = E_vt_Vector;
+    fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
+    MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &p_stDirection); stParam.eType = E_vt_Vector;
+    fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
+
+    p_stValue->uDummy.uParam.xValue = xU; p_stValue->eType = E_vt_Float;
+    return p_stTree;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 449–730 */
