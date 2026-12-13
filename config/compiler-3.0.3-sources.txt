@@ -331,3 +331,7 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectmir
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/VU0/vu0prg.c
 # pld_call.c: PLD_fn_vLoadFix matches 2428/2428, relocs 200/200 only under 3.0.3-pad7b (3.0.1: 2420/2428), with scoped opt_strength_reduction/opt_lifetimes/opt_loop_invariants off, a goto dead loop and a hand-hoisted font base; the 12 recorded matches and 53 data objects still hold. Auto-add per standing approval.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_call.c
+# Micros.c: fn_s32ObjectTypeAnimationExtraCoef matches 484/484 only under 3.0.3-pad7b (3.0.1 schedules the third sqrt.s straight after its madd.s; 3.0.3 lets independent C issue between them); the 28 recorded matches and 12 data objects still hold. User-approved 2026-12-12.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Micros.c
+# SectInfo.c (user-approved 2026-12-13): GAM_fn_vSectInfoTestChangeSectorForCharacter matches 1208/1208 only under 3.0.3 (3.0.1 keeps &stCurrentPosition in a register: 1236/1208); the 15 other recorded matches still hold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/SectInfo.c

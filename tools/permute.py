@@ -419,6 +419,34 @@ def synthetic_object(words: bytes, output: Path, symbol: str) -> None:
         raise ValueError(f'failed to assemble permuter object: {result.stdout[-1000:]}')
 
 
+INCLUDE_RE = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"([^"]+)"[^\n]*$', re.MULTILINE)
+
+
+def expand_quoted_includes(text: str, search_dirs: list[Path], seen: set[Path] | None = None) -> str:
+    """Inline `#include "..."` directives that resolve under search_dirs.
+
+    Upstream preprocesses with `cpp -nostdinc`, which cannot find the shared
+    headers (`include/r3/*.h`) the way MWCC's `-I include` does, so the job's
+    base.c carries their text instead. A header is expanded once (a repeat
+    include is dropped, as its include guard would); includes that do not
+    resolve are left in place.
+    """
+    seen = set() if seen is None else seen
+
+    def replace(match: re.Match) -> str:
+        for directory in search_dirs:
+            path = (directory / match[1]).resolve()
+            if path.is_file():
+                if path in seen:
+                    return ''
+                seen.add(path)
+                body = path.read_text(encoding='utf-8', errors='replace')
+                return expand_quoted_includes(body, [path.parent, *search_dirs], seen)
+        return match[0]
+
+    return INCLUDE_RE.sub(replace, text)
+
+
 def prepare(entry: dict) -> Path:
     source_path = ROOT / entry['source']
     source = source_path.read_text(encoding='utf-8', errors='replace')
@@ -432,9 +460,12 @@ def prepare(entry: dict) -> Path:
     job.mkdir(parents=True, exist_ok=True)
     # Upstream preprocesses with `cpp -nostdinc`.  Replace the ubiquitous
     # stddef include in the isolated candidate with the only definitions our
-    # recovered C needs, without changing canonical source or MWCC's headers.
+    # recovered C needs, without changing canonical source or MWCC's headers
+    # (NULL is 0 as in MWCC's own stddef.h; ((void *)0) is rejected by MWCC in
+    # pointer comparisons).
     permuter_source = source.replace(
-        '#include <stddef.h>', 'typedef unsigned int size_t;\n#define NULL ((void *)0)')
+        '#include <stddef.h>', 'typedef unsigned int size_t;\n#define NULL 0')
+    permuter_source = expand_quoted_includes(permuter_source, [source_path.parent, ROOT / 'include'])
     if is_cxx(entry):
         if needs_cleaned_cxx(source, entry['name']):
             permuter_source = cleaned_cxx_source(permuter_source, entry['name'])

@@ -50513,6 +50513,66 @@
       "status": "EQUIVALENT",
       "target_size": 400,
       "unresolved_relocations": []
+    },
+    {
+      "address": "0x0012c8d0",
+      "candidate_size": 5268,
+      "first_difference": 857,
+      "implementation": "void PLD_fn_vLoadLevel(char* _szLevelName);\nvoid fn_v_Transition_CorrectTextureChannelTable(void);\nvoid fn_v_Transition_CorrectTextureChannel(GLI_tdstTexture_* p_stTexture);\nvoid debug_printf(char* format, ...);\nvoid CheckForTutorial(char* Name);\nvoid PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks);\nvoid PLD_fn_vReadAnimationsBanks(char** _ppcCMBAddress, int iStartBank, int iNumberOfBanks);\nvoid PLD_fn_vLoadFix(void);\nchar* PLD_fn_pcLoadArea(_tdeAreaName _eAreaId, char* _szAreaName);\nunsigned char PLD_fn_bIsInFix(void* Ptr);\n\nint SND_fn_bUnloadBank(char* pIdStr);\nint SND_fn_bDesInitDataLoadSnd(void);\nvoid MNC_fn_pcUnLoadArea(unsigned int _u32AreaId);\nchar* strcpy(char* s1, const char* s2);\nvoid free(void* ptr);\n\nint fn_lGetTransitionBloc(void);\nunsigned char fn_bDoTransition(void);\nunsigned char HMU_fn_ucGetTransition1NormalMemoryBlock(void);\nunsigned char HMU_fn_ucGetTransition2NormalMemoryBlock(void);\nvoid HMU_fn_vDeleteTransition1Memories(void);\nvoid HMU_fn_vDeleteTransition2Memories(void);\nvoid GLI_TEX_vKillMemoryChannel(unsigned char ucChannel);\nvoid MNC_fn_vUnLoadAreaWithDeallocator(_tdeAreaName eArea, void (*fn_vDeallocator)(void*));\n\nvoid HMU_fn_vDeleteLevelMemories(void);\n\nvoid PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks);\nunsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask);\nunsigned char fn_ucFindPersonalIdOfPersonalType(int otType);\nunsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);\nint sprintf(char* s, const char* format, ...);\n\ntypedef void* (*MNC_tfnAllocator_)(unsigned int);\nvoid GLI_vSetProgressCallBack(unsigned int SizeToRead);\nvoid GLI_PrintDebugString(char* szString);\nvoid CTL_SetCurrentMap(char* Map);\nvoid GLI_HysteresisLevelStart(char* levelname);\nvoid GLI_vResetTempList(void);\nvoid VID_fn_vPlayVideoIfAskedAfterLevel(void);\nvoid GAM_fn_vSaveGameAfterVideoIfNeeded(void);\nunsigned char fn_bLevelHadTransitionMemory(void);\nvoid GLI_vLoadCarton(char* levelname);\nvoid CheckPS2GLMem(void);\nvoid SetAllocMode(int Mode);\nvoid CheckAllocMode(int Mode);\nunsigned char fn_bDoTransition(void);\nvoid LS_Create(void);\nchar* PLD_szLocationFromAreaId(_tdeAreaName eAreaId, char* szName);\nint fn_lGetTransitionBloc(void);\nMNC_tfnAllocator_ fn_pfnCurrentTransitionAllocator(void);\nchar* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId, MNC_tfnAllocator_ _pfnAllocator);\nchar* MNC_fn_pcLoadArea(char* _szAreaName, unsigned int _u32AreaId);\nvoid PS2_fn_vEnterGLCriticalSection(void);\nvoid PS2_fn_vLeaveGLCriticalSection(void);\nvoid HMU_fn_vInitNormalLevelMemory(unsigned int _ulNormalMemSize);\nvoid HMU_fn_vInitTempLevelMemory(unsigned int _ulTempMemSize);\nvoid HMU_fn_vSetMemoriesInLevelMode(void);\nunsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);\nvoid GLI_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);\nvoid HMU_fn_vInitNormalTransition1Memory(unsigned int _ulNormalMemSize);\nvoid HMU_fn_vInitTempTransition1Memory(unsigned int _ulTempMemSize);\nvoid HMU_fn_vInitNormalTransition2Memory(unsigned int _ulNormalMemSize);\nvoid HMU_fn_vInitTempTransition2Memory(unsigned int _ulTempMemSize);\nunsigned char HMU_fn_ucGetTransition1NormalMemoryBlock(void);\nunsigned char HMU_fn_ucGetTransition2NormalMemoryBlock(void);\nvoid fn_vTVS(void);\nHIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject_* _hSprObj);\nvoid fn_v3dDataInitValueSAI(tdst3dData_* h_3dData);\nint SND_fn_bInitDataLoadSnd(char* szName);\nvoid SND_fn_vStartLoad(void);\nchar* fn_p_szGetLevelName(void);\nchar* Strcat(char* s1, char* s2);\nchar* Strrchr(char* string, int ch);\nint SND_fn_bLoadBank(char* pch_NameWithoutExt);\nvoid SND_fn_vFinishLoad(char* pIdStr);\nunsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask);\nunsigned char fn_ucFindFamilyIdOfFamilyType(int otType);\nunsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId);\nunsigned char fn_ucFindPersonalIdOfPersonalType(int otType);\nunsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);\n_SND_tdstBlockEvent* SND_fn_pstGetBlockEventFromId(unsigned int u32_EvtId);\nvoid* memcpy(void* dst, const void* src, size_t n);\nint printf(const char* format, ...);\nint sprintf(char* s, const char* format, ...);\nvoid CheckForTutorial(char* Name);\nchar* PLD_fn_pcLoadArea(_tdeAreaName _eAreaId, char* _szAreaName);\nvoid PLD_fn_vReadAnimationsBanks(char** _ppcCMBAddress, int iStartBank, int iNumberOfBanks);\nvoid fn_v_Transition_CorrectTextureChannelTable(void);\n\n/* The target writes COP0 register 24 (mtc0 zero, $24); C cannot express it.\n * Spelled with the R5900 alias mtbpc, MWCC schedules it like an ordinary\n * instruction, filling jal delay slots as in retail. */\ninline void PLD_vClearCop0Register24Sched(void)\n{\n    asm { mtbpc zero }\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "PLD_fn_vLoadLevel",
+      "reason": "Text 5268/5268, relocs 343/343, rows r64 |5 <1 >1 (no i/s), first diff +0x358. Structural rows fixed: asm volatile on the COP0 clear helper (PLD_vClearCop0Register24Plain) makes MWCC skip IRO for the function (flag 0x57e14a), which removes the nop after the dead loop and keeps the dead b-over-memcpy block; also goto dead loop, M_READ_STRUCTS null read, block-scoped area locals. Left: saved-register choice (pcStartCMBAddress s7 vs s5; ForTransit/NbSoundEvent s5/s6 vs s6/s7), temp registers in settings/matrix loops, two nop/move a1,zero swaps, volatile i load one slot early.",
+      "size": 5268,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_call.c",
+      "status": "MISMATCH",
+      "target_size": 5268,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x0012c8d0",
+      "candidate_size": 5268,
+      "first_difference": 857,
+      "implementation": "void PLD_fn_vLoadLevel(char* _szLevelName);\nvoid fn_v_Transition_CorrectTextureChannelTable(void);\nvoid fn_v_Transition_CorrectTextureChannel(GLI_tdstTexture_* p_stTexture);\nvoid debug_printf(char* format, ...);\nvoid CheckForTutorial(char* Name);\nvoid PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks);\nvoid PLD_fn_vReadAnimationsBanks(char** _ppcCMBAddress, int iStartBank, int iNumberOfBanks);\nvoid PLD_fn_vLoadFix(void);\nchar* PLD_fn_pcLoadArea(_tdeAreaName _eAreaId, char* _szAreaName);\nunsigned char PLD_fn_bIsInFix(void* Ptr);\n\nint SND_fn_bUnloadBank(char* pIdStr);\nint SND_fn_bDesInitDataLoadSnd(void);\nvoid MNC_fn_pcUnLoadArea(unsigned int _u32AreaId);\nchar* strcpy(char* s1, const char* s2);\nvoid free(void* ptr);\n\nint fn_lGetTransitionBloc(void);\nunsigned char fn_bDoTransition(void);\nunsigned char HMU_fn_ucGetTransition1NormalMemoryBlock(void);\nunsigned char HMU_fn_ucGetTransition2NormalMemoryBlock(void);\nvoid HMU_fn_vDeleteTransition1Memories(void);\nvoid HMU_fn_vDeleteTransition2Memories(void);\nvoid GLI_TEX_vKillMemoryChannel(unsigned char ucChannel);\nvoid MNC_fn_vUnLoadAreaWithDeallocator(_tdeAreaName eArea, void (*fn_vDeallocator)(void*));\n\nvoid HMU_fn_vDeleteLevelMemories(void);\n\nvoid PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks);\nunsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask);\nunsigned char fn_ucFindPersonalIdOfPersonalType(int otType);\nunsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);\nint sprintf(char* s, const char* format, ...);\n\ntypedef void* (*MNC_tfnAllocator_)(unsigned int);\nvoid GLI_vSetProgressCallBack(unsigned int SizeToRead);\nvoid GLI_PrintDebugString(char* szString);\nvoid CTL_SetCurrentMap(char* Map);\nvoid GLI_HysteresisLevelStart(char* levelname);\nvoid GLI_vResetTempList(void);\nvoid VID_fn_vPlayVideoIfAskedAfterLevel(void);\nvoid GAM_fn_vSaveGameAfterVideoIfNeeded(void);\nunsigned char fn_bLevelHadTransitionMemory(void);\nvoid GLI_vLoadCarton(char* levelname);\nvoid CheckPS2GLMem(void);\nvoid SetAllocMode(int Mode);\nvoid CheckAllocMode(int Mode);\nunsigned char fn_bDoTransition(void);\nvoid LS_Create(void);\nchar* PLD_szLocationFromAreaId(_tdeAreaName eAreaId, char* szName);\nint fn_lGetTransitionBloc(void);\nMNC_tfnAllocator_ fn_pfnCurrentTransitionAllocator(void);\nchar* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId, MNC_tfnAllocator_ _pfnAllocator);\nchar* MNC_fn_pcLoadArea(char* _szAreaName, unsigned int _u32AreaId);\nvoid PS2_fn_vEnterGLCriticalSection(void);\nvoid PS2_fn_vLeaveGLCriticalSection(void);\nvoid HMU_fn_vInitNormalLevelMemory(unsigned int _ulNormalMemSize);\nvoid HMU_fn_vInitTempLevelMemory(unsigned int _ulTempMemSize);\nvoid HMU_fn_vSetMemoriesInLevelMode(void);\nunsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);\nvoid GLI_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);\nvoid HMU_fn_vInitNormalTransition1Memory(unsigned int _ulNormalMemSize);\nvoid HMU_fn_vInitTempTransition1Memory(unsigned int _ulTempMemSize);\nvoid HMU_fn_vInitNormalTransition2Memory(unsigned int _ulNormalMemSize);\nvoid HMU_fn_vInitTempTransition2Memory(unsigned int _ulTempMemSize);\nunsigned char HMU_fn_ucGetTransition1NormalMemoryBlock(void);\nunsigned char HMU_fn_ucGetTransition2NormalMemoryBlock(void);\nvoid fn_vTVS(void);\nHIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject_* _hSprObj);\nvoid fn_v3dDataInitValueSAI(tdst3dData_* h_3dData);\nint SND_fn_bInitDataLoadSnd(char* szName);\nvoid SND_fn_vStartLoad(void);\nchar* fn_p_szGetLevelName(void);\nchar* Strcat(char* s1, char* s2);\nchar* Strrchr(char* string, int ch);\nint SND_fn_bLoadBank(char* pch_NameWithoutExt);\nvoid SND_fn_vFinishLoad(char* pIdStr);\nunsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask);\nunsigned char fn_ucFindFamilyIdOfFamilyType(int otType);\nunsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId);\nunsigned char fn_ucFindPersonalIdOfPersonalType(int otType);\nunsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);\n_SND_tdstBlockEvent* SND_fn_pstGetBlockEventFromId(unsigned int u32_EvtId);\nvoid* memcpy(void* dst, const void* src, size_t n);\nint printf(const char* format, ...);\nint sprintf(char* s, const char* format, ...);\nvoid CheckForTutorial(char* Name);\nchar* PLD_fn_pcLoadArea(_tdeAreaName _eAreaId, char* _szAreaName);\nvoid PLD_fn_vReadAnimationsBanks(char** _ppcCMBAddress, int iStartBank, int iNumberOfBanks);\nvoid fn_v_Transition_CorrectTextureChannelTable(void);\n\n/* The target writes COP0 register 24 (mtc0 zero, $24); C cannot express it.\n * Spelled with the R5900 alias mtbpc, MWCC schedules it like an ordinary\n * instruction, filling jal delay slots as in retail. */\ninline void PLD_vClearCop0Register24Sched(void)\n{\n    asm { mtbpc zero }\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "PLD_fn_vLoadLevel",
+      "reason": "Text 5268/5268, relocs 343/343, rows r68 |1 <1 >1 (no i/s), first diff +0x358 (retail move s5,v0, ours s6). Structure right: debug locals equal retail's, IRO skipped via asm volatile, GetPerso inline reassigning its param fixed nop/move a1,zero swaps. Left: ForTransit always coloured before pcStartCMBAddress (s5/s6 swapped, declaration order and 47 variants do not move it); settings-loop matrix copy pS t3 vs t2; GetPerso chain a2/a1 swapped; lhu matrix size lands a0 not a2 blocking early volatile i load. Best raw count was 61 rows with an inverted branch. Permuter ineffective on 5KB body; optimization_level 4 untried. Backup /tmp/claude-1000/s/529876149920/scratchpad/loadlevel/r2.c",
+      "size": 5268,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_call.c",
+      "status": "MISMATCH",
+      "target_size": 5268,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x0012c8d0",
+      "candidate_size": 5268,
+      "first_difference": 857,
+      "implementation": "void PLD_fn_vLoadLevel(char* _szLevelName);\nvoid fn_v_Transition_CorrectTextureChannelTable(void);\nvoid fn_v_Transition_CorrectTextureChannel(GLI_tdstTexture_* p_stTexture);\nvoid debug_printf(char* format, ...);\nvoid CheckForTutorial(char* Name);\nvoid PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks);\nvoid PLD_fn_vReadAnimationsBanks(char** _ppcCMBAddress, int iStartBank, int iNumberOfBanks);\nvoid PLD_fn_vLoadFix(void);\nchar* PLD_fn_pcLoadArea(_tdeAreaName _eAreaId, char* _szAreaName);\nunsigned char PLD_fn_bIsInFix(void* Ptr);\n\nint SND_fn_bUnloadBank(char* pIdStr);\nint SND_fn_bDesInitDataLoadSnd(void);\nvoid MNC_fn_pcUnLoadArea(unsigned int _u32AreaId);\nchar* strcpy(char* s1, const char* s2);\nvoid free(void* ptr);\n\nint fn_lGetTransitionBloc(void);\nunsigned char fn_bDoTransition(void);\nunsigned char HMU_fn_ucGetTransition1NormalMemoryBlock(void);\nunsigned char HMU_fn_ucGetTransition2NormalMemoryBlock(void);\nvoid HMU_fn_vDeleteTransition1Memories(void);\nvoid HMU_fn_vDeleteTransition2Memories(void);\nvoid GLI_TEX_vKillMemoryChannel(unsigned char ucChannel);\nvoid MNC_fn_vUnLoadAreaWithDeallocator(_tdeAreaName eArea, void (*fn_vDeallocator)(void*));\n\nvoid HMU_fn_vDeleteLevelMemories(void);\n\nvoid PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks);\nunsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask);\nunsigned char fn_ucFindPersonalIdOfPersonalType(int otType);\nunsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);\nint sprintf(char* s, const char* format, ...);\n\ntypedef void* (*MNC_tfnAllocator_)(unsigned int);\nvoid GLI_vSetProgressCallBack(unsigned int SizeToRead);\nvoid GLI_PrintDebugString(char* szString);\nvoid CTL_SetCurrentMap(char* Map);\nvoid GLI_HysteresisLevelStart(char* levelname);\nvoid GLI_vResetTempList(void);\nvoid VID_fn_vPlayVideoIfAskedAfterLevel(void);\nvoid GAM_fn_vSaveGameAfterVideoIfNeeded(void);\nunsigned char fn_bLevelHadTransitionMemory(void);\nvoid GLI_vLoadCarton(char* levelname);\nvoid CheckPS2GLMem(void);\nvoid SetAllocMode(int Mode);\nvoid CheckAllocMode(int Mode);\nunsigned char fn_bDoTransition(void);\nvoid LS_Create(void);\nchar* PLD_szLocationFromAreaId(_tdeAreaName eAreaId, char* szName);\nint fn_lGetTransitionBloc(void);\nMNC_tfnAllocator_ fn_pfnCurrentTransitionAllocator(void);\nchar* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId, MNC_tfnAllocator_ _pfnAllocator);\nchar* MNC_fn_pcLoadArea(char* _szAreaName, unsigned int _u32AreaId);\nvoid PS2_fn_vEnterGLCriticalSection(void);\nvoid PS2_fn_vLeaveGLCriticalSection(void);\nvoid HMU_fn_vInitNormalLevelMemory(unsigned int _ulNormalMemSize);\nvoid HMU_fn_vInitTempLevelMemory(unsigned int _ulTempMemSize);\nvoid HMU_fn_vSetMemoriesInLevelMode(void);\nunsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);\nvoid GLI_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);\nvoid HMU_fn_vInitNormalTransition1Memory(unsigned int _ulNormalMemSize);\nvoid HMU_fn_vInitTempTransition1Memory(unsigned int _ulTempMemSize);\nvoid HMU_fn_vInitNormalTransition2Memory(unsigned int _ulNormalMemSize);\nvoid HMU_fn_vInitTempTransition2Memory(unsigned int _ulTempMemSize);\nunsigned char HMU_fn_ucGetTransition1NormalMemoryBlock(void);\nunsigned char HMU_fn_ucGetTransition2NormalMemoryBlock(void);\nvoid fn_vTVS(void);\nHIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject_* _hSprObj);\nvoid fn_v3dDataInitValueSAI(tdst3dData_* h_3dData);\nint SND_fn_bInitDataLoadSnd(char* szName);\nvoid SND_fn_vStartLoad(void);\nchar* fn_p_szGetLevelName(void);\nchar* Strcat(char* s1, char* s2);\nchar* Strrchr(char* string, int ch);\nint SND_fn_bLoadBank(char* pch_NameWithoutExt);\nvoid SND_fn_vFinishLoad(char* pIdStr);\nunsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask);\nunsigned char fn_ucFindFamilyIdOfFamilyType(int otType);\nunsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId);\nunsigned char fn_ucFindPersonalIdOfPersonalType(int otType);\nunsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);\n_SND_tdstBlockEvent* SND_fn_pstGetBlockEventFromId(unsigned int u32_EvtId);\nvoid* memcpy(void* dst, const void* src, size_t n);\nint printf(const char* format, ...);\nint sprintf(char* s, const char* format, ...);\nvoid CheckForTutorial(char* Name);\nchar* PLD_fn_pcLoadArea(_tdeAreaName _eAreaId, char* _szAreaName);\nvoid PLD_fn_vReadAnimationsBanks(char** _ppcCMBAddress, int iStartBank, int iNumberOfBanks);\nvoid fn_v_Transition_CorrectTextureChannelTable(void);\n\n/* The target writes COP0 register 24 (mtc0 zero, $24); C cannot express it.\n * Spelled with the R5900 alias mtbpc, MWCC schedules it like an ordinary\n * instruction, filling jal delay slots as in retail. */\ninline void PLD_vClearCop0Register24Sched(void)\n{\n    asm { mtbpc zero }\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "PLD_fn_vLoadLevel",
+      "reason": "Round 3: optimization_level 4 (scoped, function-level, file-wide, with and without the asm volatile IRO skip, on the 61-row and 63-row variants) gives byte-identical output; full 1170-name pragma sweep (2340 compiles) at the IRO-skip base finds nothing that reduces any row class. State unchanged: text 5268/5268, relocs 343/343, r68 |1 <1 >1, first diff +0x358. Colouring: pcStartCMBAddress/ForTransit s5/s6 swap is decided by loop-weighted in-loop use counts (removing ForTransit from the first loop condition gives s5/fp; adding one in-loop use of pcStartCMBAddress gives ForTransit s6 but pcStartCMBAddress s0), not by declaration order, names or uses outside loops. Other left: pS t3 vs t2, GetPerso a1/a2, lhu size a0 vs a2, transparency v0/v1.",
+      "size": 5268,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_call.c",
+      "status": "MISMATCH",
+      "target_size": 5268,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x00253780",
+      "candidate_size": 396,
+      "first_difference": 132,
+      "implementation": "unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan, float* p_xT, MTH3D_tdstVector_* p_stHit);\nunsigned char INT_fn_bFastRejectIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3);\nunsigned char INT_fn_bGetPointInTriangle(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stVertex0, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stNormal);\nunsigned char INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, float* _p_xT);\nunsigned char ucPlaneCrossingdetect(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, float xT, char cFace);\nunsigned char INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, float* p_xT, MTH3D_tdstVector_* p_stHit, MTH3D_tdstVector_* p_stNormal);\nint INT_fn_bGetInclusionPointInBox(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint);\nunsigned int INT_fn_ulGetPositionPointWithBox(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint);\nunsigned char INT_fn_bIntersectSphereWithSphere(MTH3D_tdstVector_* p_stCenter1, float xRadius1, MTH3D_tdstVector_* p_stCenter2, float xRadius2);\nunsigned char INT_fn_bIntersectSphereWithBox(MTH3D_tdstVector_* p_stCenter, float xRadius, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint);\nunsigned char INT_fn_bIntersectBoxWithBox(MTH3D_tdstVector_* p_stMinPoint1, MTH3D_tdstVector_* p_stMaxPoint1, MTH3D_tdstVector_* p_stMinPoint2, MTH3D_tdstVector_* p_stMaxPoint2);\nshort INT_fn_xTrinomeResolution(float xA, float xB, float xC, float* p_xT1, float* p_xT2);\n\n/* E:\\Rayman3\\Disk_01\\R3PS2_SCEA_engine_sources\\sourcesV39\\ps2\\TEMPGRP\\COL\\Inters.c lines 49\u201391 */\n/* addr: 0x00255160  size: 232 bytes */\n/* Target MWCC statement boundaries (code offset -> source line):\n *   +0x0000 -> line 49\n *   +0x0018 -> line 51\n *   +0x0028 -> line 52\n *   +0x0038 -> line 54\n *   +0x003c -> line 56\n *   +0x0040 -> line 59\n *   +0x0044 -> line 56\n *   +0x004c -> line 55\n *   +0x0050 -> line 56\n *   +0x0054 -> line 57\n *   +0x0058 -> line 58\n *   +0x005c -> line 57\n *   +0x0060 -> line 58\n *   +0x0064 -> line 57\n *   +0x0068 -> line 59\n *   +0x0070 -> line 63\n *   +0x0080 -> line 65\n *   +0x0088 -> line 69\n *   +0x0098 -> line 71\n *   +0x009c -> line 72\n *   +0x00a0 -> line 71\n *   +0x00ac -> line 72\n *   +0x00b4 -> line 79\n *   +0x00c4 -> line 81\n *   +0x00d0 -> line 82\n *   +0x00d4 -> line 81\n *   +0x00d8 -> line 82\n *   +0x00e0 -> line 91\n * Place reconstructed statements at these boundaries;\n * compare a candidate object's line table as an extra checkpoint.\n */\n\nshort INT_fn_xTrinomeResolution(float xA, float xB, float xC, float* p_xT1, float* p_xT2)\n{\n    float xDelta;\n    float xDeltaSqrt;\n    float xDiv;\n    float xNegB;\n\n    if (xA != 0.0f) {\n        xDelta = xB * xB - 4.0f * (xA * xC);\n        if (xDelta > 0.0f) {\n            MTH_SQRT_TO(xDeltaSqrt, xDelta);\n            xNegB = -xB;\n            xDiv = 1.0f / (xA + xA);\n            *p_xT1 = xDiv * (xNegB + xDeltaSqrt);\n            *p_xT2 = xDiv * (xNegB - xDeltaSqrt);\n            return 2;\n        } else if (xDelta < 0.0f) {\n            return 0;\n        } else if (xDelta == 0.0f) {\n            *p_xT1 = -(xB / (xA + xA));\n            return 1;\n        }\n    } else {\n        if (xB != 0.0f) {\n            *p_xT1 = -(xC / xB);\n            return 1;\n        } else {\n            return 0;\n        }\n    }\n    return 0;\n}",
+      "line_offsets_equal": true,
+      "model": "claude-opus-5-5",
+      "name": "INT_fn_bIntersectSegmentWithTriangle",
+      "reason": "Round 2: EQUIVALENT, text 396/396, relocs 2/2, lines=ok, 7 pure FPR rows left, first diff +0x84 (retail madd.s f1,f3,f1 vs ours f2; VertexA.z f2 vs f1; neg temp f2 vs f1). Rewritten in the R2 namesake shape (nested if/else return 0, xDotProdPara, hit on one line); previous round's optimization_level 4 pragma was around the PROTOTYPE and had no effect on the definition: pragma now wraps the definition; first dot via MTH_xDot3R; xNeg block-local. MWCC colours xNeg before xDot, retail xDot first. MTH_M_xAdd inline form fixes xDot/VertexA.z but leaves 5 rows and removes xDivid from debug. 24 decl orders, inline helpers, permuter 900s: nothing.",
+      "size": 396,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/Inters.c",
+      "status": "EQUIVALENT",
+      "target_size": 396,
+      "unresolved_relocations": []
     }
   ],
   "data": {
@@ -65214,6 +65274,14 @@
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PixelOperation.c",
       "status": "MATCH"
     },
+    "0x00164d90": {
+      "address": "0x00164d90",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
+      "name": "impPS2glRasterPos4fv",
+      "size": 688,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PixelOperation.c",
+      "status": "MATCH"
+    },
     "0x00165040": {
       "address": "0x00165040",
       "compiler_profile": "mwccps2-3.0-011126-o3",
@@ -72590,6 +72658,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Proc.c",
       "status": "MATCH"
     },
+    "0x00207ef0": {
+      "address": "0x00207ef0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "CAM_fn_p_stSetForce",
+      "size": 492,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Proc.c",
+      "status": "MATCH"
+    },
     "0x002080e0": {
       "address": "0x002080e0",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -72604,7 +72680,7 @@
       "name": "CAM_fn_p_stChangeConstants",
       "size": 476,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Proc.c",
-      "status": "EQUIVALENT"
+      "status": "MATCH"
     },
     "0x00208340": {
       "address": "0x00208340",
@@ -72934,6 +73010,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Vis.c",
       "status": "MATCH"
     },
+    "0x0020bfa0": {
+      "address": "0x0020bfa0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "CAM_fn_vTestBadDistance",
+      "size": 688,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Vis.c",
+      "status": "MATCH"
+    },
     "0x0020c250": {
       "address": "0x0020c250",
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
@@ -73020,7 +73104,15 @@
       "name": "CAM_fn_cSendMultiSegment",
       "size": 848,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Vis.c",
-      "status": "EQUIVALENT"
+      "status": "MATCH"
+    },
+    "0x0020d6e0": {
+      "address": "0x0020d6e0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "CAM_fn_cSendSegment",
+      "size": 1052,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Vis.c",
+      "status": "MATCH"
     },
     "0x0020db00": {
       "address": "0x0020db00",
@@ -74796,7 +74888,7 @@
       "name": "fn_p_stCode4VecteurPointAxe",
       "size": 1008,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Functio1.cxx",
-      "status": "EQUIVALENT"
+      "status": "MATCH"
     },
     "0x00220ed0": {
       "address": "0x00220ed0",
@@ -77036,7 +77128,7 @@
       "name": "fn_CheckDeletedCutPoint",
       "size": 856,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/LNK_Proc.c",
-      "status": "EQUIVALENT"
+      "status": "MATCH"
     },
     "0x0023fae0": {
       "address": "0x0023fae0",
@@ -77144,11 +77236,11 @@
     },
     "0x00241990": {
       "address": "0x00241990",
-      "compiler_profile": "mwccps2-3.0.3-020716-o3",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
       "name": "LNK_fn_p_InitAll",
       "size": 320,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/LNK_Proc.c",
-      "status": "EQUIVALENT"
+      "status": "MATCH"
     },
     "0x00243750": {
       "address": "0x00243750",
@@ -78123,6 +78215,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "INT_fn_bIntersectSegmentWithFaceOfGeometricObject",
       "size": 948,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/IntersGO.c",
+      "status": "MATCH"
+    },
+    "0x00257a20": {
+      "address": "0x00257a20",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "INT_fn_vViewAndAddFaceElementInList",
+      "size": 408,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/IntersGO.c",
       "status": "MATCH"
     },
@@ -79566,6 +79666,22 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/initeng.cxx",
       "status": "MATCH"
     },
+    "0x00263840": {
+      "address": "0x00263840",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_vFirstInitEngine",
+      "size": 1468,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/initeng.cxx",
+      "status": "MATCH"
+    },
+    "0x00263e00": {
+      "address": "0x00263e00",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_vTVS",
+      "size": 720,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/initeng.cxx",
+      "status": "MATCH"
+    },
     "0x00264780": {
       "address": "0x00264780",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -79803,6 +79919,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "fn_s32ObjectTypeAnimationSwitch",
       "size": 328,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Micros.c",
+      "status": "MATCH"
+    },
+    "0x00265d60": {
+      "address": "0x00265d60",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_s32ObjectTypeAnimationExtraCoef",
+      "size": 484,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Micros.c",
       "status": "MATCH"
     },
@@ -81694,6 +81818,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/MSlight.c",
       "status": "MATCH"
     },
+    "0x00270a30": {
+      "address": "0x00270a30",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_vLightInit",
+      "size": 480,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/MSlight.c",
+      "status": "MATCH"
+    },
     "0x00270c10": {
       "address": "0x00270c10",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -82243,6 +82375,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "GAM_fn_vSetObjectSectorSynchro",
       "size": 260,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/SectInfo.c",
+      "status": "MATCH"
+    },
+    "0x00273450": {
+      "address": "0x00273450",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "GAM_fn_vSectInfoTestChangeSectorForCharacter",
+      "size": 1208,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/SectInfo.c",
       "status": "MATCH"
     },
@@ -82907,6 +83047,14 @@
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
       "name": "fn_vPlayEventsSinceLastOneNoLoop",
       "size": 556,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/playevts.c",
+      "status": "MATCH"
+    },
+    "0x0027b9c0": {
+      "address": "0x0027b9c0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_vDesInitAllEvents",
+      "size": 680,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/playevts.c",
       "status": "MATCH"
     },
@@ -87099,6 +87247,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "GLD_bGetViewportAttributes",
       "size": 196,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/gld/DevVpt.c",
+      "status": "MATCH"
+    },
+    "0x002ac600": {
+      "address": "0x002ac600",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "GLD_bCreateViewport",
+      "size": 492,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/gld/DevVpt.c",
       "status": "MATCH"
     },
@@ -91582,6 +91738,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/ino/ps2/joyps2.c",
       "status": "MATCH"
     },
+    "0x002ef0e0": {
+      "address": "0x002ef0e0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "INOPS2_fn_wJoyCheckConnection",
+      "size": 656,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/ino/ps2/joyps2.c",
+      "status": "MATCH"
+    },
     "0x002ef370": {
       "address": "0x002ef370",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -92974,6 +93138,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/mat/matspscl.c",
       "status": "MATCH"
     },
+    "0x002fdb30": {
+      "address": "0x002fdb30",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "MAT_fn_vSetScale",
+      "size": 1032,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/mat/matspscl.c",
+      "status": "MATCH"
+    },
     "0x002fdf40": {
       "address": "0x002fdf40",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -93718,6 +93890,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MMG/cpammg.c",
       "status": "MATCH"
     },
+    "0x00314210": {
+      "address": "0x00314210",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "Mmg_fn_vWhereIs",
+      "size": 384,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MMG/cpammg.c",
+      "status": "MATCH"
+    },
     "0x00314390": {
       "address": "0x00314390",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -93734,6 +93914,22 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MMG/cpammg.c",
       "status": "MATCH"
     },
+    "0x00314450": {
+      "address": "0x00314450",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_vStaFree",
+      "size": 492,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MMG/cpammg.c",
+      "status": "MATCH"
+    },
+    "0x00314640": {
+      "address": "0x00314640",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_p_vStaAlloc",
+      "size": 1144,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MMG/cpammg.c",
+      "status": "MATCH"
+    },
     "0x00314ac0": {
       "address": "0x00314ac0",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -93747,6 +93943,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "Mmg_fn_vDeleteBlock",
       "size": 56,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MMG/cpammg.c",
+      "status": "MATCH"
+    },
+    "0x00314c10": {
+      "address": "0x00314c10",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "Mmg_fn_vInitSpecificBlock",
+      "size": 720,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MMG/cpammg.c",
       "status": "MATCH"
     },
@@ -94436,7 +94640,7 @@
       "name": "SCT_fn_vGetSymMatrixOfCameraInMirror",
       "size": 652,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sector.c",
-      "status": "EQUIVALENT"
+      "status": "MATCH"
     },
     "0x0031c310": {
       "address": "0x0031c310",
@@ -94563,6 +94767,14 @@
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
       "name": "SCT_fn_vTestChangeSectorWithHistory",
       "size": 876,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sector.c",
+      "status": "MATCH"
+    },
+    "0x0031cc90": {
+      "address": "0x0031cc90",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "SECT_fn_hResearchInWhatSectorIAm",
+      "size": 608,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sector.c",
       "status": "MATCH"
     },
@@ -95587,6 +95799,14 @@
       "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
       "name": "ManageLoadScreenShot__15C_PS2MC_ManagerFv",
       "size": 1328,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/PS2MC/PS2MemoryCard.cpp",
+      "status": "MATCH"
+    },
+    "0x0032c4b0": {
+      "address": "0x0032c4b0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "ManageLoadGame__15C_PS2MC_ManagerFv",
+      "size": 1392,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/PS2MC/PS2MemoryCard.cpp",
       "status": "MATCH"
     },

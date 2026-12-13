@@ -74,3 +74,9 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Mul
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLCheap.cpp
 # DisplayMenu2D.c (user-approved 2026-12-07): DrawCurrentPage control page needs retail's addiu v0,v0,0 (84 -> 79 rows); all 18 recorded matches hold under unfold.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c
+# DevVpt.c (user-approved 2026-12-12): GLD_bCreateViewport keeps retail's unfolded +0x60 member offset (addiu v1,v1,0x60; addu v1,v1,a1) and matches only under unfold (3.0.1 gives a v1/a1 register swap in every spelling tried); all 15 other recorded matches and the data objects hold under unfold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/gld/DevVpt.c
+# cpammg.c (user-approved 2026-12-12): fn_vStaFree matches 492/492 only under unfold; all 11 other recorded matches and the data objects still hold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MMG/cpammg.c
+# IntersGO.c (user-approved 2026-12-12): INT_fn_vViewAndAddFaceElementInList matches 408/408 only under unfold; the 2 other recorded matches and the data objects still hold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/IntersGO.c

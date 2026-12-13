@@ -106,8 +106,6 @@ unsigned char INT_fn_bFastRejectIntersectSegmentWithSphere(MTH3D_tdstVector_* p_
 unsigned char INT_fn_bGetInclusionPointInSphere(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);
 unsigned char INT_fn_bDetectIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan);
 unsigned char INT_fn_bIntersectSegmentWithTriangle2(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan, float xDotProduct, float* p_xT, MTH3D_tdstVector_* p_stHit);
-/* Scoped optimization_level 4 fixes 8 of retail's FPR rows (still register-
- * EQUIVALENT: VectAB.x/xDot/zero/VertexA.x/VertexA.z rotated). */
 #pragma push
 #pragma optimization_level 4
 unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan, float* p_xT, MTH3D_tdstVector_* p_stHit);
@@ -1122,41 +1120,55 @@ unsigned char INT_fn_bFastRejectIntersectSegmentWithTriangle(MTH3D_tdstVector_* 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* optimization_level 4 must wrap the definition (around the prototype it has
+ * no effect).  Still register-EQUIVALENT (7 rows): retail colours xDot f1,
+ * VertexA.z f2, neg f2; xNeg is a named stand-in for the neg temporary. */
+#pragma push
+#pragma optimization_level 4
 unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan, float* p_xT, MTH3D_tdstVector_* p_stHit)
 {
-    float xDot;
+    float xDotProdPara;
     float xDivid;
     float xT;
-    float xNeg; /* named so the colouring is register-EQUIVALENT to retail */
 
     if (!INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3))
         return 0;
 
-    xDot =MTH_xDot3(p_stNormal->xX, p_stVectAB->xX, p_stNormal->xY, p_stVectAB->xY, p_stNormal->xZ, p_stVectAB->xZ);
-    if (xDot < 0.0f)
+    xDotProdPara = MTH_xDot3R(p_stNormal->xX, p_stVectAB->xX, p_stNormal->xY, p_stVectAB->xY, p_stNormal->xZ, p_stVectAB->xZ);
+
+    if (xDotProdPara < 0.0f)
     {
+        float xNeg;
+
         xDivid = xDPlan + MTH_xDot3R(p_stNormal->xX, p_stVertexA->xX, p_stNormal->xY, p_stVertexA->xY, p_stNormal->xZ, p_stVertexA->xZ);
-        if (xDivid > 0.0f && xDivid < (xNeg = -xDot))
+
+        if ((xDivid > 0.0f) && (xDivid < (xNeg = -xDotProdPara)))
         {
+            xT = -(xDivid / xDotProdPara);
+
+            p_stHit->xX = p_stVertexA->xX + xT * p_stVectAB->xX; p_stHit->xY = p_stVertexA->xY + xT * p_stVectAB->xY; p_stHit->xZ = p_stVertexA->xZ + xT * p_stVectAB->xZ;
+
+            if (INT_fn_bGetPointInTriangle(p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal))
             {
-                xT = -(xDivid / xDot);
-
-                p_stHit->xX = p_stVertexA->xX + xT * p_stVectAB->xX;
-                p_stHit->xY = p_stVertexA->xY + xT * p_stVectAB->xY;
-                p_stHit->xZ = p_stVertexA->xZ + xT * p_stVectAB->xZ;
-
-                if (INT_fn_bGetPointInTriangle(p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal))
-                {
-                    *p_xT = xT;
-                    return 1;
-                }
+                *p_xT = xT;
+                return 1;
+            }
+            else
+            {
                 return 0;
             }
         }
+        else
+        {
+            return 0;
+        }
+    }
+    else
+    {
         return 0;
     }
-    return 0;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\Inters.c lines 1213–1264 */
 /* addr: 0x002535a0  size: 472 bytes */

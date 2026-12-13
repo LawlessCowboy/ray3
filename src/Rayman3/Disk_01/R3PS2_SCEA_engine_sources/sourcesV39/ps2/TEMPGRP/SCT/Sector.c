@@ -361,15 +361,15 @@ void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _h
 void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
 void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecI, MTH3D_tdstVector_* _p_stVecJ, MTH3D_tdstVector_* _p_stVecK);
 
-inline float MTH3D_xDotProductVector(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+inline float MTH3D_M_xDotProduct(float _xAX, float _xBX, float _xAY, float _xBY, float _xAZ, float _xBZ)
 {
-    float xResult, xBZ, xAZ, xBY, xAY, xBX, xAX;
-    xBX = _p_stB->xX; xAX = _p_stA->xX; xBY = _p_stB->xY; xAY = _p_stA->xY; xBZ = _p_stB->xZ; xAZ = _p_stA->xZ;
-    asm { mula.s xAX, xBX }
-    asm { madda.s xAY, xBY }
-    asm { madd.s xResult, xAZ, xBZ }
-    return xResult;
+    float _xResult;
+    asm { mula.s _xAX, _xBX }
+    asm { madda.s _xAY, _xBY }
+    asm { madd.s _xResult, _xAZ, _xBZ }
+    return _xResult;
 }
+#define MTH3D_M_xDotProductVector(_a, _b) MTH3D_M_xDotProduct((_a)->xX, (_b)->xX, (_a)->xY, (_b)->xY, (_a)->xZ, (_b)->xZ)
 
 unsigned char g_ucSCTModuleId;
 short SCT_xNbChange;
@@ -439,13 +439,6 @@ inline int SECT_M_bIsInBorderBox(MTH3D_tdstVector_* _p_stPosition, SECT_tdstSect
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 187–188 */
-/* addr: 0x0031d050  size: 28 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 187
- *   +0x0014 -> line 188
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void SECT_fn_vGetMaxPointInBorder(SECT_tdstSector_* _hSector, MTH3D_tdstVector_* _p_stMaxPoint)
 {
@@ -455,17 +448,6 @@ void SECT_fn_vGetMaxPointInBorder(SECT_tdstSector_* _hSector, MTH3D_tdstVector_*
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 200–208 */
-/* addr: 0x0031d020  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 200
- *   +0x0004 -> line 204
- *   +0x0008 -> line 200
- *   +0x000c -> line 204
- *   +0x0014 -> line 206
- *   +0x0020 -> line 208
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void)
 {
     SECT_tdstListOfSOCharacters_* hCharacterElement;
@@ -478,29 +460,12 @@ SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 217–217 */
-/* addr: 0x0031d010  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 217
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vSetCharacterPointerInCharacterList(SECT_tdstListOfSOCharacters_* hCharacterElement, HIE_tdstSuperObject_* hSectorSuperObject)
 {
     hCharacterElement->hPointerOfCharacter = hSectorSuperObject;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 220–228 */
-/* addr: 0x0031cfe0  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 220
- *   +0x0004 -> line 224
- *   +0x0008 -> line 220
- *   +0x000c -> line 224
- *   +0x0014 -> line 226
- *   +0x0020 -> line 228
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
 {
     SECT_tdstListOfDNMLights_* hDNMLightsElement;
@@ -513,36 +478,12 @@ SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 237–237 */
-/* addr: 0x0031cfd0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 237
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vSetHandleOfLightsInDNMLightsList(SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdstLight_* hDNMLights)
 {
     hDNMLightsElement->hDNMLights = hDNMLights;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 242–261 */
-/* addr: 0x0031cef0  size: 224 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 246
- *   +0x0004 -> line 242
- *   +0x0008 -> line 246
- *   +0x0010 -> line 250
- *   +0x0014 -> line 246
- *   +0x0020 -> line 247
- *   +0x0038 -> line 250
- *   +0x0060 -> line 251
- *   +0x006c -> line 253
- *   +0x0098 -> line 254
- *   +0x00a4 -> line 256
- *   +0x00d0 -> line 257
- *   +0x00d4 -> line 261
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int SECT_fn_bIsInBorderBox(MTH3D_tdstVector_* _p_stPosition, SECT_tdstSector_* _hSector)
 {
     SECT_tduVectorWords_ stMin;
@@ -559,54 +500,8 @@ int SECT_fn_bIsInBorderBox(MTH3D_tdstVector_* _p_stPosition, SECT_tdstSector_* _
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 277–352 */
-/* addr: 0x0031cc90  size: 608 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 300
- *   +0x0004 -> line 294
- *   +0x000c -> line 277
- *   +0x0010 -> line 294
- *   +0x0014 -> line 282
- *   +0x0018 -> line 292
- *   +0x001c -> line 293
- *   +0x0020 -> line 297
- *   +0x0024 -> line 298
- *   +0x0028 -> line 300
- *   +0x0030 -> line 309
- *   +0x0038 -> line 303
- *   +0x003c -> line 307
- *   +0x0120 -> line 309
- *   +0x0138 -> line 310
- *   +0x013c -> line 309
- *   +0x0154 -> line 310
- *   +0x0164 -> line 311
- *   +0x0170 -> line 312
- *   +0x0174 -> line 311
- *   +0x0180 -> line 312
- *   +0x0188 -> line 314
- *   +0x01a0 -> line 318
- *   +0x01a4 -> line 316
- *   +0x01a8 -> line 317
- *   +0x01ac -> line 319
- *   +0x01b8 -> line 320
- *   +0x01d0 -> line 323
- *   +0x01d4 -> line 325
- *   +0x01e0 -> line 328
- *   +0x01f8 -> line 332
- *   +0x01fc -> line 330
- *   +0x0200 -> line 331
- *   +0x0204 -> line 333
- *   +0x0210 -> line 334
- *   +0x0228 -> line 337
- *   +0x022c -> line 336
- *   +0x0230 -> line 341
- *   +0x0240 -> line 344
- *   +0x0248 -> line 345
- *   +0x024c -> line 348
- *   +0x0254 -> line 349
- *   +0x0258 -> line 352
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+#pragma push
+#pragma optimization_level 4
 HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject_* SECT_hFatherSector, MTH3D_tdstVector_* p_stAbsolutePosition)
 {
     SECT_tdstSector_* param0;
@@ -623,7 +518,9 @@ HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject_* SEC
 
     cCurrentPriority = 0;
     cVirtualPriority = 0;
-    xCurrentDistance = xVirtualDistance = 3.402822e+38f;
+    xCurrentDistance = 3.402822e+38f;
+    xVirtualDistance = 3.402822e+38f;
+    xDistance = 3.402822e+38f;
     hSectorWhereIAm = NULL;
     hVirtualSectorWhereIAm = NULL;
 
@@ -640,28 +537,28 @@ HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject_* SEC
             {
                 if (param0->cPriority > cCurrentPriority)
                 {
+                    hSectorWhereIAm = hCurrentSector;
                     xCurrentDistance = xDistance;
                     cCurrentPriority = param0->cPriority;
-                    hSectorWhereIAm = hCurrentSector;
                 }
                 else if ((param0->cPriority == cCurrentPriority) && (xDistance < xCurrentDistance))
                 {
-                    xCurrentDistance = xDistance;
                     hSectorWhereIAm = hCurrentSector;
+                    xCurrentDistance = xDistance;
                 }
             }
             else
             {
                 if (param0->cPriority > cVirtualPriority)
                 {
+                    hVirtualSectorWhereIAm = hCurrentSector;
                     xVirtualDistance = xDistance;
                     cVirtualPriority = param0->cPriority;
-                    hVirtualSectorWhereIAm = hCurrentSector;
                 }
                 else if ((param0->cPriority == cVirtualPriority) && (xDistance < xVirtualDistance))
                 {
-                    xVirtualDistance = xDistance;
                     hVirtualSectorWhereIAm = hCurrentSector;
+                    xVirtualDistance = xDistance;
                 }
             }
         }
@@ -672,34 +569,9 @@ HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject_* SEC
         hSectorWhereIAm = hLastSector;
     return hSectorWhereIAm;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 360–409 */
-/* addr: 0x0031c920  size: 876 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 360
- *   +0x000c -> line 368
- *   +0x0010 -> line 369
- *   +0x0014 -> line 371
- *   +0x00f4 -> line 374
- *   +0x0104 -> line 377
- *   +0x0108 -> line 380
- *   +0x010c -> line 378
- *   +0x0110 -> line 380
- *   +0x0120 -> line 383
- *   +0x0210 -> line 386
- *   +0x0218 -> line 388
- *   +0x0228 -> line 390
- *   +0x0230 -> line 394
- *   +0x0240 -> line 397
- *   +0x0244 -> line 398
- *   +0x0248 -> line 400
- *   +0x0338 -> line 403
- *   +0x0340 -> line 405
- *   +0x0350 -> line 407
- *   +0x035c -> line 409
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, MTH3D_tdstVector_* _p_stAfterAbsolutePosition, HIE_tdstSuperObject_** _p_hSectorSOWhereIWas)
 {
     SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionNode;
@@ -742,117 +614,48 @@ void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, MTH3D_tdstVector_* _p_s
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 480–481 */
-/* addr: 0x0031c890  size: 132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 480
- *   +0x007c -> line 481
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vIsolateCharListNode(SECT_tdstListOfSOCharacters_* hNode)
 {
     if (hNode->hNextBrotherDyn) hNode->hNextBrotherDyn->hPrevBrotherDyn = hNode->hPrevBrotherDyn; if (hNode->hPrevBrotherDyn) hNode->hPrevBrotherDyn->hNextBrotherDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn) { hNode->hFatherDyn->lNumberOfElementsDyn--; if (hNode->hFatherDyn->hFirstElementDyn == hNode) hNode->hFatherDyn->hFirstElementDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn->hLastElementDyn == hNode) hNode->hFatherDyn->hLastElementDyn = hNode->hPrevBrotherDyn; } hNode->hNextBrotherDyn = NULL; hNode->hPrevBrotherDyn = NULL; hNode->hFatherDyn = NULL;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 486–487 */
-/* addr: 0x0031c7b0  size: 212 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 486
- *   +0x00cc -> line 487
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vAddTailCharListNode(HIE_tdstSuperObject_* hSector, SECT_tdstListOfSOCharacters_* hNode)
 {
     if (hNode->hNextBrotherDyn) hNode->hNextBrotherDyn->hPrevBrotherDyn = hNode->hPrevBrotherDyn; if (hNode->hPrevBrotherDyn) hNode->hPrevBrotherDyn->hNextBrotherDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn) { hNode->hFatherDyn->lNumberOfElementsDyn--; if (hNode->hFatherDyn->hFirstElementDyn == hNode) hNode->hFatherDyn->hFirstElementDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn->hLastElementDyn == hNode) hNode->hFatherDyn->hLastElementDyn = hNode->hPrevBrotherDyn; } hNode->hNextBrotherDyn = NULL; hNode->hPrevBrotherDyn = NULL; hNode->hFatherDyn = NULL; hNode->hNextBrotherDyn = NULL; hNode->hPrevBrotherDyn = hSector->hLinkedObject.p_stSector->stListOfCharacters.hLastElementDyn; hNode->hFatherDyn = &hSector->hLinkedObject.p_stSector->stListOfCharacters; if (hSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn == NULL) hSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn = hNode; else hSector->hLinkedObject.p_stSector->stListOfCharacters.hLastElementDyn->hNextBrotherDyn = hNode; hSector->hLinkedObject.p_stSector->stListOfCharacters.hLastElementDyn = hNode; hSector->hLinkedObject.p_stSector->stListOfCharacters.lNumberOfElementsDyn++;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 492–493 */
-/* addr: 0x0031c6d0  size: 212 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 492
- *   +0x00cc -> line 493
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject_* hSector, SECT_tdstListOfSOCharacters_* hNode)
 {
     if (hNode->hNextBrotherDyn) hNode->hNextBrotherDyn->hPrevBrotherDyn = hNode->hPrevBrotherDyn; if (hNode->hPrevBrotherDyn) hNode->hPrevBrotherDyn->hNextBrotherDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn) { hNode->hFatherDyn->lNumberOfElementsDyn--; if (hNode->hFatherDyn->hFirstElementDyn == hNode) hNode->hFatherDyn->hFirstElementDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn->hLastElementDyn == hNode) hNode->hFatherDyn->hLastElementDyn = hNode->hPrevBrotherDyn; } hNode->hNextBrotherDyn = NULL; hNode->hPrevBrotherDyn = NULL; hNode->hFatherDyn = NULL; hNode->hPrevBrotherDyn = NULL; hNode->hNextBrotherDyn = hSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hNode->hFatherDyn = &hSector->hLinkedObject.p_stSector->stListOfCharacters; if (hSector->hLinkedObject.p_stSector->stListOfCharacters.hLastElementDyn == NULL) hSector->hLinkedObject.p_stSector->stListOfCharacters.hLastElementDyn = hNode; else hSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn->hPrevBrotherDyn = hNode; hSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn = hNode; hSector->hLinkedObject.p_stSector->stListOfCharacters.lNumberOfElementsDyn++;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 498–499 */
-/* addr: 0x0031c640  size: 132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 498
- *   +0x007c -> line 499
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vIsolateDNMLightsListNode(SECT_tdstListOfDNMLights_* hNode)
 {
     if (hNode->hNextBrotherDyn) hNode->hNextBrotherDyn->hPrevBrotherDyn = hNode->hPrevBrotherDyn; if (hNode->hPrevBrotherDyn) hNode->hPrevBrotherDyn->hNextBrotherDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn) { hNode->hFatherDyn->lNumberOfElementsDyn--; if (hNode->hFatherDyn->hFirstElementDyn == hNode) hNode->hFatherDyn->hFirstElementDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn->hLastElementDyn == hNode) hNode->hFatherDyn->hLastElementDyn = hNode->hPrevBrotherDyn; } hNode->hNextBrotherDyn = NULL; hNode->hPrevBrotherDyn = NULL; hNode->hFatherDyn = NULL;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 504–505 */
-/* addr: 0x0031c560  size: 216 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 504
- *   +0x00d0 -> line 505
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject_* hSector, SECT_tdstListOfDNMLights_* hNode)
 {
     if (hNode->hNextBrotherDyn) hNode->hNextBrotherDyn->hPrevBrotherDyn = hNode->hPrevBrotherDyn; if (hNode->hPrevBrotherDyn) hNode->hPrevBrotherDyn->hNextBrotherDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn) { hNode->hFatherDyn->lNumberOfElementsDyn--; if (hNode->hFatherDyn->hFirstElementDyn == hNode) hNode->hFatherDyn->hFirstElementDyn = hNode->hNextBrotherDyn; if (hNode->hFatherDyn->hLastElementDyn == hNode) hNode->hFatherDyn->hLastElementDyn = hNode->hPrevBrotherDyn; } hNode->hNextBrotherDyn = NULL; hNode->hPrevBrotherDyn = NULL; hNode->hFatherDyn = NULL; hNode->hNextBrotherDyn = NULL; hNode->hPrevBrotherDyn = hSector->hLinkedObject.p_stSector->stListOfDNMLights.hLastElementDyn; hNode->hFatherDyn = &hSector->hLinkedObject.p_stSector->stListOfDNMLights; if (hSector->hLinkedObject.p_stSector->stListOfDNMLights.hFirstElementDyn == NULL) hSector->hLinkedObject.p_stSector->stListOfDNMLights.hFirstElementDyn = hNode; else hSector->hLinkedObject.p_stSector->stListOfDNMLights.hLastElementDyn->hNextBrotherDyn = hNode; hSector->hLinkedObject.p_stSector->stListOfDNMLights.hLastElementDyn = hNode; hSector->hLinkedObject.p_stSector->stListOfDNMLights.lNumberOfElementsDyn++;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 884–885 */
-/* addr: 0x0031c550  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 884
- *   +0x0004 -> line 885
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char SECT_fn_bIsThisSectorVirtual(HIE_tdstSuperObject_* _hSprObjSector)
 {
     return ((SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xVirtual;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 894–895 */
-/* addr: 0x0031c540  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 894
- *   +0x0004 -> line 895
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 char fn_cGetSectorCameraType(HIE_tdstSuperObject_* _hSprObjSector)
 {
     return ((SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->cCameraType;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 905–936 */
-/* addr: 0x0031c4a0  size: 152 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 905
- *   +0x0004 -> line 909
- *   +0x0008 -> line 905
- *   +0x000c -> line 909
- *   +0x001c -> line 910
- *   +0x0024 -> line 913
- *   +0x0030 -> line 914
- *   +0x0038 -> line 916
- *   +0x0050 -> line 921
- *   +0x0058 -> line 925
- *   +0x0064 -> line 926
- *   +0x0068 -> line 930
- *   +0x0080 -> line 932
- *   +0x0088 -> line 935
- *   +0x008c -> line 936
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int SECT_fn_cSetWantedActivity(HIE_tdstSuperObject_* _hSectorObject, char _cWantedActivity)
 {
     SECT_tdstSector_* hSector;
@@ -882,14 +685,6 @@ int SECT_fn_cSetWantedActivity(HIE_tdstSuperObject_* _hSectorObject, char _cWant
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 941–946 */
-/* addr: 0x0031c470  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 941
- *   +0x0004 -> line 943
- *   +0x0024 -> line 946
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject_* _hSectorObject)
 {
@@ -899,14 +694,6 @@ int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject_* _hSectorObject)
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 951–956 */
-/* addr: 0x0031c440  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 951
- *   +0x0004 -> line 953
- *   +0x0024 -> line 956
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject_* _hSectorObject)
 {
@@ -916,24 +703,6 @@ int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject_* _hSectorObject)
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 960–982 */
-/* addr: 0x0031c380  size: 192 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 960
- *   +0x0014 -> line 962
- *   +0x0018 -> line 965
- *   +0x0024 -> line 966
- *   +0x002c -> line 970
- *   +0x0054 -> line 971
- *   +0x0064 -> line 972
- *   +0x008c -> line 974
- *   +0x0094 -> line 975
- *   +0x009c -> line 979
- *   +0x00a0 -> line 981
- *   +0x00a4 -> line 979
- *   +0x00a8 -> line 982
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(HIE_tdstSuperObject_* _hSectorObject)
 {
     SECT_tdstSector_* hSector;
@@ -955,19 +724,6 @@ HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(HIE_tdstSuperObject_* _
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 993–1002 */
-/* addr: 0x0031c340  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 993
- *   +0x000c -> line 995
- *   +0x0010 -> line 996
- *   +0x0014 -> line 997
- *   +0x0018 -> line 998
- *   +0x001c -> line 999
- *   +0x0020 -> line 1000
- *   +0x0030 -> line 1002
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vInitActivationSector(HIE_tdstSuperObject_* hSectorRoot)
 {
     HIE_tdstSuperObject_* hCurrentSector;
@@ -990,102 +746,26 @@ void SECT_fn_vInitActivationSector(HIE_tdstSuperObject_* hSectorRoot)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 1013–1014 */
-/* addr: 0x0031c330  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1013
- *   +0x0004 -> line 1014
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float fn_xGetSectorZFar(HIE_tdstSuperObject_* _hSprObjSector)
 {
     return ((SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xZFar;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 1019–1019 */
-/* addr: 0x0031c320  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1019
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 MTH3D_tdstVector_* SECT_fn_p_stGetMinPointInBorder(SECT_tdstSector_* _hSector)
 {
     return &_hSector->stMinMaxPoints[0];
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 1025–1025 */
-/* addr: 0x0031c310  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1025
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(SECT_tdstSector_* _hSector)
 {
     return &_hSector->stMinMaxPoints[1];
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 85–140 */
-/* addr: 0x0031c080  size: 652 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 85
- *   +0x0038 -> line 96
- *   +0x0040 -> line 97
- *   +0x004c -> line 100
- *   +0x0054 -> line 103
- *   +0x0060 -> line 110
- *   +0x0064 -> line 104
- *   +0x0068 -> line 111
- *   +0x006c -> line 103
- *   +0x0070 -> line 113
- *   +0x0074 -> line 103
- *   +0x0078 -> line 113
- *   +0x007c -> line 105
- *   +0x0080 -> line 103
- *   +0x0084 -> line 105
- *   +0x0088 -> line 103
- *   +0x0090 -> line 104
- *   +0x009c -> line 105
- *   +0x00a4 -> line 107
- *   +0x00a8 -> line 105
- *   +0x00ac -> line 109
- *   +0x00b8 -> line 106
- *   +0x00bc -> line 109
- *   +0x00c0 -> line 106
- *   +0x00c4 -> line 107
- *   +0x00c8 -> line 109
- *   +0x00d0 -> line 110
- *   +0x00dc -> line 111
- *   +0x00e4 -> line 113
- *   +0x00ec -> line 120
- *   +0x00f0 -> line 121
- *   +0x00f4 -> line 120
- *   +0x00f8 -> line 121
- *   +0x00fc -> line 120
- *   +0x010c -> line 121
- *   +0x0110 -> line 120
- *   +0x0118 -> line 121
- *   +0x011c -> line 120
- *   +0x0120 -> line 121
- *   +0x0148 -> line 123
- *   +0x0174 -> line 130
- *   +0x017c -> line 131
- *   +0x0180 -> line 123
- *   +0x0184 -> line 125
- *   +0x01a4 -> line 127
- *   +0x01c8 -> line 130
- *   +0x01f4 -> line 131
- *   +0x01fc -> line 133
- *   +0x0220 -> line 137
- *   +0x0224 -> line 133
- *   +0x023c -> line 134
- *   +0x0250 -> line 137
- *   +0x0258 -> line 138
- *   +0x0264 -> line 140
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+#pragma push
+#pragma optimization_level 4
 void SCT_fn_vGetSymMatrixOfCameraInMirror(MAT_tdstTransformation_* hMatrixOfCamera, MAT_tdstTransformation_* hMatrixOfSymCamera, MTH3D_tdstVector_* pstGlobalPositionOfSymCamera, MTH3D_tdstVector_* pstGlobalNormalOfMirror, MTH3D_tdstVector_* pstGlobalPointOfMirror)
 {
     MAT_tdstTransformation_ stGlobalMatrixOfCamera;
@@ -1123,7 +803,7 @@ void SCT_fn_vGetSymMatrixOfCameraInMirror(MAT_tdstTransformation_* hMatrixOfCame
     MAT_M_vGetTranslation(&stGlobalMatrixOfCamera, &stTransVectorOfCamera);
     MTH3D_M_vSubVector(&stTransVector, &stTransVectorOfCamera, pstGlobalPointOfMirror);
 
-    xTemp = -2.0f * MTH3D_xDotProductVector(&stTransVector, pstGlobalNormalOfMirror);
+    xTemp = -2.0f * MTH3D_M_xDotProductVector(&stTransVector, pstGlobalNormalOfMirror);
 
     MTH3D_M_vMulScalarVector(&stTransVector, xTemp, pstGlobalNormalOfMirror);
 
@@ -1138,3 +818,4 @@ void SCT_fn_vGetSymMatrixOfCameraInMirror(MAT_tdstTransformation_* hMatrixOfCame
     MAT_fn_vSetIdentity(hMatrixOfSymCamera);
     MAT_fn_vInvert(hMatrixOfSymCamera, &stGlobalMatrixOfCamera);
 }
+#pragma pop

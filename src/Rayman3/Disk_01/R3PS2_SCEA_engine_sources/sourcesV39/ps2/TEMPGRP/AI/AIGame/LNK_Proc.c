@@ -3384,6 +3384,10 @@ void fn_MoveCutPoint(LinkActorType_* p_link, unsigned short k);
  * compare a candidate object's line table as an extra checkpoint.
  */
 
+/* Retail schedules the NetBuffer loop's registers (constant in t0, element
+ * pointer in a3) only at optimization level 4. */
+#pragma push
+#pragma optimization_level 4
 tdstNodeInterpret_* LNK_fn_p_InitAll(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     int k;
@@ -3402,6 +3406,7 @@ tdstNodeInterpret_* LNK_fn_p_InitAll(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
     agoType = 21;
     return p_stTree;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\LNK_Proc.c lines 179–275 */
 /* addr: 0x00241540  size: 1096 bytes */
@@ -4803,6 +4808,9 @@ inline float LNK_xDotProduct3(float _x1, float _x2, float _y1, float _y2, float 
         (_d)->xX = 0.5f * (_d)->xX; (_d)->xY = 0.5f * (_d)->xY; (_d)->xZ = 0.5f * (_d)->xZ; \
     }
 
+/* Level 4 gives retail's register choices here (it was a pure renaming at the default level). */
+#pragma push
+#pragma optimization_level 4
 int fn_CheckDeletedCutPoint(LinkActorType_* p_link, int k)
 {
     int bRemoved;
@@ -4856,6 +4864,8 @@ int fn_CheckDeletedCutPoint(LinkActorType_* p_link, int k)
 
     return bRemoved;
 }
+#pragma pop
+
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\LNK_Proc.c lines 1449–1525 */
 /* addr: 0x0023e510  size: 1916 bytes */
