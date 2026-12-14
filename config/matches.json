@@ -50799,6 +50799,111 @@
       "status": "MISMATCH",
       "target_size": 1520,
       "unresolved_relocations": []
+    },
+    {
+      "address": "0x002b2340",
+      "candidate_size": 1120,
+      "first_difference": 44,
+      "implementation": "void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_* p_stEIT, int lUnused, GEO_tdstGeometricObject_* p_stObj);\nvoid GLI_vDrawVisualSetDynamicShadow(GEO_tdstVisualSet_* p_stVisualSet);\nvoid GLI_vDrawDynamicShadow(void);\nvoid GLI_vClearShadowVolumes(void);\nvoid GLI_vStartDrawingShadowVolume(void);\nvoid SwapShadowBuffers(void);\nvoid GLI_vComputeEdges(void);\nvoid GLI_vSetDynShadowParam(unsigned char bOnOff, void* pUnused, float fNewLenght, unsigned int ulNewLevel, unsigned char bCloseState);\nvoid GLI_vSetDynShadowState(unsigned char bOnOff);\n\nvoid GLI_vDrawDynamicShadow(void);\nMAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrix(void);\n\nstatic inline void GLI_vDrawObjectDynamicShadow(int p_stObj)\n{\n    GLI_BIG_GLOBALS_p_stObj = p_stObj;\n    GLI_BIG_GLOBALS_gs_st_CameraMatrix = (int)&((GLI_tdstCamera_*)GLI_BIG_GLOBALS_p_stCurrentCamera)->stMatrix;\n    TOTOCAMMAT = ((GLI_tdstCamera_*)GLI_BIG_GLOBALS_p_stCurrentCamera)->stMatrix;\n    totocam = 1;\n    GLI_BIG_GLOBALS_lHierachDrawMask = -1;\n    GLI_BIG_GLOBALS_p_stObj = p_stObj;\n    GLI_BIG_GLOBALS_p_stVpt = 0;\n    GLI_BIG_GLOBALS_gs_st_CurrentMatrix = g_p_stCurrentMatrix;\n    GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix = *HIE_fn_pGetCurrentInCamCoordsMatrix();\n    GLI_vDrawDynamicShadow();\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "GLI_vDrawDynamicShadowElem_OnlyLonelyEdges",
+      "reason": "Full reconstruction (VU0 cop2 code kept as statement-level asm blocks: lqc2/vsub/vopmula/vopmsub/qmfc2 + c.le.s/bc1fl with explicit nops and addi, one line-map entry per instruction; arrays passed through pointer locals or an inline helper because MWCC refuses an array as an asm base). Owner 3.0.1: 1120/1104 (+4 instrs: nop in bnez retval delay slot, duplicate addu on two flag-update taken paths, nop in loop-1 bnez delay slot). Under 3.0.3-pad7b: 1108/1104 (only the bnez delay-slot nop and one sll order differ) and all 8 matched functions in ModifierVol.c still MATCH under pad7b, so the unit can move to compiler-3.0.3 at no loss. Residual is register allocation: retail .debug locations show NbEdgesLoop, both Local_GlobalShadowNextPoint* and p_stEdges coalesced (reg 2) and saved regs pT s0,pFront s1,pBack s2,(Back ctr) s3,(Nb) s4,(Front ctr) s5,ADC s6; ours keeps NbEdgesLoop as a real var and gives ADC/Nb s3/s4, counters s5/s6. Declaration order, statement order of the Local copies, loop forms and asm volatile were all swept without moving the counters out of s5/s6.",
+      "size": 1104,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/ModifierVol.c",
+      "status": "MISMATCH",
+      "target_size": 1104,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x0023eff0",
+      "candidate_size": 2800,
+      "first_difference": 2408,
+      "implementation": "void fn_CheckNewCutPoint(LinkActorType_* p_link, unsigned short k);\nvoid fn_DeleteCutPoint(LinkActorType_* p_link, unsigned char uiStart, unsigned char uiEnd);\nvoid fn_InsertCutPoint(LinkActorType_* p_link, MTH3D_tdstVector_* p_vPosition, MTH3D_tdstVector_* p_vNormal, MTH3D_tdstVector_* p_vSpeed, int uc_index);\nvoid fn_CollisionRayCastLnKProc(LinkActorType_* p_link, MTH3D_tdstVector_* p_vPoint, MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);\nvoid fn_StateConstructor(LinkActorType_* p_link);\ntdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* LNK_fn_SetUnlaunch(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);\ntdstNodeInterpret_* LNK_fn_SetFlagStraight(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);\ntdstNodeInterpret_* LNK_fn_SetLaunchSpeed(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);\ntdstNodeInterpret_* LNK_fn_p_SetGaugeSpeed(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);\ntdstNodeInterpret_* LNK_fn_p_GetCutPoint(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* LNK_fn_p_GetNoCutPoints(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* LNK_fn_p_Kill(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* LNK_fn_p_SetAgo(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);\ntdstNodeInterpret_* LNK_fn_p_Init(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* LNK_fn_p_InitAll(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);\n\nvoid fn_MoveCutPoint(LinkActorType_* p_link, unsigned short k);\n\n/* E:\\Rayman3\\Disk_01\\R3PS2_SCEA_engine_sources\\sourcesV39\\ps2\\TEMPGRP\\AI\\AIGame\\LNK_Proc.c lines 127\u2013147 */\n/* addr: 0x00241990  size: 320 bytes */\n/* Target MWCC statement boundaries (code offset -> source line):\n *   +0x0000 -> line 127\n *   +0x0004 -> line 128\n *   +0x0008 -> line 127\n *   +0x000c -> line 133\n *   +0x0010 -> line 127\n *   +0x001c -> line 128\n *   +0x0020 -> line 131\n *   +0x0024 -> line 128\n *   +0x002c -> line 131\n *   +0x0030 -> line 128\n *   +0x00d4 -> line 134\n *   +0x0118 -> line 139\n *   +0x011c -> line 136\n *   +0x0120 -> line 139\n *   +0x0124 -> line 145\n *   +0x0128 -> line 139\n *   +0x012c -> line 136\n *   +0x0130 -> line 139\n *   +0x0138 -> line 147\n * Place reconstructed statements at these boundaries;\n * compare a candidate object's line table as an extra checkpoint.\n */\n\n/* Retail schedules the NetBuffer loop's registers (constant in t0, element\n * pointer in a3) only at optimization level 4. */\n#pragma push\n#pragma optimization_level 4\ntdstNodeInterpret_* LNK_fn_p_InitAll(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)\n{\n    int k;\n\n    for (k = 0; k < 8; k++) {\n        linkStructure[k].p_GhostLinkSPO = 0;\n        linkStructure[k].p_LinkSPO = 0;\n        linkStructure[k].iLinkID = -1;\n    }\n    ui_BCPindexWrite = 0;\n    ui_BCPindexRead = 0;\n    for (k = 0; k < 1000; k++) {\n        a_NetBuffer[k].Time = 30000000;\n    }\n    vNullVector.xX = 0; vNullVector.xY = 0; vNullVector.xZ = 0;\n    agoType = 21;\n    return p_stTree;\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "fn_CheckNewCutPoint",
+      "reason": "2800/2800, relocs 87/87; only 10 FPR rows +0x968..+0x9c4 (line 1311-1312 neg+normalize of p_Direction into p_stNormalMid): retail neg z->f3, sqrt/xNorm->f2; ours swapped (z f2, xNorm f3). Retail debug lists xNorm twice (f2, f1) = one function-level xNorm used in both normalizes (webs). Insensitive to decl order, O4/O3, block/inline/register xNorm, inv temp/inline helpers, split sqrt, neg forms, copy-macro forms; only an inverse stored to VectTmp.xX flips it (+1 store). Permuter 2.4k iters on expanded body: nothing.",
+      "size": 2800,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/LNK_Proc.c",
+      "status": "MISMATCH",
+      "target_size": 2800,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x002158b0",
+      "candidate_size": 3548,
+      "first_difference": 1326,
+      "implementation": "tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* fn_p_stBezierBt3WP(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* fn_p_stGetRadiusWP(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* fn_p_stGetMyAbsolutePosition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* fn_p_stGetPersoAbsolutePosition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* fn_p_stDistanceToPerso(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* fn_p_stDistanceToPersoCenter(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\ntdstNodeInterpret_* fn_p_stR3GetValue(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);\n\nvoid GLI_vSinusEffetOn3DVertex(MTH3D_tdstVector_* p_stIn, MTH3D_tdstVector_* p_stOut);\n\ntdstNodeInterpret_* fn_p_stOperatorGetPerso(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, HIE_tdstSuperObject_** hSuperObjPersoFound);\nshort fn_wBbDeclareVariable2Monitor(void* p_pvVar, int lType, char* szName, int lFlag);\n\ninline int MTH_M_xRealToLong(float _xValue);\nfloat fn_xRealModuloAround(float xFrom, float xModulus, float xValue);\nfloat fn_xComputeBestEcartDirectionAngle(float xAngleFollowed, float xAngleToFollow);\nfloat fn_xComputeDirectionAngle(MTH3D_tdstVector_* p_stVector);\nfloat fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject_* param0, HIE_tdstSuperObject_* p_SuperObjPerso2, unsigned char ucFlags);\nfloat fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject_* p_SuperObjPerso, WP_tdstWayPoint_* hWP);\n\ninline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)\n{\n    ((int*)_p_stTrans)[0] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; ((int*)_p_stTrans)[1] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; ((int*)_p_stTrans)[2] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "fn_p_stInterpolationBt3WP",
+      "reason": "Full reconstruction, size 3548/3548, relocs 24/24, no structural diff except one schedule window. Residual is FPR allocation only: PV2.x/.y swapped at +0x52c (lines 551/552), the circle-centre mul/add order at +0x92c (655/656) plus the lines-659 registers that follow from it, and xReturnValue/xAngle f21/f25 swapped at +0xab4. Key levers: a dead float* store in the normalise multiply keeps V1/V2/N/RadiusVec in memory; asm MulSubMul cross product; Z-first loads in the dot/sqr helpers; tangent points and centre live in extra register vectors.",
+      "size": 3548,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Function.c",
+      "status": "MISMATCH",
+      "target_size": 3548,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x002c8f10",
+      "candidate_size": 2404,
+      "first_difference": 793,
+      "implementation": "extern \"C\" void GLI_vProcessBigRain(void);\nextern \"C\" void GLI_CreateBigRain(void);\nextern \"C\" void GT3_DisplayAllReflections(void);\nextern \"C\" void GLI_vDisplayAllTransparentSpriteGens(void);\nextern \"C\" void GLI_vRemoveAllInstances(GEO_tdstGeometricObject_* pObj);\nextern \"C\" void GLI_vRemoveInstanceIfExists(GEO_tdstGeometricObject_* pObj);\nextern \"C\" void GLI_c_DrawActorInstance(GEO_tdstGeometricObject_* pObj);\nextern \"C\" int GLIPS2_bCharacterHasTheRightSkin(GLI_tdstMaterial_* hMat, int Index);\nextern \"C\" void GLIPS2_vSetNoInterpolationForThisCharacter(HIE_tdstSuperObject_* hPerso);\nextern \"C\" void GLI_vUpdateAllRefs(int bInterpol);\nextern \"C\" void GLI_vUpdateAllVAs(void);\nextern \"C\" void GLI_vRemoveCharacterVAFromProcessList(float (*pDest)[4]);\nextern \"C\" void GLI_vUpdateCharacterVA(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stPoints, unsigned int NbPoints, unsigned int NbDestPoints, unsigned int bNoInterpol);\nextern \"C\" void GLI_vDrawAllActors(unsigned int bTransparent);\nextern \"C\" void GLI_vRemoveInstanceFromDisplay(_SDC_Instance_* pInstance);\nextern \"C\" void DestroyDummySDL(void);\nextern \"C\" void GLI_vForceDeleteAllWaitingPointers(void);\nextern \"C\" void GLI_vDeleteAllWaitingPointers(void);\nextern \"C\" void MyDelayedFree(void* p);\nextern \"C\" void MyglDeleteLists(unsigned int DisplayList);\n\nextern \"C\" void GLI_vInitGLProjectionMatrix(void);\nextern \"C\" void PS2glGetFloatv(unsigned int pname, float* params);\nextern \"C\" void PS2glDepthMask(unsigned char flag);\nextern \"C\" void PS2glBegin(unsigned int mode);\nextern \"C\" void PS2glEnd(void);\nextern \"C\" void PS2glColor4f(float r, float g, float b, float a);\nextern \"C\" void PS2glTexCoord2f(float s, float t);\nextern \"C\" void PS2glVertex3f(float x, float y, float z);\nextern \"C\" void PS2glVertex4f(float x, float y, float z, float w);\nextern \"C\" float cosf(float x);\nextern \"C\" float sinf(float x);\nextern \"C\" float fabsf(float x);\n\nextern \"C\" void sceVu0CopyMatrix(float (*m0)[4], float (*m1)[4]);\nextern \"C\" void GLI_vGetVertexPointersFromSDCStructure(SDC_VertexArrays_* pSDC, unsigned int iElement, float (**pVOrg)[4], float (**pUV1)[4], float (**pUV2)[4], float (**pUVChrome)[4], float (**pNormals)[4]);\nextern \"C\" void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* pMat);\nextern \"C\" void GLI_AddNormalInterpolation(void* pMatrix);\nextern \"C\" void PS2glNormalPointer(unsigned int type, int stride, void* pointer);\nextern \"C\" void PS2glTexCoordPointer(int size, unsigned int type, int stride, void* pointer);\nextern \"C\" void PS2glVertexPointer(int size, unsigned int type, int stride, void* pointer);\nextern \"C\" void PS2glMatrixMode(unsigned int mode);\nextern \"C\" void PS2glLoadMatrixf(float* m);\nextern \"C\" void PS2glDrawArrays(unsigned int mode, int first, int count);\n\nextern \"C\" void impPS2glColorPointer(int size, unsigned int type, int stride, void* pointer);\n\nextern \"C\" void PS2glMatrixMode(unsigned int mode);\nextern \"C\" void PS2glLoadMatrixf(float* m);\nextern \"C\" void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* pMat);\nextern \"C\" void GLI_AddNormalInterpolation(void* pMatrix);\nextern \"C\" void impPS2glColorPointer(int size, unsigned int type, int stride, void* pointer);\nextern \"C\" void PS2glTexCoordPointer(int size, unsigned int type, int stride, void* pointer);\nextern \"C\" void PS2glVertexPointer(int size, unsigned int type, int stride, void* pointer);\nextern \"C\" void PS2glDrawArrays(unsigned int mode, int first, int count);\n\nextern \"C\" void GLI_vSendEITToSpriteGeneratorNew(GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, float* LightMaps, float (*pV1)[4], float (*pU1)[4], float** pVertexTransparency);\n\nextern \"C\" void GLI_vRemoveCharacterVAFromProcessList(float (*pDest)[4]);\n\nextern \"C\" void GLI_vUpdateAllSPORefs(void);\nextern \"C\" void CHEAP_UpdateAllRefs(void);\nextern \"C\" void GLI_vUpdateAllVAs(void);\nextern \"C\" int printf(const char* format, ...);\n\nextern \"C\" void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stPoints, unsigned int NbPoints, unsigned int NbDestPoints);\nextern \"C\" void GLI_vUpdateCharacterVARealInterp(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stPoints, unsigned int NbPoints, unsigned int NbDestPoints);\n\nextern \"C\" void GLI_vSetOptimizedSDC(int flag);\nextern \"C\" void GLI_vSetDummyLighting(void);\nextern \"C\" void PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);\nextern \"C\" void PS2glLightfv(unsigned int light, unsigned int pname, float* params);\nextern \"C\" float light_specular0[4];\nextern \"C\" void PS2glClearColor(float red, float green, float blue, float alpha);\nextern \"C\" void PS2glClear(unsigned int mask);\nextern \"C\" void PS2glTexParameteri(unsigned int target, unsigned int pname, int param);\nextern \"C\" void PS2glSetGsRegister(int address, unsigned long value, unsigned long mask);\nextern \"C\" float FRR(float a, float b);\nextern \"C\" void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\n\nextern \"C\" void PS2glDeleteLists(unsigned int list, int range);\n\n/* E:\\Rayman3\\Disk_01\\R3PS2_SCEA_engine_sources\\sourcesV39\\ps2\\TEMPGRP\\GliGlou\\Drivers\\PS2GL\\Src\\u_SDL.cpp lines 102\u2013117 */\n/* addr: 0x002cbfd0  size: 312 bytes */\n/* Target MWCC statement boundaries (code offset -> source line):\n *   +0x0000 -> line 102\n *   +0x000c -> line 104\n *   +0x0088 -> line 107\n *   +0x008c -> line 106\n *   +0x0094 -> line 107\n *   +0x00d0 -> line 109\n *   +0x00dc -> line 111\n *   +0x00e8 -> line 112\n *   +0x00f4 -> line 113\n *   +0x00fc -> line 115\n *   +0x010c -> line 116\n *   +0x0110 -> line 115\n *   +0x0114 -> line 116\n *   +0x0118 -> line 115\n *   +0x011c -> line 116\n *   +0x0128 -> line 117\n * Place reconstructed statements at these boundaries;\n * compare a candidate object's line table as an extra checkpoint.\n */\n\nvoid MyglDeleteLists(unsigned int DisplayList)\n{\n    unsigned int i;\n\n    if (!DelayedFreesInit) { unsigned int j; DelayedFreesInit = 1; for (j = 0; j < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]); j++) { GLI_g_DelayedFrees[j].Pointer = 0; GLI_g_DelayedFrees[j].DisplayList = 0; } }\n    i = 0;\n    while (i < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]) && (GLI_g_DelayedFrees[i].DisplayList || GLI_g_DelayedFrees[i].Pointer))\n        i++;\n    if (i == sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]))\n    {\n        printf(\"\\n\\nNOT ENOUGH ROOM IN THE DELAYED FREE ARRAY !!\\n\\n\");\n        PS2glDeleteLists(DisplayList, 1);\n        return;\n    }\n    GLI_g_DelayedFrees[i].DisplayList = DisplayList;\n    GLI_g_DelayedFrees[i].CurrentFrame = GLI_g_FrameNumber;\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "GLI_vProcessBigRain",
+      "reason": "3.0.3-pad7b + noreorder VU0 pin + (float)gs_stCameraPosInGlobal.xZ cast (fixes +0x70 coloring): 2404/2404, relocs 119/119, 37 register-only words from +0x318. Root cause found: MWCC front end always puts a literal constant FIRST in commutative add/mul (all versions, all opt levels), but retail vertex args are var-first (add.s f13,f23,f1 for fCurrY+200, fZ+100/200). Only a non-literal constant reproduces var-first: block-scoped float local, inline-helper param, or comma (0,100.0f); function-scope locals get hoisted to callee-saved regs (size grows). Per-call block locals {float h=200,k=100;} fix individual sites but colour others wrongly; loop1 const coloring (3.0/2.0 at +0x318, -8/8/-4/4 at +0x35c) differs from identical loop2 in retail and resisted casts/splits/reordering. Permuter (base 405, best 285 via ZTE=(zTst=1), 36 words) found nothing natural.",
+      "size": 2404,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_SDL.cpp",
+      "status": "MISMATCH",
+      "target_size": 2404,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x0031ad70",
+      "candidate_size": 4444,
+      "first_difference": 1098,
+      "implementation": "void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, short _hDevice, short _hViewport, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask);\nint fn_iZCompare(void* arg1, void* arg2);\nvoid SCT_fn_vFindAllMirrorsInVisibleSector(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, HIE_tdstSuperObject_** p_hHandleOfMirror, GEO_tdstGeometricObject_** p_hHandleOfGometricMirror, HIE_tdstSuperObject_** p_hSectorOfMirror, short* p_shNbOfMirrors);\n\nunsigned char HIE_fn_bFindMirrorInHierarchy(HIE_tdstSuperObject_* hSO);\nunsigned char fn_bIsTransitionInProgress(void);\nvoid HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSuperObject_* _hSprObj, HIE_tdstSuperObject_** p_hHandleOfMirror, GEO_tdstGeometricObject_** p_hHandleOfGeometricMirror, short* p_shNbOfMirrors, short shNbMaxOfMirrors);\nvoid SCT_fn_vDoPreClippingForPortal(HIE_tdstSuperObject_* _hSector);\nvoid SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror);\n\n/* E:\\Rayman3\\Disk_01\\R3PS2_SCEA_engine_sources\\sourcesV39\\ps2\\TEMPGRP\\SCT\\Sectmir.c lines 162\u2013235 */\n/* addr: 0x0031bef0  size: 396 bytes */\n/* Target MWCC statement boundaries (code offset -> source line):\n *   +0x0000 -> line 162\n *   +0x0040 -> line 173\n *   +0x0050 -> line 184\n *   +0x0064 -> line 186\n *   +0x0080 -> line 198\n *   +0x008c -> line 201\n *   +0x0090 -> line 202\n *   +0x0094 -> line 201\n *   +0x0098 -> line 202\n *   +0x009c -> line 201\n *   +0x00a0 -> line 202\n *   +0x00b8 -> line 208\n *   +0x00c8 -> line 213\n *   +0x00e0 -> line 215\n *   +0x00f8 -> line 229\n *   +0x0108 -> line 232\n *   +0x0110 -> line 233\n *   +0x0118 -> line 232\n *   +0x011c -> line 233\n *   +0x0120 -> line 232\n *   +0x0124 -> line 233\n *   +0x0140 -> line 234\n *   +0x0160 -> line 235\n * Place reconstructed statements at these boundaries;\n * compare a candidate object's line table as an extra checkpoint.\n */\n\nvoid SCT_fn_vFindAllMirrorsInVisibleSector(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, HIE_tdstSuperObject_** p_hHandleOfMirror, GEO_tdstGeometricObject_** p_hHandleOfGometricMirror, HIE_tdstSuperObject_** p_hSectorOfMirror, short* p_shNbOfMirrors)\n{\n    SECT_tdstListOfSOSectorsInGraphicInteraction_* hGraphicElement;\n    short xI;\n    short i;\n    short shTempNbOfMirrors;\n\n    *p_shNbOfMirrors = 0;\n    if (fn_bIsTransitionInProgress())\n        return;\n\n    if (!(_hSprObjSector->lDrawModeMask & 0x10000000))\n        HIE_fn_hFindAllMirrorsInHierarchy(_p_stVpt, _hSprObjSector, p_hHandleOfMirror, p_hHandleOfGometricMirror, p_shNbOfMirrors, 6);\n\n    for (i = 0; i < *p_shNbOfMirrors; i++)\n        p_hSectorOfMirror[i] = _hSprObjSector;\n\n    for (xI = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt,\n         hGraphicElement = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction.hFirstElementOpt;\n         xI > 0; hGraphicElement++, xI--)\n    {\n        shTempNbOfMirrors = *p_shNbOfMirrors;\n        if (!(hGraphicElement->hPointerOfSectorSO->lDrawModeMask & 0x10000000))\n            HIE_fn_hFindAllMirrorsInHierarchy(_p_stVpt, hGraphicElement->hPointerOfSectorSO, p_hHandleOfMirror, p_hHandleOfGometricMirror, p_shNbOfMirrors, 6);\n\n        for (i = shTempNbOfMirrors; i < *p_shNbOfMirrors; i++)\n            p_hSectorOfMirror[i] = hGraphicElement->hPointerOfSectorSO;\n    }\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "SCT_fn_vSendSectorWhereIAmToViewportWithMirror",
+      "reason": "3.0.3-pad7b: 4444/4444 relocs 114/114, 2 differing words (+0x448, +0x4ac: addu v0,v1,v0 vs retail addu v0,v0,v1) at the two 'if (!GLI_vAdjustCameraToMirror(...)) *(char*)(i + (int)bRejected) = 1;' stores. Fixed: pop index HIE_g_a_hMatrixStack[n - 1]; other 5 char-array sites take retail's idx-first addu via identity inline SCT_lMirIdx(short n){return n;} on the index. On the 2 bRejected=1 stores the helper gives the right addu order but swaps the sext/const registers (a0/v1 vs v1/a0); ~60 spellings and a 1400-iteration permuter run found nothing better.",
+      "size": 4444,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectmir.c",
+      "status": "MISMATCH",
+      "target_size": 4444,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x002e42a0",
+      "candidate_size": 1704,
+      "first_difference": 720,
+      "implementation": "void GLIPS2_Water2D_DisplayClippedTriangle(float* Pos2D0, float* Pos2D1, float* Pos2D2, float* Pos2D0u, float* Pos2D1u, float* Pos2D2u, float* C0, float* C1, float* C2);\nvoid GLIPS2_vMakeWaterEffect();\nvoid GLIPS2_vWaterFXProcess(void);\nvoid GLIPS2_vProcessMatrixDeformations(void);\nvoid GLIPS2_vReinitMatrixDeformations(void);\nvoid GLIPS2_vAddMatrixDeformationEffect(const MTH3D_tdstVector_* pPosition, float fSize, unsigned int TYPE);\nvoid GLIPS2_vInitMatrixDeformation(void);\nvoid AE_EndMatrixEffect(void);\nvoid AE_DrawMatrixDeformation(float Z, float x1, float y1f, float sx, float sy, float u1, float v1, float su, float sv, float AlphaCenter, float Angle);\nvoid AE_PrepareMatrixEffect(void);\nvoid GLIPS2_vSetDepthBlurMode(float Near, float Far, float Intensity);\nvoid DoFullScreenWaterEffect(void);\nvoid DoFullScreenWaterEffectForMirror(void);\nvoid AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2]);\nvoid GLI_vSaveCurrentBackBuffer(void);\nvoid AE_PostProcessShadow(void);\nvoid GLI_vRestoreSavedFrameBuffer(void);\nvoid GLI_vSaveCurrentFrameBuffer(void);\nvoid GLI_vProcessFilters(void);\nvoid GLI_vProcessPSX_FX(void);\nvoid GLIPS2_vCreateWaterEffect(unsigned int Type, float X1, float Y1, float X2, float Y2, float Z);\nvoid GLIPS2_vSetWaterDeformation(int Val);\nvoid ActivateOldMovieEffect(void);\nvoid ReinitOldMovieEffect(void);\nvoid ProcessOldMovieEffect(void);\nvoid AE_BlackAndWhite(void);\nvoid GLI_vProcessMirrorAfterEffect(void);\nvoid GLIPS2_vSetMirrorBlur(void);\nvoid ProcessOldTV(void);\nvoid AE_Filter_BlurUsingDestAlpha2(void);\nvoid GLI_vReduceBackBufferTo256x256(void);\n\nvoid AE_DrawWindow(float x1, float y1, float x2, float y2, float r, float g, float b, float a, float u1, float v1, float u2, float v2);\n\nvoid GLIPS2_vWaterFXProcess(void);\n\nfloat FRR(float param0, float param1);\nvoid GLI_vSetFIXFullScreenOrthoProjection(void);\nvoid PS2glSetGsRegister(int address, unsigned long value, unsigned long mask);\nvoid PS2glBegin(unsigned int mode);\nvoid PS2glEnd(void);\nvoid PS2glColor4f(float r, float g, float b, float a);\nvoid PS2glVertex2f(float x, float y);\nvoid PS2glTexCoord2f(float s, float t);\nvoid GLI_DRV_SendMaterialToViewport(void* pMat);\n\nvoid GsSendData(unsigned int reg, anon_1* pdata);\nvoid GsFlushBuffer(void);\n\nvoid GsUpdate(void);\nvoid GsSendData(unsigned int reg, anon_1* pdata);\n\nvoid AE_Begin(void);\nvoid AE_End(void);\nvoid AE_SetGS(int vA, int vB, int vC, int vD, unsigned int vFIX);\nvoid AE_CopyScreen(void);\nvoid AE_SetTexture(int BufferID);\nvoid AE_SetDrawTarget(int BufferID);\nvoid PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);\nvoid PS2glDepthMask(unsigned char flag);\nvoid PS2glDisable(unsigned int cap);\nvoid PS2glEnable(unsigned int cap);\nvoid AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2]);\nfloat cosf(float x);\nfloat sinf(float x);\n\nvoid AE_Begin(void);\nvoid AE_End(void);\nvoid AE_SetGS(int vA, int vB, int vC, int vD, unsigned int vFIX);\nvoid AE_CopyScreen(void);\nvoid AE_SetTexture(int BufferID);\nvoid AE_SetDrawTarget(int BufferID);\nvoid PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);\nvoid PS2glDepthMask(unsigned char flag);\nvoid PS2glDisable(unsigned int cap);\nvoid PS2glEnable(unsigned int cap);\n\nvoid AE_Begin(void);\nvoid AE_End(void);\nvoid AE_SetGS(int vA, int vB, int vC, int vD, unsigned int vFIX);\nvoid AE_CopyScreen(void);\nvoid AE_SetTexture(int BufferID);\nvoid AE_SetDrawTarget(int BufferID);\nvoid PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);\nvoid PS2glDepthMask(unsigned char flag);\nvoid PS2glDisable(unsigned int cap);\n\nvoid AE_SetTextureNoBilinear(int BufferID);\n\nvoid AE_DrawWindowWithoutOptimization(float x1, float y1, float x2, float y2, float r, float g, float b, float a, float u1, float v1, float u2, float v2);\n\nvoid AE_BlackAndWhite(void);\n\n/* E:\\Rayman3\\Disk_01\\R3PS2_SCEA_engine_sources\\sourcesV39\\ps2\\TEMPGRP\\GliGlou\\Drivers\\PS2GL\\Src\\SFX\\u_effects.c lines 213\u2013228 */\n/* addr: 0x002e9660  size: 288 bytes */\n/* Target MWCC statement boundaries (code offset -> source line):\n *   +0x0000 -> line 213\n *   +0x0004 -> line 214\n *   +0x0008 -> line 213\n *   +0x000c -> line 214\n *   +0x0058 -> line 215\n *   +0x0060 -> line 217\n *   +0x0074 -> line 218\n *   +0x007c -> line 219\n *   +0x0084 -> line 221\n *   +0x008c -> line 222\n *   +0x0094 -> line 223\n *   +0x00ac -> line 225\n *   +0x010c -> line 227\n *   +0x0114 -> line 228\n * Place reconstructed statements at these boundaries;\n * compare a candidate object's line table as an extra checkpoint.\n */\n\nvoid GLI_vReduceBackBufferTo256x256(void)\n{\n    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;\n    AE_Begin();\n\n    PS2glColorMask(1, 1, 1, 0);\n    PS2glDepthMask(0);\n    PS2glDisable(0xB71);\n\n    AE_SetDrawTarget(4);\n    AE_SetTexture(1);\n    AE_SetGS(0, 2, 2, 2, 0x80);\n\n    AE_DrawWindowWithoutOptimization(0.0f, 0.0f, 25600.0f / XRESf, 25600.0f / YRESf, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);\n\n    AE_End();\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "GLIPS2_Water2D_DisplayClippedTriangle",
+      "reason": "1704/1704 with #pragma push/optimization_level 4/pop around the definition (plus existing .set noreorder pinning); only 4 words differ at +0x2d0..+0x2dc: scheduling of the 5 scratchpad address oris after the VU0 asm (retail d0,4,c0,lwc1,b0,c4; ours d0,lwc1,b0,4,c0,c4). Ori order follows IR first use of each constant. Tried with no effect: all 120 local decl orders, locals vs literal addresses (32 combos), decl scope (merged with pf, function top), noreorder inside the asm/without reorder/moved, statement reorders of the first vertex, temp/q-pointer pushes, pragmas (opt_lifetimes, global_optimizer, pointer_analysis, unroll, size), asm moved to inline helper, 15 min permuter (no gain over base).",
+      "size": 1704,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c",
+      "status": "MISMATCH",
+      "target_size": 1704,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x002b14e0",
+      "candidate_size": 1632,
+      "first_difference": 869,
+      "implementation": "unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGometricMirror, MAT_tdstTransformation_* hGlobalMatrixOfMirror, MAT_tdstTransformation_* hMatrixOfCamera, GLI_tdstCamera_* pstCamera, GLD_tdstViewportAttributes_* p_stVpt, int lDrawModeMask);\nvoid GLI_xAdjustCameraToViewport2(GLD_tdstDeviceAttributes_* p_stDev, GLD_tdstViewportAttributes_* p_stVpt, GLI_tdstCamera_* p_stCam);\nvoid GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVector_* p_stPos3D, float xRatioX, float xRatioY, float xSize);\nvoid GLI_xAdjustCameraToViewport(short hDevice, short hViewport, GLI_tdstCamera_* p_stCam);\n\n/* E:\\Rayman3\\Disk_01\\R3PS2_SCEA_engine_sources\\sourcesV39\\ps2\\TEMPGRP\\GliGlou\\MultiDRV\\Src\\camera.cxx lines 64\u201384 */\n/* addr: 0x002b21e0  size: 128 bytes */\n/* Target MWCC statement boundaries (code offset -> source line):\n *   +0x0000 -> line 64\n *   +0x0020 -> line 70\n *   +0x0030 -> line 72\n *   +0x0044 -> line 76\n *   +0x004c -> line 77\n *   +0x0054 -> line 79\n *   +0x0058 -> line 82\n *   +0x0068 -> line 84\n * Place reconstructed statements at these boundaries;\n * compare a candidate object's line table as an extra checkpoint.\n */\n\nvoid GLI_xAdjustCameraToViewport(short hDevice, short hViewport, GLI_tdstCamera_* p_stCam)\n{\n    GLD_tdstDeviceAttributes_ stDevAttrib;\n    GLD_tdstViewportAttributes_ stViewAttrib;\n\n    if (GLD_bGetDeviceAttributes(hDevice, &stDevAttrib))\n    {\n        if (GLD_bGetViewportAttributes(hDevice, hViewport, &stViewAttrib))\n        {\n            if (p_stCam == NULL)\n                p_stCam = p_stCamAntiBug;\n            else\n                p_stCamAntiBug = p_stCam;\n\n            GLI_xAdjustCameraToViewport2(&stDevAttrib, &stViewAttrib, p_stCam);\n        }\n    }\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "GLI_vAdjustCameraToMirror",
+      "reason": "Full reconstruction, same size (1632), relocs ok; register-only residual in the else-branch clipping loop (retail a0=&p_b,v1=&aligned3D,a1=i,a2=xNewNbPoints,a3=i*16; candidate cyclically permuted) plus the resulting a0/a2 arg order at +0x540. Levers that worked: int round-trip casts ((T*)(int)arr)[i] on stack arrays, MTH_M_xMin/xMax min.s/max.s helpers, 16-byte GLI_tdstAligned2DVector_, dead R2 clamp block (vpt stores commented out) to get retail return tails, cast pointer on first p_b[0] test to stop CSE. Decl-order, pragmas, permuter (best 215 from 360) did not fix.",
+      "size": 1632,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/camera.cxx",
+      "status": "MISMATCH",
+      "target_size": 1632,
+      "unresolved_relocations": []
     }
   ],
   "data": {
@@ -68116,6 +68221,30 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/psx2/ee/sndeethrd.cpp",
       "status": "MATCH"
     },
+    "0x0018a400": {
+      "address": "0x0018a400",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "usnd_vKillTimer",
+      "size": 284,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/psx2/ee/sndeethrd.cpp",
+      "status": "MATCH"
+    },
+    "0x0018a520": {
+      "address": "0x0018a520",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "usnd_uiSetTimer",
+      "size": 380,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/psx2/ee/sndeethrd.cpp",
+      "status": "MATCH"
+    },
+    "0x0018a6a0": {
+      "address": "0x0018a6a0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "usnd_vTimerLoop__FPv",
+      "size": 524,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/psx2/ee/sndeethrd.cpp",
+      "status": "MATCH"
+    },
     "0x0018a8b0": {
       "address": "0x0018a8b0",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -69569,6 +69698,14 @@
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
       "name": "AGO2_vTestWall",
       "size": 8,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO2.c",
+      "status": "MATCH"
+    },
+    "0x001e1170": {
+      "address": "0x001e1170",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "AGO2_DisplayAuraStorm",
+      "size": 1484,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO2.c",
       "status": "MATCH"
     },
@@ -74524,6 +74661,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Function.c",
       "status": "MATCH"
     },
+    "0x00216690": {
+      "address": "0x00216690",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_p_stBezierBt3WP",
+      "size": 1184,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Function.c",
+      "status": "MATCH"
+    },
     "0x00216b30": {
       "address": "0x00216b30",
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
@@ -74553,6 +74698,14 @@
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
       "name": "fn_p_stDistanceToPerso",
       "size": 240,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Function.c",
+      "status": "MATCH"
+    },
+    "0x00216d40": {
+      "address": "0x00216d40",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_p_stDistanceToPersoCenter",
+      "size": 476,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Function.c",
       "status": "MATCH"
     },
@@ -76428,6 +76581,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/ProcRay2.cxx",
       "status": "MATCH"
     },
+    "0x0022d250": {
+      "address": "0x0022d250",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_p_stTurnToPosition",
+      "size": 684,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/ProcRay2.cxx",
+      "status": "MATCH"
+    },
     "0x0022d500": {
       "address": "0x0022d500",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -77321,6 +77482,14 @@
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
       "name": "fn_p_Fisher2Fish",
       "size": 124,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/LNK_Proc.c",
+      "status": "MATCH"
+    },
+    "0x0023d220": {
+      "address": "0x0023d220",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_NetReceiveEvents",
+      "size": 1128,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/LNK_Proc.c",
       "status": "MATCH"
     },
@@ -78345,6 +78514,14 @@
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
       "name": "INT_fn_xDistancePointToLine",
       "size": 312,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/Inters.c",
+      "status": "MATCH"
+    },
+    "0x00252720": {
+      "address": "0x00252720",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "INT_fn_bIntersectSegmentWithCylinder",
+      "size": 1388,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/Inters.c",
       "status": "MATCH"
     },
@@ -83220,6 +83397,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/PlayAnim.c",
       "status": "MATCH"
     },
+    "0x00277150": {
+      "address": "0x00277150",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "PLA_fn_vInitAllChildInHeapNewAnim",
+      "size": 2520,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/PlayAnim.c",
+      "status": "MATCH"
+    },
     "0x00277b30": {
       "address": "0x00277b30",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -83900,6 +84085,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/SOL.c",
       "status": "MATCH"
     },
+    "0x00281f00": {
+      "address": "0x00281f00",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_v_RotateOneWayPointLinkedToOneSPO",
+      "size": 400,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/SOL.c",
+      "status": "MATCH"
+    },
     "0x00282090": {
       "address": "0x00282090",
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
@@ -83961,6 +84154,14 @@
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
       "name": "SOL_SearchSOLFromSPO",
       "size": 88,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/SOL.c",
+      "status": "MATCH"
+    },
+    "0x002824f0": {
+      "address": "0x002824f0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "GAM_fn_vDeleteObjetFromSOLinks",
+      "size": 208,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/SOL.c",
       "status": "MATCH"
     },
@@ -84588,6 +84789,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GamSave2.c",
       "status": "MATCH"
     },
+    "0x0028b3c0": {
+      "address": "0x0028b3c0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "SAV2_fn_bSaveAllOnDisk",
+      "size": 2268,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GamSave2.c",
+      "status": "MATCH"
+    },
     "0x0028bca0": {
       "address": "0x0028bca0",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -84633,6 +84842,14 @@
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
       "name": "SAV2_fn_xGetAValueAtIndex",
       "size": 660,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GamSave2.c",
+      "status": "MATCH"
+    },
+    "0x0028c040": {
+      "address": "0x0028c040",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "SAV2_fn_vSetAValueAtIndex",
+      "size": 1292,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GamSave2.c",
       "status": "MATCH"
     },
@@ -85729,6 +85946,14 @@
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
       "name": "GEO_fn_vComputeCameraParametersForCulling",
       "size": 236,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/Culling.c",
+      "status": "MATCH"
+    },
+    "0x002a10a0": {
+      "address": "0x002a10a0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "GEO_lMainCullingSphere",
+      "size": 988,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/Culling.c",
       "status": "MATCH"
     },
@@ -88172,6 +88397,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawAGO2.c",
       "status": "MATCH"
     },
+    "0x002b3680": {
+      "address": "0x002b3680",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "GLI_vDisplaySerialBees",
+      "size": 2024,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawAGO2.c",
+      "status": "MATCH"
+    },
     "0x002b3ec0": {
       "address": "0x002b3ec0",
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
@@ -88233,6 +88466,14 @@
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
       "name": "GLI_v_CalculateVectorsFor3DRainVU0",
       "size": 232,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawAGO2.c",
+      "status": "MATCH"
+    },
+    "0x002b5550": {
+      "address": "0x002b5550",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "GLI_v_CalculateVectorsFor3DRain",
+      "size": 568,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawAGO2.c",
       "status": "MATCH"
     },
@@ -88513,6 +88754,14 @@
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
       "name": "GLI_vSendEITToSpriteGeneratorNew",
       "size": 3404,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSpriteGen.c",
+      "status": "MATCH"
+    },
+    "0x002bae80": {
+      "address": "0x002bae80",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "SpriteGenCalculateNorm",
+      "size": 1496,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSpriteGen.c",
       "status": "MATCH"
     },
@@ -90572,6 +90821,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLInterpol.cpp",
       "status": "MATCH"
     },
+    "0x002d7fb0": {
+      "address": "0x002d7fb0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "GLI_vInterpolAllNormalMatrix",
+      "size": 260,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLInterpol.cpp",
+      "status": "MATCH"
+    },
     "0x002d80c0": {
       "address": "0x002d80c0",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -92033,6 +92290,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "INO_fn_wIsConnectedFast",
       "size": 124,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ino/inomain.c",
+      "status": "MATCH"
+    },
+    "0x002ee9c0": {
+      "address": "0x002ee9c0",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "INO_fn_wReadAllDevices",
+      "size": 624,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ino/inomain.c",
       "status": "MATCH"
     },
@@ -94068,6 +94333,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECTools.c",
       "status": "MATCH"
     },
+    "0x003120b0": {
+      "address": "0x003120b0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "MEC_fn_vDeleteGiBackFace",
+      "size": 408,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECTools.c",
+      "status": "MATCH"
+    },
     "0x00312410": {
       "address": "0x00312410",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -95212,6 +95485,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SHW/ShadDraw.c",
       "status": "MATCH"
     },
+    "0x0031d090": {
+      "address": "0x0031d090",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "shw_fn_vInternalDrawShadow",
+      "size": 2740,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SHW/ShadDraw.c",
+      "status": "MATCH"
+    },
     "0x0031db50": {
       "address": "0x0031db50",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -95225,6 +95506,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "SHW_bDidCharacterHaveAShadowLastFrame",
       "size": 80,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SHW/ShadDraw.c",
+      "status": "MATCH"
+    },
+    "0x0031dc40": {
+      "address": "0x0031dc40",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "SHW_fn_vSentToViewPort",
+      "size": 392,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SHW/ShadDraw.c",
       "status": "MATCH"
     },
@@ -95380,12 +95669,28 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HiePick.c",
       "status": "MATCH"
     },
+    "0x003204b0": {
+      "address": "0x003204b0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "HIE_cDetectObjectIntersectSegmentWithSuperObject",
+      "size": 1564,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HiePick.c",
+      "status": "MATCH"
+    },
     "0x00320b50": {
       "address": "0x00320b50",
       "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
       "name": "HIE_bIntersectSegmentWithFirstSuperObject",
       "size": 832,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HiePick.c",
+      "status": "MATCH"
+    },
+    "0x00320e90": {
+      "address": "0x00320e90",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_xIntersectSegmentWithRepositioningSuperObject",
+      "size": 1580,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HieSpObj.c",
       "status": "MATCH"
     },
     "0x003214c0": {

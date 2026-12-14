@@ -407,7 +407,9 @@ unsigned int J_CreateParticlesOnFace(J_ParticleSprite_* pGeneratedSprites, unsig
     pP1 = &pFace->pPoints[1][0];
     pP2 = &pFace->pPoints[2][0];
     pNormal = &FaceNormal[0];
-    asm {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
         lqc2 vf1, 0(pP0)
         lqc2 vf2, 0(pP1)
         lqc2 vf3, 0(pP2)
@@ -424,6 +426,7 @@ unsigned int J_CreateParticlesOnFace(J_ParticleSprite_* pGeneratedSprites, unsig
         vmulq.xyz vf26, vf6, Q
         sqc2 vf26, 0(pNormal)
     }
+asm { .set reorder }
 
     J_g_NoiseLevel = NoiseLevel;
     Noise[0] = NoiseLevel;
@@ -519,9 +522,12 @@ unsigned int J_CreateParticlesOnFace(J_ParticleSprite_* pGeneratedSprites, unsig
                         {
                             pSpriteNormal = &pGeneratedSprites[NbGenerated].FaceNormal[0];
                             pGeneratedSprites[NbGenerated].bFirst = bFirst;
-                            asm {
+                            /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
                                 sqc2 vf26, 0(pSpriteNormal)
                             }
+asm { .set reorder }
                             J_GetParticleSpriteFromInterpolatedPoints(&pGeneratedSprites[NbGenerated], pt1, pt2, V);
                             NbGenerated++;
                             bFirst = 0;

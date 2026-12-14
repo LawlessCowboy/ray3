@@ -3648,6 +3648,14 @@ void PLA_fn_vUpdateTransparencyForModules(HIE_tdstSuperObject_* p_stSuperObject)
     }
 }
 
+void fn_vInitCSOList(tdstAChannel_** p_hChannelArray, unsigned int ulNbChannels);
+
+/* Not original source: the hierarchy add-tail retail expands inline here. */
+static inline void PLA_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
+{
+    PLA_M_vIsolateSupObj(_hSprObj) _hSprObj->hNextBrotherDyn = NULL; _hSprObj->hPrevBrotherDyn = _hNewFather->hLastElementDyn; _hSprObj->hFatherDyn = _hNewFather; if (_hNewFather->hFirstElementDyn == NULL) _hNewFather->hFirstElementDyn = _hSprObj; else _hNewFather->hLastElementDyn->hNextBrotherDyn = _hSprObj; _hNewFather->hLastElementDyn = _hSprObj; _hNewFather->lNumberOfElementsDyn++;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\PlayAnim.c lines 1997–2285 */
 /* addr: 0x00277150  size: 2520 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3768,19 +3776,189 @@ void PLA_fn_vUpdateTransparencyForModules(HIE_tdstSuperObject_* p_stSuperObject)
  */
 void PLA_fn_vInitAllChildInHeapNewAnim(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim3d_* p_stCurrentAnim, unsigned short _uwFrameNumber)
 {
-    unsigned int i;
-    int bHieChanged;
-    tdstAChannel_* p_stLastFrameChannelForLink;
-    tdstAChannel_* p_stLastFrameChannel;
-    tdstAChannel_* hChannelArray;
-    tdstCouple_* p_stOldCouples;
-    tdstCouple_* p_stNewCouples;
-    unsigned int ulNextChannelNumber;
-    tdstAChannel_* p_stNewChannel;
-    tdstElement3d_* p_stStopElt3d;
-    tdstElement3d_* p_stElt3d;
     tdst3dData_* h_Current3dData;
-    /* TODO: decompile from asm/... */
+    tdstFrame3d_* p_stCurrentFrame3d;
+    tdstElement3d_* p_stElt3d;
+    tdstElement3d_* p_stStopElt3d;
+    tdstAChannel_* p_stNewChannel;
+    unsigned int ulNextChannelNumber;
+    tdstCouple_* p_stNewCouples;
+    tdstCouple_* p_stOldCouples;
+    tdstAChannel_* hChannelArray;
+    tdstAChannel_* p_stLastFrameChannel;
+    tdstAChannel_* p_stLastFrameChannelForLink;
+    int bHieChanged;
+
+    if (p_stCurrentAnim->uwNumberOfFrames == 0)
+        return;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    hChannelArray = h_Current3dData->hArrayOfChannels;
+    p_stCurrentFrame3d = &h_Current3dData->stFrame3d;
+
+    /* get the old hierarchy couples */
+    p_stOldCouples = h_Current3dData->p_stCurrentHieCouples;
+
+    fn_vUpdateFrame(p_stSuperObject, p_stCurrentFrame3d, p_stCurrentAnim, _uwFrameNumber);
+
+    p_stElt3d = p_stCurrentFrame3d->p_stArrayOfElts3d;
+    p_stNewCouples = p_stCurrentFrame3d->stHierarchy.d_stCouples;
+
+    if (hChannelArray == NULL)
+    {
+        if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter))
+            GAM_fn_vSetEngineInFixMode();
+        fn_vInitCSOList(&hChannelArray, h_Current3dData->ulNumberOfChannels);
+        if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter))
+            GAM_fn_vSetEngineInLevelMode();
+        h_Current3dData->hArrayOfChannels = hChannelArray;
+        h_Current3dData->hFirstActiveChannel = NULL;
+    }
+
+    if (p_stOldCouples != p_stNewCouples)
+    {
+        unsigned int i;
+
+        bHieChanged = 1;
+        if (p_stOldCouples)
+        {
+            i = h_Current3dData->wCurrentHieNbCouples;
+            while (i--)
+            {
+                hChannelArray[p_stOldCouples->wChild].p_stFatherChannel = NULL;
+                p_stOldCouples++;
+            }
+        }
+
+        i = p_stCurrentFrame3d->stHierarchy.ulNbOfCouples;
+        h_Current3dData->p_stCurrentHieCouples = p_stNewCouples;
+        h_Current3dData->wCurrentHieNbCouples = (unsigned short)i;
+        while (i--)
+        {
+            hChannelArray[p_stNewCouples->wChild].p_stFatherChannel = hChannelArray + p_stNewCouples->wFather;
+            p_stNewCouples++;
+        }
+    }
+    else
+    {
+        bHieChanged = 0;
+    }
+
+    p_stStopElt3d = p_stElt3d + p_stCurrentAnim->ucMaxNumberOfElements;
+    if (p_stElt3d == p_stStopElt3d)
+    {
+        p_stNewChannel = NULL;
+    }
+    else
+    {
+        ulNextChannelNumber = p_stElt3d->ucChannelNumber;
+        p_stNewChannel = (ulNextChannelNumber == 0xFF) ? NULL : hChannelArray + ulNextChannelNumber;
+    }
+
+    p_stLastFrameChannel = h_Current3dData->hFirstActiveChannel;
+    p_stLastFrameChannelForLink = NULL;
+
+    while (p_stNewChannel || p_stLastFrameChannel)
+    {
+        if (p_stNewChannel == p_stLastFrameChannel)
+        {
+            if (bHieChanged)
+            {
+                if (p_stLastFrameChannel->p_stFatherChannel)
+                {
+                    if (p_stLastFrameChannel->p_stFatherChannel->hSupObject == NULL)
+                    {
+                        p_stLastFrameChannel->p_stFatherChannel->hSupObject = PLA_fn_hFindNextFreeSupObj();
+                    }
+                    PLA_fn_vSuperObjectAddTail(p_stLastFrameChannel->p_stFatherChannel->hSupObject, p_stLastFrameChannel->hSupObject);
+                }
+                else
+                {
+                    PLA_fn_vSuperObjectAddTail(p_stSuperObject, p_stLastFrameChannel->hSupObject);
+                }
+            }
+            p_stLastFrameChannelForLink = p_stLastFrameChannel;
+            p_stLastFrameChannel = p_stLastFrameChannel->p_stNextActiveChannel;
+            p_stElt3d++;
+            if (p_stElt3d == p_stStopElt3d)
+            {
+                p_stNewChannel = NULL;
+            }
+            else
+            {
+                ulNextChannelNumber = p_stElt3d->ucChannelNumber;
+                p_stNewChannel = (ulNextChannelNumber == 0xFF) ? NULL : hChannelArray + ulNextChannelNumber;
+            }
+        }
+        else if (p_stLastFrameChannel == NULL || (p_stNewChannel != NULL && p_stLastFrameChannel > p_stNewChannel))
+        {
+            if (p_stNewChannel->hSupObject == NULL)
+            {
+                p_stNewChannel->hSupObject = PLA_fn_hFindNextFreeSupObj();
+            }
+            if (p_stNewChannel->p_stFatherChannel)
+            {
+                if (p_stNewChannel->p_stFatherChannel->hSupObject == NULL)
+                {
+                    p_stNewChannel->p_stFatherChannel->hSupObject = PLA_fn_hFindNextFreeSupObj();
+                }
+                PLA_fn_vSuperObjectAddTail(p_stNewChannel->p_stFatherChannel->hSupObject, p_stNewChannel->hSupObject);
+            }
+            else
+            {
+                PLA_fn_vSuperObjectAddTail(p_stSuperObject, p_stNewChannel->hSupObject);
+            }
+            if (p_stLastFrameChannelForLink)
+            {
+                p_stNewChannel->p_stNextActiveChannel = p_stLastFrameChannelForLink->p_stNextActiveChannel;
+                p_stLastFrameChannelForLink->p_stNextActiveChannel = p_stNewChannel;
+            }
+            else
+            {
+                p_stNewChannel->p_stNextActiveChannel = h_Current3dData->hFirstActiveChannel;
+                h_Current3dData->hFirstActiveChannel = p_stNewChannel;
+            }
+            p_stLastFrameChannelForLink = p_stNewChannel;
+            p_stElt3d++;
+            if (p_stElt3d == p_stStopElt3d)
+            {
+                p_stNewChannel = NULL;
+            }
+            else
+            {
+                ulNextChannelNumber = p_stElt3d->ucChannelNumber;
+                p_stNewChannel = (ulNextChannelNumber == 0xFF) ? NULL : hChannelArray + ulNextChannelNumber;
+            }
+        }
+        else if (p_stNewChannel == NULL || p_stLastFrameChannel < p_stNewChannel)
+        {
+            if (p_stLastFrameChannel->hZoomSupObject)
+            {
+                PLA_M_vIsolateSupObj(p_stLastFrameChannel->hZoomSupObject)
+                PLA_fn_vReleaseSupObjInHeap(p_stLastFrameChannel->hZoomSupObject);
+                p_stLastFrameChannel->hZoomSupObject = NULL;
+            }
+            PLA_M_vIsolateSupObj(p_stLastFrameChannel->hSupObject)
+            PLA_fn_vReleaseSupObjInHeap(p_stLastFrameChannel->hSupObject);
+            p_stLastFrameChannel->hSupObject = NULL;
+            if (p_stLastFrameChannelForLink)
+            {
+                p_stLastFrameChannelForLink->p_stNextActiveChannel = p_stLastFrameChannel->p_stNextActiveChannel;
+            }
+            else
+            {
+                h_Current3dData->hFirstActiveChannel = p_stLastFrameChannel->p_stNextActiveChannel;
+            }
+            p_stLastFrameChannel = p_stLastFrameChannel->p_stNextActiveChannel;
+        }
+    }
+
+    p_stElt3d = p_stCurrentFrame3d->p_stArrayOfElts3d;
+    p_stStopElt3d = p_stElt3d + p_stCurrentAnim->ucMaxNumberOfElements;
+    for (; p_stElt3d != p_stStopElt3d; p_stElt3d++)
+    {
+        p_stElt3d->ucAnimLevel = 0;
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\PlayAnim.c lines 2291–2361 */

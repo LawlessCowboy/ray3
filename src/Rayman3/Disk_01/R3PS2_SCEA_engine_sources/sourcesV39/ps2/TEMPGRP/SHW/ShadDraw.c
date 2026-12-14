@@ -914,30 +914,17 @@ void GEO_vSetVisualMaterialOfIndexedTriangles(GEO_tdstGeometricObject_* hObject,
 unsigned char HIE_fn_bLoadIdentity(void);
 float GLI_vGetGlobalAlpha(void);
 float GEO_xGetZFarTransparencyLevel(void);
+/* MTH real multiply: keeps the call result as the first mul.s operand. */
+inline float MTH_M_xMul(float _xA, float _xB) { return _xA * _xB; }
 void GLI_vSetGlobalAlpha(float Alpha);
 void GLI_fn_vApplyChangesToObjectVerticesAndUvs(GEO_tdstGeometricObject_* _p_stObj);
 void GLI_SendShadowElementToViewport(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeometricObject_* p_stObj, int lDrawModeMask);
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SHW\ShadDraw.c lines 527–527 */
-/* addr: 0x0031dde0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 527
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void SHW_fn_vGlobalInitShadowCounter(void)
 {
     g_xIndexOfShadow = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SHW\ShadDraw.c lines 543–543 */
-/* addr: 0x0031ddd0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 543
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SHW_fn_vInitShadowCounter(void)
 {
     g_xIndexOfShadow = 0;
@@ -946,55 +933,13 @@ void SHW_fn_vInitShadowCounter(void)
 /* Retail reads the draw mask from a3 and the shadow object from t0: the debug
  * definition drops an unreferenced third parameter. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SHW\ShadDraw.c lines 559–648 */
-/* addr: 0x0031dc40  size: 392 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 559
- *   +0x0004 -> line 565
- *   +0x0008 -> line 559
- *   +0x000c -> line 565
- *   +0x0010 -> line 559
- *   +0x0038 -> line 565
- *   +0x003c -> line 559
- *   +0x0040 -> line 564
- *   +0x0044 -> line 565
- *   +0x0048 -> line 564
- *   +0x004c -> line 565
- *   +0x0054 -> line 564
- *   +0x005c -> line 565
- *   +0x0068 -> line 567
- *   +0x0070 -> line 573
- *   +0x0088 -> line 575
- *   +0x0090 -> line 576
- *   +0x00a4 -> line 582
- *   +0x00a8 -> line 584
- *   +0x00ac -> line 582
- *   +0x00b0 -> line 585
- *   +0x00b8 -> line 587
- *   +0x00c8 -> line 592
- *   +0x00cc -> line 594
- *   +0x00d4 -> line 595
- *   +0x00e0 -> line 597
- *   +0x00e8 -> line 601
- *   +0x00f0 -> line 602
- *   +0x0100 -> line 603
- *   +0x0104 -> line 607
- *   +0x0108 -> line 622
- *   +0x0110 -> line 625
- *   +0x0120 -> line 644
- *   +0x0128 -> line 645
- *   +0x0130 -> line 647
- *   +0x0160 -> line 648
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SHW_fn_vSentToViewPort(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hHandleOfCharacter, void* _p_vUnused, int _lSectorDrawmask, GEO_tdstGeometricObject_* _hHandleOfGeometricShadowObject)
 {
-    unsigned char bTransparenceSetting;
-    int lAdditionnalDrawMask;
+    GLI_tdstMaterial_* hShadowMaterial;
     float fGlobalAlphaTemp;
     float fTransparenceLevel;
-    GLI_tdstMaterial_* hShadowMaterial;
+    int lAdditionnalDrawMask;
+    unsigned char bTransparenceSetting;
 
     bTransparenceSetting = 0;
     lAdditionnalDrawMask = 0;
@@ -1006,7 +951,7 @@ void SHW_fn_vSentToViewPort(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuper
     {
         fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
         fTransparenceLevel = _hHandleOfCharacter->fTransparenceLevel;
-        GLI_vSetGlobalAlpha(fTransparenceLevel * GEO_xGetZFarTransparencyLevel());
+        GLI_vSetGlobalAlpha(MTH_M_xMul(GEO_xGetZFarTransparencyLevel(), fTransparenceLevel));
         bTransparenceSetting = 1;
         _lSectorDrawmask &= 0xFFFBFFF7;
     }
@@ -1035,21 +980,6 @@ void SHW_fn_vSentToViewPort(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuper
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SHW\ShadDraw.c lines 684–695 */
-/* addr: 0x0031dbf0  size: 80 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 685
- *   +0x0008 -> line 684
- *   +0x0010 -> line 685
- *   +0x0018 -> line 687
- *   +0x0024 -> line 690
- *   +0x0030 -> line 692
- *   +0x0034 -> line 693
- *   +0x0044 -> line 694
- *   +0x0048 -> line 695
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char SHW_bDidCharacterHaveAShadowLastFrame(HIE_tdstSuperObject_* _hHandleOfCharacter)
 {
     int i;
@@ -1063,21 +993,6 @@ unsigned char SHW_bDidCharacterHaveAShadowLastFrame(HIE_tdstSuperObject_* _hHand
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SHW\ShadDraw.c lines 717–773 */
-/* addr: 0x0031db50  size: 148 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 717
- *   +0x0028 -> line 727
- *   +0x0038 -> line 736
- *   +0x0040 -> line 740
- *   +0x004c -> line 742
- *   +0x0054 -> line 747
- *   +0x0058 -> line 757
- *   +0x006c -> line 763
- *   +0x0074 -> line 773
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SHW_fn_vDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hHandleOfCharacter, HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask)
 {
     short xLevelOfQualityOfShadows;
@@ -1092,264 +1007,304 @@ void SHW_fn_vDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObje
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SHW\ShadDraw.c lines 802–1214 */
-/* addr: 0x0031d090  size: 2740 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 802
- *   +0x0004 -> line 844
- *   +0x0008 -> line 802
- *   +0x005c -> line 812
- *   +0x0060 -> line 821
- *   +0x006c -> line 844
- *   +0x0080 -> line 850
- *   +0x0088 -> line 853
- *   +0x0090 -> line 852
- *   +0x0098 -> line 853
- *   +0x00a0 -> line 855
- *   +0x00b0 -> line 858
- *   +0x00b4 -> line 859
- *   +0x00b8 -> line 858
- *   +0x00bc -> line 859
- *   +0x00e0 -> line 861
- *   +0x00ec -> line 863
- *   +0x00f0 -> line 864
- *   +0x00fc -> line 865
- *   +0x0100 -> line 868
- *   +0x0134 -> line 871
- *   +0x013c -> line 874
- *   +0x0178 -> line 879
- *   +0x0180 -> line 882
- *   +0x018c -> line 902
- *   +0x0190 -> line 901
- *   +0x0194 -> line 902
- *   +0x01a0 -> line 921
- *   +0x01b4 -> line 931
- *   +0x01b8 -> line 922
- *   +0x01c4 -> line 932
- *   +0x01c8 -> line 922
- *   +0x01cc -> line 931
- *   +0x01d0 -> line 922
- *   +0x01d4 -> line 932
- *   +0x01d8 -> line 925
- *   +0x01dc -> line 940
- *   +0x01e0 -> line 931
- *   +0x01e4 -> line 909
- *   +0x01e8 -> line 925
- *   +0x01ec -> line 938
- *   +0x01f0 -> line 931
- *   +0x01f4 -> line 938
- *   +0x01f8 -> line 931
- *   +0x01fc -> line 938
- *   +0x0200 -> line 932
- *   +0x0204 -> line 926
- *   +0x0228 -> line 931
- *   +0x022c -> line 938
- *   +0x0230 -> line 932
- *   +0x0234 -> line 938
- *   +0x0238 -> line 934
- *   +0x0240 -> line 938
- *   +0x0244 -> line 934
- *   +0x0248 -> line 935
- *   +0x024c -> line 934
- *   +0x0250 -> line 938
- *   +0x0258 -> line 940
- *   +0x0264 -> line 943
- *   +0x0268 -> line 946
- *   +0x026c -> line 947
- *   +0x027c -> line 951
- *   +0x02b4 -> line 954
- *   +0x02dc -> line 957
- *   +0x0300 -> line 960
- *   +0x0308 -> line 964
- *   +0x0318 -> line 966
- *   +0x031c -> line 967
- *   +0x0324 -> line 969
- *   +0x035c -> line 972
- *   +0x0384 -> line 975
- *   +0x03ac -> line 978
- *   +0x03b0 -> line 979
- *   +0x03c0 -> line 982
- *   +0x03c8 -> line 984
- *   +0x03f0 -> line 986
- *   +0x0418 -> line 992
- *   +0x041c -> line 993
- *   +0x042c -> line 1000
- *   +0x0430 -> line 1004
- *   +0x0434 -> line 1001
- *   +0x0438 -> line 1004
- *   +0x0440 -> line 1005
- *   +0x044c -> line 1006
- *   +0x046c -> line 1009
- *   +0x0480 -> line 1012
- *   +0x0484 -> line 1013
- *   +0x04bc -> line 1016
- *   +0x04e4 -> line 1019
- *   +0x050c -> line 1021
- *   +0x0510 -> line 1022
- *   +0x051c -> line 1023
- *   +0x0520 -> line 1024
- *   +0x0530 -> line 1027
- *   +0x0538 -> line 1028
- *   +0x0548 -> line 1033
- *   +0x0570 -> line 1036
- *   +0x0598 -> line 1038
- *   +0x05a4 -> line 1039
- *   +0x05a8 -> line 1082
- *   +0x05d0 -> line 1098
- *   +0x05d4 -> line 1100
- *   +0x05d8 -> line 1098
- *   +0x05dc -> line 1100
- *   +0x05e4 -> line 1098
- *   +0x05f0 -> line 1100
- *   +0x05f8 -> line 1103
- *   +0x05fc -> line 1105
- *   +0x0600 -> line 1103
- *   +0x0604 -> line 1105
- *   +0x0644 -> line 1108
- *   +0x0650 -> line 1109
- *   +0x0654 -> line 1111
- *   +0x06c0 -> line 1113
- *   +0x06c4 -> line 1123
- *   +0x06c8 -> line 1113
- *   +0x06cc -> line 1118
- *   +0x06d0 -> line 1120
- *   +0x06d4 -> line 1113
- *   +0x0700 -> line 1123
- *   +0x0704 -> line 1113
- *   +0x0708 -> line 1115
- *   +0x070c -> line 1116
- *   +0x0710 -> line 1118
- *   +0x0714 -> line 1119
- *   +0x0718 -> line 1120
- *   +0x071c -> line 1123
- *   +0x076c -> line 1129
- *   +0x0770 -> line 1132
- *   +0x0774 -> line 1129
- *   +0x0778 -> line 1132
- *   +0x0780 -> line 1129
- *   +0x078c -> line 1132
- *   +0x07a0 -> line 1134
- *   +0x07a8 -> line 1137
- *   +0x07b4 -> line 1141
- *   +0x07b8 -> line 1140
- *   +0x07bc -> line 1142
- *   +0x07c0 -> line 1155
- *   +0x07cc -> line 1137
- *   +0x07e4 -> line 1140
- *   +0x07e8 -> line 1141
- *   +0x07f0 -> line 1140
- *   +0x07f8 -> line 1141
- *   +0x0800 -> line 1142
- *   +0x0804 -> line 1141
- *   +0x0808 -> line 1142
- *   +0x0834 -> line 1155
- *   +0x083c -> line 1156
- *   +0x0840 -> line 1157
- *   +0x0844 -> line 1158
- *   +0x085c -> line 1161
- *   +0x0860 -> line 1168
- *   +0x0864 -> line 1161
- *   +0x0868 -> line 1168
- *   +0x086c -> line 1161
- *   +0x0870 -> line 1168
- *   +0x0874 -> line 1161
- *   +0x087c -> line 1164
- *   +0x0880 -> line 1161
- *   +0x088c -> line 1164
- *   +0x0890 -> line 1161
- *   +0x0894 -> line 1164
- *   +0x0898 -> line 1165
- *   +0x089c -> line 1161
- *   +0x08a0 -> line 1165
- *   +0x08a8 -> line 1166
- *   +0x08b0 -> line 1168
- *   +0x08b8 -> line 1169
- *   +0x08bc -> line 1171
- *   +0x08c0 -> line 1169
- *   +0x08c4 -> line 1171
- *   +0x08c8 -> line 1170
- *   +0x08cc -> line 1171
- *   +0x08d8 -> line 1175
- *   +0x08dc -> line 1176
- *   +0x08e0 -> line 1175
- *   +0x08e4 -> line 1179
- *   +0x08f0 -> line 1176
- *   +0x08f4 -> line 1175
- *   +0x08fc -> line 1176
- *   +0x0904 -> line 1177
- *   +0x0908 -> line 1176
- *   +0x090c -> line 1177
- *   +0x0938 -> line 1179
- *   +0x0940 -> line 1180
- *   +0x0944 -> line 1182
- *   +0x0948 -> line 1180
- *   +0x094c -> line 1182
- *   +0x0960 -> line 1187
- *   +0x0964 -> line 1191
- *   +0x0970 -> line 1187
- *   +0x0978 -> line 1188
- *   +0x0984 -> line 1189
- *   +0x098c -> line 1191
- *   +0x0994 -> line 1192
- *   +0x0998 -> line 1193
- *   +0x09a0 -> line 1194
- *   +0x09b4 -> line 1198
- *   +0x09d0 -> line 1199
- *   +0x09ec -> line 1200
- *   +0x0a08 -> line 1201
- *   +0x0a24 -> line 1206
- *   +0x0a28 -> line 1202
- *   +0x0a2c -> line 1206
- *   +0x0a30 -> line 1204
- *   +0x0a34 -> line 1206
- *   +0x0a40 -> line 1202
- *   +0x0a44 -> line 1204
- *   +0x0a4c -> line 1206
- *   +0x0a54 -> line 1210
- *   +0x0a60 -> line 1213
- *   +0x0a64 -> line 1214
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hHandleOfCharacter, HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask)
+struct GEO_tdstElementIndexedTriangles_ {
+    GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
+    short xNbFaces; /* +0x4 */
+};
+typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
+
+unsigned char HIE_bIntersectSegmentWithFirstSuperObject(MTH3D_tdstVector_* _p_stVertexA, MTH3D_tdstVector_* _p_stVectAB, HIE_tdstSuperObject_* hSprObj, MTH3D_tdstVector_* _p_stHit, MTH3D_tdstVector_* _p_stNormal, HIE_tdstSuperObject_** _p_hSprObjHit, GMT_tdstCollideMaterial_** _p_hColMat);
+unsigned char INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, float* _p_xT);
+void SECT_fn_vGetMaxPointInBorder(SECT_tdstSector_* _hSector, MTH3D_tdstVector_* _p_stMaxPoint);
+void MAT_fn_vGetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecI, MTH3D_tdstVector_* _p_stVecJ, MTH3D_tdstVector_* _p_stVecK);
+void GEO_vSetPointOfObject(GEO_tdstGeometricObject_* hObject, MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint);
+void GEO_vSetUVOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfUV, ACP_tdst2DUVValues_* p_stUV);
+void GEO_vSetFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short xPoint1, short xPoint2, short xPoint3);
+void GEO_vSetIndexedUVOfFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short xUV1, short xUV2, short xUV3);
+
+/* abs.s, the accumulator norm and sqrt.s have no C form under the baseline. */
+inline float SHW_xAbs(float _x) { float _r; asm { abs.s _r, _x } return _r; }
+inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
 {
+    float xSqr;
     float xNorm;
-    float xInvGlobalNormalxZ;
-    float xBY;
-    float xBX;
-    float xAY;
-    float xAX;
-    ACP_tdst2DUVValues_ stUV;
-    MTH3D_tdstVector_ stCharacterRotation;
-    MTH3D_tdstVector_ stPointOfShadowRectangle;
-    SECT_tdstSector_* hSectorObject;
-    MTH3D_tdstVector_ stMax;
-    MTH3D_tdstVector_ stMin;
-    int bFound;
-    int i;
-    SECT_tdstListOfSOSectorsInActivityInteraction_* hInteractionElement;
-    SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionElement;
-    SECT_tdstListOfSOCharacters_* hCharacterList;
-    HIE_tdstSuperObject_* hTest;
-    GEO_tdstGeometricObject_* hHandleOfGeometricShadowObject;
-    float xScaleY;
-    float xScaleX;
-    float xCoefAltitude;
-    MTH3D_tdstVector_ stPickedPoint;
-    MTH3D_tdstVector_ stVertexAB;
-    MTH3D_tdstVector_ stStartPicking;
-    MTH3D_tdstVector_ stGlobalNormalOfPickedFace;
-    /* TODO: decompile from asm/... */
+    asm { mula.s xX, xX }
+    asm { madda.s xY, xY }
+    asm { madd.s xSqr, xZ, xZ }
+    asm { sqrt.s xNorm, xSqr }
+    return xNorm;
+}
+#define MTH3D_M_vNormalizeVector(p_stVector) \
+    { \
+        float xNorm = MTH3D_M_xNorm3((p_stVector)->xX, (p_stVector)->xY, (p_stVector)->xZ); \
+        if (xNorm != 0.0f) \
+        { \
+            float xInv = 1.0f / xNorm; \
+            (p_stVector)->xX = xInv * (p_stVector)->xX; \
+            (p_stVector)->xY = xInv * (p_stVector)->xY; \
+            (p_stVector)->xZ = xInv * (p_stVector)->xZ; \
+        } \
+    }
+inline float SHW_fn_xComputeZofShadowPoint(MTH3D_tdstVector_* _p_stPickedPoint, MTH3D_tdstVector_* _p_stGlobalNormalOfPickedFace, float _xInvGlobalNormalxZ, float _xOffsetX, float _xOffsetY)
+{
+    return _p_stPickedPoint->xZ - _xInvGlobalNormalxZ * (_p_stGlobalNormalOfPickedFace->xX * (_xOffsetX - _p_stPickedPoint->xX) + _p_stGlobalNormalOfPickedFace->xY * (_xOffsetY - _p_stPickedPoint->xY));
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SHW\ShadDraw.c lines 181–182 */
-/* addr: 0x0031d070  size: 28 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 181
- *   +0x0014 -> line 182
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hHandleOfCharacter, HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask)
+{
+    MTH3D_tdstVector_ stGlobalNormalOfPickedFace;
+    MTH3D_tdstVector_ stStartPicking;
+    MTH3D_tdstVector_ stVertexAB;
+    MTH3D_tdstVector_ stPickedPoint;
+    float xCoefAltitude;
+    float xScaleX;
+    float xScaleY;
+    GEO_tdstGeometricObject_* hHandleOfGeometricShadowObject;
+    HIE_tdstSuperObject_* hTest;
+    MAT_tdstTransformation_* hGlobalMatrixOfCharacter;
+    int xLevelOfQualityOfShadows;
+    unsigned char bNoShadowMaterial;
+
+    hTest = NULL;
+    xLevelOfQualityOfShadows = _hHandleOfCharacter->hLinkedObject.p_stCharacter->h_3dData->xShadowQuality;
+
+    bNoShadowMaterial = (_hHandleOfCharacter->hLinkedObject.p_stCharacter->h_3dData->p_stShadowVisualMaterial == NULL);
+    if (bNoShadowMaterial == 1)
+        return;
+
+    if (!bNoShadowMaterial)
+    {
+        int i;
+        i = 0;
+        while (i < g_xIndexOfShadow)
+        {
+            if ((HIE_tdstSuperObject_*)p_hHandleOfShadowedSuperObject[i] == _hHandleOfCharacter)
+            {
+                SHW_g_bCurrentlyDrawingShadow = 1;
+                SHW_fn_vSentToViewPort(_p_stVpt, _hHandleOfCharacter, _hSprObjSector, _lSectorDrawmask, (GEO_tdstGeometricObject_*)g_p_hHandleOfGeometricShadowObject[i]);
+                SHW_g_bCurrentlyDrawingShadow = 0;
+                return;
+            }
+            i++;
+        }
+    }
+
+    if ((unsigned char)(_hHandleOfCharacter->ulFlags & 0x20) || !(unsigned char)((_hHandleOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0))
+        return;
+
+    if ((fn_ulStandardGameGetCustomBitsSO(_hHandleOfCharacter) & 0x200000) && (GEO_xGetZFarTransparencyLevel() == 0.0f))
+        return;
+
+    if (xLevelOfQualityOfShadows == 0)
+        return;
+    if (xLevelOfQualityOfShadows == 3)
+        return;
+
+    SHW_g_bCurrentlyDrawingShadow = 1;
+    if (g_xIndexOfShadow < 10)
+    {
+        SECT_tdstListOfSOCharacters_* hCharacterList;
+        SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionElement;
+        SECT_tdstListOfSOSectorsInActivityInteraction_* hInteractionElement;
+        HIE_tdstSuperObject_* hHandleOfFather;
+        int i;
+        int bFound = 0;
+
+        stGlobalNormalOfPickedFace.xX = 0.0f;
+        stGlobalNormalOfPickedFace.xY = 0.0f;
+        stGlobalNormalOfPickedFace.xZ = 0.0f;
+        stPickedPoint.xX = 0.0f;
+        stPickedPoint.xY = 0.0f;
+        stPickedPoint.xZ = 0.0f;
+
+        hGlobalMatrixOfCharacter = _hHandleOfCharacter->hGlobalMatrix;
+        ((unsigned int*)&stStartPicking)[0] = ((unsigned int*)&hGlobalMatrixOfCharacter->stTransformMatrix.stCol_3)[0];
+        ((unsigned int*)&stStartPicking)[1] = ((unsigned int*)&hGlobalMatrixOfCharacter->stTransformMatrix.stCol_3)[1];
+        ((unsigned int*)&stStartPicking)[2] = ((unsigned int*)&hGlobalMatrixOfCharacter->stTransformMatrix.stCol_3)[2];
+
+        hHandleOfGeometricShadowObject = (GEO_tdstGeometricObject_*)g_p_hHandleOfGeometricShadowObject[g_xIndexOfShadow];
+        p_hHandleOfShadowedSuperObject[g_xIndexOfShadow] = (int)_hHandleOfCharacter;
+
+        xScaleX = SHW_xAbs(_hHandleOfCharacter->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleX);
+        xScaleY = SHW_xAbs(_hHandleOfCharacter->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY);
+
+        stStartPicking.xZ = stStartPicking.xZ + 0.3f;
+        stVertexAB.xX = 0.0f;
+        stVertexAB.xY = 0.0f;
+        stVertexAB.xZ = -30.0f;
+
+        g_ulSpoMask = 0;
+
+        hHandleOfFather = _hHandleOfCharacter->hFatherDyn;
+        if (hHandleOfFather->ulTypeOfLinkedObject & 2)
+        {
+            if ((fn_ulStandardGameGetCustomBitsSO(hHandleOfFather) & 0x200) && (unsigned char)((hHandleOfFather->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0))
+            {
+                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hHandleOfFather, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+                {
+                    bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
+                }
+            }
+        }
+        else
+        {
+            for (i = 0, hCharacterList = _hSprObjSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacterList != NULL; hCharacterList = hCharacterList->hNextBrotherDyn, i++)
+            {
+                HIE_tdstSuperObject_* hCurrentPerso = hCharacterList->hPointerOfCharacter;
+                if (hCurrentPerso != _hHandleOfCharacter)
+                {
+                    if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200) && (unsigned char)((hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0))
+                    {
+                        if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+                        {
+                            bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
+                        }
+                    }
+                }
+            }
+
+            g_ulSpoMask = 0x80;
+            if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, _hSprObjSector, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+            {
+                bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
+            }
+
+            g_ulSpoMask = 0;
+            for (i = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt, hInteractionElement = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; hInteractionElement++, i--)
+            {
+                MTH3D_tdstVector_ stMin;
+                MTH3D_tdstVector_ stMax;
+                SECT_tdstSector_* hSectorObject;
+                HIE_tdstSuperObject_* hSector;
+
+                hSector = hInteractionElement->hPointerOfSectorSO;
+                hSectorObject = hSector->hLinkedObject.p_stSector;
+                SECT_fn_vGetMinPointInBorder(hSectorObject, &stMin);
+                SECT_fn_vGetMaxPointInBorder(hSectorObject, &stMax);
+                if (INT_fn_bDetectIntersectSegmentWithBox(&stStartPicking, &stVertexAB, &stMin, &stMax, NULL))
+                {
+                    for (hCharacterList = hSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacterList != NULL; hCharacterList = hCharacterList->hNextBrotherDyn)
+                    {
+                        HIE_tdstSuperObject_* hCurrentPerso = hCharacterList->hPointerOfCharacter;
+                        if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200) && (unsigned char)((hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0))
+                        {
+                            if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+                            {
+                                bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
+                            }
+                        }
+                    }
+                }
+            }
+
+            g_ulSpoMask = 0x80;
+            for (i = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.lNumberOfElementsOpt, hCollisionElement = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.hFirstElementOpt; i > 0; hCollisionElement++, i--)
+            {
+                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCollisionElement->hPointerOfSectorSO, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+                {
+                    bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
+                }
+            }
+        }
+
+        if (bFound && stGlobalNormalOfPickedFace.xZ > 0.5f)
+        {
+            MTH3D_tdstVector_ stPointOfShadowRectangle;
+            MTH3D_tdstVector_ stCharacterRotation;
+            MTH3D_tdstVector_ stDblPicked;
+            ACP_tdst2DUVValues_ stUV;
+            float xAX;
+            float xAY;
+            float xBX;
+            float xBY;
+            float xInvGlobalNormalxZ = 1.0f / stGlobalNormalOfPickedFace.xZ;
+
+            MAT_fn_vGetRotationVectors(hGlobalMatrixOfCharacter, &stCharacterRotation, &stPointOfShadowRectangle, &stPointOfShadowRectangle);
+            stCharacterRotation.xZ = 0.0f;
+            if ((SHW_xAbs(stCharacterRotation.xX) < 0.1f) && (SHW_xAbs(stCharacterRotation.xY) < 0.1f))
+            {
+                stCharacterRotation.xX = 0.70710677f;
+                stCharacterRotation.xY = 0.70710677f;
+            }
+            MTH3D_M_vNormalizeVector(&stCharacterRotation);
+
+            xCoefAltitude = 1.0f / (1.0f + 0.3f * (stStartPicking.xZ - stPickedPoint.xZ));
+
+            xScaleX = xScaleX * xCoefAltitude;
+            xScaleY = xScaleY * xCoefAltitude;
+
+            xAX = xScaleX * stCharacterRotation.xX;
+            xAY = xScaleY * stCharacterRotation.xX;
+            xBX = xScaleX * stCharacterRotation.xY;
+            xBY = xScaleY * stCharacterRotation.xY;
+
+            if (((g_cSinusEffectState == 1) && ((hTest->lDrawModeMask & 0x80000000) == 0)) ||
+                ((g_cSinusEffectState == 2) && (hTest->lDrawModeMask & 0x80000000)) ||
+                (g_cSinusEffectState == 3))
+            {
+                stPickedPoint.xZ = stPickedPoint.xZ + stSinEffectAmp.xY;
+                if (stStartPicking.xZ - stPickedPoint.xZ < 0.3f)
+                {
+                    stPickedPoint.xZ = stStartPicking.xZ - 0.3f;
+                }
+            }
+            stPickedPoint.xZ = stPickedPoint.xZ + 0.06f;
+
+            stPointOfShadowRectangle.xX = stPickedPoint.xX + (xAX - xBY);
+            stPointOfShadowRectangle.xY = stPickedPoint.xY + (xBX + xAY);
+            stPointOfShadowRectangle.xZ = SHW_fn_xComputeZofShadowPoint(&stPickedPoint, &stGlobalNormalOfPickedFace, xInvGlobalNormalxZ, stPointOfShadowRectangle.xX, stPointOfShadowRectangle.xY);
+
+            GEO_vSetPointOfObject(hHandleOfGeometricShadowObject, &stPointOfShadowRectangle, 0);
+            stUV.xU = 0.0f;
+            stUV.xV = 0.0f;
+            GEO_vSetUVOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 0, &stUV);
+
+            stDblPicked.xX = 2.0f * stPickedPoint.xX;
+            stDblPicked.xY = 2.0f * stPickedPoint.xY;
+            stDblPicked.xZ = 2.0f * stPickedPoint.xZ;
+
+            stPointOfShadowRectangle.xX = stDblPicked.xX - stPointOfShadowRectangle.xX;
+            stPointOfShadowRectangle.xY = stDblPicked.xY - stPointOfShadowRectangle.xY;
+            stPointOfShadowRectangle.xZ = stDblPicked.xZ - stPointOfShadowRectangle.xZ;
+
+            GEO_vSetPointOfObject(hHandleOfGeometricShadowObject, &stPointOfShadowRectangle, 2);
+            stUV.xU = 1.0f;
+            stUV.xV = 1.0f;
+            GEO_vSetUVOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 2, &stUV);
+
+            stPointOfShadowRectangle.xX = stPickedPoint.xX + (xAX + xBY);
+            stPointOfShadowRectangle.xY = stPickedPoint.xY + (xBX - xAY);
+            stPointOfShadowRectangle.xZ = SHW_fn_xComputeZofShadowPoint(&stPickedPoint, &stGlobalNormalOfPickedFace, xInvGlobalNormalxZ, stPointOfShadowRectangle.xX, stPointOfShadowRectangle.xY);
+
+            GEO_vSetPointOfObject(hHandleOfGeometricShadowObject, &stPointOfShadowRectangle, 1);
+            stUV.xU = 1.0f;
+            stUV.xV = 0.0f;
+            GEO_vSetUVOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 1, &stUV);
+
+            stPointOfShadowRectangle.xX = stDblPicked.xX - stPointOfShadowRectangle.xX;
+            stPointOfShadowRectangle.xY = stDblPicked.xY - stPointOfShadowRectangle.xY;
+            stPointOfShadowRectangle.xZ = stDblPicked.xZ - stPointOfShadowRectangle.xZ;
+
+            GEO_vSetPointOfObject(hHandleOfGeometricShadowObject, &stPointOfShadowRectangle, 3);
+            stUV.xU = 0.0f;
+            stUV.xV = 1.0f;
+            GEO_vSetUVOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 3, &stUV);
+
+            GEO_vSetFaceOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 0, 0, 3, 1);
+            GEO_vSetIndexedUVOfFaceOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 0, 0, 3, 1);
+            GEO_vSetFaceOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 1, 1, 3, 2);
+            GEO_vSetIndexedUVOfFaceOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 1, 1, 3, 2);
+            hHandleOfGeometricShadowObject->xNbPoints = 4;
+            (*(GEO_tdstElementIndexedTriangles_**)hHandleOfGeometricShadowObject->d_stListOfElements)->xNbFaces = 2;
+
+            SHW_fn_vSentToViewPort(_p_stVpt, _hHandleOfCharacter, _hSprObjSector, _lSectorDrawmask, hHandleOfGeometricShadowObject);
+
+            g_xIndexOfShadow++;
+        }
+    }
+    SHW_g_bCurrentlyDrawingShadow = 0;
+}
+
 void SECT_fn_vGetMinPointInBorder(SECT_tdstSector_* _hSector, MTH3D_tdstVector_* _p_stMinPoint)
 {
     *(unsigned int*)&_p_stMinPoint->xX = *(unsigned int*)&_hSector->stMinMaxPoints[0].xX;

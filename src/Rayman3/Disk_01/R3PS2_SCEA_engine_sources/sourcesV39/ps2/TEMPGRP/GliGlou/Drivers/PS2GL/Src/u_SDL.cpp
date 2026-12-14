@@ -4415,7 +4415,9 @@ void GLI_CreateBigRain(void)
    destination address first (known unsolved scheduling residual). */
 inline void PS2_M_vMulMatrixColumnsByVector(float* _vec, float (*_src)[4], float (*_dst)[4])
 {
-    asm volatile {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm volatile {
         lqc2 vf5, 0x0(_vec)
         lqc2 vf1, 0x0(_src)
         lqc2 vf2, 0x10(_src)
@@ -4430,6 +4432,7 @@ inline void PS2_M_vMulMatrixColumnsByVector(float* _vec, float (*_src)[4], float
         sqc2 vf3, 0x20(_dst)
         sqc2 vf4, 0x30(_dst)
     }
+asm { .set reorder }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 1726–1911 */
@@ -4608,7 +4611,7 @@ void GLI_vProcessBigRain(void)
     fX = gs_stCameraPosInGlobal.xX;
     fY = gs_stCameraPosInGlobal.xY;
 
-    fZ = (float)(lRainStep * (long)(gs_stCameraPosInGlobal.xZ / 60.0f));
+    fZ = (float)(lRainStep * (long)((float)gs_stCameraPosInGlobal.xZ / 60.0f));
     lX = lRainStep * (long)(fX / 60.0f);
     lY = lRainStep * (long)(fY / 60.0f);
 

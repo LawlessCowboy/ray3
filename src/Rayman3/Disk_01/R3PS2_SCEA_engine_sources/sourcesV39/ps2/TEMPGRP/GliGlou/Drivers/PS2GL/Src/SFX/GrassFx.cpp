@@ -1460,7 +1460,10 @@ extern "C" void GLI_vInitGLProjectionMatrix(void);
 
 inline void GrassFx_vMulMatrixByVector(float (*_pDst)[4], float* _pVec, float (*_pSrc)[4])
 {
+/* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
     PS2_M_vMulMatrixColumnsByVector(_pDst, _pVec, _pSrc);
+asm { .set reorder }
 }
 
 #pragma opt_loop_invariants off

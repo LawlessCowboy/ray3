@@ -662,7 +662,9 @@ inline void SCT_vMirApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
 
     p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
     *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
-    asm {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
         lqc2 vf3, 0x10(p_stMatrix)
@@ -676,6 +678,7 @@ inline void SCT_vMirApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
+asm { .set reorder }
     *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
 }
 
@@ -966,6 +969,8 @@ inline MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(HIE_tdstSuper
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline int SCT_lMirIdx(short n) { return n; }
+
 void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, short _hDevice, short _hViewport, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask)
 {
     HIE_tdstSuperObject_* hHandleOfMirror[6];
@@ -1046,7 +1051,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
         {
             if (GAM_MultiVP_fn_ucGetNumberOfPlayers() >= 2)
                 break;
-            *(unsigned char*)(i + (int)p_bIDrawTheMirror) = 1;
+            *(unsigned char*)(SCT_lMirIdx(i) + (int)p_bIDrawTheMirror) = 1;
             *(MAT_tdstTransformation_**)((int)p_hGlobalMatrixOfMirror + i * 4) = HIE_fn_hGetSuperObjectGlobalMatrix(*(HIE_tdstSuperObject_**)((int)hHandleOfMirror + i * 4));
             GEO_vGetPointOfObject(*(GEO_tdstGeometricObject_**)((int)p_hHandleOfGeometricMirror + i * 4), &stTempVectorForMultiplication, 0);
             SCT_vMirApplyOnVertex(&stPointOfMirror, *(MAT_tdstTransformation_**)((int)p_hGlobalMatrixOfMirror + i * 4), &stTempVectorForMultiplication);
@@ -1058,9 +1063,9 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
             stI.xY = _p_stAbsolutePositionOfCamera->xY - stPointOfMirror.xY;
             stI.xZ = _p_stAbsolutePositionOfCamera->xZ - stPointOfMirror.xZ;
             if (SCT_xMirDotProduct(&stI, &stNormalOfMirror) < 0.0f)
-                *(unsigned char*)(i + (int)p_bIDrawTheMirror) = 0;
+                *(unsigned char*)(SCT_lMirIdx(i) + (int)p_bIDrawTheMirror) = 0;
 
-            if (*(unsigned char*)(i + (int)p_bIDrawTheMirror))
+            if (*(unsigned char*)(SCT_lMirIdx(i) + (int)p_bIDrawTheMirror))
             {
                 OneWasDrawn = 1;
                 hPortalCamera = fn_hGetPortalCamera((*(HIE_tdstSuperObject_**)((int)hHandleOfMirror + i * 4))->hLinkedObject.p_stSuperObject);
@@ -1233,7 +1238,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                     SCT_g_ulDisplayingAgos = 0;
                 }
 
-                if (*(unsigned char*)(i + (int)p_bIDrawTheMirror))
+                if (*(unsigned char*)(SCT_lMirIdx(i) + (int)p_bIDrawTheMirror))
                 {
                     if (!((char*)(int)bRejected)[i])
                     {
@@ -1265,7 +1270,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
         {
             if (i == 0 && OneWasDrawn)
                 GLI_vProcessMirrorAfterEffect();
-            if (!*(char*)(i + (int)bRejected))
+            if (!*(char*)(SCT_lMirIdx(i) + (int)bRejected))
             {
                 bViewingInMirror = 1;
                 GLI_vWaterplaneDisable2DSinus();
@@ -1281,7 +1286,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                 GLI_DRV_SendAllTransparentEITs();
                 SCT_vMirClearCop0Register24();
                 GLI_vClearListOfLightInViewport(_p_stVpt);
-                if (HIE_g_lNbMatrixInStack) { HIE_g_lNbMatrixInStack--; g_p_stCurrentMatrix = HIE_g_hCurrentMatrix = HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack]; }
+                if (HIE_g_lNbMatrixInStack) { HIE_g_lNbMatrixInStack--; g_p_stCurrentMatrix = HIE_g_hCurrentMatrix = HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1]; }
                 bViewingInMirror = 0;
             }
         }

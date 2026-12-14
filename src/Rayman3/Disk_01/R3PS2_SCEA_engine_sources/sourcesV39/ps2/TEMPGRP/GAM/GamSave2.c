@@ -1772,6 +1772,8 @@ void SAV2_fn_vDeleteAllList(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma opt_lifetimes off
 void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam)
 {
     char* p_szString;
@@ -1865,6 +1867,8 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
         }
     }
 }
+#pragma pop
+
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 479–570 */
 /* addr: 0x0028bda0  size: 660 bytes */
@@ -2192,13 +2196,13 @@ void GAM_vAllocateSaveBloc(void)
  */
 unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
 {
-    unsigned char* pStartAddress;
-    signed char* pData;
-    unsigned char ucElementNumber;
-    unsigned char ucTempU8;
-    int i;
-    SAV2_tdstElement_* p_stElement;
     SAV2_MenuOptionHeader_* p;
+    SAV2_tdstElement_* p_stElement;
+    int i;
+    unsigned char ucTempU8;
+    unsigned char ucElementNumber;
+    signed char* pData;
+    unsigned char* pStartAddress;
 
     if (strlen(p_szSaveName) == 0)
         strcpy(p_szSaveName, "ODI");
@@ -3006,7 +3010,9 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
 
     VU0_fn_vWaitEndLoadVU0();
 
-    asm {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
         li t0, 2
         ctc2 t0, vi7
         ctc2 zero, vi6
@@ -3019,6 +3025,7 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
 
         vcallms 0
     }
+asm { .set reorder }
 
     ulIndex2 = 0;
     ulIndex3 = p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 + 1;
@@ -3057,12 +3064,15 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
         else
         {
             p = (int*)&p_stMyGlobalMatrix->stTransformMatrix;
-            asm {
+            /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
                 lqc2 vf10, 0x0(p)
                 lqc2 vf11, 0x10(p)
                 lqc2 vf12, 0x20(p)
                 lqc2 vf13, 0x30(p)
             }
+asm { .set reorder }
             p_stBorder = &p_stDeformationSetInfo->p_stBorderTable[ulIndex];
             pref2 = *(int*)&p_stDeformationSetInfo->p_stBorderTable[ulIndex + 1].stLinkNeutralOrientation;
             SPR_M_ul(0x40) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xX;
@@ -3089,7 +3099,9 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
 
             p_stChannel = &ChannelArray[p_stDeformation->d_stDeformationLinks[ulIndex2 + 1].wChannel2];
             p = (int*)&p_stChannel->hZoomSupObject;
-            asm {
+            /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
                 lw pref1, 0x0(p)
                 lui t0, 0x7000
                 lqc2 vf18, 0x40(t0)
@@ -3099,6 +3111,7 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
                 li t0, 1
                 ctc2 t0, vi6
             }
+asm { .set reorder }
             SPR_M_ul(0x1000 + ulIndex * 4) = 0xFFFFFFFF;
             ulIndex2++;
         }
@@ -3170,7 +3183,9 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
         asm {
             lw pref3, 0x20(p_stVectorInObject)
         }
-        asm {
+        /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
             lui t0, 0x7000
             lqc2 vf3, 0x0(t0)
             lqc2 vf2, 0x10(t0)
@@ -3179,6 +3194,7 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
             li t0, 1
             ctc2 t0, vi6
         }
+asm { .set reorder }
         f1 = SPR_M_ul(0x30);
         f2 = SPR_M_ul(0x34);
         f3 = SPR_M_ul(0x38);
@@ -3194,7 +3210,9 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
 
     if (pLastVectorToUpdate != NULL)
     {
-        asm {
+        /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
           wait3:
             cfc2 t0, vi6
             nop
@@ -3208,6 +3226,7 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
             sqc2 vf1, 0x20(t0)
             sync
         }
+asm { .set reorder }
         *(int*)&pLastVectorToUpdate->xX = SPR_M_ul(0x20);
         *(int*)&pLastVectorToUpdate->xY = SPR_M_ul(0x24);
         *(int*)&pLastVectorToUpdate->xZ = SPR_M_ul(0x28);

@@ -237,6 +237,7 @@ static inline void MAT_M_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTra
 
     p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
     *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    asm { .set noreorder }
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
@@ -251,6 +252,7 @@ static inline void MAT_M_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTra
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
+    asm { .set reorder }
     ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
 }
 
@@ -1296,8 +1298,8 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector_* p_stVe
     HIE_tdstSuperObject_* hChild;
     /* Block-scope redeclaration: MWCC does not inline a call made through it,
        so Push stays a jal here (as in retail) while HIE_fn_vRefreshHierarchy
-       still auto-inlines it.  The function is 6 rows from MATCH under 3.0.3
-       (lw of Vtmp.xX after the VU0 block scheduled late); 3.0.1 does not fold
+       still auto-inlines it.  Matches under 3.0.3 with the VU0 block pinned
+       by .set noreorder/reorder in MAT_M_vApplyOnVertex; 3.0.1 does not fold
        the inlined vertex copy into %lo of the statics. */
     extern void HIE_fn_vPushMatrix(HIE_tdstSuperObject_* _hSprObj);
 

@@ -4104,7 +4104,9 @@ inline void GLI_vClearCop0Register24Sync(void)
 inline void GLI_vMulMatrixByNegVect(float* pDst, float* pSrc)
 {
     float* pNeg = GLI_g_NegVect;
-    asm {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
         lqc2 $vf5, 0x0(pNeg)
         lqc2 $vf1, 0x0(pSrc)
         lqc2 $vf2, 0x10(pSrc)
@@ -4119,6 +4121,7 @@ inline void GLI_vMulMatrixByNegVect(float* pDst, float* pSrc)
         sqc2 $vf3, 0x20(pDst)
         sqc2 $vf4, 0x30(pDst)
     }
+asm { .set reorder }
 }
 void sceVu0ApplyMatrix(float* v0, float m[4][4], float* v1);
 void AE_SetTextureNoAlpha(int BufferID);
@@ -4694,6 +4697,8 @@ void GLIPS2_vMakeWaterEffect(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void GLIPS2_Water2D_DisplayClippedTriangle(float* Pos2D0, float* Pos2D1, float* Pos2D2, float* Pos2D0u, float* Pos2D1u, float* Pos2D2u, float* C0, float* C1, float* C2)
 {
     unsigned long* curtag;
@@ -4732,7 +4737,9 @@ void GLIPS2_Water2D_DisplayClippedTriangle(float* Pos2D0, float* Pos2D1, float* 
     }
     {
         float* pf = (float*)0x70000050;
-        asm {
+        /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
             lqc2 $vf4, 0x0(Pos2D0); lqc2 $vf5, 0x0(Pos2D1); lqc2 $vf6, 0x0(Pos2D2);
             lqc2 $vf1, 0x0(Pos2D0u); lqc2 $vf2, 0x0(Pos2D1u); lqc2 $vf3, 0x0(Pos2D2u);
             vmul.xyzw $vf4, $vf4, $vf15; vmul.xyzw $vf5, $vf5, $vf15; vmul.xyzw $vf6, $vf6, $vf15;
@@ -4741,6 +4748,7 @@ void GLIPS2_Water2D_DisplayClippedTriangle(float* Pos2D0, float* Pos2D1, float* 
             sqc2 $vf4, 0x0(pf); sqc2 $vf5, 0x10(pf); sqc2 $vf6, 0x20(pf);
             sqc2 $vf1, 0x30(pf); sqc2 $vf2, 0x40(pf); sqc2 $vf3, 0x50(pf)
         }
+asm { .set reorder }
     }
     {
         anon_1* pRGBA = (anon_1*)0x700000b0;
@@ -4771,6 +4779,7 @@ void GLIPS2_Water2D_DisplayClippedTriangle(float* Pos2D0, float* Pos2D1, float* 
         *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
     }
 }
+#pragma pop
 
 inline void GLIPS2_vStoreVF9(float* p) { asm { sqc2 $vf9, 0x0(p) } }
 inline void GLIPS2_vStoreVF12(float* p) { asm { sqc2 $vf12, 0x0(p) } }

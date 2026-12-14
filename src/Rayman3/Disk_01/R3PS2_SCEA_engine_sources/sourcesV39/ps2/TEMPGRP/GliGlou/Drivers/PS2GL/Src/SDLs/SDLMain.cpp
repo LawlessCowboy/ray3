@@ -2308,7 +2308,9 @@ extern "C" void PS2glTexParameteri(unsigned int target, unsigned int pname, int 
 /* VU0 column scaling: lqc2/sqc2/vmul have no C form (same helper as u_drawAGO2.c). */
 inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float (*_dst)[4])
 {
-    asm {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
         lqc2 vf5, 0x0(_vec)
         lqc2 vf1, 0x0(_src)
         lqc2 vf2, 0x10(_src)
@@ -2323,6 +2325,7 @@ inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float
         sqc2 vf3, 0x20(_dst)
         sqc2 vf4, 0x30(_dst)
     }
+asm { .set reorder }
 }
 
 extern "C" void GLI_DRV_vSetCommonGLRenderStates(void);

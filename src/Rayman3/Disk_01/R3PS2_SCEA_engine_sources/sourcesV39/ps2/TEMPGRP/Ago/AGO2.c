@@ -6450,33 +6450,120 @@ void AGO2_DisplayCylinder(AGO2_Part_* p)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern void GLI_vDrawWorldTwoTrianglesWithUVs(GLD_tdstViewportAttributes_* p_stViewport, float* p1, float* p2, float* p3, float* p4, float* p5, float* p6, float U1, float V1, float U2, float V2, float U3, float V3, float U4, float V4, GLI_tdstMaterial_* pMaterial);
+extern float fabsf(float x);
+
 void AGO2_DisplayAuraStorm(AGO2_Part_* p)
 {
-    int HalfSphere;
-    float* p_fCosTable;
-    float fi;
-    float basey;
-    float basex;
-    float time;
-    float s4;
-    float c4;
-    float s3;
-    float c3;
-    float s2;
-    float c2;
-    float s1;
-    float c1;
-    float anglez2;
-    float anglex2;
-    float anglez;
-    float anglex;
-    float radius;
-    unsigned int i;
-    MTH3D_tdstVector_ PMIDHIGH;
-    MTH3D_tdstVector_ PMID;
-    MTH3D_tdstVector_ P4;
     MTH3D_tdstVector_ P3;
-    /* TODO: decompile from asm/... */
+    MTH3D_tdstVector_ P4;
+    MTH3D_tdstVector_ PMID;
+    MTH3D_tdstVector_ PMIDHIGH;
+    MTH3D_tdstVector_ P1;
+    MTH3D_tdstVector_ P2;
+    unsigned int i;
+    float radius;
+    float anglex;
+    float anglez;
+    float anglex2;
+    float anglez2;
+    float c1;
+    float s1;
+    float c2;
+    float s2;
+    float c3;
+    float s3;
+    float c4;
+    float s4;
+    float time;
+    float basex;
+    float basey;
+    float basez;
+    float fi;
+    float* p_fCosTable;
+    int HalfSphere;
+
+    time = 0.1f * g_ffFrameTime;
+
+    fi = 0.0f;
+    p_fCosTable = AGO2_g_pfCosTable;
+
+    radius = 0.57735026f * p->Vector1.xX;
+
+    if (p->Vector1.xY != 0.0f)
+        HalfSphere = 1;
+    else
+        HalfSphere = 0;
+
+    basex = p->Position.xX;
+    basey = p->Position.xY;
+    basez = p->Position.xZ;
+
+    for (i = 0; i < 50; i++)
+    {
+        anglex = 0.9f * time + 0.1354f * fi;
+        anglez = 0.81112f * time + 0.2321f * fi;
+
+        anglex2 = anglex + 0.02f * p_fCosTable[(int)(81.48733f * (time + fi)) & 511];
+        anglez2 = anglez + 0.02f * p_fCosTable[((int)(81.48733f * (time + fi)) + 128) & 511];
+
+        anglex -= (float)(unsigned int)(int)anglex;
+        anglez -= (float)(unsigned int)(int)anglez;
+        anglex2 -= (float)(unsigned int)(int)anglex2;
+        anglez2 -= (float)(unsigned int)(int)anglez2;
+
+        anglex *= 6.283f;
+        anglez *= 6.283f;
+        anglex2 *= 6.283f;
+        anglez2 *= 6.283f;
+
+        c1 = p_fCosTable[(int)(81.48733f * anglex) & 511];
+        s1 = p_fCosTable[((int)(81.48733f * anglex) + 128) & 511];
+        c2 = p_fCosTable[(int)(81.48733f * anglez) & 511];
+        s2 = p_fCosTable[((int)(81.48733f * anglez) + 128) & 511];
+        c3 = p_fCosTable[(int)(81.48733f * anglex2) & 511];
+        s3 = p_fCosTable[((int)(81.48733f * anglex2) + 128) & 511];
+        c4 = p_fCosTable[(int)(81.48733f * anglez2) & 511];
+        s4 = p_fCosTable[((int)(81.48733f * anglez2) + 128) & 511];
+
+        P1.xX = radius * (s1 + c1 * c2 + c1 * s2);
+        P1.xY = radius * (c1 + -s1 * c2 - s1 * s2);
+        P1.xZ = radius * (-s2 + c2);
+
+        P2.xX = radius * (s3 + c3 * c4 + c3 * s4);
+        P2.xY = radius * (c3 + -s3 * c4 - s3 * s4);
+        P2.xZ = radius * (-s4 + c4);
+
+        if (HalfSphere)
+        {
+            P1.xZ = fabsf(P1.xZ);
+            P2.xZ = fabsf(P2.xZ);
+        }
+
+        P3.xX = basex + 10.0f * P1.xX;
+        P3.xY = basey + 10.0f * P1.xY;
+        P3.xZ = basez + 10.0f * P1.xZ;
+        P4.xX = basex + 10.0f * P2.xX;
+        P4.xY = basey + 10.0f * P2.xY;
+        P4.xZ = basez + 10.0f * P2.xZ;
+
+        PMID.xX = 0.5f * ((basex + P1.xX) + (basex + P2.xX));
+        PMID.xY = 0.5f * ((basey + P1.xY) + (basey + P2.xY));
+        PMID.xZ = 0.5f * ((basez + P1.xZ) + (basez + P2.xZ));
+
+        PMIDHIGH.xX = 0.5f * (P3.xX + P4.xX);
+        PMIDHIGH.xY = 0.5f * (P3.xY + P4.xY);
+        PMIDHIGH.xZ = 0.5f * (P3.xZ + P4.xZ);
+
+        anglex = 0.811f * time + p_fCosTable[(int)(81.48733f * (0.1354f * fi)) & 511];
+        anglex -= (float)(unsigned int)(int)anglex;
+        anglex *= 128.0f;
+        GLI_vSetGlobalAlpha(anglex);
+
+        GLI_vDrawWorldTwoTrianglesWithUVs((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, &P3.xX, &PMIDHIGH.xX, &PMID.xX, &PMIDHIGH.xX, &P4.xX, &PMID.xX, 0.0f, 1.0f, 0.5f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f, (GLI_tdstMaterial_*)p->pMaterial1);
+
+        fi += 1.0f;
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 4270–4270 */

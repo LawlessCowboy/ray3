@@ -4704,20 +4704,161 @@ void fn_DeleteCutPoint(LinkActorType_* p_link, unsigned char uiStart, unsigned c
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#define LNK_M_vNormalizeVector(_p) \
+    { \
+        float _xN; \
+        LNK_M_VECTOR_NORM_TO(_xN, *(_p)); \
+        if (_xN != 0.0f) \
+        { \
+            _xN = 1.0f / _xN; \
+            (_p)->xX = _xN * (_p)->xX; (_p)->xY = _xN * (_p)->xY; (_p)->xZ = _xN * (_p)->xZ; \
+        } \
+    }
+inline float LNK_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
+{
+    float _xR;
+    asm { mula.s _xA, _xB }
+    asm { msub.s _xR, _xC, _xD }
+    return _xR;
+}
+#define LNK_M_vCopyWords(_d, _s) { ((int*)(_d))[0] = ((int*)(_s))[0]; ((int*)(_d))[1] = ((int*)(_s))[1]; ((int*)(_d))[2] = ((int*)(_s))[2]; }
+#define LNK_M_vSubVect(_d, _a, _b) { (_d)->xX = (_a)->xX - (_b)->xX; (_d)->xY = (_a)->xY - (_b)->xY; (_d)->xZ = (_a)->xZ - (_b)->xZ; }
+#define LNK_M_vAddVect(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; }
+#define LNK_M_vMulScalarVect(_d, _s, _v) { (_d)->xX = (_s) * (_v)->xX; (_d)->xY = (_s) * (_v)->xY; (_d)->xZ = (_s) * (_v)->xZ; }
+#define LNK_M_vNegVect(_d, _v) { (_d)->xX = -(_v)->xX; (_d)->xY = -(_v)->xY; (_d)->xZ = -(_v)->xZ; }
+#define LNK_M_bIsNullVect(_v) ((_v)->xX == 0.0f && (_v)->xY == 0.0f && (_v)->xZ == 0.0f)
+#define LNK_M_vMiddleVect(_d, _a, _b) \
+    { \
+        (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; \
+        (_d)->xX = 0.5f * (_d)->xX; (_d)->xY = 0.5f * (_d)->xY; (_d)->xZ = 0.5f * (_d)->xZ; \
+    }
+#define LNK_M_vCrossProductVect(_d, _a, _b) \
+    { \
+        if ((_d) == (_a) || (_d) == (_b)) \
+        { \
+            VectTmp.xX = LNK_xMulSubMul((_a)->xY, (_b)->xZ, (_a)->xZ, (_b)->xY); \
+            VectTmp.xY = LNK_xMulSubMul((_a)->xZ, (_b)->xX, (_a)->xX, (_b)->xZ); \
+            VectTmp.xZ = LNK_xMulSubMul((_a)->xX, (_b)->xY, (_a)->xY, (_b)->xX); \
+            LNK_M_vCopyWords(_d, &VectTmp); \
+        } \
+        else \
+        { \
+            (_d)->xX = LNK_xMulSubMul((_a)->xY, (_b)->xZ, (_a)->xZ, (_b)->xY); \
+            (_d)->xY = LNK_xMulSubMul((_a)->xZ, (_b)->xX, (_a)->xX, (_b)->xZ); \
+            (_d)->xZ = LNK_xMulSubMul((_a)->xX, (_b)->xY, (_a)->xY, (_b)->xX); \
+        } \
+    }
+#define LNK_M_vNormalizeVect(_d, _s) \
+    { \
+        xNorm = LNK_xNorm3f((_s)->xX, (_s)->xY, (_s)->xZ); \
+        if (xNorm != 0.0f) \
+        { \
+            xNorm = 1.0f / xNorm; \
+            LNK_M_vMulScalarVect(_d, xNorm, _s); \
+        } \
+        else \
+            *(_d) = *(_s); \
+    }
+#define LNK_M_vRayCast(_p_link, _p_vPoint, _p_vDirection, _ulMode) \
+    { \
+        LNK_M_vCopyWords(&g_stCollideParameterPoint, _p_vPoint); \
+        LNK_M_vCopyWords(&g_stCollideParameterVector, _p_vDirection); \
+        g_ulMode = (_ulMode); \
+        g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount; \
+        g_hSuperObjectHit = 0; \
+        fn_vComputeCollideResult((_p_link)->p_LinkSPO); \
+    }
+
 void fn_CheckNewCutPoint(LinkActorType_* p_link, unsigned short k)
 {
-    float xNorm;
-    MTH3D_tdstVector_ VectTmp;
-    MTH3D_tdstVector_ p_stMovePoint;
-    MTH3D_tdstVector_ p_stNormalMid;
-    MTH3D_tdstVector_ p_stPointMid;
-    MTH3D_tdstVector_ p_stNormal2;
-    MTH3D_tdstVector_ p_stNormal1;
-    MTH3D_tdstVector_ p_stCollidedPoint2;
-    MTH3D_tdstVector_ p_stCollidedPoint1;
-    MTH3D_tdstVector_ p_Direction;
     MTH3D_tdstVector_* p_stPoint;
-    /* TODO: decompile from asm/... */
+    MTH3D_tdstVector_ p_Direction;
+    MTH3D_tdstVector_ p_stCollidedPoint1;
+    MTH3D_tdstVector_ p_stCollidedPoint2;
+    MTH3D_tdstVector_ p_stNormal1;
+    MTH3D_tdstVector_ p_stNormal2;
+    MTH3D_tdstVector_ p_stPointMid;
+    MTH3D_tdstVector_ p_stNormalMid;
+    MTH3D_tdstVector_ p_stMovePoint;
+    MTH3D_tdstVector_ VectTmp;
+    float xNorm;
+
+    p_stPoint = &p_link->a_Cutpoint[k].Position;
+    LNK_M_vSubVect(&p_Direction, &p_link->a_Cutpoint[k + 1].Position, p_stPoint);
+
+    LNK_M_vRayCast(p_link, p_stPoint, &p_Direction, 2);
+
+    if (!LNK_M_bIsNullVect(&g_stCollideResultPoint) && g_hSuperObjectHit != (int)p_link->p_RefFish && g_hSuperObjectHit != (int)p_link->p_RefFisher)
+    {
+        if (p_link->bStraightLink)
+        {
+            AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 4.0f);
+            p_link->State = LS_Destroying;
+            fn_StateConstructor(p_link);
+
+            return;
+        }
+
+        LNK_M_vCopyWords(&p_stCollidedPoint1, &g_stCollideResultPoint);
+        LNK_M_vCopyWords(&p_stNormal1, &g_stCollideResultVector);
+
+        p_stPoint = &p_link->a_Cutpoint[k + 1].Position;
+        LNK_M_vSubVect(&p_Direction, &p_link->a_Cutpoint[k].Position, p_stPoint);
+
+        LNK_M_vRayCast(p_link, p_stPoint, &p_Direction, 2);
+
+        if (LNK_M_bIsNullVect(&g_stCollideResultPoint))
+        {
+            LNK_M_vMulScalarVect(&p_stNormal1, p_link->xRay, &p_stNormal1);
+            LNK_M_vAddVect(&p_stCollidedPoint1, &p_stCollidedPoint1, &p_stNormal1);
+
+            fn_InsertCutPoint(p_link, &p_stCollidedPoint1, &p_stNormal1, &vNullVector, k + 1);
+        }
+        else
+        {
+            LNK_M_vCopyWords(&p_stCollidedPoint2, &g_stCollideResultPoint);
+            LNK_M_vCopyWords(&p_stNormal2, &g_stCollideResultVector);
+
+            LNK_M_vCrossProductVect(&p_stMovePoint, &p_stNormal1, &p_stNormal2);
+            if (!LNK_M_bIsNullVect(&p_stMovePoint))
+                LNK_M_vNormalizeVect(&p_stMovePoint, &p_stMovePoint);
+
+            LNK_M_vMiddleVect(&p_stPointMid, &p_stCollidedPoint1, &p_stCollidedPoint2);
+            LNK_M_vMiddleVect(&p_stNormalMid, &p_stNormal1, &p_stNormal2);
+
+            if (LNK_M_bIsNullVect(&p_stNormalMid))
+            {
+                LNK_M_vSubVect(&p_stMovePoint, &p_link->a_Cutpoint[k + 1].prevPosition, &p_link->a_Cutpoint[k].Position);
+                LNK_M_vAddVect(&p_stMovePoint, &p_stMovePoint, &p_link->a_Cutpoint[k].prevPosition);
+                LNK_M_vSubVect(&p_stMovePoint, &p_stMovePoint, &p_link->a_Cutpoint[k].Position);
+
+                LNK_M_vAddVect(&p_stPointMid, &p_stPointMid, &p_stMovePoint);
+                LNK_M_vMulScalarVect(&p_Direction, -2.0f, &p_stMovePoint);
+
+                LNK_M_vRayCast(p_link, &p_stPointMid, &p_Direction, 2);
+
+                if (!LNK_M_bIsNullVect(&g_stCollideResultPoint))
+                {
+                    LNK_M_vCopyWords(&p_stPointMid, &g_stCollideResultPoint);
+                    LNK_M_vCopyWords(&p_stNormalMid, &g_stCollideResultVector);
+                }
+                else
+                {
+                    LNK_M_vNegVect(&p_Direction, &p_Direction);
+                    LNK_M_vNormalizeVect(&p_stNormalMid, &p_Direction);
+                }
+
+                LNK_M_vCopyWords(&p_link->a_Cutpoint[k].Position, &p_link->a_Cutpoint[k].prevPosition);
+                LNK_M_vCopyWords(&p_link->a_Cutpoint[k + 1].Position, &p_link->a_Cutpoint[k + 1].prevPosition);
+                p_stMovePoint.xX = 0.0f; p_stMovePoint.xY = 0.0f; p_stMovePoint.xZ = 0.0f;
+            }
+
+            LNK_M_vMulScalarVect(&p_stNormalMid, p_link->xRay, &p_stNormalMid);
+            LNK_M_vAddVect(&p_stPointMid, &p_stPointMid, &p_stNormalMid);
+
+            fn_InsertCutPoint(p_link, &p_stPointMid, &p_stNormalMid, &p_stMovePoint, k + 1);
+        }
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\LNK_Proc.c lines 1343–1387 */
@@ -4792,16 +4933,6 @@ inline float LNK_xDotProduct3(float _x1, float _x2, float _y1, float _y2, float 
     return _r;
 }
 #define LNK_M_xDotProductVector(_a, _b) LNK_xDotProduct3((_a)->xX, (_b)->xX, (_a)->xY, (_b)->xY, (_a)->xZ, (_b)->xZ)
-#define LNK_M_vNormalizeVector(_p) \
-    { \
-        float _xN; \
-        LNK_M_VECTOR_NORM_TO(_xN, *(_p)); \
-        if (_xN != 0.0f) \
-        { \
-            _xN = 1.0f / _xN; \
-            (_p)->xX = _xN * (_p)->xX; (_p)->xY = _xN * (_p)->xY; (_p)->xZ = _xN * (_p)->xZ; \
-        } \
-    }
 #define LNK_M_vMiddleVector(_d, _a, _b) \
     { \
         (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; \
@@ -5732,6 +5863,8 @@ tdstNodeInterpret_* LNK_fn_SetSendStatusPeriod(HIE_tdstSuperObject_* p_SuperObjP
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void fn_NetReceiveEvents(LinkActorType_* p_link)
 {
     unsigned short cp;
@@ -5812,6 +5945,8 @@ void fn_NetReceiveEvents(LinkActorType_* p_link)
             ui_BCPindexRead = iAnotherLinkEventIndex;
     }
 }
+#pragma pop
+
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\LNK_Proc.c lines 2064–2150 */
 /* addr: 0x0023ce30  size: 1008 bytes */
