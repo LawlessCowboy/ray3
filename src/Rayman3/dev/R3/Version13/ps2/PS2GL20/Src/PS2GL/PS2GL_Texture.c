@@ -1355,7 +1355,7 @@ inline tag_GLtexture_image* PS2glGetTargetTexImage(unsigned int target, int leve
         return 0;
     if (!pTex)
         return 0;
-    ppImage = (tag_GLtexture_image**)((level << 2) + (int)pTex->Image);
+    ppImage = (tag_GLtexture_image**)((char*)pTex->Image + (level << 2));
     if (!*ppImage)
     {
         *ppImage = (tag_GLtexture_image*)PS2glAllocator(0x2c);
@@ -7010,13 +7010,13 @@ void impPS2glColorSubTableEXT(unsigned int target, int start, int count, unsigne
     {
         g_PS2glContext.bClutResident = 0;
         width = g_PS2glContext.iClutSize;
-        pDstData = (unsigned int*)((start << 2) + (int)g_PS2glContext.clut);
+        pDstData = (unsigned int*)g_PS2glContext.clut + start;
     }
     else
     {
         pTexture = PS2glGetTargetTexture(eInternalTarget);
         width = pTexture->iClutSize;
-        pDstData = (unsigned int*)((start << 2) + (int)pTexture->clut);
+        pDstData = (unsigned int*)pTexture->clut + start;
     }
 
     if (start < 0 || count <= 0 || start + count > width)

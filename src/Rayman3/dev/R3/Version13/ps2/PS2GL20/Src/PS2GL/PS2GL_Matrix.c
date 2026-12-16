@@ -888,38 +888,44 @@ void impPS2glDepthRange(double zNear, double zFar);
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Mesa gl_rotation_matrix form. Function-scoped optimization_level 4: at the
+ * file's level the zero constant and the one_c*xy / one_c*zx temporaries take
+ * f7/f8/f9 rotated (EQUIVALENT under every 3.0.x build). */
+#pragma push
+#pragma optimization_level 4
 void PS2glGenRotationMatrix(float angle, float x, float y, float z, float (*m)[4])
 {
-    float rad;
-    float one_c;
-    float c;
-    float s;
-    float mag;
+    float mag, s, c;
+    float xs, ys, zs, one_c;
 
-    rad = angle * 0.017453292f;
-    s = sinf(rad);
-    c = cosf(rad);
+    s = sinf(angle * 0.017453292f);
+    c = cosf(angle * 0.017453292f);
+
     mag = x * x + y * y + z * z;
     mag = PS2glSqrt(mag);
+
     if (mag == 0.0f)
     {
         memcpy(m, matIdentity, 64);
         return;
     }
-    x = x / mag;
-    y = y / mag;
-    z = z / mag;
+    x /= mag;
+    y /= mag;
+    z /= mag;
+    xs = x * s;
+    ys = y * s;
+    zs = z * s;
     one_c = 1.0f - c;
     m[0][0] = c + x * x * one_c;
-    m[1][0] = x * y * one_c - z * s;
-    m[2][0] = z * x * one_c + y * s;
+    m[1][0] = x * y * one_c - zs;
+    m[2][0] = z * x * one_c + ys;
     m[3][0] = 0.0f;
-    m[0][1] = x * y * one_c + z * s;
+    m[0][1] = x * y * one_c + zs;
     m[1][1] = c + y * y * one_c;
-    m[2][1] = y * z * one_c - x * s;
+    m[2][1] = y * z * one_c - xs;
     m[3][1] = 0.0f;
-    m[0][2] = z * x * one_c - y * s;
-    m[1][2] = y * z * one_c + x * s;
+    m[0][2] = z * x * one_c - ys;
+    m[1][2] = y * z * one_c + xs;
     m[2][2] = c + z * z * one_c;
     m[3][2] = 0.0f;
     m[0][3] = 0.0f;
@@ -927,6 +933,7 @@ void PS2glGenRotationMatrix(float angle, float x, float y, float z, float (*m)[4
     m[2][3] = 0.0f;
     m[3][3] = 1.0f;
 }
+#pragma pop
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 352–373 */
 /* addr: 0x001819d0  size: 304 bytes */

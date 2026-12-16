@@ -569,7 +569,7 @@ struct usnd::CVolumeActorModifier : CActorModifiers {
 };
 
 struct usnd::CActorResObj : CResObj {
-    virtual void fv_vApply3DParams(void); /* vtable +0x10 */
+    virtual void fv_vSetPos(float f_X, float f_Y, float f_Z); /* vtable +0x10 */
     virtual void fv_vCallHandler(const char* pcName, void* pvData); /* vtable +0x14 */
     C3DParam& f_roGet3DParams(void);
     void f_vRefresh(void);
@@ -1731,7 +1731,7 @@ unsigned char CExtraEventActor::mfn_bApplyPositionAndVelocity(void)
 
     ro_Params = &mpoActorObj->f_roGet3DParams();
     if (fn_bDiffers(ro_Params->m_oPos, stPos.f32x, stPos.f32y, stPos.f32z))
-        mpoActorObj->fv_vApply3DParams();
+        mpoActorObj->fv_vSetPos(stPos.f32x, stPos.f32y, stPos.f32z);
 
     if (meExtraCoeff && mpoActorType->mstIActor.pfnVelocity(ms32ACPObjectId, ms32ACPChannelId, &stVelocity))
     {

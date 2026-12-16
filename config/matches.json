@@ -51039,6 +51039,36 @@
       "status": "MISMATCH",
       "target_size": 5776,
       "unresolved_relocations": []
+    },
+    {
+      "address": "0x0014e570",
+      "candidate_size": 184,
+      "first_difference": 132,
+      "implementation": "void impPS2glFlush(void);\nint PS2glGsSyncPath(void);\n\nvoid impPS2glLightf(unsigned int light, unsigned int pname, float param);\n\n#pragma auto_inline on\n\n#pragma auto_inline reset\n\nvoid impPS2glMaterialfv(unsigned int face, unsigned int pname, float* params);\n\nvoid impPS2glBegin(unsigned int mode);\n\nextern int sceGsSyncPath(int mode, unsigned short timeout);\nextern int printf(const char*, ...);\nextern void sceDevVu1Pause(void);\nextern int sceDevVif1Reset(void);\nextern void sceDevVu1Reset(void);\nextern void sceDevGifReset(void);\nextern void sceDevVu1Exec(unsigned short addr);\nextern void PS2glFlushNotify(void);\nextern void GsUpdate(void);\nextern void GsUpdateLimited(void);\nextern void VU1FlushBuffer(void);\nextern unsigned int VU1BufferFreeSpace(void);\nextern void VU1UpdateParameters(tagGLcontext* pContext, unsigned int mode);\nextern void PS2glUpdateTexture(unsigned int target);\nextern void PS2glActiveTextureARB(unsigned int target);\n\nextern int sceGsSyncPath(int mode, unsigned short timeout);\nextern int printf(const char*, ...);\nextern void sceDevVu1Pause(void);\nextern int sceDevVif1Reset(void);\nextern void sceDevVu1Reset(void);\nextern void sceDevGifReset(void);\nextern void sceDevVu1Exec(unsigned short addr);\nextern void PS2glFlushNotify(void);\nextern void GsUpdate(void);\nextern void VU1FlushBuffer(void);\n\n/* D:\\dev\\R3\\Version13\\ps2\\PS2GL20\\Src\\PS2GL\\PS2GL_DataInput.c lines 47\u201374 */\n/* addr: 0x0014e630  size: 72 bytes */\n/* Target MWCC statement boundaries (code offset -> source line):\n *   +0x0000 -> line 47\n *   +0x0004 -> line 50\n *   +0x0008 -> line 47\n *   +0x000c -> line 50\n *   +0x001c -> line 51\n *   +0x0024 -> line 53\n *   +0x002c -> line 54\n *   +0x0034 -> line 64\n *   +0x0038 -> line 74\n * Place reconstructed statements at these boundaries;\n * compare a candidate object's line table as an extra checkpoint.\n */\n\nint PS2glGsSyncPath(void)\n{\n    int bReturn;\n\n    bReturn = sceGsSyncPath(0, 0);\n    if (bReturn != 0)\n    {\n        printf(\"\\n\\n************************************************\\n************ sceGsSyncPath timeout.*************\\n************************************************\\n\\n\");\n        Bug_Please_ReloadMenu_40 = 1;\n    }\n    return bReturn;\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "impPS2glFlush",
+      "reason": "Source unchanged and already correct: only residual is retail's -O3,p loop-exit alignment nop after the inlined VU1-busy wait. MATCHES as-is once PS2GL_DataInput.c is added to config/library-O3p-sources.txt (3.0.1 + -O3,p + dividefix off): all 188 recorded DataInput matches still pass, Flush and Begin gain, PS2glAssembleQuads unchanged. Source shapes (do/while(0), empty stmt, label/goto, block, if(1), for-break, do-while) under all 8 compilers stay EQUIVALENT without -O3,p.",
+      "size": 188,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_DataInput.c",
+      "status": "EQUIVALENT",
+      "target_size": 188,
+      "unresolved_relocations": []
+    },
+    {
+      "address": "0x0014e0b0",
+      "candidate_size": 948,
+      "first_difference": 24,
+      "implementation": "void impPS2glBegin(unsigned int mode);\nvoid impPS2glFinish(void);\nvoid impPS2glFlush(void);\nint PS2glGsSyncPath(void);\n\nvoid impPS2glLightf(unsigned int light, unsigned int pname, float param);\n\n#pragma auto_inline on\n\n#pragma auto_inline reset\n\nvoid impPS2glMaterialfv(unsigned int face, unsigned int pname, float* params);\n\nvoid impPS2glBegin(unsigned int mode);\n\nextern int sceGsSyncPath(int mode, unsigned short timeout);\nextern int printf(const char*, ...);\nextern void sceDevVu1Pause(void);\nextern int sceDevVif1Reset(void);\nextern void sceDevVu1Reset(void);\nextern void sceDevGifReset(void);\nextern void sceDevVu1Exec(unsigned short addr);\nextern void PS2glFlushNotify(void);\nextern void GsUpdate(void);\nextern void GsUpdateLimited(void);\nextern void VU1FlushBuffer(void);\nextern unsigned int VU1BufferFreeSpace(void);\nextern void VU1UpdateParameters(tagGLcontext* pContext, unsigned int mode);\nextern void PS2glUpdateTexture(unsigned int target);\nextern void PS2glActiveTextureARB(unsigned int target);\n\nextern int sceGsSyncPath(int mode, unsigned short timeout);\nextern int printf(const char*, ...);\nextern void sceDevVu1Pause(void);\nextern int sceDevVif1Reset(void);\nextern void sceDevVu1Reset(void);\nextern void sceDevGifReset(void);\nextern void sceDevVu1Exec(unsigned short addr);\nextern void PS2glFlushNotify(void);\nextern void GsUpdate(void);\nextern void VU1FlushBuffer(void);\n\n/* D:\\dev\\R3\\Version13\\ps2\\PS2GL20\\Src\\PS2GL\\PS2GL_DataInput.c lines 47\u201374 */\n/* addr: 0x0014e630  size: 72 bytes */\n/* Target MWCC statement boundaries (code offset -> source line):\n *   +0x0000 -> line 47\n *   +0x0004 -> line 50\n *   +0x0008 -> line 47\n *   +0x000c -> line 50\n *   +0x001c -> line 51\n *   +0x0024 -> line 53\n *   +0x002c -> line 54\n *   +0x0034 -> line 64\n *   +0x0038 -> line 74\n * Place reconstructed statements at these boundaries;\n * compare a candidate object's line table as an extra checkpoint.\n */\n\nint PS2glGsSyncPath(void)\n{\n    int bReturn;\n\n    bReturn = sceGsSyncPath(0, 0);\n    if (bReturn != 0)\n    {\n        printf(\"\\n\\n************************************************\\n************ sceGsSyncPath timeout.*************\\n************************************************\\n\\n\");\n        Bug_Please_ReloadMenu_40 = 1;\n    }\n    return bReturn;\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "impPS2glBegin",
+      "reason": "Source unchanged and already correct: only residual is retail's -O3,p loop-exit alignment nop after the inlined VU1-busy wait. MATCHES as-is once PS2GL_DataInput.c is added to config/library-O3p-sources.txt (3.0.1 + -O3,p + dividefix off): all 188 recorded DataInput matches still pass, Flush and Begin gain, PS2glAssembleQuads unchanged. Source shapes (do/while(0), empty stmt, label/goto, block, if(1), for-break, do-while) under all 8 compilers stay EQUIVALENT without -O3,p.",
+      "size": 952,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_DataInput.c",
+      "status": "MISMATCH",
+      "target_size": 952,
+      "unresolved_relocations": []
     }
   ],
   "data": {
@@ -59732,6 +59762,14 @@
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_BufferControl.c",
       "status": "MATCH"
     },
+    "0x001439c0": {
+      "address": "0x001439c0",
+      "compiler_profile": "mwccps2-3.0.1-020123-lib",
+      "name": "PS2glAssembleQuads",
+      "size": 624,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_DataInput.c",
+      "status": "MATCH"
+    },
     "0x00143c30": {
       "address": "0x00143c30",
       "compiler_profile": "mwccps2-3.0.1-020123-lib",
@@ -61220,11 +61258,27 @@
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_DataInput.c",
       "status": "MATCH"
     },
+    "0x0014e0b0": {
+      "address": "0x0014e0b0",
+      "compiler_profile": "mwccps2-3.0.1-020123-lib",
+      "name": "impPS2glBegin",
+      "size": 952,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_DataInput.c",
+      "status": "MATCH"
+    },
     "0x0014e470": {
       "address": "0x0014e470",
       "compiler_profile": "mwccps2-3.0.1-020123-lib",
       "name": "impPS2glFinish",
       "size": 248,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_DataInput.c",
+      "status": "MATCH"
+    },
+    "0x0014e570": {
+      "address": "0x0014e570",
+      "compiler_profile": "mwccps2-3.0.1-020123-lib",
+      "name": "impPS2glFlush",
+      "size": 188,
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_DataInput.c",
       "status": "MATCH"
     },
@@ -66092,6 +66146,14 @@
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
       "status": "MATCH"
     },
+    "0x0016a540": {
+      "address": "0x0016a540",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-lib",
+      "name": "impPS2glColorSubTableEXT",
+      "size": 1756,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
+      "status": "MATCH"
+    },
     "0x0016ac20": {
       "address": "0x0016ac20",
       "compiler_profile": "mwccps2-3.0.1-020123-lib",
@@ -66145,6 +66207,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-lib",
       "name": "impPS2glTexParameteri",
       "size": 572,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
+      "status": "MATCH"
+    },
+    "0x0016ce30": {
+      "address": "0x0016ce30",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
+      "name": "impPS2glTexImage2D",
+      "size": 2380,
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
       "status": "MATCH"
     },
@@ -66281,6 +66351,22 @@
       "compiler_profile": "mwccps2-3.0-011126-o3",
       "name": "impPS2glTexEnvi",
       "size": 36,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
+      "status": "MATCH"
+    },
+    "0x00174610": {
+      "address": "0x00174610",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
+      "name": "impPS2glTexSubImage2D",
+      "size": 1120,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
+      "status": "MATCH"
+    },
+    "0x00174a70": {
+      "address": "0x00174a70",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
+      "name": "impPS2glTexSubImage1D",
+      "size": 1040,
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
       "status": "MATCH"
     },
@@ -67532,6 +67618,14 @@
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Matrix.c",
       "status": "MATCH"
     },
+    "0x00181b00": {
+      "address": "0x00181b00",
+      "compiler_profile": "mwccps2-3.0.1-020123-lib",
+      "name": "PS2glGenRotationMatrix",
+      "size": 364,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Matrix.c",
+      "status": "MATCH"
+    },
     "0x00181c70": {
       "address": "0x00181c70",
       "compiler_profile": "mwccps2-3.0-011126-o3",
@@ -68724,6 +68818,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcsoundsemaphorecont.cpp",
       "status": "MATCH"
     },
+    "0x001cabd0": {
+      "address": "0x001cabd0",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "f_vSynchro__15CSoundSemaphoreFv",
+      "size": 640,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcsoundsemaphore.cpp",
+      "status": "MATCH"
+    },
     "0x001cb610": {
       "address": "0x001cb610",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -69113,6 +69215,14 @@
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
       "name": "fn_bIsSoundPlaying__16CExtraEventActorFPQ24usnd8CResData",
       "size": 284,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcextraeventactor.cpp",
+      "status": "MATCH"
+    },
+    "0x001ce790": {
+      "address": "0x001ce790",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "mfn_bApplyPositionAndVelocity__16CExtraEventActorFv",
+      "size": 564,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcextraeventactor.cpp",
       "status": "MATCH"
     },
@@ -77740,11 +77850,27 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/LNK_Proc.c",
       "status": "MATCH"
     },
+    "0x0023eff0": {
+      "address": "0x0023eff0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_CheckNewCutPoint",
+      "size": 2800,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/LNK_Proc.c",
+      "status": "MATCH"
+    },
     "0x0023fae0": {
       "address": "0x0023fae0",
       "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
       "name": "fn_DeleteCutPoint",
       "size": 380,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/LNK_Proc.c",
+      "status": "MATCH"
+    },
+    "0x0023fc60": {
+      "address": "0x0023fc60",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_InsertCutPoint",
+      "size": 836,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/LNK_Proc.c",
       "status": "MATCH"
     },

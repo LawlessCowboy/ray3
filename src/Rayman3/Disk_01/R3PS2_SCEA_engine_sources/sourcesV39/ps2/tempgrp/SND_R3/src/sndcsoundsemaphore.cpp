@@ -73,7 +73,7 @@ struct stree : streebase {
         iterator(sTreeNode* po_Node);
         iterator(const iterator& ro_It);
         iterator(iterator& ro_It) : iterator_base(ro_It._Ptr) {}
-        iterator operator++(int) { const iterator oTmp(*(const iterator*)this); ++*this; return oTmp; }
+        iterator operator++(int) { const iterator oTmp((const iterator&)*this); ++*this; return oTmp; }
         V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
         void operator++(void);
         bool operator!=(const iterator& ro_It) const { return !(_Ptr == ro_It._Ptr); }
@@ -132,22 +132,6 @@ struct stree : streebase {
 
 template <class K, class V, class KFN, class CMP, class ALLOC>
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndcsoundsemaphore.cpp lines 430–438 */
-/* addr: 0x001cb610  size: 160 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 430
- *   +0x0004 -> line 431
- *   +0x0008 -> line 430
- *   +0x000c -> line 431
- *   +0x0010 -> line 430
- *   +0x0020 -> line 431
- *   +0x0028 -> line 433
- *   +0x0068 -> line 436
- *   +0x0074 -> line 437
- *   +0x0088 -> line 438
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void stree<K, V, KFN, CMP, ALLOC>::_Erase(typename stree<K, V, KFN, CMP, ALLOC>::sTreeNode* po_Node)
 {
     while (po_Node != (sTreeNode*)&_NilElmt)
@@ -185,7 +169,7 @@ struct smap {
     iterator end(void) { return _Tr.end(); }
     iterator find(const K& ro_Key) { return _Tr.find(ro_Key); }
     iterator _EndNode(void) { return _Tr.iterator(_Tr._GetHead()); }
-    void erase(iterator o_It) { _Tr.erase(o_It); }
+    iterator erase(iterator& o_It) { return _Tr.erase(o_It); }
     _Imp _Tr; /* +0x0 */
 };
 }
@@ -202,20 +186,23 @@ struct CSoundSemaphore : usnd::smap<int, CSoundSemaphoreInfo*, usnd::less<int>, 
     CSoundSemaphore(unsigned int, unsigned int);
     ~CSoundSemaphore();
     void f_vSynchro(void);
+    /* Inline helper: retail f_vSynchro has no named iterator local and its
+     * whole find/erase body sits on one source line (93); the helper's
+     * nesting depth decides the iterator temporaries' stack slots. */
+    void mfn_vDeleteInl(int s32_HandleId)
+    {
+        int lKey = s32_HandleId;
+        iterator it;
+
+        it = find(lKey);
+        if (it != _EndNode())
+        {
+            usnd_free((*it).second);
+            erase(it);
+        }
+    }
 };
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndcsoundsemaphore.cpp lines 442–448 */
-/* addr: 0x001caab0  size: 80 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 442
- *   +0x0010 -> line 444
- *   +0x002c -> line 445
- *   +0x0030 -> line 446
- *   +0x0038 -> line 447
- *   +0x0040 -> line 448
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* The retail object (0x001caab0) holds the out-of-line copy of the
  * stree::_Init template member for the smap<int, CSoundSemaphore*> container
  * that CSoundSemaphoreCont owns; the debug record for that address only
@@ -250,41 +237,10 @@ void _Erase__Q24usnd215stree<i,Q24usnd32spair<Ci,P19CSoundSemaphoreInfo>,Q34usnd
 
 #endif
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndcsoundsemaphore.cpp lines 29–32 */
-/* addr: 0x001cb6b0  size: 168 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 29
- *   +0x0084 -> line 32
- *   +0x0088 -> line 29
- *   +0x008c -> line 32
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 CSoundSemaphore::CSoundSemaphore(unsigned int u32_ChannelId, unsigned int u32_ChannelSize) : mu32ChannelId(u32_ChannelId), mu32ChannelSize(u32_ChannelSize)
 {
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndcsoundsemaphore.cpp lines 62–98 */
-/* addr: 0x001cabd0  size: 640 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 62
- *   +0x001c -> line 65
- *   +0x0020 -> line 67
- *   +0x0044 -> line 69
- *   +0x0048 -> line 70
- *   +0x0090 -> line 84
- *   +0x00ac -> line 86
- *   +0x00b0 -> line 88
- *   +0x00bc -> line 90
- *   +0x00f0 -> line 92
- *   +0x00fc -> line 93
- *   +0x024c -> line 96
- *   +0x0258 -> line 97
- *   +0x0260 -> line 98
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CSoundSemaphore::f_vSynchro(void)
 {
     /* The handles whose sound request finished are collected in a static
@@ -318,13 +274,7 @@ void CSoundSemaphore::f_vSynchro(void)
 
     for (uiTemp = 0; uiTemp < (unsigned int)uiNbHandlesToDelete; uiTemp++)
     {
-        iterator itFound;
-        itFound = find((int)sauiHandlesToDelete[uiTemp]);
-        if (itFound != _EndNode())
-        {
-            usnd_free((*itFound).second);
-            _Tr.erase(itFound);
-        }
+        mfn_vDeleteInl(sauiHandlesToDelete[uiTemp]);
     }
 
     if (uiNbHandlesToDelete == 50)
