@@ -1491,6 +1491,7 @@ void GsResetBuffer(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma auto_inline on
 void GsFlushBuffer(void)
 {
     if (g_gsContext.iBufCount > 1) {
@@ -1499,6 +1500,7 @@ void GsFlushBuffer(void)
     }
     GsResetBuffer();
 }
+#pragma auto_inline reset
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 372–399 */
 /* addr: 0x00179450  size: 912 bytes */
@@ -1542,53 +1544,16 @@ void GsFlushBuffer(void)
  */
 void GsSendData(signed char type, anon_10* pdata)
 {
-    unsigned long ulCount;
     signed char cIndex;
-    anon_10* pDest;
     anon_10* pTagRaw;
     if (g_gsContext.iBufCount >= 512) {
-        if (g_gsContext.iBufCount > 1) {
-            _sceDmaTag* pTag;
-            g_gsContext.pCurTag->EOP = 1;
-            ulCount = g_gsContext.iBufCount;
-            pTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail;
-            pTag->qwc = ulCount;
-            pTag->mark = 0;
-            pTag->id = 0x10;
-            pTag->p[0] = 0x11000000;
-            pTag->p[1] = ulCount | 0x50000000;
-            memcpy(pTag + 1, g_gsContext.PackageBuffer, ulCount * 16);
-            g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (ulCount + 1);
-        }
-        g_gsContext.iRegs = 0;
-        g_gsContext.iBufCount = 1;
-        g_gsContext.pqCurrent = &g_gsContext.PackageBuffer[1];
-        g_gsContext.pCurTag = (anon_1*)&g_gsContext.PackageBuffer[0];
-        gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
+        GsFlushBuffer();
     }
     if (g_gsContext.iRegs >= 16) {
         if (g_gsContext.iBufCount >= 511) {
-            if (g_gsContext.iBufCount > 1) {
-                _sceDmaTag* pTag;
-                g_gsContext.pCurTag->EOP = 1;
-                ulCount = g_gsContext.iBufCount;
-                pTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail;
-                pTag->qwc = ulCount;
-                pTag->mark = 0;
-                pTag->id = 0x10;
-                pTag->p[0] = 0x11000000;
-                pTag->p[1] = ulCount | 0x50000000;
-                memcpy(pTag + 1, g_gsContext.PackageBuffer, ulCount * 16);
-                g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (ulCount + 1);
-            }
-            g_gsContext.iRegs = 0;
-            g_gsContext.iBufCount = 1;
-            g_gsContext.pqCurrent = &g_gsContext.PackageBuffer[1];
-            g_gsContext.pCurTag = (anon_1*)&g_gsContext.PackageBuffer[0];
-            gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
+            GsFlushBuffer();
         } else {
-            g_gsContext.pCurTag = (anon_1*)g_gsContext.pqCurrent;
-            g_gsContext.pqCurrent++;
+            g_gsContext.pCurTag = (anon_1*)g_gsContext.pqCurrent++;
             gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
             g_gsContext.iRegs = 0;
             g_gsContext.iBufCount++;
@@ -1601,9 +1566,7 @@ void GsSendData(signed char type, anon_10* pdata)
     g_gsContext.pCurTag->NREG = (++g_gsContext.iRegs) & 0xF;
     g_gsContext.pCurTag->NLOOP = 1;
     g_gsContext.iBufCount++;
-    pDest = g_gsContext.pqCurrent;
-    g_gsContext.pqCurrent++;
-    *pDest = *pdata;
+    *g_gsContext.pqCurrent++ = *pdata;
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 415–505 */

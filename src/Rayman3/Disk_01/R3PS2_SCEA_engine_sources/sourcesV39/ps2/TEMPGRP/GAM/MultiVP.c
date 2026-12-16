@@ -1729,10 +1729,11 @@ unsigned char GAM_MultiVP_fn_ucGetNumberOfColumns(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma auto_inline on
 void GAM_MultiVP_fn_vSetNumberOfPlayers(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns)
 {
-    { int iPlayers = _ucNumberOfPlayers; if (iPlayers <= 0) { iPlayers = 1; } _ucNumberOfPlayers = (unsigned char)iPlayers; }
-    { int iColumns = _ucNumberOfColumns; if (iColumns <= 0) { iColumns = 1; } _ucNumberOfColumns = (unsigned char)iColumns; }
+    _ucNumberOfPlayers = (_ucNumberOfPlayers <= 0) ? 1 : _ucNumberOfPlayers;
+    _ucNumberOfColumns = (_ucNumberOfColumns <= 0) ? 1 : _ucNumberOfColumns;
     if (_ucNumberOfPlayers < 5)
         g_stEngineStructure.ucNumberOfPlayersInMultiMode = _ucNumberOfPlayers;
     else
@@ -1741,6 +1742,7 @@ void GAM_MultiVP_fn_vSetNumberOfPlayers(unsigned char _ucNumberOfPlayers, unsign
     g_stEngineStructure.ucNumberOfColumnsInMultiMode = _ucNumberOfColumns;
     GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
 }
+#pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\MultiVP.c lines 97–112 */
 /* addr: 0x00267ce0  size: 124 bytes */
@@ -1912,25 +1914,17 @@ void GAM_MultiVP_fn_vInitMultiPlayerMode(void)
     tdstNodeMainCharacter_* hMCN;
     HIE_tdstSuperObject_* hCharacter;
     HIE_tdstSuperObject_* hCamera;
-    int iPlayers;
-    int iColumns;
 
     g_stEngineStructure.a_hSO_CurrentMainPlayers[0] = 0; g_stEngineStructure.a_hSO_CurrentMainPlayers[1] = 0; g_stEngineStructure.a_hSO_CurrentMainPlayers[2] = 0; g_stEngineStructure.a_hSO_CurrentMainPlayers[3] = 0;
     if (g_stEngineStructure.h_DbgCamCharacter == NULL)
     {
-        int iPlay;
-        int iCols;
-        iCols = g_stEngineStructure.ucNumberOfColumnsInMultiMode;
-        iPlay = g_stEngineStructure.ucNumberOfPlayersInMultiMode;
-        if (iPlay <= 0) { iPlay = 1; }
-        if ((unsigned char)iCols <= 0) { iCols = 1; }
-        if ((unsigned char)iPlay < 5) { g_stEngineStructure.ucNumberOfPlayersInMultiMode = iPlay; } else { g_stEngineStructure.ucNumberOfPlayersInMultiMode = 4; }
-        g_stEngineStructure.ucNumberOfColumnsInMultiMode = (unsigned char)iCols;
-        GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
+        unsigned char ucNumberOfColumns = g_stEngineStructure.ucNumberOfColumnsInMultiMode;
+        unsigned char ucNumberOfPlayers = g_stEngineStructure.ucNumberOfPlayersInMultiMode;
+        GAM_MultiVP_fn_vSetNumberOfPlayers(ucNumberOfPlayers, ucNumberOfColumns);
     }
     else
     {
-        g_stEngineStructure.ucNumberOfPlayersInMultiMode = 2; g_stEngineStructure.ucNumberOfColumnsInMultiMode = 1; GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
+        GAM_MultiVP_fn_vSetNumberOfPlayers(2, 1);
     }
     hMCN = MC_fn_hGetFirstMainCharNode();
     for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++) { if (hMCN == NULL) { break; } hCharacter = MC_fn_hGetCharacterInMainCharacterNode(hMCN); if (uc_ViewPortIndex <= g_stEngineStructure.ucNumberOfPlayersInMultiMode) { hCamera = CAM_fn_hGetActiveCamera(uc_ViewPortIndex); if (hCamera) { CAM_fn_vCineInfoSetSuperObjectTargeted(hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent, hCharacter); } g_stEngineStructure.a_hSO_CurrentMainPlayers[uc_ViewPortIndex] = (int)hCharacter; } if (g_stEngineStructure.h_DbgCamCharacter == NULL) { hMCN = MC_fn_hGetNextMainCharNode(hMCN); } }

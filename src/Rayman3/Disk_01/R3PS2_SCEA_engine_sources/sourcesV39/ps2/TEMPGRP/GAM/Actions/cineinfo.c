@@ -2165,27 +2165,43 @@ void CAM_fn_vRemindTime(tdstCineinfo_* _hCineinfo, float _dt)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void CAM_fn_vAverageSpeed(tdstCineinfo_* _hCineinfo, float xTimeWindow, MTH3D_tdstVector_* p_result)
 {
-    MTH3D_tdstVector_* p_stTmp;
+    float xCurrentTime, tmpTime;
     unsigned int ulIndex;
-    float tmpTime;
-    float xCurrentTime;
+    MTH3D_tdstVector_* p_stTmp;
+
     fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
-    xCurrentTime = 0.0f;
-    p_result->xX = 0.0f; p_result->xY = 0.0f; p_result->xZ = 0.0f;
-    for (ulIndex = 0; ulIndex < 8; ulIndex++) {
+
+    xCurrentTime = 0;
+    p_result->xX = 0; p_result->xY = 0; p_result->xZ = 0;
+
+    for (ulIndex = 0; ulIndex < 8; ulIndex++)
+    {
         tmpTime = _hCineinfo->AveragePosition.a_CheckedTime[ulIndex];
-        p_stTmp = &_hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex];
-        if ((tmpTime == 0.0f) || ((p_stTmp->xX == 0.0f) && (p_stTmp->xY == 0.0f) && (p_stTmp->xZ == 0.0f))) continue;
-        xCurrentTime += tmpTime;
-        p_result->xX += tmpTime * p_stTmp->xX; p_result->xY += tmpTime * p_stTmp->xY; p_result->xZ += tmpTime * p_stTmp->xZ;
-        if (xCurrentTime >= xTimeWindow) break;
+        p_stTmp = &(_hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex]);
+
+        if (tmpTime && !((p_stTmp->xX == (float)0.0) && (p_stTmp->xY == (float)0.0) && (p_stTmp->xZ == (float)0.0)))
+        {
+            xCurrentTime += tmpTime;
+            p_result->xX = tmpTime * p_stTmp->xX + p_result->xX;
+            p_result->xY = tmpTime * p_stTmp->xY + p_result->xY;
+            p_result->xZ = tmpTime * p_stTmp->xZ + p_result->xZ;
+
+            if (xCurrentTime >= xTimeWindow)
+                break;
+        }
     }
-    if (xCurrentTime != 0.0f) {
-        p_result->xX /= xCurrentTime; p_result->xY /= xCurrentTime; p_result->xZ /= xCurrentTime;
+    if (xCurrentTime)
+    {
+        p_result->xX = p_result->xX / xCurrentTime;
+        p_result->xY = p_result->xY / xCurrentTime;
+        p_result->xZ = p_result->xZ / xCurrentTime;
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\cineinfo.c lines 951–977 */
 /* addr: 0x0026d650  size: 344 bytes */
@@ -2218,27 +2234,44 @@ void CAM_fn_vAverageSpeed(tdstCineinfo_* _hCineinfo, float xTimeWindow, MTH3D_td
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Retail register allocation needs optimization level 4 for this function. */
+#pragma push
+#pragma optimization_level 4
 void CAM_fn_vAveragePosition(tdstCineinfo_* _hCineinfo, float xTimeWindow, MTH3D_tdstVector_* p_result)
 {
+    float xCurrentTime, tmpTime;
     unsigned int ulIndex;
-    float xSum;
-    float xTime;
-    MTH3D_tdstVector_* p_stPos;
+    MTH3D_tdstVector_* p_stTmp;
+
     fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
-    xSum = 0.0f;
-    p_result->xX = 0.0f; p_result->xY = 0.0f; p_result->xZ = 0.0f;
-    for (ulIndex = 0; ulIndex < 8; ulIndex++) {
-        xTime = _hCineinfo->AveragePosition.a_CheckedTime[ulIndex];
-        p_stPos = &_hCineinfo->AveragePosition.a_CheckedPos[ulIndex];
-        if ((xTime == 0.0f) || ((p_stPos->xX == 0.0f) && (p_stPos->xY == 0.0f) && (p_stPos->xZ == 0.0f))) continue;
-        xSum += xTime;
-        p_result->xX += xTime * p_stPos->xX; p_result->xY += xTime * p_stPos->xY; p_result->xZ += xTime * p_stPos->xZ;
-        if (xSum >= xTimeWindow) break;
+
+    xCurrentTime = 0;
+    p_result->xX = 0; p_result->xY = 0; p_result->xZ = 0;
+
+    for (ulIndex = 0; ulIndex < 8; ulIndex++)
+    {
+        tmpTime = _hCineinfo->AveragePosition.a_CheckedTime[ulIndex];
+        p_stTmp = &(_hCineinfo->AveragePosition.a_CheckedPos[ulIndex]);
+
+        if (tmpTime && !((p_stTmp->xX == (float)0.0) && (p_stTmp->xY == (float)0.0) && (p_stTmp->xZ == (float)0.0)))
+        {
+            xCurrentTime += tmpTime;
+            p_result->xX = tmpTime * p_stTmp->xX + p_result->xX;
+            p_result->xY = tmpTime * p_stTmp->xY + p_result->xY;
+            p_result->xZ = tmpTime * p_stTmp->xZ + p_result->xZ;
+
+            if (xCurrentTime >= xTimeWindow)
+                break;
+        }
     }
-    if (xSum != 0.0f) {
-        p_result->xX /= xSum; p_result->xY /= xSum; p_result->xZ /= xSum;
+    if (xCurrentTime)
+    {
+        p_result->xX = p_result->xX / xCurrentTime;
+        p_result->xY = p_result->xY / xCurrentTime;
+        p_result->xZ = p_result->xZ / xCurrentTime;
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\cineinfo.c lines 1156–1156 */
 /* addr: 0x0026d640  size: 8 bytes */

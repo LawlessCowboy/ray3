@@ -3281,6 +3281,14 @@ tdstNodeInterpret_* fn_p_stMiscFuncOnTypeOfWP(HIE_tdstSuperObject_* p_SuperObjPe
     return p_stTree;
 }
 
+/* Translation of a matrix, copied as raw words (retail lw/sw, sp-direct). */
+inline void POS_fn_vGetTranslationVector(MAT_tdstTransformation_* h, MTH3D_tdstVector_* v)
+{
+    ((unsigned int*)v)[0] = ((unsigned int*)&h->stTransformMatrix.stCol_3)[0];
+    ((unsigned int*)v)[1] = ((unsigned int*)&h->stTransformMatrix.stCol_3)[1];
+    ((unsigned int*)v)[2] = ((unsigned int*)&h->stTransformMatrix.stCol_3)[2];
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 2764–2848 */
 /* addr: 0x0021c990  size: 516 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3321,7 +3329,7 @@ tdstNodeInterpret_* fn_p_stMiscFuncOnTypeOfWP(HIE_tdstSuperObject_* p_SuperObjPe
 tdstNodeInterpret_* fn_p_stGetSituationOnRail(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     MTH3D_tdstVector_ stWpPosition;
-    tduVectorCopy_ stPersoPosition;
+    MTH3D_tdstVector_ stPersoPosition;
     int lValue;
     WP_tdstWayPoint_* hWayPoint;
     tdstMSWay_* h_MSWay;
@@ -3355,12 +3363,9 @@ tdstNodeInterpret_* fn_p_stGetSituationOnRail(HIE_tdstSuperObject_* p_SuperObjPe
     if (xDist == 0.0f) {
         xDist = WP_fnx_WayPoint_GetRadius(hWayPoint);
     }
-    {
-        tduVectorCopy_* p_stPos = (tduVectorCopy_*)((char*)hNewPerso->hLocalMatrix + 0x40);
-        stPersoPosition.auWords[0] = p_stPos->auWords[0]; stPersoPosition.auWords[1] = p_stPos->auWords[1]; stPersoPosition.auWords[2] = p_stPos->auWords[2];
-    }
+    POS_fn_vGetTranslationVector(hNewPerso->hLocalMatrix, &stPersoPosition);
     WP_fnv_WayPoint_GetVertex(hWayPoint, &stWpPosition);
-    if ((stWpPosition.xX != stPersoPosition.stVector.xX || stWpPosition.xY != stPersoPosition.stVector.xY || stWpPosition.xZ != stPersoPosition.stVector.xZ) && MTH_xSqrt(MTH_xSqr3(stWpPosition.xX - stPersoPosition.stVector.xX, stWpPosition.xY - stPersoPosition.stVector.xY, stWpPosition.xZ - stPersoPosition.stVector.xZ)) < xDist) {
+    if ((stWpPosition.xX != stPersoPosition.xX || stWpPosition.xY != stPersoPosition.xY || stWpPosition.xZ != stPersoPosition.xZ) && MTH_xSqrt(MTH_xSqr3(stWpPosition.xX - stPersoPosition.xX, stWpPosition.xY - stPersoPosition.xY, stWpPosition.xZ - stPersoPosition.xZ)) < xDist) {
         p_stValue->uParam.lValue = lValue;
         p_stValue->eType = (tdeVariableType_)6;
     } else {
@@ -3858,6 +3863,15 @@ tdstNodeInterpret_* fn_p_stGetZDxCenter(HIE_tdstSuperObject_* p_SuperObjPerso, t
     return p_stTree;
 }
 
+/* Rayman 2 inline accessors (SECT, HIE, POS, standard game) behind the R2 form below:
+ * the inline global-matrix/translation getter gives retail's temporary registers. */
+inline SECT_tdstListOfSOCharacters_* SECT_fn_hGetFirstCharListInSector(HIE_tdstSuperObject_* _hSector) { return *(SECT_tdstListOfSOCharacters_**)_hSector->hLinkedObject.p_stSector; }
+inline SECT_tdstListOfSOCharacters_* SECT_fn_hGetNextCharListInSector(SECT_tdstListOfSOCharacters_* h) { return h->hNextBrotherDyn; }
+inline HIE_tdstSuperObject_* SECT_GetCharacterInList(SECT_tdstListOfSOCharacters_* h) { return h->hPointerOfCharacter; }
+inline MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(HIE_tdstSuperObject_* h) { return h->hGlobalMatrix; }
+inline void POS_fn_vGetTranslationVector(MAT_tdstTransformation_* hMatrix, tduVectorCopy_* p) { tduVectorCopy_* s = (tduVectorCopy_*)((char*)hMatrix + 0x40); p->auWords[0] = s->auWords[0]; p->auWords[1] = s->auWords[1]; p->auWords[2] = s->auWords[2]; }
+inline unsigned int fn_ulStandardGameGetCustomBits(tdstStandardGame_* h) { return h->ulCustomBits; }
+inline unsigned int fn_ulStandardGameGetAICustomBits(tdstStandardGame_* h) { return h->ulAICustomBits; }
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 3317–3369 */
 /* addr: 0x0021bf40  size: 368 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3900,42 +3914,43 @@ tdstNodeInterpret_* fn_p_stGetZDxCenter(HIE_tdstSuperObject_* p_SuperObjPerso, t
  */
 HIE_tdstSuperObject_* fn_hGetNearestActorInSectorWithAnyCustombit(HIE_tdstSuperObject_* _hMe, HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, tdeFuncId_ _eFuncId)
 {
-    tduVectorCopy_ stMyPosition;
-    tduVectorCopy_ stActorsPosition;
-    unsigned int ulStCustomBits;
-    HIE_tdstSuperObject_* hSO;
-    float xBestDist;
-    HIE_tdstSuperObject_* hCloserSO;
     SECT_tdstListOfSOCharacters_* hCharacterElement;
-    MTH3D_tdstVector_* p_stMyMatrixPos = (MTH3D_tdstVector_*)((char*)_hMe->hGlobalMatrix + 0x40);
-    stMyPosition.auWords[0] = ((tduVectorCopy_*)p_stMyMatrixPos)->auWords[0]; stMyPosition.auWords[1] = ((tduVectorCopy_*)p_stMyMatrixPos)->auWords[1]; stMyPosition.auWords[2] = ((tduVectorCopy_*)p_stMyMatrixPos)->auWords[2];
-    xBestDist = 3.402822e38f;
-    hCloserSO = NULL;
-    for (hCharacterElement = *(SECT_tdstListOfSOCharacters_**)_hSector->hLinkedObject.p_stSector; hCharacterElement != NULL; hCharacterElement = hCharacterElement->hNextBrotherDyn) {
-        hSO = hCharacterElement->hPointerOfCharacter;
-        if (hSO != _hMe && g_hCharacterMaskedForResearch != hSO) {
+    HIE_tdstSuperObject_* hCharacterSO = NULL;
+    HIE_tdstSuperObject_* hCloserSO = NULL;
+    float xBestDist = 3.402822e38f;
+    int i;
+    float xTmp;
+    tduVectorCopy_ stMyPosition, stActorsPosition;
+    unsigned int ulCustomBits;
+
+    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hMe), &stMyPosition);
+
+    for (i = 0, hCharacterElement = SECT_fn_hGetFirstCharListInSector(_hSector); hCharacterElement; i++, hCharacterElement = SECT_fn_hGetNextCharListInSector(hCharacterElement))
+    {
+        hCharacterSO = SECT_GetCharacterInList(hCharacterElement);
+
+        if (hCharacterSO != _hMe && g_hCharacterMaskedForResearch != hCharacterSO) {
             switch (_eFuncId) {
             case 152:
-                ulStCustomBits = hSO->hLinkedObject.p_stCharacter->h_StandardGame->ulAICustomBits;
+                ulCustomBits = fn_ulStandardGameGetAICustomBits(hCharacterSO->hLinkedObject.p_stCharacter->h_StandardGame);
                 break;
             default:
-                ulStCustomBits = hSO->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits;
+                ulCustomBits = fn_ulStandardGameGetCustomBits(hCharacterSO->hLinkedObject.p_stCharacter->h_StandardGame);
                 break;
             }
-            if (ulStCustomBits & _ulFilterCustomBits) {
-                MTH3D_tdstVector_* p_stActorMatrixPos = (MTH3D_tdstVector_*)((char*)hSO->hGlobalMatrix + 0x40);
-                float xDist;
-                stActorsPosition.auWords[0] = ((tduVectorCopy_*)p_stActorMatrixPos)->auWords[0]; stActorsPosition.auWords[1] = ((tduVectorCopy_*)p_stActorMatrixPos)->auWords[1]; stActorsPosition.auWords[2] = ((tduVectorCopy_*)p_stActorMatrixPos)->auWords[2];
-                xDist = MTH_xSqr3(stActorsPosition.stVector.xX - stMyPosition.stVector.xX, stActorsPosition.stVector.xY - stMyPosition.stVector.xY, stActorsPosition.stVector.xZ - stMyPosition.stVector.xZ);
-                if (xDist < xBestDist && (xDist > g_DistanceActMin || MTH_xAbs(g_DistanceActMin) < 0.001f) && (xDist < g_DistanceActMax || MTH_xAbs(g_DistanceActMax) < 0.001f)) {
-                    hCloserSO = hSO;
-                    xBestDist = xDist;
+            if ((ulCustomBits & _ulFilterCustomBits) != 0) {
+                POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCharacterSO), &stActorsPosition);
+                xTmp = MTH_xSqr3(stActorsPosition.stVector.xX - stMyPosition.stVector.xX, stActorsPosition.stVector.xY - stMyPosition.stVector.xY, stActorsPosition.stVector.xZ - stMyPosition.stVector.xZ);
+                if (xTmp < xBestDist && (xTmp > g_DistanceActMin || MTH_xAbs(g_DistanceActMin) < 0.001f) && (xTmp < g_DistanceActMax || MTH_xAbs(g_DistanceActMax) < 0.001f)) {
+                    xBestDist = xTmp;
+                    hCloserSO = hCharacterSO;
                 }
             }
         }
     }
     return hCloserSO;
 }
+
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 3372–3406 */
 /* addr: 0x0021be30  size: 264 bytes */

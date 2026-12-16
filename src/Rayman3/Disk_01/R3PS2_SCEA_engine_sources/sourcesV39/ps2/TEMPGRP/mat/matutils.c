@@ -285,10 +285,7 @@ void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
         case MAT_eTransform_Uninitialized:
             break;
         case MAT_eTransform_Identity:
-            break;
         case MAT_eTransform_Translation:
-            break;
-        case MAT_eTransform_Zoom:
             _hTransform->eType = MAT_eTransform_Zoom;
             p_stMatrix->stCol_2.xZ = _xZoomFactor;
             p_stMatrix->stCol_1.xY = _xZoomFactor;
@@ -298,11 +295,14 @@ void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
             _hTransform->stScaleVector.xZ = _xZoomFactor;
             _hTransform->stScaleVector.xW = 1.0f;
             break;
-        case MAT_eTransform_RotationZoom:
+        case MAT_eTransform_Rotation:
             _hTransform->eType = MAT_eTransform_RotationZoom;
+        case MAT_eTransform_RotationZoom:
+        case MAT_eTransform_RotationScale:
             _hTransform->stScaleVector.xX = _xZoomFactor * _hTransform->stScaleVector.xX;
             _hTransform->stScaleVector.xY = _xZoomFactor * _hTransform->stScaleVector.xY;
             _hTransform->stScaleVector.xZ = _xZoomFactor * _hTransform->stScaleVector.xZ;
+        case MAT_eTransform_ComplexRotationScale:
             p_stMatrix->stCol_0.xX = _xZoomFactor * p_stMatrix->stCol_0.xX;
             p_stMatrix->stCol_0.xY = _xZoomFactor * p_stMatrix->stCol_0.xY;
             p_stMatrix->stCol_0.xZ = _xZoomFactor * p_stMatrix->stCol_0.xZ;
@@ -319,8 +319,7 @@ void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
             p_stMatrix->stCol_1.xW = 0.0f;
             p_stMatrix->stCol_0.xW = 0.0f;
             break;
-        case MAT_eTransform_Rotation:
-            break;
+        case MAT_eTransform_Zoom:
         case MAT_eTransform_Scale:
             p_stMatrix->stCol_0.xX = p_stMatrix->stCol_0.xX * _xZoomFactor;
             p_stMatrix->stCol_1.xY = p_stMatrix->stCol_1.xY * _xZoomFactor;
@@ -328,10 +327,6 @@ void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
             _hTransform->stScaleVector.xX = _xZoomFactor * _hTransform->stScaleVector.xX;
             _hTransform->stScaleVector.xY = _xZoomFactor * _hTransform->stScaleVector.xY;
             _hTransform->stScaleVector.xZ = _xZoomFactor * _hTransform->stScaleVector.xZ;
-            break;
-        case MAT_eTransform_RotationScale:
-            break;
-        case MAT_eTransform_ComplexRotationScale:
             break;
     }
 }

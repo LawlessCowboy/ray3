@@ -154,46 +154,66 @@ float sinf(float x);
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_stResult, MTH3D_tdstVector_* _p_stSrcUnitVector, MTH3D_tdstVector_* _p_stImaUnitVector)
 {
-    float xNorm;
     MTH3D_tdstVector_* p_stAxis;
+    float xCos;
 
     p_stAxis = &_p_stResult->m_stAxis;
 
-    p_stAxis->xX = _p_stSrcUnitVector->xY * _p_stImaUnitVector->xZ - _p_stSrcUnitVector->xZ * _p_stImaUnitVector->xY;
-    p_stAxis->xY = _p_stSrcUnitVector->xZ * _p_stImaUnitVector->xX - _p_stSrcUnitVector->xX * _p_stImaUnitVector->xZ;
-    p_stAxis->xZ = _p_stSrcUnitVector->xX * _p_stImaUnitVector->xY - _p_stSrcUnitVector->xY * _p_stImaUnitVector->xX;
-
-    if (MTH_xAbs(p_stAxis->xX) < 1e-5f && MTH_xAbs(p_stAxis->xY) < 1e-5f && MTH_xAbs(p_stAxis->xZ) < 1e-5f)
+    MTH3D_vCrossProductVectorWithoutBuffer(p_stAxis, _p_stSrcUnitVector, _p_stImaUnitVector);
+    if
+      (
+      MTH_xAbs(p_stAxis->xX) < 1.0e-5f
+      && MTH_xAbs(p_stAxis->xY) < 1.0e-5f
+      && MTH_xAbs(p_stAxis->xZ) < 1.0e-5f
+      )
     {
-        if (MTH_xAbs(_p_stSrcUnitVector->xX - _p_stImaUnitVector->xX) < 1e-5f && MTH_xAbs(_p_stSrcUnitVector->xY - _p_stImaUnitVector->xY) < 1e-5f && MTH_xAbs(_p_stSrcUnitVector->xZ - _p_stImaUnitVector->xZ) < 1e-5f)
+        if
+          (
+          MTH_xAbs(_p_stSrcUnitVector->xX - _p_stImaUnitVector->xX) < 1.0e-5f
+          && MTH_xAbs(_p_stSrcUnitVector->xY - _p_stImaUnitVector->xY) < 1.0e-5f
+          && MTH_xAbs(_p_stSrcUnitVector->xZ - _p_stImaUnitVector->xZ) < 1.0e-5f
+          )
         {
-            _p_stResult->m_xAngle = 0.0f; p_stAxis->xX = 0.0f; p_stAxis->xY = 0.0f; p_stAxis->xZ = 0.0f;
-            return _p_stResult;
+            _p_stResult->m_xAngle = 0.0f; _p_stResult->m_stAxis.xX = 0.0f; _p_stResult->m_stAxis.xY = 0.0f; _p_stResult->m_stAxis.xZ = 0.0f;
         }
-        _p_stResult->m_xAngle = 3.1415927f;
-        return _p_stResult;
+        else
+        {
+            _p_stResult->m_xAngle = 3.1415927f;
+        }
     }
-
-    xNorm = MTH_xSqrt(MTH3D_xSqrVector(p_stAxis)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; p_stAxis->xX = xNorm * p_stAxis->xX; p_stAxis->xY = xNorm * p_stAxis->xY; p_stAxis->xZ = xNorm * p_stAxis->xZ; }
-
-    xNorm = MTH3D_xDotProductVector(_p_stSrcUnitVector, _p_stImaUnitVector);
-    if (xNorm <= -1.0f)
+    else
     {
-        _p_stResult->m_xAngle = 3.1415927f;
-        return _p_stResult;
-    }
-    if (xNorm >= 1.0f)
-    {
-        _p_stResult->m_xAngle = 0.0f; p_stAxis->xX = 0.0f; p_stAxis->xY = 0.0f; p_stAxis->xZ = 0.0f;
-        return _p_stResult;
-    }
+        {
+            register float xNorm = MTH_xSqrt(MTH3D_xDotProductVector(p_stAxis, p_stAxis));
+            if (xNorm != 0.0f)
+            {
+                xNorm = 1.0f / xNorm;
+                p_stAxis->xX = xNorm * p_stAxis->xX; p_stAxis->xY = xNorm * p_stAxis->xY; p_stAxis->xZ = xNorm * p_stAxis->xZ;
+            }
+        }
 
-    _p_stResult->m_xAngle = acosf(xNorm);
+        xCos = MTH3D_xDotProductVector(_p_stSrcUnitVector, _p_stImaUnitVector);
+        if (xCos <= -1.0f)
+        {
+            _p_stResult->m_xAngle = 3.1415927f;
+        }
+        else if (xCos >= 1.0f)
+        {
+            _p_stResult->m_xAngle = 0.0f; _p_stResult->m_stAxis.xX = 0.0f; _p_stResult->m_stAxis.xY = 0.0f; _p_stResult->m_stAxis.xZ = 0.0f;
+        }
+        else
+        {
+            _p_stResult->m_xAngle = acosf(xCos);
+        }
+    }
 
     return _p_stResult;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMMTH.c lines 164–201 */
 /* addr: 0x00302680  size: 636 bytes */

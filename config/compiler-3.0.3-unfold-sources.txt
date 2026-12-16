@@ -85,3 +85,9 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/IntersG
 # PS2GL/PS2GL_Lists.c: +2 (PS2glReinitAfterSDLs and PS2glCallSDL, retail's base-first addu on abTex2DChanged[iCurTextureSet]
 # from the natural source); all 29 other recorded matches still MATCH, 0 lost.
 # GAM/SOL.c (user-approved 2026-12-16): GAM_fn_vAddObjetToSOLinks reaches 416/416 (one word left) only under unfold, retail's persistence store 'addiu base,-4; addu; sw 0' is the unfolded idiom; all other recorded matches in the file still MATCH, 0 lost.
+# SDLLights.cpp (user-approved 2026-12-16): GLI_vSetParaSphericalLight matches only under unfold (stVect copy via ((int*)&stVect)[i]); the 4 recorded matches in the file still MATCH.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLLights.cpp
+# GEO/GeoMem.c (user-approved 2026-12-16): fn_uiGetSomeBytes matches only under unfold (_puiArray[i - 1] offset kept unfolded, with optimization_level 4); sole function in the file.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoMem.c
+# PLD/pld_call.c (user-approved 2026-12-16): fn_v_Transition_CorrectTextureChannelTable matches only under unfold (inline PLD_vSetTextureChannel helper); all other recorded matches in the file re-checked.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_call.c

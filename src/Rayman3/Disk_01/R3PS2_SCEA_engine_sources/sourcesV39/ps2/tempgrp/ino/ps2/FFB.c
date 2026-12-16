@@ -472,6 +472,21 @@ void INO_fn_vStopAllFFBEffectForDevice(unsigned int ulCurrentTime, stDevice* hDe
     }
 }
 
+/* Per-device body inlined on line 379; the short index copy keeps the
+ * retail i*0x33c multiply (no strength reduction). */
+inline void INO_fn_vStopAllFFBEffectForDeviceIndex(unsigned int ulCurrentTime, short wDevice)
+{
+    short wDev;
+    signed char i;
+
+    wDev = wDevice;
+    for (i = 0; i < 3; i++) {
+        if ((i != -1) && (i < 3)) {
+            INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i].m_ulInUseUntil = ulCurrentTime;
+        }
+    }
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\FFB.c lines 377–381 */
 /* addr: 0x002f0b10  size: 156 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -487,13 +502,7 @@ void INO_fn_vStopAllFFBEffectForAllDevice(unsigned int ulCurrentTime)
     signed char i;
 
     for (i = 0; i < 2; i++) {
-        signed char j;
-
-        for (j = 0; j < 3; j++) {
-            if ((j != -1) && (j < 3)) {
-                INO_g_a_stDIDevice[i].m_stForceFeedBack[j].m_ulInUseUntil = ulCurrentTime;
-            }
-        }
+        INO_fn_vStopAllFFBEffectForDeviceIndex(ulCurrentTime, i);
     }
 }
 

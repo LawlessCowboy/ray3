@@ -958,14 +958,9 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
     }
     switch (eObjectInit)
     {
-        case OTI_WhenGameStart:
         case OTI_MapLoaded:
-        case OTI_ReinitTheMap:
-        case OTI_LoadSavedGame:
-        case OTI_PlayerDead:
-        case OTI_AlwaysCreated:
-        {
             hMSLight = p_stObject->h_MSLight; GLI_vStoreLightForInit(hMSLight->p_stLight, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stOffsetVect, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stAngle, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bPulsing, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepPulse, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xMaxRangePulse, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bOnlyLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bGiroPhare, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepGiro, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xGiroAngle, 0x32);
+        case OTI_WhenGameStart:
             if (3 != GLI_lGetLightType(p_stObject->h_MSLight->p_stLight))
             {
                 p_stObject->h_MSLight->p_stVisuLight = fn_pCreateSphere(p_stObject->h_MSLight->stOffsetVect.xX, p_stObject->h_MSLight->stOffsetVect.xY, fn_xMSLightGetOffsetZ(p_stObject->h_MSLight), 0.2f);
@@ -974,6 +969,10 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
             {
                 p_stObject->h_MSLight->p_stVisuLight = fn_pCreateCone(p_stObject->h_MSLight->stOffsetVect.xX, p_stObject->h_MSLight->stOffsetVect.xY, fn_xMSLightGetOffsetZ(p_stObject->h_MSLight), 1.0f);
             }
+        case OTI_ReinitTheMap:
+        case OTI_LoadSavedGame:
+        case OTI_PlayerDead:
+        case OTI_AlwaysCreated:
             hSuperObjFather = fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame);
             if (hSuperObjFather)
             {
@@ -981,8 +980,7 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
                 MAT_fn_vNormalize(&stMatrix2);
                 GLI_xSetLightMatrix(p_stObject->h_MSLight->p_stLight, &stMatrix2);
             }
-        }
-        break;
+            break;
         default:
             break;
     }

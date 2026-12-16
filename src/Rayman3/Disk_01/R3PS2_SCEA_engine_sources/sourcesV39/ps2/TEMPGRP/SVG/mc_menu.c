@@ -1575,57 +1575,60 @@ int MC_Boot(int _iPort, int _iSlot, char* _szSonyCompliantName, char* _szTitle, 
     ulValue = 0;
     Retry = 0;
     sprintf(str, "%s/%s", _szSonyCompliantName, _szSonyCompliantName);
-    if (MC_Present())
+    while (1)
     {
-        MC_AknowledgeMemoryCard();
-        do
+        if (MC_Present())
         {
-            Retry = 0;
-            if (!MC_Present() && MC_LoadAskForInsertion() == 4)
+            MC_AknowledgeMemoryCard();
+            do
             {
-                return 0;
-            }
-            if (!MC_Formatted())
-            {
-                return 0;
-            }
-            if (MC_SaveGameAlreadyExist(str))
-            {
-                sprintf(&str[256], "%s/%s", _szSonyCompliantName, _szSonyCompliantName);
-                if (!SVG_fn_s32GetFileAttributes(_iPort, _iSlot, &str[256]))
+                Retry = 0;
+                if (!MC_Present() && MC_LoadAskForInsertion() == 4)
                 {
                     return 0;
                 }
-                ReturnValue = MC_Load(_iPort, _iSlot, _szSonyCompliantName, _szTitle, _pData, _u32DataSize);
-                MC_AknowledgeMemoryCard();
-                SVG_fn_vSetMC0AsChanged();
-                if (ReturnValue == 1 && MC_Present())
-                {
-                    SVG_fn_s32SetFileCoherence(_iPort, _iSlot, _szSonyCompliantName);
-                    return 1;
-                }
-                if (ReturnValue == 0)
+                if (!MC_Formatted())
                 {
                     return 0;
                 }
-                return ReturnValue;
-            }
-            else
-            {
-                Bidon = 223;
-                if (!MC_HasEnoughtSpace())
+                if (MC_SaveGameAlreadyExist(str))
                 {
-                    ReturnValue = MC_NotEnoughtSpaceBoot(Bidon);
+                    sprintf(&str[256], "%s/%s", _szSonyCompliantName, _szSonyCompliantName);
+                    if (!SVG_fn_s32GetFileAttributes(_iPort, _iSlot, &str[256]))
+                    {
+                        return 0;
+                    }
+                    ReturnValue = MC_Load(_iPort, _iSlot, _szSonyCompliantName, _szTitle, _pData, _u32DataSize);
+                    MC_AknowledgeMemoryCard();
+                    SVG_fn_vSetMC0AsChanged();
+                    if (ReturnValue == 1 && MC_Present())
+                    {
+                        SVG_fn_s32SetFileCoherence(_iPort, _iSlot, _szSonyCompliantName);
+                        return 1;
+                    }
+                    if (ReturnValue == 0)
+                    {
+                        return 0;
+                    }
+                    return ReturnValue;
                 }
                 else
                 {
-                    ReturnValue = 0;
+                    Bidon = 223;
+                    if (!MC_HasEnoughtSpace())
+                    {
+                        ReturnValue = MC_NotEnoughtSpaceBoot(Bidon);
+                    }
+                    else
+                    {
+                        ReturnValue = 0;
+                    }
                 }
-            }
-        } while (ReturnValue == 3 && ReturnValue != 1);
-        return ReturnValue;
+            } while (ReturnValue == 3 && ReturnValue != 1);
+            return ReturnValue;
+        }
+        return 0;
     }
-    return 0;
 }
 #pragma peephole reset
 

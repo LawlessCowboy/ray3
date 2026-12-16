@@ -1992,22 +1992,12 @@ void MEC_fn_vCrashAnalysis(DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMec
         p_stTmpObstacle++;
     }
 
-    switch ((int)p_stCeilObstacle)
-    {
-    default:
-        if (p_stGroundObstacle == NULL)
-        {
-            return;
-        }
-        if (((p_stGroundObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stGroundObstacle))
-            || ((p_stCeilObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stCeilObstacle)))
-        {
-            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x80000);
-        }
-        break;
-    case 0:
-        break;
-    }
+    if (!p_stCeilObstacle || !p_stGroundObstacle)
+        return;
+
+    if (((p_stGroundObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stGroundObstacle))
+        || ((p_stCeilObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stCeilObstacle)))
+        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x80000);
 }
 
 extern int g_lCallCounter;

@@ -2868,6 +2868,8 @@ void GLI_vRemoveInstanceFromDisplay(_SDC_Instance_* pInstance)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void GLI_vDrawAllActors(unsigned int bTransparent)
 {
     unsigned int i;
@@ -2907,6 +2909,7 @@ void GLI_vDrawAllActors(unsigned int bTransparent)
     if (bTransparent)
         GLI_G_NextStartForThisViewport = GLI_G_NumberOfInstancesToDisplay;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 341–365 */
 /* addr: 0x002cb9f0  size: 168 bytes */

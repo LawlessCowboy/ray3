@@ -5560,14 +5560,21 @@ void fn_v_Transition_CorrectTextureChannel(GLI_tdstTexture_* p_stTexture)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Retail keeps the +4 of the second slot unfolded (addiu base,base,4) ahead of the
+ * index; only an inline store helper under 3.0.3-pad7b-unfold reproduces it. */
+inline void PLD_vSetTextureChannel(int* p_lTable, int lIndex, int lChannel)
+{
+    p_lTable[lIndex] = lChannel;
+}
+
 void fn_v_Transition_CorrectTextureChannelTable(void)
 {
     int i;
     GLI_tdstMaterial_* pMat;
     int j;
 
-    *(int*)(gs_aDEFTableOfTextureMemoryChannels + g_lNumberOfTexturesInFix * 4) = 2;
-    *(int*)(gs_aDEFTableOfTextureMemoryChannels + (g_lNumberOfTexturesInFix + 1) * 4) = 2;
+    PLD_vSetTextureChannel((int*)gs_aDEFTableOfTextureMemoryChannels, g_lNumberOfTexturesInFix, 2);
+    PLD_vSetTextureChannel((int*)gs_aDEFTableOfTextureMemoryChannels + 1, g_lNumberOfTexturesInFix, 2);
 
     for (i = PLD_g_ulNumberOfFixVisualMaterials; i < PLD_g_ulNumberOfTransitionVisualMaterials; i++)
     {

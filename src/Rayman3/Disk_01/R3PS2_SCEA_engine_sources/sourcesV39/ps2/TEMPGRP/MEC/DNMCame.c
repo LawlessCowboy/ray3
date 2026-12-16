@@ -1276,6 +1276,26 @@ float CAM_fn_xComputeVerticalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdst
     return xDestAngle - xOrgAngle;
 }
 
+/* DNM_fn_vDynamicsTakeCareOfLastMove helpers */
+#define MTH3D_M_vMulScalarVector(_p_stDst, _xScalar, _p_stSrc) \
+    do { \
+        (_p_stDst)->xX = (_xScalar) * (_p_stSrc)->xX; \
+        (_p_stDst)->xY = (_xScalar) * (_p_stSrc)->xY; \
+        (_p_stDst)->xZ = (_xScalar) * (_p_stSrc)->xZ; \
+    } while (0)
+
+inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* _p_stV)
+{
+    float z = _p_stV->xZ;
+    float y = _p_stV->xY;
+    float x = _p_stV->xX;
+    float xSqr;
+    float xN;
+    MTH_SQR3_TO(xSqr, x, y, z);
+    MTH_SQRT_TO(xN, xSqr);
+    return xN;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMCame.c lines 207–237 */
 /* addr: 0x003014b0  size: 496 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1308,46 +1328,38 @@ float CAM_fn_xComputeVerticalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdst
  */
 void DNM_fn_vDynamicsTakeCareOfLastMove(MTH3D_tdstVector_* _p_stShiftingResult, MTH3D_tdstVector_* _p_stLastShifting, float _xCutAngleFactor)
 {
+    MTH3D_tdstVector_ stTempVector, stTempVector1;
     MTH_stRotation stRotation;
-    MTH3D_tdstVector_ stTempVector1;
-    MTH3D_tdstVector_ stTempVector;
-    {
-        float xNorm;
-        float xNormLast;
-        float xNormRot;
-        float xInv;
-        float xSqrNorm;
-        float aX, aY, aZ;
-        float xX, xY, xZ;
+    float xNorm;
+    float xNormLast;
 
-        if (_xCutAngleFactor == 1.0f)
-        {
-            return;
-        }
-        xX = _p_stShiftingResult->xX; xY = _p_stShiftingResult->xY; xZ = _p_stShiftingResult->xZ;
-        MTH_SQR3_TO(xSqrNorm, xX, xY, xZ);
-        MTH_SQRT_TO(xNorm, xSqrNorm);
-        aX = _p_stLastShifting->xX; aY = _p_stLastShifting->xY; aZ = _p_stLastShifting->xZ;
-        MTH_SQR3_TO(xSqrNorm, aX, aY, aZ);
-        MTH_SQRT_TO(xNormLast, xSqrNorm);
-        if (xNorm <= 0.1f) return;
-        if (xNormLast <= 0.1f) return;
-        if (_xCutAngleFactor <= 0.0f) return;
-        xInv = 1.0f / xNorm;
-        stTempVector1.xX = xInv * xX; stTempVector1.xY = xInv * _p_stShiftingResult->xY; stTempVector1.xZ = xInv * _p_stShiftingResult->xZ;
-        xInv = 1.0f / xNormLast;
-        stTempVector.xX = xInv * _p_stLastShifting->xX; stTempVector.xY = xInv * _p_stLastShifting->xY; stTempVector.xZ = xInv * _p_stLastShifting->xZ;
-        MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stTempVector, &stTempVector1);
+    if (_xCutAngleFactor == 1.0f)
+        return;
+
+    xNorm = MTH3D_M_xNormVector(_p_stShiftingResult);
+    xNormLast = MTH3D_M_xNormVector(_p_stLastShifting);
+
+    if
+    (
+        (xNorm > 0.1f)
+    &&  (xNormLast > 0.1f)
+    &&  (_xCutAngleFactor > 0.0f)
+    )
+    {
+        MTH3D_M_vMulScalarVector(&stTempVector, 1.0f / xNorm, _p_stShiftingResult);
+        MTH3D_M_vMulScalarVector(&stTempVector1, 1.0f / xNormLast, _p_stLastShifting);
+        MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stTempVector1, &stTempVector);
+
         stRotation.m_xAngle = stRotation.m_xAngle / _xCutAngleFactor;
-        MTH_p_stRotationMulVector(&stRotation, &stTempVector, &stTempVector1);
-        MTH_NORM3_TO(xSqrNorm, &stTempVector1);
-        MTH_SQRT_TO(xNormRot, xSqrNorm);
-        if (xNormRot != 0.0f)
+        MTH_p_stRotationMulVector(&stRotation, &stTempVector1, &stTempVector);
         {
-            xInv = 1.0f / xNormRot;
-            stTempVector1.xX = xInv * stTempVector1.xX; stTempVector1.xY = xInv * stTempVector1.xY; stTempVector1.xZ = xInv * stTempVector1.xZ;
+            float xN = MTH3D_M_xNormVector(&stTempVector);
+            if (xN != 0.0f)
+            {
+                MTH3D_M_vMulScalarVector(&stTempVector, 1.0f / xN, &stTempVector);
+            }
         }
-        _p_stShiftingResult->xX = xNorm * stTempVector1.xX; _p_stShiftingResult->xY = xNorm * stTempVector1.xY; _p_stShiftingResult->xZ = xNorm * stTempVector1.xZ;
+        MTH3D_M_vMulScalarVector(_p_stShiftingResult, xNorm, &stTempVector);
     }
 }
 

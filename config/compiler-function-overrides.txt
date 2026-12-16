@@ -115,3 +115,5 @@ GLIPS2_vProcessWater2DEffectOLD 3.0.3-pad7b
 # the unit needs 3.0.1: HIE_fn_vRefreshHierarchy, HIE_fn_vInvalidate... and
 # ApplyFunctionOnHierarchy drop to EQUIVALENT under 3.0.3.
 fn_xIntersectSegmentWithRepositioningSuperObject 3.0.3-pad7b
+# PS2glMotionBlur (user-approved 2026-12-16): matches only under 3.0.3-pad7b with the inline PS2glMotionBlurQuad(float) source; the other 11 functions in PS2GL_BufferControl.c stay on library 3.0.1.
+PS2glMotionBlur 3.0.3-pad7b

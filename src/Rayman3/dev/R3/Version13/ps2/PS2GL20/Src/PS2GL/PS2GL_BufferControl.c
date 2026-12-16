@@ -2723,6 +2723,14 @@ void MySwapBuff3Dc(anon_33* db, int bufferNum)
     }
 }
 
+/* Retail evaluates the colour argument before the alpha conversion, as an
+ * inlined call's parameter does; the 0.5f literal passed directly is
+ * materialised after it. */
+inline void PS2glMotionBlurQuad(float fColor)
+{
+    internalFullScreenQuad(0x4000, fColor, fColor, fColor, 0.001f * (float)g_PS2glContext.uiMotionBlurIntensity, 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 1);
+}
+
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_BufferControl.c lines 1016–1046 */
 /* addr: 0x00141910  size: 700 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2776,44 +2784,28 @@ void PS2glMotionBlur(void)
 {
     anon_47 qword;
     anon_47 qOldAlpha;
-    unsigned long ullGs;
 
     qOldAlpha = *(anon_47*)&g_gsContext.ALPHA_1;
+    g_gsContext.ALPHA_1.A = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+    g_gsContext.ALPHA_1.B = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+    g_gsContext.ALPHA_1.C = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+    g_gsContext.ALPHA_1.D = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+
     qword.u64Data[0] = 0x60;
+    qword.ubData[8] = 0x14; GsSendData(0xE, &qword);
 
-    g_gsContext.ALPHA_1.A = 0;
-    g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-    g_gsContext.ALPHA_1.B = 1;
-    g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-    g_gsContext.ALPHA_1.C = 0;
-    g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-    g_gsContext.ALPHA_1.D = 1;
-    g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-    qword.ubData[8] = 0x14;
-
-    GsSendData(0xE, (void*)&qword);
-
-    ullGs = (unsigned long)g_PS2glContext.iFrameBufferFront
+    qword.u64Data[0] = (unsigned long)g_PS2glContext.iFrameBufferFront
           | ((unsigned long)(g_stBufferInfo.iScreenWidth / 64) << 14)
           | ((unsigned long)g_gsContext.FRAME_1.PSM << 20)
           | ((unsigned long)10 << 26) | ((unsigned long)9 << 30);
-    qword.u64Data[0] = ullGs;
-    qword.ubData[8] = 6;
 
-    GsSendData(0xE, (void*)&qword);
+    qword.ubData[8] = 6; GsSendData(0xE, &qword);
+    g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
+    PS2glMotionBlurQuad(0.5f);
 
-    g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
-    g_gsContext.TEXFLUSH.DATA = 1;
-
-    internalFullScreenQuad(0x4000, 0.5f, 0.5f, 0.5f, 0.001f * (float)g_PS2glContext.uiMotionBlurIntensity, 0.0f,
-                           (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight << 4 : g_stBufferInfo.iScreenHeight << 3),
-                           (float)(g_stBufferInfo.iScreenWidth << 4), 0.0f, 1);
-
-    qOldAlpha.ubData[8] = 0x42;
-
-    GsSendData(0xE, (void*)&qOldAlpha);
-
+    qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
     g_PS2glContext.bTexCubeChanged = 1;
+
     g_PS2glContext.abTex2DChanged[0] = 1;
     g_PS2glContext.abTex1DChanged[0] = 1;
 

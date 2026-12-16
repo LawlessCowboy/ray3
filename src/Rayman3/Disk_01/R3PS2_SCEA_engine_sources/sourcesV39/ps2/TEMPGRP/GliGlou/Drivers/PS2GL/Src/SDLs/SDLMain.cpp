@@ -3318,8 +3318,8 @@ void C_CharacterSdl::Start(void)
  */
 void C_CharacterSdl::PreprocessLighting(HIE_tdstSuperObject_* pSPO)
 {
-    float invcoeff;
     float coeff;
+    float invcoeff;
     char* pNextPointer;
     float (*pMatrix)[4][4];
     tag_stVU1MatriceL* pMatriceLighting;
@@ -3338,7 +3338,7 @@ void C_CharacterSdl::PreprocessLighting(HIE_tdstSuperObject_* pSPO)
         {
             float (*pNormal)[4];
 
-            pMatrix = (float (*)[4][4])&pSPO->hGlobalMatrix->stTransformMatrix; pNormal = pMTinSDL->mNormal;
+            pNormal = pMTinSDL->mNormal; pMatrix = (float (*)[4][4])&pSPO->hGlobalMatrix->stTransformMatrix;
             asm {
                 lqc2 vf1, 0x0(pMatrix)
                 lqc2 vf2, 0x10(pMatrix)
@@ -3357,16 +3357,16 @@ void C_CharacterSdl::PreprocessLighting(HIE_tdstSuperObject_* pSPO)
             float* pAmbient;
             float (*pColors)[4];
             float (*pPositions)[4];
+            int iCoeff;
+            int iInvCoeff;
 
             coeff = 0.4f;
             invcoeff = 0.6f;
-            pAmbientDst = ((tag_stVU1Parameters**)m_ppP)[0]->vAmbient; pAmbient = GLI_g_AmbientLight; pColors = GLI_g_LightColors; pPositions = GLI_g_LightPositions;
-            pPositionDst = pMatriceLighting->mDiffuseLightPosition; pColorDst = pMatriceLighting->mDiffuseLightColor;
+            pAmbientDst = ((tag_stVU1Parameters**)m_ppP)[0]->vAmbient; pColorDst = pMatriceLighting->mDiffuseLightColor; pAmbient = GLI_g_AmbientLight; pColors = GLI_g_LightColors; pPositions = GLI_g_LightPositions; pPositionDst = pMatriceLighting->mDiffuseLightPosition;
+            iCoeff = *(int*)&coeff; iInvCoeff = *(int*)&invcoeff;
             asm {
-                lw t2, coeff
-                lw t3, invcoeff
-                qmtc2 t3, vf10
-                qmtc2 t2, vf11
+                qmtc2 iInvCoeff, vf10
+                qmtc2 iCoeff, vf11
 
                 lqc2 vf1, 0x0(pAmbient)
                 lqc2 vf2, 0x0(pAmbientDst)
@@ -3440,7 +3440,7 @@ void C_CharacterSdl::PreprocessLighting(HIE_tdstSuperObject_* pSPO)
             float (*pPositions)[4];
 
             m_LastFrameUsed = GLI_g_FrameNumber;
-            pAmbientDst = ((tag_stVU1Parameters**)m_ppP)[0]->vAmbient; pAmbient = GLI_g_AmbientLight; pColors = GLI_g_LightColors; pPositions = GLI_g_LightPositions; pPositionDst = pMatriceLighting->mDiffuseLightPosition; pColorDst = pMatriceLighting->mDiffuseLightColor;
+            pAmbientDst = ((tag_stVU1Parameters**)m_ppP)[0]->vAmbient; pColorDst = pMatriceLighting->mDiffuseLightColor; pAmbient = GLI_g_AmbientLight; pColors = GLI_g_LightColors; pPositions = GLI_g_LightPositions; pPositionDst = pMatriceLighting->mDiffuseLightPosition;
             asm {
                 lqc2 vf1, 0x0(pAmbient)
 

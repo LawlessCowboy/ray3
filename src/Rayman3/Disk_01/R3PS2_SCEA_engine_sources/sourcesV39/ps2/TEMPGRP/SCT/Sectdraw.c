@@ -1448,66 +1448,58 @@ int SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector_* _p_stAbsolutePositionO
  */
 void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask, int _lCullingResult)
 {
-    short xI;
-    short xNbLights;
-    GLI_tdstLight_* hStaticLight;
-    SECT_tdstListOfStaticLights_* hStaticLightsElement;
+    short xI, xNbLights;
     SECT_tdstSector_* hSectorObject = _hSprObjSector->hLinkedObject.p_stSector;
     SECT_tdstListOfSOCharacters_* hCharacter;
     HIE_tdstSuperObject_* hCharacterSO;
     int lDrawmaskOfCharacter;
     unsigned int ulCustomBits;
 
-    if (!fn_bIsTransitionInProgress() || _hSprObjSector->xTransition)
-    {
+    if (fn_bIsTransitionInProgress() && !_hSprObjSector->xTransition)
+        return;
     GLIPS2_vPrepareDisplay(_p_stVpt);
     HIE_fn_vStartPS2MatStack();
-    if (_lCullingResult || g_bInGameMenu)
+    if ((_lCullingResult != 0) || (g_bInGameMenu))
     {
-    GLI_vResetTableOfActiveLightsForChar(1);
-    xNbLights = 0;
-    SECT_fn_vSendFogToViewport(_p_stVpt, _hSprObjSector);
-    if (((unsigned int)_lDrawMask & 0x8000) && (_hSprObjSector->lDrawModeMask & 0x8000))
-    {
-        SECT_tdstSector_* hLightSector = _hSprObjSector->hLinkedObject.p_stSector;
-        hStaticLightsElement = hLightSector->stListOfStaticLights.hFirstElementOpt;
-        for (xI = 0; xI < hLightSector->stListOfStaticLights.lNumberOfElementsOpt; xI++)
+        GLI_vResetTableOfActiveLightsForChar(1);
+        xNbLights = 0;
+        SECT_fn_vSendFogToViewport(_p_stVpt, _hSprObjSector);
+        if (((unsigned int)_lDrawMask & 0x8000) && (_hSprObjSector->lDrawModeMask & 0x8000))
         {
-            hStaticLight = hStaticLightsElement->hStaticLights;
-            if (GLI_ucGetObjectLighted(hStaticLight) & 2)
-            {
-                GLI_vAddLightToViewport(_p_stVpt, hStaticLight);
-                xNbLights++;
-            }
-            hStaticLightsElement++;
+            SECT_tdstSector_* hLightSector = _hSprObjSector->hLinkedObject.p_stSector; SECT_tdstListOfStaticLights_* hStaticLightsElement; GLI_tdstLight_* hStaticLight; short xNotAdd = 0; for (hStaticLightsElement = hLightSector->stListOfStaticLights.hFirstElementOpt, xI = 0; xI < hLightSector->stListOfStaticLights.lNumberOfElementsOpt; xI++, hStaticLightsElement = hStaticLightsElement + 1) { hStaticLight = hStaticLightsElement->hStaticLights; if (GLI_ucGetObjectLighted(hStaticLight) & 2) { GLI_vAddLightToViewport(_p_stVpt, hStaticLight); xNotAdd++; } } xNbLights = xNotAdd;
         }
-    }
-    GEO_vSetZFar(fn_xGetSectorZFar(_hSprObjSector));
-    GEO_vSetZFarTransparencyZone(0.0f);
-    for (xI = 0, hCharacter = hSectorObject->stListOfCharacters.hFirstElementDyn; hCharacter != NULL; hCharacter = hCharacter->hNextBrotherDyn, xI++)
-    {
-        hCharacterSO = hCharacter->hPointerOfCharacter;
-        lDrawmaskOfCharacter = hCharacterSO->lDrawModeMask;
-        ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hCharacterSO);
-        GEO_xReinitZFarTransparencyLevel();
-        if ((!g_bInGameMenu || (ulCustomBits & 0x100000)) && (lDrawmaskOfCharacter & 0x200000))
         {
-            g_bDisplayingActors = 1;
-            g_pActorBeingDisplayed = hCharacterSO;
-            HIE_fn_vSendCharacterToViewportPS2(_p_stVpt, hCharacterSO, lDrawmaskOfCharacter & _lDrawMask, _lCullingResult);
-            g_bDisplayingActors = 0;
-            g_pActorBeingDisplayed = NULL;
-            if ((ulCustomBits & 0x100) && !fn_bIsTransitionInProgress())
+            GEO_vSetZFar(fn_xGetSectorZFar(_hSprObjSector));
+            GEO_vSetZFarTransparencyZone(0.0f);
+            xI = 0; hCharacter = hSectorObject->stListOfCharacters.hFirstElementDyn;
+            goto test;
+            body:
             {
-                SCT_vClearCop0Register24();
-                SHW_fn_vDrawShadow(_p_stVpt, hCharacterSO, _hSprObjSector, _lDrawMask);
-                SCT_vClearCop0Register24Sync();
+                hCharacterSO = hCharacter->hPointerOfCharacter;
+                lDrawmaskOfCharacter = hCharacterSO->lDrawModeMask;
+                ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hCharacterSO);
+                GEO_xReinitZFarTransparencyLevel();
+                if ((!g_bInGameMenu) || (ulCustomBits & 0x100000))
+                if (lDrawmaskOfCharacter & 0x200000)
+                {
+                    g_bDisplayingActors = 1;
+                    g_pActorBeingDisplayed = hCharacterSO;
+                    HIE_fn_vSendCharacterToViewportPS2(_p_stVpt, hCharacterSO, lDrawmaskOfCharacter & _lDrawMask, _lCullingResult);
+                    g_bDisplayingActors = 0;
+                    g_pActorBeingDisplayed = NULL;
+                    if ((ulCustomBits & 0x100) && !fn_bIsTransitionInProgress())
+                    {
+                        SCT_vClearCop0Register24();
+                        SHW_fn_vDrawShadow(_p_stVpt, hCharacterSO, _hSprObjSector, _lDrawMask);
+                        SCT_vClearCop0Register24Sync();
+                    }
+                }
+                hCharacter = hCharacter->hNextBrotherDyn; xI++;
             }
+            test: if (hCharacter != NULL) goto body;
         }
-    }
-    if (xNbLights)
-        GLI_vPopLightsInViewport(0, xNbLights);
-    }
+        if (xNbLights)
+            GLI_vPopLightsInViewport((int)_p_stVpt, (unsigned int)xNbLights);
     }
 }
 

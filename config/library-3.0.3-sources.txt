@@ -22,3 +22,5 @@ src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Lists.c
 # alternating compare-chain delay-slot nops, jump-table case padding). The four
 # other recorded matches in the file still match; 0 lost.
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_InitContext.c
+# PS2GL_Fog.c (user-approved 2026-12-16): impPS2glFogfv matches under library 3.0.3 with a plain (unsigned int)fValue cast.
+src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Fog.c

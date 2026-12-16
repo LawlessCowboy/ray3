@@ -541,14 +541,15 @@ tdstNodeInterpret_* fn_p_stCustomValuesProc(HIE_tdstSuperObject_* p_SuperObjPers
     tdeProcedureId_ eProcedureId = p_stTree[-1].uDummy.uId.eProcedureId;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
     short xIndex;
-    MTH3D_tdstVector_ stTmpVec;
+    float xValue;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch ((int)eProcedureId) {
     case 0xbf:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xIndex = (short)stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        fn_vStandardGameSetCustomFloatSO(hNewSuperObjPerso, xIndex, stParam.uParam.xValue);
+        /* Permuter-found: assigning xValue inside the argument loads it before hNewSuperObjPerso, as retail does. */
+        fn_vStandardGameSetCustomFloatSO(hNewSuperObjPerso, xIndex, xValue = stParam.uParam.xValue);
         break;
     case 0xc0:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -556,13 +557,13 @@ tdstNodeInterpret_* fn_p_stCustomValuesProc(HIE_tdstSuperObject_* p_SuperObjPers
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         fn_vStandardGameSetCustomLongSO(hNewSuperObjPerso, xIndex, stParam.uParam.lValue);
         break;
-    case 0xc1:
+    case 0xc1: {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xIndex = (short)stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        AI_vCopyVector(&stTmpVec, &stParam.uParam.stVectorValue);
+        MTH3D_tdstVector_ stTmpVec = stParam.uParam.stVectorValue;
         fn_vStandardGameSetCustomVectorSO(hNewSuperObjPerso, xIndex, &stTmpVec);
-        break;
+        } break;
     }
     return p_stTree;
 }
@@ -1737,9 +1738,9 @@ void AI_vProcessSetPersoAtModulePosition(AI_tdstBatchOrder_* p_stBatchOrder)
         ((unsigned int*)&stTempVector2)[0] = ((unsigned int*)&hRefMatrix->stData.stCol_4)[0];
         ((unsigned int*)&stTempVector2)[1] = ((unsigned int*)&hRefMatrix->stData.stCol_4)[1];
         ((unsigned int*)&stTempVector2)[2] = ((unsigned int*)&hRefMatrix->stData.stCol_4)[2];
-        stTempVector1.xX += stTempVector2.xX;
-        *(float*)(int)&stTempVector1.xY += stTempVector2.xY;
-        *(float*)(int)&stTempVector1.xZ += stTempVector2.xZ;
+        stTempVector1.xX = stTempVector1.xX + stTempVector2.xX;
+        *(float*)(int)&stTempVector1.xY = *(float*)(int)&stTempVector1.xY + stTempVector2.xY;
+        *(float*)(int)&stTempVector1.xZ = *(float*)(int)&stTempVector1.xZ + stTempVector2.xZ;
         if (hDynam && fn_p_stDynamGetDynamics(hDynam)) {
             MEC_vInitTranslation(fn_p_stDynamGetDynamics(hDynam), hPersoToMove, &stTempVector1);
             *hMatrix = *hRefMatrix;
@@ -3104,6 +3105,8 @@ tdstNodeInterpret_* fn_p_stChangeGameMaterialZDx(HIE_tdstSuperObject_* p_SuperOb
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#define MTH3D_M_vSubVector(VectDest, VectA, VectB) { (VectDest)->xX = (VectA)->xX - (VectB)->xX; (VectDest)->xY = (VectA)->xY - (VectB)->xY; (VectDest)->xZ = (VectA)->xZ - (VectB)->xZ; }
+#define MTH3D_M_vAddVector(VectDest, VectA, VectB) { (VectDest)->xX = (VectA)->xX + (VectB)->xX; (VectDest)->xY = (VectA)->xY + (VectB)->xY; (VectDest)->xZ = (VectA)->xZ + (VectB)->xZ; }
 tdstNodeInterpret_* fn_p_stFixePositionZDx(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     tdstGetSetParam_ stParam;
@@ -3142,19 +3145,15 @@ tdstNodeInterpret_* fn_p_stFixePositionZDx(HIE_tdstSuperObject_* p_SuperObjPerso
             COL_vSetPointOfObject(hGeoObj, p_stVector, 0);
             break;
         case 8: {
-            float xDX, xDY, xDZ;
+            MTH3D_tdstVector_ stTmpVector;
             COL_vGetMinMaxPointOfIndexedAlignedBox(hGeoObj, 0, 0, &xMinPoint, &xMaxPoint);
             COL_vGetPointOfObject(hGeoObj, &stVectorMin, xMinPoint);
             COL_vGetPointOfObject(hGeoObj, &stVectorMax, xMaxPoint);
-            xDX = p_stVector->xX - stVectorMin.xX;
-            xDY = p_stVector->xY - *(float*)(int)&stVectorMin.xY;
-            xDZ = p_stVector->xZ - *(float*)(int)&stVectorMin.xZ;
-            stVectorMin.xX += xDX;
-            *(float*)(int)&stVectorMin.xY += xDY;
-            *(float*)(int)&stVectorMin.xZ += xDZ;
-            stVectorMax.xX += xDX;
-            *(float*)(int)&stVectorMax.xY += xDY;
-            *(float*)(int)&stVectorMax.xZ += xDZ;
+            MTH3D_M_vSubVector(&stTmpVector, p_stVector, &stVectorMin);
+
+
+            MTH3D_M_vAddVector(&stVectorMin, &stVectorMin, &stTmpVector);
+            MTH3D_M_vAddVector(&stVectorMax, &stVectorMax, &stTmpVector);
             COL_vSetPointOfObject(hGeoObj, &stVectorMin, xMinPoint);
             COL_vSetPointOfObject(hGeoObj, &stVectorMax, xMaxPoint);
             break;
@@ -6716,6 +6715,8 @@ tdstNodeInterpret_* fn_p_st_InputProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Reading the source through a volatile pointer keeps retail's ld-then-lwc1 order with the source address in v1. */
+inline void AI_vCopyVectorV(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pSrc) { AI_tdstRawVector_* _pD = (AI_tdstRawVector_*)_pDst; volatile AI_tdstRawVector_* _pS = (volatile AI_tdstRawVector_*)_pSrc; unsigned long long _ulXY = _pS->ulXY; float _xZ = _pS->xZ; _pD->ulXY = _ulXY; _pD->xZ = _xZ; }
 tdstNodeInterpret_* fn_p_st_PAD2_Procedure(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     tdstGetSetParam_ stParam;
@@ -6727,7 +6728,7 @@ tdstNodeInterpret_* fn_p_st_PAD2_Procedure(HIE_tdstSuperObject_* p_SuperObjPerso
     if (ucPadNumber > 15) ucPadNumber = 0;
     switch ((int)eProcedureId) {
     case 0x18f:
-        AI_vCopyVector(&stVector, &stParam.uParam.stVectorValue);
+        AI_vCopyVectorV(&stVector, &stParam.uParam.stVectorValue);
         IPT_fn_vSetGlobalVectorForPadNumber(ucPadNumber, &stVector);
         break;
     case 0x190:

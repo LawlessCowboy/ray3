@@ -6748,13 +6748,13 @@ void AGO2_vTestExploseWall(void)
  */
 unsigned int AGO2_MEM_Alloc(unsigned int Size)
 {
-    unsigned int Difference;
-    unsigned int j;
-    unsigned int MinDifference;
-    unsigned int MinZone;
-    unsigned int* Pointer;
-    unsigned int TempSize;
     unsigned int i;
+    unsigned int TempSize;
+    unsigned int* Pointer;
+    unsigned int MinZone;
+    unsigned int MinDifference;
+    unsigned int j;
+    unsigned int Difference;
 
     if (g_AGO2_MEM_NbOfAllocatedBlocs >= 5000)
     {
@@ -6798,7 +6798,7 @@ unsigned int AGO2_MEM_Alloc(unsigned int Size)
     *(Pointer + 1) = TempSize;
     g_AGO2_MEM_FreeZones[MinZone].pStart += TempSize;
     g_AGO2_MEM_FreeZones[MinZone].Size -= TempSize;
-    g_AGO2_MEM_CurrentHandle++;
     g_AGO2_MEM_NbOfAllocatedBlocs++;
+    g_AGO2_MEM_CurrentHandle++;
     return g_AGO2_MEM_CurrentHandle - 1;
 }

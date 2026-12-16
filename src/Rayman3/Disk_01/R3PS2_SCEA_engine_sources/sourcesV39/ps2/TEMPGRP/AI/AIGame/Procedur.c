@@ -4788,6 +4788,39 @@ tdstNodeInterpret_* fn_p_stHitPointsProcedure(HIE_tdstSuperObject_* p_SuperObjPe
     return p_stTree;
 }
 
+inline tdstNodeInterpret_* fn_p_stSetHitPointsMax(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstEngineObject_* p_stObject)
+{
+    tdstGetSetParam_ stParam;
+    unsigned char ucValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+    fn_vSetHitPointsMax(p_stObject, ucValue);
+    return p_stTree;
+}
+
+inline tdstNodeInterpret_* fn_p_stAddHitPointsMax(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstEngineObject_* p_stObject)
+{
+    tdstGetSetParam_ stParam;
+    unsigned char ucValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+    fn_vAddHitPointsMax(p_stObject, ucValue);
+    return p_stTree;
+}
+
+inline tdstNodeInterpret_* fn_p_stSubHitPointsMax(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstEngineObject_* p_stObject)
+{
+    tdstGetSetParam_ stParam;
+    unsigned char ucValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+    (void)fn_ucSubHitPointsMax(p_stObject, ucValue);
+    return p_stTree;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Procedur.c lines 1095–1139 */
 /* addr: 0x0023af40  size: 416 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -4810,49 +4843,37 @@ tdstNodeInterpret_* fn_p_stHitPointsProcedure(HIE_tdstSuperObject_* p_SuperObjPe
  */
 tdstNodeInterpret_* fn_p_stHitPointsMaxProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    tdeProcedureId_ eProcedureId;
-    tdstEngineObject_* p_stObject;
     tdstGetSetParam_ stParam;
-
-    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
     switch (eProcedureId)
     {
     case eProc_SetHitPointsMax:
-    {
-        tdstGetSetParam_ stValue;
+        return fn_p_stSetHitPointsMax(p_SuperObjPerso, p_stTree, stParam.uDummy.uParam.p_stEngObjValue);
+        break;
 
-        p_stObject = stParam.uDummy.uParam.p_stEngObjValue;
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        fn_vSetHitPointsMax(p_stObject, (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uDummy.uParam.xValue) : stValue.uDummy.uParam.lValue);
-        return p_stTree;
-    }
     case eProc_SetHitPointsMaxToInitValue:
         fn_vSetHitPointsMaxToInitValue(stParam.uDummy.uParam.p_stEngObjValue);
         return p_stTree;
+        break;
+
     case eProc_SetHitPointsMaxToMaxValue:
         fn_vSetHitPointsMaxToMaxValue(stParam.uDummy.uParam.p_stEngObjValue);
         return p_stTree;
+        break;
+
     case eProc_AddHitPointsMax:
-    {
-        tdstGetSetParam_ stValue;
+        return fn_p_stAddHitPointsMax(p_SuperObjPerso, p_stTree, stParam.uDummy.uParam.p_stEngObjValue);
+        break;
 
-        p_stObject = stParam.uDummy.uParam.p_stEngObjValue;
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        fn_vAddHitPointsMax(p_stObject, (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uDummy.uParam.xValue) : stValue.uDummy.uParam.lValue);
-        return p_stTree;
-    }
     case eProc_SubHitPointsMax:
-    {
-        tdstGetSetParam_ stValue;
+        return fn_p_stSubHitPointsMax(p_SuperObjPerso, p_stTree, stParam.uDummy.uParam.p_stEngObjValue);
+        break;
 
-        p_stObject = stParam.uDummy.uParam.p_stEngObjValue;
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        fn_ucSubHitPointsMax(p_stObject, (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uDummy.uParam.xValue) : stValue.uDummy.uParam.lValue);
-        return p_stTree;
-    }
+    default:
+        break;
     }
 
     return p_stTree;
@@ -5167,31 +5188,52 @@ tdstNodeInterpret_* fn_p_stListProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, 
         return p_stTree;
 
     case eProc_DeleteFamilyInList:
-        ucPos = 0;
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
-        hFamily = stParam2.uDummy.uParam.hFamily;
-        while ((hPerso = fn_p_stGetPersoInList(p_stList, ucPos)) != NULL)
         {
-            if (hPerso->hLinkedObject.p_stCharacter->h_3dData->h_Family == hFamily)
-                fn_vDeletePersoAtPositionInList(p_stList, ucPos);
-            else
-                ucPos++;
+            HIE_tdstSuperObject_* hPerso;
+            tdstFamilyList_* hFamily;
+            unsigned char ucPos = 0;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+            hFamily = stParam2.uDummy.uParam.hFamily;
+
+            hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
+            while (hPerso)
+            {
+                if (hPerso->hLinkedObject.p_stCharacter->h_3dData->h_Family == hFamily)
+                    fn_vDeletePersoAtPositionInList(p_stList, ucPos);
+                else
+                    ucPos++;
+                hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
+            }
         }
         return p_stTree;
+        break;
 
     case eProc_DeleteModelInList:
-        ucPos = 0;
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
-        p_stModel = stParam2.uDummy.uParam.p_stModel;
-        while ((hPerso = fn_p_stGetPersoInList(p_stList, ucPos)) != NULL)
         {
-            hBrain = hPerso->hLinkedObject.p_stCharacter->h_Brain;
-            if (hBrain && hBrain->p_stMind->p_stAIModel == p_stModel)
-                fn_vDeletePersoAtPositionInList(p_stList, ucPos);
-            else
-                ucPos++;
+            HIE_tdstSuperObject_* hPerso;
+            AI_tdstAIModel_* p_stModel;
+            unsigned char ucPos = 0;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+            p_stModel = stParam2.uDummy.uParam.p_stModel;
+
+            hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
+            while (hPerso)
+            {
+                tdstBrain_* hBrain;
+                if (((hBrain = hPerso->hLinkedObject.p_stCharacter->h_Brain) != 0) && (hBrain->p_stMind->p_stAIModel == p_stModel))
+                    fn_vDeletePersoAtPositionInList(p_stList, ucPos);
+                else
+                    ucPos++;
+                hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
+            }
         }
         return p_stTree;
+        break;
+
+    default:
+        break;
     }
 
     return p_stTree;

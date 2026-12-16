@@ -5676,48 +5676,45 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
  */
 tdstNodeInterpret_* fn_p_stRealFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    float xTmp;
-    float xResult;
-    float xValue1;
-    float xValue2;
-
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    xResult = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+    float xValue1, xValue2, xCoeff, xResult, xTmp;
+    int iNbFrames;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     xValue1 = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    xCoeff = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     xValue2 = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
 
-    switch (MTH_M_xRealToLong(0.5f + (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (1000.0f * g_stEngineStructure.stEngineTimer.xFrameLength)))
+    iNbFrames = MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (g_stEngineStructure.stEngineTimer.xFrameLength * 1000.0f) + 0.5f);
+    switch (iNbFrames)
     {
     case 1:
+        xResult = xCoeff;
         break;
     case 2:
-        xValue1 = xValue1 * xValue1;
+        xResult = xCoeff * xCoeff;
         break;
     case 3:
-        xTmp = xValue1 * xValue1;
-        xValue1 = xValue1 * xTmp;
+        xResult = (xCoeff * xCoeff) * xCoeff;
         break;
     case 4:
-        xTmp = xValue1 * xValue1;
-        xValue1 = xTmp * xTmp;
+        xTmp = xCoeff * xCoeff;
+        xResult = xTmp * xTmp;
         break;
     case 5:
-        xTmp = xValue1 * xValue1;
-        xTmp = xTmp * xTmp;
-        xValue1 = xValue1 * xTmp;
+        xTmp = xCoeff * xCoeff;
+        xResult = (xTmp * xTmp) * xCoeff;
         break;
     default:
-        xTmp = xValue1 * xValue1 * xValue1;
-        xValue1 = xTmp * xTmp;
-        break;
+        xTmp = (xCoeff * xCoeff) * xCoeff;
+        xResult = xTmp * xTmp;
     }
 
-    xResult = xResult - xValue2;
-    xResult = xResult * xValue1;
+    xValue1 = xValue1 - xValue2;
+    xResult = xValue1 * xResult;
     xResult = xResult + xValue2;
     p_stValue->uDummy.uParam.xValue = xResult;
     p_stValue->eType = E_vt_Float;
@@ -6708,6 +6705,13 @@ void fn_vReInitAllDynamicActors(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Rayman 2 style HIE accessor (HieExt.h); the inlined call changes MWCC's
+ * register numbering so both levels of the recursive walk match retail. */
+static inline HIE_tdstSuperObject_* HIE_fn_hGetSuperObjectFirstChild(HIE_tdstSuperObject_* hSuperObj)
+{
+    return hSuperObj->hFirstElementDyn;
+}
+
 #pragma auto_inline on
 void fn_vReinitActors(HIE_tdstSuperObject_* hSuperObj)
 {
@@ -6720,7 +6724,7 @@ void fn_vReinitActors(HIE_tdstSuperObject_* hSuperObj)
             fn_vReinitAIWithFlags(hBrain->p_stMind, 0);
     }
     else
-        for (hChild = hSuperObj->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild))
+        for (hChild = HIE_fn_hGetSuperObjectFirstChild(hSuperObj), hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild))
             fn_vReinitActors(hChild);
 }
 #pragma auto_inline reset

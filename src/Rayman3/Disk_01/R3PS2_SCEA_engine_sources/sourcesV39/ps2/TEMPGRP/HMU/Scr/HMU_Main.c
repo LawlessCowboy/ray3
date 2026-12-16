@@ -50,27 +50,33 @@ void InvalidDCache(void* start, void* end);
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\HMU\Scr\HMU_Main.c lines 197–241 */
 /* addr: 0x002ed560  size: 452 bytes */
+#pragma push
+#pragma opt_strength_reduction off
 void GLI_vGsStoreFrameBufferInto128x128x16__FPUssiis(unsigned short* _DestinationBuffer, short vram, int WIDTH, int HEIGHT, short CurrentPSM)
 {
     sceGsStoreImage StoreImage;
-    unsigned char* p_ucLine;
+    int y;
     unsigned char* p_ucPixel;
     sceDmaChan* p_stDmaVif;
-    int y;
-    int iLine;
+    unsigned char* p_ucLine;
+    int iOffset;
     unsigned int x;
     int iColumn;
+    short PSM = CurrentPSM;
+    int iLine;
+    unsigned char R, G, B;
 
     p_ucLine = (unsigned char*)malloc(WIDTH * 4);
     p_stDmaVif = sceDmaGetChan(1);
     sceDmaGetChan(2);
-    if (CurrentPSM == 0x31)
-        CurrentPSM = 0x30;
-    if (CurrentPSM == 1)
-        CurrentPSM = 0;
+    if (PSM == 0x31)
+        PSM = 0x30;
+    if (PSM == 1)
+        PSM = 0;
     for (y = 0, iLine = 0; y < 256; y += 2, iLine++)
     {
-        sceGsSetDefStoreImage(&StoreImage, vram, WIDTH / 64, CurrentPSM, 0, y, WIDTH, 1);
+        iOffset = iLine * 128;
+        sceGsSetDefStoreImage(&StoreImage, vram, WIDTH / 64, PSM, 0, y, WIDTH, 1);
         FlushCache(0);
         sceGsExecStoreImage(&StoreImage, p_ucLine);
         sceGsSyncPath(0, 0);
@@ -79,9 +85,13 @@ void GLI_vGsStoreFrameBufferInto128x128x16__FPUssiis(unsigned short* _Destinatio
         p_ucPixel = p_ucLine;
         for (x = 0, iColumn = 0; x < 256; x += 2, iColumn++)
         {
-            _DestinationBuffer[iColumn + iLine * 128] = ((unsigned int)p_ucPixel[0] >> 3) + ((((unsigned int)p_ucPixel[2] >> 3) << 10) + 0x8000 + (((unsigned int)p_ucPixel[1] >> 3) << 5));
+            B = p_ucPixel[2];
+            G = p_ucPixel[1];
+            R = p_ucPixel[0];
             p_ucPixel += 8;
+            _DestinationBuffer[iColumn + iOffset] = ((unsigned int)R >> 3) + ((((unsigned int)B >> 3) << 10) + 0x8000 + (((unsigned int)G >> 3) << 5));
         }
     }
     free(p_ucLine);
 }
+#pragma pop

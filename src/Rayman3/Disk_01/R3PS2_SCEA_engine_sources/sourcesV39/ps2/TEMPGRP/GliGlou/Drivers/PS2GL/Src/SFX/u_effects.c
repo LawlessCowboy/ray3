@@ -1537,14 +1537,21 @@ void AE_Filter_BlurUsingDestAlpha2(void)
 {
     static float dx;
     static float dy;
+    const float h = 0.5f;
+    float u2;
+    float v2;
+    float r;
 
     AE_Begin();
     AE_SetDrawTarget(0);
     AE_SetTexture(0);
     AE_SetGS(0, 1, 1, 1, 0x80);
-    dx = 6.0f * FRR(-1.0f, 1.0f) / 640.0f;
+    r = FRR(-1.0f, 1.0f);
+    dx = 6.0f * r / 640.0f;
     dy = 6.0f * FRR(-1.0f, 1.0f) / 448.0f;
-    AE_DrawWindowWithoutOptimization(0.0f, 0.0f, 100.0f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, -dx, -dy, 1.0f - dx, 1.0f - dy);
+    u2 = 1.0f - dx;
+    v2 = 1.0f - dy;
+    AE_DrawWindowWithoutOptimization(0.0f, 0.0f, 100.0f, 100.0f, h, h, h, h, -dx, -dy, u2, v2);
     AE_End();
 }
 

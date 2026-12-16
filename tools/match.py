@@ -1833,6 +1833,98 @@ def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict]
     return rows, ''
 
 
+def command_jump_tables(args: argparse.Namespace) -> int:
+    """Compare the switch jump tables (compiler-generated @N rodata) a function uses with retail.
+
+    check-data cannot see these tables, because MWCC names them @N and they
+    are referenced only through %hi/%lo pairs in the function.  For each
+    .rodata object the candidate function addresses by a %hi/%lo pair, this
+    finds the retail table through the same pair in the retail text, then
+    compares each entry as a function-relative offset.
+    """
+    import struct
+    from elftools.elf.elffile import ELFFile
+    from elftools.elf.relocation import RelocationSection
+    _, symbols, main, _, _ = target_context()
+    entry = find_entry(args.function, cached_source_index(symbols, main))
+    if entry['source'] is None:
+        print(f"SOURCE_UNRECOVERED {entry['name']}")
+        return 1
+    source = Path(args.candidate).resolve() if args.candidate else ROOT / entry['source']
+    owner = entry['source']
+    override = function_compiler(entry.get('name'), owner)
+    obj_path, state = compile_source(source, owner=owner, compiler=override[0] if override else None)
+    if obj_path is None:
+        print(f"COMPILE_ERROR {entry['name']}\n{state}")
+        return 1
+    with open(obj_path, 'rb') as handle, open(TARGET_PATH, 'rb') as retail_handle:
+        obj = ELFFile(handle)
+        retail = ELFFile(retail_handle)
+        syms = list(obj.get_section_by_name('.symtab').iter_symbols())
+        candidates = [sym for sym in syms if sym.name == entry['name']]
+        if not candidates:
+            print(f"OBJECT_ERROR {entry['name']}: symbol not in candidate object")
+            return 1
+        text_index = candidates[0]['st_shndx']
+        faddr = entry['address']
+        segments = [(seg['p_vaddr'], seg['p_filesz'], seg.data()) for seg in retail.iter_segments()
+                    if seg['p_type'] == 'PT_LOAD']
+
+        def rword(addr: int) -> int | None:
+            for vaddr, size, data in segments:
+                if vaddr <= addr < vaddr + size:
+                    return struct.unpack('<I', data[addr - vaddr:addr - vaddr + 4])[0]
+            return None
+
+        tables: dict[int, int] = {}
+        for sec in obj.iter_sections():
+            if not isinstance(sec, RelocationSection) or sec['sh_info'] != text_index:
+                continue
+            his: dict[int, int] = {}
+            for rel in sec.iter_relocations():
+                sym = syms[rel['r_info_sym']]
+                index = sym['st_shndx']
+                if not isinstance(index, int) or not obj.get_section(index).name.startswith('.rodata'):
+                    continue
+                if rel['r_info_type'] == 5:
+                    his[index] = rel['r_offset']
+                elif rel['r_info_type'] == 6 and index in his:
+                    hi = (rword(faddr + his[index]) or 0) & 0xffff
+                    lo = (rword(faddr + rel['r_offset']) or 0) & 0xffff
+                    if lo >= 0x8000:
+                        lo -= 0x10000
+                    tables.setdefault(index, (hi << 16) + lo)
+        if not tables:
+            print(f"NO_JUMP_TABLES {entry['name']}")
+            return 0
+        equal = True
+        for index, raddr in tables.items():
+            section = obj.get_section(index)
+            data = section.data()
+            entries = {}
+            for sec in obj.iter_sections():
+                if isinstance(sec, RelocationSection) and sec['sh_info'] == index:
+                    for rel in sec.iter_relocations():
+                        sym = syms[rel['r_info_sym']]
+                        addend = rel['r_addend'] if sec.is_RELA() else struct.unpack(
+                            '<I', data[rel['r_offset']:rel['r_offset'] + 4])[0]
+                        in_function = sym['st_shndx'] == text_index
+                        entries[rel['r_offset']] = (in_function, sym['st_value'] + addend if in_function else (sym.name, addend))
+            diffs = []
+            for i in range(section['sh_size'] // 4):
+                ours = entries.get(i * 4)
+                word = rword(raddr + i * 4)
+                theirs = None if word is None else word - faddr
+                if ours is None or not ours[0] or ours[1] != theirs:
+                    diffs.append((i, ours[1] if ours else None, theirs))
+            shown = ', '.join(f'[{i}] ours={o if not isinstance(o, int) else hex(o)} retail={hex(t) if t is not None and t >= 0 else t}'
+                              for i, o, t in diffs) or 'none'
+            print(f"table {section.name}@0x{raddr:x} entries={section['sh_size'] // 4} differing: {shown}")
+            equal = equal and not diffs
+        print(f"{'JUMP_TABLES_EQUAL' if equal else 'JUMP_TABLES_DIFFER'} {entry['name']}")
+        return 0 if equal else 1
+
+
 def command_check_data(args: argparse.Namespace) -> int:
     _, symbols, main, _, _ = target_context()
     objects = data_ownership()
@@ -2895,6 +2987,11 @@ def main() -> int:
                                    help='recheck every source with recorded data')
     check_data_parser.add_argument('--verbose', action='store_true', help='also list matches and skips')
     check_data_parser.set_defaults(func=command_check_data)
+    jump_parser = sub.add_parser('jump-tables',
+                                 help="compare a function's switch jump tables with the retail bytes")
+    jump_parser.add_argument('function')
+    jump_parser.add_argument('--candidate', help='compile this scratch copy of the owning source instead')
+    jump_parser.set_defaults(func=command_jump_tables)
     coverage_parser = sub.add_parser('coverage')
     coverage_parser.add_argument('--json', action='store_true')
     coverage_parser.set_defaults(func=command_coverage)

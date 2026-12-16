@@ -41,3 +41,5 @@ src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PushPopAttrib.c
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_InitContext.c
 # PS2GL_DataInput.c: +2 (impPS2glFlush, impPS2glBegin; retail has the -O3,p loop-exit alignment nop after the VU1-busy wait); all recorded matches in the file still MATCH, 0 lost (the header note that DataInput.c loses 76 functions predates 'dividefix off').
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_DataInput.c
+# PS2glSetInteger: only -O3,p fills the delay slot after the unrolled-loop skip branch; all PS2GL_Get.c recorded matches kept
+src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Get.c

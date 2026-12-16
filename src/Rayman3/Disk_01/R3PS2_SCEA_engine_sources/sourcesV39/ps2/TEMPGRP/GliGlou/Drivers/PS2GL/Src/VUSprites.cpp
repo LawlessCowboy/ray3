@@ -4132,6 +4132,9 @@ int CSpriteController::SimpleSprite_UVAnim(GLI_tdstMaterial_* pMaterial, MTH3D_t
     return 0;
 }
 
+/* Scoped opt_lifetimes off: retail keeps pC in one register for both the VC
+ * and VT blocks. */
+#pragma opt_lifetimes off
 void CSpriteController::SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_tdstVector_* a3_fPosition2, GLI_tdstMaterial_* pMaterial, float fSizeX, int bFade, float Alpha1, float Alpha2)
 {
     unsigned int ColorOut;
@@ -4146,7 +4149,7 @@ void CSpriteController::SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_
     pC = (unsigned int*)m_CurrentVC;
     Alpha = (int)(127.0f * GLI_BIG_GLOBALS_xGlobalAlpha);
     ColorOut = Alpha << 24;
-    ColorCenter = ColorOut | 0x808080;
+    ColorCenter = ((unsigned int)Alpha << 24) | 0x808080;
     pC[0] = pC[1] = ColorOut;
     pC[6] = pC[7] = ColorOut;
     pC[2] = pC[3] = ColorCenter;
@@ -4155,10 +4158,8 @@ void CSpriteController::SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_
     pC = (unsigned int*)m_CurrentVT;
     pC[0] = 0;
     pC[1] = 0x1000;
-    pC[2] = 0x8000000;
-    pC[3] = 0x8001000;
-    pC[4] = 0x8000000;
-    pC[5] = 0x8001000;
+    pC[3] = (pC[2] = 0x8000000) | 0x1000;
+    pC[5] = (pC[4] = 0x8000000) | 0x1000;
     pC[6] = 0x10000000;
     pC[7] = 0x10001000;
     m_CurrentVT += 32;
@@ -4193,6 +4194,7 @@ void CSpriteController::SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_
     m_CurrentVP += 8;
     m_NbVertices += 8;
 }
+#pragma opt_lifetimes reset
 
 int CSpriteController::WorldOrthoPlanarSprite(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2)
 {

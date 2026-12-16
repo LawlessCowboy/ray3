@@ -47,6 +47,9 @@ void VU0_fn_vWaitEndLoadVU0(void)
     int Reg;
     int i;
 
+    /* No code: the self-assignment raises i's reference count, which
+     * puts i in s0 and Reg in s1 under the level-0 allocator. */
+    i = i;
     if (*(volatile unsigned int*)0x10008000 & 0x100)
     {
         Reg = VU0_g_keepit1;

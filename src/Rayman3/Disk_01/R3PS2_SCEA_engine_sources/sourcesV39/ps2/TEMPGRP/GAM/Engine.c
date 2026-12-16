@@ -1801,7 +1801,7 @@ void fn_vOneTrame(void)
                 goto lpViewportTest;
             lpViewportBody:
                 g_ucCurrentViewport = uc_ViewPortIndex;
-                ((void (*)(int))p_fn_vDisplayAll)(uc_ViewPortIndex);
+                ((void (*)(unsigned char))p_fn_vDisplayAll)(uc_ViewPortIndex);
                 uc_ViewPortIndex++;
             lpViewportTest:
                 if (uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode)
