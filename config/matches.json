@@ -51069,6 +51069,21 @@
       "status": "MISMATCH",
       "target_size": 952,
       "unresolved_relocations": []
+    },
+    {
+      "address": "0x001d1ee0",
+      "candidate_size": 16404,
+      "first_difference": 136,
+      "implementation": "void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType25AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType24AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType22AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType18AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType17AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType13AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType6AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType3AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType1204AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);\nvoid CreateType1203AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);\nvoid CreateType1202AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);\nvoid CreateType104AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);\nvoid CreateType83AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType67AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType28AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType65AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType21AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType15AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType35AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType62AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType60AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType52AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType72AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid CreateType8AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);\nvoid CreateType5AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);\nvoid AGO_vProcessPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p_stViewport);\nvoid AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p_stViewport);\nvoid AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport);\nvoid AGO_vReDisplayAllParts(GLD_tdstViewportAttributes_* _p_stViewport);\nvoid AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport);\nvoid AGO_vProcessAllParts(GLD_tdstViewportAttributes_* _p_stViewport);\nvoid AGO_fn_vDisplayBitmaps(GLD_tdstViewportAttributes_* p_stVpt);\nvoid AGO_vDisplayGAUGES(GLD_tdstViewportAttributes_* p_stVpt);\nvoid AGO_vDisplayIcones(GLD_tdstViewportAttributes_* p_stVpt);\nvoid AddIconeWithUVs(float* V1, float* V2, float Num, void* Mat, float* UV1, float* UV2);\nvoid AddIcone(float* V1, float* V2, float Num, void* Mat);\nvoid AGO_vSetIcon(int NumeroVp, int Num, float* V1, float* V2, float xTransparency, void* Mat);\nvoid AGO_vSetGauge(int NumeroVp, int NumeroGauge, float* V1, float* V2, float xNiveau, float xTransparency, void* hVisualMaterial1, void* hVisualMaterial2);\nvoid AGO_vDestroyAllParts(void);\nAGO_Part_* AGO_vCreatePart(unsigned int parm_ulType, float* parm_a3_fPosition, float* parm_a3_fDirection, float TimeLimit, float fScaleX, float fScaleY, void* pVisualMaterial);\nint AGO_ulGetElderOne(void);\nvoid AGO_vInit(void);\n\nextern void GLI_vSetGlobalAlpha(float fAlpha);\n\n/* The retail code takes the square root of the squared length with the R5900\n   sqrt.s instruction, which plain C cannot express under the baseline\n   (sqrtf becomes a library call). */\nstatic inline float AGO_MTH_xSqrt(float xValue)\n{\n    float xResult;\n    asm { sqrt.s xResult, xValue }\n    return xResult;\n}",
+      "line_offsets_equal": false,
+      "model": "claude-opus-5-5",
+      "name": "AGO_vAddParticleContd",
+      "reason": "Full 130-case reconstruction, 16404/16408 bytes, relocs 401/401, about 85 diff rows on the owner 3.0.3-pad7b profile (all 3.0.3 builds identical; 3.0/3.0.1/b22/b38 far off). First diff +0x88 is only the branch-target shift from 4 missing bytes in case 3102: 1.2f is loaded before the unsigned conversion where retail loads it after, losing a nop. Remaining: 69/71 AGO_vTransformHandVector float scheduling; 120 AddGauge trunc register f0/f1; 2022 bne operand order; 2030 constant registers. Constant-load order in 0/132/163/3102 flips with unrelated global changes (vreg-numbering sensitive). Levers that worked: Copy_a3f_Array as explicit p1/p2 at function scope; (float*)(int)/(unsigned int) casts at the AGO_CompareVector call sites in 163 (unfolded t0/t1 bases and the Pos=t0 colouring); int round-trip on the stack-array loops; ternary for 2901/2902; one-statement invsqrt in 175; 0.52333337f literal; helper AGO_vCreatePartFromVectors for 2021.",
+      "size": 16408,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO.c",
+      "status": "MISMATCH",
+      "target_size": 16408,
+      "unresolved_relocations": []
     }
   ],
   "data": {
@@ -61402,6 +61417,14 @@
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Lists.c",
       "status": "MATCH"
     },
+    "0x00151fb0": {
+      "address": "0x00151fb0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
+      "name": "impPS2glNewList",
+      "size": 464,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Lists.c",
+      "status": "MATCH"
+    },
     "0x00152180": {
       "address": "0x00152180",
       "compiler_profile": "mwccps2-3.0-011126-o3",
@@ -65754,6 +65777,22 @@
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PixelOperation.c",
       "status": "MATCH"
     },
+    "0x00162e50": {
+      "address": "0x00162e50",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
+      "name": "AE_SimpleBlurWithOptimization",
+      "size": 1232,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PixelOperation.c",
+      "status": "MATCH"
+    },
+    "0x00163320": {
+      "address": "0x00163320",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
+      "name": "AE_SimpleBlur",
+      "size": 1232,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PixelOperation.c",
+      "status": "MATCH"
+    },
     "0x001637f0": {
       "address": "0x001637f0",
       "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
@@ -66162,6 +66201,14 @@
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
       "status": "MATCH"
     },
+    "0x0016b2f0": {
+      "address": "0x0016b2f0",
+      "compiler_profile": "mwccps2-3.0.1-020123-lib",
+      "name": "PS2glAllocTexMem",
+      "size": 2256,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
+      "status": "MATCH"
+    },
     "0x0016bbc0": {
       "address": "0x0016bbc0",
       "compiler_profile": "mwccps2-3.0.1-020123-lib",
@@ -66175,6 +66222,14 @@
       "compiler_profile": "mwccps2-3.0-011126-o3",
       "name": "PS2glFreeTexBlockSafe",
       "size": 76,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
+      "status": "MATCH"
+    },
+    "0x0016be70": {
+      "address": "0x0016be70",
+      "compiler_profile": "mwccps2-3.0.1-020123-lib",
+      "name": "PS2glUpdateTexIndex",
+      "size": 600,
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Texture.c",
       "status": "MATCH"
     },
@@ -67696,7 +67751,7 @@
       "name": "VU1UpdateSimpleSpecularParam",
       "size": 904,
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_VU1_Pipeline.c",
-      "status": "EQUIVALENT"
+      "status": "MATCH"
     },
     "0x00184560": {
       "address": "0x00184560",
@@ -67704,7 +67759,7 @@
       "name": "VU1UpdateDiffuseOnlyParam",
       "size": 672,
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_VU1_Pipeline.c",
-      "status": "EQUIVALENT"
+      "status": "MATCH"
     },
     "0x00184800": {
       "address": "0x00184800",
@@ -75346,6 +75401,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/FuncRay2.cxx",
       "status": "MATCH"
     },
+    "0x0021c1a0": {
+      "address": "0x0021c1a0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_p_stTractionFactorFunction",
+      "size": 188,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/FuncRay2.cxx",
+      "status": "MATCH"
+    },
     "0x0021c260": {
       "address": "0x0021c260",
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
@@ -77591,6 +77654,14 @@
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
       "name": "fn_p_stLinkTableProcedure",
       "size": 212,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedur.c",
+      "status": "MATCH"
+    },
+    "0x0023a620": {
+      "address": "0x0023a620",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_p_stListEnsembleProcedure",
+      "size": 252,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedur.c",
       "status": "MATCH"
     },

@@ -4325,6 +4325,7 @@ void impPS2glNewList(unsigned int list, unsigned int mode)
 {
     tagListData* pData;
     tagListData** ppData;
+    unsigned int eMode = mode;
 
     ppData = PS2glSearchList(list);
     if ((unsigned int)g_pPS2glApiTable == (unsigned int)&g_PS2glApiTableList)
@@ -4356,11 +4357,15 @@ void impPS2glNewList(unsigned int list, unsigned int mode)
     g_PS2glContext.pCurListVCode = g_PS2glListVBuf.abCode;
     g_PS2glContext.pCurListTexUnit = (int*)g_PS2glListVBuf.aeTexUnit;
     g_PS2glListVBuf.nCount = 0;
-    if ((mode == 0x1302) || (mode == 0x1303))
-    {
-    }
+    /* Retail keeps a dead 'addiu/sltiu at' range compare with no branch: the
+     * then-body copy dies only after copy propagation, once the empty branch
+     * can no longer be cleaned up early. */
+    if ((unsigned int)(mode - 0x1302) <= 1)
+        eMode = mode;
     g_pPS2glApiTable = (int)&g_PS2glApiTableList;
     g_PS2glContext.bFinalCompile = 1;
+    if (eMode == mode)
+        return;
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1789–1966 */

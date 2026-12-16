@@ -1349,59 +1349,6 @@ void internalFullScreenQuadJeffWithoutOptimization(unsigned int mask, float x1, 
 void internalFullScreenQuadJeff(unsigned int mask, float x1, float y1, float x2, float y2, float R, float G, float B, float A, float u1, float v1, float u2, float v2);
 void AE_InternalGetBPandPSMFromID(int BufferID, unsigned long* pDestBP, unsigned long* pDestPSM);
 
-/* One blurred full-screen strip: the quad covers the whole framebuffer and
- * the colour is the neutral 0.5 grey. */
-#define AE_BLUR_QUAD(x1, y1, x2, y2, r, g, b, a) \
-    { \
-        float fOne = 1.0f; \
-        float fWidth = (float)(g_stBufferInfo.iScreenWidth * 16); \
-        float fZero = 0.0f; \
-        float fU1 = fZero * fWidth; \
-        float fU2 = fOne * fWidth; \
-        float fHeight; \
-        float fV1; \
-        float fV2; \
-        if (g_stBufferInfo.bPlainBufferMode) \
-        { \
-            fHeight = (float)(g_stBufferInfo.iScreenHeight * 16); \
-            fV1 = fZero * fHeight; \
-            fV2 = fOne * fHeight; \
-        } \
-        else \
-        { \
-            fHeight = (float)(g_stBufferInfo.iScreenHeight * 8); \
-            fV1 = fZero * fHeight; \
-            fV2 = fOne * fHeight; \
-        } \
-        internalFullScreenQuadJeffWithoutOptimization(0x4000, (x1), (y1), (x2), (y2), (r), (g), (b), (a), fU1, fV1, fU2, fV2); \
-    }
-
-/* The same strip, but drawn through the optimised full-screen quad path. */
-#define AE_BLUR_QUAD_OPT(x1, y1, x2, y2, r, g, b, a) \
-    { \
-        float fOne = 1.0f; \
-        float fWidth = (float)(g_stBufferInfo.iScreenWidth * 16); \
-        float fZero = 0.0f; \
-        float fU1 = fZero * fWidth; \
-        float fU2 = fOne * fWidth; \
-        float fHeight; \
-        float fV1; \
-        float fV2; \
-        if (g_stBufferInfo.bPlainBufferMode) \
-        { \
-            fHeight = (float)(g_stBufferInfo.iScreenHeight * 16); \
-            fV1 = fZero * fHeight; \
-            fV2 = fOne * fHeight; \
-        } \
-        else \
-        { \
-            fHeight = (float)(g_stBufferInfo.iScreenHeight * 8); \
-            fV1 = fZero * fHeight; \
-            fV2 = fOne * fHeight; \
-        } \
-        internalFullScreenQuadJeff(0x4000, (x1), (y1), (x2), (y2), (r), (g), (b), (a), fU1, fV1, fU2, fV2); \
-    }
-
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void plyPS2glAccum(anon_29* param0);
@@ -1466,49 +1413,6 @@ void internalReadFastRgbaPixels(int x, int y, int width, int height, unsigned in
 
 void internalPS2glDrawRgbaPixels(int x, int y, int width, int height, unsigned int format, unsigned int type, void* pixels);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 111–120 */
-/* addr: 0x00167330  size: 344 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 111
- *   +0x0004 -> line 115
- *   +0x0008 -> line 111
- *   +0x000c -> line 116
- *   +0x0010 -> line 111
- *   +0x0014 -> line 113
- *   +0x001c -> line 115
- *   +0x0020 -> line 113
- *   +0x0024 -> line 115
- *   +0x002c -> line 113
- *   +0x0030 -> line 115
- *   +0x0034 -> line 113
- *   +0x0038 -> line 115
- *   +0x003c -> line 113
- *   +0x0040 -> line 115
- *   +0x0044 -> line 113
- *   +0x0054 -> line 116
- *   +0x0060 -> line 114
- *   +0x0064 -> line 113
- *   +0x0068 -> line 114
- *   +0x006c -> line 115
- *   +0x0070 -> line 113
- *   +0x0078 -> line 114
- *   +0x007c -> line 113
- *   +0x0080 -> line 114
- *   +0x0084 -> line 113
- *   +0x0088 -> line 115
- *   +0x008c -> line 113
- *   +0x0090 -> line 115
- *   +0x00b8 -> line 114
- *   +0x00bc -> line 115
- *   +0x00d0 -> line 116
- *   +0x00d8 -> line 117
- *   +0x00e0 -> line 118
- *   +0x00e8 -> line 119
- *   +0x0148 -> line 120
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 void PS2glClearLastBits(void)
 {
     unsigned int iOldMask;
@@ -1524,736 +1428,6 @@ void PS2glClearLastBits(void)
     g_gsContext.ModFlgs.FRAME_1_Modified = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 123–454 */
-/* addr: 0x00165bb0  size: 6008 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 123
- *   +0x001c -> line 129
- *   +0x0020 -> line 123
- *   +0x002c -> line 136
- *   +0x0030 -> line 123
- *   +0x0034 -> line 131
- *   +0x0038 -> line 123
- *   +0x003c -> line 131
- *   +0x0044 -> line 136
- *   +0x0060 -> line 139
- *   +0x006c -> line 141
- *   +0x0080 -> line 142
- *   +0x0088 -> line 144
- *   +0x0090 -> line 147
- *   +0x0094 -> line 141
- *   +0x00b4 -> line 142
- *   +0x00b8 -> line 141
- *   +0x00bc -> line 142
- *   +0x00c0 -> line 141
- *   +0x00c4 -> line 144
- *   +0x00c8 -> line 142
- *   +0x00d0 -> line 143
- *   +0x00d4 -> line 142
- *   +0x00d8 -> line 143
- *   +0x00dc -> line 142
- *   +0x00e0 -> line 144
- *   +0x00e8 -> line 141
- *   +0x00ec -> line 144
- *   +0x00f0 -> line 141
- *   +0x00f8 -> line 144
- *   +0x00fc -> line 141
- *   +0x0100 -> line 148
- *   +0x0104 -> line 142
- *   +0x0108 -> line 145
- *   +0x010c -> line 142
- *   +0x0114 -> line 148
- *   +0x0118 -> line 142
- *   +0x011c -> line 148
- *   +0x0120 -> line 143
- *   +0x0124 -> line 148
- *   +0x0128 -> line 143
- *   +0x0130 -> line 145
- *   +0x0134 -> line 143
- *   +0x0138 -> line 145
- *   +0x013c -> line 144
- *   +0x0140 -> line 143
- *   +0x0144 -> line 144
- *   +0x0148 -> line 143
- *   +0x014c -> line 144
- *   +0x015c -> line 145
- *   +0x0160 -> line 144
- *   +0x0164 -> line 145
- *   +0x0168 -> line 144
- *   +0x016c -> line 143
- *   +0x0170 -> line 145
- *   +0x0174 -> line 143
- *   +0x0178 -> line 145
- *   +0x017c -> line 144
- *   +0x018c -> line 145
- *   +0x01a8 -> line 148
- *   +0x01b0 -> line 150
- *   +0x01c4 -> line 152
- *   +0x01e4 -> line 153
- *   +0x01ec -> line 154
- *   +0x01f0 -> line 153
- *   +0x01f4 -> line 154
- *   +0x01fc -> line 157
- *   +0x0210 -> line 160
- *   +0x0218 -> line 162
- *   +0x021c -> line 157
- *   +0x0220 -> line 162
- *   +0x0224 -> line 160
- *   +0x0228 -> line 158
- *   +0x022c -> line 162
- *   +0x0234 -> line 159
- *   +0x0238 -> line 158
- *   +0x023c -> line 162
- *   +0x0240 -> line 158
- *   +0x0244 -> line 162
- *   +0x0248 -> line 159
- *   +0x0250 -> line 162
- *   +0x0254 -> line 163
- *   +0x025c -> line 166
- *   +0x0270 -> line 168
- *   +0x0274 -> line 170
- *   +0x0284 -> line 171
- *   +0x028c -> line 172
- *   +0x0290 -> line 174
- *   +0x0294 -> line 172
- *   +0x0298 -> line 174
- *   +0x02b8 -> line 173
- *   +0x02bc -> line 172
- *   +0x02c0 -> line 173
- *   +0x02c4 -> line 174
- *   +0x02c8 -> line 172
- *   +0x02cc -> line 174
- *   +0x02d0 -> line 176
- *   +0x02d4 -> line 174
- *   +0x02e4 -> line 176
- *   +0x02ec -> line 174
- *   +0x02f0 -> line 176
- *   +0x02f4 -> line 174
- *   +0x02f8 -> line 177
- *   +0x02fc -> line 175
- *   +0x0300 -> line 173
- *   +0x0304 -> line 175
- *   +0x0308 -> line 173
- *   +0x030c -> line 174
- *   +0x0310 -> line 173
- *   +0x0314 -> line 174
- *   +0x0324 -> line 176
- *   +0x0328 -> line 177
- *   +0x032c -> line 176
- *   +0x0330 -> line 175
- *   +0x0338 -> line 176
- *   +0x0348 -> line 177
- *   +0x034c -> line 176
- *   +0x0350 -> line 177
- *   +0x0354 -> line 176
- *   +0x0358 -> line 179
- *   +0x035c -> line 177
- *   +0x0360 -> line 179
- *   +0x0364 -> line 177
- *   +0x0368 -> line 176
- *   +0x036c -> line 179
- *   +0x0370 -> line 176
- *   +0x037c -> line 177
- *   +0x0398 -> line 179
- *   +0x03a0 -> line 181
- *   +0x03a8 -> line 182
- *   +0x03b0 -> line 183
- *   +0x03b4 -> line 184
- *   +0x03b8 -> line 183
- *   +0x03bc -> line 184
- *   +0x03c4 -> line 185
- *   +0x0424 -> line 188
- *   +0x0460 -> line 189
- *   +0x0468 -> line 191
- *   +0x0470 -> line 193
- *   +0x048c -> line 195
- *   +0x0494 -> line 197
- *   +0x04a8 -> line 200
- *   +0x04b8 -> line 202
- *   +0x04c0 -> line 203
- *   +0x04c4 -> line 202
- *   +0x04c8 -> line 203
- *   +0x04cc -> line 202
- *   +0x04d0 -> line 203
- *   +0x04d4 -> line 204
- *   +0x04dc -> line 207
- *   +0x04e0 -> line 209
- *   +0x04e4 -> line 207
- *   +0x04e8 -> line 214
- *   +0x04ec -> line 209
- *   +0x04f0 -> line 207
- *   +0x04f4 -> line 209
- *   +0x0500 -> line 207
- *   +0x0504 -> line 209
- *   +0x0508 -> line 207
- *   +0x0510 -> line 209
- *   +0x0514 -> line 207
- *   +0x0524 -> line 214
- *   +0x0530 -> line 208
- *   +0x0534 -> line 207
- *   +0x0538 -> line 208
- *   +0x053c -> line 207
- *   +0x0540 -> line 209
- *   +0x0554 -> line 207
- *   +0x0558 -> line 209
- *   +0x055c -> line 207
- *   +0x0560 -> line 209
- *   +0x0564 -> line 207
- *   +0x0568 -> line 209
- *   +0x056c -> line 207
- *   +0x0570 -> line 209
- *   +0x0574 -> line 208
- *   +0x0578 -> line 209
- *   +0x057c -> line 208
- *   +0x0580 -> line 209
- *   +0x0588 -> line 208
- *   +0x058c -> line 210
- *   +0x0590 -> line 209
- *   +0x0594 -> line 210
- *   +0x0598 -> line 209
- *   +0x059c -> line 211
- *   +0x05a4 -> line 209
- *   +0x05ac -> line 212
- *   +0x05b4 -> line 213
- *   +0x05bc -> line 209
- *   +0x05c0 -> line 214
- *   +0x05c8 -> line 215
- *   +0x05d0 -> line 216
- *   +0x05d8 -> line 217
- *   +0x0638 -> line 219
- *   +0x064c -> line 220
- *   +0x0650 -> line 222
- *   +0x0658 -> line 231
- *   +0x065c -> line 219
- *   +0x0678 -> line 220
- *   +0x067c -> line 219
- *   +0x0680 -> line 220
- *   +0x0684 -> line 219
- *   +0x0688 -> line 220
- *   +0x0690 -> line 221
- *   +0x0694 -> line 220
- *   +0x0698 -> line 221
- *   +0x06a8 -> line 222
- *   +0x06ac -> line 221
- *   +0x06b0 -> line 222
- *   +0x06b4 -> line 221
- *   +0x06b8 -> line 219
- *   +0x06c4 -> line 222
- *   +0x06c8 -> line 219
- *   +0x06cc -> line 220
- *   +0x06d8 -> line 222
- *   +0x06dc -> line 220
- *   +0x06e4 -> line 221
- *   +0x06ec -> line 220
- *   +0x06f0 -> line 222
- *   +0x06f4 -> line 220
- *   +0x06f8 -> line 222
- *   +0x06fc -> line 228
- *   +0x0700 -> line 222
- *   +0x0708 -> line 223
- *   +0x070c -> line 222
- *   +0x0710 -> line 223
- *   +0x0714 -> line 222
- *   +0x0718 -> line 224
- *   +0x0720 -> line 223
- *   +0x0724 -> line 224
- *   +0x0728 -> line 223
- *   +0x072c -> line 224
- *   +0x0738 -> line 222
- *   +0x073c -> line 224
- *   +0x0740 -> line 222
- *   +0x0744 -> line 223
- *   +0x0748 -> line 220
- *   +0x074c -> line 223
- *   +0x0754 -> line 220
- *   +0x0758 -> line 224
- *   +0x0760 -> line 220
- *   +0x0764 -> line 223
- *   +0x0768 -> line 220
- *   +0x076c -> line 223
- *   +0x0770 -> line 221
- *   +0x0774 -> line 227
- *   +0x0778 -> line 221
- *   +0x077c -> line 228
- *   +0x0780 -> line 223
- *   +0x0784 -> line 221
- *   +0x0788 -> line 223
- *   +0x078c -> line 221
- *   +0x0790 -> line 224
- *   +0x0794 -> line 227
- *   +0x0798 -> line 224
- *   +0x079c -> line 228
- *   +0x07a0 -> line 223
- *   +0x07a4 -> line 230
- *   +0x07a8 -> line 223
- *   +0x07ac -> line 228
- *   +0x07b0 -> line 225
- *   +0x07bc -> line 227
- *   +0x07c4 -> line 231
- *   +0x07c8 -> line 227
- *   +0x07cc -> line 228
- *   +0x07d0 -> line 227
- *   +0x07d4 -> line 225
- *   +0x07e0 -> line 221
- *   +0x07e4 -> line 225
- *   +0x07e8 -> line 221
- *   +0x07ec -> line 225
- *   +0x07f0 -> line 224
- *   +0x07f4 -> line 230
- *   +0x07f8 -> line 224
- *   +0x07fc -> line 229
- *   +0x0800 -> line 230
- *   +0x0804 -> line 225
- *   +0x0808 -> line 224
- *   +0x080c -> line 225
- *   +0x0810 -> line 230
- *   +0x0814 -> line 224
- *   +0x0820 -> line 229
- *   +0x0824 -> line 225
- *   +0x0828 -> line 229
- *   +0x082c -> line 225
- *   +0x0830 -> line 229
- *   +0x0834 -> line 230
- *   +0x0838 -> line 231
- *   +0x0840 -> line 225
- *   +0x0850 -> line 231
- *   +0x0858 -> line 233
- *   +0x086c -> line 235
- *   +0x0870 -> line 237
- *   +0x0874 -> line 235
- *   +0x0878 -> line 236
- *   +0x0880 -> line 235
- *   +0x0884 -> line 237
- *   +0x088c -> line 238
- *   +0x089c -> line 240
- *   +0x08a0 -> line 242
- *   +0x08a4 -> line 240
- *   +0x08a8 -> line 242
- *   +0x08b4 -> line 243
- *   +0x08b8 -> line 241
- *   +0x08c0 -> line 240
- *   +0x08c4 -> line 241
- *   +0x08c8 -> line 243
- *   +0x08cc -> line 242
- *   +0x08d4 -> line 243
- *   +0x0908 -> line 244
- *   +0x0944 -> line 245
- *   +0x094c -> line 246
- *   +0x0954 -> line 248
- *   +0x0968 -> line 250
- *   +0x0974 -> line 255
- *   +0x0978 -> line 250
- *   +0x097c -> line 255
- *   +0x0980 -> line 250
- *   +0x0984 -> line 251
- *   +0x0994 -> line 252
- *   +0x0998 -> line 253
- *   +0x09a0 -> line 254
- *   +0x09a4 -> line 256
- *   +0x09a8 -> line 250
- *   +0x09ac -> line 252
- *   +0x09b0 -> line 250
- *   +0x09b4 -> line 252
- *   +0x09b8 -> line 255
- *   +0x09bc -> line 254
- *   +0x09c0 -> line 251
- *   +0x09c4 -> line 256
- *   +0x09c8 -> line 251
- *   +0x09cc -> line 256
- *   +0x09d4 -> line 258
- *   +0x09dc -> line 251
- *   +0x09ec -> line 256
- *   +0x09f0 -> line 251
- *   +0x09f4 -> line 256
- *   +0x09f8 -> line 251
- *   +0x09fc -> line 256
- *   +0x0a10 -> line 251
- *   +0x0a1c -> line 256
- *   +0x0a20 -> line 251
- *   +0x0a24 -> line 256
- *   +0x0a28 -> line 252
- *   +0x0a2c -> line 256
- *   +0x0a30 -> line 252
- *   +0x0a34 -> line 256
- *   +0x0a4c -> line 252
- *   +0x0a74 -> line 253
- *   +0x0aa4 -> line 254
- *   +0x0ad4 -> line 255
- *   +0x0aec -> line 258
- *   +0x0af4 -> line 259
- *   +0x0af8 -> line 260
- *   +0x0afc -> line 259
- *   +0x0b00 -> line 260
- *   +0x0b10 -> line 261
- *   +0x0b44 -> line 262
- *   +0x0b4c -> line 261
- *   +0x0b60 -> line 262
- *   +0x0b64 -> line 261
- *   +0x0b70 -> line 262
- *   +0x0b78 -> line 261
- *   +0x0b7c -> line 262
- *   +0x0b80 -> line 261
- *   +0x0b88 -> line 262
- *   +0x0b8c -> line 261
- *   +0x0b90 -> line 262
- *   +0x0b94 -> line 264
- *   +0x0b9c -> line 261
- *   +0x0ba4 -> line 262
- *   +0x0ba8 -> line 264
- *   +0x0c1c -> line 278
- *   +0x0c30 -> line 279
- *   +0x0c38 -> line 288
- *   +0x0c3c -> line 292
- *   +0x0c40 -> line 288
- *   +0x0c44 -> line 292
- *   +0x0c48 -> line 289
- *   +0x0c4c -> line 292
- *   +0x0c50 -> line 289
- *   +0x0c54 -> line 292
- *   +0x0c58 -> line 290
- *   +0x0c5c -> line 292
- *   +0x0c60 -> line 290
- *   +0x0c64 -> line 292
- *   +0x0c68 -> line 291
- *   +0x0c6c -> line 293
- *   +0x0c70 -> line 291
- *   +0x0c74 -> line 280
- *   +0x0c7c -> line 292
- *   +0x0c80 -> line 280
- *   +0x0c84 -> line 292
- *   +0x0c88 -> line 282
- *   +0x0c8c -> line 292
- *   +0x0c90 -> line 282
- *   +0x0c94 -> line 293
- *   +0x0c98 -> line 283
- *   +0x0c9c -> line 293
- *   +0x0ca0 -> line 283
- *   +0x0ca4 -> line 292
- *   +0x0cb8 -> line 293
- *   +0x0cbc -> line 292
- *   +0x0ccc -> line 293
- *   +0x0cd4 -> line 292
- *   +0x0cd8 -> line 293
- *   +0x0cdc -> line 292
- *   +0x0ce0 -> line 293
- *   +0x0cf0 -> line 292
- *   +0x0cf4 -> line 293
- *   +0x0cf8 -> line 292
- *   +0x0cfc -> line 293
- *   +0x0d00 -> line 292
- *   +0x0d08 -> line 293
- *   +0x0d14 -> line 294
- *   +0x0d1c -> line 297
- *   +0x0d24 -> line 299
- *   +0x0d30 -> line 301
- *   +0x0d38 -> line 303
- *   +0x0d4c -> line 305
- *   +0x0d50 -> line 307
- *   +0x0d54 -> line 305
- *   +0x0d58 -> line 313
- *   +0x0d5c -> line 307
- *   +0x0d60 -> line 305
- *   +0x0d64 -> line 307
- *   +0x0d70 -> line 305
- *   +0x0d74 -> line 307
- *   +0x0d78 -> line 305
- *   +0x0d80 -> line 307
- *   +0x0d84 -> line 305
- *   +0x0d94 -> line 313
- *   +0x0da0 -> line 306
- *   +0x0da4 -> line 305
- *   +0x0da8 -> line 306
- *   +0x0dac -> line 305
- *   +0x0db0 -> line 307
- *   +0x0dc4 -> line 305
- *   +0x0dc8 -> line 307
- *   +0x0dcc -> line 305
- *   +0x0dd0 -> line 307
- *   +0x0dd4 -> line 305
- *   +0x0dd8 -> line 307
- *   +0x0ddc -> line 305
- *   +0x0de0 -> line 307
- *   +0x0de4 -> line 306
- *   +0x0de8 -> line 307
- *   +0x0dec -> line 306
- *   +0x0df0 -> line 307
- *   +0x0df8 -> line 306
- *   +0x0dfc -> line 309
- *   +0x0e00 -> line 307
- *   +0x0e04 -> line 309
- *   +0x0e08 -> line 307
- *   +0x0e0c -> line 310
- *   +0x0e14 -> line 307
- *   +0x0e1c -> line 311
- *   +0x0e24 -> line 312
- *   +0x0e2c -> line 307
- *   +0x0e30 -> line 313
- *   +0x0e38 -> line 314
- *   +0x0e40 -> line 315
- *   +0x0e48 -> line 316
- *   +0x0ea8 -> line 322
- *   +0x0eac -> line 323
- *   +0x0eb0 -> line 322
- *   +0x0eb4 -> line 328
- *   +0x0eb8 -> line 322
- *   +0x0ec4 -> line 323
- *   +0x0ec8 -> line 328
- *   +0x0ed0 -> line 333
- *   +0x0ed4 -> line 329
- *   +0x0ed8 -> line 323
- *   +0x0edc -> line 329
- *   +0x0ee0 -> line 322
- *   +0x0ef0 -> line 335
- *   +0x0ef4 -> line 337
- *   +0x0ef8 -> line 322
- *   +0x0f0c -> line 329
- *   +0x0f10 -> line 323
- *   +0x0f14 -> line 322
- *   +0x0f18 -> line 323
- *   +0x0f1c -> line 322
- *   +0x0f24 -> line 323
- *   +0x0f28 -> line 322
- *   +0x0f2c -> line 323
- *   +0x0f30 -> line 322
- *   +0x0f34 -> line 330
- *   +0x0f38 -> line 322
- *   +0x0f3c -> line 331
- *   +0x0f40 -> line 323
- *   +0x0f44 -> line 331
- *   +0x0f48 -> line 323
- *   +0x0f60 -> line 330
- *   +0x0f64 -> line 323
- *   +0x0f68 -> line 330
- *   +0x0f6c -> line 328
- *   +0x0f70 -> line 333
- *   +0x0f74 -> line 328
- *   +0x0f78 -> line 332
- *   +0x0f80 -> line 335
- *   +0x0f88 -> line 328
- *   +0x0f8c -> line 335
- *   +0x0f90 -> line 328
- *   +0x0f94 -> line 337
- *   +0x0f98 -> line 333
- *   +0x0f9c -> line 337
- *   +0x0fa0 -> line 329
- *   +0x0fb8 -> line 335
- *   +0x0fbc -> line 329
- *   +0x0fc0 -> line 335
- *   +0x0fc4 -> line 329
- *   +0x0fc8 -> line 335
- *   +0x0fdc -> line 329
- *   +0x0fe8 -> line 335
- *   +0x0fec -> line 329
- *   +0x0ff0 -> line 335
- *   +0x0ff4 -> line 330
- *   +0x0ff8 -> line 335
- *   +0x0ffc -> line 330
- *   +0x1000 -> line 335
- *   +0x1018 -> line 330
- *   +0x1040 -> line 331
- *   +0x1070 -> line 332
- *   +0x10a0 -> line 333
- *   +0x10b8 -> line 337
- *   +0x10c0 -> line 339
- *   +0x10c4 -> line 340
- *   +0x10c8 -> line 339
- *   +0x10cc -> line 340
- *   +0x10dc -> line 341
- *   +0x1110 -> line 342
- *   +0x1118 -> line 341
- *   +0x112c -> line 342
- *   +0x1130 -> line 341
- *   +0x113c -> line 342
- *   +0x1144 -> line 341
- *   +0x1148 -> line 342
- *   +0x114c -> line 341
- *   +0x1154 -> line 342
- *   +0x1158 -> line 341
- *   +0x115c -> line 342
- *   +0x1160 -> line 347
- *   +0x1168 -> line 341
- *   +0x1170 -> line 342
- *   +0x1174 -> line 347
- *   +0x11e8 -> line 362
- *   +0x11fc -> line 363
- *   +0x1204 -> line 372
- *   +0x1208 -> line 376
- *   +0x120c -> line 372
- *   +0x1210 -> line 376
- *   +0x1214 -> line 373
- *   +0x1218 -> line 376
- *   +0x121c -> line 373
- *   +0x1220 -> line 376
- *   +0x1224 -> line 374
- *   +0x1228 -> line 376
- *   +0x122c -> line 374
- *   +0x1230 -> line 376
- *   +0x1234 -> line 375
- *   +0x1238 -> line 377
- *   +0x123c -> line 375
- *   +0x1240 -> line 364
- *   +0x1248 -> line 376
- *   +0x124c -> line 364
- *   +0x1250 -> line 376
- *   +0x1254 -> line 366
- *   +0x1258 -> line 376
- *   +0x125c -> line 366
- *   +0x1260 -> line 377
- *   +0x1264 -> line 367
- *   +0x1268 -> line 377
- *   +0x126c -> line 367
- *   +0x1270 -> line 376
- *   +0x1284 -> line 377
- *   +0x1288 -> line 376
- *   +0x1298 -> line 377
- *   +0x12a0 -> line 376
- *   +0x12a4 -> line 377
- *   +0x12a8 -> line 376
- *   +0x12ac -> line 377
- *   +0x12bc -> line 376
- *   +0x12c0 -> line 377
- *   +0x12c4 -> line 376
- *   +0x12c8 -> line 377
- *   +0x12cc -> line 376
- *   +0x12d4 -> line 377
- *   +0x12e0 -> line 378
- *   +0x12e8 -> line 379
- *   +0x12f0 -> line 380
- *   +0x12f8 -> line 382
- *   +0x1300 -> line 384
- *   +0x1314 -> line 386
- *   +0x1324 -> line 388
- *   +0x1334 -> line 386
- *   +0x138c -> line 388
- *   +0x1394 -> line 390
- *   +0x1398 -> line 391
- *   +0x139c -> line 390
- *   +0x13a0 -> line 391
- *   +0x13b0 -> line 394
- *   +0x13b4 -> line 393
- *   +0x13b8 -> line 394
- *   +0x13bc -> line 393
- *   +0x13c8 -> line 396
- *   +0x13cc -> line 393
- *   +0x13d0 -> line 396
- *   +0x13d4 -> line 397
- *   +0x13dc -> line 393
- *   +0x13f0 -> line 402
- *   +0x13f8 -> line 407
- *   +0x13fc -> line 405
- *   +0x140c -> line 406
- *   +0x1410 -> line 408
- *   +0x1418 -> line 410
- *   +0x141c -> line 413
- *   +0x1420 -> line 414
- *   +0x1424 -> line 407
- *   +0x1428 -> line 405
- *   +0x1448 -> line 406
- *   +0x144c -> line 405
- *   +0x1450 -> line 406
- *   +0x1454 -> line 405
- *   +0x1458 -> line 406
- *   +0x1468 -> line 407
- *   +0x146c -> line 406
- *   +0x1470 -> line 407
- *   +0x1474 -> line 406
- *   +0x1478 -> line 411
- *   +0x147c -> line 405
- *   +0x1480 -> line 407
- *   +0x1484 -> line 405
- *   +0x1488 -> line 407
- *   +0x148c -> line 405
- *   +0x1490 -> line 411
- *   +0x1494 -> line 405
- *   +0x1498 -> line 406
- *   +0x149c -> line 410
- *   +0x14a0 -> line 406
- *   +0x14a8 -> line 414
- *   +0x14ac -> line 406
- *   +0x14b0 -> line 407
- *   +0x14b4 -> line 406
- *   +0x14b8 -> line 407
- *   +0x14bc -> line 406
- *   +0x14c0 -> line 408
- *   +0x14c4 -> line 414
- *   +0x14c8 -> line 408
- *   +0x14d4 -> line 409
- *   +0x14d8 -> line 408
- *   +0x14dc -> line 409
- *   +0x14e0 -> line 410
- *   +0x14f4 -> line 406
- *   +0x14f8 -> line 410
- *   +0x14fc -> line 406
- *   +0x1500 -> line 410
- *   +0x1504 -> line 408
- *   +0x1508 -> line 410
- *   +0x150c -> line 408
- *   +0x1510 -> line 411
- *   +0x1514 -> line 409
- *   +0x1518 -> line 414
- *   +0x151c -> line 409
- *   +0x1520 -> line 408
- *   +0x152c -> line 410
- *   +0x1534 -> line 407
- *   +0x153c -> line 409
- *   +0x1540 -> line 407
- *   +0x1544 -> line 409
- *   +0x1548 -> line 407
- *   +0x154c -> line 411
- *   +0x1550 -> line 409
- *   +0x1554 -> line 411
- *   +0x1558 -> line 409
- *   +0x155c -> line 407
- *   +0x1560 -> line 411
- *   +0x1564 -> line 407
- *   +0x1568 -> line 411
- *   +0x156c -> line 409
- *   +0x1574 -> line 411
- *   +0x157c -> line 410
- *   +0x1594 -> line 411
- *   +0x15ac -> line 414
- *   +0x15b4 -> line 417
- *   +0x15c4 -> line 419
- *   +0x15d0 -> line 417
- *   +0x1628 -> line 419
- *   +0x1630 -> line 421
- *   +0x1634 -> line 422
- *   +0x1638 -> line 421
- *   +0x163c -> line 422
- *   +0x164c -> line 424
- *   +0x1670 -> line 425
- *   +0x167c -> line 424
- *   +0x1680 -> line 425
- *   +0x1688 -> line 427
- *   +0x16ac -> line 428
- *   +0x16b4 -> line 429
- *   +0x16b8 -> line 428
- *   +0x16bc -> line 429
- *   +0x16c4 -> line 432
- *   +0x16d8 -> line 435
- *   +0x16e0 -> line 437
- *   +0x16e4 -> line 432
- *   +0x16e8 -> line 437
- *   +0x16ec -> line 435
- *   +0x16f0 -> line 433
- *   +0x16f4 -> line 438
- *   +0x16fc -> line 434
- *   +0x1700 -> line 440
- *   +0x1708 -> line 441
- *   +0x1710 -> line 437
- *   +0x1718 -> line 433
- *   +0x171c -> line 437
- *   +0x1720 -> line 433
- *   +0x1724 -> line 437
- *   +0x1728 -> line 434
- *   +0x1730 -> line 437
- *   +0x1734 -> line 446
- *   +0x173c -> line 448
- *   +0x1744 -> line 450
- *   +0x1748 -> line 454
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 struct tagDrawBufferVector4 { float f[4]; } __attribute__((aligned(16)));
 void PS2glSetInteger(unsigned int pname, int param);
 void PS2glViewOrg(float xOrg, float yOrg);
@@ -2546,64 +1720,6 @@ void impPS2glDrawBuffer(unsigned int mode)
 /* The debug record lists six parameters, but the retail body reads pixels from t2 (the seventh EABI
  * argument register) and the caller passes type in t1, so type is restored here as an unused parameter. */
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 526–629 */
-/* addr: 0x00165720  size: 1160 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 526
- *   +0x0004 -> line 536
- *   +0x0008 -> line 526
- *   +0x000c -> line 529
- *   +0x0010 -> line 526
- *   +0x0014 -> line 527
- *   +0x0018 -> line 526
- *   +0x0024 -> line 527
- *   +0x0028 -> line 526
- *   +0x002c -> line 528
- *   +0x0030 -> line 526
- *   +0x0044 -> line 527
- *   +0x0048 -> line 526
- *   +0x004c -> line 527
- *   +0x0050 -> line 529
- *   +0x0054 -> line 527
- *   +0x0058 -> line 529
- *   +0x005c -> line 536
- *   +0x0060 -> line 539
- *   +0x0068 -> line 541
- *   +0x006c -> line 542
- *   +0x0070 -> line 543
- *   +0x0074 -> line 544
- *   +0x0078 -> line 546
- *   +0x0088 -> line 549
- *   +0x008c -> line 548
- *   +0x0090 -> line 549
- *   +0x0094 -> line 551
- *   +0x009c -> line 555
- *   +0x00a4 -> line 557
- *   +0x00a8 -> line 558
- *   +0x00ac -> line 559
- *   +0x00b0 -> line 561
- *   +0x00c0 -> line 563
- *   +0x00c8 -> line 565
- *   +0x00d0 -> line 575
- *   +0x00ec -> line 581
- *   +0x00f8 -> line 583
- *   +0x0100 -> line 585
- *   +0x010c -> line 587
- *   +0x0128 -> line 590
- *   +0x0244 -> line 591
- *   +0x024c -> line 592
- *   +0x0250 -> line 593
- *   +0x02a0 -> line 597
- *   +0x02a8 -> line 599
- *   +0x02b8 -> line 600
- *   +0x02c0 -> line 603
- *   +0x02e0 -> line 606
- *   +0x0404 -> line 607
- *   +0x040c -> line 609
- *   +0x045c -> line 629
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int sceGsSetDefLoadImage(anon_38* lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
 int sceGsExecLoadImage(anon_38* lp, unsigned long* srcaddr);
 void FlushCache(int operation);
@@ -2733,27 +1849,6 @@ void internalPS2glDrawRgbaPixels(int x, int y, int width, int height, unsigned i
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 632–660 */
-/* addr: 0x00165680  size: 156 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 632
- *   +0x0004 -> line 636
- *   +0x0008 -> line 632
- *   +0x0010 -> line 636
- *   +0x0028 -> line 639
- *   +0x0038 -> line 642
- *   +0x003c -> line 640
- *   +0x0044 -> line 639
- *   +0x004c -> line 642
- *   +0x0050 -> line 640
- *   +0x0058 -> line 639
- *   +0x005c -> line 640
- *   +0x0060 -> line 642
- *   +0x0080 -> line 657
- *   +0x0090 -> line 660
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glDrawPixels(int width, int height, unsigned int format, unsigned int type, void* pixels)
 {
     int y;
@@ -2784,117 +1879,46 @@ void impPS2glDrawPixels(int width, int height, unsigned int format, unsigned int
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 666–666 */
-/* addr: 0x00165670  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 666
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPixelMapfv(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 672–672 */
-/* addr: 0x00165660  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 672
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPixelMapuiv(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 678–678 */
-/* addr: 0x00165650  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 678
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPixelMapusv(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 684–684 */
-/* addr: 0x00165640  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 684
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPixelStoref(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 690–690 */
-/* addr: 0x00165630  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 690
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPixelStorei(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 696–696 */
-/* addr: 0x00165620  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 696
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPixelTransferf(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 702–702 */
-/* addr: 0x00165610  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 702
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPixelTransferi(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 708–708 */
-/* addr: 0x00165600  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 708
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPixelZoom(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 711–720 */
-/* addr: 0x001655b0  size: 72 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 711
- *   +0x000c -> line 715
- *   +0x0014 -> line 716
- *   +0x0020 -> line 718
- *   +0x0024 -> line 719
- *   +0x0028 -> line 716
- *   +0x002c -> line 718
- *   +0x0030 -> line 719
- *   +0x0038 -> line 720
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos2d(double x, double y)
 {
     float v1[4];
@@ -2905,21 +1929,6 @@ void impPS2glRasterPos2d(double x, double y)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 723–732 */
-/* addr: 0x00165560  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 723
- *   +0x0010 -> line 727
- *   +0x001c -> line 728
- *   +0x0024 -> line 730
- *   +0x0028 -> line 731
- *   +0x002c -> line 728
- *   +0x0030 -> line 730
- *   +0x0034 -> line 731
- *   +0x003c -> line 732
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos2dv(double* v)
 {
     float v1[4];
@@ -2930,21 +1939,6 @@ void impPS2glRasterPos2dv(double* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 735–744 */
-/* addr: 0x00165530  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 735
- *   +0x0004 -> line 742
- *   +0x0008 -> line 735
- *   +0x000c -> line 743
- *   +0x0010 -> line 739
- *   +0x0014 -> line 742
- *   +0x0018 -> line 740
- *   +0x001c -> line 743
- *   +0x0024 -> line 744
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos2f(float x, float y)
 {
     float v1[4];
@@ -2955,21 +1949,6 @@ void impPS2glRasterPos2f(float x, float y)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 747–756 */
-/* addr: 0x001654f0  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 747
- *   +0x0004 -> line 754
- *   +0x0008 -> line 747
- *   +0x000c -> line 751
- *   +0x0014 -> line 752
- *   +0x001c -> line 755
- *   +0x0020 -> line 754
- *   +0x0024 -> line 755
- *   +0x002c -> line 756
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos2fv(float* v)
 {
     float v1[4];
@@ -2980,23 +1959,6 @@ void impPS2glRasterPos2fv(float* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 759–768 */
-/* addr: 0x001654a0  size: 68 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 764
- *   +0x0004 -> line 759
- *   +0x000c -> line 763
- *   +0x0014 -> line 764
- *   +0x0018 -> line 766
- *   +0x0020 -> line 767
- *   +0x0024 -> line 765
- *   +0x0028 -> line 764
- *   +0x002c -> line 763
- *   +0x0030 -> line 767
- *   +0x0038 -> line 768
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos2i(int x, int y)
 {
     float v1[4];
@@ -3007,22 +1969,6 @@ void impPS2glRasterPos2i(int x, int y)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 771–780 */
-/* addr: 0x00165460  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 771
- *   +0x0004 -> line 778
- *   +0x0008 -> line 771
- *   +0x000c -> line 775
- *   +0x0018 -> line 776
- *   +0x0020 -> line 778
- *   +0x0024 -> line 779
- *   +0x0028 -> line 777
- *   +0x002c -> line 779
- *   +0x0034 -> line 780
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos2iv(int* v)
 {
     float v1[4];
@@ -3033,23 +1979,6 @@ void impPS2glRasterPos2iv(int* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 783–792 */
-/* addr: 0x00165410  size: 68 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 788
- *   +0x0004 -> line 783
- *   +0x000c -> line 787
- *   +0x0014 -> line 788
- *   +0x0018 -> line 790
- *   +0x0020 -> line 791
- *   +0x0024 -> line 789
- *   +0x0028 -> line 788
- *   +0x002c -> line 787
- *   +0x0030 -> line 791
- *   +0x0038 -> line 792
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos2s(short x, short y)
 {
     float v1[4];
@@ -3060,23 +1989,6 @@ void impPS2glRasterPos2s(short x, short y)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 795–804 */
-/* addr: 0x001653c0  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 795
- *   +0x0004 -> line 802
- *   +0x0008 -> line 795
- *   +0x000c -> line 799
- *   +0x0020 -> line 800
- *   +0x0028 -> line 802
- *   +0x002c -> line 803
- *   +0x0030 -> line 801
- *   +0x0034 -> line 800
- *   +0x0038 -> line 803
- *   +0x0040 -> line 804
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos2sv(short* v)
 {
     float v1[4];
@@ -3087,21 +1999,6 @@ void impPS2glRasterPos2sv(short* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 807–816 */
-/* addr: 0x00165360  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 807
- *   +0x0014 -> line 811
- *   +0x001c -> line 812
- *   +0x0028 -> line 813
- *   +0x0034 -> line 814
- *   +0x0038 -> line 815
- *   +0x003c -> line 813
- *   +0x0040 -> line 815
- *   +0x0048 -> line 816
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos3d(double x, double y, double z)
 {
     float v1[4];
@@ -3112,21 +2009,6 @@ void impPS2glRasterPos3d(double x, double y, double z)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 819–828 */
-/* addr: 0x00165300  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 819
- *   +0x0010 -> line 823
- *   +0x001c -> line 824
- *   +0x0028 -> line 825
- *   +0x0030 -> line 826
- *   +0x0034 -> line 827
- *   +0x0038 -> line 825
- *   +0x003c -> line 827
- *   +0x0044 -> line 828
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos3dv(double* v)
 {
     float v1[4];
@@ -3137,21 +2019,6 @@ void impPS2glRasterPos3dv(double* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 831–840 */
-/* addr: 0x001652d0  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 831
- *   +0x0004 -> line 838
- *   +0x0008 -> line 831
- *   +0x000c -> line 839
- *   +0x0010 -> line 835
- *   +0x0014 -> line 838
- *   +0x0018 -> line 836
- *   +0x001c -> line 839
- *   +0x0024 -> line 840
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos3f(float x, float y, float z)
 {
     float v1[4];
@@ -3162,20 +2029,6 @@ void impPS2glRasterPos3f(float x, float y, float z)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 843–852 */
-/* addr: 0x00165290  size: 60 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 843
- *   +0x0004 -> line 850
- *   +0x0008 -> line 843
- *   +0x000c -> line 847
- *   +0x0014 -> line 848
- *   +0x001c -> line 849
- *   +0x0024 -> line 851
- *   +0x0030 -> line 852
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos3fv(float* v)
 {
     float v1[4];
@@ -3186,26 +2039,6 @@ void impPS2glRasterPos3fv(float* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 855–864 */
-/* addr: 0x00165240  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 861
- *   +0x0004 -> line 855
- *   +0x0008 -> line 860
- *   +0x000c -> line 855
- *   +0x0010 -> line 861
- *   +0x0014 -> line 862
- *   +0x001c -> line 861
- *   +0x0020 -> line 859
- *   +0x0028 -> line 860
- *   +0x002c -> line 863
- *   +0x0030 -> line 859
- *   +0x0034 -> line 860
- *   +0x0038 -> line 863
- *   +0x0040 -> line 864
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos3i(int x, int y, int z)
 {
     float v1[4];
@@ -3216,21 +2049,6 @@ void impPS2glRasterPos3i(int x, int y, int z)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 867–876 */
-/* addr: 0x001651f0  size: 72 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 867
- *   +0x0004 -> line 874
- *   +0x0008 -> line 867
- *   +0x000c -> line 871
- *   +0x0018 -> line 872
- *   +0x0024 -> line 873
- *   +0x002c -> line 874
- *   +0x0030 -> line 875
- *   +0x003c -> line 876
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos3iv(int* v)
 {
     float v1[4];
@@ -3241,26 +2059,6 @@ void impPS2glRasterPos3iv(int* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 879–888 */
-/* addr: 0x001651a0  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 885
- *   +0x0004 -> line 879
- *   +0x0008 -> line 884
- *   +0x000c -> line 879
- *   +0x0010 -> line 885
- *   +0x0014 -> line 886
- *   +0x001c -> line 885
- *   +0x0020 -> line 883
- *   +0x0028 -> line 884
- *   +0x002c -> line 887
- *   +0x0030 -> line 883
- *   +0x0034 -> line 884
- *   +0x0038 -> line 887
- *   +0x0040 -> line 888
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos3s(short x, short y, short z)
 {
     float v1[4];
@@ -3271,23 +2069,6 @@ void impPS2glRasterPos3s(short x, short y, short z)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 891–900 */
-/* addr: 0x00165140  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 891
- *   +0x0004 -> line 898
- *   +0x0008 -> line 891
- *   +0x000c -> line 895
- *   +0x0020 -> line 896
- *   +0x0034 -> line 897
- *   +0x003c -> line 898
- *   +0x0040 -> line 899
- *   +0x0044 -> line 897
- *   +0x0048 -> line 899
- *   +0x0050 -> line 900
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos3sv(short* v)
 {
     float v1[4];
@@ -3298,19 +2079,6 @@ void impPS2glRasterPos3sv(short* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 903–912 */
-/* addr: 0x001650d0  size: 108 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 903
- *   +0x001c -> line 907
- *   +0x0024 -> line 908
- *   +0x0030 -> line 909
- *   +0x003c -> line 910
- *   +0x004c -> line 911
- *   +0x0054 -> line 912
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos4d(double x, double y, double z, double w)
 {
     float v1[4];
@@ -3321,19 +2089,6 @@ void impPS2glRasterPos4d(double x, double y, double z, double w)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 915–924 */
-/* addr: 0x00165070  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 915
- *   +0x0010 -> line 919
- *   +0x001c -> line 920
- *   +0x0028 -> line 921
- *   +0x0034 -> line 922
- *   +0x0040 -> line 923
- *   +0x0048 -> line 924
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos4dv(double* v)
 {
     float v1[4];
@@ -3344,19 +2099,6 @@ void impPS2glRasterPos4dv(double* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 927–936 */
-/* addr: 0x00165040  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 927
- *   +0x0008 -> line 935
- *   +0x000c -> line 931
- *   +0x0010 -> line 932
- *   +0x0014 -> line 933
- *   +0x0018 -> line 935
- *   +0x0020 -> line 936
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos4f(float x, float y, float z, float w)
 {
     float v1[4];
@@ -3367,78 +2109,6 @@ void impPS2glRasterPos4f(float x, float y, float z, float w)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 939–1021 */
-/* addr: 0x00164d90  size: 688 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 939
- *   +0x0004 -> line 950
- *   +0x0008 -> line 939
- *   +0x000c -> line 950
- *   +0x0010 -> line 939
- *   +0x0014 -> line 950
- *   +0x0018 -> line 939
- *   +0x0020 -> line 945
- *   +0x0028 -> line 946
- *   +0x0030 -> line 947
- *   +0x0038 -> line 948
- *   +0x0040 -> line 950
- *   +0x0048 -> line 953
- *   +0x00c0 -> line 956
- *   +0x00c8 -> line 959
- *   +0x00cc -> line 963
- *   +0x00d0 -> line 959
- *   +0x00dc -> line 963
- *   +0x00e8 -> line 959
- *   +0x00fc -> line 963
- *   +0x0104 -> line 966
- *   +0x0188 -> line 968
- *   +0x018c -> line 969
- *   +0x0194 -> line 992
- *   +0x019c -> line 1002
- *   +0x01a0 -> line 992
- *   +0x01a4 -> line 995
- *   +0x01a8 -> line 997
- *   +0x01ac -> line 994
- *   +0x01b0 -> line 998
- *   +0x01b4 -> line 994
- *   +0x01b8 -> line 999
- *   +0x01bc -> line 993
- *   +0x01c0 -> line 999
- *   +0x01c4 -> line 993
- *   +0x01c8 -> line 1000
- *   +0x01cc -> line 992
- *   +0x01d0 -> line 993
- *   +0x01d4 -> line 992
- *   +0x01d8 -> line 1002
- *   +0x01e0 -> line 1003
- *   +0x01ec -> line 1006
- *   +0x01f0 -> line 1003
- *   +0x01f4 -> line 1006
- *   +0x01fc -> line 1005
- *   +0x0204 -> line 1004
- *   +0x020c -> line 1003
- *   +0x0210 -> line 1004
- *   +0x0214 -> line 1003
- *   +0x0218 -> line 1006
- *   +0x0220 -> line 1008
- *   +0x0230 -> line 1010
- *   +0x023c -> line 1019
- *   +0x0240 -> line 1015
- *   +0x024c -> line 1011
- *   +0x0250 -> line 1010
- *   +0x0254 -> line 1019
- *   +0x025c -> line 1018
- *   +0x0260 -> line 1017
- *   +0x0264 -> line 1015
- *   +0x026c -> line 1017
- *   +0x0270 -> line 1018
- *   +0x0274 -> line 1011
- *   +0x0280 -> line 1015
- *   +0x028c -> line 1017
- *   +0x0298 -> line 1021
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void sceVu0ApplyMatrix(float* v0, float m0[4][4], float* v1);
 float sceVu0InnerProduct(float* v0, float* v1);
 void sceVu0UnitMatrix(float m0[4][4]);
@@ -3535,26 +2205,6 @@ void impPS2glRasterPos4fv(float* v1)
     g_PS2glContext.bRasterPosValid = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1024–1033 */
-/* addr: 0x00164d30  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1030
- *   +0x0004 -> line 1024
- *   +0x0008 -> line 1029
- *   +0x000c -> line 1024
- *   +0x0010 -> line 1030
- *   +0x0018 -> line 1029
- *   +0x001c -> line 1031
- *   +0x0024 -> line 1029
- *   +0x0028 -> line 1031
- *   +0x002c -> line 1028
- *   +0x0034 -> line 1031
- *   +0x0038 -> line 1028
- *   +0x003c -> line 1032
- *   +0x0048 -> line 1033
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos4i(int x, int y, int z, int w)
 {
     float v1[4];
@@ -3565,19 +2215,6 @@ void impPS2glRasterPos4i(int x, int y, int z, int w)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1036–1045 */
-/* addr: 0x00164ce0  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1036
- *   +0x0008 -> line 1040
- *   +0x0014 -> line 1041
- *   +0x0020 -> line 1042
- *   +0x002c -> line 1043
- *   +0x0034 -> line 1044
- *   +0x0040 -> line 1045
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos4iv(int* v)
 {
     float v1[4];
@@ -3588,26 +2225,6 @@ void impPS2glRasterPos4iv(int* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1048–1057 */
-/* addr: 0x00164c80  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1054
- *   +0x0004 -> line 1048
- *   +0x0008 -> line 1053
- *   +0x000c -> line 1048
- *   +0x0010 -> line 1054
- *   +0x0018 -> line 1053
- *   +0x001c -> line 1055
- *   +0x0024 -> line 1053
- *   +0x0028 -> line 1055
- *   +0x002c -> line 1052
- *   +0x0034 -> line 1055
- *   +0x0038 -> line 1052
- *   +0x003c -> line 1056
- *   +0x0048 -> line 1057
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos4s(short x, short y, short z, short w)
 {
     float v1[4];
@@ -3618,21 +2235,6 @@ void impPS2glRasterPos4s(short x, short y, short z, short w)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1060–1069 */
-/* addr: 0x00164c10  size: 104 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1060
- *   +0x0008 -> line 1064
- *   +0x001c -> line 1065
- *   +0x0030 -> line 1066
- *   +0x0044 -> line 1067
- *   +0x004c -> line 1068
- *   +0x0050 -> line 1067
- *   +0x0054 -> line 1068
- *   +0x005c -> line 1069
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRasterPos4sv(short* v)
 {
     float v1[4];
@@ -3643,14 +2245,6 @@ void impPS2glRasterPos4sv(short* v)
     impPS2glRasterPos4fv(v1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1144–1145 */
-/* addr: 0x00164c00  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1144
- *   +0x0004 -> line 1145
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glReadBuffer(unsigned int mode)
 {
     g_PS2glContext.eBufferReadMode = mode;
@@ -3659,62 +2253,6 @@ void impPS2glReadBuffer(unsigned int mode)
 /* As with internalPS2glDrawRgbaPixels, the debug record drops the unused type parameter: the retail body
  * reads pixels from t2 (the seventh EABI argument register). */
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1148–1251 */
-/* addr: 0x00164770  size: 1168 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1148
- *   +0x0004 -> line 1151
- *   +0x0008 -> line 1148
- *   +0x000c -> line 1150
- *   +0x0010 -> line 1148
- *   +0x0020 -> line 1149
- *   +0x0024 -> line 1148
- *   +0x0028 -> line 1149
- *   +0x002c -> line 1148
- *   +0x0040 -> line 1158
- *   +0x0044 -> line 1148
- *   +0x0048 -> line 1149
- *   +0x004c -> line 1151
- *   +0x0050 -> line 1149
- *   +0x0058 -> line 1151
- *   +0x0064 -> line 1158
- *   +0x0068 -> line 1161
- *   +0x0070 -> line 1163
- *   +0x0074 -> line 1164
- *   +0x0078 -> line 1165
- *   +0x007c -> line 1166
- *   +0x0080 -> line 1168
- *   +0x0090 -> line 1171
- *   +0x0094 -> line 1170
- *   +0x0098 -> line 1171
- *   +0x009c -> line 1173
- *   +0x00a4 -> line 1177
- *   +0x00ac -> line 1179
- *   +0x00b0 -> line 1180
- *   +0x00b4 -> line 1181
- *   +0x00b8 -> line 1183
- *   +0x00c8 -> line 1185
- *   +0x00d0 -> line 1187
- *   +0x00d8 -> line 1198
- *   +0x00f4 -> line 1204
- *   +0x0100 -> line 1206
- *   +0x0108 -> line 1208
- *   +0x0114 -> line 1210
- *   +0x0130 -> line 1213
- *   +0x024c -> line 1214
- *   +0x0254 -> line 1215
- *   +0x0258 -> line 1216
- *   +0x02a8 -> line 1219
- *   +0x02b0 -> line 1221
- *   +0x02c0 -> line 1222
- *   +0x02c8 -> line 1225
- *   +0x02e8 -> line 1228
- *   +0x040c -> line 1229
- *   +0x0414 -> line 1231
- *   +0x0464 -> line 1251
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int sceGsSetDefStoreImage(anon_46* sp, short sbp, short sbw, short spsm, short x, short y, short w, short h);
 int sceGsExecStoreImage(anon_46* sp, unsigned long* dstaddr);
 
@@ -3843,17 +2381,6 @@ void internalReadFastRgbaPixels(int x, int y, int width, int height, unsigned in
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1258–1280 */
-/* addr: 0x00164720  size: 68 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1260
- *   +0x0004 -> line 1258
- *   +0x0008 -> line 1260
- *   +0x0030 -> line 1275
- *   +0x0038 -> line 1280
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glReadPixels(int x, int y, int width, int height, unsigned int format, unsigned int type, void* pixels)
 {
     switch (format)
@@ -3875,308 +2402,6 @@ void impPS2glReadPixels(int x, int y, int width, int height, unsigned int format
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1283–1427 */
-/* addr: 0x001638c0  size: 3680 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1283
- *   +0x0004 -> line 1288
- *   +0x0008 -> line 1283
- *   +0x001c -> line 1288
- *   +0x0028 -> line 1290
- *   +0x0078 -> line 1294
- *   +0x007c -> line 1295
- *   +0x0080 -> line 1294
- *   +0x0084 -> line 1296
- *   +0x008c -> line 1297
- *   +0x0090 -> line 1296
- *   +0x0094 -> line 1299
- *   +0x0098 -> line 1300
- *   +0x00a0 -> line 1296
- *   +0x00a4 -> line 1294
- *   +0x00a8 -> line 1296
- *   +0x00ac -> line 1295
- *   +0x00b0 -> line 1296
- *   +0x00b4 -> line 1297
- *   +0x00b8 -> line 1295
- *   +0x00bc -> line 1301
- *   +0x00c4 -> line 1296
- *   +0x00e0 -> line 1302
- *   +0x00e8 -> line 1297
- *   +0x00ec -> line 1296
- *   +0x00f0 -> line 1297
- *   +0x00f4 -> line 1296
- *   +0x00fc -> line 1297
- *   +0x0100 -> line 1296
- *   +0x0104 -> line 1297
- *   +0x0108 -> line 1296
- *   +0x010c -> line 1303
- *   +0x0110 -> line 1296
- *   +0x0114 -> line 1297
- *   +0x0118 -> line 1299
- *   +0x011c -> line 1297
- *   +0x0120 -> line 1299
- *   +0x0124 -> line 1297
- *   +0x0138 -> line 1304
- *   +0x013c -> line 1297
- *   +0x0140 -> line 1300
- *   +0x0144 -> line 1299
- *   +0x0148 -> line 1304
- *   +0x014c -> line 1303
- *   +0x0150 -> line 1306
- *   +0x0154 -> line 1299
- *   +0x0160 -> line 1304
- *   +0x0164 -> line 1300
- *   +0x017c -> line 1306
- *   +0x0180 -> line 1300
- *   +0x0184 -> line 1306
- *   +0x0188 -> line 1300
- *   +0x019c -> line 1301
- *   +0x01cc -> line 1302
- *   +0x01fc -> line 1303
- *   +0x022c -> line 1304
- *   +0x0240 -> line 1306
- *   +0x0284 -> line 1308
- *   +0x0290 -> line 1306
- *   +0x02b4 -> line 1308
- *   +0x02bc -> line 1309
- *   +0x02c0 -> line 1310
- *   +0x02d4 -> line 1311
- *   +0x02e8 -> line 1312
- *   +0x02ec -> line 1311
- *   +0x0300 -> line 1312
- *   +0x0374 -> line 1316
- *   +0x0388 -> line 1318
- *   +0x03d0 -> line 1320
- *   +0x03d4 -> line 1318
- *   +0x03d8 -> line 1320
- *   +0x03dc -> line 1318
- *   +0x03e0 -> line 1322
- *   +0x03e4 -> line 1319
- *   +0x03e8 -> line 1322
- *   +0x03ec -> line 1323
- *   +0x03f4 -> line 1318
- *   +0x03f8 -> line 1319
- *   +0x03fc -> line 1318
- *   +0x0400 -> line 1319
- *   +0x0408 -> line 1318
- *   +0x040c -> line 1319
- *   +0x0410 -> line 1318
- *   +0x0418 -> line 1319
- *   +0x041c -> line 1318
- *   +0x0420 -> line 1319
- *   +0x0424 -> line 1318
- *   +0x042c -> line 1319
- *   +0x0448 -> line 1328
- *   +0x0450 -> line 1329
- *   +0x0458 -> line 1335
- *   +0x045c -> line 1331
- *   +0x0460 -> line 1333
- *   +0x0464 -> line 1337
- *   +0x0468 -> line 1332
- *   +0x0474 -> line 1335
- *   +0x047c -> line 1337
- *   +0x0480 -> line 1332
- *   +0x0488 -> line 1333
- *   +0x048c -> line 1332
- *   +0x0490 -> line 1331
- *   +0x0498 -> line 1332
- *   +0x04b4 -> line 1333
- *   +0x04b8 -> line 1332
- *   +0x04bc -> line 1333
- *   +0x04c0 -> line 1332
- *   +0x04c8 -> line 1333
- *   +0x04cc -> line 1332
- *   +0x04d0 -> line 1333
- *   +0x04d4 -> line 1332
- *   +0x04dc -> line 1333
- *   +0x04fc -> line 1335
- *   +0x0508 -> line 1337
- *   +0x0510 -> line 1339
- *   +0x0524 -> line 1340
- *   +0x052c -> line 1339
- *   +0x0554 -> line 1340
- *   +0x0580 -> line 1341
- *   +0x0588 -> line 1344
- *   +0x058c -> line 1345
- *   +0x0590 -> line 1344
- *   +0x0598 -> line 1345
- *   +0x059c -> line 1344
- *   +0x05a4 -> line 1345
- *   +0x05a8 -> line 1346
- *   +0x05ac -> line 1344
- *   +0x05d4 -> line 1345
- *   +0x0604 -> line 1348
- *   +0x0608 -> line 1350
- *   +0x060c -> line 1348
- *   +0x0620 -> line 1349
- *   +0x0628 -> line 1348
- *   +0x0630 -> line 1351
- *   +0x0638 -> line 1350
- *   +0x0640 -> line 1348
- *   +0x0660 -> line 1349
- *   +0x0690 -> line 1350
- *   +0x06a4 -> line 1351
- *   +0x0708 -> line 1355
- *   +0x071c -> line 1357
- *   +0x0758 -> line 1358
- *   +0x075c -> line 1357
- *   +0x0764 -> line 1358
- *   +0x0768 -> line 1357
- *   +0x0778 -> line 1358
- *   +0x0780 -> line 1357
- *   +0x0784 -> line 1358
- *   +0x0788 -> line 1357
- *   +0x0790 -> line 1358
- *   +0x0794 -> line 1357
- *   +0x0798 -> line 1358
- *   +0x079c -> line 1357
- *   +0x07a4 -> line 1358
- *   +0x07c0 -> line 1359
- *   +0x07c8 -> line 1360
- *   +0x07d0 -> line 1366
- *   +0x07d4 -> line 1362
- *   +0x07d8 -> line 1364
- *   +0x07dc -> line 1363
- *   +0x07e8 -> line 1366
- *   +0x07f0 -> line 1367
- *   +0x07f4 -> line 1363
- *   +0x07f8 -> line 1368
- *   +0x07fc -> line 1363
- *   +0x0800 -> line 1364
- *   +0x0804 -> line 1363
- *   +0x0808 -> line 1362
- *   +0x0810 -> line 1368
- *   +0x0814 -> line 1363
- *   +0x0830 -> line 1369
- *   +0x0838 -> line 1364
- *   +0x083c -> line 1363
- *   +0x0840 -> line 1364
- *   +0x0844 -> line 1363
- *   +0x084c -> line 1364
- *   +0x0850 -> line 1363
- *   +0x0854 -> line 1364
- *   +0x0858 -> line 1363
- *   +0x085c -> line 1371
- *   +0x0860 -> line 1363
- *   +0x0864 -> line 1371
- *   +0x0868 -> line 1364
- *   +0x086c -> line 1370
- *   +0x0870 -> line 1364
- *   +0x0874 -> line 1371
- *   +0x0878 -> line 1370
- *   +0x087c -> line 1371
- *   +0x0880 -> line 1364
- *   +0x0894 -> line 1367
- *   +0x0898 -> line 1364
- *   +0x089c -> line 1366
- *   +0x08a0 -> line 1367
- *   +0x08a4 -> line 1366
- *   +0x08b0 -> line 1371
- *   +0x08b4 -> line 1367
- *   +0x08c0 -> line 1373
- *   +0x08c8 -> line 1371
- *   +0x08d0 -> line 1367
- *   +0x08f0 -> line 1368
- *   +0x0920 -> line 1369
- *   +0x0950 -> line 1370
- *   +0x0980 -> line 1371
- *   +0x0994 -> line 1373
- *   +0x09f8 -> line 1377
- *   +0x0a0c -> line 1379
- *   +0x0a48 -> line 1380
- *   +0x0a4c -> line 1379
- *   +0x0a54 -> line 1380
- *   +0x0a58 -> line 1379
- *   +0x0a68 -> line 1380
- *   +0x0a70 -> line 1379
- *   +0x0a74 -> line 1380
- *   +0x0a78 -> line 1379
- *   +0x0a80 -> line 1380
- *   +0x0a84 -> line 1379
- *   +0x0a88 -> line 1380
- *   +0x0a8c -> line 1379
- *   +0x0a94 -> line 1380
- *   +0x0ab0 -> line 1381
- *   +0x0ab8 -> line 1382
- *   +0x0ac0 -> line 1384
- *   +0x0ad0 -> line 1385
- *   +0x0b1c -> line 1386
- *   +0x0b24 -> line 1388
- *   +0x0b28 -> line 1387
- *   +0x0b2c -> line 1388
- *   +0x0b30 -> line 1387
- *   +0x0b34 -> line 1388
- *   +0x0b38 -> line 1390
- *   +0x0b3c -> line 1388
- *   +0x0b48 -> line 1390
- *   +0x0b4c -> line 1387
- *   +0x0b50 -> line 1388
- *   +0x0b5c -> line 1390
- *   +0x0b60 -> line 1388
- *   +0x0b8c -> line 1390
- *   +0x0b94 -> line 1391
- *   +0x0b98 -> line 1392
- *   +0x0bac -> line 1393
- *   +0x0bd0 -> line 1394
- *   +0x0bd8 -> line 1393
- *   +0x0bdc -> line 1394
- *   +0x0c40 -> line 1405
- *   +0x0c44 -> line 1397
- *   +0x0c48 -> line 1405
- *   +0x0c50 -> line 1397
- *   +0x0c58 -> line 1399
- *   +0x0c60 -> line 1400
- *   +0x0c64 -> line 1405
- *   +0x0c6c -> line 1406
- *   +0x0cbc -> line 1407
- *   +0x0cc4 -> line 1408
- *   +0x0ccc -> line 1416
- *   +0x0cd0 -> line 1413
- *   +0x0cd4 -> line 1415
- *   +0x0cd8 -> line 1417
- *   +0x0cdc -> line 1414
- *   +0x0ce8 -> line 1416
- *   +0x0cf0 -> line 1417
- *   +0x0cf4 -> line 1414
- *   +0x0cf8 -> line 1415
- *   +0x0cfc -> line 1414
- *   +0x0d00 -> line 1413
- *   +0x0d08 -> line 1414
- *   +0x0d24 -> line 1415
- *   +0x0d28 -> line 1414
- *   +0x0d2c -> line 1415
- *   +0x0d30 -> line 1414
- *   +0x0d38 -> line 1415
- *   +0x0d3c -> line 1414
- *   +0x0d40 -> line 1415
- *   +0x0d44 -> line 1414
- *   +0x0d4c -> line 1415
- *   +0x0d6c -> line 1416
- *   +0x0d74 -> line 1417
- *   +0x0d78 -> line 1418
- *   +0x0d80 -> line 1419
- *   +0x0d88 -> line 1420
- *   +0x0d98 -> line 1421
- *   +0x0d9c -> line 1420
- *   +0x0da0 -> line 1421
- *   +0x0dd8 -> line 1422
- *   +0x0ddc -> line 1421
- *   +0x0de4 -> line 1422
- *   +0x0de8 -> line 1421
- *   +0x0df8 -> line 1422
- *   +0x0e00 -> line 1421
- *   +0x0e04 -> line 1422
- *   +0x0e08 -> line 1421
- *   +0x0e10 -> line 1422
- *   +0x0e14 -> line 1421
- *   +0x0e18 -> line 1422
- *   +0x0e1c -> line 1421
- *   +0x0e24 -> line 1422
- *   +0x0e40 -> line 1423
- *   +0x0e48 -> line 1427
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 struct tagAccumVector4 { float f[4]; } __attribute__((aligned(16)));
 void impPS2glFinish(void);
 void GsFlushBuffer(void);
@@ -4316,17 +2541,6 @@ void impPS2glAccum(unsigned int op, float value)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1468–1470 */
-/* addr: 0x001637f0  size: 204 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1468
- *   +0x0004 -> line 1469
- *   +0x0008 -> line 1468
- *   +0x000c -> line 1469
- *   +0x00c0 -> line 1470
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 #pragma inline_depth(2)
 void AE_CopyScreen(void)
@@ -4334,111 +2548,44 @@ void AE_CopyScreen(void)
     AE_DrawWindow(0.0f, 0.0f, 100.0f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1489–1522 */
-/* addr: 0x00163320  size: 1232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1489
- *   +0x0004 -> line 1493
- *   +0x0008 -> line 1489
- *   +0x000c -> line 1493
- *   +0x0010 -> line 1489
- *   +0x0014 -> line 1493
- *   +0x00d8 -> line 1497
- *   +0x0198 -> line 1501
- *   +0x01a4 -> line 1504
- *   +0x0268 -> line 1508
- *   +0x032c -> line 1512
- *   +0x0338 -> line 1515
- *   +0x03fc -> line 1519
- *   +0x04c0 -> line 1522
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_SimpleBlur(int Counter)
 {
-    AE_BLUR_QUAD(0.0f, 99.33036041259766f, 100.0f, -0.6696395874023438f, 0.5f, 0.5f, 0.5f, 0.5f);
-    AE_BLUR_QUAD(0.46875f, 100.0f, 100.46875f, 0.0f, 0.5f, 0.5f, 0.5f, 0.5f);
-    Counter--;
-    if (Counter)
+    /* A const local here (folded after inlining) is what reproduces
+     * retail's constant scheduling; all-literal arguments do not. */
+    const float fX2 = 1.875f;
+    AE_DrawWindowWithoutOptimization(0.0f, 0.66964287f, 100.0f, 100.0f + 0.66964287f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+    AE_DrawWindowWithoutOptimization(0.46875f, 0.0f, 100.0f + 0.46875f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+    if (--Counter)
     {
-        AE_BLUR_QUAD(0.0f, 98.21428680419922f, 100.0f, -1.7857131958007812f, 0.5f, 0.5f, 0.5f, 0.5f);
-        AE_BLUR_QUAD(1.25f, 100.0f, 101.25f, 0.0f, 0.5f, 0.5f, 0.5f, 0.5f);
-        Counter--;
-        if (Counter)
+        AE_DrawWindowWithoutOptimization(0.0f, 1.7857143f, 100.0f, 100.0f + 1.7857143f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+        AE_DrawWindowWithoutOptimization(1.25f, 0.0f, 100.0f + 1.25f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+        if (--Counter)
         {
-            AE_BLUR_QUAD(0.0f, 97.32142639160156f, 100.0f, -2.6785736083984375f, 0.5f, 0.5f, 0.5f, 0.5f);
-            AE_BLUR_QUAD(1.875f, 100.0f, 101.875f, 0.0f, 0.5f, 0.5f, 0.5f, 0.5f);
+            AE_DrawWindowWithoutOptimization(0.0f, 2.6785715f, 100.0f, 100.0f + 2.6785715f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+            AE_DrawWindowWithoutOptimization(fX2, 0.0f, 100.0f + fX2, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
         }
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1526–1559 */
-/* addr: 0x00162e50  size: 1232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1526
- *   +0x0004 -> line 1530
- *   +0x0008 -> line 1526
- *   +0x000c -> line 1530
- *   +0x0010 -> line 1526
- *   +0x0014 -> line 1530
- *   +0x00d8 -> line 1534
- *   +0x0198 -> line 1538
- *   +0x01a4 -> line 1541
- *   +0x0268 -> line 1545
- *   +0x032c -> line 1549
- *   +0x0338 -> line 1552
- *   +0x03fc -> line 1556
- *   +0x04c0 -> line 1559
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_SimpleBlurWithOptimization(int Counter)
 {
-    AE_BLUR_QUAD_OPT(0.0f, 99.33036041259766f, 100.0f, -0.6696395874023438f, 0.5f, 0.5f, 0.5f, 0.5f);
-    AE_BLUR_QUAD_OPT(0.46875f, 100.0f, 100.46875f, 0.0f, 0.5f, 0.5f, 0.5f, 0.5f);
-    Counter--;
-    if (Counter)
+    /* A const local here (folded after inlining) is what reproduces
+     * retail's constant scheduling; all-literal arguments do not. */
+    const float fX2 = 1.875f;
+    AE_DrawWindow(0.0f, 0.66964287f, 100.0f, 100.0f + 0.66964287f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+    AE_DrawWindow(0.46875f, 0.0f, 100.0f + 0.46875f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+    if (--Counter)
     {
-        AE_BLUR_QUAD_OPT(0.0f, 98.21428680419922f, 100.0f, -1.7857131958007812f, 0.5f, 0.5f, 0.5f, 0.5f);
-        AE_BLUR_QUAD_OPT(1.25f, 100.0f, 101.25f, 0.0f, 0.5f, 0.5f, 0.5f, 0.5f);
-        Counter--;
-        if (Counter)
+        AE_DrawWindow(0.0f, 1.7857143f, 100.0f, 100.0f + 1.7857143f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+        AE_DrawWindow(1.25f, 0.0f, 100.0f + 1.25f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+        if (--Counter)
         {
-            AE_BLUR_QUAD_OPT(0.0f, 97.32142639160156f, 100.0f, -2.6785736083984375f, 0.5f, 0.5f, 0.5f, 0.5f);
-            AE_BLUR_QUAD_OPT(1.875f, 100.0f, 101.875f, 0.0f, 0.5f, 0.5f, 0.5f, 0.5f);
+            AE_DrawWindow(0.0f, 2.6785715f, 100.0f, 100.0f + 2.6785715f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+            AE_DrawWindow(fX2, 0.0f, 100.0f + fX2, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
         }
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1573–1590 */
-/* addr: 0x00162d80  size: 200 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1573
- *   +0x0004 -> line 1574
- *   +0x0008 -> line 1573
- *   +0x000c -> line 1577
- *   +0x0014 -> line 1574
- *   +0x0018 -> line 1577
- *   +0x001c -> line 1574
- *   +0x0020 -> line 1575
- *   +0x0024 -> line 1577
- *   +0x0028 -> line 1579
- *   +0x0030 -> line 1577
- *   +0x0034 -> line 1578
- *   +0x0038 -> line 1577
- *   +0x0040 -> line 1578
- *   +0x0044 -> line 1573
- *   +0x004c -> line 1577
- *   +0x0050 -> line 1579
- *   +0x0058 -> line 1581
- *   +0x0074 -> line 1583
- *   +0x007c -> line 1586
- *   +0x0098 -> line 1587
- *   +0x009c -> line 1589
- *   +0x00bc -> line 1590
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_DrawWindow(float x1, float y1, float x2, float y2, float r, float g, float b, float a, float u1, float v1, float u2, float v2)
 {
     float fY1 = 100.0f - y1;
@@ -4458,35 +2605,6 @@ void AE_DrawWindow(float x1, float y1, float x2, float y2, float r, float g, flo
     internalFullScreenQuadJeff(0x4000, x1, fY1, x2, fY2, r, g, b, a, u1, v1, u2, v2);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1595–1612 */
-/* addr: 0x00162cb0  size: 200 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1595
- *   +0x0004 -> line 1596
- *   +0x0008 -> line 1595
- *   +0x000c -> line 1599
- *   +0x0014 -> line 1596
- *   +0x0018 -> line 1599
- *   +0x001c -> line 1596
- *   +0x0020 -> line 1597
- *   +0x0024 -> line 1599
- *   +0x0028 -> line 1601
- *   +0x0030 -> line 1599
- *   +0x0034 -> line 1600
- *   +0x0038 -> line 1599
- *   +0x0040 -> line 1600
- *   +0x0044 -> line 1595
- *   +0x004c -> line 1599
- *   +0x0050 -> line 1601
- *   +0x0058 -> line 1603
- *   +0x0074 -> line 1605
- *   +0x007c -> line 1608
- *   +0x0098 -> line 1609
- *   +0x009c -> line 1611
- *   +0x00bc -> line 1612
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_DrawWindowWithoutOptimization(float x1, float y1, float x2, float y2, float r, float g, float b, float a, float u1, float v1, float u2, float v2)
 {
     y1 = 100.0f - y1;
@@ -4506,33 +2624,6 @@ void AE_DrawWindowWithoutOptimization(float x1, float y1, float x2, float y2, fl
     internalFullScreenQuadJeffWithoutOptimization(0x4000, x1, y1, x2, y2, r, g, b, a, u1, v1, u2, v2);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1617–1622 */
-/* addr: 0x00162b90  size: 280 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1621
- *   +0x0004 -> line 1618
- *   +0x0008 -> line 1621
- *   +0x000c -> line 1618
- *   +0x0010 -> line 1617
- *   +0x0014 -> line 1619
- *   +0x0018 -> line 1617
- *   +0x001c -> line 1619
- *   +0x0020 -> line 1620
- *   +0x0024 -> line 1617
- *   +0x002c -> line 1620
- *   +0x0030 -> line 1617
- *   +0x0038 -> line 1618
- *   +0x003c -> line 1619
- *   +0x0040 -> line 1620
- *   +0x0044 -> line 1617
- *   +0x006c -> line 1618
- *   +0x009c -> line 1619
- *   +0x00cc -> line 1620
- *   +0x00fc -> line 1621
- *   +0x0110 -> line 1622
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_SetGS(int vA, int vB, int vC, int vD, unsigned int vFIX)
 {
     g_gsContext.ALPHA_1.A = vA; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
@@ -4542,34 +2633,6 @@ void AE_SetGS(int vA, int vB, int vC, int vD, unsigned int vFIX)
     g_gsContext.ALPHA_1.FIX = vFIX; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1646–1657 */
-/* addr: 0x00162af0  size: 148 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1646
- *   +0x0004 -> line 1647
- *   +0x0008 -> line 1646
- *   +0x000c -> line 1647
- *   +0x0010 -> line 1648
- *   +0x0014 -> line 1647
- *   +0x0018 -> line 1648
- *   +0x001c -> line 1647
- *   +0x0020 -> line 1649
- *   +0x0024 -> line 1648
- *   +0x0028 -> line 1649
- *   +0x002c -> line 1648
- *   +0x0030 -> line 1652
- *   +0x0034 -> line 1649
- *   +0x0038 -> line 1652
- *   +0x003c -> line 1649
- *   +0x0044 -> line 1652
- *   +0x004c -> line 1653
- *   +0x0054 -> line 1654
- *   +0x0060 -> line 1655
- *   +0x0068 -> line 1656
- *   +0x0088 -> line 1657
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_Begin(void)
 {
     AE_g_iOldPSM = g_gsContext.FRAME_1.PSM;
@@ -4582,52 +2645,6 @@ void AE_Begin(void)
     AE_g_qOldAlpha = *(anon_3*)&g_gsContext.ALPHA_1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1660–1681 */
-/* addr: 0x00162990  size: 344 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1660
- *   +0x0004 -> line 1661
- *   +0x0008 -> line 1660
- *   +0x000c -> line 1661
- *   +0x0038 -> line 1662
- *   +0x003c -> line 1665
- *   +0x0040 -> line 1661
- *   +0x0044 -> line 1665
- *   +0x0048 -> line 1662
- *   +0x004c -> line 1667
- *   +0x0050 -> line 1663
- *   +0x0054 -> line 1667
- *   +0x0058 -> line 1661
- *   +0x005c -> line 1668
- *   +0x0064 -> line 1662
- *   +0x0070 -> line 1663
- *   +0x0074 -> line 1661
- *   +0x0078 -> line 1662
- *   +0x007c -> line 1661
- *   +0x0080 -> line 1662
- *   +0x0084 -> line 1661
- *   +0x008c -> line 1662
- *   +0x0090 -> line 1663
- *   +0x0094 -> line 1662
- *   +0x0098 -> line 1663
- *   +0x00a4 -> line 1662
- *   +0x00ac -> line 1663
- *   +0x00c0 -> line 1662
- *   +0x00c4 -> line 1673
- *   +0x00c8 -> line 1662
- *   +0x00d0 -> line 1663
- *   +0x00d4 -> line 1662
- *   +0x00d8 -> line 1663
- *   +0x00f8 -> line 1673
- *   +0x0100 -> line 1674
- *   +0x0108 -> line 1675
- *   +0x0124 -> line 1676
- *   +0x0140 -> line 1677
- *   +0x0148 -> line 1680
- *   +0x014c -> line 1681
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_End(void)
 {
     g_gsContext.FRAME_1.FBP = AE_g_iOldBP; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
@@ -4642,49 +2659,6 @@ void AE_End(void)
     AE_g_UseAlphaTestValues = 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1689–1744 */
-/* addr: 0x00162860  size: 296 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1689
- *   +0x0040 -> line 1693
- *   +0x0044 -> line 1694
- *   +0x0048 -> line 1693
- *   +0x004c -> line 1694
- *   +0x0054 -> line 1695
- *   +0x0058 -> line 1694
- *   +0x0060 -> line 1695
- *   +0x0064 -> line 1697
- *   +0x006c -> line 1700
- *   +0x0070 -> line 1701
- *   +0x0074 -> line 1700
- *   +0x0078 -> line 1701
- *   +0x0080 -> line 1702
- *   +0x0084 -> line 1701
- *   +0x008c -> line 1702
- *   +0x0090 -> line 1704
- *   +0x0098 -> line 1708
- *   +0x009c -> line 1709
- *   +0x00a0 -> line 1711
- *   +0x00a8 -> line 1716
- *   +0x00ac -> line 1715
- *   +0x00b0 -> line 1716
- *   +0x00c0 -> line 1717
- *   +0x00cc -> line 1720
- *   +0x00d8 -> line 1721
- *   +0x00e0 -> line 1724
- *   +0x00e8 -> line 1728
- *   +0x00f0 -> line 1729
- *   +0x00f4 -> line 1728
- *   +0x00f8 -> line 1729
- *   +0x0100 -> line 1730
- *   +0x0108 -> line 1732
- *   +0x0110 -> line 1737
- *   +0x0118 -> line 1742
- *   +0x011c -> line 1743
- *   +0x0120 -> line 1744
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_InternalGetBPandPSMFromID(int BufferID, unsigned long* pDestBP, unsigned long* pDestPSM)
 {
     unsigned long DestPSM;
@@ -4733,45 +2707,11 @@ void AE_InternalGetBPandPSMFromID(int BufferID, unsigned long* pDestBP, unsigned
     *pDestPSM = DestPSM;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1748–1749 */
-/* addr: 0x00162850  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1748
- *   +0x0008 -> line 1749
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int AE_GetZBufferBase(void)
 {
     return g_stDoubleBuf.draw01.zbuf1.ZBP;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1752–1769 */
-/* addr: 0x00162770  size: 220 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1752
- *   +0x0008 -> line 1761
- *   +0x000c -> line 1752
- *   +0x0010 -> line 1761
- *   +0x0014 -> line 1758
- *   +0x0018 -> line 1759
- *   +0x001c -> line 1761
- *   +0x0024 -> line 1762
- *   +0x0040 -> line 1764
- *   +0x0044 -> line 1762
- *   +0x0048 -> line 1764
- *   +0x004c -> line 1762
- *   +0x0074 -> line 1764
- *   +0x007c -> line 1765
- *   +0x0080 -> line 1766
- *   +0x0084 -> line 1765
- *   +0x0088 -> line 1766
- *   +0x0098 -> line 1767
- *   +0x00a0 -> line 1768
- *   +0x00cc -> line 1769
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_SetTexture(int BufferID)
 {
     anon_3 qword;
@@ -4791,32 +2731,6 @@ void AE_SetTexture(int BufferID)
     g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1772–1789 */
-/* addr: 0x00162690  size: 224 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1772
- *   +0x0008 -> line 1781
- *   +0x000c -> line 1772
- *   +0x0010 -> line 1781
- *   +0x0014 -> line 1778
- *   +0x0018 -> line 1779
- *   +0x001c -> line 1781
- *   +0x0024 -> line 1782
- *   +0x0040 -> line 1784
- *   +0x0044 -> line 1782
- *   +0x0048 -> line 1784
- *   +0x0050 -> line 1782
- *   +0x0078 -> line 1784
- *   +0x0080 -> line 1785
- *   +0x0084 -> line 1786
- *   +0x0088 -> line 1785
- *   +0x008c -> line 1786
- *   +0x009c -> line 1787
- *   +0x00a4 -> line 1788
- *   +0x00d0 -> line 1789
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_SetTextureNoAlpha(int BufferID)
 {
     anon_3 qword;
@@ -4836,30 +2750,6 @@ void AE_SetTextureNoAlpha(int BufferID)
     g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1793–1810 */
-/* addr: 0x001625b0  size: 220 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1793
- *   +0x0008 -> line 1802
- *   +0x000c -> line 1793
- *   +0x0010 -> line 1802
- *   +0x0014 -> line 1799
- *   +0x0018 -> line 1800
- *   +0x001c -> line 1802
- *   +0x0024 -> line 1803
- *   +0x0040 -> line 1805
- *   +0x0044 -> line 1803
- *   +0x0048 -> line 1805
- *   +0x0050 -> line 1803
- *   +0x0078 -> line 1805
- *   +0x0080 -> line 1806
- *   +0x0084 -> line 1807
- *   +0x0098 -> line 1808
- *   +0x00a0 -> line 1809
- *   +0x00cc -> line 1810
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_SetTextureNoBilinear(int BufferID)
 {
     anon_3 qword;
@@ -4879,30 +2769,6 @@ void AE_SetTextureNoBilinear(int BufferID)
     g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1813–1825 */
-/* addr: 0x00162500  size: 164 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1813
- *   +0x0008 -> line 1819
- *   +0x0014 -> line 1822
- *   +0x0024 -> line 1823
- *   +0x0028 -> line 1822
- *   +0x0030 -> line 1823
- *   +0x0034 -> line 1822
- *   +0x0048 -> line 1823
- *   +0x0050 -> line 1822
- *   +0x0054 -> line 1823
- *   +0x0058 -> line 1822
- *   +0x0060 -> line 1823
- *   +0x0064 -> line 1822
- *   +0x0068 -> line 1823
- *   +0x006c -> line 1822
- *   +0x0074 -> line 1823
- *   +0x0090 -> line 1824
- *   +0x0098 -> line 1825
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_SetDrawTarget(int BufferID)
 {
     unsigned long DestBP;
@@ -4913,121 +2779,6 @@ void AE_SetDrawTarget(int BufferID)
     GsUpdate();
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1833–1892 */
-/* addr: 0x00162030  size: 1232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1833
- *   +0x0004 -> line 1844
- *   +0x0008 -> line 1833
- *   +0x0014 -> line 1844
- *   +0x001c -> line 1846
- *   +0x002c -> line 1849
- *   +0x0038 -> line 1850
- *   +0x0044 -> line 1849
- *   +0x0048 -> line 1850
- *   +0x0058 -> line 1849
- *   +0x0060 -> line 1850
- *   +0x0064 -> line 1849
- *   +0x007c -> line 1851
- *   +0x0080 -> line 1854
- *   +0x0088 -> line 1856
- *   +0x008c -> line 1849
- *   +0x00a0 -> line 1854
- *   +0x00a4 -> line 1849
- *   +0x00a8 -> line 1854
- *   +0x00ac -> line 1850
- *   +0x00bc -> line 1854
- *   +0x00c0 -> line 1851
- *   +0x00c4 -> line 1850
- *   +0x00d4 -> line 1854
- *   +0x00d8 -> line 1852
- *   +0x00dc -> line 1850
- *   +0x00e0 -> line 1852
- *   +0x00e4 -> line 1850
- *   +0x00e8 -> line 1854
- *   +0x00fc -> line 1852
- *   +0x0104 -> line 1854
- *   +0x0110 -> line 1850
- *   +0x0120 -> line 1854
- *   +0x0128 -> line 1851
- *   +0x012c -> line 1854
- *   +0x0130 -> line 1851
- *   +0x0134 -> line 1854
- *   +0x013c -> line 1851
- *   +0x0144 -> line 1854
- *   +0x014c -> line 1852
- *   +0x0150 -> line 1854
- *   +0x0154 -> line 1852
- *   +0x0158 -> line 1854
- *   +0x0170 -> line 1851
- *   +0x017c -> line 1852
- *   +0x0180 -> line 1851
- *   +0x0194 -> line 1859
- *   +0x0198 -> line 1852
- *   +0x01a0 -> line 1854
- *   +0x01a4 -> line 1852
- *   +0x01a8 -> line 1854
- *   +0x01b4 -> line 1857
- *   +0x01b8 -> line 1852
- *   +0x01bc -> line 1854
- *   +0x01c0 -> line 1852
- *   +0x01c4 -> line 1854
- *   +0x01c8 -> line 1859
- *   +0x01cc -> line 1854
- *   +0x01d0 -> line 1852
- *   +0x01d4 -> line 1854
- *   +0x01d8 -> line 1852
- *   +0x01dc -> line 1854
- *   +0x01e0 -> line 1859
- *   +0x01e4 -> line 1854
- *   +0x01f4 -> line 1852
- *   +0x01fc -> line 1854
- *   +0x0260 -> line 1857
- *   +0x0264 -> line 1859
- *   +0x026c -> line 1860
- *   +0x02c8 -> line 1861
- *   +0x02cc -> line 1860
- *   +0x02d0 -> line 1861
- *   +0x02d4 -> line 1860
- *   +0x02dc -> line 1861
- *   +0x02e4 -> line 1862
- *   +0x02e8 -> line 1864
- *   +0x02ec -> line 1863
- *   +0x02f0 -> line 1864
- *   +0x0300 -> line 1869
- *   +0x032c -> line 1870
- *   +0x0330 -> line 1869
- *   +0x0334 -> line 1870
- *   +0x0338 -> line 1869
- *   +0x033c -> line 1870
- *   +0x034c -> line 1871
- *   +0x0350 -> line 1870
- *   +0x0354 -> line 1871
- *   +0x0358 -> line 1870
- *   +0x035c -> line 1872
- *   +0x0360 -> line 1871
- *   +0x0364 -> line 1872
- *   +0x0368 -> line 1871
- *   +0x036c -> line 1869
- *   +0x037c -> line 1870
- *   +0x0384 -> line 1871
- *   +0x038c -> line 1870
- *   +0x03a4 -> line 1871
- *   +0x03b8 -> line 1872
- *   +0x03c0 -> line 1873
- *   +0x0408 -> line 1875
- *   +0x044c -> line 1877
- *   +0x0454 -> line 1878
- *   +0x047c -> line 1879
- *   +0x0484 -> line 1881
- *   +0x0498 -> line 1883
- *   +0x04a0 -> line 1884
- *   +0x04a8 -> line 1887
- *   +0x04b0 -> line 1890
- *   +0x04b8 -> line 1892
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline reset
 void impPS2glDepthMask(unsigned char flag);
 void internalFullScreenQuadJeffSpecialPAL_512_512(void);
@@ -5087,40 +2838,6 @@ void AE_MoveGreenToAlpha(void)
     GsUpdate();
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 1897–1904 */
-/* addr: 0x00161b30  size: 1280 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1897
- *   +0x0004 -> line 1898
- *   +0x0008 -> line 1897
- *   +0x0010 -> line 1898
- *   +0x0080 -> line 1899
- *   +0x0090 -> line 1898
- *   +0x009c -> line 1899
- *   +0x013c -> line 1900
- *   +0x0144 -> line 1899
- *   +0x0158 -> line 1900
- *   +0x01e4 -> line 1901
- *   +0x0214 -> line 1902
- *   +0x0218 -> line 1901
- *   +0x0260 -> line 1902
- *   +0x0264 -> line 1901
- *   +0x0268 -> line 1902
- *   +0x0270 -> line 1901
- *   +0x0274 -> line 1902
- *   +0x0278 -> line 1901
- *   +0x027c -> line 1902
- *   +0x0294 -> line 1901
- *   +0x02a4 -> line 1902
- *   +0x02a8 -> line 1901
- *   +0x02b0 -> line 1902
- *   +0x02b4 -> line 1901
- *   +0x0320 -> line 1902
- *   +0x03ac -> line 1903
- *   +0x04f0 -> line 1904
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void AE_CopyBackBufferOnScreen(void)
 {
     AE_Begin();
@@ -5131,13 +2848,6 @@ void AE_CopyBackBufferOnScreen(void)
     AE_End();
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c lines 507–507 */
-/* addr: 0x00161b20  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 507
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void plyPS2glAccum(anon_29* param0)
 {
     impPS2glAccum(*(unsigned int*)param0, ((float*)param0)[1]);

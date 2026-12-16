@@ -3750,6 +3750,12 @@ tdstNodeInterpret_* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject_* p_SuperObj
     return p_stTree;
 }
 
+/* Rayman 2 accessors behind M_GetEngineObject and the standard-game getter: the
+ * inline type accessor gives retail's callee-saved register order. */
+inline unsigned int HIE_fn_ulGetSuperObjectType(HIE_tdstSuperObject_* hSO) { return hSO->ulTypeOfLinkedObject; }
+inline tdstEngineObject_* HIE_fn_hGetSuperObjectObject(HIE_tdstSuperObject_* hSO) { return hSO->hLinkedObject.p_stCharacter; }
+inline unsigned char fn_ucStandardGameGetTractionFactor(tdstStandardGame_* h) { return h->ucTractionFactor; }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 3194–3226 */
 /* addr: 0x0021c1a0  size: 188 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3770,17 +3776,17 @@ tdstNodeInterpret_* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject_* p_SuperObj
  */
 tdstNodeInterpret_* fn_p_stTractionFactorFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    unsigned char ucTractionFactor;
-    tdeFuncId_ eFuncId;
-    tdstEngineObject_* p_stEngineObj;
+    tdeFuncId_ eFuncId = *((tdeFuncId_*)p_stTree - 2);
+    unsigned char ucTractionFactor = 0;
+    tdstEngineObject_* hEngineObj;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
-    eFuncId = *((tdeFuncId_*)p_stTree - 2);
-    ucTractionFactor = 0;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
-    if (hNewSuperObjPerso->ulTypeOfLinkedObject != 2) { p_stEngineObj = NULL; } else { p_stEngineObj = hNewSuperObjPerso->hLinkedObject.p_stCharacter; }
+    hEngineObj = ((HIE_fn_ulGetSuperObjectType(hNewSuperObjPerso) != 2) ? NULL : ((tdstEngineObject_*)(HIE_fn_hGetSuperObjectObject(hNewSuperObjPerso))));
     switch (eFuncId) {
     case 221:
-        ucTractionFactor = p_stEngineObj->h_StandardGame->ucTractionFactor;
+        ucTractionFactor = fn_ucStandardGameGetTractionFactor(hEngineObj->h_StandardGame);
+        break;
+    default:
         break;
     }
     *(unsigned char*)&p_stValue->uParam.lValue = ucTractionFactor;

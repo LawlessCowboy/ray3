@@ -6052,7 +6052,6 @@ void PS2glUpdateTexIndex(int iLevelByTexSize)
     int iLimit;
     int I;
     int J;
-    int N;
 
     iLevelStart = 0;
     iLevelEnd = 10;
@@ -6087,8 +6086,8 @@ found:
                 {
                     if (I < J)
                     {
-                        memmove(&g_PS2glContext.aTexLevelIndex[I], &g_PS2glContext.aTexLevelIndex[J], (N = iLoop - J) * 4);
-                        I += N;
+                        memmove(&g_PS2glContext.aTexLevelIndex[I], &g_PS2glContext.aTexLevelIndex[J], (iLoop - J) * 4);
+                        I += iLoop - J;
                         J = -1;
                     }
                     else
@@ -6473,8 +6472,8 @@ int PS2glAllocTexMem(int iTexSize, unsigned int nTexID)
 
     if (iTexSize >= 4)
     {
-        pBlock = g_PS2glContext.aBlockMap;
         iBlock = 0;
+        pBlock = g_PS2glContext.aBlockMap;
         while (iBlock < g_PS2glContext.iMaxTexBlockCount)
         {
             iBlockFound = pBlock->nLength;
@@ -6597,6 +6596,8 @@ found:
     else
     {
         tagGLtexblock theBlock;
+        int iOldBlockEnd;
+        int iNewBlockSize;
 
         iBlockFound = pBlock->nStart;
         pBlock = &g_PS2glContext.aBlockMap[iBlockFound];
@@ -6628,12 +6629,11 @@ found:
     }
     else
     {
-        int* piCount = &g_PS2glContext.aTexLevelCount[iTexLevel];
+        tagGLtexindex* pIndex = &g_PS2glContext.aTexLevelIndex[g_PS2glContext.aTexLevelCount[iTexLevel] + TEX_LEVEL_BASE[iTexLevel]];
 
-        iLevel = *piCount + TEX_LEVEL_BASE[iTexLevel];
-        g_PS2glContext.aTexLevelIndex[iLevel].nStart = iBlock;
-        g_PS2glContext.aTexLevelIndex[iLevel].nTexID = nTexID;
-        (*piCount)++;
+        pIndex->nStart = iBlock;
+        pIndex->nTexID = nTexID;
+        g_PS2glContext.aTexLevelCount[iTexLevel]++;
     }
     return iBlock;
 }

@@ -5242,23 +5242,32 @@ tdstNodeInterpret_* fn_p_stListEnsembleProcedure(HIE_tdstSuperObject_* p_SuperOb
     if (eProcedureId == eProc_ListAdd)
     {
         fn_vAddList(p_stListA, p_stListB);
-        return p_stTree;
     }
-
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    p_stListC = *(tdstList_**)&stValue;
-
-    switch (eProcedureId)
+    else
     {
-    case eProc_ListUnion:
-        fn_vUnionList(p_stListA, p_stListB, p_stListC);
-        break;
-    case eProc_ListInter:
-        fn_vInterList(p_stListA, p_stListB, p_stListC);
-        break;
-    case eProc_ListDiff:
-        fn_vDiffList(p_stListA, p_stListB, p_stListC);
-        break;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        p_stListC = *(tdstList_**)&stValue;
+
+        switch (eProcedureId)
+        {
+        case eProc_ListUnion:
+            fn_vUnionList(p_stListA, p_stListB, p_stListC);
+            return p_stTree;
+            break;
+
+        case eProc_ListInter:
+            fn_vInterList(p_stListA, p_stListB, p_stListC);
+            return p_stTree;
+            break;
+
+        case eProc_ListDiff:
+            fn_vDiffList(p_stListA, p_stListB, p_stListC);
+            return p_stTree;
+            break;
+
+        default:
+            break;
+        }
     }
     return p_stTree;
 }
