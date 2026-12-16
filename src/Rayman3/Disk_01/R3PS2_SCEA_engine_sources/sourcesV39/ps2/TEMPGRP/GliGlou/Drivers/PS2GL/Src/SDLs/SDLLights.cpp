@@ -2017,8 +2017,6 @@ void GLI_vCalculateLightingMatricesForCheap(HIE_tdstSuperObject_* _hSprObj, GLI_
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-#pragma push
-#pragma optimization_level 4
 void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSuperObject_* _hSprObj, int bBoundingSphere, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
 {
     GLI_tdstLight_** ppLights = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight;
@@ -2027,6 +2025,7 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
     GLI_tdstLight_* pLight;
     float* pVect;
     MAT_tdstTransformation_* pMatrix;
+    int iDist;
     float stAbsCenter[4];
     float Vect[4];
     float stDist;
@@ -2087,8 +2086,8 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
                         vmul.xyz vf5, vf3, vf3
                         vaddy.x vf5, vf5, vf5y
                         vaddz.x vf5, vf5, vf5z
-                        qmfc2.ni v0, vf5
-                        mtc1 v0, stDist
+                        qmfc2.ni iDist, vf5
+                        mtc1 iDist, stDist
                     }
 
                     if (stDist <= xSquare)
@@ -2137,7 +2136,6 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
         }
     }
 }
-#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLLights.cpp lines 20–77 */
 /* addr: 0x002db3a0  size: 368 bytes */
