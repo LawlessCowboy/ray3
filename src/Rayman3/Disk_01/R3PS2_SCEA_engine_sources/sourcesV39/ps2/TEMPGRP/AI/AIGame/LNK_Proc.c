@@ -4343,6 +4343,15 @@ tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(HIE_tdstSuperObject_* p_SuperOb
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* the cut-point copy and particle call are an inline helper: retail's argument setup order */
+inline void LNK_vCheckCollisionParticle(LinkActorType_* p_link)
+{
+    *(int*)&p_link->a_Cutpoint[1].Position.xX = *(int*)&p_link->a_Cutpoint[2].Position.xX;
+    *(int*)&p_link->a_Cutpoint[1].Position.xY = *(int*)&p_link->a_Cutpoint[2].Position.xY;
+    *(int*)&p_link->a_Cutpoint[1].Position.xZ = *(int*)&p_link->a_Cutpoint[2].Position.xZ;
+    AGO_vAddParticle(45, &p_link->a_Cutpoint[1].Position, &p_link->a_Cutpoint[1].Position, hVisualMaterial[p_link->ui_Material], 4.0f);
+}
+
 void fn_StateConstructor(LinkActorType_* p_link)
 {
     float xTemp;
@@ -4353,11 +4362,7 @@ void fn_StateConstructor(LinkActorType_* p_link)
 
     switch (p_link->State) {
     case LS_CheckCollision:
-        *(int*)&p_link->a_Cutpoint[1].Position.xX = *(int*)&p_link->a_Cutpoint[2].Position.xX;
-        *(int*)&p_link->a_Cutpoint[1].Position.xY = *(int*)&p_link->a_Cutpoint[2].Position.xY;
-        *(int*)&p_link->a_Cutpoint[1].Position.xZ = *(int*)&p_link->a_Cutpoint[2].Position.xZ;
-        vPointK = &p_link->a_Cutpoint[1].Position;
-        AGO_vAddParticle(45, vPointK, vPointK, hVisualMaterial[p_link->ui_Material], 4.0f);
+        LNK_vCheckCollisionParticle(p_link);
         break;
     case LS_Launch:
         p_link->ulInitTime = p_link->ulPrevFrameTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
@@ -5108,12 +5113,14 @@ static inline void LNK_vMoveCutPointCopy(MTH3D_tdstVector_* _d, MTH3D_tdstVector
 
 static inline void LNK_vMoveCutPointAdd(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, float _k, float _x, float _y, float _z)
 {
-    _d->xX = _a->xX + _k * _x; _d->xY = _a->xY + _k * _y; _d->xZ = _a->xZ + _k * _z;
+    float _mx = _k * _x; float _my = _k * _y; float _mz = _k * _z;
+    _d->xX = _a->xX + _mx; _d->xY = _a->xY + _my; _d->xZ = _a->xZ + _mz;
 }
 
 static inline void LNK_vMoveCutPointSub(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, float _k, float _x, float _y, float _z)
 {
-    _d->xX = _a->xX - _k * _x; _d->xY = _a->xY - _k * _y; _d->xZ = _a->xZ - _k * _z;
+    float _mx = _k * _x; float _my = _k * _y; float _mz = _k * _z;
+    _d->xX = _a->xX - _mx; _d->xY = _a->xY - _my; _d->xZ = _a->xZ - _mz;
 }
 
 static inline void LNK_vMoveCutPointSubSub(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, MTH3D_tdstVector_* _b, MTH3D_tdstVector_* _c)
@@ -5147,6 +5154,7 @@ void fn_MoveCutPoint(LinkActorType_* p_link, unsigned short k)
     float sumAngle;
     int bMovePoint;
     float xNorm;
+    MTH3D_tdstVector_ stSpeedB;
 
     bMovePoint = 0;
 
@@ -5170,12 +5178,14 @@ void fn_MoveCutPoint(LinkActorType_* p_link, unsigned short k)
 
         if (sumAngle > 0.125f)
         {
-            LNK_vMoveCutPointAdd(&p_NewPointB, p_stPointB, 0.5f, p_stSpeedB->xX, p_stSpeedB->xY, p_stSpeedB->xZ);
+            stSpeedB.xX = p_stSpeedB->xX; stSpeedB.xY = p_stSpeedB->xY; stSpeedB.xZ = p_stSpeedB->xZ;
+            LNK_vMoveCutPointAdd(&p_NewPointB, p_stPointB, 0.5f, stSpeedB.xX, stSpeedB.xY, stSpeedB.xZ);
             bMovePoint = 1;
         }
         else if (sumAngle < -0.125f)
         {
-            LNK_vMoveCutPointSub(&p_NewPointB, p_stPointB, 0.5f, p_stSpeedB->xX, p_stSpeedB->xY, p_stSpeedB->xZ);
+            stSpeedB.xX = p_stSpeedB->xX; stSpeedB.xY = p_stSpeedB->xY; stSpeedB.xZ = p_stSpeedB->xZ;
+            LNK_vMoveCutPointSub(&p_NewPointB, p_stPointB, 0.5f, stSpeedB.xX, stSpeedB.xY, stSpeedB.xZ);
             bMovePoint = 1;
         }
 
@@ -5598,6 +5608,12 @@ inline float LNK_xNorm3(float _xX, float _xY, float _xZ)
     return _xResult;
 }
 
+/* the particle call is an inline helper: retail's argument setup order */
+inline void LNK_vLaunchParticle(LinkActorType_* p_link)
+{
+    AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 8.0f);
+}
+
 unsigned char fn_Launch(LinkActorType_* p_link)
 {
     float xNorm;
@@ -5627,7 +5643,7 @@ unsigned char fn_Launch(LinkActorType_* p_link)
     }
     else
     {
-        AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 8.0f);
+        LNK_vLaunchParticle(p_link);
         return 2;
     }
 }
@@ -5675,6 +5691,23 @@ unsigned char fn_Launch(LinkActorType_* p_link)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* the length sum is an inline helper: retail runs it on one source line, and
+   its own counter gives loop 2's counter retail's register */
+inline float LNK_xLinkLength(LinkActorType_* p_link, unsigned char cp)
+{
+    unsigned char k;
+    float xLength;
+
+    for (xLength = 0.0f, k = 0; k < (unsigned char)(cp - 1); k++)
+    {
+        float x = p_link->a_Cutpoint[k + 1].Position.xX - p_link->a_Cutpoint[k].Position.xX;
+        float y = p_link->a_Cutpoint[k + 1].Position.xY - p_link->a_Cutpoint[k].Position.xY;
+        float z = p_link->a_Cutpoint[k + 1].Position.xZ - p_link->a_Cutpoint[k].Position.xZ;
+        xLength += LNK_xSqrt(LNK_xDot3(x, x, y, y, z, z));
+    }
+    return xLength;
+}
+
 int fn_CrunchLink(LinkActorType_* p_link)
 {
     float xScale;
@@ -5692,9 +5725,7 @@ int fn_CrunchLink(LinkActorType_* p_link)
     stSegment.xX = 0.0f; stSegment.xY = 0.0f; stSegment.xZ = 0.0f;
     if (cp > 1)
     {
-        for (xTempLength = 0.0f, k = 0; k < (unsigned char)(cp - 1); k++) { float x = p_link->a_Cutpoint[k + 1].Position.xX - p_link->a_Cutpoint[k].Position.xX; float y = p_link->a_Cutpoint[k + 1].Position.xY - p_link->a_Cutpoint[k].Position.xY; float z = p_link->a_Cutpoint[k + 1].Position.xZ - p_link->a_Cutpoint[k].Position.xZ; xTempLength += LNK_xSqrt(LNK_xDot3(x, x, y, y, z, z)); }
-
-        xTempLength -= xScale;
+        xTempLength = LNK_xLinkLength(p_link, cp) - xScale;
         for (k = 0; k < cp - 1 && xCurrentLength < xTempLength; k++)
         {
             stSegment.xX = p_link->a_Cutpoint[k + 1].Position.xX - p_link->a_Cutpoint[k].Position.xX; stSegment.xY = p_link->a_Cutpoint[k + 1].Position.xY - p_link->a_Cutpoint[k].Position.xY; stSegment.xZ = p_link->a_Cutpoint[k + 1].Position.xZ - p_link->a_Cutpoint[k].Position.xZ;
@@ -6072,7 +6103,7 @@ void fn_NetSendEvent(LinkActorType_* p_link, LinkNetEventType_ LNEvent, unsigned
         a_NetBuffer[ui_BCPindexWrite].Time = 30000000;
     } else {
         a_NetBuffer[ui_BCPindexWrite].iLinkID = p_link->iLinkID;
-        a_NetBuffer[ui_BCPindexWrite].Event = LNEvent;
+        a_NetBuffer[ui_BCPindexWrite].Event = LNE_CPsStatus;
         a_NetBuffer[ui_BCPindexWrite].Time = p_link->ui_BCPTimeWrite;
         a_NetBuffer[ui_BCPindexWrite].iValue = p_link->ui_CutPointNb;
         a_NetBuffer[ui_BCPindexWrite].fValue = p_link->xEnergy;

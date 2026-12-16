@@ -3380,21 +3380,21 @@ void PS2glListSaveBuffer(unsigned char EOP)
         switch (g_PS2glContext.pCurParamBegin->mode)
         {
         case 5:
-            uiBufNumber = g_PS2glContext.iBufCount - 3;
-            iBufSize = uiBufNumber + uiBufNumber * 2;
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pVBuf0, uiBufNumber, iBufSize);
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pNBuf0, uiBufNumber, iBufSize);
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pCBuf0, uiBufNumber, iBufSize);
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pTBuf0, uiBufNumber, iBufSize);
+            iBufSize = g_PS2glContext.iBufCount - 3;
+            cbPartSize = iBufSize + iBufSize * 2;
+            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pVBuf0, iBufSize, cbPartSize);
+            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pNBuf0, iBufSize, cbPartSize);
+            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pCBuf0, iBufSize, cbPartSize);
+            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pTBuf0, iBufSize, cbPartSize);
             g_PS2glContext.iBufCount = (g_PS2glContext.iBufCount - 2) * 3;
             break;
         case 6:
-            uiBufNumber = g_PS2glContext.iBufCount - 3;
-            iBufSize = uiBufNumber + uiBufNumber * 2;
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pVBuf0, uiBufNumber, iBufSize);
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pNBuf0, uiBufNumber, iBufSize);
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pCBuf0, uiBufNumber, iBufSize);
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pTBuf0, uiBufNumber, iBufSize);
+            cbPartSize = g_PS2glContext.iBufCount - 3;
+            iBufSize = cbPartSize + cbPartSize * 2;
+            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pVBuf0, cbPartSize, iBufSize);
+            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pNBuf0, cbPartSize, iBufSize);
+            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pCBuf0, cbPartSize, iBufSize);
+            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pTBuf0, cbPartSize, iBufSize);
             g_PS2glContext.iBufCount = (g_PS2glContext.iBufCount - 2) * 3;
             break;
         }
@@ -4804,9 +4804,8 @@ void PS2glReinitAfterSDLs(void)
     }
     for (i = 0; i < 10; i++)
         pctx->aTexLevelCount[i] = 0;
-    *(unsigned char*)((unsigned int)pctx->iCurTextureSet + (int)pctx->abTex2DChanged) = 1;
-    i = pctx->iCurTextureSet;
-    *(unsigned char*)((unsigned int)pctx->abTex1DChanged + i) = 1;
+    pctx->abTex2DChanged[pctx->iCurTextureSet] = 1;
+    pctx->abTex1DChanged[pctx->iCurTextureSet] = 1;
     pctx->bTexCubeChanged = 1;
 }
 
@@ -4986,9 +4985,8 @@ void PS2glCallSDL(tagListData* pListData)
             pctx->aBlockMap[i] = theDefaultTexBlock;
         for (i = 0; i < 10; i++)
             pctx->aTexLevelCount[i] = 0;
-        *(unsigned char*)((unsigned int)pctx->iCurTextureSet + (int)pctx->abTex2DChanged) = 1;
-        i = pctx->iCurTextureSet;
-        *(unsigned char*)((unsigned int)pctx->abTex1DChanged + i) = 1;
+        pctx->abTex2DChanged[pctx->iCurTextureSet] = 1;
+        pctx->abTex1DChanged[pctx->iCurTextureSet] = 1;
         pctx->bTexCubeChanged = 1;
     }
 }

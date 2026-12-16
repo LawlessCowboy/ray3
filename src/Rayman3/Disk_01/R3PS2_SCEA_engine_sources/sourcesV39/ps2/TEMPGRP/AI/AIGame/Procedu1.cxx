@@ -7019,14 +7019,16 @@ tdstNodeInterpret_* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject_* p_SuperO
     MTH3D_tdstVector_ stTmpV1;
     MTH3D_tdstVector_ stZvect;
     MTH3D_tdstVector_ stYvect;
-    float xValue;
-    float xScalar;
-    float xTmp;
     tdstDynam_* hDynam;
     unsigned int ulCurrentBits;
-    float xNorm;
     MAT_tdstTransformation_* hMatrix;
-    float xDX, xDY, xDZ;
+    MTH3D_tdstVector_ stD;
+    MTH3D_tdstVector_ stT;
+    float xNorm;
+    float xTmp;
+    float xScalar;
+    float xFactor;
+    float xValue;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(p_stTree[-1].uDummy.uId.eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     hMatrix = hNewSuperObjPerso->hGlobalMatrix;
     hDynam = ((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_Dynam;
@@ -7035,49 +7037,42 @@ tdstNodeInterpret_* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject_* p_SuperO
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     xValue = stParam.uParam.xValue;
     MAT_fn_vGetRotationVectorBaseJ(hMatrix, &stYvect);
-    stZvect.xX = 0.0f;
-    stZvect.xY = 0.0f;
-    stZvect.xZ = 1.0f;
+    stD.xX = -stYvect.xX; stD.xY = -stYvect.xY; stD.xZ = -stYvect.xZ;
+    stZvect.xX = 0.0f; stZvect.xY = 0.0f; stZvect.xZ = 1.0f;
     xScalar = 1.0f - xValue;
-    xDX = -stYvect.xX;
-    xDY = -stYvect.xY;
-    xDZ = -stYvect.xZ;
-    if (xScalar != 0.0f) {
+    if (xScalar == 0.0f) {
+        xFactor = xScalar;
+    } else {
         xTmp = (float)*(unsigned int*)(g_stEngineStructure + 0xb8);
         switch (MTH_M_xRealToLong(xTmp / (1000.0f * *(float*)(g_stEngineStructure + 0xc0)) + 0.5f)) {
         case 1:
+            xFactor = xScalar;
             break;
         case 2:
-            xScalar = xScalar * xScalar;
+            xFactor = xScalar * xScalar;
             break;
         case 3:
-            xScalar = xScalar * (xScalar * xScalar);
+            xFactor = xScalar * (xScalar * xScalar);
             break;
         case 4:
-            xScalar = xScalar * xScalar;
-            xScalar = xScalar * xScalar;
+            xFactor = xScalar * xScalar;
+            xFactor = xFactor * xFactor;
             break;
         case 5:
             xTmp = xScalar * xScalar;
-            xScalar = xScalar * (xTmp * xTmp);
+            xFactor = xScalar * (xTmp * xTmp);
             break;
         default:
-            xScalar = xScalar * (xScalar * xScalar);
-            xScalar = xScalar * xScalar;
+            xFactor = xScalar * (xScalar * xScalar);
+            xFactor = xFactor * xFactor;
             break;
         }
     }
-    stTmpV1.xX = xScalar * (xDX - stVect.xX) + stVect.xX;
-    *(float*)(int)&stTmpV1.xY = xScalar * (xDY - stVect.xY) + stVect.xY;
-    *(float*)(int)&stTmpV1.xZ = xScalar * (xDZ - stVect.xZ) + stVect.xZ;
-    *(float*)(int)&stTmpV1.xZ = 0.0f;
-    xNorm = AI_xSqrt(AI_xSquareNorm(stTmpV1.xX, *(float*)(int)&stTmpV1.xY, 0.0f));
-    if (xNorm != 0.0f) {
-        xNorm = 1.0f / xNorm;
-        stTmpV1.xX = xNorm * stTmpV1.xX;
-        *(float*)(int)&stTmpV1.xY = xNorm * *(float*)(int)&stTmpV1.xY;
-        *(float*)(int)&stTmpV1.xZ = xNorm * *(float*)(int)&stTmpV1.xZ;
-    }
+    stT.xX = stD.xX - stVect.xX; stT.xY = stD.xY - stVect.xY; stT.xZ = stD.xZ - stVect.xZ;
+    stT.xX = xFactor * stT.xX; stT.xY = xFactor * stT.xY; stT.xZ = xFactor * stT.xZ;
+    stTmpV1.xX = stT.xX + stVect.xX; stTmpV1.xY = stT.xY + stVect.xY; stTmpV1.xZ = stT.xZ + stVect.xZ;
+    stTmpV1.xZ = 0.0f;
+    AI_vNormalizeVector(&stTmpV1);
     stXvect.xZ = 0.0f;
     stXvect.xY = stTmpV1.xX;
     stTmpV1.xX = -stTmpV1.xX;
@@ -7086,13 +7081,8 @@ tdstNodeInterpret_* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject_* p_SuperO
     MAT_fn_vSetRotationVectors(hMatrix, &stXvect, &stTmpV1, &stZvect);
     hNewSuperObjPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
-    if (hNewSuperObjPerso->ulTypeOfLinkedObject != 2) {
+    if ((hNewSuperObjPerso->ulTypeOfLinkedObject != 2) || (((ulCurrentBits = fn_ulStandardGameGetCustomBitsSO(hNewSuperObjPerso)) & 2) && (!hDynam || (ulCurrentBits & 0x8000))))
         HIE_fn_vRefreshHierarchy(hNewSuperObjPerso);
-    } else {
-        ulCurrentBits = fn_ulStandardGameGetCustomBitsSO(hNewSuperObjPerso);
-        if ((ulCurrentBits & 2) && (!hDynam || (ulCurrentBits & 0x8000)))
-            HIE_fn_vRefreshHierarchy(hNewSuperObjPerso);
-    }
     if (hDynam && fn_p_stDynamGetDynamics(hDynam))
         MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);
     return p_stTree;

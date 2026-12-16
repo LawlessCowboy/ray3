@@ -1745,7 +1745,7 @@ unsigned int GLI_g_MustBlocIn30FPS;
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void GLI_vDisplayLogo(void);
 void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, unsigned int Index);
-void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, unsigned int Index);
+void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, unsigned int Index);
 int GLI_vDMAObjectIsCompliant(GEO_tdstGeometricObject_* pObj);
 void GLI_vDMAPreparePO();
 int IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
@@ -1810,28 +1810,6 @@ void PS2glDisable(unsigned int cap);
 void PS2glTexParameteri(unsigned int target, unsigned int pname, int param);
 void HIE_fn_vInitMatrixStack(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 190–223 */
-/* addr: 0x002b92e0  size: 200 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 190
- *   +0x0004 -> line 191
- *   +0x0008 -> line 190
- *   +0x000c -> line 191
- *   +0x0010 -> line 193
- *   +0x001c -> line 195
- *   +0x002c -> line 196
- *   +0x003c -> line 197
- *   +0x004c -> line 198
- *   +0x005c -> line 199
- *   +0x0064 -> line 202
- *   +0x0070 -> line 203
- *   +0x0080 -> line 209
- *   +0x008c -> line 213
- *   +0x00b0 -> line 219
- *   +0x00bc -> line 223
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void BuildAllSDLs(void)
 {
     GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
@@ -1855,37 +1833,6 @@ void BuildAllSDLs(void)
     g_PS2glContext.uiStaticDisplayListMaxSize = 5000;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 237–278 */
-/* addr: 0x002b91f0  size: 236 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 237
- *   +0x0008 -> line 238
- *   +0x000c -> line 239
- *   +0x0014 -> line 241
- *   +0x0018 -> line 243
- *   +0x0020 -> line 245
- *   +0x0024 -> line 247
- *   +0x003c -> line 249
- *   +0x0048 -> line 250
- *   +0x0050 -> line 252
- *   +0x0054 -> line 256
- *   +0x0058 -> line 253
- *   +0x0060 -> line 255
- *   +0x0064 -> line 256
- *   +0x0070 -> line 258
- *   +0x0084 -> line 260
- *   +0x0090 -> line 261
- *   +0x0098 -> line 263
- *   +0x009c -> line 274
- *   +0x00a0 -> line 263
- *   +0x00a8 -> line 275
- *   +0x00c0 -> line 277
- *   +0x00c8 -> line 275
- *   +0x00cc -> line 277
- *   +0x00e4 -> line 278
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_PS2GL_BuildSpecifForPO(PO_tdstPhysicalObject_* PO)
 {
     GEO_tdstElementIndexedTriangles_* p_stEIT;
@@ -1926,39 +1873,6 @@ void GLI_PS2GL_BuildSpecifForPO(PO_tdstPhysicalObject_* PO)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 288–337 */
-/* addr: 0x002b90b0  size: 308 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 288
- *   +0x0004 -> line 292
- *   +0x0008 -> line 288
- *   +0x000c -> line 294
- *   +0x0010 -> line 288
- *   +0x0018 -> line 294
- *   +0x0028 -> line 297
- *   +0x003c -> line 301
- *   +0x0080 -> line 303
- *   +0x0084 -> line 305
- *   +0x0088 -> line 306
- *   +0x0090 -> line 303
- *   +0x0098 -> line 306
- *   +0x00b4 -> line 308
- *   +0x00bc -> line 310
- *   +0x00c0 -> line 311
- *   +0x00cc -> line 315
- *   +0x00d0 -> line 318
- *   +0x00d4 -> line 315
- *   +0x00d8 -> line 318
- *   +0x00e4 -> line 320
- *   +0x0100 -> line 322
- *   +0x0108 -> line 323
- *   +0x010c -> line 331
- *   +0x0114 -> line 333
- *   +0x011c -> line 334
- *   +0x0124 -> line 337
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* Retail inlines this helper (one line-map entry for the whole test); name not recovered. */
 inline int GLI_bIsShadowMaterial(GLI_tdstMaterial_* hMat)
 {
@@ -2008,54 +1922,6 @@ void GLI_vInspectObjectForShadow(GEO_tdstGeometricObject_* p_stObj)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 363–463 */
-/* addr: 0x002b8eb0  size: 508 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 363
- *   +0x0020 -> line 373
- *   +0x0028 -> line 375
- *   +0x0034 -> line 377
- *   +0x003c -> line 378
- *   +0x0058 -> line 382
- *   +0x0068 -> line 385
- *   +0x0088 -> line 387
- *   +0x008c -> line 396
- *   +0x0094 -> line 398
- *   +0x00a0 -> line 399
- *   +0x00a8 -> line 401
- *   +0x00b0 -> line 403
- *   +0x00bc -> line 406
- *   +0x00c8 -> line 408
- *   +0x00dc -> line 410
- *   +0x00e8 -> line 412
- *   +0x00f4 -> line 413
- *   +0x0100 -> line 417
- *   +0x0110 -> line 419
- *   +0x0124 -> line 420
- *   +0x0138 -> line 425
- *   +0x0140 -> line 424
- *   +0x0144 -> line 425
- *   +0x0160 -> line 432
- *   +0x0168 -> line 433
- *   +0x0170 -> line 435
- *   +0x0174 -> line 437
- *   +0x017c -> line 439
- *   +0x0180 -> line 442
- *   +0x0188 -> line 443
- *   +0x0194 -> line 445
- *   +0x0198 -> line 446
- *   +0x01a0 -> line 448
- *   +0x01a4 -> line 449
- *   +0x01ac -> line 451
- *   +0x01b4 -> line 454
- *   +0x01bc -> line 455
- *   +0x01c4 -> line 457
- *   +0x01c8 -> line 458
- *   +0x01d0 -> line 460
- *   +0x01d8 -> line 463
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
 {
     tdstObjectsTableElement_* p_ObjectsTableElement;
@@ -2142,28 +2008,6 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 485–528 */
-/* addr: 0x002b8dd0  size: 224 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 485
- *   +0x001c -> line 489
- *   +0x0024 -> line 491
- *   +0x0030 -> line 493
- *   +0x0038 -> line 494
- *   +0x0040 -> line 497
- *   +0x0054 -> line 508
- *   +0x0064 -> line 510
- *   +0x007c -> line 512
- *   +0x0088 -> line 513
- *   +0x0090 -> line 515
- *   +0x0098 -> line 516
- *   +0x009c -> line 525
- *   +0x00a0 -> line 516
- *   +0x00a8 -> line 526
- *   +0x00c0 -> line 528
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vRemoveAllInstances(GEO_tdstGeometricObject_* pObj);
 void GLI_vRemoveInstanceIfExists(GEO_tdstGeometricObject_* pObj);
 
@@ -2196,38 +2040,11 @@ void GLI_vCleanGeoObj(GEO_tdstGeometricObject_* pObj)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 534–534 */
-/* addr: 0x002b8dc0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 534
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_DRV_vFreeVertexBuffersForElementsInObject(GEO_tdstGeometricObject_* pObj)
 {
     GLI_vCleanGeoObj(pObj);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 538–563 */
-/* addr: 0x002b8d00  size: 180 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 538
- *   +0x001c -> line 542
- *   +0x0024 -> line 547
- *   +0x0034 -> line 549
- *   +0x004c -> line 551
- *   +0x0058 -> line 552
- *   +0x0060 -> line 554
- *   +0x0068 -> line 555
- *   +0x006c -> line 559
- *   +0x0070 -> line 555
- *   +0x0078 -> line 560
- *   +0x0090 -> line 563
- *   +0x0098 -> line 562
- *   +0x009c -> line 563
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int GLI_fn_vInitGeometricObjectFromArray(GEO_tdstGeometricObject_* pObj)
 {
     GEO_tdstElementIndexedTriangles_* p_stEIT;
@@ -2253,38 +2070,6 @@ int GLI_fn_vInitGeometricObjectFromArray(GEO_tdstGeometricObject_* pObj)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 575–614 */
-/* addr: 0x002b8c10  size: 236 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 575
- *   +0x0004 -> line 584
- *   +0x0008 -> line 575
- *   +0x000c -> line 584
- *   +0x0010 -> line 575
- *   +0x001c -> line 584
- *   +0x0024 -> line 585
- *   +0x002c -> line 586
- *   +0x0030 -> line 588
- *   +0x003c -> line 589
- *   +0x0044 -> line 591
- *   +0x0050 -> line 593
- *   +0x0054 -> line 595
- *   +0x005c -> line 597
- *   +0x0060 -> line 601
- *   +0x0070 -> line 603
- *   +0x0078 -> line 605
- *   +0x0080 -> line 607
- *   +0x008c -> line 608
- *   +0x0094 -> line 610
- *   +0x009c -> line 611
- *   +0x00a0 -> line 612
- *   +0x00a8 -> line 610
- *   +0x00ac -> line 612
- *   +0x00cc -> line 613
- *   +0x00d0 -> line 614
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_PS2GL_CleanSpecifForPO(PO_tdstPhysicalObject_* PO)
 {
     GEO_tdstGeometricObject_* pObj;
@@ -2315,61 +2100,6 @@ void GLI_PS2GL_CleanSpecifForPO(PO_tdstPhysicalObject_* PO)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 618–721 */
-/* addr: 0x002b89e0  size: 556 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 618
- *   +0x0004 -> line 631
- *   +0x0008 -> line 618
- *   +0x002c -> line 628
- *   +0x0030 -> line 630
- *   +0x0034 -> line 631
- *   +0x003c -> line 633
- *   +0x005c -> line 635
- *   +0x0060 -> line 637
- *   +0x0068 -> line 639
- *   +0x0074 -> line 640
- *   +0x007c -> line 642
- *   +0x0084 -> line 644
- *   +0x0090 -> line 647
- *   +0x009c -> line 649
- *   +0x00b0 -> line 651
- *   +0x00bc -> line 653
- *   +0x00c8 -> line 654
- *   +0x00d0 -> line 658
- *   +0x00e0 -> line 659
- *   +0x0108 -> line 671
- *   +0x0110 -> line 670
- *   +0x0114 -> line 671
- *   +0x0130 -> line 674
- *   +0x0138 -> line 675
- *   +0x0140 -> line 677
- *   +0x0144 -> line 678
- *   +0x014c -> line 680
- *   +0x0150 -> line 681
- *   +0x0158 -> line 683
- *   +0x0160 -> line 686
- *   +0x0168 -> line 687
- *   +0x0174 -> line 689
- *   +0x0178 -> line 690
- *   +0x0180 -> line 692
- *   +0x0188 -> line 694
- *   +0x0190 -> line 695
- *   +0x0198 -> line 697
- *   +0x019c -> line 698
- *   +0x01a4 -> line 702
- *   +0x01b0 -> line 704
- *   +0x01b8 -> line 706
- *   +0x01bc -> line 708
- *   +0x01c8 -> line 710
- *   +0x01d0 -> line 712
- *   +0x01d4 -> line 717
- *   +0x01e0 -> line 718
- *   +0x0200 -> line 720
- *   +0x0204 -> line 721
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vCleanDispTemporaryDataSPO(HIE_tdstSuperObject_* _hSprObj)
 {
     short iNbElement;
@@ -2462,55 +2192,11 @@ void GLI_vCleanDispTemporaryDataSPO(HIE_tdstSuperObject_* _hSprObj)
     Global_CharacterModuleBeingDisplayed = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 729–729 */
-/* addr: 0x002b89d0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 729
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_fnv_CleanAlwaysSO(HIE_tdstSuperObject_* h_SuperObject)
 {
     GLI_vCleanDispTemporaryDataSPO(h_SuperObject);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 756–805 */
-/* addr: 0x002b8910  size: 184 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 756
- *   +0x0004 -> line 762
- *   +0x0008 -> line 756
- *   +0x000c -> line 762
- *   +0x0014 -> line 765
- *   +0x0018 -> line 770
- *   +0x001c -> line 765
- *   +0x0020 -> line 770
- *   +0x0024 -> line 765
- *   +0x0028 -> line 771
- *   +0x002c -> line 766
- *   +0x0030 -> line 771
- *   +0x0034 -> line 766
- *   +0x0038 -> line 772
- *   +0x003c -> line 767
- *   +0x0040 -> line 768
- *   +0x0044 -> line 767
- *   +0x0048 -> line 772
- *   +0x004c -> line 775
- *   +0x0054 -> line 777
- *   +0x005c -> line 780
- *   +0x0064 -> line 787
- *   +0x006c -> line 789
- *   +0x0074 -> line 792
- *   +0x007c -> line 794
- *   +0x0084 -> line 795
- *   +0x008c -> line 796
- *   +0x0094 -> line 798
- *   +0x009c -> line 800
- *   +0x00a4 -> line 802
- *   +0x00ac -> line 805
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vCleanAllSpecificData(void)
 {
     GLD_bSetBackgroundColorForDevice(0, 0);
@@ -2536,39 +2222,6 @@ void GLI_vCleanAllSpecificData(void)
     GLI_vPrintSDLStatsAfter();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 812–862 */
-/* addr: 0x002b8820  size: 232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 812
- *   +0x0004 -> line 817
- *   +0x0008 -> line 812
- *   +0x0018 -> line 820
- *   +0x0020 -> line 825
- *   +0x0028 -> line 826
- *   +0x0030 -> line 827
- *   +0x0038 -> line 828
- *   +0x0040 -> line 829
- *   +0x0048 -> line 833
- *   +0x0054 -> line 835
- *   +0x0064 -> line 836
- *   +0x006c -> line 838
- *   +0x0070 -> line 841
- *   +0x0074 -> line 842
- *   +0x0078 -> line 843
- *   +0x0088 -> line 846
- *   +0x0090 -> line 848
- *   +0x0098 -> line 850
- *   +0x00a0 -> line 848
- *   +0x00a4 -> line 850
- *   +0x00ac -> line 852
- *   +0x00b4 -> line 853
- *   +0x00bc -> line 855
- *   +0x00c4 -> line 857
- *   +0x00cc -> line 859
- *   +0x00d0 -> line 862
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vPrintSDLStatsBefore(void);
 void PLA_fn_vReleaseAllObjectsInHeap(void);
 void fn_vKillAllAlwaysSDLs(void);
@@ -2608,40 +2261,16 @@ void GLI_vCleanAllSDLs(void)
     GLI_g_ForceDestructAllSDLs = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 912–912 */
-/* addr: 0x002b8810  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 912
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vResetVertexColorsForIPO(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 929–929 */
-/* addr: 0x002b8800  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 929
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_xSetUpdateGeometricForMaterialCoefChange(void)
 {
     /* TODO: decompile from asm/... */
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 951–981 */
-/* addr: 0x002b87e0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 951
- *   +0x0004 -> line 953
- *   +0x0010 -> line 957
- *   +0x0018 -> line 981
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vSetObjectDeformed(GEO_tdstGeometricObject_* pObj)
 {
     GLI_BIG_GLOBALS_p_stObj = (int)pObj;
@@ -2650,14 +2279,6 @@ void GLI_vSetObjectDeformed(GEO_tdstGeometricObject_* pObj)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 987–988 */
-/* addr: 0x002b87c0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 987
- *   +0x0018 -> line 988
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vApplyChangesToObjectVertices(GEO_tdstGeometricObject_* p_stObject)
 {
     GLI_BIG_GLOBALS_p_stObj = (int)p_stObject;
@@ -2666,14 +2287,6 @@ void GLI_vApplyChangesToObjectVertices(GEO_tdstGeometricObject_* p_stObject)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 993–994 */
-/* addr: 0x002b87a0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 993
- *   +0x0018 -> line 994
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_fn_vApplyChangesToObjectVerticesAndUvs(GEO_tdstGeometricObject_* _p_stObj)
 {
     GLI_BIG_GLOBALS_p_stObj = (int)_p_stObj;
@@ -2682,28 +2295,6 @@ void GLI_fn_vApplyChangesToObjectVerticesAndUvs(GEO_tdstGeometricObject_* _p_stO
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 1045–1090 */
-/* addr: 0x002b8660  size: 320 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1045
- *   +0x0028 -> line 1052
- *   +0x0034 -> line 1054
- *   +0x003c -> line 1055
- *   +0x0044 -> line 1059
- *   +0x004c -> line 1066
- *   +0x0058 -> line 1068
- *   +0x005c -> line 1069
- *   +0x0074 -> line 1072
- *   +0x0080 -> line 1073
- *   +0x0084 -> line 1074
- *   +0x00dc -> line 1083
- *   +0x00e0 -> line 1084
- *   +0x00e8 -> line 1086
- *   +0x0110 -> line 1087
- *   +0x0114 -> line 1090
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vUpdateFogFromSector(SECT_tdstSector_* hSectorObject)
 {
     short xI;
@@ -2735,60 +2326,6 @@ void GLI_vUpdateFogFromSector(SECT_tdstSector_* hSectorObject)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 1093–1218 */
-/* addr: 0x002b8440  size: 544 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1093
- *   +0x0014 -> line 1106
- *   +0x001c -> line 1110
- *   +0x0024 -> line 1112
- *   +0x0034 -> line 1114
- *   +0x0038 -> line 1116
- *   +0x0040 -> line 1121
- *   +0x004c -> line 1123
- *   +0x0050 -> line 1130
- *   +0x0054 -> line 1135
- *   +0x0060 -> line 1138
- *   +0x0068 -> line 1140
- *   +0x0070 -> line 1142
- *   +0x0078 -> line 1148
- *   +0x007c -> line 1144
- *   +0x0080 -> line 1148
- *   +0x0088 -> line 1151
- *   +0x008c -> line 1150
- *   +0x0090 -> line 1151
- *   +0x0098 -> line 1153
- *   +0x009c -> line 1154
- *   +0x00a8 -> line 1156
- *   +0x00b0 -> line 1157
- *   +0x00c8 -> line 1158
- *   +0x00d0 -> line 1159
- *   +0x00dc -> line 1161
- *   +0x00e4 -> line 1162
- *   +0x0100 -> line 1164
- *   +0x0108 -> line 1167
- *   +0x0114 -> line 1169
- *   +0x0120 -> line 1171
- *   +0x0128 -> line 1172
- *   +0x0140 -> line 1173
- *   +0x0160 -> line 1175
- *   +0x0164 -> line 1191
- *   +0x016c -> line 1193
- *   +0x0178 -> line 1195
- *   +0x0184 -> line 1197
- *   +0x018c -> line 1198
- *   +0x0194 -> line 1201
- *   +0x019c -> line 1203
- *   +0x01a0 -> line 1208
- *   +0x01a8 -> line 1211
- *   +0x01b4 -> line 1213
- *   +0x01bc -> line 1214
- *   +0x01d4 -> line 1215
- *   +0x01d8 -> line 1217
- *   +0x0208 -> line 1218
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vDMABufferParseTree(HIE_tdstSuperObject_* pSO)
 {
     unsigned int* phSdl;
@@ -2859,35 +2396,6 @@ void GLI_vDMABufferParseTree(HIE_tdstSuperObject_* pSO)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 1235–1289 */
-/* addr: 0x002b8300  size: 320 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1235
- *   +0x0018 -> line 1243
- *   +0x0020 -> line 1246
- *   +0x0028 -> line 1249
- *   +0x0040 -> line 1252
- *   +0x004c -> line 1254
- *   +0x0054 -> line 1255
- *   +0x0070 -> line 1259
- *   +0x008c -> line 1265
- *   +0x00b0 -> line 1267
- *   +0x00b4 -> line 1268
- *   +0x00bc -> line 1270
- *   +0x00c0 -> line 1271
- *   +0x00c8 -> line 1273
- *   +0x00d0 -> line 1275
- *   +0x00dc -> line 1277
- *   +0x00e4 -> line 1279
- *   +0x00ec -> line 1280
- *   +0x00fc -> line 1282
- *   +0x0104 -> line 1280
- *   +0x0108 -> line 1282
- *   +0x0110 -> line 1288
- *   +0x0128 -> line 1289
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vDMABufferParseTreeForThisSector(HIE_tdstSuperObject_* pSO)
 {
     ISI_tdstColor_* pRLIs;
@@ -2937,36 +2445,6 @@ void GLI_vDMABufferParseTreeForThisSector(HIE_tdstSuperObject_* pSO)
         GLI_g_DrawingSPO--;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 1302–1369 */
-/* addr: 0x002b8080  size: 628 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1302
- *   +0x0004 -> line 1307
- *   +0x0008 -> line 1302
- *   +0x0018 -> line 1307
- *   +0x003c -> line 1312
- *   +0x0044 -> line 1313
- *   +0x004c -> line 1315
- *   +0x0058 -> line 1323
- *   +0x0074 -> line 1325
- *   +0x007c -> line 1327
- *   +0x0084 -> line 1328
- *   +0x009c -> line 1333
- *   +0x00a8 -> line 1335
- *   +0x00ac -> line 1333
- *   +0x00d0 -> line 1335
- *   +0x00f8 -> line 1338
- *   +0x01d8 -> line 1350
- *   +0x01dc -> line 1338
- *   +0x0208 -> line 1346
- *   +0x0220 -> line 1347
- *   +0x0234 -> line 1348
- *   +0x0248 -> line 1350
- *   +0x0254 -> line 1352
- *   +0x025c -> line 1369
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_g_CheckForFire(GEO_tdstGeometricObject_* pObj)
 {
     MTH3D_tdstVector_ Position;
@@ -3010,85 +2488,6 @@ void GLI_g_CheckForFire(GEO_tdstGeometricObject_* pObj)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 1373–1638 */
-/* addr: 0x002b7ca0  size: 988 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1373
- *   +0x0028 -> line 1384
- *   +0x0030 -> line 1386
- *   +0x0034 -> line 1387
- *   +0x003c -> line 1389
- *   +0x0040 -> line 1390
- *   +0x0048 -> line 1393
- *   +0x0050 -> line 1396
- *   +0x0054 -> line 1404
- *   +0x005c -> line 1406
- *   +0x0064 -> line 1404
- *   +0x0068 -> line 1406
- *   +0x0070 -> line 1408
- *   +0x007c -> line 1409
- *   +0x0084 -> line 1411
- *   +0x0088 -> line 1424
- *   +0x008c -> line 1413
- *   +0x0090 -> line 1424
- *   +0x00a0 -> line 1426
- *   +0x00a8 -> line 1427
- *   +0x00ac -> line 1428
- *   +0x00b4 -> line 1431
- *   +0x00c0 -> line 1435
- *   +0x00e0 -> line 1447
- *   +0x00f0 -> line 1449
- *   +0x0108 -> line 1451
- *   +0x0114 -> line 1452
- *   +0x011c -> line 1454
- *   +0x0128 -> line 1462
- *   +0x0148 -> line 1464
- *   +0x0150 -> line 1466
- *   +0x0158 -> line 1467
- *   +0x0170 -> line 1469
- *   +0x0184 -> line 1470
- *   +0x0190 -> line 1471
- *   +0x0198 -> line 1473
- *   +0x01ac -> line 1475
- *   +0x01c0 -> line 1476
- *   +0x01cc -> line 1477
- *   +0x01d4 -> line 1479
- *   +0x01e8 -> line 1481
- *   +0x01f0 -> line 1483
- *   +0x01f8 -> line 1481
- *   +0x0204 -> line 1482
- *   +0x0210 -> line 1483
- *   +0x0218 -> line 1484
- *   +0x0220 -> line 1486
- *   +0x0234 -> line 1488
- *   +0x023c -> line 1491
- *   +0x0244 -> line 1488
- *   +0x0250 -> line 1489
- *   +0x025c -> line 1491
- *   +0x0264 -> line 1493
- *   +0x0274 -> line 1499
- *   +0x0288 -> line 1560
- *   +0x028c -> line 1505
- *   +0x0290 -> line 1549
- *   +0x0294 -> line 1560
- *   +0x02a0 -> line 1562
- *   +0x02e0 -> line 1566
- *   +0x02f0 -> line 1568
- *   +0x0314 -> line 1571
- *   +0x0320 -> line 1573
- *   +0x032c -> line 1575
- *   +0x0338 -> line 1579
- *   +0x0344 -> line 1581
- *   +0x0350 -> line 1584
- *   +0x0358 -> line 1587
- *   +0x036c -> line 1591
- *   +0x0380 -> line 1637
- *   +0x0388 -> line 1591
- *   +0x038c -> line 1637
- *   +0x03ac -> line 1638
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vDMAPreparePO(HIE_tdstSuperObject_* pSO, PO_tdstPhysicalObject_* PO)
 {
     GEO_tdstVisualSet_* hVisualSet;
@@ -3215,23 +2614,6 @@ void GLI_vDMAPreparePO(HIE_tdstSuperObject_* pSO, PO_tdstPhysicalObject_* PO)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 1641–1680 */
-/* addr: 0x002b7bd0  size: 204 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1641
- *   +0x000c -> line 1646
- *   +0x0024 -> line 1648
- *   +0x003c -> line 1651
- *   +0x0050 -> line 1653
- *   +0x005c -> line 1654
- *   +0x0064 -> line 1657
- *   +0x0090 -> line 1661
- *   +0x0098 -> line 1675
- *   +0x00a8 -> line 1677
- *   +0x00bc -> line 1680
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int GLI_vDMAObjectIsCompliant(GEO_tdstGeometricObject_* pObj)
 {
     GEO_tdstElementIndexedTriangles_* p_stEIT;
@@ -3260,374 +2642,516 @@ int GLI_vDMAObjectIsCompliant(GEO_tdstGeometricObject_* pObj)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 1747–2058 */
-/* addr: 0x002b7580  size: 1616 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1747
- *   +0x0004 -> line 1778
- *   +0x0008 -> line 1747
- *   +0x0030 -> line 1765
- *   +0x0038 -> line 1778
- *   +0x003c -> line 1768
- *   +0x0040 -> line 1769
- *   +0x0044 -> line 1778
- *   +0x0054 -> line 1780
- *   +0x0058 -> line 1781
- *   +0x0064 -> line 1782
- *   +0x0084 -> line 1783
- *   +0x008c -> line 1786
- *   +0x0094 -> line 1787
- *   +0x009c -> line 1791
- *   +0x00b8 -> line 1793
- *   +0x00d8 -> line 1795
- *   +0x00ec -> line 1811
- *   +0x00f0 -> line 1803
- *   +0x00f4 -> line 1811
- *   +0x00fc -> line 1803
- *   +0x0108 -> line 1811
- *   +0x010c -> line 1803
- *   +0x0110 -> line 1811
- *   +0x0118 -> line 1804
- *   +0x011c -> line 1811
- *   +0x0120 -> line 1806
- *   +0x0128 -> line 1807
- *   +0x012c -> line 1811
- *   +0x0134 -> line 1814
- *   +0x0140 -> line 1816
- *   +0x0150 -> line 1818
- *   +0x0180 -> line 1822
- *   +0x0188 -> line 1825
- *   +0x0190 -> line 1827
- *   +0x0194 -> line 1829
- *   +0x0198 -> line 1830
- *   +0x01a8 -> line 1831
- *   +0x01b0 -> line 1834
- *   +0x01b4 -> line 1838
- *   +0x01c0 -> line 1840
- *   +0x01c4 -> line 1838
- *   +0x01c8 -> line 1841
- *   +0x01cc -> line 1844
- *   +0x01f0 -> line 1845
- *   +0x0214 -> line 1846
- *   +0x0230 -> line 1849
- *   +0x0258 -> line 1851
- *   +0x025c -> line 1853
- *   +0x0260 -> line 1851
- *   +0x0264 -> line 1853
- *   +0x0270 -> line 1856
- *   +0x0274 -> line 1863
- *   +0x0278 -> line 1861
- *   +0x027c -> line 1863
- *   +0x0280 -> line 1862
- *   +0x0284 -> line 1856
- *   +0x0288 -> line 1863
- *   +0x028c -> line 1856
- *   +0x0290 -> line 1863
- *   +0x0294 -> line 1856
- *   +0x029c -> line 1863
- *   +0x02b4 -> line 1865
- *   +0x02b8 -> line 1870
- *   +0x02c0 -> line 1867
- *   +0x02c4 -> line 1870
- *   +0x02cc -> line 1871
- *   +0x02d8 -> line 1873
- *   +0x02e0 -> line 1874
- *   +0x02ec -> line 1877
- *   +0x02f4 -> line 1885
- *   +0x0300 -> line 1887
- *   +0x0330 -> line 1891
- *   +0x0338 -> line 1894
- *   +0x0340 -> line 1899
- *   +0x0348 -> line 1902
- *   +0x034c -> line 1903
- *   +0x0350 -> line 1905
- *   +0x0358 -> line 1908
- *   +0x0388 -> line 1923
- *   +0x0394 -> line 1925
- *   +0x039c -> line 1926
- *   +0x03a8 -> line 1927
- *   +0x03b0 -> line 1930
- *   +0x03bc -> line 1931
- *   +0x03c8 -> line 1934
- *   +0x03d4 -> line 1937
- *   +0x03e0 -> line 1940
- *   +0x03ec -> line 1944
- *   +0x03f4 -> line 1945
- *   +0x0400 -> line 1946
- *   +0x0410 -> line 1948
- *   +0x0420 -> line 1950
- *   +0x0430 -> line 1951
- *   +0x0440 -> line 1952
- *   +0x0444 -> line 1954
- *   +0x0450 -> line 1955
- *   +0x045c -> line 1957
- *   +0x0468 -> line 1958
- *   +0x0474 -> line 1960
- *   +0x047c -> line 1961
- *   +0x0488 -> line 1962
- *   +0x0498 -> line 1964
- *   +0x04a8 -> line 1966
- *   +0x04ac -> line 1967
- *   +0x04b0 -> line 1970
- *   +0x04bc -> line 1972
- *   +0x04c8 -> line 1973
- *   +0x04d4 -> line 1974
- *   +0x04d8 -> line 1976
- *   +0x04e0 -> line 1978
- *   +0x04e4 -> line 1980
- *   +0x04f0 -> line 1978
- *   +0x04f4 -> line 1980
- *   +0x04fc -> line 1981
- *   +0x0510 -> line 1982
- *   +0x0524 -> line 1983
- *   +0x0538 -> line 1985
- *   +0x0550 -> line 1986
- *   +0x0568 -> line 1988
- *   +0x0574 -> line 1990
- *   +0x057c -> line 1991
- *   +0x0588 -> line 1994
- *   +0x0598 -> line 2031
- *   +0x05a4 -> line 2036
- *   +0x05b0 -> line 2037
- *   +0x05bc -> line 2039
- *   +0x05c4 -> line 2040
- *   +0x05d0 -> line 2044
- *   +0x05d4 -> line 2041
- *   +0x05d8 -> line 2044
- *   +0x05e0 -> line 2045
- *   +0x05e8 -> line 2047
- *   +0x05f4 -> line 2049
- *   +0x05f8 -> line 2053
- *   +0x0600 -> line 2055
- *   +0x0608 -> line 2057
- *   +0x060c -> line 2055
- *   +0x0614 -> line 2057
- *   +0x0620 -> line 2058
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, unsigned int Index)
+void PS2glEnable(unsigned int cap);
+void PS2glMatrixMode(unsigned int mode);
+void PS2glLoadMatrixf(float* m);
+void PS2glHint(unsigned int target, unsigned int mode);
+void impPS2glHint(unsigned int target, unsigned int mode);
+void PS2glBegin(unsigned int mode);
+void PS2glEnd(void);
+void PS2glDrawArrays(unsigned int mode, int first, unsigned int count);
+void impPS2glVertexPointer(int size, unsigned int type, int stride, void* pointer);
+void impPS2glTexCoordPointer(int size, unsigned int type, int stride, void* pointer);
+void impPS2glNormalPointer(unsigned int type, int stride, void* pointer);
+void impPS2glColorPointer(int size, unsigned int type, int stride, void* pointer);
+unsigned int SDL_REF_GetNewPointLightingDataRef(HIE_tdstSuperObject_* pSPO, unsigned int Index);
+unsigned int SDL_REF_GetNewTextureIdMatrixRef(HIE_tdstSuperObject_* pSPO, unsigned int Index);
+unsigned int SDL_REF_GetNewTextureMatrixRef(HIE_tdstSuperObject_* pSPO, unsigned int Index);
+unsigned int SDL_REF_GetNewLocalMatrixRef(HIE_tdstSuperObject_* pSPO, unsigned int Index);
+void SDL_IncNbElements(unsigned int hSDL);
+void SDL_AddRef(unsigned int hSDL, unsigned int hRef);
+void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial);
+int printf(const char*, ...);
+
+/* 16-byte aligned VU quad, so a pointer to it gets a 16-byte frame slot */
+typedef float __attribute__((aligned(16))) tVector4[4];
+
+void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_*, ISI_tdstColor_*, unsigned int Index)
 {
-    unsigned int hRef;
-    unsigned int NbRealStripVtx;
-    unsigned int NbVtxTotalForUVs;
-    unsigned int NbVtxTotal;
-    unsigned int* pTCh;
-    unsigned int* pT2;
-    unsigned int* pT1;
-    float (*DestpVA)[4];
-    float (*param0)[4];
-    unsigned int KeepNormals;
-    unsigned int bMultiTexture;
-    unsigned int LayerTypes;
-    GLI_tdstMaterial_* hVisualMaterial;
-    SDC_VertexArrays_* pSDC_VA;
-    float (*pVs)[4];
-    float (*pC)[4];
-    float (*pT)[4];
-    float (*pN)[4];
-    unsigned int stage;
     unsigned int NbStages;
-    /* TODO: decompile from asm/... */
+    unsigned int stage;
+    tVector4* pN;
+    tVector4* pT;
+    tVector4* pC;
+    tVector4* pVs;
+    SDC_VertexArrays_* pSDC_VA;
+    GLI_tdstMaterial_* hVisualMaterial;
+    unsigned int LayerTypes;
+    unsigned int bMultiTexture;
+    unsigned int KeepNormals;
+    tVector4* param0;
+    tVector4* DestpVA;
+    unsigned int* pT1;
+    unsigned int* pT2;
+    unsigned int* pTCh;
+    unsigned int NbVtxTotal;
+    unsigned int NbVtxTotalForUVs;
+    unsigned int NbRealStripVtx;
+
+    pSDC_VA = (SDC_VertexArrays_*)pObj->pSDC_Data;
+
+    bMultiTexture = 0;
+    KeepNormals = 0;
+
+    if ((pSDC_VA->OptType & 0x100) == 0x100)
+    {
+        KeepNormals = 1;
+        PS2glEnable(0xB58);
+        g_PS2glContext.nLightBits &= ~0x400; g_PS2glContext.bPointLighting = 1;
+    }
+    else
+    {
+        PS2glDisable(0xB58);
+        g_PS2glContext.bPointLighting = 0;
+    }
+
+    hVisualMaterial = pSDC_VA->pArrayOfMaterials[Index];
+
+    NbStages = hVisualMaterial ? (hVisualMaterial->ulNbTextureStages ? hVisualMaterial->ulNbTextureStages : 0) : 0;
+
+    if (NbStages == 0)
+        NbStages++;
+    else
+        bMultiTexture = 1;
+
+    param0 = (tVector4*)pSDC_VA->pArrayOfVertexArrays[Index];
+    NbRealStripVtx = ((unsigned int*)param0)[0];
+    NbVtxTotalForUVs = ((unsigned int*)param0)[2];
+    NbVtxTotal = ((unsigned int*)param0)[3];
+
+    GLI_NbSDLFaces += NbStages * ((unsigned int*)pSDC_VA->pNbTrianglesPerElement)[Index];
+
+    LayerTypes = 0;
+    if (bMultiTexture)
+    {
+        for (stage = 0; stage < NbStages; stage++)
+        {
+            switch (hVisualMaterial->a_stMultiMaterial[stage].c_UVSource)
+            {
+            case 0:
+                LayerTypes |= 1;
+                break;
+            case 1:
+                LayerTypes |= 2;
+                break;
+            case 4:
+                LayerTypes |= 4;
+                break;
+            }
+        }
+    }
+    else
+        LayerTypes = 1;
+
+    DestpVA = (tVector4*)((unsigned int*)param0 + 4) + NbVtxTotal;
+    pT1 = NULL;
+    pT2 = NULL;
+    pTCh = NULL;
+
+    if (LayerTypes & 1) { pT1 = (unsigned int*)DestpVA; DestpVA += NbVtxTotalForUVs; }
+    if (LayerTypes & 2) { pT2 = (unsigned int*)DestpVA; DestpVA += NbVtxTotalForUVs; }
+    if (LayerTypes & 4) { pTCh = (unsigned int*)DestpVA; DestpVA += NbVtxTotal; }
+
+    pN = NULL;
+    if (KeepNormals) { pN = DestpVA; DestpVA += NbVtxTotalForUVs; }
+
+    pVs = param0 + 1;
+
+    for (stage = 0; stage < NbStages; stage++)
+    {
+        pC = DestpVA + stage * NbVtxTotalForUVs;
+
+        GLI_g_CurrentStage = stage;
+        GLI_g_HasVertexTransparency = 0;
+        if ((1 << stage) & ((unsigned int*)pSDC_VA->pbIsTransparent)[Index])
+            GLI_g_HasVertexTransparency = 1;
+
+        GLI_g_HasLightMap = 1;
+
+        {
+            unsigned int hRef;
+            hRef = SDL_REF_GetNewLocalMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+            SDL_AddRef(hCurrentSDL, hRef);
+        }
+        PS2glMatrixMode(0x1700);
+        PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
+
+        GLI_vSendStaticMaterialToViewport(hVisualMaterial);
+
+        pT = NULL;
+        if (bMultiTexture)
+        {
+            switch (hVisualMaterial->a_stMultiMaterial[stage].c_UVSource)
+            {
+            case 0:
+                pT = (tVector4*)pT1;
+                break;
+            case 1:
+                pT = (tVector4*)pT2;
+                break;
+            case 4:
+                pT = (tVector4*)pTCh;
+                break;
+            }
+        }
+        else
+            pT = (tVector4*)pT1;
+
+        if (pT == NULL)
+            pT = pT1 ? (tVector4*)pT1 : (pT2 ? (tVector4*)pT2 : (pTCh ? (tVector4*)pTCh : pC));
+
+        if (GLI_g_bChromeEffectOnThisLayer)
+        {
+            impPS2glHint(0xF10, 0x101);
+            PS2glHint(0xF10, 0x101);
+        }
+        else
+        {
+            impPS2glHint(0xF10, 0x341);
+            PS2glHint(0xF10, 0x341);
+        }
+
+        if (GLI_g_bChromeEffectOnThisLayer)
+        {
+            {
+                unsigned int hRef;
+                hRef = SDL_REF_GetNewTextureMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+                SDL_AddRef(hCurrentSDL, hRef);
+            }
+            PS2glMatrixMode(0x1702);
+            if (GLI_g_ThisLayerHasScrolling)
+                PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
+            else
+                PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
+            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            g_TextMatrixIsIdentity = 0;
+            GLI_g_LatestHadAChrome = 0;
+        }
+        else if (GLI_g_LatestHadAChrome)
+        {
+            {
+                unsigned int hRef;
+                hRef = SDL_REF_GetNewTextureIdMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+                SDL_AddRef(hCurrentSDL, hRef);
+            }
+            PS2glMatrixMode(0x1702);
+            if (GLI_g_ThisLayerHasScrolling)
+                PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
+            else
+                PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
+            g_TextMatrixIsIdentity = 0;
+            GLI_g_LatestHadAChrome = 0;
+        }
+
+        if (KeepNormals)
+        {
+            unsigned int hRef;
+            hRef = SDL_REF_GetNewPointLightingDataRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+            SDL_AddRef(hCurrentSDL, hRef);
+        }
+
+        if (NbRealStripVtx)
+        {
+            GLI_g_NumberInList++;
+            impPS2glNormalPointer(0x1406, -2, pN);
+            impPS2glTexCoordPointer(NbRealStripVtx, 0x1406, -2, pT);
+            impPS2glColorPointer(NbRealStripVtx, 0x1406, -2, pC);
+            impPS2glVertexPointer(NbRealStripVtx, 0x1406, -2, pVs);
+
+            if ((int)pT & 0xF)
+                printf("******************* PTs :OHHH !!!!\n");
+            if ((int)pC & 0xF)
+                printf("******************* PCs :OHHH !!!!\n");
+
+            if (KeepNormals)
+            {
+                impPS2glHint(0xF10, 0x740);
+                PS2glHint(0xF10, 0x740);
+            }
+
+            PS2glDrawArrays(5, 0, NbRealStripVtx);
+        }
+
+        if (GLI_g_bChromeEffectOnThisLayer)
+        {
+            {
+                unsigned int hRef;
+                hRef = SDL_REF_GetNewTextureIdMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+                SDL_AddRef(hCurrentSDL, hRef);
+            }
+            PS2glMatrixMode(0x1702);
+            PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
+            g_TextMatrixIsIdentity = 0;
+            GLI_g_LatestHadAChrome = 0;
+            PS2glBegin(4);
+            PS2glEnd();
+            GLI_g_NumberInList++;
+        }
+
+        SDL_IncNbElements(hCurrentSDL);
+
+        GLI_g_DMA_SomethingWasDrawn = 1;
+    }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 2064–2411 */
-/* addr: 0x002b6da0  size: 2008 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2064
- *   +0x0004 -> line 2100
- *   +0x0008 -> line 2064
- *   +0x0014 -> line 2072
- *   +0x0018 -> line 2064
- *   +0x001c -> line 2073
- *   +0x0020 -> line 2064
- *   +0x0048 -> line 2076
- *   +0x0050 -> line 2100
- *   +0x0054 -> line 2079
- *   +0x0058 -> line 2081
- *   +0x005c -> line 2100
- *   +0x006c -> line 2102
- *   +0x0070 -> line 2103
- *   +0x007c -> line 2104
- *   +0x009c -> line 2105
- *   +0x00a4 -> line 2108
- *   +0x00ac -> line 2109
- *   +0x00b4 -> line 2112
- *   +0x00d0 -> line 2114
- *   +0x00e4 -> line 2115
- *   +0x00ec -> line 2118
- *   +0x0104 -> line 2120
- *   +0x012c -> line 2122
- *   +0x014c -> line 2124
- *   +0x0168 -> line 2127
- *   +0x0174 -> line 2130
- *   +0x0190 -> line 2131
- *   +0x01ac -> line 2136
- *   +0x01b8 -> line 2137
- *   +0x01dc -> line 2139
- *   +0x01e0 -> line 2144
- *   +0x01e4 -> line 2139
- *   +0x01f8 -> line 2144
- *   +0x0204 -> line 2152
- *   +0x0210 -> line 2154
- *   +0x0224 -> line 2156
- *   +0x0254 -> line 2158
- *   +0x0258 -> line 2160
- *   +0x0260 -> line 2163
- *   +0x0268 -> line 2165
- *   +0x026c -> line 2167
- *   +0x0270 -> line 2168
- *   +0x0284 -> line 2169
- *   +0x028c -> line 2172
- *   +0x0290 -> line 2175
- *   +0x029c -> line 2178
- *   +0x02a0 -> line 2177
- *   +0x02a4 -> line 2178
- *   +0x02b4 -> line 2180
- *   +0x02c0 -> line 2183
- *   +0x02c4 -> line 2182
- *   +0x02c8 -> line 2183
- *   +0x02d8 -> line 2185
- *   +0x02e4 -> line 2187
- *   +0x02e8 -> line 2188
- *   +0x02f4 -> line 2191
- *   +0x0300 -> line 2193
- *   +0x0308 -> line 2194
- *   +0x031c -> line 2197
- *   +0x0330 -> line 2200
- *   +0x0334 -> line 2207
- *   +0x0338 -> line 2205
- *   +0x033c -> line 2207
- *   +0x0340 -> line 2206
- *   +0x0344 -> line 2200
- *   +0x0348 -> line 2207
- *   +0x034c -> line 2200
- *   +0x0350 -> line 2207
- *   +0x0354 -> line 2200
- *   +0x035c -> line 2207
- *   +0x0374 -> line 2209
- *   +0x0378 -> line 2211
- *   +0x037c -> line 2216
- *   +0x03ac -> line 2221
- *   +0x03c4 -> line 2222
- *   +0x03d4 -> line 2223
- *   +0x03e0 -> line 2228
- *   +0x03ec -> line 2229
- *   +0x03f8 -> line 2231
- *   +0x0400 -> line 2232
- *   +0x040c -> line 2243
- *   +0x0414 -> line 2253
- *   +0x0420 -> line 2255
- *   +0x044c -> line 2257
- *   +0x0450 -> line 2259
- *   +0x0458 -> line 2262
- *   +0x0460 -> line 2267
- *   +0x0468 -> line 2270
- *   +0x046c -> line 2271
- *   +0x0470 -> line 2273
- *   +0x0478 -> line 2276
- *   +0x04a8 -> line 2283
- *   +0x04c4 -> line 2286
- *   +0x04d0 -> line 2289
- *   +0x04d4 -> line 2290
- *   +0x04d8 -> line 2296
- *   +0x04e4 -> line 2298
- *   +0x04ec -> line 2299
- *   +0x04f8 -> line 2300
- *   +0x0500 -> line 2303
- *   +0x050c -> line 2304
- *   +0x0518 -> line 2307
- *   +0x0524 -> line 2310
- *   +0x0530 -> line 2311
- *   +0x053c -> line 2315
- *   +0x0544 -> line 2316
- *   +0x0550 -> line 2317
- *   +0x0560 -> line 2319
- *   +0x0570 -> line 2321
- *   +0x0580 -> line 2322
- *   +0x0590 -> line 2323
- *   +0x0594 -> line 2325
- *   +0x05a0 -> line 2326
- *   +0x05ac -> line 2328
- *   +0x05b8 -> line 2329
- *   +0x05c4 -> line 2331
- *   +0x05cc -> line 2332
- *   +0x05d8 -> line 2333
- *   +0x05e8 -> line 2335
- *   +0x05f8 -> line 2337
- *   +0x05fc -> line 2338
- *   +0x0600 -> line 2341
- *   +0x060c -> line 2343
- *   +0x0618 -> line 2344
- *   +0x0624 -> line 2345
- *   +0x0628 -> line 2347
- *   +0x062c -> line 2363
- *   +0x0638 -> line 2347
- *   +0x063c -> line 2363
- *   +0x0644 -> line 2364
- *   +0x0658 -> line 2365
- *   +0x066c -> line 2366
- *   +0x0680 -> line 2368
- *   +0x0698 -> line 2369
- *   +0x06b0 -> line 2373
- *   +0x06bc -> line 2375
- *   +0x06c4 -> line 2376
- *   +0x06d0 -> line 2379
- *   +0x06e0 -> line 2381
- *   +0x06ec -> line 2382
- *   +0x06f8 -> line 2384
- *   +0x0704 -> line 2389
- *   +0x0710 -> line 2390
- *   +0x071c -> line 2392
- *   +0x0724 -> line 2393
- *   +0x0730 -> line 2397
- *   +0x0734 -> line 2394
- *   +0x0738 -> line 2397
- *   +0x0740 -> line 2398
- *   +0x0748 -> line 2400
- *   +0x0754 -> line 2402
- *   +0x0758 -> line 2404
- *   +0x0760 -> line 2406
- *   +0x0764 -> line 2404
- *   +0x077c -> line 2406
- *   +0x0784 -> line 2408
- *   +0x078c -> line 2409
- *   +0x0790 -> line 2410
- *   +0x07a8 -> line 2411
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, unsigned int Index)
 {
-    unsigned int hRef;
-    unsigned int KeepNormals;
-    unsigned int bMultiTexture;
-    unsigned int LayerTypes;
-    GLI_tdstMaterial_* hVisualMaterial;
-    SDC_VertexArrays_* pSDC_VA;
-    float (*pN)[4];
-    float (*pC)[4];
-    float (*pT)[4];
-    float (*pTChrome)[4];
-    float (*pTC2)[4];
-    float (*pTC1)[4];
-    float (*pV)[4];
-    float (*pVA)[4];
-    unsigned int NbVerticesAlignedColors;
-    unsigned int NbVerticesAlignedUVs;
-    unsigned int NbVertices;
     unsigned int stage;
+    unsigned int NbVertices;
+    unsigned int NbVerticesAlignedUVs;
+    unsigned int NbVerticesAlignedColors;
+    tVector4* pVA;
+    tVector4* pTC1;
+    tVector4* pTC2;
+    tVector4* pTChrome;
+    tVector4* pT;
+    tVector4* pC;
+    tVector4* pN;
+    SDC_VertexArrays_* pSDC_VA;
+    GLI_tdstMaterial_* hVisualMaterial;
+    unsigned int LayerTypes;
+    unsigned int bMultiTexture;
+    unsigned int KeepNormals;
     unsigned int NbStages;
-    /* TODO: decompile from asm/... */
+    tVector4* pV;
+
+    pTC1 = NULL;
+    pTC2 = NULL;
+    pTChrome = NULL;
+
+    pSDC_VA = (SDC_VertexArrays_*)pObj->pSDC_Data;
+
+    bMultiTexture = 0;
+    KeepNormals = 0;
+
+    if ((pSDC_VA->OptType & 0x100) == 0x100)
+    {
+        KeepNormals = 1;
+        PS2glEnable(0xB58);
+        g_PS2glContext.nLightBits &= ~0x400; g_PS2glContext.bPointLighting = 1;
+    }
+    else
+    {
+        PS2glDisable(0xB58);
+        g_PS2glContext.bPointLighting = 0;
+    }
+
+    if ((((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType & 0xF) == 5)
+    {
+        GLI_vDMABufferDrawEITWithStrips(pObj, p_stEIT, pRLIs, Index);
+        return;
+    }
+
+    hVisualMaterial = pSDC_VA->pArrayOfMaterials[Index];
+
+    if (hVisualMaterial && hVisualMaterial->ulNbTextureStages)
+        NbStages = hVisualMaterial->ulNbTextureStages;
+    else
+        NbStages = 0;
+
+    if (NbStages == 0)
+        NbStages++;
+    else
+        bMultiTexture = 1;
+
+    NbVertices = ((unsigned int*)pSDC_VA->pNbTrianglesPerElement)[Index] * 3;
+
+    NbVerticesAlignedUVs = (NbVertices + 3) >> 2;
+    NbVerticesAlignedColors = (NbVertices + 3) >> 2;
+
+    if (NbVerticesAlignedColors * 4 < NbVertices)
+        printf("*********** col OH !!\n");
+    if (NbVerticesAlignedUVs * 4 < NbVertices)
+        printf("*********** uvs OH !!\n");
+
+    if (DoingMainSector)
+        GLI_g_StaticVertexArraySizePrevision += ((unsigned int*)pSDC_VA->pVertexArraySizes)[Index] * 16;
+
+    pV = (tVector4*)pSDC_VA->pArrayOfVertexArrays[Index];
+
+    pVA = (tVector4*)pSDC_VA->pArrayOfVertexArrays[Index] + NbVertices;
+
+    LayerTypes = 0;
+    if (bMultiTexture)
+    {
+        for (stage = 0; stage < NbStages; stage++)
+        {
+            switch (hVisualMaterial->a_stMultiMaterial[stage].c_UVSource)
+            {
+            case 0:
+                LayerTypes |= 1;
+                break;
+            case 1:
+                LayerTypes |= 2;
+                break;
+            case 4:
+                LayerTypes |= 4;
+                break;
+            }
+        }
+    }
+    else
+        LayerTypes = 1;
+
+    if (LayerTypes & 1) { pTC1 = pVA; pVA += NbVerticesAlignedUVs; }
+    if (LayerTypes & 2) { pTC2 = pVA; pVA += NbVerticesAlignedUVs; }
+    if (LayerTypes & 4) { pTChrome = pVA; pVA += NbVertices; }
+
+    if (KeepNormals) { pN = pVA; pVA += NbVerticesAlignedColors; }
+
+    for (stage = 0; stage < NbStages; stage++)
+    {
+        GLI_g_CurrentStage = stage;
+        GLI_g_HasVertexTransparency = 0;
+        pC = pVA + stage * NbVerticesAlignedColors;
+        if ((1 << stage) & ((unsigned int*)pSDC_VA->pbIsTransparent)[Index])
+            GLI_g_HasVertexTransparency = 1;
+
+        GLI_g_HasLightMap = 1;
+
+        if (stage == 1 && hVisualMaterial && hVisualMaterial->a_stMultiMaterial[1].pst_Texture
+            && strstr(hVisualMaterial->a_stMultiMaterial[1].pst_Texture->a255_cFileName, "_REFLECT"))
+        {
+            ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType &= ~0xFF;
+            ((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType |= 1;
+            continue;
+        }
+
+        {
+            unsigned int hRef;
+            hRef = SDL_REF_GetNewLocalMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+            SDL_AddRef(hCurrentSDL, hRef);
+        }
+        PS2glMatrixMode(0x1700);
+        PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
+
+        GLI_vSendStaticMaterialToViewport(hVisualMaterial);
+
+        pT = NULL;
+        if (bMultiTexture)
+        {
+            switch (hVisualMaterial->a_stMultiMaterial[stage].c_UVSource)
+            {
+            case 0:
+                pT = pTC1;
+                break;
+            case 1:
+                pT = pTC2;
+                break;
+            case 4:
+                pT = pTChrome;
+                break;
+            }
+        }
+        else
+            pT = pTC1;
+
+        if (pT == NULL)
+            pT = pTC1 ? pTC1 : (pTC2 ? pTC2 : (pTChrome ? pTChrome : pC));
+
+        if (bMultiTexture && hVisualMaterial->a_stMultiMaterial[stage].c_UVSource == 4)
+            GLI_g_bChromeEffectOnThisLayer = 1;
+        else
+            GLI_g_bChromeEffectOnThisLayer = 0;
+
+        if (GLI_g_bChromeEffectOnThisLayer)
+        {
+            impPS2glHint(0xF10, 0x101);
+            PS2glHint(0xF10, 0x101);
+        }
+        else
+        {
+            impPS2glHint(0xF10, 0x341);
+            PS2glHint(0xF10, 0x341);
+        }
+
+        if (GLI_g_bChromeEffectOnThisLayer)
+        {
+            {
+                unsigned int hRef;
+                hRef = SDL_REF_GetNewTextureMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+                SDL_AddRef(hCurrentSDL, hRef);
+            }
+            PS2glMatrixMode(0x1702);
+            if (GLI_g_ThisLayerHasScrolling)
+                PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
+            else
+                PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
+            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            g_TextMatrixIsIdentity = 0;
+            GLI_g_LatestHadAChrome = 0;
+        }
+        else if (GLI_g_LatestHadAChrome)
+        {
+            {
+                unsigned int hRef;
+                hRef = SDL_REF_GetNewTextureIdMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+                SDL_AddRef(hCurrentSDL, hRef);
+            }
+            PS2glMatrixMode(0x1702);
+            if (GLI_g_ThisLayerHasScrolling)
+                PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
+            else
+                PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
+            g_TextMatrixIsIdentity = 0;
+            GLI_g_LatestHadAChrome = 0;
+        }
+
+        if (KeepNormals)
+        {
+            unsigned int hRef;
+            hRef = SDL_REF_GetNewPointLightingDataRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+            SDL_AddRef(hCurrentSDL, hRef);
+        }
+
+        GLI_g_NumberInList++;
+        impPS2glNormalPointer(0x1406, -2, pN);
+        impPS2glTexCoordPointer(NbVertices, 0x1406, -2, pT);
+        impPS2glColorPointer(NbVertices, 0x1406, -2, pC);
+        impPS2glVertexPointer(NbVertices, 0x1406, -2, pV);
+
+        if ((int)pT & 0xF)
+            printf("******************* PT :OHHH !!!!\n");
+        if ((int)pC & 0xF)
+            printf("******************* PC :OHHH !!!!\n");
+
+        if (KeepNormals)
+        {
+            impPS2glHint(0xF10, 0x740);
+            PS2glHint(0xF10, 0x740);
+        }
+
+        PS2glDrawArrays(4, 0, NbVertices);
+
+        impPS2glHint(0xF10, 0x341);
+        PS2glHint(0xF10, 0x341);
+
+        if (GLI_g_bChromeEffectOnThisLayer)
+        {
+            {
+                unsigned int hRef;
+                hRef = SDL_REF_GetNewTextureIdMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
+                SDL_AddRef(hCurrentSDL, hRef);
+            }
+            PS2glMatrixMode(0x1702);
+            PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
+            g_TextMatrixIsIdentity = 0;
+            GLI_g_LatestHadAChrome = 0;
+            PS2glBegin(4);
+            PS2glEnd();
+            GLI_g_NumberInList++;
+        }
+
+        GLI_NbSDLFaces += NbVertices / 3;
+
+        SDL_IncNbElements(hCurrentSDL);
+
+        GLI_g_DMA_SomethingWasDrawn = 1;
+    }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c lines 169–169 */
-/* addr: 0x002b6d90  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 169
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vDisplayLogo(void)
 {
 }

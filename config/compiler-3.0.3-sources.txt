@@ -339,3 +339,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Basic.c
 # ShadDraw.c (user-approved 2026-12-14): shw_fn_vInternalDrawShadow matches 2740/2740 with relocs 52/52 only under 3.0.3 (3.0.1: 2748/2740; FP-register zero stores and late constant loads). All 6 recorded matches still MATCH under both compilers.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SHW/ShadDraw.c
+# GAM/specif/ps2/Demos.c: +1 (DEMO_fn_vReadAndTreatAllExtendedFlag, 7368/7368 only under 3.0.3-pad7b: inline float->unsigned conversion and the case 35 loop-padding nops); all 20 other recorded matches still MATCH, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/Demos.c

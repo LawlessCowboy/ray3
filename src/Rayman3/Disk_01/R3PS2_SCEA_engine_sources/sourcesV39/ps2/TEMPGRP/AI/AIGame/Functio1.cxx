@@ -413,9 +413,9 @@ inline void MTH3D_M_vCopy(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
     R->xY = A->xY;
     R->xZ = A->xZ;
 }
-inline long MTH_M_xRealToLong(float _xValue)
+inline int MTH_M_xRealToLong(float _xValue)
 {
-    long _lResult;
+    int _lResult;
     asm
     {
         cvt.w.s f30, _xValue
@@ -4641,6 +4641,19 @@ tdstNodeInterpret_* fn_p_stGetXBoxRegion(HIE_tdstSuperObject_* p_SuperObjPerso, 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern "C" char* strcpy(char*, const char*);
+extern "C" char* Strcat(char*, const char*);
+extern "C" char* fn_szGetGameDataPath(void);
+extern "C" __sFILE* fopen(const char*, const char*);
+extern "C" unsigned int fread(void*, unsigned int, unsigned int, __sFILE*);
+extern "C" int fseek(__sFILE*, long, int);
+extern "C" int fclose(__sFILE*);
+extern "C" void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
+extern "C" char* FON_fn_szGetTextPointerForHandle(int hString);
+extern "C" char g_CreditsPath[256];
+extern "C" int g_CreditsVariables[];
+extern "C" unsigned int g_MaxLinePerChapter;
+extern "C" char** g_ppCreditsCurrentChapter;
 tdstNodeInterpret_* fn_p_stCreditsManagementFunctions(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     int begin;
@@ -4648,19 +4661,190 @@ tdstNodeInterpret_* fn_p_stCreditsManagementFunctions(HIE_tdstSuperObject_* p_Su
     unsigned int i;
     unsigned int NbNames;
     unsigned int ligne;
-    unsigned int lIndex;
     unsigned int lLanguage;
     unsigned int lPage;
-    tdstGetSetParam_ stParam;
-    long offset;
     int r;
-    char buffer[101];
-    int end;
     unsigned int pages;
     unsigned int caract;
     unsigned int lChapter;
-    __sFILE* pCreditsFile;
     unsigned int header;
     tdeFuncId_ eFuncId;
-    /* TODO: decompile from asm/... */
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    switch (eFuncId)
+    {
+    case 0x174:
+    {
+        char buffer[101];
+        __sFILE* pCreditsFile;
+        header = 1;
+        strcpy(g_CreditsPath, fn_szGetGameDataPath());
+        Strcat(g_CreditsPath, "\\Credits.txt");
+        pCreditsFile = fopen(g_CreditsPath, "r");
+        g_CreditsVariables[0] = 0;
+        NbNames = fread(buffer, 1, 100, pCreditsFile);
+        while (NbNames > 10)
+        {
+            for (i = 0; i < NbNames - 10; i++)
+            {
+                if (((char*)(int)buffer)[i] == '\\' && atoi(((char*)(int)buffer + (i + 1))) == header)
+                {
+                    g_CreditsVariables[header] = atoi((char*)((unsigned int)buffer + (unsigned int)(i + 3)));
+                    header++;
+                }
+                if (((char*)(int)buffer)[i] == '\\' && ((char*)(int)buffer)[i + 1] == 'c')
+                    g_CreditsVariables[0]++;
+            }
+            fseek(pCreditsFile, -10, 1);
+            NbNames = fread(buffer, 1, 100, pCreditsFile);
+        }
+        fclose(pCreditsFile);
+        g_MaxLinePerChapter = g_CreditsVariables[4] + g_CreditsVariables[1] * (g_CreditsVariables[4] + 1 + g_CreditsVariables[2]);
+        g_ppCreditsCurrentChapter = (char**)HMU_fn_p_vMalloc(g_MaxLinePerChapter * sizeof(char*), 1);
+        for (i = 0; i < g_MaxLinePerChapter; i++)
+            g_ppCreditsCurrentChapter[i] = (char*)HMU_fn_p_vMalloc(g_CreditsVariables[3] + 1, 1);
+        p_stValue->uParam.lValue = g_CreditsVariables[0];
+        p_stValue->eType = (tdeVariableType_)7;
+        break;
+    }
+    case 0x175:
+    {
+        tdstGetSetParam_ stParam;
+        char buffer[101];
+        __sFILE* pCreditsFile;
+        int end;
+        long offset;
+        unsigned int lIndex;
+        int k;
+        begin = 0;
+        end = 0;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { lChapter = MTH_M_xRealToLong(stParam.uParam.xValue); } else { lChapter = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { lIndex = MTH_M_xRealToLong(stParam.uParam.xValue); } else { lIndex = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hText = FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue);
+        for (k = 0; k < (int)g_MaxLinePerChapter; k++)
+            for (caract = 0; caract <= g_CreditsVariables[3]; caract++)
+                g_ppCreditsCurrentChapter[k][caract] = 0;
+        ligne = 0;
+        caract = 0;
+        pCreditsFile = fopen(g_CreditsPath, "r");
+        r = fread(buffer, 1, 100, pCreditsFile);
+        offset = r;
+        while (r != 0 && end == 0)
+        {
+            for (i = 0; (int)i < r - 1 || (r < 100 && (int)i < r); i++)
+            {
+                if (begin == 2)
+                {
+                    if (r > 1 && ((char*)(int)buffer)[i] == '\\' && ((char*)(int)buffer)[i + 1] == 'c')
+                    {
+                        end = 1;
+                        break;
+                    }
+                    if (((char*)(int)buffer)[i] == '\n')
+                    {
+                        if (caract != 0 || ligne == 0)
+                        {
+                            ligne++;
+                            caract = 0;
+                        }
+                    }
+                    else if (ligne != 0 && ligne <= g_MaxLinePerChapter && caract < g_CreditsVariables[3])
+                    {
+                        g_ppCreditsCurrentChapter[ligne - 1][caract] = ((char*)(int)buffer)[i];
+                        caract++;
+                    }
+                }
+                else if (((char*)(int)buffer)[i] == '\\' && ((char*)(int)buffer)[i + 1] == 'c')
+                {
+                    if (begin == 0)
+                    {
+                        offset += (int)(i - r - 2);
+                        fseek(pCreditsFile, offset, 0);
+                        begin = 1;
+                        break;
+                    }
+                    if (atoi(((char*)(unsigned int)buffer + (i + 2))) == lChapter)
+                        begin = 2;
+                    else
+                        begin = 0;
+                }
+            }
+            if (r == 100 || begin == 1)
+            {
+                fseek(pCreditsFile, -1, 1);
+                offset--;
+                r = fread(buffer, 1, 100, pCreditsFile);
+                offset += r;
+            }
+            else
+                break;
+        }
+        fclose(pCreditsFile);
+        pages = 0;
+        for (ligne = 0; ligne < g_MaxLinePerChapter; ligne++)
+        {
+            if (g_ppCreditsCurrentChapter[ligne][0] == '\\' && g_ppCreditsCurrentChapter[ligne][1] == 'p' && atoi(g_ppCreditsCurrentChapter[ligne] + 2) == pages + 1)
+                pages++;
+            if (g_ppCreditsCurrentChapter[ligne][0] == '\\' && g_ppCreditsCurrentChapter[ligne][1] == 't' && atoi(g_ppCreditsCurrentChapter[ligne] + 2) == lIndex)
+            {
+                for (k = 2; k < g_CreditsVariables[3]; k++)
+                    if (g_ppCreditsCurrentChapter[ligne][k] == ':')
+                        memcpy(hText, &g_ppCreditsCurrentChapter[ligne][k + 1], g_CreditsVariables[3]);
+            }
+        }
+        p_stValue->uParam.lValue = pages;
+        p_stValue->eType = (tdeVariableType_)7;
+        break;
+    }
+    case 0x176:
+    {
+        tdstGetSetParam_ stParam;
+        unsigned int ulLine;
+        unsigned int ulCount;
+        unsigned int ulChar;
+        char* hPageText;
+        begin = 0;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { lPage = MTH_M_xRealToLong(stParam.uParam.xValue); } else { lPage = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { lLanguage = MTH_M_xRealToLong(stParam.uParam.xValue); } else { lLanguage = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { NbNames = MTH_M_xRealToLong(stParam.uParam.xValue); } else { NbNames = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hPageText = FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue);
+        ulCount = 0;
+        for (ulLine = 0; ulLine < g_MaxLinePerChapter; ulLine++)
+        {
+            if (begin)
+            {
+                if (g_ppCreditsCurrentChapter[ulLine][0] == '\\')
+                {
+                    if (g_ppCreditsCurrentChapter[ulLine][1] == 'p')
+                        break;
+                    if (NbNames == 0 && g_ppCreditsCurrentChapter[ulLine][1] == 's' && atoi(g_ppCreditsCurrentChapter[ulLine] + 2) == lLanguage)
+                    {
+                        for (ulChar = 2; ulChar < g_CreditsVariables[3]; ulChar++)
+                            if (g_ppCreditsCurrentChapter[ulLine][ulChar] == ':')
+                                memcpy(hPageText, &g_ppCreditsCurrentChapter[ulLine][ulChar + 1], g_CreditsVariables[3]);
+                    }
+                }
+                else
+                {
+                    ulCount++;
+                    if (ulCount == NbNames)
+                        memcpy(hPageText, g_ppCreditsCurrentChapter[ulLine], g_CreditsVariables[3]);
+                }
+            }
+            else if (g_ppCreditsCurrentChapter[ulLine][0] == '\\' && g_ppCreditsCurrentChapter[ulLine][1] == 'p' && atoi(g_ppCreditsCurrentChapter[ulLine] + 2) == lPage)
+                begin = 1;
+        }
+        p_stValue->uParam.lValue = ulCount;
+        p_stValue->eType = (tdeVariableType_)7;
+        break;
+    }
+    }
+    return p_stTree;
 }
