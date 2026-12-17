@@ -74,8 +74,13 @@ void CAM_fn_vRestoreTransparencyOnSuperObject(int h_Cineinfo);
 void IPO_fn_vFrameInitForRLITables(void);
 void IPO_fn_vFrameEndForRLITables(void);
 void SHW_fn_vInitShadowCounter(void);
-void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* p_stPos, short hDevice, short hViewport, GLD_tdstViewportAttributes_* p_stAttr, HIE_tdstSuperObject_* hSector, unsigned int ulDisplayMode);
+void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* p_stPos, short hDevice, short hViewport, GLD_tdstViewportAttributes_* p_stAttr, HIE_tdstSuperObject_* hSector, int _lDrawMask);
 }
+typedef unsigned char BYTE;
+typedef unsigned short WORD;
+typedef unsigned int DWORD;
+typedef unsigned int COLORREF;
+#define RGB(r,g,b) ((COLORREF)(((BYTE)(r)|((WORD)((BYTE)(g))<<8))|(((DWORD)(BYTE)(b))<<16)))
 inline unsigned int GAM_ulColorToRGB(GEO_tdstColor_* p)
 {
     GEO_tdstColor_ c = *p;
@@ -175,7 +180,7 @@ extern "C" char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
                 {
                     GLI_xGetLightBackgroundColor(*p_hLight, &stColor);
                     stColor = stColor;
-                    GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), ((int)(stColor.xG * 255.0f) & 0xff) << 8 | ((int)(stColor.xR * 255.0f) & 0xff) | ((int)(stColor.xB * 255.0f) & 0xff) << 16);
+                    GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), RGB((char)(stColor.xR*255), (char)(stColor.xG*255), (char)(stColor.xB*255)));
                     break;
                 }
             }
@@ -191,7 +196,10 @@ extern "C" char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
             return cReturn;
         }
     }
-    if (cReturn == 1)
-        cReturn = -1;
+    do
+    {
+        if (cReturn == 1)
+            cReturn = -1;
+    } while (0);
     return cReturn;
 }

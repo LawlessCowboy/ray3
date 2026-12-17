@@ -1271,6 +1271,7 @@ void MEC_fn_vReportCollision(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* 
                 else
                 {
                     float xDot;
+                    float xLimit;
                     float xX = p_stNormalVector->xX;
                     float xY = p_stNormalVector->xY;
                     float xZ = p_stNormalVector->xZ;
@@ -1278,7 +1279,8 @@ void MEC_fn_vReportCollision(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* 
                     float xZero = 0.0f;
                     MTH_DOT3_TO(xDot, xX, xY, xZ, xZero, xZero, xOne);
 
-                    if (xDot > p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope)
+                    xLimit = p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope;
+                    if (xDot > xLimit)
                     {
                         if (MEC_fn_bMaterialHasType(p_stTmpObstacle->hCollidedMaterial, 1))
                         {
@@ -1300,7 +1302,8 @@ void MEC_fn_vReportCollision(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* 
 
                     else
                     {
-                        if (xDot > -p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope)
+                        xLimit = -xLimit;
+                        if (xDot > xLimit)
                         {
                             if (!bWall)
                             {
@@ -1571,6 +1574,8 @@ inline void MEC_vColNormalizeVector(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVecto
 }
 #define MEC_M_vColNormalizeVector(_d, _s) MEC_vColNormalizeVector(_d, _s);
 
+#pragma push
+#pragma optimization_level 4
 unsigned char MEC_fn_vComputeAdjustVector(MTH3D_tdstVector_* p_stAdjustVector, DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMecObstacle* p_stObstacle, int lObstacleMin)
 {
     int lCounter;
@@ -1580,6 +1585,8 @@ unsigned char MEC_fn_vComputeAdjustVector(MTH3D_tdstVector_* p_stAdjustVector, D
     unsigned char bConflict;
     DNM_stMecObstacle* p_stTmpObstacle;
     DNM_stMecObstacle* p_stWaterObstacle;
+    MTH3D_tdstVector_ stNormalAdjustVector;
+    MTH3D_tdstVector_ stTangentAdjustVector;
     MTH3D_tdstVector_ stVector;
     MTH3D_tdstVector_ stAdjustAxis;
     HIE_tdstSuperObject_* hTmp;
@@ -1596,7 +1603,7 @@ unsigned char MEC_fn_vComputeAdjustVector(MTH3D_tdstVector_* p_stAdjustVector, D
             p_stWaterObstacle = p_stTmpObstacle;
     }
 
-    for (xObstacleType = DNM_ObsType_Scenery; xObstacleType < 3; xObstacleType++)
+    for (xObstacleType = DNM_ObsType_Scenery; xObstacleType <= DNM_ObsType_Mobile; xObstacleType++)
     {
         bContinue = 1;
         for (lCounter = 0; lCounter < lObstacle && bContinue; lCounter++)
@@ -1626,9 +1633,9 @@ unsigned char MEC_fn_vComputeAdjustVector(MTH3D_tdstVector_* p_stAdjustVector, D
                         {
                             if (xNorm < MEC_xColSqrt(MEC_xColSqr3(p_stAdjustVector->xX, p_stAdjustVector->xY, p_stAdjustVector->xZ)))
                             {
-                                p_stAdjustVector->xX += stVector.xX - xNorm * stAdjustAxis.xX;
-                                p_stAdjustVector->xY += stVector.xY - xNorm * stAdjustAxis.xY;
-                                p_stAdjustVector->xZ += stVector.xZ - xNorm * stAdjustAxis.xZ;
+                                stNormalAdjustVector.xX = xNorm * stAdjustAxis.xX; stNormalAdjustVector.xY = xNorm * stAdjustAxis.xY; stNormalAdjustVector.xZ = xNorm * stAdjustAxis.xZ;
+                                stTangentAdjustVector.xX = stVector.xX - stNormalAdjustVector.xX; stTangentAdjustVector.xY = stVector.xY - stNormalAdjustVector.xY; stTangentAdjustVector.xZ = stVector.xZ - stNormalAdjustVector.xZ;
+                                p_stAdjustVector->xX = p_stAdjustVector->xX + stTangentAdjustVector.xX; p_stAdjustVector->xY = p_stAdjustVector->xY + stTangentAdjustVector.xY; p_stAdjustVector->xZ = p_stAdjustVector->xZ + stTangentAdjustVector.xZ;
                             }
                             else
                             {
@@ -1640,9 +1647,9 @@ unsigned char MEC_fn_vComputeAdjustVector(MTH3D_tdstVector_* p_stAdjustVector, D
                             bConflict = 1;
                             if (xObstacleType == DNM_ObsType_Scenery)
                             {
-                                p_stAdjustVector->xX += stVector.xX - xNorm * stAdjustAxis.xX;
-                                p_stAdjustVector->xY += stVector.xY - xNorm * stAdjustAxis.xY;
-                                p_stAdjustVector->xZ += stVector.xZ - xNorm * stAdjustAxis.xZ;
+                                stNormalAdjustVector.xX = xNorm * stAdjustAxis.xX; stNormalAdjustVector.xY = xNorm * stAdjustAxis.xY; stNormalAdjustVector.xZ = xNorm * stAdjustAxis.xZ;
+                                stTangentAdjustVector.xX = stVector.xX - stNormalAdjustVector.xX; stTangentAdjustVector.xY = stVector.xY - stNormalAdjustVector.xY; stTangentAdjustVector.xZ = stVector.xZ - stNormalAdjustVector.xZ;
+                                p_stAdjustVector->xX = p_stAdjustVector->xX + stTangentAdjustVector.xX; p_stAdjustVector->xY = p_stAdjustVector->xY + stTangentAdjustVector.xY; p_stAdjustVector->xZ = p_stAdjustVector->xZ + stTangentAdjustVector.xZ;
                             }
                         }
                     }
@@ -1667,16 +1674,14 @@ unsigned char MEC_fn_vComputeAdjustVector(MTH3D_tdstVector_* p_stAdjustVector, D
     if (p_stWaterObstacle != NULL)
     {
         MEC_M_vColNormalizeVector(&stAdjustAxis, &p_stWaterObstacle->m_stNorm)
-        xNorm = MEC_xColDot3(stAdjustAxis.xX, p_stAdjustVector->xX, stAdjustAxis.xY, p_stAdjustVector->xY, stAdjustAxis.xZ, p_stAdjustVector->xZ) - 0.01f;
-        p_stAdjustVector->xX -= xNorm * stAdjustAxis.xX;
-        p_stAdjustVector->xY -= xNorm * stAdjustAxis.xY;
-        p_stAdjustVector->xZ -= xNorm * stAdjustAxis.xZ;
-        p_stAdjustVector->xX += p_stWaterObstacle->m_stTranslation.xX;
-        p_stAdjustVector->xY += p_stWaterObstacle->m_stTranslation.xY;
-        p_stAdjustVector->xZ += p_stWaterObstacle->m_stTranslation.xZ;
+        xNorm = MEC_xColDot3(stAdjustAxis.xX, p_stAdjustVector->xX, stAdjustAxis.xY, p_stAdjustVector->xY, stAdjustAxis.xZ, p_stAdjustVector->xZ);
+        stNormalAdjustVector.xX = (xNorm - 0.01f) * stAdjustAxis.xX; stNormalAdjustVector.xY = (xNorm - 0.01f) * stAdjustAxis.xY; stNormalAdjustVector.xZ = (xNorm - 0.01f) * stAdjustAxis.xZ;
+        p_stAdjustVector->xX = p_stAdjustVector->xX - stNormalAdjustVector.xX; p_stAdjustVector->xY = p_stAdjustVector->xY - stNormalAdjustVector.xY; p_stAdjustVector->xZ = p_stAdjustVector->xZ - stNormalAdjustVector.xZ;
+        p_stAdjustVector->xX = p_stAdjustVector->xX + p_stWaterObstacle->m_stTranslation.xX; p_stAdjustVector->xY = p_stAdjustVector->xY + p_stWaterObstacle->m_stTranslation.xY; p_stAdjustVector->xZ = p_stAdjustVector->xZ + p_stWaterObstacle->m_stTranslation.xZ;
     }
     return !bConflict;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECCol.c lines 923–1095 */
 /* addr: 0x0030d0c0  size: 2452 bytes */

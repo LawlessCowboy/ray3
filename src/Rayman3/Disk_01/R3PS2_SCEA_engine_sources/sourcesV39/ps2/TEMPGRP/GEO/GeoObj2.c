@@ -549,6 +549,66 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
     }
 }
 
+#define MTH3D_M_vSubVector(VectDest, VectA, VectB) \
+    { (VectDest)->xX = (VectA)->xX - (VectB)->xX; \
+      (VectDest)->xY = (VectA)->xY - (VectB)->xY; \
+      (VectDest)->xZ = (VectA)->xZ - (VectB)->xZ; }
+#define MTH3D_M_vAddVector(VectDest, VectA, VectB) \
+    { (VectDest)->xX = (VectB)->xX + (VectA)->xX; \
+      (VectDest)->xY = (VectB)->xY + (VectA)->xY; \
+      (VectDest)->xZ = (VectB)->xZ + (VectA)->xZ; }
+#define MTH3D_M_vNullVector(VectDest) \
+    { (VectDest)->xX = 0.0f; (VectDest)->xY = 0.0f; (VectDest)->xZ = 0.0f; }
+#define MTH3D_M_bIsNullVector(VectA) \
+    ((VectA)->xX == 0.0f && (VectA)->xY == 0.0f && (VectA)->xZ == 0.0f)
+#define MTH3D_M_vSetVectorElements(VectDest, x, y, z) \
+    { (VectDest)->xX = (x); (VectDest)->xY = (y); (VectDest)->xZ = (z); }
+inline float MTH_xSqr3(float x, float y, float z)
+{
+    float r;
+    MTH_SQR3_TO(r, x, y, z);
+    return r;
+}
+inline float MTH_xSqrt(float x)
+{
+    float r;
+    MTH_SQRT_TO(r, x);
+    return r;
+}
+inline float MTH_xCross(float a, float b, float c, float d)
+{
+    float r;
+    asm { mula.s a, b }
+    asm { msub.s r, c, d }
+    return r;
+}
+#define MTH3D_M_vNormalizeVector(VectDest, VectA) \
+    { \
+        register float xNorm = MTH_xSqrt(MTH_xSqr3((VectA)->xX, (VectA)->xY, (VectA)->xZ)); \
+        if (xNorm != 0.0f) { \
+            xNorm = 1.0f / xNorm; \
+            (VectDest)->xX = xNorm * (VectA)->xX; \
+            (VectDest)->xY = xNorm * (VectA)->xY; \
+            (VectDest)->xZ = xNorm * (VectA)->xZ; \
+        } \
+    }
+#define MTH3D_M_vCrossProductVectorWithoutBuffer(VectDest, VectA, VectB) \
+    { \
+        (VectDest)->xX = MTH_xCross((VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY); \
+        (VectDest)->xY = MTH_xCross((VectA)->xZ, (VectB)->xX, (VectA)->xX, (VectB)->xZ); \
+        (VectDest)->xZ = MTH_xCross((VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX); \
+    }
+
+inline void GEO_xComputeNormalWeightedBySurf(MTH3D_tdstVector_* p_stPResult, MTH3D_tdstVector_* p_stPA, MTH3D_tdstVector_* p_stPB, MTH3D_tdstVector_* p_stPC)
+{
+    MTH3D_tdstVector_ stEdgeAB, stEdgeAC;
+
+    MTH3D_M_vSubVector(&stEdgeAB, p_stPB, p_stPA);
+    MTH3D_M_vSubVector(&stEdgeAC, p_stPC, p_stPA);
+
+    MTH3D_M_vCrossProductVectorWithoutBuffer(p_stPResult, &stEdgeAB, &stEdgeAC);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GeoObj2.c lines 38–126 */
 /* addr: 0x002a28a0  size: 2112 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -625,117 +685,88 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void GEO_xComputeObjectNormals(GEO_tdstGeometricObject_* p_stObj)
 {
-    float xNorm;
-    float xX, xY, xZ;
-    short xIndex;
-    int xFace;
-    GEO_tdstElementFaceMapDescriptors_* p_stLocalElementFMD;
-    GEO_tdstFaceMapTriangle_* p_stITLastFMD;
-    GEO_tdstFaceMapTriangle_* p_stITCurFMD;
-    GEO_tdstElementIndexedTriangles_* p_stLocalElement;
-    GEO_tdstTripledIndex_* p_stITLast;
-    GEO_tdstTripledIndex_* p_stITCur;
-    MTH3D_tdstVector_ stNormalResult;
-    MTH3D_tdstVector_* p_stVertex;
-    MTH3D_tdstVector_* p_stVertexLast;
-    MTH3D_tdstVector_* p_stV0;
-    MTH3D_tdstVector_* p_stV1;
-    MTH3D_tdstVector_* p_stV2;
+    MTH3D_tdstVector_ *p_stVertex, *p_stLastVertex, stNormalResult;
+    GEO_tdstTripledIndex_ *p_stITStart, *p_stITLast;
+    GEO_tdstElementIndexedTriangles_ *p_stLocalElement;
+    GEO_tdstFaceMapTriangle_ *p_stITStartFMD, *p_stITLastFMD;
+    GEO_tdstElementFaceMapDescriptors_ *p_stLocalElementFMD;
+    short xIndex, xTriangleIndex;
 
-    if (p_stObj->xNbPoints != 0) {
-        if (p_stObj->d_stListOfPointsNormals == 0) {
-            p_stObj->d_stListOfPointsNormals = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(p_stObj->xNbPoints * sizeof(MTH3D_tdstVector_), 0);
-        }
-        p_stVertexLast = p_stObj->d_stListOfPointsNormals + p_stObj->xNbPoints;
-        for (p_stVertex = p_stObj->d_stListOfPointsNormals; p_stVertex < p_stVertexLast; p_stVertex++) {
-            p_stVertex->xX = 0;
-            p_stVertex->xY = 0;
-            p_stVertex->xZ = 0;
-        }
-        for (xIndex = 0; xIndex < p_stObj->xNbElements; xIndex++) {
-            if (((short*)p_stObj->d_xListOfElementsTypes)[xIndex] == 1) {
-                p_stLocalElement = ((GEO_tdstElementIndexedTriangles_**)p_stObj->d_stListOfElements)[xIndex];
-                p_stITLast = p_stLocalElement->d_stListOfFacesTripled + p_stLocalElement->xNbFaces;
-                xFace = 0;
-                for (p_stITCur = p_stLocalElement->d_stListOfFacesTripled; p_stITCur < p_stITLast; p_stITCur++, xFace++) {
-                    p_stV2 = &p_stObj->d_stListOfPoints[p_stITCur->a3_xIndex[2]];
-                    p_stV1 = &p_stObj->d_stListOfPoints[p_stITCur->a3_xIndex[1]];
-                    p_stV0 = &p_stObj->d_stListOfPoints[p_stITCur->a3_xIndex[0]];
-                    GEO_M_vFaceNormal(&stNormalResult, p_stV0, p_stV1, p_stV2);
-                    p_stLocalElement->d_stListOfFacesNormals[xFace] = stNormalResult;
-                    if (!(stNormalResult.xX == 0 && stNormalResult.xY == 0 && stNormalResult.xZ == 0)) {
-                        p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[0]].xX = stNormalResult.xX + p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[0]].xX;
-                        p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[0]].xY = stNormalResult.xY + p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[0]].xY;
-                        p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[0]].xZ = stNormalResult.xZ + p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[0]].xZ;
-                        p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[1]].xX = stNormalResult.xX + p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[1]].xX;
-                        p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[1]].xY = stNormalResult.xY + p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[1]].xY;
-                        p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[1]].xZ = stNormalResult.xZ + p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[1]].xZ;
-                        p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[2]].xX = stNormalResult.xX + p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[2]].xX;
-                        p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[2]].xY = stNormalResult.xY + p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[2]].xY;
-                        p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[2]].xZ = stNormalResult.xZ + p_stObj->d_stListOfPointsNormals[p_stITCur->a3_xIndex[2]].xZ;
-                        xX = p_stLocalElement->d_stListOfFacesNormals[xFace].xX; xY = p_stLocalElement->d_stListOfFacesNormals[xFace].xY; xZ = p_stLocalElement->d_stListOfFacesNormals[xFace].xZ;
-                        MTH_SQR3_TO(xNorm, xX, xY, xZ);
-                        MTH_SQRT_TO(xNorm, xNorm);
-                        if (xNorm != 0) {
-                            xNorm = 1.0f / xNorm;
-                            p_stLocalElement->d_stListOfFacesNormals[xFace].xX = xNorm * xX;
-                            p_stLocalElement->d_stListOfFacesNormals[xFace].xY *= xNorm;
-                            p_stLocalElement->d_stListOfFacesNormals[xFace].xZ *= xNorm;
-                        }
-                    }
-                }
-            } else if (((short*)p_stObj->d_xListOfElementsTypes)[xIndex] == 2) {
-                p_stLocalElementFMD = ((GEO_tdstElementFaceMapDescriptors_**)p_stObj->d_stListOfElements)[xIndex];
-                p_stITLastFMD = p_stLocalElementFMD->d_stListOfFacesQuadrupled + p_stLocalElementFMD->xNbFaces;
-                xFace = 0;
-                for (p_stITCurFMD = p_stLocalElementFMD->d_stListOfFacesQuadrupled; p_stITCurFMD < p_stITLastFMD; p_stITCurFMD++, xFace++) {
-                    p_stV2 = &p_stObj->d_stListOfPoints[p_stITCurFMD->stFaceTripled.a3_xIndex[2]];
-                    p_stV1 = &p_stObj->d_stListOfPoints[p_stITCurFMD->stFaceTripled.a3_xIndex[1]];
-                    p_stV0 = &p_stObj->d_stListOfPoints[p_stITCurFMD->stFaceTripled.a3_xIndex[0]];
-                    GEO_M_vFaceNormal(&stNormalResult, p_stV0, p_stV1, p_stV2);
-                    p_stLocalElementFMD->d_stListOfFacesNormals[xFace] = stNormalResult;
-                    if (!(stNormalResult.xX == 0 && stNormalResult.xY == 0 && stNormalResult.xZ == 0)) {
-                        p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[0]].xX = stNormalResult.xX + p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[0]].xX;
-                        p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[0]].xY = stNormalResult.xY + p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[0]].xY;
-                        p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[0]].xZ = stNormalResult.xZ + p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[0]].xZ;
-                        p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[1]].xX = stNormalResult.xX + p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[1]].xX;
-                        p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[1]].xY = stNormalResult.xY + p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[1]].xY;
-                        p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[1]].xZ = stNormalResult.xZ + p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[1]].xZ;
-                        p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[2]].xX = stNormalResult.xX + p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[2]].xX;
-                        p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[2]].xY = stNormalResult.xY + p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[2]].xY;
-                        p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[2]].xZ = stNormalResult.xZ + p_stObj->d_stListOfPointsNormals[p_stITCurFMD->stFaceTripled.a3_xIndex[2]].xZ;
-                        xX = p_stLocalElementFMD->d_stListOfFacesNormals[xFace].xX; xY = p_stLocalElementFMD->d_stListOfFacesNormals[xFace].xY; xZ = p_stLocalElementFMD->d_stListOfFacesNormals[xFace].xZ;
-                        MTH_SQR3_TO(xNorm, xX, xY, xZ);
-                        MTH_SQRT_TO(xNorm, xNorm);
-                        if (xNorm != 0) {
-                            xNorm = 1.0f / xNorm;
-                            p_stLocalElementFMD->d_stListOfFacesNormals[xFace].xX = xNorm * xX;
-                            p_stLocalElementFMD->d_stListOfFacesNormals[xFace].xY *= xNorm;
-                            p_stLocalElementFMD->d_stListOfFacesNormals[xFace].xZ *= xNorm;
-                        }
-                    }
+    if (p_stObj->xNbPoints == 0)
+        return;
+
+    if (p_stObj->d_stListOfPointsNormals == NULL)
+    {
+        p_stObj->d_stListOfPointsNormals = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(sizeof(MTH3D_tdstVector_) * p_stObj->xNbPoints, 0);
+    }
+
+    p_stVertex = p_stObj->d_stListOfPointsNormals;
+    p_stLastVertex = p_stVertex + p_stObj->xNbPoints;
+    for (; p_stVertex < p_stLastVertex; p_stVertex++)
+    {
+        MTH3D_M_vNullVector(p_stVertex);
+    }
+
+    for (xIndex = 0; xIndex < p_stObj->xNbElements; xIndex++)
+    {
+        if (((short*)p_stObj->d_xListOfElementsTypes)[xIndex] == 1)
+        {
+            p_stLocalElement = ((GEO_tdstElementIndexedTriangles_**)p_stObj->d_stListOfElements)[xIndex];
+
+            p_stITStart = p_stLocalElement->d_stListOfFacesTripled;
+            p_stITLast = p_stITStart + p_stLocalElement->xNbFaces;
+            for (xTriangleIndex = 0; p_stITStart < p_stITLast; p_stITStart++, xTriangleIndex++)
+            {
+                GEO_xComputeNormalWeightedBySurf(&stNormalResult, p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[0], p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[1], p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[2]);
+                p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex] = stNormalResult;
+
+                if (!MTH3D_M_bIsNullVector(&stNormalResult))
+                {
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0], p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1], p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2], p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2], &stNormalResult);
+                    MTH3D_M_vNormalizeVector(&p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex], &p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex]);
                 }
             }
         }
-        p_stVertexLast = p_stObj->d_stListOfPointsNormals + p_stObj->xNbPoints;
-        for (p_stVertex = p_stObj->d_stListOfPointsNormals; p_stVertex < p_stVertexLast; p_stVertex++) {
-            if (p_stVertex->xX == 0 && p_stVertex->xY == 0 && p_stVertex->xZ == 0) {
-                p_stVertex->xX = 0;
-                p_stVertex->xY = 0;
-                p_stVertex->xZ = 1.0f;
-            } else {
-                xX = p_stVertex->xX; xY = p_stVertex->xY; xZ = p_stVertex->xZ;
-                        MTH_SQR3_TO(xNorm, xX, xY, xZ);
-                MTH_SQRT_TO(xNorm, xNorm);
-                if (xNorm != 0) {
-                    xNorm = 1.0f / xNorm;
-                    p_stVertex->xX = xNorm * xX;
-                    p_stVertex->xY *= xNorm;
-                    p_stVertex->xZ *= xNorm;
+        else if (((short*)p_stObj->d_xListOfElementsTypes)[xIndex] == 2)
+        {
+            p_stLocalElementFMD = ((GEO_tdstElementFaceMapDescriptors_**)p_stObj->d_stListOfElements)[xIndex];
+
+            p_stITStartFMD = p_stLocalElementFMD->d_stListOfFacesQuadrupled;
+            p_stITLastFMD = p_stITStartFMD + p_stLocalElementFMD->xNbFaces;
+            for (xTriangleIndex = 0; p_stITStartFMD < p_stITLastFMD; p_stITStartFMD++, xTriangleIndex++)
+            {
+                GEO_xComputeNormalWeightedBySurf(&stNormalResult, p_stObj->d_stListOfPoints + p_stITStartFMD->stFaceTripled.a3_xIndex[0], p_stObj->d_stListOfPoints + p_stITStartFMD->stFaceTripled.a3_xIndex[1], p_stObj->d_stListOfPoints + p_stITStartFMD->stFaceTripled.a3_xIndex[2]);
+                p_stLocalElementFMD->d_stListOfFacesNormals[xTriangleIndex] = stNormalResult;
+
+                if (!MTH3D_M_bIsNullVector(&stNormalResult))
+                {
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[0], p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[0], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[1], p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[1], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[2], p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[2], &stNormalResult);
+                    MTH3D_M_vNormalizeVector(&p_stLocalElementFMD->d_stListOfFacesNormals[xTriangleIndex], &p_stLocalElementFMD->d_stListOfFacesNormals[xTriangleIndex]);
                 }
             }
         }
     }
+
+    p_stVertex = p_stObj->d_stListOfPointsNormals;
+    p_stLastVertex = p_stVertex + p_stObj->xNbPoints;
+    for (; p_stVertex < p_stLastVertex; p_stVertex++)
+    {
+        if (MTH3D_M_bIsNullVector(p_stVertex))
+        {
+            MTH3D_M_vSetVectorElements(p_stVertex, 0.0f, 0.0f, 1.0f);
+        }
+        else
+        {
+            MTH3D_M_vNormalizeVector(p_stVertex, p_stVertex);
+        }
+    }
 }
+#pragma pop

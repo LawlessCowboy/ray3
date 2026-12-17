@@ -3507,20 +3507,18 @@ void VU1UpdateParameters(tagGLcontext* pctx, unsigned int Mode)
  */
 void PS2glVIFSendBuffer(unsigned char bEOP)
 {
-    unsigned int cbPartSize;
-    int iTbufOffset;
-    unsigned int iBufSize;
-    _sceDmaTag* pDmaTagSend;
-    anon_8* pGifTagSend;
-    float (*pCBufSend_b)[4];
-    float (*pTBufSend_b)[4];
-    float fvPackageBS[4];
-    float (*pCBufSend)[4];
-    float (*pTBufSend)[4];
-    float (*pNBufSend)[4];
-    float (*pVBufSend)[4];
-    float (*pBuf)[4];
     unsigned char bPackageBoundingSphere;
+    float (*pBuf)[4];
+    float (*pVBufSend)[4];
+    float (*pNBufSend)[4];
+    float (*pTBufSend)[4];
+    float (*pCBufSend)[4];
+    float fvPackageBS[4];
+    float (*pTBufSend_b)[4];
+    float (*pCBufSend_b)[4];
+    anon_8* pGifTagSend;
+    _sceDmaTag* pDmaTagSend;
+    unsigned int iBufSize;
     iBufSize = (g_PS2glContext.iBufCount < 60) ? g_PS2glContext.iBufCount * 4 + 6 : g_PS2glContext.pVU1_DMA_buf1 - g_PS2glContext.pVU1_DMA_buf0;
     if (g_PS2glContext.pVBuf < g_PS2glContext.pVBuf1)
     {
@@ -3568,7 +3566,7 @@ void PS2glVIFSendBuffer(unsigned char bEOP)
         }
         else
         {
-            *(__int128*)fvPackageBS = *(__int128*)g_PS2glContext.pfvPackaeBSs[g_PS2glContext.iPackageBSIndex];
+            *(tag_stVectorBlock*)fvPackageBS = *(tag_stVectorBlock*)g_PS2glContext.pfvPackaeBSs[g_PS2glContext.iPackageBSIndex];
             g_PS2glContext.iPackageBSIndex++;
         }
     }
@@ -3583,6 +3581,7 @@ void PS2glVIFSendBuffer(unsigned char bEOP)
     pBuf = g_PS2glContext.pVIFIBufTail;
     if (g_PS2glContext.iBufCount < 60 || bPackageBoundingSphere)
     {
+        unsigned int cbPartSize;
         cbPartSize = g_PS2glContext.iBufCount * sizeof(*pBuf);
         ((_sceDmaTag*)pBuf)->qwc = g_PS2glContext.iBufCount * 4 + 5;
         if (bPackageBoundingSphere)
@@ -3627,15 +3626,19 @@ void PS2glVIFSendBuffer(unsigned char bEOP)
         g_PS2glContext.pVIFIBufTail = pBuf + 1;
         if (g_PS2glContext.nTextureEnableBits & 0x200)
         {
+            unsigned int cbPartSize;
+            int iTbufOffset;
+            int n;
             cbPartSize = g_PS2glContext.iBufCount * sizeof(*pBuf);
             if (uiMaxVifDmaBufLength - (g_PS2glContext.pVIFIBufTail - g_PS2glContext.pVIFInBuf) - 1 < iBufSize)
             {
                 impPS2glFlush();
             }
-            iTbufOffset = iBufSize - 1 - (g_PS2glContext.iBufCount + 1) - g_PS2glContext.iBufCount;
+            n = g_PS2glContext.iBufCount;
+            iTbufOffset = iBufSize - 1 - (n + 1) - n;
             memcpy(g_PS2glContext.pVIFIBufTail, g_PS2glContext.pVIFIBufTail - iBufSize, iBufSize * sizeof(*pBuf));
             memcpy(g_PS2glContext.pVIFIBufTail + iTbufOffset, pTBufSend_b, cbPartSize);
-            memcpy(&g_PS2glContext.pVIFIBufTail[iTbufOffset + g_PS2glContext.iBufCount + 1], pCBufSend_b, cbPartSize);
+            memcpy(&g_PS2glContext.pVIFIBufTail[iTbufOffset + n + 1], pCBufSend_b, cbPartSize);
             g_PS2glContext.pVIFIBufTail += iBufSize;
             ((int*)(g_PS2glContext.pVIFIBufTail - (g_PS2glContext.iBufCount * 4 + 5)))[3] = (unsigned char)(((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0) | 0x10);
         }
@@ -3647,15 +3650,20 @@ void PS2glVIFSendBuffer(unsigned char bEOP)
         g_PS2glContext.pVIFIBufTail += g_PS2glContext.pVU1_DMA_buf1 - g_PS2glContext.pVU1_DMA_buf0;
         if (g_PS2glContext.nTextureEnableBits & 0x200)
         {
+            unsigned int cbPartSize;
+            int iTbufOffset;
+            int n;
             cbPartSize = g_PS2glContext.iBufCount * sizeof(*pBuf);
             if (uiMaxVifDmaBufLength - (g_PS2glContext.pVIFIBufTail - g_PS2glContext.pVIFInBuf) - 1 < iBufSize)
             {
                 impPS2glFlush();
             }
-            iTbufOffset = iBufSize - 1 - g_PS2glContext.iBufCount * 2;
+            n = g_PS2glContext.iBufCount;
+            iTbufOffset = n * 2;
+            iTbufOffset = iBufSize - 1 - iTbufOffset;
             memcpy(g_PS2glContext.pVIFIBufTail, g_PS2glContext.pVIFIBufTail - iBufSize, iBufSize * sizeof(*pBuf));
             memcpy(g_PS2glContext.pVIFIBufTail + iTbufOffset, pTBufSend_b, cbPartSize);
-            memcpy(&g_PS2glContext.pVIFIBufTail[iTbufOffset + g_PS2glContext.iBufCount], pCBufSend_b, cbPartSize);
+            memcpy(&g_PS2glContext.pVIFIBufTail[iTbufOffset + n], pCBufSend_b, cbPartSize);
             ((int*)g_PS2glContext.pVIFIBufTail[1])[3] = (unsigned char)(((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0) | 0x10);
             g_PS2glContext.pVIFIBufTail += iBufSize;
         }
@@ -3665,18 +3673,18 @@ void PS2glVIFSendBuffer(unsigned char bEOP)
         switch (g_PS2glContext.eBeginMode)
         {
         case 5:
-            *(__int128*)g_PS2glContext.pVBuf[0] = *(__int128*)pVBufSend[g_PS2glContext.iBufCount - 2];
-            *(__int128*)g_PS2glContext.pNBuf[0] = *(__int128*)pNBufSend[g_PS2glContext.iBufCount - 2];
-            *(__int128*)g_PS2glContext.pTBuf[0] = *(__int128*)pTBufSend[g_PS2glContext.iBufCount - 2];
-            *(__int128*)g_PS2glContext.pCBuf[0] = *(__int128*)pCBufSend[g_PS2glContext.iBufCount - 2];
-            *(__int128*)g_PS2glContext.pTBuf_b[0] = *(__int128*)pTBufSend_b[g_PS2glContext.iBufCount - 2];
-            *(__int128*)g_PS2glContext.pCBuf_b[0] = *(__int128*)pCBufSend_b[g_PS2glContext.iBufCount - 2];
-            *(__int128*)g_PS2glContext.pVBuf[1] = *(__int128*)pVBufSend[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pNBuf[1] = *(__int128*)pNBufSend[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pTBuf[1] = *(__int128*)pTBufSend[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pCBuf[1] = *(__int128*)pCBufSend[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pTBuf_b[1] = *(__int128*)pTBufSend_b[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pCBuf_b[1] = *(__int128*)pCBufSend_b[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pVBuf[0] = *(tag_stVectorBlock*)pVBufSend[g_PS2glContext.iBufCount - 2];
+            *(tag_stVectorBlock*)g_PS2glContext.pNBuf[0] = *(tag_stVectorBlock*)pNBufSend[g_PS2glContext.iBufCount - 2];
+            *(tag_stVectorBlock*)g_PS2glContext.pTBuf[0] = *(tag_stVectorBlock*)pTBufSend[g_PS2glContext.iBufCount - 2];
+            *(tag_stVectorBlock*)g_PS2glContext.pCBuf[0] = *(tag_stVectorBlock*)pCBufSend[g_PS2glContext.iBufCount - 2];
+            *(tag_stVectorBlock*)g_PS2glContext.pTBuf_b[0] = *(tag_stVectorBlock*)pTBufSend_b[g_PS2glContext.iBufCount - 2];
+            *(tag_stVectorBlock*)g_PS2glContext.pCBuf_b[0] = *(tag_stVectorBlock*)pCBufSend_b[g_PS2glContext.iBufCount - 2];
+            *(tag_stVectorBlock*)g_PS2glContext.pVBuf[1] = *(tag_stVectorBlock*)pVBufSend[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pNBuf[1] = *(tag_stVectorBlock*)pNBufSend[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pTBuf[1] = *(tag_stVectorBlock*)pTBufSend[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pCBuf[1] = *(tag_stVectorBlock*)pCBufSend[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pTBuf_b[1] = *(tag_stVectorBlock*)pTBufSend_b[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pCBuf_b[1] = *(tag_stVectorBlock*)pCBufSend_b[g_PS2glContext.iBufCount - 1];
             g_PS2glContext.pVBuf += 2;
             g_PS2glContext.pNBuf += 2;
             g_PS2glContext.pTBuf += 2;
@@ -3686,18 +3694,18 @@ void PS2glVIFSendBuffer(unsigned char bEOP)
             g_PS2glContext.iBufCount = 2;
             break;
         case 6:
-            *(__int128*)g_PS2glContext.pVBuf[0] = *(__int128*)pVBufSend[0];
-            *(__int128*)g_PS2glContext.pNBuf[0] = *(__int128*)pNBufSend[0];
-            *(__int128*)g_PS2glContext.pTBuf[0] = *(__int128*)pTBufSend[0];
-            *(__int128*)g_PS2glContext.pCBuf[0] = *(__int128*)pCBufSend[0];
-            *(__int128*)g_PS2glContext.pTBuf_b[0] = *(__int128*)pTBufSend_b[0];
-            *(__int128*)g_PS2glContext.pCBuf_b[0] = *(__int128*)pCBufSend_b[0];
-            *(__int128*)g_PS2glContext.pVBuf[1] = *(__int128*)pVBufSend[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pNBuf[1] = *(__int128*)pNBufSend[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pTBuf[1] = *(__int128*)pTBufSend[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pCBuf[1] = *(__int128*)pCBufSend[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pTBuf_b[1] = *(__int128*)pTBufSend_b[g_PS2glContext.iBufCount - 1];
-            *(__int128*)g_PS2glContext.pCBuf_b[1] = *(__int128*)pCBufSend_b[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pVBuf[0] = *(tag_stVectorBlock*)pVBufSend[0];
+            *(tag_stVectorBlock*)g_PS2glContext.pNBuf[0] = *(tag_stVectorBlock*)pNBufSend[0];
+            *(tag_stVectorBlock*)g_PS2glContext.pTBuf[0] = *(tag_stVectorBlock*)pTBufSend[0];
+            *(tag_stVectorBlock*)g_PS2glContext.pCBuf[0] = *(tag_stVectorBlock*)pCBufSend[0];
+            *(tag_stVectorBlock*)g_PS2glContext.pTBuf_b[0] = *(tag_stVectorBlock*)pTBufSend_b[0];
+            *(tag_stVectorBlock*)g_PS2glContext.pCBuf_b[0] = *(tag_stVectorBlock*)pCBufSend_b[0];
+            *(tag_stVectorBlock*)g_PS2glContext.pVBuf[1] = *(tag_stVectorBlock*)pVBufSend[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pNBuf[1] = *(tag_stVectorBlock*)pNBufSend[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pTBuf[1] = *(tag_stVectorBlock*)pTBufSend[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pCBuf[1] = *(tag_stVectorBlock*)pCBufSend[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pTBuf_b[1] = *(tag_stVectorBlock*)pTBufSend_b[g_PS2glContext.iBufCount - 1];
+            *(tag_stVectorBlock*)g_PS2glContext.pCBuf_b[1] = *(tag_stVectorBlock*)pCBufSend_b[g_PS2glContext.iBufCount - 1];
             g_PS2glContext.pVBuf += 2;
             g_PS2glContext.pNBuf += 2;
             g_PS2glContext.pTBuf += 2;

@@ -1355,7 +1355,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVer
                         if (*p_NbOfObjectsFound < 50)
                         {
                             /* Byte-address form: retail keeps &a_lTempHandleOnResult[0] and a byte offset in separate registers. */
-                            a_lHandleOnResult[*p_NbOfObjectsFound] = *(int*)((int)a_lTempHandleOnResult + i * 4);
+                            a_lHandleOnResult[*p_NbOfObjectsFound] = a_lTempHandleOnResult[i];
                             (*p_NbOfObjectsFound)++;
                         }
                         else

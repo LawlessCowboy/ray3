@@ -89,6 +89,8 @@ viBufPutTs 3.0.3-pad7b-unfold
 GLI_vProcessBigRain 3.0.3-pad7b
 # GliGlou/Drivers/PS2GL/Src/u_SDL.cpp (3.0.1): GLI_c_DrawActorInstance converts float to unsigned inline in retail; 3.0.1 calls fptoui (3664/3860). Matches 3860/3860 under pad7b. User-approved 2026-12-03.
 GLI_c_DrawActorInstance 3.0.3-pad7b
+# GliGlou/Drivers/PS2GL/Src/u_SDL.cpp (3.0.1): GT3_DisplayAllReflections converts float to unsigned inline in retail; 3.0.1 calls fptoui (3076/3188). Matches 3188/3188 relocs 268/268 under pad7b. User-approved 2026-12-17.
+GT3_DisplayAllReflections 3.0.3-pad7b
 # PS2GL/Src/PS2GL/PS2GSPackage.c (library 3.0): GsUpdateRegisters reads *(unsigned long*)&g_gsContext.member with the offset folded into %lo; 3.0 emits addiu + ld 0(r) (4964/4756). Matches 4756/4756 under pad7b. User-approved 2026-12-04.
 GsUpdateRegisters 3.0.3-pad7b
 # COL/Inters.c (3.0.1): INT_fn_bIntersectSegmentWithBox reloads the global array element address for each word of the normal copy; 3.0.1 keeps it in a register (1824/1728). Matches 1728/1728 under pad7b. User-approved 2026-12-05.
@@ -117,3 +119,11 @@ GLIPS2_vProcessWater2DEffectOLD 3.0.3-pad7b
 fn_xIntersectSegmentWithRepositioningSuperObject 3.0.3-pad7b
 # PS2glMotionBlur (user-approved 2026-12-16): matches only under 3.0.3-pad7b with the inline PS2glMotionBlurQuad(float) source; the other 11 functions in PS2GL_BufferControl.c stay on library 3.0.1.
 PS2glMotionBlur 3.0.3-pad7b
+# user-approved 2026-12-17: each matches only under the named build; the other functions in their units keep the unit compiler.
+GLI_CalculateBoundingBoxForElement 3.0.3-pad7b-unfold
+fn_fDrawAChar 3.0.3-pad7b-unfold
+PS2glInternalDrawArrays 3.0.3-pad7b-unfold
+AE_Filter_Glow 3.0.3-pad7b
+GLIPS2_vProcessMatrixDeformations 3.0.3-pad7b
+GLI_vProcessFilters 3.0.3-pad7b
+AE_Filter_AutoGlow 3.0.3-pad7b

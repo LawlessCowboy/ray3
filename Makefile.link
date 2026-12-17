@@ -1,0 +1,30 @@
+# Link the finished translation units into a byte-exact copy of the retail ELF.
+#
+#   make link          compile (cached) and link every DONE unit
+#                      -> build/link/SLKA_250.78, build/link/link-map.json
+#   make verify-link   link, then compare build/link/SLKA_250.78 with SLKA_250.78
+#                      section by section (exit 1 on any difference)
+#   make link-strict   link writing every placed section, also data that does
+#                      not match yet, then verify: shows the real differences
+#   make link-report   per-unit status, non-reproduced sections and data
+#
+# Compiler selection and flags come from tools/match.py (the same objects
+# check uses, cached under build/match/objects).  See docs/linking.md.
+
+LINK_TOOL := python3 $(TOOLS_DIR)/link_build.py
+LINK_JOBS ?= 4
+
+.PHONY: link verify-link link-strict link-report
+
+link:
+	$(LINK_TOOL) build --jobs $(LINK_JOBS)
+
+verify-link: link
+	$(LINK_TOOL) verify
+
+link-strict:
+	$(LINK_TOOL) build --jobs $(LINK_JOBS) --strict
+	-$(LINK_TOOL) verify
+
+link-report: link
+	$(LINK_TOOL) verify --units --verbose

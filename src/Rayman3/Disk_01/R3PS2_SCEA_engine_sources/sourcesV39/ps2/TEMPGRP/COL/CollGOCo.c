@@ -381,6 +381,37 @@ void COL_fn_vGetCollidedEgde(int Ind, MTH3D_tdstVector_* _pV1, MTH3D_tdstVector_
 }
 }
 
+inline float MTH_xAbs(float _xValue)
+{
+    MTH_ABS_IN_PLACE(_xValue);
+    return _xValue;
+}
+
+#define MTH_M_bEqualWithEpsilon(A, B, EPS) (MTH_xAbs((A) - (B)) < (EPS))
+#define M_bIsVectorsEqualWithEpsilon(VectA, VectB, Eps) \
+        (MTH_M_bEqualWithEpsilon((VectA)->xX, (VectB)->xX, Eps) && \
+         MTH_M_bEqualWithEpsilon((VectA)->xY, (VectB)->xY, Eps) && \
+         MTH_M_bEqualWithEpsilon((VectA)->xZ, (VectB)->xZ, Eps))
+
+inline void COL_fn_vShiftCollidedEdges(int Ind)
+{
+    int j;
+    for (j = 0; j < g_NbCollidedEdges; j++) if (g_aCollidedEdges[j].Ind >= Ind) g_aCollidedEdges[j].Ind++;
+}
+
+inline void COL_fn_vAddCollidedEdge(int Ind)
+{
+    if (g_NbCollidedEdges < 50)
+    {
+        MTH3D_M_vCopyVector(&g_aCollidedEdges[g_NbCollidedEdges].A, g_pstGV->p_stVertex1);
+        g_aCollidedEdges[g_NbCollidedEdges].B.xX = g_pstGV->p_stVertex1->xX + g_pstGV->stEdgeVector.xX;
+        g_aCollidedEdges[g_NbCollidedEdges].B.xY = g_pstGV->p_stVertex1->xY + g_pstGV->stEdgeVector.xY;
+        g_aCollidedEdges[g_NbCollidedEdges].B.xZ = g_pstGV->p_stVertex1->xZ + g_pstGV->stEdgeVector.xZ;
+        g_aCollidedEdges[g_NbCollidedEdges].Ind = Ind;
+        g_NbCollidedEdges++;
+    }
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGOCo.c lines 120–267 */
 /* addr: 0x0024d2e0  size: 1728 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -451,173 +482,88 @@ void COL_fn_vGetCollidedEgde(int Ind, MTH3D_tdstVector_* _pV1, MTH3D_tdstVector_
  */
 void COL_fn_vAddInStaticCollisionTable(float _xT, MTH3D_tdstVector_* _p_stTranslation, MTH3D_tdstVector_* _p_stHit, MTH3D_tdstVector_* _p_stNormal, GMT_tdstGameMaterial_* _hDynMat, GMT_tdstGameMaterial_* _hStatMat, short _xDynamicGeomEntity, short _xStaticGeomEntity, void* _p_vParameter1, short _sParameter2, MTH3D_tdstVector_* _p_stMovement, float _xSphereRadius, MTH3D_tdstVector_* _p_stEndPosition)
 {
-    long lStaticGeomEntity;
-    GMT_tdstCollideMaterial_* hCollideMaterial;
-    COL_tdstCollisionCase_* p_stCollisionCase;
-    COL_tdstCollisionCase_* end;
-    float xDiff;
     int i;
-    int iCase;
+    COL_tdstCollisionCase_* p_stCollisionCase;
+    GMT_tdstCollideMaterial_* hCollideMaterial;
 
     hCollideMaterial = GMT_fn_hGetCollideMaterial(_hDynMat);
-    while (1)
+
+    if ((hCollideMaterial != (GMT_tdstCollideMaterial_*) -1) && (GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial) & (1 << 3)))
     {
-        if (hCollideMaterial == (GMT_tdstCollideMaterial_*) -1)
-        {
-            break;
-        }
-        if (!(GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial) & 8))
-        {
-            break;
-        }
         hCollideMaterial = GMT_fn_hGetCollideMaterial(_hStatMat);
-        if (hCollideMaterial == (GMT_tdstCollideMaterial_*) -1)
-        {
+        if ((hCollideMaterial == (GMT_tdstCollideMaterial_*) -1) || ((GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial) & 4) != 4))
             return;
-        }
-        if ((GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial) & 4) == 4)
-        {
-            break;
-        }
-        return;
     }
 
-    lStaticGeomEntity = _xStaticGeomEntity;
-    if ((lStaticGeomEntity == 7) || (lStaticGeomEntity == 8))
+    if (_xStaticGeomEntity == 7 || _xStaticGeomEntity == 8)
     {
         p_stCollisionCase = COL_g_stCollisionCaseReal;
-        i = 0;
-        while (i < COL_g_lNbElementsInTable)
+
+        for (i = 0; i < COL_g_lNbElementsInTable; i++)
         {
-            if ((p_stCollisionCase->xStaticGeomEntity == lStaticGeomEntity) && (p_stCollisionCase->p_vParameter1 == (int)_p_vParameter1))
             {
-                xDiff = p_stCollisionCase->xCollisionTime - _xT;
-                MTH_ABS_IN_PLACE(xDiff);
-                if (xDiff < 0.001f)
+                if (p_stCollisionCase->xStaticGeomEntity == _xStaticGeomEntity &&
+                    p_stCollisionCase->p_vParameter1 == (int)_p_vParameter1 &&
+                    MTH_M_bEqualWithEpsilon(p_stCollisionCase->xCollisionTime, _xT, 0.001f) &&
+                    M_bIsVectorsEqualWithEpsilon(&p_stCollisionCase->stCollisionPoint, _p_stHit, 0.005f) &&
+                    M_bIsVectorsEqualWithEpsilon(&p_stCollisionCase->stCollisionNormal, _p_stNormal, 0.005f))
                 {
-                    xDiff = p_stCollisionCase->stCollisionPoint.xX - _p_stHit->xX;
-                    MTH_ABS_IN_PLACE(xDiff);
-                    if (xDiff < 0.005f)
-                    {
-                        xDiff = p_stCollisionCase->stCollisionPoint.xY - _p_stHit->xY;
-                        MTH_ABS_IN_PLACE(xDiff);
-                        if (xDiff < 0.005f)
-                        {
-                            xDiff = p_stCollisionCase->stCollisionPoint.xZ - _p_stHit->xZ;
-                            MTH_ABS_IN_PLACE(xDiff);
-                            if (xDiff < 0.005f)
-                            {
-                                xDiff = p_stCollisionCase->stCollisionNormal.xX - _p_stNormal->xX;
-                                MTH_ABS_IN_PLACE(xDiff);
-                                if (xDiff < 0.005f)
-                                {
-                                    xDiff = p_stCollisionCase->stCollisionNormal.xY - _p_stNormal->xY;
-                                    MTH_ABS_IN_PLACE(xDiff);
-                                    if (xDiff < 0.005f)
-                                    {
-                                        xDiff = p_stCollisionCase->stCollisionNormal.xZ - _p_stNormal->xZ;
-                                        MTH_ABS_IN_PLACE(xDiff);
-                                        if (xDiff < 0.005f)
-                                        {
-                                            p_stCollisionCase->sParameter2 |= 2;
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    p_stCollisionCase->sParameter2 |= 2;
+                    return;
                 }
             }
+
             p_stCollisionCase++;
-            i++;
         }
     }
 
+    p_stCollisionCase = COL_g_stCollisionCaseReal;
+
+    for (i = 0; i < COL_g_lNbElementsInTable; i++)
     {
-        p_stCollisionCase = COL_g_stCollisionCaseReal;
-        iCase = 0;
-        while (iCase < COL_g_lNbElementsInTable)
+        if (MTH_M_bEqualWithEpsilon(_xT, p_stCollisionCase->xCollisionTime, 0.0001f))
         {
-            xDiff = _xT - p_stCollisionCase->xCollisionTime;
-            MTH_ABS_IN_PLACE(xDiff);
-            if (xDiff < 0.0001f)
+            if (_p_stNormal->xX < p_stCollisionCase->stCollisionNormal.xX)
             {
-                if (_p_stNormal->xX < p_stCollisionCase->stCollisionNormal.xX)
-                {
-                    int iNumberOfElementToCopy;
-                    COL_tdstCollisionCase_* pNext;
+                int iNumberOfElementToCopy = 0;
+                COL_tdstCollisionCase_* p = p_stCollisionCase;
+                COL_tdstCollisionCase_* end = COL_g_stCollisionCaseReal + COL_g_lNbElementsInTable;
 
-                    end = COL_g_stCollisionCaseReal + COL_g_lNbElementsInTable;
-                    iNumberOfElementToCopy = 0;
-                    pNext = p_stCollisionCase;
-                    while (pNext < end)
-                    {
-                        pNext++;
-                        iNumberOfElementToCopy++;
-                    }
-                    if (pNext == &COL_g_stCollisionCase[76])
-                    {
-                        iNumberOfElementToCopy--;
-                    }
-                    if (iNumberOfElementToCopy != 0)
-                    {
-                        memmove(p_stCollisionCase + 1, p_stCollisionCase, iNumberOfElementToCopy * sizeof(COL_tdstCollisionCase_));
-                        for (i = 0; i < g_NbCollidedEdges; i++)
-                        {
-                            if (g_aCollidedEdges[i].Ind < iCase)
-                            {
-                                continue;
-                            }
-                            g_aCollidedEdges[i].Ind++;
-                        }
-                    }
-                    break;
-                }
-            }
-            else
-            {
-                if (_xT < _p_stNormal->xX)
-                {
-                    int iNumberOfElementToCopy;
-                    COL_tdstCollisionCase_* pNext;
+                while (p++ < end) iNumberOfElementToCopy++;
+                if (p == (COL_g_stCollisionCase + (75 + 1))) iNumberOfElementToCopy--;
 
-                    end = COL_g_stCollisionCaseReal + COL_g_lNbElementsInTable;
-                    iNumberOfElementToCopy = 0;
-                    pNext = p_stCollisionCase;
-                    while (pNext < end)
-                    {
-                        pNext++;
-                        iNumberOfElementToCopy++;
-                    }
-                    if (pNext == &COL_g_stCollisionCase[76])
-                    {
-                        iNumberOfElementToCopy--;
-                    }
-                    if (iNumberOfElementToCopy != 0)
-                    {
-                        memmove(p_stCollisionCase + 1, p_stCollisionCase, iNumberOfElementToCopy * sizeof(COL_tdstCollisionCase_));
-                        for (i = 0; i < g_NbCollidedEdges; i++)
-                        {
-                            if (g_aCollidedEdges[i].Ind < iCase)
-                            {
-                                continue;
-                            }
-                            g_aCollidedEdges[i].Ind++;
-                        }
-                    }
-                    break;
+                if (iNumberOfElementToCopy)
+                {
+                    memmove(p_stCollisionCase + 1, p_stCollisionCase, iNumberOfElementToCopy * sizeof(COL_g_stCollisionCase[0]));
+                    COL_fn_vShiftCollidedEdges(i);
                 }
+
+                break;
             }
-            p_stCollisionCase++;
-            iCase++;
         }
+        else
+        {
+            if (_xT < p_stCollisionCase->xCollisionTime)
+            {
+                int iNumberOfElementToCopy = 0;
+                COL_tdstCollisionCase_* p = p_stCollisionCase;
+                COL_tdstCollisionCase_* end = COL_g_stCollisionCaseReal + COL_g_lNbElementsInTable;
+
+                while (p++ < end) iNumberOfElementToCopy++;
+                if (p == (COL_g_stCollisionCase + (75 + 1))) iNumberOfElementToCopy--;
+
+                if (iNumberOfElementToCopy)
+                {
+                    memmove(p_stCollisionCase + 1, p_stCollisionCase, iNumberOfElementToCopy * sizeof(COL_g_stCollisionCase[0]));
+                    COL_fn_vShiftCollidedEdges(i);
+                }
+                break;
+            }
+        }
+        p_stCollisionCase++;
     }
 
-    if (iCase == COL_g_lMaxNumberOfCollisions)
-    {
-        return;
-    }
+    if (i == COL_g_lMaxNumberOfCollisions) return;
 
     p_stCollisionCase->xCollisionTime = _xT;
     MTH3D_M_vCopyVector(&p_stCollisionCase->stTranslation, _p_stTranslation);
@@ -634,24 +580,10 @@ void COL_fn_vAddInStaticCollisionTable(float _xT, MTH3D_tdstVector_* _p_stTransl
     p_stCollisionCase->sParameter2 = _sParameter2;
 
     if (COL_g_lNbElementsInTable == COL_g_lMaxNumberOfCollisions)
-    {
         return;
-    }
-    COL_g_lNbElementsInTable++;
+    else
+        COL_g_lNbElementsInTable++;
 
-    if ((lStaticGeomEntity == 7) || (lStaticGeomEntity == 8))
-    {
-        int iIndex;
-
-        iIndex = (int)((char*)p_stCollisionCase - (char*)COL_g_stCollisionCaseReal) / (int)sizeof(COL_tdstCollisionCase_);
-        if (g_NbCollidedEdges < 50)
-        {
-            MTH3D_M_vCopyVector(&g_aCollidedEdges[g_NbCollidedEdges].A, g_pstGV->p_stVertex1);
-            g_aCollidedEdges[g_NbCollidedEdges].B.xX = g_pstGV->p_stVertex1->xX + g_pstGV->stEdgeVector.xX;
-            g_aCollidedEdges[g_NbCollidedEdges].B.xY = g_pstGV->p_stVertex1->xY + g_pstGV->stEdgeVector.xY;
-            g_aCollidedEdges[g_NbCollidedEdges].B.xZ = g_pstGV->p_stVertex1->xZ + g_pstGV->stEdgeVector.xZ;
-            g_aCollidedEdges[g_NbCollidedEdges].Ind = iIndex;
-            g_NbCollidedEdges++;
-        }
-    }
+    if (_xStaticGeomEntity == 7 || _xStaticGeomEntity == 8)
+        COL_fn_vAddCollidedEdge(p_stCollisionCase - COL_g_stCollisionCaseReal);
 }

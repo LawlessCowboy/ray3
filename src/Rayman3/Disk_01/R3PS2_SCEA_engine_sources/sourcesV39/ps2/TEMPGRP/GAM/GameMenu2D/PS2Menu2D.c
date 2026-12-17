@@ -456,7 +456,6 @@ void PS2M2D_vReinitMenuTextures(void)
 int PS2M2D_vCheckMaterialInCache(GLI_tdstMaterial_* pMaterial)
 {
     unsigned int i;
-    unsigned int j;
     unsigned int MinIndex;
 
     i = 1;
@@ -468,22 +467,22 @@ int PS2M2D_vCheckMaterialInCache(GLI_tdstMaterial_* pMaterial)
             g_MenuTextureCache[i].UsedTime = gs_ulTextureCacheFrameNumber;
             return 0;
         }
-        MinIndex = 1;
-        for (; MinIndex < 16 && g_MenuTextureCache[MinIndex].pAssociatedMaterial != NULL; MinIndex++) ;
-        if (MinIndex == 16)
+        i = 1;
+        for (; i < 16 && g_MenuTextureCache[i].pAssociatedMaterial != NULL; i++) ;
+        if (i == 16)
         {
             MinIndex = 1;
-            for (j = 2; j < 16; j++)
+            for (i = 2; i < 16; i++)
             {
-                if (g_MenuTextureCache[j].UsedTime < g_MenuTextureCache[MinIndex].UsedTime)
-                    MinIndex = j;
+                if (g_MenuTextureCache[i].UsedTime < g_MenuTextureCache[MinIndex].UsedTime) MinIndex = i;
             }
+            i = MinIndex;
         }
-        g_MenuTextureCache[MinIndex].pAssociatedMaterial = pMaterial;
-        g_MenuTextureCache[MinIndex].UsedTime = gs_ulTextureCacheFrameNumber;
-        GLI_vReloadMenuTextureData(pMaterial, (void*)g_MenuTextureCache[MinIndex].pDataAddress,
-                                   g_MenuTextureCache[MinIndex].TextureName,
-                                   g_MenuTextureCache[MinIndex].MaxSize);
+        g_MenuTextureCache[i].pAssociatedMaterial = pMaterial;
+        g_MenuTextureCache[i].UsedTime = gs_ulTextureCacheFrameNumber;
+        GLI_vReloadMenuTextureData(pMaterial, (void*)g_MenuTextureCache[i].pDataAddress,
+                                   g_MenuTextureCache[i].TextureName,
+                                   g_MenuTextureCache[i].MaxSize);
         return 1;
     }
 }

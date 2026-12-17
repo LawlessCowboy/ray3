@@ -412,52 +412,7 @@ inline float MTH_xAbs(float _xValue)
     asm { abs.s xResult, _xValue }
     return xResult;
 }
-#define MTH_SQR3_TO(_result, _x, _y, _z) \
-    asm { mula.s _x, _x } \
-    asm { madda.s _y, _y } \
-    asm { madd.s _result, _z, _z }
-#define MTH3D_M_vDotProduct(_result, _ax, _ay, _az, _bx, _by, _bz) \
-    asm { mula.s _ax, _bx } \
-    asm { madda.s _ay, _by } \
-    asm { madd.s _result, _az, _bz }
-#define MTH_EPSILON_TO(_result) \
-    do { \
-        unsigned long _mthBits; \
-        asm { lui _mthBits, 0x3A83 } \
-        asm { ori _mthBits, _mthBits, 0x126F } \
-        asm { mtc1 _mthBits, _result } \
-    } while (0)
 #define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
-/* Null vector test: the x component is kept in _value, the result is a byte flag. */
-#define MTH3D_M_bIsNullVectorWithEps(_p, _value, _eps, _bResult) \
-    { \
-        int _bTest; \
-        float _xAbs; \
-        (_bResult) = 0; \
-        _value = (_p)->xX; \
-        MTH_EPSILON_TO(_eps); \
-        _bTest = 1; \
-        _xAbs = MTH_xAbs(_value); \
-        if (!(_xAbs < _eps)) { _bTest = 0; } \
-        if (_bTest != 0) \
-        { \
-            _bTest = 1; \
-            MTH_EPSILON_TO(_eps); \
-            _xAbs = (_p)->xY; \
-            _xAbs = MTH_xAbs(_xAbs); \
-            if (!(_xAbs < _eps)) { _bTest = 0; } \
-        } \
-        _bTest = (_bTest != 0); \
-        if (_bTest != 0) \
-        { \
-            _bTest = 1; \
-            MTH_EPSILON_TO(_eps); \
-            _xAbs = (_p)->xZ; \
-            _xAbs = MTH_xAbs(_xAbs); \
-            if (!(_xAbs < _eps)) { _bTest = 0; } \
-            (_bResult) = (unsigned char)_bTest; \
-        } \
-    }
 
 inline float MTH_xSqrt(float _xValue)
 {
@@ -696,6 +651,45 @@ void DNM_fn_vDynamicsCopyClone(DNM_stDynamics* _p_stDst, DNM_stDynamics* _p_stSr
     }
 }
 
+inline unsigned char MEC_fn_bIsNullVector(MTH3D_tdstVector_* p_stVector)
+{
+    return (unsigned char)((MTH_xAbs(p_stVector->xX) < 0.001f) && (MTH_xAbs(p_stVector->xY) < 0.001f) && (MTH_xAbs(p_stVector->xZ) < 0.001f));
+}
+inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
+{
+    float xSqr;
+    float xNorm;
+    asm { mula.s xX, xX }
+    asm { madda.s xY, xY }
+    asm { madd.s xSqr, xZ, xZ }
+    asm { sqrt.s xNorm, xSqr }
+    return xNorm;
+}
+inline float MTH3D_M_xDot3(float xAX, float xBX, float xAY, float xBY, float xAZ, float xBZ)
+{
+    float xDot;
+    asm { mula.s xAX, xBX }
+    asm { madda.s xAY, xBY }
+    asm { madd.s xDot, xAZ, xBZ }
+    return xDot;
+}
+#define MTH3D_M_xDotProductVector(VectA, VectB) MTH3D_M_xDot3((VectA)->xX, (VectB)->xX, (VectA)->xY, (VectB)->xY, (VectA)->xZ, (VectB)->xZ)
+#define MTH3D_M_vNormalizeVector(VectDest, VectA) \
+    { \
+        register float xNorm; \
+        if ((VectDest) != (VectA)) MTH3D_M_vCopyVector(VectDest, VectA); \
+        xNorm = MTH3D_M_xNorm3((VectDest)->xX, (VectDest)->xY, (VectDest)->xZ); \
+        if (xNorm != 0.0f) \
+        { \
+            xNorm = 1.0f / xNorm; \
+            (VectDest)->xX = xNorm * (VectDest)->xX; \
+            (VectDest)->xY = xNorm * (VectDest)->xY; \
+            (VectDest)->xZ = xNorm * (VectDest)->xZ; \
+        } \
+    }
+
+#define CAM_M_vCopyVectorWords(_d, _s) { ((unsigned int*)(_d))[0] = ((unsigned int*)(_s))[0]; ((unsigned int*)(_d))[1] = ((unsigned int*)(_s))[1]; ((unsigned int*)(_d))[2] = ((unsigned int*)(_s))[2]; }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMDynam.c lines 66–100 */
 /* addr: 0x00301b90  size: 776 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -726,73 +720,31 @@ void DNM_fn_vDynamicsCopyClone(DNM_stDynamics* _p_stDst, DNM_stDynamics* _p_stSr
  */
 float CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVector_* _p_stAxisZ)
 {
-    float xNorm;
-    float xAngle;
+    MTH3D_tdstVector_ stVect1, stVect2, stAxisZ;
     MTH_stRotation stRotation;
-    MTH3D_tdstVector_ stVect1;
-    MTH3D_tdstVector_ stVect2;
-    MTH3D_tdstVector_ stAxisZ;
-    float xValue;
-    float xZValue;
-    float xEpsilon;
-    unsigned char bIsNull;
+    float xAngle;
 
-    ((CAM_tduVectorCopy_*)&stVect1)->auWords[0] = *(int*)&_p_stOrgVector->xX; ((CAM_tduVectorCopy_*)&stVect1)->auWords[1] = *(int*)&_p_stOrgVector->xY; ((CAM_tduVectorCopy_*)&stVect1)->auWords[2] = *(int*)&_p_stOrgVector->xZ;
-    ((CAM_tduVectorCopy_*)&stVect2)->auWords[0] = *(int*)&_p_stDestVector->xX; ((CAM_tduVectorCopy_*)&stVect2)->auWords[1] = *(int*)&_p_stDestVector->xY; ((CAM_tduVectorCopy_*)&stVect2)->auWords[2] = *(int*)&_p_stDestVector->xZ;
-    ((CAM_tduVectorCopy_*)&stAxisZ)->auWords[0] = *(int*)&_p_stAxisZ->xX; ((CAM_tduVectorCopy_*)&stAxisZ)->auWords[1] = *(int*)&_p_stAxisZ->xY; ((CAM_tduVectorCopy_*)&stAxisZ)->auWords[2] = *(int*)&_p_stAxisZ->xZ;
+    CAM_M_vCopyVectorWords(&stVect1, _p_stOrgVector);
+    CAM_M_vCopyVectorWords(&stVect2, _p_stDestVector);
+    CAM_M_vCopyVectorWords(&stAxisZ, _p_stAxisZ);
 
     MTH_fn_vVectorPlaneProjection(&stVect1, &stVect1, &stAxisZ, &stAxisZ);
-    MTH3D_M_bIsNullVectorWithEps(&stVect1, xValue, xEpsilon, bIsNull);
-    if (bIsNull == 0)
-    {
-        { float y1 = stVect1.xY; float z1 = stVect1.xZ; MTH_SQR3_TO(xNorm, xValue, y1, z1); }
-        xNorm = MTH_xSqrt(xNorm);
-        if (xNorm != 0.0f)
-        {
-            xZValue = 1.0f / xNorm;
-            stVect1.xX = xZValue * xValue;
-            stVect1.xY = xZValue * stVect1.xY;
-            stVect1.xZ = xZValue * stVect1.xZ;
-        }
-    }
-    else
-    {
-        return 0.0f;
-    }
 
-    MTH_fn_vVectorPlaneProjection(&stVect2, &stVect2, &stAxisZ, &stAxisZ);
-    MTH3D_M_bIsNullVectorWithEps(&stVect2, xValue, xEpsilon, bIsNull);
-    if (bIsNull == 0)
-    {
-        { float y2 = stVect2.xY; float z2 = stVect2.xZ; MTH_SQR3_TO(xNorm, xValue, y2, z2); }
-        xNorm = MTH_xSqrt(xNorm);
-        if (xNorm != 0.0f)
-        {
-            xZValue = 1.0f / xNorm;
-            stVect2.xX = xZValue * xValue;
-            stVect2.xY = xZValue * stVect2.xY;
-            stVect2.xZ = xZValue * stVect2.xZ;
-        }
-    }
+    if (!MEC_fn_bIsNullVector(&stVect1))
+    {   MTH3D_M_vNormalizeVector(&stVect1, &stVect1);}
     else
-    {
-        return 0.0f;
-    }
+    {   return 0.0f;}
+    MTH_fn_vVectorPlaneProjection(&stVect2, &stVect2, &stAxisZ, &stAxisZ);
+    if (!MEC_fn_bIsNullVector(&stVect2))
+    {   MTH3D_M_vNormalizeVector(&stVect2, &stVect2);}
+    else
+    {   return 0.0f;}
 
     MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVect1, &stVect2);
     xAngle = stRotation.m_xAngle;
-    {
-        float xRotX = stRotation.m_stAxis.xX;
-        float xRotY = stRotation.m_stAxis.xY;
-        float xRotZ = stRotation.m_stAxis.xZ;
-        float xAxisX = stAxisZ.xX;
-        float xAxisY = stAxisZ.xY;
-        float xAxisZ = stAxisZ.xZ;
-        MTH3D_M_vDotProduct(xNorm, xRotX, xRotY, xRotZ, xAxisX, xAxisY, xAxisZ);
-    }
-    if (xNorm < 0.0f)
-    {
+
+    if (MTH3D_M_xDotProductVector(&stRotation.m_stAxis, &stAxisZ) < 0.0f)
         xAngle = -xAngle;
-    }
+
     return xAngle;
 }

@@ -390,6 +390,15 @@ void* TBF_pReadLevelTRSBloc(char* LevelName)
     return Buffer;
 }
 
+/* GLI_vUpdateCharacterVAReal: retail is unrotated level-1 code (no CSE across
+ * calls, for loops entered through their test) that is still scheduled, so it
+ * is built with optimization_level 1 plus schedule on.  The index loop is a
+ * hand-written asm block (one line-map entry per instruction, 'add' not 'addu'). */
+#define GLI_M_WAIT_DMA(chcr) { int j = 0; int i; while (*(volatile unsigned int*)(chcr) & 0x100) { for (i = 0; i < 100; i++) { j += i; j &= 0x746; } } gs_keepit += j; }
+#define GLI_M_DMA_TO_SPR(src, dst, nb) { *(volatile unsigned int*)0x1000D410 = (unsigned int)(src) & Mask; *(volatile unsigned int*)0x1000D480 = (unsigned int)(dst) & 0x3FF0; *(volatile unsigned int*)0x1000D420 = ((int)((nb) * sizeof(MTH3D_tdstVector_)) + 15) >> 4; }
+
+static inline void GLI_vSyncAround(float (*p)[4]) { float (*q)[4] = p; SyncDCache(q - 1, q + 1); }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_texture.c lines 89–401 */
 /* addr: 0x002bdcd0  size: 1356 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -592,140 +601,225 @@ void* TBF_pReadLevelTRSBloc(char* LevelName)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 1
+#pragma schedule on
 void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stPoints, unsigned int NbPoints, unsigned int NbDestPoints)
 {
-    volatile unsigned int* puGs;
-    unsigned int  ulDest;
-    unsigned int  ulCheck;
-    unsigned int  ulCheck2;
-    unsigned int  ulFlag = 0;
-    unsigned int  ulNb;
-    unsigned int  ulRemaining;
-    unsigned int  ulRemainingSnap;
-    unsigned int  ulBuffer;
-    unsigned int  ulCount;
-    unsigned int  ulPacket;
-    unsigned int  ulOffset;
+    float* pV;
     unsigned short* pusIndex;
-    unsigned short  usCount;
-    unsigned short  usIndex;
+    unsigned int CurrentBuffer = 0;
+    unsigned int RemainingNbPointsNext;
+    unsigned int RemainingNbPoints;
+    unsigned int NbPointsToProcess;
+    char* pSprDest;
+    unsigned int NbPointsToTransfert;
+    char* pSprWork;
+    unsigned int NbPointsToProcessNext;
+    unsigned int ulFF;
+    unsigned int Mask;
+    unsigned int* p;
+    unsigned short* pusTable;
 
     *(volatile unsigned int*)0x1000E000 |= 2;
-    while ((*(volatile unsigned int*)0x1000D400 & 0x100) != 0) { for (ulNb = 0; ulNb < 0x64; ulNb++) { ulCheck = (ulCheck + ulNb) & 0x746; } }
-    gs_keepit += ulCheck;
-    while ((*(volatile unsigned int*)0x1000D000 & 0x100) != 0) { for (ulNb = 0; ulNb < 0x64; ulNb++) { ulCheck2 = (ulCheck2 + ulNb) & 0x746; } }
-    gs_keepit += ulCheck2;
-    SyncDCache((char*)p_stPoints - 0x60, (char*)p_stPoints + NbPoints * 12 + 0x60);
-    InvalidDCache((char*)p_stPoints - 0x60, (char*)p_stPoints + NbPoints * 12 + 0x60);
-    SyncDCache((char*)pDestPV - 0x10, (char*)pDestPV + 0x10);
-    SyncDCache((char*)pDestPV + NbDestPoints * 16 - 0x10, (char*)pDestPV + NbDestPoints * 16 + 0x10);
-    InvalidDCache((char*)pDestPV - 0x10, (char*)pDestPV + NbDestPoints * 16 + 0x10);
-    if (p_stEIT->pusIndexTable == NULL) {
+
+    GLI_M_WAIT_DMA(0x1000D400);
+    GLI_M_WAIT_DMA(0x1000D000);
+
+    SyncDCache(p_stPoints - 8, p_stPoints + NbPoints + 8);
+    InvalidDCache(p_stPoints - 8, p_stPoints + NbPoints + 8);
+    GLI_vSyncAround(pDestPV);
+    GLI_vSyncAround(pDestPV + NbDestPoints);
+    InvalidDCache(pDestPV - 1, pDestPV + NbDestPoints + 1);
+
+    pusTable = p_stEIT->pusIndexTable;
+    if (pusTable == NULL)
+    {
         printf("Ouch no index table!\n");
         return;
     }
-    pusIndex = p_stEIT->pusIndexTable + 2;
-    ulDest = ((unsigned int)pDestPV) | 0x30000000;
-    puGs = (volatile unsigned int*)0x70000000;
-    puGs[0] = 0xFFFFFFFF;
-    puGs[1] = 0xFFFFFFFF;
-    puGs[2] = 0xFFFFFFFF;
-    puGs[3] = 0;
-    puGs[4] = 0;
-    puGs[5] = 0;
-    puGs[6] = 0;
-    puGs[7] = 0x3F800000;
-    puGs[8] = 0;
-    puGs[9] = 0;
-    puGs[10] = 0;
-    puGs[11] = 0x8000;
-    ulBuffer = 0x70000200 + (ulFlag << 13);
-    ulNb = (NbPoints < 0x3C) ? NbPoints : 0x3C;
-    ulRemaining = NbPoints - ulNb;
-    *(volatile unsigned int*)0x1000E410 = ((unsigned int)p_stPoints) & 0xFFFFFFF0;
-    *(volatile unsigned int*)0x1000E480 = ulBuffer & 0x3FF0;
-    *(volatile unsigned int*)0x1000E420 = ((((ulNb + 3) & ~3) * 12) + 15) >> 4;
-    p_stPoints += ulNb * 12;
+
+    pusIndex = pusTable + 2;
+    pV = (float*)((unsigned int)pDestPV | 0x30000000);
+
+    p = (unsigned int*)0x70000000;
+    ulFF = 0xFFFFFFFF;
+    p[0] = ulFF;
+    p[1] = ulFF;
+    p[2] = ulFF;
+    p[3] = 0;
+
+    p[4] = 0;
+    p[5] = 0;
+    p[6] = 0;
+    p[7] = 0x3F800000;
+
+    p[8] = 0;
+    p[9] = 0;
+    p[10] = 0;
+    p[11] = 0x8000;
+
+    RemainingNbPointsNext = NbPoints;
+    pSprDest = (char*)0x70000200 + (CurrentBuffer << 13);
+    if (RemainingNbPointsNext < 60) NbPointsToProcessNext = RemainingNbPointsNext; else NbPointsToProcessNext = 60;
+    RemainingNbPointsNext -= NbPointsToProcessNext;
+    NbPointsToTransfert = (NbPointsToProcessNext + 3) & ~3;
+    Mask = 0x0FFFFFF0;
+    GLI_M_DMA_TO_SPR(p_stPoints, pSprDest, NbPointsToTransfert);
+    p_stPoints += NbPointsToProcessNext;
     *(volatile unsigned int*)0x1000D400 = 0x100;
-    do {
-        while ((*(volatile unsigned int*)0x1000D400 & 0x100) != 0) { for (ulNb = 0; ulNb < 0x64; ulNb++) { ulCheck2 = (ulCheck2 + ulNb) & 0x746; } }
-        gs_keepit += ulCheck2;
-        ulCount = ulNb;
-        ulRemainingSnap = ulRemaining;
-        ulPacket = ulBuffer;
-        ulFlag ^= 1;
-        if (ulRemaining != 0) {
-            ulBuffer = 0x70000200 + (ulFlag << 13);
-            ulNb = (ulRemaining < 0x3C) ? ulRemaining : 0x3C;
-            ulRemaining = ulRemaining - ulNb;
-            *(volatile unsigned int*)0x1000E410 = ((unsigned int)p_stPoints) & 0xFFFFFFF0;
-            *(volatile unsigned int*)0x1000E480 = ulBuffer & 0x3FF0;
-            *(volatile unsigned int*)0x1000E420 = ((((ulNb + 3) & ~3) * 12) + 15) >> 4;
-            p_stPoints += ulNb * 12;
+
+    do
+    {
+        GLI_M_WAIT_DMA(0x1000D400);
+
+        NbPointsToProcess = NbPointsToProcessNext;
+        RemainingNbPoints = RemainingNbPointsNext;
+        pSprWork = pSprDest;
+
+        CurrentBuffer ^= 1;
+
+        if (RemainingNbPointsNext)
+        {
+            pSprDest = (char*)0x70000200 + (CurrentBuffer << 13);
+            if (RemainingNbPointsNext < 60) NbPointsToProcessNext = RemainingNbPointsNext; else NbPointsToProcessNext = 60;
+            RemainingNbPointsNext -= NbPointsToProcessNext;
+            *(volatile unsigned int*)0x1000D410 = (unsigned int)p_stPoints & Mask;
+            NbPointsToTransfert = (NbPointsToProcessNext + 3) & ~3;
+            *(volatile unsigned int*)0x1000D480 = (unsigned int)pSprDest & 0x3FF0;
+            *(volatile unsigned int*)0x1000D420 = ((int)(NbPointsToTransfert * sizeof(MTH3D_tdstVector_)) + 15) >> 4;
+            p_stPoints += NbPointsToProcessNext;
             *(volatile unsigned int*)0x1000D400 = 0x100;
         }
-        asm { lui $t0, 0x7000 }
-        asm { lq $s0, 0x0($t0) }
-        asm { lq $s1, 0x10($t0) }
-        asm { lq $s2, 0x20($t0) }
-        asm { lq $t2, 0x0($t8) }
-        asm { lq $t3, 0x10($t8) }
-        asm { mtsab $zero, 0xC }
-        asm { qfsrv $t5, $t3, $t2 }
-        asm { lq $t4, 0x20($t8) }
-        asm { nop }
-        asm { nop }
-        asm { mtsab $zero, 0x8 }
-        asm { qfsrv $t6, $t4, $t3 }
-        usCount = *pusIndex;
-        pusIndex++;
-        ulPacket += 0x30;
-        asm { mtsab $zero, 0x4 }
-        asm { qfsrv $t7, $zero, $t4 }
-        if (usCount != 0) {
-            do {
-                usIndex = *pusIndex;
-                ulOffset = usIndex & 0x7FFF;
-                usIndex = usIndex & 0x8000;
-                usCount--;
-                ulOffset = ulOffset << 4;
-                asm { pand $t2, $t2, $s0 }
-                asm { add $s3, $s3, $v1 }
-                if (usIndex == 0) {
-                    pusIndex++;
-                    asm { por $t2, $t2, $s2 }
-                    if (usCount != 0) continue;
-                    asm { sq $t2, 0x0($s3) }
-                } else {
-                    asm { por $t2, $t2, $s1 }
-                    if (usCount != 0) continue;
-                    asm { sq $t2, 0x0($s3) }
-                }
-            } while (usCount != 0);
+
+        asm
+        {
+            .set noreorder
+            lui t0, 0x7000
+            lq s0, 0x0(t0)
+            lq s1, 0x10(t0)
+            lq s2, 0x20(t0)
+            lq t2, 0x0(pSprWork)
+        @loop:
+            lq t3, 0x10(pSprWork)
+            mtsab zero, 0xC
+            qfsrv t5, t3, t2
+            lq t4, 0x20(pSprWork)
+            nop
+            nop
+            mtsab zero, 0x8
+            qfsrv t6, t4, t3
+            lh a1, 0x0(pusIndex)
+            addiu pusIndex, pusIndex, 2
+            addiu pSprWork, pSprWork, 0x30
+            mtsab zero, 0x4
+            qfsrv t7, zero, t4
+            beqz a1, @next0
+            addiu NbPointsToProcess, NbPointsToProcess, -1
+        @loop0:
+            lh a2, 0x0(pusIndex)
+            andi s3, a2, 0x7FFF
+            andi a2, a2, 0x8000
+            addiu a1, a1, -1
+            sll s3, s3, 4
+            pand t2, t2, s0
+            add s3, s3, pV
+            beqz a2, @neg0
+            addiu pusIndex, pusIndex, 2
+            por t2, t2, s2
+            bnez a1, @loop0
+            sq t2, 0x0(s3)
+            b @next0
+            nop
+        @neg0:
+            por t2, t2, s1
+            bnez a1, @loop0
+            sq t2, 0x0(s3)
+        @next0:
+            lh a1, 0x0(pusIndex)
+            beqz NbPointsToProcess, @end
+            nop
+            addiu pusIndex, pusIndex, 2
+            beqz a1, @next1
+            addiu NbPointsToProcess, NbPointsToProcess, -1
+        @loop1:
+            lh a2, 0x0(pusIndex)
+            andi s3, a2, 0x7FFF
+            addiu a1, a1, -1
+            andi a2, a2, 0x8000
+            sll s3, s3, 4
+            pand t5, t5, s0
+            add s3, s3, pV
+            beqz a2, @neg1
+            addiu pusIndex, pusIndex, 2
+            por t5, t5, s2
+            bnez a1, @loop1
+            sq t5, 0x0(s3)
+            b @next1
+            nop
+        @neg1:
+            por t5, t5, s1
+            bnez a1, @loop1
+            sq t5, 0x0(s3)
+        @next1:
+            lh a1, 0x0(pusIndex)
+            beqz NbPointsToProcess, @end
+            nop
+            addiu pusIndex, pusIndex, 2
+            beqz a1, @next2
+            addiu NbPointsToProcess, NbPointsToProcess, -1
+        @loop2:
+            lh a2, 0x0(pusIndex)
+            andi s3, a2, 0x7FFF
+            andi a2, a2, 0x8000
+            addiu a1, a1, -1
+            sll s3, s3, 4
+            pand t6, t6, s0
+            add s3, s3, pV
+            beqz a2, @neg2
+            addiu pusIndex, pusIndex, 2
+            por t6, t6, s2
+            bnez a1, @loop2
+            sq t6, 0x0(s3)
+            b @next2
+            nop
+        @neg2:
+            por t6, t6, s1
+            bnez a1, @loop2
+            sq t6, 0x0(s3)
+        @next2:
+            lh a1, 0x0(pusIndex)
+            beqz NbPointsToProcess, @end
+            nop
+            addiu pusIndex, pusIndex, 2
+            beqz a1, @next3
+            addiu NbPointsToProcess, NbPointsToProcess, -1
+        @loop3:
+            lh a2, 0x0(pusIndex)
+            andi s3, a2, 0x7FFF
+            andi a2, a2, 0x8000
+            addiu a1, a1, -1
+            sll s3, s3, 4
+            pand t7, t7, s0
+            add s3, s3, pV
+            beqz a2, @neg3
+            addiu pusIndex, pusIndex, 2
+            por t7, t7, s2
+            bnez a1, @loop3
+            sq t7, 0x0(s3)
+            b @next3
+            nop
+        @neg3:
+            por t7, t7, s1
+            bnez a1, @loop3
+            sq t7, 0x0(s3)
+        @next3:
+            bnez NbPointsToProcess, @loop
+            lq t2, 0x0(pSprWork)
+        @end:
+            nop
+            .set reorder
         }
-        usCount = *pusIndex;
-        if (ulCount == 0) break;
-        pusIndex++;
-        if (usCount != 0) {
-            do {
-                usIndex = *pusIndex;
-                ulOffset = usIndex & 0x7FFF;
-                usCount--;
-                usIndex = usIndex & 0x8000;
-                ulOffset = ulOffset << 4;
-                asm { pand $t5, $t5, $s0 }
-                asm { add $s3, $s3, $v1 }
-                if (usIndex == 0) {
-                    pusIndex++;
-                    asm { por $t5, $t5, $s2 }
-                    if (usCount != 0) continue;
-                    asm { sq $t5, 0x0($s3) }
-                } else {
-                    asm { por $t5, $t5, $s1 }
-                    if (usCount != 0) continue;
-                    asm { sq $t5, 0x0($s3) }
-                }
-            } while (usCount != 0);
-        }
-    } while (ulRemainingSnap != 0);
+    } while (RemainingNbPoints);
 }
+#pragma pop

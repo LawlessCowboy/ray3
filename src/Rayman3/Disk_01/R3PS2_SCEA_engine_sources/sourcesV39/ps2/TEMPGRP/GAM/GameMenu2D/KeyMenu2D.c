@@ -1035,45 +1035,53 @@ for (i = 0; i < length - 3; i += 4)
 void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages, unsigned int _Id)
 {
     unsigned int Cages_Platform_Score;
-    unsigned int Platform;
-    unsigned int Encoded;
     int iLength;
     int i;
     int total;
-    const char* pTable;
     unsigned char Value[256];
     unsigned char Key[256];
+    unsigned char* pKey;
+    const char* pTable;
     if (_Cages > 0x3C)
     {
         _Cages = 0x3C;
     }
-    _Score = (_Score > 0x3567E0) ? 0x3567E0 : _Score;
-    Encoded = (_Cages + (_Score * 0x3D)) * 5 + 1;
-    Cages_Platform_Score = (_Id & 0xFFFFF) * 0x1234567U;
-    Platform = Cages_Platform_Score & 0x1FFFFFF;
-    Encoded ^= Platform;
-    Value[4] = 0;
-    Value[1] = (unsigned char)Encoded;
-    Value[0] = (unsigned char)(Encoded >> 8);
-    Value[2] = (unsigned char)(Encoded >> 16);
-    Value[3] = (unsigned char)(Encoded >> 24);
-    iLength = fn_iAppendKey(Key, 0, Value, 0x1E);
-    fn_vEncrypt(Key, iLength);
-    Value[0] = (unsigned char)Cages_Platform_Score;
-    Value[1] = (unsigned char)(Platform >> 8);
-    Value[2] = (unsigned char)(Platform >> 16);
-    Value[3] = (unsigned char)(Platform >> 24);
-    iLength = fn_iAppendKey(Key, iLength, Value, 0x19);
-    fn_vEncrypt(Key, iLength);
+    if (_Score > 0x3567E0)
+    {
+        _Score = 0x3567E0;
+    }
+    {
+        unsigned int Platform;
+        unsigned int ulValue;
+        ulValue = _Cages + _Score * 0x3D;
+        Cages_Platform_Score = ulValue * 5 + 1;
+        ulValue = (_Id & 0xFFFFF) * 0x1234567;
+        Platform = ulValue & 0x1FFFFFF;
+        Cages_Platform_Score ^= Platform;
+        Value[4] = 0;
+        Value[1] = (unsigned char)Cages_Platform_Score;
+        Value[0] = (unsigned char)(Cages_Platform_Score >> 8);
+        Value[2] = (unsigned char)(Cages_Platform_Score >> 16);
+        Value[3] = (unsigned char)(Cages_Platform_Score >> 24);
+        iLength = fn_iAppendKey(Key, 0, Value, 0x1E);
+        fn_vEncrypt(Key, iLength);
+        Value[0] = (unsigned char)ulValue;
+        Value[1] = (unsigned char)(Platform >> 8);
+        Value[2] = (unsigned char)(Platform >> 16);
+        Value[3] = (unsigned char)(Platform >> 24);
+        iLength = fn_iAppendKey(Key, iLength, Value, 0x19);
+        fn_vEncrypt(Key, iLength);
+    }
     total = 0;
     for (i = 0; i < iLength; i++)
     {
-        total += ((unsigned char*)(int)Key)[i];
+        total += Key[i];
     }
     *(unsigned char*)((int)Key + iLength) = (unsigned char)(((total & 0xFF) + 1) & 0x1F);
     pTable = "134M568Q9BC+=DFNG7H-JKPW2RSTLVXZ";
     i = 0;
     total = 0;
+    pKey = Key;
     while (i < iLength + 1)
     {
         if ((total & 3) == 3)
@@ -1081,7 +1089,7 @@ void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages
             _Key[total] = ' ';
             total++;
         }
-        _Key[total] = pTable[*(unsigned char*)((int)Key + i)];
+        _Key[total] = pTable[pKey[i]];
         i++;
         total++;
     }

@@ -1400,7 +1400,16 @@ void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fS
     int i;
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
-    PS2glOrtho(0.0f, 640.0f, 480.0f, 0.0f, 0.0f - 1.0f, 1.0f);
+    /* The block's locals (one unused) are not in the retail debug list; they
+     * only fix MWCC's float-constant load order for this call and for
+     * PS2glTexCoord2f(1, 0) below. */
+    {
+        float fUnused;
+        float fRight = 640.0f;
+        float fTop = 0.0f;
+        float fFar = 1.0f;
+        PS2glOrtho(0.0f, fRight, 480.0f, fTop, 0.0f - 1.0f, fFar);
+    }
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
     PS2glMatrixMode(0x1702);
@@ -1426,9 +1435,9 @@ void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fS
     Coords[3][0] = -size; Coords[3][1] = size;
     i = 0;
     do {
-        float fTemp = s1 * ((float (*)[2])(int)Coords)[i][0] - c1 * ((float (*)[2])(int)Coords)[i][1];
-        ((float (*)[2])(int)Coords)[i][0] = c1 * ((float (*)[2])(int)Coords)[i][0] + s1 * ((float (*)[2])(int)Coords)[i][1];
-        ((float (*)[2])(int)Coords)[i][1] = fTemp;
+        float fTemp = s1 * Coords[i][0] - c1 * Coords[i][1];
+        Coords[i][0] = c1 * Coords[i][0] + s1 * Coords[i][1];
+        Coords[i][1] = fTemp;
         i++;
     } while (i < 4);
     PS2glTexCoord2f(0.0f, 0.0f); PS2glVertex2f(x + Coords[0][0], y + Coords[0][1]);
@@ -1615,7 +1624,9 @@ void C_LoadingScreen::Display(void)
     LoadingInProgress;
     PS2glColorMask(1, 1, 1, 1);
     PS2glDepthMask(1);
-    PS2glClearColor(49.0f / 255.0f, 24.0f / 255.0f, 0.0f, 0.0f);
+    /* 49/255 as a literal and 24/255 as a computed constant: only this mix
+     * (with the block locals below) gives retail's float-constant load order. */
+    PS2glClearColor(0.19215687f, 24.0f / 255.0f * 1.0f, 0.0f, 0.0f);
     PS2glClear(0x4100);
     GLI_vReinitViewport();
     GLI_DRV_vSetCommonGLRenderStates();
@@ -1637,7 +1648,11 @@ void C_LoadingScreen::Display(void)
     DrawQuad(0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.5f, 0.5f, 0.5f, 1.0f);
 
     DisplayWheelWork(80.0f, 80.0f, 6.0f, 1.0f);
-    DisplayWheelWork(89.0f, 81.3f, 2.5f, 4.0f);
+    {
+        float fX = 89.0f;
+        float fY = 81.3f;
+        DisplayWheelWork(fX, fY, 2.5f, 4.0f);
+    }
     DisplayWheelWork(86.3f, 86.3f, 4.5f, -2.0f);
 
     PS2glMatrixMode(0x1701);

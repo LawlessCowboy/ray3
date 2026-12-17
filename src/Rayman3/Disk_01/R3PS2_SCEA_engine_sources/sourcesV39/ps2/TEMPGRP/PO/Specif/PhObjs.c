@@ -176,9 +176,9 @@ inline float MTH3D_M_xVectorGap(MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* Vec
     float xZ;
     float xResult;
 
-    xX = VectA->xX - VectB->xX;
-    xY = VectA->xY - VectB->xY;
     xZ = VectA->xZ - VectB->xZ;
+    xY = VectA->xY - VectB->xY;
+    xX = VectA->xX - VectB->xX;
     MTH_SQR3_TO(xResult, xX, xY, xZ);
     MTH_SQRT_TO(xResult, xResult);
     return xResult;
@@ -191,8 +191,9 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
     *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
+    p_stVtmp = &Vtmp;
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
 asm {
@@ -210,7 +211,7 @@ asm {
         sqc2 vf6, 0x0(p_stVtmp)
     }
 asm { .set reorder }
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
 }
 
 /* The functions below are in their original source-line order (retail

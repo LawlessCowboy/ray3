@@ -1255,9 +1255,11 @@ void MEC_fn_vInertiaCoeff(DNM_stDynamics* p_stDynamic, float xDT, float xInertia
     if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x10) ? 1 : 0)) { stPreviousTranslation.xX = stPreviousTranslation.xX - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xX; stPreviousTranslation.xY = stPreviousTranslation.xY - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xY; stPreviousTranslation.xZ = stPreviousTranslation.xZ - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xZ; }
     MAT_fn_vRotateVector(&stMove, hInvMatrix, &stMove);
     MAT_fn_vRotateVector(&stPreviousTranslation, hInvMatrix, &stPreviousTranslation);
-    stTranslation.xY = stMove.xY + xInertiaY * (stPreviousTranslation.xY - stMove.xY);
-    stTranslation.xX = stMove.xX + xInertiaX * (stPreviousTranslation.xX - stMove.xX);
-    stTranslation.xZ = stMove.xZ + xInertiaZ * (stPreviousTranslation.xZ - stMove.xZ);
+    Uy = stMove.xY; Uz = stMove.xZ;
+    Vy = stPreviousTranslation.xY; Vz = stPreviousTranslation.xZ;
+    Vy = (xInertiaY * (Vy - Uy)) + Uy;
+    Vz = (xInertiaZ * (Vz - Uz)) + Uz;
+    stTranslation.xX = (xInertiaX * (stPreviousTranslation.xX - stMove.xX)) + stMove.xX; stTranslation.xY = Vy; stTranslation.xZ = Vz;
     xHz = 1.0f / xDT;
     MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
     MEC_fn_vRoundVector(&stTranslation, 1e-6f * (xHz - 60.0f) / 140.0f + 1e-4f * (200.0f - xHz) / 140.0f);

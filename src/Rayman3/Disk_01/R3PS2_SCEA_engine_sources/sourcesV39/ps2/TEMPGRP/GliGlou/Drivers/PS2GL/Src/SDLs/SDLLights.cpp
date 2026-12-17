@@ -1584,35 +1584,37 @@ void GLI_vCalculateLightingMatricesGhost(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma opt_dead_assignments off
 void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
 {
-    float Diffuse[4];
-    unsigned int CurrentLightID = 0;
-    float* AmbientLight = GLI_g_AmbientLight;
-    float (*LightColor)[4] = GLI_g_LightColors;
     unsigned int lLightsCounter;
-    float (*LightPos)[4] = GLI_g_LightPositions;
     unsigned int NbLights = gs_CurrentNumberOfLightInViewport;
+    unsigned int CurrentLightID = 0;
+    GLI_tdstLight_** p_stLight;
+    unsigned int NoAmbient = 1;
+    float (*AmbientLight)[4] = &GLI_g_AmbientLight;
+    float (*LightPos)[4][4] = &GLI_g_LightPositions;
+    float (*LightColor)[4][4] = &GLI_g_LightColors;
     unsigned char* Local_ucTableOfActiveLightsForChar = g_ucTableOfActiveLightsForChar;
-    unsigned int iCpt;
-    GLI_tdstLight_** pL;
-    GLI_tdstLight_** pL2;
-    int bFlag = 1;
+    float Diffuse[4];
 
     {
         float* pZero = vZeroVect;
+        float* pAmb = *AmbientLight;
+        float* pPos = (*LightPos)[0];
+        float* pCol = (*LightColor)[0];
 
         asm {
             lqc2 vf1, 0x0(pZero)
-            sqc2 vf1, 0x0(AmbientLight)
-            sqc2 vf1, 0x0(LightPos)
-            sqc2 vf1, 0x10(LightPos)
-            sqc2 vf1, 0x20(LightPos)
-            sqc2 vf1, 0x30(LightPos)
-            sqc2 vf1, 0x0(LightColor)
-            sqc2 vf1, 0x10(LightColor)
-            sqc2 vf1, 0x20(LightColor)
-            sqc2 vf1, 0x30(LightColor)
+            sqc2 vf1, 0x0(pAmb)
+            sqc2 vf1, 0x0(pPos)
+            sqc2 vf1, 0x10(pPos)
+            sqc2 vf1, 0x20(pPos)
+            sqc2 vf1, 0x30(pPos)
+            sqc2 vf1, 0x0(pCol)
+            sqc2 vf1, 0x10(pCol)
+            sqc2 vf1, 0x20(pCol)
+            sqc2 vf1, 0x30(pCol)
         }
     }
 
@@ -1622,20 +1624,21 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
         Diffuse[1] = pMat->stDiffuse.xG;
         Diffuse[2] = pMat->stDiffuse.xB;
         Diffuse[3] = pMat->stDiffuse.xA;
-        AmbientLight[0] = 0.5f * pMat->stAmbient.xR;
-        AmbientLight[1] = 0.5f * pMat->stAmbient.xG;
-        AmbientLight[2] = 0.5f * pMat->stAmbient.xB;
-        AmbientLight[3] = 0.5f * pMat->stAmbient.xA;
+        (*AmbientLight)[0] = 0.5f * pMat->stAmbient.xR;
+        (*AmbientLight)[1] = 0.5f * pMat->stAmbient.xG;
+        (*AmbientLight)[2] = 0.5f * pMat->stAmbient.xB;
+        (*AmbientLight)[3] = 0.5f * pMat->stAmbient.xA;
     }
 
-    for (iCpt = 0, pL = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight; iCpt < NbLights && CurrentLightID < 4; iCpt++, pL++)
+    p_stLight = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight;
+    for (lLightsCounter = 0; lLightsCounter < NbLights && CurrentLightID < 4; lLightsCounter++, p_stLight++)
     {
-        if ((*pL)->b_lOnOff && (*pL)->bValid
-            && Local_ucTableOfActiveLightsForChar[iCpt]
-            && (*pL)->lTypeOfLight == 1)
+        if ((*p_stLight)->b_lOnOff && (*p_stLight)->bValid
+            && Local_ucTableOfActiveLightsForChar[lLightsCounter]
+            && (*p_stLight)->lTypeOfLight == 1)
         {
-            float* pSlotPos = (float*)&LightPos[CurrentLightID];
-            float* pLightAxis = (float*)&(*pL)->stMatrix.stTransformMatrix.stCol_2;
+            float* pSlotPos = (*LightPos)[CurrentLightID];
+            float* pLightAxis = (float*)&(*p_stLight)->stMatrix.stTransformMatrix.stCol_2;
 
             asm {
                 lqc2 vf1, 0x0(pLightAxis)
@@ -1644,12 +1647,12 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
                 sqc2 vf2, 0x0(pSlotPos)
             }
 
-            float* pSlotCol = (float*)&LightColor[CurrentLightID];
+            float* pSlotCol = (*LightColor)[CurrentLightID];
 
-            pSlotCol[0] = (*pL)->stColor.xR;
-            pSlotCol[1] = (*pL)->stColor.xG;
-            pSlotCol[2] = (*pL)->stColor.xB;
-            pSlotCol[3] = (*pL)->stColor.xA;
+            pSlotCol[0] = (*p_stLight)->stColor.xR;
+            pSlotCol[1] = (*p_stLight)->stColor.xG;
+            pSlotCol[2] = (*p_stLight)->stColor.xB;
+            pSlotCol[3] = (*p_stLight)->stColor.xA;
 
             float fHalf = 0.5f;
 
@@ -1665,37 +1668,28 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
         }
     }
 
-    for (lLightsCounter = 0, pL2 = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight; lLightsCounter < NbLights; lLightsCounter++, pL2++)
+    p_stLight = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight;
+    for (lLightsCounter = 0; lLightsCounter < NbLights; lLightsCounter++, p_stLight++)
     {
-        GLI_tdstLight_* p_stLight = *pL2;
-        if (!p_stLight->b_lOnOff)
-            continue;
-        if (!p_stLight->bValid)
-            continue;
-        if (!Local_ucTableOfActiveLightsForChar[lLightsCounter])
-            continue;
-
-        if (p_stLight->lTypeOfLight == 4)
+        if ((*p_stLight)->b_lOnOff && (*p_stLight)->bValid
+            && Local_ucTableOfActiveLightsForChar[lLightsCounter])
         {
-            bFlag = 0;
-            AmbientLight[0] += p_stLight->stColor.xR;
-            AmbientLight[1] += (*pL2)->stColor.xG;
-            AmbientLight[2] += (*pL2)->stColor.xB;
-            AmbientLight[3] += (*pL2)->stColor.xA;
-        }
-        else if (p_stLight->lTypeOfLight == 2)
-        {
-            if (CurrentLightID < 4)
+            if ((*p_stLight)->lTypeOfLight == 4)
             {
-                if (GLI_vSetSphericalLight(p_stLight, CurrentLightID, (float(*)[4][4])LightPos, (float(*)[4][4])LightColor, (float(*)[4])AmbientLight))
+                NoAmbient = 0;
+                (*AmbientLight)[0] += (*p_stLight)->stColor.xR;
+                (*AmbientLight)[1] += (*p_stLight)->stColor.xG;
+                (*AmbientLight)[2] += (*p_stLight)->stColor.xB;
+                (*AmbientLight)[3] += (*p_stLight)->stColor.xA;
+            }
+            else if ((*p_stLight)->lTypeOfLight == 2 && CurrentLightID < 4)
+            {
+                if (GLI_vSetSphericalLight(*p_stLight, CurrentLightID, LightPos, LightColor, AmbientLight))
                     CurrentLightID++;
             }
-        }
-        else if (p_stLight->lTypeOfLight == 7)
-        {
-            if (CurrentLightID < 4)
+            else if ((*p_stLight)->lTypeOfLight == 7 && CurrentLightID < 4)
             {
-                if (GLI_vSetParaSphericalLight(p_stLight, CurrentLightID, (float(*)[4][4])LightPos, (float(*)[4][4])LightColor, (float(*)[4])AmbientLight))
+                if (GLI_vSetParaSphericalLight(*p_stLight, CurrentLightID, LightPos, LightColor, AmbientLight))
                     CurrentLightID++;
             }
         }
@@ -1703,51 +1697,56 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
 
     {
         float fHalfB = 0.5f;
+        float* pAmb = *AmbientLight;
 
         asm {
             mfc1 $v0, fHalfB
-            lqc2 vf1, 0x0(AmbientLight)
+            lqc2 vf1, 0x0(pAmb)
             qmtc2.ni $v0, $vf2
             vmulx.xyzw vf1, vf1, $vf2x
-            sqc2 vf1, 0x0(AmbientLight)
+            sqc2 vf1, 0x0(pAmb)
         }
     }
 
-    if (GLI_g_ExcluLightIsOn)
+    if (!GLI_g_ExcluLightIsOn)
     {
-        if (bFlag)
-        {
-            float* pColors = (float*)&LightColor[0][0];
+        NoAmbient = 0;
+    }
+    else if (NoAmbient)
+    {
+        float* pColors = (*LightColor)[0];
+        float* pAmb = *AmbientLight;
 
-            asm {
-                lqc2 vf1, 0x0(pColors)
-                sqc2 vf1, 0x0(AmbientLight)
-            }
+        asm {
+            lqc2 vf1, 0x0(pColors)
+            sqc2 vf1, 0x0(pAmb)
         }
     }
 
-    {
-        sceVu0TransposeMatrix(LightPos, LightPos);
+    sceVu0TransposeMatrix(*LightPos, *LightPos);
 
+    {
         float* pDiffuse = Diffuse;
+        float* pCol = (*LightColor)[0];
 
         asm {
             lqc2 vf1, 0x0(pDiffuse)
-            lqc2 vf2, 0x0(LightColor)
-            lqc2 vf3, 0x10(LightColor)
-            lqc2 vf4, 0x20(LightColor)
-            lqc2 vf5, 0x30(LightColor)
+            lqc2 vf2, 0x0(pCol)
+            lqc2 vf3, 0x10(pCol)
+            lqc2 vf4, 0x20(pCol)
+            lqc2 vf5, 0x30(pCol)
             vmul.xyzw vf2, vf2, vf1
             vmul.xyzw vf3, vf3, vf1
             vmul.xyzw vf4, vf4, vf1
             vmul.xyzw vf5, vf5, vf1
-            sqc2 vf2, 0x0(LightColor)
-            sqc2 vf3, 0x10(LightColor)
-            sqc2 vf4, 0x20(LightColor)
-            sqc2 vf5, 0x30(LightColor)
+            sqc2 vf2, 0x0(pCol)
+            sqc2 vf3, 0x10(pCol)
+            sqc2 vf4, 0x20(pCol)
+            sqc2 vf5, 0x30(pCol)
         }
     }
 }
+#pragma opt_dead_assignments reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLLights.cpp lines 792–898 */
 /* addr: 0x002db750  size: 592 bytes */

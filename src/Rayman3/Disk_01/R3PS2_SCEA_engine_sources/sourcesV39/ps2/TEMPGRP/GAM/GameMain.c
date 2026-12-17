@@ -550,24 +550,24 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject_* _hCharac
 
 /* The target clears COP0 register 24 (mtc0 zero, $24) around the anim
  * player; C cannot express the COP0 write.  As in ShadDraw.c, the closing
- * write carries the hazard nop and the opening one does not. */
+ * write carries the hazard nop and the opening one does not.  Under MWCC
+ * 3.0.3 the volatile asm also stops the '? 1 : 0' flag helpers below being
+ * if-converted into movz (see ia_dnm.c). */
 inline void GAM_vClearCop0Register24(void)
 {
-    asm {
-    .set noreorder
-    mtc0 zero, $24
-    }
+    asm { mtbpc zero }
 }
 inline void GAM_vClearCop0Register24Sync(void)
 {
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
 }
 
 #define MTH3D_M_vCopyVector(VectDest, VectSrc) \
     { (VectDest)->xX = (VectSrc)->xX; (VectDest)->xY = (VectSrc)->xY; (VectDest)->xZ = (VectSrc)->xZ; }
 
-inline int DNM_bIsEnd(DNM_stDynamics* p) { int b = 0; if (p->m_tdstDynamicsBaseBlock.ulEndFlags & 2) b = 1; return b; }
-inline int DNM_bIsFlag(DNM_stDynamics* p) { int b = 0; if (p->m_tdstDynamicsBaseBlock.ulFlags & 2) b = 1; return b; }
+inline unsigned char fn_bStandardGameIsTooFar(tdstStandardGame_* p) { return (unsigned char)(p->ucMiscFlags & 0x80 ? 1 : 0); }
+inline int DNM_bIsEnd(DNM_stDynamics* p) { return (p->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0; }
+inline int DNM_bIsFlag(DNM_stDynamics* p) { return (p->m_tdstDynamicsBaseBlock.ulFlags & 2) ? 1 : 0; }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMain.c lines 376–584 */
 /* addr: 0x00261f70  size: 1040 bytes */
@@ -587,9 +587,12 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
     tdstEngineObject_* h_EngineObject;
 
     hCharacter->hLinkedObject->h_StandardGame->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber;
-    stOldV[0] = ((unsigned int*)&hCharacter->hGlobalMatrix->stCol_3)[0];
-    stOldV[1] = ((unsigned int*)&hCharacter->hGlobalMatrix->stCol_3)[1];
-    stOldV[2] = ((unsigned int*)&hCharacter->hGlobalMatrix->stCol_3)[2];
+    {
+        unsigned int* p = (unsigned int*)&hCharacter->hGlobalMatrix->stCol_3;
+        stOldV[0] = p[0];
+        stOldV[1] = p[1];
+        stOldV[2] = p[2];
+    }
 
     if (MC_fn_ucIsCharacterInMainCharacterList(hCharacter) && g_ucIsEdInGhostMode)
         return;
@@ -600,26 +603,10 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
             p_stCurrentState = h_Current3dData->h_CurrentState;
             ulCurrentBits = hCharacter->hLinkedObject->h_StandardGame->ulCustomBits;
             p_stCurrentAnim = p_stCurrentState ? fn_p_stGetAnimInState(p_stCurrentState) : NULL;
-            {
-                int r3, r2, r1, t;
-                r1 = r2 = r3 = 1;
-                if (p_stCurrentAnim != NULL) {
-                    t = 0;
-                    if (ulCurrentBits & 0x2000) if (hCharacter->lNumberOfElementsDyn > 0) t = 1;
-                    if (!t) r1 = 0;
-                }
-                if (!r1) {
-                    t = 0;
-                    if (ulCurrentBits & 0x800) if (ulCurrentBits & 0x1001) t = 1;
-                    if (!t) r2 = 0;
-                }
-                if (!r2) {
-                    t = 0;
-                    if (ulCurrentBits & 0x40000) { int m = 0; if (hCharacter->hLinkedObject->h_StandardGame->ucMiscFlags & 0x80) m = 1; if (m & 0xff) { t = 1; } }
-                    if (!t) r3 = 0;
-                }
-                bNoDisplay = r3;
-            }
+            bNoDisplay = (unsigned char)((p_stCurrentAnim == NULL)
+                || ((ulCurrentBits & 0x2000) && (hCharacter->lNumberOfElementsDyn > 0))
+                || ((ulCurrentBits & 0x800) && (ulCurrentBits & 0x1001))
+                || ((ulCurrentBits & 0x40000) && fn_bStandardGameIsTooFar(hCharacter->hLinkedObject->h_StandardGame)));
             if (h_Current3dData->h_CurrentCineActor != NULL)
                 bNoDisplay = 0;
 
@@ -638,6 +625,8 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
                 else
                     PLA_fn_vRefreshFrameNumber(hCharacter);
                 GAM_vClearCop0Register24Sync();
+            } else {
+                bSkip = 1;
             }
             fn_vMakeCharacterReact(hCharacter);
             if (hCharacter->hLinkedObject->h_StandardGame == NULL)

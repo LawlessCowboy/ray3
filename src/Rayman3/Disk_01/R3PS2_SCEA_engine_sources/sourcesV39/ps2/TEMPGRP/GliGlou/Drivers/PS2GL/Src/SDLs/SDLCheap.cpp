@@ -2375,6 +2375,7 @@ extern "C" void PS2glVertexPointer(int size, unsigned int type, int stride, void
 inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float (*_dst)[4])
 {
     asm {
+        .set noreorder
         lqc2 vf5, 0x0(_vec)
         lqc2 vf1, 0x0(_src)
         lqc2 vf2, 0x10(_src)
@@ -2388,6 +2389,7 @@ inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float
         sqc2 vf2, 0x10(_dst)
         sqc2 vf3, 0x20(_dst)
         sqc2 vf4, 0x30(_dst)
+        .set reorder
     }
 }
 
@@ -3000,9 +3002,6 @@ void CHEAP_DrawLastSDC__Fv(void)
 extern "C" void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj);
 void HIE_fn_vFastPS2ForcedRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj);
 
-/* Not original source, needs cleaning up: an inline stack accessor; taking the member outside it gives retail's pDst-first address order. */
-inline MAT_tdstTransformation_* PS2_fn_pGetStackElement(unsigned int i) { return &PS2_MatStack[i]; }
-
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 158–199 */
 /* addr: 0x002daa80  size: 180 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3039,8 +3038,16 @@ inline MAT_tdstTransformation_* PS2_fn_pGetStackElement(unsigned int i) { return
  */
 void HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj)
 {
-    MTH4D_tdstMatrix_* pDst = &PS2_fn_pGetStackElement(PS2_MatStackIndex)->stTransformMatrix; MTH4D_tdstMatrix_* pPrev = &PS2_fn_pGetStackElement(PS2_MatStackIndex - 1)->stTransformMatrix; MTH4D_tdstMatrix_* pLocal = &_hSprObj->hLocalMatrix->stTransformMatrix;
+    MAT_tdstTransformation_* p_stMatrix;
+    MAT_tdstTransformation_* p_stPrevious;
+    MTH4D_tdstMatrix_* pDst;
+    MTH4D_tdstMatrix_* pPrev;
+    MTH4D_tdstMatrix_* pLocal;
+
+    p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stPrevious = &PS2_MatStack[PS2_MatStackIndex - 1]; pDst = &p_stMatrix->stTransformMatrix; pPrev = &p_stPrevious->stTransformMatrix; pLocal = &_hSprObj->hLocalMatrix->stTransformMatrix;
+    /* .set noreorder pins the block so the pDst address is finished before pPrev, as in retail. */
     asm {
+        .set noreorder
         lqc2 vf1, 0x0(pPrev)
         lqc2 vf2, 0x10(pPrev)
         lqc2 vf3, 0x20(pPrev)
@@ -3071,6 +3078,7 @@ void HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(HIE_tdstSuperOb
         sqc2 vf10, 0x10(pDst)
         sqc2 vf11, 0x20(pDst)
         sqc2 vf12, 0x30(pDst)
+        .set reorder
     }
     PS2_MatStackIndex++;
 }
@@ -4096,9 +4104,9 @@ void CHEAP_DisplayAllAuras(void)
     float (*pV)[4];
 
     pV = CHEAP_AuraVertexArrays;
+    Num = 0;
     if (SCT_g_DrawingMirrored)
         return;
-    Num = 0;
     for (i = 0; i < g_lNbListOfCheapCharacterList; i++)
     {
         pl = &g_aListOfCheapCharacterList[i];

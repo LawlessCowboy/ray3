@@ -2827,50 +2827,22 @@ void GLI_vAddShadowVolumeDisplayList(void)
  */
 void DrawTriangles(void)
 {
-    unsigned char zTst;
     union { int i; float f; } uW;
     unsigned int i;
     uW.i = 0x8000;
     GLI_vInitGLProjectionMatrix();
     PS2glMatrixMode(0x1700);
     PS2glLoadMatrixf((float*)GLI_g_SDL_pNonInterpolatedCameraMatrix);
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc) {
-    case 0x200: zTst = 0; break;
-    case 0x207: zTst = 1; break;
-    case 0x203: zTst = 2; break;
-    case 0x201: zTst = 3; break;
-    case 0x202:
-    case 0x204:
-    case 0x205:
-    case 0x206:
-        break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nLightBits &= ~0x200;
-    *(int*)g_PS2glContext.pnColorMatMasks &= ~1;
-    g_PS2glContext.nLightBits &= g_PS2glContext.iCurTextureSet ? ~0x200 : ~0x2;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 0;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x800; { unsigned char uiZTST = 1; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: uiZTST = 0; break; case 0x202: case 0x204: case 0x205: case 0x206: break; case 0x207: uiZTST = 1; break; case 0x203: uiZTST = 2; break; case 0x201: uiZTST = 3; break; } g_gsContext.TEST_1.ZTST = uiZTST; g_gsContext.ModFlgs.TEST_1_Modified = 1; }
+    g_PS2glContext.nLightBits &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~1;
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0 ? ~2 : ~0x200); g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
     g_PS2glContext.nLightBits &= ~0x400;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.PRMODE.TME = (g_PS2glContext.nLightBits & 0xF) ? 1 : 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_gsContext.PRMODE.FGE = 0;
-    *(unsigned char*)g_PS2glContext.pbFogging = 0;
-    g_PS2glContext.bCullfaceChanged = 1;
-    g_PS2glContext.nEnableBits &= ~0x2000;
+    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.bCullfaceChanged = 1; g_PS2glContext.nEnableBits &= ~0x2000;
     PS2glColorMask(1, 1, 1, 0);
     PS2glDepthMask(0);
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glBlendFunc(0x302, 0x303);
     PS2glBegin(5);
     for (i = 0; i < NbTrianglesToDisplay; i++) {
@@ -3991,57 +3963,59 @@ void GLI_vDMASendTransparentObject(unsigned int DisplayList)
  */
 void GLI_CalculateBoundingBoxForElement(GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_stMax)
 {
-    GEO_tdstTripledIndex_* p_stListOfFacesTripled;
-    unsigned int i;
     MTH3D_tdstVector_* p_stPoints;
+    unsigned int i;
+    GEO_tdstTripledIndex_* p_stListOfFacesTripled;
     float X;
     float Y;
     float Z;
-    float xMax;
-    float yMax;
-    float zMax;
     p_stListOfFacesTripled = p_stEIT->d_stListOfFacesTripled;
-    p_stPoints = *(MTH3D_tdstVector_**)GLI_BIG_GLOBALS_p_stObj;
-    X = *(float*)((int)p_stPoints + 0 + 12 * p_stListOfFacesTripled->a3_xIndex[0]);
-    Y = *(float*)((int)p_stPoints + 4 + 12 * p_stListOfFacesTripled->a3_xIndex[0]);
-    Z = *(float*)((int)p_stPoints + 8 + 12 * p_stListOfFacesTripled->a3_xIndex[0]);
-    xMax = X;
-    yMax = Y;
-    zMax = Z;
-    for (i = p_stEIT->xNbFaces; i > 0; i--) {
-        MTH3D_tdstVector_* pV; float x, y, z;
-        pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[0]];
-        x = pV->xX; y = pV->xY; z = pV->xZ;
-        if (x < X) X = x;
-        if (y < Y) Y = y;
-        if (z < Z) Z = z;
-        if (x > xMax) xMax = x;
-        if (y > yMax) yMax = y;
-        if (z > zMax) zMax = z;
-        pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[1]];
-        x = pV->xX; y = pV->xY; z = pV->xZ;
-        if (x < X) X = x;
-        if (y < Y) Y = y;
-        if (z < Z) Z = z;
-        if (x > xMax) xMax = x;
-        if (y > yMax) yMax = y;
-        if (z > zMax) zMax = z;
-        pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[2]];
-        x = pV->xX; y = pV->xY; z = pV->xZ;
-        if (x < X) X = x;
-        if (y < Y) Y = y;
-        if (z < Z) Z = z;
-        if (x > xMax) xMax = x;
-        if (y > yMax) yMax = y;
-        if (z > zMax) zMax = z;
-        p_stListOfFacesTripled++;
+    p_stPoints = ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfPoints;
+    X = p_stPoints[p_stListOfFacesTripled->a3_xIndex[0]].xX;
+    Y = p_stPoints[p_stListOfFacesTripled->a3_xIndex[0]].xY;
+    Z = p_stPoints[p_stListOfFacesTripled->a3_xIndex[0]].xZ;
+    {
+        float xMax;
+        float yMax;
+        float zMax;
+        xMax = X;
+        yMax = Y;
+        zMax = Z;
+        for (i = p_stEIT->xNbFaces; i > 0; i--) {
+            MTH3D_tdstVector_* pV; float x, y, z;
+            pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[0]];
+            x = pV->xX; y = pV->xY; z = pV->xZ;
+            if (x < X) X = x;
+            if (y < Y) Y = y;
+            if (z < Z) Z = z;
+            if (x > xMax) xMax = x;
+            if (y > yMax) yMax = y;
+            if (z > zMax) zMax = z;
+            pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[1]];
+            x = pV->xX; y = pV->xY; z = pV->xZ;
+            if (x < X) X = x;
+            if (y < Y) Y = y;
+            if (z < Z) Z = z;
+            if (x > xMax) xMax = x;
+            if (y > yMax) yMax = y;
+            if (z > zMax) zMax = z;
+            pV = &p_stPoints[p_stListOfFacesTripled->a3_xIndex[2]];
+            x = pV->xX; y = pV->xY; z = pV->xZ;
+            if (x < X) X = x;
+            if (y < Y) Y = y;
+            if (z < Z) Z = z;
+            if (x > xMax) xMax = x;
+            if (y > yMax) yMax = y;
+            if (z > zMax) zMax = z;
+            p_stListOfFacesTripled++;
+        }
+        p_stMin->xX = X;
+        p_stMin->xY = Y;
+        p_stMin->xZ = Z;
+        p_stMax->xX = xMax;
+        p_stMax->xY = yMax;
+        p_stMax->xZ = zMax;
     }
-    p_stMin->xX = X;
-    p_stMin->xY = Y;
-    p_stMin->xZ = Z;
-    p_stMax->xX = xMax;
-    p_stMax->xY = yMax;
-    p_stMax->xZ = zMax;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_draw.c lines 1465–1465 */
@@ -4738,29 +4712,191 @@ void GLI_DRV_SendAllTransparentEITs(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern void PS2glHint(unsigned int target, unsigned int mode);
+extern void PS2glTexCoord2f(float s, float t);
+extern void GLI_AddNormalInterpolation(void* pMatrix);
+extern int printf(const char* format, ...);
 void GLI_v_DrawMirrorSuperObject(GLD_tdstViewportAttributes_* p_stVpt, HIE_tdstSuperObject_* _hSO)
 {
-    unsigned char zTst;
-    float MaxV;
-    float MaxU;
-    float MinV;
-    float MinU;
-    unsigned int U1;
-    unsigned int I3;
-    unsigned int I2;
-    unsigned int I1;
-    unsigned int face;
-    float a16_fWorldMatrix[16];
-    GEO_tdstElementIndexedTriangles_* p_stEIT;
-    int j;
-    GEO_tdstGeometricObject_* pObj;
-    short i;
-    short xNbLodDefinitions;
-    GEO_tdstVisualSet_* hVisualSet;
-    float fADC;
-    PO_tdstPhysicalObject_* PO;
     IPO_tdstInstanciatedPhysicalObject_* hIPO;
-    /* TODO: decompile from asm/... */
+    PO_tdstPhysicalObject_* PO;
+    float fADC;
+    GEO_tdstVisualSet_* hVisualSet;
+    short xNbLodDefinitions;
+    short i;
+    GEO_tdstGeometricObject_* pObj;
+    int j;
+    GEO_tdstElementIndexedTriangles_* p_stEIT;
+    float a16_fWorldMatrix[16];
+    unsigned int face;
+    unsigned int I1;
+    unsigned int I2;
+    unsigned int I3;
+    unsigned int U1;
+    float MinU;
+    float MinV;
+    float MaxU;
+    float MaxV;
+
+    if (_hSO == NULL)
+        return;
+
+    *(int*)&fADC = 0x8000;
+
+    PS2glHint(0x450, 3);
+    PS2glHint(0xF11, 0);
+    PS2glHint(0xF10, 0);
+
+    if (_hSO->ulTypeOfLinkedObject == 0x40)
+    {
+        hIPO = _hSO->hLinkedObject.p_stInstanciatedPhysicalObject;
+        if (hIPO != NULL)
+        {
+            PO = hIPO->_hPhysicalObject;
+            if (PO != NULL)
+            {
+                if (PO == NULL)
+                    return;
+                hVisualSet = PO->_hVisualSet;
+                if (hVisualSet == NULL)
+                    return;
+                xNbLodDefinitions = hVisualSet->xNbLodDefinitions;
+                if (xNbLodDefinitions == 0)
+                    xNbLodDefinitions = 1;
+                for (i = 0; i < xNbLodDefinitions; i++)
+                {
+                    pObj = hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject;
+                    if (pObj)
+                    {
+                        GLI_BIG_GLOBALS_p_stObj = (int)pObj;
+                        for (j = 0; j < pObj->xNbElements; j++)
+                        {
+                            if (((short*)pObj->d_xListOfElementsTypes)[j] == 1)
+                            {
+                                p_stEIT = ((GEO_tdstElementIndexedTriangles_**)pObj->d_stListOfElements)[j];
+                                if (p_stEIT)
+                                {
+                                    float u0, v0, u1, v1, u2, v2;
+
+                                    GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
+                                    g_p_stCurrentViewport = p_stVpt;
+                                    GLI_g_ProjectionMode = 2;
+                                    GLI_vInitGLProjectionMatrix();
+
+                                    GLI_vClearSendMatStates();
+                                    GLI_g_CurrentStage = 0;
+
+                                    GLI_g_HasVertexTransparency = 0;
+                                    if (pObj->d_dfVertexTransparency && *(int*)pObj->d_dfVertexTransparency)
+                                    {
+                                        GLI_g_HasVertexTransparency = 1;
+                                    }
+
+                                    GLI_DRV_SendMaterialToViewport(p_stEIT->hVisualMaterial);
+
+                                    PS2glDepthMask(1);
+
+                                    PS2glMatrixMode(0x1700);
+
+                                    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+
+                                    PS2_M_vMulMatrixColumnsByVector((float (*)[4])&((GLI_tdstCamera_*)*(int*)p_stVpt->p_vSpecificToXD)->stMatrix.stTransformMatrix, GLI_g_NegVect, (float (*)[4])a16_fWorldMatrix); a16_fWorldMatrix[15] = 1.0f;
+                                    PS2glLoadMatrixf(a16_fWorldMatrix);
+
+                                    SCT_g_DrawingMirrored = 0;
+                                    GLI_AddNormalInterpolation(0);
+                                    SCT_g_DrawingMirrored = 1;
+
+                                    g_PS2glContext.nLightBits &= ~0x400;
+                                    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+
+                                    PS2glBegin(5);
+
+                                    for (face = 0; face < p_stEIT->xNbFaces; face++)
+                                    {
+                                        I1 = p_stEIT->d_stListOfFacesTripled[face].a3_xIndex[0];
+                                        I2 = p_stEIT->d_stListOfFacesTripled[face].a3_xIndex[1];
+                                        I3 = p_stEIT->d_stListOfFacesTripled[face].a3_xIndex[2];
+                                        U1 = p_stEIT->d_stListOfFacesTripledIndexUV[face].a3_xIndex[0];
+
+                                        u0 = p_stEIT->d_stListOfElementUV[U1].xU;
+                                        v0 = p_stEIT->d_stListOfElementUV[U1].xV;
+                                        u1 = p_stEIT->d_stListOfElementUV[p_stEIT->d_stListOfFacesTripledIndexUV[face].a3_xIndex[1]].xU;
+                                        v1 = p_stEIT->d_stListOfElementUV[p_stEIT->d_stListOfFacesTripledIndexUV[face].a3_xIndex[1]].xV;
+                                        u2 = p_stEIT->d_stListOfElementUV[p_stEIT->d_stListOfFacesTripledIndexUV[face].a3_xIndex[2]].xU;
+                                        v2 = p_stEIT->d_stListOfElementUV[p_stEIT->d_stListOfFacesTripledIndexUV[face].a3_xIndex[2]].xV;
+
+                                        MaxU = MinU = u0;
+                                        if (u1 < MinU) MinU = u1;
+                                        if (u2 < MinU) MinU = u2;
+                                        if (u1 > MaxU) MaxU = u1;
+                                        if (u2 > MaxU) MaxU = u2;
+                                        MinU = (float)(int)((MinU + MaxU) * 0.5f);
+                                        u0 -= MinU;
+                                        u1 -= MinU;
+                                        u2 -= MinU;
+
+                                        MaxV = MinV = v0;
+                                        if (v1 < MinV) MinV = v1;
+                                        if (v2 < MinV) MinV = v2;
+                                        if (v1 > MaxV) MaxV = v1;
+                                        if (v2 > MaxV) MaxV = v2;
+                                        MinV = (float)(int)((MinV + MaxV) * 0.5f);
+                                        u0 -= MinV;
+                                        u1 -= MinV;
+                                        u2 -= MinV;
+
+                                        if (pObj->d_dfVertexTransparency && *(int*)pObj->d_dfVertexTransparency)
+                                        {
+                                            PS2glColor4f(0.5f, 0.5f, 0.5f, (*(float**)pObj->d_dfVertexTransparency)[I1]);
+                                            PS2glTexCoord2f(u0, v0);
+                                            PS2glVertex4f(pObj->d_stListOfPoints[I1].xX, pObj->d_stListOfPoints[I1].xY, pObj->d_stListOfPoints[I1].xZ, fADC);
+
+                                            PS2glColor4f(0.5f, 0.5f, 0.5f, (*(float**)pObj->d_dfVertexTransparency)[I2]);
+                                            PS2glTexCoord2f(u1, v1);
+                                            PS2glVertex4f(pObj->d_stListOfPoints[I2].xX, pObj->d_stListOfPoints[I2].xY, pObj->d_stListOfPoints[I2].xZ, fADC);
+
+                                            PS2glColor4f(0.5f, 0.5f, 0.5f, (*(float**)pObj->d_dfVertexTransparency)[I3]);
+                                            PS2glTexCoord2f(u2, v2);
+                                            PS2glVertex4f(pObj->d_stListOfPoints[I3].xX, pObj->d_stListOfPoints[I3].xY, pObj->d_stListOfPoints[I3].xZ, 1.0f);
+                                        }
+                                        else
+                                        {
+                                            PS2glColor4f(0.5f, 0.5f, 0.5f, 0.5f);
+                                            PS2glTexCoord2f(u0, v0);
+                                            PS2glVertex4f(pObj->d_stListOfPoints[I1].xX, pObj->d_stListOfPoints[I1].xY, pObj->d_stListOfPoints[I1].xZ, fADC);
+                                            PS2glTexCoord2f(u1, v1);
+                                            PS2glVertex4f(pObj->d_stListOfPoints[I2].xX, pObj->d_stListOfPoints[I2].xY, pObj->d_stListOfPoints[I2].xZ, fADC);
+                                            PS2glTexCoord2f(u2, v2);
+                                            PS2glVertex4f(pObj->d_stListOfPoints[I3].xX, pObj->d_stListOfPoints[I3].xY, pObj->d_stListOfPoints[I3].xZ, 1.0f);
+                                        }
+                                    }
+
+                                    PS2glEnd();
+
+                                    GLI_vClearSendMatStates();
+
+                                    { unsigned char zTst; g_PS2glContext.nEnableBits |= 0x800; zTst = 1; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1; }
+                                    PS2glDepthMask(1);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        printf("Wrong Mirror !!\n");
+    }
+
+    GLI_vClearSendMatStates();
+    { unsigned char zTst; g_PS2glContext.nEnableBits |= 0x800; zTst = 1; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1; }
+    PS2glDepthMask(1);
+    PS2glBegin(4);
+    PS2glEnd();
+    GLI_g_ProjectionMode = 2;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_draw.c lines 107–110 */

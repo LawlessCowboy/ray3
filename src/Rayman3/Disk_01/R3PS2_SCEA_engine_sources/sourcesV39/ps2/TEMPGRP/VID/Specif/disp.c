@@ -338,51 +338,92 @@ void fn_vFeedTexToGl(unsigned char _ucTexNumber, void* _p_vTexture, unsigned int
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#define DMA_TO_SPR(_src, _spr, _size) *(volatile unsigned int*)0x1000D410 = (unsigned int)(_src) & 0x0FFFFFF0; *(volatile unsigned int*)0x1000D480 = (unsigned int)(_spr) & 0x3FF0; *(volatile unsigned int*)0x1000D420 = (_size) >> 4; *(volatile unsigned int*)0x1000D400 = 0x100
+#define DMA_FROM_SPR(_dst, _spr, _size, _w) *(volatile unsigned int*)0x1000E030 = (((_w) * 4 - 64) >> 4) + 0x40000; *(volatile unsigned int*)0x1000D010 = (unsigned int)(_dst) & 0x0FFFFFF0; *(volatile unsigned int*)0x1000D080 = (unsigned int)(_spr) & 0x3FF0; *(volatile unsigned int*)0x1000D020 = (_size) >> 4; *(volatile unsigned int*)0x1000D000 = 0x108
+#define WAIT_DMA(chcr) while (*(volatile unsigned int*)(chcr) & 0x100) { int k; for (k = 0; k < 50; k++) { gs_keepit1 += gs_keepit2; gs_keepit2 += gs_keepit1 & 0x745; } }
+
 void fn_vConvertIpuToTex(char* dst, char* src, int width, int height, int width_to_copy, unsigned int x0)
 {
-    char* olddest;
-    char* spraddrold;
-    char* spraddr;
-    int h_leftold;
-    int h_left;
-    int j;
-    int i;
-    int h;
     int w;
+    int h;
+    int i;
+    int j;
+    int h_left;
+    int h_leftold;
+    char* spraddr;
+    char* spraddrold;
+    char* olddest;
 
-    /* The destination carries the IPU tag in its top bits. */
-    olddest = dst;
     dst = (char*)((unsigned int)dst | 0x30000000);
+
     w = width_to_copy / 16;
-    h_left = height / 16;
+    h = height / 16;
+
     FlushCache(0);
+
+    spraddrold = spraddr = 0;
     memset((void*)0x70000000, 0, 0x3FFF);
-    /* GS DMA tag block used to upload the converted picture. */
-    spraddrold = (char*)0x1000D400;
-    spraddr = (char*)0x1000D410;
-    h_leftold = h_left;
-    *(unsigned int*)0x1000D410 = ((unsigned int)src + (((x0 >> 4) * h_left) << 10)) & 0x0FFFFFF0;
-    *(unsigned int*)0x1000D480 = 0;
-    *(unsigned int*)0x1000D420 = ((h_left < 8 ? h_left : 8) << 10) >> 4;
-    *(unsigned int*)0x1000D400 = 0x100;
+    olddest = dst;
+
+    if (h < 8)
+        h_left = h;
+    else
+        h_left = 8;
+
+    DMA_TO_SPR(src + (((x0 / 16) * h) << 10), spraddr, h_left << 10);
+    spraddrold = spraddr;
+    spraddr += h_left << 10;
+    h_leftold = h_left << 4;
+
     for (i = 0; i < w; i++)
     {
-        for (j = 0; j < h_left; j++)
+        if (i == 0)
+            j = 8;
+        else
+            j = 0;
+
+        for (; j < h; j += 8)
         {
-            h = h_left - j;
-            if (h > 8)
-            {
-                h = 8;
-            }
-            *(unsigned int*)0x1000D410 = ((unsigned int)src + ((j + h_left * (i + (x0 >> 4))) << 10)) & 0x0FFFFFF0;
-            *(unsigned int*)0x1000D480 = (h_left * 0x400) & 0x3FF0;
-            *(unsigned int*)0x1000D420 = (h << 10) >> 4;
-            *(unsigned int*)0x1000D400 = 0x100;
-            /* TODO: the IPU tag chain and the per-pixel dither table update
-               (gs_keepit1 / gs_keepit2) are still missing here. */
+            if (h < j + 8)
+                h_left = h - j;
+            else
+                h_left = 8;
+
+            WAIT_DMA(0x1000D400);
+            WAIT_DMA(0x1000D000);
+            DMA_TO_SPR(src + ((j + h * (i + x0 / 16)) << 10), spraddr, h_left << 10);
+            DMA_FROM_SPR(olddest, spraddrold, h_leftold << 6, width);
+            olddest = dst + i * 64 + width * (j * 16) * 4;
+            spraddrold = spraddr;
+            spraddr += h_left << 10;
+            if (spraddr > (char*)0x2000)
+                spraddr = 0;
+            h_leftold = h_left << 4;
         }
     }
-    /* TODO: the GS FIFO wait loops and the final dither table update. */
+    WAIT_DMA(0x1000D400);
+    WAIT_DMA(0x1000D000);
+    DMA_FROM_SPR(olddest, spraddrold, h_leftold << 6, width);
+    WAIT_DMA(0x1000D000);
+    FlushCache(0);
+}
+
+/* Inlined: the retail line map puts these calls on one source line (550),
+   and passing the near/far planes as arguments gives the retail constant order. */
+inline void fn_vSetImageGlStates(float _fNear, float _fFar)
+{
+    PS2glHint(0xF09, 1);
+    PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+    PS2glColorMask(1, 1, 1, 1);
+    PS2glDepthMask(1);
+    PS2glDisable(0xB50);
+    PS2glClear(0x4100);
+    PS2glDepthMask(0);
+    PS2glMatrixMode(0x1701);
+    PS2glLoadIdentity();
+    PS2glOrtho(0.0f, 640.0f, 448.0f, 0.0f, _fNear, _fFar);
+    PS2glMatrixMode(0x1700);
+    PS2glLoadIdentity();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\disp.c lines 519–579 */
@@ -438,18 +479,7 @@ void fn_vDisplayImage(void* _p_ImageBuffer, unsigned int _ulWidth, unsigned int 
     }
     nbTex = (int)((_ulWidth + 0x3F) >> 6);
     p_cTextures = (char*)(((int)gs_pOrg + 0x3F) & ~0x3F);
-    PS2glHint(0xF09, 1);
-    PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    PS2glColorMask(1, 1, 1, 1);
-    PS2glDepthMask(1);
-    PS2glDisable(0xB50);
-    PS2glClear(0x4100);
-    PS2glDepthMask(0);
-    PS2glMatrixMode(0x1701);
-    PS2glLoadIdentity();
-    PS2glOrtho(0.0f, 640.0f, 448.0f, 0.0f, -1.0f, 1.0f);
-    PS2glMatrixMode(0x1700);
-    PS2glLoadIdentity();
+    fn_vSetImageGlStates(-1.0f, 1.0f);
     FlushCache(0);
     for (i = 0; i < nbTex; i++)
     {

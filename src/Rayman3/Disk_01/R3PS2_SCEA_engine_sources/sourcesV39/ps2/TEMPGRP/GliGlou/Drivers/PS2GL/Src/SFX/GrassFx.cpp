@@ -1446,7 +1446,7 @@ extern "C" void PS2glDrawArrays(unsigned int mode, int first, unsigned int count
 
 inline void GrassFx_vClearCop0Register24(void)
 {
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
 }
 
 extern "C" void PS2glColorMask(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
@@ -1457,14 +1457,6 @@ extern "C" void GLI_vInitGLProjectionMatrix(void);
 
 #define PS2_M_vMulMatrixColumnsByVector(_dst, _vec, _src) \
     asm { lqc2 vf5, 0x0(_vec); lqc2 vf1, 0x0(_src); lqc2 vf2, 0x10(_src); lqc2 vf3, 0x20(_src); lqc2 vf4, 0x30(_src); vmul.xyzw vf1, vf1, vf5; vmul.xyzw vf2, vf2, vf5; vmul.xyzw vf3, vf3, vf5; vmul.xyzw vf4, vf4, vf5; sqc2 vf1, 0x0(_dst); sqc2 vf2, 0x10(_dst); sqc2 vf3, 0x20(_dst); sqc2 vf4, 0x30(_dst); }
-
-inline void GrassFx_vMulMatrixByVector(float (*_pDst)[4], float* _pVec, float (*_pSrc)[4])
-{
-/* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-    PS2_M_vMulMatrixColumnsByVector(_pDst, _pVec, _pSrc);
-asm { .set reorder }
-}
 
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
@@ -1718,6 +1710,60 @@ void C_GrassFx::DisplayGrassLayer(float X, float Y, float Z, float* a16_fWorldMa
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline void GrassFx_vEnableTexture2D(void)
+{
+    g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
+    g_gsContext.PRMODE.TME = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+}
+
+inline void GrassFx_vEnableDepthTest(void)
+{
+    unsigned char zTst;
+    g_PS2glContext.nEnableBits |= 0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    zTst = 1;
+    switch (g_PS2glContext.eDepthFunc)
+    {
+        case 0x200: zTst = 0; break;
+        case 0x207: zTst = 1; break;
+        case 0x203: zTst = 2; break;
+        case 0x201: zTst = 3; break;
+        case 0x202: case 0x204: case 0x205: case 0x206: break;
+    }
+    g_gsContext.TEST_1.ZTST = zTst;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+}
+
+inline void GrassFx_vEnableAlphaTest(void)
+{
+    g_PS2glContext.nEnableBits |= 0x400;
+    g_gsContext.TEST_1.ATE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+}
+
+inline void GrassFx_vDisableAlphaTest(void)
+{
+    g_PS2glContext.nEnableBits &= ~0x400;
+    g_gsContext.TEST_1.ATE = 0;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+}
+
+inline void GrassFx_vEnableBlend(void)
+{
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+}
+
+inline void GrassFx_vDisableBlend(void)
+{
+    g_PS2glContext.nEnableBits &= ~0x100;
+    g_gsContext.PRMODE.ABE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+}
+
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 void C_GrassFx::Display(void)
@@ -1729,10 +1775,6 @@ void C_GrassFx::Display(void)
     int i;
     float fADC;
     float Ref;
-    unsigned char zTst;
-    unsigned int uiTexBit;
-    int iBit;
-    volatile int iZero;
 
     GrassFx_vClearCop0Register24();
     if (m_hGrassVisualMaterial)
@@ -1740,11 +1782,14 @@ void C_GrassFx::Display(void)
         float* pVec;
         float (*pDst)[4];
         float (*pSrc)[4];
-        iZero = 0x8000;
+        *(int*)&fADC = 0x8000;
         pSrc = (float (*)[4])(**(char***)(g_p_stCurrentViewport + 0x68) + 0x20);
         pDst = a16_fWorldMatrix;
         pVec = GLI_g_NegVect;
-        GrassFx_vMulMatrixByVector(pDst, pVec, pSrc);
+/* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+        PS2_M_vMulMatrixColumnsByVector(pDst, pVec, pSrc);
+asm { .set reorder }
         a16_fWorldMatrix[3][3] = 1.0f;
         GLI_g_CurrentStage = 0;
         GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
@@ -1762,42 +1807,15 @@ void C_GrassFx::Display(void)
         PS2glColorMask(1, 1, 1, 0);
         GLI_vInitGLProjectionMatrix();
 
-        if (g_PS2glContext.iCurTextureSet == 0)
-                uiTexBit = 2;
-            else
-                uiTexBit = 0x200;
-            g_PS2glContext.nTextureEnableBits |= uiTexBit;
-    g_gsContext.PRMODE.TME = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case 0x200: zTst = 0; break;
-        case 0x207: zTst = 1; break;
-        case 0x203: zTst = 2; break;
-        case 0x201: zTst = 3; break;
-        case 0x202: case 0x204: case 0x205: case 0x206: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        GrassFx_vEnableTexture2D();
+        GrassFx_vEnableDepthTest();
         PS2glDepthMask(1);
-        g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 0;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.PRMODE.ABE = 0;
-    g_PS2glContext.nEnableBits &= ~0x100;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        GrassFx_vDisableAlphaTest();
+        GrassFx_vDisableBlend();
         PS2glColorMask(1, 1, 1, 0);
-        g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        GrassFx_vEnableBlend();
         PS2glSetGsRegister(0x42, 0x44, 0);
-        g_PS2glContext.nEnableBits &= ~0x100;
-    g_gsContext.PRMODE.ABE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        GrassFx_vDisableBlend();
         ZOffset = 0.05f;
         GLI_vClearSendMatStates();
         GLI_g_CurrentStage = 0;
@@ -1805,70 +1823,27 @@ void C_GrassFx::Display(void)
 
         for (i = 0; i < 4; i++)
         {
-            DY = DX = fADC = 0.0f;
+            DY = DX = 0.0f;
             Ref = (10.0f + (230.0f * i) / 4.0f) * 0.5019608f;
             GLI_vClearSendMatStates();
             GLI_g_CurrentStage = 0;
             GLI_DRV_SendMaterialToViewport(m_hGrassVisualMaterial);
             PS2glColorMask(1, 1, 1, 0);
-            if (g_PS2glContext.iCurTextureSet == 0)
-                uiTexBit = 2;
-            else
-                uiTexBit = 0x200;
-            g_PS2glContext.nTextureEnableBits |= uiTexBit;
-    g_gsContext.PRMODE.TME = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-            g_PS2glContext.nEnableBits &= ~0x100;
-    g_gsContext.PRMODE.ABE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-            g_PS2glContext.nEnableBits |= 0x400;
-    g_gsContext.TEST_1.ATE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+            GrassFx_vEnableTexture2D();
+            GrassFx_vDisableBlend();
+            GrassFx_vEnableAlphaTest();
             PS2glDepthMask(1);
             PS2glDepthMask(1);
-            g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case 0x200: zTst = 0; break;
-        case 0x207: zTst = 1; break;
-        case 0x203: zTst = 2; break;
-        case 0x201: zTst = 3; break;
-        case 0x202: case 0x204: case 0x205: case 0x206: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+            GrassFx_vEnableDepthTest();
             PS2glSetGsRegister(0x47, ((unsigned long)(unsigned int)Ref << 4) | 0x5000D, 0);
-            iBit = 0;
-            if (i != 0)
-                iBit = 1;
-            DisplayGrassLayer(DX, DY, ZOffset, &a16_fWorldMatrix[0][0], iBit);
+            DisplayGrassLayer(DX, DY, ZOffset, &a16_fWorldMatrix[0][0], (i == 0) ? 0 : 1);
             ZOffset += 0.05f;
         }
 
         PS2glSetGsRegister(0x47, 0x5800C, 0);
-        g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 0;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case 0x200: zTst = 0; break;
-        case 0x207: zTst = 1; break;
-        case 0x203: zTst = 2; break;
-        case 0x201: zTst = 3; break;
-        case 0x202: case 0x204: case 0x205: case 0x206: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        GrassFx_vDisableAlphaTest();
+        GrassFx_vEnableBlend();
+        GrassFx_vEnableDepthTest();
         PS2glDepthMask(1);
         PS2glHint(0xF40, (unsigned int)myColorRange);
         PS2glHint(0xF41, (unsigned int)(float*)myColorRange);

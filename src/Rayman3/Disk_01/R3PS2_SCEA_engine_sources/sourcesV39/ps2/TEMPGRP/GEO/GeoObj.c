@@ -525,6 +525,30 @@ void GEO_vGetNormalOfGeometricObjectElement(GEO_tdstGeometricObject_* hObject, s
     }
 }
 
+typedef struct MTH2D_tdstVector_ { float xX; float xY; } MTH2D_tdstVector_;
+typedef struct MTH2D_tdstMatrix_ { MTH2D_tdstVector_ stCol_0; MTH2D_tdstVector_ stCol_1; } MTH2D_tdstMatrix_;
+typedef struct MTH3D_tdstMatrix_ { MTH3D_tdstVector_ stCol_0; MTH3D_tdstVector_ stCol_1; MTH3D_tdstVector_ stCol_2; } MTH3D_tdstMatrix_;
+
+/* R5900 accumulator dot product: retail's mula.s/madda.s/madd.s chain keeps an
+   unfolded 0*0 third term, which MWCC never emits from C. */
+inline float MTH_xDot3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2) { float _r; asm { mula.s _x1, _x2 } asm { madda.s _y1, _y2 } asm { madd.s _r, _z1, _z2 } return _r; }
+
+#define MTH2D_M_vSetVectorElements(VectDest, x, y) { (VectDest)->xX = (x); (VectDest)->xY = (y); }
+#define MTH2D_M_vSetVectorsInMatrix(MatDest, VectA, VectB) { (MatDest)->stCol_0.xX = (VectA)->xX; (MatDest)->stCol_0.xY = (VectA)->xY; (MatDest)->stCol_1.xX = (VectB)->xX; (MatDest)->stCol_1.xY = (VectB)->xY; }
+#define MTH2D_M_xDetMatrix(MatA) ((MatA)->stCol_0.xX * (MatA)->stCol_1.xY - (MatA)->stCol_0.xY * (MatA)->stCol_1.xX)
+#define MTH2D_M_vDivScalarMatrix(MatDest, MatA, a) { (MatDest)->stCol_0.xX = (MatA)->stCol_0.xX / (a); (MatDest)->stCol_0.xY = (MatA)->stCol_0.xY / (a); (MatDest)->stCol_1.xX = (MatA)->stCol_1.xX / (a); (MatDest)->stCol_1.xY = (MatA)->stCol_1.xY / (a); }
+#define MTH2D_M_vInverMatrix(MatDest, MatA) { MTH2D_tdstMatrix_ MatTmp; float det; MatTmp.stCol_0.xX = (MatA)->stCol_1.xY; MatTmp.stCol_0.xY = -(MatA)->stCol_0.xY; MatTmp.stCol_1.xX = -(MatA)->stCol_1.xX; MatTmp.stCol_1.xY = (MatA)->stCol_0.xX; det = MTH2D_M_xDetMatrix(MatA); MTH2D_M_vDivScalarMatrix(MatDest, &(MatTmp), det); }
+#define MTH2D_M_vMulMatrixVectorWithoutBuffer(VectDest, MatA, VectA) { (VectDest)->xX = (MatA)->stCol_0.xX * (VectA)->xX + (MatA)->stCol_1.xX * (VectA)->xY; (VectDest)->xY = (MatA)->stCol_0.xY * (VectA)->xX + (MatA)->stCol_1.xY * (VectA)->xY; }
+#define MTH3D_M_vSetVectorElements(VectDest, x, y, z) { (VectDest)->xX = (x); (VectDest)->xY = (y); (VectDest)->xZ = (z); }
+#define MTH3D_M_vSubVector(VectDest, VectA, VectB) { (VectDest)->xX = (VectA)->xX - (VectB)->xX; (VectDest)->xY = (VectA)->xY - (VectB)->xY; (VectDest)->xZ = (VectA)->xZ - (VectB)->xZ; }
+#define MTH3D_M_vNullVector(VectDest) { (VectDest)->xZ = (VectDest)->xY = (VectDest)->xX = MTH_C_ZERO; }
+#define MTH3D_M_vSetVectorsInMatrix(MatDest, VectA, VectB, VectC) { (MatDest)->stCol_0.xX = (VectA)->xX; (MatDest)->stCol_0.xY = (VectA)->xY; (MatDest)->stCol_0.xZ = (VectA)->xZ; (MatDest)->stCol_1.xX = (VectB)->xX; (MatDest)->stCol_1.xY = (VectB)->xY; (MatDest)->stCol_1.xZ = (VectB)->xZ; (MatDest)->stCol_2.xX = (VectC)->xX; (MatDest)->stCol_2.xY = (VectC)->xY; (MatDest)->stCol_2.xZ = (VectC)->xZ; }
+#define MTH3D_M_vMulMatrixVectorWithoutBuffer(VectDest, MatA, VectA) { \
+    (VectDest)->xX = MTH_xDot3((MatA)->stCol_0.xX, (VectA)->xX, (MatA)->stCol_1.xX, (VectA)->xY, (MatA)->stCol_2.xX, (VectA)->xZ); \
+    (VectDest)->xY = MTH_xDot3((MatA)->stCol_0.xY, (VectA)->xX, (MatA)->stCol_1.xY, (VectA)->xY, (MatA)->stCol_2.xY, (VectA)->xZ); \
+    (VectDest)->xZ = MTH_xDot3((MatA)->stCol_0.xZ, (VectA)->xX, (MatA)->stCol_1.xZ, (VectA)->xY, (MatA)->stCol_2.xZ, (VectA)->xZ); }
+#define MTH_C_ZERO ((float)0.0)
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GeoObj.c lines 846–938 */
 /* addr: 0x002a1cd0  size: 608 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -617,25 +641,15 @@ void GEO_vGetNormalOfGeometricObjectElement(GEO_tdstGeometricObject_* hObject, s
  */
 unsigned char GEO_vGetFaceSurfaceSpeed(GEO_tdstGeometricObject_* hObject, short xElement, short xFace, MTH3D_tdstVector_* p_vSpeed, int lMTIndex)
 {
-    float xZero;
-    float xNewU;
-    float xNewV;
-    float det;
-    int bScrollMode;
-    float xUSpeed;
-    float xVSpeed;
-    ACP_tdst2DUVValues_* param0;
-    ACP_tdst2DUVValues_* p_uvB;
-    ACP_tdst2DUVValues_* p_uvA;
-    MTH3D_tdstVector_* p_vC;
-    MTH3D_tdstVector_* p_vB;
-    MTH3D_tdstVector_* p_vA;
-    GEO_tdstTripledIndex_* p_stListOfTripled;
     GEO_tdstElementIndexedTriangles_* p_stElement;
+    GEO_tdstTripledIndex_* p_stListOfTripled;
+    MTH3D_tdstVector_ *p_vA, *p_vB, *p_vC;
+    ACP_tdst2DUVValues_ *p_uvA, *p_uvB, *p_uvC;
+    int bScrollMode;
+    float xUSpeed, xVSpeed;
+    MTH2D_tdstVector_ vABCSpeed2D;
 
-    p_vSpeed->xX = 0.0f;
-    p_vSpeed->xY = 0.0f;
-    xZero = p_vSpeed->xZ = 0.0f;
+    MTH3D_M_vNullVector(p_vSpeed);
     if (hObject->d_xListOfElementsTypes[xElement] != 1)
         return 0;
     p_stElement = (GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[xElement];
@@ -643,26 +657,43 @@ unsigned char GEO_vGetFaceSurfaceSpeed(GEO_tdstGeometricObject_* hObject, short 
         GLI_xGetMaterialTextureScrollingCoef(p_stElement->hVisualMaterial, 0, &bScrollMode, &xUSpeed, &xVSpeed);
     else
     {
+        xUSpeed = xVSpeed = MTH_C_ZERO;
         bScrollMode = 1;
-        xUSpeed = xVSpeed = xZero;
     }
-    if (bScrollMode == 0)
+    if (!bScrollMode)
         return 0;
     xUSpeed = 60.0f * -xUSpeed;
     xVSpeed = 60.0f * -xVSpeed;
-    p_stListOfTripled = p_stElement->d_stListOfFacesTripled;
-    p_vA = &hObject->d_stListOfPoints[p_stListOfTripled[xFace].a3_xIndex[0]];
-    p_vB = &hObject->d_stListOfPoints[p_stListOfTripled[xFace].a3_xIndex[1]];
-    p_vC = &hObject->d_stListOfPoints[p_stListOfTripled[xFace].a3_xIndex[2]];
-    p_uvA = &p_stElement->d_stListOfElementUV[p_stElement->d_stListOfFacesTripledIndexUV[xFace].a3_xIndex[0]];
-    p_uvB = &p_stElement->d_stListOfElementUV[p_stElement->d_stListOfFacesTripledIndexUV[xFace].a3_xIndex[1]];
-    param0 = &p_stElement->d_stListOfElementUV[p_stElement->d_stListOfFacesTripledIndexUV[xFace].a3_xIndex[2]];
-    det = (p_uvB->xU - p_uvA->xU) * (param0->xV - p_uvA->xV) - (p_uvB->xV - p_uvA->xV) * (param0->xU - p_uvA->xU);
-    xNewU = xUSpeed * ((param0->xV - p_uvA->xV) / det) + xVSpeed * (-(param0->xU - p_uvA->xU) / det);
-    xNewV = xUSpeed * (-(p_uvB->xV - p_uvA->xV) / det) + xVSpeed * ((p_uvB->xU - p_uvA->xU) / det);
-    p_vSpeed->xX = (p_vB->xX - p_vA->xX) * xNewU + (p_vC->xX - p_vA->xX) * xNewV + xZero * xZero;
-    p_vSpeed->xY = (p_vB->xY - p_vA->xY) * xNewU + (p_vC->xY - p_vA->xY) * xNewV + 0.0f * xZero;
-    p_vSpeed->xZ = (p_vB->xZ - p_vA->xZ) * xNewU + (p_vC->xZ - p_vA->xZ) * xNewV + 0.0f * xZero;
+    p_stListOfTripled = p_stElement->d_stListOfFacesTripled + xFace;
+    p_vA = hObject->d_stListOfPoints + p_stListOfTripled->a3_xIndex[0];
+    p_vB = hObject->d_stListOfPoints + p_stListOfTripled->a3_xIndex[1];
+    p_vC = hObject->d_stListOfPoints + p_stListOfTripled->a3_xIndex[2];
+    p_stListOfTripled = p_stElement->d_stListOfFacesTripledIndexUV + xFace;
+    p_uvA = p_stElement->d_stListOfElementUV + p_stListOfTripled->a3_xIndex[0];
+    p_uvB = p_stElement->d_stListOfElementUV + p_stListOfTripled->a3_xIndex[1];
+    p_uvC = p_stElement->d_stListOfElementUV + p_stListOfTripled->a3_xIndex[2];
+    {
+        MTH2D_tdstMatrix_ mUVToABC, mABCToUV;
+        MTH2D_tdstVector_ vUVSpeed, vAB, vAC;
+
+        MTH2D_M_vSetVectorElements(&vUVSpeed, xUSpeed, xVSpeed);
+        MTH2D_M_vSetVectorElements(&vAB, p_uvB->xU - p_uvA->xU, p_uvB->xV - p_uvA->xV);
+        MTH2D_M_vSetVectorElements(&vAC, p_uvC->xU - p_uvA->xU, p_uvC->xV - p_uvA->xV);
+        MTH2D_M_vSetVectorsInMatrix(&mABCToUV, &vAB, &vAC);
+        MTH2D_M_vInverMatrix(&mUVToABC, &mABCToUV);
+        MTH2D_M_vMulMatrixVectorWithoutBuffer(&vABCSpeed2D, &mUVToABC, &vUVSpeed);
+    }
+    {
+        MTH3D_tdstMatrix_ mABCToXYZ;
+        MTH3D_tdstVector_ vABCSpeed3D, vAB, vAC, vN;
+
+        MTH3D_M_vSetVectorElements(&vABCSpeed3D, vABCSpeed2D.xX, vABCSpeed2D.xY, MTH_C_ZERO);
+        MTH3D_M_vSubVector(&vAB, p_vB, p_vA);
+        MTH3D_M_vSubVector(&vAC, p_vC, p_vA);
+        MTH3D_M_vNullVector(&vN);
+        MTH3D_M_vSetVectorsInMatrix(&mABCToXYZ, &vAB, &vAC, &vN);
+        MTH3D_M_vMulMatrixVectorWithoutBuffer(p_vSpeed, &mABCToXYZ, &vABCSpeed3D);
+    }
     return 1;
 }
 

@@ -1721,7 +1721,7 @@ int g_bCurrentMaterialBuffer;
 SAV2_tdstList_ SAV2_g_stList;
 
 extern GLD_tdstViewportAttributes_* g_p_stVpt;
-extern int g_NumFirstCharForScroll;
+extern unsigned int g_NumFirstCharForScroll;
 extern float g_OffsetXForScroll;
 extern float g_OffsetStepForScroll;
 extern unsigned int strlen(const char* s);
@@ -4188,23 +4188,39 @@ void ReturnFromSubMenu(void)
 
         g_MustCheckMC = 1;
 
-        p = &aMenu2DPages[g_NextPage];
-        for (i = 0; i < 10; i++)
         {
-            p->abGrayed[i] = 0;
+            int PageNumber = g_NextPage;
+            i = 0;
+            do
+            {
+                p = &aMenu2DPages[PageNumber];
+                p->abGrayed[i] = 0;
+                p->abGrayed[i + 1] = 0;
+                p->abGrayed[i + 2] = 0;
+                p->abGrayed[i + 3] = 0;
+                p->abGrayed[i + 4] = 0;
+                p->abGrayed[i + 5] = 0;
+                p->abGrayed[i + 6] = 0;
+                p->abGrayed[i + 7] = 0;
+                i += 8;
+            } while (i < 2);
+            if (i < 10)
+            {
+                do
+                {
+                    p = &aMenu2DPages[PageNumber];
+                    p->abGrayed[i] = 0;
+                    i++;
+                } while (i < 10);
+            }
+            if (g_2DMenuID == 3)
+                aMenu2DPages[g_GamePage].abGrayed[2] = 1;
+            if (!g_EndOfGameIsDone)
+            {
+                aMenu2DPages[g_BonusPage].abGrayed[3] = 1;
+            }
+            g_MustCheckMC = 1;
         }
-
-        if (g_2DMenuID == 3)
-        {
-            aMenu2DPages[g_GamePage].abGrayed[2] = 1;
-        }
-
-        if (!g_EndOfGameIsDone)
-        {
-            aMenu2DPages[g_BonusPage].abGrayed[3] = 1;
-        }
-
-        g_MustCheckMC = 1;
     }
     else if (g_2DMenuID != 1 && !g_ExitForbidden)
     {
@@ -5662,7 +5678,6 @@ void fn_vDisplayScrollTextMenu2D(float X, float Y, float W, char* szText, unsign
 {
     char szTmp[30];
     int N;
-    int ulLen;
     float fL;
     float fH;
 
@@ -5709,10 +5724,8 @@ void fn_vDisplayScrollTextMenu2D(float X, float Y, float W, char* szText, unsign
         }
     }
 
-    ulLen = N + 1;
-
-    strncpy(szTmp, szText + g_NumFirstCharForScroll, ulLen);
-    szTmp[ulLen] = 0;
+    strncpy(szTmp, szText + g_NumFirstCharForScroll, N + 1);
+    *(char*)((int)szTmp + (N + 1)) = 0;
 
     TXT_fn_fComputePixelLengthOfString(szTmp, &fL, &fH);
 

@@ -1980,7 +1980,7 @@ inline short fn_sCompressNumber(float xValue)
     char szBuffer[80];
     unsigned int ulValue;
     unsigned int sign_bit;
-    unsigned int expf;
+    int expf;
     unsigned int mantissa;
     union {
         float f;
@@ -1989,19 +1989,19 @@ inline short fn_sCompressNumber(float xValue)
 
     value.f = xValue;
     ulValue = value.ul;
-    expf = (ulValue & 0x7F800000) >> 23;
-    mantissa = ulValue & 0x7FFFFF;
     sign_bit = ulValue & 0x80000000;
+    mantissa = ulValue & 0x7FFFFF;
+    expf = (ulValue & 0x7F800000) >> 23;
     if (expf != 0)
     {
         expf -= 0x7F;
-        if ((int)expf < -15)
+        if (expf < -15)
         {
             sprintf(szBuffer, "float abs val too small to be compressed %f -> 0\n", (double)xValue);
             expf = -15;
             mantissa = 1;
         }
-        if ((int)expf > 16)
+        if (expf > 16)
         {
             expf = 16;
             mantissa = 0x3FF;
@@ -2169,19 +2169,18 @@ float fn_fUncompressNumber(short n)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline void DEMO_vScaleColumn(MTH4D_tdstVector_* p_stVector, float xScale)
+{
+    p_stVector->xX = xScale * p_stVector->xX;
+    p_stVector->xY = xScale * p_stVector->xY;
+    p_stVector->xZ = xScale * p_stVector->xZ;
+    p_stVector->xW = 1.0f;
+}
+
 void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompressedTransform)
 {
-    MTH4D_tdstMatrix_ stMatrix;
-    MTH4D_tdstMatrix_ stMatrix2;
+    unsigned short uwFormerType;
     short* p_coef;
-    MTH4D_tdstVector_* p_stVector;
-    short* p_coefScaled;
-    MTH4D_tdstVector_* p_stScaled;
-    float xScale;
-    float xX;
-    float xY;
-    float xZ;
-    float* p0Y; float* p0Z; float* p0W; float* p1X; float* p1Y; float* p1Z; float* p1W; float* p2X; float* p2Y; float* p2Z; float* p2W;
 
     memset(_p_stCompressedTransform, 0, 42);
     p_coef = _p_stCompressedTransform->a_sCoef;
@@ -2230,6 +2229,13 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompress
         p_coef[10] = p_coef[18];
         break;
     case 5:
+    {
+        MTH4D_tdstMatrix_ stMatrix;
+        MTH4D_tdstVector_* p_stVector;
+        float xX;
+        float xY;
+        float xZ;
+
         memcpy(&_p_stCompressedTransform->a_sCoef[12], (void*)gp_DEMO_CurrentPosInMemory, 6);
         gp_DEMO_CurrentPosInMemory += 6;
         _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
@@ -2250,7 +2256,16 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompress
         _p_stCompressedTransform->a_sCoef[17] = 0x3C00;
         _p_stCompressedTransform->a_sCoef[16] = 0x3C00;
         break;
+    }
     case 6:
+    {
+        MTH4D_tdstMatrix_ stMatrix;
+        MTH4D_tdstVector_* p_stVector;
+        float xScale;
+        float xX;
+        float xY;
+        float xZ;
+
         memcpy(&_p_stCompressedTransform->a_sCoef[12], (void*)gp_DEMO_CurrentPosInMemory, 6);
         gp_DEMO_CurrentPosInMemory += 6;
         _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
@@ -2261,44 +2276,23 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompress
         xZ = fn_fUncompressNumber(p_coef[3]);
         xY = fn_fUncompressNumber(p_coef[2]);
         xX = fn_fUncompressNumber(p_coef[1]);
-        MAT_fn_vQuatToMatrix(&stMatrix2, fn_fUncompressNumber(p_coef[0]), xX, xY, xZ);
+        MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), xX, xY, xZ);
         xScale = fn_fUncompressNumberInline(_p_stCompressedTransform->a_sCoef[16]);
-        p0W = &stMatrix2.stCol_0.xW;
-        p1X = &stMatrix2.stCol_1.xX;
-        p0Z = &stMatrix2.stCol_0.xZ;
-        p0Y = &stMatrix2.stCol_0.xY;
-        p1Y = &stMatrix2.stCol_1.xY;
-        p1Z = &stMatrix2.stCol_1.xZ;
-        p1W = &stMatrix2.stCol_1.xW;
-        p2X = &stMatrix2.stCol_2.xX;
-        p2Y = &stMatrix2.stCol_2.xY;
-        p2Z = &stMatrix2.stCol_2.xZ;
-        p2W = &stMatrix2.stCol_2.xW;
-        stMatrix2.stCol_0.xX *= xScale;
-        *p0Y *= xScale;
-        *p0Z *= xScale;
-        *p0W = 1.0f;
-        *p1X *= xScale;
-        *p1Y *= xScale;
-        *p1Z *= xScale;
-        *p1W = 1.0f;
-        *p2X *= xScale;
-        *p2Y *= xScale;
-        *p2Z *= xScale;
-        *p2W = 1.0f;
-        *p2W = 0.0f;
-        *p1W = 0.0f;
-        *p0W = 0.0f;
-        p_coefScaled = _p_stCompressedTransform->a_sCoef;
-        p_stScaled = &stMatrix2.stCol_0;
-        DEMO_M_COMPRESS_VECTOR(p_coefScaled, p_stScaled)
-        p_stScaled = &stMatrix2.stCol_1;
-        DEMO_M_COMPRESS_VECTOR(&p_coefScaled[4], p_stScaled)
-        p_stScaled = &stMatrix2.stCol_2;
-        DEMO_M_COMPRESS_VECTOR(&p_coefScaled[8], p_stScaled)
+        DEMO_vScaleColumn(&stMatrix.stCol_0, xScale);
+        DEMO_vScaleColumn(&stMatrix.stCol_1, xScale);
+        DEMO_vScaleColumn(&stMatrix.stCol_2, xScale);
+        stMatrix.stCol_0.xW = stMatrix.stCol_1.xW = stMatrix.stCol_2.xW = 0.0f;
+        p_coef = _p_stCompressedTransform->a_sCoef;
+        p_stVector = &stMatrix.stCol_0;
+        DEMO_M_COMPRESS_VECTOR(&p_coef[0], p_stVector)
+        p_stVector = &stMatrix.stCol_1;
+        DEMO_M_COMPRESS_VECTOR(&p_coef[4], p_stVector)
+        p_stVector = &stMatrix.stCol_2;
+        DEMO_M_COMPRESS_VECTOR(&p_coef[8], p_stVector)
+        _p_stCompressedTransform->a_sCoef[17] = _p_stCompressedTransform->a_sCoef[18] = _p_stCompressedTransform->a_sCoef[16];
         _p_stCompressedTransform->a_sCoef[19] = 0x3C00;
-        _p_stCompressedTransform->a_sCoef[18] = _p_stCompressedTransform->a_sCoef[17] = _p_stCompressedTransform->a_sCoef[16];
         break;
+    }
     case 7:
         memcpy(_p_stCompressedTransform, (void*)gp_DEMO_CurrentPosInMemory, 42);
         gp_DEMO_CurrentPosInMemory += 42;
@@ -4184,6 +4178,16 @@ void DEMO_fn_vReadAlwaysActivationDesactivation(HIE_tdstSuperObject_* hSO)
     }
 }
 
+/* Rayman 2's fn_vDecompressVector, inlined (one retail line). Retail register
+   use needs the X component written as '+=' (the call passes the same vector
+   as source and destination). */
+inline void fn_vDecompressVector(MTH3D_tdstVector_* _p_stVector, char* _p_cCompressedVector, MTH3D_tdstVector_* _p_stPreviousVector)
+{
+    _p_stVector->xX += _p_cCompressedVector[0] / 128.0f;
+    _p_stVector->xY = _p_stPreviousVector->xY + _p_cCompressedVector[1] / 128.0f;
+    _p_stVector->xZ = _p_stPreviousVector->xZ + _p_cCompressedVector[2] / 128.0f;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 6043–6440 */
 /* addr: 0x002836a0  size: 2360 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -4341,20 +4345,13 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
     int* pZ;
     int* pSrc;
     float xInvNorm;
-    int lOldConstantSpeed;
 
     h3dData = hSO->hLinkedObject.p_stCharacter->h_3dData;
     wStateNumber = 0;
     wSO_Number = 0;
     Demo_Flag = 0;
-    if (g_DEMO_KeybTest != 2)
-    {
+    if (g_DEMO_KeybTest != 2 || g_iNbFramesToWaitBeforePlaying != 0)
         return;
-    }
-    if (g_iNbFramesToWaitBeforePlaying)
-    {
-        return;
-    }
     p_stListElement = DEMO_p_stFindSO(hSO);
     hMatrix = hSO->hLocalMatrix;
     memcpy(&Demo_Flag, (void*)gp_DEMO_CurrentPosInMemory, 2);
@@ -4381,9 +4378,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
     {
         memcpy(a3_cCoef, (void*)gp_DEMO_CurrentPosInMemory, 3);
         gp_DEMO_CurrentPosInMemory += 3;
-        p_stListElement->_stTrs.xX += (float)a3_cCoef[0] / 128.0f;
-        p_stListElement->_stTrs.xY += (float)a3_cCoef[1] / 128.0f;
-        p_stListElement->_stTrs.xZ += (float)a3_cCoef[2] / 128.0f;
+        fn_vDecompressVector(&p_stListElement->_stTrs, a3_cCoef, &p_stListElement->_stTrs);
         DEMO_vSetTranslation(hMatrix, (tduDemoV*)&p_stListElement->_stTrs);
     }
     if (((Demo_Flag & 0x40) == 0x40 ? 1 : 0))
@@ -4497,7 +4492,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
         }
         else
         {
-            lOldConstantSpeed = g_bAnimConstantSpeed;
+            int lOldConstantSpeed = g_bAnimConstantSpeed;
             if (h3dData->h_CurrentState->p_stAnim)
             {
                 if (!(xForcedFrame <= (float)(unsigned int)*(unsigned short*)h3dData->h_CurrentState->p_stAnim))

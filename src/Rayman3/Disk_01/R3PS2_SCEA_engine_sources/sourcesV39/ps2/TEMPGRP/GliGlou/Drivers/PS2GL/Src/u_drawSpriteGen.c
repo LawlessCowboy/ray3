@@ -3275,33 +3275,25 @@ void GLI_vSendEITToSpriteGeneratorNew(GEO_tdstElementIndexedTriangles_* p_stEIT,
 void GLI_vSendEITToSpriteGeneratorNewSimple(GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, float* pLightMap, float (*pV1)[4], float (*pU1)[4], float** pVertexTransparency)
 {
     unsigned int i;
-    float fAddU;
-    float fAddV;
+    float fAddU, fAddV;
     unsigned int bAdditive;
     float DU;
     float DV;
     J_New_ParticleFace_ Face;
-    unsigned int NbGenerated;
+    unsigned int NbGenerated = 0;
     unsigned int* pNbGenSave;
     unsigned int I1[3];
     GLI_SpecificPS2GL_Structure_* pSpecif;
     GEO_tdstTripledIndex_* p_stListOfFacesTripled;
     float NoiseLevel;
-    unsigned int NoScroll;
-    float LM1;
-    float LM2;
-    float LM3;
+    unsigned int NoScroll = 0;
+    float LM1, LM2, LM3;
+    float (*pV)[4] = pV1;
     float (*pParticles)[4];
-    float (*pV)[4];
+    float fr, fg, fb;
     int j;
-    float fr;
-    float fg;
-    float fb;
-    float fa;
     ISI_tdstColor_* p_SRCColors;
 
-    NbGenerated = 0;
-    NoScroll = 0;
     pSpecif = GLI_pstGetSpecificStructureFromEIT(p_stEIT);
     GLI_vClearCop0Register24();
     bAdditive = GLI_bIsMaterialAdditive(p_stEIT->hVisualMaterial);
@@ -3315,15 +3307,12 @@ void GLI_vSendEITToSpriteGeneratorNewSimple(GEO_tdstElementIndexedTriangles_* p_
         {
             pSpecif->SpriteGenArray = ((unsigned int (*)(unsigned int))PS2glAllocator64)(0x20010);
             pNbGenSave = (unsigned int*)pSpecif->SpriteGenArray;
-            pParticles = (float (*)[4])((unsigned int)pNbGenSave + 0x10);
             if (pNbGenSave == NULL)
             {
                 GLI_vClearCop0Register24();
                 return;
             }
-            else
-            {
-            }
+            pParticles = (float (*)[4])((unsigned int)pNbGenSave + 0x10);
         }
         else
         {
@@ -3343,11 +3332,9 @@ void GLI_vSendEITToSpriteGeneratorNewSimple(GEO_tdstElementIndexedTriangles_* p_
         if (DV <= 0.1f)
             DV = 0.1f;
 
-        pV = pV1;
         p_stListOfFacesTripled = p_stEIT->d_stListOfFacesTripled;
-        fAddV = 1000.0f * g_ffFrameTime;
-        fAddU = fAddV * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU;
-        fAddV = fAddV * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV;
+        fAddU = (float)(1000.0f * g_ffFrameTime) * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU;
+        fAddV = (float)(1000.0f * g_ffFrameTime) * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV;
 
         for (i = 0; i < p_stEIT->xNbFaces; i++)
         {

@@ -508,7 +508,7 @@ int SVG_fn_s32DestroySaveGame(int _iPort, int _iSlot, char* _szSonyCompliantDirN
     {
         for (s32Count = 0; s32Count < iResult; s32Count++)
         {
-            SVG_M_vRetrySceMcOperationScoped(sceMcDelete(_iPort, _iSlot, (char*)a18_stGetDirTable[s32Count].EntryName));
+            SVG_M_vRetrySceMcOperationScoped(sceMcDelete(_iPort, _iSlot, (char*)((anon_0*)((unsigned int)a18_stGetDirTable + s32Count * sizeof(anon_0)))->EntryName));
 
             if (gs_bSceMcOpIsSuccessful)
             {
@@ -533,6 +533,13 @@ int SVG_fn_s32DestroySaveGame(int _iPort, int _iSlot, char* _szSonyCompliantDirN
         return 0;
 
     return 1;
+
+    /* Retail reserves the same untouched 48-byte block as
+       SVG_fn_s32GetFileAttributes: an unreachable block-scoped buffer. */
+    {
+        char szDirName[48];
+        strlen(szDirName);
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SVG\mcmngr.c lines 1125–1135 */

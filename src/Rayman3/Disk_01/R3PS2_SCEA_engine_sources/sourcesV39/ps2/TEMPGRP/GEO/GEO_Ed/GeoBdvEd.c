@@ -280,14 +280,26 @@ void GEO_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(MTH3D_tdstVector_* _p_s
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline void GEO_fn_vComputeBoundingSphereOfSprite(GEO_tdstIndexedSprite_* p_stIndexedSprite, float* p_stSphereRadius)
+{
+    float xLocalValueX, xLocalValueY;
+    float xSqrNorm;
+    float xRadius;
+    xLocalValueX = p_stIndexedSprite->stSize.xX * (p_stIndexedSprite->hSprite->d_xSizeOfSprite[0].xX + p_stIndexedSprite->hSprite->d_xDisplacementOfSprite[0].xX);
+    xLocalValueY = p_stIndexedSprite->stSize.xY * (p_stIndexedSprite->hSprite->d_xSizeOfSprite[0].xY + p_stIndexedSprite->hSprite->d_xDisplacementOfSprite[0].xY);
+    xSqrNorm = xLocalValueX * xLocalValueX + xLocalValueY * xLocalValueY;
+    MTH_SQRT_TO(xRadius, xSqrNorm)
+    *p_stSphereRadius = xRadius;
+}
+
 void GEO_fn_vAddObjectToSphere(GEO_tdstGeometricObject_* _hGeometricObject, MTH3D_tdstVector_* _p_stSphereCenter, float* _p_xSphereRadius)
 {
-    MTH3D_tdstVector_ stSphereCenterLocal;
-    GEO_tdstElementSprite_* p_stLocalElementSprite;
-    GEO_tdstElementSpheres_* p_stLocalElementSphere;
-    int lElementCounter;
-    int i;
     MTH3D_tdstVector_* p_stVertex;
+    int i, lElementCounter;
+    GEO_tdstElementSpheres_* p_stLocalElementSphere;
+    GEO_tdstElementSprite_* p_stLocalElementSprite;
+    MTH3D_tdstVector_ stSphereCenterLocal;
+    float xSphereRadiusLocal;
 
     p_stVertex = _hGeometricObject->d_stListOfPoints;
     for (i = 0; i < _hGeometricObject->xNbPoints; i++, p_stVertex++)
@@ -303,16 +315,9 @@ void GEO_fn_vAddObjectToSphere(GEO_tdstGeometricObject_* _hGeometricObject, MTH3
             p_stLocalElementSprite = ((GEO_tdstElementSprite_**)_hGeometricObject->d_stListOfElements)[lElementCounter];
             for (i = 0; i < p_stLocalElementSprite->xNbSprites; i++)
             {
-                float xX;
-                float xY;
-                float xSqrNorm;
-                float xRadius;
-
-                xX = p_stLocalElementSprite->d_stListOfSprites[i].stSize.xX * (p_stLocalElementSprite->d_stListOfSprites[i].hSprite->d_xSizeOfSprite->xX + p_stLocalElementSprite->d_stListOfSprites[i].hSprite->d_xDisplacementOfSprite->xX);
-                xY = p_stLocalElementSprite->d_stListOfSprites[i].stSize.xY * (p_stLocalElementSprite->d_stListOfSprites[i].hSprite->d_xSizeOfSprite->xY + p_stLocalElementSprite->d_stListOfSprites[i].hSprite->d_xDisplacementOfSprite->xY);
-                stSphereCenterLocal = _hGeometricObject->d_stListOfPoints[p_stLocalElementSprite->d_stListOfSprites[i].xCenterPoint];
-                MTH_SQR2_TO(xSqrNorm, xX, xY) MTH_SQRT_TO(xRadius, xSqrNorm)
-                GEO_fn_vComputeBoundingSphereOfTwoSpheres(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, &stSphereCenterLocal, xRadius);
+                GEO_fn_vComputeBoundingSphereOfSprite(&p_stLocalElementSprite->d_stListOfSprites[i], &xSphereRadiusLocal);
+                stSphereCenterLocal = *(_hGeometricObject->d_stListOfPoints + p_stLocalElementSprite->d_stListOfSprites[i].xCenterPoint);
+                GEO_fn_vComputeBoundingSphereOfTwoSpheres(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, &stSphereCenterLocal, xSphereRadiusLocal);
             }
             break;
         case 7:

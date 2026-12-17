@@ -4755,6 +4755,12 @@ inline char* PLD_fn_pcLoadTransitArea(char* sz)
 inline tdstEngineObject_* PLD_fn_pstGetPerso(HIE_tdstSuperObject_* h)
 { if (h->ulTypeOfLinkedObject != 2) h = NULL; else h = (HIE_tdstSuperObject_*)h->hLinkedObject.p_stCharacter; return (tdstEngineObject_*)h; }
 
+
+inline stCharSettings* PLD_pstGetSettings(unsigned int i)
+{
+    return &g_a_SettingsOfPerso[i];
+}
+
 inline void PLD_vClearCop0Register24Plain(void)
 {
     asm volatile { mtc0 zero, $24 }
@@ -5955,7 +5961,7 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     char* pcTransitStartCMBAddress;
     char* volatile pcCMBAddress;
     char* pcAnimCMBAddress;
-    volatile unsigned int ulIndex;
+    unsigned int ulIndex;
     unsigned int u32FixChecksum;
     unsigned int u32NbProc;
     unsigned int u32NbFunc;
@@ -5976,6 +5982,7 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     char* pch_Next;
 
     { void* pvT = (void*)&dummy; }
+    { void* pvT = (void*)&ulIndex; }
     GLI_vSetProgressCallBack(0);
     GLI_vSetProgressCallBack(11000000);
 
@@ -6001,10 +6008,9 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     {
         for (ulIndex = 0; ulIndex < g_stFixInfo.ulNbObject; ulIndex++)
         {
-            unsigned int u = ulIndex;
-            h_Brain = ((HIE_tdstSuperObject_*)((void**)((char*)&g_stFixInfo + 4))[u])->hLinkedObject.p_stCharacter->h_Brain;
+            h_Brain = ((HIE_tdstSuperObject_*)((void**)((char*)&g_stFixInfo + 4))[ulIndex])->hLinkedObject.p_stCharacter->h_Brain;
             if (h_Brain)
-                memcpy((char*)h_Brain + 8, (char*)g_a_LinksOfSuperObjectInFix + u * 0x18, 0x18);
+                memcpy((char*)h_Brain + 8, (char*)g_a_LinksOfSuperObjectInFix + ulIndex * 0x18, 0x18);
         }
     }
 
@@ -6098,9 +6104,9 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
         }
     }
 
-    { int iF; char* pS = pcCMBAddress; iF = g_lNumberOfTexturesInFix; pcCMBAddress = pS + 4; gs_lNumberOfTextureToCreate = iF + *(int*)pS; ulIndex = iF; }
-    for (; ulIndex < gs_lNumberOfTextureToCreate; ulIndex++)
-        M_READ_AT(int, ((int*)gs_aDEFTableOfTextureAlreadyRead)[ulIndex]);
+    gs_lNumberOfTextureToCreate = g_lNumberOfTexturesInFix + M_READ(int);
+    for (ulIndex = g_lNumberOfTexturesInFix; ulIndex < gs_lNumberOfTextureToCreate; ulIndex++)
+        ((int*)gs_aDEFTableOfTextureAlreadyRead)[ulIndex] = M_READ(int);
 
     if (fn_lGetTransitionBloc() == 1)
         g_ucIdOfNextTransitionbloc = HMU_fn_ucGetTransition2NormalMemoryBlock();
@@ -6179,12 +6185,13 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     g_NbPersoWithSettingsInFix = M_READ(unsigned int);
     for (ulIndex = 0; ulIndex < g_NbPersoWithSettingsInFix; )
     {
-        M_READ_AT(HIE_tdstSuperObject_*, g_a_SettingsOfPerso[ulIndex].hCharacter);
+        g_a_SettingsOfPerso[ulIndex].hCharacter = M_READ(HIE_tdstSuperObject_*);
         { char* pcCur = pcCMBAddress; int iTemp = (int)pcCur & 15; if (iTemp) pcCMBAddress = pcCur + (16 - iTemp); }
         { MAT_tdstTransformation_* pM = &g_a_SettingsOfPerso[ulIndex].tdstMatrix; M_READ_STRUCT(pM, 190); }
-        { unsigned long* pDst = (unsigned long*)((char*)&g_a_SettingsOfPerso[0].ulFlags + ulIndex * 128); char* pcSrc = pcCMBAddress; char* pcNew = pcSrc + sizeof(unsigned int); unsigned int xV; pcCMBAddress = pcNew; xV = *(unsigned int*)pcSrc; *pDst = xV; }
-        M_READ_AT(unsigned char, ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128]);
-        { unsigned int uI; char* pcS; pcS = pcCMBAddress; uI = ulIndex; pcS += 3; uI++; pcCMBAddress = pcS; ulIndex = uI; }
+        g_a_SettingsOfPerso[ulIndex].ulFlags = M_READ(unsigned int);
+        g_a_SettingsOfPerso[ulIndex].ucTransparency = M_READ(unsigned char);
+        pcCMBAddress += 3;
+        ulIndex++;
     }
 
     fn_vTVS();
@@ -6215,16 +6222,17 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
 
             for (ulIndex = 0; ulIndex < g_NbPersoWithSettingsInFix; ulIndex++)
             {
-                { stCharSettings* pS = &g_a_SettingsOfPerso[ulIndex]; pS->hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix = pS->tdstMatrix; }
+                hCharacter = PLD_pstGetSettings(ulIndex)->hCharacter; hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix = PLD_pstGetSettings(ulIndex)->tdstMatrix;
                 { int o = ulIndex * 128; ((stCharSettings*)((char*)g_a_SettingsOfPerso + o))->hCharacter->ulFlags = *(unsigned long*)((char*)&g_a_SettingsOfPerso[0].ulFlags + o); }
                 g_a_SettingsOfPerso[ulIndex].hCharacter->fTransparenceLevel = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128];
-                { tdst3dData_* p3d = PLD_fn_pstGetPerso(g_a_SettingsOfPerso[ulIndex].hCharacter)->h_3dData; p3d->ucTransparency = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128]; }
+                hCharacter = g_a_SettingsOfPerso[ulIndex].hCharacter; p_stObject = PLD_fn_pstGetPerso(hCharacter); p_stObject->h_3dData->ucTransparency = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128];
             }
         }
         else
         {
             for (ulIndex = 0; ulIndex < g_NbPersoWithSettingsInFix; ulIndex++)
             {
+                tdstEngineObject_* p_stObject;
                 { stCharSettings* pS = &g_a_SettingsOfPerso[ulIndex]; p_stObject = pS->hCharacter->hLinkedObject.p_stCharacter;
                 if (p_stObject->h_Brain && !p_stObject->h_Brain->bActiveDuringTransition)
                 { tdst3dData_* p3d = p_stObject->h_3dData; p3d->stGLIObjectMatrix = pS->tdstMatrix; } }
@@ -6237,10 +6245,10 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     {
         for (ulIndex = 0; ulIndex < g_NbPersoWithSettingsInFix; ulIndex++)
         {
-            { stCharSettings* pS = &g_a_SettingsOfPerso[ulIndex]; pS->hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix = pS->tdstMatrix; }
+            hCharacter = PLD_pstGetSettings(ulIndex)->hCharacter; hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix = PLD_pstGetSettings(ulIndex)->tdstMatrix;
             { int o = ulIndex * 128; ((stCharSettings*)((char*)g_a_SettingsOfPerso + o))->hCharacter->ulFlags = *(unsigned long*)((char*)&g_a_SettingsOfPerso[0].ulFlags + o); }
             g_a_SettingsOfPerso[ulIndex].hCharacter->fTransparenceLevel = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128];
-            { tdst3dData_* p3d = PLD_fn_pstGetPerso(g_a_SettingsOfPerso[ulIndex].hCharacter)->h_3dData; p3d->ucTransparency = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128]; }
+            hCharacter = g_a_SettingsOfPerso[ulIndex].hCharacter; p_stObject = PLD_fn_pstGetPerso(hCharacter); p_stObject->h_3dData->ucTransparency = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128];
         }
     }
 

@@ -1684,15 +1684,15 @@ short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIn
  */
 short MOR_fn_xMorphing2(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType)
 {
-    unsigned char uc;
+    short xMorphListIndex;
+    short j;
+    MOR_stMorphStruct_* mp;
+    PO_tdstPhysicalObject_* pStartPhysicalObject;
+    PO_tdstPhysicalObject_* pNewPhysicalObject;
+    PO_tdstPhysicalObject_* pEndPhysicalObject;
     unsigned char bCreateObject;
     unsigned char bNewMorph;
-    PO_tdstPhysicalObject_* pEndPhysicalObject;
-    PO_tdstPhysicalObject_* pNewPhysicalObject;
-    MOR_stMorphStruct_* mp;
-    short j;
-    PO_tdstPhysicalObject_* pStartPhysicalObject;
-    short xMorphListIndex;
+    unsigned char uc;
     unsigned short uwChannelNumber;
 
     uwChannelNumber = (unsigned short)_xChannelIndex;
@@ -1941,22 +1941,22 @@ short MOR_fn_xMorphing2(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartI
  */
 void MOR_fn_vMorphTo(MOR_stMorphStruct_* mp)
 {
-    short i;
-    unsigned int NbVectsArg;
-    float* pV3Arg;
-    float* pV2Arg;
-    float* pV1Arg;
-    unsigned int NbVects;
-    float* pV3;
-    float* pV2;
-    float* pV1;
-    PO_tdstPhysicalObject_* hMorphedPO;
-    GEO_tdstGeometricObject_* geo3;
-    GEO_tdstGeometricObject_* geo2;
-    GEO_tdstGeometricObject_* geo1;
-    PO_tdstPhysicalObject_* phy1;
-    short k;
     float xMorphRatio;
+    short i;
+    short k;
+    PO_tdstPhysicalObject_* phy1;
+    GEO_tdstGeometricObject_* geo1;
+    GEO_tdstGeometricObject_* geo2;
+    GEO_tdstGeometricObject_* geo3;
+    PO_tdstPhysicalObject_* hMorphedPO;
+    float* pV1;
+    float* pV2;
+    float* pV3;
+    unsigned int NbVects;
+    float* pV1Arg;
+    float* pV2Arg;
+    float* pV3Arg;
+    unsigned int NbVectsArg;
 
     phy1 = *(PO_tdstPhysicalObject_**)(void*)((char*)&((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[0].h_Target + mp->xStartIndexInObjectTable * sizeof(tdstObjectsTableElement_));
     hMorphedPO = mp->pMorphedPhysicalObject;
@@ -1972,17 +1972,16 @@ void MOR_fn_vMorphTo(MOR_stMorphStruct_* mp)
         return;
     }
 
-    for (k = 0; k < mp->ucNbTarget;)
+    for (i = 0; i < mp->ucNbTarget;)
     {
-        if (mp->axCurrent[k] != 0.0f)
+        if (mp->axCurrent[i] != 0.0f)
             break;
-        if (++k == mp->ucNbTarget)
+        if (++i == mp->ucNbTarget)
         {
             for (i = 0; i < GLI_lGetVisualSetNumbertOfLOD(phy1->_hVisualSet); i++)
             {
                 geo3 = hMorphedPO->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject;
-                geo1 = phy1->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject;
-                memcpy(geo3->d_stListOfPoints, geo1->d_stListOfPoints, geo3->xNbPoints * 3 * sizeof(float));
+                memcpy(geo3->d_stListOfPoints, phy1->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject->d_stListOfPoints, geo3->xNbPoints * 3 * sizeof(float));
             }
             return;
         }
@@ -2011,15 +2010,15 @@ void MOR_fn_vMorphTo(MOR_stMorphStruct_* mp)
                 geo3->xBoudingSphereCenter.xX = geo3->xBoudingSphereCenter.xX + stTmp.xX; geo3->xBoudingSphereCenter.xY = geo3->xBoudingSphereCenter.xY + stTmp.xY; geo3->xBoudingSphereCenter.xZ = geo3->xBoudingSphereCenter.xZ + stTmp.xZ;
             }
 
-            pV1Arg = pV1 = (float*)geo1->d_stListOfPoints;
-            pV2Arg = pV2 = (float*)geo2->d_stListOfPoints;
-            pV3Arg = pV3 = (float*)geo3->d_stListOfPoints;
             NbVects = geo3->xNbPoints * 3;
-            NbVectsArg = (geo3->xNbPoints * 3) >> 3;
+            NbVectsArg = (int)NbVects >> 3;
+            pV1 = pV1Arg = (float*)geo1->d_stListOfPoints;
+            pV2 = pV2Arg = (float*)geo2->d_stListOfPoints;
+            pV3 = pV3Arg = (float*)geo3->d_stListOfPoints;
 
             asm {
                 .set noreorder
-                move a2, NbVectsArg
+                daddu a2, NbVectsArg, zero
                 mfc1 t0, xMorphRatio
                 qmtc2 t0, vf6
                 beqz NbVectsArg, end
@@ -2054,8 +2053,8 @@ void MOR_fn_vMorphTo(MOR_stMorphStruct_* mp)
             pV1 += NbVectsArg * 8;
             pV2 += NbVectsArg * 8;
             pV3 += NbVectsArg * 8;
-            NbVects -= NbVectsArg * 8;
-            for (; NbVects != 0; NbVects--)
+            NbVectsArg = NbVects - NbVectsArg * 8;
+            for (; NbVectsArg != 0; NbVectsArg--)
                 *pV3++ += xMorphRatio * (*pV2++ - *pV1++);
         }
     }
@@ -2198,7 +2197,6 @@ void GEO_fn_vMorphAddInMainLoop(void)
     float xDeltaTime;
     short i;
     MOR_stMorphStruct_* mp;
-    float* p_xRate;
     short j;
 
     for (i = 0; i < 50; i++)
@@ -2210,12 +2208,11 @@ void GEO_fn_vMorphAddInMainLoop(void)
             continue;
         if (mp->ucMorphType == 4)
             continue;
-        p_xRate = axRate;
         for (j = 0; j < mp->ucNbTarget; j++)
         {
-            p_xRate[j] = (mp->axEnd[j] - mp->axStart[j]) / (float)mp->iNbMillisecond;
+            ((float*)(int)axRate)[j] = (mp->axEnd[j] - mp->axStart[j]) / (float)mp->iNbMillisecond;
             xDeltaTime = (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
-            mp->axCurrent[j] += xDeltaTime * p_xRate[j];
+            mp->axCurrent[j] += xDeltaTime * ((float*)(int)axRate)[j];
         }
         switch (mp->ucMorphType)
         {

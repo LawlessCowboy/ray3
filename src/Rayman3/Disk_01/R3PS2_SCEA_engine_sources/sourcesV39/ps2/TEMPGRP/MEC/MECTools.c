@@ -2573,26 +2573,26 @@ unsigned char MEC_fn_EdgeAnalysisForCliff(DNM_stDynamics* p_stDynamic, int lObst
         COL_fn_vGetCollidedEgde(lCounter, &V1, &uV2.stVector, &Ind);
         if (Ind < lObstacle)
         {
-            param0 = &p_stObstacle[Ind];
-            if ((param0->m_eType != 0) && !MEC_fn_bMaterialHasType(param0->hMyMaterial, 8) && ((param0->m_stNorm.xZ >= p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope) ? 1 : 0))
+            p_stTmpObstacle = &p_stObstacle[Ind];
+            if ((p_stTmpObstacle->m_eType != 0) && !MEC_fn_bMaterialHasType(p_stTmpObstacle->hMyMaterial, 8) && ((p_stTmpObstacle->m_stNorm.xZ >= p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope) ? 1 : 0))
             {
                 for (i = 0; i < COL_fn_iNbCollidedEdges(); i++)
                 {
                     if ((i != lCounter) && fn_bIsTheSameCollidedEdge(i, &V1, &uV2.stVector, &Ind))
                     {
-                        p_stTmpObstacle = &p_stObstacle[Ind];
-                        if (!MEC_fn_bMaterialHasType(param0->hMyMaterial, 8)
-                            && (MEC_fn_bIn(p_stTmpObstacle->m_stNorm.xZ, p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope) || (p_stTmpObstacle->m_stNorm.xZ < 0.0f))
-                            && (p_stTmpObstacle->m_xCollidedEntity == 8))
+                        param0 = &p_stObstacle[Ind];
+                        if (!MEC_fn_bMaterialHasType(p_stTmpObstacle->hMyMaterial, 8)
+                            && (MEC_fn_bIn(param0->m_stNorm.xZ, p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope) || (param0->m_stNorm.xZ < 0.0f))
+                            && (param0->m_xCollidedEntity == 8))
                         {
-                            V1.xX = p_stTmpObstacle->m_stZonePosition.xX - p_stTmpObstacle->m_stContact.xX;
-                            V1.xY = p_stTmpObstacle->m_stZonePosition.xY - p_stTmpObstacle->m_stContact.xY;
-                            V1.xZ = p_stTmpObstacle->m_stZonePosition.xZ - p_stTmpObstacle->m_stContact.xZ;
-                            if ((p_stTmpObstacle->m_stNorm.xX != 0.0f) || (p_stTmpObstacle->m_stNorm.xY != 0.0f))
+                            V1.xX = param0->m_stZonePosition.xX - param0->m_stContact.xX;
+                            V1.xY = param0->m_stZonePosition.xY - param0->m_stContact.xY;
+                            V1.xZ = param0->m_stZonePosition.xZ - param0->m_stContact.xZ;
+                            if ((param0->m_stNorm.xX != 0.0f) || (param0->m_stNorm.xY != 0.0f))
                             {
-                                uV2.a3_ulWord[0] = *(unsigned int*)&p_stTmpObstacle->m_stNorm.xX;
-                                uV2.a3_ulWord[1] = *(unsigned int*)&p_stTmpObstacle->m_stNorm.xY;
-                                *(unsigned int*)(int)&uV2.a3_ulWord[2] = *(unsigned int*)&p_stTmpObstacle->m_stNorm.xZ;
+                                uV2.a3_ulWord[0] = *(unsigned int*)&param0->m_stNorm.xX;
+                                uV2.a3_ulWord[1] = *(unsigned int*)&param0->m_stNorm.xY;
+                                uV2.a3_ulWord[2] = *(unsigned int*)&param0->m_stNorm.xZ;
                                 *(float*)(int)&uV2.stVector.xZ = 0.0f;
                                 if (MTH_xDot3(V1.xX, uV2.stVector.xX, V1.xY, uV2.stVector.xY, V1.xZ, uV2.stVector.xZ) > 0.0f)
                                 {
@@ -2608,8 +2608,8 @@ unsigned char MEC_fn_EdgeAnalysisForCliff(DNM_stDynamics* p_stDynamic, int lObst
                                         bThereIsAWallGround = 1;
                                         break;
                                     }
-                                    param0->m_stContact.xX = param0->m_stZonePosition.xX;
-                                    param0->m_stContact.xY = param0->m_stZonePosition.xY;
+                                    p_stTmpObstacle->m_stContact.xX = p_stTmpObstacle->m_stZonePosition.xX;
+                                    p_stTmpObstacle->m_stContact.xY = p_stTmpObstacle->m_stZonePosition.xY;
                                     break;
                                 }
                             }

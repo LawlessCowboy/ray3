@@ -3383,11 +3383,11 @@ unsigned char PLA_fn_bSetNewState(HIE_tdstSuperObject_* p_stSuperObject, tdstSta
 void fn_vInternalChangeComportProcedure(tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, tdstComport_* p_stComport, unsigned char _bContinueExecution);
 
 void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSuperObject);
-void HIE_fn_vComputeNewRelativeMatrix();
+void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* hSuperObject);
 void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject_* hSuperObject);
-void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject_* hSuperObject, unsigned int ulCurrentBits);
+void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject_* hSuperObject);
 void fn_vInitAllSubEvents(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hNewSubAnimInUse);
-void fn_vSetAnimInState(tdstState_* hState, unsigned short usChannel);
+void fn_vSetAnimInState(tdstState_* hState, tdstAnim3d_* hAnim);
 void fn_vSetNextStateInState(tdstState_* hState, tdstState_* hNextState);
 void fn_vSetRepeatAnimationInState(tdstState_* hState, unsigned char ucRepeat);
 void fn_vSetSpeedInState(tdstState_* hState, signed char scSpeed);
@@ -3776,6 +3776,64 @@ void CINE_SendRequestsBeginSounds(CINE_tdstCineActor_* hElement)
     }
 }
 
+static inline unsigned char CINE_bCheckEndAllActors(CINE_tdstCine_* hCine)
+{
+    CINE_tdstCineActor_* hActor;
+
+    for (hActor = hCine->hActorList.hFirstElementDyn; hActor != NULL; hActor = hActor->hNextBrotherDyn)
+    {
+        CINE_CheckEndCineActor(hActor);
+        if (hActor->bPlayingAnim)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static inline void HIE_fn_vValidateGlobalMatrix(HIE_tdstSuperObject_* _hSprObj)
+{
+    _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;
+}
+
+#define LST2_M_DynamicInitElement(hElement) \
+{ \
+    (hElement)->hNextBrotherDyn = NULL; \
+    (hElement)->hPrevBrotherDyn = NULL; \
+    (hElement)->hFatherDyn = NULL; \
+}
+
+#define LST2_M_DynamicIsolate(hElement) \
+{ \
+    if ((hElement)->hNextBrotherDyn != NULL) \
+        (hElement)->hNextBrotherDyn->hPrevBrotherDyn = (hElement)->hPrevBrotherDyn; \
+    if ((hElement)->hPrevBrotherDyn != NULL) \
+        (hElement)->hPrevBrotherDyn->hNextBrotherDyn = (hElement)->hNextBrotherDyn; \
+    if ((hElement)->hFatherDyn != NULL) \
+    { \
+        (hElement)->hFatherDyn->lNumberOfElementsDyn--; \
+        if ((hElement)->hFatherDyn->hFirstElementDyn == (hElement)) \
+            (hElement)->hFatherDyn->hFirstElementDyn = (hElement)->hNextBrotherDyn; \
+        if ((hElement)->hFatherDyn->hLastElementDyn == (hElement)) \
+            (hElement)->hFatherDyn->hLastElementDyn = (hElement)->hPrevBrotherDyn; \
+    } \
+    LST2_M_DynamicInitElement(hElement); \
+}
+
+#define LST2_M_DynamicAddTail(hAnchor, hElement) \
+{ \
+    LST2_M_DynamicIsolate(hElement); \
+    (hElement)->hNextBrotherDyn = NULL; \
+    (hElement)->hPrevBrotherDyn = (hAnchor)->hLastElementDyn; \
+    (hElement)->hFatherDyn = (hAnchor); \
+    if ((hAnchor)->hFirstElementDyn == NULL) \
+        (hAnchor)->hFirstElementDyn = (hElement); \
+    else \
+        (hAnchor)->hLastElementDyn->hNextBrotherDyn = (hElement); \
+    (hAnchor)->hLastElementDyn = (hElement); \
+    (hAnchor)->lNumberOfElementsDyn++; \
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 533–673 */
 /* addr: 0x00287c50  size: 1160 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3863,29 +3921,19 @@ void CINE_SendRequestsBeginSounds(CINE_tdstCineActor_* hElement)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma opt_lifetimes off
 void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
 {
-    AI_tdstMind_* p_stMind;
-    HIE_tdstSuperObject_* hChild;
-    tdstDynam_* hDynam;
-    unsigned int ulCurrentBits;
-    tdst3dData_* h_Current3dData;
-    tdstStandardGame_* hStdGame;
-    HIE_tdstSuperObject_* p_stSuperObjCine;
     CINE_tdstCineActor_* hElement;
-    int bFound;
+    HIE_tdstSuperObject_* p_stSuperObjCine;
+    tdstStandardGame_* hStdGame;
+    tdst3dData_* h_Current3dData;
+    unsigned int ulCurrentBits;
+    tdstDynam_* hDynam;
+    HIE_tdstSuperObject_* hChild;
 
-    for (hElement = hCine->hActorList.hFirstElementDyn; hElement != NULL; hElement = hElement->hNextBrotherDyn)
-    {
-        CINE_CheckEndCineActor(hElement);
-        if (hElement->bPlayingAnim)
-        {
-            bFound = 1;
-            break;
-        }
-        bFound = 0;
-    }
-    if (!bFound)
+    if (CINE_bCheckEndAllActors(hCine))
     {
         return;
     }
@@ -3898,54 +3946,96 @@ void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
         p_stSuperObjCine = fn_h_StandardGameGetSuperObject(hElement->p_stActor->h_StandardGame);
         h_Current3dData = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_3dData;
         h_Current3dData->h_CurrentCineActor = hElement;
-        h_Current3dData->ulStartTime = g_ulMode;
-        h_Current3dData->h_WantedState = NULL;
-        if (hElement->bMoveActorAtTheBegin)
+        hStdGame = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_StandardGame;
+        h_Current3dData->ulStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        h_Current3dData->lLastComputeFrame = -1;
+
+        if (hElement->bMoveActorAtTheBegin && (hElement->hSPORef != NULL))
         {
-            if (hElement->hSPORef != NULL)
+            hDynam = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_Dynam;
+            HIE_fn_vUpdateGlobalMatrix(p_stSuperObjCine);
+            *p_stSuperObjCine->hGlobalMatrix = *hElement->hSPORef->hGlobalMatrix;
+            HIE_fn_vComputeNewRelativeMatrix(p_stSuperObjCine);
+            hChild = p_stSuperObjCine->hFirstElementDyn;
+            while (hChild != NULL)
             {
-                hDynam = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_Dynam;
-                HIE_fn_vUpdateGlobalMatrix(p_stSuperObjCine);
-                HIE_fn_vComputeNewRelativeMatrix(p_stSuperObjCine, hElement->hSPORef);
+                HIE_fn_vInvalidateHierarchy(hChild);
+                hChild = hChild->hNextBrotherDyn;
+            }
+            HIE_fn_vValidateGlobalMatrix(p_stSuperObjCine);
+            HIE_fn_vRefreshHierarchy(p_stSuperObjCine);
+            if (hDynam != NULL)
+            {
+                MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), p_stSuperObjCine->hGlobalMatrix);
             }
         }
-        hElement->bPlayingAnim = 1;
+
+        hElement->bPlayingAnim = ulCurrentBits = 1;
+
         if (hElement->bIsASubAnim)
         {
             hElement->hSubAnimInUse = (tdstSubAnimInUse_*)HMU_fn_p_vMalloc(0x28);
-            hElement->hSubAnimInUse->p_stTheSubAnim = (tdstSubAnim_*)hElement;
+            hElement->hSubAnimInUse->p_stTheSubAnim = &hElement->stSubAnim;
             hElement->hSubAnimInUse->ulCustombit = 0;
+            hElement->hSubAnimInUse->xFrameNumber = 0;
+            hElement->hSubAnimInUse->bStop = 1;
             hElement->hSubAnimInUse->ulLoop = hElement->ucRepeatAnimation + 1;
-            hElement->hSubAnimInUse->ulStartFrame = g_ulMode;
+            hElement->hSubAnimInUse->ulStartFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
             fn_vInitAllSubEvents(p_stSuperObjCine, hElement->hSubAnimInUse);
-            hElement->hSubAnimInUse->hNextBrotherDyn = NULL;
-            hElement->hSubAnimInUse->hPrevBrotherDyn = NULL;
-            hElement->hSubAnimInUse->hFatherDyn = NULL;
+            LST2_M_DynamicInitElement(hElement->hSubAnimInUse);
+            LST2_M_DynamicAddTail(&h_Current3dData->hForSubAnimInUseArray, hElement->hSubAnimInUse);
         }
         else
         {
-            hElement->hSubAnimInUse->hNextBrotherDyn = NULL;
-            hElement->hSubAnimInUse->hPrevBrotherDyn = NULL;
-            hElement->hSubAnimInUse->hFatherDyn = NULL;
+            fn_vSetAnimInState(hElement->p_stStateDuringCine, hElement->stSubAnim.p_stSubAnim);
+            if (hElement->p_stStateAfterCine != hElement->p_stStateDuringCine)
+            {
+                fn_vSetNextStateInState(hElement->p_stStateDuringCine, hElement->p_stStateAfterCine);
+            }
+            else
+            {
+                fn_vSetNextStateInState(hElement->p_stStateDuringCine, NULL);
+            }
+            fn_vSetRepeatAnimationInState(hElement->p_stStateDuringCine, hElement->ucRepeatAnimation);
+            fn_vSetSpeedInState(hElement->p_stStateDuringCine, hElement->scSpeedAnim);
+            PLA_fn_bSetNewState(p_stSuperObjCine, hElement->p_stStateDuringCine, 1, 0, 0, 0, 0.0f, 0);
+            if (hElement->bChangeComportBegin)
+            {
+                if (hElement->p_stIntelBegin != NULL)
+                {
+                    AI_tdstMind_* p_stMind = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_Brain->p_stMind;
+                    fn_vInternalChangeComportProcedure(p_stMind->p_stIntelligence, hElement->p_stIntelBegin, !p_stMind->bDoingIntel);
+                }
+            }
+            if (hElement->bChangeReflexBegin)
+            {
+                if (hElement->p_stReflexBegin != NULL)
+                {
+                    AI_tdstMind_* p_stMind = ((tdstEngineObject_*)p_stSuperObjCine->hLinkedObject.p_stCharacter)->h_Brain->p_stMind;
+                    fn_vInternalChangeComportProcedure(p_stMind->p_stReflex, hElement->p_stReflexBegin, p_stMind->bDoingIntel);
+                }
+            }
         }
+
+        ulCurrentBits = hStdGame->ulCustomBits;
+        hElement->bPreviousIAState = ulCurrentBits & 0x10000;
+        hElement->bPreviousMecaState = ulCurrentBits & 0x8000;
+        if (hElement->bSkipIA)
+        {
+            ulCurrentBits |= 0x10000;
+            hStdGame->ulCustomBits = ulCurrentBits;
+        }
+        if (hElement->bSkipMeca)
+        {
+            hStdGame->ulCustomBits = ulCurrentBits | 0x8000;
+        }
+        CINE_SendRequestsBeginSounds(hElement);
+        hStdGame->ulAICustomBits |= 0x400000;
         hElement = hElement->hNextBrotherDyn;
     }
+    hCine->bPlaying = 1;
 }
-
-static inline unsigned char CINE_bCheckEndAllActors(CINE_tdstCine_* hCine)
-{
-    CINE_tdstCineActor_* hActor;
-
-    for (hActor = hCine->hActorList.hFirstElementDyn; hActor != NULL; hActor = hActor->hNextBrotherDyn)
-    {
-        CINE_CheckEndCineActor(hActor);
-        if (hActor->bPlayingAnim)
-        {
-            return 1;
-        }
-    }
-    return 0;
-}
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 677–782 */
 /* addr: 0x00287930  size: 796 bytes */

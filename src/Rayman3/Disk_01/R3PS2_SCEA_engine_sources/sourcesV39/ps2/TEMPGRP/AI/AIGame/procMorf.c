@@ -2946,7 +2946,7 @@ struct tdstProhibit_ {
 
 unsigned char g_ucAIModuleId;
 
-short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, int _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType);
+short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType);
 short MOR_fn_xStopMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex);
 short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIndexInObjectTable, short* _axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float* _axStart, float* _axEnd, unsigned char _ucMorphType, short _xChannelIndex);
 int PLA_bCheckDistForMorph(HIE_tdstSuperObject_* p_stActorSO);
@@ -3280,6 +3280,11 @@ tdstNodeInterpret_* fn_p_stIsMorphing(HIE_tdstSuperObject_* p_SuperObjPerso, tds
  */
 tdstNodeInterpret_* fn_p_stMorphing(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
+    /* Block-scope redeclaration with an int start index: retail passes xStart - 1
+       without narrowing it to short (as for short arguments elsewhere, the retail
+       compiler omits the conversion our MWCC emits), while fn_p_stMorphingMT needs
+       the true short parameter declared above. */
+    short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, int _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType);
     tdstGetSetParam_ stValue[4];
     float xRatio;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -3359,63 +3364,61 @@ tdstNodeInterpret_* fn_p_stMorphing(HIE_tdstSuperObject_* p_SuperObjPerso, tdstN
  */
 tdstNodeInterpret_* fn_p_stMorphingMT(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    HIE_tdstSuperObject_* p_stResultOwnerPerso;
-    HIE_tdstSuperObject_* p_stResultOwnerPerso2;
-    HIE_tdstSuperObject_* hNewSuperObjPerso;
-    tdstArray_* p_stArray;
-    tdstGetSetParam_ stParam;
-    AI_tdstMind_* p_stMind2;
-    AI_tdstMind_* p_stMind1;
-    unsigned char i;
-    unsigned char iMaxArraySize;
-    unsigned char ucArrayId2;
-    unsigned char ucArrayId1;
-    tdstGetSetParam_ stValue[2];
-    short xChannelIndex;
-    float axRatio[10];
-    short axEndIndexInObjectTable[10];
     short xStartIndexInObjectTable;
-    int iTreeResult;
+    short axEndIndexInObjectTable[10];
+    float axRatio[10];
+    short xChannelIndex;
+    tdstGetSetParam_ stValue[2];
+    unsigned char ucArrayId1;
+    unsigned char ucArrayId2;
+    unsigned char iMaxArraySize;
+    unsigned char i;
+    unsigned char j;
+    AI_tdstMind_* p_stMind1;
+    AI_tdstMind_* p_stMind2;
+    tdstGetSetParam_ stParam;
+    tdstArray_* p_stArray;
+    HIE_tdstSuperObject_* hNewSuperObjPerso;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator((p_stTree - 1)->uDummy.uId.eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[0]);
 
-    if (p_stTree->eType == 2)
     {
-        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
+        HIE_tdstSuperObject_* p_stResultOwnerPerso;
+        if (p_stTree->eType == 2)
+        {
+            p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
+        }
+        else
+        {
+            p_stResultOwnerPerso = p_SuperObjPerso;
+        }
+        ucArrayId1 = (unsigned char)p_stTree->uDummy.uId.eProcedureId;
+        p_stTree++;
+        p_stMind1 = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
     }
-    else
     {
-        p_stResultOwnerPerso = p_SuperObjPerso;
+        HIE_tdstSuperObject_* p_stResultOwnerPerso;
+        if (p_stTree->eType == 2)
+        {
+            p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
+        }
+        else
+        {
+            p_stResultOwnerPerso = p_SuperObjPerso;
+        }
+        p_stMind2 = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+        ucArrayId2 = (unsigned char)p_stTree->uDummy.uId.eProcedureId;
     }
 
-    ucArrayId1 = (unsigned char)p_stTree->uDummy.uId.eProcedureId;
-
-    p_stTree++;
-
-    p_stMind1 = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-
-    if (p_stTree->eType == 2)
-    {
-        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso2);
-    }
-    else
-    {
-        p_stResultOwnerPerso2 = p_SuperObjPerso;
-    }
-
-    ucArrayId2 = (unsigned char)p_stTree->uDummy.uId.eProcedureId;
-
-    p_stMind2 = p_stResultOwnerPerso2->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-
-    iTreeResult = (int)fn_p_stEvalTree(p_SuperObjPerso, p_stTree + 1, &stValue[1]);
-
-    xChannelIndex = stValue[1].uDummy.uParam.wValue;
-    xStartIndexInObjectTable = stValue[0].uDummy.uParam.wValue - 1;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree + 1, &stValue[1]);
 
     p_stArray = (tdstArray_ *)((char *)p_stMind1->p_stDsgMem->p_cDsgMemBuffer + p_stMind1->p_stDsgMem->p_p_stDsgVar[0]->p_stDsgVarInfo[ucArrayId1].ulOffsetInDsgMem);
-    iMaxArraySize = p_stArray->ucMaxSize;
+    xChannelIndex = stValue[1].uDummy.uParam.wValue;
+    j = p_stArray->ucMaxSize;
+    iMaxArraySize = j;
+    xStartIndexInObjectTable = stValue[0].uDummy.uParam.wValue - 1;
 
     if (iMaxArraySize > 10)
     {
@@ -3424,21 +3427,22 @@ tdstNodeInterpret_* fn_p_stMorphingMT(HIE_tdstSuperObject_* p_SuperObjPerso, tds
 
     for (i = 0; i < iMaxArraySize; i++)
     {
+        j = (unsigned int)i;
         if (fn_ucGetDsgVar(ucArrayId1, i, p_stMind1, &stParam) == 1)
         {
-            ((short*)(int)axEndIndexInObjectTable)[i] = stParam.uDummy.uParam.wValue - 1;
+            ((short *)axEndIndexInObjectTable)[i] = stParam.uDummy.uParam.wValue - 1;
         }
 
-        if (fn_ucGetDsgVar(ucArrayId2, i, p_stMind2, &stParam) == 1)
+        if (fn_ucGetDsgVar(ucArrayId2, j, p_stMind2, &stParam) == 1)
         {
-            ((float*)(int)axRatio)[i] = 0.01f * stParam.uDummy.uParam.lValue;
+            ((float *)axRatio)[i] = 0.01f * stParam.uDummy.uParam.lValue;
         }
     }
 
-    if (MOR_fn_xMorphing(p_SuperObjPerso, xStartIndexInObjectTable, &axEndIndexInObjectTable[0], iMaxArraySize, &axRatio[0], xChannelIndex, 2) == -1)
+    if (MOR_fn_xMorphing(p_SuperObjPerso, xStartIndexInObjectTable, axEndIndexInObjectTable, iMaxArraySize, axRatio, xChannelIndex, 2) == -1)
     {
         Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires objects with the same number of points"); Erm_fn_ClearLastError(0);
     }
 
-    return (tdstNodeInterpret_ *)iTreeResult;
+    return p_stTree;
 }

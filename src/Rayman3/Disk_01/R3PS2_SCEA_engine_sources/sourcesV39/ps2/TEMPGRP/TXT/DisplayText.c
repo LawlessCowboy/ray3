@@ -3930,7 +3930,11 @@ inline float TXT_fn_fGetKerning(unsigned char ucFirst, unsigned char ucSecond, _
         {
             if (p_stDefC->uwXBlackBox == 0)
                 return 0.0f;
-            return (float)p_stDefC->uwW / (float)p_stDefC->uwXBlackBox * (float)p_stFont->TabOfKerningPairsNotNull[i].wKernAmount;
+            {
+                float fKern = (float)p_stDefC->uwW / (float)p_stDefC->uwXBlackBox;
+                fKern *= p_stFont->TabOfKerningPairsNotNull[i].wKernAmount;
+                return fKern;
+            }
         }
     }
     return 0.0f;

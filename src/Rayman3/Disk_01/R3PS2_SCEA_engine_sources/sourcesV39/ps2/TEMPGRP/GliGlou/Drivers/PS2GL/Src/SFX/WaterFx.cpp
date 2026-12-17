@@ -3636,8 +3636,9 @@ void C_WaterFx::Process(void)
     {
         for (i = (unsigned int)(0.2f * (float)m_ulGridSize[0]); i != 0; i--)
         {
-            row = (unsigned int)FRR(1.0f, (float)(m_ulGridSize[0] - 1));
-            line = (unsigned int)FRR(1.0f, (float)(m_ulGridSize[1] - 1));
+            const float fOne = 1.0f;
+            row = (unsigned int)FRR(fOne, (float)(m_ulGridSize[0] - 1));
+            line = (unsigned int)FRR(fOne, (float)(m_ulGridSize[1] - 1));
             ((short*)m_pGrids[0])[row + sx * line] += FRR(-m_fPerturbationStrength, m_fPerturbationStrength);
             ((short*)m_pGrids[0])[row + sx * line + 1] += FRR(-m_fPerturbationStrength, m_fPerturbationStrength);
             ((short*)m_pGrids[0])[row + sx * (line + 1)] += FRR(-m_fPerturbationStrength, m_fPerturbationStrength);
@@ -4199,9 +4200,9 @@ void AE_Filter_BrightNess_n_Contrast(float* AE_Bright_Cont)
      * register for both loops. */
     for (i = 0; i < 3; i++)
     {
-        ((float*)(int)Colors)[i] = AE_Bright_Cont[i];
-        if (((float*)(int)Colors)[i] < 0.0f) ((float*)(int)Colors)[i] = 0.0f;
-        if (((float*)(int)Colors)[i] > 1.0f) ((float*)(int)Colors)[i] = 1.0f;
+        Colors[i] = AE_Bright_Cont[i];
+        if (Colors[i] < 0.0f) Colors[i] = 0.0f;
+        if (Colors[i] > 1.0f) Colors[i] = 1.0f;
     }
 
     PS2glBegin(4);

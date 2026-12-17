@@ -1981,50 +1981,64 @@ void GAM_MultiVP_fn_vInitMultiPlayerMode(void)
  */
 void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns)
 {
-    unsigned char ucNumberOfLines;
-    unsigned short uwLineSizePercentage;
-    unsigned short uwColumnSizePercentage;
-    unsigned short uwColumnPercentInit;
-    unsigned short uwLinePercentInit;
-    unsigned short uwColumnPercent = 0;
-    unsigned short uwLinePercent;
     unsigned char ucIndex;
+    unsigned short uwLinePercent;
+    unsigned short uwColumnPercent;
+    unsigned short uwLinePercentInit = 0;
+    unsigned short uwColumnPercentInit = 0;
+    unsigned short uwColumnSizePercentage;
+    unsigned short uwLineSizePercentage;
+    unsigned char ucNumberOfLines;
 
-    ucNumberOfLines = (unsigned char)(_ucNumberOfPlayers / _ucNumberOfColumns);
-    if ((_ucNumberOfPlayers % _ucNumberOfColumns) != 0) { uwLinePercent = 0; ucNumberOfLines = (unsigned char)(ucNumberOfLines + 1); }
+    ucNumberOfLines = _ucNumberOfPlayers / _ucNumberOfColumns;
+    if (_ucNumberOfPlayers % _ucNumberOfColumns)
+        ucNumberOfLines++;
+
     if (g_stEngineStructure.ucMiniScreenRatioInMultiMode == 1)
     {
-        uwColumnSizePercentage = (unsigned short)(100.0f / (float)_ucNumberOfColumns);
-        uwLineSizePercentage = (unsigned short)(100.0f / (float)ucNumberOfLines);
+        uwColumnSizePercentage = (unsigned short)(100.0f / _ucNumberOfColumns);
+        uwLineSizePercentage = (unsigned short)(100.0f / ucNumberOfLines);
     }
-    else if (_ucNumberOfColumns >= g_stEngineStructure.ucMiniScreenRatioInMultiMode)
+    else if (_ucNumberOfColumns < ucNumberOfLines)
     {
-        uwLineSizePercentage = (unsigned short)(100.0f / (float)ucNumberOfLines);
+        uwLineSizePercentage = (unsigned short)(100.0f / ucNumberOfLines);
         uwColumnSizePercentage = uwLineSizePercentage;
-        uwLinePercent = (unsigned short)((100 - uwLineSizePercentage * _ucNumberOfColumns) / 2);
+        uwColumnPercentInit = (100 - uwLineSizePercentage * _ucNumberOfColumns) / 2;
     }
     else
     {
-        uwColumnSizePercentage = (unsigned short)(100.0f / (float)_ucNumberOfColumns);
+        uwColumnSizePercentage = (unsigned short)(100.0f / _ucNumberOfColumns);
         uwLineSizePercentage = uwColumnSizePercentage;
-        uwColumnPercentInit = (unsigned short)((100 - uwColumnSizePercentage * g_stEngineStructure.ucMiniScreenRatioInMultiMode) / 2);
+        uwLinePercentInit = (100 - uwColumnSizePercentage * ucNumberOfLines) / 2;
     }
-    uwColumnPercentInit = uwColumnPercent;
+
+    uwLinePercent = uwLinePercentInit;
+    uwColumnPercent = uwColumnPercentInit;
     for (ucIndex = 0; ucIndex < _ucNumberOfPlayers; ucIndex++)
     {
         fn_vChangeViewPortPercent(ucIndex, 1, 1, uwColumnSizePercentage, uwLineSizePercentage, 0, 0, 0, 0, 0, 0);
-        fn_vChangeViewPortPercent(ucIndex, 1, 5, 0, 0, 0, 0, 0, 0, uwLinePercent, uwColumnPercent);
+        fn_vChangeViewPortPercent(ucIndex, 1, 5, 0, 0, 0, 0, 0, 0, uwColumnPercent, uwLinePercent);
+
         fn_vChangeViewPortPercent(ucIndex, 0, 1, uwColumnSizePercentage, uwLineSizePercentage, 0, 0, 0, 0, 0, 0);
-        fn_vChangeViewPortPercent(ucIndex, 0, 5, 0, 0, 0, 0, 0, 0, uwLinePercent, uwColumnPercent);
-        if (((ucIndex + 1) / _ucNumberOfColumns) != 0) { uwLinePercent = (unsigned short)(uwLinePercent + uwLineSizePercentage); }
-        else { uwColumnPercent = (unsigned short)(uwColumnPercent + uwColumnSizePercentage); }
+        fn_vChangeViewPortPercent(ucIndex, 0, 5, 0, 0, 0, 0, 0, 0, uwColumnPercent, uwLinePercent);
+
+        if ((ucIndex + 1) % _ucNumberOfColumns)
+        {
+            uwColumnPercent = uwColumnPercent + (short)uwColumnSizePercentage;
+        }
+        else
+        {
+            uwColumnPercent = uwColumnPercentInit;
+            uwLinePercent = uwLinePercent + (short)uwLineSizePercentage;
+        }
     }
-    if (g_stEngineStructure.h_DbgCamCharacter == NULL)
+
+    if (g_stEngineStructure.h_DbgCamCharacter)
     {
-        fn_vChangeViewPortPercent(0, 1, 1, 0, 100, 0, 0, 0, 0, 0, 0);
-        fn_vChangeViewPortPercent(0, 0, 1, 0, 100, 0, 0, 0, 0, 0, 0);
-        fn_vChangeViewPortPercent(1, 1, 3, 0, 0, 0, 0, 0, 0, 0, 25);
-        fn_vChangeViewPortPercent(1, 1, 1, 0, 25, 0, 0, 0, 0, 0, 0);
+        fn_vChangeViewPortPercent(0, 1, 1, 100, 100, 0, 0, 0, 0, 0, 0);
+        fn_vChangeViewPortPercent(0, 0, 1, 100, 100, 0, 0, 0, 0, 0, 0);
+        fn_vChangeViewPortPercent(1, 1, 3, 0, 0, 0, 0, 0, 0, 0, 360);
+        fn_vChangeViewPortPercent(1, 1, 1, 25, 25, 0, 0, 0, 0, 0, 0);
     }
 }
 

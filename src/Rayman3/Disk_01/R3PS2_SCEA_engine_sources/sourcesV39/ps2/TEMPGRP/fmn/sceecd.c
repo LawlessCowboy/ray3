@@ -208,14 +208,13 @@ static inline int FindChild(stFile_** ppLevel, char* work)
 {
     int numBytes;
     int i;
-    stFile_* pLevel = *ppLevel;
-    if (pLevel->pChild == NULL) {
-        ReadDirInCache(pLevel);
+    if ((*ppLevel)->pChild == NULL) {
+        ReadDirInCache(*ppLevel);
     }
-    if (pLevel->pChild != NULL) {
-        for (i = 0, numBytes = 0; i < pLevel->nb_sons; numBytes += 32, i++) {
-            if (strcmp(work, (char*)pLevel->pChild + numBytes + 0xC) == 0) {
-                *ppLevel = &pLevel->pChild[i];
+    if ((*ppLevel)->pChild != NULL) {
+        for (i = 0, numBytes = 0; i < (*ppLevel)->nb_sons; numBytes += 32, i++) {
+            if (strcmp(work, (char*)(*ppLevel)->pChild + numBytes + 0xC) == 0) {
+                *ppLevel = &(*ppLevel)->pChild[i];
                 return (*ppLevel)->length;
             }
         }
@@ -331,19 +330,25 @@ int SCEECdSearchFile(anon_0* fp, char* name)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+static inline int CD_ReadSector(unsigned long sector, unsigned char* buf)
+{
+    CDmode.trycount = 20;
+    CDmode.spindlctrl = 0;
+    CDmode.datapattern = 0;
+    g_NbSectRead++;
+    return SearchSectorCache(sector, buf);
+}
 #pragma opt_unroll_loops off
 int ReadDirInCache(stFile_* pLevel)
 {
     int i;
+    int first;
     int last;
-    stFile_* pNewFile;
-    unsigned char* first;
-    int numSectors;
-    char work[16];
     int l;
     int j;
-    int n;
-    unsigned int uiSector;
+    char work[16];
+    int numSectors;
+    stFile_* pNewFile;
     numSectors = (pLevel->length + 0x7FF) >> 11;
     pLevel->pChild = &ax_FileCache[g_NbCacheFiles];
     pLevel->nb_sons = 0;
@@ -352,32 +357,25 @@ int ReadDirInCache(stFile_* pLevel)
     }
     for (i = 0; i < numSectors; i++) {
         last = 0;
-        uiSector = pLevel->sector + i;
-        CDmode.trycount = 20;
-        g_NbSectRead++;
-        CDmode.spindlctrl = 0;
-        CDmode.datapattern = 0;
-        SearchSectorCache((unsigned long)uiSector, loadbuf);
-        while (*(first = loadbuf + last) != 0) {
-            l = first[0x20];
-            n = last + 0x21;
+        CD_ReadSector(pLevel->sector + i, loadbuf);
+        while (loadbuf[last] != 0) {
+            first = last + 0x21;
+            l = last + 0x20 + loadbuf[last + 0x20];
             j = 0;
-            if (n <= last + 0x20 + l) {
-                do {
-                    work[j] = loadbuf[n];
-                    n++;
-                    j++;
-                } while (n <= last + 0x20 + l);
+            while (first <= l) {
+                *(char*)((int)work + j) = loadbuf[first];
+                first++;
+                j++;
             }
-            work[j] = 0;
+            *(char*)((int)work + j) = 0;
             pNewFile = &ax_FileCache[g_NbCacheFiles++];
             memset(pNewFile, 0, 32);
             strncpy(pNewFile->name, work, 16);
             pNewFile->name[15] = 0;
-            pNewFile->sector = first[2] + (first[3] << 8) + (first[4] << 16) + (first[5] << 24);
-            pNewFile->length = first[10] + (first[11] << 8) + (first[12] << 16) + (first[13] << 24);
+            pNewFile->sector = loadbuf[last + 2] + (loadbuf[last + 3] << 8) + (loadbuf[last + 4] << 16) + (loadbuf[last + 5] << 24);
+            pNewFile->length = loadbuf[last + 10] + (loadbuf[last + 11] << 8) + (loadbuf[last + 12] << 16) + (loadbuf[last + 13] << 24);
             pLevel->nb_sons++;
-            last += first[0];
+            last += loadbuf[last];
         }
     }
     return 0;

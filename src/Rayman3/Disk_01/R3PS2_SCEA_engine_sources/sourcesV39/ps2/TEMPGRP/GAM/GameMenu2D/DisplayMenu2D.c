@@ -768,6 +768,8 @@ void fn_vDrawAreYouSurePage(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void fn_vDrawClassicPage(void)
 {
     float Y;
@@ -803,6 +805,7 @@ void fn_vDrawClassicPage(void)
             Y += 110.0f;
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 745–769 */
 /* addr: 0x00295180  size: 1064 bytes */
@@ -1081,6 +1084,11 @@ void fn_vDrawCenteredYesNo(float X, float Y, int State)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+static inline void fn_vDrawOnOffAt(float X, float Y, int State)
+{
+    fn_vDrawOnOff(X, Y, State);
+}
+
 void fn_vDrawVideoOptionPage(void)
 {
     char szMsg[50];
@@ -1105,12 +1113,12 @@ void fn_vDrawVideoOptionPage(void)
         else
         {
             sprintf(szMsg, "\\jc\\z250:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[i]);
-            TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 10.0f * g_XText, 400 + 110 * i, 0.0f, 0xFFF5E9CF);
+            fn_vDrawUnselectedText(szMsg, 10.0f * g_XText, 400 + 110 * i);
         }
 
         if (i == 1)
         {
-            fn_vDrawOnOff(250.0f + 10.0f * g_XText, 400 + 110 * i, aMenu2DPages[g_CurrentMenu2DPage].aValue[i]);
+            fn_vDrawOnOffAt(250.0f + 10.0f * g_XText, 400 + 110 * i, aMenu2DPages[g_CurrentMenu2DPage].aValue[i]);
             g_XText = g_XTextOld;
         }
     }
@@ -1131,34 +1139,29 @@ void fn_vDrawVideoOptionPage(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Line 990 and line 994 each cover a whole draw block: an inlined helper. */
+static inline void fn_vDrawOneGraduation(float xX, float yY, unsigned long ulColor)
+{
+    GLI_vEnd2DSpritesWithUVs();
+    GLI_vSetGlobalAlpha(255.0f);
+    GLI_vDraw2DRectangleWithColor(xX * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+        (1.5f + xX) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+        yY * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
+        (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, ulColor);
+    GLI_vEnd2DSpritesWithUVs();
+    GLI_vSetGlobalAlpha(255.0f);
+}
+
 void fn_vDrawGraduation(float xX, float yY, unsigned char NbGradOn)
 {
     unsigned char i;
 
     for (i = 0; i < 10; i++)
     {
-        if (i < NbGradOn)
-        {
-            GLI_vEnd2DSpritesWithUVs();
-            GLI_vSetGlobalAlpha(255.0f);
-            GLI_vDraw2DRectangleWithColor((xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-                (1.5f + xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-                yY * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
-                (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xFF9597B0);
-            GLI_vEnd2DSpritesWithUVs();
-            GLI_vSetGlobalAlpha(255.0f);
-        }
+        if (i >= NbGradOn)
+            fn_vDrawOneGraduation(xX + 2.0f * i, yY, 0xFF9597B0);
         else
-        {
-            GLI_vEnd2DSpritesWithUVs();
-            GLI_vSetGlobalAlpha(255.0f);
-            GLI_vDraw2DRectangleWithColor((xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-                (1.5f + xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-                yY * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
-                (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xFFFFDA00);
-            GLI_vEnd2DSpritesWithUVs();
-            GLI_vSetGlobalAlpha(255.0f);
-        }
+            fn_vDrawOneGraduation(xX + 2.0f * i, yY, 0xFFFFDA00);
     }
 }
 
@@ -2558,7 +2561,7 @@ static inline void fn_vDrawBlackScreen(void)
 }
 
 /* Retail inlines fn_vDrawSelectedText inside this helper (two levels). */
-#pragma inline_depth(2)
+#pragma inline_depth(3)
 static inline void fn_vDrawHelpPage(void)
 {
     char szMsg[50];

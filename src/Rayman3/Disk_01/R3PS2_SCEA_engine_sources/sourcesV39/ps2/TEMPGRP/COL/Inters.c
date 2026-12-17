@@ -1120,21 +1120,36 @@ unsigned char INT_fn_bFastRejectIntersectSegmentWithTriangle(MTH3D_tdstVector_* 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* R5900 accumulator dot product of two vectors straight into a named local,
+ * as one statement (retail maps the loads and mula/madda/madd to one line).
+ * The result must be written into xDotProdPara itself: through an inline
+ * helper's return value MWCC colours it after the second dot's operands
+ * (xDot f2 / VertexA.z f1 swapped). */
+#define MTH3D_M_vDotProductVectorTo(_result, _p_stA, _p_stB)          \
+    {                                                                   \
+        float _xAX, _xBX, _xAY, _xBY, _xAZ, _xBZ;                       \
+        _xBX = (_p_stB)->xX; _xAX = (_p_stA)->xX;                       \
+        _xBY = (_p_stB)->xY; _xAY = (_p_stA)->xY;                       \
+        _xBZ = (_p_stB)->xZ; _xAZ = (_p_stA)->xZ;                       \
+        asm { mula.s _xAX, _xBX }                                       \
+        asm { madda.s _xAY, _xBY }                                      \
+        asm { madd.s _result, _xAZ, _xBZ }                              \
+    }
+
 /* optimization_level 4 must wrap the definition (around the prototype it has
- * no effect).  Still register-EQUIVALENT (7 rows): retail colours xDot f1,
- * VertexA.z f2, neg f2; xNeg is a named stand-in for the neg temporary. */
+ * no effect). */
 #pragma push
 #pragma optimization_level 4
 unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVertex2, MTH3D_tdstVector_* p_stVertex3, MTH3D_tdstVector_* p_stNormal, float xDPlan, float* p_xT, MTH3D_tdstVector_* p_stHit)
 {
-    float xDotProdPara;
     float xDivid;
+    float xDotProdPara;
     float xT;
 
     if (!INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3))
         return 0;
 
-    xDotProdPara = MTH_xDot3R(p_stNormal->xX, p_stVectAB->xX, p_stNormal->xY, p_stVectAB->xY, p_stNormal->xZ, p_stVectAB->xZ);
+    MTH3D_M_vDotProductVectorTo(xDotProdPara, p_stNormal, p_stVectAB);
 
     if (xDotProdPara < 0.0f)
     {

@@ -239,6 +239,52 @@ void J_New_GetInterpolPointOnEdge(J_New_ParticleFace_* pFace, J_New_InterpolPoin
     pPoint->UVs[1] = pUV1[p1 * 2] * A[0] + pUV1[p2 * 2] * A[1];
 }
 
+/* Inline helpers of J_New_CreateParticlesOnFace: the retail line map puts the
+ * noise-table fill on one line (211) and each edge test on one line
+ * (261/263/265); the edge test reads B through a pointer so retail's reloads
+ * of the second vertex U in each non-dominating block are reproduced. */
+inline void J_New_InitNoiseTable(void)
+{
+    int k;
+    J_New_g_pNoiseTable = (float*)malloc(0x2010);
+    for (k = 0; k < 0x804; k++)
+    {
+        J_New_g_pNoiseTable[k] = 10.0f * ((float)rand() / 2147483648.0f) - 5.0f;
+    }
+}
+
+inline int J_New_IsOnEdge(float U, float* A, float* B)
+{
+    if (U == *A && U == *B)
+    {
+        return 0;
+    }
+    if ((U >= *A && U <= *B) || (U >= *B && U <= *A))
+    {
+        return 1;
+    }
+    return 0;
+}
+
+inline int J_New_IsOnEdgeB(float U, float* A, float B)
+{
+    if (U == *A && U == B)
+    {
+        return 0;
+    }
+    if ((U >= *A && U <= B) || (U >= B && U <= *A))
+    {
+        return 1;
+    }
+    return 0;
+}
+
+inline void J_New_LoadNoise(float* pNoise)
+{
+    asm {
+        lqc2 vf25, 0(pNoise)
+    }
+}
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_newSG.c lines 194–308 */
 /* addr: 0x002cf6b0  size: 1372 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -304,127 +350,111 @@ void J_New_GetInterpolPointOnEdge(J_New_ParticleFace_* pFace, J_New_InterpolPoin
  */
 unsigned int J_New_CreateParticlesOnFace(float (*pParticles)[4], unsigned int MaxParticles, J_New_ParticleFace_* pFace, float _fU, float _fV, float NoiseLevel)
 {
-    int Edge[3];
-    int NbEdges;
-    float Noise[4];
-    float InvfV;
-    float InvfU;
-    unsigned int NbGenerated;
-    float V;
-    float FirstV;
-    float LastV;
-    float RealMaxV;
-    float RealMinV;
-    float MaxV;
     float MinV;
-    J_New_InterpolPoint_* pt2;
+    float V;
     J_New_InterpolPoint_* pt1;
-    J_New_InterpolPoint_ p2;
-    J_New_InterpolPoint_ p1;
-    float RealMaxU;
+    J_New_InterpolPoint_* pt2;
+    unsigned int NbGenerated;
     float RealMinU;
+    int NbEdges;
+    float InvfU;
+    J_New_InterpolPoint_ p1;
+    J_New_InterpolPoint_ p2;
     float U;
-    float LastU;
+    float InvfV;
     float FirstU;
-    float MaxU;
-    float MinU;
+    float LastV;
     unsigned int i;
-    float* pNoise;
-    int bFound;
+    float MinU;
+    float MaxU;
+    float RealMaxU;
+    int j;
+    float LastU;
+    float MaxV;
+    float FirstV;
+    float Noise[4];
+    float RealMaxV;
+    int Edge[3];
+    float U0;
+
+    NbGenerated = 0;
 
     InvfU = 1.0f / _fU;
     InvfV = 1.0f / _fV;
 
     if (J_New_g_pNoiseTable == 0)
     {
-        J_New_g_pNoiseTable = (float*)malloc(0x2010);
-        for (i = 0; i < 0x804; i++)
-        {
-            J_New_g_pNoiseTable[i] = 10.0f * ((float)rand() / 2147483648.0f) - 5.0f;
-        }
+        J_New_InitNoiseTable();
     }
 
     J_New_g_NoiseLevel = NoiseLevel;
     Noise[0] = NoiseLevel;
-    pNoise = &Noise[0];
-    asm {
-        lqc2 vf25, 0(pNoise)
-    }
+    J_New_LoadNoise(Noise);
 
-    MinV = pFace->pUVs[0][0];
-    MaxV = MinV;
+    MinU = MaxU = pFace->pUVs[0][0];
     for (i = 1; i < 3; i++)
     {
-        V = pFace->pUVs[i][0];
-        if (V < MinV) { MinV = V; }
-        if (!(V <= MaxV)) { MaxV = V; }
+        LastU = pFace->pUVs[i][0];
+        if (LastU < MinU) MinU = LastU;
+        if (LastU > MaxU) MaxU = LastU;
     }
 
-    RealMinV = _fU * (float)(int)(MinV * InvfU);
-    if (RealMinV < MinV) { RealMinV += _fU; }
-    FirstV = RealMinV;
-    while (FirstV + _fU <= MaxV) { FirstV += _fU; }
-    if (RealMinV <= MaxV)
-    {
-        LastV = FirstV + 0.5f * _fU;
-        if (LastV < MinV) { return 0; }
-    }
-    else
-    {
-        return 0;
-    }
+    RealMinU = _fU * (float)(int)(MinU * InvfU);
+    RealMinU = (RealMinU < MinU) ? RealMinU + _fU : RealMinU;
+    FirstU = RealMinU;
+    while (FirstU + _fU <= MaxU) FirstU += _fU;
+    RealMaxU = FirstU;
+    LastU = FirstU + 0.5f * _fU;
+    if ((RealMinU > MaxU) || (LastU < MinU)) return 0;
 
-    NbGenerated = 0;
-    i = 0;
-    for (U = RealMinV; U <= LastV; U += _fU)
+    j = 0;
+    U = RealMinU;
+    while ((U <= LastU) && (NbGenerated < MaxParticles))
     {
+        /* The int-cast Edge stores give retail's unfolded stack base; they make
+         * Edge address-taken, so the first vertex U is held in U0 for the
+         * third edge test to keep retail's cached load. */
         NbEdges = 0;
-
-        if (U == pFace->pUVs[0][0] && U == pFace->pUVs[1][0]) { bFound = 0; }
-        else if ((U >= pFace->pUVs[0][0] && U <= pFace->pUVs[1][0]) || (U >= pFace->pUVs[1][0] && U <= pFace->pUVs[0][0])) { bFound = 1; }
-        else { bFound = 0; }
-        if (bFound) { Edge[NbEdges] = 0; NbEdges = NbEdges + 1; }
-
-        if (U == pFace->pUVs[1][0] && U == pFace->pUVs[2][0]) { bFound = 0; }
-        else if ((U >= pFace->pUVs[1][0] && U <= pFace->pUVs[2][0]) || (U >= pFace->pUVs[2][0] && U <= pFace->pUVs[1][0])) { bFound = 1; }
-        else { bFound = 0; }
-        if (bFound) { Edge[NbEdges] = 1; NbEdges = NbEdges + 1; }
-
-        if (U == pFace->pUVs[2][0] && U == pFace->pUVs[0][0]) { bFound = 0; }
-        else if ((U >= pFace->pUVs[2][0] && U <= pFace->pUVs[0][0]) || (U >= pFace->pUVs[0][0] && U <= pFace->pUVs[2][0])) { bFound = 1; }
-        else { bFound = 0; }
-        if (bFound) { Edge[NbEdges] = 2; NbEdges = NbEdges + 1; }
+        U0 = pFace->pUVs[0][0];
+        if (J_New_IsOnEdge(U, &pFace->pUVs[0][0], &pFace->pUVs[1][0])) Edge[NbEdges++] = 0;
+        if (J_New_IsOnEdge(U, &pFace->pUVs[1][0], &pFace->pUVs[2][0])) *(int*)((unsigned int)Edge + NbEdges++ * sizeof(int)) = 1;
+        if (J_New_IsOnEdgeB(U, &pFace->pUVs[2][0], U0)) *(int*)((unsigned int)Edge + NbEdges++ * sizeof(int)) = 2;
 
         if (NbEdges == 2)
         {
             J_New_GetInterpolPointOnEdge(pFace, &p1, Edge[0], U);
             J_New_GetInterpolPointOnEdge(pFace, &p2, Edge[1], U);
-            if (p1.UVs[1] < p2.UVs[1]) { pt1 = &p1; pt2 = &p2; }
-            else { pt1 = &p2; pt2 = &p1; }
-
-            MinU = pt1->UVs[1];
-            MaxU = pt2->UVs[1];
-            RealMinU = _fV * (float)(int)(MinU * InvfV);
-            if (RealMinU < MinU) { RealMinU += _fV; }
-            FirstU = RealMinU;
-            while (FirstU + _fV <= MaxU) { FirstU += _fV; }
-            if (RealMinU <= MaxU)
+            if (p1.UVs[1] < p2.UVs[1])
             {
-                LastU = FirstU + 0.5f * _fV;
-                if (!(LastU < MinU))
+                pt1 = &p1;
+                pt2 = &p2;
+            }
+            else
+            {
+                pt1 = &p2;
+                pt2 = &p1;
+            }
+
+            MinV = pt1->UVs[1];
+            MaxV = pt2->UVs[1];
+            V = _fV * (float)(int)(MinV * InvfV);
+            if (V < MinV) V += _fV;
+            FirstV = V;
+            while (FirstV + _fV <= MaxV) FirstV += _fV;
+            RealMaxV = FirstV;
+            LastV = FirstV + 0.5f * _fV;
+            if ((V <= MaxV) && (LastV >= MinV))
+            {
+                while ((V <= LastV) && (NbGenerated < MaxParticles))
                 {
-                    for (V = RealMinU; V <= LastU; V += _fV)
-                    {
-                        if (NbGenerated < MaxParticles)
-                        {
-                            J_New_GetParticleSpriteFromInterpolatedPoints(&pParticles[i], pt1, pt2, V);
-                            NbGenerated = NbGenerated + 1;
-                            i = i + 2;
-                        }
-                    }
+                    J_New_GetParticleSpriteFromInterpolatedPoints(&pParticles[j << 1], pt1, pt2, V);
+                    j++;
+                    NbGenerated++;
+                    V += _fV;
                 }
             }
         }
+        U += _fU;
     }
     return NbGenerated;
 }

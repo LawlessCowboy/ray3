@@ -161,6 +161,18 @@ extern int IPT_fn_bIsEntryActionValid();
 extern void IPT_fn_vActualizeHistoric();
 extern void IPT_fn_vForceFeedBackRunTime();
 
+inline unsigned char IPT_fn_bIsValidated(IPT_tdstEntryElement_* _hEntryElement)
+{
+    return ((_hEntryElement != NULL) && (_hEntryElement->lState > 0)) ?
+        (unsigned char)1 : (unsigned char)0;
+}
+
+inline unsigned char IPT_fn_bIsInvalidated(IPT_tdstEntryElement_* _hEntryElement)
+{
+    return ((_hEntryElement == NULL) || (_hEntryElement->lState < 0)) ?
+        (unsigned char)1 : (unsigned char)0;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ipt\ipt_hist.c lines 36–106 */
 /* addr: 0x002f5c40  size: 668 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -207,12 +219,10 @@ extern void IPT_fn_vForceFeedBackRunTime();
  */
 void IPT_fn_vReadInput(unsigned int ulCurrentTime)
 {
-    unsigned char ucValid;
-    unsigned char ucIsActionValid;
-    IPT_tdstEntryElement_* hEntryElement;
     unsigned int i;
-    long lState;
-    int iOk;
+    IPT_tdstEntryElement_* hEntryElement;
+    unsigned char ucIsActionValid;
+    unsigned char ucValid;
 
     ucValid = 0;
     if (IPT_g_hInputStructure.ucOnePadActivate == 2)
@@ -252,75 +262,27 @@ void IPT_fn_vReadInput(unsigned int ulCurrentTime)
                 {
                     ucIsActionValid = IPT_fn_bIsEntryActionValid(hEntryElement);
                     IPT_g_hInputStructure.bAtLeastOneActionIsValidated |= ucIsActionValid;
-                    if (ucIsActionValid == 1)
+                    if ((ucIsActionValid == 1) && IPT_fn_bIsValidated(hEntryElement))
                     {
-                        if ((hEntryElement != NULL) && (hEntryElement->lState > 0))
-                        {
-                            iOk = 1;
-                        }
-                        else
-                        {
-                            iOk = 0;
-                        }
-                        if (iOk != 0)
-                        {
-                            lState = (long)(hEntryElement->lState + 1);
-                            if (lState > 0x7FFFFFFFL)
-                            {
-                                lState = 0x7FFFFFFFL;
-                            }
-                            hEntryElement->lState = (int)lState;
-                        }
+                        hEntryElement->lState = (int)((0x7FFFFFFFL < (long)(hEntryElement->lState + 1)) ?
+                            0x7FFFFFFFL : (long)(hEntryElement->lState + 1));
                     }
-                    if (ucIsActionValid == 0)
+                    else if ((ucIsActionValid == 0) && IPT_fn_bIsInvalidated(hEntryElement))
                     {
-                        if ((hEntryElement != NULL) && (hEntryElement->lState < 0))
-                        {
-                            iOk = 1;
-                        }
-                        else
-                        {
-                            iOk = 0;
-                        }
-                        if (iOk != 0)
-                        {
-                            lState = (long)(hEntryElement->lState - 1);
-                            if (lState < (long)(-2147483647 - 1))
-                            {
-                                lState = (long)(-2147483647 - 1);
-                            }
-                            hEntryElement->lState = (int)lState;
-                        }
+                        long lState;
+
+                        lState = (long)(hEntryElement->lState - 1);
+                        if (lState < (long)(-2147483647 - 1))
+                            lState = (long)(-2147483647 - 1);
+                        hEntryElement->lState = (int)lState;
                     }
-                    if (ucIsActionValid == 0)
+                    else if ((ucIsActionValid == 0) && IPT_fn_bIsValidated(hEntryElement))
                     {
-                        if ((hEntryElement != NULL) && (hEntryElement->lState > 0))
-                        {
-                            iOk = 1;
-                        }
-                        else
-                        {
-                            iOk = 0;
-                        }
-                        if (iOk != 0)
-                        {
-                            hEntryElement->lState = -1;
-                        }
+                        hEntryElement->lState = -1;
                     }
-                    if (ucIsActionValid == 1)
+                    else if ((ucIsActionValid == 1) && IPT_fn_bIsInvalidated(hEntryElement))
                     {
-                        if ((hEntryElement != NULL) && (hEntryElement->lState < 0))
-                        {
-                            iOk = 1;
-                        }
-                        else
-                        {
-                            iOk = 0;
-                        }
-                        if (iOk != 0)
-                        {
-                            hEntryElement->lState = 1;
-                        }
+                        hEntryElement->lState = 1;
                     }
                 }
             }

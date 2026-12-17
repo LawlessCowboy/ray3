@@ -1117,23 +1117,6 @@ void AGO2_vDestroyAllParts(void);
 AGO2_Part_* AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D_* Position, AGO_V4D_* Direction, AGO_V4D_* Vector1, AGO_V4D_* Vector2, AGO_V4D_* Vector3, AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 void AGO2_vFirstInitAndRegisterAGO2Types(void);
 
-static inline void AGO2_vCylinderPoint(MTH3D_tdstVector_* pDst, MTH3D_tdstVector_* pBase, float c, MTH3D_tdstVector_* pV1, float s, MTH3D_tdstVector_* pV2)
-{
-    pDst->xX = pBase->xX + c * pV1->xX + s * pV2->xX;
-    pDst->xY = pBase->xY + c * pV1->xY + s * pV2->xY;
-    pDst->xZ = pBase->xZ + c * pV1->xZ + s * pV2->xZ;
-}
-
-static inline void AGO2_vRotateIceVector(MTH3D_tdstVector_* pDst, MTH3D_tdstVector_* pSrc)
-{
-    float y = 0.5318607f * pSrc->xY + 0.84683186f * pSrc->xZ;
-    float z = 0.84683186f * -pSrc->xY + 0.5318607f * pSrc->xZ;
-
-    pDst->xX = -0.4441306f * pSrc->xX + -0.8959621f * z;
-    pDst->xY = y;
-    pDst->xZ = -0.8959621f * -pSrc->xX - -0.4441306f * z;
-}
-
 extern int GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector_* param0, GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, float U1, float V1, float U2, float V2, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime);
 
 extern char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle);
@@ -1750,6 +1733,20 @@ void AGO2_vProcessAllParts(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+static inline void AGO2_vDisplayAllWalls(void)
+{
+    unsigned int i;
+    AGO2_WallExplosion_* p;
+    for (i = 0; i < AGO2_g_NbWalls; i++)
+    {
+        p = (AGO2_WallExplosion_*)AGO2_MEM_GetPointerFromHandle(AGO2_g_Walls[i]);
+        if (!p)
+            printf("AGO2MEM DECONNE UN MAX !!!\n");
+        else
+            AGO2_vDisplayWall((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p);
+    }
+}
+
 void AGO2_vDisplayAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
 {
     unsigned int i;
@@ -1770,14 +1767,7 @@ void AGO2_vDisplayAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
     for (i = 0; i < g_ulNumberOfAgos2; i++)
         g_pAGO2Parts[i].InternalHasBeenDisplayed = 0;
     GLI_vEndWorldSprites();
-    for (i = 0; i < AGO2_g_NbWalls; i++)
-    {
-        AGO2_WallExplosion_* pWall = (AGO2_WallExplosion_*)AGO2_MEM_GetPointerFromHandle(AGO2_g_Walls[i]);
-        if (!pWall)
-            printf("AGO2MEM DECONNE UN MAX !!!\n");
-        else
-            AGO2_vDisplayWall((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pWall);
-    }
+    AGO2_vDisplayAllWalls();
     AGO2_vTestExploseWall();
     do
     {
@@ -2501,6 +2491,30 @@ unsigned char AGO2_CreateSerialCameraParticleRain(unsigned int ulParticleType, A
     return 1;
 }
 
+static inline float AGO2_xNorm3(float xX, float xY, float xZ)
+{
+    float xSqr;
+    float xNorm;
+    MTH_SQR3_TO(xSqr, xX, xY, xZ);
+    MTH_SQRT_TO(xNorm, xSqr);
+    return xNorm;
+}
+
+static inline void AGO2_vNormalizeVector3(MTH3D_tdstVector_* p_stVector)
+{
+    float xNorm = AGO2_xNorm3(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
+    if (xNorm != 0.0f)
+        MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector);
+}
+
+static inline void AGO2_vNormalizeV4D(AGO_V4D_* p_stVector)
+{
+    float* d = (float*)p_stVector;
+    float xNorm = AGO2_xNorm3(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
+    if (xNorm != 0.0f)
+        MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 1333–1414 */
 /* addr: 0x001e8210  size: 1092 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2590,9 +2604,7 @@ void AGO2_ProcessRainParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
         printf("AGO2MEM DECONNE UN MAX !!!\n");
         return;
     }
-    TimeDiff = g_fTimeDifference;
-    if (TimeDiff > 0.033333335f)
-        TimeDiff = 0.033333335f;
+    TimeDiff = (g_fTimeDifference > 0.033333335f) ? 0.033333335f : g_fTimeDifference;
     LocalG = 9.81f * TimeDiff;
     for (i = 0; i < p->GroupNumber; pParticleArray++, i++)
     {
@@ -2602,9 +2614,9 @@ void AGO2_ProcessRainParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
         pParticleArray->Position.xX += pParticleArray->Direction.xX * TimeDiff;
         pParticleArray->Position.xY += pParticleArray->Direction.xY * TimeDiff;
         pParticleArray->Position.xZ += pParticleArray->Direction.xZ * TimeDiff;
-        MTH3D_M_vSubVector((MTH3D_tdstVector_*)&v1, (MTH3D_tdstVector_*)&pParticleArray->Position, (MTH3D_tdstVector_*)&AGO_g_CameraCoordinatesForRain);
-        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&v1);
-        xNorm = AGO2_xDotVector((MTH3D_tdstVector_*)&v1, (MTH3D_tdstVector_*)&AGO_g_CameraDirectionForRain);
+        MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
+        AGO2_vNormalizeV4D(&v1);
+        xNorm = AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ);
         if (pParticleArray->Position.xZ < p->xLimit || xNorm < 0.85f)
         {
             RandomValue = AGO2_M_xRand(10.0f, 100.0f);
@@ -2721,9 +2733,9 @@ void AGO2_ProcessRainNearCameraParticleGroupWithSpeedAndGravityAndKillWithLowerZ
         pParticleArray->Position.xX += pParticleArray->Direction.xX * TimeDiff;
         pParticleArray->Position.xY += pParticleArray->Direction.xY * TimeDiff;
         pParticleArray->Position.xZ += pParticleArray->Direction.xZ * TimeDiff;
-        MTH3D_M_vSubVector((MTH3D_tdstVector_*)&v1, (MTH3D_tdstVector_*)&pParticleArray->Position, (MTH3D_tdstVector_*)&AGO_g_CameraCoordinatesForRain);
-        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&v1);
-        xNorm = AGO2_xDotVector((MTH3D_tdstVector_*)&v1, (MTH3D_tdstVector_*)&AGO_g_CameraDirectionForRain);
+        MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
+        AGO2_vNormalizeV4D(&v1);
+        xNorm = AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ);
         if (pParticleArray->Position.xZ < p->xLimit || xNorm < 0.85f)
         {
             RandomValue = AGO2_M_xRand(3.0f, 50.0f);
@@ -2962,6 +2974,10 @@ unsigned char AGO2_CreateSerialCameraParticleSnow(unsigned int ulParticleType, A
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Optimization level 4 orders the 20.0f/3.5f constant loads and the
+   normalisation registers as retail does. */
+#pragma push
+#pragma optimization_level 4
 void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2_Part_* p)
 {
     AGO2_RainParticle_* pParticleArray;
@@ -2990,10 +3006,6 @@ void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
     TimeDiff = (g_fTimeDifference > 0.033333335f) ? 0.033333335f : g_fTimeDifference;
     LocalG = 3.5f * TimeDiff;
     p->xLimit = AGO_g_CameraCoordinatesForRain.xZ - 20.0f;
-    /* TODO: retail counts down with GroupNumber loaded once and reuses the
-       Position.xZ loaded for v1 in the xLimit test; our MWCC reloads both
-       (the pointer stores into v1 kill them). The count-down spelling fixes
-       the loop only; the 4-byte reload remains. */
     for (i = p->GroupNumber; i != 0; pParticleArray++, i--)
     {
         if (pParticleArray->Flags & 1)
@@ -3002,9 +3014,9 @@ void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
         pParticleArray->Position.xX += pParticleArray->Direction.xX * TimeDiff;
         pParticleArray->Position.xY += pParticleArray->Direction.xY * TimeDiff;
         pParticleArray->Position.xZ += pParticleArray->Direction.xZ * TimeDiff;
-        MTH3D_M_vSubVector((MTH3D_tdstVector_*)&v1, (MTH3D_tdstVector_*)&pParticleArray->Position, (MTH3D_tdstVector_*)&AGO_g_CameraCoordinatesForRain);
-        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&v1);
-        if (pParticleArray->Position.xZ < p->xLimit || AGO2_xDotVector((MTH3D_tdstVector_*)&v1, (MTH3D_tdstVector_*)&AGO_g_CameraDirectionForRain) < 0.8f)
+        MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
+        AGO2_vNormalizeV4D(&v1);
+        if (pParticleArray->Position.xZ < p->xLimit || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ) < 0.8f)
         {
             RandomValue = AGO2_M_xRand(10.0f, 100.0f);
             RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
@@ -3022,6 +3034,7 @@ void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
         }
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 1694–1796 */
 /* addr: 0x001e6a40  size: 2288 bytes */
@@ -3218,30 +3231,6 @@ unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType,
    every store reloads the particle fields (and Position.xZ before the
    xLimit test). Folding the sqrt into AGO2_xNorm3 gives retail's FPR order
    for the Norm and v1 normalizations. */
-static inline float AGO2_xNorm3(float xX, float xY, float xZ)
-{
-    float xSqr;
-    float xNorm;
-    MTH_SQR3_TO(xSqr, xX, xY, xZ);
-    MTH_SQRT_TO(xNorm, xSqr);
-    return xNorm;
-}
-
-static inline void AGO2_vNormalizeVector3(MTH3D_tdstVector_* p_stVector)
-{
-    float xNorm = AGO2_xNorm3(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
-    if (xNorm != 0.0f)
-        MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector);
-}
-
-static inline void AGO2_vNormalizeV4D(AGO_V4D_* p_stVector)
-{
-    float* d = (float*)p_stVector;
-    float xNorm = AGO2_xNorm3(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
-    if (xNorm != 0.0f)
-        MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector);
-}
-
 static inline void AGO2_vCrossProductVector(MTH3D_tdstVector_* p_stDst, MTH3D_tdstVector_* p_stA, MTH3D_tdstVector_* p_stB)
 {
     float* d = (float*)p_stDst;
@@ -3362,6 +3351,10 @@ static inline void AGO2_vCrossProductVector(MTH3D_tdstVector_* p_stDst, MTH3D_td
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Optimization level 4 gives retail's saved-register order (loop counter in
+   s5) as for the Snow sibling. */
+#pragma push
+#pragma optimization_level 4
 void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2_Part_* p)
 {
     AGO2_LeavesParticle_* pParticleArray;
@@ -3371,14 +3364,8 @@ void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AG
     float Dot1;
     float Dot2;
     MTH3D_tdstVector_ Norm;
-    MTH3D_tdstVector_ V2;
     float cos1;
     float sin1;
-    float RandomValue;
-    float RandomValueX;
-    float RandomValueY;
-    float RandomValueZ;
-    float xNorm;
 
     if (!p->hGroup)
     {
@@ -3425,6 +3412,11 @@ void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AG
         AGO2_vNormalizeV4D(&v1);
         if (pParticleArray->Position.xZ < p->xLimit || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ) < 0.8f)
         {
+            float RandomValue;
+            float RandomValueX;
+            float RandomValueY;
+            float RandomValueZ;
+            MTH3D_tdstVector_ V2;
             RandomValue = AGO2_M_xRand(10.0f, 100.0f);
             RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
             RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
@@ -3455,12 +3447,7 @@ void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AG
                 V2.xZ = AGO2_M_xRand(-1.0f, 1.0f);
             } while (AGO2_xSqrNormVector(&V2) <= 0.01f);
             AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->V1);
-            xNorm = AGO2_xSqrt(AGO2_xSqrNormVector(&V2));
-            if (xNorm != 0.0f)
-            {
-                xNorm = 1.0f / xNorm;
-                MTH3D_M_vMulScalarVector(&V2, xNorm, &V2);
-            }
+            AGO2_vNormalizeVector(&V2);
             AGO2_vCrossProductVector((MTH3D_tdstVector_*)&pParticleArray->V2, (MTH3D_tdstVector_*)&pParticleArray->V1, &V2);
             AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->V2);
             pParticleArray->UsedV1 = pParticleArray->V1;
@@ -3471,6 +3458,7 @@ void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AG
         }
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 1958–1975 */
 /* addr: 0x001e5db0  size: 104 bytes */
@@ -3680,6 +3668,15 @@ unsigned char AGO2_CreateBees(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Clamp through an inline: the returned copy puts Val in retail's FPR
+   (writing the if in the caller swaps f21/f22 with the 0.3f + Val CSE). */
+static inline float AGO2_xMin(float xA, float xB)
+{
+    if (xA > xB)
+        xA = xB;
+    return xA;
+}
+
 void AGO2_ProcessBees(AGO2_Part_* p)
 {
     AGO2_BeeParticle_* pParticleArray;
@@ -3687,7 +3684,6 @@ void AGO2_ProcessBees(AGO2_Part_* p)
     float TimeDiff;
     float Val;
     MTH3D_tdstVector_ v2;
-    float xNorm;
 
     if (!p->hGroup)
     {
@@ -3706,9 +3702,12 @@ void AGO2_ProcessBees(AGO2_Part_* p)
     {
         if (pParticleArray->Flags & 1)
             continue;
-        Val = AGO2_xSqrDistance((MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position) / 150.0f;
-        if (Val > 3.0f)
-            Val = 3.0f;
+        {
+            MTH3D_tdstVector_ stDiff;
+            MTH3D_M_vSubVector(&stDiff, (MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position);
+            Val = AGO2_xSqrNormVector(&stDiff) / 150.0f;
+        }
+        Val = AGO2_xMin(Val, 3.0f);
         Val += 0.1f;
         ((int*)&v2)[0] = ((int*)&AGO_g_BeeTargetPosition)[0];
         ((int*)&v2)[1] = ((int*)&AGO_g_BeeTargetPosition)[1];
@@ -3716,7 +3715,11 @@ void AGO2_ProcessBees(AGO2_Part_* p)
         v2.xX += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + (float)pParticleArray->Pads[0] * Val;
         v2.xY += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + (float)pParticleArray->Pads[1] * Val;
         v2.xZ += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + pParticleArray->xTransparency * Val;
-        AGO2_vAddToVector(&pParticleArray->Direction, v2.xX - ((MTH3D_tdstVector_*)&pParticleArray->Position)->xX, v2.xY - ((MTH3D_tdstVector_*)&pParticleArray->Position)->xY, v2.xZ - ((MTH3D_tdstVector_*)&pParticleArray->Position)->xZ);
+        {
+            MTH3D_tdstVector_ stTemp;
+            MTH3D_M_vSubVector(&stTemp, &v2, (MTH3D_tdstVector_*)&pParticleArray->Position);
+            MTH3D_M_vAddVector((MTH3D_tdstVector_*)&pParticleArray->Direction, &stTemp, (MTH3D_tdstVector_*)&pParticleArray->Direction);
+        }
         MTH3D_M_vSubVector((MTH3D_tdstVector_*)&pParticleArray->PreviousPosition, (MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position);
         pParticleArray->Position.xX += pParticleArray->Parameters.xX * (pParticleArray->Direction.xX * TimeDiff);
         pParticleArray->Position.xY += pParticleArray->Parameters.xX * (pParticleArray->Direction.xY * TimeDiff);
@@ -4088,6 +4091,31 @@ unsigned char AGO2_CreateFireWall(int unused, AGO2_Part_* p, float xParam1)
 }
 
 
+/* Retail rescales only x and y of the two side vectors of the fire wall
+   (three-component norm, no z multiply or store); both are dead afterwards. */
+static inline void AGO2_vNormalizeVectorXY(MTH3D_tdstVector_* p_stVector)
+{
+    float xNorm = AGO2_xSqrt(AGO2_xSqrNorm(p_stVector->xX, p_stVector->xY, p_stVector->xZ));
+
+    if (xNorm != 0.0f)
+    {
+        p_stVector->xX = (1.0f / xNorm) * p_stVector->xX;
+        p_stVector->xY = (1.0f / xNorm) * p_stVector->xY;
+    }
+}
+
+/* xA * xB - xC * xD through the R5900 accumulator; the subtracted pair comes
+   first so its operands are evaluated in the retail register order. */
+static inline float AGO2_xMulSubMulCD(float xC, float xD, float xA, float xB)
+{
+    float xResult;
+    asm { mula.s xA, xB }
+    asm { msub.s xResult, xC, xD }
+    return xResult;
+}
+
+#pragma push
+#pragma optimization_level 4
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 2462–2549 */
 /* addr: 0x001e49b0  size: 1136 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -4167,58 +4195,90 @@ unsigned char AGO2_CreateFireWall(int unused, AGO2_Part_* p, float xParam1)
  */
 void AGO2_DisplayFireWall(AGO2_Part_* p)
 {
-    int y;
-    float TimeDif;
-    float V1;
-    float U1;
-    int CurrentAnim;
-    int i;
-    MTH3D_tdstVector_ Pos;
-    float xNorm;
-    MTH3D_tdstVector_ v2;
-    MTH3D_tdstVector_ v1;
     MTH3D_tdstVector_ pdir;
+    MTH3D_tdstVector_ v1;
+    MTH3D_tdstVector_ v2;
+    float xNorm;
+    MTH3D_tdstVector_ Pos;
+    int i;
+    int CurrentAnim;
+    float U1;
+    float V1;
+    float TimeDif;
+    int y;
 
-    MTH3D_M_vSubVector(&pdir, (MTH3D_tdstVector_*)&p->Direction, (MTH3D_tdstVector_*)&p->Position);
-    AGO2_vNormalizeVector(&pdir);
-    MTH3D_M_vSetVectorElements(&Pos, 0.0f, 0.0f, 1.0f);
-    AGO2_M_vCrossProductVector(&v2, &Pos, &pdir);
-    v1.xX = Pos.xX + v2.xX;
-    v1.xY = Pos.xY + v2.xY;
-    v1.xZ = Pos.xZ + v2.xZ;
-    v2.xX = Pos.xX - v2.xX;
-    v2.xY = Pos.xY - v2.xY;
-    v2.xZ = v1.xZ;
-    AGO2_vNormalizeVector(&v1);
-    AGO2_vNormalizeVector(&v2);
-    MTH3D_M_vMulScalarVector(&pdir, 10.0f, &pdir);
-    MTH3D_M_vSubVector(&v1, (MTH3D_tdstVector_*)&p->Position, &pdir);
-    MTH3D_M_vAddVector(&v2, (MTH3D_tdstVector_*)&p->Position, &pdir);
-    TimeDif = 0.0f;
-    MTH3D_M_vSubVector(&pdir, &v2, &v1);
-    MTH3D_M_vMulScalarVector(&pdir, 0.1f, &pdir);
-    Pos.xX = v1.xX + pdir.xX * TimeDif;
-    Pos.xY = v1.xY + pdir.xY * TimeDif;
-    Pos.xZ = 1.0f + (v1.xZ + pdir.xZ * TimeDif);
-    TimeDif = g_ffFrameTime - (float)p->AnimTime;
-    TimeDif = 0.8333333f * TimeDif;
-    TimeDif -= (float)(int)TimeDif;
-    CurrentAnim = (int)(16.0f * TimeDif);
-    for (i = 0; i < 10; i++)
     {
-        y = CurrentAnim >> 2;
-        U1 = (float)(CurrentAnim - (y << 2)) / 4.0f;
-        V1 = (float)y / 4.0f;
-        GLI_vSetGlobalAlpha(AGO2_M_xRand(127.0f, 255.0f));
-        GLI_vDrawWorldSpriteWithUVsOpt(&Pos, (GLI_tdstMaterial_*)p->pMaterial1, 1.0f, 2.0f, U1, V1, 0.25f + U1, 0.25f + V1, (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime);
-        CurrentAnim += i + 10;
-        while (CurrentAnim >= 16)
-            CurrentAnim -= 16;
-        MTH3D_M_vAddVector(&Pos, &Pos, &pdir);
+        MTH3D_tdstVector_ stPosition;
+
+        ((MTH3D_tdstVector_*)&pdir)->xX = p->Direction.xX - (stPosition.xX = p->Position.xX);
+        ((MTH3D_tdstVector_*)&pdir)->xY = p->Direction.xY - (stPosition.xY = p->Position.xY);
+        ((MTH3D_tdstVector_*)&pdir)->xZ = p->Direction.xZ - (stPosition.xZ = p->Position.xZ);
+        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pdir);
+        {
+            MTH3D_tdstVector_ stCross;
+
+            MTH3D_M_vSetVectorElements(&Pos, 0.0f, 0.0f, 1.0f);
+            stCross.xX = AGO2_xMulSubMulCD(Pos.xZ, ((MTH3D_tdstVector_*)&pdir)->xY, Pos.xY, ((MTH3D_tdstVector_*)&pdir)->xZ);
+            stCross.xY = AGO2_xMulSubMulCD(Pos.xX, ((MTH3D_tdstVector_*)&pdir)->xZ, Pos.xZ, ((MTH3D_tdstVector_*)&pdir)->xX);
+            stCross.xZ = AGO2_xMulSubMulCD(Pos.xY, ((MTH3D_tdstVector_*)&pdir)->xX, Pos.xX, ((MTH3D_tdstVector_*)&pdir)->xY);
+            ((MTH3D_tdstVector_*)&v1)->xX = Pos.xX + stCross.xX;
+            ((MTH3D_tdstVector_*)&v1)->xY = Pos.xY + stCross.xY;
+            ((MTH3D_tdstVector_*)&v1)->xZ = Pos.xZ + stCross.xZ;
+            ((MTH3D_tdstVector_*)&v2)->xX = Pos.xX - stCross.xX;
+            ((MTH3D_tdstVector_*)&v2)->xY = Pos.xY - stCross.xY;
+            ((MTH3D_tdstVector_*)&v2)->xZ = Pos.xZ + stCross.xZ;
+        }
+        AGO2_vNormalizeVectorXY((MTH3D_tdstVector_*)&v1);
+        AGO2_vNormalizeVectorXY((MTH3D_tdstVector_*)&v2);
+        MTH3D_M_vMulScalarVector((MTH3D_tdstVector_*)&pdir, 10.0f, (MTH3D_tdstVector_*)&pdir);
+        {
+            MTH3D_tdstVector_ stStart;
+            MTH3D_tdstVector_ stEnd;
+            MTH3D_tdstVector_ stSprite;
+            float xStepX;
+            float xStepY;
+            float xStepZ;
+
+            MTH3D_M_vSubVector(&stStart, &stPosition, (MTH3D_tdstVector_*)&pdir);
+            MTH3D_M_vAddVector(&stEnd, &stPosition, (MTH3D_tdstVector_*)&pdir);
+            TimeDif = 0.0f;
+            xStepZ = 0.1f * (stEnd.xZ - stStart.xZ);
+            xStepY = 0.1f * (stEnd.xY - stStart.xY);
+            xStepX = 0.1f * (stEnd.xX - stStart.xX);
+            stSprite.xX = stStart.xX + xStepX * TimeDif;
+            stSprite.xY = stStart.xY + xStepY * TimeDif;
+            stSprite.xZ = 1.0f + (stStart.xZ + xStepZ * TimeDif);
+            TimeDif = g_ffFrameTime - (float)p->AnimTime;
+            TimeDif = 0.8333333f * TimeDif;
+            TimeDif -= (float)(int)TimeDif;
+            CurrentAnim = (int)(16.0f * TimeDif);
+            for (i = 0; i < 10; i++)
+            {
+                y = CurrentAnim >> 2;
+                U1 = (float)(CurrentAnim - (y << 2)) / 4.0f;
+                V1 = (float)y / 4.0f;
+                {
+                    float xAlpha = AGO2_M_xRand(127.0f, 255.0f);
+
+                    GLI_vSetGlobalAlpha(xAlpha);
+                }
+                GLI_vDrawWorldSpriteWithUVsOpt(&stSprite, (GLI_tdstMaterial_*)p->pMaterial1, 1.0f, 2.0f, U1, V1, 0.25f + U1, 0.25f + V1, (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime);
+                CurrentAnim += i + 10;
+                while (CurrentAnim >= 16)
+                    CurrentAnim -= 16;
+                stSprite.xX = stSprite.xX + xStepX;
+                stSprite.xY = stSprite.xY + xStepY;
+                stSprite.xZ = stSprite.xZ + xStepZ;
+            }
+        }
     }
     p->ulType |= 1;
 }
+#pragma pop
 
+
+#pragma push
+#pragma optimization_level 4
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 2553–2640 */
 /* addr: 0x001e4580  size: 1072 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -4313,45 +4373,71 @@ void AGO2_DisplayFireWall2(AGO2_Part_* p)
     float TimeDif;
     int y;
 
-    MTH3D_M_vSubVector((MTH3D_tdstVector_*)&pdir, (MTH3D_tdstVector_*)&p->Direction, (MTH3D_tdstVector_*)&p->Position);
-    AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pdir);
-    MTH3D_M_vSetVectorElements(&Pos, 0.0f, 0.0f, 1.0f);
-    ((MTH3D_tdstVector_*)&v2)->xX = Pos.xY * ((MTH3D_tdstVector_*)&pdir)->xZ - Pos.xZ * ((MTH3D_tdstVector_*)&pdir)->xY;
-    ((MTH3D_tdstVector_*)&v2)->xY = Pos.xZ * ((MTH3D_tdstVector_*)&pdir)->xX - Pos.xX * ((MTH3D_tdstVector_*)&pdir)->xZ;
-    ((MTH3D_tdstVector_*)&v2)->xZ = Pos.xX * ((MTH3D_tdstVector_*)&pdir)->xY - Pos.xY * ((MTH3D_tdstVector_*)&pdir)->xX;
-    MTH3D_M_vAddVector((MTH3D_tdstVector_*)&v1, &Pos, (MTH3D_tdstVector_*)&v2);
-    ((MTH3D_tdstVector_*)&v2)->xX = Pos.xX - ((MTH3D_tdstVector_*)&v2)->xX;
-    ((MTH3D_tdstVector_*)&v2)->xY = Pos.xY - ((MTH3D_tdstVector_*)&v2)->xY;
-    ((MTH3D_tdstVector_*)&v2)->xZ = ((MTH3D_tdstVector_*)&v1)->xZ;
-    AGO2_vNormalizeVector((MTH3D_tdstVector_*)&v1);
-    AGO2_vNormalizeVector((MTH3D_tdstVector_*)&v2);
-    MTH3D_M_vMulScalarVector((MTH3D_tdstVector_*)&pdir, 10.0f, (MTH3D_tdstVector_*)&pdir);
-    MTH3D_M_vSubVector((MTH3D_tdstVector_*)&v1, (MTH3D_tdstVector_*)&p->Position, (MTH3D_tdstVector_*)&pdir);
-    MTH3D_M_vAddVector((MTH3D_tdstVector_*)&v2, (MTH3D_tdstVector_*)&p->Position, (MTH3D_tdstVector_*)&pdir);
-    TimeDif = 0.0f;
-    ((MTH3D_tdstVector_*)&pdir)->xX = (1.0f / 30.0f) * (((MTH3D_tdstVector_*)&v2)->xX - ((MTH3D_tdstVector_*)&v1)->xX);
-    ((MTH3D_tdstVector_*)&pdir)->xY = (1.0f / 30.0f) * (((MTH3D_tdstVector_*)&v2)->xY - ((MTH3D_tdstVector_*)&v1)->xY);
-    ((MTH3D_tdstVector_*)&pdir)->xZ = (1.0f / 30.0f) * (((MTH3D_tdstVector_*)&v2)->xZ - ((MTH3D_tdstVector_*)&v1)->xZ);
-    Pos.xX = ((MTH3D_tdstVector_*)&v1)->xX + ((MTH3D_tdstVector_*)&pdir)->xX * TimeDif;
-    Pos.xY = ((MTH3D_tdstVector_*)&v1)->xY + ((MTH3D_tdstVector_*)&pdir)->xY * TimeDif;
-    Pos.xZ = 2.0f + (((MTH3D_tdstVector_*)&v1)->xZ + ((MTH3D_tdstVector_*)&pdir)->xZ * TimeDif);
-    CurrentAnim = (int)(16.0f * (1.3333334f * (g_ffFrameTime - (float)p->AnimTime) - (float)(int)(1.3333334f * (g_ffFrameTime - (float)p->AnimTime))));
-    for (i = 0; i < 30; i++)
     {
-        y = CurrentAnim >> 2;
-        U1 = (float)(CurrentAnim - (y << 2)) / 4.0f;
-        V1 = (float)y / 4.0f;
-        GLI_vSetGlobalAlpha(255.0f);
-        GLI_vDrawWorldSpriteWithUVsOpt(&Pos, (GLI_tdstMaterial_*)p->pMaterial1, 3.0f, 3.0f, U1, V1, 0.25f + U1, 0.25f + V1, (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime);
-        CurrentAnim += i + 10;
-        while (CurrentAnim >= 16)
-            CurrentAnim -= 16;
-        Pos.xX += ((MTH3D_tdstVector_*)&pdir)->xX;
-        Pos.xY += ((MTH3D_tdstVector_*)&pdir)->xY;
-        Pos.xZ += ((MTH3D_tdstVector_*)&pdir)->xZ;
+        MTH3D_tdstVector_ stPosition;
+
+        ((MTH3D_tdstVector_*)&pdir)->xX = p->Direction.xX - (stPosition.xX = p->Position.xX);
+        ((MTH3D_tdstVector_*)&pdir)->xY = p->Direction.xY - (stPosition.xY = p->Position.xY);
+        ((MTH3D_tdstVector_*)&pdir)->xZ = p->Direction.xZ - (stPosition.xZ = p->Position.xZ);
+        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pdir);
+        {
+            MTH3D_tdstVector_ stCross;
+
+            MTH3D_M_vSetVectorElements(&Pos, 0.0f, 0.0f, 1.0f);
+            stCross.xX = AGO2_xMulSubMulCD(Pos.xZ, ((MTH3D_tdstVector_*)&pdir)->xY, Pos.xY, ((MTH3D_tdstVector_*)&pdir)->xZ);
+            stCross.xY = AGO2_xMulSubMulCD(Pos.xX, ((MTH3D_tdstVector_*)&pdir)->xZ, Pos.xZ, ((MTH3D_tdstVector_*)&pdir)->xX);
+            stCross.xZ = AGO2_xMulSubMulCD(Pos.xY, ((MTH3D_tdstVector_*)&pdir)->xX, Pos.xX, ((MTH3D_tdstVector_*)&pdir)->xY);
+            ((MTH3D_tdstVector_*)&v1)->xX = Pos.xX + stCross.xX;
+            ((MTH3D_tdstVector_*)&v1)->xY = Pos.xY + stCross.xY;
+            ((MTH3D_tdstVector_*)&v1)->xZ = Pos.xZ + stCross.xZ;
+            ((MTH3D_tdstVector_*)&v2)->xX = Pos.xX - stCross.xX;
+            ((MTH3D_tdstVector_*)&v2)->xY = Pos.xY - stCross.xY;
+            ((MTH3D_tdstVector_*)&v2)->xZ = Pos.xZ + stCross.xZ;
+        }
+        AGO2_vNormalizeVectorXY((MTH3D_tdstVector_*)&v1);
+        AGO2_vNormalizeVectorXY((MTH3D_tdstVector_*)&v2);
+        MTH3D_M_vMulScalarVector((MTH3D_tdstVector_*)&pdir, 10.0f, (MTH3D_tdstVector_*)&pdir);
+        {
+            MTH3D_tdstVector_ stStart;
+            MTH3D_tdstVector_ stEnd;
+            MTH3D_tdstVector_ stSprite;
+            float xStepX;
+            float xStepY;
+            float xStepZ;
+
+            MTH3D_M_vSubVector(&stStart, &stPosition, (MTH3D_tdstVector_*)&pdir);
+            MTH3D_M_vAddVector(&stEnd, &stPosition, (MTH3D_tdstVector_*)&pdir);
+            TimeDif = 0.0f;
+            xStepZ = (1.0f / 30.0f) * (stEnd.xZ - stStart.xZ);
+            xStepY = (1.0f / 30.0f) * (stEnd.xY - stStart.xY);
+            xStepX = (1.0f / 30.0f) * (stEnd.xX - stStart.xX);
+            stSprite.xX = stStart.xX + xStepX * TimeDif;
+            stSprite.xY = stStart.xY + xStepY * TimeDif;
+            stSprite.xZ = 2.0f + (stStart.xZ + xStepZ * TimeDif);
+            TimeDif = g_ffFrameTime - (float)p->AnimTime;
+            TimeDif = 1.3333334f * TimeDif;
+            TimeDif -= (float)(int)TimeDif;
+            CurrentAnim = (int)(16.0f * TimeDif);
+            for (i = 0; i < 30; i++)
+            {
+                y = CurrentAnim >> 2;
+                U1 = (float)(CurrentAnim - (y << 2)) / 4.0f;
+                V1 = (float)y / 4.0f;
+                GLI_vSetGlobalAlpha(255.0f);
+                GLI_vDrawWorldSpriteWithUVsOpt(&stSprite, (GLI_tdstMaterial_*)p->pMaterial1, 3.0f, 3.0f, U1, V1, 0.25f + U1, 0.25f + V1, (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime);
+                CurrentAnim += i + 10;
+                while (CurrentAnim >= 16)
+                    CurrentAnim -= 16;
+                stSprite.xX = stSprite.xX + xStepX;
+                stSprite.xY = stSprite.xY + xStepY;
+                stSprite.xZ = stSprite.xZ + xStepZ;
+            }
+        }
     }
     p->ulType |= 1;
 }
+
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 2646–2650 */
 /* addr: 0x001e4560  size: 28 bytes */
@@ -4830,6 +4916,10 @@ void AGO2_DisplayFFWhirl(AGO2_Part_* p)
     float CurrentAngle;
 
     p->Direction.xX *= 0.5f;
+    /* Dead store, removed by the optimiser: it renumbers CurrentAngle's
+       webs so blocks 2 and 3 colour AlphaVal/CurrentHeight/CurrentAngle as
+       retail (f23/f22/f21). */
+    CurrentAngle = 0.0f;
     CurrentHeight = 0.0f;
     AlphaVal = 255.0f;
     CurrentAngle = 30.75f * -g_ffFrameTime;
@@ -5641,6 +5731,12 @@ void AGO2_ProcessIce(AGO2_Part_* p)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Second turn of the ice spike frame, about y. */
+#define ICE_FX(x, z) (-0.4441306f * (x) + -0.89596206f * (z))
+#define ICE_FZ(x, z) (-0.89596206f * -(x) - -0.4441306f * (z))
+/* Retail scheduling and register use need optimization level 4 here. */
+#pragma push
+#pragma optimization_level 4
 void DisplayIcePic(AGO2_Part_* p, float radius, float smallRadius, MTH3D_tdstVector_* Temp1, MTH3D_tdstVector_* Temp2, MTH3D_tdstVector_* Temp3)
 {
     MTH3D_tdstVector_ DestVtx;
@@ -5650,30 +5746,43 @@ void DisplayIcePic(AGO2_Part_* p, float radius, float smallRadius, MTH3D_tdstVec
     MTH3D_tdstVector_ R1;
     MTH3D_tdstVector_ R2;
     MTH3D_tdstVector_ R3;
+    float x1, x2, x3;
 
-    AGO2_vRotateIceVector(&R1, Temp1);
-    AGO2_vRotateIceVector(&R2, Temp2);
-    AGO2_vRotateIceVector(&R3, Temp3);
+    /* Each Temp is turned about x (c1, s1) and then about y (c2, s2). The
+       second turn of R3, and the z of all three, are written at their uses:
+       retail computes them on the vertex lines (R3's x unfused). */
+    x1 = Temp1->xX;
+    R1.xY = 0.5318607f * Temp1->xY + 0.84683186f * Temp1->xZ;
+    R1.xZ = 0.84683186f * -Temp1->xY + 0.5318607f * Temp1->xZ;
+    R1.xX = ICE_FX(x1, R1.xZ);
+    R2.xY = 0.5318607f * Temp2->xY + 0.84683186f * Temp2->xZ;
+    R2.xZ = 0.84683186f * -Temp2->xY + 0.5318607f * Temp2->xZ;
+    x2 = Temp2->xX;
+    R2.xX = ICE_FX(x2, R2.xZ);
+    R3.xY = 0.5318607f * Temp3->xY + 0.84683186f * Temp3->xZ;
+    R3.xZ = 0.84683186f * -Temp3->xY + 0.5318607f * Temp3->xZ;
+    x3 = Temp3->xX;
 
-    SourceVtx1.xX = p->Position.xX - smallRadius * R2.xX - smallRadius * R3.xX;
+    SourceVtx1.xX = p->Position.xX - smallRadius * R2.xX - smallRadius * ICE_FX(x3, R3.xZ);
     SourceVtx1.xY = p->Position.xY - smallRadius * R2.xY - smallRadius * R3.xY;
-    SourceVtx1.xZ = p->Position.xZ - smallRadius * R2.xZ - smallRadius * R3.xZ;
+    SourceVtx1.xZ = p->Position.xZ - smallRadius * ICE_FZ(x2, R2.xZ) - smallRadius * ICE_FZ(x3, R3.xZ);
 
-    SourceVtx2.xX = p->Position.xX - smallRadius * R2.xX + smallRadius * R3.xX;
+    SourceVtx2.xX = p->Position.xX - smallRadius * R2.xX + smallRadius * ICE_FX(x3, R3.xZ);
     SourceVtx2.xY = p->Position.xY - smallRadius * R2.xY + smallRadius * R3.xY;
-    SourceVtx2.xZ = p->Position.xZ - smallRadius * R2.xZ + smallRadius * R3.xZ;
+    SourceVtx2.xZ = p->Position.xZ - smallRadius * ICE_FZ(x2, R2.xZ) + smallRadius * ICE_FZ(x3, R3.xZ);
 
     SourceVtx3.xX = p->Position.xX + smallRadius * R2.xX;
     SourceVtx3.xY = p->Position.xY + smallRadius * R2.xY;
-    SourceVtx3.xZ = p->Position.xZ + smallRadius * R2.xZ;
+    SourceVtx3.xZ = p->Position.xZ + smallRadius * ICE_FZ(x2, R2.xZ);
 
     DestVtx.xX = p->Position.xX + radius * R1.xX;
     DestVtx.xY = p->Position.xY + radius * R1.xY;
-    DestVtx.xZ = p->Position.xZ + radius * R1.xZ;
+    DestVtx.xZ = p->Position.xZ + radius * ICE_FZ(x1, R1.xZ);
 
     GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&SourceVtx1, (float*)&SourceVtx2, (float*)&SourceVtx3, (float*)&DestVtx, 0.0f, 0.0f, 1.0f, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
     GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&SourceVtx2, (float*)&SourceVtx1, (float*)&DestVtx, (float*)&SourceVtx3, 0.0f, 0.0f, 1.0f, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 3459–3603 */
 /* addr: 0x001e2250  size: 856 bytes */
@@ -6258,30 +6367,32 @@ void AGO2_DisplayCylinder(AGO2_Part_* p)
     DirVect.xZ = p->Direction.xZ - p->Position.xZ;
     AGO2_vNormalizeVector((MTH3D_tdstVector_*)&DirVect);
     AGO_Define_OrthogonalVectors((MTH3D_tdstVector_*)&DirVect, (MTH3D_tdstVector_*)&V1, (MTH3D_tdstVector_*)&V2);
-    angle = 0.0f;
-    c1 = radius * PS2_dl_cosf(angle);
-    s1 = radius * PS2_dl_sinf(angle);
-    OldV = 0.0f;
-    CurrentV = OldV;
+    c1 = radius * PS2_dl_cosf(0.0f); s1 = radius * PS2_dl_sinf(0.0f);
+    FirstP1.xX = P1.xX = p->Position.xX + c1 * V1.xX + s1 * V2.xX;
+    FirstP1.xY = P1.xY = p->Position.xY + c1 * V1.xY + s1 * V2.xY;
+    FirstP1.xZ = P1.xZ = p->Position.xZ + c1 * V1.xZ + s1 * V2.xZ;
+    FirstP2.xX = P2.xX = p->Direction.xX + c1 * V1.xX + s1 * V2.xX;
+    FirstP2.xY = P2.xY = p->Direction.xY + c1 * V1.xY + s1 * V2.xY;
+    FirstP2.xZ = P2.xZ = p->Direction.xZ + c1 * V1.xZ + s1 * V2.xZ;
+    CurrentV = OldV = 0.0f;
     angle = 0.628f;
-    AGO2_vCylinderPoint((MTH3D_tdstVector_*)&P1, (MTH3D_tdstVector_*)&p->Position, c1, (MTH3D_tdstVector_*)&V1, s1, (MTH3D_tdstVector_*)&V2);
-    FirstP1 = P1;
-    AGO2_vCylinderPoint((MTH3D_tdstVector_*)&P2, (MTH3D_tdstVector_*)&p->Direction, c1, (MTH3D_tdstVector_*)&V1, s1, (MTH3D_tdstVector_*)&V2);
-    FirstP2 = P2;
     while (angle < 6.0f)
     {
         CurrentV += 0.1f;
-        c1 = radius * PS2_dl_cosf(angle);
-        s1 = radius * PS2_dl_sinf(angle);
-        AGO2_vCylinderPoint((MTH3D_tdstVector_*)&P3, (MTH3D_tdstVector_*)&p->Position, c1, (MTH3D_tdstVector_*)&V1, s1, (MTH3D_tdstVector_*)&V2);
-        AGO2_vCylinderPoint((MTH3D_tdstVector_*)&P4, (MTH3D_tdstVector_*)&p->Direction, c1, (MTH3D_tdstVector_*)&V1, s1, (MTH3D_tdstVector_*)&V2);
+        c1 = radius * PS2_dl_cosf(angle); s1 = radius * PS2_dl_sinf(angle);
+        P3.xX = p->Position.xX + c1 * V1.xX + s1 * V2.xX;
+        P3.xY = p->Position.xY + c1 * V1.xY + s1 * V2.xY;
+        P3.xZ = p->Position.xZ + c1 * V1.xZ + s1 * V2.xZ;
+        P4.xX = p->Direction.xX + c1 * V1.xX + s1 * V2.xX;
+        P4.xY = p->Direction.xY + c1 * V1.xY + s1 * V2.xY;
+        P4.xZ = p->Direction.xZ + c1 * V1.xZ + s1 * V2.xZ;
         GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&P3, (float*)&P1, (float*)&P2, (float*)&P4, CurrentV, 0.0f, OldV, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
+        P1.xX = P3.xX; P1.xY = P3.xY; P1.xZ = P3.xZ;
+        P2.xX = P4.xX; P2.xY = P4.xY; P2.xZ = P4.xZ;
         OldV = CurrentV;
         angle += 0.628f;
-        P1 = P3;
-        P2 = P4;
     }
-    GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&FirstP1, (float*)&P1, (float*)&P2, (float*)&FirstP2, CurrentV + 0.1f, 0.0f, CurrentV, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
+    xNorm = CurrentV; xNorm += 0.1f; GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&FirstP1, (float*)&P1, (float*)&P2, (float*)&FirstP2, xNorm, 0.0f, CurrentV, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c lines 3932–4057 */

@@ -1715,31 +1715,645 @@ void impPS2glDisableClientState(unsigned int array)
  * compare a candidate object's line table as an extra checkpoint.
  */
 #pragma opt_unroll_loops off
+void* memcpy(void* dst, const void* src, unsigned int n);
+void PS2glNormal3sv(const short* v);
+void PS2glNormal3iv(const int* v);
+void PS2glNormal3fv(const float* v);
+void PS2glNormal3dv(const double* v);
+void PS2glColor3bv(const signed char* v);
+void PS2glColor4bv(const signed char* v);
+void PS2glColor3sv(const short* v);
+void PS2glColor4sv(const short* v);
+void PS2glColor3iv(const int* v);
+void PS2glColor4iv(const int* v);
+void PS2glColor3ubv(const unsigned char* v);
+void PS2glColor4ubv(const unsigned char* v);
+void PS2glColor3usv(const unsigned short* v);
+void PS2glColor4usv(const unsigned short* v);
+void PS2glColor3uiv(const unsigned int* v);
+void PS2glColor4uiv(const unsigned int* v);
+void PS2glColor3fv(const float* v);
+void PS2glColor4fv(const float* v);
+void PS2glColor3dv(const double* v);
+void PS2glColor4dv(const double* v);
+void PS2glMultiColor3bvARB(unsigned int target, const signed char* v);
+void PS2glMultiColor4bvARB(unsigned int target, const signed char* v);
+void PS2glMultiColor3svARB(unsigned int target, const short* v);
+void PS2glMultiColor4svARB(unsigned int target, const short* v);
+void PS2glMultiColor3ivARB(unsigned int target, const int* v);
+void PS2glMultiColor4ivARB(unsigned int target, const int* v);
+void PS2glMultiColor3ubvARB(unsigned int target, const unsigned char* v);
+void PS2glMultiColor4ubvARB(unsigned int target, const unsigned char* v);
+void PS2glMultiColor3usvARB(unsigned int target, const unsigned short* v);
+void PS2glMultiColor4usvARB(unsigned int target, const unsigned short* v);
+void PS2glMultiColor3uivARB(unsigned int target, const unsigned int* v);
+void PS2glMultiColor4uivARB(unsigned int target, const unsigned int* v);
+void PS2glMultiColor3fvARB(unsigned int target, const float* v);
+void PS2glMultiColor4fvARB(unsigned int target, const float* v);
+void PS2glMultiColor3dvARB(unsigned int target, const double* v);
+void PS2glMultiColor4dvARB(unsigned int target, const double* v);
+void PS2glTexCoord2sv(const short* v);
+void PS2glTexCoord3sv(const short* v);
+void PS2glTexCoord4sv(const short* v);
+void PS2glTexCoord2iv(const int* v);
+void PS2glTexCoord3iv(const int* v);
+void PS2glTexCoord4iv(const int* v);
+void PS2glTexCoord2fv(const float* v);
+void PS2glTexCoord3fv(const float* v);
+void PS2glTexCoord4fv(const float* v);
+void PS2glTexCoord2dv(const double* v);
+void PS2glTexCoord3dv(const double* v);
+void PS2glTexCoord4dv(const double* v);
+void PS2glMultiTexCoord2svARB(unsigned int target, const short* v);
+void PS2glMultiTexCoord3svARB(unsigned int target, const short* v);
+void PS2glMultiTexCoord4svARB(unsigned int target, const short* v);
+void PS2glMultiTexCoord2ivARB(unsigned int target, const int* v);
+void PS2glMultiTexCoord3ivARB(unsigned int target, const int* v);
+void PS2glMultiTexCoord4ivARB(unsigned int target, const int* v);
+void PS2glMultiTexCoord2fvARB(unsigned int target, const float* v);
+void PS2glMultiTexCoord3fvARB(unsigned int target, const float* v);
+void PS2glMultiTexCoord4fvARB(unsigned int target, const float* v);
+void PS2glMultiTexCoord2dvARB(unsigned int target, const double* v);
+void PS2glMultiTexCoord3dvARB(unsigned int target, const double* v);
+void PS2glMultiTexCoord4dvARB(unsigned int target, const double* v);
+void PS2glVertex2sv(const short* v);
+void PS2glVertex3sv(const short* v);
+void PS2glVertex4sv(const short* v);
+void PS2glVertex2iv(const int* v);
+void PS2glVertex3iv(const int* v);
+void PS2glVertex4iv(const int* v);
+void PS2glVertex2fv(const float* v);
+void PS2glVertex3fv(const float* v);
+void PS2glVertex4fv(const float* v);
+void PS2glVertex2dv(const double* v);
+void PS2glVertex3dv(const double* v);
+void PS2glVertex4dv(const double* v);
+
 void impPS2glArrayElement(int iIndex)
 {
-    float vTemp[4];
-    short iTexType;
-    short iColorType;
-    short iNormalType;
-    short iVertexType;
-    short iTexSize;
-    short iColorSize;
-    short iVertexSize;
-    short iTexStride;
-    short iColorStride;
-    short iNormalStride;
-    short iVertexStride;
-    int pTex[2];
-    int pColor[2];
-    unsigned char* pNormal;
-    unsigned char* pVertex;
-    short bTex[2];
-    short bColor[2];
-    short bNormal;
-    short bVertex;
-    unsigned int uFlags;
     int i;
-    /* TODO: decompile from asm/... */
+    unsigned int uFlags = g_PS2glContext.nClientEnableBits;
+    short bVertex = 0, bNormal = 0, bColor[2] = {0, 0}, bTex[2] = {0, 0};
+    unsigned char* pVertex = NULL;
+    unsigned char* pNormal = NULL;
+    int pColor[2] = {0, 0};
+    int pTex[2] = {0, 0};
+    short iVertexStride, iNormalStride, iColorStride, iTexStride;
+    short iVertexSize = 0, iColorSize = 0, iTexSize = 0;
+    short iVertexType = 0, iNormalType = 0, iColorType = 0, iTexType = 0;
+    float vTemp[4];
+
+    if (uFlags & 0x20)
+    {
+        bVertex = 1;
+        iVertexSize = g_PS2glContext.VertexArray.size;
+        iVertexType = g_PS2glContext.VertexArray.type;
+        iVertexStride = g_PS2glContext.VertexArray.stride;
+        if (iVertexStride == 0)
+        {
+            switch (iVertexType)
+            {
+            case 0x1402:
+                iVertexStride = 2;
+                break;
+            case 0x1404:
+                iVertexStride = 4;
+                break;
+            case 0x1406:
+                iVertexStride = 4;
+                break;
+            case 0x140A:
+                iVertexStride = 8;
+                break;
+            case 0x1401:
+            case 0x1400:
+                iVertexStride = 1;
+                break;
+            default:
+                iVertexStride = 4;
+                break;
+            }
+            iVertexStride = iVertexStride * iVertexSize;
+        }
+        pVertex = (unsigned char*)(g_PS2glContext.VertexArray.pointer + iIndex * iVertexStride);
+    }
+
+    if (uFlags & 0x8)
+    {
+        bNormal = 1;
+        iNormalType = g_PS2glContext.NormalArray.type;
+        iNormalStride = g_PS2glContext.NormalArray.stride;
+        if (iNormalStride == 0)
+        {
+            switch (iNormalType)
+            {
+            case 0x1402:
+                iNormalStride = 2;
+                break;
+            case 0x1404:
+                iNormalStride = 4;
+                break;
+            case 0x1406:
+                iNormalStride = 4;
+                break;
+            case 0x140A:
+                iNormalStride = 8;
+                break;
+            case 0x1401:
+            case 0x1400:
+                iNormalStride = 1;
+                break;
+            default:
+                iNormalStride = 4;
+                break;
+            }
+            iNormalStride = iNormalStride * 3;
+        }
+        pNormal = (unsigned char*)(g_PS2glContext.NormalArray.pointer + iIndex * iNormalStride);
+    }
+
+    if (uFlags & 0x1)
+    {
+        bColor[0] = 1;
+        iColorSize = g_PS2glContext.ColorArray[0].size;
+        iColorType = g_PS2glContext.ColorArray[0].type;
+        iColorStride = g_PS2glContext.ColorArray[0].stride;
+        if (iColorStride == 0)
+        {
+            switch (iColorType)
+            {
+            case 0x1402:
+                iColorStride = 2;
+                break;
+            case 0x1404:
+                iColorStride = 4;
+                break;
+            case 0x1406:
+                iColorStride = 4;
+                break;
+            case 0x140A:
+                iColorStride = 8;
+                break;
+            case 0x1401:
+            case 0x1400:
+                iColorStride = 1;
+                break;
+            default:
+                iColorStride = 4;
+                break;
+            }
+            iColorStride = iColorStride * iColorSize;
+        }
+        pColor[0] = g_PS2glContext.ColorArray[0].pointer + iIndex * iColorStride;
+        if (uFlags & 0x80)
+        {
+            bColor[1] = 1;
+            pColor[1] = g_PS2glContext.ColorArray[1].pointer + iIndex * iColorStride;
+        }
+    }
+
+    if (uFlags & 0x10)
+    {
+        bTex[0] = 1;
+        iTexSize = g_PS2glContext.TexArray[g_PS2glContext.iCurClientTextureSet].size;
+        iTexType = g_PS2glContext.TexArray[g_PS2glContext.iCurClientTextureSet].type;
+        iTexStride = g_PS2glContext.TexArray[g_PS2glContext.iCurClientTextureSet].stride;
+        if (iTexStride == 0)
+        {
+            switch (iTexType)
+            {
+            case 0x1402:
+                iTexStride = 2;
+                break;
+            case 0x1404:
+                iTexStride = 4;
+                break;
+            case 0x1406:
+                iTexStride = 4;
+                break;
+            case 0x140A:
+                iTexStride = 8;
+                break;
+            case 0x1401:
+            case 0x1400:
+                iTexStride = 1;
+                break;
+            default:
+                iTexStride = 4;
+                break;
+            }
+            iTexStride = iTexStride * iTexSize;
+        }
+        pTex[0] = g_PS2glContext.TexArray[0].pointer + iIndex * iTexStride;
+        if (uFlags & 0x40)
+        {
+            bTex[1] = 1;
+            pTex[1] = g_PS2glContext.TexArray[1].pointer + iIndex * iTexStride;
+        }
+    }
+
+    if (bNormal)
+    {
+        switch (iNormalType)
+        {
+        case 0x1402:
+            PS2glNormal3sv((const short*)pNormal);
+            break;
+        case 0x1404:
+            PS2glNormal3iv((const int*)pNormal);
+            break;
+        case 0x1406:
+            PS2glNormal3fv((const float*)pNormal);
+            break;
+        case 0x140A:
+            PS2glNormal3dv((const double*)pNormal);
+            break;
+        }
+    }
+
+    if (bColor[0])
+    {
+        switch (iColorType)
+        {
+        case 0x1400:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glColor3bv((const signed char*)pColor[0]);
+                break;
+            case 4:
+                PS2glColor4bv((const signed char*)pColor[0]);
+                break;
+            }
+            break;
+        case 0x1402:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glColor3sv((const short*)pColor[0]);
+                break;
+            case 4:
+                PS2glColor4sv((const short*)pColor[0]);
+                break;
+            }
+            break;
+        case 0x1404:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glColor3iv((const int*)pColor[0]);
+                break;
+            case 4:
+                PS2glColor4iv((const int*)pColor[0]);
+                break;
+            }
+            break;
+        case 0x1401:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glColor3ubv((const unsigned char*)pColor[0]);
+                break;
+            case 4:
+                PS2glColor4ubv((const unsigned char*)pColor[0]);
+                break;
+            }
+            break;
+        case 0x1403:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glColor3usv((const unsigned short*)pColor[0]);
+                break;
+            case 4:
+                PS2glColor4usv((const unsigned short*)pColor[0]);
+                break;
+            }
+            break;
+        case 0x1405:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glColor3uiv((const unsigned int*)pColor[0]);
+                break;
+            case 4:
+                PS2glColor4uiv((const unsigned int*)pColor[0]);
+                break;
+            }
+            break;
+        case 0x1406:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glColor3fv((const float*)pColor[0]);
+                break;
+            case 4:
+                memcpy(vTemp, (void*)pColor[0], sizeof(vTemp));
+                PS2glColor4fv(vTemp);
+                break;
+            }
+            break;
+        case 0x140A:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glColor3dv((const double*)pColor[0]);
+                break;
+            case 4:
+                PS2glColor4dv((const double*)pColor[0]);
+                break;
+            }
+            break;
+        }
+    }
+
+    if (bColor[1])
+    {
+        switch (iColorType)
+        {
+        case 0x1400:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glMultiColor3bvARB(1, (const signed char*)pColor[1]);
+                break;
+            case 4:
+                PS2glMultiColor4bvARB(1, (const signed char*)pColor[1]);
+                break;
+            }
+            break;
+        case 0x1402:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glMultiColor3svARB(1, (const short*)pColor[1]);
+                break;
+            case 4:
+                PS2glMultiColor4svARB(1, (const short*)pColor[1]);
+                break;
+            }
+            break;
+        case 0x1404:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glMultiColor3ivARB(1, (const int*)pColor[1]);
+                break;
+            case 4:
+                PS2glMultiColor4ivARB(1, (const int*)pColor[1]);
+                break;
+            }
+            break;
+        case 0x1401:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glMultiColor3ubvARB(1, (const unsigned char*)pColor[1]);
+                break;
+            case 4:
+                PS2glMultiColor4ubvARB(1, (const unsigned char*)pColor[1]);
+                break;
+            }
+            break;
+        case 0x1403:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glMultiColor3usvARB(1, (const unsigned short*)pColor[1]);
+                break;
+            case 4:
+                PS2glMultiColor4usvARB(1, (const unsigned short*)pColor[1]);
+                break;
+            }
+            break;
+        case 0x1405:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glMultiColor3uivARB(1, (const unsigned int*)pColor[1]);
+                break;
+            case 4:
+                PS2glMultiColor4uivARB(1, (const unsigned int*)pColor[1]);
+                break;
+            }
+            break;
+        case 0x1406:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glMultiColor3fvARB(1, (const float*)pColor[1]);
+                break;
+            case 4:
+                memcpy(vTemp, (void*)pColor[1], sizeof(vTemp));
+                PS2glMultiColor4fvARB(1, vTemp);
+                break;
+            }
+            break;
+        case 0x140A:
+            switch (iColorSize)
+            {
+            case 3:
+                PS2glMultiColor3dvARB(1, (const double*)pColor[1]);
+                break;
+            case 4:
+                PS2glMultiColor4dvARB(1, (const double*)pColor[1]);
+                break;
+            }
+            break;
+        }
+    }
+
+    if (bTex[0])
+    {
+        switch (iTexType)
+        {
+        case 0x1402:
+            switch (iTexSize)
+            {
+            case 2:
+                PS2glTexCoord2sv((const short*)pTex[0]);
+                break;
+            case 3:
+                PS2glTexCoord3sv((const short*)pTex[0]);
+                break;
+            case 4:
+                PS2glTexCoord4sv((const short*)pTex[0]);
+                break;
+            }
+            break;
+        case 0x1404:
+            switch (iTexSize)
+            {
+            case 2:
+                PS2glTexCoord2iv((const int*)pTex[0]);
+                break;
+            case 3:
+                PS2glTexCoord3iv((const int*)pTex[0]);
+                break;
+            case 4:
+                PS2glTexCoord4iv((const int*)pTex[0]);
+                break;
+            }
+            break;
+        case 0x1406:
+            switch (iTexSize)
+            {
+            case 2:
+                PS2glTexCoord2fv((const float*)pTex[0]);
+                break;
+            case 3:
+                PS2glTexCoord3fv((const float*)pTex[0]);
+                break;
+            case 4:
+                memcpy(vTemp, (void*)pTex[0], sizeof(vTemp));
+                PS2glTexCoord4fv(vTemp);
+                break;
+            }
+            break;
+        case 0x140A:
+            switch (iTexSize)
+            {
+            case 2:
+                PS2glTexCoord2dv((const double*)pTex[0]);
+                break;
+            case 3:
+                PS2glTexCoord3dv((const double*)pTex[0]);
+                break;
+            case 4:
+                PS2glTexCoord4dv((const double*)pTex[0]);
+                break;
+            }
+            break;
+        }
+    }
+
+    if (bTex[1])
+    {
+        switch (iTexType)
+        {
+        case 0x1402:
+            switch (iTexSize)
+            {
+            case 2:
+                PS2glMultiTexCoord2svARB(1, (const short*)pTex[1]);
+                break;
+            case 3:
+                PS2glMultiTexCoord3svARB(1, (const short*)pTex[1]);
+                break;
+            case 4:
+                PS2glMultiTexCoord4svARB(1, (const short*)pTex[1]);
+                break;
+            }
+            break;
+        case 0x1404:
+            switch (iTexSize)
+            {
+            case 2:
+                PS2glMultiTexCoord2ivARB(1, (const int*)pTex[1]);
+                break;
+            case 3:
+                PS2glMultiTexCoord3ivARB(1, (const int*)pTex[1]);
+                break;
+            case 4:
+                PS2glMultiTexCoord4ivARB(1, (const int*)pTex[1]);
+                break;
+            }
+            break;
+        case 0x1406:
+            switch (iTexSize)
+            {
+            case 2:
+                PS2glMultiTexCoord2fvARB(1, (const float*)pTex[1]);
+                break;
+            case 3:
+                PS2glMultiTexCoord3fvARB(1, (const float*)pTex[1]);
+                break;
+            case 4:
+                memcpy(vTemp, (void*)pTex[1], sizeof(vTemp));
+                PS2glMultiTexCoord4fvARB(1, vTemp);
+                break;
+            }
+            break;
+        case 0x140A:
+            switch (iTexSize)
+            {
+            case 2:
+                PS2glMultiTexCoord2dvARB(1, (const double*)pTex[1]);
+                break;
+            case 3:
+                PS2glMultiTexCoord3dvARB(1, (const double*)pTex[1]);
+                break;
+            case 4:
+                PS2glMultiTexCoord4dvARB(1, (const double*)pTex[1]);
+                break;
+            }
+            break;
+        }
+    }
+
+    if (bVertex)
+    {
+        switch (iVertexType)
+        {
+        case 0x1402:
+            switch (iVertexSize)
+            {
+            case 2:
+                PS2glVertex2sv((const short*)pVertex);
+                break;
+            case 3:
+                PS2glVertex3sv((const short*)pVertex);
+                break;
+            case 4:
+                PS2glVertex4sv((const short*)pVertex);
+                break;
+            }
+            break;
+        case 0x1404:
+            switch (iVertexSize)
+            {
+            case 2:
+                PS2glVertex2iv((const int*)pVertex);
+                break;
+            case 3:
+                PS2glVertex3iv((const int*)pVertex);
+                break;
+            case 4:
+                PS2glVertex4iv((const int*)pVertex);
+                break;
+            }
+            break;
+        case 0x1406:
+            switch (iVertexSize)
+            {
+            case 2:
+                PS2glVertex2fv((const float*)pVertex);
+                break;
+            case 3:
+                PS2glVertex3fv((const float*)pVertex);
+                break;
+            case 4:
+                memcpy(vTemp, pVertex, sizeof(vTemp));
+                PS2glVertex4fv(vTemp);
+                break;
+            }
+            break;
+        case 0x140A:
+            switch (iVertexSize)
+            {
+            case 2:
+                PS2glVertex2dv((const double*)pVertex);
+                break;
+            case 3:
+                PS2glVertex3dv((const double*)pVertex);
+                break;
+            case 4:
+                PS2glVertex4dv((const double*)pVertex);
+                break;
+            }
+            break;
+        }
+    }
 }
 #pragma opt_unroll_loops reset
 
@@ -2618,34 +3232,802 @@ void WaitDMAFromSPR(void)
  * compare a candidate object's line table as an extra checkpoint.
  */
 #pragma opt_unroll_loops off
+/* BEGIN InternalDrawArrays helpers */
+void* sceDmaGetChan(int id);
+void sceDmaSendN(void* d, void* addr, int size);
+void GsUpdate(void);
+void PS2glComputeBS(float* pfvBS, float (*pV)[4], int iCount, float* pBB, unsigned char bDivQ);
+/* Retail expands WaitDMAFromSPR's body on one source line (2097) inside
+ * PS2glInternalDrawArrays, reusing the uiState value its test loaded; MWCC
+ * does not auto-inline the asm function, so its body is shared as a macro. */
+#define WAIT_DMA_FROM_SPR() { g_stSPRInfo.uiState &= ~1; asm { wait_dma_from_spr: nop; nop; nop; nop; nop; nop; nop; bc0f wait_dma_from_spr; nop } }
+/* END InternalDrawArrays helpers */
 void PS2glInternalDrawArrays(unsigned int mode, int first, int count, int flag, unsigned char bImmediate)
 {
-    int iSizeBlock;
-    unsigned char bPackageBoundingSphere;
-    unsigned char bTexture1;
-    unsigned char bTexture0;
-    unsigned char bColor1;
-    unsigned char bColor0;
-    unsigned char bNormal;
-    unsigned char bUseSPR;
-    unsigned char bTriangleFan;
-    unsigned char bFirst;
-    int iAdd;
-    int iTransfer;
-    int iOffset;
-    anon_1* pGifTag;
-    float (*pC_b)[4];
-    float (*pT_b)[4];
-    float (*pC)[4];
-    float (*pT)[4];
-    float (*pN)[4];
-    float (*pV)[4];
-    int I;
-    _sceDmaTag* aDmaTagBegin;
     _sceDmaTag* aDmaTag;
-    anon_10* d8;
-    /* TODO: decompile from asm/... */
+    _sceDmaTag* aDmaTagBegin;
+    int I = 0;
+    float (*pV)[4];
+    float (*pN)[4];
+    float (*pT)[4];
+    float (*pC)[4];
+    float (*pT_b)[4];
+    float (*pC_b)[4];
+    anon_1* pGifTag;
+    int iOffset;
+    int iTransfer;
+    int iAdd;
+    unsigned char bFirst = 1, bTriangleFan = 0;
+    unsigned char bUseSPR;
+    unsigned char bNormal;
+    unsigned char bColor0;
+    unsigned char bColor1;
+    unsigned char bTexture0;
+    unsigned char bTexture1;
+    unsigned char bPackageBoundingSphere;
+
+    PS2GL_SpecialMode = mode & 0xFF00;
+
+    if (flag == -1)
+    {
+        pV = (float (*)[4])g_PS2glContext.VertexArray.pointer + first;
+        pN = pV + count;
+        pT = pN + count;
+        pC = pT + count;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x1)
+            bNormal = 0;
+        else
+            bNormal = 1;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x10)
+            bTexture0 = 0;
+        else
+            bTexture0 = 1;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x4)
+            bColor0 = 0;
+        else
+            bColor0 = 1;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x20)
+            bTexture1 = 0;
+        else
+            bTexture1 = 1;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x8)
+            bColor1 = 0;
+        else
+            bColor1 = 1;
+        if (g_PS2glContext.nTextureEnableBits & 0x200)
+        {
+            pT_b = pC + count;
+            pC_b = pT_b + count;
+        }
+        else
+        {
+            pT_b = pT;
+            pC_b = pC;
+        }
+    }
+    else
+    {
+        pV = (float (*)[4])g_PS2glContext.VertexArray.pointer + first;
+        pN = (float (*)[4])g_PS2glContext.NormalArray.pointer + first;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x1)
+            bNormal = 0;
+        else
+            bNormal = 1;
+        pT = (float (*)[4])g_PS2glContext.TexArray[0].pointer + first;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x10)
+            bTexture0 = 0;
+        else
+            bTexture0 = 1;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x20)
+            bTexture1 = 0;
+        else
+            bTexture1 = 1;
+        pC = (float (*)[4])g_PS2glContext.ColorArray[0].pointer + first;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x4)
+            bColor0 = 0;
+        else
+            bColor0 = 1;
+        pT_b = (float (*)[4])g_PS2glContext.TexArray[1].pointer + first;
+        pC_b = (float (*)[4])g_PS2glContext.ColorArray[1].pointer + first;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x8)
+            bColor1 = 0;
+        else
+            bColor1 = 1;
+        if (!pT_b) pT_b = pT;
+        if (!pC_b) pC_b = pC;
+    }
+
+    switch (mode & 0xFF)
+    {
+    case 4:
+        iOffset = iTransfer = g_PS2glContext.iBufLimit;
+        iAdd = 0;
+        break;
+    case 8:
+    case 5:
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x502)
+        {
+            iOffset = g_PS2glContext.iBufLimit - 4;
+            iTransfer = g_PS2glContext.iBufLimit - 2;
+        }
+        else
+        {
+            iOffset = (iTransfer = g_PS2glContext.iBufLimit) - 2;
+        }
+        iAdd = 2;
+        break;
+    case 9:
+    case 6:
+        iOffset = (iTransfer = g_PS2glContext.iBufLimit) - 1;
+        iAdd = 2;
+        bTriangleFan = 1;
+        break;
+    default:
+        iOffset = iTransfer = g_PS2glContext.iBufLimit;
+        iAdd = 0;
+        break;
+    }
+
+    if (g_PS2glContext.uiBoundingSphereBits)
+    {
+        if (g_PS2glContext.uiBoundingSphereBits & 0x2)
+            PS2glComputeBS(g_PS2glContext.vObjectBS, pV, count, NULL, 0);
+        if (g_PS2glContext.uiBoundingSphereBits & 0xC)
+            bPackageBoundingSphere = 1;
+        else
+            bPackageBoundingSphere = 0;
+    }
+    else
+        bPackageBoundingSphere = 0;
+
+    if (bImmediate)
+    {
+        if (g_PS2glContext.nEnableBits & 0x4000)
+        {
+            if (*(unsigned long*)&g_gsContext.ModFlgs)
+                GsUpdate();
+        }
+        else
+        {
+            impPS2glBegin(mode & 0xFF);
+            impPS2glEnd();
+        }
+        if (VU1BufferFreeSpace() < (unsigned int)(PS2glInternalArraysSize(mode & 0xFF, count) - 1))
+            VU1FlushBuffer();
+        g_aDmaTag = (int)g_PS2glContext.pVIFIBufTail;
+        if (g_PS2glContext.eSPRMode != 1 || (g_stSPRInfo.uiState & 0x8))
+            bUseSPR = 0;
+        else
+            bUseSPR = 1;
+    }
+    else
+        bUseSPR = 0;
+
+    if (bUseSPR)
+    {
+        aDmaTagBegin = (_sceDmaTag*)0x70002000;
+        aDmaTagBegin = (g_stSPRInfo.uiState & 0x2) ? aDmaTagBegin : (_sceDmaTag*)0x70000000;
+    }
+    else
+        aDmaTagBegin = (_sceDmaTag*)g_aDmaTag;
+
+    if (!bTriangleFan)
+    {
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x7C2)
+        {
+            while (count > 0)
+            {
+                int iSizeBlock;
+
+                if (bFirst)
+                    iSizeBlock = (count < iTransfer) ? count : iTransfer;
+                else
+                    iSizeBlock = (count + iAdd < iTransfer) ? count + iAdd : iTransfer;
+                first = (count < iOffset) ? count : iOffset;
+
+                aDmaTag = aDmaTagBegin + I;
+                aDmaTag->qwc = iSizeBlock;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = (_sceDmaTag*)pV;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C3C8001;
+                ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                if (bNormal)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pN;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C803D;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                    if (g_PS2glContext.uiDmaOmitDataBits & 0x400)
+                    {
+                        ((tagstVIFCode*)&aDmaTag->p[1])->CMD += 2;
+                        aDmaTag->qwc = (iSizeBlock + 3) >> 2;
+                        if (first != iTransfer)
+                            ((tagstVIFCode*)&aDmaTag->p[1])->NUM = aDmaTag->qwc * 4;
+                        pN -= (first >> 1) + (first >> 2);
+                    }
+                    else if (g_PS2glContext.uiDmaOmitDataBits & 0x2)
+                    {
+                        ((tagstVIFCode*)&aDmaTag->p[1])->CMD -= 4;
+                        aDmaTag->qwc = ((iSizeBlock + 1) * 3) >> 2;
+                        if (first != iTransfer)
+                            ((tagstVIFCode*)&aDmaTag->p[1])->NUM = aDmaTag->qwc * 4;
+                        pN -= first >> 2;
+                    }
+                }
+                else
+                    I--;
+                if (bTexture0)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pT;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C8079;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                    if (g_PS2glContext.uiDmaOmitDataBits & 0x200)
+                    {
+                        if (g_PS2glContext.uiDmaOmitDataBits & 0x40)
+                        {
+                            ((tagstVIFCode*)&aDmaTag->p[1])->CMD -= 7;
+                            aDmaTag->qwc = (iSizeBlock + 3) >> 2;
+                            if (first != iTransfer)
+                                ((tagstVIFCode*)&aDmaTag->p[1])->NUM = aDmaTag->qwc * 4;
+                            pT -= (first >> 1) + (first >> 2);
+                        }
+                        else
+                        {
+                            ((tagstVIFCode*)&aDmaTag->p[1])->CMD += 1;
+                            aDmaTag->qwc = (iSizeBlock + 1) >> 1;
+                            if (first != iTransfer)
+                                ((tagstVIFCode*)&aDmaTag->p[1])->NUM = aDmaTag->qwc * 2;
+                            pT -= first >> 1;
+                        }
+                    }
+                    else if (g_PS2glContext.uiDmaOmitDataBits & 0x40)
+                    {
+                        ((tagstVIFCode*)&aDmaTag->p[1])->CMD -= 8;
+                        aDmaTag->qwc = (iSizeBlock + 1) >> 1;
+                        if (first != iTransfer)
+                            ((tagstVIFCode*)&aDmaTag->p[1])->NUM = aDmaTag->qwc * 2;
+                        pT -= first >> 1;
+                    }
+                }
+                else
+                    I--;
+                if (bColor0)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pC;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C80B5;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                    if (g_PS2glContext.uiDmaOmitDataBits & 0x100)
+                    {
+                        ((tagstVIFCode*)&aDmaTag->p[1])->CMD += 2;
+                        ((tagstVIFCode*)&aDmaTag->p[1])->IMMEDIATE |= 0x4000;
+                        aDmaTag->qwc = (iSizeBlock + 3) >> 2;
+                        if (first != iTransfer)
+                            ((tagstVIFCode*)&aDmaTag->p[1])->NUM = aDmaTag->qwc * 4;
+                        pC -= (first >> 1) + (first >> 2);
+                    }
+                }
+                else
+                    I--;
+
+                pGifTag = (anon_1*)&aDmaTag[2];
+                *(tagMSCNT*)pGifTag = *(tagMSCNT*)g_PS2glContext.pGifTagBuf0;
+                aDmaTag[2].p[1] = (unsigned char)((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0);
+                pGifTag->NLOOP = iSizeBlock;
+                pGifTag->EOP = 1;
+                aDmaTag[1].id = 0x10;
+                aDmaTag[1].p[0] = 0x01000404;
+                aDmaTag[1].p[1] = 0x6C018000;
+                if (bPackageBoundingSphere)
+                {
+                    aDmaTag[1].qwc = 4;
+                    *(tagMSCNT*)&aDmaTag[3] = *(tagMSCNT*)MY_UNPACKR;
+                    ((tagstVIFCode*)&aDmaTag[3].p[1])->NUM = 1;
+                    ((tagstVIFCode*)&aDmaTag[3].p[1])->IMMEDIATE = 0x80F1;
+                    if (g_PS2glContext.uiBoundingSphereBits & 0x8)
+                        PS2glComputeBS((float*)&aDmaTag[4], pV, iSizeBlock, NULL, 0);
+                    else
+                    {
+                        *(tagMSCNT*)&aDmaTag[4] = *(tagMSCNT*)g_PS2glContext.pfvPackaeBSs[g_PS2glContext.iPackageBSIndex];
+                        g_PS2glContext.iPackageBSIndex++;
+                    }
+                    aDmaTag += 5;
+                    I += 2;
+                }
+                else
+                {
+                    aDmaTag[1].qwc = 2;
+                    aDmaTag += 3;
+                }
+                *(tagMSCNT*)aDmaTag = *(tagMSCNT*)MY_MSCNT;
+                I += 7;
+
+                if (g_PS2glContext.nTextureEnableBits & 0x200)
+                {
+                    aDmaTag = aDmaTagBegin + I;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pV;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C8001;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                    if (bTexture1)
+                    {
+                        aDmaTag++;
+                        aDmaTag->qwc = iSizeBlock;
+                        aDmaTag->id = 0x30;
+                        aDmaTag->next = (_sceDmaTag*)pT_b;
+                        aDmaTag->p[0] = 0x01000404;
+                        aDmaTag->p[1] = 0x6C3C8079;
+                        ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                        if (g_PS2glContext.uiDmaOmitDataBits & 0x80)
+                        {
+                            ((tagstVIFCode*)&aDmaTag->p[1])->CMD -= 8;
+                            aDmaTag->qwc = (iSizeBlock + 1) >> 1;
+                            if (first != iTransfer)
+                                ((tagstVIFCode*)&aDmaTag->p[1])->NUM = aDmaTag->qwc * 2;
+                            pT_b -= first >> 1;
+                        }
+                    }
+                    else
+                        I--;
+                    if (bColor1)
+                    {
+                        aDmaTag++;
+                        aDmaTag->qwc = iSizeBlock;
+                        aDmaTag->id = 0x30;
+                        aDmaTag->next = (_sceDmaTag*)pC_b;
+                        aDmaTag->p[0] = 0x01000404;
+                        aDmaTag->p[1] = 0x6C3C80B5;
+                        ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                    }
+                    else
+                        I--;
+                    pGifTag = (anon_1*)&aDmaTag[2];
+                    *(tagMSCNT*)pGifTag = *(tagMSCNT*)g_PS2glContext.pGifTagBuf0;
+                    aDmaTag[2].p[1] = 0x11;
+                    pGifTag->NLOOP = iSizeBlock;
+                    pGifTag->EOP = 1;
+                    aDmaTag[1].id = 0x10;
+                    aDmaTag[1].p[0] = 0x01000404;
+                    aDmaTag[1].p[1] = 0x6C018000;
+                    aDmaTag[1].qwc = 2;
+                    *(tagMSCNT*)&aDmaTag[3] = *(tagMSCNT*)MY_MSCNT;
+                    I += 6;
+                }
+
+                pV += first;
+                pN += first;
+                pT += first;
+                pC += first;
+                pT_b += first;
+                pC_b += first;
+                if (bFirst)
+                {
+                    count -= iSizeBlock;
+                    bFirst = 0;
+                }
+                else
+                    count -= first;
+            }
+        }
+        else
+        {
+            while (count > 0)
+            {
+                int iSizeBlock;
+
+                if (bFirst)
+                    iSizeBlock = (count < iTransfer) ? count : iTransfer;
+                else
+                    iSizeBlock = (count + iAdd < iTransfer) ? count + iAdd : iTransfer;
+                first = (count < iOffset) ? count : iOffset;
+
+                aDmaTag = aDmaTagBegin + I;
+                aDmaTag->qwc = iSizeBlock;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = (_sceDmaTag*)pV;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C3C8001;
+                ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                if (bNormal)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pN;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C803D;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                }
+                else
+                    I--;
+                if (bTexture0)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pT;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C8079;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                }
+                else
+                    I--;
+                if (bColor0)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pC;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C80B5;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                }
+                else
+                    I--;
+
+                pGifTag = (anon_1*)&aDmaTag[2];
+                *(tagMSCNT*)pGifTag = *(tagMSCNT*)g_PS2glContext.pGifTagBuf0;
+                aDmaTag[2].p[1] = (unsigned char)((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0);
+                pGifTag->NLOOP = iSizeBlock;
+                pGifTag->EOP = 1;
+                aDmaTag[1].id = 0x10;
+                aDmaTag[1].p[0] = 0x01000404;
+                aDmaTag[1].p[1] = 0x6C018000;
+                if (bPackageBoundingSphere)
+                {
+                    aDmaTag[1].qwc = 4;
+                    *(tagMSCNT*)&aDmaTag[3] = *(tagMSCNT*)MY_UNPACKR;
+                    ((tagstVIFCode*)&aDmaTag[3].p[1])->NUM = 1;
+                    ((tagstVIFCode*)&aDmaTag[3].p[1])->IMMEDIATE = 0x80F1;
+                    if (g_PS2glContext.uiBoundingSphereBits & 0x8)
+                        PS2glComputeBS((float*)&aDmaTag[4], pV, iSizeBlock, NULL, 0);
+                    else
+                    {
+                        *(tagMSCNT*)&aDmaTag[4] = *(tagMSCNT*)g_PS2glContext.pfvPackaeBSs[g_PS2glContext.iPackageBSIndex];
+                        g_PS2glContext.iPackageBSIndex++;
+                    }
+                    aDmaTag += 5;
+                    I += 2;
+                }
+                else
+                {
+                    aDmaTag[1].qwc = 2;
+                    aDmaTag += 3;
+                }
+                *(tagMSCNT*)aDmaTag = *(tagMSCNT*)MY_MSCNT;
+                I += 7;
+
+                if (g_PS2glContext.nTextureEnableBits & 0x200)
+                {
+                    aDmaTag = aDmaTagBegin + I;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pV;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C8001;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                    if (bTexture1)
+                    {
+                        aDmaTag++;
+                        aDmaTag->qwc = iSizeBlock;
+                        aDmaTag->id = 0x30;
+                        aDmaTag->next = (_sceDmaTag*)pT_b;
+                        aDmaTag->p[0] = 0x01000404;
+                        aDmaTag->p[1] = 0x6C3C8079;
+                        ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                    }
+                    else
+                        I--;
+                    if (bColor1)
+                    {
+                        aDmaTag++;
+                        aDmaTag->qwc = iSizeBlock;
+                        aDmaTag->id = 0x30;
+                        aDmaTag->next = (_sceDmaTag*)pC_b;
+                        aDmaTag->p[0] = 0x01000404;
+                        aDmaTag->p[1] = 0x6C3C80B5;
+                        ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                    }
+                    else
+                        I--;
+                    pGifTag = (anon_1*)&aDmaTag[2];
+                    *(tagMSCNT*)pGifTag = *(tagMSCNT*)g_PS2glContext.pGifTagBuf0;
+                    aDmaTag[2].p[1] = 0x11;
+                    pGifTag->NLOOP = iSizeBlock;
+                    pGifTag->EOP = 1;
+                    aDmaTag[1].id = 0x10;
+                    aDmaTag[1].p[0] = 0x01000404;
+                    aDmaTag[1].p[1] = 0x6C018000;
+                    aDmaTag[1].qwc = 2;
+                    *(tagMSCNT*)&aDmaTag[3] = *(tagMSCNT*)MY_MSCNT;
+                    I += 6;
+                }
+
+                pV += first;
+                pN += first;
+                pT += first;
+                pC += first;
+                pT_b += first;
+                pC_b += first;
+                if (bFirst)
+                {
+                    count -= iSizeBlock;
+                    bFirst = 0;
+                }
+                else
+                    count -= first;
+            }
+        }
+    }
+    else
+    {
+        while (count > 0)
+        {
+            int iSizeBlock;
+
+            if (bFirst)
+                iSizeBlock = (count < iTransfer) ? count : iTransfer;
+            else
+                iSizeBlock = (count + iAdd < iTransfer) ? count + iAdd : iTransfer;
+            first = (count < iOffset) ? count : iOffset;
+
+            aDmaTag = aDmaTagBegin + I;
+            aDmaTag->qwc = iSizeBlock;
+            aDmaTag->id = 0x30;
+            aDmaTag->next = (_sceDmaTag*)pV;
+            aDmaTag->p[0] = 0x01000404;
+            aDmaTag->p[1] = 0x6C3C8001;
+            ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+            if (bNormal)
+            {
+                aDmaTag++;
+                aDmaTag->qwc = iSizeBlock;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = (_sceDmaTag*)pN;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C3C803D;
+                ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+            }
+            else
+                I--;
+            if (bTexture0)
+            {
+                aDmaTag++;
+                aDmaTag->qwc = iSizeBlock;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = (_sceDmaTag*)pT;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C3C8079;
+                ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+            }
+            else
+                I--;
+            if (bColor0)
+            {
+                aDmaTag++;
+                aDmaTag->qwc = iSizeBlock;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = (_sceDmaTag*)pC;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C3C80B5;
+                ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+            }
+            else
+                I--;
+
+            /* The fan-centre tags copy the next field of a tag k slots ahead;
+             * retail line 1858 (k = 0) emits no code. */
+            I += 4;
+            aDmaTag++;
+            aDmaTag->qwc = 1;
+            aDmaTag->id = 0x30;
+            aDmaTag->next = aDmaTag[0].next;
+            aDmaTag->p[0] = 0x01000404;
+            aDmaTag->p[1] = 0x6C018001;
+            if (bNormal)
+            {
+                aDmaTag++;
+                aDmaTag->qwc = 1;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = aDmaTag[1].next;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C01803D;
+            }
+            else
+                I--;
+            if (bTexture0)
+            {
+                aDmaTag++;
+                aDmaTag->qwc = 1;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = aDmaTag[2].next;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C018079;
+            }
+            else
+                I--;
+            if (bColor0)
+            {
+                aDmaTag++;
+                aDmaTag->qwc = 1;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = aDmaTag[3].next;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C0180B5;
+            }
+            else
+                I--;
+
+            pGifTag = (anon_1*)&aDmaTag[2];
+            *(tagMSCNT*)pGifTag = *(tagMSCNT*)g_PS2glContext.pGifTagBuf0;
+            aDmaTag[2].p[1] = (unsigned char)((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0);
+            pGifTag->NLOOP = iSizeBlock;
+            pGifTag->EOP = 1;
+            aDmaTag[1].id = 0x10;
+            aDmaTag[1].p[0] = 0x01000404;
+            aDmaTag[1].p[1] = 0x6C018000;
+            if (bPackageBoundingSphere)
+            {
+                aDmaTag[1].qwc = 4;
+                *(tagMSCNT*)&aDmaTag[3] = *(tagMSCNT*)MY_UNPACKR;
+                ((tagstVIFCode*)&aDmaTag[3].p[1])->NUM = 1;
+                ((tagstVIFCode*)&aDmaTag[3].p[1])->IMMEDIATE = 0x80F1;
+                if (g_PS2glContext.uiBoundingSphereBits & 0x8)
+                    PS2glComputeBS((float*)&aDmaTag[4], pV, iSizeBlock, NULL, 0);
+                else
+                {
+                    *(tagMSCNT*)&aDmaTag[4] = *(tagMSCNT*)g_PS2glContext.pfvPackaeBSs[g_PS2glContext.iPackageBSIndex];
+                    g_PS2glContext.iPackageBSIndex++;
+                }
+                aDmaTag += 5;
+                I += 2;
+            }
+            else
+            {
+                aDmaTag[1].qwc = 2;
+                aDmaTag += 3;
+            }
+            *(tagMSCNT*)aDmaTag = *(tagMSCNT*)MY_MSCNT;
+            I += 7;
+
+            if (g_PS2glContext.nTextureEnableBits & 0x200)
+            {
+                aDmaTag = aDmaTagBegin + I;
+                aDmaTag->qwc = iSizeBlock;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = (_sceDmaTag*)pV;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C3C8001;
+                ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                if (bTexture1)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pT_b;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C8079;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                }
+                else
+                    I--;
+                if (bColor1)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = iSizeBlock;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = (_sceDmaTag*)pC_b;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C3C80B5;
+                    ((tagstVIFCode*)&aDmaTag->p[1])->NUM = iSizeBlock;
+                }
+                else
+                    I--;
+
+                I += 3;
+                aDmaTag++;
+                aDmaTag->qwc = 1;
+                aDmaTag->id = 0x30;
+                aDmaTag->next = aDmaTag[0].next;
+                aDmaTag->p[0] = 0x01000404;
+                aDmaTag->p[1] = 0x6C018001;
+                if (bTexture1)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = 1;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = aDmaTag[2].next;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C018079;
+                }
+                else
+                    I--;
+                if (bColor1)
+                {
+                    aDmaTag++;
+                    aDmaTag->qwc = 1;
+                    aDmaTag->id = 0x30;
+                    aDmaTag->next = aDmaTag[3].next;
+                    aDmaTag->p[0] = 0x01000404;
+                    aDmaTag->p[1] = 0x6C0180B5;
+                }
+                else
+                    I--;
+                pGifTag = (anon_1*)&aDmaTag[2];
+                *(tagMSCNT*)pGifTag = *(tagMSCNT*)g_PS2glContext.pGifTagBuf0;
+                aDmaTag[2].p[1] = 0x11;
+                pGifTag->NLOOP = iSizeBlock;
+                pGifTag->EOP = 1;
+                aDmaTag[1].id = 0x10;
+                aDmaTag[1].p[0] = 0x01000404;
+                aDmaTag[1].p[1] = 0x6C018000;
+                aDmaTag[1].qwc = 2;
+                *(tagMSCNT*)&aDmaTag[3] = *(tagMSCNT*)MY_MSCNT;
+                I += 6;
+            }
+
+            pV += first;
+            pN += first;
+            pT += first;
+            pC += first;
+            pT_b += first;
+            pC_b += first;
+            if (bFirst)
+            {
+                count -= iSizeBlock;
+                bFirst = 0;
+            }
+            else
+                count -= first;
+        }
+    }
+
+    if (bImmediate)
+    {
+        iDmaTagCount = I;
+        g_PS2glContext.pVIFIBufTail += I;
+    }
+    else
+    {
+        aDmaTagBegin[I].id = 0x60;
+        aDmaTagBegin[I].p[0] = aDmaTagBegin[I].p[1] = aDmaTagBegin[I].qwc = 0;
+        iDmaTagCount = I + 1;
+    }
+
+    if (bUseSPR)
+    {
+        static anon_10* d8;
+
+        if (d8 == NULL)
+            d8 = (anon_10*)sceDmaGetChan(8);
+        if (g_stSPRInfo.uiState & 0x1)
+            WAIT_DMA_FROM_SPR();
+        if (g_PS2glContext.bSPRSynchronization)
+        {
+            *(volatile unsigned int*)0x1000E010 = 0x100;
+            g_stSPRInfo.uiState |= 0x1;
+        }
+        d8->sadr = (int)aDmaTagBegin & 0x0FFFFFFF;
+        sceDmaSendN(d8, (void*)(g_aDmaTag & 0xCFFFFFFF), iDmaTagCount);
+        g_stSPRInfo.uiState ^= 0x2;
+    }
+
+    PS2GL_SpecialMode = 0;
 }
+
 #pragma opt_unroll_loops reset
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Array.c lines 2112–2914 */
@@ -3008,25 +4390,617 @@ void PS2glInternalDrawArrays(unsigned int mode, int first, int count, int flag, 
 #pragma opt_unroll_loops off
 void impPS2glDrawArrays(unsigned int mode, int first, int count)
 {
-    short iTexType;
-    short iColorType;
-    short iNormalType;
-    short iVertexType;
-    short iTexSize;
-    short iColorSize;
-    short iVertexSize;
-    short iTexStride;
-    short iColorStride;
-    short iNormalStride;
-    short iVertexStride;
-    unsigned char* pNormal;
-    unsigned char* pVertex;
-    short bNormal;
-    short bVertex;
     unsigned int uFlags;
+    short bVertex, bNormal;
+    unsigned char* pVertex;
+    unsigned char* pNormal;
+    int pColor[2];
+    int pTex[2];
+    short iVertexStride, iNormalStride, iColorStride, iTexStride;
+    short iVertexSize, iColorSize, iTexSize;
+    short iVertexType, iNormalType, iColorType, iTexType;
+    short bColor1, bColor0, bTex1, bTex0;
     float vTemp[4];
     int i;
-    /* TODO: decompile from asm/... */
+
+    if (g_PS2glContext.VertexArray.stride < 0)
+    {
+        PS2glInternalDrawArrays(mode, first, count, g_PS2glContext.VertexArray.stride, 1);
+        return;
+    }
+
+    uFlags = g_PS2glContext.nClientEnableBits;
+
+    bVertex = 0;
+    bNormal = 0;
+    bColor0 = bColor1 = 0;
+    bTex0 = bTex1 = 0;
+    pVertex = NULL;
+    pNormal = NULL;
+    pColor[1] = 0;
+    pColor[0] = 0;
+    pTex[1] = 0;
+    pTex[0] = 0;
+    iVertexStride = 0;
+    iNormalStride = 0;
+    iColorStride = 0;
+    iTexStride = 0;
+    iVertexSize = 0;
+    iColorSize = 0;
+    iTexSize = 0;
+    iVertexType = 0;
+    iNormalType = 0;
+    iColorType = 0;
+    iTexType = 0;
+
+    PS2glBegin(mode);
+
+    if (uFlags & 0x20)
+    {
+        bVertex = 1;
+        iVertexSize = g_PS2glContext.VertexArray.size;
+        iVertexType = g_PS2glContext.VertexArray.type;
+        iVertexStride = g_PS2glContext.VertexArray.stride;
+        if (iVertexStride == 0)
+        {
+            short iTmp;
+            switch (iVertexType)
+            {
+            case 0x1402:
+                iTmp = 2;
+                break;
+            case 0x1404:
+                iTmp = 4;
+                break;
+            case 0x1406:
+                iTmp = 4;
+                break;
+            case 0x140A:
+                iTmp = 8;
+                break;
+            case 0x1401:
+            case 0x1400:
+                iTmp = 1;
+                break;
+            default:
+                iTmp = 4;
+                break;
+            }
+            iVertexStride = iTmp * iVertexSize;
+        }
+        pVertex = (unsigned char*)(g_PS2glContext.VertexArray.pointer + first * iVertexStride);
+    }
+
+    if (uFlags & 0x8)
+    {
+        bNormal = 1;
+        iNormalType = g_PS2glContext.NormalArray.type;
+        iNormalStride = g_PS2glContext.NormalArray.stride;
+        if (iNormalStride == 0)
+        {
+            short iTmp;
+            switch (iNormalType)
+            {
+            case 0x1402:
+                iTmp = 2;
+                break;
+            case 0x1404:
+                iTmp = 4;
+                break;
+            case 0x1406:
+                iTmp = 4;
+                break;
+            case 0x140A:
+                iTmp = 8;
+                break;
+            case 0x1401:
+            case 0x1400:
+                iTmp = 1;
+                break;
+            default:
+                iTmp = 4;
+                break;
+            }
+            iNormalStride = iTmp * 3;
+        }
+        pNormal = (unsigned char*)(g_PS2glContext.NormalArray.pointer + first * iNormalStride);
+    }
+
+    if (uFlags & 0x1)
+    {
+        bColor0 = 1;
+        iColorSize = g_PS2glContext.ColorArray[0].size;
+        iColorType = g_PS2glContext.ColorArray[0].type;
+        iColorStride = g_PS2glContext.ColorArray[0].stride;
+        if (iColorStride == 0)
+        {
+            short iTmp;
+            switch (iColorType)
+            {
+            case 0x1402:
+                iTmp = 2;
+                break;
+            case 0x1404:
+                iTmp = 4;
+                break;
+            case 0x1406:
+                iTmp = 4;
+                break;
+            case 0x140A:
+                iTmp = 8;
+                break;
+            case 0x1401:
+            case 0x1400:
+                iTmp = 1;
+                break;
+            default:
+                iTmp = 4;
+                break;
+            }
+            iColorStride = iTmp * iColorSize;
+        }
+        pColor[0] = g_PS2glContext.ColorArray[0].pointer + first * iColorStride;
+        if (uFlags & 0x80)
+        {
+            bColor1 = 1;
+            pColor[1] = g_PS2glContext.ColorArray[1].pointer + first * iColorStride;
+        }
+    }
+
+    if (uFlags & 0x10)
+    {
+        bTex0 = 1;
+        iTexSize = g_PS2glContext.TexArray[0].size;
+        iTexType = g_PS2glContext.TexArray[0].type;
+        iTexStride = g_PS2glContext.TexArray[0].stride;
+        if (iTexStride == 0)
+        {
+            short iTmp;
+            switch (iTexType)
+            {
+            case 0x1402:
+                iTmp = 2;
+                break;
+            case 0x1404:
+                iTmp = 4;
+                break;
+            case 0x1406:
+                iTmp = 4;
+                break;
+            case 0x140A:
+                iTmp = 8;
+                break;
+            case 0x1401:
+            case 0x1400:
+                iTmp = 1;
+                break;
+            default:
+                iTmp = 4;
+                break;
+            }
+            iTexStride = iTmp * iTexSize;
+        }
+        pTex[0] = g_PS2glContext.TexArray[0].pointer + first * iTexStride;
+        if (uFlags & 0x40)
+        {
+            bTex1 = 1;
+            pTex[1] = g_PS2glContext.TexArray[1].pointer + first * iTexStride;
+        }
+    }
+
+    for (i = first; i < first + count; i++)
+    {
+        if (bNormal)
+        {
+            switch (iNormalType)
+            {
+            case 0x1402:
+                PS2glNormal3sv((const short*)pNormal);
+                break;
+            case 0x1404:
+                PS2glNormal3iv((const int*)pNormal);
+                break;
+            case 0x1406:
+                PS2glNormal3fv((const float*)pNormal);
+                break;
+            case 0x140A:
+                PS2glNormal3dv((const double*)pNormal);
+                break;
+            }
+            pNormal += iNormalStride;
+        }
+
+        if (bColor0)
+        {
+            switch (iColorType)
+            {
+            case 0x1400:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glColor3bv((const signed char*)pColor[0]);
+                    break;
+                case 4:
+                    PS2glColor4bv((const signed char*)pColor[0]);
+                    break;
+                }
+                break;
+            case 0x1402:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glColor3sv((const short*)pColor[0]);
+                    break;
+                case 4:
+                    PS2glColor4sv((const short*)pColor[0]);
+                    break;
+                }
+                break;
+            case 0x1404:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glColor3iv((const int*)pColor[0]);
+                    break;
+                case 4:
+                    PS2glColor4iv((const int*)pColor[0]);
+                    break;
+                }
+                break;
+            case 0x1401:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glColor3ubv((const unsigned char*)pColor[0]);
+                    break;
+                case 4:
+                    PS2glColor4ubv((const unsigned char*)pColor[0]);
+                    break;
+                }
+                break;
+            case 0x1403:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glColor3usv((const unsigned short*)pColor[0]);
+                    break;
+                case 4:
+                    PS2glColor4usv((const unsigned short*)pColor[0]);
+                    break;
+                }
+                break;
+            case 0x1405:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glColor3uiv((const unsigned int*)pColor[0]);
+                    break;
+                case 4:
+                    PS2glColor4uiv((const unsigned int*)pColor[0]);
+                    break;
+                }
+                break;
+            case 0x1406:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glColor3fv((const float*)pColor[0]);
+                    break;
+                case 4:
+                    memcpy(vTemp, (void*)pColor[0], sizeof(vTemp));
+                    PS2glColor4fv(vTemp);
+                    break;
+                }
+                break;
+            case 0x140A:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glColor3dv((const double*)pColor[0]);
+                    break;
+                case 4:
+                    PS2glColor4dv((const double*)pColor[0]);
+                    break;
+                }
+                break;
+            }
+            pColor[0] += iColorStride;
+        }
+
+        if (bColor1)
+        {
+            switch (iColorType)
+            {
+            case 0x1400:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glMultiColor3bvARB(1, (const signed char*)pColor[1]);
+                    break;
+                case 4:
+                    PS2glMultiColor4bvARB(1, (const signed char*)pColor[1]);
+                    break;
+                }
+                break;
+            case 0x1402:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glMultiColor3svARB(1, (const short*)pColor[1]);
+                    break;
+                case 4:
+                    PS2glMultiColor4svARB(1, (const short*)pColor[1]);
+                    break;
+                }
+                break;
+            case 0x1404:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glMultiColor3ivARB(1, (const int*)pColor[1]);
+                    break;
+                case 4:
+                    PS2glMultiColor4ivARB(1, (const int*)pColor[1]);
+                    break;
+                }
+                break;
+            case 0x1401:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glMultiColor3ubvARB(1, (const unsigned char*)pColor[1]);
+                    break;
+                case 4:
+                    PS2glMultiColor4ubvARB(1, (const unsigned char*)pColor[1]);
+                    break;
+                }
+                break;
+            case 0x1403:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glMultiColor3usvARB(1, (const unsigned short*)pColor[1]);
+                    break;
+                case 4:
+                    PS2glMultiColor4usvARB(1, (const unsigned short*)pColor[1]);
+                    break;
+                }
+                break;
+            case 0x1405:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glMultiColor3uivARB(1, (const unsigned int*)pColor[1]);
+                    break;
+                case 4:
+                    PS2glMultiColor4uivARB(1, (const unsigned int*)pColor[1]);
+                    break;
+                }
+                break;
+            case 0x1406:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glMultiColor3fvARB(1, (const float*)pColor[1]);
+                    break;
+                case 4:
+                    memcpy(vTemp, (void*)pColor[1], sizeof(vTemp));
+                    PS2glMultiColor4fvARB(1, vTemp);
+                    break;
+                }
+                break;
+            case 0x140A:
+                switch (iColorSize)
+                {
+                case 3:
+                    PS2glMultiColor3dvARB(1, (const double*)pColor[1]);
+                    break;
+                case 4:
+                    PS2glMultiColor4dvARB(1, (const double*)pColor[1]);
+                    break;
+                }
+                break;
+            }
+            pColor[1] += iColorStride;
+        }
+
+        if (bTex0)
+        {
+            switch (iTexType)
+            {
+            case 0x1402:
+                switch (iTexSize)
+                {
+                case 2:
+                    PS2glTexCoord2sv((const short*)pTex[0]);
+                    break;
+                case 3:
+                    PS2glTexCoord3sv((const short*)pTex[0]);
+                    break;
+                case 4:
+                    PS2glTexCoord4sv((const short*)pTex[0]);
+                    break;
+                }
+                break;
+            case 0x1404:
+                switch (iTexSize)
+                {
+                case 2:
+                    PS2glTexCoord2iv((const int*)pTex[0]);
+                    break;
+                case 3:
+                    PS2glTexCoord3iv((const int*)pTex[0]);
+                    break;
+                case 4:
+                    PS2glTexCoord4iv((const int*)pTex[0]);
+                    break;
+                }
+                break;
+            case 0x1406:
+                switch (iTexSize)
+                {
+                case 2:
+                    PS2glTexCoord2fv((const float*)pTex[0]);
+                    break;
+                case 3:
+                    PS2glTexCoord3fv((const float*)pTex[0]);
+                    break;
+                case 4:
+                    memcpy(vTemp, (void*)pTex[0], sizeof(vTemp));
+                    PS2glTexCoord4fv(vTemp);
+                    break;
+                }
+                break;
+            case 0x140A:
+                switch (iTexSize)
+                {
+                case 2:
+                    PS2glTexCoord2dv((const double*)pTex[0]);
+                    break;
+                case 3:
+                    PS2glTexCoord3dv((const double*)pTex[0]);
+                    break;
+                case 4:
+                    PS2glTexCoord4dv((const double*)pTex[0]);
+                    break;
+                }
+                break;
+            }
+            pTex[0] += iTexStride;
+        }
+
+        if (bTex1)
+        {
+            switch (iTexType)
+            {
+            case 0x1402:
+                switch (iTexSize)
+                {
+                case 2:
+                    PS2glMultiTexCoord2svARB(1, (const short*)pTex[1]);
+                    break;
+                case 3:
+                    PS2glMultiTexCoord3svARB(1, (const short*)pTex[1]);
+                    break;
+                case 4:
+                    PS2glMultiTexCoord4svARB(1, (const short*)pTex[1]);
+                    break;
+                }
+                break;
+            case 0x1404:
+                switch (iTexSize)
+                {
+                case 2:
+                    PS2glMultiTexCoord2ivARB(1, (const int*)pTex[1]);
+                    break;
+                case 3:
+                    PS2glMultiTexCoord3ivARB(1, (const int*)pTex[1]);
+                    break;
+                case 4:
+                    PS2glMultiTexCoord4ivARB(1, (const int*)pTex[1]);
+                    break;
+                }
+                break;
+            case 0x1406:
+                switch (iTexSize)
+                {
+                case 2:
+                    PS2glMultiTexCoord2fvARB(1, (const float*)pTex[1]);
+                    break;
+                case 3:
+                    PS2glMultiTexCoord3fvARB(1, (const float*)pTex[1]);
+                    break;
+                case 4:
+                    memcpy(vTemp, (void*)pTex[1], sizeof(vTemp));
+                    PS2glMultiTexCoord4fvARB(1, vTemp);
+                    break;
+                }
+                break;
+            case 0x140A:
+                switch (iTexSize)
+                {
+                case 2:
+                    PS2glMultiTexCoord2dvARB(1, (const double*)pTex[1]);
+                    break;
+                case 3:
+                    PS2glMultiTexCoord3dvARB(1, (const double*)pTex[1]);
+                    break;
+                case 4:
+                    PS2glMultiTexCoord4dvARB(1, (const double*)pTex[1]);
+                    break;
+                }
+                break;
+            }
+            pTex[1] += iTexStride;
+        }
+
+        if (bVertex)
+        {
+            switch (iVertexType)
+            {
+            case 0x1402:
+                switch (iVertexSize)
+                {
+                case 2:
+                    PS2glVertex2sv((const short*)pVertex);
+                    break;
+                case 3:
+                    PS2glVertex3sv((const short*)pVertex);
+                    break;
+                case 4:
+                    PS2glVertex4sv((const short*)pVertex);
+                    break;
+                }
+                break;
+            case 0x1404:
+                switch (iVertexSize)
+                {
+                case 2:
+                    PS2glVertex2iv((const int*)pVertex);
+                    break;
+                case 3:
+                    PS2glVertex3iv((const int*)pVertex);
+                    break;
+                case 4:
+                    PS2glVertex4iv((const int*)pVertex);
+                    break;
+                }
+                break;
+            case 0x1406:
+                switch (iVertexSize)
+                {
+                case 2:
+                    PS2glVertex2fv((const float*)pVertex);
+                    break;
+                case 3:
+                    PS2glVertex3fv((const float*)pVertex);
+                    break;
+                case 4:
+                    memcpy(vTemp, pVertex, sizeof(vTemp));
+                    PS2glVertex4fv(vTemp);
+                    break;
+                }
+                break;
+            case 0x140A:
+                switch (iVertexSize)
+                {
+                case 2:
+                    PS2glVertex2dv((const double*)pVertex);
+                    break;
+                case 3:
+                    PS2glVertex3dv((const double*)pVertex);
+                    break;
+                case 4:
+                    PS2glVertex4dv((const double*)pVertex);
+                    break;
+                }
+                break;
+            }
+            pVertex += iVertexStride;
+        }
+    }
+
+    PS2glEnd();
 }
 #pragma opt_unroll_loops reset
 

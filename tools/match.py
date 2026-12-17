@@ -71,6 +71,10 @@ LATE_GAME_SOURCES_PATH = ROOT / 'config' / 'compiler-3.0.3-sources.txt'
 # 'addiu r,r,0' (tools/patch_mwcc_303.py). The list takes priority over all others.
 UNFOLD_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b-unfold' / 'mwccps2.exe'
 UNFOLD_SOURCES_PATH = ROOT / 'config' / 'compiler-3.0.3-unfold-sources.txt'
+# pad7b-unfold that also materialises variable-indexed stack-array bases, as retail
+# does (tools/patch_mwcc_303.py). The list takes priority over the unfold list.
+SPUNFOLD_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b-spunfold' / 'mwccps2.exe'
+SPUNFOLD_SOURCES_PATH = ROOT / 'config' / 'compiler-3.0.3-spunfold-sources.txt'
 # Library files that additionally take '-O3,p' (see that file for evidence).
 LIBRARY_O3P_SOURCES_PATH = ROOT / 'config' / 'library-O3p-sources.txt'
 # Library files built with 3.0.1 (2002-01-23) instead of 3.0 (see that file).
@@ -154,6 +158,18 @@ def late_game_sources() -> set[str]:
     return _LATE_GAME_SOURCES
 
 
+_SPUNFOLD_SOURCES: set[str] | None = None
+
+
+def spunfold_sources() -> set[str]:
+    """Files built with pad7b-spunfold (config/compiler-3.0.3-spunfold-sources.txt)."""
+    global _SPUNFOLD_SOURCES
+    if _SPUNFOLD_SOURCES is None:
+        lines = SPUNFOLD_SOURCES_PATH.read_text().splitlines() if SPUNFOLD_SOURCES_PATH.exists() else []
+        _SPUNFOLD_SOURCES = {line.strip() for line in lines if line.strip() and not line.startswith('#')}
+    return _SPUNFOLD_SOURCES
+
+
 _UNFOLD_SOURCES: set[str] | None = None
 
 
@@ -204,6 +220,9 @@ def library_303_sources() -> set[str]:
 
 def owner_compiler(owner: Path | str) -> tuple[Path, str]:
     """(compiler, profile name) for a translation unit's owning source."""
+    if _relative_owner(owner) in spunfold_sources():
+        suffix = 'o3' if is_game_source(owner) else 'lib'
+        return SPUNFOLD_MWCC, f'mwccps2-3.0.3-pad7b-spunfold-{suffix}'
     if _relative_owner(owner) in unfold_sources():
         suffix = 'o3' if is_game_source(owner) else 'lib'
         return UNFOLD_MWCC, f'mwccps2-3.0.3-pad7b-unfold-{suffix}'
@@ -228,6 +247,7 @@ FUNCTION_COMPILER_NAMES = {
     '3.0.1': (GAME_MWCC, 'mwccps2-3.0.1-020123'),
     '3.0.3-pad7b': (LATE_GAME_MWCC, 'mwccps2-3.0.3-pad7b'),
     '3.0.3-pad7b-unfold': (UNFOLD_MWCC, 'mwccps2-3.0.3-pad7b-unfold'),
+    '3.0.3-pad7b-spunfold': (SPUNFOLD_MWCC, 'mwccps2-3.0.3-pad7b-spunfold'),
 }
 
 

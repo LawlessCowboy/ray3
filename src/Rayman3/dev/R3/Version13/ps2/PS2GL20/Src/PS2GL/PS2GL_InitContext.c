@@ -1120,7 +1120,7 @@ int PS2GL_thingsToDoWhenYoureDead;
 int VBL_Sid;
 tagGLcontext g_PS2glContext;
 tagGScontext g_gsContext;
-tagstVIFCode MSCAL_Code;
+extern tagstVIFCode MSCAL_Code[];
 float tBuf1_b[4];
 float cBuf1_b[4];
 float tBuf0_b[4];
@@ -1149,7 +1149,7 @@ float mNormal[4][4];
 float mClipping[4][4];
 _sceDmaTag My_vertex_start1;
 _sceDmaTag My_vertex_start0;
-_sceDmaTag My_dma_next;
+volatile _sceDmaTag My_dma_next;
 _sceDmaTag My_dma_start;
 _sceDmaTag My_dma_end;
 float matIdentity[4][4];
@@ -1338,19 +1338,19 @@ void InitVU1Package(tagGLcontext* pCtx)
     static unsigned char regs[3];
 
     iOffset = (int)&pCtx->VU1Package[0] - (int)&My_dma_next;
-    if ((unsigned int)&My_dma_end - (unsigned int)&My_dma_next >= 0x2711)
+    if ((unsigned int)&My_dma_end - (unsigned int)&My_dma_next > sizeof(pCtx->VU1Package))
     {
         printf("Error: VU1 package buffer overflows.");
         while (1);
     }
-    memcpy(pCtx->VU1Package, &My_dma_next, (unsigned int)&My_dma_end - (unsigned int)&My_dma_next);
+    memcpy(pCtx->VU1Package, (void*)&My_dma_next, (unsigned int)&My_dma_end - (unsigned int)&My_dma_next);
     VU1SendPackage(&My_dma_start, 0);
-    VU1SendPackage(&My_dma_next, 0);
+    VU1SendPackage((_sceDmaTag*)&My_dma_next, 0);
     if (pCtx->pVIFDMABuf == NULL)
     {
         pCtx->pVIFDMABufUnaligned = (float (*)[4])((unsigned int)PS2glAllocator64((uiMaxVifDmaBufLength << 5) + 0x40) | 0x30000000);
         pCtx->pVIFDMABuf = (float (*)[4])((((unsigned int)pCtx->pVIFDMABufUnaligned) + 0x3F) & ~0x3F);
-        pCtx->pVIFIBufTail = pCtx->pVIFDMABuf; pCtx->pVIFInBuf = pCtx->pVIFDMABuf;
+        pCtx->pVIFInBuf = pCtx->pVIFIBufTail = pCtx->pVIFDMABuf;
         pCtx->pVIFOutBuf = &pCtx->pVIFDMABuf[uiMaxVifDmaBufLength];
     }
     pCtx->pVU1_DMA_parameters = (_sceDmaTag*)((int)&My_dma_next + iOffset);
@@ -1396,11 +1396,11 @@ void InitVU1Package(tagGLcontext* pCtx)
     pCtx->pNBuf1 = (float (*)[4])((int)&nBuf1 + iOffset);
     pCtx->pCBuf1 = (float (*)[4])((int)&cBuf1 + iOffset);
     pCtx->pTBuf1 = (float (*)[4])((int)&tBuf1 + iOffset);
-    pCtx->pCBuf0_b = (float (*)[4])((int)&cBuf0_b + iOffset);
-    pCtx->pTBuf0_b = (float (*)[4])((int)&tBuf0_b + iOffset);
-    pCtx->pCBuf1_b = (float (*)[4])((int)&cBuf1_b + iOffset);
-    pCtx->pTBuf1_b = (float (*)[4])((int)&tBuf1_b + iOffset);
-    pCtx->pMSCAL = (tagstVIFCode*)((int)&MSCAL_Code + iOffset);
+    pCtx->pCBuf0_b = &cBuf0_b;
+    pCtx->pTBuf0_b = &tBuf0_b;
+    pCtx->pCBuf1_b = &cBuf1_b;
+    pCtx->pTBuf1_b = &tBuf1_b;
+    pCtx->pMSCAL = (tagstVIFCode*)((int)MSCAL_Code + iOffset);
     gifSetTag(pCtx->pGifTagBuf0, 0, 1, 1, 0, 0, 3, regs);
     gifSetTag(pCtx->pGifTagBuf1, 0, 1, 1, 0, 0, 3, regs);
 }

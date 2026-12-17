@@ -333,6 +333,41 @@ void MAT_fn_vNormalize(MAT_tdstTransformation_* _hTransform);
  * compare a candidate object's line table as an extra checkpoint.
  */
 
+/* Vector copies read all four components before storing them, through a
+ * volatile source so the column addresses stay in registers as in retail. */
+inline void MTH4D_M_vCopyVector(MTH4D_tdstVector_* _p_stDst, MTH4D_tdstVector_* _p_stSrc)
+{
+    volatile MTH4D_tdstVector_* s = _p_stSrc;
+    float x = s->xX;
+    float y = s->xY;
+    float z = s->xZ;
+    float w = s->xW;
+    _p_stDst->xX = x;
+    _p_stDst->xY = y;
+    _p_stDst->xZ = z;
+    _p_stDst->xW = w;
+}
+
+#define MTH4D_M_vCopyVectorM(_p_stDst, _p_stSrc) do { \
+    volatile MTH4D_tdstVector_* s = (_p_stSrc); \
+    float x = s->xX; \
+    float y = s->xY; \
+    float z = s->xZ; \
+    float w = s->xW; \
+    (_p_stDst)->xX = x; \
+    (_p_stDst)->xY = y; \
+    (_p_stDst)->xZ = z; \
+    (_p_stDst)->xW = w; \
+} while (0)
+
+inline void MTH4D_M_vCopyMatrix(MTH4D_tdstMatrix_* _p_stDst, MTH4D_tdstMatrix_* _p_stSrc)
+{
+    MTH4D_M_vCopyVectorM(&_p_stDst->stCol_0, &_p_stSrc->stCol_0);
+    MTH4D_M_vCopyVectorM(&_p_stDst->stCol_1, &_p_stSrc->stCol_1);
+    MTH4D_M_vCopyVectorM(&_p_stDst->stCol_2, &_p_stSrc->stCol_2);
+    MTH4D_M_vCopyVectorM(&_p_stDst->stCol_3, &_p_stSrc->stCol_3);
+}
+
 void MAT_fn_vNormalize(MAT_tdstTransformation_* _hTransform)
 {
     MTH4D_tdstMatrix_* p_stMatrix;
@@ -388,15 +423,9 @@ void MAT_fn_vNormalize(MAT_tdstTransformation_* _hTransform)
     case MAT_eTransform_ComplexRotationScale:
         p_stMatrix = &_hTransform->stTransformMatrix;
         MAT_fn_vQuatToMatrix(&TmpMat, _hTransform->stScaleVector.xX, _hTransform->stScaleVector.xY, _hTransform->stScaleVector.xZ, _hTransform->stScaleVector.xW);
-        p_stCol0 = &TmpMat.stCol_0;
-        p_stCol1 = &TmpMat.stCol_1;
-        p_stCol2 = &TmpMat.stCol_2;
         p_stCol3 = &TmpMat.stCol_3;
-        MAT_COPY_VECTOR(*p_stCol3, p_stMatrix->stCol_3);
-        MAT_COPY_VECTOR(p_stMatrix->stCol_0, *p_stCol0);
-        MAT_COPY_VECTOR(p_stMatrix->stCol_1, *p_stCol1);
-        MAT_COPY_VECTOR(p_stMatrix->stCol_2, *p_stCol2);
-        MAT_COPY_VECTOR(p_stMatrix->stCol_3, *p_stCol3);
+        MTH4D_M_vCopyVector(p_stCol3, &p_stMatrix->stCol_3);
+        MTH4D_M_vCopyMatrix(p_stMatrix, &TmpMat);
         MAT_M_vSetCrossVector(p_stMatrix->stCol_1,
                               p_stMatrix->stCol_0.xX,
                               p_stMatrix->stCol_0.xY,
@@ -1508,6 +1537,23 @@ unsigned char MAT_fn_bAreRotationEquivalent(MAT_tdstTransformation_* param0, MAT
     return MAT_fn_bAreEquivalent(hSource1, hSource2);
 }
 
+inline void* ISI_fn_hCreateISI(short _xNbISILOD)
+{
+    ISI_tdstISI_* hISI;
+    short xI;
+
+    hISI = (ISI_tdstISI_*)HMU_fn_p_vMalloc(sizeof(ISI_tdstISI_), 0);
+    hISI->xCount = _xNbISILOD;
+    hISI->pLod = (ISI_tdstLOD_*)HMU_fn_p_vMalloc(sizeof(ISI_tdstLOD_) * _xNbISILOD, 0);
+    for (xI = 0; xI < _xNbISILOD; xI++)
+    {
+        hISI->pLod[xI].xNbVertex = 0;
+        hISI->pLod[xI].pTabCol = 0;
+        hISI->pLod[xI].pTabU = 0;
+    }
+    return hISI;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matsprot.c lines 539–590 */
 /* addr: 0x002f8130  size: 1096 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1563,60 +1609,40 @@ unsigned char MAT_fn_bAreRotationEquivalent(MAT_tdstTransformation_* param0, MAT
  */
 void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, float xPercent)
 {
+    void* hReturnRad = 0;
+    ISI_tdstISI_ *hBlendISI, *hISI1, *hISI2;
+    short xI, xNbVertex;
+    ISI_tdstColor_ *p_stBlendTabCol, *p_stTabCol1, *p_stTabCol2;
+    float *p_stBlendTabU, *p_stTabU1, *p_stTabU2;
     float xPercentComplement;
-    float* p_stTabU2;
-    float* p_stTabU1;
-    float* p_stBlendTabU;
-    ISI_tdstColor_* p_stTabCol2;
-    ISI_tdstColor_* p_stTabCol1;
-    ISI_tdstColor_* p_stBlendTabCol;
-    long xCount;
-    short xNbVertex;
-    short xI;
-    ISI_tdstISI_* hISI2;
-    ISI_tdstISI_* hISI1;
-    ISI_tdstISI_* hBlendISI;
-    ISI_tdstLOD_* pLod1;
-    ISI_tdstLOD_* pLod2;
-    ISI_tdstLOD_* pLodBlend;
-    void* hReturnRad;
 
-    hISI2 = (ISI_tdstISI_*)hRLI2;
     hISI1 = (ISI_tdstISI_*)hRLI1;
-    xCount = *(short*)hRLI1;
-    hBlendISI = (ISI_tdstISI_*)HMU_fn_p_vMalloc(8, 0);
-    *(short*)hBlendISI = (short)xCount;
-    hBlendISI->pLod = (ISI_tdstLOD_*)HMU_fn_p_vMalloc((unsigned int)xCount * 12, 0);
-    for (xI = 0; xI < (short)xCount; xI++)
-    {
-        hBlendISI->pLod[xI].xNbVertex = 0;
-        hBlendISI->pLod[xI].pTabCol = 0;
-        hBlendISI->pLod[xI].pTabU = 0;
-    }
+    hISI2 = (ISI_tdstISI_*)hRLI2;
 
-    pLod1 = &hISI1->pLod[xNumISILOD];
-    pLod2 = &hISI2->pLod[xNumISILOD];
-    pLodBlend = &hBlendISI->pLod[xNumISILOD];
-    xNbVertex = pLod1->xNbVertex;
-    pLodBlend->xNbVertex = xNbVertex;
-    pLodBlend->pTabCol = (ISI_tdstColor_*)HMU_fn_p_vMalloc((unsigned int)xNbVertex * 8, 0);
-    p_stTabCol1 = pLod1->pTabCol;
-    p_stTabCol2 = pLod2->pTabCol;
-    pLodBlend->pTabU = (float*)HMU_fn_p_vMalloc((unsigned int)xNbVertex * 4, 0);
-    p_stTabU1 = pLod1->pTabU;
-    p_stTabU2 = pLod2->pTabU;
-    p_stBlendTabCol = pLodBlend->pTabCol;
-    p_stBlendTabU = pLodBlend->pTabU;
-    xPercentComplement = 1.0f - xPercent;
+    hBlendISI = (ISI_tdstISI_*)ISI_fn_hCreateISI(hISI1->xCount);
+    hReturnRad = hBlendISI;
+
+    xNbVertex = hISI1->pLod[xNumISILOD].xNbVertex;
+    hBlendISI->pLod[xNumISILOD].xNbVertex = xNbVertex;
+    p_stBlendTabCol = (ISI_tdstColor_*)HMU_fn_p_vMalloc(sizeof(ISI_tdstColor_) * xNbVertex, 0);
+    hBlendISI->pLod[xNumISILOD].pTabCol = p_stBlendTabCol;
+
+    p_stTabCol1 = hISI1->pLod[xNumISILOD].pTabCol;
+    p_stTabCol2 = hISI2->pLod[xNumISILOD].pTabCol;
+
+    p_stBlendTabU = (float*)HMU_fn_p_vMalloc(sizeof(float) * xNbVertex, 0);
+    hBlendISI->pLod[xNumISILOD].pTabU = p_stBlendTabU;
+    p_stTabU1 = hISI1->pLod[xNumISILOD].pTabU;
+    p_stTabU2 = hISI2->pLod[xNumISILOD].pTabU;
+
+    xPercentComplement = (float)1.0 - xPercent;
     for (xI = 0; xI < xNbVertex; xI++)
     {
-        p_stBlendTabCol[xI].s0 = (short)(xPercent * (float)p_stTabCol2[xI].s0 + xPercentComplement * (float)p_stTabCol1[xI].s0);
-        p_stBlendTabCol[xI].s1 = (short)(xPercent * (float)p_stTabCol2[xI].s1 + xPercentComplement * (float)p_stTabCol1[xI].s1);
-        p_stBlendTabCol[xI].s2 = (short)(xPercent * (float)p_stTabCol2[xI].s2 + xPercentComplement * (float)p_stTabCol1[xI].s2);
-        p_stBlendTabCol[xI].s3 = (short)(xPercent * (float)p_stTabCol2[xI].s3 + xPercentComplement * (float)p_stTabCol1[xI].s3);
-        p_stBlendTabU[xI] = xPercent * p_stTabU2[xI] + xPercentComplement * p_stTabU1[xI];
+        p_stBlendTabCol[xI].s0 = (short)(p_stTabCol1[xI].s0 * xPercentComplement + p_stTabCol2[xI].s0 * xPercent);
+        p_stBlendTabCol[xI].s1 = (short)(p_stTabCol1[xI].s1 * xPercentComplement + p_stTabCol2[xI].s1 * xPercent);
+        p_stBlendTabCol[xI].s2 = (short)(p_stTabCol1[xI].s2 * xPercentComplement + p_stTabCol2[xI].s2 * xPercent);
+        p_stBlendTabCol[xI].s3 = (short)(p_stTabCol1[xI].s3 * xPercentComplement + p_stTabCol2[xI].s3 * xPercent);
+        p_stBlendTabU[xI] = p_stTabU1[xI] * xPercentComplement + p_stTabU2[xI] * xPercent;
     }
-
-    hReturnRad = hBlendISI;
     return hReturnRad;
 }

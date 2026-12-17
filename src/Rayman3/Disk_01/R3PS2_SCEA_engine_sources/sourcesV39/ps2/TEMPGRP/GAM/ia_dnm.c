@@ -1429,22 +1429,20 @@ int DNM_fn_eIdentityCardGetType(void* _hCurrent);
 int fn_hGetStateMechanicsIdCard(tdstState_* h_State);
 static inline unsigned char fn_bIsMiscFlag80(tdstStandardGame_* p_stStdGame)
 {
-    int bFlag = 0;
-    if (p_stStdGame->ucMiscFlags & 0x80) bFlag = 1;
-    return bFlag;
+    return (unsigned char)(p_stStdGame->ucMiscFlags & 0x80 ? 1 : 0);
 }
 static inline int fn_bHasEndFlag4000(DNM_stDynamics* p_stDyn)
 {
-    int bFlag = 0;
-    if (p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) bFlag = 1;
-    return bFlag;
+    return (p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0;
 }
 /* The target writes COP0 register 24 (mtc0 zero, $24); C cannot express it.
  * Spelled with the R5900 alias mtbpc, MWCC schedules it like an ordinary
- * instruction, as in retail. */
+ * instruction, as in retail. As a volatile asm (as in GameEng.c) it also
+ * stops MWCC if-converting the '? 1 : 0' flag helpers into movz, so they
+ * keep retail's 'beqz r; move r,zero; li r,1' form. */
 inline void GAM_vClearCop0Register24Sync(void)
 {
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
 }
 
 #define MAKE_CHARACTER_REACT_DYNAMICS()  \

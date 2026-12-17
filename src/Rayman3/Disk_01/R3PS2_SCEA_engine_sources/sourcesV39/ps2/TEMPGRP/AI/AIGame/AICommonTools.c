@@ -3538,7 +3538,7 @@ float fn_xAngleVectorXOY(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* stVect
     vUtemp2.xX = stVectorV->xX;
     vUtemp2.xY = stVectorV->xY;
     if (((vUtemp.xX == 0.0f) && (vUtemp.xY == 0.0f) && (vUtemp.xZ == 0.0f)) ||
-        ((vUtemp2.xX == 0.0f) && (vUtemp2.xY == 0.0f) && (vUtemp2.xZ == 0.0f))) { return 0.0f; }
+        ((*(float*)&vUtemp2.xX == 0.0f) && (vUtemp2.xY == 0.0f) && (vUtemp2.xZ == 0.0f))) { return 0.0f; }
     MTH_SQR3_OF(xNorm, vUtemp);
     MTH_SQRT_TO(xNorm2, xNorm);
     if (xNorm2 != 0.0f)
@@ -3558,7 +3558,7 @@ float fn_xAngleVectorXOY(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* stVect
         vUtemp2.xZ = xNorm2 * vUtemp2.xZ;
     }
     {
-    float ay, az, by, bz, bx, ax;
+    float ax, bx, az, bz, ay, by;
     bx = vUtemp2.xX;
     ax = vUtemp.xX;
     by = vUtemp2.xY;
@@ -3571,10 +3571,7 @@ float fn_xAngleVectorXOY(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* stVect
     if (xCos > 1.0f) { xCos = 1.0f; }
     else if (xCos < -1.0f) { xCos = -1.0f; }
     xAngle = acosf(xCos);
-    ax = vUtemp.xX;
-    bx = vUtemp2.xX;
-    asm { mula.s ax, by }
-    asm { msub.s xCross, ay, bx }
+    xCross = vUtemp.xX * by - ay * vUtemp2.xX;
     }
     if (xCross < 0.0f) { xAngle = -xAngle; }
     return xAngle;
@@ -3612,19 +3609,81 @@ float fn_xAngleVectorXOY(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* stVect
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* MTH3D vector helpers for fn_xAngleVectorVertical. The R5900 accumulator
+   ops (mula.s/madda.s/madd.s/msub.s, sqrt.s) have no C form. The normalise
+   macro copies the source into the destination only when they differ; that
+   (folded) copy takes the destination's address, which keeps vW on the
+   stack like the retail. */
+inline float MTH_M_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
+{
+    float _xResult;
+    asm { mula.s _xA, _xB }
+    asm { msub.s _xResult, _xC, _xD }
+    return _xResult;
+}
+inline float MTH3D_M_xDot3(float xAX, float xBX, float xAY, float xBY, float xAZ, float xBZ)
+{
+    float xDot;
+    asm { mula.s xAX, xBX }
+    asm { madda.s xAY, xBY }
+    asm { madd.s xDot, xAZ, xBZ }
+    return xDot;
+}
+inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
+{
+    float xSqr;
+    float xNorm;
+    asm { mula.s xX, xX }
+    asm { madda.s xY, xY }
+    asm { madd.s xSqr, xZ, xZ }
+    asm { sqrt.s xNorm, xSqr }
+    return xNorm;
+}
+#define MTH3D_M_xDotProductVector(VectA, VectB) MTH3D_M_xDot3((VectA)->xX, (VectB)->xX, (VectA)->xY, (VectB)->xY, (VectA)->xZ, (VectB)->xZ)
+#define MTH3D_M_vNormalizeVector(VectDest, VectA) \
+    { \
+        register float xNorm; \
+        if ((VectDest) != (VectA)) MTH3D_M_vCopyVector(VectDest, VectA); \
+        xNorm = MTH3D_M_xNorm3((VectDest)->xX, (VectDest)->xY, (VectDest)->xZ); \
+        if (xNorm != 0.0f) \
+        { \
+            xNorm = 1.0f / xNorm; \
+            (VectDest)->xX = xNorm * (VectDest)->xX; \
+            (VectDest)->xY = xNorm * (VectDest)->xY; \
+            (VectDest)->xZ = xNorm * (VectDest)->xZ; \
+        } \
+    }
+#define MTH3D_M_vCrossProductVectorWithoutBuffer(VectDest, VectA, VectB) \
+    { (VectDest)->xX = MTH_M_xMulSubMul((VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY); \
+      (VectDest)->xY = MTH_M_xMulSubMul((VectA)->xZ, (VectB)->xX, (VectA)->xX, (VectB)->xZ); \
+      (VectDest)->xZ = MTH_M_xMulSubMul((VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX); }
+#define MTH3D_M_vCrossProductVector(VectDest, VectA, VectB) \
+    { if (((VectDest) == (VectA)) || ((VectDest) == (VectB))) \
+      { MTH3D_tdstVector_ VectTmp; \
+        MTH3D_M_vCrossProductVectorWithoutBuffer(&VectTmp, VectA, VectB); \
+        MTH3D_M_vCopyVector(VectDest, &VectTmp); } \
+      else \
+      { MTH3D_M_vCrossProductVectorWithoutBuffer(VectDest, VectA, VectB); } }
+#define MTH3D_M_vMulAddVector(VectDest, x, VectA, VectB) \
+    { (VectDest)->xX = (VectB)->xX - (x) * (VectA)->xX; \
+      (VectDest)->xY = (VectB)->xY - (x) * (VectA)->xY; \
+      (VectDest)->xZ = (VectB)->xZ - (x) * (VectA)->xZ; }
+
 float fn_xAngleVectorVertical(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* stVectorV)
 {
-    float xNorm;
-    MTH3D_tdstVector_ VectTmp;
-    MTH3D_tdstVector_ vW;
-    MTH3D_tdstVector_ vN;
-    MTH3D_tdstVector_ vV;
-    MTH3D_tdstVector_ vU;
-    float xAngle;
     float xCos;
+    float xAngle;
+    MTH3D_tdstVector_ vU;
+    MTH3D_tdstVector_ vV;
+    MTH3D_tdstVector_ vN;
+    MTH3D_tdstVector_ vW;
+
     if ((stVectorU->xX == 0.0f) && (stVectorU->xY == 0.0f))
     {
-        if ((stVectorV->xX == 0.0f) && (stVectorV->xY == 0.0f)) { return 0.0f; }
+        if ((stVectorV->xX == 0.0f) && (stVectorV->xY == 0.0f))
+        {
+            return 0.0f;
+        }
         MTH3D_M_vCopyVector(&vU, stVectorV);
         MTH3D_M_vCopyVector(&vV, stVectorU);
     }
@@ -3633,40 +3692,30 @@ float fn_xAngleVectorVertical(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* s
         MTH3D_M_vCopyVector(&vU, stVectorU);
         MTH3D_M_vCopyVector(&vV, stVectorV);
     }
-    MTH_SQR3_OF(xNorm, vU);
-    MTH_SQRT_TO(xCos, xNorm);
-    if (xCos != 0.0f)
-    {
-        xCos = 1.0f / xCos;
-        vU.xX = xCos * vU.xX;
-        vU.xY = xCos * vU.xY;
-        vU.xZ = xCos * vU.xZ;
-    }
-    MTH_SQR3_OF(xNorm, vV);
-    MTH_SQRT_TO(xAngle, xNorm);
-    if (xAngle != 0.0f)
-    {
-        xAngle = 1.0f / xAngle;
-        vV.xX = xAngle * vV.xX;
-        vV.xY = xAngle * vV.xY;
-        vV.xZ = xAngle * vV.xZ;
-    }
-    MTH_CROSS_COMPONENT_TO(VectTmp.xX, vU.xX, vVectorZ.xZ, vU.xY, vVectorZ.xY);
-    MTH_CROSS_COMPONENT_TO(VectTmp.xY, vU.xY, vVectorZ.xX, vU.xZ, vVectorZ.xZ);
-    MTH_CROSS_COMPONENT_TO(VectTmp.xZ, vU.xZ, vVectorZ.xY, vU.xX, vVectorZ.xX);
-    MTH_CROSS_COMPONENT_TO(vW.xX, vV.xX, vVectorZ.xZ, vV.xY, vVectorZ.xY);
-    MTH_CROSS_COMPONENT_TO(vW.xY, vV.xY, vVectorZ.xX, vV.xZ, vVectorZ.xZ);
-    MTH_CROSS_COMPONENT_TO(vW.xZ, vV.xZ, vVectorZ.xY, vV.xX, vVectorZ.xX);
-    MTH_SQR3_OF(xNorm, VectTmp);
-    MTH_SQRT_TO(xCos, xNorm);
-    MTH_SQR3_OF(xNorm, vW);
-    MTH_SQRT_TO(xAngle, xNorm);
-    MTH_DOT3_OF(xNorm, VectTmp, vW);
-    if (xNorm > 1.0f) { xNorm = 1.0f; }
-    if (xNorm < -1.0f) { xNorm = -1.0f; }
-    xCos = acosf(xNorm);
-    if (vU.xZ < vV.xZ) { xCos = -xCos; }
-    return xCos;
+
+    MTH3D_M_vNormalizeVector(&vU, &vU);
+    MTH3D_M_vNormalizeVector(&vV, &vV);
+
+    MTH3D_M_vCrossProductVector(&vN, &vU, &vVectorZ);
+
+    xCos = MTH3D_M_xDotProductVector(&vV, &vN);
+
+    MTH3D_M_vMulAddVector(&vW, xCos, &vN, &vV);
+    MTH3D_M_vNormalizeVector(&vW, &vW);
+
+    xCos = MTH3D_M_xDotProductVector(&vU, &vW);
+
+    if (xCos > 1.0f)
+        xCos = 1.0f;
+    else if (xCos < -1.0f)
+        xCos = -1.0f;
+
+    xAngle = acosf(xCos);
+
+    if (stVectorU->xZ < stVectorV->xZ)
+        xAngle = -xAngle;
+
+    return xAngle;
 }
 
 /* MTH3D matrix/vector macros in their Rayman 2 ORG form: the aliasing

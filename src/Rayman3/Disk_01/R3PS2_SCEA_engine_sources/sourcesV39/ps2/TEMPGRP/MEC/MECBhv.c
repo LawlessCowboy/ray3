@@ -3731,40 +3731,337 @@ void MEC_fn_vGroundGuess(DNM_stDynamics* p_stDynamic, float xDT)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* SWIM-BEGIN */
+float MEC_fn_xGetRebound(DNM_stDynamics* p_stDynamic, DNM_stMecObstacle* p_stObstacle);
+
+inline unsigned char MEC_fn_bSwimIsEntity7or8(short xEntity)
+{
+    int bResult = 1;
+    if ((unsigned int)(xEntity - 7) > 1)
+        bResult = 0;
+    return bResult;
+}
+
+inline unsigned char MEC_fn_bSwimIsWater(DNM_stMecObstacle* p_stObstacle)
+{
+    int bResult = MEC_fn_bMaterialHasType(p_stObstacle->hCollidedMaterial, 0x4000) != 0;
+    if (bResult)
+        bResult = MEC_fn_bMaterialHasType(p_stObstacle->hMyMaterial, 0x4000) != 0;
+    return bResult;
+}
+
+inline void MEC_vSwimNormalizeVectorInPlace(MTH3D_tdstVector_* p_stVector)
+{
+    float xNorm = MTH_xSqrt(MTH_xSqr3(p_stVector->xX, p_stVector->xY, p_stVector->xZ));
+    if (xNorm != 0.0f)
+    {
+        xNorm = 1.0f / xNorm;
+        p_stVector->xX = xNorm * p_stVector->xX; p_stVector->xY = xNorm * p_stVector->xY; p_stVector->xZ = xNorm * p_stVector->xZ;
+    }
+}
+
+inline void MEC_vSwimSetTranslation(MAT_tdstTransformation_* hMatrix, MTH3D_tdstVector_* p_stTrans)
+{
+    if (hMatrix->eType == MAT_eTransform_Identity)
+        hMatrix->eType = MAT_eTransform_Translation;
+    ((int*)&hMatrix->stTransformMatrix.stCol_3)[0] = ((int*)p_stTrans)[0];
+    ((int*)&hMatrix->stTransformMatrix.stCol_3)[1] = ((int*)p_stTrans)[1];
+    ((int*)&hMatrix->stTransformMatrix.stCol_3)[2] = ((int*)p_stTrans)[2];
+    hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+
 void MEC_fn_vSwimObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, float xDT)
 {
-    float xNorm;
-    int lWaterObstacle;
-    int lGroundObstacle;
-    int lObstacleCounter;
-    int lCounter;
-    DNM_stMecObstacle* p_stGroundObstacle;
-    DNM_stMecObstacle* p_stTmpObstacle;
-    DNM_stMecObstacle* p_stObstacle;
-    unsigned char bWaterBlock;
-    float xRebound;
-    float xSlide;
-    unsigned char bWaterSurface;
-    unsigned char bEdge;
-    unsigned char bOnlyEdge;
-    float xOneMinusRate;
-    float xZWater;
-    float xRate;
-    MTH3D_tdstVector_* p_stNormal;
-    MTH3D_tdstVector_ stNormalObstacle;
-    MTH3D_tdstVector_ stNormalVector;
-    volatile MTH3D_tdstVector_ stAdjustVector;
-    MTH3D_tdstVector_ stExtremPosition;
-    MTH3D_tdstVector_ stVector;
-    MTH3D_tdstVector_ stPosition;
-    MAT_tdstTransformation_* hAbsolutePreviousMatrix;
-    MAT_tdstTransformation_* hPreviousMatrix;
-    MAT_tdstTransformation_ stInitialMatrix;
-    MAT_tdstTransformation_* hInitialMatrix;
-    MAT_tdstTransformation_* hCurrentMatrix;
     int lObstacle;
-    /* TODO: decompile from asm/... */
+    MAT_tdstTransformation_* hCurrentMatrix;
+    MAT_tdstTransformation_* hInitialMatrix;
+    MAT_tdstTransformation_ stInitialMatrix;
+    MAT_tdstTransformation_* hPreviousMatrix;
+    MAT_tdstTransformation_* hAbsolutePreviousMatrix = NULL;
+    MTH3D_tdstVector_ stPosition;
+    MTH3D_tdstVector_ stVector;
+    MTH3D_tdstVector_ stExtremPosition;
+    MTH3D_tdstVector_ stAdjustVector;
+    MTH3D_tdstVector_ stNormalVector;
+    MTH3D_tdstVector_ stNormalObstacle;
+    MTH3D_tdstVector_* p_stNormal;
+    float xRate;
+    float xZWater;
+    float xOneMinusRate;
+    unsigned char bOnlyEdge;
+    unsigned char bEdge = 0;
+    unsigned char bWaterSurface = 0;
+    float xSlide;
+    float xRebound;
+    unsigned char bWaterBlock = 0;
+    DNM_stMecObstacle* p_stObstacle;
+    DNM_stMecObstacle* p_stTmpObstacle;
+    DNM_stMecObstacle* p_stGroundObstacle;
+    int lCounter;
+    int lObstacleCounter = 0;
+    int lGroundObstacle = 0;
+    int lWaterObstacle;
+    float xNorm;
+    float xDotProd;
+    float xRealTmp;
+    MTH3D_tdstVector_* p_stCurrentPosition;
+    MTH3D_tdstVector_* p_stPreviousPosition;
+    MTH3D_tdstVector_ stIncidentVector;
+    MTH3D_tdstVector_ stResultantVector;
+    MTH3D_tdstVector_ stBaseSlide;
+    MTH3D_tdstVector_ stBaseRebound;
+    MTH3D_tdstVector_ stNormalizeIncidentVector;
+
+    stNormalizeIncidentVector.xX = 0.0f; stNormalizeIncidentVector.xY = 0.0f; stNormalizeIncidentVector.xZ = 0.0f;
+
+    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+    if (fn_ucCollSetGetCollComputeFrequencySO(hSupObj) > 1) {
+        stInitialMatrix = p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
+        hInitialMatrix = &stInitialMatrix;
+        if (hInitialMatrix->eType == MAT_eTransform_Identity) {
+            hInitialMatrix->eType = MAT_eTransform_Translation;
+        }
+        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xX = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xX;
+        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xY = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xY;
+        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xZ;
+        hInitialMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    } else {
+        hInitialMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
+    }
+
+    if (MEC_fn_bCollision(&lObstacle, g_a_stObstacle, p_stDynamic, hSupObj, hInitialMatrix, hCurrentMatrix,
+                          (unsigned char)((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x00400000) ? 1 : 0)))
+    {
+        hPreviousMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
+        hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+            hAbsolutePreviousMatrix = &p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
+        p_stCurrentPosition = (MTH3D_tdstVector_*)&hCurrentMatrix->stTransformMatrix.stCol_3;
+        p_stPreviousPosition = (MTH3D_tdstVector_*)&hPreviousMatrix->stTransformMatrix.stCol_3;
+
+        p_stObstacle = NULL;
+        p_stGroundObstacle = NULL;
+        stNormalVector.xX = 0.0f; stNormalVector.xY = 0.0f; stNormalVector.xZ = 0.0f;
+        lWaterObstacle = 0;
+
+        for (lCounter = 0; lCounter < lObstacle && !p_stGroundObstacle; lCounter++)
+        {
+            p_stTmpObstacle = g_a_stObstacle + lCounter;
+            if ((unsigned char)(p_stTmpObstacle->m_xCollidedEntity != 99))
+            {
+                if (MEC_fn_bGroundNormal(p_stDynamic, &p_stTmpObstacle->m_stNorm))
+                {
+                    p_stGroundObstacle = p_stTmpObstacle;
+                    lGroundObstacle = lCounter;
+                }
+            }
+        }
+
+        if (p_stGroundObstacle)
+        {
+            if (!(unsigned char)((g_stReport.m_ulCurrSurfaceState & 0x40) == 0x40))
+            {
+                MEC_fn_vGroundObstacleManagement(p_stDynamic, hSupObj, xDT);
+                g_stReport.m_ulCurrSurfaceState &= ~0x40;
+                return;
+            }
+        }
+
+        bOnlyEdge = 1;
+        for (lCounter = 0; lCounter < lObstacle && !p_stObstacle; lCounter++)
+        {
+            p_stTmpObstacle = g_a_stObstacle + lCounter;
+            if ((unsigned char)(p_stTmpObstacle->m_xCollidedEntity != 99))
+            {
+                p_stObstacle = p_stTmpObstacle;
+                lObstacleCounter = lCounter;
+            }
+        }
+
+        for (lCounter = 0; lCounter < lObstacle; lCounter++)
+        {
+            p_stTmpObstacle = g_a_stObstacle + lCounter;
+
+            if (MEC_fn_bMaterialHasType(p_stTmpObstacle->hCollidedMaterial, 0x4000))
+                bWaterSurface = 1;
+
+            if ((unsigned char)(p_stTmpObstacle->m_xCollidedEntity != 99))
+            {
+                if (MEC_fn_bSwimIsWater(p_stTmpObstacle))
+                {
+                    if (!lWaterObstacle)
+                        lWaterObstacle = lCounter;
+                }
+
+                if (!MEC_fn_bSwimIsEntity7or8(p_stTmpObstacle->m_xCollidedEntity))
+                    bOnlyEdge = 0;
+                else
+                    bEdge = 1;
+            }
+        }
+
+        if (!p_stObstacle)
+            return;
+
+        if (p_stGroundObstacle && lGroundObstacle > lObstacleCounter)
+            lObstacleCounter = lGroundObstacle;
+
+        if (lWaterObstacle > lObstacleCounter)
+            lObstacleCounter = lWaterObstacle;
+
+        MEC_fn_vReportCollision(p_stDynamic, hSupObj, lObstacle, g_a_stObstacle, lObstacleCounter);
+
+        if (!bOnlyEdge)
+            p_stNormal = &p_stObstacle->m_stNorm;
+        else
+        {
+            p_stNormal = &stNormalVector;
+            for (lCounter = 0; lCounter < lObstacle; lCounter++)
+            {
+                p_stTmpObstacle = g_a_stObstacle + lCounter;
+                if ((unsigned char)(p_stTmpObstacle->m_xCollidedEntity != 99))
+                {
+                    p_stNormal->xX = p_stNormal->xX + p_stTmpObstacle->m_stNorm.xX; p_stNormal->xY = p_stNormal->xY + p_stTmpObstacle->m_stNorm.xY; p_stNormal->xZ = p_stNormal->xZ + p_stTmpObstacle->m_stNorm.xZ;
+                }
+            }
+
+            if (!(p_stNormal->xX == 0.0f && p_stNormal->xY == 0.0f && p_stNormal->xZ == 0.0f))
+            {
+                MEC_vSwimNormalizeVectorInPlace(p_stNormal);
+            }
+            else
+                p_stNormal = &p_stObstacle->m_stNorm;
+        }
+
+        xSlide = MEC_fn_xGetSlide(p_stDynamic, p_stObstacle);
+        xRebound = MEC_fn_xGetRebound(p_stDynamic, p_stObstacle);
+
+        stAdjustVector.xX = 0.0f; stAdjustVector.xY = 0.0f; stAdjustVector.xZ = 0.0f;
+
+        stIncidentVector.xX = p_stCurrentPosition->xX - p_stPreviousPosition->xX; stIncidentVector.xY = p_stCurrentPosition->xY - p_stPreviousPosition->xY; stIncidentVector.xZ = p_stCurrentPosition->xZ - p_stPreviousPosition->xZ;
+        xNorm = MTH_xSqrt(MTH_xSqr3(stIncidentVector.xX, stIncidentVector.xY, stIncidentVector.xZ));
+
+        xDotProd = MTH_xDot3(stIncidentVector.xX, p_stNormal->xX, stIncidentVector.xY, p_stNormal->xY, stIncidentVector.xZ, p_stNormal->xZ);
+        xRealTmp = -xDotProd;
+        stVector.xX = p_stNormal->xX * xRealTmp; stVector.xY = p_stNormal->xY * xRealTmp; stVector.xZ = p_stNormal->xZ * xRealTmp;
+        stBaseSlide.xX = stIncidentVector.xX + stVector.xX; stBaseSlide.xY = stIncidentVector.xY + stVector.xY; stBaseSlide.xZ = stIncidentVector.xZ + stVector.xZ;
+        stBaseRebound.xX = stBaseSlide.xX + stVector.xX; stBaseRebound.xY = stBaseSlide.xY + stVector.xY; stBaseRebound.xZ = stBaseSlide.xZ + stVector.xZ;
+
+        stResultantVector.xX = xSlide * stBaseSlide.xX; stResultantVector.xY = xSlide * stBaseSlide.xY; stResultantVector.xZ = xSlide * stBaseSlide.xZ;
+        stVector.xX = xRebound * stBaseRebound.xX; stVector.xY = xRebound * stBaseRebound.xY; stVector.xZ = xRebound * stBaseRebound.xZ;
+        stResultantVector.xX += stVector.xX; stResultantVector.xY += stVector.xY; stResultantVector.xZ += stVector.xZ;
+
+        xRealTmp = MTH_xSqr3(stResultantVector.xX, stResultantVector.xY, stResultantVector.xZ);
+        if (MEC_fn_bIsNullVectorWithEps(&stResultantVector, 0.001f)) { }
+        if (!MEC_fn_bIsNullVectorWithEps(&stIncidentVector, 0.001f)) { xRealTmp = 1.0f / xNorm; stNormalizeIncidentVector.xX = xRealTmp * stIncidentVector.xX; stNormalizeIncidentVector.xY = xRealTmp * stIncidentVector.xY; stNormalizeIncidentVector.xZ = xRealTmp * stIncidentVector.xZ; }
+
+        if (bOnlyEdge)
+        {
+            xDotProd = MTH_xDot3(p_stNormal->xX, stNormalizeIncidentVector.xX, p_stNormal->xY, stNormalizeIncidentVector.xY, p_stNormal->xZ, stNormalizeIncidentVector.xZ);
+            if (xDotProd < -0.866f)
+            {
+                MEC_vSwimSetTranslation(hCurrentMatrix, p_stPreviousPosition);
+                p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX = 0.0f; p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY = 0.0f; p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ = 0.0f;
+                return;
+            }
+        }
+
+        xRate = p_stObstacle->m_xRate;
+
+        MEC_fn_vComputeAdjustVector(&stAdjustVector, p_stDynamic, lObstacle, g_a_stObstacle, lObstacleCounter);
+
+        stPosition.xX = p_stCurrentPosition->xX + stAdjustVector.xX; stPosition.xY = p_stCurrentPosition->xY + stAdjustVector.xY; stPosition.xZ = p_stCurrentPosition->xZ + stAdjustVector.xZ;
+
+        if (lZWaterValidity < 10)
+        {
+            xZWater = g_xZWater - 1.2f;
+            if (stPosition.xZ > xZWater)
+            {
+                bWaterBlock = 1;
+                if (!MEC_fn_bSwimIsWater(p_stObstacle))
+                {
+                    stVector.xX = 0.0f; stVector.xY = 0.0f; stVector.xZ = 1.0f;
+                    xDotProd = MTH_xDot3(p_stObstacle->m_stNorm.xX, stVector.xX, p_stObstacle->m_stNorm.xY, stVector.xY, p_stObstacle->m_stNorm.xZ, stVector.xZ);
+                    stVector.xX = stVector.xX - xDotProd * p_stObstacle->m_stNorm.xX; stVector.xY = stVector.xY - xDotProd * p_stObstacle->m_stNorm.xY; stVector.xZ = stVector.xZ - xDotProd * p_stObstacle->m_stNorm.xZ;
+                    xNorm = MTH_xSqrt(MTH_xSqr3(stVector.xX, stVector.xY, stVector.xZ));
+                    if (xNorm != 0.0f)
+                    {
+                        xNorm = 1.0f / xNorm; xNorm = (xZWater - stPosition.xZ) * (xNorm * xNorm); stVector.xX *= xNorm; stVector.xY *= xNorm; stVector.xZ *= xNorm;
+                    }
+                    else
+                    {
+                        stVector.xX = 0.0f; stVector.xY = 0.0f; stVector.xZ = xZWater - stPosition.xZ;
+                    }
+                }
+                else
+                {
+                    stVector.xX = 0.0f; stVector.xY = 0.0f; stVector.xZ = xZWater - stPosition.xZ;
+                }
+                stPosition.xX += stVector.xX; stPosition.xY += stVector.xY; stPosition.xZ += stVector.xZ;
+            }
+        }
+
+        xOneMinusRate = (xRate >= 0.0f) ? 1.0f - xRate : 0.0f;
+
+        stVector.xX = xOneMinusRate * stResultantVector.xX; stVector.xY = xOneMinusRate * stResultantVector.xY; stVector.xZ = xOneMinusRate * stResultantVector.xZ;
+
+        if (bWaterBlock || bWaterSurface)
+        {
+            xRealTmp = MTH_xSqrt(MTH_xSqr3(stVector.xX, stVector.xY, stVector.xZ));
+            stVector.xZ = 0.0f;
+            if (!MEC_fn_bIsNullVectorWithEps(&stVector, 0.001f))
+            {
+                MEC_vSwimNormalizeVectorInPlace(&stVector);
+                stVector.xX = xRealTmp * stVector.xX; stVector.xY = xRealTmp * stVector.xY; stVector.xZ = xRealTmp * stVector.xZ;
+            }
+        }
+
+        stExtremPosition.xX = stPosition.xX + stVector.xX; stExtremPosition.xY = stPosition.xY + stVector.xY; stExtremPosition.xZ = stPosition.xZ + stVector.xZ;
+
+        MTH3D_M_vCopyVector(&stPosition, p_stPreviousPosition);
+        MTH3D_M_vCopyVector(p_stCurrentPosition, &stExtremPosition);
+        MEC_vSwimSetTranslation(hCurrentMatrix, &stExtremPosition);
+
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+            MEC_vSwimSetTranslation(hAbsolutePreviousMatrix, p_stPreviousPosition);
+
+        MTH3D_M_vCopyVector(&stNormalObstacle, &p_stObstacle->m_stNorm);
+
+        if (!bEdge && MEC_fn_bCollision(&lObstacle, g_a_stObstacle, p_stDynamic, hSupObj, hPreviousMatrix, hCurrentMatrix, 0))
+        {
+            for (lCounter = 0; lCounter < lObstacle; lCounter++)
+            {
+                p_stTmpObstacle = g_a_stObstacle + lCounter;
+                if ((unsigned char)(p_stTmpObstacle->m_xCollidedEntity != 99) && !MEC_fn_bSwimIsWater(p_stTmpObstacle))
+                {
+                    stVector.xX = stNormalObstacle.xX - p_stTmpObstacle->m_stNorm.xX; stVector.xY = stNormalObstacle.xY - p_stTmpObstacle->m_stNorm.xY; stVector.xZ = stNormalObstacle.xZ - p_stTmpObstacle->m_stNorm.xZ;
+                    if (!MEC_fn_bIsNullVectorWithEps(&stVector, 0.001f))
+                    {
+                        MEC_vSwimSetTranslation(hCurrentMatrix, &stPosition);
+                        MTH3D_M_vCopyVector(p_stPreviousPosition, &stPosition);
+                    }
+                }
+            }
+        }
+
+        MEC_fn_vComputeSpeed(p_stDynamic, xDT);
+        return;
+    }
+    else
+    {
+        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= 0xFFFEFFFF);
+        if (lZWaterValidity < 10)
+        {
+            xZWater = g_xZWater - 1.2f;
+            if (hCurrentMatrix->stTransformMatrix.stCol_3.xZ > xZWater)
+            {
+                stVector.xX = 0.0f; stVector.xY = 0.0f; stVector.xZ = xZWater - hCurrentMatrix->stTransformMatrix.stCol_3.xZ;
+                MAT_fn_vTranslate(hCurrentMatrix, &stVector);
+            }
+        }
+    }
 }
+/* SWIM-END */
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBhv.c lines 64–91 */
 /* addr: 0x003053d0  size: 312 bytes */

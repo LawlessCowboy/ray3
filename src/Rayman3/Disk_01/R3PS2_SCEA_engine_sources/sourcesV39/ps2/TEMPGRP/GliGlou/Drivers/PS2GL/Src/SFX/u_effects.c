@@ -1615,14 +1615,20 @@ void AE_Filter_BlurUsingDestAlpha2(void)
 void ProcessOldTV(void)
 {
     float startU;
+    float du = 6.0f;
+    float a = 1.0f;
+    float dv = 5.0f;
+    float fMin = 0.4f;
     float startV;
     float Lum;
+    float fMax = 0.55f;
     float x;
+    float y; /* unused, but needed for the retail argument order */
 
     if (GLI_g_OldTV)
     {
 
-        Lum = FRR(0.4f, 0.55f);
+        Lum = FRR(fMin, fMax);
 
         startU = FRR(0.0f, 1.0f);
         startV = FRR(0.0f, 1.0f);
@@ -1663,20 +1669,20 @@ void ProcessOldTV(void)
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
 
         PS2glBegin(4);
-        PS2glColor4f(0.5f, 0.45f, 0.45f, 1.0f);
+        PS2glColor4f(0.5f, 0.45f, 0.45f, a);
 
         PS2glTexCoord2f(startU, startV);
         PS2glVertex2f(0.0f, 0.0f);
-        PS2glTexCoord2f(startU + 6.0f, startV);
+        PS2glTexCoord2f(startU + du, startV);
         PS2glVertex2f(100.0f, 0.0f);
-        PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+        PS2glTexCoord2f(startU + du, startV + dv);
         PS2glVertex2f(100.0f, 100.0f);
 
         PS2glTexCoord2f(startU, startV);
         PS2glVertex2f(0.0f, 0.0f);
-        PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+        PS2glTexCoord2f(startU + du, startV + dv);
         PS2glVertex2f(100.0f, 100.0f);
-        PS2glTexCoord2f(startU, startV + 5.0f);
+        PS2glTexCoord2f(startU, startV + dv);
         PS2glVertex2f(0.0f, 100.0f);
 
         PS2glColor4f(0.0f, 0.0f, 0.0f, 0.0f);
@@ -1769,6 +1775,15 @@ void AE_Filter_BrightNess_n_Contrast(float* pParams);
  */
 void GLI_vProcessMirrorAfterEffect(void)
 {
+    float x1 = 0.2f;
+    float b = 0.5f;
+    float g = 0.5f;
+    float a = 0.5f; /* with r spelled 0.5f: keeps this match after ProcessOldTV's locals */
+    float v2 = 1.0f;
+    float u2 = 1.0f;
+    float x2 = 100.2f;
+    float y1 = 0.3f;
+    float y2 = 100.3f;
     if (AE_MirrorFX)
     {
         if (AE_MirrorFX & 8)
@@ -1816,7 +1831,7 @@ void GLI_vProcessMirrorAfterEffect(void)
                 AE_SetDrawTarget(0);
                 AE_SetTexture(0);
                 AE_SetGS(0, 1, 2, 1, 0x40);
-                AE_DrawWindow(0.2f, 0.3f, 100.2f, 100.3f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+                AE_DrawWindow(x1, y1, x2, y2, 0.5f, g, b, a, 0.0f, 0.0f, u2, v2);
                 AE_End();
             }
         }
@@ -2458,6 +2473,12 @@ static inline void AE_Filter_ZoomBlur(float Intensity)
 
 static inline void AE_StereoVisionMask(void)
 {
+    /* v1, v2 and the folded "+ 0.0f" terms are neutral levers: they set MWCC 3.0.3's
+     * scheduling tie-breaks for the AE_DrawWindow argument setup (found by a random
+     * search; each one is needed). */
+    float v1;
+    float v2;
+
     PS2glColorMask(1, 0, 0, 0);
     PS2glBegin(4);
     PS2glVertex2f(0.0f, 0.0f);
@@ -2469,7 +2490,9 @@ static inline void AE_StereoVisionMask(void)
     AE_SetDrawTarget(0);
     AE_SetTexture(0);
     AE_SetGS(0, 2, 2, 2, 0x80);
-    AE_DrawWindow(0.0f, 0.0f, 94.0f, 100.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.06f, 0.0f, 0.94f, 1.0f);
+    v2 = 1.0f;
+    v1 = 0.0f;
+    AE_DrawWindow(0.0f, 0.0f, 94.0f + 0.0f, 100.0f, 0.5f + 0.0f, 0.5f, 0.5f, 0.5f + 0.0f, 0.06f, v1, 0.94f, v2);
     AE_End();
 }
 
@@ -4093,13 +4116,6 @@ inline void GLI_vClearCop0Register24(void)
 {
     asm volatile { mtbpc zero }
 }
-inline void GLI_vClearCop0Register24NoReorder(void)
-{
-    asm {
-    .set noreorder
-    mtc0 zero, $24
-    }
-}
 inline void GLI_vClearCop0Register24Sync(void)
 {
     asm {
@@ -4248,7 +4264,7 @@ void GLIPS2_vProcessMatrixDeformations(void)
     unsigned char zTst;
 
     Found = 0;
-    GLI_vClearCop0Register24NoReorder();
+    GLI_vClearCop0Register24();
 
     GLI_vMulMatrixByNegVect((float*)a16_fWorldMatrix, (float*)(*(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD + 0x20));
     a16_fWorldMatrix[3][3] = 1.0f;
@@ -4285,7 +4301,7 @@ void GLIPS2_vProcessMatrixDeformations(void)
     GLI_vClearCop0Register24();
     if (Found)
     {
-        GLI_vClearCop0Register24NoReorder();
+        GLI_vClearCop0Register24();
         g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
         PS2glColorMask(1, 1, 1, 0);
         PS2glBegin(4);
@@ -7308,6 +7324,17 @@ void AE_SimpleBlurWINDOWEDNoOptWithDirectionPAL(int Counter)
  */
 void AE_Filter_Glow(float r, float g, float b, float Brightness)
 {
+    /* The locals below and the folded "+ 0.0f" are neutral levers: they set MWCC 3.0.3's
+     * scheduling tie-breaks for the mov.s argument copies of both AE_DrawWindow calls
+     * and the last PS2glVertex2f (found by a random search; each one is needed). */
+    float a1;
+    float V1;
+    float X1;
+    float x2;
+    float g1;
+    float Y2;
+    float Y1;
+    float b1;
 
     if ((r == 0.0f) && (g == 0.0f) && (b == 0.0f) && (Brightness == 1.0f)) return;
 
@@ -7322,7 +7349,11 @@ void AE_Filter_Glow(float r, float g, float b, float Brightness)
     AE_SetTexture(0);
     AE_SetGS(0, 2, 2, 2, 0x80);
 
-    AE_DrawWindow(9.0f, 9.0f, 61.0f, 61.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+    x2 = 61.0f;
+    b1 = 0.5f;
+    a1 = 0.5f;
+    g1 = 0.5f;
+    AE_DrawWindow(9.0f, 9.0f, x2, 61.0f, 0.5f, g1, b1, a1, 0.0f, 0.0f, 1.0f, 1.0f);
 
     AE_SetTexture(4);
     AE_SetGS(0, 1, 2, 1, 0x40);
@@ -7346,7 +7377,7 @@ void AE_Filter_Glow(float r, float g, float b, float Brightness)
 
         PS2glBegin(4);
         PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
-        PS2glVertex2f(0.0f, 0.0f);
+        PS2glVertex2f(0.0f, 0.0f + 0.0f);
         PS2glVertex2f(100.0f, 0.0f);
         PS2glVertex2f(100.0f, 100.0f);
         PS2glVertex2f(0.0f, 0.0f);
@@ -7361,7 +7392,11 @@ void AE_Filter_Glow(float r, float g, float b, float Brightness)
     AE_SetGS(0, 2, 2, 1, 0x80);
 
 
-    AE_DrawWindow(2.0f, 2.0f, 102.0f, 102.0f, r, g, b, 0.5f, 0.6045f - 0.5f, 0.6045f - 0.5f, 0.6045f, 0.6045f);
+    Y1 = 2.0f;
+    Y2 = 102.0f;
+    X1 = 2.0f;
+    V1 = 0.6045f - 0.5f;
+    AE_DrawWindow(X1, Y1, 102.0f, Y2, r, g, b, 0.5f, 0.6045f - 0.5f, V1, 0.6045f, 0.6045f);
 
     AE_End();
 }
@@ -7438,7 +7473,18 @@ void AE_Filter_AutoGlowDown(float r, float g, float b, float Brightness)
  */
 void AE_Filter_AutoGlow(float r, float g, float b, float Brightness)
 {
+    /* Retail passes AE_GlowDirection in $f12 to both WithDirection blurs (the
+     * compare loads it straight into $f12): the call site saw an (int, float)
+     * prototype, though the definitions above take only Counter. */
+    extern void AE_SimpleBlurWINDOWEDNoOptWithDirectionPAL(int, float);
+    extern void AE_SimpleBlurWINDOWEDNoOptWithDirection(int, float);
+
+    /* The two empty statements are neutral levers (found by a random search):
+     * they set MWCC 3.0.3's scheduling tie-breaks for the mov.s argument copies
+     * of the AE_DrawWindow calls. */
+    0;
     g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    0;
     AE_Begin();
 
     PS2glColorMask(1, 1, 1, 0);
@@ -7452,7 +7498,7 @@ void AE_Filter_AutoGlow(float r, float g, float b, float Brightness)
 
     if (AE_GlowDirection < 0.0f)
     {
-        AE_DrawWindow(10.0f, 10.0f + 0.0f, 60.0f, 60.0f + 0.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 1.0f, 0.0f);
+        AE_DrawWindow(10.0f, 10.0f, 60.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 1.0f, 0.0f);
     }
     else
     {
@@ -7481,7 +7527,7 @@ void AE_Filter_AutoGlow(float r, float g, float b, float Brightness)
         }
         else
         {
-            AE_SimpleBlurWINDOWEDNoOptWithDirectionPAL(2);
+            AE_SimpleBlurWINDOWEDNoOptWithDirectionPAL(2, AE_GlowDirection);
         }
     }
     else
@@ -7492,7 +7538,7 @@ void AE_Filter_AutoGlow(float r, float g, float b, float Brightness)
         }
         else
         {
-            AE_SimpleBlurWINDOWEDNoOptWithDirection(2);
+            AE_SimpleBlurWINDOWEDNoOptWithDirection(2, AE_GlowDirection);
         }
     }
 

@@ -452,109 +452,84 @@ void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_t
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline float MTH_M_xSqrt(float _xA)
+{
+    float _xResult;
+    asm { sqrt.s _xResult, _xA }
+    return _xResult;
+}
+
+#define MTH_M_xInvSqrt(_xA) (1.0f / MTH_M_xSqrt(_xA))
+
 void GLI_xAdjustCameraToViewport2(GLD_tdstDeviceAttributes_* p_stDev, GLD_tdstViewportAttributes_* p_stVpt, GLI_tdstCamera_* p_stCam)
 {
-    float fWidth;
-    float fHeight;
-    float fPixX;
-    float fPixY;
-    float fRatio;
-    float fTan;
-    float fX;
-    float fZ;
-    float xSqr;
-    float xSum;
-    float xNorm;
-    int lVal;
+    float xVptWidthInPix, xVptHeightInPix;
+    float xVptWidthInMeters;
+    float xVptRatio;
+    float fZ, fOoL, fH;
 
-    if (p_stVpt->dwWidth >= 0) fWidth = (float)p_stVpt->dwWidth; else
-    {
-        lVal = (int)(((unsigned int)p_stVpt->dwWidth >> 1) | (p_stVpt->dwWidth & 1));
-        fWidth = (float)lVal + (float)lVal;
-    }
-    fPixX = fWidth * p_stDev->xPixelDimensionX;
-    if (p_stVpt->dwHeight >= 0) fHeight = (float)p_stVpt->dwHeight; else
-    {
-        lVal = (int)(((unsigned int)p_stVpt->dwHeight >> 1) | (p_stVpt->dwHeight & 1));
-        fHeight = (float)lVal + (float)lVal;
-    }
-    fPixY = fHeight * p_stDev->xPixelDimensionY;
-    p_stCam->stTrans.xX = (float)p_stVpt->iOffsetPosX + 0.5f * fWidth;
-    p_stCam->stTrans.xY = (float)p_stVpt->iOffsetPosY + 0.5f * fHeight;
+    xVptWidthInPix = (float)p_stVpt->dwWidth;
+    xVptWidthInMeters = xVptWidthInPix * p_stDev->xPixelDimensionX;
+    xVptHeightInPix = (float)p_stVpt->dwHeight;
+    xVptRatio = (xVptHeightInPix * p_stDev->xPixelDimensionY) / xVptWidthInMeters;
 
-    fRatio = fPixY / fPixX;
+    p_stCam->stTrans.xX = (int)p_stVpt->iOffsetPosX + 0.5f * xVptWidthInPix;
+    p_stCam->stTrans.xY = (int)p_stVpt->iOffsetPosY + 0.5f * xVptHeightInPix;
+
     switch (p_stCam->lCameraMode)
     {
     case 103:
-    {
-        fTan = tanf(0.5f * p_stCam->xAlphaX);
-        p_stCam->xXProjectionRatio = 1.0f / fTan;
-        fTan = tanf(0.5f * p_stCam->xAlphaY);
-        p_stCam->xYProjectionRatio = 0.75f * (1.0f / fTan) / fRatio;
-        p_stCam->xScreen = (0.5f * fPixX) * 0.7f;
+        p_stCam->xXProjectionRatio = 1.0f / tanf(0.5f * p_stCam->xAlphaX);
+        p_stCam->xYProjectionRatio = 0.75f * (1.0f / tanf(0.5f * p_stCam->xAlphaY)) / xVptRatio;
+        p_stCam->xScreen = (0.5f * xVptWidthInMeters) * p_stCam->xXProjectionRatio;
         p_stCam->stScale.xX = -(1.0f / p_stDev->xPixelDimensionX);
-        p_stCam->stScale.xY = -(fHeight / ((2.0f * p_stCam->xScreen) / p_stCam->xYProjectionRatio));
+        p_stCam->stScale.xY = -(xVptHeightInPix / ((2.0f * p_stCam->xScreen) / p_stCam->xYProjectionRatio));
 
-        lVal = p_stVpt->dwClipRightInPix - p_stVpt->iOffsetPosX - p_stVpt->dwWidth / 2;
-        fZ = (float)lVal;
-        fTan = tanf(0.5f * (0.7f * p_stCam->xAlphaX));
-        lVal = p_stVpt->dwWidth / 2;
-        if (lVal >= 0) fX = (float)lVal; else
         {
-            lVal = (int)(((unsigned int)lVal >> 1) | (lVal & 1));
-            fX = (float)lVal + (float)lVal;
+            fH = (float)((int)(p_stVpt->dwClipRightInPix - p_stVpt->iOffsetPosX) - (int)(p_stVpt->dwWidth / 2));
+            fZ = (p_stVpt->dwWidth / 2) / tanf(0.5f * (1.4f * p_stCam->xAlphaX));
+
+            fOoL = fZ * fZ + fH * fH;
+            fOoL = MTH_M_xInvSqrt(fOoL);
+
+            p_stCam->stNormPlaneLeft.xX = -fZ * fOoL;
+            p_stCam->stNormPlaneLeft.xY = 0.0f;
+            p_stCam->stNormPlaneLeft.xZ = -fH * fOoL;
+
+            fH = (float)((int)(p_stVpt->dwWidth / 2) - (int)(p_stVpt->dwClipLeftInPix - p_stVpt->iOffsetPosX));
+
+            fOoL = fZ * fZ + fH * fH;
+            fOoL = MTH_M_xInvSqrt(fOoL);
+
+            p_stCam->stNormPlaneRight.xX = fZ * fOoL;
+            p_stCam->stNormPlaneRight.xY = 0.0f;
+            p_stCam->stNormPlaneRight.xZ = -fH * fOoL;
         }
-        fX = fX / fTan;
-        xSqr = fX * fX;
-        xSum = xSqr + fZ * fZ;
-        MTH_SQRT_TO(xNorm, xSum);
-        xNorm = 1.0f / xNorm;
-        p_stCam->stNormPlaneLeft.xX = -fX * xNorm;
-        p_stCam->stNormPlaneLeft.xY = 0.0f;
-        p_stCam->stNormPlaneLeft.xZ = -fZ * xNorm;
 
-        lVal = p_stVpt->dwWidth / 2 - (p_stVpt->dwClipLeftInPix - p_stVpt->iOffsetPosX);
-        fZ = (float)lVal;
-        xSum = xSqr + fZ * fZ;
-        MTH_SQRT_TO(xNorm, xSum);
-        xNorm = 1.0f / xNorm;
-        p_stCam->stNormPlaneRight.xX = fX * xNorm;
-        p_stCam->stNormPlaneRight.xY = 0.0f;
-        p_stCam->stNormPlaneRight.xZ = -fZ * xNorm;
-
-        lVal = p_stVpt->dwClipBottomInPix - p_stVpt->iOffsetPosY - p_stVpt->dwHeight / 2;
-        fZ = (float)lVal;
-        fTan = tanf(0.5f * (0.7f * p_stCam->xAlphaY));
-        lVal = p_stVpt->dwHeight / 2;
-        if (lVal >= 0) fX = (float)lVal; else
         {
-            lVal = (int)(((unsigned int)lVal >> 1) | (lVal & 1));
-            fX = (float)lVal + (float)lVal;
+            fH = (float)((int)(p_stVpt->dwClipBottomInPix - p_stVpt->iOffsetPosY) - (int)(p_stVpt->dwHeight / 2));
+            fZ = (p_stVpt->dwHeight / 2) / tanf(0.5f * (p_stCam->xAlphaY * xVptRatio / 0.75f));
+            fOoL = fZ * fZ + fH * fH;
+            fOoL = MTH_M_xInvSqrt(fOoL);
+
+            p_stCam->stNormPlaneDown.xX = 0.0f;
+            p_stCam->stNormPlaneDown.xY = -fZ * fOoL;
+            p_stCam->stNormPlaneDown.xZ = -fH * fOoL;
+
+            fH = (float)((int)(p_stVpt->dwHeight / 2) - ((int)p_stVpt->dwClipTopInPix - p_stVpt->iOffsetPosY));
+            fOoL = fZ * fZ + fH * fH;
+            fOoL = MTH_M_xInvSqrt(fOoL);
+
+            p_stCam->stNormPlaneUp.xX = 0.0f;
+            p_stCam->stNormPlaneUp.xY = fZ * fOoL;
+            p_stCam->stNormPlaneUp.xZ = -fH * fOoL;
         }
-        fX = fX / fTan;
-        xSqr = fX * fX;
-        xSum = xSqr + fZ * fZ;
-        MTH_SQRT_TO(xNorm, xSum);
-        xNorm = 1.0f / xNorm;
-        p_stCam->stNormPlaneDown.xX = 0.0f;
-        p_stCam->stNormPlaneDown.xY = -fX * xNorm;
-        p_stCam->stNormPlaneDown.xZ = -fZ * xNorm;
 
-        lVal = p_stVpt->dwHeight / 2 - (p_stVpt->dwClipTopInPix - p_stVpt->iOffsetPosY);
-        fZ = (float)lVal;
-        xSum = xSqr + fZ * fZ;
-        MTH_SQRT_TO(xNorm, xSum);
-        xNorm = 1.0f / xNorm;
-        p_stCam->stNormPlaneUp.xX = 0.0f;
-        p_stCam->stNormPlaneUp.xY = fX * xNorm;
-        p_stCam->stNormPlaneUp.xZ = -fZ * xNorm;
-
-        p_stCam->xDistPlaneLeft = 0.0f;
-        p_stCam->xDistPlaneRight = 0.0f;
         p_stCam->xDistPlaneUp = 0.0f;
         p_stCam->xDistPlaneDown = 0.0f;
-    }
-    break;
+        p_stCam->xDistPlaneRight = 0.0f;
+        p_stCam->xDistPlaneLeft = 0.0f;
+        break;
     }
     GLI_g_fCurrentCameraRatio = 4.0f / 3.0f;
     GLI_g_fCurrentCameraxAngle = 0.75f * (180.0f * p_stCam->xAlphaX) / 3.1415927f;
@@ -673,6 +648,8 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
     MTH4D_tdstVector_ pstAligned3DPointOfRectangleMirror[4];
     MTH4D_tdstVector_ pstAligned3DCorrectedPointOfRectangleMirror[5];
     GLI_tdstAligned2DVector_ pstAligned2DProjectedPointOfRectangleMirror[5];
+    MTH4D_tdstVector_* al;
+    unsigned char* pb;
     short i;
     short j;
     short xTempIndexForRectangle;
@@ -701,7 +678,7 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
     for (j = 0; j < 4; j++)
     {
         xTempIndexForRectangle--;
-        GEO_vGetPointOfObject(hHandleOfGometricMirror, &((MTH3D_tdstVector_*)(int)pstPointOfRectangleMirror)[j], xTempIndexForRectangle);
+        GEO_vGetPointOfObject(hHandleOfGometricMirror, &pstPointOfRectangleMirror[j], xTempIndexForRectangle);
     }
 
     MAT_fn_vCompose(&stMatrixFromSuperObjectToCamera, hMatrixOfCamera, hGlobalMatrixOfMirror);
@@ -714,14 +691,14 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
         if (((g_cSinusEffectState == 1) && ((lDrawModeMask & 0x80000000) == 0)) ||
             ((g_cSinusEffectState == 2) && (lDrawModeMask & 0x80000000)) ||
             (g_cSinusEffectState == 3))
-            GLI_vSinusEffetOn3DVertex((MTH3D_tdstVector_*)&((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[j]);
+            GLI_vSinusEffetOn3DVertex((MTH3D_tdstVector_*)&pstAligned3DPointOfRectangleMirror[j]);
 
-        fNear = MTH_M_xMin(fNear, ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[j].xZ);
+        fNear = MTH_M_xMin(fNear, pstAligned3DPointOfRectangleMirror[j].xZ);
 
-        if (((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[j].xZ < pstCamera->xNear)
-            ((unsigned char*)(int)p_bPointOfMirrorIsBehindCamera)[j] = 1;
+        if (pstAligned3DPointOfRectangleMirror[j].xZ < pstCamera->xNear)
+            p_bPointOfMirrorIsBehindCamera[j] = 1;
         else
-            ((unsigned char*)(int)p_bPointOfMirrorIsBehindCamera)[j] = 0;
+            p_bPointOfMirrorIsBehindCamera[j] = 0;
     }
 
     xConstantMinForZ = pstCamera->xNear = MTH_M_xMax(fNear, pstCamera->xNear);
@@ -743,10 +720,10 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
 
         for (j = 0; j < 4; j++)
         {
-            if (((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xX < fXMin) fXMin = ((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xX;
-            if (((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xX > fXMax) fXMax = ((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xX;
-            if (((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xY < fYMin) fYMin = ((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xY;
-            if (((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xY > fYMax) fYMax = ((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xY;
+            if (pstAligned2DProjectedPointOfRectangleMirror[j].xX < fXMin) fXMin = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
+            if (pstAligned2DProjectedPointOfRectangleMirror[j].xX > fXMax) fXMax = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
+            if (pstAligned2DProjectedPointOfRectangleMirror[j].xY < fYMin) fYMin = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
+            if (pstAligned2DProjectedPointOfRectangleMirror[j].xY > fYMax) fYMax = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
         }
 
         if (fXMin > fXMax) return 0;
@@ -780,42 +757,44 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
 
             for (i = 0; i < 4; i++)
             {
-                if (!((unsigned char*)(int)p_bPointOfMirrorIsBehindCamera)[i])
+                pb = (unsigned char*)(int)p_bPointOfMirrorIsBehindCamera;
+                al = (MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror;
+                if (!pb[i])
                 {
-                    ((MTH4D_tdstVector_*)(int)pstAligned3DCorrectedPointOfRectangleMirror)[xNewNbPoints].xX = ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[i].xX;
-                    ((MTH4D_tdstVector_*)(int)pstAligned3DCorrectedPointOfRectangleMirror)[xNewNbPoints].xY = ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[i].xY;
-                    ((MTH4D_tdstVector_*)(int)pstAligned3DCorrectedPointOfRectangleMirror)[xNewNbPoints].xZ = ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[i].xZ;
+                    pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xX = al[i].xX;
+                    pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xY = al[i].xY;
+                    pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xZ = al[i].xZ;
                     xNewNbPoints++;
                 }
                 else
                 {
                     short xIPlusTemp = (i + 1) % 4;
-                    if (!((unsigned char*)(int)p_bPointOfMirrorIsBehindCamera)[xIPlusTemp])
+                    if (!pb[xIPlusTemp])
                     {
-                        xConstantDivForZ = (xConstantMinForZ - ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[i].xZ) / ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[xIPlusTemp].xZ;
+                        xConstantDivForZ = (xConstantMinForZ - al[i].xZ) / al[xIPlusTemp].xZ;
 
-                        ((MTH4D_tdstVector_*)(int)pstAligned3DCorrectedPointOfRectangleMirror)[xNewNbPoints].xX =
-                            ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[i].xX + xConstantDivForZ * ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[xIPlusTemp].xX;
+                        pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xX =
+                            al[i].xX + xConstantDivForZ * al[xIPlusTemp].xX;
 
-                        ((MTH4D_tdstVector_*)(int)pstAligned3DCorrectedPointOfRectangleMirror)[xNewNbPoints].xY =
-                            ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[i].xY + xConstantDivForZ * ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[xIPlusTemp].xY;
+                        pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xY =
+                            al[i].xY + xConstantDivForZ * al[xIPlusTemp].xY;
 
-                        ((MTH4D_tdstVector_*)(int)pstAligned3DCorrectedPointOfRectangleMirror)[xNewNbPoints].xZ = xConstantMinForZ;
+                        pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xZ = xConstantMinForZ;
                         xNewNbPoints++;
                     }
 
                     xIPlusTemp = (i + 3) % 4;
-                    if (!((unsigned char*)(int)p_bPointOfMirrorIsBehindCamera)[xIPlusTemp])
+                    if (!pb[xIPlusTemp])
                     {
-                        xConstantDivForZ = (xConstantMinForZ - ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[i].xZ) / ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[xIPlusTemp].xZ;
+                        xConstantDivForZ = (xConstantMinForZ - al[i].xZ) / al[xIPlusTemp].xZ;
 
-                        ((MTH4D_tdstVector_*)(int)pstAligned3DCorrectedPointOfRectangleMirror)[xNewNbPoints].xX =
-                            ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[i].xX + xConstantDivForZ * ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[xIPlusTemp].xX;
+                        pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xX =
+                            al[i].xX + xConstantDivForZ * al[xIPlusTemp].xX;
 
-                        ((MTH4D_tdstVector_*)(int)pstAligned3DCorrectedPointOfRectangleMirror)[xNewNbPoints].xY =
-                            ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[i].xY + xConstantDivForZ * ((MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror)[xIPlusTemp].xY;
+                        pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xY =
+                            al[i].xY + xConstantDivForZ * al[xIPlusTemp].xY;
 
-                        ((MTH4D_tdstVector_*)(int)pstAligned3DCorrectedPointOfRectangleMirror)[xNewNbPoints].xZ = xConstantMinForZ;
+                        pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xZ = xConstantMinForZ;
                         xNewNbPoints++;
                     }
                 }
@@ -830,10 +809,10 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
 
             for (j = 0; j < xNewNbPoints; j++)
             {
-                if (((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xX < fXMin) fXMin = ((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xX;
-                if (((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xX > fXMax) fXMax = ((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xX;
-                if (((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xY < fYMin) fYMin = ((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xY;
-                if (((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xY > fYMax) fYMax = ((GLI_tdstAligned2DVector_*)(int)pstAligned2DProjectedPointOfRectangleMirror)[j].xY;
+                if (pstAligned2DProjectedPointOfRectangleMirror[j].xX < fXMin) fXMin = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
+                if (pstAligned2DProjectedPointOfRectangleMirror[j].xX > fXMax) fXMax = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
+                if (pstAligned2DProjectedPointOfRectangleMirror[j].xY < fYMin) fYMin = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
+                if (pstAligned2DProjectedPointOfRectangleMirror[j].xY > fYMax) fYMax = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
             }
 
             if (fXMin > fXMax) return 0;

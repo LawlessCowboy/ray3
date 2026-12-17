@@ -1681,6 +1681,44 @@ void DMMBloc::remove_from_hashtable(DMM_tdstFreeBloc_* pFreeBloc)
     }
 }
 
+/* add_FreeBloc helpers */
+inline void DMM_vAddToHashTable(DMMBloc* pThis, DMM_tdstFreeBloc_* pFreeBloc)
+{
+    if (pFreeBloc != NULL)
+    {
+        unsigned int HashTableIndex = ((unsigned int)pFreeBloc - (unsigned int)pThis->m_pMemoryBloc) >> 10;
+        if (pThis->m_pHashTable[HashTableIndex] == NULL || pFreeBloc < pThis->m_pHashTable[HashTableIndex])
+            pThis->m_pHashTable[HashTableIndex] = pFreeBloc;
+    }
+}
+
+inline void DMM_vRemoveFromHashTable(DMMBloc* pThis, DMM_tdstFreeBloc_* pFreeBloc)
+{
+    unsigned int HashTableIndex;
+    if (pFreeBloc != NULL)
+    {
+        HashTableIndex = ((unsigned int)pFreeBloc - (unsigned int)pThis->m_pMemoryBloc) >> 10;
+        if (pThis->m_pHashTable[HashTableIndex] == pFreeBloc)
+        {
+            if (pFreeBloc->pNext != NULL)
+            {
+                if (((unsigned int)pFreeBloc->pNext - (unsigned int)pThis->m_pMemoryBloc) >> 10 == HashTableIndex)
+                {
+                    pThis->m_pHashTable[HashTableIndex] = pFreeBloc->pNext;
+                }
+                else
+                {
+                    pThis->m_pHashTable[HashTableIndex] = NULL;
+                }
+            }
+            else
+            {
+                pThis->m_pHashTable[HashTableIndex] = NULL;
+            }
+        }
+    }
+}
+
 void DMMBloc::add_FreeBloc(DMM_tdstFreeBloc_* pFreeBloc)
 {
     unsigned int EndBlocPointer;
@@ -1693,120 +1731,114 @@ void DMMBloc::add_FreeBloc(DMM_tdstFreeBloc_* pFreeBloc)
         pFreeBloc->pNext = NULL;
         pFreeBloc->pPrevious = NULL;
         m_pFreeBlocsChainEnd = m_pFreeBlocsChain;
-        {
-            unsigned int uiHashIndex = ((unsigned int)pFreeBloc - (unsigned int)m_pMemoryBloc) >> 10;
-            DMM_tdstFreeBloc_** ppHashSlot = &m_pHashTable[uiHashIndex];
-            if (*ppHashSlot == NULL || pFreeBloc < *ppHashSlot)
-                *ppHashSlot = pFreeBloc;
-        }
+        DMM_vAddToHashTable(this, pFreeBloc);
         return;
     }
 
+    EndBlocPointer = (unsigned int)pFreeBloc + pFreeBloc->BlocSize;
+
     if (pFreeBloc < m_pFreeBlocsChain)
     {
-        EndBlocPointer = (unsigned int)pFreeBloc + pFreeBloc->BlocSize;
         pFreeBloc->pNext = m_pFreeBlocsChain;
         pFreeBloc->pPrevious = NULL;
-        m_pFreeBlocsChainEnd->pNext = pFreeBloc;
+        m_pFreeBlocsChain->pPrevious = pFreeBloc;
         m_pFreeBlocsChain = pFreeBloc;
-        pBloc = pFreeBloc->pNext;
-        if (pBloc != NULL && EndBlocPointer == (unsigned int)pBloc)
+
+        if (EndBlocPointer == (unsigned int)pFreeBloc->pNext)
         {
-            unsigned int uiHashIndex = ((unsigned int)pBloc - (unsigned int)m_pMemoryBloc) >> 10;
-            DMM_tdstFreeBloc_** ppHashSlot = &m_pHashTable[uiHashIndex];
-            if (*ppHashSlot == pBloc)
-            {
-                DMM_tdstFreeBloc_* pNext = pBloc->pNext;
-                if (pNext == NULL || ((unsigned int)pNext - (unsigned int)m_pMemoryBloc) >> 10 != uiHashIndex)
-                    *ppHashSlot = NULL;
-                else
-                    *ppHashSlot = pNext;
-            }
+            DMM_vRemoveFromHashTable(this, pFreeBloc->pNext);
             if (m_pFreeBlocsChainEnd == pFreeBloc->pNext)
                 m_pFreeBlocsChainEnd = pFreeBloc;
+            pBloc = pFreeBloc->pNext;
             pFreeBloc->BlocSize += pBloc->BlocSize;
             pFreeBloc->pNext = pBloc->pNext;
-            if (pFreeBloc->pNext != NULL)
-                pFreeBloc->pNext->pPrevious = pFreeBloc;
+            if (pBloc->pNext != NULL)
+                pBloc->pNext->pPrevious = pFreeBloc;
         }
+        DMM_vAddToHashTable(this, pFreeBloc);
+        return;
+    }
+
+    {
+        unsigned int HashTableIndex;
+        for (HashTableIndex = ((unsigned int)pFreeBloc - (unsigned int)m_pMemoryBloc) >> 10; m_pHashTable[HashTableIndex] == NULL || m_pHashTable[HashTableIndex] > pFreeBloc; HashTableIndex--);
+        pBloc = m_pHashTable[HashTableIndex];
+    }
+    if (pBloc != NULL)
+        pBloc = (DMM_tdstFreeBloc_*)PS2ASM_SearchBlocInChain(pBloc, pFreeBloc);
+
+    if (pBloc != NULL)
+    {
+        pPreviousBloc = pBloc->pPrevious;
+        pFreeBloc->pNext = pBloc;
+        pPreviousBloc->pNext = pFreeBloc;
+        pFreeBloc->pPrevious = pPreviousBloc;
+        if (pFreeBloc->pNext == NULL)
+            m_pFreeBlocsChainEnd = pFreeBloc;
+        if (pBloc != NULL)
         {
-            unsigned int uiHashIndex = ((unsigned int)pFreeBloc - (unsigned int)m_pMemoryBloc) >> 10;
-            DMM_tdstFreeBloc_** ppHashSlot = &m_pHashTable[uiHashIndex];
-            if (*ppHashSlot == NULL || pFreeBloc < *ppHashSlot)
-                *ppHashSlot = pFreeBloc;
+            pBloc->pPrevious = pFreeBloc;
+            if (pBloc->pNext == NULL)
+                m_pFreeBlocsChainEnd = pBloc;
         }
     }
     else
     {
-        unsigned int uiHashIndex = ((unsigned int)pFreeBloc - (unsigned int)m_pMemoryBloc) >> 10;
-        DMM_tdstFreeBloc_* pInsert = NULL;
-        DMM_tdstFreeBloc_* pCandidate;
-        while (uiHashIndex != 0)
+        pPreviousBloc = m_pFreeBlocsChainEnd;
+        pPreviousBloc->pNext = pFreeBloc;
+        pFreeBloc->pNext = NULL;
+        pFreeBloc->pPrevious = pPreviousBloc;
+        m_pFreeBlocsChainEnd = pFreeBloc;
+        DMM_vAddToHashTable(this, pFreeBloc);
+        if ((unsigned int)pPreviousBloc + pPreviousBloc->BlocSize == (unsigned int)pFreeBloc)
         {
-            pCandidate = m_pHashTable[uiHashIndex];
-            if (pCandidate != NULL && pFreeBloc < pCandidate)
-                break;
-            uiHashIndex--;
+            pPreviousBloc->BlocSize += pFreeBloc->BlocSize;
+            pPreviousBloc->pNext = NULL;
+            m_pFreeBlocsChainEnd = pPreviousBloc;
+            DMM_vRemoveFromHashTable(this, pFreeBloc);
+            DMM_vAddToHashTable(this, pPreviousBloc);
         }
-        pCandidate = (uiHashIndex != 0) ? m_pHashTable[uiHashIndex] : NULL;
-        if (pCandidate != NULL)
-            pCandidate = (DMM_tdstFreeBloc_*)PS2ASM_SearchBlocInChain(pCandidate, pFreeBloc);
-        if (pCandidate != NULL)
-        {
-            pPreviousBloc = pCandidate->pPrevious;
-            pFreeBloc->pNext = pCandidate;
-            pPreviousBloc->pNext = pFreeBloc;
-            pFreeBloc->pPrevious = pPreviousBloc;
-            if (pFreeBloc->pNext == NULL)
-                m_pFreeBlocsChainEnd = pFreeBloc;
-            pCandidate->pPrevious = pFreeBloc;
-            if (pCandidate->pNext == NULL)
-                m_pFreeBlocsChainEnd = pCandidate;
-        }
-        else
-        {
-            pPreviousBloc = m_pFreeBlocsChainEnd;
-            m_pFreeBlocsChainEnd->pNext = pFreeBloc;
-            pFreeBloc->pNext = NULL;
-            pFreeBloc->pPrevious = pPreviousBloc;
+        return;
+    }
+
+    DMM_vAddToHashTable(this, pFreeBloc);
+
+    if ((unsigned int)pBloc == EndBlocPointer)
+    {
+        DMM_vRemoveFromHashTable(this, pBloc);
+        pFreeBloc->BlocSize += pBloc->BlocSize;
+        pFreeBloc->pNext = pBloc->pNext;
+        if (pBloc->pNext != NULL)
+            pBloc->pNext->pPrevious = pFreeBloc;
+        if (pFreeBloc->pNext == NULL)
             m_pFreeBlocsChainEnd = pFreeBloc;
-        }
-        {
-            unsigned int uiIndex = ((unsigned int)pFreeBloc - (unsigned int)m_pMemoryBloc) >> 10;
-            DMM_tdstFreeBloc_** ppHashSlot = &m_pHashTable[uiIndex];
-            if (*ppHashSlot == NULL || pFreeBloc < *ppHashSlot)
-                *ppHashSlot = pFreeBloc;
-        }
-        {
-            DMM_tdstFreeBloc_* pEnd = m_pFreeBlocsChainEnd;
-            if ((unsigned int)pEnd + pEnd->BlocSize == (unsigned int)pFreeBloc)
-            {
-                pEnd->BlocSize += pFreeBloc->BlocSize;
-                pEnd->pNext = NULL;
-                m_pFreeBlocsChainEnd = pEnd;
-                {
-                    unsigned int uiIndex = ((unsigned int)pEnd - (unsigned int)m_pMemoryBloc) >> 10;
-                    DMM_tdstFreeBloc_** ppHashSlot = &m_pHashTable[uiIndex];
-                    if (*ppHashSlot == pFreeBloc)
-                        *ppHashSlot = pEnd;
-                }
-            }
-        }
+    }
+
+    if ((unsigned int)pPreviousBloc + pPreviousBloc->BlocSize == (unsigned int)pFreeBloc)
+    {
+        pPreviousBloc->BlocSize += pFreeBloc->BlocSize;
+        pPreviousBloc->pNext = pFreeBloc->pNext;
+        if (pFreeBloc->pNext != NULL)
+            pFreeBloc->pNext->pPrevious = pPreviousBloc;
+        if (pPreviousBloc->pNext == NULL)
+            m_pFreeBlocsChainEnd = pPreviousBloc;
+        DMM_vRemoveFromHashTable(this, pFreeBloc);
+        DMM_vAddToHashTable(this, pPreviousBloc);
     }
 }
 
 void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
 {
-    unsigned int total_size;
     unsigned int align_minus_one;
-    DMM_tdstFreeBloc_* pFreeBloc;
-    DMM_tdstFreeBloc_* pNewFreeBloc;
     unsigned int Found;
-    void* pBasePointer;
     DMM_tdstAllocInfo_* pAllocInfo;
     void* pBlocPointer;
     unsigned int AlignedSize;
+    unsigned int total_size;
     unsigned int NewFreeBlocSize;
+    DMM_tdstFreeBloc_* pFreeBloc;
+    void* pBasePointer;
+    DMM_tdstFreeBloc_* pNewFreeBloc;
 
     align_minus_one = _alignment + (-1);
     AlignedSize = (_size + align_minus_one) & ~align_minus_one;
@@ -1817,12 +1849,11 @@ void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
     {
         if (AlignedSize < pFreeBloc->BlocSize)
         {
-            pBasePointer = (char*)pFreeBloc + 16;
-            pBlocPointer = (char*)pBasePointer + (_alignment - 1);
-            pBasePointer = (void*)((unsigned int)pBlocPointer & ~(_alignment - 1));
-            if ((unsigned int)pFreeBloc + pFreeBloc->BlocSize >= (unsigned int)pBasePointer + AlignedSize)
+            pBasePointer = (pBasePointer = (char*)pFreeBloc + 16); /* doubled assignment: retail register coloring (pBasePointer s4) */
+            pBasePointer = (void*)(((unsigned int)pBasePointer + (_alignment - 1)) & ~(_alignment - 1));
+            if ((unsigned int)pBasePointer + AlignedSize <= (unsigned int)pFreeBloc + pFreeBloc->BlocSize)
             {
-                total_size = (unsigned int)pBasePointer + AlignedSize - (unsigned int)pFreeBloc;
+                total_size = ((char*)pBasePointer + AlignedSize) - (char*)pFreeBloc;
                 Found++;
             }
             else
@@ -1839,7 +1870,7 @@ void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
         return NULL;
 
     pNewFreeBloc = (DMM_tdstFreeBloc_*)((char*)pBasePointer + AlignedSize);
-    NewFreeBlocSize = pFreeBloc->BlocSize - ((unsigned int)pNewFreeBloc - (unsigned int)pFreeBloc);
+    NewFreeBlocSize = pFreeBloc->BlocSize - ((unsigned long)pNewFreeBloc - (unsigned long)pFreeBloc);
     if (NewFreeBlocSize > 16)
     {
         pNewFreeBloc->PADMarker1 = 0xC0DEC0DE;
@@ -1858,9 +1889,8 @@ void* DMMBloc::memalign(unsigned int _alignment, unsigned int _size)
         if (pNewFreeBloc != NULL)
         {
             unsigned int uiHashIndex = ((unsigned int)pNewFreeBloc - (unsigned int)m_pMemoryBloc) >> 10;
-            DMM_tdstFreeBloc_** ppHashSlot = &m_pHashTable[uiHashIndex];
-            if (*ppHashSlot == NULL || pNewFreeBloc < *ppHashSlot)
-                *ppHashSlot = pNewFreeBloc;
+            if (m_pHashTable[uiHashIndex] == NULL || pNewFreeBloc < m_pHashTable[uiHashIndex])
+                m_pHashTable[uiHashIndex] = pNewFreeBloc;
         }
         NewFreeBlocSize = 0;
     }

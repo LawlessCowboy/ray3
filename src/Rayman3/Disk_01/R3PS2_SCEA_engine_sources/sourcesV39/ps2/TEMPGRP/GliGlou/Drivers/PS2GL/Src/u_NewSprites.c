@@ -1614,46 +1614,281 @@ void GLI_vDesinitBigBossLifeBars(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Callees of GLI_vDisplayLifeBars (PS2GL API, GLI driver and libm). */
+void GLI_vSetFullScreenOrthoProjection(void);
+void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* p_stMaterial);
+void PS2glSetGsRegister(int address, unsigned long value, unsigned long mask);
+void PS2glBegin(unsigned int mode);
+void PS2glEnd(void);
+void PS2glColor4f(float red, float green, float blue, float alpha);
+void PS2glTexCoord2f(float s, float t);
+void PS2glVertex4f(float x, float y, float z, float w);
+void PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
+void PS2glHint(unsigned int target, unsigned int mode);
+float cosf(float x);
+float sinf(float x);
+
+/* optimization_level 4 sets retail's FP register order here. */
+#pragma push
+#pragma optimization_level 4
 void GLI_vDisplayLifeBars(void)
 {
-    float CurrentLife;
-    float MaxLife;
-    unsigned int i;
-    unsigned int iCurrentIcon;
-    float fSin1;
-    float fLastSin1;
-    float fCos1;
-    float fLastCos1;
-    float fCenterY;
-    float fCenterX;
-    float fRadius;
-    float fCurrAngle;
-    float fAngle;
-    float Life_fXCurrent;
-    float Life_fX5a;
-    float Life_fX6a;
-    float Life_fY4b;
-    float Life_fY4a;
-    float Life_fX4b;
-    float Life_fX4a;
-    float fExtendScreenSize;
-    float fTexToScreenY;
-    float fTexToScreenX;
-    float fY4b;
-    float fY4a;
-    float fX4b;
-    float fX4a;
-    float fX3;
-    float fYTopNew;
-    float fX2;
-    float fXtender;
-    float fYBottom;
-    float fXRight;
-    float fYTop;
-    float fXLeft;
     float fADC;
-    /* TODO: decompile from asm/... */
+    float fXLeft;
+    float fYTop;
+    float fXRight;
+    float fYBottom;
+    float fXtender;
+    float fX2;
+    float fYTopNew;
+    float fX3;
+    float fX4a;
+    float fX4b;
+    float fY4a;
+    float fY4b;
+    float fTexToScreenX;
+    float fTexToScreenY;
+    float fExtendScreenSize;
+    float Life_fX4a;
+    float Life_fX4b;
+    float Life_fY4a;
+    float Life_fY4b;
+    float Life_fX6a;
+    float Life_fX5a;
+    float Life_fXCurrent;
+    float fAngle;
+    float fCurrAngle;
+    float fRadius;
+    float fCenterX;
+    float fCenterY;
+    float fLastCos1;
+    float fCos1;
+    float fLastSin1;
+    float fSin1;
+    unsigned int iCurrentIcon;
+    unsigned int i;
+    float MaxLife;
+    float CurrentLife;
+
+    MaxLife = 5.125f * GLI_g_TheLifeBar.MaxLife;
+    CurrentLife = 5.125f * GLI_g_TheLifeBar.CurrentLife;
+
+    if (!GLI_g_LifeBarIsInit || GLI_g_TheLifeBar.fAlpha == 0.0f) return;
+
+    *(unsigned int*)&fADC = 0x8000;
+    fExtendScreenSize = 1.0f;
+    iCurrentIcon = (unsigned int)GLI_g_TheLifeBar.CenterIcon;
+    GLI_vSetFullScreenOrthoProjection();
+    GLI_g_AnimatedTextureToUse = 0;
+    GLI_DRV_SendMaterialToViewport(GLI_g_TheLifeBar.pMat);
+    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glSetGsRegister(0x42, 0x44, 0);
+
+    fTexToScreenX = 14.0f / (LB_MainPart[2] - LB_MainPart[0]);
+    fTexToScreenY = 20.0f / (LB_MainPart[1] - LB_MainPart[3]);
+    fXRight = GLI_g_TheLifeBar.PosRightX;
+    fXLeft = fXRight - 14.0f;
+    fYBottom = GLI_g_TheLifeBar.PosBottomY;
+    fYTop = fYBottom - 20.0f;
+    Life_fX4a = fXLeft + fTexToScreenX * (LB_LifePosition[0] - LB_MainPart[0]);
+    Life_fX4b = fXLeft + fTexToScreenX * (LB_LifePosition[2] - LB_MainPart[0]);
+    Life_fY4a = fYTop + fTexToScreenY * (LB_MainPart[1] - LB_LifePosition[1]);
+    Life_fY4b = fYTop + fTexToScreenY * (LB_MainPart[1] - LB_LifePosition[3]);
+    Life_fX6a = fXLeft + fTexToScreenX * (LB_LifePosLeft[2] - LB_MainPart[0]);
+    Life_fX5a = fXLeft + fTexToScreenX * (LB_LifePosLeft[0] - LB_MainPart[0]);
+    fXtender = MaxLife - 100.0f;
+    fX2 = 0.0f;
+    if (fXtender > 0.0f)
+    {
+        fX2 = Life_fX4b - Life_fX5a;
+        fX2 = 0.01f * (fX2 * MaxLife) - fX2;
+        Life_fX5a -= fX2;
+        Life_fX6a -= fX2;
+    }
+
+    Life_fXCurrent = Life_fX4b - (CurrentLife / MaxLife) * (Life_fX4b - Life_fX5a);
+
+    PS2glBegin(5);
+    PS2glColor4f(0.5f, 0.5f, 0.5f, GLI_g_TheLifeBar.fAlpha);
+
+    PS2glTexCoord2f(LB_MainPart[0], LB_MainPart[1]);
+    PS2glVertex4f(fXLeft, fYTop, 1.0f, fADC);
+    PS2glTexCoord2f(LB_MainPart[2], LB_MainPart[1]);
+    PS2glVertex4f(fXRight, fYTop, 1.0f, fADC);
+    PS2glTexCoord2f(LB_MainPart[0], LB_MainPart[3]);
+    PS2glVertex4f(fXLeft, fYBottom, 1.0f, 1.0f);
+    PS2glTexCoord2f(LB_MainPart[2], LB_MainPart[3]);
+    PS2glVertex4f(fXRight, fYBottom, 1.0f, 1.0f);
+
+    fYTopNew = fYBottom - ((20.0f * (LB_Horizontal[3] - LB_Horizontal[1])) / (LB_MainPart[3] - LB_MainPart[1]));
+
+    if (fXtender > 0.0f)
+    {
+        fX2 = fXLeft - fX2;
+        PS2glTexCoord2f(LB_Horizontal[0], LB_Horizontal[1]);
+        PS2glVertex4f(fX2, fYTopNew, 1.0f, fADC);
+        PS2glTexCoord2f(LB_Horizontal[2], LB_Horizontal[1]);
+        PS2glVertex4f(fXLeft, fYTopNew, 1.0f, fADC);
+        PS2glTexCoord2f(LB_Horizontal[0], LB_Horizontal[3]);
+        PS2glVertex4f(fX2, fYBottom, 1.0f, 1.0f);
+        PS2glTexCoord2f(LB_Horizontal[2], LB_Horizontal[3]);
+        PS2glVertex4f(fXLeft, fYBottom, 1.0f, 1.0f);
+    }
+    else
+    {
+        fX2 = fXLeft;
+    }
+
+    fX3 = fX2 - ((14.0f * (LB_LowerCorner[2] - LB_LowerCorner[0])) / (LB_MainPart[2] - LB_MainPart[0]));
+
+    PS2glTexCoord2f(LB_LowerCorner[0], LB_LowerCorner[1]);
+    PS2glVertex4f(fX3, fYTopNew, 1.0f, fADC);
+    PS2glTexCoord2f(LB_LowerCorner[2], LB_LowerCorner[1]);
+    PS2glVertex4f(fX2, fYTopNew, 1.0f, fADC);
+    PS2glTexCoord2f(LB_LowerCorner[0], LB_LowerCorner[3]);
+    PS2glVertex4f(fX3, fYBottom, 1.0f, 1.0f);
+    PS2glTexCoord2f(LB_LowerCorner[2], LB_LowerCorner[3]);
+    PS2glVertex4f(fX2, fYBottom, 1.0f, 1.0f);
+
+    if (iCurrentIcon)
+    {
+        fX4a = fXLeft + fTexToScreenX * (LB_IconPosition[0] - LB_MainPart[0]);
+        fX4b = fXLeft + fTexToScreenX * (LB_IconPosition[2] - LB_MainPart[0]);
+        fY4a = fYTop + fTexToScreenY * (LB_MainPart[1] - LB_IconPosition[1]);
+        fY4b = fYTop + fTexToScreenY * (LB_MainPart[1] - LB_IconPosition[3]);
+
+        PS2glTexCoord2f(LB_Icon[0], LB_Icon[1]);
+        PS2glVertex4f(fX4a, fY4a, 1.0f, fADC);
+        PS2glTexCoord2f(LB_Icon[0], LB_Icon[3]);
+        PS2glVertex4f(fX4a, fY4b, 1.0f, fADC);
+        PS2glTexCoord2f(LB_Icon[2], LB_Icon[1]);
+        PS2glVertex4f(fX4b, fY4a, 1.0f, 1.0f);
+        PS2glTexCoord2f(LB_Icon[2], LB_Icon[3]);
+        PS2glVertex4f(fX4b, fY4b, 1.0f, 1.0f);
+    }
+
+    PS2glEnd();
+
+    fX4a = fXLeft + fTexToScreenX * (LB_CirclePos[0] - LB_MainPart[0]);
+    fX4b = fXLeft + fTexToScreenX * (LB_CirclePos[2] - LB_MainPart[0]);
+    fY4a = fYTop + fTexToScreenY * (LB_MainPart[1] - LB_CirclePos[1]);
+    fY4b = fYTop + fTexToScreenY * (LB_MainPart[1] - LB_CirclePos[3]);
+
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glColorMask(0, 0, 0, 1);
+    PS2glHint(0xF40, (unsigned int)myColorRange2);
+    PS2glHint(0xF41, (unsigned int)myColorRange2);
+    PS2glSetGsRegister(0x42, 0x44, 0);
+
+    PS2glBegin(5);
+
+    PS2glColor4f(0.0f, 0.0f, 0.0f, 0.0f);
+
+    PS2glVertex4f(Life_fX5a, Life_fY4a - 1.0f, 1.0f, fADC);
+    PS2glVertex4f(Life_fX4b, Life_fY4a - 1.0f, 1.0f, fADC);
+    PS2glVertex4f(Life_fX5a, Life_fY4b + 1.0f, 1.0f, 1.0f);
+    PS2glVertex4f(Life_fX4b, Life_fY4b + 1.0f, 1.0f, 1.0f);
+
+    PS2glVertex4f(fX4a, fY4a, 1.0f, fADC);
+    PS2glVertex4f(fX4b, fY4a, 1.0f, fADC);
+    PS2glVertex4f(fX4a, fY4b, 1.0f, 1.0f);
+    PS2glVertex4f(fX4b, fY4b, 1.0f, 1.0f);
+
+    PS2glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+
+    PS2glVertex4f(Life_fXCurrent, Life_fY4a - 1.0f, 1.0f, fADC);
+    PS2glVertex4f(Life_fX4b, Life_fY4a - 1.0f, 1.0f, fADC);
+    PS2glVertex4f(Life_fXCurrent, Life_fY4b + 1.0f, 1.0f, 1.0f);
+    PS2glVertex4f(Life_fX4b, Life_fY4b + 1.0f, 1.0f, 1.0f);
+
+    fAngle = 1.8849556f + 5.969026f * (0.01f * GLI_g_TheLifeBar.CirclePerCent);
+    fCenterX = 0.5f * (fX4a + fX4b);
+    fCenterY = 0.5f * (fY4a + fY4b);
+    fRadius = 1.1f * ((fCenterX - fX4a > fCenterY - fY4a) ? fCenterX - fX4a : fCenterY - fY4a);
+    fCurrAngle = 1.8849556f;
+
+    fCos1 = cosf(fCurrAngle);
+    fSin1 = sinf(fCurrAngle);
+    for (i = 0; i < 12; i++)
+    {
+        fLastCos1 = fCos1;
+        fLastSin1 = fSin1;
+
+        fCurrAngle += 0.49741885f;
+
+        if (fAngle <= fCurrAngle)
+        {
+            fCos1 = cosf(fAngle);
+            fSin1 = sinf(fAngle);
+
+            i = 14;
+        }
+        else
+        {
+            fCos1 = cosf(fCurrAngle);
+            fSin1 = sinf(fCurrAngle);
+        }
+
+        PS2glVertex4f(fCenterX, fCenterY, 1.0f, fADC);
+        PS2glVertex4f(fCenterX + fCos1 * fRadius, fCenterY - fSin1 * fRadius, 1.0f, fADC);
+        PS2glVertex4f(fCenterX + fLastCos1 * fRadius, fCenterY - fLastSin1 * fRadius, 1.0f, 1.0f);
+    }
+
+    PS2glEnd();
+
+    g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glColorMask(1, 1, 1, 0);
+    PS2glHint(0xF40, (unsigned int)myColorRange);
+    PS2glHint(0xF41, (unsigned int)myColorRange);
+    PS2glSetGsRegister(0x42, 0x44, 0);
+    PS2glSetGsRegister(0x47, 0x3C000, 0);
+
+    PS2glBegin(5);
+    PS2glColor4f(0.5f, 0.5f, 0.5f, GLI_g_TheLifeBar.fAlpha);
+
+    PS2glTexCoord2f(LB_BarRight[0], LB_BarRight[1]);
+    PS2glVertex4f(Life_fX4a, Life_fY4a, 1.0f, fADC);
+    PS2glTexCoord2f(LB_BarRight[2], LB_BarRight[1]);
+    PS2glVertex4f(Life_fX4b, Life_fY4a, 1.0f, fADC);
+    PS2glTexCoord2f(LB_BarRight[0], LB_BarRight[3]);
+    PS2glVertex4f(Life_fX4a, Life_fY4b, 1.0f, 1.0f);
+    PS2glTexCoord2f(LB_BarRight[2], LB_BarRight[3]);
+    PS2glVertex4f(Life_fX4b, Life_fY4b, 1.0f, 1.0f);
+
+    PS2glTexCoord2f(LB_BarMiddle[0], LB_BarMiddle[1]);
+    PS2glVertex4f(Life_fX6a, Life_fY4a, 1.0f, fADC);
+    PS2glTexCoord2f(LB_BarMiddle[2], LB_BarMiddle[1]);
+    PS2glVertex4f(Life_fX4a, Life_fY4a, 1.0f, fADC);
+    PS2glTexCoord2f(LB_BarMiddle[0], LB_BarMiddle[3]);
+    PS2glVertex4f(Life_fX6a, Life_fY4b, 1.0f, 1.0f);
+    PS2glTexCoord2f(LB_BarMiddle[2], LB_BarMiddle[3]);
+    PS2glVertex4f(Life_fX4a, Life_fY4b, 1.0f, 1.0f);
+
+    PS2glTexCoord2f(LB_BarLeft[0], LB_BarLeft[1]);
+    PS2glVertex4f(Life_fX5a, Life_fY4a, 1.0f, fADC);
+    PS2glTexCoord2f(LB_BarLeft[2], LB_BarLeft[1]);
+    PS2glVertex4f(Life_fX6a, Life_fY4a, 1.0f, fADC);
+    PS2glTexCoord2f(LB_BarLeft[0], LB_BarLeft[3]);
+    PS2glVertex4f(Life_fX5a, Life_fY4b, 1.0f, 1.0f);
+    PS2glTexCoord2f(LB_BarLeft[2], LB_BarLeft[3]);
+    PS2glVertex4f(Life_fX6a, Life_fY4b, 1.0f, 1.0f);
+
+    PS2glTexCoord2f(LB_Circle[0], LB_Circle[1]);
+    PS2glVertex4f(fX4a, fY4a, 1.0f, fADC);
+    PS2glTexCoord2f(LB_Circle[2], LB_Circle[1]);
+    PS2glVertex4f(fX4b, fY4a, 1.0f, fADC);
+    PS2glTexCoord2f(LB_Circle[0], LB_Circle[3]);
+    PS2glVertex4f(fX4a, fY4b, 1.0f, 1.0f);
+    PS2glTexCoord2f(LB_Circle[2], LB_Circle[3]);
+    PS2glVertex4f(fX4b, fY4b, 1.0f, 1.0f);
+
+    PS2glEnd();
+    PS2glSetGsRegister(0x47, 0x30000, 0);
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_NewSprites.c lines 3068–3328 */
 /* addr: 0x002cc190  size: 2648 bytes */
@@ -1871,35 +2106,231 @@ void GLI_vDisplayLifeBars(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Callees of GLI_vDisplayBigBossLifeBars (PS2GL API and GLI driver). */
+void GLI_vSetFullScreenOrthoProjection(void);
+void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* p_stMaterial);
+void PS2glSetGsRegister(int address, unsigned long value, unsigned long mask);
+void PS2glBegin(unsigned int mode);
+void PS2glEnd(void);
+void PS2glColor4f(float red, float green, float blue, float alpha);
+void PS2glTexCoord2f(float s, float t);
+void PS2glVertex4f(float x, float y, float z, float w);
+
+/* optimization_level 4 sets retail's FP temporary register order here. */
+#pragma push
+#pragma optimization_level 4
 void GLI_vDisplayBigBossLifeBars(void)
 {
-    int a_bLifeBar[3];
-    float fY4b;
-    float fY4a;
-    float fX4b;
-    float fX4a;
-    float fADC;
-    unsigned int iCurrentIcon;
-    float Life_fXCurrent;
-    float Life_fX5a;
-    float Life_fX6a;
-    float Life_fY4b;
-    float Life_fY4a;
-    float Life_fX4b;
-    float Life_fX4a;
-    float fExtendScreenSize;
-    float fTexToScreenY;
-    float fTexToScreenX;
-    float fX3;
-    float fYTopNew;
-    float fX2;
-    float BBLB_MainSizeX;
-    float fYBottom;
     float fXRight;
-    float fYTop;
+    float fYBottom;
+    float BBLB_MainSizeX;
+    float fYTopNew;
+    float fX3;
+    float fX2;
+    float fTexToScreenX;
+    float fTexToScreenY;
+    float fExtendScreenSize;
+    float Life_fX4a;
+    float Life_fX4b;
+    float Life_fY4a;
+    float Life_fY4b;
+    float Life_fX6a;
+    float Life_fX5a;
+    float Life_fXCurrent;
     float fXLeft;
-    /* TODO: decompile from asm/... */
+    float fYTop;
+    unsigned int iCurrentIcon;
+    float fADC;
+    float fX4a;
+    float fX4b;
+    float fY4a;
+    float fY4b;
+    float a_fLifeBar[3][2];
+
+    if (GLI_g_BigBossLifeBarIsInit)
+    {
+        *(unsigned int*)&fADC = 0x8000;
+        fExtendScreenSize = 1.0f;
+        GLI_vSetFullScreenOrthoProjection();
+        GLI_g_AnimatedTextureToUse = 0;
+        GLI_DRV_SendMaterialToViewport(GLI_g_TheLifeBar.pMat);
+        g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glSetGsRegister(0x42, 0x44, 0);
+
+        BBLB_MainSizeX = 20.0f * (LB_MainPart[2] - LB_MainPart[0]) / (LB_MainPart[1] - LB_MainPart[3]);
+        fTexToScreenX = fExtendScreenSize * (BBLB_MainSizeX / (LB_MainPart[2] - LB_MainPart[0]));
+        fTexToScreenY = fExtendScreenSize * (20.0f / (LB_MainPart[1] - LB_MainPart[3]));
+        fXRight = GLI_g_TheLifeBar.PosRightX * fExtendScreenSize;
+        iCurrentIcon = (unsigned int)GLI_g_BigBossLifeBar.CenterIcon;
+        fXLeft = fXRight - fTexToScreenX * (BBLB_MainPart[2] - BBLB_MainPart[0]);
+        fYBottom = GLI_g_BigBossLifeBar.PosBottomY;
+        fYBottom = fYBottom * fExtendScreenSize;
+        fYTop = fYBottom - fTexToScreenY * (BBLB_MainPart[1] - BBLB_MainPart[3]);
+        Life_fX4a = fXLeft + fTexToScreenX * (BBLB_LifePosition[0] - BBLB_MainPart[0]);
+        Life_fX4b = fXLeft + fTexToScreenX * (BBLB_LifePosition[2] - BBLB_MainPart[0]);
+        Life_fY4a = fYTop + fTexToScreenY * (BBLB_MainPart[1] - BBLB_LifePosition[1]);
+        Life_fY4b = fYTop + fTexToScreenY * (BBLB_MainPart[1] - BBLB_LifePosition[3]);
+        Life_fX5a = (100.0f - GLI_g_TheLifeBar.PosRightX) * fExtendScreenSize + fTexToScreenX * (BBLB_LifePosLeft[0] - BBLB_LowerCorner[0]);
+        Life_fX6a = Life_fX5a + fTexToScreenX * (BBLB_BarLeft[2] - BBLB_BarLeft[0]);
+        fX2 = fXLeft - (100.0f - GLI_g_TheLifeBar.PosRightX) * fExtendScreenSize - fTexToScreenX * (BBLB_LowerCorner[2] - BBLB_LowerCorner[0]);
+        Life_fXCurrent = Life_fX4b - (GLI_g_BigBossLifeBar.CurrentLife / GLI_g_BigBossLifeBar.MaxLife) * (Life_fX4b - Life_fX5a);
+
+        PS2glBegin(5);
+        PS2glColor4f(0.5f, 0.5f, 0.5f, GLI_g_BigBossLifeBar.fAlpha);
+
+        PS2glTexCoord2f(BBLB_MainPart[0], BBLB_MainPart[1]);
+        PS2glVertex4f(fXLeft, fYTop, 1.0f, fADC);
+        PS2glTexCoord2f(BBLB_MainPart[0], BBLB_MainPart[3]);
+        PS2glVertex4f(fXLeft, fYBottom, 1.0f, fADC);
+        PS2glTexCoord2f(BBLB_MainPart[2], BBLB_MainPart[1]);
+        PS2glVertex4f(fXRight, fYTop, 1.0f, 1.0f);
+        PS2glTexCoord2f(BBLB_MainPart[2], BBLB_MainPart[3]);
+        PS2glVertex4f(fXRight, fYBottom, 1.0f, 1.0f);
+
+        fYTopNew = fYBottom - fExtendScreenSize * ((20.0f * (BBLB_Horizontal[3] - BBLB_Horizontal[1])) / (LB_MainPart[3] - LB_MainPart[1]));
+
+
+
+        fX2 = fXLeft - fX2;
+
+        PS2glTexCoord2f(BBLB_Horizontal[0], BBLB_Horizontal[1]);
+        PS2glVertex4f(fX2, fYTopNew, 1.0f, fADC);
+        PS2glTexCoord2f(BBLB_Horizontal[0], BBLB_Horizontal[3]);
+        PS2glVertex4f(fX2, fYBottom, 1.0f, fADC);
+        PS2glTexCoord2f(BBLB_Horizontal[2], BBLB_Horizontal[1]);
+        PS2glVertex4f(fXLeft, fYTopNew, 1.0f, 1.0f);
+        PS2glTexCoord2f(BBLB_Horizontal[2], BBLB_Horizontal[3]);
+        PS2glVertex4f(fXLeft, fYBottom, 1.0f, 1.0f);
+
+
+
+
+
+
+
+
+        fX3 = fX2 - fExtendScreenSize * ((BBLB_MainSizeX * (BBLB_LowerCorner[2] - BBLB_LowerCorner[0])) / (BBLB_MainPart[2] - BBLB_MainPart[0]));
+
+        PS2glTexCoord2f(BBLB_LowerCorner[0], BBLB_LowerCorner[1]);
+        PS2glVertex4f(fX3, fYTopNew, 1.0f, fADC);
+        PS2glTexCoord2f(BBLB_LowerCorner[0], BBLB_LowerCorner[3]);
+        PS2glVertex4f(fX3, fYBottom, 1.0f, fADC);
+        PS2glTexCoord2f(BBLB_LowerCorner[2], BBLB_LowerCorner[1]);
+        PS2glVertex4f(fX2, fYTopNew, 1.0f, 1.0f);
+        PS2glTexCoord2f(BBLB_LowerCorner[2], BBLB_LowerCorner[3]);
+        PS2glVertex4f(fX2, fYBottom, 1.0f, 1.0f);
+
+
+
+        if (iCurrentIcon)
+        {
+
+
+            fX4a = fXLeft + fTexToScreenX * (BBLB_IconPosition[0] - BBLB_MainPart[0]);
+            fX4b = fXLeft + fTexToScreenX * (BBLB_IconPosition[2] - BBLB_MainPart[0]);
+            fY4a = fYTop + fTexToScreenY * (BBLB_MainPart[1] - BBLB_IconPosition[1]);
+            fY4b = fYTop + fTexToScreenY * (BBLB_MainPart[1] - BBLB_IconPosition[3]);
+
+
+
+            iCurrentIcon--;
+            PS2glTexCoord2f(BBLB_Icones[iCurrentIcon][0], BBLB_Icones[iCurrentIcon][1]);
+            PS2glVertex4f(fX4a, fY4a, 1.0f, fADC);
+            PS2glTexCoord2f(BBLB_Icones[iCurrentIcon][0], BBLB_Icones[iCurrentIcon][3]);
+            PS2glVertex4f(fX4a, fY4b, 1.0f, fADC);
+            PS2glTexCoord2f(BBLB_Icones[iCurrentIcon][2], BBLB_Icones[iCurrentIcon][1]);
+            PS2glVertex4f(fX4b, fY4a, 1.0f, 1.0f);
+            PS2glTexCoord2f(BBLB_Icones[iCurrentIcon][2], BBLB_Icones[iCurrentIcon][3]);
+            PS2glVertex4f(fX4b, fY4b, 1.0f, 1.0f);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+        {
+            int a_bLifeBar[3] = {0, 0, 0};
+            if (Life_fXCurrent < Life_fX4b)
+            {
+                a_bLifeBar[0] = 1;
+                a_fLifeBar[0][0] = Life_fXCurrent;
+                a_fLifeBar[0][1] = BBLB_BarRight[2] - ((BBLB_BarRight[2] - BBLB_BarRight[0]) * (Life_fX4b - Life_fXCurrent)) / (Life_fX4b - Life_fX4a);
+            }
+            if (Life_fXCurrent < Life_fX4a)
+            {
+                a_bLifeBar[1] = 1;
+                a_fLifeBar[0][0] = Life_fX4a;
+                a_fLifeBar[1][0] = Life_fXCurrent;
+                a_fLifeBar[0][1] = BBLB_BarRight[0];
+                a_fLifeBar[1][1] = BBLB_BarMiddle[2] - ((BBLB_BarMiddle[2] - BBLB_BarMiddle[0]) * (Life_fX4a - Life_fXCurrent)) / (Life_fX4a - Life_fX6a);
+            }
+            if (Life_fXCurrent < Life_fX6a)
+            {
+                a_bLifeBar[2] = 1;
+                a_fLifeBar[1][0] = Life_fX6a;
+                a_fLifeBar[2][0] = Life_fXCurrent;
+                a_fLifeBar[1][1] = BBLB_BarMiddle[0];
+                a_fLifeBar[2][1] = BBLB_BarLeft[2] - ((BBLB_BarLeft[2] - BBLB_BarLeft[0]) * (Life_fX6a - Life_fXCurrent)) / (Life_fX6a - Life_fX5a);
+            }
+            if (a_bLifeBar[0])
+            {
+                PS2glTexCoord2f(a_fLifeBar[0][1], BBLB_BarRight[1]);
+                PS2glVertex4f(a_fLifeBar[0][0], Life_fY4a, 1.0f, fADC);
+
+                PS2glTexCoord2f(a_fLifeBar[0][1], BBLB_BarRight[3]);
+                PS2glVertex4f(a_fLifeBar[0][0], Life_fY4b, 1.0f, fADC);
+
+                PS2glTexCoord2f(BBLB_BarRight[2], BBLB_BarRight[1]);
+                PS2glVertex4f(Life_fX4b, Life_fY4a, 1.0f, 1.0f);
+
+                PS2glTexCoord2f(BBLB_BarRight[2], BBLB_BarRight[3]);
+                PS2glVertex4f(Life_fX4b, Life_fY4b, 1.0f, 1.0f);
+            }
+
+            if (a_bLifeBar[1])
+            {
+                PS2glTexCoord2f(a_fLifeBar[1][1], BBLB_BarMiddle[1]);
+                PS2glVertex4f(a_fLifeBar[1][0], Life_fY4a, 1.0f, fADC);
+
+                PS2glTexCoord2f(a_fLifeBar[1][1], BBLB_BarMiddle[3]);
+                PS2glVertex4f(a_fLifeBar[1][0], Life_fY4b, 1.0f, fADC);
+
+                PS2glTexCoord2f(BBLB_BarMiddle[2], BBLB_BarMiddle[1]);
+                PS2glVertex4f(Life_fX4a, Life_fY4a, 1.0f, 1.0f);
+
+                PS2glTexCoord2f(BBLB_BarMiddle[2], BBLB_BarMiddle[3]);
+                PS2glVertex4f(Life_fX4a, Life_fY4b, 1.0f, 1.0f);
+            }
+
+            if (a_bLifeBar[2])
+            {
+                PS2glTexCoord2f(a_fLifeBar[2][1], BBLB_BarLeft[1]);
+                PS2glVertex4f(a_fLifeBar[2][0], Life_fY4a, 1.0f, fADC);
+
+                PS2glTexCoord2f(a_fLifeBar[2][1], BBLB_BarLeft[3]);
+                PS2glVertex4f(a_fLifeBar[2][0], Life_fY4b, 1.0f, fADC);
+
+                PS2glTexCoord2f(BBLB_BarLeft[2], BBLB_BarLeft[1]);
+                PS2glVertex4f(Life_fX6a, Life_fY4a, 1.0f, 1.0f);
+
+                PS2glTexCoord2f(BBLB_BarLeft[2], BBLB_BarLeft[3]);
+                PS2glVertex4f(Life_fX6a, Life_fY4b, 1.0f, 1.0f);
+            }
+        }
+
+        PS2glEnd();
+    }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_NewSprites.c lines 92–98 */
 /* addr: 0x002cc110  size: 116 bytes */

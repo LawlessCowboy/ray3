@@ -3769,6 +3769,9 @@ void C_Sdl::End(void)
  */
 void C_Sdl::Draw(int bProcessRefs)
 {
+    /* Permuter-found: the mask assigned inside the &= expression gives retail's register allocation. */
+    unsigned int uiMask;
+
     if (!m_pListData)
         return;
 
@@ -3804,7 +3807,7 @@ void C_Sdl::Draw(int bProcessRefs)
         }
 
         g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0 & 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= (uiMask = ~0x100); g_gsContext.PRMODE.ABE = 0 & 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
         PS2glSetGsRegister(0x42, 0x80000000a8, 0);
         g_PS2glContext.nLightBits &= ~0x400;
         GLI_vClearSendMatStates();

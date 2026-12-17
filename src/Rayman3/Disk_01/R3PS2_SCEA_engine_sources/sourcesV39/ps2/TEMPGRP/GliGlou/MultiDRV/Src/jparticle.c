@@ -265,6 +265,37 @@ void J_GetInterpolPointOnEdge(J_ParticleFace_* pFace, J_InterpolPoint_* pPoint, 
     pPoint->UVs[1] = pUV1[p1 * 2] * A[0] + pUV1[p2 * 2] * A[1];
 }
 
+inline void J_M_vComputeFaceNormal(float* pP0, float* pP1, float* pP2, float* pNormal)
+{
+    asm {
+        lqc2 vf1, 0(pP0)
+        lqc2 vf2, 0(pP1)
+        lqc2 vf3, 0(pP2)
+        vsub.xyz vf4, vf2, vf1
+        vsub.xyz vf5, vf3, vf2
+        vsub.xyzw vf26, vf0, vf0
+        vopmula.xyz ACC, vf4, vf5
+        vopmsub.xyz vf6, vf5, vf4
+        vmul.xyz vf7, vf6, vf6
+        vaddy.x vf7, vf7, vf7y
+        vaddz.x vf7, vf7, vf7z
+        vrsqrt Q, vf0w, vf7x
+        vwaitq
+        vmulq.xyz vf26, vf6, Q
+        sqc2 vf26, 0(pNormal)
+    }
+}
+
+inline void J_M_vLoadNoise(float* pNoise)
+{
+    asm { lqc2 vf25, 0(pNoise) }
+}
+
+inline void J_M_vStoreNormal(float* pSpriteNormal)
+{
+    asm { sqc2 vf26, 0(pSpriteNormal) }
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\jparticle.c lines 229–412 */
 /* addr: 0x002b0870  size: 1480 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -351,193 +382,138 @@ void J_GetInterpolPointOnEdge(J_ParticleFace_* pFace, J_InterpolPoint_* pPoint, 
  */
 unsigned int J_CreateParticlesOnFace(J_ParticleSprite_* pGeneratedSprites, unsigned int MaxParticles, J_ParticleFace_* pFace, float _fU, float _fV, float NoiseLevel)
 {
-    int Edge[3];
-    int NbEdges;
-    float Noise[4];
-    float InvfV;
-    float InvfU;
-    float FaceNormal[4];
-    unsigned char bFirst;
-    unsigned int NbGenerated;
+    unsigned int i;
+    float FirstU;
+    float LastU;
     float V;
-    float FirstV;
-    float LastV;
-    float RealMaxV;
-    float RealMinV;
-    float MaxV;
-    float MinV;
     J_InterpolPoint_* pt1;
-    J_InterpolPoint_* pt2;
+    float U;
+    float RealMinU;
+    float RealMaxU;
     J_InterpolPoint_ p1;
     J_InterpolPoint_ p2;
-    float RealMaxU;
-    float RealMinU;
-    float U;
-    float LastU;
-    float FirstU;
-    float MaxU;
+    J_InterpolPoint_* pt2;
+    float MinV;
+    float InvfU;
+    float MaxV;
+    float RealMinV;
+    float RealMaxV;
+    float LastV;
+    unsigned int NbGenerated;
+    unsigned char bFirst;
+    float FaceNormal[4];
+    float InvfV;
+    float Noise[4];
+    int NbEdges;
     float MinU;
-    unsigned int i;
-    int nNoise;
-    float* pP0;
-    float* pP1;
-    float* pP2;
-    float* pNormal;
-    float* pSpriteNormal;
-    int bOnEdge;
+    float MaxU;
+    float FirstV;
+    int Edge[3];
+    float U0;
 
-    bFirst = 1;
     NbGenerated = 0;
+    bFirst = 1;
+
     InvfU = 1.0f / _fU;
     InvfV = 1.0f / _fV;
 
     if (J_g_pNoiseTable == NULL)
     {
+        int nNoise;
         J_g_pNoiseTable = (float*)malloc(0x2010);
-        nNoise = 0;
-        do
-        {
-            nNoise++;
-            J_g_pNoiseTable[nNoise - 1] = 10.0f * ((float)rand() / 2147483648.0f) - 5.0f;
-        } while (nNoise < 0x804);
+        for (nNoise = 0; nNoise < 0x804; nNoise++)
+            J_g_pNoiseTable[nNoise] = 10.0f * ((float)rand() / 2147483648.0f) - 5.0f;
     }
 
-    /* VU0 face normal: normalize((p1 - p0) x (p2 - p1)). */
-    pP0 = &pFace->pPoints[0][0];
-    pP1 = &pFace->pPoints[1][0];
-    pP2 = &pFace->pPoints[2][0];
-    pNormal = &FaceNormal[0];
-    /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
-        lqc2 vf1, 0(pP0)
-        lqc2 vf2, 0(pP1)
-        lqc2 vf3, 0(pP2)
-        vsub.xyz vf4, vf2, vf1
-        vsub.xyz vf5, vf3, vf2
-        vsub.xyzw vf26, vf0, vf0
-        vopmula.xyz ACC, vf4, vf5
-        vopmsub.xyz vf6, vf5, vf4
-        vmul.xyz vf7, vf6, vf6
-        vaddy.x vf7, vf7, vf7y
-        vaddz.x vf7, vf7, vf7z
-        vrsqrt Q, vf0w, vf7x
-        vwaitq
-        vmulq.xyz vf26, vf6, Q
-        sqc2 vf26, 0(pNormal)
+    {
+        float* pP0 = &pFace->pPoints[0][0];
+        float* pP1 = &pFace->pPoints[1][0];
+        float* pP2 = &pFace->pPoints[2][0];
+        float* pNormal = FaceNormal;
+        J_M_vComputeFaceNormal(pP0, pP1, pP2, pNormal);
     }
-asm { .set reorder }
 
     J_g_NoiseLevel = NoiseLevel;
     Noise[0] = NoiseLevel;
-
-    /* Smallest and largest U of the face. */
-    MinU = pFace->pUVs[0][0];
-    MaxU = MinU;
-    for (i = 1; i < 3; i++)
     {
-        float u = pFace->pUVs[i][0];
-        if (u < MinU)
-            MinU = u;
-        if (u > MaxU)
-            MaxU = u;
+        float* pNoise = Noise;
+        J_M_vLoadNoise(pNoise);
     }
 
-    /* Snap the U range onto the particle grid. */
-    RealMinU = MinU * InvfU;
-    RealMinU = (float)(int)RealMinU;
-    RealMinU = _fU * RealMinU;
-    if (RealMinU < MinU)
-        RealMinU += _fU;
-    FirstU = RealMinU;
-    while (FirstU + _fU <= MaxU)
-        FirstU += _fU;
-    RealMaxU = FirstU;
-
-    if (RealMinU > MaxU)
-        return 0;
-    U = FirstU + 0.5f * _fU;
-    if (U < MinU)
-        return 0;
-
-    RealMinV = 0.0f;
-    while (RealMinU <= U)
+    MinU = MaxU = pFace->pUVs[0][0];
+    for (i = 1; i < 3; i++)
     {
-        if (NbGenerated < MaxParticles)
+        if (pFace->pUVs[i][0] < MinU) MinU = pFace->pUVs[i][0];
+        if (pFace->pUVs[i][0] > MaxU) MaxU = pFace->pUVs[i][0];
+    }
+
+    RealMinU = _fU * (float)(int)(MinU * InvfU);
+    RealMinU = (RealMinU < MinU) ? RealMinU + _fU : RealMinU;
+    FirstU = RealMinU;
+    while (FirstU + _fU <= MaxU) FirstU += _fU;
+    LastU = 0.5f * _fU;
+    LastU = FirstU + LastU;
+    if (RealMinU > MaxU || LastU < MinU) return 0;
+
+    for (U = RealMinU; U <= LastU && NbGenerated < MaxParticles; U += _fU)
+    {
+        int bOnEdge;
+
+        /* The int-cast Edge stores give retail's unfolded stack base; they make
+         * Edge address-taken, so the first vertex U is held in U0 for the
+         * third edge test to keep retail's cached load. */
+        NbEdges = 0;
+        U0 = pFace->pUVs[0][0];
+        if (U == pFace->pUVs[0][0] && U == pFace->pUVs[1][0]) bOnEdge = 0;
+        else if ((U >= pFace->pUVs[0][0] && U <= pFace->pUVs[1][0]) || (U >= pFace->pUVs[1][0] && U <= pFace->pUVs[0][0])) bOnEdge = 1;
+        else bOnEdge = 0;
+        if (bOnEdge) Edge[NbEdges++] = 0;
+        if (U == pFace->pUVs[1][0] && U == pFace->pUVs[2][0]) bOnEdge = 0;
+        else if ((U >= pFace->pUVs[1][0] && U <= pFace->pUVs[2][0]) || (U >= pFace->pUVs[2][0] && U <= pFace->pUVs[1][0])) bOnEdge = 1;
+        else bOnEdge = 0;
+        if (bOnEdge) *(int*)((unsigned int)Edge + NbEdges++ * sizeof(int)) = 1;
+        if (U == pFace->pUVs[2][0] && U == U0) bOnEdge = 0;
+        else if ((U >= pFace->pUVs[2][0] && U <= U0) || (U >= U0 && U <= pFace->pUVs[2][0])) bOnEdge = 1;
+        else bOnEdge = 0;
+        if (bOnEdge) *(int*)((unsigned int)Edge + NbEdges++ * sizeof(int)) = 2;
+
+        if (NbEdges == 2)
         {
-            NbEdges = 0;
-            bOnEdge = (((RealMinU >= pFace->pUVs[0][0]) && (RealMinU <= pFace->pUVs[0][1]))
-                       || ((RealMinU >= pFace->pUVs[0][1]) && (RealMinU <= pFace->pUVs[0][0])));
-            if (bOnEdge)
+            J_GetInterpolPointOnEdge(pFace, &p1, Edge[0], U);
+            J_GetInterpolPointOnEdge(pFace, &p2, Edge[1], U);
+            if (p1.UVs[1] < p2.UVs[1])
             {
-                Edge[NbEdges] = 0;
-                NbEdges++;
+                pt1 = &p1;
+                pt2 = &p2;
             }
-            bOnEdge = (((RealMinU >= pFace->pUVs[0][1]) && (RealMinU <= pFace->pUVs[1][0]))
-                       || ((RealMinU >= pFace->pUVs[1][0]) && (RealMinU <= pFace->pUVs[0][1])));
-            if (bOnEdge)
+            else
             {
-                Edge[NbEdges] = 1;
-                NbEdges++;
-            }
-            bOnEdge = (((RealMinU >= pFace->pUVs[1][0]) && (RealMinU <= pFace->pUVs[0][0]))
-                       || ((RealMinU >= pFace->pUVs[0][0]) && (RealMinU <= pFace->pUVs[1][0])));
-            if (bOnEdge)
-            {
-                Edge[NbEdges] = 2;
-                NbEdges++;
+                pt1 = &p2;
+                pt2 = &p1;
             }
 
-            if (NbEdges == 2)
+            MinV = pt1->UVs[1];
+            MaxV = pt2->UVs[1];
+            RealMinV = _fV * (float)(int)(MinV * InvfV);
+            RealMinV = (RealMinV < MinV) ? RealMinV + _fV : RealMinV;
+            FirstV = RealMinV;
+            while (FirstV + _fV <= MaxV) FirstV += _fV;
+            LastV = 0.5f * _fV;
+            LastV = FirstV + LastV;
+            if (RealMinV <= MaxV && LastV >= MinV)
             {
-                J_GetInterpolPointOnEdge(pFace, &p1, Edge[0], RealMinU);
-                J_GetInterpolPointOnEdge(pFace, &p2, Edge[1], RealMinU);
-                if (p1.UVs[1] < p2.UVs[1])
+                for (V = RealMinV; V <= LastV && NbGenerated < MaxParticles; V += _fV)
                 {
-                    pt1 = &p1;
-                    pt2 = &p2;
-                }
-                else
-                {
-                    pt1 = &p2;
-                    pt2 = &p1;
-                }
-                MinV = pt1->UVs[1];
-                MaxV = pt2->UVs[1];
-                RealMinV = MinV * InvfV;
-                RealMinV = (float)(int)RealMinV;
-                RealMinV = _fV * RealMinV;
-                if (RealMinV < MinV)
-                    RealMinV += _fV;
-                FirstV = RealMinV;
-                while (FirstV + _fV <= MaxV)
-                    FirstV += _fV;
-                RealMaxV = FirstV;
-                if (RealMinV <= MaxV)
-                {
-                    V = FirstV + 0.5f * _fV;
-                    if (V >= MinV)
+                    pGeneratedSprites[NbGenerated].bFirst = bFirst;
                     {
-                        while ((V <= V) && (NbGenerated < MaxParticles))
-                        {
-                            pSpriteNormal = &pGeneratedSprites[NbGenerated].FaceNormal[0];
-                            pGeneratedSprites[NbGenerated].bFirst = bFirst;
-                            /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
-                                sqc2 vf26, 0(pSpriteNormal)
-                            }
-asm { .set reorder }
-                            J_GetParticleSpriteFromInterpolatedPoints(&pGeneratedSprites[NbGenerated], pt1, pt2, V);
-                            NbGenerated++;
-                            bFirst = 0;
-                            V += _fV;
-                        }
+                        float* pSpriteNormal = pGeneratedSprites[NbGenerated].FaceNormal;
+                        J_M_vStoreNormal(pSpriteNormal);
                     }
+                    bFirst = 0;
+                    J_GetParticleSpriteFromInterpolatedPoints(&pGeneratedSprites[NbGenerated++], pt1, pt2, V);
                 }
             }
         }
-        RealMinU += _fU;
     }
     return NbGenerated;
 }

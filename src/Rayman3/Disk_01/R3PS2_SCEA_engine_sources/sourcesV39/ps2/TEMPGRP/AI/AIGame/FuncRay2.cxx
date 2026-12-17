@@ -281,7 +281,7 @@ extern "C" tdstNodeInterpret_* fn_p_stWayFunction(HIE_tdstSuperObject_* p_SuperO
 extern "C" tdstNodeInterpret_* fn_p_stGraphToWayFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
 extern "C" tdstNodeInterpret_* fn_p_stGraphFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
 extern "C" tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
-extern "C" HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloserSO, float* _p_xBestDist, float* _p_xPrevWeight, HIE_tdstSuperObject_* _hMe, MTH3D_tdstVector_* _p_stMyVector, MTH3D_tdstVector_* _p_stActorSighting, MAT_tdstTransformation_* _p_stGlobToPerso, HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, unsigned int _ulUnused, float _xXWeight, float _x2DWeight, float _x3DWeight, float _xCosXoY, float _xCosYoZ, tdstFamilyList_* _hFamily, tdeFuncId_ _eFuncId);
+extern "C" HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloserSO, float* _p_xBestDist, float* _p_xPrevWeight, HIE_tdstSuperObject_* _hMe, MTH3D_tdstVector_* _p_stMyVector, MTH3D_tdstVector_* _p_stActorSighting, MAT_tdstTransformation_* _p_stGlobToPerso, HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, unsigned short _xMask, float _xXWeight, float _x2DWeight, float _x3DWeight, float _xCosXoY, float _xCosYoZ, tdstFamilyList_* _hFamily, tdeFuncId_ _eFuncId);
 extern "C" void fn_vSetCharacterMaskedForResearch(HIE_tdstSuperObject_* hCharacter);
 extern "C" void fn_vInitRecherchePerso(void);
 extern "C" void fn_vInternGetZDxCenter(HIE_tdstSuperObject_* _hCharacter, unsigned short _xMask, unsigned char _ucZoneType, unsigned char _bInGlobalCoordinates, MTH3D_tdstVector_* _p_stReturnVector);
@@ -415,7 +415,7 @@ struct SECT_tdstSectorGraphicHead_ {
     unsigned char _pad_00[0x20];
     LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt stListOfSectorsInGraphicInteraction; /* +0x20 */
 };
-extern "C" HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloserSO, float* _p_xBestDist, float* _p_xPrevWeight, HIE_tdstSuperObject_* _hMe, MTH3D_tdstVector_* _p_stMyVector, MTH3D_tdstVector_* _p_stActorSighting, MAT_tdstTransformation_* _p_stGlobToPerso, HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, unsigned int _ulUnused, float _xXWeight, float _x2DWeight, float _x3DWeight, float _xCosXoY, float _xCosYoZ, tdstFamilyList_* _hFamily, tdeFuncId_ _eFuncId);
+extern "C" HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloserSO, float* _p_xBestDist, float* _p_xPrevWeight, HIE_tdstSuperObject_* _hMe, MTH3D_tdstVector_* _p_stMyVector, MTH3D_tdstVector_* _p_stActorSighting, MAT_tdstTransformation_* _p_stGlobToPerso, HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, unsigned short _xMask, float _xXWeight, float _x2DWeight, float _x3DWeight, float _xCosXoY, float _xCosYoZ, tdstFamilyList_* _hFamily, tdeFuncId_ _eFuncId);
 extern "C" void MAT_fn_vGetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecI, MTH3D_tdstVector_* _p_stVecJ, MTH3D_tdstVector_* _p_stVecK);
 extern "C" void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecJ);
 inline void MTH3D_M_vNormalizeVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
@@ -491,7 +491,6 @@ struct tdst3dData_ {
     unsigned char _pad_a5[0xb];
     struct tdstAChannel_* hFirstActiveChannel; /* +0xb0 */
 };
-inline float MTH_xSqr2(float _x, float _y) { float _r; asm { mula.s _x, _x } asm { madd.s _r, _y, _y } return _r; }
 inline unsigned char fn_ucIsMaskedMiscFlag(tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & 1) ? 1 : 0); }
 #define MTH_M_xMax(a, b) ((a) > (b) ? (a) : (b))
 
@@ -1405,6 +1404,35 @@ unsigned char fn_vGetZoneCenter(COL_tdstCollideObject_* _hGeoObj, MTH3D_tdstVect
     return bZoneIsValid;
 }
 
+/* MatSp.h MAT_fn_vApplyOnVertex in the ProcRay2.cxx spelling (copy-in before the
+ * pointer set-up, indexed copy-out): retail keeps &dest.y/&dest.z in registers. */
+inline void MAT_fn_vApplyOnVertexZdx(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
+{
+    MTH4D_tdstVector_ Vtmp;
+    MTH4D_tdstVector_* p_stVtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
+
+    *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
+    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+asm { .set noreorder }
+    asm {
+        lqc2 vf1, 0x0(p_stVtmp)
+        lqc2 vf2, 0x0(p_stMatrix)
+        lqc2 vf3, 0x10(p_stMatrix)
+        lqc2 vf4, 0x20(p_stMatrix)
+        lqc2 vf5, 0x30(p_stMatrix)
+        vmulax.xyzw ACC, vf2, vf1x
+        vmadday.xyzw ACC, vf3, vf1y
+        vmaddaz.xyzw ACC, vf4, vf1z
+        vmaddw.xyzw vf6, vf5, vf0w
+        nop
+        nop
+        sqc2 vf6, 0x0(p_stVtmp)
+    }
+asm { .set reorder }
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 823–924 */
 /* addr: 0x0021f430  size: 1056 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1462,32 +1490,36 @@ void fn_vInternGetZDxCenter(HIE_tdstSuperObject_* _hCharacter, unsigned short _x
     tdstAChannel_* hChannel;
     tdstPhysicalCollSet_* hPhysicalCollideSet;
     MTH3D_tdstVector_ stScale;
-    unsigned char bFoundOne;
-    COL_tdstCollideObject_* hGeoObj;
-    int lMax;
     int lI;
+    COL_tdstCollideObject_* hGeoObj;
+    unsigned char bFoundOne;
+    int lMax;
     bFoundOne = 0;
     lMax = fn_lGetZdxListNumberOfElements(_ucZoneType, _hCharacter);
     for (lI = 0; lI < lMax; lI++) {
         hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(_ucZoneType, (unsigned short)lI, _hCharacter);
-        if (hGeoObj != NULL && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask) != NULL
-            && fn_hIsThisZoneActive(_hCharacter, _ucZoneType, (unsigned char)lI) != NULL
-            && (bFoundOne = fn_vGetZoneCenter(hGeoObj, _p_stReturnVector)) != 0) {
-            if (_bInGlobalCoordinates) {
-                MAT_fn_vApplyOnVertex(_p_stReturnVector, _hCharacter->hGlobalMatrix, _p_stReturnVector);
-            } else if (MAT_M_bTransformHasScale(_hCharacter->hGlobalMatrix)) {
-                MAT_fn_vGetScale(_hCharacter->hGlobalMatrix, &stScale);
-                _p_stReturnVector->xX = stScale.xX * _p_stReturnVector->xX;
-                _p_stReturnVector->xY = stScale.xY * _p_stReturnVector->xY;
-                _p_stReturnVector->xZ = stScale.xZ * _p_stReturnVector->xZ;
+        if (hGeoObj && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask) && fn_hIsThisZoneActive(_hCharacter, _ucZoneType, (unsigned char)lI)) {
+            if ((bFoundOne = fn_vGetZoneCenter(hGeoObj, _p_stReturnVector)) != 0) {
+                if (_bInGlobalCoordinates) {
+                    MAT_fn_vApplyOnVertexZdx(_p_stReturnVector, _hCharacter->hGlobalMatrix, _p_stReturnVector);
+                } else {
+                    MAT_tdstTransformation_* hGlobalMatrix = _hCharacter->hGlobalMatrix;
+                    if (MAT_M_bTransformHasScale(hGlobalMatrix) != 0) {
+                        MAT_fn_vGetScale(hGlobalMatrix, &stScale);
+                        _p_stReturnVector->xX = stScale.xX * _p_stReturnVector->xX;
+                        _p_stReturnVector->xY = stScale.xY * _p_stReturnVector->xY;
+                        _p_stReturnVector->xZ = stScale.xZ * _p_stReturnVector->xZ;
+                    }
+                }
+                break;
             }
-            break;
         }
     }
     if (!bFoundOne) {
-        for (hChannel = ((tdst3dData_*)_hCharacter->hLinkedObject.p_stCharacter->h_3dData)->hFirstActiveChannel; hChannel != NULL; hChannel = hChannel->p_stNextActiveChannel) {
+        hChannel = ((tdst3dData_*)_hCharacter->hLinkedObject.p_stCharacter->h_3dData)->hFirstActiveChannel;
+        while (hChannel) {
             hModule = hChannel->hSupObject;
-            if (hModule != NULL && (hModule->ulTypeOfLinkedObject & 0x18) && !(hModule->ulFlags & 2)) {
+            if (hModule && (hModule->ulTypeOfLinkedObject & 0x18) && !(hModule->ulFlags & 2)) {
                 hPhysicalCollideSet = PO_fn_hGetCollideSet(hModule->hLinkedObject.p_stPhysicalObject);
                 switch (_ucZoneType) {
                 case 2:
@@ -1506,15 +1538,16 @@ void fn_vInternGetZDxCenter(HIE_tdstSuperObject_* _hCharacter, unsigned short _x
                     hGeoObj = NULL;
                     break;
                 }
-                if (hGeoObj != NULL && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask) != NULL && fn_vGetZoneCenter(hGeoObj, _p_stReturnVector)) {
-                    MAT_fn_vApplyOnVertex(_p_stReturnVector, hModule->hGlobalMatrix, _p_stReturnVector);
+                if (hGeoObj && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask) && ((bFoundOne = fn_vGetZoneCenter(hGeoObj, _p_stReturnVector)) != 0)) {
+                    MAT_fn_vApplyOnVertexZdx(_p_stReturnVector, hModule->hGlobalMatrix, _p_stReturnVector);
                     if (!_bInGlobalCoordinates) {
                         MAT_fn_vInvert(&stGlobToPerso, _hCharacter->hGlobalMatrix);
-                        MAT_fn_vApplyOnVertex(_p_stReturnVector, &stGlobToPerso, _p_stReturnVector);
+                        MAT_fn_vApplyOnVertexZdx(_p_stReturnVector, &stGlobToPerso, _p_stReturnVector);
                     }
-                    return;
+                    break;
                 }
             }
+            hChannel = hChannel->p_stNextActiveChannel;
         }
     }
 }
@@ -1541,6 +1574,42 @@ void fn_vInitRecherchePerso(void)
 void fn_vSetCharacterMaskedForResearch(HIE_tdstSuperObject_* hCharacter)
 {
     g_hCharacterMaskedForResearch = hCharacter;
+}
+
+inline SECT_tdstListOfSOCharacters_* SECT_fn_hGetFirstCharListInSectorCPS(HIE_tdstSuperObject_* _hSector) { return *(SECT_tdstListOfSOCharacters_**)_hSector->hLinkedObject.p_stSector; }
+inline SECT_tdstListOfSOCharacters_* SECT_fn_hGetNextCharListInSectorCPS(SECT_tdstListOfSOCharacters_* h) { return h->hNextBrotherDyn; }
+inline HIE_tdstSuperObject_* SECT_GetCharacterInListCPS(SECT_tdstListOfSOCharacters_* h) { return h->hPointerOfCharacter; }
+inline void POS_fn_vGetTranslationVectorCPS(MAT_tdstTransformation_* h, MTH3D_tdstVector_* v)
+{
+    *(unsigned int*)&v->xX = *(unsigned int*)&h->stTransformMatrix.stCol_3.xX;
+    *(unsigned int*)&v->xY = *(unsigned int*)&h->stTransformMatrix.stCol_3.xY;
+    *(unsigned int*)&v->xZ = *(unsigned int*)&h->stTransformMatrix.stCol_3.xZ;
+}
+inline void MAT_fn_vApplyOnVertexCPS(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
+{
+    MTH4D_tdstVector_ Vtmp;
+    MTH4D_tdstVector_* p_stVtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
+
+    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+asm { .set noreorder }
+    asm {
+        lqc2 vf1, 0x0(p_stVtmp)
+        lqc2 vf2, 0x0(p_stMatrix)
+        lqc2 vf3, 0x10(p_stMatrix)
+        lqc2 vf4, 0x20(p_stMatrix)
+        lqc2 vf5, 0x30(p_stMatrix)
+        vmulax.xyzw ACC, vf2, vf1x
+        vmadday.xyzw ACC, vf3, vf1y
+        vmaddaz.xyzw ACC, vf4, vf1z
+        vmaddw.xyzw vf6, vf5, vf0w
+        nop
+        nop
+        sqc2 vf6, 0x0(p_stVtmp)
+    }
+asm { .set reorder }
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 985–1198 */
@@ -1626,23 +1695,24 @@ void fn_vSetCharacterMaskedForResearch(HIE_tdstSuperObject_* hCharacter)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloserSO, float* _p_xBestDist, float* _p_xPrevWeight, HIE_tdstSuperObject_* _hMe, MTH3D_tdstVector_* _p_stMyVector, MTH3D_tdstVector_* _p_stActorSighting, MAT_tdstTransformation_* _p_stGlobToPerso, HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, unsigned int _ulUnused, float _xXWeight, float _x2DWeight, float _x3DWeight, float _xCosXoY, float _xCosYoZ, tdstFamilyList_* _hFamily, tdeFuncId_ _eFuncId)
+HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloserSO, float* _p_xBestDist, float* _p_xPrevWeight, HIE_tdstSuperObject_* _hMe, MTH3D_tdstVector_* _p_stMyVector, MTH3D_tdstVector_* _p_stActorSighting, MAT_tdstTransformation_* _p_stGlobToPerso, HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, unsigned short _xMask, float _xXWeight, float _x2DWeight, float _x3DWeight, float _xCosXoY, float _xCosYoZ, tdstFamilyList_* _hFamily, tdeFuncId_ _eFuncId)
 {
-    float xXYZ;
-    float xXY;
-    float nX;
-    float xWeight;
-    float xZ;
-    float xY;
-    float xX;
-    MTH3D_tdstVector_ stTargetPosition;
-    float xNorm;
-    unsigned int ulStCustomBits;
-    unsigned int bFoV;
-    unsigned int GetCBitFromAI;
-    tdstStandardGame_* hStdGame;
-    MTH3D_tdstVector_ stVector;
     SECT_tdstListOfSOCharacters_* hCharacterElement;
+    HIE_tdstSuperObject_* hCharacterSO;
+    MTH3D_tdstVector_ stVector;
+    tdstStandardGame_* hStdGame;
+    unsigned int GetCBitFromAI;
+    unsigned int bFoV;
+    unsigned int ulStCustomBits;
+    float xNorm;
+    MTH3D_tdstVector_ stTargetPosition;
+    float xX;
+    float xY;
+    float xZ;
+    float xWeight;
+    float nX;
+    float xXY;
+    float xXYZ;
     switch (_eFuncId) {
     case 150:
     case 154:
@@ -1657,60 +1727,71 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
         GetCBitFromAI = 0;
         break;
     }
-    bFoV = 1;
-    if ((unsigned int)(_eFuncId - 153) < 7 || _eFuncId == 160) {
+    if (_eFuncId == 153 || _eFuncId == 154 || _eFuncId == 155 || _eFuncId == 156
+        || _eFuncId == 157 || _eFuncId == 158 || _eFuncId == 159 || _eFuncId == 160) {
+        bFoV = 1;
     } else {
         bFoV = 0;
     }
-    for (hCharacterElement = *(SECT_tdstListOfSOCharacters_**)_hSector->hLinkedObject.p_stSector; hCharacterElement != NULL; hCharacterElement = hCharacterElement->hNextBrotherDyn) {
-        HIE_tdstSuperObject_* hChar = hCharacterElement->hPointerOfCharacter;
-        if (hChar != _hMe
-            && (_hFamily == NULL || _hFamily == ((tdst3dData_*)hChar->hLinkedObject.p_stCharacter->h_3dData)->h_Family)
-            && g_hCharacterMaskedForResearch != hChar) {
-            hStdGame = hChar->hLinkedObject.p_stCharacter->h_StandardGame;
+    for (hCharacterElement = SECT_fn_hGetFirstCharListInSectorCPS(_hSector); hCharacterElement; hCharacterElement = SECT_fn_hGetNextCharListInSectorCPS(hCharacterElement)) {
+        hCharacterSO = SECT_GetCharacterInListCPS(hCharacterElement);
+        if (hCharacterSO != _hMe
+            && (_hFamily == NULL || _hFamily == ((tdst3dData_*)hCharacterSO->hLinkedObject.p_stCharacter->h_3dData)->h_Family)
+            && g_hCharacterMaskedForResearch != hCharacterSO) {
+            hStdGame = hCharacterSO->hLinkedObject.p_stCharacter->h_StandardGame;
             ulStCustomBits = 0;
             if (hStdGame != NULL) {
-                ulStCustomBits = GetCBitFromAI ? hStdGame->ulAICustomBits : hStdGame->ulCustomBits;
+                if (GetCBitFromAI) {
+                    ulStCustomBits = hStdGame->ulAICustomBits;
+                } else {
+                    ulStCustomBits = hStdGame->ulCustomBits;
+                }
             }
             if (hStdGame != NULL && !fn_ucIsMaskedMiscFlag(hStdGame) && (_ulFilterCustomBits & ulStCustomBits) == _ulFilterCustomBits) {
-                *(unsigned int*)&stTargetPosition.xX = *(unsigned int*)&hChar->hGlobalMatrix->stTransformMatrix.stCol_3.xX; *(unsigned int*)&stTargetPosition.xY = *(unsigned int*)&hChar->hGlobalMatrix->stTransformMatrix.stCol_3.xY; *(unsigned int*)&stTargetPosition.xZ = *(unsigned int*)&hChar->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
+                POS_fn_vGetTranslationVectorCPS(hCharacterSO->hGlobalMatrix, &stVector);
                 if (_eFuncId == 149 || _eFuncId == 150) {
-                    xNorm = MTH_xSqrt(MTH_xSqr3(stTargetPosition.xX - _p_stMyVector->xX, stTargetPosition.xY - _p_stMyVector->xY, stTargetPosition.xZ - _p_stMyVector->xZ));
+                    xNorm = MTH_xSqrt(MTH_xSqr3((&stVector.xX)[0] - _p_stMyVector->xX, (&stVector.xX)[1] - _p_stMyVector->xY, (&stVector.xX)[2] - _p_stMyVector->xZ));
                     if (xNorm < *_p_xBestDist && (xNorm > g_DistanceActMin || MTH_xAbs(g_DistanceActMin) < 0.001f) && (xNorm < g_DistanceActMax || MTH_xAbs(g_DistanceActMax) < 0.001f)) {
-                        _hCloserSO = hChar;
+                        _hCloserSO = hCharacterSO;
                         *_p_xBestDist = xNorm;
                     }
                 } else if (bFoV) {
-                    MTH3D_M_vSubVector(&stTargetPosition, _p_stMyVector, &stTargetPosition);
-                    xNorm = MTH_xSqrt(MTH_xSqr3(stTargetPosition.xX, stTargetPosition.xY, stTargetPosition.xZ));
+                    MTH3D_M_vSubVector(&stVector, _p_stMyVector, &stVector);
+                    xNorm = MTH_xSqrt(MTH_xSqr3(stVector.xX, stVector.xY, stVector.xZ));
                     if (xNorm != 0.0f) {
-                        MTH3D_M_vMulScalar(&stTargetPosition, &stTargetPosition, 1.0f / xNorm);
+                        MTH3D_M_vMulScalar(&stVector, &stVector, 1.0f / xNorm);
                     }
-                    if (MTH_xDotProduct(_p_stActorSighting, &stTargetPosition) > 0.5f) {
-                        xNorm = MTH_xSqrt(MTH_xSqr3(stTargetPosition.xX - _p_stMyVector->xX, stTargetPosition.xY - _p_stMyVector->xY, stTargetPosition.xZ - _p_stMyVector->xZ));
+                    if (MTH_xDotProduct(_p_stActorSighting, &stVector) > 0.5f) {
+                        xNorm = MTH_xSqrt(MTH_xSqr3(stVector.xX - _p_stMyVector->xX, stVector.xY - _p_stMyVector->xY, stVector.xZ - _p_stMyVector->xZ));
                         if (xNorm < *_p_xBestDist && (xNorm > g_DistanceActMin || MTH_xAbs(g_DistanceActMin) < 0.001f) && (xNorm < g_DistanceActMax || MTH_xAbs(g_DistanceActMax) < 0.001f)) {
-                            _hCloserSO = hChar;
+                            _hCloserSO = hCharacterSO;
                             *_p_xBestDist = xNorm;
                         }
                     }
                 } else {
-                    MAT_fn_vApplyOnVertex(&stVector, _p_stGlobToPerso, &stTargetPosition);
-                    xX = stVector.xX;
-                    xY = stVector.xY;
-                    xZ = stVector.xZ;
-                    stVector.xZ = 0.0f;
-                    xXY = MTH_xSqrt(MTH_xSqr3(stVector.xX, stVector.xY, stVector.xZ));
-                    stVector.xZ = xZ;
-                    stVector.xX = 0.0f;
-                    nX = MTH_xSqrt(MTH_xSqr3(stVector.xX, stVector.xY, stVector.xZ));
-                    stVector.xX = xX;
+                    MAT_fn_vApplyOnVertexCPS(&stTargetPosition, _p_stGlobToPerso, &stVector);
+                    xX = stTargetPosition.xX;
+                    xY = stTargetPosition.xY;
+                    xZ = stTargetPosition.xZ;
+                    stTargetPosition.xZ = 0.0f;
+                    xXY = MTH_xSqrt(MTH_xSqr3(stTargetPosition.xX, stTargetPosition.xY, stTargetPosition.xZ));
+                    stTargetPosition.xZ = xZ;
+                    stTargetPosition.xX = 0.0f;
+                    nX = MTH_xSqrt(MTH_xSqr3(stTargetPosition.xX, stTargetPosition.xY, stTargetPosition.xZ));
+                    stTargetPosition.xX = xX;
                     if (-xY > _xCosXoY * xXY && -xY > _xCosYoZ * nX) {
-                        xXYZ = MTH_xSqrt(MTH_xSqr3(stVector.xX, stVector.xY, stVector.xZ));
-                        xWeight = _xXWeight / MTH_M_xMax(MTH_xAbs(xX), 1.0f)
-                                + _x2DWeight / MTH_M_xMax(MTH_xSqrt(MTH_xSqr2(xX, xY)), 1.0f)
-                                + _x3DWeight / MTH_M_xMax(xXYZ, 1.0f);
+                        xXYZ = MTH_xSqrt(MTH_xSqr3(stTargetPosition.xX, stTargetPosition.xY, stTargetPosition.xZ));
+                        nX = MTH_xAbs(xX);
+                        if (nX < 1.0f) nX = 1.0f;
+                        xWeight = _xXWeight / nX;
+                        xXY = MTH_xSqrt(xX * xX + xY * xY);
+                        if (xXY < 1.0f) xXY = 1.0f;
+                        xWeight += _x2DWeight / xXY;
+                        xX = xXYZ;
+                        if (xX < 1.0f) xX = 1.0f;
+                        xWeight += _x3DWeight / xX;
                         if (xWeight > *_p_xPrevWeight && (xXYZ > g_DistanceActMin || MTH_xAbs(g_DistanceActMin) < 0.001f) && (xXYZ < g_DistanceActMax || MTH_xAbs(g_DistanceActMax) < 0.001f)) {
-                            _hCloserSO = hChar;
+                            _hCloserSO = hCharacterSO;
                             *_p_xPrevWeight = xWeight;
                         }
                     }
@@ -1721,6 +1802,36 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
     return _hCloserSO;
 }
 
+/* fn_p_stCode4PersoLePlusProche: the retail copies the 96-byte transformation
+ * blockwise (6 lq/sq, as a C unit does; C++ copies it member by member), copies
+ * the null-norm fallback vector with ld/lwc1 from memory, and passes the
+ * R2-style GMT_tdxMask (unsigned short) xMask as the callee's unnamed
+ * stack argument. */
+struct tdstMatBlock_ { MTH4D_tdstVector_ a[6]; };
+#pragma pack(push,4)
+struct C4P_tdstRawVector_ { unsigned long long ulXY; float xZ; };
+#pragma pack(pop)
+inline float C4P_xDotProduct(MTH3D_tdstVector_* left, MTH3D_tdstVector_* right)
+{
+    float lz, rz, ry, ly, rx, lx;
+    rx = right->xX; lx = left->xX;
+    ry = right->xY; ly = left->xY;
+    lz = left->xZ; rz = right->xZ;
+    float dot;
+    asm { mula.s lx, rx }
+    asm { madda.s ly, ry }
+    asm { madd.s dot, lz, rz }
+    return dot;
+}
+inline void C4P_vCopyVector(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pSrc)
+{
+    C4P_tdstRawVector_* _pS = (C4P_tdstRawVector_*)_pSrc;
+    C4P_tdstRawVector_* _pD = (C4P_tdstRawVector_*)_pDst;
+    unsigned long long _ulXY = ((volatile C4P_tdstRawVector_*)_pS)->ulXY;
+    float _xZ = _pS->xZ;
+    _pD->ulXY = _ulXY;
+    _pD->xZ = _xZ;
+}
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 1201–1420 */
 /* addr: 0x0021e670  size: 1880 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1828,111 +1939,79 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
  */
 tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    MTH3D_tdstVector_ stOffSet;
-    float xNorm;
-    MAT_tdstTransformation_ stGlobPerso;
-    MTH3D_tdstVector_ vK;
-    MTH3D_tdstVector_ vJ;
-    MTH3D_tdstVector_ vI;
-    HIE_tdstSuperObject_* hNewSuperObjPerso;
-    int i;
-    tdeFuncId_ eFuncId;
-    tdstFamilyList_* hFamily;
-    float xCosYoZ;
-    float xCosXoY;
-    unsigned short xMask;
-    MTH3D_tdstVector_ stActorSighting;
-    float xPrevWeight;
-    float x3DWeight;
-    float x2DWeight;
-    float xXWeight;
-    unsigned int ulCustomBitValue;
-    float xBestDist;
-    MAT_tdstTransformation_ stGlobToPerso;
-    MTH3D_tdstVector_ stMyVector;
-    SECT_tdstListOfSOSectorsInGraphicInteraction_* hGraphicElement;
-    HIE_tdstSuperObject_* hCloserSO;
-    HIE_tdstSuperObject_* hCurrentSectorPerso;
     tdstGetSetParam_ stParam;
-    unsigned int bWeighted;
-    xBestDist = 3.402822e38f;
-    xPrevWeight = -1.701411e38f;
-    hFamily = NULL;
-    bWeighted = 0;
-    xXWeight = 0.0f;
-    x2DWeight = 0.0f;
-    x3DWeight = 0.0f;
-    xCosXoY = 0.8944f;
-    xCosYoZ = 0.8944f;
-    eFuncId = *((tdeFuncId_*)p_stTree - 2);
+    HIE_tdstSuperObject_* hCurrentSectorPerso;
+    HIE_tdstSuperObject_* hCloserSO = NULL;
+    SECT_tdstListOfSOSectorsInGraphicInteraction_* hGraphicElement;
+    MTH3D_tdstVector_ stMyVector;
+    MAT_tdstTransformation_ stGlobToPerso;
+    float xBestDist = 3.402822e38f;
+    unsigned int ulCustomBitValue;
+    float xXWeight = 0.0f, x2DWeight = 0.0f, x3DWeight = 0.0f;
+    float xPrevWeight = -1.701411e38f;
+    MTH3D_tdstVector_ stActorSighting, stDirection;
+    unsigned short xMask = 0;
+    float xCosXoY = 0.8944f, xCosYoZ = 0.8944f;
+    tdstFamilyList_* hFamily = NULL;
+    tdeFuncId_ eFuncId = *((tdeFuncId_*)p_stTree - 2);
+    int i;
+    HIE_tdstSuperObject_* hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    if (stParam.eType == 8) {
-        ulCustomBitValue = MTH_M_xRealToLong(stParam.uParam.xValue);
-    } else {
-        ulCustomBitValue = stParam.uParam.lValue;
-    }
+    ulCustomBitValue = stParam.eType == 8 ? MTH_M_xRealToLong(stParam.uParam.xValue) : stParam.uParam.lValue;
     switch (eFuncId) {
     case 162:
     case 163:
     case 164:
     case 165:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (stParam.eType == 8) {
-            xXWeight = stParam.uParam.xValue;
-        } else {
-            xXWeight = (float)stParam.uParam.lValue;
-        }
+        xXWeight = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (stParam.eType == 8) {
-            x2DWeight = stParam.uParam.xValue;
-        } else {
-            x2DWeight = (float)stParam.uParam.lValue;
-        }
+        x2DWeight = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (stParam.eType == 8) {
-            x3DWeight = stParam.uParam.xValue;
-        } else {
-            x3DWeight = (float)stParam.uParam.lValue;
-        }
+        x3DWeight = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_tdstVector_ stDirection = stParam.uParam.stVectorValue;
-        bWeighted = 1;
+        C4P_vCopyVector(&stDirection, &stParam.uParam.stVectorValue);
+        xMask = 1;
         if (eFuncId == 164 || eFuncId == 165) {
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            if (stParam.eType == 8) {
-                xCosXoY = stParam.uParam.xValue;
-            } else {
-                xCosXoY = (float)stParam.uParam.lValue;
-            }
+            xCosXoY = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
             xCosXoY = cosf(0.017453292f * xCosXoY);
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            if (stParam.eType == 8) {
-                xCosYoZ = stParam.uParam.xValue;
-            } else {
-                xCosYoZ = (float)stParam.uParam.lValue;
-            }
+            xCosYoZ = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
             xCosYoZ = cosf(0.017453292f * xCosYoZ);
         }
-        stGlobPerso = *hNewSuperObjPerso->hGlobalMatrix;
-        if (stDirection.xX != 0.0f || stDirection.xY != 0.0f || stDirection.xZ != 0.0f) {
-            MAT_fn_vGetRotationVectors(&stGlobPerso, &vI, &vJ, &vK);
-            MTH3D_M_vNegVector(&stDirection, &stDirection);
-            MTH3D_M_vNormalizeVector(&vJ, &stDirection);
-            if (MTH_xAbs(MTH_xDotProduct(&vJ, &vK) - 1.0f) < 0.002f) {
-                MTH3D_M_vCrossProductVector(&vK, &vI, &vJ);
-                MTH3D_M_vCrossProductVector(&vI, &vJ, &vK);
-            } else {
-                MTH3D_M_vCrossProductVector(&vI, &vJ, &vK);
-                MTH3D_M_vCrossProductVector(&vK, &vI, &vJ);
+        {
+            MTH3D_tdstVector_ vI, vJ, vK;
+            MAT_tdstTransformation_ stGlobPerso;
+            float xNorm;
+            *(tdstMatBlock_*)&stGlobPerso = *(tdstMatBlock_*)hNewSuperObjPerso->hGlobalMatrix;
+            if (!(stDirection.xX == 0.0f && stDirection.xY == 0.0f && stDirection.xZ == 0.0f)) {
+                MAT_fn_vGetRotationVectors(&stGlobPerso, &vI, &vJ, &vK);
+                MTH3D_M_vNegVector(&stDirection, &stDirection);
+                {
+                    xNorm = MTH_xSqrt(MTH_xSqr3(stDirection.xX, stDirection.xY, stDirection.xZ));
+                    if (xNorm != 0.0f) {
+                        MTH3D_M_vMulScalar(&vJ, &stDirection, 1.0f / xNorm);
+                    } else {
+                        C4P_vCopyVector(&vJ, &stDirection);
+                    }
+                }
+                if (MTH_xAbs(C4P_xDotProduct(&vJ, &vK) - 1.0f) < 0.002f) {
+                    MTH3D_M_vCrossProductVector(&vK, &vI, &vJ);
+                    MTH3D_M_vCrossProductVector(&vI, &vJ, &vK);
+                } else {
+                    MTH3D_M_vCrossProductVector(&vI, &vJ, &vK);
+                    MTH3D_M_vCrossProductVector(&vK, &vI, &vJ);
+                }
+                MAT_fn_vSetRotationVectors(&stGlobPerso, &vI, &vJ, &vK);
             }
-            MAT_fn_vSetRotationVectors(&stGlobPerso, &vI, &vJ, &vK);
+            MAT_fn_vInvertRotation(&stGlobToPerso, &stGlobPerso);
         }
-        MAT_fn_vInvertRotation(&stGlobToPerso, &stGlobPerso);
         break;
     case 149:
     case 150:
-        stMyVector = *(MTH3D_tdstVector_*)&hNewSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
+        POS_fn_vGetTranslationVectorCPS(hNewSuperObjPerso->hGlobalMatrix, &stMyVector);
         break;
     case 155:
     case 156:
@@ -1946,11 +2025,13 @@ tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperO
     case 158:
         {
             MAT_tdstTransformation_* hMatrix = hNewSuperObjPerso->hGlobalMatrix;
-            stMyVector = *(MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3;
+            ((unsigned int*)&stMyVector)[0] = ((unsigned int*)&hMatrix->stTransformMatrix.stCol_3)[0];
+            ((unsigned int*)&stMyVector)[1] = ((unsigned int*)&hMatrix->stTransformMatrix.stCol_3)[1];
+            ((unsigned int*)&stMyVector)[2] = ((unsigned int*)&hMatrix->stTransformMatrix.stCol_3)[2];
             MAT_fn_vGetRotationVectorBaseJ(hMatrix, &stActorSighting);
-            if (eFuncId == 157 || eFuncId == 158 || eFuncId == 159 || eFuncId == 160) {
+            if (eFuncId == 159 || eFuncId == 160 || eFuncId == 157 || eFuncId == 158) {
                 p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-                stOffSet = stParam.uParam.stVectorValue;
+                MTH3D_tdstVector_ stOffSet = stParam.uParam.stVectorValue;
                 MAT_fn_vApplyOnVector(&stOffSet, hMatrix, &stOffSet);
                 MTH3D_M_vAddVector(&stMyVector, &stMyVector, &stOffSet);
             }
@@ -1961,12 +2042,9 @@ tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperO
         return p_stTree;
     }
     hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_SectInfo);
-    hCloserSO = fn_hGetClosestPersoInSector(NULL, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector, &stActorSighting, &stGlobToPerso, hCurrentSectorPerso, ulCustomBitValue, bWeighted, xXWeight, x2DWeight, x3DWeight, xCosXoY, xCosYoZ, hFamily, eFuncId);
-    {
-        LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt* p_stList = &((SECT_tdstSectorGraphicHead_*)hCurrentSectorPerso->hLinkedObject.p_stSector)->stListOfSectorsInGraphicInteraction;
-        for (i = 0, hGraphicElement = p_stList->hFirstElementOpt; i < p_stList->lNumberOfElementsOpt; i++, hGraphicElement++) {
-            hCloserSO = fn_hGetClosestPersoInSector(hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector, &stActorSighting, &stGlobToPerso, hGraphicElement->hPointerOfSectorSO, ulCustomBitValue, bWeighted, xXWeight, x2DWeight, x3DWeight, xCosXoY, xCosYoZ, hFamily, eFuncId);
-        }
+    hCloserSO = fn_hGetClosestPersoInSector(hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector, &stActorSighting, &stGlobToPerso, hCurrentSectorPerso, ulCustomBitValue, xMask, xXWeight, x2DWeight, x3DWeight, xCosXoY, xCosYoZ, hFamily, eFuncId);
+    for (i = ((SECT_tdstSectorGraphicHead_*)hCurrentSectorPerso->hLinkedObject.p_stSector)->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt, hGraphicElement = ((SECT_tdstSectorGraphicHead_*)hCurrentSectorPerso->hLinkedObject.p_stSector)->stListOfSectorsInGraphicInteraction.hFirstElementOpt; i > 0; hGraphicElement++, i--) {
+        hCloserSO = fn_hGetClosestPersoInSector(hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector, &stActorSighting, &stGlobToPerso, hGraphicElement->hPointerOfSectorSO, ulCustomBitValue, xMask, xXWeight, x2DWeight, x3DWeight, xCosXoY, xCosYoZ, hFamily, eFuncId);
     }
     p_stValue->uParam.pValue = (hCloserSO == NULL ? NULL : (hCloserSO->ulTypeOfLinkedObject != 2 ? NULL : hCloserSO->hLinkedObject.p_stCharacter));
     p_stValue->eType = (tdeVariableType_)11;
@@ -2624,6 +2702,11 @@ tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
+inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* _p_stV)
+{
+    return MTH_xSqrt(MTH_xSqr3(_p_stV->xX, _p_stV->xY, _p_stV->xZ));
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 2046–2454 */
 /* addr: 0x0021d090  size: 2460 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2833,11 +2916,7 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         *(tduGetSetParam_*)&stConeDir = p_stValue->uParam;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        if (p_stValue->eType == 8) {
-            xAngle = p_stValue->uParam.xValue;
-        } else {
-            xAngle = (float)p_stValue->uParam.lValue;
-        }
+        xAngle = p_stValue->eType == 8 ? p_stValue->uParam.xValue : (float)p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lTypeOfWPToTest = p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
@@ -2917,7 +2996,7 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
                             float xNorm;
                             float xDot;
                             MTH3D_M_vSubVector(&stTempVector, &stCurrentWPVector, &stConeTop);
-                            xNorm = MTH_xSqrt(MTH_xSqr3(stTempVector.xX, stTempVector.xY, stTempVector.xZ));
+                            xNorm = MTH3D_M_xNormVector(&stTempVector);
                             xDot = MTH_xDot3(stTempVector.xX, stConeDir.xX, stTempVector.xY, stConeDir.xY, stTempVector.xZ, stConeDir.xZ);
                             if (xNorm > 1.0e-5f) {
                                 if (xDot > MTH_xSqrt(MTH_xSqr3(stConeDir.xX, stConeDir.xY, stConeDir.xZ)) * (xNorm * cosf(0.017453292f * xAngle))) {
@@ -3098,7 +3177,6 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
     WP_tdstWayPoint_* hFoundFirstWayPoint;
     int lWeightToTest;
     WP_tdstGraphNode_* hCurrentNode;
-    WP_tdstArc_* hElement;
     int lWeightMin;
     WP_tdstListOfArc_* hListOfArc;
     WP_tdstGraph_* hGraph;
@@ -3106,6 +3184,7 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
     unsigned int ulCapaToTest;
     int lWeightMax;
     int lTypeOfWPToTest;
+    WP_tdstArc_* hElement;
     int lNbOfConnectedWP;
     int lWPTypeToAffect;
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
@@ -3146,14 +3225,14 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lWPTypeToAffect = *(unsigned char*)&p_stValue->uParam.lValue;
     }
-    hFoundFirstWayPoint = NULL;
+    param0 = NULL;
     for (hCurrentNode = hGraph->m_hListOfNode.hFirstElementDyn; hCurrentNode != NULL; hCurrentNode = hCurrentNode->hNextBrotherDyn) {
         if (hCurrentNode->m_hWayPoint == hFirstWayPoint) {
-            hFoundFirstWayPoint = hFirstWayPoint;
+            param0 = hFirstWayPoint;
             break;
         }
     }
-    if (hFoundFirstWayPoint != NULL) {
+    if (param0 != NULL) {
         hListOfArc = WPG_fn_hGetArcList(hCurrentNode);
     }
     switch (eFuncId) {
@@ -4129,31 +4208,32 @@ tdstNodeInterpret_* fn_p_stGetCPUCounter(HIE_tdstSuperObject_* p_SuperObjPerso, 
  */
 tdstNodeInterpret_* fn_p_stFunctTurnToPosition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    MAT_tdstTransformation_* p_stMatrix;
-    float xNorm;
-    unsigned int ulCurrentBits;
-    tdstDynam_* hDynam;
-    MAT_tdstTransformation_ stInvMatrix;
-    float xValue;
-    float xSin;
-    float xCos;
-    float xAngle;
-    MTH3D_tdstVector_ stZvect;
-    MTH3D_tdstVector_ stYvect;
-    MTH3D_tdstVector_ stXvect;
-    MTH3D_tdstVector_ stTemp;
-    HIE_tdstSuperObject_* hNewSuperObjPerso;
     tdstGetSetParam_ stParam;
+    HIE_tdstSuperObject_* hNewSuperObjPerso;
+    float xAngle;
+    float xCos;
+    float xSin;
+    float xValue;
+    MAT_tdstTransformation_ stInvMatrix;
+    tdstDynam_* hDynam;
+    unsigned int ulCurrentBits;
+    float xNorm;
+    MAT_tdstTransformation_* p_stMatrix;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(*((tdeFuncId_*)p_stTree - 2)), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stMatrix = hNewSuperObjPerso->hGlobalMatrix;
     MAT_fn_vInvertRotation(&stInvMatrix, p_stMatrix);
     hDynam = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     MTH3D_tdstVector_ stVect = stParam.uParam.stVectorValue;
+    MTH3D_tdstVector_ stTemp;
+    MTH3D_tdstVector_ stPosition;
+    MTH3D_tdstVector_ stXvect;
+    MTH3D_tdstVector_ stYvect;
+    MTH3D_tdstVector_ stZvect;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     xValue = 0.017453292f * stParam.uParam.xValue;
     stZvect.xX = 0.0f; stZvect.xY = 0.0f; stZvect.xZ = 1.0f;
-    MTH3D_tdstVector_ stPosition = *(MTH3D_tdstVector_*)&p_stMatrix->stTransformMatrix.stCol_3;
+    POS_fn_vGetTranslationVector(p_stMatrix, &stPosition);
     MTH3D_M_vSubVector(&stTemp, &stVect, &stPosition);
     MAT_fn_vApplyOnVector(&stTemp, &stInvMatrix, &stTemp);
     stTemp.xZ = 0.0f;
@@ -4161,15 +4241,19 @@ tdstNodeInterpret_* fn_p_stFunctTurnToPosition(HIE_tdstSuperObject_* p_SuperObjP
     if (xNorm != 0.0f) {
         MTH3D_M_vMulScalar(&stTemp, &stTemp, 1.0f / xNorm);
     }
-    xCos = MTH_xDot3(0.0f, stTemp.xX, -1.0f, stTemp.xY, 0.0f, stTemp.xZ);
+
+    MTH3D_tdstVector_ stDir;
+    stDir.xX = 0.0f; stDir.xY = -1.0f; stDir.xZ = 0.0f;
+    xCos = MTH_xDot3(stDir.xX, stTemp.xX, stDir.xY, stTemp.xY, stDir.xZ, stTemp.xZ);
     if (xCos > 1.0f) {
         xCos = 1.0f;
     } else if (xCos < -1.0f) {
         xCos = -1.0f;
     }
     xAngle = acosf(xCos);
-    if (MTH_xCross(0.0f, stTemp.xY, -1.0f, stTemp.xX) < 0.0f) {
-        xAngle = -xAngle;
+    if (stDir.xX * stTemp.xY - stDir.xY * stTemp.xX < 0.0f) {
+        /* retail keeps acosf's result in f22: the nested assignment reproduces it */
+        xAngle = (xAngle = -xAngle);
     }
     if (xAngle > xValue) {
         xAngle = xValue;

@@ -346,17 +346,16 @@ void AGO2_MEM_FreeFromHandle(unsigned int Handle)
     AGO2_MEM_HandleDescriptors_* pCurrentDescriptor;
     void* pBlock;
     void* pEnd;
-    unsigned int FreeZoneAfter;
     unsigned int FreeZoneBefore;
+    unsigned int FreeZoneAfter;
     unsigned int k;
 
     FreeZoneBefore = 1000;
     FreeZoneAfter = 1000;
-    for (HandleDescIndex = 0; HandleDescIndex < g_AGO2_MEM_NbOfAllocatedBlocs; HandleDescIndex++) {
-        if (g_AGO2_MEM_HandleDescriptors[HandleDescIndex].Handle == Handle) {
-            break;
-        }
-    }
+
+    HandleDescIndex = 0;
+    while ((HandleDescIndex < g_AGO2_MEM_NbOfAllocatedBlocs) && (g_AGO2_MEM_HandleDescriptors[HandleDescIndex].Handle != Handle)) HandleDescIndex++;
+
     if (HandleDescIndex == g_AGO2_MEM_NbOfAllocatedBlocs) {
         printf("HEHO !!! CA VA PAS LA TETE !!??\n\n");
         return;
@@ -364,22 +363,27 @@ void AGO2_MEM_FreeFromHandle(unsigned int Handle)
 
     pCurrentDescriptor = &g_AGO2_MEM_HandleDescriptors[HandleDescIndex];
     pBlock = (void*)pCurrentDescriptor->Pointer;
-    pEnd = (void*)(pCurrentDescriptor->Pointer + pCurrentDescriptor->Size);
+    pEnd = (void*)((char*)pBlock + pCurrentDescriptor->Size);
 
     for (k = 0; k < g_AGO2_MEM_NumberOfFreeZones; k++) {
-        if (g_AGO2_MEM_FreeZones[k].pStart == (int)pEnd) {
+        if ((void*)g_AGO2_MEM_FreeZones[k].pStart == pEnd) {
             FreeZoneAfter = k;
         }
-        else if (g_AGO2_MEM_FreeZones[k].pEnd == (int)pBlock) {
+        else if ((void*)g_AGO2_MEM_FreeZones[k].pEnd == pBlock) {
             FreeZoneBefore = k;
         }
     }
 
-    /* Freeing a block either merges the two free zones that touch it (one
-     * starting at the block end, one ending at the block start), extends the
-     * single touching zone, or appends a new zone when the block touches
-     * none.  1000 is the "not found" sentinel for both zone indices. */
-    if ((FreeZoneAfter != 1000) || (FreeZoneBefore != 1000)) {
+    if ((FreeZoneAfter == 1000) && (FreeZoneBefore == 1000)) {
+        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].pStart = (int)pBlock;
+        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].pEnd = (int)pEnd;
+        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].Size = pCurrentDescriptor->Size;
+        g_AGO2_MEM_NumberOfFreeZones++;
+        if (g_AGO2_MEM_NumberOfFreeZones == 1000) {
+            AGO2_MEM_Shrink();
+        }
+    }
+    else {
         if ((FreeZoneAfter != 1000) && (FreeZoneBefore != 1000)) {
             g_AGO2_MEM_FreeZones[FreeZoneBefore].pEnd = g_AGO2_MEM_FreeZones[FreeZoneAfter].pEnd;
             g_AGO2_MEM_FreeZones[FreeZoneBefore].Size = g_AGO2_MEM_FreeZones[FreeZoneBefore].pEnd - g_AGO2_MEM_FreeZones[FreeZoneBefore].pStart;
@@ -390,22 +394,15 @@ void AGO2_MEM_FreeFromHandle(unsigned int Handle)
             }
             g_AGO2_MEM_NumberOfFreeZones--;
         }
-        else if (FreeZoneAfter != 1000) {
-            g_AGO2_MEM_FreeZones[FreeZoneAfter].pStart = (int)pBlock;
-            g_AGO2_MEM_FreeZones[FreeZoneAfter].Size += pCurrentDescriptor->Size;
-        }
-        else if (FreeZoneBefore != 1000) {
-            g_AGO2_MEM_FreeZones[FreeZoneBefore].pEnd = (int)pEnd;
-            g_AGO2_MEM_FreeZones[FreeZoneBefore].Size += pCurrentDescriptor->Size;
-        }
-    }
-    else {
-        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].pStart = (int)pBlock;
-        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].pEnd = (int)pEnd;
-        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].Size = pCurrentDescriptor->Size;
-        g_AGO2_MEM_NumberOfFreeZones++;
-        if (g_AGO2_MEM_NumberOfFreeZones == 1000) {
-            AGO2_MEM_Shrink();
+        else {
+            if (FreeZoneAfter != 1000) {
+                g_AGO2_MEM_FreeZones[FreeZoneAfter].pStart = (int)pBlock;
+                g_AGO2_MEM_FreeZones[FreeZoneAfter].Size += pCurrentDescriptor->Size;
+            }
+            else {
+                g_AGO2_MEM_FreeZones[FreeZoneBefore].pEnd = (int)pEnd;
+                g_AGO2_MEM_FreeZones[FreeZoneBefore].Size += pCurrentDescriptor->Size;
+            }
         }
     }
 

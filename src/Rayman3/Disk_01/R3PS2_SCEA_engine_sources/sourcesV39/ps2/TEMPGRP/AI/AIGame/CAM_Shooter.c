@@ -4241,6 +4241,8 @@ tdstNodeInterpret_* fn_p_MarioMode(HIE_tdstSuperObject_* hCamera, tdstNodeInterp
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 tdstNodeInterpret_* fn_p_InitStrafeLockMode(HIE_tdstSuperObject_* hCamera, tdstNodeInterpret_* p_stTree)
 {
     CAM_Shooter_* pcs;
@@ -4251,6 +4253,7 @@ tdstNodeInterpret_* fn_p_InitStrafeLockMode(HIE_tdstSuperObject_* hCamera, tdstN
     pcs->iMode = 3;
     return p_stTree;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Shooter.c lines 296–303 */
 /* addr: 0x00249950  size: 124 bytes */
@@ -5542,7 +5545,12 @@ void fn_GetTheoreticalPosition_UsingRealPosition(MTH3D_tdstVector_* vTPosition, 
     vHorizon.xZ = 0.0f;
     fn_RotateVectorByAngle(&vHorizon, -1.5707964f, &vVectorZ.v);
 
-    MTH_VECTOR_NORM_TO(xNorm, vHorizon); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; vHorizon.xX = xNorm * vHorizon.xX; vHorizon.xY = xNorm * vHorizon.xY; vHorizon.xZ = xNorm * vHorizon.xZ; }
+    {
+        /* Block-scoped norm (absent from the debug local list): gives retail's FP register order. */
+        float xN2;
+        MTH_VECTOR_NORM_TO(xN2, vHorizon);
+        if (xN2 != 0.0f) { xN2 = 1.0f / xN2; vHorizon.xX = xN2 * vHorizon.xX; vHorizon.xY = xN2 * vHorizon.xY; vHorizon.xZ = xN2 * vHorizon.xZ; }
+    }
 
     fn_RotateVectorByAngle(&vDiff, pcs->bObstacleCollision ? pcs->xTheta_Imposed : pcs->xTheta_User, &vHorizon);
 
@@ -5607,6 +5615,19 @@ void fn_GetTheoreticalPosition_UsingRealPosition(MTH3D_tdstVector_* vTPosition, 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Squared-norm helper taking the components by value: with the statement-level
+   sqrt.s after it, the second component's norm reloads the just-stored x as
+   retail does (a macro or pointer helper forwards it from the register). */
+inline float CSH_xSqr3(float _x, float _y, float _z)
+{
+    float _s;
+    MTH_SQR3_TO(_s, _x, _y, _z);
+    return _s;
+}
+/* Function-scoped optimisation level 4 gives retail's FP register order for
+   the 0.6f / 0.0f constants and xFactor. */
+#pragma push
+#pragma optimization_level 4
 void fn_PutCameraAgainstWall(CAM_Shooter_* pcs, float xDistanceToTarget)
 {
     CSH_tduWordVector vRayCast;
@@ -5642,9 +5663,9 @@ void fn_PutCameraAgainstWall(CAM_Shooter_* pcs, float xDistanceToTarget)
         vRayCast.v.xZ = 0.0f;
         if (vRayCast.v.xX == 0.0f && vRayCast.v.xY == 0.0f && vRayCast.v.xZ == 0.0f)
             fn_GetPersoNegativeSighting(&vRayCast.v, pcs->pTargetActor);
-        MTH_VECTOR_NORM_TO(xSquared, vRayCast.v); vRayCast.v.xX = vRayCast.v.xX * (xTheoreticalDistance / xSquared);
-        MTH_VECTOR_NORM_TO(xSquared, vRayCast.v); vRayCast.v.xY = vRayCast.v.xY * (xTheoreticalDistance / xSquared);
-        MTH_VECTOR_NORM_TO(xSquared, vRayCast.v); vRayCast.v.xZ = vRayCast.v.xZ * (xTheoreticalDistance / xSquared);
+        xSquared = CSH_xSqr3(vRayCast.v.xX, vRayCast.v.xY, vRayCast.v.xZ); MTH_SQRT_TO(xSquared, xSquared); vRayCast.v.xX = vRayCast.v.xX * (xTheoreticalDistance / xSquared);
+        xSquared = CSH_xSqr3(vRayCast.v.xX, vRayCast.v.xY, vRayCast.v.xZ); MTH_SQRT_TO(xSquared, xSquared); vRayCast.v.xY = vRayCast.v.xY * (xTheoreticalDistance / xSquared);
+        xSquared = CSH_xSqr3(vRayCast.v.xX, vRayCast.v.xY, vRayCast.v.xZ); MTH_SQRT_TO(xSquared, xSquared); vRayCast.v.xZ = vRayCast.v.xZ * (xTheoreticalDistance / xSquared);
 
         vHorizon.i[0] = ((int*)&pcs->vRefAxis)[0];
         vHorizon.i[1] = ((int*)&pcs->vRefAxis)[1];
@@ -5659,7 +5680,7 @@ void fn_PutCameraAgainstWall(CAM_Shooter_* pcs, float xDistanceToTarget)
         else
         {
             xX = g_stCollideResultPoint.v.xX - pcs->vRayCastOrigin.xX; xY = g_stCollideResultPoint.v.xY - pcs->vRayCastOrigin.xY; xZ = g_stCollideResultPoint.v.xZ - pcs->vRayCastOrigin.xZ;
-            MTH_SQR3_TO(xSquared, xX, xY, xZ); MTH_SQRT_TO(xX, xSquared); pcs->xDistMax = xX - 0.6f;
+            { float xDist; MTH_SQR3_TO(xSquared, xX, xY, xZ); MTH_SQRT_TO(xDist, xSquared); pcs->xDistMax = xDist - 0.6f; }
             if (pcs->xDistMax < pcs->xDistMax_Default)
             {
                 pcs->bObstacleCollision = 1;
@@ -5671,6 +5692,8 @@ void fn_PutCameraAgainstWall(CAM_Shooter_* pcs, float xDistanceToTarget)
         }
     }
 }
+
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Shooter.c lines 2823–2840 */
 /* addr: 0x002464d0  size: 272 bytes */
@@ -6319,10 +6342,27 @@ inline void fn_InitBackMode(CAM_Shooter_* pcs)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline float CSH_xStrafeNorm3(float xX, float xY, float xZ)
+{
+    float xSqr;
+    float xNorm;
+    asm { mula.s xX, xX }
+    asm { madda.s xY, xY }
+    asm { madd.s xSqr, xZ, xZ }
+    asm { sqrt.s xNorm, xSqr }
+    return xNorm;
+}
+inline void CSH_vStrafeSub(MTH3D_tdstVector_* d, MTH3D_tdstVector_* a, MTH3D_tdstVector_* b)
+{
+    d->xX = a->xX - b->xX;
+    d->xY = a->xY - b->xY;
+    d->xZ = a->xZ - b->xZ;
+}
+#pragma push
+#pragma optimization_level 4
 inline void fn_InitStrafeLockMode(CAM_Shooter_* pcs)
 {
     float xNorm;
-    float xX;
     MTH3D_tdstVector_ vShiftPos;
     MTH3D_tdstVector_ vTemp1;
 
@@ -6362,24 +6402,15 @@ inline void fn_InitStrafeLockMode(CAM_Shooter_* pcs)
         pcs->pLockedActor = *(HIE_tdstSuperObject_ **)pcs->apExternDsgVarPerso[0];
         if (fn_bIsValidObject(pcs->pLockedActor))
         {
-            vTemp1.xX = pcs->pTargetActor_position->xX - pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3.xX;
-            vTemp1.xY = pcs->pTargetActor_position->xY - pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3.xY;
-            vTemp1.xZ = pcs->pTargetActor_position->xZ - pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
+            CSH_vStrafeSub(&vTemp1, pcs->pTargetActor_position, (MTH3D_tdstVector_*)&pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3);
             vTemp1.xZ = 0.0f;
-            xX = vTemp1.xX;
-            if (xX != 0.0f || vTemp1.xY != 0.0f || vTemp1.xZ != 0.0f)
+            if (vTemp1.xX != 0.0f || vTemp1.xY != 0.0f || vTemp1.xZ != 0.0f)
             {
-                {
-                    float xY = vTemp1.xY;
-                    float xZ = vTemp1.xZ;
-                    float xSq;
-                    MTH_SQR3_TO(xSq, xX, xY, xZ);
-                    MTH_SQRT_TO(xNorm, xSq);
-                }
+                xNorm = CSH_xStrafeNorm3(vTemp1.xX, vTemp1.xY, vTemp1.xZ);
                 if (xNorm != 0.0f)
                 {
                     xNorm = 1.0f / xNorm;
-                    pcs->vRefAxis.xX = xNorm * xX;
+                    pcs->vRefAxis.xX = xNorm * vTemp1.xX;
                     pcs->vRefAxis.xY = xNorm * vTemp1.xY;
                     pcs->vRefAxis.xZ = xNorm * vTemp1.xZ;
                 }
@@ -6398,6 +6429,7 @@ inline void fn_InitStrafeLockMode(CAM_Shooter_* pcs)
     pcs->xFastAlign_StartDistance = pcs->xDistMax;
     pcs->bFastAlign = 1;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Shooter.c lines 3662–3782 */
 /* addr: 0x00241ad0  size: 6128 bytes */

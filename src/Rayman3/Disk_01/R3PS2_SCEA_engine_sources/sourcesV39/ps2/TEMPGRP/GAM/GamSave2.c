@@ -3013,7 +3013,7 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
 asm {
-        li t0, 2
+        addiu t0, zero, 2
         ctc2 t0, vi7
         ctc2 zero, vi6
         lui t0, 0x7000
@@ -3043,7 +3043,7 @@ asm { .set reorder }
 
         if (ulIndex != p_stDeformation->d_stDeformationLinks[ulIndex2].wBorder1)
         {
-            SPR_M_ul(0x1000 + ulIndex * 4) = 0;
+            ((unsigned int*)0x70001000)[ulIndex] = 0;
             asm {
                 sync
               wait1:
@@ -3055,7 +3055,7 @@ asm { .set reorder }
                 nop
                 bnez t0, wait1
                 nop
-                li t0, 1
+                addiu t0, zero, 1
                 ctc2 t0, vi6
                 sync
             }
@@ -3108,18 +3108,18 @@ asm {
                 lqc2 vf19, 0x50(t0)
                 lqc2 vf20, 0x60(t0)
                 lqc2 vf21, 0x70(t0)
-                li t0, 1
+                addiu t0, zero, 1
                 ctc2 t0, vi6
             }
 asm { .set reorder }
-            SPR_M_ul(0x1000 + ulIndex * 4) = 0xFFFFFFFF;
+            ((unsigned int*)0x70001000)[ulIndex] = 0xFFFFFFFF;
             ulIndex2++;
         }
     }
     no_optim += pref2 + pref1 + pref3;
 
     for (; ulIndex < p_stDeformationSetInfo->ucNumberOfLinks; ulIndex++)
-        SPR_M_ul(0x1000 + ulIndex * 4) = 0;
+        ((unsigned int*)0x70001000)[ulIndex] = 0;
 
     asm {
       wait2:
@@ -3130,7 +3130,7 @@ asm { .set reorder }
         nop
         nop
         bnez t0, wait2
-        li t0, 2
+        addiu t0, zero, 2
         ctc2 t0, vi7
         ctc2 t0, vi6
     }
@@ -3191,7 +3191,7 @@ asm {
             lqc2 vf2, 0x10(t0)
             lqc2 vf15, 0x20(t0)
             sqc2 vf1, 0x30(t0)
-            li t0, 1
+            addiu t0, zero, 1
             ctc2 t0, vi6
         }
 asm { .set reorder }
@@ -3237,7 +3237,7 @@ asm { .set reorder }
     if (g_iArraySizes != 1)
     {
         asm {
-            li t0, 2
+            addiu t0, zero, 2
             ctc2 t0, vi7
             ctc2 t0, vi6
         }

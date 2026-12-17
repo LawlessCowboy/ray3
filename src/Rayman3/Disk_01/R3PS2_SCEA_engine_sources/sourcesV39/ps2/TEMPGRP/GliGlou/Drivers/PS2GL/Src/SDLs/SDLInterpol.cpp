@@ -623,7 +623,7 @@ extern "C" void GLI_vInterpolAllNormalMatrix(void)
                 }
                 else
                 {
-                    p->pCameraMatrix = ((tMatrix4x4**)(int)pCamMat)[p->bMirror];
+                    p->pCameraMatrix = pCamMat[p->bMirror];
                 }
                 VU1ReUpdateMatrice(p);
             }
@@ -679,7 +679,7 @@ extern "C" void GLI_vFinalUpdateAllNormalMatrix(void)
             }
             else
             {
-                p->pCameraMatrix = ((tMatrix4x4**)(int)pCamMat)[p->bMirror];
+                p->pCameraMatrix = pCamMat[p->bMirror];
             }
             VU1ReUpdateMatrice(p);
         }
