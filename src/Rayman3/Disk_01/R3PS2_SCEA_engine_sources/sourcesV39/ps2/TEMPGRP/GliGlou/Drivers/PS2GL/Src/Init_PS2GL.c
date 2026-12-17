@@ -2518,8 +2518,15 @@ static inline unsigned int TR_ulEndAfterStart(unsigned int ulEnd, unsigned int u
 
 static inline unsigned int TR_ulDelta(unsigned int ulEnd, unsigned int ulStart)
 {
-    if (ulEnd < ulStart) return ulEnd;
-    return ulEnd - ulStart;
+    if (ulEnd < ulStart)
+    {
+        return ulEnd;
+    }
+    else
+    {
+        ulEnd -= ulStart;
+    }
+    return ulEnd;
 }
 
 extern void PS2glBlendFunc(unsigned int sfactor, unsigned int dfactor);

@@ -96,7 +96,9 @@ inline void PS2_M_vCopyMatrix(float (*_src)[4][4], float (*_dst)[4][4])
 /* VU0 macro-mode matrix * vector multiply. */
 inline void PS2_M_vMulNegMatrix(float* pNeg, float* pDiff, float* pDst)
 {
-    asm volatile {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm volatile {
         lqc2 vf5, 0x0(pNeg)
         lqc2 vf1, 0x0(pDiff)
         lqc2 vf2, 0x10(pDiff)
@@ -111,6 +113,7 @@ inline void PS2_M_vMulNegMatrix(float* pNeg, float* pDiff, float* pDst)
         sqc2 vf3, 0x20(pDst)
         sqc2 vf4, 0x30(pDst)
     }
+asm { .set reorder }
 }
 
 unsigned int GLI_g_NumberOfPS2GLMatricesToInterpol;

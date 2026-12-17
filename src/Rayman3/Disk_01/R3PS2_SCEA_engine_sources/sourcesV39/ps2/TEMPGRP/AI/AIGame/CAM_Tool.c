@@ -3,6 +3,10 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+/* The whole unit builds at optimization_level 4: at level 3 a few functions
+ * (Cam_fn_xComputeProjectionRail, Cam_fn_vComputeMovingOnRail) only reach
+ * register-only EQUIVALENT, and all 20 functions match at level 4. */
+#pragma optimization_level 4
 
 /* R5900 accumulator multiply-add (mula.s/madda.s/madd.s), as in MECBhv.c. */
 #define MTH_SQR3_TO(_result, _x, _y, _z) \
@@ -3192,23 +3196,6 @@ inline void CAM_fn_vSetTranslationInline(MAT_tdstTransformation_* hMatrix, float
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 47–57 */
-/* addr: 0x0020b220  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 47
- *   +0x000c -> line 49
- *   +0x0010 -> line 50
- *   +0x0014 -> line 51
- *   +0x0018 -> line 49
- *   +0x0024 -> line 51
- *   +0x0030 -> line 52
- *   +0x0038 -> line 54
- *   +0x003c -> line 55
- *   +0x0040 -> line 54
- *   +0x004c -> line 56
- *   +0x0058 -> line 57
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 #pragma auto_inline reset
 #pragma auto_inline on
@@ -3235,29 +3222,6 @@ void CAM_memcpy(void* dest, void* src, int size)
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 74–98 */
-/* addr: 0x0020b140  size: 224 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 74
- *   +0x0004 -> line 75
- *   +0x0008 -> line 74
- *   +0x0020 -> line 75
- *   +0x0028 -> line 77
- *   +0x0030 -> line 78
- *   +0x0038 -> line 79
- *   +0x0048 -> line 81
- *   +0x0060 -> line 82
- *   +0x0068 -> line 85
- *   +0x0070 -> line 87
- *   +0x007c -> line 88
- *   +0x0088 -> line 89
- *   +0x0090 -> line 90
- *   +0x0098 -> line 93
- *   +0x00b0 -> line 94
- *   +0x00bc -> line 95
- *   +0x00c8 -> line 98
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void CAM_fn_vSetResetInternalFlag(tdstCineinfo_* _hCineInfo, unsigned short* _p_uwCurrentValue, unsigned short* _p_uwVisibilityValue, unsigned short* _p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag)
 {
@@ -3288,21 +3252,6 @@ void CAM_fn_vSetResetInternalFlag(tdstCineinfo_* _hCineInfo, unsigned short* _p_
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 106–129 */
-/* addr: 0x0020b070  size: 200 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 106
- *   +0x0014 -> line 109
- *   +0x001c -> line 114
- *   +0x003c -> line 115
- *   +0x0040 -> line 114
- *   +0x005c -> line 115
- *   +0x0094 -> line 120
- *   +0x009c -> line 126
- *   +0x00ac -> line 128
- *   +0x00b4 -> line 129
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void CAM_fn_vForceCameraPos(HIE_tdstSuperObject_* _hSuperObjCamera, MTH3D_tdstVector_* _p_stPosition)
 {
@@ -3323,26 +3272,6 @@ void CAM_fn_vForceCameraPos(HIE_tdstSuperObject_* _hSuperObjCamera, MTH3D_tdstVe
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 142–193 */
-/* addr: 0x0020af60  size: 268 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 142
- *   +0x0024 -> line 154
- *   +0x002c -> line 155
- *   +0x0038 -> line 156
- *   +0x0040 -> line 161
- *   +0x0044 -> line 167
- *   +0x0048 -> line 156
- *   +0x004c -> line 161
- *   +0x0064 -> line 166
- *   +0x0078 -> line 167
- *   +0x00a0 -> line 181
- *   +0x00b4 -> line 182
- *   +0x00c8 -> line 189
- *   +0x00e0 -> line 191
- *   +0x00ec -> line 193
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void CAM_fn_vForceCameraTgt(HIE_tdstSuperObject_* _hSuperObjCamera, MTH3D_tdstVector_* _p_stPosition, MTH3D_tdstVector_* _p_stRefAxisZ)
 {
@@ -3369,22 +3298,6 @@ void CAM_fn_vForceCameraTgt(HIE_tdstSuperObject_* _hSuperObjCamera, MTH3D_tdstVe
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 201–220 */
-/* addr: 0x0020aeb0  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 201
- *   +0x0004 -> line 206
- *   +0x0008 -> line 201
- *   +0x0010 -> line 206
- *   +0x0024 -> line 207
- *   +0x0060 -> line 209
- *   +0x0068 -> line 211
- *   +0x0080 -> line 213
- *   +0x008c -> line 216
- *   +0x0094 -> line 217
- *   +0x00a0 -> line 220
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 unsigned char CAM_fn_bPersoIsMoving(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* _p_stMove)
 {
@@ -3413,30 +3326,6 @@ unsigned char CAM_fn_bPersoIsMoving(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_td
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 228–259 */
-/* addr: 0x0020ae10  size: 160 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 228
- *   +0x0010 -> line 236
- *   +0x0018 -> line 237
- *   +0x001c -> line 239
- *   +0x0024 -> line 240
- *   +0x002c -> line 241
- *   +0x0034 -> line 242
- *   +0x003c -> line 243
- *   +0x0044 -> line 244
- *   +0x004c -> line 245
- *   +0x0050 -> line 246
- *   +0x0058 -> line 247
- *   +0x0060 -> line 249
- *   +0x0064 -> line 251
- *   +0x0078 -> line 253
- *   +0x0080 -> line 254
- *   +0x0084 -> line 255
- *   +0x008c -> line 258
- *   +0x0090 -> line 259
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 unsigned char CAM_fn_bPersoIsTurning(HIE_tdstSuperObject_* _h_SuperObjPerso, float* _p_xAngularSpeed)
 {
@@ -3472,27 +3361,6 @@ unsigned char CAM_fn_bPersoIsTurning(HIE_tdstSuperObject_* _h_SuperObjPerso, flo
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 267–293 */
-/* addr: 0x0020ad70  size: 148 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 267
- *   +0x000c -> line 277
- *   +0x0014 -> line 278
- *   +0x001c -> line 279
- *   +0x0024 -> line 280
- *   +0x002c -> line 281
- *   +0x0034 -> line 282
- *   +0x003c -> line 283
- *   +0x0040 -> line 284
- *   +0x0048 -> line 285
- *   +0x0050 -> line 288
- *   +0x0060 -> line 289
- *   +0x0068 -> line 291
- *   +0x006c -> line 292
- *   +0x0070 -> line 291
- *   +0x0084 -> line 293
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 unsigned char CAM_fn_bPersoOnFace(HIE_tdstSuperObject_* _h_SuperObjPerso, MTH3D_tdstVector_* _p_stNormal)
 {
@@ -3519,23 +3387,6 @@ unsigned char CAM_fn_bPersoOnFace(HIE_tdstSuperObject_* _h_SuperObjPerso, MTH3D_
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 301–319 */
-/* addr: 0x0020acf0  size: 120 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 301
- *   +0x0004 -> line 307
- *   +0x000c -> line 308
- *   +0x0014 -> line 309
- *   +0x001c -> line 310
- *   +0x0024 -> line 311
- *   +0x002c -> line 312
- *   +0x0034 -> line 313
- *   +0x003c -> line 314
- *   +0x0044 -> line 316
- *   +0x0064 -> line 318
- *   +0x006c -> line 319
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 HIE_tdstSuperObject_* CAM_fn_hGetFather(HIE_tdstSuperObject_* _h_SuperObjPerso)
 {
@@ -3558,16 +3409,6 @@ HIE_tdstSuperObject_* CAM_fn_hGetFather(HIE_tdstSuperObject_* _h_SuperObjPerso)
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 338–347 */
-/* addr: 0x0020ac60  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 338
- *   +0x003c -> line 341
- *   +0x0060 -> line 342
- *   +0x0068 -> line 345
- *   +0x0080 -> line 347
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void CAM_fn_vComputeProjection(MTH3D_tdstVector_* _p_sDestVector, MTH3D_tdstVector_* _p_sSrcVector, MTH3D_tdstVector_* _p_sNormVector)
 {
@@ -3630,27 +3471,6 @@ inline void MTH3D_M_vCrossProductVectorWithoutBuffer(MTH3D_tdstVector_* _p_stDes
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 360–389 */
-/* addr: 0x0020a9c0  size: 668 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 360
- *   +0x0008 -> line 367
- *   +0x008c -> line 368
- *   +0x0098 -> line 370
- *   +0x00c4 -> line 371
- *   +0x00d0 -> line 372
- *   +0x00e8 -> line 374
- *   +0x00f0 -> line 376
- *   +0x01a4 -> line 377
- *   +0x01e8 -> line 379
- *   +0x0248 -> line 383
- *   +0x0264 -> line 384
- *   +0x026c -> line 385
- *   +0x0284 -> line 386
- *   +0x0288 -> line 388
- *   +0x0290 -> line 389
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 float CAM_fn_xComputeRotation(MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVector_* _p_stSrcVector, MTH3D_tdstVector_* _p_stAxisVector)
 {
@@ -3685,15 +3505,6 @@ float CAM_fn_xComputeRotation(MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVect
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 409–416 */
-/* addr: 0x0020a970  size: 80 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 409
- *   +0x0024 -> line 410
- *   +0x0030 -> line 413
- *   +0x0048 -> line 416
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 unsigned char CAM_fn_bEqualVectorWithEpsilon(MTH3D_tdstVector_* _p_stVector1, MTH3D_tdstVector_* _p_stVector2, float _xEpsilon)
 {
@@ -3728,16 +3539,6 @@ inline void CAM_fn_vCheckValidityOfComputedAngles(MTH3D_tdstVector_* _p_stUnused
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 463–468 */
-/* addr: 0x0020a7e0  size: 400 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 463
- *   +0x0030 -> line 464
- *   +0x0040 -> line 465
- *   +0x0058 -> line 467
- *   +0x0170 -> line 468
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void CAM_fn_vComputeAnglesBetweenTwoVectors(MTH3D_tdstVector_* _p_stUnusedVector, MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdstVector_* _p_stDestVector, float* _p_xHorizontalAngle, float* _p_xVerticalAngle, MTH3D_tdstVector_* _p_stRefAxisZ)
 {
@@ -3749,16 +3550,6 @@ void CAM_fn_vComputeAnglesBetweenTwoVectors(MTH3D_tdstVector_* _p_stUnusedVector
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 477–483 */
-/* addr: 0x0020a780  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 477
- *   +0x0020 -> line 478
- *   +0x0030 -> line 479
- *   +0x0034 -> line 480
- *   +0x0058 -> line 483
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 float CAM_fn_xSetAngleInIntervalPiPi(float _xAngle)
 {
@@ -3777,15 +3568,6 @@ float CAM_fn_xSetAngleInIntervalPiPi(float _xAngle)
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 492–498 */
-/* addr: 0x0020a720  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 492
- *   +0x0018 -> line 493
- *   +0x002c -> line 495
- *   +0x0050 -> line 498
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 float CAM_fn_xSetAngleInInterval02Pi(float _xAngle)
 {
@@ -3800,23 +3582,6 @@ float CAM_fn_xSetAngleInInterval02Pi(float _xAngle)
 #pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 537–573 */
-/* addr: 0x0020a620  size: 256 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 537
- *   +0x0008 -> line 549
- *   +0x000c -> line 537
- *   +0x0024 -> line 547
- *   +0x0030 -> line 549
- *   +0x003c -> line 557
- *   +0x0050 -> line 564
- *   +0x008c -> line 569
- *   +0x00a0 -> line 570
- *   +0x00a8 -> line 571
- *   +0x00c0 -> line 572
- *   +0x00e4 -> line 573
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* _p_stAxis, MTH3D_tdstVector_* _p_stAxisZ)
 {
     CAMUV3 stFirstComplementaryAxis;
@@ -3860,31 +3625,9 @@ inline float CAM_M_xVectorGapProjZ(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_*
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 598–628 */
-/* addr: 0x0020a4e0  size: 312 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 598
- *   +0x0004 -> line 599
- *   +0x0008 -> line 598
- *   +0x000c -> line 599
- *   +0x0010 -> line 598
- *   +0x001c -> line 599
- *   +0x0020 -> line 598
- *   +0x0024 -> line 599
- *   +0x0030 -> line 598
- *   +0x003c -> line 604
- *   +0x0048 -> line 605
- *   +0x0060 -> line 607
- *   +0x0070 -> line 609
- *   +0x007c -> line 610
- *   +0x0088 -> line 612
- *   +0x0098 -> line 614
- *   +0x00b4 -> line 615
- *   +0x00d8 -> line 618
- *   +0x00fc -> line 627
- *   +0x0130 -> line 628
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+/* Level 4 gives retail's FPRs: the shared 0.0f takes f16
+ * after the input loads; at level 3 every local order and spelling tried puts
+ * it in f10 (register-only EQUIVALENT). */
 float Cam_fn_xComputeProjectionRail(MTH3D_tdstVector_* _p_stTargetedPersoPos, MTH3D_tdstVector_* _p_stWpPosition, MTH3D_tdstVector_* _p_stDestWpPosition)
 {
     MTH3D_tdstVector_ stAxe;
@@ -3962,7 +3705,8 @@ inline float CAM_M_xVectorGapSqrRail(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector
 
 inline void CAM_M_vSubVectorRail(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
-    *(float*)&_p_stDest->xX = _p_stA->xX - _p_stB->xX; *(float*)&_p_stDest->xY = _p_stA->xY - _p_stB->xY; *(float*)&_p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
+    float* d = (float*)_p_stDest;
+    _p_stDest->xX = _p_stA->xX - _p_stB->xX; _p_stDest->xY = _p_stA->xY - _p_stB->xY; _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
 }
 
 inline void CAM_M_vNormalizeVectorRail(MTH3D_tdstVector_* _p_stV)
@@ -3976,74 +3720,18 @@ inline void CAM_M_vMulAddVectorRail(MTH3D_tdstVector_* _p_stDest, float _xK, MTH
     _p_stDest->xX = _p_stA->xX + _xK * _p_stV->xX; _p_stDest->xY = _p_stA->xY + _xK * _p_stV->xY; _p_stDest->xZ = _p_stA->xZ + _xK * _p_stV->xZ;
 }
 
+/* MTH_M_xSqr as an inline function: dist^2 then gets its own register. */
+inline float MTH_M_xSqr(float _xValue)
+{
+    return _xValue * _xValue;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 643–745 */
-/* addr: 0x0020a090  size: 1096 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 643
- *   +0x0010 -> line 659
- *   +0x0014 -> line 643
- *   +0x0034 -> line 662
- *   +0x003c -> line 663
- *   +0x0040 -> line 664
- *   +0x0044 -> line 663
- *   +0x0048 -> line 664
- *   +0x004c -> line 663
- *   +0x0050 -> line 664
- *   +0x0054 -> line 663
- *   +0x0064 -> line 664
- *   +0x0068 -> line 663
- *   +0x006c -> line 664
- *   +0x0070 -> line 663
- *   +0x0074 -> line 664
- *   +0x0080 -> line 665
- *   +0x00a4 -> line 670
- *   +0x00b0 -> line 671
- *   +0x00c8 -> line 673
- *   +0x00cc -> line 674
- *   +0x00d0 -> line 673
- *   +0x00dc -> line 674
- *   +0x00e4 -> line 673
- *   +0x00ec -> line 674
- *   +0x00f8 -> line 675
- *   +0x0104 -> line 676
- *   +0x0114 -> line 678
- *   +0x0128 -> line 679
- *   +0x0130 -> line 683
- *   +0x013c -> line 686
- *   +0x0140 -> line 684
- *   +0x0144 -> line 686
- *   +0x0160 -> line 689
- *   +0x0168 -> line 690
- *   +0x0190 -> line 692
- *   +0x01b4 -> line 694
- *   +0x01c0 -> line 695
- *   +0x01cc -> line 697
- *   +0x01d8 -> line 699
- *   +0x01e4 -> line 698
- *   +0x01e8 -> line 699
- *   +0x0218 -> line 701
- *   +0x0228 -> line 703
- *   +0x0238 -> line 704
- *   +0x0248 -> line 707
- *   +0x0260 -> line 708
- *   +0x027c -> line 710
- *   +0x028c -> line 715
- *   +0x02a4 -> line 716
- *   +0x02c0 -> line 718
- *   +0x02d0 -> line 726
- *   +0x02e8 -> line 727
- *   +0x0304 -> line 729
- *   +0x030c -> line 730
- *   +0x0310 -> line 733
- *   +0x0348 -> line 734
- *   +0x0378 -> line 736
- *   +0x038c -> line 737
- *   +0x0394 -> line 740
- *   +0x03ec -> line 742
- *   +0x0424 -> line 745
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+/* At level 3 the tail's cam.x/stRailAxis.x/.y
+ * colouring rotates (f5/f2/f4 instead of retail's f4/f5/f2; register-only
+ * EQUIVALENT). stRailAxis is kept in memory by the dead pointer store in
+ * CAM_M_vSubVectorRail, which (unlike *(float*)& stores) does not kill the
+ * cached stCurrentCameraPos.xX that the final multiply-add reuses. */
 void Cam_fn_vComputeMovingOnRail(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* _p_stWantedPosition, MTH3D_tdstVector_* _p_stWpPosition, MTH3D_tdstVector_* _p_stPreviousWpPosition, float _xDistWanted)
 {
     float xNorm;
@@ -4054,6 +3742,7 @@ void Cam_fn_vComputeMovingOnRail(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstV
     MTH3D_tdstVector_ stWpDestination;
     MTH3D_tdstVector_ stA, stB, stP, stQ, stR;
     float xMove;
+    float xDistWanted;
 
     cCameraIsOnWp = 0;
     CAM_fn_vComputeReferencePoint(_p_stStruct);
@@ -4086,14 +3775,14 @@ void Cam_fn_vComputeMovingOnRail(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstV
 
     CAM_M_vMulScalarPlain(&stP, xFactor, &stA);
     CAM_M_vSubVectorPlain(&stQ, &stB, &stP);
-    xSqrNorm = MTH3D_M_xSqrVector(&stQ);
-    _xDistWanted = _xDistWanted * _xDistWanted;
     CAM_M_vAddVectorPlain(&stR, &_p_stStruct->stCurrentCameraPos, &stP);
+    xSqrNorm = MTH3D_M_xSqrVector(&stQ);
+    xDistWanted = MTH_M_xSqr(_xDistWanted);
     xNorm = MTH_xSqrt(CAM_M_xVectorGapSqrRail(&stR, &_p_stStruct->stCurrentCameraPos));
 
-    if (xSqrNorm <= _xDistWanted)
+    if (xSqrNorm <= xDistWanted)
     {
-        xMove = MTH_xSqrt(_xDistWanted - xSqrNorm);
+        xMove = MTH_xSqrt(xDistWanted - xSqrNorm);
         if (xMove > xNorm)
         {
             xMove = xMove - xNorm;
@@ -4157,38 +3846,6 @@ inline unsigned char CAM_fn_bPersoIsMovingInline(CAM_tdstUpdateCamera_* _p_stStr
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 761–828 */
-/* addr: 0x00209dd0  size: 704 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 761
- *   +0x0004 -> line 768
- *   +0x0008 -> line 761
- *   +0x001c -> line 768
- *   +0x0028 -> line 775
- *   +0x0038 -> line 776
- *   +0x0044 -> line 778
- *   +0x0050 -> line 779
- *   +0x0060 -> line 780
- *   +0x0070 -> line 781
- *   +0x0080 -> line 782
- *   +0x0090 -> line 784
- *   +0x0094 -> line 789
- *   +0x00b0 -> line 800
- *   +0x00c0 -> line 803
- *   +0x0158 -> line 810
- *   +0x01d0 -> line 812
- *   +0x01d8 -> line 813
- *   +0x01ec -> line 814
- *   +0x01f4 -> line 818
- *   +0x0208 -> line 819
- *   +0x0220 -> line 820
- *   +0x0238 -> line 821
- *   +0x0268 -> line 822
- *   +0x02a0 -> line 823
- *   +0x02a8 -> line 825
- *   +0x02ac -> line 828
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject_* _hSuperObjPerso, CAM_tdstUpdateCamera_* _p_stStruct)
 {
     DNM_stDynamics* p_stDynamics;
@@ -4237,75 +3894,6 @@ void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject_* _hSuperObjPerso, CAM_tdst
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 847–966 */
-/* addr: 0x00209aa0  size: 812 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 847
- *   +0x0018 -> line 854
- *   +0x002c -> line 856
- *   +0x003c -> line 858
- *   +0x0040 -> line 863
- *   +0x0044 -> line 875
- *   +0x004c -> line 863
- *   +0x0050 -> line 864
- *   +0x005c -> line 867
- *   +0x0068 -> line 870
- *   +0x0080 -> line 871
- *   +0x0098 -> line 874
- *   +0x00a0 -> line 875
- *   +0x00b8 -> line 876
- *   +0x00c4 -> line 877
- *   +0x00c8 -> line 882
- *   +0x00cc -> line 877
- *   +0x00d4 -> line 878
- *   +0x00e0 -> line 881
- *   +0x00e8 -> line 882
- *   +0x0100 -> line 883
- *   +0x0108 -> line 884
- *   +0x010c -> line 889
- *   +0x0110 -> line 884
- *   +0x0118 -> line 885
- *   +0x0124 -> line 888
- *   +0x012c -> line 889
- *   +0x0144 -> line 890
- *   +0x014c -> line 891
- *   +0x0158 -> line 892
- *   +0x0164 -> line 895
- *   +0x017c -> line 898
- *   +0x0194 -> line 906
- *   +0x01a8 -> line 908
- *   +0x01b8 -> line 909
- *   +0x01c8 -> line 910
- *   +0x01d8 -> line 914
- *   +0x01e8 -> line 916
- *   +0x01f4 -> line 920
- *   +0x0208 -> line 922
- *   +0x0214 -> line 923
- *   +0x0220 -> line 927
- *   +0x0238 -> line 928
- *   +0x023c -> line 931
- *   +0x0254 -> line 933
- *   +0x0258 -> line 934
- *   +0x025c -> line 933
- *   +0x0260 -> line 934
- *   +0x0264 -> line 938
- *   +0x027c -> line 940
- *   +0x0280 -> line 941
- *   +0x0284 -> line 940
- *   +0x0288 -> line 941
- *   +0x028c -> line 945
- *   +0x02a4 -> line 947
- *   +0x02a8 -> line 948
- *   +0x02ac -> line 947
- *   +0x02b0 -> line 948
- *   +0x02b4 -> line 952
- *   +0x02c0 -> line 955
- *   +0x02e0 -> line 958
- *   +0x0300 -> line 962
- *   +0x030c -> line 964
- *   +0x0314 -> line 966
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CAM_fn_vSendParametersToParsing(CAM_tdstUpdateCamera_* _p_stStruct)
 {
     tdstDynam_* h_Dynam;
@@ -4400,30 +3988,6 @@ void CAM_fn_vSendParametersToParsing(CAM_tdstUpdateCamera_* _p_stStruct)
 
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Tool.c lines 973–1011 */
-/* addr: 0x002099f0  size: 172 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 973
- *   +0x000c -> line 984
- *   +0x001c -> line 985
- *   +0x0028 -> line 987
- *   +0x0030 -> line 988
- *   +0x0034 -> line 989
- *   +0x0038 -> line 995
- *   +0x003c -> line 987
- *   +0x004c -> line 988
- *   +0x0050 -> line 989
- *   +0x0054 -> line 988
- *   +0x005c -> line 995
- *   +0x0064 -> line 996
- *   +0x006c -> line 997
- *   +0x0074 -> line 998
- *   +0x007c -> line 1003
- *   +0x008c -> line 1009
- *   +0x0094 -> line 1010
- *   +0x009c -> line 1011
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CAM_fn_vForceBestPosition(HIE_tdstSuperObject_* _hCamera)
 {
     CAM_tdstUpdateCamera_ stStruct;

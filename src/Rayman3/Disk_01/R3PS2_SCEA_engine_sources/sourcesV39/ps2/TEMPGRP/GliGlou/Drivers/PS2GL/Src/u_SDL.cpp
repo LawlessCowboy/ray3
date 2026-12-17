@@ -2868,6 +2868,8 @@ void GLI_vRemoveInstanceFromDisplay(_SDC_Instance_* pInstance)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void GLI_vDrawAllActors(unsigned int bTransparent)
 {
     unsigned int i;
@@ -2907,6 +2909,7 @@ void GLI_vDrawAllActors(unsigned int bTransparent)
     if (bTransparent)
         GLI_G_NextStartForThisViewport = GLI_G_NumberOfInstancesToDisplay;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 341–365 */
 /* addr: 0x002cb9f0  size: 168 bytes */
@@ -4415,7 +4418,9 @@ void GLI_CreateBigRain(void)
    destination address first (known unsolved scheduling residual). */
 inline void PS2_M_vMulMatrixColumnsByVector(float* _vec, float (*_src)[4], float (*_dst)[4])
 {
-    asm volatile {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm volatile {
         lqc2 vf5, 0x0(_vec)
         lqc2 vf1, 0x0(_src)
         lqc2 vf2, 0x10(_src)
@@ -4430,6 +4435,7 @@ inline void PS2_M_vMulMatrixColumnsByVector(float* _vec, float (*_src)[4], float
         sqc2 vf3, 0x20(_dst)
         sqc2 vf4, 0x30(_dst)
     }
+asm { .set reorder }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 1726–1911 */
@@ -4608,7 +4614,7 @@ void GLI_vProcessBigRain(void)
     fX = gs_stCameraPosInGlobal.xX;
     fY = gs_stCameraPosInGlobal.xY;
 
-    fZ = (float)(lRainStep * (long)(gs_stCameraPosInGlobal.xZ / 60.0f));
+    fZ = (float)(lRainStep * (long)((float)gs_stCameraPosInGlobal.xZ / 60.0f));
     lX = lRainStep * (long)(fX / 60.0f);
     lY = lRainStep * (long)(fY / 60.0f);
 

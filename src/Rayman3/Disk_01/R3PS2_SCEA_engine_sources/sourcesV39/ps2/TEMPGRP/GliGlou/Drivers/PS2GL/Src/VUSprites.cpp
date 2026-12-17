@@ -3435,46 +3435,42 @@ int CSpriteController::StartSpriteList(GLI_tdstMaterial_* pMaterial, unsigned in
 {
     GLI_tdstTexture_* pAnimatedTexture = (GLI_tdstTexture_*)GLI_g_AnimatedTextureToUse;
     if (m_NbVertices + NbVertices >= m_MaxNbSpritesVertices) return 0;
-    if (m_CurrentSpriteListIndex != -1)
+    if (m_CurrentSpriteListIndex == -1 || SpriteType != m_CurrentSpriteType || pMaterial != m_pCurrentMaterial || m_DepthTestWasDisabled != m_DepthTestDisabled || (pMaterial && pMaterial->p_stTexture != m_pCurrentTexture))
     {
-        if (SpriteType == m_CurrentSpriteType && pMaterial == m_pCurrentMaterial && m_DepthTestWasDisabled == m_DepthTestDisabled)
+        if (m_CurrentSpriteListIndex != -1)
         {
-            if (pMaterial == NULL || pMaterial->p_stTexture == m_pCurrentTexture) return 1;
+            m_NbVertices = (m_NbVertices + 3) & ~3;
+            if (m_NbVertices - m_CurrentSpriteListIndex) Draw();
+            m_CurrentVP = 0;
+            m_CurrentVC = 0;
+            m_CurrentVT = 0;
+            m_pCurrentMaterial = 0;
+            m_pCurrentTexture = 0;
+            m_pCurrentAnimTexture = 0;
+            m_CurrentSpriteListIndex = -1;
+            m_CurrentSpriteType = 0;
+            EndDraw();
         }
+        if (m_NbVertices >= m_MaxNbSpritesVertices) { return 0; }
+        m_CurrentSpriteListIndex = (m_NbVertices + 3) & ~3;
+        m_CurrentVP = (float (*)[4])(m_SpBufferVP[m_CurrentFrame] + m_CurrentSpriteListIndex * 16);
+        m_CurrentVC = m_SpBufferVC[m_CurrentFrame] + m_CurrentSpriteListIndex * 4;
+        m_CurrentVT = m_SpBufferVT[m_CurrentFrame] + m_CurrentSpriteListIndex * 4;
+        m_pCurrentMaterial = pMaterial;
+        if (pMaterial)
+        {
+            if (pAnimatedTexture) pMaterial->p_stTexture = pAnimatedTexture;
+            m_pCurrentTexture = pMaterial->p_stTexture;
+        }
+        else
+        {
+            m_pCurrentTexture = 0;
+        }
+        m_pCurrentAnimTexture = pAnimatedTexture;
+        m_CurrentSpriteType = SpriteType;
+        m_DepthTestWasDisabled = m_DepthTestDisabled;
+        m_ForceAlphaTest = GLI_g_UseAlphaTest;
     }
-    if (m_CurrentSpriteListIndex != -1)
-    {
-        m_NbVertices = (m_NbVertices + 3) & ~3;
-        if (m_NbVertices - m_CurrentSpriteListIndex) Draw();
-        m_CurrentVP = 0;
-        m_CurrentVC = 0;
-        m_CurrentVT = 0;
-        m_pCurrentMaterial = 0;
-        m_pCurrentTexture = 0;
-        m_pCurrentAnimTexture = 0;
-        m_CurrentSpriteListIndex = -1;
-        m_CurrentSpriteType = 0;
-        EndDraw();
-    }
-    if (m_NbVertices >= m_MaxNbSpritesVertices) { return 0; }
-    m_CurrentSpriteListIndex = (m_NbVertices + 3) & ~3;
-    m_CurrentVP = (float (*)[4])(m_SpBufferVP[m_CurrentFrame] + m_CurrentSpriteListIndex * 16);
-    m_CurrentVC = m_SpBufferVC[m_CurrentFrame] + m_CurrentSpriteListIndex * 4;
-    m_CurrentVT = m_SpBufferVT[m_CurrentFrame] + m_CurrentSpriteListIndex * 4;
-    m_pCurrentMaterial = pMaterial;
-    if (pMaterial)
-    {
-        if (pAnimatedTexture) pMaterial->p_stTexture = pAnimatedTexture;
-        m_pCurrentTexture = pMaterial->p_stTexture;
-    }
-    else
-    {
-        m_pCurrentTexture = 0;
-    }
-    m_pCurrentAnimTexture = pAnimatedTexture;
-    m_CurrentSpriteType = SpriteType;
-    m_DepthTestWasDisabled = m_DepthTestDisabled;
-    m_ForceAlphaTest = GLI_g_UseAlphaTest;
     return 1;
 }
 
@@ -4084,36 +4080,76 @@ int CSpriteController::SimpleSpriteColor(GLI_tdstMaterial_* pMaterial, MTH3D_tds
 
 int CSpriteController::SimpleSprite_UVAnim(GLI_tdstMaterial_* pMaterial, MTH3D_tdstVector_* pPosition, float SizeX, float SizeY, float AnimTime)
 {
-    float fCurrentFrame;
-    float fSpeed;
-    unsigned int NbFrames;
-    unsigned int* pC;
-    unsigned int VMax;
-    unsigned int VMin;
-    unsigned int UMax;
-    unsigned int UMin;
-    float V1;
-    float U1;
     float (*pV)[4];
-    unsigned int* param0;
-    /* TODO: decompile from asm/... */
+    float U1;
+    float V1;
+    unsigned int UMin;
+    unsigned int UMax;
+    unsigned int VMin;
+    unsigned int VMax;
+    unsigned int* pC;
+    unsigned int NbFrames;
+    float fSpeed;
+    float fCurrentFrame;
+
+    if (!StartSpriteList(pMaterial, 1, 4)) return 1;
+
+    pC = (unsigned int*)m_CurrentVC;
+    pC[0] = pC[1] = pC[2] = pC[3] = 0x808080 | (((int)(127.0f * GLI_BIG_GLOBALS_xGlobalAlpha)) << 24);
+    m_CurrentVC += 16;
+
+    NbFrames = (unsigned int)pMaterial->stDiffuse.xR;
+    fSpeed = pMaterial->stDiffuse.xG;
+    if (fSpeed == 0.0f) fSpeed = 0.05f;
+    fSpeed *= g_AGO_AnimTimeScale;
+
+    fCurrentFrame = (float)(unsigned int)(0.001f * ((gs_fCoefOfMultiplicationForAnimatedTexture - AnimTime) / fSpeed));
+    if (!(fCurrentFrame < (float)NbFrames)) fCurrentFrame = (float)(NbFrames - 1);
+
+    V1 = 0.25f * (float)(unsigned int)(0.25f * fCurrentFrame);
+    U1 = 0.25f * (float)((unsigned int)fCurrentFrame - 4 * (unsigned int)(0.25f * fCurrentFrame));
+
+    UMin = (int)(4096.0f * U1);
+    UMax = (int)(4096.0f * (0.25f + U1));
+    VMin = ((int)(4096.0f - 4096.0f * V1)) << 16;
+    VMax = ((int)(4096.0f - 4096.0f * (0.25f + V1))) << 16;
+
+    pC = (unsigned int*)m_CurrentVT;
+    pC[0] = UMin | VMin;
+    pC[1] = UMax | VMin;
+    pC[2] = UMin | VMax;
+    pC[3] = UMax | VMax;
+    m_CurrentVT += 16;
+
+    pV = m_CurrentVP;
+    pV[0][0] = pPosition->xX;
+    pV[0][1] = pPosition->xY;
+    pV[0][2] = pPosition->xZ;
+    pV[1][0] = SizeX;
+    pV[1][1] = SizeY;
+    m_CurrentVP += 4;
+    m_NbVertices += 4;
+    return 0;
 }
 
+/* Scoped opt_lifetimes off: retail keeps pC in one register for both the VC
+ * and VT blocks. */
+#pragma opt_lifetimes off
 void CSpriteController::SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_tdstVector_* a3_fPosition2, GLI_tdstMaterial_* pMaterial, float fSizeX, int bFade, float Alpha1, float Alpha2)
 {
     unsigned int ColorOut;
     unsigned int ColorCenter;
     unsigned int* pC;
+    float (*pV)[4];
     int Alpha;
     float Position1[4];
     float Position2[4];
-    float (*pV)[4];
 
     if (!StartSpriteList(pMaterial, 4, 8)) return;
     pC = (unsigned int*)m_CurrentVC;
     Alpha = (int)(127.0f * GLI_BIG_GLOBALS_xGlobalAlpha);
     ColorOut = Alpha << 24;
-    ColorCenter = ColorOut | 0x808080;
+    ColorCenter = ((unsigned int)Alpha << 24) | 0x808080;
     pC[0] = pC[1] = ColorOut;
     pC[6] = pC[7] = ColorOut;
     pC[2] = pC[3] = ColorCenter;
@@ -4122,10 +4158,8 @@ void CSpriteController::SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_
     pC = (unsigned int*)m_CurrentVT;
     pC[0] = 0;
     pC[1] = 0x1000;
-    pC[2] = 0x8000000;
-    pC[3] = 0x8001000;
-    pC[4] = 0x8000000;
-    pC[5] = 0x8001000;
+    pC[3] = (pC[2] = 0x8000000) | 0x1000;
+    pC[5] = (pC[4] = 0x8000000) | 0x1000;
     pC[6] = 0x10000000;
     pC[7] = 0x10001000;
     m_CurrentVT += 32;
@@ -4160,6 +4194,7 @@ void CSpriteController::SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_
     m_CurrentVP += 8;
     m_NbVertices += 8;
 }
+#pragma opt_lifetimes reset
 
 int CSpriteController::WorldOrthoPlanarSprite(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2)
 {

@@ -1571,10 +1571,6 @@ unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stEngineObject);
 void fn_vInitAlwaysModel(tdeObjectTreeInit_ eObjIniType);
 void fn_vKillAllAlwaysModel(void);
 
-/* Not original source, needs cleaning up: retail recomputes the
- * d_stAlwaysSuperObject[i] offset (i << 7) every iteration instead of
- * stepping a pointer; no natural loop, index type or accessor form
- * reproduced that, so strength reduction is disabled around the function. */
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
@@ -1598,21 +1594,6 @@ void fn_vClearUnusedAlwaysInDemoMode(void);
 
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 344–367 */
-/* addr: 0x0025bee0  size: 148 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 344
- *   +0x0004 -> line 350
- *   +0x0008 -> line 344
- *   +0x0014 -> line 350
- *   +0x0034 -> line 354
- *   +0x0050 -> line 357
- *   +0x005c -> line 358
- *   +0x0060 -> line 366
- *   +0x0080 -> line 367
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vKillAllAlwaysModel(void)
 {
     tdstAlwaysModelList_* h_AlwaysModelChild;
@@ -1631,19 +1612,6 @@ void fn_vKillAllAlwaysModel(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 379–389 */
-/* addr: 0x0025be80  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 379
- *   +0x0004 -> line 385
- *   +0x0008 -> line 379
- *   +0x0014 -> line 385
- *   +0x0020 -> line 387
- *   +0x002c -> line 388
- *   +0x0040 -> line 389
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vInitAlwaysModel(tdeObjectTreeInit_ eObjIniType)
 {
     tdstAlwaysModelList_* h_AlwaysModelChild;
@@ -1654,14 +1622,6 @@ void fn_vInitAlwaysModel(tdeObjectTreeInit_ eObjIniType)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 401–402 */
-/* addr: 0x0025be60  size: 28 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 401
- *   +0x0014 -> line 402
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stEngineObject)
 {
     unsigned int result;
@@ -1671,20 +1631,6 @@ unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stEngineObject)
     return (unsigned char)result;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 419–429 */
-/* addr: 0x0025bdf0  size: 100 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 419
- *   +0x0018 -> line 420
- *   +0x0020 -> line 422
- *   +0x002c -> line 424
- *   +0x0040 -> line 425
- *   +0x0048 -> line 426
- *   +0x0058 -> line 428
- *   +0x005c -> line 429
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucIsAnAlwaysModel(tdstEngineObject_* p_stEngineObject)
 {
     tdstAlwaysModelList_* h_AlwaysModelChild;
@@ -1701,131 +1647,12 @@ unsigned char fn_ucIsAnAlwaysModel(tdstEngineObject_* p_stEngineObject)
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 454–455 */
-/* addr: 0x0025bde0  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 454
- *   +0x0008 -> line 455
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 HIE_tdstSuperObject_* fn_p_stDemoAllocateAlways(int otObjectModelType, HIE_tdstSuperObject_* p_stFatherSuperObject, HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, MAT_tdstTransformation_* p_stMatrix, short wAlwaysNumber)
 {
     g_swAlwaysNumber = wAlwaysNumber;
     return fn_p_stAllocateAlways(otObjectModelType, p_stFatherSuperObject, _hGenerator, uwAction, p_stMatrix);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 466–746 */
-/* addr: 0x0025b730  size: 1712 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 466
- *   +0x0004 -> line 488
- *   +0x0008 -> line 466
- *   +0x000c -> line 479
- *   +0x0010 -> line 466
- *   +0x0038 -> line 488
- *   +0x0048 -> line 493
- *   +0x0054 -> line 498
- *   +0x0060 -> line 500
- *   +0x0064 -> line 502
- *   +0x0068 -> line 500
- *   +0x0070 -> line 502
- *   +0x008c -> line 505
- *   +0x00c0 -> line 510
- *   +0x00cc -> line 512
- *   +0x00d4 -> line 518
- *   +0x00e4 -> line 526
- *   +0x00f4 -> line 529
- *   +0x010c -> line 532
- *   +0x0110 -> line 533
- *   +0x0124 -> line 534
- *   +0x0134 -> line 538
- *   +0x0138 -> line 539
- *   +0x013c -> line 542
- *   +0x0148 -> line 545
- *   +0x015c -> line 549
- *   +0x0164 -> line 555
- *   +0x0168 -> line 553
- *   +0x016c -> line 555
- *   +0x0178 -> line 570
- *   +0x0198 -> line 580
- *   +0x01a8 -> line 582
- *   +0x01b4 -> line 587
- *   +0x01bc -> line 591
- *   +0x01c8 -> line 592
- *   +0x01d4 -> line 595
- *   +0x01dc -> line 597
- *   +0x01ec -> line 603
- *   +0x01f0 -> line 604
- *   +0x01f4 -> line 607
- *   +0x01fc -> line 609
- *   +0x0204 -> line 610
- *   +0x020c -> line 612
- *   +0x0224 -> line 619
- *   +0x0244 -> line 622
- *   +0x0270 -> line 623
- *   +0x0288 -> line 625
- *   +0x0290 -> line 626
- *   +0x0298 -> line 625
- *   +0x029c -> line 626
- *   +0x02a0 -> line 625
- *   +0x02b0 -> line 626
- *   +0x02c0 -> line 627
- *   +0x02c8 -> line 626
- *   +0x02cc -> line 627
- *   +0x02d4 -> line 629
- *   +0x02e4 -> line 630
- *   +0x02f0 -> line 636
- *   +0x02fc -> line 638
- *   +0x0334 -> line 649
- *   +0x0344 -> line 656
- *   +0x0348 -> line 650
- *   +0x0350 -> line 655
- *   +0x0354 -> line 656
- *   +0x035c -> line 657
- *   +0x0360 -> line 656
- *   +0x0364 -> line 657
- *   +0x0374 -> line 659
- *   +0x0384 -> line 661
- *   +0x038c -> line 663
- *   +0x0394 -> line 664
- *   +0x0398 -> line 663
- *   +0x039c -> line 664
- *   +0x03a4 -> line 667
- *   +0x03b0 -> line 669
- *   +0x03cc -> line 671
- *   +0x03e4 -> line 672
- *   +0x03f0 -> line 671
- *   +0x03f4 -> line 672
- *   +0x03fc -> line 677
- *   +0x0410 -> line 679
- *   +0x04cc -> line 680
- *   +0x04d4 -> line 683
- *   +0x0594 -> line 686
- *   +0x05a4 -> line 693
- *   +0x05b4 -> line 694
- *   +0x05c4 -> line 715
- *   +0x05c8 -> line 713
- *   +0x05d8 -> line 715
- *   +0x05e0 -> line 716
- *   +0x05e4 -> line 715
- *   +0x05e8 -> line 716
- *   +0x05f4 -> line 719
- *   +0x0604 -> line 725
- *   +0x0610 -> line 728
- *   +0x0618 -> line 729
- *   +0x0620 -> line 731
- *   +0x062c -> line 732
- *   +0x0634 -> line 736
- *   +0x063c -> line 739
- *   +0x0644 -> line 741
- *   +0x0650 -> line 743
- *   +0x0674 -> line 744
- *   +0x067c -> line 745
- *   +0x0680 -> line 746
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, HIE_tdstSuperObject_* p_stFatherSuperObject, HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, MAT_tdstTransformation_* p_stMatrix)
 {
     HIE_tdstSuperObject_* h_stSuperObject;
@@ -1983,44 +1810,6 @@ HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, HIE_tdstSuper
     return NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 764–897 */
-/* addr: 0x0025b5c0  size: 364 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 764
- *   +0x0004 -> line 777
- *   +0x0008 -> line 764
- *   +0x000c -> line 780
- *   +0x0010 -> line 764
- *   +0x0018 -> line 777
- *   +0x001c -> line 764
- *   +0x0020 -> line 780
- *   +0x002c -> line 795
- *   +0x0034 -> line 798
- *   +0x0040 -> line 804
- *   +0x0044 -> line 807
- *   +0x0058 -> line 808
- *   +0x0080 -> line 833
- *   +0x008c -> line 839
- *   +0x0090 -> line 833
- *   +0x0094 -> line 839
- *   +0x009c -> line 840
- *   +0x00a8 -> line 841
- *   +0x00b0 -> line 843
- *   +0x00c0 -> line 870
- *   +0x00cc -> line 871
- *   +0x00d4 -> line 874
- *   +0x00dc -> line 877
- *   +0x00f0 -> line 879
- *   +0x0104 -> line 882
- *   +0x0114 -> line 883
- *   +0x0120 -> line 884
- *   +0x0134 -> line 885
- *   +0x0138 -> line 887
- *   +0x014c -> line 889
- *   +0x0154 -> line 897
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vKillAlwaysByPersonalType(int otPersonalType)
 {
     tdstEngineObject_* p_stEngineObject;
@@ -2069,20 +1858,6 @@ void fn_vKillAlwaysByPersonalType(int otPersonalType)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 965–986 */
-/* addr: 0x0025b530  size: 144 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 965
- *   +0x0010 -> line 972
- *   +0x0018 -> line 974
- *   +0x0024 -> line 978
- *   +0x002c -> line 983
- *   +0x003c -> line 984
- *   +0x0060 -> line 985
- *   +0x007c -> line 986
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma opt_strength_reduction off
 void fn_vKillAllAlwaysSDLs(void)
 {
@@ -2099,45 +1874,31 @@ void fn_vKillAllAlwaysSDLs(void)
 }
 #pragma opt_strength_reduction reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 991–1035 */
-/* addr: 0x0025b3c0  size: 360 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 991
- *   +0x001c -> line 998
- *   +0x0024 -> line 1000
- *   +0x0030 -> line 1004
- *   +0x0038 -> line 1007
- *   +0x004c -> line 1009
- *   +0x0054 -> line 1011
- *   +0x0080 -> line 1015
- *   +0x0098 -> line 1018
- *   +0x009c -> line 1020
- *   +0x00a8 -> line 1026
- *   +0x00c8 -> line 1027
- *   +0x00d0 -> line 1029
- *   +0x012c -> line 1032
- *   +0x0130 -> line 1029
- *   +0x0134 -> line 1033
- *   +0x014c -> line 1035
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-#pragma opt_strength_reduction off
+/* Inline accessor as in Rayman 2's HIE_fn_hGetSuperObjectObject: it orders the
+ * sector-info loads in fn_vKillAllAlways as retail does. */
+inline tdstEngineObject_* HIE_fn_hGetSuperObjectObject(HIE_tdstSuperObject_* hSO)
+{
+    return hSO->hLinkedObject.p_stCharacter;
+}
+
 void fn_vKillAllAlways(void)
 {
-    HIE_tdstSuperObject_* p_stAlwaysModel;
-    HIE_tdstSuperObject_* p_stAlwaysSuperObject;
-    unsigned int i;
+    int i;
     tdstEngineObject_* p_stEngineObject;
+    HIE_tdstSuperObject_* p_stAlwaysSuperObject;
+    HIE_tdstSuperObject_* p_stAlwaysModel;
 
-    for (i = 0; i < g_stAlways.ulMaxNumberOfAlways; i++)
+    /* The int index with an (unsigned int) cast keeps the superobject address
+       unreduced (sll 7 per iteration) while d_hAlwaysGenerator[i] is reduced, as
+       retail does; the (int) bound cast fixes the prologue. Not original source. */
+    for (i = 0; (int)i < g_stAlways.ulMaxNumberOfAlways; i++)
     {
-        p_stAlwaysSuperObject = &g_stAlways.d_stAlwaysSuperObject[i];
+        p_stAlwaysSuperObject = &g_stAlways.d_stAlwaysSuperObject[(unsigned int)i];
         GLI_fnv_CleanAlwaysSO(p_stAlwaysSuperObject);
         if ((unsigned char)(p_stAlwaysSuperObject->ulFlags & 0x20))
         {
             HIE_fn_SO_vClearSuperimposedFlag(p_stAlwaysSuperObject);
-            fn_vSectInfoSetCurrentSector((p_stEngineObject = p_stAlwaysSuperObject->hLinkedObject.p_stCharacter)->h_SectInfo, fn_h_SectInfoGetCurrentSector(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter->h_SectInfo));
+            fn_vSectInfoSetCurrentSector(HIE_fn_hGetSuperObjectObject(p_stAlwaysSuperObject)->h_SectInfo, fn_h_SectInfoGetCurrentSector(HIE_fn_hGetSuperObjectObject(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))->h_SectInfo));
             fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(p_stAlwaysSuperObject->hLinkedObject.p_stCharacter->h_SectInfo), p_stAlwaysSuperObject);
         }
         p_stEngineObject = p_stAlwaysSuperObject->hLinkedObject.p_stCharacter;
@@ -2157,22 +1918,7 @@ void fn_vKillAllAlways(void)
         }
     }
 }
-#pragma opt_strength_reduction reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 1053–1071 */
-/* addr: 0x0025b340  size: 116 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1057
- *   +0x0004 -> line 1053
- *   +0x0008 -> line 1057
- *   +0x0028 -> line 1059
- *   +0x0030 -> line 1060
- *   +0x0054 -> line 1067
- *   +0x005c -> line 1069
- *   +0x006c -> line 1071
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject_* _hGenerator)
 {
     tdstEngineObject_* hAlwaysObject;
@@ -2201,26 +1947,6 @@ unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject_* _hGenerat
     return ulReturn;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 1187–1240 */
-/* addr: 0x0025b230  size: 268 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1187
- *   +0x0004 -> line 1198
- *   +0x0008 -> line 1187
- *   +0x001c -> line 1198
- *   +0x0020 -> line 1199
- *   +0x0028 -> line 1200
- *   +0x0038 -> line 1202
- *   +0x0044 -> line 1207
- *   +0x0048 -> line 1214
- *   +0x00c8 -> line 1233
- *   +0x00d0 -> line 1235
- *   +0x00dc -> line 1237
- *   +0x00e0 -> line 1239
- *   +0x00f0 -> line 1240
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vKillAllAlwaysInNonActiveSectors(void)
 {
     tdstEngineObject_* p_stAlwaysEngObj;
@@ -2253,16 +1979,6 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 1252–1256 */
-/* addr: 0x0025b1c0  size: 112 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1252
- *   +0x0008 -> line 1253
- *   +0x0010 -> line 1255
- *   +0x0068 -> line 1256
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdstSuperObject_* _hAlways, HIE_tdstSuperObject_* _hGenerator)
 {
     tdstEngineObject_* p_stEngineObject;
@@ -2280,21 +1996,6 @@ unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdstSuperObject_* _hAlways, HIE_tds
     return (hGen == _hGenerator);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 1311–1327 */
-/* addr: 0x0025b160  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1311
- *   +0x0008 -> line 1312
- *   +0x0010 -> line 1313
- *   +0x0020 -> line 1315
- *   +0x002c -> line 1322
- *   +0x0038 -> line 1324
- *   +0x003c -> line 1325
- *   +0x0040 -> line 1326
- *   +0x0050 -> line 1327
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vClearUnusedAlwaysInDemoMode(void)
 {
     HIE_tdstSuperObject_** param0;
@@ -2313,13 +2014,6 @@ void fn_vClearUnusedAlwaysInDemoMode(void)
         param0++; hAlwaysSuperObject++; }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Always.c lines 43–43 */
-/* addr: 0x0025b150  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 43
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 HIE_tdstSuperObject_* fn_hGetCharacterInAlwaysActiveCharacterNode(tdstAlwaysActiveCharacter_* hCharNode)
 {
     return *(HIE_tdstSuperObject_* *)((char *)hCharNode + 0xc);

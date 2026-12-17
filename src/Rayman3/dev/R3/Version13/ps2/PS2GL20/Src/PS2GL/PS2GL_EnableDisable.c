@@ -1191,7 +1191,8 @@ void impPS2glEnable(unsigned int cap)
             switch (g_PS2glContext.eDepthFunc)
             {
             case 0x200: uiZTST = 0; break;
-            case 0x202: case 0x204: case 0x205: case 0x206: case 0x207: uiZTST = 1; break;
+            case 0x202: case 0x204: case 0x205: case 0x206: break;
+            case 0x207: uiZTST = 1; break;
             case 0x203: uiZTST = 2; break;
             case 0x201: uiZTST = 3; break;
             }

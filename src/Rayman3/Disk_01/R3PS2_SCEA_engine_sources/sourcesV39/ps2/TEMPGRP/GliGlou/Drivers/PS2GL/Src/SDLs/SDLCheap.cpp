@@ -3000,6 +3000,9 @@ void CHEAP_DrawLastSDC__Fv(void)
 extern "C" void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj);
 void HIE_fn_vFastPS2ForcedRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj);
 
+/* Not original source, needs cleaning up: an inline stack accessor; taking the member outside it gives retail's pDst-first address order. */
+inline MAT_tdstTransformation_* PS2_fn_pGetStackElement(unsigned int i) { return &PS2_MatStack[i]; }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 158–199 */
 /* addr: 0x002daa80  size: 180 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3036,7 +3039,7 @@ void HIE_fn_vFastPS2ForcedRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj);
  */
 void HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj)
 {
-    MTH4D_tdstMatrix_* pDst = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix; MTH4D_tdstMatrix_* pPrev = &PS2_MatStack[PS2_MatStackIndex - 1].stTransformMatrix; MTH4D_tdstMatrix_* pLocal = &_hSprObj->hLocalMatrix->stTransformMatrix;
+    MTH4D_tdstMatrix_* pDst = &PS2_fn_pGetStackElement(PS2_MatStackIndex)->stTransformMatrix; MTH4D_tdstMatrix_* pPrev = &PS2_fn_pGetStackElement(PS2_MatStackIndex - 1)->stTransformMatrix; MTH4D_tdstMatrix_* pLocal = &_hSprObj->hLocalMatrix->stTransformMatrix;
     asm {
         lqc2 vf1, 0x0(pPrev)
         lqc2 vf2, 0x10(pPrev)

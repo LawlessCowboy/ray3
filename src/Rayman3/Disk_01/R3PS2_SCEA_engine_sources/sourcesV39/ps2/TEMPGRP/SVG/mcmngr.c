@@ -1325,6 +1325,13 @@ int SVG_fn_s32GetFileAttributes(int _iPort, int _iSlot, char* _szFileName, int _
     }
 
     return 0;
+
+    /* Retail reserves a 48-byte block between Res and iFd that the code never
+       touches: an unreachable block-scoped buffer (not in the debug record). */
+    {
+        char szDirName[48];
+        strlen(szDirName);
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SVG\mcmngr.c lines 317–327 */

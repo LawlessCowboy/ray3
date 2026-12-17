@@ -622,13 +622,13 @@ unsigned char IPT_fn_bModifyIPTAction(IPT_tdstEntryElement_* _hElementToChange, 
  */
 unsigned char IPT_fn_bChangeIPTValue(IPT_tdstEntryElement_* _hElement, unsigned char ucWhichTest)
 {
-    IPT_tdstKeyWordElement_* hNextElement;
-    IPT_tdstEntryElement_* hExchangeEntry;
-    stDevice* hPad;
-    unsigned char bFlag;
-    unsigned int i;
-    unsigned char ucReturn;
     short swPadNumber;
+    unsigned char ucReturn;
+    unsigned int i;
+    unsigned char bFlag;
+    stDevice* hPad;
+    IPT_tdstEntryElement_* hExchangeEntry;
+    IPT_tdstKeyWordElement_* hNextElement;
 
     ucReturn = 0;
     bFlag = 0;
@@ -639,7 +639,7 @@ unsigned char IPT_fn_bChangeIPTValue(IPT_tdstEntryElement_* _hElement, unsigned 
         hPad = IPT_g_hInputStructure.a_stDevice[swPadNumber + 2].hDeviceHandle;
         if (hPad)
         {
-            for (i = 12; i < 28 && !(((IPT_g_ulPadAndJoyButtonFlag[i - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) ^ IPT_g_ulPadAndJoyButtonFlag[i - 12]) == 0 && ((IPT_g_ulPadAndJoyButtonFlag[i - 12] & INO_fn_ulJoyPreviousButtons(hPad)) ^ IPT_g_ulPadAndJoyButtonFlag[i - 12]) != 0); i++)
+            for (i = 12; i < 28 && !(((IPT_g_ulPadAndJoyButtonFlag[i - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[i - 12]) && !((IPT_g_ulPadAndJoyButtonFlag[i - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[i - 12])); i++)
                 ;
             if (i < 28)
             {

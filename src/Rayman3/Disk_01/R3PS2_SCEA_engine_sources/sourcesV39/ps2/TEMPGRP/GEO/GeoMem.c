@@ -72,6 +72,8 @@ extern unsigned int g_uiAnotherRandom;
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 unsigned int fn_uiGetSomeBytes(unsigned int* _puiArray, unsigned int NbInts, unsigned int SomeOtherValue)
 {
     unsigned int Seeds[6];
@@ -90,8 +92,9 @@ unsigned int fn_uiGetSomeBytes(unsigned int* _puiArray, unsigned int NbInts, uns
         Seeds[0] = (Seeds[0] * 0x126CDD7 + 0x1E240) | 1;
         for (j = 1; j < 6; j++)
             Seeds[j] = Seeds[j - 1] ^ ((Seeds[j] + (Seeds[j - 1] >> 7)) * 0x127C3D1);
-        _puiArray[i] = Seeds[5];
+        _puiArray[i] = Seeds[j - 1];
     }
 
     return _puiArray[i - 1];
 }
+#pragma pop

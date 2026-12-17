@@ -180,7 +180,7 @@ unsigned int g_CurrentSelection;
 unsigned int g_aForKeyAlgo[4];
 int g_AlbumPage;
 int g_hFixMaterialForAlbum[2];
-anon_0 g_aFileEntryArray;
+anon_0 g_aFileEntryArray[100];
 int g_RevisitMode;
 int g_EndOfGameIsDone;
 int g_MaxIndCurrentEnv;
@@ -2089,9 +2089,255 @@ void fn_vDrawGlobalInfo(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* The level, audio, load, album, hall-of-fame, control and centered-text
+ * pages each occupy a single source line in DrawCurrentPage: inlined pages. */
+static inline void fn_vDrawHallOfFamePage(void)
+{
+    char szMsg[30];
+    unsigned int i;
+
+    fn_vEncodeKey((unsigned char*)g_szHallOfFameKeyString, fn_ulR3GetEnvScore(0), fn_ulR3GetEnvNbCage(0), g_aForKeyAlgo[3]);
+
+    for (i = 0; i < strlen(g_szHallOfFameKeyString); i++)
+    {
+        if (g_szHallOfFameKeyString[i] == '-')
+            g_szHallOfFameKeyString[i] = '|';
+    }
+
+    sprintf(szMsg, "\\jc%s", g_szHallOfFameKeyString);
+    fn_vDrawUnselectedText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[50].hText), 400.0f, 400.0f);
+
+    GLI_vEnd2DSpritesWithUVs();
+    GLI_vSetGlobalAlpha(187.0f);
+    GLI_vDraw2DRectangleWithColor(25.0f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+        55.0f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+        60.0f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
+        66.0f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xBB000000);
+    GLI_vEnd2DSpritesWithUVs();
+    GLI_vSetGlobalAlpha(255.0f);
+
+    TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 400.0f, 650.0f, 0.0f, 0xFFF5E9CF);
+}
+
+static inline void fn_vDrawPal60QuestionPage(void)
+{
+    char szMsg[512];
+
+    sprintf(szMsg, "\\jc\\z200:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[0]);
+    TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 10.0f * g_XText, 260.0f, 0.0f, 0xFFF5E9CF);
+    fn_vDrawCenteredYesNo(10.0f * g_XText, 750.0f, g_CurrentSelection - 1);
+}
+
+static inline void fn_vDrawLevelPage(void)
+{
+    char szText[100];
+    unsigned int lLevel;
+
+    if (g_CurrentMenu2DPage == g_MaxIndCurrentEnv - 1)
+    {
+        if (g_EndOfGameIsDone)
+        {
+            sprintf(szText, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[32].hText));
+            fn_vDrawSelectedText(280.0f, 20.0f + 10.0f * g_YButtonText, szText);
+        }
+        else if (g_RevisitMode)
+        {
+            sprintf(szText, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[31].hText));
+            fn_vDrawSelectedText(280.0f, 20.0f + 10.0f * g_YButtonText, szText);
+        }
+    }
+    else
+    {
+        sprintf(szText, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[32].hText));
+        fn_vDrawSelectedText(280.0f, 20.0f + 10.0f * g_YButtonText, szText);
+    }
+
+    lLevel = g_CurrentMenu2DPage;
+    sprintf(szText, "\\jc\\z250:%s\\l\\l%s %d/%d\\l\\l%s\\l%d",
+        FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[29].hText),
+        FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[42].hText),
+        fn_ulR3GetEnvNbCage(lLevel + 1), g_NbCageMax[lLevel + 1],
+        FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[28].hText),
+        fn_ulR3GetEnvScore(lLevel + 1));
+    fn_vDrawUnselectedText(szText, 10.0f * g_XText, 450.0f);
+}
+
+static inline void fn_vDrawPal60Page(void)
+{
+    char szMsg[512];
+
+    sprintf(szMsg, "\\jc\\z200:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[0]);
+    TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 10.0f * g_XText, 400.0f, 0.0f, 0xFFF5E9CF);
+}
+
+static inline void fn_vDrawAudioPage(void)
+{
+    fn_vDrawClassicPage();
+    GLI_vSetGlobalAlpha(255.0f);
+    fn_vDrawGraduation(13.0f + g_XText, 36.0f, g_aNbGradOn[0]);
+    fn_vDrawGraduation(13.0f + g_XText, 47.0f, g_aNbGradOn[1]);
+    fn_vDrawGraduation(13.0f + g_XText, 58.0f, g_aNbGradOn[2]);
+    fn_vDrawOnOff(130.0f + 10.0f * g_XText, 730.0f, aMenu2DPages[g_CurrentMenu2DPage].aValue[3]);
+}
+
+static inline void fn_vDrawCenterScreenPage(void)
+{
+    char szMsg[512];
+
+    sprintf(szMsg, "\\jc\\z200:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[0]);
+    fn_vDrawUnselectedText(szMsg, 10.0f * g_XText, 400.0f);
+}
+
+static inline void fn_vDrawControlPage(void)
+{
+    float Y;
+    unsigned int i;
+
+    Y = 400.0f;
+    fn_vDrawClassicPage();
+
+    for (i = 0; i < aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++)
+    {
+        fn_vDrawOnOff(230.0f + 10.0f * g_XText, Y, aMenu2DPages[g_CurrentMenu2DPage].aValue[i]);
+        if (strstr(aMenu2DPages[g_CurrentMenu2DPage].aText[i], "\\l"))
+            Y += 140.0f;
+        else
+            Y += 110.0f;
+    }
+}
+
+static inline void fn_vDrawAlbumPage(void)
+{
+    char szMsg[512];
+
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+
+    if (!g_bAlbumLoadInProgress)
+    {
+        if (g_stAlbum.lSnapID == aMenu2DPages[g_AlbumPage].NbEntry)
+        {
+            TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[72].hText), 390.0f, 420.0f, 0.0f, 0xFFF5E9CF);
+        }
+        else
+        {
+            if (g_hFixMaterialForAlbum[0] && g_bAlbumLoadSucess)
+            {
+                GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 17.3f, 30.4f, 62.0f, 75.1f, 0.0f, 1.0f, 1.0f, 0.0f, (GLI_tdstMaterial_*)g_hFixMaterialForAlbum[0]);
+            }
+            else if (!g_bAlbumLoadSucess)
+            {
+                fn_vDrawUnselectedText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[85].hText), 390.0f, 500.0f);
+            }
+
+            sprintf(szMsg, "\\jc%s %2d/%2d", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[84].hText), g_stAlbum.lSnapID + 1, aMenu2DPages[g_AlbumPage].NbEntry);
+            fn_vDrawUnselectedText(szMsg, 390.0f, 800.0f);
+        }
+    }
+
+    GLI_vEnd2DSpritesWithUVs();
+}
+
+static inline void fn_vDrawLoadPage(void)
+{
+    char szMsg[50];
+    unsigned int j;
+    unsigned int i;
+
+    i = 0;
+    for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++, j++)
+    {
+        if (i == g_CurrentSelection)
+        {
+            float fX = g_XText;
+            float fRight = 23.0f + fX;
+            unsigned int ulTop = 31 + 18 * i;
+            unsigned int ulBottom = 42 + 18 * i;
+
+            GLI_vEnd2DSpritesWithUVs();
+            GLI_vSetGlobalAlpha(128.0f);
+            GLI_vDraw2DRectangleWithColor((fX - 25.0f) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+                fRight * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+                (float)ulTop * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
+                (float)ulBottom * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
+                (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0x8000AA88);
+            GLI_vEnd2DSpritesWithUVs();
+            GLI_vSetGlobalAlpha(255.0f);
+        }
+
+        sprintf(szMsg, "\\jc%s - %s", g_aFileEntryArray[j].Name, g_aFileEntryArray[j].DateTime);
+        fn_vDrawUnselectedText(szMsg, 10.0f * g_XText, (float)(360 + 180 * i));
+        sprintf(szMsg, "\\jc%s : %d - %s : %d", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[59].hText), g_aFileEntryArray[j].ulScore,
+            FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[60].hText), g_aFileEntryArray[j].ulNbCage);
+        fn_vDrawUnselectedText(szMsg, 10.0f * g_XText, (float)(410 + 180 * i));
+    }
+
+    fn_vDrawScrollArrows();
+}
+
 void DrawCurrentPage(void)
 {
-    /* TODO: decompile from asm/... */
+    switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
+    {
+        case eLevelTypePage:
+            fn_vDrawLevelPage();
+            break;
+        case eAudioOptionTypePage:
+            fn_vDrawAudioPage();
+            break;
+        case eLoadFileTypePage:
+            fn_vDrawLoadPage();
+            break;
+        case eSaveFileTypePage:
+            fn_vDrawSavePage();
+            break;
+        case eArcadeTypePage:
+            fn_vDrawArcadePage();
+            break;
+        case eXTraTypePage:
+            fn_vDrawXTraPage();
+            break;
+        case eCinematicTypePage:
+            fn_vDrawCinematicPage();
+            break;
+        case eAlbumTypePage:
+            fn_vDrawAlbumPage();
+            break;
+        case eHallOfFameTypePage:
+            fn_vDrawHallOfFamePage();
+            break;
+        case eControlOptionTypePage:
+            fn_vDrawControlPage();
+            break;
+        case eGameTypePage:
+        case eOptionsTypePage:
+        case eBonusTypePage:
+        case eStartMenuTypePage:
+            fn_vDrawClassicPage();
+            break;
+        case eVideoOptionTypePage:
+            fn_vDrawVideoOptionPage();
+            break;
+        case eCenterScreenTypePage:
+            fn_vDrawCenterScreenPage();
+            break;
+        case ePal60_1_TypePage:
+        case ePal60_2_TypePage:
+        case eProgressive_1_TypePage:
+        case eProgressive_2_TypePage:
+            fn_vDrawPal60Page();
+            break;
+        case ePal60_3_TypePage:
+        case eProgressive_3_TypePage:
+            fn_vDrawPal60QuestionPage();
+            break;
+        case eEndOfGamePage:
+            fn_vDrawRecapPage();
+            break;
+        default:
+            fn_vDrawClassicPage();
+            break;
+    }
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 2187–2246 */

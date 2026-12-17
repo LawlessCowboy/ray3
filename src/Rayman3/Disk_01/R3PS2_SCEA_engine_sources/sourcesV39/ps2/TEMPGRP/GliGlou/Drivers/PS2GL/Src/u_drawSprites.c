@@ -2204,6 +2204,7 @@ void DrawAllIndexedSprites(void)
     unsigned int i;
     unsigned int offset;
     GLI_PS2GL_IndexedSprite_* pSpr;
+    float fZero = 0.0f;
 
 
     if (GLI_g_NbOfIndexedSprites == 0) return;
@@ -2252,7 +2253,7 @@ void DrawAllIndexedSprites(void)
         PS2glVertex3f(pSpr->points[0][0], pSpr->points[0][1], pSpr->points[0][2]);
         PS2glTexCoord2f(1.0f, 1.0f);
         PS2glVertex3f(pSpr->points[2][0], pSpr->points[2][1], pSpr->points[2][2]);
-        PS2glTexCoord2f(0.0f, 1.0f);
+        PS2glTexCoord2f(fZero, 1.0f);
         PS2glVertex3f(pSpr->points[3][0], pSpr->points[3][1], pSpr->points[3][2]);
         PS2glEnd();
     }

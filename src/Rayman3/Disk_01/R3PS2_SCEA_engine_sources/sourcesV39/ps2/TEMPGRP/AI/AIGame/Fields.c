@@ -3152,8 +3152,9 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstVector_* p_stVtmp;
 
     p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
-    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
     asm {
+        .set noreorder
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
         lqc2 vf3, 0x10(p_stMatrix)
@@ -3166,6 +3167,7 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         nop
         nop
         sqc2 vf6, 0x0(p_stVtmp)
+        .set reorder
     }
     *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
 }
@@ -3185,18 +3187,22 @@ inline void MTH3D_M_vMulScalarVector(MTH3D_tdstVector_* VectDest, float a, MTH3D
     VectDest->xX = a * VectA->xX; VectDest->xY = a * VectA->xY; VectDest->xZ = a * VectA->xZ;
 }
 
+inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
+{
+    ((unsigned int*)VectDest)[0] = ((unsigned int*)VectA)[0]; ((unsigned int*)VectDest)[1] = ((unsigned int*)VectA)[1]; ((unsigned int*)VectDest)[2] = ((unsigned int*)VectA)[2];
+}
+
+inline void POS_fn_vGetTranslationVector(MAT_tdstTransformation_* hMatrix, MTH3D_tdstVector_* p_stTrans)
+{
+    MTH3D_M_vCopyVector(p_stTrans, (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3);
+}
+
 inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation_* hMatrix)
 {
     return (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 68–68 */
-/* addr: 0x002120c0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 68
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 unsigned char fn_ucSetFieldDefaultFunction(void)
 {
@@ -3204,15 +3210,6 @@ unsigned char fn_ucSetFieldDefaultFunction(void)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 79–81 */
-/* addr: 0x00212090  size: 40 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 79
- *   +0x0008 -> line 80
- *   +0x000c -> line 79
- *   +0x0020 -> line 81
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPrevComportIntell(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.pComport = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence->p_stPrevComport; p_stGetSetParam->eType = E_vt_Comport;
@@ -3220,15 +3217,6 @@ unsigned char fn_ucGetFieldPrevComportIntell(HIE_tdstSuperObject_* hSuperObjPers
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 88–90 */
-/* addr: 0x00212060  size: 40 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 88
- *   +0x0008 -> line 89
- *   +0x000c -> line 88
- *   +0x0020 -> line 90
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPrevComportReflex(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.pComport = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex->p_stPrevComport; p_stGetSetParam->eType = E_vt_Comport;
@@ -3236,15 +3224,6 @@ unsigned char fn_ucGetFieldPrevComportReflex(HIE_tdstSuperObject_* hSuperObjPers
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 97–100 */
-/* addr: 0x00212040  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 97
- *   +0x0008 -> line 99
- *   +0x000c -> line 97
- *   +0x0018 -> line 100
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldShadowScaleX(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     tdstEngineObject_* p_stObject;
@@ -3255,15 +3234,6 @@ unsigned char fn_ucGetFieldShadowScaleX(HIE_tdstSuperObject_* hSuperObjPerso, td
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 104–107 */
-/* addr: 0x00212020  size: 24 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 104
- *   +0x0008 -> line 106
- *   +0x000c -> line 104
- *   +0x0010 -> line 107
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldShadowScaleX(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     tdstEngineObject_* p_stObject;
@@ -3273,15 +3243,6 @@ unsigned char fn_ucSetFieldShadowScaleX(HIE_tdstSuperObject_* hSuperObjPerso, td
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 111–114 */
-/* addr: 0x00212000  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 111
- *   +0x0008 -> line 113
- *   +0x000c -> line 111
- *   +0x0018 -> line 114
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldShadowScaleY(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     tdstEngineObject_* p_stObject;
@@ -3292,15 +3253,6 @@ unsigned char fn_ucGetFieldShadowScaleY(HIE_tdstSuperObject_* hSuperObjPerso, td
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 118–121 */
-/* addr: 0x00211fe0  size: 24 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 118
- *   +0x0008 -> line 120
- *   +0x000c -> line 118
- *   +0x0010 -> line 121
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldShadowScaleY(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     tdstEngineObject_* p_stObject;
@@ -3310,15 +3262,6 @@ unsigned char fn_ucSetFieldShadowScaleY(HIE_tdstSuperObject_* hSuperObjPerso, td
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 150–154 */
-/* addr: 0x00211fa0  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 150
- *   +0x0008 -> line 151
- *   +0x000c -> line 150
- *   +0x002c -> line 154
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPosition(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     ((int*)p_stGetSetParam)[0] = ((int*)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3)[0];
@@ -3329,94 +3272,36 @@ unsigned char fn_ucGetFieldPosition(HIE_tdstSuperObject_* hSuperObjPerso, tdstGe
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 169–169 */
-/* addr: 0x00211f90  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 169
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldOrientation(void)
 {
     return 0;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 178–194 */
-/* addr: 0x00211e20  size: 360 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 178
- *   +0x0004 -> line 183
- *   +0x001c -> line 184
- *   +0x0024 -> line 183
- *   +0x0028 -> line 184
- *   +0x0094 -> line 186
- *   +0x0098 -> line 188
- *   +0x009c -> line 186
- *   +0x00a8 -> line 188
- *   +0x00ac -> line 186
- *   +0x00b0 -> line 188
- *   +0x00b4 -> line 186
- *   +0x00b8 -> line 188
- *   +0x00bc -> line 186
- *   +0x00c0 -> line 188
- *   +0x00e0 -> line 189
- *   +0x013c -> line 192
- *   +0x0144 -> line 193
- *   +0x0148 -> line 192
- *   +0x0160 -> line 194
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+/* Level 4 gives retail's f2/f3 roles (-O3 swaps them); the VU0 block in
+ * MAT_fn_vApplyOnVertex must be .set noreorder so the scheduler keeps the
+ * mtc1 zero at retail's slot. */
+#pragma optimization_level 4
 unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
+    MTH3D_tdstVector_ stVertexDirection, stVertex;
     float xNorm;
-    MTH3D_tdstVector_ stVertexDirection;
-    MTH3D_tdstVector_ stVertex;
-    MTH3D_tdstVector_* p_stTrans;
 
     MTH3D_M_vSetVectorElements(&stVertexDirection, 0.0f, -1.0f, 0.0f);
     MAT_fn_vApplyOnVertex(&stVertexDirection, hSuperObjPerso->hGlobalMatrix, &stVertexDirection);
 
-    {
-        p_stTrans = POS_fn_p_stGetTranslationVector(hSuperObjPerso->hGlobalMatrix);
-        ((int*)&stVertex)[0] = ((int*)p_stTrans)[0];
-        ((int*)&stVertex)[1] = ((int*)p_stTrans)[1];
-        ((int*)&stVertex)[2] = ((int*)p_stTrans)[2];
-    }
+    POS_fn_vGetTranslationVector(hSuperObjPerso->hGlobalMatrix, &stVertex);
 
     MTH3D_M_vSubVector(&stVertexDirection, &stVertexDirection, &stVertex);
-    xNorm = MTH_xSqrt(MTH_xSqr3(stVertexDirection.xX, stVertexDirection.xY, stVertexDirection.xZ));
-    if (xNorm != 0.0f)
-    {
-        MTH3D_M_vMulScalarVector(&stVertexDirection, 1.0f / xNorm, &stVertexDirection);
-    }
-    ((int*)p_stGetSetParam)[0] = *(int*)&stVertexDirection.xX;
-    ((int*)p_stGetSetParam)[1] = *(int*)&stVertexDirection.xY;
-    ((int*)p_stGetSetParam)[2] = *(int*)&stVertexDirection.xZ;
-    *(tdeVariableType_*)((char*)p_stGetSetParam + 12) = E_vt_Vector;
+    xNorm = MTH_xSqrt(MTH_xSqr3(stVertexDirection.xX, stVertexDirection.xY, stVertexDirection.xZ)); if (xNorm != 0.0f) MTH3D_M_vMulScalarVector(&stVertexDirection, 1.0f / xNorm, &stVertexDirection);
+
+
+    MTH3D_M_vCopyVector((MTH3D_tdstVector_*)p_stGetSetParam, &stVertexDirection); p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }
+#pragma optimization_level reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 207–228 */
-/* addr: 0x00211da0  size: 116 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 207
- *   +0x0004 -> line 213
- *   +0x0008 -> line 207
- *   +0x0010 -> line 211
- *   +0x001c -> line 214
- *   +0x0024 -> line 217
- *   +0x002c -> line 218
- *   +0x0034 -> line 221
- *   +0x0044 -> line 223
- *   +0x0048 -> line 221
- *   +0x004c -> line 223
- *   +0x0054 -> line 226
- *   +0x0058 -> line 227
- *   +0x005c -> line 226
- *   +0x0064 -> line 228
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldSpeed(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     DNM_stDynamics* p_stDynamic;
@@ -3443,25 +3328,6 @@ unsigned char fn_ucGetFieldSpeed(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSe
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 231–252 */
-/* addr: 0x00211d20  size: 124 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 231
- *   +0x0004 -> line 236
- *   +0x0008 -> line 231
- *   +0x0010 -> line 234
- *   +0x001c -> line 238
- *   +0x0024 -> line 241
- *   +0x002c -> line 242
- *   +0x0034 -> line 245
- *   +0x004c -> line 246
- *   +0x0050 -> line 245
- *   +0x005c -> line 246
- *   +0x0064 -> line 250
- *   +0x0068 -> line 251
- *   +0x006c -> line 252
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldNormSpeed(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     MTH3D_tdstVector_* p_stCurrSpeed;
@@ -3489,21 +3355,6 @@ unsigned char fn_ucGetFieldNormSpeed(HIE_tdstSuperObject_* hSuperObjPerso, tdstG
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 256–266 */
-/* addr: 0x00211cc0  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 256
- *   +0x0004 -> line 262
- *   +0x0008 -> line 256
- *   +0x000c -> line 262
- *   +0x0010 -> line 256
- *   +0x0014 -> line 262
- *   +0x0024 -> line 263
- *   +0x002c -> line 265
- *   +0x0030 -> line 263
- *   +0x0048 -> line 266
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     /* The retail code passes null axis pointers and copies through them. */
@@ -3519,21 +3370,6 @@ unsigned char fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject_* hSuperObjPerso, t
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 269–278 */
-/* addr: 0x00211c60  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 269
- *   +0x0004 -> line 275
- *   +0x0008 -> line 269
- *   +0x000c -> line 275
- *   +0x0010 -> line 269
- *   +0x0014 -> line 275
- *   +0x0024 -> line 276
- *   +0x002c -> line 277
- *   +0x0030 -> line 276
- *   +0x0048 -> line 278
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldAbsoluteAxisY(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     /* The retail code passes null axis pointers and copies through them. */
@@ -3549,21 +3385,6 @@ unsigned char fn_ucGetFieldAbsoluteAxisY(HIE_tdstSuperObject_* hSuperObjPerso, t
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 281–290 */
-/* addr: 0x00211c00  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 281
- *   +0x0004 -> line 287
- *   +0x0008 -> line 281
- *   +0x000c -> line 287
- *   +0x0010 -> line 281
- *   +0x0014 -> line 287
- *   +0x0024 -> line 288
- *   +0x002c -> line 289
- *   +0x0030 -> line 288
- *   +0x0048 -> line 290
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldAbsoluteAxisZ(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
     /* The retail code passes null axis pointers and copies through them. */
@@ -3579,17 +3400,6 @@ unsigned char fn_ucGetFieldAbsoluteAxisZ(HIE_tdstSuperObject_* hSuperObjPerso, t
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 297–303 */
-/* addr: 0x00211bb0  size: 80 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 297
- *   +0x000c -> line 300
- *   +0x001c -> line 301
- *   +0x0024 -> line 302
- *   +0x0028 -> line 301
- *   +0x0040 -> line 303
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     union { MTH3D_tdstVector_ stVector; unsigned int a3_ulWord[3]; } uVector;
@@ -3600,16 +3410,6 @@ unsigned char fn_ucGetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam_* 
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 306–310 */
-/* addr: 0x00211b90  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 306
- *   +0x0008 -> line 308
- *   +0x0010 -> line 310
- *   +0x0014 -> line 309
- *   +0x0018 -> line 310
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetGlobalVectorForPadNumber(AI_g_ucLastMarioPadUsed, (MTH3D_tdstVector_*)p_stGetSetParam);
@@ -3617,15 +3417,6 @@ unsigned char fn_ucSetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam_* 
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 313–317 */
-/* addr: 0x00211b50  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 313
- *   +0x000c -> line 315
- *   +0x002c -> line 316
- *   +0x0030 -> line 317
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.lValue = IPT_fn_vGetHAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
@@ -3633,16 +3424,6 @@ unsigned char fn_ucGetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam_
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 320–326 */
-/* addr: 0x00211b20  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 320
- *   +0x0008 -> line 323
- *   +0x0014 -> line 326
- *   +0x0018 -> line 325
- *   +0x001c -> line 326
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetHAxisForPadNumber(AI_g_ucLastMarioPadUsed, (short)p_stGetSetParam->uDummy.uParam.lValue);
@@ -3650,15 +3431,6 @@ unsigned char fn_ucSetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam_
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 329–333 */
-/* addr: 0x00211ae0  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 329
- *   +0x000c -> line 331
- *   +0x002c -> line 332
- *   +0x0030 -> line 333
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.lValue = IPT_fn_wGetVAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
@@ -3666,16 +3438,6 @@ unsigned char fn_ucGetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam_* 
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 336–340 */
-/* addr: 0x00211ab0  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 336
- *   +0x0008 -> line 338
- *   +0x0014 -> line 340
- *   +0x0018 -> line 339
- *   +0x001c -> line 340
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetVAxisForPadNumber(AI_g_ucLastMarioPadUsed, (short)p_stGetSetParam->uDummy.uParam.lValue);
@@ -3683,16 +3445,6 @@ unsigned char fn_ucSetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam_* 
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 343–347 */
-/* addr: 0x00211a70  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 343
- *   +0x000c -> line 345
- *   +0x0024 -> line 347
- *   +0x0028 -> line 346
- *   +0x002c -> line 347
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
@@ -3701,16 +3453,6 @@ unsigned char fn_ucGetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam_* p
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 350–354 */
-/* addr: 0x00211a40  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 350
- *   +0x0008 -> line 352
- *   +0x0014 -> line 354
- *   +0x0018 -> line 353
- *   +0x001c -> line 354
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
@@ -3718,16 +3460,6 @@ unsigned char fn_ucSetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam_* p
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 357–361 */
-/* addr: 0x00211a00  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 357
- *   +0x000c -> line 359
- *   +0x0024 -> line 361
- *   +0x0028 -> line 360
- *   +0x002c -> line 361
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
@@ -3736,16 +3468,6 @@ unsigned char fn_ucGetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 364–368 */
-/* addr: 0x002119d0  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 364
- *   +0x0008 -> line 366
- *   +0x0014 -> line 368
- *   +0x0018 -> line 367
- *   +0x001c -> line 368
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
@@ -3753,16 +3475,6 @@ unsigned char fn_ucSetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 371–375 */
-/* addr: 0x00211990  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 371
- *   +0x000c -> line 373
- *   +0x0024 -> line 375
- *   +0x0028 -> line 374
- *   +0x002c -> line 375
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed);
@@ -3771,16 +3483,6 @@ unsigned char fn_ucGetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam_*
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 378–382 */
-/* addr: 0x00211960  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 378
- *   +0x0008 -> line 380
- *   +0x0014 -> line 382
- *   +0x0018 -> line 381
- *   +0x001c -> line 382
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
@@ -3788,16 +3490,6 @@ unsigned char fn_ucSetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam_*
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 385–389 */
-/* addr: 0x00211920  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 385
- *   +0x000c -> line 387
- *   +0x0024 -> line 389
- *   +0x0028 -> line 388
- *   +0x002c -> line 389
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldPadSector(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     *(int*)p_stGetSetParam = IPT_fn_xGetSectorForPadNumber(AI_g_ucLastMarioPadUsed);
@@ -3806,16 +3498,6 @@ unsigned char fn_ucGetFieldPadSector(void* p_stContext, tdstGetSetParam_* p_stGe
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 392–396 */
-/* addr: 0x002118f0  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 392
- *   +0x0008 -> line 394
- *   +0x0014 -> line 396
- *   +0x0018 -> line 395
- *   +0x001c -> line 396
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldPadSector(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetSectorForPadNumber(AI_g_ucLastMarioPadUsed, *(int*)p_stGetSetParam);
@@ -3823,14 +3505,6 @@ unsigned char fn_ucSetFieldPadSector(void* p_stContext, tdstGetSetParam_* p_stGe
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 409–411 */
-/* addr: 0x002118d0  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 409
- *   +0x0008 -> line 410
- *   +0x000c -> line 411
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldSystemDate(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     (void)p_stContext;
@@ -3840,26 +3514,12 @@ unsigned char fn_ucGetFieldSystemDate(void* p_stContext, tdstGetSetParam_* p_stG
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 418–418 */
-/* addr: 0x002118c0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 418
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldSystemDate(void)
 {
     return 1;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 430–432 */
-/* addr: 0x002118a0  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 430
- *   +0x0008 -> line 431
- *   +0x000c -> line 432
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucGetFieldSystemTime(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     (void)p_stContext;
@@ -3869,12 +3529,6 @@ unsigned char fn_ucGetFieldSystemTime(void* p_stContext, tdstGetSetParam_* p_stG
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 439–439 */
-/* addr: 0x00211890  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 439
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char fn_ucSetFieldSystemTime(void)
 {
     return 1;

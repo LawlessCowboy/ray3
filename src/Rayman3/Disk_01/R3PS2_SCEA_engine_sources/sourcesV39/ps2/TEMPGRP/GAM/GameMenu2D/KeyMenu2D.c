@@ -848,12 +848,12 @@ int fn_iAppendKey(unsigned char* _LastKey, int _LastKeyLength, unsigned char* _N
  */
 void fn_vXorEncrypt(unsigned char* _LastKey, int length, int direction)
 {
-    int i;
     unsigned char* p;
     unsigned int pval;
     unsigned int val2;
     unsigned int val;
-    int last_val;
+    unsigned int last_val; /* debug says int; int adds an andi 0xff */
+    int i;
 
     i = 0;
     p = _LastKey;
@@ -869,8 +869,8 @@ void fn_vXorEncrypt(unsigned char* _LastKey, int length, int direction)
     {
         pval = *p;
         val2 = val ^ last_val;
-        last_val = val;
         *p = pval ^ val2;
+        last_val = val;
         val = (val + pval + 2 - direction) & 0x1f;
         i += direction;
         p += direction;

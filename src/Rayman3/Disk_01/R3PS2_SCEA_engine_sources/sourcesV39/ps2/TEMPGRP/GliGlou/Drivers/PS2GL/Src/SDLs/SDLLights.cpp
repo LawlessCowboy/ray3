@@ -1329,7 +1329,7 @@ int GLI_vSetParaSphericalLight(GLI_tdstLight_* pLight, unsigned int LightID, flo
     else
         xDamp = pLight->OOSqDiv * (pLight->SqFar - fNorm);
 
-    *(int*)&stVect.xX = *(int*)&pLight->stMatrix.stTransformMatrix.stCol_2.xX; *(int*)&stVect.xY = *(int*)&pLight->stMatrix.stTransformMatrix.stCol_2.xY; *(int*)&stVect.xZ = *(int*)&pLight->stMatrix.stTransformMatrix.stCol_2.xZ;
+    ((int*)&stVect)[0] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[0]; ((int*)&stVect)[1] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[1]; ((int*)&stVect)[2] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[2];
     (*LightPos)[LightID][0] = -stVect.xX;
     (*LightPos)[LightID][1] = -stVect.xY;
     (*LightPos)[LightID][2] = -stVect.xZ;

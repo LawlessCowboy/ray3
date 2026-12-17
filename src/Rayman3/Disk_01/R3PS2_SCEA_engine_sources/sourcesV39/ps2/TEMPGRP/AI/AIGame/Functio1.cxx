@@ -413,9 +413,9 @@ inline void MTH3D_M_vCopy(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
     R->xY = A->xY;
     R->xZ = A->xZ;
 }
-inline long MTH_M_xRealToLong(float _xValue)
+inline int MTH_M_xRealToLong(float _xValue)
 {
-    long _lResult;
+    int _lResult;
     asm
     {
         cvt.w.s f30, _xValue
@@ -1207,6 +1207,9 @@ tdstNodeInterpret_* fn_p_stCode4LitAxeZDx(HIE_tdstSuperObject_* p_SuperObjPerso,
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Level 4 gives retail's register choices here (it was a pure renaming at the default level). */
+#pragma push
+#pragma optimization_level 4
 tdstNodeInterpret_* fn_p_stCode4VecteurPointAxe(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     union { MTH3D_tdstVector_ stResult; unsigned int aResult[3]; };
@@ -1310,6 +1313,8 @@ tdstNodeInterpret_* fn_p_stCode4VecteurPointAxe(HIE_tdstSuperObject_* p_SuperObj
     p_stValue->eType = (tdeVariableType_)21;
     return p_stTree;
 }
+#pragma pop
+
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Functio1.cxx lines 876–962 */
 /* addr: 0x00220930  size: 432 bytes */
@@ -1538,24 +1543,127 @@ tdstNodeInterpret_* fn_p_stGetDTFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern "C" float acosf(float);
+inline void fn_vSetVertexParam(tdstGetSetParam_* p_stValue, MTH3D_tdstVector_* p_stVertex)
+{
+    ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = ((unsigned int*)p_stVertex)[0];
+    ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = ((unsigned int*)p_stVertex)[1];
+    ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = ((unsigned int*)p_stVertex)[2];
+    p_stValue->eType = (tdeVariableType_)21;
+}
+/* R5900 accumulator a*b - c*d (mula.s/msub.s), which MWCC cannot emit from C. */
+inline float MTH_M_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
+{
+    float _xResult;
+    asm { mula.s _xA, _xB }
+    asm { msub.s _xResult, _xC, _xD }
+    return _xResult;
+}
+#define MTH3D_M_vCrossProductVector(VectDest, VectA, VectB) { MTH3D_tdstVector_ VectTmp; VectTmp.xX = MTH_M_xMulSubMul((VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY); VectTmp.xY = MTH_M_xMulSubMul((VectA)->xZ, (VectB)->xX, (VectA)->xX, (VectB)->xZ); VectTmp.xZ = MTH_M_xMulSubMul((VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX); ((unsigned int*)(VectDest))[0] = ((unsigned int*)&VectTmp)[0]; ((unsigned int*)(VectDest))[1] = ((unsigned int*)&VectTmp)[1]; ((unsigned int*)(VectDest))[2] = ((unsigned int*)&VectTmp)[2]; }
 tdstNodeInterpret_* fn_p_stGetNormalCollideVector(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     float xNorm;
-    MTH3D_tdstVector_ VectTmp;
-    HIE_tdstSuperObject_* p_stResultOwnerPerso;
     tdstGetSetParam_ stParam;
-    AI_tdstMind_* p_stMind;
     unsigned char ucVarId;
+    AI_tdstMind_* p_stMind;
     float xTmp;
-    MTH3D_tdstVector_ stVertical;
     unsigned int ulSurfState;
     int lWhichObstacle;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdstSuperObject_* p_stResultOwnerPerso;
     DNM_stObstacle* p_stObstacle;
     DNM_stReport* p_stDynamReport;
     MTH3D_tdstVector_ stNormalVector;
     tdeFuncId_ eFuncId;
-    /* TODO: decompile from asm/... */
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    stNormalVector.xX = 0.0f; stNormalVector.xY = 0.0f; stNormalVector.xZ = 0.0f;
+    p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
+    switch (eFuncId) {
+    case 0x10D:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lWhichObstacle = p_stValue->uParam.lValue;
+        if (fn_bIsTransitionInProgress())
+            lWhichObstacle = 0xFFFF;
+        switch (lWhichObstacle) {
+        default:
+            fn_vSetVertexParam(p_stValue, &stNormalVector);
+            return p_stTree;
+        case 0:
+            p_stObstacle = &p_stDynamReport->m_stObstacle;
+            break;
+        case 1:
+            p_stObstacle = &p_stDynamReport->m_stGround;
+            break;
+        case 2:
+            p_stObstacle = &p_stDynamReport->m_stWall;
+            break;
+        case 3:
+            p_stObstacle = &p_stDynamReport->m_stCharacter;
+            break;
+        case 4:
+            p_stObstacle = &p_stDynamReport->m_stWater;
+            break;
+        case 5:
+            p_stObstacle = &p_stDynamReport->m_stCeil;
+            break;
+        }
+        fn_vSetVertexParam(p_stValue, &p_stObstacle->m_stNorm);
+        return p_stTree;
+    case 0x10A:
+    case 0x10B:
+    case 0x10C:
+        ulSurfState = p_stDynamReport->m_ulCurrSurfaceState;
+        if ((ulSurfState & 0x10000) == 0x10000) {
+            p_stObstacle = &p_stDynamReport->m_stCharacter;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if ((ulSurfState & 1) == 1) {
+            p_stObstacle = &p_stDynamReport->m_stGround;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if ((ulSurfState & 4) == 4) {
+            p_stObstacle = &p_stDynamReport->m_stWall;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if ((ulSurfState & 0x40) == 0x40) {
+            p_stObstacle = &p_stDynamReport->m_stWater;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if ((ulSurfState & 0x10) == 0x10) {
+            p_stObstacle = &p_stDynamReport->m_stCeil;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if (ulSurfState == 0) {
+            p_stObstacle = &p_stDynamReport->m_stObstacle;
+            MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, &p_stObstacle->m_stNorm);
+        }
+        if (!(stNormalVector.xX == 0.0f && stNormalVector.xY == 0.0f && stNormalVector.xZ == 0.0f)) {
+            xNorm = MTH_xSqrt(MTH_xSqr3(stNormalVector.xX, stNormalVector.xY, stNormalVector.xZ));
+            if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalar(&stNormalVector, &stNormalVector, xNorm); }
+        }
+        if (eFuncId == 0x10B || eFuncId == 0x10C) {
+            MTH3D_tdstVector_ stVertical = { 0.0f, 0.0f, 1.0f };
+            if (eFuncId == 0x10B)
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            if (p_stTree->eType == 2) p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso); else p_stResultOwnerPerso = p_SuperObjPerso; p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; ucVarId = *(unsigned char*)p_stTree; p_stTree++;
+            xTmp = acosf(MTH3D_xScalarProduct(&stVertical, &stNormalVector)) * 57.29578f;
+            MTH3D_M_vCrossProductVector(&stVertical, &stNormalVector, &stVertical);
+            MTH3D_M_vCrossProductVector(&stNormalVector, &stVertical, &stNormalVector);
+            if (!(stNormalVector.xX == 0.0f && stNormalVector.xY == 0.0f && stNormalVector.xZ == 0.0f)) {
+                xNorm = MTH_xSqrt(MTH_xSqr3(stNormalVector.xX, stNormalVector.xY, stNormalVector.xZ));
+                if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalar(&stNormalVector, &stNormalVector, xNorm); }
+            }
+            stParam.uParam.xValue = xTmp; stParam.eType = (tdeVariableType_)8;
+            fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+        }
+        fn_vSetVertexParam(p_stValue, &stNormalVector);
+        return p_stTree;
+    default:
+        break;
+    }
+    fn_vOnAIErm_M_UpdateLastError(39, NULL);
+    return p_stTree;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Functio1.cxx lines 1230–1290 */
@@ -2888,22 +2996,41 @@ tdstNodeInterpret_* fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject_* p_SuperOb
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Copies a vector through a float pointer. Unlike a struct assignment, this
+ * keeps the destination local in memory rather than in FPRs, so it can be
+ * declared before stInitVector and take the lower stack slot, as in retail. */
+inline void MTH3D_M_vCopyVectorFloats(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
+{
+    float* d = (float*)_d;
+    float x, y, z;
+    x = _s->xX;
+    y = _s->xY;
+    z = _s->xZ;
+    d[2] = z;
+    d[1] = y;
+    d[0] = x;
+}
 tdstNodeInterpret_* fn_p_stComputeRebondVector(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    float xDot, xCoef, xNorm;
+    MTH3D_tdstVector_ stNormalVector;
+    float xReactionNorm;
+    float xCoefAbsorption;
+
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     MTH3D_tdstVector_ stInitVector = p_stValue->uParam.stVectorValue;
+
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    MTH3D_tdstVector_ stNormalVector = p_stValue->uParam.stVectorValue;
+    MTH3D_M_vCopyVectorFloats(&stNormalVector, &p_stValue->uParam.stVectorValue);
+
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    if (p_stValue->eType == 8) { xNorm = p_stValue->uParam.xValue; } else { xNorm = (float)p_stValue->uParam.lValue; }
-    xDot = MTH3D_xScalarProduct(&stInitVector, &stNormalVector);
+    if (p_stValue->eType == 8) { xCoefAbsorption = p_stValue->uParam.xValue; } else { xCoefAbsorption = (float)p_stValue->uParam.lValue; }
+
+    xReactionNorm = -2.0f * MTH3D_xScalarProduct(&stInitVector, &stNormalVector);
     MTH3D_tdstVector_ stReactionVector;
-    xCoef = -2.0f * xDot;
-    MTH3D_M_vMulScalar(&stReactionVector, &stNormalVector, xCoef);
+    MTH3D_M_vMulScalar(&stReactionVector, &stNormalVector, xReactionNorm);
     MTH3D_M_vAddVector(&stReactionVector, &stReactionVector, &stInitVector);
-    MTH3D_M_vMulScalar(&stReactionVector, &stReactionVector, xNorm);
-    *(int*)&p_stValue->uParam.stVectorValue.xX = *(int*)&stReactionVector.xX; *(int*)&p_stValue->uParam.stVectorValue.xY = *(int*)&stReactionVector.xY; *(int*)&p_stValue->uParam.stVectorValue.xZ = *(int*)&stReactionVector.xZ;
+    MTH3D_M_vMulScalar(&stReactionVector, &stReactionVector, xCoefAbsorption);
+    MTH3D_M_vCopyWords(&p_stValue->uParam.stVectorValue, &stReactionVector);
     p_stValue->eType = (tdeVariableType_)21;
     return p_stTree;
 }
@@ -3002,14 +3129,6 @@ tdstNodeInterpret_* fn_p_stComputeRebondVector(HIE_tdstSuperObject_* p_SuperObjP
 /* fn_p_stVectorAndAngle helpers */
 extern "C" tdstNodeInterpret_* fn_p_stSkipThisArgument(tdstNodeInterpret_*);
 extern "C" float acosf(float);
-/* R5900 accumulator a*b - c*d (mula.s/msub.s), which MWCC cannot emit from C. */
-inline float MTH_M_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
-{
-    float _xResult;
-    asm { mula.s _xA, _xB }
-    asm { msub.s _xResult, _xC, _xD }
-    return _xResult;
-}
 tdstNodeInterpret_* fn_p_stVectorAndAngle(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
@@ -4522,6 +4641,19 @@ tdstNodeInterpret_* fn_p_stGetXBoxRegion(HIE_tdstSuperObject_* p_SuperObjPerso, 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+extern "C" char* strcpy(char*, const char*);
+extern "C" char* Strcat(char*, const char*);
+extern "C" char* fn_szGetGameDataPath(void);
+extern "C" __sFILE* fopen(const char*, const char*);
+extern "C" unsigned int fread(void*, unsigned int, unsigned int, __sFILE*);
+extern "C" int fseek(__sFILE*, long, int);
+extern "C" int fclose(__sFILE*);
+extern "C" void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
+extern "C" char* FON_fn_szGetTextPointerForHandle(int hString);
+extern "C" char g_CreditsPath[256];
+extern "C" int g_CreditsVariables[];
+extern "C" unsigned int g_MaxLinePerChapter;
+extern "C" char** g_ppCreditsCurrentChapter;
 tdstNodeInterpret_* fn_p_stCreditsManagementFunctions(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     int begin;
@@ -4529,19 +4661,190 @@ tdstNodeInterpret_* fn_p_stCreditsManagementFunctions(HIE_tdstSuperObject_* p_Su
     unsigned int i;
     unsigned int NbNames;
     unsigned int ligne;
-    unsigned int lIndex;
     unsigned int lLanguage;
     unsigned int lPage;
-    tdstGetSetParam_ stParam;
-    long offset;
     int r;
-    char buffer[101];
-    int end;
     unsigned int pages;
     unsigned int caract;
     unsigned int lChapter;
-    __sFILE* pCreditsFile;
     unsigned int header;
     tdeFuncId_ eFuncId;
-    /* TODO: decompile from asm/... */
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    switch (eFuncId)
+    {
+    case 0x174:
+    {
+        char buffer[101];
+        __sFILE* pCreditsFile;
+        header = 1;
+        strcpy(g_CreditsPath, fn_szGetGameDataPath());
+        Strcat(g_CreditsPath, "\\Credits.txt");
+        pCreditsFile = fopen(g_CreditsPath, "r");
+        g_CreditsVariables[0] = 0;
+        NbNames = fread(buffer, 1, 100, pCreditsFile);
+        while (NbNames > 10)
+        {
+            for (i = 0; i < NbNames - 10; i++)
+            {
+                if (((char*)(int)buffer)[i] == '\\' && atoi(((char*)(int)buffer + (i + 1))) == header)
+                {
+                    g_CreditsVariables[header] = atoi((char*)((unsigned int)buffer + (unsigned int)(i + 3)));
+                    header++;
+                }
+                if (((char*)(int)buffer)[i] == '\\' && ((char*)(int)buffer)[i + 1] == 'c')
+                    g_CreditsVariables[0]++;
+            }
+            fseek(pCreditsFile, -10, 1);
+            NbNames = fread(buffer, 1, 100, pCreditsFile);
+        }
+        fclose(pCreditsFile);
+        g_MaxLinePerChapter = g_CreditsVariables[4] + g_CreditsVariables[1] * (g_CreditsVariables[4] + 1 + g_CreditsVariables[2]);
+        g_ppCreditsCurrentChapter = (char**)HMU_fn_p_vMalloc(g_MaxLinePerChapter * sizeof(char*), 1);
+        for (i = 0; i < g_MaxLinePerChapter; i++)
+            g_ppCreditsCurrentChapter[i] = (char*)HMU_fn_p_vMalloc(g_CreditsVariables[3] + 1, 1);
+        p_stValue->uParam.lValue = g_CreditsVariables[0];
+        p_stValue->eType = (tdeVariableType_)7;
+        break;
+    }
+    case 0x175:
+    {
+        tdstGetSetParam_ stParam;
+        char buffer[101];
+        __sFILE* pCreditsFile;
+        int end;
+        long offset;
+        unsigned int lIndex;
+        int k;
+        begin = 0;
+        end = 0;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { lChapter = MTH_M_xRealToLong(stParam.uParam.xValue); } else { lChapter = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { lIndex = MTH_M_xRealToLong(stParam.uParam.xValue); } else { lIndex = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hText = FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue);
+        for (k = 0; k < (int)g_MaxLinePerChapter; k++)
+            for (caract = 0; caract <= g_CreditsVariables[3]; caract++)
+                g_ppCreditsCurrentChapter[k][caract] = 0;
+        ligne = 0;
+        caract = 0;
+        pCreditsFile = fopen(g_CreditsPath, "r");
+        r = fread(buffer, 1, 100, pCreditsFile);
+        offset = r;
+        while (r != 0 && end == 0)
+        {
+            for (i = 0; (int)i < r - 1 || (r < 100 && (int)i < r); i++)
+            {
+                if (begin == 2)
+                {
+                    if (r > 1 && ((char*)(int)buffer)[i] == '\\' && ((char*)(int)buffer)[i + 1] == 'c')
+                    {
+                        end = 1;
+                        break;
+                    }
+                    if (((char*)(int)buffer)[i] == '\n')
+                    {
+                        if (caract != 0 || ligne == 0)
+                        {
+                            ligne++;
+                            caract = 0;
+                        }
+                    }
+                    else if (ligne != 0 && ligne <= g_MaxLinePerChapter && caract < g_CreditsVariables[3])
+                    {
+                        g_ppCreditsCurrentChapter[ligne - 1][caract] = ((char*)(int)buffer)[i];
+                        caract++;
+                    }
+                }
+                else if (((char*)(int)buffer)[i] == '\\' && ((char*)(int)buffer)[i + 1] == 'c')
+                {
+                    if (begin == 0)
+                    {
+                        offset += (int)(i - r - 2);
+                        fseek(pCreditsFile, offset, 0);
+                        begin = 1;
+                        break;
+                    }
+                    if (atoi(((char*)(unsigned int)buffer + (i + 2))) == lChapter)
+                        begin = 2;
+                    else
+                        begin = 0;
+                }
+            }
+            if (r == 100 || begin == 1)
+            {
+                fseek(pCreditsFile, -1, 1);
+                offset--;
+                r = fread(buffer, 1, 100, pCreditsFile);
+                offset += r;
+            }
+            else
+                break;
+        }
+        fclose(pCreditsFile);
+        pages = 0;
+        for (ligne = 0; ligne < g_MaxLinePerChapter; ligne++)
+        {
+            if (g_ppCreditsCurrentChapter[ligne][0] == '\\' && g_ppCreditsCurrentChapter[ligne][1] == 'p' && atoi(g_ppCreditsCurrentChapter[ligne] + 2) == pages + 1)
+                pages++;
+            if (g_ppCreditsCurrentChapter[ligne][0] == '\\' && g_ppCreditsCurrentChapter[ligne][1] == 't' && atoi(g_ppCreditsCurrentChapter[ligne] + 2) == lIndex)
+            {
+                for (k = 2; k < g_CreditsVariables[3]; k++)
+                    if (g_ppCreditsCurrentChapter[ligne][k] == ':')
+                        memcpy(hText, &g_ppCreditsCurrentChapter[ligne][k + 1], g_CreditsVariables[3]);
+            }
+        }
+        p_stValue->uParam.lValue = pages;
+        p_stValue->eType = (tdeVariableType_)7;
+        break;
+    }
+    case 0x176:
+    {
+        tdstGetSetParam_ stParam;
+        unsigned int ulLine;
+        unsigned int ulCount;
+        unsigned int ulChar;
+        char* hPageText;
+        begin = 0;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { lPage = MTH_M_xRealToLong(stParam.uParam.xValue); } else { lPage = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { lLanguage = MTH_M_xRealToLong(stParam.uParam.xValue); } else { lLanguage = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == 8) { NbNames = MTH_M_xRealToLong(stParam.uParam.xValue); } else { NbNames = stParam.uParam.lValue; }
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hPageText = FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue);
+        ulCount = 0;
+        for (ulLine = 0; ulLine < g_MaxLinePerChapter; ulLine++)
+        {
+            if (begin)
+            {
+                if (g_ppCreditsCurrentChapter[ulLine][0] == '\\')
+                {
+                    if (g_ppCreditsCurrentChapter[ulLine][1] == 'p')
+                        break;
+                    if (NbNames == 0 && g_ppCreditsCurrentChapter[ulLine][1] == 's' && atoi(g_ppCreditsCurrentChapter[ulLine] + 2) == lLanguage)
+                    {
+                        for (ulChar = 2; ulChar < g_CreditsVariables[3]; ulChar++)
+                            if (g_ppCreditsCurrentChapter[ulLine][ulChar] == ':')
+                                memcpy(hPageText, &g_ppCreditsCurrentChapter[ulLine][ulChar + 1], g_CreditsVariables[3]);
+                    }
+                }
+                else
+                {
+                    ulCount++;
+                    if (ulCount == NbNames)
+                        memcpy(hPageText, g_ppCreditsCurrentChapter[ulLine], g_CreditsVariables[3]);
+                }
+            }
+            else if (g_ppCreditsCurrentChapter[ulLine][0] == '\\' && g_ppCreditsCurrentChapter[ulLine][1] == 'p' && atoi(g_ppCreditsCurrentChapter[ulLine] + 2) == lPage)
+                begin = 1;
+        }
+        p_stValue->uParam.lValue = ulCount;
+        p_stValue->eType = (tdeVariableType_)7;
+        break;
+    }
+    }
+    return p_stTree;
 }

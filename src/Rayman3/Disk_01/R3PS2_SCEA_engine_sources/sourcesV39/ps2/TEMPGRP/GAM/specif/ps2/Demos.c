@@ -1911,7 +1911,7 @@ inline float fn_fUncompressNumberInline(short n)
         expf <<= 23;
     }
     value.ul = (mantissa << 13) | ((sign_bit << 16) | expf);
-    return value.f;
+    return *(float*)&value.ul;
 }
 
 #define DEMO_M_CROSS(_xDst, _xA, _xB, _xC, _xD) \
@@ -2605,6 +2605,79 @@ void DEMO_fn_vSetMapToLoadWhenDemoFinished(char* _szMapName)
     g_szMapNameToLoadWhenDemoFinished[19] = 0;
 }
 
+void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, unsigned int _ulWhat, unsigned int _ulWidth, unsigned int _ulHeight, unsigned int _ulClipTop, unsigned int _ulClipLeft, unsigned int _ulClipBottom, unsigned int _ulClipRight, int _iPosX, int _iPosY);
+void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, GLI_tdstMaterial_* hVisualMaterial, float parameter);
+GLI_tdstMaterial_* fn_hGetVisualMaterialFromIndex(unsigned short uwIndex);
+unsigned int AGO3_dwGetLastHandle(void);
+void AGO3_vKill(int iHandle);
+_SND_tdstBlockEvent* SND_fn_pstGetBlockEventFromId(unsigned int Id);
+void SND_fn_vSetSwitchMaterial(int iNB);
+int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
+void GLI_fn_SinusEffect_vSetFreqMesh(int _lXFreq, int _lYFreq, int _lZFreq);
+void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq);
+void GLI_fn_SinusEffect_vSetAmplitude(MTH3D_tdstVector_* _p_stAmpVector);
+void GLI_vSetSinusEffectOnRLIAmp(float xRed, float xGreen, float xBlue);
+void GLI_vSetSinusEffectOnRLIBase(float xRed, float xGreen, float xBlue);
+void GLI_fn_SinusEffect_vSetState(char _cState);
+void GLI_fn_SinusEffect_vSetFlag(char _cFlag);
+tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(tdstFamilyList_* _hFamily, short _xIndex);
+void fn_vReInitObjectTable(tdstObjectsTablesList_* hObjectTable);
+void fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdstSuperObject_* p_stSuperObject, unsigned short w_ObjectA, unsigned short w_ObjectB);
+char* FON_fn_szGetTextPointerForHandle(int hString);
+void JFFTXT_vAddText(int StringNumber, MTH3D_tdstVector_* p_stPosition, char* pszString, unsigned int ulParameter);
+void TXT_vSetColor(int StringNumber, unsigned long ulRed, unsigned long ulGreen, unsigned long ulBlue);
+void TXT_vSetTransparence(int StringNumber, unsigned long ulTransparence);
+void TXT_vDoFadeIn(int StringNumber);
+void TXT_vDoFadeOut(int StringNumber);
+void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff);
+void fn_vMSLightSetColorRGBA(tdstMSLight_* h_MSLight, float xR, float xG, float xB, float xA);
+void fn_vMSLightSetOnOff(tdstMSLight_* h_MSLight, unsigned char ucOnOff);
+SECT_tdstListOfDNMLights_* fn_hMSLightGetLightNodeInSector(tdstMSLight_* _hMSLight);
+void SECT_fn_vIsolateDNMLightsListNode(SECT_tdstListOfDNMLights_* hNode);
+void SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject_* hSector, SECT_tdstListOfDNMLights_* hNode);
+void fn_vMSLightSetLocalLight(tdstMSLight_* h_MSLight, unsigned char bLocalLight);
+void fn_vMSLightSetOnlyLocalLight(tdstMSLight_* h_MSLight, unsigned char bOnlyLocalLight);
+HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(HIE_tdstSuperObject_* _hCharacter);
+void fn_v_SetOneSpoImmediateTeleportation(HIE_tdstSuperObject_* _hLinkedSpo, MTH3D_tdstVector_* _p_stTranslation);
+void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, MTH3D_tdstVector_* pstAxis, MAT_tdstTransformation_* hRotationMatrix);
+void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSO);
+void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
+void MAT_fn_vNormalize(MAT_tdstTransformation_* _hTransform);
+void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* _hSprObj);
+void fn_v_TranslateOneCharacterImmediateTeleportation(HIE_tdstSuperObject_* _hPerso, MTH3D_tdstVector_* _p_stTranslation);
+void fn_vAddSubAnimation(HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim, unsigned char bStop, unsigned int ulLoop, unsigned char bMerge, float xFrame);
+void fn_vRemoveSubAnimation(HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
+void fn_vStopSubAnimationAtEnd(HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
+int lCreateCheapCharacterList(unsigned int ulMax, HIE_tdstSuperObject_* pRefObj);
+void AddCheapCharacter(unsigned int ulInd, MTH3D_tdstVector_* pPos);
+void ActivateCheapCharacter(unsigned int ulInd, unsigned int ulIndChar, unsigned char bActivate);
+void fn_vUpdateCharacterSkinList(tdst3dData_* h_3dData, GLI_tdstMaterial_* hMaterial, long _xSkinIndex);
+void fn_vToggleCinemascope(int bValue);
+void fn_vChangeStorageBank(unsigned char ucStorageBank);
+tdstAnim3d_* fn_p_stGetAnimInState(tdstState_* h_State);
+tdstState_* fn_hMergeAnimForInterpolation(tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter);
+CINE_tdstCine_* CINE_fn_hGetCineAtIndex(int iPos);
+void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine);
+unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine_* hCine);
+
+#define M_DEMO_READ(_p, _n) \
+    memcpy((_p), (void*)gp_DEMO_CurrentPosInMemory, (_n)); \
+    gp_DEMO_CurrentPosInMemory += (_n);
+
+#define M_DEMO_SO_ELEMENT(_n) \
+    (&((LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt*)g_hDemoSOList)->hFirstElementOpt[_n])
+
+#define M_DEMO_UNCOMPRESS_VECTOR(_p_stDst, _a_sSrc) \
+    (_p_stDst)->xX = fn_fUncompressNumberInline((_a_sSrc)[0]); (_p_stDst)->xY = fn_fUncompressNumberInline((_a_sSrc)[1]); (_p_stDst)->xZ = fn_fUncompressNumberInline((_a_sSrc)[2]);
+
+#define M_GetEngineObject(_hSO) \
+    ((_hSO)->ulTypeOfLinkedObject != 2 ? NULL : (_hSO)->hLinkedObject.p_stCharacter)
+
+inline HIE_tdstSuperObject_* fn_hGetSuperObjectInChannel(tdstAChannel_* hChannelArray, unsigned short uwChannel)
+{
+    return hChannelArray ? hChannelArray[uwChannel].hSupObject : NULL;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 4624–5742 */
 /* addr: 0x002843c0  size: 7368 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3213,230 +3286,745 @@ void DEMO_fn_vSetMapToLoadWhenDemoFinished(char* _szMapName)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline tdstState_* DEMO_hGetStateFromNumber(tdst3dData_* h_3dData, unsigned short iStateNumber)
+{
+    return iStateNumber < h_3dData->h_Family->hForStateArray.lNumberOfElementsOpt ? &h_3dData->h_Family->hForStateArray.hFirstElementOpt[iStateNumber] : NULL;
+}
+
+#pragma push
+#pragma optimization_level 4
 void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
 {
-    CINE_tdstCine_* hCine;
-    short s16CineNumber;
-    unsigned int ulNbFramesForIntermAnim;
-    unsigned short uwFirstFrameInWantedState;
-    tdstState_* h_ResultState;
-    HIE_tdstSuperObject_* hSO;
-    short s16CompressedNLParameter;
-    unsigned short u16NbFrames;
-    unsigned short u16WantedStateNumber;
-    unsigned short uwPreviousFrame;
-    unsigned short u16PreviousStateNumber;
-    unsigned short u16TmpStateId;
-    unsigned short wSO_Number;
-    unsigned char ucMode;
-    unsigned char ucIndex;
-    unsigned short uwBlockId;
-    tdstDemoSOList_* p_stListElement;
-    tdstStandardGame_* hStdGame;
-    unsigned int ulCurrentBits;
-    unsigned int ulMask;
-    unsigned char bSetOrClear;
-    unsigned char ucBitIndex;
-    char* pcNewPosition;
-    unsigned char bActivate;
-    unsigned char ucCharIndex;
-    unsigned char ucListIndex;
-    MTH3D_tdstVector_ stPosition;
-    short* param0;
-    short a3_fCompressedVector[3];
-    unsigned char u8Max;
-    unsigned short u16SubAnim;
-    unsigned int ulLoop;
-    unsigned char bMerge;
-    short s16Frame;
-    unsigned short u16LoopAndFlags;
-    MTH3D_tdstVector_ stTranslationVector;
-    MAT_tdstTransformation_ stRotationMatrix;
-    HIE_tdstSuperObject_* hSpo;
-    short s16CompressedFloat;
-    unsigned short u16Type;
-    HIE_tdstSuperObject_* hSector;
-    HIE_tdstSuperObject_* p_SuperObjPersoTreated;
-    tdstMSLight_* h_MSLight;
-    short bOnlyLocal;
-    short bLocal;
-    short bOnOff;
-    GEO_tdstColor_ stColor;
-    int bFrameMode;
-    int iStringNumber;
-    unsigned int ulTransparence;
-    unsigned int ulBlue;
-    unsigned int ulGreen;
-    unsigned int ulRed;
-    char* szTableString;
-    int hText;
-    int NumeroVp;
-    float xParameter;
-    char* p_szString;
-    unsigned int ulStringLen;
-    unsigned char ucObj2;
-    unsigned char ucObj1;
-    tdstFamilyList_* hFamily;
-    unsigned short uwFamilyIndex;
-    unsigned short uwTableIndex;
-    int i;
-    tdstObjectsTablesList_* hObjectTable;
-    unsigned int ulFlag;
-    unsigned char ucSet;
-    unsigned int ulFlags;
-    unsigned int ulFlagId;
-    float x3;
-    float x2;
-    float x1;
-    MTH3D_tdstVector_ stV;
-    int l3;
-    int l2;
-    int l1;
-    char cChar;
-    unsigned char ucSubCommand;
-    int temposwitch;
-    int lSoundObjetType;
-    _SND_tduRefEvt uRefEvt;
-    int iTranslatedAGOHandle;
-    int iAGOHandle;
-    unsigned short uwShort;
-    GLI_tdstMaterial_* hVisualMaterial;
-    MTH3D_tdstVector_ stDirection;
-    unsigned int PartType;
-    tdstDemoCompressedTransform_ stCompressedTransform;
-    unsigned char ucChannelNumber;
-    int lValue;
-    unsigned char ucTransparencyValue;
-    unsigned char a10_ucParam[10];
+    static char* pcFormerNewPosition;
+    static GLI_tdstMaterial_* hSkinVisualMaterial;
     char szOutputMsg[8];
-    GLI_tdstMaterial_* hSkinVisualMaterial;
-    char* pcFormerNewPosition;
-        unsigned short u16Command;
-    unsigned char ucTransparence;
-    unsigned int ulSoundId;
-    unsigned int ulParam;
-    unsigned int ulBlockEvent;
 
     if (g_DEMO_KeybTest != 2)
     {
         return;
     }
-    memcpy(&u16Command, (void*)gp_DEMO_CurrentPosInMemory, 2);
-    gp_DEMO_CurrentPosInMemory += 2;
-    u16Command &= 0x7FFF;
-    sprintf(szOutputMsg, "%4d\n", u16Command);
-    switch (u16Command)
+    M_DEMO_READ(&Demo_Flag, 2);
+    Demo_Flag &= 0x7FFF;
+    sprintf(szOutputMsg, "%2d\n", Demo_Flag);
+    switch (Demo_Flag)
     {
-    case 0:
-        memcpy(szOutputMsg + 8, (void*)gp_DEMO_CurrentPosInMemory, 10);
-        gp_DEMO_CurrentPosInMemory += 10;
-        fn_vChangeViewPortPercent(0, szOutputMsg[8], szOutputMsg[9], szOutputMsg[10], 0);
-        break;
-    case 1:
-        memcpy(&wSO_Number, (void*)gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(&ucIndex, (void*)gp_DEMO_CurrentPosInMemory, 1);
-        gp_DEMO_CurrentPosInMemory += 1;
-        memcpy(&ucTransparence, (void*)gp_DEMO_CurrentPosInMemory, 1);
-        gp_DEMO_CurrentPosInMemory += 1;
-        p_stListElement = (tdstDemoSOList_*)((char*)g_hDemoSOList + wSO_Number * 0x44);
-        if (p_stListElement->hCharacterSupObject != NULL)
+    case 4:
         {
-            hSpo = (HIE_tdstSuperObject_*)((char*)p_stListElement->hCharacterSupObject + ucIndex * 0x8C);
-            if (hSpo != NULL)
+            unsigned char a10_ucParam[10];
+
+            M_DEMO_READ(a10_ucParam, 10);
+            fn_vChangeViewPortPercent(0, a10_ucParam[0], a10_ucParam[1], a10_ucParam[2], a10_ucParam[3], a10_ucParam[4],
+                a10_ucParam[5], a10_ucParam[6], a10_ucParam[7], (signed char)a10_ucParam[8], (signed char)a10_ucParam[9]);
+        }
+        break;
+    case 5:
+        {
+            unsigned short wSO_Number;
+            unsigned char ucChannelNumber;
+            unsigned char ucTransparencyValue;
+            tdstAChannel_* hChannelArray;
+            HIE_tdstSuperObject_* hModuleSuperObject;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&ucChannelNumber, 1);
+            M_DEMO_READ(&ucTransparencyValue, 1);
+            hChannelArray = M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels;
+            if (hChannelArray)
             {
-                hSpo->ulFlags |= 0x10000;
-                hSpo->fTransparenceLevel = (float)ucTransparence;
-                break;
+                hModuleSuperObject = fn_hGetSuperObjectInChannel(hChannelArray, ucChannelNumber);
+                if (hModuleSuperObject)
+                {
+                    hModuleSuperObject->ulFlags |= 0x10000;
+                    hModuleSuperObject->fTransparenceLevel = (float)ucTransparencyValue;
+                }
             }
         }
         break;
-    case 2:
-    case 3:
-        memcpy(&wSO_Number, (void*)gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(&ucIndex, (void*)gp_DEMO_CurrentPosInMemory, 1);
-        gp_DEMO_CurrentPosInMemory += 1;
-        p_stListElement = (tdstDemoSOList_*)((char*)g_hDemoSOList + wSO_Number * 0x44);
-        if (p_stListElement->hCharacterSupObject != NULL)
+    case 6:
+    case 7:
         {
-            hSpo = (HIE_tdstSuperObject_*)((char*)p_stListElement->hCharacterSupObject + ucIndex * 0x8C);
-            if (hSpo != NULL)
+            unsigned short wSO_Number;
+            unsigned char ucChannelNumber;
+            tdstAChannel_* hChannelArray;
+            HIE_tdstSuperObject_* hModuleSuperObject;
+            int lValue;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&ucChannelNumber, 1);
+            hChannelArray = M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels;
+            if (hChannelArray)
             {
-                if (u16Command == 6)
+                hModuleSuperObject = fn_hGetSuperObjectInChannel(hChannelArray, ucChannelNumber);
+                if (hModuleSuperObject)
                 {
-                    hSpo->lDrawModeMask &= ~8;
+                    lValue = hModuleSuperObject->lDrawModeMask;
+                    if (Demo_Flag == 6)
+                    {
+                        lValue &= ~8;
+                    }
+                    else
+                    {
+                        lValue |= 8;
+                        hModuleSuperObject->ulFlags &= ~0x10000;
+                    }
+                    hModuleSuperObject->lDrawModeMask = lValue;
+                }
+            }
+        }
+        break;
+    case 8:
+    case 9:
+    case 26:
+        {
+            unsigned short wSO_Number;
+            unsigned char ucChannelNumber;
+            MTH3D_tdstVector_ stTranslationVector;
+            tdstDemoCompressedTransform_ stCompressedTransform;
+
+            g_aRemindedMoveModule[g_iNbMoveModule] = gp_DEMO_CurrentPosInMemory - 2; g_iNbMoveModule++;
+            if (g_iNbMoveModule >= 20)
+            {
+                g_iNbMoveModule--;
+            }
+            memset(&stTranslationVector, 0, 12);
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&ucChannelNumber, 1);
+            if (Demo_Flag == 8)
+            {
+                M_DEMO_READ(&stTranslationVector, 12);
+            }
+            else if (Demo_Flag == 26)
+            {
+                fn_vDemoReadCompressedTransform(&stCompressedTransform);
+            }
+        }
+        break;
+    case 10:
+        {
+            unsigned short uwMaterialIndex;
+            unsigned short uwShort;
+            unsigned int PartType;
+            MTH3D_tdstVector_ stPosition;
+            MTH3D_tdstVector_ stDirection;
+            short a3_fCompressedVector[3];
+            short* param0;
+            float xParameter;
+            GLI_tdstMaterial_* hVisualMaterial;
+
+            M_DEMO_READ(&uwShort, 2);
+            PartType = uwShort;
+            M_DEMO_READ(a3_fCompressedVector, 6);
+            param0 = a3_fCompressedVector;
+            M_DEMO_UNCOMPRESS_VECTOR(&stPosition, param0)
+            M_DEMO_READ(a3_fCompressedVector, 6);
+            param0 = a3_fCompressedVector;
+            M_DEMO_UNCOMPRESS_VECTOR(&stDirection, param0)
+            M_DEMO_READ(&uwMaterialIndex, 2);
+            M_DEMO_READ(&uwShort, 2);
+            xParameter = fn_fUncompressNumberInline(uwShort);
+            hVisualMaterial = fn_hGetVisualMaterialFromIndex(uwMaterialIndex);
+            if (PartType != 110)
+            {
+                if (PartType != 125 || stPosition.xY < 50.0f || ((int)xParameter >= 8 && (int)xParameter < 18))
+                {
+                    AGO_vAddParticle(PartType, &stPosition, &stDirection, hVisualMaterial, xParameter);
                 }
                 else
                 {
-                    hSpo->lDrawModeMask |= 8;
-                    hSpo->ulFlags &= 0xFFFEFFFF;
+                    stPosition.xY += 100.0f;
+                    stDirection.xY += 100.0f;
+                    AGO_vAddParticle(PartType, &stPosition, &stDirection, hVisualMaterial, xParameter);
                 }
+            }
+        }
+        break;
+    case 42:
+        {
+            int iAGOHandle;
+            int iTranslatedAGOHandle;
+
+            M_DEMO_READ(&iAGOHandle, 4);
+            iTranslatedAGOHandle = AGO3_dwGetLastHandle();
+            g_as32DemoAGOTable[iAGOHandle] = iTranslatedAGOHandle;
+        }
+        break;
+    case 43:
+        {
+            int iAGOHandle;
+            int iTranslatedAGOHandle;
+
+            M_DEMO_READ(&iAGOHandle, 4);
+            iTranslatedAGOHandle = g_as32DemoAGOTable[iAGOHandle];
+            g_as32DemoAGOTable[iAGOHandle] = -1;
+            AGO3_vKill(iTranslatedAGOHandle);
+        }
+        break;
+    case 11:
+        {
+            short wSO_Number;
+            _SND_tduRefEvt uRefEvt;
+            int lSoundObjetType;
+            int temposwitch;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&lSoundObjetType, 4);
+            M_DEMO_READ(&temposwitch, 4);
+            M_DEMO_READ(&uRefEvt, 4);
+            uRefEvt.pstPtr = SND_fn_pstGetBlockEventFromId(uRefEvt.Id);
+            SND_fn_vSetSwitchMaterial(temposwitch);
+            if (wSO_Number == -1)
+            {
+                SND_fn_s32SendRequestSound(-1, -1, lSoundObjetType, uRefEvt, 0, 0);
+            }
+            else
+            {
+                SND_fn_s32SendRequestSound((int)M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject, -1, lSoundObjetType, uRefEvt, 0, 0);
+            }
+        }
+        break;
+    case 12:
+        {
+            unsigned char ucSubCommand;
+            char cChar;
+            int l1;
+            int l2;
+            int l3;
+            MTH3D_tdstVector_ stV;
+            float x1;
+            float x2;
+            float x3;
+
+            M_DEMO_READ(&ucSubCommand, 1);
+            switch (ucSubCommand)
+            {
+            case 1:
+                M_DEMO_READ(&l1, 4);
+                M_DEMO_READ(&l2, 4);
+                M_DEMO_READ(&l3, 4);
+                GLI_fn_SinusEffect_vSetFreqMesh(l1, l2, l3);
+                GLI_fn_SinusEffect_vSetFreqRLI(l1, l2, l3);
+                break;
+            case 2:
+                M_DEMO_READ(&stV, 12);
+                GLI_fn_SinusEffect_vSetAmplitude(&stV);
+                break;
+            case 3:
+                M_DEMO_READ(&x1, 4);
+                M_DEMO_READ(&x2, 4);
+                M_DEMO_READ(&x3, 4);
+                GLI_vSetSinusEffectOnRLIAmp(x1, x2, x3);
+                break;
+            case 4:
+                M_DEMO_READ(&x1, 4);
+                M_DEMO_READ(&x2, 4);
+                M_DEMO_READ(&x3, 4);
+                GLI_vSetSinusEffectOnRLIBase(x1, x2, x3);
+                break;
+            case 5:
+                M_DEMO_READ(&cChar, 1);
+                GLI_fn_SinusEffect_vSetState(cChar);
+                break;
+            case 6:
+                M_DEMO_READ(&cChar, 1);
+                GLI_fn_SinusEffect_vSetFlag(cChar);
                 break;
             }
         }
         break;
-    case 4:
-    case 5:
-        g_aRemindedMoveModule[g_iNbMoveModule] = gp_DEMO_CurrentPosInMemory - 2;
-        g_iNbMoveModule++;
-        if (g_iNbMoveModule >= 0x14)
+    case 13:
         {
-            g_iNbMoveModule--;
+            short wSO_Number;
+            unsigned int ulFlagId;
+            unsigned char ucSet;
+            unsigned int ulFlag;
+            unsigned int ulFlags;
+            unsigned int* p_ulFlags;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&ulFlagId, 4);
+            M_DEMO_READ(&ucSet, 1);
+            p_ulFlags = &M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject->ulFlags;
+            ulFlag = 1 << ulFlagId;
+            ulFlags = *p_ulFlags;
+            if (ucSet)
+            {
+                ulFlags |= ulFlag;
+            }
+            else
+            {
+                ulFlags &= ~ulFlag;
+            }
+            *p_ulFlags = ulFlags;
         }
-        memset(&stRotationMatrix, 0, 12);
-        memcpy(&wSO_Number, (void*)gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(&ucIndex, (void*)gp_DEMO_CurrentPosInMemory, 1);
-        gp_DEMO_CurrentPosInMemory += 1;
         break;
-    case 6:
-        memcpy(&wSO_Number, (void*)gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(a3_fCompressedVector, (void*)gp_DEMO_CurrentPosInMemory, 6);
-        gp_DEMO_CurrentPosInMemory += 6;
+    case 14:
+        {
+            short wSO_Number;
+            int lDrawMask;
+            tdstDemoSOList_* p_stListElement;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&lDrawMask, 4);
+            p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
+            p_stListElement->hCharacterSupObject->lDrawModeMask = lDrawMask;
+            if (p_stListElement->hCharacterSupObject->ulTypeOfLinkedObject == 2)
+            {
+                p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->lDrawMask = lDrawMask;
+            }
+        }
+        break;
+    case 15:
+        {
+            short wSO_Number;
+            short uwTableIndex;
+            tdstDemoSOList_* p_stListElement;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&uwTableIndex, 2);
+            p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
+            p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable =
+                fn_hGetObjectsTableOfFamilyByIndex(p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->h_Family, uwTableIndex);
+        }
+        break;
+    case 35:
+        {
+            unsigned short wSO_Number;
+            unsigned short uwTableIndex;
+            unsigned short uwFamilyIndex;
+            int i;
+            tdstFamilyList_* hFamily;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&uwTableIndex, 2);
+            M_DEMO_READ(&uwFamilyIndex, 2);
+            for (i = 0, hFamily = g_stEngineStructure.hFamilyList.hFirstElementDyn; i < uwFamilyIndex; i++, hFamily = hFamily->hNextBrotherDyn);
+            fn_vReInitObjectTable(&hFamily->hForObjectsTablesList.hFirstElementOpt[uwTableIndex]);
+        }
+        break;
+    case 36:
+        {
+            short wSO_Number;
+            tdstDemoSOList_* p_stListElement;
+            unsigned char ucObj1;
+            unsigned char ucObj2;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
+            M_DEMO_READ(&ucObj1, 1);
+            M_DEMO_READ(&ucObj2, 1);
+            fn_vExchangeTwoObjectsInCurrentObjectsTable(p_stListElement->hCharacterSupObject, ucObj1, ucObj2);
+        }
+        break;
+    case 16:
+    case 27:
+    case 28:
+        {
+            int iStringNumber;
+            unsigned int ulStringLen;
+            float xParameter;
+            int NumeroVp;
+            int hText;
+            MTH3D_tdstVector_ stPosition;
+            char* p_szString;
+            char* szTableString;
+
+            M_DEMO_READ(&NumeroVp, 4);
+            M_DEMO_READ(&iStringNumber, 4);
+            M_DEMO_READ(&stPosition, 12);
+            M_DEMO_READ(&xParameter, 4);
+            if (Demo_Flag == 27)
+            {
+                M_DEMO_READ(&ulStringLen, 4);
+                hText = -1;
+                p_szString = (char*)gp_DEMO_CurrentPosInMemory;
+                gp_DEMO_CurrentPosInMemory += ulStringLen;
+            }
+            else if (Demo_Flag == 16)
+            {
+                M_DEMO_READ(&hText, 4);
+                p_szString = FON_fn_szGetTextPointerForHandle(hText);
+            }
+            else if (Demo_Flag == 28)
+            {
+                M_DEMO_READ(&hText, 4);
+                M_DEMO_READ(&ulStringLen, 4);
+                szTableString = (char*)gp_DEMO_CurrentPosInMemory;
+                gp_DEMO_CurrentPosInMemory += ulStringLen;
+                p_szString = FON_fn_szGetTextPointerForHandle(hText);
+                strcpy(p_szString, szTableString);
+            }
+            if ((hText == -1 || hText >= 20000) && strcmp(p_szString, "\\f3:a") != 0)
+            {
+                JFFTXT_vAddText(iStringNumber, &stPosition, p_szString, (unsigned int)xParameter);
+            }
+        }
+        break;
+    case 17:
+        {
+            int iStringNumber;
+            unsigned int ulRed;
+            unsigned int ulGreen;
+            unsigned int ulBlue;
+
+            M_DEMO_READ(&iStringNumber, 4);
+            M_DEMO_READ(&ulRed, 4);
+            M_DEMO_READ(&ulGreen, 4);
+            M_DEMO_READ(&ulBlue, 4);
+            TXT_vSetColor(iStringNumber, ulRed, ulGreen, ulBlue);
+        }
+        break;
+    case 18:
+        {
+            int iStringNumber;
+            unsigned int ulTransparence;
+
+            M_DEMO_READ(&iStringNumber, 4);
+            M_DEMO_READ(&ulTransparence, 4);
+            TXT_vSetTransparence(iStringNumber, ulTransparence);
+        }
+        break;
+    case 19:
+        {
+            int iStringNumber;
+
+            M_DEMO_READ(&iStringNumber, 4);
+            TXT_vDoFadeIn(iStringNumber);
+        }
+        break;
+    case 20:
+        {
+            int iStringNumber;
+
+            M_DEMO_READ(&iStringNumber, 4);
+            TXT_vDoFadeOut(iStringNumber);
+        }
+        break;
+    case 21:
+        {
+            int iStringNumber;
+            int bFrameMode;
+
+            M_DEMO_READ(&iStringNumber, 4);
+            M_DEMO_READ(&bFrameMode, 4);
+            TXT_vSetFrameMode(iStringNumber, bFrameMode);
+        }
         break;
     case 22:
-        g_aRemindedMoveModule[g_iNbMoveModule] = gp_DEMO_CurrentPosInMemory - 2;
-        g_iNbMoveModule++;
-        if (g_iNbMoveModule >= 0x14)
         {
-            g_iNbMoveModule--;
+            short wSO_Number;
+            GEO_tdstColor_ stColor;
+            HIE_tdstSuperObject_* p_SuperObjPersoTreated;
+            tdstMSLight_* h_MSLight;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&stColor, 16);
+            p_SuperObjPersoTreated = M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject;
+            h_MSLight = M_GetEngineObject(p_SuperObjPersoTreated)->h_MSLight;
+            fn_vMSLightSetColorRGBA(h_MSLight, stColor.xR, stColor.xG, stColor.xB, stColor.xA);
         }
-        memset(&stRotationMatrix, 0, 12);
-        memcpy(&wSO_Number, (void*)gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(&ucIndex, (void*)gp_DEMO_CurrentPosInMemory, 1);
-        gp_DEMO_CurrentPosInMemory += 1;
+        break;
+    case 23:
+        {
+            short wSO_Number;
+            short bOnOff;
+            HIE_tdstSuperObject_* p_SuperObjPersoTreated;
+            tdstMSLight_* h_MSLight;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&bOnOff, 2);
+            p_SuperObjPersoTreated = M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject;
+            h_MSLight = M_GetEngineObject(p_SuperObjPersoTreated)->h_MSLight;
+            fn_vMSLightSetOnOff(h_MSLight, bOnOff);
+        }
+        break;
+    case 24:
+        {
+            short wSO_Number;
+            short bLocal;
+            short bOnlyLocal;
+            tdstMSLight_* h_MSLight;
+            HIE_tdstSuperObject_* p_SuperObjPersoTreated;
+            HIE_tdstSuperObject_* hSector;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&bLocal, 2);
+            M_DEMO_READ(&bOnlyLocal, 2);
+            p_SuperObjPersoTreated = M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject;
+            h_MSLight = M_GetEngineObject(p_SuperObjPersoTreated)->h_MSLight;
+            if (bLocal)
+            {
+                SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(h_MSLight));
+                if (bOnlyLocal) p_SuperObjPersoTreated->ulFlags |= 0x20000; else p_SuperObjPersoTreated->ulFlags &= ~0x20000;
+                fn_vMSLightSetLocalLight(h_MSLight, 1);
+                fn_vMSLightSetOnlyLocalLight(h_MSLight, bOnlyLocal);
+            }
+            else
+            {
+                hSector = GAM_fn_hGetCurrentSector(p_SuperObjPersoTreated);
+                if (bOnlyLocal) p_SuperObjPersoTreated->ulFlags |= 0x20000; else p_SuperObjPersoTreated->ulFlags &= ~0x20000;
+                if (hSector)
+                {
+                    SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(h_MSLight));
+                    SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(h_MSLight));
+                }
+                fn_vMSLightSetLocalLight(h_MSLight, 0);
+                fn_vMSLightSetOnlyLocalLight(h_MSLight, bOnlyLocal);
+            }
+        }
+        break;
+    case 25:
+        {
+            short wSO_Number;
+            MTH3D_tdstVector_ stTranslationVector;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&stTranslationVector, 12);
+            fn_v_SetOneSpoImmediateTeleportation(M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject, &stTranslationVector);
+        }
+        break;
+    case 44:
+        {
+            short wSO_Number;
+            unsigned short u16Type;
+            short s16CompressedFloat;
+            float xParameter;
+            tdstDemoSOList_* p_stListElement;
+            MAT_tdstTransformation_ stRotationMatrix;
+            HIE_tdstSuperObject_* hSpo;
+            MAT_tdstTransformation_* hGlobalMatrix;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&u16Type, 2);
+            M_DEMO_READ(&s16CompressedFloat, 2);
+            xParameter = fn_fUncompressNumberInline(s16CompressedFloat);
+            p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
+            fn_vComputeRotationMatrix(u16Type, xParameter, NULL, &stRotationMatrix);
+            hSpo = p_stListElement->hCharacterSupObject;
+            HIE_fn_vUpdateGlobalMatrix(hSpo);
+            hGlobalMatrix = hSpo->hGlobalMatrix;
+            MAT_fn_vCompose(hGlobalMatrix, hGlobalMatrix, &stRotationMatrix);
+            MAT_fn_vNormalize(hGlobalMatrix);
+            hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
+            HIE_fn_vComputeNewRelativeMatrix(hSpo);
+        }
         break;
     case 38:
-    case 39:
-        memcpy(&ulNbFramesForIntermAnim, (void*)gp_DEMO_CurrentPosInMemory, 4);
-        gp_DEMO_CurrentPosInMemory += 4;
+        {
+            short wSO_Number;
+            MTH3D_tdstVector_ stTranslationVector;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&stTranslationVector, 12);
+            fn_v_TranslateOneCharacterImmediateTeleportation(M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject, &stTranslationVector);
+        }
         break;
-    case 7:
-        memcpy(&wSO_Number, (void*)gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(&ulParam, (void*)gp_DEMO_CurrentPosInMemory, 4);
-        gp_DEMO_CurrentPosInMemory += 4;
-        memcpy(&ulBlockEvent, (void*)gp_DEMO_CurrentPosInMemory, 4);
-        gp_DEMO_CurrentPosInMemory += 4;
-        memcpy(&ulSoundId, (void*)gp_DEMO_CurrentPosInMemory, 4);
-        gp_DEMO_CurrentPosInMemory += 4;
-        ulBlockEvent = (unsigned int)SND_fn_pstGetBlockEventFromId((int)ulBlockEvent);
-        SND_fn_vSetSwitchMaterial((int)ulParam);
-        if (wSO_Number == 0xFFFF)
+    case 29:
         {
-            SND_fn_s32SendRequestSound(-1, -1, (int)ulParam, (int)ulBlockEvent);
+            short wSO_Number;
+            unsigned short u16SubAnim;
+            unsigned short u16LoopAndFlags;
+            short s16Frame;
+            tdstDemoSOList_* p_stListElement;
+            unsigned char bMerge;
+            unsigned int ulLoop;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&u16SubAnim, 2);
+            M_DEMO_READ(&u16LoopAndFlags, 2);
+            M_DEMO_READ(&s16Frame, 2);
+            p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
+            if (u16LoopAndFlags & 0x4000) bMerge = 1; else bMerge = 0;
+            ulLoop = u16LoopAndFlags & 0x3FFF;
+            fn_vAddSubAnimation(p_stListElement->hCharacterSupObject, u16SubAnim, 0, ulLoop, bMerge, fn_fUncompressNumberInline(s16Frame));
         }
-        else
+        break;
+    case 30:
+    case 31:
         {
-            SND_fn_s32SendRequestSound((int)((tdstDemoSOList_*)((char*)g_hDemoSOList + wSO_Number * 0x44))->hCharacterSupObject,
-                                        -1, (int)ulParam, (int)ulBlockEvent);
+            short wSO_Number;
+            unsigned short u16SubAnim;
+            tdstDemoSOList_* p_stListElement;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&u16SubAnim, 2);
+            p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
+            if (Demo_Flag == 30)
+            {
+                fn_vRemoveSubAnimation(p_stListElement->hCharacterSupObject, u16SubAnim);
+            }
+            else if (Demo_Flag == 31)
+            {
+                fn_vStopSubAnimationAtEnd(p_stListElement->hCharacterSupObject, u16SubAnim);
+            }
         }
+        break;
+    case 32:
+        {
+            short wSO_Number;
+            unsigned char u8Max;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&u8Max, 1);
+            lCreateCheapCharacterList(u8Max, M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject);
+        }
+        break;
+    case 33:
+        {
+            unsigned char ucListIndex;
+            short a3_fCompressedVector[3];
+            short* param0;
+            MTH3D_tdstVector_ stPosition;
+
+            M_DEMO_READ(&ucListIndex, 1);
+            M_DEMO_READ(a3_fCompressedVector, 6);
+            param0 = a3_fCompressedVector;
+            M_DEMO_UNCOMPRESS_VECTOR(&stPosition, param0)
+            AddCheapCharacter(ucListIndex, &stPosition);
+        }
+        break;
+    case 34:
+        {
+            unsigned char ucListIndex;
+            unsigned char ucCharIndex;
+            unsigned char bActivate;
+
+            M_DEMO_READ(&ucListIndex, 1);
+            M_DEMO_READ(&ucCharIndex, 1);
+            M_DEMO_READ(&bActivate, 1);
+            ActivateCheapCharacter(ucListIndex, ucCharIndex, bActivate);
+        }
+        break;
+    case 37:
+        {
+            char* pcNewPosition;
+
+            pcNewPosition = DEMO_pcGetNextFlowSegment();
+            gp_DEMO_CurrentPosInMemory = (int)pcNewPosition;
+            pcFormerNewPosition = pcNewPosition;
+        }
+        break;
+    case 39:
+        {
+            short wSO_Number;
+            unsigned char ucBitIndex;
+            unsigned char bSetOrClear;
+            unsigned int ulMask;
+            unsigned int ulCurrentBits;
+            tdstStandardGame_* hStdGame;
+            tdstDemoSOList_* p_stListElement;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&ucBitIndex, 1);
+            p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
+            bSetOrClear = (ucBitIndex & 0x80) != 0;
+            ucBitIndex &= 0x7F;
+            ulMask = 1 << ucBitIndex;
+            hStdGame = p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_StandardGame;
+            ulCurrentBits = hStdGame->ulCustomBits;
+            if (bSetOrClear)
+            {
+                ulCurrentBits |= ulMask;
+            }
+            else
+            {
+                ulCurrentBits &= ~ulMask;
+            }
+            hStdGame->ulCustomBits = ulCurrentBits;
+        }
+        break;
+    case 40:
+        {
+            short wSO_Number;
+            unsigned short uwBlockId;
+            tdstDemoSOList_* p_stListElement;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&uwBlockId, 2);
+            p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
+            hSkinVisualMaterial = fn_hGetVisualMaterialFromIndex(uwBlockId);
+            fn_vUpdateCharacterSkinList(p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData, hSkinVisualMaterial, 0);
+        }
+        break;
+    case 41:
+        {
+            short wSO_Number;
+            unsigned char ucIndex;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&ucIndex, 1);
+            fn_vUpdateCharacterSkinList(M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData, hSkinVisualMaterial, (short)ucIndex);
+        }
+        break;
+    case 45:
+        {
+            unsigned char ucMode;
+
+            M_DEMO_READ(&ucMode, 1);
+            fn_vToggleCinemascope(ucMode);
+        }
+        break;
+    case 46:
+        {
+            unsigned short wSO_Number;
+            unsigned short u16TmpStateId;
+            unsigned short u16PreviousStateNumber;
+            unsigned short uwPreviousFrame;
+            unsigned short u16WantedStateNumber;
+            unsigned short u16NbFrames;
+            short s16CompressedNLParameter;
+            unsigned short uwFirstFrameInWantedState;
+            HIE_tdstSuperObject_* hSO;
+            tdstState_* h_PreviousState;
+            tdstState_* h_WantedState;
+            unsigned int ulNbFramesForIntermAnim;
+            float xNLParameter;
+            tdstState_* h_ResultState;
+
+            M_DEMO_READ(&wSO_Number, 2);
+            M_DEMO_READ(&u16TmpStateId, 2);
+            M_DEMO_READ(&u16PreviousStateNumber, 2);
+            M_DEMO_READ(&uwPreviousFrame, 2);
+            M_DEMO_READ(&u16WantedStateNumber, 2);
+            M_DEMO_READ(&uwFirstFrameInWantedState, 2);
+            M_DEMO_READ(&u16NbFrames, 2);
+            M_DEMO_READ(&s16CompressedNLParameter, 2);
+            hSO = M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject;
+            h_PreviousState = DEMO_hGetStateFromNumber(hSO->hLinkedObject.p_stCharacter->h_3dData, u16PreviousStateNumber);
+            h_WantedState = DEMO_hGetStateFromNumber(hSO->hLinkedObject.p_stCharacter->h_3dData, u16WantedStateNumber);
+            ulNbFramesForIntermAnim = u16NbFrames;
+            xNLParameter = fn_fUncompressNumberInline(s16CompressedNLParameter);
+            fn_vChangeStorageBank(hSO->hLinkedObject.p_stCharacter->h_3dData->h_Family->ucStorageBank);
+            h_ResultState = fn_hMergeAnimForInterpolation(fn_p_stGetAnimInState(h_PreviousState), uwPreviousFrame, h_WantedState, uwFirstFrameInWantedState, hSO, ulNbFramesForIntermAnim, xNLParameter);
+            a_hTemporaryStateCorrespondance[u16TmpStateId] = (int)h_ResultState;
+            printf("-> tmp st %08x\n", h_ResultState);
+        }
+        break;
+    case 47:
+        {
+            short s16CineNumber;
+            CINE_tdstCine_* hCine;
+
+            M_DEMO_READ(&s16CineNumber, 2);
+            hCine = CINE_fn_hGetCineAtIndex(s16CineNumber);
+            fn_vLaunchEngineCinematics(hCine);
+        }
+        break;
+    case 48:
+        {
+            short s16CineNumber;
+            CINE_tdstCine_* hCine;
+
+            M_DEMO_READ(&s16CineNumber, 2);
+            hCine = CINE_fn_hGetCineAtIndex(s16CineNumber);
+            CINE_fn_bIsCinePlaying(hCine);
+        }
+        break;
+    default:
+        printf("unknown extended demo flag:0x%04x\n", Demo_Flag);
         break;
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 5753–5843 */
 /* addr: 0x002841b0  size: 528 bytes */

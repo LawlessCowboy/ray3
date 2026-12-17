@@ -3380,21 +3380,21 @@ void PS2glListSaveBuffer(unsigned char EOP)
         switch (g_PS2glContext.pCurParamBegin->mode)
         {
         case 5:
-            uiBufNumber = g_PS2glContext.iBufCount - 3;
-            iBufSize = uiBufNumber + uiBufNumber * 2;
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pVBuf0, uiBufNumber, iBufSize);
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pNBuf0, uiBufNumber, iBufSize);
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pCBuf0, uiBufNumber, iBufSize);
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pTBuf0, uiBufNumber, iBufSize);
+            iBufSize = g_PS2glContext.iBufCount - 3;
+            cbPartSize = iBufSize + iBufSize * 2;
+            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pVBuf0, iBufSize, cbPartSize);
+            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pNBuf0, iBufSize, cbPartSize);
+            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pCBuf0, iBufSize, cbPartSize);
+            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pTBuf0, iBufSize, cbPartSize);
             g_PS2glContext.iBufCount = (g_PS2glContext.iBufCount - 2) * 3;
             break;
         case 6:
-            uiBufNumber = g_PS2glContext.iBufCount - 3;
-            iBufSize = uiBufNumber + uiBufNumber * 2;
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pVBuf0, uiBufNumber, iBufSize);
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pNBuf0, uiBufNumber, iBufSize);
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pCBuf0, uiBufNumber, iBufSize);
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pTBuf0, uiBufNumber, iBufSize);
+            cbPartSize = g_PS2glContext.iBufCount - 3;
+            iBufSize = cbPartSize + cbPartSize * 2;
+            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pVBuf0, cbPartSize, iBufSize);
+            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pNBuf0, cbPartSize, iBufSize);
+            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pCBuf0, cbPartSize, iBufSize);
+            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pTBuf0, cbPartSize, iBufSize);
             g_PS2glContext.iBufCount = (g_PS2glContext.iBufCount - 2) * 3;
             break;
         }
@@ -4325,6 +4325,7 @@ void impPS2glNewList(unsigned int list, unsigned int mode)
 {
     tagListData* pData;
     tagListData** ppData;
+    unsigned int eMode = mode;
 
     ppData = PS2glSearchList(list);
     if ((unsigned int)g_pPS2glApiTable == (unsigned int)&g_PS2glApiTableList)
@@ -4356,11 +4357,15 @@ void impPS2glNewList(unsigned int list, unsigned int mode)
     g_PS2glContext.pCurListVCode = g_PS2glListVBuf.abCode;
     g_PS2glContext.pCurListTexUnit = (int*)g_PS2glListVBuf.aeTexUnit;
     g_PS2glListVBuf.nCount = 0;
-    if ((mode == 0x1302) || (mode == 0x1303))
-    {
-    }
+    /* Retail keeps a dead 'addiu/sltiu at' range compare with no branch: the
+     * then-body copy dies only after copy propagation, once the empty branch
+     * can no longer be cleaned up early. */
+    if ((unsigned int)(mode - 0x1302) <= 1)
+        eMode = mode;
     g_pPS2glApiTable = (int)&g_PS2glApiTableList;
     g_PS2glContext.bFinalCompile = 1;
+    if (eMode == mode)
+        return;
 }
 
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1789–1966 */
@@ -4804,9 +4809,8 @@ void PS2glReinitAfterSDLs(void)
     }
     for (i = 0; i < 10; i++)
         pctx->aTexLevelCount[i] = 0;
-    *(unsigned char*)((unsigned int)pctx->iCurTextureSet + (int)pctx->abTex2DChanged) = 1;
-    i = pctx->iCurTextureSet;
-    *(unsigned char*)((unsigned int)pctx->abTex1DChanged + i) = 1;
+    pctx->abTex2DChanged[pctx->iCurTextureSet] = 1;
+    pctx->abTex1DChanged[pctx->iCurTextureSet] = 1;
     pctx->bTexCubeChanged = 1;
 }
 
@@ -4986,9 +4990,8 @@ void PS2glCallSDL(tagListData* pListData)
             pctx->aBlockMap[i] = theDefaultTexBlock;
         for (i = 0; i < 10; i++)
             pctx->aTexLevelCount[i] = 0;
-        *(unsigned char*)((unsigned int)pctx->iCurTextureSet + (int)pctx->abTex2DChanged) = 1;
-        i = pctx->iCurTextureSet;
-        *(unsigned char*)((unsigned int)pctx->abTex1DChanged + i) = 1;
+        pctx->abTex2DChanged[pctx->iCurTextureSet] = 1;
+        pctx->abTex1DChanged[pctx->iCurTextureSet] = 1;
         pctx->bTexCubeChanged = 1;
     }
 }

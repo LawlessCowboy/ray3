@@ -80,7 +80,9 @@ struct CLinkMicro {
     {
         mfn_bApplyPositionAndVelocity();
     }
+    ~CLinkMicro() {}
     void* operator new(size_t ui_Size);
+    void operator delete(void* pv_Ptr);
     _tdstAllRetMicroSound* mrstIMicro; /* +0x0 */
     int ms32MicroId; /* +0x4 */
     CMicrophone* mroMicro; /* +0x8 */
@@ -203,7 +205,8 @@ struct stree : streebase {
     struct iterator : iterator_base {
         iterator(void) {}
         iterator(sTreeLink* po_Link) : iterator_base(po_Link) {}
-        iterator(const iterator& ro_It);
+        iterator(sTreeNode* po_Node);
+        iterator(const iterator& ro_It) : iterator_base(ro_It._Ptr) {}
         V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
         iterator& operator++(void) { _Inc(); return *this; }
         iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
@@ -228,10 +231,7 @@ struct stree : streebase {
         _GetHead()->m_poLeft = _HeadLink;
         _GetHead()->m_poRight = _HeadLink;
     }
-    sTreeLink* _GetHead(void) const
-    {
-        return _HeadLink;
-    }
+    sTreeNode* _GetHead(void) const;
     sTreeLink* _Buynode(sTreeLink* po_Parent, _Redbl e_Color)
     {
         sTreeNode* poNode = (sTreeNode*)usnd_malloc(sizeof(sTreeNode));
@@ -254,7 +254,7 @@ struct stree : streebase {
         iterator oIt = lower_bound(ro_Key);
         return (oIt == end() || key_compare(ro_Key, _Key(oIt._Mynode()))) ? end() : oIt;
     }
-    void erase(iterator o_It)
+    void erase(iterator& o_It)
     {
         usnd_free(base_erase((o_It++)._Ptr));
     }
@@ -262,11 +262,6 @@ struct stree : streebase {
     CMP key_compare; /* +0xd */
 };
 
-template <class K, class V, class KFN, class CMP, class ALLOC>
-stree<K, V, KFN, CMP, ALLOC>::iterator::iterator(const iterator& ro_It)
-    : iterator_base(ro_It._Ptr)
-{
-}
 
 template <class K, class T, class CMP, class ALLOC>
 struct smap {
@@ -277,8 +272,18 @@ struct smap {
     smap(const CMP& ro_Pred = CMP(), const ALLOC& ro_Alloc = ALLOC()) : _Tr(ro_Pred, false, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
-    void erase(iterator o_It) { _Tr.erase(o_It); }
+    /* Retail copies the iterator bitwise (an assignment, not the copy
+     * constructor) before stree::erase increments it.
+     */
+    void erase(const iterator& o_It)
+    {
+        iterator oIt;
+
+        oIt = o_It;
+        _Tr.erase(oIt);
+    }
     iterator find(const K& ro_Key) { return _Tr.find(ro_Key); }
+    iterator _EndNode(void) { return _Tr.iterator(_Tr._GetHead()); }
     spair<iterator, bool> insert(const spair<const K, T>& ro_Value) { return _Tr.insert(ro_Value); }
     _Imp _Tr; /* +0x0 */
 };
@@ -287,6 +292,11 @@ struct smap {
 inline void* CLinkMicro::operator new(size_t ui_Size)
 {
     return usnd_malloc(ui_Size);
+}
+
+inline void CLinkMicro::operator delete(void* pv_Ptr)
+{
+    usnd_free(pv_Ptr);
 }
 
 namespace usnd {
@@ -299,7 +309,7 @@ struct CMicroManager : CMicroFactory {
 };
 }
 
-extern "C" void fn_vConstructTdstAllRetMicroSound(_tdstAllRetMicroSound* pst_Dst);
+extern "C" void fn_vConstructTdstAllRetMicroSound(_tdstAllRetMicroSound* pst_Dst) throw();
 
 struct CLinkMicroCont : usnd::smap<int, CLinkMicro*, usnd::less<int>, usnd::sallocator<CLinkMicro*> > {
     CLinkMicroCont(void)
@@ -313,6 +323,21 @@ struct CLinkMicroCont : usnd::smap<int, CLinkMicro*, usnd::less<int>, usnd::sall
     unsigned char mfn_bSetMicroInterface(const _tdstAllRetMicroSound* pst_IMicro);
     unsigned char mfn_bRemoveMicroInstance(int s32_MicroId);
     int mfn_s32AddMicroInstance(void);
+    /* Inline helper: retail has the whole lookup on one source line and no
+     * named local; its nesting depth leaves the iterator copies and end()
+     * inside find out of line. */
+    CLinkMicro* mfn_poGetLinkMicro(int s32_MicroId)
+    {
+        CLinkMicro* po_LinkMicro = 0;
+        iterator it;
+
+        it = find(s32_MicroId);
+        if (it != _EndNode())
+        {
+            po_LinkMicro = (*it).second;
+        }
+        return po_LinkMicro;
+    }
 };
 
 /* The functions below are in their original source-line order (retail
@@ -385,18 +410,12 @@ int CLinkMicroCont::mfn_s32AddMicroInstance(void)
 unsigned char CLinkMicroCont::mfn_bRemoveMicroInstance(int s32_MicroId)
 {
     unsigned char b_Answer = 0;
-    CLinkMicro* pMicro = 0;
-    iterator it = find(int(s32_MicroId));
-
-    if (it != iterator(_Tr._GetHead()))
+    CLinkMicro* pMicro = mfn_poGetLinkMicro(s32_MicroId);
+    if (pMicro)
     {
-        pMicro = (*it).second;
-    }
-    if (pMicro != 0)
-    {
-        _Tr.erase(_Tr.find(s32_MicroId));
+        erase(find(s32_MicroId));
         usnd::CMicroManager::fs_roGetInst().f_bDeleteMicrophone(pMicro->mroMicro);
-        usnd_free(pMicro);
+        delete pMicro;
         b_Answer = 1;
     }
     return b_Answer;
@@ -527,10 +546,15 @@ unsigned char CLinkMicro::mfn_bApplyPositionAndVelocity(void)
     }
     if (mrstIMicro->pfnNormal(ms32MicroId, &st_Normal) && mrstIMicro->pfnTangent(ms32MicroId, &st_Tangent))
     {
-        mroMicro->fv_vSetOrientation(st_Normal.f32x, st_Normal.f32y, st_Normal.f32z,
-                                     st_Tangent.f32y * st_Normal.f32z - st_Tangent.f32z * st_Normal.f32y,
-                                     st_Tangent.f32x * st_Normal.f32z - st_Tangent.f32z * st_Normal.f32x,
-                                     st_Tangent.f32x * st_Normal.f32y - st_Tangent.f32y * st_Normal.f32x);
+        float f_NormalY = st_Normal.f32y;
+        float f_NormalZ = st_Normal.f32z;
+        float f_TangentY = st_Tangent.f32y;
+        float f_TangentZ = st_Tangent.f32z;
+        float f_TopZ = st_Tangent.f32x * f_NormalY - f_TangentY * st_Normal.f32x;
+        mroMicro->fv_vSetOrientation(st_Normal.f32x, f_NormalY, f_NormalZ,
+                                     f_TangentY * f_NormalZ - f_TangentZ * f_NormalY,
+                                     st_Tangent.f32x * f_NormalZ - f_TangentZ * st_Normal.f32x,
+                                     f_TopZ);
     }
     return b_Answer;
 }

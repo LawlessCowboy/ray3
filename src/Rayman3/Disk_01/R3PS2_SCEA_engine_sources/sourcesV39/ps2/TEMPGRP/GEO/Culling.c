@@ -321,7 +321,9 @@ int GEO_lMainCullingSphere(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVecto
     *(int*)&stVect.xX = *(int*)&p_stShereCenter->xX;
     *(int*)&stVect.xY = *(int*)&p_stShereCenter->xY;
     *(int*)&stVect.xZ = *(int*)&p_stShereCenter->xZ;
-    asm {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
         lqc2 vf1, 0x0(pVect)
         lqc2 vf2, 0x0(pMat)
         lqc2 vf3, 0x10(pMat)
@@ -335,6 +337,7 @@ int GEO_lMainCullingSphere(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVecto
         nop
         sqc2 vf6, 0x0(pVect)
     }
+asm { .set reorder }
     ((int*)&stCenter)[0] = *(int*)&stVect.xX;
     ((int*)&stCenter)[1] = *(int*)&stVect.xY;
     ((int*)&stCenter)[2] = *(int*)&stVect.xZ;

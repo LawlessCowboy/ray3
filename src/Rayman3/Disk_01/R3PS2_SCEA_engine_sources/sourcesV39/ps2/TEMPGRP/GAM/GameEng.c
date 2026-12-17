@@ -1751,8 +1751,8 @@ void fn_vDesinitInactivePerso(void);
 void fn_vClearDynamicHierarchy(HIE_tdstSuperObject_* _hSOCurrentSector);
 inline void GAM_vSetSectorActivity(HIE_tdstSuperObject_* hSector, char cActivity)
 {
-    int i;
     SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
+    int i;
 
     SECT_fn_cSetWantedActivity(hSector, cActivity);
     for (i = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt, hActivityList = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; i--, hActivityList++)
@@ -1993,6 +1993,8 @@ void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject_* _hSO)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline unsigned char GAM_ucTestMiscFlagV(volatile tdstStandardGame_* p_stGame, unsigned char ucMask);
+
 void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject_* hSuperObj, HIE_tdstSuperObject_* hMainChar, MTH3D_tdstVector_* p_stMainCharTranslation)
 {
     tdstStandardGame_* hStdGame;
@@ -2007,7 +2009,7 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject_* hSuperObj, HIE_tdstSuperObj
         hStdGame = p_stObj->h_StandardGame;
         if (hStdGame == NULL
             || (!hStdGame->ucPlatFormType
-                && (GAM_ucTestMiscFlag(p_stObj->h_StandardGame, 4) != 1
+                && (GAM_ucTestMiscFlagV(p_stObj->h_StandardGame, 4) != 1
                     || g_stEngineStructure.stEngineTimer.ulTrameNumber == hStdGame->ulLastTrame)))
         {
             return;
@@ -2072,6 +2074,13 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject_* hSuperObj, HIE_tdstSuperObj
     }
 }
 
+/* Retail re-reads ucMiscFlags through a volatile handle here: the plain
+ * GAM_ucTestMiscFlag swaps the flag/result registers (a0/a1). */
+inline unsigned char GAM_ucTestMiscFlagV(volatile tdstStandardGame_* p_stGame, unsigned char ucMask)
+{
+    return (p_stGame->ucMiscFlags & ucMask) ? 1 : 0;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameEng.c lines 752–830 */
 /* addr: 0x00261970  size: 440 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2123,7 +2132,7 @@ void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject_* hSuperObj)
             p_stObj = hChild->hLinkedObject.p_stCharacter;
             hStdGame = p_stObj->h_StandardGame;
             if (hStdGame != NULL
-                && GAM_ucTestMiscFlag(p_stObj->h_StandardGame, 4) == 1
+                && GAM_ucTestMiscFlagV(p_stObj->h_StandardGame, 4) == 1
                 && (!g_stEngineStructure.bEngineFrozen || !(hStdGame->ulCustomBits ^ 0x100000)))
             {
                 if (!hStdGame->ucPlatFormType)
@@ -2689,12 +2698,12 @@ void fn_vDesinitInactivePerso(void)
  */
 void GAM_fn_vUpdateDynamicHierarchy_New(void)
 {
-    int hMCN;
     unsigned char bIsAnInit;
+    unsigned char ucIndex;
     unsigned char bMustRebuildSectorList;
+    int hMCN;
     HIE_tdstSuperObject_* hMainActor;
     HIE_tdstSuperObject_* hCurrentSector;
-    unsigned char ucIndex;
 
     bMustRebuildSectorList = 0;
     bIsAnInit = 0;
@@ -2715,6 +2724,8 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
         fn_vClearDynamicHierarchy(NULL);
     if (bIsAnInit || bMustRebuildSectorList)
     {
+        int hMCN;
+
         hMCN = MC_fn_hGetFirstMainCharNode();
         for (ucIndex = 0; hMCN != 0; ucIndex++)
         {

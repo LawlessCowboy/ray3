@@ -457,13 +457,13 @@ unsigned char COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(COL_tdstBoun
         }
         else
         {
-            p_stMatrix = &_p_stStaticGeometricObjectMatrix->stTransformMatrix;
+            MTH4D_tdstMatrix_* p_stSMatrix = &_p_stStaticGeometricObjectMatrix->stTransformMatrix;
             asm {
                 lqc2 vf5, 0x0(_hStaticGeometricObject)
-                lqc2 vf1, 0x0(p_stMatrix)
-                lqc2 vf2, 0x10(p_stMatrix)
-                lqc2 vf3, 0x20(p_stMatrix)
-                lqc2 vf4, 0x30(p_stMatrix)
+                lqc2 vf1, 0x0(p_stSMatrix)
+                lqc2 vf2, 0x10(p_stSMatrix)
+                lqc2 vf3, 0x20(p_stSMatrix)
+                lqc2 vf4, 0x30(p_stSMatrix)
 
                 vmulax.xyzw ACC, vf1, vf5x
                 vmadday.xyzw ACC, vf2, vf5y
@@ -490,6 +490,7 @@ unsigned char COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(COL_tdstBoun
     pResult = (MTH4D_tdstVector_*)0x70000000;
     p_stTranslation = &_p_stStaticGeometricObjectMatrix->stTransformMatrix.stCol_3; p_stMax = &((COL_tdstParallelBox_*)_hStaticGeometricObject)->stMaxPoint;
     asm {
+        .set noreorder
         mfc1 v0, xRadiusDinG
 
         lqc2 vf1, 0x0(p_stMax)
@@ -510,6 +511,7 @@ unsigned char COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(COL_tdstBoun
         vmaxy.x vf10, vf10, vf10y
 
         sqc2 vf10, 0x0(pResult)
+        .set reorder
     }
 
     return (*(unsigned int*)0x70000000 & 0x80000000) != 0;

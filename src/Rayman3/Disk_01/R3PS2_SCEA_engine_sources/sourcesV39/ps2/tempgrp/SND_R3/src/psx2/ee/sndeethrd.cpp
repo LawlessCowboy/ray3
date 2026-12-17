@@ -548,6 +548,8 @@ inline void fs_vLeaveCritSect(unsigned int uiCS)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void usnd_vTimerLoop(void* arg)
 {
     _usnd_STimerStruct** ppSTS;
@@ -580,6 +582,8 @@ void usnd_vTimerLoop(void* arg)
         }
     }
 }
+#pragma pop
+
 
 /* The recovered debug record lists three parameters, but the retail ABI uses
    four words: its callers (usnd::CTimer::f_vResume / f_vStart) set a0 = delay,
@@ -614,6 +618,8 @@ void usnd_vTimerLoop(void* arg)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 extern "C" unsigned int usnd_uiSetTimer(unsigned int uiDelay, void* pTimer, void (*pfnCallback)(unsigned int, unsigned int), unsigned int uiUserParam)
 {
     _usnd_STimerStruct* pSTS;
@@ -638,6 +644,8 @@ extern "C" unsigned int usnd_uiSetTimer(unsigned int uiDelay, void* pTimer, void
     }
     return (unsigned int)pSTS;
 }
+#pragma pop
+
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeethrd.cpp lines 590–601 */
 /* addr: 0x0018a400  size: 284 bytes */
@@ -653,6 +661,8 @@ extern "C" unsigned int usnd_uiSetTimer(unsigned int uiDelay, void* pTimer, void
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 extern "C" void usnd_vKillTimer(unsigned int uiTimerId)
 {
     _usnd_STimerStruct* pToBeKilled;
@@ -667,6 +677,8 @@ extern "C" void usnd_vKillTimer(unsigned int uiTimerId)
     SignalSema(g_uiTimerSem);
     fs_vLeaveCritSect(g_uiCritSect);
 }
+#pragma pop
+
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeethrd.cpp lines 617–633 */
 /* addr: 0x0018a3a0  size: 96 bytes */

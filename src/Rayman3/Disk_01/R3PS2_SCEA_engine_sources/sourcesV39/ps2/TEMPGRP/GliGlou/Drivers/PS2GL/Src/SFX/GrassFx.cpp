@@ -1460,7 +1460,10 @@ extern "C" void GLI_vInitGLProjectionMatrix(void);
 
 inline void GrassFx_vMulMatrixByVector(float (*_pDst)[4], float* _pVec, float (*_pSrc)[4])
 {
+/* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
     PS2_M_vMulMatrixColumnsByVector(_pDst, _pVec, _pSrc);
+asm { .set reorder }
 }
 
 #pragma opt_loop_invariants off
@@ -1535,19 +1538,23 @@ void C_GrassFx::DisplayGrassLayer(float X, float Y, float Z, float* a16_fWorldMa
     if (((*(unsigned int*)m_pSDC & 0xF) == 4) || ((*(unsigned int*)m_pSDC & 0xF) == 5))
     {
         NbVertices = *(unsigned int*)m_pSDC->pArrayOfVertexArrays[0][0];
-        GLI_AddNormalInterpolation(ZOffsetMatrix, m_pSDC);
-        GLI_vGetVertexPointersFromSDCStructure(m_pSDC, 0, &pVOrg, &pUV1, &pUV2, &pUVChrome, &pColors);
-        PS2glDepthMask(1);
-        PS2glDepthMask(1);
-        PS2glHint(0xF10, 0x341);
-        PS2glNormalPointer(0x1406, -2, pVOrg);
-        PS2glTexCoordPointer(NbVertices, 0x1406, -2, pUV1);
-        impPS2glColorPointer(NbVertices, 0x1406, -2, pColors);
-        PS2glVertexPointer(NbVertices, 0x1406, -2, pVOrg);
-        PS2glDrawArrays(5, 0, NbVertices);
-        impPS2glHint(0xF10, 0);
-        PS2glHint(0xF10, 0);
     }
+    else
+    {
+        return;
+    }
+    GLI_AddNormalInterpolation(ZOffsetMatrix, m_pSDC);
+    GLI_vGetVertexPointersFromSDCStructure(m_pSDC, 0, &pVOrg, &pUV1, &pUV2, &pUVChrome, &pColors);
+    PS2glDepthMask(1);
+    PS2glDepthMask(1);
+    PS2glHint(0xF10, 0x341);
+    PS2glNormalPointer(0x1406, -2, pVOrg);
+    PS2glTexCoordPointer(NbVertices, 0x1406, -2, pUV1);
+    impPS2glColorPointer(NbVertices, 0x1406, -2, pColors);
+    PS2glVertexPointer(NbVertices, 0x1406, -2, pVOrg);
+    PS2glDrawArrays(5, 0, NbVertices);
+    impPS2glHint(0xF10, 0);
+    PS2glHint(0xF10, 0);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 209–503 */

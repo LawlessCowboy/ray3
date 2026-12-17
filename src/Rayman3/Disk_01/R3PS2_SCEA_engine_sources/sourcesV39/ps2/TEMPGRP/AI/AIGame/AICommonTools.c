@@ -3287,7 +3287,10 @@ float acosf(float x);
 
 /* Word-wise vector copy: the retail code moves the three components as
    32-bit words rather than as floats. */
-#define MTH3D_M_vCopyVector(_dst, _src) { *(int*)&(_dst)->xX = *(int*)&(_src)->xX; *(int*)&(_dst)->xY = *(int*)&(_src)->xY; *(int*)&(_dst)->xZ = *(int*)&(_src)->xZ; }
+#define MTH3D_M_vCopyVector(VectDest, VectA) \
+    { ((unsigned int*)(VectDest))[0] = ((unsigned int*)(VectA))[0]; \
+      ((unsigned int*)(VectDest))[1] = ((unsigned int*)(VectA))[1]; \
+      ((unsigned int*)(VectDest))[2] = ((unsigned int*)(VectA))[2]; }
 
 /* R5900 accumulator helpers (MWCC cannot contract these from plain C, and
    the inline-asm operands must be plain scalar float locals). */
@@ -3666,6 +3669,28 @@ float fn_xAngleVectorVertical(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* s
     return xCos;
 }
 
+/* MTH3D matrix/vector macros in their Rayman 2 ORG form: the aliasing
+   test copies the source into a block-scoped temporary first. */
+#define MTH3D_M_vMulScalarVector(VectDest, a, VectA) \
+    { (VectDest)->xX = (VectA)->xX * (a); \
+      (VectDest)->xY = (VectA)->xY * (a); \
+      (VectDest)->xZ = (VectA)->xZ * (a); }
+#define MTH3D_M_vMulMatrixVectorWithoutBuffer(VectDest, MatA, VectA) \
+    { (VectDest)->xX = (MatA)->stCol_0.xX * (VectA)->xX + (MatA)->stCol_1.xX * (VectA)->xY + (MatA)->stCol_2.xX * (VectA)->xZ; \
+      (VectDest)->xY = (MatA)->stCol_0.xY * (VectA)->xX + (MatA)->stCol_1.xY * (VectA)->xY + (MatA)->stCol_2.xY * (VectA)->xZ; \
+      (VectDest)->xZ = (MatA)->stCol_0.xZ * (VectA)->xX + (MatA)->stCol_1.xZ * (VectA)->xY + (MatA)->stCol_2.xZ * (VectA)->xZ; }
+#define MTH3D_M_vMulMatrixVector(VectDest, MatA, VectA) \
+    { if ((VectA) == (VectDest)) \
+      { \
+          MTH3D_tdstVector_ Vtmp; \
+          MTH3D_M_vCopyVector(&Vtmp, VectA); \
+          MTH3D_M_vMulMatrixVectorWithoutBuffer(VectDest, MatA, &Vtmp); \
+      } \
+      else \
+      { \
+          MTH3D_M_vMulMatrixVectorWithoutBuffer(VectDest, MatA, VectA); \
+      } }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AICommonTools.c lines 295–308 */
 /* addr: 0x0024be00  size: 544 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3693,33 +3718,18 @@ float fn_xAngleVectorVertical(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* s
  */
 void fn_RotateVectorByAngle(MTH3D_tdstVector_* vector1, float xAngle, MTH3D_tdstVector_* vector2)
 {
-    float xSaveX;
-    float xSaveY;
-    float xSaveZ;
     MTH3D_tdstVector_ vTemp;
     MTH4D_tdstMatrix_ stMatrix;
-    *(int*)&vTemp.xX = *(int*)&vector2->xX;
-    *(int*)&vTemp.xY = *(int*)&vector2->xY;
-    *(int*)&vTemp.xZ = *(int*)&vector2->xZ;
+
+    MTH3D_M_vCopyVector(&vTemp, vector2);
     if (xAngle != 0.0f)
     {
         float xHalf = 0.5f;
         xAngle = xAngle * -xHalf;
-        vTemp.xX = vTemp.xX * sinf(xAngle); vTemp.xY = vTemp.xY * sinf(xAngle); vTemp.xZ = vTemp.xZ * sinf(xAngle);
+        MTH3D_M_vMulScalarVector(&vTemp, sinf(xAngle), &vTemp);
         MAT_fn_vQuatToMatrix(&stMatrix, vTemp.xX, vTemp.xY, vTemp.xZ, cosf(xAngle));
-        if (vector1 == &vTemp)
-        {
-            *(int*)&xSaveX = *(int*)&vector1->xX; *(int*)&xSaveY = *(int*)&vector1->xY; *(int*)&xSaveZ = *(int*)&vector1->xZ;
-            vTemp.xX = stMatrix.stCol_0.xX * xSaveX + stMatrix.stCol_1.xX * xSaveY + stMatrix.stCol_2.xX * xSaveZ;
-            vTemp.xY = stMatrix.stCol_0.xY * xSaveX + stMatrix.stCol_1.xY * xSaveY + stMatrix.stCol_2.xY * xSaveZ;
-            vTemp.xZ = stMatrix.stCol_0.xZ * xSaveX + stMatrix.stCol_1.xZ * xSaveY + stMatrix.stCol_2.xZ * xSaveZ;
-        }
-        else
-        {
-            vTemp.xX = stMatrix.stCol_0.xX * vector1->xX + stMatrix.stCol_1.xX * vector1->xY + stMatrix.stCol_2.xX * vector1->xZ;
-            vTemp.xY = stMatrix.stCol_0.xY * vector1->xX + stMatrix.stCol_1.xY * vector1->xY + stMatrix.stCol_2.xY * vector1->xZ;
-            vTemp.xZ = stMatrix.stCol_0.xZ * vector1->xX + stMatrix.stCol_1.xZ * vector1->xY + stMatrix.stCol_2.xZ * vector1->xZ;
-        }
+
+        MTH3D_M_vMulMatrixVector(&vTemp, &stMatrix, vector1);
         MTH3D_M_vCopyVector(vector1, &vTemp);
     }
 }

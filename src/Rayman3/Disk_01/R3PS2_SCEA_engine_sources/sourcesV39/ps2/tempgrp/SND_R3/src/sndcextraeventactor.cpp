@@ -284,6 +284,7 @@ struct CExtraEventActor {
     unsigned char fn_bIsResourcesAllowed(const CResData& ro_ResData);
     unsigned char mfn_bApplyPositionAndVelocity(void);
     unsigned char mfn_bApplyAllParams(bool bforce);
+    unsigned char mfn_bApplyRollOff(void);
     unsigned char mfn_bApplySectorActivation(void);
     void f_vDesInit(void);
     void f_vInit(const CLinkTypeActor& ro_ActorType, int s32_ACPObjectId, int s32_ACPChannelId, const CEventResData* poResData);
@@ -569,7 +570,7 @@ struct usnd::CVolumeActorModifier : CActorModifiers {
 };
 
 struct usnd::CActorResObj : CResObj {
-    virtual void fv_vApply3DParams(void); /* vtable +0x10 */
+    virtual void fv_vSetPos(float f_X, float f_Y, float f_Z); /* vtable +0x10 */
     virtual void fv_vCallHandler(const char* pcName, void* pvData); /* vtable +0x14 */
     C3DParam& f_roGet3DParams(void);
     void f_vRefresh(void);
@@ -927,7 +928,7 @@ struct stree : streebase {
     };
     struct const_iterator : iterator_base {
         const_iterator(sTreeNode* po_Node);
-        const_iterator(const const_iterator& ro_It);
+        const_iterator(const const_iterator& ro_It) : iterator_base(ro_It) {}
         const V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
         bool operator!=(const const_iterator& ro_It) const { return !(_Ptr == ro_It._Ptr); }
         sTreeNode* _Mynode(void) const;
@@ -996,7 +997,9 @@ struct CProgramHdr {
     unsigned int f_uiGetHandlerId(const char* pcName) const
     {
         tdHandlerMap::const_iterator it = m_oHandlerIds.find(pcName);
-        return it != m_oHandlerIds.end() ? (*it).second : m_oHandlerIds.size();
+        if (it != m_oHandlerIds.end())
+            return (*it).second;
+        return m_oHandlerIds.size();
     }
 };
 
@@ -1624,6 +1627,29 @@ unsigned char CExtraEventActor::mfn_bApplySectorActivation(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline unsigned char CExtraEventActor::mfn_bApplyRollOff(void)
+{
+    unsigned char bNoObject;
+    _RollOffParam stRollOff;
+
+    bNoObject = ms32ACPObjectId == -1;
+    if (!bNoObject && mpoActorType->mstIActor.pfnRollOff(ms32ACPObjectId, ms32ACPChannelId, &stRollOff))
+    {
+        int iBackGround = stRollOff.rDistBackGround;
+        if (iBackGround != mstRollOff.rDistBackGround || stRollOff.rDistSatur != mstRollOff.rDistSatur)
+        {
+            float fSatur = stRollOff.rDistSatur / 65536.0f;
+            float fVolume = int2dB(stRollOff.ucBackgroundVol);
+            fn_vSendRolloff(mpoActorObj, CRolloffParam(fSatur, iBackGround / 65536.0f, fVolume));
+            mstRollOff.rDistBackGround = stRollOff.rDistBackGround;
+            mstRollOff.rDistSatur = stRollOff.rDistSatur;
+            mstRollOff.ucBackgroundVol = stRollOff.ucBackgroundVol;
+        }
+        bNoObject = 1;
+    }
+    return bNoObject;
+}
+
 unsigned char CExtraEventActor::mfn_bApplyAllParams(bool bforce)
 {
     unsigned char b_Answer;
@@ -1643,27 +1669,9 @@ unsigned char CExtraEventActor::mfn_bApplyAllParams(bool bforce)
 
     if (!b_Answer && bApply && !mbWaitForKill)
     {
-        unsigned char bNoObject;
-        _RollOffParam stRollOff;
-
         mbWaitForKill = !mfn_bApplyPositionAndVelocity();
-        bNoObject = ms32ACPObjectId == -1;
-        if (!bNoObject && mpoActorType->mstIActor.pfnRollOff(ms32ACPObjectId, ms32ACPChannelId, &stRollOff))
         {
-            int iBackGround = stRollOff.rDistBackGround;
-            if (iBackGround != mstRollOff.rDistBackGround || stRollOff.rDistSatur != mstRollOff.rDistSatur)
-            {
-                float fSatur = stRollOff.rDistSatur / 65536.0f;
-                float fVolume = int2dB(stRollOff.ucBackgroundVol);
-                fn_vSendRolloff(mpoActorObj, CRolloffParam(fSatur, iBackGround / 65536.0f, fVolume));
-                mstRollOff.rDistBackGround = stRollOff.rDistBackGround;
-                mstRollOff.rDistSatur = stRollOff.rDistSatur;
-                mstRollOff.ucBackgroundVol = stRollOff.ucBackgroundVol;
-            }
-            bNoObject = 1;
-        }
-        {
-            unsigned char bWait = !bNoObject;
+            unsigned char bWait = !mfn_bApplyRollOff();
             if (bWait)
                 bWait = mbWaitForKill;
             mbWaitForKill = bWait;
@@ -1731,7 +1739,7 @@ unsigned char CExtraEventActor::mfn_bApplyPositionAndVelocity(void)
 
     ro_Params = &mpoActorObj->f_roGet3DParams();
     if (fn_bDiffers(ro_Params->m_oPos, stPos.f32x, stPos.f32y, stPos.f32z))
-        mpoActorObj->fv_vApply3DParams();
+        mpoActorObj->fv_vSetPos(stPos.f32x, stPos.f32y, stPos.f32z);
 
     if (meExtraCoeff && mpoActorType->mstIActor.pfnVelocity(ms32ACPObjectId, ms32ACPChannelId, &stVelocity))
     {
@@ -1798,10 +1806,11 @@ unsigned char CExtraEventActor::fn_bIsResourcesAllowed(const CResData& ro_ResDat
     char* czStrTheme;
     CProgramHdr* ro_ProgHdr;
     static CResObj* apObjects[100];
+    CActorProgramContext* poContext;
 
     ro_ResData.fv_roGetClassInfo();
 
-    if (ms32ACPObjectId == -1)
+    if (ms32ACPObjectId != -1)
         return 1;
 
     if (&ro_ResData.fv_roGetResType() != &usnd::CProgramResType::fs_roGetInst())
@@ -1813,12 +1822,13 @@ unsigned char CExtraEventActor::fn_bIsResourcesAllowed(const CResData& ro_ResDat
     if (ro_ProgHdr->f_uiGetHandlerId(czStrTheme) == ro_ProgHdr->m_oHandlerIds.size())
         return 1;
 
+    poContext = &mpoActorObj->m_oProgramContext;
     pParams = m_oResObjParams.m_poNext;
     while (pParams && pParams->m_poResData != &ro_ResData)
         pParams = pParams->m_poNext;
     if (pParams)
     {
-        uiObjNum = mpoActorObj->m_oProgramContext.fv_uiGetRunningObjsWithUserData(pParams, -1, apObjects, 100);
+        uiObjNum = poContext->fv_uiGetRunningObjsWithUserData(pParams, -1, apObjects, 100);
         for (uiResult = 0; uiResult < uiObjNum; uiResult++)
         {
             CBoolRefParam oBoolRef;

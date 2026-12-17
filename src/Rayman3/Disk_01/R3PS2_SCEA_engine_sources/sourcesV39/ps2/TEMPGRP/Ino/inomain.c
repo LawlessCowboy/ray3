@@ -269,6 +269,8 @@ short INO_fn_wDeactivateDevice(stDevice* _hDev)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma opt_lifetimes off
 short INO_fn_wReadAllDevices(unsigned short _uwType, short _wMode)
 {
     short xIndex;
@@ -341,6 +343,8 @@ short INO_fn_wReadAllDevices(unsigned short _uwType, short _wMode)
     }
     return wResult;
 }
+#pragma pop
+
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ino\inomain.c lines 422–450 */
 /* addr: 0x002ee940  size: 124 bytes */

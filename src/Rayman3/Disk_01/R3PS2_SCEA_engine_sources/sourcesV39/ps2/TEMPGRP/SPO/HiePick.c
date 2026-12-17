@@ -1019,6 +1019,83 @@ unsigned char HIE_bIntersectSegmentWithFirstSuperObject(MTH3D_tdstVector_* _p_st
     return 0;
 }
 
+typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
+
+MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(COL_tdstParallelBox_* _hBox);
+MTH3D_tdstVector_* COL_fn_pGetMaxPointOfParallelBox(COL_tdstParallelBox_* _hBox);
+void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSource);
+float MAT_fn_xGetMaxScaleNonOpt(MAT_tdstTransformation_* _hTransform);
+unsigned char INT_fn_bDetectIntersectSegmentWithSphere(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);
+unsigned char INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector_* p_stVertex1, MTH3D_tdstVector_* p_stVect12, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, float* _p_xT);
+unsigned char INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, COL_tdstCollideObject_* p_stGeomObj);
+tdstPhysicalCollSet_* PO_fn_hGetCollideSet(PO_tdstPhysicalObject_* hPO);
+GEO_tdstVisualSet_* PO_fn_hGetVisualSet(PO_tdstPhysicalObject_* _hPhysicalObject);
+PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(IPO_tdstInstanciatedPhysicalObject_* hIPO);
+COL_tdstCollideObject_* PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(tdstPhysicalCollSet_* _hPhyCollSet);
+COL_tdstCollideObject_* fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType, HIE_tdstSuperObject_* _hCharacter);
+int PIC_bIntersectSegmentWithCollideObject(MTH3D_tdstVector_* p_stCameraPos, MTH3D_tdstVector_* p_stVertex12, COL_tdstCollideObject_* p_stObject, PIC_tdstPickedObject_* p_stPickedObject);
+void GLI_vGetVisualSetLOD(GEO_tdstVisualSet_* p_stVisualSet, int lNumberOfLodToGet, float* p_xThreshold, GEO_tdstGeometricObject_** h_stObject);
+
+#define HIE_M_hGetGeoOfVisualSet(_hVisualSet) (GLI_vGetVisualSetLOD(_hVisualSet, 0, &VoidReal, (GEO_tdstGeometricObject_**)&GeoHandle), (GEO_tdstGeometricObject_*)GeoHandle)
+
+/* Same MatSp.h VU0 body as MAT_fn_vApplyOnVertex above; this caller expands
+   it with the temporary's address set up first. */
+inline void MAT_M_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
+{
+    MTH4D_tdstVector_ Vtmp;
+    MTH4D_tdstVector_* p_stVtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
+
+    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    asm { .set noreorder }
+    asm {
+        lqc2 vf1, 0x0(p_stVtmp)
+        lqc2 vf2, 0x0(p_stMatrix)
+        lqc2 vf3, 0x10(p_stMatrix)
+        lqc2 vf4, 0x20(p_stMatrix)
+        lqc2 vf5, 0x30(p_stMatrix)
+        vmulax.xyzw ACC, vf2, vf1x
+        vmadday.xyzw ACC, vf3, vf1y
+        vmaddaz.xyzw ACC, vf4, vf1z
+        vmaddw.xyzw vf6, vf5, vf0w
+        nop
+        nop
+        sqc2 vf6, 0x0(p_stVtmp)
+    }
+    asm { .set reorder }
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+}
+
+inline unsigned char HIE_fn_SO_bHasABoxBoundingVolume(HIE_tdstSuperObject_* _hSprObj)
+{
+    return (unsigned char)(_hSprObj->ulFlags & 0x10);
+}
+
+inline float MAT_M_xGetMaxScale(MAT_tdstTransformation_* _hTransform)
+{
+    if (_hTransform->eType == MAT_eTransform_Identity || _hTransform->eType == MAT_eTransform_Translation || _hTransform->eType == MAT_eTransform_Rotation)
+        return 1.0f;
+    return MAT_fn_xGetMaxScaleNonOpt(_hTransform);
+}
+
+inline float COL_fn_xGetRadiusOfBoundingSphere(COL_tdstBoundingSphere_* _hBoundingSphere)
+{
+    return _hBoundingSphere->xRadius;
+}
+
+inline unsigned char fn_bDetectIntersectSegmentWithBoundingSphere(MAT_tdstTransformation_* _p_stCurrentMatrix, MTH3D_tdstVector_* _p_stVertexA, MTH3D_tdstVector_* _p_stVectAB, COL_tdstBoundingSphere_* _hBoundingSphere)
+{
+    MTH3D_tdstVector_ stGlobalSphereCenter;
+    float xScaledRadius;
+    /* Block-scope redeclaration: retail calls the out-of-line copy here. */
+    extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA);
+
+    MAT_fn_vApplyOnVertex(&stGlobalSphereCenter, _p_stCurrentMatrix, (MTH3D_tdstVector_*)&_hBoundingSphere->stCenterPoint);
+    xScaledRadius = COL_fn_xGetRadiusOfBoundingSphere(_hBoundingSphere) * MAT_M_xGetMaxScale(_p_stCurrentMatrix);
+    return INT_fn_bDetectIntersectSegmentWithSphere(_p_stVertexA, _p_stVectAB, &stGlobalSphereCenter, xScaledRadius);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\HiePick.c lines 1081–1298 */
 /* addr: 0x003204b0  size: 1564 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1122,29 +1199,180 @@ unsigned char HIE_bIntersectSegmentWithFirstSuperObject(MTH3D_tdstVector_* _p_st
  */
 char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, HIE_tdstSuperObject_* _hSprObj, char cTypeOfSearch, int* a_lHandleOnResult, short* p_NbOfObjectsFound)
 {
-    short i;
-    short TempNb;
-    char cTempResult;
-    int a_lTempHandleOnResult[50];
-    tdstPhysicalCollSet_* hCollSet;
-    MTH3D_tdstVector_* p_stMaxPoint;
-    MTH3D_tdstVector_* p_stMinPoint;
-    HIE_tdstSuperObject_* hChild;
+    static COL_tdstBoundingSphere_* hBoundingSphere;
+    static COL_tdstParallelBox_* hParallelBox;
+    static MTH3D_tdstVector_ stMinPoint;
+    static MTH3D_tdstVector_ stMaxPoint;
+    static MTH3D_tdstVector_* p_stTranslation;
+    static unsigned char bBoxBoundingVolume, bIntersect;
+    static GEO_tdstGeometricObject_* hSentGeometricObject;
+    static COL_tdstCollideObject_* hSentCollideObject;
+    static int lType;
+    static MTH3D_tdstVector_ stVertexALocal, stVectAB;
+    static MAT_tdstTransformation_ stInvMatrix;
     PIC_tdstPickedObject_ stPickedObject;
-    unsigned char bIntersect;
-    COL_tdstCollideObject_* hSentCollideObject;
-    MTH3D_tdstVector_ stVectAB;
-    MTH3D_tdstVector_ stVertexALocal;
-    MAT_tdstTransformation_ stInvMatrix;
-    MTH3D_tdstVector_* p_stTranslation;
-    GEO_tdstGeometricObject_* hSentGeometricObject;
-    int lType;
-    MTH3D_tdstVector_ stMaxPoint;
-    MTH3D_tdstVector_ stMinPoint;
-    unsigned char bBoxBoundingVolume;
-    COL_tdstParallelBox_* hParallelBox;
-    COL_tdstBoundingSphere_* hBoundingSphere;
-    /* TODO: decompile from asm/... */
+    HIE_tdstSuperObject_* hChild;
+    tdstPhysicalCollSet_* hCollSet;
+    int a_lTempHandleOnResult[50];
+    char cTempResult;
+    short TempNb;
+    short i;
+
+    *p_NbOfObjectsFound = 0;
+    hBoundingSphere = NULL;
+    hParallelBox = NULL;
+    hSentGeometricObject = NULL;
+    hSentCollideObject = NULL;
+
+    if ((unsigned char)(_hSprObj->ulFlags & 2) && (_hSprObj->ulFlags & 1))
+    {
+        return 0;
+    }
+
+    p_stTranslation = (MTH3D_tdstVector_*)&_hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3;
+    bBoxBoundingVolume = HIE_fn_SO_bHasABoxBoundingVolume(_hSprObj);
+
+    if (bBoxBoundingVolume)
+    {
+        hParallelBox = (COL_tdstParallelBox_*)_hSprObj->hVisualBoundingVolume;
+        if (hParallelBox)
+        {
+            MTH3D_tdstVector_* p_stMinPoint;
+            MTH3D_tdstVector_* p_stMaxPoint;
+
+            p_stMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
+            p_stMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
+
+            stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX; stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY; stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
+            stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX; stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY; stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
+        }
+    }
+    else
+    {
+        hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hVisualBoundingVolume;
+    }
+
+    if (!hBoundingSphere && !hParallelBox)
+    {
+        bIntersect = 1;
+    }
+    else if (!bBoxBoundingVolume)
+    {
+        bIntersect = fn_bDetectIntersectSegmentWithBoundingSphere(_hSprObj->hGlobalMatrix, p_stVertexA, p_stVectAB, hBoundingSphere);
+    }
+    else
+    {
+        bIntersect = INT_fn_bDetectIntersectSegmentWithBox(p_stVertexA, p_stVectAB, &stMinPoint, &stMaxPoint, NULL);
+    }
+
+    if (bIntersect)
+    {
+        lType = _hSprObj->ulTypeOfLinkedObject;
+
+        if (lType & 0x600)
+        {
+            hSentGeometricObject = NULL;
+            hSentCollideObject = NULL;
+        }
+        else if (lType & 0x18)
+        {
+            hSentGeometricObject = HIE_M_hGetGeoOfVisualSet(PO_fn_hGetVisualSet(_hSprObj->hLinkedObject.p_stPhysicalObject));
+            hSentCollideObject = NULL;
+        }
+        else if (lType & 0x60)
+        {
+            hCollSet = PO_fn_hGetCollideSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject));
+            hSentCollideObject = hCollSet ? PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hCollSet) : NULL;
+        }
+        else if (lType == 2)
+        {
+            hSentGeometricObject = NULL;
+            hSentCollideObject = fn_hMakeOneObjectFromManyZdx(3, _hSprObj);
+        }
+
+        if (hSentGeometricObject || hSentCollideObject)
+        {
+            if ((unsigned char)(_hSprObj->ulFlags & 4))
+            {
+                stVertexALocal.xX = p_stVertexA->xX - p_stTranslation->xX;
+                stVertexALocal.xY = p_stVertexA->xY - p_stTranslation->xY;
+                stVertexALocal.xZ = p_stVertexA->xZ - p_stTranslation->xZ;
+                MTH3D_M_vCopyVector(&stVectAB, p_stVectAB);
+            }
+            else
+            {
+                MAT_fn_vInvert(&stInvMatrix, _hSprObj->hGlobalMatrix);
+                MAT_M_vApplyOnVertex(&stVertexALocal, &stInvMatrix, p_stVertexA);
+                MAT_fn_vApplyOnVector(&stVectAB, &stInvMatrix, p_stVectAB);
+            }
+
+            if (hSentCollideObject && PIC_bIntersectSegmentWithCollideObject(&stVertexALocal, &stVectAB, hSentCollideObject, &stPickedObject))
+            {
+                if (cTypeOfSearch == 0)
+                {
+                    *a_lHandleOnResult = (int)hSentCollideObject;
+                    *p_NbOfObjectsFound = 1;
+                    return 1;
+                }
+                else if (*p_NbOfObjectsFound < 50)
+                {
+                    a_lHandleOnResult[*p_NbOfObjectsFound] = (int)hSentCollideObject;
+                    (*p_NbOfObjectsFound)++;
+                }
+            }
+
+            if (hSentCollideObject && INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(&stVertexALocal, &stVectAB, hSentCollideObject))
+            {
+                if (cTypeOfSearch == 0)
+                {
+                    *a_lHandleOnResult = (int)hSentCollideObject;
+                    *p_NbOfObjectsFound = 1;
+                    return 2;
+                }
+            }
+        }
+    }
+
+    if (bIntersect || (unsigned char)((_hSprObj->ulFlags & 0x200) >> 8))
+    {
+        for (hChild = _hSprObj->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
+        {
+            if (hChild->ulTypeOfLinkedObject != 2)
+            {
+                cTempResult = HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, hChild, cTypeOfSearch, a_lTempHandleOnResult, &TempNb);
+                if (cTypeOfSearch == 0)
+                {
+                    if (cTempResult != 0)
+                    {
+                        *a_lHandleOnResult = a_lTempHandleOnResult[0];
+                        return cTempResult;
+                    }
+                }
+                else
+                {
+                    for (i = 0; i < TempNb; i++)
+                    {
+                        if (*p_NbOfObjectsFound < 50)
+                        {
+                            /* Byte-address form: retail keeps &a_lTempHandleOnResult[0] and a byte offset in separate registers. */
+                            a_lHandleOnResult[*p_NbOfObjectsFound] = *(int*)((int)a_lTempHandleOnResult + i * 4);
+                            (*p_NbOfObjectsFound)++;
+                        }
+                        else
+                            break;
+                    }
+                }
+            }
+        }
+    }
+
+    if (cTypeOfSearch == 0)
+    {
+        *a_lHandleOnResult = 0;
+        *p_NbOfObjectsFound = 0;
+        return 0;
+    }
+    return 3;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\HiePick.c lines 1307–1316 */

@@ -736,12 +736,14 @@ extern "C" void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransfor
 inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
 {
     MTH4D_tdstVector_ Vtmp;
-    MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
     *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
-    asm {
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
         lqc2 vf3, 0x10(p_stMatrix)
@@ -755,6 +757,7 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
+asm { .set reorder }
     ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
 }
 
@@ -1137,16 +1140,11 @@ tdstNodeInterpret_* fn_p_stCode4FormateTexte(HIE_tdstSuperObject_* p_SuperObjPer
  */
 tdstNodeInterpret_* fn_p_stCode4ChangeCaractere(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    int iTrueLetterPos;
-    int iStrLen;
-    int iCpt;
-    char* pszString;
-    unsigned char ucLetter;
-    unsigned char ucPosLetter;
-    tdeProcedureId_ eProcedureId;
-    tdstEngineObject_* p_stEngineObject;
     tdstGetSetParam_ stParam;
-    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    tdstEngineObject_* p_stEngineObject = NULL;
+    tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    unsigned char ucPosLetter = 0, ucLetter = 0;
+    char* pszString = NULL;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     p_stEngineObject = (tdstEngineObject_*)stParam.uParam.pValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1155,22 +1153,35 @@ tdstNodeInterpret_* fn_p_stCode4ChangeCaractere(HIE_tdstSuperObject_* p_SuperObj
     ucPosLetter = (unsigned char)stParam.uParam.ulValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ucLetter = (unsigned char)stParam.uParam.ulValue;
-    if (eProcedureId != 0x215)
-        return p_stTree;
+
+    switch (eProcedureId)
     {
+    case 0x215:
+        {
         if (pszString) {
-            iCpt = 0;
-            iStrLen = strlen(pszString);
+            register int iCpt = 0;
+            int iStrLen = strlen(pszString), iTrueLetterPos;
             while (pszString[iCpt++] == '/')
-                while (pszString[iCpt++] != ':')
-                    ;
+            {
+                while (pszString[iCpt++] != ':');
+            }
             iTrueLetterPos = ucPosLetter + iCpt - 1;
-            if (iStrLen < iTrueLetterPos)
-                (pszString - 1)[iStrLen] = ucLetter;
+            if (iTrueLetterPos > iStrLen)
+            {
+                *(char*)((int)(pszString - 1) + iStrLen) = ucLetter;
+            }
             else
+            {
                 pszString[iTrueLetterPos] = ucLetter;
+            }
             TFMT_vChangeLetter(fn_h_StandardGameGetSuperObject(p_stEngineObject->h_StandardGame), ucPosLetter, ucLetter);
         }
+        }
+        break;
+    default:
+        {
+        }
+        break;
     }
     return p_stTree;
 }
@@ -2110,6 +2121,9 @@ tdstNodeInterpret_* fn_p_stSetRadiusWP(HIE_tdstSuperObject_* p_SuperObjPerso, td
     return p_stTree;
 }
 
+/* Word-view vector copy: retail loads all three words before storing them. */
+union tduVector3Words { MTH3D_tdstVector_ v; unsigned int w[3]; };
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\ProcRay2.cxx lines 1567–1606 */
 /* addr: 0x0022d7f0  size: 352 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2146,19 +2160,17 @@ tdstNodeInterpret_* fn_p_stSetRadiusWP(HIE_tdstSuperObject_* p_SuperObjPerso, td
  */
 tdstNodeInterpret_* fn_p_stSetCoordWP(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    tdeProcedureId_ eProcedureId;
-    MTH3D_tdstVector_ stV;
-    WP_tdstWayPoint_* hWP;
-    tdstGetSetParam_ stParam2;
     tdstGetSetParam_ stParam1;
+    tdstGetSetParam_ stParam2;
+    tdeProcedureId_ eProcedureId;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
 
-    hWP = (WP_tdstWayPoint_*)stParam1.uParam.pValue;
-    stV = stParam2.uParam.stVectorValue;
+    WP_tdstWayPoint_* hWP = (WP_tdstWayPoint_*)stParam1.uParam.pValue;
+    MTH3D_tdstVector_ stV = stParam2.uParam.stVectorValue;
 
-    if (WP_fnb_WayPoint_IsDynamic(hWP))
+    if (WP_fnb_WayPoint_IsDynamic((WP_tdstWayPoint_*)stParam1.uParam.pValue))
     {
         eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
         switch (eProcedureId)
@@ -2168,9 +2180,10 @@ tdstNodeInterpret_* fn_p_stSetCoordWP(HIE_tdstSuperObject_* p_SuperObjPerso, tds
             break;
 
         case 0x1b9:
-            MAT_fn_vInvert(hWP->m_hSuperObject->hGlobalMatrix, hWP->m_hSuperObject->hGlobalMatrix);
-            MAT_fn_vApplyOnVertex(&stV, hWP->m_hSuperObject->hGlobalMatrix, &stV);
-            hWP->m_stVertex = stV;
+            MAT_tdstTransformation_* hMat = hWP->m_hSuperObject->hGlobalMatrix;
+            MAT_fn_vInvert(hMat, hMat);
+            MAT_fn_vApplyOnVertex(&stV, hMat, &stV);
+            *(tduVector3Words*)&hWP->m_stVertex = *(tduVector3Words*)&stV;
             break;
         }
     }
@@ -2427,46 +2440,43 @@ tdstNodeInterpret_* fn_p_stTurnToPosition(HIE_tdstSuperObject_* p_SuperObjPerso,
 {
     tdeProcedureId_ eProcId;
     tdstGetSetParam_ stParam;
-    MTH3D_tdstVector_ stPosition;
-    MTH3D_tdstVector_ stLocalPosition;
-    float xMaxAngle;
-    float xAngle;
     MAT_tdstTransformation_ mGlobalToPerso;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
-    float xRefX;
-    float xRefY;
+    float xMaxAngle;
+    float xAngle;
+    MTH3D_tdstVector_ stRef;
 
     eProcId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    { unsigned long long* pSrc = (unsigned long long*)&stParam.uParam; unsigned long long* pDst = (unsigned long long*)&stPosition; float z = ((float*)pSrc)[2]; *pDst = *pSrc; ((float*)pDst)[2] = z; }
+    MTH3D_tdstVector_ stPosition = stParam.uParam.stVectorValue;
+    MTH3D_tdstVector_ stLocalPosition;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     xMaxAngle = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
     xMaxAngle = 0.017453292f * AI_xAbs(xMaxAngle);
     MAT_fn_vInvert(&mGlobalToPerso, hNewSuperObjPerso->hGlobalMatrix);
     MAT_fn_vApplyOnVertex(&stLocalPosition, &mGlobalToPerso, &stPosition);
-    xRefX = 0.0f;
-    if ((xRefX == stLocalPosition.xX) && (xRefX == stLocalPosition.xY) && (xRefX == stLocalPosition.xZ))
+    if ((0.0f == stLocalPosition.xX) && (0.0f == stLocalPosition.xY) && (0.0f == stLocalPosition.xZ))
         return p_stTree;
-    stLocalPosition.xZ = 0.0f;
-    xRefY = -1.0f;
+    stRef.xX = 0.0f; stRef.xY = -1.0f; stRef.xZ = 0.0f;
     {
-        float xX = stLocalPosition.xX;
-        float xY = stLocalPosition.xY;
+        stLocalPosition.xZ = 0.0f;
         float xZ = stLocalPosition.xZ;
+        float xY = stLocalPosition.xY;
+        float xX = stLocalPosition.xX;
         float xSq;
-        float xDot = AI_xDot3(xRefX, xX, xRefY, xY, xRefX, xZ);
+        xAngle = AI_xDot3(stRef.xX, xX, stRef.xY, xY, stRef.xZ, xZ);
         xSq = AI_xNorm3(xX, xY, xZ);
-        xDot = xDot / xSq; { float xA = acosf(xDot); xAngle = xA; }
+        xAngle = xAngle / xSq; xAngle = acosf(xAngle);
     }
     if ((int)eProcId == 0x20F)
         { float xK; float xK2; xK = xK2 = 0.001f; xMaxAngle = xMaxAngle * (xK * (float)*(unsigned int*)((char*)&g_stEngineStructure + 0xb8)); }
     xAngle = AI_xMin(xAngle, xMaxAngle);
     {
         float xZ;
-        AI_xCrossComponent(xRefY, stLocalPosition.xZ, xRefX, stLocalPosition.xY);
-        AI_xCrossComponent(xRefX, stLocalPosition.xX, xRefX, stLocalPosition.xZ);
-        xZ = AI_xCrossComponent(xRefX, stLocalPosition.xY, xRefY, stLocalPosition.xX);
+        AI_xCrossComponent(stRef.xY, stLocalPosition.xZ, stRef.xZ, stLocalPosition.xY);
+        AI_xCrossComponent(stRef.xZ, stLocalPosition.xX, stRef.xX, stLocalPosition.xZ);
+        xZ = AI_xCrossComponent(stRef.xX, stLocalPosition.xY, stRef.xY, stLocalPosition.xX);
         if (xZ < 0.0f)
             xAngle = -xAngle;
     }
@@ -3748,6 +3758,21 @@ void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, MTH3D_tdstVect
     }
 }
 
+/* Raw 12-byte vector copy: the volatile read of the first two words keeps
+ * retail's ld/lwc1-before-sd/swc1 order with the source address first. */
+#pragma pack(push,4)
+struct AI_tdstRawVector_ { unsigned long long ulXY; float xZ; };
+#pragma pack(pop)
+inline void AI_vCopyVectorV(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pSrc)
+{
+    AI_tdstRawVector_* _pS = (AI_tdstRawVector_*)_pSrc;
+    AI_tdstRawVector_* _pD = (AI_tdstRawVector_*)_pDst;
+    unsigned long long _ulXY = ((volatile AI_tdstRawVector_*)_pS)->ulXY;
+    float _xZ = _pS->xZ;
+    _pD->ulXY = _ulXY;
+    _pD->xZ = _xZ;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\ProcRay2.cxx lines 3089–3198 */
 /* addr: 0x0022b8d0  size: 584 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3819,7 +3844,7 @@ extern "C" tdstNodeInterpret_* fn_p_stSPORotate(HIE_tdstSuperObject_* p_SuperObj
     case 0x200:
     case 0x201:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        { unsigned long long* pSrc = (unsigned long long*)&stParam.uParam; unsigned long long* pDst = (unsigned long long*)&stAxis; float z = ((float*)pSrc)[2]; *pDst = *pSrc; ((float*)pDst)[2] = z; }
+        AI_vCopyVectorV(&stAxis, &stParam.uParam.stVectorValue);
         { float x = stAxis.xX; float y = stAxis.xY; float z = stAxis.xZ; float xS; MTH_SQR3_TO(xS, x, y, z); MTH_SQRT_TO(xNorm, xS); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; stAxis.xX = xNorm * stAxis.xX; stAxis.xY = xNorm * stAxis.xY; stAxis.xZ = xNorm * stAxis.xZ; } }
         break;
     }
@@ -4926,6 +4951,7 @@ tdstNodeInterpret_* fn_p_stSetDiscreetSpeed(HIE_tdstSuperObject_* p_SuperObjPers
  */
 tdstNodeInterpret_* fn_p_stCallSubRoutine(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
+    tdstNodeInterpret_* p_stReturn;
     AI_tdstMind_* p_stMind;
     unsigned char ucVarId1;
     tdeDsgVarTypeId_ eDsgVarType;
@@ -4949,17 +4975,17 @@ tdstNodeInterpret_* fn_p_stCallSubRoutine(HIE_tdstSuperObject_* p_SuperObjPerso,
         fn_ucGetDsgVarComport(pMyVarAddr, (void*)ucVarId1, &stGetSetParam);
         p_stComportOrSubRoutine = *(void**)pMyVarAddr;
         param0 = p_stMind->p_stAIModel->p_stListOfMacro;
-        i = 0;
-        while (i < param0->ucNbMacro) {
-            if (&param0->p_stMacro[i] == p_stComportOrSubRoutine)
+        for (i = 0; i < param0->ucNbMacro; i++) {
+            if (&param0->p_stMacro[i] == p_stComportOrSubRoutine) {
                 return fn_p_stEvalSubRoutine(p_SuperObjPerso, p_stTree, &stGetSetParam, (tdstMacro_*)p_stComportOrSubRoutine);
-            ++i;
+            }
         }
-        return p_stTree + 2;
+        p_stReturn = p_stTree + 2;
     }
     else {
-        return p_stTree + 2;
+        p_stReturn = p_stTree + 2;
     }
+    return p_stReturn;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\ProcRay2.cxx lines 4123–4176 */

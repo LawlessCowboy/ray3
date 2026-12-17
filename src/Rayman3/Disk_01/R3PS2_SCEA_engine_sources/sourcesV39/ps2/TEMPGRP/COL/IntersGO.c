@@ -1561,56 +1561,262 @@ unsigned char INT_fn_bGetInclusionPointInCollideObject(MTH3D_tdstVector_* p_stPo
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Prototypes, MTH/MAT macros and MatSp.h inlines used by INT_fn_bDetectIntersectGeomObjWithGeomObj. */
+void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSource);
+void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
+float MAT_fn_xGetMaxScaleNonOpt(MAT_tdstTransformation_* _hTransform);
+unsigned char INT_fn_bIntersectSphereWithSphere(MTH3D_tdstVector_* p_stCenter1, float xRadius1, MTH3D_tdstVector_* p_stCenter2, float xRadius2);
+unsigned char INT_fn_bIntersectSphereWithBox(MTH3D_tdstVector_* p_stCenter, float xRadius, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint);
+void COL_fn_vMinMaxBox2VerticesBox(MTH3D_tdstVector_* a8_stBoxDest, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint);
+
+#define MTH3D_M_vSubVector(VectDest, VectA, VectB) \
+    { (VectDest)->xX = (VectA)->xX - (VectB)->xX; (VectDest)->xY = (VectA)->xY - (VectB)->xY; (VectDest)->xZ = (VectA)->xZ - (VectB)->xZ; }
+
+/* MatSp.h inline: the VU0 macro-mode instructions have no C form. */
+inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
+{
+    MTH4D_tdstVector_ Vtmp;
+    MTH4D_tdstVector_* p_stVtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
+
+    *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
+    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    asm { .set noreorder }
+    asm {
+        lqc2 vf1, 0x0(p_stVtmp)
+        lqc2 vf2, 0x0(p_stMatrix)
+        lqc2 vf3, 0x10(p_stMatrix)
+        lqc2 vf4, 0x20(p_stMatrix)
+        lqc2 vf5, 0x30(p_stMatrix)
+        vmulax.xyzw ACC, vf2, vf1x
+        vmadday.xyzw ACC, vf3, vf1y
+        vmaddaz.xyzw ACC, vf4, vf1z
+        vmaddw.xyzw vf6, vf5, vf0w
+        nop
+        nop
+        sqc2 vf6, 0x0(p_stVtmp)
+    }
+    asm { .set reorder }
+    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+}
+
+inline float MAT_M_xGetMaxScale(MAT_tdstTransformation_* _hTransform)
+{
+    if (_hTransform->eType == MAT_eTransform_Identity || _hTransform->eType == MAT_eTransform_Translation || _hTransform->eType == MAT_eTransform_Rotation)
+        return 1.0f;
+    return MAT_fn_xGetMaxScaleNonOpt(_hTransform);
+}
+
 unsigned char INT_fn_bDetectIntersectGeomObjWithGeomObj(COL_tdstCollideObject_* p_stGeomObj1, MAT_tdstTransformation_* _p_stMatrix1, COL_tdstCollideObject_* p_stGeomObj2, MAT_tdstTransformation_* _p_stMatrix2, GMT_tdstGameMaterial_** _p_hMat1, GMT_tdstGameMaterial_** _p_hMat2)
 {
-    short xEdgeIndex;
-    short xVertexIndex;
-    MTH3D_tdstVector_ stEdgeVector;
-    MTH3D_tdstVector_ a8_st8VBox1in2[8];
-    MTH3D_tdstVector_ a8_st8VBox1[8];
-    MTH3D_tdstVector_ a8_st8VBox2in1[8];
-    MTH3D_tdstVector_ a8_st8VBox2[8];
-    MTH3D_tdstVector_ stCenter2;
-    MTH3D_tdstVector_ stCenter1;
-    MTH3D_tdstVector_ stCenter2in1;
-    MTH3D_tdstVector_ stCenter1in2;
-    COL_tdstIndexedAlignedBox_* p_stIndexedAlignedBox2;
-    COL_tdstIndexedSphere_* p_stIndexedSphere2;
-    COL_tdstElementAlignedBoxes_* p_stElementAlignedBoxes2;
-    COL_tdstElementSpheres_* p_stElementSpheres2;
-    short xDataElementIndex2;
-    short xElementIndex2;
-    COL_tdstIndexedAlignedBox_* p_stIndexedAlignedBox1;
-    COL_tdstIndexedSphere_* p_stIndexedSphere1;
-    COL_tdstElementAlignedBoxes_* p_stElementAlignedBoxes1;
-    COL_tdstElementSpheres_* p_stElementSpheres1;
-    short xDataElementIndex1;
-    short xElementIndex1;
-    MAT_tdstTransformation_ st21TransformMatrix;
-    MAT_tdstTransformation_ st12TransformMatrix;
     MAT_tdstTransformation_ stInvMatrix2;
+    MAT_tdstTransformation_ st12TransformMatrix;
+    MAT_tdstTransformation_ st21TransformMatrix;
+    float xScale1;
+    float xScale2;
 
-    /* Retail structure: the function switches on the type of the two
-     * transformations (MAT_eTransform_Identity / _Translation / _Rotation)
-     * and then compares the two collide objects element by element
-     * (triangles, spheres, aligned boxes) after transforming them into a
-     * common space; the eight bounding-box vectors and the three
-     * transformations are function-scope locals. */
-    switch (_p_stMatrix1->eType)
+    short xElementIndex1;
+    short xDataElementIndex1;
+    COL_tdstElementSpheres_* p_stElementSpheres1;
+    COL_tdstElementAlignedBoxes_* p_stElementAlignedBoxes1;
+    COL_tdstIndexedSphere_* p_stIndexedSphere1;
+    COL_tdstIndexedAlignedBox_* p_stIndexedAlignedBox1;
+    short xElementIndex2;
+    short xDataElementIndex2;
+    COL_tdstElementSpheres_* p_stElementSpheres2;
+    COL_tdstElementAlignedBoxes_* p_stElementAlignedBoxes2;
+    COL_tdstIndexedSphere_* p_stIndexedSphere2;
+    COL_tdstIndexedAlignedBox_* p_stIndexedAlignedBox2;
+
+    MTH3D_tdstVector_ stCenter1in2;
+    MTH3D_tdstVector_ stCenter2in1;
+    MTH3D_tdstVector_ stCenter1, stCenter2;
+
+    MTH3D_tdstVector_ a8_st8VBox2[8];
+    MTH3D_tdstVector_ a8_st8VBox2in1[8];
+    MTH3D_tdstVector_ a8_st8VBox1[8];
+    MTH3D_tdstVector_ a8_st8VBox1in2[8];
+    MTH3D_tdstVector_ stEdgeVector;
+    short xVertexIndex;
+    short xEdgeIndex;
+
+    xScale1 = MAT_M_xGetMaxScale(_p_stMatrix1);
+    xScale2 = MAT_M_xGetMaxScale(_p_stMatrix2);
+
+    for (xElementIndex1 = 0; xElementIndex1 < p_stGeomObj1->xNbElements; xElementIndex1++)
     {
-    case MAT_eTransform_Identity:
-    {
-        break;
+        switch (p_stGeomObj1->d_xListOfElementsTypes[xElementIndex1])
+        {
+        case 7:
+            p_stElementSpheres1 = (COL_tdstElementSpheres_*)p_stGeomObj1->d_stListOfElements[xElementIndex1];
+
+            for (xDataElementIndex1 = 0; xDataElementIndex1 < p_stElementSpheres1->xNbSpheres; xDataElementIndex1++)
+            {
+                p_stIndexedSphere1 = p_stElementSpheres1->d_stListOfSpheres + xDataElementIndex1;
+
+                MAT_fn_vApplyOnVertex(&stCenter1, _p_stMatrix1, p_stGeomObj1->d_stListOfPoints + p_stIndexedSphere1->xCenterPoint);
+
+                for (xElementIndex2 = 0; xElementIndex2 < p_stGeomObj2->xNbElements; xElementIndex2++)
+                {
+                    switch (p_stGeomObj2->d_xListOfElementsTypes[xElementIndex2])
+                    {
+                    case 7:
+                        p_stElementSpheres2 = (COL_tdstElementSpheres_*)p_stGeomObj2->d_stListOfElements[xElementIndex2];
+
+                        for (xDataElementIndex2 = 0; xDataElementIndex2 < p_stElementSpheres2->xNbSpheres; xDataElementIndex2++)
+                        {
+                            p_stIndexedSphere2 = p_stElementSpheres2->d_stListOfSpheres + xDataElementIndex2;
+
+                            MAT_fn_vApplyOnVertex(&stCenter2, _p_stMatrix2, p_stGeomObj2->d_stListOfPoints + p_stIndexedSphere2->xCenterPoint);
+
+                            if (INT_fn_bIntersectSphereWithSphere(&stCenter1, p_stIndexedSphere1->xRadius * xScale1,
+                                                                  &stCenter2, p_stIndexedSphere2->xRadius * xScale2))
+                            {
+                                *_p_hMat1 = p_stIndexedSphere1->hMaterial;
+                                *_p_hMat2 = p_stIndexedSphere2->hMaterial;
+                                return 1;
+                            }
+                        }
+                        break;
+
+                    case 8:
+                    {
+                        MAT_fn_vInvert(&stInvMatrix2, _p_stMatrix2);
+                        MAT_fn_vCompose(&st12TransformMatrix, &stInvMatrix2, _p_stMatrix1);
+
+                        MAT_fn_vApplyOnVertex(&stCenter1in2, &st12TransformMatrix, p_stGeomObj1->d_stListOfPoints + p_stIndexedSphere1->xCenterPoint);
+
+                        p_stElementAlignedBoxes2 = (COL_tdstElementAlignedBoxes_*)p_stGeomObj2->d_stListOfElements[xElementIndex2];
+
+                        for (xDataElementIndex2 = 0; xDataElementIndex2 < p_stElementAlignedBoxes2->xNbAlignedBoxes; xDataElementIndex2++)
+                        {
+                            p_stIndexedAlignedBox2 = p_stElementAlignedBoxes2->d_stListOfAlignedBoxes + xDataElementIndex2;
+
+                            if (INT_fn_bIntersectSphereWithBox(&stCenter1in2, (p_stIndexedSphere1->xRadius * xScale1) / xScale2,
+                                                               p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMinPoint,
+                                                               p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMaxPoint))
+                            {
+                                *_p_hMat1 = p_stIndexedSphere1->hMaterial;
+                                *_p_hMat2 = p_stIndexedAlignedBox2->hMaterial;
+                                return 1;
+                            }
+                        }
+                    }
+                        break;
+
+                    default:
+                        break;
+                    }
+                }
+            }
+            break;
+
+        case 8:
+        {
+            MAT_fn_vInvert(&stInvMatrix2, _p_stMatrix2);
+            MAT_fn_vCompose(&st12TransformMatrix, &stInvMatrix2, _p_stMatrix1);
+            MAT_fn_vInvert(&st21TransformMatrix, &st12TransformMatrix);
+
+            p_stElementAlignedBoxes1 = (COL_tdstElementAlignedBoxes_*)p_stGeomObj1->d_stListOfElements[xElementIndex1];
+
+            for (xDataElementIndex1 = 0; xDataElementIndex1 < p_stElementAlignedBoxes1->xNbAlignedBoxes; xDataElementIndex1++)
+            {
+                p_stIndexedAlignedBox1 = p_stElementAlignedBoxes1->d_stListOfAlignedBoxes + xDataElementIndex1;
+
+                for (xElementIndex2 = 0; xElementIndex2 < p_stGeomObj2->xNbElements; xElementIndex2++)
+                {
+                    switch (p_stGeomObj2->d_xListOfElementsTypes[xElementIndex2])
+                    {
+                    case 7:
+                        p_stElementSpheres2 = (COL_tdstElementSpheres_*)p_stGeomObj2->d_stListOfElements[xElementIndex2];
+
+                        for (xDataElementIndex2 = 0; xDataElementIndex2 < p_stElementSpheres2->xNbSpheres; xDataElementIndex2++)
+                        {
+                            p_stIndexedSphere2 = p_stElementSpheres2->d_stListOfSpheres + xDataElementIndex2;
+
+                            MAT_fn_vApplyOnVertex(&stCenter2in1, &st21TransformMatrix, p_stGeomObj2->d_stListOfPoints + p_stIndexedSphere2->xCenterPoint);
+
+                            if (INT_fn_bIntersectSphereWithBox(&stCenter2in1, (p_stIndexedSphere2->xRadius * xScale2) / xScale1,
+                                                               p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMinPoint,
+                                                               p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMaxPoint))
+                            {
+                                *_p_hMat1 = p_stIndexedAlignedBox1->hMaterial;
+                                *_p_hMat2 = p_stIndexedSphere2->hMaterial;
+                                return 1;
+                            }
+                        }
+                        break;
+
+                    case 8:
+                        p_stElementAlignedBoxes2 = (COL_tdstElementAlignedBoxes_*)p_stGeomObj2->d_stListOfElements[xElementIndex2];
+
+                        for (xDataElementIndex2 = 0; xDataElementIndex2 < p_stElementAlignedBoxes2->xNbAlignedBoxes; xDataElementIndex2++)
+                        {
+                            p_stIndexedAlignedBox2 = p_stElementAlignedBoxes2->d_stListOfAlignedBoxes + xDataElementIndex2;
+
+                            COL_fn_vMinMaxBox2VerticesBox(a8_st8VBox2, p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMinPoint,
+                                                                       p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMaxPoint);
+
+                            for (xVertexIndex = 0; xVertexIndex < 8; xVertexIndex++)
+                            {
+                                MAT_fn_vApplyOnVertex((MTH3D_tdstVector_*)((int)a8_st8VBox2in1 + xVertexIndex * 12), &st21TransformMatrix, (MTH3D_tdstVector_*)((int)a8_st8VBox2 + xVertexIndex * 12));
+                            }
+
+                            for (xEdgeIndex = 0; xEdgeIndex < 12; xEdgeIndex++)
+                            {
+                                MTH3D_M_vSubVector(&stEdgeVector, (MTH3D_tdstVector_*)((int)a8_st8VBox2in1 + COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[1] * 12),
+                                                                  (MTH3D_tdstVector_*)((int)a8_st8VBox2in1 + COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0] * 12));
+
+                                if (INT_fn_bDetectIntersectSegmentWithBox((MTH3D_tdstVector_*)((int)a8_st8VBox2in1 + COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0] * 12),
+                                                                          &stEdgeVector,
+                                                                          p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMinPoint,
+                                                                          p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMaxPoint, NULL))
+                                {
+                                    *_p_hMat1 = p_stIndexedAlignedBox1->hMaterial;
+                                    *_p_hMat2 = p_stIndexedAlignedBox2->hMaterial;
+                                    return 1;
+                                }
+                            }
+
+                            COL_fn_vMinMaxBox2VerticesBox(a8_st8VBox1, p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMinPoint,
+                                                                       p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMaxPoint);
+
+                            for (xVertexIndex = 0; xVertexIndex < 8; xVertexIndex++)
+                            {
+                                MAT_fn_vApplyOnVertex((MTH3D_tdstVector_*)((int)a8_st8VBox1in2 + xVertexIndex * 12), &st12TransformMatrix, (MTH3D_tdstVector_*)((int)a8_st8VBox1 + xVertexIndex * 12));
+                            }
+
+                            for (xEdgeIndex = 0; xEdgeIndex < 12; xEdgeIndex++)
+                            {
+                                MTH3D_M_vSubVector(&stEdgeVector, (MTH3D_tdstVector_*)((int)a8_st8VBox1in2 + COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[1] * 12),
+                                                                  (MTH3D_tdstVector_*)((int)a8_st8VBox1in2 + COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0] * 12));
+
+                                if (INT_fn_bDetectIntersectSegmentWithBox((MTH3D_tdstVector_*)((int)a8_st8VBox1in2 + COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0] * 12),
+                                                                          &stEdgeVector,
+                                                                          p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMinPoint,
+                                                                          p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMaxPoint, NULL))
+                                {
+                                    *_p_hMat1 = p_stIndexedAlignedBox1->hMaterial;
+                                    *_p_hMat2 = p_stIndexedAlignedBox2->hMaterial;
+                                    return 1;
+                                }
+                            }
+                        }
+                        break;
+
+                    default:
+                        break;
+                    }
+                }
+            }
+        }
+            break;
+
+        default:
+            break;
+        }
     }
-    case MAT_eTransform_Translation:
-    {
-        break;
-    }
-    case MAT_eTransform_Rotation:
-    {
-        break;
-    }
-    default:
-        break;
-    }
+
+    return 0;
 }
+

@@ -2198,7 +2198,6 @@ void VU1UpdateDiffuseOnlyParam(tagGLcontext* pctx)
     unsigned int nLightBits;
     int iLoop;
     tag_stVU1MatriceL* pstMatriceL;
-    tag_GLlight* pLight;
     float vTmp1[4];
     float vTmp2[4];
     nLightBits = pctx->nLightBits;
@@ -2208,9 +2207,10 @@ void VU1UpdateDiffuseOnlyParam(tagGLcontext* pctx)
     pmat = &pctx->Materials[0];
     if (pctx->nLightBits & 0x200)
     {
+        tag_GLlight* pLight;
         pLight = &pctx->Lights[0];
         sceVu0CopyVector(pctx->pvAmbient[0], pctx->vAmbient);
-        for (iLoop = 0; iLoop < 4; pLight++, iLoop++)
+        for (iLoop = 0; iLoop < 4; iLoop++)
         {
             if (nLightBits & (1 << iLoop))
             {
@@ -2237,13 +2237,15 @@ void VU1UpdateDiffuseOnlyParam(tagGLcontext* pctx)
                 sceVu0CopyVector(pstMatriceL->mDiffuseLightColor[iLoop], vZero);
                 sceVu0CopyVector(pstMatriceL->mDiffuseLightPosition[iLoop], vZero);
             }
+            pLight++;
         }
     }
     else
     {
+        tag_GLlight* pLight;
         pLight = &pctx->Lights[0];
         sceVu0CopyVector(pctx->pvAmbient[0], pctx->vAmbient);
-        for (iLoop = 0; iLoop < 4; pLight++, iLoop++)
+        for (iLoop = 0; iLoop < 4; iLoop++)
         {
             if (nLightBits & (1 << iLoop))
             {
@@ -2256,6 +2258,7 @@ void VU1UpdateDiffuseOnlyParam(tagGLcontext* pctx)
                 sceVu0CopyVector(pstMatriceL->mDiffuseLightPosition[iLoop], vZero);
                 sceVu0CopyVector(pstMatriceL->mDiffuseLightColor[iLoop], vZero);
             }
+            pLight++;
         }
     }
     pctx->pvAmbient[0][3] = pmat->vDiffuse[3];
@@ -2339,7 +2342,6 @@ void VU1UpdateSimpleSpecularParam(tagGLcontext* pctx)
     unsigned int nLightBits;
     int iLoop;
     tag_stVU1MatriceL* pstMatriceL;
-    tag_GLlight* pLight;
     float vTmp1[4];
     float vTmp2[4];
     nLightBits = pctx->nLightBits;
@@ -2350,9 +2352,10 @@ void VU1UpdateSimpleSpecularParam(tagGLcontext* pctx)
     pmat = &pctx->Materials[0];
     if (pctx->nLightBits & 0x200)
     {
+        tag_GLlight* pLight;
         pLight = &pctx->Lights[0];
         sceVu0CopyVector(pctx->pvAmbient[0], pctx->vAmbient);
-        for (iLoop = 0; iLoop < 4; pLight++, iLoop++)
+        for (iLoop = 0; iLoop < 4; iLoop++)
         {
             if (nLightBits & (1 << iLoop))
             {
@@ -2391,13 +2394,15 @@ void VU1UpdateSimpleSpecularParam(tagGLcontext* pctx)
                 sceVu0CopyVector(pstMatriceL->mDiffuseLightColor[iLoop], vZero);
                 sceVu0CopyVector(pstMatriceL->mSpecularLightColor[iLoop], vZero);
             }
+            pLight++;
         }
     }
     else
     {
+        tag_GLlight* pLight;
         pLight = &pctx->Lights[0];
         sceVu0CopyVector(pctx->pvAmbient[0], pctx->vAmbient);
-        for (iLoop = 0; iLoop < 4; pLight++, iLoop++)
+        for (iLoop = 0; iLoop < 4; iLoop++)
         {
             if (nLightBits & (1 << iLoop))
             {
@@ -2415,6 +2420,7 @@ void VU1UpdateSimpleSpecularParam(tagGLcontext* pctx)
                 sceVu0CopyVector(pstMatriceL->mDiffuseLightColor[iLoop], vZero);
                 sceVu0CopyVector(pstMatriceL->mDiffuseLightPosition[iLoop], vZero);
             }
+            pLight++;
         }
     }
     pctx->pvAmbient[0][3] = pmat->vDiffuse[3];

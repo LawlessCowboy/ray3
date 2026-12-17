@@ -1167,7 +1167,7 @@ void impPS2glFogfv(unsigned int pname, float* params)
         switch (pname)
         {
         case 0x0B65: /* GL_FOG_MODE */
-            if (fValue < 2147483648.0f) uMode = (unsigned int)(int)fValue; else uMode = (unsigned int)(int)(fValue - 2147483648.0f) | 0x80000000u;
+            uMode = (unsigned int)fValue;
             g_PS2glContext.eFogMode = uMode;
             break;
         case 0x0B62: /* GL_FOG_DENSITY */

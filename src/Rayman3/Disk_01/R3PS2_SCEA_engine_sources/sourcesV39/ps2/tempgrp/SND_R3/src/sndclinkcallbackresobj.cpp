@@ -198,21 +198,28 @@ template <class T, class ALLOC> struct slist {
         _Node* _Prev; /* +0x4 */
         T _Value; /* +0x8 */
     };
+    /* Neither iterator declares a copy constructor: the retail out-of-line
+     * const_iterator/iterator copy constructors carry no line info, so they
+     * are compiler-generated.  MWCC copies them bitwise near the caller and
+     * calls the generated const_iterator copy only past the inline depth
+     * (inside iterator::operator++(int) under erase()). */
     struct const_iterator {
         const_iterator(void) {}
-        const_iterator(_Node* po_Node);
-        const_iterator(const const_iterator& ro_It);
+        const_iterator(_Node* po_Node) : _Ptr(po_Node) {}
         const T& operator*(void) const { return _Ptr->_Value; }
         const_iterator& operator++(void) { _Ptr = _Ptr->_Next; return *this; }
         const_iterator operator++(int) { const_iterator oTmp = *this; ++*this; return oTmp; }
         bool operator!=(const const_iterator& ro_It) const { return !(_Ptr == ro_It._Ptr); }
+        bool operator!=(_Node* po_Node) const { return !(_Ptr == po_Node); }
         _Node* _Mynode(void) const { return _Ptr; }
         _Node* _Ptr; /* +0x0 */
     };
     struct iterator : const_iterator {
         iterator(void) {}
-        iterator(_Node* po_Node) { _Ptr = po_Node; }
+        iterator(_Node* po_Node) : const_iterator(po_Node) {}
         T& operator*(void) const { return _Ptr->_Value; }
+        iterator& operator++(void) { _Ptr = _Ptr->_Next; return *this; }
+        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
     };
     iterator begin(void) { return iterator(_Head->_Next); }
     iterator end(void) { return iterator(_Head); }
@@ -360,12 +367,12 @@ unsigned char CLinkCallbackResObjCont::mfn_bSynchroCallbackInstance(void)
     CLinkCallbackResObj* ro_LinkCallback;
     iterator it;
 
-    for (it = begin(); it != end(); ++it)
+    for (it = begin(); it != _Head; ++it)
     {
         ro_LinkCallback = *it;
         if (!ro_LinkCallback->mfn_bSynchroCallbackResObj())
         {
-            erase(it);
+            it = erase(it);
             delete ro_LinkCallback;
         }
     }

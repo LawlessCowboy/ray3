@@ -961,7 +961,6 @@ void impPS2glGetMaterialiv(void)
  */
 void PS2glSetInteger(unsigned int pname, int param)
 {
-    int iRealBlockCount;
     int I;
 
     switch (pname)
@@ -999,10 +998,8 @@ void PS2glSetInteger(unsigned int pname, int param)
         break;
     case 0x440:
     {
-        tagGLtexblock theDefaultTexBlock = { 0x3ff, 0, 0 };
-
-        iRealBlockCount = (0x400000 - (param + 0x400)) / 4096;
-        theDefaultTexBlock.nLength = iRealBlockCount;
+        int iRealBlockCount = (0x400000 - (param + 0x400)) / 4096;
+        tagGLtexblock theDefaultTexBlock = { 0x3ff, 0, iRealBlockCount };
         if (iRealBlockCount <= 0)
             printf("Fatal error: Improper buffer setting runs out of VRAM! There's no room for texture!\n");
         g_PS2glContext.iMaxTexBlockCount = iRealBlockCount;

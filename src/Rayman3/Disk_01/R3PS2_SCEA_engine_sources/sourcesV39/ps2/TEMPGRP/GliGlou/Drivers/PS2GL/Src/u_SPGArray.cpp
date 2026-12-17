@@ -1249,19 +1249,6 @@ extern "C" void* VAC_Create(unsigned int NbSprites);
      other three pointer calls with four. */
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 146–154 */
-/* addr: 0x002cf470  size: 244 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 146
- *   +0x001c -> line 148
- *   +0x0038 -> line 149
- *   +0x0054 -> line 150
- *   +0x0070 -> line 151
- *   +0x008c -> line 152
- *   +0x00a8 -> line 153
- *   +0x00e0 -> line 154
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 C_VertexArrayContainer::~C_VertexArrayContainer()
 {
@@ -1274,24 +1261,6 @@ C_VertexArrayContainer::~C_VertexArrayContainer()
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 205–220 */
-/* addr: 0x002cf430  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 205
- *   +0x0008 -> line 208
- *   +0x000c -> line 207
- *   +0x0010 -> line 209
- *   +0x0014 -> line 210
- *   +0x0018 -> line 211
- *   +0x001c -> line 212
- *   +0x0020 -> line 213
- *   +0x0024 -> line 214
- *   +0x0028 -> line 215
- *   +0x002c -> line 218
- *   +0x0034 -> line 219
- *   +0x0038 -> line 220
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void C_VertexArrayContainer::SetMatrix(float (*pMatrix)[4][4])
 {
     float (*pDst)[4][4];
@@ -1314,52 +1283,6 @@ void C_VertexArrayContainer::SetMatrix(float (*pMatrix)[4][4])
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 258–316 */
-/* addr: 0x002cf140  size: 748 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 258
- *   +0x001c -> line 261
- *   +0x0024 -> line 263
- *   +0x002c -> line 269
- *   +0x0034 -> line 271
- *   +0x0040 -> line 273
- *   +0x0048 -> line 274
- *   +0x0050 -> line 281
- *   +0x005c -> line 283
- *   +0x0060 -> line 284
- *   +0x0064 -> line 286
- *   +0x006c -> line 287
- *   +0x0074 -> line 291
- *   +0x0134 -> line 292
- *   +0x0138 -> line 291
- *   +0x0148 -> line 292
- *   +0x014c -> line 291
- *   +0x0150 -> line 292
- *   +0x0154 -> line 291
- *   +0x015c -> line 292
- *   +0x0160 -> line 291
- *   +0x016c -> line 292
- *   +0x0174 -> line 299
- *   +0x0178 -> line 298
- *   +0x017c -> line 299
- *   +0x0180 -> line 298
- *   +0x0184 -> line 299
- *   +0x01c4 -> line 300
- *   +0x01c8 -> line 299
- *   +0x01cc -> line 302
- *   +0x01d0 -> line 300
- *   +0x01d4 -> line 302
- *   +0x01d8 -> line 300
- *   +0x01dc -> line 302
- *   +0x0200 -> line 303
- *   +0x0230 -> line 304
- *   +0x0260 -> line 305
- *   +0x0290 -> line 307
- *   +0x02ac -> line 310
- *   +0x02b8 -> line 315
- *   +0x02d0 -> line 316
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void C_VertexArrayContainer::UnAcquireAndDraw(unsigned int NbSprites)
 {
     unsigned char zTst;
@@ -1416,29 +1339,12 @@ void C_VertexArrayContainer::UnAcquireAndDraw(unsigned int NbSprites)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 341–345 */
-/* addr: 0x002cf100  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 341
- *   +0x0010 -> line 343
- *   +0x0028 -> line 345
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void* VAC_Create(unsigned int NbSprites)
 {
     return new C_VertexArrayContainer(NbSprites);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 349–355 */
-/* addr: 0x002cf0e0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 349
- *   +0x0004 -> line 351
- *   +0x000c -> line 353
- *   +0x0014 -> line 355
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void VAC_Destroy(void* hContainer)
 {
     C_VertexArrayContainer* pContainer;
@@ -1449,13 +1355,6 @@ void VAC_Destroy(void* hContainer)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 361–362 */
-/* addr: 0x002cf0c0  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 361
- *   +0x000c -> line 362
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void VAC_ReinitForNewFrame(void* hContainer)
 {
     C_VertexArrayContainer* pContainer;
@@ -1465,33 +1364,26 @@ void VAC_ReinitForNewFrame(void* hContainer)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 365–371 */
-/* addr: 0x002cefd0  size: 232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 365
- *   +0x0014 -> line 367
- *   +0x00c0 -> line 368
- *   +0x00cc -> line 369
- *   +0x00d0 -> line 371
- *   +0x00dc -> line 370
- *   +0x00e0 -> line 371
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int VAC_Acquire(void* hContainer, float (*pMatrix)[4][4], GLI_tdstMaterial_* pMat)
 {
     C_VertexArrayContainer* pContainer;
-    char* pc;
     int nbSpritesLeft;
     pContainer = (C_VertexArrayContainer*)hContainer;
     pContainer->SetMatrix(pMatrix);
     pContainer->m_AnimatedTextureToUse = GLI_g_AnimatedTextureToUse;
     pContainer->m_pMat = pMat;
-    pc = (char*)pContainer + 4;
-    VAC_g_CurrentpV = ((int*)pc)[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
-    pc = (char*)pContainer + 0xc;
-    VAC_g_CurrentpC = ((int*)pc)[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
-    pc = (char*)pContainer + 0x14;
-    VAC_g_CurrentpT = ((int*)pc)[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
+    {
+        char* pc = (char*)pContainer + 4;
+        VAC_g_CurrentpV = ((int*)pc)[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
+    }
+    {
+        char* pc = (char*)pContainer + 0xc;
+        VAC_g_CurrentpC = ((int*)pc)[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
+    }
+    {
+        char* pc = (char*)pContainer + 0x14;
+        VAC_g_CurrentpT = ((int*)pc)[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
+    }
     nbSpritesLeft = (pContainer->m_TotalNbVertices - pContainer->m_CurrentIndex) / 6;
     VAC_g_NbSpritesLefts = nbSpritesLeft;
     if (nbSpritesLeft < 0) {
@@ -1502,19 +1394,6 @@ int VAC_Acquire(void* hContainer, float (*pMatrix)[4][4], GLI_tdstMaterial_* pMa
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 387–395 */
-/* addr: 0x002cef90  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 387
- *   +0x0008 -> line 389
- *   +0x0014 -> line 390
- *   +0x0018 -> line 391
- *   +0x001c -> line 392
- *   +0x0020 -> line 393
- *   +0x0024 -> line 394
- *   +0x0028 -> line 395
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void VAC_UnAcquireAndDraw(void* hContainer, unsigned int NbSprites)
 {
     C_VertexArrayContainer* pContainer;
@@ -1528,13 +1407,6 @@ void VAC_UnAcquireAndDraw(void* hContainer, unsigned int NbSprites)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 415–416 */
-/* addr: 0x002cef80  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 415
- *   +0x0008 -> line 416
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void VAC_SetMaterial(void* hContainer, GLI_tdstMaterial_* pMat)
 {
     C_VertexArrayContainer* pContainer;
@@ -1544,34 +1416,6 @@ void VAC_SetMaterial(void* hContainer, GLI_tdstMaterial_* pMat)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SPGArray.cpp lines 224–264 */
-/* addr: 0x002cedf0  size: 392 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 224
- *   +0x0004 -> line 230
- *   +0x0008 -> line 224
- *   +0x0020 -> line 230
- *   +0x002c -> line 231
- *   +0x003c -> line 233
- *   +0x0058 -> line 235
- *   +0x0068 -> line 236
- *   +0x0078 -> line 238
- *   +0x0084 -> line 239
- *   +0x0088 -> line 243
- *   +0x0098 -> line 246
- *   +0x00a4 -> line 245
- *   +0x00b0 -> line 247
- *   +0x00b8 -> line 249
- *   +0x00c8 -> line 251
- *   +0x00e4 -> line 252
- *   +0x0110 -> line 253
- *   +0x0118 -> line 256
- *   +0x0130 -> line 257
- *   +0x015c -> line 261
- *   +0x0168 -> line 263
- *   +0x016c -> line 264
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int C_LoadingScreen::LoadTexture(char* TextureFileName, unsigned int** ppTextureData, unsigned int* pTextureName)
 {
     unsigned int SizeOfFile;

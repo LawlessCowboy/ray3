@@ -28,7 +28,6 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/SOL.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/Culling.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Domat_PS2GL.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/HdwTx_R3.c
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLLights.cpp
 # SDLCheap.cpp: moved to 3.0.3 on 2026-10-21 (user-approved trade, +2/-1).
 # Gains CHEAP_DrawActorInstance and HIE_fn_vFastPS2ForcedPushMatrix (3.0.1
 # leaves a dead duplicate of each delay-slot-hoisted instruction in these
@@ -325,3 +324,20 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMen
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECCol.c
 # camera.cxx: gains GLI_vGet3DVertexFromScreenPos (3.0.1 keeps stack-local addresses in registers where retail folds them into off(sp), 664/652) and GLI_xAdjustCameraToViewport2 reaches its retail size; recorded GLI_xAdjustCameraToViewport still matches. Added under the standing no-loss rule, reported to the user 2026-12-06.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/camera.cxx
+# Sectmir.c: SCT_fn_vSendSectorWhereIAmToViewportWithMirror reconstruction reaches 4444/4444 with relocs 114/114 only under 3.0.3-pad7b (3.0.1: 4784/4444); the 5 recorded matches still hold. User-approved 2026-12-06.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectmir.c
+# vu0prg.c: VU0_fn_vWaitEndLoadVU0 needs 3.0.3 at optimization_level 0 for retail's lui at,0x1001; lw -0x8000(at) absolute access (3.0.1 emits lui/ori/lw). Auto-add per standing approval; see verify-recorded note.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/VU0/vu0prg.c
+# pld_call.c: PLD_fn_vLoadFix matches 2428/2428, relocs 200/200 only under 3.0.3-pad7b (3.0.1: 2420/2428), with scoped opt_strength_reduction/opt_lifetimes/opt_loop_invariants off, a goto dead loop and a hand-hoisted font base; the 12 recorded matches and 53 data objects still hold. Auto-add per standing approval.
+# Micros.c: fn_s32ObjectTypeAnimationExtraCoef matches 484/484 only under 3.0.3-pad7b (3.0.1 schedules the third sqrt.s straight after its madd.s; 3.0.3 lets independent C issue between them); the 28 recorded matches and 12 data objects still hold. User-approved 2026-12-12.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Micros.c
+# SectInfo.c (user-approved 2026-12-13): GAM_fn_vSectInfoTestChangeSectorForCharacter matches 1208/1208 only under 3.0.3 (3.0.1 keeps &stCurrentPosition in a register: 1236/1208); the 15 other recorded matches still hold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/SectInfo.c
+# Basic.c (user-approved 2026-12-13): GAM_fn_vAskToChangeLevelWithTransition matches 1520/1520 with relocs 56/56 only under 3.0.3-pad7b (3.0.1: first difference +0x4d2, keeps &stCameraPos and the Vtmp element-0 address in registers where retail folds them into off(sp)). All 27 recorded Basic.c matches still MATCH under both compilers.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Basic.c
+# ShadDraw.c (user-approved 2026-12-14): shw_fn_vInternalDrawShadow matches 2740/2740 with relocs 52/52 only under 3.0.3 (3.0.1: 2748/2740; FP-register zero stores and late constant loads). All 6 recorded matches still MATCH under both compilers.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SHW/ShadDraw.c
+# GAM/specif/ps2/Demos.c: +1 (DEMO_fn_vReadAndTreatAllExtendedFlag, 7368/7368 only under 3.0.3-pad7b: inline float->unsigned conversion and the case 35 loop-padding nops); all 20 other recorded matches still MATCH, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/Demos.c
+# GAM/GameMenu2D/PS2Menu2D.c: +1 (InitPS2Menu2DTextures 300/300 only under 3.0.3-pad7b: 3.0.3 splits the large negative store offset as lui at,0xfffc / sw -0x420(at), 3.0.1 computes the whole constant); all 7 other recorded matches kept.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/PS2Menu2D.c

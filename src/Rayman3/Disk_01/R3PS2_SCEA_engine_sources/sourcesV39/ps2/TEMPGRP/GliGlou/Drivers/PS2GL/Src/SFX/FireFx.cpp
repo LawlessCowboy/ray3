@@ -1382,7 +1382,8 @@ inline void C_FireFx::InitOneParticle(C_Vector* p)
     pWork = p + 2;
     pWork->Vector[0] = FRR(50.0f, 80.0f) * (127.0f / 255.0f);
     pWork->Vector[1] = (127.0f / 255.0f) * FRR(50.0f, 100.0f);
-    pWork->Vector[2] = FRR(0.6f, 0.85f);
+    float fMax = 0.85f;
+    pWork->Vector[2] = FRR(0.6f, fMax);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 191–244 */

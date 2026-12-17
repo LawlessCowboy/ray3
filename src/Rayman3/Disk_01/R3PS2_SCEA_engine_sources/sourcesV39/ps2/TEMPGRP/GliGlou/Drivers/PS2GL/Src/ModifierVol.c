@@ -2061,6 +2061,31 @@ void GLI_vDrawVisualSetDynamicShadow(GEO_tdstVisualSet_* p_stVisualSet)
     GLI_vDrawObjectDynamicShadow(*(int*)p_stVisualSet->d_p_stLodDefinitions);
 }
 
+static inline void GLI_vLoadVF10(float* p)
+{
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm { lqc2 $vf10, 0x0(p) }
+asm { .set reorder }
+}
+
+static inline void GLI_vAddEdgeLow(float* pA, float* pB, float* pLow, float* pDst)
+{
+    /* noreorder pins the VU0 block to retail's schedule. */
+asm { .set noreorder }
+asm
+    {
+        lqc2 $vf1, 0x0(pA)
+        lqc2 $vf2, 0x0(pB)
+        lqc2 $vf3, 0x0(pLow)
+        vadd.xyzw $vf4, $vf1, $vf3
+        vadd.xyzw $vf5, $vf2, $vf3
+        sqc2 $vf4, 0x0(pDst)
+        sqc2 $vf5, 0x10(pDst)
+    }
+asm { .set reorder }
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\ModifierVol.c lines 914–1203 */
 /* addr: 0x002b2340  size: 1104 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2261,37 +2286,249 @@ void GLI_vDrawVisualSetDynamicShadow(GEO_tdstVisualSet_* p_stVisualSet)
  */
 void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_* p_stEIT, int lUnused, GEO_tdstGeometricObject_* p_stObj)
 {
-    float Local_GLI_g_EndOfCone[4];
-    float Local_GLI_gs_stShadowLightDirectionObjMulLow[4];
-    char* p_xEdgeListMustDraw;
-    char cValue;
-    int retval;
-    unsigned int* p_stPointIndexDW;
-    unsigned short* param0;
-    unsigned int ADC;
-    unsigned int Local_GlobalShadowNextPointBack;
-    unsigned int Local_GlobalShadowNextPointFront;
-    float (*pBack)[4];
-    float (*pFront)[4];
-    GLI_tdstAligned3DVector_* pTurnedPoints;
-    unsigned int NbEdgesLoop;
-    GEO_tdstDoubledIndexDWORD_* p_ObjEdges;
-    GEO_tdstDoubledIndexDWORD_* p_stEdges;
-    float a4_stVecTable[6][4];
-    unsigned int xIndexE3;
-    unsigned int xIndexE2;
-    unsigned int xIndexE1;
-    unsigned int xIndexC;
-    unsigned int xIndexB;
-    unsigned int xIndexA;
-    float Local_GLI_gs_stShadowLightDirectionObj[4];
-    float (*pPointC)[4];
-    float (*pPointB)[4];
-    float (*pPointA)[4];
-    char* p_cEdgeListFlags;
-    char* p_cEdgeListDirection;
     unsigned int ulFaceCpt;
-    /* TODO: decompile from asm/... */
+    char* p_cEdgeListDirection;
+    char* p_cEdgeListFlags;
+    float (*pPointA)[4];
+    float (*pPointB)[4];
+    float (*pPointC)[4];
+    float Local_GLI_gs_stShadowLightDirectionObj[4];
+    unsigned int xIndexA;
+    unsigned int xIndexB;
+    unsigned int xIndexC;
+    unsigned int xIndexE1;
+    unsigned int xIndexE2;
+    unsigned int xIndexE3;
+    float a4_stVecTable[6][4];
+    GEO_tdstDoubledIndexDWORD_* p_stEdges;
+    GEO_tdstDoubledIndexDWORD_* p_ObjEdges;
+    GLI_tdstAligned3DVector_* pTurnedPoints;
+    float (*pFront)[4];
+    float (*pBack)[4];
+    unsigned int Local_GlobalShadowNextPointFront;
+    unsigned int Local_GlobalShadowNextPointBack;
+    unsigned int ADC;
+    unsigned int NbEdgesLoop;
+    unsigned short* p_stPointIndex;
+    unsigned int* p_stPointIndexDW;
+    int retval;
+    char cValue;
+    char* p_xEdgeListMustDraw;
+    float Local_GLI_gs_stShadowLightDirectionObjMulLow[4];
+    float Local_GLI_g_EndOfCone[4];
+
+    pFront = (float (*)[4])((GLI_g_CurrentShadowVertexArrayFront + GLI_g_GlobalShadowNextPointFront * 16) | 0x30000000);
+    pBack = (float (*)[4])((GLI_g_CurrentShadowVertexArrayBack + GLI_g_GlobalShadowNextPointBack * 16) | 0x30000000);
+    Local_GlobalShadowNextPointFront = GLI_g_GlobalShadowNextPointFront;
+    Local_GlobalShadowNextPointBack = GLI_g_GlobalShadowNextPointBack;
+
+    ADC = 0x8000;
+
+    pTurnedPoints = (GLI_tdstAligned3DVector_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint;
+
+    Local_GLI_gs_stShadowLightDirectionObj[0] = GLI_gs_stShadowLightDirectionObj[0];
+    Local_GLI_gs_stShadowLightDirectionObj[1] = GLI_gs_stShadowLightDirectionObj[1];
+    Local_GLI_gs_stShadowLightDirectionObj[2] = GLI_gs_stShadowLightDirectionObj[2];
+    Local_GLI_gs_stShadowLightDirectionObj[3] = GLI_gs_stShadowLightDirectionObj[3];
+
+    NbEdgesLoop = ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbEdgesDI;
+
+    p_cEdgeListDirection = (char*)GLI_BIG_GLOBALS_GLI_aDEF_stEnvUV;
+    memset(p_cEdgeListDirection, 0, NbEdgesLoop * 2);
+    p_cEdgeListFlags = p_cEdgeListDirection + NbEdgesLoop;
+
+    p_ObjEdges = (GEO_tdstDoubledIndexDWORD_*)((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfEdgesDI;
+
+    p_stPointIndex = (unsigned short*)p_stEIT->d_stListOfFacesTripled;
+    p_stPointIndexDW = (unsigned int*)p_stEIT->d_stListOfFacesEdges;
+
+    if (p_stPointIndexDW == NULL)
+        return;
+
+    GLI_vLoadVF10(Local_GLI_gs_stShadowLightDirectionObj);
+
+    ulFaceCpt = p_stEIT->xNbFaces;
+    while (ulFaceCpt)
+    {
+        xIndexA = p_stPointIndex[0];
+        xIndexB = p_stPointIndex[1];
+        xIndexC = p_stPointIndex[2];
+        pPointA = (float (*)[4])&pTurnedPoints[xIndexA];
+        pPointB = (float (*)[4])&pTurnedPoints[xIndexB];
+        pPointC = (float (*)[4])&pTurnedPoints[xIndexC];
+
+        asm
+        {
+            .set noreorder
+            lqc2 $vf1, 0x0(pPointA)
+            lqc2 $vf2, 0x0(pPointB)
+            lqc2 $vf3, 0x0(pPointC)
+            mtc1 $zero, $f1
+
+            vsub.xyzw $vf4, $vf2, $vf1
+            vsub.xyzw $vf5, $vf3, $vf2
+
+            vopmula.xyz $ACC, $vf4, $vf5
+            vopmsub.xyz $vf6, $vf5, $vf4
+
+            vmul.xyz $vf7, $vf6, $vf10
+            vaddy.x $vf7, $vf7, $vf7y
+            vaddz.x $vf7, $vf7, $vf7z
+            qmfc2 $v0, $vf7
+            mtc1 $v0, $f0
+            addiu retval, $zero, 0
+
+            c.lt.s $f0, $f1
+            nop
+            bc1f lFacing
+            nop
+            addiu retval, $zero, 1
+            b lEnd
+            nop
+        lFacing:
+            vsub.w $vf6, $vf6, $vf6
+            vmul.xyz $vf7, $vf6, $vf1
+            vaddy.x $vf7, $vf7, $vf7y
+            vaddz.x $vf7, $vf7, $vf7z
+            qmfc2 $v0, $vf7
+            mtc1 $v0, $f0
+
+            c.le.s $f0, $f1
+            nop
+            bc1fl lBack
+            nop
+            sqc2 $vf1, 0x0(pFront)
+            sqc2 $vf2, 0x10(pFront)
+            sqc2 $vf3, 0x20(pFront)
+            sw ADC, 0xc(pFront)
+            sw ADC, 0x1c(pFront)
+            addi pFront, pFront, 0x30
+            addi Local_GlobalShadowNextPointFront, Local_GlobalShadowNextPointFront, 3
+            b lEnd
+            nop
+        lBack:
+            sqc2 $vf1, 0x0(pBack)
+            sqc2 $vf2, 0x10(pBack)
+            sqc2 $vf3, 0x20(pBack)
+            sw ADC, 0xc(pBack)
+            sw ADC, 0x1c(pBack)
+            addi pBack, pBack, 0x30
+            addi Local_GlobalShadowNextPointBack, Local_GlobalShadowNextPointBack, 3
+        lEnd:
+            .set reorder
+        }
+
+        if (retval == 0)
+        {
+            xIndexE1 = p_stPointIndexDW[0];
+            xIndexE2 = p_stPointIndexDW[1];
+            xIndexE3 = p_stPointIndexDW[2];
+
+            if (p_ObjEdges[xIndexE1].a2_xIndex[0] != xIndexA) p_cEdgeListFlags[xIndexE1]--; else p_cEdgeListFlags[xIndexE1]++;
+            if (p_ObjEdges[xIndexE2].a2_xIndex[0] != xIndexB) p_cEdgeListFlags[xIndexE2]--; else p_cEdgeListFlags[xIndexE2]++;
+            if (p_ObjEdges[xIndexE3].a2_xIndex[0] != xIndexC) p_cEdgeListFlags[xIndexE3]--; else p_cEdgeListFlags[xIndexE3]++;
+        }
+
+        p_stPointIndex += 3;
+        p_stPointIndexDW += 3;
+        ulFaceCpt--;
+    }
+
+    Local_GLI_gs_stShadowLightDirectionObjMulLow[0] = GLI_gs_stShadowLightDirectionObjMulLow[0];
+    Local_GLI_gs_stShadowLightDirectionObjMulLow[1] = GLI_gs_stShadowLightDirectionObjMulLow[1];
+    Local_GLI_gs_stShadowLightDirectionObjMulLow[2] = GLI_gs_stShadowLightDirectionObjMulLow[2];
+    Local_GLI_gs_stShadowLightDirectionObjMulLow[3] = GLI_gs_stShadowLightDirectionObjMulLow[3];
+    Local_GLI_g_EndOfCone[0] = GLI_g_EndOfCone[0];
+    Local_GLI_g_EndOfCone[1] = GLI_g_EndOfCone[1];
+    Local_GLI_g_EndOfCone[2] = GLI_g_EndOfCone[2];
+    Local_GLI_g_EndOfCone[3] = GLI_g_EndOfCone[3];
+
+    p_xEdgeListMustDraw = p_cEdgeListDirection + NbEdgesLoop;
+
+    if (NbEdgesLoop) do
+    {
+        cValue = *p_xEdgeListMustDraw;
+        if (cValue)
+        {
+            if (cValue < 0)
+            {
+                pPointA = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[0]];
+                pPointB = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[1]];
+                cValue = -cValue;
+            }
+            else
+            {
+                pPointA = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[1]];
+                pPointB = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[0]];
+            }
+
+            GLI_vAddEdgeLow((float*)pPointA, (float*)pPointB, Local_GLI_gs_stShadowLightDirectionObjMulLow, (float*)a4_stVecTable);
+
+            p_stEdges = (GEO_tdstDoubledIndexDWORD_*)a4_stVecTable[1];
+            pPointB = &a4_stVecTable[0];
+            pPointC = (float (*)[4])Local_GLI_g_EndOfCone;
+
+            asm
+            {
+                .set noreorder
+                mtc1 $zero, $f1
+                lqc2 $vf1, 0x0(p_stEdges)
+                lqc2 $vf2, 0x0(pPointB)
+                lqc2 $vf3, 0x0(pPointC)
+
+                vsub.xyzw $vf4, $vf2, $vf1
+                vsub.xyzw $vf5, $vf3, $vf2
+
+                vopmula.xyz $ACC, $vf4, $vf5
+                vopmsub.xyz $vf6, $vf5, $vf4
+                vsub.w $vf6, $vf6, $vf6
+
+                vmul.xyz $vf7, $vf6, $vf1
+                vaddy.x $vf7, $vf7, $vf7y
+                vaddz.x $vf7, $vf7, $vf7z
+                qmfc2 $v0, $vf7
+                mtc1 $v0, $f0
+
+                neg.s $f0, $f0
+
+                c.le.s $f0, $f1
+                nop
+                bc1fl lBack2
+                nop
+            lFront2:
+                sqc2 $vf1, 0x0(pFront)
+                sqc2 $vf2, 0x10(pFront)
+                sqc2 $vf3, 0x20(pFront)
+                sw ADC, 0xc(pFront)
+                sw ADC, 0x1c(pFront)
+                addiu cValue, cValue, -1
+                addi pFront, pFront, 0x30
+                bnez cValue, lFront2
+                addi Local_GlobalShadowNextPointFront, Local_GlobalShadowNextPointFront, 3
+                b lEnd2
+                nop
+            lBack2:
+                nop
+                sqc2 $vf1, 0x0(pBack)
+                sqc2 $vf2, 0x10(pBack)
+                sqc2 $vf3, 0x20(pBack)
+                sw ADC, 0xc(pBack)
+                sw ADC, 0x1c(pBack)
+                addiu cValue, cValue, -1
+                addi pBack, pBack, 0x30
+                bnez cValue, lBack2
+                addi Local_GlobalShadowNextPointBack, Local_GlobalShadowNextPointBack, 3
+            lEnd2:
+                nop
+                .set reorder
+            }
+        }
+        p_xEdgeListMustDraw++;
+        p_ObjEdges++;
+    } while (--NbEdgesLoop);
+
+    GLI_g_GlobalShadowNextPointFront = Local_GlobalShadowNextPointFront;
+    GLI_g_GlobalShadowNextPointBack = Local_GlobalShadowNextPointBack;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\ModifierVol.c lines 22–53 */

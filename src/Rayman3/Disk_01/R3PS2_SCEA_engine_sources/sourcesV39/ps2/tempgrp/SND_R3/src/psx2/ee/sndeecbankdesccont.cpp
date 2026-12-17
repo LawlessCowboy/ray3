@@ -131,6 +131,21 @@ struct usnd::sstring {
     char* m_pcData; /* +0x0 */
     static char* ms_czNil;
     void _Init(const char* pch_Str, unsigned int ui_Length);
+    sstring(void) {}
+    sstring(const char* pch_Str)
+    {
+        unsigned int ui_Len = strlen(pch_Str);
+        if (ui_Len == 0)
+            m_pcData = ms_czNil;
+        else
+        {
+            m_pcData = (char*)usnd_malloc(ui_Len + 1);
+            usnd_memcpy(m_pcData, (void*)pch_Str, ui_Len + 1);
+        }
+    }
+    sstring(const sstring& ro_Str) { const char* pch = ro_Str.m_pcData; _Init(pch, ro_Str.length()); }
+    ~sstring() { if (m_pcData != ms_czNil) usnd_free(m_pcData); }
+    unsigned short length(void) const { return m_pcData ? (unsigned short)strlen(m_pcData) : 0; }
     bool operator<(const sstring& ro_Other) const;
 };
 
@@ -245,10 +260,10 @@ struct TTypedVar : CVar {
 namespace usnd {
 
 struct binary_function {
-    binary_function(void) {}
 };
 
 template <class T> struct less : binary_function {
+    bool operator()(const T& ro_A, const T& ro_B) const { return ro_A < ro_B; }
 };
 
 template <class T> struct sallocator {
@@ -290,7 +305,7 @@ struct stree : streebase {
          * constructor takes sTreeNode* and forwards to the base's
          * iterator_base(sTreeLink*) constructor. */
         iterator(sTreeNode* po_Node) : iterator_base((sTreeLink*)po_Node) {}
-        iterator(const iterator& ro_It) : iterator_base(ro_It._Ptr) {}
+        iterator(const iterator& ro_It) { _Ptr = ro_It._Ptr; }
         V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
         iterator& operator++(void) { _Inc(); return *this; }
         bool operator==(const iterator& ro_It) const { return _Ptr == ro_It._Ptr; }
@@ -311,6 +326,19 @@ struct stree : streebase {
     sTreeLink* _Lbound(const K& ro_Key) const;
     spair<iterator, bool> insert(const V& ro_Value);
     iterator begin(void) { return iterator((sTreeNode*)_Lmost()->m_poLeft); }
+    /* Map lookup returning the found value (end() when absent): the
+     * dereference sits on the ternary so the retail reads the result
+     * through the selected iterator instead of a returned copy. */
+    V& _FindValue(const K& ro_Key)
+    {
+        const iterator oIt = lower_bound(ro_Key);
+        return *((oIt == end() || key_compare(ro_Key, (*oIt).first)) ? end() : oIt);
+    }
+
+    iterator lower_bound(const K& ro_Key)
+    {
+        return iterator((sTreeNode*)_Lbound(ro_Key));
+    }
     iterator end(void) { return iterator((sTreeNode*)_HeadLink); }
     ALLOC allocator; /* +0xc */
     CMP key_compare; /* +0xd */
@@ -319,11 +347,15 @@ struct stree : streebase {
 template <class K, class T, class CMP, class ALLOC>
 struct smap {
     struct _Kfn {
+        const K& operator()(const spair<const K, T>& ro_V) const { return ro_V.first; }
     };
     typedef stree<K, spair<const K, T>, _Kfn, CMP, ALLOC> _Imp;
     typedef typename _Imp::iterator iterator;
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
+    T& _FindData(const K& ro_Key) { return _Tr._FindValue(ro_Key).second; }
+    typedef spair<const K, T> value_type;
+    void insert(const value_type& ro_V) { _Tr.insert(ro_V); }
     _Imp _Tr; /* +0x0 */
 };
 
@@ -338,6 +370,7 @@ struct sset {
     struct _Kfn {
     };
     typedef stree<K, K, _Kfn, CMP, ALLOC> _Imp;
+    sset(const CMP& ro_Pred = CMP(), const ALLOC& ro_Alloc = ALLOC()) : _Tr(ro_Pred, false, ro_Alloc) {}
     _Imp _Tr; /* +0x0 */
 };
 
@@ -366,9 +399,6 @@ struct iterator_base {
 struct CCritSect {
     unsigned int m_uiCS; /* +0x0 */
 };
-
-typedef usnd::spair<const usnd::sstring, CBankDesc* > TS_Pair;
-typedef usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> >::_Imp::sTreeNode TS_TreeNode;
 
 struct CBankDesc : usnd::sset<CResData*, usnd::less<CResData*>, usnd::sallocator<CResData*> > {
     CPS2IdObjLoader* mroLoader; /* +0x10 */
@@ -679,11 +709,6 @@ struct CTextFileSrc : CTextFile {
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 
-/* Reconstruction in progress: 380/468 bytes, 18/18 relocations match.  The
-   remaining differences are the callee-saved register assignment, the extra
-   local the retail passes to insert(), and the shape of the map lookup; see
-   the recorded attempt in config/matches.json. */
-
 /* lines 54–61 (the retail debug names sndclinkcallbackresobjcont.cpp) */
 /* addr: 0x0018d120  size: 352 bytes */
 CBankDescCont::~CBankDescCont()
@@ -712,45 +737,10 @@ inline CBankDesc::CBankDesc(CPS2IdObjLoader* ro_Loader, const char* pch_Name) { 
  */
 CBankDesc* CBankDescCont::mfn_poAddBankDesc(const char* pch_FileName)
 {
-    CBankDesc* po_BankDesc;
-    unsigned int ui_Len;
-    usnd::sstring o_Key;
+    usnd::sstring o_Key(pch_FileName);
 
-    ui_Len = strlen(pch_FileName);
-    if (ui_Len == 0)
-    {
-        o_Key.m_pcData = usnd::sstring::ms_czNil;
-    }
-    else
-    {
-        o_Key.m_pcData = (char*)usnd_malloc(ui_Len + 1);
-        usnd_memcpy(o_Key.m_pcData, (void*)pch_FileName, ui_Len + 1);
-    }
-
-    po_BankDesc = new CBankDesc(&moLoader, pch_FileName);
-
-    {
-        struct { usnd::sstring first; CBankDesc* second; } o_Pair;
-        char* pch_Key = o_Key.m_pcData;
-        struct TPair { usnd::sstring first; CBankDesc* second; }* p_Pair = (TPair*)&o_Pair;
-        p_Pair->first._Init(pch_Key, (unsigned short)(pch_Key ? strlen(pch_Key) : 0));
-        p_Pair->second = po_BankDesc;
-        _Tr.insert(*(TS_Pair*)p_Pair);
-        if (p_Pair->first.m_pcData != usnd::sstring::ms_czNil)
-            usnd_free(p_Pair->first.m_pcData);
-    }
-
-    {
-        typedef usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> >::iterator TS_It;
-        TS_It it;
-        it = TS_It((TS_TreeNode*)_Tr._Lbound(o_Key));
-
-        po_BankDesc = (*((it == end() || o_Key < (*it).first) ? end() : it)).second;
-    }
-    if (o_Key.m_pcData != usnd::sstring::ms_czNil)
-        usnd_free(o_Key.m_pcData);
-
-    return po_BankDesc;
+    insert(value_type(o_Key, new CBankDesc(&moLoader, pch_FileName)));
+    return _FindData(o_Key);
 }
 
 inline CTextFile::CTextFile(const char* pch_FilePath) {
