@@ -4478,7 +4478,7 @@ void AGO3_FistSmoke::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDire
     ulFist = fForwardSpeed < 0.0f ? 1 : 0;
     iIndex = ulFist * 4;
     pT = m_a_ulNbAGOs;
-    pNb = (unsigned int*)((char*)pT + iIndex);
+    pNb = (unsigned int*)((char*)pT + ulFist * 4);
     if (*pNb == 0)
     {
         m_Finished = 0; m_Position.Vector[0] = pPosition->xX; m_Position.Vector[1] = pPosition->xY; m_Position.Vector[2] = pPosition->xZ; m_Position.Vector[3] = 1.0f; m_pMat1 = pMat1; m_fCreationTime = g_ffFrameTime;
@@ -4824,9 +4824,9 @@ void AGO3_FistSmoke::Display(GLD_tdstViewportAttributes_* hVp)
                             for (i = 0; i < 6; i++)
                             {
                                 if (pSpriteData->a_ulType[i] == 0)
-                                    GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[iSprite][i], m_pMat1, fSize, fSize, 0.0f, 0.5f, 1.0f, 1.0f, hVp, 1);
+                                    GLI_vDrawWorldSpriteWithUVsOpt(pSpriteData->a_stSpritePosition[iSprite] + i, m_pMat1, fSize, fSize, 0.0f, 0.5f, 1.0f, 1.0f, hVp, 1);
                                 else
-                                    GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[0][0] + iSprite * 6 + i, m_pMat1, fSize, fSize, 0.0f, 0.0f, 1.0f, 0.5f, hVp, 1);
+                                    GLI_vDrawWorldSpriteWithUVsOpt((MTH3D_tdstVector_*)&pSpriteData->a_stSpritePosition[iSprite][i], m_pMat1, fSize, fSize, 0.0f, 0.0f, 1.0f, 0.5f, hVp, 1);
                             }
                         }
                     }

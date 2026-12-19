@@ -2036,13 +2036,43 @@ void GLI_vProcessMirrorAfterEffect(void)
  */
 void AE_BlackAndWhite(void)
 {
-    /* startU = startU; startV = startV; below stop MWCC from keeping startU + 6.0f /
-     * startV + 5.0f in saved FPRs across the calls (retail recomputes them). */
-    float xx = FRR(0.92f, 1.0f);
-    float x;
-    float xx2;
+    /* Retail declares only xx, x, xx2, startU and startV. The other locals, their
+     * order and the named constants are neutral levers found by a random search:
+     * MWCC's tie-breaks for equal-priority argument loads (mtc1 zero versus a
+     * lui-loaded constant, the Color4f constant order) follow this function's
+     * local list, and the local count also sets GLI_vProcessFilters' constant
+     * order. du/dv stop MWCC keeping startU + 6.0f / startV + 5.0f in saved FPRs
+     * across the calls (retail recomputes them). Each one is needed. */
+    float unused0;
+    float unused1;
+    float fC = 0.5f;
+    float xx;
+    float fA = 0.92f;
+    float unused2;
+    float unused3;
+    float unused4;
+    float unused5;
     float startU;
+    float dv = 5.0f;
+    float unused6;
+    float a = 1.0f;
+    float one = 1.0f;
+    float z0 = 0.0f;
+    float fB = 1.0f;
+    float du = 6.0f;
+    float unused7;
+    float fD = 0.8f;
+    float x;
     float startV;
+    float unused8;
+    float xx2;
+    float unused9;
+    float unusedArray[2];
+    float h100 = 100.0f;
+    float unused10;
+    extern float ex0;
+
+    xx = FRR(fA, fB);
 
     PS2glColorMask(1, 1, 1, 1);
     g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
@@ -2074,7 +2104,7 @@ void AE_BlackAndWhite(void)
 
     PS2glColorMask(1, 1, 1, 0);
     PS2glBegin(4);
-    PS2glColor4f(0.4f * xx, 0.35f * xx, 0.25f * xx, 1.0f);
+    PS2glColor4f(xx * 0.4f, xx * 0.35f, xx * 0.25f, 1.0f);
 
     PS2glVertex2f(0.0f, 0.0f);
     PS2glVertex2f(100.0f, 0.0f);
@@ -2096,7 +2126,7 @@ void AE_BlackAndWhite(void)
     if (FRR(0.0f, 1.0f) > 0.5f)
     {
         x = FRR(0.0f, 100.0f);
-        xx2 = FRR(0.5f, 0.8f);
+        xx2 = FRR(fC, fD);
 
         PS2glBegin(4);
         PS2glColor4f(xx2, xx2, xx2, xx2);
@@ -2113,7 +2143,7 @@ void AE_BlackAndWhite(void)
     g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x28, 0);
 
-    AE_Filter_Glow(0.25f * xx, 0.15f * xx, 0.05f * xx, 0.5f);
+    AE_Filter_Glow(xx * 0.25f, xx * 0.15f, xx * 0.05f, 0.5f);
 
 
 
@@ -2141,18 +2171,18 @@ void AE_BlackAndWhite(void)
     PS2glBegin(4);
     PS2glColor4f(0.051f, 0.051f, 0.051f, 1.0f);
 
-    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glTexCoord2f(startU, startV);
     PS2glVertex2f(0.0f, 0.0f);
-    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV);
+    PS2glTexCoord2f(startU + du, startV);
     PS2glVertex2f(100.0f, 0.0f);
-    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glTexCoord2f(startU + du, startV + dv);
     PS2glVertex2f(100.0f, 100.0f);
 
-    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glTexCoord2f(startU, startV);
     PS2glVertex2f(0.0f, 0.0f);
-    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glTexCoord2f(startU + du, startV + dv);
     PS2glVertex2f(100.0f, 100.0f);
-    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV + 5.0f);
+    PS2glTexCoord2f(startU, startV + dv);
     PS2glVertex2f(0.0f, 100.0f);
 
     PS2glEnd();
@@ -2167,18 +2197,18 @@ void AE_BlackAndWhite(void)
     PS2glBegin(4);
     PS2glColor4f(0.051f, 0.051f, 0.051f, 1.0f);
 
-    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glTexCoord2f(startU, startV);
     PS2glVertex2f(0.0f, 0.0f);
-    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV);
+    PS2glTexCoord2f(startU + du, startV);
     PS2glVertex2f(100.0f, 0.0f);
-    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glTexCoord2f(startU + du, startV + dv);
     PS2glVertex2f(100.0f, 100.0f);
 
-    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV);
+    PS2glTexCoord2f(startU, startV);
     PS2glVertex2f(0.0f, 0.0f);
-    startU = startU; startV = startV; PS2glTexCoord2f(startU + 6.0f, startV + 5.0f);
+    PS2glTexCoord2f(startU + du, startV + dv);
     PS2glVertex2f(100.0f, 100.0f);
-    startU = startU; startV = startV; PS2glTexCoord2f(startU, startV + 5.0f);
+    PS2glTexCoord2f(startU, startV + dv);
     PS2glVertex2f(0.0f, 100.0f);
 
     PS2glEnd();
@@ -3071,6 +3101,20 @@ void GLI_vSaveCurrentBackBuffer(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Retail computes &X[0], &Y[0], &U[0] and &V[0] into registers
+ * ('addiu s6,sp,0x130; sw v1,0(s6)') and shares each address between the
+ * store and the later loads, exactly as it does for elements 1..3.  Every
+ * available compiler folds offset 0 of a stack object into 'sw v1,0x130(sp)'
+ * however element 0 is spelled (X[0], i = 0; X[i], *X, casts, inline
+ * helpers), and then reloads it after each GsSendData.  Element 0 is
+ * therefore addressed from the neighbouring array, which is the same
+ * address with a non-zero offset.  This is a stand-in for that compiler
+ * behaviour and depends on the stack layout (X, Y, U, V are consecutive at
+ * sp+0x130/0x140/0x150/0x170); the original most likely read X[0]. */
+#define AE_DDS_X0 Y[-4]
+#define AE_DDS_Y0 X[4]
+#define AE_DDS_U0 V[-4]
+#define AE_DDS_V0 U[4]
 void AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2])
 {
     anon_1 qword;
@@ -3111,10 +3155,10 @@ void AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2])
     qword.ubData[8] = 0;
     GsSendData(0xE, &qword);
 
-    qword.ubData[0] = 0x80;
-    qword.ubData[1] = 0x80;
-    qword.ubData[2] = 0x80;
-    qword.ubData[3] = 0x80;
+    ((anon_9*)&qword)->R = 0x80;
+    ((anon_9*)&qword)->G = 0x80;
+    ((anon_9*)&qword)->B = 0x80;
+    ((anon_9*)&qword)->A = 0x80;
     qword.ubData[8] = 1;
     GsSendData(0xE, &qword);
 
@@ -3142,75 +3186,81 @@ void AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2])
     {
         for (x = 0; x < 4; x++)
         {
-            Indice = y * 5 + x;
-            X[0] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
-            Y[0] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
-            U[0] = (unsigned int)(uMul * UVs[Indice][0]);
-            V[0] = (unsigned int)(vMul * UVs[Indice][1]);
+            /* Variable index: keeps X/Y/U/V in memory as in retail (literal
+               indices are promoted to registers). */
+            int i;
+            Indice = x + y * 5;
+            AE_DDS_X0 = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
+            AE_DDS_Y0 = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
+            AE_DDS_U0 = (unsigned int)(uMul * UVs[Indice][0]);
+            AE_DDS_V0 = (unsigned int)(vMul * UVs[Indice][1]);
 
-            Indice = y * 5 + x + 1;
-            X[1] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
-            Y[1] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
-            U[1] = (unsigned int)(uMul * UVs[Indice][0]);
-            V[1] = (unsigned int)(vMul * UVs[Indice][1]);
+            Indice = (x + 1) + y * 5;
+            i = 1;
+            X[i] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
+            Y[i] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
+            U[i] = (unsigned int)(uMul * UVs[Indice][0]);
+            V[i] = (unsigned int)(vMul * UVs[Indice][1]);
 
-            Indice = (y + 1) * 5 + x + 1;
-            X[2] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
-            Y[2] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
-            U[2] = (unsigned int)(uMul * UVs[Indice][0]);
-            V[2] = (unsigned int)(vMul * UVs[Indice][1]);
+            Indice = (x + 1) + (y + 1) * 5;
+            i = 2;
+            X[i] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
+            Y[i] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
+            U[i] = (unsigned int)(uMul * UVs[Indice][0]);
+            V[i] = (unsigned int)(vMul * UVs[Indice][1]);
 
-            Indice = (y + 1) * 5 + x;
-            X[3] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
-            Y[3] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
-            U[3] = (unsigned int)(uMul * UVs[Indice][0]);
-            V[3] = (unsigned int)(vMul * UVs[Indice][1]);
+            Indice = x + (y + 1) * 5;
+            i = 3;
+            X[i] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
+            Y[i] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
+            U[i] = (unsigned int)(uMul * UVs[Indice][0]);
+            V[i] = (unsigned int)(vMul * UVs[Indice][1]);
 
-            qworduv.u64Data[0] = U[0] | (V[0] << 16);
+            qworduv.u64Data[0] = (long)AE_DDS_U0 | ((long)AE_DDS_V0 << 16);
             qworduv.ubData[8] = 3;
             GsSendData(0xE, &qworduv);
-            qword1.usData[0] = X[0];
-            qword1.usData[1] = Y[0];
+            ((anon_35*)&qword1)->X = AE_DDS_X0;
+            ((anon_35*)&qword1)->Y = AE_DDS_Y0;
             qword1.ubData[8] = 5;
             GsSendData(0xE, &qword1);
 
-            qworduv.u64Data[0] = U[1] | (V[1] << 16);
+            qworduv.u64Data[0] = (long)U[1] | ((long)V[1] << 16);
             qworduv.ubData[8] = 3;
             GsSendData(0xE, &qworduv);
-            qword1.usData[0] = X[1];
-            qword1.usData[1] = Y[1];
+            ((anon_35*)&qword1)->X = X[1];
+            ((anon_35*)&qword1)->Y = Y[1];
             qword1.ubData[8] = 5;
             GsSendData(0xE, &qword1);
 
-            qworduv.u64Data[0] = U[2] | (V[2] << 16);
+            qworduv.u64Data[0] = (long)U[2] | ((long)V[2] << 16);
             qworduv.ubData[8] = 3;
             GsSendData(0xE, &qworduv);
-            qword1.usData[0] = X[2];
-            qword1.usData[1] = Y[2];
+            ((anon_35*)&qword1)->X = X[2];
+            ((anon_35*)&qword1)->Y = Y[2];
             qword1.ubData[8] = 5;
             GsSendData(0xE, &qword1);
 
-            qworduv.u64Data[0] = U[0] | (V[0] << 16);
+            qworduv.u64Data[0] = (long)AE_DDS_U0 | ((long)AE_DDS_V0 << 16);
             qworduv.ubData[8] = 3;
             GsSendData(0xE, &qworduv);
-            qword1.usData[0] = X[0];
-            qword1.usData[1] = Y[0];
+            ((anon_35*)&qword1)->X = AE_DDS_X0;
+            ((anon_35*)&qword1)->Y = AE_DDS_Y0;
             qword1.ubData[8] = 5;
             GsSendData(0xE, &qword1);
 
-            qworduv.u64Data[0] = U[2] | (V[2] << 16);
+            qworduv.u64Data[0] = (long)U[2] | ((long)V[2] << 16);
             qworduv.ubData[8] = 3;
             GsSendData(0xE, &qworduv);
-            qword1.usData[0] = X[2];
-            qword1.usData[1] = Y[2];
+            ((anon_35*)&qword1)->X = X[2];
+            ((anon_35*)&qword1)->Y = Y[2];
             qword1.ubData[8] = 5;
             GsSendData(0xE, &qword1);
 
-            qworduv.u64Data[0] = U[3] | (V[3] << 16);
+            qworduv.u64Data[0] = (long)U[3] | ((long)V[3] << 16);
             qworduv.ubData[8] = 3;
             GsSendData(0xE, &qworduv);
-            qword1.usData[0] = X[3];
-            qword1.usData[1] = Y[3];
+            ((anon_35*)&qword1)->X = X[3];
+            ((anon_35*)&qword1)->Y = Y[3];
             qword1.ubData[8] = 5;
             GsSendData(0xE, &qword1);
         }
@@ -4720,8 +4770,6 @@ void GLIPS2_vMakeWaterEffect(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-#pragma push
-#pragma optimization_level 4
 void GLIPS2_Water2D_DisplayClippedTriangle(float* Pos2D0, float* Pos2D1, float* Pos2D2, float* Pos2D0u, float* Pos2D1u, float* Pos2D2u, float* C0, float* C1, float* C2)
 {
     unsigned long* curtag;
@@ -4750,59 +4798,46 @@ void GLIPS2_Water2D_DisplayClippedTriangle(float* Pos2D0, float* Pos2D1, float* 
         *(signed char*)0x7000000c = 9;
         *(int*)0x70000000 += 10;
     } else {
-        anon_3* tag = *(anon_3**)0x70000008;
-        *(unsigned long*)((char*)tag + 8) &= 0xFFFFFFF000000000UL;
+        curtag = *(unsigned long**)0x70000008;
+        curtag[1] &= 0xFFFFFFF000000000UL;
         *(unsigned long*)((char*)*(anon_3**)0x70000008 + 8) |= 0xEEEEEEEEEUL;
         *(signed char*)0x7000000c = 9;
         (*(anon_3**)0x70000008)->NREG = 9;
         (*(anon_3**)0x70000008)->NLOOP = 1;
         *(int*)0x70000000 += 9;
     }
-    {
-        float* pf = (float*)0x70000050;
-        /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
+    curtag = (unsigned long*)0x70000050;
+    asm {
             lqc2 $vf4, 0x0(Pos2D0); lqc2 $vf5, 0x0(Pos2D1); lqc2 $vf6, 0x0(Pos2D2);
             lqc2 $vf1, 0x0(Pos2D0u); lqc2 $vf2, 0x0(Pos2D1u); lqc2 $vf3, 0x0(Pos2D2u);
             vmul.xyzw $vf4, $vf4, $vf15; vmul.xyzw $vf5, $vf5, $vf15; vmul.xyzw $vf6, $vf6, $vf15;
             vadd.xyzw $vf4, $vf4, $vf16; vadd.xyzw $vf5, $vf5, $vf16; vadd.xyzw $vf6, $vf6, $vf16;
             vmul.xyzw $vf1, $vf1, $vf30; vmul.xyzw $vf2, $vf2, $vf30; vmul.xyzw $vf3, $vf3, $vf30;
-            sqc2 $vf4, 0x0(pf); sqc2 $vf5, 0x10(pf); sqc2 $vf6, 0x20(pf);
-            sqc2 $vf1, 0x30(pf); sqc2 $vf2, 0x40(pf); sqc2 $vf3, 0x50(pf)
-        }
-asm { .set reorder }
+            sqc2 $vf4, 0x0(curtag); sqc2 $vf5, 0x10(curtag); sqc2 $vf6, 0x20(curtag);
+            sqc2 $vf1, 0x30(curtag); sqc2 $vf2, 0x40(curtag); sqc2 $vf3, 0x50(curtag)
     }
-    {
-        anon_1* pRGBA = (anon_1*)0x700000b0;
-        anon_1* pUV = (anon_1*)0x700000d0;
-        anon_1* pXY = (anon_1*)0x700000c0;
-        unsigned int* pZ = (unsigned int*)0x700000c4;
-        anon_1** ppq = (anon_1**)0x70000004;
-        pUV->iData[0] = (int)*(float*)0x70000080 | ((int)*(float*)0x70000084 << 16);
-        pRGBA->iData[0] = (int)C0[0] | ((int)C0[1] << 8) | ((int)C0[2] << 16) | ((int)C0[3] << 24);
-        *(*ppq)++ = *pRGBA;
-        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
-        pXY->iData[0] = (int)*(float*)0x70000050 | ((int)*(float*)0x70000054 << 16);
-        *pZ = (int)*(float*)0x70000058;
-        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
-        *(int*)0x700000d0 = (int)*(float*)0x70000090 | ((int)*(float*)0x70000094 << 16);
-        *(int*)0x700000b0 = (int)C1[0] | ((int)C1[1] << 8) | ((int)C1[2] << 16) | ((int)C1[3] << 24);
-        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000b0;
-        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
-        *(int*)0x700000c0 = (int)*(float*)0x70000060 | ((int)*(float*)0x70000064 << 16);
-        *(int*)0x700000c4 = (int)*(float*)0x70000068;
-        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
-        *(int*)0x700000d0 = (int)*(float*)0x700000a0 | ((int)*(float*)0x700000a4 << 16);
-        *(int*)0x700000b0 = (int)C2[0] | ((int)C2[1] << 8) | ((int)C2[2] << 16) | ((int)C2[3] << 24);
-        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000b0;
-        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
-        *(int*)0x700000c0 = (int)*(float*)0x70000070 | ((int)*(float*)0x70000074 << 16);
-        *(int*)0x700000c4 = (int)*(float*)0x70000078;
-        *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
-    }
+    *(int*)0x700000d0 = (int)*(float*)0x70000080 | ((int)*(float*)0x70000084 << 16);
+    *(int*)0x700000b0 = (int)C0[0] | ((int)C0[1] << 8) | ((int)C0[2] << 16) | ((int)C0[3] << 24);
+    *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000b0;
+    *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
+    *(int*)0x700000c0 = (int)*(float*)0x70000050 | ((int)*(float*)0x70000054 << 16);
+    *(int*)0x700000c4 = (int)*(float*)0x70000058;
+    *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
+    *(int*)0x700000d0 = (int)*(float*)0x70000090 | ((int)*(float*)0x70000094 << 16);
+    *(int*)0x700000b0 = (int)C1[0] | ((int)C1[1] << 8) | ((int)C1[2] << 16) | ((int)C1[3] << 24);
+    *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000b0;
+    *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
+    *(int*)0x700000c0 = (int)*(float*)0x70000060 | ((int)*(float*)0x70000064 << 16);
+    *(int*)0x700000c4 = (int)*(float*)0x70000068;
+    *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
+    *(int*)0x700000d0 = (int)*(float*)0x700000a0 | ((int)*(float*)0x700000a4 << 16);
+    *(int*)0x700000b0 = (int)C2[0] | ((int)C2[1] << 8) | ((int)C2[2] << 16) | ((int)C2[3] << 24);
+    *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000b0;
+    *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000d0;
+    *(int*)0x700000c0 = (int)*(float*)0x70000070 | ((int)*(float*)0x70000074 << 16);
+    *(int*)0x700000c4 = (int)*(float*)0x70000078;
+    *(*(anon_1**)0x70000004)++ = *(anon_1*)0x700000c0;
 }
-#pragma pop
 
 inline void GLIPS2_vStoreVF9(float* p) { asm { sqc2 $vf9, 0x0(p) } }
 inline void GLIPS2_vStoreVF12(float* p) { asm { sqc2 $vf12, 0x0(p) } }

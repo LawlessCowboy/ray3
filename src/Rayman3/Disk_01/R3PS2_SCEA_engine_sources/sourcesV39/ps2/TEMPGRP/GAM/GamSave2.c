@@ -2764,6 +2764,54 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
         IPT_fn_vPauseAllConstantFFBEffectForAllDevices(ulCurrentTime);
 }
 
+typedef struct SPR_tdstRow_ { unsigned int a_ul[4]; } SPR_tdstRow;
+typedef struct SPR_tdstVector4_ { float xX, xY, xZ, xW; } SPR_tdstVector4;
+
+/* Scratchpad accessors.  The index parameters stay in registers because the
+ * vcallms block switches the global optimizer off for the caller. */
+static inline void SPR_fn_vCopyColumn(int i)
+{
+    ((SPR_tdstVector4*)0x70000000)[i] = ((SPR_tdstVector4*)0x70000110)[i];
+}
+static inline void SPR_fn_vSetElement(int i, int j, unsigned int ulValue)
+{
+    ((unsigned int*)&((SPR_tdstRow*)0x70000040)[i])[j] = ulValue;
+}
+static inline void SPR_fn_vSetFlat(unsigned int ulValue, int k)
+{
+    ((unsigned int*)0x70000040)[k] = ulValue;
+}
+static inline void SPR_fn_vSetPosition(int j, unsigned int ulValue)
+{
+    ((unsigned int*)&((SPR_tdstRow*)0x70000040)[3])[j] = ulValue;
+}
+static inline void SPR_fn_vSetBorderMatrix(GEO_tdstDeformationBorder_* p_stBorder)
+{
+    SPR_fn_vSetElement(0, 0, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xX);
+    SPR_fn_vSetElement(0, 1, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xY);
+    SPR_fn_vSetElement(0, 2, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xZ);
+    SPR_fn_vSetFlat(0x3f800000, 3);
+    SPR_fn_vSetElement(1, 0, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_1.xX);
+    SPR_fn_vSetElement(1, 1, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_1.xY);
+    SPR_fn_vSetElement(1, 2, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_1.xZ);
+    SPR_fn_vSetFlat(0x3f800000, 7);
+    SPR_fn_vSetElement(2, 0, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_2.xX);
+    SPR_fn_vSetElement(2, 1, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_2.xY);
+    SPR_fn_vSetElement(2, 2, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_2.xZ);
+    SPR_fn_vSetFlat(0x3f800000, 11);
+    SPR_fn_vSetFlat(0, 12);
+    SPR_fn_vSetFlat(0, 13);
+    SPR_fn_vSetFlat(0, 14);
+    SPR_fn_vSetFlat(0x3f800000, 15);
+}
+static inline void SPR_fn_vSetBorderPosition(GEO_tdstDeformationBorder_* p_stBorder)
+{
+    SPR_fn_vSetPosition(0, *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xX);
+    SPR_fn_vSetPosition(1, *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xY);
+    SPR_fn_vSetPosition(2, *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xZ);
+    SPR_fn_vSetPosition(3, 0x3f800000);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 36–464 */
 /* addr: 0x0028a050  size: 2036 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2972,27 +3020,26 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
  */
 void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned int ulChannelNumber, tdstPLA_Deformation_* p_stDeformation, GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo)
 {
-    int* p;
-    int f3;
-    int f2;
-    int f1;
-    GEO_tdstDeformationInfluence_* p_stDeformationInfluence;
-    GEO_tdstDeformationVertex_* p_stDeformationVertexEnd;
-    GEO_tdstDeformationVertex_* p_stDeformationVertex;
-    int pref3;
-    int pref2;
-    int pref1;
-    tdstAChannel_* ChannelArray;
-    tdstAChannel_* p_stChannel;
-    MAT_tdstTransformation_* p_stObjectGlobalMatrix;
-    MAT_tdstTransformation_* p_stMyGlobalMatrix;
-    unsigned int ulIndex4;
-    unsigned int ulIndex3;
-    unsigned int ulIndex2;
-    unsigned int ulIndex;
-    MTH3D_tdstVector_* pLastVectorToUpdate;
     MTH3D_tdstVector_* p_stVectorInObject;
-    GEO_tdstDeformationBorder_* p_stBorder;
+    MTH3D_tdstVector_* pLastVectorToUpdate;
+    unsigned int ulIndex;
+    unsigned int ulIndex2;
+    unsigned int ulIndex3;
+    unsigned int ulIndex4;
+    MAT_tdstTransformation_* p_stMyGlobalMatrix;
+    MAT_tdstTransformation_* p_stObjectGlobalMatrix;
+    tdstAChannel_* p_stChannel;
+    tdstAChannel_* ChannelArray;
+    int pref1;
+    int pref2;
+    int pref3;
+    GEO_tdstDeformationVertex_* p_stDeformationVertex;
+    GEO_tdstDeformationVertex_* p_stDeformationVertexEnd;
+    GEO_tdstDeformationInfluence_* p_stDeformationInfluence;
+    int f1;
+    int f2;
+    int f3;
+    int* p;
 
     pref3 = 0; pref2 = 0; pref1 = 0;
 
@@ -3006,7 +3053,7 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
 
     MAT_fn_vFastInvert((MAT_tdstTransformation_*)0x70000100, p_stObjectGlobalMatrix);
 
-    *(MTH4D_tdstMatrix_*)0x70000000 = ((MAT_tdstTransformation_*)0x70000100)->stTransformMatrix;
+    SPR_fn_vCopyColumn(0); SPR_fn_vCopyColumn(1); SPR_fn_vCopyColumn(2); SPR_fn_vCopyColumn(3);
 
     VU0_fn_vWaitEndLoadVU0();
 
@@ -3028,9 +3075,10 @@ asm {
 asm { .set reorder }
 
     ulIndex2 = 0;
+
+    ChannelArray = gh_st3dData->hArrayOfChannels;
     ulIndex3 = p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 + 1;
-    if (ulIndex3 >= p_stDeformationSetInfo->ucNumberOfLinks)
-        ulIndex3 = p_stDeformationSetInfo->ucNumberOfLinks;
+    ulIndex3 = (ulIndex3 < p_stDeformationSetInfo->ucNumberOfLinks) ? ulIndex3 : p_stDeformationSetInfo->ucNumberOfLinks;
     p_stChannel = &ChannelArray[p_stDeformation->d_stDeformationLinks[ulIndex2].wChannel2];
     for (ulIndex = 0; ulIndex < ulIndex3; ulIndex++)
     {
@@ -3073,29 +3121,9 @@ asm {
                 lqc2 vf13, 0x30(p)
             }
 asm { .set reorder }
-            p_stBorder = &p_stDeformationSetInfo->p_stBorderTable[ulIndex];
             pref2 = *(int*)&p_stDeformationSetInfo->p_stBorderTable[ulIndex + 1].stLinkNeutralOrientation;
-            SPR_M_ul(0x40) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xX;
-            SPR_M_ul(0x44) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xY;
-            SPR_M_ul(0x48) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xZ;
-            SPR_M_ul(0x4c) = 0x3f800000;
-            SPR_M_ul(0x50) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_1.xX;
-            SPR_M_ul(0x54) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_1.xY;
-            SPR_M_ul(0x58) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_1.xZ;
-            SPR_M_ul(0x5c) = 0x3f800000;
-            SPR_M_ul(0x60) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_2.xX;
-            SPR_M_ul(0x64) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_2.xY;
-            SPR_M_ul(0x68) = *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_2.xZ;
-            SPR_M_ul(0x6c) = 0x3f800000;
-            SPR_M_ul(0x70) = 0;
-            SPR_M_ul(0x74) = 0;
-            SPR_M_ul(0x78) = 0;
-            SPR_M_ul(0x7c) = 0x3f800000;
-            p_stBorder = &p_stDeformationSetInfo->p_stBorderTable[ulIndex];
-            SPR_M_ul(0x70) = *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xX;
-            SPR_M_ul(0x74) = *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xY;
-            SPR_M_ul(0x78) = *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xZ;
-            SPR_M_ul(0x7c) = 0x3f800000;
+            SPR_fn_vSetBorderMatrix(&p_stDeformationSetInfo->p_stBorderTable[ulIndex]);
+            SPR_fn_vSetBorderPosition(&p_stDeformationSetInfo->p_stBorderTable[ulIndex]);
 
             p_stChannel = &ChannelArray[p_stDeformation->d_stDeformationLinks[ulIndex2 + 1].wChannel2];
             p = (int*)&p_stChannel->hZoomSupObject;

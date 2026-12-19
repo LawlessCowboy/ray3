@@ -2274,45 +2274,54 @@ asm { .set reorder }
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Keeps the array base as the left operand of the uncached address sum
+ * (retail adds into the base's register). */
+static inline int GLI_lAdd(int a, int b)
+{
+    return a + b;
+}
+
+/* Retail register colouring (ADC s6, Local...Back s3, Local...Front s5)
+ * needs size optimisation for this function. */
+#pragma push
+#pragma optimize_for_size on
 void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_* p_stEIT, int lUnused, GEO_tdstGeometricObject_* p_stObj)
 {
-    float Local_GLI_gs_stShadowLightDirectionObj[4];
-    float a4_stVecTable[6][4];
-    float Local_GLI_gs_stShadowLightDirectionObjMulLow[4];
-    float Local_GLI_g_EndOfCone[4];
-    /* Scalar declaration order chosen by register-allocation search (the
-     * retail debug order gives different temporaries). */
     unsigned int ulFaceCpt;
-    float (*pPointA)[4];
+    char* p_cEdgeListDirection;
     char* p_cEdgeListFlags;
+    float (*pPointA)[4];
     float (*pPointB)[4];
-    char cValue;
-    unsigned int xIndexE1;
-    GLI_tdstAligned3DVector_* pTurnedPoints;
+    float (*pPointC)[4];
+    float Local_GLI_gs_stShadowLightDirectionObj[4];
     unsigned int xIndexA;
     unsigned int xIndexB;
-    char* p_cEdgeListDirection;
-    char* p_xEdgeListMustDraw;
     unsigned int xIndexC;
+    unsigned int xIndexE1;
     unsigned int xIndexE2;
-    float (*pFront)[4];
-    GEO_tdstDoubledIndexDWORD_* p_ObjEdges;
-    float (*pPointC)[4];
-    float (*pBack)[4];
-    unsigned short* p_stPointIndex;
-    unsigned int Local_GlobalShadowNextPointBack;
-    unsigned int* p_stPointIndexDW;
-    unsigned int ADC;
-    GEO_tdstDoubledIndexDWORD_* p_stEdges;
-    int retval;
     unsigned int xIndexE3;
+    float a4_stVecTable[6][4];
+    GEO_tdstDoubledIndexDWORD_* p_stEdges;
+    GEO_tdstDoubledIndexDWORD_* p_ObjEdges;
     unsigned int NbEdgesLoop;
+    GLI_tdstAligned3DVector_* pTurnedPoints;
+    float (*pFront)[4];
+    float (*pBack)[4];
     unsigned int Local_GlobalShadowNextPointFront;
+    unsigned int Local_GlobalShadowNextPointBack;
+    unsigned int ADC;
+    unsigned short* p_stPointIndex;
+    unsigned int* p_stPointIndexDW;
+    int retval;
+    char cValue;
+    char* p_xEdgeListMustDraw;
+    float Local_GLI_gs_stShadowLightDirectionObjMulLow[4];
+    float Local_GLI_g_EndOfCone[4];
 
-    Local_GlobalShadowNextPointBack = GLI_g_GlobalShadowNextPointBack;
-    pBack = (float (*)[4])((GLI_g_CurrentShadowVertexArrayBack + GLI_g_GlobalShadowNextPointBack * 16) | 0x30000000);
     Local_GlobalShadowNextPointFront = GLI_g_GlobalShadowNextPointFront;
-    pFront = (float (*)[4])((GLI_g_CurrentShadowVertexArrayFront + GLI_g_GlobalShadowNextPointFront * 16) | 0x30000000);
+    pFront = (float (*)[4])(GLI_lAdd(GLI_g_CurrentShadowVertexArrayFront, GLI_g_GlobalShadowNextPointFront * 16) | 0x30000000);
+    Local_GlobalShadowNextPointBack = GLI_g_GlobalShadowNextPointBack;
+    pBack = (float (*)[4])(GLI_lAdd(GLI_g_CurrentShadowVertexArrayBack, GLI_g_GlobalShadowNextPointBack * 16) | 0x30000000);
 
     ADC = 0x8000;
 
@@ -2436,25 +2445,27 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
 
     p_xEdgeListMustDraw = p_cEdgeListDirection + NbEdgesLoop;
 
-    if (NbEdgesLoop) do
+    p_stEdges = p_ObjEdges;
+    ulFaceCpt = NbEdgesLoop;
+    if (ulFaceCpt) do
     {
         if (*p_xEdgeListMustDraw)
         {
             cValue = *p_xEdgeListMustDraw;
             if (cValue < 0)
             {
-                pPointA = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[0]];
-                pPointB = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[1]];
+                pPointA = (float (*)[4])&pTurnedPoints[p_stEdges->a2_xIndex[0]];
+                pPointB = (float (*)[4])&pTurnedPoints[p_stEdges->a2_xIndex[1]];
                 cValue = -cValue;
             }
             else
             {
-                pPointA = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[1]];
-                pPointB = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[0]];
+                pPointA = (float (*)[4])&pTurnedPoints[p_stEdges->a2_xIndex[1]];
+                pPointB = (float (*)[4])&pTurnedPoints[p_stEdges->a2_xIndex[0]];
             }
 
             {
-                float* pLow = Local_GLI_gs_stShadowLightDirectionObjMulLow; float* pDst = (float*)a4_stVecTable;
+                float* pDst = (float*)a4_stVecTable; float* pLow = Local_GLI_gs_stShadowLightDirectionObjMulLow;
                 asm
                 {
                     .set noreorder
@@ -2469,17 +2480,17 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
                 }
             }
 
-            p_stEdges = (GEO_tdstDoubledIndexDWORD_*)a4_stVecTable[1];
+            {
+            float* pE = a4_stVecTable[1]; float* pCone = Local_GLI_g_EndOfCone;
             pPointB = &a4_stVecTable[0];
-            pPointC = (float (*)[4])Local_GLI_g_EndOfCone;
 
             asm
             {
                 .set noreorder
                 mtc1 $zero, $f1
-                lqc2 $vf1, 0x0(p_stEdges)
+                lqc2 $vf1, 0x0(pE)
                 lqc2 $vf2, 0x0(pPointB)
-                lqc2 $vf3, 0x0(pPointC)
+                lqc2 $vf3, 0x0(pCone)
 
                 vsub.xyzw $vf4, $vf2, $vf1
                 vsub.xyzw $vf5, $vf3, $vf2
@@ -2527,14 +2538,16 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
                 nop
                 .set reorder
             }
+            }
         }
         p_xEdgeListMustDraw++;
-        p_ObjEdges++;
-    } while (--NbEdgesLoop);
+        p_stEdges++;
+    } while (--ulFaceCpt);
 
     GLI_g_GlobalShadowNextPointFront = Local_GlobalShadowNextPointFront;
     GLI_g_GlobalShadowNextPointBack = Local_GlobalShadowNextPointBack;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\ModifierVol.c lines 22–53 */
 /* addr: 0x002b2260  size: 224 bytes */

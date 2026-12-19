@@ -3670,6 +3670,12 @@ unsigned char AGO2_CreateBees(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4
  */
 /* Clamp through an inline: the returned copy puts Val in retail's FPR
    (writing the if in the caller swaps f21/f22 with the 0.3f + Val CSE). */
+#define AGO2_M_vNormalizeVector(p_stVector) \
+    { \
+        float xNorm = AGO2_xSqrt(AGO2_xSqrNorm((p_stVector)->xX, (p_stVector)->xY, (p_stVector)->xZ)); \
+        if (xNorm != 0.0f) \
+            MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector); \
+    }
 static inline float AGO2_xMin(float xA, float xB)
 {
     if (xA > xB)
@@ -3698,34 +3704,34 @@ void AGO2_ProcessBees(AGO2_Part_* p)
         return;
     }
     TimeDiff = g_fTimeDifference;
-    for (i = 0; i < p->GroupNumber; pParticleArray++, i++)
+    for (i = 0; i < p->GroupNumber; i++)
     {
-        if (pParticleArray->Flags & 1)
-            continue;
+        if (!(pParticleArray->Flags & 1))
         {
             MTH3D_tdstVector_ stDiff;
             MTH3D_M_vSubVector(&stDiff, (MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position);
             Val = AGO2_xSqrNormVector(&stDiff) / 150.0f;
+            Val = AGO2_xMin(Val, 3.0f);
+            Val += 0.1f;
+            ((int*)&v2)[0] = ((int*)&AGO_g_BeeTargetPosition)[0];
+            ((int*)&v2)[1] = ((int*)&AGO_g_BeeTargetPosition)[1];
+            ((int*)&v2)[2] = ((int*)&AGO_g_BeeTargetPosition)[2];
+            v2.xX += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + (float)pParticleArray->Pads[0] * Val;
+            v2.xY += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + (float)pParticleArray->Pads[1] * Val;
+            v2.xZ += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + pParticleArray->xTransparency * Val;
+            {
+                MTH3D_tdstVector_ stTemp;
+                MTH3D_M_vSubVector(&stTemp, &v2, (MTH3D_tdstVector_*)&pParticleArray->Position);
+                MTH3D_M_vAddVector((MTH3D_tdstVector_*)&pParticleArray->Direction, &stTemp, (MTH3D_tdstVector_*)&pParticleArray->Direction);
+            }
+            MTH3D_M_vSubVector((MTH3D_tdstVector_*)&pParticleArray->PreviousPosition, (MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position);
+            pParticleArray->Position.xX += pParticleArray->Parameters.xX * (pParticleArray->Direction.xX * TimeDiff);
+            pParticleArray->Position.xY += pParticleArray->Parameters.xX * (pParticleArray->Direction.xY * TimeDiff);
+            pParticleArray->Position.xZ += pParticleArray->Parameters.xX * (pParticleArray->Direction.xZ * TimeDiff);
+            AGO2_M_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->Direction);
+            AGO2_M_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->PreviousPosition);
         }
-        Val = AGO2_xMin(Val, 3.0f);
-        Val += 0.1f;
-        ((int*)&v2)[0] = ((int*)&AGO_g_BeeTargetPosition)[0];
-        ((int*)&v2)[1] = ((int*)&AGO_g_BeeTargetPosition)[1];
-        ((int*)&v2)[2] = ((int*)&AGO_g_BeeTargetPosition)[2];
-        v2.xX += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + (float)pParticleArray->Pads[0] * Val;
-        v2.xY += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + (float)pParticleArray->Pads[1] * Val;
-        v2.xZ += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + pParticleArray->xTransparency * Val;
-        {
-            MTH3D_tdstVector_ stTemp;
-            MTH3D_M_vSubVector(&stTemp, &v2, (MTH3D_tdstVector_*)&pParticleArray->Position);
-            MTH3D_M_vAddVector((MTH3D_tdstVector_*)&pParticleArray->Direction, &stTemp, (MTH3D_tdstVector_*)&pParticleArray->Direction);
-        }
-        MTH3D_M_vSubVector((MTH3D_tdstVector_*)&pParticleArray->PreviousPosition, (MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position);
-        pParticleArray->Position.xX += pParticleArray->Parameters.xX * (pParticleArray->Direction.xX * TimeDiff);
-        pParticleArray->Position.xY += pParticleArray->Parameters.xX * (pParticleArray->Direction.xY * TimeDiff);
-        pParticleArray->Position.xZ += pParticleArray->Parameters.xX * (pParticleArray->Direction.xZ * TimeDiff);
-        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->Direction);
-        AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->PreviousPosition);
+        pParticleArray++;
     }
 }
 

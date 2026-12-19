@@ -2427,6 +2427,15 @@ unsigned short fn_uwGetFrameInNextAnimForIntermAnim(tdstAnim3d_* p_stTempoAnim)
     return p_stA3dGENERAL->uwNextFrame;
 }
 
+/* The frame offsets go through an int getter into int locals: MWCC coalesces
+ * them away (retail .debug lists no such locals, and every listed local then
+ * gets retail's register); a plain cast in the index instead hoists the
+ * conversion and shifts the parameter and loop registers. */
+inline int fn_lGetFrame(unsigned short uwFrame)
+{
+    return uwFrame;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1328–1514 */
 /* addr: 0x0027d970  size: 872 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -2485,7 +2494,8 @@ int fn_bTestSamePosition(tdstAnim3d_* p_stPreviousAnim, tdstAnim3d_* p_stNextAni
 {
     tdstA3dGENERAL_* p_stPreviousA3dGeneral;
     tdstA3dGENERAL_* p_stNextA3dGeneral;
-    tdstChannel_* p_stCurrentChannel;
+    tdstChannel_* p_stPreviousChannel;
+    tdstChannel_* p_stNextChannel;
     tdstKeyFrame_* p_stOldKeyFrame;
     tdstKeyFrame_* p_stNewKeyFrame;
     tdstKeyFrame_* p_stPreviousKeyFrame;
@@ -2493,18 +2503,21 @@ int fn_bTestSamePosition(tdstAnim3d_* p_stPreviousAnim, tdstAnim3d_* p_stNextAni
     int a256_p_stPrevKeyFrames[256];
     int a256_p_stNextKeyFrames[256];
     unsigned short uwCnt1;
+    int lPreviousFrame;
+    int lNextFrame;
 
     memset(a256_p_stPrevKeyFrames, 0, sizeof(a256_p_stPrevKeyFrames));
     memset(a256_p_stNextKeyFrames, 0, sizeof(a256_p_stNextKeyFrames));
 
     p_stPreviousA3dGeneral = fn_p_GetA3dGENERAL(p_stPreviousAnim->uwNumOfA3dGENERAL, uwPreviousFrame);
-    {
-    tdstChannel_* p_stPreviousChannel = &gp_stChannels[p_stPreviousA3dGeneral->uwNumOfFirstChannel];
+    p_stPreviousChannel = &gp_stChannels[p_stPreviousA3dGeneral->uwNumOfFirstChannel];
+    lPreviousFrame = fn_lGetFrame(uwPreviousFrame);
     for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
     {
         if (p_stPreviousChannel->uwChannelNumber != 0xFFFF)
         {
-            p_stOldKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stPreviousChannel->ulNumOfFirstFrameKF + uwPreviousFrame]];
+            p_stOldKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stPreviousChannel->ulNumOfFirstFrameKF + lPreviousFrame]];
+            lPreviousFrame = fn_lGetFrame(uwPreviousFrame);
             if (p_stOldKeyFrame->uwMask & 0x80)
             {
                 if (p_stOldKeyFrame->uwMask & 0x200)
@@ -2518,19 +2531,20 @@ int fn_bTestSamePosition(tdstAnim3d_* p_stPreviousAnim, tdstAnim3d_* p_stNextAni
         }
         p_stPreviousChannel++;
     }
-    }
 
     p_stNextA3dGeneral = fn_p_GetA3dGENERAL(p_stNextAnim->uwNumOfA3dGENERAL, uwNextFrame);
-    p_stCurrentChannel = &gp_stChannels[p_stNextA3dGeneral->uwNumOfFirstChannel];
+    p_stNextChannel = &gp_stChannels[p_stNextA3dGeneral->uwNumOfFirstChannel];
+    lNextFrame = fn_lGetFrame(uwNextFrame);
     for (uwCnt1 = 0; uwCnt1 < p_stNextA3dGeneral->uwNumberOfChannels; uwCnt1++)
     {
-        if (p_stCurrentChannel->uwChannelNumber != 0xFFFF)
+        if (p_stNextChannel->uwChannelNumber != 0xFFFF)
         {
-            p_stNewKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stCurrentChannel->ulNumOfFirstFrameKF + uwNextFrame]];
+            p_stNewKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stNextChannel->ulNumOfFirstFrameKF + lNextFrame]];
+            lNextFrame = fn_lGetFrame(uwNextFrame);
             if (p_stNewKeyFrame->uwMask & 0x80)
             {
                 if (p_stNewKeyFrame->uwMask & 0x200)
-                    p_stNextKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stCurrentChannel->ulNumOfFirstFrameKF]];
+                    p_stNextKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stNextChannel->ulNumOfFirstFrameKF]];
                 else
                     p_stNextKeyFrame = p_stNewKeyFrame;
             }
@@ -2538,7 +2552,7 @@ int fn_bTestSamePosition(tdstAnim3d_* p_stPreviousAnim, tdstAnim3d_* p_stNextAni
                 p_stNextKeyFrame = p_stNewKeyFrame;
             a256_p_stNextKeyFrames[uwCnt1] = (int)p_stNextKeyFrame;
         }
-        p_stCurrentChannel++;
+        p_stNextChannel++;
     }
 
     for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)

@@ -2016,6 +2016,11 @@ void GLI_vCalculateLightingMatricesForCheap(HIE_tdstSuperObject_* _hSprObj, GLI_
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* REVIEW (user-approved 2026-12-19): matches only with the VU0 scratch spelled as the hardware register v0 plus a function-scoped O4 pragma.
+ * Retail's debug list has no iDist (it omits asm-operand locals); matched units CollGO.c / SDLInterpol.cpp / ModifierVol.c use the same qmfc2 v0 / mtc1 v0 idiom.
+ * Without both, the loop scratch lands in t3 instead of v0 (5 register rows). Reverted once in f26b3a5, re-allowed by the user. */
+#pragma push
+#pragma optimization_level 4
 void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSuperObject_* _hSprObj, int bBoundingSphere, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
 {
     GLI_tdstLight_** ppLights = (GLI_tdstLight_**)gs_aDEF_p_CurrentListOfLight;
@@ -2024,9 +2029,8 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
     GLI_tdstLight_* pLight;
     float* pVect;
     MAT_tdstTransformation_* pMatrix;
-    int iDist;
-    float stAbsCenter[4];
     float Vect[4];
+    float stAbsCenter[4];
     float stDist;
     int iCpt;
     float* pCenter;
@@ -2035,14 +2039,14 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
     {
         if (bBoundingSphere)
         {
-            pCenter = stAbsCenter;
-            pVect = Vect;
+            pCenter = Vect;
+            pVect = stAbsCenter;
             pMatrix = _hSprObj->hGlobalMatrix;
 
-            stAbsCenter[0] = p_stSphereCenter->xX;
-            stAbsCenter[1] = p_stSphereCenter->xY;
-            stAbsCenter[2] = p_stSphereCenter->xZ;
-            stAbsCenter[3] = 1.0f;
+            Vect[0] = p_stSphereCenter->xX;
+            Vect[1] = p_stSphereCenter->xY;
+            Vect[2] = p_stSphereCenter->xZ;
+            Vect[3] = 1.0f;
 
             {
                 float* pMat = (float*)&pMatrix->stTransformMatrix;
@@ -2085,8 +2089,8 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
                         vmul.xyz vf5, vf3, vf3
                         vaddy.x vf5, vf5, vf5y
                         vaddz.x vf5, vf5, vf5z
-                        qmfc2.ni iDist, vf5
-                        mtc1 iDist, stDist
+                        qmfc2.ni v0, vf5
+                        mtc1 v0, stDist
                     }
 
                     if (stDist <= xSquare)
@@ -2135,6 +2139,7 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
         }
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLLights.cpp lines 20–77 */
 /* addr: 0x002db3a0  size: 368 bytes */

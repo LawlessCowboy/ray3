@@ -2098,8 +2098,12 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
 
     MAT_fn_vInvert(&TempMatrix, (char*)*(void**)p_stVpt->p_vSpecificToXD + 0x10);
 
-    fScaleX = p_stISpr->hSprite->d_xSizeOfSprite->xX;
-    fScaleY = -p_stISpr->hSprite->d_xSizeOfSprite->xY;
+    /* Rayman 2's zero sprite index: gives retail's move a0,a1 copy. */
+    {
+        short xSpriteNumber = 0;
+        fScaleX = p_stISpr->hSprite->d_xSizeOfSprite[xSpriteNumber].xX;
+        fScaleY = -p_stISpr->hSprite->d_xSizeOfSprite[xSpriteNumber].xY;
+    }
     vecX.xX = TempMatrix.stTransformMatrix.stCol_0.xX * fScaleX;
     vecX.xY = TempMatrix.stTransformMatrix.stCol_0.xY * fScaleX;
     vecX.xZ = TempMatrix.stTransformMatrix.stCol_0.xZ * fScaleX;
@@ -2214,6 +2218,9 @@ void DrawAllIndexedSprites(void)
     GLI_PS2GL_IndexedSprite_* pSpr;
     float fZero = 0.0f;
 
+    /* Dead block local (stands in for compiled-out code): it only moves
+       MWCC's tie-break for the last PS2glTexCoord2f mtc1 pair. */
+    { int dummy; }
 
     if (GLI_g_NbOfIndexedSprites == 0) return;
 

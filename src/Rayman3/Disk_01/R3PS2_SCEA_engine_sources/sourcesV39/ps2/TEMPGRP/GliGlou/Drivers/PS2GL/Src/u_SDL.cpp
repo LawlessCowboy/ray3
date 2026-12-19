@@ -4421,9 +4421,10 @@ void GLI_CreateBigRain(void)
    destination address first (known unsolved scheduling residual). */
 inline void PS2_M_vMulMatrixColumnsByVector(float* _vec, float (*_src)[4], float (*_dst)[4])
 {
-    /* noreorder pins the VU0 block to retail's schedule. */
+    /* noreorder pins the VU0 block to retail's schedule. A plain (non-volatile)
+       block: asm volatile changes GLI_vProcessBigRain's float colouring. */
 asm { .set noreorder }
-asm volatile {
+asm {
         lqc2 vf5, 0x0(_vec)
         lqc2 vf1, 0x0(_src)
         lqc2 vf2, 0x10(_src)
@@ -4585,9 +4586,18 @@ asm { .set reorder }
  * literal first in a commutative add, but not a value that only becomes
  * constant after inlining. Name of the original helper not recovered. */
 inline float GLI_xBigRainOffset(float xOffset) { return xOffset; }
+/* Retail .debug lists fX as coalesced (no register; its value lives in a
+ * temp) and has no step local: both values went through an inline getter
+ * that reassigns its parameter. */
+inline float GLI_xBigRainValue(float xValue) { xValue = xValue; return xValue; }
 
+/* opt_lifetimes off: retail keeps one register per float local across both
+   loops (no live-range splitting of fCurrX/fCurrY/V1/U4). */
+#pragma push
+#pragma opt_lifetimes off
 void GLI_vProcessBigRain(void)
 {
+    float fX;
     float fY;
     float fZ;
     float fCurrX;
@@ -4608,18 +4618,14 @@ void GLI_vProcessBigRain(void)
     float fDist;
     float fADC;
     unsigned char zTst;
-    float fX;
 
     if (!AGO_g_BigRainMaterial)
         return;
 
     *(unsigned int*)&fADC = 0x8000;
-    {
-        float fStep = 60.0f;
-        lRainStep = (long)fStep;
-    }
+    lRainStep = (long)GLI_xBigRainValue(60.0f);
 
-    fX = gs_stCameraPosInGlobal.xX;
+    fX = GLI_xBigRainValue(gs_stCameraPosInGlobal.xX);
     fY = gs_stCameraPosInGlobal.xY;
 
     fZ = (float)(lRainStep * (long)((float)gs_stCameraPosInGlobal.xZ / 60.0f));
@@ -4775,6 +4781,7 @@ void GLI_vProcessBigRain(void)
 
     PS2glEnd();
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_SDL.cpp lines 1959–1989 */
 /* addr: 0x002c8e60  size: 176 bytes */

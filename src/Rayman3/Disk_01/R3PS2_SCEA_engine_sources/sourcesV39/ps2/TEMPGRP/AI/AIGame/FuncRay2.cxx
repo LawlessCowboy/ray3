@@ -1806,7 +1806,10 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
  * blockwise (6 lq/sq, as a C unit does; C++ copies it member by member), copies
  * the null-norm fallback vector with ld/lwc1 from memory, and passes the
  * R2-style GMT_tdxMask (unsigned short) xMask as the callee's unnamed
- * stack argument. */
+ * stack argument. Retail debug puts xNorm in $f2, the reciprocal: the Rayman 2
+ * normalize reuses xNorm (xNorm = 1/xNorm), and the negation goes through a
+ * 'return -x' scalar inline so the forwarded z stays in $f3. The norm is the
+ * self dot product loading z, y, x (C4P_xSqrVector), which sets x=$f5, y=$f4. */
 struct tdstMatBlock_ { MTH4D_tdstVector_ a[6]; };
 #pragma pack(push,4)
 struct C4P_tdstRawVector_ { unsigned long long ulXY; float xZ; };
@@ -1823,6 +1826,21 @@ inline float C4P_xDotProduct(MTH3D_tdstVector_* left, MTH3D_tdstVector_* right)
     asm { madd.s dot, lz, rz }
     return dot;
 }
+/* Squared norm as the dot product of the vector with itself (Rayman 2
+ * MTH3D_M_xSqrVector); loading z, y, x gives retail's x/y register colouring. */
+inline float C4P_xSqrVector(MTH3D_tdstVector_* left, MTH3D_tdstVector_* right)
+{
+    float lz, rz, ry, ly, rx, lx;
+    lz = left->xZ; rz = right->xZ;
+    ly = left->xY; ry = right->xY;
+    lx = left->xX; rx = right->xX;
+    float dot;
+    asm { mula.s lx, rx }
+    asm { madda.s ly, ry }
+    asm { madd.s dot, lz, rz }
+    return dot;
+}
+inline float MTH_M_xNeg(float _x) { return -_x; }
 inline void C4P_vCopyVector(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pSrc)
 {
     C4P_tdstRawVector_* _pS = (C4P_tdstRawVector_*)_pSrc;
@@ -1988,11 +2006,14 @@ tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperO
             *(tdstMatBlock_*)&stGlobPerso = *(tdstMatBlock_*)hNewSuperObjPerso->hGlobalMatrix;
             if (!(stDirection.xX == 0.0f && stDirection.xY == 0.0f && stDirection.xZ == 0.0f)) {
                 MAT_fn_vGetRotationVectors(&stGlobPerso, &vI, &vJ, &vK);
-                MTH3D_M_vNegVector(&stDirection, &stDirection);
+                stDirection.xX = MTH_M_xNeg(stDirection.xX);
+                stDirection.xY = MTH_M_xNeg(stDirection.xY);
+                stDirection.xZ = MTH_M_xNeg(stDirection.xZ);
                 {
-                    xNorm = MTH_xSqrt(MTH_xSqr3(stDirection.xX, stDirection.xY, stDirection.xZ));
+                    xNorm = MTH_xSqrt(C4P_xSqrVector(&stDirection, &stDirection));
                     if (xNorm != 0.0f) {
-                        MTH3D_M_vMulScalar(&vJ, &stDirection, 1.0f / xNorm);
+                        xNorm = 1.0f / xNorm;
+                        MTH3D_M_vMulScalar(&vJ, &stDirection, xNorm);
                     } else {
                         C4P_vCopyVector(&vJ, &stDirection);
                     }
@@ -2702,9 +2723,13 @@ tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
-inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* _p_stV)
+/* Float-store spelling of the null vector (the int-store MTH3D_M_vNullVector
+ * above gives the same code but a different FPR numbering here). */
+inline void MTH3D_M_vNullVectorReal(MTH3D_tdstVector_* _p_stV)
 {
-    return MTH_xSqrt(MTH_xSqr3(_p_stV->xX, _p_stV->xY, _p_stV->xZ));
+    _p_stV->xX = 0.0f;
+    _p_stV->xY = 0.0f;
+    _p_stV->xZ = 0.0f;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\FuncRay2.cxx lines 2046–2454 */
@@ -2909,7 +2934,7 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
         lValue = p_stValue->uParam.lValue;
     }
     xAngle = 0.0f;
-    MTH3D_M_vNullVector(&stConeDir);
+    MTH3D_M_vNullVectorReal(&stConeDir);
     if (eFuncId == 175) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         *(tduGetSetParam_*)&stConeTop = p_stValue->uParam;
@@ -2996,7 +3021,7 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
                             float xNorm;
                             float xDot;
                             MTH3D_M_vSubVector(&stTempVector, &stCurrentWPVector, &stConeTop);
-                            xNorm = MTH3D_M_xNormVector(&stTempVector);
+                            xNorm = MTH_xSqrt(MTH_xSqr3(stTempVector.xX, stTempVector.xY, stTempVector.xZ));
                             xDot = MTH_xDot3(stTempVector.xX, stConeDir.xX, stTempVector.xY, stConeDir.xY, stTempVector.xZ, stConeDir.xZ);
                             if (xNorm > 1.0e-5f) {
                                 if (xDot > MTH_xSqrt(MTH_xSqr3(stConeDir.xX, stConeDir.xY, stConeDir.xZ)) * (xNorm * cosf(0.017453292f * xAngle))) {

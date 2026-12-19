@@ -353,3 +353,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/C
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GEO_Ed/GeoObjEd.c
 # GeoObj2.c: GEO_xComputeObjectNormals matches under pad7b (no loss: GEO_vComputeObjectParallelBox still matches)
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoObj2.c
+# SCT/Sectdraw.c: +SCT_fn_vSendSectorWhereIAmToViewport (3.0.1 adds hazard nops before jal and drops the loop-head alignment nop); the 5 recorded matches rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectdraw.c

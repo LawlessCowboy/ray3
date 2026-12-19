@@ -3346,6 +3346,36 @@ void PS2glComputeBSfromBB(float* pfvBS, float* pBB)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Retail maps each case body of PS2glListSaveBuffer's first switch to one
+ * source line and lists no iSrc/iDst-like locals: inlined helpers. */
+inline void PS2glListStripToTriangles(void)
+{
+    int iSrc;
+    int iDst;
+
+    iSrc = g_PS2glContext.iBufCount - 3;
+    iDst = iSrc + iSrc * 2;
+    PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pVBuf0, iSrc, iDst);
+    PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pNBuf0, iSrc, iDst);
+    PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pCBuf0, iSrc, iDst);
+    PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pTBuf0, iSrc, iDst);
+    g_PS2glContext.iBufCount = (g_PS2glContext.iBufCount - 2) * 3;
+}
+
+inline void PS2glListFanToTriangles(void)
+{
+    int iSrc;
+    int iDst;
+
+    iSrc = g_PS2glContext.iBufCount - 3;
+    iDst = iSrc + iSrc * 2;
+    PS2glBufferTriangleFanToTriangle(g_PS2glContext.pVBuf0, iSrc, iDst);
+    PS2glBufferTriangleFanToTriangle(g_PS2glContext.pNBuf0, iSrc, iDst);
+    PS2glBufferTriangleFanToTriangle(g_PS2glContext.pCBuf0, iSrc, iDst);
+    PS2glBufferTriangleFanToTriangle(g_PS2glContext.pTBuf0, iSrc, iDst);
+    g_PS2glContext.iBufCount = (g_PS2glContext.iBufCount - 2) * 3;
+}
+
 void PS2glListSaveBuffer(unsigned char EOP)
 {
     unsigned int cbPartSize;
@@ -3367,6 +3397,7 @@ void PS2glListSaveBuffer(unsigned char EOP)
     int V;
     int Q;
     unsigned int* puiDst;
+    float* pfDst;
     unsigned int R;
     unsigned int G;
     unsigned int B;
@@ -3380,22 +3411,10 @@ void PS2glListSaveBuffer(unsigned char EOP)
         switch (g_PS2glContext.pCurParamBegin->mode)
         {
         case 5:
-            iBufSize = g_PS2glContext.iBufCount - 3;
-            cbPartSize = iBufSize + iBufSize * 2;
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pVBuf0, iBufSize, cbPartSize);
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pNBuf0, iBufSize, cbPartSize);
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pCBuf0, iBufSize, cbPartSize);
-            PS2glListBufferTriangleStripToTriangle(g_PS2glContext.pTBuf0, iBufSize, cbPartSize);
-            g_PS2glContext.iBufCount = (g_PS2glContext.iBufCount - 2) * 3;
+            PS2glListStripToTriangles();
             break;
         case 6:
-            cbPartSize = g_PS2glContext.iBufCount - 3;
-            iBufSize = cbPartSize + cbPartSize * 2;
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pVBuf0, cbPartSize, iBufSize);
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pNBuf0, cbPartSize, iBufSize);
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pCBuf0, cbPartSize, iBufSize);
-            PS2glBufferTriangleFanToTriangle(g_PS2glContext.pTBuf0, cbPartSize, iBufSize);
-            g_PS2glContext.iBufCount = (g_PS2glContext.iBufCount - 2) * 3;
+            PS2glListFanToTriangles();
             break;
         }
     }
@@ -3468,18 +3487,19 @@ void PS2glListSaveBuffer(unsigned char EOP)
         bPackageBoundingSphere = 0;
     }
     pBuf = (tagGLprimbuf*)PS2glAllocator(iBufSize * 16 + sizeof(tagGLprimbuf));
-    memset(pBuf, 0, sizeof(tagGLprimbuf));
-    pBuf->tagDma.qwc = iBufSize + 2;
-    pBuf->tagDma.mark = 0;
-    pBuf->tagDma.id = 0x20;
-    pBuf->tagDma.p[0] = 0x01000404;
-    pBuf->tagDma.p[1] = 0x6CC78000;
-    ((tagstVIFCode*)&pBuf->tagDma.p[1])->NUM = g_PS2glContext.iBufCount + 1;
-    *(quad*)&pBuf->tagGif = *(quad*)g_PS2glContext.pGifTagBuf0;
-    pBuf->tagGif.NLOOP = g_PS2glContext.iBufCount;
-    pBuf->tagGif.EOP = 1;
-    ((int*)&pBuf->tagGif)[3] = (unsigned char)((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0);
-    pDst = (float (*)[4])pBuf->vData;
+    pBufA = pBuf;
+    memset(pBufA, 0, sizeof(tagGLprimbuf));
+    pBufA->tagDma.qwc = iBufSize + 2;
+    pBufA->tagDma.mark = 0;
+    pBufA->tagDma.id = 0x20;
+    pBufA->tagDma.p[0] = 0x01000404;
+    pBufA->tagDma.p[1] = 0x6CC78000;
+    ((tagstVIFCode*)&pBufA->tagDma.p[1])->NUM = g_PS2glContext.iBufCount + 1;
+    *(quad*)&pBufA->tagGif = *(quad*)g_PS2glContext.pGifTagBuf0;
+    pBufA->tagGif.NLOOP = g_PS2glContext.iBufCount;
+    pBufA->tagGif.EOP = 1;
+    ((int*)&pBufA->tagGif)[3] = (unsigned char)((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0);
+    pDst = (float (*)[4])pBufA->vData;
     memcpy(pDst, g_PS2glContext.pVBuf0, cbPartSize);
     pDst += g_PS2glContext.iBufCount;
     if (!(g_PS2glContext.uiDmaOmitDataBits & 1))
@@ -3533,17 +3553,17 @@ void PS2glListSaveBuffer(unsigned char EOP)
             VIFCODE(pDst)->IMMEDIATE = 0x803D;
             pSrc = g_PS2glContext.pNBuf0;
             pDst++;
-            puiDst = (unsigned int*)pDst;
+            pfDst = (float*)pDst;
             for (i = 0; i < g_PS2glContext.iBufCount; i++)
             {
-                memcpy(puiDst, pSrc++, 12);
-                puiDst += 3;
+                memcpy(pfDst, pSrc++, 12);
+                pfDst += 3;
             }
             pDst += (g_PS2glContext.iBufCount * 3) >> 2;
             if (g_PS2glContext.iBufCount % 4)
             {
                 pDst++;
-                memset(puiDst, 0, (char*)pDst - (char*)puiDst);
+                memset(pfDst, 0, (char*)pDst - (char*)pfDst);
             }
         }
         else
@@ -3693,7 +3713,7 @@ void PS2glListSaveBuffer(unsigned char EOP)
         pDst += 2;
     }
     *(quad*)pDst = *(quad*)MY_MSCNT;
-    PS2glAddPrimBuffer(pBuf, 0);
+    PS2glAddPrimBuffer(pBufA, 0);
     if (g_PS2glContext.nTextureEnableBits & 0x200)
     {
         iBufSizeReduction = 0;
@@ -3710,11 +3730,11 @@ void PS2glListSaveBuffer(unsigned char EOP)
             uiBufNumber--;
         cbPartSize = g_PS2glContext.iBufCount * 16;
         iBufSize = ((g_PS2glContext.iBufCount + 1) * uiBufNumber - 1) - iBufSizeReduction;
-        pBufA = (tagGLprimbuf*)PS2glAllocator(iBufSize * 16 + sizeof(tagGLprimbuf));
-        memcpy(pBufA, pBuf, sizeof(tagGLprimbuf));
-        ((int*)&pBufA->tagGif)[3] = (unsigned char)(((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0) | 0x10);
-        pDst = (float (*)[4])pBufA->vData;
-        pBufA->tagDma.qwc = iBufSize + 2;
+        pBuf = (tagGLprimbuf*)PS2glAllocator(iBufSize * 16 + sizeof(tagGLprimbuf));
+        memcpy(pBuf, pBufA, sizeof(tagGLprimbuf));
+        ((int*)&pBuf->tagGif)[3] = (unsigned char)(((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0) | 0x10);
+        pDst = (float (*)[4])pBuf->vData;
+        pBuf->tagDma.qwc = iBufSize + 2;
         memcpy(pDst, g_PS2glContext.pVBuf0, cbPartSize);
         pDst += g_PS2glContext.iBufCount;
         if (!(g_PS2glContext.uiDmaOmitDataBits & 0x20))
@@ -3760,7 +3780,7 @@ void PS2glListSaveBuffer(unsigned char EOP)
             pDst += g_PS2glContext.iBufCount;
         }
         *(quad*)pDst = *(quad*)MY_MSCNT;
-        PS2glAddPrimBuffer(pBufA, 0);
+        PS2glAddPrimBuffer(pBuf, 0);
     }
     if (EOP)
     {
@@ -3808,26 +3828,26 @@ void PS2glListSaveBuffer(unsigned char EOP)
                 *(quad*)g_PS2glContext.pTBuf0_b[1] = *(quad*)g_PS2glContext.pTBuf0_b[g_PS2glContext.iBufCount - 1];
                 *(quad*)g_PS2glContext.pCBuf0_b[1] = *(quad*)g_PS2glContext.pCBuf0_b[g_PS2glContext.iBufCount - 1];
             }
-            g_PS2glContext.iBufCount = 2;
             g_PS2glContext.pVBuf = g_PS2glContext.pVBuf0 + 2;
             g_PS2glContext.pNBuf = g_PS2glContext.pNBuf0 + 2;
             g_PS2glContext.pTBuf = g_PS2glContext.pTBuf0 + 2;
             g_PS2glContext.pCBuf = g_PS2glContext.pCBuf0 + 2;
             g_PS2glContext.pTBuf_b = g_PS2glContext.pTBuf0_b + 2;
             g_PS2glContext.pCBuf_b = g_PS2glContext.pCBuf0_b + 2;
+            g_PS2glContext.iBufCount = 2;
             return;
         case 6:
             *(quad*)g_PS2glContext.pVBuf0[1] = *(quad*)g_PS2glContext.pVBuf0[g_PS2glContext.iBufCount - 1];
             *(quad*)g_PS2glContext.pNBuf0[1] = *(quad*)g_PS2glContext.pNBuf0[g_PS2glContext.iBufCount - 1];
             *(quad*)g_PS2glContext.pTBuf0[1] = *(quad*)g_PS2glContext.pTBuf0[g_PS2glContext.iBufCount - 1];
             *(quad*)g_PS2glContext.pCBuf0[1] = *(quad*)g_PS2glContext.pCBuf0[g_PS2glContext.iBufCount - 1];
-            g_PS2glContext.iBufCount = 2;
             g_PS2glContext.pVBuf = g_PS2glContext.pVBuf0 + 2;
             g_PS2glContext.pNBuf = g_PS2glContext.pNBuf0 + 2;
             g_PS2glContext.pTBuf = g_PS2glContext.pTBuf0 + 2;
             g_PS2glContext.pCBuf = g_PS2glContext.pCBuf0 + 2;
             g_PS2glContext.pTBuf_b = g_PS2glContext.pTBuf0_b + 2;
             g_PS2glContext.pCBuf_b = g_PS2glContext.pCBuf0_b + 2;
+            g_PS2glContext.iBufCount = 2;
             return;
         default:
             g_PS2glContext.iBufCount = 0;

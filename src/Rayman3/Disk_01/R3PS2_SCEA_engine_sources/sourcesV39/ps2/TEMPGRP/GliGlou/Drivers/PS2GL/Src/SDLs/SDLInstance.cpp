@@ -1371,9 +1371,13 @@ void C_InstanceList::DeleteInstance(_SDC_Instance_* pInstance)
 unsigned int C_InstanceList::SearchAndDestroyInstanceForThisSPO(HIE_tdstSuperObject_* pSPO)
 {
     unsigned int i = 0;
-    if (!m_pList)
-        m_NbInstances = 0;
-    for (; i < m_NbInstances && m_pList[i]->pSPO != pSPO; i++);
+    if (m_pList) goto test;
+    m_NbInstances = 0;
+    goto test;
+next:
+    i++;
+test:
+    if (i < m_NbInstances && m_pList[i]->pSPO != pSPO) goto next;
     if (i == m_NbInstances)
         return 0;
     GLI_vRemoveInstanceFromDisplay(m_pList[i]);
@@ -1396,10 +1400,15 @@ _SDC_Instance_* C_InstanceList::SearchInstance(HIE_tdstSuperObject_* pSPO, unsig
 {
     unsigned int i = 0;
 
-    if (!m_pList)
-        m_NbInstances = 0;
-
-    for (; i < m_NbInstances && (m_pList[i]->pSPO != pSPO || m_pList[i]->ulElementNumber != ulElementNumber); i++);
+    /* Retail enters the loop test from two edges (a separate preheader block
+     * after the return); only explicit gotos to the test reproduce that. */
+    if (m_pList) goto test;
+    m_NbInstances = 0;
+    goto test;
+next:
+    i++;
+test:
+    if (i < m_NbInstances && (m_pList[i]->pSPO != pSPO || m_pList[i]->ulElementNumber != ulElementNumber)) goto next;
 
     if (i == m_NbInstances)
         return 0;

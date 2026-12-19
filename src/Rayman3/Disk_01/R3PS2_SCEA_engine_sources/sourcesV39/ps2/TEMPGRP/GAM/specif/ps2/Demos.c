@@ -2177,16 +2177,28 @@ inline void DEMO_vScaleColumn(MTH4D_tdstVector_* p_stVector, float xScale)
     p_stVector->xW = 1.0f;
 }
 
+inline void DEMO_vUncompressQuatToMatrix(MTH4D_tdstMatrix_* p_stMatrix, short* a_sCoef)
+{
+    float xZ;
+    float xY;
+    float xX;
+
+    xZ = fn_fUncompressNumber(a_sCoef[3]);
+    xY = fn_fUncompressNumber(a_sCoef[2]);
+    xX = fn_fUncompressNumber(a_sCoef[1]);
+    MAT_fn_vQuatToMatrix(p_stMatrix, fn_fUncompressNumber(a_sCoef[0]), xX, xY, xZ);
+}
+
 void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompressedTransform)
 {
-    unsigned short uwFormerType;
     short* p_coef;
+    unsigned short uwFormerType;
 
     memset(_p_stCompressedTransform, 0, 42);
     p_coef = _p_stCompressedTransform->a_sCoef;
     memcpy(_p_stCompressedTransform, (void*)gp_DEMO_CurrentPosInMemory, 2);
     gp_DEMO_CurrentPosInMemory += 2;
-    switch (_p_stCompressedTransform->uwType)
+    switch (uwFormerType = _p_stCompressedTransform->uwType)
     {
     case 1:
         p_coef[19] = 0x3C00;
@@ -2230,21 +2242,16 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompress
         break;
     case 5:
     {
-        MTH4D_tdstMatrix_ stMatrix;
         MTH4D_tdstVector_* p_stVector;
-        float xX;
-        float xY;
-        float xZ;
+        MTH4D_tdstMatrix_ stMatrix;
 
         memcpy(&_p_stCompressedTransform->a_sCoef[12], (void*)gp_DEMO_CurrentPosInMemory, 6);
         gp_DEMO_CurrentPosInMemory += 6;
         _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
         memcpy(p_coef, (void*)gp_DEMO_CurrentPosInMemory, 8);
         gp_DEMO_CurrentPosInMemory += 8;
-        xZ = fn_fUncompressNumber(p_coef[3]);
-        xY = fn_fUncompressNumber(p_coef[2]);
-        xX = fn_fUncompressNumber(p_coef[1]);
-        MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), xX, xY, xZ);
+        DEMO_vUncompressQuatToMatrix(&stMatrix, p_coef);
+        p_coef = _p_stCompressedTransform->a_sCoef;
         p_stVector = &stMatrix.stCol_0;
         DEMO_M_COMPRESS_VECTOR(&p_coef[0], p_stVector)
         p_stVector = &stMatrix.stCol_1;
@@ -2259,12 +2266,9 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompress
     }
     case 6:
     {
-        MTH4D_tdstMatrix_ stMatrix;
         MTH4D_tdstVector_* p_stVector;
+        MTH4D_tdstMatrix_ stMatrix;
         float xScale;
-        float xX;
-        float xY;
-        float xZ;
 
         memcpy(&_p_stCompressedTransform->a_sCoef[12], (void*)gp_DEMO_CurrentPosInMemory, 6);
         gp_DEMO_CurrentPosInMemory += 6;
@@ -2273,10 +2277,7 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompress
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(p_coef, (void*)gp_DEMO_CurrentPosInMemory, 8);
         gp_DEMO_CurrentPosInMemory += 8;
-        xZ = fn_fUncompressNumber(p_coef[3]);
-        xY = fn_fUncompressNumber(p_coef[2]);
-        xX = fn_fUncompressNumber(p_coef[1]);
-        MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), xX, xY, xZ);
+        DEMO_vUncompressQuatToMatrix(&stMatrix, p_coef);
         xScale = fn_fUncompressNumberInline(_p_stCompressedTransform->a_sCoef[16]);
         DEMO_vScaleColumn(&stMatrix.stCol_0, xScale);
         DEMO_vScaleColumn(&stMatrix.stCol_1, xScale);
@@ -2305,6 +2306,28 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompress
     case 9:
         break;
     }
+}
+
+/* Retail Demos.c lines 1067-1265 (between fn_vDemoReadCompressedTransform
+ * and DEMO_fn_vAllocateMemory) emit no code in the ELF: the demo recording
+ * side, gone from the link.  It used double arithmetic as Rayman 2's
+ * Demos.c does (fn_bCanCompressVector below is Rayman 2's).  Under -inline
+ * deferred it is compiled before fn_vDemoReadCompressedTransform, and its
+ * dpmul/dpcmp calls (a0/a1 arguments) make MWCC keep a0/a1 off the
+ * temporaries in that function's fptodp regions, as retail does. */
+double fabs(double x);
+
+static int fn_bCanCompressVector(MTH3D_tdstVector_* _p_stVector, MTH3D_tdstVector_* _p_stPreviousVector)
+{
+    MTH3D_tdstVector_ stDelta;
+
+    stDelta.xX = _p_stVector->xX - _p_stPreviousVector->xX;
+    stDelta.xY = _p_stVector->xY - _p_stPreviousVector->xY;
+    stDelta.xZ = _p_stVector->xZ - _p_stPreviousVector->xZ;
+
+    return fabs(stDelta.xX * 128.0) <= 127 &&
+           fabs(stDelta.xY * 128.0) <= 127 &&
+           fabs(stDelta.xZ * 128.0) <= 127;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1266–1295 */

@@ -2987,31 +2987,16 @@ tdstNodeInterpret_* fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject_* p_SuperOb
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-/* Copies a vector through a float pointer. Unlike a struct assignment, this
- * keeps the destination local in memory rather than in FPRs, so it can be
- * declared before stInitVector and take the lower stack slot, as in retail.
- * The volatile source keeps the loads in x, y, z order. */
-inline void MTH3D_M_vCopyVectorFloats(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
-{
-    float* d = (float*)_d;
-    volatile MTH3D_tdstVector_* s = _s;
-    float x, y, z;
-    x = s->xX;
-    y = s->xY;
-    z = s->xZ;
-    d[0] = x;
-    d[1] = y;
-    d[2] = z;
-}
+/* A 16-byte-aligned vector sorts ahead of the 12-byte vectors in MWCC's frame
+ * layout: the copied vectors take the lower stack slots, as in retail. */
+typedef MTH3D_tdstVector_ AI_tdstVectorA16_ __attribute__((aligned(16)));
 tdstNodeInterpret_* fn_p_stComputeRebondVector(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    MTH3D_tdstVector_ stNormalVector;
-
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     MTH3D_tdstVector_ stInitVector = p_stValue->uParam.stVectorValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    MTH3D_M_vCopyVectorFloats(&stNormalVector, &p_stValue->uParam.stVectorValue);
+    AI_tdstVectorA16_ stNormalVector = p_stValue->uParam.stVectorValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     /* Initialised from the ternary, xCoefAbsorption merges into its temporary and
@@ -3824,6 +3809,12 @@ extern "C" void* memcpy(void*, const void*, unsigned int);
 inline void* operator new(unsigned int, void* p) { return p; }
 inline MTH3D_tdstVector_ fn_stGetVectorParam(tdstGetSetParam_* p) { return p->uParam.stVectorValue; }
 inline void fn_vCopyVec(MTH3D_tdstVector_* d, MTH3D_tdstVector_ s) { *d = s; }
+/* MTH_M_xNeg: negating the parameter in place keeps retail's FPR colouring. */
+inline float AI_xNeg(float _xA)
+{
+    _xA = -_xA;
+    return _xA;
+}
 tdstNodeInterpret_* fn_p_ComputeJumpImpulsion(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdstDynam_* h_Dynam;
@@ -3834,16 +3825,16 @@ tdstNodeInterpret_* fn_p_ComputeJumpImpulsion(HIE_tdstSuperObject_* p_SuperObjPe
     float xG;
     float xa;
     float xDelta;
-    MTH3D_tdstVector_ stNullVector;
     MTH3D_tdstVector_ stImpulsion;
+    MTH3D_tdstVector_ stNullVector;
     HIE_tdstSuperObject_* hPerso;
     tdstGetSetParam_ stParam;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator((p_stTree - 1)->uDummy.uId.eFuncId), p_SuperObjPerso, &hPerso);
     MTH3D_M_vSetVectorElements(&stNullVector, 0.0f, 0.0f, 0.0f);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    MTH3D_tdstVector_ stStartPosition = stParam.uParam.stVectorValue;
+    AI_tdstVectorA16_ stStartPosition = stParam.uParam.stVectorValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    MTH3D_tdstVector_ stEndPosition = stParam.uParam.stVectorValue;
+    AI_tdstVectorA16_ stEndPosition = stParam.uParam.stVectorValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     if (stParam.eType == 8)
         xt = stParam.uParam.xValue;
@@ -3888,8 +3879,7 @@ tdstNodeInterpret_* fn_p_ComputeJumpImpulsion(HIE_tdstSuperObject_* p_SuperObjPe
         p_stValue->eType = (tdeVariableType_)21;
         return p_stTree;
     }
-    xt = -xb;
-    xt = (xt - MTH_xSqrt(xDelta)) / (2.0f * xa);
+    xt = (AI_xNeg(xb) - MTH_xSqrt(xDelta)) / (2.0f * xa);
     stImpulsion.xX = (stEndPosition.xX - stStartPosition.xX) / xt;
     stImpulsion.xY = (stEndPosition.xY - stStartPosition.xY) / xt;
     if (g_iNewImpulseTribe) {

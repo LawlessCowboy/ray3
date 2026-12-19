@@ -537,7 +537,10 @@ inline float MTH_xDot3(float _x1, float _x2, float _y1, float _y2, float _z1, fl
 #define MTH2D_M_vSetVectorsInMatrix(MatDest, VectA, VectB) { (MatDest)->stCol_0.xX = (VectA)->xX; (MatDest)->stCol_0.xY = (VectA)->xY; (MatDest)->stCol_1.xX = (VectB)->xX; (MatDest)->stCol_1.xY = (VectB)->xY; }
 #define MTH2D_M_xDetMatrix(MatA) ((MatA)->stCol_0.xX * (MatA)->stCol_1.xY - (MatA)->stCol_0.xY * (MatA)->stCol_1.xX)
 #define MTH2D_M_vDivScalarMatrix(MatDest, MatA, a) { (MatDest)->stCol_0.xX = (MatA)->stCol_0.xX / (a); (MatDest)->stCol_0.xY = (MatA)->stCol_0.xY / (a); (MatDest)->stCol_1.xX = (MatA)->stCol_1.xX / (a); (MatDest)->stCol_1.xY = (MatA)->stCol_1.xY / (a); }
-#define MTH2D_M_vInverMatrix(MatDest, MatA) { MTH2D_tdstMatrix_ MatTmp; float det; MatTmp.stCol_0.xX = (MatA)->stCol_1.xY; MatTmp.stCol_0.xY = -(MatA)->stCol_0.xY; MatTmp.stCol_1.xX = -(MatA)->stCol_1.xX; MatTmp.stCol_1.xY = (MatA)->stCol_0.xX; det = MTH2D_M_xDetMatrix(MatA); MTH2D_M_vDivScalarMatrix(MatDest, &(MatTmp), det); }
+/* Rayman 2 MTH2D_M_vInverMatrix negates through MTH_M_xNeg, an inline function
+   on this target: the call's parameter copy sets retail's scheduling. */
+inline float MTH_M_xNeg(float _xA) { return -_xA; }
+#define MTH2D_M_vInverMatrix(MatDest, MatA) { MTH2D_tdstMatrix_ MatTmp; float det; MatTmp.stCol_0.xX = (MatA)->stCol_1.xY; MatTmp.stCol_0.xY = MTH_M_xNeg((MatA)->stCol_0.xY); MatTmp.stCol_1.xX = MTH_M_xNeg((MatA)->stCol_1.xX); MatTmp.stCol_1.xY = (MatA)->stCol_0.xX; det = MTH2D_M_xDetMatrix(MatA); MTH2D_M_vDivScalarMatrix(MatDest, &(MatTmp), det); }
 #define MTH2D_M_vMulMatrixVectorWithoutBuffer(VectDest, MatA, VectA) { (VectDest)->xX = (MatA)->stCol_0.xX * (VectA)->xX + (MatA)->stCol_1.xX * (VectA)->xY; (VectDest)->xY = (MatA)->stCol_0.xY * (VectA)->xX + (MatA)->stCol_1.xY * (VectA)->xY; }
 #define MTH3D_M_vSetVectorElements(VectDest, x, y, z) { (VectDest)->xX = (x); (VectDest)->xY = (y); (VectDest)->xZ = (z); }
 #define MTH3D_M_vSubVector(VectDest, VectA, VectB) { (VectDest)->xX = (VectA)->xX - (VectB)->xX; (VectDest)->xY = (VectA)->xY - (VectB)->xY; (VectDest)->xZ = (VectA)->xZ - (VectB)->xZ; }

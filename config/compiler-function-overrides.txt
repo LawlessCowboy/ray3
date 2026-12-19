@@ -71,9 +71,6 @@ INT_fn_bDetectIntersectSegmentWithTriangle 3.0.3-pad7b
 # which its other recorded matches were verified under.
 INT_fn_bIntersectBoxWithBox 3.0.3-pad7b
 #
-# SCT/Sectdraw.c (3.0.1): SCT_fn_lSendSectorToViewportStatic matches only under 3.0.3 (retail hoists the 0.01f lui/ori and fills the bc1f delay slot). Under pad7b the unit keeps its 4 recorded matches but SCT_fn_vSendSectorWhereIAmToViewport goes from 1160 to 1144 bytes, so the unit stays on 3.0.1.
-SCT_fn_lSendSectorToViewportStatic 3.0.3-pad7b
-#
 # TEMPGRP/COL/Inters.c (3.0.1): INT_fn_bIntersectSegmentWithCylinder uses MTH_M_xMin (min.s); 3.0.1 adds a hazard nop after it (1392/1388) that retail and 3.0.3 omit. Under pad7b it is 1388/1388 with only float register rows left (permuter work). User-approved 2026-11-21.
 INT_fn_bIntersectSegmentWithCylinder 3.0.3-pad7b
 #
@@ -127,3 +124,9 @@ AE_Filter_Glow 3.0.3-pad7b
 GLIPS2_vProcessMatrixDeformations 3.0.3-pad7b
 GLI_vProcessFilters 3.0.3-pad7b
 AE_Filter_AutoGlow 3.0.3-pad7b
+# GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (3.0.1): GLIPS2_Water2D_DisplayClippedTriangle is 1712 bytes under 3.0.1 vs 1704 retail (nop in the bnez delay slot at +0xac, unreachable ori at +0x1cc); 1704/1704 relocs 26/26 under 3.0.3-pad7b (also every 3.0.3 build; not 3.0, 3.0.1 or the betas). Trade-off: none known, the other 60 u_effects.c matches are unaffected.
+GLIPS2_Water2D_DisplayClippedTriangle 3.0.3-pad7b
+#
+# GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (3.0.1): AE_DrawDeformedScreen is 2440 bytes under 3.0.1 (fptoui calls) vs 3524 retail; byte-for-byte 3524/3524 under 3.0.3 and every 3.0.3 build (pad7b chosen, same as the other u_effects.c overrides). The match uses a layout-dependent stand-in for stack-array element 0 (AE_DDS_*0 macros, see the comment above the function): retail folds the zero offset of a non-escaped variable-indexed stack array into an address register, which no source spelling reproduces. User-approved 2026-12-19.
+AE_DrawDeformedScreen 3.0.3-pad7b
+

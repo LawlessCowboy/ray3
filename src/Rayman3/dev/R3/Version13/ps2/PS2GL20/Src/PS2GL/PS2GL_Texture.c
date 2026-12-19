@@ -3159,8 +3159,8 @@ inline void PS2glCubeCopy32(unsigned char* pDst, int iFaceX, int iFaceY, unsigne
 
 inline unsigned char* PS2glCubeDup32(unsigned char* pSrc, int iWidth)
 {
-    unsigned char* pDst = (unsigned char*)PS2glAllocator(iWidth * iWidth * 4);
-    memcpy(pDst, pSrc, iWidth * iWidth * 4);
+    unsigned char* pDst;
+    memcpy(pDst = (unsigned char*)PS2glAllocator(iWidth * iWidth * 4), pSrc, iWidth * iWidth * 4);
     return pDst;
 }
 
@@ -3220,6 +3220,25 @@ inline unsigned char* PS2glCubeTranspose32(unsigned char* pSrc, int iWidth)
     return pDst;
 }
 
+/* Transpose into a buffer the caller allocated: in case 2 the result lives in
+ * pTempSubImage1 itself, so its spill gets retail's packed 4-byte slot at the
+ * end of the frame (a returned helper local spills to a 16-byte temp). */
+inline void PS2glCubeTransposeTo32(char* pDst, unsigned char* pSrc, int iWidth)
+{
+    int y, x;
+    unsigned int* pIn;
+    unsigned int* pOut = (unsigned int*)pDst;
+    for (y = 0; y < iWidth; y++)
+    {
+        pIn = (unsigned int*)pSrc + y;
+        for (x = 0; x < iWidth; x++)
+        {
+            *pOut++ = *pIn;
+            pIn += iWidth;
+        }
+    }
+}
+
 inline void PS2glCubeCopy16(unsigned char* pDst, int iFaceX, int iFaceY, unsigned char* pSrc, int iWidth, int iHeight)
 {
     int y;
@@ -3236,8 +3255,8 @@ inline void PS2glCubeCopy16(unsigned char* pDst, int iFaceX, int iFaceY, unsigne
 
 inline unsigned char* PS2glCubeDup16(unsigned char* pSrc, int iWidth)
 {
-    unsigned char* pDst = (unsigned char*)PS2glAllocator(iWidth * iWidth * 2);
-    memcpy(pDst, pSrc, iWidth * iWidth * 2);
+    unsigned char* pDst;
+    memcpy(pDst = (unsigned char*)PS2glAllocator(iWidth * iWidth * 2), pSrc, iWidth * iWidth * 2);
     return pDst;
 }
 
@@ -3297,6 +3316,22 @@ inline unsigned char* PS2glCubeTranspose16(unsigned char* pSrc, int iWidth)
     return pDst;
 }
 
+inline void PS2glCubeTransposeTo16(char* pDst, unsigned char* pSrc, int iWidth)
+{
+    int y, x;
+    unsigned short* pIn;
+    unsigned short* pOut = (unsigned short*)pDst;
+    for (y = 0; y < iWidth; y++)
+    {
+        pIn = (unsigned short*)pSrc + y;
+        for (x = 0; x < iWidth; x++)
+        {
+            *pOut++ = *pIn;
+            pIn += iWidth;
+        }
+    }
+}
+
 inline void PS2glCubeCopy8(unsigned char* pDst, int iFaceX, int iFaceY, unsigned char* pSrc, int iWidth, int iHeight)
 {
     int y;
@@ -3313,8 +3348,8 @@ inline void PS2glCubeCopy8(unsigned char* pDst, int iFaceX, int iFaceY, unsigned
 
 inline unsigned char* PS2glCubeDup8(unsigned char* pSrc, int iWidth)
 {
-    unsigned char* pDst = (unsigned char*)PS2glAllocator(iWidth * iWidth);
-    memcpy(pDst, pSrc, iWidth * iWidth);
+    unsigned char* pDst;
+    memcpy(pDst = (unsigned char*)PS2glAllocator(iWidth * iWidth), pSrc, iWidth * iWidth);
     return pDst;
 }
 
@@ -3550,6 +3585,17 @@ inline unsigned char* PS2glCubeTranspose8(unsigned char* pSrc, int iWidth)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Through this helper the image-size product keeps retail's operand order
+ * (iSubWidth * i first, then iSubHeight); written inline MWCC swaps them. */
+inline unsigned int PS2glCubeMul(int a, int b)
+{
+    return a * b;
+}
+
+/* optimization_level 4 restores retail register pressure (the case-2 copy
+ * pitch kept across the transpose, its result spilled): 13032 bytes. */
+#pragma push
+#pragma optimization_level 4
 void PS2glComplanationCubeMap(unsigned char* pixels, tag_GLtexture_image* pTexImage)
 {
     char* pTempSubImage1;
@@ -3565,9 +3611,7 @@ void PS2glComplanationCubeMap(unsigned char* pixels, tag_GLtexture_image* pTexIm
     pSrcSubImage = (char*)pTexImage->pixels;
     i = PS2glCubeBpp(pTexImage->format);
 
-    /* TODO: case 2 (32- and 16-bit): retail reuses the 1897 copy's pitch at
-     * 1900 and spills pTempSubImage1 instead (13032 vs 13040 bytes). */
-    iSrcSubImageSize = iSubWidth * i * iSubHeight;
+    iSrcSubImageSize = PS2glCubeMul(iSubWidth * i, iSubHeight);
     if (i == 4)
     {
         for (i = 0; i < 6; i++)
@@ -3595,7 +3639,7 @@ void PS2glComplanationCubeMap(unsigned char* pixels, tag_GLtexture_image* pTexIm
                 PS2glCubeFlipV32((unsigned char*)pTempSubImage, iSubWidth);
                 PS2glCubeFlipH32((unsigned char*)pTempSubImage, iSubWidth);
                 PS2glCubeCopy32(pixels, 1, 0, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
-                pTempSubImage1 = (char*)PS2glCubeTranspose32((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeTransposeTo32((pTempSubImage1 = (char*)PS2glAllocator(iSubWidth * iSubWidth * 4)), (unsigned char*)pTempSubImage, iSubWidth);
                 PS2glLiberator(pTempSubImage);
                 PS2glCubeCopy32(pixels, 0, 2, (unsigned char*)pTempSubImage1, iSubWidth, iSubHeight);
                 PS2glLiberator(pTempSubImage1);
@@ -3653,7 +3697,7 @@ void PS2glComplanationCubeMap(unsigned char* pixels, tag_GLtexture_image* pTexIm
                 PS2glCubeFlipV16((unsigned char*)pTempSubImage, iSubWidth);
                 PS2glCubeFlipH16((unsigned char*)pTempSubImage, iSubWidth);
                 PS2glCubeCopy16(pixels, 1, 0, (unsigned char*)pTempSubImage, iSubWidth, iSubHeight);
-                pTempSubImage1 = (char*)PS2glCubeTranspose16((unsigned char*)pTempSubImage, iSubWidth);
+                PS2glCubeTransposeTo16((pTempSubImage1 = (char*)PS2glAllocator(iSubWidth * iSubWidth * 2)), (unsigned char*)pTempSubImage, iSubWidth);
                 PS2glLiberator(pTempSubImage);
                 PS2glCubeCopy16(pixels, 0, 2, (unsigned char*)pTempSubImage1, iSubWidth, iSubHeight);
                 PS2glLiberator(pTempSubImage1);
@@ -3743,6 +3787,7 @@ void PS2glComplanationCubeMap(unsigned char* pixels, tag_GLtexture_image* pTexIm
         }
         }
 }
+#pragma pop
 
 /* Set the MIPTBP1/2 base pointers and widths of mip levels 1-6. */
 inline void PS2glTexSetMipTBP(int iBpp, int w, int h, int addr)
@@ -5175,6 +5220,14 @@ inline void PS2glTexCopyLines(unsigned char* pSrc, unsigned char* pDst, int iOff
     }
 }
 
+/* Only the blue scale/bias goes through this helper: the inlined parameter
+ * copies give retail's FP register order (red f4, green f3, blue f2); using it
+ * for green as well, or for none, swaps them. */
+inline float PS2glScaleBias(float v, float s, float b)
+{
+    return 255.0f * (b + v * s);
+}
+
 void PS2glTexCopyImage(tag_GLtexture_image* pTexImage, unsigned char* pixels, int xOffset, int yOffset, int width, int height, int border, unsigned int format, unsigned int type)
 {
     int J;
@@ -5500,7 +5553,7 @@ scale_bias:
                     {
                         r = 255.0f * (g_PS2glContext.fRedBias + r * g_PS2glContext.fRedScale);
                         g = 255.0f * (g_PS2glContext.fGreenBias + g * g_PS2glContext.fGreenScale);
-                        b = 255.0f * (g_PS2glContext.fBlueBias + b * g_PS2glContext.fBlueScale);
+                        b = PS2glScaleBias(b, g_PS2glContext.fBlueScale, g_PS2glContext.fBlueBias);
                         pdata[0] = (unsigned char)((r < 0.0f) ? 0.0f : ((r > 255.0f) ? 255.0f : r));
                         pdata[1] = (unsigned char)((g < 0.0f) ? 0.0f : ((g > 255.0f) ? 255.0f : g));
                         pdata[2] = (unsigned char)((b < 0.0f) ? 0.0f : ((b > 255.0f) ? 255.0f : b));

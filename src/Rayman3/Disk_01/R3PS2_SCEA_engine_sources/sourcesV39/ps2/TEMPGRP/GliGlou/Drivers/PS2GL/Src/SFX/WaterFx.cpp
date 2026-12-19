@@ -2596,24 +2596,29 @@ inline int JR_bIsEqual(float a, float b)
     return (fabsf(a - b) < 1e-6f) ? 1 : 0;
 }
 
-/* R5900 accumulator forms MWCC cannot emit from C (mula.s, madd.s, msub.s). */
 inline float JR_xSqr2(float _x, float _y)
 {
-    float _r;
-    asm { mula.s _x, _x }
-    asm { madd.s _r, _y, _y }
-    return _r;
-}
-
-inline float JR_xDet2(float _a, float _b, float _c, float _d)
-{
-    float _r;
-    asm { mula.s _a, _b }
-    asm { msub.s _r, _c, _d }
-    return _r;
+    return _x * _x + _y * _y;
 }
 
 void JR_GetABCForInterpolation(float* p1, float* p2, float* p3, float* pInterpoledPoint, float* pABC);
+
+/* Interpolates the three vertex colours channel by channel with the
+   barycentric weights in pABC.  Retail inlines it (the whole colour lies on
+   one source line), and the pointer parameters give retail's colour * weight
+   mul.s operand order and colour load order. */
+inline unsigned int JR_ulInterpColor(unsigned int* pC1, unsigned int* pC2, unsigned int* pC3, float* pABC)
+{
+    return (((unsigned int)((float)((*pC1 & 0xFF000000) >> 24) * pABC[0] + (float)((*pC2 & 0xFF000000) >> 24) * pABC[1] + (float)((*pC3 & 0xFF000000) >> 24) * pABC[2]) & 0xFF) << 24)
+         | (((unsigned int)((float)((*pC1 & 0x00FF0000) >> 16) * pABC[0] + (float)((*pC2 & 0x00FF0000) >> 16) * pABC[1] + (float)((*pC3 & 0x00FF0000) >> 16) * pABC[2]) & 0xFF) << 16)
+         | (((unsigned int)((float)((*pC1 & 0x0000FF00) >> 8) * pABC[0] + (float)((*pC2 & 0x0000FF00) >> 8) * pABC[1] + (float)((*pC3 & 0x0000FF00) >> 8) * pABC[2]) & 0xFF) << 8)
+         | (((unsigned int)((float)((*pC1 & 0x000000FF) >> 0) * pABC[0] + (float)((*pC2 & 0x000000FF) >> 0) * pABC[1] + (float)((*pC3 & 0x000000FF) >> 0) * pABC[2]) & 0xFF) << 0);
+}
+
+inline float JR_xSub(float a, float b)
+{
+    return a - b;
+}
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\WaterFx.cpp lines 296–395 */
 /* addr: 0x002eb480  size: 1560 bytes */
@@ -2659,7 +2664,12 @@ void JR_GetABCForInterpolation(float* p1, float* p2, float* p3, float* pInterpol
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-unsigned int GetInterpolatedColor(float* param0, float (*pVOrg)[4], unsigned int* pCOrg, unsigned int NbVerticesOrg)
+/* Retail's FPR order follows MWCC's CSE numbering: a shared value takes its
+   number where its expression occurs the second time.  The repeated
+   expressions (NormalZ recomputing the C - B edge, the dead fX3/fY3
+   recomputation after the first test) put B, P, the C - B edge, C, A, 0.0f
+   and P - B in retail's order. */
+unsigned int GetInterpolatedColor(float* Pos, float (*pVOrg)[4], unsigned int* pCOrg, unsigned int NbVerticesOrg)
 {
     unsigned int i;
     float NormalZ;
@@ -2667,25 +2677,53 @@ unsigned int GetInterpolatedColor(float* param0, float (*pVOrg)[4], unsigned int
     unsigned int B;
     unsigned int C;
     float pABC[3];
+    float fX1;
+    float fY1;
+    float fX2;
+    float fY2;
+    float fX3;
+    float fY3;
+    float xA;
+    float yA;
+    float xB;
+    float yB;
+    float xC;
+    float yC;
+    float px;
+    float py;
 
     for (i = 2; i < NbVerticesOrg; i++)
     {
         if (pVOrg[i][3] == 1.0f)
         {
-            B = i - 1;
-            C = i - 2;
-            NormalZ = JR_xDet2(pVOrg[B][0] - pVOrg[i][0], pVOrg[C][1] - pVOrg[B][1], pVOrg[B][1] - pVOrg[i][1], pVOrg[C][0] - pVOrg[B][0]);
-            Normal2Z = JR_xDet2(pVOrg[B][0] - pVOrg[i][0], param0[1] - pVOrg[B][1], pVOrg[B][1] - pVOrg[i][1], param0[0] - pVOrg[B][0]);
+            B = i - 1; C = i - 2;
+            fX1 = pVOrg[B][0] - pVOrg[i][0];
+            fY1 = pVOrg[B][1] - pVOrg[i][1];
+            xB = pVOrg[B][0];
+            yB = pVOrg[B][1];
+            px = Pos[0];
+            py = Pos[1];
+            fX3 = JR_xSub(Pos[0], xB);
+            fY3 = JR_xSub(Pos[1], yB);
+            fX2 = pVOrg[C][0] - xB;
+            fY2 = pVOrg[C][1] - yB;
+            NormalZ = fX1 * (pVOrg[C][1] - yB) - fY1 * (pVOrg[C][0] - xB);
+            xC = pVOrg[C][0];
+            yC = pVOrg[C][1];
+            xA = pVOrg[i][0];
+            yA = pVOrg[i][1];
+            Normal2Z = fX1 * fY3 - fY1 * fX3;
             if ((NormalZ > 0.0f && Normal2Z >= 0.0f) || (NormalZ < 0.0f && Normal2Z <= 0.0f))
             {
-                Normal2Z = JR_xDet2(pVOrg[B][0] - param0[0], pVOrg[C][1] - pVOrg[B][1], pVOrg[B][1] - param0[1], pVOrg[C][0] - pVOrg[B][0]);
+                fX3 = JR_xSub(Pos[0], xB); fY3 = JR_xSub(Pos[1], yB);
+                fX1 = xB - px; fY1 = yB - py; Normal2Z = fX1 * fY2 - fY1 * fX2;
                 if ((NormalZ > 0.0f && Normal2Z >= 0.0f) || (NormalZ < 0.0f && Normal2Z <= 0.0f))
                 {
-                    Normal2Z = JR_xDet2(pVOrg[C][0] - param0[0], pVOrg[i][1] - pVOrg[C][1], pVOrg[C][1] - param0[1], pVOrg[i][0] - pVOrg[C][0]);
+                    Normal2Z = (xC - px) * (yA - yC) - (yC - py) * (xA - xC);
                     if ((NormalZ > 0.0f && Normal2Z >= 0.0f) || (NormalZ < 0.0f && Normal2Z <= 0.0f))
                     {
-                        JR_GetABCForInterpolation(pVOrg[i], pVOrg[B], pVOrg[C], param0, pABC);
-                        return (((unsigned int)((float)((pCOrg[i] & 0xFF000000) >> 24) * pABC[0] + (float)((pCOrg[B] & 0xFF000000) >> 24) * pABC[1] + (float)((pCOrg[C] & 0xFF000000) >> 24) * pABC[2]) & 0xFF) << 24) | (((unsigned int)((float)((pCOrg[i] & 0x00FF0000) >> 16) * pABC[0] + (float)((pCOrg[B] & 0x00FF0000) >> 16) * pABC[1] + (float)((pCOrg[C] & 0x00FF0000) >> 16) * pABC[2]) & 0xFF) << 16) | (((unsigned int)((float)((pCOrg[i] & 0x0000FF00) >> 8) * pABC[0] + (float)((pCOrg[B] & 0x0000FF00) >> 8) * pABC[1] + (float)((pCOrg[C] & 0x0000FF00) >> 8) * pABC[2]) & 0xFF) << 8) | ((unsigned int)((float)((pCOrg[i] & 0x000000FF) >> 0) * pABC[0] + (float)((pCOrg[B] & 0x000000FF) >> 0) * pABC[1] + (float)((pCOrg[C] & 0x000000FF) >> 0) * pABC[2]) & 0xFF);
+                        JR_GetABCForInterpolation(pVOrg[i], pVOrg[B], pVOrg[C], Pos, pABC);
+                        return JR_ulInterpColor(&pCOrg[i], &pCOrg[B], &pCOrg[C], pABC);
                     }
                 }
             }
@@ -2889,18 +2927,18 @@ void JR_GetABCForInterpolation(float* p1, float* p2, float* p3, float* pInterpol
     }
     else
     {
-        for (x = 0; x < 3 && JR_bIsEqual(K3[x], 0.0f); x++)
+        for (x = 0, y = 0; x < 3 && JR_bIsEqual(K3[x], 0.0f); x++)
             ;
         if (x != 3)
         {
-            for (y = 0; y < 3 && (JR_bIsEqual(K1[y], 0.0f) || y == x); y++)
+            for (; y < 3 && (JR_bIsEqual(K1[y], 0.0f) || y == x); y++)
                 ;
             if (y != 3)
             {
-                denom = JR_xDet2(K3[x], K1[y], K3[y], K1[x]);
+                denom = K3[x] * K1[y] - K3[y] * K1[x];
                 if (!JR_bIsEqual(denom, 0.0f))
                 {
-                    pABC[2] = JR_xDet2(K3[y], K2[x], K3[x], K2[y]) / denom;
+                    pABC[2] = (K3[y] * K2[x] - K3[x] * K2[y]) / denom;
                     pABC[1] = (pABC[2] * K1[x] + K2[x]) / K3[x];
                     pABC[0] = 1.0f - pABC[1] - pABC[2];
                     return;
@@ -2908,10 +2946,10 @@ void JR_GetABCForInterpolation(float* p1, float* p2, float* p3, float* pInterpol
                 y++;
                 if (y != 3)
                 {
-                    denom = JR_xDet2(K3[x], K1[y], K3[y], K1[x]);
+                    denom = K3[x] * K1[y] - K3[y] * K1[x];
                     if (!JR_bIsEqual(denom, 0.0f))
                     {
-                        pABC[2] = JR_xDet2(K3[y], K2[x], K3[x], K2[y]) / denom;
+                        pABC[2] = (K3[y] * K2[x] - K3[x] * K2[y]) / denom;
                         pABC[1] = (pABC[2] * K1[x] + K2[x]) / K3[x];
                         pABC[0] = 1.0f - pABC[1] - pABC[2];
                         return;
@@ -2920,30 +2958,30 @@ void JR_GetABCForInterpolation(float* p1, float* p2, float* p3, float* pInterpol
             }
         }
 
-        for (x = 0; x < 3 && JR_bIsEqual(K1[x], 0.0f); x++)
+        for (x = 0, y = 0; y < 3 && JR_bIsEqual(K1[y], 0.0f); y++)
             ;
-        if (x != 3)
+        if (y != 3)
         {
-            for (y = 0; y < 3 && (JR_bIsEqual(K3[y], 0.0f) || y == x); y++)
+            for (; x < 3 && (JR_bIsEqual(K3[x], 0.0f) || y == x); x++)
                 ;
-            if (y != 3)
+            if (x != 3)
             {
-                denom = JR_xDet2(K3[y], K1[x], K3[x], K1[y]);
+                denom = K3[x] * K1[y] - K3[y] * K1[x];
                 if (!JR_bIsEqual(denom, 0.0f))
                 {
-                    pABC[2] = JR_xDet2(K3[x], K2[y], K3[y], K2[x]) / denom;
-                    pABC[1] = (pABC[2] * K1[y] + K2[y]) / K3[y];
+                    pABC[2] = (K3[y] * K2[x] - K3[x] * K2[y]) / denom;
+                    pABC[1] = (pABC[2] * K1[x] + K2[x]) / K3[x];
                     pABC[0] = 1.0f - pABC[1] - pABC[2];
                     return;
                 }
-                y++;
-                if (y != 3)
+                x++;
+                if (x != 3)
                 {
-                    denom = JR_xDet2(K3[y], K1[x], K3[x], K1[y]);
+                    denom = K3[x] * K1[y] - K3[y] * K1[x];
                     if (!JR_bIsEqual(denom, 0.0f))
                     {
-                        pABC[2] = JR_xDet2(K3[x], K2[y], K3[y], K2[x]) / denom;
-                        pABC[1] = (pABC[2] * K1[y] + K2[y]) / K3[y];
+                        pABC[2] = (K3[y] * K2[x] - K3[x] * K2[y]) / denom;
+                        pABC[1] = (pABC[2] * K1[x] + K2[x]) / K3[x];
                         pABC[0] = 1.0f - pABC[1] - pABC[2];
                         return;
                     }
@@ -2953,6 +2991,7 @@ void JR_GetABCForInterpolation(float* p1, float* p2, float* p3, float* pInterpol
         pABC[0] = 1.0f;
         pABC[1] = 0.0f;
         pABC[2] = 0.0f;
+        return;
     }
 }
 

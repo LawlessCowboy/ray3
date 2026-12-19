@@ -4509,13 +4509,18 @@ tdstNodeInterpret_* fn_p_stSetSOLCoordinates_SOLParam(HIE_tdstSuperObject_* p_Su
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline unsigned int SA_ulBool(long l)
+{
+    return l ? 1 : 0;
+}
+
 tdstNodeInterpret_* fn_p_stSubAnimProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     tdeProcedureId_ eProcedureId;
     tdstGetSetParam_ stParam;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
     unsigned int ulSubAnimNumber;
-    unsigned int ulBitNumber;
+    unsigned int ulFlag;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -4525,41 +4530,41 @@ tdstNodeInterpret_* fn_p_stSubAnimProc(HIE_tdstSuperObject_* p_SuperObjPerso, td
     {
     case 0x226:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        ulBitNumber = stParam.uParam.lValue ? 1 : 0;
+        ulFlag = SA_ulBool(stParam.uParam.lValue);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, (unsigned char)ulBitNumber, stParam.uParam.ulValue, 0, 0.0f);
-        break;
+        fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, (unsigned char)ulFlag, stParam.uParam.ulValue, 0, 0.0f);
+        return p_stTree;
     case 0x228:
     {
         unsigned int ulLoopNb;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        ulBitNumber = stParam.uParam.lValue ? 1 : 0;
+        ulFlag = SA_ulBool(stParam.uParam.lValue);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ulLoopNb = stParam.uParam.ulValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, (unsigned char)ulBitNumber, ulLoopNb, (unsigned char)stParam.uParam.lValue, 0.0f);
+        fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, (unsigned char)ulFlag, ulLoopNb, (unsigned char)stParam.uParam.lValue, 0.0f);
         return p_stTree;
     }
     case 0x227:
     {
         unsigned int ulLoopNb;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        ulBitNumber = stParam.uParam.lValue ? 1 : 0;
+        ulFlag = SA_ulBool(stParam.uParam.lValue);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ulLoopNb = stParam.uParam.ulValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, (unsigned char)ulBitNumber, ulLoopNb, 0, stParam.uParam.xValue);
+        fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, (unsigned char)ulFlag, ulLoopNb, 0, stParam.uParam.xValue);
         return p_stTree;
     }
     case 0x229:
     {
         unsigned int ulLoopNb;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        ulBitNumber = stParam.uParam.lValue ? 1 : 0;
+        ulFlag = SA_ulBool(stParam.uParam.lValue);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ulLoopNb = stParam.uParam.ulValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, (unsigned char)ulBitNumber, ulLoopNb, 3, stParam.uParam.xValue);
+        fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, (unsigned char)ulFlag, ulLoopNb, 3, stParam.uParam.xValue);
         return p_stTree;
     }
     case 0x22a:
@@ -4569,11 +4574,14 @@ tdstNodeInterpret_* fn_p_stSubAnimProc(HIE_tdstSuperObject_* p_SuperObjPerso, td
         fn_vStopSubAnimationAtEnd(hNewSuperObjPerso, ulSubAnimNumber);
         return p_stTree;
     case 0x22b:
+    {
+        unsigned int ulBitNumber;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ulBitNumber = stParam.uParam.ulValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         fn_vSetCustombitSubAnim(hNewSuperObjPerso, ulSubAnimNumber, ulBitNumber, stParam.uParam.lValue);
-        return p_stTree;
+        break;
+    }
     default:
         fn_vOnAIErm_M_UpdateLastError(39, 0);
         break;

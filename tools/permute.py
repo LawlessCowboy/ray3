@@ -447,6 +447,13 @@ def expand_quoted_includes(text: str, search_dirs: list[Path], seen: set[Path] |
     return INCLUDE_RE.sub(replace, text)
 
 
+def ast_function_name(name: str) -> str:
+    """Name upstream looks up in base.c's AST: a C++ free function's plain
+    spelling (`Bar` for `Bar__Fi`); anything else keeps its symbol name."""
+    spelled = demangle(name)
+    return spelled if spelled and '::' not in spelled else name
+
+
 def prepare(entry: dict) -> Path:
     source_path = ROOT / entry['source']
     source = source_path.read_text(encoding='utf-8', errors='replace')
@@ -507,7 +514,7 @@ def prepare(entry: dict) -> Path:
     # Without '-m mips:5900' objdump prints the R5900 ld/sd/lq/sq words as
     # '.word', and upstream's scorer then ignores register differences in them.
     (job / 'settings.toml').write_text(
-        f'func_name = "{entry["name"]}"\ncompiler_type = "mwcc"\n'
+        f'func_name = "{ast_function_name(entry["name"])}"\ncompiler_type = "mwcc"\n'
         'objdump_command = "mipsel-linux-gnu-objdump -dr -m mips:5900"\n', encoding='utf-8')
     (job / 'README.md').write_text(
         '# Rayman relocation-aware permuter job\n\n'
