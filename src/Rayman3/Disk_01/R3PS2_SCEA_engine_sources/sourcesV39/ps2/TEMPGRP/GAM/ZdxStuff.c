@@ -2298,7 +2298,7 @@ COL_tdstCollideObject_* fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneTyp
             {
                 hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(_ucZoneType, fn_uwGetIndexFromZdxIndexList(p_stZdxIndex), _hCharacter);
                 if (hGeoObj && xIndex < 10)
-                    ((int*)(int)a10_hTable)[xIndex++] = (int)hGeoObj;
+                    a10_hTable[xIndex++] = (int)hGeoObj;
             }
         }
     }
@@ -2317,7 +2317,7 @@ COL_tdstCollideObject_* fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneTyp
             {
                 hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(_ucZoneType, xI, _hCharacter);
                 if (hGeoObj && xIndex < 10)
-                    ((int*)(int)a10_hTable)[xIndex++] = (int)hGeoObj;
+                    a10_hTable[xIndex++] = (int)hGeoObj;
             }
             xI++;
             if (p_stZdxIndex && uwCurrentIndexInActivation < xI)

@@ -91,3 +91,17 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Dri
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoMem.c
 # PLD/pld_call.c (user-approved 2026-12-16): fn_v_Transition_CorrectTextureChannelTable matches only under unfold (inline PLD_vSetTextureChannel helper); all other recorded matches in the file re-checked.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_call.c
+# GEO/GEO_Ed/GeoBdvEd.c (user-approved 2026-12-17): GEO_fn_vAddObjectToSphere matches only under unfold; other recorded matches in the file re-checked.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GEO_Ed/GeoBdvEd.c
+# mat/matsprot.c (user-approved 2026-12-17): ISI_hComputeBlendRLI matches only under unfold; other recorded matches in the file re-checked. Unfold takes precedence over the 3.0.3 list entry.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/mat/matsprot.c
+# GliGlou/Drivers/PS2GL/Src/SFX/WaterFx.cpp (user-approved 2026-12-17): Process__9C_WaterFxFv matches only under unfold; other recorded matches in the file re-checked. Unfold takes precedence over the 3.0.3 list entry.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SFX/WaterFx.cpp
+# PCS/Specif/PhysColl.c (user-approved 2026-12-17): MOR_fn_xPrepareMorph matches only under unfold; other recorded matches in the file re-checked.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PCS/Specif/PhysColl.c
+# AI/AIGame/ProcRay2.cxx (user-approved 2026-12-17): fn_p_stSOLEdit matches only under unfold; other recorded matches in the file re-checked. Unfold takes precedence over the 3.0.3 list entry.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/ProcRay2.cxx
+# u_drawSpriteGen.c: GLI_vSendEITToSpriteGeneratorNewSimple needs retail addiu r,r,0 in the inlined GLI_pGetFastSpriteGenBuffer; all 9 other recorded matches rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSpriteGen.c
+# u_drawSprites.c (user-approved 2026-12-19): GLI_vDrawIndexedSprite matches only under unfold (retail's unfolded array offsets, addiu a3,a3,4 / t1,t1,8); all other recorded matches in the file rechecked under this compiler, none lost. Unfold takes precedence over the 3.0.3 list entry.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSprites.c

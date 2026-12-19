@@ -1511,7 +1511,7 @@ static inline void GLI_vDrawObjectDynamicShadow(int p_stObj)
     asm { madd.s _result, _z, _z }
 
 void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stSource);
-void MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0(void* _p_stDest, void* _p_stMatrix, void* _p_stVector, short _sNbVertex);
+void MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0(void* _p_stDest, void* _p_stMatrix, MTH3D_tdstVector_* _p_stVector, long _sNbVertex);
 void GLI_vAddShadowVolumeDisplayList(unsigned int _ulFront, unsigned int _ulBack, float* _p_stMatrix);
 void GLI_vStartDrawingShadowVolume(void);
 void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_* _p_stEIT, int _unused, GEO_tdstGeometricObject_* _p_stObj);
@@ -1945,17 +1945,41 @@ void GLI_vClearShadowVolumes(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline float MTH_M_xSqrt(float _xA)
+{
+    float _xResult;
+    asm { sqrt.s _xResult, _xA }
+    return _xResult;
+}
+inline float MTH3D_M_xSqr3(float xX, float xY, float xZ)
+{
+    float xSqr;
+    asm { mula.s xX, xX }
+    asm { madda.s xY, xY }
+    asm { madd.s xSqr, xZ, xZ }
+    return xSqr;
+}
+#define MTH3D_M_vNormalizeVector(VectDest, VectA) \
+    { \
+        register float xNorm; \
+        xNorm = MTH_M_xSqrt(MTH3D_M_xSqr3((VectDest)->xX, (VectDest)->xY, (VectDest)->xZ)); \
+        if (xNorm != 0.0f) \
+        { \
+            xNorm = 1.0f / xNorm; \
+            (VectDest)->xX = xNorm * (VectDest)->xX; \
+            (VectDest)->xY = xNorm * (VectDest)->xY; \
+            (VectDest)->xZ = xNorm * (VectDest)->xZ; \
+        } \
+    }
+#define MTH3D_M_vMulScalarVector(_d, _s, _a) { (_d)->xX = (_s) * (_a)->xX; (_d)->xY = (_s) * (_a)->xY; (_d)->xZ = (_s) * (_a)->xZ; }
+
+#pragma push
+#pragma optimization_level 4
 void GLI_vDrawDynamicShadow(void)
 {
     short xElementCounter;
     unsigned int FirstPointOfShadowFront;
     unsigned int FirstPointOfShadowBack;
-    float xLightZ;
-    float xLightY;
-    float xLightX;
-    float xInv;
-    float xNorm;
-    float xSqr;
     unsigned int ulCount;
     int bOk;
 
@@ -1978,42 +2002,24 @@ void GLI_vDrawDynamicShadow(void)
     GLI_gs_stShadowLightDirectionWorld.xX = 0.0f;
     GLI_gs_stShadowLightDirectionWorld.xY = 0.0f;
     GLI_gs_stShadowLightDirectionWorld.xZ = -1.0f;
-    xLightY = GLI_gs_stShadowLightDirectionWorld.xY;
-    xLightZ = -1.0f;
-    xLightX = GLI_gs_stShadowLightDirectionWorld.xX;
-    MTH_SQR3_TO(xSqr, xLightX, xLightY, xLightZ);
-    MTH_SQRT_TO(xNorm, xSqr);
-    if (xNorm != 0.0f)
-    {
-        xInv = 1.0f / xNorm;
-        GLI_gs_stShadowLightDirectionWorld.xX = xInv * xLightX;
-        GLI_gs_stShadowLightDirectionWorld.xY = xInv * xLightY;
-        GLI_gs_stShadowLightDirectionWorld.xZ = xInv * xLightZ;
-    }
+    MTH3D_M_vNormalizeVector(&GLI_gs_stShadowLightDirectionWorld, &GLI_gs_stShadowLightDirectionWorld);
     MAT_fn_vApplyOnVector(&GLI_gs_stShadowLightDirectionObjN, (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CameraMatrix, &GLI_gs_stShadowLightDirectionWorld);
+    GLI_gs_stShadowLightDirectionObj[0] = GLI_gs_stShadowLightDirectionObjN.xX;
+    GLI_gs_stShadowLightDirectionObj[1] = GLI_gs_stShadowLightDirectionObjN.xY;
+    GLI_gs_stShadowLightDirectionObj[2] = GLI_gs_stShadowLightDirectionObjN.xZ;
     GLI_gs_stShadowLightDirectionObj[3] = 0.0f;
     GLI_g_fDynShadowLenght = 20.0f;
+    GLI_gs_stShadowLightDirectionObjMulHigh[0] = GLI_gs_stShadowLightDirectionObj[0] * GLI_g_fDynShadowLenght;
+    GLI_gs_stShadowLightDirectionObjMulHigh[1] = GLI_gs_stShadowLightDirectionObj[1] * GLI_g_fDynShadowLenght;
+    GLI_gs_stShadowLightDirectionObjMulHigh[2] = GLI_gs_stShadowLightDirectionObj[2] * GLI_g_fDynShadowLenght;
+    GLI_gs_stShadowLightDirectionObjMulHigh[3] = GLI_gs_stShadowLightDirectionObj[3] * GLI_g_fDynShadowLenght;
     GLI_gs_stShadowLightDirectionObjMulLow[0] = 0.0f;
     GLI_gs_stShadowLightDirectionObjMulLow[1] = 0.0f;
     GLI_gs_stShadowLightDirectionObjMulLow[2] = 0.0f;
     GLI_gs_stShadowLightDirectionObjMulLow[3] = 0.0f;
-    GLI_gs_stShadowLightDirectionObj[0] = GLI_gs_stShadowLightDirectionObjN.xX;
-    GLI_gs_stShadowLightDirectionObj[1] = GLI_gs_stShadowLightDirectionObjN.xY;
-    GLI_gs_stShadowLightDirectionObj[2] = GLI_gs_stShadowLightDirectionObjN.xZ;
-    GLI_gs_stShadowLightDirectionObjF.xX = 20.0f * GLI_gs_stShadowLightDirectionObjN.xX;
-    GLI_gs_stShadowLightDirectionObjMulHigh[3] = 20.0f * GLI_gs_stShadowLightDirectionObj[3];
-    GLI_gs_stShadowLightDirectionObjMulHigh[0] = 20.0f * GLI_gs_stShadowLightDirectionObj[0];
-    GLI_gs_stShadowLightDirectionObjMulHigh[1] = 20.0f * GLI_gs_stShadowLightDirectionObj[1];
-    GLI_gs_stShadowLightDirectionObjMulHigh[2] = 20.0f * GLI_gs_stShadowLightDirectionObj[2];
-    GLI_gs_stShadowLightDirectionObjN.xX = 0.5f * GLI_gs_stShadowLightDirectionObjN.xX;
-    GLI_gs_stShadowLightDirectionObjF.xY = 20.0f * GLI_gs_stShadowLightDirectionObjN.xY;
-    GLI_gs_stShadowLightDirectionObjF.xZ = 20.0f * GLI_gs_stShadowLightDirectionObjN.xZ;
-    GLI_gs_stShadowLightDirectionObjN.xY = 0.5f * GLI_gs_stShadowLightDirectionObjN.xY;
-    GLI_gs_stShadowLightDirectionObjN.xZ = 0.5f * GLI_gs_stShadowLightDirectionObjN.xZ;
-    {
-        short sNb = ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbPoints;
-        MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0((void*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint, (void*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix, ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfPoints, sNb);
-    }
+    MTH3D_M_vMulScalarVector(&GLI_gs_stShadowLightDirectionObjF, GLI_g_fDynShadowLenght, &GLI_gs_stShadowLightDirectionObjN);
+    MTH3D_M_vMulScalarVector(&GLI_gs_stShadowLightDirectionObjN, 0.5f, &GLI_gs_stShadowLightDirectionObjN);
+    MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0((void*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint, (void*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix, ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfPoints, ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbPoints);
     GLI_g_EndOfCone[0] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_0.xX + GLI_gs_stShadowLightDirectionObjMulHigh[0];
     GLI_g_EndOfCone[1] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_1.xY + GLI_gs_stShadowLightDirectionObjMulHigh[1];
     GLI_g_EndOfCone[2] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_2.xZ + GLI_gs_stShadowLightDirectionObjMulHigh[2];
@@ -2044,6 +2050,7 @@ void GLI_vDrawDynamicShadow(void)
         GLI_vAddShadowVolumeDisplayList(FirstPointOfShadowFront, GLI_g_GlobalShadowNextPointFront, GLI_a16_fTempWorldMatrix);
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\ModifierVol.c lines 869–871 */
 /* addr: 0x002b2790  size: 196 bytes */
@@ -2066,23 +2073,6 @@ static inline void GLI_vLoadVF10(float* p)
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
 asm { lqc2 $vf10, 0x0(p) }
-asm { .set reorder }
-}
-
-static inline void GLI_vAddEdgeLow(float* pA, float* pB, float* pLow, float* pDst)
-{
-    /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm
-    {
-        lqc2 $vf1, 0x0(pA)
-        lqc2 $vf2, 0x0(pB)
-        lqc2 $vf3, 0x0(pLow)
-        vadd.xyzw $vf4, $vf1, $vf3
-        vadd.xyzw $vf5, $vf2, $vf3
-        sqc2 $vf4, 0x0(pDst)
-        sqc2 $vf5, 0x10(pDst)
-    }
 asm { .set reorder }
 }
 
@@ -2284,6 +2274,17 @@ asm { .set reorder }
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Keeps the array base as the left operand of the uncached address sum
+ * (retail adds into the base's register). */
+static inline int GLI_lAdd(int a, int b)
+{
+    return a + b;
+}
+
+/* Retail register colouring (ADC s6, Local...Back s3, Local...Front s5)
+ * needs size optimisation for this function. */
+#pragma push
+#pragma optimize_for_size on
 void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_* p_stEIT, int lUnused, GEO_tdstGeometricObject_* p_stObj)
 {
     unsigned int ulFaceCpt;
@@ -2302,13 +2303,13 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
     float a4_stVecTable[6][4];
     GEO_tdstDoubledIndexDWORD_* p_stEdges;
     GEO_tdstDoubledIndexDWORD_* p_ObjEdges;
+    unsigned int NbEdgesLoop;
     GLI_tdstAligned3DVector_* pTurnedPoints;
     float (*pFront)[4];
     float (*pBack)[4];
     unsigned int Local_GlobalShadowNextPointFront;
     unsigned int Local_GlobalShadowNextPointBack;
     unsigned int ADC;
-    unsigned int NbEdgesLoop;
     unsigned short* p_stPointIndex;
     unsigned int* p_stPointIndexDW;
     int retval;
@@ -2317,10 +2318,10 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
     float Local_GLI_gs_stShadowLightDirectionObjMulLow[4];
     float Local_GLI_g_EndOfCone[4];
 
-    pFront = (float (*)[4])((GLI_g_CurrentShadowVertexArrayFront + GLI_g_GlobalShadowNextPointFront * 16) | 0x30000000);
-    pBack = (float (*)[4])((GLI_g_CurrentShadowVertexArrayBack + GLI_g_GlobalShadowNextPointBack * 16) | 0x30000000);
     Local_GlobalShadowNextPointFront = GLI_g_GlobalShadowNextPointFront;
+    pFront = (float (*)[4])(GLI_lAdd(GLI_g_CurrentShadowVertexArrayFront, GLI_g_GlobalShadowNextPointFront * 16) | 0x30000000);
     Local_GlobalShadowNextPointBack = GLI_g_GlobalShadowNextPointBack;
+    pBack = (float (*)[4])(GLI_lAdd(GLI_g_CurrentShadowVertexArrayBack, GLI_g_GlobalShadowNextPointBack * 16) | 0x30000000);
 
     ADC = 0x8000;
 
@@ -2415,20 +2416,19 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
             addi pBack, pBack, 0x30
             addi Local_GlobalShadowNextPointBack, Local_GlobalShadowNextPointBack, 3
         lEnd:
+            bnez retval, lNextFace
             .set reorder
         }
 
-        if (retval == 0)
-        {
-            xIndexE1 = p_stPointIndexDW[0];
-            xIndexE2 = p_stPointIndexDW[1];
-            xIndexE3 = p_stPointIndexDW[2];
+        xIndexE1 = p_stPointIndexDW[0];
+        xIndexE2 = p_stPointIndexDW[1];
+        xIndexE3 = p_stPointIndexDW[2];
 
-            if (p_ObjEdges[xIndexE1].a2_xIndex[0] != xIndexA) p_cEdgeListFlags[xIndexE1]--; else p_cEdgeListFlags[xIndexE1]++;
-            if (p_ObjEdges[xIndexE2].a2_xIndex[0] != xIndexB) p_cEdgeListFlags[xIndexE2]--; else p_cEdgeListFlags[xIndexE2]++;
-            if (p_ObjEdges[xIndexE3].a2_xIndex[0] != xIndexC) p_cEdgeListFlags[xIndexE3]--; else p_cEdgeListFlags[xIndexE3]++;
-        }
+        if (p_ObjEdges[xIndexE1].a2_xIndex[0] != xIndexA) p_cEdgeListFlags[xIndexE1]--; else p_cEdgeListFlags[xIndexE1]++;
+        if (p_ObjEdges[xIndexE2].a2_xIndex[0] != xIndexB) p_cEdgeListFlags[xIndexE2]--; else p_cEdgeListFlags[xIndexE2]++;
+        if (p_ObjEdges[xIndexE3].a2_xIndex[0] != xIndexC) p_cEdgeListFlags[xIndexE3]--; else p_cEdgeListFlags[xIndexE3]++;
 
+    lNextFace:
         p_stPointIndex += 3;
         p_stPointIndexDW += 3;
         ulFaceCpt--;
@@ -2445,36 +2445,52 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
 
     p_xEdgeListMustDraw = p_cEdgeListDirection + NbEdgesLoop;
 
-    if (NbEdgesLoop) do
+    p_stEdges = p_ObjEdges;
+    ulFaceCpt = NbEdgesLoop;
+    if (ulFaceCpt) do
     {
-        cValue = *p_xEdgeListMustDraw;
-        if (cValue)
+        if (*p_xEdgeListMustDraw)
         {
+            cValue = *p_xEdgeListMustDraw;
             if (cValue < 0)
             {
-                pPointA = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[0]];
-                pPointB = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[1]];
+                pPointA = (float (*)[4])&pTurnedPoints[p_stEdges->a2_xIndex[0]];
+                pPointB = (float (*)[4])&pTurnedPoints[p_stEdges->a2_xIndex[1]];
                 cValue = -cValue;
             }
             else
             {
-                pPointA = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[1]];
-                pPointB = (float (*)[4])&pTurnedPoints[p_ObjEdges->a2_xIndex[0]];
+                pPointA = (float (*)[4])&pTurnedPoints[p_stEdges->a2_xIndex[1]];
+                pPointB = (float (*)[4])&pTurnedPoints[p_stEdges->a2_xIndex[0]];
             }
 
-            GLI_vAddEdgeLow((float*)pPointA, (float*)pPointB, Local_GLI_gs_stShadowLightDirectionObjMulLow, (float*)a4_stVecTable);
+            {
+                float* pDst = (float*)a4_stVecTable; float* pLow = Local_GLI_gs_stShadowLightDirectionObjMulLow;
+                asm
+                {
+                    .set noreorder
+                    lqc2 $vf1, 0x0(pPointA)
+                    lqc2 $vf2, 0x0(pPointB)
+                    lqc2 $vf3, 0x0(pLow)
+                    vadd.xyzw $vf4, $vf1, $vf3
+                    vadd.xyzw $vf5, $vf2, $vf3
+                    sqc2 $vf4, 0x0(pDst)
+                    sqc2 $vf5, 0x10(pDst)
+                    .set reorder
+                }
+            }
 
-            p_stEdges = (GEO_tdstDoubledIndexDWORD_*)a4_stVecTable[1];
+            {
+            float* pE = a4_stVecTable[1]; float* pCone = Local_GLI_g_EndOfCone;
             pPointB = &a4_stVecTable[0];
-            pPointC = (float (*)[4])Local_GLI_g_EndOfCone;
 
             asm
             {
                 .set noreorder
                 mtc1 $zero, $f1
-                lqc2 $vf1, 0x0(p_stEdges)
+                lqc2 $vf1, 0x0(pE)
                 lqc2 $vf2, 0x0(pPointB)
-                lqc2 $vf3, 0x0(pPointC)
+                lqc2 $vf3, 0x0(pCone)
 
                 vsub.xyzw $vf4, $vf2, $vf1
                 vsub.xyzw $vf5, $vf3, $vf2
@@ -2522,14 +2538,16 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
                 nop
                 .set reorder
             }
+            }
         }
         p_xEdgeListMustDraw++;
-        p_ObjEdges++;
-    } while (--NbEdgesLoop);
+        p_stEdges++;
+    } while (--ulFaceCpt);
 
     GLI_g_GlobalShadowNextPointFront = Local_GlobalShadowNextPointFront;
     GLI_g_GlobalShadowNextPointBack = Local_GlobalShadowNextPointBack;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\ModifierVol.c lines 22–53 */
 /* addr: 0x002b2260  size: 224 bytes */

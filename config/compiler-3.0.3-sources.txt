@@ -241,8 +241,6 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/mat/matsp.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/Interpol/a3x_intn.c
 # GAM/GameEng.c: +fn_vToggleCinemascope (store scheduling) on the patched build, and fn_vEngine reaches retail's size; none of its 11 recorded matches lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameEng.c
-# u_drawSpriteGen.c: +J_Draw3DSpriteGenList (with the local GLI_vTransformToGLMatrix resolved by retail call target), inline float-to-unsigned in J_New_DrawSpriteGenList; none of its 3 recorded matches lost.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSpriteGen.c
 # SCT/Sector.c: +SCT_fn_vTestChangeSectorWithHistory (3.0.1 keeps a different schedule), and
 # SCT_fn_vGetSymMatrixOfCameraInMirror reaches EQUIVALENT only here: 3.0.3 folds &v.xX of an
 # int-copied stack vector while keeping &v.xY/&v.xZ in registers, as retail does. All 21
@@ -287,8 +285,6 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/C
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SendMat.c
 # playevts.c: +1 (fn_vPlayLastEventsBeforeRestart; 3.0.1 swaps andi/move at +0x5c), 0 lost (all 9 functions probed).
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/playevts.c
-# DNMCame.c: +1 (DNM_p_stDynamicsCameraMechanics; 3.0.1 CSEs &stPosition with the copy base), 0 lost (all 10 functions probed).
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/DNMCame.c
 # Picture.cpp: +1 (GLI_vUncompress_256x256_Screenshot; 3.0.1 calls fptoui where retail inlines the float->unsigned conversion), 0 lost (all recorded matches probed).
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Picture.cpp
 # DNMMTH.c: +1 (MTH_p_stRotationMulVector; 3.0.1 materialises stack addresses for int-word vector copies), 0 lost (all 3 functions probed).
@@ -341,3 +337,21 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SHW/ShadDra
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/Demos.c
 # GAM/GameMenu2D/PS2Menu2D.c: +1 (InitPS2Menu2DTextures 300/300 only under 3.0.3-pad7b: 3.0.3 splits the large negative store offset as lui at,0xfffc / sw -0x420(at), 3.0.1 computes the whole constant); all 7 other recorded matches kept.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/PS2Menu2D.c
+# PO/Specif/PhObjs.c: PIC_bIntersectSegmentWithCollideObject matches (520/520) only under 3.0.3 (3.0.1: 74 words off, VU0 helper's temp vector addressed through registers); PO_fn_hGetCollideSet still matches.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PO/Specif/PhObjs.c
+# fmn/sceecd.c: ReadDirInCache matches (512/512) only under 3.0.3 (3.0.1 stores g_NbSectRead and spindlctrl in the wrong order); SearchSectorCache and CD_SetCallBack still match, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/fmn/sceecd.c
+# GAM/GameMain.c: fn_vTreatCharactersInSector matches (1040/1040) only under 3.0.3 (3.0.1: 1044/1040, one nop-vs-branch row at +0x274); it is the file's only function.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMain.c
+# u_NewSprites.c: GLI_vDisplayBigBossLifeBars matches (2648/2648) only under 3.0.3 (3.0.1 calls fptoui for the (unsigned int)CenterIcon conversion where retail converts inline); the 4 other recorded matches still match under 3.0.3-pad7b.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_NewSprites.c
+# GAM/specif/GameDisp.cxx: GAM_MultiVP_fn_bWriteFrameToViewPort matches (804/804) under the 3.0.3 family only (3.0.1: 836/804, schedules the mtbpc zero asm helper differently); it is the unit's only function, so the move loses no recorded match.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/GameDisp.cxx
+# AI/AIGame/CAM_Base.c: CAM_fn_vConstraintMoveAfterVisFailure matches (804/804) only under the 3.0.3 family (3.0.1: 808/804, one unfilled bc1t delay-slot nop at +0x168); the file's other recorded matches were rechecked under this compiler.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Base.c
+# GEO/GEO_Ed/GeoObjEd.c: GEO_vTurnLookAt matches (1332/1332) only under the 3.0.3 family (3.0.1: 1340/1332, addiu addresses for the stack-vector word copy where retail folds the offsets); the file's four other recorded matches were rechecked under this compiler.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GEO_Ed/GeoObjEd.c
+# GeoObj2.c: GEO_xComputeObjectNormals matches under pad7b (no loss: GEO_vComputeObjectParallelBox still matches)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoObj2.c
+# SCT/Sectdraw.c: +SCT_fn_vSendSectorWhereIAmToViewport (3.0.1 adds hazard nops before jal and drops the loop-head alignment nop); the 5 recorded matches rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectdraw.c

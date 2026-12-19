@@ -1174,203 +1174,186 @@ void IPT_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+static inline int IPT_fn_lNotJoyDirections(stDevice* hDevice)
+{
+    return ~((IPT_tdstJoystickState_*)hDevice->m_p_stState)->sDirections;
+}
+
 void IPT_fn_vActualizeHistoric(void)
 {
-    IPT_tdstHistoricElement_ hHistoricElement;
-    IPT_tdstHistoricElement_* hElement;
-    unsigned short uwNewDirections;
-    unsigned short uwJustReleasedDirections;
-    stDevice* hPad;
-    stDevice* hKeyboard;
-    int lFound;
-    volatile unsigned int* pulButtonFlag;
+    int i, j;
     int lPadNumber;
-    int j;
-    int i;
-    IPT_tdstDevice_* pDevice;
-    int lCount;
-    unsigned int ulButtonFlag;
+    int lFound = 0;
+    stDevice* hKeyboard;
+    stDevice* hPad;
+    unsigned short uwJustReleasedDirections;
+    unsigned short uwNewDirections;
+    IPT_tdstHistoricElement_ hHistoricElement;
 
-    lFound = 0;
     hHistoricElement.bf2State = 2;
-    hKeyboard = IPT_g_hInputStructure.a_stDevice[1].hDeviceHandle;
 
+    hKeyboard = IPT_g_hInputStructure.a_stDevice[1].hDeviceHandle;
     for (i = 0; IPT_g_hScriptKeyValue[i].swKeyValue != -1; i++)
     {
-        if ((hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] != 0) && (hKeyboard->m_p_stState->aKeyState[(1 - hKeyboard->m_p_stState->sCurrentRow) * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] == 0))
+        if (hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] != 0 && hKeyboard->m_p_stState->aKeyState[(1 - hKeyboard->m_p_stState->sCurrentRow) * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] == 0)
         {
             lFound = 1;
             hHistoricElement.bf2State = 2;
             hHistoricElement.bf6DeviceType = 1;
             if (IPT_g_hInputStructure.ucKeyboardType == 1)
-            {
                 hHistoricElement.swDeviceValue = IPT_g_hScriptKeyValue[i].swKeyValue;
-            }
             else
-            {
                 hHistoricElement.swDeviceValue = IPT_fn_swConvertAZERTYtoQWERTY(IPT_g_hScriptKeyValue[i].swKeyValue);
-            }
             hHistoricElement.ucCounter = 0;
             IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] = 0;
         }
-        else if ((hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] == 0) && (hKeyboard->m_p_stState->aKeyState[(1 - hKeyboard->m_p_stState->sCurrentRow) * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] != 0))
-        {
+        else if (hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] == 0 && hKeyboard->m_p_stState->aKeyState[(1 - hKeyboard->m_p_stState->sCurrentRow) * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] != 0)
             IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] = 0;
-        }
-        lCount = IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] + 1; if (lCount >= 0x100) { lCount = 0xFF; } IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] = (unsigned char)lCount;
+        IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] =
+            min(255, IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] + 1);
     }
 
-    if ((lFound == 0) && (IPT_g_hInputStructure.ucOnePadActivate == 2))
+    if (!lFound && IPT_g_hInputStructure.ucOnePadActivate == 2)
     {
-        for (lPadNumber = 2; lPadNumber < 0x12; lPadNumber++)
+        for (i = 2; !lFound && i < 0x12; i++)
         {
-            if (IPT_g_hInputStructure.a_stDevice[lPadNumber].ucValideAndActiveDevice == 2)
+            lPadNumber = i - 2;
+            if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2)
             {
-                j = lPadNumber - 2;
-                hPad = IPT_g_hInputStructure.a_stDevice[lPadNumber].hDeviceHandle;
+                hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
                 if (hPad->m_uwType == 0x10)
                 {
-                    uwJustReleasedDirections = (unsigned short)(~((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & (short)INO_fn_uwJoyPreviousDirections(hPad));
-                    uwNewDirections = (unsigned short)(((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & ~(short)INO_fn_uwJoyPreviousDirections(hPad));
+                    uwJustReleasedDirections = IPT_fn_lNotJoyDirections(hPad) & (short)INO_fn_uwJoyPreviousDirections(hPad);
+                    uwNewDirections = ((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & ~(short)INO_fn_uwJoyPreviousDirections(hPad);
 
                     if (uwNewDirections & 4)
                     {
                         lFound = 1;
                         hHistoricElement.bf2State = 2;
-                        hHistoricElement.bf6DeviceType = lPadNumber;
+                        hHistoricElement.bf6DeviceType = i;
                         hHistoricElement.swDeviceValue = 0;
                         hHistoricElement.ucCounter = 0;
-                        pDevice = &IPT_g_hInputStructure.a_stDevice[j];
-                        pDevice->ucPadAndJoyCounter[0] = 0;
+                        IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[0] = 0;
                     }
                     else if (uwJustReleasedDirections & 4)
-                    {
-                        pDevice = &IPT_g_hInputStructure.a_stDevice[j];
-                        pDevice->ucPadAndJoyCounter[0] = 0;
-                    }
-                    pDevice = &IPT_g_hInputStructure.a_stDevice[j]; lCount = pDevice->ucPadAndJoyCounter[0] + 1; if (lCount >= 0x100) { lCount = 0xFF; } pDevice->ucPadAndJoyCounter[0] = (unsigned char)lCount;
+                        IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[0] = 0;
+                    IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[0] =
+                        min(255, IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[0] + 1);
 
                     if (uwNewDirections & 8)
                     {
                         lFound = 1;
                         hHistoricElement.bf2State = 2;
-                        hHistoricElement.bf6DeviceType = lPadNumber;
+                        hHistoricElement.bf6DeviceType = i;
                         hHistoricElement.swDeviceValue = 1;
                         hHistoricElement.ucCounter = 0;
-                        pDevice->ucPadAndJoyCounter[1] = 0;
+                        IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[1] = 0;
                     }
                     else if (uwJustReleasedDirections & 8)
-                    {
-                        pDevice->ucPadAndJoyCounter[1] = 0;
-                    }
-                    lCount = pDevice->ucPadAndJoyCounter[1] + 1; if (lCount >= 0x100) { lCount = 0xFF; } pDevice->ucPadAndJoyCounter[1] = (unsigned char)lCount;
+                        IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[1] = 0;
+                    IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[1] =
+                        min(255, IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[1] + 1);
 
                     if (uwNewDirections & 1)
                     {
                         lFound = 1;
                         hHistoricElement.bf2State = 2;
-                        hHistoricElement.bf6DeviceType = lPadNumber;
+                        hHistoricElement.bf6DeviceType = i;
                         hHistoricElement.swDeviceValue = 2;
                         hHistoricElement.ucCounter = 0;
-                        pDevice->ucPadAndJoyCounter[2] = 0;
+                        IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[2] = 0;
                     }
                     else if (uwJustReleasedDirections & 1)
-                    {
-                        pDevice->ucPadAndJoyCounter[2] = 0;
-                    }
-                    lCount = pDevice->ucPadAndJoyCounter[2] + 1; if (lCount >= 0x100) { lCount = 0xFF; } pDevice->ucPadAndJoyCounter[2] = (unsigned char)lCount;
+                        IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[2] = 0;
+                    IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[2] =
+                        min(255, IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[2] + 1);
 
                     if (uwNewDirections & 2)
                     {
                         lFound = 1;
                         hHistoricElement.bf2State = 2;
-                        hHistoricElement.bf6DeviceType = lPadNumber;
+                        hHistoricElement.bf6DeviceType = i;
                         hHistoricElement.swDeviceValue = 3;
                         hHistoricElement.ucCounter = 0;
-                        pDevice->ucPadAndJoyCounter[3] = 0;
+                        IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[3] = 0;
                     }
                     else if (uwJustReleasedDirections & 2)
-                    {
-                        pDevice->ucPadAndJoyCounter[3] = 0;
-                    }
-                    lCount = pDevice->ucPadAndJoyCounter[3] + 1; if (lCount >= 0x100) { lCount = 0xFF; } pDevice->ucPadAndJoyCounter[3] = (unsigned char)lCount;
+                        IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[3] = 0;
+                    IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[3] =
+                        min(255, IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[3] + 1);
 
-                    for (i = 12; i < 43; i++)
+                    for (j = 12; !lFound && j < 43; j++)
                     {
-                        pulButtonFlag = &IPT_g_ulPadAndJoyButtonFlag[i - 12]; ulButtonFlag = IPT_g_ulPadAndJoyButtonFlag[i - 12];
-                        if (((ulButtonFlag & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) ^ ulButtonFlag) == 0 && ((ulButtonFlag & INO_fn_ulJoyPreviousButtons(hPad)) ^ ulButtonFlag) != 0)
+                        if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) && !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                         {
                             lFound = 1;
                             hHistoricElement.bf2State = 2;
-                            hHistoricElement.bf6DeviceType = lPadNumber;
-                            hHistoricElement.swDeviceValue = IPT_g_hScriptPadValue[i].swKeyValue;
+                            hHistoricElement.bf6DeviceType = i;
+                            hHistoricElement.swDeviceValue = IPT_g_hScriptPadValue[j].swKeyValue;
                             hHistoricElement.ucCounter = 0;
-                            pDevice = &IPT_g_hInputStructure.a_stDevice[j];
-                            pDevice->ucPadAndJoyCounter[IPT_g_hScriptPadValue[i].swKeyValue] = 0;
+                            IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] = 0;
                         }
-                        else if (((*pulButtonFlag & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) ^ *pulButtonFlag) != 0 && ((*pulButtonFlag & INO_fn_ulJoyPreviousButtons(hPad)) ^ *pulButtonFlag) == 0)
-                        {
-                            pDevice = &IPT_g_hInputStructure.a_stDevice[j];
-                            pDevice->ucPadAndJoyCounter[IPT_g_hScriptPadValue[i].swKeyValue] = 0;
-                        }
-                        lCount = pDevice->ucPadAndJoyCounter[IPT_g_hScriptPadValue[i].swKeyValue] + 1; if (lCount >= 0x100) { lCount = 0xFF; } pDevice->ucPadAndJoyCounter[IPT_g_hScriptPadValue[i].swKeyValue] = (unsigned char)lCount;
+                        else if (!((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) && ((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
+                            IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] = 0;
+                        IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] =
+                            min(255, IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] + 1);
                     }
                 }
             }
         }
     }
 
-    if (lFound != 0)
+    if (lFound)
     {
         for (i = IPT_g_hInputStructure.sEventHistoricSize - 1; i > 0; i--)
         {
-            memcpy(&IPT_g_hInputStructure.hEventHistoric[i], &IPT_g_hInputStructure.hEventHistoric[i - 1], 6);
+            memcpy(&IPT_g_hInputStructure.hEventHistoric[i], &IPT_g_hInputStructure.hEventHistoric[i - 1], sizeof(IPT_tdstHistoricElement_));
         }
-        memcpy(IPT_g_hInputStructure.hEventHistoric, &hHistoricElement, 6);
+        memcpy(&IPT_g_hInputStructure.hEventHistoric[0], &hHistoricElement, sizeof(IPT_tdstHistoricElement_));
     }
 
     for (i = 0; i < IPT_g_hInputStructure.sEventHistoricSize; i++)
     {
-        hElement = &IPT_g_hInputStructure.hEventHistoric[i];
-        if ((hElement->bf6DeviceType == 1) && (hElement->bf2State == 2) && (hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256 + hElement->swDeviceValue + 1] != 0))
+        if (IPT_g_hInputStructure.hEventHistoric[i].bf6DeviceType == 1
+            && IPT_g_hInputStructure.hEventHistoric[i].bf2State == 2
+            && hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256 + IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue + 1] != 0)
         {
-            lCount = hElement->ucCounter + 1;
-            hElement->ucCounter = (unsigned char)((lCount >= 0x100) ? 0xFF : lCount);
+            IPT_g_hInputStructure.hEventHistoric[i].ucCounter = min(255, IPT_g_hInputStructure.hEventHistoric[i].ucCounter + 1);
         }
-        else if ((hElement->bf6DeviceType >= 2) && (hElement->bf6DeviceType < 0x12) && (hElement->bf2State == 2))
+        else if (IPT_g_hInputStructure.hEventHistoric[i].bf6DeviceType >= 2
+              && IPT_g_hInputStructure.hEventHistoric[i].bf6DeviceType < 0x12
+              && IPT_g_hInputStructure.hEventHistoric[i].bf2State == 2)
         {
-            pDevice = &IPT_g_hInputStructure.a_stDevice[hElement->bf6DeviceType];
-            if (((hElement->swDeviceValue == 0) && (((IPT_tdstJoystickState_*)pDevice->hDeviceHandle->m_p_stState)->sDirections & 4)) ||
-                ((hElement->swDeviceValue == 1) && (((IPT_tdstJoystickState_*)pDevice->hDeviceHandle->m_p_stState)->sDirections & 8)) ||
-                ((hElement->swDeviceValue == 2) && (((IPT_tdstJoystickState_*)pDevice->hDeviceHandle->m_p_stState)->sDirections & 1)) ||
-                ((hElement->swDeviceValue == 3) && (((IPT_tdstJoystickState_*)pDevice->hDeviceHandle->m_p_stState)->sDirections & 2)) ||
-                ((hElement->swDeviceValue >= 0xC) && (hElement->swDeviceValue < 0x1C) && !((IPT_g_ulPadAndJoyButtonFlag[hElement->swDeviceValue - 12] & ((IPT_tdstJoystickState_*)pDevice->hDeviceHandle->m_p_stState)->ulButtons) ^ IPT_g_ulPadAndJoyButtonFlag[hElement->swDeviceValue - 12])))
+            hPad = IPT_g_hInputStructure.a_stDevice[IPT_g_hInputStructure.hEventHistoric[i].bf6DeviceType].hDeviceHandle;
+            if (   (IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue == 0
+                    && ((unsigned short)((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & 4))
+                || (IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue == 1
+                    && ((unsigned short)((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & 8))
+                || (IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue == 2
+                    && ((unsigned short)((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & 1))
+                || (IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue == 3
+                    && ((unsigned short)((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & 2))
+                || (IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue >= 12
+                    && IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue < 28
+                    && ((IPT_g_ulPadAndJoyButtonFlag[IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue - 12])))
             {
-                lCount = hElement->ucCounter + 1;
-                hElement->ucCounter = (unsigned char)((lCount >= 0x100) ? 0xFF : lCount);
+                IPT_g_hInputStructure.hEventHistoric[i].ucCounter = min(255, IPT_g_hInputStructure.hEventHistoric[i].ucCounter + 1);
             }
             else
             {
-                if (hElement->bf2State == 2)
-                {
-                    hElement->bf2State = 1;
-                }
-                else if (hElement->bf2State == 1)
-                {
-                    hElement->bf2State = 0;
-                }
+                if (IPT_g_hInputStructure.hEventHistoric[i].bf2State == 2)
+                    IPT_g_hInputStructure.hEventHistoric[i].bf2State = 1;
+                else if (IPT_g_hInputStructure.hEventHistoric[i].bf2State == 1)
+                    IPT_g_hInputStructure.hEventHistoric[i].bf2State = 0;
             }
         }
         else
         {
-            if (hElement->bf2State == 2)
-            {
-                hElement->bf2State = 1;
-            }
-            else if (hElement->bf2State == 1)
-            {
-                hElement->bf2State = 0;
-            }
+            if (IPT_g_hInputStructure.hEventHistoric[i].bf2State == 2)
+                IPT_g_hInputStructure.hEventHistoric[i].bf2State = 1;
+            else if (IPT_g_hInputStructure.hEventHistoric[i].bf2State == 1)
+                IPT_g_hInputStructure.hEventHistoric[i].bf2State = 0;
         }
     }
 }

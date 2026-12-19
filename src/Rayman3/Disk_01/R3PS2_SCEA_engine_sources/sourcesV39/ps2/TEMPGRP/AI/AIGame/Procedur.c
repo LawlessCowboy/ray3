@@ -7860,26 +7860,22 @@ tdstNodeInterpret_* fn_p_stDummy(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNode
 tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
-    int lTop;
-    char* p_ucFilenameOrMemoryAddress;
-    int lLeft;
-    GLI_tdstMaterial_* hVisualMaterial1;
-    int NumeroVp;
-    int NumeroGauge;
+    tdstGetSetParam_ stParam;
     MTH3D_tdstVector_ stPosition;
     MTH3D_tdstVector_ stDirection;
     GLI_tdstMaterial_* hVisualMaterial;
     unsigned int PartType;
-    int lBottom;
-    int NumeroIcone;
-    int NumeroBitmap;
+    int NumeroVp;
     float fRate;
-    tdstGetSetParam_ stParam;
+    int lTop;
+    int lLeft;
+    int lBottom;
 
     switch (eProcedureId)
     {
     case eProc_MultiPlayer_LanceIcone:
     {
+        int NumeroIcone;
         MTH3D_tdstVector_ stV1, stV2;
         float xTransparency;
 
@@ -7904,6 +7900,9 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
 
     case eProc_MultiPlayer_LanceGauge:
     {
+        int NumeroVp;
+        int NumeroGauge;
+        GLI_tdstMaterial_* hVisualMaterial1;
         MTH3D_tdstVector_ stV1, stV2;
         float xNiveau, xTransparency;
 
@@ -7933,6 +7932,9 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
     case eProc_MultiPlayer_LanceBitmapFile:
     case eProc_MultiPlayer_LanceBitmapMemory:
     {
+        int NumeroVp;
+        int NumeroBitmap;
+        char* p_ucFilenameOrMemoryAddress;
         MTH3D_tdstVector_ stVect1, stVect2;
 
         p_ucFilenameOrMemoryAddress = NULL;
@@ -7999,7 +8001,7 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         fRate = lLeft / 1000.0f;
         lLeft = (int)((&g_stEngineStructure.a_stFixViewportAttr[0])->dwLeftInPix + (&g_stEngineStructure.a_stFixViewportAttr[0])->dwWidth * fRate);
         AGO_g_iIndexOfClippedSprite = NumeroVp;
-        GAM_fn_vSetFixClippingCoordinates(lTop, lLeft, lBottom, (int)((&g_stEngineStructure.a_stFixViewportAttr[0])->dwLeftInPix + (stParam.uDummy.uParam.lValue / 1000.0f) * (&g_stEngineStructure.a_stFixViewportAttr[0])->dwWidth));
+        GAM_fn_vSetFixClippingCoordinates(lTop, lLeft, lBottom, (int)((&g_stEngineStructure.a_stFixViewportAttr[0])->dwLeftInPix + (&g_stEngineStructure.a_stFixViewportAttr[0])->dwWidth * (fRate = stParam.uDummy.uParam.lValue / 1000.0f)));
         return p_stTree;
 
     case eProc_MultiPlayer_LanceMask:
@@ -8430,17 +8432,13 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
     float xParameter;
     int ID;
     char* pszString;
-    int NumeroVp;
-    float xSize;
-    float xNear;
-    float xFar;
-    MTH3D_tdstVector_ stOffset;
-    float xSqDistance;
     int Position;
 
     switch (eProcedureId)
     {
     case eProc_MultiPlayer_JFFTXT_Affiche:
+    {
+        int NumeroVp;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NumeroVp = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -8456,7 +8454,13 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         MJ_JFFTXT_vAddText(NumeroVp, StringNumber, &stPosition, (unsigned char*)pszString, xParameter);
         return p_stTree;
 
+    }
+
     case eProc_MultiPlayer_JFFTXT_AfficheOver3D:
+    {
+        int NumeroVp;
+        MTH3D_tdstVector_ stOffset;
+        float xSize;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NumeroVp = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -8480,10 +8484,17 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, xSize, (unsigned char*)pszString, xParameter, &stOffset);
         return p_stTree;
 
+    }
+
     case eProc_MultiPlayer_JFFTXT_AfficheOver3DAttenuated:
     {
-        MTH3D_tdstVector_ stCameraPosition;
+        int NumeroVp;
+        float xSize;
+        float xNear;
+        float xFar;
         MTH3D_tdstVector_ stOffset;
+        MTH3D_tdstVector_ stCameraPosition;
+        float xSqDistance;
 
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NumeroVp = stParam.uDummy.uParam.lValue;

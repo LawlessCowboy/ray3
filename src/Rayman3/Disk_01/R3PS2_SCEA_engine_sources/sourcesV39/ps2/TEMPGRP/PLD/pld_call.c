@@ -4746,15 +4746,86 @@ inline void PLD_vClearCop0Register24Open(void)
 }
 
 #define M_READ(type) (*((type*)pcCMBAddress)++)
-#define M_READ_AT(type, lv) { char* pcNew; char* pcSrc; type* pDst; type xV; pcSrc = pcCMBAddress; pcNew = pcSrc + sizeof(type); pDst = (type*)&(lv); pcCMBAddress = pcNew; xV = *(type*)pcSrc; *pDst = xV; }
 #define M_READ_STRUCT(dst, id) { volatile stStructDef_* p_stDef = &g_stStructArray[id]; if (dst) memcpy((dst), pcCMBAddress, p_stDef->u32ActualSize); { unsigned int uS = p_stDef->u32ActualSize; pcCMBAddress += uS; } }
 
-inline char* PLD_fn_pcLoadTransitArea(char* sz)
-{ char* pcAreaName = PLD_szLocationFromAreaId(2, sz); unsigned int u32Area = fn_lGetTransitionBloc() == 2 ? 2 : 3; return MNC_fn_pcLoadAreaWithAllocator(pcAreaName, u32Area, fn_pfnCurrentTransitionAllocator()); }
+
+/* PLD_fn_vLoadLevel helpers. The retail debug list names none of their locals, so
+ * these were inline functions. Their shapes fix the register colouring: the type
+ * getter makes a copy use of h (h keeps its early virtual register, so the type
+ * temp takes the higher register), and the 3D-data getter reads and writes h in
+ * one instruction (the chain is coloured after the settings base). */
+inline unsigned int PLD_fn_ulGetType(HIE_tdstSuperObject_* h)
+{ return h->ulTypeOfLinkedObject; }
 
 inline tdstEngineObject_* PLD_fn_pstGetPerso(HIE_tdstSuperObject_* h)
-{ if (h->ulTypeOfLinkedObject != 2) h = NULL; else h = (HIE_tdstSuperObject_*)h->hLinkedObject.p_stCharacter; return (tdstEngineObject_*)h; }
+{ if (PLD_fn_ulGetType(h) != 2) h = NULL; else h = (HIE_tdstSuperObject_*)h->hLinkedObject.p_stCharacter; return (tdstEngineObject_*)h; }
 
+inline tdst3dData_* PLD_fn_p3dData(HIE_tdstSuperObject_* h)
+{ h = (HIE_tdstSuperObject_*)h->hLinkedObject.p_stCharacter; h = (HIE_tdstSuperObject_*)((tdstEngineObject_*)h)->h_3dData; return (tdst3dData_*)h; }
+
+
+inline stCharSettings* PLD_pstGetSettings(unsigned int i)
+{
+    return &g_a_SettingsOfPerso[i];
+}
+
+inline HIE_tdstSuperObject_* PLD_hFirst(HIE_tdstSuperObject_* h) { return h->hFirstElementDyn; }
+inline void PLD_fn_vResolveSoundEvent(unsigned int* p_u32Event) { *p_u32Event = (unsigned int)SND_fn_pstGetBlockEventFromId(*p_u32Event); }
+inline void PLD_fn_vReadStruct(char** ppc, void* p_vDest, int id) { stStructDef_* p_stDef = &g_stStructArray[id]; if (p_vDest) memcpy(p_vDest, *ppc, p_stDef->u32ActualSize); *ppc += p_stDef->u32ActualSize; }
+inline void PLD_fn_vAlign(char** ppc, int iAlign)
+{ int iTemp; char* pcCur; pcCur = *ppc; iTemp = (int)pcCur & (iAlign - 1); if (iTemp) *ppc = pcCur + (iAlign - iTemp); }
+/* Level-file cursor reads. The cursor is advanced through its address as a
+ * type**, which keeps the plain local in memory (retail sp+0x8d8); M_RDP reads a
+ * pointer into a local of another type the same way (i, dummy, the event array). */
+#define M_RD(type) (*(*(type**)&pcCMBAddress)++)
+#define M_RDP(dst) (*(void**)&(dst) = M_RD(void*))
+inline void PLD_fn_vChangeFather(HIE_tdstSuperObject_* h, HIE_tdstSuperObject_* hFather)
+{ if (h->hNextBrotherDyn) h->hNextBrotherDyn->hPrevBrotherDyn = h->hPrevBrotherDyn; if (h->hPrevBrotherDyn) h->hPrevBrotherDyn->hNextBrotherDyn = h->hNextBrotherDyn; if (h->hFatherDyn) { h->hFatherDyn->lNumberOfElementsDyn--; { HIE_tdstSuperObject_* hF = h->hFatherDyn; if (hF->hFirstElementDyn == h) hF->hFirstElementDyn = h->hNextBrotherDyn; } { HIE_tdstSuperObject_* hF = h->hFatherDyn; if (hF->hLastElementDyn == h) hF->hLastElementDyn = h->hPrevBrotherDyn; } } h->hNextBrotherDyn = NULL; h->hPrevBrotherDyn = NULL; h->hFatherDyn = NULL; h->hNextBrotherDyn = NULL; h->hPrevBrotherDyn = hFather->hLastElementDyn; h->hFatherDyn = hFather; if (hFather->hFirstElementDyn == NULL) hFather->hFirstElementDyn = h; else hFather->hLastElementDyn->hNextBrotherDyn = h; hFather->hLastElementDyn = h; hFather->lNumberOfElementsDyn++; }
+inline void PLD_fn_vLoadFamilyAnimations(char* _szLevelName, unsigned char ucBank)
+{
+    char szAnimName[40];
+    char* pcFamilyAnimCMBAddress;
+
+    sprintf(szAnimName, "%s\\ani%d", _szLevelName, ucBank - 5);
+    pcFamilyAnimCMBAddress = PLD_fn_pcLoadArea((unsigned char)ucBank + 102, szAnimName);
+    if (pcFamilyAnimCMBAddress)
+    {
+        g_pcAnimationsTimeStamp = (int)pcFamilyAnimCMBAddress;
+        pcFamilyAnimCMBAddress += 40;
+        pcFamilyAnimCMBAddress += 4;
+        PLD_fn_vReadAnimationsBanks(&pcFamilyAnimCMBAddress, (unsigned short)ucBank, 1);
+    }
+}
+inline void PLD_fn_vLoadFamilyBank(unsigned char ucFamilyId)
+{
+    static char s_szNumericName[4];
+    sprintf(s_szNumericName, "%d", ucFamilyId);
+    SND_fn_bLoadBank(s_szNumericName);
+}
+/* Same body as PLD_fn_pcLoadArea, inlined with a constant area id: the frontend
+ * drops the constant branches, and the two returns give the caller's result the
+ * reference count that orders pcStartCMBAddress before the sound-event counts. */
+inline char* PLD_fn_pcLoadAreaInl(_tdeAreaName _eAreaId, char* _szAreaName)
+{
+    char* szFilename;
+    unsigned int u32AreaId;
+
+    szFilename = PLD_szLocationFromAreaId(_eAreaId, _szAreaName);
+    if (_eAreaId == 0)
+    {
+        strcpy(szLastFixLoaded, szFilename);
+    }
+    u32AreaId = _eAreaId;
+    if (_eAreaId == 2)
+    {
+        u32AreaId = (fn_lGetTransitionBloc() == 2) ? 2 : 3;
+    }
+    if (_eAreaId == 2)
+    {
+        return MNC_fn_pcLoadAreaWithAllocator(szFilename, u32AreaId, fn_pfnCurrentTransitionAllocator());
+    }
+    return MNC_fn_pcLoadArea(szFilename, u32AreaId);
+}
 inline void PLD_vClearCop0Register24Plain(void)
 {
     asm volatile { mtc0 zero, $24 }
@@ -5949,13 +6020,11 @@ void fn_v_Transition_CorrectTextureChannelTable(void)
 void PLD_fn_vLoadLevel(char* _szLevelName)
 {
     static char szTransitIdentifier[9] = "transit ";
-    unsigned int u32NbSoundEvent;
     char* pcStartCMBAddress;
-    unsigned int u32NbSoundEventForTransit;
     char* pcTransitStartCMBAddress;
-    char* volatile pcCMBAddress;
+    char* pcCMBAddress;
     char* pcAnimCMBAddress;
-    volatile unsigned int ulIndex;
+    unsigned int i;
     unsigned int u32FixChecksum;
     unsigned int u32NbProc;
     unsigned int u32NbFunc;
@@ -5964,8 +6033,10 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     int s32NumberOfTexturesNotInFix;
     HIE_tdstSuperObject_* h_SupObject;
     unsigned int u32MapSoundEventId;
+    unsigned int u32NbSoundEvent;
+    unsigned int u32NbSoundEventForTransit;
     unsigned int u32NbSoundEventForLevel;
-    unsigned int* volatile pu32SoundEventIdArray;
+    unsigned int* pu32SoundEventIdArray;
     HIE_tdstSuperObject_** dummy;
     unsigned int u32TextureChannel;
     HIE_tdstSuperObject_* hCharacter;
@@ -5975,7 +6046,6 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     char ch_Buffer[1024];
     char* pch_Next;
 
-    { void* pvT = (void*)&dummy; }
     GLI_vSetProgressCallBack(0);
     GLI_vSetProgressCallBack(11000000);
 
@@ -5999,12 +6069,11 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
 
     if (!fn_bLevelHadTransitionMemory())
     {
-        for (ulIndex = 0; ulIndex < g_stFixInfo.ulNbObject; ulIndex++)
+        for (i = 0; i < g_stFixInfo.ulNbObject; i++)
         {
-            unsigned int u = ulIndex;
-            h_Brain = ((HIE_tdstSuperObject_*)((void**)((char*)&g_stFixInfo + 4))[u])->hLinkedObject.p_stCharacter->h_Brain;
+            h_Brain = ((HIE_tdstSuperObject_*)((void**)((char*)&g_stFixInfo + 4))[i])->hLinkedObject.p_stCharacter->h_Brain;
             if (h_Brain)
-                memcpy((char*)h_Brain + 8, (char*)g_a_LinksOfSuperObjectInFix + u * 0x18, 0x18);
+                memcpy((char*)h_Brain + 8, (char*)g_a_LinksOfSuperObjectInFix + i * 0x18, 0x18);
         }
     }
 
@@ -6021,28 +6090,28 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     gp_stNewDynamicWorld = 0;
     gp_stNewInactiveDynamicWorld = 0;
 
-    if ((pcTransitStartCMBAddress = pcCMBAddress = PLD_fn_pcLoadTransitArea(_szLevelName)) != NULL)
+    if ((pcTransitStartCMBAddress = pcCMBAddress = PLD_fn_pcLoadAreaInl((_tdeAreaName)2, _szLevelName)) != NULL)
     {
         if (g_iLinkNumberA > 50)
             g_bLevelHasTransitionMemory = 1;
 
         if (!fn_bLevelHadTransitionMemory())
         {
-            g_stEngineStructure.a_hViewportArray = M_READ(tdstViewportManagement_*);
-            M_READ_STRUCT(&g_stEngineStructure.hMainCharacterList, 181);
-            gp_stDynamicWorld = M_READ(int);
-            gp_stActualWorld = M_READ(int);
-            gp_stNewDynamicWorld = M_READ(int);
-            gp_stInactiveDynamicWorld = M_READ(int);
+            g_stEngineStructure.a_hViewportArray = M_RD(tdstViewportManagement_*);
+            PLD_fn_vReadStruct(&pcCMBAddress, &g_stEngineStructure.hMainCharacterList, 181);
+            gp_stDynamicWorld = M_RD(int);
+            gp_stActualWorld = M_RD(int);
+            gp_stNewDynamicWorld = M_RD(int);
+            gp_stInactiveDynamicWorld = M_RD(int);
         }
         else
         {
-            g_pstBinaryViewport = M_READ(int);
-            M_READ_STRUCT(&g_pstMainCharacterList, 181);
-            dummy = M_READ(HIE_tdstSuperObject_**);
-            gp_stNewActualWorld = M_READ(int);
-            gp_stNewDynamicWorld = M_READ(int);
-            gp_stNewInactiveDynamicWorld = M_READ(int);
+            g_pstBinaryViewport = M_RD(int);
+            PLD_fn_vReadStruct(&pcCMBAddress, &g_pstMainCharacterList, 181);
+            M_RDP(dummy);
+            gp_stNewActualWorld = M_RD(int);
+            gp_stNewDynamicWorld = M_RD(int);
+            gp_stNewInactiveDynamicWorld = M_RD(int);
         }
     }
     else
@@ -6051,19 +6120,19 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     }
 
     printf("%s\n", PLD_szLocationFromAreaId(1, _szLevelName));
-    { char* pcAreaName = PLD_szLocationFromAreaId(1, _szLevelName); unsigned int u32Area = 1; pcStartCMBAddress = pcCMBAddress = MNC_fn_pcLoadArea(pcAreaName, u32Area); }
+    pcStartCMBAddress = pcCMBAddress = PLD_fn_pcLoadAreaInl((_tdeAreaName)1, _szLevelName);
     printf("level@%08x\n", pcStartCMBAddress);
 
-    u32FixChecksum = M_READ(unsigned int);
+    u32FixChecksum = M_RD(unsigned int);
     if (u32FixChecksum != g_ulFixChecksum)
         printf("level checksum doesn't match with fix checksum !!!\n");
 
-    u32NbProc = M_READ(unsigned int);
-    u32NbFunc = M_READ(unsigned int);
-    u32NbCond = M_READ(unsigned int);
+    u32NbProc = M_RD(unsigned int);
+    u32NbFunc = M_RD(unsigned int);
+    u32NbCond = M_RD(unsigned int);
     if (u32NbProc != 876) printf("\nCurrent NbProc = %d instead of %d\n", 876, u32NbProc); if (u32NbFunc != 446) printf("\nCurrent NbFunc = %d instead of %d\n", 446, u32NbFunc); if (u32NbCond != 178) printf("\nCurrent Nbcond = %d instead of %d\n", 178, u32NbCond);
 
-    u32DataClass = M_READ(unsigned int);
+    u32DataClass = M_RD(unsigned int);
     if (u32DataClass != g_ulEngineClass)
     {
         printf("level data class (0x%08x) not equal to engine class (0x%08x)\n");
@@ -6098,93 +6167,95 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
         }
     }
 
-    { int iF; char* pS = pcCMBAddress; iF = g_lNumberOfTexturesInFix; pcCMBAddress = pS + 4; gs_lNumberOfTextureToCreate = iF + *(int*)pS; ulIndex = iF; }
-    for (; ulIndex < gs_lNumberOfTextureToCreate; ulIndex++)
-        M_READ_AT(int, ((int*)gs_aDEFTableOfTextureAlreadyRead)[ulIndex]);
+    s32NumberOfTexturesNotInFix = M_RD(int);
+    gs_lNumberOfTextureToCreate = g_lNumberOfTexturesInFix + s32NumberOfTexturesNotInFix;
+    for (i = g_lNumberOfTexturesInFix; i < gs_lNumberOfTextureToCreate; i++)
+        ((int*)gs_aDEFTableOfTextureAlreadyRead)[i] = M_RD(int);
 
     if (fn_lGetTransitionBloc() == 1)
         g_ucIdOfNextTransitionbloc = HMU_fn_ucGetTransition2NormalMemoryBlock();
     else
         g_ucIdOfNextTransitionbloc = HMU_fn_ucGetTransition1NormalMemoryBlock();
 
-    for (ulIndex = g_lNumberOfTexturesInFix; ulIndex < gs_lNumberOfTextureToCreate; ulIndex++)
+    for (i = g_lNumberOfTexturesInFix; i < gs_lNumberOfTextureToCreate; i++)
     {
-        u32TextureChannel = M_READ(unsigned int);
+        u32TextureChannel = M_RD(unsigned int);
         if (u32TextureChannel == HMU_fn_ucGetTransition1NormalMemoryBlock() || u32TextureChannel == HMU_fn_ucGetTransition2NormalMemoryBlock())
-            ((int*)gs_aDEFTableOfTextureMemoryChannels)[ulIndex] = g_ucIdOfNextTransitionbloc;
+            ((int*)gs_aDEFTableOfTextureMemoryChannels)[i] = g_ucIdOfNextTransitionbloc;
         else
-            ((int*)gs_aDEFTableOfTextureMemoryChannels)[ulIndex] = u32TextureChannel;
+            ((int*)gs_aDEFTableOfTextureMemoryChannels)[i] = u32TextureChannel;
     }
 
     if (fn_bLevelHadTransitionMemory())
     {
-        dummy = M_READ(HIE_tdstSuperObject_**);
-        dummy = M_READ(HIE_tdstSuperObject_**);
-        dummy = M_READ(HIE_tdstSuperObject_**);
-        SECT_hNewFatherSector = M_READ(int);
+        M_RDP(dummy);
+        M_RDP(dummy);
+        M_RDP(dummy);
+        SECT_hNewFatherSector = M_RD(int);
     }
     else if (!g_bLevelHasTransitionMemory)
     {
-        gp_stActualWorld = M_READ(int);
-        gp_stDynamicWorld = M_READ(int);
-        gp_stInactiveDynamicWorld = M_READ(int);
-        SECT_hFatherSector = M_READ(int);
+        gp_stActualWorld = M_RD(int);
+        gp_stDynamicWorld = M_RD(int);
+        gp_stInactiveDynamicWorld = M_RD(int);
+        SECT_hFatherSector = M_RD(int);
     }
     else
     {
-        dummy = M_READ(HIE_tdstSuperObject_**);
-        dummy = M_READ(HIE_tdstSuperObject_**);
-        dummy = M_READ(HIE_tdstSuperObject_**);
-        SECT_hFatherSector = M_READ(int);
+        M_RDP(dummy);
+        M_RDP(dummy);
+        M_RDP(dummy);
+        SECT_hFatherSector = M_RD(int);
     }
 
-    gs_hFirstSubMapPosition = M_READ(int);
-    M_READ_STRUCT(&g_stAlways, 164);
-    M_READ_STRUCT(&g_stObjectTypes, 167);
-    gp_stLight = M_READ(int);
-    g_hCharacterLauchingSoundEvents = M_READ(int);
+    gs_hFirstSubMapPosition = M_RD(int);
+    PLD_fn_vReadStruct(&pcCMBAddress, &g_stAlways, 164);
+    PLD_fn_vReadStruct(&pcCMBAddress, &g_stObjectTypes, 167);
+    gp_stLight = M_RD(int);
+    g_hCharacterLauchingSoundEvents = M_RD(int);
 
     if (!g_bLevelHasTransitionMemory)
-        g_stEngineStructure.a_hViewportArray = M_READ(tdstViewportManagement_*);
+        g_stEngineStructure.a_hViewportArray = M_RD(tdstViewportManagement_*);
 
-    M_READ_STRUCTS((void*)0, 177, 1);
-    M_READ_STRUCT(&g_stEngineStructure.hFamilyList, 89);
-    M_READ_STRUCT(&g_stEngineStructure.hAlwaysActiveCharactersList, 179);
+    PLD_fn_vReadStruct(&pcCMBAddress, NULL, 177);
+    PLD_fn_vReadStruct(&pcCMBAddress, &g_stEngineStructure.hFamilyList, 89);
+    PLD_fn_vReadStruct(&pcCMBAddress, &g_stEngineStructure.hAlwaysActiveCharactersList, 179);
 
     if (!g_bLevelHasTransitionMemory)
-        M_READ_STRUCT(&g_stEngineStructure.hMainCharacterList, 181);
+        PLD_fn_vReadStruct(&pcCMBAddress, &g_stEngineStructure.hMainCharacterList, 181);
 
     if (fn_bLevelHadTransitionMemory())
-        ulIndex = M_READ(unsigned int);
+        M_RDP(i);
     else
-        g_stEngineStructure.h_StdCamCaracter = M_READ(HIE_tdstSuperObject_*);
+        g_stEngineStructure.h_StdCamCaracter = M_RD(HIE_tdstSuperObject_*);
 
-    IPO_g_ucNumberOfRLITables = M_READ(unsigned char);
-    g_stEngineStructure.ucCurrentLevel = M_READ(unsigned char);
-    { char* pcCur = pcCMBAddress; int iTemp = (int)pcCur & 3; if (iTemp) pcCMBAddress = pcCur + (4 - iTemp); }
-    g_stEngineStructure.ulNumberOfSOLAllocated = M_READ(unsigned int);
-    g_stEngineStructure.ulNumberOfSOLLoaded = M_READ(unsigned int);
-    g_stEngineStructure.p_hSOL = M_READ(tdstSuperObjectLinks_**);
-    g_stNewCineManager = M_READ(int);
-    COL_g_d_lTaggedFacesTable = M_READ(int);
-    COL_g_lMaxNumberOfTaggedFaces = M_READ(int);
-    u32MapSoundEventId = M_READ(unsigned int);
-    u32NbSoundEventForLevel = M_READ(unsigned int);
-    u32NbSoundEventForTransit = M_READ(unsigned int);
+    IPO_g_ucNumberOfRLITables = M_RD(unsigned char);
+    g_stEngineStructure.ucCurrentLevel = M_RD(unsigned char);
+    PLD_fn_vAlign(&pcCMBAddress, 4);
+    g_stEngineStructure.ulNumberOfSOLAllocated = M_RD(unsigned int);
+    g_stEngineStructure.ulNumberOfSOLLoaded = M_RD(unsigned int);
+    g_stEngineStructure.p_hSOL = M_RD(tdstSuperObjectLinks_**);
+    g_stNewCineManager = M_RD(int);
+    COL_g_d_lTaggedFacesTable = M_RD(int);
+    COL_g_lMaxNumberOfTaggedFaces = M_RD(int);
+    u32MapSoundEventId = M_RD(unsigned int);
+    u32NbSoundEventForLevel = M_RD(unsigned int);
+    u32NbSoundEventForTransit = M_RD(unsigned int);
     u32NbSoundEvent = u32NbSoundEventForLevel + u32NbSoundEventForTransit;
     printf("Nb Sound Events in level = %d\n", u32NbSoundEvent);
-    pu32SoundEventIdArray = M_READ(unsigned int*);
-    M_READ_STRUCT(&SAI_g_stInternalStructure, 185);
+    M_RDP(pu32SoundEventIdArray);
+    PLD_fn_vReadStruct(&pcCMBAddress, &SAI_g_stInternalStructure, 185);
 
-    g_NbPersoWithSettingsInFix = M_READ(unsigned int);
-    for (ulIndex = 0; ulIndex < g_NbPersoWithSettingsInFix; )
+    g_NbPersoWithSettingsInFix = M_RD(unsigned int);
+    for (i = 0; i < g_NbPersoWithSettingsInFix; )
     {
-        M_READ_AT(HIE_tdstSuperObject_*, g_a_SettingsOfPerso[ulIndex].hCharacter);
-        { char* pcCur = pcCMBAddress; int iTemp = (int)pcCur & 15; if (iTemp) pcCMBAddress = pcCur + (16 - iTemp); }
-        { MAT_tdstTransformation_* pM = &g_a_SettingsOfPerso[ulIndex].tdstMatrix; M_READ_STRUCT(pM, 190); }
-        { unsigned long* pDst = (unsigned long*)((char*)&g_a_SettingsOfPerso[0].ulFlags + ulIndex * 128); char* pcSrc = pcCMBAddress; char* pcNew = pcSrc + sizeof(unsigned int); unsigned int xV; pcCMBAddress = pcNew; xV = *(unsigned int*)pcSrc; *pDst = xV; }
-        M_READ_AT(unsigned char, ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128]);
-        { unsigned int uI; char* pcS; pcS = pcCMBAddress; uI = ulIndex; pcS += 3; uI++; pcCMBAddress = pcS; ulIndex = uI; }
+        g_a_SettingsOfPerso[i].hCharacter = M_RD(HIE_tdstSuperObject_*);
+        PLD_fn_vAlign(&pcCMBAddress, 16);
+        PLD_fn_vReadStruct(&pcCMBAddress, &g_a_SettingsOfPerso[i].tdstMatrix, 190);
+        g_a_SettingsOfPerso[i].ulFlags = M_RD(unsigned int);
+        g_a_SettingsOfPerso[i].ucTransparency = M_RD(unsigned char);
+        pcCMBAddress += 3;
+        i++;
     }
 
     fn_vTVS();
@@ -6194,8 +6265,8 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
         if (!fn_bLevelHadTransitionMemory())
         {
             g_iNbPersoOfFixInDynamicHierarchy = 0;
-            ulIndex = 0;
-            h_SupObject = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn;
+            i = 0;
+            h_SupObject = PLD_hFirst((HIE_tdstSuperObject_*)gp_stDynamicWorld);
             hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(h_SupObject);
             while (h_SupObject)
             { {
@@ -6203,58 +6274,61 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
                 {
                     gp_stPersoInDynamicHierarchy[g_iNbPersoOfFixInDynamicHierarchy] = (int)h_SupObject;
                     g_iNbPersoOfFixInDynamicHierarchy++;
-                    { HIE_tdstSuperObject_* hFather = (HIE_tdstSuperObject_*)gp_stNewDynamicWorld; if (h_SupObject->hNextBrotherDyn) h_SupObject->hNextBrotherDyn->hPrevBrotherDyn = h_SupObject->hPrevBrotherDyn; if (h_SupObject->hPrevBrotherDyn) h_SupObject->hPrevBrotherDyn->hNextBrotherDyn = h_SupObject->hNextBrotherDyn; if (h_SupObject->hFatherDyn) { h_SupObject->hFatherDyn->lNumberOfElementsDyn--; { HIE_tdstSuperObject_* hF = h_SupObject->hFatherDyn; if (hF->hFirstElementDyn == h_SupObject) hF->hFirstElementDyn = h_SupObject->hNextBrotherDyn; } { HIE_tdstSuperObject_* hF = h_SupObject->hFatherDyn; if (hF->hLastElementDyn == h_SupObject) hF->hLastElementDyn = h_SupObject->hPrevBrotherDyn; } } h_SupObject->hNextBrotherDyn = NULL; h_SupObject->hPrevBrotherDyn = NULL; h_SupObject->hFatherDyn = NULL; h_SupObject->hNextBrotherDyn = NULL; h_SupObject->hPrevBrotherDyn = hFather->hLastElementDyn; h_SupObject->hFatherDyn = hFather; if (hFather->hFirstElementDyn == NULL) hFather->hFirstElementDyn = h_SupObject; else hFather->hLastElementDyn->hNextBrotherDyn = h_SupObject; hFather->hLastElementDyn = h_SupObject; hFather->lNumberOfElementsDyn++; }
+                    PLD_fn_vChangeFather(h_SupObject, (HIE_tdstSuperObject_*)gp_stNewDynamicWorld);
                 }
             }
-            ulIndex++;
+            i++;
             h_SupObject = hNextCharacter;
             hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(h_SupObject);
             }
 
             gp_stDynamicWorld = gp_stNewDynamicWorld;
 
-            for (ulIndex = 0; ulIndex < g_NbPersoWithSettingsInFix; ulIndex++)
+            for (i = 0; i < g_NbPersoWithSettingsInFix; i++)
             {
-                { stCharSettings* pS = &g_a_SettingsOfPerso[ulIndex]; pS->hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix = pS->tdstMatrix; }
-                { int o = ulIndex * 128; ((stCharSettings*)((char*)g_a_SettingsOfPerso + o))->hCharacter->ulFlags = *(unsigned long*)((char*)&g_a_SettingsOfPerso[0].ulFlags + o); }
-                g_a_SettingsOfPerso[ulIndex].hCharacter->fTransparenceLevel = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128];
-                { tdst3dData_* p3d = PLD_fn_pstGetPerso(g_a_SettingsOfPerso[ulIndex].hCharacter)->h_3dData; p3d->ucTransparency = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128]; }
+                PLD_fn_p3dData(PLD_pstGetSettings(i)->hCharacter)->stGLIObjectMatrix = PLD_pstGetSettings(i)->tdstMatrix;
+                g_a_SettingsOfPerso[i].hCharacter->ulFlags = g_a_SettingsOfPerso[i].ulFlags;
+                g_a_SettingsOfPerso[i].hCharacter->fTransparenceLevel = g_a_SettingsOfPerso[i].ucTransparency;
+                p_stObject = PLD_fn_pstGetPerso(g_a_SettingsOfPerso[i].hCharacter);
+                p_stObject->h_3dData->ucTransparency = g_a_SettingsOfPerso[i].ucTransparency;
             }
         }
         else
         {
-            for (ulIndex = 0; ulIndex < g_NbPersoWithSettingsInFix; ulIndex++)
+            for (i = 0; i < g_NbPersoWithSettingsInFix; i++)
             {
-                { stCharSettings* pS = &g_a_SettingsOfPerso[ulIndex]; p_stObject = pS->hCharacter->hLinkedObject.p_stCharacter;
+                tdstEngineObject_* p_stObject;
+                { stCharSettings* pS = &g_a_SettingsOfPerso[i]; p_stObject = pS->hCharacter->hLinkedObject.p_stCharacter;
                 if (p_stObject->h_Brain && !p_stObject->h_Brain->bActiveDuringTransition)
                 { tdst3dData_* p3d = p_stObject->h_3dData; p3d->stGLIObjectMatrix = pS->tdstMatrix; } }
 
-                fn_v3dDataInitValueSAI(g_a_SettingsOfPerso[ulIndex].hCharacter->hLinkedObject.p_stCharacter->h_3dData);
+                fn_v3dDataInitValueSAI(g_a_SettingsOfPerso[i].hCharacter->hLinkedObject.p_stCharacter->h_3dData);
             }
         }
     }
     else
     {
-        for (ulIndex = 0; ulIndex < g_NbPersoWithSettingsInFix; ulIndex++)
+        for (i = 0; i < g_NbPersoWithSettingsInFix; i++)
         {
-            { stCharSettings* pS = &g_a_SettingsOfPerso[ulIndex]; pS->hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix = pS->tdstMatrix; }
-            { int o = ulIndex * 128; ((stCharSettings*)((char*)g_a_SettingsOfPerso + o))->hCharacter->ulFlags = *(unsigned long*)((char*)&g_a_SettingsOfPerso[0].ulFlags + o); }
-            g_a_SettingsOfPerso[ulIndex].hCharacter->fTransparenceLevel = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128];
-            { tdst3dData_* p3d = PLD_fn_pstGetPerso(g_a_SettingsOfPerso[ulIndex].hCharacter)->h_3dData; p3d->ucTransparency = ((unsigned char*)&g_a_SettingsOfPerso[0].ucTransparency)[ulIndex * 128]; }
+            PLD_fn_p3dData(PLD_pstGetSettings(i)->hCharacter)->stGLIObjectMatrix = PLD_pstGetSettings(i)->tdstMatrix;
+            g_a_SettingsOfPerso[i].hCharacter->ulFlags = g_a_SettingsOfPerso[i].ulFlags;
+            g_a_SettingsOfPerso[i].hCharacter->fTransparenceLevel = g_a_SettingsOfPerso[i].ucTransparency;
+            p_stObject = PLD_fn_pstGetPerso(g_a_SettingsOfPerso[i].hCharacter);
+            p_stObject->h_3dData->ucTransparency = g_a_SettingsOfPerso[i].ucTransparency;
         }
     }
 
     printf("loadlevel, apres rearrangement des hierarchies:\n");
     printf("============================\n");
 
-    g_hDemoSOList = M_READ(int);
-    PLD_g_ulNumberOfFixVisualMaterials = M_READ(unsigned int);
-    PLD_g_ulNumberOfTransitionVisualMaterials = M_READ(unsigned int);
-    GLI_g_ulNumberOfVisualMaterials = M_READ(unsigned int);
+    g_hDemoSOList = M_RD(int);
+    PLD_g_ulNumberOfFixVisualMaterials = M_RD(unsigned int);
+    PLD_g_ulNumberOfTransitionVisualMaterials = M_RD(unsigned int);
+    GLI_g_ulNumberOfVisualMaterials = M_RD(unsigned int);
     memcpy(GLI_g_StaticCopyOfArrayOfVisualMaterial, *(void**)pcCMBAddress, GLI_g_ulNumberOfVisualMaterials * 4);
     fn_v_Transition_CorrectTextureChannelTable();
     pcCMBAddress += 4;
-    pcAnimCMBAddress = M_READ(char*);
+    pcAnimCMBAddress = M_RD(char*);
     PLD_fn_vReadAnimationsBanks(&pcAnimCMBAddress, 1, 4);
 
     SND_fn_bInitDataLoadSnd("Rayman3");
@@ -6263,7 +6337,7 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
 
     SND_fn_vStartLoad();
 
-    { char szLevelBank[1024]; GLI_PrintDebugString("SND LEVEL BANK"); strcpy(szLevelBank, fn_p_szGetLevelName()); Strrchr(szLevelBank, 0); PLD_vClearCop0Register24Plain(); SND_fn_bLoadBank(szLevelBank); GLI_PrintDebugString("SND LEVEL BANK END"); }
+    { char ch_Buffer[1024]; GLI_PrintDebugString("SND LEVEL BANK"); strcpy(ch_Buffer, fn_p_szGetLevelName()); pch_Next = Strrchr(ch_Buffer, 0); PLD_vClearCop0Register24Plain(); SND_fn_bLoadBank(ch_Buffer); GLI_PrintDebugString("SND LEVEL BANK END"); }
 
     GLI_PrintDebugString("OPTIONAL BANKS");
 
@@ -6281,9 +6355,9 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
             if (!g_ax_pA3dGENERAL[p_stThisFamily->ucStorageBank] &&
                 GAM_fn_bIsFamilyToLoad(ucFamilyId))
             {
-                { unsigned char ucBank = p_stThisFamily->ucStorageBank; char szAnimName[40]; char* pcFamilyAnimCMBAddress; sprintf(szAnimName, "%s\\ani%d", _szLevelName, ucBank - 5); pcFamilyAnimCMBAddress = PLD_fn_pcLoadArea((unsigned char)ucBank + 102, szAnimName); if (pcFamilyAnimCMBAddress) { g_pcAnimationsTimeStamp = (int)pcFamilyAnimCMBAddress; pcFamilyAnimCMBAddress += 40; pcFamilyAnimCMBAddress += 4; PLD_fn_vReadAnimationsBanks(&pcFamilyAnimCMBAddress, (unsigned short)ucBank, 1); } }
+                PLD_fn_vLoadFamilyAnimations(_szLevelName, p_stThisFamily->ucStorageBank);
 
-                { static char s_szNumericName[4]; sprintf(s_szNumericName, "%d", ucFamilyId); SND_fn_bLoadBank(s_szNumericName); }
+                PLD_fn_vLoadFamilyBank(ucFamilyId);
             }
         }
     }
@@ -6329,13 +6403,13 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     g_stBeginMapSoundEvent.pstPtr = SND_fn_pstGetBlockEventFromId(u32MapSoundEventId);
     g_bBeginMapSoundEventFlag = g_stBeginMapSoundEvent.pstPtr != NULL;
 
-    for (ulIndex = 0; ulIndex < u32NbSoundEventForTransit; ulIndex++)
+    for (i = 0; i < u32NbSoundEventForTransit; i++)
     {
-        int iTemp; unsigned int* p_u32Event = (unsigned int*)(pcTransitStartCMBAddress + pu32SoundEventIdArray[iTemp = ulIndex]); *p_u32Event = (unsigned int)SND_fn_pstGetBlockEventFromId(*p_u32Event);
+        PLD_fn_vResolveSoundEvent((unsigned int*)(pcTransitStartCMBAddress + pu32SoundEventIdArray[i]));
     }
-    for (ulIndex = u32NbSoundEventForTransit; ulIndex < u32NbSoundEvent; ulIndex++)
+    for (i = u32NbSoundEventForTransit; i < u32NbSoundEvent; i++)
     {
-        int iTemp; unsigned int* p_u32Event = (unsigned int*)(pcStartCMBAddress + pu32SoundEventIdArray[iTemp = ulIndex]); *p_u32Event = (unsigned int)SND_fn_pstGetBlockEventFromId(*p_u32Event);
+        PLD_fn_vResolveSoundEvent((unsigned int*)(pcStartCMBAddress + pu32SoundEventIdArray[i]));
     }
 
     GLI_PrintDebugString("SND REFERENCE FINISHED");

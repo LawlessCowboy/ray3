@@ -3275,33 +3275,25 @@ void GLI_vSendEITToSpriteGeneratorNew(GEO_tdstElementIndexedTriangles_* p_stEIT,
 void GLI_vSendEITToSpriteGeneratorNewSimple(GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, float* pLightMap, float (*pV1)[4], float (*pU1)[4], float** pVertexTransparency)
 {
     unsigned int i;
-    float fAddU;
-    float fAddV;
+    float fAddU, fAddV;
     unsigned int bAdditive;
     float DU;
     float DV;
     J_New_ParticleFace_ Face;
-    unsigned int NbGenerated;
+    unsigned int NbGenerated = 0;
     unsigned int* pNbGenSave;
     unsigned int I1[3];
     GLI_SpecificPS2GL_Structure_* pSpecif;
     GEO_tdstTripledIndex_* p_stListOfFacesTripled;
     float NoiseLevel;
-    unsigned int NoScroll;
-    float LM1;
-    float LM2;
-    float LM3;
+    unsigned int NoScroll = 0;
+    float LM1, LM2, LM3;
+    float (*pV)[4] = pV1;
     float (*pParticles)[4];
-    float (*pV)[4];
+    float fr, fg, fb;
     int j;
-    float fr;
-    float fg;
-    float fb;
-    float fa;
     ISI_tdstColor_* p_SRCColors;
 
-    NbGenerated = 0;
-    NoScroll = 0;
     pSpecif = GLI_pstGetSpecificStructureFromEIT(p_stEIT);
     GLI_vClearCop0Register24();
     bAdditive = GLI_bIsMaterialAdditive(p_stEIT->hVisualMaterial);
@@ -3315,15 +3307,12 @@ void GLI_vSendEITToSpriteGeneratorNewSimple(GEO_tdstElementIndexedTriangles_* p_
         {
             pSpecif->SpriteGenArray = ((unsigned int (*)(unsigned int))PS2glAllocator64)(0x20010);
             pNbGenSave = (unsigned int*)pSpecif->SpriteGenArray;
-            pParticles = (float (*)[4])((unsigned int)pNbGenSave + 0x10);
             if (pNbGenSave == NULL)
             {
                 GLI_vClearCop0Register24();
                 return;
             }
-            else
-            {
-            }
+            pParticles = (float (*)[4])((unsigned int)pNbGenSave + 0x10);
         }
         else
         {
@@ -3343,11 +3332,9 @@ void GLI_vSendEITToSpriteGeneratorNewSimple(GEO_tdstElementIndexedTriangles_* p_
         if (DV <= 0.1f)
             DV = 0.1f;
 
-        pV = pV1;
         p_stListOfFacesTripled = p_stEIT->d_stListOfFacesTripled;
-        fAddV = 1000.0f * g_ffFrameTime;
-        fAddU = fAddV * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU;
-        fAddV = fAddV * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV;
+        fAddU = (float)(1000.0f * g_ffFrameTime) * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU;
+        fAddV = (float)(1000.0f * g_ffFrameTime) * ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV;
 
         for (i = 0; i < p_stEIT->xNbFaces; i++)
         {
@@ -3465,6 +3452,29 @@ void GLI_vSendEITToSpriteGeneratorNewSimple(GEO_tdstElementIndexedTriangles_* p_
     GLI_vClearCop0Register24();
 }
 
+/* Multiplies each column of a 4x4 matrix by a vector on VU0 (macro mode);
+   the VU0 instructions have no C form (same helper as u_drawAGO2.c). */
+inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float (*_dst)[4])
+{
+    asm {
+        .set noreorder
+        lqc2 vf5, 0x0(_vec)
+        lqc2 vf1, 0x0(_src)
+        lqc2 vf2, 0x10(_src)
+        lqc2 vf3, 0x20(_src)
+        lqc2 vf4, 0x30(_src)
+        vmul.xyzw vf1, vf1, vf5
+        vmul.xyzw vf2, vf2, vf5
+        vmul.xyzw vf3, vf3, vf5
+        vmul.xyzw vf4, vf4, vf5
+        sqc2 vf1, 0x0(_dst)
+        sqc2 vf2, 0x10(_dst)
+        sqc2 vf3, 0x20(_dst)
+        sqc2 vf4, 0x30(_dst)
+        .set reorder
+    }
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSpriteGen.c lines 1633–1754 */
 /* addr: 0x002b9540  size: 1044 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -3563,9 +3573,6 @@ void J_New_DrawSpriteGenList(GLI_tdstMaterial_* pMat, float (*pParticleList)[4],
     float ModelView[4][4];
     float sx;
     float sy;
-    float* pNeg;
-    float* pSrc;
-    float* pDst;
 
     RemainingNbSprites = NbSprites - (NbSprites / 20) * 20;
     if (RemainingNbSprites < 4)
@@ -3583,25 +3590,7 @@ void J_New_DrawSpriteGenList(GLI_tdstMaterial_* pMat, float (*pParticleList)[4],
     GLI_vInitGLProjectionMatrix();
     PS2glMatrixMode(0x1700);
 
-    pSrc = (float*)(GLI_BIG_GLOBALS_gs_st_CurrentMatrix + 0x10);
-    pNeg = GLI_g_NegVect;
-    pDst = (float*)ModelView;
-    asm {
-        lqc2 $vf5, 0x0(pNeg)
-        lqc2 $vf1, 0x0(pSrc)
-        lqc2 $vf2, 0x10(pSrc)
-        lqc2 $vf3, 0x20(pSrc)
-        lqc2 $vf4, 0x30(pSrc)
-        vmul.xyzw $vf1, $vf1, $vf5
-        vmul.xyzw $vf2, $vf2, $vf5
-        vmul.xyzw $vf3, $vf3, $vf5
-        vmul.xyzw $vf4, $vf4, $vf5
-        sqc2 $vf1, 0x0(pDst)
-        sqc2 $vf2, 0x10(pDst)
-        sqc2 $vf3, 0x20(pDst)
-        sqc2 $vf4, 0x30(pDst)
-    }
-    ModelView[3][3] = 1.0f;
+    PS2_M_vMulMatrixColumnsByVector((float (*)[4])(GLI_BIG_GLOBALS_gs_st_CurrentMatrix + 0x10), GLI_g_NegVect, ModelView); ModelView[3][3] = 1.0f;
     PS2glLoadMatrixf(ModelView);
     GLI_AddNormalInterpolation(GLI_BIG_GLOBALS_gs_st_CurrentMatrix + 0x10);
 

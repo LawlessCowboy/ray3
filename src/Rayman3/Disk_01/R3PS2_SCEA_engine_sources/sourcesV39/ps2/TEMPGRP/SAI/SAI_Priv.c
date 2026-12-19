@@ -172,6 +172,17 @@ unsigned char SAI_fn_bFreeAnElementFromList(SAI_tdstInternalStructure_* p_stInte
     return bFound;
 }
 
+inline unsigned char SAI_fn_ucComputeBitPosition(unsigned char _ucMask)
+{
+    unsigned char i;
+    for (i = 0; i < 8; i++)
+    {
+        if (_ucMask & 0x01) return i;
+        _ucMask >>= 1;
+    }
+    return 10;
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SAI\SAI_Priv.c lines 177–302 */
 /* addr: 0x003193b0  size: 924 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -281,31 +292,10 @@ unsigned char SAI_fn_bInsertAnElementInList(SAI_tdstInternalStructure_* p_stInte
     switch (eTypeOfData & 0xffff)
     {
     case 0x8000:
-    {
-        unsigned int ulMask;
-        unsigned char ucPos;
-
         hListEntry->eFlags = (unsigned short)((short)eUserFlags | 0x8000);
-        ulMask = (unsigned char)ulSizeOfData;
-        ucPos = 0;
-        while (ucPos < 8)
-        {
-            if (((unsigned char)ulMask) & 1)
-            {
-                hListEntry->uData.stBooleanData.ucBitPosition = ucPos;
-                /* The retail code leaves the loop with the "no free bit" case
-                   in the loop's exit block only, so the search needs a jump
-                   over the fallback store (MWCC has no while/else). */
-                goto ucBooleanFound;
-            }
-            ulMask = (unsigned char)(ulMask >> 1);
-            ucPos = (unsigned char)(ucPos + 1);
-        }
-        hListEntry->uData.stBooleanData.ucBitPosition = 10;
-ucBooleanFound:
+        hListEntry->uData.stBooleanData.ucBitPosition = SAI_fn_ucComputeBitPosition((unsigned char)ulSizeOfData);
         hListEntry->uData.stBooleanData.ucCharData = (char)((signed char*)p_stData)[0] & (char)ulSizeOfData;
-    }
-    break;
+        break;
     case 0x1000:
         hListEntry->eFlags = (unsigned short)((short)eUserFlags | 0x1000);
         hListEntry->uData.ucCharData = ((unsigned char*)p_stData)[0];

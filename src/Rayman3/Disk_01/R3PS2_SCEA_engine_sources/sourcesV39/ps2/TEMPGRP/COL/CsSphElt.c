@@ -2201,42 +2201,49 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes(COL_tdstGV
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Rayman 2 CsBoxElt.c COL_fn_vCollideStaticAlignedBoxWithStaticSphere shape and
+   retail debug local names. Function-scoped optimization level 4 gives retail's
+   x, y, z load order for the MTH3D_M_vMiddleVector centre (add, then halve).
+   Residual: retail reads a6_Distance[xIndexClosest] with the array base
+   unfolded (addiu v0,sp,0x70; addu v0,v0,idx*4); every cast spelling that
+   unfolds it makes the array escape and kills the CSE of the box loads. */
+#pragma push
+#pragma optimization_level 4
 void COL_fn_vCollideStaticSphereWithStaticAlignedBox(COL_tdstGVForCollision_* p_stGV)
 {
-    float a6_xDistance[6];
-    MTH3D_tdstVector_ stPointBox;
+    MTH3D_tdstVector_ stHitPoint;
     MTH3D_tdstVector_ stVectCenterHit;
-    MTH3D_tdstVector_ stNewPoint;
-    MTH3D_tdstVector_ stHitNormal;
-    MTH3D_tdstVector_ stTranslation;
-    MTH3D_tdstVector_ stMovementVector;
-    MTH3D_tdstVector_ stEndPosition;
-    MTH3D_tdstVector_ stHit;
+    MTH3D_tdstVector_ stPointBox;
     MTH3D_tdstVector_ stNormal;
-    float xT = 0.0f;
-    unsigned char bCollide = 0;
-    MTH3D_tdstVector_ stCenter;
-    float xHalfX;
-    float xHalfY;
-    float xHalfZ;
-    float xNorm;
-    float xDistance;
-    short xNbInside;
+    MTH3D_tdstVector_ stTrans;
+    MTH3D_tdstVector_ stMovementVector;
+    float xTrans;
+    float a6_Distance[6];
+    short xIndexClosest;
     short xIndex;
+    MTH3D_tdstVector_ stEndPosition;
+    float xHalfEdge;
+    float yHalfEdge;
+    float zHalfEdge;
+    unsigned char bCollide = 0;
+    float tempTime = 0.0f;
+    MTH3D_tdstVector_ tempHit;
+    MTH3D_tdstVector_ tempNormal;
+    MTH3D_tdstVector_ stCenterPoint;
     MTH3D_tdstVector_* p_stTranslation;
 
-    stCenter.xX = 0.5f * (p_stGV->p_stStaticMinPoint->xX + p_stGV->p_stStaticMaxPoint->xX); stCenter.xY = 0.5f * (p_stGV->p_stStaticMinPoint->xY + p_stGV->p_stStaticMaxPoint->xY); stCenter.xZ = 0.5f * (p_stGV->p_stStaticMinPoint->xZ + p_stGV->p_stStaticMaxPoint->xZ);
+    stCenterPoint.xX = p_stGV->p_stStaticMinPoint->xX + p_stGV->p_stStaticMaxPoint->xX; stCenterPoint.xY = p_stGV->p_stStaticMinPoint->xY + p_stGV->p_stStaticMaxPoint->xY; stCenterPoint.xZ = p_stGV->p_stStaticMinPoint->xZ + p_stGV->p_stStaticMaxPoint->xZ; stCenterPoint.xX = 0.5f * stCenterPoint.xX; stCenterPoint.xY = 0.5f * stCenterPoint.xY; stCenterPoint.xZ = 0.5f * stCenterPoint.xZ; 
 
-    xHalfX = p_stGV->p_stStaticMaxPoint->xX - stCenter.xX;
-    xHalfY = p_stGV->p_stStaticMaxPoint->xY - stCenter.xY;
-    xHalfZ = p_stGV->p_stStaticMaxPoint->xZ - stCenter.xZ;
+    xHalfEdge = p_stGV->p_stStaticMaxPoint->xX - stCenterPoint.xX;
+    yHalfEdge = p_stGV->p_stStaticMaxPoint->xY - stCenterPoint.xY;
+    zHalfEdge = p_stGV->p_stStaticMaxPoint->xZ - stCenterPoint.xZ;
 
-    p_stGV->StaticMaxPoint.xX = stCenter.xX + xHalfX;
-    p_stGV->StaticMinPoint.xX = stCenter.xX - xHalfX;
-    p_stGV->StaticMaxPoint.xY = stCenter.xY + xHalfY;
-    p_stGV->StaticMinPoint.xY = stCenter.xY - xHalfY;
-    p_stGV->StaticMaxPoint.xZ = stCenter.xZ + xHalfZ;
-    p_stGV->StaticMinPoint.xZ = stCenter.xZ - xHalfZ;
+    p_stGV->StaticMaxPoint.xX = stCenterPoint.xX + xHalfEdge;
+    p_stGV->StaticMinPoint.xX = stCenterPoint.xX - xHalfEdge;
+    p_stGV->StaticMaxPoint.xY = stCenterPoint.xY + yHalfEdge;
+    p_stGV->StaticMinPoint.xY = stCenterPoint.xY - yHalfEdge;
+    p_stGV->StaticMaxPoint.xZ = stCenterPoint.xZ + zHalfEdge;
+    p_stGV->StaticMinPoint.xZ = stCenterPoint.xZ - zHalfEdge;
 
     COL_fn_vMinMaxBox2VerticesBox(p_stGV->a8_stStatic8VBox, &p_stGV->StaticMinPoint, &p_stGV->StaticMaxPoint);
 
@@ -2254,9 +2261,9 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox(COL_tdstGVForCollision_* p_
         {
             bCollide = 0xFF;
         }
-        else if (INT_fn_bIntersectSegmentWithBox(&p_stGV->stDinST1Point, &p_stGV->stDinST0Point, &stMovementVector, &p_stGV->StaticMinPoint, &p_stGV->StaticMaxPoint, &xT, &stHit, &stNormal))
+        else if (INT_fn_bIntersectSegmentWithBox(&p_stGV->stDinST1Point, &p_stGV->stDinST0Point, &stMovementVector, &p_stGV->StaticMinPoint, &p_stGV->StaticMaxPoint, &tempTime, &tempHit, &tempNormal))
         {
-            if (xT >= 0.0f && xT <= 1.0f)
+            if (tempTime >= 0.0f && tempTime <= 1.0f)
             {
                 bCollide = 0xFF;
             }
@@ -2264,110 +2271,112 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox(COL_tdstGVForCollision_* p_
 
         if (bCollide)
         {
-            xNbInside = 0;
+            xIndex = 0;
             if (p_stGV->stDinST0Point.xX > p_stGV->StaticMaxPoint.xX)
-                stPointBox.xX = p_stGV->StaticMaxPoint.xX;
+                stHitPoint.xX = p_stGV->StaticMaxPoint.xX;
             else if (p_stGV->stDinST0Point.xX < p_stGV->StaticMinPoint.xX)
-                stPointBox.xX = p_stGV->StaticMinPoint.xX;
+                stHitPoint.xX = p_stGV->StaticMinPoint.xX;
             else
             {
-                stPointBox.xX = p_stGV->stDinST0Point.xX;
-                xNbInside++;
+                stHitPoint.xX = p_stGV->stDinST0Point.xX;
+                xIndex++;
             }
 
             if (p_stGV->stDinST0Point.xY > p_stGV->StaticMaxPoint.xY)
-                stPointBox.xY = p_stGV->StaticMaxPoint.xY;
+                stHitPoint.xY = p_stGV->StaticMaxPoint.xY;
             else if (p_stGV->stDinST0Point.xY < p_stGV->StaticMinPoint.xY)
-                stPointBox.xY = p_stGV->StaticMinPoint.xY;
+                stHitPoint.xY = p_stGV->StaticMinPoint.xY;
             else
             {
-                stPointBox.xY = p_stGV->stDinST0Point.xY;
-                xNbInside++;
+                stHitPoint.xY = p_stGV->stDinST0Point.xY;
+                xIndex++;
             }
 
             if (p_stGV->stDinST0Point.xZ > p_stGV->StaticMaxPoint.xZ)
-                stPointBox.xZ = p_stGV->StaticMaxPoint.xZ;
+                stHitPoint.xZ = p_stGV->StaticMaxPoint.xZ;
             else if (p_stGV->stDinST0Point.xZ < p_stGV->StaticMinPoint.xZ)
-                stPointBox.xZ = p_stGV->StaticMinPoint.xZ;
+                stHitPoint.xZ = p_stGV->StaticMinPoint.xZ;
             else
             {
-                stPointBox.xZ = p_stGV->stDinST0Point.xZ;
-                xNbInside++;
+                stHitPoint.xZ = p_stGV->stDinST0Point.xZ;
+                xIndex++;
             }
 
-            ((int*)&stNewPoint)[0] = ((int*)&stPointBox)[0]; ((int*)&stNewPoint)[1] = ((int*)&stPointBox)[1]; ((int*)&stNewPoint)[2] = ((int*)&stPointBox)[2];
+            ((int*)&stPointBox)[0] = ((int*)&stHitPoint)[0]; ((int*)&stPointBox)[1] = ((int*)&stHitPoint)[1]; ((int*)&stPointBox)[2] = ((int*)&stHitPoint)[2];
 
-            if (xNbInside == 3)
+            if (xIndex == 3)
             {
-                xIndex = 0;
-                a6_xDistance[0] = p_stGV->StaticMaxPoint.xX - p_stGV->stDinST0Point.xX;
-                a6_xDistance[1] = p_stGV->stDinST0Point.xX - p_stGV->StaticMinPoint.xX;
-                if (a6_xDistance[1] < a6_xDistance[0])
-                    xIndex = 1;
-                a6_xDistance[2] = p_stGV->StaticMaxPoint.xY - p_stGV->stDinST0Point.xY;
-                if (a6_xDistance[2] < a6_xDistance[xIndex])
-                    xIndex = 2;
-                a6_xDistance[3] = p_stGV->stDinST0Point.xY - p_stGV->StaticMinPoint.xY;
-                if (a6_xDistance[3] < a6_xDistance[xIndex])
-                    xIndex = 3;
-                a6_xDistance[4] = p_stGV->StaticMaxPoint.xZ - p_stGV->stDinST0Point.xZ;
-                if (a6_xDistance[4] < a6_xDistance[xIndex])
-                    xIndex = 4;
-                a6_xDistance[5] = p_stGV->stDinST0Point.xZ - p_stGV->StaticMinPoint.xZ;
-                if (a6_xDistance[5] < a6_xDistance[xIndex])
-                    xIndex = 5;
+                a6_Distance[0] = p_stGV->StaticMaxPoint.xX - p_stGV->stDinST0Point.xX;
+                xIndexClosest = 0;
+                a6_Distance[1] = p_stGV->stDinST0Point.xX - p_stGV->StaticMinPoint.xX;
+                if (a6_Distance[1] < a6_Distance[xIndexClosest])
+                    xIndexClosest = 1;
+                a6_Distance[2] = p_stGV->StaticMaxPoint.xY - p_stGV->stDinST0Point.xY;
+                if (a6_Distance[2] < a6_Distance[xIndexClosest])
+                    xIndexClosest = 2;
+                a6_Distance[3] = p_stGV->stDinST0Point.xY - p_stGV->StaticMinPoint.xY;
+                if (a6_Distance[3] < a6_Distance[xIndexClosest])
+                    xIndexClosest = 3;
+                a6_Distance[4] = p_stGV->StaticMaxPoint.xZ - p_stGV->stDinST0Point.xZ;
+                if (a6_Distance[4] < a6_Distance[xIndexClosest])
+                    xIndexClosest = 4;
+                a6_Distance[5] = p_stGV->stDinST0Point.xZ - p_stGV->StaticMinPoint.xZ;
+                if (a6_Distance[5] < a6_Distance[xIndexClosest])
+                    xIndexClosest = 5;
 
-                switch (xIndex)
+                switch (xIndexClosest)
                 {
                     case 0:
-                        stNewPoint.xX = p_stGV->StaticMaxPoint.xX;
+                        stPointBox.xX = p_stGV->StaticMaxPoint.xX;
                         break;
                     case 1:
-                        stNewPoint.xX = p_stGV->StaticMinPoint.xX;
+                        stPointBox.xX = p_stGV->StaticMinPoint.xX;
                         break;
                     case 2:
-                        stNewPoint.xY = p_stGV->StaticMaxPoint.xY;
+                        stPointBox.xY = p_stGV->StaticMaxPoint.xY;
                         break;
                     case 3:
-                        stNewPoint.xY = p_stGV->StaticMinPoint.xY;
+                        stPointBox.xY = p_stGV->StaticMinPoint.xY;
                         break;
                     case 4:
-                        stNewPoint.xZ = p_stGV->StaticMaxPoint.xZ;
+                        stPointBox.xZ = p_stGV->StaticMaxPoint.xZ;
                         break;
                     case 5:
-                        stNewPoint.xZ = p_stGV->StaticMinPoint.xZ;
+                        stPointBox.xZ = p_stGV->StaticMinPoint.xZ;
+                        break;
                 }
 
-                stVectCenterHit.xX = stNewPoint.xX - p_stGV->stDinST0Point.xX; stVectCenterHit.xY = stNewPoint.xY - p_stGV->stDinST0Point.xY; stVectCenterHit.xZ = stNewPoint.xZ - p_stGV->stDinST0Point.xZ;
+                stVectCenterHit.xX = stPointBox.xX - p_stGV->stDinST0Point.xX; stVectCenterHit.xY = stPointBox.xY - p_stGV->stDinST0Point.xY; stVectCenterHit.xZ = stPointBox.xZ - p_stGV->stDinST0Point.xZ;
 
-                { float xX, xY, xZ, xSqrNorm; xSqrNorm = MTH_M_xSqrNorm(stVectCenterHit.xX, stVectCenterHit.xY, stVectCenterHit.xZ); xZ = stVectCenterHit.xZ; xY = stVectCenterHit.xY; xX = stVectCenterHit.xX; xNorm = MTH_M_xSqrt(xSqrNorm); if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; stHitNormal.xX = xInv * xX; stHitNormal.xY = xInv * xY; stHitNormal.xZ = xInv * xZ; } else stHitNormal = stVectCenterHit;
+                { float xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(stVectCenterHit.xX, stVectCenterHit.xY, stVectCenterHit.xZ)); if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; stNormal.xX = xInv * stVectCenterHit.xX; stNormal.xY = xInv * stVectCenterHit.xY; stNormal.xZ = xInv * stVectCenterHit.xZ; } else stNormal = stVectCenterHit; }
 
-                xDistance = p_stGV->xDynamicRadius + MTH3D_M_xDotProduct(stHitNormal.xX, xX, stHitNormal.xY, xY, stHitNormal.xZ, xZ); }
+                xTrans = p_stGV->xDynamicRadius + MTH3D_M_xDotProductVector(&stNormal, &stVectCenterHit);
 
-                stTranslation.xX = xDistance * stHitNormal.xX; stTranslation.xY = xDistance * stHitNormal.xY; stTranslation.xZ = xDistance * stHitNormal.xZ;
+                stTrans.xX = xTrans * stNormal.xX; stTrans.xY = xTrans * stNormal.xY; stTrans.xZ = xTrans * stNormal.xZ;
             }
             else
             {
-                stVectCenterHit.xX = stNewPoint.xX - p_stGV->stDinST0Point.xX; stVectCenterHit.xY = stNewPoint.xY - p_stGV->stDinST0Point.xY; stVectCenterHit.xZ = stNewPoint.xZ - p_stGV->stDinST0Point.xZ;
+                stVectCenterHit.xX = stPointBox.xX - p_stGV->stDinST0Point.xX; stVectCenterHit.xY = stPointBox.xY - p_stGV->stDinST0Point.xY; stVectCenterHit.xZ = stPointBox.xZ - p_stGV->stDinST0Point.xZ;
 
-                xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(stVectCenterHit.xX, stVectCenterHit.xY, stVectCenterHit.xZ)); if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; stHitNormal.xX = xInv * stVectCenterHit.xX; stHitNormal.xY = xInv * stVectCenterHit.xY; stHitNormal.xZ = xInv * stVectCenterHit.xZ; } else stHitNormal = stVectCenterHit;
+                { float xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(stVectCenterHit.xX, stVectCenterHit.xY, stVectCenterHit.xZ)); if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; stNormal.xX = xInv * stVectCenterHit.xX; stNormal.xY = xInv * stVectCenterHit.xY; stNormal.xZ = xInv * stVectCenterHit.xZ; } else stNormal = stVectCenterHit; }
 
-                stHitNormal.xX = -stHitNormal.xX; stHitNormal.xY = -stHitNormal.xY; stHitNormal.xZ = -stHitNormal.xZ;
+                stNormal.xX = -stNormal.xX; stNormal.xY = -stNormal.xY; stNormal.xZ = -stNormal.xZ;
 
-                xDistance = p_stGV->xDynamicRadius + MTH3D_M_xDotProductVector(&stHitNormal, &stVectCenterHit);
+                xTrans = p_stGV->xDynamicRadius + MTH3D_M_xDotProductVector(&stNormal, &stVectCenterHit);
 
-                stTranslation.xX = xDistance * stHitNormal.xX; stTranslation.xY = xDistance * stHitNormal.xY; stTranslation.xZ = xDistance * stHitNormal.xZ;
+                stTrans.xX = xTrans * stNormal.xX; stTrans.xY = xTrans * stNormal.xY; stTrans.xZ = xTrans * stNormal.xZ;
             }
 
             stMovementVector.xX = -p_stGV->stDinST01Vector.xX; stMovementVector.xY = -p_stGV->stDinST01Vector.xY; stMovementVector.xZ = -p_stGV->stDinST01Vector.xZ;
 
             p_stTranslation = (MTH3D_tdstVector_*)&p_stGV->p_stStaticGeomObjMatrix->stTransformMatrix.stCol_3;
 
-            stPointBox.xX = stPointBox.xX + p_stTranslation->xX; stPointBox.xY = stPointBox.xY + p_stTranslation->xY; stPointBox.xZ = stPointBox.xZ + p_stTranslation->xZ;
+            stHitPoint.xX = stHitPoint.xX + p_stTranslation->xX; stHitPoint.xY = stHitPoint.xY + p_stTranslation->xY; stHitPoint.xZ = stHitPoint.xZ + p_stTranslation->xZ;
 
             MAT_fn_vApplyOnVertex(&stEndPosition, p_stGV->p_stStaticGeomObjMatrix, &p_stGV->stDinST0Point);
 
-            COL_fn_vAddInStaticCollisionTable(-1.0f, &stTranslation, &stPointBox, &stHitNormal, p_stGV->hDynamicMaterial, p_stGV->hStaticMaterial, 3, 4, (void*)p_stGV->p_vParameter1, p_stGV->sParameter2, &stMovementVector, p_stGV->xDynamicRadius, &stEndPosition);
+            COL_fn_vAddInStaticCollisionTable(-1.0f, &stTrans, &stHitPoint, &stNormal, p_stGV->hDynamicMaterial, p_stGV->hStaticMaterial, 3, 4, (void*)p_stGV->p_vParameter1, p_stGV->sParameter2, &stMovementVector, p_stGV->xDynamicRadius, &stEndPosition);
         }
     }
 }
+#pragma pop

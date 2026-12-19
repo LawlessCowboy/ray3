@@ -1,0 +1,33 @@
+# Files built with Compiler/mwcps2-3.0.3-pad7b-spunfold (tools/patch_mwcc_303.py): pad7b-unfold
+# plus retail's unfolded base for variable-indexed stack arrays ('addiu base,sp,OFF;
+# addu base,base,idx*4; lwc1 0(base)'; no released build emits it). This list takes priority
+# over compiler-3.0.3-unfold-sources.txt. Evidence: 99 such sites in ~27 game files in asm/,
+# against 40 folded ones in u_drawSpriteGen and SDK code. A file is added only with every
+# recorded match in it rechecked under this compiler.
+# CsSphElt.c: COL_fn_vCollideStaticSphereWithStaticAlignedBox matches 2028/2028 only here
+# (2016/2028 under every stock build); its recorded matches were rechecked under this compiler.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/CsSphElt.c
+# Files with (T*)(int)array / (int)array + i*n stack-array casts moved here 2026-12-17 (user-approved): every recorded match in each file was rechecked under this compiler and none was lost (SDLInterpol 9, morph 17, IntersGO 4, KeyMenu2D 5, Sectmir 6, Functio1 47, WaterFx 18, PlayAnim 34, a3x_intn 16, camera 4, u_LoadingScreen 11, HiePick 4, ZdxStuff 24, AGO2 60, AGO3 107).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLInterpol.cpp
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MOR/specif/morph.c
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/IntersGO.c
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/KeyMenu2D.c
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectmir.c
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Functio1.cxx
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SFX/WaterFx.cpp
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/PlayAnim.c
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/Interpol/a3x_intn.c
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/camera.cxx
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_LoadingScreen.cpp
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HiePick.c
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/ZdxStuff.c
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO2.c
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp
+# Ago/AGO.c: added once its worker finished; all 48 recorded matches rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO.c
+# AI/AIGame/Function.c: added once its worker finished; all 53 recorded matches rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Function.c
+# u_drawInterf.c: GLI_vShowVignette/FromHandle need the unfolded stack-array base; the other 10 recorded matches still match
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c
+# MEC/DNMCame.c: +DNM_p_stObstacleCameraObstacle (plain stack-array indexing); all 9 other recorded matches rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/DNMCame.c

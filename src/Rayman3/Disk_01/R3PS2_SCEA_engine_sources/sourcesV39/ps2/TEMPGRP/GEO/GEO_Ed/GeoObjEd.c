@@ -243,6 +243,62 @@ unsigned char GEO_bIsLookAt(GEO_tdstGeometricObject_* p_stObj)
     return p_stObj->ulType;
 }
 
+inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* _p_stV)
+{
+    float z = _p_stV->xZ;
+    float y = _p_stV->xY;
+    float x = _p_stV->xX;
+    float xSqr;
+    float xN;
+    MTH_SQR3_TO(xSqr, x, y, z)
+    MTH_SQRT_TO(xN, xSqr)
+    return xN;
+}
+
+inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
+{
+    _p_stDest->xX = _p_stA->xX - _p_stB->xX; _p_stDest->xY = _p_stA->xY - _p_stB->xY; _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
+}
+
+#define MTH3D_M_vNormalizeVector(VectDest, VectA) \
+    { \
+        register float xNorm = MTH3D_M_xNormVector(VectA); \
+        if (xNorm != 0.0f) \
+        { \
+            xNorm = 1.0f / xNorm; \
+            (VectDest)->xX = xNorm * (VectA)->xX; (VectDest)->xY = xNorm * (VectA)->xY; (VectDest)->xZ = xNorm * (VectA)->xZ; \
+        } \
+    }
+#define MTH_CROSS_TO(_result, _a, _b, _c, _d) \
+    asm { mula.s _a, _b }                       \
+    asm { msub.s _result, _c, _d }
+#define MTH_CROSS_COMPONENT_TO(_destination, _leftA, _rightB, _leftC, _rightD) \
+    do {                                                                        \
+        float _mthLeftA;                                                        \
+        float _mthRightB;                                                       \
+        float _mthLeftC;                                                        \
+        float _mthRightD;                                                       \
+        float _mthResult;                                                       \
+        _mthRightD = (_rightD);                                                 \
+        _mthLeftC = (_leftC);                                                   \
+        _mthRightB = (_rightB);                                                 \
+        _mthLeftA = (_leftA);                                                   \
+        MTH_CROSS_TO(_mthResult, _mthLeftA, _mthRightB, _mthLeftC, _mthRightD); \
+        (_destination) = _mthResult;                                            \
+    } while (0)
+#define MTH3D_M_vCrossProductVector(VectDest, VectA, VectB) \
+    { \
+        MTH_CROSS_COMPONENT_TO((VectDest)->xX, (VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY); \
+        MTH_CROSS_COMPONENT_TO((VectDest)->xY, (VectA)->xZ, (VectB)->xX, (VectA)->xX, (VectB)->xZ); \
+        MTH_CROSS_COMPONENT_TO((VectDest)->xZ, (VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX); \
+    }
+#define MTH3D_M_vCopyVectorWords(VectDest, VectA) \
+    { \
+        ((unsigned int*)(VectDest))[0] = ((unsigned int*)(VectA))[0]; \
+        ((unsigned int*)(VectDest))[1] = ((unsigned int*)(VectA))[1]; \
+        ((unsigned int*)(VectDest))[2] = ((unsigned int*)(VectA))[2]; \
+    }
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 875–966 */
 /* addr: 0x002a4650  size: 1332 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -299,79 +355,49 @@ unsigned char GEO_bIsLookAt(GEO_tdstGeometricObject_* p_stObj)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void GEO_vTurnLookAt(GEO_tdstGeometricObject_* p_stObj, GLD_tdstViewportAttributes_* hVpt, GLI_tdstCamera_* _pstCameraFromPushBuffer, MAT_tdstTransformation_* p_stCurrentMatrix)
 {
     MAT_tdstTransformation_ hCameraPosInv;
     MTH3D_tdstVector_ stX;
     MTH3D_tdstVector_ stY;
     MTH3D_tdstVector_ stZ;
-    MTH4D_tdstVector_* p_stCol;
 
     if (_pstCameraFromPushBuffer == NULL) { _pstCameraFromPushBuffer = *hVpt->p_vSpecificToXD; } MAT_fn_vInvertRotation(&hCameraPosInv, &_pstCameraFromPushBuffer->stMatrix);
-    p_stCol = &hCameraPosInv.stTransformMatrix.stCol_3;
-    stX.xX = p_stCol->xX - p_stCurrentMatrix->stTransformMatrix.stCol_3.xX; stX.xY = p_stCol->xY - p_stCurrentMatrix->stTransformMatrix.stCol_3.xY; stX.xZ = p_stCol->xZ - p_stCurrentMatrix->stTransformMatrix.stCol_3.xZ;
+    MTH3D_M_vSubVector(&stX, (MTH3D_tdstVector_*)&hCameraPosInv.stTransformMatrix.stCol_3, (MTH3D_tdstVector_*)&p_stCurrentMatrix->stTransformMatrix.stCol_3);
     if (stX.xX == 0.0f && stX.xY == 0.0f && stX.xZ == 0.0f) { return; }
-    {
-        float xNorm, xSqrNorm, xX, xY, xZ;
-
-        xX = stX.xX; xY = stX.xY; xZ = stX.xZ;
-        MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
-        if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; stX.xX = xNorm * stX.xX; stX.xY = xNorm * stX.xY; stX.xZ = xNorm * stX.xZ; }
-    }
+    MTH3D_M_vNormalizeVector(&stX, &stX)
     if (p_stObj->ulType == 3)
     {
-        MTH3D_M_vCopyVector(&stY, &p_stCurrentMatrix->stTransformMatrix.stCol_1)
-        stZ.xX = stX.xY * stY.xZ - stX.xZ * stY.xY; stZ.xY = stX.xZ * stY.xX - stX.xX * stY.xZ; stZ.xZ = stX.xX * stY.xY - stX.xY * stY.xX;
-        {
-            float xNorm, xSqrNorm, xX, xY, xZ;
-
-            xX = stZ.xX; xY = stZ.xY; xZ = stZ.xZ;
-            MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
-            if (xNorm <= 0.0f) { return; }
-            MTH_SQR3_TO(xNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xNorm)
-            if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; stZ.xX = xNorm * stZ.xX; stZ.xY = xNorm * stZ.xY; stZ.xZ = xNorm * stZ.xZ; }
-        }
-        stX.xX = stY.xY * stZ.xZ - stY.xZ * stZ.xY; stX.xY = stY.xZ * stZ.xX - stY.xX * stZ.xZ; stX.xZ = stY.xX * stZ.xY - stY.xY * stZ.xX;
+        MTH3D_M_vCopyVectorWords(&stY, &p_stCurrentMatrix->stTransformMatrix.stCol_1)
+        MTH3D_M_vCrossProductVector(&stZ, &stX, &stY)
+        if (MTH3D_M_xNormVector(&stZ) <= 0.0f) { return; }
+        MTH3D_M_vNormalizeVector(&stZ, &stZ)
+        MTH3D_M_vCrossProductVector(&stX, &stY, &stZ)
         MAT_fn_vSetRotationVectors(p_stCurrentMatrix, &stX, &stY, &stZ);
     }
     else if (p_stObj->ulType == 2)
     {
-        MTH3D_M_vCopyVector(&stZ, &p_stCurrentMatrix->stTransformMatrix.stCol_2)
-        stY.xX = stZ.xY * stX.xZ - stZ.xZ * stX.xY; stY.xY = stZ.xZ * stX.xX - stZ.xX * stX.xZ; stY.xZ = stZ.xX * stX.xY - stZ.xY * stX.xX;
-        {
-            float xNorm, xSqrNorm, xX, xY, xZ;
-
-            xX = stY.xX; xY = stY.xY; xZ = stY.xZ;
-            MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
-            if (xNorm <= 0.0f) { return; }
-            MTH_SQR3_TO(xNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xNorm)
-            if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; stY.xX = xNorm * stY.xX; stY.xY = xNorm * stY.xY; stY.xZ = xNorm * stY.xZ; }
-        }
-        stX.xX = stY.xY * stZ.xZ - stY.xZ * stZ.xY; stX.xY = stY.xZ * stZ.xX - stY.xX * stZ.xZ; stX.xZ = stY.xX * stZ.xY - stY.xY * stZ.xX;
+        MTH3D_M_vCopyVectorWords(&stZ, &p_stCurrentMatrix->stTransformMatrix.stCol_2)
+        MTH3D_M_vCrossProductVector(&stY, &stZ, &stX)
+        if (MTH3D_M_xNormVector(&stY) <= 0.0f) { return; }
+        MTH3D_M_vNormalizeVector(&stY, &stY)
+        MTH3D_M_vCrossProductVector(&stX, &stY, &stZ)
         MAT_fn_vSetRotationVectors(p_stCurrentMatrix, &stX, &stY, &stZ);
     }
     else
     {
-        MTH3D_M_vCopyVector(&stZ, &hCameraPosInv.stTransformMatrix.stCol_2)
-        {
-            float xNorm, xSqrNorm, xX, xY, xZ;
-
-            xX = stZ.xX; xY = stZ.xY; xZ = stZ.xZ;
-            MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
-            if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; stZ.xX = xNorm * stZ.xX; stZ.xY = xNorm * stZ.xY; stZ.xZ = xNorm * stZ.xZ; }
-        }
-        stY.xX = stZ.xY * stX.xZ - stZ.xZ * stX.xY; stY.xY = stX.xX * stZ.xZ - stZ.xX * stX.xZ; stY.xZ = stX.xY * stZ.xX - stZ.xY * stX.xX;
-        {
-            float xNorm, xSqrNorm, xX, xY, xZ;
-
-            xX = stY.xX; xY = stY.xY; xZ = stY.xZ;
-            MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
-            if (xNorm <= 0.0f) { return; } MTH_SQR3_TO(xNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xNorm) if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; stY.xX = xNorm * stY.xX; stY.xY = xNorm * stY.xY; stY.xZ = xNorm * stY.xZ; }
-        }
-        stZ.xX = stX.xY * stY.xZ - stX.xZ * stY.xY; stZ.xY = stY.xY * stX.xZ - stX.xX * stY.xZ; stZ.xZ = stY.xX * stX.xY - stY.xY * stX.xX;
+        MTH3D_M_vCopyVectorWords(&stZ, &hCameraPosInv.stTransformMatrix.stCol_1)
+        MTH3D_M_vNormalizeVector(&stZ, &stZ)
+        MTH3D_M_vCrossProductVector(&stY, &stZ, &stX)
+        if (MTH3D_M_xNormVector(&stY) <= 0.0f) { return; }
+        MTH3D_M_vNormalizeVector(&stY, &stY)
+        MTH3D_M_vCrossProductVector(&stZ, &stX, &stY)
         MAT_fn_vSetRotationVectors(p_stCurrentMatrix, &stX, &stY, &stZ);
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 187–207 */
 /* addr: 0x002a4530  size: 276 bytes */

@@ -150,7 +150,7 @@ int strFileOpen(anon_0* file, char* filename)
 
         dlen = body - filename;
         strncpy(devname, filename, dlen);
-        devname[dlen] = 0;
+        ((char*)devname)[(int)dlen] = 0;
         body += 1;
         if (!strcmp(devname, "cdrom0"))
         {
@@ -205,7 +205,7 @@ int strFileOpen(anon_0* file, char* filename)
         mode.datapattern = 0;
         while (!sceCdStStart(file->fp.lsn, &mode))
         {
-            asm { mtc0 zero, $24 }
+            asm volatile { mtc0 zero, $24 }
         }
         return 1;
     }

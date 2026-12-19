@@ -2339,7 +2339,7 @@ extern void PS2glMatrixMode(unsigned int);
 extern void PS2glOrtho(float, float, float, float, float, float);
 extern void PS2glTexCoord2f(float, float);
 extern void PS2glTexImage2D(unsigned int, int, unsigned int, unsigned int, unsigned int,
-                             unsigned int, unsigned int, unsigned int);
+                             unsigned int, unsigned int, unsigned int, void*);
 extern void PS2glTexParameteri(unsigned int, unsigned int, unsigned int);
 extern void PS2glVertex2f(float, float);
 extern void GLI_vReinitViewport(void);
@@ -2516,42 +2516,833 @@ void GLI_vProgressCallBack(unsigned int NbBytesReadThisTime);
  * compare a candidate object's line table as an extra checkpoint.
  */
 
+/* PS2GL's inline state API (bodies as in PS2GL_EnableDisable.c). The two
+ * vignette functions call it with constant caps; its presence in the unit
+ * also decides their register and constant-load order. */
+typedef struct _GL_BUFFERINFO _GL_BUFFERINFO;
+struct _GL_BUFFERINFO {
+    int iFrameBufferDepth; /* +0x0 */
+    int iDepthBufferDepth; /* +0x4 */
+    int iStencilBufferDepth; /* +0x8 */
+    int iAccumBufferDepth; /* +0xc */
+    int iAuxBufferBase; /* +0x10 */
+    int iAuxBufferSize; /* +0x14 */
+    int iAuxBufferPSM; /* +0x18 */
+    int iAccumBufferBase; /* +0x1c */
+    int iAccumBufferPSM; /* +0x20 */
+    unsigned char bDoubleBufferMode; /* +0x24 */
+    unsigned char bPlainBufferMode; /* +0x25 */
+    int iScreenWidth; /* +0x28 */
+    int iScreenHeight; /* +0x2c */
+    int iSecondBufferWidth; /* +0x30 */
+    int iSecondBufferHeight; /* +0x34 */
+    int iSecondBufferWidthPower; /* +0x38 */
+    int iSecondBufferHeightPower; /* +0x3c */
+    int iSecondBufferBase; /* +0x40 */
+    int iSecondBufferZBase; /* +0x44 */
+    int iSecondBufferPSM; /* +0x48 */
+    int iSecondBufferZPSM; /* +0x4c */
+    int iSuperWidth; /* +0x50 */
+    int iSuperHeight; /* +0x54 */
+};
+
+
+extern _GL_BUFFERINFO g_stBufferInfo;
+
+static inline void PS2glDisable(unsigned int cap)
+{
+    switch (cap)
+    {
+    case 0xB50:
+        g_PS2glContext.nLightBits &= ~0x400;
+        break;
+    case 0xDE1:
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0 ? ~2 : ~0x200);
+        g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        break;
+    case 0xBC0:
+        g_PS2glContext.nEnableBits &= ~0x400;
+        g_gsContext.TEST_1.ATE = 0;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        break;
+    case 0xD80:
+        g_PS2glContext.nEvaluatorBits &= ~0x10000000;
+        break;
+    case 0xBE2:
+        g_PS2glContext.nEnableBits &= ~0x100;
+        g_gsContext.PRMODE.ABE = 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        break;
+    case 0xB57:
+        g_PS2glContext.nLightBits &= ~0x200;
+        g_PS2glContext.pnColorMatMasks[0] &= ~1;
+        break;
+    case 0xB44:
+        g_PS2glContext.bCullfaceChanged = 1;
+        g_PS2glContext.nEnableBits &= ~0x2000;
+        break;
+    case 0xB71:
+        g_PS2glContext.nEnableBits &= ~0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_gsContext.TEST_1.ZTST = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        break;
+    case 0xB58:
+        g_PS2glContext.bPointLighting = 0;
+        break;
+    case 0xBD0:
+        g_PS2glContext.nEnableBits &= ~0x200;
+        g_gsContext.DTHE.DTHE = 0;
+        g_gsContext.ModFlgs.DTHE_Modified = 1;
+        break;
+    case 0xB60:
+        g_PS2glContext.nEnableBits &= ~0x80;
+        g_gsContext.PRMODE.FGE = 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.pbFogging[0] = 0;
+        break;
+    case 0xBA1:
+        g_PS2glContext.nLightBits &= ~0x100;
+        ((unsigned char*)g_PS2glContext.pbNormalize)[0] = 0;
+        break;
+    case 0x4000:
+        g_PS2glContext.nLightBits &= ~0x1;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4001:
+        g_PS2glContext.nLightBits &= ~0x2;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4002:
+        g_PS2glContext.nLightBits &= ~0x4;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4003:
+        g_PS2glContext.nLightBits &= ~0x8;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4004:
+        g_PS2glContext.nLightBits &= ~0x10;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4005:
+        g_PS2glContext.nLightBits &= ~0x20;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4006:
+        g_PS2glContext.nLightBits &= ~0x40;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4007:
+        g_PS2glContext.nLightBits &= ~0x80;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0xB20:
+        g_PS2glContext.nEnableBits &= ~0x2;
+        break;
+    case 0xB24:
+        g_PS2glContext.nEnableBits &= ~0x4;
+        break;
+    case 0xBF1:
+        g_PS2glContext.nEnableBits &= ~0x1000;
+        break;
+    case 0xD90:
+        g_PS2glContext.nEvaluatorBits &= ~0x400;
+        break;
+    case 0xD91:
+        g_PS2glContext.nEvaluatorBits &= ~0x800;
+        break;
+    case 0xD92:
+        g_PS2glContext.nEvaluatorBits &= ~0x1000;
+        break;
+    case 0xD93:
+        g_PS2glContext.nEvaluatorBits &= ~0x10;
+        break;
+    case 0xD94:
+        g_PS2glContext.nEvaluatorBits &= ~0x20;
+        break;
+    case 0xD95:
+        g_PS2glContext.nEvaluatorBits &= ~0x40;
+        break;
+    case 0xD96:
+        g_PS2glContext.nEvaluatorBits &= ~0x80;
+        break;
+    case 0xD97:
+        g_PS2glContext.nEvaluatorBits &= ~0x100;
+        break;
+    case 0xD98:
+        g_PS2glContext.nEvaluatorBits &= ~0x200;
+        break;
+    case 0xDB0:
+        g_PS2glContext.nEvaluatorBits &= ~0x400000;
+        break;
+    case 0xDB1:
+        g_PS2glContext.nEvaluatorBits &= ~0x800000;
+        break;
+    case 0xDB2:
+        g_PS2glContext.nEvaluatorBits &= ~0x1000000;
+        break;
+    case 0xDB3:
+        g_PS2glContext.nEvaluatorBits &= ~0x10000;
+        break;
+    case 0xDB4:
+        g_PS2glContext.nEvaluatorBits &= ~0x20000;
+        break;
+    case 0xDB5:
+        g_PS2glContext.nEvaluatorBits &= ~0x40000;
+        break;
+    case 0xDB6:
+        g_PS2glContext.nEvaluatorBits &= ~0x80000;
+        break;
+    case 0xDB7:
+        g_PS2glContext.nEvaluatorBits &= ~0x100000;
+        break;
+    case 0xDB8:
+        g_PS2glContext.nEvaluatorBits &= ~0x200000;
+        break;
+    case 0xB10:
+        g_PS2glContext.nEnableBits &= ~0x1;
+        break;
+    case 0xB41:
+        g_PS2glContext.nEnableBits &= ~0x8;
+        break;
+    case 0xB42:
+        g_PS2glContext.nEnableBits &= ~0x10;
+        break;
+    case 0xC11:
+        g_PS2glContext.nEnableBits &= ~0x20;
+        g_gsContext.SCISSOR_1.SCAX0 = 0;
+        g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+        g_gsContext.SCISSOR_1.SCAX1 = g_stBufferInfo.iScreenWidth - 1;
+        g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+        g_gsContext.SCISSOR_1.SCAY0 = 0;
+        g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+        if (g_PS2glContext.bFrameMode == 1)
+        {
+            g_gsContext.SCISSOR_1.SCAY1 = (g_stBufferInfo.iScreenHeight >> 1) - 1;
+            g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+        }
+        else
+        {
+            g_gsContext.SCISSOR_1.SCAY1 = g_stBufferInfo.iScreenHeight - 1;
+            g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+        }
+        break;
+    case 0xB90:
+        g_PS2glContext.nEnableBits &= ~0x40;
+        break;
+    case 0xDE0:
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0 ? ~1 : ~1);
+        g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        break;
+    case 0x8513:
+        g_PS2glContext.nTextureEnableBits &= ~0x8;
+        g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.eOldBeginMode = ~0;
+        break;
+    case 0x81FB:
+        g_PS2glContext.nTextureEnableBits &= ~0x10;
+        break;
+    case 0xC63:
+        g_PS2glContext.pCurTexture->nTexGenBits &= ~0x8;
+        break;
+    case 0xC62:
+        g_PS2glContext.pCurTexture->nTexGenBits &= ~0x4;
+        break;
+    case 0xC60:
+        g_PS2glContext.pCurTexture->nTexGenBits &= ~0x1;
+        break;
+    case 0xC61:
+        g_PS2glContext.pCurTexture->nTexGenBits &= ~0x2;
+        break;
+    case 0xF01:
+        g_PS2glContext.nEnableBits &= ~0x4000;
+        break;
+    case 0xF02:
+        g_PS2glContext.nEnableBits &= ~0x8000;
+        break;
+    case 0xF03:
+        g_PS2glContext.nEnableBits &= ~0x10000;
+        break;
+    case 0xF04:
+        g_PS2glContext.nEnableBits &= ~0x20000;
+        break;
+    case 0x3000:
+        g_PS2glContext.nClipBits &= ~0x1;
+        break;
+    case 0x3001:
+        g_PS2glContext.nClipBits &= ~0x2;
+        break;
+    case 0x3002:
+        g_PS2glContext.nClipBits &= ~0x4;
+        break;
+    case 0x3003:
+        g_PS2glContext.nClipBits &= ~0x8;
+        break;
+    case 0x3004:
+        g_PS2glContext.nClipBits &= ~0x10;
+        break;
+    case 0x3005:
+        g_PS2glContext.nClipBits &= ~0x20;
+        break;
+    }
+}
+
+static inline void PS2glEnable(unsigned int cap)
+{
+    switch (cap)
+    {
+    case 0xB50:
+        g_PS2glContext.nLightBits |= 0x400;
+        break;
+    case 0xDE1:
+        g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200);
+        g_gsContext.PRMODE.TME = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        break;
+    case 0xBC0:
+        g_PS2glContext.nEnableBits |= 0x400;
+        g_gsContext.TEST_1.ATE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        break;
+    case 0xD80:
+        g_PS2glContext.nEvaluatorBits |= 0x10000000;
+        break;
+    case 0xBE2:
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        break;
+    case 0xB57:
+        g_PS2glContext.nLightBits |= 0x200;
+        g_PS2glContext.pnColorMatMasks[0] |= 1;
+        break;
+    case 0xB58:
+        g_PS2glContext.nLightBits &= ~0x400;
+        g_PS2glContext.bPointLighting = 1;
+        break;
+    case 0xB44:
+        g_PS2glContext.bCullfaceChanged = 1;
+        g_PS2glContext.nEnableBits |= 0x2000;
+        break;
+    case 0xB71:
+        g_PS2glContext.nEnableBits |= 0x800;
+        {
+            unsigned char uiZTST = 1;
+            g_gsContext.TEST_1.ZTE = 1;
+            g_gsContext.ModFlgs.TEST_1_Modified = 1;
+            switch (g_PS2glContext.eDepthFunc)
+            {
+            case 0x200: uiZTST = 0; break;
+            case 0x202: case 0x204: case 0x205: case 0x206: break;
+            case 0x207: uiZTST = 1; break;
+            case 0x203: uiZTST = 2; break;
+            case 0x201: uiZTST = 3; break;
+            }
+            g_gsContext.TEST_1.ZTST = uiZTST;
+            g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        }
+        break;
+    case 0xBD0:
+        g_PS2glContext.nEnableBits |= 0x200;
+        g_gsContext.DTHE.DTHE = 1;
+        g_gsContext.ModFlgs.DTHE_Modified = 1;
+        break;
+    case 0xB60:
+        g_PS2glContext.nEnableBits |= 0x80;
+        g_gsContext.PRMODE.FGE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.pbFogging[0] = 1;
+        break;
+    case 0xBA1:
+        g_PS2glContext.nLightBits |= 0x100;
+        ((unsigned char*)g_PS2glContext.pbNormalize)[0] = 1;
+        break;
+    case 0x4000:
+        g_PS2glContext.nLightBits |= 0x1;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4001:
+        g_PS2glContext.nLightBits |= 0x2;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4002:
+        g_PS2glContext.nLightBits |= 0x4;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4003:
+        g_PS2glContext.nLightBits |= 0x8;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4004:
+        g_PS2glContext.nLightBits |= 0x10;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4005:
+        g_PS2glContext.nLightBits |= 0x20;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4006:
+        g_PS2glContext.nLightBits |= 0x40;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0x4007:
+        g_PS2glContext.nLightBits |= 0x80;
+        g_PS2glContext.bLightsChanged = 1;
+        break;
+    case 0xB20:
+        g_PS2glContext.nEnableBits |= 0x2;
+        break;
+    case 0xB24:
+        g_PS2glContext.nEnableBits |= 0x4;
+        break;
+    case 0xBF1:
+        g_PS2glContext.nEnableBits |= 0x1000;
+        break;
+    case 0xD90:
+        g_PS2glContext.nEvaluatorBits |= 0x400;
+        break;
+    case 0xD91:
+        g_PS2glContext.nEvaluatorBits |= 0x800;
+        break;
+    case 0xD92:
+        g_PS2glContext.nEvaluatorBits |= 0x1000;
+        break;
+    case 0xD93:
+        g_PS2glContext.nEvaluatorBits |= 0x10;
+        break;
+    case 0xD94:
+        g_PS2glContext.nEvaluatorBits |= 0x20;
+        break;
+    case 0xD95:
+        g_PS2glContext.nEvaluatorBits |= 0x40;
+        break;
+    case 0xD96:
+        g_PS2glContext.nEvaluatorBits |= 0x80;
+        break;
+    case 0xD97:
+        g_PS2glContext.nEvaluatorBits |= 0x100;
+        break;
+    case 0xD98:
+        g_PS2glContext.nEvaluatorBits |= 0x200;
+        break;
+    case 0xDB0:
+        g_PS2glContext.nEvaluatorBits |= 0x400000;
+        break;
+    case 0xDB1:
+        g_PS2glContext.nEvaluatorBits |= 0x800000;
+        break;
+    case 0xDB2:
+        g_PS2glContext.nEvaluatorBits |= 0x1000000;
+        break;
+    case 0xDB3:
+        g_PS2glContext.nEvaluatorBits |= 0x10000;
+        break;
+    case 0xDB4:
+        g_PS2glContext.nEvaluatorBits |= 0x20000;
+        break;
+    case 0xDB5:
+        g_PS2glContext.nEvaluatorBits |= 0x40000;
+        break;
+    case 0xDB6:
+        g_PS2glContext.nEvaluatorBits |= 0x80000;
+        break;
+    case 0xDB7:
+        g_PS2glContext.nEvaluatorBits |= 0x100000;
+        break;
+    case 0xDB8:
+        g_PS2glContext.nEvaluatorBits |= 0x200000;
+        break;
+    case 0xB10:
+        g_PS2glContext.nEnableBits |= 0x1;
+        break;
+    case 0xB41:
+        g_PS2glContext.nEnableBits |= 0x8;
+        break;
+    case 0xB42:
+        g_PS2glContext.nEnableBits |= 0x10;
+        break;
+    case 0xC11:
+        g_PS2glContext.nEnableBits |= 0x20;
+        impPS2glScissor((int)g_PS2glContext.vScissorBox[0], (int)g_PS2glContext.vScissorBox[1], (int)g_PS2glContext.vScissorBox[2], (int)g_PS2glContext.vScissorBox[3]);
+        break;
+    case 0xB90:
+        g_PS2glContext.nEnableBits |= 0x40;
+        break;
+    case 0xDE0:
+        g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0 ? 1 : 0x100);
+        g_gsContext.PRMODE.TME = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        break;
+    case 0x8513:
+        g_PS2glContext.nTextureEnableBits |= 0x8;
+        g_gsContext.PRMODE.TME = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.eOldBeginMode = ~0;
+        break;
+    case 0x81FB:
+        g_PS2glContext.nTextureEnableBits |= 0x10;
+        break;
+    case 0xC63:
+        g_PS2glContext.pCurTexture->nTexGenBits |= 0x8;
+        break;
+    case 0xC62:
+        g_PS2glContext.pCurTexture->nTexGenBits |= 0x4;
+        break;
+    case 0xC60:
+        g_PS2glContext.pCurTexture->nTexGenBits |= 0x1;
+        break;
+    case 0xC61:
+        g_PS2glContext.pCurTexture->nTexGenBits |= 0x2;
+        break;
+    case 0xF01:
+        g_PS2glContext.nEnableBits |= 0x4000;
+        break;
+    case 0xF02:
+        g_PS2glContext.nEnableBits |= 0x8000;
+        break;
+    case 0xF03:
+        g_PS2glContext.nEnableBits |= 0x10000;
+        break;
+    case 0xF04:
+        g_PS2glContext.nEnableBits |= 0x20000;
+        break;
+    case 0xF05:
+        g_PS2glContext.nEnableBits |= 0x40000;
+        break;
+    case 0x3000:
+        g_PS2glContext.nClipBits |= 0x1;
+        break;
+    case 0x3001:
+        g_PS2glContext.nClipBits |= 0x2;
+        break;
+    case 0x3002:
+        g_PS2glContext.nClipBits |= 0x4;
+        break;
+    case 0x3003:
+        g_PS2glContext.nClipBits |= 0x8;
+        break;
+    case 0x3004:
+        g_PS2glContext.nClipBits |= 0x10;
+        break;
+    case 0x3005:
+        g_PS2glContext.nClipBits |= 0x20;
+        break;
+    }
+}
+
+static inline unsigned char PS2glIsEnabled(unsigned int cap)
+{
+    switch (cap)
+    {
+    case 0xB50:
+        if (g_PS2glContext.nLightBits & 0x400)
+            return 1;
+        break;
+    case 0xDE1:
+        if (g_PS2glContext.nTextureEnableBits & (g_PS2glContext.iCurTextureSet == 0 ? 0x2 : 0x200))
+            return 1;
+        break;
+    case 0xBC0:
+        if (g_PS2glContext.nEnableBits & 0x400)
+            return 1;
+        break;
+    case 0xD80:
+        if (g_PS2glContext.nEvaluatorBits & 0x10000000)
+            return 1;
+        break;
+    case 0xBE2:
+        if (g_PS2glContext.nEnableBits & 0x100)
+            return 1;
+        break;
+    case 0xB57:
+        if (g_PS2glContext.nLightBits & 0x200)
+            return 1;
+        break;
+    case 0xB44:
+        if (g_PS2glContext.nEnableBits & 0x2000)
+            return 1;
+        break;
+    case 0xB71:
+        if (g_PS2glContext.nEnableBits & 0x800)
+            return 1;
+        break;
+    case 0xBD0:
+        if (g_PS2glContext.nEnableBits & 0x200)
+            return 1;
+        break;
+    case 0xB60:
+        if (g_PS2glContext.nEnableBits & 0x80)
+            return 1;
+        break;
+    case 0x4000:
+        if (g_PS2glContext.nLightBits & 0x1)
+            return 1;
+        break;
+    case 0x4001:
+        if (g_PS2glContext.nLightBits & 0x2)
+            return 1;
+        break;
+    case 0x4002:
+        if (g_PS2glContext.nLightBits & 0x4)
+            return 1;
+        break;
+    case 0x4003:
+        if (g_PS2glContext.nLightBits & 0x8)
+            return 1;
+        break;
+    case 0x4004:
+        if (g_PS2glContext.nLightBits & 0x10)
+            return 1;
+        break;
+    case 0x4005:
+        if (g_PS2glContext.nLightBits & 0x20)
+            return 1;
+        break;
+    case 0x4006:
+        if (g_PS2glContext.nLightBits & 0x40)
+            return 1;
+        break;
+    case 0x4007:
+        if (g_PS2glContext.nLightBits & 0x80)
+            return 1;
+        break;
+    case 0xB20:
+        if (g_PS2glContext.nEnableBits & 0x2)
+            return 1;
+        break;
+    case 0xB24:
+        if (g_PS2glContext.nEnableBits & 0x4)
+            return 1;
+        break;
+    case 0xBF1:
+        if (g_PS2glContext.nEnableBits & 0x1000)
+            return 1;
+        break;
+    case 0xD90:
+        if (g_PS2glContext.nEvaluatorBits & 0x400)
+            return 1;
+        break;
+    case 0xD91:
+        if (g_PS2glContext.nEvaluatorBits & 0x800)
+            return 1;
+        break;
+    case 0xD92:
+        if (g_PS2glContext.nEvaluatorBits & 0x1000)
+            return 1;
+        break;
+    case 0xD93:
+        if (g_PS2glContext.nEvaluatorBits & 0x10)
+            return 1;
+        break;
+    case 0xD94:
+        if (g_PS2glContext.nEvaluatorBits & 0x20)
+            return 1;
+        break;
+    case 0xD95:
+        if (g_PS2glContext.nEvaluatorBits & 0x40)
+            return 1;
+        break;
+    case 0xD96:
+        if (g_PS2glContext.nEvaluatorBits & 0x80)
+            return 1;
+        break;
+    case 0xD97:
+        if (g_PS2glContext.nEvaluatorBits & 0x100)
+            return 1;
+        break;
+    case 0xD98:
+        if (g_PS2glContext.nEvaluatorBits & 0x200)
+            return 1;
+        break;
+    case 0xDB0:
+        if (g_PS2glContext.nEvaluatorBits & 0x400000)
+            return 1;
+        break;
+    case 0xDB1:
+        if (g_PS2glContext.nEvaluatorBits & 0x800000)
+            return 1;
+        break;
+    case 0xDB2:
+        if (g_PS2glContext.nEvaluatorBits & 0x1000000)
+            return 1;
+        break;
+    case 0xDB3:
+        if (g_PS2glContext.nEvaluatorBits & 0x10000)
+            return 1;
+        break;
+    case 0xDB4:
+        if (g_PS2glContext.nEvaluatorBits & 0x20000)
+            return 1;
+        break;
+    case 0xDB5:
+        if (g_PS2glContext.nEvaluatorBits & 0x40000)
+            return 1;
+        break;
+    case 0xDB6:
+        if (g_PS2glContext.nEvaluatorBits & 0x80000)
+            return 1;
+        break;
+    case 0xDB7:
+        if (g_PS2glContext.nEvaluatorBits & 0x100000)
+            return 1;
+        break;
+    case 0xDB8:
+        if (g_PS2glContext.nEvaluatorBits & 0x200000)
+            return 1;
+        break;
+    case 0xBA1:
+        if (g_PS2glContext.nLightBits & 0x100)
+            return 1;
+        break;
+    case 0xB10:
+        if (g_PS2glContext.nEnableBits & 0x1)
+            return 1;
+        break;
+    case 0xB41:
+        if (g_PS2glContext.nEnableBits & 0x8)
+            return 1;
+        break;
+    case 0xB42:
+        if (g_PS2glContext.nEnableBits & 0x10)
+            return 1;
+        break;
+    case 0xC11:
+        if (g_PS2glContext.nEnableBits & 0x20)
+            return 1;
+        break;
+    case 0xB90:
+        if (g_PS2glContext.nEnableBits & 0x40)
+            return 1;
+        break;
+    case 0xDE0:
+        if (g_PS2glContext.nTextureEnableBits & (g_PS2glContext.iCurTextureSet == 0 ? 0x1 : 0x100))
+            return 1;
+        break;
+    case 0x8513:
+        if (g_PS2glContext.nTextureEnableBits & 0x8)
+            return 1;
+        break;
+    case 0x81FB:
+        if (g_PS2glContext.nTextureEnableBits & 0x10)
+            return 1;
+        break;
+    case 0xC63:
+        if (g_PS2glContext.pCurTexture->nTexGenBits & 0x8)
+            return 1;
+        break;
+    case 0xC62:
+        if (g_PS2glContext.pCurTexture->nTexGenBits & 0x8)
+            return 1;
+        break;
+    case 0xC60:
+        if (g_PS2glContext.pCurTexture->nTexGenBits & 0x8)
+            return 1;
+        break;
+    case 0xC61:
+        if (g_PS2glContext.pCurTexture->nTexGenBits & 0x8)
+            return 1;
+        break;
+    case 0x8076:
+        if (g_PS2glContext.nClientEnableBits & (g_PS2glContext.iCurClientTextureSet == 0 ? 0x1 : 0x80))
+            return 1;
+        break;
+    case 0x8079:
+        if (g_PS2glContext.nClientEnableBits & 0x2)
+            return 1;
+        break;
+    case 0x8077:
+        if (g_PS2glContext.nClientEnableBits & 0x4)
+            return 1;
+        break;
+    case 0x8075:
+        if (g_PS2glContext.nClientEnableBits & 0x8)
+            return 1;
+        break;
+    case 0x8078:
+        if (g_PS2glContext.nClientEnableBits & (g_PS2glContext.iCurClientTextureSet == 0 ? 0x10 : 0x40))
+            return 1;
+        break;
+    case 0x8074:
+        if (g_PS2glContext.nClientEnableBits & 0x20)
+            return 1;
+        break;
+    case 0xF01:
+        if (g_PS2glContext.nEnableBits & 0x4000)
+            return 1;
+        break;
+    case 0xF02:
+        if (g_PS2glContext.nEnableBits & 0x8000)
+            return 1;
+        break;
+    case 0xF03:
+        if (g_PS2glContext.nEnableBits & 0x10000)
+            return 1;
+        break;
+    case 0xF04:
+        if (g_PS2glContext.nEnableBits & 0x20000)
+            return 1;
+        break;
+    case 0x3000:
+        if (g_PS2glContext.nClipBits & 0x1)
+            return 1;
+        break;
+    case 0x3001:
+        if (g_PS2glContext.nClipBits & 0x2)
+            return 1;
+        break;
+    case 0x3002:
+        if (g_PS2glContext.nClipBits & 0x4)
+            return 1;
+        break;
+    case 0x3003:
+        if (g_PS2glContext.nClipBits & 0x8)
+            return 1;
+        break;
+    case 0x3004:
+        if (g_PS2glContext.nClipBits & 0x10)
+            return 1;
+        break;
+    case 0x3005:
+        if (g_PS2glContext.nClipBits & 0x20)
+            return 1;
+        break;
+    }
+    return 0;
+}
+
 void GLI_vShowVignette(char* FileName)
 {
-    /* Partial reconstruction: the GS/PS2GL state update and the draw order
-     * follow the retail code, the texture loop is still approximate.
-     * See m2c-seeds/GLI_vShowVignette.c for the full skeleton. */
+    char TempString[1024];
     unsigned char* pBitmap;
+    int FileHandle;
+    int TexHandle[4];
     unsigned int i;
     unsigned int K;
-    int TexHandle[4];
-    int FileHandle;
-    char TempString[1024];
+    float Y;
 
     sprintf(TempString, "VIG\\%s", FileName);
     FileHandle = CD_OpenFileWithNameConversion(PLD_szPrependGamedataName(TempString));
-    if (FileHandle < 0) {
+
+    if (FileHandle < 0)
         return;
-    }
+
     pBitmap = (unsigned char*)malloc(0x30080);
+
     PS2glFlush();
     PS2glFinish();
+
     GLI_vReinitViewport();
+
     PS2glGenTextures(4, TexHandle);
-    g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    if (g_PS2glContext.iCurTextureSet != 0) {
-        g_PS2glContext.bPointLighting |= 0x200;
-    }
-    else {
-        g_PS2glContext.bPointLighting |= 2;
-    }
-    g_gsContext.TEST_1.ZTST = 2;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.PRMODE.TME = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glDisable(0xB50);
+    PS2glDisable(0xB71);
+    PS2glEnable(0xDE1);
+
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     PS2glClear(0x4000);
     PS2glFlush();
@@ -2567,11 +3358,15 @@ void GLI_vShowVignette(char* FileName)
     PS2glFlush();
     PS2glFinish();
     PS2auxSwapBuffers();
-    for (i = 0; i < 4; i++) {
+
+    for (K = 0; K < 4; K++)
+    {
         CD_Read(FileHandle, (unsigned int)(((int)pBitmap + 0x7F) & ~0x7F), 0x30000);
-        PS2glBindTexture(0xDE1, TexHandle[i]);
-        PS2glTexImage2D(0xDE1, 0, 0x1907, 0x200, 0x80, 0, 0x1907, 0x1401);
+
+        PS2glBindTexture(0xDE1, TexHandle[K]);
+        PS2glTexImage2D(0xDE1, 0, 0x1907, 0x200, 0x80, 0, 0x1907, 0x1401, (void*)(((int)pBitmap + 0x7F) & ~0x7F));
     }
+
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
     PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
@@ -2579,47 +3374,66 @@ void GLI_vShowVignette(char* FileName)
     PS2glLoadIdentity();
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
-    for (i = 0; i < 4; i++) {
-        for (K = 0; K < 4; K++) {
-            if (g_PS2glContext.iCurTextureSet != 0) {
-                g_PS2glContext.bPointLighting |= 0x200;
-            }
-            else {
-                g_PS2glContext.bPointLighting |= 2;
-            }
-            g_gsContext.PRMODE.TME = 1;
-            g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
+    for (i = 0; i < 4; i++)
+    {
+        Y = 0.0f;
+
+        for (K = 0; K < 4; K++)
+        {
+            PS2glEnable(0xDE1);
+
             PS2glBindTexture(0xDE1, TexHandle[K]);
+
             PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
             PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
-            PS2glBegin(4);
-            PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
-            PS2glTexCoord2f(0.0f, 0.0f);
-            PS2glVertex2f(0.0f, 0.0f);
-            PS2glTexCoord2f(1.0f, 0.0f);
-            PS2glVertex2f(100.0f, 0.0f);
-            PS2glTexCoord2f(1.0f, 1.0f);
-            PS2glVertex2f(100.0f, 100.0f);
-            PS2glTexCoord2f(0.0f, 1.0f);
-            PS2glVertex2f(0.0f, 100.0f);
-            PS2glTexCoord2f(1.0f, 0.0f);
-            PS2glVertex2f(100.0f, 0.0f);
-            PS2glTexCoord2f(0.0f, 0.0f);
-            PS2glVertex2f(0.0f, 0.0f);
-            PS2glEnd();
+
+            {
+                /* block-scoped (absent from the debug locals): keeps Y + fStep
+                 * recomputed at each call, as retail does */
+                float fStep = 25.0f;
+
+                PS2glBegin(4);
+                PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
+                PS2glTexCoord2f(0.0f, 0.0f);
+                PS2glVertex2f(0.0f, Y);
+
+                PS2glTexCoord2f(1.0f, 0.0f);
+                PS2glVertex2f(100.0f, Y);
+
+                PS2glTexCoord2f(1.0f, 1.0f);
+                PS2glVertex2f(100.0f, Y + fStep);
+
+                PS2glTexCoord2f(0.0f, 0.0f);
+                PS2glVertex2f(0.0f, Y);
+
+                PS2glTexCoord2f(1.0f, 1.0f);
+                PS2glVertex2f(100.0f, Y + fStep);
+
+                PS2glTexCoord2f(0.0f, 1.0f);
+                PS2glVertex2f(0.0f, Y + fStep);
+
+                PS2glEnd();
+            }
+
+            Y += 25.0f;
         }
-        g_PS2glContext.nEnableBits &= ~0x100;
-        g_gsContext.PRMODE.ABE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
+        PS2glDisable(0xDE1);
+        PS2glDisable(0xBE2);
         PS2glFlush();
         PS2glFinish();
         PS2auxSwapBuffers();
     }
+
     CD_Close(FileHandle);
+
     PS2auxSwapBuffers();
     PS2auxSwapBuffers();
+
     free(pBitmap);
     PS2glDeleteTextures(4, TexHandle);
+    PS2glDisable(0xDE1);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawInterf.c lines 349–406 */
@@ -2953,36 +3767,27 @@ void ChangeClippingMode(void)
  */
 void GLI_vShowVignetteFromHandle(int FileHandle)
 {
-    /* Partial reconstruction: the GS/PS2GL state update and the draw order
-     * follow the retail code, the texture loop is still approximate.
-     * See m2c-seeds/GLI_vShowVignetteFromHandle.c for the full skeleton. */
     unsigned char* pBitmap;
+    int TexHandle[4];
     unsigned int i;
     unsigned int K;
-    int TexHandle[4];
+    float Y;
 
-    if (FileHandle < 0) {
+    if (FileHandle < 0)
         return;
-    }
+
     pBitmap = (unsigned char*)malloc(0x30080);
+
     PS2glFlush();
     PS2glFinish();
+
     GLI_vReinitViewport();
+
     PS2glGenTextures(4, TexHandle);
-    g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    if (g_PS2glContext.iCurTextureSet != 0) {
-        g_PS2glContext.bPointLighting |= 0x200;
-    }
-    else {
-        g_PS2glContext.bPointLighting |= 2;
-    }
-    g_gsContext.TEST_1.ZTST = 2;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.PRMODE.TME = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glDisable(0xB50);
+    PS2glDisable(0xB71);
+    PS2glEnable(0xDE1);
+
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     PS2glClear(0x4000);
     PS2glFlush();
@@ -2998,11 +3803,15 @@ void GLI_vShowVignetteFromHandle(int FileHandle)
     PS2glFlush();
     PS2glFinish();
     PS2auxSwapBuffers();
-    for (i = 0; i < 4; i++) {
+
+    for (K = 0; K < 4; K++)
+    {
         CD_Read(FileHandle, (unsigned int)(((int)pBitmap + 0x7F) & ~0x7F), 0x30000);
-        PS2glBindTexture(0xDE1, TexHandle[i]);
-        PS2glTexImage2D(0xDE1, 0, 0x1907, 0x200, 0x80, 0, 0x1907, 0x1401);
+
+        PS2glBindTexture(0xDE1, TexHandle[K]);
+        PS2glTexImage2D(0xDE1, 0, 0x1907, 0x200, 0x80, 0, 0x1907, 0x1401, (void*)(((int)pBitmap + 0x7F) & ~0x7F));
     }
+
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
     PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
@@ -3010,47 +3819,66 @@ void GLI_vShowVignetteFromHandle(int FileHandle)
     PS2glLoadIdentity();
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
-    for (i = 0; i < 4; i++) {
-        for (K = 0; K < 4; K++) {
-            if (g_PS2glContext.iCurTextureSet != 0) {
-                g_PS2glContext.bPointLighting |= 0x200;
-            }
-            else {
-                g_PS2glContext.bPointLighting |= 2;
-            }
-            g_gsContext.PRMODE.TME = 1;
-            g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
+    for (i = 0; i < 4; i++)
+    {
+        Y = 0.0f;
+
+        for (K = 0; K < 4; K++)
+        {
+            PS2glEnable(0xDE1);
+
             PS2glBindTexture(0xDE1, TexHandle[K]);
+
             PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
             PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
-            PS2glBegin(4);
-            PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
-            PS2glTexCoord2f(0.0f, 0.0f);
-            PS2glVertex2f(0.0f, 0.0f);
-            PS2glTexCoord2f(1.0f, 0.0f);
-            PS2glVertex2f(100.0f, 0.0f);
-            PS2glTexCoord2f(1.0f, 1.0f);
-            PS2glVertex2f(100.0f, 100.0f);
-            PS2glTexCoord2f(0.0f, 1.0f);
-            PS2glVertex2f(0.0f, 100.0f);
-            PS2glTexCoord2f(1.0f, 0.0f);
-            PS2glVertex2f(100.0f, 0.0f);
-            PS2glTexCoord2f(0.0f, 0.0f);
-            PS2glVertex2f(0.0f, 0.0f);
-            PS2glEnd();
+
+            {
+                /* block-scoped (absent from the debug locals): keeps Y + fStep
+                 * recomputed at each call, as retail does */
+                float fStep = 25.0f;
+
+                PS2glBegin(4);
+                PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
+                PS2glTexCoord2f(0.0f, 0.0f);
+                PS2glVertex2f(0.0f, Y);
+
+                PS2glTexCoord2f(1.0f, 0.0f);
+                PS2glVertex2f(100.0f, Y);
+
+                PS2glTexCoord2f(1.0f, 1.0f);
+                PS2glVertex2f(100.0f, Y + fStep);
+
+                PS2glTexCoord2f(0.0f, 0.0f);
+                PS2glVertex2f(0.0f, Y);
+
+                PS2glTexCoord2f(1.0f, 1.0f);
+                PS2glVertex2f(100.0f, Y + fStep);
+
+                PS2glTexCoord2f(0.0f, 1.0f);
+                PS2glVertex2f(0.0f, Y + fStep);
+
+                PS2glEnd();
+            }
+
+            Y += 25.0f;
         }
-        g_PS2glContext.nEnableBits &= ~0x100;
-        g_gsContext.PRMODE.ABE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
+        PS2glDisable(0xDE1);
+        PS2glDisable(0xBE2);
         PS2glFlush();
         PS2glFinish();
         PS2auxSwapBuffers();
     }
+
     CD_Close(FileHandle);
+
     PS2auxSwapBuffers();
     PS2auxSwapBuffers();
+
     free(pBitmap);
     PS2glDeleteTextures(4, TexHandle);
+    PS2glDisable(0xDE1);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawInterf.c lines 2229–2238 */
@@ -3077,6 +3905,22 @@ void GLI_vLoadCarton(char* levelname)
     GLI_vShowVignetteFromHandle(FileHandle);
 
 }
+
+static inline void GLIPS2_vDrawBarQuad(float x0, float y0, float x1, float y1)
+{
+    PS2glVertex2f(x0, y0);
+    PS2glVertex2f(x1, y0);
+    PS2glVertex2f(x1, y1);
+    PS2glVertex2f(x0, y0);
+    PS2glVertex2f(x1, y1);
+    PS2glVertex2f(x0, y1);
+}
+
+
+
+
+
+
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawInterf.c lines 2774–2820 */
 /* addr: 0x002b57f0  size: 1616 bytes */
@@ -3172,85 +4016,49 @@ void GLI_vLoadCarton(char* levelname)
  */
 void GLIPS2_vDisplayFirstLoadingBar(float Percent)
 {
-    /* Partial reconstruction: the GS/PS2GL state update and the draw order
-     * follow the retail code, the vertex list is still approximate.
-     * See m2c-seeds/GLIPS2_vDisplayFirstLoadingBar.c for the full skeleton. */
-    float fBar;
-    float fPos;
 
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
     PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
-
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nLightBits &= ~0x200;
-    g_gsContext.TEST_1.ZTST = 2;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    *g_PS2glContext.pnColorMatMasks &= ~1;
-    if (g_PS2glContext.iCurTextureSet != 0) {
-        g_PS2glContext.bPointLighting &= ~0x200;
-    }
-    else {
-        g_PS2glContext.bPointLighting &= ~2;
-    }
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 0;
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nLightBits &= ~0x200; *(unsigned int*)g_PS2glContext.pnColorMatMasks &= ~1;
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
     g_PS2glContext.nLightBits &= ~0x400;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    if ((g_PS2glContext.bPointLighting & 0xF) != 0) {
-        g_gsContext.PRMODE.TME = 1;
-    }
-    else {
-        g_gsContext.PRMODE.TME = 0;
-    }
-    g_PS2glContext.nEnableBits &= ~0x80;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_gsContext.PRMODE.FGE = 0;
-    *g_PS2glContext.pbFogging = 0;
-    g_PS2glContext.bCullfaceChanged = 1;
-    g_PS2glContext.nEnableBits &= ~0x2000;
+    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.bCullfaceChanged = 1; g_PS2glContext.nEnableBits &= ~0x2000;
     PS2glColorMask(1, 1, 1, 1);
     PS2glDepthMask(0);
     PS2glBlendFunc(0x302, 0x303);
-    g_PS2glContext.nEnableBits &= ~0x100;
-    g_gsContext.PRMODE.ABE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     PS2glClear(0x4100);
 
-    if (Percent > 100.0f) {
+    if (Percent > 100.0f)
         Percent = 100.0f;
+
+    {
+        float fBorder = 0.5f;
+
+        PS2glBegin(4);
+
+        PS2glColor4f(0.0f, 0.0f, 1.0f, 1.0f);
+        GLIPS2_vDrawBarQuad(BAR_POS[0], BAR_POS[1], BAR_POS[2], BAR_POS[1] + fBorder);
+        GLIPS2_vDrawBarQuad(BAR_POS[0], BAR_POS[1], BAR_POS[0] + fBorder, BAR_POS[3]);
+
+        PS2glColor4f(0.0f, 0.0f, 0.3f, 1.0f);
+        GLIPS2_vDrawBarQuad(BAR_POS[0], BAR_POS[3], BAR_POS[2], BAR_POS[3] - fBorder);
+        GLIPS2_vDrawBarQuad(BAR_POS[2] - fBorder, BAR_POS[1], BAR_POS[2], BAR_POS[3]);
+
+        PS2glColor4f(0.0f, 0.0f, 0.75f, 1.0f);
+        GLIPS2_vDrawBarQuad(BAR_POS[0] + fBorder, BAR_POS[1] + fBorder, fBorder + (BAR_POS[0] + ((Percent * ((BAR_POS[2] - fBorder) - (BAR_POS[0] + fBorder))) / 100.0f)), BAR_POS[3] - fBorder);
     }
-    fPos = BAR_POS[1] + 0.5f;
-    fBar = 0.5f + (BAR_POS[0] + ((Percent * ((BAR_POS[2] - 0.5f) - (BAR_POS[0] + 0.5f))) / 100.0f));
-    PS2glBegin(4);
-    PS2glColor4f(0.0f, 1.0f, 0.0f, 1.0f);
-    PS2glVertex2f(BAR_POS[0], BAR_POS[2]);
-    PS2glVertex2f(BAR_POS[2], fPos);
-    PS2glVertex2f(BAR_POS[2], fPos);
-    PS2glVertex2f(BAR_POS[1], fPos);
-    PS2glVertex2f(BAR_POS[2], BAR_POS[1]);
-    PS2glVertex2f(BAR_POS[1], BAR_POS[1]);
-    PS2glColor4f(0.0f, 0.3f, 0.3f, 1.0f);
-    PS2glVertex2f(BAR_POS[0], BAR_POS[3] - 0.5f);
-    PS2glVertex2f(BAR_POS[3], BAR_POS[3] - 0.5f);
-    PS2glVertex2f(BAR_POS[3], BAR_POS[3] - 0.5f);
-    PS2glVertex2f(BAR_POS[2], BAR_POS[3] - 0.5f);
-    PS2glVertex2f(BAR_POS[3], BAR_POS[3] - 0.5f);
-    PS2glVertex2f(BAR_POS[2], BAR_POS[3] - 0.5f);
-    PS2glColor4f(0.0f, 0.75f, 0.75f, 1.0f);
-    PS2glVertex2f(BAR_POS[3] - 0.5f, BAR_POS[0] + 0.5f);
-    PS2glVertex2f(fBar, fBar);
-    PS2glVertex2f(fBar, fBar);
-    PS2glVertex2f(BAR_POS[3] - 0.5f, fBar);
-    PS2glVertex2f(fBar, fBar);
-    PS2glVertex2f(BAR_POS[3] - 0.5f, fBar);
+
     PS2glEnd();
+
     PS2glFinish();
     PS2auxSwapBuffers();
 }

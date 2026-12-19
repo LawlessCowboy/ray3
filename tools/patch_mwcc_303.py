@@ -21,6 +21,15 @@ materialise path (0x49ece6) instead of carrying the offset into the load:
     file offset 0x9E0A0 (VA 0x49ECA0), 19 bytes:
         cmp edx,[first_virtual]; jge A; movsx eax,[sp_reg]; cmp edx,eax; jne B
     -> cmp edx,29; je A; cmp edx,32; jl B; cmp dword [esp+0x2a],0; je B; nop; nop
+
+Finally it builds Compiler/mwcps2-3.0.3-pad7b-spunfold from the unfold binary, for the
+files in config/compiler-3.0.3-spunfold-sources.txt. Retail also materialises the base
+of a variable-indexed STACK array ('addiu base,sp,OFF; addu base,base,idx*4; lwc1 0(base)')
+where every released build folds OFF into the load. Register 29 (sp) is sent down the
+same materialise path (the je rel8 at the second instruction of the patch above goes
+from 0x0e to 0x41):
+
+    file offset 0x9E0A4 (VA 0x49ECA4): je +0x0e -> je +0x41
 """
 import hashlib
 import shutil
@@ -33,6 +42,8 @@ SOURCE_SHA1 = '76e25c5143dfea948f123ebecc5d44175eb431c1'
 OFFSETS = (0xAF2E2, 0xAF327)
 UNFOLD_TARGET = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b-unfold'
 UNFOLD_OFFSET = 0x9E0A0
+SPUNFOLD_TARGET = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b-spunfold'
+SPUNFOLD_OFFSET = 0x9E0A4
 UNFOLD_OLD = bytes.fromhex('3b1504c757007d0b0fbf0522db570039c27533')
 UNFOLD_NEW = bytes.fromhex('83fa1d740e83fa207c3c837c242a0074359090')
 
@@ -63,6 +74,17 @@ def main() -> int:
         if path.name != 'mwccps2.exe' and path.is_file():
             shutil.copy2(path, UNFOLD_TARGET / path.name)
     output = UNFOLD_TARGET / 'mwccps2.exe'
+    output.write_bytes(data)
+    output.chmod(0o755)
+    print(f'{output}: sha1 {hashlib.sha1(data).hexdigest()}')
+    if data[SPUNFOLD_OFFSET] != 0x0E:
+        raise SystemExit(f'unexpected byte at {SPUNFOLD_OFFSET:#x}')
+    data[SPUNFOLD_OFFSET] = 0x41
+    SPUNFOLD_TARGET.mkdir(parents=True, exist_ok=True)
+    for path in TARGET.iterdir():
+        if path.name != 'mwccps2.exe' and path.is_file():
+            shutil.copy2(path, SPUNFOLD_TARGET / path.name)
+    output = SPUNFOLD_TARGET / 'mwccps2.exe'
     output.write_bytes(data)
     output.chmod(0o755)
     print(f'{output}: sha1 {hashlib.sha1(data).hexdigest()}')

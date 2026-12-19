@@ -2360,7 +2360,7 @@ DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(DNM_stMecObstacle* _p_stObstac
                         break;
                     }
 
-                    MTH_COPY_VECTOR_WORDS((MTH3D_tdstVector_*)(int)a_stNormals + uiNumNormals, p_stObstacleNorm);
+                    MTH_COPY_VECTOR_WORDS(&a_stNormals[uiNumNormals], p_stObstacleNorm);
                     uiNumNormals++;
 
                     CAM_M_vSubVector(p_stProjectionVector, p_stImpactVector, &_p_stObstacle->m_stContact);
@@ -2409,11 +2409,9 @@ DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(DNM_stMecObstacle* _p_stObstac
 
                 if (cWantSecond || cNormalHere)
                 {
-                    /* TODO: retail materialises the a_stNormals base first here and in the
-                       cross product's alias test ('addiu base,sp,0x1f0; addu base,base,off');
-                       MWCC folds &a_stNormals[n - 1] as 'addu off,sp; addiu 0x1f0'. The int
-                       round-trip used elsewhere unfolds it but loses the array's alias
-                       identity, so the cross product then reloads its first operand. */
+                    /* TODO: matches only under 3.0.3-pad7b-spunfold, which keeps retail's
+                       unfolded stack-array base ('addiu base,sp,0x1f0; addu base,base,off')
+                       for plain indexing; stock 3.0.3 folds it ('addu off,sp; addiu 0x1f0'). */
                     if (uiNumNormals <= 1 || CAM_M_bEqualVector(p_stObstacleNorm, &a_stNormals[uiNumNormals - 1]) || uiNumCross == 5)
                     {
                         p_stReport->m_cBitField |= 2;
@@ -2431,7 +2429,7 @@ DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(DNM_stMecObstacle* _p_stObstac
                         break;
                     }
 
-                    MTH_COPY_VECTOR_WORDS((MTH3D_tdstVector_*)(int)a_stCross + uiNumCross, p_stTempVector);
+                    MTH_COPY_VECTOR_WORDS(&a_stCross[uiNumCross], p_stTempVector);
                     uiNumCross++;
 
                     MTH_fn_vVectorPlaneProjection(p_stTempVector1, p_stProjectedVector, p_stTempVector, p_stTempVector);
@@ -2508,20 +2506,13 @@ void CAM_fn_vComputeCameraSystemAxis(DNM_stDynamics* _p_stDynamics, HIE_tdstSupe
 {
     float xYValue;
     float xZValue;
-    float xAbsoluteValue;
     float xValue;
     float xSquaredNorm;
-    float xEpsilon;
     float xLimit;
     float xFinalZ;
-    int var_v1;
-    int temp_v1;
-    int var_v0;
-    int var_v1_2;
     CAM_tduVectorCopy_ stYVector;
     MTH3D_tdstVector_* p_stAxisY;
 
-    MTH_EPSILON_TO(xEpsilon);
     _p_stAxisY->xX = _p_stNewPosition->xX - _p_stNewTarget->xX;
     _p_stAxisY->xY = _p_stNewPosition->xY - _p_stNewTarget->xY;
     _p_stAxisY->xZ = _p_stNewPosition->xZ - _p_stNewTarget->xZ;
@@ -2531,35 +2522,7 @@ void CAM_fn_vComputeCameraSystemAxis(DNM_stDynamics* _p_stDynamics, HIE_tdstSupe
     stYVector.auWords[2] = ((CAM_tduVectorCopy_*)_p_stAxisY)->auWords[2];
     xValue = _p_stAxisY->xX;
     p_stAxisY = _p_stAxisY;
-    MTH_ABS_TO(xAbsoluteValue, xValue);
-    var_v1 = 1;
-    if (!(xAbsoluteValue < xEpsilon)) {
-        var_v1 = 0;
-    }
-    if (var_v1 != 0) {
-        float xLocalEpsilon;
-        var_v1 = 1;
-        xAbsoluteValue = p_stAxisY->xY;
-        MTH_EPSILON_TO(xLocalEpsilon);
-        MTH_ABS_TO(xAbsoluteValue, xAbsoluteValue);
-        if (!(xAbsoluteValue < xLocalEpsilon)) {
-            var_v1 = 0;
-        }
-    }
-    temp_v1 = var_v1 != 0;
-    var_v0 = temp_v1 & 0xFF;
-    if (temp_v1 != 0) {
-        float xLocalEpsilon;
-        var_v1_2 = 1;
-        xAbsoluteValue = p_stAxisY->xZ;
-        MTH_EPSILON_TO(xLocalEpsilon);
-        MTH_ABS_TO(xAbsoluteValue, xAbsoluteValue);
-        if (!(xAbsoluteValue < xLocalEpsilon)) {
-            var_v1_2 = 0;
-        }
-        var_v0 = var_v1_2 & 0xFF;
-    }
-    if (var_v0 == 0) {
+    if (!CAM_M_bIsNullVector(p_stAxisY)) {
         xYValue = p_stAxisY->xY;
         xZValue = p_stAxisY->xZ;
         MTH_SQR3_TO(xSquaredNorm, xValue, xYValue, xZValue);

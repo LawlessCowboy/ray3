@@ -1104,7 +1104,7 @@ void GLI_vSetOptimizedSDC(int flag);
 void GLI_vUpdateFogFromSector(SECT_tdstSector_* hSectorObject);
 void GLI_vDMASendObject(unsigned int hSdl);
 void GLI_vDMASendTransparentObject(unsigned int DisplayList);
-void GLI_vClearListOfLightInViewport(void);
+void GLI_vClearListOfLightInViewport(GLD_tdstViewportAttributes_* p_stVpt);
 int SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask);
 void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask, int _lCullingResult);
 
@@ -1166,6 +1166,7 @@ int SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector_* _p_stAbsolutePositionO
 void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask, int _lCullingResult);
 void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask);
 
+#pragma auto_inline on
 /* Old-style definition: callers pass a third argument it ignores. */
 void SECT_fn_vSendDynamicLightsOfASector(_p_stVpt, _hSectorObject)
 GLD_tdstViewportAttributes_* _p_stVpt;
@@ -1183,11 +1184,6 @@ SECT_tdstSector_* _hSectorObject;
         hPrevDNMLightsElement = hDNMLightsElement;
     }
 }
-
-/* The dynamic-light loop of SECT_fn_vSendDynamicLightsOfASector, expanded in
- * place (retail inlines it twice, each copy on one source line). */
-#define SECT_M_vSendDynamicLightsOfASector(_p_stVpt, _hSectorObject) \
-    { SECT_tdstListOfDNMLights_* hPrevDNMLightsElement = NULL; SECT_tdstListOfDNMLights_* hDNMLightsElement; for (hDNMLightsElement = (_hSectorObject)->stListOfDNMLights.hFirstElementDyn; hDNMLightsElement; hDNMLightsElement = hDNMLightsElement->hNextBrotherDyn) { if (hDNMLightsElement == hPrevDNMLightsElement) break; GLI_vAddLightToViewport(_p_stVpt, hDNMLightsElement->hDNMLights); hPrevDNMLightsElement = hDNMLightsElement; } }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 149–181 */
 /* addr: 0x0031a7f0  size: 248 bytes */
@@ -1212,16 +1208,17 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(GLD_tdstViewportAttributes
     short xI;
 
     hSectorObject = _hSprObjSector->hLinkedObject.p_stSector;
-    SECT_M_vSendDynamicLightsOfASector(_p_stVpt, hSectorObject);
+    SECT_fn_vSendDynamicLightsOfASector(_p_stVpt, hSectorObject, 0);
     if (!fn_bIsTransitionInProgress())
     {
         hGraphicInteractionChild = hSectorObject->stListOfSectorsInGraphicInteraction.hFirstElementOpt;
         for (xI = 0; xI < hSectorObject->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt; xI++, hGraphicInteractionChild++)
         {
-            SECT_M_vSendDynamicLightsOfASector(_p_stVpt, hGraphicInteractionChild->hPointerOfSectorSO->hLinkedObject.p_stSector);
+            SECT_fn_vSendDynamicLightsOfASector(_p_stVpt, hGraphicInteractionChild->hPointerOfSectorSO->hLinkedObject.p_stSector, 0);
         }
     }
 }
+#pragma auto_inline reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 251–295 */
 /* addr: 0x0031a6b0  size: 316 bytes */
@@ -1407,6 +1404,45 @@ int SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector_* _p_stAbsolutePositionO
     return lCullingResult;
 }
 
+/* Rayman 2 SECT_fn_xSendStaticLightsToViewportForChar, inlined: retail line
+ * 587 covers the whole light loop and the debug record lists none of its
+ * locals. */
+inline void* HIE_fn_hGetSuperObjectObject(HIE_tdstSuperObject_* _hSuperObject)
+{
+    return _hSuperObject->hLinkedObject.p_stSector;
+}
+inline int HIE_fn_lGetSuperObjectDrawMask(HIE_tdstSuperObject_* _hSuperObject)
+{
+    return _hSuperObject->lDrawModeMask;
+}
+inline short SECT_fn_xSendStaticLightsToViewportForChar(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lCullingResult)
+{
+    short xI, xNotAdd = 0;
+    SECT_tdstSector_* hSectorObject;
+    SECT_tdstListOfStaticLights_* hStaticLightsElement;
+    GLI_tdstLight_* hStaticLight;
+    hSectorObject = (SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+    for (hStaticLightsElement = hSectorObject->stListOfStaticLights.hFirstElementOpt, xI = 0; xI < hSectorObject->stListOfStaticLights.lNumberOfElementsOpt; xI++, hStaticLightsElement = hStaticLightsElement + 1)
+    {
+        hStaticLight = hStaticLightsElement->hStaticLights;
+        if (GLI_ucGetObjectLighted(hStaticLight) & 2)
+        {
+            GLI_vAddLightToViewport(_p_stVpt, hStaticLight);
+            xNotAdd++;
+        }
+    }
+    return xNotAdd;
+}
+
+/* Retail keeps the never-read character-loop xI++ (Rayman 2's
+ * LST2_M_DynamicForEachElementOf counter), enters that loop jump-to-test,
+ * colours _p_stVpt into s0 and lists lDrawmaskOfCharacter, hSectorObject and
+ * xNbLights as coalesced (reg 2) in its debug: all of that comes from this
+ * function being built at optimization level 2 with scheduling on (the same
+ * code as level 4 with opt_loop_invariants and opt_strength_reduction off). */
+#pragma push
+#pragma optimization_level 2
+#pragma schedule on
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 534–714 */
 /* addr: 0x0031a180  size: 600 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1449,7 +1485,7 @@ int SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector_* _p_stAbsolutePositionO
 void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask, int _lCullingResult)
 {
     short xI, xNbLights;
-    SECT_tdstSector_* hSectorObject = _hSprObjSector->hLinkedObject.p_stSector;
+    SECT_tdstSector_* hSectorObject = (SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
     SECT_tdstListOfSOCharacters_* hCharacter;
     HIE_tdstSuperObject_* hCharacterSO;
     int lDrawmaskOfCharacter;
@@ -1466,17 +1502,15 @@ void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositio
         SECT_fn_vSendFogToViewport(_p_stVpt, _hSprObjSector);
         if (((unsigned int)_lDrawMask & 0x8000) && (_hSprObjSector->lDrawModeMask & 0x8000))
         {
-            SECT_tdstSector_* hLightSector = _hSprObjSector->hLinkedObject.p_stSector; SECT_tdstListOfStaticLights_* hStaticLightsElement; GLI_tdstLight_* hStaticLight; short xNotAdd = 0; for (hStaticLightsElement = hLightSector->stListOfStaticLights.hFirstElementOpt, xI = 0; xI < hLightSector->stListOfStaticLights.lNumberOfElementsOpt; xI++, hStaticLightsElement = hStaticLightsElement + 1) { hStaticLight = hStaticLightsElement->hStaticLights; if (GLI_ucGetObjectLighted(hStaticLight) & 2) { GLI_vAddLightToViewport(_p_stVpt, hStaticLight); xNotAdd++; } } xNbLights = xNotAdd;
+            xNbLights = SECT_fn_xSendStaticLightsToViewportForChar(_p_stVpt, _hSprObjSector, _lCullingResult);
         }
         {
             GEO_vSetZFar(fn_xGetSectorZFar(_hSprObjSector));
             GEO_vSetZFarTransparencyZone(0.0f);
-            xI = 0; hCharacter = hSectorObject->stListOfCharacters.hFirstElementDyn;
-            goto test;
-            body:
+            for (xI = 0, hCharacter = hSectorObject->stListOfCharacters.hFirstElementDyn; hCharacter != NULL; xI++, hCharacter = hCharacter->hNextBrotherDyn)
             {
                 hCharacterSO = hCharacter->hPointerOfCharacter;
-                lDrawmaskOfCharacter = hCharacterSO->lDrawModeMask;
+                lDrawmaskOfCharacter = HIE_fn_lGetSuperObjectDrawMask(hCharacterSO);
                 ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hCharacterSO);
                 GEO_xReinitZFarTransparencyLevel();
                 if ((!g_bInGameMenu) || (ulCustomBits & 0x100000))
@@ -1493,15 +1527,19 @@ void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositio
                         SHW_fn_vDrawShadow(_p_stVpt, hCharacterSO, _hSprObjSector, _lDrawMask);
                         SCT_vClearCop0Register24Sync();
                     }
+                    /* Dead store, emits no code: any dead statement at the end of
+                     * this block (the permuter's was an empty triple-&& if) gives
+                     * retail's colouring, _hSprObjSector in s6 and the
+                     * character-loop xI in s7; without it the two swap. */
+                    hCharacterSO = NULL;
                 }
-                hCharacter = hCharacter->hNextBrotherDyn; xI++;
             }
-            test: if (hCharacter != NULL) goto body;
         }
         if (xNbLights)
             GLI_vPopLightsInViewport((int)_p_stVpt, (unsigned int)xNbLights);
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 739–1053 */
 /* addr: 0x00319cf0  size: 1160 bytes */
@@ -1572,15 +1610,17 @@ void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositio
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask)
 {
     static char cDrawMap = 1;
     static char cDrawPerso = 1;
-    SECT_tdstSector_* hNeighbourSectorObject;
     int* a_lCullingResultArray;
-    SECT_tdstListOfSOSectorsInGraphicInteraction_* hGraphicInteractionChild;
     SECT_tdstSector_* hSectorObject;
     short xI;
+    SECT_tdstListOfSOSectorsInGraphicInteraction_* hGraphicInteractionChild;
+    SECT_tdstSector_* hNeighbourSectorObject;
 
     hSectorObject = _hSprObjSector->hLinkedObject.p_stSector;
     SCT_vClearCop0Register24Sched();
@@ -1588,17 +1628,7 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
     HIE_fn_vStartPS2MatStack();
     GLI_vSetModifierIntensity(hSectorObject->lModifierMulIntensity, hSectorObject->lModifierAddIntensity);
     a_lCullingResultArray = (int*)__alloca(sizeof(int) * (hSectorObject->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt + 1));
-    hNeighbourSectorObject = _hSprObjSector->hLinkedObject.p_stSector;
-    SECT_fn_vSendDynamicLightsOfASector(_p_stVpt, hNeighbourSectorObject, 0);
-    if (!fn_bIsTransitionInProgress())
-    {
-        hGraphicInteractionChild = hNeighbourSectorObject->stListOfSectorsInGraphicInteraction.hFirstElementOpt;
-        for (xI = 0; xI < hNeighbourSectorObject->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt; xI++)
-        {
-            SECT_fn_vSendDynamicLightsOfASector(_p_stVpt, hGraphicInteractionChild->hPointerOfSectorSO->hLinkedObject.p_stSector, 0);
-            hGraphicInteractionChild++;
-        }
-    }
+    SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(_p_stVpt, _hSprObjSector);
     SCT_vClearCop0Register24Sched();
     HIE_fn_bInitCameraMatrixStack(_p_stVpt);
     SCT_vClearCop0Register24Sched();
@@ -1608,7 +1638,7 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
         {
             SCT_vClearCop0Register24Sched();
             GLI_vSetOptimizedSDC(1);
-            if (!hSectorObject->FogIntensity || (!SCT_g_DrawingMirrored && hSectorObject->FogIntensity == 1) || (SCT_g_DrawingMirrored == 1 && hSectorObject->FogIntensity == 2))
+            if (hSectorObject->FogIntensity == 0 || (!SCT_g_DrawingMirrored && hSectorObject->FogIntensity == 1) || (SCT_g_DrawingMirrored == 1 && ((volatile SECT_tdstSector_*)hSectorObject)->FogIntensity == 2))
             {
                 GLI_vUpdateFogFromSector(hSectorObject);
                 if (hSectorObject->glOpaqueDisplayList)
@@ -1626,7 +1656,7 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
                         hNeighbourSectorObject = hGraphicInteractionChild->hPointerOfSectorSO->hLinkedObject.p_stSector;
                         if (hNeighbourSectorObject)
                         {
-                            if (!hNeighbourSectorObject->FogIntensity || (!SCT_g_DrawingMirrored && hNeighbourSectorObject->FogIntensity == 1) || (SCT_g_DrawingMirrored == 1 && hNeighbourSectorObject->FogIntensity == 2))
+                            if (hNeighbourSectorObject->FogIntensity == 0 || (!SCT_g_DrawingMirrored && hNeighbourSectorObject->FogIntensity == 1) || (SCT_g_DrawingMirrored == 1 && ((volatile SECT_tdstSector_*)hNeighbourSectorObject)->FogIntensity == 2))
                             {
                                 GLI_vUpdateFogFromSector(hNeighbourSectorObject);
                                 if (hNeighbourSectorObject->glOpaqueDisplayList)
@@ -1654,7 +1684,7 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
         for (xI = 0; xI < hSectorObject->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt; xI++)
         {
             if ((g_stEngineStructure.cCameraMode == 1 || hGraphicInteractionChild->cDisplayMode != 2) && cDrawMap)
-                a_lCullingResultArray[xI + 1] = SCT_fn_lSendSectorToViewportStatic(_p_stAbsolutePositionOfCamera, _p_stVpt, hGraphicInteractionChild->hPointerOfSectorSO, _lDrawMask);
+                *(int*)((int)(a_lCullingResultArray + 1) + (int)((short)xI * sizeof(int))) = SCT_fn_lSendSectorToViewportStatic(_p_stAbsolutePositionOfCamera, _p_stVpt, hGraphicInteractionChild->hPointerOfSectorSO, _lDrawMask);
             hGraphicInteractionChild++;
         }
     }
@@ -1668,13 +1698,15 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
         for (xI = 0; xI < hSectorObject->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt; xI++)
         {
             if ((g_bInGameMenu || g_stEngineStructure.cCameraMode == 1 || hGraphicInteractionChild->cDisplayMode != 2) && cDrawPerso)
-                SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera, _p_stVpt, hGraphicInteractionChild->hPointerOfSectorSO, _lDrawMask, a_lCullingResultArray[xI + 1]);
+                SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera, _p_stVpt, hGraphicInteractionChild->hPointerOfSectorSO, _lDrawMask, *(int*)((int)(a_lCullingResultArray + 1) + (int)((short)xI * sizeof(int))));
             hGraphicInteractionChild++;
         }
     }
-    GLI_vClearListOfLightInViewport();
+    GLI_vClearListOfLightInViewport(_p_stVpt);
     SCT_vClearCop0Register24Sched();
 }
+#pragma opt_strength_reduction reset
+#pragma opt_lifetimes reset
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 24–47 */
 /* addr: 0x00319c90  size: 96 bytes */

@@ -46,6 +46,7 @@ COMPILERS = {
     '3.0.3-pad7': 'mwcps2-3.0.3-pad7',
     '3.0.3-pad7b': 'mwcps2-3.0.3-pad7b',
     '3.0.3-pad7b-unfold': 'mwcps2-3.0.3-pad7b-unfold',
+    '3.0.3-pad7b-spunfold': 'mwcps2-3.0.3-pad7b-spunfold',
     '3.0b22': 'mwcps2-3.0b22-020926',
     '3.0b38': 'mwcps2-3.0b38-030307',
 }

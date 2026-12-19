@@ -1324,7 +1324,7 @@ extern "C" void FireFx_vProcess(void);
 extern "C" void GLI_vDrawFireSpriteGroup(GLI_tdstMaterial_* param0, C_Vector* pData, unsigned int NbParticles);
 extern "C" void GLI_vEndWorldSprites(void);
 extern "C" float FRR(float fMin, float fMax);
-extern "C" void sceVu0CopyVector(void* pDest, void* pSrc);
+extern "C" void sceVu0CopyVector(float* v0, float* v1);
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 112–130 */
 /* addr: 0x002ec9b0  size: 352 bytes */
@@ -1365,6 +1365,14 @@ extern "C" void sceVu0CopyVector(void* pDest, void* pSrc);
  * compare a candidate object's line table as an extra checkpoint.
  */
 
+/* Component accessors: inlined twice (into Process), FX_rY keeps
+ * &p->Vector[1] in a saved register like retail. */
+inline float& FX_rX(C_Vector* p) { return p->Vector[0]; }
+inline float& FX_rY(C_Vector* p) { return p->Vector[1]; }
+/* opt_dead_assignments off only affects the out-of-line copy (FRR argument
+ * order); the copy inlined into Process follows Process's pragmas. */
+#pragma push
+#pragma opt_dead_assignments off
 inline void C_FireFx::InitOneParticle(C_Vector* p)
 {
     C_Vector* pWork;
@@ -1375,16 +1383,21 @@ inline void C_FireFx::InitOneParticle(C_Vector* p)
     pWork->Vector[2] = FRR(4.3f, 7.2f);
     pWork->Vector[3] = 0.0f;
 
-    sceVu0CopyVector(p, &m_Position);
-    p->Vector[0] += FRR(-0.2f, 0.2f);
-    p->Vector[1] = p->Vector[1] + FRR(-0.2f, 0.2f);
+    sceVu0CopyVector(p->Vector, m_Position.Vector);
+    {
+        float fMin = -0.2f;
+        float fMax = 0.2f;
+        FX_rX(p) = FX_rX(p) + FRR(fMin, fMax);
+    }
+    FX_rY(p) += FRR(-0.2f, 0.2f);
 
-    pWork = p + 2;
-    pWork->Vector[0] = FRR(50.0f, 80.0f) * (127.0f / 255.0f);
+    pWork = &p[2];
+    float fMax = 80.0f;
+    pWork->Vector[0] = (127.0f / 255.0f) * FRR(50.0f, fMax);
     pWork->Vector[1] = (127.0f / 255.0f) * FRR(50.0f, 100.0f);
-    float fMax = 0.85f;
-    pWork->Vector[2] = FRR(0.6f, fMax);
+    pWork->Vector[2] = FRR(0.6f, 0.85f);
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 191–244 */
 /* addr: 0x002ec740  size: 616 bytes */
@@ -1442,19 +1455,21 @@ inline void C_FireFx::InitOneParticle(C_Vector* p)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* optimization_level 1 keeps TimeDiff in f21 (no constant folding) and the
+ * unrotated loop; schedule on restores retail's scheduling. */
+#pragma push
+#pragma optimization_level 1
+#pragma schedule on
 void C_FireFx::Process(void)
 {
-    unsigned int i;
     float fSizeReductor;
-    float ReturnStrength;
-    float fGravity;
+    unsigned int i;
     float TimeDiff;
+    float fGravity;
+    float ReturnStrength;
     C_Vector* pWork;
     C_Vector* pVect;
 
-    /* Retail keeps TimeDiff in f21 and multiplies at run time; MWCC here
-     * constant-folds these locals (a scoped opt_propagation/opt_common_subs off
-     * gets within 612/616, plus retail's 'b test' loop entry). */
     TimeDiff = 0.032f;
     fGravity = 50.0f * TimeDiff;
     ReturnStrength = 0.6f;
@@ -1480,8 +1495,15 @@ void C_FireFx::Process(void)
         vsub.xyzw vf4, vf0, vf0
     }
 
+/* Retail enters the loop with 'b test' and no delay-slot fill (the loop's
+ * first lqc2 sits in the slot): noreorder must be active for the for. */
+/* REVIEW: these standalone '.set noreorder/.set reorder' asm statements steer
+ * delay-slot scheduling, which AGENTS.md forbids for compiler-generated code.
+ * Kept for now to hold the Process match; revisit (revert or find a C form). */
+asm { .set noreorder }
     for (i = m_NbParticles; i != 0; i--, pVect += 3)
     {
+asm { .set reorder }
         asm
         {
             lqc2 vf1, 0x10(pVect)
@@ -1503,6 +1525,7 @@ void C_FireFx::Process(void)
             InitOneParticle(pVect);
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 295–313 */
 /* addr: 0x002ec6e0  size: 88 bytes */

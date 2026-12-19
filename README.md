@@ -19,17 +19,17 @@ Checked with `python3 tools/match.py coverage` at each matching commit:
 
 | Scope | Functions | Code bytes |
 | --- | --- | --- |
-| **Game code** | **3,906 / 4,134** (+2 register-equivalent) | **1,106,664 / 1,507,864** (**73.3928%**) |
-| Library code | 1,191 / 1,200 | 254,796 / 298,548 (85.3451%) |
-| **Total** | **5,097 / 5,334** (+2 register-equivalent) | **1,361,460 / 1,806,412** (**75.3682%**) |
+| **Game code** | **4,103 / 4,134** | **1,432,552 / 1,507,864** (**95.0054%**) |
+| Library code | 1,200 / 1,200 | 298,548 / 298,548 (100.0000%) |
+| **Total** | **5,303 / 5,334** | **1,731,100 / 1,806,412** (**95.8309%**) |
 
 - Out of scope and excluded from these totals: 177 library header functions
   (Pustl STL, `CIdObjPtr`, MTH/PS2GL support headers) and 2,321 third-party
   library functions built without debug info (Sony SDK, C/C++ runtime, most
   of the harmonx `usnd` sound middleware, memory-card library). Library code
   above is only the PS2GL and harmonx sources with recovered debug info.
-- Translation units (`python3 tools/match.py tus --summary`): **263 / 354**
-  fully matched (game 247 / 332, library 16 / 22), with 88 more partially
+- Translation units (`python3 tools/match.py tus --summary`): **341 / 354**
+  fully matched (game 319 / 332, library 22 / 22), with 13 more partially
   matched. Only sources recovered into `src/Rayman3/` are counted, so SDK and
   runtime code without a source file is excluded.
 - Data: **23,302 / 141,992 bytes** (**16.4108%**) in scope, 713 / 1,881
@@ -304,9 +304,9 @@ export workflow.
 ## Contributing
 
 Contributions are very welcome, whether you are an experienced decompiler or
-just curious. There is plenty to do at every level: thousands of functions
-still need matching (many of them small), fully matched files need cleaning
-up, and tooling, documentation and research into compiler behaviour all help.
+just curious. There is plenty to do at every level: about thirty hard
+functions still need matching, fully matched files need cleaning
+up, the port to PC has not started, and tooling, documentation and research into compiler behaviour all help.
 You do not need to own the game to improve the tools or docs, and AI-assisted
 work is welcome as long as every claimed match is verified by
 `tools/match.py`.

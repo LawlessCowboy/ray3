@@ -2654,13 +2654,11 @@ void C_Sdl::Preprocess(void)
     int j;
     unsigned char MustLoop;
     tag_stVU1MatriceTinSDL* pMTinSDL;
-    unsigned int* pFogColorSearcher;
     float (*pLocalScreen)[4][4];
     int NbIndices;
     unsigned int uiMask;
     tag_stVU1Parameters** ppP;
     tag_stMultiTextureParameters* pMTP;
-    C_SdlRef_FogParameters* pFogRef;
     int i;
     tag_stVU1MatriceL* pMatriceLighting;
     char* pNextPointer;
@@ -2741,6 +2739,9 @@ void C_Sdl::Preprocess(void)
                     }
                     else if (m_ppRefs[refindex]->m_uRefType == 4)
                     {
+                        C_SdlRef_FogParameters* pFogRef;
+                        unsigned int* pFogColorSearcher;
+
                         pFogRef = (C_SdlRef_FogParameters*)m_ppRefs[refindex];
                         pFogColorSearcher = (unsigned int*)ppP[0];
                         while (*pFogColorSearcher != 0x563412)
@@ -2750,9 +2751,9 @@ void C_Sdl::Preprocess(void)
                         pFogRef->m_pDestFogEnd = (int)((char*)ppP[0] + 0x7C);
                     }
                     refindex++;
+                    MustLoop = 1;
                     if (refindex == m_NbRefs)
                         return;
-                    MustLoop = 1;
                 }
             } while (MustLoop);
         }
@@ -2775,6 +2776,9 @@ void C_Sdl::Preprocess(void)
                     }
                     else if (m_ppRefs[refindex]->m_uRefType == 4)
                     {
+                        C_SdlRef_FogParameters* pFogRef;
+                        unsigned int* pFogColorSearcher;
+
                         pFogRef = (C_SdlRef_FogParameters*)m_ppRefs[refindex];
                         pFogColorSearcher = (unsigned int*)ppP[0];
                         while (*pFogColorSearcher != 0x563412)
@@ -2784,71 +2788,76 @@ void C_Sdl::Preprocess(void)
                         pFogRef->m_pDestFogEnd = (int)((char*)ppP[0] + 0x7C);
                     }
                     refindex++;
+                    MustLoop = 1;
                     if (refindex == m_NbRefs)
                         return;
-                    MustLoop = 1;
                 }
             } while (MustLoop);
         }
         ppP += 2;
     }
 
-    for (j = 0; j < m_NbRefs; j++)
+    for (i = 0; i < m_NbRefs; i++)
     {
-        switch (m_ppRefs[j]->m_uRefType)
+        switch (m_ppRefs[i]->m_uRefType)
         {
         case 1:
         case 0x10:
         case 0x20:
-            if (!m_ppRefs[j]->m_vpDestinationPointer)
+            if (!m_ppRefs[i]->m_vpDestinationPointer)
             {
-                delete m_ppRefs[j];
-                m_ppRefs[j] = NULL;
+                delete m_ppRefs[i];
+                m_ppRefs[i] = NULL;
             }
             break;
         case 8:
-            if (!m_ppRefs[j]->m_vpDestinationPointer || !((C_SdlRef_TextureMatrix*)m_ppRefs[j])->m_fpOffsetU || !((C_SdlRef_TextureMatrix*)m_ppRefs[j])->m_fpOffsetV)
+            if (!m_ppRefs[i]->m_vpDestinationPointer || !((C_SdlRef_TextureMatrix*)m_ppRefs[i])->m_fpOffsetU || !((C_SdlRef_TextureMatrix*)m_ppRefs[i])->m_fpOffsetV)
             {
-                delete m_ppRefs[j];
-                m_ppRefs[j] = NULL;
+                delete m_ppRefs[i];
+                m_ppRefs[i] = NULL;
             }
             break;
         case 2:
-            if (!((C_SdlRef_TextureOffset*)m_ppRefs[j])->m_fpOffsetU || !((C_SdlRef_TextureOffset*)m_ppRefs[j])->m_fpOffsetV)
+            if (!((C_SdlRef_TextureOffset*)m_ppRefs[i])->m_fpOffsetU || !((C_SdlRef_TextureOffset*)m_ppRefs[i])->m_fpOffsetV)
             {
-                delete m_ppRefs[j];
-                m_ppRefs[j] = NULL;
+                delete m_ppRefs[i];
+                m_ppRefs[i] = NULL;
             }
             break;
         case 4:
-            if (!((C_SdlRef_FogParameters*)m_ppRefs[j])->m_pDestFogColor || !((C_SdlRef_FogParameters*)m_ppRefs[j])->m_pDestFogStart || !((C_SdlRef_FogParameters*)m_ppRefs[j])->m_pDestFogEnd)
+        {
+            C_SdlRef_FogParameters* pFogRef = (C_SdlRef_FogParameters*)m_ppRefs[i];
+            if (!pFogRef->m_pDestFogColor || !pFogRef->m_pDestFogStart || !pFogRef->m_pDestFogEnd)
             {
-                delete m_ppRefs[j];
-                m_ppRefs[j] = NULL;
+                delete m_ppRefs[i];
+                m_ppRefs[i] = NULL;
             }
             break;
         }
+        }
     }
 
-    refindex = 0;
-    for (j = 0; j < m_NbRefs;)
+    j = 0;
+    for (i = 0; i < m_NbRefs;)
     {
-        if (j != refindex && m_ppRefs[j])
+        if (i != j && m_ppRefs[i])
         {
             printf("\n\nNON VALID REFERENCE : MUST BE A PS2GL MEMORY PROBLEM !!!\n\n");
-            m_ppRefs[refindex++] = m_ppRefs[j++];
-        }
-        else if (m_ppRefs[j] == NULL)
-        {
+            m_ppRefs[j] = m_ppRefs[i];
             j++;
+            i++;
+        }
+        else if (m_ppRefs[i] == NULL)
+        {
+            i++;
         }
         else
         {
+            i++;
             j++;
-            refindex++;
         }
     }
-    m_NbRefs = refindex;
+    m_NbRefs = j;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLMain.cpp lines 512–564 */
@@ -3769,6 +3778,9 @@ void C_Sdl::End(void)
  */
 void C_Sdl::Draw(int bProcessRefs)
 {
+    /* Permuter-found: the mask assigned inside the &= expression gives retail's register allocation. */
+    unsigned int uiMask;
+
     if (!m_pListData)
         return;
 
@@ -3804,7 +3816,7 @@ void C_Sdl::Draw(int bProcessRefs)
         }
 
         g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0 & 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= (uiMask = ~0x100); g_gsContext.PRMODE.ABE = 0 & 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
         PS2glSetGsRegister(0x42, 0x80000000a8, 0);
         g_PS2glContext.nLightBits &= ~0x400;
         GLI_vClearSendMatStates();

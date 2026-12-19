@@ -4304,8 +4304,8 @@ float acosf(float x);
 
 inline float MTH3D_M_xDotProductVector(MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
-    float xResult; float xBZ; float xBY; float xBX; float xAZ; float xAY; float xAX;
-    xBZ = VectB->xZ; xAZ = VectA->xZ; xBX = VectB->xX; xAX = VectA->xX; xBY = VectB->xY; xAY = VectA->xY;
+    float xResult; float xAZ; float xAY; float xBZ; float xBY; float xBX; float xAX;
+    xBZ = VectB->xZ; xAZ = VectA->xZ; xBX = VectB->xX; xBY = VectB->xY; xAY = VectA->xY; xAX = VectA->xX;
     asm { mula.s xAX, xBX } asm { madda.s xAY, xBY } asm { madd.s xResult, xAZ, xBZ }
     return xResult;
 }
@@ -4353,7 +4353,7 @@ inline float MTH3D_M_xSqrVector(MTH3D_tdstVector_* VectA)
     return xResult;
 }
 
-#define M_NormalizeVector(_p_stVect) { xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(_p_stVect)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVectorInPlace(_p_stVect, xNorm, _p_stVect); } }
+#define M_NormalizeVector(_p_stVect) { float xNorm; xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(_p_stVect)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVectorInPlace(_p_stVect, xNorm, _p_stVect); } }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 449–730 */
 /* addr: 0x002158b0  size: 3548 bytes */
@@ -4570,10 +4570,11 @@ inline float MTH3D_M_xSqrVector(MTH3D_tdstVector_* VectA)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdstGetSetParam_ stParam;
-    float xReturnValue;
     float xRadius;
     float xRadiusPrevious;
     float xRadiusNext;
@@ -4595,21 +4596,20 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
     float xDC1;
     float xDC2;
     float xTimeParameter;
+    float xReturnValue;
     unsigned char ucVarId1;
     unsigned char ucVarId2;
     unsigned char bWpAreAligned;
     AI_tdstMind_* p_stMind;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
-    float xNorm;
     MTH3D_tdstVector_* p_stCharPos;
     MTH3D_tdstVector_ stP1;
     MTH3D_tdstVector_ stP2;
     MTH3D_tdstVector_ stCenter;
     MTH3D_tdstVector_ stTemp;
     float xDP1;
-    float xAngle;
+    float xDP2;
     float xCos;
-    float xDist;
 
     bWpAreAligned = 0;
 
@@ -4665,38 +4665,38 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
     xPlaneDist = -MTH3D_M_xDotProductVector(&stPlaneNormal, &stPosPrevious);
 
     MTH3D_M_vSubVector(&stPV1, p_stCharPos, &stPosPrevious);
-    xDC1 = MTH3D_M_xDotProductVector(&stPV1, &stV1);
-    MTH3D_M_vMulScalarVector(&stPV1, xDC1, &stV1);
+    xDP1 = MTH3D_M_xDotProductVector(&stPV1, &stV1);
+    MTH3D_M_vMulScalarVector(&stPV1, xDP1, &stV1);
     MTH3D_M_vAddVector(&stPV1, &stPV1, &stPosPrevious);
 
     MTH3D_M_vSubVector(&stPV2, p_stCharPos, &stPosCurrent);
-    xDC2 = MTH3D_M_xDotProductVector(&stPV2, &stV2);
-    xDP1 = -MTH3D_M_xDotProductVector(&stPV2, &stV1);
-    MTH3D_M_vMulScalarVector(&stPV2, xDC2, &stV2);
+    xDP2 = MTH3D_M_xDotProductVector(&stPV2, &stV2);
+    xDC1 = -MTH3D_M_xDotProductVector(&stPV2, &stV1);
+    MTH3D_M_vMulScalarVector(&stPV2, xDP2, &stV2);
     MTH3D_M_vAddVector(&stPV2, &stPV2, &stPosCurrent);
 
     MTH3D_M_vSubVector(&stTemp, p_stCharPos, &stPosNext);
-    xReturnValue = -MTH3D_M_xDotProductVector(&stTemp, &stV2);
+    xDC2 = -MTH3D_M_xDotProductVector(&stTemp, &stV2);
 
-    if (xDC1 < xRadiusPrevious)
+    if (xDP1 < xRadiusPrevious)
     {
         p_stValue->uDummy.uParam.xValue = -3.0f; p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
-    if (xReturnValue < xRadiusNext)
+    if (xDC2 < xRadiusNext)
     {
         p_stValue->uDummy.uParam.xValue = 3.0f; p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
-    if ((xDC1 > xRadiusPrevious && xDP1 > xRadius && xDC2 > xRadius) || (xDC2 > xRadius && xReturnValue > xRadiusNext && xDP1 > xRadius))
+    if ((xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 > xRadius) || (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 > xRadius))
     {
         p_stValue->uDummy.uParam.xValue = 4.0f; p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
-    if (xDC1 > xRadiusPrevious && xDP1 > xRadius && xDC2 < xRadius)
+    if (xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 < xRadius)
     {
         MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV1); stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
@@ -4706,7 +4706,7 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
         return p_stTree;
     }
 
-    if (xDC2 > xRadius && xReturnValue > xRadiusNext && xDP1 < xRadius)
+    if (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 < xRadius)
     {
         MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV2); stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
@@ -4742,8 +4742,7 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
         MTH3D_M_vMulScalarVector(&stCenter, xTimeParameter, &stPV1);
         MTH3D_M_vAddVector(&stCenter, &stCenter, &stP1);
 
-        xDist = -xPlaneDist - MTH3D_M_xDotProductVector(&stPlaneNormal, p_stCharPos);
-        MTH3D_M_vMulScalarVector(&stProjCharPos, xDist, &stPlaneNormal);
+        MTH3D_M_vMulScalarVector(&stProjCharPos, -xPlaneDist - MTH3D_M_xDotProductVector(&stPlaneNormal, p_stCharPos), &stPlaneNormal);
         MTH3D_M_vAddVector(&stProjCharPos, &stProjCharPos, p_stCharPos);
 
         MTH3D_M_vSubVector(&stRadiusVec, &stProjCharPos, &stCenter);
@@ -4751,15 +4750,15 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
 
         MTH3D_M_vCrossProductVector(&stSighting, &stPlaneNormal, &stRadiusVec);
 
-        xAngle = acosf(MTH3D_M_xDotProductVector(&stPV1, &stPV2));
-        if (xAngle != 0.0f)
+        xDC2 = acosf(MTH3D_M_xDotProductVector(&stPV1, &stPV2));
+        if (xDC2 != 0.0f)
         {
             MTH3D_M_vNegVector(&stPV1, &stPV1);
             xCos = MTH3D_M_xDotProductVector(&stRadiusVec, &stPV1);
             if (xCos >= 1.0f)
                 xReturnValue = 0.0f;
             else
-                xReturnValue = acosf(xCos) / xAngle;
+                xReturnValue = acosf(xCos) / xDC2;
         }
         else
         {
@@ -4781,11 +4780,11 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
     else
     {
         MTH3D_M_vSubVector(&stPV1, p_stCharPos, &stP1);
-        xDC1 = MTH3D_M_xDotProductVector(&stPV1, &stV1);
+        xDP1 = MTH3D_M_xDotProductVector(&stPV1, &stV1);
         xReturnValue = 0.0f;
         if (xRadius != 0.0f)
         {
-            xReturnValue = xDC1 / (2.0f * xRadius);
+            xReturnValue = xDP1 / (2.0f * xRadius);
             MTH3D_M_vMulScalarVector(&stPV1, xRadius, &stV1);
             MTH3D_M_vAddVector(&stPV1, &stPV1, &stPosCurrent);
             MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV1); stParam.eType = E_vt_Vector;
@@ -4803,6 +4802,7 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
         return p_stTree;
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 739–767 */
 /* addr: 0x00215810  size: 148 bytes */
@@ -5491,9 +5491,8 @@ tdstNodeInterpret_* fn_p_stGlobalToLocal(HIE_tdstSuperObject_* p_SuperObjPerso, 
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-/* fn_p_stVectorFunction: under 3.0.3 only delay-slot residuals remain (retail keeps
- * the dead copy of each hoisted branch-target instruction, as 3.0.1 does with asm,
- * but folds stack offsets as 3.0.3 does); no available compiler build does both. */
+/* fn_p_stVectorFunction: the Rayman 2 'if (eFuncId == eFunc_VectorCombination ||
+ * xScalar == 0.0f)' test puts 3.0.3 in its dead delay-slot copy mode, as retail. */
 void MAT_fn_vQuatToMatrix(MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
 
 inline float MTH_xSqr3(float _x, float _y, float _z) { float _r; asm { mula.s _x, _x } asm { madda.s _y, _y } asm { madd.s _r, _z, _z } return _r; }
@@ -5564,14 +5563,12 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
         stV1 = p_stValue->uDummy.uParam.stVectorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         xScalar = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
-        if (eFuncId != eFunc_VectorCombination)
+        if (eFuncId == eFunc_VectorCombination || xScalar == 0.0f)
         {
-            if (xScalar == 0.0f)
-            {
-                xScalar = xScalar;
-            }
-            else
-            {
+            xScalar = xScalar;
+        }
+        else
+        {
                 switch (MTH_M_xRealToLong(0.5f + (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (1000.0f * g_stEngineStructure.stEngineTimer.xFrameLength)))
                 {
                 case 1:
@@ -5598,7 +5595,6 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
                     xScalar = xScalar * xScalar;
                     break;
                 }
-            }
         }
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         MTH3D_M_vSubVector(&stV1, &stV1, &p_stValue->uDummy.uParam.stVectorValue);

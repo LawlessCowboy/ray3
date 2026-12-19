@@ -424,28 +424,6 @@ extern void MEC_fn_vAdjustScaleVector(DNM_stDynamics*, MTH3D_tdstVector_*);
 extern void MAT_fn_vInvert(MAT_tdstTransformation_*, MAT_tdstTransformation_*);
 extern void MAT_fn_vRotateVector(MTH3D_tdstVector_*, MAT_tdstTransformation_*, MTH3D_tdstVector_*);
 
-/* Clamp one speed component to the limit, keeping the sign of the value.
-   The sign is taken from the raw bit pattern of the float. */
-static inline float MEC_M_xLimitSpeed(float _xMove, float _xMax)
-{
-    float xScratch;
-    union { float f; unsigned int i; } uSign;
-    unsigned int ulBits;
-    float xSign;
-
-    xScratch = _xMove;
-    ulBits = *(unsigned int*)&xScratch;
-    if ((ulBits & 0x7FFFFFFF) == 0)
-    {
-        xSign = 0.0f;
-        return _xMax * xSign;
-    }
-    uSign.i = ulBits;
-    uSign.i &= 0x80000000;
-    uSign.i |= 0x3F800000;
-    xSign = uSign.f;
-    return _xMax * xSign;
-}
 
 /* R5900 min.s/max.s; MWCC compiles the C comparison as compare-and-branch.
    The operands are emitted in reverse order: retail coalesces the result with
@@ -1144,13 +1122,30 @@ void MEC_fn_vPositionLimit(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stS
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Sign of a float (-1, 0 or 1) from its bit pattern, as in the Rayman 2
+   MTH_flt.h MTH_M_xSign. */
+inline float MTH_M_xSign(float _xValue)
+{
+    union { float f; unsigned int u; } uValue;
+    union { float f; unsigned int u; } uSign;
+
+    uValue.f = _xValue;
+    if ((uValue.u & 0x7FFFFFFF) == 0)
+        return 0.0f;
+    uSign.u = uValue.u;
+    uSign.u &= 0x80000000;
+    uSign.u |= 0x3F800000;
+    return uSign.f;
+}
+
+static inline void MEC_vMulScalarVector(MTH3D_tdstVector_* _d, float _s, MTH3D_tdstVector_* _a) { _d->xX = _s * _a->xX; _d->xY = _s * _a->xY; _d->xZ = _s * _a->xZ; }
 void MEC_fn_vSpeedLimit(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
     MTH3D_tdstVector_* p_stPreviousPosition;
     MTH3D_tdstVector_ stMove;
     union { MTH3D_tdstVector_ v; int i[3]; } stCorrectMove;
-    union { MTH3D_tdstVector_ v; int i[3]; } stMaxMove;
+    MTH3D_tdstVector_ stMaxMove;
     MTH3D_tdstVector_ stPosition;
     unsigned int ulEndFlags;
 
@@ -1159,14 +1154,14 @@ void MEC_fn_vSpeedLimit(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransfor
     stMove.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX; stMove.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY; stMove.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0) { MAT_fn_vInvert(hInvMatrix, hMatrix); ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; }
     MAT_fn_vRotateVector(&stMove, hInvMatrix, &stMove);
-    stMaxMove.i[0] = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stMaxSpeed.xX; stMaxMove.i[1] = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stMaxSpeed.xY; stMaxMove.i[2] = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stMaxSpeed.xZ;
-    stMaxMove.v.xX = xDT * stMaxMove.v.xX; stMaxMove.v.xY = xDT * stMaxMove.v.xY; stMaxMove.v.xZ = xDT * stMaxMove.v.xZ;
+    MEC_vCopyVector(&stMaxMove, &p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stMaxSpeed);
+    MEC_vMulScalarVector(&stMaxMove, xDT, &stMaxMove);
     MEC_vCopyVector(&stCorrectMove.v, &stMove);
-    if (MTH_M_xAbs(stMove.xX) > stMaxMove.v.xX) stCorrectMove.v.xX = MEC_M_xLimitSpeed(stMove.xX, stMaxMove.v.xX);
-    if (MTH_M_xAbs(stMove.xY) > stMaxMove.v.xY) stCorrectMove.v.xY = MEC_M_xLimitSpeed(stMove.xY, stMaxMove.v.xY);
-    if (MTH_M_xAbs(stMove.xZ) > stMaxMove.v.xZ) stCorrectMove.v.xZ = MEC_M_xLimitSpeed(stMove.xZ, stMaxMove.v.xZ);
+    if (MTH_M_xAbs(stMove.xX) > stMaxMove.xX) stCorrectMove.v.xX = stMaxMove.xX * MTH_M_xSign(stMove.xX);
+    if (MTH_M_xAbs(stMove.xY) > stMaxMove.xY) stCorrectMove.v.xY = stMaxMove.xY * MTH_M_xSign(stMove.xY);
+    if (MTH_M_xAbs(stMove.xZ) > stMaxMove.xZ) stCorrectMove.v.xZ = stMaxMove.xZ * MTH_M_xSign(stMove.xZ);
     MAT_fn_vRotateVector(&stCorrectMove.v, hMatrix, &stCorrectMove.v);
-    stPosition.xX = p_stPreviousPosition->xX + stCorrectMove.v.xX; stPosition.xY = p_stPreviousPosition->xY + stCorrectMove.v.xY; stPosition.xZ = p_stPreviousPosition->xZ + stCorrectMove.v.xZ; if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = *(int*)&stPosition.xX; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = *(int*)&stPosition.xY; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&stPosition.xZ; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    MEC_vAddVector(&stPosition, p_stPreviousPosition, &stCorrectMove.v); MEC_vSetTranslationVector(hCurrentMatrix, &stPosition);
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 530–572 */
@@ -1360,6 +1355,7 @@ unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacl
     MTH3D_tdstVector_ stY;
     MTH3D_tdstVector_ stTmpHandVector;
     DNM_stMecObstacle stHandObstacle;
+    DNM_stMecObstacle* p_stHand;
 
     bCollisionOk = 0;
     bWaterFace = 0;
@@ -1388,6 +1384,7 @@ unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacl
 
     MAT_fn_vGetRotationVectorBaseJ(p_stSupObj->hGlobalMatrix, &stY);
 
+    p_stHand = &stHandObstacle;
     for (lCounter = 0; lCounter < *p_lObstacle; lCounter++)
     {
         p_stTmpObstacle = p_stObstacle + lCounter;
@@ -1483,10 +1480,9 @@ unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacl
 
     if (lNbHandObstacle)
     {
-        p_stTmpObstacle = &stHandObstacle;
-        MEC_vDivScalarVector(&stTmpHandVector, &p_stTmpObstacle->m_stContact, (float)lNbHandObstacle);
-        MEC_vCopyVector(&p_stTmpObstacle->m_stContact, &stTmpHandVector);
-        MEC_fn_vReportCollision(p_stDynamic, p_stSupObj, 1, p_stTmpObstacle, 0);
+        MEC_vDivScalarVector(&stTmpHandVector, &p_stHand->m_stContact, (float)lNbHandObstacle);
+        MEC_vCopyVector(&p_stHand->m_stContact, &stTmpHandVector);
+        MEC_fn_vReportCollision(p_stDynamic, p_stSupObj, 1, p_stHand, 0);
     }
     return bCollisionOk;
 }

@@ -1735,14 +1735,38 @@ extern void PS2glVertex3f(float x, float y, float z);
 extern void GLI_vInitGLProjectionMatrix(void);
 extern void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* pMat);
 
+/* Multiplies each column of a 4x4 matrix by a vector on VU0 (macro mode);
+   the VU0 instructions have no C form (same helper as u_drawAGO2.c). */
+inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float (*_dst)[4])
+{
+    asm {
+        .set noreorder
+        lqc2 vf5, 0x0(_vec)
+        lqc2 vf1, 0x0(_src)
+        lqc2 vf2, 0x10(_src)
+        lqc2 vf3, 0x20(_src)
+        lqc2 vf4, 0x30(_src)
+        vmul.xyzw vf1, vf1, vf5
+        vmul.xyzw vf2, vf2, vf5
+        vmul.xyzw vf3, vf3, vf5
+        vmul.xyzw vf4, vf4, vf5
+        sqc2 vf1, 0x0(_dst)
+        sqc2 vf2, 0x10(_dst)
+        sqc2 vf3, 0x20(_dst)
+        sqc2 vf4, 0x30(_dst)
+        .set reorder
+    }
+}
+
 /* Reconstructed from the retail disassembly (asm/.../u_drawSprites.s,
    0x002bcb80).
    Notes on the recovered shape:
    - the pending-sprite block (colour, end, and the three flag resets) is one
      source line;
-   - the world matrix is built by a VU0 block that scales every column of the
-     viewport's world matrix by GLI_g_NegVect (MWCC cannot emit the VU
-     instructions from C, so the block is reproduced verbatim);
+   - the world matrix is built by the inlined PS2_M_vMulMatrixColumnsByVector
+     helper (one source line with the [15] = 1.0f store);
+   - the material handle is stored inside the SendMaterial argument, which
+     puts the argument move ahead of the global store as in retail;
    - the depth-function block is the PS2GL library's impPS2glDepthFunc switch
      (cases 0x200/0x207/0x203/0x201 in that order), and the GS context is
      updated through byte accesses;
@@ -1804,9 +1828,6 @@ void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float
     unsigned char zTst;
     unsigned int xSaveDrawMsk;
     float a16_fWorldMatrix[16];
-    float* pNeg;
-    float* pSrc;
-    float* pDst;
 
     GLI_vEndNewSprite(); if (PS2_gs_glBeginPending2) { PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f); PS2glEnd(); PS2_gs_CurrentSpriteMaterial = 0; PS2_gs_glBeginPending2 = 0; PS2_gs_glBeginPendingCounter2 = 0; }
     g_bTakeCareOfAnimationCoordination = 1;
@@ -1814,35 +1835,16 @@ void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float
     g_bOneShotAnim = 1;
     GLI_vInitGLProjectionMatrix();
 
-    pSrc = (float*)((char*)*(void**)_p_stViewport->p_vSpecificToXD + 0x20);
-    pDst = a16_fWorldMatrix;
-    pNeg = GLI_g_NegVect;
-    asm {
-        lqc2 $vf5, 0x0(pNeg)
-        lqc2 $vf1, 0x0(pSrc)
-        lqc2 $vf2, 0x10(pSrc)
-        lqc2 $vf3, 0x20(pSrc)
-        lqc2 $vf4, 0x30(pSrc)
-        vmul.xyzw $vf1, $vf1, $vf5
-        vmul.xyzw $vf2, $vf2, $vf5
-        vmul.xyzw $vf3, $vf3, $vf5
-        vmul.xyzw $vf4, $vf4, $vf5
-        sqc2 $vf1, 0x0(pDst)
-        sqc2 $vf2, 0x10(pDst)
-        sqc2 $vf3, 0x20(pDst)
-        sqc2 $vf4, 0x30(pDst)
-    }
-    a16_fWorldMatrix[15] = 1.0f;
+    PS2_M_vMulMatrixColumnsByVector((float (*)[4])((char*)*(void**)_p_stViewport->p_vSpecificToXD + 0x20), GLI_g_NegVect, (float (*)[4])a16_fWorldMatrix); a16_fWorldMatrix[15] = 1.0f;
 
     g_bTakeCareOfAnimationCoordination = 1;
     g_bOneShotAnim = 1;
-    GLI_BIG_GLOBALS_hCurrentMaterial = (int)pVisualMaterial;
     xSaveDrawMsk = GLI_BIG_GLOBALS_lHierachDrawMask;
     GLI_BIG_GLOBALS_lHierachDrawMask = -0x409;
     GLI_BIG_GLOBALS_lCurrentDrawMask = -0x409;
     GLI_g_DontRefreshAnimated = 1;
     g_bHasTextureAnimationFinished = 0;
-    GLI_DRV_SendMaterialToViewport(pVisualMaterial);
+    GLI_DRV_SendMaterialToViewport((GLI_tdstMaterial_*)(GLI_BIG_GLOBALS_hCurrentMaterial = (int)pVisualMaterial));
     GLI_g_DontRefreshAnimated = 0;
     PS2glMatrixMode(0x1700);
     PS2glLoadMatrixf(a16_fWorldMatrix);
@@ -1933,11 +1935,20 @@ void GLI_vEndWorldSprites(void)
    - the viewport's world matrix is inverted into a local transformation and
      its first two columns are scaled by the sprite's half size;
    - the centre point is taken from the object's point list (indexed by the
-     sprite's centre-point index), copied into a 4-float vector and multiplied
-     by the current matrix with a VU0 block (MWCC cannot emit the VU
-     instructions from C, so the block is reproduced verbatim);
+     sprite's centre-point index) and transformed by the current matrix with
+     the inlined MatSp.h MAT_fn_vApplyOnVertex (VU0 block);
    - the four corners are then expanded around that centre point and appended
-     to GLI_g_IndexedSpriteList. */
+     to GLI_g_IndexedSpriteList by an inlined helper (one source line, 267).
+   - matches only under 3.0.3-pad7b-unfold: the centre point's .xY/.xZ reads
+     keep retail's unfolded 'addiu r,r,4/8' before the index add.
+   - the full MATCH (unfold) also reads the size through a block-scoped
+     Rayman 2 style index, giving retail's 'move a0,a1' at +0x9c:
+         { short xSpriteNumber = 0;
+           fScaleX = ...->d_xSizeOfSprite[xSpriteNumber].xX;
+           fScaleY = -...->d_xSizeOfSprite[xSpriteNumber].xY; }
+     but any extra local or block in this function flips the mtc1 pair at
+     +0x23c of DrawAllIndexedSprites (its fZero match is fragile), so the
+     plain read is kept until that function is re-matched. */
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 184–272 */
 /* addr: 0x002bceb0  size: 872 bytes */
@@ -2022,11 +2033,51 @@ void GLI_vEndWorldSprites(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-inline void GLI_CopyF3_(float* d, float* s)
+/* MatSp.h inline MAT_fn_vApplyOnVertex: the VU0 macro-mode instructions
+   have no C form; the .set noreorder wrapper pins retail's schedule. */
+inline void MAT_fn_vApplyOnVertex_(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
 {
-    d[0] = s[0];
-    d[1] = s[1];
-    d[2] = s[2];
+    MTH4D_tdstVector_ Vtmp;
+    MTH4D_tdstVector_* p_stVtmp;
+    MTH4D_tdstMatrix_* p_stMatrix;
+    p_stVtmp = &Vtmp;
+    *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
+    p_stMatrix = &_hTransform->stTransformMatrix;
+asm { .set noreorder }
+    asm {
+        lqc2 vf1, 0x0(p_stVtmp)
+        lqc2 vf2, 0x0(p_stMatrix)
+        lqc2 vf3, 0x10(p_stMatrix)
+        lqc2 vf4, 0x20(p_stMatrix)
+        lqc2 vf5, 0x30(p_stMatrix)
+        vmulax.xyzw ACC, vf2, vf1x
+        vmadday.xyzw ACC, vf3, vf1y
+        vmaddaz.xyzw ACC, vf4, vf1z
+        vmaddw.xyzw vf6, vf5, vf0w
+        nop
+        nop
+        sqc2 vf6, 0x0(p_stVtmp)
+    }
+asm { .set reorder }
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+}
+
+inline void GLI_vAddIndexedSprite_(float (*c)[3], GLI_tdstMaterial_* hMat, GLD_tdstViewportAttributes_* pVpt)
+{
+    if (GLI_g_NbOfIndexedSprites < 25)
+    {
+        GLI_PS2GL_IndexedSprite_* pSpr = &GLI_g_IndexedSpriteList[GLI_g_NbOfIndexedSprites];
+        unsigned int i;
+        for (i = 0; i < 4; i++)
+        {
+            unsigned int j;
+            for (j = 0; j < 3; j++)
+                pSpr->points[i][j] = c[i][j];
+        }
+        pSpr->hVisualMaterial = hMat;
+        pSpr->p_stVpt = pVpt;
+        GLI_g_NbOfIndexedSprites++;
+    }
 }
 
 void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeometricObject_* p_stObj, GEO_tdstIndexedSprite_* p_stISpr)
@@ -2036,33 +2087,31 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
     float fScaleX;
     float fScaleY;
     MTH3D_tdstVector_ CenterPoint;
-    MTH4D_tdstVector_ CameraCenterPoint;
+    MTH3D_tdstVector_ CameraCenterPoint;
     MTH3D_tdstVector_ vecX;
     MTH3D_tdstVector_ vecY;
-    MTH3D_tdstVector_ t;
     unsigned char bNoScale;
     MAT_tdstTransformation_* pM;
-    float x;
-    float y;
-    float z;
-    unsigned int i;
-    GLI_tdstMaterial_* hMat;
 
     if (p_stISpr->hSprite == NULL || p_stVpt == NULL || (*p_stISpr->hSprite->d_xSpriteDrawMode & 4))
         return;
 
     MAT_fn_vInvert(&TempMatrix, (char*)*(void**)p_stVpt->p_vSpecificToXD + 0x10);
 
-    fScaleX = p_stISpr->hSprite->d_xSizeOfSprite->xX;
-    fScaleY = -p_stISpr->hSprite->d_xSizeOfSprite->xY;
+    /* Rayman 2's zero sprite index: gives retail's move a0,a1 copy. */
+    {
+        short xSpriteNumber = 0;
+        fScaleX = p_stISpr->hSprite->d_xSizeOfSprite[xSpriteNumber].xX;
+        fScaleY = -p_stISpr->hSprite->d_xSizeOfSprite[xSpriteNumber].xY;
+    }
     vecX.xX = TempMatrix.stTransformMatrix.stCol_0.xX * fScaleX;
     vecX.xY = TempMatrix.stTransformMatrix.stCol_0.xY * fScaleX;
     vecX.xZ = TempMatrix.stTransformMatrix.stCol_0.xZ * fScaleX;
     vecY.xX = TempMatrix.stTransformMatrix.stCol_1.xX * fScaleY;
     vecY.xY = TempMatrix.stTransformMatrix.stCol_1.xY * fScaleY;
     vecY.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * fScaleY;
-    if (!(*p_stISpr->hSprite->d_xSpriteDrawMode & 0x10))
-    {
+    if (*p_stISpr->hSprite->d_xSpriteDrawMode & 0x10)
+        return;
 
     pM = GLI_BIG_GLOBALS_gs_st_CurrentMatrix;
     bNoScale = (pM->eType == 4 || pM->eType == 3 || pM->eType == 7 || pM->eType == 6 || pM->eType == 8);
@@ -2072,66 +2121,29 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
         MAT_fn_xGetYScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);
     }
 
-    {
-        float* pVec = (float*)&CameraCenterPoint;
-        float* pMat = (float*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrix->stTransformMatrix;
     CenterPoint.xX = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xX;
-    CenterPoint.xY = *(float*)((int)&p_stObj->d_stListOfPoints->xY + p_stISpr->xCenterPoint * 12);
-    CenterPoint.xZ = *(float*)((int)&p_stObj->d_stListOfPoints->xZ + p_stISpr->xCenterPoint * 12);
-    *(int*)&CameraCenterPoint.xX = ((int*)&CenterPoint)[0];
-    *(int*)&CameraCenterPoint.xY = ((int*)&CenterPoint)[1];
-    *(int*)&CameraCenterPoint.xZ = ((int*)&CenterPoint)[2];
+    CenterPoint.xY = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xY;
+    CenterPoint.xZ = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xZ;
 
-        asm {
-            lqc2 $vf1, 0x0(pVec)
-            lqc2 $vf2, 0x0(pMat)
-            lqc2 $vf3, 0x10(pMat)
-            lqc2 $vf4, 0x20(pMat)
-            lqc2 $vf5, 0x30(pMat)
-            vmulax.xyzw $ACC, $vf2, $vf1x
-            vmadday.xyzw $ACC, $vf3, $vf1y
-            vmaddaz.xyzw $ACC, $vf4, $vf1z
-            vmaddw.xyzw $vf6, $vf5, $vf0w
-            nop
-            nop
-            sqc2 $vf6, 0x0(pVec)
-        }
-    }
+    MAT_fn_vApplyOnVertex_(&CameraCenterPoint, GLI_BIG_GLOBALS_gs_st_CurrentMatrix, &CenterPoint);
 
-    ((int*)&t)[0] = *(int*)&CameraCenterPoint.xX;
-    ((int*)&t)[1] = *(int*)&CameraCenterPoint.xY;
-    ((int*)&t)[2] = *(int*)&CameraCenterPoint.xZ;
-    x = t.xX;
-    y = t.xY;
-    z = t.xZ;
-    coords[0][0] = vecY.xX + (x + vecX.xX);
-    coords[0][1] = vecY.xY + (y + vecX.xY);
-    coords[0][2] = vecY.xZ + (z + vecX.xZ);
-    coords[3][0] = (x + vecX.xX) - vecY.xX;
-    coords[3][1] = (y + vecX.xY) - vecY.xY;
-    coords[3][2] = (z + vecX.xZ) - vecY.xZ;
-    coords[1][0] = vecY.xX + (x - vecX.xX);
-    coords[1][1] = vecY.xY + (y - vecX.xY);
-    coords[1][2] = vecY.xZ + (z - vecX.xZ);
-    coords[2][0] = (x - vecX.xX) - vecY.xX;
-    coords[2][1] = (y - vecX.xY) - vecY.xY;
-    coords[2][2] = (z - vecX.xZ) - vecY.xZ;
+    coords[0][0] = CameraCenterPoint.xX + vecX.xX + vecY.xX;
+    coords[0][1] = CameraCenterPoint.xY + vecX.xY + vecY.xY;
+    coords[0][2] = CameraCenterPoint.xZ + vecX.xZ + vecY.xZ;
 
-    hMat = *p_stISpr->hSprite->d_hVisualMaterial;
-    if (GLI_g_NbOfIndexedSprites < 25)
-    {
-        GLI_PS2GL_IndexedSprite_* pSpr = &GLI_g_IndexedSpriteList[GLI_g_NbOfIndexedSprites];
-        i = 0;
-        do
-        {
-            GLI_CopyF3_(pSpr->points[i], ((float(*)[3])(int)coords)[i]);
-            i++;
-        } while (i < 4);
-        pSpr->hVisualMaterial = hMat;
-        pSpr->p_stVpt = p_stVpt;
-        GLI_g_NbOfIndexedSprites++;
-    }
-    }
+    coords[1][0] = CameraCenterPoint.xX - vecX.xX + vecY.xX;
+    coords[1][1] = CameraCenterPoint.xY - vecX.xY + vecY.xY;
+    coords[1][2] = CameraCenterPoint.xZ - vecX.xZ + vecY.xZ;
+
+    coords[2][0] = CameraCenterPoint.xX - vecX.xX - vecY.xX;
+    coords[2][1] = CameraCenterPoint.xY - vecX.xY - vecY.xY;
+    coords[2][2] = CameraCenterPoint.xZ - vecX.xZ - vecY.xZ;
+
+    coords[3][0] = CameraCenterPoint.xX + vecX.xX - vecY.xX;
+    coords[3][1] = CameraCenterPoint.xY + vecX.xY - vecY.xY;
+    coords[3][2] = CameraCenterPoint.xZ + vecX.xZ - vecY.xZ;
+
+    GLI_vAddIndexedSprite_((float(*)[3])(int)coords, *p_stISpr->hSprite->d_hVisualMaterial, p_stVpt);
 }
 
 extern void PS2glMatrixMode(unsigned int mode);
@@ -2206,6 +2218,9 @@ void DrawAllIndexedSprites(void)
     GLI_PS2GL_IndexedSprite_* pSpr;
     float fZero = 0.0f;
 
+    /* Dead block local (stands in for compiled-out code): it only moves
+       MWCC's tie-break for the last PS2glTexCoord2f mtc1 pair. */
+    { int dummy; }
 
     if (GLI_g_NbOfIndexedSprites == 0) return;
 

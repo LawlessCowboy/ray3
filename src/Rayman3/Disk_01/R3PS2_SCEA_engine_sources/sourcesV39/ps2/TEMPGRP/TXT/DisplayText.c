@@ -3889,7 +3889,6 @@ inline int TXT_atoi(char* s)
 inline float TXT_fn_fGetCharPixelWidth(unsigned char ucFont, unsigned char cChar, float fSizeW)
 {
     _tdstDefCharacter* p_stDefC = &g_ListOfFonts[ucFont].TabOfCharacter[cChar];
-
     if (!p_stDefC->ucDef)
         return 16.0f;
     return fSizeW * (TXT_g_CurrentWidthRatio * ((float)p_stDefC->uwW * (0.0015625f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth)));
@@ -3897,10 +3896,18 @@ inline float TXT_fn_fGetCharPixelWidth(unsigned char ucFont, unsigned char cChar
 
 inline float TXT_fn_fGetCharPixelHeight(unsigned char ucFont, unsigned char cChar, float fSizeH)
 {
-    if (!g_ListOfFonts[ucFont].TabOfCharacter[cChar].ucDef)
-        return 66.0f;
-    return fSizeH * (TXT_g_CurrentHeightRatio * ((float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].uwH * (0.0020833f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight))
-                   + TXT_g_CurrentHeightRatio * (0.0020833f * ((float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight * (float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].wYBaseLine)));
+    _tdstFont* p_stFont = &g_ListOfFonts[ucFont];
+    float f;
+    if (p_stFont->TabOfCharacter[cChar].ucDef == 0)
+        f = 66.0f;
+    else
+    {
+        float x = (float)p_stFont->TabOfCharacter[cChar].uwH;
+        x = TXT_g_CurrentHeightRatio * (x * (0.0020833f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight));
+        x += TXT_g_CurrentHeightRatio * (0.0020833f * ((float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight * (float)p_stFont->TabOfCharacter[cChar].wYBaseLine));
+        f = fSizeH * x;
+    }
+    return f;
 }
 
 int sprintf(char* szBuffer, const char* szFormat, ...);
@@ -3930,7 +3937,11 @@ inline float TXT_fn_fGetKerning(unsigned char ucFirst, unsigned char ucSecond, _
         {
             if (p_stDefC->uwXBlackBox == 0)
                 return 0.0f;
-            return (float)p_stDefC->uwW / (float)p_stDefC->uwXBlackBox * (float)p_stFont->TabOfKerningPairsNotNull[i].wKernAmount;
+            {
+                float fKern = (float)p_stDefC->uwW / (float)p_stDefC->uwXBlackBox;
+                fKern *= p_stFont->TabOfKerningPairsNotNull[i].wKernAmount;
+                return fKern;
+            }
         }
     }
     return 0.0f;
@@ -5253,6 +5264,10 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, _JFFTXT_*
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Function-scoped optimization_level 4: at the file's level the height
+ * term and TXT_g_CurrentHeightRatio take f8/f9 swapped (EQUIVALENT). */
+#pragma push
+#pragma optimization_level 4
 void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H)
 {
     float fWidthMax = 0.0f, fPixelSize = 0.0f;
@@ -5368,9 +5383,11 @@ void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* 
             }
             break;
         default:
-            fPixelSize += TXT_fn_fGetCharPixelWidth(ucCurrentNumFont, szText[i], fCurrentSizeFontW);
             {
-                float fCharHeight = TXT_fn_fGetCharPixelHeight(ucCurrentNumFont, szText[i], fCurrentSizeFontH);
+                unsigned char c = szText[i];
+                float fCharHeight;
+                fPixelSize += TXT_fn_fGetCharPixelWidth(ucCurrentNumFont, c, fCurrentSizeFontW);
+                fCharHeight = TXT_fn_fGetCharPixelHeight(ucCurrentNumFont, c, fCurrentSizeFontH);
                 if (fCharHeight > fHeightMax2)
                     fHeightMax2 = fCharHeight;
             }
@@ -5384,6 +5401,7 @@ void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* 
     *W = fWidthMax;
     *H = fHeightMax;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\TXT\DisplayText.c lines 1477–1624 */
 /* addr: 0x00324890  size: 1528 bytes */

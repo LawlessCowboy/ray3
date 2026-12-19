@@ -2351,7 +2351,7 @@ int toupper(int c);
 char* strstr(const char* s1, const char* s2);
 unsigned int PS2glInternalGetScreenCalebration(unsigned int target);
 void fn_vInitFrameLenght(void);
-unsigned int GLI_g_bInMenu;
+volatile unsigned int GLI_g_bInMenu;
 int GLI_g_iWasAskedToChangeLevel;
 int GLI_g_iWasAskedForASnapshot;
 int g_PadCircle;
@@ -2510,6 +2510,17 @@ static inline unsigned int TR_ulGetCount(void)
     return counter;
 }
 
+/* Volatile COP0 Count read used by GLI_vManageStuffForRasters: the volatile
+ * asm stops MWCC if-converting the function's GL state ternaries into
+ * movz/movn, which retail keeps as branches; making TR_ulGetCount itself
+ * volatile breaks GLI_vEndOfAI and GLI_fn_vEndOfDisplay. */
+static inline unsigned int TR_ulGetCountV(void)
+{
+    register unsigned int counter;
+    asm volatile { mfc0 counter, $9 }
+    return counter;
+}
+
 static inline unsigned int TR_ulEndAfterStart(unsigned int ulEnd, unsigned int ulStart, unsigned int ulDefault)
 {
     if (ulEnd < ulStart) return ulDefault;
@@ -2546,6 +2557,12 @@ static inline unsigned int TR_ulDeltaSE(unsigned int s, unsigned int e)
     return e - s;
 }
 
+static inline float TR_fPct(unsigned int s, unsigned int e)
+{
+    unsigned int d = TR_ulDeltaSE(s, e);
+    float k = 4915200.0f;
+    return (float)d / k;
+}
 #define GLI_M_READ_PAD() Oldpaddata = paddata; if (scePadRead(0, 0, rdata) > 0) { paddata = 0xffff ^ ((rdata[2] << 8) | rdata[3]); CheckData(); } else { paddata = 0; }
 
 static inline unsigned int TR_ulDiff(unsigned int e, unsigned int s)
@@ -3053,6 +3070,8 @@ void GLI_vSecondInitPS2GL(void)
 void GLI_v_InformJustLoadedLevel(void)
 {
     unsigned char zTst;
+    float fWidth = 100.0f;
+    float fHeight = 100.0f;
 
     if (LoadingInProgress)
         return;
@@ -3063,7 +3082,7 @@ void GLI_v_InformJustLoadedLevel(void)
 
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
-    PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, 0.0f - 1.0f, 1.0f);
+    PS2glOrtho(0.0f, fWidth, fHeight, 0.0f, 0.0f - 1.0f, 1.0f);
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
 
@@ -3651,7 +3670,7 @@ void GLI_vManageStuffForRasters(void)
 
     GLI_vDisplayLogo();
 
-    EndFrame = TR_ulGetCount();
+    EndFrame = TR_ulGetCountV();
 
     GLI_M_READ_PAD();
 
@@ -3678,11 +3697,11 @@ void GLI_vManageStuffForRasters(void)
         } while (paddata & 0x100);
     }
 
-    EndFrame = TR_ulGetCount();
+    EndFrame = TR_ulGetCountV();
 
-    VBLPercent = (float)TR_ulDeltaSE(StartFrame, EndFrame) / 4915200.0f;
+    VBLPercent = TR_fPct(StartFrame, EndFrame);
 
-    VUVBLPercent = (float)TR_ulDeltaSE(StartFrame, VU1FinishCounter) / 4915200.0f;
+    VUVBLPercent = TR_fPct(StartFrame, VU1FinishCounter);
 
     OldStartFrame = StartFrame;
 
@@ -3700,7 +3719,7 @@ void GLI_vManageStuffForRasters(void)
 
         g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
         g_PS2glContext.nLightBits &= ~0x200; *(unsigned int*)g_PS2glContext.pnColorMatMasks &= ~1;
-        { unsigned int m; unsigned char t; if (g_PS2glContext.iCurTextureSet) m = ~0x200; else m = ~2; g_PS2glContext.nTextureEnableBits &= m; if (g_PS2glContext.nTextureEnableBits & 0xF) t = 1; else t = 0; g_gsContext.PRMODE.TME = t; } g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
         g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
         g_PS2glContext.nLightBits &= ~0x400;
         g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
@@ -3752,7 +3771,7 @@ void GLI_vManageStuffForRasters(void)
 
         PS2glMatrixMode(0x1701);
         PS2glLoadIdentity();
-        PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+        PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, 0.0f - 1.0f, 1.0f);
         PS2glMatrixMode(0x1700);
         PS2glLoadIdentity();
 
@@ -3760,7 +3779,7 @@ void GLI_vManageStuffForRasters(void)
 
         g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
         g_PS2glContext.nLightBits &= ~0x200; *(unsigned int*)g_PS2glContext.pnColorMatMasks &= ~1;
-        { unsigned int m; unsigned char t; if (g_PS2glContext.iCurTextureSet) m = ~0x200; else m = ~2; g_PS2glContext.nTextureEnableBits &= m; if (g_PS2glContext.nTextureEnableBits & 0xF) t = 1; else t = 0; g_gsContext.PRMODE.TME = t; } g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
         g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
         g_PS2glContext.nLightBits &= ~0x400;
         g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
@@ -3922,11 +3941,25 @@ void GLI_vEndOfAI(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma opt_common_subs off
+static inline unsigned int TR_ulDefaultIfBeforeStart(unsigned int ulDefault, unsigned int ulEnd, unsigned int ulStart)
+{
+    if (ulEnd < ulStart) return ulDefault;
+    return ulEnd;
+}
+
+static inline void GLI_vSetFrameFlag(int *p_lFlag)
+{
+    if (p_lFlag)
+        *p_lFlag = 1;
+}
+
 void GLI_fn_vEndOfDisplay(void)
 {
-    unsigned int iS;
-    unsigned int iM;
     unsigned int iH;
+    unsigned int iM;
+    unsigned int iS;
     char string[1024];
     static float fTotalTime;
     static unsigned int NewStartFrame;
@@ -3951,7 +3984,9 @@ void GLI_fn_vEndOfDisplay(void)
         iH = (unsigned int)(fTotalTime / 3600.0f);
         iM = (unsigned int)((fTotalTime - (float)(iH * 3600)) / 60.0f);
         iS = (unsigned int)(fTotalTime - (float)(iM * 60) - (float)(iH * 3600));
+        do {
         sprintf(string, "\\c1:1:1:Time = %2d : %02d : %02d", iH, iM, iS);
+        } while (0);
         TXT_vAfficheSimple(g_p_stCurrentViewport, string, 61.5f, 851.8f, 500.0f);
         sprintf(string, "\\c255:255:255:Time = %2d : %02d : %02d", iH, iM, iS);
         TXT_vAfficheSimple(g_p_stCurrentViewport, string, 60.0f, 850.0f, 500.0f);
@@ -3961,7 +3996,7 @@ void GLI_fn_vEndOfDisplay(void)
     TR_EndDisplayCPU = TR_ulGetCount();
     GLI_vStartNormalRecomp();
     GLI_vRecomputeAllCharacterNormalsAndWaitForSyncPath();
-    TR_EndDisp2 = TR_ulEndAfterStart(VU1FinishCounter, TR_StartFrame, TR_EndDisplayCPU);
+    TR_EndDisp2 = TR_ulDefaultIfBeforeStart(TR_EndDisplayCPU, (unsigned int)VU1FinishCounter, TR_StartFrame);
     TR_EndFrame = TR_ulGetCount();
     TR_Report();
     GLI_vManageStuffForRasters();
@@ -3976,14 +4011,14 @@ void GLI_fn_vEndOfDisplay(void)
     fn_vPutBackOldGeometricObjectsBeforeAnimPlayer();
     PS2glGsSyncPath();
     GLI_vReinitFrame(0);
-    if (GLIPS2_CurrentFrameVector)
-        *(int *)GLIPS2_CurrentFrameVector = 1;
+    GLI_vSetFrameFlag((int *)GLIPS2_CurrentFrameVector);
     if (Bug_Please_ReloadMenu_40)
         GAM_fn_vAskToChangeLevel("MENUMAP", 0);
     VU1_FlushCurrentBuffer();
     TR_InterpolDisp1 = TR_ulGetCount();
     PS2GL_SetDestinationFrame(0);
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\Init_PS2GL.c lines 1349–1379 */
 /* addr: 0x002a5c30  size: 176 bytes */

@@ -243,6 +243,8 @@ int sprintf(char* s, const char* format, ...);
 size_t strlen(const char* s);
 
 static void fn_vDrawSelectedText(float X, float Y, char* szText);
+static void fn_vDrawAreYouSureFrame(float fHalfWidth, float fRight, float fBottom);
+static void fn_vDrawArrowSprite(float X, float Y, float xUMin, float xUMax, float xVMin, float xVMax);
 
 static inline void fn_vDrawUnselectedText(char* szText, float X, float Y)
 {
@@ -264,53 +266,7 @@ void GLI_vEnd2DSpritesWithUVs(void);
 void GLI_vSetGlobalAlpha(float Alpha);
 void GLI_vDraw2DRectangleWithColor(float xXMin, float xXMax, float xYMin, float xYMax, GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
 
-static inline void fn_vDrawSelectedText(float X, float Y, char* szText)
-{
-    float fWidth;
-    float fHeight;
-    char szMsg[100];
 
-    TXT_fn_fComputePixelLengthOfString(szText, &fWidth, &fHeight);
-    fWidth = 100.0f * (fWidth / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth);
-    fHeight = 100.0f * (fHeight / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight);
-
-    /* Retail evaluates the rectangle as yMin, yMax, xMax, xMin: yMin and xMax
-     * are in-branch locals. Under 3.0.3-pad7b the "\l" branch matches exactly;
-     * the else branch still differs in GPR constant allocation. */
-    if (strstr(szText, "\\l") != NULL)
-    {
-        float fYMin = 0.1f * Y - 7.0f;
-        float fXMax = 1.0f + (0.1f * X + fWidth);
-        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt,
-            0.1f * X - fWidth - 2.0f, fYMin, fXMax, 0.1f * Y + fHeight,
-            0.3f, 0.64f, 0.42f, 0.56f,
-            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    }
-    else
-    {
-        float fYMin = 0.1f * Y - 7.0f;
-        float fXMax = 1.0f + (0.1f * X + fWidth);
-        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt,
-            0.1f * X - fWidth - 2.0f, fYMin, fXMax, 0.1f * Y + fHeight,
-            0.3f, 0.64f, 0.42f, 0.56f,
-            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    }
-
-    sprintf(szMsg, "\\jc\\z%d:%s", g_CurrentSelectedTextSize, szText);
-    TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, X, Y, 0.0f, 0xFFFFDA00);
-}
-
-static inline void fn_vDrawAreYouSureFrame(float fHalfWidth, float fRight, float fBottom)
-{
-    GLI_vEnd2DSpritesWithUVs();
-    GLI_vSetGlobalAlpha(187.0f);
-    GLI_vDraw2DRectangleWithColor((40.0f - fHalfWidth) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-        fRight * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-        30.0f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
-        fBottom * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xBB000000);
-    GLI_vEnd2DSpritesWithUVs();
-    GLI_vSetGlobalAlpha(255.0f);
-}
 
 void GLI_vDraw2DSpriteWithPercentAndUVs(GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float xYMin, float xXMax, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, GLI_tdstMaterial_* hMaterial);
 
@@ -710,6 +666,8 @@ void fn_vDrawAreYouSurePage(void)
     float fL;
     float fH;
     float fY_YesNo;
+    float fX_Yes;
+    float fX_No;
 
     TXT_fn_fComputePixelLengthOfString((char*)g_szAreYouSureQuestion, &fL, &fH);
     fL = 100.0f * (fL / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth);
@@ -718,22 +676,24 @@ void fn_vDrawAreYouSurePage(void)
 
     fn_vDrawAreYouSureFrame(fL, 40.0f + fL, 50.0f + fH);
 
+    fX_Yes = 350.0f;
+    fX_No = 450.0f;
     fY_YesNo = 10.0f * (50.0f + fH - 5.0f);
     TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, (char*)g_szAreYouSureQuestion, 400.0f, 400.0f, 0.0f, 0xFFF5E9CF);
 
     if (g_AreYouSureValue)
     {
         sprintf(szMsg, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText));
-        fn_vDrawSelectedText(350.0f, fY_YesNo, szMsg);
+        fn_vDrawSelectedText(fX_Yes, fY_YesNo, szMsg);
         sprintf(szMsg, "\\jc%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText));
-        TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 450.0f, fY_YesNo, 0.0f, 0xFFF5E9CF);
+        TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, fX_No, fY_YesNo, 0.0f, 0xFFF5E9CF);
     }
     else
     {
         sprintf(szMsg, "\\jc%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText));
-        TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 350.0f, fY_YesNo, 0.0f, 0xFFF5E9CF);
+        TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, fX_Yes, fY_YesNo, 0.0f, 0xFFF5E9CF);
         sprintf(szMsg, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText));
-        fn_vDrawSelectedText(450.0f, fY_YesNo, szMsg);
+        fn_vDrawSelectedText(fX_No, fY_YesNo, szMsg);
     }
 }
 
@@ -768,6 +728,8 @@ void fn_vDrawAreYouSurePage(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 void fn_vDrawClassicPage(void)
 {
     float Y;
@@ -803,6 +765,7 @@ void fn_vDrawClassicPage(void)
             Y += 110.0f;
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 745–769 */
 /* addr: 0x00295180  size: 1064 bytes */
@@ -1081,6 +1044,11 @@ void fn_vDrawCenteredYesNo(float X, float Y, int State)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+static inline void fn_vDrawOnOffAt(float X, float Y, int State)
+{
+    fn_vDrawOnOff(X, Y, State);
+}
+
 void fn_vDrawVideoOptionPage(void)
 {
     char szMsg[50];
@@ -1105,12 +1073,12 @@ void fn_vDrawVideoOptionPage(void)
         else
         {
             sprintf(szMsg, "\\jc\\z250:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[i]);
-            TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 10.0f * g_XText, 400 + 110 * i, 0.0f, 0xFFF5E9CF);
+            fn_vDrawUnselectedText(szMsg, 10.0f * g_XText, 400 + 110 * i);
         }
 
         if (i == 1)
         {
-            fn_vDrawOnOff(250.0f + 10.0f * g_XText, 400 + 110 * i, aMenu2DPages[g_CurrentMenu2DPage].aValue[i]);
+            fn_vDrawOnOffAt(250.0f + 10.0f * g_XText, 400 + 110 * i, aMenu2DPages[g_CurrentMenu2DPage].aValue[i]);
             g_XText = g_XTextOld;
         }
     }
@@ -1131,34 +1099,29 @@ void fn_vDrawVideoOptionPage(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Line 990 and line 994 each cover a whole draw block: an inlined helper. */
+static inline void fn_vDrawOneGraduation(float xX, float yY, unsigned long ulColor)
+{
+    GLI_vEnd2DSpritesWithUVs();
+    GLI_vSetGlobalAlpha(255.0f);
+    GLI_vDraw2DRectangleWithColor(xX * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+        (1.5f + xX) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+        yY * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
+        (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, ulColor);
+    GLI_vEnd2DSpritesWithUVs();
+    GLI_vSetGlobalAlpha(255.0f);
+}
+
 void fn_vDrawGraduation(float xX, float yY, unsigned char NbGradOn)
 {
     unsigned char i;
 
     for (i = 0; i < 10; i++)
     {
-        if (i < NbGradOn)
-        {
-            GLI_vEnd2DSpritesWithUVs();
-            GLI_vSetGlobalAlpha(255.0f);
-            GLI_vDraw2DRectangleWithColor((xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-                (1.5f + xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-                yY * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
-                (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xFF9597B0);
-            GLI_vEnd2DSpritesWithUVs();
-            GLI_vSetGlobalAlpha(255.0f);
-        }
+        if (i >= NbGradOn)
+            fn_vDrawOneGraduation(xX + 2.0f * i, yY, 0xFF9597B0);
         else
-        {
-            GLI_vEnd2DSpritesWithUVs();
-            GLI_vSetGlobalAlpha(255.0f);
-            GLI_vDraw2DRectangleWithColor((xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-                (1.5f + xX + 2.0f * ((float)(i / 2) * 2.0f)) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
-                yY * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
-                (4.0f + yY) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xFFFFDA00);
-            GLI_vEnd2DSpritesWithUVs();
-            GLI_vSetGlobalAlpha(255.0f);
-        }
+            fn_vDrawOneGraduation(xX + 2.0f * i, yY, 0xFFFFDA00);
     }
 }
 
@@ -1349,13 +1312,17 @@ void fn_vDrawSavePage(void)
     int N;
     float fL;
     float fH;
+    float fY1;
+    float fY2;
 
     szTmp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[39].hText);
 
     N = strlen(szTmp);
     l = 0; i = 0;
 
-    fn_vDrawTitleFrame(g_XText - 5.0f, 16.0f, g_XText + 50.0f, 28.0f);
+    fY1 = 16.0f;
+    fY2 = 28.0f;
+    fn_vDrawTitleFrame(g_XText - 5.0f, fY1, g_XText + 50.0f, fY2);
 
     sprintf(szChar, "\\z300:%s  ", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[40].hText));
     fn_vDrawUnselectedText(szChar, 10.0f * g_XText, 250.0f);
@@ -1460,9 +1427,9 @@ static inline void fn_vDrawScrollArrows(void)
     if (aMenu2DPages[g_CurrentMenu2DPage].NbEntry >= aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
     {
         if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry != 0)
-            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.0f, 26.0f, 42.0f, 30.0f, 0.31f, 0.41f, 0.12f, 0.19f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            fn_vDrawArrowSprite(37.0f, 26.0f, 0.31f, 0.41f, 0.12f, 0.19f);
         if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.0f, 79.0f, 42.0f, 83.0f, 0.3f, 0.41f, 0.007f, 0.086f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            fn_vDrawArrowSprite(37.0f, 79.0f, 0.3f, 0.41f, 0.007f, 0.086f);
     }
 }
 
@@ -1635,17 +1602,17 @@ void fn_vDrawCinematicPage(void)
  */
 void fn_vDrawXTraPage(void)
 {
-    unsigned int i;
     unsigned int j;
+    unsigned int i;
     unsigned int N;
     char szMsg[50];
 
     N = g_NbArcadeOpen;
     i = 0;
-    if (N >= 10)
+    if (N > 9)
         N = 9;
 
-    for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; j++, i++)
+    for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++, j++)
     {
         if (j < N)
         {
@@ -1674,13 +1641,7 @@ void fn_vDrawXTraPage(void)
         }
     }
 
-    if (aMenu2DPages[g_CurrentMenu2DPage].NbEntry >= aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
-    {
-        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry != 0)
-            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.0f, 26.0f, 42.0f, 30.0f, 0.31f, 0.41f, 0.12f, 0.19f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.0f, 79.0f, 42.0f, 83.0f, 0.3f, 0.41f, 0.007f, 0.086f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    }
+    fn_vDrawScrollArrows();
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 1472–1486 */
@@ -1700,6 +1661,7 @@ void fn_vDrawXTraPage(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+
 void fn_vDrawRecapPage(void)
 {
     unsigned int i;
@@ -2132,24 +2094,25 @@ static inline void fn_vDrawLevelPage(void)
 {
     char szText[100];
     unsigned int lLevel;
+    float fX = 280.0f;
 
     if (g_CurrentMenu2DPage == g_MaxIndCurrentEnv - 1)
     {
         if (g_EndOfGameIsDone)
         {
             sprintf(szText, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[32].hText));
-            fn_vDrawSelectedText(280.0f, 20.0f + 10.0f * g_YButtonText, szText);
+            fn_vDrawSelectedText(fX, 20.0f + 10.0f * g_YButtonText, szText);
         }
         else if (g_RevisitMode)
         {
             sprintf(szText, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[31].hText));
-            fn_vDrawSelectedText(280.0f, 20.0f + 10.0f * g_YButtonText, szText);
+            fn_vDrawSelectedText(fX, 20.0f + 10.0f * g_YButtonText, szText);
         }
     }
     else
     {
         sprintf(szText, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[32].hText));
-        fn_vDrawSelectedText(280.0f, 20.0f + 10.0f * g_YButtonText, szText);
+        fn_vDrawSelectedText(fX, 20.0f + 10.0f * g_YButtonText, szText);
     }
 
     lLevel = g_CurrentMenu2DPage;
@@ -2280,7 +2243,8 @@ void DrawCurrentPage(void)
     switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
     {
         case eLevelTypePage:
-            fn_vDrawLevelPage();
+            /* unused block local: constant-load tie-break for DrawTitle's title frame */
+            { int iUnused; fn_vDrawLevelPage(); }
             break;
         case eAudioOptionTypePage:
             fn_vDrawAudioPage();
@@ -2301,7 +2265,7 @@ void DrawCurrentPage(void)
             fn_vDrawCinematicPage();
             break;
         case eAlbumTypePage:
-            fn_vDrawAlbumPage();
+            { int iUnused; fn_vDrawAlbumPage(); }
             break;
         case eHallOfFameTypePage:
             fn_vDrawHallOfFamePage();
@@ -2392,22 +2356,22 @@ void DrawCurrentPage(void)
 char* strncpy(char* s, const char* t, size_t n);
 void TXT_GetBoundingBox2(GLD_tdstViewportAttributes_* p_stVpt, unsigned char* String, int* x1, int* y1f, int* x2, int* y2, int XPosText, int YPosText);
 
-static inline void fn_vDrawFramePart(GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float xYMin, float xXMax, float xYMax, float xUMax, float xUMin, float xVMin, float xVMax, GLI_tdstMaterial_* hMaterial)
+static inline void fn_vDrawFramePart(float xXMin, float xYMin, float xXMax, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax)
 {
-    GLI_vDraw2DSpriteWithPercentAndUVs(p_stVpt, xXMin, xYMin, xXMax, xYMax, xUMin, xUMax, xVMin, xVMax, hMaterial);
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, xXMin, xYMin, xXMax, xYMax, xUMin, xUMax, xVMin, xVMax, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 
 static inline void fn_vDrawTitleFrame(float xX1, float xY1, float xX2, float xY2)
 {
-    fn_vDrawFramePart((GLD_tdstViewportAttributes_*)g_p_stVpt, xX1, xY1, xX1 + 3.0f, xY1 + 3.0f, 0.625f, 0.54f, 0.02f, 0.11f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    fn_vDrawFramePart((GLD_tdstViewportAttributes_*)g_p_stVpt, xX1 + 3.0f, xY1, xX2 - 3.0f, xY1 + 3.0f, 0.88f, 0.625f, 0.02f, 0.11f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    fn_vDrawFramePart((GLD_tdstViewportAttributes_*)g_p_stVpt, xX2 - 3.0f, xY1, xX2, xY1 + 3.0f, 0.968f, 0.88f, 0.02f, 0.11f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    fn_vDrawFramePart((GLD_tdstViewportAttributes_*)g_p_stVpt, xX1, xY1 + 3.0f, xX1 + 3.0f, xY2 - 3.0f, 0.625f, 0.54f, 0.11f, 0.28f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    fn_vDrawFramePart((GLD_tdstViewportAttributes_*)g_p_stVpt, xX1, xY2 - 3.0f, xX1 + 3.0f, xY2, 0.625f, 0.54f, 0.28f, 0.367f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    fn_vDrawFramePart((GLD_tdstViewportAttributes_*)g_p_stVpt, xX1 + 3.0f, xY2 - 3.0f, xX2 - 3.0f, xY2, 0.88f, 0.63f, 0.28f, 0.367f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    fn_vDrawFramePart((GLD_tdstViewportAttributes_*)g_p_stVpt, xX2 - 3.0f, xY2 - 3.0f, xX2, xY2, 0.968f, 0.88f, 0.28f, 0.367f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    fn_vDrawFramePart((GLD_tdstViewportAttributes_*)g_p_stVpt, xX2 - 3.0f, xY1 + 3.0f, xX2, xY2 - 3.0f, 0.968f, 0.88f, 0.11f, 0.28f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    fn_vDrawFramePart((GLD_tdstViewportAttributes_*)g_p_stVpt, xX1 + 3.0f, xY1 + 3.0f, xX2 - 3.0f, xY2 - 3.0f, 0.88f, 0.625f, 0.11f, 0.28f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    fn_vDrawFramePart(xX1, xY1, xX1 + 3.0f, xY1 + 3.0f, 0.54f, 0.625f, 0.02f, 0.11f);
+    fn_vDrawFramePart(xX1 + 3.0f, xY1, xX2 - 3.0f, xY1 + 3.0f, 0.625f, 0.88f, 0.02f, 0.11f);
+    fn_vDrawFramePart(xX2 - 3.0f, xY1, xX2, xY1 + 3.0f, 0.88f, 0.968f, 0.02f, 0.11f);
+    fn_vDrawFramePart(xX1, xY1 + 3.0f, xX1 + 3.0f, xY2 - 3.0f, 0.54f, 0.625f, 0.11f, 0.28f);
+    fn_vDrawFramePart(xX1, xY2 - 3.0f, xX1 + 3.0f, xY2, 0.54f, 0.625f, 0.28f, 0.367f);
+    fn_vDrawFramePart(xX1 + 3.0f, xY2 - 3.0f, xX2 - 3.0f, xY2, 0.63f, 0.88f, 0.28f, 0.367f);
+    fn_vDrawFramePart(xX2 - 3.0f, xY2 - 3.0f, xX2, xY2, 0.88f, 0.968f, 0.28f, 0.367f);
+    fn_vDrawFramePart(xX2 - 3.0f, xY1 + 3.0f, xX2, xY2 - 3.0f, 0.88f, 0.968f, 0.11f, 0.28f);
+    fn_vDrawFramePart(xX1 + 3.0f, xY1 + 3.0f, xX2 - 3.0f, xY2 - 3.0f, 0.625f, 0.88f, 0.11f, 0.28f);
 }
 
 void DrawTitle(void)
@@ -2558,7 +2522,54 @@ static inline void fn_vDrawBlackScreen(void)
 }
 
 /* Retail inlines fn_vDrawSelectedText inside this helper (two levels). */
-#pragma inline_depth(2)
+#pragma inline_depth(3)
+static inline void fn_vDrawSelectedText(float X, float Y, char* szText)
+{
+    float fWidth;
+    float fHeight;
+    char szMsg[100];
+
+    TXT_fn_fComputePixelLengthOfString(szText, &fWidth, &fHeight);
+    fWidth = 100.0f * (fWidth / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth);
+    fHeight = 100.0f * (fHeight / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight);
+
+    /* Retail evaluates the rectangle as yMin, yMax, xMax, xMin: yMin and xMax
+     * are in-branch locals. Defined after DrawTitle (prototype above, deferred
+     * inlining): the else branch's UV constant order depends on where this
+     * helper is defined; here only UMax/VMin are still swapped in that branch. */
+    if (strstr(szText, "\\l") != NULL)
+    {
+        float fYMin = 0.1f * Y - 7.0f;
+        float fXMax = 1.0f + (0.1f * X + fWidth);
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt,
+            0.1f * X - fWidth - 2.0f, fYMin, fXMax, 0.1f * Y + fHeight,
+            0.3f, 0.64f, 0.42f, 0.56f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    }
+    else
+    {
+        /* Unused scalar local: one extra object in this arm's scope sets the
+         * else-arm VMin-before-UMax constant tie-break retail has (matches
+         * Classic, VideoOption and AreYouSure; any scalar kind/position in
+         * this block works, a second one or one elsewhere does not). */
+        int iUnused;
+        float fYMin = 0.1f * Y - 7.0f;
+        float fXMax = 1.0f + (0.1f * X + fWidth);
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt,
+            0.1f * X - fWidth - 2.0f, fYMin, fXMax, 0.1f * Y + fHeight,
+            0.3f, 0.64f, 0.42f, 0.56f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    }
+
+    sprintf(szMsg, "\\jc\\z%d:%s", g_CurrentSelectedTextSize, szText);
+    TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, X, Y, 0.0f, 0xFFFFDA00);
+}
+
+static inline void fn_vDrawArrowSprite(float X, float Y, float xUMin, float xUMax, float xVMin, float xVMax)
+{
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, X, Y, 5.0f + X, 4.0f + Y, xUMin, xUMax, xVMin, xVMax, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+}
+
 static inline void fn_vDrawHelpPage(void)
 {
     char szMsg[50];
@@ -2619,6 +2630,18 @@ static inline void fn_vDrawGears(void)
         GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.9f, 84.6f, 49.4f, 98.4f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
         GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 24.41f, 94.33f, 35.91f, 108.13f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     }
+}
+
+static inline void fn_vDrawAreYouSureFrame(float fHalfWidth, float fRight, float fBottom)
+{
+    GLI_vEnd2DSpritesWithUVs();
+    GLI_vSetGlobalAlpha(187.0f);
+    GLI_vDraw2DRectangleWithColor((40.0f - fHalfWidth) * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+        fRight * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth / 100.0f,
+        30.0f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f,
+        fBottom * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xBB000000);
+    GLI_vEnd2DSpritesWithUVs();
+    GLI_vSetGlobalAlpha(255.0f);
 }
 
 static inline void fn_vDrawQuitPage(void)
@@ -2688,6 +2711,11 @@ static inline void fn_vDrawQuitPage(void)
  */
 void fn_vDisplayInGameMenu2D(GLD_tdstViewportAttributes_* p_stVpt)
 {
+    /* Unused scalar local: restores this function's constant tie-breaks
+     * (195 -> 189 words, size exact) after the iUnused lever in
+     * fn_vDrawSelectedText's else arm (463 words, +4 bytes without it). */
+    int iUnused;
+
     g_p_stVpt = (int)p_stVpt;
     fn_vUpdateSelectedTextSize();
 

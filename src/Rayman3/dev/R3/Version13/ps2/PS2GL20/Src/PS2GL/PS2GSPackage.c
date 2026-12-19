@@ -1542,10 +1542,15 @@ void GsFlushBuffer(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+inline void gifSetReg(unsigned long* p, unsigned long mask, unsigned long val, int shift)
+{
+    mask = ~mask;
+    *p &= mask;
+    *p |= val << shift;
+}
+
 void GsSendData(signed char type, anon_10* pdata)
 {
-    signed char cIndex;
-    anon_10* pTagRaw;
     if (g_gsContext.iBufCount >= 512) {
         GsFlushBuffer();
     }
@@ -1559,10 +1564,7 @@ void GsSendData(signed char type, anon_10* pdata)
             g_gsContext.iBufCount++;
         }
     }
-    cIndex = g_gsContext.iRegs;
-    pTagRaw = (anon_10*)g_gsContext.pCurTag;
-    pTagRaw->u64Data[1] &= ~((unsigned long)0xF << (cIndex * 4));
-    pTagRaw->u64Data[1] |= ((unsigned long)type) << (cIndex * 4);
+    gifSetReg(&((anon_10*)g_gsContext.pCurTag)->u64Data[1], (unsigned long)0xF << (g_gsContext.iRegs * 4), type, g_gsContext.iRegs * 4);
     g_gsContext.pCurTag->NREG = (++g_gsContext.iRegs) & 0xF;
     g_gsContext.pCurTag->NLOOP = 1;
     g_gsContext.iBufCount++;

@@ -158,7 +158,7 @@ struct MOR_stMorphStruct_ {
 
 extern MOR_stMorphStruct_ g_MorphTasksList[50];
 
-extern short fn_hMorphListIndex(LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, short uwChannel);
+extern short fn_hMorphListIndex(LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel);
 extern void fn_vPutMorphElementInChannel(LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel, short IndexOfMorphList);
 extern void fn_vPushAllocModeAccordingToObject(HIE_tdstSuperObject_* hSuperObject);
 extern void GAM_fn_vPopAllocMode(void);
@@ -171,38 +171,22 @@ extern GEO_tdstGeometricObject_* MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeo
 extern int printf(const char* format, ...);
 
 /* Reconstruction notes:
- * - The retail keeps _xStartIndexInObjectTable in its parameter home slot and
- *   reloads it at both use points; 'volatile' reproduces that memory-resident
- *   handling (and the retail's 0x100 frame).  A plain 'short' parameter is
- *   kept in a register across the calls and no longer matches.
- * - The retail debug record for this function lists the parameters
- *   (_hActorSuperObject .. _xChannelIndex) and the locals uc, pNewPhysicalObject,
- *   pEndPhysicalObject, pStartPhysicalObject, mp, xFreePosition, j and
- *   xMorphListIndex; there is no uwChannel, so the (unsigned short) cast of
- *   _xChannelIndex is written as an assignment expression inside the
- *   fn_hMorphListIndex argument (MWCC then spills the cast value to 0xd0(sp)
- *   and reloads it with lhu for fn_vPutMorphElementInChannel, exactly as the
- *   retail does).
- * - The objects table element's +4 field (h_Target) is the physical object
- *   POINTER: the retail loads the field value, not its address.  The retail
- *   addresses it as (base+4)+index*20 with the load at +0, i.e. the member
- *   offset is not folded into the load displacement; the pointer-to-field
- *   spelling '((char*)&table[0].h_Target + index*sizeof(elem))' reproduces
- *   that, while table[index].h_Target folds the +4 into the load.  The loop
- *   body keeps the folded form in the retail, so only the two straight-line
- *   accesses use the idiom.
- * - TODO: the remaining residual is MWCC instruction scheduling, not source
- *   shape: the candidate is now the exact retail size (1596 bytes) with all
- *   26 relocations resolved, but the retail evaluates the start-index
- *   expression before the object-table chain (+0x21e) and reloads the volatile
- *   _xStartIndexInObjectTable at the top of the morph-task setup block
- *   (+0x374) where MWCC keeps it next to its use.  65 of 399 instructions
- *   still differ, all of them the same instructions in a different order.
+ * - The source follows the Rayman 2 morph.c spelling: the start index
+ *   parameter is decremented in place ('_xStartIndexInObjectTable--'), and
+ *   the table accesses are plain d_stObjectsTable[index].h_Target.
+ * - fn_hMorphListIndex takes an unsigned short channel (its ChanList.c
+ *   definition); the converted channel is spilled to 0xd0(sp) and reloaded
+ *   with lhu for fn_vPutMorphElementInChannel, as in retail.
+ * - MOR_fn_xPrepareMorph matches only under 3.0.3-pad7b-unfold: retail keeps
+ *   the +4 h_Target offset as 'addiu r,r,4; addu index' outside the loop,
+ *   and reloads the decremented parameter from its home slot instead of
+ *   keeping a CSE temporary. The other functions in this unit match under
+ *   both 3.0.1 and pad7b-unfold.
  */
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
-short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, volatile short _xStartIndexInObjectTable, short* _axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float* _axStart, float* _axEnd, unsigned char _ucMorphType, short _xChannelIndex);
+short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIndexInObjectTable, short* _axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float* _axStart, float* _axEnd, unsigned char _ucMorphType, short _xChannelIndex);
 COL_tdstCollideObject_* PCS_fn_hGetGeoObjOfPhysicalCollSet(unsigned char ucZoneType, tdstPhysicalCollSet_* _hPhyCollSet);
 COL_tdstCollideObject_* PCS_fn_hGetZdmGeoObjOfPhysicalCollSet(tdstPhysicalCollSet_* _hPhyCollSet);
 COL_tdstCollideObject_* PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(tdstPhysicalCollSet_* _hPhyCollSet);
@@ -383,30 +367,25 @@ COL_tdstCollideObject_* PCS_fn_hGetGeoObjOfPhysicalCollSet(unsigned char ucZoneT
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, volatile short _xStartIndexInObjectTable, short* _axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float* _axStart, float* _axEnd, unsigned char _ucMorphType, short _xChannelIndex)
+short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIndexInObjectTable, short* _axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float* _axStart, float* _axEnd, unsigned char _ucMorphType, short _xChannelIndex)
 {
-    unsigned char uc;
-    short j;
-    short xFreePosition;
-    int iNbTarget;
     short xMorphListIndex;
+    short j;
+    short xFreePosition = -1;
     MOR_stMorphStruct_* mp;
     PO_tdstPhysicalObject_* pStartPhysicalObject;
     PO_tdstPhysicalObject_* pEndPhysicalObject;
     PO_tdstPhysicalObject_* pNewPhysicalObject;
-    int iFreePosition;
-    unsigned short uwChannel;
-    short iIndex;
+    unsigned char uc;
 
-    iNbTarget = _ucNbTarget;
-    xFreePosition = -1;
+    _xStartIndexInObjectTable--;
 
-    for (uc = 0; uc < iNbTarget; uc++)
+    for (uc = 0; uc < _ucNbTarget; uc++)
     {
         _axEndIndexInObjectTable[uc]--;
     }
 
-    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, uwChannel = (unsigned short)_xChannelIndex);
+    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, _xChannelIndex);
     if ((xMorphListIndex != -1) && (g_MorphTasksList[xMorphListIndex].bInUse == 1))
     {
         return -1;
@@ -421,16 +400,14 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, volatile sh
         }
     }
 
-    iFreePosition = xFreePosition;
-    if (iFreePosition == -1)
+    if (xFreePosition == -1)
     {
         return -1;
     }
 
-    iIndex = (short)(_xStartIndexInObjectTable - 1);
-    pStartPhysicalObject = *(PO_tdstPhysicalObject_**)((char*)&((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[0].h_Target + iIndex * sizeof(tdstObjectsTableElement_));
+    pStartPhysicalObject = (PO_tdstPhysicalObject_*)((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_xStartIndexInObjectTable].h_Target;
 
-    for (uc = 0; uc < iNbTarget; uc++)
+    for (uc = 0; uc < _ucNbTarget; uc++)
     {
         pEndPhysicalObject = (PO_tdstPhysicalObject_*)((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_axEndIndexInObjectTable[uc]].h_Target;
 
@@ -449,11 +426,11 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, volatile sh
         }
     }
 
-    mp = &g_MorphTasksList[iFreePosition];
+    mp = &g_MorphTasksList[xFreePosition];
     mp->bInUse = 1;
     mp->xChannelIndex = _xChannelIndex;
     mp->hActorSuperObject = _hActorSuperObject;
-    mp->xStartIndexInObjectTable = _xStartIndexInObjectTable - 1;
+    mp->xStartIndexInObjectTable = _xStartIndexInObjectTable;
     mp->iNbMillisecond = _iNbMillisecond;
     mp->ucNbTarget = _ucNbTarget;
 
@@ -477,7 +454,7 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, volatile sh
     GAM_fn_vPopAllocMode();
     pNewPhysicalObject->_hCollideSet = pStartPhysicalObject->_hCollideSet;
 
-    pEndPhysicalObject = *(PO_tdstPhysicalObject_**)((char*)&((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[0].h_Target + _axEndIndexInObjectTable[0] * sizeof(tdstObjectsTableElement_));
+    pEndPhysicalObject = (PO_tdstPhysicalObject_*)((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_axEndIndexInObjectTable[0]].h_Target;
     if ((pEndPhysicalObject->_hCollideBoundingVolume != NULL) && (pStartPhysicalObject->_hCollideBoundingVolume != NULL))
     {
         if (pEndPhysicalObject->_hCollideBoundingVolume->xRadius < pStartPhysicalObject->_hCollideBoundingVolume->xRadius)
@@ -515,7 +492,7 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, volatile sh
         pNewPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j] = MOR_fn_xCopyGeometricObjectForMorph(mp->pOriginalPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j]);
     }
 
-    fn_vPutMorphElementInChannel(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, uwChannel, xFreePosition);
+    fn_vPutMorphElementInChannel(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, _xChannelIndex, xFreePosition);
     GAM_fn_vPopAllocMode();
 
     return xFreePosition;
