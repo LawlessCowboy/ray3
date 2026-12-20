@@ -97626,6 +97626,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c",
       "status": "MATCH"
     },
+    "0x00292d50": {
+      "address": "0x00292d50",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_vDrawSavePage",
+      "size": 4676,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c",
+      "status": "MATCH"
+    },
     "0x00293fa0": {
       "address": "0x00293fa0",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",

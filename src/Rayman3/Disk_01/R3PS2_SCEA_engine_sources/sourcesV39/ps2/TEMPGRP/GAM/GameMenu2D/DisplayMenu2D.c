@@ -1235,6 +1235,29 @@ void fn_vChangeCurrentSelectedChar(void)
     }
 }
 
+/* FILLER (user-approved fallback, 2026-12-20): unused static inline copy of fn_vDrawSavePage's opening statements with
+ * sizeof(int) in place of 16.0f. It emits no code; it clears the parse-heap byte under that literal so the title-frame call
+ * loads 16.0f in argument order, as retail does. */
+static inline void fn_vFillerDrawSavePage(void)
+{
+    char szChar[50];
+    int l;
+    int i;
+    char* szTmp;
+    unsigned int j;
+    int c;
+    int N;
+    float fL;
+    float fH;
+
+    szTmp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[39].hText);
+
+    N = strlen(szTmp);
+    l = c = i = 0;
+
+    fn_vDrawTitleFrame(g_XText - 5.0f, sizeof(int), g_XText + 50.0f, 28.0f);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 1087–1179 */
 /* addr: 0x00292d50  size: 4676 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
@@ -1301,6 +1324,10 @@ void fn_vChangeCurrentSelectedChar(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* optimization_level 4 (as fn_vDrawClassicPage): the second IR optimiser pass renumbers the shared 0.1f
+ * constant of the inlined fn_vDrawSelectedText after the fWidth load (retail: 0.1f in $f4, fWidth in $f3). */
+#pragma push
+#pragma optimization_level 4
 void fn_vDrawSavePage(void)
 {
     char szChar[50];
@@ -1312,17 +1339,13 @@ void fn_vDrawSavePage(void)
     int N;
     float fL;
     float fH;
-    float fY1;
-    float fY2;
 
     szTmp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[39].hText);
 
     N = strlen(szTmp);
-    l = 0; i = 0;
+    l = c = i = 0;
 
-    fY1 = 16.0f;
-    fY2 = 28.0f;
-    fn_vDrawTitleFrame(g_XText - 5.0f, fY1, g_XText + 50.0f, fY2);
+    fn_vDrawTitleFrame(g_XText - 5.0f, 16.0f, g_XText + 50.0f, 28.0f);
 
     sprintf(szChar, "\\z300:%s  ", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[40].hText));
     fn_vDrawUnselectedText(szChar, 10.0f * g_XText, 250.0f);
@@ -1394,6 +1417,8 @@ void fn_vDrawSavePage(void)
         fn_vDrawSelectedText(390.0f, (float)((8 * l + 43) * 10), szChar);
     }
 }
+
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c lines 1223–1254 */
 /* addr: 0x00292460  size: 2288 bytes */
@@ -2631,6 +2656,32 @@ static inline void fn_vDrawBlackScreen(void)
 
 /* Retail inlines fn_vDrawSelectedText inside this helper (two levels). */
 #pragma inline_depth(3)
+/* FILLER (user-approved fallback, 2026-12-20): unused static inline copy of the head and first arm of fn_vDrawSelectedText
+ * below, shifted on the parse heap (second fWidth line, no fXMax local, 'X = Y;'). It emits no code; its leftover parse-heap
+ * bytes make the '0.1f' of fYMin in both arms of fn_vDrawSelectedText an evaluated-first (hascall) literal, which retail
+ * shows in fn_vDrawSavePage where Y is the constant 250.0f (folded fYMin = 18.0f loaded first). */
+static inline void fn_vFillerSelectedText(float X, float Y, char* szText)
+{
+    float fWidth;
+    float fHeight;
+    char szMsg[100];
+
+    TXT_fn_fComputePixelLengthOfString(szText, &fWidth, &fHeight);
+    fWidth = 100.0f * (fWidth / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth);
+    fWidth = 100.0f * (fWidth / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth);
+    fHeight = 100.0f * (fHeight / (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight);
+
+    if (strstr(szText, "\\l") != NULL)
+    {
+        float fYMin = 0.1f * Y - 7.0f;
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt,
+            0.1f * X - fWidth - 2.0f, fYMin, fWidth, 0.1f * Y + fHeight,
+            0.3f, 0.64f, 0.42f, 0.56f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        X = Y;
+    }
+}
+
 static inline void fn_vDrawSelectedText(float X, float Y, char* szText)
 {
     float fWidth;
