@@ -119,7 +119,7 @@ asm { .set reorder }
 unsigned int GLI_g_NumberOfPS2GLMatricesToInterpol;
 PS2GL_VU1_InterpolMatrixData_ GLI_g_MatricesToInterpol[1000];
 unsigned int GLI_g_bInterpol;
-float GLI_g_SDL_pHalfVect[4];
+float GLI_g_SDL_pHalfVect[4] = { 0.5f, 0.5f, 0.5f, 0.0f };
 float GLI_g_SDL_pNonInterpolatedCameraMatrix[4][4];
 unsigned int GLI_g_NO_INTERPOLATION_FOR_NEXT_FRAME;
 float GLI_g_PreviousCameraMatrix[4][4];

@@ -50,7 +50,7 @@ union _SND_tduRefEvt {
     _SND_tdstBlockEvent* pstPtr; /* +0x0 */
 };
 
-unsigned char g_ucGLDModuleId;
+unsigned char g_ucGLDModuleId = 0xFF;
 int g_p_stCurrentMatrix;
 MAT_tdstTransformation_ g_aDEF_stMatrixStack[1];
 int g_lNbMatrixInStack;

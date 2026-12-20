@@ -1422,14 +1422,39 @@ void fn_vDrawSavePage(void)
  * compare a candidate object's line table as an extra checkpoint.
  */
 /* Line 1253 covers the whole scroll-arrow block: an inlined helper. */
+/* FILLER (user-approved fallback, 2026-12-20): unused static inline copy of the scroll-arrow calls below. It emits no code; its only effect is the parse-heap
+ * garbage it leaves, which decides the float-literal argument order of the two arrow calls in fn_vDrawScrollArrows (see insight "hascall").
+ * The retail code-less gap at lines 1180-1222 suggests text parsed here that emitted nothing. No retail evidence for its exact content. */
+static inline void fn_vFillerA(void)
+{
+    if (aMenu2DPages[g_CurrentMenu2DPage].NbEntry >= aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
+    {
+        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry)
+            (*GLI_vDraw2DSpriteWithPercentAndUVs)((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.0f, 26.0f, 42.0f, 30.0f, 0.31f, 0.41f, 0.12f, 0.19f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
+            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.0f, 79.0f, 42.0f, 83.0f, 0.3f, 0.41f, 0.007f, 0.086f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    }
+}
+
+static inline void fn_vFillerB(void)
+{
+    if (aMenu2DPages[g_CurrentMenu2DPage].NbEntry >= aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
+    {
+        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry != 0)
+            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, sizeof(int), 26.0f, 42.0f, 30.0f, sizeof(int), sizeof(int), 0.12f, sizeof(int), (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
+            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, sizeof(int), 79.0f, sizeof(int), sizeof(int), 0.3f, 0.41f, 0.007f, 0.086f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    }
+}
+
 static inline void fn_vDrawScrollArrows(void)
 {
     if (aMenu2DPages[g_CurrentMenu2DPage].NbEntry >= aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
     {
         if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry != 0)
-            fn_vDrawArrowSprite(37.0f, 26.0f, 0.31f, 0.41f, 0.12f, 0.19f);
+            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.0f, 26.0f, 42.0f, 30.0f, 0.31f, 0.41f, 0.12f, 0.19f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
         if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            fn_vDrawArrowSprite(37.0f, 79.0f, 0.3f, 0.41f, 0.007f, 0.086f);
+            GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.0f, 79.0f, 42.0f, 83.0f, 0.3f, 0.41f, 0.007f, 0.086f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     }
 }
 
@@ -2133,6 +2158,19 @@ static inline void fn_vDrawPal60Page(void)
     TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 10.0f * g_XText, 400.0f, 0.0f, 0xFFF5E9CF);
 }
 
+/* FILLER (user-approved fallback, 2026-12-20): see fn_vFillerA; leaves parse-heap state so fn_vDrawAudioPage's first 13.0f is evaluated first. */
+static inline void fn_vFillerDrawAudioPageA(void)
+{
+    { fn_vDrawClassicPage(); }
+    GLI_vSetGlobalAlpha(255.0f);
+    fn_vDrawGraduation(13.0f + g_XText, 36.0f, g_aNbGradOn[0]);
+}
+
+static inline void fn_vFillerDrawAudioPageB(void)
+{
+    fn_vDrawClassicPage();
+}
+
 static inline void fn_vDrawAudioPage(void)
 {
     fn_vDrawClassicPage();
@@ -2166,6 +2204,54 @@ static inline void fn_vDrawControlPage(void)
             Y += 140.0f;
         else
             Y += 110.0f;
+    }
+}
+
+/* FILLER (user-approved fallback, 2026-12-20): see fn_vFillerA; the A/B copies (B uses sizeof(int) where a literal must stay clean) place parse-heap
+ * garbage so fn_vDrawAlbumPage's sprite-call literals get retail's argument order. Retail gap 1644-2036 has no code. */
+static inline void fn_vFillerDrawAlbumPageA(void)
+{
+    char szMsg[512];
+
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+
+    if (!g_bAlbumLoadInProgress)
+    {
+        if (g_stAlbum.lSnapID == aMenu2DPages[g_AlbumPage].NbEntry)
+        {
+            TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[72].hText), 390.0f, 420.0f, 0.0f, 0xFFF5E9CF);
+        }
+        else
+        {
+            if (g_hFixMaterialForAlbum[0] && g_bAlbumLoadSucess && 1)
+            {
+                GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 17.3f, 30.4f, 62.0f, 75.1f, 0.0f, 1.0f, 1.0f, 0.0f, (GLI_tdstMaterial_*)g_hFixMaterialForAlbum[0]);
+            }
+        }
+    }
+}
+
+static inline void fn_vFillerDrawAlbumPageB(void)
+{
+    char szMsg[512];
+
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+
+    if (!g_bAlbumLoadInProgress)
+    {
+        if (g_stAlbum.lSnapID == aMenu2DPages[g_AlbumPage].NbEntry)
+        {
+            TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[72].hText), 390.0f, 420.0f, 0.0f, 0xFFF5E9CF);
+        }
+        else
+        {
+            if (g_hFixMaterialForAlbum[0] && g_bAlbumLoadSucess)
+            {
+                GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 17.3f, sizeof(int), 62.0f, sizeof(int), 0.0f, 1.0f, 1.0f, 0.0f, (GLI_tdstMaterial_*)g_hFixMaterialForAlbum[0]);
+            }
+        }
     }
 }
 

@@ -1161,7 +1161,7 @@ float g_fNextPlouf;
 char AGO_g_MainCharacterPreviousPositionIsValid;
 unsigned int AGO_G_CurrentVU1Frame;
 float AGO_G_fCurrentTime;
-char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio;
+char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
 int AGO_g_VisualMaterialForAuras;
 int AGO_g_DisplayingAuraCharacter;
 int HasAGO2BeenInit;

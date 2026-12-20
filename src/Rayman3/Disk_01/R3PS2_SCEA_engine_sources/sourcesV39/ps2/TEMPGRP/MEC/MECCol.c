@@ -950,7 +950,30 @@ struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn {
     int lNumberOfElementsDyn; /* +0x8 */
 };
 
-DNM_stMecObstacle* g_a_stObstacle;
+typedef struct COL_tdstCollisionCase_ {
+    float xCollisionTime; /* +0x0 */
+    MTH3D_tdstVector_ stCollisionNormal; /* +0x4 */
+    MTH3D_tdstVector_ stCollisionPoint; /* +0x10 */
+    GMT_tdstGameMaterial_* hDynamicMaterial; /* +0x1c */
+    GMT_tdstGameMaterial_* hStaticMaterial; /* +0x20 */
+    int p_vParameter1; /* +0x24 */
+    int sParameter2; /* +0x28 */
+    short xDynamicGeomEntity; /* +0x2c */
+    short xStaticGeomEntity; /* +0x2e */
+    MTH3D_tdstVector_ stTranslation; /* +0x30 */
+    MTH3D_tdstVector_ stMovement; /* +0x3c */
+    MTH3D_tdstVector_ stEndPosition; /* +0x48 */
+    float xSphereRadius; /* +0x54 */
+    float m_xSlide1; /* +0x58 */
+    float m_xRebound1; /* +0x5c */
+    float m_xSlide2; /* +0x60 */
+    float m_xRebound2; /* +0x64 */
+} COL_tdstCollisionCase_;
+
+extern COL_tdstCollisionCase_ COL_g_stCollisionCase[75];
+
+/* Rayman 2 MECCol.c: the obstacle array is the collision case table. */
+DNM_stMecObstacle* g_a_stObstacle = (DNM_stMecObstacle*)COL_g_stCollisionCase;
 float g_xZWater;
 int lZWaterValidity;
 unsigned char MEC_bSoftActorCollision = 1;

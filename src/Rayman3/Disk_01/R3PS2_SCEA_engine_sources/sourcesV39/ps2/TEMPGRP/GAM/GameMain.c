@@ -617,7 +617,7 @@ tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12] =
     /* end marker checked by fn_vVerifySomeProgramVariables */
     { (void*)1, (void*)2, (void*)3, (void*)4, (void*)5, (void*)6 }
 };
-unsigned char g_ucGameModuleId;
+unsigned char g_ucGameModuleId = 0xFF;
 unsigned int g_SCR_a9MemTable[9];
 tdstAlways_ g_stAlways = { 0 };
 short hDevice;

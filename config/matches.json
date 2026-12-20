@@ -55048,6 +55048,22 @@
       "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Lists.c",
       "status": "MATCH"
     },
+    "0x00341050": {
+      "address": "0x00341050",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
+      "name": "MY_UNPACKR",
+      "size": 16,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Lists.c",
+      "status": "MATCH"
+    },
+    "0x00341060": {
+      "address": "0x00341060",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
+      "name": "MY_MSCNT",
+      "size": 16,
+      "source": "src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Lists.c",
+      "status": "MATCH"
+    },
     "0x00341070": {
       "address": "0x00341070",
       "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-lib",
@@ -55870,6 +55886,14 @@
       "name": "BBLB_IconPosition",
       "size": 16,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_NewSprites.c",
+      "status": "MATCH"
+    },
+    "0x00346840": {
+      "address": "0x00346840",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "GLI_g_SDL_pHalfVect",
+      "size": 16,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLInterpol.cpp",
       "status": "MATCH"
     },
     "0x00346850": {
@@ -66032,6 +66056,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO.c",
       "status": "MATCH"
     },
+    "0x0036a4e0": {
+      "address": "0x0036a4e0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "g_bCanResize2DSpriteWithPercentAccordingToViewportRatio",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO.c",
+      "status": "MATCH"
+    },
     "0x0036a4e4": {
       "address": "0x0036a4e4",
       "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
@@ -66168,6 +66200,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
       "status": "MATCH"
     },
+    "0x0036a554": {
+      "address": "0x0036a554",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "g_ucAIModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIBase/Intell.c",
+      "status": "MATCH"
+    },
     "0x0036a558": {
       "address": "0x0036a558",
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
@@ -66272,6 +66312,22 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/CollGOCo.c",
       "status": "MATCH"
     },
+    "0x0036a594": {
+      "address": "0x0036a594",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "g_ucErmModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/ERM/CpaError.c",
+      "status": "MATCH"
+    },
+    "0x0036a598": {
+      "address": "0x0036a598",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "g_ucFILModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/FIL/fil_pub.c",
+      "status": "MATCH"
+    },
     "0x0036a59c": {
       "address": "0x0036a59c",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -66334,6 +66390,22 @@
       "name": "g_ulMinSize",
       "size": 4,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameDisp.c",
+      "status": "MATCH"
+    },
+    "0x0036a5bc": {
+      "address": "0x0036a5bc",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "g_ucGameModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMain.c",
+      "status": "MATCH"
+    },
+    "0x0036a5c0": {
+      "address": "0x0036a5c0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "bFirst",
+      "size": 4,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/initeng.cxx",
       "status": "MATCH"
     },
     "0x0036a5c4": {
@@ -66448,12 +66520,44 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/MSlight.c",
       "status": "MATCH"
     },
+    "0x0036a5fc": {
+      "address": "0x0036a5fc",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "g_ucFONModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Fon/fonfont.c",
+      "status": "MATCH"
+    },
     "0x0036a600": {
       "address": "0x0036a600",
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
       "name": "gl_DEMO_ConstantSpeed",
       "size": 4,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/Demos.c",
+      "status": "MATCH"
+    },
+    "0x0036a604": {
+      "address": "0x0036a604",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "g_fGlobalAccelerationFactorForAnims",
+      "size": 4,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/3dData.c",
+      "status": "MATCH"
+    },
+    "0x0036a608": {
+      "address": "0x0036a608",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "g_ucSAV2ModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GamSave2.c",
+      "status": "MATCH"
+    },
+    "0x0036a60c": {
+      "address": "0x0036a60c",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "g_lTransitionBloc",
+      "size": 4,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/transition.c",
       "status": "MATCH"
     },
     "0x0036a610": {
@@ -66816,6 +66920,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/Light.c",
       "status": "MATCH"
     },
+    "0x0036a6fc": {
+      "address": "0x0036a6fc",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "GLI_g_pArrayOfVisualMaterial",
+      "size": 4,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/load.c",
+      "status": "MATCH"
+    },
     "0x0036a700": {
       "address": "0x0036a700",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -67064,6 +67176,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLMain.cpp",
       "status": "MATCH"
     },
+    "0x0036a7b0": {
+      "address": "0x0036a7b0",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "g_ucHMUModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/HMU/Scr/HMU_Main.c",
+      "status": "MATCH"
+    },
     "0x0036a7b4": {
       "address": "0x0036a7b4",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -67094,6 +67214,22 @@
       "name": "IPO_g_tdstBlack",
       "size": 8,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/IPO/IPO_RLI.c",
+      "status": "MATCH"
+    },
+    "0x0036a7d0": {
+      "address": "0x0036a7d0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "g_ucIPTModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ipt/ipt_main.c",
+      "status": "MATCH"
+    },
+    "0x0036a7d4": {
+      "address": "0x0036a7d4",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "IPT_g_ConvertAZERTYtoQWERTY",
+      "size": 4,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ipt/ipt_main.c",
       "status": "MATCH"
     },
     "0x0036a7e0": {
@@ -67144,12 +67280,28 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECBhv.c",
       "status": "MATCH"
     },
+    "0x0036a7f8": {
+      "address": "0x0036a7f8",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "g_a_stObstacle",
+      "size": 4,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECCol.c",
+      "status": "MATCH"
+    },
     "0x0036a7fc": {
       "address": "0x0036a7fc",
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
       "name": "MEC_bSoftActorCollision",
       "size": 1,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECCol.c",
+      "status": "MATCH"
+    },
+    "0x0036a800": {
+      "address": "0x0036a800",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "g_ucMmgModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MMG/cpammg.c",
       "status": "MATCH"
     },
     "0x0036a804": {
@@ -67224,6 +67376,22 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/ps2/ps2Threads.c",
       "status": "MATCH"
     },
+    "0x0036a828": {
+      "address": "0x0036a828",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "g_ucRNDModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/RND/RND_Main.c",
+      "status": "MATCH"
+    },
+    "0x0036a82c": {
+      "address": "0x0036a82c",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "g_ucSAIModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SAI/Sai_main.c",
+      "status": "MATCH"
+    },
     "0x0036a830": {
       "address": "0x0036a830",
       "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
@@ -67246,6 +67414,22 @@
       "name": "cDrawPerso$435",
       "size": 1,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectdraw.c",
+      "status": "MATCH"
+    },
+    "0x0036a83c": {
+      "address": "0x0036a83c",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "g_ucTmrModuleId",
+      "size": 1,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Tmr/Timer.c",
+      "status": "MATCH"
+    },
+    "0x0036a840": {
+      "address": "0x0036a840",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "g_xVideoFrameDurationInSeconds",
+      "size": 4,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Tmr/specif/TimerPrv.c",
       "status": "MATCH"
     },
     "0x0036a844": {
@@ -97370,6 +97554,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c",
       "status": "MATCH"
     },
+    "0x0028f920": {
+      "address": "0x0028f920",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "DrawCurrentPage",
+      "size": 5604,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c",
+      "status": "MATCH"
+    },
     "0x00290f10": {
       "address": "0x00290f10",
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
@@ -97402,11 +97594,27 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c",
       "status": "MATCH"
     },
+    "0x002916f0": {
+      "address": "0x002916f0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_vDrawXTraPage",
+      "size": 2316,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c",
+      "status": "MATCH"
+    },
     "0x00292000": {
       "address": "0x00292000",
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
       "name": "fn_vDrawCinematicPage",
       "size": 1120,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c",
+      "status": "MATCH"
+    },
+    "0x00292460": {
+      "address": "0x00292460",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_vDrawArcadePage",
+      "size": 2288,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c",
       "status": "MATCH"
     },

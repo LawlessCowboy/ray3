@@ -1077,7 +1077,7 @@ struct SCT_tdstListOfSoundEvent_ {
     _SND_tduRefEvt uSoundEvent; /* +0x4 */
 };
 
-unsigned char g_ucSAV2ModuleId;
+unsigned char g_ucSAV2ModuleId = 0xFF;
 unsigned int g_SAV2_ActiveMemoryCard;
 unsigned char SAV2_ExitCode;
 int SAV2_g_hExistSaveOnDisk;

@@ -7,7 +7,7 @@
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 
-float g_xVideoFrameDurationInSeconds;
+float g_xVideoFrameDurationInSeconds = 1.0f / 60.0f;
 
 typedef struct _tdstTimer {
     short m_wTimerType; /* +0x0 */

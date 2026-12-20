@@ -13,7 +13,7 @@ struct tdstLastErrorInfo_ {
     unsigned int ulChannelId; /* +0x4 */
 };
 
-unsigned char g_ucErmModuleId;
+unsigned char g_ucErmModuleId = 0xFF;
 unsigned char g_ucErmNbOfModule;
 int p_fn_ExitAppliCallBack;
 tdstLastErrorInfo_ g_stErmTheLastErrorInfo[3];

@@ -7,7 +7,7 @@
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 
-unsigned char g_ucFILModuleId;
+unsigned char g_ucFILModuleId = 0xFF;
 FIL_tdstInternalGeneral_ g_stInternalGeneral;
 
 /* The functions below are in their original source-line order (retail

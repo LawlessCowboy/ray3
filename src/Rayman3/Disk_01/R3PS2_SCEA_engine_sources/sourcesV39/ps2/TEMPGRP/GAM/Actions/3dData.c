@@ -157,7 +157,7 @@ struct tdstZoneSetEncapsulation_ {
     unsigned short uwIndex; /* +0x4 */
 };
 
-float g_fGlobalAccelerationFactorForAnims;
+float g_fGlobalAccelerationFactorForAnims = 1.0f;
 tdstEngineStructure_ g_stEngineStructure;
 unsigned char g_ucGameModuleId;
 

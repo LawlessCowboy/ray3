@@ -96,7 +96,7 @@ extern int g_a_hSOCurrentMainSector[4];
 extern int g_a_pfnDynamicFunction[2];
 extern void* g_stBeginMapSoundEvent;
 extern int g_lSoundObjectTypeMusic;
-extern int bFirst;
+int bFirst = 1;
 extern HIE_tdstSuperObject_* SECT_hFatherSector;
 
 void InitListOfCheapCharacterList(void);

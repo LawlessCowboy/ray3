@@ -1607,8 +1607,8 @@ struct tagstVIFCode {
 };
 
 float g_fBSMultiplicator;
-int MY_UNPACKR[4];
-int MY_MSCNT[4];
+int MY_UNPACKR[4] = { 0, 0, 0, 0x6CC78000 };
+int MY_MSCNT[4] = { 0x17000000, 0, 0, 0 };
 unsigned int PS2GL_g_DontReallocSDLs;
 int PS2GL_SDL_DataBufferToUse;
 tagGLcontext g_PS2glContext;

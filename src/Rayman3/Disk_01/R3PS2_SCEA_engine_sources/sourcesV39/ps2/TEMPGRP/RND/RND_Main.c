@@ -10,7 +10,7 @@
 
 extern int CreateSema(SemaParam* param);
 
-unsigned char g_ucRNDModuleId;
+unsigned char g_ucRNDModuleId = 0xFF;
 unsigned int RND_BaseSeed;
 RND_tdstRandom_ RND_g_stRandomStructure;
 

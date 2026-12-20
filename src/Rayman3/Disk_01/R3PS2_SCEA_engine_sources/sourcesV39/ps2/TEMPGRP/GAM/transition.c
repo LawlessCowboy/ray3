@@ -1396,7 +1396,7 @@ unsigned char g_bEngineCallOneTrameWhileLoading;
 unsigned char g_bTransitionInProgress;
 unsigned char g_bLoadNewLevel;
 unsigned char g_bLoadingIsFinished;
-int g_lTransitionBloc;
+int g_lTransitionBloc = 2;
 unsigned char g_bLevelHasTransitionMemory;
 anon_2 g_stTransitionAllocator[2];
 int g_p_stCurrentGraphNode;

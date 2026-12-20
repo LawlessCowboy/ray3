@@ -23,7 +23,7 @@ struct _tdstTimer {
     void (*m_p_fn_vEventCallback)(void); /* +0x3c */
 };
 
-unsigned char g_ucTmrModuleId;
+unsigned char g_ucTmrModuleId = 0xFF;
 short wTimerCount;
 short TimerLibOk;
 short TMR_g_wErmOK;

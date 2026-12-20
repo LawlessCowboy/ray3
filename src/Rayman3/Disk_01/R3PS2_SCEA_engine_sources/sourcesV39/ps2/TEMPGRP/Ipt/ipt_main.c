@@ -189,8 +189,8 @@ struct IPT_tdstConvertValue_ {
     short swQWERTYKeyValue; /* +0x2 */
 };
 
-unsigned char g_ucIPTModuleId;
-IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[1];
+unsigned char g_ucIPTModuleId = 0xFF;
+IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[1] = { { -1, -1 } };
 /* Retail defines IPT_g_hScriptKeyValue = { { "--Last--", -1 } } in this unit's
  * small data (0x36a7d8), but IPT_fn_vActualizeHistoric (lines 60-243, the
  * Rayman 2 IPT_Hist.c body) reaches it with lui/addiu, which only an

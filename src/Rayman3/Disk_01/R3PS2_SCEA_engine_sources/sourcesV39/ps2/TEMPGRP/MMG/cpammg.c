@@ -70,7 +70,7 @@ struct _stCriticalSection {
  * a free cell spans at least two cells and the user pointer is cell + 0x10. */
 typedef __int128 tdstFreeCell_;
 
-unsigned char g_ucMmgModuleId;
+unsigned char g_ucMmgModuleId = 0xFF;
 unsigned char Mmg_g_bAllocationError = 1;
 tdstGeneralChannelsInfo_ g_stGeneralChannelInfo;
 _stCriticalSection g_MmgCriticalSection;

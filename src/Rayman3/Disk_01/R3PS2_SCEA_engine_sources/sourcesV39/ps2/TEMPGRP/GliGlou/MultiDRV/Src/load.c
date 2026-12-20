@@ -112,10 +112,10 @@ struct GLI_tdstAnimatedTextureNode_ {
     GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode; /* +0x8 */
 };
 
-int GLI_g_pArrayOfVisualMaterial;
+int GLI_g_StaticCopyOfArrayOfVisualMaterial[256];
+int* GLI_g_pArrayOfVisualMaterial = GLI_g_StaticCopyOfArrayOfVisualMaterial;
 unsigned int GLI_g_ulNumberOfVisualMaterials;
 char szTexturePath[256];
-int GLI_g_StaticCopyOfArrayOfVisualMaterial[256];
 
 typedef struct MTH4D_tdstVector_ {
     float xX; /* +0x0 */

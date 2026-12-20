@@ -11,7 +11,7 @@
 extern unsigned char g_ucRNDModuleId;
 extern RND_tdstRandom_ RND_g_stRandomStructure;
 
-unsigned char g_ucSAIModuleId;
+unsigned char g_ucSAIModuleId = 0xFF;
 SAI_tdstInternalStructure_ SAI_g_stInternalStructure;
 
 void RND_fn_vFirstInitRandom(void)

@@ -7,7 +7,7 @@
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 
-unsigned char g_ucFONModuleId;
+unsigned char g_ucFONModuleId = 0xFF;
 int g_a_szFONInformationModule[3];
 int g_szFONModuleName;
 FON_tdstGeneral_ FON_g_stGeneral;

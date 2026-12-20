@@ -116,7 +116,7 @@ struct tdstTypeEntry_ {
     tdstNodeInterpret_* (*p_fn_p_stEvalTypePtr)(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*); /* +0x0 */
 };
 
-unsigned char g_ucAIModuleId;
+unsigned char g_ucAIModuleId = 0xFF;
 unsigned char ucIsInSchedule;
 unsigned char g_ucIsInMacro;
 int g_p_stTreeMacro;

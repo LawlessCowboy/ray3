@@ -14,7 +14,7 @@ struct tdstBlockInfo_ {
     int p_cMaxMem; /* +0xc */
 };
 
-unsigned char g_ucHMUModuleId;
+unsigned char g_ucHMUModuleId = 0xFF;
 /* aggregate */ int HMU_g_stMemoryStructure;
 tdstBlockInfo_ g_a_stHMUBlocksInfo[9];
 
