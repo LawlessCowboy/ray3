@@ -101,11 +101,11 @@ int CD_OpenFile(char* FileName)
     p = &gs_CD_Files[Handle];
     sceCdDiskReady(0);
     for (i = 0; FileName[i] != 0; i++) {
-        *(char*)((int)pTempName + i) = toupper(FileName[i]);
-        if (*(char*)((int)pTempName + i) == '/')
-            *(char*)((int)pTempName + i) = '\\';
+        pTempName[i] = toupper(FileName[i]);
+        if (pTempName[i] == '/')
+            pTempName[i] = '\\';
     }
-    *(char*)((int)pTempName + i) = 0;
+    pTempName[i] = 0;
     strcpy(pTempName, FMN_SCE_AddBaseDirectory(pTempName));
     if (strstr(pTempName, ":") != NULL)
         pName = strstr(pTempName, ":") + 1;

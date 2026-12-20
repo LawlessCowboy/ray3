@@ -598,8 +598,8 @@ struct _SND_tdstBlockEvent {
     CIdObjPtr m_oResId; /* +0x2c */
 };
 
-_SND_tduRefEvt g_oLastTheme;
-_SND_tduRefEvt g_oLastSavedTheme;
+_SND_tduRefEvt g_oLastTheme = { 0 };
+_SND_tduRefEvt g_oLastSavedTheme = { 0 };
 int g_lSoundObjectTypeMusic;
 int g_lSoundVolumeLineVoices;
 int g_lSoundVolumeLineSound;
@@ -607,7 +607,7 @@ int g_lSoundVolumeLineMusic;
 int g_lSoundVolumeLineAmbiance;
 int g_lSoundVolumeLineMenu;
 unsigned int gs_uiCritSect;
-int g_bInStereo;
+int g_bInStereo = 1;
 static int g_bUseNearestMicro;
 
 char g_szMarker[2];

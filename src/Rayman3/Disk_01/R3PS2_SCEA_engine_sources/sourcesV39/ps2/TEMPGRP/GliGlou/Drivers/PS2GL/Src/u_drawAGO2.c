@@ -1351,7 +1351,7 @@ int VAC_g_CurrentpV;
 unsigned int VAC_g_CurrentNbSprites;
 int VAC_g_NbSpritesLefts;
 int GLI_g_p_stCurrentCam;
-float GLI_g_NegVect[4];
+float GLI_g_NegVect[4] = { -1.0f, 1.0f, -1.0f, 0.0f };
 MTH3D_tdstVector_ GLI_g_stYVect;
 MTH3D_tdstVector_ GLI_g_stXVect;
 tagGLcontext g_PS2glContext;

@@ -298,7 +298,7 @@ int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice)
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 517–565 */
 int GLD_bCreateDevice(GLD_tdstDeviceAttributes_* pstDevAttrib, short* phDev)
 {
-    static int bFirstTime;
+    static int bFirstTime = 1;
     GLD_stDevice* pstDev;
     short i;
     int bOk;

@@ -1908,6 +1908,26 @@ def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict]
                     break
         rows.append({'address': address, 'name': item['name'], 'size': item['size'],
                      'scope': item['scope'], 'status': status, 'reason': reason})
+    # An object is often defined by a unit that never references it (the owner
+    # is derived from .relmain, i.e. from code that refers to the object).  Credit
+    # a MATCH to this unit when it defines the object as a global with an
+    # initialiser (not .bss) and the bytes agree with retail.  Only matches are
+    # added; a mismatch there is not this unit's concern.
+    owned = {row['address'] for row in rows}
+    defined = {s.name: s for s in obj_symbols
+               if s.name and not s.name.startswith('@') and s.size and (s.info >> 4) == 1
+               and 0 < s.shndx < len(obj_sections) and obj_sections[s.shndx].type != 8}
+    for address, item in sorted(objects.items()):
+        if address in owned or item['name'].startswith('@') or item['name'] not in defined:
+            continue
+        start = address - main.addr
+        retail = main.data[start:start + item['size']]
+        status, reason = compare_data_object(address, item, retail, obj_sections, obj_symbols,
+                                             names, symbols, sections)
+        if status == 'MATCH':
+            rows.append({'address': address, 'name': item['name'], 'size': item['size'],
+                         'scope': item['scope'], 'status': status,
+                         'reason': 'defined here, referenced by another unit'})
     return rows, ''
 
 

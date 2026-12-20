@@ -1077,7 +1077,7 @@ void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages
     {
         total += Key[i];
     }
-    *(unsigned char*)((int)Key + iLength) = (unsigned char)(((total & 0xFF) + 1) & 0x1F);
+    Key[iLength] = (unsigned char)(((total & 0xFF) + 1) & 0x1F);
     pTable = "134M568Q9BC+=DFNG7H-JKPW2RSTLVXZ";
     i = 0;
     total = 0;

@@ -1213,7 +1213,7 @@ struct tagGLlistdatas {
     int apData[3]; /* +0x4 */
 };
 
-int GLI_g_TextureMemSpace[4];
+int GLI_g_TextureMemSpace[4] = { 0, 0, 0, 0 };
 int GLI_g_CreatingTBF;
 int GLI_g_pTBFBuffer;
 int GLI_g_pLevelTBFBuffer;
@@ -1222,7 +1222,7 @@ int GLI_g_FixTextureBuffer;
 int GLI_g_LevelTextureBuffer;
 int GLI_g_CurrentTextureBuffer;
 int GLI_g_CurrentTexture;
-unsigned int GLI_g_NbTransitionTextures[2];
+unsigned int GLI_g_NbTransitionTextures[2] = { 0, 0 };
 unsigned int GLI_g_LoadedTexturesNumber;
 unsigned int GLI_g_LoadedTexturesSize;
 unsigned int GLI_g_LoadedTexturesSizeAfterFix;
@@ -1238,15 +1238,15 @@ unsigned int CTL_BufferSize;
 int CTL_Initialized;
 int CTL_g_CurrentMap;
 int GLI_g_TXC_Opened;
-int GLI_g_TXC_File;
+int GLI_g_TXC_File = -1;
 int GLI_g_TXC_NumberOfFiles;
 static int BufferHasRead;
 static int BufferPosition;
 /* Retyped from int: the retail code indexes it in 0x104-byte ConcatFileHeader_ records. */
 ConcatFileHeader_* pTXCHeaders;
-unsigned int GLI_g_NbTexturesForThisBloc[4];
-unsigned int GLI_g_NbTexturesAllocatedForThisBloc[4];
-int GLI_g_BaseChannelForThisBloc[4];
+unsigned int GLI_g_NbTexturesForThisBloc[4] = { 0, 0, 0, 0 };
+unsigned int GLI_g_NbTexturesAllocatedForThisBloc[4] = { 0, 0, 0, 0 };
+int GLI_g_BaseChannelForThisBloc[4] = { 0, 2, 4, 6 };
 int GLI_g_RasterFont;
 int GLI_g_RasterFontData;
 int GLI_g_OldTV;
@@ -2166,8 +2166,8 @@ void CTL_SetCurrentMap(char* Map)
     for (; Map[i]; i++)
         /* Not original source, needs cleaning up: the int-cast address keeps
          * sp+0x30 and the index as a separate addu, as in retail. */
-        *(char*)((int)Temp + i) = toupper(Map[i]);
-    *(char*)((int)Temp + i) = 0;
+        Temp[i] = toupper(Map[i]);
+    Temp[i] = 0;
     for (i = 0; i < CTL_g_Infos.NumberOfMapsInIniFile && !strstr(CTL_g_Infos.Maps[i].MapName, Temp); i++)
         ;
     CTL_g_CurrentMap = i;

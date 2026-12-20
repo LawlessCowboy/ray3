@@ -25,7 +25,7 @@ struct anon_0 {
 
 int GLI_gs_lNumberOfDisplayModes;
 int GLI_gs_lRequestedDisplayMode;
-float GLI_g_xBrightness;
+float GLI_g_xBrightness = 0.5f;
 float GLI_g_CompleteFadeDirection;
 float GLI_g_CompleteFadeCurrentValue;
 unsigned int GLI_g_ulFadeCurrentFrameOut;

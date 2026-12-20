@@ -460,7 +460,7 @@ char GLI_cGlobalFogIsOn;
 /* Shared with Sectdraw.c: the retail ELF has a single local
  * bNotCreateDefaultMaterial, and Sectmir.c's code is linked directly after
  * Sectdraw.c's, consistent with Sectdraw.c including this file. */
-static int bNotCreateDefaultMaterial;
+static int bNotCreateDefaultMaterial = 1;
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

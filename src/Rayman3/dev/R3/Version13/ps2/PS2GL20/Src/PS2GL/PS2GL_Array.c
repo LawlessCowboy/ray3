@@ -1122,7 +1122,7 @@ struct tagGLcontext {
     unsigned char VU1Package[10000]; /* +0x6ca0 */
 };
 
-tagSPRInfo g_stSPRInfo;
+tagSPRInfo g_stSPRInfo = { 0 };
 unsigned int PS2GL_SpecialMode;
 int iDmaTagCount;
 int g_aDmaTag;

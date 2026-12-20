@@ -92,8 +92,24 @@ struct COL_tdstOctree_ {
     MTH3D_tdstVector_ stMaxBoundingBox; /* +0x18 */
 };
 
-MTH3D_tdstVector_ COL_g_a6_stBoxSidesNormal[6];
-COL_tdstDoubledIndex_ COL_g_a12_stBoxEdges[12];
+/* normals of the faces of a box */
+MTH3D_tdstVector_ COL_g_a6_stBoxSidesNormal[6] =
+{
+    { -1.0f,  0.0f,  0.0f },
+    {  1.0f,  0.0f,  0.0f },
+    {  0.0f, -1.0f,  0.0f },
+    {  0.0f,  1.0f,  0.0f },
+    {  0.0f,  0.0f, -1.0f },
+    {  0.0f,  0.0f,  1.0f }
+};
+
+/* edges of a box (pairs of corner indices) */
+COL_tdstDoubledIndex_ COL_g_a12_stBoxEdges[12] =
+{
+    { { 0, 4 } }, { { 1, 5 } }, { { 2, 6 } }, { { 3, 7 } },
+    { { 0, 2 } }, { { 1, 3 } }, { { 4, 6 } }, { { 5, 7 } },
+    { { 0, 1 } }, { { 2, 3 } }, { { 4, 5 } }, { { 6, 7 } }
+};
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

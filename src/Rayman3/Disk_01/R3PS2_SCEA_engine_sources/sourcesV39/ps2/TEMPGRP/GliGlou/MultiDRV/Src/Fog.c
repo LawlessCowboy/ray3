@@ -8,9 +8,9 @@
 /* Recovered aggregate layouts from MWCC debug type records. */
 
 char GLI_cGlobalFogIsOn;
-int GLI_gp_stCurrentFog;
-int GLI_gp_stLastFog;
 tdstFogParams_ GLI_ga_stFogTable[16];
+tdstFogParams_* GLI_gp_stCurrentFog = GLI_ga_stFogTable;
+tdstFogParams_* GLI_gp_stLastFog = GLI_ga_stFogTable + 16;
 GEO_tdstColor_ GLI_stFogColor;
 float GLI_xFogBlendFar;
 float GLI_xFogBlendNear;

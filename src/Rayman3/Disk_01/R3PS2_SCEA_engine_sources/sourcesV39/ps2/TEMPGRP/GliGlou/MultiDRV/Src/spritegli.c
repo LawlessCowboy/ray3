@@ -68,7 +68,7 @@ struct GLI_tdstMaterial_ {
 };
 
 int gp_vLensFlareRef;
-float GLI_g_fZValueForSprite;
+float GLI_g_fZValueForSprite = 1.0f;
 char g_GLI_bForceAAAColor;
 unsigned char g_GLI_ForcedAAAColor[3];
 stLensFlareTab_ g_stLensFlare;

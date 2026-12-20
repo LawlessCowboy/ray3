@@ -267,8 +267,8 @@ struct MC_tdstFileEntry {
 };
 
 struct PS2MC_tdstIconDescription {
-    int szFileNameRead; /* +0x0 */
-    int szFileNameSave; /* +0x4 */
+    char* szFileNameRead; /* +0x0 */
+    char* szFileNameSave; /* +0x4 */
     unsigned int u32Size; /* +0x8 */
     int pData; /* +0xc */
 };
@@ -318,8 +318,12 @@ struct _SceeMemCardFunctionResult {
 };
 
 int g_EngineHasBeenPausedBecauseOfMC;
-int g_GameHasNotStartedTheFirstBootCheck;
-PS2MC_tdstIconDescription PS2MC_g_IconDesc[3];
+int g_GameHasNotStartedTheFirstBootCheck = 1;
+PS2MC_tdstIconDescription PS2MC_g_IconDesc[3] = {
+    { "host:view.icn", "view.ico", 0, 0 },
+    { "host:copy.icn", "copy.ico", 0, 0 },
+    { "host:delete.icn", "delete.ico", 0, 0 },
+};
 static int PS2MC_g_Manager;
 static sceMcTblGetDir PS2MC_fileListTable[20];
 unsigned int g_UserWarnedAboutAutoSave;

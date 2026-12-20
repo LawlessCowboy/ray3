@@ -839,7 +839,7 @@ void fn_vPlayNewLipsSynchro(tdstAChannel_* p_stChannel, tdstFamilyList_* p_stFam
     int bNoEnd;
     char cPhonem;
     MTH3D_tdstVector_ stVector;
-    static char cLastPhonem;
+    static char cLastPhonem = '*';
     static unsigned long ulTrameCounter;
     static MTH3D_tdstVector_ stLastVector;
 

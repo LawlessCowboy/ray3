@@ -109,7 +109,7 @@ struct anon_2_local {
 extern int SVG_fn_s32GetFileInfo(int, int, char*, anon_2*);
 extern void sceScfGetLocalTimefromRTC(anon_3*);
 
-int VMS_g_a8_lDriveNo[8];
+int VMS_g_a8_lDriveNo[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
 int VMS_lSynchroEnabled;
 int VMS_lInitOk;
 int VMS_lFilenameListSize;

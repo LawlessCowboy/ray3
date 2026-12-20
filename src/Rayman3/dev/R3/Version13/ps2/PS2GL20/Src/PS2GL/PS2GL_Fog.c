@@ -1361,22 +1361,22 @@ void gifSetTag(anon_1* pTag, unsigned short nLoop, unsigned char EOP, unsigned c
         {
             switch (nReg)
             {
-            case 15: pTag->REGS15 = *(pRegs--);
-            case 14: pTag->REGS14 = *(pRegs--);
-            case 13: pTag->REGS13 = *(pRegs--);
-            case 12: pTag->REGS12 = *(pRegs--);
-            case 11: pTag->REGS11 = *(pRegs--);
-            case 10: pTag->REGS10 = *(pRegs--);
-            case 9:  pTag->REGS9  = *(pRegs--);
-            case 8:  pTag->REGS8  = *(pRegs--);
-            case 7:  pTag->REGS7  = *(pRegs--);
-            case 6:  pTag->REGS6  = *(pRegs--);
-            case 5:  pTag->REGS5  = *(pRegs--);
-            case 4:  pTag->REGS4  = *(pRegs--);
-            case 3:  pTag->REGS3  = *(pRegs--);
-            case 2:  pTag->REGS2  = *(pRegs--);
-            case 1:  pTag->REGS1  = *(pRegs--);
-            case 0:  pTag->REGS0  = *(pRegs--);
+            case 0:  pTag->REGS15 = *(pRegs--);
+            case 15: pTag->REGS14 = *(pRegs--);
+            case 14: pTag->REGS13 = *(pRegs--);
+            case 13: pTag->REGS12 = *(pRegs--);
+            case 12: pTag->REGS11 = *(pRegs--);
+            case 11: pTag->REGS10 = *(pRegs--);
+            case 10: pTag->REGS9  = *(pRegs--);
+            case 9:  pTag->REGS8  = *(pRegs--);
+            case 8:  pTag->REGS7  = *(pRegs--);
+            case 7:  pTag->REGS6  = *(pRegs--);
+            case 6:  pTag->REGS5  = *(pRegs--);
+            case 5:  pTag->REGS4  = *(pRegs--);
+            case 4:  pTag->REGS3  = *(pRegs--);
+            case 3:  pTag->REGS2  = *(pRegs--);
+            case 2:  pTag->REGS1  = *(pRegs--);
+            case 1:  pTag->REGS0  = *(pRegs--);
             }
         }
     }

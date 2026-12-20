@@ -3507,7 +3507,6 @@ unsigned char fn_ucSetFieldPadSector(void* p_stContext, tdstGetSetParam_* p_stGe
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 409–411 */
 unsigned char fn_ucGetFieldSystemDate(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
-    (void)p_stContext;
     *(int*)((char*)p_stGetSetParam + 0x0) = 0;
     *(tdeVariableType_*)((char*)p_stGetSetParam + 0xC) = E_vt_Integer;
     return 1;
@@ -3522,7 +3521,6 @@ unsigned char fn_ucSetFieldSystemDate(void)
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 430–432 */
 unsigned char fn_ucGetFieldSystemTime(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
-    (void)p_stContext;
     *(int*)((char*)p_stGetSetParam + 0x0) = 0;
     *(tdeVariableType_*)((char*)p_stGetSetParam + 0xC) = E_vt_Integer;
     return 1;

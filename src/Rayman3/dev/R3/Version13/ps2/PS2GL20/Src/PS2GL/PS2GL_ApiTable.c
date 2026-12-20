@@ -423,7 +423,7 @@ struct tagPS2glApiTable {
 };
 
 tagPS2glApiTable g_PS2glApiTableImp;
-tagPS2glApiTable* g_pPS2glApiTable;
+tagPS2glApiTable* g_pPS2glApiTable = &g_PS2glApiTableImp;
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

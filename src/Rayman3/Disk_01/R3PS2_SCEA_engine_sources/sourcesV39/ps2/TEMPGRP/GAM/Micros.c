@@ -1007,16 +1007,16 @@ struct LST2_tdstAnchorTotdxHandleToFamilyListDyn {
     int lNumberOfElementsDyn; /* +0x8 */
 };
 
-int g_lSoundObjectTypeAnim;
-int g_lSoundObjectTypeVoice;
-int g_lSoundObjectTypeMenu;
-int g_lSoundObjectTypeMusic;
-int g_lSoundObjectTypeAmbiance;
-int g_lSoundVolumeLineVoices;
-int g_lSoundVolumeLineSound;
-int g_lSoundVolumeLineMusic;
-int g_lSoundVolumeLineAmbiance;
-int g_lSoundVolumeLineMenu;
+int g_lSoundObjectTypeAnim = -1;
+int g_lSoundObjectTypeVoice = -1;
+int g_lSoundObjectTypeMenu = -1;
+int g_lSoundObjectTypeMusic = -1;
+int g_lSoundObjectTypeAmbiance = -1;
+int g_lSoundVolumeLineVoices = -1;
+int g_lSoundVolumeLineSound = -1;
+int g_lSoundVolumeLineMusic = -1;
+int g_lSoundVolumeLineAmbiance = -1;
+int g_lSoundVolumeLineMenu = -1;
 int ga_pstBlockEventSlotMemory[10];
 
 /* Callbacks used by the sound-type tables of GAM_fn_bInitSoundTypes. */

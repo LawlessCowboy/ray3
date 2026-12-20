@@ -119,9 +119,9 @@ struct GLI_tdstCamera_ {
 };
 
 float GEO_g_xZFar;
-float GEO_g_xZFarTransparencyZone;
-float GEO_g_xOoZFarTransparencyZone;
-float GEO_g_xZFarTransparencyLevel;
+float GEO_g_xZFarTransparencyZone = 10.0f;
+float GEO_g_xOoZFarTransparencyZone = 0.1f;
+float GEO_g_xZFarTransparencyLevel = 1.0f;
 MTH3D_tdstVector_ gs_stCameraPosInGlobal;
 static MTH3D_tdstVector_ gs_stGlobalNormPlaneNear;
 static MTH3D_tdstVector_ gs_stGlobalNormPlaneDown;

@@ -52,7 +52,7 @@ struct tdstGliCaps_ {
     float fRefreshRate; /* +0x38 */
 };
 
-int g_lTextureMode;
+int g_lTextureMode = 6;
 GLI_tdstTexture_ gst_Texture;
 unsigned int GLI_g_ExternalTextureHeader;
 unsigned char GLI_g_GlobalBpp;

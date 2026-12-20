@@ -66,13 +66,13 @@ union GLI_tdstSinEffectAmp_ {
     MTH3D_tdstVector_ v;
 };
 
-static int GLI_gsWaterPlaneRefraction;
-static int GLI_gsWaterPlaneDepthSizeOf2DMove;
-static int GLI_gsWaterPlaneDepthStartOf2DMove;
-int GLI_gsfWaterPlaneFogStart;
-GLI_tdstFloatInt_ g_xSinusSizeMulx;
-GLI_tdstFloatInt_ g_xSinusSizeMuly;
-GLI_tdstFloatInt_ g_xSinusSizeMulz;
+static int GLI_gsWaterPlaneRefraction = 0x3F19999A;
+static int GLI_gsWaterPlaneDepthSizeOf2DMove = 0x40000000;
+static int GLI_gsWaterPlaneDepthStartOf2DMove = 0xBF800000;
+int GLI_gsfWaterPlaneFogStart = 0x40000000;
+GLI_tdstFloatInt_ g_xSinusSizeMulx = { 1.0f };
+GLI_tdstFloatInt_ g_xSinusSizeMuly = { 1.0f };
+GLI_tdstFloatInt_ g_xSinusSizeMulz = { 1.0f };
 float gs_xFactor;
 float a3_lSinRLIAmp[3];
 float a3_lSinRLIBase[3];
@@ -168,7 +168,7 @@ void GLI_vWaterplaneDisable2DSinus(void)
 void GLI_vInitWaterplaneModule(void)
 {
     int lCounter;
-    static unsigned char lIsAlreadyInit;
+    static unsigned char lIsAlreadyInit = 1;
     /* The retail code loads the powf() constants left to right, so the
      * arguments are passed through named locals to keep that order. */
     float xPowBase;

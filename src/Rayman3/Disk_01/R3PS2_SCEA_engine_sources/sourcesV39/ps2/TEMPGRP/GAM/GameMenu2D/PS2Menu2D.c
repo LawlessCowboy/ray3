@@ -375,7 +375,7 @@ void InitPS2Menu2DTextures(void)
         {
             g_MenuTextureCache[i].pDataAddress = (int)(EndOfDMAList1 - 0x40410);
             g_MenuTextureCache[i].MaxSize = 0x40410;
-            ((unsigned int*)(EndOfDMAList1 - 0x40410))[-4] = 0xF0F1F2F3;
+            *((unsigned int*)(EndOfDMAList1 - 0x40410) - 4) = 0xF0F1F2F3;
             EndOfDMAList1 -= 0x40420;
         }
         else

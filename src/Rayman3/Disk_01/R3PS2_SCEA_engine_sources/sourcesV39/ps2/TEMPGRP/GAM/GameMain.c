@@ -125,9 +125,15 @@ struct AI_tdstMind_ {
     unsigned char bDoingIntel; /* +0x10 */
 };
 
+typedef struct LST2_tdstAnchorToALW_tdxHandleToModelListDyn {
+    struct tdstAlwaysModelList_* hFirstElementDyn; /* +0x0 */
+    struct tdstAlwaysModelList_* hLastElementDyn; /* +0x4 */
+    int lNumberOfElementsDyn; /* +0x8 */
+} LST2_tdstAnchorToALW_tdxHandleToModelListDyn;
+
 struct tdstAlways_ {
     unsigned int ulMaxNumberOfAlways; /* +0x0 */
-    /* aggregate */ int ALW_h_LstAlwaysModel; /* +0x4 */
+    LST2_tdstAnchorToALW_tdxHandleToModelListDyn ALW_h_LstAlwaysModel; /* +0x4 */
     int d_stAlwaysSuperObject; /* +0x10 */
     int d_stAlwaysEngineObjectInit; /* +0x14 */
     int d_hAlwaysGenerator; /* +0x18 */
@@ -496,10 +502,124 @@ struct tdstEngineStructure_ {
     char cCameraMode; /* +0x1b76 */
 };
 
-/* array */ int g_a_stStructureHandleFunction[12];
+typedef enum tdeObjectTreeInit_ {
+    OTI_WhenGameStart = 0,
+    OTI_MapLoaded = 1,
+    OTI_ReinitTheMap = 2,
+    OTI_LoadSavedGame = 3,
+    OTI_PlayerDead = 4,
+    OTI_WhenGoOutOfZone = 4,
+    OTI_Always = 4,
+    OTI_AlwaysCreated = 5,
+} tdeObjectTreeInit_;
+
+typedef struct tdstStructureHandleFunction_ {
+    void (*p_fn_vCopyCloneMSFunction)(tdstEngineObject_*, tdstEngineObject_*); /* +0x0 */
+    unsigned int (*p_fn_ulSizeOfFunction)(void); /* +0x4 */
+    void (*p_fn_vAllocFunction)(tdstEngineObject_*); /* +0x8 */
+    void (*p_fn_vFreeFunction)(tdstEngineObject_*); /* +0xc */
+    void (*p_fn_vInitFunction)(tdstEngineObject_*, tdeObjectTreeInit_); /* +0x10 */
+    void (*p_fn_vDesinitFunction)(tdstEngineObject_*, tdeObjectTreeInit_); /* +0x14 */
+} tdstStructureHandleFunction_;
+
+void fn_v3dDataCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ul3dDataSizeOf(void);
+void fn_v3dDataAlloc(tdstEngineObject_* p_stObject);
+void fn_v3dDataFree(tdstEngineObject_* p_stObject);
+void fn_v3dDataInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_v3dDataDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vStdGameCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ulStdGameSizeOf(void);
+void fn_vStdGameAlloc(tdstEngineObject_* p_stObject);
+void fn_vStdGameFree(tdstEngineObject_* p_stObject);
+void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vStdGameDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vDynamCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ulDynamSizeOf(void);
+void fn_vDynamAlloc(tdstEngineObject_* p_stObject);
+void fn_vDynamFree(tdstEngineObject_* p_stObject);
+void fn_vDynamInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vDynamDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vBrainCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ulBrainSizeOf(void);
+void fn_vBrainAlloc(tdstEngineObject_* p_stObject);
+void fn_vBrainFree(tdstEngineObject_* p_stObject);
+void fn_vBrainInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vBrainDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void CAM_fn_vCineinfoCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int CAM_fn_ulCineinfoSizeOf(void);
+void CAM_fn_vCineinfoAlloc(tdstEngineObject_* p_stObject);
+void CAM_fn_vCineinfoFree(tdstEngineObject_* p_stObject);
+void CAM_fn_vCineinfoInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void CAM_fn_vCineinfoDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vCollSetCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ulCollSetSizeOf(void);
+void fn_vCollSetAlloc(tdstEngineObject_* p_stObject);
+void fn_vCollSetFree(tdstEngineObject_* p_stObject);
+void fn_vCollSetInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vCollSetDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vMSWayCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ulMSWaySizeOf(void);
+void fn_vMSWayAlloc(tdstEngineObject_* p_stObject);
+void fn_vMSWayFree(tdstEngineObject_* p_stObject);
+void fn_vMSWayInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vMSWayDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vLightCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ulLightSizeOf(void);
+void fn_vLightAlloc(tdstEngineObject_* p_stObject);
+void fn_vLightFree(tdstEngineObject_* p_stObject);
+void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vLightDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vSectInfoCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ulSectInfoSizeOf(void);
+void fn_vSectInfoAlloc(tdstEngineObject_* p_stObject);
+void fn_vSectInfoFree(tdstEngineObject_* p_stObject);
+void fn_vSectInfoInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vSectInfoDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vMicroCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ulMicroSizeOf(void);
+void fn_vMicroAlloc(tdstEngineObject_* p_stObject);
+void fn_vMicroFree(tdstEngineObject_* p_stObject);
+void fn_vMicroInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vMicroDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vMSSoundCopyClone(tdstEngineObject_* p_stObjectDest, tdstEngineObject_* p_stObjectSrc);
+unsigned int fn_ulMSSoundSizeOf(void);
+void fn_vMSSoundAlloc(tdstEngineObject_* p_stObject);
+void fn_vMSSoundFree(tdstEngineObject_* p_stObject);
+void fn_vMSSoundInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+void fn_vMSSoundDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit);
+
+/* Rayman 2 Objects.h layout (D_GameGlobals): one row per engine-object part. */
+tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12] =
+{
+    /* h_3dData */
+    { fn_v3dDataCopyClone, fn_ul3dDataSizeOf, fn_v3dDataAlloc, fn_v3dDataFree, fn_v3dDataInit, fn_v3dDataDesinit },
+    /* h_StandardGame */
+    { fn_vStdGameCopyClone, fn_ulStdGameSizeOf, fn_vStdGameAlloc, fn_vStdGameFree, fn_vStdGameInit, fn_vStdGameDesinit },
+    /* h_Dynamics */
+    { fn_vDynamCopyClone, fn_ulDynamSizeOf, fn_vDynamAlloc, fn_vDynamFree, fn_vDynamInit, fn_vDynamDesinit },
+    /* h_Brain */
+    { fn_vBrainCopyClone, fn_ulBrainSizeOf, fn_vBrainAlloc, fn_vBrainFree, fn_vBrainInit, fn_vBrainDesinit },
+    /* h_Cineinfo */
+    { CAM_fn_vCineinfoCopyClone, CAM_fn_ulCineinfoSizeOf, CAM_fn_vCineinfoAlloc, CAM_fn_vCineinfoFree, CAM_fn_vCineinfoInit, CAM_fn_vCineinfoDesinit },
+    /* h_CollSet */
+    { fn_vCollSetCopyClone, fn_ulCollSetSizeOf, fn_vCollSetAlloc, fn_vCollSetFree, fn_vCollSetInit, fn_vCollSetDesinit },
+    /* h_MSWay */
+    { fn_vMSWayCopyClone, fn_ulMSWaySizeOf, fn_vMSWayAlloc, fn_vMSWayFree, fn_vMSWayInit, fn_vMSWayDesinit },
+    /* h_Light */
+    { fn_vLightCopyClone, fn_ulLightSizeOf, fn_vLightAlloc, fn_vLightFree, fn_vLightInit, fn_vLightDesinit },
+    /* h_SectInfo */
+    { fn_vSectInfoCopyClone, fn_ulSectInfoSizeOf, fn_vSectInfoAlloc, fn_vSectInfoFree, fn_vSectInfoInit, fn_vSectInfoDesinit },
+    /* h_Micro */
+    { fn_vMicroCopyClone, fn_ulMicroSizeOf, fn_vMicroAlloc, fn_vMicroFree, fn_vMicroInit, fn_vMicroDesinit },
+    /* h_MSSound */
+    { fn_vMSSoundCopyClone, fn_ulMSSoundSizeOf, fn_vMSSoundAlloc, fn_vMSSoundFree, fn_vMSSoundInit, fn_vMSSoundDesinit },
+    /* end marker checked by fn_vVerifySomeProgramVariables */
+    { (void*)1, (void*)2, (void*)3, (void*)4, (void*)5, (void*)6 }
+};
 unsigned char g_ucGameModuleId;
 unsigned int g_SCR_a9MemTable[9];
-tdstAlways_ g_stAlways;
+tdstAlways_ g_stAlways = { 0 };
 short hDevice;
 /* aggregate */ int g_stDisplayVignetteDuringPlaying;
 char g_cChooseLevel;

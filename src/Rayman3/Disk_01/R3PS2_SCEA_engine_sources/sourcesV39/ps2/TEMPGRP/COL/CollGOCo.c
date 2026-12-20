@@ -277,8 +277,9 @@ struct anon_0 {
     int Ind; /* +0x18 */
 };
 
-COL_tdstCollisionCase_* COL_g_stCollisionCaseReal;
-int COL_g_lNbElementsInTable;
+extern COL_tdstCollisionCase_ COL_g_stCollisionCase[75];
+COL_tdstCollisionCase_* COL_g_stCollisionCaseReal = COL_g_stCollisionCase;
+int COL_g_lNbElementsInTable = 75;
 int g_NbCollidedEdges;
 COL_tdstGVForCollision_* g_pstGV;
 anon_0 g_aCollidedEdges[50];

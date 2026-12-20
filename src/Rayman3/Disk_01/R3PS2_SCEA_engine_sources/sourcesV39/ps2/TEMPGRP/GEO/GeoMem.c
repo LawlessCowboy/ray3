@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-unsigned char g_ucGEOModuleId;
+unsigned char g_ucGEOModuleId = 0xFF;
 
 /* Partial layouts: only the members used here are named. */
 typedef struct GEOMEM_tdstTransformation_ {

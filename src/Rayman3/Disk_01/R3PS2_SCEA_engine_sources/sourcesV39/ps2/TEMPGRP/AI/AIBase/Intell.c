@@ -120,7 +120,6 @@ unsigned char g_ucAIModuleId;
 unsigned char ucIsInSchedule;
 unsigned char g_ucIsInMacro;
 int g_p_stTreeMacro;
-tdstTypeEntry_ a_stTypeTable[44];
 unsigned char ucProcedureActionReturn;
 unsigned char bSomethingDone;
 unsigned char g_ucNRule;
@@ -188,6 +187,62 @@ tdstNodeInterpret_* fn_p_stEvalField(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
 tdstNodeInterpret_* fn_p_stEvalModelRef(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
 tdstNodeInterpret_* fn_p_stEvalColor(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
 tdstNodeInterpret_* fn_p_stEvalMacro(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
+tdstNodeInterpret_* fn_p_stEvalKeyWord(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
+tdstNodeInterpret_* fn_p_stEvalCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
+tdstNodeInterpret_* fn_p_stEvalOperator(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
+tdstNodeInterpret_* fn_p_stEvalDsgVarRef(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
+
+/* Indexed by the node type (tdeTypeInterpret, DefType.h order).  The debug
+ * gives fn_p_stEvalNULL and fn_p_stEvalCineRef a two-argument signature, so
+ * they are cast to the entry type. */
+typedef tdstNodeInterpret_* (*tdp_fn_p_stEvalTypePtr)(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+tdstTypeEntry_ a_stTypeTable[44] =
+{
+    { fn_p_stEvalKeyWord },
+    { fn_p_stEvalCondition },
+    { fn_p_stEvalOperator },
+    { fn_p_stEvalFunction },
+    { fn_p_stEvalProcedure },
+    { fn_p_stEvalMetaAction },
+    { fn_p_stEvalBeginMacro },
+    { fn_p_stEvalEndMacro },
+    { fn_p_stEvalEndOfTree },
+    { fn_p_stEvalField },
+    { fn_p_stEvalDsgVarRef },
+    { fn_p_stEvalDsgVarRef },
+    { fn_p_stEvalConstant },
+    { fn_p_stEvalReal },
+    { fn_p_stEvalButton },
+    { fn_p_stEvalConstantVector },
+    { fn_p_stEvalVector },
+    { fn_p_stEvalMask },
+    { fn_p_stEvalModuleRef },
+    { fn_p_stEvalDsgVarId },
+    { fn_p_stEvalString },
+    { fn_p_stEvalLipsSynchroRef },
+    { fn_p_stEvalFamilyRef },
+    { fn_p_stEvalPersoRef },
+    { fn_p_stEvalActionRef },
+    { fn_p_stEvalSuperObjectRef },
+    { fn_p_stEvalSOLinksRef },
+    { fn_p_stEvalWayPointRef },
+    { fn_p_stEvalTextRef },
+    { fn_p_stEvalComportRef },
+    { fn_p_stEvalModuleRef },
+    { fn_p_stEvalSoundEventRef },
+    { fn_p_stEvalObjectTableRef },
+    { fn_p_stEvalGameMaterialRef },
+    { fn_p_stEvalVisualMaterialRef },
+    { fn_p_stEvalParticleGenerator },
+    { fn_p_stEvalColor },
+    { fn_p_stEvalModelRef },
+    { fn_p_stEvalLight },
+    { fn_p_stEvalCaps },
+    { fn_p_stEvalGraph },
+    { fn_p_stEvalMacro },
+    { (tdp_fn_p_stEvalTypePtr)fn_p_stEvalNULL },
+    { (tdp_fn_p_stEvalTypePtr)fn_p_stEvalCineRef },
+};
 
 unsigned char fn_ucIsRuleInActionTable(tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule);
 tdstNodeInterpret_* fn_p_stGetTableAction(tdstIntelligence_* p_stIntelligence, unsigned char ucNEntry);
@@ -556,7 +611,6 @@ tdstNodeInterpret_* fn_p_stEvalGraph(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
 
 tdstNodeInterpret_* fn_p_stEvalNULL(void* p_stContext, tdstNodeInterpret_* p_stTree)
 {
-    (void)p_stContext;
     p_stTree = (tdstNodeInterpret_*)((char*)p_stTree + 8);
     return p_stTree;
 }
@@ -838,7 +892,6 @@ unsigned char fn_bIntelligenceEngine(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
 
 tdstNodeInterpret_* fn_p_stEvalCineRef(void* p_stContext, tdstNodeInterpret_* p_stTree)
 {
-    (void)p_stContext;
     p_stTree = (tdstNodeInterpret_*)((char*)p_stTree + 8);
     return p_stTree;
 }

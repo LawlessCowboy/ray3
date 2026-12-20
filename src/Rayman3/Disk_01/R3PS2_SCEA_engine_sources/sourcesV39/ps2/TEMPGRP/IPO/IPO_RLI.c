@@ -1025,7 +1025,7 @@ ISI_tdstColor_* ISI_fn_dGetVertexRLI(void*);
 short ISI_fn_xGetNbVertexRLILOD(void*, short);
 int ISI_fn_dGetVertexRLILODLightMapU(void*, short);
 unsigned char IPO_g_ucNumberOfRLITables;
-char IPO_g_cBlockingTransitions;
+char IPO_g_cBlockingTransitions = 1;
 char IPO_g_cChangeMode;
 unsigned int IPO_g_ulCurrentTransitionID;
 char IPO_g_cTransitionInProgress;
@@ -1042,7 +1042,7 @@ unsigned char IPO_g_ucRadiosityIndexToAdd;
 float IPO_g_fAddWantedRatio;
 char* IPO_g_a_szAdditionnalRLITables[10];
 int strcasecmp(const char*, const char*);
-ISI_tdstColor_ IPO_g_tdstBlack;
+ISI_tdstColor_ IPO_g_tdstBlack = { 0, 0, 0, 0 };
 HIE_tdstSuperObject_* gp_stActualWorld;
 tdstEngineStructure_ g_stEngineStructure;
 

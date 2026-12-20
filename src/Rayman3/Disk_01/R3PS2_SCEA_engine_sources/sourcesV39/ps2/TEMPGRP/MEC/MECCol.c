@@ -953,7 +953,7 @@ struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn {
 DNM_stMecObstacle* g_a_stObstacle;
 float g_xZWater;
 int lZWaterValidity;
-unsigned char MEC_bSoftActorCollision;
+unsigned char MEC_bSoftActorCollision = 1;
 int g_NbTrameSinceLastCanFall;
 MTH3D_tdstVector_ g_stPersoMoveForCollision;
 DNM_stMecReport g_stReport;

@@ -1516,7 +1516,7 @@ struct tdstStructureHandleFunction_ {
     void (*p_fn_vDesinitFunction)(tdstEngineObject_*, tdeObjectTreeInit_); /* +0x14 */
 };
 
-static int g_swAlwaysNumber;
+static int g_swAlwaysNumber = -1;
 tdstAlways_ g_stAlways;
 unsigned char g_ucGameModuleId;
 int g_lSoundObjectTypeAnim;

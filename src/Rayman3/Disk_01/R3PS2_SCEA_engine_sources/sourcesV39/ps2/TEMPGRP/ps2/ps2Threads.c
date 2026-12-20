@@ -40,14 +40,14 @@ struct SemaParam {
 };
 
 int g_iThreadDebugOutput;
-int MTid;
-int ETid;
-int LTid;
-int TOnSid;
-int TOffSid;
-int DisplaySid;
-int LoadSuspendSid;
-int ContextSaveSid;
+int MTid = -1;
+int ETid = -1;
+int LTid = -1;
+int TOnSid = -1;
+int TOffSid = -1;
+int DisplaySid = -1;
+int LoadSuspendSid = -1;
+int ContextSaveSid = -1;
 _stCriticalSection stGL_CS;
 unsigned char LTStack[131072];
 unsigned char ETStack[131072];

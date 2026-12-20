@@ -8,8 +8,8 @@
 extern unsigned char g_bDoTransition;
 
 unsigned int g_DEMO_u32ActiveBuffer;
-unsigned int g_DEMO_u32StreamFileHandle;
-unsigned int g_DEMO_u32StreamRequestHandle;
+unsigned int g_DEMO_u32StreamFileHandle = 0xFFFFFFFF;
+unsigned int g_DEMO_u32StreamRequestHandle = 0xFFFFFFFF;
 unsigned int g_DEMO_u32StreamFileOffset;
 char g_DEMO_aEventBuffer[2][131072];
 unsigned int g_DEMO_u32PlayMode;

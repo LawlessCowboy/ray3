@@ -4669,7 +4669,7 @@ tdstNodeInterpret_* fn_p_stCreditsManagementFunctions(HIE_tdstSuperObject_* p_Su
         {
             for (i = 0; i < NbNames - 10; i++)
             {
-                if (buffer[i] == '\\' && atoi(((char*)(int)buffer + (i + 1))) == header)
+                if (buffer[i] == '\\' && atoi(buffer + (i + 1)) == header)
                 {
                     g_CreditsVariables[header] = atoi((char*)((unsigned int)buffer + (unsigned int)(i + 3)));
                     header++;

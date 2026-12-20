@@ -244,7 +244,7 @@ size_t strlen(const char* s);
 
 static void fn_vDrawSelectedText(float X, float Y, char* szText);
 static void fn_vDrawAreYouSureFrame(float fHalfWidth, float fRight, float fBottom);
-static void fn_vDrawArrowSprite(float X, float Y, float xUMin, float xUMax, float xVMin, float xVMax);
+static void fn_vDrawArrowSprite(float X, int Y, float xUMin, float xUMax, float xVMin, float xVMax);
 
 static inline void fn_vDrawUnselectedText(char* szText, float X, float Y)
 {
@@ -2565,9 +2565,9 @@ static inline void fn_vDrawSelectedText(float X, float Y, char* szText)
     TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, X, Y, 0.0f, 0xFFFFDA00);
 }
 
-static inline void fn_vDrawArrowSprite(float X, float Y, float xUMin, float xUMax, float xVMin, float xVMax)
+static inline void fn_vDrawArrowSprite(float X, int Y, float xUMin, float xUMax, float xVMin, float xVMax)
 {
-    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, X, Y, 5.0f + X, 4.0f + Y, xUMin, xUMax, xVMin, xVMax, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, X, Y, X + 5.0f, Y + 4.0f, xUMin, xUMax, xVMin, xVMax, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 
 static inline void fn_vDrawHelpPage(void)

@@ -12,7 +12,7 @@ struct tdstVideoQuality_ {
     unsigned char ucTransfertQuality; /* +0x0 */
 };
 
-static float gs_fVideoVolume;
+static float gs_fVideoVolume = 1.0f;
 tdstVideoQuality_ g_stVideoQuality;
 VID_tdstGeneral_ VID_g_stGeneralVideos;
 

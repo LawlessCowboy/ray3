@@ -1109,11 +1109,15 @@ struct anon_16 {
     unsigned int rbmsk; /* +0x10 */
 };
 
-unsigned int uiMaxVifDmaBufLength;
-int PS2glAllocator;
-void* (*PS2glAllocator64)(unsigned int);
-int PS2glLiberator;
-int PS2glReallocator;
+void* malloc(size_t size);
+void free(void* ptr);
+void* realloc(void* ptr, size_t size);
+
+unsigned int uiMaxVifDmaBufLength = 0x10000;
+void* (*PS2glAllocator)(unsigned int) = malloc;
+void* (*PS2glAllocator64)(unsigned int) = malloc;
+void (*PS2glLiberator)(void*) = free;
+void* (*PS2glReallocator)(void*, unsigned int) = realloc;
 volatile int g_FIELD;
 volatile int g_waiting;
 int PS2GL_thingsToDoWhenYoureDead;

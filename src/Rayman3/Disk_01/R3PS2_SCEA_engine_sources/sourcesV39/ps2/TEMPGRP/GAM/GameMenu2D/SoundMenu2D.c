@@ -14,8 +14,12 @@ union _SND_tduRefEvt {
 };
 
 unsigned int g_uiInitialised;
-unsigned int g_aSoundEventID[11];
-int g_aSoundEvent[11];
+unsigned int g_aSoundEventID[11] = {
+    0x0064000F, 0x0064000E, 0x00640010, 0x0064000D, 0x00640011,
+    0x00550000, 0x00550000, 0x00550000, 0xFFFFFFFF, 0xFFFFFFFF,
+    0x0064000A
+};
+int g_aSoundEvent[11] = { 0 };
 int g_lSoundObjectTypeMenu;
 int g_lSoundObjectTypeAnim;
 int g_lSoundObjectTypeMusic;

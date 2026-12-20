@@ -81,7 +81,16 @@ struct IPT_tdstInput_ {
 };
 
 ISI_tdstColor_ IPO_g_tdstBlack;
-float IPT_g_fNormCorrectionTable[46];
+float IPT_g_fNormCorrectionTable[46] = {
+    1.000000f, 1.000247f, 1.000987f, 1.002220f, 1.003943f, 1.006154f,
+    1.008850f, 1.012026f, 1.015680f, 1.019804f, 1.024394f, 1.029443f,
+    1.034945f, 1.040892f, 1.047277f, 1.054093f, 1.061329f, 1.068979f,
+    1.077033f, 1.085482f, 1.094318f, 1.103530f, 1.113109f, 1.123047f,
+    1.133333f, 1.143959f, 1.154914f, 1.166190f, 1.177778f, 1.189667f,
+    1.201850f, 1.214318f, 1.227061f, 1.240072f, 1.253341f, 1.266862f,
+    1.280625f, 1.294623f, 1.308849f, 1.323296f, 1.337955f, 1.352821f,
+    1.367886f, 1.383144f, 1.398588f, 1.414214f,
+};
 unsigned int IPT_g_ulSequenceAnalyseNumber;
 int IPT_g_hNextParameter;
 int g_h_ActualEntryInput;

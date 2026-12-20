@@ -270,7 +270,7 @@ struct CExtraEventActor {
     unsigned char mbWaitForKill; /* +0x48 */
     unsigned char mbAllSoundPaused; /* +0x49 */
     CResObjParams m_oResObjParams; /* +0x4c */
-    static int ss32RefreshChannelCount[8];
+    static int ss32RefreshChannelCount[5];
     static int ss32CurrentRefreshChannel;
     static void operator delete(void* pv) { usnd_free(pv); }
     static void* operator new(unsigned int uiSize) { return usnd_malloc(uiSize); }
@@ -733,8 +733,9 @@ struct PostponedPlay {
     static unsigned char fs_bIsSoundPlaying(usnd::CResData* po_ResData, CExtraEventActor* pEActor);
 };
 
-unsigned int g_uiLastSwitchValue;
-unsigned int g_uiNextSwitchValue;
+unsigned int g_uiLastSwitchValue = 0xFFFFFFFF;
+unsigned int g_uiNextSwitchValue = 0xFFFFFFFF;
+int CExtraEventActor::ss32RefreshChannelCount[5] = { 0, 0, 0, 0, 0 };
 int SND_g_iNbMusicMarkerSlots;
 stMusicMarkerSlot* SND_g_a_tdstMusicMarkerSlots;
 

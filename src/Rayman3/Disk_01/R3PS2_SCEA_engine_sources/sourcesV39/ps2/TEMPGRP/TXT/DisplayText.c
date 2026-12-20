@@ -3752,16 +3752,16 @@ struct tdstCineinfo_ {
     unsigned char bLightComputation; /* +0x256 */
 };
 
-unsigned char TXT_g_EndCode[2];
-float TXT_g_CurrentHeightRatio;
-float TXT_g_CurrentWidthRatio;
+unsigned char TXT_g_EndCode[2] = ":";
+float TXT_g_CurrentHeightRatio = 1.0f;
+float TXT_g_CurrentWidthRatio = 1.0f;
 int TXT_g_GettingExtents;
-float g_fInterLetterRatio;
+float g_fInterLetterRatio = 1.0f;
 float g_fOOTexWidth;
 float g_fOOTexHeight;
 int g_hMaterialForText;
 int TXT_g_WeirdThing;
-static int TXT_bFirstAlert;
+static int TXT_bFirstAlert = 1;
 float TXT_Time;
 unsigned char g_ucPreviousChar;
 GEO_tdstColor_ g_stCurrentColor;

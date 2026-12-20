@@ -45,6 +45,8 @@ struct Jingle {
     static void fs_vAddJingle(int, int, int, int);
 };
 
+float Jingle::ms_fVolReduction = 0.5f;
+
 extern "C" int SND_fn_s32GetSoundHandleState(int s32_ObjectId, int s32_TypeId, int s32_HandleId);
 extern "C" void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
 

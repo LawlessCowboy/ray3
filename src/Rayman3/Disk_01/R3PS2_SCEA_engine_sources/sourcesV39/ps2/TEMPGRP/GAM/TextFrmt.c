@@ -1006,9 +1006,9 @@ struct DNM_stDynamics {
     DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock; /* +0x200 */
 };
 
-static unsigned int gs_hRandomHandleForTFMT;
+static unsigned int gs_hRandomHandleForTFMT = (unsigned int)-1;
 int OffsetObjectTable;
-tdstDefaultValuesForCharacter_ g_stDefaultValuesForCharacter;
+tdstDefaultValuesForCharacter_ g_stDefaultValuesForCharacter = { 0.0f, 2.0f, 0.0f };
 unsigned int TFMT_ga_ulNbScale;
 float TFMT_ga_fLetterScale[50];
 float TFMT_ga_fLetterSpacing[256];

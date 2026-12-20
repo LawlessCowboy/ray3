@@ -2437,7 +2437,7 @@ unsigned int TotalVertexArraySizeWithoutStrips;
 unsigned int TotalVertexArraySizeWithStrips;
 static unsigned int LastVal2;
 static unsigned int LastVal1;
-int GLI_g_CurrentSkinIndex;
+int GLI_g_CurrentSkinIndex = -1;
 int GLI_g_CurrentSkinMaterial;
 C_CharacterSdl* GLIPS2_vDummySDL;
 unsigned int DelayedFreesInit;
@@ -2448,7 +2448,12 @@ unsigned int GLI_G_NumberOfInstancesToDisplay;
 unsigned int GLI_G_NextStartForThisViewport;
 unsigned int GLI_g_NbVAToUpdate;
 GLI_tdstVAToUpdate_ GLI_VAToUpdate[500];
-float GLI_g_DummyNonIDMatrix[4][4];
+float GLI_g_DummyNonIDMatrix[4][4] = {
+    { 2.0f, 2.0f, 3.0f, 0.0f },
+    { 2.0f, 2.0f, 3.0f, 0.0f },
+    { 2.0f, 2.0f, 3.0f, 0.0f },
+    { 2.0f, 2.0f, 3.0f, 1.0f }
+};
 int Global_pCurrentActor;
 int globale;
 unsigned int GLI_g_LastSDLCreationTime;
@@ -2469,7 +2474,7 @@ _UnoptimizedTransparentCharacters_ GLI_g_UnOptCharList[500];
 unsigned int GLI_g_NbUnOptChars;
 _Sinus_Copy_ GLI_G_SINUS_COPIES[500];
 unsigned int GLI_G_NB_SINUS_COPIES;
-float GlobalMul;
+float GlobalMul = 1.0f;
 unsigned int GLI_g_CurrentNbCheapSDLsForViewport;
 unsigned int GLI_g_CurrentNbCheapSDLs;
 unsigned int GLI_G_iNbSdlsInThisFrame;

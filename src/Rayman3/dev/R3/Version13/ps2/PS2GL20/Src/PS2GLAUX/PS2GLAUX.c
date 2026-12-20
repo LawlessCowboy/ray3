@@ -1207,9 +1207,9 @@ struct anon_45 {
     void (*KeyFunc)(void); /* +0x8 */
 };
 
-static unsigned int g_eDisplayMode;
-static int g_iScreenWidth;
-static int g_iScreenHeight;
+static unsigned int g_eDisplayMode = 0x32;
+static int g_iScreenWidth = 0x280;
+static int g_iScreenHeight = 0x1C0;
 static int g_iSuperWidth;
 static int g_iSuperHeight;
 static int g_iSecondBufferHeight;

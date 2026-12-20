@@ -2301,7 +2301,7 @@ float FlagsPosition[20];
 int GLI_g_CurrentLanguageSelectedFromFlags;
 static int ax_iFlagsToLanguageMapping[5];
 float Slips_Positions[5][4];
-float BAR_POS[4];
+float BAR_POS[4] = { 30.0f, 70.0f, 70.0f, 72.0f };
 unsigned int GLI_g_lCurrentVersion;
 int g_pcFixTimeStamp;
 tagGScontext g_gsContext;

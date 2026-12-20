@@ -2377,7 +2377,7 @@ struct tagGLcontext {
     unsigned char VU1Package[10000]; /* +0x6ca0 */
 };
 
-unsigned int GLI_g_ProjMatrixHasChanged;
+unsigned int GLI_g_ProjMatrixHasChanged = 1;
 int GLI_g_HasLightMap;
 unsigned int GLI_g_CurrentStage;
 int GLI_g_LastSuperObj;
@@ -2385,7 +2385,7 @@ int GLI_g_bWideScreenMode;
 int g_LevelJeff;
 int g_bDrawingBlackFrame;
 int g_bUseAGOLights;
-float GlobalAlphaVal;
+float GlobalAlphaVal = 1.0f;
 unsigned int GLI_g_UseExternalVertexArray;
 int GLI_g_DrawingSpriteGenerator;
 int g_p_stRawRLIsForThisObject;
@@ -2393,16 +2393,21 @@ unsigned int GLI_g_ProjectionMode;
 unsigned int GLI_g_NumberOfShadowVolumes;
 unsigned int GLI_g_GlobalShadowNextPointSavedMax;
 unsigned int MustStopToSeeStencil;
-float g_LeftHandedIdentityMatrix[16];
+float g_LeftHandedIdentityMatrix[16] = {
+    -1.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 1.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, -1.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 1.0f
+};
 unsigned int NbTrianglesToDisplay;
 unsigned char ValMinus;
 unsigned char ValPlus;
-int bDrawShadow;
+int bDrawShadow = 1;
 unsigned int GLI_g_TextureMatrixIsIdentity;
 unsigned int GLI_g_NbSpriteGensMax;
-float GLI_g_SpriteGenNorme;
-float GLI_g_fCurrentCameraRatio;
-float GLI_g_fCurrentCameraxAngle;
+float GLI_g_SpriteGenNorme = 1000.0f;
+float GLI_g_fCurrentCameraRatio = 4.0f / 3.0f;
+float GLI_g_fCurrentCameraxAngle = 45.0f;
 unsigned int GLI_g_ListOfDMADL_Current;
 int BDisplayRay;
 int g_b_IsRaining;

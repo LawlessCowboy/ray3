@@ -980,7 +980,7 @@ struct GEO_tdstEdge_ {
 
 int g_lCallCounter;
 unsigned char g_bHighSpeed;
-int NoTest;
+int NoTest = 1;
 int MEC_g_lCountObstacleForWallManagementForCorners;
 float MEC_g_xRateForWallManagementForCorners;
 MTH3D_tdstVector_ MEC_g_stTmpMov;

@@ -269,7 +269,65 @@ unsigned int IPT_g_ulPadAndJoyButtonFlag[16] =
     0x00001000, 0x00002000, 0x00004000, 0x00008000
 };
 IPT_tdstScriptValue_ IPT_g_hScriptKeyWordValue[27];
-int IPT_p_fn_bIsKeyWordValid[28];
+unsigned char IPT_fn_bIsKeyWordValid_And(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_Or(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_Not(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_ActionJustValidated(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_ActionJustInvalidated(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_ActionValidated(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_ActionInvalidated(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_PadJustReleased(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_PadPressed(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_PadReleased(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickPressed(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickReleased(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickOrPadPressed(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_JoystickOrPadReleased(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_Sequence(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdstKeyWordElement_* hKeyWordElement);
+unsigned char IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdstKeyWordElement_* hKeyWordElement);
+
+/* Indexed by keyword id; be careful about the order of the function pointers. */
+unsigned char (*IPT_p_fn_bIsKeyWordValid[28])(IPT_tdstKeyWordElement_*) =
+{
+    NULL,
+    IPT_fn_bIsKeyWordValid_And,
+    IPT_fn_bIsKeyWordValid_Or,
+    IPT_fn_bIsKeyWordValid_Not,
+    IPT_fn_bIsKeyWordValid_ActionJustValidated,
+    IPT_fn_bIsKeyWordValid_ActionJustInvalidated,
+    IPT_fn_bIsKeyWordValid_ActionValidated,
+    IPT_fn_bIsKeyWordValid_ActionInvalidated,
+    IPT_fn_bIsKeyWordValid_PadJustPressed,
+    IPT_fn_bIsKeyWordValid_PadJustReleased,
+    IPT_fn_bIsKeyWordValid_PadPressed,
+    IPT_fn_bIsKeyWordValid_PadReleased,
+    IPT_fn_bIsKeyWordValid_JoystickAxeValue,
+    IPT_fn_bIsKeyWordValid_JoystickAngularValue,
+    IPT_fn_bIsKeyWordValid_JoystickTrueNormValue,
+    IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue,
+    IPT_fn_bIsKeyWordValid_JoystickJustPressed,
+    IPT_fn_bIsKeyWordValid_JoystickJustReleased,
+    IPT_fn_bIsKeyWordValid_JoystickPressed,
+    IPT_fn_bIsKeyWordValid_JoystickReleased,
+    IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed,
+    IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased,
+    IPT_fn_bIsKeyWordValid_JoystickOrPadPressed,
+    IPT_fn_bIsKeyWordValid_JoystickOrPadReleased,
+    NULL,
+    IPT_fn_bIsKeyWordValid_Sequence,
+    IPT_fn_bIsKeyWordValid_SequencePad,
+    IPT_fn_bIsKeyWordValid_SequencePadEnd,
+};
 unsigned char IPT_g_bInputEnabled = 1;
 char* IPT_g_p_szValidKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 int IPT_g_c_szValidExtraKeyForChat;

@@ -1195,7 +1195,7 @@ void fn_vUpdateLight(HIE_tdstSuperObject_* hSupObject)
 {
     static float z;
     static float y;
-    static float step;
+    static float step = 0.2f;
     static float x;
     MAT_tdstTransformation_ stMatrixD;
     MAT_tdstTransformation_ stMatrix3;

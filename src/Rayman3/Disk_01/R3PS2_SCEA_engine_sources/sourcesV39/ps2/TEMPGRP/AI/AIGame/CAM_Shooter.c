@@ -6632,6 +6632,8 @@ inline void CSH_fn_vMarioViewFinder(CAM_Shooter_* pcs)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+#pragma push
+#pragma optimization_level 4
 unsigned char fn_MarioMode(CAM_Shooter_* pcs)
 {
     float xAngularSpeed;
@@ -6671,6 +6673,7 @@ unsigned char fn_MarioMode(CAM_Shooter_* pcs)
     *(int *)&pcs->vOldSighting.xX = *(int *)&pcs->vCameraSighting.xX; *(int *)&pcs->vOldSighting.xY = *(int *)&pcs->vCameraSighting.xY; *(int *)&pcs->vOldSighting.xZ = *(int *)&pcs->vCameraSighting.xZ;
     return 0;
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Shooter.c lines 1935–1984 */
 /* addr: 0x00243a20  size: 856 bytes */

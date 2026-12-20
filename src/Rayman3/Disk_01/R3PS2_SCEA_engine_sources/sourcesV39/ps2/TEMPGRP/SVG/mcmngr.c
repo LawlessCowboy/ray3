@@ -42,8 +42,8 @@ struct anon_0 {
 };
 
 struct anon_2 {
-    int szFileNameRead; /* +0x0 */
-    int szFileNameSave; /* +0x4 */
+    char* szFileNameRead; /* +0x0 */
+    char* szFileNameSave; /* +0x4 */
     unsigned int u32Size; /* +0x8 */
     int pData; /* +0xc */
 };
@@ -65,13 +65,17 @@ struct anon_3 {
     unsigned char Reserve3[512]; /* +0x1c4 */
 };
 
-int gUpdateFielInfo;
+int gUpdateFielInfo = 1;
 int bSetMC;
 int bCheckMC;
 int bOverwriteMC;
-static anon_2 SVG_gs_a3_stIconDesc[3];
+static anon_2 SVG_gs_a3_stIconDesc[3] = {
+    { "host:view.icn", "view.ico", 0, 0 },
+    { "host:copy.icn", "copy.ico", 0, 0 },
+    { "host:delete.icn", "delete.ico", 0, 0 },
+};
 static unsigned char gs_bSceMcOpIsSuccessful;
-static int SVG_gs_lActiveVmsNumber;
+static int SVG_gs_lActiveVmsNumber = -1;
 static int gs_iSceMcOpStatus;
 int gs_iSceMcOpChanged;
 int gs_iSceMcOpWarned;
@@ -80,7 +84,7 @@ anon_0 gFileInfo2;
 int MC_g_GroupSaveGameAndOptions;
 int SVG_g_iFreeClustersAfter;
 int SVG_g_iFreeClustersBefore;
-static SVG_stMCStatus_ gs_a_stCardStatus[2];
+static SVG_stMCStatus_ gs_a_stCardStatus[2] = { { 0, 0, 0 }, { 1, 0, 0 } };
 int (*SVG_fn_iMCStatusComparer)(SVG_stMCStatus_*, SVG_stMCStatus_*);
 SVG_stMCStatus_ g_axPadMapping;
 

@@ -1372,7 +1372,7 @@ unsigned int g_AnimatedSpriteGen;
 unsigned int g_UseFullMatrix;
 unsigned int GLI_g_SpriteGenCheckDistance;
 unsigned int GLI_g_SpriteGenCheckSame;
-unsigned int GLI_SpriteGenMustSkipEvery;
+unsigned int GLI_SpriteGenMustSkipEvery = 10000;
 unsigned int GLI_SpriteGenMustDisplayEvery;
 unsigned int GLI_g_SpriteGenNotInitialized;
 int GLI_g_CurrentSpriteGenIndex;

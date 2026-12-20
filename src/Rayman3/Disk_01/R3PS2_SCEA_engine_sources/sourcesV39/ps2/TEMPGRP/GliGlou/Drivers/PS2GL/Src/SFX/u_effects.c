@@ -6439,12 +6439,18 @@ void PS2glTexCoordPointer(int size, unsigned int type, int stride, unsigned char
 void PS2glColorPointer(int size, unsigned int type, int stride, unsigned char* pointer);
 void PS2glDrawArrays(unsigned int mode, int first, int count);
 
-/* Near miss: size-correct (5424/5424) only under 3.0.3-pad7b, like
- * GLIPS2_vProcessWater2DEffect (3.0.1 adds two instructions for the fADC
- * store). Residual: pV/pC temp registers (+0xc0..0xcc) and the float
- * constant / GLI_g_NegVect scheduling at +0x14c..0x1a8. Asm operands must be
+/* Matches under the 3.0.3 builds only (3.0.1 adds two instructions for the
+ * fADC store). Optimization level 4 gives retail's float constant /
+ * GLI_g_NegVect order; the 'pV = pV;' no-op stops expression propagation of
+ * the first pV assignment into the |0x30000000 one, so pV keeps one register
+ * for both (retail lines 4002-4003 are code-free). The '*GLIPS2_WaterMin'
+ * and '(void*)' spellings keep the parse-heap footprint that AE_Filter_Glow
+ * and GLI_vProcessMedalionAfterEffect need for their float-literal argument
+ * order (insight 'hascall'); 'pV = pV;' alone breaks those two. Asm operands must be
  * pointer locals: naming a local array in an asm block is an internal
  * compiler error (CInline.c 465). */
+#pragma push
+#pragma optimization_level 4
 void GLIPS2_vProcessWater2DEffectOLD(void)
 {
     unsigned char zTst;
@@ -6493,7 +6499,7 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
 
     costable = AGO2_g_pfCosTable;
 
-    X1 = GLIPS2_WaterMin[0];
+    X1 = *GLIPS2_WaterMin;
     X2 = GLIPS2_WaterMax[0];
     Y1 = GLIPS2_WaterMin[1];
     Y2 = GLIPS2_WaterMax[1];
@@ -6504,7 +6510,8 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         *(int*)&fADC = ADC;
 
         pV = WaterFXSecondPassVtx[WaterFrame];
-        pV = (float (*)[4])((unsigned int)pV | 0x30000000);
+        pV = pV;
+        pV = (void*)((unsigned int)pV | 0x30000000);
         pC = (float (*)[4])((unsigned int)WaterFXSecondPassColor[WaterFrame] | 0x30000000);
 
         NbTri = 0;
@@ -6935,6 +6942,7 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         GLIPS2_g_NbWater2DEffects = 0;
     }
 }
+#pragma pop
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c lines 5056–5056 */
 /* addr: 0x002e0270  size: 8 bytes */

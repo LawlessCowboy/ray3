@@ -1206,29 +1206,35 @@ struct tagListData {
 
 unsigned int GLI_g_LifeBarIsInit;
 unsigned int GLI_g_BigBossLifeBarIsInit;
-float LB_LowerCorner[4];
-float LB_Horizontal[4];
-float LB_MainPart[4];
-float LB_BarLeft[4];
-float LB_BarMiddle[4];
-float LB_BarRight[4];
-float LB_Circle[4];
-float LB_Icon[4];
-float LB_IconPosition[4];
-float LB_LifePosition[4];
-float LB_LifePosLeft[4];
-float LB_CirclePos[4];
+float LB_LowerCorner[4] = { 100.0f / 256.0f, 75.0f / 256.0f, 141.0f / 256.0f, 40.0f / 256.0f };
+float LB_Horizontal[4] = { 101.0f / 256.0f, 37.0f / 256.0f, 107.0f / 256.0f, 2.0f / 256.0f };
+float LB_MainPart[4] = { 147.0f / 256.0f, 130.0f / 256.0f, 255.0f / 256.0f, 2.0f / 256.0f };
+float LB_BarLeft[4] = { 26.0f / 256.0f, 19.0f / 256.0f, 40.0f / 256.0f, 3.0f / 256.0f };
+float LB_BarMiddle[4] = { 46.0f / 256.0f, 19.0f / 256.0f, 60.0f / 256.0f, 3.0f / 256.0f };
+float LB_BarRight[4] = { 66.0f / 256.0f, 19.0f / 256.0f, 76.0f / 256.0f, 3.0f / 256.0f };
+float LB_Circle[4] = { 3.0f / 256.0f, 88.0f / 256.0f, 67.0f / 256.0f, 24.0f / 256.0f };
+float LB_Icon[4] = { 134.0f / 256.0f, 255.0f / 256.0f, 168.0f / 256.0f, 221.0f / 256.0f };
+float LB_IconPosition[4] = { 205.0f / 256.0f, 82.0f / 256.0f, 239.0f / 256.0f, 48.0f / 256.0f };
+float LB_LifePosition[4] = { 224.0f / 256.0f, 29.0f / 256.0f, 234.0f / 256.0f, 13.0f / 256.0f };
+float LB_LifePosLeft[4] = { 123.0f / 256.0f, 29.0f / 256.0f, 137.0f / 256.0f, 13.0f / 256.0f };
+float LB_CirclePos[4] = { 188.0f / 256.0f, 97.0f / 256.0f, 252.0f / 256.0f, 33.0f / 256.0f };
 float LB_CircleCenter[2];
-float BBLB_LowerCorner[4];
-float BBLB_Horizontal[4];
-float BBLB_MainPart[4];
-float BBLB_BarLeft[4];
-float BBLB_BarMiddle[4];
-float BBLB_BarRight[4];
-float BBLB_LifePosition[4];
-float BBLB_LifePosLeft[4];
-float BBLB_Icones[5][4];
-float BBLB_IconPosition[4];
+float BBLB_LowerCorner[4] = { 100.0f / 256.0f, 206.0f / 256.0f, 141.0f / 256.0f, 175.0f / 256.0f };
+float BBLB_Horizontal[4] = { 101.0f / 256.0f, 168.0f / 256.0f, 107.0f / 256.0f, 137.0f / 256.0f };
+float BBLB_MainPart[4] = { 147.0f / 256.0f, 205.0f / 256.0f, 255.0f / 256.0f, 137.0f / 256.0f };
+float BBLB_BarLeft[4] = { 26.0f / 256.0f, 149.0f / 256.0f, 40.0f / 256.0f, 133.0f / 256.0f };
+float BBLB_BarMiddle[4] = { 46.0f / 256.0f, 149.0f / 256.0f, 60.0f / 256.0f, 133.0f / 256.0f };
+float BBLB_BarRight[4] = { 66.0f / 256.0f, 149.0f / 256.0f, 76.0f / 256.0f, 133.0f / 256.0f };
+float BBLB_LifePosition[4] = { 233.0f / 256.0f, 160.0f / 256.0f, 243.0f / 256.0f, 144.0f / 256.0f };
+float BBLB_LifePosLeft[4] = { 116.0f / 256.0f, 160.0f / 256.0f, 130.0f / 256.0f, 144.0f / 256.0f };
+float BBLB_Icones[5][4] = {
+    { 0.0f / 256.0f, 255.0f / 256.0f, 32.0f / 256.0f, 223.0f / 256.0f },
+    { 33.0f / 256.0f, 255.0f / 256.0f, 65.0f / 256.0f, 223.0f / 256.0f },
+    { 66.0f / 256.0f, 255.0f / 256.0f, 98.0f / 256.0f, 223.0f / 256.0f },
+    { 99.0f / 256.0f, 255.0f / 256.0f, 131.0f / 256.0f, 223.0f / 256.0f },
+    { 0.0f / 256.0f, 219.0f / 256.0f, 32.0f / 256.0f, 187.0f / 256.0f }
+};
+float BBLB_IconPosition[4] = { 216.0f / 256.0f, 201.0f / 256.0f, 251.0f / 256.0f, 167.0f / 256.0f };
 BigBossLifeBarStruct_ GLI_g_BigBossLifeBar;
 LifeBarStruct_ GLI_g_TheLifeBar;
 tagGScontext g_gsContext;

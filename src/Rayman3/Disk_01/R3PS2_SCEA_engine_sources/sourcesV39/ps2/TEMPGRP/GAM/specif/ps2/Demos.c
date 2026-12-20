@@ -2471,7 +2471,7 @@ char* DEMO_fn_pcBuildDemoPath(char* szFilename)
 
     if (strstr(ax_cName, "cdrom0:") == ax_cName)
         /* Not original source, needs cleaning up: int-cast keeps the unfolded sp+0x30 addressing. */
-        strcpy(szFilename, (char*)((int)ax_cName + strlen("cdrom0:")));
+        strcpy(szFilename, ax_cName + strlen("cdrom0:"));
     else
         strcpy(szFilename, ax_cName);
 

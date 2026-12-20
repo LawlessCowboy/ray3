@@ -1606,7 +1606,7 @@ char gc_EraseBackground;
 unsigned char ucIsInitDone4Gendoors;
 int bDisplayCenterInitIsDone;
 int g_bCinemascopeOn;
-unsigned int g_ulMinSize;
+unsigned int g_ulMinSize = 76;
 unsigned int g_a2_ulPos[2];
 unsigned int g_a2_ulSize[2];
 static int p_stGeoCurr4Gendoors;
@@ -1746,9 +1746,9 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
 
     GLI_vUpdateEffectData(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
     CAM_fn_vActualizeAViewport(_ucViewPortIndex);
-    asm { .word 0x4080c000 }
+    asm { mtbpc zero }
     GAM_MultiVP_fn_bWriteFrameToViewPort(_ucViewPortIndex);
-    asm { .word 0x4080c000 }
+    asm { mtbpc zero }
     GAM_MultiVP_fn_vDisplayAllInOneViewPort(_ucViewPortIndex);
 
     if (g_ucDebugCamera && !_ucViewPortIndex)

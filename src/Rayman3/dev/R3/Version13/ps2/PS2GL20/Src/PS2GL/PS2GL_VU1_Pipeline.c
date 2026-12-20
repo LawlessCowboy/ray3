@@ -1167,14 +1167,14 @@ struct tagGScontext {
 };
 
 int PS2GL_G_BufferIsReady;
-float vZero[4];
+float vZero[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 float vOne[4];
-float vViewer[4];
-float vColorLimit128[4];
-float vColorLimit255[4];
+float vViewer[4] = { 0.0f, 0.0f, 1.0f, 0.0f };
+float vColorLimit128[4] = { 128.0f, 128.0f, 128.0f, 128.0f };
+float vColorLimit255[4] = { 255.0f, 255.0f, 255.0f, 128.0f };
 unsigned int uiPreparation;
 int pst_LastUpdatedMatriceToutSDL;
-float PS2GL_CurrentGlobalFrameVector[4];
+float PS2GL_CurrentGlobalFrameVector[4] = { 13.0f, 14.0f, 15.0f, 12.0f };
 int PS2GL_g_pInterpol;
 int PS2GL_bOptimizedSprite;
 unsigned int PS2GL_CurrentDestinationFrame;

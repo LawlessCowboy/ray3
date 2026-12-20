@@ -5546,10 +5546,10 @@ void CheckForTutorial(char* Name)
     {
         /* Not original source, needs cleaning up: the int-cast address keeps
          * sp+0x30 and the index as a separate addu, as in retail. */
-        *(char*)((int)TempString + i) = toupper(Name[i]);
+        TempString[i] = toupper(Name[i]);
         i++;
     }
-    *(char*)((int)TempString + i) = 0;
+    TempString[i] = 0;
     if (strstr(TempString, "LEPT_15")) G_IsLept15 = 1;
     if (strstr(TempString, "MAPINTER")) g_bIsInMapinter = 1;
     if (strstr(TempString, "MENUMAP")) g_bIsInMenuMap = 1;

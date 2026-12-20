@@ -1390,9 +1390,11 @@ struct DNM_stReport {
 };
 
 int bChangedGamedataDirectory;
-int p_fn_vReadInput;
-int p_fn_vEngine;
-int p_fn_vDisplayAll;
+void fn_vEngineReadInput(void);
+void fn_vEmptyFunction2(void);
+int p_fn_vReadInput = (int)fn_vEngineReadInput;
+int p_fn_vEngine = (int)fn_vEmptyFunction2;
+int p_fn_vDisplayAll = (int)fn_vEmptyFunction2;
 unsigned char g_ucCurrentViewport;
 unsigned char g_bSectorDisplayPriorityFixed;
 unsigned char g_a4_ucSectorDisplayPriority[4];

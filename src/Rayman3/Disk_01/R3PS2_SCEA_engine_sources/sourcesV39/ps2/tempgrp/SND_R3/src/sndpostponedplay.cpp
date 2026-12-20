@@ -139,6 +139,8 @@ struct PostponedPlay {
     void f_vSet(const CEventResData& ro_EventResData, int s32_Handle, void (*pfn_Proc)(int), CExtraEventActor* pEActor, PostponedPlay* pNext, PostponedPlay* pPrev);
 };
 
+unsigned int PostponedPlay::ms_uiMaxPlay = 4;
+
 /* Global flag copied into each postponed-play entry (see fs_vSynchro). */
 unsigned char g_bUseMarkersForNextRequest;
 

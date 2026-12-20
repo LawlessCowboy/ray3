@@ -71,7 +71,7 @@ struct _stCriticalSection {
 typedef __int128 tdstFreeCell_;
 
 unsigned char g_ucMmgModuleId;
-unsigned char Mmg_g_bAllocationError;
+unsigned char Mmg_g_bAllocationError = 1;
 tdstGeneralChannelsInfo_ g_stGeneralChannelInfo;
 _stCriticalSection g_MmgCriticalSection;
 int g_d_stCurrentModeInfo;

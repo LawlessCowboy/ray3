@@ -1130,7 +1130,7 @@ tagSPRInfo g_stSPRInfo;
 unsigned int uiMaxVifDmaBufLength;
 void* (*PS2glAllocator64)(unsigned int);
 void (*PS2glLiberator)(void*);
-float g_fBSMultiplicator;
+float g_fBSMultiplicator = 1.001f;
 int g_aDmaTag;
 tagGScontext g_gsContext;
 _GL_BUFFERINFO g_stBufferInfo;

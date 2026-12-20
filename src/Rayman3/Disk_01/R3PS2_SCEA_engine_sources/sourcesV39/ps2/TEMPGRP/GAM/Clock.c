@@ -756,7 +756,7 @@ unsigned long GAM_g_ulMatc;
 unsigned long GAM_g_ulMai;
 int g_iFalseTime;
 int g_iFalseTimeFixedTime;
-int g_iNoCropTime;
+int g_iNoCropTime = 1;
 _stTimerCount g_stRealTimerCountPaused;
 _stTimerCount g_stRealTimerCount;
 

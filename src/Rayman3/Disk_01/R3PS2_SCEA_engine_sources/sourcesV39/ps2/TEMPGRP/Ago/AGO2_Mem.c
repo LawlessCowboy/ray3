@@ -55,8 +55,8 @@ extern int printf(const char* format, ...);
 void AGO2_MEM_Shrink(void);
 
 static unsigned int g_AGO2_MEM_NbOfAllocatedBlocs;
-static unsigned int g_AGO2_MEM_CurrentHandle;
-static unsigned int g_AGO2_MEM_NumberOfFreeZones;
+static unsigned int g_AGO2_MEM_CurrentHandle = 1;
+static unsigned int g_AGO2_MEM_NumberOfFreeZones = 1;
 static AGO2_MEM_HandleDescriptors_ g_AGO2_MEM_HandleDescriptors[5000];
 static char g_AGO2_Main_Memory[1048576];
 static AGO2_MEM_FreeZone_ g_AGO2_MEM_FreeZones[1000];

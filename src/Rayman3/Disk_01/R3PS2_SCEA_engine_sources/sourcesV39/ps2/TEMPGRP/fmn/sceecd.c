@@ -363,11 +363,11 @@ int ReadDirInCache(stFile_* pLevel)
             l = last + 0x20 + loadbuf[last + 0x20];
             j = 0;
             while (first <= l) {
-                *(char*)((int)work + j) = loadbuf[first];
+                work[j] = loadbuf[first];
                 first++;
                 j++;
             }
-            *(char*)((int)work + j) = 0;
+            work[j] = 0;
             pNewFile = &ax_FileCache[g_NbCacheFiles++];
             memset(pNewFile, 0, 32);
             strncpy(pNewFile->name, work, 16);

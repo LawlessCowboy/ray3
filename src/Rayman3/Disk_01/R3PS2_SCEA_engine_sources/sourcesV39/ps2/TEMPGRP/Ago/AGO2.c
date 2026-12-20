@@ -6242,12 +6242,12 @@ void AGO2_ProcessForceField(AGO2_Part_* p)
             FoundOneValidParticle = 1;
             for (j = 0; j < 4; j++)
             {
-                ((MTH3D_tdstVector_*)((int)CenteredPoints + j * sizeof(MTH3D_tdstVector_)))->xX = pParticleArray->Points[j].xX - p->Position.xX;
-                ((MTH3D_tdstVector_*)((int)CenteredPoints + j * sizeof(MTH3D_tdstVector_)))->xY = pParticleArray->Points[j].xY - p->Position.xY;
-                ((MTH3D_tdstVector_*)((int)CenteredPoints + j * sizeof(MTH3D_tdstVector_)))->xZ = pParticleArray->Points[j].xZ - p->Position.xZ;
-                y = sin1 * -((MTH3D_tdstVector_*)((int)CenteredPoints + j * sizeof(MTH3D_tdstVector_)))->xX + cos1 * ((MTH3D_tdstVector_*)((int)CenteredPoints + j * sizeof(MTH3D_tdstVector_)))->xY;
-                ((MTH3D_tdstVector_*)((int)CenteredPoints + j * sizeof(MTH3D_tdstVector_)))->xX = cos1 * ((MTH3D_tdstVector_*)((int)CenteredPoints + j * sizeof(MTH3D_tdstVector_)))->xX + sin1 * ((MTH3D_tdstVector_*)((int)CenteredPoints + j * sizeof(MTH3D_tdstVector_)))->xY;
-                ((MTH3D_tdstVector_*)((int)CenteredPoints + j * sizeof(MTH3D_tdstVector_)))->xY = y;
+                CenteredPoints[j].xX = pParticleArray->Points[j].xX - p->Position.xX;
+                CenteredPoints[j].xY = pParticleArray->Points[j].xY - p->Position.xY;
+                CenteredPoints[j].xZ = pParticleArray->Points[j].xZ - p->Position.xZ;
+                y = sin1 * -CenteredPoints[j].xX + cos1 * CenteredPoints[j].xY;
+                CenteredPoints[j].xX = cos1 * CenteredPoints[j].xX + sin1 * CenteredPoints[j].xY;
+                CenteredPoints[j].xY = y;
             }
             for (j = 0; j < 4; j++)
             {

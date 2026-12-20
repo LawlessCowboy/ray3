@@ -990,16 +990,16 @@ struct SECT_tdstListOfStaticLights_ {
     GLI_tdstLight_* hStaticLights; /* +0x0 */
 };
 
-float light_ambient0[4];
-float light_specular0[4];
-float ambientMaterial[4];
+float light_ambient0[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+float light_specular0[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+float ambientMaterial[4] = { 0.5f, 0.5f, 0.5f, 1.0f };
 float GLI_g_AmbientLight[4];
 float GLI_g_LightPositions[4][4];
 float GLI_g_LightColors[4][4];
-float GhostAmbient[4];
-float GhostParallel1[4];
-float GhostParallel2[4];
-float vZeroVect[4];
+float GhostAmbient[4] = { 0.5f, 0.5f, 0.5f, 0.4f };
+float GhostParallel1[4] = { 0.0f, 0.0f, 0.0f, -1.0f };
+float GhostParallel2[4] = { 0.0f, 0.0f, 0.0f, -1.0f };
+float vZeroVect[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 float GLI_g_DefaultAmbient[4];
 float GLI_g_MaxAmbient[4];
 float vZeroMatrix[4][4];

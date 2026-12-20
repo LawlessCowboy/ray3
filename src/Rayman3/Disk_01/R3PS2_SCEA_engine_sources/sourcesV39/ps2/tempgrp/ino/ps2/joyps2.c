@@ -64,9 +64,9 @@ struct PS2_tdstControllerData_ {
     unsigned char a12_ucReserved[12]; /* +0x14 */
 };
 
-SVG_stMCStatus_ g_axPadMapping[2];
+SVG_stMCStatus_ g_axPadMapping[2] = { { 0, 0, 0 }, { 1, 0, 0 } };
 static int gs_iScePadInit;
-signed char INO_aJoyUsedByAI[16];
+signed char INO_aJoyUsedByAI[16] = { 0 };
 static int gs_a_DeconnectedJoy[2];
 static int gs_a_InitializedJoy[2];
 __int128 a_u128PadDmaBuf[2][16];

@@ -1190,9 +1190,9 @@ struct tdstGraphChainedListNode_ {
     tdstGraphChainedListNode_* p_NextGraphChainedListNode; /* +0x4 */
 };
 
-float MEC_g_xClimbSpeedLimit;
-float MEC_g_xBaseCoeff;
-float MEC_g_xWalkCoeff;
+float MEC_g_xClimbSpeedLimit = 0.7f;
+float MEC_g_xBaseCoeff = 1.0f;
+float MEC_g_xWalkCoeff = 1.0f;
 int g_iNewImpulseTribe;
 int g_iNewMecaTribe;
 DNM_stMecReport g_stReport;
