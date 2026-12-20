@@ -95642,6 +95642,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/PlayAnim.c",
       "status": "MATCH"
     },
+    "0x002782b0": {
+      "address": "0x002782b0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "PLA_fn_bDoAnimPlayerForCharacter",
+      "size": 4048,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/PlayAnim.c",
+      "status": "MATCH"
+    },
     "0x00279280": {
       "address": "0x00279280",
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
@@ -95842,6 +95850,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/Interpol/a3x_intn.c",
       "status": "MATCH"
     },
+    "0x0027c440": {
+      "address": "0x0027c440",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "fn_vComputeFinalFrameMatrixForInterAnim",
+      "size": 364,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/Interpol/a3x_intn.c",
+      "status": "MATCH"
+    },
     "0x0027c5b0": {
       "address": "0x0027c5b0",
       "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
@@ -95911,6 +95927,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "fn_p_stGetHierarchy",
       "size": 156,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/Interpol/a3x_intn.c",
+      "status": "MATCH"
+    },
+    "0x0027e110": {
+      "address": "0x0027e110",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "fn_vUpdateFrameMatrixForInterAnim",
+      "size": 1000,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/Interpol/a3x_intn.c",
       "status": "MATCH"
     },

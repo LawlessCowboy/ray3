@@ -2097,6 +2097,13 @@ void fn_vUpdateFrameMatrixForInterAnim(void* _p_stSuperObject, tdstFrame3d_* _p_
     tdstChannel_* p_stNextChannel;
     unsigned short uwPreviousT_NTTO;
     unsigned short uwCnt1;
+    /* Never read (not in the retail debug locals): the "next" twin of
+       uwPreviousT_NTTO / p_PreviousFrameNumOfNTTO. It emits no code, but it
+       makes &gp_stOnlyFrames->uwNumOfSavedFrame a common-subexpression
+       temporary, which gives retail's register numbering (see
+       fn_vComputeFinalFrameMatrixForInterAnim). */
+    unsigned short uwNextT_NTTO;
+    unsigned short* p_NextFrameNumOfNTTO;
     unsigned char bHierarchized;
     unsigned short* p_PreviousFrameNumOfNTTO;
     tdstKeyFrame_* p_stPreviousKeyFrame;
@@ -2120,12 +2127,14 @@ void fn_vUpdateFrameMatrixForInterAnim(void* _p_stSuperObject, tdstFrame3d_* _p_
     p_stPreviousChannel = &gp_stChannels[p_stPreviousA3dGeneral->uwNumOfFirstChannel];
     uwPreviousT_NTTO = gp_stOnlyFrames[p_stPreviousA3dGeneral->uwNumOfFirstOnlyFrame + p_stA3dGENERAL->uwPreviousFrame].uwNumOfSavedFrame;
     p_stNextChannel = &gp_stChannels[p_stNextA3dGeneral->uwNumOfFirstChannel];
+    uwNextT_NTTO = gp_stOnlyFrames[p_stNextA3dGeneral->uwNumOfFirstOnlyFrame + p_stA3dGENERAL->uwNextFrame].uwNumOfSavedFrame;
 
     for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
     {
         if ((p_stPreviousChannel->uwChannelNumber != 0xFFFF) && !d_stChannelArray[p_stPreviousChannel->uwChannelNumber].bControlledChannel && !d_stChannelArray[p_stPreviousChannel->uwChannelNumber].bLipsChannel)
         {
             p_PreviousFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO];
+            p_NextFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stNextChannel->uwNumOfFirstFrame + uwNextT_NTTO];
             p_stOldKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stPreviousChannel->ulNumOfFirstFrameKF + p_stA3dGENERAL->uwPreviousFrame]];
 
             if (p_stOldKeyFrame->uwMask & 0x80)
@@ -3196,6 +3205,19 @@ void fn_vComputeFinalFrameMatrixForInterAnim(HIE_tdstSuperObject_* p_stSuperObje
     tdstChannel_* p_stPreviousChannel;
     unsigned short uwPreviousT_NTTO;
     unsigned short uwCnt1;
+    /* Vestigial "next animation" side (not in the retail debug locals, which
+       also omit hArrayOfChannels): nothing below reaches the object code, but
+       the values must exist until the IR optimiser's common-subexpression
+       pass. Sharing gp_stChannels and &gp_stOnlyFrames->uwNumOfSavedFrame with
+       the "previous" side gives those two values low-numbered CSE temporaries,
+       which is what puts retail's base+0xc in a1 before the index is scaled.
+       The dead p_NextFrameNumOfNTTO assignment is removed by the first
+       dead-assignment pass; uwNextT_NTTO and the p_stNextChannel chain only
+       by the passes that run after CSE. */
+    tdstA3dGENERAL_* p_stNextA3dGeneral;
+    tdstChannel_* p_stNextChannel;
+    unsigned short uwNextT_NTTO;
+    unsigned short* p_NextFrameNumOfNTTO;
     /* Not original source, needs cleaning up: retail loads the channel array before the first call; debug lists no local for it. */
     tdstAChannel_* hArrayOfChannels;
     extern tdstA3dGENERAL_ForTransitions_* fn_p_GetA3dGENERALForTransitions(unsigned short);
@@ -3205,20 +3227,26 @@ void fn_vComputeFinalFrameMatrixForInterAnim(HIE_tdstSuperObject_* p_stSuperObje
     p_stA3dGENERAL = fn_p_GetA3dGENERALForTransitions(_p_stAnim3d->uwNumOfA3dGENERAL);
     p_stPreviousA3dGeneral = fn_p_GetA3dGENERAL(p_stA3dGENERAL->uwPrevious, p_stA3dGENERAL->uwPreviousFrame);
 
-    fn_p_GetA3dGENERAL(p_stA3dGENERAL->uwNext, p_stA3dGENERAL->uwNextFrame);
+    p_stNextA3dGeneral = fn_p_GetA3dGENERAL(p_stA3dGENERAL->uwNext, p_stA3dGENERAL->uwNextFrame);
 
     p_stPreviousChannel = &gp_stChannels[p_stPreviousA3dGeneral->uwNumOfFirstChannel];
     uwPreviousT_NTTO = gp_stOnlyFrames[p_stPreviousA3dGeneral->uwNumOfFirstOnlyFrame + p_stA3dGENERAL->uwPreviousFrame].uwNumOfSavedFrame;
+
+    p_stNextChannel = &gp_stChannels[p_stNextA3dGeneral->uwNumOfFirstChannel];
+    uwNextT_NTTO = gp_stOnlyFrames[p_stNextA3dGeneral->uwNumOfFirstOnlyFrame + p_stA3dGENERAL->uwNextFrame].uwNumOfSavedFrame;
 
     for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
     {
         if ((p_stPreviousChannel->uwChannelNumber != 0xFFFF) && !hArrayOfChannels[p_stPreviousChannel->uwChannelNumber].bControlledChannel && !hArrayOfChannels[p_stPreviousChannel->uwChannelNumber].bLipsChannel)
         {
+            p_NextFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stNextChannel->uwNumOfFirstFrame + uwNextT_NTTO];
+
             bHierarchized = (gp_stNTTO[gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO]].uwTypeOfObject != 0xFFFF) ? (unsigned char)(gp_stNTTO[gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO]].uwTypeOfObject & 0x800) : 0;
 
             fn_v_MergePositions(p_stPreviousChannel, &hArrayOfChannels[p_stPreviousChannel->uwChannelNumber], bHierarchized);
         }
         p_stPreviousChannel++;
+        p_stNextChannel++;
     }
 }
 

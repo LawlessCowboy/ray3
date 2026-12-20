@@ -628,6 +628,12 @@ def command_run(args: argparse.Namespace) -> int:
     return result.returncode or 1
 
 
+def command_oracle_search(args: argparse.Namespace) -> int:
+    """Rank natural-C variants by mwccdiag oracle constraints; never certifies."""
+    import oracle_search
+    return oracle_search.main(args.rest)
+
+
 def command_doctor(_: argparse.Namespace) -> int:
     missing = []
     if not (VENDOR / 'permuter.py').is_file():
@@ -645,6 +651,10 @@ def command_doctor(_: argparse.Namespace) -> int:
 
 
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == 'oracle-search':
+        # Forwarded whole, so its own options (--help, --auto, ...) reach it.
+        import oracle_search
+        return oracle_search.main(sys.argv[2:])
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     prepare_parser = sub.add_parser('prepare', help='create an isolated candidate job')
@@ -667,6 +677,11 @@ def main() -> int:
     run_parser.set_defaults(func=command_run)
     doctor_parser = sub.add_parser('doctor', help='check local permuter prerequisites')
     doctor_parser.set_defaults(func=command_doctor)
+    oracle_parser = sub.add_parser(
+        'oracle-search', add_help=False,
+        help='oracle-driven source-form search (tools/oracle_search.py: solve, search, selftest)')
+    oracle_parser.add_argument('rest', nargs=argparse.REMAINDER)
+    oracle_parser.set_defaults(func=command_oracle_search)
     args = parser.parse_args()
     try:
         return args.func(args)

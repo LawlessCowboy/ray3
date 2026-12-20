@@ -3460,6 +3460,23 @@ void PLA_fn_vComputeNextFrame(HIE_tdstSuperObject_* p_stSuperObject)
     }
 }
 
+/* Not original source: stand-in for code the linker stripped.  Retail
+ * PlayAnim.c lines 1619-1734 (between PLA_fn_vComputeNextFrame and
+ * PLA_fn_vInitHeaps) emit no code in the ELF, like several larger gaps
+ * further down the file.  Something in the stripped code called a runtime
+ * helper that takes two GPR arguments (soft-double arithmetic/compare or
+ * 64-bit multiply/divide).  MWCC never resets the argument-register list it
+ * attaches to runtime-helper calls, and under -inline deferred this code is
+ * compiled before PLA_fn_bDoAnimPlayerForCharacter, so that function's
+ * '__fixunssfdi' call is recorded as using a0/a1 as well as $f12.  That keeps
+ * a0/a1 busy from the previous call up to it, as retail shows (loop variable
+ * kept in v1 and copied to a1; ulAddFrame and its neighbours in a2).  The body
+ * below is a guess; only its dpdiv call matters. */
+static float PLA_fn_xGetSupObjHeapUsage(void)
+{
+    return (float)((double)PLA_g_ulNbAllocInSupObjHeap / 1024.0);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\PlayAnim.c lines 1735–1738 */
 /* addr: 0x00277ed0  size: 156 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
