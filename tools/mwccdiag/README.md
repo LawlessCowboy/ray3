@@ -352,3 +352,13 @@ compiler's own opcode registration calls (`opnames.py`).
                 +0x1a unissued predecessor count
     Object    : +8 name node (text at +0xa)
     machine   : {issue width, ?, latency(), init(), can_issue(), issue(), advance_clock(), extra()}
+
+
+## Memory safety
+
+`--opt-trace` rebuilds statements from the compiler's IR, which is a DAG: nodes shared by several parents
+(after CSE) used to expand exponentially, and one 4 KB function grew the process to 13.6 GB and was
+OOM-killed. Expressions longer than `irotrace.MAX_EXPR` (240 chars) are now abbreviated to `{...#N}`, and the
+trace mode caps the process at 6 GB so a runaway raises `MemoryError` instead. Still run analyses under
+`ulimit -v 4000000`, restrict output with `--opt-phases` and redirect to a file. `--no-color` turns off the
+allocator colouring trace (it is not about ANSI colour).

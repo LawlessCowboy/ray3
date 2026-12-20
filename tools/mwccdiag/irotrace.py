@@ -26,6 +26,7 @@ BIN = {'EADD': '+', 'ESUB': '-', 'EMUL': '*', 'EDIV': '/', 'EMODULO': '%', 'ESHL
 UN = {'EMONMIN': '-', 'EBINNOT': '~', 'ELOGNOT': '!', 'EPREINC': '++', 'EPREDEC': '--'}
 POST = {'EPOSTINC': '++', 'EPOSTDEC': '--'}
 NOISE = re.compile(r'^(start_bit=|Rp->startbit|Create Entry at|\*{5,}|Use set:)')
+MAX_EXPR = 240       # longest expression text kept per IR node; longer ones are abbreviated
 EVENT_NUM = re.compile(r'(?<![\w@])(\d+)(?![\w.])')
 
 
@@ -115,6 +116,10 @@ class Dump:
             s = ''
         else:
             s = '%s(%s)' % (op, ', '.join(e(k) for k in a)) if a else (op + (' ' + rest if rest else ''))
+        if len(s) > MAX_EXPR:
+            # the IR is a DAG: a node shared by many parents (CSE) expands exponentially when printed as a
+            # tree, which once grew this process to 13 GB. Long expansions become a '{...#N}' reference.
+            s = '{%s...#%d}' % (s[:40], i)
         self.memo[i] = s
         return s
 

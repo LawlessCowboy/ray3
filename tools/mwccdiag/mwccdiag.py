@@ -333,6 +333,11 @@ def mode_search(a, c):
 
 def mode_opt_trace(a, c):
     import irotrace
+    try:        # a runaway analysis must raise MemoryError, never reach the kernel OOM killer
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (6 << 30, 6 << 30))
+    except (ImportError, ValueError, OSError):
+        pass
     cfg = trace_cfg(a, True)
     cfg['opt_trace'] = {'workfile': 'log', 'name': 'iro.log'}
     text, files, log = run_compile(c, cfg, keep=('iro.log',))
