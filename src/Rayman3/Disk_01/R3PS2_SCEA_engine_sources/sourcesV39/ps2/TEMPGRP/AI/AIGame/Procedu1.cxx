@@ -5926,13 +5926,16 @@ inline void AI_vMulColumnsVector(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _p
  * compare a candidate object's line table as an extra checkpoint.
  */
 inline MAT_tdstTransformation_* AI_hGetSOMatrix(HIE_tdstSuperObject_* _h) { return _h->hGlobalMatrix; }
+/* MTH_C_Inv2 as a const real: a literal 0.5f is materialized after the
+ * divisor's 1000.0f, retail loads it first. */
+const float MTH_C_Inv2 = 0.5f;
 inline float AI_xNegM(float _xA) { _xA = -_xA; return _xA; }
 #pragma push
 #pragma optimization_level 4
 tdstNodeInterpret_* fn_p_stReadAnalogJoystickMario(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    static float s_xPrevKeyXValue[16];
-    static float s_xPrevKeyYValue[16];
+    static float s_xPrevKeyXValue[16] = { 0.0f };
+    static float s_xPrevKeyYValue[16] = { 0.0f };
     tdstGetSetParam_ stParam;
     HIE_tdstSuperObject_* hCamera;
     float xAnalogForce;
@@ -6009,7 +6012,7 @@ tdstNodeInterpret_* fn_p_stReadAnalogJoystickMario(HIE_tdstSuperObject_* p_Super
 
     if (iMovementPlane) {
         iDt = *(int*)(g_stEngineStructure + 0xb8);
-        iDeltaFrame = AI_M_iRealToInt(0.5f + (float)iDt / (1000.0f * *(float*)(g_stEngineStructure + 0xc0)));
+        iDeltaFrame = AI_M_iRealToInt(MTH_C_Inv2 + (float)iDt / (1000.0f * *(float*)(g_stEngineStructure + 0xc0)));
 
         if (hKeyUp && IPT_fn_bIsValidated(hKeyUp)) {
             xKeyYValue = -100.0f;
@@ -7110,7 +7113,6 @@ tdstNodeInterpret_* fn_p_stSetVideoOptions(HIE_tdstSuperObject_* p_SuperObjPerso
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-inline float AI_xIdQ(float _a) { _a = _a; return _a; }
 inline MAT_tdstTransformation_* AI_hGetGlobalMatrix(HIE_tdstSuperObject_* _h) { return _h->hGlobalMatrix; }
 tdstNodeInterpret_* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
@@ -7137,7 +7139,9 @@ tdstNodeInterpret_* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject_* p_SuperO
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     xValue = stParam.uParam.xValue;
     MAT_fn_vGetRotationVectorBaseJ(hMatrix, &stTmpV1);
-    stD.xX = -stTmpV1.xX; stD.xY = -AI_xIdQ(stTmpV1.xY); stD.xZ = -AI_xIdQ(stTmpV1.xZ);
+    stD.xX = -stTmpV1.xX;
+    xScalar = stTmpV1.xY; stD.xY = -xScalar;
+    xTmp = stTmpV1.xZ; stD.xZ = -xTmp;
     stZvect.xX = 0.0f; stZvect.xY = stZvect.xX; stZvect.xZ = 1.0f;
     xValue = 1.0f - xValue;
     if (xValue == 0.0f) {
@@ -7167,12 +7171,11 @@ tdstNodeInterpret_* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject_* p_SuperO
             break;
         }
     }
-    /* TODO: not matched (4 rows). Locals follow the retail .debug list (hMatrix via an inline
-     * getter, block xNorm from the normalize macro; stD/stT stay in registers so retail drops
-     * them). stVect is a plain struct assignment (block copy under block_assign), which fixes
-     * the lerp's stVect.xX colour; the y/z negations go through the parameter-reassigning
-     * AI_xIdQ with 'stZvect.xY = stZvect.xX;' for retail's x/y/1.0f colours. Left: the
-     * stTmpV1.xZ load and the 0.0f compare constant swapped (f3/f2). */
+    /* Locals follow the retail .debug list (hMatrix via an inline getter, block xNorm from
+     * the normalize macro; stD/stT stay in registers so retail drops them). stVect is a plain
+     * struct assignment (block copy under block_assign), which fixes the lerp's stVect.xX
+     * colour; the y/z negations read through the reused locals xScalar/xTmp, which with
+     * 'stZvect.xY = stZvect.xX;' gives retail's x/y/z/1.0f/0.0f colours. */
     stT.xX = stD.xX - stVect.xX; stT.xY = stD.xY - stVect.xY; stT.xZ = stD.xZ - stVect.xZ;
     stT.xX = xScalar * stT.xX; stT.xY = xScalar * stT.xY; stT.xZ = xScalar * stT.xZ;
     stYvect.xX = stT.xX + stVect.xX; stYvect.xY = stT.xY + stVect.xY; stYvect.xZ = stT.xZ + stVect.xZ;

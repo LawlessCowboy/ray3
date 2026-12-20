@@ -98,3 +98,22 @@ result when it eliminates a tempting global explanation.
   contains MIPS MWCC examples of loop-form/optimization differences and
   volatile-pointer reload shaping.  Its PSP compiler and flags do not transfer
   to Rayman without local reproduction.
+
+## Look inside the compiler before sweeping
+
+For a register-only or order-only residual, run `tools/mwccdiag/mwccdiag.py`
+(see `tools/mwccdiag/README.md`) before a source sweep. It observes the
+unmodified compiler and reports the pre-allocation instruction list, the
+allocator's colouring order with the blocking neighbour for each register, and
+the scheduler's ready list and pick at every step. Examples:
+
+    python3 tools/mwccdiag/mwccdiag.py SRC FUNCTION --blocks 0 --sched-phase pre
+    python3 tools/mwccdiag/mwccdiag.py SRC FUNCTION --vreg FMask
+
+It tells you which rule decides the residual (a scheduler tie on input order,
+an allocator pick of the lowest free register); it cannot tell you which source
+produces a different graph, so use it to form one hypothesis per sweep. Rules
+it has confirmed: the allocator removes nodes in ascending virtual number and
+colours in reverse, giving each the lowest free pool register; scheduler pass 1
+(before allocation) picks the lowest register-pressure cost with ties to input
+order, and the final order's delay slot is whatever pass 2 placed last.

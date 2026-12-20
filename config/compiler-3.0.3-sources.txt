@@ -355,3 +355,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GEO_Ed/
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoObj2.c
 # SCT/Sectdraw.c: +SCT_fn_vSendSectorWhereIAmToViewport (3.0.1 adds hazard nops before jal and drops the loop-head alignment nop); the 5 recorded matches rechecked under this compiler, none lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectdraw.c
+# GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (user-approved 2026-12-19): the unit moves from 3.0.1 to 3.0.3-pad7b, which 63 of its 65 functions need (AE_DrawDeformedScreen, AE_DrawMatrixDeformation, the water and filter functions). DoFullScreenWaterEffect and DoFullScreenWaterEffectForMirror stay on 3.0.1 through function overrides. The per-function pad7b overrides for this file are now redundant but harmless.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c

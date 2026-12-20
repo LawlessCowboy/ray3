@@ -180,7 +180,7 @@ struct IPT_tdstLineCommand_ {
 };
 
 struct IPT_tdstScriptValue_ {
-    int zsKeyName; /* +0x0 */
+    char* zsKeyName; /* +0x0 */
     short swKeyValue; /* +0x4 */
 };
 
@@ -191,13 +191,87 @@ struct IPT_tdstConvertValue_ {
 
 unsigned char g_ucIPTModuleId;
 IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[1];
+/* Retail defines IPT_g_hScriptKeyValue = { { "--Last--", -1 } } in this unit's
+ * small data (0x36a7d8), but IPT_fn_vActualizeHistoric (lines 60-243, the
+ * Rayman 2 IPT_Hist.c body) reaches it with lui/addiu, which only an
+ * incomplete declaration reproduces: a definition of known size <= 8 bytes is
+ * addressed gp-relative wherever it is placed in the file. */
 extern IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[];
-IPT_tdstScriptValue_ IPT_g_hScriptPadValue[61];
-unsigned int IPT_g_ulPadAndJoyButtonFlag[16];
+IPT_tdstScriptValue_ IPT_g_hScriptPadValue[61] =
+{
+    { "PadUp",         0 },
+    { "PadDown",       1 },
+    { "PadLeft",       2 },
+    { "PadRight",      3 },
+    { "PadXValue",     4 },
+    { "PadYValue",     5 },
+    { "PadZValue",     6 },
+    { "PadRValue",     7 },
+    { "PadUValue",     8 },
+    { "PadVValue",     9 },
+    { "PadS0Value",    10 },
+    { "PadS1Value",    11 },
+    { "PadButton0",    12 },
+    { "PadButton1",    13 },
+    { "PadButton2",    14 },
+    { "PadButton3",    15 },
+    { "PadButton4",    16 },
+    { "PadButton5",    17 },
+    { "PadButton6",    18 },
+    { "PadButton7",    19 },
+    { "JoyButton0",    28 },
+    { "JoyButton1",    29 },
+    { "JoyButton2",    30 },
+    { "JoyButton3",    31 },
+    { "JoyButton4",    32 },
+    { "JoyButton5",    33 },
+    { "JoyButton6",    34 },
+    { "JoyButton7",    35 },
+    { "PadSelect",     12 },
+    { "PadL3",         13 },
+    { "PadR3",         14 },
+    { "PadStart",      15 },
+    { "PadCrossUp",    16 },
+    { "PadCrossRight", 17 },
+    { "PadCrossDown",  18 },
+    { "PadCrossLeft",  19 },
+    { "PadL2",         20 },
+    { "PadR2",         21 },
+    { "PadL1",         22 },
+    { "PadR1",         23 },
+    { "PadTriangle",   24 },
+    { "PadCircle",     25 },
+    { "PadCross",      26 },
+    { "PadSquare",     27 },
+    { "JoySelect",     28 },
+    { "JoyL3",         29 },
+    { "JoyR3",         30 },
+    { "JoyStart",      31 },
+    { "JoyCrossUp",    32 },
+    { "JoyCrossRight", 33 },
+    { "JoyCrossDown",  34 },
+    { "JoyCrossLeft",  35 },
+    { "JoyL2",         36 },
+    { "JoyR2",         37 },
+    { "JoyL1",         38 },
+    { "JoyR1",         39 },
+    { "JoyTriangle",   40 },
+    { "JoyCircle",     41 },
+    { "JoyCross",      42 },
+    { "JoySquare",     43 },
+    { "--Last--",      -1 }
+};
+unsigned int IPT_g_ulPadAndJoyButtonFlag[16] =
+{
+    0x00000001, 0x00000002, 0x00000004, 0x00000008,
+    0x00000010, 0x00000020, 0x00000040, 0x00000080,
+    0x00000100, 0x00000200, 0x00000400, 0x00000800,
+    0x00001000, 0x00002000, 0x00004000, 0x00008000
+};
 IPT_tdstScriptValue_ IPT_g_hScriptKeyWordValue[27];
 int IPT_p_fn_bIsKeyWordValid[28];
-unsigned char IPT_g_bInputEnabled;
-char* IPT_g_p_szValidKey;
+unsigned char IPT_g_bInputEnabled = 1;
+char* IPT_g_p_szValidKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 int IPT_g_c_szValidExtraKeyForChat;
 IPT_tdstLineCommand_ IPT_g_hLineCommand;
 IPT_tdstInput_ IPT_g_hInputStructure;

@@ -688,15 +688,15 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
     unsigned int i;
     unsigned short* pIndexArray;
 
-    Adder = 0x20000000;
     pTempArray = GLI_g_TempArray;
     FMask = 0x7f7f7f7f;
+    Mask = 0xf;
     if (p_stEIT->d_stListOfFacesAdjacent == 0)
         return;
     Mask = 0xf;
-    GLI_vClearCop0Register24NoReorder();
+    GLI_vClearCop0Register24();
     pIndices = (short*)((char*)p_stEIT->d_stListOfFacesAdjacent + 4);
-    pInstanceNormals = (unsigned int*)((unsigned int)pInstanceNormals | Adder);
+    pInstanceNormals = (unsigned int*)((unsigned int)pInstanceNormals | 0x20000000);
     if (*pVBLWait == 0)
     {
         GLI_vClearCop0Register24();

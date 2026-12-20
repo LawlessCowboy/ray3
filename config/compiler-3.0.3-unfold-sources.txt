@@ -105,3 +105,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/P
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSpriteGen.c
 # u_drawSprites.c (user-approved 2026-12-19): GLI_vDrawIndexedSprite matches only under unfold (retail's unfolded array offsets, addiu a3,a3,4 / t1,t1,8); all other recorded matches in the file rechecked under this compiler, none lost. Unfold takes precedence over the 3.0.3 list entry.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSprites.c
+# GAM/GamSave2.c (user-approved 2026-12-19): fn_vComputeDeformationPS2 matches only under unfold (retail's unfolded link-array member offsets, addiu v1,v1,4 / addu / lhu 0(v1)); all 28 other recorded matches in the file rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GamSave2.c

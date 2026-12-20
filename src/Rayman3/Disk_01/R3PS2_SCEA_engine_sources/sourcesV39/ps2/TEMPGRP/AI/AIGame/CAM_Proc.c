@@ -4602,7 +4602,7 @@ tdstNodeInterpret_* CAM_fn_p_stForceNormalState(HIE_tdstSuperObject_* p_SuperObj
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Proc.c lines 1828–2081 */
 tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    static int lSens;
+    static int lSens = 1;
     tdstCineinfo_* hCineinfo;
     CAM_tdstUpdateCamera_ stStruct;
     int lCurrentIndex;

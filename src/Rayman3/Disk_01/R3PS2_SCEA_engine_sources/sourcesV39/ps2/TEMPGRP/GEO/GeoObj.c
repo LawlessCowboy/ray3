@@ -683,7 +683,20 @@ unsigned char GEO_vGetFaceSurfaceSpeed(GEO_tdstGeometricObject_* hObject, short 
         MTH2D_M_vSetVectorElements(&vAB, p_uvB->xU - p_uvA->xU, p_uvB->xV - p_uvA->xV);
         MTH2D_M_vSetVectorElements(&vAC, p_uvC->xU - p_uvA->xU, p_uvC->xV - p_uvA->xV);
         MTH2D_M_vSetVectorsInMatrix(&mABCToUV, &vAB, &vAC);
-        MTH2D_M_vInverMatrix(&mUVToABC, &mABCToUV);
+        /* Expanded MTH2D_M_vInverMatrix: retail numbers the uvC.U - uvA.U
+           difference after the 3D loads (f16), which only a fresh copy of
+           that expression under MTH_M_xNeg reproduces. */
+        {
+            MTH2D_tdstMatrix_ MatTmp;
+            float det;
+
+            MatTmp.stCol_0.xX = mABCToUV.stCol_1.xY;
+            MatTmp.stCol_0.xY = MTH_M_xNeg(mABCToUV.stCol_0.xY);
+            MatTmp.stCol_1.xX = MTH_M_xNeg(p_uvC->xU - p_uvA->xU);
+            MatTmp.stCol_1.xY = mABCToUV.stCol_0.xX;
+            det = MTH2D_M_xDetMatrix(&mABCToUV);
+            MTH2D_M_vDivScalarMatrix(&mUVToABC, &MatTmp, det);
+        }
         MTH2D_M_vMulMatrixVectorWithoutBuffer(&vABCSpeed2D, &mUVToABC, &vUVSpeed);
     }
     {

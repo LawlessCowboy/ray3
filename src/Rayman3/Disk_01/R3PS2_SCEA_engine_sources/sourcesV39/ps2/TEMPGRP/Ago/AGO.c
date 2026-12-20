@@ -1132,12 +1132,12 @@ struct tdstGraphChainedListNode_ {
     tdstGraphChainedListNode_* p_NextGraphChainedListNode; /* +0x4 */
 };
 
-float g_a3f_WindDirection[3];
+float g_a3f_WindDirection[3] = { -0.5f, 0.5f, 0.0f };
 int AGO_g_OldMovieMaterial;
 int TextureBlanche;
 int g_pHeatSFXMaterial;
 unsigned int g_ulNumberOfAgos;
-int g_AGO_MustReinitStaticVars;
+int g_AGO_MustReinitStaticVars = 1;
 int AGO_g_OddFrame;
 char AGO_bPrevAGOWasExtraParam;
 int g_AGO_PloufMaterial;
@@ -1156,7 +1156,7 @@ float g_ffLastFrameTime;
 float g_fTimeDifference;
 int g_AGO_EnvMaterial;
 int g_NumberOfZeldaAgos;
-int AGO_g_iIndexOfClippedSprite;
+int AGO_g_iIndexOfClippedSprite = -1;
 float g_fNextPlouf;
 char AGO_g_MainCharacterPreviousPositionIsValid;
 unsigned int AGO_G_CurrentVU1Frame;

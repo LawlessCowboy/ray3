@@ -4506,7 +4506,7 @@ tdstNodeInterpret_* fn_p_stTextComparison(HIE_tdstSuperObject_* p_SuperObjPerso,
 tdstNodeInterpret_* fn_p_stEmptyText(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
-    static char szString[1];
+    static char szString[1] = "";
 
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     if (eFuncId == 236) {

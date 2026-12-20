@@ -1738,7 +1738,7 @@ int gp_stActualWorld;
 int gp_stInactiveDynamicWorld;
 int gp_stDynamicWorld;
 int gp_stLight;
-unsigned int gl_DEMO_ConstantSpeed;
+unsigned int gl_DEMO_ConstantSpeed = 1;
 int gp_DEMO_AllocatedMemory;
 int gp_DEMO_CurrentPosInMemory;
 int g_iFrameTimeOffset;

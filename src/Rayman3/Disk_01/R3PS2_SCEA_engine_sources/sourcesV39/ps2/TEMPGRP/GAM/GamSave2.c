@@ -1225,7 +1225,7 @@ typedef struct tdst3dData_ {
 } tdst3dData_;
 
 extern tdst3dData_* gh_st3dData;
-extern int g_iArraySizes;
+extern volatile int g_iArraySizes;
 extern int no_optim;
 void VU0_fn_vLoadPrgPlayAnim(void);
 void VU0_fn_vWaitEndLoadVU0(void);
@@ -2764,6 +2764,16 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
         IPT_fn_vPauseAllConstantFFBEffectForAllDevices(ulCurrentTime);
 }
 
+static inline tdstAChannel_* fn_p_stGetChannelArrayPS2(tdst3dData_* h_3dData)
+{
+    return h_3dData->hArrayOfChannels;
+}
+
+static inline MAT_tdstTransformation_* fn_hGetSuperObjectGlobalMatrixPS2(HIE_tdstSuperObject_* hSuperObject)
+{
+    return hSuperObject->hGlobalMatrix;
+}
+
 typedef struct SPR_tdstRow_ { unsigned int a_ul[4]; } SPR_tdstRow;
 typedef struct SPR_tdstVector4_ { float xX, xY, xZ, xW; } SPR_tdstVector4;
 
@@ -2785,8 +2795,10 @@ static inline void SPR_fn_vSetPosition(int j, unsigned int ulValue)
 {
     ((unsigned int*)&((SPR_tdstRow*)0x70000040)[3])[j] = ulValue;
 }
-static inline void SPR_fn_vSetBorderMatrix(GEO_tdstDeformationBorder_* p_stBorder)
+static inline void SPR_fn_vSetBorderMatrix(GEO_tdstElementDeformationSetInfo_* p_stInfo, unsigned int ulIndex)
 {
+    unsigned int ulOffset = ulIndex * sizeof(GEO_tdstDeformationBorder_);
+    GEO_tdstDeformationBorder_* p_stBorder = (GEO_tdstDeformationBorder_*)((char*)p_stInfo->p_stBorderTable + ulOffset);
     SPR_fn_vSetElement(0, 0, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xX);
     SPR_fn_vSetElement(0, 1, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xY);
     SPR_fn_vSetElement(0, 2, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xZ);
@@ -2804,8 +2816,10 @@ static inline void SPR_fn_vSetBorderMatrix(GEO_tdstDeformationBorder_* p_stBorde
     SPR_fn_vSetFlat(0, 14);
     SPR_fn_vSetFlat(0x3f800000, 15);
 }
-static inline void SPR_fn_vSetBorderPosition(GEO_tdstDeformationBorder_* p_stBorder)
+static inline void SPR_fn_vSetBorderPosition(GEO_tdstElementDeformationSetInfo_* p_stInfo, unsigned int ulIndex)
 {
+    unsigned int ulOffset = ulIndex * sizeof(GEO_tdstDeformationBorder_);
+    GEO_tdstDeformationBorder_* p_stBorder = (GEO_tdstDeformationBorder_*)((char*)p_stInfo->p_stBorderTable + ulOffset);
     SPR_fn_vSetPosition(0, *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xX);
     SPR_fn_vSetPosition(1, *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xY);
     SPR_fn_vSetPosition(2, *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xZ);
@@ -3039,13 +3053,13 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
     int f1;
     int f2;
     int f3;
-    int* p;
 
     pref3 = 0; pref2 = 0; pref1 = 0;
 
     VU0_fn_vLoadPrgPlayAnim();
 
-    ChannelArray = gh_st3dData->hArrayOfChannels; p_stChannel = &ChannelArray[(unsigned short)ulChannelNumber];
+    p_stChannel = gh_st3dData->hArrayOfChannels;
+    p_stChannel = &p_stChannel[(unsigned short)ulChannelNumber];
     if (p_stChannel->hZoomSupObject != NULL)
         p_stObjectGlobalMatrix = p_stChannel->hZoomSupObject->hGlobalMatrix;
     else
@@ -3057,8 +3071,6 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
 
     VU0_fn_vWaitEndLoadVU0();
 
-    /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
 asm {
         addiu t0, zero, 2
         ctc2 t0, vi7
@@ -3072,20 +3084,20 @@ asm {
 
         vcallms 0
     }
-asm { .set reorder }
 
     ulIndex2 = 0;
 
-    ChannelArray = gh_st3dData->hArrayOfChannels;
-    ulIndex3 = p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 + 1;
-    ulIndex3 = (ulIndex3 < p_stDeformationSetInfo->ucNumberOfLinks) ? ulIndex3 : p_stDeformationSetInfo->ucNumberOfLinks;
+    ChannelArray = fn_p_stGetChannelArrayPS2(gh_st3dData);
+#define PLA_M_MIN(a, b) (((a) < (b)) ? (a) : (b))
+    ulIndex3 = PLA_M_MIN((unsigned int)(p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 + 1),
+                         p_stDeformationSetInfo->ucNumberOfLinks);
     p_stChannel = &ChannelArray[p_stDeformation->d_stDeformationLinks[ulIndex2].wChannel2];
     for (ulIndex = 0; ulIndex < ulIndex3; ulIndex++)
     {
         if (p_stChannel->hZoomSupObject != NULL)
-            p_stMyGlobalMatrix = p_stChannel->hZoomSupObject->hGlobalMatrix;
+            p_stMyGlobalMatrix = fn_hGetSuperObjectGlobalMatrixPS2(p_stChannel->hZoomSupObject);
         else
-            p_stMyGlobalMatrix = p_stChannel->hSupObject->hGlobalMatrix;
+            p_stMyGlobalMatrix = fn_hGetSuperObjectGlobalMatrixPS2(p_stChannel->hSupObject);
 
         pref3 = p_stDeformation->d_stDeformationLinks[ulIndex2 + 2].wChannel2;
 
@@ -3093,6 +3105,7 @@ asm { .set reorder }
         {
             ((unsigned int*)0x70001000)[ulIndex] = 0;
             asm {
+                .set noreorder
                 sync
               wait1:
                 cfc2 t0, vi6
@@ -3106,31 +3119,28 @@ asm { .set reorder }
                 addiu t0, zero, 1
                 ctc2 t0, vi6
                 sync
+                .set reorder
             }
             p_stChannel = &ChannelArray[p_stDeformation->d_stDeformationLinks[ulIndex2 + 1].wChannel2];
         }
         else
         {
-            p = (int*)&p_stMyGlobalMatrix->stTransformMatrix;
-            /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
-                lqc2 vf10, 0x0(p)
-                lqc2 vf11, 0x10(p)
-                lqc2 vf12, 0x20(p)
-                lqc2 vf13, 0x30(p)
+        asm {
+                addiu t0, p_stMyGlobalMatrix, 0x10
+                lqc2 vf10, 0x0(t0)
+                lqc2 vf11, 0x10(t0)
+                lqc2 vf12, 0x20(t0)
+                lqc2 vf13, 0x30(t0)
             }
-asm { .set reorder }
-            pref2 = *(int*)&p_stDeformationSetInfo->p_stBorderTable[ulIndex + 1].stLinkNeutralOrientation;
-            SPR_fn_vSetBorderMatrix(&p_stDeformationSetInfo->p_stBorderTable[ulIndex]);
-            SPR_fn_vSetBorderPosition(&p_stDeformationSetInfo->p_stBorderTable[ulIndex]);
+            pref1 = *(int*)&p_stDeformationSetInfo->p_stBorderTable[ulIndex + 1].stLinkNeutralOrientation;
+            SPR_fn_vSetBorderMatrix(p_stDeformationSetInfo, ulIndex);
+            SPR_fn_vSetBorderPosition(p_stDeformationSetInfo, ulIndex);
 
             p_stChannel = &ChannelArray[p_stDeformation->d_stDeformationLinks[ulIndex2 + 1].wChannel2];
-            p = (int*)&p_stChannel->hZoomSupObject;
-            /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
-                lw pref1, 0x0(p)
+                    asm { addiu t0, p_stChannel, 4 }
+            asm {
+                .set noreorder
+                lw pref2, 0x0(t0)
                 lui t0, 0x7000
                 lqc2 vf18, 0x40(t0)
                 lqc2 vf19, 0x50(t0)
@@ -3138,18 +3148,19 @@ asm {
                 lqc2 vf21, 0x70(t0)
                 addiu t0, zero, 1
                 ctc2 t0, vi6
+                .set reorder
             }
-asm { .set reorder }
             ((unsigned int*)0x70001000)[ulIndex] = 0xFFFFFFFF;
             ulIndex2++;
         }
     }
-    no_optim += pref2 + pref1 + pref3;
+    no_optim += pref1 + pref2 + pref3;
 
     for (; ulIndex < p_stDeformationSetInfo->ucNumberOfLinks; ulIndex++)
         ((unsigned int*)0x70001000)[ulIndex] = 0;
 
     asm {
+        .set noreorder
       wait2:
         cfc2 t0, vi6
         nop
@@ -3161,19 +3172,26 @@ asm { .set reorder }
         addiu t0, zero, 2
         ctc2 t0, vi7
         ctc2 t0, vi6
+        .set reorder
     }
 
     SPR_M_ul(0x2c) = 0x3f800000;
-    pLastVectorToUpdate = (MTH3D_tdstVector_*)0x70000200;
+    {
+    unsigned int* p_ulSPR = (unsigned int*)0x70000000;
+    int* p;
+
+    p = (int*)0x70000200;
+    pLastVectorToUpdate = (MTH3D_tdstVector_*)p;
     p_stDeformationVertex = p_stDeformationSetInfo->p_stDeformationVertexTable;
-    p_stDeformationVertexEnd = p_stDeformationVertex + p_stDeformationSetInfo->xNumberOfDeformationVertex;
-    p_stDeformationInfluence = p_stDeformationVertex->p_stInfluenceTable;
+    ulIndex3 = p_stDeformationSetInfo->xNumberOfDeformationVertex;
     p_stVectorInObject = p_stGeoObj->d_stListOfPoints + p_stDeformationVertex->xVertexIndex;
+    p_stDeformationVertexEnd = p_stDeformationVertex + ulIndex3;
+    p_stDeformationInfluence = p_stDeformationVertex->p_stInfluenceTable;
     while (p_stDeformationVertex != p_stDeformationVertexEnd)
     {
+        pref1 = *(int*)&p_stDeformationInfluence[4];
         if ((unsigned int)p_stDeformationVertex->xVertexIndex >= ulNbVertices)
             break;
-        pref2 = *(int*)&p_stDeformationInfluence[4];
         f1 = *(int*)&p_stVectorInObject->xX;
         f2 = *(int*)&p_stVectorInObject->xY;
         f3 = *(int*)&p_stVectorInObject->xZ;
@@ -3184,45 +3202,71 @@ asm { .set reorder }
         SPR_M_ul(0x20) = f1;
         SPR_M_ul(0x24) = f2;
         SPR_M_ul(0x28) = f3;
-        pref1 = *(int*)&p_stDeformationVertex[3];
+        pref2 = *(int*)&p_stDeformationVertex[3];
+        /* The link index goes through f1/f3/f2/f1 (their registers in retail). */
         switch (p_stDeformationVertex->ucNumberOfInfluences)
         {
         case 4:
-            ulIndex4 = (p_stDeformationInfluence[3].ucLinkNumber - 1) * 4;
-            f1 = (p_stDeformationInfluence[3].uwInfluence >> 1) & SPR_M_ul(0x1000 + ulIndex4);
-            SPR_M_ul(0xc) = ulIndex4;
-            SPR_M_ul(0x1c) = f1;
+        {
+            unsigned int ulOffset;
+            unsigned int ulWeight;
+
+            f1 = p_stDeformationInfluence[3].ucLinkNumber - 1;
+            ulOffset = f1 << 2;
+            ulWeight = ((unsigned int)p_stDeformationInfluence[3].uwInfluence >> 1) & *(unsigned int*)((char*)0x70001000 + ulOffset);
+            p_ulSPR[3] = ulOffset;
+            p_ulSPR[7] = ulWeight;
+        }
         case 3:
-            ulIndex4 = (p_stDeformationInfluence[2].ucLinkNumber - 1) * 4;
-            f1 = (p_stDeformationInfluence[2].uwInfluence >> 1) & SPR_M_ul(0x1000 + ulIndex4);
-            SPR_M_ul(0x8) = ulIndex4;
-            SPR_M_ul(0x18) = f1;
+        {
+            unsigned int ulOffset;
+            unsigned int ulWeight;
+
+            f3 = p_stDeformationInfluence[2].ucLinkNumber - 1;
+            ulOffset = f3 << 2;
+            ulWeight = ((unsigned int)p_stDeformationInfluence[2].uwInfluence >> 1) & *(unsigned int*)((char*)0x70001000 + ulOffset);
+            p_ulSPR[2] = ulOffset;
+            p_ulSPR[6] = ulWeight;
+        }
         case 2:
-            ulIndex4 = (p_stDeformationInfluence[1].ucLinkNumber - 1) * 4;
-            f1 = (p_stDeformationInfluence[1].uwInfluence >> 1) & SPR_M_ul(0x1000 + ulIndex4);
-            SPR_M_ul(0x4) = ulIndex4;
-            SPR_M_ul(0x14) = f1;
+        {
+            unsigned int ulOffset;
+            unsigned int ulWeight;
+
+            f2 = p_stDeformationInfluence[1].ucLinkNumber - 1;
+            ulOffset = f2 << 2;
+            ulWeight = ((unsigned int)p_stDeformationInfluence[1].uwInfluence >> 1) & *(unsigned int*)((char*)0x70001000 + ulOffset);
+            p_ulSPR[1] = ulOffset;
+            p_ulSPR[5] = ulWeight;
+        }
         case 1:
-            ulIndex4 = (p_stDeformationInfluence[0].ucLinkNumber - 1) * 4;
-            f1 = (p_stDeformationInfluence[0].uwInfluence >> 1) & SPR_M_ul(0x1000 + ulIndex4);
-            SPR_M_ul(0x0) = ulIndex4;
-            SPR_M_ul(0x10) = f1;
+        {
+            unsigned int ulOffset;
+            unsigned int ulWeight;
+
+            f1 = p_stDeformationInfluence[0].ucLinkNumber - 1;
+            ulOffset = f1 << 2;
+            ulWeight = ((unsigned int)p_stDeformationInfluence[0].uwInfluence >> 1) & *(unsigned int*)((char*)0x70001000 + ulOffset);
+            p_ulSPR[0] = ulOffset;
+            p_ulSPR[4] = ulWeight;
+        }
         }
         asm {
             lw pref3, 0x20(p_stVectorInObject)
+            nop
         }
-        /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
-            lui t0, 0x7000
-            lqc2 vf3, 0x0(t0)
-            lqc2 vf2, 0x10(t0)
-            lqc2 vf15, 0x20(t0)
-            sqc2 vf1, 0x30(t0)
-            addiu t0, zero, 1
-            ctc2 t0, vi6
+        /* Retail's scratch register here is f3's (s3); `f3` itself parses as an
+         * FPU register in asm, so it is reached through a coalesced copy. */
+        ulIndex4 = f3;
+        asm {
+            lui ulIndex4, 0x7000
+            lqc2 vf3, 0x0(ulIndex4)
+            lqc2 vf2, 0x10(ulIndex4)
+            lqc2 vf15, 0x20(ulIndex4)
+            sqc2 vf1, 0x30(ulIndex4)
+            addiu ulIndex4, zero, 1
+            ctc2 ulIndex4, vi6
         }
-asm { .set reorder }
         f1 = SPR_M_ul(0x30);
         f2 = SPR_M_ul(0x34);
         f3 = SPR_M_ul(0x38);
@@ -3230,17 +3274,16 @@ asm { .set reorder }
         *(int*)&pLastVectorToUpdate->xY = f2;
         *(int*)&pLastVectorToUpdate->xZ = f3;
         pLastVectorToUpdate = p_stVectorInObject;
+        p_stVectorInObject = p_stGeoObj->d_stListOfPoints + p_stDeformationVertex[1].xVertexIndex;
         p_stDeformationInfluence = p_stDeformationVertex[1].p_stInfluenceTable;
         p_stDeformationVertex++;
-        p_stVectorInObject = p_stGeoObj->d_stListOfPoints + p_stDeformationVertex->xVertexIndex;
     }
-    no_optim += pref2 + pref1 + pref3;
+    no_optim += pref1 + pref2 + pref3;
 
     if (pLastVectorToUpdate != NULL)
     {
-        /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
+    asm {
+            .set noreorder
           wait3:
             cfc2 t0, vi6
             nop
@@ -3253,11 +3296,12 @@ asm {
             lui t0, 0x7000
             sqc2 vf1, 0x20(t0)
             sync
+            .set reorder
         }
-asm { .set reorder }
         *(int*)&pLastVectorToUpdate->xX = SPR_M_ul(0x20);
         *(int*)&pLastVectorToUpdate->xY = SPR_M_ul(0x24);
         *(int*)&pLastVectorToUpdate->xZ = SPR_M_ul(0x28);
+    }
     }
 
     if (g_iArraySizes != 0)

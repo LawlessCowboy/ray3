@@ -130,3 +130,10 @@ GLIPS2_Water2D_DisplayClippedTriangle 3.0.3-pad7b
 # GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (3.0.1): AE_DrawDeformedScreen is 2440 bytes under 3.0.1 (fptoui calls) vs 3524 retail; byte-for-byte 3524/3524 under 3.0.3 and every 3.0.3 build (pad7b chosen, same as the other u_effects.c overrides). The match uses a layout-dependent stand-in for stack-array element 0 (AE_DDS_*0 macros, see the comment above the function): retail folds the zero offset of a non-escaped variable-indexed stack array into an address register, which no source spelling reproduces. User-approved 2026-12-19.
 AE_DrawDeformedScreen 3.0.3-pad7b
 
+# GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (user-approved 2026-12-19): the file builds with 3.0.3-pad7b; these two are 8 bytes short there (3.0.3 schedules the int-to-float and stack-array address setup differently) and match under 3.0.1.
+DoFullScreenWaterEffect 3.0.1
+DoFullScreenWaterEffectForMirror 3.0.1
+# GEO/GeoObj.c (3.0.1): GEO_vGetFaceSurfaceSpeed ends its asm madd.s sequence with 'li v0,1' before the last swc1 as retail does only under the 3.0.3 family (3.0/3.0.1 emit swc1 first); moving the whole file to 3.0.3 breaks GEO_xComputeIndexUsedByElements (1096/1080). User-approved 2026-12-19.
+GEO_vGetFaceSurfaceSpeed 3.0.3-pad7b
+# GliGlou/Drivers/PS2GL/Src/u_drawVertexArray.c (3.0.1): GLI_vRecomputeCharacterNormalsReal needs the 3.0.3 family so the schedulable mtbpc clear lets the mtbpc/addiu/lw/lui/bnez/or block schedule as retail; moving the whole file to 3.0.3 loses GLI_vPrepareDisplayingAGOs and FastPS2Copy. User-approved 2026-12-19.
+GLI_vRecomputeCharacterNormalsReal 3.0.3-pad7b

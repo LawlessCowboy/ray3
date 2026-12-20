@@ -663,8 +663,10 @@ void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTrian
     pSprDest = (char*)0x70000200 + (CurrentBuffer << 13);
     if (RemainingNbPointsNext < 60) NbPointsToProcessNext = RemainingNbPointsNext; else NbPointsToProcessNext = 60;
     RemainingNbPointsNext -= NbPointsToProcessNext;
-    NbPointsToTransfert = (NbPointsToProcessNext + 3) & ~3;
+    /* retail: the +3 sits in a3 (NbPointsToProcess's register) and li -4 is numbered after the mask lui */
+    NbPointsToProcess = NbPointsToProcessNext + 3;
     Mask = 0x0FFFFFF0;
+    NbPointsToTransfert = NbPointsToProcess & ~3;
     GLI_M_DMA_TO_SPR(p_stPoints, pSprDest, NbPointsToTransfert);
     p_stPoints += NbPointsToProcessNext;
     *(volatile unsigned int*)0x1000D400 = 0x100;

@@ -54,7 +54,48 @@ struct tdstGetSetParam_ {
     tdeVariableType_ eType; /* +0xc */
 };
 
-tdstOperatorEntry_ a_stOperatorTable[29];
+/* Operator prototypes (one per distinct table entry, in table order). */
+tdstNodeInterpret_* fn_p_stScalarOperator(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+tdstNodeInterpret_* fn_p_stDotOperator(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+tdstNodeInterpret_* fn_p_stVectorDotOperator(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+tdstNodeInterpret_* fn_p_stVectorOperator(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+tdstNodeInterpret_* fn_p_stVectorScalarOperator(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+tdstNodeInterpret_* fn_p_stUltraOperator(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+tdstNodeInterpret_* fn_p_stModelCastOperator(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+tdstNodeInterpret_* fn_p_stArrayOperator(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
+
+tdstOperatorEntry_ a_stOperatorTable[29] = {
+    { fn_p_stScalarOperator }, /* eOperator_ScalarPlusScalar */
+    { fn_p_stScalarOperator }, /* eOperator_ScalarMinusScalar */
+    { fn_p_stScalarOperator }, /* eOperator_ScalarMulScalar */
+    { fn_p_stScalarOperator }, /* eOperator_ScalarDivScalar */
+    { fn_p_stScalarOperator }, /* eOperator_ScalarUnaryMinus */
+    { fn_p_stScalarOperator }, /* eOperator_ScalarModulo */
+    { fn_p_stAffectOperator }, /* eOperator_PlusAffect */
+    { fn_p_stAffectOperator }, /* eOperator_MinusAffect */
+    { fn_p_stAffectOperator }, /* eOperator_MulAffect */
+    { fn_p_stAffectOperator }, /* eOperator_DivAffect */
+    { fn_p_stAffectOperator }, /* eOperator_PlusPlusAffect */
+    { fn_p_stAffectOperator }, /* eOperator_MinusMinusAffect */
+    { fn_p_stAffectOperator }, /* eOperator_Affect */
+    { fn_p_stDotOperator }, /* eOperator_Dot */
+    { fn_p_stVectorDotOperator }, /* eOperator_GetVectorX */
+    { fn_p_stVectorDotOperator }, /* eOperator_GetVectorY */
+    { fn_p_stVectorDotOperator }, /* eOperator_GetVectorZ */
+    { fn_p_stVectorOperator }, /* eOperator_VectorPlusVector */
+    { fn_p_stVectorOperator }, /* eOperator_VectorMinusVector */
+    { fn_p_stVectorOperator }, /* eOperator_VectorUnaryMinus */
+    { fn_p_stVectorScalarOperator }, /* eOperator_VectorMulScalar */
+    { fn_p_stVectorScalarOperator }, /* eOperator_VectorDivScalar */
+    { fn_p_stAffectOperator }, /* eOperator_SetVectorX */
+    { fn_p_stAffectOperator }, /* eOperator_SetVectorY */
+    { fn_p_stAffectOperator }, /* eOperator_SetVectorZ */
+    { fn_p_stUltraOperator }, /* eOperator_Ultra */
+    { fn_p_stModelCastOperator }, /* eOperator_ModelCast */
+    { fn_p_stArrayOperator }, /* eOperator_Array */
+    { fn_p_stAffectOperator }, /* eOperator_AffectArray */
+};
 
 tdstNodeInterpret_* fn_p_stEvalOperator(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {

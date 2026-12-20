@@ -389,7 +389,7 @@ struct tdst3dData_ {
 extern "C" tdstNodeInterpret_* fn_p_stEvalTree(HIE_tdstSuperObject_* p_SuperObjPerso,
                                                  tdstNodeInterpret_* p_stTree,
                                                  tdstGetSetParam_* p_stValue);
-extern "C" char TEXT_gc_ViewportFixed;
+extern "C" char TEXT_gc_ViewportFixed = 1;
 extern "C" void GLI_vSetSinEffetBase(float);
 extern "C" void WPG_fn_vReinitGraph(WP_tdstGraph_*);
 extern "C" HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_*);

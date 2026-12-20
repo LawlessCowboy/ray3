@@ -3683,6 +3683,25 @@ static inline float AGO2_xMin(float xA, float xB)
     return xA;
 }
 
+/* Squared distance with the component locals reused for the differences
+   (dx in xBX, dy in xAX, dz in xAY): the reuse coalesces each difference with
+   the register of the load it replaces, which is retail's f4/f5/f3 rotation. */
+static inline float AGO2_xSqrDistanceReuse(MTH3D_tdstVector_* p_stA, MTH3D_tdstVector_* p_stB)
+{
+    float xAX, xBX, xAY, xBY, xAZ, xBZ;
+
+    xAX = p_stA->xX;
+    xBX = p_stB->xX;
+    xAY = p_stA->xY;
+    xBY = p_stB->xY;
+    xAZ = p_stA->xZ;
+    xBZ = p_stB->xZ;
+    xBX = xAX - xBX;
+    xAX = xAY - xBY;
+    xAY = xAZ - xBZ;
+    return AGO2_xSqrNorm(xBX, xAX, xAY);
+}
+
 void AGO2_ProcessBees(AGO2_Part_* p)
 {
     AGO2_BeeParticle_* pParticleArray;
@@ -3708,9 +3727,7 @@ void AGO2_ProcessBees(AGO2_Part_* p)
     {
         if (!(pParticleArray->Flags & 1))
         {
-            MTH3D_tdstVector_ stDiff;
-            MTH3D_M_vSubVector(&stDiff, (MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position);
-            Val = AGO2_xSqrNormVector(&stDiff) / 150.0f;
+            Val = AGO2_xSqrDistanceReuse((MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position) / 150.0f;
             Val = AGO2_xMin(Val, 3.0f);
             Val += 0.1f;
             ((int*)&v2)[0] = ((int*)&AGO_g_BeeTargetPosition)[0];

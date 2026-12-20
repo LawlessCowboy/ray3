@@ -1335,7 +1335,7 @@ void gifSetTag(anon_1* pTag, unsigned long nLoop, unsigned long EOP, unsigned lo
 void InitVU1Package(tagGLcontext* pCtx)
 {
     int iOffset;
-    static unsigned char regs[3];
+    static unsigned char regs[3] = { 0x2, 0x1, 0x4 }; /* GS ST, RGBAQ, XYZF2 */
 
     iOffset = (int)&pCtx->VU1Package[0] - (int)&My_dma_next;
     if ((unsigned int)&My_dma_end - (unsigned int)&My_dma_next > sizeof(pCtx->VU1Package))

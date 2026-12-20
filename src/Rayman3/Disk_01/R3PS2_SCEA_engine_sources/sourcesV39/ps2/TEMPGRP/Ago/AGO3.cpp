@@ -191,8 +191,8 @@ struct AGO3_Part {
     unsigned char m_Finished; /* +0x24 */
     /* vtable pointer at +0x28; retail slots: +0x08 DesInit, +0x0c Kill_Enabled,
      * +0x10 Process, +0x14 Display (the base DesInit/Kill_Enabled bodies are in AGO3.h). */
-    virtual void DesInit(void);
-    virtual int Kill_Enabled(void);
+    virtual void DesInit(void) {}
+    virtual int Kill_Enabled(void) { return 1; }
     virtual void Process(void);
     virtual void Display(GLD_tdstViewportAttributes_* hVp);
     void Init(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMat1);
@@ -598,9 +598,8 @@ struct AGO3_ScoreDisplay : AGO3_Part {
     unsigned int m_dwScoreID; /* +0x48 */
     static float m_a_fUV[12][2];
     /* The retail's table is 8 bytes (two floats) but the target addresses it
-     * with lui/%lo, i.e. it lives in .data; an 8-byte static would go to
-     * .sdata and be addressed gp-relative instead. */
-    static float m_a_fSize[4];
+     * with lui/%lo: as a const object it is not placed in small data. */
+    static const float m_a_fSize[2];
     static int m_a_dwScore[12];
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
@@ -813,13 +812,13 @@ struct AGO3_DigitalScoreDisplay : AGO3_Part {
     static float m_a_fDigitSizeOnScreen[4];
     static float m_a_fGlowingPos[4];
     static float m_a_fGlowing[4];
-    static float m_a_fDigitSize[4];
+    static const float m_a_fDigitSize[2];
     static float m_a_fDigitUV[10][2];
     static float m_a_fDigitValue[2][5];
     static int m_a_dwDigit[2][5];
-    static unsigned int m_a_dwNumDigits[3];
+    static const unsigned int m_a_dwNumDigits[2];
     static float m_a_fVibrationDisplacement[2];
-    static float m_fHeightDifference[3];
+    static const float m_fHeightDifference[1];
     static unsigned int m_dwComboID;
     static int m_bPaused;
     static float m_fComboSpeed;
@@ -1733,7 +1732,8 @@ struct WP_tdstGraph_ {
     LST2_tdstAnchorToWP_tdhGraphNodeDyn m_hListOfNode; /* +0x0 */
 };
 
-int p_fCosTable;
+extern "C" float AGO2_g_pfCosTable[512];
+float* p_fCosTable = AGO2_g_pfCosTable;
 unsigned int AGO3_g_Parts[2048];
 extern "C" unsigned int AGO_g_PreviousCurrentFrame;
 extern "C" tdstEngineStructure_ g_stEngineStructure;
@@ -1744,10 +1744,19 @@ unsigned int AGO_gProcessTrameCounter;
 unsigned int g_ulNumberOfAgos3;
 unsigned int AGO_g_WasDisplayedInMirror_DoNOT_Burry;
 int AGO_g_WeirdAura;
-float UpMul;
+float UpMul = 0.15f;
 int AGO3_g_Impose_SUB_BlendingMode;
-static int AGO3_C_WaveEnvelopedFistShape[51];
-static int AGO3_C_HUShape[26];
+static int AGO3_C_WaveEnvelopedFistShape[51] =
+{
+    11, 28, 36, 44, 49, 53, 56, 58, 60, 61, 62, 63, 63, 63, 63, 63, 62,
+    60, 59, 57, 54, 51, 47, 43, 40, 36, 32, 29, 26, 23, 20, 17, 15, 14,
+    12, 10, 9, 8, 7, 7, 6, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0
+};
+static int AGO3_C_HUShape[25] =
+{
+    20, 20, 21, 22, 23, 25, 27, 29, 31, 33, 36, 40, 42,
+    45, 48, 53, 57, 62, 67, 74, 80, 87, 95, 106, 118
+};
 
 extern "C" void GLI_xSetMaterialTextureDecalage(GLI_tdstMaterial_* hMaterial, float fUSpeed, float fVSpeed, int unused, int bSwitch);
 extern "C" unsigned int AGO2_MEM_Alloc(unsigned int Size);
@@ -1882,7 +1891,7 @@ extern unsigned int AGO_G_CurrentVU1Frame;
 int AGO3_FistSmoke::m_hHandle;
 
 AGO3_TurningFistSmoke* AGO3_TurningFistSmoke::m_pAGO3_TFS_Object;
-int AGO3_TurningFistSmoke::m_bInProgress[2];
+int AGO3_TurningFistSmoke::m_bInProgress[2] = { 0, 0 };
 C_Vector AGO3_TurningFistSmoke::m_a_stInitialSpriteDirection[2];
 C_Vector AGO3_TurningFistSmoke::m_a_stInitialSpritePosition[2];
 
@@ -1906,9 +1915,55 @@ float AGO3_ScoreDisplay::m_a_fUV[12][2] =
     { 0.0f, 0.8333334f }, { 0.0f, 0.6666667f }, { 0.0f, 0.5f }, { 0.0f, 0.33333334f }, { 0.0f, 0.16666667f }, { 0.0f, 0.0f }
 };
 
-float AGO3_ScoreDisplay::m_a_fSize[4] = { 0.5f, 0.16666667f };
+
+const float AGO3_ScoreDisplay::m_a_fSize[2] = { 0.5f, 0.16666667f };
 
 int AGO3_ScoreDisplay::m_a_dwScore[12] = { -1, 10, 30, 100, 250, 1500, -2, 20, 60, 200, 500, 3000 };
+
+float AGO3_LightExplosion::m_a_fCloudExpansionTrajectory1[10] = { 0.28079998f, 0.43199998f, 0.5832f, 0.6696f, 0.7128f, 0.7344f, 0.7559999f, 0.7559999f, 0.77760005f, 0.77760005f };
+float AGO3_LightExplosion::m_a_fCloudExpansionTrajectory2[10] = { 0.072000004f, 0.1728f, 0.36f, 0.47520006f, 0.7056f, 0.84959996f, 0.9504001f, 1.008f, 1.0368001f, 1.0224f };
+float AGO3_LightExplosion::m_a_fAnimatedCloud[12][4] =
+{
+    { 0.0f, 0.75f, 0.25f, 1.0f }, { 0.25f, 0.75f, 0.5f, 1.0f }, { 0.5f, 0.75f, 0.75f, 1.0f }, { 0.75f, 0.75f, 1.0f, 1.0f },
+    { 0.0f, 0.5f, 0.25f, 0.75f }, { 0.25f, 0.5f, 0.5f, 0.75f }, { 0.5f, 0.5f, 0.75f, 0.75f }, { 0.75f, 0.5f, 1.0f, 0.75f },
+    { 0.0f, 0.25f, 0.25f, 0.5f }, { 0.25f, 0.25f, 0.5f, 0.5f }, { 0.5f, 0.25f, 0.75f, 0.5f }, { 0.75f, 0.25f, 1.0f, 0.5f }
+};
+float AGO3_LightExplosion::m_a_fParticleID[4][4] =
+{
+    { 0.0f, 0.0f, 0.25f, 0.25f }, { 0.25f, 0.0f, 0.5f, 0.25f }, { 0.5f, 0.0f, 0.75f, 0.25f }, { 0.75f, 0.0f, 1.0f, 0.25f }
+};
+
+int AGO3_SphericalRadiance::m_a_hHandle[10] = { 0 };
+
+int AGO3_DigitalScoreDisplay::m_a_hHandle[2] = { 0, 0 };
+int AGO3_DigitalScoreDisplay::m_bVisible[2] = { 1, 0 };
+float AGO3_DigitalScoreDisplay::m_fSpinningTime[2] = { 0.0f, 0.0f };
+float AGO3_DigitalScoreDisplay::m_fSpinningBaseTime[2] = { 0.0f, 0.0f };
+float AGO3_DigitalScoreDisplay::m_a_fScoreToAdd[2] = { 0.0f, 0.0f };
+float AGO3_DigitalScoreDisplay::m_a_fScoreToAddPerSec[2] = { 0.0f, 0.0f };
+float AGO3_DigitalScoreDisplay::m_a_fScoreContainer[12] = { 0.0f, 0.0f, 0.890625f, 0.3203125f, 0.0f, 0.3359375f, 0.875f, 0.4921875f, 0.0f, 0.515625f, 0.875f, 0.671875f };
+float AGO3_DigitalScoreDisplay::m_a_fDigitXY[2][5][2] =
+{
+    { { 0.625f, 0.0703125f }, { 0.484375f, 0.0703125f }, { 0.3515625f, 0.0703125f }, { 0.2109375f, 0.0703125f }, { 0.0703125f, 0.0703125f } },
+    { { 0.7109375f, 0.0234375f }, { 0.6015625f, 0.0234375f }, { 0.5f, 0.0234375f }, { 0.390625f, 0.0234375f }, { 0.0f, 0.0f } }
+};
+float AGO3_DigitalScoreDisplay::m_a_fDigitSizeOnContainer[4] = { 0.140625f, 0.171875f, 0.1015625f, 0.1171875f };
+float AGO3_DigitalScoreDisplay::m_a_fGlowing[4] = { 0.0f, 0.71875f, 0.890625f, 0.9921875f };
+const float AGO3_DigitalScoreDisplay::m_a_fDigitSize[2] = { 0.0859375f, 0.0859375f };
+float AGO3_DigitalScoreDisplay::m_a_fDigitUV[10][2] =
+{
+    { 0.9140625f, 0.84375f }, { 0.9140625f, 0.75f }, { 0.9140625f, 0.65625f }, { 0.9140625f, 0.5625f }, { 0.9140625f, 0.46875f },
+    { 0.9140625f, 0.375f }, { 0.9140625f, 0.28125f }, { 0.9140625f, 0.1875f }, { 0.9140625f, 0.09375f }, { 0.9140625f, 0.0f }
+};
+const unsigned int AGO3_DigitalScoreDisplay::m_a_dwNumDigits[2] = { 5, 4 };
+float AGO3_DigitalScoreDisplay::m_a_fVibrationDisplacement[2] = { 0.0f, 0.0f };
+const float AGO3_DigitalScoreDisplay::m_fHeightDifference[1] = { 0.0f };
+unsigned int AGO3_DigitalScoreDisplay::m_dwComboID = 1;
+float AGO3_DigitalScoreDisplay::m_a_fVibrationDelay[2] = { 2.0f, 4.0f };
+float AGO3_DigitalScoreDisplay::m_a_fVibrationFrequency[4] = { 0.0f, 0.06666667f, 0.06666667f, 0.06666667f };
+float AGO3_DigitalScoreDisplay::m_a_fVibrationRange[4] = { 0.0f, 0.5f, 0.7f, 1.0f };
+
+char AGO3_Transition::m_szThreeDots[4] = "...";
 
 /* Originally emitted under Action.c, but this C++ member must be compiled
  * in the translation unit that declares AGO3_ScrollMatUV. */
@@ -8620,7 +8675,8 @@ void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
     float fY1;
     float fX2;
     float fY2;
-    float* pXY;
+    float* pfXY;
+    unsigned int dwDigit;
 
     if (m_hHandleID == 1 && m_bVisible[0])
     {
@@ -8638,17 +8694,16 @@ void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
             fY1 += m_a_fVibrationDisplacement[iScoreID];
             if (m_fSpinningTime[iScoreID] == 0.0f)
             {
-                for (i = 0; i < m_a_dwNumDigits[iScoreID]; i++)
+                for (i = 0, dwDigit = 0; i < m_a_dwNumDigits[iScoreID]; dwDigit += 4, i++)
                 {
-                    pXY = m_a_fDigitScreenXY[iScoreID][i];
-                    GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + pXY[0], fY1 + pXY[1], fX + pXY[0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fY1 + pXY[1] + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1], m_a_fDigitUV[m_a_dwDigit[iScoreID][i]][0], m_a_fDigitSize[0] + m_a_fDigitUV[m_a_dwDigit[iScoreID][i]][0], m_a_fDigitUV[m_a_dwDigit[iScoreID][i]][1], m_a_fDigitSize[1] + m_a_fDigitUV[m_a_dwDigit[iScoreID][i]][1], m_pMat1);
+                    pfXY = m_a_fDigitScreenXY[iScoreID][i];
+                    GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + pfXY[0], fY1 + pfXY[1], fX + pfXY[0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fY1 + pfXY[1] + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1], m_a_fDigitUV[*(int*)((char*)m_a_dwDigit[iScoreID] + dwDigit)][0], m_a_fDigitSize[0] + m_a_fDigitUV[*(int*)((char*)m_a_dwDigit[iScoreID] + dwDigit)][0], m_a_fDigitUV[*(int*)((char*)m_a_dwDigit[iScoreID] + dwDigit)][1], m_a_fDigitSize[1] + m_a_fDigitUV[*(int*)((char*)m_a_dwDigit[iScoreID] + dwDigit)][1], m_pMat1);
                 }
             }
             else
             {
                 for (i = 0; i < m_a_dwNumDigits[iScoreID]; i++)
                 {
-                    unsigned int dwDigit;
                     float fDigit;
                     float fV;
                     float fPercentage;
@@ -8662,16 +8717,16 @@ void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
                     if (dwDigit != 9)
                     {
                         fV = 0.09375f * fPercentage;
-                        pXY = m_a_fDigitScreenXY[iScoreID][i];
-                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + pXY[0], fY1 + pXY[1], fX + pXY[0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fY1 + pXY[1] + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1], m_a_fDigitUV[dwDigit][0], m_a_fDigitSize[0] + m_a_fDigitUV[dwDigit][0], m_a_fDigitUV[dwDigit][1] - fV, m_a_fDigitSize[1] + m_a_fDigitUV[dwDigit][1] - fV, m_pMat1);
+                        pfXY = m_a_fDigitScreenXY[iScoreID][i];
+                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + pfXY[0], fY1 + pfXY[1], fX + pfXY[0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fY1 + pfXY[1] + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1], m_a_fDigitUV[dwDigit][0], m_a_fDigitSize[0] + m_a_fDigitUV[dwDigit][0], m_a_fDigitUV[dwDigit][1] - fV, m_a_fDigitSize[1] + m_a_fDigitUV[dwDigit][1] - fV, m_pMat1);
                     }
                     else
                     {
                         fV = 0.09375f * (1.0f - fPercentage);
                         fY = fPercentage * m_a_fDigitSizeOnScreen[iScoreID * 2 + 1];
-                        pXY = m_a_fDigitScreenXY[iScoreID][i];
-                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + pXY[0], fY1 + pXY[1], fX + pXY[0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fY + (fY1 + pXY[1]), m_a_fDigitUV[0][0], m_a_fDigitUV[0][0] + m_a_fDigitSize[0], m_a_fDigitUV[0][1] + fV, m_a_fDigitUV[0][1] + m_a_fDigitSize[1] - m_fHeightDifference[0], m_pMat1);
-                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + pXY[0], fY + (fY1 + pXY[1]), fX + pXY[0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fY1 + pXY[1] + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1], m_a_fDigitUV[9][0], m_a_fDigitUV[9][0] + m_a_fDigitSize[0], m_a_fDigitUV[9][1], m_fHeightDifference[0] + (m_a_fDigitUV[9][1] + fV), m_pMat1);
+                        pfXY = m_a_fDigitScreenXY[iScoreID][i];
+                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + pfXY[0], fY1 + pfXY[1], fX + pfXY[0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fY + (fY1 + pfXY[1]), m_a_fDigitUV[0][0], m_a_fDigitUV[0][0] + m_a_fDigitSize[0], m_a_fDigitUV[0][1] + fV, m_a_fDigitUV[0][1] + m_a_fDigitSize[1] - m_fHeightDifference[0], m_pMat1);
+                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + pfXY[0], fY + (fY1 + pfXY[1]), fX + pfXY[0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fY1 + pfXY[1] + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1], m_a_fDigitUV[9][0], m_a_fDigitUV[9][0] + m_a_fDigitSize[0], m_a_fDigitUV[9][1], m_fHeightDifference[0] + (m_a_fDigitUV[9][1] + fV), m_pMat1);
                     }
                 }
             }
@@ -8679,8 +8734,8 @@ void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
             {
                 fX2 = fX + m_a_fComboPositionOnScreen[0][0];
                 fY2 = m_a_fVibrationDisplacement[1] + (fY + m_a_fComboPositionOnScreen[2][1]);
-                pXY = &m_a_fScoreContainer[m_dwComboID * 4];
-                GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX2, fY2, fX2 + m_a_fScoreOnScreen[2], fY2 + m_a_fScoreOnScreen[3], pXY[0], pXY[2], pXY[1], pXY[3], m_pMat1);
+                pfXY = &m_a_fScoreContainer[m_dwComboID * 4];
+                GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX2, fY2, fX2 + m_a_fScoreOnScreen[2], fY2 + m_a_fScoreOnScreen[3], pfXY[0], pfXY[2], pfXY[1], pfXY[3], m_pMat1);
             }
         }
         fY += m_a_fVibrationDisplacement[0];

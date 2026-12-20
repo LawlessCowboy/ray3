@@ -3353,7 +3353,7 @@ struct SECT_tdstSector_ {
 };
 
 unsigned short guw_NbVectorArrayCpt;
-char cCanTestStatic;
+char cCanTestStatic = 1;
 tdstInternalStructurCineinfo_ gst_Ideal;
 anon_3 gast_VectorArrayCpt[256];
 char cJustBetterPos;

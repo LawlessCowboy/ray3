@@ -4534,8 +4534,30 @@ struct tdstTreeInterpret_ {
 
 unsigned int PLD_g_ulNumberOfFixVisualMaterials;
 unsigned int PLD_g_ulNumberOfTransitionVisualMaterials;
-stStructDef_ g_stStructArray[228];
-unsigned int g_ulEngineClass;
+/* Structure sizes of the binarized engine data (one entry per structure id). */
+stStructDef_ g_stStructArray[228] =
+{
+    1, 8, 8, 8, 8, 14, 4, 14, 16, 12, 8, 4,
+    40, 16, 12, 12, 38, 6, 6, 16, 112, 48, 36, 8,
+    12, 32, 8, 8, 12, 36, 32, 6, 28, 12, 12, 12,
+    12, 32, 8, 8, 8, 4, 16, 16, 16, 24, 12, 104,
+    8, 96, 20, 12, 6, 1, 128, 44, 148, 16, 24, 480,
+    8, 12, 4, 60, 16, 12, 20, 24, 4, 2, 96, 4,
+    8, 8, 12, 8, 8, 456, 16, 8, 24, 6, 6, 4,
+    2, 2, 32, 68, 16, 12, 36, 4, 36, 6, 100, 12,
+    368, 512, 880, 368, 136, 368, 364, 40, 28, 16, 124, 28,
+    28, 16, 6, 244, 260, 6008, 1, 1, 20, 24, 304, 124,
+    600, 224, 36, 12, 2, 8, 8, 8, 12, 72, 8, 24,
+    44, 16, 12, 8, 8, 8, 28, 32, 32, 16, 12, 64,
+    24, 12, 16, 8, 16, 12, 4, 8, 4, 4, 8, 8,
+    12, 12, 20, 20, 60, 16, 4, 12, 28, 12, 20, 36,
+    20, 12, 4, 20, 8, 40, 12, 256, 16, 12, 16, 12,
+    20, 12, 20, 220, 4, 8, 24, 4, 64, 16, 96, 20,
+    144, 396, 12, 20, 12, 128, 12, 288, 4, 40, 12, 12,
+    8, 4, 56, 80, 24, 204, 12, 14, 6, 4786, 24, 8,
+    4, 4, 68, 8, 12, 16, 40, 4, 6, 36, 16, 6
+};
+unsigned int g_ulEngineClass = 0x38;
 unsigned int PLD_g_NextVideoParamSaved;
 unsigned int g_bIsInTutorial;
 unsigned int g_bIsInMapinter;
@@ -4544,7 +4566,7 @@ unsigned int g_bIsInEncyclo;
 unsigned int bSwamp_60;
 unsigned int g_bEndGame;
 char MapInterName[9];
-unsigned char g_ucIdOfNextTransitionbloc;
+unsigned char g_ucIdOfNextTransitionbloc = 0xFF;
 unsigned long g_NbPersoWithSettingsInFix;
 int g_iNbPersoOfFixInDynamicHierarchy;
 int G_DMM_CurrentAllocMode;
@@ -6017,6 +6039,16 @@ void fn_v_Transition_CorrectTextureChannelTable(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
+/* Sound bank name of a character ("I" + personal id): retail has a single
+ * local static (s_szNumericName$412) shared by PLD_fn_vLoadLevel and
+ * PLD_fn_vUnLoadLevelFamilies, i.e. one inline helper used by both. */
+inline char* PLD_fn_szGetCharacterBankName(unsigned char ucCharacterId)
+{
+    static char s_szNumericName[5] = "I";
+    sprintf(s_szNumericName + 1, "%d", ucCharacterId);
+    return s_szNumericName;
+}
+
 void PLD_fn_vLoadLevel(char* _szLevelName)
 {
     static char szTransitIdentifier[9] = "transit ";
@@ -6384,7 +6416,7 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
 
                 if (GAM_fn_bIsActorToLoad(ucCharacterId))
                 {
-                    static char s_szNumericName[5] = "I"; sprintf(s_szNumericName + 1, "%d", ucCharacterId); SND_fn_bLoadBank(s_szNumericName);
+                    SND_fn_bLoadBank(PLD_fn_szGetCharacterBankName(ucCharacterId));
                 }
             }
         }
@@ -6438,9 +6470,8 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
 void PLD_fn_vUnLoadLevelFamilies(void)
 {
     tdstFamilyList_* p_stThisFamily;
-    static char s_szNumericName[5] = "I";
 
-    { HIE_tdstSuperObject_* hCharacter; for (hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn; hCharacter; hCharacter = hCharacter->hNextBrotherDyn) { if (hCharacter->ulTypeOfLinkedObject == 2 && (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucOptional & 2)) { unsigned char ucCharacterId = fn_ucFindPersonalIdOfPersonalType(hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->otObjectPersonalType); if (GAM_fn_bIsActorToLoad(ucCharacterId)) { sprintf(s_szNumericName + 1, "%d", ucCharacterId); SND_fn_bUnloadBank(s_szNumericName); } } } }
+    { HIE_tdstSuperObject_* hCharacter; for (hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn; hCharacter; hCharacter = hCharacter->hNextBrotherDyn) { if (hCharacter->ulTypeOfLinkedObject == 2 && (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucOptional & 2)) { unsigned char ucCharacterId = fn_ucFindPersonalIdOfPersonalType(hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->otObjectPersonalType); if (GAM_fn_bIsActorToLoad(ucCharacterId)) { SND_fn_bUnloadBank(PLD_fn_szGetCharacterBankName(ucCharacterId)); } } } }
 
     for (p_stThisFamily = g_stEngineStructure.hFamilyList.hFirstElementDyn; p_stThisFamily; p_stThisFamily = p_stThisFamily->hNextBrotherDyn)
     {

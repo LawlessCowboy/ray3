@@ -1617,12 +1617,1607 @@ tagGScontext g_gsContext;
    function pointer; the debug record typed it as int. */
 void* (*PS2glAllocator)(int);
 int g_pPS2glApiTable;
-tagPS2glApiTable g_PS2glApiTableImp;
+/* PS2GL entry points dispatched through the API tables below. */
+void impPS2glAccum(unsigned int, float);
+void impPS2glAlphaFunc(unsigned int, float);
+unsigned char impPS2glAreTexturesResident(int, unsigned int*, unsigned char*);
+void impPS2glArrayElement(int);
+void impPS2glBegin(unsigned int);
+void impPS2glBindTexture(unsigned int, unsigned int);
+void impPS2glBitmap(int, int, float, float, float, float, unsigned char*);
+void impPS2glBlendFunc(unsigned int, unsigned int);
+void impPS2glCallList(unsigned int);
+void impPS2glCallLists(int, unsigned int, void*);
+void impPS2glClear(unsigned int);
+void impPS2glClearAccum(float, float, float, float);
+void impPS2glClearColor(float, float, float, float);
+void impPS2glClearDepth(double);
+void impPS2glClearIndex(float);
+void impPS2glClearStencil(int);
+void impPS2glClipPlane(unsigned int, double*);
+void impPS2glColor3b(signed char, signed char, signed char);
+void impPS2glColor3bv(signed char*);
+void impPS2glColor3d(double, double, double);
+void impPS2glColor3dv(double*);
+void impPS2glColor3f(float, float, float);
+void impPS2glColor3fv(float*);
+void impPS2glColor3i(int, int, int);
+void impPS2glColor3iv(int*);
+void impPS2glColor3s(short, short, short);
+void impPS2glColor3sv(short*);
+void impPS2glColor3ub(unsigned char, unsigned char, unsigned char);
+void impPS2glColor3ubv(unsigned char*);
+void impPS2glColor3ui(unsigned int, unsigned int, unsigned int);
+void impPS2glColor3uiv(unsigned int*);
+void impPS2glColor3us(unsigned short, unsigned short, unsigned short);
+void impPS2glColor3usv(unsigned short*);
+void impPS2glColor4b(signed char, signed char, signed char, signed char);
+void impPS2glColor4bv(signed char*);
+void impPS2glColor4d(double, double, double, double);
+void impPS2glColor4dv(double*);
+void impPS2glColor4f(float, float, float, float);
+void impPS2glColor4fv(float*);
+void impPS2glColor4i(int, int, int, int);
+void impPS2glColor4iv(int*);
+void impPS2glColor4s(short, short, short, short);
+void impPS2glColor4sv(short*);
+void impPS2glColor4ub(unsigned char, unsigned char, unsigned char, unsigned char);
+void impPS2glColor4ubv(unsigned char*);
+void impPS2glColor4ui(unsigned int, unsigned int, unsigned int, unsigned int);
+void impPS2glColor4uiv(unsigned int*);
+void impPS2glColor4us(unsigned short, unsigned short, unsigned short, unsigned short);
+void impPS2glColor4usv(unsigned short*);
+void impPS2glColorMask(unsigned char, unsigned char, unsigned char, unsigned char);
+void impPS2glColorMaterial(unsigned int, unsigned int);
+void impPS2glColorPointer(int, unsigned int, int, void*);
+void impPS2glCopyPixels(int, int, int, int, unsigned int);
+void impPS2glCopyTexImage1D(unsigned int, int, unsigned int, int, int, int, int);
+void impPS2glCopyTexImage2D(unsigned int, int, unsigned int, int, int, int, int, int);
+void impPS2glCopyTexSubImage1D(unsigned int, int, int, int, int, int);
+void impPS2glCopyTexSubImage2D(unsigned int, int, int, int, int, int, int, int);
+void impPS2glCullFace(unsigned int);
+void impPS2glDeleteLists(unsigned int, int);
+void impPS2glDeleteTextures(int, unsigned int*);
+void impPS2glDepthFunc(unsigned int);
+void impPS2glDepthMask(unsigned char);
+void impPS2glDepthRange(double, double);
+void impPS2glDisable(unsigned int);
+void impPS2glDisableClientState(unsigned int);
+void impPS2glDrawArrays(unsigned int, int, int);
+void impPS2glDrawBuffer(unsigned int);
+void impPS2glDrawElements(unsigned int, int, unsigned int, void*);
+void impPS2glDrawPixels(int, int, unsigned int, unsigned int, void*);
+void impPS2glEdgeFlag(unsigned char);
+void impPS2glEdgeFlagPointer(int, void*);
+void impPS2glEdgeFlagv(unsigned char*);
+void impPS2glEnable(unsigned int);
+void impPS2glEnableClientState(unsigned int);
+void impPS2glEnd(void);
+void impPS2glEndList(void);
+void impPS2glEvalCoord1d(double);
+void impPS2glEvalCoord1dv(double*);
+void impPS2glEvalCoord1f(float);
+void impPS2glEvalCoord1fv(float*);
+void impPS2glEvalCoord2d(double, double);
+void impPS2glEvalCoord2dv(double*);
+void impPS2glEvalCoord2f(float, float);
+void impPS2glEvalCoord2fv(float*);
+void impPS2glEvalMesh1(unsigned int, int, int);
+void impPS2glEvalMesh2(unsigned int, int, int, int, int);
+void impPS2glEvalPoint1(int);
+void impPS2glEvalPoint2(int, int);
+void impPS2glFeedbackBuffer(int, unsigned int, float*);
+void impPS2glFinish(void);
+void impPS2glFlush(void);
+void impPS2glFogf(unsigned int, float);
+void impPS2glFogfv(unsigned int, float*);
+void impPS2glFogi(unsigned int, int);
+void impPS2glFogiv(unsigned int, int*);
+void impPS2glFrontFace(unsigned int);
+void impPS2glFrustum(double, double, double, double, double, double);
+unsigned int impPS2glGenLists(int);
+void impPS2glGenTextures(int, unsigned int*);
+void impPS2glGetBooleanv(unsigned int, unsigned char*);
+void impPS2glGetClipPlane(unsigned int, double*);
+void impPS2glGetDoublev(unsigned int, double*);
+unsigned int impPS2glGetError(void);
+void impPS2glGetFloatv(unsigned int, float*);
+void impPS2glGetIntegerv(unsigned int, int*);
+void impPS2glGetLightfv(unsigned int, unsigned int, float*);
+void impPS2glGetLightiv(unsigned int, unsigned int, int*);
+void impPS2glGetMapdv(unsigned int, unsigned int, double*);
+void impPS2glGetMapfv(unsigned int, unsigned int, float*);
+void impPS2glGetMapiv(unsigned int, unsigned int, int*);
+void impPS2glGetMaterialfv(unsigned int, unsigned int, float*);
+void impPS2glGetMaterialiv(unsigned int, unsigned int, int*);
+void impPS2glGetPixelMapfv(unsigned int, float*);
+void impPS2glGetPixelMapuiv(unsigned int, unsigned int*);
+void impPS2glGetPixelMapusv(unsigned int, unsigned short*);
+void impPS2glGetPointerv(unsigned int, char**);
+void impPS2glGetPolygonStipple(unsigned char*);
+unsigned char* impPS2glGetString(unsigned int);
+void impPS2glGetTexEnvfv(unsigned int, unsigned int, float*);
+void impPS2glGetTexEnviv(unsigned int, unsigned int, int*);
+void impPS2glGetTexGendv(unsigned int, unsigned int, double*);
+void impPS2glGetTexGenfv(unsigned int, unsigned int, float*);
+void impPS2glGetTexGeniv(unsigned int, unsigned int, int*);
+void impPS2glGetTexImage(unsigned int, int, unsigned int, unsigned int, void*);
+void impPS2glGetTexLevelParameterfv(unsigned int, int, unsigned int, float*);
+void impPS2glGetTexLevelParameteriv(unsigned int, int, unsigned int, int*);
+void impPS2glGetTexParameterfv(unsigned int, unsigned int, float*);
+void impPS2glGetTexParameteriv(unsigned int, unsigned int, int*);
+void impPS2glHint(unsigned int, unsigned int);
+void impPS2glIndexMask(unsigned int);
+void impPS2glIndexPointer(unsigned int, int, void*);
+void impPS2glIndexd(double);
+void impPS2glIndexdv(double*);
+void impPS2glIndexf(float);
+void impPS2glIndexfv(float*);
+void impPS2glIndexi(int);
+void impPS2glIndexiv(int*);
+void impPS2glIndexs(short);
+void impPS2glIndexsv(short*);
+void impPS2glIndexub(unsigned char);
+void impPS2glIndexubv(unsigned char*);
+void impPS2glInitNames(void);
+void impPS2glInterleavedArrays(unsigned int, int, void*);
+unsigned char impPS2glIsEnabled(unsigned int);
+unsigned char impPS2glIsList(unsigned int);
+unsigned char impPS2glIsTexture(unsigned int);
+void impPS2glLightModelf(unsigned int, float);
+void impPS2glLightModelfv(unsigned int, float*);
+void impPS2glLightModeli(unsigned int, int);
+void impPS2glLightModeliv(unsigned int, int*);
+void impPS2glLightf(unsigned int, unsigned int, float);
+void impPS2glLightfv(unsigned int, unsigned int, float*);
+void impPS2glLighti(unsigned int, unsigned int, int);
+void impPS2glLightiv(unsigned int, unsigned int, int*);
+void impPS2glLineStipple(int, unsigned short);
+void impPS2glLineWidth(float);
+void impPS2glListBase(unsigned int);
+void impPS2glLoadIdentity(void);
+void impPS2glLoadMatrixd(double*);
+void impPS2glLoadMatrixf(float*);
+void impPS2glLoadName(unsigned int);
+void impPS2glLogicOp(unsigned int);
+void impPS2glMap1d(unsigned int, double, double, int, int, double*);
+void impPS2glMap1f(unsigned int, float, float, int, int, float*);
+void impPS2glMap2d(unsigned int, double, double, int, int, double, double, int, int, double*);
+void impPS2glMap2f(unsigned int, float, float, int, int, float, float, int, int, float*);
+void impPS2glMapGrid1d(int, double, double);
+void impPS2glMapGrid1f(int, float, float);
+void impPS2glMapGrid2d(int, double, double, int, double, double);
+void impPS2glMapGrid2f(int, float, float, int, float, float);
+void impPS2glMaterialf(unsigned int, unsigned int, float);
+void impPS2glMaterialfv(unsigned int, unsigned int, float*);
+void impPS2glMateriali(unsigned int, unsigned int, int);
+void impPS2glMaterialiv(unsigned int, unsigned int, int*);
+void impPS2glMatrixMode(unsigned int);
+void impPS2glMultMatrixd(double*);
+void impPS2glMultMatrixf(float*);
+void impPS2glNewList(unsigned int, unsigned int);
+void impPS2glNormal3b(signed char, signed char, signed char);
+void impPS2glNormal3bv(signed char*);
+void impPS2glNormal3d(double, double, double);
+void impPS2glNormal3dv(double*);
+void impPS2glNormal3f(float, float, float);
+void impPS2glNormal3fv(float*);
+void impPS2glNormal3i(int, int, int);
+void impPS2glNormal3iv(int*);
+void impPS2glNormal3s(short, short, short);
+void impPS2glNormal3sv(short*);
+void impPS2glNormalPointer(unsigned int, int, void*);
+void impPS2glOrtho(float, float, float, float, float, float);
+void impPS2glPassThrough(float);
+void impPS2glPixelMapfv(unsigned int, int, float*);
+void impPS2glPixelMapuiv(unsigned int, int, unsigned int*);
+void impPS2glPixelMapusv(unsigned int, int, unsigned short*);
+void impPS2glPixelStoref(unsigned int, float);
+void impPS2glPixelStorei(unsigned int, int);
+void impPS2glPixelTransferf(unsigned int, float);
+void impPS2glPixelTransferi(unsigned int, int);
+void impPS2glPixelZoom(float, float);
+void impPS2glPointSize(float);
+void impPS2glPolygonMode(unsigned int, unsigned int);
+void impPS2glPolygonOffset(float, float);
+void impPS2glPolygonStipple(unsigned char*);
+void impPS2glPopAttrib(void);
+void impPS2glPopClientAttrib(void);
+void impPS2glPopMatrix(void);
+void impPS2glPopName(void);
+void impPS2glPrioritizeTextures(int, unsigned int*, float*);
+void impPS2glPushAttrib(unsigned int);
+void impPS2glPushClientAttrib(unsigned int);
+void impPS2glPushMatrix(void);
+void impPS2glPushName(unsigned int);
+void impPS2glRasterPos2d(double, double);
+void impPS2glRasterPos2dv(double*);
+void impPS2glRasterPos2f(float, float);
+void impPS2glRasterPos2fv(float*);
+void impPS2glRasterPos2i(int, int);
+void impPS2glRasterPos2iv(int*);
+void impPS2glRasterPos2s(short, short);
+void impPS2glRasterPos2sv(short*);
+void impPS2glRasterPos3d(double, double, double);
+void impPS2glRasterPos3dv(double*);
+void impPS2glRasterPos3f(float, float, float);
+void impPS2glRasterPos3fv(float*);
+void impPS2glRasterPos3i(int, int, int);
+void impPS2glRasterPos3iv(int*);
+void impPS2glRasterPos3s(short, short, short);
+void impPS2glRasterPos3sv(short*);
+void impPS2glRasterPos4d(double, double, double, double);
+void impPS2glRasterPos4dv(double*);
+void impPS2glRasterPos4f(float, float, float, float);
+void impPS2glRasterPos4fv(float*);
+void impPS2glRasterPos4i(int, int, int, int);
+void impPS2glRasterPos4iv(int*);
+void impPS2glRasterPos4s(short, short, short, short);
+void impPS2glRasterPos4sv(short*);
+void impPS2glReadBuffer(unsigned int);
+void impPS2glReadPixels(int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glRectd(double, double, double, double);
+void impPS2glRectdv(double*, double*);
+void impPS2glRectf(float, float, float, float);
+void impPS2glRectfv(float*, float*);
+void impPS2glRecti(int, int, int, int);
+void impPS2glRectiv(int*, int*);
+void impPS2glRects(short, short, short, short);
+void impPS2glRectsv(short*, short*);
+int impPS2glRenderMode(unsigned int);
+void impPS2glRotated(double, double, double, double);
+void impPS2glRotatef(float, float, float, float);
+void impPS2glScaled(double, double, double);
+void impPS2glScalef(float, float, float);
+void impPS2glScissor(int, int, int, int);
+void impPS2glSelectBuffer(int, unsigned int*);
+void impPS2glShadeModel(unsigned int);
+void impPS2glStencilFunc(unsigned int, int, unsigned int);
+void impPS2glStencilMask(unsigned int);
+void impPS2glStencilOp(unsigned int, unsigned int, unsigned int);
+void impPS2glTexCoord1d(double);
+void impPS2glTexCoord1dv(double*);
+void impPS2glTexCoord1f(float);
+void impPS2glTexCoord1fv(float*);
+void impPS2glTexCoord1i(int);
+void impPS2glTexCoord1iv(int*);
+void impPS2glTexCoord1s(short);
+void impPS2glTexCoord1sv(short*);
+void impPS2glTexCoord2d(double, double);
+void impPS2glTexCoord2dv(double*);
+void impPS2glTexCoord2f(float, float);
+void impPS2glTexCoord2fv(float*);
+void impPS2glTexCoord2i(int, int);
+void impPS2glTexCoord2iv(int*);
+void impPS2glTexCoord2s(short, short);
+void impPS2glTexCoord2sv(short*);
+void impPS2glTexCoord3d(double, double, double);
+void impPS2glTexCoord3dv(double*);
+void impPS2glTexCoord3f(float, float, float);
+void impPS2glTexCoord3fv(float*);
+void impPS2glTexCoord3i(int, int, int);
+void impPS2glTexCoord3iv(int*);
+void impPS2glTexCoord3s(short, short, short);
+void impPS2glTexCoord3sv(short*);
+void impPS2glTexCoord4d(double, double, double, double);
+void impPS2glTexCoord4dv(double*);
+void impPS2glTexCoord4f(float, float, float, float);
+void impPS2glTexCoord4fv(float*);
+void impPS2glTexCoord4i(int, int, int, int);
+void impPS2glTexCoord4iv(int*);
+void impPS2glTexCoord4s(short, short, short, short);
+void impPS2glTexCoord4sv(short*);
+void impPS2glTexCoordPointer(int, unsigned int, int, void*);
+void impPS2glTexEnvf(unsigned int, unsigned int, float);
+void impPS2glTexEnvfv(unsigned int, unsigned int, float*);
+void impPS2glTexEnvi(unsigned int, unsigned int, int);
+void impPS2glTexEnviv(unsigned int, unsigned int, int*);
+void impPS2glTexGend(unsigned int, unsigned int, double);
+void impPS2glTexGendv(unsigned int, unsigned int, double*);
+void impPS2glTexGenf(unsigned int, unsigned int, float);
+void impPS2glTexGenfv(unsigned int, unsigned int, float*);
+void impPS2glTexGeni(unsigned int, unsigned int, int);
+void impPS2glTexGeniv(unsigned int, unsigned int, int*);
+void impPS2glTexImage1D(unsigned int, int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glTexImage2D(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glTexParameterf(unsigned int, unsigned int, float);
+void impPS2glTexParameterfv(unsigned int, unsigned int, float*);
+void impPS2glTexParameteri(unsigned int, unsigned int, int);
+void impPS2glTexParameteriv(unsigned int, unsigned int, int*);
+void impPS2glTexSubImage1D(unsigned int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glTexSubImage2D(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glTranslated(double, double, double);
+void impPS2glTranslatef(float, float, float);
+void impPS2glVertex2d(double, double);
+void impPS2glVertex2dv(double*);
+void impPS2glVertex2f(float, float);
+void impPS2glVertex2fv(float*);
+void impPS2glVertex2i(int, int);
+void impPS2glVertex2iv(int*);
+void impPS2glVertex2s(short, short);
+void impPS2glVertex2sv(short*);
+void impPS2glVertex3d(double, double, double);
+void impPS2glVertex3dv(double*);
+void impPS2glVertex3f(float, float, float);
+void impPS2glVertex3fv(float*);
+void impPS2glVertex3i(int, int, int);
+void impPS2glVertex3iv(int*);
+void impPS2glVertex3s(short, short, short);
+void impPS2glVertex3sv(short*);
+void impPS2glVertex4d(double, double, double, double);
+void impPS2glVertex4dv(double*);
+void impPS2glVertex4f(float, float, float, float);
+void impPS2glVertex4fv(float*);
+void impPS2glVertex4i(int, int, int, int);
+void impPS2glVertex4iv(int*);
+void impPS2glVertex4s(short, short, short, short);
+void impPS2glVertex4sv(short*);
+void impPS2glVertexPointer(int, unsigned int, int, void*);
+void impPS2glViewport(int, int, int, int);
+void impPS2glColorTableEXT(unsigned int, unsigned int, int, unsigned int, unsigned int, void*);
+void impPS2glColorSubTableEXT(unsigned int, int, int, unsigned int, unsigned int, void*);
+void impPS2glGetColorTableEXT(unsigned int, unsigned int, unsigned int, void*);
+void impPS2glGetColorTableParameterivEXT(unsigned int, unsigned int, int*);
+void impPS2glGetColorTableParameterfvEXT(unsigned int, unsigned int, float*);
+void impPS2glSetGsRegister(int, unsigned long, unsigned long);
+void impPS2glGetGsRegister(int, unsigned long*);
+void impPS2glActiveTextureARB(unsigned int);
+void impPS2glClientActiveTextureARB(unsigned int);
+void impPS2glMultiTexCoord1dARB(unsigned int, double);
+void impPS2glMultiTexCoord1dvARB(unsigned int, double*);
+void impPS2glMultiTexCoord1fARB(unsigned int, float);
+void impPS2glMultiTexCoord1fvARB(unsigned int, float*);
+void impPS2glMultiTexCoord1iARB(unsigned int, int);
+void impPS2glMultiTexCoord1ivARB(unsigned int, int*);
+void impPS2glMultiTexCoord1sARB(unsigned int, short);
+void impPS2glMultiTexCoord1svARB(unsigned int, short*);
+void impPS2glMultiTexCoord2dARB(unsigned int, double, double);
+void impPS2glMultiTexCoord2dvARB(unsigned int, double*);
+void impPS2glMultiTexCoord2fARB(unsigned int, float, float);
+void impPS2glMultiTexCoord2fvARB(unsigned int, float*);
+void impPS2glMultiTexCoord2iARB(unsigned int, int, int);
+void impPS2glMultiTexCoord2ivARB(unsigned int, int*);
+void impPS2glMultiTexCoord2sARB(unsigned int, short, short);
+void impPS2glMultiTexCoord2svARB(unsigned int, short*);
+void impPS2glMultiTexCoord3dARB(unsigned int, double, double, double);
+void impPS2glMultiTexCoord3dvARB(unsigned int, double*);
+void impPS2glMultiTexCoord3fARB(unsigned int, float, float, float);
+void impPS2glMultiTexCoord3fvARB(unsigned int, float*);
+void impPS2glMultiTexCoord3iARB(unsigned int, int, int, int);
+void impPS2glMultiTexCoord3ivARB(unsigned int, int*);
+void impPS2glMultiTexCoord3sARB(unsigned int, short, short, short);
+void impPS2glMultiTexCoord3svARB(unsigned int, short*);
+void impPS2glMultiTexCoord4dARB(unsigned int, double, double, double, double);
+void impPS2glMultiTexCoord4dvARB(unsigned int, double*);
+void impPS2glMultiTexCoord4fARB(unsigned int, float, float, float, float);
+void impPS2glMultiTexCoord4fvARB(unsigned int, float*);
+void impPS2glMultiTexCoord4iARB(unsigned int, int, int, int, int);
+void impPS2glMultiTexCoord4ivARB(unsigned int, int*);
+void impPS2glMultiTexCoord4sARB(unsigned int, short, short, short, short);
+void impPS2glMultiTexCoord4svARB(unsigned int, short*);
+void impPS2glMultiColor3bARB(unsigned int, signed char, signed char, signed char);
+void impPS2glMultiColor3bvARB(unsigned int, signed char*);
+void impPS2glMultiColor3dARB(unsigned int, double, double, double);
+void impPS2glMultiColor3dvARB(unsigned int, double*);
+void impPS2glMultiColor3fARB(unsigned int, float, float, float);
+void impPS2glMultiColor3fvARB(unsigned int, float*);
+void impPS2glMultiColor3iARB(unsigned int, int, int, int);
+void impPS2glMultiColor3ivARB(unsigned int, int*);
+void impPS2glMultiColor3sARB(unsigned int, short, short, short);
+void impPS2glMultiColor3svARB(unsigned int, short*);
+void impPS2glMultiColor3ubARB(unsigned int, unsigned char, unsigned char, unsigned char);
+void impPS2glMultiColor3ubvARB(unsigned int, unsigned char*);
+void impPS2glMultiColor3uiARB(unsigned int, unsigned int, unsigned int, unsigned int);
+void impPS2glMultiColor3uivARB(unsigned int, unsigned int*);
+void impPS2glMultiColor3usARB(unsigned int, unsigned short, unsigned short, unsigned short);
+void impPS2glMultiColor3usvARB(unsigned int, unsigned short*);
+void impPS2glMultiColor4bARB(unsigned int, signed char, signed char, signed char, signed char);
+void impPS2glMultiColor4bvARB(unsigned int, signed char*);
+void impPS2glMultiColor4dARB(unsigned int, double, double, double, double);
+void impPS2glMultiColor4dvARB(unsigned int, double*);
+void impPS2glMultiColor4fARB(unsigned int, float, float, float, float);
+void impPS2glMultiColor4fvARB(unsigned int, float*);
+void impPS2glMultiColor4iARB(unsigned int, int, int, int, int);
+void impPS2glMultiColor4ivARB(unsigned int, int*);
+void impPS2glMultiColor4sARB(unsigned int, short, short, short, short);
+void impPS2glMultiColor4svARB(unsigned int, short*);
+void impPS2glMultiColor4ubARB(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char);
+void impPS2glMultiColor4ubvARB(unsigned int, unsigned char*);
+void impPS2glMultiColor4uiARB(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+void impPS2glMultiColor4uivARB(unsigned int, unsigned int*);
+void impPS2glMultiColor4usARB(unsigned int, unsigned short, unsigned short, unsigned short, unsigned short);
+void impPS2glMultiColor4usvARB(unsigned int, unsigned short*);
+
+tagPS2glApiTable g_PS2glApiTableImp = {
+    impPS2glAccum,
+    impPS2glAlphaFunc,
+    impPS2glAreTexturesResident,
+    impPS2glArrayElement,
+    impPS2glBegin,
+    impPS2glBindTexture,
+    impPS2glBitmap,
+    impPS2glBlendFunc,
+    impPS2glCallList,
+    impPS2glCallLists,
+    impPS2glClear,
+    impPS2glClearAccum,
+    impPS2glClearColor,
+    impPS2glClearDepth,
+    impPS2glClearIndex,
+    impPS2glClearStencil,
+    impPS2glClipPlane,
+    impPS2glColor3b,
+    impPS2glColor3bv,
+    impPS2glColor3d,
+    impPS2glColor3dv,
+    impPS2glColor3f,
+    impPS2glColor3fv,
+    impPS2glColor3i,
+    impPS2glColor3iv,
+    impPS2glColor3s,
+    impPS2glColor3sv,
+    impPS2glColor3ub,
+    impPS2glColor3ubv,
+    impPS2glColor3ui,
+    impPS2glColor3uiv,
+    impPS2glColor3us,
+    impPS2glColor3usv,
+    impPS2glColor4b,
+    impPS2glColor4bv,
+    impPS2glColor4d,
+    impPS2glColor4dv,
+    impPS2glColor4f,
+    impPS2glColor4fv,
+    impPS2glColor4i,
+    impPS2glColor4iv,
+    impPS2glColor4s,
+    impPS2glColor4sv,
+    impPS2glColor4ub,
+    impPS2glColor4ubv,
+    impPS2glColor4ui,
+    impPS2glColor4uiv,
+    impPS2glColor4us,
+    impPS2glColor4usv,
+    impPS2glColorMask,
+    impPS2glColorMaterial,
+    impPS2glColorPointer,
+    impPS2glCopyPixels,
+    impPS2glCopyTexImage1D,
+    impPS2glCopyTexImage2D,
+    impPS2glCopyTexSubImage1D,
+    impPS2glCopyTexSubImage2D,
+    impPS2glCullFace,
+    impPS2glDeleteLists,
+    impPS2glDeleteTextures,
+    impPS2glDepthFunc,
+    impPS2glDepthMask,
+    impPS2glDepthRange,
+    impPS2glDisable,
+    impPS2glDisableClientState,
+    impPS2glDrawArrays,
+    impPS2glDrawBuffer,
+    impPS2glDrawElements,
+    impPS2glDrawPixels,
+    impPS2glEdgeFlag,
+    impPS2glEdgeFlagPointer,
+    impPS2glEdgeFlagv,
+    impPS2glEnable,
+    impPS2glEnableClientState,
+    impPS2glEnd,
+    impPS2glEndList,
+    impPS2glEvalCoord1d,
+    impPS2glEvalCoord1dv,
+    impPS2glEvalCoord1f,
+    impPS2glEvalCoord1fv,
+    impPS2glEvalCoord2d,
+    impPS2glEvalCoord2dv,
+    impPS2glEvalCoord2f,
+    impPS2glEvalCoord2fv,
+    impPS2glEvalMesh1,
+    impPS2glEvalMesh2,
+    impPS2glEvalPoint1,
+    impPS2glEvalPoint2,
+    impPS2glFeedbackBuffer,
+    impPS2glFinish,
+    impPS2glFlush,
+    impPS2glFogf,
+    impPS2glFogfv,
+    impPS2glFogi,
+    impPS2glFogiv,
+    impPS2glFrontFace,
+    impPS2glFrustum,
+    impPS2glGenLists,
+    impPS2glGenTextures,
+    impPS2glGetBooleanv,
+    impPS2glGetClipPlane,
+    impPS2glGetDoublev,
+    impPS2glGetError,
+    impPS2glGetFloatv,
+    impPS2glGetIntegerv,
+    impPS2glGetLightfv,
+    impPS2glGetLightiv,
+    impPS2glGetMapdv,
+    impPS2glGetMapfv,
+    impPS2glGetMapiv,
+    impPS2glGetMaterialfv,
+    impPS2glGetMaterialiv,
+    impPS2glGetPixelMapfv,
+    impPS2glGetPixelMapuiv,
+    impPS2glGetPixelMapusv,
+    impPS2glGetPointerv,
+    impPS2glGetPolygonStipple,
+    impPS2glGetString,
+    impPS2glGetTexEnvfv,
+    impPS2glGetTexEnviv,
+    impPS2glGetTexGendv,
+    impPS2glGetTexGenfv,
+    impPS2glGetTexGeniv,
+    impPS2glGetTexImage,
+    impPS2glGetTexLevelParameterfv,
+    impPS2glGetTexLevelParameteriv,
+    impPS2glGetTexParameterfv,
+    impPS2glGetTexParameteriv,
+    impPS2glHint,
+    impPS2glIndexMask,
+    impPS2glIndexPointer,
+    impPS2glIndexd,
+    impPS2glIndexdv,
+    impPS2glIndexf,
+    impPS2glIndexfv,
+    impPS2glIndexi,
+    impPS2glIndexiv,
+    impPS2glIndexs,
+    impPS2glIndexsv,
+    impPS2glIndexub,
+    impPS2glIndexubv,
+    impPS2glInitNames,
+    impPS2glInterleavedArrays,
+    impPS2glIsEnabled,
+    impPS2glIsList,
+    impPS2glIsTexture,
+    impPS2glLightModelf,
+    impPS2glLightModelfv,
+    impPS2glLightModeli,
+    impPS2glLightModeliv,
+    impPS2glLightf,
+    impPS2glLightfv,
+    impPS2glLighti,
+    impPS2glLightiv,
+    impPS2glLineStipple,
+    impPS2glLineWidth,
+    impPS2glListBase,
+    impPS2glLoadIdentity,
+    impPS2glLoadMatrixd,
+    impPS2glLoadMatrixf,
+    impPS2glLoadName,
+    impPS2glLogicOp,
+    impPS2glMap1d,
+    impPS2glMap1f,
+    impPS2glMap2d,
+    impPS2glMap2f,
+    impPS2glMapGrid1d,
+    impPS2glMapGrid1f,
+    impPS2glMapGrid2d,
+    impPS2glMapGrid2f,
+    impPS2glMaterialf,
+    impPS2glMaterialfv,
+    impPS2glMateriali,
+    impPS2glMaterialiv,
+    impPS2glMatrixMode,
+    impPS2glMultMatrixd,
+    impPS2glMultMatrixf,
+    impPS2glNewList,
+    impPS2glNormal3b,
+    impPS2glNormal3bv,
+    impPS2glNormal3d,
+    impPS2glNormal3dv,
+    impPS2glNormal3f,
+    impPS2glNormal3fv,
+    impPS2glNormal3i,
+    impPS2glNormal3iv,
+    impPS2glNormal3s,
+    impPS2glNormal3sv,
+    impPS2glNormalPointer,
+    impPS2glOrtho,
+    impPS2glPassThrough,
+    impPS2glPixelMapfv,
+    impPS2glPixelMapuiv,
+    impPS2glPixelMapusv,
+    impPS2glPixelStoref,
+    impPS2glPixelStorei,
+    impPS2glPixelTransferf,
+    impPS2glPixelTransferi,
+    impPS2glPixelZoom,
+    impPS2glPointSize,
+    impPS2glPolygonMode,
+    impPS2glPolygonOffset,
+    impPS2glPolygonStipple,
+    impPS2glPopAttrib,
+    impPS2glPopClientAttrib,
+    impPS2glPopMatrix,
+    impPS2glPopName,
+    impPS2glPrioritizeTextures,
+    impPS2glPushAttrib,
+    impPS2glPushClientAttrib,
+    impPS2glPushMatrix,
+    impPS2glPushName,
+    impPS2glRasterPos2d,
+    impPS2glRasterPos2dv,
+    impPS2glRasterPos2f,
+    impPS2glRasterPos2fv,
+    impPS2glRasterPos2i,
+    impPS2glRasterPos2iv,
+    impPS2glRasterPos2s,
+    impPS2glRasterPos2sv,
+    impPS2glRasterPos3d,
+    impPS2glRasterPos3dv,
+    impPS2glRasterPos3f,
+    impPS2glRasterPos3fv,
+    impPS2glRasterPos3i,
+    impPS2glRasterPos3iv,
+    impPS2glRasterPos3s,
+    impPS2glRasterPos3sv,
+    impPS2glRasterPos4d,
+    impPS2glRasterPos4dv,
+    impPS2glRasterPos4f,
+    impPS2glRasterPos4fv,
+    impPS2glRasterPos4i,
+    impPS2glRasterPos4iv,
+    impPS2glRasterPos4s,
+    impPS2glRasterPos4sv,
+    impPS2glReadBuffer,
+    impPS2glReadPixels,
+    impPS2glRectd,
+    impPS2glRectdv,
+    impPS2glRectf,
+    impPS2glRectfv,
+    impPS2glRecti,
+    impPS2glRectiv,
+    impPS2glRects,
+    impPS2glRectsv,
+    impPS2glRenderMode,
+    impPS2glRotated,
+    impPS2glRotatef,
+    impPS2glScaled,
+    impPS2glScalef,
+    impPS2glScissor,
+    impPS2glSelectBuffer,
+    impPS2glShadeModel,
+    impPS2glStencilFunc,
+    impPS2glStencilMask,
+    impPS2glStencilOp,
+    impPS2glTexCoord1d,
+    impPS2glTexCoord1dv,
+    impPS2glTexCoord1f,
+    impPS2glTexCoord1fv,
+    impPS2glTexCoord1i,
+    impPS2glTexCoord1iv,
+    impPS2glTexCoord1s,
+    impPS2glTexCoord1sv,
+    impPS2glTexCoord2d,
+    impPS2glTexCoord2dv,
+    impPS2glTexCoord2f,
+    impPS2glTexCoord2fv,
+    impPS2glTexCoord2i,
+    impPS2glTexCoord2iv,
+    impPS2glTexCoord2s,
+    impPS2glTexCoord2sv,
+    impPS2glTexCoord3d,
+    impPS2glTexCoord3dv,
+    impPS2glTexCoord3f,
+    impPS2glTexCoord3fv,
+    impPS2glTexCoord3i,
+    impPS2glTexCoord3iv,
+    impPS2glTexCoord3s,
+    impPS2glTexCoord3sv,
+    impPS2glTexCoord4d,
+    impPS2glTexCoord4dv,
+    impPS2glTexCoord4f,
+    impPS2glTexCoord4fv,
+    impPS2glTexCoord4i,
+    impPS2glTexCoord4iv,
+    impPS2glTexCoord4s,
+    impPS2glTexCoord4sv,
+    impPS2glTexCoordPointer,
+    impPS2glTexEnvf,
+    impPS2glTexEnvfv,
+    impPS2glTexEnvi,
+    impPS2glTexEnviv,
+    impPS2glTexGend,
+    impPS2glTexGendv,
+    impPS2glTexGenf,
+    impPS2glTexGenfv,
+    impPS2glTexGeni,
+    impPS2glTexGeniv,
+    impPS2glTexImage1D,
+    impPS2glTexImage2D,
+    impPS2glTexParameterf,
+    impPS2glTexParameterfv,
+    impPS2glTexParameteri,
+    impPS2glTexParameteriv,
+    impPS2glTexSubImage1D,
+    impPS2glTexSubImage2D,
+    impPS2glTranslated,
+    impPS2glTranslatef,
+    impPS2glVertex2d,
+    impPS2glVertex2dv,
+    impPS2glVertex2f,
+    impPS2glVertex2fv,
+    impPS2glVertex2i,
+    impPS2glVertex2iv,
+    impPS2glVertex2s,
+    impPS2glVertex2sv,
+    impPS2glVertex3d,
+    impPS2glVertex3dv,
+    impPS2glVertex3f,
+    impPS2glVertex3fv,
+    impPS2glVertex3i,
+    impPS2glVertex3iv,
+    impPS2glVertex3s,
+    impPS2glVertex3sv,
+    impPS2glVertex4d,
+    impPS2glVertex4dv,
+    impPS2glVertex4f,
+    impPS2glVertex4fv,
+    impPS2glVertex4i,
+    impPS2glVertex4iv,
+    impPS2glVertex4s,
+    impPS2glVertex4sv,
+    impPS2glVertexPointer,
+    impPS2glViewport,
+    impPS2glColorTableEXT,
+    impPS2glColorSubTableEXT,
+    impPS2glGetColorTableEXT,
+    impPS2glGetColorTableParameterivEXT,
+    impPS2glGetColorTableParameterfvEXT,
+    impPS2glSetGsRegister,
+    impPS2glGetGsRegister,
+    impPS2glActiveTextureARB,
+    impPS2glClientActiveTextureARB,
+    impPS2glMultiTexCoord1dARB,
+    impPS2glMultiTexCoord1dvARB,
+    impPS2glMultiTexCoord1fARB,
+    impPS2glMultiTexCoord1fvARB,
+    impPS2glMultiTexCoord1iARB,
+    impPS2glMultiTexCoord1ivARB,
+    impPS2glMultiTexCoord1sARB,
+    impPS2glMultiTexCoord1svARB,
+    impPS2glMultiTexCoord2dARB,
+    impPS2glMultiTexCoord2dvARB,
+    impPS2glMultiTexCoord2fARB,
+    impPS2glMultiTexCoord2fvARB,
+    impPS2glMultiTexCoord2iARB,
+    impPS2glMultiTexCoord2ivARB,
+    impPS2glMultiTexCoord2sARB,
+    impPS2glMultiTexCoord2svARB,
+    impPS2glMultiTexCoord3dARB,
+    impPS2glMultiTexCoord3dvARB,
+    impPS2glMultiTexCoord3fARB,
+    impPS2glMultiTexCoord3fvARB,
+    impPS2glMultiTexCoord3iARB,
+    impPS2glMultiTexCoord3ivARB,
+    impPS2glMultiTexCoord3sARB,
+    impPS2glMultiTexCoord3svARB,
+    impPS2glMultiTexCoord4dARB,
+    impPS2glMultiTexCoord4dvARB,
+    impPS2glMultiTexCoord4fARB,
+    impPS2glMultiTexCoord4fvARB,
+    impPS2glMultiTexCoord4iARB,
+    impPS2glMultiTexCoord4ivARB,
+    impPS2glMultiTexCoord4sARB,
+    impPS2glMultiTexCoord4svARB,
+    impPS2glMultiColor3bARB,
+    impPS2glMultiColor3bvARB,
+    impPS2glMultiColor3dARB,
+    impPS2glMultiColor3dvARB,
+    impPS2glMultiColor3fARB,
+    impPS2glMultiColor3fvARB,
+    impPS2glMultiColor3iARB,
+    impPS2glMultiColor3ivARB,
+    impPS2glMultiColor3sARB,
+    impPS2glMultiColor3svARB,
+    impPS2glMultiColor3ubARB,
+    impPS2glMultiColor3ubvARB,
+    impPS2glMultiColor3uiARB,
+    impPS2glMultiColor3uivARB,
+    impPS2glMultiColor3usARB,
+    impPS2glMultiColor3usvARB,
+    impPS2glMultiColor4bARB,
+    impPS2glMultiColor4bvARB,
+    impPS2glMultiColor4dARB,
+    impPS2glMultiColor4dvARB,
+    impPS2glMultiColor4fARB,
+    impPS2glMultiColor4fvARB,
+    impPS2glMultiColor4iARB,
+    impPS2glMultiColor4ivARB,
+    impPS2glMultiColor4sARB,
+    impPS2glMultiColor4svARB,
+    impPS2glMultiColor4ubARB,
+    impPS2glMultiColor4ubvARB,
+    impPS2glMultiColor4uiARB,
+    impPS2glMultiColor4uivARB,
+    impPS2glMultiColor4usARB,
+    impPS2glMultiColor4usvARB,
+    0,
+    0,
+    0,
+};
 tagListVertexBuffer g_PS2glListVBuf;
 int PS2glReallocator;
 unsigned int uiMaxVifDmaBufLength;
 void (*PS2glLiberator)(void*);
-tagPS2glApiTable g_PS2glApiTableList;
+/* Display-list recorders: commands that cannot be compiled into a list
+   keep their immediate-mode entry point. */
+void recPS2glAccum(unsigned int, float);
+void recPS2glAlphaFunc(unsigned int, float);
+void recPS2glArrayElement(int);
+void recPS2glBegin(unsigned int);
+void recPS2glBindTexture(unsigned int, unsigned int);
+void recPS2glBitmap(int, int, float, float, float, float, unsigned char*);
+void recPS2glBlendFunc(unsigned int, unsigned int);
+void recPS2glCallList(unsigned int);
+void recPS2glCallLists(int, unsigned int, void*);
+void recPS2glClear(unsigned int);
+void recPS2glClearAccum(float, float, float, float);
+void recPS2glClearColor(float, float, float, float);
+void recPS2glClearDepth(double);
+void recPS2glClearIndex(float);
+void recPS2glClearStencil(int);
+void recPS2glClipPlane(unsigned int, double*);
+void recPS2glColor3b(signed char, signed char, signed char);
+void recPS2glColor3bv(signed char*);
+void recPS2glColor3d(double, double, double);
+void recPS2glColor3dv(double*);
+void recPS2glColor3f(float, float, float);
+void recPS2glColor3fv(float*);
+void recPS2glColor3i(int, int, int);
+void recPS2glColor3iv(int*);
+void recPS2glColor3s(short, short, short);
+void recPS2glColor3sv(short*);
+void recPS2glColor3ub(unsigned char, unsigned char, unsigned char);
+void recPS2glColor3ubv(unsigned char*);
+void recPS2glColor3ui(unsigned int, unsigned int, unsigned int);
+void recPS2glColor3uiv(unsigned int*);
+void recPS2glColor3us(unsigned short, unsigned short, unsigned short);
+void recPS2glColor3usv(unsigned short*);
+void recPS2glColor4b(signed char, signed char, signed char, signed char);
+void recPS2glColor4bv(signed char*);
+void recPS2glColor4d(double, double, double, double);
+void recPS2glColor4dv(double*);
+void recPS2glColor4f(float, float, float, float);
+void recPS2glColor4fv(float*);
+void recPS2glColor4i(int, int, int, int);
+void recPS2glColor4iv(int*);
+void recPS2glColor4s(short, short, short, short);
+void recPS2glColor4sv(short*);
+void recPS2glColor4ub(unsigned char, unsigned char, unsigned char, unsigned char);
+void recPS2glColor4ubv(unsigned char*);
+void recPS2glColor4ui(unsigned int, unsigned int, unsigned int, unsigned int);
+void recPS2glColor4uiv(unsigned int*);
+void recPS2glColor4us(unsigned short, unsigned short, unsigned short, unsigned short);
+void recPS2glColor4usv(unsigned short*);
+void recPS2glColorMask(unsigned char, unsigned char, unsigned char, unsigned char);
+void recPS2glColorMaterial(unsigned int, unsigned int);
+void recPS2glCopyPixels(int, int, int, int, unsigned int);
+void recPS2glCopyTexImage1D(unsigned int, int, unsigned int, int, int, int, int);
+void recPS2glCopyTexImage2D(unsigned int, int, unsigned int, int, int, int, int, int);
+void recPS2glCopyTexSubImage1D(unsigned int, int, int, int, int, int);
+void recPS2glCopyTexSubImage2D(unsigned int, int, int, int, int, int, int, int);
+void recPS2glCullFace(unsigned int);
+void recPS2glDepthFunc(unsigned int);
+void recPS2glDepthMask(unsigned char);
+void recPS2glDepthRange(double, double);
+void recPS2glDisable(unsigned int);
+void recPS2glDisableClientState(unsigned int);
+void recPS2glDrawArrays(unsigned int, int, int);
+void recPS2glDrawBuffer(unsigned int);
+void recPS2glDrawElements(unsigned int, int, unsigned int, void*);
+void recPS2glDrawPixels(int, int, unsigned int, unsigned int, void*);
+void recPS2glEdgeFlag(unsigned char);
+void recPS2glEdgeFlagv(unsigned char*);
+void recPS2glEnable(unsigned int);
+void recPS2glEnableClientState(unsigned int);
+void recPS2glEnd(void);
+void recPS2glEvalCoord1d(double);
+void recPS2glEvalCoord1dv(double*);
+void recPS2glEvalCoord1f(float);
+void recPS2glEvalCoord1fv(float*);
+void recPS2glEvalCoord2d(double, double);
+void recPS2glEvalCoord2dv(double*);
+void recPS2glEvalCoord2f(float, float);
+void recPS2glEvalCoord2fv(float*);
+void recPS2glEvalMesh1(unsigned int, int, int);
+void recPS2glEvalMesh2(unsigned int, int, int, int, int);
+void recPS2glEvalPoint1(int);
+void recPS2glEvalPoint2(int, int);
+void recPS2glFogf(unsigned int, float);
+void recPS2glFogfv(unsigned int, float*);
+void recPS2glFogi(unsigned int, int);
+void recPS2glFogiv(unsigned int, int*);
+void recPS2glFrontFace(unsigned int);
+void recPS2glFrustum(double, double, double, double, double, double);
+void recPS2glHint(unsigned int, unsigned int);
+void recPS2glIndexMask(unsigned int);
+void recPS2glIndexd(double);
+void recPS2glIndexdv(double*);
+void recPS2glIndexf(float);
+void recPS2glIndexfv(float*);
+void recPS2glIndexi(int);
+void recPS2glIndexiv(int*);
+void recPS2glIndexs(short);
+void recPS2glIndexsv(short*);
+void recPS2glIndexub(unsigned char);
+void recPS2glIndexubv(unsigned char*);
+void recPS2glInitNames(void);
+void recPS2glLightModelf(unsigned int, float);
+void recPS2glLightModelfv(unsigned int, float*);
+void recPS2glLightModeli(unsigned int, int);
+void recPS2glLightModeliv(unsigned int, int*);
+void recPS2glLightf(unsigned int, unsigned int, float);
+void recPS2glLightfv(unsigned int, unsigned int, float*);
+void recPS2glLighti(unsigned int, unsigned int, int);
+void recPS2glLightiv(unsigned int, unsigned int, int*);
+void recPS2glLineStipple(int, unsigned short);
+void recPS2glLineWidth(float);
+void recPS2glListBase(unsigned int);
+void recPS2glLoadIdentity(void);
+void recPS2glLoadMatrixd(double*);
+void recPS2glLoadMatrixf(float*);
+void recPS2glLoadName(unsigned int);
+void recPS2glLogicOp(unsigned int);
+void recPS2glMap1d(unsigned int, double, double, int, int, double*);
+void recPS2glMap1f(unsigned int, float, float, int, int, float*);
+void recPS2glMap2d(unsigned int, double, double, int, int, double, double, int, int, double*);
+void recPS2glMap2f(unsigned int, float, float, int, int, float, float, int, int, float*);
+void recPS2glMapGrid1d(int, double, double);
+void recPS2glMapGrid1f(int, float, float);
+void recPS2glMapGrid2d(int, double, double, int, double, double);
+void recPS2glMapGrid2f(int, float, float, int, float, float);
+void recPS2glMaterialf(unsigned int, unsigned int, float);
+void recPS2glMaterialfv(unsigned int, unsigned int, float*);
+void recPS2glMateriali(unsigned int, unsigned int, int);
+void recPS2glMaterialiv(unsigned int, unsigned int, int*);
+void recPS2glMatrixMode(unsigned int);
+void recPS2glMultMatrixd(double*);
+void recPS2glMultMatrixf(float*);
+void recPS2glNewList(unsigned int, unsigned int);
+void recPS2glNormal3b(signed char, signed char, signed char);
+void recPS2glNormal3bv(signed char*);
+void recPS2glNormal3d(double, double, double);
+void recPS2glNormal3dv(double*);
+void recPS2glNormal3f(float, float, float);
+void recPS2glNormal3fv(float*);
+void recPS2glNormal3i(int, int, int);
+void recPS2glNormal3iv(int*);
+void recPS2glNormal3s(short, short, short);
+void recPS2glNormal3sv(short*);
+void recPS2glOrtho(float, float, float, float, float, float);
+void recPS2glPassThrough(float);
+void recPS2glPixelMapfv(unsigned int, int, float*);
+void recPS2glPixelMapuiv(unsigned int, int, unsigned int*);
+void recPS2glPixelMapusv(unsigned int, int, unsigned short*);
+void recPS2glPixelTransferf(unsigned int, float);
+void recPS2glPixelTransferi(unsigned int, int);
+void recPS2glPixelZoom(float, float);
+void recPS2glPointSize(float);
+void recPS2glPolygonMode(unsigned int, unsigned int);
+void recPS2glPolygonOffset(float, float);
+void recPS2glPolygonStipple(unsigned char*);
+void recPS2glPopAttrib(void);
+void recPS2glPopClientAttrib(void);
+void recPS2glPopMatrix(void);
+void recPS2glPopName(void);
+void recPS2glPrioritizeTextures(int, unsigned int*, float*);
+void recPS2glPushAttrib(unsigned int);
+void recPS2glPushClientAttrib(unsigned int);
+void recPS2glPushMatrix(void);
+void recPS2glPushName(unsigned int);
+void recPS2glRasterPos2d(double, double);
+void recPS2glRasterPos2dv(double*);
+void recPS2glRasterPos2f(float, float);
+void recPS2glRasterPos2fv(float*);
+void recPS2glRasterPos2i(int, int);
+void recPS2glRasterPos2iv(int*);
+void recPS2glRasterPos2s(short, short);
+void recPS2glRasterPos2sv(short*);
+void recPS2glRasterPos3d(double, double, double);
+void recPS2glRasterPos3dv(double*);
+void recPS2glRasterPos3f(float, float, float);
+void recPS2glRasterPos3fv(float*);
+void recPS2glRasterPos3i(int, int, int);
+void recPS2glRasterPos3iv(int*);
+void recPS2glRasterPos3s(short, short, short);
+void recPS2glRasterPos3sv(short*);
+void recPS2glRasterPos4d(double, double, double, double);
+void recPS2glRasterPos4dv(double*);
+void recPS2glRasterPos4f(float, float, float, float);
+void recPS2glRasterPos4fv(float*);
+void recPS2glRasterPos4i(int, int, int, int);
+void recPS2glRasterPos4iv(int*);
+void recPS2glRasterPos4s(short, short, short, short);
+void recPS2glRasterPos4sv(short*);
+void recPS2glReadBuffer(unsigned int);
+void recPS2glRectd(double, double, double, double);
+void recPS2glRectdv(double*, double*);
+void recPS2glRectf(float, float, float, float);
+void recPS2glRectfv(float*, float*);
+void recPS2glRecti(int, int, int, int);
+void recPS2glRectiv(int*, int*);
+void recPS2glRects(short, short, short, short);
+void recPS2glRectsv(short*, short*);
+void recPS2glRotated(double, double, double, double);
+void recPS2glRotatef(float, float, float, float);
+void recPS2glScaled(double, double, double);
+void recPS2glScalef(float, float, float);
+void recPS2glScissor(int, int, int, int);
+void recPS2glShadeModel(unsigned int);
+void recPS2glStencilFunc(unsigned int, int, unsigned int);
+void recPS2glStencilMask(unsigned int);
+void recPS2glStencilOp(unsigned int, unsigned int, unsigned int);
+void recPS2glTexCoord1d(double);
+void recPS2glTexCoord1dv(double*);
+void recPS2glTexCoord1f(float);
+void recPS2glTexCoord1fv(float*);
+void recPS2glTexCoord1i(int);
+void recPS2glTexCoord1iv(int*);
+void recPS2glTexCoord1s(short);
+void recPS2glTexCoord1sv(short*);
+void recPS2glTexCoord2d(double, double);
+void recPS2glTexCoord2dv(double*);
+void recPS2glTexCoord2f(float, float);
+void recPS2glTexCoord2fv(float*);
+void recPS2glTexCoord2i(int, int);
+void recPS2glTexCoord2iv(int*);
+void recPS2glTexCoord2s(short, short);
+void recPS2glTexCoord2sv(short*);
+void recPS2glTexCoord3d(double, double, double);
+void recPS2glTexCoord3dv(double*);
+void recPS2glTexCoord3f(float, float, float);
+void recPS2glTexCoord3fv(float*);
+void recPS2glTexCoord3i(int, int, int);
+void recPS2glTexCoord3iv(int*);
+void recPS2glTexCoord3s(short, short, short);
+void recPS2glTexCoord3sv(short*);
+void recPS2glTexCoord4d(double, double, double, double);
+void recPS2glTexCoord4dv(double*);
+void recPS2glTexCoord4f(float, float, float, float);
+void recPS2glTexCoord4fv(float*);
+void recPS2glTexCoord4i(int, int, int, int);
+void recPS2glTexCoord4iv(int*);
+void recPS2glTexCoord4s(short, short, short, short);
+void recPS2glTexCoord4sv(short*);
+void recPS2glTexEnvf(unsigned int, unsigned int, float);
+void recPS2glTexEnvfv(unsigned int, unsigned int, float*);
+void recPS2glTexEnvi(unsigned int, unsigned int, int);
+void recPS2glTexEnviv(unsigned int, unsigned int, int*);
+void recPS2glTexGend(unsigned int, unsigned int, double);
+void recPS2glTexGendv(unsigned int, unsigned int, double*);
+void recPS2glTexGenf(unsigned int, unsigned int, float);
+void recPS2glTexGenfv(unsigned int, unsigned int, float*);
+void recPS2glTexGeni(unsigned int, unsigned int, int);
+void recPS2glTexGeniv(unsigned int, unsigned int, int*);
+void recPS2glTexImage1D(unsigned int, int, int, int, int, unsigned int, unsigned int, void*);
+void recPS2glTexImage2D(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*);
+void recPS2glTexParameterf(unsigned int, unsigned int, float);
+void recPS2glTexParameterfv(unsigned int, unsigned int, float*);
+void recPS2glTexParameteri(unsigned int, unsigned int, int);
+void recPS2glTexParameteriv(unsigned int, unsigned int, int*);
+void recPS2glTexSubImage1D(unsigned int, int, int, int, unsigned int, unsigned int, void*);
+void recPS2glTexSubImage2D(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*);
+void recPS2glTranslated(double, double, double);
+void recPS2glTranslatef(float, float, float);
+void recPS2glVertex2d(double, double);
+void recPS2glVertex2dv(double*);
+void recPS2glVertex2f(float, float);
+void recPS2glVertex2fv(float*);
+void recPS2glVertex2i(int, int);
+void recPS2glVertex2iv(int*);
+void recPS2glVertex2s(short, short);
+void recPS2glVertex2sv(short*);
+void recPS2glVertex3d(double, double, double);
+void recPS2glVertex3dv(double*);
+void recPS2glVertex3f(float, float, float);
+void recPS2glVertex3fv(float*);
+void recPS2glVertex3i(int, int, int);
+void recPS2glVertex3iv(int*);
+void recPS2glVertex3s(short, short, short);
+void recPS2glVertex3sv(short*);
+void recPS2glVertex4d(double, double, double, double);
+void recPS2glVertex4dv(double*);
+void recPS2glVertex4f(float, float, float, float);
+void recPS2glVertex4fv(float*);
+void recPS2glVertex4i(int, int, int, int);
+void recPS2glVertex4iv(int*);
+void recPS2glVertex4s(short, short, short, short);
+void recPS2glVertex4sv(short*);
+void recPS2glViewport(int, int, int, int);
+void recPS2glColorTableEXT(unsigned int, unsigned int, int, unsigned int, unsigned int, void*);
+void recPS2glColorSubTableEXT(unsigned int, int, int, unsigned int, unsigned int, void*);
+void recPS2glGetColorTableEXT(unsigned int, unsigned int, unsigned int, void*);
+void recPS2glGetColorTableParameterivEXT(unsigned int, unsigned int, int*);
+void recPS2glGetColorTableParameterfvEXT(unsigned int, unsigned int, float*);
+void recPS2glSetGsRegister(int, unsigned long, unsigned long);
+void recPS2glActiveTextureARB(unsigned int);
+void recPS2glClientActiveTextureARB(unsigned int);
+void recPS2glMultiTexCoord1dARB(unsigned int, double);
+void recPS2glMultiTexCoord1dvARB(unsigned int, double*);
+void recPS2glMultiTexCoord1fARB(unsigned int, float);
+void recPS2glMultiTexCoord1fvARB(unsigned int, float*);
+void recPS2glMultiTexCoord1iARB(unsigned int, int);
+void recPS2glMultiTexCoord1ivARB(unsigned int, int*);
+void recPS2glMultiTexCoord1sARB(unsigned int, short);
+void recPS2glMultiTexCoord1svARB(unsigned int, short*);
+void recPS2glMultiTexCoord2dARB(unsigned int, double, double);
+void recPS2glMultiTexCoord2dvARB(unsigned int, double*);
+void recPS2glMultiTexCoord2fARB(unsigned int, float, float);
+void recPS2glMultiTexCoord2fvARB(unsigned int, float*);
+void recPS2glMultiTexCoord2iARB(unsigned int, int, int);
+void recPS2glMultiTexCoord2ivARB(unsigned int, int*);
+void recPS2glMultiTexCoord2sARB(unsigned int, short, short);
+void recPS2glMultiTexCoord2svARB(unsigned int, short*);
+void recPS2glMultiTexCoord3dARB(unsigned int, double, double, double);
+void recPS2glMultiTexCoord3dvARB(unsigned int, double*);
+void recPS2glMultiTexCoord3fARB(unsigned int, float, float, float);
+void recPS2glMultiTexCoord3fvARB(unsigned int, float*);
+void recPS2glMultiTexCoord3iARB(unsigned int, int, int, int);
+void recPS2glMultiTexCoord3ivARB(unsigned int, int*);
+void recPS2glMultiTexCoord3sARB(unsigned int, short, short, short);
+void recPS2glMultiTexCoord3svARB(unsigned int, short*);
+void recPS2glMultiTexCoord4dARB(unsigned int, double, double, double, double);
+void recPS2glMultiTexCoord4dvARB(unsigned int, double*);
+void recPS2glMultiTexCoord4fARB(unsigned int, float, float, float, float);
+void recPS2glMultiTexCoord4fvARB(unsigned int, float*);
+void recPS2glMultiTexCoord4iARB(unsigned int, int, int, int, int);
+void recPS2glMultiTexCoord4ivARB(unsigned int, int*);
+void recPS2glMultiTexCoord4sARB(unsigned int, short, short, short, short);
+void recPS2glMultiTexCoord4svARB(unsigned int, short*);
+void recPS2glMultiColor3bARB(unsigned int, signed char, signed char, signed char);
+void recPS2glMultiColor3bvARB(unsigned int, signed char*);
+void recPS2glMultiColor3dARB(unsigned int, double, double, double);
+void recPS2glMultiColor3dvARB(unsigned int, double*);
+void recPS2glMultiColor3fARB(unsigned int, float, float, float);
+void recPS2glMultiColor3fvARB(unsigned int, float*);
+void recPS2glMultiColor3iARB(unsigned int, int, int, int);
+void recPS2glMultiColor3ivARB(unsigned int, int*);
+void recPS2glMultiColor3sARB(unsigned int, short, short, short);
+void recPS2glMultiColor3svARB(unsigned int, short*);
+void recPS2glMultiColor3ubARB(unsigned int, unsigned char, unsigned char, unsigned char);
+void recPS2glMultiColor3ubvARB(unsigned int, unsigned char*);
+void recPS2glMultiColor3uiARB(unsigned int, unsigned int, unsigned int, unsigned int);
+void recPS2glMultiColor3uivARB(unsigned int, unsigned int*);
+void recPS2glMultiColor3usARB(unsigned int, unsigned short, unsigned short, unsigned short);
+void recPS2glMultiColor3usvARB(unsigned int, unsigned short*);
+void recPS2glMultiColor4bARB(unsigned int, signed char, signed char, signed char, signed char);
+void recPS2glMultiColor4bvARB(unsigned int, signed char*);
+void recPS2glMultiColor4dARB(unsigned int, double, double, double, double);
+void recPS2glMultiColor4dvARB(unsigned int, double*);
+void recPS2glMultiColor4fARB(unsigned int, float, float, float, float);
+void recPS2glMultiColor4fvARB(unsigned int, float*);
+void recPS2glMultiColor4iARB(unsigned int, int, int, int, int);
+void recPS2glMultiColor4ivARB(unsigned int, int*);
+void recPS2glMultiColor4sARB(unsigned int, short, short, short, short);
+void recPS2glMultiColor4svARB(unsigned int, short*);
+void recPS2glMultiColor4ubARB(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char);
+void recPS2glMultiColor4ubvARB(unsigned int, unsigned char*);
+void recPS2glMultiColor4uiARB(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+void recPS2glMultiColor4uivARB(unsigned int, unsigned int*);
+void recPS2glMultiColor4usARB(unsigned int, unsigned short, unsigned short, unsigned short, unsigned short);
+void recPS2glMultiColor4usvARB(unsigned int, unsigned short*);
+
+tagPS2glApiTable g_PS2glApiTableList = {
+    recPS2glAccum,
+    recPS2glAlphaFunc,
+    impPS2glAreTexturesResident,
+    recPS2glArrayElement,
+    recPS2glBegin,
+    recPS2glBindTexture,
+    recPS2glBitmap,
+    recPS2glBlendFunc,
+    recPS2glCallList,
+    recPS2glCallLists,
+    recPS2glClear,
+    recPS2glClearAccum,
+    recPS2glClearColor,
+    recPS2glClearDepth,
+    recPS2glClearIndex,
+    recPS2glClearStencil,
+    recPS2glClipPlane,
+    recPS2glColor3b,
+    recPS2glColor3bv,
+    recPS2glColor3d,
+    recPS2glColor3dv,
+    recPS2glColor3f,
+    recPS2glColor3fv,
+    recPS2glColor3i,
+    recPS2glColor3iv,
+    recPS2glColor3s,
+    recPS2glColor3sv,
+    recPS2glColor3ub,
+    recPS2glColor3ubv,
+    recPS2glColor3ui,
+    recPS2glColor3uiv,
+    recPS2glColor3us,
+    recPS2glColor3usv,
+    recPS2glColor4b,
+    recPS2glColor4bv,
+    recPS2glColor4d,
+    recPS2glColor4dv,
+    recPS2glColor4f,
+    recPS2glColor4fv,
+    recPS2glColor4i,
+    recPS2glColor4iv,
+    recPS2glColor4s,
+    recPS2glColor4sv,
+    recPS2glColor4ub,
+    recPS2glColor4ubv,
+    recPS2glColor4ui,
+    recPS2glColor4uiv,
+    recPS2glColor4us,
+    recPS2glColor4usv,
+    recPS2glColorMask,
+    recPS2glColorMaterial,
+    impPS2glColorPointer,
+    recPS2glCopyPixels,
+    recPS2glCopyTexImage1D,
+    recPS2glCopyTexImage2D,
+    recPS2glCopyTexSubImage1D,
+    recPS2glCopyTexSubImage2D,
+    recPS2glCullFace,
+    impPS2glDeleteLists,
+    impPS2glDeleteTextures,
+    recPS2glDepthFunc,
+    recPS2glDepthMask,
+    recPS2glDepthRange,
+    recPS2glDisable,
+    recPS2glDisableClientState,
+    recPS2glDrawArrays,
+    recPS2glDrawBuffer,
+    recPS2glDrawElements,
+    recPS2glDrawPixels,
+    recPS2glEdgeFlag,
+    impPS2glEdgeFlagPointer,
+    recPS2glEdgeFlagv,
+    recPS2glEnable,
+    recPS2glEnableClientState,
+    recPS2glEnd,
+    impPS2glEndList,
+    recPS2glEvalCoord1d,
+    recPS2glEvalCoord1dv,
+    recPS2glEvalCoord1f,
+    recPS2glEvalCoord1fv,
+    recPS2glEvalCoord2d,
+    recPS2glEvalCoord2dv,
+    recPS2glEvalCoord2f,
+    recPS2glEvalCoord2fv,
+    recPS2glEvalMesh1,
+    recPS2glEvalMesh2,
+    recPS2glEvalPoint1,
+    recPS2glEvalPoint2,
+    impPS2glFeedbackBuffer,
+    impPS2glFinish,
+    impPS2glFlush,
+    recPS2glFogf,
+    recPS2glFogfv,
+    recPS2glFogi,
+    recPS2glFogiv,
+    recPS2glFrontFace,
+    recPS2glFrustum,
+    impPS2glGenLists,
+    impPS2glGenTextures,
+    impPS2glGetBooleanv,
+    impPS2glGetClipPlane,
+    impPS2glGetDoublev,
+    impPS2glGetError,
+    impPS2glGetFloatv,
+    impPS2glGetIntegerv,
+    impPS2glGetLightfv,
+    impPS2glGetLightiv,
+    impPS2glGetMapdv,
+    impPS2glGetMapfv,
+    impPS2glGetMapiv,
+    impPS2glGetMaterialfv,
+    impPS2glGetMaterialiv,
+    impPS2glGetPixelMapfv,
+    impPS2glGetPixelMapuiv,
+    impPS2glGetPixelMapusv,
+    impPS2glGetPointerv,
+    impPS2glGetPolygonStipple,
+    impPS2glGetString,
+    impPS2glGetTexEnvfv,
+    impPS2glGetTexEnviv,
+    impPS2glGetTexGendv,
+    impPS2glGetTexGenfv,
+    impPS2glGetTexGeniv,
+    impPS2glGetTexImage,
+    impPS2glGetTexLevelParameterfv,
+    impPS2glGetTexLevelParameteriv,
+    impPS2glGetTexParameterfv,
+    impPS2glGetTexParameteriv,
+    recPS2glHint,
+    recPS2glIndexMask,
+    impPS2glIndexPointer,
+    recPS2glIndexd,
+    recPS2glIndexdv,
+    recPS2glIndexf,
+    recPS2glIndexfv,
+    recPS2glIndexi,
+    recPS2glIndexiv,
+    recPS2glIndexs,
+    recPS2glIndexsv,
+    recPS2glIndexub,
+    recPS2glIndexubv,
+    recPS2glInitNames,
+    impPS2glInterleavedArrays,
+    impPS2glIsEnabled,
+    impPS2glIsList,
+    impPS2glIsTexture,
+    recPS2glLightModelf,
+    recPS2glLightModelfv,
+    recPS2glLightModeli,
+    recPS2glLightModeliv,
+    recPS2glLightf,
+    recPS2glLightfv,
+    recPS2glLighti,
+    recPS2glLightiv,
+    recPS2glLineStipple,
+    recPS2glLineWidth,
+    recPS2glListBase,
+    recPS2glLoadIdentity,
+    recPS2glLoadMatrixd,
+    recPS2glLoadMatrixf,
+    recPS2glLoadName,
+    recPS2glLogicOp,
+    recPS2glMap1d,
+    recPS2glMap1f,
+    recPS2glMap2d,
+    recPS2glMap2f,
+    recPS2glMapGrid1d,
+    recPS2glMapGrid1f,
+    recPS2glMapGrid2d,
+    recPS2glMapGrid2f,
+    recPS2glMaterialf,
+    recPS2glMaterialfv,
+    recPS2glMateriali,
+    recPS2glMaterialiv,
+    recPS2glMatrixMode,
+    recPS2glMultMatrixd,
+    recPS2glMultMatrixf,
+    recPS2glNewList,
+    recPS2glNormal3b,
+    recPS2glNormal3bv,
+    recPS2glNormal3d,
+    recPS2glNormal3dv,
+    recPS2glNormal3f,
+    recPS2glNormal3fv,
+    recPS2glNormal3i,
+    recPS2glNormal3iv,
+    recPS2glNormal3s,
+    recPS2glNormal3sv,
+    impPS2glNormalPointer,
+    recPS2glOrtho,
+    recPS2glPassThrough,
+    recPS2glPixelMapfv,
+    recPS2glPixelMapuiv,
+    recPS2glPixelMapusv,
+    impPS2glPixelStoref,
+    impPS2glPixelStorei,
+    recPS2glPixelTransferf,
+    recPS2glPixelTransferi,
+    recPS2glPixelZoom,
+    recPS2glPointSize,
+    recPS2glPolygonMode,
+    recPS2glPolygonOffset,
+    recPS2glPolygonStipple,
+    recPS2glPopAttrib,
+    recPS2glPopClientAttrib,
+    recPS2glPopMatrix,
+    recPS2glPopName,
+    recPS2glPrioritizeTextures,
+    recPS2glPushAttrib,
+    recPS2glPushClientAttrib,
+    recPS2glPushMatrix,
+    recPS2glPushName,
+    recPS2glRasterPos2d,
+    recPS2glRasterPos2dv,
+    recPS2glRasterPos2f,
+    recPS2glRasterPos2fv,
+    recPS2glRasterPos2i,
+    recPS2glRasterPos2iv,
+    recPS2glRasterPos2s,
+    recPS2glRasterPos2sv,
+    recPS2glRasterPos3d,
+    recPS2glRasterPos3dv,
+    recPS2glRasterPos3f,
+    recPS2glRasterPos3fv,
+    recPS2glRasterPos3i,
+    recPS2glRasterPos3iv,
+    recPS2glRasterPos3s,
+    recPS2glRasterPos3sv,
+    recPS2glRasterPos4d,
+    recPS2glRasterPos4dv,
+    recPS2glRasterPos4f,
+    recPS2glRasterPos4fv,
+    recPS2glRasterPos4i,
+    recPS2glRasterPos4iv,
+    recPS2glRasterPos4s,
+    recPS2glRasterPos4sv,
+    recPS2glReadBuffer,
+    impPS2glReadPixels,
+    recPS2glRectd,
+    recPS2glRectdv,
+    recPS2glRectf,
+    recPS2glRectfv,
+    recPS2glRecti,
+    recPS2glRectiv,
+    recPS2glRects,
+    recPS2glRectsv,
+    impPS2glRenderMode,
+    recPS2glRotated,
+    recPS2glRotatef,
+    recPS2glScaled,
+    recPS2glScalef,
+    recPS2glScissor,
+    impPS2glSelectBuffer,
+    recPS2glShadeModel,
+    recPS2glStencilFunc,
+    recPS2glStencilMask,
+    recPS2glStencilOp,
+    recPS2glTexCoord1d,
+    recPS2glTexCoord1dv,
+    recPS2glTexCoord1f,
+    recPS2glTexCoord1fv,
+    recPS2glTexCoord1i,
+    recPS2glTexCoord1iv,
+    recPS2glTexCoord1s,
+    recPS2glTexCoord1sv,
+    recPS2glTexCoord2d,
+    recPS2glTexCoord2dv,
+    recPS2glTexCoord2f,
+    recPS2glTexCoord2fv,
+    recPS2glTexCoord2i,
+    recPS2glTexCoord2iv,
+    recPS2glTexCoord2s,
+    recPS2glTexCoord2sv,
+    recPS2glTexCoord3d,
+    recPS2glTexCoord3dv,
+    recPS2glTexCoord3f,
+    recPS2glTexCoord3fv,
+    recPS2glTexCoord3i,
+    recPS2glTexCoord3iv,
+    recPS2glTexCoord3s,
+    recPS2glTexCoord3sv,
+    recPS2glTexCoord4d,
+    recPS2glTexCoord4dv,
+    recPS2glTexCoord4f,
+    recPS2glTexCoord4fv,
+    recPS2glTexCoord4i,
+    recPS2glTexCoord4iv,
+    recPS2glTexCoord4s,
+    recPS2glTexCoord4sv,
+    impPS2glTexCoordPointer,
+    recPS2glTexEnvf,
+    recPS2glTexEnvfv,
+    recPS2glTexEnvi,
+    recPS2glTexEnviv,
+    recPS2glTexGend,
+    recPS2glTexGendv,
+    recPS2glTexGenf,
+    recPS2glTexGenfv,
+    recPS2glTexGeni,
+    recPS2glTexGeniv,
+    recPS2glTexImage1D,
+    recPS2glTexImage2D,
+    recPS2glTexParameterf,
+    recPS2glTexParameterfv,
+    recPS2glTexParameteri,
+    recPS2glTexParameteriv,
+    recPS2glTexSubImage1D,
+    recPS2glTexSubImage2D,
+    recPS2glTranslated,
+    recPS2glTranslatef,
+    recPS2glVertex2d,
+    recPS2glVertex2dv,
+    recPS2glVertex2f,
+    recPS2glVertex2fv,
+    recPS2glVertex2i,
+    recPS2glVertex2iv,
+    recPS2glVertex2s,
+    recPS2glVertex2sv,
+    recPS2glVertex3d,
+    recPS2glVertex3dv,
+    recPS2glVertex3f,
+    recPS2glVertex3fv,
+    recPS2glVertex3i,
+    recPS2glVertex3iv,
+    recPS2glVertex3s,
+    recPS2glVertex3sv,
+    recPS2glVertex4d,
+    recPS2glVertex4dv,
+    recPS2glVertex4f,
+    recPS2glVertex4fv,
+    recPS2glVertex4i,
+    recPS2glVertex4iv,
+    recPS2glVertex4s,
+    recPS2glVertex4sv,
+    impPS2glVertexPointer,
+    recPS2glViewport,
+    recPS2glColorTableEXT,
+    recPS2glColorSubTableEXT,
+    recPS2glGetColorTableEXT,
+    recPS2glGetColorTableParameterivEXT,
+    recPS2glGetColorTableParameterfvEXT,
+    recPS2glSetGsRegister,
+    impPS2glGetGsRegister,
+    recPS2glActiveTextureARB,
+    recPS2glClientActiveTextureARB,
+    recPS2glMultiTexCoord1dARB,
+    recPS2glMultiTexCoord1dvARB,
+    recPS2glMultiTexCoord1fARB,
+    recPS2glMultiTexCoord1fvARB,
+    recPS2glMultiTexCoord1iARB,
+    recPS2glMultiTexCoord1ivARB,
+    recPS2glMultiTexCoord1sARB,
+    recPS2glMultiTexCoord1svARB,
+    recPS2glMultiTexCoord2dARB,
+    recPS2glMultiTexCoord2dvARB,
+    recPS2glMultiTexCoord2fARB,
+    recPS2glMultiTexCoord2fvARB,
+    recPS2glMultiTexCoord2iARB,
+    recPS2glMultiTexCoord2ivARB,
+    recPS2glMultiTexCoord2sARB,
+    recPS2glMultiTexCoord2svARB,
+    recPS2glMultiTexCoord3dARB,
+    recPS2glMultiTexCoord3dvARB,
+    recPS2glMultiTexCoord3fARB,
+    recPS2glMultiTexCoord3fvARB,
+    recPS2glMultiTexCoord3iARB,
+    recPS2glMultiTexCoord3ivARB,
+    recPS2glMultiTexCoord3sARB,
+    recPS2glMultiTexCoord3svARB,
+    recPS2glMultiTexCoord4dARB,
+    recPS2glMultiTexCoord4dvARB,
+    recPS2glMultiTexCoord4fARB,
+    recPS2glMultiTexCoord4fvARB,
+    recPS2glMultiTexCoord4iARB,
+    recPS2glMultiTexCoord4ivARB,
+    recPS2glMultiTexCoord4sARB,
+    recPS2glMultiTexCoord4svARB,
+    recPS2glMultiColor3bARB,
+    recPS2glMultiColor3bvARB,
+    recPS2glMultiColor3dARB,
+    recPS2glMultiColor3dvARB,
+    recPS2glMultiColor3fARB,
+    recPS2glMultiColor3fvARB,
+    recPS2glMultiColor3iARB,
+    recPS2glMultiColor3ivARB,
+    recPS2glMultiColor3sARB,
+    recPS2glMultiColor3svARB,
+    recPS2glMultiColor3ubARB,
+    recPS2glMultiColor3ubvARB,
+    recPS2glMultiColor3uiARB,
+    recPS2glMultiColor3uivARB,
+    recPS2glMultiColor3usARB,
+    recPS2glMultiColor3usvARB,
+    recPS2glMultiColor4bARB,
+    recPS2glMultiColor4bvARB,
+    recPS2glMultiColor4dARB,
+    recPS2glMultiColor4dvARB,
+    recPS2glMultiColor4fARB,
+    recPS2glMultiColor4fvARB,
+    recPS2glMultiColor4iARB,
+    recPS2glMultiColor4ivARB,
+    recPS2glMultiColor4sARB,
+    recPS2glMultiColor4svARB,
+    recPS2glMultiColor4ubARB,
+    recPS2glMultiColor4ubvARB,
+    recPS2glMultiColor4uiARB,
+    recPS2glMultiColor4uivARB,
+    recPS2glMultiColor4usARB,
+    recPS2glMultiColor4usvARB,
+    0,
+    0,
+    0,
+};
 void plyPS2glDrawElements(anon_29*);
 void plyPS2glDrawArrays(anon_26*);
 void plyPS2glBegin(anon_8*);

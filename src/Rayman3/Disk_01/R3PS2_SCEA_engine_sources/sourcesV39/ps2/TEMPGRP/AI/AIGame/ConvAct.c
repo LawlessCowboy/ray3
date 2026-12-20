@@ -47,7 +47,50 @@ struct tdstMetaActionEntry_ {
     char szMetaActionTypeParam[9]; /* +0x8 */
 };
 
-tdstMetaActionEntry_ a_stMetaActionTable[13];
+/* Meta-action parameter type strings (Rayman 2 ConvCst.h). */
+#define USE_NO_PARAM            ""
+#define USE_ACTION_PARAM        "A"
+#define USE_CONSTANT_PARAM      "L"
+#define USE_VECTOR_PARAM        "V"
+#define USE_REAL_PARAM          "X"
+#define USE_2_CONSTANTS_PARAM   USE_CONSTANT_PARAM USE_CONSTANT_PARAM
+#define USE_3_CONSTANTS_PARAM   USE_2_CONSTANTS_PARAM USE_CONSTANT_PARAM
+#define USE_2_VECTORS_PARAM     USE_VECTOR_PARAM USE_VECTOR_PARAM
+#define USE_3_VECTORS_PARAM     USE_2_VECTORS_PARAM USE_VECTOR_PARAM
+
+/* Meta-action init/next prototypes (in table order). */
+tdstNodeInterpret_* fn_p_stFrozenWaitInit(HIE_tdstSuperObject_*, tdstNodeInterpret_*);
+unsigned char fn_ucFrozenWait(HIE_tdstSuperObject_*);
+tdstNodeInterpret_* fn_p_stExecuteActionInit(HIE_tdstSuperObject_*, tdstNodeInterpret_*);
+unsigned char fn_ucExecuteAction(HIE_tdstSuperObject_*);
+tdstNodeInterpret_* fn_p_stDefaultActionInit(HIE_tdstSuperObject_*, tdstNodeInterpret_*);
+unsigned char fn_ucWaitEndOfAction(HIE_tdstSuperObject_*);
+unsigned char fn_ucWaitEndOfAnim(HIE_tdstSuperObject_*);
+tdstNodeInterpret_* fn_p_stCamCineInit(HIE_tdstSuperObject_*, tdstNodeInterpret_*);
+unsigned char fn_ucCamCineMoveAToBTgtC(HIE_tdstSuperObject_*);
+unsigned char fn_ucCamCineMoveAToBTgtAC(HIE_tdstSuperObject_*);
+unsigned char fn_ucCamCinePosATgtB(HIE_tdstSuperObject_*);
+unsigned char fn_ucCamCinePosAMoveTgtBToC(HIE_tdstSuperObject_*);
+unsigned char fn_ucCamCinePosATgtBTurnPosH(HIE_tdstSuperObject_*);
+unsigned char fn_ucCamCinePosATgtBTurnTgtH(HIE_tdstSuperObject_*);
+unsigned char fn_ucCamCinePosATgtBTurnPosV(HIE_tdstSuperObject_*);
+unsigned char fn_ucCamCinePosATgtBTurnTgtV(HIE_tdstSuperObject_*);
+
+tdstMetaActionEntry_ a_stMetaActionTable[13] = {
+    { fn_p_stFrozenWaitInit, fn_ucFrozenWait, USE_CONSTANT_PARAM }, /* eMetaAction_FrozenWait */
+    { fn_p_stExecuteActionInit, fn_ucExecuteAction, USE_ACTION_PARAM }, /* eMetaAction_ExecuteAction */
+    { fn_p_stExecuteActionInit, fn_ucExecuteAction, USE_ACTION_PARAM USE_CONSTANT_PARAM }, /* eMetaAction_ExecuteActionSmooth */
+    { fn_p_stDefaultActionInit, fn_ucWaitEndOfAction, USE_NO_PARAM }, /* eMetaAction_WaitEndOfAction */
+    { fn_p_stDefaultActionInit, fn_ucWaitEndOfAnim, USE_NO_PARAM }, /* eMetaAction_WaitEndOfAnim */
+    { fn_p_stCamCineInit, fn_ucCamCineMoveAToBTgtC, USE_3_VECTORS_PARAM USE_3_CONSTANTS_PARAM }, /* eMetaAction_CamCineMoveAToBTgtC */
+    { fn_p_stCamCineInit, fn_ucCamCineMoveAToBTgtAC, USE_3_VECTORS_PARAM USE_3_CONSTANTS_PARAM }, /* eMetaAction_CamCineMoveAToBTgtAC */
+    { fn_p_stCamCineInit, fn_ucCamCinePosATgtB, USE_2_VECTORS_PARAM USE_2_CONSTANTS_PARAM }, /* eMetaAction_CamCinePosATgtB */
+    { fn_p_stCamCineInit, fn_ucCamCinePosAMoveTgtBToC, USE_3_VECTORS_PARAM USE_3_CONSTANTS_PARAM }, /* eMetaAction_CamCinePosAMoveTgtBToC */
+    { fn_p_stCamCineInit, fn_ucCamCinePosATgtBTurnPosH, USE_2_VECTORS_PARAM USE_REAL_PARAM USE_3_CONSTANTS_PARAM }, /* eMetaAction_CamCinePosATgtBTurnPosH */
+    { fn_p_stCamCineInit, fn_ucCamCinePosATgtBTurnTgtH, USE_2_VECTORS_PARAM USE_REAL_PARAM USE_3_CONSTANTS_PARAM }, /* eMetaAction_CamCinePosATgtBTurnTgtH */
+    { fn_p_stCamCineInit, fn_ucCamCinePosATgtBTurnPosV, USE_2_VECTORS_PARAM USE_REAL_PARAM USE_3_CONSTANTS_PARAM }, /* eMetaAction_CamCinePosATgtBTurnPosV */
+    { fn_p_stCamCineInit, fn_ucCamCinePosATgtBTurnTgtV, USE_2_VECTORS_PARAM USE_REAL_PARAM USE_3_CONSTANTS_PARAM }, /* eMetaAction_CamCinePosATgtBTurnTgtV */
+};
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

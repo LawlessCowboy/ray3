@@ -3484,9 +3484,9 @@ struct CAM_Shooter_CV_ {
     int iMouseSensitivity; /* +0x70 */
 };
 
-float xMouseSensitivityFactor[4];
+float xMouseSensitivityFactor[4] = { 160000.0f, 90000.0f, 50000.0f, 30000.0f };
 int bGCubeVersion;
-float xCameraDelayAlign;
+float xCameraDelayAlign = 2000.0f;
 tdstCineinfo_* hCineInfo;
 int lInputAxisV;
 int lInputAxisZ;
@@ -3509,7 +3509,7 @@ typedef union CSH_tduWordVector
 
 CSH_tduWordVector g_stCollideResultPoint;
 int g_hColMatHit;
-CSH_tduWordVector vVectorZ;
+CSH_tduWordVector vVectorZ = { { 0.0f, 0.0f, 1.0f } };
 tdstEngineStructure_ g_stEngineStructure;
 int g_hSuperObjectHit;
 MTH3D_tdstVector_ g_stCollideResultVector;

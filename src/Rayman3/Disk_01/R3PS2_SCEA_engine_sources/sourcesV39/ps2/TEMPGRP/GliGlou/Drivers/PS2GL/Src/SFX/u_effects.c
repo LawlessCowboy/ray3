@@ -3101,20 +3101,11 @@ void GLI_vSaveCurrentBackBuffer(void)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-/* Retail computes &X[0], &Y[0], &U[0] and &V[0] into registers
- * ('addiu s6,sp,0x130; sw v1,0(s6)') and shares each address between the
- * store and the later loads, exactly as it does for elements 1..3.  Every
- * available compiler folds offset 0 of a stack object into 'sw v1,0x130(sp)'
- * however element 0 is spelled (X[0], i = 0; X[i], *X, casts, inline
- * helpers), and then reloads it after each GsSendData.  Element 0 is
- * therefore addressed from the neighbouring array, which is the same
- * address with a non-zero offset.  This is a stand-in for that compiler
- * behaviour and depends on the stack layout (X, Y, U, V are consecutive at
- * sp+0x130/0x140/0x150/0x170); the original most likely read X[0]. */
-#define AE_DDS_X0 Y[-4]
-#define AE_DDS_Y0 X[4]
-#define AE_DDS_U0 V[-4]
-#define AE_DDS_V0 U[4]
+/* Element 0 of X, Y, U and V is indexed through its own index local (i0),
+ * separate from the one used for elements 1..3 (i): retail computes
+ * &X[0] etc. into registers ('addiu s6,sp,0x130; sw v1,0(s6)') and shares
+ * each address between the store and the later loads.  A literal [0], or
+ * reusing i = 0, folds the zero offset into 'sw v1,0x130(sp)' instead. */
 void AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2])
 {
     anon_1 qword;
@@ -3188,12 +3179,14 @@ void AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2])
         {
             /* Variable index: keeps X/Y/U/V in memory as in retail (literal
                indices are promoted to registers). */
+            int i0;
             int i;
             Indice = x + y * 5;
-            AE_DDS_X0 = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
-            AE_DDS_Y0 = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
-            AE_DDS_U0 = (unsigned int)(uMul * UVs[Indice][0]);
-            AE_DDS_V0 = (unsigned int)(vMul * UVs[Indice][1]);
+            i0 = 0;
+            X[i0] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (g_PS2glContext.ViewPort[2] * Points[Indice][0]) - 0.5f));
+            Y[i0] = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (g_PS2glContext.ViewPort[3] * Points[Indice][1]) - 0.5f));
+            U[i0] = (unsigned int)(uMul * UVs[Indice][0]);
+            V[i0] = (unsigned int)(vMul * UVs[Indice][1]);
 
             Indice = (x + 1) + y * 5;
             i = 1;
@@ -3216,11 +3209,11 @@ void AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2])
             U[i] = (unsigned int)(uMul * UVs[Indice][0]);
             V[i] = (unsigned int)(vMul * UVs[Indice][1]);
 
-            qworduv.u64Data[0] = (long)AE_DDS_U0 | ((long)AE_DDS_V0 << 16);
+            qworduv.u64Data[0] = (long)U[i0] | ((long)V[i0] << 16);
             qworduv.ubData[8] = 3;
             GsSendData(0xE, &qworduv);
-            ((anon_35*)&qword1)->X = AE_DDS_X0;
-            ((anon_35*)&qword1)->Y = AE_DDS_Y0;
+            ((anon_35*)&qword1)->X = X[i0];
+            ((anon_35*)&qword1)->Y = Y[i0];
             qword1.ubData[8] = 5;
             GsSendData(0xE, &qword1);
 
@@ -3240,11 +3233,11 @@ void AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2])
             qword1.ubData[8] = 5;
             GsSendData(0xE, &qword1);
 
-            qworduv.u64Data[0] = (long)AE_DDS_U0 | ((long)AE_DDS_V0 << 16);
+            qworduv.u64Data[0] = (long)U[i0] | ((long)V[i0] << 16);
             qworduv.ubData[8] = 3;
             GsSendData(0xE, &qworduv);
-            ((anon_35*)&qword1)->X = AE_DDS_X0;
-            ((anon_35*)&qword1)->Y = AE_DDS_Y0;
+            ((anon_35*)&qword1)->X = X[i0];
+            ((anon_35*)&qword1)->Y = Y[i0];
             qword1.ubData[8] = 5;
             GsSendData(0xE, &qword1);
 
@@ -3846,6 +3839,8 @@ void AE_DrawMatrixDeformation(float Z, float x1, float y1f, float sx, float sy, 
     float vMul;
     float VX2;
     float VY2;
+    int i0;
+    int i;
 
     cos1 = cosf(Angle);
     sin1 = sinf(Angle);
@@ -3879,109 +3874,114 @@ void AE_DrawMatrixDeformation(float Z, float x1, float y1f, float sx, float sy, 
     x1 = 16.0f * (g_PS2glContext.ViewPort[0] - 0.5f) + VX2 * x1;
     y1f = 16.0f * (g_PS2glContext.ViewPort[1] - 0.5f) + VY2 * y1f;
 
-    X[0] = (unsigned int)(x1 + VX2 * (-sx * cos1 + -sy * sin1));
-    Y[0] = (unsigned int)(y1f + VY2 * -(-sx * sin1 - -sy * cos1));
-    U[0] = (unsigned int)(uMul * (u1 + (-su * cos1 + -sv * sin1)));
-    V[0] = (unsigned int)(vMul * (v1 + (-su * sin1 - -sv * cos1)));
+    i0 = 0;
+    X[i0] = (unsigned int)(x1 + VX2 * (-sx * cos1 + -sy * sin1));
+    Y[i0] = (unsigned int)(y1f + VY2 * -(-sx * sin1 - -sy * cos1));
+    U[i0] = (unsigned int)(uMul * (u1 + (-su * cos1 + -sv * sin1)));
+    V[i0] = (unsigned int)(vMul * (v1 + (-su * sin1 - -sv * cos1)));
 
-    X[1] = (unsigned int)(x1 + VX2 * (sx * cos1 + -sy * sin1));
-    Y[1] = (unsigned int)(y1f + VY2 * -(sx * sin1 - -sy * cos1));
-    U[1] = (unsigned int)(uMul * (u1 + (su * cos1 + -sv * sin1)));
-    V[1] = (unsigned int)(vMul * (v1 + (su * sin1 - -sv * cos1)));
+    i = 1;
+    X[i] = (unsigned int)(x1 + VX2 * (sx * cos1 + -sy * sin1));
+    Y[i] = (unsigned int)(y1f + VY2 * -(sx * sin1 - -sy * cos1));
+    U[i] = (unsigned int)(uMul * (u1 + (su * cos1 + -sv * sin1)));
+    V[i] = (unsigned int)(vMul * (v1 + (su * sin1 - -sv * cos1)));
 
-    X[2] = (unsigned int)(x1 + VX2 * (sx * cos1 + sy * sin1));
-    Y[2] = (unsigned int)(y1f + VY2 * -(sx * sin1 - sy * cos1));
-    U[2] = (unsigned int)(uMul * (u1 + (su * cos1 + sv * sin1)));
-    V[2] = (unsigned int)(vMul * (v1 + (su * sin1 - sv * cos1)));
+    i = 2;
+    X[i] = (unsigned int)(x1 + VX2 * (sx * cos1 + sy * sin1));
+    Y[i] = (unsigned int)(y1f + VY2 * -(sx * sin1 - sy * cos1));
+    U[i] = (unsigned int)(uMul * (u1 + (su * cos1 + sv * sin1)));
+    V[i] = (unsigned int)(vMul * (v1 + (su * sin1 - sv * cos1)));
 
-    X[3] = (unsigned int)(x1 + VX2 * (-sx * cos1 + sy * sin1));
-    Y[3] = (unsigned int)(y1f + VY2 * -(-sx * sin1 - sy * cos1));
-    U[3] = (unsigned int)(uMul * (u1 + (-su * cos1 + sv * sin1)));
-    V[3] = (unsigned int)(vMul * (v1 + (-su * sin1 - sv * cos1)));
+    i = 3;
+    X[i] = (unsigned int)(x1 + VX2 * (-sx * cos1 + sy * sin1));
+    Y[i] = (unsigned int)(y1f + VY2 * -(-sx * sin1 - sy * cos1));
+    U[i] = (unsigned int)(uMul * (u1 + (-su * cos1 + sv * sin1)));
+    V[i] = (unsigned int)(vMul * (v1 + (-su * sin1 - sv * cos1)));
 
-    X[4] = (unsigned int)x1;
-    Y[4] = (unsigned int)y1f;
-    U[4] = (unsigned int)(u1 * uMul);
-    V[4] = (unsigned int)(v1 * vMul);
+    i = 4;
+    X[i] = (unsigned int)x1;
+    Y[i] = (unsigned int)y1f;
+    U[i] = (unsigned int)(u1 * uMul);
+    V[i] = (unsigned int)(v1 * vMul);
 
-    qworduv.u64Data[0] = U[0] | (V[0] << 16);
+    qworduv.u64Data[0] = (long)U[i0] | ((long)V[i0] << 16);
     qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
     qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
-    qword1.usData[0] = X[0];
-    qword1.usData[1] = Y[0];
+    qword1.usData[0] = X[i0];
+    qword1.usData[1] = Y[i0];
     qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
 
-    qworduv.u64Data[0] = U[1] | (V[1] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
-    qword1.usData[0] = X[1];
-    qword1.usData[1] = Y[1];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
-
-    qworduv.u64Data[0] = U[4] | (V[4] << 16);
-    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
-    qword1.usData[0] = X[4];
-    qword1.usData[1] = Y[4];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
-
-    qworduv.u64Data[0] = U[1] | (V[1] << 16);
+    qworduv.u64Data[0] = (long)U[1] | ((long)V[1] << 16);
     qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
     qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[1];
     qword1.usData[1] = Y[1];
     qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
 
-    qworduv.u64Data[0] = U[2] | (V[2] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
-    qword1.usData[0] = X[2];
-    qword1.usData[1] = Y[2];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
-
-    qworduv.u64Data[0] = U[4] | (V[4] << 16);
+    qworduv.u64Data[0] = (long)U[4] | ((long)V[4] << 16);
     qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
     qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[4];
     qword1.usData[1] = Y[4];
     qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
 
-    qworduv.u64Data[0] = U[2] | (V[2] << 16);
+    qworduv.u64Data[0] = (long)U[1] | ((long)V[1] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[1];
+    qword1.usData[1] = Y[1];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = (long)U[2] | ((long)V[2] << 16);
     qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
     qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[2];
     qword1.usData[1] = Y[2];
     qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
 
-    qworduv.u64Data[0] = U[3] | (V[3] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
-    qword1.usData[0] = X[3];
-    qword1.usData[1] = Y[3];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
-
-    qworduv.u64Data[0] = U[4] | (V[4] << 16);
+    qworduv.u64Data[0] = (long)U[4] | ((long)V[4] << 16);
     qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
     qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[4];
     qword1.usData[1] = Y[4];
     qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
 
-    qworduv.u64Data[0] = U[3] | (V[3] << 16);
+    qworduv.u64Data[0] = (long)U[2] | ((long)V[2] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[2];
+    qword1.usData[1] = Y[2];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = (long)U[3] | ((long)V[3] << 16);
     qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
     qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[3];
     qword1.usData[1] = Y[3];
     qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
 
-    qworduv.u64Data[0] = U[0] | (V[0] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.u64Data[0] = (long)U[4] | ((long)V[4] << 16);
+    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
     qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
-    qword1.usData[0] = X[0];
-    qword1.usData[1] = Y[0];
+    qword1.usData[0] = X[4];
+    qword1.usData[1] = Y[4];
     qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
 
-    qworduv.u64Data[0] = U[4] | (V[4] << 16);
+    qworduv.u64Data[0] = (long)U[3] | ((long)V[3] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[3];
+    qword1.usData[1] = Y[3];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = (long)U[i0] | ((long)V[i0] << 16);
+    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qword1.usData[0] = X[i0];
+    qword1.usData[1] = Y[i0];
+    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+
+    qworduv.u64Data[0] = (long)U[4] | ((long)V[4] << 16);
     qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
     qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[4];

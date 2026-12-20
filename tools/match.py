@@ -120,7 +120,17 @@ def is_game_source(owner: Path | str) -> bool:
 
 
 def mwcc_flags(owner: Path | str) -> list[str]:
-    """Return the compiler flags for a translation unit, by its owning source."""
+    """Return the compiler flags for a translation unit, by its owning source.
+
+    C++ units (.cpp/.cxx/.cc) also get '-RTTI off': retail has a NULL RTTI word
+    at +0 in 149 of the 152 vtables in the ELF (user-approved 2026-12-20)."""
+    flags = _mwcc_flags_base(owner)
+    if Path(owner).suffix.lower() in ('.cpp', '.cxx', '.cc'):
+        flags = flags + ['-RTTI', 'off']
+    return flags
+
+
+def _mwcc_flags_base(owner: Path | str) -> list[str]:
     if is_game_source(owner):
         return MWCC_FLAGS + GAME_MWCC_FLAGS
     # The library was built with deferred inlining too: in every PS2GL unit
@@ -1762,7 +1772,18 @@ def compare_data_object(address: int, item: dict, retail: bytes, obj_sections: l
     if symbol is None and '$' in name:
         statics = [entry for entry in obj_symbols if '$' in entry.name and entry.size == item['size']
                    and local_static_base(entry.name) == local_static_base(name)]
-        symbol = statics[0] if len(statics) == 1 else None
+        if len(statics) == 1:
+            symbol = statics[0]
+        elif len(statics) > 1:
+            # Same-name, same-size statics in different functions (two
+            # block_table32$N): pair them by order, the retail peers by
+            # address with the candidate's by section position.
+            peers = sorted(entry.value for entry in target_symbols
+                           if '$' in entry.name and entry.size == item['size'] and entry.value
+                           and local_static_base(entry.name) == local_static_base(name))
+            if len(peers) == len(statics) and address in peers:
+                ordered = sorted(statics, key=lambda entry: (entry.shndx, entry.value))
+                symbol = ordered[peers.index(address)]
     if symbol is None:
         return 'SKIP', 'not in this object'
     if not 0 < symbol.shndx < len(obj_sections) or obj_sections[symbol.shndx].type == 8:
@@ -1833,13 +1854,43 @@ def _compare_relocated(symbol: Symbol, retail: bytes, obj_sections: list[Section
 
 
 def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict], str]:
-    """Compare the data objects one translation unit can own."""
+    """Compare the data objects one translation unit can own.
+
+    The unit is compiled with its own compiler.  A compiler-generated @N table
+    (a switch table) belongs to a function that may be listed in
+    compiler-function-overrides.txt and so be built by another compiler, whose
+    table layout differs; an @N object that does not match under the unit
+    compiler is therefore also tried against the unit built once with each
+    override compiler used by a recorded function of this source.
+    """
     sections, symbols, main, _, names = target_context()
     obj_path, message = compile_source(ROOT / source, source)
     if obj_path is None:
         return [], message
-    obj_sections = read_sections(obj_path)
-    obj_symbols = parse_symbols(obj_sections)
+    builds = [(read_sections(obj_path), None)]
+    builds[0] = (builds[0][0], parse_symbols(builds[0][0]))
+    alternates = None
+
+    def alternate_builds() -> list[tuple[list[Section], list[Symbol]]]:
+        nonlocal alternates
+        if alternates is None:
+            alternates = []
+            seen = set()
+            recorded = json.loads(MANIFEST_PATH.read_text()).get('functions', {}) if MANIFEST_PATH.exists() else {}
+            for entry in recorded.values():
+                if entry.get('source') != source:
+                    continue
+                override = function_compiler(entry.get('name'), source)
+                if override is None or override[0] in seen:
+                    continue
+                seen.add(override[0])
+                path, _ = compile_source(ROOT / source, source, compiler=override[0])
+                if path is not None:
+                    sec = read_sections(path)
+                    alternates.append((sec, parse_symbols(sec)))
+        return alternates
+
+    obj_sections, obj_symbols = builds[0]
     rows = []
     for address, item in sorted(objects.items()):
         if source not in item['owners']:
@@ -1848,6 +1899,13 @@ def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict]
         retail = main.data[start:start + item['size']]
         status, reason = compare_data_object(address, item, retail, obj_sections, obj_symbols,
                                              names, symbols, sections)
+        if status == 'MISMATCH' and item['name'].startswith('@'):
+            for alt_sections, alt_symbols in alternate_builds():
+                alt_status, alt_reason = compare_data_object(address, item, retail, alt_sections,
+                                                             alt_symbols, names, symbols, sections)
+                if alt_status == 'MATCH':
+                    status, reason = alt_status, alt_reason
+                    break
         rows.append({'address': address, 'name': item['name'], 'size': item['size'],
                      'scope': item['scope'], 'status': status, 'reason': reason})
     return rows, ''

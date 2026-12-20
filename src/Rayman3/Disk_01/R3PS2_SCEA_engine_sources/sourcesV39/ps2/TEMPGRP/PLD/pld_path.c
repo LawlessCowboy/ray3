@@ -238,7 +238,6 @@ typedef enum _tdeAreaName {
     E_AreaNumber = 217,
 } _tdeAreaName;
 
-char* (*a_p_fn_szNameFunction[217])(char*);
 extern unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag);
 extern char* Strcat(char*, const char*);
 unsigned char bUseMultiPath;
@@ -261,6 +260,33 @@ char* PLD_szVertexBufferName(char* szName);
 char* PLD_szTransitionName(char* szName);
 char* PLD_szLevelName(char* szName);
 void PLD_szFixName(void);
+
+#define PLD_M_10(f) f, f, f, f, f, f, f, f, f, f
+
+char* (*a_p_fn_szNameFunction[217])(char*) =
+{
+    (char* (*)(char*))PLD_szFixName,            /* E_FixArea */
+    PLD_szLevelName,                            /* E_LvlArea */
+    PLD_szTransitionName,                       /* E_TransitionAreaOdd */
+    PLD_szTransitionName,                       /* E_TransitionAreaEven */
+    PLD_szVertexBufferName,                     /* E_VertexBufferArea */
+    (char* (*)(char*))PLD_szFixKeyFramesName,   /* E_FixKeyFramesArea */
+    PLD_szLvlKeyFramesName,                     /* E_LvlKeyFramesArea */
+    /* E_KeyFramesArea0..99 */
+    PLD_M_10(PLD_szKeyFramesName), PLD_M_10(PLD_szKeyFramesName),
+    PLD_M_10(PLD_szKeyFramesName), PLD_M_10(PLD_szKeyFramesName),
+    PLD_M_10(PLD_szKeyFramesName), PLD_M_10(PLD_szKeyFramesName),
+    PLD_M_10(PLD_szKeyFramesName), PLD_M_10(PLD_szKeyFramesName),
+    PLD_M_10(PLD_szKeyFramesName), PLD_M_10(PLD_szKeyFramesName),
+    /* E_AnimationsArea0..99 */
+    PLD_M_10(PLD_szAnimationName), PLD_M_10(PLD_szAnimationName),
+    PLD_M_10(PLD_szAnimationName), PLD_M_10(PLD_szAnimationName),
+    PLD_M_10(PLD_szAnimationName), PLD_M_10(PLD_szAnimationName),
+    PLD_M_10(PLD_szAnimationName), PLD_M_10(PLD_szAnimationName),
+    PLD_M_10(PLD_szAnimationName), PLD_M_10(PLD_szAnimationName),
+    /* E_LanguageArea0..9 */
+    PLD_M_10(PLD_szLanguageName)
+};
 
 #pragma auto_inline reset
 

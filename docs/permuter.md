@@ -96,3 +96,10 @@ Screen cheaply: both permuter matches found so far (PS2glComputeBSfromBB,
 fn_vTakeControlOfChannel) scored zero within about 50 iterations, while runs
 that fail go thousands of iterations without one. A short screen (60-90 s) per
 function finds most hits.
+
+## Before the permuter
+
+If the residual is register-only or order-only, run `tools/mwccdiag/mwccdiag.py`
+first (see `docs/mwcc-probe-playbook.md`, "Look inside the compiler before
+sweeping"). It often names the deciding rule, which gives a targeted source
+hypothesis the permuter's random search would only hit by luck.

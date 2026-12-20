@@ -72,8 +72,83 @@ struct tdstFieldEntry_ {
     unsigned char (*p_fn_cSetFieldFunction)(HIE_tdstSuperObject_*, tdstGetSetParam_*); /* +0x8 */
 };
 
-tdstFieldEntry_ a_stFieldTable[20];
-tdstFieldTypeEntry_ a_stFieldTypeTable[5];
+/* Field get/set prototypes (in table order). */
+unsigned char fn_ucGetFieldPosition(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldDefaultFunction(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldOrientation(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldSpeed(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldNormSpeed(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldAbsoluteAxisY(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldAbsoluteAxisZ(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldPrevComportIntell(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldPrevComportReflex(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldShadowScaleX(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldShadowScaleX(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldShadowScaleY(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldShadowScaleY(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldPadGlobalVector(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldPadGlobalVector(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldPadHorizontalAxis(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldPadHorizontalAxis(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldPadVerticalAxis(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldPadVerticalAxis(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldPadAnalogForce(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldPadAnalogForce(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldPadTrueAnalogForce(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldPadTrueAnalogForce(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldPadRotationAngle(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldPadRotationAngle(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldPadSector(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldPadSector(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldSystemDate(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldSystemDate(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucGetFieldSystemTime(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+unsigned char fn_ucSetFieldSystemTime(HIE_tdstSuperObject_*, tdstGetSetParam_*);
+
+tdstFieldEntry_ a_stFieldTable[20] = {
+    { eFieldType_Vector, fn_ucGetFieldPosition, fn_ucSetFieldDefaultFunction }, /* eField_Position */
+    { eFieldType_Vector, fn_ucGetFieldOrientation, fn_ucSetFieldOrientation }, /* eField_Orientation */
+    { eFieldType_Vector, fn_ucGetFieldSpeed, fn_ucSetFieldDefaultFunction }, /* eField_Speed */
+    { eFieldType_Float, fn_ucGetFieldNormSpeed, fn_ucSetFieldDefaultFunction }, /* eField_NormSpeed */
+    { eFieldType_Vector, fn_ucGetFieldAbsoluteAxisX, fn_ucSetFieldDefaultFunction }, /* eField_AbsoluteAxisX */
+    { eFieldType_Vector, fn_ucGetFieldAbsoluteAxisY, fn_ucSetFieldDefaultFunction }, /* eField_AbsoluteAxisY */
+    { eFieldType_Vector, fn_ucGetFieldAbsoluteAxisZ, fn_ucSetFieldDefaultFunction }, /* eField_AbsoluteAxisZ */
+    { eFieldType_Comport, fn_ucGetFieldPrevComportIntell, fn_ucSetFieldDefaultFunction }, /* eField_PrevComportIntell */
+    { eFieldType_Comport, fn_ucGetFieldPrevComportReflex, fn_ucSetFieldDefaultFunction }, /* eField_PrevComportReflex */
+    { eFieldType_Float, fn_ucGetFieldShadowScaleX, fn_ucSetFieldShadowScaleX }, /* eField_ShadowScaleX */
+    { eFieldType_Float, fn_ucGetFieldShadowScaleY, fn_ucSetFieldShadowScaleY }, /* eField_ShadowScaleY */
+    { eFieldType_Vector, fn_ucGetFieldPadGlobalVector, fn_ucSetFieldPadGlobalVector }, /* eField_PadGlobalVector */
+    { eFieldType_Integer, fn_ucGetFieldPadHorizontalAxis, fn_ucSetFieldPadHorizontalAxis }, /* eField_PadHorizontalAxis */
+    { eFieldType_Integer, fn_ucGetFieldPadVerticalAxis, fn_ucSetFieldPadVerticalAxis }, /* eField_PadVerticalAxis */
+    { eFieldType_Float, fn_ucGetFieldPadAnalogForce, fn_ucSetFieldPadAnalogForce }, /* eField_PadAnalogForce */
+    { eFieldType_Float, fn_ucGetFieldPadTrueAnalogForce, fn_ucSetFieldPadTrueAnalogForce }, /* eField_PadTrueAnalogForce */
+    { eFieldType_Float, fn_ucGetFieldPadRotationAngle, fn_ucSetFieldPadRotationAngle }, /* eField_PadRotationAngle */
+    { eFieldType_Integer, fn_ucGetFieldPadSector, fn_ucSetFieldPadSector }, /* eField_PadSector */
+    { eFieldType_Integer, fn_ucGetFieldSystemDate, fn_ucSetFieldSystemDate }, /* eField_SystemData */
+    { eFieldType_Integer, fn_ucGetFieldSystemTime, fn_ucSetFieldSystemTime }, /* eField_SystemTime */
+};
+
+/* Field type get/set prototypes (in table order). */
+void fn_vGetFieldTypeInteger(tdstGetSetParam_*);
+void fn_vSetFieldTypeInteger(tdstGetSetParam_*);
+void fn_vGetFieldTypeFloat(tdstGetSetParam_*);
+void fn_vSetFieldTypeFloat(tdstGetSetParam_*);
+void fn_vGetFieldTypeVector(tdstGetSetParam_*);
+void fn_vSetFieldTypeVector(tdstGetSetParam_*);
+void fn_vGetFieldTypeComport(tdstGetSetParam_*);
+void fn_vSetFieldTypeComport(tdstGetSetParam_*);
+void fn_vGetFieldType0To255(tdstGetSetParam_*);
+void fn_vSetFieldType0To255(tdstGetSetParam_*);
+
+tdstFieldTypeEntry_ a_stFieldTypeTable[5] = {
+    { E_vt_Integer, fn_vGetFieldTypeInteger, fn_vSetFieldTypeInteger }, /* eFieldType_Integer */
+    { E_vt_Float, fn_vGetFieldTypeFloat, fn_vSetFieldTypeFloat }, /* eFieldType_Float */
+    { E_vt_Vector, fn_vGetFieldTypeVector, fn_vSetFieldTypeVector }, /* eFieldType_Vector */
+    { E_vt_Comport, fn_vGetFieldTypeComport, fn_vSetFieldTypeComport }, /* eFieldType_Comport */
+    { E_vt_0To255, fn_vGetFieldType0To255, fn_vSetFieldType0To255 }, /* eFieldType_0To255 */
+};
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

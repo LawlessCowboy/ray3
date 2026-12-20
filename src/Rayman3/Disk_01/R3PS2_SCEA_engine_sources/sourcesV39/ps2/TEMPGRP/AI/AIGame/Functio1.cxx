@@ -502,9 +502,9 @@ extern "C" {
     extern int D_4FAE60;
     extern unsigned int g_ulTypeMode;
     extern unsigned int g_ulCollideTimeCounter;
-    extern unsigned int g_ulMode;
+    unsigned int g_ulMode = 0xFFFFFFFF;
     extern unsigned int g_xMask;
-    extern unsigned int g_ulOverRideRayTraceSpoMask;
+    unsigned int g_ulOverRideRayTraceSpoMask = 0x40;
     extern HIE_tdstSuperObject_* g_hSuperObjectHit;
     extern GMT_tdstCollideMaterial_* g_hColMatHit;}
 

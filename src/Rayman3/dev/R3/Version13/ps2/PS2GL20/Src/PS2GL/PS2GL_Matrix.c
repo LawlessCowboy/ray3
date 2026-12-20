@@ -707,7 +707,12 @@ struct tagGLlistdatas {
     int apData[3]; /* +0x4 */
 };
 
-float matIdentity[4][4];
+float matIdentity[4][4] = {
+    { 1.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 1.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 1.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f }
+};
 tagGLcontext g_PS2glContext;
 
 float sinf(float);
@@ -1792,7 +1797,8 @@ void impPS2glDepthRange(double zNear, double zFar)
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-void* (*PS2glAllocator64)(unsigned int);
+void* malloc(size_t);
+void* (*PS2glAllocator64)(unsigned int) = malloc;
 void* memset(void*, int, unsigned int);
 int printf(const char*, ...);
 void gifSetTag(anon_0* pTag, unsigned short nLoop, unsigned char EOP, unsigned char PRE, unsigned short PRIM, unsigned short FLG, unsigned char nReg, unsigned char* pRegs);
@@ -1801,15 +1807,294 @@ typedef struct { float m[4][4]; } __attribute__((aligned(16))) PS2glMatrix;
 
 void PS2glInitContext(tagGLcontext* pCtx)
 {
-    static tagGLcontext theDefaultContext;
-    static tag_GLlight theDefaultLight;
+    static tagGLcontext theDefaultContext = {
+        0x10000,                    /* nEnableBits */
+        1.0f,                       /* fPointSize */
+        1,                          /* iLineFactor */
+        0xffff,                     /* nLineMask */
+        1.0f,                       /* fLineWidth */
+        0x405,                      /* eCullFaceMode: GL_BACK */
+        0x901,                      /* eFrontFaceMode: GL_CCW */
+        { 0x1b02, 0x1b02 },         /* ePolygonMode: GL_FILL */
+        { 0 },                      /* aPolygonMask */
+        3,                          /* eClippingFunction */
+        0,                          /* eSPRMode */
+        1,                          /* bSPRSynchronization */
+        0,                          /* eTexConvMode */
+        0,                          /* eClutConvMode */
+        0,                          /* eTexUserMaintainMode */
+        0,                          /* uiMotionBlurIntensity */
+        16,                         /* iAccumDepth */
+        1,                          /* bAlphaChannelReduce */
+        0,                          /* uiCurrentDmaBuffer */
+        0,                          /* usDontUpdateBits */
+        0,                          /* uiFastPathBits */
+        0,                          /* uiDmaOmitDataBits */
+        0,                          /* uiBoundingSphereBits */
+        0x20000,                    /* uiStaticDisplayListMaxSize */
+        0,                          /* uiStaticDisplayListBits */
+        0,                          /* ucSDLObjectReserveSize */
+        { 0 },
+        { 0.0f, 0.0f, 0.0f, 0.0f }, /* vScissorBox */
+        0.0f,                       /* fIndexClearValue */
+        0x207,                      /* eAlphaTestFunc: GL_ALWAYS */
+        0.0f,                       /* fAlphaTestRef */
+        { 0 },
+        { 0.0f, 0.0f, 0.0f, 0.0f }, /* vAccumClearValue */
+        0x302,                      /* eBlendSrcFactor: GL_SRC_ALPHA */
+        0x303,                      /* eBlendDstFactor: GL_ONE_MINUS_SRC_ALPHA */
+        0x405,                      /* eDrawBuffer: GL_BACK */
+        0x405,                      /* eBufferReadMode: GL_BACK */
+        { 0.0f, 0.0f, 0.0f, 0.0f }, /* vColorClearValue */
+        { 1, 1, 1, 1 },             /* abColorMask */
+        0x201,                      /* eDepthFunc: GL_LESS */
+        1.0f,                       /* fDepthClearValue */
+        1,                          /* eDepthWriteMask */
+        0x206,                      /* eStencilFunc: GL_GEQUAL */
+        0,                          /* iStencilRef */
+        0xffffffff,                 /* nStencilValueMask */
+        0xffffffff,                 /* nStencilWriteMask */
+        0x1e00,                     /* eOpFail: GL_KEEP */
+        0x1e00,                     /* eOpZFail: GL_KEEP */
+        0x1e00,                     /* eOpZPass: GL_KEEP */
+        0,                          /* iStencilClearValue */
+        0x1503,                     /* eLogicOpCode: GL_COPY */
+        0,                          /* nLightBits */
+        0,                          /* bPointLighting */
+        0,                          /* nTextureEnableBits */
+        { 0 },                      /* TextureSet */
+        0,                          /* pCurTexture */
+        { 0 },
+        { 0 },                      /* stGsLoadImage */
+        { 0 },                      /* astGsSetTex */
+        0,                          /* pstCurGsSetTex */
+        { 0, 0 },                   /* anCurTexName1D */
+        { 0, 0 },                   /* anCurTexName2D */
+        0,                          /* nCurTexNameCube */
+        { 0 },                      /* aTexName */
+        0xde1,                      /* eTexLastBindTarget: GL_TEXTURE_2D */
+        0,                          /* nTexLastBindName */
+        604,                        /* iMaxTexBlockCount */
+        { 0 },                      /* aBlockMap */
+        0x1a4000,                   /* nTexMemBegin */
+        0x400000,                   /* nTexMemEnd */
+        { 0 },                      /* aTexLevelCount */
+        { 0 },                      /* aTexLevelIndex */
+        256,                        /* iClutSize */
+        0,                          /* bClutResident */
+        0,                          /* clut */
+        1,                          /* bMatrixChanged */
+        0,                          /* bBSParamChanged */
+        1,                          /* bLightsChanged */
+        1,                          /* bMaterialChanged */
+        1,                          /* bFogChanged */
+        1,                          /* bCullfaceChanged */
+        0xffffffff,                 /* eOldBeginMode */
+        { 0, 0 },                   /* abTex1DChanged */
+        { 0, 0 },                   /* abTex2DChanged */
+        0,                          /* bTexCubeChanged */
+        0,                          /* pfnLastCall */
+        0,                          /* nEvaluatorBits */
+        0,                          /* bNeedNormal */
+        { 0 },                      /* Lights */
+        0,                          /* bLocalViewer */
+        0,                          /* bLightModelTwoSide */
+        { 0 },
+        { 0.2f, 0.2f, 0.2f, 1.0f }, /* vAmbient */
+        0x81f9,                     /* eColorControl: GL_SINGLE_COLOR */
+        1,                          /* bLightModelDiffuseOnly */
+        { 0 },                      /* Materials */
+        0x408,                      /* eColorMaterialFace: GL_FRONT_AND_BACK */
+        0x1602,                     /* eColorMaterialMode: GL_AMBIENT_AND_DIFFUSE */
+        0x1d01,                     /* eShadeModel: GL_SMOOTH */
+        0x800,                      /* eFogMode: GL_EXP */
+        { 0, 0, 0, 0 },             /* ivFogColor */
+        1.0f,                       /* fFogDensity */
+        0.0f,                       /* fFogLinearStart */
+        1.0f,                       /* fFogLinearEnd */
+        0.0f,                       /* fFogIndex */
+        0x1100,                     /* eHintPerspectiveCorrection: GL_DONT_CARE */
+        0x1100,                     /* eHintSmoothPoint */
+        0x1100,                     /* eHintSmoothLine */
+        0x1100,                     /* eHintSmoothPolygon */
+        0x1100,                     /* eHintFog */
+        1,                          /* uiListBase */
+        0,                          /* pCurListData */
+        0,                          /* pCurListCalls */
+        0,                          /* pPreListCalls */
+        0,                          /* pCurPrimBuf */
+        0,                          /* pCurParamBegin */
+        0,                          /* ppCurPrimBufHead */
+        0,                          /* pCurListVData */
+        0,                          /* pCurListVCode */
+        0,                          /* pCurListTexUnit */
+        { 0 },                      /* ListPool */
+        0,                          /* nClientEnableBits */
+        { 0 },                      /* VertexArray */
+        { 0 },                      /* ColorArray */
+        { 0 },                      /* NormalArray */
+        { 0 },                      /* TexArray */
+        { 0 },                      /* IndexArray */
+        { 0 },                      /* EdgeFlagArray */
+        0,                          /* iCurClientTextureSet */
+        0,                          /* iFrameCount */
+        0x1180,                     /* iDepthBuffer */
+        0,                          /* iDepthBufferBitDepth */
+        0,                          /* iFrameBufferBitDepth */
+        0,                          /* iFrameBuffer0 */
+        0,                          /* iFrameBuffer1 */
+        0,                          /* iFrameBufferFront */
+        0,                          /* iFrameBufferBack */
+        1,                          /* iPackAlignment */
+        1,                          /* bFrameMode */
+        -60,                        /* iMipMapCoeff */
+        -1,                         /* iAlignMask */
+        0,                          /* bMapColor */
+        0,                          /* bMapStencil */
+        0,                          /* iIndexShift */
+        0,                          /* iIndexOffset */
+        0.0f,                       /* fRedBias */
+        1.0f,                       /* fRedScale */
+        0.0f,                       /* fGreenBias */
+        1.0f,                       /* fGreenScale */
+        0.0f,                       /* fBlueBias */
+        1.0f,                       /* fBlueScale */
+        0.0f,                       /* fAlphaBias */
+        1.0f,                       /* fAlphaScale */
+        0.0f,                       /* fDepthBias */
+        1.0f,                       /* fDepthScale */
+        1.0f,                       /* fPixelZoomX */
+        1.0f,                       /* fPixelZoomY */
+        0,                          /* nClipBits */
+        6,                          /* iMaxClipPlanes */
+        { 0 },
+        { 0 },                      /* avClipPlane */
+        0x1700,                     /* eMatrixMode: GL_MODELVIEW */
+        0,                          /* pCurMatrix */
+        0,                          /* pCurStack */
+        0,                          /* piCurStackDepth */
+        { 0.0f, 0.0f },             /* ViewOrg */
+        { 0 },
+        { 0.0f, 224.0f, 640.0f, -224.0f }, /* ViewPort */
+        { 16777000.0f, 0.0f },      /* DepthRange */
+        { 0 },
+        { { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f } }, /* vacurColor */
+        0,                          /* pvcurColor */
+        { 0 },
+        { 0.0f, 0.0f, 1.0f, 0.0f }, /* vcurNormal */
+        { 0 },                      /* vacurTexCoords */
+        0,                          /* iCurTextureSet */
+        0,                          /* pvcurTextCoord */
+        0,                          /* bFinalCompile */
+        { 0 },
+        { { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f } }, /* valistColor */
+        0,                          /* pvlistColor */
+        { 0 },
+        { 0.0f, 0.0f, 1.0f, 0.0f }, /* vlistNormal */
+        { 0 },                      /* valistTexCoords */
+        0,                          /* ilistTexSet */
+        0,                          /* pvlistTexCoord */
+        0,                          /* bRasterPosValid */
+        { 0.0f, 0.0f, 0.0f, 0.0f }, /* fRasterPos */
+        0.0f,                       /* fRasterDistance */
+        { { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f } }, /* fRasterColor */
+        { 0 },                      /* RasterMultiTexCoords */
+        0,                          /* pvRasterTexCoord */
+        1,                          /* bEdgeFlag */
+        { 0 },
+        { 0 },                      /* mFrustumNormal */
+        { 0 },                      /* mGuardBandNormal */
+        { 0 },                      /* vZNearFar */
+        { 0 },                      /* vObjectBS */
+        0,                          /* pfvPackaeBSs */
+        0,                          /* iPackageBSIndex */
+        { 0 },                      /* faObjectBoundingBox */
+        {   /* ModelViewMatrix */
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 1.0f, 0.0f },
+            { 0.0f, 0.0f, 0.0f, 1.0f }
+        },
+        {   /* NormalMatrix */
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 1.0f, 0.0f },
+            { 0.0f, 0.0f, 0.0f, 1.0f }
+        },
+        0,                          /* nModelViewStackDepth */
+        { 0 },
+        { 0 },                      /* ModelViewStack */
+        {   /* ProjectionMatrix */
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 1.0f, 0.0f },
+            { 0.0f, 0.0f, 0.0f, 1.0f }
+        },
+        {   /* GuardBandProjectionMatrix */
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 1.0f, 0.0f },
+            { 0.0f, 0.0f, 0.0f, 1.0f }
+        },
+        0,                          /* nProjectionStackDepth */
+        { 0 },
+        { 0 },                      /* ProjectionStack */
+        { 0 },                      /* NearFarStack */
+        { 0 },                      /* TextureMatrix */
+        { 0, 0 },                   /* nTextureStackDepths */
+        { 0 },
+        { 0 },                      /* TextureStacks */
+        0,                          /* pTextureMatrix */
+        0,                          /* pnTextureStackDepth */
+        0,                          /* pTextureStack */
+        0xffffffff,                 /* eBeginMode */
+        0,                          /* bInBeginEndPair */
+        0,                          /* bInDisplayListExecution */
+        60,                         /* iBufLimit */
+        0,                          /* iBufCount */
+        0,                          /* pVBuf */
+        0,                          /* pCBuf */
+        0,                          /* pNBuf */
+        0,                          /* pTBuf */
+        0,                          /* pCBuf_b */
+        0,                          /* pTBuf_b */
+        0,                          /* pVIFDMABuf */
+        0,                          /* pVIFDMABufUnaligned */
+        0,                          /* pVIFInBuf */
+        0,                          /* pVIFOutBuf */
+        0,                          /* pVIFIBufTail */
+        0,                          /* pVIFOBufTail */
+        1                           /* iLightModel */
+    };
+    static tag_GLlight theDefaultLight = {
+        { 0.0f, 0.0f, 0.0f, 1.0f },  /* vAmbient */
+        { 0.0f, 0.0f, 0.0f, 1.0f },  /* vDiffuse */
+        { 0.0f, 0.0f, 0.0f, 1.0f },  /* vSpecular */
+        { 0.0f, 0.0f, 1.0f, 0.0f },  /* vPosition */
+        { 0.0f, 0.0f, -1.0f, 0.0f }, /* vDirection */
+        0.0f,                        /* fSpotExponent */
+        180.0f,                      /* fSpotCutoff */
+        -1.0f,                       /* fCosCutoff */
+        1.0f,                        /* fConstantAttenuation */
+        0.0f,                        /* fLinearAttenuation */
+        0.0f                         /* fQuadraticAttenuation */
+    };
     static float theLight0Diffuse[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
     static float theLight0Specular[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
-    static tag_GLmaterial theDefaultMaterial;
+    static tag_GLmaterial theDefaultMaterial = {
+        { 0.2f, 0.2f, 0.2f, 1.0f }, /* vAmbient */
+        { 0.8f, 0.8f, 0.8f, 1.0f }, /* vDiffuse */
+        { 0.0f, 0.0f, 0.0f, 1.0f }, /* vSpecular */
+        { 0.0f, 0.0f, 0.0f, 1.0f }, /* vEmission */
+        0.0f,                       /* fShininess */
+        0.2f,                       /* fAmbientIndex */
+        0.8f,                       /* fDiffuseIndex */
+        0.0f                        /* fSpecularIndex */
+    };
     /* Not original source: retail keeps this 4-byte static in .data (lui/%lo);
      * -sdatathreshold 8 would put it in .sdata, so force the section. */
     static tagGLtexblock theDefaultTexBlock __attribute__((section(".data"))) = { 0x3ff, 0, 604 };
-    static unsigned char regs[1];
+    static unsigned char regs[1] = { 0xe }; /* GS A+D */
     tagGsSetTex* pstGsSetTex;
     int I;
 

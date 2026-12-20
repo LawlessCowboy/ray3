@@ -1265,8 +1265,8 @@ struct tagGLlistdatas {
 /* 16-byte aligned float vector, copied as a single quadword. */
 typedef struct { float f[4]; } __attribute__((aligned(16))) quad;
 
-static int TEX_LEVEL_SIZE[10];
-static int TEX_LEVEL_BASE[10];
+static int TEX_LEVEL_SIZE[10] = { 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 };
+static int TEX_LEVEL_BASE[10] = { 599, 297, 146, 71, 34, 16, 7, 3, 1, 0 };
 int iCubeMapMode;
 int iCubeMapType;
 int iCubeMapFaceMask;

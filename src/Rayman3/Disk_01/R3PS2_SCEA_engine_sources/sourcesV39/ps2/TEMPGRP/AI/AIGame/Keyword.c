@@ -2944,8 +2944,8 @@ struct tdstListOfMacro_ {
     unsigned char ucNbMacro; /* +0x4 */
 };
 
-char gcSimulateRelease;
-char gcSimulateNotU64;
+char gcSimulateRelease = 1;
+char gcSimulateNotU64 = 1;
 int iNumWhile;
 tdst_WhileInfo_ a_stWhileInfo[50];
 unsigned char g_ucAIModuleId;

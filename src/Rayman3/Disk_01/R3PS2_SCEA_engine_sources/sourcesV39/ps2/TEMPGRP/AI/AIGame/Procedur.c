@@ -3550,7 +3550,7 @@ struct MOR_stMorphVector_ {
 };
 
 unsigned char AI_g_ucLastMarioPadUsed;
-unsigned char g_DoAutoSaveWhenChangeMap;
+unsigned char g_DoAutoSaveWhenChangeMap = 1;
 char TEXT_gc_ViewportFixed;
 unsigned int g_bNoInterpolationForThisSPOMove;
 unsigned int g_lNbListOfCheapCharacterList;
