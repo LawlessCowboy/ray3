@@ -3445,6 +3445,47 @@ void GLI_vProcessColoredFade(void)
 }
 #pragma pop
 
+/* FILLER (not original code): unused inline function whose only purpose is its
+ * parse-heap footprint. MWCC 3.0.3 never initialises the "hascall" byte of a
+ * float-literal expression node, so the argument evaluation order of
+ * GLI_vManageStuffForRasters depends on the bytes the previously parsed
+ * function left on the parse heap. These statements were solved so that the
+ * leftover bytes are nonzero under float literals 7,13,24,26,37,41,52,54,55,
+ * 74,75 of the next function and zero under the others, and so that the
+ * literals of every later function see the same bytes as without the filler.
+ * Do not edit, reorder or move it; it must stay immediately before
+ * GLI_vManageStuffForRasters. It emits no code or data. */
+static inline void GLI_vFiller(void)
+{
+    PS2glColorMask((0x100 == 0x100), (GLI_g_bInMenu == 0x100), (EndFrame ? 1 : Oldpaddata), (GLI_g_bInMenu ? EndFrame : EndFrame));
+    PS2glColorMask((paddata & GLI_g_bInMenu), (GLI_g_bInMenu + EndFrame), (GLI_g_bInMenu + paddata), !paddata);
+    PS2glColorMask((!paddata & !paddata), ((paddata + Oldpaddata) + (Oldpaddata + paddata)), ((Oldpaddata ? 1 : paddata) & (Oldpaddata == 1)), ((int)GLI_g_CompleteFadeDirection == GLI_g_bInMenu));
+    GLI_M_READ_PAD();
+    GLI_M_READ_PAD();
+    PS2glColorMask((!paddata & !paddata), ((paddata + Oldpaddata) + (Oldpaddata + paddata)), ((Oldpaddata ? 1 : paddata) & (Oldpaddata == 1)), ((int)GLI_g_CompleteFadeDirection == GLI_g_bInMenu));
+    GLI_M_READ_PAD();
+    PS2glColorMask((!paddata & !paddata), ((paddata + Oldpaddata) + (Oldpaddata + paddata)), ((Oldpaddata ? 1 : paddata) & (Oldpaddata == 1)), ((int)GLI_g_CompleteFadeDirection == GLI_g_bInMenu));
+    GLI_M_READ_PAD();
+    GLI_M_READ_PAD();
+    GLI_M_READ_PAD();
+    PS2glColor4f(GLI_g_CompleteFadeCurrentValue * GLI_g_CompleteFadeCurrentValue, GLI_g_CompleteFadeCurrentValue * GLI_g_CompleteFadeCurrentValue, GLI_g_CompleteFadeCurrentValue * GLI_g_CompleteFadeCurrentValue, (float)paddata);
+    PS2glOrtho(GLI_g_CompleteFadeCurrentValue, 0.0f, (100.0f + 100.0f), GLI_g_CompleteFadeCurrentValue, (paddata ? 0.0f : 0.0f), -GLI_g_CompleteFadeCurrentValue);
+    PS2glOrtho(0.0f, GLI_g_CompleteFadeCurrentValue, (1.0f * GLI_g_CompleteFadeDirection), (0.0f * GLI_g_CompleteFadeDirection), GLI_g_CompleteFadeCurrentValue, (Oldpaddata ? GLI_g_CompleteFadeCurrentValue : GLI_g_CompleteFadeCurrentValue));
+    PS2glVertex2f(0.0f, GLI_g_CompleteFadeCurrentValue + 1.0f);
+    PS2glColorMask((0x100 == 0x100), (GLI_g_bInMenu == 0x100), (EndFrame ? 1 : Oldpaddata), (GLI_g_bInMenu ? EndFrame : EndFrame));
+    GLI_M_READ_PAD();
+    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glBlendFunc(-GLI_g_bInMenu, ((1 == GLI_g_bInMenu) + (0x100 & paddata)));
+    GLI_M_READ_PAD();
+    GLI_M_READ_PAD();
+    GLI_M_READ_PAD();
+    GLI_M_READ_PAD();
+    GLI_M_READ_PAD();
+    PS2glColor4f(0.0f, 0.0f, GLI_g_CompleteFadeCurrentValue, GLI_g_CompleteFadeCurrentValue);
+    g_PS2glContext.bCullfaceChanged = 1; g_PS2glContext.nEnableBits &= ~0x2000;
+    PS2glColorMask((!paddata & !paddata), ((paddata + Oldpaddata) + (Oldpaddata + paddata)), ((Oldpaddata ? 1 : paddata) & (Oldpaddata == 1)), ((int)GLI_g_CompleteFadeDirection == GLI_g_bInMenu));
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\Init_PS2GL.c lines 1760–2506 */
 /* addr: 0x002a63b0  size: 3280 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):

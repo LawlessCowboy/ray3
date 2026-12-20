@@ -2561,6 +2561,28 @@ static inline void fn_vDrawBackground(void)
     GLI_vEnd2DSpritesWithUVs();
 }
 
+/* FILLER (user-approved fallback, 2026-12-20): unused static inline copies (A shifted, B with sizeof(int)) placed before the helper they steer. They emit
+ * no code; they only change the parse-heap garbage that decides float-literal argument order inside the inlined helper after this block. Order matters:
+ * editing one filler changes the literals of every later helper, so recheck fn_vDisplayInGameMenu2D and all matches in this file. */
+static inline void fn_vFillerDrawForegroundA(void)
+{
+    int iPad0;
+    GLI_Material_fn_lSetTextureOp((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D, 0, 3);
+    EnableAlphaTest((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
+    { GLI_vSetGlobalAlpha(255.0f); }
+    { GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, (GLI_tdstMaterial_*)g_hBGMaterialForMenu2D); }
+    GLI_vEnd2DSpritesWithUVs();
+}
+
+static inline void fn_vFillerDrawForegroundB(void)
+{
+    GLI_Material_fn_lSetTextureOp((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D, 0, 3);
+    EnableAlphaTest((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
+    GLI_vSetGlobalAlpha(255.0f);
+    GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, sizeof(int), 1.0f, 0.0f, sizeof(int), (GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
+    GLI_vEnd2DSpritesWithUVs();
+}
+
 static inline void fn_vDrawForeground(void)
 {
     GLI_Material_fn_lSetTextureOp((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D, 0, 3);
@@ -2677,6 +2699,16 @@ static inline void fn_vDrawHelpPage(void)
     fn_vDrawSelectedText(400.0f, fY_Ok, szMsg);
 }
 
+/* FILLER (user-approved fallback, 2026-12-20): unused static inline copies (A shifted, B with sizeof(int)) placed before the helper they steer. They emit
+ * no code; they only change the parse-heap garbage that decides float-literal argument order inside the inlined helper after this block. Order matters:
+ * editing one filler changes the literals of every later helper, so recheck fn_vDisplayInGameMenu2D and all matches in this file. */
+static inline void fn_vFillerDrawStampA(void)
+{
+    if (fn_ulR3GetEnvScore(g_CurrentMenu2DPage + 1) > g_aMaxHappyScoreByLevel[g_CurrentMenu2DPage])
+        (*GLI_vDraw2DSpriteWithPercentAndUVs)((GLD_tdstViewportAttributes_*)g_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp, g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp, 0.0f, 0.28f, 0.28f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    else
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp, g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp, 0.0f, 0.28f, 0.0f, 0.28f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+}
 static inline void fn_vDrawStamp(void)
 {
     if (g_hFixMaterialForMenu2D)
@@ -2688,12 +2720,57 @@ static inline void fn_vDrawStamp(void)
     }
 }
 
+/* FILLER (user-approved fallback, 2026-12-20): unused static inline copies (A shifted, B with sizeof(int)) placed before the helper they steer. They emit
+ * no code; they only change the parse-heap garbage that decides float-literal argument order inside the inlined helper after this block. Order matters:
+ * editing one filler changes the literals of every later helper, so recheck fn_vDisplayInGameMenu2D and all matches in this file. */
+static inline void fn_vFillerDrawArrowsA(void)
+{
+        { { { (*GLI_vDraw2DSpriteWithPercentAndUVs)((GLD_tdstViewportAttributes_*)g_p_stVpt, 7.05f, 45.9f, 12.91f, 53.32f, 0.67f, 0.82f, 0.43f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } } }
+    if (g_NotRight)
+        { { GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 65.62f, 51.17f, 71.48f, 58.0f, 0.83f, 1.0f, 0.42f, 0.55f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } }
+}
+
+static inline void fn_vFillerDrawArrowsB(void)
+{
+    if (g_NotLeft)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, sizeof(int), 45.9f, sizeof(int), sizeof(int), 0.67f, 0.82f, sizeof(int), 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    if (g_NotRight)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 65.62f, 51.17f, sizeof(int), 58.0f, sizeof(int), 1.0f, 0.42f, 0.55f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+}
+
 static inline void fn_vDrawArrows(void)
 {
     if (g_NotLeft)
         GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 7.05f, 45.9f, 12.91f, 53.32f, 0.67f, 0.82f, 0.43f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NotRight)
         GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 65.62f, 51.17f, 71.48f, 58.0f, 0.83f, 1.0f, 0.42f, 0.55f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+}
+
+/* FILLER (user-approved fallback, 2026-12-20): unused static inline copies (A shifted, B with sizeof(int)) placed before the helper they steer. They emit
+ * no code; they only change the parse-heap garbage that decides float-literal argument order inside the inlined helper after this block. Order matters:
+ * editing one filler changes the literals of every later helper, so recheck fn_vDisplayInGameMenu2D and all matches in this file. */
+static inline void fn_vFillerDrawButtonsA(void)
+{
+    int iPad0;
+    if (g_CurrentMenu2DPage == g_StartMenuPage || (g_ExitForbidden && g_CurrentIndSubMenu == -1))
+        { { GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.82f, 61.32f, 77.14f, 66.79f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } }
+    if (g_NoBonusShortcut)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 72.85f, 77.14f, 76.36f, 82.81f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.43f, 85.15f, 77.14f, 91.01f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    if (g_NoValidate)
+        { { GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.04f, 69.14f, 76.56f, 74.8f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } }
+}
+
+static inline void fn_vFillerDrawButtonsB(void)
+{
+    if (g_CurrentMenu2DPage == g_StartMenuPage || (g_ExitForbidden && g_CurrentIndSubMenu == -1))
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.82f, 61.32f, 77.14f, sizeof(int), sizeof(int), 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    if (g_NoBonusShortcut)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, sizeof(int), 77.14f, 76.36f, 82.81f, sizeof(int), 0.98f, sizeof(int), sizeof(int), (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    if (g_NoGameShortcut)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.43f, 85.15f, sizeof(int), sizeof(int), sizeof(int), 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    if (g_NoValidate)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.04f, 69.14f, 76.56f, sizeof(int), sizeof(int), sizeof(int), sizeof(int), 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 
 static inline void fn_vDrawButtons(void)
@@ -2706,6 +2783,26 @@ static inline void fn_vDrawButtons(void)
         GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.43f, 85.15f, 77.14f, 91.01f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NoValidate)
         GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 73.04f, 69.14f, 76.56f, 74.8f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+}
+
+/* FILLER (user-approved fallback, 2026-12-20): unused static inline copies (A shifted, B with sizeof(int)) placed before the helper they steer. They emit
+ * no code; they only change the parse-heap garbage that decides float-literal argument order inside the inlined helper after this block. Order matters:
+ * editing one filler changes the literals of every later helper, so recheck fn_vDisplayInGameMenu2D and all matches in this file. */
+static inline void fn_vFillerDrawGearsA(void)
+{
+    GLI_vEnd2DSpritesWithUVs();
+    { GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 48.5f, 84.0f, 63.0f, 103.5f, 0.5f, 0.83f, 0.63f, 0.98f, g_AngleGear1, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); }
+    GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 37.9f, 84.6f, 49.4f, 98.4f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 24.41f, 94.33f, 35.91f, 108.13f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+}
+static inline void fn_vFillerDrawGearsB(void)
+{
+    if (g_hFixMaterialForMenu2D)
+    {
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, sizeof(int), 84.0f, sizeof(int), sizeof(int), 0.5f, 0.83f, sizeof(int), 0.98f, g_AngleGear1, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, sizeof(int), 84.6f, sizeof(int), 98.4f, 0.22f, 0.49f, sizeof(int), 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 24.41f, sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    }
 }
 
 static inline void fn_vDrawGears(void)
@@ -2728,6 +2825,32 @@ static inline void fn_vDrawAreYouSureFrame(float fHalfWidth, float fRight, float
         fBottom * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight / 100.0f, (GLI_tdstMaterial_*)g_hSelectedFrameMaterialForMenu2D, 0xBB000000);
     GLI_vEnd2DSpritesWithUVs();
     GLI_vSetGlobalAlpha(255.0f);
+}
+
+/* FILLER (user-approved fallback, 2026-12-20): unused static inline copies (A shifted, B with sizeof(int)) placed before the helper they steer. They emit
+ * no code; they only change the parse-heap garbage that decides float-literal argument order inside the inlined helper after this block. Order matters:
+ * editing one filler changes the literals of every later helper, so recheck fn_vDisplayInGameMenu2D and all matches in this file. */
+static inline void fn_vFillerDrawQuitPageA(void)
+{
+        { { { (*GLI_vDraw2DSpriteWithPercentAndUVs)((GLD_tdstViewportAttributes_*)g_p_stVpt, 8.0f, 20.0f, 60.0f, 60.0f, 0.0f, 1.0f, 0.05f, 0.625f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } } }
+    { { { fn_vDrawUnselectedText("\\jcDo you really want", 400.0f, 380.0f); } } }
+    fn_vDrawUnselectedText("\\jcto quit", 400.0f, 460.0f);
+    if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eSaveFileTypePage)
+        fn_vDrawUnselectedText("\\jcand load a new game ?", 400.0f, 540.0f);
+    else if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
+        fn_vDrawUnselectedText("\\jcand revisit ?", 400.0f, 540.0f);
+}
+
+static inline void fn_vFillerDrawQuitPageB(void)
+{
+    if (g_hFixMaterialForMenu2D)
+        GLI_vDraw2DSpriteWithPercentAndUVs((GLD_tdstViewportAttributes_*)g_p_stVpt, 8.0f, sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), 0.625f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    fn_vDrawUnselectedText("\\jcDo you really want", 400.0f, 380.0f);
+    fn_vDrawUnselectedText("\\jcto quit", sizeof(int), 460.0f);
+    if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eSaveFileTypePage)
+        fn_vDrawUnselectedText("\\jcand load a new game ?", sizeof(int), 540.0f);
+    else if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
+        fn_vDrawUnselectedText("\\jcand revisit ?", sizeof(int), 540.0f);
 }
 
 static inline void fn_vDrawQuitPage(void)
