@@ -27,16 +27,3 @@ inline float MTH_M_xMax(float _xA, float _xB)
 /* Scoped opt_propagation off keeps the named constant locals in source order;
  * without it MWCC swaps the 1.0f and 0.0f FPRs and moves the hazard nop
  * (measured pragma sweep; declaration order alone cannot reach it). */
-#pragma push
-#pragma opt_propagation off
-void GLI_vSetGlobalAlpha(float Alpha)
-{
-    float fAlpha;
-    float fCoef = 0.003921569f;
-    float fZero = 0.0f;
-    fAlpha = Alpha * fCoef;
-    fAlpha = MTH_M_xMin(fAlpha, 1.0f);
-    fAlpha = MTH_M_xMax(fAlpha, fZero);
-    GLI_BIG_GLOBALS_xGlobalAlpha = fAlpha;
-}
-#pragma pop

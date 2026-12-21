@@ -1227,6 +1227,25 @@ extern "C" void WaterFx_vDestroySDLs(void);
 extern "C" void WaterFx_vInit(void);
 extern "C" void WaterFx_vProcessAndDisplay(int bTransparent);
 
+/* addr: 0x002ec460  size: 88 bytes */
+C_WaterFx::C_WaterFx()
+{
+    m_pGrids[0] = 0;
+    m_pGrids[1] = 0;
+    m_pIndices = 0;
+    m_pV = 0;
+    m_pT = 0;
+    m_pC = 0;
+    m_pSDL = 0;
+    m_ulCurrentBuffer = 0;
+    m_bPerturbated = 0;
+    m_bTransparent = 0;
+    m_pSearchKey = 0;
+
+    m_bPerturbated = 0;
+    m_fPerturbationStrength = 50.0f;
+}
+
 /* The target writes COP0 register 24 (mtbpc, i.e. mtc0 zero, $24) around the
  * processing and drawing; C cannot express it.  The R5900 alias mtbpc is used
  * so MWCC schedules it like an ordinary instruction (delay slots, hazard nop). */

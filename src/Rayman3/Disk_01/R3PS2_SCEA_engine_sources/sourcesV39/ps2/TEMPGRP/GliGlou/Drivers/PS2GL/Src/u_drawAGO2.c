@@ -1091,6 +1091,14 @@ extern void VAC_UnAcquireAndDraw(void* hContainer, unsigned int NbSprites);
 
 int VAC_Acquire(void* hContainer, float (*pMatrix)[4][4], GLI_tdstMaterial_* pMat);
 
+/* addr: 0x002b5790  size: 84 bytes */
+float FRR(float a, float b)
+{
+    float r;
+
+    return a + (b - a) * (r = (float)rand() / 2147483648.0f);
+}
+
 /* Multiplies each column of a 4x4 matrix by a vector on VU0 (macro mode);
    the VU0 instructions have no C form. */
 inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float (*_dst)[4])
@@ -2057,11 +2065,6 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
 #pragma pop
 
 void AGO2_vDisplayWall(void)
-{
-    /* TODO: decompile from asm/... */
-}
-
-void GLD_fn_vInitSmoothSynchro(void)
 {
     /* TODO: decompile from asm/... */
 }

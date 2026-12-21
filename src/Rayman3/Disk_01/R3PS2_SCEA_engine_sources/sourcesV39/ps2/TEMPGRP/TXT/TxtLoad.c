@@ -4,6 +4,14 @@
 
 #include <stddef.h>
 
+void fn_vInitFont(void);
+
+/* addr: 0x00323690  size: 8 bytes */
+void TXT_fn_vLoadInit(void)
+{
+    fn_vInitFont();
+}
+
 unsigned int fn_ulTimerTickPerSecond(void)
 {
     return 0x11940000;

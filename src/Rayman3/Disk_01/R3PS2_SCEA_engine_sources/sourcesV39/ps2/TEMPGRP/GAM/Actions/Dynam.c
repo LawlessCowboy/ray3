@@ -131,6 +131,13 @@ void* memset(void*, int, unsigned int);
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
+/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\Dynam.c lines 168–168 */
+/* addr: 0x0026fde0  size: 8 bytes */
+unsigned int fn_ulDynamSizeOf(void)
+{
+    return 0x0C;
+}
+
 void fn_vDynamAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -385,9 +392,4 @@ DNM_stDynamics* fn_p_stDynamGetDynamicsSO(HIE_tdstSuperObject_* hSupObj)
             p_stDynamics = hSupObj->hLinkedObject.p_stCharacter->h_Dynam->p_stDynamics;
     }
     return p_stDynamics;
-}
-
-unsigned int fn_ulCollSetSizeOf(void)
-{
-    return 0x70;
 }

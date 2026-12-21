@@ -31,6 +31,11 @@ int fn_bBbStopMonitoring(void);
 int fn_bBbStartMonitoring(void);
 short fn_wBbDeclareVariable2Monitor(void);
 
+/* addr: 0x0028d140  size: 8 bytes */
+void fn_vBbInit(void)
+{
+}
+
 short fn_wBbDeclareVariable2Monitor(void)
 {
     return -1;
@@ -48,22 +53,4 @@ int fn_bBbStopMonitoring(void)
 
 void fn_vBbFrameManagement(void)
 {
-}
-
-void SAV2_fn_vFirstInit(void)
-{
-    if (g_ucSAV2ModuleId == 0xFF)
-        g_ucSAV2ModuleId = Erm_fn_ucInitErrMsg();
-    Mmg_fn_v_InitMmg(g_ucSAV2ModuleId, 1, 100000);
-    Mmg_fn_cCheckAlignmentValidity();
-    Mmg_fn_vInitSpecificBlock(0, g_ucSAV2ModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucSAV2ModuleId], 0x20000, 100000, 4, 12);
-    SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn = NULL;
-    SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn = NULL;
-    SAV2_g_stList.SAV2_ListAnchor.lNumberOfElementsDyn = 0;
-    SAV2_g_ulSizeByType[1] = 1;
-    SAV2_g_ulSizeByType[2] = 2;
-    SAV2_g_ulSizeByType[3] = 4;
-    SAV2_g_ulSizeByType[4] = 4;
-    SAV2_g_ulSizeByType[5] = 4;
-    SAV2_g_ulSizeByType[6] = 4;
 }

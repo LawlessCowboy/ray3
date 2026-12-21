@@ -147,6 +147,52 @@ float acosf(float x);
 #define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 #define MTH3D_M_vSetVectorElements(_d, _x, _y, _z) { (_d)->xX = (_x); (_d)->xY = (_y); (_d)->xZ = (_z); }
 
+#define MTH_SQRT_TO(_result, _value) \
+    asm { sqrt.s _result, _value }
+#define MTH_SQR3_TO(_result, _x, _y, _z) \
+    asm { mula.s _x, _x }                  \
+    asm { madda.s _y, _y }                 \
+    asm { madd.s _result, _z, _z }
+extern unsigned int fn_ulStandardGameGetCustomBitsSO(HIE_tdstSuperObject_* hSupObj);
+extern float ceilf(float xValue);
+inline int MTH_M_xRealToLong(float _xValue)
+{
+    int _lResult;
+    asm
+    {
+        cvt.w.s f30, _xValue
+        mfc1 _lResult, f30
+    }
+    return _lResult;
+}
+
+/* addr: 0x003053d0  size: 312 bytes */
+int MEC_fn_lComputeCall(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, float xDT, float xCoef)
+{
+    float xX;
+    float xY;
+    float xZ;
+    float xSq;
+    float xDist;
+    float xSq2;
+    float xDist2;
+    int lCall;
+    int lNbFrame;
+    int bCustomBits;
+
+    xX = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xX - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xX; xY = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xY - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xY; xZ = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xZ - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xZ;
+    bCustomBits = ((fn_ulStandardGameGetCustomBitsSO(hSupObj) & 0x80000000) ^ 0x80000000) < 1; if (bCustomBits) {
+        MTH_SQR3_TO(xSq, xX, xY, xZ); MTH_SQRT_TO(xDist, xSq); return MTH_M_xRealToLong(1.0f + xCoef * (xDist / 0.7f));
+    } else {
+        lNbFrame = (int)ceilf(xDT / g_stEngineStructure.stEngineTimer.xFrameLength);
+        lCall = 1;
+        if (lNbFrame > 4) { MTH_SQR3_TO(xSq2, xX, xY, xZ); MTH_SQRT_TO(xDist2, xSq2); if (xDist2 <= 0.5f) { goto lEnd; }
+            lCall = 2; }
+    lEnd:
+        return lCall;
+    }
+}
+
 /* Retail copies these vectors word by word with the local's offset folded into
  * the access and the pointed-to member's address held in a register. */
 inline void MEC_vCopyVectorWords(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stSrc)

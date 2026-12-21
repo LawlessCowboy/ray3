@@ -19,6 +19,12 @@ int TEX_fn_lGetTextureCaps(GLI_tdstTexture_* p_stTexture);
 int TEX_fn_lGetTextureRealWidth(GLI_tdstTexture_* p_stTexture);
 int TEX_fn_lGetTextureRealHeight(GLI_tdstTexture_* p_stTexture);
 
+/* addr: 0x002ab360  size: 16 bytes */
+void TEX_vSetTextureQualityLevel(GLI_tdstTexture_* p_stTexture, char ucTextQuality)
+{
+    *(int *)((char *)p_stTexture + 4) = ucTextQuality;
+}
+
 int TEX_fn_lGetTextureRealHeight(GLI_tdstTexture_* p_stTexture)
 {
     return p_stTexture->lRealHeight;
@@ -37,21 +43,4 @@ int TEX_fn_lGetTextureCaps(GLI_tdstTexture_* p_stTexture)
 void TEX_fn_vSetTextureCaps(GLI_tdstTexture_* p_stTexture, int _lTextureCaps)
 {
     p_stTexture->lTextureCaps = _lTextureCaps;
-}
-
-void GLI_fn_vUnallocTextureInChannel(unsigned char _ucChannel)
-{
-    int lTextureCounter;
-    int lTextureOffset;
-
-    lTextureCounter = 0;
-    lTextureOffset = 0;
-    do {
-        if (*(int*)((char*)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset) == _ucChannel) {
-            *(int*)((char*)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset) = 0xC0DE0005;
-            *(int*)((char*)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset) = 0;
-        }
-        lTextureCounter++;
-        lTextureOffset += 4;
-    } while (lTextureCounter < 0x190);
 }

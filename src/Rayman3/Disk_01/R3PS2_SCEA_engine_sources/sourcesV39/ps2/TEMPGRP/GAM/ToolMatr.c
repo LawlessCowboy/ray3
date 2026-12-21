@@ -43,6 +43,30 @@ HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber);
 void fn_vTurnMatrixZ(MAT_tdstTransformation_* _p_stMatrix, float _xAngle);
 void fn_vTurnMatrixY(MAT_tdstTransformation_* _p_stMatrix, float _xAngle);
 
+/* addr: 0x0026ac50  size: 224 bytes */
+void fn_vTurnMatrixX(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
+{
+    float xSin;
+    float xCos;
+    MTH3D_tdstVector_ I;
+    MTH3D_tdstVector_ J;
+    MTH3D_tdstVector_ K;
+    MAT_tdstTransformation_ TmpMatrix;
+
+    MAT_fn_vSetIdentity(&TmpMatrix);
+    xCos = cosf(_xAngle);
+    xSin = sinf(_xAngle);
+    if (MTH_xAbs(xCos) < 0.0001f)
+        xCos = 0.0f;
+    if (MTH_xAbs(xSin) < 0.0001f)
+        xSin = 0.0f;
+    I.xX = 1.0f; I.xY = 0.0f; I.xZ = 0.0f;
+    J.xX = 0.0f; J.xY = xCos; J.xZ = xSin;
+    K.xX = 0.0f; K.xY = -xSin; K.xZ = xCos;
+    MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
+    MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
+}
+
 void fn_vTurnMatrixY(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
 {
     MAT_tdstTransformation_ TmpMatrix;
@@ -87,11 +111,4 @@ void fn_vTurnMatrixZ(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
     K.xX = 0.0f; K.xY = 0.0f; K.xZ = 1.0f;
     MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
     MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
-}
-
-HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber)
-{
-    tdstViewportManagement_* p_stViewport;
-    if ((_lViewportNumber >= 5) || (_lViewportNumber < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[_lViewportNumber];
-    return p_stViewport->hActiveCamera;
 }

@@ -13,13 +13,17 @@ FIL_tdstInternalGeneral_ g_stInternalGeneral;
 int Erm_fn_iMessageBox(char* _szText, char* _szTitle);
 unsigned int FIL_fn_ulGetNumberOfFiles(FIL_tdstFileNameList_* hHandleToFileNameList);
 
+extern unsigned char Erm_fn_ucInitErrMsg(unsigned char);
+
+/* addr: 0x00258490  size: 56 bytes */
+void FIL_fn_vFirstInit(void)
+{
+    if (g_ucFILModuleId == 255)
+        g_ucFILModuleId = Erm_fn_ucInitErrMsg(g_ucFILModuleId);
+    g_stInternalGeneral.ucDisplayInformation = 255;
+}
+
 unsigned int FIL_fn_ulGetNumberOfFiles(FIL_tdstFileNameList_* hHandleToFileNameList)
 {
     return hHandleToFileNameList->hFileNameListAnchor.lNumberOfElementsDyn;
-}
-
-int Erm_fn_iMessageBox(char* _szText, char* _szTitle)
-{
-    printf("Erm_SCE_fn_iMessageBox(%s,%s)\n", _szTitle, _szText);
-    return 0;
 }

@@ -102,6 +102,24 @@ void WPARCLST_fn_vDestroy(WP_tdstListOfArc_* hList);
     (_p_stList)->lNumberOfElementsDyn++; \
 }
 
+/* addr: 0x001feeb0  size: 80 bytes */
+WP_tdstListOfArc_* WPARCLST_fn_hInit(void)
+{
+    WP_tdstListOfArc_* hList;
+
+    WPG_fn_vSetAllocMode();
+
+    hList = (WP_tdstListOfArc_*)HMU_fn_p_vMalloc(sizeof(WP_tdstListOfArc_), 1);
+
+    if (hList)
+    {
+        hList->m_hArc.hFirstElementDyn = NULL; hList->m_hArc.hLastElementDyn = NULL; hList->m_hArc.lNumberOfElementsDyn = 0;
+    }
+    WPG_fn_vClearAllocMode();
+
+    return hList;
+}
+
 void WPARCLST_fn_vDestroy(WP_tdstListOfArc_* hList)
 {
     WP_tdstArc_* hNextElement;
@@ -260,9 +278,4 @@ int WPARCLST_fn_lGetWeight(WP_tdstListOfArc_* hListOfArc, WP_tdstGraphNode_* hNo
         }
     }
     return -1;
-}
-
-void fn_vOnAIErm_M_UpdateLastError(int FatalErrorNum, char* szMsg)
-{
-    Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, FatalErrorNum, -1, 255, 255, szMsg);
 }

@@ -102,6 +102,58 @@ tdst_EntryActions_ g_st_3DOS_EntryActions;
 void fn_vLastDesinitEngine(void);
 void fn_vEngineReadInput(void);
 
+unsigned char IPT_fn_bIsJustValidated(IPT_tdstEntryElement_* _hEntryElement);
+void fn_vSaveEngineClock(void);
+void fn_vLoadEngineClock(void);
+HIE_tdstSuperObject_* fn_hGetDebugCamera(int index);
+void CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, HIE_tdstSuperObject_* _hCamera);
+
+/* addr: 0x002650e0  size: 304 bytes */
+void fn_vAnalyse3DOSSpecialInputActions(void)
+{
+    HIE_tdstSuperObject_* hCamera;
+    unsigned char bDoIt;
+
+    bDoIt = IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hScreenSnapShot) == 1;
+    if (bDoIt)
+    {
+        fn_vSaveEngineClock();
+        fn_vLoadEngineClock();
+    }
+
+    if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hDebugCamera) == 1 && g_stEngineStructure.h_DbgCamCharacter)
+    {
+        if (g_ucDebugCamera && !g_ucControlFrom2ndViewport)
+        {
+            g_ucControlFrom2ndViewport = 1;
+            g_stEngineStructure.h_StdCamCaracter = g_stEngineStructure.h_DbgCamCharacter;
+        }
+        else if (++g_ucDebugCamera < g_stEngineStructure.hCameraList.lNumberOfElementsDyn)
+        {
+            g_ucControlFrom2ndViewport = 0;
+            hCamera = fn_hGetDebugCamera(g_ucDebugCamera);
+            if (hCamera)
+            {
+                CAM_fn_vAssignCameraToAViewport(0, hCamera);
+                if (g_ucDebugCamera == 1)
+                {
+                    CAM_fn_vAssignCameraToAViewport(1, g_stEngineStructure.h_StdCamCaracter);
+                    g_stEngineStructure.h_DbgCamCharacter = g_stEngineStructure.h_StdCamCaracter;
+                }
+                g_stEngineStructure.h_StdCamCaracter = fn_hGetDebugCamera(g_ucDebugCamera);
+            }
+            else
+                g_ucDebugCamera = 0;
+        }
+        else
+        {
+            g_stEngineStructure.h_StdCamCaracter = g_stEngineStructure.h_DbgCamCharacter;
+            CAM_fn_vAssignCameraToAViewport(0, g_stEngineStructure.h_StdCamCaracter);
+            g_ucDebugCamera = 0;
+        }
+    }
+}
+
 void fn_vEngineReadInput(void)
 {
     fn_vManageControlerDisconnection();
@@ -110,21 +162,4 @@ void fn_vEngineReadInput(void)
         IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
         fn_vAnalyse3DOSSpecialInputActions();
     }
-}
-
-void fn_vLastDesinitEngine(void)
-{
-    GAM_fn_vSetEngineInFixMode();
-
-    GAM_fn_vDestroyGameDeviceAndViewPorts();
-
-    IPT_fn_vDesinitInput();
-
-    SND_fn_bDesInitDataLoadSnd();
-    SND_fn_iDesInitSound();
-
-    fn_vLastDesinitFamilyStructure();
-
-    DEMO_fn_vDesInitGame();
-
 }

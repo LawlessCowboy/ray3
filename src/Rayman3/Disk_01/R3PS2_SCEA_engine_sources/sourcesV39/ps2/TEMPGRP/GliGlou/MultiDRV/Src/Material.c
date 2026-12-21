@@ -113,6 +113,40 @@ void GLI_xSetMaterialAmbientCoef(GLI_tdstMaterial_* hMaterial, GEO_tdstColor_* p
 unsigned char fn_bIsEngineInPause(void);
 unsigned char EngineIsFrozen(void);
 
+void* HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char ucMode);
+void* memset(void* p, int c, size_t n);
+
+/* addr: 0x002aa0f0  size: 304 bytes */
+void GLI_xCreateMaterial(GLI_tdstMaterial_** hMaterial)
+{
+    *hMaterial = (GLI_tdstMaterial_*)HMU_fn_p_vMalloc(sizeof(GLI_tdstMaterial_), 0);
+
+    (*hMaterial)->stAmbient.xR = 0.0f;
+    (*hMaterial)->stAmbient.xG = 0.1f;
+    (*hMaterial)->stAmbient.xB = 0.1f;
+
+    (*hMaterial)->stDiffuse.xR = 0.8f;
+    (*hMaterial)->stDiffuse.xG = 0.8f;
+    (*hMaterial)->stDiffuse.xB = 0.8f;
+
+    (*hMaterial)->stColor.xR = 1.0f;
+    (*hMaterial)->stColor.xG = 0.0f;
+    (*hMaterial)->stColor.xB = 1.0f;
+
+    (*hMaterial)->p_stTexture = NULL;
+    (*hMaterial)->xMaterialType = 0xFFFFFFFF;
+    (*hMaterial)->lIncrementIsEnable = 0;
+
+    (*hMaterial)->p_stFistAnimatedTExtureNode = NULL;
+    (*hMaterial)->p_stActualAnimatedTExtureNode = NULL;
+    (*hMaterial)->lNumberOfDisplayNode = 0;
+    (*hMaterial)->xActualDisplayTimeSinceStartOfLastTexture = gs_fCoefOfMultiplicationForAnimatedTexture;
+    (*hMaterial)->lActualRefreshNumber = gs_lActualRefreshNumberForScolledTextures;
+    (*hMaterial)->xIsLocked = 0;
+
+    { GLI_tdstMaterial_* p_stMat = *hMaterial; anon_0* p_stLast; anon_0* p_stMulti; memset(p_stMat->a_stMultiMaterial, 0, sizeof(p_stMat->a_stMultiMaterial)); p_stMat->ulNbTextureStages = 0; for (p_stMulti = p_stMat->a_stMultiMaterial, p_stLast = p_stMulti + 4; p_stMulti < p_stLast; p_stMulti++) { p_stMulti->st_UVStaticPos.stMat[0][0] = 1.0f; p_stMulti->st_UVStaticPos.stMat[1][1] = 1.0f; p_stMulti->st_UVDynamicPos.stMat[0][0] = 1.0f; p_stMulti->st_UVDynamicPos.stMat[1][1] = 1.0f; } }
+}
+
 void GLI_xSetMaterialAmbientCoef(GLI_tdstMaterial_* hMaterial, GEO_tdstColor_* p_stColor)
 {
     if (hMaterial->stAmbient.xR != p_stColor->xR || hMaterial->stAmbient.xG != p_stColor->xG || hMaterial->stAmbient.xB != p_stColor->xB || hMaterial->stAmbient.xA != p_stColor->xA)

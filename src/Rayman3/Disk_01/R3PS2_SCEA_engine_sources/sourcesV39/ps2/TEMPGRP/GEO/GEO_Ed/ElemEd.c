@@ -126,6 +126,16 @@ int GEO_lGetIndexedTriangleNbFaces(GEO_tdstGeometricObject_* hObject, short hEle
 void GEO_vSetIndexedUVOfFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short xUV1, short xUV2, short xUV3);
 void GEO_vGetFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short* p_xPoint1, short* p_xPoint2, short* p_xPoint3);
 
+/* addr: 0x002a4170  size: 92 bytes */
+void GEO_vSetFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short xPoint1, short xPoint2, short xPoint3)
+{
+    GEO_tdstElementIndexedTriangles_* param0;
+    param0 = hObject->d_stListOfElements[hElement];
+    ((GEO_tdstTripledIndex_*)(param0->d_stListOfFacesTripled->a3_xIndex + 0))[xIndexOfFace].a3_xIndex[0] = xPoint1;
+    ((GEO_tdstTripledIndex_*)(param0->d_stListOfFacesTripled->a3_xIndex + 1))[xIndexOfFace].a3_xIndex[0] = xPoint2;
+    ((GEO_tdstTripledIndex_*)(param0->d_stListOfFacesTripled->a3_xIndex + 2))[xIndexOfFace].a3_xIndex[0] = xPoint3;
+}
+
 void GEO_vGetFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short* p_xPoint1, short* p_xPoint2, short* p_xPoint3)
 {
     GEO_tdstElementIndexedTriangles_* param0;
@@ -162,12 +172,4 @@ void GEO_vSetVisualMaterialOfIndexedTriangles(GEO_tdstGeometricObject_* hObject,
 void GEO_vSetElementVisibleInPortalFlag(GEO_tdstGeometricObject_* hObject, short hElement, unsigned char bVisible)
 {
     hObject->d_stListOfElements[hElement]->bVisibleInPortal = bVisible;
-}
-
-int GEO_lCullingSphere(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVector_* p_stSphereCenter, float xRadius, MAT_tdstTransformation_* p_stMatrix, int _lCullingResult)
-{
-    MAT_tdstTransformation_ stTempMatrix;
-
-    MAT_fn_vCompose(&stTempMatrix, &((GLI_tdstCamera_*)((GLI_tdstSpecificAttributesFor3D_*)p_stVpt->p_vSpecificToXD)->p_stCam)->stMatrix, p_stMatrix);
-    return GEO_lMainCullingSphere(p_stVpt, p_stSphereCenter, xRadius, &stTempMatrix, p_stMatrix, _lCullingResult);
 }

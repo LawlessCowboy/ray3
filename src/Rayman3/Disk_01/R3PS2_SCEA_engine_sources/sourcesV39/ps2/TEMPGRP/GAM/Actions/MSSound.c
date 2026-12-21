@@ -737,6 +737,12 @@ void SND_fn_vGetDefaultRollOff(_RollOffParam* p_stRollOff);
 int SAI_fn_bInsertLongInTable(void* _p_vValue, int _eFlags);
 int SAI_fn_bInsertCharInTable(void* _p_vValue, int _eFlags);
 
+/* addr: 0x00271590  size: 8 bytes */
+unsigned int fn_ulMSSoundSizeOf(void)
+{
+    return 0x10;
+}
+
 void fn_vMSSoundAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -850,48 +856,4 @@ HIE_tdstSuperObject_* fn_hMSSoundGetMechaCharacter(tdstMSSound_* h_MSSound)
 void fn_vMSSoundSetMechaCharacter(tdstMSSound_* h_MSSound, HIE_tdstSuperObject_* _hMechaCharacter)
 {
     *(HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC) = _hMechaCharacter;
-}
-
-GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, float xRadius)
-{
-    GEO_tdstGeometricObject_* p_stSphere;
-    MTH3D_tdstVector_ stCenter;
-    short hElement;
-    GLI_tdstMaterial_* hMaterial;
-    GEO_tdstColor_ stColor;
-
-    GEO_vCreateGeometricObject(&p_stSphere, 1, 1);
-    stCenter.xX = x;
-    stCenter.xY = y;
-    stCenter.xZ = z;
-    GEO_vSetPointOfObject(p_stSphere, &stCenter, 0);
-    GEO_vCreateElementSpheres(p_stSphere, &hElement, 1);
-    GEO_vSetCenterPointOfIndexedSphere(p_stSphere, hElement, 0, 0);
-    GEO_vSetRadiusOfIndexedSphere(p_stSphere, hElement, 0, xRadius);
-
-    GLI_xCreateMaterial(&hMaterial);
-    stColor.xR = 0.1f;
-    stColor.xG = 0.1f;
-    stColor.xB = 0.1f;
-    stColor.xA = 0.0f;
-    GLI_xSetMaterialAmbientCoef(hMaterial, &stColor);
-    stColor.xR = 0.7f;
-    stColor.xG = 0.7f;
-    stColor.xB = 0.7f;
-    stColor.xA = 0.0f;
-    GLI_xSetMaterialDiffuseCoef(hMaterial, &stColor);
-    stColor.xR = 0.7f;
-    stColor.xG = 0.7f;
-    stColor.xB = 0.7f;
-    stColor.xA = 0.0f;
-    GLI_xSetMaterialSpecularCoef(hMaterial, 0, &stColor);
-    stColor.xR = 0.8f;
-    stColor.xG = 0.8f;
-    stColor.xB = 0.8f;
-    stColor.xA = -400000000.0f;
-    GLI_xSetMaterialColor(hMaterial, &stColor);
-    GLI_xSetMaterialType(hMaterial, 0x7fa);
-    GEO_vSetVisualMaterialOfIndexedSphere(p_stSphere, hElement, 0, hMaterial);
-    GEO_vEndModifyObject(p_stSphere);
-    return p_stSphere;
 }

@@ -178,29 +178,3 @@ void GLD_fn_vD3DUpdateViewMatrixFromCamera(GLD_tdstViewportAttributes_* _p_stVpt
     if (*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD) GLI_g_fCurrentCameraxAngle = 0.75f * (180.0f * (*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD)->xAlphaX) / 3.1415927f;
     GLI_BIG_GLOBALS_gs_st_CameraMatrix = (int)&(*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD)->stMatrix;
 }
-
-void J_RemoveRedundantSprites(J_ParticleSprite_* pList, unsigned int NbSprites)
-{
-    unsigned int i;
-    unsigned int j;
-    int bSame;
-    float xEps;
-
-    xEps = 1.0e-7f;
-    for (i = 0; i < NbSprites; i++)
-    {
-        if (pList[i].Flags == 1)
-        {
-            for (j = i + 1; j < NbSprites; j++)
-            {
-                if (pList[j].Flags == 1)
-                {
-                    if (J_M_xAbs(pList[j].Pos[0] - pList[i].Pos[0]) < xEps && J_M_xAbs(pList[j].Pos[1] - pList[i].Pos[1]) < xEps && J_M_xAbs(pList[j].Pos[2] - pList[i].Pos[2]) < xEps) bSame = 1; else bSame = 0; if (bSame)
-                    {
-                        pList[j].Flags = 2;
-                    }
-                }
-            }
-        }
-    }
-}

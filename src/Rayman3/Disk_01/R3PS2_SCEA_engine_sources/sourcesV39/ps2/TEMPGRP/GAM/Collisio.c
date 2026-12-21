@@ -312,12 +312,3 @@ void COL_fn_vStaticCollisionWithPartOfTreeForSector(HIE_tdstSuperObject_* _p_stE
         COL_fn_vStaticCollisionWithPartOfTreeForSector(_p_stEngineObj, pChild, _p_stDynamicGeoColl, _p_stStartMatrix, _p_stEndMatrix);
     }
 }
-
-void fn_vFirstInitEngineClock(void)
-{
-
-    TMR_fn_wInitLibrary();
-
-    g_stEngineStructure.stEngineTimer.sTimerHandle = TMR_fn_wCreateTimer(1);
-    g_stEngineStructure.stEngineTimer.ulTickPerMS = fn_ulTimerTickPerSecond(1) / 1000;
-}

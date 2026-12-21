@@ -12,9 +12,11 @@ extern RND_tdstRandom_ RND_g_stRandomStructure;
 unsigned char g_ucSAIModuleId = 0xFF;
 SAI_tdstInternalStructure_ SAI_g_stInternalStructure;
 
-void RND_fn_vFirstInitRandom(void)
+/* addr: 0x003191f0  size: 56 bytes */
+void SAI_fn_vFirstInit(void)
 {
-    if (g_ucRNDModuleId == 255)
-        g_ucRNDModuleId = Erm_fn_ucInitErrMsg(g_ucRNDModuleId);
-    RND_g_stRandomStructure.hLastUsedIndex = 0;
+    if (g_ucSAIModuleId == 255)
+        g_ucSAIModuleId = Erm_fn_ucInitErrMsg(g_ucSAIModuleId);
+    SAI_g_stInternalStructure.p_stFirstEntry = NULL;
+    SAI_g_stInternalStructure.p_stLastEntry = NULL;
 }

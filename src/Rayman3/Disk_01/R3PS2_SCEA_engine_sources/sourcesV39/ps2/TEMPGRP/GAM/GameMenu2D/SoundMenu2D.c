@@ -125,8 +125,3 @@ void fn_vSetStereoGameMenu2D(unsigned int uiSet)
     }
     SND_fn_vSetStereoSound(uiSet);
 }
-
-int M2D_fn_iNbTexturesNeededForMenu(void)
-{
-    return 30;
-}

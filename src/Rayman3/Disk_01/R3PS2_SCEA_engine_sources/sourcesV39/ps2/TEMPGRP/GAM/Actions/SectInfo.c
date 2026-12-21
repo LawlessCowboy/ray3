@@ -113,6 +113,12 @@ void fn_vSectInfoAlloc(tdstEngineObject_* p_stObject);
 
 void fn_vSectInfoInitForSingleCharacter(HIE_tdstSuperObject_* hCharacter, MTH3D_tdstVector_* hPosition);
 
+/* addr: 0x00274140  size: 8 bytes */
+unsigned int fn_ulSectInfoSizeOf(void)
+{
+    return 0x18;
+}
+
 static inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation_* p_stMatrix)
 {
     return (MTH3D_tdstVector_*)((int)p_stMatrix + 0x40);
@@ -514,10 +520,4 @@ void GAM_fn_vSetObjectSectorSynchro(HIE_tdstSuperObject_* hCharacter, HIE_tdstSu
         *(int*)&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
         *(int*)&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;
     }
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\SectInfo.c lines 132–132 */
-unsigned int fn_ulMicroSizeOf(void)
-{
-    return sizeof(tdstMicro_);
 }

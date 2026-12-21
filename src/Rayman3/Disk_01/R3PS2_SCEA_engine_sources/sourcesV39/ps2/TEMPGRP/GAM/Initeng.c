@@ -287,6 +287,24 @@ void fn_vTestUnusedComport(void);
 void TFMT_vInitTextAfficheStructure(void);
 void GAM_MultiVP_fn_vInitMultiPlayerMode(void);
 
+/* addr: 0x00265050  size: 76 bytes */
+void fn_vLastDesinitEngine(void)
+{
+    GAM_fn_vSetEngineInFixMode();
+
+    GAM_fn_vDestroyGameDeviceAndViewPorts();
+
+    IPT_fn_vDesinitInput();
+
+    SND_fn_bDesInitDataLoadSnd();
+    SND_fn_iDesInitSound();
+
+    fn_vLastDesinitFamilyStructure();
+
+    DEMO_fn_vDesInitGame();
+
+}
+
 void fn_vInitGameLoop(void)
 {
     unsigned char ucEngineMode;

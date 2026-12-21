@@ -120,6 +120,12 @@ HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(tdstNodeMainCharact
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
 
+/* addr: 0x00274b90  size: 8 bytes */
+unsigned int fn_ulStdGameSizeOf(void)
+{
+    return 100;
+}
+
 void fn_vStdGameAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -456,9 +462,4 @@ void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject_* _hSO, long _lIndex,
 unsigned char fn_ucStdGameCheckValidity(HIE_tdstSuperObject_* _h_SprObj)
 {
     return _h_SprObj->hLinkedObject.p_stCharacter->h_StandardGame != 0;
-}
-
-unsigned int fn_ulSectInfoSizeOf(void)
-{
-    return 0x18;
 }

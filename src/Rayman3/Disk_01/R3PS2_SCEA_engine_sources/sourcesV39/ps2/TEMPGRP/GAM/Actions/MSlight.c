@@ -666,6 +666,56 @@ int SAI_fn_bRemoveValueFromTable(void* _p_vValue, int _eFlags);
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 234–288 */
 
+void GEO_vCreateElementSpheres(GEO_tdstGeometricObject_* hObject, short* p_hElement, short xNbSpheres);
+void GEO_vSetCenterPointOfIndexedSphere(GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, short xIndexOfPoint);
+void GEO_vSetRadiusOfIndexedSphere(GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, float xRadius);
+void GEO_vSetVisualMaterialOfIndexedSphere(GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, GLI_tdstMaterial_* hVisualMaterial);
+
+/* addr: 0x00271050  size: 412 bytes */
+GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, float xRadius)
+{
+    GEO_tdstGeometricObject_* p_stSphere;
+    MTH3D_tdstVector_ stCenter;
+    short hElement;
+    GLI_tdstMaterial_* hMaterial;
+    GEO_tdstColor_ stColor;
+
+    GEO_vCreateGeometricObject(&p_stSphere, 1, 1);
+    stCenter.xX = x;
+    stCenter.xY = y;
+    stCenter.xZ = z;
+    GEO_vSetPointOfObject(p_stSphere, &stCenter, 0);
+    GEO_vCreateElementSpheres(p_stSphere, &hElement, 1);
+    GEO_vSetCenterPointOfIndexedSphere(p_stSphere, hElement, 0, 0);
+    GEO_vSetRadiusOfIndexedSphere(p_stSphere, hElement, 0, xRadius);
+
+    GLI_xCreateMaterial(&hMaterial);
+    stColor.xR = 0.1f;
+    stColor.xG = 0.1f;
+    stColor.xB = 0.1f;
+    stColor.xA = 0.0f;
+    GLI_xSetMaterialAmbientCoef(hMaterial, &stColor);
+    stColor.xR = 0.7f;
+    stColor.xG = 0.7f;
+    stColor.xB = 0.7f;
+    stColor.xA = 0.0f;
+    GLI_xSetMaterialDiffuseCoef(hMaterial, &stColor);
+    stColor.xR = 0.7f;
+    stColor.xG = 0.7f;
+    stColor.xB = 0.7f;
+    stColor.xA = 0.0f;
+    GLI_xSetMaterialSpecularCoef(hMaterial, 0, &stColor);
+    stColor.xR = 0.8f;
+    stColor.xG = 0.8f;
+    stColor.xB = 0.8f;
+    stColor.xA = -400000000.0f;
+    GLI_xSetMaterialColor(hMaterial, &stColor);
+    GLI_xSetMaterialType(hMaterial, 0x7fa);
+    GEO_vSetVisualMaterialOfIndexedSphere(p_stSphere, hElement, 0, hMaterial);
+    GEO_vEndModifyObject(p_stSphere);
+    return p_stSphere;
+}
+
 GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRadius)
 {
     GEO_tdstGeometricObject_* p_stSphere;
@@ -1163,10 +1213,4 @@ GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject_* p_SuperObjPers
         return (hMSLight && fn_bMSLightGetLocalLight(hMSLight) ? fn_p_stMSLightGetLight(hMSLight) : NULL);
     }
     return NULL;
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 168–168 */
-unsigned int fn_ulDynamSizeOf(void)
-{
-    return 0x0C;
 }

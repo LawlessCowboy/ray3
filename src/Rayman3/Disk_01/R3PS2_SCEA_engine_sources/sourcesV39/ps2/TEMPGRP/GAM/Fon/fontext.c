@@ -20,9 +20,3 @@ typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 
 FON_tdstGeneral_ FON_g_stGeneral;
 tdstEngineStructure_ g_stEngineStructure;
-
-void FON_fn_vFirstInit(void)
-{
-    if (g_ucFONModuleId == 255)
-        g_ucFONModuleId = Erm_fn_ucInitErrMsg(g_ucFONModuleId);
-}

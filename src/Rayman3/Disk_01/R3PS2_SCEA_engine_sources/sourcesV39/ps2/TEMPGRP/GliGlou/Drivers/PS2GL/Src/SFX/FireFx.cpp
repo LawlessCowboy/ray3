@@ -359,21 +359,3 @@ void FireFx_vAddObject(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* hVisualM
 
     FireFx_g_List.vAddElement(new C_FireFx(pPosition, hVisualMaterial, pObj));
 }
-
-C_WaterFx::C_WaterFx()
-{
-    m_pGrids[0] = 0;
-    m_pGrids[1] = 0;
-    m_pIndices = 0;
-    m_pV = 0;
-    m_pT = 0;
-    m_pC = 0;
-    m_pSDL = 0;
-    m_ulCurrentBuffer = 0;
-    m_bPerturbated = 0;
-    m_bTransparent = 0;
-    m_pSearchKey = 0;
-
-    m_bPerturbated = 0;
-    m_fPerturbationStrength = 50.0f;
-}

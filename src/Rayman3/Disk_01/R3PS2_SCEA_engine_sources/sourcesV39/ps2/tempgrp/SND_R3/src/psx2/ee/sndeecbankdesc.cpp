@@ -192,8 +192,3 @@ CResData* CBankDesc::mfn_poAddCResDataAlone(const CUUID& ro_cuuid)
 
     return po_Answer;
 }
-
-void usnd_malloc(unsigned int uiSize)
-{
-    return HMU_fn_pvSndMalloc(uiSize);
-}

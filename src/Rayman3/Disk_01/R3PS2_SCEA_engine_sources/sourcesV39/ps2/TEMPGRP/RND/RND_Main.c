@@ -21,6 +21,14 @@ unsigned int RND_fn_ulGetUnsignedLongRandomValue(unsigned int _lIndexNumber, uns
 void RDN_fn_vSetRandomSeed(unsigned int _lIndexNumber, int _lNewSeed);
 unsigned int RND_fn_hReserveANewHandleIndex(void);
 
+/* addr: 0x003191b0  size: 56 bytes */
+void RND_fn_vFirstInitRandom(void)
+{
+    if (g_ucRNDModuleId == 255)
+        g_ucRNDModuleId = Erm_fn_ucInitErrMsg(g_ucRNDModuleId);
+    RND_g_stRandomStructure.hLastUsedIndex = 0;
+}
+
 unsigned int RND_fn_hReserveANewHandleIndex(void)
 {
     if (RND_g_stRandomStructure.hLastUsedIndex > 50)
@@ -68,14 +76,4 @@ float RND_fn_xGetRealRandomValue(unsigned int _lIndexNumber, float _xMin, float 
     RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]++; RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] += RND_BaseSeed % 255; if (RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] >= RND_g_stRandomStructure.ulSizeOfTable) RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] = 0;
 
     return xValue;
-}
-
-void PS2_fn_vCreateCriticalSection(_stCriticalSection* p_stCS)
-{
-    SemaParam S;
-    S.initCount = 1;
-    S.maxCount = 1;
-    p_stCS->Sid = CreateSema(&S);
-    p_stCS->OwnerThreadId = -1;
-    p_stCS->ReentrancyCount = 0;
 }

@@ -49,6 +49,33 @@ void J_GetInterpolPointOnEdge(J_ParticleFace_* pFace, J_InterpolPoint_* pPoint, 
 void J_GetParticleSpriteFromInterpolatedPoints(J_ParticleSprite_* p, J_InterpolPoint_* p1, J_InterpolPoint_* p2, float V);
 
 
+/* addr: 0x002b1090  size: 248 bytes */
+void J_RemoveRedundantSprites(J_ParticleSprite_* pList, unsigned int NbSprites)
+{
+    unsigned int i;
+    unsigned int j;
+    int bSame;
+    float xEps;
+
+    xEps = 1.0e-7f;
+    for (i = 0; i < NbSprites; i++)
+    {
+        if (pList[i].Flags == 1)
+        {
+            for (j = i + 1; j < NbSprites; j++)
+            {
+                if (pList[j].Flags == 1)
+                {
+                    if (J_M_xAbs(pList[j].Pos[0] - pList[i].Pos[0]) < xEps && J_M_xAbs(pList[j].Pos[1] - pList[i].Pos[1]) < xEps && J_M_xAbs(pList[j].Pos[2] - pList[i].Pos[2]) < xEps) bSame = 1; else bSame = 0; if (bSame)
+                    {
+                        pList[j].Flags = 2;
+                    }
+                }
+            }
+        }
+    }
+}
+
 void J_GetParticleSpriteFromInterpolatedPoints(J_ParticleSprite_* p, J_InterpolPoint_* p1, J_InterpolPoint_* p2, float V)
 {
     float vA[4];
@@ -320,9 +347,4 @@ unsigned int J_CreateParticlesOnFace(J_ParticleSprite_* pGeneratedSprites, unsig
         }
     }
     return NbGenerated;
-}
-
-void GLI_vInitLensFlare(void)
-{
-    g_stLensFlare.lNumberOfLensFlare = 0;
 }

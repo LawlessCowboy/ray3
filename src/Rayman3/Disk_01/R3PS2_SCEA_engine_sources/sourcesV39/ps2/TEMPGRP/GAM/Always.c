@@ -241,6 +241,17 @@ void fn_vClearUnusedAlwaysInDemoMode(void);
 
 #pragma pop
 
+/* addr: 0x0025bf80  size: 64 bytes */
+void fn_vLastDesinitAlwaysStructure(void)
+{
+    fn_vKillAllAlways();
+    if (g_stAlways.ulMaxNumberOfAlways != 0) {
+        g_stAlways.d_stAlwaysEngineObjectInit = NULL;
+        g_stAlways.d_stAlwaysSuperObject = NULL;
+        g_stAlways.d_hAlwaysGenerator = NULL;
+    }
+}
+
 void fn_vKillAllAlwaysModel(void)
 {
     tdstAlwaysModelList_* h_AlwaysModelChild;
@@ -659,9 +670,4 @@ void fn_vClearUnusedAlwaysInDemoMode(void)
             hAlwaysSuperObject->hNextBrotherDyn = NULL;
         }
         param0++; hAlwaysSuperObject++; }
-}
-
-HIE_tdstSuperObject_* fn_hGetCharacterInAlwaysActiveCharacterNode(tdstAlwaysActiveCharacter_* hCharNode)
-{
-    return *(HIE_tdstSuperObject_* *)((char *)hCharNode + 0xc);
 }

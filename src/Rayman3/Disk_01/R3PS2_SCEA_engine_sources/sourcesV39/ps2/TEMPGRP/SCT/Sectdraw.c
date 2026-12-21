@@ -21,7 +21,7 @@ typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 
 unsigned int g_bDisplayingActors;
 HIE_tdstSuperObject_* g_pActorBeingDisplayed;
-static int bNotCreateDefaultMaterial;
+static int bNotCreateDefaultMaterial = 1;
 unsigned char g_ucSCTDisplaySectors;
 tdstEngineStructure_ g_stEngineStructure;
 unsigned char g_bInGameMenu;
@@ -163,6 +163,12 @@ float GLI_fn_xFogGetFar(GLI_tdstLight_* p_stLight);
 float GLI_fn_xFogGetInfinite(GLI_tdstLight_* p_stLight);
 void GLI_vSetFog2(float xBlendNear, float xNear, float xBlendFar, float xFar, float xInfinite, GEO_tdstColor_* p_stColor);
 extern char GLI_cGlobalFogIsOn;
+/* addr: 0x0031a950  size: 12 bytes */
+void SCT_fn_vInitMaterialForGoThrough(void)
+{
+    bNotCreateDefaultMaterial = 1;
+}
+
 void SECT_fn_vSendFogToViewport(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector)
 {
     GLI_tdstLight_* hStaticLight;
@@ -461,30 +467,3 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
 }
 #pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
-
-void SECT_fn_vAddSectorInList(HIE_tdstSuperObject_* _hSectorSO)
-{
-    SECT_tdstSector_* hSector = _hSectorSO->hLinkedObject.p_stSector;
-
-    if (!hSector->ucInList)
-    {
-
-        if (SECT_g_hActiveSectorList_Tail)
-        {
-
-            SECT_g_hActiveSectorList_Tail->hLinkedObject.p_stSector->h_NextSectorInList = _hSectorSO;
-            hSector->h_PreviousSectorInList = SECT_g_hActiveSectorList_Tail;
-
-            SECT_g_hActiveSectorList_Tail = _hSectorSO;
-        }
-        else
-        {
-            SECT_g_hActiveSectorList_Head = SECT_g_hActiveSectorList_Tail = _hSectorSO;
-            hSector->h_PreviousSectorInList = NULL;
-        }
-
-        hSector->h_NextSectorInList = NULL;
-        hSector->ucInList = 1;
-        SECT_g_uwActiveSectorList_NumberOfElements++;
-    }
-}

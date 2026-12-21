@@ -20,10 +20,6 @@ unsigned int g_ulWidth;
 unsigned int g_ulHeigh;
 unsigned int g_ulDeviceMode;
 
-void fn_v_EngMain_EmptyFunction__Fv(void)
-{
-}
-
 short fn_hGetGLDDevice(void)
 {
     return g_h_AllCm_MainDisplayDevice;

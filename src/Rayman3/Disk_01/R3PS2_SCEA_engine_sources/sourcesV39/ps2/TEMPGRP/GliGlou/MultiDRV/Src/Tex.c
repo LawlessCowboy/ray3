@@ -119,6 +119,12 @@ int GLI_lGetLog2n(int ln);
 void GLI_vUnloadTexturePartial(unsigned char ucChannel);
 void GLI_fn_vUnallocTextureInChannel(unsigned char _ucChannel);
 
+/* addr: 0x002ab140  size: 12 bytes */
+void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel)
+{
+    GLI_gsCurrentMemoryChannel = ucCurrentChannel;
+}
+
 void GLI_TEX_vKillMemoryChannel(unsigned char ucCurrentChannel)
 {
     GLI_vUnloadTexturePartial(ucCurrentChannel);

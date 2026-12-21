@@ -762,13 +762,3 @@ unsigned char GAM_fn_bLoadBitmapForAGO(void)
 {
     return 1;
 }
-
-void fn_vLastDesinitAlwaysStructure(void)
-{
-    fn_vKillAllAlways();
-    if (g_stAlways.ulMaxNumberOfAlways != 0) {
-        g_stAlways.d_stAlwaysEngineObjectInit = NULL;
-        g_stAlways.d_stAlwaysSuperObject = NULL;
-        g_stAlways.d_hAlwaysGenerator = NULL;
-    }
-}

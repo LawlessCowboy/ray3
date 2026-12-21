@@ -16,11 +16,11 @@ extern FON_tdstGeneral_ FON_g_stGeneral;
 extern unsigned int RND_fn_hReserveANewHandleIndex(void);
 unsigned char g_ucFONModuleId;
 
-void FON_fn_vInitFonts(void)
+extern unsigned char Erm_fn_ucInitErrMsg(unsigned char);
+
+/* addr: 0x00274be0  size: 48 bytes */
+void FON_fn_vFirstInit(void)
 {
-    FON_g_stGeneral.uwNumberOfLanguages = 0;
-    FON_g_stGeneral.d_sLanguageArray = NULL;
-    FON_g_stGeneral.p_stCommonLanguage = NULL;
-    FON_g_stGeneral.ulElapsedTime = 0;
-    FON_g_stGeneral.hRandomHandle = RND_fn_hReserveANewHandleIndex();
+    if (g_ucFONModuleId == 255)
+        g_ucFONModuleId = Erm_fn_ucInitErrMsg(g_ucFONModuleId);
 }

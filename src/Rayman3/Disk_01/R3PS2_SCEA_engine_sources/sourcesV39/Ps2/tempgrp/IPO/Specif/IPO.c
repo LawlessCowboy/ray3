@@ -36,6 +36,12 @@ void fn_vUpdateIsFfbTable(unsigned char _ucJoyNb);
 HIE_tdstSuperObject_* fn_hGetPortalCamera(IPO_tdstInstanciatedPhysicalObject_* hIPO);
 int IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
 
+/* addr: 0x002f1bf0  size: 8 bytes */
+PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
+{
+    return _hInstanciatedPhysicalObject->_hPhysicalObject;
+}
+
 int IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
 {
     return _hInstanciatedPhysicalObject->_hCurrentRadiosity;
@@ -44,13 +50,4 @@ int IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhys
 HIE_tdstSuperObject_* fn_hGetPortalCamera(IPO_tdstInstanciatedPhysicalObject_* hIPO)
 {
     return hIPO->hPortalCamera;
-}
-
-void fn_vUpdateIsFfbTable(unsigned char _ucJoyNb)
-{
-    INO_gs_a_bIsForceFeedBack[_ucJoyNb] = scePadInfoMode(
-        g_axPadMapping[_ucJoyNb].iPort,
-        g_axPadMapping[_ucJoyNb].iSlot,
-        2,
-        0);
 }

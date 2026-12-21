@@ -1272,6 +1272,15 @@ void PS2glGenTextures(int NbTextures, void* pTextures);
 void PS2glDeleteTextures(int NbTextures, void* pTextures);
 void GLI_vUncompress_256x256_Screenshot(unsigned char* pUncompressed, unsigned char* pCompressed);
 
+/* addr: 0x002c71c0  size: 144 bytes */
+unsigned int GetTotalSizeWithMipMaps(unsigned int OriginalSize)
+{
+    OriginalSize = (unsigned int)(1.34f * (float)OriginalSize);
+    OriginalSize = (OriginalSize + 15) & ~15;
+
+    return OriginalSize;
+}
+
 inline void GLI_vAllocTextureOfMaterial(GLI_tdstMaterial_* pMaterial)
 {
     pMaterial->p_stTexture = (GLI_tdstTexture_*)PS2glAllocator64(0xCC);
@@ -2503,15 +2512,4 @@ int GLI_iGetOneMenuTextureNames(void)
     g_PS2glContext.eTexUserMaintainMode = 0;
     g_PS2glContext.eTexConvMode = 0;
     return TexName;
-}
-
-void GLI_vClearSendMatStates(void)
-{
-    GLI_g_Previous_Material_Was_Opaque = 0;
-    GLI_g_p_stLastTexture = 0;
-    GLI_g_LastCyclingMode = 0xff;
-    GLI_g_LastTextureMode = 0;
-    GLI_g_DontRefreshAnimated = 0;
-    g_TextMatrixIsIdentity = 0;
-    GLI_g_CurrentStage = 0;
 }

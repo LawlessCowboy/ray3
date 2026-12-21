@@ -36,6 +36,34 @@ void SECT_fn_vDesactivateSector(HIE_tdstSuperObject_* _hSectorSO);
 void SECT_fn_vRemoveSectorFromList(HIE_tdstSuperObject_* _hSectorSO);
 void SECT_fn_vActivateSector(HIE_tdstSuperObject_* _hSectorSO);
 
+/* addr: 0x00319c90  size: 96 bytes */
+void SECT_fn_vAddSectorInList(HIE_tdstSuperObject_* _hSectorSO)
+{
+    SECT_tdstSector_* hSector = _hSectorSO->hLinkedObject.p_stSector;
+
+    if (!hSector->ucInList)
+    {
+
+        if (SECT_g_hActiveSectorList_Tail)
+        {
+
+            SECT_g_hActiveSectorList_Tail->hLinkedObject.p_stSector->h_NextSectorInList = _hSectorSO;
+            hSector->h_PreviousSectorInList = SECT_g_hActiveSectorList_Tail;
+
+            SECT_g_hActiveSectorList_Tail = _hSectorSO;
+        }
+        else
+        {
+            SECT_g_hActiveSectorList_Head = SECT_g_hActiveSectorList_Tail = _hSectorSO;
+            hSector->h_PreviousSectorInList = NULL;
+        }
+
+        hSector->h_NextSectorInList = NULL;
+        hSector->ucInList = 1;
+        SECT_g_uwActiveSectorList_NumberOfElements++;
+    }
+}
+
 void SECT_fn_vActivateSector(HIE_tdstSuperObject_* _hSectorSO)
 {
     SECT_tdstSector_* hSector;

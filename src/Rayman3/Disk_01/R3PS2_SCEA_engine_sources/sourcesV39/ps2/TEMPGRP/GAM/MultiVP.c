@@ -1101,6 +1101,12 @@ HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber);
 void CAM_fn_vCineInfoSetSuperObjectTargeted(tdstInternalStructurCineinfo_* _hIntCineinfo, HIE_tdstSuperObject_* _hSuperObject);
 
 
+/* addr: 0x00267df0  size: 12 bytes */
+unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
+{
+    return g_stEngineStructure.ucNumberOfPlayersInMultiMode;
+}
+
 unsigned char GAM_MultiVP_fn_ucGetMaxNumberOfPlayers(void)
 {
     return 4;

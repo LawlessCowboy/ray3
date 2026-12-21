@@ -189,6 +189,47 @@ int fn_vSpecificManageMenu2D(void);
 
 #define M_vGrayLoadEntry(_Page) { aMenu2DPages[_Page].abGrayed[1] = 1; if (g_CurrentSelection == 1) fn_vPreviousSelection(); }
 
+extern char g_CurrentNameForSavePage[10];
+extern int g_CurrentSelectedCharNumber;
+int sprintf(char* s, const char* format, ...);
+int strcmp(const char* s1, const char* s2);
+size_t strlen(const char* s);
+
+/* addr: 0x0029f410  size: 232 bytes */
+void fn_vGetScreenShotDefaultName(void)
+{
+    int Found;
+    int Number;
+    int i;
+    char TestFileName[8];
+
+    Number = 1;
+    do
+    {
+        i = 0;
+        Found = 0;
+        sprintf(TestFileName, "%s%02d", g_CurrentSaveName, Number);
+        while (i < PS2MC_g_NbFilesFound && !Found)
+        {
+            if (!strcmp(g_aFileEntryArray[i].Name, TestFileName))
+            {
+                Found = 1;
+            }
+            else
+            {
+                i++;
+            }
+        }
+        Number++;
+    } while (Found);
+    strcpy(g_CurrentNameForSavePage, TestFileName);
+    g_CurrentSelectedCharNumber = strlen(g_CurrentNameForSavePage);
+    if (g_CurrentSelectedCharNumber == 7)
+    {
+        g_CurrentSelectedCharNumber--;
+    }
+}
+
 int fn_vSpecificManageMenu2D(void)
 {
     int i;

@@ -129,6 +129,105 @@ void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdstSuperObject_* hSupObj);
 void MEC_fn_vSetPlatformLink(DNM_stDynamics*, HIE_tdstSuperObject_*, HIE_tdstSuperObject_*);
 
 
+int MEC_fn_bCeilObstacle(DNM_stDynamics* p_stDynamic, DNM_stMecObstacle* p_stObstacle);
+int MEC_fn_bWallNormal(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stNormal);
+int MEC_fn_bGroundNormal(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stNormal);
+HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(HIE_tdstSuperObject_* hSupObj);
+unsigned char fn_bStandardGameIsAPlatform(HIE_tdstSuperObject_* _hSupObj);
+int DNM_fn_eIdentityCardGetType(void* _hCurrent);
+DNM_stDynamics* fn_p_stDynamGetDynamicsSO(HIE_tdstSuperObject_* hSupObj);
+
+/* addr: 0x003110a0  size: 184 bytes */
+void MEC_fn_vUpdatePlatform(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, MAT_tdstTransformation_* hPreviousReferenceMatrix, MAT_tdstTransformation_* hInvPreviousReferenceMatrix)
+{
+    void* hIdCard;
+    MAT_tdstTransformation_* hCurrentMatrix;
+    HIE_tdstSuperObject_* hChild;
+    DNM_stDynamics* p_stChildDynamic;
+
+    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+    for (hChild = hSupObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+    {
+        if (hChild->ulTypeOfLinkedObject == 2)
+        {
+            p_stChildDynamic = fn_p_stDynamGetDynamicsSO(hChild);
+            if (p_stChildDynamic != NULL)
+            {
+                hIdCard = (void*)p_stChildDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard;
+                if ((hIdCard != NULL) && (DNM_fn_eIdentityCardGetType(hIdCard) == 1))
+                    MEC_fn_vDynamicComputeAbsoluteMatrix(p_stChildDynamic, hChild, hPreviousReferenceMatrix, hInvPreviousReferenceMatrix, hCurrentMatrix);
+            }
+        }
+    }
+}
+
+inline unsigned char MEC_fn_bHasIdentityCardOfType1(DNM_stDynamics* p_stDynamic)
+{
+    register int hIdCard;
+    return (unsigned char)((((hIdCard = p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) != 0) && hIdCard && (DNM_fn_eIdentityCardGetType((void*)hIdCard) == 1)));
+}
+
+/* addr: 0x00310ea0  size: 500 bytes */
+unsigned char MEC_fn_vBasePlatformManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj)
+{
+    HIE_tdstSuperObject_* hObstacleSuperObject;
+    HIE_tdstSuperObject_* hGeomSuperObject;
+    DNM_stMecObstacle* p_stObstacle;
+
+    if (!MEC_fn_bHasIdentityCardOfType1(p_stDynamic))
+        return 0;
+    if (g_stReport.m_ulCurrSurfaceState & 0x10000)
+    {
+        p_stObstacle = &g_stReport.m_stCharacter;
+        hObstacleSuperObject = p_stObstacle->mp_stSupObj;
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10) ? 1 : 0)
+        {
+            if (!MEC_fn_bCeilObstacle(p_stDynamic, p_stObstacle))
+                return 0;
+        }
+        else if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40) ? 1 : 0)
+        {
+            if (!MEC_fn_bWallNormal(p_stDynamic, &p_stObstacle->m_stNorm))
+                return 0;
+        }
+        else if (!MEC_fn_bGroundNormal(p_stDynamic, &p_stObstacle->m_stNorm))
+            return 0;
+        if (hObstacleSuperObject != NULL)
+        {
+            hGeomSuperObject = MEC_fn_hGetFatherActor(hObstacleSuperObject);
+            if ((hGeomSuperObject != NULL) && fn_bStandardGameIsAPlatform(hGeomSuperObject))
+            {
+                if (fn_bStandardGameIsAPlatform(hSupObj))
+                    return 0;
+                if ((unsigned char)(p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform != NULL))
+                {
+                    if (p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform == hGeomSuperObject)
+                        return 0;
+                    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
+                    {
+                        p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
+                        fn_vReputCharacterSuperObjectAtTheWorld(hSupObj);
+                    }
+                    MEC_fn_vSetPlatformLink(p_stDynamic, hSupObj, hGeomSuperObject);
+                    return 1;
+                }
+                MEC_fn_vSetPlatformLink(p_stDynamic, hSupObj, hGeomSuperObject);
+                return 1;
+            }
+        }
+    }
+    if ((unsigned char)(p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform != NULL))
+    {
+        if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
+        {
+            p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
+            fn_vReputCharacterSuperObjectAtTheWorld(hSupObj);
+        }
+        return 1;
+    }
+    return 0;
+}
+
 void MEC_fn_vSetPlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, HIE_tdstSuperObject_* hFatherSupObj)
 {
     if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
@@ -260,42 +359,4 @@ void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstS
 
     *hSupObj->hGlobalMatrix = *hCurrentDynamicMatrix;
     HIE_fn_vComputeNewRelativeMatrix(hSupObj);
-}
-
-void MEC_fn_vInertiaCoeff(DNM_stDynamics* p_stDynamic, float xDT, float xInertiaX, float xInertiaY, float xInertiaZ, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
-{
-    MTH3D_tdstVector_ stMove;
-    MTH3D_tdstVector_ stPreviousTranslation;
-    MTH3D_tdstVector_ stTranslation;
-    MAT_tdstTransformation_* hCurrentMatrix;
-    MTH3D_tdstVector_* p_stSpeed;
-    MTH3D_tdstVector_* p_stPreviousPosition;
-    union { MTH3D_tdstVector_ v; int i[3]; } stPosition;
-    unsigned int ulEndFlags;
-    float xHz;
-    float Uy;
-    float Uz;
-    float Vy;
-    float Vz;
-
-    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
-    p_stPreviousPosition = (MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3;
-    stMove.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX; stMove.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY; stMove.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0) { MAT_fn_vInvert(hInvMatrix, hMatrix); ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; }
-    stPreviousTranslation.xX = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX; stPreviousTranslation.xY = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY; stPreviousTranslation.xZ = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x10) ? 1 : 0)) { stPreviousTranslation.xX = stPreviousTranslation.xX - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xX; stPreviousTranslation.xY = stPreviousTranslation.xY - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xY; stPreviousTranslation.xZ = stPreviousTranslation.xZ - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xZ; }
-    MAT_fn_vRotateVector(&stMove, hInvMatrix, &stMove);
-    MAT_fn_vRotateVector(&stPreviousTranslation, hInvMatrix, &stPreviousTranslation);
-    Uy = stMove.xY; Uz = stMove.xZ;
-    Vy = stPreviousTranslation.xY; Vz = stPreviousTranslation.xZ;
-    Vy = (xInertiaY * (Vy - Uy)) + Uy;
-    Vz = (xInertiaZ * (Vz - Uz)) + Uz;
-    stTranslation.xX = (xInertiaX * (stPreviousTranslation.xX - stMove.xX)) + stMove.xX; stTranslation.xY = Vy; stTranslation.xZ = Vz;
-    xHz = 1.0f / xDT;
-    MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
-    MEC_fn_vRoundVector(&stTranslation, 1e-6f * (xHz - 60.0f) / 140.0f + 1e-4f * (200.0f - xHz) / 140.0f);
-    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ;
-    if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation;
-    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2];
-    hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }

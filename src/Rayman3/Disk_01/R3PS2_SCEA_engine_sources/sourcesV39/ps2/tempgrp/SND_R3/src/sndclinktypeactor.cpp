@@ -363,11 +363,6 @@ struct sTreeLink {
     _Redbl m_eColor; /* +0xc */
 };
 
-int fn_s32GhostObjectCoordinate__Fi(void)
-{
-    return 0;
-}
-
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 

@@ -144,16 +144,3 @@ ISI_tdstColor_* ISI_fn_dGetVertexRLI(void* _hISI)
 {
     return ((ISI_tdstISI_*)_hISI)->d_stISILOD->d_stVertexRLI;
 }
-
-unsigned char IPT_fn_ucGetFirstValidJoystick(void)
-{
-    unsigned char ucReturn;
-    unsigned int i;
-    ucReturn = 0xFF;
-    for (i = 2; i < 0x12 && ucReturn == 0xFF; i++) {
-        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2) {
-            ucReturn = (unsigned char)(i - 2);
-        }
-    }
-    return ucReturn;
-}

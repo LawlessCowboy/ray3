@@ -34,14 +34,3 @@ unsigned int INO_fn_ulJoyPreviousButtons(stDevice* _hDev)
 {
     return *(unsigned int*)((char*)_hDev->m_p_stLastState + 4);
 }
-
-short INO_fn_wInit(void)
-{
-    if (!INO_gs_ucINOInitOK) {
-        memset(INO_gs_a_tdhDevice, 0, sizeof(INO_gs_a_tdhDevice));
-        if (INOPS2_fn_wInit() == 1) {
-            INO_gs_ucINOInitOK = 1;
-        }
-    }
-    return INO_gs_ucINOInitOK;
-}

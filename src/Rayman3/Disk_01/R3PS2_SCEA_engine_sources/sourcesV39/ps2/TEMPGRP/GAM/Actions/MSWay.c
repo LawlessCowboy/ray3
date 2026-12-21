@@ -753,6 +753,12 @@ WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(tdstMSWay_* hWay, int iIndex);
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
+/* addr: 0x00272070  size: 8 bytes */
+unsigned int fn_ulMSWaySizeOf(void)
+{
+    return 12;
+}
+
 void fn_vMSWayAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -1109,9 +1115,4 @@ int MSWay_fn_lChangeWeightForNextWayPointOfPath(tdstMSWay_* hWay, int iIndex, in
         }
     }
     return -1;
-}
-
-unsigned int fn_ulMSSoundSizeOf(void)
-{
-    return 0x10;
 }

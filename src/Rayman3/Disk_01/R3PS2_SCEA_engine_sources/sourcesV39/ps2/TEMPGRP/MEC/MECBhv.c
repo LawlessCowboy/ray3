@@ -2899,29 +2899,3 @@ void MEC_fn_vSwimObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperOb
     }
 }
 #pragma pop
-
-int MEC_fn_lComputeCall(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, float xDT, float xCoef)
-{
-    float xX;
-    float xY;
-    float xZ;
-    float xSq;
-    float xDist;
-    float xSq2;
-    float xDist2;
-    int lCall;
-    int lNbFrame;
-    int bCustomBits;
-
-    xX = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xX - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xX; xY = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xY - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xY; xZ = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xZ - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xZ;
-    bCustomBits = ((fn_ulStandardGameGetCustomBitsSO(hSupObj) & 0x80000000) ^ 0x80000000) < 1; if (bCustomBits) {
-        MTH_SQR3_TO(xSq, xX, xY, xZ); MTH_SQRT_TO(xDist, xSq); return MTH_M_xRealToLong(1.0f + xCoef * (xDist / 0.7f));
-    } else {
-        lNbFrame = (int)ceilf(xDT / g_stEngineStructure.stEngineTimer.xFrameLength);
-        lCall = 1;
-        if (lNbFrame > 4) { MTH_SQR3_TO(xSq2, xX, xY, xZ); MTH_SQRT_TO(xDist2, xSq2); if (xDist2 <= 0.5f) { goto lEnd; }
-            lCall = 2; }
-    lEnd:
-        return lCall;
-    }
-}

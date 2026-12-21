@@ -86,6 +86,12 @@ void GLI_vAddLightToViewport(int lUnused, GLI_tdstLight_* p_stLight);
 float tanf(float x);
 
 
+/* addr: 0x002a92e0  size: 24 bytes */
+void GLI_vResetTableOfActiveLightsForChar(char _cValue)
+{
+    memset(g_ucTableOfActiveLightsForChar, _cValue, 300);
+}
+
 void GLI_vAddLightToViewport(int lUnused, GLI_tdstLight_* p_stLight)
 {
     if (gs_CurrentNumberOfLightInViewport != 300)

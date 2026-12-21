@@ -539,6 +539,26 @@ void PS2glUpdateNormalMatrix(void);
 void PS2glBufferTriangleFanToTriangle(float (*pBuf)[4], int iSrcStart, int iDstStart);
 void PS2glListBufferTriangleStripToTriangle(float (*pBuf)[4], int iSrcStart, int iDstStart);
 
+/* addr: 0x00181fa0  size: 72 bytes */
+void PS2glBufferTriangleStripToTriangle(float (*pBuf)[4], int iSrcStart, int iDstStart)
+{
+    float (*pDst)[4];
+    float (*param0)[4];
+    int i;
+    pDst = pBuf + iDstStart;
+    param0 = pBuf + iSrcStart;
+    i = iSrcStart;
+    if (i > 0) {
+        do {
+            ((__int128*)pDst)[2] = ((__int128*)param0)[2];
+            ((__int128*)pDst)[1] = ((__int128*)param0)[1];
+            ((__int128*)pDst)[0] = ((__int128*)param0)[0];
+            param0--;
+            pDst -= 3;
+        } while (--i > 0);
+    }
+}
+
 void PS2glListBufferTriangleStripToTriangle(float (*pBuf)[4], int iSrcStart, int iDstStart)
 {
     float (*pDst)[4];
@@ -581,32 +601,4 @@ void PS2glBufferTriangleFanToTriangle(float (*pBuf)[4], int iSrcStart, int iDstS
         pSrc--;
         pDst -= 3;
     }
-}
-
-void PS2glUpdateNormalMatrix(void)
-{
-    float IMMV;
-
-    IMMV = 1.0f / (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][1] * g_PS2glContext.ModelViewMatrix[2][2]
-                + g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][1] * g_PS2glContext.ModelViewMatrix[0][2]
-                + g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[1][2]
-                - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[1][1] * g_PS2glContext.ModelViewMatrix[0][2]
-                - g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][1] * g_PS2glContext.ModelViewMatrix[1][2]
-                - g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[2][2]);
-
-    g_PS2glContext.NormalMatrix[0][0] = IMMV * (g_PS2glContext.ModelViewMatrix[1][1] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[1][2] * g_PS2glContext.ModelViewMatrix[2][1]);
-    g_PS2glContext.NormalMatrix[1][0] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[2][1]);
-    g_PS2glContext.NormalMatrix[2][0] = IMMV * (g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[1][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[1][1]);
-
-    g_PS2glContext.NormalMatrix[0][1] = IMMV * -(g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[1][2] * g_PS2glContext.ModelViewMatrix[2][0]);
-    g_PS2glContext.NormalMatrix[1][1] = IMMV * (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[2][0]);
-    g_PS2glContext.NormalMatrix[2][1] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[1][0]);
-
-    g_PS2glContext.NormalMatrix[0][2] = IMMV * (g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][1] - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[1][1]);
-    g_PS2glContext.NormalMatrix[1][2] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][1] - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[0][1]);
-    g_PS2glContext.NormalMatrix[2][2] = IMMV * (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][1] - g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[0][1]);
-
-    g_PS2glContext.NormalMatrix[0][3] = g_PS2glContext.NormalMatrix[1][3] = g_PS2glContext.NormalMatrix[2][3] = 0.0f;
-    g_PS2glContext.NormalMatrix[3][0] = g_PS2glContext.NormalMatrix[3][1] = g_PS2glContext.NormalMatrix[3][2] = 0.0f;
-    g_PS2glContext.NormalMatrix[3][3] = 1.0f;
 }

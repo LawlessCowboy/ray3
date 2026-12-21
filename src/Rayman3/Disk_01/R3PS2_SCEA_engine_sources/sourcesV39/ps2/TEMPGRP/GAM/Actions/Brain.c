@@ -111,6 +111,12 @@ void fn_vReinitAI(AI_tdstMind_* p_stMind);
 void fn_vSecondPassOfMindLoading(AI_tdstMind_* p_stMind, unsigned char bIsInFix, tdeObjectTreeInit_ eObjectInit);
 void AI_fn_vInsertDsgVarInSAI(AI_tdstMind_* p_stMind);
 
+/* addr: 0x0026d3e0  size: 8 bytes */
+unsigned int fn_ulBrainSizeOf(void)
+{
+    return 0xC;
+}
+
 /* Inlined mind accessor (original name unknown). Retail loads the mind before
  * calling fn_bIsInFix for fn_vSecondPassOfMindLoading's arguments, which MWCC
  * only does when both arguments are calls; a plain field chain is loaded after. */
@@ -193,11 +199,4 @@ void fn_vBrainDesinit(tdstEngineObject_* p_stObject)
 void fn_vBrainCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _p_stObjectSrc)
 {
     fn_vSimulateMindAllocationFromAnotherMind(_p_stObjectSrc->h_Brain->p_stMind, _p_stObjectDest->h_Brain->p_stMind);
-}
-
-void fn_vFreeLevelAllowedMemory(void)
-{
-    GLI_TEX_vKillMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
-    PLD_fn_vUnLoadLevel();
-    HMU_fn_vSetMemoriesInFixMode();
 }

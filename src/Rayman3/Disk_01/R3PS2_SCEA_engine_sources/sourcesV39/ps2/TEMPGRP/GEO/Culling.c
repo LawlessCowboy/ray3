@@ -40,6 +40,12 @@ void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_
 
 float MAT_fn_xGetMaxScaleNonOpt(MAT_tdstTransformation_* _hTransform);
 
+/* addr: 0x002a1500  size: 8 bytes */
+float GEO_xGetZFar(void)
+{
+    return GEO_g_xZFar;
+}
+
 /* R5900 accumulator dot product (mula.s/madda.s/madd.s), not emittable from C. */
 inline float MTH_xDot3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2) { float _r; asm { mula.s _x1, _x2 } asm { madda.s _y1, _y2 } asm { madd.s _r, _z1, _z2 } return _r; }
 
@@ -377,11 +383,4 @@ int GEO_lCullingBox(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVector_* p_s
     }
 
     return _lCullingResult;
-}
-
-void GEO_xInitGEOError(void)
-{
-    if (g_ucGEOModuleId == 255)
-        g_ucGEOModuleId = Erm_fn_ucInitErrMsg();
-    GLI_vSignalCurrentMemoryChannel(255);
 }

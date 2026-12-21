@@ -2983,20 +2983,3 @@ extern "C" void GLI_vDraw2DRectangleWithColor(float xXMin, float xXMax, float xY
 {
     return pSpriteController->Draw2DRectangleWithColor(xXMin, xXMax, xYMin, xYMax, hMaterial, ulColor);
 }
-
-extern "C" asm void* PS2ASM_SearchBlocInChain(void* Chain, void* Bloc)
-{
-    b L_ChainTest
-    nop
-    lw $a0, 8($a0)
-L_ChainTest:
-    beqz $a0, L_ChainEnd
-    sltu $at, $a0, $a1
-    beqz $at, L_ChainEnd
-    nop
-    b L_ChainTest
-    lw $a0, 8($a0)
-L_ChainEnd:
-    nop
-    jr $ra; or $v0, $a0, $zero
-}

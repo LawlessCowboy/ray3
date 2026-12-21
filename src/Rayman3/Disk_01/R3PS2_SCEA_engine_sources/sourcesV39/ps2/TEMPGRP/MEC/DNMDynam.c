@@ -157,6 +157,63 @@ DNM_stMecReport g_stReport;
         *(_pulFlags) = _ulFlags; \
         *(_pulFlags) = _ulFlags; \
     }
+void DNM_p_stReportDefaultInit(DNM_stReport* p_stReport);
+
+/* addr: 0x00302520  size: 340 bytes */
+void DNM_fn_vDynamicsInitDefault(DNM_stDynamics* p_stDynamic)
+{
+    DNM_stReport* p_stReport;
+    unsigned int ulEndFlags;
+
+    p_stReport = NULL;
+    memset(&g_stReport, 0, 0x274);
+    p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = 0;
+    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= 0x0004400Fu;
+    ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags;
+
+    if ((ulEndFlags & 0x4000) ? 1 : 0)
+    {
+        p_stReport = p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport;
+        DNM_p_stReportDefaultInit(p_stReport);
+    }
+
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+    {
+        memset(p_stDynamic, 0, sizeof(DNM_stDynamics));
+    }
+    else if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
+    {
+        memset(p_stDynamic, 0, sizeof(DNM_stDynamics) - sizeof(DNM_stDynamicsComplexBlock));
+    }
+    else
+    {
+        memset(p_stDynamic, 0, sizeof(DNM_stDynamicsBaseBlock));
+    }
+    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+
+    if (p_stReport != NULL)
+    {
+        p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport = p_stReport;
+    }
+
+    ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags | 0x80;
+    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+    p_stDynamic->m_tdstDynamicsBaseBlock.m_ucNbFrame = 1;
+
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
+    {
+        p_stDynamic->m_tdstDynamicsAdvancedBlock.m_xStreamFactor = 1.0f;
+    }
+
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+    {
+        p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
+    }
+
+    memset(&g_stReport, 0, 0x274);
+}
+
 inline float MTH_xAbs(float _xValue)
 {
     float xResult;
@@ -301,34 +358,3 @@ inline float MTH3D_M_xDot3(float xAX, float xBX, float xAY, float xBY, float xAZ
     }
 
 #define CAM_M_vCopyVectorWords(_d, _s) { ((unsigned int*)(_d))[0] = ((unsigned int*)(_s))[0]; ((unsigned int*)(_d))[1] = ((unsigned int*)(_s))[1]; ((unsigned int*)(_d))[2] = ((unsigned int*)(_s))[2]; }
-
-float CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVector_* _p_stAxisZ)
-{
-    MTH3D_tdstVector_ stVect1, stVect2, stAxisZ;
-    MTH_stRotation stRotation;
-    float xAngle;
-
-    CAM_M_vCopyVectorWords(&stVect1, _p_stOrgVector);
-    CAM_M_vCopyVectorWords(&stVect2, _p_stDestVector);
-    CAM_M_vCopyVectorWords(&stAxisZ, _p_stAxisZ);
-
-    MTH_fn_vVectorPlaneProjection(&stVect1, &stVect1, &stAxisZ, &stAxisZ);
-
-    if (!MEC_fn_bIsNullVector(&stVect1))
-    {   MTH3D_M_vNormalizeVector(&stVect1, &stVect1);}
-    else
-    {   return 0.0f;}
-    MTH_fn_vVectorPlaneProjection(&stVect2, &stVect2, &stAxisZ, &stAxisZ);
-    if (!MEC_fn_bIsNullVector(&stVect2))
-    {   MTH3D_M_vNormalizeVector(&stVect2, &stVect2);}
-    else
-    {   return 0.0f;}
-
-    MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVect1, &stVect2);
-    xAngle = stRotation.m_xAngle;
-
-    if (MTH3D_M_xDotProductVector(&stRotation.m_stAxis, &stAxisZ) < 0.0f)
-        xAngle = -xAngle;
-
-    return xAngle;
-}

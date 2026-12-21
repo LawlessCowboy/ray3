@@ -149,6 +149,12 @@ char g_cIsLevelOk;
 tdstEngineStructure_ g_stEngineStructure;
 tdst3DOSLinkTable_ g_st3DOSLinkTable;
 
+/* addr: 0x00262510  size: 12 bytes */
+unsigned char fn_ucGetHitPoints(tdstEngineObject_* _p_stObject)
+{
+    return _p_stObject->h_StandardGame->ucHitPoints;
+}
+
 void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
 {
     tdstAnim3d_* p_stCurrentAnim;

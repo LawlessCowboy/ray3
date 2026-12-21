@@ -1455,21 +1455,3 @@ int LS_fn_iRemainingSizeToLoad(void)
     iReturn = g_ProgressSizeToRead - g_ProgressSizeHaveRead;
     return iReturn > 0 ? iReturn : 0;
 }
-
-void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, GLI_tdstMaterial_* pMat, float fAlpha)
-{
-    GLI_g_TheLifeBar.PosRightX = PosRightX;
-    GLI_g_TheLifeBar.PosBottomY = PosBottomY;
-    GLI_g_TheLifeBar.CirclePerCent = CirclePerCent;
-    GLI_g_TheLifeBar.CurrentLife = CurrentLife;
-    GLI_g_TheLifeBar.MaxLife = MaxLife;
-    GLI_g_TheLifeBar.CenterIcon = CenterIcon;
-    GLI_g_TheLifeBar.pMat = pMat;
-    GLI_g_TheLifeBar.fAlpha = fAlpha;
-    GLI_g_LifeBarIsInit = 1;
-    if (GLI_g_TheLifeBar.MaxLife > 100.0f)
-    {
-        GLI_g_TheLifeBar.CurrentLife = 100.0f * GLI_g_TheLifeBar.CurrentLife / GLI_g_TheLifeBar.MaxLife;
-        GLI_g_TheLifeBar.MaxLife = 100.0f;
-    }
-}

@@ -256,8 +256,3 @@ int ReadDirInCache(stFile_* pLevel)
     return 0;
 }
 #pragma opt_unroll_loops reset
-
-void CD_SetCallBack(void* FunctionPointer)
-{
-    CD_ProgressCallBack = (int)FunctionPointer;
-}

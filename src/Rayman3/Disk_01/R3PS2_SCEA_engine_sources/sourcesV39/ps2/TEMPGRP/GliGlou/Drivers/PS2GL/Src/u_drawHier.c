@@ -2079,7 +2079,3 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
         GLI_g_DMA_SomethingWasDrawn = 1;
     }
 }
-
-void GLI_vDisplayLogo(void)
-{
-}

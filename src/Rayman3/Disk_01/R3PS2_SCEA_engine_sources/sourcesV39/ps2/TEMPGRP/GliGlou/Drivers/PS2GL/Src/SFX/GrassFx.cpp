@@ -1389,29 +1389,3 @@ void GrassFx_vDesinit(void)
 {
     GrassFx_g_List.DeleteAll();
 }
-
-void GLI_vSetDummyLighting(void)
-{
-    float light_diffuse[4];
-    float light_direction[4];
-    /* Not original source, needs cleaning up: retail negates these at runtime (neg.s); debug lists only the two arrays. */
-    float x = 0.3f, y = 0.2f, z = -1.0f;
-
-    light_direction[0] = -x;
-    light_direction[1] = -y;
-    light_direction[2] = -z;
-    light_direction[3] = 0.0f;
-    light_diffuse[0] = 0.4f;
-    light_diffuse[1] = 0.4f;
-    light_diffuse[2] = 0.4f;
-    light_diffuse[3] = 1.0f;
-
-    PS2glLightfv(0x4000, 0x1200, light_ambient0);
-    PS2glLightfv(0x4000, 0x1201, light_diffuse);
-    PS2glLightfv(0x4000, 0x1202, light_specular0);
-    PS2glLighti(0x4000, 0x1205, 0x40);
-    PS2glLightfv(0x4000, 0x1203, light_direction);
-
-    ambientMaterial[0] = ambientMaterial[1] = ambientMaterial[2] = 0.1f;
-    PS2glMaterialfv(0x404, 0x1200, ambientMaterial);
-}

@@ -31,6 +31,11 @@ extern unsigned char Erm_fn_ucInitErrMsg(void);
 extern void Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
 extern void GMT_fn_vInitFor3DOS(void);
 
+/* addr: 0x0012c000  size: 8 bytes */
+void fn_v_EngMain_EmptyFunction__Fv(void)
+{
+}
+
 void fn_v_EngMain_ModuleInit(void)
 {
     if (g_ucErmModuleId == 0xff) g_ucErmModuleId = Erm_fn_ucInitErrMsg();

@@ -56,6 +56,20 @@ void fn_vLoadEngineClock(void);
 
 
 
+short TMR_fn_wInitLibrary(void);
+short TMR_fn_wCreateTimer(short wTimerType);
+unsigned long long fn_ulTimerTickPerSecond(short wTimerType);
+
+/* addr: 0x0025e6a0  size: 80 bytes */
+void fn_vFirstInitEngineClock(void)
+{
+
+    TMR_fn_wInitLibrary();
+
+    g_stEngineStructure.stEngineTimer.sTimerHandle = TMR_fn_wCreateTimer(1);
+    g_stEngineStructure.stEngineTimer.ulTickPerMS = fn_ulTimerTickPerSecond(1) / 1000;
+}
+
 /* Engine float-to-int macro: retail converts through f30. */
 inline int MTH_M_xRealToLong(float _xValue)
 {
@@ -263,24 +277,4 @@ void fn_vLoadEngineClock(void)
     g_stRealTimerCount = g_stRealTimerCountPaused;
 
     TMR_fn_wStartTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
-}
-
-void fn_vInitCSOList(tdstAChannel_** p_hChannelArray, unsigned int ulNumberOfChannels)
-{
-    unsigned int ulI;
-
-    *p_hChannelArray = (tdstAChannel_*)HMU_fn_p_vMalloc(ulNumberOfChannels * sizeof(tdstAChannel_), 1);
-
-    for (ulI = 0; ulI < ulNumberOfChannels; ulI++)
-    {
-        (*p_hChannelArray)[ulI].hSupObject = NULL;
-        (*p_hChannelArray)[ulI].hZoomSupObject = NULL;
-        /* The retail code clears the +0x4 word twice; both stores are needed. */
-        (*p_hChannelArray)[ulI].hZoomSupObject = NULL;
-        (*p_hChannelArray)[ulI].p_stNextActiveChannel = NULL;
-        (*p_hChannelArray)[ulI].p_stFatherChannel = NULL;
-        (*p_hChannelArray)[ulI].bActiveChannel = 1;
-        (*p_hChannelArray)[ulI].bControlledChannel = 0;
-        (*p_hChannelArray)[ulI].bLipsChannel = 0;
-    }
 }

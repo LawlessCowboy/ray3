@@ -85,6 +85,18 @@ signed char INO_fn_cPreCreateConstantFFBEffect(stDevice* hDev, float xFadeInStar
 
 #pragma push
 #pragma optimization_level 4
+extern int scePadInfoMode(int, int, int, int);
+
+/* addr: 0x002f1b60  size: 104 bytes */
+void fn_vUpdateIsFfbTable(unsigned char _ucJoyNb)
+{
+    INO_gs_a_bIsForceFeedBack[_ucJoyNb] = scePadInfoMode(
+        g_axPadMapping[_ucJoyNb].iPort,
+        g_axPadMapping[_ucJoyNb].iSlot,
+        2,
+        0);
+}
+
 signed char INO_fn_cPreCreateConstantFFBEffect(stDevice* hDev, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
 {
     short i;
@@ -486,19 +498,4 @@ void INO_fn_vResumeAllFFBEffectForAllDevice(void)
     } else {
         INO_gs_EffectsArePaused = 1;
     }
-}
-
-int INOPS2_fn_iWaitCmd(int _iPort, int _iSlot, int time_to_wait)
-{
-    int iSceInfo;
-
-    if ((time_to_wait >= 0) && (time_to_wait < 50)) {
-        time_to_wait = 50;
-    }
-
-    while (((iSceInfo = scePadGetState(_iPort, _iSlot)) == 5) && (time_to_wait >= 0)) {
-        fn_vTimerWait((unsigned int)((float)time_to_wait * (float)fn_ulTimerWaitTicksPerSecond() / 1000.0f));
-    }
-
-    return iSceInfo;
 }

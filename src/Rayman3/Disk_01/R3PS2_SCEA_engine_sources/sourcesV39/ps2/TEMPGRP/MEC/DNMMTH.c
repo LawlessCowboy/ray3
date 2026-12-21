@@ -62,6 +62,48 @@ void DNM_fn_vDynamicsInitDefault(DNM_stDynamics* p_stDynamic);
 MTH3D_tdstVector_* MTH_p_stRotationMulVector(MTH_stRotation* _p_stRotation, MTH3D_tdstVector_* _p_stSource, MTH3D_tdstVector_* _p_stResult);
 MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_stResult, MTH3D_tdstVector_* _p_stSrcUnitVector, MTH3D_tdstVector_* _p_stImaUnitVector);
 
+#define MTH_DOT3_TO(_result, _ax, _bx, _ay, _by, _az, _bz) \
+    asm { mula.s _ax, _bx }                                 \
+    asm { madda.s _ay, _by }                                \
+    asm { madd.s _result, _az, _bz }
+
+/* addr: 0x00302b40  size: 272 bytes */
+void MTH_fn_vVectorPlaneProjection(MTH3D_tdstVector_* _p_stResult, MTH3D_tdstVector_* _p_stSource, MTH3D_tdstVector_* _p_stPlaneNorm, MTH3D_tdstVector_* _p_stProjDirection)
+{
+    float xDotProduct;
+    float xAlpha;
+    MTH3D_tdstVector_* p_stTmp;
+    MTH3D_tdstVector_ a_stVector[1];
+
+    p_stTmp = a_stVector;
+    if (_p_stProjDirection != _p_stPlaneNorm)
+    {
+        float xAX, xBX, xAY, xBY, xAZ, xBZ;
+        xBX = _p_stPlaneNorm->xX; xAX = _p_stProjDirection->xX; xBY = _p_stPlaneNorm->xY; xAY = _p_stProjDirection->xY; xBZ = _p_stPlaneNorm->xZ; xAZ = _p_stProjDirection->xZ; MTH_DOT3_TO(xDotProduct, xAX, xBX, xAY, xBY, xAZ, xBZ)
+    }
+    else
+        xDotProduct = 1.0f;
+
+    if (xDotProduct != 0.0f)
+    {
+        {
+            float xAX, xBX, xAY, xBY, xAZ, xBZ;
+            float xDot;
+            xBX = _p_stPlaneNorm->xX; xAX = _p_stSource->xX; xBY = _p_stPlaneNorm->xY; xAY = _p_stSource->xY; xBZ = _p_stPlaneNorm->xZ; xAZ = _p_stSource->xZ; MTH_DOT3_TO(xDot, xAX, xBX, xAY, xBY, xAZ, xBZ) xAlpha = -xDot;
+        }
+        xAlpha /= xDotProduct;
+
+        *(int*)&p_stTmp->xX = *(int*)&_p_stProjDirection->xX; *(int*)&p_stTmp->xY = *(int*)&_p_stProjDirection->xY; *(int*)&p_stTmp->xZ = *(int*)&_p_stProjDirection->xZ;
+        p_stTmp->xX = xAlpha * p_stTmp->xX; p_stTmp->xY = xAlpha * p_stTmp->xY; p_stTmp->xZ = xAlpha * p_stTmp->xZ;
+
+        if (_p_stResult != _p_stSource)
+        {
+            *(int*)&_p_stResult->xX = *(int*)&_p_stSource->xX; *(int*)&_p_stResult->xY = *(int*)&_p_stSource->xY; *(int*)&_p_stResult->xZ = *(int*)&_p_stSource->xZ;
+        }
+        _p_stResult->xX = _p_stResult->xX + p_stTmp->xX; _p_stResult->xY = _p_stResult->xY + p_stTmp->xY; _p_stResult->xZ = _p_stResult->xZ + p_stTmp->xZ;
+    }
+}
+
 /* PS2 MTH scalar helpers: abs.s, sqrt.s and the R5900 accumulator ops have
    no C form under the baseline. */
 inline float MTH_xAbs(float _xValue)
@@ -217,58 +259,4 @@ MTH3D_tdstVector_* MTH_p_stRotationMulVector(MTH_stRotation* _p_stRotation, MTH3
     _p_stResult->xX = _p_stResult->xX + VectTmp.xX; _p_stResult->xY = _p_stResult->xY + VectTmp.xY; _p_stResult->xZ = _p_stResult->xZ + VectTmp.xZ;
 
     return _p_stResult;
-}
-
-void DNM_fn_vDynamicsInitDefault(DNM_stDynamics* p_stDynamic)
-{
-    DNM_stReport* p_stReport;
-    unsigned int ulEndFlags;
-
-    p_stReport = NULL;
-    memset(&g_stReport, 0, 0x274);
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = 0;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= 0x0004400Fu;
-    ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags;
-
-    if ((ulEndFlags & 0x4000) ? 1 : 0)
-    {
-        p_stReport = p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport;
-        DNM_p_stReportDefaultInit(p_stReport);
-    }
-
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
-    {
-        memset(p_stDynamic, 0, sizeof(DNM_stDynamics));
-    }
-    else if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
-    {
-        memset(p_stDynamic, 0, sizeof(DNM_stDynamics) - sizeof(DNM_stDynamicsComplexBlock));
-    }
-    else
-    {
-        memset(p_stDynamic, 0, sizeof(DNM_stDynamicsBaseBlock));
-    }
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
-
-    if (p_stReport != NULL)
-    {
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport = p_stReport;
-    }
-
-    ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags | 0x80;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
-    p_stDynamic->m_tdstDynamicsBaseBlock.m_ucNbFrame = 1;
-
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
-    {
-        p_stDynamic->m_tdstDynamicsAdvancedBlock.m_xStreamFactor = 1.0f;
-    }
-
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
-    {
-        p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
-    }
-
-    memset(&g_stReport, 0, 0x274);
 }

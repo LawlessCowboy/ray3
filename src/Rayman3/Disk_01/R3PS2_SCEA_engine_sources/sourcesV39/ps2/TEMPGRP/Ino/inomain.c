@@ -67,6 +67,20 @@ int INO_fn_wIsJoystickConnectedFast(stDevice* _hDev);
  * allocation (wResult in $s4, wOneGood in $s5, hDev in $s6).
  */
 
+extern short INOPS2_fn_wInit(void);
+
+/* addr: 0x002eef20  size: 80 bytes */
+short INO_fn_wInit(void)
+{
+    if (!INO_gs_ucINOInitOK) {
+        memset(INO_gs_a_tdhDevice, 0, sizeof(INO_gs_a_tdhDevice));
+        if (INOPS2_fn_wInit() == 1) {
+            INO_gs_ucINOInitOK = 1;
+        }
+    }
+    return INO_gs_ucINOInitOK;
+}
+
 /* Inlined helpers (no out-of-line copies in the ELF); bodies recovered from
  * the expansions in INO_fn_wActivateDevice/INO_fn_wDeactivateDevice. */
 inline short INO_fn_wIsInit(void)

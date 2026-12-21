@@ -62,6 +62,12 @@ void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, uns
 extern unsigned char Erm_fn_ucInitErrMsg(void);
 void Mmg_fn_cCheckAlignmentValidity(void);
 
+/* addr: 0x002ee5e0  size: 8 bytes */
+unsigned char HMU_fn_bIsInitialized(void)
+{
+    return HMU_g_bInitialized;
+}
+
 void HMU_fn_vFirstInit(void)
 {
     HMU_fn_vCreateCriticalSection();

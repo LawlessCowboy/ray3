@@ -25,6 +25,12 @@ void GLI_xSendListToViewport(GLD_tdstViewportAttributes_* p_stVpt);
 void GLI_xClearViewingList(void);
 int GLI_fnl_InitDll(void);
 
+/* addr: 0x002b3660  size: 8 bytes */
+void GLD_fn_vInitSmoothSynchro(void)
+{
+    /* TODO: decompile from asm/... */
+}
+
 int GLI_fnl_InitDll(void)
 {
     return 1;
@@ -63,9 +69,4 @@ void GLI_fn_vFreeSurfaceForBlit(void)
 
 void GLI_fn_vBlitSurfaceForBlitInBackBuffer(void)
 {
-}
-
-void GLI_vSetModifierIntensity(void)
-{
-    /* TODO: decompile from asm/... */
 }

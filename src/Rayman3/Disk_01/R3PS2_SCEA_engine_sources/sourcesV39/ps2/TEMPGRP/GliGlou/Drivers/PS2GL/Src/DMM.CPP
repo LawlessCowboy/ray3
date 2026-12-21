@@ -1120,6 +1120,24 @@ extern "C" void PS2GL_vInitMemoryBloc(void);
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 237–278 */
 extern "C" void* malloc(unsigned int size);
 
+/* addr: 0x002d0dc0  size: 48 bytes */
+extern "C" asm void* PS2ASM_SearchBlocInChain(void* Chain, void* Bloc)
+{
+    b L_ChainTest
+    nop
+    lw $a0, 8($a0)
+L_ChainTest:
+    beqz $a0, L_ChainEnd
+    sltu $at, $a0, $a1
+    beqz $at, L_ChainEnd
+    nop
+    b L_ChainTest
+    lw $a0, 8($a0)
+L_ChainEnd:
+    nop
+    jr $ra; or $v0, $a0, $zero
+}
+
 DMMBloc::DMMBloc(unsigned int MemoryBlocSize, unsigned int Alignment)
 {
     unsigned int i;

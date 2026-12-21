@@ -3523,23 +3523,3 @@ void PS2MC_RemoveCurrentMessage(void)
     PS2MC_g_MessageHandler.m_pCurrentMessage = 0;
     PS2MC_g_MessageHandler.m_iCurrentChoice = 0;
 }
-
-C_PS2MC_Manager::C_PS2MC_Manager()
-{
-    m_uiNextState = 2;
-    m_uiState = 0;
-    m_uiIdleState = 2;
-    m_bAutoSaveEnabled = 0;
-    m_bWillHaveToRestoreMenu2D = 0;
-    m_bMCChangedSinceLastSave = 0;
-    m_bPromptIsOn = 1;
-    m_bFirstBootCheckHasBeenDone = 0;
-    m_bPreBootCheckWasDone = 0;
-    m_bPreBootCheckHadNoMC = 0;
-    m_IPausedTheEngine = 0;
-    m_bCurrentlyWarningAboutMCRemoval = 0;
-    m_bActivated = 0;
-    m_bMemoryCardWasRemovedWhilePromptWasOff = 0;
-    m_bNeedToWarnUserAboutAutoSaveDisabled = 0;
-    m_bNeedToCheckAndWarnForMCFull = 3;
-}

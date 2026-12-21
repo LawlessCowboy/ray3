@@ -310,6 +310,16 @@ void TXT_PauseInvIWantToDrawThisStringNumber(int _iStringNumber);
         }                                                    \
     }
 
+/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\TXT\DisplayText.c lines 158–163 */
+/* addr: 0x00327e70  size: 68 bytes */
+void TXT_PauseGameIWantToDrawThisStringNumber(int _iStringNumber)
+{
+    _JFFTXT_* p;
+    if (_iStringNumber < 0 || _iStringNumber >= 200)
+        return;
+    p = &g_JFFTXT[_iStringNumber]; p->ucDrawThisStringDuringPauseGame = 1;
+}
+
 inline float MTH_M_xMul(float _xA, float _xB)
 {
     return _xA * _xB;
@@ -1549,12 +1559,4 @@ void TXT_vAfficheSpecialWithTransparency(char* String, float* a3_Pos, float f0_2
         GLI_vEnd2DSpritesWithUVs();
         g_GLI_bForceAAAColor = 0;
     }
-}
-
-void fn_vInitFont(void)
-{
-    g_NbFont = 0;
-    g_ucNbFontBitmap = 0;
-    TXT_ChangeDefaultColor(1.0f, 1.0f, 1.0f);
-    TXT_vInit();
 }

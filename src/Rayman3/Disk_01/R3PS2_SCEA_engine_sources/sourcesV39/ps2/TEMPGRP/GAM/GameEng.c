@@ -1025,19 +1025,3 @@ void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit)
         GAM_vActivateActor(hFixSPO, _bIsAnInit);
     }
 }
-
-void fn_vToggleCinemascope(int bValue)
-{
-    if (bValue && (g_bCinemascopeOn != 1))
-    {
-
-        g_bCinemascopeOn = bValue;
-        g_a2_ulSize[0] = 100;
-        g_a2_ulSize[1] = 100;
-        g_a2_ulPos[0] = 0;
-        g_a2_ulPos[1] = 0;
-    }
-
-    else if (!bValue && (g_bCinemascopeOn == 1))
-        g_bCinemascopeOn = -1;
-}

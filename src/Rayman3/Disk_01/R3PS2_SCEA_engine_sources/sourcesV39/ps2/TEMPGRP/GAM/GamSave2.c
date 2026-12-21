@@ -1033,6 +1033,30 @@ extern void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel);
 /* The "SAV2_fn_p_vMalloc" trace names the allocator; retail expands it into
  * its callers. */
 #pragma auto_inline on
+unsigned char Erm_fn_ucInitErrMsg(void);
+void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned int ulMaxNbOfMalloc);
+void Mmg_fn_cCheckAlignmentValidity(void);
+void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModuleId, int _p_stMyBlocksInfo, unsigned int _ulSize, unsigned int _ulMaxNbOfMalloc, unsigned char _ucAlignment, unsigned char _ucMode);
+
+/* addr: 0x0028d040  size: 188 bytes */
+void SAV2_fn_vFirstInit(void)
+{
+    if (g_ucSAV2ModuleId == 0xFF)
+        g_ucSAV2ModuleId = Erm_fn_ucInitErrMsg();
+    Mmg_fn_v_InitMmg(g_ucSAV2ModuleId, 1, 100000);
+    Mmg_fn_cCheckAlignmentValidity();
+    Mmg_fn_vInitSpecificBlock(0, g_ucSAV2ModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucSAV2ModuleId], 0x20000, 100000, 4, 12);
+    SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn = NULL;
+    SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn = NULL;
+    SAV2_g_stList.SAV2_ListAnchor.lNumberOfElementsDyn = 0;
+    SAV2_g_ulSizeByType[1] = 1;
+    SAV2_g_ulSizeByType[2] = 2;
+    SAV2_g_ulSizeByType[3] = 4;
+    SAV2_g_ulSizeByType[4] = 4;
+    SAV2_g_ulSizeByType[5] = 4;
+    SAV2_g_ulSizeByType[6] = 4;
+}
+
 static void* SAV2_fn_p_vMalloc(unsigned int ulSize)
 {
     void* p_vPtr;

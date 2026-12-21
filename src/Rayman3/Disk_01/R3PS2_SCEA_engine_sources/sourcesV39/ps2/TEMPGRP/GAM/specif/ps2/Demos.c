@@ -291,6 +291,47 @@ int printf(const char* fmt, ...);
 
 /* Word view of a vector: retail copies the components with lw/sw. */
 typedef union { MTH3D_tdstVector_ v; int i[3]; } tduDemoV;
+/* addr: 0x00287740  size: 420 bytes */
+void fn_vDecompressTransform(MAT_tdstTransformation_* hTransform, tdstDemoCompressedTransform_* _p_stCompressedTransform)
+{
+    short* p;
+    MTH4D_tdstMatrix_* _p_stMatrix;
+    MTH4D_tdstVector_* p_stVector;
+
+    hTransform->eType = _p_stCompressedTransform->uwType;
+
+    _p_stMatrix = &hTransform->stTransformMatrix;
+    p_stVector = &_p_stMatrix->stCol_0;
+    {
+        float fX, fY, fZ, fW;
+        p = _p_stCompressedTransform->a_sCoef; fW = fn_fUncompressNumber(p[3]); fZ = fn_fUncompressNumber(p[2]); fY = fn_fUncompressNumber(p[1]); fX = fn_fUncompressNumber(p[0]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+    }
+
+    p_stVector = &_p_stMatrix->stCol_1;
+    {
+        float fX, fY, fZ, fW;
+        fW = fn_fUncompressNumber(p[7]); fZ = fn_fUncompressNumber(p[6]); fY = fn_fUncompressNumber(p[5]); fX = fn_fUncompressNumber(p[4]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+    }
+
+    p_stVector = &_p_stMatrix->stCol_2;
+    {
+        float fX, fY, fZ, fW;
+        fW = fn_fUncompressNumber(p[11]); fZ = fn_fUncompressNumber(p[10]); fY = fn_fUncompressNumber(p[9]); fX = fn_fUncompressNumber(p[8]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+    }
+
+    p_stVector = &_p_stMatrix->stCol_3;
+    {
+        float fX, fY, fZ, fW;
+        fW = fn_fUncompressNumber(p[15]); fZ = fn_fUncompressNumber(p[14]); fY = fn_fUncompressNumber(p[13]); fX = fn_fUncompressNumber(p[12]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+    }
+
+    p_stVector = &hTransform->stScaleVector;
+    {
+        float fX, fY, fZ, fW;
+        fW = fn_fUncompressNumber(p[19]); fZ = fn_fUncompressNumber(p[18]); fY = fn_fUncompressNumber(p[17]); fX = fn_fUncompressNumber(p[16]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+    }
+}
+
 inline void DEMO_vSetTranslation(MAT_tdstTransformation_* _hMatrix, tduDemoV* _p_stVector)
 {
     int* p_lDst;

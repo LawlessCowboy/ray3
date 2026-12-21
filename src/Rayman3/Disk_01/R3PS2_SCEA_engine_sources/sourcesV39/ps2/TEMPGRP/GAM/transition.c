@@ -972,6 +972,12 @@ extern void PS2_fn_vFlipThreadsPriority(void);
 extern void fn_vMicroInit(tdstEngineObject_*, tdeObjectTreeInit_);
 
 
+/* addr: 0x0028db40  size: 8 bytes */
+unsigned char fn_bDoTransition(void)
+{
+    return g_bDoTransition;
+}
+
 void fn_vSetDoTransition(unsigned char bValue)
 {
     g_bDoTransition = bValue;
@@ -1144,8 +1150,4 @@ void fn_vPushAllocModeAccordingToObject(void* _p_stSuperObject)
     else {
         tdstEngineObject_* p_stObject = ((HIE_tdstSuperObject_*)_p_stSuperObject)->ulTypeOfLinkedObject != 2 ? 0 : ((HIE_tdstSuperObject_*)_p_stSuperObject)->hLinkedObject.p_stCharacter; GAM_eLoadingMode eCurrentMode = GAM_fn_uwGetEngineLoading(); if (fn_bIsInFix(p_stObject)) GAM_fn_vPushAllocMode(GAM_eFixLoading); else GAM_fn_vPushAllocMode(eCurrentMode);
     }
-}
-
-void fn_vBbInit(void)
-{
 }

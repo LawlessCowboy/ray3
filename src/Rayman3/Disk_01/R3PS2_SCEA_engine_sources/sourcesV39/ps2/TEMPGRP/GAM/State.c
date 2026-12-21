@@ -121,6 +121,13 @@ void fn_vSetAnimInState(tdstState_* h_State, tdstAnim3d_* p_stAnim);
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 void* memset(void*, int, unsigned int);
 
+/* addr: 0x00268360  size: 8 bytes */
+tdstAnim3d_* fn_p_stGetAnimInState(tdstState_* h_State)
+{
+    /* tdstState_ is still opaque; the target reads its first pointer field. */
+    return *(tdstAnim3d_**)h_State;
+}
+
 void fn_vSetAnimInState(tdstState_* h_State, tdstAnim3d_* p_stAnim)
 {
     h_State->p_stAnim = p_stAnim;
@@ -221,11 +228,4 @@ void fn_h_TmpStateFree(tdstState_* h_State)
 {
     extern void HMU_fn_vFree(void*, int);
     HMU_fn_vFree(&h_State, 1);
-}
-
-void fn_vFirstInitObjectTypeStructure(void)
-{
-    g_stObjectTypes.hFamilyType.hFirstElementDyn = NULL; g_stObjectTypes.hFamilyType.hLastElementDyn = NULL; g_stObjectTypes.hFamilyType.lNumberOfElementsDyn = 0;
-    g_stObjectTypes.hModelType.hFirstElementDyn = NULL; g_stObjectTypes.hModelType.hLastElementDyn = NULL; g_stObjectTypes.hModelType.lNumberOfElementsDyn = 0;
-    g_stObjectTypes.hPersonalType.hFirstElementDyn = NULL; g_stObjectTypes.hPersonalType.hLastElementDyn = NULL; g_stObjectTypes.hPersonalType.lNumberOfElementsDyn = 0;
 }

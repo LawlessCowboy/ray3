@@ -223,6 +223,88 @@ inline void CAM_M_vNormalizeVector(MTH3D_tdstVector_* _p_stV)
     }
 }
 
+#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
+#define MTH3D_M_xDotProductVector(VectA, VectB) MTH3D_M_xDot3((VectA)->xX, (VectB)->xX, (VectA)->xY, (VectB)->xY, (VectA)->xZ, (VectB)->xZ)
+#define MTH3D_M_vNormalizeVector(VectDest, VectA) \
+    { \
+        register float xNorm; \
+        if ((VectDest) != (VectA)) MTH3D_M_vCopyVector(VectDest, VectA); \
+        xNorm = MTH3D_M_xNorm3((VectDest)->xX, (VectDest)->xY, (VectDest)->xZ); \
+        if (xNorm != 0.0f) \
+        { \
+            xNorm = 1.0f / xNorm; \
+            (VectDest)->xX = xNorm * (VectDest)->xX; \
+            (VectDest)->xY = xNorm * (VectDest)->xY; \
+            (VectDest)->xZ = xNorm * (VectDest)->xZ; \
+        } \
+    }
+inline float MTH_xAbs(float _xValue)
+{
+    float xResult;
+    asm { abs.s xResult, _xValue }
+    return xResult;
+}
+inline unsigned char MEC_fn_bIsNullVector(MTH3D_tdstVector_* p_stVector)
+{
+    return (unsigned char)((MTH_xAbs(p_stVector->xX) < 0.001f) && (MTH_xAbs(p_stVector->xY) < 0.001f) && (MTH_xAbs(p_stVector->xZ) < 0.001f));
+}
+inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
+{
+    float xSqr;
+    float xNorm;
+    asm { mula.s xX, xX }
+    asm { madda.s xY, xY }
+    asm { madd.s xSqr, xZ, xZ }
+    asm { sqrt.s xNorm, xSqr }
+    return xNorm;
+}
+inline float MTH3D_M_xDot3(float xAX, float xBX, float xAY, float xBY, float xAZ, float xBZ)
+{
+    float xDot;
+    asm { mula.s xAX, xBX }
+    asm { madda.s xAY, xBY }
+    asm { madd.s xDot, xAZ, xBZ }
+    return xDot;
+}
+inline void CAM_M_vCopyVectorWords(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stSrc)
+{
+    ((unsigned int*)_p_stDst)[0] = ((unsigned int*)_p_stSrc)[0];
+    ((unsigned int*)_p_stDst)[1] = ((unsigned int*)_p_stSrc)[1];
+    ((unsigned int*)_p_stDst)[2] = ((unsigned int*)_p_stSrc)[2];
+}
+
+/* addr: 0x00301b90  size: 776 bytes */
+float CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVector_* _p_stAxisZ)
+{
+    MTH3D_tdstVector_ stVect1, stVect2, stAxisZ;
+    MTH_stRotation stRotation;
+    float xAngle;
+
+    CAM_M_vCopyVectorWords(&stVect1, _p_stOrgVector);
+    CAM_M_vCopyVectorWords(&stVect2, _p_stDestVector);
+    CAM_M_vCopyVectorWords(&stAxisZ, _p_stAxisZ);
+
+    MTH_fn_vVectorPlaneProjection(&stVect1, &stVect1, &stAxisZ, &stAxisZ);
+
+    if (!MEC_fn_bIsNullVector(&stVect1))
+    {   MTH3D_M_vNormalizeVector(&stVect1, &stVect1);}
+    else
+    {   return 0.0f;}
+    MTH_fn_vVectorPlaneProjection(&stVect2, &stVect2, &stAxisZ, &stAxisZ);
+    if (!MEC_fn_bIsNullVector(&stVect2))
+    {   MTH3D_M_vNormalizeVector(&stVect2, &stVect2);}
+    else
+    {   return 0.0f;}
+
+    MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVect1, &stVect2);
+    xAngle = stRotation.m_xAngle;
+
+    if (MTH3D_M_xDotProductVector(&stRotation.m_stAxis, &stAxisZ) < 0.0f)
+        xAngle = -xAngle;
+
+    return xAngle;
+}
+
 float CAM_fn_xComputeVerticalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVector_* _p_stAxisZ)
 {
     float xNorm;
@@ -1161,12 +1243,6 @@ void CAM_fn_vComputeCameraSystemAxis(DNM_stDynamics* _p_stDynamics, HIE_tdstSupe
 
 extern void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecI, MTH3D_tdstVector_* _p_stVecJ, MTH3D_tdstVector_* _p_stVecK);
 
-inline void CAM_M_vCopyVectorWords(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stSrc)
-{
-    ((unsigned int*)_p_stDst)[0] = ((unsigned int*)_p_stSrc)[0];
-    ((unsigned int*)_p_stDst)[1] = ((unsigned int*)_p_stSrc)[1];
-    ((unsigned int*)_p_stDst)[2] = ((unsigned int*)_p_stSrc)[2];
-}
 
 inline void CAM_fn_vUpdateCameraMatrix(DNM_stDynamics* _p_stDynamics, HIE_tdstSuperObject_* _hSupObj, MTH3D_tdstVector_* _p_stPosition, MTH3D_tdstVector_* _p_stTarget)
 {
@@ -1222,104 +1298,3 @@ DNM_stDynamics* DNM_p_stDynamicsCameraMechanics(DNM_stDynamics* _p_stDynamics, H
    cannot emit from C, and the retail line table has one entry per instruction.
    The arguments arrive in a0 (destination), a1 (matrix), a2 (vector) and a3
    (vertex count). */
-
-asm void MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0(void)
-{
-    pref 0x0, 0x0($a1);
-    pref 0x0, 0x0($a2);
-    paddub $t2, $a2, $zero;
-    paddub $t0, $a0, $zero;
-    pref 0x0, 0x0($t2);
-    paddub $t3, $a3, $zero;
-    paddub $t4, $a3, $zero;
-    lui $t1, 0x7000;
-    lui $v1, 0x3F80;
-    lwc1 $f1, 0x0($a1);
-    lwc1 $f2, 0x4($a1);
-    lwc1 $f3, 0x8($a1);
-    lwc1 $f4, 0x10($a1);
-    lwc1 $f5, 0x14($a1);
-    lwc1 $f6, 0x18($a1);
-    lwc1 $f7, 0x20($a1);
-    lwc1 $f8, 0x24($a1);
-    lwc1 $f9, 0x28($a1);
-    lwc1 $f10, 0x30($a1);
-    lwc1 $f11, 0x34($a1);
-    lwc1 $f12, 0x38($a1);
-    srl $t4, $t4, 1;
-    andi $t3, $a3, 1;
-    swc1 $f1, 0x0($t1);
-    swc1 $f2, 0x4($t1);
-    swc1 $f3, 0x8($t1);
-    sw $zero, 0xC($t1);
-    swc1 $f4, 0x10($t1);
-    swc1 $f5, 0x14($t1);
-    swc1 $f6, 0x18($t1);
-    sw $zero, 0x1C($t1);
-    swc1 $f7, 0x20($t1);
-    swc1 $f8, 0x24($t1);
-    swc1 $f9, 0x28($t1);
-    sw $zero, 0x2C($t1);
-    swc1 $f10, 0x30($t1);
-    swc1 $f11, 0x34($t1);
-    swc1 $f12, 0x38($t1);
-    sw $v1, 0x3C($t1);
-    lqc2 $vf1, 0x0($t1);
-    lqc2 $vf2, 0x10($t1);
-    lqc2 $vf3, 0x20($t1);
-    lqc2 $vf4, 0x30($t1);
-    sw $v1, 0x4C($t1);
-    sw $v1, 0x5C($t1);
-    beqz $t4, LCheck;
-    nop
-LLoop:
-    lwc1 $f13, 0x0($t2);
-    lwc1 $f14, 0x4($t2);
-    lwc1 $f15, 0x8($t2);
-    lwc1 $f16, 0xC($t2);
-    lwc1 $f17, 0x10($t2);
-    lwc1 $f18, 0x14($t2);
-    pref 0x0, 0x18($t2);
-    swc1 $f13, 0x40($t1);
-    swc1 $f14, 0x44($t1);
-    swc1 $f15, 0x48($t1);
-    swc1 $f16, 0x50($t1);
-    swc1 $f17, 0x54($t1);
-    swc1 $f18, 0x58($t1);
-    lqc2 $vf5, 0x40($t1);
-    lqc2 $vf6, 0x50($t1);
-    vmulax.xyzw $ACC, $vf1, $vf5x;
-    vmadday.xyzw $ACC, $vf2, $vf5y;
-    vmaddaz.xyzw $ACC, $vf3, $vf5z;
-    vmaddw.xyzw $vf9, $vf4, $vf5w;
-    vmulax.xyzw $ACC, $vf1, $vf6x;
-    vmadday.xyzw $ACC, $vf2, $vf6y;
-    vmaddaz.xyzw $ACC, $vf3, $vf6z;
-    vmaddw.xyzw $vf10, $vf4, $vf6w;
-    addiu $t4, $t4, -1;
-    addiu $t2, $t2, 0x18;
-    sqc2 $vf9, 0x0($t0);
-    sqc2 $vf10, 0x10($t0);
-    bnez $t4, LLoop;
-    addiu $t0, $t0, 0x20;
-LCheck:
-    beqz $t3, LEnd;
-    nop
-LOdd:
-    lwc1 $f13, 0x0($t2);
-    lwc1 $f14, 0x4($t2);
-    lwc1 $f15, 0x8($t2);
-    swc1 $f13, 0x40($t1);
-    swc1 $f14, 0x44($t1);
-    swc1 $f15, 0x48($t1);
-    sw $v1, 0x4C($t1);
-    lqc2 $vf5, 0x40($t1);
-    vmulax.xyzw $ACC, $vf1, $vf5x;
-    vmadday.xyzw $ACC, $vf2, $vf5y;
-    vmaddaz.xyzw $ACC, $vf3, $vf5z;
-    vmaddw.xyzw $vf9, $vf4, $vf5w;
-    sqc2 $vf9, 0x0($t0);
-LEnd:
-    jr $ra;
-    nop
-}

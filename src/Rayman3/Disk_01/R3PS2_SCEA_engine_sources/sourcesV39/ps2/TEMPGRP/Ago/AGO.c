@@ -1332,6 +1332,18 @@ extern void AGO2_vReInit(void);
 extern void GLI_vDesinitLifeBars(void);
 extern void GLI_vDesinitBigBossLifeBars(void);
 
+/* addr: 0x001e05e0  size: 72 bytes */
+void AGO_GetMainCharacterPosition(MTH3D_tdstVector_* pPos)
+{
+    MTH4D_tdstMatrix_* pMat;
+    HIE_tdstSuperObject_* hMainCharacterObjet;
+    hMainCharacterObjet = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+    pMat = &hMainCharacterObjet->hGlobalMatrix->stTransformMatrix;
+    pPos->xX = pMat->stCol_3.xX;
+    pPos->xY = pMat->stCol_3.xY;
+    pPos->xZ = pMat->stCol_3.xZ;
+}
+
 void AGO_vInit(void)
 {
     static unsigned char bFirstTime = 1;

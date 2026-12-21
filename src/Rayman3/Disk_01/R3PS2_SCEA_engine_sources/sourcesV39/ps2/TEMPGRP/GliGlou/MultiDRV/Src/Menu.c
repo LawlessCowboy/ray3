@@ -116,6 +116,11 @@ extern int g_lNbMatrixInStack;
 extern MAT_tdstTransformation_* g_p_stCurrentMatrix;
 void MAT_fn_vSetIdentity(MAT_tdstTransformation_* p_stMatrix);
 
+/* addr: 0x002aa2b0  size: 8 bytes */
+void GLI_fn_vInitMenuBackground(void)
+{
+}
+
 void GLI_xInitMatrixStack(void)
 {
     short xI;

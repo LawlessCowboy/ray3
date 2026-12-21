@@ -1024,6 +1024,47 @@ void impPS2glBlendFunc(unsigned int sfactor, unsigned int dfactor);
 void impPS2glAccum(unsigned int op, float value);
 
 
+/* addr: 0x0017da50  size: 292 bytes */
+void impPS2glAlphaFunc(unsigned int func, float ref)
+{
+    signed char bGsFunc;
+    signed char bGsRef;
+
+    g_PS2glContext.eAlphaTestFunc = func;
+    g_PS2glContext.fAlphaTestRef = ref;
+    bGsFunc = 1;
+    bGsRef = (signed char)(128.0f * ref);
+    switch (func)
+    {
+    case 0x200:
+        bGsFunc = 0;
+        break;
+    case 0x207:
+        bGsFunc = 1;
+        break;
+    case 0x201:
+        bGsFunc = 2;
+        break;
+    case 0x203:
+        bGsFunc = 3;
+        break;
+    case 0x202:
+        bGsFunc = 4;
+        break;
+    case 0x206:
+        bGsFunc = 5;
+        break;
+    case 0x204:
+        bGsFunc = 6;
+        break;
+    case 0x205:
+        bGsFunc = 7;
+        break;
+    }
+    g_gsContext.TEST_1.ATST = bGsFunc; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.AREF = bGsRef; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+}
+
 void impPS2glBlendFunc(unsigned int sfactor, unsigned int dfactor)
 {
     unsigned char A = 2;
@@ -2059,18 +2100,4 @@ void internalFullScreenQuadJeffSpecialPAL_512_512(void)
     GsSendData(0xE, &qword);
 
     GsFlushBuffer();
-}
-
-void impPS2glFogf(unsigned int pname, float param)
-{
-    switch (pname)
-    {
-        case 0x0B65: g_PS2glContext.eFogMode = (unsigned int)param; break;
-        case 0x0B62: g_PS2glContext.fFogDensity = param; break;
-        case 0x0B63: g_PS2glContext.fFogLinearStart = param; break;
-        case 0x0B64: g_PS2glContext.fFogLinearEnd = param; break;
-        case 0x0B61: g_PS2glContext.fFogIndex = param; break;
-        default: return;
-    }
-    g_PS2glContext.bFogChanged = 1;
 }

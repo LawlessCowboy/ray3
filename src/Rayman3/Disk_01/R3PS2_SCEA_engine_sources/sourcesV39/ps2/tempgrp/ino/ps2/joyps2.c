@@ -88,6 +88,26 @@ int fn_bIsEngineInPause(void);
 int scePadRead(int port, int slot, unsigned char* rdata);
 inline short INOPS2_fn_wIsDualShockId(unsigned char _ucId);
 
+extern int scePadGetState(int port, int slot);
+extern unsigned int fn_ulTimerWaitTicksPerSecond(void);
+extern void fn_vTimerWait(unsigned int ulTicksToWait);
+
+/* addr: 0x002f0080  size: 272 bytes */
+int INOPS2_fn_iWaitCmd(int _iPort, int _iSlot, int time_to_wait)
+{
+    int iSceInfo;
+
+    if ((time_to_wait >= 0) && (time_to_wait < 50)) {
+        time_to_wait = 50;
+    }
+
+    while (((iSceInfo = scePadGetState(_iPort, _iSlot)) == 5) && (time_to_wait >= 0)) {
+        fn_vTimerWait((unsigned int)((float)time_to_wait * (float)fn_ulTimerWaitTicksPerSecond() / 1000.0f));
+    }
+
+    return iSceInfo;
+}
+
 inline void INOPS2_fn_vDeadZone(unsigned char* _p_ucValue)
 {
     unsigned char ucValue = *_p_ucValue;

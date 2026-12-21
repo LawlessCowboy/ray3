@@ -957,6 +957,14 @@ void CAM_fn_vLoadCameraConstants(void);
 void GAM_fn_vSetEngineInLevelMode(void);
 void CAM_fn_vReInitCameras(void);
 
+/* addr: 0x0026aa50  size: 52 bytes */
+HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber)
+{
+    tdstViewportManagement_* p_stViewport;
+    if ((_lViewportNumber >= 5) || (_lViewportNumber < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[_lViewportNumber];
+    return p_stViewport->hCamera;
+}
+
 void CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, HIE_tdstSuperObject_* _hCamera)
 {
     tdstViewportManagement_* hViewport;

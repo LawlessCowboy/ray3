@@ -194,6 +194,13 @@ HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* p_stSta
 
 DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_*);
 float fn_rClampValue(float r_Value);
+/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MS_Micro.c lines 132–132 */
+/* addr: 0x00273330  size: 8 bytes */
+unsigned int fn_ulMicroSizeOf(void)
+{
+    return sizeof(tdstMicro_);
+}
+
 /* Not original source, needs cleaning up: inferred inline helper (retail keeps a third stack vector and null-tests &st_Velocity). */
 static inline MTH3D_tdstVector_ fn_stClampVector(MTH3D_tdstVector_* p_stVector)
 {
@@ -725,9 +732,4 @@ void fn_vInitMicrosFunction(void)
 void GAM_fn_vChangeCharacterForMicro(HIE_tdstSuperObject_* _hCharacter)
 {
     g_stIndexMicrosList.hMicrosList.hFirstElementDyn->hMicroObj = _hCharacter->hLinkedObject.p_stCharacter;
-}
-
-unsigned int fn_ulMSWaySizeOf(void)
-{
-    return 12;
 }

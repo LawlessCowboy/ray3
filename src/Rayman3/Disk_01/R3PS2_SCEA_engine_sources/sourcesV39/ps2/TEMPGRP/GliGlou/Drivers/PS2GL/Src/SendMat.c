@@ -1080,6 +1080,18 @@ extern void GLI_vRefreshMultiTexturePart(GLI_tdstMaterial_* _pst_Material);
 extern unsigned int SDL_REF_GetNewTextureOffsetRef(float du, float dv, unsigned int Index, GLI_tdstMaterial_* hMaterial);
 extern char* strstr(const char* s1, const char* s2);
 
+/* addr: 0x002c4800  size: 36 bytes */
+void GLI_vClearSendMatStates(void)
+{
+    GLI_g_Previous_Material_Was_Opaque = 0;
+    GLI_g_p_stLastTexture = 0;
+    GLI_g_LastCyclingMode = 0xff;
+    GLI_g_LastTextureMode = 0;
+    GLI_g_DontRefreshAnimated = 0;
+    g_TextMatrixIsIdentity = 0;
+    GLI_g_CurrentStage = 0;
+}
+
 /* The engine's MTH float-to-int helper: retail converts through the
  * callee-saved $f30 ("cvt.w.s $f30, x; mfc1 r, $f30"), which only the MTH
  * asm macro produces (MWCC's own conversion is trunc.w.s in a scratch reg). */

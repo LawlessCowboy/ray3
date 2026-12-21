@@ -32,6 +32,12 @@ int InitThread(void);
 int GetThreadId(void);
 int ReferThreadStatus(int tid, ThreadParam* info);
 
+/* addr: 0x00318d90  size: 40 bytes */
+int channel_debug_printf(int a0, int a1, ...)
+{
+    return 0;
+}
+
 void PS2_fn_vInitThreads(void)
 {
     ThreadParam T;

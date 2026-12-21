@@ -100,6 +100,14 @@ char* fn_szFindModelTypeNameOfModelType(int otType);
 int fn_otFindFamilyTypeOfFamilyTypeName(char* szType);
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType);
 
+/* addr: 0x00268140  size: 76 bytes */
+void fn_vFirstInitObjectTypeStructure(void)
+{
+    g_stObjectTypes.hFamilyType.hFirstElementDyn = NULL; g_stObjectTypes.hFamilyType.hLastElementDyn = NULL; g_stObjectTypes.hFamilyType.lNumberOfElementsDyn = 0;
+    g_stObjectTypes.hModelType.hFirstElementDyn = NULL; g_stObjectTypes.hModelType.hLastElementDyn = NULL; g_stObjectTypes.hModelType.lNumberOfElementsDyn = 0;
+    g_stObjectTypes.hPersonalType.hFirstElementDyn = NULL; g_stObjectTypes.hPersonalType.hLastElementDyn = NULL; g_stObjectTypes.hPersonalType.lNumberOfElementsDyn = 0;
+}
+
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
 {
     tdstObjectTypeElement_* hHandleToObjectTypeElement;
@@ -153,19 +161,4 @@ char* fn_szFindPersonalTypeNameOfPersonalType(int otType)
     if (hHandleToObjectTypeElement)
         return (char*)hHandleToObjectTypeElement->szName;
     return NULL;
-}
-
-void fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdstSuperObject_* p_stSuperObject, unsigned short w_ObjectA, unsigned short w_ObjectB)
-{
-    tdstObjectsTableElement_ stObjectsTableElement;
-    if (p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable) {
-        memcpy(&stObjectsTableElement,
-               &p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectB],
-               sizeof(stObjectsTableElement));
-        memcpy(&p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectB],
-               &p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectA],
-               sizeof(stObjectsTableElement));
-        memcpy(&p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectA],
-               &stObjectsTableElement, sizeof(stObjectsTableElement));
-    }
 }

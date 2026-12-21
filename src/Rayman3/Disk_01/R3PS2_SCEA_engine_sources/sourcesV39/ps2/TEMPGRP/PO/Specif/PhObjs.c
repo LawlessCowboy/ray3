@@ -71,6 +71,12 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVector_*
       (VectDest)->xY = (VectA)->xY + (VectB)->xY; \
       (VectDest)->xZ = (VectA)->xZ + (VectB)->xZ; }
 
+/* addr: 0x003181f0  size: 8 bytes */
+GEO_tdstVisualSet_* PO_fn_hGetVisualSet(PO_tdstPhysicalObject_* _hPhysicalObject)
+{
+    return *(GEO_tdstVisualSet_**)_hPhysicalObject;
+}
+
 /* MTH3D inline: distance between two points (R5900 accumulator and sqrt.s
  * have no C form; same helper macros as DNMCame.c). */
 inline float MTH3D_M_xVectorGap(MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)

@@ -1065,6 +1065,12 @@ void GLI_vSetDynShadowState(unsigned char bOnOff);
 void GLI_vDrawDynamicShadow(void);
 MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrix(void);
 
+/* addr: 0x002b3530  size: 8 bytes */
+void GLI_vSetModifierIntensity(void)
+{
+    /* TODO: decompile from asm/... */
+}
+
 static inline void GLI_vDrawObjectDynamicShadow(int p_stObj)
 {
     GLI_BIG_GLOBALS_p_stObj = p_stObj;
@@ -1663,28 +1669,3 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
     GLI_g_GlobalShadowNextPointBack = Local_GlobalShadowNextPointBack;
 }
 #pragma pop
-
-void GLI_xCreateCamera(GLI_tdstCamera_** h_stCam, int lCameraMode)
-{
-    *h_stCam = (GLI_tdstCamera_*)HMU_fn_p_vMalloc(0x100, 0);
-    if (*h_stCam != NULL)
-    {
-        (*h_stCam)->lCameraMode = lCameraMode;
-        switch ((*h_stCam)->lCameraMode)
-        {
-        case 100:
-        case 101:
-            (*h_stCam)->xAlphaX = 1.0f;
-            (*h_stCam)->xAlphaY = 1.0f;
-            break;
-        case 102:
-        case 103:
-            (*h_stCam)->xAlphaX = 0.7853982f;
-            (*h_stCam)->xAlphaY = 0.7853982f;
-            break;
-        }
-        (*h_stCam)->xNear = 0.25f;
-        (*h_stCam)->xFar = 10000.0f;
-        (*h_stCam)->xRatio = (*h_stCam)->xAlphaY / (*h_stCam)->xAlphaX;
-    }
-}

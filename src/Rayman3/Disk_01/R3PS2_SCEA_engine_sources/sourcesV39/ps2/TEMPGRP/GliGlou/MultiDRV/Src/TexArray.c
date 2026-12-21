@@ -18,6 +18,24 @@ void GLI_vUnCompressExistantTexture(void);
 int GLI_lGetBigestSizeOfTexture(void);
 void GLI_fn_vUnallocAllTextures(void);
 
+/* addr: 0x002ab2d0  size: 80 bytes */
+void GLI_fn_vUnallocTextureInChannel(unsigned char _ucChannel)
+{
+    int lTextureCounter;
+    int lTextureOffset;
+
+    lTextureCounter = 0;
+    lTextureOffset = 0;
+    do {
+        if (*(int*)((char*)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset) == _ucChannel) {
+            *(int*)((char*)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset) = 0xC0DE0005;
+            *(int*)((char*)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset) = 0;
+        }
+        lTextureCounter++;
+        lTextureOffset += 4;
+    } while (lTextureCounter < 0x190);
+}
+
 void GLI_fn_vUnallocAllTextures(void)
 {
     int lTextureCounter;
@@ -70,9 +88,4 @@ void GLI_vUnCompressExistantTexture(void)
         lTextureCounter++;
         lTextureOffset += 4;
     } while (lTextureCounter < 0x190);
-}
-
-void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel)
-{
-    GLI_gsCurrentMemoryChannel = ucCurrentChannel;
 }

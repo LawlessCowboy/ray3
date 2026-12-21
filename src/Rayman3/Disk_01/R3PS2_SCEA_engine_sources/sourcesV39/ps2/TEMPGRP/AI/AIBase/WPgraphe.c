@@ -125,6 +125,12 @@ int WPG_fn_lAddWayPoint(WP_tdstGraph_* _hGraph, WP_tdstWayPoint_* _hWayPoint, in
 void WPG_fn_vDestroy(WP_tdstGraph_* hGraph);
 void WPG_fn_vClearAllocMode(void);
 
+/* addr: 0x00200a80  size: 8 bytes */
+void WPG_fn_vSetAllocMode(void)
+{
+    GAM_fn_vPushAllocMode(2);
+}
+
 /* Not original source, needs cleaning up: the retail inlines these node-level
  * link queries (no out-of-line copies exist). */
 inline int WPG_fn_lGetNodeLinkCapabilities(WP_tdstGraphNode_* hSrcNode, WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability)
@@ -1025,21 +1031,4 @@ WP_tdstListOfArc_* WPG_fn_hGetArcList(WP_tdstGraphNode_* hSrcNode)
     }
 
     return NULL;
-}
-
-WP_tdstListOfArc_* WPARCLST_fn_hInit(void)
-{
-    WP_tdstListOfArc_* hList;
-
-    WPG_fn_vSetAllocMode();
-
-    hList = (WP_tdstListOfArc_*)HMU_fn_p_vMalloc(sizeof(WP_tdstListOfArc_), 1);
-
-    if (hList)
-    {
-        hList->m_hArc.hFirstElementDyn = NULL; hList->m_hArc.hLastElementDyn = NULL; hList->m_hArc.lNumberOfElementsDyn = 0;
-    }
-    WPG_fn_vClearAllocMode();
-
-    return hList;
 }

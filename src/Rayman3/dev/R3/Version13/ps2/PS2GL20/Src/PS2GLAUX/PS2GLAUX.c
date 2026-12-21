@@ -1055,6 +1055,22 @@ unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo);
 
 /* Signature completed from the same-TU declaration record (MWCC omits unreferenced parameters from definitions). */
 
+void PS2glViewport(int x, int y, int width, int height);
+void PS2glMatrixMode(unsigned int mode);
+void PS2glLoadIdentity(void);
+void PS2glOrtho(float left, float right, float bottom, float top, float zNear, float zFar);
+
+/* addr: 0x00186200  size: 140 bytes */
+void DefaultHandleReshape(int w, int h)
+{
+    PS2glViewport(0, 0, w, h);
+    PS2glMatrixMode(0x1701); /* GL_PROJECTION */
+    PS2glLoadIdentity();
+    PS2glOrtho(0.0f, (float)w, 0.0f, (float)h, -1.0f, 1.0f);
+    PS2glMatrixMode(0x1700); /* GL_MODELVIEW */
+    PS2glLoadIdentity();
+}
+
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 126–126 */
 void DefaultHandleExpose(int param0, int param1)
 {

@@ -11,12 +11,3 @@ ISI_tdstColor_ IPO_g_tdstBlack;
 extern char* IPO_g_a_szAdditionnalRLITables[10];
 extern unsigned char IPO_g_ucNumberOfRLITables;
 extern char IPO_g_cTransitionInProgress;
-
-void IPO_fn_vLevelDesinitRLITables(void)
-{
-    int i;
-
-    for (i = 0; i < IPO_g_ucNumberOfRLITables; i++) IPO_g_a_szAdditionnalRLITables[i] = NULL;
-    IPO_g_ucNumberOfRLITables = 0;
-    IPO_g_cTransitionInProgress = 0;
-}

@@ -188,6 +188,16 @@ extern void GLI_vDrawWorldQuadOpt(GLD_tdstViewportAttributes_* param0, float* x1
 #define MTH_SQRT_TO(_result, _value) \
     asm { sqrt.s _result, _value }
 
+void AGO2_MEM_Init(void);
+
+/* addr: 0x001ea150  size: 120 bytes */
+void AGO2_vReInit(void)
+{
+    g_ulNumberOfAgos2 = 0;
+    AGO2_MEM_Init();
+    { int i; float fAngle = 0.0f; for (i = 0; i < 512; i++) { AGO2_g_pfCosTable[i] = PS2_dl_cosf(fAngle); fAngle += 6.2831855f / 512.0f; } }
+}
+
 static inline float AGO2_xSqrNorm(float xX, float xY, float xZ)
 {
     float xSqr;

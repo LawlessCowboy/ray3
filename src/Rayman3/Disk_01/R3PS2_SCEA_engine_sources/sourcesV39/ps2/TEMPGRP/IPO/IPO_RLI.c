@@ -705,6 +705,16 @@ unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName);
 void IPO_fn_vReInitIPO(HIE_tdstSuperObject_* _hSO);
 void IPO_fn_vLevelReInitRLI(void);
 
+/* addr: 0x002f31d0  size: 156 bytes */
+void IPO_fn_vLevelDesinitRLITables(void)
+{
+    int i;
+
+    for (i = 0; i < IPO_g_ucNumberOfRLITables; i++) IPO_g_a_szAdditionnalRLITables[i] = NULL;
+    IPO_g_ucNumberOfRLITables = 0;
+    IPO_g_cTransitionInProgress = 0;
+}
+
 static inline float IPO_fn_fGetPreviousRatio(IPO_tdstInstanciatedPhysicalObject_* _hIPO)
 {
     if (IPO_g_cChangeMode == 2)
@@ -1218,9 +1228,4 @@ void IPO_fn_vSetRadiosityFromIndex(IPO_tdstInstanciatedPhysicalObject_* _hInstan
             }
         }
     }
-}
-
-PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
-{
-    return _hInstanciatedPhysicalObject->_hPhysicalObject;
 }

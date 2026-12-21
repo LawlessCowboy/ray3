@@ -315,11 +315,6 @@ float GLI_xFogNear;
 float GLI_xFogBlendNear;
 char GLI_cGlobalFogIsOn;
 
-/* Shared with Sectdraw.c: the retail ELF has a single local
- * bNotCreateDefaultMaterial, and Sectmir.c's code is linked directly after
- * Sectdraw.c's, consistent with Sectdraw.c including this file. */
-static int bNotCreateDefaultMaterial = 1;
-
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void SCT_fn_vInitMaterialForGoThrough(void);
@@ -336,6 +331,91 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdstViewportAttributes_* _hVpt, HIE_t
 void SCT_fn_vDoPreClippingForPortal(HIE_tdstSuperObject_* _hSector);
 void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror);
 
+
+#define MTH3D_M_vSetVectorElements(_d, _x, _y, _z) { (_d)->xX = (_x); (_d)->xY = (_y); (_d)->xZ = (_z); }
+#define MTH3D_M_vSubVector(_d, _a, _b) { (_d)->xX = (_a)->xX - (_b)->xX; (_d)->xY = (_a)->xY - (_b)->xY; (_d)->xZ = (_a)->xZ - (_b)->xZ; }
+#define MTH3D_M_vAddVector(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; }
+#define MTH3D_M_vMulScalarVector(_d, _s, _a) { (_d)->xX = (_s) * (_a)->xX; (_d)->xY = (_s) * (_a)->xY; (_d)->xZ = (_s) * (_a)->xZ; }
+#define MTH3D_M_xDotProductVector(_a, _b) MTH3D_M_xDotProduct((_a)->xX, (_b)->xX, (_a)->xY, (_b)->xY, (_a)->xZ, (_b)->xZ)
+inline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
+{
+    ((int*)_p_stTrans)[0] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; ((int*)_p_stTrans)[1] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; ((int*)_p_stTrans)[2] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
+}
+inline void MAT_M_vSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
+{
+    if (_hMatrix->eType == MAT_eTransform_Identity) _hMatrix->eType = MAT_eTransform_Translation;
+    *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX = ((int*)_p_stTrans)[0]; *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY = ((int*)_p_stTrans)[1]; *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ = ((int*)_p_stTrans)[2];
+    _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+void MAT_fn_vSetIdentity(MAT_tdstTransformation_* _hMatrix);
+void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSource);
+void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
+void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecI, MTH3D_tdstVector_* _p_stVecJ, MTH3D_tdstVector_* _p_stVecK);
+inline float MTH3D_M_xDotProduct(float _xAX, float _xBX, float _xAY, float _xBY, float _xAZ, float _xBZ)
+{
+    float _xResult;
+    asm { mula.s _xAX, _xBX }
+    asm { madda.s _xAY, _xBY }
+    asm { madd.s _xResult, _xAZ, _xBZ }
+    return _xResult;
+}
+
+#pragma push
+#pragma optimization_level 4
+/* addr: 0x0031c080  size: 652 bytes */
+void SCT_fn_vGetSymMatrixOfCameraInMirror(MAT_tdstTransformation_* hMatrixOfCamera, MAT_tdstTransformation_* hMatrixOfSymCamera, MTH3D_tdstVector_* pstGlobalPositionOfSymCamera, MTH3D_tdstVector_* pstGlobalNormalOfMirror, MTH3D_tdstVector_* pstGlobalPointOfMirror)
+{
+    MAT_tdstTransformation_ stGlobalMatrixOfCamera;
+    MAT_tdstTransformation_ stMulMatrixScale;
+    MAT_tdstTransformation_ stTempMatrixForMultiplication;
+    MTH3D_tdstVector_ stTransVector;
+    float xTemp;
+    MTH3D_tdstVector_ stTransVectorOfCamera;
+    MTH3D_tdstVector_ pstModuleAxes[3];
+    float a22;
+    float a33;
+    float a12;
+    float a13;
+    float a23;
+
+    /* Compute the global matrix of the camera */
+    MAT_fn_vSetIdentity(&stGlobalMatrixOfCamera);
+    MAT_fn_vInvert(&stGlobalMatrixOfCamera, hMatrixOfCamera);
+
+    /* Compute the symmetry matrix */
+    MAT_fn_vSetIdentity(&stMulMatrixScale);
+
+    a22 = 1.0f - 2.0f * (pstGlobalNormalOfMirror->xY * pstGlobalNormalOfMirror->xY);
+    a33 = 1.0f - 2.0f * (pstGlobalNormalOfMirror->xZ * pstGlobalNormalOfMirror->xZ);
+    a12 = -2.0f * (pstGlobalNormalOfMirror->xX * pstGlobalNormalOfMirror->xY);
+    a13 = -2.0f * (pstGlobalNormalOfMirror->xX * pstGlobalNormalOfMirror->xZ);
+    a23 = -2.0f * (pstGlobalNormalOfMirror->xY * pstGlobalNormalOfMirror->xZ);
+
+    MTH3D_M_vSetVectorElements(&pstModuleAxes[0], 1.0f - 2.0f * (pstGlobalNormalOfMirror->xX * pstGlobalNormalOfMirror->xX), a12, a13);
+    MTH3D_M_vSetVectorElements(&pstModuleAxes[1], a12, a22, a23);
+    MTH3D_M_vSetVectorElements(&pstModuleAxes[2], a13, a23, a33);
+
+    MAT_fn_vSetRotationVectors(&stMulMatrixScale, &pstModuleAxes[0], &pstModuleAxes[1], &pstModuleAxes[2]);
+
+    MAT_M_vGetTranslation(&stGlobalMatrixOfCamera, &stTransVectorOfCamera);
+    MTH3D_M_vSubVector(&stTransVector, &stTransVectorOfCamera, pstGlobalPointOfMirror);
+
+    xTemp = -2.0f * MTH3D_M_xDotProductVector(&stTransVector, pstGlobalNormalOfMirror);
+
+    MTH3D_M_vMulScalarVector(&stTransVector, xTemp, pstGlobalNormalOfMirror);
+
+    MTH3D_M_vAddVector(&stTransVector, &stTransVector, &stTransVectorOfCamera);
+
+    stTempMatrixForMultiplication = stGlobalMatrixOfCamera;
+    MAT_fn_vCompose(&stGlobalMatrixOfCamera, &stMulMatrixScale, &stTempMatrixForMultiplication);
+
+    MAT_M_vSetTranslation(&stGlobalMatrixOfCamera, &stTransVector);
+    *(int*)&pstGlobalPositionOfSymCamera->xX = ((int*)&stTransVector)[0]; *(int*)&pstGlobalPositionOfSymCamera->xY = ((int*)&stTransVector)[1]; *(int*)&pstGlobalPositionOfSymCamera->xZ = ((int*)&stTransVector)[2];
+
+    MAT_fn_vSetIdentity(hMatrixOfSymCamera);
+    MAT_fn_vInvert(hMatrixOfSymCamera, &stGlobalMatrixOfCamera);
+}
+#pragma pop
 
 void SCT_fn_vFindAllMirrorsInVisibleSector(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, HIE_tdstSuperObject_** p_hHandleOfMirror, GEO_tdstGeometricObject_** p_hHandleOfGometricMirror, HIE_tdstSuperObject_** p_hSectorOfMirror, short* p_shNbOfMirrors)
 {
@@ -1021,9 +1101,4 @@ void SCT_fn_vInitMirrorFlagForAllSectors(HIE_tdstSuperObject_* _hStaticRoot)
             }
         }
     }
-}
-
-void SCT_fn_vInitMaterialForGoThrough(void)
-{
-    bNotCreateDefaultMaterial = 1;
 }

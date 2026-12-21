@@ -46,6 +46,16 @@ void GLI_fn_vTimerPS2Counter(unsigned int* pCount);
 void GLI_fn_vDoCompleteFadeOut(void);
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
 
+/* addr: 0x002a8560  size: 68 bytes */
+void GLI_fn_vSetBrightness(int _lValue)
+{
+    if (_lValue < 0)
+        _lValue = 0;
+    else if (_lValue >= 100)
+        _lValue = 100;
+    GLI_g_xBrightness = (float)_lValue / 100.0f;
+}
+
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame)
 {
     GLI_g_ulFadeNumberOfFrameIn = ulNumberOfFrame;
@@ -57,11 +67,4 @@ void GLI_fn_vDoCompleteFadeOut(void)
     float fSpeed = 0.1f;
     GLI_g_CompleteFadeDirection = -fSpeed;
     GLI_g_CompleteFadeCurrentValue = 1.0f - GLI_g_CompleteFadeDirection;
-}
-
-void GLI_fn_vTimerPS2Counter(unsigned int* pCount)
-{
-    register unsigned int counter;
-    asm { mfc0 counter, $9 }
-    *pCount = counter;
 }

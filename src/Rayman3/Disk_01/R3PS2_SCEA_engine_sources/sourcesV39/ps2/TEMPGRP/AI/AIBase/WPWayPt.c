@@ -58,6 +58,13 @@ float fn_xGetDistanceWaypointMin(void);
 void fn_vSetDistanceWaypointMax(float xDistWP);
 void fn_vSetDistanceWaypointMin(float xDistWP);
 
+/* addr: 0x00200c10  size: 12 bytes */
+void fn_vInitDistanceWaypoint(void)
+{
+    g_DistanceWaypointMin = 0.0f;
+    g_DistanceWaypointMax = 0.0f;
+}
+
 /* MatSp.h inline: the VU0 macro-mode instructions have no C form. */
 inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
 {
@@ -144,9 +151,4 @@ void WP_fnv_WayPoint_ComputeLocation(WP_tdstWayPoint_* _hWayPoint, MTH3D_tdstVec
     }
     else
         *_p_stVertex = _hWayPoint->m_stVertex;
-}
-
-void WPG_fn_vSetAllocMode(void)
-{
-    GAM_fn_vPushAllocMode(2);
 }

@@ -60,27 +60,15 @@ GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, short xN
 void GLI_fn_vDrawMirror(void);
 void GLI_DRV_xSendListToViewport(void);
 
+/* addr: 0x002a5090  size: 8 bytes */
+void GLI_DRV_xClearViewingList(void)
+{
+}
+
 void GLI_DRV_xSendListToViewport(void)
 {
 }
 
 void GLI_fn_vDrawMirror(void)
 {
-}
-
-GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, short xNbElements)
-{
-    GEO_tdstGeometricObject_* p_stObjectToCreate;
-
-    p_stObjectToCreate = (GEO_tdstGeometricObject_*)HMU_fn_p_vMalloc(sizeof(GEO_tdstGeometricObject_), 1);
-    p_stObjectToCreate->xNbElements = xNbElements;
-    p_stObjectToCreate->xNbPoints = xNbPoints;
-    p_stObjectToCreate->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 1);
-    p_stObjectToCreate->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 1);
-    p_stObjectToCreate->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 1);
-    memset(p_stObjectToCreate->d_stListOfPoints, 0, xNbPoints * sizeof(MTH3D_tdstVector_));
-    p_stObjectToCreate->d_stListOfPointsNormals = NULL;
-    p_stObjectToCreate->d_dfVertexTransparency = 0;
-    p_stObjectToCreate->d_stListOfEdges = NULL;
-    return p_stObjectToCreate;
 }

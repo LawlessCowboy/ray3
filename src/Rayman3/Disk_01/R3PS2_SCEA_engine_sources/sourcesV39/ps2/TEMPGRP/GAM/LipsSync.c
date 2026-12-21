@@ -834,6 +834,47 @@ void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation
 #pragma pop
 
 #pragma optimization_level 4
+void SND_fn_vResetLastMarker(void);
+
+/* addr: 0x002653e0  size: 204 bytes */
+int fn_bGetVectorFromPhonem(MTH3D_tdstVector_* p_stVector, char cPhonem, tdstFamilyList_* p_stFamily)
+{
+    unsigned int i;
+    char* pc;
+    int iIndex;
+    /* Matching idiom for the unfolded member offset (byte/char* base plus offset, dead scaled-index
+       assignment); found by scanning matched functions. Not original source and needs cleaning up. */
+
+    for (i = 0; i < p_stFamily->ulNumberLipSynchValues; i++)
+    {
+        if (p_stFamily->ax_stLipsSynchValues[i].cCode == cPhonem)
+        {
+            pc = (char*)p_stFamily->ax_stLipsSynchValues;
+            pc = pc + 4;
+            p_stVector->xX = ((float*)pc)[iIndex = i * 4];
+            pc = (char*)p_stFamily->ax_stLipsSynchValues;
+            pc = pc + 8;
+            p_stVector->xY = ((float*)pc)[iIndex = i * 4];
+            pc = (char*)p_stFamily->ax_stLipsSynchValues;
+            pc = pc + 12;
+            p_stVector->xZ = ((float*)pc)[iIndex = i * 4];
+            return 1;
+        }
+    }
+
+    p_stVector->xX = 1.0f;
+    p_stVector->xY = 1.0f;
+    p_stVector->xZ = 1.0f;
+
+    if (cPhonem == 0x32)
+    {
+        SND_fn_vResetLastMarker();
+        return 0;
+    }
+
+    return 1;
+}
+
 void fn_vPlayNewLipsSynchro(tdstAChannel_* p_stChannel, tdstFamilyList_* p_stFamily)
 {
     int bNoEnd;
@@ -880,48 +921,3 @@ void fn_vPlayNewLipsSynchro(tdstAChannel_* p_stChannel, tdstFamilyList_* p_stFam
     }
 }
 #pragma optimization_level reset
-
-void fn_vAnalyse3DOSSpecialInputActions(void)
-{
-    HIE_tdstSuperObject_* hCamera;
-    unsigned char bDoIt;
-
-    bDoIt = IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hScreenSnapShot) == 1;
-    if (bDoIt)
-    {
-        fn_vSaveEngineClock();
-        fn_vLoadEngineClock();
-    }
-
-    if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hDebugCamera) == 1 && g_stEngineStructure.h_DbgCamCharacter)
-    {
-        if (g_ucDebugCamera && !g_ucControlFrom2ndViewport)
-        {
-            g_ucControlFrom2ndViewport = 1;
-            g_stEngineStructure.h_StdCamCaracter = g_stEngineStructure.h_DbgCamCharacter;
-        }
-        else if (++g_ucDebugCamera < g_stEngineStructure.lNumberOfCameras)
-        {
-            g_ucControlFrom2ndViewport = 0;
-            hCamera = fn_hGetDebugCamera(g_ucDebugCamera);
-            if (hCamera)
-            {
-                CAM_fn_vAssignCameraToAViewport(0, hCamera);
-                if (g_ucDebugCamera == 1)
-                {
-                    CAM_fn_vAssignCameraToAViewport(1, g_stEngineStructure.h_StdCamCaracter);
-                    g_stEngineStructure.h_DbgCamCharacter = g_stEngineStructure.h_StdCamCaracter;
-                }
-                g_stEngineStructure.h_StdCamCaracter = fn_hGetDebugCamera(g_ucDebugCamera);
-            }
-            else
-                g_ucDebugCamera = 0;
-        }
-        else
-        {
-            g_stEngineStructure.h_StdCamCaracter = g_stEngineStructure.h_DbgCamCharacter;
-            CAM_fn_vAssignCameraToAViewport(0, g_stEngineStructure.h_StdCamCaracter);
-            g_ucDebugCamera = 0;
-        }
-    }
-}

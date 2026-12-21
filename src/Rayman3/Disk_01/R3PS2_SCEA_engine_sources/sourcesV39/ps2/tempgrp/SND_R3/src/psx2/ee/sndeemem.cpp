@@ -18,6 +18,14 @@ extern "C" int usnd_memcmp(void* pvDest, void* pvSrc, unsigned int uiSize);
 extern "C" void usnd_memcpy(void* pvDest, void* pvSrc, unsigned int uiSize);
 extern "C" void usnd_free(void* pv);
 
+extern "C" void HMU_fn_pvSndMalloc(unsigned int u32Size);
+
+/* addr: 0x0018af90  size: 8 bytes */
+void usnd_malloc(unsigned int uiSize)
+{
+    return HMU_fn_pvSndMalloc(uiSize);
+}
+
 extern "C" void usnd_free(void* pv)
 {
     HMU_fn_vSndFree(&pv);

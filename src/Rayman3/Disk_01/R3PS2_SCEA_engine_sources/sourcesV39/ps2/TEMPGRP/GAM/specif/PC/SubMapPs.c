@@ -10,8 +10,3 @@
 extern unsigned char GAM_g_ucNbMovedOnes;
 
 int gs_hFirstSubMapPosition;
-
-void GAM_fn_vInitTableOfMovedOnes(void)
-{
-    GAM_g_ucNbMovedOnes = 0;
-}

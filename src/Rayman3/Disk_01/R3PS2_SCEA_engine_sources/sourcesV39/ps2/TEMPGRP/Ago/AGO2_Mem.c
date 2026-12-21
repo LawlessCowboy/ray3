@@ -298,14 +298,3 @@ void AGO2_MEM_FreeFromHandle(unsigned int Handle)
     }
     g_AGO2_MEM_NbOfAllocatedBlocs--;
 }
-
-void AGO_GetMainCharacterPosition(MTH3D_tdstVector_* pPos)
-{
-    MTH4D_tdstMatrix_* pMat;
-    HIE_tdstSuperObject_* hMainCharacterObjet;
-    hMainCharacterObjet = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
-    pMat = hMainCharacterObjet->hGlobalMatrix;
-    pPos->xX = pMat->stPos.xX;
-    pPos->xY = pMat->stPos.xY;
-    pPos->xZ = pMat->stPos.xZ;
-}

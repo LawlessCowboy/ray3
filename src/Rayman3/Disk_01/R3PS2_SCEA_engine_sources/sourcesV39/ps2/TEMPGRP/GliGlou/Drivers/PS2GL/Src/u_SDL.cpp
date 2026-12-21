@@ -2442,6 +2442,21 @@ extern "C" void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stP
 extern "C" void PS2glDeleteLists(unsigned int list, int range);
 
 
+extern "C" void GLI_vInitDelayedFrees(void);
+
+/* addr: 0x002cc110  size: 116 bytes */
+void GLI_vInitDelayedFrees(void)
+{
+    unsigned int i;
+    DelayedFreesInit = 1;
+    for (i = 0; i < 2000; i++)
+    {
+
+        GLI_g_DelayedFrees[i].Pointer = 0;
+        GLI_g_DelayedFrees[i].DisplayList = 0;
+    }
+}
+
 void MyglDeleteLists(unsigned int DisplayList)
 {
     unsigned int i;

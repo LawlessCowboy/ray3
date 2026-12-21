@@ -43,6 +43,31 @@ extern "C" void sceVu0InversMatrix(float (*dest)[4], float (*src)[4]);
 extern "C" void sceVu0MulMatrix(float (*dest)[4], float (*left)[4], float (*right)[4]);
 int InterpolateMatrixAndTest(float* pDest, float* pSrc);
 
+extern "C" float GLI_g_SDL_pNonInterpolatedCameraMatrix[4][4];
+extern "C" float GLI_g_SDL_pNonInterpolatedCameraMatrixMirror[4][4];
+extern "C" float GLI_g_PreviousCameraMatrix[4][4];
+extern "C" float GLI_g_PreviousCameraMatrixMirror[4][4];
+inline void PS2_M_vCopyMatrix(float (*_src)[4], float (*_dst)[4])
+{
+    asm {
+        lqc2 vf1, 0x0(_src)
+        lqc2 vf2, 0x10(_src)
+        lqc2 vf3, 0x20(_src)
+        lqc2 vf4, 0x30(_src)
+        sqc2 vf1, 0x0(_dst)
+        sqc2 vf2, 0x10(_dst)
+        sqc2 vf3, 0x20(_dst)
+        sqc2 vf4, 0x30(_dst)
+    }
+}
+
+/* addr: 0x002d8500  size: 100 bytes */
+void GLI_vSaveCameraMatrix(void)
+{
+    PS2_M_vCopyMatrix(GLI_g_SDL_pNonInterpolatedCameraMatrix, GLI_g_PreviousCameraMatrix);
+    PS2_M_vCopyMatrix(GLI_g_SDL_pNonInterpolatedCameraMatrixMirror, GLI_g_PreviousCameraMatrixMirror);
+}
+
 /* VU0 macro-mode matrix copy (lqc2/sqc2 are not emitted by MWCC from C). */
 inline void PS2_M_vCopyMatrix(float (*_src)[4][4], float (*_dst)[4][4])
 {

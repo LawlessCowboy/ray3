@@ -142,6 +142,52 @@ unsigned char (*fn_p_fn_pGetDsgVarGetFunctionPtr(tdeDsgVarTypeId_ eDsgVarTypeId)
 
 unsigned char (*fn_p_fn_pGetDsgVarGetFunctionPtr(tdeDsgVarTypeId_ eDsgVarTypeId))(void*, unsigned char, tdstGetSetParam_*);
 
+/* addr: 0x001fc170  size: 288 bytes */
+unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt)
+{
+    switch (eDsgVarTypeId) {
+    case eDsgVarType_Caps: return 4;
+    case eDsgVarType_Graph: return 4;
+    case eDsgVarType_Boolean: return 1;
+    case eDsgVarType__128To127: return 1;
+    case eDsgVarType_0To255: return 1;
+    case eDsgVarType__32768To32767: return 2;
+    case eDsgVarType_0To65535: return 2;
+    case eDsgVarType_Integer: return 4;
+    case eDsgVarType_PositiveInteger: return 4;
+    case eDsgVarType_Float: return 4;
+    case eDsgVarType_WayPoint: return 4;
+    case eDsgVarType_Perso: return 4;
+    case eDsgVarType_Input: return 4;
+    case eDsgVarType_SoundEvent: return 4;
+    case eDsgVarType_Light: return 4;
+    case eDsgVarType_SuperObject: return 4;
+    case eDsgVarType_SOLinks: return 4;
+    case eDsgVarType_Text: return 4;
+    case eDsgVarType_List: return 8;
+    case eDsgVarType_Vector: return 12;
+    case eDsgVarType_Action: return 4;
+    case eDsgVarType_Comport: return 4;
+    case eDsgVarType_GameMaterial: return 4;
+    case eDsgVarType_VisualMaterial: return 4;
+    case eDsgVarType_VectorArray:
+        return (unsigned int)ucNbElt * 12 + 8;
+    case eDsgVarType_IntegerArray:
+    case eDsgVarType_FloatArray:
+    case eDsgVarType_PersoArray:
+    case eDsgVarType_WayPointArray:
+    case eDsgVarType_GraphArray:
+    case eDsgVarType_TextArray:
+    case eDsgVarType_SuperObjectArray:
+    case eDsgVarType_SOLinksArray:
+    case eDsgVarType_SoundEventArray:
+    case eDsgVarType_VisualMatArray:
+        return ((unsigned int)ucNbElt - 1) * 4 + 12;
+    default:
+        return 0;
+    }
+}
+
 unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, void* param0, tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = *(float*)pMyVarAddr;
@@ -587,8 +633,4 @@ unsigned char fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex, AI_tdstM
     unsigned char (*p_fn_ucSetDsgVar)(void*, unsigned char, tdstGetSetParam_*);
     p_fn_ucSetDsgVar = fn_p_fn_pGetDsgVarSetFunctionPtr(DSG_VAR_INFO_FIELD(p_stPerso, ucId, eDsgVarTypeId, tdeDsgVarTypeId_));
     return p_fn_ucSetDsgVar((void*)(p_stPerso->p_stDsgMem->p_cDsgMemBuffer + DSG_VAR_INFO_FIELD(p_stPerso, ucId, ulOffsetInDsgMem, unsigned int)), ucIndex, p_stGetSetParam);
-}
-
-void fn_vTestUnusedComport(void)
-{
 }

@@ -2665,8 +2665,3 @@ void AE_CopyBackBufferOnScreen(void)
     AE_CopyScreen();
     AE_End();
 }
-
-void plyPS2glAccum(anon_29* param0)
-{
-    impPS2glAccum(*(unsigned int*)param0, ((float*)param0)[1]);
-}

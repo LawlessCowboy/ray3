@@ -9,11 +9,12 @@
 unsigned char fn_bLoadPlayerSaveGameAfterLoadLevel(void);
 void GAM_fn_vReadUbiIniFileForGame(void);
 
-void GAM_fn_vReadUbiIniFileForGame(void)
+/* addr: 0x00280f00  size: 8 bytes */
+void GAM_fn_vWriteStringInUbiIniFile(void)
 {
+    /* TODO: decompile from asm/... */
 }
 
-unsigned char fn_bLoadPlayerSaveGameAfterLoadLevel(void)
+void GAM_fn_vReadUbiIniFileForGame(void)
 {
-    return 0;
 }

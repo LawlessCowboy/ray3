@@ -3649,13 +3649,3 @@ tdstState_* fn_hMergeAnimForInterpolation(tdstAnim3d_* p_stPreviousAnim, unsigne
 
     return h_Result;
 }
-
-void ANI_fn_vFreeze(HIE_tdstSuperObject_* hSuperObjPerso)
-{
-    tdst3dData_* h_Current3dData;
-
-    h_Current3dData = hSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData;
-    if (h_Current3dData->ucFrameRate != 0) {
-        fn_v3dDataSetFrameRate(h_Current3dData, 0);
-    }
-}

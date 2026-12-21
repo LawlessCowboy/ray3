@@ -889,9 +889,3 @@ unsigned char fn_ucFrozenWait(HIE_tdstSuperObject_* p_SuperObjPerso)
 
     return lReturn;
 }
-
-void fn_vInitDistanceWaypoint(void)
-{
-    g_DistanceWaypointMin = 0.0f;
-    g_DistanceWaypointMax = 0.0f;
-}

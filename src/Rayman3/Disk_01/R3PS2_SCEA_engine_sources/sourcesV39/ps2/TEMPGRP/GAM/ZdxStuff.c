@@ -95,6 +95,55 @@ void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdst
 void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
 float cosf(float _xValue);
 float sinf(float _xValue);
+typedef struct tdstZdxIndexList_ tdstZdxIndexList_;
+typedef struct tdstZdxList_ tdstZdxList_;
+typedef struct tdstZoneSetList_ tdstZoneSetList_;
+unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, tdstCollSet_* _hCollSet, short _wIndex);
+tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdstSuperObject_* hSuperObj);
+tdstZoneSetList_* fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType, tdstCollSet_* _hCollSet);
+
+/* addr: 0x0026ced0  size: 308 bytes */
+COL_tdstCollideObject_* fn_hIsThisZoneActive(HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType, unsigned char _ucZoneNumber)
+{
+    unsigned char ePrivileged;
+    tdstZoneSetList_* hZoneSet;
+    tdstZdxList_* p_stZdxList;
+    tdstZdxIndexList_* param0;
+    int iIndex;
+    int iMax;
+
+    if (_hCharacter->hLinkedObject.p_stCharacter->h_CollSet)
+        ePrivileged = CS_fn_eGetPrivilegedActivationZone(_ucZoneType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet, _ucZoneNumber);
+    else
+        ePrivileged = 3;
+    if (ePrivileged == 1)
+    {
+        p_stZdxList = CS_fn_hGetZdxList(_ucZoneType, _hCharacter);
+        return p_stZdxList->hGeoZdxList.hFirstElementOpt[_ucZoneNumber].hGeoObj;
+    }
+    else if (ePrivileged == 0)
+    {
+        hZoneSet = _hCharacter->hLinkedObject.p_stCharacter->h_CollSet ? fn_hGetCurrentZoneSetOfType(_ucZoneType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet) : NULL;
+        if (hZoneSet)
+        {
+            param0 = hZoneSet->hZdxIndexList.hFirstElementOpt;
+            iIndex = 0;
+            iMax = hZoneSet->hZdxIndexList.lNumberOfElementsOpt;
+            while (iIndex < iMax && _ucZoneNumber > param0->uwZdxIndex)
+            {
+                param0++;
+                iIndex++;
+            }
+            if (iIndex < iMax && _ucZoneNumber == param0->uwZdxIndex)
+            {
+                p_stZdxList = CS_fn_hGetZdxList(_ucZoneType, _hCharacter);
+                return p_stZdxList->hGeoZdxList.hFirstElementOpt[_ucZoneNumber].hGeoObj;
+            }
+        }
+    }
+    return NULL;
+}
+
 /* R5900 absolute value: MWCC never emits abs.s from plain C. */
 inline float MTH_xAbs(float _xValue)
 {
@@ -1103,26 +1152,3 @@ int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, HIE_tdstSuperObject
     return hZdxList ? hZdxList->hGeoZdxList.lNumberOfElementsOpt : 0;
 }
 #pragma auto_inline reset
-
-void fn_vTurnMatrixX(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
-{
-    float xSin;
-    float xCos;
-    MTH3D_tdstVector_ I;
-    MTH3D_tdstVector_ J;
-    MTH3D_tdstVector_ K;
-    MAT_tdstTransformation_ TmpMatrix;
-
-    MAT_fn_vSetIdentity(&TmpMatrix);
-    xCos = cosf(_xAngle);
-    xSin = sinf(_xAngle);
-    if (MTH_xAbs(xCos) < 0.0001f)
-        xCos = 0.0f;
-    if (MTH_xAbs(xSin) < 0.0001f)
-        xSin = 0.0f;
-    I.xX = 1.0f; I.xY = 0.0f; I.xZ = 0.0f;
-    J.xX = 0.0f; J.xY = xCos; J.xZ = xSin;
-    K.xX = 0.0f; K.xY = -xSin; K.xZ = xCos;
-    MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
-    MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
-}

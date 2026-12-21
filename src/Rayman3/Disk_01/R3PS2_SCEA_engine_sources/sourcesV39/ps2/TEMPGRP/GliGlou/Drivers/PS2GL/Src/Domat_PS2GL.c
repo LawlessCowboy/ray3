@@ -21,6 +21,12 @@ int GLI_DRV_bBeginScene(void);
 void GLI_fn_vInitRenderParameters(void);
 void GLI_DRV_vAddBlackPolygon(void);
 
+/* addr: 0x002a50f0  size: 8 bytes */
+void GLI_DRV_vNoBlackPolygon(void)
+{
+    g_lNumberOfBlackTriangles = 0;
+}
+
 void GLI_DRV_vAddBlackPolygon(void)
 {
 }
@@ -43,8 +49,4 @@ int GLI_DRV_bBeginScene(void)
 int GLI_DRV_bEndScene(void)
 {
     return 1;
-}
-
-void GLI_DRV_xClearViewingList(void)
-{
 }

@@ -6692,27 +6692,3 @@ void AGO3_LinkChainComputing::DesInit(void)
     m_hHandle = 0;
     ((AGO3_Part*)this)->m_Finished = 1;
 }
-
-void Toby_DestroyAll(void)
-{
-    unsigned int i;
-
-    if (Toby_g_Container)
-    {
-        for (i = 0; i < 5; i++)
-        {
-            if (((_Toby_*)Toby_g_Container)[i].pSegments)
-            {
-                HMU_fn_vFree((void**)&((_Toby_*)Toby_g_Container)[i].pSegments, 1);
-                ((_Toby_*)Toby_g_Container)[i].NbAllocatedSegments = 0;
-                ((_Toby_*)Toby_g_Container)[i].NbActualSegments = 0;
-                ((_Toby_*)Toby_g_Container)[i].fTransparency = 0;
-                ((_Toby_*)Toby_g_Container)[i].pSegments = 0;
-            }
-        }
-        HMU_fn_vFree((void**)&Toby_g_Container, 1);
-    }
-    Toby_g_Container = 0;
-    AGO_g_TobyMaterial = 0;
-    bIsInitAllDone = 0;
-}

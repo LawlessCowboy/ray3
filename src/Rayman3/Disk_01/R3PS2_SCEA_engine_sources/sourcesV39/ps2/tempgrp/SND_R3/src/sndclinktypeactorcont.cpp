@@ -601,6 +601,12 @@ struct CSoundSemaphoreInfo {
     int ms32HandleId; /* +0x8 */
 };
 
+/* addr: 0x001cca20  size: 8 bytes */
+int fn_s32GhostObjectCoordinate__Fi(void)
+{
+    return 0;
+}
+
 /* The retail object of this unit holds an out-of-line copy of the
  * usnd::stree::_BuyNode template member for the CSoundSemaphoreInfo
  * container (the container itself is owned by sndcsoundsemaphore.cpp).

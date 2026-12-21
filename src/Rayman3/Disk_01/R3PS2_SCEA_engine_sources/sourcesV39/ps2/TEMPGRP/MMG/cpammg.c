@@ -105,6 +105,12 @@ unsigned long long* fn_p_vDynAlloc(unsigned int ulSize);
  * fn_p_vStaAlloc (retail emits no out-of-line copy). */
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 215–441 */
 
+/* addr: 0x00314ee0  size: 8 bytes */
+void Mmg_fn_cCheckAlignmentValidity(void)
+{
+    /* TODO: decompile from asm/... */
+}
+
 inline char Mmg_fn_b_cIsItEqualToOverflowCheckKey(char* p_cTarget)
 {
     char* p_cScan;

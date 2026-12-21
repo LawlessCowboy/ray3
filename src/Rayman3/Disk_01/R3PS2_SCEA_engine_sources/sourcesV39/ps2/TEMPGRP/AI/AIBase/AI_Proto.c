@@ -82,6 +82,11 @@ AI_tdstMind_* fn_pstAllocMind(void);
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 1539–1668 */
 tdstActionTable_* fn_p_stSimulateAllocActionTable(char** p_ptr, unsigned char ucActionTableNbEntry);
 
+/* addr: 0x001fb810  size: 8 bytes */
+void fn_vTestUnusedComport(void)
+{
+}
+
 /* Not original source, needs cleaning up: the retail has no out-of-line copy
  * of these simulated allocations; each is one source line in its caller, so
  * they were macros or inline functions. */
@@ -509,33 +514,4 @@ void fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind_* p_stMindSrc, AI_tds
         else
             memcpy((char*)p_stDsgMem->p_cDsgMemBuffer, (char*)p_stDsgMem->p_cDsgMemBufferInit, p_stMindDst->p_stAIModel->p_stDsgVar->ulSize);
     }
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 32–52 */
-unsigned char fn_ucIsRuleInActionTable(tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule)
-{
-    /* The debug local list is (p_stEntry, ucCurrentEntry, ucNbEntries); the retail
-     * register allocation (ucNbEntries in a2, p_stEntry in a3) needs the reverse
-     * declaration order. */
-    unsigned char ucNbEntries;
-    unsigned char ucCurrentEntry;
-    tdstActionTableEntry_* p_stEntry;
-
-    ucNbEntries = p_stIntelligence->p_stActionTable->ucNbEntries;
-    /* 'x ? 1 : 0' is what produces the retail's li v0,1 / movz v0,zero,v1 pair. */
-    if (p_stIntelligence->p_stActionTable->ucNbEntriesUsed ? 1 : 0)
-    {
-        p_stEntry = p_stIntelligence->p_stActionTable->p_stEntry;
-        for (ucCurrentEntry = 0; ucCurrentEntry < ucNbEntries; ucCurrentEntry++, p_stEntry++)
-        {
-            if (p_stEntry->bUsed)
-            {
-                if (p_stEntry->ucNumRule == ucNumRule)
-                {
-                    return ucCurrentEntry;
-                }
-            }
-        }
-    }
-    return ucNbEntries;
 }

@@ -1186,6 +1186,14 @@ void PS2glInternalSetScreenCalebration(unsigned int target, unsigned int uiNewVa
 void TR_Report(void);
 void GLI_vManageStuffForRasters(void);
 
+/* addr: 0x002a8510  size: 12 bytes */
+void GLI_fn_vTimerPS2Counter(unsigned int* pCount)
+{
+    register unsigned int counter;
+    asm { mfc0 counter, $9 }
+    *pCount = counter;
+}
+
 /* mfc0 (COP0 Count) has no C form under MWCC; only that instruction is asm. */
 static inline unsigned int TR_ulGetCount(void)
 {
@@ -2161,9 +2169,4 @@ void GLI_vRestoreVideoModeAfterVideos(void)
         break;
     }
     g_ResChangeVideo = 0;
-}
-
-void GLI_DRV_vNoBlackPolygon(void)
-{
-    g_lNumberOfBlackTriangles = 0;
 }

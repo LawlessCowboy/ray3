@@ -1074,6 +1074,11 @@ void GLI_vProgressCallBack(unsigned int NbBytesReadThisTime);
 
 extern _GL_BUFFERINFO g_stBufferInfo;
 
+/* addr: 0x002b6d90  size: 8 bytes */
+void GLI_vDisplayLogo(void)
+{
+}
+
 static inline void PS2glDisable(unsigned int cap)
 {
     switch (cap)
@@ -2234,11 +2239,4 @@ void GLIPS2_vDisplayFirstLoadingBar(float Percent)
 
     PS2glFinish();
     PS2auxSwapBuffers();
-}
-
-float FRR(float a, float b)
-{
-    float r;
-
-    return a + (b - a) * (r = (float)rand() / 2147483648.0f);
 }

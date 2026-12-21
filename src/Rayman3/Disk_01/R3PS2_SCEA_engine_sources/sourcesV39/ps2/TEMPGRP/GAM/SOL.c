@@ -129,6 +129,12 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
 #define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
+/* addr: 0x00282aa0  size: 8 bytes */
+void GAM_fn_vInitTableOfMovedOnes(void)
+{
+    GAM_g_ucNbMovedOnes = 0;
+}
+
 inline void MAT_M_vCopyMatrix(MAT_tdstTransformation_* _hDst, MAT_tdstTransformation_* _hSrc)
 {
     *_hDst = *_hSrc;
@@ -693,9 +699,4 @@ void fn_vReinitSOL(tdstSuperObjectLinks_* _hSOL)
 {
     fn_vReinitSOLTranslation(_hSOL);
     fn_vReinitSOLRotation(_hSOL);
-}
-
-void GAM_fn_vWriteStringInUbiIniFile(void)
-{
-    /* TODO: decompile from asm/... */
 }

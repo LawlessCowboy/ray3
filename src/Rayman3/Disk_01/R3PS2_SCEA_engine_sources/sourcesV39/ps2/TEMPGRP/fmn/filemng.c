@@ -68,10 +68,3 @@ char* FMN_SCE_AddBaseDirectory(char* buffer)
     strcpy(s_szFileName, buffer);
     return s_szFileName;
 }
-
-void FIL_fn_vFirstInit(void)
-{
-    if (g_ucFILModuleId == 255)
-        g_ucFILModuleId = Erm_fn_ucInitErrMsg(g_ucFILModuleId);
-    g_stInternalGeneral.ucDisplayInformation = 255;
-}

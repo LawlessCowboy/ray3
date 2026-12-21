@@ -64,6 +64,29 @@ extern void fn_vSetActionParamStateValue(unsigned char, HIE_tdstSuperObject_*, t
 extern int toupper(int);
 extern size_t strlen(const char*);
 
+/* addr: 0x001fa4d0  size: 104 bytes */
+void fn_vSetActionParamxValue(unsigned char ucN, HIE_tdstSuperObject_* p_SuperObjPerso, float xValue)
+{
+    unsigned char* p;
+    unsigned char* base;
+    unsigned char* array;
+    unsigned int stride;
+
+    p = *(unsigned char**)((char*)p_SuperObjPerso + 4);
+    p = *(unsigned char**)(p + 0xc);
+    p = *(unsigned char**)p;
+    if (*(unsigned char*)(p + 0x10) != 0)
+        p = *(unsigned char**)(p + 4);
+    else
+        p = *(unsigned char**)(p + 8);
+    base = *(unsigned char**)(p + 0x10);
+    stride = (unsigned int)*(unsigned char*)(base + 6);
+    array = *(unsigned char**)base;
+    ucN &= 0xff;
+    p = array + stride * 104 + (unsigned int)ucN * 12;
+    *(float*)p = xValue;
+}
+
 inline int MTH_M_xRealToLong(float xValue)
 {
     int lResult;

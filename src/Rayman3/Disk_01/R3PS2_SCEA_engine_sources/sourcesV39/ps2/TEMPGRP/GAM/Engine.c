@@ -133,6 +133,11 @@ void fn_vClearPlayanimTempGeometricObjects(void);
 void DEMO_fn_vCloseFirstInit(void);
 void fn_vBbFrameManagement(void);
 
+/* addr: 0x0025f630  size: 8 bytes */
+void fn_vEmptyFunction2(void)
+{
+}
+
 /* The target writes COP0 register 24 (mtc0 $zero, $24); C cannot express it.
  * Spelled with the R5900 alias mtbpc, MWCC schedules it like retail did
  * (including into branch delay slots). */
@@ -378,8 +383,4 @@ void fn_vOneTrame(void)
             ENG_vClearCop0Register24();
         }
     }
-}
-
-void fn_vInitWaterStreakEffect(void)
-{
 }

@@ -147,6 +147,34 @@ extern float GLI_g_fCurrentCameraRatio;
 extern float GLI_g_fCurrentCameraxAngle;
 extern char g_cSinusEffectState;
 
+void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
+
+/* addr: 0x002b2260  size: 224 bytes */
+void GLI_xCreateCamera(GLI_tdstCamera_** h_stCam, int lCameraMode)
+{
+    *h_stCam = (GLI_tdstCamera_*)HMU_fn_p_vMalloc(0x100, 0);
+    if (*h_stCam != NULL)
+    {
+        (*h_stCam)->lCameraMode = lCameraMode;
+        switch ((*h_stCam)->lCameraMode)
+        {
+        case 100:
+        case 101:
+            (*h_stCam)->xAlphaX = 1.0f;
+            (*h_stCam)->xAlphaY = 1.0f;
+            break;
+        case 102:
+        case 103:
+            (*h_stCam)->xAlphaX = 0.7853982f;
+            (*h_stCam)->xAlphaY = 0.7853982f;
+            break;
+        }
+        (*h_stCam)->xNear = 0.25f;
+        (*h_stCam)->xFar = 10000.0f;
+        (*h_stCam)->xRatio = (*h_stCam)->xAlphaY / (*h_stCam)->xAlphaX;
+    }
+}
+
 /* R5900 min.s/max.s; MWCC compiles the C comparison as compare-and-branch. */
 inline float MTH_M_xMin(float _xA, float _xB)
 {

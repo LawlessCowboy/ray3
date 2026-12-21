@@ -1040,6 +1040,25 @@ void GLI_vAddBigBossLifeBars(float PosRightX, float PosBottomY, float CurrentLif
 void GLI_vDesinitLifeBars(void);
 
 
+/* addr: 0x002cdc10  size: 140 bytes */
+void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, GLI_tdstMaterial_* pMat, float fAlpha)
+{
+    GLI_g_TheLifeBar.PosRightX = PosRightX;
+    GLI_g_TheLifeBar.PosBottomY = PosBottomY;
+    GLI_g_TheLifeBar.CirclePerCent = CirclePerCent;
+    GLI_g_TheLifeBar.CurrentLife = CurrentLife;
+    GLI_g_TheLifeBar.MaxLife = MaxLife;
+    GLI_g_TheLifeBar.CenterIcon = CenterIcon;
+    GLI_g_TheLifeBar.pMat = pMat;
+    GLI_g_TheLifeBar.fAlpha = fAlpha;
+    GLI_g_LifeBarIsInit = 1;
+    if (GLI_g_TheLifeBar.MaxLife > 100.0f)
+    {
+        GLI_g_TheLifeBar.CurrentLife = 100.0f * GLI_g_TheLifeBar.CurrentLife / GLI_g_TheLifeBar.MaxLife;
+        GLI_g_TheLifeBar.MaxLife = 100.0f;
+    }
+}
+
 void GLI_vDesinitLifeBars(void)
 {
     GLI_g_LifeBarIsInit = 0;
@@ -1563,15 +1582,3 @@ void GLI_vDisplayBigBossLifeBars(void)
     }
 }
 #pragma pop
-
-void GLI_vInitDelayedFrees(void)
-{
-    unsigned int i;
-    DelayedFreesInit = 1;
-    for (i = 0; i < 2000; i++)
-    {
-
-        GLI_g_DelayedFrees[i].Pointer = 0;
-        GLI_g_DelayedFrees[i].DisplayList = 0;
-    }
-}

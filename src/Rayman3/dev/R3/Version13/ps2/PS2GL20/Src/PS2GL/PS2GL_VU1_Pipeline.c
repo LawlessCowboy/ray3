@@ -2379,22 +2379,3 @@ void PS2glFlushBuffer(unsigned char EOP)
 }
 #pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
-
-void PS2glBufferTriangleStripToTriangle(float (*pBuf)[4], int iSrcStart, int iDstStart)
-{
-    float (*pDst)[4];
-    float (*param0)[4];
-    int i;
-    pDst = pBuf + iDstStart;
-    param0 = pBuf + iSrcStart;
-    i = iSrcStart;
-    if (i > 0) {
-        do {
-            ((__int128*)pDst)[2] = ((__int128*)param0)[2];
-            ((__int128*)pDst)[1] = ((__int128*)param0)[1];
-            ((__int128*)pDst)[0] = ((__int128*)param0)[0];
-            param0--;
-            pDst -= 3;
-        } while (--i > 0);
-    }
-}

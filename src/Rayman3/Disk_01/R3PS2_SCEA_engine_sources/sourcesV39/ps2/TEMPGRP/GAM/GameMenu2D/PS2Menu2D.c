@@ -166,6 +166,12 @@ int GLI_iGetOneMenuTextureNames(void);
 int GLI_iLoadMenuTexture(GLI_tdstTexture_** pp_stTexture, char* TxrName, int TextureSpace, int MaxSize);
 
 
+/* addr: 0x0029fd50  size: 8 bytes */
+int M2D_fn_iNbTexturesNeededForMenu(void)
+{
+    return 30;
+}
+
 void FreeMenu2DTextures(void)
 {
     int i;

@@ -544,6 +544,35 @@ float tanf(float);
 float atanf(float);
 void* memcpy(void*, const void*, unsigned int);
 
+/* addr: 0x00181c70  size: 384 bytes */
+void PS2glUpdateNormalMatrix(void)
+{
+    float IMMV;
+
+    IMMV = 1.0f / (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][1] * g_PS2glContext.ModelViewMatrix[2][2]
+                + g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][1] * g_PS2glContext.ModelViewMatrix[0][2]
+                + g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[1][2]
+                - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[1][1] * g_PS2glContext.ModelViewMatrix[0][2]
+                - g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][1] * g_PS2glContext.ModelViewMatrix[1][2]
+                - g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[2][2]);
+
+    g_PS2glContext.NormalMatrix[0][0] = IMMV * (g_PS2glContext.ModelViewMatrix[1][1] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[1][2] * g_PS2glContext.ModelViewMatrix[2][1]);
+    g_PS2glContext.NormalMatrix[1][0] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[2][1]);
+    g_PS2glContext.NormalMatrix[2][0] = IMMV * (g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[1][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[1][1]);
+
+    g_PS2glContext.NormalMatrix[0][1] = IMMV * -(g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[1][2] * g_PS2glContext.ModelViewMatrix[2][0]);
+    g_PS2glContext.NormalMatrix[1][1] = IMMV * (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[2][0]);
+    g_PS2glContext.NormalMatrix[2][1] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[1][0]);
+
+    g_PS2glContext.NormalMatrix[0][2] = IMMV * (g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][1] - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[1][1]);
+    g_PS2glContext.NormalMatrix[1][2] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][1] - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[0][1]);
+    g_PS2glContext.NormalMatrix[2][2] = IMMV * (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][1] - g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[0][1]);
+
+    g_PS2glContext.NormalMatrix[0][3] = g_PS2glContext.NormalMatrix[1][3] = g_PS2glContext.NormalMatrix[2][3] = 0.0f;
+    g_PS2glContext.NormalMatrix[3][0] = g_PS2glContext.NormalMatrix[3][1] = g_PS2glContext.NormalMatrix[3][2] = 0.0f;
+    g_PS2glContext.NormalMatrix[3][3] = 1.0f;
+}
+
 /* sqrt.s has no C form under the baseline (MWCC lowers sqrtf to a library
  * call), but the retail code inlines it, so use the project's asm-wrapper
  * style (see MTH_xSqrt in MECBhv.c). */

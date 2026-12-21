@@ -403,9 +403,3 @@ void C_InstanceList::Stealth_RemoveAndDeleteInstance(_SDC_Instance_* pInstance)
     for (j = i + 1; j < m_NbInstances; j++) m_pList[j - 1] = m_pList[j];
     m_NbInstances--;
 }
-
-void GLI_vSaveCameraMatrix(void)
-{
-    PS2_M_vCopyMatrix(GLI_g_SDL_pNonInterpolatedCameraMatrix, GLI_g_PreviousCameraMatrix);
-    PS2_M_vCopyMatrix(GLI_g_SDL_pNonInterpolatedCameraMatrixMirror, GLI_g_PreviousCameraMatrixMirror);
-}

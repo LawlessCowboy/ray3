@@ -462,12 +462,3 @@ int HIE_bDetectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVertexA, M
     NumberOfObjectsFound = 0;
     return 1 ^ (HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &lResult, &NumberOfObjectsFound) == 0);
 }
-
-MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
-{
-    MAT_tdstTransformation_* hReturn;
-
-    hReturn = (MAT_tdstTransformation_ *)HMU_fn_p_vMalloc(0x60, 0);
-    MAT_fn_vSetIdentity(hReturn);
-    return hReturn;
-}

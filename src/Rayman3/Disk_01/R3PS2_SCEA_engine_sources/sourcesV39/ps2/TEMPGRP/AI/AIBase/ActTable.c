@@ -56,6 +56,36 @@ void fn_vUseCurrentActionTableEntry(tdstIntelligence_* p_stIntelligence, unsigne
 unsigned char fn_ucFindPlaceInActionTable(tdstIntelligence_* p_stIntelligence);
 unsigned char fn_ucIsRuleAndNodeInActionTable(tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule, tdstNodeInterpret_* p_stNode);
 
+/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\ActTable.c lines 32–52 */
+/* addr: 0x001fabd0  size: 116 bytes */
+unsigned char fn_ucIsRuleInActionTable(tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule)
+{
+    /* The debug local list is (p_stEntry, ucCurrentEntry, ucNbEntries); the retail
+     * register allocation (ucNbEntries in a2, p_stEntry in a3) needs the reverse
+     * declaration order. */
+    unsigned char ucNbEntries;
+    unsigned char ucCurrentEntry;
+    tdstActionTableEntry_* p_stEntry;
+
+    ucNbEntries = p_stIntelligence->p_stActionTable->ucNbEntries;
+    /* 'x ? 1 : 0' is what produces the retail's li v0,1 / movz v0,zero,v1 pair. */
+    if (p_stIntelligence->p_stActionTable->ucNbEntriesUsed ? 1 : 0)
+    {
+        p_stEntry = p_stIntelligence->p_stActionTable->p_stEntry;
+        for (ucCurrentEntry = 0; ucCurrentEntry < ucNbEntries; ucCurrentEntry++, p_stEntry++)
+        {
+            if (p_stEntry->bUsed)
+            {
+                if (p_stEntry->ucNumRule == ucNumRule)
+                {
+                    return ucCurrentEntry;
+                }
+            }
+        }
+    }
+    return ucNbEntries;
+}
+
 unsigned char fn_ucIsRuleAndNodeInActionTable(tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule, tdstNodeInterpret_* p_stNode)
 {
     unsigned char ucNbEntries;
@@ -199,26 +229,4 @@ tdstNodeInterpret_* fn_p_stGetTableAction(tdstIntelligence_* p_stIntelligence, u
     g_ucUseDefaultActionReturn = *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x66) + ucNEntry * sizeof(tdstActionTableEntry_));
     g_ucNewActionReturn = *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x67) + ucNEntry * sizeof(tdstActionTableEntry_));
     return *(tdstNodeInterpret_**)((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x60) + ucNEntry * sizeof(tdstActionTableEntry_));
-}
-
-void fn_vSetActionParamxValue(unsigned char ucN, HIE_tdstSuperObject_* p_SuperObjPerso, float xValue)
-{
-    unsigned char* p;
-    unsigned char* base;
-    unsigned char* array;
-    unsigned int stride;
-
-    p = *(unsigned char**)((char*)p_SuperObjPerso + 4);
-    p = *(unsigned char**)(p + 0xc);
-    p = *(unsigned char**)p;
-    if (*(unsigned char*)(p + 0x10) != 0)
-        p = *(unsigned char**)(p + 4);
-    else
-        p = *(unsigned char**)(p + 8);
-    base = *(unsigned char**)(p + 0x10);
-    stride = (unsigned int)*(unsigned char*)(base + 6);
-    array = *(unsigned char**)base;
-    ucN &= 0xff;
-    p = array + stride * 104 + (unsigned int)ucN * 12;
-    *(float*)p = xValue;
 }

@@ -318,8 +318,3 @@ void ClearVRAM(unsigned char r, unsigned char g, unsigned char b, unsigned char 
     sceDmaSendN(dmaGIF, (void*)(gif_pkt.pBase & 0x0fffffff), sceGifPkSize(&gif_pkt));
     sceGsSyncPath(0, 0);
 }
-
-GEO_tdstVisualSet_* PO_fn_hGetVisualSet(PO_tdstPhysicalObject_* _hPhysicalObject)
-{
-    return *(GEO_tdstVisualSet_**)_hPhysicalObject;
-}

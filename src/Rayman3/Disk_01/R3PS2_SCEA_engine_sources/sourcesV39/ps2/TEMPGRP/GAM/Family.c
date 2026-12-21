@@ -98,6 +98,19 @@ tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(tdstFamilyList_* _hFa
 COL_tdstBoundingSphere_* fn_vGetBoundingVolumeOfFamily(tdstFamilyList_* h_Family);
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
 
+/* addr: 0x0025f780  size: 208 bytes */
+void fn_vLastDesinitFamilyStructure(void)
+{
+    tdstFamilyList_* param0;
+    tdstFamilyList_* p_stNextFamily;
+
+    for (param0 = g_stEngineStructure.hFamilyList.hFirstElementDyn, p_stNextFamily = param0 ? param0->hNextBrotherDyn : NULL; param0;
+         param0 = p_stNextFamily, p_stNextFamily = param0 ? param0->hNextBrotherDyn : NULL)
+    {
+        if (param0->hNextBrotherDyn) param0->hNextBrotherDyn->hPrevBrotherDyn = param0->hPrevBrotherDyn; if (param0->hPrevBrotherDyn) param0->hPrevBrotherDyn->hNextBrotherDyn = param0->hNextBrotherDyn; if (param0->hFatherDyn) { param0->hFatherDyn->lNumberOfElementsDyn--; if (param0->hFatherDyn->hFirstElementDyn == param0) param0->hFatherDyn->hFirstElementDyn = param0->hNextBrotherDyn; if (param0->hFatherDyn->hLastElementDyn == param0) param0->hFatherDyn->hLastElementDyn = param0->hPrevBrotherDyn; } param0->hNextBrotherDyn = NULL; param0->hPrevBrotherDyn = NULL; param0->hFatherDyn = NULL;
+    }
+}
+
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority)
 {
     tdstFamilyList_* p_stThisFamily;
@@ -126,8 +139,4 @@ tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(tdstFamilyList_* _hFa
 unsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask)
 {
     return (unsigned char)(h_Family->ucProperties & ucPropertyMask);
-}
-
-void fn_vEmptyFunction2(void)
-{
 }

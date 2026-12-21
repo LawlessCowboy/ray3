@@ -17,9 +17,3 @@ struct IPT_tdstConvertValue_ {
 
 unsigned char IPT_g_bSkippedEntry;
 IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY;
-
-void IPT_fn_vFirstInitInput(void)
-{
-    if (g_ucIPTModuleId == 255)
-        g_ucIPTModuleId = Erm_fn_ucInitErrMsg(g_ucIPTModuleId);
-}

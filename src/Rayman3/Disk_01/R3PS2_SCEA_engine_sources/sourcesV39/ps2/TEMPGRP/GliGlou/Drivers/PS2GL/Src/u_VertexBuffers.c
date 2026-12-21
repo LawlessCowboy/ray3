@@ -82,10 +82,9 @@ float GLI_g_pTempVertexBuffers[2][320][4];
 TempVertexArrayID_ GLI_g_TempVAAllocatedIDs[512];
 int Global_CharacterBeingDisplayed;
 
-unsigned int GetTotalSizeWithMipMaps(unsigned int OriginalSize)
+/* Debug signature rejected: type-record data leaked into it. */
+/* addr: 0x002c7250  size: 8 bytes */
+void GLI_vReinitTempVertexArrays(void)
 {
-    OriginalSize = (unsigned int)(1.34f * (float)OriginalSize);
-    OriginalSize = (OriginalSize + 15) & ~15;
-
-    return OriginalSize;
+    /* TODO: decompile from asm/... */
 }

@@ -82,6 +82,33 @@ unsigned char SAI_fn_bRestoreAnElementFromList(SAI_tdstListEntry_* hListEntry);
 
 #pragma auto_inline reset
 #pragma auto_inline on
+void Erm_fn_ClearLastError();
+
+/* addr: 0x00319870  size: 276 bytes */
+unsigned short SAI_fn_eVerifyFlags(unsigned short eFlags)
+{
+    eFlags &= 0x3FF;
+
+    if (((eFlags & 0x40) && (eFlags & 0x80)) || ((eFlags & 0x100) && (eFlags & 0x200)))
+    {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(8, g_ucSAIModuleId, 0, 5, -1, 255, 255, NULL);
+    }
+
+    if ((eFlags & 0x40) || (eFlags & 0x80))
+        eFlags |= 4;
+
+    if ((eFlags & 0x100) || (eFlags & 0x200))
+        eFlags |= 8;
+
+    if ((eFlags & 0x80) || (eFlags & 0x200))
+    {
+        if (eFlags & 0x32)
+            Erm_fn_v_UpdateLastError(8, g_ucSAIModuleId, 0, 9, -1, 255, 255, NULL);
+    }
+
+    return eFlags;
+}
+
 SAI_tdstListEntry_* fn_hSearchAnElementInList(SAI_tdstInternalStructure_* p_stInternalStructure, void* p_vData, unsigned short eUserFlags)
 {
     SAI_tdstListEntry_* hListEntry;
@@ -307,12 +334,4 @@ unsigned char SAI_fn_bInitAllTableWhen(SAI_tdstInternalStructure_* p_stInternalS
     }
 
     return 1;
-}
-
-void SAI_fn_vFirstInit(void)
-{
-    if (g_ucSAIModuleId == 255)
-        g_ucSAIModuleId = Erm_fn_ucInitErrMsg(g_ucSAIModuleId);
-    SAI_g_stInternalStructure.p_stFirstEntry = NULL;
-    SAI_g_stInternalStructure.p_stLastEntry = NULL;
 }

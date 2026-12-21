@@ -40,6 +40,16 @@ unsigned char HIE_fn_bLoadIdentity(void);
 void HIE_fn_vInitMatrixStack(void);
 void HIE_fn_vCreateMatrixStack(void);
 
+/* addr: 0x00320430  size: 56 bytes */
+MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
+{
+    MAT_tdstTransformation_* hReturn;
+
+    hReturn = (MAT_tdstTransformation_ *)HMU_fn_p_vMalloc(0x60, 0);
+    MAT_fn_vSetIdentity(hReturn);
+    return hReturn;
+}
+
 void HIE_fn_vCreateMatrixStack(void)
 {
     MAT_tdstTransformation_* p_stMatrix;

@@ -1143,6 +1143,180 @@ inline float MTH_M_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
     }
 
 
+void VAC_UnAcquireAndDraw();
+inline void J_vAcquireSpriteVectors(GLI_tdstMaterial_* pMat, float sx, float sy)
+{
+    MAT_tdstTransformation_ TempMatrix;
+    float M[4][4];
+    GLI_g_p_stCurrentCam = *(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD;
+    if (g_UseFullMatrix)
+    {
+        GLI_vTransformToGLMatrix(M, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);
+        MAT_fn_vInvert(&TempMatrix);
+    }
+    else
+    {
+        GLI_vTransformToGLMatrix(M, GLI_g_p_stCurrentCam + 0x20);
+        MAT_fn_vInvert(&TempMatrix, GLI_g_p_stCurrentCam + 0x10);
+    }
+    VAC_Acquire(GLI_g_hVAContainer, M, pMat);
+    GLI_g_stXVect.xX = TempMatrix.stTransformMatrix.stCol_0.xX * sx;
+    GLI_g_stXVect.xY = TempMatrix.stTransformMatrix.stCol_0.xY * sx;
+    GLI_g_stXVect.xZ = TempMatrix.stTransformMatrix.stCol_0.xZ * sx;
+    GLI_g_stYVect.xX = TempMatrix.stTransformMatrix.stCol_1.xX * sy;
+    GLI_g_stYVect.xY = TempMatrix.stTransformMatrix.stCol_1.xY * sy;
+    GLI_g_stYVect.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * sy;
+}
+
+/* addr: 0x002bc760  size: 1048 bytes */
+void J_DrawSpriteGenList(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pParticleList, unsigned int NbSprites)
+{
+    unsigned int i;
+    float sx;
+    float sy;
+    J_ParticleSprite_* p;
+    unsigned int NbSpritesReal;
+    float MulColor[4];
+    float AddColor[4];
+    float (*pUV)[4];
+    float (*pColor)[4];
+    float (*pV)[4];
+    float Uv1[4];
+    float Uv2[4];
+    float Uv3[4];
+    float Uv4[4];
+
+    NbSpritesReal = 0;
+    if (NbSprites == 0)
+        return;
+
+    sx = 10.0f * pMat->stAmbient.xR;
+    sy = 10.0f * pMat->stAmbient.xG;
+    if (sx <= 0.0f)
+        sx = 0.01f;
+    if (sy <= 0.0f)
+        sy = 0.01f;
+
+    J_vAcquireSpriteVectors(pMat, sx, sy);
+
+    NbSprites = (NbSprites < VAC_g_NbSpritesLefts) ? NbSprites : VAC_g_NbSpritesLefts;
+    if (NbSprites == 0)
+    {
+        VAC_UnAcquireAndDraw(GLI_g_hVAContainer, 0);
+        return;
+    }
+
+    pUV = (float (*)[4])VAC_g_CurrentpT;
+    pColor = (float (*)[4])VAC_g_CurrentpC;
+    pV = (float (*)[4])VAC_g_CurrentpV;
+
+    if (pMat->a_stMultiMaterial[0].ulTextureProperties & 0x20)
+    {
+        MulColor[0] = MulColor[1] = MulColor[2] = 0.0f;
+        MulColor[3] = 1.0f;
+        AddColor[0] = AddColor[1] = AddColor[2] = 0.5f;
+        AddColor[3] = 0.0f;
+    }
+    else
+    {
+        MulColor[0] = MulColor[1] = MulColor[2] = MulColor[3] = 1.0f;
+        AddColor[0] = AddColor[1] = AddColor[2] = AddColor[3] = 0.0f;
+    }
+
+    Uv1[0] = 0.0f; Uv1[1] = 0.0f; Uv1[2] = 0.0f; Uv1[3] = 0.0f;
+    Uv2[0] = 1.0f; Uv2[1] = 0.0f; Uv2[2] = 0.0f; Uv2[3] = 0.0f;
+    Uv3[0] = 1.0f; Uv3[1] = 1.0f; Uv3[2] = 0.0f; Uv3[3] = 0.0f;
+    Uv4[0] = 0.0f; Uv4[1] = 1.0f; Uv4[2] = 0.0f; Uv4[3] = 0.0f;
+
+    GLI_g_stXVecta[0] = GLI_g_stXVect.xX;
+    GLI_g_stXVecta[1] = GLI_g_stXVect.xY;
+    GLI_g_stXVecta[2] = GLI_g_stXVect.xZ;
+    GLI_g_stXVecta[3] = 0.0f;
+
+    GLI_g_stYVecta[0] = GLI_g_stYVect.xX;
+    GLI_g_stYVecta[1] = GLI_g_stYVect.xY;
+    GLI_g_stYVecta[2] = GLI_g_stYVect.xZ;
+    GLI_g_stYVecta[3] = 0.0f;
+
+    {
+    float* pXV = GLI_g_stXVecta;
+    float* pYV = GLI_g_stYVecta;
+    float* pUv1 = Uv1;
+    float* pUv2 = Uv2;
+    float* pUv3 = Uv3;
+    float* pUv4 = Uv4;
+    float* pMul = MulColor;
+    float* pAdd = AddColor;
+    asm {
+        lqc2 vf4, 0x0(pXV)
+        lqc2 vf5, 0x0(pYV)
+        lqc2 vf17, 0x0(pUv1)
+        lqc2 vf18, 0x0(pUv2)
+        lqc2 vf19, 0x0(pUv3)
+        lqc2 vf20, 0x0(pUv4)
+
+        vsub.xyzw vf15, vf4, vf5
+        vadd.xyzw vf16, vf4, vf5
+
+        lqc2 vf21, 0x0(pMul)
+        lqc2 vf22, 0x0(pAdd)
+    }
+    }
+
+    for (i = 0; i < NbSprites; i++)
+    {
+        p = &pParticleList[i];
+        if (p->Flags != 2)
+        {
+            float* pCol = p->Color;
+            asm {
+                lqc2 vf1, 0x0(pCol)
+                lqc2 vf2, 0x0(p)
+
+                sqc2 vf17, 0x0(pUV)
+                sqc2 vf18, 0x10(pUV)
+                sqc2 vf19, 0x20(pUV)
+                sqc2 vf17, 0x30(pUV)
+                sqc2 vf19, 0x40(pUV)
+                sqc2 vf20, 0x50(pUV)
+
+                vmul.xyzw vf10, vf1, vf21
+                vadd.xyzw vf10, vf10, vf22
+
+                vsub.xyzw vf6, vf2, vf16
+                vadd.xyzw vf7, vf2, vf15
+                vadd.xyzw vf8, vf2, vf16
+                vsub.xyzw vf9, vf2, vf15
+
+                sqc2 vf10, 0x0(pColor)
+                sqc2 vf10, 0x10(pColor)
+                sqc2 vf10, 0x20(pColor)
+                sqc2 vf10, 0x30(pColor)
+                sqc2 vf10, 0x40(pColor)
+                sqc2 vf10, 0x50(pColor)
+
+                sqc2 vf6, 0x0(pV)
+                sqc2 vf7, 0x10(pV)
+                sqc2 vf8, 0x20(pV)
+                sqc2 vf6, 0x30(pV)
+                sqc2 vf8, 0x40(pV)
+                sqc2 vf9, 0x50(pV)
+            }
+            NbSpritesReal++;
+            pColor += 6;
+            pUV += 6;
+            pV += 6;
+        }
+    }
+
+    VAC_g_NbSpritesLefts -= NbSpritesReal;
+    VAC_g_CurrentNbSprites += NbSpritesReal;
+    VAC_g_CurrentpV += NbSpritesReal * 96;
+    VAC_g_CurrentpC += NbSpritesReal * 96;
+    VAC_g_CurrentpT += NbSpritesReal * 96;
+    VAC_UnAcquireAndDraw(GLI_g_hVAContainer, 0);
+}
+
 void GLI_v_CalculateInverseCamMat(MAT_tdstTransformation_* pInvertedCam, GLD_tdstViewportAttributes_* _p_stViewport)
 {
     GLI_tdstCamera_* p_stCam;

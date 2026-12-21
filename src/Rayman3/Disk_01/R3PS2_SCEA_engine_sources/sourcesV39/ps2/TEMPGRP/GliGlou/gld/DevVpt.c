@@ -107,6 +107,23 @@ void fn_vUpdateViewportSizesInPixels(GLD_stDevice* p_stDev, GLD_stViewport* p_st
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 166–273 */
 
+#define GLD_M_vCloseAll()                \
+    {                                    \
+        GLD_bDeleteViewport(0, 0);       \
+        g_bGLDBlockSwaping = 1;          \
+        while (g_bGLDSwapInProgress)     \
+            ;                            \
+        GLD_bDeleteDevice(0);            \
+    }
+void exit(int status);
+
+/* addr: 0x002acd90  size: 96 bytes */
+void GLD_vCloseErr(void)
+{
+    GLD_M_vCloseAll();
+    exit(-4);
+}
+
 void fn_vUpdateViewportSizesInPixels(GLD_stDevice* p_stDev, GLD_stViewport* p_stVP)
 {
     int iLeft;

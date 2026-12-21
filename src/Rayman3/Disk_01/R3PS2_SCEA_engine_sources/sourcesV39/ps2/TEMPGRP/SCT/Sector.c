@@ -29,6 +29,14 @@ typedef union {
 #define MTH3D_M_vAddVector(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; }
 #define MTH3D_M_vMulScalarVector(_d, _s, _a) { (_d)->xX = (_s) * (_a)->xX; (_d)->xY = (_s) * (_a)->xY; (_d)->xZ = (_s) * (_a)->xZ; }
 #define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
+/* addr: 0x0031d070  size: 28 bytes */
+void SECT_fn_vGetMinPointInBorder(SECT_tdstSector_* _hSector, MTH3D_tdstVector_* _p_stMinPoint)
+{
+    *(unsigned int*)&_p_stMinPoint->xX = *(unsigned int*)&_hSector->stMinMaxPoints[0].xX;
+    *(unsigned int*)&_p_stMinPoint->xY = *(unsigned int*)&_hSector->stMinMaxPoints[0].xY;
+    *(unsigned int*)&_p_stMinPoint->xZ = *(unsigned int*)&_hSector->stMinMaxPoints[0].xZ;
+}
+
 inline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
 {
     ((int*)_p_stTrans)[0] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; ((int*)_p_stTrans)[1] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; ((int*)_p_stTrans)[2] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
@@ -448,58 +456,3 @@ MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(SECT_tdstSector_* _hSector)
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sector.c lines 85–140 */
-#pragma push
-#pragma optimization_level 4
-void SCT_fn_vGetSymMatrixOfCameraInMirror(MAT_tdstTransformation_* hMatrixOfCamera, MAT_tdstTransformation_* hMatrixOfSymCamera, MTH3D_tdstVector_* pstGlobalPositionOfSymCamera, MTH3D_tdstVector_* pstGlobalNormalOfMirror, MTH3D_tdstVector_* pstGlobalPointOfMirror)
-{
-    MAT_tdstTransformation_ stGlobalMatrixOfCamera;
-    MAT_tdstTransformation_ stMulMatrixScale;
-    MAT_tdstTransformation_ stTempMatrixForMultiplication;
-    MTH3D_tdstVector_ stTransVector;
-    float xTemp;
-    MTH3D_tdstVector_ stTransVectorOfCamera;
-    MTH3D_tdstVector_ pstModuleAxes[3];
-    float a22;
-    float a33;
-    float a12;
-    float a13;
-    float a23;
-
-    /* Compute the global matrix of the camera */
-    MAT_fn_vSetIdentity(&stGlobalMatrixOfCamera);
-    MAT_fn_vInvert(&stGlobalMatrixOfCamera, hMatrixOfCamera);
-
-    /* Compute the symmetry matrix */
-    MAT_fn_vSetIdentity(&stMulMatrixScale);
-
-    a22 = 1.0f - 2.0f * (pstGlobalNormalOfMirror->xY * pstGlobalNormalOfMirror->xY);
-    a33 = 1.0f - 2.0f * (pstGlobalNormalOfMirror->xZ * pstGlobalNormalOfMirror->xZ);
-    a12 = -2.0f * (pstGlobalNormalOfMirror->xX * pstGlobalNormalOfMirror->xY);
-    a13 = -2.0f * (pstGlobalNormalOfMirror->xX * pstGlobalNormalOfMirror->xZ);
-    a23 = -2.0f * (pstGlobalNormalOfMirror->xY * pstGlobalNormalOfMirror->xZ);
-
-    MTH3D_M_vSetVectorElements(&pstModuleAxes[0], 1.0f - 2.0f * (pstGlobalNormalOfMirror->xX * pstGlobalNormalOfMirror->xX), a12, a13);
-    MTH3D_M_vSetVectorElements(&pstModuleAxes[1], a12, a22, a23);
-    MTH3D_M_vSetVectorElements(&pstModuleAxes[2], a13, a23, a33);
-
-    MAT_fn_vSetRotationVectors(&stMulMatrixScale, &pstModuleAxes[0], &pstModuleAxes[1], &pstModuleAxes[2]);
-
-    MAT_M_vGetTranslation(&stGlobalMatrixOfCamera, &stTransVectorOfCamera);
-    MTH3D_M_vSubVector(&stTransVector, &stTransVectorOfCamera, pstGlobalPointOfMirror);
-
-    xTemp = -2.0f * MTH3D_M_xDotProductVector(&stTransVector, pstGlobalNormalOfMirror);
-
-    MTH3D_M_vMulScalarVector(&stTransVector, xTemp, pstGlobalNormalOfMirror);
-
-    MTH3D_M_vAddVector(&stTransVector, &stTransVector, &stTransVectorOfCamera);
-
-    stTempMatrixForMultiplication = stGlobalMatrixOfCamera;
-    MAT_fn_vCompose(&stGlobalMatrixOfCamera, &stMulMatrixScale, &stTempMatrixForMultiplication);
-
-    MAT_M_vSetTranslation(&stGlobalMatrixOfCamera, &stTransVector);
-    *(int*)&pstGlobalPositionOfSymCamera->xX = ((int*)&stTransVector)[0]; *(int*)&pstGlobalPositionOfSymCamera->xY = ((int*)&stTransVector)[1]; *(int*)&pstGlobalPositionOfSymCamera->xZ = ((int*)&stTransVector)[2];
-
-    MAT_fn_vSetIdentity(hMatrixOfSymCamera);
-    MAT_fn_vInvert(hMatrixOfSymCamera, &stGlobalMatrixOfCamera);
-}
-#pragma pop

@@ -107,6 +107,29 @@ void fn_vFreeCSOList(tdstAChannel_** p_hChannelArray);
 
 PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(short _xIndex);
 
+void* HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char ucChannel);
+
+/* addr: 0x0025de50  size: 212 bytes */
+void fn_vInitCSOList(tdstAChannel_** p_hChannelArray, unsigned int ulNumberOfChannels)
+{
+    unsigned int ulI;
+
+    *p_hChannelArray = (tdstAChannel_*)HMU_fn_p_vMalloc(ulNumberOfChannels * sizeof(tdstAChannel_), 1);
+
+    for (ulI = 0; ulI < ulNumberOfChannels; ulI++)
+    {
+        (*p_hChannelArray)[ulI].hSupObject = NULL;
+        (*p_hChannelArray)[ulI].hZoomSupObject = NULL;
+        /* The retail code clears the +0x4 word twice; both stores are needed. */
+        (*p_hChannelArray)[ulI].hZoomSupObject = NULL;
+        (*p_hChannelArray)[ulI].p_stNextActiveChannel = NULL;
+        (*p_hChannelArray)[ulI].p_stFatherChannel = NULL;
+        (*p_hChannelArray)[ulI].bActiveChannel = 1;
+        (*p_hChannelArray)[ulI].bControlledChannel = 0;
+        (*p_hChannelArray)[ulI].bLipsChannel = 0;
+    }
+}
+
 /* Not original source, needs cleaning up: retail inlines fn_hMorphListIndex
  * (defined below) here; this inline copy of its body reproduces that while
  * keeping the out-of-line definition. */
@@ -412,9 +435,4 @@ PO_tdstPhysicalObject_* fn_hGetMorphedObjectInChannel(LST2_tdstAnchorToCHN_tdxHa
     short lIndex = CHN_fn_hMorphListIndexInline(hMorphList, uwChannel);
     if (lIndex != -1) { return MOR_fn_hGetMorphedObject(lIndex); }
     return NULL;
-}
-
-void fn_vSetCapabilities(tdstEngineObject_* _p_stObject, unsigned int _ubf32Capabilities)
-{
-    _p_stObject->h_StandardGame->ubf32Capabilities = _ubf32Capabilities;
 }

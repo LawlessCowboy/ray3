@@ -553,13 +553,3 @@ void impPS2glClientActiveTextureARB(unsigned int texture)
         return;
     gc->iCurClientTextureSet = unit;
 }
-
-void DefaultHandleReshape(int w, int h)
-{
-    PS2glViewport(0, 0, w, h);
-    PS2glMatrixMode(0x1701); /* GL_PROJECTION */
-    PS2glLoadIdentity();
-    PS2glOrtho(0.0f, (float)w, 0.0f, (float)h, -1.0f, 1.0f);
-    PS2glMatrixMode(0x1700); /* GL_MODELVIEW */
-    PS2glLoadIdentity();
-}

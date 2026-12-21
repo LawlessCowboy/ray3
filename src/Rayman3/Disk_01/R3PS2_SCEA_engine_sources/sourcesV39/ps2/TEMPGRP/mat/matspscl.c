@@ -20,6 +20,71 @@ void MAT_fn_vScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_s
 /* Retail uses sqrt.s, which C cannot express (sqrtf becomes a library call). */
 #define MTH_SQRT_TO(_result, _value) asm { sqrt.s _result, _value }
 
+/* addr: 0x002fe4d0  size: 400 bytes */
+void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
+{
+    MTH4D_tdstMatrix_* p_stMatrix;
+    float xDiff;
+
+    xDiff = _xZoomFactor - 1.0f;
+    /* abs.s has no C form under the baseline (MWCC calls fabsf). */
+    asm { abs.s xDiff, xDiff }
+    if (xDiff < 1.0e-4f)
+    {
+        return;
+    }
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    switch (_hTransform->eType)
+    {
+        case MAT_eTransform_Uninitialized:
+            break;
+        case MAT_eTransform_Identity:
+        case MAT_eTransform_Translation:
+            _hTransform->eType = MAT_eTransform_Zoom;
+            p_stMatrix->stCol_2.xZ = _xZoomFactor;
+            p_stMatrix->stCol_1.xY = _xZoomFactor;
+            p_stMatrix->stCol_0.xX = _xZoomFactor;
+            _hTransform->stScaleVector.xX = _xZoomFactor;
+            _hTransform->stScaleVector.xY = _xZoomFactor;
+            _hTransform->stScaleVector.xZ = _xZoomFactor;
+            _hTransform->stScaleVector.xW = 1.0f;
+            break;
+        case MAT_eTransform_Rotation:
+            _hTransform->eType = MAT_eTransform_RotationZoom;
+        case MAT_eTransform_RotationZoom:
+        case MAT_eTransform_RotationScale:
+            _hTransform->stScaleVector.xX = _xZoomFactor * _hTransform->stScaleVector.xX;
+            _hTransform->stScaleVector.xY = _xZoomFactor * _hTransform->stScaleVector.xY;
+            _hTransform->stScaleVector.xZ = _xZoomFactor * _hTransform->stScaleVector.xZ;
+        case MAT_eTransform_ComplexRotationScale:
+            p_stMatrix->stCol_0.xX = _xZoomFactor * p_stMatrix->stCol_0.xX;
+            p_stMatrix->stCol_0.xY = _xZoomFactor * p_stMatrix->stCol_0.xY;
+            p_stMatrix->stCol_0.xZ = _xZoomFactor * p_stMatrix->stCol_0.xZ;
+            p_stMatrix->stCol_0.xW = 1.0f;
+            p_stMatrix->stCol_1.xX = _xZoomFactor * p_stMatrix->stCol_1.xX;
+            p_stMatrix->stCol_1.xY = _xZoomFactor * p_stMatrix->stCol_1.xY;
+            p_stMatrix->stCol_1.xZ = _xZoomFactor * p_stMatrix->stCol_1.xZ;
+            p_stMatrix->stCol_1.xW = 1.0f;
+            p_stMatrix->stCol_2.xX = _xZoomFactor * p_stMatrix->stCol_2.xX;
+            p_stMatrix->stCol_2.xY = _xZoomFactor * p_stMatrix->stCol_2.xY;
+            p_stMatrix->stCol_2.xZ = _xZoomFactor * p_stMatrix->stCol_2.xZ;
+            p_stMatrix->stCol_2.xW = 1.0f;
+            p_stMatrix->stCol_2.xW = 0.0f;
+            p_stMatrix->stCol_1.xW = 0.0f;
+            p_stMatrix->stCol_0.xW = 0.0f;
+            break;
+        case MAT_eTransform_Zoom:
+        case MAT_eTransform_Scale:
+            p_stMatrix->stCol_0.xX = p_stMatrix->stCol_0.xX * _xZoomFactor;
+            p_stMatrix->stCol_1.xY = p_stMatrix->stCol_1.xY * _xZoomFactor;
+            p_stMatrix->stCol_2.xZ = p_stMatrix->stCol_2.xZ * _xZoomFactor;
+            _hTransform->stScaleVector.xX = _xZoomFactor * _hTransform->stScaleVector.xX;
+            _hTransform->stScaleVector.xY = _xZoomFactor * _hTransform->stScaleVector.xY;
+            _hTransform->stScaleVector.xZ = _xZoomFactor * _hTransform->stScaleVector.xZ;
+            break;
+    }
+}
+
 /* R5900 absolute value: MWCC never emits abs.s from plain C. */
 inline float MTH_xAbs(float _xValue)
 {
@@ -592,12 +657,4 @@ float MAT_fn_xGetYScale(MAT_tdstTransformation_* _hTransform)
     }
 
     return xScale;
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c lines 102–105 */
-void MAT_fn_vSetIdentity(MAT_tdstTransformation_* _hTransform)
-{
-    _hTransform->eType = MAT_eTransform_Identity;
-    _hTransform->stTransformMatrix.stCol_0.xX = 1.0f; _hTransform->stTransformMatrix.stCol_0.xY = 0.0f; _hTransform->stTransformMatrix.stCol_0.xZ = 0.0f; _hTransform->stTransformMatrix.stCol_0.xW = 0.0f; _hTransform->stTransformMatrix.stCol_1.xX = 0.0f; _hTransform->stTransformMatrix.stCol_1.xY = 1.0f; _hTransform->stTransformMatrix.stCol_1.xZ = 0.0f; _hTransform->stTransformMatrix.stCol_1.xW = 0.0f; _hTransform->stTransformMatrix.stCol_2.xX = 0.0f; _hTransform->stTransformMatrix.stCol_2.xY = 0.0f; _hTransform->stTransformMatrix.stCol_2.xZ = 1.0f; _hTransform->stTransformMatrix.stCol_2.xW = 0.0f; _hTransform->stTransformMatrix.stCol_3.xX = 0.0f; _hTransform->stTransformMatrix.stCol_3.xY = 0.0f; _hTransform->stTransformMatrix.stCol_3.xZ = 0.0f; _hTransform->stTransformMatrix.stCol_3.xW = 1.0f;
-    _hTransform->stScaleVector.xX = 1.0f; _hTransform->stScaleVector.xY = 1.0f; _hTransform->stScaleVector.xZ = 1.0f; _hTransform->stScaleVector.xW = 1.0f;
 }

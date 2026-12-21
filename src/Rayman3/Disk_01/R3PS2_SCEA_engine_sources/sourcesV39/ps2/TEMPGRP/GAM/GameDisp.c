@@ -125,6 +125,23 @@ unsigned char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex);
 void GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(unsigned char ucVpNum, unsigned int* a2_ulSize, unsigned int* a2_ulPos);
 unsigned char CAM_fn_bCineInfoGetIsDebugCamera(tdstInternalStructurCineinfo_* _hIntCineinfo);
 
+/* addr: 0x0025ff20  size: 84 bytes */
+void fn_vToggleCinemascope(int bValue)
+{
+    if (bValue && (g_bCinemascopeOn != 1))
+    {
+
+        g_bCinemascopeOn = bValue;
+        g_a2_ulSize[0] = 100;
+        g_a2_ulSize[1] = 100;
+        g_a2_ulPos[0] = 0;
+        g_a2_ulPos[1] = 0;
+    }
+
+    else if (!bValue && (g_bCinemascopeOn == 1))
+        g_bCinemascopeOn = -1;
+}
+
 void fn_vSetCinemascopeRatio(unsigned int ulRatio)
 {
     if (ulRatio != 0 && ulRatio < 101)
@@ -233,16 +250,4 @@ void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
     SCT_g_ulDisplayingAgos = 0;
     GLI_xSendListToViewport(p_stVpt);
     CAM_vDisplayInfo();
-}
-
-void fn_vLastDesinitFamilyStructure(void)
-{
-    tdstFamilyList_* param0;
-    tdstFamilyList_* p_stNextFamily;
-
-    for (param0 = g_stEngineStructure.hFamilyList.hFirstElementDyn, p_stNextFamily = param0 ? param0->hNextBrotherDyn : NULL; param0;
-         param0 = p_stNextFamily, p_stNextFamily = param0 ? param0->hNextBrotherDyn : NULL)
-    {
-        if (param0->hNextBrotherDyn) param0->hNextBrotherDyn->hPrevBrotherDyn = param0->hPrevBrotherDyn; if (param0->hPrevBrotherDyn) param0->hPrevBrotherDyn->hNextBrotherDyn = param0->hNextBrotherDyn; if (param0->hFatherDyn) { param0->hFatherDyn->lNumberOfElementsDyn--; if (param0->hFatherDyn->hFirstElementDyn == param0) param0->hFatherDyn->hFirstElementDyn = param0->hNextBrotherDyn; if (param0->hFatherDyn->hLastElementDyn == param0) param0->hFatherDyn->hLastElementDyn = param0->hPrevBrotherDyn; } param0->hNextBrotherDyn = NULL; param0->hPrevBrotherDyn = NULL; param0->hFatherDyn = NULL;
-    }
 }

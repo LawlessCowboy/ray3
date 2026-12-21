@@ -767,6 +767,22 @@ void fn_vReInitObjectTable(tdstObjectsTablesList_* param0);
 unsigned short fn_uwGetObjectTableNumberOfelements(tdstObjectsTablesList_* _hTargetTable);
 void fn_vCopyObjectFromObjectTabletoAnother(tdstObjectsTablesList_* _hTargetTable, tdstObjectsTablesList_* _hSourceTable, unsigned short _uwTargetObject, unsigned short _uwSourceObject);
 
+/* addr: 0x00267ee0  size: 184 bytes */
+void fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdstSuperObject_* p_stSuperObject, unsigned short w_ObjectA, unsigned short w_ObjectB)
+{
+    tdstObjectsTableElement_ stObjectsTableElement;
+    if (p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable) {
+        memcpy(&stObjectsTableElement,
+               &p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectB],
+               sizeof(stObjectsTableElement));
+        memcpy(&p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectB],
+               &p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectA],
+               sizeof(stObjectsTableElement));
+        memcpy(&p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectA],
+               &stObjectsTableElement, sizeof(stObjectsTableElement));
+    }
+}
+
 void fn_vCopyObjectFromObjectTabletoAnother(tdstObjectsTablesList_* _hTargetTable, tdstObjectsTablesList_* _hSourceTable, unsigned short _uwTargetObject, unsigned short _uwSourceObject)
 {
     if (!_hTargetTable || !_hSourceTable) return;
@@ -794,9 +810,4 @@ tdstObjectsTableElement_* fn_d_hGetInitObjectsTable(tdstObjectsTablesList_* h_Ob
 unsigned char fn_bObjectTableHasZde(tdstObjectsTablesList_* _hObjectTableList)
 {
     return (_hObjectTableList->wZDxUsed & 2) != 0;
-}
-
-unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
-{
-    return g_stEngineStructure.ucNumberOfPlayersInMultiMode;
 }

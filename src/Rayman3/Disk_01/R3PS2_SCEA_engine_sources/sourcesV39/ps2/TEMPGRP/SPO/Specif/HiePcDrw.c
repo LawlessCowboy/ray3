@@ -50,6 +50,18 @@ void GLI_lSendVisualSetToViewportWithRLI2(GLD_tdstViewportAttributes_* p_stVpt, 
 void GLI_fn_vDrawMirror(int bMirror);
 void GLI_xSendObjectToViewportWithLights(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeometricObject_* p_stObj, int lDrawModeMask);
 
+/* addr: 0x00322b80  size: 72 bytes */
+void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent)
+{
+    if (ucNbRLI <= 2 || ucNbRLI >= 0)
+    {
+        g_ucNbRLIUse = ucNbRLI;
+        g_ucIndex1 = (char)ucIndex1 - 1;
+        g_ucIndex2 = (char)ucIndex2 - 1;
+        g_xPercent = xPercent;
+    }
+}
+
 void fn_vSendOneModuleToViewPort(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSuperObject_* _hSprObj, int _lDrawMask)
 {
     IPO_tdstInstanciatedPhysicalObject_* hIPO;

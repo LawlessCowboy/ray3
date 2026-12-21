@@ -55,6 +55,12 @@ unsigned char fn_ucGetTreeNbParam(tdstNodeInterpret_* p_stTree);
 unsigned char fn_ucChangeComportIntell(tdstIntelligence_* p_stIntelligence, tdstComport_* p_stComport);
 void fn_vReinitComport(tdstIntelligence_* p_stIntelligence);
 
+/* addr: 0x001fe9c0  size: 36 bytes */
+void fn_vOnAIErm_M_UpdateLastError(int FatalErrorNum, char* szMsg)
+{
+    Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, FatalErrorNum, -1, 255, 255, szMsg);
+}
+
 void fn_vReinitComport(tdstIntelligence_* p_stIntelligence)
 {
     tdstComport_* p_stComport = (tdstComport_*)p_stIntelligence->ulNoComportInit;
@@ -95,16 +101,4 @@ unsigned char fn_ucGetTreeNbParam(tdstNodeInterpret_* p_stTree)
         p_stTree++;
     }
     return ucNbParam;
-}
-
-void fn_vPutInList(tdstList_* p_List, HIE_tdstSuperObject_* p_Perso)
-{
-
-    if (p_List->ucNbElt < p_List->ucMaxSize)
-    {
-        p_List->p_hTabElt[p_List->ucNbElt++] = p_Perso;
-    }
-
-    else
-        fn_vOnAIErm_M_UpdateLastError(14, NULL);
 }

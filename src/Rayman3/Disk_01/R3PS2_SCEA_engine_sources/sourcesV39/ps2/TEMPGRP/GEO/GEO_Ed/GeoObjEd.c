@@ -145,6 +145,26 @@ unsigned char GEO_bIsLookAt(GEO_tdstGeometricObject_* p_stObj);
 void GEO_vCreateTMPGeometricObjectWithEdges(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements, short xNbEdges);
 void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements);
 
+typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
+
+/* addr: 0x002a4d30  size: 184 bytes */
+GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, short xNbElements)
+{
+    GEO_tdstGeometricObject_* p_stObjectToCreate;
+
+    p_stObjectToCreate = (GEO_tdstGeometricObject_*)HMU_fn_p_vMalloc(sizeof(GEO_tdstGeometricObject_), 1);
+    p_stObjectToCreate->xNbElements = xNbElements;
+    p_stObjectToCreate->xNbPoints = xNbPoints;
+    p_stObjectToCreate->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 1);
+    p_stObjectToCreate->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 1);
+    p_stObjectToCreate->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 1);
+    memset(p_stObjectToCreate->d_stListOfPoints, 0, xNbPoints * sizeof(MTH3D_tdstVector_));
+    p_stObjectToCreate->d_stListOfPointsNormals = NULL;
+    p_stObjectToCreate->d_dfVertexTransparency = 0;
+    p_stObjectToCreate->d_stListOfEdges = NULL;
+    return p_stObjectToCreate;
+}
+
 void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements)
 {
     GEO_tdstGeometricObject_* p_stObj;
@@ -265,32 +285,3 @@ void GEO_vTurnLookAt(GEO_tdstGeometricObject_* p_stObj, GLD_tdstViewportAttribut
     }
 }
 #pragma pop
-
-void GEO_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedSphereCenter, float* _p_xReturnedSphereRadius, MTH3D_tdstVector_* _p_stFirstSphereCenter, float _xFirstSphereRadius, MTH3D_tdstVector_* _p_stSecondSphereCenter, float _xSecondSphereRadius)
-{
-    float xAlpha;
-    float xX, xY, xZ;
-    float xSqrNorm;
-    float xNorm;
-
-    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX; xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY; xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
-    MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
-    if (xNorm + _xFirstSphereRadius <= _xSecondSphereRadius)
-    {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stSecondSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stSecondSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stSecondSphereCenter->xZ;
-
-        *_p_xReturnedSphereRadius = _xSecondSphereRadius;
-    }
-    else if (xNorm + _xSecondSphereRadius < _xFirstSphereRadius)
-    {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stFirstSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stFirstSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stFirstSphereCenter->xZ;
-
-        *_p_xReturnedSphereRadius = _xFirstSphereRadius;
-    }
-    else
-    {
-        xAlpha = (1.0f - (_xFirstSphereRadius - _xSecondSphereRadius) / xNorm) / 2.0f;
-        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX); _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY); _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
-        *_p_xReturnedSphereRadius = (xNorm + _xFirstSphereRadius + _xSecondSphereRadius) / 2.0f;
-    }
-}

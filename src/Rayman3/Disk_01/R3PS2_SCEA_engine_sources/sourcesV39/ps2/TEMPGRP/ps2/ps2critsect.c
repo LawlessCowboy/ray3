@@ -16,6 +16,19 @@ void PS2_fn_vEnterCriticalSection(_stCriticalSection* p_stCS);
  * instruction, so it fills the delay slot of the first path's branch and
  * gets its hazard nop on the last path, as in retail. */
 
+extern int CreateSema(SemaParam* param);
+
+/* addr: 0x00318ea0  size: 68 bytes */
+void PS2_fn_vCreateCriticalSection(_stCriticalSection* p_stCS)
+{
+    SemaParam S;
+    S.initCount = 1;
+    S.maxCount = 1;
+    p_stCS->Sid = CreateSema(&S);
+    p_stCS->OwnerThreadId = -1;
+    p_stCS->ReentrancyCount = 0;
+}
+
 void PS2_fn_vEnterCriticalSection(_stCriticalSection* p_stCS)
 {
     int r;
@@ -51,9 +64,4 @@ void PS2_fn_vLeaveCriticalSection(_stCriticalSection* p_stCS)
         p_stCS->OwnerThreadId = -1;
         SignalSema(p_stCS->Sid);
     }
-}
-
-int channel_debug_printf(int a0, int a1, ...)
-{
-    return 0;
 }

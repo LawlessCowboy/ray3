@@ -1113,9 +1113,3 @@ void TFMT_vUpdateScaleTable(char* szText)
     }
     TFMT_ga_ulNbScale = i;
 }
-
-tdstAnim3d_* fn_p_stGetAnimInState(tdstState_* h_State)
-{
-    /* tdstState_ is still opaque; the target reads its first pointer field. */
-    return *(tdstAnim3d_**)h_State;
-}

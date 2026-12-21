@@ -110,6 +110,12 @@ void GLI_vEndNewSprite(void);
 float GLI_vGetGlobalAlpha(void);
 void GLI_vSetGlobalAlpha(float Alpha);
 
+/* addr: 0x002b0860  size: 12 bytes */
+void GLI_vInitLensFlare(void)
+{
+    g_stLensFlare.lNumberOfLensFlare = 0;
+}
+
 void GLI_vDisplayFrame(float* a3_fPosition, float* a3_fDirection, float _f_Transparency, GLD_tdstViewportAttributes_* _p_stViewport)
 {
     float f_SaveAlpha;

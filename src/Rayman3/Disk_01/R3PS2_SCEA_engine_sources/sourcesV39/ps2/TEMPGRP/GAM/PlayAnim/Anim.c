@@ -112,6 +112,19 @@ signed char fn_scGetSpeedInState(tdstState_* h_State);
 void fn_v3dDataSetFrameRate(tdst3dData_* h_3dData, unsigned char ucFrameRate);
 void PLA_fn_vSetCurrFrame(HIE_tdstSuperObject_* p_stSuperObject, short _wFrame);
 
+typedef struct tdst3dData_ tdst3dData_;
+
+/* addr: 0x00274d10  size: 48 bytes */
+void ANI_fn_vFreeze(HIE_tdstSuperObject_* hSuperObjPerso)
+{
+    tdst3dData_* h_Current3dData;
+
+    h_Current3dData = hSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData;
+    if (h_Current3dData->ucFrameRate != 0) {
+        fn_v3dDataSetFrameRate(h_Current3dData, 0);
+    }
+}
+
 /* Engine float-to-int conversion: retail converts through $f30 at 164 sites
  * in 77 game functions ("cvt.w.s $f30, x; mfc1 r, $f30"), a register MWCC
  * never picks for its own conversions. */

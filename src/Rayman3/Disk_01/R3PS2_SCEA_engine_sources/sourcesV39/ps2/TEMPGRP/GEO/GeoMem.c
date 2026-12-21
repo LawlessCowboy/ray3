@@ -31,27 +31,15 @@ extern unsigned int g_uiAnotherRandom;
 
 #pragma push
 #pragma optimization_level 4
-unsigned int fn_uiGetSomeBytes(unsigned int* _puiArray, unsigned int NbInts, unsigned int SomeOtherValue)
+extern unsigned char Erm_fn_ucInitErrMsg(void);
+extern void GLI_vSignalCurrentMemoryChannel(int ucCurrentChannel);
+
+/* addr: 0x002a0880  size: 60 bytes */
+void GEO_xInitGEOError(void)
 {
-    unsigned int Seeds[6];
-    unsigned int i;
-    unsigned int j;
-
-    Seeds[0] = g_uiAnotherRandom;
-    Seeds[1] = g_stEngineStructure.ulRealTimeLowPart;
-    Seeds[2] = g_stEngineStructure.ulTrameNumber;
-    Seeds[3] = (unsigned int)(12345.0f * g_stEngineStructure.h_StdCamCaracter->hGlobalMatrix->xTranslationY);
-    Seeds[4] = (unsigned int)_puiArray;
-    Seeds[5] = SomeOtherValue;
-
-    for (i = 0; i < NbInts; i++)
-    {
-        Seeds[0] = (Seeds[0] * 0x126CDD7 + 0x1E240) | 1;
-        for (j = 1; j < 6; j++)
-            Seeds[j] = Seeds[j - 1] ^ ((Seeds[j] + (Seeds[j - 1] >> 7)) * 0x127C3D1);
-        _puiArray[i] = Seeds[j - 1];
-    }
-
-    return _puiArray[i - 1];
+    if (g_ucGEOModuleId == 255)
+        g_ucGEOModuleId = Erm_fn_ucInitErrMsg();
+    GLI_vSignalCurrentMemoryChannel(255);
 }
+
 #pragma pop

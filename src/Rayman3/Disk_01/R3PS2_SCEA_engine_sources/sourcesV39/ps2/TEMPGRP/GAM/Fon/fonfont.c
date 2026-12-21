@@ -10,7 +10,14 @@ int g_a_szFONInformationModule[3];
 int g_szFONModuleName;
 FON_tdstGeneral_ FON_g_stGeneral;
 
-unsigned int fn_ulStdGameSizeOf(void)
+extern unsigned int RND_fn_hReserveANewHandleIndex(void);
+
+/* addr: 0x00274ba0  size: 64 bytes */
+void FON_fn_vInitFonts(void)
 {
-    return 100;
+    FON_g_stGeneral.uwNumberOfLanguages = 0;
+    FON_g_stGeneral.d_sLanguageArray = NULL;
+    FON_g_stGeneral.p_stCommonLanguage = NULL;
+    FON_g_stGeneral.ulElapsedTime = 0;
+    FON_g_stGeneral.hRandomHandle = RND_fn_hReserveANewHandleIndex();
 }

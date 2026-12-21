@@ -66,50 +66,21 @@ void PLD_fn_vUnLoadTransition(void);
 void fn_vSetLevelHasTransitionMemory(unsigned char _ucLevelHasTransitionMemory);
 void HMU_fn_vSetMemoriesInFixMode(void);
 
+unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);
+void GLI_TEX_vKillMemoryChannel(unsigned char ucCurrentChannel);
+void PLD_fn_vUnLoadLevel(void);
+
+/* addr: 0x0026d040  size: 52 bytes */
+void fn_vFreeLevelAllowedMemory(void)
+{
+    GLI_TEX_vKillMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
+    PLD_fn_vUnLoadLevel();
+    HMU_fn_vSetMemoriesInFixMode();
+}
+
 void fn_vFreeTransitionAllocatedMemory(void)
 {
     PLD_fn_vUnLoadTransition();
     fn_vSetLevelHasTransitionMemory(0);
     HMU_fn_vSetMemoriesInFixMode();
-}
-
-COL_tdstCollideObject_* fn_hIsThisZoneActive(HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType, unsigned char _ucZoneNumber)
-{
-    unsigned char ePrivileged;
-    tdstZoneSetList_* hZoneSet;
-    tdstZdxList_* p_stZdxList;
-    tdstZdxIndexList_* param0;
-    int iIndex;
-    int iMax;
-
-    if (_hCharacter->hLinkedObject.p_stCharacter->h_CollSet)
-        ePrivileged = CS_fn_eGetPrivilegedActivationZone(_ucZoneType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet, _ucZoneNumber);
-    else
-        ePrivileged = 3;
-    if (ePrivileged == 1)
-    {
-        p_stZdxList = CS_fn_hGetZdxList(_ucZoneType, _hCharacter);
-        return p_stZdxList->hGeoZdxList.hFirstElementOpt[_ucZoneNumber].hGeoObj;
-    }
-    else if (ePrivileged == 0)
-    {
-        hZoneSet = _hCharacter->hLinkedObject.p_stCharacter->h_CollSet ? fn_hGetCurrentZoneSetOfType(_ucZoneType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet) : NULL;
-        if (hZoneSet)
-        {
-            param0 = hZoneSet->hZdxIndexList.hFirstElementOpt;
-            iIndex = 0;
-            iMax = hZoneSet->hZdxIndexList.lNumberOfElementsOpt;
-            while (iIndex < iMax && _ucZoneNumber > param0->uwZdxIndex)
-            {
-                param0++;
-                iIndex++;
-            }
-            if (iIndex < iMax && _ucZoneNumber == param0->uwZdxIndex)
-            {
-                p_stZdxList = CS_fn_hGetZdxList(_ucZoneType, _hCharacter);
-                return p_stZdxList->hGeoZdxList.hFirstElementOpt[_ucZoneNumber].hGeoObj;
-            }
-        }
-    }
-    return NULL;
 }

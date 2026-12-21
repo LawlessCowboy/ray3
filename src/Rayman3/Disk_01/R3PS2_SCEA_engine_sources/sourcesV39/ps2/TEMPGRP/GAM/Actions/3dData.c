@@ -188,6 +188,25 @@ void fn_vFreeMorphList(LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn** p_hMorp
 void MAT_fn_vSetIdentity(MAT_tdstTransformation_* p_stMatrix);
 int RND_fn_lGetLongRandomValue(unsigned int ulChannel, int lMin, int lMax);
 
+void Erm_fn_ClearLastError(unsigned int ulChannelId);
+void Erm_fn_v_UpdateLastError();
+
+/* addr: 0x00289fb0  size: 152 bytes */
+void fn_v3dDataAlloc(tdstEngineObject_* p_stObject)
+{
+    if (p_stObject == NULL)
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (p_stObject->h_3dData != NULL)
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
+    }
+    p_stObject->h_3dData = fn_h_3dDataRealAlloc();
+}
+
 tdst3dData_* fn_h_3dDataRealAlloc(void)
 {
     tdst3dData_* h_3dData;
@@ -851,20 +870,6 @@ int fn_bTestSubAnimNearEnd(HIE_tdstSuperObject_* _hCharacter, unsigned int ulNum
                        * ((float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)
                    > (float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames) != 0);
         }
-    }
-    return 0;
-}
-
-unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine_* hCine)
-{
-    CINE_tdstCineActor_* hElement;
-    hElement = hCine->hActorList.hFirstElementDyn;
-    if (hElement != NULL) {
-        do {
-            CINE_CheckEndCineActor(hElement);
-            if (hElement->bPlayingAnim) return 1;
-            hElement = hElement->hNextBrotherDyn;
-        } while (hElement != NULL);
     }
     return 0;
 }

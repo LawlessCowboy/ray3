@@ -11,9 +11,3 @@ unsigned int TotalVertexArraySizeWithoutStrips;
 unsigned int TotalVertexArraySizeWithStrips;
 static unsigned int LastVal2;
 static unsigned int LastVal1;
-
-/* Debug signature rejected: type-record data leaked into it. */
-void GLI_vReinitTempVertexArrays(void)
-{
-    /* TODO: decompile from asm/... */
-}

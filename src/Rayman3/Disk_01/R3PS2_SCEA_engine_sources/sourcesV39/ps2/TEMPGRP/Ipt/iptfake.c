@@ -11,6 +11,12 @@ typedef struct IPT_tdstConvertValue_ {
 
 extern IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[];
 
+/* addr: 0x002f7480  size: 8 bytes */
+void IPT_fn_vInitCommandLines(void)
+{
+    /* TODO: decompile from asm/... */
+}
+
 short IPT_fn_swConvertAZERTYtoQWERTY(short swAZERTY)
 {
     int i;

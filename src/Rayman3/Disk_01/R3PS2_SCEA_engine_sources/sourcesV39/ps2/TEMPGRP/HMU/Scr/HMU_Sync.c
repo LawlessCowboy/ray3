@@ -15,6 +15,18 @@ unsigned char HMU_fn_bIsInitialized(void);
 void HMU_fn_vLeaveCriticalSection(void);
 void HMU_fn_vEnterCriticalSection(void);
 
+extern void PS2_fn_vCreateCriticalSection(_stCriticalSection* p_stCS);
+
+/* addr: 0x002ee650  size: 48 bytes */
+void HMU_fn_vCreateCriticalSection(void)
+{
+    if (HMU_g_bHMU_CS_Created == 0)
+    {
+        PS2_fn_vCreateCriticalSection(&g_stHMU_CS);
+        HMU_g_bHMU_CS_Created = 1;
+    }
+}
+
 void HMU_fn_vEnterCriticalSection(void)
 {
     if (HMU_g_bHMU_CS_Created == 0)
@@ -31,9 +43,4 @@ void HMU_fn_vEnterCriticalSection(void)
 void HMU_fn_vLeaveCriticalSection(void)
 {
     PS2_fn_vLeaveCriticalSection(&g_stHMU_CS);
-}
-
-unsigned char HMU_fn_bIsInitialized(void)
-{
-    return HMU_g_bInitialized;
 }

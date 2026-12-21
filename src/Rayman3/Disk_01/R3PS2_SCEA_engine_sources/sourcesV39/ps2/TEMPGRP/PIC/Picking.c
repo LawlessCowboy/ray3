@@ -11,8 +11,3 @@
 /* Four collision-set handles are laid out consecutively in the debug type. */
 
 int g_p_stCurrentMatrix;
-
-COL_tdstCollideObject_* PCS_fn_hGetZddGeoObjOfPhysicalCollSet(tdstPhysicalCollSet_* _hPhyCollSet)
-{
-    return _hPhyCollSet->hZdd;
-}

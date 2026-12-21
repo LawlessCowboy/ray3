@@ -96,6 +96,19 @@ void fn_vInsertPersoAtPositionInList(tdstList_* p_List, HIE_tdstSuperObject_* p_
 void fn_vGetAllCharactersInContactWithThisZde(HIE_tdstSuperObject_*, unsigned char, unsigned char, HIE_tdstSuperObject_**, unsigned short*, unsigned short);
 void fn_vGetAllObjectsInZdd(HIE_tdstSuperObject_*, unsigned char, unsigned char, HIE_tdstSuperObject_**, unsigned short*);
 
+/* addr: 0x001fe850  size: 76 bytes */
+void fn_vPutInList(tdstList_* p_List, HIE_tdstSuperObject_* p_Perso)
+{
+
+    if (p_List->ucNbElt < p_List->ucMaxSize)
+    {
+        p_List->p_hTabElt[p_List->ucNbElt++] = p_Perso;
+    }
+
+    else
+        fn_vOnAIErm_M_UpdateLastError(14, NULL);
+}
+
 /* Not original source, needs cleaning up: retail inlines fn_p_stGetPersoInList
  * here with the -4 folded into the load, unlike its standalone copy, so this
  * caller gets a pointer-form duplicate of it. */
@@ -558,57 +571,5 @@ tdstNodeInterpret_* fn_p_stListSort(tdstList_* p_List, unsigned char ucWantedNbE
 
     p_List->ucNbElt = (p_List->ucNbElt > ucWantedNbElt) ? ucWantedNbElt : p_List->ucNbElt;
     HMU_fn_vFree((void**)&a_xCriteraResult, 1);
-    return p_stTree;
-}
-
-tdstNodeInterpret_* fn_p_stEvalSubRoutine(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue, tdstMacro_* p_stMacro)
-{
-    tdstNodeInterpret_* p_stTreeTmp;
-    unsigned char ucIndTabAction;
-    tdstNodeInterpret_* p_stTreeSave;
-    unsigned char ucActionReturn;
-
-    p_stTreeSave = g_p_stTreeMacro;
-    g_ucIsInMacro++;
-    g_p_stTreeMacro = p_stTree;
-
-    ucIndTabAction = fn_ucIsRuleInActionTable(g_p_stIntelligence, g_ucNRule);
-    if (ucIndTabAction >= g_p_stIntelligence->p_stActionTable->ucNbEntries)
-        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
-    else if (fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction) != g_p_stTreeMacro)
-        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
-
-    fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stMacro->p_stCurrentTree->p_stNodeInterpret, p_stValue);
-    ucActionReturn = p_stValue->uDummy.uParam.ucValue;
-    g_ucIsInMacro--;
-
-    if ((ucActionReturn & 0x10) == 0x10)
-    {
-        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
-        p_stValue->uDummy.uParam.lValue = 0;
-        p_stValue->eType = 20;
-        g_p_stTreeMacro = p_stTreeSave;
-        return ++p_stTree;
-    }
-
-    if ((ucActionReturn & 8) == 8)
-    {
-        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
-        g_p_stTreeMacro = p_stTreeSave;
-        return ++p_stTree;
-    }
-
-    ucIndTabAction = fn_ucIsRuleInActionTable(g_p_stIntelligence, g_ucNRule);
-    if (ucIndTabAction < g_p_stIntelligence->p_stActionTable->ucNbEntries)
-    {
-        p_stTreeTmp = fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction);
-        if (p_stTreeTmp->eType != 41)
-        {
-            p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stTreeTmp;
-            fn_vUnuseCurrentActionTableEntry(g_p_stIntelligence);
-            fn_vUseCurrentActionTableEntry(g_p_stIntelligence, g_ucNRule, g_p_stTreeMacro);
-        }
-        g_p_stTreeMacro = p_stTreeSave;
-    }
     return p_stTree;
 }

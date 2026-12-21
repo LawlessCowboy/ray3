@@ -68,6 +68,12 @@ void CD_Init(void);
 /* Debug info says void, but the result is passed on to CD_OpenFile. */
 char* FMN_SCE_ConvertPath2DVD(char* buffer);
 
+/* addr: 0x00258cf0  size: 8 bytes */
+void CD_SetCallBack(void* FunctionPointer)
+{
+    CD_ProgressCallBack = (int)FunctionPointer;
+}
+
 void CD_Init(void)
 {
     int Handle;

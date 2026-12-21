@@ -75,6 +75,12 @@ unsigned char SVG_fn_bIsActivVmsConnected(void);
 int VMS_lGetFileDate(int drive, char* fname, anon_0* fDate);
 extern int memcmp(const void* a, const void* b, unsigned int n);
 
+/* addr: 0x00280ee0  size: 8 bytes */
+unsigned char fn_bLoadPlayerSaveGameAfterLoadLevel(void)
+{
+    return 0;
+}
+
 /* Not original source, needs cleaning up: helper names are invented; the
  * target inlines both bodies into fn_lCheckVMSConnexion on line 1069. */
 inline unsigned char fn_bReadSavedFileCheckSum(int drive, char* fname, int* p_lCheckSum)
@@ -319,13 +325,4 @@ int fn_lCheckVMSConnexion(unsigned char _bFullCheck)
 int GAM_fn_iGetCurrentLanguageNb(void)
 {
     return g_stEngineStructure.ucCurrentLanguage;
-}
-
-void fn_vValidateAllOption(void)
-{
-    g_stGameOptions.s32VolumeSound = M_Clamp(g_stGameOptions.s32VolumeSound, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, g_stGameOptions.s32VolumeSound); VID_fn_vSetVideoSoundVolume(g_stGameOptions.s32VolumeSound);
-    g_stGameOptions.s32VolumeVoice = M_Clamp(g_stGameOptions.s32VolumeVoice, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineVoices, g_stGameOptions.s32VolumeVoice);
-    g_stGameOptions.s32VolumeMusic = M_Clamp(g_stGameOptions.s32VolumeMusic, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, g_stGameOptions.s32VolumeMusic);
-    g_stGameOptions.s32VolumeAmbiance = M_Clamp(g_stGameOptions.s32VolumeAmbiance, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineAmbiance, g_stGameOptions.s32VolumeAmbiance);
-    g_stGameOptions.s32VolumeMenu = M_Clamp(g_stGameOptions.s32VolumeAmbiance, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, g_stGameOptions.s32VolumeMenu);
 }

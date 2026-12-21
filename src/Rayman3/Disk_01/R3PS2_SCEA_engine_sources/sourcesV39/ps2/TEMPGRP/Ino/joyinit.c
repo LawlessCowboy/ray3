@@ -50,12 +50,3 @@ short INO_fn_wIsJoystickConnectedFast(stDevice* _hDev)
         return INOPS2_fn_wJoyCheckConnectionFast(*(short *)((unsigned char *)_hDev + 2));
     return -1;
 }
-
-void HMU_fn_vCreateCriticalSection(void)
-{
-    if (HMU_g_bHMU_CS_Created == 0)
-    {
-        PS2_fn_vCreateCriticalSection(&g_stHMU_CS);
-        HMU_g_bHMU_CS_Created = 1;
-    }
-}

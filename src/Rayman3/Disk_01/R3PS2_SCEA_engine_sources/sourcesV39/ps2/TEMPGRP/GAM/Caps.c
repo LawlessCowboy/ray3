@@ -717,6 +717,12 @@ void fn_vSubCapabilities(tdstEngineObject_* _p_stObject, unsigned int _ubf32Capa
 void fn_vAddCapabilities(tdstEngineObject_* _p_stObject, unsigned int _ubf32Capabilities);
 unsigned int fn_ulGetCapabilities(tdstEngineObject_* _p_stObject);
 
+/* addr: 0x0025d5b0  size: 12 bytes */
+void fn_vSetCapabilities(tdstEngineObject_* _p_stObject, unsigned int _ubf32Capabilities)
+{
+    _p_stObject->h_StandardGame->ubf32Capabilities = _ubf32Capabilities;
+}
+
 unsigned int fn_ulGetCapabilities(tdstEngineObject_* _p_stObject)
 {
     return _p_stObject->h_StandardGame->ubf32Capabilities;

@@ -217,6 +217,13 @@ unsigned char IPT_fn_bIsKeyWordValid_Sequence(IPT_tdstKeyWordElement_* hKeyWordE
 unsigned char IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdstKeyWordElement_* hKeyWordElement);
 unsigned char IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdstKeyWordElement_* hKeyWordElement);
 
+/* addr: 0x002f73d0  size: 48 bytes */
+void IPT_fn_vFirstInitInput(void)
+{
+    if (g_ucIPTModuleId == 255)
+        g_ucIPTModuleId = Erm_fn_ucInitErrMsg(g_ucIPTModuleId);
+}
+
 /* Indexed by keyword id; be careful about the order of the function pointers. */
 unsigned char (*IPT_p_fn_bIsKeyWordValid[28])(IPT_tdstKeyWordElement_*) =
 {

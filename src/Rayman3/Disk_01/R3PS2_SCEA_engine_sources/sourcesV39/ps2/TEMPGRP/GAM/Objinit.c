@@ -205,6 +205,74 @@ void fn_vPartiallyDestroyHierarchy(HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vRemoveWorldSectInfo(void);
 void fn_vRemoveCharactersFromTransitionSector(HIE_tdstSuperObject_* _hSprObjSector);
 
+/* addr: 0x0025ad10  size: 568 bytes */
+void fn_vDestroyAllHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
+{
+    HIE_tdstSuperObject_* p_stNextChild;
+    HIE_tdstSuperObject_* p_stChild;
+    tdstEngineObject_* p_stCharacter;
+    int i;
+    extern HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject_* hSuperObject);
+    extern void HIE_fn_vIsolate(HIE_tdstSuperObject_* p_stSuperObject);
+    extern unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stObject);
+    extern int fn_bIsInFix(tdstEngineObject_* p_stObject);
+    extern void fn_vDesinitOneObject(tdstEngineObject_* p_stObject, int eObjIniType);
+    extern void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char ucModuleId, unsigned int ulChannelId, unsigned short uwErrNum, int lDebugInfo, unsigned char ucOpenInfoWindow, unsigned char ucStopForDebug, char* szPersonalMsg);
+    extern tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12];
+    extern unsigned char g_ucGameModuleId;
+
+    p_stChild = p_stSuperObject->hFirstElementDyn;
+    p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stChild);
+    if (p_stChild != (HIE_tdstSuperObject_*)0)
+    {
+        do
+        {
+            fn_vDestroyAllHierarchy(p_stChild);
+            p_stChild = p_stNextChild;
+            p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stChild);
+        } while (p_stChild != (HIE_tdstSuperObject_*)0);
+    }
+    HIE_fn_vIsolate(p_stSuperObject);
+    switch (p_stSuperObject->ulTypeOfLinkedObject) { case 2: if (!fn_ucIsAnAlwaysObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+    {
+        {
+            if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+            {
+                fn_vDesinitOneObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter, 1);
+            }
+            else
+            {
+                p_stCharacter = p_stSuperObject->hLinkedObject.p_stCharacter;
+                if (p_stSuperObject->ulTypeOfLinkedObject == 2)
+                {
+                    for (i = 10; i >= 0; i--)
+                    {
+                        if (((void**)p_stCharacter)[i] != 0)
+                        {
+                            g_a_stStructureHandleFunction[i].p_fn_vFreeFunction(p_stCharacter);
+                        }
+                    }
+                }
+                else
+                {
+                    Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x39, -1, 0xFF, 0xFF, NULL);
+                }
+            }
+        }
+    } break; default: break; }
+    if (p_stSuperObject->ulTypeOfLinkedObject == 2)
+    {
+        if (fn_ucIsAnAlwaysObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+        {
+            return;
+        }
+        if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+        {
+            fn_vDesinitOneObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter, 1);
+        }
+    }
+}
+
 static inline unsigned char GAM_bIsIdToLoad(stListOfFamiliesToLoad_* pList, unsigned char ucId)
 {
     unsigned char bFound = 0;

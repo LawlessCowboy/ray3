@@ -159,6 +159,34 @@ void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _
 void GLI_vDrawDynamicShadow(void);
 
 
+inline float MTH_M_xMin(float _xA, float _xB)
+{
+    float _xResult;
+    asm { min.s _xResult, _xA, _xB }
+    return _xResult;
+}
+inline float MTH_M_xMax(float _xA, float _xB)
+{
+    float _xResult;
+    asm { max.s _xResult, _xA, _xB }
+    return _xResult;
+}
+
+#pragma push
+#pragma opt_propagation off
+/* addr: 0x002aac80  size: 52 bytes */
+void GLI_vSetGlobalAlpha(float Alpha)
+{
+    float fAlpha;
+    float fCoef = 0.003921569f;
+    float fZero = 0.0f;
+    fAlpha = Alpha * fCoef;
+    fAlpha = MTH_M_xMin(fAlpha, 1.0f);
+    fAlpha = MTH_M_xMax(fAlpha, fZero);
+    GLI_BIG_GLOBALS_xGlobalAlpha = fAlpha;
+}
+#pragma pop
+
 float GLI_vGetGlobalAlpha(void)
 {
     return GLI_BIG_GLOBALS_xGlobalAlpha * 255.0f;
@@ -436,8 +464,4 @@ void GLIPS2_vSendCharacterVisualSetToViewport(GEO_tdstVisualSet_* p_stVisualSet,
         GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix = *HIE_fn_pGetCurrentInCamCoordsMatrix();
         GLI_vDrawDynamicShadow();
     }
-}
-
-void GLI_fn_vInitMenuBackground(void)
-{
 }

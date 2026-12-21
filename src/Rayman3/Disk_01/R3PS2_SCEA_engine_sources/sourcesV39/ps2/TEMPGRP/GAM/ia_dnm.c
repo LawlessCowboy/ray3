@@ -324,8 +324,3 @@ void fn_vMakeCharacterReact(HIE_tdstSuperObject_* p_stSuperObj)
         }
     }
 }
-
-unsigned char fn_ucGetHitPoints(tdstEngineObject_* _p_stObject)
-{
-    return _p_stObject->h_StandardGame->ucHitPoints;
-}

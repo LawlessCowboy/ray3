@@ -62,8 +62,3 @@ char* DEMO_pcGetNextFlowSegment(void)
         printf("DEMO_pcGetNextFlowSegment() : incorrect playback mode\n");
     }
 }
-
-unsigned char fn_bDoTransition(void)
-{
-    return g_bDoTransition;
-}

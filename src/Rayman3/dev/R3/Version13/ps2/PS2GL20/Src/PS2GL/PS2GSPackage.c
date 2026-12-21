@@ -1155,6 +1155,47 @@ void impPS2glSetGsRegister(int address, unsigned long value, unsigned long mask)
 #pragma auto_inline reset
 
 #pragma auto_inline on
+/* addr: 0x00179b10  size: 820 bytes */
+void gifSetTag(anon_1* pTag, unsigned short nLoop, unsigned char EOP, unsigned char PRE, unsigned short PRIM, unsigned short FLG, unsigned char nReg, unsigned char* pRegs)
+{
+    pTag->NLOOP = nLoop;
+    pTag->EOP = EOP;
+    pTag->PRE = PRE;
+    pTag->PRIM = PRIM;
+    pTag->FLG = FLG;
+    if (nReg > 16)
+    {
+        nReg = 16;
+    }
+    pTag->NREG = (nReg == 16) ? 0 : nReg;
+    if (nReg > 0)
+    {
+        pRegs += nReg - 1;
+        if (pRegs != NULL)
+        {
+            switch (nReg)
+            {
+            case 0:  pTag->REGS15 = *(pRegs--);
+            case 15: pTag->REGS14 = *(pRegs--);
+            case 14: pTag->REGS13 = *(pRegs--);
+            case 13: pTag->REGS12 = *(pRegs--);
+            case 12: pTag->REGS11 = *(pRegs--);
+            case 11: pTag->REGS10 = *(pRegs--);
+            case 10: pTag->REGS9  = *(pRegs--);
+            case 9:  pTag->REGS8  = *(pRegs--);
+            case 8:  pTag->REGS7  = *(pRegs--);
+            case 7:  pTag->REGS6  = *(pRegs--);
+            case 6:  pTag->REGS5  = *(pRegs--);
+            case 5:  pTag->REGS4  = *(pRegs--);
+            case 4:  pTag->REGS3  = *(pRegs--);
+            case 3:  pTag->REGS2  = *(pRegs--);
+            case 2:  pTag->REGS1  = *(pRegs--);
+            case 1:  pTag->REGS0  = *(pRegs--);
+            }
+        }
+    }
+}
+
 void dmaSendGsPackage(anon_10* pPackage, unsigned long ulLength)
 {
     _sceDmaTag* pDmaTag;
@@ -1444,9 +1485,4 @@ void GsUpdateRegisters(void)
     GS_UPDATE_REGISTER(XYZF2, 0x04)
     GS_UPDATE_REGISTER(XYZ2, 0x05)
     GS_UPDATE_REGISTER(TEXFLUSH, 0x3F)
-}
-
-void impPS2glBitmap(void)
-{
-    /* TODO: decompile from asm/... */
 }

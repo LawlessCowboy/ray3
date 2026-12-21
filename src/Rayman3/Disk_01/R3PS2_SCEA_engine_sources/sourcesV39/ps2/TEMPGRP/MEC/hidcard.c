@@ -7,9 +7,3 @@ extern void* memset(void*, int, unsigned int);
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct DNM_stReport DNM_stReport;
-
-DNM_stReport* DNM_p_stReportDefaultInit(DNM_stReport* _p_stReport)
-{
-    memset(_p_stReport, 0, 0x16C);
-    return _p_stReport;
-}

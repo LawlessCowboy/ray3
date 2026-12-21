@@ -944,6 +944,21 @@ void impPS2glFogfv(unsigned int pname, float* params);
 
 /* Clamp a colour component to the [0, 1] range the GS fog register expects. */
 #pragma auto_inline on
+/* addr: 0x0017a380  size: 204 bytes */
+void impPS2glFogf(unsigned int pname, float param)
+{
+    switch (pname)
+    {
+        case 0x0B65: g_PS2glContext.eFogMode = (unsigned int)param; break;
+        case 0x0B62: g_PS2glContext.fFogDensity = param; break;
+        case 0x0B63: g_PS2glContext.fFogLinearStart = param; break;
+        case 0x0B64: g_PS2glContext.fFogLinearEnd = param; break;
+        case 0x0B61: g_PS2glContext.fFogIndex = param; break;
+        default: return;
+    }
+    g_PS2glContext.bFogChanged = 1;
+}
+
 static float fogClamp01(float x)
 {
     return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
@@ -1079,45 +1094,5 @@ void impPS2glFogiv(unsigned int pname, int* params)
         g_PS2glContext.bFogChanged = 1;
     bFogDone:
         ;
-    }
-}
-
-void gifSetTag(anon_1* pTag, unsigned short nLoop, unsigned char EOP, unsigned char PRE, unsigned short PRIM, unsigned short FLG, unsigned char nReg, unsigned char* pRegs)
-{
-    pTag->NLOOP = nLoop;
-    pTag->EOP = EOP;
-    pTag->PRE = PRE;
-    pTag->PRIM = PRIM;
-    pTag->FLG = FLG;
-    if (nReg > 16)
-    {
-        nReg = 16;
-    }
-    pTag->NREG = (nReg == 16) ? 0 : nReg;
-    if (nReg > 0)
-    {
-        pRegs += nReg - 1;
-        if (pRegs != NULL)
-        {
-            switch (nReg)
-            {
-            case 0:  pTag->REGS15 = *(pRegs--);
-            case 15: pTag->REGS14 = *(pRegs--);
-            case 14: pTag->REGS13 = *(pRegs--);
-            case 13: pTag->REGS12 = *(pRegs--);
-            case 12: pTag->REGS11 = *(pRegs--);
-            case 11: pTag->REGS10 = *(pRegs--);
-            case 10: pTag->REGS9  = *(pRegs--);
-            case 9:  pTag->REGS8  = *(pRegs--);
-            case 8:  pTag->REGS7  = *(pRegs--);
-            case 7:  pTag->REGS6  = *(pRegs--);
-            case 6:  pTag->REGS5  = *(pRegs--);
-            case 5:  pTag->REGS4  = *(pRegs--);
-            case 4:  pTag->REGS3  = *(pRegs--);
-            case 3:  pTag->REGS2  = *(pRegs--);
-            case 2:  pTag->REGS1  = *(pRegs--);
-            case 1:  pTag->REGS0  = *(pRegs--);
-            }
-        }
     }
 }

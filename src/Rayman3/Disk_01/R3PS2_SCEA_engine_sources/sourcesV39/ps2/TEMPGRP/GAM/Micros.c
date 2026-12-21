@@ -1420,12 +1420,3 @@ _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index)
 {
     return (_SND_tdstBlockEvent*)ga_pstBlockEventSlotMemory[s32_Index];
 }
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 67–73 */
-unsigned char MC_fn_ucIsCharacterInMainCharacterList(HIE_tdstSuperObject_* hCharacter) { tdstNodeMainCharacter_* hMainCharNode = g_stEngineStructure.hMainCharacterList.hFirstElementDyn; while (hMainCharNode != NULL) {
-    if (hMainCharNode->hCharacter == hCharacter) {
-        return 1;
-    }
-    hMainCharNode = hMainCharNode->hNextBrotherDyn; }
-    return 0;
-}

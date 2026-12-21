@@ -3652,9 +3652,3 @@ void GLI_v_DrawMirrorSuperObject(GLD_tdstViewportAttributes_* p_stVpt, HIE_tdstS
     PS2glEnd();
     GLI_g_ProjectionMode = 2;
 }
-
-void GLD_vCloseErr(void)
-{
-    GLD_M_vCloseAll();
-    exit(-4);
-}

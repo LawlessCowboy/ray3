@@ -3144,6 +3144,14 @@ void impPS2glSetGsRegister(int, unsigned long, unsigned long);
 /* worker A */
 void PS2glListAssembleQuads(void);
 void PS2glListSaveBuffer(int);
+void impPS2glAccum(unsigned int op, float value);
+
+/* addr: 0x00161b20  size: 12 bytes */
+void plyPS2glAccum(anon_29* param0)
+{
+    impPS2glAccum(*(unsigned int*)param0, ((float*)param0)[1]);
+}
+
 /* Not original source, needs cleaning up: permuter-found inline cast that
  * reproduces the retail register allocation of the quad copies. */
 inline quad* PS2glAsQuad(float* p)

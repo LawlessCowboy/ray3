@@ -388,6 +388,27 @@ extern "C" ESceeResult sceeMemCardGetDirList(unsigned int, unsigned int, char*, 
 extern "C" int sceScfGetLocalTimefromRTC(sceCdCLOCK*);
 extern "C" size_t strlen(const char*);
 
+/* addr: 0x00331dd0  size: 116 bytes */
+C_PS2MC_Manager::C_PS2MC_Manager()
+{
+    m_uiNextState = 2;
+    m_uiState = 0;
+    m_uiIdleState = 2;
+    m_bAutoSaveEnabled = 0;
+    m_bWillHaveToRestoreMenu2D = 0;
+    m_bMCChangedSinceLastSave = 0;
+    m_bPromptIsOn = 1;
+    m_bFirstBootCheckHasBeenDone = 0;
+    m_bPreBootCheckWasDone = 0;
+    m_bPreBootCheckHadNoMC = 0;
+    m_IPausedTheEngine = 0;
+    m_bCurrentlyWarningAboutMCRemoval = 0;
+    m_bActivated = 0;
+    m_bMemoryCardWasRemovedWhilePromptWasOff = 0;
+    m_bNeedToWarnUserAboutAutoSaveDisabled = 0;
+    m_bNeedToCheckAndWarnForMCFull = 3;
+}
+
 /* BCD <-> binary, as in the Sony libscf samples. */
 /* BCD conversions build the result in a local with += so the sum lands in the
  * low digit's register, as in retail. */
@@ -3157,13 +3178,4 @@ int PS2MC_fn_bHasBootCheckBeenDoneYet(void)
         return 0;
     }
     return ((C_PS2MC_Manager*)PS2MC_g_Manager)->m_bFirstBootCheckHasBeenDone;
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 158–163 */
-void TXT_PauseGameIWantToDrawThisStringNumber(int _iStringNumber)
-{
-    _JFFTXT_* p;
-    if (_iStringNumber < 0 || _iStringNumber >= 200)
-        return;
-    p = &g_JFFTXT[_iStringNumber]; p->ucDrawThisStringDuringPauseGame = 1;
 }
