@@ -101538,6 +101538,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawVertexArray.c",
       "status": "MATCH"
     },
+    "0x002bd6f0": {
+      "address": "0x002bd6f0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-asmvars-o3",
+      "name": "GLI_vRecomputeCharacterNormalsReal",
+      "size": 700,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawVertexArray.c",
+      "status": "MATCH"
+    },
     "0x002bd9b0": {
       "address": "0x002bd9b0",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",

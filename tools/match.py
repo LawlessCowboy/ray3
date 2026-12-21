@@ -79,6 +79,10 @@ UNFOLD_SOURCES_PATH = ROOT / 'config' / 'compiler-3.0.3-unfold-sources.txt'
 # does (tools/patch_mwcc_303.py). The list takes priority over the unfold list.
 SPUNFOLD_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b-spunfold' / 'mwccps2.exe'
 SPUNFOLD_SOURCES_PATH = ROOT / 'config' / 'compiler-3.0.3-spunfold-sources.txt'
+# pad7b whose back end keeps dead definitions of named variables until after
+# register allocation in functions whose IR optimiser was disabled by inline asm
+# (tools/patch_mwcc_asmvars.py). Function overrides only.
+ASMVARS_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b-asmvars' / 'mwccps2.exe'
 # Library files that additionally take '-O3,p' (see that file for evidence).
 LIBRARY_O3P_SOURCES_PATH = ROOT / 'config' / 'library-O3p-sources.txt'
 # Library files built with 3.0.1 (2002-01-23) instead of 3.0 (see that file).
@@ -277,6 +281,7 @@ FUNCTION_COMPILER_NAMES = {
     '3.0.3-pad7b': (LATE_GAME_MWCC, 'mwccps2-3.0.3-pad7b'),
     '3.0.3-pad7b-unfold': (UNFOLD_MWCC, 'mwccps2-3.0.3-pad7b-unfold'),
     '3.0.3-pad7b-spunfold': (SPUNFOLD_MWCC, 'mwccps2-3.0.3-pad7b-spunfold'),
+    '3.0.3-pad7b-asmvars': (ASMVARS_MWCC, 'mwccps2-3.0.3-pad7b-asmvars'),
 }
 
 

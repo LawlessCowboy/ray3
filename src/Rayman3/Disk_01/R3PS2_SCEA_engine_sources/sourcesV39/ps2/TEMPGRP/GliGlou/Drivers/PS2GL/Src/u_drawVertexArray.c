@@ -691,6 +691,7 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
     pTempArray = GLI_g_TempArray;
     FMask = 0x7f7f7f7f;
     Mask = 0xf;
+    pSPR = (void*)0x70000000;
     if (p_stEIT->d_stListOfFacesAdjacent == 0)
         return;
     Mask = 0xf;

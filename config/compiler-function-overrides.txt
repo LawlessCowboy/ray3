@@ -1,5 +1,6 @@
 # Functions verified with a different compiler from the rest of their unit:
-# FUNCTION COMPILER, where COMPILER is 3.0.1, 3.0.3-pad7b or 3.0.3-pad7b-unfold.
+# FUNCTION COMPILER, where COMPILER is a name in tools/match.py FUNCTION_COMPILER_NAMES
+# (3.0.3, 3.0.1, 3.0.3-pad7b, 3.0.3-pad7b-unfold, 3.0.3-pad7b-spunfold, 3.0.3-pad7b-asmvars).
 # tools/match.py compiles the whole unit with that compiler to check the
 # function. The Makefile still builds each unit with one compiler. An override
 # marks a unit whose retail build matches none of our compilers on its own.
@@ -136,4 +137,17 @@ DoFullScreenWaterEffectForMirror 3.0.1
 # GEO/GeoObj.c (3.0.1): GEO_vGetFaceSurfaceSpeed ends its asm madd.s sequence with 'li v0,1' before the last swc1 as retail does only under the 3.0.3 family (3.0/3.0.1 emit swc1 first); moving the whole file to 3.0.3 breaks GEO_xComputeIndexUsedByElements (1096/1080). User-approved 2026-12-19.
 GEO_vGetFaceSurfaceSpeed 3.0.3
 # GliGlou/Drivers/PS2GL/Src/u_drawVertexArray.c (3.0.1): GLI_vRecomputeCharacterNormalsReal needs the 3.0.3 family so the schedulable mtbpc clear lets the mtbpc/addiu/lw/lui/bnez/or block schedule as retail; moving the whole file to 3.0.3 loses GLI_vPrepareDisplayingAGOs and FastPS2Copy. User-approved 2026-12-19.
-GLI_vRecomputeCharacterNormalsReal 3.0.3-pad7b
+# Since 2026-12-21 (user-approved compiler patch) it uses 3.0.3-pad7b-asmvars
+# (tools/patch_mwcc_asmvars.py): pad7b whose back end, in a function where inline
+# asm disabled the IR optimiser (DisableDueToAsm), keeps a dead definition of a
+# NAMED variable through the pre-RA peephole and dead-code pass; the post-RA
+# peephole deletes it. With the dead 'pSPR = (void*)0x70000000;' in block 0
+# (retail .debug lists pSPR assigned but never coloured) it is 700/700, under
+# pad7b the extra pre-RA instruction is missing (2 rows, ori/li order).
+# Blast radius: the patch applied to every recorded MATCH built by a 3.0.3
+# compiler (2861 functions in 168 unit/compiler groups, each on a patched copy of
+# its own build) loses none; the same rule simulated in gdb on every unit with an
+# asm-disabled function (28 groups incl. 3.0.1) loses none. Keeping ALL dead
+# instructions of asm-disabled functions loses 11 (fn_vEngine, DisplayShadowVolumes,
+# PLD_fn_vLoadLevel, ...), so the named-variable condition is needed.
+GLI_vRecomputeCharacterNormalsReal 3.0.3-pad7b-asmvars
