@@ -2,7 +2,8 @@
 
 Read this before making any matching change. The project uses the Korean PS2
 ELF with CodeWarrior PS2 through Wibo: game sources build with 3.0.1
-(2002-01-23), or a patched 3.0.3 (2002-07-16; padloop limit 7, built by
+(2002-01-23), or unmodified 3.0.3 (2002-07-16) for the files in
+`config/compiler-3.0.3-stock-sources.txt` (measured to need no patch), or a patched 3.0.3 (2002-07-16; padloop limit 7, built by
 `tools/patch_mwcc_303.py`) for the files in
 `config/compiler-3.0.3-sources.txt`, or that build further patched to keep array
 member offsets unfolded (including retail's `addiu r,r,0`; same script) for the

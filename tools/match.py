@@ -63,6 +63,10 @@ DEFAULT_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0-011126' / 'mwccps2.exe'
 # PS2GL loses matches under the later builds, so the library stays on 3.0.
 # ``MWCC`` in the environment overrides both (probes, sweeps).
 GAME_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.1-020123' / 'mwccps2.exe'
+# Unmodified 3.0.3-020716 (config/compiler-3.0.3-stock-sources.txt, takes priority over
+# every other list): files whose recorded matches do not need the patched builds below.
+STOCK_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-020716' / 'mwccps2.exe'
+STOCK_SOURCES_PATH = ROOT / 'config' / 'compiler-3.0.3-stock-sources.txt'
 # 3.0.3-020716 with the padloop limit raised from 6 to 7; retail's build was
 # never released. Built by tools/patch_mwcc_303.py.
 LATE_GAME_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b' / 'mwccps2.exe'
@@ -168,6 +172,18 @@ def late_game_sources() -> set[str]:
     return _LATE_GAME_SOURCES
 
 
+_STOCK_SOURCES: set[str] | None = None
+
+
+def stock_sources() -> set[str]:
+    """Files built with unmodified 3.0.3 (config/compiler-3.0.3-stock-sources.txt)."""
+    global _STOCK_SOURCES
+    if _STOCK_SOURCES is None:
+        lines = STOCK_SOURCES_PATH.read_text().splitlines() if STOCK_SOURCES_PATH.exists() else []
+        _STOCK_SOURCES = {line.strip() for line in lines if line.strip() and not line.startswith('#')}
+    return _STOCK_SOURCES
+
+
 _SPUNFOLD_SOURCES: set[str] | None = None
 
 
@@ -230,6 +246,8 @@ def library_303_sources() -> set[str]:
 
 def owner_compiler(owner: Path | str) -> tuple[Path, str]:
     """(compiler, profile name) for a translation unit's owning source."""
+    if _relative_owner(owner) in stock_sources():
+        return STOCK_MWCC, f"mwccps2-3.0.3-020716-{'o3' if is_game_source(owner) else 'lib'}"
     if _relative_owner(owner) in spunfold_sources():
         suffix = 'o3' if is_game_source(owner) else 'lib'
         return SPUNFOLD_MWCC, f'mwccps2-3.0.3-pad7b-spunfold-{suffix}'
@@ -254,6 +272,7 @@ def compiler_profile(owner: Path | str, function: str | None = None) -> str:
 
 _FUNCTION_COMPILERS: dict[str, str] | None = None
 FUNCTION_COMPILER_NAMES = {
+    '3.0.3': (STOCK_MWCC, 'mwccps2-3.0.3-020716'),
     '3.0.1': (GAME_MWCC, 'mwccps2-3.0.1-020123'),
     '3.0.3-pad7b': (LATE_GAME_MWCC, 'mwccps2-3.0.3-pad7b'),
     '3.0.3-pad7b-unfold': (UNFOLD_MWCC, 'mwccps2-3.0.3-pad7b-unfold'),

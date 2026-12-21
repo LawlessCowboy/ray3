@@ -1,0 +1,236 @@
+# Files built with STOCK MWCC 3.0.3-020716 (the unmodified release), no padloop or unfold patch.
+# Each file here was measured on 2026-12-21 (build/joint/stock303/measure.py): every recorded match in it
+# still MATCHes on stock 3.0.3, so the patched compilers add nothing for it. The list takes priority over
+# all other compiler lists. Comments below were carried over from the list the entry left.
+
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIBase/List.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIBase/WPWayPt.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/CollGO.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/3dData.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/BlackBox.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/Anim.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/Culling.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Domat_PS2GL.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/VisuaSet.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/DNMRepor.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Mat/specif/MatPS2.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/vm_backup.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcJingle.cpp
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameDisp.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Engine.c
+# (from compiler-3.0.3-sources.txt)
+# GAM/specif/PC/DspFix.c (replaces LoadLvl.c, which has no code in retail): fn_vDisplayFix (moved here from LoadLvl.c, its true unit) needs 3.0.3 for the mtbpc scheduling; the 5 other recorded matches rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/PC/DspFix.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/ia_dnm.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Vis.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Fields.c
+# (from compiler-3.0.3-sources.txt)
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIBase/ActParam.c
+# (from compiler-3.0.3-sources.txt)
+# u_VertexBuffers.c: retail GetTotalSizeWithMipMaps inlines the float-to-
+# unsigned conversion (c.le.s 2^31 / trunc.w.s / or 0x80000000), which only
+# the 3.0.3 build emits; 3.0.1 lowers it to a jal fptoui (100/144 bytes).
+# The file holds no other recorded match.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_VertexBuffers.c
+# (from compiler-3.0.3-sources.txt)
+# HieMtStk.c: MWCC 3.0.1 pads the conditional branch target to 8 bytes via the
+# delay slot (480 vs the retail 476 bytes for HIE_fn_vFastPS2PushMatrix);
+# 3.0.3-020716 matches it byte-for-byte, and every recorded match in the file
+# still verifies under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HieMtStk.c
+# (from compiler-3.0.3-sources.txt)
+# MECOpt.c: MEC_fn_vPositionLimit is a verified 372/372 match only under
+# MWCC 3.0.3-020716 (3.0.1 emits one extra nop after the inline min.s/max.s
+# block); the file's four pre-existing recorded matches still verify under
+# 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECOpt.c
+# (from compiler-3.0.3-sources.txt)
+# MEC/DNMDynam.c: DNM_fn_vInitDynamic matches 1316/1316 only under MWCC
+# 3.0.3-020716 (3.0.1 leaves the ternary-boolean register/scheduling
+# different, 1312/1316); the file's other four functions match under both.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/DNMDynam.c
+# (from compiler-3.0.3-sources.txt)
+# GliGlou/Drivers/PS2GL/Src/u_drawAGO2.c: PS2GL library code inside the game
+# tree; GLI_vDisplaySerialLeaves/Flow/FlowBlured match only under
+# MWCC 3.0.3-020716 (3.0.1 leaves one instruction in a different slot) while
+# the file's three pre-existing recorded matches still verify under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawAGO2.c
+# (from compiler-3.0.3-sources.txt)
+# COL/CollObj.c: COL_xGetParallelBoxIndexOfElement matches 144/144 (bytes and
+# line map) only under MWCC 3.0.3-020716; under 3.0.1 the retail's base/index
+# register pair comes out swapped. All 16 other functions of the file (including
+# its nine pre-existing recorded matches) still MATCH under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/CollObj.c
+# (from compiler-3.0.3-sources.txt)
+# GliGlou/Drivers/PS2GL/Src/Init_PS2GL.c: TR_Report inlines the
+# (unsigned int)float conversion (lui 0x4f00 / c.le.s 2^31 / trunc.w.s / or
+# 0x80000000) which 3.0.1 lowers to a jal fptoui; all 23 pre-existing
+# recorded matches in the file still MATCH under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Init_PS2GL.c
+# (from compiler-3.0.3-sources.txt)
+# SND_R3/src/sndcextraeventactor.cpp: the two fn_bIsSoundPlaying overloads
+# evaluate the arguments of apObjects[i]->fv_vExecCmd(4, &oBoolRef)
+# left-to-right, which 3.0.1 gets right-to-left; 3.0.3-020716 reproduces
+# retail exactly. All 18 other recorded matches in the file still verify.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcextraeventactor.cpp
+# (from compiler-3.0.3-sources.txt)
+# GAM/MultiVP.c: the retail inlines the float-to-unsigned conversion
+# (lui 0x4F00 / c.le.s 2^31 / trunc.w.s / or 0x80000000) in the viewport grid
+# maths, which 3.0.1 lowers to a jal fptoui; all 20 recorded matches in the
+# file still verify under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/MultiVP.c
+# (from compiler-3.0.3-sources.txt)
+# AI/AIGame/CAM_Act.c: fnv_MoveAToB and fn_p_stCamCineInit are byte-exact only
+# under MWCC 3.0.3-020716; all nine pre-existing recorded matches still verify
+# under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Act.c
+# (from compiler-3.0.3-sources.txt)
+# MEC/MECBhv.c: MEC_fn_lComputeCall is byte-exact (bytes and line map) only
+# under MWCC 3.0.3-020716: the %hi(global)-in-delay-slot shape and the
+# lui v0 / ori v1,v0 float-constant shape both need the later build. The file
+# has no other recorded match.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECBhv.c
+# (from compiler-3.0.3-sources.txt)
+# AI/AIGame/AICommonTools.c: fn_CollisionRayCast matches only under MWCC
+# 3.0.3-020716 (3.0.3 emits the punned global store as a one-shot constant
+# address, 3.0.1 materialises it in a register); all six pre-existing recorded
+# matches in the file still verify under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/AICommonTools.c
+# (from compiler-3.0.3-sources.txt)
+# VID/Specif/videodec.c: videoDecCreate matches 252/252 only under MWCC
+# 3.0.3-020716 (3.0.1 evaluates the a1/a2 arguments of its five
+# sceMpegAddCallback calls in the opposite order); all 15 other recorded
+# matches in the file still verify under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/VID/Specif/videodec.c
+# (from compiler-3.0.3-sources.txt)
+# GameEng.c: moved back to 3.0.1. fn_vClearDynamicHierarchy and
+# GAM_fn_vUpdateDynamicHierarchy_New need 3.0.1's short-loop padding and delay
+# slots and cannot reach retail size under 3.0.3. Trade-off: fn_vToggleCinemascope
+# matches only under 3.0.3 (store scheduling; 30 statement orders tried).
+# AI/AIGame/Operator.c: fn_p_stAffectOperator matches 2564/2564 only under MWCC
+# 3.0.3-020716 (3.0.1 misses its delay-slot fills and grows it by over 100
+# bytes); all 11 other recorded matches in the file still verify under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Operator.c
+# (from compiler-3.0.3-sources.txt)
+# MEC/MECBase.c: MEC_fn_vUpdateSpeed reaches its exact 360-byte shape only under
+# 3.0.3 (no asm hazard nop after max.s); the file's 6 recorded matches all hold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECBase.c
+# (from compiler-3.0.3-sources.txt)
+# AI/AIGame/CAM_Proc.c: CAM_fn_p_stChangeConstants fixes 16 register rows only under
+# 3.0.3; the file's 18 recorded matches all hold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Proc.c
+# (from compiler-3.0.3-sources.txt)
+# matsp.c: +MAT_fn_vInitTransformationAndType (scheduling of the sqrt.s asm blocks), none of its 4 recorded matches lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/mat/matsp.c
+# (from compiler-3.0.3-sources.txt)
+# SCT/Sector.c: +SCT_fn_vTestChangeSectorWithHistory (3.0.1 keeps a different schedule), and
+# SCT_fn_vGetSymMatrixOfCameraInMirror reaches EQUIVALENT only here: 3.0.3 folds &v.xX of an
+# int-copied stack vector while keeping &v.xY/&v.xZ in registers, as retail does. All 21
+# recorded matches still MATCH under both builds (-0/+1).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sector.c
+# (from compiler-3.0.3-sources.txt)
+# HieDraw.c: HIE_fn_vSendCharacterDynShadowToViewPort inlines the same VU0 push
+# as HieMtStk.c and matches only under 3.0.3 (3.0.1 leaves its branch delay
+# slots unfilled); every other recorded match in the file still verifies.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HieDraw.c
+# (from compiler-3.0.3-sources.txt)
+# AI/AIGame/CAM_Fnct.c: CAM_fn_p_stGetBestPos copies its stVec local with
+# '((unsigned int*)&stVec)[i]' word stores. 3.0.3 folds the stack address into
+# 'sw r,0x110(sp)' but still treats each store as a pointer store, so it
+# reloads stStruct.hCineinfo between words as retail does. 3.0.1 instead puts
+# the address in a register. Measured 13/13 under 3.0.3, 12/13 under 3.0.1.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Fnct.c
+# (from compiler-3.0.3-sources.txt)
+# playevts.c: +1 (fn_vPlayLastEventsBeforeRestart; 3.0.1 swaps andi/move at +0x5c), 0 lost (all 9 functions probed).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/playevts.c
+# (from compiler-3.0.3-sources.txt)
+# Picture.cpp: +1 (GLI_vUncompress_256x256_Screenshot; 3.0.1 calls fptoui where retail inlines the float->unsigned conversion), 0 lost (all recorded matches probed).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Picture.cpp
+# (from compiler-3.0.3-sources.txt)
+# DNMMTH.c: +1 (MTH_p_stRotationMulVector; 3.0.1 materialises stack addresses for int-word vector copies), 0 lost (all 3 functions probed).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/DNMMTH.c
+# (from compiler-3.0.3-sources.txt)
+# joyps2.c: INOPS2_fn_wRegisterJoystick gains (retail converts float->unsigned
+# inline in the wait loops, c.le.s/trunc.w.s; 3.0.1 calls fptoui); other
+# recorded matches in the file still MATCH, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/ino/ps2/joyps2.c
+# (from compiler-3.0.3-sources.txt)
+# MECPfm.c: +MEC_fn_vDynamicComputeAbsoluteMatrix (retail fills bc1t/jal delay slots with move a0; 3.0.1 puts addiu t1 there); other recorded matches in the file still MATCH, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECPfm.c
+# (from compiler-3.0.3-sources.txt)
+# StdGame.c: +fn_vStdGameInit (3.0.1 builds each &v.xX of an int-copied stack vector in a register, 1180 vs 1132 bytes; 3.0.3 folds it); every other function in the file checked under both compilers, 0 lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/StdGame.c
+# (from compiler-3.0.3-sources.txt)
+# initeng.cxx: moved for the permuter. fn_vFirstInitEngine is EQUIVALENT under 3.0.3 (1468/1468; only an a0/v1 swap in inlined fn_ulReadUncached) but 1480/1468 under 3.0.1 (3.0.1 CSEs the 0x1000D4xx hardware addresses). The four recorded matches (GAM_fn_vLoadTextures, fn_vInitEngineWhenInitApplication, fn_vInitLevelLoop, fn_vDesInitLevelLoop) still MATCH under 3.0.3.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/initeng.cxx
+# (from compiler-3.0.3-sources.txt)
+# Cond.c: moved so fn_p_st_UserEvent_IsSet matches (532/532 under 3.0.3; 548/532 under 3.0.1, which sends *(int*)&local.field copies through address registers). Sonnet/Opus worker rechecked all recorded Cond.c matches under 3.0.3: none lost (re-verified below).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Cond.c
+# (from compiler-3.0.3-sources.txt)
+# WatrPlan.c: trial under 3.0.3 (user-approved 2026-11-26): 3.0.1 materialises the punned local address in GLI_vSinusEffetOn3DVertex (272 vs 268 bytes).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/WatrPlan.c
+# (from compiler-3.0.3-sources.txt)
+# MSlight.c: trial under 3.0.3 (user-approved 2026-11-29): fn_vUpdateLight's retail frame, saved-register count and &local folding only line up under 3.0.3 (1784 vs 1780 bytes); all 28 recorded matches in the file still MATCH under 3.0.3-pad7b.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/MSlight.c
+# (from compiler-3.0.3-sources.txt)
+# MECCol.c: gains MEC_fn_vEdgeAnalysis (3.0.1 builds a base pointer for word
+# copies into stack vectors); no recorded match lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECCol.c
+# (from compiler-3.0.3-sources.txt)
+# vu0prg.c: VU0_fn_vWaitEndLoadVU0 needs 3.0.3 at optimization_level 0 for retail's lui at,0x1001; lw -0x8000(at) absolute access (3.0.1 emits lui/ori/lw). Auto-add per standing approval; see verify-recorded note.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/VU0/vu0prg.c
+# (from compiler-3.0.3-sources.txt)
+# pld_call.c: PLD_fn_vLoadFix matches 2428/2428, relocs 200/200 only under 3.0.3-pad7b (3.0.1: 2420/2428), with scoped opt_strength_reduction/opt_lifetimes/opt_loop_invariants off, a goto dead loop and a hand-hoisted font base; the 12 recorded matches and 53 data objects still hold. Auto-add per standing approval.
+# Micros.c: fn_s32ObjectTypeAnimationExtraCoef matches 484/484 only under 3.0.3-pad7b (3.0.1 schedules the third sqrt.s straight after its madd.s; 3.0.3 lets independent C issue between them); the 28 recorded matches and 12 data objects still hold. User-approved 2026-12-12.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Micros.c
+# (from compiler-3.0.3-sources.txt)
+# SectInfo.c (user-approved 2026-12-13): GAM_fn_vSectInfoTestChangeSectorForCharacter matches 1208/1208 only under 3.0.3 (3.0.1 keeps &stCurrentPosition in a register: 1236/1208); the 15 other recorded matches still hold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/SectInfo.c
+# (from compiler-3.0.3-sources.txt)
+# Basic.c (user-approved 2026-12-13): GAM_fn_vAskToChangeLevelWithTransition matches 1520/1520 with relocs 56/56 only under 3.0.3-pad7b (3.0.1: first difference +0x4d2, keeps &stCameraPos and the Vtmp element-0 address in registers where retail folds them into off(sp)). All 27 recorded Basic.c matches still MATCH under both compilers.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Basic.c
+# (from compiler-3.0.3-sources.txt)
+# ShadDraw.c (user-approved 2026-12-14): shw_fn_vInternalDrawShadow matches 2740/2740 with relocs 52/52 only under 3.0.3 (3.0.1: 2748/2740; FP-register zero stores and late constant loads). All 6 recorded matches still MATCH under both compilers.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SHW/ShadDraw.c
+# (from compiler-3.0.3-sources.txt)
+# PO/Specif/PhObjs.c: PIC_bIntersectSegmentWithCollideObject matches (520/520) only under 3.0.3 (3.0.1: 74 words off, VU0 helper's temp vector addressed through registers); PO_fn_hGetCollideSet still matches.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PO/Specif/PhObjs.c
+# (from compiler-3.0.3-sources.txt)
+# GAM/GameMain.c: fn_vTreatCharactersInSector matches (1040/1040) only under 3.0.3 (3.0.1: 1044/1040, one nop-vs-branch row at +0x274); it is the file's only function.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMain.c
+# (from compiler-3.0.3-sources.txt)
+# u_NewSprites.c: GLI_vDisplayBigBossLifeBars matches (2648/2648) only under 3.0.3 (3.0.1 calls fptoui for the (unsigned int)CenterIcon conversion where retail converts inline); the 4 other recorded matches still match under 3.0.3-pad7b.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_NewSprites.c
+# (from compiler-3.0.3-sources.txt)
+# GAM/specif/GameDisp.cxx: GAM_MultiVP_fn_bWriteFrameToViewPort matches (804/804) under the 3.0.3 family only (3.0.1: 836/804, schedules the mtbpc zero asm helper differently); it is the unit's only function, so the move loses no recorded match.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/GameDisp.cxx
+# (from compiler-3.0.3-sources.txt)
+# AI/AIGame/CAM_Base.c: CAM_fn_vConstraintMoveAfterVisFailure matches (804/804) only under the 3.0.3 family (3.0.1: 808/804, one unfilled bc1t delay-slot nop at +0x168); the file's other recorded matches were rechecked under this compiler.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Base.c
+# (from compiler-3.0.3-sources.txt)
+# GEO/GEO_Ed/GeoObjEd.c: GEO_vTurnLookAt matches (1332/1332) only under the 3.0.3 family (3.0.1: 1340/1332, addiu addresses for the stack-vector word copy where retail folds the offsets); the file's four other recorded matches were rechecked under this compiler.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GEO_Ed/GeoObjEd.c
+# (from compiler-3.0.3-sources.txt)
+# SCT/Sectdraw.c: +SCT_fn_vSendSectorWhereIAmToViewport (3.0.1 adds hazard nops before jal and drops the loop-head alignment nop); the 5 recorded matches rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectdraw.c
+# (from library-3.0.3-sources.txt)
+# PS2GL_Fog.c (user-approved 2026-12-16): impPS2glFogfv matches under library 3.0.3 with a plain (unsigned int)fValue cast.
+src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Fog.c

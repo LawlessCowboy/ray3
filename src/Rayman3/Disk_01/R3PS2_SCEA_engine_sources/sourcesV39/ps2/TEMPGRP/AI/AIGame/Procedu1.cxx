@@ -7037,6 +7037,21 @@ tdstNodeInterpret_* fn_p_stSetVideoOptions(HIE_tdstSuperObject_* p_SuperObjPerso
     return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 }
 
+/* Not original source: stand-in for code the linker stripped.  Retail
+ * Procedu1.cxx lines 6155-6303 (between fn_p_stSetVideoOptions and
+ * fn_p_stTemporalChangeSighting) emit no code in the ELF.  Something in the
+ * stripped code called a runtime helper taking two GPR arguments
+ * (soft-double arithmetic/compare).  MWCC never resets the argument-register
+ * list it attaches to runtime-helper calls, and under -inline deferred this
+ * code is compiled before fn_p_stReadAnalogJoystickMario, so that function's
+ * fptodp/dptofp calls are recorded as using a0/a1 too.  That keeps a0/a1 off
+ * the AI_xSign temporaries around them, as retail shows (a2).  The body below
+ * is a guess; only its dpdiv call matters. */
+static float fn_xStrippedDoubleHelper(float x)
+{
+    return (float)((double)x / 1024.0);
+}
+
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Procedu1.cxx lines 6304–6445 */
 /* addr: 0x0022f620  size: 860 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
