@@ -1424,10 +1424,11 @@ int gp_stActualWorld;
 int gp_stNewActualWorld;
 int g_a_hSOCurrentMainSector[4];
 int g_lSoundObjectTypeAmbiance;
-void (*fn_vTransitionDeallocatorEven)(void*);
-void (*fn_vTransitionDeallocatorOdd)(void*);
-void* (*fn_pvTransitionAllocatorEven)(unsigned int);
-void* (*fn_pvTransitionAllocatorOdd)(unsigned int);
+/* Functions in specif/ps2/transition.cxx (0x28d8a0-0x28d8e0), not data. */
+void fn_vTransitionDeallocatorEven(void*);
+void fn_vTransitionDeallocatorOdd(void*);
+void* fn_pvTransitionAllocatorEven(unsigned int);
+void* fn_pvTransitionAllocatorOdd(unsigned int);
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

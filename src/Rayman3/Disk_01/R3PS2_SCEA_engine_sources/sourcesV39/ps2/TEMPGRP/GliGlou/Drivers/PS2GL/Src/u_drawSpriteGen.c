@@ -1385,7 +1385,7 @@ static int gs_keepit1;
 float GLI_g_stYVecta[4];
 float GLI_g_stXVecta[4];
 tagGLcontext g_PS2glContext;
-float a64_fSinTable[1024];
+extern float a64_fSinTable[1024]; /* defined in WatrPlan.c (512 floats); this unit declared it with 1024 */
 float g_ffFrameTime;
 float YRESf;
 float XRESf;

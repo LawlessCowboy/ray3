@@ -28,7 +28,8 @@ struct anon_0 {
     unsigned char m_ucStatus; /* +0x0 */
 };
 
-short (*INOPS2_fn_wReadJoystick)(stDevice*);
+/* A function in ino/ps2/joyps2.c (0x2eef90); the debug record is a declaration of subroutine type, not a pointer. */
+short INOPS2_fn_wReadJoystick(stDevice*);
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

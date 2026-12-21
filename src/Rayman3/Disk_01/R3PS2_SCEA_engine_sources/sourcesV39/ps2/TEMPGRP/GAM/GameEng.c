@@ -1656,8 +1656,52 @@ void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject_* hSuperObj);
 void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject_* hSuperObj, HIE_tdstSuperObject_* hMainChar, MTH3D_tdstVector_* p_stMainCharTranslation);
 void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject_* _hSO);
 
-extern void HIE_fn_vSuperObjectAddHead(HIE_tdstSuperObject_* hFather, HIE_tdstSuperObject_* hChild);
-extern void HIE_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* hFather, HIE_tdstSuperObject_* hChild);
+/* HieSpObj.h: retail emits these inline functions out of line in this unit
+ * (weak symbols at 0x260380/0x260450), the only one that calls them. */
+#define HIE_M_vIsolateDyn(h)                                                        \
+{                                                                                   \
+    if ((h)->hNextBrotherDyn != NULL)                                               \
+        (h)->hNextBrotherDyn->hPrevBrotherDyn = (h)->hPrevBrotherDyn;               \
+    if ((h)->hPrevBrotherDyn != NULL)                                               \
+        (h)->hPrevBrotherDyn->hNextBrotherDyn = (h)->hNextBrotherDyn;               \
+    if ((h)->hFatherDyn != NULL)                                                    \
+    {                                                                               \
+        (h)->hFatherDyn->lNumberOfElementsDyn--;                                    \
+        if ((h)->hFatherDyn->hFirstElementDyn == (h))                               \
+            (h)->hFatherDyn->hFirstElementDyn = (h)->hNextBrotherDyn;               \
+        if ((h)->hFatherDyn->hLastElementDyn == (h))                                \
+            (h)->hFatherDyn->hLastElementDyn = (h)->hPrevBrotherDyn;                \
+    }                                                                               \
+    (h)->hNextBrotherDyn = NULL; (h)->hPrevBrotherDyn = NULL; (h)->hFatherDyn = NULL; \
+}
+
+inline void HIE_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
+{
+    HIE_M_vIsolateDyn(_hSprObj);
+    _hSprObj->hNextBrotherDyn = NULL;
+    _hSprObj->hPrevBrotherDyn = _hNewFather->hLastElementDyn;
+    _hSprObj->hFatherDyn = _hNewFather;
+    if (_hNewFather->hFirstElementDyn == NULL)
+        _hNewFather->hFirstElementDyn = _hSprObj;
+    else
+        _hNewFather->hLastElementDyn->hNextBrotherDyn = _hSprObj;
+    _hNewFather->hLastElementDyn = _hSprObj;
+    _hNewFather->lNumberOfElementsDyn++;
+}
+
+inline void HIE_fn_vSuperObjectAddHead(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
+{
+    HIE_M_vIsolateDyn(_hSprObj);
+    _hSprObj->hPrevBrotherDyn = NULL;
+    _hSprObj->hNextBrotherDyn = _hNewFather->hFirstElementDyn;
+    _hSprObj->hFatherDyn = _hNewFather;
+    if (_hNewFather->hLastElementDyn == NULL)
+        _hNewFather->hLastElementDyn = _hSprObj;
+    else
+        _hNewFather->hFirstElementDyn->hPrevBrotherDyn = _hSprObj;
+    _hNewFather->hFirstElementDyn = _hSprObj;
+    _hNewFather->lNumberOfElementsDyn++;
+}
 extern HIE_tdstSuperObject_* HIE_fn_hGetElementFormFixViewport(short xIndex);
 extern tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void);
 extern tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(tdstAlwaysActiveCharacter_* hCharNode, unsigned char bTestDynamicAlwaysActive);
@@ -1689,8 +1733,6 @@ inline void GAM_vActivateActor(HIE_tdstSuperObject_* hActor, unsigned char bIsAn
 extern HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListHead(void);
 extern HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListNext(HIE_tdstSuperObject_* hSectorSO);
 extern int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject_* hSectorSO);
-extern void HIE_fn_vSuperObjectAddHead(HIE_tdstSuperObject_* hFather, HIE_tdstSuperObject_* hChild);
-extern void HIE_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* hFather, HIE_tdstSuperObject_* hChild);
 
 /* The dynamic list operations are macros in retail: they expand in place. */
 #define GAM_M_ListIsolate(h) \
@@ -2835,33 +2877,13 @@ void GAM_fn_vAddActorsFromNewlyActiveSectors(void)
 {
     SECT_tdstListOfSOCharacters_* hCharacterList;
     HIE_tdstSuperObject_* hSectorSO;
-    HIE_tdstSuperObject_* hActor;
-    tdstEngineObject_* p_stCharacter;
-    tdstStandardGame_* p_stStandardGame;
 
     for (hSectorSO = SECT_fn_hGetActiveSectorListHead(); hSectorSO != NULL; hSectorSO = SECT_fn_hGetActiveSectorListNext(hSectorSO))
     {
         if (SECT_fn_bIsSectorNewlyActive(hSectorSO))
         {
             for (hCharacterList = hSectorSO->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacterList != NULL; hCharacterList = hCharacterList->hNextBrotherDyn)
-            {
-                hActor = hCharacterList->hPointerOfCharacter;
-                p_stCharacter = hActor->hLinkedObject.p_stCharacter;
-                p_stStandardGame = p_stCharacter->h_StandardGame;
-                if (((unsigned char)((p_stStandardGame->ucMiscFlags & 2) ? 1 : 0)) == 1
-                    && p_stStandardGame->ucImportance <= g_stEngineStructure.ucCurrentImportance
-                    && !(((unsigned char)((p_stStandardGame->ucMiscFlags & 1) ? 1 : 0))
-                         && p_stStandardGame->eInitFlagWhenDeadOrTaken >= 2
-                         && ((unsigned char)((p_stStandardGame->ucMiscFlags & 1) ? 1 : 0)))
-                    && hActor->hFatherDyn == (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)
-                {
-                    if (hActor->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
-                        HIE_fn_vSuperObjectAddHead((HIE_tdstSuperObject_*)gp_stDynamicWorld, hActor);
-                    else
-                        HIE_fn_vSuperObjectAddTail((HIE_tdstSuperObject_*)gp_stDynamicWorld, hActor);
-                    p_stCharacter->h_StandardGame->ucMiscFlags |= 4;
-                }
-            }
+                GAM_vActivateActor(hCharacterList->hPointerOfCharacter, 1);
         }
     }
 }

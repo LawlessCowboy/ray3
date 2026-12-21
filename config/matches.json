@@ -98530,6 +98530,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoObj.c",
       "status": "MATCH"
     },
+    "0x002a1cd0": {
+      "address": "0x002a1cd0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "GEO_vGetFaceSurfaceSpeed",
+      "size": 608,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoObj.c",
+      "status": "MATCH"
+    },
     "0x002a1f30": {
       "address": "0x002a1f30",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",

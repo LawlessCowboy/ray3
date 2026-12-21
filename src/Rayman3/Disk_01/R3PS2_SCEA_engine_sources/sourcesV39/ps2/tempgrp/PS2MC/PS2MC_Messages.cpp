@@ -3695,7 +3695,7 @@ extern "C" void PS2MC_SetDisplayMessage(PS2MC_tdeMessageID _MessageID, unsigned 
 extern "C" char* strstr(const char* _pString, const char* _pSubString);
 extern "C" char* Strcat(char* _pDest, const char* _pSource);
 extern "C" int sprintf(char* _pBuffer, const char* _pFormat, ...);
-extern "C" void TXT_vAfficheSpecialWithTransparency(float _xAlpha, char* _pText, float* _pPosition);
+extern "C" void TXT_vAfficheSpecialWithTransparency(char* _pText, float* _pPosition, float _xAlpha);
 extern "C" unsigned char IPT_fn_bIsJustValidated(IPT_tdstEntryElement_* _hEntryElement);
 extern "C" void IPT_fn_vReadInput(unsigned int ulCurrentTime);
 extern "C" int fn_bHasBeenPausedForController(void);
@@ -3729,7 +3729,7 @@ void C_PS2MC_Message::Display(void)
             else { Strcat(TempString, "\\c125:125:125:"); }
             Strcat(TempString, PS2MC_g_Buttons[g_CurrentLanguage][m_pCurrentMessage->cChoice3]);
         }
-        TXT_vAfficheSpecialWithTransparency(255.0f, TempString, &m_a3fMessagePosition[0]);
+        TXT_vAfficheSpecialWithTransparency(TempString, &m_a3fMessagePosition[0], 255.0f);
     }
 }
 

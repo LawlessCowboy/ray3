@@ -2489,7 +2489,7 @@ int PS2glAllocator64;
 MTH3D_tdstVector_ stSinEffectAmp;
 float a3_xSinEffectBaseMesh[3];
 float GLI_fF2pow24;
-float a64_fSinTable[128];
+extern float a64_fSinTable[128]; /* defined in WatrPlan.c (512 floats); this unit declared it with 128 */
 void (*PS2glLiberator)(void*);
 tagGLcontext g_PS2glContext;
 int GLI_BIG_GLOBALS_gs_st_CurrentMatrix;

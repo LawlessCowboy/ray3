@@ -1385,7 +1385,7 @@ static inline float AGO_MTH_xAbs(float xValue)
 extern int GLI_vDrawWorldOrthoPlanarSprite(MTH3D_tdstVector_* param0, GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, int param8);
 extern int GLI_vDrawWorldSpriteOpt(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime);
 extern void GLI_vDisplayFrame(float* a3_fPosition, float* a3_fDirection, float fTransparency, GLD_tdstViewportAttributes_* p_stVpt);
-extern void GLI_vDrawWorldSemiLookatSprite(MTH3D_tdstVector_* p_stPos1, MTH3D_tdstVector_* p_stPos2, float SizeX, float AnimTime, float Angle1, float Angle2, GLI_tdstMaterial_* hMaterial, GLD_tdstViewportAttributes_* p_stVpt, int bMode);
+extern void GLI_vDrawWorldSemiLookatSprite(MTH3D_tdstVector_* p_stPos1, MTH3D_tdstVector_* p_stPos2, GLI_tdstMaterial_* hMaterial, int p_stVpt, float SizeX, float AnimTime, int bMode, float Angle1, float Angle2);
 extern int GLI_vDrawWorldSpriteWithUVAnimation(GLI_tdstMaterial_* hMaterial, MTH3D_tdstVector_* p_stPos, float SizeX, float SizeY, float AnimTime);
 extern int GLI_vDrawWorldPlanarSprite(MTH3D_tdstVector_* p_stPos, GLI_tdstMaterial_* hMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stVpt, unsigned int AnimTime);
 extern void GLI_vDrawWorldQuadOpt(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVector_* p_stA, MTH3D_tdstVector_* p_stB, MTH3D_tdstVector_* p_stC, MTH3D_tdstVector_* p_stD, GLI_tdstMaterial_* hMaterial);
@@ -3908,7 +3908,7 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
         }
         else if ((p->ulType & 0xF0000000) == 0x70000000)
         {
-            GLI_vDrawWorldSemiLookatSprite((MTH3D_tdstVector_*)p->a3_fPosition, (MTH3D_tdstVector_*)p->a3_fDirection, p->fScale[0], (float)p->AnimTime, 0.0f, 0.0f, (GLI_tdstMaterial_*)p->VisualMaterial, _p_stViewport, 1);
+            GLI_vDrawWorldSemiLookatSprite((MTH3D_tdstVector_*)p->a3_fPosition, (MTH3D_tdstVector_*)p->a3_fDirection, (GLI_tdstMaterial_*)p->VisualMaterial, (int)_p_stViewport, p->fScale[0], (float)p->AnimTime, 1, 0.0f, 0.0f);
         }
         else if ((p->ulType & 0xF0000000) == 0x80000000)
         {
@@ -4044,7 +4044,7 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 NewPos.xX += dx * VX.xX + dy * VY.xX;
                 NewPos.xY += dx * VX.xY + dy * VY.xY;
                 NewPos.xZ += dx * VX.xZ + dy * VY.xZ;
-                GLI_vDrawWorldSemiLookatSprite(&OldModifiedPos, &NewPos, p->fScale[0], (float)p->AnimTime, (i == 0) ? 0.0f : Alpha, A2, (GLI_tdstMaterial_*)(unsigned int)p->VisualMaterial, _p_stViewport, 0);
+                GLI_vDrawWorldSemiLookatSprite(&OldModifiedPos, &NewPos, (GLI_tdstMaterial_*)(unsigned int)p->VisualMaterial, (int)_p_stViewport, p->fScale[0], (float)p->AnimTime, 0, (i == 0) ? 0.0f : Alpha, A2);
                 AGO_MTH3D_M_vCopyVector(&OldModifiedPos, &NewPos);
             }
         }

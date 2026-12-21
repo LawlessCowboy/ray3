@@ -1763,7 +1763,7 @@ extern "C" unsigned int AGO2_MEM_Alloc(unsigned int Size);
 extern "C" void AGO_Define_OrthogonalVectors(MTH3D_tdstVector_* p_stDirection, MTH3D_tdstVector_* p_stVector1, MTH3D_tdstVector_* p_stVector2);
 extern "C" char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle);
 extern "C" void GLI_vEndWorldSprites(void);
-extern "C" void GLI_vDrawWorldQuadWithUVsAndFade(GLD_tdstViewportAttributes_* hVp, MTH3D_tdstVector_* p_stP1, MTH3D_tdstVector_* p_stP2, MTH3D_tdstVector_* p_stP3, MTH3D_tdstVector_* p_stP4, GLI_tdstMaterial_* hMaterial, float fU0, float fV0, float fU1, float fV1, float fAlpha, float fFade);
+extern "C" void GLI_vDrawWorldQuadWithUVsAndFade(GLD_tdstViewportAttributes_* hVp, MTH3D_tdstVector_* p_stP1, MTH3D_tdstVector_* p_stP2, MTH3D_tdstVector_* p_stP3, MTH3D_tdstVector_* p_stP4, float fU0, float fV0, float fU1, float fV1, GLI_tdstMaterial_* hMaterial, float fAlpha, float fFade);
 struct _Toby_Part_;
 struct _Toby_ {
     unsigned int NbAllocatedSegments; /* +0x0 */
@@ -6989,7 +6989,7 @@ void AGO3_SphericalRadiance::Display(GLD_tdstViewportAttributes_* hVp)
     for (i = 0; i < m_ulNumRays; i++)
     {
         GLI_vSetGlobalAlpha(255.0f);
-        GLI_vDrawWorldQuadWithUVsAndFade(hVp, &pstSprite->P5, &pstSprite->P6, &pstSprite->P4, &pstSprite->P3, m_pMat1, m_fFinalValue[0], m_fFinalValue[1], 1.0f + m_fFinalValue[0], 1.0f + m_fFinalValue[1], 1.0f, 0.1f);
+        GLI_vDrawWorldQuadWithUVsAndFade(hVp, &pstSprite->P5, &pstSprite->P6, &pstSprite->P4, &pstSprite->P3, m_fFinalValue[0], m_fFinalValue[1], 1.0f + m_fFinalValue[0], 1.0f + m_fFinalValue[1], m_pMat1, 1.0f, 0.1f);
         pstSprite++;
     }
 }

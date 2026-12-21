@@ -651,6 +651,7 @@ unsigned char GEO_vGetFaceSurfaceSpeed(GEO_tdstGeometricObject_* hObject, short 
     int bScrollMode;
     float xUSpeed, xVSpeed;
     MTH2D_tdstVector_ vABCSpeed2D;
+    MTH2D_tdstVector_ vOldUVSpeed, vSaveUVSpeed;
 
     MTH3D_M_vNullVector(p_vSpeed);
     if (hObject->d_xListOfElementsTypes[xElement] != 1)
@@ -665,6 +666,13 @@ unsigned char GEO_vGetFaceSurfaceSpeed(GEO_tdstGeometricObject_* hObject, short 
     }
     if (!bScrollMode)
         return 0;
+    /* Stand-in for dead code on retail's code-free lines 885-886: an unscaled
+       copy of the scrolling speed that nothing reads.  The whole-struct copy
+       survives until common-subexpression elimination, which makes the
+       xVSpeed load a low-numbered temporary (retail: U chain in f1, V load
+       hoisted into f2); it leaves no code. */
+    MTH2D_M_vSetVectorElements(&vOldUVSpeed, xUSpeed, xVSpeed);
+    vSaveUVSpeed = vOldUVSpeed;
     xUSpeed = 60.0f * -xUSpeed;
     xVSpeed = 60.0f * -xVSpeed;
     p_stListOfTripled = p_stElement->d_stListOfFacesTripled + xFace;
