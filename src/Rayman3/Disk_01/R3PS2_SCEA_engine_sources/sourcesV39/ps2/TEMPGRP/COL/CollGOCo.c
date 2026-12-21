@@ -332,47 +332,17 @@ void COL_fn_vGetCollidedEgde(int Ind, MTH3D_tdstVector_* _pV1, MTH3D_tdstVector_
 int COL_fn_iNbCollidedEdges(void);
 void COL_fn_vResetNbCollidedEdges(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGOCo.c lines 71–71 */
-/* addr: 0x0024da10  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 71
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void COL_fn_vResetNbCollidedEdges(void)
 {
     g_NbCollidedEdges = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGOCo.c lines 76–76 */
-/* addr: 0x0024da00  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 76
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int COL_fn_iNbCollidedEdges(void)
 {
     return g_NbCollidedEdges;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGOCo.c lines 80–83 */
-/* addr: 0x0024d9a0  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 80
- *   +0x0014 -> line 82
- *   +0x0018 -> line 80
- *   +0x001c -> line 82
- *   +0x0020 -> line 80
- *   +0x0024 -> line 82
- *   +0x0028 -> line 80
- *   +0x003c -> line 81
- *   +0x0054 -> line 82
- *   +0x0058 -> line 83
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void COL_fn_vGetCollidedEgde(int Ind, MTH3D_tdstVector_* _pV1, MTH3D_tdstVector_* _pV2, int* i)
 {
 {
@@ -413,74 +383,6 @@ inline void COL_fn_vAddCollidedEdge(int Ind)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGOCo.c lines 120–267 */
-/* addr: 0x0024d2e0  size: 1728 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 120
- *   +0x0040 -> line 136
- *   +0x0044 -> line 120
- *   +0x005c -> line 136
- *   +0x0068 -> line 139
- *   +0x008c -> line 142
- *   +0x0098 -> line 143
- *   +0x00c0 -> line 145
- *   +0x00c8 -> line 148
- *   +0x00e8 -> line 155
- *   +0x00f8 -> line 153
- *   +0x00fc -> line 155
- *   +0x0110 -> line 160
- *   +0x0204 -> line 167
- *   +0x020c -> line 168
- *   +0x0214 -> line 173
- *   +0x0218 -> line 174
- *   +0x022c -> line 175
- *   +0x0230 -> line 179
- *   +0x0234 -> line 181
- *   +0x0250 -> line 183
- *   +0x026c -> line 186
- *   +0x0284 -> line 191
- *   +0x0288 -> line 188
- *   +0x028c -> line 191
- *   +0x02a0 -> line 193
- *   +0x02d0 -> line 195
- *   +0x02e4 -> line 197
- *   +0x02ec -> line 199
- *   +0x030c -> line 200
- *   +0x0358 -> line 203
- *   +0x0360 -> line 208
- *   +0x0370 -> line 213
- *   +0x0374 -> line 210
- *   +0x0378 -> line 213
- *   +0x038c -> line 216
- *   +0x03b8 -> line 217
- *   +0x03cc -> line 219
- *   +0x03d4 -> line 221
- *   +0x03f4 -> line 222
- *   +0x0440 -> line 224
- *   +0x0448 -> line 228
- *   +0x044c -> line 229
- *   +0x0460 -> line 231
- *   +0x046c -> line 242
- *   +0x0470 -> line 243
- *   +0x0488 -> line 244
- *   +0x04a0 -> line 245
- *   +0x04b8 -> line 246
- *   +0x04dc -> line 247
- *   +0x0500 -> line 248
- *   +0x0504 -> line 249
- *   +0x0508 -> line 250
- *   +0x0510 -> line 251
- *   +0x0518 -> line 252
- *   +0x051c -> line 253
- *   +0x0520 -> line 254
- *   +0x0528 -> line 258
- *   +0x0538 -> line 262
- *   +0x053c -> line 263
- *   +0x0554 -> line 265
- *   +0x0688 -> line 267
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void COL_fn_vAddInStaticCollisionTable(float _xT, MTH3D_tdstVector_* _p_stTranslation, MTH3D_tdstVector_* _p_stHit, MTH3D_tdstVector_* _p_stNormal, GMT_tdstGameMaterial_* _hDynMat, GMT_tdstGameMaterial_* _hStatMat, short _xDynamicGeomEntity, short _xStaticGeomEntity, void* _p_vParameter1, short _sParameter2, MTH3D_tdstVector_* _p_stMovement, float _xSphereRadius, MTH3D_tdstVector_* _p_stEndPosition)
 {
     int i;

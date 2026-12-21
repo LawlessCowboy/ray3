@@ -962,17 +962,6 @@ void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdstSuperObject_* hSupObj);
 
 void MEC_fn_vSetPlatformLink(DNM_stDynamics*, HIE_tdstSuperObject_*, HIE_tdstSuperObject_*);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECPfm.c lines 129–133 */
-/* addr: 0x00310d30  size: 364 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 129
- *   +0x001c -> line 130
- *   +0x0020 -> line 131
- *   +0x00a4 -> line 132
- *   +0x0164 -> line 133
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void MEC_fn_vSetPlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, HIE_tdstSuperObject_* hFatherSupObj)
 {
@@ -984,16 +973,6 @@ void MEC_fn_vSetPlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* 
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECPfm.c lines 143–146 */
-/* addr: 0x00310cf0  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 143
- *   +0x000c -> line 144
- *   +0x0014 -> line 145
- *   +0x0028 -> line 146
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vForcePlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, HIE_tdstSuperObject_* hFatherSupObj)
 {
     unsigned int ulFlags;
@@ -1005,20 +984,6 @@ void MEC_fn_vForcePlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_
     p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECPfm.c lines 149–152 */
-/* addr: 0x00310c90  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 149
- *   +0x0004 -> line 150
- *   +0x0008 -> line 149
- *   +0x000c -> line 150
- *   +0x0014 -> line 151
- *   +0x001c -> line 150
- *   +0x0028 -> line 151
- *   +0x0048 -> line 152
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vFreePlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj)
 {
     unsigned int ulFlags;
@@ -1081,54 +1046,6 @@ inline float MEC_xPfmSqr3(float _x, float _y, float _z) { float _r; asm { mula.s
         }                                                                      \
     }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECPfm.c lines 168–228 */
-/* addr: 0x00310870  size: 1048 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 168
- *   +0x0028 -> line 181
- *   +0x002c -> line 168
- *   +0x0040 -> line 181
- *   +0x0048 -> line 176
- *   +0x004c -> line 181
- *   +0x0054 -> line 185
- *   +0x0058 -> line 186
- *   +0x0060 -> line 191
- *   +0x006c -> line 185
- *   +0x0074 -> line 186
- *   +0x0078 -> line 185
- *   +0x0084 -> line 186
- *   +0x00b0 -> line 187
- *   +0x00b4 -> line 191
- *   +0x00bc -> line 192
- *   +0x00cc -> line 195
- *   +0x00f4 -> line 197
- *   +0x0104 -> line 198
- *   +0x0108 -> line 199
- *   +0x010c -> line 198
- *   +0x0114 -> line 199
- *   +0x0170 -> line 200
- *   +0x018c -> line 201
- *   +0x019c -> line 200
- *   +0x01a0 -> line 201
- *   +0x01d4 -> line 202
- *   +0x0230 -> line 203
- *   +0x0248 -> line 208
- *   +0x0254 -> line 211
- *   +0x0268 -> line 212
- *   +0x0270 -> line 213
- *   +0x02cc -> line 214
- *   +0x02e8 -> line 215
- *   +0x0328 -> line 216
- *   +0x0384 -> line 217
- *   +0x03a0 -> line 222
- *   +0x03ac -> line 226
- *   +0x03b0 -> line 227
- *   +0x03b4 -> line 226
- *   +0x03e0 -> line 227
- *   +0x03e8 -> line 228
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, MAT_tdstTransformation_* hPreviousMatrix, MAT_tdstTransformation_* hInvPreviousMatrix, MAT_tdstTransformation_* hCurrentMatrix)
 {
     float xNorm;
@@ -1179,58 +1096,6 @@ void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstS
     HIE_fn_vComputeNewRelativeMatrix(hSupObj);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECPfm.c lines 41–84 */
-/* addr: 0x003105a0  size: 716 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 41
- *   +0x0004 -> line 59
- *   +0x0008 -> line 41
- *   +0x0014 -> line 57
- *   +0x0018 -> line 41
- *   +0x001c -> line 57
- *   +0x0020 -> line 41
- *   +0x0044 -> line 56
- *   +0x0048 -> line 41
- *   +0x004c -> line 53
- *   +0x0050 -> line 41
- *   +0x005c -> line 57
- *   +0x0098 -> line 59
- *   +0x00c8 -> line 62
- *   +0x00d4 -> line 64
- *   +0x00d8 -> line 62
- *   +0x00f8 -> line 64
- *   +0x010c -> line 65
- *   +0x013c -> line 67
- *   +0x0148 -> line 68
- *   +0x0158 -> line 78
- *   +0x015c -> line 81
- *   +0x0160 -> line 78
- *   +0x0164 -> line 81
- *   +0x0168 -> line 70
- *   +0x016c -> line 76
- *   +0x0170 -> line 71
- *   +0x0174 -> line 76
- *   +0x0178 -> line 78
- *   +0x017c -> line 81
- *   +0x0180 -> line 74
- *   +0x0188 -> line 76
- *   +0x0190 -> line 70
- *   +0x0194 -> line 71
- *   +0x0198 -> line 74
- *   +0x019c -> line 76
- *   +0x01a0 -> line 75
- *   +0x01a4 -> line 76
- *   +0x01a8 -> line 75
- *   +0x01ac -> line 76
- *   +0x01b4 -> line 75
- *   +0x01b8 -> line 76
- *   +0x01bc -> line 81
- *   +0x01c4 -> line 82
- *   +0x0228 -> line 83
- *   +0x028c -> line 84
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vInertiaCoeff(DNM_stDynamics* p_stDynamic, float xDT, float xInertiaX, float xInertiaY, float xInertiaZ, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
 {
     MTH3D_tdstVector_ stMove;

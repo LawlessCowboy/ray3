@@ -299,28 +299,6 @@ struct sTreeLink {
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinkcallbackresobj.cpp lines 57–100 */
-/* addr: 0x001c9930  size: 172 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 57
- *   +0x0004 -> line 84
- *   +0x0008 -> line 57
- *   +0x000c -> line 84
- *   +0x0010 -> line 57
- *   +0x001c -> line 84
- *   +0x0020 -> line 83
- *   +0x0024 -> line 84
- *   +0x0034 -> line 87
- *   +0x0044 -> line 89
- *   +0x005c -> line 92
- *   +0x0064 -> line 94
- *   +0x0078 -> line 95
- *   +0x008c -> line 97
- *   +0x0094 -> line 99
- *   +0x0098 -> line 100
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 unsigned char CLinkCallbackResObj::mfn_bSynchroCallbackResObj(void)
 {
@@ -343,25 +321,6 @@ unsigned char CLinkCallbackResObj::mfn_bSynchroCallbackResObj(void)
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinkcallbackresobj.cpp lines 49–67 */
-/* addr: 0x001c9830  size: 244 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 49
- *   +0x0014 -> line 56
- *   +0x0024 -> line 58
- *   +0x002c -> line 60
- *   +0x003c -> line 62
- *   +0x0090 -> line 63
- *   +0x0098 -> line 62
- *   +0x00a4 -> line 63
- *   +0x00ac -> line 64
- *   +0x00b0 -> line 65
- *   +0x00dc -> line 67
- *   +0x00e0 -> line 66
- *   +0x00e4 -> line 67
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char CLinkCallbackResObjCont::mfn_bSynchroCallbackInstance(void)
 {
     CLinkCallbackResObj* ro_LinkCallback;

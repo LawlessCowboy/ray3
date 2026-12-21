@@ -1948,40 +1948,16 @@ extern void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned int ulTime);
 
 int PS2MC_fn_bHasBootCheckBeenDoneYet(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 203–203 */
-/* addr: 0x0029d980  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 203
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 void fn_vR3SetEndOfGame(unsigned int ulValue)
 {
     g_EndOfGameIsDone = ulValue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 214–215 */
-/* addr: 0x0029d970  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 214
- *   +0x0004 -> line 215
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void M2D_fn_vForbidExitFromMenu(void)
 {
     g_ExitForbidden = 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 221–227 */
-/* addr: 0x0029d940  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 221
- *   +0x001c -> line 227
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int M2D_fn_ulGetRevisitEnvironmentNumber(void)
 {
     if (g_RevisitMode != 0) {
@@ -1991,18 +1967,6 @@ unsigned int M2D_fn_ulGetRevisitEnvironmentNumber(void)
     return g_RevisitIndCurrentEnv;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 251–255 */
-/* addr: 0x0029d800  size: 320 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 251
- *   +0x0004 -> line 252
- *   +0x0008 -> line 251
- *   +0x0010 -> line 253
- *   +0x0130 -> line 254
- *   +0x0138 -> line 255
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vR3RecomputeGlobalScore(void)
 {
     int i;
@@ -2043,22 +2007,6 @@ void fn_vR3RecomputeGlobalScore(void)
     g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 268–289 */
-/* addr: 0x0029d520  size: 736 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 268
- *   +0x000c -> line 270
- *   +0x0018 -> line 272
- *   +0x0020 -> line 274
- *   +0x0028 -> line 277
- *   +0x002c -> line 279
- *   +0x004c -> line 283
- *   +0x0054 -> line 285
- *   +0x01a4 -> line 288
- *   +0x02d8 -> line 289
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vR3SetEnvScoreWithRevisit(unsigned int ulIndE, unsigned int ulScore)
 {
     int i;
@@ -2159,30 +2107,12 @@ void fn_vR3SetEnvScoreWithRevisit(unsigned int ulIndE, unsigned int ulScore)
     g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 294–296 */
-/* addr: 0x0029d4f0  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 294
- *   +0x000c -> line 295
- *   +0x001c -> line 296
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vR3SetEnvNbCage(unsigned int ulIndE, unsigned int ulNbCage)
 {
     if (ulIndE < 10)
         g_aEnvValue[ulIndE].ulNbCage = ulNbCage;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 300–306 */
-/* addr: 0x0029d380  size: 360 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 300
- *   +0x0138 -> line 303
- *   +0x0160 -> line 306
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int fn_ulR3GetEnvScore(unsigned int ulIndE)
 {
     int i;
@@ -2230,17 +2160,6 @@ unsigned int fn_ulR3GetEnvScore(unsigned int ulIndE)
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 310–323 */
-/* addr: 0x0029d0b0  size: 712 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 310
- *   +0x0138 -> line 312
- *   +0x0144 -> line 316
- *   +0x0164 -> line 322
- *   +0x02c0 -> line 323
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int fn_ulR3GetEnvScoreWithRevisit(unsigned int ulIndE)
 {
     int i;
@@ -2333,42 +2252,11 @@ unsigned int fn_ulR3GetEnvScoreWithRevisit(unsigned int ulIndE)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 327–328 */
-/* addr: 0x0029d090  size: 24 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 327
- *   +0x0010 -> line 328
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int fn_ulR3GetEnvNbCage(unsigned int ulIndE)
 {
     return g_aEnvValue[ulIndE].ulNbCage;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 335–361 */
-/* addr: 0x0029c740  size: 2372 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 335
- *   +0x0138 -> line 337
- *   +0x0144 -> line 339
- *   +0x0148 -> line 342
- *   +0x014c -> line 340
- *   +0x0150 -> line 342
- *   +0x0160 -> line 339
- *   +0x0164 -> line 340
- *   +0x0168 -> line 342
- *   +0x02c8 -> line 344
- *   +0x041c -> line 347
- *   +0x0560 -> line 349
- *   +0x069c -> line 356
- *   +0x07d0 -> line 357
- *   +0x07e0 -> line 356
- *   +0x07e8 -> line 357
- *   +0x093c -> line 361
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vR3StoreInitScore(void)
 {
     fn_vR3InlineRecomputeGlobalScore();
@@ -2386,26 +2274,6 @@ void fn_vR3StoreInitScore(void)
     g_CurrentEnvInit = g_IndCurrentEnv;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 368–381 */
-/* addr: 0x0029c340  size: 1016 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 368
- *   +0x000c -> line 370
- *   +0x0010 -> line 371
- *   +0x0014 -> line 370
- *   +0x0018 -> line 371
- *   +0x001c -> line 375
- *   +0x0150 -> line 376
- *   +0x02b0 -> line 380
- *   +0x02b4 -> line 378
- *   +0x02bc -> line 380
- *   +0x02c0 -> line 376
- *   +0x02c4 -> line 378
- *   +0x02c8 -> line 380
- *   +0x03f0 -> line 381
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vR3ReInitScore(void)
 {
     if (g_RevisitMode != 0)
@@ -2420,31 +2288,11 @@ void fn_vR3ReInitScore(void)
     fn_vR3InlineRecomputeGlobalScore();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 386–386 */
-/* addr: 0x0029c2e0  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 386
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vUpdatePlayerGameName(void)
 {
     strcpy(g_CurrentSaveName, g_aFileEntryArray[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry].Name);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 394–404 */
-/* addr: 0x0029c290  size: 72 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 394
- *   +0x0004 -> line 395
- *   +0x0018 -> line 396
- *   +0x001c -> line 397
- *   +0x0028 -> line 401
- *   +0x003c -> line 402
- *   +0x0040 -> line 404
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vR3SetCurrentEnvNumber(unsigned int ulNum)
 {
     g_IndCurrentEnv = ulNum;
@@ -2458,69 +2306,16 @@ void fn_vR3SetCurrentEnvNumber(unsigned int ulNum)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 411–411 */
-/* addr: 0x0029c280  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 411
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vR3SetNbBonusOpen(unsigned int ulNum)
 {
     g_NbArcadeOpen = ulNum;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 418–418 */
-/* addr: 0x0029c270  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 418
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vR3SetNbCineOpen(unsigned int ulNum)
 {
     g_NbCinematicOpen = ulNum;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 466–486 */
-/* addr: 0x0029c140  size: 304 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 466
- *   +0x0004 -> line 474
- *   +0x0008 -> line 466
- *   +0x000c -> line 474
- *   +0x0010 -> line 466
- *   +0x0018 -> line 473
- *   +0x001c -> line 474
- *   +0x0020 -> line 467
- *   +0x0024 -> line 468
- *   +0x0028 -> line 470
- *   +0x002c -> line 471
- *   +0x0030 -> line 473
- *   +0x0034 -> line 474
- *   +0x0038 -> line 472
- *   +0x003c -> line 474
- *   +0x00c0 -> line 476
- *   +0x00c8 -> line 477
- *   +0x00cc -> line 484
- *   +0x00d0 -> line 477
- *   +0x00d4 -> line 480
- *   +0x00d8 -> line 478
- *   +0x00dc -> line 481
- *   +0x00e0 -> line 478
- *   +0x00e4 -> line 479
- *   +0x00e8 -> line 480
- *   +0x00ec -> line 479
- *   +0x00f0 -> line 482
- *   +0x00f4 -> line 484
- *   +0x00f8 -> line 482
- *   +0x00fc -> line 484
- *   +0x0100 -> line 482
- *   +0x0104 -> line 484
- *   +0x0120 -> line 486
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void ActivateInGameMenu2DBonus(int WithExit)
 {
     g_NotRight = 0;
@@ -2551,32 +2346,6 @@ void ActivateInGameMenu2DBonus(int WithExit)
     aMenu2DPages[g_GamePage].abGrayed[2] = 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 489–505 */
-/* addr: 0x0029c050  size: 228 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 489
- *   +0x0004 -> line 490
- *   +0x0008 -> line 489
- *   +0x000c -> line 494
- *   +0x0010 -> line 490
- *   +0x0014 -> line 491
- *   +0x0018 -> line 492
- *   +0x001c -> line 493
- *   +0x0020 -> line 495
- *   +0x0024 -> line 497
- *   +0x0028 -> line 494
- *   +0x002c -> line 497
- *   +0x0034 -> line 495
- *   +0x0038 -> line 497
- *   +0x00c0 -> line 499
- *   +0x00c8 -> line 503
- *   +0x00cc -> line 502
- *   +0x00d0 -> line 503
- *   +0x00d4 -> line 504
- *   +0x00d8 -> line 505
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void M2D_fn_vDisplayEndOfGameRecapPage(void)
 {
     g_NotRight = 1;
@@ -2603,41 +2372,6 @@ void M2D_fn_vDisplayEndOfGameRecapPage(void)
     g_XText = 39.0f;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 509–537 */
-/* addr: 0x0029be80  size: 452 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 509
- *   +0x0004 -> line 511
- *   +0x0008 -> line 509
- *   +0x000c -> line 515
- *   +0x0010 -> line 511
- *   +0x0014 -> line 512
- *   +0x0018 -> line 513
- *   +0x001c -> line 514
- *   +0x0020 -> line 516
- *   +0x0024 -> line 518
- *   +0x0028 -> line 515
- *   +0x002c -> line 518
- *   +0x0034 -> line 516
- *   +0x0038 -> line 518
- *   +0x00c0 -> line 520
- *   +0x00c8 -> line 524
- *   +0x00cc -> line 529
- *   +0x00d0 -> line 524
- *   +0x00d4 -> line 533
- *   +0x00d8 -> line 525
- *   +0x00e0 -> line 526
- *   +0x00e8 -> line 528
- *   +0x00f0 -> line 530
- *   +0x00f8 -> line 531
- *   +0x0100 -> line 532
- *   +0x0104 -> line 533
- *   +0x0170 -> line 534
- *   +0x01a4 -> line 535
- *   +0x01b8 -> line 537
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void ActivateInGameMenu2DPhoto(void)
 {
     unsigned int i;
@@ -2705,35 +2439,6 @@ void ActivateInGameMenu2DPhoto(void)
     g_CurrentSelectedCharNumber = strlen(g_CurrentNameForSavePage);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 542–581 */
-/* addr: 0x0029bd50  size: 292 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 542
- *   +0x0004 -> line 553
- *   +0x0008 -> line 542
- *   +0x000c -> line 544
- *   +0x0010 -> line 549
- *   +0x0014 -> line 553
- *   +0x0018 -> line 544
- *   +0x001c -> line 545
- *   +0x0020 -> line 546
- *   +0x0024 -> line 547
- *   +0x0028 -> line 553
- *   +0x002c -> line 549
- *   +0x0030 -> line 548
- *   +0x0034 -> line 553
- *   +0x00bc -> line 555
- *   +0x00c4 -> line 571
- *   +0x00c8 -> line 557
- *   +0x00d0 -> line 556
- *   +0x00d4 -> line 571
- *   +0x00d8 -> line 556
- *   +0x00dc -> line 571
- *   +0x0110 -> line 576
- *   +0x0118 -> line 581
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void ActivateInGameMenu2DStart(void)
 {
     g_NotRight = 1;
@@ -2763,28 +2468,6 @@ void ActivateInGameMenu2DStart(void)
     PS2MC_fn_bHasBootCheckBeenDoneYet();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 584–605 */
-/* addr: 0x0029bc60  size: 232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 584
- *   +0x0004 -> line 590
- *   +0x0008 -> line 584
- *   +0x000c -> line 590
- *   +0x0014 -> line 585
- *   +0x0018 -> line 586
- *   +0x001c -> line 587
- *   +0x0020 -> line 588
- *   +0x0024 -> line 589
- *   +0x0028 -> line 590
- *   +0x00b0 -> line 593
- *   +0x00bc -> line 594
- *   +0x00c8 -> line 597
- *   +0x00cc -> line 603
- *   +0x00d4 -> line 604
- *   +0x00dc -> line 605
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void ActivateInGameMenu2D(void)
 {
     g_NotRight = 0;
@@ -2816,25 +2499,6 @@ void ActivateInGameMenu2D(void)
     g_XTextLeft = 39.0f;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 622–646 */
-/* addr: 0x0029bbf0  size: 104 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 622
- *   +0x0008 -> line 625
- *   +0x0010 -> line 627
- *   +0x0020 -> line 628
- *   +0x0028 -> line 629
- *   +0x002c -> line 638
- *   +0x0030 -> line 629
- *   +0x0034 -> line 636
- *   +0x003c -> line 638
- *   +0x0044 -> line 640
- *   +0x004c -> line 641
- *   +0x0054 -> line 644
- *   +0x005c -> line 646
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CloseInGameMenu2D(void)
 {
     unsigned int ulCurrentTime;
@@ -2858,34 +2522,6 @@ void CloseInGameMenu2D(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 840–886 */
-/* addr: 0x0029ba30  size: 440 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 840
- *   +0x0004 -> line 846
- *   +0x0008 -> line 840
- *   +0x000c -> line 846
- *   +0x0010 -> line 841
- *   +0x0014 -> line 842
- *   +0x0018 -> line 846
- *   +0x0034 -> line 851
- *   +0x0044 -> line 853
- *   +0x0148 -> line 856
- *   +0x0150 -> line 857
- *   +0x0158 -> line 858
- *   +0x0160 -> line 874
- *   +0x0164 -> line 859
- *   +0x0168 -> line 874
- *   +0x016c -> line 860
- *   +0x0170 -> line 874
- *   +0x0178 -> line 875
- *   +0x0180 -> line 878
- *   +0x0190 -> line 880
- *   +0x01a4 -> line 884
- *   +0x01ac -> line 886
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DesinitGameMenu2D(void)
 {
     g_CurrentSelection = 0;
@@ -2917,50 +2553,6 @@ void DesinitGameMenu2D(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 897–975 */
-/* addr: 0x0029b330  size: 1780 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 897
- *   +0x0008 -> line 901
- *   +0x0010 -> line 903
- *   +0x0018 -> line 906
- *   +0x0064 -> line 909
- *   +0x006c -> line 912
- *   +0x00b8 -> line 917
- *   +0x00c0 -> line 921
- *   +0x0110 -> line 922
- *   +0x0164 -> line 923
- *   +0x01b8 -> line 924
- *   +0x020c -> line 925
- *   +0x0260 -> line 926
- *   +0x02b4 -> line 927
- *   +0x0308 -> line 928
- *   +0x035c -> line 929
- *   +0x03b0 -> line 932
- *   +0x0404 -> line 934
- *   +0x0458 -> line 937
- *   +0x04ac -> line 940
- *   +0x04f8 -> line 942
- *   +0x04fc -> line 940
- *   +0x0500 -> line 942
- *   +0x0504 -> line 954
- *   +0x0508 -> line 945
- *   +0x0510 -> line 940
- *   +0x0518 -> line 945
- *   +0x0520 -> line 948
- *   +0x0530 -> line 951
- *   +0x053c -> line 954
- *   +0x058c -> line 957
- *   +0x05e0 -> line 960
- *   +0x0634 -> line 967
- *   +0x0638 -> line 960
- *   +0x063c -> line 963
- *   +0x0648 -> line 967
- *   +0x0694 -> line 973
- *   +0x06e8 -> line 975
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vInitMaterialForMenu(void)
 {
     InitPS2Menu2DTextures();
@@ -3234,216 +2826,6 @@ void fn_vInitMaterialForMenu(void)
 
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1137–1394 */
-/* addr: 0x0029a220  size: 4360 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1137
- *   +0x0004 -> line 1145
- *   +0x0008 -> line 1137
- *   +0x000c -> line 1149
- *   +0x0010 -> line 1137
- *   +0x0020 -> line 1145
- *   +0x0024 -> line 1146
- *   +0x002c -> line 1149
- *   +0x007c -> line 1154
- *   +0x0140 -> line 1157
- *   +0x0198 -> line 1158
- *   +0x019c -> line 1157
- *   +0x01a0 -> line 1158
- *   +0x01a4 -> line 1157
- *   +0x01ac -> line 1158
- *   +0x01b4 -> line 1165
- *   +0x01c0 -> line 1164
- *   +0x01c4 -> line 1166
- *   +0x0204 -> line 1167
- *   +0x021c -> line 1169
- *   +0x0220 -> line 1167
- *   +0x0244 -> line 1169
- *   +0x027c -> line 1171
- *   +0x02b8 -> line 1173
- *   +0x02f4 -> line 1175
- *   +0x0330 -> line 1176
- *   +0x033c -> line 1177
- *   +0x0368 -> line 1184
- *   +0x0374 -> line 1183
- *   +0x0378 -> line 1185
- *   +0x0398 -> line 1194
- *   +0x039c -> line 1190
- *   +0x03a0 -> line 1194
- *   +0x03a4 -> line 1190
- *   +0x03b0 -> line 1194
- *   +0x03c8 -> line 1196
- *   +0x03e4 -> line 1202
- *   +0x0400 -> line 1204
- *   +0x041c -> line 1208
- *   +0x0420 -> line 1207
- *   +0x0424 -> line 1208
- *   +0x0428 -> line 1217
- *   +0x0430 -> line 1207
- *   +0x0434 -> line 1217
- *   +0x0438 -> line 1218
- *   +0x0478 -> line 1220
- *   +0x0490 -> line 1229
- *   +0x0494 -> line 1220
- *   +0x04b8 -> line 1229
- *   +0x0518 -> line 1231
- *   +0x0578 -> line 1234
- *   +0x05d0 -> line 1244
- *   +0x05d4 -> line 1245
- *   +0x05d8 -> line 1244
- *   +0x05dc -> line 1246
- *   +0x05e0 -> line 1245
- *   +0x0608 -> line 1246
- *   +0x0640 -> line 1250
- *   +0x0644 -> line 1252
- *   +0x0648 -> line 1250
- *   +0x064c -> line 1253
- *   +0x0650 -> line 1251
- *   +0x0654 -> line 1253
- *   +0x0658 -> line 1252
- *   +0x065c -> line 1253
- *   +0x0664 -> line 1252
- *   +0x0668 -> line 1251
- *   +0x066c -> line 1252
- *   +0x0680 -> line 1253
- *   +0x0684 -> line 1252
- *   +0x0688 -> line 1253
- *   +0x0690 -> line 1267
- *   +0x0694 -> line 1268
- *   +0x0698 -> line 1267
- *   +0x069c -> line 1269
- *   +0x06a0 -> line 1268
- *   +0x06c8 -> line 1269
- *   +0x0700 -> line 1271
- *   +0x0718 -> line 1273
- *   +0x071c -> line 1271
- *   +0x0740 -> line 1273
- *   +0x07a0 -> line 1275
- *   +0x0800 -> line 1277
- *   +0x0858 -> line 1281
- *   +0x085c -> line 1282
- *   +0x0860 -> line 1281
- *   +0x0864 -> line 1283
- *   +0x0868 -> line 1282
- *   +0x0890 -> line 1283
- *   +0x08c8 -> line 1285
- *   +0x08e0 -> line 1290
- *   +0x08e4 -> line 1285
- *   +0x0908 -> line 1290
- *   +0x0940 -> line 1292
- *   +0x097c -> line 1294
- *   +0x09b8 -> line 1297
- *   +0x09f4 -> line 1302
- *   +0x09f8 -> line 1303
- *   +0x09fc -> line 1302
- *   +0x0a00 -> line 1304
- *   +0x0a04 -> line 1303
- *   +0x0a2c -> line 1304
- *   +0x0a64 -> line 1305
- *   +0x0b54 -> line 1310
- *   +0x0b58 -> line 1311
- *   +0x0b5c -> line 1310
- *   +0x0b60 -> line 1312
- *   +0x0b64 -> line 1311
- *   +0x0b8c -> line 1312
- *   +0x0bc4 -> line 1313
- *   +0x0bcc -> line 1314
- *   +0x0bd0 -> line 1319
- *   +0x0bd4 -> line 1313
- *   +0x0bdc -> line 1314
- *   +0x0be4 -> line 1318
- *   +0x0be8 -> line 1319
- *   +0x0bf0 -> line 1320
- *   +0x0bf4 -> line 1313
- *   +0x0c0c -> line 1314
- *   +0x0c10 -> line 1313
- *   +0x0c14 -> line 1314
- *   +0x0c18 -> line 1318
- *   +0x0c1c -> line 1319
- *   +0x0c3c -> line 1320
- *   +0x0c74 -> line 1324
- *   +0x0c78 -> line 1325
- *   +0x0c7c -> line 1324
- *   +0x0c80 -> line 1326
- *   +0x0c84 -> line 1325
- *   +0x0cac -> line 1326
- *   +0x0ce4 -> line 1327
- *   +0x0cec -> line 1328
- *   +0x0cf0 -> line 1334
- *   +0x0cf4 -> line 1327
- *   +0x0cfc -> line 1328
- *   +0x0d04 -> line 1333
- *   +0x0d08 -> line 1334
- *   +0x0d10 -> line 1335
- *   +0x0d14 -> line 1327
- *   +0x0d2c -> line 1328
- *   +0x0d30 -> line 1327
- *   +0x0d34 -> line 1328
- *   +0x0d38 -> line 1333
- *   +0x0d3c -> line 1334
- *   +0x0d5c -> line 1335
- *   +0x0d94 -> line 1340
- *   +0x0d98 -> line 1341
- *   +0x0d9c -> line 1340
- *   +0x0da0 -> line 1342
- *   +0x0da4 -> line 1341
- *   +0x0dcc -> line 1342
- *   +0x0e04 -> line 1352
- *   +0x0e08 -> line 1353
- *   +0x0e0c -> line 1352
- *   +0x0e10 -> line 1354
- *   +0x0e14 -> line 1353
- *   +0x0e18 -> line 1354
- *   +0x0e1c -> line 1353
- *   +0x0e20 -> line 1354
- *   +0x0e24 -> line 1353
- *   +0x0e28 -> line 1354
- *   +0x0e2c -> line 1353
- *   +0x0e44 -> line 1354
- *   +0x0e48 -> line 1353
- *   +0x0e4c -> line 1354
- *   +0x0e54 -> line 1355
- *   +0x0e6c -> line 1357
- *   +0x0e70 -> line 1355
- *   +0x0e94 -> line 1357
- *   +0x0ecc -> line 1359
- *   +0x0f08 -> line 1361
- *   +0x0f44 -> line 1363
- *   +0x0f80 -> line 1368
- *   +0x0f84 -> line 1369
- *   +0x0f88 -> line 1368
- *   +0x0f8c -> line 1370
- *   +0x0f90 -> line 1369
- *   +0x0f94 -> line 1370
- *   +0x0f98 -> line 1369
- *   +0x0f9c -> line 1370
- *   +0x0fa0 -> line 1369
- *   +0x0fa4 -> line 1370
- *   +0x0fa8 -> line 1369
- *   +0x0fc0 -> line 1370
- *   +0x0fc4 -> line 1369
- *   +0x0fc8 -> line 1370
- *   +0x0fd0 -> line 1371
- *   +0x0fe4 -> line 1373
- *   +0x0fe8 -> line 1371
- *   +0x100c -> line 1373
- *   +0x1044 -> line 1378
- *   +0x104c -> line 1383
- *   +0x1054 -> line 1389
- *   +0x1060 -> line 1388
- *   +0x1064 -> line 1389
- *   +0x1088 -> line 1390
- *   +0x1090 -> line 1391
- *   +0x1098 -> line 1390
- *   +0x10a0 -> line 1391
- *   +0x10a8 -> line 1390
- *   +0x10c0 -> line 1391
- *   +0x10c4 -> line 1390
- *   +0x10c8 -> line 1391
- *   +0x10ec -> line 1394
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vInitMenuPages(void)
 {
     GEO_tdstColor_ stColor;
@@ -3604,17 +2986,6 @@ void fn_vInitMenuPages(void)
     aMenu2DPages[g_RecapMenuPage].NbEntry = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1400–1409 */
-/* addr: 0x0029a1f0  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1400
- *   +0x0008 -> line 1404
- *   +0x0010 -> line 1406
- *   +0x0018 -> line 1407
- *   +0x0020 -> line 1409
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vInitInGameMenu2D(void)
 {
     fn_vInitMaterialForMenu();
@@ -3622,20 +2993,6 @@ void fn_vInitInGameMenu2D(void)
     GLI_vProcessRegisteredTextures();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1444–1465 */
-/* addr: 0x0029a0f0  size: 256 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1444
- *   +0x0004 -> line 1446
- *   +0x0068 -> line 1447
- *   +0x0080 -> line 1450
- *   +0x00bc -> line 1453
- *   +0x00c8 -> line 1454
- *   +0x00f4 -> line 1455
- *   +0x00f8 -> line 1465
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vReinitGrayedEntries(int PageNumber)
 {
     int i;
@@ -3677,27 +3034,6 @@ void fn_vReinitGrayedEntries(int PageNumber)
     g_MustCheckMC = 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1520–1553 */
-/* addr: 0x00299f40  size: 428 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1520
- *   +0x0004 -> line 1523
- *   +0x0008 -> line 1520
- *   +0x000c -> line 1523
- *   +0x0044 -> line 1525
- *   +0x005c -> line 1529
- *   +0x0064 -> line 1532
- *   +0x0080 -> line 1534
- *   +0x0084 -> line 1535
- *   +0x008c -> line 1542
- *   +0x0094 -> line 1544
- *   +0x009c -> line 1547
- *   +0x00a4 -> line 1549
- *   +0x00e0 -> line 1551
- *   +0x01a0 -> line 1553
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vNextSelectionNoWrap(void)
 {
     unsigned int u32Sound2Play;
@@ -3767,25 +3103,6 @@ void fn_vNextSelectionNoWrap(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1556–1589 */
-/* addr: 0x00299da0  size: 404 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1556
- *   +0x0008 -> line 1559
- *   +0x0014 -> line 1561
- *   +0x005c -> line 1565
- *   +0x0064 -> line 1568
- *   +0x0078 -> line 1574
- *   +0x0080 -> line 1576
- *   +0x0084 -> line 1578
- *   +0x008c -> line 1580
- *   +0x0094 -> line 1583
- *   +0x009c -> line 1585
- *   +0x00d8 -> line 1587
- *   +0x0188 -> line 1589
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vPreviousSelectionNoWrap(void)
 {
     unsigned int u32Sound2Play;
@@ -3853,29 +3170,6 @@ void fn_vPreviousSelectionNoWrap(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1593–1622 */
-/* addr: 0x00299ca0  size: 252 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1593
- *   +0x0004 -> line 1594
- *   +0x0008 -> line 1593
- *   +0x000c -> line 1594
- *   +0x0040 -> line 1596
- *   +0x0058 -> line 1597
- *   +0x0060 -> line 1600
- *   +0x007c -> line 1602
- *   +0x0080 -> line 1604
- *   +0x0088 -> line 1606
- *   +0x008c -> line 1608
- *   +0x0094 -> line 1610
- *   +0x0098 -> line 1613
- *   +0x00a4 -> line 1615
- *   +0x00ac -> line 1618
- *   +0x00e8 -> line 1620
- *   +0x00f0 -> line 1622
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vNextSelection(void)
 {
     if (g_CurrentSelection == aMenu2DPages[g_CurrentMenu2DPage].NbSelection - 1)
@@ -3913,28 +3207,6 @@ void fn_vNextSelection(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1625–1654 */
-/* addr: 0x00299b70  size: 304 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1625
- *   +0x0008 -> line 1626
- *   +0x0014 -> line 1628
- *   +0x005c -> line 1629
- *   +0x0068 -> line 1632
- *   +0x007c -> line 1634
- *   +0x0084 -> line 1635
- *   +0x008c -> line 1636
- *   +0x0094 -> line 1638
- *   +0x0098 -> line 1640
- *   +0x00a0 -> line 1642
- *   +0x00a8 -> line 1645
- *   +0x00d8 -> line 1647
- *   +0x00e0 -> line 1650
- *   +0x011c -> line 1652
- *   +0x0124 -> line 1654
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vPreviousSelection(void)
 {
     if (g_CurrentSelection == 0)
@@ -3972,37 +3244,6 @@ void fn_vPreviousSelection(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1657–1715 */
-/* addr: 0x00299920  size: 580 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1657
- *   +0x0010 -> line 1659
- *   +0x0018 -> line 1661
- *   +0x0028 -> line 1666
- *   +0x002c -> line 1664
- *   +0x0030 -> line 1666
- *   +0x0038 -> line 1665
- *   +0x003c -> line 1663
- *   +0x0040 -> line 1665
- *   +0x0044 -> line 1666
- *   +0x0048 -> line 1664
- *   +0x004c -> line 1666
- *   +0x005c -> line 1671
- *   +0x0060 -> line 1667
- *   +0x0064 -> line 1668
- *   +0x0068 -> line 1669
- *   +0x006c -> line 1671
- *   +0x00a4 -> line 1679
- *   +0x00ac -> line 1695
- *   +0x00b4 -> line 1697
- *   +0x00c4 -> line 1700
- *   +0x00f8 -> line 1704
- *   +0x0100 -> line 1707
- *   +0x0134 -> line 1713
- *   +0x0234 -> line 1715
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vGotoSubMenu(int SubPage)
 {
     int i;
@@ -4079,51 +3320,6 @@ void fn_vGotoSubMenu(int SubPage)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1720–1803 */
-/* addr: 0x002994c0  size: 1116 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1720
- *   +0x0004 -> line 1722
- *   +0x0008 -> line 1720
- *   +0x000c -> line 1722
- *   +0x0014 -> line 1724
- *   +0x006c -> line 1732
- *   +0x0070 -> line 1736
- *   +0x007c -> line 1738
- *   +0x0180 -> line 1743
- *   +0x01fc -> line 1751
- *   +0x0210 -> line 1752
- *   +0x0218 -> line 1753
- *   +0x0230 -> line 1766
- *   +0x0240 -> line 1768
- *   +0x0248 -> line 1769
- *   +0x024c -> line 1768
- *   +0x0258 -> line 1770
- *   +0x025c -> line 1768
- *   +0x0260 -> line 1771
- *   +0x0264 -> line 1770
- *   +0x0268 -> line 1771
- *   +0x026c -> line 1768
- *   +0x0270 -> line 1771
- *   +0x028c -> line 1776
- *   +0x0290 -> line 1777
- *   +0x0294 -> line 1778
- *   +0x0298 -> line 1779
- *   +0x029c -> line 1782
- *   +0x02a0 -> line 1781
- *   +0x02a8 -> line 1782
- *   +0x03a0 -> line 1783
- *   +0x03a8 -> line 1785
- *   +0x03d8 -> line 1789
- *   +0x042c -> line 1796
- *   +0x0438 -> line 1797
- *   +0x0440 -> line 1798
- *   +0x0444 -> line 1799
- *   +0x0448 -> line 1800
- *   +0x044c -> line 1803
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void ReturnFromSubMenu(void)
 {
     int i;
@@ -4255,18 +3451,6 @@ void ReturnFromSubMenu(void)
     g_bAlbumLoadInProgress = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1812–1821 */
-/* addr: 0x00299480  size: 60 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1812
- *   +0x0008 -> line 1814
- *   +0x0010 -> line 1815
- *   +0x0018 -> line 1818
- *   +0x0024 -> line 1820
- *   +0x0034 -> line 1821
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vInterruptMenu2D(int bPauseMenu)
 {
     if (bPauseMenu)
@@ -4280,38 +3464,6 @@ void fn_vInterruptMenu2D(int bPauseMenu)
     if (g_Menu2D_IsInterrupted < 0) g_Menu2D_IsInterrupted = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 1905–1982 */
-/* addr: 0x00299280  size: 508 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1905
- *   +0x0004 -> line 1907
- *   +0x0008 -> line 1905
- *   +0x000c -> line 1907
- *   +0x0010 -> line 1905
- *   +0x001c -> line 1907
- *   +0x0058 -> line 1909
- *   +0x0060 -> line 1910
- *   +0x0094 -> line 1913
- *   +0x00e4 -> line 1917
- *   +0x00fc -> line 1926
- *   +0x0104 -> line 1930
- *   +0x012c -> line 1934
- *   +0x0134 -> line 1937
- *   +0x013c -> line 1939
- *   +0x0148 -> line 1942
- *   +0x0150 -> line 1945
- *   +0x0160 -> line 1947
- *   +0x0178 -> line 1951
- *   +0x0180 -> line 1954
- *   +0x018c -> line 1955
- *   +0x01c0 -> line 1964
- *   +0x01c8 -> line 1967
- *   +0x01d4 -> line 1973
- *   +0x01dc -> line 1978
- *   +0x01e8 -> line 1982
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vChangeCurrentValue(char Value)
 {
     if (aMenu2DPages[g_CurrentMenu2DPage].aValue[g_CurrentSelection] != Value)
@@ -4371,396 +3523,6 @@ void fn_vChangeCurrentValue(char Value)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 2031–2966 */
-/* addr: 0x00296990  size: 10476 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2031
- *   +0x000c -> line 2032
- *   +0x001c -> line 2036
- *   +0x0070 -> line 2045
- *   +0x0080 -> line 2047
- *   +0x009c -> line 2048
- *   +0x00a4 -> line 2050
- *   +0x00c0 -> line 2051
- *   +0x00c4 -> line 2052
- *   +0x00cc -> line 2057
- *   +0x00d8 -> line 2059
- *   +0x00f4 -> line 2065
- *   +0x00fc -> line 2067
- *   +0x0134 -> line 2071
- *   +0x0140 -> line 2072
- *   +0x0148 -> line 2073
- *   +0x0150 -> line 2076
- *   +0x016c -> line 2081
- *   +0x017c -> line 2084
- *   +0x0184 -> line 2086
- *   +0x01fc -> line 2090
- *   +0x0238 -> line 2091
- *   +0x0240 -> line 2093
- *   +0x0270 -> line 2095
- *   +0x0278 -> line 2096
- *   +0x0290 -> line 2097
- *   +0x0298 -> line 2100
- *   +0x02cc -> line 2102
- *   +0x02d4 -> line 2103
- *   +0x02ec -> line 2105
- *   +0x02f4 -> line 2107
- *   +0x0300 -> line 2112
- *   +0x0304 -> line 2110
- *   +0x030c -> line 2112
- *   +0x0480 -> line 2115
- *   +0x0484 -> line 2112
- *   +0x0488 -> line 2115
- *   +0x0490 -> line 2112
- *   +0x0494 -> line 2115
- *   +0x04a0 -> line 2119
- *   +0x04a4 -> line 2115
- *   +0x04a8 -> line 2116
- *   +0x04ac -> line 2117
- *   +0x04b0 -> line 2122
- *   +0x04c8 -> line 2123
- *   +0x04d0 -> line 2127
- *   +0x0668 -> line 2128
- *   +0x0674 -> line 2132
- *   +0x0688 -> line 2135
- *   +0x068c -> line 2134
- *   +0x0694 -> line 2135
- *   +0x0698 -> line 2140
- *   +0x069c -> line 2141
- *   +0x06a0 -> line 2138
- *   +0x06a4 -> line 2141
- *   +0x06a8 -> line 2139
- *   +0x06b0 -> line 2141
- *   +0x06b4 -> line 2140
- *   +0x06bc -> line 2141
- *   +0x081c -> line 2143
- *   +0x0840 -> line 2145
- *   +0x0848 -> line 2149
- *   +0x0888 -> line 2152
- *   +0x088c -> line 2153
- *   +0x0894 -> line 2156
- *   +0x0898 -> line 2157
- *   +0x089c -> line 2160
- *   +0x08a4 -> line 2162
- *   +0x0940 -> line 2164
- *   +0x0948 -> line 2162
- *   +0x0950 -> line 2163
- *   +0x0954 -> line 2162
- *   +0x0968 -> line 2164
- *   +0x097c -> line 2178
- *   +0x0984 -> line 2182
- *   +0x0990 -> line 2189
- *   +0x0998 -> line 2195
- *   +0x09b4 -> line 2197
- *   +0x09cc -> line 2200
- *   +0x0a20 -> line 2201
- *   +0x0a28 -> line 2206
- *   +0x0a44 -> line 2209
- *   +0x0a48 -> line 2208
- *   +0x0a4c -> line 2209
- *   +0x0a58 -> line 2210
- *   +0x0a60 -> line 2215
- *   +0x0a7c -> line 2217
- *   +0x0a88 -> line 2219
- *   +0x0aec -> line 2221
- *   +0x0af4 -> line 2226
- *   +0x0b10 -> line 2228
- *   +0x0b1c -> line 2230
- *   +0x0b80 -> line 2232
- *   +0x0b88 -> line 2237
- *   +0x0ba4 -> line 2240
- *   +0x0bc0 -> line 2244
- *   +0x0bc8 -> line 2245
- *   +0x0bd4 -> line 2246
- *   +0x0be0 -> line 2248
- *   +0x0bec -> line 2249
- *   +0x0bf4 -> line 2250
- *   +0x0bfc -> line 2252
- *   +0x0c08 -> line 2254
- *   +0x0c18 -> line 2256
- *   +0x0c28 -> line 2259
- *   +0x0c30 -> line 2260
- *   +0x0c38 -> line 2262
- *   +0x0c44 -> line 2264
- *   +0x0c50 -> line 2266
- *   +0x0c58 -> line 2267
- *   +0x0c60 -> line 2269
- *   +0x0c6c -> line 2271
- *   +0x0c7c -> line 2273
- *   +0x0c88 -> line 2275
- *   +0x0c90 -> line 2277
- *   +0x0ce4 -> line 2281
- *   +0x0cf0 -> line 2282
- *   +0x0cf8 -> line 2281
- *   +0x0d00 -> line 2282
- *   +0x0d14 -> line 2284
- *   +0x0d1c -> line 2289
- *   +0x0d28 -> line 2290
- *   +0x0d2c -> line 2296
- *   +0x0d34 -> line 2301
- *   +0x0d50 -> line 2304
- *   +0x0d6c -> line 2308
- *   +0x0d74 -> line 2309
- *   +0x0d8c -> line 2310
- *   +0x0d98 -> line 2312
- *   +0x0d9c -> line 2313
- *   +0x0da4 -> line 2314
- *   +0x0dac -> line 2316
- *   +0x0db8 -> line 2318
- *   +0x0dc8 -> line 2320
- *   +0x0dd8 -> line 2323
- *   +0x0de0 -> line 2324
- *   +0x0de8 -> line 2326
- *   +0x0df4 -> line 2328
- *   +0x0e00 -> line 2330
- *   +0x0e08 -> line 2331
- *   +0x0e10 -> line 2333
- *   +0x0e1c -> line 2335
- *   +0x0e2c -> line 2337
- *   +0x0e38 -> line 2339
- *   +0x0e40 -> line 2341
- *   +0x0e94 -> line 2345
- *   +0x0ea0 -> line 2346
- *   +0x0ea8 -> line 2345
- *   +0x0eb0 -> line 2346
- *   +0x0ec4 -> line 2348
- *   +0x0ecc -> line 2353
- *   +0x0ed8 -> line 2354
- *   +0x0edc -> line 2360
- *   +0x0ee4 -> line 2365
- *   +0x0f00 -> line 2367
- *   +0x0f0c -> line 2368
- *   +0x0f90 -> line 2369
- *   +0x0f98 -> line 2374
- *   +0x0fb4 -> line 2376
- *   +0x0fc0 -> line 2377
- *   +0x1044 -> line 2378
- *   +0x104c -> line 2383
- *   +0x1068 -> line 2386
- *   +0x1090 -> line 2390
- *   +0x1168 -> line 2391
- *   +0x1170 -> line 2394
- *   +0x1188 -> line 2397
- *   +0x1190 -> line 2398
- *   +0x11ac -> line 2402
- *   +0x11b8 -> line 2403
- *   +0x11c4 -> line 2404
- *   +0x11d0 -> line 2406
- *   +0x11dc -> line 2411
- *   +0x1218 -> line 2415
- *   +0x1224 -> line 2416
- *   +0x122c -> line 2415
- *   +0x1234 -> line 2416
- *   +0x1248 -> line 2421
- *   +0x1250 -> line 2426
- *   +0x126c -> line 2429
- *   +0x1294 -> line 2433
- *   +0x136c -> line 2434
- *   +0x1374 -> line 2437
- *   +0x138c -> line 2440
- *   +0x1394 -> line 2441
- *   +0x13b0 -> line 2445
- *   +0x13bc -> line 2447
- *   +0x13d4 -> line 2448
- *   +0x13e0 -> line 2450
- *   +0x13e4 -> line 2455
- *   +0x1420 -> line 2459
- *   +0x142c -> line 2460
- *   +0x1434 -> line 2459
- *   +0x143c -> line 2460
- *   +0x1450 -> line 2466
- *   +0x1458 -> line 2471
- *   +0x1474 -> line 2473
- *   +0x1550 -> line 2477
- *   +0x1574 -> line 2480
- *   +0x1580 -> line 2483
- *   +0x1594 -> line 2484
- *   +0x159c -> line 2485
- *   +0x15a4 -> line 2488
- *   +0x15c0 -> line 2490
- *   +0x15c8 -> line 2491
- *   +0x15e0 -> line 2495
- *   +0x15e8 -> line 2498
- *   +0x15f0 -> line 2500
- *   +0x15f8 -> line 2502
- *   +0x1620 -> line 2504
- *   +0x162c -> line 2507
- *   +0x1640 -> line 2508
- *   +0x1648 -> line 2509
- *   +0x1650 -> line 2513
- *   +0x1674 -> line 2516
- *   +0x167c -> line 2518
- *   +0x16a4 -> line 2520
- *   +0x16b0 -> line 2523
- *   +0x16c4 -> line 2524
- *   +0x16cc -> line 2525
- *   +0x16d4 -> line 2528
- *   +0x16f0 -> line 2530
- *   +0x16f8 -> line 2531
- *   +0x1710 -> line 2534
- *   +0x1718 -> line 2538
- *   +0x1728 -> line 2540
- *   +0x1734 -> line 2543
- *   +0x1744 -> line 2545
- *   +0x1748 -> line 2544
- *   +0x174c -> line 2545
- *   +0x1754 -> line 2546
- *   +0x175c -> line 2548
- *   +0x1768 -> line 2552
- *   +0x177c -> line 2554
- *   +0x1780 -> line 2553
- *   +0x1784 -> line 2554
- *   +0x178c -> line 2556
- *   +0x1794 -> line 2560
- *   +0x17a4 -> line 2562
- *   +0x17a8 -> line 2561
- *   +0x17ac -> line 2562
- *   +0x17b4 -> line 2564
- *   +0x17bc -> line 2575
- *   +0x17c8 -> line 2578
- *   +0x1808 -> line 2581
- *   +0x180c -> line 2582
- *   +0x1814 -> line 2586
- *   +0x1828 -> line 2587
- *   +0x1830 -> line 2590
- *   +0x1838 -> line 2591
- *   +0x1840 -> line 2593
- *   +0x1870 -> line 2597
- *   +0x18e4 -> line 2598
- *   +0x18ec -> line 2599
- *   +0x18f4 -> line 2603
- *   +0x195c -> line 2604
- *   +0x1964 -> line 2605
- *   +0x196c -> line 2610
- *   +0x1970 -> line 2614
- *   +0x1974 -> line 2613
- *   +0x1978 -> line 2618
- *   +0x197c -> line 2610
- *   +0x1980 -> line 2611
- *   +0x1984 -> line 2615
- *   +0x1988 -> line 2618
- *   +0x1998 -> line 2620
- *   +0x19a0 -> line 2621
- *   +0x1a10 -> line 2625
- *   +0x1a24 -> line 2627
- *   +0x1a34 -> line 2628
- *   +0x1a48 -> line 2629
- *   +0x1a50 -> line 2634
- *   +0x1a64 -> line 2635
- *   +0x1a6c -> line 2638
- *   +0x1a74 -> line 2640
- *   +0x1a9c -> line 2644
- *   +0x1af8 -> line 2645
- *   +0x1b00 -> line 2646
- *   +0x1b08 -> line 2649
- *   +0x1bfc -> line 2650
- *   +0x1c08 -> line 2651
- *   +0x1c10 -> line 2655
- *   +0x1c38 -> line 2656
- *   +0x1c40 -> line 2665
- *   +0x1c48 -> line 2667
- *   +0x1c7c -> line 2671
- *   +0x1c84 -> line 2672
- *   +0x1ca8 -> line 2673
- *   +0x1cb0 -> line 2676
- *   +0x1cb8 -> line 2679
- *   +0x1cbc -> line 2677
- *   +0x1cc0 -> line 2678
- *   +0x1cc4 -> line 2679
- *   +0x1cc8 -> line 2681
- *   +0x1cd0 -> line 2684
- *   +0x1cd8 -> line 2685
- *   +0x1cfc -> line 2686
- *   +0x1d04 -> line 2689
- *   +0x1d0c -> line 2692
- *   +0x1d14 -> line 2694
- *   +0x1d2c -> line 2697
- *   +0x1d34 -> line 2699
- *   +0x1d3c -> line 2700
- *   +0x1d44 -> line 2702
- *   +0x1d58 -> line 2709
- *   +0x1d6c -> line 2710
- *   +0x1d80 -> line 2713
- *   +0x1d88 -> line 2715
- *   +0x1d98 -> line 2717
- *   +0x1dac -> line 2718
- *   +0x1dc0 -> line 2719
- *   +0x1dd4 -> line 2720
- *   +0x1ddc -> line 2732
- *   +0x2258 -> line 2736
- *   +0x2260 -> line 2740
- *   +0x226c -> line 2742
- *   +0x2274 -> line 2744
- *   +0x2280 -> line 2746
- *   +0x2294 -> line 2752
- *   +0x229c -> line 2763
- *   +0x22a8 -> line 2764
- *   +0x22ac -> line 2768
- *   +0x22b4 -> line 2772
- *   +0x22c0 -> line 2775
- *   +0x22c8 -> line 2784
- *   +0x22d0 -> line 2786
- *   +0x22d8 -> line 2788
- *   +0x2300 -> line 2793
- *   +0x2304 -> line 2796
- *   +0x2308 -> line 2794
- *   +0x230c -> line 2793
- *   +0x2310 -> line 2796
- *   +0x2318 -> line 2797
- *   +0x2320 -> line 2847
- *   +0x2324 -> line 2848
- *   +0x2328 -> line 2847
- *   +0x232c -> line 2848
- *   +0x2338 -> line 2851
- *   +0x2340 -> line 2852
- *   +0x2348 -> line 2853
- *   +0x2384 -> line 2854
- *   +0x238c -> line 2857
- *   +0x2394 -> line 2865
- *   +0x239c -> line 2868
- *   +0x23a4 -> line 2870
- *   +0x23ac -> line 2872
- *   +0x23e0 -> line 2877
- *   +0x23f0 -> line 2890
- *   +0x23f4 -> line 2888
- *   +0x23f8 -> line 2890
- *   +0x23fc -> line 2893
- *   +0x2400 -> line 2891
- *   +0x2404 -> line 2889
- *   +0x2408 -> line 2891
- *   +0x240c -> line 2892
- *   +0x2410 -> line 2893
- *   +0x2480 -> line 2906
- *   +0x2494 -> line 2908
- *   +0x249c -> line 2909
- *   +0x24a4 -> line 2913
- *   +0x250c -> line 2914
- *   +0x2514 -> line 2915
- *   +0x251c -> line 2918
- *   +0x2590 -> line 2919
- *   +0x2598 -> line 2920
- *   +0x25a0 -> line 2923
- *   +0x2618 -> line 2924
- *   +0x2620 -> line 2927
- *   +0x2628 -> line 2929
- *   +0x2630 -> line 2932
- *   +0x2638 -> line 2937
- *   +0x2654 -> line 2940
- *   +0x2664 -> line 2942
- *   +0x2704 -> line 2944
- *   +0x2714 -> line 2946
- *   +0x2864 -> line 2949
- *   +0x28a0 -> line 2953
- *   +0x28a4 -> line 2954
- *   +0x28a8 -> line 2953
- *   +0x28ac -> line 2954
- *   +0x28b0 -> line 2958
- *   +0x28c8 -> line 2961
- *   +0x28d0 -> line 2965
- *   +0x28d8 -> line 2966
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* Retail stores each ScreenPos clamp before its compare (mov.s in the mtc1 hazard slot) and leaves conditional delay slots empty; MWCC emits that only at optimization level 4 (as in fn_p_stCode4AirPointsProcedures). */
 #pragma push
 #pragma optimization_level 4
@@ -5629,51 +4391,6 @@ void fn_vManageMenu2D(void)
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DefineMenu2D.c lines 156–209 */
-/* addr: 0x00296710  size: 640 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 156
- *   +0x0020 -> line 161
- *   +0x0040 -> line 162
- *   +0x0044 -> line 163
- *   +0x0048 -> line 162
- *   +0x004c -> line 163
- *   +0x0054 -> line 162
- *   +0x0058 -> line 163
- *   +0x0068 -> line 167
- *   +0x006c -> line 165
- *   +0x0070 -> line 167
- *   +0x0088 -> line 169
- *   +0x008c -> line 170
- *   +0x009c -> line 174
- *   +0x00c4 -> line 177
- *   +0x00d0 -> line 179
- *   +0x00d8 -> line 183
- *   +0x00fc -> line 187
- *   +0x0124 -> line 191
- *   +0x014c -> line 193
- *   +0x0150 -> line 195
- *   +0x0160 -> line 197
- *   +0x016c -> line 198
- *   +0x0178 -> line 200
- *   +0x017c -> line 198
- *   +0x0180 -> line 200
- *   +0x0210 -> line 203
- *   +0x0214 -> line 201
- *   +0x0224 -> line 200
- *   +0x0228 -> line 202
- *   +0x0234 -> line 203
- *   +0x0238 -> line 201
- *   +0x023c -> line 200
- *   +0x0240 -> line 201
- *   +0x0244 -> line 200
- *   +0x0248 -> line 203
- *   +0x025c -> line 205
- *   +0x0260 -> line 206
- *   +0x0264 -> line 209
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vDisplayScrollTextMenu2D(float X, float Y, float W, char* szText, unsigned int ulTextColor)
 {
     char szTmp[30];

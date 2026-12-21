@@ -688,18 +688,6 @@ struct CTextFileSrc : CTextFile {
     unsigned int mdwPosition; /* +0x848 */
 };
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeecbankdesccont.cpp lines 30–40 */
-/* addr: 0x0018beb0  size: 304 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 30
- *   +0x00ac -> line 36
- *   +0x00b4 -> line 37
- *   +0x00c0 -> line 38
- *   +0x00f8 -> line 39
- *   +0x011c -> line 40
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* Reconstruction in progress: 296/304 bytes, 5/5 relocations match.  Two
    MWCC codegen residuals remain (the retail keeps 'this' in two stack slots
    around the CPS2FileSrcFlow base-constructor call, and it materialises the
@@ -710,7 +698,6 @@ struct CTextFileSrc : CTextFile {
  * emits them in reverse); these prototypes keep earlier calls valid. */
 
 /* lines 54–61 (the retail debug names sndclinkcallbackresobjcont.cpp) */
-/* addr: 0x0018d120  size: 352 bytes */
 CBankDescCont::~CBankDescCont()
 {
     iterator it;
@@ -724,17 +711,6 @@ CBankDescCont::~CBankDescCont()
 
 inline CBankDesc::CBankDesc(CPS2IdObjLoader* ro_Loader, const char* pch_Name) { mroLoader = ro_Loader; mostringName._Init(pch_Name, strlen(pch_Name)); }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeecbankdesccont.cpp lines 63–68 */
-/* addr: 0x0018cad0  size: 468 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 63
- *   +0x0020 -> line 64
- *   +0x005c -> line 66
- *   +0x0120 -> line 67
- *   +0x01b8 -> line 68
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 CBankDesc* CBankDescCont::mfn_poAddBankDesc(const char* pch_FileName)
 {
     usnd::sstring o_Key(pch_FileName);

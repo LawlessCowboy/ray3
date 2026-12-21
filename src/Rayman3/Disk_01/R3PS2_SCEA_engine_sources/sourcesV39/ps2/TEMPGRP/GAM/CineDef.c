@@ -3399,25 +3399,6 @@ HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGa
 
 int strcasecmp(const char*, const char*);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 146–160 */
-/* addr: 0x00288650  size: 128 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 146
- *   +0x0004 -> line 149
- *   +0x0008 -> line 146
- *   +0x0014 -> line 149
- *   +0x0028 -> line 150
- *   +0x0030 -> line 151
- *   +0x0034 -> line 152
- *   +0x003c -> line 154
- *   +0x0050 -> line 155
- *   +0x0058 -> line 156
- *   +0x005c -> line 157
- *   +0x0068 -> line 158
- *   +0x006c -> line 160
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 CINE_tdstCine_* CINE_fn_pFindCine(char* szName)
 {
     CINE_tdstCine_* hElement;
@@ -3438,14 +3419,6 @@ CINE_tdstCine_* CINE_fn_pFindCine(char* szName)
     return NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 186–187 */
-/* addr: 0x00288640  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 186
- *   +0x0004 -> line 187
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CINE_fn_pResetCineList(void)
 {
     g_stEngineStructure.stCineManager = NULL;
@@ -3460,59 +3433,6 @@ static inline HIE_tdstSuperObject_* CINE_GetChannelSupObject(tdst3dData_* h3d, u
     return NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 266–392 */
-/* addr: 0x00288320  size: 796 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 266
- *   +0x0020 -> line 269
- *   +0x0030 -> line 270
- *   +0x0038 -> line 272
- *   +0x0044 -> line 275
- *   +0x0050 -> line 278
- *   +0x005c -> line 285
- *   +0x007c -> line 287
- *   +0x008c -> line 288
- *   +0x0090 -> line 289
- *   +0x00b0 -> line 290
- *   +0x00b8 -> line 293
- *   +0x00bc -> line 296
- *   +0x00c4 -> line 297
- *   +0x00dc -> line 303
- *   +0x00e0 -> line 308
- *   +0x00e4 -> line 305
- *   +0x00e8 -> line 308
- *   +0x00fc -> line 309
- *   +0x0100 -> line 312
- *   +0x011c -> line 316
- *   +0x0130 -> line 320
- *   +0x014c -> line 324
- *   +0x0160 -> line 330
- *   +0x0174 -> line 333
- *   +0x0184 -> line 336
- *   +0x01b8 -> line 337
- *   +0x01c0 -> line 342
- *   +0x01c8 -> line 343
- *   +0x01d0 -> line 344
- *   +0x01d8 -> line 345
- *   +0x01dc -> line 346
- *   +0x01e0 -> line 345
- *   +0x0210 -> line 346
- *   +0x0218 -> line 353
- *   +0x0220 -> line 355
- *   +0x0234 -> line 362
- *   +0x025c -> line 365
- *   +0x026c -> line 367
- *   +0x0278 -> line 370
- *   +0x029c -> line 373
- *   +0x02ac -> line 375
- *   +0x02b8 -> line 378
- *   +0x02e0 -> line 383
- *   +0x02e8 -> line 386
- *   +0x02f0 -> line 389
- *   +0x02fc -> line 392
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
 {
     HIE_tdstSuperObject_* hSuperObj;
@@ -3621,32 +3541,6 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 407–459 */
-/* addr: 0x00288200  size: 288 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 407
- *   +0x0010 -> line 411
- *   +0x0024 -> line 415
- *   +0x002c -> line 419
- *   +0x0038 -> line 421
- *   +0x0044 -> line 423
- *   +0x0048 -> line 425
- *   +0x0064 -> line 429
- *   +0x0070 -> line 431
- *   +0x007c -> line 433
- *   +0x0080 -> line 435
- *   +0x009c -> line 439
- *   +0x00a8 -> line 441
- *   +0x00b4 -> line 443
- *   +0x00b8 -> line 445
- *   +0x00d4 -> line 449
- *   +0x00e0 -> line 451
- *   +0x00ec -> line 453
- *   +0x00f0 -> line 455
- *   +0x010c -> line 459
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CINE_SendRequestsEndSounds(CINE_tdstCineActor_* hElement)
 {
     HIE_tdstSuperObject_* p_stSuperObjCine;
@@ -3698,32 +3592,6 @@ void CINE_SendRequestsEndSounds(CINE_tdstCineActor_* hElement)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 464–516 */
-/* addr: 0x002880e0  size: 284 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 464
- *   +0x0014 -> line 470
- *   +0x001c -> line 474
- *   +0x0028 -> line 476
- *   +0x0034 -> line 478
- *   +0x0040 -> line 480
- *   +0x0044 -> line 482
- *   +0x0060 -> line 486
- *   +0x006c -> line 488
- *   +0x0078 -> line 490
- *   +0x007c -> line 492
- *   +0x0098 -> line 496
- *   +0x00a4 -> line 498
- *   +0x00b0 -> line 500
- *   +0x00b4 -> line 502
- *   +0x00d0 -> line 506
- *   +0x00dc -> line 508
- *   +0x00e8 -> line 510
- *   +0x00ec -> line 512
- *   +0x0108 -> line 516
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CINE_SendRequestsBeginSounds(CINE_tdstCineActor_* hElement)
 {
     HIE_tdstSuperObject_* p_stSuperObjCine;
@@ -3834,93 +3702,6 @@ static inline void HIE_fn_vValidateGlobalMatrix(HIE_tdstSuperObject_* _hSprObj)
     (hAnchor)->lNumberOfElementsDyn++; \
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 533–673 */
-/* addr: 0x00287c50  size: 1160 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 533
- *   +0x0024 -> line 544
- *   +0x0064 -> line 547
- *   +0x0068 -> line 549
- *   +0x006c -> line 550
- *   +0x0074 -> line 554
- *   +0x0080 -> line 555
- *   +0x0084 -> line 554
- *   +0x0088 -> line 558
- *   +0x008c -> line 559
- *   +0x0090 -> line 555
- *   +0x0094 -> line 556
- *   +0x0098 -> line 557
- *   +0x009c -> line 558
- *   +0x00a0 -> line 557
- *   +0x00a4 -> line 558
- *   +0x00a8 -> line 559
- *   +0x00ac -> line 562
- *   +0x00c4 -> line 567
- *   +0x00cc -> line 568
- *   +0x00d4 -> line 569
- *   +0x00d8 -> line 570
- *   +0x00dc -> line 569
- *   +0x0110 -> line 570
- *   +0x0118 -> line 571
- *   +0x0128 -> line 573
- *   +0x0130 -> line 574
- *   +0x0148 -> line 575
- *   +0x014c -> line 576
- *   +0x0158 -> line 578
- *   +0x0160 -> line 580
- *   +0x0174 -> line 582
- *   +0x0178 -> line 584
- *   +0x0180 -> line 586
- *   +0x018c -> line 589
- *   +0x0198 -> line 593
- *   +0x019c -> line 590
- *   +0x01a0 -> line 595
- *   +0x01a4 -> line 590
- *   +0x01a8 -> line 591
- *   +0x01b0 -> line 592
- *   +0x01b8 -> line 593
- *   +0x01c0 -> line 594
- *   +0x01d0 -> line 595
- *   +0x01dc -> line 596
- *   +0x01e8 -> line 597
- *   +0x0200 -> line 598
- *   +0x0308 -> line 600
- *   +0x0310 -> line 612
- *   +0x031c -> line 613
- *   +0x032c -> line 614
- *   +0x0340 -> line 616
- *   +0x0348 -> line 618
- *   +0x0354 -> line 619
- *   +0x0360 -> line 620
- *   +0x0384 -> line 623
- *   +0x0390 -> line 625
- *   +0x039c -> line 627
- *   +0x03a8 -> line 628
- *   +0x03c0 -> line 631
- *   +0x03cc -> line 633
- *   +0x03d8 -> line 635
- *   +0x03e4 -> line 636
- *   +0x03f0 -> line 641
- *   +0x03f4 -> line 642
- *   +0x03f8 -> line 643
- *   +0x03fc -> line 642
- *   +0x0400 -> line 643
- *   +0x0404 -> line 642
- *   +0x0408 -> line 643
- *   +0x040c -> line 645
- *   +0x0418 -> line 647
- *   +0x041c -> line 648
- *   +0x0420 -> line 652
- *   +0x042c -> line 655
- *   +0x0430 -> line 659
- *   +0x0438 -> line 664
- *   +0x0448 -> line 666
- *   +0x044c -> line 667
- *   +0x0458 -> line 669
- *   +0x0460 -> line 673
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma push
 #pragma opt_lifetimes off
 void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
@@ -4037,55 +3818,6 @@ void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 677–782 */
-/* addr: 0x00287930  size: 796 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 677
- *   +0x0018 -> line 686
- *   +0x005c -> line 689
- *   +0x0060 -> line 690
- *   +0x0068 -> line 692
- *   +0x0074 -> line 698
- *   +0x0080 -> line 699
- *   +0x0084 -> line 698
- *   +0x0088 -> line 703
- *   +0x008c -> line 701
- *   +0x0090 -> line 703
- *   +0x0098 -> line 705
- *   +0x00b8 -> line 707
- *   +0x00c4 -> line 709
- *   +0x0170 -> line 711
- *   +0x017c -> line 712
- *   +0x0188 -> line 714
- *   +0x01a4 -> line 715
- *   +0x01b0 -> line 718
- *   +0x01d4 -> line 721
- *   +0x01f0 -> line 725
- *   +0x0204 -> line 726
- *   +0x0208 -> line 729
- *   +0x0224 -> line 733
- *   +0x0238 -> line 738
- *   +0x0244 -> line 740
- *   +0x0250 -> line 743
- *   +0x025c -> line 746
- *   +0x0270 -> line 747
- *   +0x027c -> line 749
- *   +0x0280 -> line 750
- *   +0x028c -> line 753
- *   +0x0298 -> line 756
- *   +0x02a4 -> line 759
- *   +0x02b8 -> line 760
- *   +0x02c8 -> line 766
- *   +0x02d0 -> line 771
- *   +0x02e4 -> line 774
- *   +0x02ec -> line 776
- *   +0x02f0 -> line 777
- *   +0x02f4 -> line 778
- *   +0x02fc -> line 780
- *   +0x0300 -> line 782
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vStopEngineCinematics(CINE_tdstCine_* hCine)
 {
     CINE_tdstCineActor_* hElement;
@@ -4192,14 +3924,6 @@ void fn_vStopEngineCinematics(CINE_tdstCine_* hCine)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 804–807 */
-/* addr: 0x002878f0  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 804
- *   +0x0038 -> line 807
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma optimize_for_size off
 CINE_tdstCine_* CINE_fn_hGetCineAtIndex(int iPos)
 {
@@ -4217,22 +3941,6 @@ CINE_tdstCine_* CINE_fn_hGetCineAtIndex(int iPos)
 }
 #pragma optimize_for_size reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\CineDef.c lines 702–725 */
-/* addr: 0x00287740  size: 420 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 702
- *   +0x0020 -> line 709
- *   +0x0024 -> line 702
- *   +0x0030 -> line 707
- *   +0x0038 -> line 712
- *   +0x0078 -> line 715
- *   +0x00b8 -> line 718
- *   +0x00f8 -> line 721
- *   +0x0138 -> line 724
- *   +0x0178 -> line 725
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vDecompressTransform(MAT_tdstTransformation_* hTransform, tdstDemoCompressedTransform_* _p_stCompressedTransform)
 {
     short* p;

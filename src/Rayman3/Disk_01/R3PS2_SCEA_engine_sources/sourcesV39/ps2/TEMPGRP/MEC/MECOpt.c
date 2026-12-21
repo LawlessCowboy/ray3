@@ -484,25 +484,6 @@ static inline float MEC_M_xSqr3(float _xX, float _xY, float _xZ)
 extern float MEC_fn_xConvertScale(float, unsigned char);
 extern void MEC_fn_vInertiaCoeff(DNM_stDynamics*, float, float, float, float, MAT_tdstTransformation_*, MAT_tdstTransformation_*);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 101–125 */
-/* addr: 0x00310540  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 101
- *   +0x0018 -> line 111
- *   +0x001c -> line 103
- *   +0x0020 -> line 111
- *   +0x0024 -> line 113
- *   +0x0028 -> line 111
- *   +0x002c -> line 124
- *   +0x0030 -> line 112
- *   +0x0034 -> line 123
- *   +0x0038 -> line 113
- *   +0x003c -> line 114
- *   +0x0040 -> line 124
- *   +0x0058 -> line 125
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void MEC_fn_vGravitySpeed(DNM_stDynamics* p_stDynamic, float xDT)
 {
@@ -522,29 +503,6 @@ void MEC_fn_vGravitySpeed(DNM_stDynamics* p_stDynamic, float xDT)
     if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; hCurrentMatrix->stTransformMatrix.stCol_3.xZ = xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 136–162 */
-/* addr: 0x003103f0  size: 332 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 136
- *   +0x0004 -> line 137
- *   +0x0008 -> line 136
- *   +0x0034 -> line 137
- *   +0x0048 -> line 139
- *   +0x0054 -> line 140
- *   +0x0064 -> line 141
- *   +0x0074 -> line 142
- *   +0x0094 -> line 145
- *   +0x00ac -> line 147
- *   +0x00c8 -> line 150
- *   +0x00cc -> line 153
- *   +0x00d4 -> line 155
- *   +0x00e4 -> line 156
- *   +0x00f4 -> line 157
- *   +0x0108 -> line 159
- *   +0x0124 -> line 162
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vInertia(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
 {
     float xSildeFactorX;
@@ -592,51 +550,6 @@ inline float MEC_M_xSqrt(float _xA)
     return _xResult;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 170–222 */
-/* addr: 0x00310190  size: 608 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 170
- *   +0x0008 -> line 189
- *   +0x000c -> line 170
- *   +0x0034 -> line 184
- *   +0x0038 -> line 187
- *   +0x003c -> line 189
- *   +0x0044 -> line 191
- *   +0x0050 -> line 192
- *   +0x005c -> line 194
- *   +0x0080 -> line 195
- *   +0x0098 -> line 196
- *   +0x009c -> line 195
- *   +0x00a0 -> line 201
- *   +0x00a4 -> line 195
- *   +0x00a8 -> line 198
- *   +0x00ac -> line 195
- *   +0x00b4 -> line 196
- *   +0x00b8 -> line 201
- *   +0x00bc -> line 196
- *   +0x00c0 -> line 201
- *   +0x00cc -> line 202
- *   +0x00d0 -> line 204
- *   +0x00e8 -> line 206
- *   +0x00ec -> line 208
- *   +0x00fc -> line 210
- *   +0x0100 -> line 208
- *   +0x0104 -> line 210
- *   +0x010c -> line 216
- *   +0x0110 -> line 210
- *   +0x013c -> line 214
- *   +0x0154 -> line 216
- *   +0x0170 -> line 217
- *   +0x0178 -> line 216
- *   +0x0194 -> line 217
- *   +0x019c -> line 218
- *   +0x01a0 -> line 220
- *   +0x01a4 -> line 218
- *   +0x01d0 -> line 220
- *   +0x0230 -> line 222
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vAddTiltSpeed(DNM_stDynamics* p_stDynamic)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
@@ -679,39 +592,6 @@ void MEC_fn_vAddTiltSpeed(DNM_stDynamics* p_stDynamic)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 227–250 */
-/* addr: 0x00310070  size: 284 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 227
- *   +0x0008 -> line 236
- *   +0x000c -> line 227
- *   +0x0020 -> line 235
- *   +0x0024 -> line 236
- *   +0x0034 -> line 238
- *   +0x0038 -> line 239
- *   +0x0044 -> line 241
- *   +0x0050 -> line 243
- *   +0x0054 -> line 241
- *   +0x0058 -> line 243
- *   +0x0060 -> line 244
- *   +0x0064 -> line 243
- *   +0x0068 -> line 244
- *   +0x0070 -> line 246
- *   +0x007c -> line 244
- *   +0x0080 -> line 243
- *   +0x0084 -> line 244
- *   +0x0088 -> line 243
- *   +0x008c -> line 244
- *   +0x0094 -> line 243
- *   +0x0098 -> line 244
- *   +0x009c -> line 245
- *   +0x00bc -> line 246
- *   +0x00c4 -> line 247
- *   +0x00f8 -> line 249
- *   +0x00fc -> line 250
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vCancelTilt(DNM_stDynamics* p_stDynamic)
 {
     float xAngle;
@@ -738,41 +618,6 @@ void MEC_fn_vCancelTilt(DNM_stDynamics* p_stDynamic)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 261–292 */
-/* addr: 0x0030fdd0  size: 672 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 261
- *   +0x0004 -> line 279
- *   +0x0008 -> line 261
- *   +0x0014 -> line 276
- *   +0x0018 -> line 261
- *   +0x002c -> line 279
- *   +0x0030 -> line 261
- *   +0x0034 -> line 276
- *   +0x0038 -> line 261
- *   +0x0044 -> line 268
- *   +0x0048 -> line 261
- *   +0x004c -> line 274
- *   +0x0050 -> line 261
- *   +0x0054 -> line 276
- *   +0x005c -> line 272
- *   +0x0068 -> line 276
- *   +0x0078 -> line 272
- *   +0x007c -> line 276
- *   +0x008c -> line 272
- *   +0x0090 -> line 276
- *   +0x0098 -> line 279
- *   +0x00f0 -> line 281
- *   +0x0128 -> line 282
- *   +0x0138 -> line 285
- *   +0x0158 -> line 286
- *   +0x0178 -> line 287
- *   +0x0198 -> line 289
- *   +0x0208 -> line 291
- *   +0x026c -> line 292
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vImposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
@@ -801,42 +646,6 @@ void MEC_fn_vImposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransfo
     stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ; if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2]; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 302–333 */
-/* addr: 0x0030fb10  size: 704 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 302
- *   +0x0004 -> line 320
- *   +0x0008 -> line 302
- *   +0x0014 -> line 317
- *   +0x0018 -> line 302
- *   +0x0034 -> line 317
- *   +0x0038 -> line 302
- *   +0x003c -> line 320
- *   +0x0040 -> line 302
- *   +0x0044 -> line 320
- *   +0x0048 -> line 302
- *   +0x004c -> line 309
- *   +0x0050 -> line 302
- *   +0x0054 -> line 315
- *   +0x0058 -> line 317
- *   +0x0060 -> line 313
- *   +0x006c -> line 317
- *   +0x007c -> line 313
- *   +0x0080 -> line 317
- *   +0x0090 -> line 313
- *   +0x0094 -> line 317
- *   +0x009c -> line 320
- *   +0x00f4 -> line 322
- *   +0x012c -> line 323
- *   +0x013c -> line 326
- *   +0x0164 -> line 327
- *   +0x018c -> line 328
- *   +0x01b4 -> line 330
- *   +0x0228 -> line 332
- *   +0x028c -> line 333
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vAddSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
@@ -865,42 +674,6 @@ void MEC_fn_vAddSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransforma
     stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ; if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2]; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 343–373 */
-/* addr: 0x0030f860  size: 676 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 343
- *   +0x0004 -> line 360
- *   +0x0008 -> line 343
- *   +0x0014 -> line 358
- *   +0x0018 -> line 343
- *   +0x0034 -> line 358
- *   +0x0038 -> line 343
- *   +0x003c -> line 360
- *   +0x0040 -> line 343
- *   +0x0044 -> line 360
- *   +0x0048 -> line 343
- *   +0x004c -> line 350
- *   +0x0050 -> line 343
- *   +0x0054 -> line 356
- *   +0x0058 -> line 358
- *   +0x0060 -> line 354
- *   +0x006c -> line 358
- *   +0x007c -> line 354
- *   +0x0080 -> line 358
- *   +0x0090 -> line 354
- *   +0x0094 -> line 358
- *   +0x009c -> line 360
- *   +0x00f4 -> line 362
- *   +0x012c -> line 363
- *   +0x013c -> line 366
- *   +0x015c -> line 367
- *   +0x017c -> line 368
- *   +0x019c -> line 370
- *   +0x020c -> line 372
- *   +0x0270 -> line 373
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vProposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
@@ -931,16 +704,6 @@ void MEC_fn_vProposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransf
     stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ; if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2]; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 381–393 */
-/* addr: 0x0030f800  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 381
- *   +0x0014 -> line 389
- *   +0x0020 -> line 392
- *   +0x0050 -> line 393
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vAddStream(DNM_stDynamics* p_stDynamic, int xDT, unsigned char bSlide)
 {
     MTH3D_tdstVector_ stTranslation;
@@ -950,27 +713,12 @@ void MEC_fn_vAddStream(DNM_stDynamics* p_stDynamic, int xDT, unsigned char bSlid
     p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xZ += stTranslation.xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 405–405 */
-/* addr: 0x0030f7f0  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0004 -> line 405
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vImposeRotation(DNM_stDynamics* p_stDynamic)
 {
     MAT_fn_vSetRotationMatrix(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix,
                               &p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 418–419 */
-/* addr: 0x0030f7b0  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 418
- *   +0x002c -> line 419
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vAdditionnalTranslation(DNM_stDynamics* p_stDynamic)
 {
     MTH3D_tdstVector_* p_stAdditionnalTranslation;
@@ -978,35 +726,6 @@ void MEC_fn_vAdditionnalTranslation(DNM_stDynamics* p_stDynamic)
     MTH3D_AddVector((MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3, (MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3, p_stAdditionnalTranslation);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 429–475 */
-/* addr: 0x0030f630  size: 372 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 429
- *   +0x001c -> line 431
- *   +0x0020 -> line 437
- *   +0x0024 -> line 433
- *   +0x0028 -> line 437
- *   +0x0038 -> line 440
- *   +0x0048 -> line 441
- *   +0x004c -> line 442
- *   +0x0050 -> line 444
- *   +0x0070 -> line 446
- *   +0x008c -> line 450
- *   +0x00a8 -> line 453
- *   +0x00b8 -> line 454
- *   +0x00bc -> line 455
- *   +0x00c0 -> line 457
- *   +0x00e0 -> line 459
- *   +0x00fc -> line 463
- *   +0x0118 -> line 466
- *   +0x0128 -> line 467
- *   +0x012c -> line 468
- *   +0x0130 -> line 470
- *   +0x0150 -> line 472
- *   +0x016c -> line 475
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vPositionLimit(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stSafePreviousPosition)
 {
     float xX;
@@ -1078,50 +797,6 @@ void MEC_fn_vPositionLimit(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stS
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 486–522 */
-/* addr: 0x0030f320  size: 776 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 486
- *   +0x0004 -> line 502
- *   +0x0008 -> line 486
- *   +0x0014 -> line 499
- *   +0x0018 -> line 486
- *   +0x0034 -> line 499
- *   +0x0038 -> line 486
- *   +0x003c -> line 497
- *   +0x0040 -> line 486
- *   +0x0044 -> line 493
- *   +0x0048 -> line 499
- *   +0x0078 -> line 502
- *   +0x00a8 -> line 503
- *   +0x00b8 -> line 505
- *   +0x00bc -> line 506
- *   +0x00c4 -> line 505
- *   +0x00cc -> line 506
- *   +0x00d0 -> line 505
- *   +0x00d4 -> line 506
- *   +0x00d8 -> line 505
- *   +0x00e0 -> line 506
- *   +0x00fc -> line 509
- *   +0x0100 -> line 507
- *   +0x0104 -> line 509
- *   +0x0108 -> line 507
- *   +0x0110 -> line 509
- *   +0x0114 -> line 507
- *   +0x0118 -> line 509
- *   +0x011c -> line 507
- *   +0x0120 -> line 509
- *   +0x0128 -> line 510
- *   +0x0180 -> line 512
- *   +0x019c -> line 513
- *   +0x01f4 -> line 515
- *   +0x0210 -> line 516
- *   +0x0268 -> line 519
- *   +0x0278 -> line 521
- *   +0x02dc -> line 522
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* Sign of a float (-1, 0 or 1) from its bit pattern, as in the Rayman 2
    MTH_flt.h MTH_M_xSign. */
 inline float MTH_M_xSign(float _xValue)
@@ -1164,54 +839,6 @@ void MEC_fn_vSpeedLimit(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransfor
     MEC_vAddVector(&stPosition, p_stPreviousPosition, &stCorrectMove.v); MEC_vSetTranslationVector(hCurrentMatrix, &stPosition);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 530–572 */
-/* addr: 0x0030efe0  size: 828 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 530
- *   +0x0004 -> line 539
- *   +0x0008 -> line 530
- *   +0x0038 -> line 535
- *   +0x003c -> line 530
- *   +0x0040 -> line 539
- *   +0x0070 -> line 544
- *   +0x0074 -> line 546
- *   +0x0078 -> line 544
- *   +0x0084 -> line 546
- *   +0x008c -> line 542
- *   +0x0090 -> line 544
- *   +0x00b4 -> line 546
- *   +0x00bc -> line 547
- *   +0x00c8 -> line 548
- *   +0x00d8 -> line 550
- *   +0x0124 -> line 553
- *   +0x012c -> line 554
- *   +0x0134 -> line 553
- *   +0x0138 -> line 550
- *   +0x0150 -> line 553
- *   +0x0168 -> line 554
- *   +0x018c -> line 555
- *   +0x0198 -> line 556
- *   +0x01c0 -> line 557
- *   +0x01c4 -> line 560
- *   +0x01cc -> line 561
- *   +0x01d4 -> line 557
- *   +0x01e8 -> line 560
- *   +0x0200 -> line 561
- *   +0x0224 -> line 562
- *   +0x0230 -> line 563
- *   +0x0258 -> line 564
- *   +0x025c -> line 568
- *   +0x0268 -> line 567
- *   +0x026c -> line 564
- *   +0x0284 -> line 567
- *   +0x029c -> line 568
- *   +0x02c0 -> line 569
- *   +0x02cc -> line 570
- *   +0x02f4 -> line 571
- *   +0x030c -> line 572
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vAdjustScaleData(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
 {
     MTH3D_tdstVector_ stTranslation;
@@ -1251,98 +878,6 @@ void MEC_fn_vAdjustScaleData(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation
     MEC_vCopyVector(&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed, &stTranslation);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c lines 45–234 */
-/* addr: 0x0030e970  size: 1640 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 45
- *   +0x0018 -> line 58
- *   +0x001c -> line 45
- *   +0x0044 -> line 60
- *   +0x0050 -> line 64
- *   +0x0054 -> line 67
- *   +0x005c -> line 68
- *   +0x0074 -> line 73
- *   +0x007c -> line 74
- *   +0x0080 -> line 73
- *   +0x00b4 -> line 74
- *   +0x00c0 -> line 77
- *   +0x00d8 -> line 79
- *   +0x00e8 -> line 81
- *   +0x00fc -> line 83
- *   +0x0118 -> line 84
- *   +0x0124 -> line 88
- *   +0x0128 -> line 90
- *   +0x012c -> line 88
- *   +0x0158 -> line 90
- *   +0x0164 -> line 93
- *   +0x0170 -> line 95
- *   +0x017c -> line 97
- *   +0x0184 -> line 99
- *   +0x0198 -> line 105
- *   +0x01d0 -> line 108
- *   +0x0204 -> line 111
- *   +0x022c -> line 117
- *   +0x0234 -> line 119
- *   +0x0240 -> line 120
- *   +0x0248 -> line 125
- *   +0x0268 -> line 126
- *   +0x026c -> line 125
- *   +0x0280 -> line 126
- *   +0x0294 -> line 127
- *   +0x0298 -> line 131
- *   +0x02a0 -> line 134
- *   +0x02d4 -> line 136
- *   +0x02dc -> line 137
- *   +0x02e0 -> line 139
- *   +0x0314 -> line 142
- *   +0x031c -> line 146
- *   +0x0340 -> line 148
- *   +0x0360 -> line 150
- *   +0x0378 -> line 152
- *   +0x038c -> line 154
- *   +0x0398 -> line 156
- *   +0x03a0 -> line 159
- *   +0x03a8 -> line 162
- *   +0x03cc -> line 163
- *   +0x03d8 -> line 165
- *   +0x03e4 -> line 167
- *   +0x03fc -> line 169
- *   +0x0410 -> line 170
- *   +0x041c -> line 172
- *   +0x0428 -> line 174
- *   +0x042c -> line 175
- *   +0x0430 -> line 177
- *   +0x044c -> line 181
- *   +0x0458 -> line 187
- *   +0x0460 -> line 191
- *   +0x0468 -> line 196
- *   +0x0498 -> line 199
- *   +0x04c4 -> line 200
- *   +0x04e0 -> line 203
- *   +0x050c -> line 204
- *   +0x0528 -> line 207
- *   +0x0570 -> line 210
- *   +0x0588 -> line 211
- *   +0x0590 -> line 214
- *   +0x0594 -> line 217
- *   +0x0598 -> line 219
- *   +0x05a8 -> line 220
- *   +0x05b4 -> line 222
- *   +0x05c8 -> line 226
- *   +0x05d0 -> line 228
- *   +0x05dc -> line 230
- *   +0x05e0 -> line 228
- *   +0x05e4 -> line 230
- *   +0x05f4 -> line 228
- *   +0x0600 -> line 229
- *   +0x0604 -> line 228
- *   +0x0618 -> line 229
- *   +0x0628 -> line 230
- *   +0x0630 -> line 233
- *   +0x0638 -> line 234
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacle, DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* p_stSupObj, MAT_tdstTransformation_* p_stStartPosition, MAT_tdstTransformation_* p_stEndPosition, unsigned char bBackFace)
 {
     unsigned char bCollisionOk;

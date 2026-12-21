@@ -1140,21 +1140,6 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
 void SHW_fn_vDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hHandleOfCharacter, HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask);
 void SECT_fn_vSendFogToViewport(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 102–138 */
-/* addr: 0x0031a8f0  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 102
- *   +0x0004 -> line 103
- *   +0x0008 -> line 102
- *   +0x0014 -> line 111
- *   +0x0020 -> line 114
- *   +0x0028 -> line 133
- *   +0x0034 -> line 136
- *   +0x0038 -> line 137
- *   +0x0048 -> line 138
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vAddLightToViewport(GLD_tdstViewportAttributes_* p_stVpt, GLI_tdstLight_* p_stLight);
 
 /* The functions below are in their original source-line order (retail
@@ -1185,22 +1170,6 @@ SECT_tdstSector_* _hSectorObject;
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 149–181 */
-/* addr: 0x0031a7f0  size: 248 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 149
- *   +0x0004 -> line 157
- *   +0x0008 -> line 149
- *   +0x0020 -> line 154
- *   +0x0024 -> line 157
- *   +0x0058 -> line 161
- *   +0x0068 -> line 169
- *   +0x0074 -> line 171
- *   +0x00b0 -> line 176
- *   +0x00d8 -> line 181
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector)
 {
     SECT_tdstSector_* hSectorObject;
@@ -1220,27 +1189,6 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(GLD_tdstViewportAttributes
 }
 #pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 251–295 */
-/* addr: 0x0031a6b0  size: 316 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 251
- *   +0x0028 -> line 252
- *   +0x0034 -> line 254
- *   +0x003c -> line 255
- *   +0x0044 -> line 260
- *   +0x0048 -> line 270
- *   +0x0054 -> line 272
- *   +0x0058 -> line 273
- *   +0x0070 -> line 277
- *   +0x0078 -> line 279
- *   +0x0084 -> line 281
- *   +0x00d8 -> line 290
- *   +0x00e0 -> line 292
- *   +0x0108 -> line 294
- *   +0x0110 -> line 295
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vFogOn(void);
 void GLI_vFogOff(void);
 unsigned short GLI_lGetLightType(GLI_tdstLight_* p_stLight);
@@ -1280,55 +1228,6 @@ void SECT_fn_vSendFogToViewport(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
     GLI_vFogOff();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 323–483 */
-/* addr: 0x0031a3e0  size: 712 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 323
- *   +0x0028 -> line 341
- *   +0x002c -> line 323
- *   +0x0038 -> line 332
- *   +0x003c -> line 341
- *   +0x0044 -> line 354
- *   +0x0048 -> line 362
- *   +0x0050 -> line 363
- *   +0x005c -> line 365
- *   +0x0064 -> line 370
- *   +0x006c -> line 371
- *   +0x007c -> line 374
- *   +0x0090 -> line 383
- *   +0x0094 -> line 374
- *   +0x0098 -> line 383
- *   +0x009c -> line 386
- *   +0x00a0 -> line 383
- *   +0x00a4 -> line 386
- *   +0x00a8 -> line 383
- *   +0x00ac -> line 384
- *   +0x00b8 -> line 383
- *   +0x00c0 -> line 384
- *   +0x00d8 -> line 383
- *   +0x00e0 -> line 386
- *   +0x00ec -> line 383
- *   +0x00f0 -> line 386
- *   +0x0134 -> line 394
- *   +0x018c -> line 395
- *   +0x0190 -> line 394
- *   +0x0194 -> line 395
- *   +0x01a8 -> line 399
- *   +0x0204 -> line 408
- *   +0x020c -> line 413
- *   +0x0214 -> line 415
- *   +0x0224 -> line 417
- *   +0x022c -> line 420
- *   +0x0234 -> line 423
- *   +0x0248 -> line 442
- *   +0x0268 -> line 455
- *   +0x0278 -> line 473
- *   +0x0280 -> line 479
- *   +0x0298 -> line 482
- *   +0x029c -> line 483
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 MTH3D_tdstVector_* SECT_fn_p_stGetMinPointInBorder(SECT_tdstSector_* _hSector);
 MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(SECT_tdstSector_* _hSector);
 MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(COL_tdstParallelBox_* _hBox);
@@ -1443,45 +1342,6 @@ inline short SECT_fn_xSendStaticLightsToViewportForChar(GLD_tdstViewportAttribut
 #pragma push
 #pragma optimization_level 2
 #pragma schedule on
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 534–714 */
-/* addr: 0x0031a180  size: 600 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 534
- *   +0x0038 -> line 536
- *   +0x0040 -> line 541
- *   +0x005c -> line 546
- *   +0x0064 -> line 547
- *   +0x006c -> line 550
- *   +0x0080 -> line 561
- *   +0x0088 -> line 574
- *   +0x0098 -> line 585
- *   +0x00b4 -> line 587
- *   +0x0128 -> line 614
- *   +0x013c -> line 615
- *   +0x0148 -> line 616
- *   +0x0158 -> line 618
- *   +0x015c -> line 619
- *   +0x0160 -> line 620
- *   +0x0168 -> line 621
- *   +0x0170 -> line 631
- *   +0x0188 -> line 632
- *   +0x0198 -> line 635
- *   +0x019c -> line 639
- *   +0x01a4 -> line 635
- *   +0x01a8 -> line 639
- *   +0x01b8 -> line 650
- *   +0x01bc -> line 647
- *   +0x01c0 -> line 650
- *   +0x01d8 -> line 657
- *   +0x01dc -> line 658
- *   +0x01f0 -> line 659
- *   +0x01f8 -> line 674
- *   +0x0210 -> line 689
- *   +0x021c -> line 690
- *   +0x0228 -> line 714
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask, int _lCullingResult)
 {
     short xI, xNbLights;
@@ -1541,75 +1401,6 @@ void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositio
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 739–1053 */
-/* addr: 0x00319cf0  size: 1160 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 739
- *   +0x0040 -> line 799
- *   +0x0044 -> line 808
- *   +0x0048 -> line 811
- *   +0x0050 -> line 812
- *   +0x0058 -> line 816
- *   +0x0064 -> line 828
- *   +0x0068 -> line 823
- *   +0x0070 -> line 828
- *   +0x007c -> line 823
- *   +0x0084 -> line 828
- *   +0x0088 -> line 823
- *   +0x009c -> line 828
- *   +0x0100 -> line 830
- *   +0x0104 -> line 835
- *   +0x010c -> line 845
- *   +0x0110 -> line 852
- *   +0x011c -> line 855
- *   +0x0128 -> line 859
- *   +0x012c -> line 863
- *   +0x0134 -> line 865
- *   +0x0174 -> line 869
- *   +0x0180 -> line 870
- *   +0x018c -> line 871
- *   +0x0194 -> line 872
- *   +0x01a0 -> line 873
- *   +0x01a8 -> line 876
- *   +0x01b8 -> line 881
- *   +0x01c4 -> line 883
- *   +0x01e8 -> line 885
- *   +0x01f0 -> line 886
- *   +0x01f8 -> line 888
- *   +0x0238 -> line 892
- *   +0x0240 -> line 893
- *   +0x024c -> line 894
- *   +0x0258 -> line 895
- *   +0x0264 -> line 896
- *   +0x0270 -> line 900
- *   +0x0298 -> line 902
- *   +0x02a0 -> line 904
- *   +0x02a4 -> line 909
- *   +0x02b8 -> line 914
- *   +0x02c0 -> line 917
- *   +0x02c4 -> line 922
- *   +0x02e0 -> line 937
- *   +0x02ec -> line 939
- *   +0x0310 -> line 942
- *   +0x031c -> line 946
- *   +0x0348 -> line 952
- *   +0x0370 -> line 987
- *   +0x0374 -> line 988
- *   +0x0378 -> line 991
- *   +0x0384 -> line 995
- *   +0x039c -> line 1003
- *   +0x03ac -> line 1009
- *   +0x03b8 -> line 1011
- *   +0x03e8 -> line 1014
- *   +0x03f4 -> line 1017
- *   +0x041c -> line 1023
- *   +0x0420 -> line 1026
- *   +0x0448 -> line 1037
- *   +0x0450 -> line 1052
- *   +0x0454 -> line 1053
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask)
@@ -1708,24 +1499,6 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
 #pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c lines 24–47 */
-/* addr: 0x00319c90  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 24
- *   +0x0004 -> line 26
- *   +0x0010 -> line 30
- *   +0x001c -> line 34
- *   +0x0024 -> line 35
- *   +0x002c -> line 37
- *   +0x0034 -> line 40
- *   +0x003c -> line 41
- *   +0x0040 -> line 44
- *   +0x0044 -> line 45
- *   +0x004c -> line 46
- *   +0x0058 -> line 47
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SECT_fn_vAddSectorInList(HIE_tdstSuperObject_* _hSectorSO)
 {
     SECT_tdstSector_* hSector = _hSectorSO->hLinkedObject.p_stSector;

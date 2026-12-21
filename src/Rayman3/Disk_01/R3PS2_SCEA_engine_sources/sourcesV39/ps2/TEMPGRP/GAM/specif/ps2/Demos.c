@@ -1991,24 +1991,6 @@ inline short fn_sCompressNumber(float xValue)
     (a_sDst)[2] = fn_sCompressNumber((p_stV)->xZ); \
     (a_sDst)[3] = fn_sCompressNumber((p_stV)->xW);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 440–482 */
-/* addr: 0x002876f0  size: 72 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 457
- *   +0x0004 -> line 440
- *   +0x0008 -> line 457
- *   +0x000c -> line 460
- *   +0x0010 -> line 457
- *   +0x0014 -> line 460
- *   +0x0018 -> line 466
- *   +0x0020 -> line 470
- *   +0x0024 -> line 471
- *   +0x0028 -> line 477
- *   +0x003c -> line 479
- *   +0x0040 -> line 482
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 float fn_fUncompressNumber(short n)
 {
@@ -2034,114 +2016,6 @@ float fn_fUncompressNumber(short n)
     return value.f;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 887–1066 */
-/* addr: 0x002864f0  size: 4600 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 887
- *   +0x0004 -> line 892
- *   +0x0008 -> line 887
- *   +0x000c -> line 892
- *   +0x0010 -> line 887
- *   +0x0034 -> line 892
- *   +0x003c -> line 896
- *   +0x005c -> line 901
- *   +0x0084 -> line 906
- *   +0x00a4 -> line 909
- *   +0x00ac -> line 911
- *   +0x00b0 -> line 914
- *   +0x00b4 -> line 911
- *   +0x00d4 -> line 914
- *   +0x00e8 -> line 915
- *   +0x00f0 -> line 918
- *   +0x0104 -> line 919
- *   +0x0108 -> line 921
- *   +0x010c -> line 918
- *   +0x0114 -> line 919
- *   +0x0118 -> line 921
- *   +0x0130 -> line 923
- *   +0x014c -> line 924
- *   +0x0154 -> line 927
- *   +0x0168 -> line 928
- *   +0x016c -> line 930
- *   +0x0170 -> line 927
- *   +0x0178 -> line 928
- *   +0x017c -> line 930
- *   +0x0194 -> line 932
- *   +0x019c -> line 933
- *   +0x01a4 -> line 934
- *   +0x01a8 -> line 935
- *   +0x01b0 -> line 943
- *   +0x01c4 -> line 944
- *   +0x01c8 -> line 946
- *   +0x01cc -> line 943
- *   +0x01d4 -> line 944
- *   +0x01d8 -> line 946
- *   +0x01f0 -> line 948
- *   +0x021c -> line 951
- *   +0x0234 -> line 956
- *   +0x0474 -> line 958
- *   +0x0478 -> line 956
- *   +0x0480 -> line 959
- *   +0x06b8 -> line 961
- *   +0x06bc -> line 959
- *   +0x06c4 -> line 962
- *   +0x0900 -> line 966
- *   +0x0904 -> line 962
- *   +0x0908 -> line 966
- *   +0x0914 -> line 969
- *   +0x091c -> line 978
- *   +0x0930 -> line 979
- *   +0x0934 -> line 981
- *   +0x0938 -> line 978
- *   +0x0940 -> line 979
- *   +0x0944 -> line 981
- *   +0x0954 -> line 985
- *   +0x0958 -> line 981
- *   +0x0960 -> line 985
- *   +0x0978 -> line 987
- *   +0x09a4 -> line 990
- *   +0x09bc -> line 992
- *   +0x09e0 -> line 1020
- *   +0x09e4 -> line 992
- *   +0x09e8 -> line 1021
- *   +0x09ec -> line 992
- *   +0x09f0 -> line 1020
- *   +0x09f4 -> line 992
- *   +0x09f8 -> line 1020
- *   +0x09fc -> line 992
- *   +0x0a00 -> line 1020
- *   +0x0a04 -> line 992
- *   +0x0a08 -> line 1031
- *   +0x0a10 -> line 1020
- *   +0x0a14 -> line 1021
- *   +0x0a20 -> line 1022
- *   +0x0a30 -> line 1031
- *   +0x0a34 -> line 1020
- *   +0x0a38 -> line 1031
- *   +0x0a3c -> line 1027
- *   +0x0a40 -> line 1029
- *   +0x0a44 -> line 1020
- *   +0x0a64 -> line 1021
- *   +0x0a8c -> line 1022
- *   +0x0ab4 -> line 1023
- *   +0x0ac0 -> line 1031
- *   +0x0cf0 -> line 1035
- *   +0x0cf4 -> line 1031
- *   +0x0cf8 -> line 1035
- *   +0x0f30 -> line 1038
- *   +0x0f34 -> line 1035
- *   +0x0f38 -> line 1038
- *   +0x1170 -> line 1043
- *   +0x1174 -> line 1038
- *   +0x1178 -> line 1042
- *   +0x1184 -> line 1045
- *   +0x118c -> line 1047
- *   +0x11a4 -> line 1048
- *   +0x11ac -> line 1050
- *   +0x11c8 -> line 1066
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline void DEMO_vScaleColumn(MTH4D_tdstVector_* p_stVector, float xScale)
 {
     p_stVector->xX = xScale * p_stVector->xX;
@@ -2303,47 +2177,12 @@ static int fn_bCanCompressVector(MTH3D_tdstVector_* _p_stVector, MTH3D_tdstVecto
            fabs(stDelta.xZ * 128.0) <= 127;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1266–1295 */
-/* addr: 0x002864e0  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1284
- *   +0x0004 -> line 1266
- *   +0x0008 -> line 1295
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vAllocateMemory(void)
 {
     gp_DEMO_AllocatedMemory = 0;
     g_szMapNameToLoadWhenDemoFinished[0] = '\0';
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1320–1364 */
-/* addr: 0x00286410  size: 204 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1320
- *   +0x0004 -> line 1324
- *   +0x0008 -> line 1320
- *   +0x000c -> line 1324
- *   +0x0018 -> line 1325
- *   +0x0020 -> line 1339
- *   +0x0024 -> line 1348
- *   +0x0028 -> line 1339
- *   +0x002c -> line 1338
- *   +0x0030 -> line 1340
- *   +0x0034 -> line 1348
- *   +0x0038 -> line 1340
- *   +0x003c -> line 1348
- *   +0x0048 -> line 1338
- *   +0x004c -> line 1349
- *   +0x0058 -> line 1327
- *   +0x005c -> line 1351
- *   +0x0064 -> line 1353
- *   +0x0078 -> line 1357
- *   +0x00c0 -> line 1364
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vPrepareForReadNow(void)
 {
     MTH3D_tdstVector_ stPos;
@@ -2368,19 +2207,6 @@ void DEMO_fn_vPrepareForReadNow(void)
         g_as32DemoAGOTable[i] = -1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1367–1373 */
-/* addr: 0x002863d0  size: 60 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1367
- *   +0x0004 -> line 1368
- *   +0x0008 -> line 1367
- *   +0x000c -> line 1369
- *   +0x0024 -> line 1370
- *   +0x0028 -> line 1372
- *   +0x0030 -> line 1373
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vPrepareForRead(int _iNbFramesToWait)
 {
     g_DEMO_KeybTest = 2;
@@ -2389,40 +2215,11 @@ void DEMO_fn_vPrepareForRead(int _iNbFramesToWait)
     g_DEMO_AutoPlay = 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1448–1448 */
-/* addr: 0x002863c0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1448
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vCloseFirstInit(void)
 {
     g_DEMO_FirstInitFlag = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1735–1780 */
-/* addr: 0x00286290  size: 296 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1735
- *   +0x0010 -> line 1741
- *   +0x0024 -> line 1743
- *   +0x002c -> line 1745
- *   +0x0048 -> line 1746
- *   +0x0050 -> line 1749
- *   +0x0070 -> line 1757
- *   +0x0090 -> line 1760
- *   +0x00a0 -> line 1761
- *   +0x00ac -> line 1762
- *   +0x00d0 -> line 1764
- *   +0x00d8 -> line 1768
- *   +0x00ec -> line 1769
- *   +0x0104 -> line 1771
- *   +0x0108 -> line 1777
- *   +0x0114 -> line 1780
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 char* DEMO_fn_pcBuildDemoPath(char* szFilename)
 {
     char ax_cName[256];
@@ -2455,52 +2252,16 @@ char* DEMO_fn_pcBuildDemoPath(char* szFilename)
     return szFilename + strlen(szFilename);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1794–1795 */
-/* addr: 0x00286270  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1794
- *   +0x000c -> line 1795
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int DEMO_fn_u32GetCurrentEventOffset(void)
 {
     return gp_DEMO_CurrentPosInMemory - gp_DEMO_AllocatedMemory + 8;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1800–1801 */
-/* addr: 0x00286260  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1800
- *   +0x0008 -> line 1801
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 char* DEMO_fn_pcGetAddressForEventOffset(unsigned int u32Offset)
 {
     return (char*)gp_DEMO_AllocatedMemory + u32Offset - 8;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1808–1921 */
-/* addr: 0x002861b0  size: 168 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1808
- *   +0x0010 -> line 1878
- *   +0x0018 -> line 1879
- *   +0x0024 -> line 1884
- *   +0x0028 -> line 1886
- *   +0x003c -> line 1891
- *   +0x0048 -> line 1895
- *   +0x005c -> line 1896
- *   +0x0060 -> line 1895
- *   +0x0068 -> line 1896
- *   +0x007c -> line 1898
- *   +0x0084 -> line 1899
- *   +0x0090 -> line 1900
- *   +0x0098 -> line 1921
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void DEMO_fn_vLoadFromFile(char* szDemoName)
 {
@@ -2527,35 +2288,12 @@ void DEMO_fn_vLoadFromFile(char* szDemoName)
 }
 #pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1956–1959 */
-/* addr: 0x00286180  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0004 -> line 1956
- *   +0x0008 -> line 1957
- *   +0x000c -> line 1956
- *   +0x0010 -> line 1957
- *   +0x0018 -> line 1958
- *   +0x0020 -> line 1959
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vAskToLoadDemo(char* pcDemoName)
 {
     strcpy(g_szDemoToLoad, pcDemoName);
     g_DEMO_LoadDemo = 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 1963–1968 */
-/* addr: 0x002860d0  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1963
- *   +0x0008 -> line 1964
- *   +0x0014 -> line 1965
- *   +0x00a0 -> line 1966
- *   +0x00a4 -> line 1968
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vLoadDemoIfNeeded(void)
 {
     if (g_DEMO_LoadDemo)
@@ -2565,30 +2303,11 @@ void DEMO_fn_vLoadDemoIfNeeded(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 2023–2023 */
-/* addr: 0x002860c0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2023
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vSetTestInputDuringDemo(int _bTestInput)
 {
     g_bTestInputDuringDemo = _bTestInput;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 2026–2029 */
-/* addr: 0x00286090  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0004 -> line 2026
- *   +0x0008 -> line 2027
- *   +0x000c -> line 2026
- *   +0x0010 -> line 2027
- *   +0x001c -> line 2028
- *   +0x0024 -> line 2029
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vSetMapToLoadWhenDemoFinished(char* _szMapName)
 {
     strncpy(g_szMapNameToLoadWhenDemoFinished, _szMapName, 20);
@@ -2668,614 +2387,6 @@ inline HIE_tdstSuperObject_* fn_hGetSuperObjectInChannel(tdstAChannel_* hChannel
     return hChannelArray ? hChannelArray[uwChannel].hSupObject : NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 4624–5742 */
-/* addr: 0x002843c0  size: 7368 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 4624
- *   +0x0004 -> line 4627
- *   +0x0008 -> line 4624
- *   +0x0020 -> line 4627
- *   +0x002c -> line 4639
- *   +0x0038 -> line 4640
- *   +0x003c -> line 4648
- *   +0x0040 -> line 4639
- *   +0x0044 -> line 4648
- *   +0x004c -> line 4640
- *   +0x0054 -> line 4639
- *   +0x0058 -> line 4648
- *   +0x0064 -> line 4652
- *   +0x0094 -> line 4658
- *   +0x00a8 -> line 4659
- *   +0x00ac -> line 4658
- *   +0x00b4 -> line 4659
- *   +0x00ec -> line 4662
- *   +0x00f4 -> line 4675
- *   +0x0108 -> line 4676
- *   +0x010c -> line 4675
- *   +0x0114 -> line 4676
- *   +0x0124 -> line 4677
- *   +0x0128 -> line 4676
- *   +0x0130 -> line 4677
- *   +0x0140 -> line 4682
- *   +0x0148 -> line 4677
- *   +0x0150 -> line 4682
- *   +0x0174 -> line 4683
- *   +0x017c -> line 4685
- *   +0x01ac -> line 4686
- *   +0x01b4 -> line 4688
- *   +0x01c4 -> line 4689
- *   +0x01f4 -> line 4693
- *   +0x01fc -> line 4706
- *   +0x0210 -> line 4707
- *   +0x0214 -> line 4706
- *   +0x021c -> line 4707
- *   +0x022c -> line 4712
- *   +0x0234 -> line 4707
- *   +0x023c -> line 4712
- *   +0x0260 -> line 4713
- *   +0x0268 -> line 4715
- *   +0x0298 -> line 4716
- *   +0x02a0 -> line 4720
- *   +0x02b0 -> line 4721
- *   +0x02bc -> line 4725
- *   +0x02c8 -> line 4724
- *   +0x02cc -> line 4725
- *   +0x02d4 -> line 4732
- *   +0x02dc -> line 4754
- *   +0x0308 -> line 4756
- *   +0x0318 -> line 4761
- *   +0x0320 -> line 4765
- *   +0x032c -> line 4768
- *   +0x0340 -> line 4769
- *   +0x0344 -> line 4768
- *   +0x034c -> line 4769
- *   +0x035c -> line 4777
- *   +0x0364 -> line 4769
- *   +0x0368 -> line 4777
- *   +0x0370 -> line 4779
- *   +0x0388 -> line 4780
- *   +0x0390 -> line 4781
- *   +0x039c -> line 4784
- *   +0x03a4 -> line 4796
- *   +0x03ac -> line 4826
- *   +0x03c0 -> line 4828
- *   +0x03c4 -> line 4827
- *   +0x03c8 -> line 4826
- *   +0x03d0 -> line 4828
- *   +0x03e0 -> line 4830
- *   +0x03e8 -> line 4829
- *   +0x03ec -> line 4828
- *   +0x03f4 -> line 4830
- *   +0x0490 -> line 4832
- *   +0x0494 -> line 4830
- *   +0x049c -> line 4832
- *   +0x04a0 -> line 4830
- *   +0x04a4 -> line 4832
- *   +0x04a8 -> line 4830
- *   +0x04b0 -> line 4832
- *   +0x04bc -> line 4833
- *   +0x04c0 -> line 4834
- *   +0x04c4 -> line 4832
- *   +0x04cc -> line 4834
- *   +0x0568 -> line 4837
- *   +0x056c -> line 4834
- *   +0x0574 -> line 4837
- *   +0x0578 -> line 4834
- *   +0x057c -> line 4837
- *   +0x0580 -> line 4834
- *   +0x0588 -> line 4837
- *   +0x0594 -> line 4839
- *   +0x0598 -> line 4837
- *   +0x05a0 -> line 4839
- *   +0x05b0 -> line 4840
- *   +0x05b4 -> line 4839
- *   +0x05bc -> line 4840
- *   +0x05f0 -> line 4843
- *   +0x05f8 -> line 4858
- *   +0x0604 -> line 4871
- *   +0x064c -> line 4876
- *   +0x0668 -> line 4880
- *   +0x0674 -> line 4882
- *   +0x0684 -> line 4880
- *   +0x068c -> line 4881
- *   +0x0694 -> line 4882
- *   +0x069c -> line 4890
- *   +0x06a4 -> line 4896
- *   +0x06bc -> line 4898
- *   +0x06c4 -> line 4899
- *   +0x06d8 -> line 4901
- *   +0x06e0 -> line 4907
- *   +0x06f4 -> line 4909
- *   +0x0700 -> line 4910
- *   +0x0704 -> line 4907
- *   +0x0708 -> line 4909
- *   +0x070c -> line 4907
- *   +0x0710 -> line 4909
- *   +0x0718 -> line 4912
- *   +0x0720 -> line 4914
- *   +0x0728 -> line 4929
- *   +0x073c -> line 4930
- *   +0x0740 -> line 4929
- *   +0x0748 -> line 4930
- *   +0x0758 -> line 4932
- *   +0x075c -> line 4930
- *   +0x0764 -> line 4932
- *   +0x0774 -> line 4934
- *   +0x0778 -> line 4932
- *   +0x0780 -> line 4934
- *   +0x0790 -> line 4947
- *   +0x0794 -> line 4934
- *   +0x0798 -> line 4947
- *   +0x07a0 -> line 4956
- *   +0x07ac -> line 4960
- *   +0x07bc -> line 4961
- *   +0x07dc -> line 4988
- *   +0x080c -> line 4992
- *   +0x0814 -> line 5001
- *   +0x0828 -> line 5002
- *   +0x082c -> line 5001
- *   +0x0830 -> line 5002
- *   +0x0858 -> line 5005
- *   +0x086c -> line 5006
- *   +0x0870 -> line 5005
- *   +0x0878 -> line 5006
- *   +0x0888 -> line 5007
- *   +0x088c -> line 5006
- *   +0x0894 -> line 5007
- *   +0x08a4 -> line 5008
- *   +0x08b0 -> line 5007
- *   +0x08b4 -> line 5008
- *   +0x08bc -> line 5009
- *   +0x08cc -> line 5010
- *   +0x08d4 -> line 5013
- *   +0x08e8 -> line 5014
- *   +0x08ec -> line 5013
- *   +0x08f0 -> line 5014
- *   +0x08f8 -> line 5015
- *   +0x0900 -> line 5018
- *   +0x0914 -> line 5019
- *   +0x0918 -> line 5018
- *   +0x0920 -> line 5019
- *   +0x0930 -> line 5020
- *   +0x0934 -> line 5019
- *   +0x093c -> line 5020
- *   +0x094c -> line 5021
- *   +0x0958 -> line 5020
- *   +0x095c -> line 5021
- *   +0x0964 -> line 5022
- *   +0x096c -> line 5025
- *   +0x0980 -> line 5026
- *   +0x0984 -> line 5025
- *   +0x098c -> line 5026
- *   +0x099c -> line 5027
- *   +0x09a0 -> line 5026
- *   +0x09a8 -> line 5027
- *   +0x09b8 -> line 5028
- *   +0x09c4 -> line 5027
- *   +0x09c8 -> line 5028
- *   +0x09d0 -> line 5029
- *   +0x09d8 -> line 5032
- *   +0x09ec -> line 5033
- *   +0x09f0 -> line 5032
- *   +0x09f4 -> line 5033
- *   +0x09fc -> line 5034
- *   +0x0a04 -> line 5037
- *   +0x0a18 -> line 5038
- *   +0x0a1c -> line 5037
- *   +0x0a20 -> line 5038
- *   +0x0a28 -> line 5042
- *   +0x0a30 -> line 5052
- *   +0x0a44 -> line 5053
- *   +0x0a48 -> line 5052
- *   +0x0a50 -> line 5053
- *   +0x0a60 -> line 5054
- *   +0x0a64 -> line 5053
- *   +0x0a6c -> line 5054
- *   +0x0a7c -> line 5060
- *   +0x0a84 -> line 5059
- *   +0x0a8c -> line 5061
- *   +0x0a90 -> line 5054
- *   +0x0a98 -> line 5060
- *   +0x0a9c -> line 5059
- *   +0x0ab8 -> line 5061
- *   +0x0ac0 -> line 5062
- *   +0x0ac8 -> line 5064
- *   +0x0ad0 -> line 5068
- *   +0x0ad8 -> line 5076
- *   +0x0aec -> line 5077
- *   +0x0af0 -> line 5076
- *   +0x0af8 -> line 5077
- *   +0x0b08 -> line 5083
- *   +0x0b0c -> line 5080
- *   +0x0b14 -> line 5082
- *   +0x0b18 -> line 5077
- *   +0x0b20 -> line 5080
- *   +0x0b34 -> line 5082
- *   +0x0b3c -> line 5083
- *   +0x0b4c -> line 5085
- *   +0x0b58 -> line 5088
- *   +0x0b60 -> line 5098
- *   +0x0b74 -> line 5099
- *   +0x0b78 -> line 5098
- *   +0x0b80 -> line 5099
- *   +0x0b90 -> line 5102
- *   +0x0b98 -> line 5099
- *   +0x0ba0 -> line 5102
- *   +0x0bb4 -> line 5104
- *   +0x0bcc -> line 5105
- *   +0x0bd8 -> line 5107
- *   +0x0be0 -> line 5122
- *   +0x0bf4 -> line 5123
- *   +0x0bf8 -> line 5122
- *   +0x0c00 -> line 5123
- *   +0x0c10 -> line 5124
- *   +0x0c14 -> line 5123
- *   +0x0c1c -> line 5124
- *   +0x0c2c -> line 5126
- *   +0x0c3c -> line 5124
- *   +0x0c40 -> line 5126
- *   +0x0c64 -> line 5129
- *   +0x0c80 -> line 5131
- *   +0x0c88 -> line 5141
- *   +0x0c9c -> line 5146
- *   +0x0ca0 -> line 5144
- *   +0x0ca4 -> line 5146
- *   +0x0ca8 -> line 5144
- *   +0x0cac -> line 5141
- *   +0x0cb4 -> line 5144
- *   +0x0cc0 -> line 5146
- *   +0x0cc4 -> line 5144
- *   +0x0cc8 -> line 5146
- *   +0x0cd4 -> line 5147
- *   +0x0cd8 -> line 5146
- *   +0x0ce0 -> line 5147
- *   +0x0cf0 -> line 5149
- *   +0x0cf4 -> line 5147
- *   +0x0cfc -> line 5149
- *   +0x0d08 -> line 5154
- *   +0x0d10 -> line 5186
- *   +0x0d24 -> line 5187
- *   +0x0d28 -> line 5186
- *   +0x0d30 -> line 5187
- *   +0x0d40 -> line 5188
- *   +0x0d44 -> line 5187
- *   +0x0d4c -> line 5188
- *   +0x0d5c -> line 5189
- *   +0x0d60 -> line 5188
- *   +0x0d68 -> line 5189
- *   +0x0d78 -> line 5192
- *   +0x0d80 -> line 5189
- *   +0x0d84 -> line 5192
- *   +0x0d8c -> line 5193
- *   +0x0da0 -> line 5196
- *   +0x0da8 -> line 5194
- *   +0x0dac -> line 5193
- *   +0x0db4 -> line 5194
- *   +0x0dbc -> line 5197
- *   +0x0dd0 -> line 5198
- *   +0x0de4 -> line 5199
- *   +0x0de8 -> line 5198
- *   +0x0dec -> line 5199
- *   +0x0df4 -> line 5200
- *   +0x0e04 -> line 5202
- *   +0x0e18 -> line 5203
- *   +0x0e1c -> line 5202
- *   +0x0e24 -> line 5203
- *   +0x0e34 -> line 5204
- *   +0x0e38 -> line 5206
- *   +0x0e3c -> line 5203
- *   +0x0e44 -> line 5204
- *   +0x0e4c -> line 5206
- *   +0x0e54 -> line 5208
- *   +0x0e58 -> line 5206
- *   +0x0e5c -> line 5208
- *   +0x0e64 -> line 5215
- *   +0x0e80 -> line 5216
- *   +0x0e94 -> line 5219
- *   +0x0eec -> line 5224
- *   +0x0ef4 -> line 5230
- *   +0x0f08 -> line 5231
- *   +0x0f0c -> line 5230
- *   +0x0f14 -> line 5231
- *   +0x0f24 -> line 5232
- *   +0x0f28 -> line 5231
- *   +0x0f30 -> line 5232
- *   +0x0f40 -> line 5233
- *   +0x0f44 -> line 5232
- *   +0x0f4c -> line 5233
- *   +0x0f5c -> line 5235
- *   +0x0f6c -> line 5233
- *   +0x0f70 -> line 5235
- *   +0x0f78 -> line 5237
- *   +0x0f80 -> line 5243
- *   +0x0f94 -> line 5244
- *   +0x0f98 -> line 5243
- *   +0x0fa0 -> line 5244
- *   +0x0fb0 -> line 5246
- *   +0x0fb8 -> line 5244
- *   +0x0fbc -> line 5246
- *   +0x0fc4 -> line 5248
- *   +0x0fcc -> line 5253
- *   +0x0fe0 -> line 5255
- *   +0x0fe4 -> line 5253
- *   +0x0fe8 -> line 5255
- *   +0x0ff0 -> line 5257
- *   +0x0ff8 -> line 5262
- *   +0x100c -> line 5264
- *   +0x1010 -> line 5262
- *   +0x1014 -> line 5264
- *   +0x101c -> line 5266
- *   +0x1024 -> line 5272
- *   +0x1038 -> line 5273
- *   +0x103c -> line 5272
- *   +0x1044 -> line 5273
- *   +0x1054 -> line 5275
- *   +0x105c -> line 5273
- *   +0x1060 -> line 5275
- *   +0x1068 -> line 5277
- *   +0x1070 -> line 5286
- *   +0x1084 -> line 5287
- *   +0x1088 -> line 5286
- *   +0x1090 -> line 5287
- *   +0x10a0 -> line 5293
- *   +0x10a4 -> line 5292
- *   +0x10ac -> line 5287
- *   +0x10b4 -> line 5292
- *   +0x10d0 -> line 5293
- *   +0x1100 -> line 5295
- *   +0x1108 -> line 5305
- *   +0x111c -> line 5306
- *   +0x1120 -> line 5305
- *   +0x1128 -> line 5306
- *   +0x1138 -> line 5312
- *   +0x113c -> line 5311
- *   +0x1144 -> line 5306
- *   +0x114c -> line 5311
- *   +0x1168 -> line 5312
- *   +0x118c -> line 5314
- *   +0x1194 -> line 5325
- *   +0x11a8 -> line 5326
- *   +0x11ac -> line 5325
- *   +0x11b4 -> line 5326
- *   +0x11c4 -> line 5327
- *   +0x11c8 -> line 5326
- *   +0x11d0 -> line 5327
- *   +0x11e0 -> line 5333
- *   +0x11e4 -> line 5332
- *   +0x11ec -> line 5327
- *   +0x11f4 -> line 5332
- *   +0x120c -> line 5333
- *   +0x122c -> line 5336
- *   +0x1238 -> line 5339
- *   +0x1248 -> line 5342
- *   +0x127c -> line 5345
- *   +0x1288 -> line 5346
- *   +0x1294 -> line 5347
- *   +0x129c -> line 5350
- *   +0x12a8 -> line 5353
- *   +0x12dc -> line 5356
- *   +0x12e4 -> line 5358
- *   +0x12f4 -> line 5359
- *   +0x1308 -> line 5363
- *   +0x1314 -> line 5364
- *   +0x1320 -> line 5367
- *   +0x1328 -> line 5375
- *   +0x133c -> line 5376
- *   +0x1340 -> line 5375
- *   +0x1348 -> line 5376
- *   +0x1358 -> line 5380
- *   +0x1360 -> line 5376
- *   +0x1368 -> line 5380
- *   +0x1388 -> line 5382
- *   +0x1390 -> line 5402
- *   +0x13a4 -> line 5403
- *   +0x13a8 -> line 5402
- *   +0x13b0 -> line 5403
- *   +0x13c0 -> line 5404
- *   +0x13c4 -> line 5403
- *   +0x13cc -> line 5404
- *   +0x13dc -> line 5406
- *   +0x13e0 -> line 5404
- *   +0x13e8 -> line 5406
- *   +0x1410 -> line 5409
- *   +0x1418 -> line 5406
- *   +0x1420 -> line 5410
- *   +0x1430 -> line 5409
- *   +0x1440 -> line 5410
- *   +0x1448 -> line 5413
- *   +0x144c -> line 5415
- *   +0x1454 -> line 5416
- *   +0x1458 -> line 5418
- *   +0x1468 -> line 5419
- *   +0x1470 -> line 5421
- *   +0x1474 -> line 5422
- *   +0x1480 -> line 5426
- *   +0x1488 -> line 5435
- *   +0x149c -> line 5436
- *   +0x14a0 -> line 5435
- *   +0x14a8 -> line 5436
- *   +0x14b8 -> line 5440
- *   +0x14c0 -> line 5436
- *   +0x14c8 -> line 5440
- *   +0x14e8 -> line 5443
- *   +0x14f0 -> line 5476
- *   +0x1504 -> line 5477
- *   +0x1508 -> line 5476
- *   +0x1510 -> line 5477
- *   +0x1520 -> line 5478
- *   +0x1524 -> line 5477
- *   +0x152c -> line 5478
- *   +0x153c -> line 5479
- *   +0x1540 -> line 5478
- *   +0x1548 -> line 5479
- *   +0x1558 -> line 5485
- *   +0x155c -> line 5488
- *   +0x1560 -> line 5482
- *   +0x156c -> line 5479
- *   +0x1574 -> line 5488
- *   +0x1578 -> line 5482
- *   +0x1584 -> line 5485
- *   +0x158c -> line 5482
- *   +0x1590 -> line 5485
- *   +0x1594 -> line 5486
- *   +0x1598 -> line 5488
- *   +0x15a0 -> line 5482
- *   +0x15a4 -> line 5488
- *   +0x15dc -> line 5491
- *   +0x15e4 -> line 5501
- *   +0x15f8 -> line 5502
- *   +0x15fc -> line 5501
- *   +0x1604 -> line 5502
- *   +0x1614 -> line 5507
- *   +0x1618 -> line 5505
- *   +0x1620 -> line 5507
- *   +0x1624 -> line 5502
- *   +0x162c -> line 5505
- *   +0x163c -> line 5507
- *   +0x1644 -> line 5508
- *   +0x1658 -> line 5509
- *   +0x1664 -> line 5510
- *   +0x1670 -> line 5512
- *   +0x1678 -> line 5522
- *   +0x168c -> line 5523
- *   +0x1690 -> line 5522
- *   +0x1698 -> line 5523
- *   +0x16a8 -> line 5527
- *   +0x16b0 -> line 5523
- *   +0x16b8 -> line 5527
- *   +0x16d8 -> line 5529
- *   +0x16e0 -> line 5537
- *   +0x16f4 -> line 5539
- *   +0x16f8 -> line 5537
- *   +0x1700 -> line 5539
- *   +0x1710 -> line 5542
- *   +0x1718 -> line 5541
- *   +0x171c -> line 5539
- *   +0x1724 -> line 5542
- *   +0x17c4 -> line 5544
- *   +0x17c8 -> line 5542
- *   +0x17cc -> line 5544
- *   +0x17d0 -> line 5542
- *   +0x17d8 -> line 5544
- *   +0x17e0 -> line 5547
- *   +0x17e8 -> line 5555
- *   +0x17fc -> line 5556
- *   +0x1800 -> line 5555
- *   +0x1808 -> line 5556
- *   +0x1818 -> line 5557
- *   +0x181c -> line 5556
- *   +0x1824 -> line 5557
- *   +0x1834 -> line 5559
- *   +0x1840 -> line 5557
- *   +0x1844 -> line 5559
- *   +0x184c -> line 5562
- *   +0x1854 -> line 5569
- *   +0x185c -> line 5573
- *   +0x1860 -> line 5575
- *   +0x1868 -> line 5588
- *   +0x187c -> line 5589
- *   +0x1880 -> line 5588
- *   +0x1888 -> line 5589
- *   +0x1898 -> line 5597
- *   +0x189c -> line 5591
- *   +0x18a4 -> line 5593
- *   +0x18a8 -> line 5589
- *   +0x18b0 -> line 5591
- *   +0x18bc -> line 5593
- *   +0x18c0 -> line 5591
- *   +0x18c4 -> line 5593
- *   +0x18c8 -> line 5595
- *   +0x18cc -> line 5591
- *   +0x18d0 -> line 5595
- *   +0x18d4 -> line 5599
- *   +0x18dc -> line 5597
- *   +0x18e0 -> line 5599
- *   +0x18e4 -> line 5597
- *   +0x18e8 -> line 5603
- *   +0x18f0 -> line 5604
- *   +0x18f8 -> line 5606
- *   +0x1900 -> line 5610
- *   +0x1908 -> line 5619
- *   +0x191c -> line 5620
- *   +0x1920 -> line 5619
- *   +0x1928 -> line 5620
- *   +0x1938 -> line 5621
- *   +0x1940 -> line 5622
- *   +0x1944 -> line 5620
- *   +0x194c -> line 5621
- *   +0x195c -> line 5622
- *   +0x1968 -> line 5625
- *   +0x1980 -> line 5627
- *   +0x1988 -> line 5636
- *   +0x199c -> line 5637
- *   +0x19a0 -> line 5636
- *   +0x19a8 -> line 5637
- *   +0x19b8 -> line 5642
- *   +0x19c8 -> line 5637
- *   +0x19d0 -> line 5642
- *   +0x19fc -> line 5644
- *   +0x1a04 -> line 5651
- *   +0x1a18 -> line 5652
- *   +0x1a1c -> line 5651
- *   +0x1a20 -> line 5652
- *   +0x1a28 -> line 5655
- *   +0x1a30 -> line 5678
- *   +0x1a44 -> line 5680
- *   +0x1a48 -> line 5678
- *   +0x1a50 -> line 5680
- *   +0x1a60 -> line 5682
- *   +0x1a64 -> line 5680
- *   +0x1a6c -> line 5682
- *   +0x1a7c -> line 5683
- *   +0x1a80 -> line 5682
- *   +0x1a88 -> line 5683
- *   +0x1a98 -> line 5685
- *   +0x1a9c -> line 5683
- *   +0x1aa4 -> line 5685
- *   +0x1ab4 -> line 5686
- *   +0x1ab8 -> line 5685
- *   +0x1ac0 -> line 5686
- *   +0x1ad0 -> line 5688
- *   +0x1ad4 -> line 5686
- *   +0x1adc -> line 5688
- *   +0x1aec -> line 5689
- *   +0x1af0 -> line 5688
- *   +0x1af8 -> line 5689
- *   +0x1b08 -> line 5693
- *   +0x1b10 -> line 5695
- *   +0x1b14 -> line 5689
- *   +0x1b1c -> line 5693
- *   +0x1b34 -> line 5695
- *   +0x1b64 -> line 5696
- *   +0x1b90 -> line 5699
- *   +0x1b94 -> line 5698
- *   +0x1b98 -> line 5699
- *   +0x1bc8 -> line 5703
- *   +0x1be0 -> line 5705
- *   +0x1c08 -> line 5707
- *   +0x1c10 -> line 5708
- *   +0x1c14 -> line 5707
- *   +0x1c18 -> line 5708
- *   +0x1c20 -> line 5707
- *   +0x1c28 -> line 5708
- *   +0x1c30 -> line 5710
- *   +0x1c38 -> line 5717
- *   +0x1c4c -> line 5719
- *   +0x1c50 -> line 5717
- *   +0x1c54 -> line 5719
- *   +0x1c5c -> line 5721
- *   +0x1c64 -> line 5723
- *   +0x1c6c -> line 5730
- *   +0x1c80 -> line 5732
- *   +0x1c84 -> line 5730
- *   +0x1c88 -> line 5732
- *   +0x1c90 -> line 5734
- *   +0x1c98 -> line 5736
- *   +0x1ca0 -> line 5739
- *   +0x1ca8 -> line 5742
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline tdstState_* DEMO_hGetStateFromNumber(tdst3dData_* h_3dData, unsigned short iStateNumber)
 {
     return iStateNumber < h_3dData->h_Family->hForStateArray.lNumberOfElementsOpt ? &h_3dData->h_Family->hForStateArray.hFirstElementOpt[iStateNumber] : NULL;
@@ -4016,45 +3127,6 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 5753–5843 */
-/* addr: 0x002841b0  size: 528 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 5753
- *   +0x0004 -> line 5761
- *   +0x0008 -> line 5753
- *   +0x0018 -> line 5761
- *   +0x001c -> line 5754
- *   +0x0020 -> line 5761
- *   +0x0028 -> line 5766
- *   +0x0038 -> line 5767
- *   +0x003c -> line 5766
- *   +0x0044 -> line 5767
- *   +0x0054 -> line 5771
- *   +0x005c -> line 5767
- *   +0x0064 -> line 5771
- *   +0x0084 -> line 5785
- *   +0x0088 -> line 5787
- *   +0x0094 -> line 5785
- *   +0x009c -> line 5787
- *   +0x00a4 -> line 5792
- *   +0x00c4 -> line 5814
- *   +0x00c8 -> line 5815
- *   +0x00d0 -> line 5814
- *   +0x00d8 -> line 5815
- *   +0x00e0 -> line 5819
- *   +0x0100 -> line 5821
- *   +0x011c -> line 5822
- *   +0x0158 -> line 5823
- *   +0x0160 -> line 5827
- *   +0x0170 -> line 5831
- *   +0x0190 -> line 5833
- *   +0x01ac -> line 5834
- *   +0x01e8 -> line 5835
- *   +0x01f0 -> line 5839
- *   +0x01fc -> line 5843
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vReadAndChangeActivationDesactivation(HIE_tdstSuperObject_* hSO)
 {
     unsigned short wSO_Number;
@@ -4105,38 +3177,6 @@ void DEMO_fn_vReadAndChangeActivationDesactivation(HIE_tdstSuperObject_* hSO)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 5927–6018 */
-/* addr: 0x00284020  size: 392 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 5927
- *   +0x0010 -> line 5928
- *   +0x0014 -> line 5936
- *   +0x0020 -> line 5938
- *   +0x0030 -> line 5948
- *   +0x0040 -> line 5949
- *   +0x0044 -> line 5948
- *   +0x004c -> line 5949
- *   +0x005c -> line 5950
- *   +0x0060 -> line 5949
- *   +0x0068 -> line 5950
- *   +0x0078 -> line 5952
- *   +0x0080 -> line 5950
- *   +0x0084 -> line 5952
- *   +0x00a4 -> line 5954
- *   +0x00b8 -> line 5955
- *   +0x00bc -> line 5954
- *   +0x00c4 -> line 5955
- *   +0x00d4 -> line 5967
- *   +0x00dc -> line 5955
- *   +0x00e0 -> line 5967
- *   +0x0110 -> line 5970
- *   +0x013c -> line 5974
- *   +0x0150 -> line 5978
- *   +0x0170 -> line 6015
- *   +0x0178 -> line 6018
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vReadAlwaysActivationDesactivation(HIE_tdstSuperObject_* hSO)
 {
     unsigned short wSO_Number;
@@ -4184,140 +3224,6 @@ inline void fn_vDecompressVector(MTH3D_tdstVector_* _p_stVector, char* _p_cCompr
     _p_stVector->xZ = _p_stPreviousVector->xZ + _p_cCompressedVector[2] / 128.0f;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 6043–6440 */
-/* addr: 0x002836a0  size: 2360 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 6043
- *   +0x0004 -> line 6073
- *   +0x0008 -> line 6043
- *   +0x0028 -> line 6045
- *   +0x0030 -> line 6073
- *   +0x0034 -> line 6063
- *   +0x0038 -> line 6064
- *   +0x003c -> line 6073
- *   +0x0058 -> line 6076
- *   +0x00a4 -> line 6091
- *   +0x00ac -> line 6077
- *   +0x00b0 -> line 6091
- *   +0x00bc -> line 6093
- *   +0x00c0 -> line 6091
- *   +0x00c4 -> line 6093
- *   +0x00cc -> line 6095
- *   +0x00d0 -> line 6093
- *   +0x00d4 -> line 6095
- *   +0x00f8 -> line 6098
- *   +0x010c -> line 6099
- *   +0x0110 -> line 6098
- *   +0x0118 -> line 6100
- *   +0x0120 -> line 6103
- *   +0x013c -> line 6106
- *   +0x0164 -> line 6111
- *   +0x0178 -> line 6118
- *   +0x017c -> line 6111
- *   +0x0184 -> line 6118
- *   +0x01b8 -> line 6121
- *   +0x01e0 -> line 6130
- *   +0x01f0 -> line 6140
- *   +0x01fc -> line 6130
- *   +0x0200 -> line 6142
- *   +0x0204 -> line 6140
- *   +0x0208 -> line 6130
- *   +0x020c -> line 6140
- *   +0x0210 -> line 6130
- *   +0x0214 -> line 6140
- *   +0x0264 -> line 6142
- *   +0x0298 -> line 6188
- *   +0x02c0 -> line 6192
- *   +0x02d4 -> line 6196
- *   +0x02d8 -> line 6192
- *   +0x02dc -> line 6196
- *   +0x02e4 -> line 6209
- *   +0x0314 -> line 6212
- *   +0x033c -> line 6216
- *   +0x0344 -> line 6235
- *   +0x0350 -> line 6237
- *   +0x0360 -> line 6240
- *   +0x0388 -> line 6242
- *   +0x0398 -> line 6244
- *   +0x039c -> line 6242
- *   +0x03a4 -> line 6244
- *   +0x03a8 -> line 6242
- *   +0x03ac -> line 6244
- *   +0x03d4 -> line 6264
- *   +0x03d8 -> line 6267
- *   +0x03dc -> line 6264
- *   +0x03e0 -> line 6267
- *   +0x03e4 -> line 6264
- *   +0x0410 -> line 6267
- *   +0x0428 -> line 6272
- *   +0x043c -> line 6278
- *   +0x0444 -> line 6280
- *   +0x057c -> line 6283
- *   +0x05a4 -> line 6285
- *   +0x05b8 -> line 6289
- *   +0x05bc -> line 6285
- *   +0x05c4 -> line 6290
- *   +0x05cc -> line 6293
- *   +0x05d4 -> line 6296
- *   +0x05fc -> line 6298
- *   +0x0610 -> line 6303
- *   +0x0620 -> line 6298
- *   +0x0624 -> line 6303
- *   +0x062c -> line 6310
- *   +0x0630 -> line 6312
- *   +0x0638 -> line 6315
- *   +0x0640 -> line 6319
- *   +0x0670 -> line 6326
- *   +0x0674 -> line 6319
- *   +0x0678 -> line 6321
- *   +0x067c -> line 6319
- *   +0x0680 -> line 6321
- *   +0x06b4 -> line 6326
- *   +0x06fc -> line 6336
- *   +0x070c -> line 6340
- *   +0x071c -> line 6343
- *   +0x0730 -> line 6344
- *   +0x0738 -> line 6346
- *   +0x073c -> line 6347
- *   +0x0740 -> line 6346
- *   +0x0744 -> line 6347
- *   +0x0748 -> line 6346
- *   +0x074c -> line 6347
- *   +0x075c -> line 6348
- *   +0x0764 -> line 6350
- *   +0x0770 -> line 6351
- *   +0x0778 -> line 6369
- *   +0x0790 -> line 6377
- *   +0x07b0 -> line 6379
- *   +0x07c0 -> line 6381
- *   +0x07d0 -> line 6384
- *   +0x07d8 -> line 6390
- *   +0x07dc -> line 6391
- *   +0x0828 -> line 6395
- *   +0x082c -> line 6398
- *   +0x0830 -> line 6395
- *   +0x0834 -> line 6403
- *   +0x0838 -> line 6409
- *   +0x083c -> line 6403
- *   +0x0840 -> line 6409
- *   +0x0848 -> line 6403
- *   +0x084c -> line 6404
- *   +0x0850 -> line 6403
- *   +0x0854 -> line 6409
- *   +0x085c -> line 6410
- *   +0x0860 -> line 6415
- *   +0x0888 -> line 6417
- *   +0x08a4 -> line 6418
- *   +0x08dc -> line 6420
- *   +0x08ec -> line 6421
- *   +0x08fc -> line 6423
- *   +0x0904 -> line 6424
- *   +0x0908 -> line 6423
- *   +0x090c -> line 6424
- *   +0x0914 -> line 6440
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
 {
     tdstDemoCompressedTransform_ stCompressedTransform;
@@ -4520,51 +3426,6 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 6822–7029 */
-/* addr: 0x002833a0  size: 760 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 6822
- *   +0x000c -> line 6826
- *   +0x0010 -> line 6856
- *   +0x0020 -> line 6889
- *   +0x0040 -> line 6891
- *   +0x0048 -> line 6892
- *   +0x0050 -> line 6893
- *   +0x0074 -> line 6894
- *   +0x00e4 -> line 6895
- *   +0x00f0 -> line 6898
- *   +0x010c -> line 6904
- *   +0x0120 -> line 6906
- *   +0x0124 -> line 6907
- *   +0x0130 -> line 6913
- *   +0x0144 -> line 6915
- *   +0x0148 -> line 6918
- *   +0x0158 -> line 6921
- *   +0x0160 -> line 6925
- *   +0x0168 -> line 6924
- *   +0x016c -> line 6926
- *   +0x0170 -> line 6928
- *   +0x0188 -> line 6930
- *   +0x0190 -> line 6931
- *   +0x0198 -> line 6933
- *   +0x0200 -> line 6940
- *   +0x021c -> line 6941
- *   +0x0224 -> line 6942
- *   +0x0230 -> line 6953
- *   +0x0238 -> line 6956
- *   +0x0240 -> line 6959
- *   +0x0254 -> line 6961
- *   +0x0258 -> line 6985
- *   +0x025c -> line 6984
- *   +0x026c -> line 6985
- *   +0x027c -> line 6986
- *   +0x0284 -> line 6990
- *   +0x0288 -> line 7021
- *   +0x02e0 -> line 7028
- *   +0x02e8 -> line 7029
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vReadOneCompleteStateUpdate(void)
 {
     int lFrame;
@@ -4650,62 +3511,6 @@ void DEMO_fn_vReadOneCompleteStateUpdate(void)
     } while (!bEnd);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 7035–7169 */
-/* addr: 0x00283150  size: 592 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 7035
- *   +0x0004 -> line 7054
- *   +0x0008 -> line 7035
- *   +0x000c -> line 7054
- *   +0x0010 -> line 7035
- *   +0x0014 -> line 7054
- *   +0x0018 -> line 7035
- *   +0x0024 -> line 7054
- *   +0x002c -> line 7056
- *   +0x0030 -> line 7058
- *   +0x003c -> line 7060
- *   +0x0040 -> line 7062
- *   +0x0044 -> line 7060
- *   +0x0054 -> line 7062
- *   +0x0064 -> line 7066
- *   +0x0068 -> line 7063
- *   +0x006c -> line 7066
- *   +0x0070 -> line 7062
- *   +0x0078 -> line 7063
- *   +0x007c -> line 7066
- *   +0x008c -> line 7067
- *   +0x0090 -> line 7066
- *   +0x0098 -> line 7067
- *   +0x00a8 -> line 7075
- *   +0x00b0 -> line 7067
- *   +0x00b4 -> line 7075
- *   +0x00bc -> line 7077
- *   +0x00d4 -> line 7078
- *   +0x00e0 -> line 7079
- *   +0x00ec -> line 7082
- *   +0x00f4 -> line 7088
- *   +0x00f8 -> line 7091
- *   +0x0114 -> line 7093
- *   +0x0124 -> line 7094
- *   +0x012c -> line 7096
- *   +0x0160 -> line 7097
- *   +0x0168 -> line 7114
- *   +0x0178 -> line 7118
- *   +0x0184 -> line 7124
- *   +0x018c -> line 7126
- *   +0x0198 -> line 7131
- *   +0x01d0 -> line 7145
- *   +0x01d8 -> line 7151
- *   +0x01e8 -> line 7153
- *   +0x01f0 -> line 7154
- *   +0x0208 -> line 7155
- *   +0x0214 -> line 7160
- *   +0x0228 -> line 7162
- *   +0x022c -> line 7164
- *   +0x0230 -> line 7169
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vMoveModuleDelayedHandling(void)
 {
     unsigned short Demo_Flag;
@@ -4771,51 +3576,6 @@ void DEMO_fn_vMoveModuleDelayedHandling(void)
     g_iNbMoveModule = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 7175–7410 */
-/* addr: 0x00282f20  size: 552 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 7175
- *   +0x0010 -> line 7193
- *   +0x001c -> line 7195
- *   +0x0030 -> line 7196
- *   +0x0038 -> line 7228
- *   +0x0080 -> line 7250
- *   +0x00a0 -> line 7252
- *   +0x00b0 -> line 7253
- *   +0x00b8 -> line 7255
- *   +0x00bc -> line 7259
- *   +0x00cc -> line 7261
- *   +0x00d8 -> line 7262
- *   +0x00dc -> line 7263
- *   +0x00e4 -> line 7272
- *   +0x00ec -> line 7274
- *   +0x00f4 -> line 7277
- *   +0x00fc -> line 7285
- *   +0x0108 -> line 7303
- *   +0x010c -> line 7285
- *   +0x0110 -> line 7308
- *   +0x0114 -> line 7315
- *   +0x0118 -> line 7308
- *   +0x0120 -> line 7315
- *   +0x013c -> line 7319
- *   +0x0144 -> line 7321
- *   +0x014c -> line 7325
- *   +0x0154 -> line 7326
- *   +0x015c -> line 7334
- *   +0x0170 -> line 7335
- *   +0x017c -> line 7349
- *   +0x0184 -> line 7351
- *   +0x018c -> line 7353
- *   +0x0190 -> line 7366
- *   +0x01e4 -> line 7370
- *   +0x01ec -> line 7374
- *   +0x0200 -> line 7381
- *   +0x0208 -> line 7388
- *   +0x0210 -> line 7409
- *   +0x0214 -> line 7410
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
 {
     unsigned int ulDEMO_ElapsedEngineTimerCount;
@@ -4880,47 +3640,11 @@ unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 7476–7476 */
-/* addr: 0x00282f10  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 7476
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vDesInitGame(void)
 {
     g_hDemoSOList = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 7511–7551 */
-/* addr: 0x00282da0  size: 356 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 7511
- *   +0x0004 -> line 7521
- *   +0x0008 -> line 7511
- *   +0x000c -> line 7521
- *   +0x0010 -> line 7511
- *   +0x0024 -> line 7521
- *   +0x0038 -> line 7523
- *   +0x0040 -> line 7529
- *   +0x0054 -> line 7530
- *   +0x0068 -> line 7532
- *   +0x0078 -> line 7533
- *   +0x008c -> line 7534
- *   +0x0098 -> line 7536
- *   +0x00c0 -> line 7539
- *   +0x00d8 -> line 7540
- *   +0x00e4 -> line 7541
- *   +0x00ec -> line 7543
- *   +0x00f0 -> line 7540
- *   +0x00f4 -> line 7543
- *   +0x00fc -> line 7546
- *   +0x0100 -> line 7547
- *   +0x0138 -> line 7549
- *   +0x0140 -> line 7551
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DEMO_fn_vReadDemoTableFile(void)
 {
     char buffer[1024];

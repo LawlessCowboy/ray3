@@ -1464,7 +1464,6 @@ extern "C" void GLI_vInitGLProjectionMatrix(void);
 #pragma opt_loop_invariants reset
 #pragma opt_strength_reduction reset
 
-/* addr: 0x002dcfb0  size: 156 bytes */
 C_GrassFx::~C_GrassFx()
 {
     if (m_pVNew)
@@ -1478,37 +1477,6 @@ C_GrassFx::~C_GrassFx()
     m_pVNew = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 147–205 */
-/* addr: 0x002dce40  size: 368 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 147
- *   +0x0020 -> line 155
- *   +0x0024 -> line 147
- *   +0x0030 -> line 155
- *   +0x0038 -> line 159
- *   +0x0044 -> line 156
- *   +0x0048 -> line 157
- *   +0x004c -> line 159
- *   +0x0054 -> line 160
- *   +0x005c -> line 161
- *   +0x0064 -> line 167
- *   +0x0088 -> line 170
- *   +0x0098 -> line 180
- *   +0x00a0 -> line 184
- *   +0x00c0 -> line 194
- *   +0x00c8 -> line 195
- *   +0x00d0 -> line 196
- *   +0x00dc -> line 197
- *   +0x00ec -> line 198
- *   +0x0100 -> line 199
- *   +0x0114 -> line 200
- *   +0x0128 -> line 201
- *   +0x0138 -> line 202
- *   +0x0144 -> line 203
- *   +0x0150 -> line 205
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void C_GrassFx::DisplayGrassLayer(float X, float Y, float Z, float* a16_fWorldMatrix, int iPass)
 {
     float ZOffsetMatrix[4][4];
@@ -1549,167 +1517,6 @@ void C_GrassFx::DisplayGrassLayer(float X, float Y, float Z, float* a16_fWorldMa
     PS2glHint(0xF10, 0);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 209–503 */
-/* addr: 0x002dc4d0  size: 2404 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 209
- *   +0x0020 -> line 210
- *   +0x0024 -> line 212
- *   +0x0030 -> line 224
- *   +0x0034 -> line 221
- *   +0x003c -> line 224
- *   +0x008c -> line 303
- *   +0x0090 -> line 304
- *   +0x0094 -> line 224
- *   +0x0098 -> line 302
- *   +0x009c -> line 303
- *   +0x00a0 -> line 305
- *   +0x00a8 -> line 310
- *   +0x00f0 -> line 318
- *   +0x00f4 -> line 310
- *   +0x00f8 -> line 317
- *   +0x0100 -> line 318
- *   +0x0104 -> line 317
- *   +0x0108 -> line 318
- *   +0x010c -> line 317
- *   +0x0114 -> line 318
- *   +0x011c -> line 319
- *   +0x012c -> line 349
- *   +0x0140 -> line 350
- *   +0x0148 -> line 352
- *   +0x016c -> line 353
- *   +0x0178 -> line 352
- *   +0x0198 -> line 353
- *   +0x019c -> line 352
- *   +0x01a0 -> line 353
- *   +0x01a4 -> line 352
- *   +0x01a8 -> line 353
- *   +0x01d0 -> line 352
- *   +0x01d4 -> line 353
- *   +0x01d8 -> line 352
- *   +0x01ec -> line 353
- *   +0x0290 -> line 354
- *   +0x0298 -> line 355
- *   +0x02ac -> line 356
- *   +0x02b0 -> line 355
- *   +0x02b8 -> line 356
- *   +0x02bc -> line 355
- *   +0x02cc -> line 356
- *   +0x02d0 -> line 355
- *   +0x02e0 -> line 356
- *   +0x02e4 -> line 355
- *   +0x02e8 -> line 356
- *   +0x02ec -> line 355
- *   +0x02f4 -> line 356
- *   +0x02f8 -> line 355
- *   +0x02fc -> line 356
- *   +0x030c -> line 357
- *   +0x0310 -> line 355
- *   +0x0314 -> line 356
- *   +0x0318 -> line 355
- *   +0x031c -> line 356
- *   +0x0324 -> line 355
- *   +0x032c -> line 356
- *   +0x034c -> line 357
- *   +0x035c -> line 358
- *   +0x0374 -> line 360
- *   +0x0380 -> line 358
- *   +0x03b8 -> line 360
- *   +0x03c0 -> line 367
- *   +0x03d8 -> line 369
- *   +0x03dc -> line 367
- *   +0x03e0 -> line 369
- *   +0x03e4 -> line 367
- *   +0x03e8 -> line 369
- *   +0x03ec -> line 367
- *   +0x0424 -> line 374
- *   +0x042c -> line 375
- *   +0x0430 -> line 376
- *   +0x0438 -> line 378
- *   +0x0440 -> line 392
- *   +0x045c -> line 385
- *   +0x0460 -> line 392
- *   +0x0480 -> line 446
- *   +0x0488 -> line 447
- *   +0x048c -> line 448
- *   +0x0494 -> line 449
- *   +0x04a8 -> line 450
- *   +0x04d0 -> line 451
- *   +0x04d4 -> line 450
- *   +0x04dc -> line 451
- *   +0x04e0 -> line 450
- *   +0x04e4 -> line 451
- *   +0x04e8 -> line 450
- *   +0x04f8 -> line 451
- *   +0x04fc -> line 450
- *   +0x050c -> line 451
- *   +0x0510 -> line 450
- *   +0x0514 -> line 451
- *   +0x0518 -> line 450
- *   +0x0520 -> line 452
- *   +0x0528 -> line 450
- *   +0x0530 -> line 451
- *   +0x0534 -> line 450
- *   +0x053c -> line 452
- *   +0x0540 -> line 450
- *   +0x0544 -> line 452
- *   +0x0548 -> line 451
- *   +0x054c -> line 452
- *   +0x0550 -> line 451
- *   +0x0554 -> line 452
- *   +0x0558 -> line 451
- *   +0x055c -> line 452
- *   +0x0560 -> line 451
- *   +0x0574 -> line 452
- *   +0x0578 -> line 451
- *   +0x057c -> line 452
- *   +0x0580 -> line 451
- *   +0x0584 -> line 452
- *   +0x0598 -> line 451
- *   +0x05a8 -> line 452
- *   +0x05bc -> line 453
- *   +0x05c4 -> line 454
- *   +0x05cc -> line 455
- *   +0x0684 -> line 457
- *   +0x0688 -> line 455
- *   +0x068c -> line 457
- *   +0x0690 -> line 455
- *   +0x0694 -> line 457
- *   +0x0698 -> line 455
- *   +0x06bc -> line 457
- *   +0x0710 -> line 458
- *   +0x0740 -> line 480
- *   +0x0744 -> line 481
- *   +0x0748 -> line 480
- *   +0x0758 -> line 481
- *   +0x0764 -> line 488
- *   +0x0774 -> line 489
- *   +0x0790 -> line 490
- *   +0x0798 -> line 489
- *   +0x07b8 -> line 490
- *   +0x07bc -> line 489
- *   +0x07c0 -> line 490
- *   +0x07c4 -> line 489
- *   +0x07c8 -> line 490
- *   +0x07dc -> line 489
- *   +0x07f4 -> line 490
- *   +0x0804 -> line 491
- *   +0x0808 -> line 490
- *   +0x080c -> line 491
- *   +0x0810 -> line 490
- *   +0x0818 -> line 491
- *   +0x0838 -> line 490
- *   +0x084c -> line 491
- *   +0x08fc -> line 492
- *   +0x0904 -> line 494
- *   +0x0914 -> line 495
- *   +0x0924 -> line 498
- *   +0x092c -> line 499
- *   +0x0940 -> line 501
- *   +0x0944 -> line 503
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline void GrassFx_vEnableTexture2D(void)
 {
     g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
@@ -1855,18 +1662,6 @@ asm { .set reorder }
 #pragma opt_strength_reduction reset
 #pragma opt_loop_invariants reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 518–529 */
-/* addr: 0x002dc370  size: 268 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 518
- *   +0x0018 -> line 522
- *   +0x002c -> line 524
- *   +0x0070 -> line 526
- *   +0x00e8 -> line 528
- *   +0x00f4 -> line 529
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GrassFx_vCreateEffectFromObjectAndEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT)
 {
     C_GrassFx* p;
@@ -1881,17 +1676,6 @@ void GrassFx_vCreateEffectFromObjectAndEIT(GEO_tdstGeometricObject_* pObj, GEO_t
     GrassFx_g_List.vAddElement(p);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 532–539 */
-/* addr: 0x002dc330  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 532
- *   +0x000c -> line 534
- *   +0x0018 -> line 535
- *   +0x0020 -> line 537
- *   +0x0028 -> line 539
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GrassFx_vAddEITToDisplay(GEO_tdstElementIndexedTriangles_* p_stEIT)
 {
     C_GrassFx* p;
@@ -1901,21 +1685,6 @@ void GrassFx_vAddEITToDisplay(GEO_tdstElementIndexedTriangles_* p_stEIT)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 542–556 */
-/* addr: 0x002dc2d0  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 542
- *   +0x000c -> line 544
- *   +0x0010 -> line 545
- *   +0x0018 -> line 547
- *   +0x0020 -> line 551
- *   +0x0028 -> line 552
- *   +0x0030 -> line 553
- *   +0x0040 -> line 555
- *   +0x0048 -> line 556
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 void GrassFx_vProcessAndDisplay(void)
@@ -1938,67 +1707,11 @@ void GrassFx_vProcessAndDisplay(void)
 #pragma opt_strength_reduction reset
 #pragma opt_loop_invariants reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 562–562 */
-/* addr: 0x002dc2c0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 562
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GrassFx_vDesinit(void)
 {
     GrassFx_g_List.DeleteAll();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 38–65 */
-/* addr: 0x002dc1b0  size: 248 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 48
- *   +0x0004 -> line 38
- *   +0x0008 -> line 48
- *   +0x000c -> line 47
- *   +0x0010 -> line 48
- *   +0x0014 -> line 38
- *   +0x0018 -> line 47
- *   +0x001c -> line 57
- *   +0x0020 -> line 48
- *   +0x0024 -> line 49
- *   +0x0028 -> line 47
- *   +0x002c -> line 52
- *   +0x0030 -> line 48
- *   +0x0034 -> line 57
- *   +0x0038 -> line 52
- *   +0x003c -> line 57
- *   +0x0040 -> line 49
- *   +0x0044 -> line 55
- *   +0x0048 -> line 47
- *   +0x004c -> line 52
- *   +0x0050 -> line 49
- *   +0x0054 -> line 55
- *   +0x0058 -> line 47
- *   +0x005c -> line 57
- *   +0x0060 -> line 49
- *   +0x0064 -> line 53
- *   +0x0068 -> line 54
- *   +0x006c -> line 57
- *   +0x0074 -> line 58
- *   +0x0084 -> line 59
- *   +0x0098 -> line 60
- *   +0x00a8 -> line 61
- *   +0x00b8 -> line 63
- *   +0x00bc -> line 64
- *   +0x00c0 -> line 63
- *   +0x00cc -> line 64
- *   +0x00d0 -> line 63
- *   +0x00d4 -> line 64
- *   +0x00d8 -> line 63
- *   +0x00dc -> line 64
- *   +0x00e0 -> line 63
- *   +0x00e4 -> line 64
- *   +0x00ec -> line 65
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vSetDummyLighting(void)
 {
     float light_diffuse[4];

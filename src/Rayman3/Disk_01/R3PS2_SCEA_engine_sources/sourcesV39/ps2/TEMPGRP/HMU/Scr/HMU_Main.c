@@ -48,8 +48,6 @@ int sceGsSyncPath(int mode, unsigned short timeout);
 void FlushCache(int operation);
 void InvalidDCache(void* start, void* end);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\HMU\Scr\HMU_Main.c lines 197–241 */
-/* addr: 0x002ed560  size: 452 bytes */
 #pragma push
 #pragma opt_strength_reduction off
 void GLI_vGsStoreFrameBufferInto128x128x16__FPUssiis(unsigned short* _DestinationBuffer, short vram, int WIDTH, int HEIGHT, short CurrentPSM)

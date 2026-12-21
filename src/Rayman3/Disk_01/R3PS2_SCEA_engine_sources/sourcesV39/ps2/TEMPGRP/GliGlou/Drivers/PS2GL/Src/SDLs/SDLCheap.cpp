@@ -2331,13 +2331,6 @@ struct C_InstanceList {
     static void* __nw(unsigned int Size);
 };
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 25–25 */
-/* addr: 0x002d8b60  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 25
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void* C_InstanceList::__nw(unsigned int Size)
 {
     return PS2glAllocator64(Size);
@@ -2393,73 +2386,6 @@ inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 1188–1285 */
-/* addr: 0x002d8cf0  size: 832 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1188
- *   +0x0004 -> line 1195
- *   +0x0008 -> line 1188
- *   +0x000c -> line 1195
- *   +0x0010 -> line 1188
- *   +0x002c -> line 1195
- *   +0x0034 -> line 1188
- *   +0x003c -> line 1195
- *   +0x0054 -> line 1196
- *   +0x0060 -> line 1198
- *   +0x0064 -> line 1200
- *   +0x0070 -> line 1205
- *   +0x0080 -> line 1206
- *   +0x0094 -> line 1210
- *   +0x009c -> line 1212
- *   +0x00a4 -> line 1213
- *   +0x00f8 -> line 1214
- *   +0x0100 -> line 1217
- *   +0x0108 -> line 1225
- *   +0x0110 -> line 1227
- *   +0x0114 -> line 1231
- *   +0x0128 -> line 1233
- *   +0x0130 -> line 1234
- *   +0x0138 -> line 1237
- *   +0x0140 -> line 1240
- *   +0x0148 -> line 1241
- *   +0x0150 -> line 1247
- *   +0x0154 -> line 1243
- *   +0x0158 -> line 1247
- *   +0x0160 -> line 1243
- *   +0x0164 -> line 1247
- *   +0x0218 -> line 1248
- *   +0x021c -> line 1247
- *   +0x022c -> line 1248
- *   +0x0230 -> line 1247
- *   +0x0234 -> line 1248
- *   +0x0238 -> line 1247
- *   +0x0240 -> line 1248
- *   +0x0244 -> line 1247
- *   +0x0250 -> line 1248
- *   +0x0258 -> line 1259
- *   +0x025c -> line 1258
- *   +0x0260 -> line 1259
- *   +0x0264 -> line 1258
- *   +0x0268 -> line 1259
- *   +0x02a4 -> line 1263
- *   +0x02a8 -> line 1259
- *   +0x02b0 -> line 1260
- *   +0x02b8 -> line 1268
- *   +0x02bc -> line 1260
- *   +0x02c0 -> line 1268
- *   +0x02c4 -> line 1263
- *   +0x02cc -> line 1264
- *   +0x02d4 -> line 1268
- *   +0x02e0 -> line 1270
- *   +0x02e4 -> line 1271
- *   +0x02e8 -> line 1270
- *   +0x02f0 -> line 1271
- *   +0x0300 -> line 1281
- *   +0x0314 -> line 1283
- *   +0x031c -> line 1285
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, float (*pParticleList)[4], unsigned int NbSprites, float* pSizes, float SizeRange)
 {
     unsigned char zTst;
@@ -2522,28 +2448,6 @@ extern "C" GEO_tdstVisualSet_* PO_fn_hGetVisualSet(PO_tdstPhysicalObject_* hPhys
 /* Not original source, needs cleaning up: the extractor spells this C++ function by its mangled name. */
 extern "C" void CHEAP_SearchMaterial__FP20HIE_tdstSuperObject_PP17MTH4D_tdstMatrix_Pc(HIE_tdstSuperObject_* _hSprObj, MTH4D_tdstMatrix_** ppCurrentMatrix, char* p_cActivity);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 707–748 */
-/* addr: 0x002d9a10  size: 208 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 707
- *   +0x001c -> line 716
- *   +0x0028 -> line 722
- *   +0x002c -> line 723
- *   +0x003c -> line 725
- *   +0x0044 -> line 727
- *   +0x004c -> line 729
- *   +0x0054 -> line 731
- *   +0x0058 -> line 732
- *   +0x0060 -> line 734
- *   +0x0074 -> line 737
- *   +0x0080 -> line 743
- *   +0x008c -> line 744
- *   +0x009c -> line 746
- *   +0x00a8 -> line 747
- *   +0x00b8 -> line 748
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CHEAP_SearchMaterial__FP20HIE_tdstSuperObject_PP17MTH4D_tdstMatrix_Pc(HIE_tdstSuperObject_* _hSprObj, MTH4D_tdstMatrix_** ppCurrentMatrix, char* p_cActivity)
 {
     SDC_VertexArrays_* pSDC;
@@ -2583,34 +2487,6 @@ extern "C" void CHEAP_UpdateDeformation__FP20HIE_tdstSuperObject_(HIE_tdstSuperO
 extern "C" void GLI_vGetVertexPointersFromSDCStructure(SDC_VertexArrays_* pSDC, unsigned int iElement, float (**pVOrg)[4], float (**pUV1)[4], float (**pUV2)[4], float (**pUVChrome)[4], float (**pNormals)[4]);
 extern "C" void GLI_vUpdateCharacterVA(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stPoints, unsigned int NbPoints, unsigned int NbDestPoints, unsigned int bNoInterpol);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 645–678 */
-/* addr: 0x002d9bb0  size: 324 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 645
- *   +0x0004 -> line 654
- *   +0x0008 -> line 645
- *   +0x0028 -> line 654
- *   +0x0034 -> line 656
- *   +0x003c -> line 657
- *   +0x004c -> line 659
- *   +0x006c -> line 661
- *   +0x0074 -> line 663
- *   +0x0078 -> line 665
- *   +0x0090 -> line 663
- *   +0x0098 -> line 665
- *   +0x00a0 -> line 666
- *   +0x00a4 -> line 667
- *   +0x00ac -> line 666
- *   +0x00b8 -> line 667
- *   +0x00d4 -> line 668
- *   +0x00e8 -> line 673
- *   +0x00f4 -> line 674
- *   +0x0104 -> line 676
- *   +0x010c -> line 677
- *   +0x0120 -> line 678
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CHEAP_UpdateDeformation__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj)
 {
     /* Not original source, needs cleaning up: retail gives each address-taken
@@ -2673,95 +2549,6 @@ extern "C" void CHEAP_DrawActorInstance__FP24GEO_tdstGeometricObject_PP17MTH4D_t
 extern "C" void PS2glEnable(unsigned int cap);
 extern "C" void PS2glDrawArrays(unsigned int mode, int first, int count);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 346–457 */
-/* addr: 0x002da210  size: 1180 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 346
- *   +0x0034 -> line 354
- *   +0x0038 -> line 355
- *   +0x003c -> line 354
- *   +0x0040 -> line 355
- *   +0x0084 -> line 360
- *   +0x008c -> line 355
- *   +0x0098 -> line 358
- *   +0x009c -> line 360
- *   +0x00a4 -> line 364
- *   +0x00bc -> line 366
- *   +0x00d0 -> line 367
- *   +0x00d8 -> line 369
- *   +0x00e0 -> line 373
- *   +0x00e4 -> line 372
- *   +0x00e8 -> line 373
- *   +0x00fc -> line 374
- *   +0x0100 -> line 376
- *   +0x0120 -> line 378
- *   +0x0158 -> line 379
- *   +0x0168 -> line 381
- *   +0x0178 -> line 386
- *   +0x0180 -> line 388
- *   +0x0184 -> line 386
- *   +0x0188 -> line 389
- *   +0x018c -> line 387
- *   +0x0190 -> line 389
- *   +0x0194 -> line 390
- *   +0x0198 -> line 388
- *   +0x019c -> line 390
- *   +0x01b0 -> line 393
- *   +0x01b4 -> line 391
- *   +0x01b8 -> line 393
- *   +0x01c4 -> line 394
- *   +0x01cc -> line 395
- *   +0x01d0 -> line 397
- *   +0x01d4 -> line 395
- *   +0x01d8 -> line 396
- *   +0x01dc -> line 397
- *   +0x01e8 -> line 396
- *   +0x01f0 -> line 395
- *   +0x01fc -> line 396
- *   +0x020c -> line 397
- *   +0x0214 -> line 399
- *   +0x0220 -> line 402
- *   +0x0228 -> line 403
- *   +0x0234 -> line 404
- *   +0x0238 -> line 406
- *   +0x0248 -> line 407
- *   +0x0258 -> line 409
- *   +0x02a0 -> line 410
- *   +0x02ac -> line 412
- *   +0x02b4 -> line 414
- *   +0x02bc -> line 415
- *   +0x02c8 -> line 416
- *   +0x02d8 -> line 418
- *   +0x02e8 -> line 421
- *   +0x02ec -> line 424
- *   +0x02f8 -> line 427
- *   +0x0304 -> line 428
- *   +0x0310 -> line 431
- *   +0x0324 -> line 432
- *   +0x0334 -> line 433
- *   +0x0348 -> line 434
- *   +0x035c -> line 436
- *   +0x0364 -> line 437
- *   +0x0370 -> line 439
- *   +0x0378 -> line 441
- *   +0x0384 -> line 442
- *   +0x0390 -> line 445
- *   +0x03a0 -> line 448
- *   +0x03a4 -> line 449
- *   +0x03a8 -> line 453
- *   +0x03ac -> line 449
- *   +0x03b4 -> line 448
- *   +0x03bc -> line 449
- *   +0x03c4 -> line 448
- *   +0x03cc -> line 449
- *   +0x03d8 -> line 453
- *   +0x0430 -> line 454
- *   +0x043c -> line 455
- *   +0x0454 -> line 456
- *   +0x046c -> line 457
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CHEAP_DrawActorInstance__FP24GEO_tdstGeometricObject_PP17MTH4D_tdstMatrix_Pc(GEO_tdstGeometricObject_* p_stObj, MTH4D_tdstMatrix_** ppCurrentMatrix, char* p_cActivity)
 {
     /* Not original source, needs cleaning up: 16-byte vertex-pointer slots, see CHEAP_UpdateDeformation. */
@@ -2864,73 +2651,6 @@ void CHEAP_DrawActorInstance__FP24GEO_tdstGeometricObject_PP17MTH4D_tdstMatrix_P
 /* Not original source, needs cleaning up: the extractor spells this C++ function by its mangled name. */
 extern "C" void CHEAP_DrawLastSDC__Fv(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 226–342 */
-/* addr: 0x002da6b0  size: 656 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 226
- *   +0x0004 -> line 240
- *   +0x0008 -> line 226
- *   +0x0014 -> line 231
- *   +0x0018 -> line 240
- *   +0x0028 -> line 242
- *   +0x0034 -> line 243
- *   +0x0038 -> line 245
- *   +0x0040 -> line 249
- *   +0x0050 -> line 252
- *   +0x0070 -> line 263
- *   +0x0074 -> line 265
- *   +0x0078 -> line 263
- *   +0x0080 -> line 266
- *   +0x0084 -> line 264
- *   +0x0088 -> line 265
- *   +0x008c -> line 266
- *   +0x0090 -> line 267
- *   +0x009c -> line 270
- *   +0x00a0 -> line 268
- *   +0x00a4 -> line 270
- *   +0x00b0 -> line 271
- *   +0x00b8 -> line 272
- *   +0x00bc -> line 274
- *   +0x00c0 -> line 272
- *   +0x00c4 -> line 273
- *   +0x00c8 -> line 274
- *   +0x00d4 -> line 273
- *   +0x00dc -> line 272
- *   +0x00e8 -> line 273
- *   +0x00f8 -> line 274
- *   +0x0100 -> line 278
- *   +0x010c -> line 279
- *   +0x0118 -> line 283
- *   +0x011c -> line 285
- *   +0x012c -> line 286
- *   +0x013c -> line 288
- *   +0x0184 -> line 289
- *   +0x0190 -> line 291
- *   +0x0198 -> line 293
- *   +0x01a0 -> line 294
- *   +0x01ac -> line 295
- *   +0x01c0 -> line 297
- *   +0x01c8 -> line 312
- *   +0x01d8 -> line 300
- *   +0x01dc -> line 301
- *   +0x01e0 -> line 312
- *   +0x01e8 -> line 313
- *   +0x01f8 -> line 314
- *   +0x020c -> line 315
- *   +0x0220 -> line 317
- *   +0x0228 -> line 318
- *   +0x0234 -> line 321
- *   +0x023c -> line 322
- *   +0x0244 -> line 333
- *   +0x0248 -> line 334
- *   +0x0254 -> line 333
- *   +0x025c -> line 334
- *   +0x0264 -> line 333
- *   +0x026c -> line 334
- *   +0x027c -> line 342
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CHEAP_DrawLastSDC__Fv(void)
 {
     /* Not original source, needs cleaning up: 16-byte vertex-pointer slots, see CHEAP_UpdateDeformation. */
@@ -3002,40 +2722,6 @@ void CHEAP_DrawLastSDC__Fv(void)
 extern "C" void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj);
 void HIE_fn_vFastPS2ForcedRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 158–199 */
-/* addr: 0x002daa80  size: 180 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 158
- *   +0x0040 -> line 160
- *   +0x0044 -> line 161
- *   +0x0048 -> line 162
- *   +0x004c -> line 163
- *   +0x0050 -> line 164
- *   +0x0054 -> line 165
- *   +0x0058 -> line 166
- *   +0x005c -> line 167
- *   +0x0060 -> line 169
- *   +0x0064 -> line 170
- *   +0x0068 -> line 171
- *   +0x006c -> line 173
- *   +0x0070 -> line 174
- *   +0x0074 -> line 175
- *   +0x0078 -> line 177
- *   +0x007c -> line 178
- *   +0x0080 -> line 179
- *   +0x0084 -> line 181
- *   +0x0088 -> line 182
- *   +0x008c -> line 183
- *   +0x0090 -> line 184
- *   +0x0094 -> line 186
- *   +0x0098 -> line 187
- *   +0x009c -> line 188
- *   +0x00a0 -> line 189
- *   +0x00a4 -> line 197
- *   +0x00ac -> line 199
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj)
 {
     MAT_tdstTransformation_* p_stMatrix;
@@ -3083,68 +2769,6 @@ void HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(HIE_tdstSuperOb
     PS2_MatStackIndex++;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 77–153 */
-/* addr: 0x002dab40  size: 364 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 77
- *   +0x000c -> line 79
- *   +0x0038 -> line 81
- *   +0x003c -> line 82
- *   +0x0040 -> line 83
- *   +0x0044 -> line 84
- *   +0x0048 -> line 85
- *   +0x004c -> line 86
- *   +0x0050 -> line 87
- *   +0x0054 -> line 88
- *   +0x0058 -> line 89
- *   +0x005c -> line 90
- *   +0x0060 -> line 91
- *   +0x0064 -> line 92
- *   +0x0068 -> line 100
- *   +0x006c -> line 98
- *   +0x0074 -> line 100
- *   +0x0078 -> line 101
- *   +0x0080 -> line 102
- *   +0x0088 -> line 105
- *   +0x00c8 -> line 107
- *   +0x00cc -> line 108
- *   +0x00d0 -> line 109
- *   +0x00d4 -> line 110
- *   +0x00d8 -> line 111
- *   +0x00dc -> line 112
- *   +0x00e0 -> line 113
- *   +0x00e4 -> line 114
- *   +0x00e8 -> line 116
- *   +0x00ec -> line 117
- *   +0x00f0 -> line 118
- *   +0x00f4 -> line 120
- *   +0x00f8 -> line 121
- *   +0x00fc -> line 122
- *   +0x0100 -> line 124
- *   +0x0104 -> line 125
- *   +0x0108 -> line 126
- *   +0x010c -> line 128
- *   +0x0110 -> line 129
- *   +0x0114 -> line 130
- *   +0x0118 -> line 131
- *   +0x011c -> line 133
- *   +0x0120 -> line 134
- *   +0x0124 -> line 135
- *   +0x0128 -> line 136
- *   +0x012c -> line 137
- *   +0x0130 -> line 138
- *   +0x0134 -> line 139
- *   +0x0138 -> line 140
- *   +0x013c -> line 150
- *   +0x0140 -> line 149
- *   +0x0144 -> line 147
- *   +0x014c -> line 149
- *   +0x0154 -> line 150
- *   +0x015c -> line 151
- *   +0x0164 -> line 153
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj)
 {
     if (PS2_MatStackIndex == 0)
@@ -3226,23 +2850,6 @@ void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObje
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 53–65 */
-/* addr: 0x002dacb0  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 53
- *   +0x0028 -> line 54
- *   +0x002c -> line 55
- *   +0x0030 -> line 56
- *   +0x0034 -> line 57
- *   +0x0038 -> line 58
- *   +0x003c -> line 59
- *   +0x0040 -> line 60
- *   +0x0044 -> line 61
- *   +0x0048 -> line 64
- *   +0x0050 -> line 65
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CHEAP_StoreMatrix__FPP17MTH4D_tdstMatrix_(MTH4D_tdstMatrix_** pCurrentMatrix)
 {
     MTH4D_tdstMatrix_* pSrc = &PS2_MatStack[PS2_MatStackIndex - 1].stTransformMatrix; MTH4D_tdstMatrix_* pDst = *pCurrentMatrix; asm {
@@ -3259,18 +2866,6 @@ void CHEAP_StoreMatrix__FPP17MTH4D_tdstMatrix_(MTH4D_tdstMatrix_** pCurrentMatri
     (*pCurrentMatrix)++;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 203–213 */
-/* addr: 0x002da940  size: 320 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 203
- *   +0x0014 -> line 207
- *   +0x001c -> line 209
- *   +0x0028 -> line 210
- *   +0x00f8 -> line 212
- *   +0x0128 -> line 213
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline reset
 #pragma auto_inline on
 void HIE_fn_vFastPS2ForcedRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj)
@@ -3285,49 +2880,6 @@ void HIE_fn_vFastPS2ForcedRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj)
 }
 #pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 460–547 */
-/* addr: 0x002d9fb0  size: 596 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 460
- *   +0x001c -> line 469
- *   +0x0028 -> line 477
- *   +0x0030 -> line 480
- *   +0x0034 -> line 481
- *   +0x0044 -> line 483
- *   +0x004c -> line 485
- *   +0x0054 -> line 487
- *   +0x005c -> line 489
- *   +0x0060 -> line 490
- *   +0x0068 -> line 492
- *   +0x007c -> line 495
- *   +0x0088 -> line 497
- *   +0x0090 -> line 501
- *   +0x0094 -> line 502
- *   +0x00a4 -> line 503
- *   +0x00d8 -> line 504
- *   +0x00e0 -> line 511
- *   +0x00ec -> line 513
- *   +0x00f0 -> line 512
- *   +0x00f4 -> line 513
- *   +0x0124 -> line 514
- *   +0x012c -> line 521
- *   +0x0138 -> line 523
- *   +0x0144 -> line 525
- *   +0x0148 -> line 524
- *   +0x014c -> line 525
- *   +0x017c -> line 526
- *   +0x0184 -> line 532
- *   +0x0190 -> line 534
- *   +0x01c4 -> line 535
- *   +0x01cc -> line 540
- *   +0x01d8 -> line 541
- *   +0x01e8 -> line 543
- *   +0x01f8 -> line 544
- *   +0x0208 -> line 546
- *   +0x023c -> line 547
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void CHEAP_SendModulesToViewport(HIE_tdstSuperObject_* _hSprObj, MTH4D_tdstMatrix_** ppCurrentMatrix, char* p_cActivity)
 {
@@ -3396,25 +2948,6 @@ void CHEAP_SendModulesToViewport(HIE_tdstSuperObject_* _hSprObj, MTH4D_tdstMatri
 }
 #pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 551–578 */
-/* addr: 0x002d9e00  size: 428 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 551
- *   +0x0018 -> line 557
- *   +0x0020 -> line 559
- *   +0x0030 -> line 561
- *   +0x0038 -> line 562
- *   +0x0048 -> line 564
- *   +0x0068 -> line 566
- *   +0x00bc -> line 571
- *   +0x00c8 -> line 572
- *   +0x00d8 -> line 574
- *   +0x0174 -> line 575
- *   +0x0188 -> line 577
- *   +0x0194 -> line 578
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void CHEAP_SendModulesToViewportRT(HIE_tdstSuperObject_* _hSprObj, MTH4D_tdstMatrix_** ppCurrentMatrix)
 {
@@ -3445,22 +2978,6 @@ void CHEAP_SendModulesToViewportRT(HIE_tdstSuperObject_* _hSprObj, MTH4D_tdstMat
 }
 #pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 591–627 */
-/* addr: 0x002d9d70  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 591
- *   +0x0014 -> line 605
- *   +0x0020 -> line 607
- *   +0x002c -> line 609
- *   +0x0044 -> line 615
- *   +0x004c -> line 616
- *   +0x0050 -> line 615
- *   +0x0054 -> line 617
- *   +0x0068 -> line 621
- *   +0x0070 -> line 627
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CHEAP_DisplayAllSDLs(int bTransparent)
 {
     unsigned int i;
@@ -3481,19 +2998,6 @@ void CHEAP_DisplayAllSDLs(int bTransparent)
     GLI_vSetOptimizedSDC(0);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 631–642 */
-/* addr: 0x002d9d00  size: 104 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 631
- *   +0x0014 -> line 633
- *   +0x001c -> line 635
- *   +0x0030 -> line 636
- *   +0x003c -> line 637
- *   +0x0050 -> line 641
- *   +0x0054 -> line 642
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CHEAP_UpdateAllRefs(void)
 {
     unsigned int i;
@@ -3507,26 +3011,6 @@ void CHEAP_UpdateAllRefs(void)
     GLI_g_CurrentNbCheapSDLsForViewport = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 682–702 */
-/* addr: 0x002d9ae0  size: 204 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 682
- *   +0x0024 -> line 684
- *   +0x002c -> line 687
- *   +0x0034 -> line 689
- *   +0x0040 -> line 692
- *   +0x0068 -> line 693
- *   +0x006c -> line 694
- *   +0x0078 -> line 696
- *   +0x0084 -> line 697
- *   +0x0088 -> line 698
- *   +0x008c -> line 700
- *   +0x0090 -> line 698
- *   +0x0094 -> line 701
- *   +0x00a8 -> line 702
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void HIE_fn_CleanAllListOfFakeInstanceToViewport(void)
 {
     unsigned int i;
@@ -3582,195 +3066,6 @@ extern "C" void GLI_vCalculateLightingMatricesForCheap(HIE_tdstSuperObject_* _hS
 extern "C" void fn_vComputeGeometricJobs(HIE_tdstSuperObject_* _hSprObj);
 extern "C" void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecI, MTH3D_tdstVector_* _p_stVecJ, MTH3D_tdstVector_* _p_stVecK);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 753–1179 */
-/* addr: 0x002d9030  size: 2516 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 753
- *   +0x0024 -> line 764
- *   +0x0030 -> line 766
- *   +0x0048 -> line 768
- *   +0x0050 -> line 772
- *   +0x0054 -> line 776
- *   +0x0058 -> line 774
- *   +0x005c -> line 776
- *   +0x0068 -> line 778
- *   +0x006c -> line 781
- *   +0x0070 -> line 778
- *   +0x0074 -> line 781
- *   +0x0084 -> line 784
- *   +0x0088 -> line 781
- *   +0x008c -> line 784
- *   +0x0094 -> line 785
- *   +0x0098 -> line 786
- *   +0x009c -> line 789
- *   +0x00a0 -> line 792
- *   +0x00ac -> line 793
- *   +0x00bc -> line 794
- *   +0x00e0 -> line 798
- *   +0x00f0 -> line 801
- *   +0x00fc -> line 806
- *   +0x0100 -> line 807
- *   +0x0148 -> line 808
- *   +0x0158 -> line 811
- *   +0x0174 -> line 818
- *   +0x0178 -> line 812
- *   +0x017c -> line 818
- *   +0x0190 -> line 819
- *   +0x01a4 -> line 821
- *   +0x01b0 -> line 823
- *   +0x01bc -> line 824
- *   +0x01c0 -> line 826
- *   +0x01c8 -> line 828
- *   +0x01d4 -> line 830
- *   +0x01dc -> line 832
- *   +0x01e4 -> line 834
- *   +0x01f0 -> line 844
- *   +0x0230 -> line 849
- *   +0x0234 -> line 845
- *   +0x0238 -> line 848
- *   +0x023c -> line 846
- *   +0x0240 -> line 845
- *   +0x0244 -> line 848
- *   +0x0248 -> line 849
- *   +0x0250 -> line 850
- *   +0x0258 -> line 851
- *   +0x026c -> line 854
- *   +0x0274 -> line 857
- *   +0x027c -> line 858
- *   +0x0288 -> line 868
- *   +0x028c -> line 875
- *   +0x0290 -> line 868
- *   +0x0294 -> line 870
- *   +0x0298 -> line 875
- *   +0x02a0 -> line 877
- *   +0x02bc -> line 878
- *   +0x02c0 -> line 879
- *   +0x02c4 -> line 883
- *   +0x02cc -> line 884
- *   +0x02d8 -> line 885
- *   +0x02e8 -> line 886
- *   +0x0318 -> line 887
- *   +0x0350 -> line 888
- *   +0x0368 -> line 890
- *   +0x0374 -> line 892
- *   +0x037c -> line 934
- *   +0x0388 -> line 935
- *   +0x03a0 -> line 938
- *   +0x03d4 -> line 939
- *   +0x03d8 -> line 940
- *   +0x03dc -> line 942
- *   +0x03e4 -> line 945
- *   +0x03f0 -> line 948
- *   +0x0404 -> line 949
- *   +0x0418 -> line 951
- *   +0x0424 -> line 953
- *   +0x0430 -> line 955
- *   +0x0434 -> line 958
- *   +0x043c -> line 961
- *   +0x0440 -> line 964
- *   +0x0450 -> line 967
- *   +0x0458 -> line 970
- *   +0x045c -> line 971
- *   +0x04a0 -> line 973
- *   +0x04b8 -> line 975
- *   +0x04c4 -> line 977
- *   +0x04cc -> line 981
- *   +0x04d4 -> line 993
- *   +0x04d8 -> line 994
- *   +0x04dc -> line 995
- *   +0x04e4 -> line 996
- *   +0x04e8 -> line 997
- *   +0x04ec -> line 999
- *   +0x04f4 -> line 1010
- *   +0x0500 -> line 1012
- *   +0x050c -> line 1016
- *   +0x0514 -> line 1019
- *   +0x0520 -> line 1020
- *   +0x0524 -> line 1019
- *   +0x0528 -> line 1031
- *   +0x052c -> line 1019
- *   +0x0530 -> line 1020
- *   +0x0534 -> line 1019
- *   +0x0538 -> line 1029
- *   +0x053c -> line 1031
- *   +0x0540 -> line 1019
- *   +0x0548 -> line 1020
- *   +0x0550 -> line 1021
- *   +0x0554 -> line 1023
- *   +0x0560 -> line 1024
- *   +0x0568 -> line 1029
- *   +0x056c -> line 1024
- *   +0x0570 -> line 1025
- *   +0x0574 -> line 1027
- *   +0x0578 -> line 1028
- *   +0x057c -> line 1031
- *   +0x0588 -> line 1033
- *   +0x05a4 -> line 1034
- *   +0x05a8 -> line 1035
- *   +0x05ac -> line 1041
- *   +0x05b4 -> line 1042
- *   +0x05c0 -> line 1043
- *   +0x05d0 -> line 1045
- *   +0x0674 -> line 1046
- *   +0x0688 -> line 1047
- *   +0x068c -> line 1048
- *   +0x0690 -> line 1047
- *   +0x0698 -> line 1048
- *   +0x06a8 -> line 1051
- *   +0x06b0 -> line 1065
- *   +0x06b4 -> line 1063
- *   +0x06b8 -> line 1065
- *   +0x06bc -> line 1066
- *   +0x06c0 -> line 1070
- *   +0x06c8 -> line 1071
- *   +0x06d4 -> line 1072
- *   +0x06e4 -> line 1074
- *   +0x078c -> line 1075
- *   +0x07a0 -> line 1076
- *   +0x07a4 -> line 1082
- *   +0x07a8 -> line 1077
- *   +0x07ac -> line 1076
- *   +0x07b0 -> line 1082
- *   +0x07b8 -> line 1085
- *   +0x07cc -> line 1086
- *   +0x07d0 -> line 1089
- *   +0x07d8 -> line 1091
- *   +0x07dc -> line 1092
- *   +0x07e0 -> line 1093
- *   +0x07e4 -> line 1094
- *   +0x07e8 -> line 1095
- *   +0x07ec -> line 1096
- *   +0x07f0 -> line 1097
- *   +0x07f4 -> line 1098
- *   +0x07f8 -> line 1099
- *   +0x07fc -> line 1100
- *   +0x0800 -> line 1104
- *   +0x0804 -> line 1103
- *   +0x0810 -> line 1104
- *   +0x081c -> line 1105
- *   +0x0830 -> line 1111
- *   +0x0838 -> line 1113
- *   +0x0840 -> line 1117
- *   +0x0844 -> line 1118
- *   +0x0848 -> line 1119
- *   +0x084c -> line 1121
- *   +0x085c -> line 1122
- *   +0x0860 -> line 1148
- *   +0x0868 -> line 1150
- *   +0x0878 -> line 1152
- *   +0x0884 -> line 1156
- *   +0x0894 -> line 1159
- *   +0x089c -> line 1163
- *   +0x08cc -> line 1164
- *   +0x08d4 -> line 1169
- *   +0x08e0 -> line 1170
- *   +0x08e4 -> line 1171
- *   +0x08e8 -> line 1174
- *   +0x09a4 -> line 1178
- *   +0x09ac -> line 1179
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdstViewportAttributes_* _hVpt, _tdstCheapCharacterList* CharacterList)
 {
     unsigned int i;
@@ -4052,47 +3347,6 @@ void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdstViewportAttributes_* _hVpt,
     CHEAP_vClearCop0Register24();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCheap.cpp lines 1290–1332 */
-/* addr: 0x002d8b70  size: 372 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1290
- *   +0x0020 -> line 1297
- *   +0x0024 -> line 1290
- *   +0x0028 -> line 1297
- *   +0x002c -> line 1290
- *   +0x0030 -> line 1299
- *   +0x003c -> line 1301
- *   +0x0048 -> line 1303
- *   +0x0050 -> line 1304
- *   +0x0068 -> line 1306
- *   +0x006c -> line 1309
- *   +0x0070 -> line 1310
- *   +0x0080 -> line 1312
- *   +0x0088 -> line 1313
- *   +0x009c -> line 1315
- *   +0x00a0 -> line 1318
- *   +0x00a4 -> line 1315
- *   +0x00a8 -> line 1316
- *   +0x00b0 -> line 1317
- *   +0x00b8 -> line 1318
- *   +0x00bc -> line 1319
- *   +0x00c0 -> line 1320
- *   +0x00c4 -> line 1321
- *   +0x00d4 -> line 1323
- *   +0x00d8 -> line 1321
- *   +0x00e0 -> line 1322
- *   +0x00e4 -> line 1324
- *   +0x00e8 -> line 1323
- *   +0x00ec -> line 1325
- *   +0x0100 -> line 1327
- *   +0x010c -> line 1328
- *   +0x012c -> line 1330
- *   +0x0130 -> line 1328
- *   +0x0134 -> line 1331
- *   +0x0148 -> line 1332
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CHEAP_DisplayAllAuras(void)
 {
     _tdstCheapCharacter* param0;

@@ -1191,37 +1191,6 @@ extern "C" void LS_Process(void* pData);
 extern "C" void LS_Destroy(void);
 extern "C" void LS_Create(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 268–300 */
-/* addr: 0x002cecd0  size: 276 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 268
- *   +0x0004 -> line 270
- *   +0x0008 -> line 268
- *   +0x000c -> line 278
- *   +0x0010 -> line 268
- *   +0x0014 -> line 270
- *   +0x0018 -> line 271
- *   +0x001c -> line 274
- *   +0x0020 -> line 275
- *   +0x0028 -> line 276
- *   +0x0030 -> line 278
- *   +0x0034 -> line 280
- *   +0x0038 -> line 282
- *   +0x0044 -> line 284
- *   +0x0090 -> line 289
- *   +0x009c -> line 291
- *   +0x00b0 -> line 292
- *   +0x00b8 -> line 294
- *   +0x00cc -> line 296
- *   +0x00e0 -> line 297
- *   +0x00f8 -> line 299
- *   +0x00fc -> line 300
- *   +0x0100 -> line 299
- *   +0x0104 -> line 300
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 C_LoadingScreen::C_LoadingScreen(void)
 {
     char TempString[128];
@@ -1245,20 +1214,6 @@ C_LoadingScreen::C_LoadingScreen(void)
     m_bDataIsValid = 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 304–315 */
-/* addr: 0x002cec70  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 304
- *   +0x0014 -> line 305
- *   +0x0020 -> line 307
- *   +0x002c -> line 308
- *   +0x0030 -> line 310
- *   +0x003c -> line 312
- *   +0x0048 -> line 313
- *   +0x004c -> line 315
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void C_LoadingScreen::FreeTexture(unsigned int** ppTextureData, unsigned int* pTextureName)
 {
     if (*pTextureName)
@@ -1273,31 +1228,6 @@ void C_LoadingScreen::FreeTexture(unsigned int** ppTextureData, unsigned int* pT
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 394–413 */
-/* addr: 0x002ceb40  size: 296 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 394
- *   +0x0004 -> line 395
- *   +0x0008 -> line 394
- *   +0x0048 -> line 395
- *   +0x0050 -> line 396
- *   +0x0064 -> line 398
- *   +0x0070 -> line 399
- *   +0x007c -> line 400
- *   +0x0088 -> line 401
- *   +0x0094 -> line 402
- *   +0x00a0 -> line 403
- *   +0x00ac -> line 405
- *   +0x00b8 -> line 406
- *   +0x00c4 -> line 407
- *   +0x00d0 -> line 408
- *   +0x00dc -> line 409
- *   +0x00e8 -> line 410
- *   +0x00f4 -> line 412
- *   +0x00fc -> line 413
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void C_LoadingScreen::DrawQuad(float X1, float Y1, float X2, float Y2, float U1, float V1, float U2, float V2, float R, float G, float B, float A)
 {
     PS2glBegin(4);
@@ -1317,78 +1247,6 @@ void C_LoadingScreen::DrawQuad(float X1, float Y1, float X2, float Y2, float U1,
     PS2glEnd();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 416–483 */
-/* addr: 0x002ce7b0  size: 912 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 416
- *   +0x0030 -> line 418
- *   +0x0034 -> line 416
- *   +0x004c -> line 418
- *   +0x0054 -> line 419
- *   +0x005c -> line 420
- *   +0x0088 -> line 421
- *   +0x0090 -> line 422
- *   +0x0098 -> line 423
- *   +0x00a0 -> line 424
- *   +0x00a8 -> line 426
- *   +0x0108 -> line 427
- *   +0x0114 -> line 428
- *   +0x012c -> line 429
- *   +0x0138 -> line 428
- *   +0x0170 -> line 429
- *   +0x0178 -> line 431
- *   +0x0180 -> line 432
- *   +0x019c -> line 442
- *   +0x01b0 -> line 443
- *   +0x01b4 -> line 444
- *   +0x01b8 -> line 442
- *   +0x01bc -> line 444
- *   +0x01c0 -> line 443
- *   +0x01c4 -> line 446
- *   +0x01c8 -> line 443
- *   +0x01d8 -> line 446
- *   +0x01e0 -> line 447
- *   +0x01e4 -> line 446
- *   +0x01e8 -> line 447
- *   +0x01f0 -> line 449
- *   +0x01fc -> line 450
- *   +0x0200 -> line 449
- *   +0x0204 -> line 450
- *   +0x020c -> line 451
- *   +0x0210 -> line 450
- *   +0x0214 -> line 451
- *   +0x021c -> line 452
- *   +0x0220 -> line 451
- *   +0x0224 -> line 452
- *   +0x022c -> line 454
- *   +0x0230 -> line 452
- *   +0x0238 -> line 457
- *   +0x0240 -> line 460
- *   +0x0244 -> line 457
- *   +0x0248 -> line 460
- *   +0x024c -> line 457
- *   +0x0250 -> line 459
- *   +0x0254 -> line 458
- *   +0x0258 -> line 457
- *   +0x0264 -> line 458
- *   +0x026c -> line 460
- *   +0x0274 -> line 462
- *   +0x0280 -> line 463
- *   +0x0294 -> line 465
- *   +0x02a8 -> line 466
- *   +0x02bc -> line 468
- *   +0x02cc -> line 469
- *   +0x02e0 -> line 472
- *   +0x02ec -> line 473
- *   +0x0300 -> line 475
- *   +0x0310 -> line 476
- *   +0x0324 -> line 478
- *   +0x0338 -> line 479
- *   +0x034c -> line 482
- *   +0x0354 -> line 483
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fSpeed)
 {
     float x;
@@ -1449,158 +1307,6 @@ void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fS
     PS2glEnd();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 504–640 */
-/* addr: 0x002ce0a0  size: 1804 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 504
- *   +0x000c -> line 510
- *   +0x0018 -> line 512
- *   +0x0034 -> line 519
- *   +0x0038 -> line 524
- *   +0x004c -> line 525
- *   +0x0054 -> line 526
- *   +0x0078 -> line 527
- *   +0x0080 -> line 532
- *   +0x0088 -> line 533
- *   +0x0090 -> line 534
- *   +0x0098 -> line 535
- *   +0x00a0 -> line 536
- *   +0x00c8 -> line 537
- *   +0x00d0 -> line 538
- *   +0x00d8 -> line 539
- *   +0x00e0 -> line 540
- *   +0x00e8 -> line 545
- *   +0x0148 -> line 546
- *   +0x0154 -> line 550
- *   +0x0178 -> line 551
- *   +0x017c -> line 550
- *   +0x0188 -> line 551
- *   +0x018c -> line 550
- *   +0x019c -> line 551
- *   +0x01a0 -> line 550
- *   +0x01a4 -> line 551
- *   +0x01a8 -> line 550
- *   +0x01b0 -> line 551
- *   +0x01b4 -> line 550
- *   +0x01b8 -> line 551
- *   +0x01c4 -> line 550
- *   +0x01c8 -> line 551
- *   +0x01cc -> line 550
- *   +0x01d0 -> line 551
- *   +0x01d8 -> line 552
- *   +0x01dc -> line 551
- *   +0x01e0 -> line 550
- *   +0x01e8 -> line 551
- *   +0x022c -> line 554
- *   +0x0230 -> line 552
- *   +0x0234 -> line 551
- *   +0x0238 -> line 552
- *   +0x023c -> line 551
- *   +0x0240 -> line 552
- *   +0x024c -> line 551
- *   +0x0250 -> line 552
- *   +0x0254 -> line 551
- *   +0x0258 -> line 552
- *   +0x025c -> line 553
- *   +0x0264 -> line 551
- *   +0x0268 -> line 553
- *   +0x026c -> line 551
- *   +0x0270 -> line 552
- *   +0x0280 -> line 553
- *   +0x0288 -> line 552
- *   +0x029c -> line 554
- *   +0x02a4 -> line 556
- *   +0x02e8 -> line 563
- *   +0x030c -> line 564
- *   +0x0338 -> line 565
- *   +0x0360 -> line 569
- *   +0x0368 -> line 570
- *   +0x0370 -> line 571
- *   +0x0398 -> line 572
- *   +0x03a0 -> line 573
- *   +0x03a8 -> line 574
- *   +0x03b0 -> line 575
- *   +0x03b8 -> line 581
- *   +0x0408 -> line 584
- *   +0x0424 -> line 585
- *   +0x042c -> line 584
- *   +0x0438 -> line 586
- *   +0x043c -> line 584
- *   +0x0448 -> line 586
- *   +0x044c -> line 584
- *   +0x0458 -> line 585
- *   +0x045c -> line 584
- *   +0x0460 -> line 585
- *   +0x0464 -> line 584
- *   +0x046c -> line 585
- *   +0x0470 -> line 584
- *   +0x048c -> line 585
- *   +0x0490 -> line 584
- *   +0x0494 -> line 585
- *   +0x0498 -> line 584
- *   +0x049c -> line 585
- *   +0x04a0 -> line 584
- *   +0x04a4 -> line 585
- *   +0x04a8 -> line 586
- *   +0x04ac -> line 584
- *   +0x04b0 -> line 585
- *   +0x04b4 -> line 584
- *   +0x04b8 -> line 585
- *   +0x04d8 -> line 586
- *   +0x04e0 -> line 589
- *   +0x0520 -> line 592
- *   +0x053c -> line 597
- *   +0x054c -> line 598
- *   +0x0554 -> line 597
- *   +0x0558 -> line 598
- *   +0x0568 -> line 599
- *   +0x0570 -> line 605
- *   +0x0580 -> line 606
- *   +0x058c -> line 605
- *   +0x0590 -> line 606
- *   +0x05a0 -> line 608
- *   +0x05b0 -> line 610
- *   +0x05b4 -> line 608
- *   +0x05b8 -> line 610
- *   +0x05bc -> line 612
- *   +0x05c4 -> line 614
- *   +0x05dc -> line 615
- *   +0x05e4 -> line 619
- *   +0x05ec -> line 626
- *   +0x05f8 -> line 628
- *   +0x05fc -> line 626
- *   +0x0600 -> line 628
- *   +0x0614 -> line 629
- *   +0x061c -> line 626
- *   +0x0620 -> line 630
- *   +0x062c -> line 626
- *   +0x0630 -> line 628
- *   +0x0658 -> line 629
- *   +0x065c -> line 628
- *   +0x0660 -> line 629
- *   +0x0664 -> line 628
- *   +0x066c -> line 629
- *   +0x0670 -> line 628
- *   +0x0684 -> line 629
- *   +0x0688 -> line 628
- *   +0x068c -> line 629
- *   +0x0690 -> line 628
- *   +0x0694 -> line 629
- *   +0x0698 -> line 628
- *   +0x069c -> line 629
- *   +0x06a0 -> line 628
- *   +0x06ac -> line 629
- *   +0x06b0 -> line 628
- *   +0x06b4 -> line 629
- *   +0x06d4 -> line 630
- *   +0x06dc -> line 633
- *   +0x06e4 -> line 636
- *   +0x06ec -> line 638
- *   +0x06f4 -> line 639
- *   +0x06fc -> line 640
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 extern "C" void PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
 extern "C" void PS2glDepthMask(unsigned char flag);
 extern "C" void PS2glClearColor(float red, float green, float blue, float alpha);
@@ -1707,27 +1413,6 @@ void C_LoadingScreen::Display(void)
     GLI_vReinitSprites();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 663–684 */
-/* addr: 0x002cdf40  size: 340 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 663
- *   +0x0008 -> line 666
- *   +0x0010 -> line 667
- *   +0x0018 -> line 668
- *   +0x0040 -> line 669
- *   +0x0050 -> line 671
- *   +0x00d4 -> line 672
- *   +0x00dc -> line 674
- *   +0x00e0 -> line 676
- *   +0x00e8 -> line 674
- *   +0x00ec -> line 676
- *   +0x012c -> line 683
- *   +0x0130 -> line 681
- *   +0x0134 -> line 683
- *   +0x0144 -> line 684
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void LS_Create(void)
 {
     SemaParam Semaphore;
@@ -1752,21 +1437,6 @@ void LS_Create(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 687–715 */
-/* addr: 0x002cde50  size: 236 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 687
- *   +0x000c -> line 693
- *   +0x0018 -> line 698
- *   +0x0020 -> line 700
- *   +0x0030 -> line 706
- *   +0x0038 -> line 707
- *   +0x0040 -> line 710
- *   +0x00d4 -> line 713
- *   +0x00dc -> line 715
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void LS_Destroy(void)
 {
     LoadingInProgress = 0;
@@ -1781,18 +1451,6 @@ void LS_Destroy(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 726–735 */
-/* addr: 0x002cddc0  size: 132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 726
- *   +0x0004 -> line 727
- *   +0x000c -> line 729
- *   +0x0038 -> line 733
- *   +0x0050 -> line 734
- *   +0x0078 -> line 735
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void LS_Process(void* pData)
 {
     while (pLS && (LoadingInProgress || !pLS->m_Finished)) {
@@ -1804,20 +1462,6 @@ void LS_Process(void* pData)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 765–778 */
-/* addr: 0x002cdcd0  size: 240 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 765
- *   +0x006c -> line 768
- *   +0x008c -> line 769
- *   +0x0094 -> line 770
- *   +0x00b0 -> line 771
- *   +0x00b4 -> line 775
- *   +0x00e0 -> line 776
- *   +0x00e8 -> line 778
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void LS_FinallyIThinkIOnlyHaveThisSizeLeftToLoad(int SizeLeft)
 {
     float Percent;
@@ -1830,15 +1474,6 @@ void LS_FinallyIThinkIOnlyHaveThisSizeLeftToLoad(int SizeLeft)
     g_ProgressSizeHaveRead = g_ProgressSizeToRead - SizeLeft;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 782–786 */
-/* addr: 0x002cdca0  size: 40 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 782
- *   +0x000c -> line 784
- *   +0x0020 -> line 786
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int LS_fn_iRemainingSizeToLoad(void)
 {
     int iReturn;
@@ -1846,28 +1481,6 @@ int LS_fn_iRemainingSizeToLoad(void)
     return iReturn > 0 ? iReturn : 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_LoadingScreen.cpp lines 2655–2671 */
-/* addr: 0x002cdc10  size: 140 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2655
- *   +0x0004 -> line 2666
- *   +0x0008 -> line 2655
- *   +0x000c -> line 2663
- *   +0x0010 -> line 2656
- *   +0x0018 -> line 2657
- *   +0x0020 -> line 2658
- *   +0x0028 -> line 2659
- *   +0x0030 -> line 2660
- *   +0x0038 -> line 2661
- *   +0x0040 -> line 2666
- *   +0x0044 -> line 2662
- *   +0x004c -> line 2666
- *   +0x0064 -> line 2669
- *   +0x006c -> line 2668
- *   +0x0084 -> line 2671
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, GLI_tdstMaterial_* pMat, float fAlpha)
 {
     GLI_g_TheLifeBar.PosRightX = PosRightX;

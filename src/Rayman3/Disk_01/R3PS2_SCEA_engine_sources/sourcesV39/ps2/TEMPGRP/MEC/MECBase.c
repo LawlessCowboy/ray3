@@ -1534,382 +1534,6 @@ inline void MEC_fn_vWalkManager(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject
     MEC_fn_vNormalMode(p_stDynamic, lCall);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 177–776 */
-/* addr: 0x00303850  size: 7028 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 177
- *   +0x0004 -> line 216
- *   +0x0008 -> line 177
- *   +0x0034 -> line 183
- *   +0x0038 -> line 177
- *   +0x0044 -> line 216
- *   +0x0050 -> line 184
- *   +0x0054 -> line 216
- *   +0x0058 -> line 199
- *   +0x005c -> line 201
- *   +0x0060 -> line 216
- *   +0x007c -> line 217
- *   +0x0098 -> line 219
- *   +0x00b0 -> line 221
- *   +0x00b8 -> line 223
- *   +0x00cc -> line 224
- *   +0x00dc -> line 226
- *   +0x00e4 -> line 230
- *   +0x00e8 -> line 231
- *   +0x00f0 -> line 235
- *   +0x00f4 -> line 232
- *   +0x00fc -> line 230
- *   +0x0108 -> line 231
- *   +0x0118 -> line 232
- *   +0x0124 -> line 235
- *   +0x0170 -> line 237
- *   +0x0178 -> line 245
- *   +0x017c -> line 257
- *   +0x0180 -> line 245
- *   +0x0184 -> line 254
- *   +0x0188 -> line 255
- *   +0x018c -> line 245
- *   +0x0190 -> line 257
- *   +0x0194 -> line 245
- *   +0x0198 -> line 257
- *   +0x01a8 -> line 260
- *   +0x01ac -> line 259
- *   +0x01b0 -> line 260
- *   +0x01b4 -> line 264
- *   +0x01bc -> line 267
- *   +0x01c4 -> line 269
- *   +0x01c8 -> line 271
- *   +0x01cc -> line 272
- *   +0x01d4 -> line 275
- *   +0x01d8 -> line 279
- *   +0x01dc -> line 274
- *   +0x01e0 -> line 275
- *   +0x01ec -> line 282
- *   +0x01f0 -> line 279
- *   +0x01f4 -> line 280
- *   +0x01f8 -> line 282
- *   +0x020c -> line 284
- *   +0x0224 -> line 286
- *   +0x0228 -> line 289
- *   +0x022c -> line 286
- *   +0x0258 -> line 287
- *   +0x0288 -> line 289
- *   +0x029c -> line 291
- *   +0x02cc -> line 292
- *   +0x0314 -> line 295
- *   +0x0344 -> line 297
- *   +0x035c -> line 299
- *   +0x0364 -> line 300
- *   +0x037c -> line 302
- *   +0x0380 -> line 304
- *   +0x0384 -> line 302
- *   +0x038c -> line 304
- *   +0x039c -> line 307
- *   +0x03c4 -> line 308
- *   +0x03cc -> line 310
- *   +0x03d0 -> line 311
- *   +0x03d4 -> line 310
- *   +0x03d8 -> line 311
- *   +0x03dc -> line 310
- *   +0x0404 -> line 311
- *   +0x0418 -> line 312
- *   +0x0420 -> line 316
- *   +0x0438 -> line 318
- *   +0x0444 -> line 319
- *   +0x0450 -> line 323
- *   +0x0468 -> line 328
- *   +0x046c -> line 325
- *   +0x0478 -> line 329
- *   +0x0480 -> line 328
- *   +0x0484 -> line 325
- *   +0x0490 -> line 328
- *   +0x04a8 -> line 329
- *   +0x04b0 -> line 331
- *   +0x04bc -> line 334
- *   +0x04c0 -> line 331
- *   +0x04c4 -> line 334
- *   +0x04c8 -> line 331
- *   +0x04ec -> line 334
- *   +0x0500 -> line 336
- *   +0x0510 -> line 337
- *   +0x051c -> line 338
- *   +0x0524 -> line 339
- *   +0x052c -> line 337
- *   +0x0538 -> line 338
- *   +0x0548 -> line 339
- *   +0x0558 -> line 343
- *   +0x0564 -> line 345
- *   +0x056c -> line 346
- *   +0x0584 -> line 349
- *   +0x059c -> line 351
- *   +0x05b4 -> line 353
- *   +0x05c0 -> line 355
- *   +0x05cc -> line 357
- *   +0x0644 -> line 358
- *   +0x0670 -> line 360
- *   +0x0678 -> line 361
- *   +0x06ec -> line 364
- *   +0x06f8 -> line 367
- *   +0x0704 -> line 370
- *   +0x0718 -> line 372
- *   +0x071c -> line 373
- *   +0x0720 -> line 372
- *   +0x0748 -> line 373
- *   +0x0750 -> line 377
- *   +0x0764 -> line 379
- *   +0x0778 -> line 381
- *   +0x0780 -> line 384
- *   +0x078c -> line 386
- *   +0x0790 -> line 387
- *   +0x079c -> line 388
- *   +0x07a4 -> line 391
- *   +0x07d8 -> line 395
- *   +0x07ec -> line 397
- *   +0x07f4 -> line 398
- *   +0x0818 -> line 400
- *   +0x0820 -> line 403
- *   +0x082c -> line 404
- *   +0x0834 -> line 406
- *   +0x083c -> line 410
- *   +0x0840 -> line 414
- *   +0x0844 -> line 410
- *   +0x0858 -> line 413
- *   +0x088c -> line 414
- *   +0x08d4 -> line 417
- *   +0x08dc -> line 418
- *   +0x08e0 -> line 420
- *   +0x08e4 -> line 417
- *   +0x08f0 -> line 418
- *   +0x0900 -> line 420
- *   +0x09e4 -> line 421
- *   +0x09f4 -> line 423
- *   +0x09f8 -> line 424
- *   +0x09fc -> line 423
- *   +0x0a00 -> line 424
- *   +0x0a04 -> line 423
- *   +0x0a08 -> line 424
- *   +0x0a0c -> line 423
- *   +0x0a38 -> line 424
- *   +0x0a40 -> line 427
- *   +0x0a4c -> line 430
- *   +0x0a54 -> line 427
- *   +0x0a78 -> line 430
- *   +0x0a80 -> line 432
- *   +0x0a84 -> line 437
- *   +0x0a9c -> line 439
- *   +0x0aa0 -> line 440
- *   +0x0aa4 -> line 442
- *   +0x0aa8 -> line 441
- *   +0x0aac -> line 440
- *   +0x0ab0 -> line 441
- *   +0x0acc -> line 442
- *   +0x0ad4 -> line 443
- *   +0x0ad8 -> line 448
- *   +0x0b08 -> line 451
- *   +0x0b20 -> line 453
- *   +0x0b3c -> line 455
- *   +0x0b48 -> line 460
- *   +0x0b5c -> line 464
- *   +0x0b68 -> line 466
- *   +0x0b88 -> line 467
- *   +0x0b90 -> line 468
- *   +0x0ba8 -> line 470
- *   +0x0bec -> line 471
- *   +0x0bf0 -> line 475
- *   +0x0c0c -> line 477
- *   +0x0c1c -> line 478
- *   +0x0c30 -> line 481
- *   +0x0c74 -> line 483
- *   +0x0c78 -> line 485
- *   +0x0c84 -> line 489
- *   +0x0c8c -> line 490
- *   +0x0cac -> line 491
- *   +0x0cb0 -> line 495
- *   +0x0ce0 -> line 497
- *   +0x0cfc -> line 500
- *   +0x0d04 -> line 503
- *   +0x0d0c -> line 504
- *   +0x0d18 -> line 505
- *   +0x0d38 -> line 508
- *   +0x0d50 -> line 510
- *   +0x0d70 -> line 512
- *   +0x0d7c -> line 513
- *   +0x0d80 -> line 517
- *   +0x0da8 -> line 520
- *   +0x0db4 -> line 524
- *   +0x0dd8 -> line 527
- *   +0x0e20 -> line 528
- *   +0x0e28 -> line 531
- *   +0x0e2c -> line 528
- *   +0x0e54 -> line 531
- *   +0x0e98 -> line 532
- *   +0x0ea4 -> line 536
- *   +0x0ef4 -> line 537
- *   +0x0ef8 -> line 540
- *   +0x0efc -> line 537
- *   +0x0f00 -> line 540
- *   +0x0f04 -> line 537
- *   +0x0f30 -> line 540
- *   +0x0f38 -> line 544
- *   +0x0f44 -> line 549
- *   +0x0f68 -> line 552
- *   +0x0f74 -> line 555
- *   +0x0f78 -> line 552
- *   +0x0f7c -> line 555
- *   +0x0f9c -> line 557
- *   +0x0fa8 -> line 559
- *   +0x0fac -> line 557
- *   +0x0fb8 -> line 559
- *   +0x0fcc -> line 563
- *   +0x0fd8 -> line 566
- *   +0x0fe4 -> line 568
- *   +0x1008 -> line 570
- *   +0x1038 -> line 571
- *   +0x1048 -> line 573
- *   +0x1054 -> line 575
- *   +0x108c -> line 577
- *   +0x10c4 -> line 578
- *   +0x10cc -> line 580
- *   +0x10d4 -> line 581
- *   +0x116c -> line 583
- *   +0x11a0 -> line 584
- *   +0x1224 -> line 588
- *   +0x1254 -> line 589
- *   +0x125c -> line 592
- *   +0x127c -> line 594
- *   +0x1294 -> line 596
- *   +0x129c -> line 598
- *   +0x12a4 -> line 601
- *   +0x12bc -> line 603
- *   +0x12ec -> line 604
- *   +0x12fc -> line 606
- *   +0x1308 -> line 608
- *   +0x1340 -> line 610
- *   +0x1378 -> line 611
- *   +0x1380 -> line 613
- *   +0x1388 -> line 614
- *   +0x141c -> line 616
- *   +0x1450 -> line 617
- *   +0x14d4 -> line 622
- *   +0x14e0 -> line 625
- *   +0x1508 -> line 628
- *   +0x1514 -> line 636
- *   +0x1540 -> line 643
- *   +0x1550 -> line 648
- *   +0x1554 -> line 643
- *   +0x1558 -> line 648
- *   +0x155c -> line 643
- *   +0x1588 -> line 644
- *   +0x15b0 -> line 648
- *   +0x15b8 -> line 657
- *   +0x15c4 -> line 659
- *   +0x15c8 -> line 657
- *   +0x15d0 -> line 659
- *   +0x15d4 -> line 657
- *   +0x15e8 -> line 659
- *   +0x1600 -> line 660
- *   +0x1654 -> line 665
- *   +0x1674 -> line 667
- *   +0x1678 -> line 668
- *   +0x167c -> line 667
- *   +0x16a4 -> line 668
- *   +0x16ac -> line 669
- *   +0x16c0 -> line 673
- *   +0x16d4 -> line 675
- *   +0x16e8 -> line 677
- *   +0x16f0 -> line 680
- *   +0x170c -> line 682
- *   +0x1710 -> line 683
- *   +0x171c -> line 684
- *   +0x1724 -> line 687
- *   +0x1758 -> line 691
- *   +0x176c -> line 693
- *   +0x1774 -> line 694
- *   +0x1798 -> line 696
- *   +0x17a0 -> line 701
- *   +0x17ac -> line 704
- *   +0x17d4 -> line 706
- *   +0x17e0 -> line 707
- *   +0x17e8 -> line 708
- *   +0x17f0 -> line 706
- *   +0x1804 -> line 707
- *   +0x180c -> line 708
- *   +0x1810 -> line 707
- *   +0x1818 -> line 708
- *   +0x182c -> line 709
- *   +0x1880 -> line 712
- *   +0x188c -> line 715
- *   +0x18b0 -> line 727
- *   +0x18b4 -> line 718
- *   +0x18b8 -> line 727
- *   +0x18bc -> line 722
- *   +0x18c0 -> line 728
- *   +0x18c4 -> line 722
- *   +0x18c8 -> line 728
- *   +0x18cc -> line 722
- *   +0x18d0 -> line 729
- *   +0x18d4 -> line 723
- *   +0x18d8 -> line 729
- *   +0x18dc -> line 723
- *   +0x18e0 -> line 730
- *   +0x18e4 -> line 723
- *   +0x18e8 -> line 731
- *   +0x18ec -> line 724
- *   +0x18f0 -> line 731
- *   +0x18f4 -> line 724
- *   +0x18f8 -> line 732
- *   +0x18fc -> line 724
- *   +0x1900 -> line 732
- *   +0x1904 -> line 725
- *   +0x1908 -> line 733
- *   +0x190c -> line 725
- *   +0x1910 -> line 733
- *   +0x1914 -> line 725
- *   +0x1918 -> line 734
- *   +0x191c -> line 726
- *   +0x1924 -> line 734
- *   +0x1928 -> line 735
- *   +0x1930 -> line 736
- *   +0x1938 -> line 737
- *   +0x1940 -> line 738
- *   +0x1944 -> line 730
- *   +0x1948 -> line 738
- *   +0x194c -> line 726
- *   +0x1950 -> line 740
- *   +0x1954 -> line 726
- *   +0x1958 -> line 741
- *   +0x195c -> line 726
- *   +0x1960 -> line 727
- *   +0x1970 -> line 728
- *   +0x1980 -> line 729
- *   +0x1990 -> line 730
- *   +0x19a0 -> line 731
- *   +0x19b0 -> line 732
- *   +0x19c0 -> line 733
- *   +0x19d0 -> line 734
- *   +0x19e0 -> line 735
- *   +0x19f0 -> line 736
- *   +0x1a00 -> line 737
- *   +0x1a10 -> line 738
- *   +0x1a20 -> line 739
- *   +0x1a34 -> line 740
- *   +0x1a44 -> line 741
- *   +0x1a54 -> line 748
- *   +0x1a68 -> line 750
- *   +0x1a70 -> line 751
- *   +0x1a84 -> line 752
- *   +0x1a94 -> line 754
- *   +0x1a98 -> line 757
- *   +0x1aa0 -> line 758
- *   +0x1adc -> line 764
- *   +0x1af4 -> line 766
- *   +0x1b0c -> line 769
- *   +0x1b24 -> line 771
- *   +0x1b30 -> line 772
- *   +0x1b3c -> line 776
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 DNM_stDynamics* MEC_p_stDynamicsBaseMechanics(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, float xDT)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
@@ -2440,27 +2064,6 @@ DNM_stDynamics* MEC_p_stDynamicsBaseMechanics(DNM_stDynamics* p_stDynamic, HIE_t
     return p_stDynamic;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 785–807 */
-/* addr: 0x00303780  size: 208 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 785
- *   +0x0014 -> line 789
- *   +0x001c -> line 791
- *   +0x0034 -> line 796
- *   +0x003c -> line 797
- *   +0x0044 -> line 796
- *   +0x004c -> line 797
- *   +0x0054 -> line 803
- *   +0x0058 -> line 806
- *   +0x005c -> line 803
- *   +0x006c -> line 804
- *   +0x0070 -> line 803
- *   +0x008c -> line 804
- *   +0x00a0 -> line 806
- *   +0x00bc -> line 807
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_vImposeRotationMatrix(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation_* hRotationMatrix)
 {
     typedef union { MTH3D_tdstVector_ v; unsigned int auWords[3]; } UV3;
@@ -2479,18 +2082,6 @@ void MEC_vImposeRotationMatrix(DNM_stDynamics* p_stDynamic, MAT_tdstTransformati
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 819–826 */
-/* addr: 0x00303700  size: 124 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 819
- *   +0x0018 -> line 822
- *   +0x001c -> line 825
- *   +0x0020 -> line 822
- *   +0x0064 -> line 825
- *   +0x0074 -> line 826
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_vImposeRotationVector(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stX, MTH3D_tdstVector_* p_stY, MTH3D_tdstVector_* p_stZ)
 {
     unsigned int ulFlags;
@@ -2501,20 +2092,6 @@ void MEC_vImposeRotationVector(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 835–854 */
-/* addr: 0x00303670  size: 140 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 835
- *   +0x0004 -> line 839
- *   +0x0008 -> line 835
- *   +0x0018 -> line 839
- *   +0x002c -> line 842
- *   +0x0048 -> line 851
- *   +0x0058 -> line 853
- *   +0x0078 -> line 854
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_vImposeRelativeRotation(DNM_stDynamics* p_stDynamic, MTH3D_tdstMatrix_* p_stRotationMatrix)
 {
     MAT_tdstTransformation_ stTmp;
@@ -2528,20 +2105,6 @@ void MEC_vImposeRelativeRotation(DNM_stDynamics* p_stDynamic, MTH3D_tdstMatrix_*
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 868–875 */
-/* addr: 0x003035e0  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 868
- *   +0x0018 -> line 869
- *   +0x002c -> line 872
- *   +0x0040 -> line 873
- *   +0x0044 -> line 872
- *   +0x0060 -> line 873
- *   +0x0074 -> line 874
- *   +0x0080 -> line 875
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_vImposeTranslation(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVector)
 {
     typedef union { MTH3D_tdstVector_ v; unsigned int auWords[3]; } UV3;
@@ -2556,44 +2119,6 @@ void MEC_vImposeTranslation(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_st
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 885–928 */
-/* addr: 0x003033f0  size: 492 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 885
- *   +0x0004 -> line 888
- *   +0x0008 -> line 885
- *   +0x0010 -> line 888
- *   +0x0024 -> line 890
- *   +0x0028 -> line 891
- *   +0x0058 -> line 892
- *   +0x0060 -> line 900
- *   +0x0068 -> line 898
- *   +0x006c -> line 896
- *   +0x0070 -> line 900
- *   +0x0088 -> line 901
- *   +0x008c -> line 900
- *   +0x00a8 -> line 901
- *   +0x00c4 -> line 906
- *   +0x00c8 -> line 901
- *   +0x00e0 -> line 902
- *   +0x0110 -> line 906
- *   +0x0124 -> line 911
- *   +0x012c -> line 908
- *   +0x0130 -> line 911
- *   +0x0148 -> line 912
- *   +0x014c -> line 911
- *   +0x0164 -> line 912
- *   +0x0194 -> line 916
- *   +0x019c -> line 920
- *   +0x01a0 -> line 924
- *   +0x01a4 -> line 920
- *   +0x01b0 -> line 921
- *   +0x01bc -> line 924
- *   +0x01d0 -> line 926
- *   +0x01dc -> line 928
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_vInitTranslation(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, MTH3D_tdstVector_* p_stVector)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
@@ -2636,26 +2161,6 @@ void MEC_vInitTranslation(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSu
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 935–959 */
-/* addr: 0x003032c0  size: 296 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 935
- *   +0x000c -> line 939
- *   +0x0014 -> line 940
- *   +0x001c -> line 944
- *   +0x0020 -> line 949
- *   +0x0024 -> line 951
- *   +0x0028 -> line 946
- *   +0x0058 -> line 947
- *   +0x0088 -> line 948
- *   +0x0094 -> line 949
- *   +0x00a4 -> line 951
- *   +0x00b8 -> line 956
- *   +0x00e8 -> line 957
- *   +0x0118 -> line 959
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vImposeActorMatrix(HIE_tdstSuperObject_* hSupObj)
 {
     DNM_stDynamics* p_stDynamic;
@@ -2676,46 +2181,6 @@ void MEC_fn_vImposeActorMatrix(HIE_tdstSuperObject_* hSupObj)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 968–1011 */
-/* addr: 0x003030e0  size: 476 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 968
- *   +0x0004 -> line 973
- *   +0x0008 -> line 968
- *   +0x0028 -> line 973
- *   +0x003c -> line 974
- *   +0x0054 -> line 978
- *   +0x006c -> line 987
- *   +0x0074 -> line 988
- *   +0x0080 -> line 991
- *   +0x008c -> line 993
- *   +0x0090 -> line 988
- *   +0x0094 -> line 991
- *   +0x00ac -> line 993
- *   +0x00b4 -> line 996
- *   +0x00b8 -> line 997
- *   +0x00bc -> line 996
- *   +0x00c0 -> line 999
- *   +0x00c8 -> line 997
- *   +0x00cc -> line 999
- *   +0x00d4 -> line 995
- *   +0x00e0 -> line 996
- *   +0x00e8 -> line 997
- *   +0x00ec -> line 999
- *   +0x00f4 -> line 1000
- *   +0x0104 -> line 1002
- *   +0x0134 -> line 1004
- *   +0x013c -> line 1007
- *   +0x0148 -> line 1008
- *   +0x014c -> line 1009
- *   +0x0154 -> line 1007
- *   +0x0170 -> line 1008
- *   +0x0178 -> line 1009
- *   +0x0180 -> line 1010
- *   +0x01b4 -> line 1011
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_vTurnAroundZAxis(DNM_stDynamics* p_stDynamic, float xAngle)
 {
     MAT_tdstTransformation_ stMatrix;
@@ -2757,29 +2222,6 @@ void MEC_vTurnAroundZAxis(DNM_stDynamics* p_stDynamic, float xAngle)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 1018–1044 */
-/* addr: 0x00302e30  size: 680 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1018
- *   +0x0004 -> line 1022
- *   +0x0008 -> line 1018
- *   +0x001c -> line 1022
- *   +0x0030 -> line 1023
- *   +0x0074 -> line 1025
- *   +0x0078 -> line 1027
- *   +0x0084 -> line 1029
- *   +0x0108 -> line 1030
- *   +0x0118 -> line 1031
- *   +0x0120 -> line 1030
- *   +0x0140 -> line 1031
- *   +0x019c -> line 1032
- *   +0x0250 -> line 1034
- *   +0x0264 -> line 1042
- *   +0x0270 -> line 1043
- *   +0x0290 -> line 1044
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_vTurnAbsolute(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVector)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
@@ -2836,16 +2278,6 @@ void MEC_vTurnAbsolute(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVecto
         MEC_fn_vCancelTilt(p_stDynamic);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 1053–1057 */
-/* addr: 0x00302e00  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1053
- *   +0x0010 -> line 1054
- *   +0x0024 -> line 1056
- *   +0x0028 -> line 1057
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DNM_fn_vSetHangingLimit(DNM_stDynamics* p_stDynamic, float xValue)
 {
     unsigned char bPlatform = (p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform != NULL);
@@ -2856,35 +2288,6 @@ void DNM_fn_vSetHangingLimit(DNM_stDynamics* p_stDynamic, float xValue)
         p_stDynamic->m_tdstDynamicsComplexBlock.m_xHangingLimit = xValue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 1062–1101 */
-/* addr: 0x00302c90  size: 360 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1062
- *   +0x0014 -> line 1074
- *   +0x001c -> line 1075
- *   +0x0024 -> line 1076
- *   +0x002c -> line 1077
- *   +0x0060 -> line 1085
- *   +0x006c -> line 1087
- *   +0x0070 -> line 1090
- *   +0x007c -> line 1088
- *   +0x0080 -> line 1087
- *   +0x0084 -> line 1088
- *   +0x0094 -> line 1090
- *   +0x0098 -> line 1088
- *   +0x00a0 -> line 1090
- *   +0x00a4 -> line 1088
- *   +0x00a8 -> line 1090
- *   +0x00b8 -> line 1091
- *   +0x00d0 -> line 1094
- *   +0x00f0 -> line 1096
- *   +0x0118 -> line 1097
- *   +0x0124 -> line 1099
- *   +0x0134 -> line 1100
- *   +0x0150 -> line 1101
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MEC_fn_vUpdateSpeed(HIE_tdstSuperObject_* hSupObj)
 {
     float xAngle;
@@ -2930,13 +2333,6 @@ void MEC_fn_vUpdateSpeed(HIE_tdstSuperObject_* hSupObj)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c lines 29–29 */
-/* addr: 0x00302c80  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 29
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int DNM_fn_eIdentityCardGetType(void* _hCurrent)
 {
     return ((DNM_stDynamicsBaseBlock*)_hCurrent)->m_lObjectType;

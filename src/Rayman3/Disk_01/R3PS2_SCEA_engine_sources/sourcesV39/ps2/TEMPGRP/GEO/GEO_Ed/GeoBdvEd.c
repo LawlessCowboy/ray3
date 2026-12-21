@@ -193,25 +193,6 @@ void GEO_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedS
     asm { madda.s _y, _y }                 \
     asm { madd.s _result, _z, _z }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoBdvEd.c lines 227–241 */
-/* addr: 0x002a4450  size: 216 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 227
- *   +0x0024 -> line 228
- *   +0x003c -> line 229
- *   +0x004c -> line 231
- *   +0x0064 -> line 233
- *   +0x006c -> line 237
- *   +0x0084 -> line 238
- *   +0x0090 -> line 239
- *   +0x0094 -> line 238
- *   +0x00a0 -> line 239
- *   +0x00a4 -> line 238
- *   +0x00cc -> line 239
- *   +0x00d0 -> line 241
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GEO_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(MTH3D_tdstVector_* _p_stReturnedSphereCenter, float* _p_xReturnedSphereRadius, MTH3D_tdstVector_* _p_stFirstSphereCenter, float _xFirstSphereRadius, MTH3D_tdstVector_* _p_stSecondSphereCenter)
 {
     float xAlpha;
@@ -235,51 +216,6 @@ void GEO_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(MTH3D_tdstVector_* _p_s
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoBdvEd.c lines 273–342 */
-/* addr: 0x002a41d0  size: 632 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 273
- *   +0x0038 -> line 284
- *   +0x003c -> line 285
- *   +0x0044 -> line 287
- *   +0x005c -> line 296
- *   +0x007c -> line 299
- *   +0x0084 -> line 300
- *   +0x00c0 -> line 304
- *   +0x00c4 -> line 305
- *   +0x00c8 -> line 304
- *   +0x00d0 -> line 305
- *   +0x00d8 -> line 307
- *   +0x00dc -> line 308
- *   +0x00e4 -> line 309
- *   +0x00f0 -> line 307
- *   +0x0108 -> line 308
- *   +0x010c -> line 307
- *   +0x0114 -> line 308
- *   +0x0124 -> line 307
- *   +0x012c -> line 308
- *   +0x0138 -> line 307
- *   +0x0140 -> line 308
- *   +0x014c -> line 307
- *   +0x0160 -> line 309
- *   +0x0164 -> line 307
- *   +0x016c -> line 309
- *   +0x0178 -> line 318
- *   +0x0190 -> line 319
- *   +0x0198 -> line 321
- *   +0x019c -> line 322
- *   +0x01a0 -> line 321
- *   +0x01a8 -> line 322
- *   +0x01b0 -> line 324
- *   +0x01bc -> line 326
- *   +0x01c4 -> line 324
- *   +0x01f4 -> line 326
- *   +0x0210 -> line 335
- *   +0x0230 -> line 341
- *   +0x0248 -> line 342
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline void GEO_fn_vComputeBoundingSphereOfSprite(GEO_tdstIndexedSprite_* p_stIndexedSprite, float* p_stSphereRadius)
 {
     float xLocalValueX, xLocalValueY;
@@ -335,19 +271,6 @@ void GEO_fn_vAddObjectToSphere(GEO_tdstGeometricObject_* _hGeometricObject, MTH3
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoBdvEd.c lines 190–197 */
-/* addr: 0x002a4170  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 190
- *   +0x0010 -> line 194
- *   +0x0024 -> line 190
- *   +0x002c -> line 194
- *   +0x0038 -> line 195
- *   +0x0048 -> line 196
- *   +0x0054 -> line 197
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GEO_vSetFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short xPoint1, short xPoint2, short xPoint3)
 {
     GEO_tdstElementIndexedTriangles_* param0;

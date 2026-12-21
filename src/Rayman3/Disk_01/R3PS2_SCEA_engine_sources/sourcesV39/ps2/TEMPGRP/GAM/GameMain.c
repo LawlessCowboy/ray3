@@ -689,8 +689,6 @@ inline unsigned char fn_bStandardGameIsTooFar(tdstStandardGame_* p) { return (un
 inline int DNM_bIsEnd(DNM_stDynamics* p) { return (p->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0; }
 inline int DNM_bIsFlag(DNM_stDynamics* p) { return (p->m_tdstDynamicsBaseBlock.ulFlags & 2) ? 1 : 0; }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMain.c lines 376–584 */
-/* addr: 0x00261f70  size: 1040 bytes */
 void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
 {
     unsigned char bSectorChange = 1;

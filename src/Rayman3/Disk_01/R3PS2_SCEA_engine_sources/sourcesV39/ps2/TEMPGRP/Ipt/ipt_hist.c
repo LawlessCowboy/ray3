@@ -173,50 +173,6 @@ inline unsigned char IPT_fn_bIsInvalidated(IPT_tdstEntryElement_* _hEntryElement
         (unsigned char)1 : (unsigned char)0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ipt\ipt_hist.c lines 36–106 */
-/* addr: 0x002f5c40  size: 668 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 36
- *   +0x0004 -> line 48
- *   +0x0008 -> line 36
- *   +0x000c -> line 48
- *   +0x0010 -> line 36
- *   +0x0024 -> line 48
- *   +0x0030 -> line 49
- *   +0x0040 -> line 50
- *   +0x0044 -> line 54
- *   +0x0058 -> line 55
- *   +0x008c -> line 56
- *   +0x0090 -> line 72
- *   +0x00a0 -> line 75
- *   +0x00b0 -> line 78
- *   +0x00b8 -> line 80
- *   +0x00bc -> line 83
- *   +0x00c0 -> line 80
- *   +0x00c4 -> line 83
- *   +0x00cc -> line 85
- *   +0x00d0 -> line 86
- *   +0x00d4 -> line 85
- *   +0x00dc -> line 86
- *   +0x00e8 -> line 88
- *   +0x00f4 -> line 90
- *   +0x00fc -> line 92
- *   +0x0100 -> line 90
- *   +0x0108 -> line 92
- *   +0x0130 -> line 93
- *   +0x0160 -> line 94
- *   +0x019c -> line 95
- *   +0x01c8 -> line 96
- *   +0x0204 -> line 97
- *   +0x0210 -> line 98
- *   +0x0250 -> line 99
- *   +0x025c -> line 101
- *   +0x0274 -> line 102
- *   +0x0278 -> line 104
- *   +0x0280 -> line 106
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void IPT_fn_vReadInput(unsigned int ulCurrentTime)
 {
     unsigned int i;

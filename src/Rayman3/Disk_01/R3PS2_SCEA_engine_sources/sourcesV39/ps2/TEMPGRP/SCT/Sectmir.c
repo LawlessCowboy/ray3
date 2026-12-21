@@ -478,35 +478,6 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdstViewportAttributes_* _hVpt, HIE_t
 void SCT_fn_vDoPreClippingForPortal(HIE_tdstSuperObject_* _hSector);
 void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c lines 162–235 */
-/* addr: 0x0031bef0  size: 396 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 162
- *   +0x0040 -> line 173
- *   +0x0050 -> line 184
- *   +0x0064 -> line 186
- *   +0x0080 -> line 198
- *   +0x008c -> line 201
- *   +0x0090 -> line 202
- *   +0x0094 -> line 201
- *   +0x0098 -> line 202
- *   +0x009c -> line 201
- *   +0x00a0 -> line 202
- *   +0x00b8 -> line 208
- *   +0x00c8 -> line 213
- *   +0x00e0 -> line 215
- *   +0x00f8 -> line 229
- *   +0x0108 -> line 232
- *   +0x0110 -> line 233
- *   +0x0118 -> line 232
- *   +0x011c -> line 233
- *   +0x0120 -> line 232
- *   +0x0124 -> line 233
- *   +0x0140 -> line 234
- *   +0x0160 -> line 235
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void SCT_fn_vFindAllMirrorsInVisibleSector(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, HIE_tdstSuperObject_** p_hHandleOfMirror, GEO_tdstGeometricObject_** p_hHandleOfGometricMirror, HIE_tdstSuperObject_** p_hSectorOfMirror, short* p_shNbOfMirrors)
 {
@@ -538,14 +509,6 @@ void SCT_fn_vFindAllMirrorsInVisibleSector(GLD_tdstViewportAttributes_* _p_stVpt
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c lines 279–280 */
-/* addr: 0x0031bed0  size: 28 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 279
- *   +0x0014 -> line 280
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_iZCompare(void* arg1, void* arg2)
 {
     float x;
@@ -732,243 +695,6 @@ inline MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(HIE_tdstSuper
     return hSuperObj->hGlobalMatrix;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c lines 302–868 */
-/* addr: 0x0031ad70  size: 4444 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 302
- *   +0x0008 -> line 330
- *   +0x000c -> line 302
- *   +0x004c -> line 330
- *   +0x0068 -> line 331
- *   +0x0078 -> line 340
- *   +0x007c -> line 344
- *   +0x0090 -> line 347
- *   +0x009c -> line 349
- *   +0x00bc -> line 350
- *   +0x00c4 -> line 354
- *   +0x00dc -> line 357
- *   +0x00e4 -> line 360
- *   +0x0100 -> line 365
- *   +0x0108 -> line 370
- *   +0x010c -> line 368
- *   +0x0110 -> line 370
- *   +0x0118 -> line 373
- *   +0x011c -> line 390
- *   +0x0128 -> line 393
- *   +0x012c -> line 392
- *   +0x0130 -> line 393
- *   +0x0134 -> line 392
- *   +0x0138 -> line 393
- *   +0x013c -> line 392
- *   +0x0140 -> line 393
- *   +0x0158 -> line 395
- *   +0x0164 -> line 399
- *   +0x016c -> line 406
- *   +0x0184 -> line 414
- *   +0x0190 -> line 416
- *   +0x0194 -> line 419
- *   +0x0198 -> line 414
- *   +0x019c -> line 416
- *   +0x01a0 -> line 414
- *   +0x01a4 -> line 416
- *   +0x01b4 -> line 419
- *   +0x01bc -> line 416
- *   +0x01c4 -> line 419
- *   +0x01d0 -> line 420
- *   +0x023c -> line 423
- *   +0x0240 -> line 420
- *   +0x0244 -> line 423
- *   +0x0248 -> line 420
- *   +0x024c -> line 423
- *   +0x0254 -> line 420
- *   +0x0260 -> line 423
- *   +0x026c -> line 424
- *   +0x0280 -> line 425
- *   +0x0284 -> line 424
- *   +0x02b8 -> line 425
- *   +0x02c0 -> line 426
- *   +0x02d0 -> line 429
- *   +0x02e0 -> line 433
- *   +0x02ec -> line 429
- *   +0x02fc -> line 433
- *   +0x0300 -> line 429
- *   +0x030c -> line 433
- *   +0x0310 -> line 429
- *   +0x0318 -> line 433
- *   +0x0350 -> line 435
- *   +0x036c -> line 441
- *   +0x0370 -> line 438
- *   +0x0374 -> line 441
- *   +0x0380 -> line 442
- *   +0x038c -> line 445
- *   +0x0394 -> line 453
- *   +0x03a4 -> line 456
- *   +0x03b0 -> line 457
- *   +0x03bc -> line 458
- *   +0x03c8 -> line 460
- *   +0x03e0 -> line 462
- *   +0x03ec -> line 465
- *   +0x03fc -> line 467
- *   +0x043c -> line 468
- *   +0x0450 -> line 471
- *   +0x0460 -> line 472
- *   +0x04a0 -> line 473
- *   +0x04b8 -> line 476
- *   +0x04c8 -> line 478
- *   +0x04dc -> line 480
- *   +0x04e4 -> line 482
- *   +0x0510 -> line 485
- *   +0x0518 -> line 491
- *   +0x0520 -> line 485
- *   +0x0524 -> line 491
- *   +0x0538 -> line 492
- *   +0x0548 -> line 495
- *   +0x056c -> line 496
- *   +0x0578 -> line 501
- *   +0x057c -> line 504
- *   +0x0588 -> line 507
- *   +0x05a0 -> line 512
- *   +0x05a8 -> line 515
- *   +0x05d4 -> line 519
- *   +0x05d8 -> line 523
- *   +0x05e0 -> line 524
- *   +0x05e4 -> line 525
- *   +0x05e8 -> line 528
- *   +0x05f0 -> line 529
- *   +0x05f8 -> line 532
- *   +0x0600 -> line 546
- *   +0x0608 -> line 547
- *   +0x0614 -> line 548
- *   +0x0620 -> line 550
- *   +0x0628 -> line 553
- *   +0x0638 -> line 555
- *   +0x063c -> line 556
- *   +0x0654 -> line 557
- *   +0x0698 -> line 559
- *   +0x06a0 -> line 563
- *   +0x06c4 -> line 564
- *   +0x06c8 -> line 563
- *   +0x06cc -> line 564
- *   +0x06d8 -> line 565
- *   +0x070c -> line 566
- *   +0x0718 -> line 568
- *   +0x0748 -> line 569
- *   +0x074c -> line 572
- *   +0x0754 -> line 569
- *   +0x075c -> line 572
- *   +0x0760 -> line 569
- *   +0x076c -> line 570
- *   +0x077c -> line 571
- *   +0x078c -> line 572
- *   +0x07ac -> line 573
- *   +0x07b8 -> line 574
- *   +0x07d8 -> line 575
- *   +0x0844 -> line 576
- *   +0x085c -> line 579
- *   +0x0874 -> line 581
- *   +0x0878 -> line 579
- *   +0x088c -> line 581
- *   +0x089c -> line 579
- *   +0x08a0 -> line 581
- *   +0x08b0 -> line 582
- *   +0x08c8 -> line 584
- *   +0x08d0 -> line 585
- *   +0x08d8 -> line 587
- *   +0x08f0 -> line 589
- *   +0x0950 -> line 592
- *   +0x0978 -> line 595
- *   +0x0a28 -> line 596
- *   +0x0a88 -> line 599
- *   +0x0a90 -> line 600
- *   +0x0aa4 -> line 602
- *   +0x0abc -> line 603
- *   +0x0af8 -> line 605
- *   +0x0b30 -> line 608
- *   +0x0b40 -> line 622
- *   +0x0b4c -> line 623
- *   +0x0ba0 -> line 624
- *   +0x0ba4 -> line 623
- *   +0x0ba8 -> line 624
- *   +0x0bac -> line 623
- *   +0x0bbc -> line 624
- *   +0x0c08 -> line 627
- *   +0x0c0c -> line 624
- *   +0x0c10 -> line 627
- *   +0x0c14 -> line 624
- *   +0x0c18 -> line 627
- *   +0x0c1c -> line 624
- *   +0x0c24 -> line 627
- *   +0x0c2c -> line 628
- *   +0x0c3c -> line 630
- *   +0x0c80 -> line 631
- *   +0x0c88 -> line 638
- *   +0x0ca4 -> line 639
- *   +0x0cf0 -> line 643
- *   +0x0d5c -> line 644
- *   +0x0d70 -> line 646
- *   +0x0d78 -> line 647
- *   +0x0d80 -> line 649
- *   +0x0d88 -> line 650
- *   +0x0d8c -> line 652
- *   +0x0d90 -> line 655
- *   +0x0d9c -> line 657
- *   +0x0db0 -> line 662
- *   +0x0db8 -> line 665
- *   +0x0dd0 -> line 681
- *   +0x0dd8 -> line 682
- *   +0x0ddc -> line 683
- *   +0x0de0 -> line 686
- *   +0x0de8 -> line 687
- *   +0x0df0 -> line 688
- *   +0x0df4 -> line 689
- *   +0x0df8 -> line 691
- *   +0x0e14 -> line 706
- *   +0x0e24 -> line 710
- *   +0x0e44 -> line 711
- *   +0x0e50 -> line 715
- *   +0x0e58 -> line 716
- *   +0x0e60 -> line 720
- *   +0x0e74 -> line 721
- *   +0x0e78 -> line 723
- *   +0x0e80 -> line 732
- *   +0x0e8c -> line 733
- *   +0x0e9c -> line 735
- *   +0x0eb0 -> line 736
- *   +0x0eb8 -> line 737
- *   +0x0ec0 -> line 743
- *   +0x0f2c -> line 744
- *   +0x0f40 -> line 746
- *   +0x0f48 -> line 748
- *   +0x0f50 -> line 752
- *   +0x0f70 -> line 755
- *   +0x0f78 -> line 769
- *   +0x0f90 -> line 770
- *   +0x0f98 -> line 774
- *   +0x0fb4 -> line 777
- *   +0x0fbc -> line 778
- *   +0x0fc4 -> line 779
- *   +0x0fe0 -> line 783
- *   +0x1000 -> line 784
- *   +0x1020 -> line 787
- *   +0x104c -> line 788
- *   +0x106c -> line 824
- *   +0x1074 -> line 825
- *   +0x107c -> line 829
- *   +0x1084 -> line 830
- *   +0x1088 -> line 835
- *   +0x1090 -> line 837
- *   +0x10c0 -> line 839
- *   +0x10c4 -> line 841
- *   +0x10c8 -> line 842
- *   +0x10f0 -> line 847
- *   +0x10f4 -> line 852
- *   +0x1100 -> line 853
- *   +0x1114 -> line 861
- *   +0x111c -> line 862
- *   +0x1120 -> line 868
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, short _hDevice, short _hViewport, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask)
 {
@@ -1326,47 +1052,6 @@ void GEO_vGetFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hEl
 void GEO_vGetPointOfObject(GEO_tdstGeometricObject_* hObject, MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint);
 
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c lines 874–929 */
-/* addr: 0x0031aac0  size: 684 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 874
- *   +0x0020 -> line 886
- *   +0x002c -> line 888
- *   +0x0034 -> line 890
- *   +0x0044 -> line 891
- *   +0x0054 -> line 892
- *   +0x0058 -> line 894
- *   +0x005c -> line 891
- *   +0x00a0 -> line 892
- *   +0x00b4 -> line 894
- *   +0x00bc -> line 895
- *   +0x00c8 -> line 897
- *   +0x00d8 -> line 899
- *   +0x00e4 -> line 900
- *   +0x00f8 -> line 902
- *   +0x0104 -> line 903
- *   +0x0108 -> line 902
- *   +0x010c -> line 903
- *   +0x0118 -> line 905
- *   +0x0138 -> line 910
- *   +0x0148 -> line 911
- *   +0x0158 -> line 912
- *   +0x0168 -> line 914
- *   +0x0184 -> line 915
- *   +0x0194 -> line 917
- *   +0x01cc -> line 919
- *   +0x0204 -> line 920
- *   +0x0210 -> line 921
- *   +0x0218 -> line 923
- *   +0x0244 -> line 925
- *   +0x0248 -> line 926
- *   +0x0250 -> line 923
- *   +0x0254 -> line 926
- *   +0x0270 -> line 928
- *   +0x0288 -> line 929
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror)
 {
     HIE_tdstSuperObject_* hPortalCamera;
@@ -1433,19 +1118,6 @@ void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c lines 932–943 */
-/* addr: 0x0031aa10  size: 172 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 932
- *   +0x0010 -> line 935
- *   +0x001c -> line 937
- *   +0x002c -> line 938
- *   +0x0040 -> line 940
- *   +0x0088 -> line 941
- *   +0x0098 -> line 943
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SCT_fn_vDoPreClippingForPortal(HIE_tdstSuperObject_* _hSector)
 {
     HIE_tdstSuperObject_* hChild;
@@ -1471,20 +1143,6 @@ void SCT_fn_vDoPreClippingForPortal(HIE_tdstSuperObject_* _hSector)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c lines 952–964 */
-/* addr: 0x0031a960  size: 172 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 952
- *   +0x0010 -> line 957
- *   +0x001c -> line 958
- *   +0x002c -> line 959
- *   +0x0040 -> line 961
- *   +0x0084 -> line 962
- *   +0x0088 -> line 963
- *   +0x0098 -> line 964
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SCT_fn_vInitMirrorFlagForAllSectors(HIE_tdstSuperObject_* _hStaticRoot)
 {
     HIE_tdstSuperObject_* hSector;
@@ -1507,14 +1165,6 @@ void SCT_fn_vInitMirrorFlagForAllSectors(HIE_tdstSuperObject_* _hStaticRoot)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c lines 75–76 */
-/* addr: 0x0031a950  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 75
- *   +0x0004 -> line 76
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SCT_fn_vInitMaterialForGoThrough(void)
 {
     bNotCreateDefaultMaterial = 1;

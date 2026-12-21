@@ -834,65 +834,6 @@ void impPS2glDepthRange(double zNear, double zFar);
 
 #pragma pop
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 238–346 */
-/* addr: 0x00181b00  size: 364 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 238
- *   +0x0004 -> line 243
- *   +0x0008 -> line 238
- *   +0x000c -> line 243
- *   +0x0010 -> line 238
- *   +0x0014 -> line 243
- *   +0x0018 -> line 238
- *   +0x0020 -> line 243
- *   +0x0024 -> line 238
- *   +0x003c -> line 243
- *   +0x0044 -> line 244
- *   +0x0050 -> line 246
- *   +0x0064 -> line 248
- *   +0x007c -> line 251
- *   +0x008c -> line 252
- *   +0x0094 -> line 255
- *   +0x0098 -> line 323
- *   +0x009c -> line 256
- *   +0x00a0 -> line 257
- *   +0x00a4 -> line 323
- *   +0x00a8 -> line 325
- *   +0x00ac -> line 323
- *   +0x00b0 -> line 325
- *   +0x00bc -> line 326
- *   +0x00c4 -> line 327
- *   +0x00c8 -> line 322
- *   +0x00cc -> line 327
- *   +0x00d0 -> line 326
- *   +0x00d4 -> line 321
- *   +0x00d8 -> line 330
- *   +0x00dc -> line 326
- *   +0x00e0 -> line 327
- *   +0x00e8 -> line 328
- *   +0x00ec -> line 330
- *   +0x00f0 -> line 331
- *   +0x0100 -> line 337
- *   +0x0108 -> line 332
- *   +0x010c -> line 335
- *   +0x0110 -> line 320
- *   +0x0114 -> line 332
- *   +0x0118 -> line 337
- *   +0x011c -> line 332
- *   +0x0124 -> line 333
- *   +0x0128 -> line 336
- *   +0x012c -> line 335
- *   +0x0130 -> line 336
- *   +0x0134 -> line 337
- *   +0x0138 -> line 338
- *   +0x013c -> line 340
- *   +0x0140 -> line 341
- *   +0x0144 -> line 342
- *   +0x0148 -> line 343
- *   +0x014c -> line 346
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* Mesa gl_rotation_matrix form. Function-scoped optimization_level 4: at the
  * file's level the zero constant and the one_c*xy / one_c*zx temporaries take
  * f7/f8/f9 rotated (EQUIVALENT under every 3.0.x build). */
@@ -940,40 +881,6 @@ void PS2glGenRotationMatrix(float angle, float x, float y, float z, float (*m)[4
 }
 #pragma pop
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 352–373 */
-/* addr: 0x001819d0  size: 304 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 352
- *   +0x002c -> line 356
- *   +0x0030 -> line 355
- *   +0x003c -> line 356
- *   +0x0044 -> line 357
- *   +0x0048 -> line 356
- *   +0x004c -> line 357
- *   +0x0068 -> line 358
- *   +0x0070 -> line 361
- *   +0x0074 -> line 360
- *   +0x0080 -> line 361
- *   +0x0088 -> line 362
- *   +0x008c -> line 361
- *   +0x0090 -> line 362
- *   +0x00ac -> line 363
- *   +0x00b4 -> line 365
- *   +0x00c4 -> line 366
- *   +0x00c8 -> line 365
- *   +0x00d4 -> line 366
- *   +0x00d8 -> line 365
- *   +0x00dc -> line 366
- *   +0x00e4 -> line 367
- *   +0x00e8 -> line 366
- *   +0x00ec -> line 367
- *   +0x0110 -> line 368
- *   +0x0118 -> line 370
- *   +0x0120 -> line 372
- *   +0x0128 -> line 373
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glMatrixMode(unsigned int mode)
 {
     switch (mode)
@@ -999,17 +906,6 @@ void impPS2glMatrixMode(unsigned int mode)
     g_PS2glContext.eMatrixMode = mode;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 377–385 */
-/* addr: 0x001818c0  size: 268 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 377
- *   +0x0014 -> line 381
- *   +0x00d8 -> line 382
- *   +0x00ec -> line 384
- *   +0x00f8 -> line 385
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glMultMatrixd(double* dm)
 {
     float m[4][4];
@@ -1021,33 +917,12 @@ void impPS2glMultMatrixd(double* dm)
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 388–396 */
-/* addr: 0x00181880  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 388
- *   +0x000c -> line 393
- *   +0x001c -> line 395
- *   +0x0028 -> line 396
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glMultMatrixf(float* m)
 {
     sceVu0MulMatrix(*g_PS2glContext.pCurMatrix, *g_PS2glContext.pCurMatrix, (float (*)[4])m);
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 399–406 */
-/* addr: 0x001817d0  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 399
- *   +0x0028 -> line 402
- *   +0x006c -> line 403
- *   +0x0080 -> line 405
- *   +0x008c -> line 406
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRotated(double angle, double x, double y, double z)
 {
     float m[4][4];
@@ -1057,17 +932,6 @@ void impPS2glRotated(double angle, double x, double y, double z)
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 409–416 */
-/* addr: 0x00181790  size: 60 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 409
- *   +0x0008 -> line 412
- *   +0x0010 -> line 413
- *   +0x0024 -> line 415
- *   +0x0030 -> line 416
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glRotatef(float angle, float x, float y, float z)
 {
     float m[4][4];
@@ -1083,38 +947,11 @@ void impPS2glRotatef(float angle, float x, float y, float z)
  * The four columns are written out explicitly: a loop makes MWCC swap the
  * operands of the first mul.s, which does not match the retail code. */
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 419–422 */
-/* addr: 0x00181620  size: 360 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 419
- *   +0x0004 -> line 421
- *   +0x0008 -> line 419
- *   +0x0028 -> line 421
- *   +0x0148 -> line 422
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glTranslated(double x, double y, double z)
 {
     float (*m)[4] = *g_PS2glContext.pCurMatrix; m[3][0] = m[3][0] + (m[0][0] * (float)x + m[1][0] * (float)y + m[2][0] * (float)z); m[3][1] = m[3][1] + (m[0][1] * (float)x + m[1][1] * (float)y + m[2][1] * (float)z); m[3][2] = m[3][2] + (m[0][2] * (float)x + m[1][2] * (float)y + m[2][2] * (float)z); m[3][3] = m[3][3] + (m[0][3] * (float)x + m[1][3] * (float)y + m[2][3] * (float)z); g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 426–435 */
-/* addr: 0x00181560  size: 184 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 426
- *   +0x0004 -> line 434
- *   +0x0008 -> line 426
- *   +0x000c -> line 429
- *   +0x0010 -> line 434
- *   +0x0014 -> line 429
- *   +0x0038 -> line 430
- *   +0x0060 -> line 431
- *   +0x0088 -> line 432
- *   +0x00b0 -> line 435
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glTranslatef(float x, float y, float z)
 {
     float* param0 = (float*)*g_PS2glContext.pCurMatrix;
@@ -1129,38 +966,11 @@ void impPS2glTranslatef(float x, float y, float z)
  * declaration, one body line and the closing brace, so the matrix pointer,
  * the twelve row updates and the bMatrixChanged store all share one line. */
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 438–441 */
-/* addr: 0x00181420  size: 320 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 438
- *   +0x0004 -> line 440
- *   +0x0008 -> line 438
- *   +0x0024 -> line 440
- *   +0x0124 -> line 441
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glScaled(double x, double y, double z)
 {
     float (*m)[4] = *g_PS2glContext.pCurMatrix; m[0][0] *= (float)x; m[1][0] *= (float)y; m[2][0] *= (float)z; m[0][1] *= (float)x; m[1][1] *= (float)y; m[2][1] *= (float)z; m[0][2] *= (float)x; m[1][2] *= (float)y; m[2][2] *= (float)z; m[0][3] *= (float)x; m[1][3] *= (float)y; m[2][3] *= (float)z; g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 445–454 */
-/* addr: 0x00181370  size: 168 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 445
- *   +0x0004 -> line 453
- *   +0x0008 -> line 445
- *   +0x000c -> line 448
- *   +0x0010 -> line 453
- *   +0x0014 -> line 448
- *   +0x0034 -> line 449
- *   +0x0058 -> line 450
- *   +0x007c -> line 451
- *   +0x00a0 -> line 454
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glScalef(float x, float y, float z)
 {
     float* param0 = (float*)*g_PS2glContext.pCurMatrix;
@@ -1171,16 +981,6 @@ void impPS2glScalef(float x, float y, float z)
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 458–465 */
-/* addr: 0x00181240  size: 292 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 458
- *   +0x0014 -> line 463
- *   +0x00d8 -> line 464
- *   +0x0110 -> line 465
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void impPS2glLoadMatrixd(double* m)
 {
@@ -1192,18 +992,6 @@ void impPS2glLoadMatrixd(double* m)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 473–476 */
-/* addr: 0x00181200  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 473
- *   +0x000c -> line 475
- *   +0x0010 -> line 473
- *   +0x001c -> line 475
- *   +0x0020 -> line 473
- *   +0x0030 -> line 476
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void impPS2glLoadMatrixf(float* m)
 {
@@ -1222,18 +1010,6 @@ void impPS2glLoadMatrixf(float* m)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 481–484 */
-/* addr: 0x001811c0  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 481
- *   +0x0014 -> line 483
- *   +0x0018 -> line 481
- *   +0x0020 -> line 483
- *   +0x0024 -> line 481
- *   +0x0038 -> line 484
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glLoadIdentity(void)
 {
     __int128 v3, v2, v1, v0;
@@ -1249,17 +1025,6 @@ void impPS2glLoadIdentity(void)
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 490–492 */
-/* addr: 0x00181160  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 490
- *   +0x0020 -> line 491
- *   +0x0024 -> line 490
- *   +0x0040 -> line 491
- *   +0x004c -> line 492
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma peephole off
 void impPS2glPushMatrix(void)
 {
@@ -1278,21 +1043,6 @@ void impPS2glPushMatrix(void)
 }
 #pragma peephole reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 497–501 */
-/* addr: 0x00181100  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 497
- *   +0x0004 -> line 500
- *   +0x0008 -> line 497
- *   +0x0010 -> line 498
- *   +0x0014 -> line 497
- *   +0x001c -> line 498
- *   +0x0038 -> line 500
- *   +0x003c -> line 498
- *   +0x0058 -> line 501
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPopMatrix(void)
 {
     __int128 v3, v2, v1, v0;
@@ -1314,32 +1064,6 @@ void impPS2glPopMatrix(void)
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 507–529 */
-/* addr: 0x00180f20  size: 480 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 507
- *   +0x0004 -> line 520
- *   +0x0008 -> line 507
- *   +0x0044 -> line 520
- *   +0x00a4 -> line 521
- *   +0x00ac -> line 520
- *   +0x00b0 -> line 521
- *   +0x00f8 -> line 522
- *   +0x0100 -> line 521
- *   +0x0104 -> line 522
- *   +0x017c -> line 526
- *   +0x0180 -> line 523
- *   +0x0184 -> line 526
- *   +0x0188 -> line 522
- *   +0x018c -> line 523
- *   +0x0190 -> line 526
- *   +0x0194 -> line 523
- *   +0x01a0 -> line 526
- *   +0x01a8 -> line 528
- *   +0x01b4 -> line 529
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glFrustum(double left, double right, double bottom, double top, double zNear, double zFar)
 {
     float m[4][4];
@@ -1352,95 +1076,6 @@ void impPS2glFrustum(double left, double right, double bottom, double top, doubl
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 532–605 */
-/* addr: 0x00180c60  size: 704 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 532
- *   +0x0004 -> line 537
- *   +0x0008 -> line 532
- *   +0x000c -> line 537
- *   +0x0010 -> line 532
- *   +0x0014 -> line 537
- *   +0x0018 -> line 532
- *   +0x001c -> line 537
- *   +0x0020 -> line 532
- *   +0x0024 -> line 537
- *   +0x0028 -> line 532
- *   +0x002c -> line 538
- *   +0x0030 -> line 532
- *   +0x0038 -> line 537
- *   +0x0040 -> line 532
- *   +0x0058 -> line 538
- *   +0x006c -> line 539
- *   +0x0074 -> line 540
- *   +0x0090 -> line 541
- *   +0x0094 -> line 543
- *   +0x00a4 -> line 544
- *   +0x00b0 -> line 546
- *   +0x00b8 -> line 548
- *   +0x00bc -> line 547
- *   +0x00c0 -> line 548
- *   +0x00d4 -> line 552
- *   +0x00d8 -> line 549
- *   +0x00dc -> line 553
- *   +0x00e0 -> line 559
- *   +0x00e4 -> line 552
- *   +0x00ec -> line 554
- *   +0x00f4 -> line 555
- *   +0x00f8 -> line 559
- *   +0x0104 -> line 560
- *   +0x0110 -> line 569
- *   +0x0114 -> line 560
- *   +0x0120 -> line 570
- *   +0x0124 -> line 561
- *   +0x0128 -> line 569
- *   +0x012c -> line 564
- *   +0x0130 -> line 570
- *   +0x0134 -> line 569
- *   +0x0138 -> line 570
- *   +0x013c -> line 565
- *   +0x0148 -> line 566
- *   +0x0150 -> line 570
- *   +0x0158 -> line 571
- *   +0x015c -> line 570
- *   +0x0160 -> line 571
- *   +0x0178 -> line 574
- *   +0x0180 -> line 576
- *   +0x0184 -> line 575
- *   +0x0188 -> line 576
- *   +0x019c -> line 580
- *   +0x01a0 -> line 577
- *   +0x01a4 -> line 581
- *   +0x01a8 -> line 587
- *   +0x01ac -> line 580
- *   +0x01b4 -> line 582
- *   +0x01bc -> line 583
- *   +0x01c0 -> line 587
- *   +0x01cc -> line 588
- *   +0x01e4 -> line 597
- *   +0x01e8 -> line 589
- *   +0x01ec -> line 598
- *   +0x01f0 -> line 592
- *   +0x01f4 -> line 597
- *   +0x01f8 -> line 593
- *   +0x01fc -> line 597
- *   +0x0200 -> line 598
- *   +0x0208 -> line 599
- *   +0x020c -> line 604
- *   +0x0210 -> line 593
- *   +0x0218 -> line 594
- *   +0x0220 -> line 595
- *   +0x0224 -> line 597
- *   +0x0244 -> line 598
- *   +0x0264 -> line 599
- *   +0x0268 -> line 600
- *   +0x0270 -> line 601
- *   +0x0278 -> line 602
- *   +0x0280 -> line 604
- *   +0x0288 -> line 605
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 typedef struct { __int128 q[4]; } M4Q;
 
 void PS2glBoundingSphereParameters(float fov, float aspect, float zNear, float zFar, float zNearTolerantCulling, float zFarTolerantCulling)
@@ -1504,28 +1139,6 @@ void PS2glBoundingSphereParameters(float fov, float aspect, float zNear, float z
     g_PS2glContext.bBSParamChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 615–632 */
-/* addr: 0x00180bd0  size: 144 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 615
- *   +0x000c -> line 627
- *   +0x0010 -> line 615
- *   +0x0014 -> line 627
- *   +0x0024 -> line 616
- *   +0x0028 -> line 627
- *   +0x0030 -> line 616
- *   +0x0034 -> line 627
- *   +0x0038 -> line 628
- *   +0x0050 -> line 617
- *   +0x0054 -> line 628
- *   +0x0058 -> line 617
- *   +0x005c -> line 628
- *   +0x0060 -> line 629
- *   +0x007c -> line 630
- *   +0x0088 -> line 632
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glGenOrthoMatrix(float (*m)[4], float left, float right, float bottom, float top, float zNear, float zFar)
 {
     float fDivFN;
@@ -1553,18 +1166,6 @@ void PS2glGenOrthoMatrix(float (*m)[4], float left, float right, float bottom, f
     m[3][3] = 1.0f;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 637–646 */
-/* addr: 0x00180b80  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 637
- *   +0x0008 -> line 640
- *   +0x0010 -> line 641
- *   +0x0024 -> line 643
- *   +0x0034 -> line 645
- *   +0x0040 -> line 646
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glOrtho(float left, float right, float bottom, float top, float zNear, float zFar)
 {
     float m[4][4];
@@ -1575,25 +1176,6 @@ void impPS2glOrtho(float left, float right, float bottom, float top, float zNear
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 650–656 */
-/* addr: 0x00180b20  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 650
- *   +0x0004 -> line 655
- *   +0x0008 -> line 650
- *   +0x0014 -> line 655
- *   +0x001c -> line 650
- *   +0x0020 -> line 651
- *   +0x0028 -> line 650
- *   +0x002c -> line 651
- *   +0x0038 -> line 652
- *   +0x0040 -> line 653
- *   +0x0048 -> line 650
- *   +0x0050 -> line 651
- *   +0x0058 -> line 656
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glViewOrg(float xOrg, float yOrg)
 {
     g_PS2glContext.ViewPort[0] = g_PS2glContext.ViewPort[0] + (xOrg - g_PS2glContext.ViewOrg[0]);
@@ -1603,28 +1185,6 @@ void PS2glViewOrg(float xOrg, float yOrg)
     g_PS2glContext.ViewOrg[1] = yOrg;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 662–696 */
-/* addr: 0x00180a90  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 662
- *   +0x0014 -> line 695
- *   +0x0018 -> line 664
- *   +0x0020 -> line 665
- *   +0x0028 -> line 664
- *   +0x002c -> line 665
- *   +0x0034 -> line 664
- *   +0x0038 -> line 665
- *   +0x003c -> line 695
- *   +0x0044 -> line 664
- *   +0x004c -> line 665
- *   +0x0054 -> line 667
- *   +0x005c -> line 665
- *   +0x006c -> line 667
- *   +0x0078 -> line 668
- *   +0x0080 -> line 696
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glViewport(int x, int y, int width, int height)
 {
     if (g_PS2glContext.bFrameMode)
@@ -1636,35 +1196,6 @@ void impPS2glViewport(int x, int y, int width, int height)
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 699–721 */
-/* addr: 0x00180910  size: 384 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 699
- *   +0x0004 -> line 705
- *   +0x0008 -> line 699
- *   +0x000c -> line 705
- *   +0x0010 -> line 699
- *   +0x0020 -> line 705
- *   +0x004c -> line 707
- *   +0x005c -> line 708
- *   +0x006c -> line 709
- *   +0x0080 -> line 710
- *   +0x008c -> line 714
- *   +0x00cc -> line 715
- *   +0x010c -> line 717
- *   +0x0124 -> line 718
- *   +0x012c -> line 717
- *   +0x0130 -> line 718
- *   +0x0134 -> line 717
- *   +0x013c -> line 718
- *   +0x014c -> line 720
- *   +0x0150 -> line 718
- *   +0x0158 -> line 720
- *   +0x0160 -> line 718
- *   +0x0168 -> line 721
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glDepthRange(double zNear, double zFar)
 {
     switch (g_PS2glContext.iDepthBufferBitDepth)
@@ -1681,122 +1212,6 @@ void impPS2glDepthRange(double zNear, double zFar)
     g_PS2glContext.bMatrixChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Matrix.c lines 26–644 */
-/* addr: 0x00180390  size: 1404 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 26
- *   +0x0004 -> line 522
- *   +0x0008 -> line 26
- *   +0x000c -> line 522
- *   +0x0010 -> line 26
- *   +0x0014 -> line 522
- *   +0x0018 -> line 26
- *   +0x0028 -> line 522
- *   +0x0048 -> line 525
- *   +0x0050 -> line 528
- *   +0x0060 -> line 529
- *   +0x0070 -> line 533
- *   +0x01f0 -> line 536
- *   +0x01f4 -> line 537
- *   +0x01f8 -> line 536
- *   +0x01fc -> line 540
- *   +0x0200 -> line 536
- *   +0x0204 -> line 546
- *   +0x0208 -> line 537
- *   +0x020c -> line 540
- *   +0x0210 -> line 546
- *   +0x0214 -> line 550
- *   +0x021c -> line 536
- *   +0x0220 -> line 552
- *   +0x0224 -> line 537
- *   +0x022c -> line 540
- *   +0x0254 -> line 541
- *   +0x027c -> line 546
- *   +0x02bc -> line 550
- *   +0x02c0 -> line 553
- *   +0x0350 -> line 557
- *   +0x0358 -> line 573
- *   +0x035c -> line 558
- *   +0x0360 -> line 573
- *   +0x0364 -> line 558
- *   +0x0368 -> line 573
- *   +0x036c -> line 559
- *   +0x0374 -> line 560
- *   +0x037c -> line 561
- *   +0x0384 -> line 562
- *   +0x038c -> line 563
- *   +0x0394 -> line 564
- *   +0x039c -> line 566
- *   +0x03a4 -> line 567
- *   +0x03ac -> line 569
- *   +0x03b4 -> line 570
- *   +0x03bc -> line 571
- *   +0x03c0 -> line 573
- *   +0x03c8 -> line 575
- *   +0x03ec -> line 576
- *   +0x03f0 -> line 577
- *   +0x03f4 -> line 576
- *   +0x03f8 -> line 583
- *   +0x03fc -> line 577
- *   +0x0400 -> line 578
- *   +0x0404 -> line 579
- *   +0x0408 -> line 578
- *   +0x040c -> line 579
- *   +0x0414 -> line 585
- *   +0x0418 -> line 586
- *   +0x041c -> line 585
- *   +0x0420 -> line 586
- *   +0x042c -> line 587
- *   +0x0450 -> line 588
- *   +0x0454 -> line 589
- *   +0x0458 -> line 588
- *   +0x045c -> line 590
- *   +0x0460 -> line 589
- *   +0x0468 -> line 590
- *   +0x046c -> line 589
- *   +0x0470 -> line 590
- *   +0x0474 -> line 589
- *   +0x0478 -> line 590
- *   +0x047c -> line 589
- *   +0x0480 -> line 590
- *   +0x0484 -> line 591
- *   +0x0488 -> line 590
- *   +0x048c -> line 592
- *   +0x0490 -> line 591
- *   +0x0498 -> line 592
- *   +0x049c -> line 591
- *   +0x04a0 -> line 592
- *   +0x04a4 -> line 591
- *   +0x04a8 -> line 592
- *   +0x04ac -> line 591
- *   +0x04b0 -> line 592
- *   +0x04b4 -> line 593
- *   +0x04b8 -> line 592
- *   +0x04bc -> line 593
- *   +0x04c8 -> line 594
- *   +0x04cc -> line 593
- *   +0x04d4 -> line 594
- *   +0x04e0 -> line 612
- *   +0x04e8 -> line 614
- *   +0x04f0 -> line 633
- *   +0x04f4 -> line 614
- *   +0x04f8 -> line 615
- *   +0x04fc -> line 616
- *   +0x0500 -> line 633
- *   +0x0504 -> line 614
- *   +0x0510 -> line 615
- *   +0x0524 -> line 616
- *   +0x052c -> line 618
- *   +0x0534 -> line 619
- *   +0x053c -> line 620
- *   +0x0544 -> line 621
- *   +0x054c -> line 623
- *   +0x0554 -> line 624
- *   +0x0558 -> line 633
- *   +0x0560 -> line 644
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void* malloc(size_t);
 void* (*PS2glAllocator64)(unsigned int) = malloc;
 void* memset(void*, int, unsigned int);

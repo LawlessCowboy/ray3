@@ -62,8 +62,6 @@ void GLI_vEndofGeometricLoad(void);
 int GLI_xIsGliInit(void);
 void GLI_xInitGli(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Init_Gli.c lines 99–169 */
-/* addr: 0x002a88e0  size: 316 bytes */
 void GLI_xInitGli(void)
 {
     static int lFirst = 1;

@@ -925,38 +925,6 @@ inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* 
     *(unsigned int*)&VectDest->xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&VectA->xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\HiePick.c lines 958–1023 */
-/* addr: 0x00320b50  size: 832 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 958
- *   +0x0040 -> line 966
- *   +0x00a8 -> line 974
- *   +0x00ac -> line 969
- *   +0x00b0 -> line 974
- *   +0x00c0 -> line 977
- *   +0x00c8 -> line 980
- *   +0x00cc -> line 983
- *   +0x00e0 -> line 985
- *   +0x0108 -> line 991
- *   +0x01b4 -> line 994
- *   +0x01b8 -> line 991
- *   +0x01c4 -> line 994
- *   +0x01f0 -> line 995
- *   +0x024c -> line 996
- *   +0x0254 -> line 999
- *   +0x0268 -> line 1000
- *   +0x027c -> line 1002
- *   +0x02e0 -> line 1005
- *   +0x02e8 -> line 1007
- *   +0x02ec -> line 1009
- *   +0x02fc -> line 1010
- *   +0x0308 -> line 1012
- *   +0x0314 -> line 1017
- *   +0x0318 -> line 1023
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 inline MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(HIE_tdstSuperObject_* hSuperObj)
 {
     return hSuperObj->hGlobalMatrix;
@@ -1096,107 +1064,6 @@ inline unsigned char fn_bDetectIntersectSegmentWithBoundingSphere(MAT_tdstTransf
     return INT_fn_bDetectIntersectSegmentWithSphere(_p_stVertexA, _p_stVectAB, &stGlobalSphereCenter, xScaledRadius);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\HiePick.c lines 1081–1298 */
-/* addr: 0x003204b0  size: 1564 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1081
- *   +0x0040 -> line 1099
- *   +0x0044 -> line 1100
- *   +0x0048 -> line 1101
- *   +0x004c -> line 1102
- *   +0x0050 -> line 1103
- *   +0x0054 -> line 1106
- *   +0x0074 -> line 1108
- *   +0x007c -> line 1111
- *   +0x0088 -> line 1112
- *   +0x0098 -> line 1114
- *   +0x00a0 -> line 1116
- *   +0x00a8 -> line 1117
- *   +0x00b4 -> line 1123
- *   +0x00bc -> line 1124
- *   +0x00c8 -> line 1126
- *   +0x0108 -> line 1127
- *   +0x0140 -> line 1129
- *   +0x0148 -> line 1133
- *   +0x0150 -> line 1137
- *   +0x0168 -> line 1141
- *   +0x0170 -> line 1142
- *   +0x017c -> line 1145
- *   +0x01e4 -> line 1146
- *   +0x01ec -> line 1150
- *   +0x020c -> line 1154
- *   +0x0218 -> line 1156
- *   +0x0220 -> line 1158
- *   +0x0230 -> line 1160
- *   +0x0234 -> line 1162
- *   +0x023c -> line 1164
- *   +0x0244 -> line 1166
- *   +0x0264 -> line 1167
- *   +0x0268 -> line 1168
- *   +0x0270 -> line 1170
- *   +0x027c -> line 1175
- *   +0x028c -> line 1176
- *   +0x02ac -> line 1181
- *   +0x02b4 -> line 1183
- *   +0x02bc -> line 1186
- *   +0x02cc -> line 1189
- *   +0x02e4 -> line 1192
- *   +0x02f8 -> line 1195
- *   +0x0338 -> line 1197
- *   +0x0358 -> line 1198
- *   +0x0360 -> line 1201
- *   +0x0370 -> line 1203
- *   +0x03d4 -> line 1205
- *   +0x03e8 -> line 1203
- *   +0x0400 -> line 1205
- *   +0x0408 -> line 1212
- *   +0x0430 -> line 1217
- *   +0x0440 -> line 1220
- *   +0x0444 -> line 1224
- *   +0x0448 -> line 1220
- *   +0x044c -> line 1225
- *   +0x0454 -> line 1229
- *   +0x0464 -> line 1232
- *   +0x0474 -> line 1236
- *   +0x0480 -> line 1241
- *   +0x04a4 -> line 1243
- *   +0x04b4 -> line 1245
- *   +0x04b8 -> line 1246
- *   +0x04bc -> line 1247
- *   +0x04c0 -> line 1245
- *   +0x04c4 -> line 1247
- *   +0x04cc -> line 1254
- *   +0x04f0 -> line 1257
- *   +0x04fc -> line 1262
- *   +0x050c -> line 1264
- *   +0x0524 -> line 1265
- *   +0x0528 -> line 1264
- *   +0x052c -> line 1265
- *   +0x0538 -> line 1267
- *   +0x0548 -> line 1269
- *   +0x054c -> line 1270
- *   +0x0554 -> line 1276
- *   +0x0568 -> line 1278
- *   +0x0578 -> line 1280
- *   +0x0580 -> line 1281
- *   +0x0584 -> line 1280
- *   +0x0588 -> line 1285
- *   +0x058c -> line 1280
- *   +0x0590 -> line 1285
- *   +0x0594 -> line 1281
- *   +0x0598 -> line 1285
- *   +0x059c -> line 1281
- *   +0x05a4 -> line 1285
- *   +0x05c0 -> line 1288
- *   +0x05cc -> line 1289
- *   +0x05d0 -> line 1290
- *   +0x05e0 -> line 1292
- *   +0x05e4 -> line 1294
- *   +0x05e8 -> line 1293
- *   +0x05ec -> line 1298
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, HIE_tdstSuperObject_* _hSprObj, char cTypeOfSearch, int* a_lHandleOnResult, short* p_NbOfObjectsFound)
 {
     static COL_tdstBoundingSphere_* hBoundingSphere;
@@ -1375,21 +1242,6 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVer
     return 3;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\HiePick.c lines 1307–1316 */
-/* addr: 0x00320470  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1307
- *   +0x0004 -> line 1314
- *   +0x0008 -> line 1307
- *   +0x000c -> line 1314
- *   +0x0014 -> line 1309
- *   +0x0018 -> line 1314
- *   +0x0020 -> line 1316
- *   +0x0024 -> line 1314
- *   +0x0038 -> line 1316
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int HIE_bDetectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, HIE_tdstSuperObject_* _hSprObj)
 {
     short NumberOfObjectsFound;
@@ -1400,19 +1252,6 @@ int HIE_bDetectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVertexA, M
     return 1 ^ (HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &lResult, &NumberOfObjectsFound) == 0);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\HiePick.c lines 31–38 */
-/* addr: 0x00320430  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 31
- *   +0x0004 -> line 35
- *   +0x0008 -> line 31
- *   +0x000c -> line 35
- *   +0x001c -> line 36
- *   +0x0024 -> line 37
- *   +0x0028 -> line 38
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
 {
     MAT_tdstTransformation_* hReturn;

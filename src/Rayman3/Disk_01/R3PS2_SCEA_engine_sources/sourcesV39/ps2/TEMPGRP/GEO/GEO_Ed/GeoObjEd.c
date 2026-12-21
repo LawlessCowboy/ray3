@@ -188,20 +188,6 @@ unsigned char GEO_bIsLookAt(GEO_tdstGeometricObject_* p_stObj);
 void GEO_vCreateTMPGeometricObjectWithEdges(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements, short xNbEdges);
 void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 140–144 */
-/* addr: 0x002a4c40  size: 228 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 140
- *   +0x0028 -> line 141
- *   +0x00a0 -> line 142
- *   +0x00a4 -> line 141
- *   +0x00b0 -> line 142
- *   +0x00bc -> line 143
- *   +0x00c4 -> line 144
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements)
 {
     GEO_tdstGeometricObject_* p_stObj;
@@ -211,19 +197,6 @@ void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short x
     (*p_hObject)->xNbEdges = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 147–151 */
-/* addr: 0x002a4ba0  size: 152 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 147
- *   +0x0028 -> line 148
- *   +0x005c -> line 149
- *   +0x0060 -> line 148
- *   +0x0064 -> line 149
- *   +0x0070 -> line 150
- *   +0x0078 -> line 151
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GEO_vCreateTMPGeometricObjectWithEdges(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements, short xNbEdges)
 {
     GEO_tdstGeometricObject_* p_stObj = GEO_hAllocTMPGeometricObject(xNbPoints, xNbElements); p_stObj->d_stListOfEdges = (GEO_tdstEdge_*)HMU_fn_p_vMalloc(xNbEdges * sizeof(GEO_tdstEdge_), 1); *p_hObject = p_stObj;
@@ -231,13 +204,6 @@ void GEO_vCreateTMPGeometricObjectWithEdges(GEO_tdstGeometricObject_** p_hObject
     (*p_hObject)->xNbEdges = xNbEdges;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 868–868 */
-/* addr: 0x002a4b90  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 868
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char GEO_bIsLookAt(GEO_tdstGeometricObject_* p_stObj)
 {
     return p_stObj->ulType;
@@ -299,62 +265,6 @@ inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* 
         ((unsigned int*)(VectDest))[2] = ((unsigned int*)(VectA))[2]; \
     }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 875–966 */
-/* addr: 0x002a4650  size: 1332 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 875
- *   +0x0014 -> line 887
- *   +0x0034 -> line 890
- *   +0x0048 -> line 891
- *   +0x004c -> line 890
- *   +0x0074 -> line 891
- *   +0x00b0 -> line 894
- *   +0x0110 -> line 916
- *   +0x0120 -> line 920
- *   +0x0134 -> line 922
- *   +0x0138 -> line 920
- *   +0x013c -> line 922
- *   +0x017c -> line 923
- *   +0x0198 -> line 924
- *   +0x01b0 -> line 926
- *   +0x0204 -> line 928
- *   +0x0230 -> line 929
- *   +0x0234 -> line 928
- *   +0x0238 -> line 929
- *   +0x0248 -> line 931
- *   +0x0250 -> line 932
- *   +0x0258 -> line 936
- *   +0x026c -> line 939
- *   +0x0270 -> line 936
- *   +0x0274 -> line 939
- *   +0x02b4 -> line 940
- *   +0x02d0 -> line 941
- *   +0x02e8 -> line 943
- *   +0x033c -> line 945
- *   +0x0368 -> line 946
- *   +0x036c -> line 945
- *   +0x0370 -> line 946
- *   +0x0380 -> line 948
- *   +0x0388 -> line 953
- *   +0x038c -> line 954
- *   +0x0390 -> line 953
- *   +0x0394 -> line 954
- *   +0x0398 -> line 953
- *   +0x03a0 -> line 954
- *   +0x03a4 -> line 953
- *   +0x03b0 -> line 954
- *   +0x0410 -> line 956
- *   +0x0454 -> line 957
- *   +0x0470 -> line 958
- *   +0x0488 -> line 960
- *   +0x04dc -> line 962
- *   +0x0508 -> line 963
- *   +0x050c -> line 962
- *   +0x0510 -> line 963
- *   +0x0520 -> line 966
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma push
 #pragma optimization_level 4
 void GEO_vTurnLookAt(GEO_tdstGeometricObject_* p_stObj, GLD_tdstViewportAttributes_* hVpt, GLI_tdstCamera_* _pstCameraFromPushBuffer, MAT_tdstTransformation_* p_stCurrentMatrix)
@@ -399,28 +309,6 @@ void GEO_vTurnLookAt(GEO_tdstGeometricObject_* p_stObj, GLD_tdstViewportAttribut
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 187–207 */
-/* addr: 0x002a4530  size: 276 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 187
- *   +0x0024 -> line 188
- *   +0x0038 -> line 189
- *   +0x004c -> line 191
- *   +0x0064 -> line 193
- *   +0x006c -> line 195
- *   +0x007c -> line 197
- *   +0x0094 -> line 199
- *   +0x009c -> line 203
- *   +0x00ac -> line 205
- *   +0x00b0 -> line 203
- *   +0x00c4 -> line 204
- *   +0x00d4 -> line 205
- *   +0x00d8 -> line 204
- *   +0x0108 -> line 205
- *   +0x010c -> line 207
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GEO_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedSphereCenter, float* _p_xReturnedSphereRadius, MTH3D_tdstVector_* _p_stFirstSphereCenter, float _xFirstSphereRadius, MTH3D_tdstVector_* _p_stSecondSphereCenter, float _xSecondSphereRadius)
 {
     float xAlpha;

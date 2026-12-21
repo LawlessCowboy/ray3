@@ -1355,86 +1355,12 @@ void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_
 void fn_v_QuatSlerp(float* _a4_xQuatD, float* _a4_xQuatS1, float* _a4_xQuatS2, float _xT);
 void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2, tdstChannel_* _p_stChannel, stInterpolatedPosition* _p_stResult, float _xT, int _bHierarchized);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 303–303 */
-/* addr: 0x0027f340  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 303
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 tdstEvent_* fn_p_GetEventsAddress(tdstAnim3d_* _p_stAnim3d)
 {
     return _p_stAnim3d->d_stAnimEvent;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 355–505 */
-/* addr: 0x0027f010  size: 804 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 355
- *   +0x0020 -> line 364
- *   +0x002c -> line 366
- *   +0x0034 -> line 367
- *   +0x003c -> line 377
- *   +0x0050 -> line 381
- *   +0x0068 -> line 387
- *   +0x006c -> line 392
- *   +0x0070 -> line 388
- *   +0x0074 -> line 392
- *   +0x007c -> line 400
- *   +0x0080 -> line 406
- *   +0x0084 -> line 401
- *   +0x0088 -> line 392
- *   +0x008c -> line 401
- *   +0x0090 -> line 400
- *   +0x0098 -> line 401
- *   +0x00b8 -> line 402
- *   +0x00bc -> line 406
- *   +0x00c4 -> line 409
- *   +0x00d4 -> line 412
- *   +0x00e0 -> line 415
- *   +0x00e8 -> line 418
- *   +0x00f0 -> line 424
- *   +0x00fc -> line 427
- *   +0x0108 -> line 429
- *   +0x0120 -> line 430
- *   +0x012c -> line 433
- *   +0x0134 -> line 438
- *   +0x0144 -> line 441
- *   +0x014c -> line 444
- *   +0x0168 -> line 449
- *   +0x0174 -> line 451
- *   +0x0184 -> line 452
- *   +0x018c -> line 454
- *   +0x0190 -> line 455
- *   +0x0198 -> line 460
- *   +0x01a0 -> line 462
- *   +0x01ac -> line 463
- *   +0x01c4 -> line 465
- *   +0x01c8 -> line 469
- *   +0x01f4 -> line 474
- *   +0x0208 -> line 478
- *   +0x0214 -> line 481
- *   +0x0244 -> line 483
- *   +0x024c -> line 485
- *   +0x025c -> line 487
- *   +0x027c -> line 489
- *   +0x029c -> line 491
- *   +0x02a8 -> line 494
- *   +0x02b8 -> line 495
- *   +0x02c0 -> line 496
- *   +0x02d0 -> line 497
- *   +0x02d4 -> line 498
- *   +0x02d8 -> line 499
- *   +0x02dc -> line 500
- *   +0x02e0 -> line 504
- *   +0x02e4 -> line 502
- *   +0x02e8 -> line 503
- *   +0x02ec -> line 504
- *   +0x0304 -> line 505
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vUpdateFrame(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame)
 {
     tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
@@ -1537,65 +1463,6 @@ void fn_vUpdateFrame(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 517–654 */
-/* addr: 0x0027ec40  size: 972 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 517
- *   +0x0038 -> line 526
- *   +0x0044 -> line 528
- *   +0x004c -> line 529
- *   +0x0054 -> line 536
- *   +0x005c -> line 542
- *   +0x0070 -> line 544
- *   +0x0078 -> line 546
- *   +0x0098 -> line 551
- *   +0x009c -> line 554
- *   +0x00a0 -> line 551
- *   +0x00a4 -> line 552
- *   +0x00ac -> line 551
- *   +0x00b4 -> line 552
- *   +0x00cc -> line 554
- *   +0x00dc -> line 555
- *   +0x00e8 -> line 557
- *   +0x00ec -> line 561
- *   +0x00f8 -> line 573
- *   +0x0138 -> line 581
- *   +0x0144 -> line 588
- *   +0x0150 -> line 581
- *   +0x015c -> line 588
- *   +0x017c -> line 592
- *   +0x018c -> line 594
- *   +0x0194 -> line 601
- *   +0x0198 -> line 603
- *   +0x019c -> line 601
- *   +0x01a0 -> line 603
- *   +0x01a4 -> line 601
- *   +0x01b8 -> line 603
- *   +0x020c -> line 604
- *   +0x0218 -> line 608
- *   +0x021c -> line 610
- *   +0x0228 -> line 620
- *   +0x0238 -> line 621
- *   +0x0248 -> line 623
- *   +0x028c -> line 624
- *   +0x0290 -> line 627
- *   +0x02b4 -> line 629
- *   +0x02c0 -> line 630
- *   +0x02c8 -> line 629
- *   +0x02d8 -> line 630
- *   +0x02e8 -> line 639
- *   +0x0324 -> line 642
- *   +0x0330 -> line 649
- *   +0x0338 -> line 650
- *   +0x033c -> line 649
- *   +0x0358 -> line 650
- *   +0x0378 -> line 653
- *   +0x037c -> line 652
- *   +0x0380 -> line 653
- *   +0x039c -> line 654
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vUpdateFrameMatrix(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, tdstAChannel_* d_stChannelArray)
 {
     tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
@@ -1680,23 +1547,6 @@ void fn_vUpdateFrameMatrix(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tds
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 667–703 */
-/* addr: 0x0027eb90  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 667
- *   +0x000c -> line 672
- *   +0x0018 -> line 674
- *   +0x0028 -> line 677
- *   +0x003c -> line 678
- *   +0x0044 -> line 683
- *   +0x004c -> line 687
- *   +0x0050 -> line 698
- *   +0x0058 -> line 687
- *   +0x0060 -> line 698
- *   +0x00a0 -> line 703
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 MTH3D_tdstVector_* fn_p_stGetLinearSpeedVector(tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame)
 {
     tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
@@ -1715,25 +1565,6 @@ MTH3D_tdstVector_* fn_p_stGetLinearSpeedVector(tdstAnim3d_* _p_stAnim3d, unsigne
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 713–749 */
-/* addr: 0x0027eae0  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 713
- *   +0x0014 -> line 718
- *   +0x0028 -> line 719
- *   +0x0030 -> line 724
- *   +0x0038 -> line 728
- *   +0x003c -> line 738
- *   +0x0044 -> line 728
- *   +0x004c -> line 738
- *   +0x0070 -> line 739
- *   +0x0078 -> line 744
- *   +0x008c -> line 745
- *   +0x0098 -> line 747
- *   +0x009c -> line 749
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 MTH3D_tdstMatrix_* fn_p_stGetAngularSpeedMatrix(tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame, MTH3D_tdstMatrix_* p_stMatrix)
 {
     float a4_xQuatOri[4];
@@ -1753,59 +1584,6 @@ MTH3D_tdstMatrix_* fn_p_stGetAngularSpeedMatrix(tdstAnim3d_* _p_stAnim3d, unsign
     return p_stMatrix;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 762–820 */
-/* addr: 0x0027e820  size: 696 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 762
- *   +0x0004 -> line 773
- *   +0x0008 -> line 762
- *   +0x0024 -> line 773
- *   +0x0034 -> line 774
- *   +0x003c -> line 779
- *   +0x0044 -> line 780
- *   +0x0054 -> line 781
- *   +0x0058 -> line 780
- *   +0x005c -> line 781
- *   +0x0064 -> line 786
- *   +0x0068 -> line 785
- *   +0x0074 -> line 786
- *   +0x007c -> line 785
- *   +0x0080 -> line 786
- *   +0x0084 -> line 785
- *   +0x008c -> line 786
- *   +0x0090 -> line 785
- *   +0x0094 -> line 789
- *   +0x0104 -> line 791
- *   +0x011c -> line 793
- *   +0x0138 -> line 798
- *   +0x0154 -> line 800
- *   +0x0164 -> line 801
- *   +0x016c -> line 804
- *   +0x0190 -> line 807
- *   +0x01ac -> line 809
- *   +0x01b8 -> line 810
- *   +0x01c0 -> line 813
- *   +0x01e4 -> line 816
- *   +0x01e8 -> line 819
- *   +0x01ec -> line 816
- *   +0x01f8 -> line 819
- *   +0x01fc -> line 816
- *   +0x0214 -> line 817
- *   +0x021c -> line 816
- *   +0x0228 -> line 817
- *   +0x0230 -> line 816
- *   +0x0238 -> line 817
- *   +0x0250 -> line 818
- *   +0x0258 -> line 817
- *   +0x0264 -> line 818
- *   +0x0268 -> line 817
- *   +0x026c -> line 818
- *   +0x0270 -> line 817
- *   +0x0274 -> line 818
- *   +0x0298 -> line 820
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 MTH3D_tdstVector_* fn_p_stGetLinearSpeedVectorForInterAnim(tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame)
 {
     tdstA3dGENERAL_ForTransitions_* p_stCurrentA3dGENERAL;
@@ -1855,74 +1633,6 @@ MTH3D_tdstVector_* fn_p_stGetLinearSpeedVectorForInterAnim(tdstAnim3d_* _p_stAni
     return &g_stTempoVector;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 829–961 */
-/* addr: 0x0027e500  size: 792 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 829
- *   +0x001c -> line 844
- *   +0x0020 -> line 829
- *   +0x0028 -> line 844
- *   +0x0038 -> line 848
- *   +0x0050 -> line 853
- *   +0x0054 -> line 854
- *   +0x0058 -> line 858
- *   +0x0060 -> line 859
- *   +0x0070 -> line 864
- *   +0x0074 -> line 869
- *   +0x0078 -> line 864
- *   +0x007c -> line 859
- *   +0x0080 -> line 863
- *   +0x0084 -> line 864
- *   +0x0088 -> line 863
- *   +0x008c -> line 864
- *   +0x0094 -> line 863
- *   +0x0098 -> line 864
- *   +0x00a4 -> line 869
- *   +0x00a8 -> line 865
- *   +0x00ac -> line 869
- *   +0x00c0 -> line 872
- *   +0x00cc -> line 875
- *   +0x00d4 -> line 878
- *   +0x00dc -> line 884
- *   +0x00e8 -> line 887
- *   +0x00f4 -> line 889
- *   +0x010c -> line 890
- *   +0x0118 -> line 895
- *   +0x0134 -> line 898
- *   +0x013c -> line 901
- *   +0x0158 -> line 906
- *   +0x0164 -> line 908
- *   +0x0174 -> line 909
- *   +0x017c -> line 911
- *   +0x0180 -> line 912
- *   +0x0188 -> line 916
- *   +0x0190 -> line 918
- *   +0x019c -> line 919
- *   +0x01b4 -> line 921
- *   +0x01b8 -> line 925
- *   +0x01e4 -> line 930
- *   +0x01f8 -> line 934
- *   +0x0204 -> line 937
- *   +0x0234 -> line 939
- *   +0x023c -> line 941
- *   +0x024c -> line 943
- *   +0x026c -> line 945
- *   +0x028c -> line 947
- *   +0x0298 -> line 950
- *   +0x02a8 -> line 951
- *   +0x02b0 -> line 952
- *   +0x02c0 -> line 953
- *   +0x02c4 -> line 954
- *   +0x02c8 -> line 955
- *   +0x02cc -> line 956
- *   +0x02d0 -> line 960
- *   +0x02d4 -> line 958
- *   +0x02d8 -> line 959
- *   +0x02dc -> line 960
- *   +0x02f4 -> line 961
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame)
 {
     float a4_xQuatOri[4];
@@ -2016,76 +1726,6 @@ void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, tdstFrame3d_* _p_stFram
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 970–1145 */
-/* addr: 0x0027e110  size: 1000 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 970
- *   +0x004c -> line 988
- *   +0x005c -> line 992
- *   +0x0070 -> line 997
- *   +0x0078 -> line 1004
- *   +0x0080 -> line 1005
- *   +0x0090 -> line 1008
- *   +0x00a0 -> line 1013
- *   +0x00a4 -> line 1019
- *   +0x00a8 -> line 1013
- *   +0x00ac -> line 1014
- *   +0x00b0 -> line 1013
- *   +0x00b4 -> line 1012
- *   +0x00bc -> line 1013
- *   +0x00c0 -> line 1014
- *   +0x00c4 -> line 1013
- *   +0x00cc -> line 1014
- *   +0x00d0 -> line 1013
- *   +0x00d4 -> line 1012
- *   +0x00d8 -> line 1013
- *   +0x00dc -> line 1012
- *   +0x00e0 -> line 1013
- *   +0x00e8 -> line 1019
- *   +0x00f0 -> line 1036
- *   +0x0130 -> line 1047
- *   +0x0138 -> line 1054
- *   +0x0148 -> line 1047
- *   +0x0158 -> line 1054
- *   +0x0164 -> line 1047
- *   +0x0168 -> line 1054
- *   +0x017c -> line 1056
- *   +0x018c -> line 1058
- *   +0x0194 -> line 1065
- *   +0x01ac -> line 1067
- *   +0x01b8 -> line 1072
- *   +0x01c0 -> line 1087
- *   +0x01e8 -> line 1089
- *   +0x01f8 -> line 1091
- *   +0x0200 -> line 1098
- *   +0x0218 -> line 1100
- *   +0x0220 -> line 1105
- *   +0x0228 -> line 1112
- *   +0x0268 -> line 1114
- *   +0x0280 -> line 1116
- *   +0x029c -> line 1117
- *   +0x02a0 -> line 1122
- *   +0x02dc -> line 1125
- *   +0x02e8 -> line 1126
- *   +0x02f8 -> line 1127
- *   +0x02fc -> line 1131
- *   +0x0300 -> line 1127
- *   +0x0304 -> line 1131
- *   +0x0308 -> line 1128
- *   +0x030c -> line 1131
- *   +0x033c -> line 1138
- *   +0x0344 -> line 1139
- *   +0x0348 -> line 1138
- *   +0x0364 -> line 1139
- *   +0x0384 -> line 1140
- *   +0x0388 -> line 1144
- *   +0x038c -> line 1142
- *   +0x0390 -> line 1143
- *   +0x0394 -> line 1144
- *   +0x03ac -> line 1145
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vUpdateFrameMatrixForInterAnim(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, tdstAChannel_* d_stChannelArray)
 {
     tdstKeyFrame_ OldKeyFrame2;
@@ -2181,24 +1821,6 @@ void fn_vUpdateFrameMatrixForInterAnim(void* _p_stSuperObject, tdstFrame3d_* _p_
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1149–1168 */
-/* addr: 0x0027e070  size: 156 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1149
- *   +0x0004 -> line 1154
- *   +0x0008 -> line 1149
- *   +0x0018 -> line 1154
- *   +0x0028 -> line 1155
- *   +0x0030 -> line 1158
- *   +0x003c -> line 1160
- *   +0x005c -> line 1162
- *   +0x0064 -> line 1164
- *   +0x0070 -> line 1165
- *   +0x0084 -> line 1167
- *   +0x0088 -> line 1168
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstCouple_* fn_p_stGetHierarchy(tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame, unsigned int* p_ulNewNbCouples)
 {
     tdstOnlyFrame_* p_stCurrentOnlyFrame;
@@ -2214,100 +1836,6 @@ tdstCouple_* fn_p_stGetHierarchy(tdstAnim3d_* _p_stAnim3d, unsigned short _uwFra
     return NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1172–1306 */
-/* addr: 0x0027dd50  size: 800 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1172
- *   +0x0004 -> line 1188
- *   +0x0008 -> line 1172
- *   +0x0048 -> line 1188
- *   +0x0054 -> line 1195
- *   +0x005c -> line 1200
- *   +0x006c -> line 1203
- *   +0x0080 -> line 1206
- *   +0x0090 -> line 1207
- *   +0x0098 -> line 1214
- *   +0x00a0 -> line 1218
- *   +0x00a4 -> line 1230
- *   +0x00a8 -> line 1219
- *   +0x00ac -> line 1234
- *   +0x00b0 -> line 1235
- *   +0x00b4 -> line 1236
- *   +0x00c4 -> line 1219
- *   +0x00c8 -> line 1220
- *   +0x00d0 -> line 1221
- *   +0x00d4 -> line 1225
- *   +0x00d8 -> line 1230
- *   +0x00dc -> line 1228
- *   +0x00e0 -> line 1232
- *   +0x00e4 -> line 1234
- *   +0x00e8 -> line 1228
- *   +0x00ec -> line 1230
- *   +0x00f8 -> line 1228
- *   +0x00fc -> line 1230
- *   +0x0100 -> line 1232
- *   +0x0104 -> line 1234
- *   +0x0108 -> line 1228
- *   +0x010c -> line 1232
- *   +0x0110 -> line 1234
- *   +0x0114 -> line 1230
- *   +0x0118 -> line 1234
- *   +0x0120 -> line 1230
- *   +0x0124 -> line 1234
- *   +0x0128 -> line 1230
- *   +0x012c -> line 1234
- *   +0x0130 -> line 1236
- *   +0x013c -> line 1242
- *   +0x0140 -> line 1243
- *   +0x0144 -> line 1242
- *   +0x0148 -> line 1246
- *   +0x014c -> line 1242
- *   +0x0154 -> line 1243
- *   +0x0158 -> line 1242
- *   +0x015c -> line 1243
- *   +0x0160 -> line 1246
- *   +0x0164 -> line 1243
- *   +0x0168 -> line 1246
- *   +0x01b8 -> line 1251
- *   +0x01c0 -> line 1253
- *   +0x01c4 -> line 1255
- *   +0x01c8 -> line 1253
- *   +0x01cc -> line 1254
- *   +0x01d0 -> line 1260
- *   +0x01d4 -> line 1257
- *   +0x01dc -> line 1259
- *   +0x01e0 -> line 1254
- *   +0x01f8 -> line 1255
- *   +0x01fc -> line 1259
- *   +0x0200 -> line 1255
- *   +0x0204 -> line 1256
- *   +0x0208 -> line 1257
- *   +0x020c -> line 1260
- *   +0x0228 -> line 1264
- *   +0x022c -> line 1262
- *   +0x0230 -> line 1263
- *   +0x0234 -> line 1264
- *   +0x0258 -> line 1265
- *   +0x0260 -> line 1266
- *   +0x0268 -> line 1269
- *   +0x0288 -> line 1270
- *   +0x0294 -> line 1271
- *   +0x029c -> line 1275
- *   +0x02a0 -> line 1283
- *   +0x02ac -> line 1284
- *   +0x02b4 -> line 1286
- *   +0x02bc -> line 1287
- *   +0x02c8 -> line 1288
- *   +0x02cc -> line 1289
- *   +0x02d0 -> line 1291
- *   +0x02d4 -> line 1292
- *   +0x02dc -> line 1293
- *   +0x02e0 -> line 1295
- *   +0x02e8 -> line 1304
- *   +0x02ec -> line 1306
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstAnim3d_* fn_p_stCreateIntermediateAnimation(tdstAnim3d_* p_stPreviousAnim, tdstAnim3d_* p_stNextAnim, unsigned short uwPreviousFrame, unsigned short uwNextFrame, unsigned int ulNumberOfFramesForIntermAnim, float xNLParameter)
 {
     tdstAnim3d_* p_stNewAnim;
@@ -2397,18 +1925,6 @@ tdstAnim3d_* fn_p_stCreateIntermediateAnimation(tdstAnim3d_* p_stPreviousAnim, t
     return NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1310–1315 */
-/* addr: 0x0027dd00  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1310
- *   +0x000c -> line 1311
- *   +0x0018 -> line 1312
- *   +0x002c -> line 1313
- *   +0x0034 -> line 1314
- *   +0x0040 -> line 1315
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vDeleteIntermediateAnimation(tdstAnim3d_* p_stTempoAnim)
 {
     fn_vReleaseMergeA3dGeneral(p_stTempoAnim->uwNumOfA3dGENERAL);
@@ -2417,17 +1933,6 @@ void fn_vDeleteIntermediateAnimation(tdstAnim3d_* p_stTempoAnim)
     HMU_fn_vFree(&p_stTempoAnim, 1);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1319–1324 */
-/* addr: 0x0027dce0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1319
- *   +0x0008 -> line 1322
- *   +0x0010 -> line 1324
- *   +0x0014 -> line 1323
- *   +0x0018 -> line 1324
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned short fn_uwGetFrameInNextAnimForIntermAnim(tdstAnim3d_* p_stTempoAnim)
 {
     tdstA3dGENERAL_ForTransitions_* p_stA3dGENERAL;
@@ -2445,60 +1950,6 @@ inline int fn_lGetFrame(unsigned short uwFrame)
     return uwFrame;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1328–1514 */
-/* addr: 0x0027d970  size: 872 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1328
- *   +0x002c -> line 1362
- *   +0x003c -> line 1363
- *   +0x004c -> line 1367
- *   +0x0058 -> line 1368
- *   +0x0064 -> line 1367
- *   +0x0068 -> line 1370
- *   +0x0074 -> line 1368
- *   +0x0078 -> line 1370
- *   +0x0084 -> line 1372
- *   +0x0090 -> line 1383
- *   +0x00bc -> line 1385
- *   +0x00cc -> line 1387
- *   +0x00d4 -> line 1395
- *   +0x00ec -> line 1397
- *   +0x00f8 -> line 1402
- *   +0x0100 -> line 1410
- *   +0x0108 -> line 1414
- *   +0x010c -> line 1413
- *   +0x0114 -> line 1414
- *   +0x012c -> line 1417
- *   +0x0138 -> line 1418
- *   +0x0144 -> line 1420
- *   +0x0154 -> line 1418
- *   +0x0158 -> line 1420
- *   +0x0160 -> line 1422
- *   +0x016c -> line 1433
- *   +0x0198 -> line 1435
- *   +0x01a8 -> line 1437
- *   +0x01b0 -> line 1445
- *   +0x01c8 -> line 1447
- *   +0x01d0 -> line 1452
- *   +0x01d8 -> line 1460
- *   +0x01e0 -> line 1464
- *   +0x01e4 -> line 1463
- *   +0x01ec -> line 1464
- *   +0x0204 -> line 1467
- *   +0x020c -> line 1494
- *   +0x025c -> line 1497
- *   +0x0264 -> line 1499
- *   +0x0298 -> line 1502
- *   +0x02a0 -> line 1504
- *   +0x0318 -> line 1510
- *   +0x0320 -> line 1512
- *   +0x0324 -> line 1510
- *   +0x0328 -> line 1512
- *   +0x0344 -> line 1513
- *   +0x0348 -> line 1514
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_bTestSamePosition(tdstAnim3d_* p_stPreviousAnim, tdstAnim3d_* p_stNextAnim, unsigned short uwPreviousFrame, unsigned short uwNextFrame)
 {
     tdstA3dGENERAL_* p_stPreviousA3dGeneral;
@@ -2578,57 +2029,6 @@ int fn_bTestSamePosition(tdstAnim3d_* p_stPreviousAnim, tdstAnim3d_* p_stNextAni
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1521–1584 */
-/* addr: 0x0027d740  size: 552 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1521
- *   +0x0020 -> line 1531
- *   +0x0030 -> line 1537
- *   +0x0038 -> line 1535
- *   +0x003c -> line 1539
- *   +0x0040 -> line 1537
- *   +0x0044 -> line 1539
- *   +0x0048 -> line 1535
- *   +0x004c -> line 1539
- *   +0x0060 -> line 1537
- *   +0x0068 -> line 1535
- *   +0x006c -> line 1537
- *   +0x0070 -> line 1539
- *   +0x0074 -> line 1537
- *   +0x0078 -> line 1535
- *   +0x007c -> line 1537
- *   +0x0084 -> line 1539
- *   +0x008c -> line 1549
- *   +0x0094 -> line 1544
- *   +0x00a0 -> line 1548
- *   +0x00a4 -> line 1549
- *   +0x00a8 -> line 1544
- *   +0x00b0 -> line 1549
- *   +0x00b8 -> line 1551
- *   +0x00cc -> line 1556
- *   +0x00d8 -> line 1559
- *   +0x0118 -> line 1561
- *   +0x0120 -> line 1563
- *   +0x0130 -> line 1565
- *   +0x0150 -> line 1567
- *   +0x0170 -> line 1569
- *   +0x0178 -> line 1572
- *   +0x019c -> line 1573
- *   +0x01a4 -> line 1574
- *   +0x01b4 -> line 1575
- *   +0x01b8 -> line 1576
- *   +0x01bc -> line 1579
- *   +0x01c4 -> line 1580
- *   +0x01c8 -> line 1581
- *   +0x01cc -> line 1579
- *   +0x01d0 -> line 1581
- *   +0x01e8 -> line 1583
- *   +0x01ec -> line 1582
- *   +0x01f0 -> line 1583
- *   +0x020c -> line 1584
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame, unsigned char _ucAnimLevel)
 {
     tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
@@ -2676,128 +2076,6 @@ void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame,
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1592–1775 */
-/* addr: 0x0027cf30  size: 2056 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1592
- *   +0x004c -> line 1604
- *   +0x005c -> line 1608
- *   +0x0060 -> line 1609
- *   +0x0064 -> line 1608
- *   +0x0068 -> line 1609
- *   +0x0070 -> line 1604
- *   +0x0074 -> line 1609
- *   +0x0078 -> line 1608
- *   +0x007c -> line 1609
- *   +0x00b8 -> line 1613
- *   +0x00bc -> line 1609
- *   +0x00d4 -> line 1613
- *   +0x00dc -> line 1625
- *   +0x011c -> line 1633
- *   +0x0124 -> line 1640
- *   +0x0130 -> line 1633
- *   +0x0144 -> line 1640
- *   +0x0164 -> line 1644
- *   +0x0174 -> line 1646
- *   +0x017c -> line 1653
- *   +0x0180 -> line 1655
- *   +0x0184 -> line 1653
- *   +0x018c -> line 1655
- *   +0x0190 -> line 1653
- *   +0x01a0 -> line 1655
- *   +0x01f4 -> line 1656
- *   +0x0200 -> line 1660
- *   +0x0204 -> line 1662
- *   +0x0210 -> line 1672
- *   +0x0220 -> line 1673
- *   +0x0230 -> line 1675
- *   +0x0274 -> line 1676
- *   +0x0278 -> line 1679
- *   +0x029c -> line 1682
- *   +0x02a8 -> line 1683
- *   +0x02b0 -> line 1682
- *   +0x02c0 -> line 1683
- *   +0x02d0 -> line 1689
- *   +0x030c -> line 1691
- *   +0x031c -> line 1692
- *   +0x0320 -> line 1704
- *   +0x0358 -> line 1712
- *   +0x036c -> line 1714
- *   +0x0398 -> line 1717
- *   +0x03a4 -> line 1718
- *   +0x03ac -> line 1717
- *   +0x03c8 -> line 1718
- *   +0x03e4 -> line 1719
- *   +0x03ec -> line 1720
- *   +0x03f0 -> line 1721
- *   +0x03fc -> line 1722
- *   +0x0404 -> line 1721
- *   +0x0420 -> line 1722
- *   +0x043c -> line 1723
- *   +0x0444 -> line 1724
- *   +0x0448 -> line 1725
- *   +0x0454 -> line 1726
- *   +0x045c -> line 1725
- *   +0x0478 -> line 1726
- *   +0x0494 -> line 1727
- *   +0x049c -> line 1728
- *   +0x04a0 -> line 1729
- *   +0x04ac -> line 1730
- *   +0x04b4 -> line 1729
- *   +0x04d0 -> line 1730
- *   +0x04ec -> line 1731
- *   +0x04f4 -> line 1732
- *   +0x04f8 -> line 1733
- *   +0x04fc -> line 1734
- *   +0x0500 -> line 1733
- *   +0x051c -> line 1734
- *   +0x053c -> line 1737
- *   +0x0540 -> line 1738
- *   +0x054c -> line 1740
- *   +0x0588 -> line 1743
- *   +0x0594 -> line 1744
- *   +0x059c -> line 1743
- *   +0x05b8 -> line 1744
- *   +0x05d4 -> line 1745
- *   +0x05dc -> line 1746
- *   +0x05e0 -> line 1747
- *   +0x05ec -> line 1748
- *   +0x05f4 -> line 1747
- *   +0x0610 -> line 1748
- *   +0x062c -> line 1749
- *   +0x0634 -> line 1750
- *   +0x0638 -> line 1751
- *   +0x0644 -> line 1752
- *   +0x064c -> line 1751
- *   +0x0668 -> line 1752
- *   +0x0684 -> line 1753
- *   +0x068c -> line 1754
- *   +0x0690 -> line 1755
- *   +0x069c -> line 1756
- *   +0x06a4 -> line 1755
- *   +0x06c0 -> line 1756
- *   +0x06dc -> line 1757
- *   +0x06e4 -> line 1758
- *   +0x06e8 -> line 1759
- *   +0x06ec -> line 1760
- *   +0x06f0 -> line 1759
- *   +0x070c -> line 1760
- *   +0x072c -> line 1763
- *   +0x0730 -> line 1765
- *   +0x0738 -> line 1767
- *   +0x073c -> line 1768
- *   +0x0740 -> line 1767
- *   +0x075c -> line 1768
- *   +0x077c -> line 1769
- *   +0x0780 -> line 1770
- *   +0x07a4 -> line 1771
- *   +0x07a8 -> line 1774
- *   +0x07ac -> line 1773
- *   +0x07b0 -> line 1774
- *   +0x07cc -> line 1775
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, float _xFrame, tdstAChannel_* d_stChannelArray, unsigned char _ucAnimLevel, unsigned char bMergeWithMainAnim)
 {
     tdstChannel_* p_stCurrentChannel;
@@ -2923,85 +2201,6 @@ void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, tdstFrame3d_* _p_st
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1784–1952 */
-/* addr: 0x0027c770  size: 1976 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1784
- *   +0x0004 -> line 1791
- *   +0x0008 -> line 1784
- *   +0x0028 -> line 1791
- *   +0x0034 -> line 1792
- *   +0x004c -> line 1795
- *   +0x0068 -> line 1796
- *   +0x0080 -> line 1799
- *   +0x0094 -> line 1802
- *   +0x00a4 -> line 1808
- *   +0x00b4 -> line 1810
- *   +0x011c -> line 1814
- *   +0x0164 -> line 1818
- *   +0x0170 -> line 1819
- *   +0x0178 -> line 1822
- *   +0x01f4 -> line 1828
- *   +0x0204 -> line 1829
- *   +0x020c -> line 1833
- *   +0x021c -> line 1835
- *   +0x0230 -> line 1839
- *   +0x0238 -> line 1842
- *   +0x0254 -> line 1845
- *   +0x02bc -> line 1849
- *   +0x0304 -> line 1853
- *   +0x0310 -> line 1854
- *   +0x0318 -> line 1857
- *   +0x0394 -> line 1863
- *   +0x03a4 -> line 1864
- *   +0x03ac -> line 1868
- *   +0x03bc -> line 1870
- *   +0x03d0 -> line 1874
- *   +0x03d8 -> line 1878
- *   +0x03dc -> line 1881
- *   +0x03e0 -> line 1878
- *   +0x03e4 -> line 1879
- *   +0x03e8 -> line 1878
- *   +0x03ec -> line 1880
- *   +0x03f0 -> line 1881
- *   +0x03fc -> line 1878
- *   +0x0408 -> line 1879
- *   +0x0418 -> line 1881
- *   +0x041c -> line 1879
- *   +0x0428 -> line 1880
- *   +0x0444 -> line 1881
- *   +0x0498 -> line 1885
- *   +0x04e0 -> line 1889
- *   +0x04ec -> line 1890
- *   +0x04f4 -> line 1893
- *   +0x05d4 -> line 1903
- *   +0x05e4 -> line 1904
- *   +0x05ec -> line 1908
- *   +0x0600 -> line 1912
- *   +0x0610 -> line 1914
- *   +0x0624 -> line 1926
- *   +0x0628 -> line 1927
- *   +0x0630 -> line 1928
- *   +0x0634 -> line 1930
- *   +0x0638 -> line 1928
- *   +0x063c -> line 1930
- *   +0x0648 -> line 1932
- *   +0x064c -> line 1933
- *   +0x065c -> line 1935
- *   +0x0670 -> line 1936
- *   +0x0684 -> line 1937
- *   +0x0698 -> line 1939
- *   +0x069c -> line 1937
- *   +0x06a0 -> line 1939
- *   +0x06bc -> line 1940
- *   +0x06c4 -> line 1944
- *   +0x06ec -> line 1946
- *   +0x0754 -> line 1947
- *   +0x075c -> line 1950
- *   +0x0798 -> line 1952
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_v_MergePositions(tdstChannel_* p_stChannel, tdstAChannel_* p_stCurrentChannel, unsigned char bHierarchized)
 {
     float xRatio;
@@ -3095,43 +2294,6 @@ int fn_v_MergePositions(tdstChannel_* p_stChannel, tdstAChannel_* p_stCurrentCha
         MAT_fn_vSetTranslationVector(p_stCurrentChannel->hSupObject->hLocalMatrix, &stVector);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 1959–2018 */
-/* addr: 0x0027c5b0  size: 444 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1959
- *   +0x0004 -> line 1970
- *   +0x0008 -> line 1959
- *   +0x000c -> line 1970
- *   +0x0010 -> line 1959
- *   +0x0014 -> line 1970
- *   +0x0018 -> line 1959
- *   +0x001c -> line 1970
- *   +0x0020 -> line 1959
- *   +0x0028 -> line 1970
- *   +0x006c -> line 1973
- *   +0x0078 -> line 1975
- *   +0x0080 -> line 1976
- *   +0x0088 -> line 1980
- *   +0x0090 -> line 1986
- *   +0x0094 -> line 1980
- *   +0x0098 -> line 1986
- *   +0x00a0 -> line 1988
- *   +0x00a4 -> line 1986
- *   +0x00a8 -> line 1988
- *   +0x00ac -> line 1989
- *   +0x00b4 -> line 1988
- *   +0x00bc -> line 1989
- *   +0x00d8 -> line 1993
- *   +0x00e0 -> line 1997
- *   +0x0120 -> line 2009
- *   +0x0170 -> line 2012
- *   +0x0178 -> line 2017
- *   +0x017c -> line 2016
- *   +0x0180 -> line 2017
- *   +0x019c -> line 2018
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vComputeFinalFrameMatrix(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim3d_* _p_stAnim3d, float _xFrame)
 {
     unsigned short uwCnt1;
@@ -3171,32 +2333,6 @@ void fn_vComputeFinalFrameMatrix(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 2025–2099 */
-/* addr: 0x0027c440  size: 364 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2025
- *   +0x001c -> line 2045
- *   +0x0028 -> line 2052
- *   +0x0030 -> line 2053
- *   +0x0040 -> line 2056
- *   +0x0050 -> line 2061
- *   +0x0054 -> line 2067
- *   +0x0058 -> line 2061
- *   +0x0060 -> line 2060
- *   +0x0068 -> line 2061
- *   +0x0074 -> line 2060
- *   +0x0078 -> line 2061
- *   +0x0088 -> line 2067
- *   +0x0090 -> line 2072
- *   +0x00d0 -> line 2088
- *   +0x0120 -> line 2091
- *   +0x0128 -> line 2098
- *   +0x012c -> line 2096
- *   +0x0130 -> line 2098
- *   +0x014c -> line 2099
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vComputeFinalFrameMatrixForInterAnim(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim3d_* _p_stAnim3d)
 {
     unsigned char bHierarchized;
@@ -3250,23 +2386,6 @@ void fn_vComputeFinalFrameMatrixForInterAnim(HIE_tdstSuperObject_* p_stSuperObje
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_intn.c lines 45–58 */
-/* addr: 0x0027c260  size: 468 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 45
- *   +0x0018 -> line 47
- *   +0x0020 -> line 48
- *   +0x00ac -> line 49
- *   +0x00b8 -> line 50
- *   +0x0144 -> line 53
- *   +0x0150 -> line 55
- *   +0x0190 -> line 56
- *   +0x0194 -> line 55
- *   +0x01a4 -> line 56
- *   +0x01bc -> line 58
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_v_InitSinTab(void)
 {
     int slCnt;

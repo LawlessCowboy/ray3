@@ -139,8 +139,6 @@ void GAM_fn_vSetFixClippingCoordinates(int _lTop, int _lLeft, int _lBottom, int 
 void fn_vAskToDisplayVignette(void);
 void fn_vDisplayFix(unsigned char _ucIndex);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\PC\DspFix.c lines 56–101 */
-/* addr: 0x00282bb0  size: 492 bytes */
 void fn_vDisplayFix(unsigned char _ucIndex)
 {
     int bCanWrite;

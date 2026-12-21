@@ -1444,140 +1444,6 @@ inline void J_vAcquireSpriteVectors(GLI_tdstMaterial_* pMat, float sx, float sy)
     GLI_g_stYVect.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * sy;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 160–334 */
-/* addr: 0x002bc760  size: 1048 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 160
- *   +0x0028 -> line 164
- *   +0x002c -> line 170
- *   +0x0034 -> line 174
- *   +0x0040 -> line 175
- *   +0x0044 -> line 178
- *   +0x004c -> line 174
- *   +0x0050 -> line 178
- *   +0x006c -> line 179
- *   +0x0090 -> line 182
- *   +0x0104 -> line 184
- *   +0x0108 -> line 182
- *   +0x015c -> line 184
- *   +0x0164 -> line 186
- *   +0x016c -> line 188
- *   +0x0178 -> line 189
- *   +0x0180 -> line 196
- *   +0x0184 -> line 193
- *   +0x0188 -> line 194
- *   +0x018c -> line 196
- *   +0x0198 -> line 199
- *   +0x019c -> line 198
- *   +0x01a0 -> line 199
- *   +0x01a4 -> line 200
- *   +0x01a8 -> line 198
- *   +0x01b0 -> line 200
- *   +0x01bc -> line 202
- *   +0x01c4 -> line 205
- *   +0x01c8 -> line 206
- *   +0x01cc -> line 205
- *   +0x01dc -> line 206
- *   +0x01e8 -> line 250
- *   +0x01ec -> line 243
- *   +0x01f0 -> line 250
- *   +0x01f4 -> line 261
- *   +0x01f8 -> line 255
- *   +0x01fc -> line 261
- *   +0x0200 -> line 255
- *   +0x0204 -> line 261
- *   +0x0208 -> line 247
- *   +0x020c -> line 242
- *   +0x0210 -> line 247
- *   +0x0214 -> line 242
- *   +0x021c -> line 261
- *   +0x0220 -> line 242
- *   +0x0224 -> line 261
- *   +0x0228 -> line 243
- *   +0x022c -> line 261
- *   +0x0230 -> line 243
- *   +0x0234 -> line 261
- *   +0x0238 -> line 243
- *   +0x023c -> line 261
- *   +0x0240 -> line 248
- *   +0x0244 -> line 243
- *   +0x0248 -> line 248
- *   +0x024c -> line 244
- *   +0x0254 -> line 261
- *   +0x0258 -> line 245
- *   +0x025c -> line 261
- *   +0x0260 -> line 244
- *   +0x0268 -> line 245
- *   +0x026c -> line 249
- *   +0x0270 -> line 245
- *   +0x0274 -> line 249
- *   +0x0278 -> line 245
- *   +0x027c -> line 252
- *   +0x0284 -> line 253
- *   +0x028c -> line 254
- *   +0x0294 -> line 247
- *   +0x029c -> line 248
- *   +0x02a4 -> line 249
- *   +0x02ac -> line 252
- *   +0x02b4 -> line 253
- *   +0x02bc -> line 254
- *   +0x02c4 -> line 262
- *   +0x02c8 -> line 263
- *   +0x02cc -> line 264
- *   +0x02d0 -> line 265
- *   +0x02d4 -> line 266
- *   +0x02d8 -> line 267
- *   +0x02dc -> line 269
- *   +0x02e0 -> line 270
- *   +0x02e4 -> line 272
- *   +0x02e8 -> line 273
- *   +0x02ec -> line 280
- *   +0x02fc -> line 283
- *   +0x0300 -> line 282
- *   +0x0304 -> line 283
- *   +0x0310 -> line 285
- *   +0x0314 -> line 286
- *   +0x0318 -> line 287
- *   +0x031c -> line 290
- *   +0x0320 -> line 291
- *   +0x0324 -> line 292
- *   +0x0328 -> line 293
- *   +0x032c -> line 294
- *   +0x0330 -> line 295
- *   +0x0334 -> line 298
- *   +0x0338 -> line 299
- *   +0x033c -> line 302
- *   +0x0340 -> line 303
- *   +0x0344 -> line 304
- *   +0x0348 -> line 305
- *   +0x034c -> line 308
- *   +0x0350 -> line 309
- *   +0x0354 -> line 310
- *   +0x0358 -> line 311
- *   +0x035c -> line 312
- *   +0x0360 -> line 313
- *   +0x0364 -> line 316
- *   +0x0368 -> line 317
- *   +0x036c -> line 318
- *   +0x0370 -> line 319
- *   +0x0374 -> line 320
- *   +0x0378 -> line 321
- *   +0x037c -> line 325
- *   +0x0380 -> line 326
- *   +0x0384 -> line 327
- *   +0x0388 -> line 328
- *   +0x038c -> line 329
- *   +0x0390 -> line 330
- *   +0x03a0 -> line 332
- *   +0x03b8 -> line 333
- *   +0x03bc -> line 332
- *   +0x03c4 -> line 333
- *   +0x03c8 -> line 332
- *   +0x03ec -> line 333
- *   +0x03f4 -> line 334
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void J_DrawSpriteGenList(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pParticleList, unsigned int NbSprites)
 {
     unsigned int i;
@@ -1772,57 +1638,6 @@ inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float
      updated through byte accesses;
    - the draw mask is saved, forced to -0x409 and restored at the end. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 1855–1937 */
-/* addr: 0x002bcb80  size: 700 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1855
- *   +0x0024 -> line 1869
- *   +0x0068 -> line 1871
- *   +0x006c -> line 1874
- *   +0x0070 -> line 1871
- *   +0x0074 -> line 1879
- *   +0x007c -> line 1888
- *   +0x00c8 -> line 1902
- *   +0x00cc -> line 1897
- *   +0x00d0 -> line 1898
- *   +0x00d4 -> line 1892
- *   +0x00d8 -> line 1888
- *   +0x00dc -> line 1892
- *   +0x00e0 -> line 1888
- *   +0x00e4 -> line 1899
- *   +0x00e8 -> line 1894
- *   +0x00ec -> line 1902
- *   +0x00f0 -> line 1900
- *   +0x00f4 -> line 1899
- *   +0x00f8 -> line 1902
- *   +0x0100 -> line 1904
- *   +0x010c -> line 1905
- *   +0x0114 -> line 1908
- *   +0x0120 -> line 1909
- *   +0x0134 -> line 1908
- *   +0x0138 -> line 1909
- *   +0x0168 -> line 1908
- *   +0x016c -> line 1909
- *   +0x0170 -> line 1908
- *   +0x0174 -> line 1909
- *   +0x01ec -> line 1911
- *   +0x01f0 -> line 1909
- *   +0x0214 -> line 1911
- *   +0x021c -> line 1913
- *   +0x0238 -> line 1917
- *   +0x0244 -> line 1918
- *   +0x0254 -> line 1920
- *   +0x0260 -> line 1921
- *   +0x0270 -> line 1923
- *   +0x027c -> line 1924
- *   +0x028c -> line 1926
- *   +0x0294 -> line 1928
- *   +0x0298 -> line 1929
- *   +0x029c -> line 1930
- *   +0x02a0 -> line 1937
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float (*coordinates)[3], float (*uvs)[2], void* pVisualMaterial)
 {
     unsigned char zTst;
@@ -1884,33 +1699,11 @@ void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float
     g_bOneShotAnim = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 1562–1562 */
-/* addr: 0x002bce40  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1562
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vEnd2DSpritesWithUVs(void)
 {
     GLI_vEndNewSprite();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 684–699 */
-/* addr: 0x002bce50  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 684
- *   +0x0008 -> line 689
- *   +0x0010 -> line 691
- *   +0x001c -> line 693
- *   +0x0034 -> line 694
- *   +0x003c -> line 695
- *   +0x0040 -> line 696
- *   +0x0044 -> line 697
- *   +0x0048 -> line 699
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vEndWorldSprites(void)
 {
 
@@ -1950,89 +1743,6 @@ void GLI_vEndWorldSprites(void)
      +0x23c of DrawAllIndexedSprites (its fZero match is fragile), so the
      plain read is kept until that function is re-matched. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 184–272 */
-/* addr: 0x002bceb0  size: 872 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 184
- *   +0x0034 -> line 195
- *   +0x005c -> line 197
- *   +0x0064 -> line 206
- *   +0x0078 -> line 208
- *   +0x007c -> line 215
- *   +0x0080 -> line 216
- *   +0x0084 -> line 217
- *   +0x0088 -> line 218
- *   +0x008c -> line 219
- *   +0x0090 -> line 220
- *   +0x0094 -> line 208
- *   +0x0098 -> line 222
- *   +0x009c -> line 208
- *   +0x00a4 -> line 211
- *   +0x00a8 -> line 222
- *   +0x00ac -> line 215
- *   +0x00b0 -> line 211
- *   +0x00b4 -> line 222
- *   +0x00b8 -> line 216
- *   +0x00bc -> line 217
- *   +0x00c0 -> line 218
- *   +0x00c4 -> line 219
- *   +0x00c8 -> line 222
- *   +0x00d0 -> line 233
- *   +0x0138 -> line 236
- *   +0x0144 -> line 237
- *   +0x0150 -> line 243
- *   +0x0154 -> line 247
- *   +0x0158 -> line 243
- *   +0x015c -> line 247
- *   +0x0168 -> line 243
- *   +0x0178 -> line 247
- *   +0x017c -> line 243
- *   +0x0184 -> line 244
- *   +0x018c -> line 247
- *   +0x0190 -> line 244
- *   +0x01ac -> line 245
- *   +0x01b4 -> line 247
- *   +0x01b8 -> line 245
- *   +0x01d4 -> line 247
- *   +0x0218 -> line 267
- *   +0x021c -> line 247
- *   +0x0220 -> line 251
- *   +0x0224 -> line 247
- *   +0x0228 -> line 267
- *   +0x022c -> line 251
- *   +0x0230 -> line 247
- *   +0x0238 -> line 255
- *   +0x023c -> line 247
- *   +0x0240 -> line 252
- *   +0x0244 -> line 251
- *   +0x024c -> line 263
- *   +0x0250 -> line 252
- *   +0x0254 -> line 263
- *   +0x0258 -> line 252
- *   +0x0260 -> line 264
- *   +0x0264 -> line 253
- *   +0x0268 -> line 256
- *   +0x026c -> line 264
- *   +0x0270 -> line 253
- *   +0x027c -> line 265
- *   +0x0284 -> line 255
- *   +0x0288 -> line 259
- *   +0x028c -> line 255
- *   +0x0290 -> line 259
- *   +0x0294 -> line 256
- *   +0x0298 -> line 260
- *   +0x029c -> line 257
- *   +0x02a0 -> line 256
- *   +0x02a4 -> line 260
- *   +0x02a8 -> line 257
- *   +0x02ac -> line 261
- *   +0x02b0 -> line 257
- *   +0x02b4 -> line 261
- *   +0x02b8 -> line 267
- *   +0x0338 -> line 272
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* MatSp.h inline MAT_fn_vApplyOnVertex: the VU0 macro-mode instructions
    have no C form; the .set noreorder wrapper pins retail's schedule. */
 inline void MAT_fn_vApplyOnVertex_(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
@@ -2166,50 +1876,6 @@ extern void GLI_vClearSendMatStates(void);
    - each indexed sprite is drawn as two triangles sharing the 0-2 diagonal,
      with the quad's (0,0) (1,0) (1,1) (0,1) texture coordinates. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 106–176 */
-/* addr: 0x002bd220  size: 668 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 106
- *   +0x0014 -> line 130
- *   +0x0020 -> line 136
- *   +0x0028 -> line 137
- *   +0x0034 -> line 138
- *   +0x0040 -> line 139
- *   +0x0054 -> line 138
- *   +0x0058 -> line 139
- *   +0x0088 -> line 138
- *   +0x008c -> line 139
- *   +0x0090 -> line 138
- *   +0x0094 -> line 139
- *   +0x010c -> line 140
- *   +0x0110 -> line 139
- *   +0x0134 -> line 144
- *   +0x013c -> line 146
- *   +0x0148 -> line 150
- *   +0x0150 -> line 151
- *   +0x015c -> line 152
- *   +0x0164 -> line 155
- *   +0x0178 -> line 157
- *   +0x0180 -> line 158
- *   +0x019c -> line 159
- *   +0x01a8 -> line 160
- *   +0x01b8 -> line 161
- *   +0x01cc -> line 162
- *   +0x01dc -> line 163
- *   +0x01ec -> line 164
- *   +0x01fc -> line 166
- *   +0x0208 -> line 167
- *   +0x0218 -> line 168
- *   +0x0228 -> line 169
- *   +0x0238 -> line 170
- *   +0x024c -> line 171
- *   +0x025c -> line 172
- *   +0x0268 -> line 173
- *   +0x0280 -> line 174
- *   +0x0284 -> line 176
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DrawAllIndexedSprites(void)
 {
     unsigned char zTst;

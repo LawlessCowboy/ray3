@@ -1639,31 +1639,12 @@ unsigned char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex);
 void GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(unsigned char ucVpNum, unsigned int* a2_ulSize, unsigned int* a2_ulPos);
 unsigned char CAM_fn_bCineInfoGetIsDebugCamera(tdstInternalStructurCineinfo_* _hIntCineinfo);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameDisp.c lines 238–240 */
-/* addr: 0x0025ff00  size: 28 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 238
- *   +0x0010 -> line 239
- *   +0x0014 -> line 240
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 void fn_vSetCinemascopeRatio(unsigned int ulRatio)
 {
     if (ulRatio != 0 && ulRatio < 101)
         g_ulMinSize = ulRatio;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameDisp.c lines 244–247 */
-/* addr: 0x0025fee0  size: 28 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 244
- *   +0x000c -> line 246
- *   +0x0014 -> line 247
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_fn_vCheckIfDebugCamera(HIE_tdstSuperObject_** hCamera)
 {
     if (g_ucDebugCamera != 0)
@@ -1697,31 +1678,6 @@ inline void fn_vManageCinemascope(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameDisp.c lines 329–505 */
-/* addr: 0x0025fc70  size: 620 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 329
- *   +0x0018 -> line 331
- *   +0x0180 -> line 337
- *   +0x01a4 -> line 341
- *   +0x01b0 -> line 358
- *   +0x01b8 -> line 386
- *   +0x01c0 -> line 388
- *   +0x01c4 -> line 393
- *   +0x01cc -> line 394
- *   +0x01d0 -> line 463
- *   +0x01d8 -> line 466
- *   +0x01ec -> line 469
- *   +0x01f0 -> line 472
- *   +0x01fc -> line 474
- *   +0x0208 -> line 475
- *   +0x0218 -> line 476
- *   +0x0220 -> line 477
- *   +0x0240 -> line 480
- *   +0x0250 -> line 505
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* The debug-camera loop: retail rotates it jump-to-test (spelled with goto),
  * keeps the never-read counter i, and keeps an empty-looking arm (bnez to the
  * step over a padded join). A dead copy into a local after the 'goto step'
@@ -1772,30 +1728,6 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameDisp.c lines 561–815 */
-/* addr: 0x0025f850  size: 240 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 561
- *   +0x0004 -> line 568
- *   +0x0008 -> line 561
- *   +0x000c -> line 568
- *   +0x0010 -> line 561
- *   +0x001c -> line 568
- *   +0x0020 -> line 561
- *   +0x0024 -> line 568
- *   +0x0040 -> line 604
- *   +0x0048 -> line 606
- *   +0x0070 -> line 607
- *   +0x009c -> line 639
- *   +0x00a0 -> line 646
- *   +0x00ac -> line 647
- *   +0x00bc -> line 649
- *   +0x00c4 -> line 659
- *   +0x00d0 -> line 717
- *   +0x00d8 -> line 815
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
 {
     GLD_tdstViewportAttributes_* p_stVpt;
@@ -1817,16 +1749,6 @@ void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
     CAM_vDisplayInfo();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameDisp.c lines 64–68 */
-/* addr: 0x0025f780  size: 208 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 64
- *   +0x0020 -> line 66
- *   +0x00ac -> line 67
- *   +0x00c8 -> line 68
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vLastDesinitFamilyStructure(void)
 {
     tdstFamilyList_* param0;

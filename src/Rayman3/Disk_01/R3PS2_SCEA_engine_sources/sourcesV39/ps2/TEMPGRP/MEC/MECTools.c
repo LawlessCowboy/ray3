@@ -1213,38 +1213,6 @@ inline unsigned char MEC_fn_bHasIdentityCardOfType1(DNM_stDynamics* p_stDynamic)
     return (unsigned char)((((hIdCard = p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) != 0) && hIdCard && (DNM_fn_eIdentityCardGetType((void*)hIdCard) == 1)));
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 70–125 */
-/* addr: 0x00310ea0  size: 500 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 70
- *   +0x001c -> line 76
- *   +0x0050 -> line 78
- *   +0x0064 -> line 85
- *   +0x0068 -> line 80
- *   +0x0070 -> line 85
- *   +0x0084 -> line 87
- *   +0x009c -> line 89
- *   +0x00b0 -> line 91
- *   +0x00cc -> line 93
- *   +0x00e8 -> line 96
- *   +0x00f0 -> line 99
- *   +0x00fc -> line 101
- *   +0x0104 -> line 103
- *   +0x0114 -> line 105
- *   +0x012c -> line 106
- *   +0x013c -> line 108
- *   +0x014c -> line 109
- *   +0x0174 -> line 110
- *   +0x0184 -> line 111
- *   +0x018c -> line 113
- *   +0x0198 -> line 114
- *   +0x01a0 -> line 119
- *   +0x01b0 -> line 121
- *   +0x01d8 -> line 122
- *   +0x01dc -> line 125
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
@@ -1295,180 +1263,15 @@ int DNM_fn_eIdentityCardGetType(void* _hCurrent);
 void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, MAT_tdstTransformation_* hPreviousMatrix, MAT_tdstTransformation_* hInvPreviousMatrix, MAT_tdstTransformation_* hCurrentMatrix);
 float powf(float _xBase, float _xExponent);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 37–67 */
-/* addr: 0x003110a0  size: 184 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 37
- *   +0x0018 -> line 43
- *   +0x001c -> line 37
- *   +0x0024 -> line 45
- *   +0x0030 -> line 50
- *   +0x0040 -> line 54
- *   +0x004c -> line 55
- *   +0x0054 -> line 57
- *   +0x0058 -> line 59
- *   +0x0060 -> line 61
- *   +0x0074 -> line 62
- *   +0x0088 -> line 66
- *   +0x0098 -> line 67
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1489–1502 */
-/* addr: 0x00311160  size: 144 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1489
- *   +0x0004 -> line 1494
- *   +0x0008 -> line 1489
- *   +0x000c -> line 1500
- *   +0x0010 -> line 1499
- *   +0x0014 -> line 1495
- *   +0x0018 -> line 1499
- *   +0x0044 -> line 1500
- *   +0x005c -> line 1501
- *   +0x0060 -> line 1500
- *   +0x0064 -> line 1501
- *   +0x0068 -> line 1500
- *   +0x007c -> line 1501
- *   +0x0084 -> line 1502
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1467–1486 */
-/* addr: 0x003111f0  size: 200 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1480
- *   +0x0004 -> line 1467
- *   +0x0008 -> line 1479
- *   +0x000c -> line 1481
- *   +0x0010 -> line 1480
- *   +0x0014 -> line 1479
- *   +0x0030 -> line 1480
- *   +0x0034 -> line 1481
- *   +0x0038 -> line 1479
- *   +0x003c -> line 1481
- *   +0x0040 -> line 1480
- *   +0x0044 -> line 1481
- *   +0x0048 -> line 1480
- *   +0x004c -> line 1481
- *   +0x0074 -> line 1485
- *   +0x0078 -> line 1481
- *   +0x0080 -> line 1485
- *   +0x0084 -> line 1481
- *   +0x009c -> line 1485
- *   +0x00c0 -> line 1486
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1442–1463 */
-/* addr: 0x003112c0  size: 204 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1453
- *   +0x000c -> line 1442
- *   +0x0010 -> line 1453
- *   +0x0014 -> line 1458
- *   +0x0018 -> line 1453
- *   +0x001c -> line 1456
- *   +0x003c -> line 1457
- *   +0x0040 -> line 1458
- *   +0x0044 -> line 1456
- *   +0x0048 -> line 1458
- *   +0x0050 -> line 1457
- *   +0x0054 -> line 1458
- *   +0x0060 -> line 1457
- *   +0x0064 -> line 1458
- *   +0x00a0 -> line 1462
- *   +0x00c4 -> line 1463
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1378–1399 */
-/* addr: 0x00311390  size: 408 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1378
- *   +0x0050 -> line 1379
- *   +0x0070 -> line 1380
- *   +0x0088 -> line 1381
- *   +0x00a8 -> line 1382
- *   +0x00c4 -> line 1383
- *   +0x00e0 -> line 1385
- *   +0x00f8 -> line 1387
- *   +0x0114 -> line 1388
- *   +0x0128 -> line 1389
- *   +0x0140 -> line 1390
- *   +0x0160 -> line 1393
- *   +0x0174 -> line 1395
- *   +0x018c -> line 1398
- *   +0x0190 -> line 1399
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1363–1366 */
-/* addr: 0x00311530  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1363
- *   +0x0008 -> line 1365
- *   +0x0010 -> line 1366
- *   +0x0014 -> line 1365
- *   +0x0024 -> line 1366
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1335–1347 */
-/* addr: 0x00311560  size: 224 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1340
- *   +0x000c -> line 1335
- *   +0x0010 -> line 1340
- *   +0x0024 -> line 1341
- *   +0x0028 -> line 1340
- *   +0x002c -> line 1341
- *   +0x0090 -> line 1344
- *   +0x00c0 -> line 1346
- *   +0x00d8 -> line 1347
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1329–1332 */
-/* addr: 0x00311640  size: 104 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1329
- *   +0x0004 -> line 1330
- *   +0x0008 -> line 1329
- *   +0x000c -> line 1330
- *   +0x0028 -> line 1331
- *   +0x0060 -> line 1332
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1321–1321 */
-/* addr: 0x003116b0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1321
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1283–1289 */
-/* addr: 0x003116c0  size: 56 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1283
- *   +0x0008 -> line 1285
- *   +0x000c -> line 1286
- *   +0x001c -> line 1287
- *   +0x002c -> line 1288
- *   +0x0030 -> line 1289
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 /* abs.s has no C form under MWCC; only that instruction is asm. */
 inline float MTH_xAbs(float xValue)
@@ -1497,63 +1300,7 @@ inline float MTH_xSqr3(float _x, float _y, float _z) { float _r; asm { mula.s _x
 
 inline unsigned char MEC_fn_bIn(float x, float b) { unsigned char r; if (x > -b && x < b) r = 1; else r = 0; return r; }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1263–1269 */
-/* addr: 0x00311700  size: 200 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1263
- *   +0x0010 -> line 1266
- *   +0x0014 -> line 1267
- *   +0x0018 -> line 1266
- *   +0x0020 -> line 1265
- *   +0x0024 -> line 1266
- *   +0x00ac -> line 1267
- *   +0x00b0 -> line 1268
- *   +0x00c0 -> line 1269
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1188–1234 */
-/* addr: 0x003117d0  size: 488 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1189
- *   +0x0004 -> line 1193
- *   +0x0008 -> line 1189
- *   +0x000c -> line 1188
- *   +0x0010 -> line 1189
- *   +0x0014 -> line 1193
- *   +0x0020 -> line 1195
- *   +0x0024 -> line 1196
- *   +0x005c -> line 1198
- *   +0x0070 -> line 1200
- *   +0x0074 -> line 1201
- *   +0x0078 -> line 1204
- *   +0x0088 -> line 1209
- *   +0x00b4 -> line 1211
- *   +0x00c4 -> line 1216
- *   +0x00c8 -> line 1231
- *   +0x00cc -> line 1216
- *   +0x00d0 -> line 1221
- *   +0x00dc -> line 1213
- *   +0x00e0 -> line 1214
- *   +0x00f4 -> line 1216
- *   +0x014c -> line 1218
- *   +0x0154 -> line 1220
- *   +0x016c -> line 1221
- *   +0x0170 -> line 1220
- *   +0x0174 -> line 1221
- *   +0x017c -> line 1220
- *   +0x0184 -> line 1221
- *   +0x01a0 -> line 1223
- *   +0x01a8 -> line 1226
- *   +0x01bc -> line 1229
- *   +0x01c8 -> line 1231
- *   +0x01cc -> line 1232
- *   +0x01d0 -> line 1233
- *   +0x01e0 -> line 1234
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline unsigned char MEC_fn_bIsEntity7or8(short xEntity)
 {
     int bResult = 1;
@@ -1578,54 +1325,7 @@ inline unsigned char MEC_fn_bMaterialHasType4(GMT_tdstGameMaterial_* hMaterial)
     return (hCollideMaterial != GMT_C_InvalidCollideMaterial) && ((hCollideMaterial->xIdentifier & 0x10) == 0x10);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1167–1180 */
-/* addr: 0x003119c0  size: 160 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1167
- *   +0x0010 -> line 1176
- *   +0x0014 -> line 1169
- *   +0x0018 -> line 1171
- *   +0x002c -> line 1173
- *   +0x0050 -> line 1175
- *   +0x0084 -> line 1176
- *   +0x0088 -> line 1179
- *   +0x0098 -> line 1180
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1105–1156 */
-/* addr: 0x00311a60  size: 1164 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1105
- *   +0x0018 -> line 1109
- *   +0x001c -> line 1105
- *   +0x0030 -> line 1109
- *   +0x003c -> line 1111
- *   +0x0040 -> line 1113
- *   +0x00cc -> line 1117
- *   +0x00e0 -> line 1118
- *   +0x0120 -> line 1120
- *   +0x01bc -> line 1121
- *   +0x0238 -> line 1123
- *   +0x0248 -> line 1124
- *   +0x0274 -> line 1126
- *   +0x0294 -> line 1127
- *   +0x02a0 -> line 1128
- *   +0x02bc -> line 1130
- *   +0x02d8 -> line 1131
- *   +0x02e0 -> line 1134
- *   +0x0320 -> line 1138
- *   +0x0350 -> line 1139
- *   +0x037c -> line 1140
- *   +0x03e0 -> line 1141
- *   +0x03f8 -> line 1143
- *   +0x0450 -> line 1150
- *   +0x0458 -> line 1155
- *   +0x0468 -> line 1156
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char GAM_fn_bIsMovedOne(HIE_tdstSuperObject_* hSupObj, MTH3D_tdstVector_* p_stMove);
 
 inline unsigned char MEC_fn_bMaterialsHaveType(DNM_stMecObstacle* p_stObstacle, unsigned short uwType)
@@ -1636,126 +1336,10 @@ inline unsigned char MEC_fn_bMaterialsHaveType(DNM_stMecObstacle* p_stObstacle, 
     return bResult;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1061–1099 */
-/* addr: 0x00311ef0  size: 440 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1061
- *   +0x0020 -> line 1065
- *   +0x0024 -> line 1061
- *   +0x0038 -> line 1065
- *   +0x0044 -> line 1067
- *   +0x0048 -> line 1069
- *   +0x005c -> line 1075
- *   +0x0064 -> line 1077
- *   +0x0088 -> line 1079
- *   +0x00f0 -> line 1081
- *   +0x0110 -> line 1083
- *   +0x0118 -> line 1086
- *   +0x0138 -> line 1087
- *   +0x0140 -> line 1090
- *   +0x0158 -> line 1092
- *   +0x0178 -> line 1093
- *   +0x017c -> line 1097
- *   +0x0180 -> line 1098
- *   +0x0190 -> line 1099
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVector);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 1030–1058 */
-/* addr: 0x003120b0  size: 408 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1030
- *   +0x0004 -> line 1032
- *   +0x0014 -> line 1041
- *   +0x0018 -> line 1039
- *   +0x001c -> line 1041
- *   +0x0020 -> line 1054
- *   +0x0024 -> line 1034
- *   +0x0028 -> line 1036
- *   +0x003c -> line 1039
- *   +0x00a0 -> line 1041
- *   +0x00b8 -> line 1043
- *   +0x00c8 -> line 1045
- *   +0x00d0 -> line 1046
- *   +0x00fc -> line 1049
- *   +0x0108 -> line 1050
- *   +0x0148 -> line 1052
- *   +0x0168 -> line 1053
- *   +0x0178 -> line 1054
- *   +0x017c -> line 1056
- *   +0x0180 -> line 1057
- *   +0x0190 -> line 1058
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 988–1022 */
-/* addr: 0x00312250  size: 440 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 988
- *   +0x0010 -> line 1016
- *   +0x0014 -> line 1017
- *   +0x0018 -> line 1016
- *   +0x001c -> line 997
- *   +0x0020 -> line 1016
- *   +0x0024 -> line 990
- *   +0x0028 -> line 992
- *   +0x003c -> line 994
- *   +0x0080 -> line 996
- *   +0x00a0 -> line 997
- *   +0x00b0 -> line 999
- *   +0x00b8 -> line 1001
- *   +0x00c0 -> line 999
- *   +0x00d0 -> line 1001
- *   +0x00d8 -> line 999
- *   +0x00dc -> line 1001
- *   +0x00e4 -> line 999
- *   +0x00e8 -> line 1001
- *   +0x00ec -> line 999
- *   +0x00f0 -> line 1001
- *   +0x00fc -> line 1003
- *   +0x0108 -> line 1005
- *   +0x0118 -> line 1007
- *   +0x0120 -> line 1009
- *   +0x0128 -> line 1010
- *   +0x0144 -> line 1012
- *   +0x014c -> line 1014
- *   +0x0164 -> line 1015
- *   +0x0168 -> line 1014
- *   +0x0170 -> line 1015
- *   +0x0178 -> line 1014
- *   +0x017c -> line 1015
- *   +0x0188 -> line 1016
- *   +0x0198 -> line 1017
- *   +0x019c -> line 1020
- *   +0x01a0 -> line 1021
- *   +0x01b0 -> line 1022
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 897–921 */
-/* addr: 0x00312410  size: 184 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 902
- *   +0x0004 -> line 897
- *   +0x0008 -> line 902
- *   +0x0028 -> line 905
- *   +0x0040 -> line 907
- *   +0x0044 -> line 908
- *   +0x0048 -> line 909
- *   +0x004c -> line 911
- *   +0x0054 -> line 913
- *   +0x0058 -> line 917
- *   +0x0098 -> line 918
- *   +0x00a8 -> line 921
- *   +0x00ac -> line 920
- *   +0x00b0 -> line 921
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 /* Truncation through the engine's $f30 conversion: retail keeps the integer
  * in $f30 and converts it straight back ("cvt.w.s $f30, x; mfc1 r, $f30;
@@ -1773,59 +1357,9 @@ inline float MTH_M_xTruncate(float _xValue)
     return _xResult;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 888–892 */
-/* addr: 0x003124d0  size: 104 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 888
- *   +0x0008 -> line 889
- *   +0x0024 -> line 890
- *   +0x0040 -> line 891
- *   +0x005c -> line 892
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 849–868 */
-/* addr: 0x00312540  size: 508 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 860
- *   +0x0004 -> line 849
- *   +0x0008 -> line 860
- *   +0x000c -> line 861
- *   +0x0014 -> line 860
- *   +0x001c -> line 855
- *   +0x0020 -> line 861
- *   +0x0024 -> line 858
- *   +0x0028 -> line 860
- *   +0x0050 -> line 861
- *   +0x0140 -> line 862
- *   +0x014c -> line 864
- *   +0x0170 -> line 867
- *   +0x0174 -> line 865
- *   +0x0198 -> line 867
- *   +0x01f4 -> line 868
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 843–846 */
-/* addr: 0x00312740  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 843
- *   +0x0010 -> line 844
- *   +0x0020 -> line 845
- *   +0x002c -> line 846
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 784–784 */
-/* addr: 0x00312780  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 784
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 /* Engine float-to-int macro: retail converts through f30. */
 
@@ -1840,250 +1374,15 @@ inline int MTH_M_xRealToLong(float _xValue)
     return _lResult;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 759–780 */
-/* addr: 0x00312790  size: 300 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 759
- *   +0x0004 -> line 765
- *   +0x0008 -> line 759
- *   +0x000c -> line 764
- *   +0x0010 -> line 770
- *   +0x0014 -> line 768
- *   +0x0018 -> line 770
- *   +0x0020 -> line 771
- *   +0x002c -> line 772
- *   +0x0038 -> line 774
- *   +0x003c -> line 775
- *   +0x0040 -> line 778
- *   +0x0044 -> line 774
- *   +0x0048 -> line 775
- *   +0x004c -> line 774
- *   +0x0050 -> line 775
- *   +0x0054 -> line 776
- *   +0x005c -> line 778
- *   +0x00a4 -> line 779
- *   +0x00a8 -> line 778
- *   +0x00c0 -> line 779
- *   +0x0120 -> line 780
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 void MAT_fn_vNormalize(MAT_tdstTransformation_* _hTransform);
 void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 750–755 */
-/* addr: 0x003128c0  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 750
- *   +0x0018 -> line 752
- *   +0x0020 -> line 754
- *   +0x002c -> line 755
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 731–745 */
-/* addr: 0x00312900  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 735
- *   +0x0008 -> line 731
- *   +0x000c -> line 735
- *   +0x001c -> line 739
- *   +0x004c -> line 740
- *   +0x007c -> line 744
- *   +0x00a8 -> line 745
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 703–718 */
-/* addr: 0x003129b0  size: 128 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 715
- *   +0x0004 -> line 703
- *   +0x0008 -> line 715
- *   +0x003c -> line 716
- *   +0x0060 -> line 717
- *   +0x0078 -> line 718
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 648–692 */
-/* addr: 0x00312a30  size: 512 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 655
- *   +0x0004 -> line 648
- *   +0x0008 -> line 649
- *   +0x000c -> line 655
- *   +0x0030 -> line 656
- *   +0x0038 -> line 658
- *   +0x0044 -> line 680
- *   +0x0054 -> line 660
- *   +0x0058 -> line 662
- *   +0x006c -> line 664
- *   +0x0074 -> line 665
- *   +0x0080 -> line 667
- *   +0x00c8 -> line 670
- *   +0x00d0 -> line 669
- *   +0x00e0 -> line 670
- *   +0x00e4 -> line 669
- *   +0x00e8 -> line 670
- *   +0x0118 -> line 672
- *   +0x0138 -> line 673
- *   +0x0148 -> line 676
- *   +0x0150 -> line 677
- *   +0x016c -> line 679
- *   +0x018c -> line 680
- *   +0x01d0 -> line 682
- *   +0x01e0 -> line 684
- *   +0x01e4 -> line 685
- *   +0x01e8 -> line 690
- *   +0x01f8 -> line 692
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 568–640 */
-/* addr: 0x00312c30  size: 500 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 578
- *   +0x0004 -> line 582
- *   +0x0008 -> line 569
- *   +0x000c -> line 568
- *   +0x0010 -> line 578
- *   +0x0014 -> line 582
- *   +0x0020 -> line 619
- *   +0x0024 -> line 601
- *   +0x0028 -> line 619
- *   +0x002c -> line 613
- *   +0x0030 -> line 594
- *   +0x0034 -> line 605
- *   +0x0040 -> line 613
- *   +0x0044 -> line 601
- *   +0x004c -> line 584
- *   +0x0050 -> line 586
- *   +0x0064 -> line 588
- *   +0x008c -> line 590
- *   +0x0094 -> line 594
- *   +0x00d0 -> line 595
- *   +0x00d8 -> line 596
- *   +0x00e0 -> line 597
- *   +0x00e8 -> line 600
- *   +0x00f4 -> line 601
- *   +0x0104 -> line 603
- *   +0x0124 -> line 605
- *   +0x0134 -> line 607
- *   +0x0144 -> line 608
- *   +0x0148 -> line 609
- *   +0x015c -> line 613
- *   +0x0184 -> line 615
- *   +0x019c -> line 617
- *   +0x01ac -> line 619
- *   +0x01b8 -> line 620
- *   +0x01c8 -> line 622
- *   +0x01cc -> line 624
- *   +0x01d0 -> line 623
- *   +0x01d4 -> line 636
- *   +0x01d8 -> line 637
- *   +0x01e8 -> line 639
- *   +0x01ec -> line 640
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 401–561 */
-/* addr: 0x00312e30  size: 1696 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 401
- *   +0x0010 -> line 404
- *   +0x0014 -> line 401
- *   +0x0038 -> line 409
- *   +0x003c -> line 402
- *   +0x0040 -> line 409
- *   +0x0044 -> line 410
- *   +0x004c -> line 411
- *   +0x0054 -> line 414
- *   +0x00ac -> line 419
- *   +0x00b0 -> line 420
- *   +0x00b8 -> line 428
- *   +0x00d0 -> line 432
- *   +0x00dc -> line 434
- *   +0x00e0 -> line 436
- *   +0x0104 -> line 440
- *   +0x0110 -> line 442
- *   +0x0128 -> line 446
- *   +0x012c -> line 447
- *   +0x0130 -> line 448
- *   +0x0140 -> line 452
- *   +0x0150 -> line 454
- *   +0x015c -> line 455
- *   +0x0168 -> line 456
- *   +0x0184 -> line 457
- *   +0x0190 -> line 458
- *   +0x0198 -> line 462
- *   +0x01a4 -> line 464
- *   +0x01a8 -> line 465
- *   +0x0228 -> line 470
- *   +0x0230 -> line 471
- *   +0x0240 -> line 476
- *   +0x0254 -> line 478
- *   +0x0268 -> line 479
- *   +0x0278 -> line 481
- *   +0x0290 -> line 482
- *   +0x02f8 -> line 486
- *   +0x0310 -> line 488
- *   +0x0330 -> line 491
- *   +0x0334 -> line 490
- *   +0x0338 -> line 491
- *   +0x033c -> line 490
- *   +0x0354 -> line 491
- *   +0x03e0 -> line 497
- *   +0x03f0 -> line 499
- *   +0x0400 -> line 501
- *   +0x0404 -> line 499
- *   +0x042c -> line 501
- *   +0x0458 -> line 503
- *   +0x045c -> line 504
- *   +0x0464 -> line 503
- *   +0x0478 -> line 504
- *   +0x047c -> line 506
- *   +0x04ac -> line 508
- *   +0x04ec -> line 511
- *   +0x04f0 -> line 512
- *   +0x04f8 -> line 516
- *   +0x0534 -> line 519
- *   +0x0538 -> line 520
- *   +0x0540 -> line 524
- *   +0x0548 -> line 525
- *   +0x054c -> line 526
- *   +0x0554 -> line 533
- *   +0x0558 -> line 534
- *   +0x0570 -> line 535
- *   +0x0578 -> line 537
- *   +0x057c -> line 538
- *   +0x0590 -> line 540
- *   +0x05a4 -> line 541
- *   +0x05a8 -> line 542
- *   +0x05ac -> line 541
- *   +0x05c4 -> line 542
- *   +0x05e4 -> line 544
- *   +0x05f4 -> line 545
- *   +0x05fc -> line 546
- *   +0x0600 -> line 547
- *   +0x0618 -> line 548
- *   +0x0620 -> line 554
- *   +0x0628 -> line 555
- *   +0x0634 -> line 556
- *   +0x0648 -> line 557
- *   +0x0654 -> line 558
- *   +0x0658 -> line 559
- *   +0x0670 -> line 560
- *   +0x0674 -> line 561
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int printf(const char* _format, ...);
 unsigned short GMT_fn_hGetCollideMaterialIdentifier(GMT_tdstCollideMaterial_* _hCollideMaterial);
 int COL_fn_iNbCollidedEdges(void);
@@ -2091,180 +1390,14 @@ void COL_fn_vGetCollidedEgde(int Ind, MTH3D_tdstVector_* _pV1, MTH3D_tdstVector_
 unsigned char fn_bIsOneEdgeInCommon(int i1, int i2);
 unsigned char fn_bIsTheSameCollidedEdge(int i, MTH3D_tdstVector_* pV1, MTH3D_tdstVector_* pV2, int* Ind);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 367–382 */
-/* addr: 0x003134d0  size: 512 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 367
- *   +0x0008 -> line 372
- *   +0x000c -> line 367
- *   +0x0010 -> line 372
- *   +0x0020 -> line 373
- *   +0x0034 -> line 374
- *   +0x01e0 -> line 379
- *   +0x01ec -> line 381
- *   +0x01f0 -> line 382
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 354–364 */
-/* addr: 0x003136d0  size: 472 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 354
- *   +0x0018 -> line 357
- *   +0x0024 -> line 358
- *   +0x01b4 -> line 361
- *   +0x01c0 -> line 363
- *   +0x01c4 -> line 364
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 300–341 */
-/* addr: 0x003138b0  size: 472 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 300
- *   +0x0008 -> line 302
- *   +0x000c -> line 303
- *   +0x0018 -> line 307
- *   +0x002c -> line 309
- *   +0x008c -> line 315
- *   +0x0094 -> line 317
- *   +0x00b0 -> line 321
- *   +0x00f8 -> line 324
- *   +0x010c -> line 336
- *   +0x0110 -> line 337
- *   +0x0114 -> line 326
- *   +0x0118 -> line 328
- *   +0x012c -> line 331
- *   +0x0170 -> line 333
- *   +0x0188 -> line 334
- *   +0x018c -> line 333
- *   +0x0190 -> line 334
- *   +0x0198 -> line 333
- *   +0x01a0 -> line 334
- *   +0x01ac -> line 336
- *   +0x01bc -> line 337
- *   +0x01c0 -> line 340
- *   +0x01d0 -> line 341
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 248–288 */
-/* addr: 0x00313a90  size: 496 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 251
- *   +0x0004 -> line 248
- *   +0x0008 -> line 251
- *   +0x0014 -> line 273
- *   +0x0018 -> line 282
- *   +0x001c -> line 273
- *   +0x0020 -> line 259
- *   +0x0024 -> line 273
- *   +0x0028 -> line 253
- *   +0x002c -> line 255
- *   +0x0040 -> line 257
- *   +0x0088 -> line 259
- *   +0x0090 -> line 261
- *   +0x00a8 -> line 263
- *   +0x00b4 -> line 270
- *   +0x00b8 -> line 265
- *   +0x00c0 -> line 268
- *   +0x00d4 -> line 270
- *   +0x0130 -> line 272
- *   +0x0134 -> line 273
- *   +0x0138 -> line 272
- *   +0x0154 -> line 273
- *   +0x01b4 -> line 275
- *   +0x01b8 -> line 279
- *   +0x01c8 -> line 281
- *   +0x01d0 -> line 282
- *   +0x01d4 -> line 286
- *   +0x01d8 -> line 287
- *   +0x01e8 -> line 288
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 213–239 */
-/* addr: 0x00313c80  size: 440 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 219
- *   +0x0004 -> line 213
- *   +0x0008 -> line 219
- *   +0x0014 -> line 225
- *   +0x0018 -> line 230
- *   +0x0020 -> line 231
- *   +0x0024 -> line 225
- *   +0x0028 -> line 231
- *   +0x002c -> line 221
- *   +0x0030 -> line 222
- *   +0x0044 -> line 224
- *   +0x0048 -> line 225
- *   +0x0058 -> line 227
- *   +0x005c -> line 230
- *   +0x00d8 -> line 231
- *   +0x0108 -> line 232
- *   +0x0138 -> line 233
- *   +0x014c -> line 234
- *   +0x0158 -> line 235
- *   +0x0168 -> line 236
- *   +0x019c -> line 237
- *   +0x01a0 -> line 238
- *   +0x01b0 -> line 239
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 201–209 */
-/* addr: 0x00313e40  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 201
- *   +0x0014 -> line 206
- *   +0x001c -> line 203
- *   +0x0020 -> line 206
- *   +0x0038 -> line 209
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 186–194 */
-/* addr: 0x00313e80  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 186
- *   +0x0014 -> line 191
- *   +0x001c -> line 188
- *   +0x0020 -> line 191
- *   +0x0038 -> line 194
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 172–178 */
-/* addr: 0x00313ec0  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0004 -> line 172
- *   +0x000c -> line 177
- *   +0x0018 -> line 178
- *   +0x001c -> line 177
- *   +0x0024 -> line 178
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 152–159 */
-/* addr: 0x00313ef0  size: 112 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 152
- *   +0x0008 -> line 155
- *   +0x000c -> line 156
- *   +0x001c -> line 157
- *   +0x0050 -> line 158
- *   +0x0064 -> line 159
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline HIE_tdstSuperObject_* MEC_fn_hFA(HIE_tdstSuperObject_* h)
 {
     if (h->ulTypeOfLinkedObject != 2)
@@ -2277,26 +1410,7 @@ inline HIE_tdstSuperObject_* MEC_fn_hFA(HIE_tdstSuperObject_* h)
     return h;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 84–87 */
-/* addr: 0x00313f60  size: 40 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 84
- *   +0x0004 -> line 85
- *   +0x0008 -> line 84
- *   +0x000c -> line 85
- *   +0x0020 -> line 87
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECTools.c lines 60–62 */
-/* addr: 0x00313f90  size: 36 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 60
- *   +0x001c -> line 62
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 int MEC_fn_bGroundNormal(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stNormal)
 {

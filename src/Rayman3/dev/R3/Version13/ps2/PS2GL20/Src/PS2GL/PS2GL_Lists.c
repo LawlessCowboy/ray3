@@ -3308,28 +3308,6 @@ inline float PS2gl_xSqrt(float x)
     return r;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 30–53 */
-/* addr: 0x00154b90  size: 132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 31
- *   +0x0004 -> line 30
- *   +0x0008 -> line 31
- *   +0x000c -> line 30
- *   +0x0010 -> line 38
- *   +0x0014 -> line 40
- *   +0x0020 -> line 41
- *   +0x0028 -> line 42
- *   +0x0038 -> line 44
- *   +0x0040 -> line 46
- *   +0x0048 -> line 47
- *   +0x0060 -> line 48
- *   +0x006c -> line 49
- *   +0x0070 -> line 50
- *   +0x0078 -> line 52
- *   +0x007c -> line 53
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 tagListData** PS2glSearchList(unsigned int list)
 {
@@ -3355,36 +3333,6 @@ tagListData** PS2glSearchList(unsigned int list)
     return NULL;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 56–98 */
-/* addr: 0x00154aa0  size: 232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 56
- *   +0x0014 -> line 61
- *   +0x0024 -> line 62
- *   +0x0034 -> line 64
- *   +0x003c -> line 70
- *   +0x0040 -> line 68
- *   +0x0044 -> line 72
- *   +0x0050 -> line 76
- *   +0x0054 -> line 77
- *   +0x005c -> line 79
- *   +0x006c -> line 80
- *   +0x0070 -> line 83
- *   +0x0084 -> line 84
- *   +0x0088 -> line 87
- *   +0x008c -> line 85
- *   +0x0090 -> line 83
- *   +0x0094 -> line 86
- *   +0x0098 -> line 87
- *   +0x00a4 -> line 89
- *   +0x00b4 -> line 90
- *   +0x00b8 -> line 91
- *   +0x00bc -> line 93
- *   +0x00cc -> line 95
- *   +0x00d4 -> line 98
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tagListData** PS2glAddLists(unsigned int list, int range)
 {
     tagListNode* pNode;
@@ -3419,30 +3367,6 @@ tagListData** PS2glAddLists(unsigned int list, int range)
     return (tagListData**)pNode->apData;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 101–175 */
-/* addr: 0x001549f0  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 101
- *   +0x0014 -> line 106
- *   +0x001c -> line 123
- *   +0x0020 -> line 128
- *   +0x0028 -> line 135
- *   +0x0034 -> line 136
- *   +0x0038 -> line 137
- *   +0x0048 -> line 153
- *   +0x0050 -> line 157
- *   +0x005c -> line 162
- *   +0x0068 -> line 163
- *   +0x006c -> line 164
- *   +0x0070 -> line 165
- *   +0x007c -> line 170
- *   +0x0088 -> line 171
- *   +0x008c -> line 172
- *   +0x0090 -> line 174
- *   +0x0098 -> line 175
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glFreeListDataPartially(tagListData* pDataOfList)
 {
     tagGLprimbuf* pPrimBuf;
@@ -3478,42 +3402,6 @@ void PS2glFreeListDataPartially(tagListData* pDataOfList)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 178–248 */
-/* addr: 0x00154870  size: 372 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 178
- *   +0x001c -> line 183
- *   +0x0024 -> line 188
- *   +0x0028 -> line 186
- *   +0x002c -> line 187
- *   +0x0030 -> line 188
- *   +0x003c -> line 190
- *   +0x0048 -> line 191
- *   +0x004c -> line 192
- *   +0x0058 -> line 194
- *   +0x0064 -> line 195
- *   +0x0068 -> line 209
- *   +0x0070 -> line 212
- *   +0x0074 -> line 211
- *   +0x0078 -> line 212
- *   +0x0080 -> line 213
- *   +0x0084 -> line 214
- *   +0x0090 -> line 217
- *   +0x0098 -> line 220
- *   +0x00b0 -> line 221
- *   +0x00c8 -> line 222
- *   +0x00e0 -> line 223
- *   +0x00ec -> line 225
- *   +0x00f8 -> line 228
- *   +0x0100 -> line 242
- *   +0x0118 -> line 243
- *   +0x0130 -> line 244
- *   +0x013c -> line 246
- *   +0x0148 -> line 247
- *   +0x0154 -> line 248
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glFreeListData(tagListData* pDataOfList)
 {
     tagGLprimbuf* pNext;
@@ -3568,29 +3456,6 @@ void PS2glFreeListData(tagListData* pDataOfList)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 251–269 */
-/* addr: 0x001547d0  size: 156 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 251
- *   +0x0010 -> line 252
- *   +0x0020 -> line 253
- *   +0x002c -> line 254
- *   +0x0040 -> line 257
- *   +0x004c -> line 258
- *   +0x0050 -> line 261
- *   +0x0054 -> line 258
- *   +0x0058 -> line 259
- *   +0x005c -> line 260
- *   +0x0060 -> line 261
- *   +0x0064 -> line 262
- *   +0x006c -> line 263
- *   +0x0078 -> line 264
- *   +0x0080 -> line 266
- *   +0x0084 -> line 268
- *   +0x0088 -> line 269
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void* PS2glListSaveParamSpace(int cbParam)
 {
     tagGLlistdatas* pDatas;
@@ -3618,32 +3483,6 @@ void* PS2glListSaveParamSpace(int cbParam)
     return pBuf;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 272–291 */
-/* addr: 0x00154710  size: 188 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 272
- *   +0x001c -> line 273
- *   +0x002c -> line 274
- *   +0x0034 -> line 275
- *   +0x003c -> line 274
- *   +0x0040 -> line 275
- *   +0x0048 -> line 276
- *   +0x005c -> line 279
- *   +0x0068 -> line 280
- *   +0x006c -> line 283
- *   +0x0070 -> line 280
- *   +0x0074 -> line 281
- *   +0x0078 -> line 282
- *   +0x007c -> line 283
- *   +0x0080 -> line 284
- *   +0x0088 -> line 285
- *   +0x0094 -> line 286
- *   +0x009c -> line 288
- *   +0x00a0 -> line 290
- *   +0x00a4 -> line 291
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void* PS2glListSaveParam(void* pParam, int cbParam)
 {
     tagGLlistdatas* pDatas;
@@ -3672,35 +3511,6 @@ void* PS2glListSaveParam(void* pParam, int cbParam)
     return pBuf;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 294–328 */
-/* addr: 0x00154640  size: 204 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 294
- *   +0x0004 -> line 295
- *   +0x0008 -> line 294
- *   +0x0018 -> line 295
- *   +0x001c -> line 300
- *   +0x0020 -> line 301
- *   +0x0024 -> line 302
- *   +0x0030 -> line 305
- *   +0x004c -> line 308
- *   +0x0058 -> line 309
- *   +0x0068 -> line 311
- *   +0x006c -> line 312
- *   +0x0074 -> line 315
- *   +0x0078 -> line 316
- *   +0x0088 -> line 318
- *   +0x0090 -> line 319
- *   +0x0094 -> line 320
- *   +0x0098 -> line 322
- *   +0x00a4 -> line 323
- *   +0x00a8 -> line 325
- *   +0x00b4 -> line 328
- *   +0x00b8 -> line 327
- *   +0x00bc -> line 328
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tagGLlistnode* PS2glListAllocNode(int cbParams)
 {
     tagGLlistcalls* pCurCalls = g_PS2glContext.pCurListCalls;
@@ -3735,24 +3545,6 @@ tagGLlistnode* PS2glListAllocNode(int cbParams)
     return param0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 332–342 */
-/* addr: 0x00154590  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 332
- *   +0x0004 -> line 333
- *   +0x0008 -> line 332
- *   +0x0020 -> line 333
- *   +0x0030 -> line 335
- *   +0x0038 -> line 338
- *   +0x0050 -> line 339
- *   +0x0068 -> line 340
- *   +0x0080 -> line 341
- *   +0x0084 -> line 340
- *   +0x0088 -> line 341
- *   +0x0098 -> line 342
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glSaveListCallMultiTex(unsigned int eCode, unsigned int texture, float (*pData)[4])
 {
     if (g_PS2glListVBuf.nCount >= 256)
@@ -3763,24 +3555,6 @@ void PS2glSaveListCallMultiTex(unsigned int eCode, unsigned int texture, float (
     g_PS2glListVBuf.nCount++;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 346–358 */
-/* addr: 0x001544e0  size: 164 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 346
- *   +0x0004 -> line 347
- *   +0x0008 -> line 346
- *   +0x0018 -> line 347
- *   +0x0028 -> line 349
- *   +0x0030 -> line 352
- *   +0x0048 -> line 354
- *   +0x0060 -> line 356
- *   +0x0078 -> line 357
- *   +0x007c -> line 356
- *   +0x0080 -> line 357
- *   +0x0090 -> line 358
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glSaveListCall(unsigned int eCode, float (*pData)[4])
 {
     if (g_PS2glListVBuf.nCount >= 256)
@@ -3791,33 +3565,6 @@ void PS2glSaveListCall(unsigned int eCode, float (*pData)[4])
     g_PS2glListVBuf.nCount++;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 361–387 */
-/* addr: 0x00154390  size: 328 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 361
- *   +0x0004 -> line 362
- *   +0x0008 -> line 361
- *   +0x0014 -> line 362
- *   +0x0030 -> line 364
- *   +0x0040 -> line 365
- *   +0x0050 -> line 367
- *   +0x005c -> line 369
- *   +0x0070 -> line 370
- *   +0x0088 -> line 371
- *   +0x00a0 -> line 372
- *   +0x00bc -> line 374
- *   +0x00d4 -> line 375
- *   +0x00f0 -> line 378
- *   +0x00fc -> line 381
- *   +0x0100 -> line 382
- *   +0x0104 -> line 381
- *   +0x0108 -> line 382
- *   +0x0114 -> line 383
- *   +0x0124 -> line 385
- *   +0x0134 -> line 387
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glListSaveVBuf(unsigned char EOP)
 {
     tagGLprimbuf* pBuf;
@@ -3841,26 +3588,6 @@ void PS2glListSaveVBuf(unsigned char EOP)
     g_PS2glContext.pCurListTexUnit = (int*)g_PS2glListVBuf.aeTexUnit;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 412–422 */
-/* addr: 0x00154320  size: 108 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 421
- *   +0x0008 -> line 412
- *   +0x0010 -> line 413
- *   +0x0018 -> line 414
- *   +0x0020 -> line 415
- *   +0x0028 -> line 417
- *   +0x0030 -> line 418
- *   +0x0038 -> line 412
- *   +0x0040 -> line 413
- *   +0x0048 -> line 414
- *   +0x0050 -> line 415
- *   +0x0058 -> line 417
- *   +0x0060 -> line 418
- *   +0x0064 -> line 422
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glResetPrimBuffer(void)
 {
     g_PS2glContext.pVBuf = g_PS2glContext.pVBuf0;
@@ -3872,97 +3599,6 @@ void PS2glResetPrimBuffer(void)
     g_PS2glContext.iBufCount = 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 453–552 */
-/* addr: 0x001540f0  size: 552 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 453
- *   +0x0004 -> line 462
- *   +0x0008 -> line 453
- *   +0x000c -> line 492
- *   +0x0010 -> line 462
- *   +0x0014 -> line 465
- *   +0x0018 -> line 462
- *   +0x001c -> line 465
- *   +0x0020 -> line 483
- *   +0x0024 -> line 474
- *   +0x0030 -> line 466
- *   +0x0034 -> line 474
- *   +0x0038 -> line 466
- *   +0x003c -> line 483
- *   +0x0040 -> line 467
- *   +0x0044 -> line 475
- *   +0x0048 -> line 467
- *   +0x004c -> line 484
- *   +0x0050 -> line 468
- *   +0x0054 -> line 476
- *   +0x0058 -> line 468
- *   +0x005c -> line 485
- *   +0x0060 -> line 470
- *   +0x0064 -> line 477
- *   +0x0068 -> line 470
- *   +0x006c -> line 486
- *   +0x0070 -> line 471
- *   +0x0074 -> line 479
- *   +0x0078 -> line 471
- *   +0x007c -> line 488
- *   +0x0080 -> line 480
- *   +0x0084 -> line 492
- *   +0x0090 -> line 494
- *   +0x0094 -> line 501
- *   +0x0098 -> line 494
- *   +0x009c -> line 495
- *   +0x00a4 -> line 496
- *   +0x00ac -> line 497
- *   +0x00b4 -> line 498
- *   +0x00bc -> line 499
- *   +0x00c4 -> line 501
- *   +0x00d4 -> line 503
- *   +0x00dc -> line 504
- *   +0x00e4 -> line 505
- *   +0x00ec -> line 506
- *   +0x00f4 -> line 507
- *   +0x00fc -> line 508
- *   +0x0100 -> line 509
- *   +0x0108 -> line 512
- *   +0x0110 -> line 513
- *   +0x0118 -> line 514
- *   +0x0120 -> line 515
- *   +0x0128 -> line 516
- *   +0x0130 -> line 517
- *   +0x0138 -> line 519
- *   +0x0140 -> line 520
- *   +0x0148 -> line 521
- *   +0x0150 -> line 522
- *   +0x0158 -> line 523
- *   +0x0160 -> line 524
- *   +0x0168 -> line 528
- *   +0x016c -> line 550
- *   +0x0170 -> line 544
- *   +0x0174 -> line 550
- *   +0x0178 -> line 544
- *   +0x0184 -> line 545
- *   +0x0194 -> line 528
- *   +0x0198 -> line 529
- *   +0x01a0 -> line 530
- *   +0x01a8 -> line 531
- *   +0x01b0 -> line 532
- *   +0x01b8 -> line 533
- *   +0x01c0 -> line 545
- *   +0x01c4 -> line 535
- *   +0x01c8 -> line 544
- *   +0x01cc -> line 535
- *   +0x01d0 -> line 536
- *   +0x01d8 -> line 537
- *   +0x01e0 -> line 538
- *   +0x01e8 -> line 539
- *   +0x01f0 -> line 540
- *   +0x01f8 -> line 545
- *   +0x01fc -> line 550
- *   +0x0208 -> line 551
- *   +0x021c -> line 552
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glListAssembleQuads(void)
 {
     float (*pV1)[4];
@@ -4059,90 +3695,6 @@ void PS2glListAssembleQuads(void)
     g_PS2glContext.iBufCount = iQuadCount * 6;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 563–635 */
-/* addr: 0x00153e70  size: 628 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 563
- *   +0x0008 -> line 565
- *   +0x000c -> line 570
- *   +0x0010 -> line 566
- *   +0x0014 -> line 570
- *   +0x0018 -> line 567
- *   +0x001c -> line 565
- *   +0x0020 -> line 566
- *   +0x0024 -> line 567
- *   +0x0028 -> line 570
- *   +0x0030 -> line 572
- *   +0x0034 -> line 573
- *   +0x0044 -> line 574
- *   +0x0050 -> line 575
- *   +0x0060 -> line 576
- *   +0x0068 -> line 577
- *   +0x006c -> line 578
- *   +0x007c -> line 579
- *   +0x0088 -> line 580
- *   +0x0098 -> line 581
- *   +0x00a0 -> line 582
- *   +0x00a4 -> line 583
- *   +0x00b4 -> line 584
- *   +0x00c0 -> line 585
- *   +0x00d0 -> line 586
- *   +0x00d8 -> line 588
- *   +0x00e8 -> line 589
- *   +0x00f0 -> line 592
- *   +0x00fc -> line 598
- *   +0x0100 -> line 593
- *   +0x0104 -> line 598
- *   +0x0108 -> line 594
- *   +0x010c -> line 595
- *   +0x0110 -> line 592
- *   +0x0114 -> line 596
- *   +0x0118 -> line 593
- *   +0x011c -> line 595
- *   +0x0120 -> line 594
- *   +0x0124 -> line 593
- *   +0x0128 -> line 594
- *   +0x012c -> line 598
- *   +0x0134 -> line 600
- *   +0x0138 -> line 601
- *   +0x013c -> line 600
- *   +0x0140 -> line 601
- *   +0x0144 -> line 602
- *   +0x0154 -> line 603
- *   +0x0160 -> line 604
- *   +0x0170 -> line 605
- *   +0x0178 -> line 606
- *   +0x0180 -> line 607
- *   +0x0190 -> line 608
- *   +0x0198 -> line 609
- *   +0x01a8 -> line 610
- *   +0x01b0 -> line 611
- *   +0x01b8 -> line 612
- *   +0x01c8 -> line 613
- *   +0x01d0 -> line 614
- *   +0x01e0 -> line 615
- *   +0x01e8 -> line 617
- *   +0x01f8 -> line 619
- *   +0x020c -> line 620
- *   +0x0214 -> line 621
- *   +0x0218 -> line 622
- *   +0x0220 -> line 624
- *   +0x0224 -> line 625
- *   +0x0228 -> line 626
- *   +0x022c -> line 627
- *   +0x0230 -> line 628
- *   +0x0234 -> line 629
- *   +0x0238 -> line 631
- *   +0x0240 -> line 634
- *   +0x024c -> line 632
- *   +0x0250 -> line 633
- *   +0x0254 -> line 632
- *   +0x0258 -> line 633
- *   +0x025c -> line 634
- *   +0x026c -> line 635
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glComputeBS(float* pfvBS, float (*pV)[4], int iCount, float* pBB, unsigned char bDivQ)
 {
     int i;
@@ -4236,28 +3788,6 @@ void PS2glComputeBS(float* pfvBS, float (*pV)[4], int iCount, float* pBB, unsign
     pfvBS[3] = PS2gl_xSqrt(g_fBSMultiplicator * (fWidth * fWidth + fHeight * fHeight + fDepth * fDepth));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 641–665 */
-/* addr: 0x00153dd0  size: 148 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 641
- *   +0x0008 -> line 645
- *   +0x0020 -> line 646
- *   +0x0028 -> line 649
- *   +0x0040 -> line 650
- *   +0x0048 -> line 653
- *   +0x0050 -> line 651
- *   +0x0054 -> line 653
- *   +0x005c -> line 654
- *   +0x0064 -> line 659
- *   +0x0068 -> line 661
- *   +0x006c -> line 659
- *   +0x0070 -> line 661
- *   +0x0074 -> line 659
- *   +0x0078 -> line 661
- *   +0x008c -> line 665
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glMergeBB(float* pDstBB, float* pSrcBB)
 {
     int i;
@@ -4282,30 +3812,6 @@ void PS2glMergeBB(float* pDstBB, float* pSrcBB)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 671–678 */
-/* addr: 0x00153d50  size: 124 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 671
- *   +0x000c -> line 673
- *   +0x0014 -> line 671
- *   +0x0018 -> line 672
- *   +0x0020 -> line 671
- *   +0x0024 -> line 673
- *   +0x0028 -> line 671
- *   +0x002c -> line 673
- *   +0x0030 -> line 674
- *   +0x0034 -> line 672
- *   +0x003c -> line 674
- *   +0x0040 -> line 677
- *   +0x004c -> line 675
- *   +0x0050 -> line 677
- *   +0x0054 -> line 675
- *   +0x005c -> line 676
- *   +0x0068 -> line 677
- *   +0x0074 -> line 678
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glComputeBSfromBB(float* pfvBS, float* pBB)
 {
     float* pfFirst;
@@ -4324,623 +3830,6 @@ void PS2glComputeBSfromBB(float* pfvBS, float* pBB)
     pfvBS[3] = PS2gl_xSqrt(g_fBSMultiplicator * (fWidth * fWidth + fHeight * fHeight + fDepth * fDepth));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 686–1339 */
-/* addr: 0x001526c0  size: 5776 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 686
- *   +0x0004 -> line 695
- *   +0x0008 -> line 686
- *   +0x0030 -> line 695
- *   +0x0040 -> line 698
- *   +0x006c -> line 701
- *   +0x00e4 -> line 702
- *   +0x00ec -> line 704
- *   +0x0168 -> line 709
- *   +0x0184 -> line 710
- *   +0x0190 -> line 711
- *   +0x01ac -> line 712
- *   +0x01b4 -> line 713
- *   +0x01c4 -> line 714
- *   +0x01d8 -> line 715
- *   +0x01e0 -> line 717
- *   +0x01ec -> line 718
- *   +0x0208 -> line 720
- *   +0x0218 -> line 721
- *   +0x0220 -> line 722
- *   +0x022c -> line 723
- *   +0x0244 -> line 724
- *   +0x0250 -> line 725
- *   +0x0268 -> line 726
- *   +0x0278 -> line 728
- *   +0x027c -> line 729
- *   +0x0280 -> line 728
- *   +0x0284 -> line 735
- *   +0x0288 -> line 729
- *   +0x028c -> line 735
- *   +0x0290 -> line 729
- *   +0x0294 -> line 728
- *   +0x0298 -> line 729
- *   +0x029c -> line 735
- *   +0x02a8 -> line 737
- *   +0x02b4 -> line 739
- *   +0x02b8 -> line 740
- *   +0x02bc -> line 744
- *   +0x02c8 -> line 746
- *   +0x02d4 -> line 750
- *   +0x02ec -> line 751
- *   +0x02fc -> line 752
- *   +0x0304 -> line 754
- *   +0x0318 -> line 756
- *   +0x032c -> line 758
- *   +0x0344 -> line 759
- *   +0x0348 -> line 758
- *   +0x0350 -> line 759
- *   +0x035c -> line 761
- *   +0x0364 -> line 763
- *   +0x0368 -> line 766
- *   +0x037c -> line 768
- *   +0x038c -> line 770
- *   +0x0390 -> line 774
- *   +0x0394 -> line 770
- *   +0x0398 -> line 781
- *   +0x039c -> line 779
- *   +0x03a0 -> line 772
- *   +0x03a4 -> line 779
- *   +0x03a8 -> line 774
- *   +0x03ac -> line 780
- *   +0x03b0 -> line 779
- *   +0x03b4 -> line 780
- *   +0x03b8 -> line 793
- *   +0x03bc -> line 780
- *   +0x03c0 -> line 785
- *   +0x03c4 -> line 781
- *   +0x03c8 -> line 786
- *   +0x03d4 -> line 794
- *   +0x03d8 -> line 781
- *   +0x03dc -> line 784
- *   +0x03e0 -> line 781
- *   +0x03e4 -> line 784
- *   +0x03ec -> line 785
- *   +0x03f0 -> line 784
- *   +0x03f4 -> line 785
- *   +0x0400 -> line 789
- *   +0x0404 -> line 785
- *   +0x0410 -> line 786
- *   +0x0420 -> line 789
- *   +0x0428 -> line 794
- *   +0x042c -> line 789
- *   +0x0438 -> line 794
- *   +0x0444 -> line 795
- *   +0x044c -> line 797
- *   +0x0450 -> line 795
- *   +0x0454 -> line 797
- *   +0x0458 -> line 795
- *   +0x045c -> line 797
- *   +0x0468 -> line 799
- *   +0x0474 -> line 802
- *   +0x0478 -> line 804
- *   +0x047c -> line 802
- *   +0x0480 -> line 805
- *   +0x0484 -> line 802
- *   +0x0488 -> line 815
- *   +0x0490 -> line 802
- *   +0x0494 -> line 815
- *   +0x0498 -> line 803
- *   +0x04a4 -> line 804
- *   +0x04ac -> line 814
- *   +0x04b0 -> line 805
- *   +0x04b4 -> line 814
- *   +0x04b8 -> line 806
- *   +0x04bc -> line 815
- *   +0x04c4 -> line 817
- *   +0x04c8 -> line 818
- *   +0x04cc -> line 819
- *   +0x04d0 -> line 820
- *   +0x04d4 -> line 817
- *   +0x04d8 -> line 818
- *   +0x04dc -> line 819
- *   +0x04e0 -> line 820
- *   +0x04e4 -> line 817
- *   +0x04e8 -> line 818
- *   +0x04ec -> line 819
- *   +0x04f0 -> line 820
- *   +0x04f4 -> line 817
- *   +0x04f8 -> line 818
- *   +0x04fc -> line 819
- *   +0x0500 -> line 821
- *   +0x0504 -> line 820
- *   +0x0508 -> line 821
- *   +0x0510 -> line 822
- *   +0x0518 -> line 823
- *   +0x0524 -> line 824
- *   +0x0528 -> line 825
- *   +0x0534 -> line 826
- *   +0x0540 -> line 827
- *   +0x054c -> line 828
- *   +0x0550 -> line 829
- *   +0x055c -> line 830
- *   +0x0568 -> line 831
- *   +0x0574 -> line 832
- *   +0x0578 -> line 833
- *   +0x0584 -> line 834
- *   +0x0590 -> line 835
- *   +0x059c -> line 836
- *   +0x05a0 -> line 838
- *   +0x05a8 -> line 839
- *   +0x05ac -> line 838
- *   +0x05c4 -> line 839
- *   +0x05dc -> line 841
- *   +0x05e0 -> line 840
- *   +0x05e4 -> line 841
- *   +0x0600 -> line 843
- *   +0x0604 -> line 844
- *   +0x0610 -> line 847
- *   +0x0618 -> line 848
- *   +0x0620 -> line 851
- *   +0x0624 -> line 853
- *   +0x0628 -> line 851
- *   +0x062c -> line 854
- *   +0x0630 -> line 851
- *   +0x0634 -> line 862
- *   +0x0638 -> line 851
- *   +0x063c -> line 852
- *   +0x0648 -> line 853
- *   +0x0650 -> line 858
- *   +0x0654 -> line 854
- *   +0x0658 -> line 858
- *   +0x065c -> line 855
- *   +0x0660 -> line 862
- *   +0x0668 -> line 864
- *   +0x0678 -> line 865
- *   +0x067c -> line 866
- *   +0x0694 -> line 867
- *   +0x0698 -> line 868
- *   +0x069c -> line 867
- *   +0x06a8 -> line 868
- *   +0x06c4 -> line 870
- *   +0x06c8 -> line 871
- *   +0x06d8 -> line 874
- *   +0x06e0 -> line 879
- *   +0x06e4 -> line 878
- *   +0x06e8 -> line 880
- *   +0x06ec -> line 878
- *   +0x06f0 -> line 884
- *   +0x06f4 -> line 878
- *   +0x06f8 -> line 879
- *   +0x0700 -> line 884
- *   +0x0704 -> line 880
- *   +0x0708 -> line 884
- *   +0x070c -> line 881
- *   +0x0710 -> line 884
- *   +0x0718 -> line 885
- *   +0x0728 -> line 889
- *   +0x073c -> line 891
- *   +0x0748 -> line 893
- *   +0x0754 -> line 896
- *   +0x0758 -> line 898
- *   +0x075c -> line 896
- *   +0x0760 -> line 899
- *   +0x0764 -> line 896
- *   +0x0768 -> line 909
- *   +0x0770 -> line 896
- *   +0x0774 -> line 909
- *   +0x0778 -> line 897
- *   +0x0784 -> line 898
- *   +0x078c -> line 908
- *   +0x0790 -> line 899
- *   +0x0794 -> line 908
- *   +0x0798 -> line 900
- *   +0x079c -> line 909
- *   +0x07a4 -> line 911
- *   +0x07a8 -> line 915
- *   +0x07ac -> line 912
- *   +0x07b0 -> line 911
- *   +0x07b4 -> line 912
- *   +0x07bc -> line 911
- *   +0x07c4 -> line 912
- *   +0x07c8 -> line 914
- *   +0x07cc -> line 912
- *   +0x07d4 -> line 914
- *   +0x07e8 -> line 915
- *   +0x07fc -> line 917
- *   +0x0800 -> line 916
- *   +0x0804 -> line 917
- *   +0x0820 -> line 919
- *   +0x0824 -> line 920
- *   +0x0830 -> line 923
- *   +0x0838 -> line 940
- *   +0x083c -> line 927
- *   +0x0840 -> line 929
- *   +0x0844 -> line 927
- *   +0x0848 -> line 940
- *   +0x084c -> line 930
- *   +0x0850 -> line 927
- *   +0x0854 -> line 940
- *   +0x0858 -> line 928
- *   +0x0864 -> line 929
- *   +0x086c -> line 939
- *   +0x0870 -> line 930
- *   +0x0874 -> line 939
- *   +0x0878 -> line 931
- *   +0x087c -> line 940
- *   +0x0884 -> line 942
- *   +0x0888 -> line 950
- *   +0x088c -> line 943
- *   +0x0890 -> line 944
- *   +0x0894 -> line 945
- *   +0x0898 -> line 942
- *   +0x089c -> line 945
- *   +0x08a0 -> line 943
- *   +0x08a4 -> line 942
- *   +0x08a8 -> line 944
- *   +0x08ac -> line 942
- *   +0x08b0 -> line 945
- *   +0x08b4 -> line 948
- *   +0x08b8 -> line 943
- *   +0x08c0 -> line 944
- *   +0x08c4 -> line 948
- *   +0x08d4 -> line 944
- *   +0x08d8 -> line 945
- *   +0x08dc -> line 949
- *   +0x08e0 -> line 945
- *   +0x08e8 -> line 949
- *   +0x08fc -> line 950
- *   +0x0914 -> line 952
- *   +0x0918 -> line 951
- *   +0x091c -> line 952
- *   +0x0938 -> line 954
- *   +0x093c -> line 955
- *   +0x0948 -> line 959
- *   +0x0950 -> line 960
- *   +0x0958 -> line 963
- *   +0x095c -> line 965
- *   +0x0960 -> line 963
- *   +0x0964 -> line 966
- *   +0x0968 -> line 963
- *   +0x096c -> line 971
- *   +0x0970 -> line 963
- *   +0x0974 -> line 964
- *   +0x0980 -> line 965
- *   +0x0988 -> line 970
- *   +0x098c -> line 966
- *   +0x0990 -> line 970
- *   +0x0994 -> line 971
- *   +0x099c -> line 973
- *   +0x09ac -> line 974
- *   +0x09c0 -> line 975
- *   +0x09c4 -> line 976
- *   +0x09e0 -> line 977
- *   +0x09fc -> line 979
- *   +0x0a0c -> line 980
- *   +0x0a1c -> line 983
- *   +0x0a24 -> line 988
- *   +0x0a28 -> line 987
- *   +0x0a2c -> line 989
- *   +0x0a30 -> line 987
- *   +0x0a34 -> line 993
- *   +0x0a38 -> line 987
- *   +0x0a3c -> line 988
- *   +0x0a44 -> line 993
- *   +0x0a48 -> line 989
- *   +0x0a4c -> line 993
- *   +0x0a50 -> line 990
- *   +0x0a54 -> line 993
- *   +0x0a5c -> line 994
- *   +0x0a6c -> line 998
- *   +0x0a80 -> line 1001
- *   +0x0a84 -> line 1011
- *   +0x0a88 -> line 1001
- *   +0x0a8c -> line 1003
- *   +0x0a90 -> line 1001
- *   +0x0a94 -> line 1011
- *   +0x0a98 -> line 1004
- *   +0x0a9c -> line 1011
- *   +0x0aa0 -> line 1001
- *   +0x0aa4 -> line 1011
- *   +0x0aa8 -> line 1002
- *   +0x0ab4 -> line 1003
- *   +0x0abc -> line 1010
- *   +0x0ac0 -> line 1004
- *   +0x0ac4 -> line 1010
- *   +0x0ac8 -> line 1005
- *   +0x0acc -> line 1011
- *   +0x0ad4 -> line 1014
- *   +0x0b14 -> line 1015
- *   +0x0b58 -> line 1016
- *   +0x0b9c -> line 1017
- *   +0x0be0 -> line 1018
- *   +0x0bec -> line 1019
- *   +0x0bf0 -> line 1022
- *   +0x0bfc -> line 1023
- *   +0x0c00 -> line 1026
- *   +0x0c0c -> line 1027
- *   +0x0c10 -> line 1030
- *   +0x0c1c -> line 1031
- *   +0x0c20 -> line 1035
- *   +0x0c28 -> line 1036
- *   +0x0c2c -> line 1035
- *   +0x0c44 -> line 1036
- *   +0x0c5c -> line 1037
- *   +0x0c60 -> line 1038
- *   +0x0c64 -> line 1037
- *   +0x0c68 -> line 1038
- *   +0x0c84 -> line 1040
- *   +0x0c88 -> line 1041
- *   +0x0c94 -> line 1044
- *   +0x0c9c -> line 1047
- *   +0x0ca4 -> line 1050
- *   +0x0ca8 -> line 1051
- *   +0x0cac -> line 1050
- *   +0x0cb0 -> line 1056
- *   +0x0cb4 -> line 1050
- *   +0x0cbc -> line 1052
- *   +0x0cc0 -> line 1051
- *   +0x0cc8 -> line 1056
- *   +0x0ccc -> line 1052
- *   +0x0cd0 -> line 1056
- *   +0x0cd4 -> line 1053
- *   +0x0cd8 -> line 1056
- *   +0x0ce0 -> line 1057
- *   +0x0cf0 -> line 1061
- *   +0x0cf8 -> line 1064
- *   +0x0cfc -> line 1065
- *   +0x0d00 -> line 1064
- *   +0x0d04 -> line 1066
- *   +0x0d08 -> line 1064
- *   +0x0d10 -> line 1069
- *   +0x0d14 -> line 1065
- *   +0x0d18 -> line 1066
- *   +0x0d1c -> line 1069
- *   +0x0d24 -> line 1070
- *   +0x0d28 -> line 1074
- *   +0x0d2c -> line 1077
- *   +0x0d30 -> line 1074
- *   +0x0d34 -> line 1077
- *   +0x0d38 -> line 1074
- *   +0x0d3c -> line 1077
- *   +0x0d44 -> line 1085
- *   +0x0d58 -> line 1102
- *   +0x0d5c -> line 1104
- *   +0x0d74 -> line 1105
- *   +0x0d80 -> line 1106
- *   +0x0d98 -> line 1109
- *   +0x0da8 -> line 1114
- *   +0x0dac -> line 1111
- *   +0x0db4 -> line 1112
- *   +0x0dc4 -> line 1114
- *   +0x0dd4 -> line 1116
- *   +0x0de4 -> line 1119
- *   +0x0de8 -> line 1122
- *   +0x0dec -> line 1119
- *   +0x0df0 -> line 1121
- *   +0x0df4 -> line 1119
- *   +0x0df8 -> line 1123
- *   +0x0dfc -> line 1119
- *   +0x0e00 -> line 1123
- *   +0x0e04 -> line 1119
- *   +0x0e14 -> line 1122
- *   +0x0e18 -> line 1123
- *   +0x0e24 -> line 1124
- *   +0x0e2c -> line 1126
- *   +0x0e30 -> line 1124
- *   +0x0e34 -> line 1126
- *   +0x0e38 -> line 1124
- *   +0x0e3c -> line 1126
- *   +0x0e48 -> line 1128
- *   +0x0e54 -> line 1131
- *   +0x0e58 -> line 1133
- *   +0x0e5c -> line 1131
- *   +0x0e60 -> line 1134
- *   +0x0e64 -> line 1131
- *   +0x0e68 -> line 1139
- *   +0x0e6c -> line 1131
- *   +0x0e70 -> line 1132
- *   +0x0e7c -> line 1133
- *   +0x0e84 -> line 1138
- *   +0x0e88 -> line 1134
- *   +0x0e8c -> line 1138
- *   +0x0e90 -> line 1139
- *   +0x0e98 -> line 1141
- *   +0x0ea8 -> line 1142
- *   +0x0ebc -> line 1143
- *   +0x0ec0 -> line 1144
- *   +0x0ee0 -> line 1145
- *   +0x0efc -> line 1147
- *   +0x0f0c -> line 1148
- *   +0x0f1c -> line 1151
- *   +0x0f24 -> line 1155
- *   +0x0f28 -> line 1156
- *   +0x0f2c -> line 1155
- *   +0x0f30 -> line 1157
- *   +0x0f34 -> line 1155
- *   +0x0f38 -> line 1161
- *   +0x0f3c -> line 1155
- *   +0x0f40 -> line 1156
- *   +0x0f48 -> line 1161
- *   +0x0f4c -> line 1157
- *   +0x0f50 -> line 1161
- *   +0x0f54 -> line 1158
- *   +0x0f58 -> line 1161
- *   +0x0f60 -> line 1162
- *   +0x0f70 -> line 1215
- *   +0x0f84 -> line 1218
- *   +0x0f88 -> line 1219
- *   +0x0f8c -> line 1218
- *   +0x0f90 -> line 1224
- *   +0x0f94 -> line 1218
- *   +0x0f9c -> line 1220
- *   +0x0fa0 -> line 1219
- *   +0x0fa8 -> line 1224
- *   +0x0fac -> line 1220
- *   +0x0fb0 -> line 1224
- *   +0x0fb4 -> line 1221
- *   +0x0fb8 -> line 1224
- *   +0x0fc0 -> line 1225
- *   +0x0fd0 -> line 1229
- *   +0x0fd4 -> line 1231
- *   +0x0fd8 -> line 1229
- *   +0x0fdc -> line 1231
- *   +0x0fe0 -> line 1229
- *   +0x0fe4 -> line 1231
- *   +0x0fec -> line 1239
- *   +0x0ff4 -> line 1242
- *   +0x1004 -> line 1244
- *   +0x1014 -> line 1245
- *   +0x1018 -> line 1247
- *   +0x101c -> line 1245
- *   +0x1020 -> line 1249
- *   +0x1024 -> line 1246
- *   +0x1028 -> line 1249
- *   +0x102c -> line 1247
- *   +0x1030 -> line 1249
- *   +0x1038 -> line 1250
- *   +0x1048 -> line 1252
- *   +0x1054 -> line 1257
- *   +0x105c -> line 1259
- *   +0x1088 -> line 1263
- *   +0x1098 -> line 1265
- *   +0x10ac -> line 1266
- *   +0x10b0 -> line 1265
- *   +0x10c0 -> line 1266
- *   +0x10d0 -> line 1267
- *   +0x10d4 -> line 1266
- *   +0x10e4 -> line 1267
- *   +0x10f4 -> line 1268
- *   +0x10f8 -> line 1267
- *   +0x1108 -> line 1268
- *   +0x1118 -> line 1270
- *   +0x111c -> line 1268
- *   +0x112c -> line 1270
- *   +0x113c -> line 1271
- *   +0x1140 -> line 1270
- *   +0x1150 -> line 1271
- *   +0x1160 -> line 1272
- *   +0x1164 -> line 1271
- *   +0x1174 -> line 1272
- *   +0x1184 -> line 1273
- *   +0x1188 -> line 1272
- *   +0x1198 -> line 1273
- *   +0x11a8 -> line 1275
- *   +0x11ac -> line 1273
- *   +0x11bc -> line 1275
- *   +0x11cc -> line 1276
- *   +0x11d0 -> line 1275
- *   +0x11e0 -> line 1276
- *   +0x11f0 -> line 1277
- *   +0x11f4 -> line 1276
- *   +0x1204 -> line 1277
- *   +0x1214 -> line 1278
- *   +0x1218 -> line 1277
- *   +0x1228 -> line 1278
- *   +0x1244 -> line 1280
- *   +0x124c -> line 1283
- *   +0x1260 -> line 1284
- *   +0x1264 -> line 1283
- *   +0x1274 -> line 1284
- *   +0x1284 -> line 1285
- *   +0x1288 -> line 1284
- *   +0x1298 -> line 1285
- *   +0x12a8 -> line 1286
- *   +0x12ac -> line 1285
- *   +0x12bc -> line 1286
- *   +0x12cc -> line 1288
- *   +0x12d0 -> line 1286
- *   +0x12e0 -> line 1288
- *   +0x12f0 -> line 1289
- *   +0x12f4 -> line 1288
- *   +0x1304 -> line 1289
- *   +0x1314 -> line 1290
- *   +0x1318 -> line 1289
- *   +0x1328 -> line 1290
- *   +0x1338 -> line 1291
- *   +0x133c -> line 1290
- *   +0x134c -> line 1291
- *   +0x135c -> line 1293
- *   +0x1360 -> line 1291
- *   +0x1370 -> line 1293
- *   +0x1380 -> line 1294
- *   +0x1384 -> line 1293
- *   +0x1394 -> line 1294
- *   +0x13a4 -> line 1295
- *   +0x13a8 -> line 1294
- *   +0x13b8 -> line 1295
- *   +0x13c8 -> line 1296
- *   +0x13cc -> line 1295
- *   +0x13dc -> line 1296
- *   +0x13fc -> line 1300
- *   +0x1400 -> line 1309
- *   +0x1404 -> line 1300
- *   +0x1408 -> line 1309
- *   +0x140c -> line 1300
- *   +0x1410 -> line 1309
- *   +0x1414 -> line 1301
- *   +0x141c -> line 1302
- *   +0x1420 -> line 1301
- *   +0x1424 -> line 1302
- *   +0x1428 -> line 1303
- *   +0x142c -> line 1302
- *   +0x1430 -> line 1303
- *   +0x1434 -> line 1305
- *   +0x1438 -> line 1303
- *   +0x143c -> line 1305
- *   +0x1440 -> line 1306
- *   +0x1444 -> line 1305
- *   +0x1448 -> line 1306
- *   +0x144c -> line 1300
- *   +0x1450 -> line 1306
- *   +0x1454 -> line 1300
- *   +0x1458 -> line 1301
- *   +0x1460 -> line 1302
- *   +0x1468 -> line 1303
- *   +0x1470 -> line 1305
- *   +0x1478 -> line 1306
- *   +0x147c -> line 1311
- *   +0x1484 -> line 1328
- *   +0x1488 -> line 1314
- *   +0x1498 -> line 1315
- *   +0x149c -> line 1314
- *   +0x14ac -> line 1315
- *   +0x14bc -> line 1316
- *   +0x14c0 -> line 1315
- *   +0x14d0 -> line 1316
- *   +0x14e0 -> line 1317
- *   +0x14e4 -> line 1316
- *   +0x14f4 -> line 1317
- *   +0x1504 -> line 1328
- *   +0x1508 -> line 1317
- *   +0x1518 -> line 1328
- *   +0x151c -> line 1319
- *   +0x1524 -> line 1320
- *   +0x1528 -> line 1319
- *   +0x152c -> line 1320
- *   +0x1530 -> line 1321
- *   +0x1534 -> line 1320
- *   +0x1538 -> line 1321
- *   +0x153c -> line 1322
- *   +0x1540 -> line 1321
- *   +0x1544 -> line 1322
- *   +0x1548 -> line 1324
- *   +0x154c -> line 1322
- *   +0x1550 -> line 1324
- *   +0x1554 -> line 1325
- *   +0x1558 -> line 1324
- *   +0x155c -> line 1325
- *   +0x1560 -> line 1319
- *   +0x1564 -> line 1325
- *   +0x1568 -> line 1319
- *   +0x156c -> line 1320
- *   +0x1574 -> line 1321
- *   +0x157c -> line 1322
- *   +0x1584 -> line 1324
- *   +0x158c -> line 1325
- *   +0x1590 -> line 1329
- *   +0x1598 -> line 1331
- *   +0x15f8 -> line 1334
- *   +0x1600 -> line 1337
- *   +0x1664 -> line 1339
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* Retail maps each case body of PS2glListSaveBuffer's first switch to one
  * source line and lists no iSrc/iDst-like locals: inlined helpers. */
 inline void PS2glListStripToTriangles(void)
@@ -5467,26 +4356,6 @@ void PS2glListSaveBuffer(unsigned char EOP)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1446–1480 */
-/* addr: 0x00152630  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1446
- *   +0x0004 -> line 1447
- *   +0x0014 -> line 1450
- *   +0x001c -> line 1453
- *   +0x0030 -> line 1454
- *   +0x0038 -> line 1456
- *   +0x0044 -> line 1457
- *   +0x004c -> line 1460
- *   +0x0050 -> line 1462
- *   +0x0060 -> line 1466
- *   +0x0068 -> line 1469
- *   +0x006c -> line 1475
- *   +0x0074 -> line 1478
- *   +0x0080 -> line 1480
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glAddPrimBuffer(tagGLprimbuf* pBuf, unsigned char EOP)
 {
     pBuf->bEOP = EOP;
@@ -5515,28 +4384,6 @@ void PS2glAddPrimBuffer(tagGLprimbuf* pBuf, unsigned char EOP)
         g_PS2glContext.pCurListData->pPrimBufTail = pBuf;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1498–1528 */
-/* addr: 0x00152590  size: 160 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1498
- *   +0x0004 -> line 1505
- *   +0x000c -> line 1511
- *   +0x0024 -> line 1507
- *   +0x0028 -> line 1511
- *   +0x0030 -> line 1513
- *   +0x003c -> line 1515
- *   +0x0058 -> line 1518
- *   +0x005c -> line 1519
- *   +0x0060 -> line 1520
- *   +0x0064 -> line 1521
- *   +0x0068 -> line 1522
- *   +0x006c -> line 1523
- *   +0x0088 -> line 1524
- *   +0x008c -> line 1525
- *   +0x0098 -> line 1528
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int PS2glCountListObject(tagListData* pData)
 {
     tagGLlistcalls* pCalls;
@@ -5574,30 +4421,6 @@ int PS2glCountListObject(tagListData* pData)
     return iCount;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1531–1570 */
-/* addr: 0x001524d0  size: 192 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1531
- *   +0x0004 -> line 1547
- *   +0x0008 -> line 1531
- *   +0x000c -> line 1547
- *   +0x0010 -> line 1531
- *   +0x001c -> line 1540
- *   +0x0020 -> line 1549
- *   +0x0028 -> line 1551
- *   +0x002c -> line 1555
- *   +0x0038 -> line 1557
- *   +0x0068 -> line 1561
- *   +0x0070 -> line 1562
- *   +0x0074 -> line 1563
- *   +0x0078 -> line 1564
- *   +0x0090 -> line 1566
- *   +0x0094 -> line 1567
- *   +0x00a0 -> line 1569
- *   +0x00a8 -> line 1570
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glExecuteListData(tagListData* pData)
 {
     unsigned int cbNode;
@@ -5623,49 +4446,16 @@ void PS2glExecuteListData(tagListData* pData)
     g_PS2glContext.bInDisplayListExecution = 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1578–1579 */
-/* addr: 0x001524c0  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1578
- *   +0x0004 -> line 1579
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glListBase(unsigned int base)
 {
     g_PS2glContext.uiListBase = base;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1582–1584 */
-/* addr: 0x001524a0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1582
- *   +0x0008 -> line 1583
- *   +0x0010 -> line 1584
- *   +0x0014 -> line 1583
- *   +0x0018 -> line 1584
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char impPS2glIsList(unsigned int list)
 {
     return PS2glSearchList(list) != 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1596–1601 */
-/* addr: 0x00152440  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1596
- *   +0x0004 -> line 1597
- *   +0x0008 -> line 1596
- *   +0x0018 -> line 1597
- *   +0x001c -> line 1598
- *   +0x0038 -> line 1600
- *   +0x003c -> line 1599
- *   +0x004c -> line 1601
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int impPS2glGenLists(int range)
 {
     unsigned int nIndex;
@@ -5677,70 +4467,6 @@ unsigned int impPS2glGenLists(int range)
     return nIndex;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1604–1695 */
-/* addr: 0x001521e0  size: 600 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1604
- *   +0x0004 -> line 1606
- *   +0x0008 -> line 1604
- *   +0x0024 -> line 1605
- *   +0x0028 -> line 1604
- *   +0x002c -> line 1605
- *   +0x0030 -> line 1604
- *   +0x0034 -> line 1607
- *   +0x0038 -> line 1606
- *   +0x003c -> line 1610
- *   +0x0044 -> line 1612
- *   +0x0050 -> line 1614
- *   +0x0054 -> line 1616
- *   +0x0060 -> line 1618
- *   +0x0068 -> line 1619
- *   +0x006c -> line 1621
- *   +0x0074 -> line 1623
- *   +0x0084 -> line 1624
- *   +0x0088 -> line 1626
- *   +0x0090 -> line 1628
- *   +0x00b4 -> line 1633
- *   +0x00b8 -> line 1631
- *   +0x00bc -> line 1632
- *   +0x00c8 -> line 1633
- *   +0x00d4 -> line 1634
- *   +0x00e4 -> line 1635
- *   +0x00e8 -> line 1637
- *   +0x00f0 -> line 1639
- *   +0x0100 -> line 1642
- *   +0x0108 -> line 1644
- *   +0x010c -> line 1645
- *   +0x0110 -> line 1646
- *   +0x0118 -> line 1645
- *   +0x0120 -> line 1646
- *   +0x012c -> line 1647
- *   +0x0130 -> line 1649
- *   +0x013c -> line 1652
- *   +0x0140 -> line 1653
- *   +0x0158 -> line 1656
- *   +0x0160 -> line 1657
- *   +0x0180 -> line 1659
- *   +0x018c -> line 1663
- *   +0x0190 -> line 1664
- *   +0x0198 -> line 1665
- *   +0x01b8 -> line 1666
- *   +0x01c0 -> line 1669
- *   +0x01cc -> line 1672
- *   +0x01d4 -> line 1675
- *   +0x01dc -> line 1677
- *   +0x01ec -> line 1680
- *   +0x01f4 -> line 1683
- *   +0x0200 -> line 1685
- *   +0x020c -> line 1688
- *   +0x0218 -> line 1690
- *   +0x0220 -> line 1692
- *   +0x0224 -> line 1693
- *   +0x0228 -> line 1694
- *   +0x0230 -> line 1695
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glDeleteLists(unsigned int list, int range)
 {
     tagListNodeSingle* pSingleIndex;
@@ -5833,21 +4559,6 @@ void impPS2glDeleteLists(unsigned int list, int range)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1702–1718 */
-/* addr: 0x00152180  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1702
- *   +0x0004 -> line 1708
- *   +0x0008 -> line 1702
- *   +0x0010 -> line 1703
- *   +0x0018 -> line 1710
- *   +0x0024 -> line 1712
- *   +0x002c -> line 1715
- *   +0x0034 -> line 1717
- *   +0x0044 -> line 1718
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPartialDeleteLists(unsigned int list)
 {
     int I;
@@ -5865,77 +4576,6 @@ void impPS2glPartialDeleteLists(unsigned int list)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1722–1783 */
-/* addr: 0x00151fb0  size: 464 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1722
- *   +0x0018 -> line 1723
- *   +0x0020 -> line 1727
- *   +0x0024 -> line 1723
- *   +0x0028 -> line 1727
- *   +0x0038 -> line 1728
- *   +0x0040 -> line 1730
- *   +0x0048 -> line 1732
- *   +0x0058 -> line 1735
- *   +0x0064 -> line 1736
- *   +0x006c -> line 1738
- *   +0x007c -> line 1739
- *   +0x0080 -> line 1738
- *   +0x0084 -> line 1739
- *   +0x0090 -> line 1743
- *   +0x0094 -> line 1751
- *   +0x0098 -> line 1743
- *   +0x009c -> line 1751
- *   +0x00a0 -> line 1744
- *   +0x00a4 -> line 1751
- *   +0x00a8 -> line 1744
- *   +0x00ac -> line 1751
- *   +0x00b0 -> line 1745
- *   +0x00b4 -> line 1755
- *   +0x00b8 -> line 1745
- *   +0x00bc -> line 1751
- *   +0x00c8 -> line 1755
- *   +0x00cc -> line 1757
- *   +0x00d8 -> line 1751
- *   +0x00e0 -> line 1755
- *   +0x00e8 -> line 1757
- *   +0x00f0 -> line 1751
- *   +0x00f4 -> line 1757
- *   +0x00f8 -> line 1751
- *   +0x00fc -> line 1757
- *   +0x0104 -> line 1763
- *   +0x0108 -> line 1751
- *   +0x010c -> line 1755
- *   +0x0114 -> line 1757
- *   +0x0124 -> line 1759
- *   +0x0128 -> line 1763
- *   +0x0138 -> line 1764
- *   +0x0140 -> line 1771
- *   +0x0144 -> line 1765
- *   +0x0148 -> line 1772
- *   +0x014c -> line 1774
- *   +0x0150 -> line 1771
- *   +0x0154 -> line 1772
- *   +0x0158 -> line 1774
- *   +0x015c -> line 1777
- *   +0x0160 -> line 1765
- *   +0x0164 -> line 1766
- *   +0x0170 -> line 1767
- *   +0x017c -> line 1771
- *   +0x0184 -> line 1772
- *   +0x018c -> line 1774
- *   +0x0194 -> line 1770
- *   +0x019c -> line 1777
- *   +0x01a0 -> line 1779
- *   +0x01a4 -> line 1782
- *   +0x01a8 -> line 1779
- *   +0x01ac -> line 1782
- *   +0x01b0 -> line 1779
- *   +0x01b4 -> line 1782
- *   +0x01b8 -> line 1783
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glNewList(unsigned int list, unsigned int mode)
 {
     tagListData* pData;
@@ -5983,120 +4623,6 @@ void impPS2glNewList(unsigned int list, unsigned int mode)
         return;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1789–1966 */
-/* addr: 0x00151b20  size: 1168 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1789
- *   +0x0004 -> line 1791
- *   +0x0008 -> line 1789
- *   +0x0020 -> line 1791
- *   +0x0024 -> line 1799
- *   +0x0028 -> line 1792
- *   +0x002c -> line 1791
- *   +0x0034 -> line 1799
- *   +0x003c -> line 1802
- *   +0x0044 -> line 1805
- *   +0x0058 -> line 1806
- *   +0x0060 -> line 1808
- *   +0x0068 -> line 1812
- *   +0x0074 -> line 1813
- *   +0x007c -> line 1814
- *   +0x008c -> line 1815
- *   +0x0094 -> line 1817
- *   +0x00a4 -> line 1820
- *   +0x00b0 -> line 1821
- *   +0x00b4 -> line 1820
- *   +0x00b8 -> line 1821
- *   +0x00bc -> line 1820
- *   +0x00c0 -> line 1821
- *   +0x00c4 -> line 1820
- *   +0x00c8 -> line 1821
- *   +0x00d0 -> line 1826
- *   +0x00d4 -> line 1821
- *   +0x00d8 -> line 1826
- *   +0x00dc -> line 1829
- *   +0x00e0 -> line 1830
- *   +0x00e4 -> line 1835
- *   +0x00e8 -> line 1830
- *   +0x00f0 -> line 1829
- *   +0x00f4 -> line 1830
- *   +0x00f8 -> line 1835
- *   +0x0100 -> line 1836
- *   +0x0108 -> line 1838
- *   +0x0130 -> line 1849
- *   +0x0140 -> line 1851
- *   +0x0160 -> line 1853
- *   +0x0168 -> line 1851
- *   +0x0188 -> line 1854
- *   +0x01a0 -> line 1855
- *   +0x01b8 -> line 1857
- *   +0x01d0 -> line 1858
- *   +0x01fc -> line 1860
- *   +0x0204 -> line 1861
- *   +0x0274 -> line 1883
- *   +0x0278 -> line 1886
- *   +0x0280 -> line 1893
- *   +0x0284 -> line 1887
- *   +0x0288 -> line 1894
- *   +0x028c -> line 1887
- *   +0x0294 -> line 1889
- *   +0x029c -> line 1890
- *   +0x02a4 -> line 1893
- *   +0x02b4 -> line 1894
- *   +0x02bc -> line 1895
- *   +0x02c0 -> line 1907
- *   +0x02c4 -> line 1895
- *   +0x02c8 -> line 1907
- *   +0x02cc -> line 1904
- *   +0x02d0 -> line 1907
- *   +0x02d8 -> line 1906
- *   +0x02dc -> line 1907
- *   +0x02e0 -> line 1904
- *   +0x02e8 -> line 1906
- *   +0x02ec -> line 1907
- *   +0x02fc -> line 1908
- *   +0x030c -> line 1909
- *   +0x031c -> line 1914
- *   +0x0320 -> line 1911
- *   +0x0324 -> line 1912
- *   +0x0328 -> line 1913
- *   +0x032c -> line 1914
- *   +0x0330 -> line 1915
- *   +0x0338 -> line 1916
- *   +0x0340 -> line 1924
- *   +0x0358 -> line 1926
- *   +0x0378 -> line 1928
- *   +0x039c -> line 1934
- *   +0x03a0 -> line 1932
- *   +0x03a4 -> line 1934
- *   +0x03b0 -> line 1936
- *   +0x03b8 -> line 1938
- *   +0x03bc -> line 1939
- *   +0x03d0 -> line 1940
- *   +0x03dc -> line 1942
- *   +0x03e0 -> line 1941
- *   +0x03e4 -> line 1942
- *   +0x03ec -> line 1944
- *   +0x03f0 -> line 1946
- *   +0x03f4 -> line 1944
- *   +0x03fc -> line 1945
- *   +0x0400 -> line 1946
- *   +0x0410 -> line 1947
- *   +0x041c -> line 1948
- *   +0x0428 -> line 1949
- *   +0x0430 -> line 1952
- *   +0x0438 -> line 1956
- *   +0x0440 -> line 1958
- *   +0x0450 -> line 1959
- *   +0x0458 -> line 1962
- *   +0x045c -> line 1961
- *   +0x0460 -> line 1962
- *   +0x0464 -> line 1965
- *   +0x0468 -> line 1963
- *   +0x0470 -> line 1966
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int PS2glComposeStaticDisplayList(tagListData* pListData)
 {
     int i;
@@ -6214,43 +4740,6 @@ int PS2glComposeStaticDisplayList(tagListData* pListData)
     return 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1971–2023 */
-/* addr: 0x001519e0  size: 316 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1971
- *   +0x0004 -> line 1973
- *   +0x0008 -> line 1971
- *   +0x000c -> line 1973
- *   +0x0018 -> line 1975
- *   +0x0024 -> line 1976
- *   +0x002c -> line 1979
- *   +0x0030 -> line 1980
- *   +0x0048 -> line 1983
- *   +0x0054 -> line 1989
- *   +0x005c -> line 1990
- *   +0x006c -> line 1992
- *   +0x0078 -> line 1995
- *   +0x007c -> line 1998
- *   +0x009c -> line 2002
- *   +0x00a4 -> line 2003
- *   +0x00ac -> line 2009
- *   +0x00b0 -> line 2006
- *   +0x00b4 -> line 2009
- *   +0x00b8 -> line 2006
- *   +0x00bc -> line 2011
- *   +0x00c0 -> line 2006
- *   +0x00c4 -> line 2011
- *   +0x00e0 -> line 2014
- *   +0x00ec -> line 2015
- *   +0x00fc -> line 2017
- *   +0x0104 -> line 2018
- *   +0x010c -> line 2019
- *   +0x0120 -> line 2020
- *   +0x0128 -> line 2022
- *   +0x0130 -> line 2023
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glEndList(void)
 {
     tagGLlistcalls* pCalls;
@@ -6291,47 +4780,6 @@ void impPS2glEndList(void)
     g_PS2glContext.pCurListData = NULL;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2026–2102 */
-/* addr: 0x00151880  size: 348 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2026
- *   +0x001c -> line 2030
- *   +0x0024 -> line 2062
- *   +0x0034 -> line 2064
- *   +0x003c -> line 2067
- *   +0x0050 -> line 2069
- *   +0x005c -> line 2071
- *   +0x0064 -> line 2074
- *   +0x0068 -> line 2075
- *   +0x0070 -> line 2076
- *   +0x0078 -> line 2078
- *   +0x008c -> line 2079
- *   +0x009c -> line 2080
- *   +0x00a0 -> line 2081
- *   +0x00a4 -> line 2082
- *   +0x00ac -> line 2085
- *   +0x00b0 -> line 2088
- *   +0x00b4 -> line 2085
- *   +0x00b8 -> line 2088
- *   +0x00c8 -> line 2089
- *   +0x00d8 -> line 2092
- *   +0x00dc -> line 2090
- *   +0x00e4 -> line 2093
- *   +0x00e8 -> line 2092
- *   +0x00ec -> line 2090
- *   +0x00f0 -> line 2093
- *   +0x00fc -> line 2094
- *   +0x010c -> line 2095
- *   +0x0110 -> line 2096
- *   +0x0118 -> line 2098
- *   +0x011c -> line 2100
- *   +0x0120 -> line 2098
- *   +0x0128 -> line 2099
- *   +0x012c -> line 2100
- *   +0x0140 -> line 2102
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glSDLInstancing(unsigned int* pIDs)
 {
     unsigned int uiRealSize;
@@ -6376,34 +4824,6 @@ void PS2glSDLInstancing(unsigned int* pIDs)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2106–2137 */
-/* addr: 0x00151710  size: 360 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2106
- *   +0x0004 -> line 2111
- *   +0x0008 -> line 2106
- *   +0x0010 -> line 2111
- *   +0x0014 -> line 2108
- *   +0x0018 -> line 2111
- *   +0x0020 -> line 2112
- *   +0x0028 -> line 2116
- *   +0x0044 -> line 2118
- *   +0x004c -> line 2116
- *   +0x006c -> line 2119
- *   +0x007c -> line 2120
- *   +0x0090 -> line 2122
- *   +0x00a0 -> line 2123
- *   +0x00c8 -> line 2125
- *   +0x00d0 -> line 2126
- *   +0x0130 -> line 2129
- *   +0x013c -> line 2130
- *   +0x0140 -> line 2129
- *   +0x0148 -> line 2130
- *   +0x0154 -> line 2135
- *   +0x0158 -> line 2137
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glReinitAfterSDLs(void)
 {
     int i;
@@ -6429,81 +4849,6 @@ void PS2glReinitAfterSDLs(void)
     pctx->bTexCubeChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2140–2248 */
-/* addr: 0x00151330  size: 992 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2140
- *   +0x0018 -> line 2144
- *   +0x001c -> line 2142
- *   +0x0020 -> line 2144
- *   +0x002c -> line 2147
- *   +0x003c -> line 2149
- *   +0x004c -> line 2151
- *   +0x0050 -> line 2152
- *   +0x0058 -> line 2153
- *   +0x0060 -> line 2154
- *   +0x0068 -> line 2157
- *   +0x0080 -> line 2159
- *   +0x009c -> line 2160
- *   +0x00ac -> line 2162
- *   +0x00c4 -> line 2163
- *   +0x00d4 -> line 2164
- *   +0x00ec -> line 2165
- *   +0x00f8 -> line 2167
- *   +0x0104 -> line 2168
- *   +0x0120 -> line 2169
- *   +0x0130 -> line 2170
- *   +0x0148 -> line 2171
- *   +0x0154 -> line 2172
- *   +0x0160 -> line 2181
- *   +0x0170 -> line 2183
- *   +0x0180 -> line 2184
- *   +0x0188 -> line 2185
- *   +0x0190 -> line 2188
- *   +0x019c -> line 2189
- *   +0x01a4 -> line 2191
- *   +0x01b0 -> line 2195
- *   +0x01c4 -> line 2197
- *   +0x01d4 -> line 2198
- *   +0x01dc -> line 2199
- *   +0x01e0 -> line 2201
- *   +0x01e4 -> line 2199
- *   +0x01ec -> line 2200
- *   +0x01f0 -> line 2201
- *   +0x01f4 -> line 2202
- *   +0x01fc -> line 2203
- *   +0x0204 -> line 2205
- *   +0x0208 -> line 2206
- *   +0x0210 -> line 2209
- *   +0x021c -> line 2211
- *   +0x0220 -> line 2213
- *   +0x0234 -> line 2214
- *   +0x023c -> line 2215
- *   +0x024c -> line 2216
- *   +0x0250 -> line 2217
- *   +0x0254 -> line 2216
- *   +0x0258 -> line 2217
- *   +0x0264 -> line 2221
- *   +0x0274 -> line 2222
- *   +0x0288 -> line 2224
- *   +0x0298 -> line 2227
- *   +0x02b4 -> line 2229
- *   +0x02bc -> line 2227
- *   +0x02dc -> line 2230
- *   +0x02ec -> line 2231
- *   +0x0300 -> line 2233
- *   +0x0310 -> line 2234
- *   +0x0338 -> line 2236
- *   +0x0340 -> line 2237
- *   +0x03a0 -> line 2240
- *   +0x03ac -> line 2241
- *   +0x03b0 -> line 2240
- *   +0x03b8 -> line 2241
- *   +0x03c4 -> line 2246
- *   +0x03c8 -> line 2248
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glCallSDL(tagListData* pListData)
 {
     _sceDmaTag* pDmaTag;
@@ -6611,70 +4956,6 @@ void PS2glCallSDL(tagListData* pListData)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2251–2358 */
-/* addr: 0x00151130  size: 512 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2251
- *   +0x001c -> line 2254
- *   +0x0028 -> line 2256
- *   +0x0030 -> line 2258
- *   +0x0034 -> line 2259
- *   +0x0040 -> line 2260
- *   +0x0048 -> line 2263
- *   +0x0050 -> line 2265
- *   +0x0054 -> line 2267
- *   +0x005c -> line 2272
- *   +0x0060 -> line 2274
- *   +0x0064 -> line 2272
- *   +0x0068 -> line 2276
- *   +0x006c -> line 2273
- *   +0x0070 -> line 2279
- *   +0x0074 -> line 2270
- *   +0x0078 -> line 2280
- *   +0x007c -> line 2277
- *   +0x0080 -> line 2280
- *   +0x008c -> line 2282
- *   +0x0090 -> line 2283
- *   +0x009c -> line 2285
- *   +0x00a4 -> line 2287
- *   +0x00a8 -> line 2289
- *   +0x00ac -> line 2290
- *   +0x00c0 -> line 2292
- *   +0x00c8 -> line 2303
- *   +0x00d0 -> line 2304
- *   +0x00d4 -> line 2306
- *   +0x00d8 -> line 2307
- *   +0x00e4 -> line 2308
- *   +0x00ec -> line 2311
- *   +0x00fc -> line 2314
- *   +0x0108 -> line 2315
- *   +0x0110 -> line 2316
- *   +0x011c -> line 2317
- *   +0x0124 -> line 2320
- *   +0x012c -> line 2321
- *   +0x013c -> line 2324
- *   +0x0144 -> line 2325
- *   +0x014c -> line 2326
- *   +0x0158 -> line 2327
- *   +0x0160 -> line 2331
- *   +0x0170 -> line 2334
- *   +0x0174 -> line 2336
- *   +0x017c -> line 2337
- *   +0x0188 -> line 2340
- *   +0x018c -> line 2341
- *   +0x0190 -> line 2343
- *   +0x01a0 -> line 2346
- *   +0x01ac -> line 2347
- *   +0x01b4 -> line 2348
- *   +0x01c0 -> line 2349
- *   +0x01c8 -> line 2350
- *   +0x01d0 -> line 2351
- *   +0x01d8 -> line 2352
- *   +0x01e4 -> line 2353
- *   +0x01e8 -> line 2358
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int PS2glSDLModificationHelper(unsigned int pname, unsigned int* params)
 {
     unsigned int uiReturn;
@@ -6780,19 +5061,6 @@ unsigned int PS2glSDLModificationHelper(unsigned int pname, unsigned int* params
     return uiReturn;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2363–2387 */
-/* addr: 0x001510e0  size: 68 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2363
- *   +0x0008 -> line 2364
- *   +0x0010 -> line 2381
- *   +0x0014 -> line 2383
- *   +0x0020 -> line 2384
- *   +0x0030 -> line 2386
- *   +0x0038 -> line 2387
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glCallList(unsigned int list)
 {
     tagListData** ppListData;
@@ -6806,28 +5074,6 @@ void impPS2glCallList(unsigned int list)
         PS2glExecuteListData(pListData);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2390–2412 */
-/* addr: 0x00150f60  size: 384 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2390
- *   +0x0018 -> line 2395
- *   +0x001c -> line 2390
- *   +0x002c -> line 2392
- *   +0x0030 -> line 2395
- *   +0x0038 -> line 2397
- *   +0x0060 -> line 2400
- *   +0x006c -> line 2402
- *   +0x007c -> line 2403
- *   +0x00d4 -> line 2404
- *   +0x00e8 -> line 2405
- *   +0x00f8 -> line 2406
- *   +0x0108 -> line 2408
- *   +0x0118 -> line 2410
- *   +0x0150 -> line 2411
- *   +0x0160 -> line 2412
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glCallLists(int n, unsigned int type, void* lists)
 {
     int I;

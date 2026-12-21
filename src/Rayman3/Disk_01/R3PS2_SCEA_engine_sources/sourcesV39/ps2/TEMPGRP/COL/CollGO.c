@@ -293,29 +293,6 @@ inline float MTH4D_xSqrVector3(MTH4D_tdstVector_* p_stV)
 
 float PS2SQRTF(float x);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGO.c lines 114–167 */
-/* addr: 0x0024d180  size: 352 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 114
- *   +0x0008 -> line 121
- *   +0x0030 -> line 126
- *   +0x0038 -> line 127
- *   +0x0040 -> line 131
- *   +0x0048 -> line 140
- *   +0x006c -> line 141
- *   +0x008c -> line 143
- *   +0x0094 -> line 151
- *   +0x0098 -> line 147
- *   +0x009c -> line 151
- *   +0x00f4 -> line 154
- *   +0x0130 -> line 157
- *   +0x0138 -> line 158
- *   +0x0144 -> line 159
- *   +0x014c -> line 163
- *   +0x0154 -> line 167
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 float MAT_fn_xGetMaxScaleTest(MAT_tdstTransformation_* _hTransform)
 {
     MTH4D_tdstVector_* p_stScale;
@@ -359,67 +336,6 @@ float MAT_fn_xGetMaxScaleTest(MAT_tdstTransformation_* _hTransform)
  * pass a seventh in t2 and this body tests t2: the unused sixth parameter is
  * omitted from the debug record. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGO.c lines 180–309 */
-/* addr: 0x0024cfe0  size: 412 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 180
- *   +0x0020 -> line 188
- *   +0x0024 -> line 180
- *   +0x0034 -> line 189
- *   +0x0038 -> line 190
- *   +0x003c -> line 191
- *   +0x0040 -> line 192
- *   +0x0044 -> line 193
- *   +0x0048 -> line 195
- *   +0x004c -> line 196
- *   +0x0050 -> line 197
- *   +0x0054 -> line 203
- *   +0x005c -> line 206
- *   +0x0064 -> line 208
- *   +0x0068 -> line 209
- *   +0x006c -> line 210
- *   +0x0070 -> line 213
- *   +0x0078 -> line 217
- *   +0x007c -> line 218
- *   +0x0080 -> line 219
- *   +0x0084 -> line 220
- *   +0x0088 -> line 221
- *   +0x008c -> line 223
- *   +0x0090 -> line 224
- *   +0x0094 -> line 225
- *   +0x0098 -> line 226
- *   +0x009c -> line 231
- *   +0x00d0 -> line 235
- *   +0x00d4 -> line 236
- *   +0x00d8 -> line 237
- *   +0x00dc -> line 238
- *   +0x00e0 -> line 240
- *   +0x00e4 -> line 241
- *   +0x00ec -> line 245
- *   +0x010c -> line 254
- *   +0x011c -> line 268
- *   +0x0120 -> line 266
- *   +0x0124 -> line 268
- *   +0x0128 -> line 271
- *   +0x012c -> line 273
- *   +0x0130 -> line 274
- *   +0x0134 -> line 275
- *   +0x0138 -> line 277
- *   +0x013c -> line 279
- *   +0x0140 -> line 280
- *   +0x0144 -> line 281
- *   +0x0148 -> line 282
- *   +0x014c -> line 283
- *   +0x0150 -> line 284
- *   +0x0154 -> line 287
- *   +0x0158 -> line 288
- *   +0x015c -> line 289
- *   +0x0160 -> line 292
- *   +0x0164 -> line 302
- *   +0x0178 -> line 309
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(COL_tdstBoundingSphere_* _hDynamicGeometricObject, MAT_tdstTransformation_* _p_stDynamicGeometricObjectMatrix, void* _hStaticGeometricObject, MAT_tdstTransformation_* _p_stStaticGeometricObjectMatrix, unsigned char _bStaticGeomObjHasNoTransformationMatrix, unsigned char _bDynamicGeomObjHasZoomInsteadOfScale, unsigned char _bHasABoxBoundingVolume)
 {
     float fGap;
@@ -517,38 +433,6 @@ unsigned char COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(COL_tdstBoun
     return (*(unsigned int*)0x70000000 & 0x80000000) != 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGO.c lines 350–406 */
-/* addr: 0x0024ce60  size: 372 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 350
- *   +0x0010 -> line 356
- *   +0x0018 -> line 357
- *   +0x0020 -> line 358
- *   +0x0028 -> line 359
- *   +0x0030 -> line 360
- *   +0x0038 -> line 365
- *   +0x0044 -> line 368
- *   +0x0054 -> line 373
- *   +0x0064 -> line 378
- *   +0x00e4 -> line 380
- *   +0x00ec -> line 384
- *   +0x00f0 -> line 381
- *   +0x00f4 -> line 382
- *   +0x00f8 -> line 383
- *   +0x00fc -> line 384
- *   +0x0100 -> line 380
- *   +0x0108 -> line 381
- *   +0x0114 -> line 382
- *   +0x0120 -> line 383
- *   +0x012c -> line 384
- *   +0x0138 -> line 390
- *   +0x0144 -> line 397
- *   +0x0150 -> line 400
- *   +0x0158 -> line 403
- *   +0x0164 -> line 406
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 static inline unsigned char COL_fn_lHasDynamicType(COL_tdstGVForCollision_* p_stGV)
 {
     COL_tdstCollideObject_* p_stObj = p_stGV->p_stDynamicColObj;
@@ -621,35 +505,6 @@ inline void COL_fn_vComputeCollisionStaticGeomObjWithStaticGeomObj(COL_tdstGVFor
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGO.c lines 477–502 */
-/* addr: 0x0024ccb0  size: 432 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 477
- *   +0x0004 -> line 486
- *   +0x0008 -> line 477
- *   +0x000c -> line 479
- *   +0x0010 -> line 477
- *   +0x0014 -> line 486
- *   +0x0018 -> line 477
- *   +0x0020 -> line 479
- *   +0x0024 -> line 482
- *   +0x002c -> line 483
- *   +0x0034 -> line 485
- *   +0x003c -> line 486
- *   +0x0044 -> line 487
- *   +0x0048 -> line 480
- *   +0x004c -> line 487
- *   +0x0050 -> line 488
- *   +0x0058 -> line 481
- *   +0x0060 -> line 484
- *   +0x0068 -> line 480
- *   +0x006c -> line 491
- *   +0x00ac -> line 498
- *   +0x00b4 -> line 501
- *   +0x0198 -> line 502
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(COL_tdstCollideObject_* _hGeometricObject1, MAT_tdstTransformation_* _p_stGeometricObjectStartMatrix1, MAT_tdstTransformation_* _p_stGeometricObjectEndMatrix1, COL_tdstCollideObject_* _hGeometricObject2, MAT_tdstTransformation_* _p_stGeometricObjectMatrix2, void* _p_vParameter1, short _sParameter2, unsigned char _bStaticGeomObjHasNoTransformationMatrix, unsigned char _bDynamicGeomObjHasZoomInsteadOfScale)
 {
     COL_g_stGVForCol.bStaticGeomObjHasNoTransformationMatrix = _bStaticGeomObjHasNoTransformationMatrix;

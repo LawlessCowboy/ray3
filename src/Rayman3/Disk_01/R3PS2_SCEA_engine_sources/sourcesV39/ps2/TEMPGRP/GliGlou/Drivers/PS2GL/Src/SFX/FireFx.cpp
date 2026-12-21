@@ -1272,29 +1272,6 @@ inline void FireFx_vClearCop0Register24(void)
 
 extern "C" void SDL_UpdateFogs(unsigned int hSDL);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 108–124 */
-/* addr: 0x002ec460  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 108
- *   +0x0004 -> line 122
- *   +0x0008 -> line 108
- *   +0x001c -> line 109
- *   +0x0020 -> line 124
- *   +0x0024 -> line 110
- *   +0x0028 -> line 111
- *   +0x002c -> line 112
- *   +0x0030 -> line 113
- *   +0x0034 -> line 114
- *   +0x0038 -> line 115
- *   +0x003c -> line 116
- *   +0x0040 -> line 117
- *   +0x0044 -> line 118
- *   +0x0048 -> line 119
- *   +0x004c -> line 121
- *   +0x0050 -> line 124
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* C_WaterFx (layout as in WaterFx.cpp); its constructor is emitted in this unit. */
 struct C_WaterFx : C_BaseFx {
     int m_pGrids[2]; /* +0x28 */
@@ -1325,45 +1302,6 @@ extern "C" void GLI_vDrawFireSpriteGroup(GLI_tdstMaterial_* param0, C_Vector* pD
 extern "C" void GLI_vEndWorldSprites(void);
 extern "C" float FRR(float fMin, float fMax);
 extern "C" void sceVu0CopyVector(float* v0, float* v1);
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 112–130 */
-/* addr: 0x002ec9b0  size: 352 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 116
- *   +0x0004 -> line 112
- *   +0x0008 -> line 116
- *   +0x000c -> line 112
- *   +0x0014 -> line 116
- *   +0x0018 -> line 112
- *   +0x001c -> line 116
- *   +0x0020 -> line 112
- *   +0x002c -> line 116
- *   +0x0034 -> line 117
- *   +0x004c -> line 118
- *   +0x0070 -> line 121
- *   +0x0080 -> line 122
- *   +0x00a4 -> line 123
- *   +0x00bc -> line 122
- *   +0x00c0 -> line 123
- *   +0x00cc -> line 127
- *   +0x00d4 -> line 125
- *   +0x00d8 -> line 127
- *   +0x00e0 -> line 123
- *   +0x00e4 -> line 127
- *   +0x00f0 -> line 128
- *   +0x00f4 -> line 127
- *   +0x00fc -> line 128
- *   +0x0104 -> line 127
- *   +0x0108 -> line 128
- *   +0x0118 -> line 129
- *   +0x011c -> line 128
- *   +0x0124 -> line 129
- *   +0x012c -> line 128
- *   +0x0130 -> line 129
- *   +0x0148 -> line 130
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 /* Component accessors: inlined twice (into Process), FX_rY keeps
  * &p->Vector[1] in a saved register like retail. */
@@ -1399,62 +1337,6 @@ inline void C_FireFx::InitOneParticle(C_Vector* p)
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 191–244 */
-/* addr: 0x002ec740  size: 616 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 191
- *   +0x0004 -> line 195
- *   +0x0008 -> line 191
- *   +0x000c -> line 194
- *   +0x0010 -> line 191
- *   +0x0014 -> line 195
- *   +0x0018 -> line 191
- *   +0x0024 -> line 194
- *   +0x0028 -> line 191
- *   +0x002c -> line 196
- *   +0x0030 -> line 191
- *   +0x0034 -> line 200
- *   +0x0038 -> line 191
- *   +0x003c -> line 194
- *   +0x0044 -> line 191
- *   +0x0048 -> line 195
- *   +0x004c -> line 196
- *   +0x0050 -> line 197
- *   +0x0054 -> line 196
- *   +0x0058 -> line 197
- *   +0x0060 -> line 200
- *   +0x006c -> line 202
- *   +0x0070 -> line 204
- *   +0x0074 -> line 207
- *   +0x0078 -> line 208
- *   +0x007c -> line 209
- *   +0x0080 -> line 210
- *   +0x0084 -> line 211
- *   +0x0088 -> line 212
- *   +0x008c -> line 213
- *   +0x0090 -> line 214
- *   +0x0094 -> line 218
- *   +0x009c -> line 222
- *   +0x00a0 -> line 223
- *   +0x00a4 -> line 224
- *   +0x00a8 -> line 225
- *   +0x00ac -> line 226
- *   +0x00b0 -> line 227
- *   +0x00b4 -> line 228
- *   +0x00b8 -> line 229
- *   +0x00bc -> line 230
- *   +0x00c0 -> line 231
- *   +0x00c4 -> line 235
- *   +0x00c8 -> line 239
- *   +0x00cc -> line 235
- *   +0x00dc -> line 236
- *   +0x00e8 -> line 239
- *   +0x0100 -> line 241
- *   +0x0230 -> line 243
- *   +0x0240 -> line 244
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* optimization_level 1 keeps TimeDiff in f21 (no constant folding) and the
  * unrotated loop; schedule on restores retail's scheduling. */
 #pragma push
@@ -1527,21 +1409,6 @@ asm { .set reorder }
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 295–313 */
-/* addr: 0x002ec6e0  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 295
- *   +0x000c -> line 297
- *   +0x0010 -> line 299
- *   +0x0018 -> line 306
- *   +0x0020 -> line 308
- *   +0x0028 -> line 309
- *   +0x0030 -> line 310
- *   +0x0040 -> line 312
- *   +0x0048 -> line 313
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void FireFx_vProcess(void)
 {
     tdstBaseFxListElement_* p;
@@ -1560,23 +1427,6 @@ test:
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 317–339 */
-/* addr: 0x002ec660  size: 120 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 317
- *   +0x000c -> line 319
- *   +0x0010 -> line 321
- *   +0x0018 -> line 328
- *   +0x0020 -> line 330
- *   +0x0040 -> line 331
- *   +0x0048 -> line 332
- *   +0x0050 -> line 334
- *   +0x0058 -> line 336
- *   +0x0060 -> line 338
- *   +0x0068 -> line 339
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void FireFx_vDisplay(void)
 {
     tdstBaseFxListElement_* p;
@@ -1600,30 +1450,11 @@ test:
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 345–345 */
-/* addr: 0x002ec650  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 345
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void FireFx_vDesinit(void)
 {
     FireFx_g_List.DeleteAll();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 350–360 */
-/* addr: 0x002ec600  size: 68 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 350
- *   +0x000c -> line 353
- *   +0x001c -> line 355
- *   +0x0024 -> line 357
- *   +0x002c -> line 358
- *   +0x0034 -> line 360
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void FireFx_vAddObjectToDisplay(GEO_tdstGeometricObject_* pObj)
 {
     C_FireFx* p;
@@ -1636,17 +1467,6 @@ void FireFx_vAddObjectToDisplay(GEO_tdstGeometricObject_* pObj)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FireFx.cpp lines 364–373 */
-/* addr: 0x002ec4c0  size: 308 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 364
- *   +0x0020 -> line 368
- *   +0x0034 -> line 370
- *   +0x0110 -> line 372
- *   +0x011c -> line 373
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline C_FireFx::C_FireFx(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* hVisualMaterial, GEO_tdstGeometricObject_* pObj)
 {
     unsigned int i;
