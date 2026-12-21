@@ -69,6 +69,70 @@ void AGO2_MEM_Shrink(void);
 void AGO2_MEM_Init(void);
 char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle);
 
+/* AGO2_MEM_Alloc is the first function of this unit: retail places it at the
+ * highest address of AGO2_Mem.o (0x1e0dc0), its per-function compile unit is
+ * named AGO2_Mem.c, its lines (139-240) precede AGO2_MEM_GetPointerFromHandle
+ * (251-260), and it uses this file's static memory-manager state. */
+extern void* memset(void*, int, unsigned int);
+
+/* addr: 0x001e0dc0  size: 532 bytes */
+unsigned int AGO2_MEM_Alloc(unsigned int Size)
+{
+    unsigned int i;
+    unsigned int TempSize;
+    unsigned int* Pointer;
+    unsigned int MinZone;
+    unsigned int MinDifference;
+    unsigned int j;
+    unsigned int Difference;
+
+    if (g_AGO2_MEM_NbOfAllocatedBlocs >= 5000)
+    {
+        printf("AGO2 : Too many allocations done !!\n");
+        return 0;
+    }
+
+    TempSize = (Size + 0x1F) & 0xFFFFFFF0;
+
+    for (i = 0; i < g_AGO2_MEM_NumberOfFreeZones && g_AGO2_MEM_FreeZones[i].Size < TempSize; i++);
+
+    if (i == g_AGO2_MEM_NumberOfFreeZones)
+    {
+        if (g_AGO2_MEM_NumberOfFreeZones < 2)
+            return 0;
+        AGO2_MEM_Shrink();
+        return AGO2_MEM_Alloc(Size);
+    }
+
+    MinDifference = g_AGO2_MEM_FreeZones[i].Size - TempSize;
+    MinZone = i;
+    for (j = i + 1; j < g_AGO2_MEM_NumberOfFreeZones; j++)
+    {
+        if (g_AGO2_MEM_FreeZones[j].Size < TempSize)
+        {
+            Difference = g_AGO2_MEM_FreeZones[j].Size - TempSize;
+            if (Difference < MinDifference)
+            {
+                MinDifference = Difference;
+                MinZone = j;
+            }
+        }
+    }
+
+    g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer = g_AGO2_MEM_FreeZones[MinZone].pStart;
+    memset((void*)g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer, 0, TempSize);
+    g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Handle = g_AGO2_MEM_CurrentHandle;
+    g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Size = TempSize;
+    Pointer = (unsigned int*)g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer;
+    *Pointer = g_AGO2_MEM_CurrentHandle;
+    *(Pointer + 1) = TempSize;
+    g_AGO2_MEM_FreeZones[MinZone].pStart += TempSize;
+    g_AGO2_MEM_FreeZones[MinZone].Size -= TempSize;
+    g_AGO2_MEM_NbOfAllocatedBlocs++;
+    g_AGO2_MEM_CurrentHandle++;
+    return g_AGO2_MEM_CurrentHandle - 1;
+}
+
 
 char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle)
 {

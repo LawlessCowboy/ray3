@@ -6003,7 +6003,7 @@ inline void* operator new(unsigned int, void* p)
 }
 
 extern "C" float PS2_dl_cosf(float x);
-extern "C" void GLIPS2_vAddMatrixDeformationEffect(MTH3D_tdstVector_* pPosition, unsigned int ulType, float fSize, float fSize2);
+extern "C" void GLIPS2_vAddMatrixDeformationEffect(MTH3D_tdstVector_* pPosition, float fSize, unsigned int ulType, float fSize2);
 extern "C" void GLIPS2_vMakeWaterEffect(MTH3D_tdstVector_* pPosition);
 extern "C" unsigned int strlen(const char* s);
 
@@ -6340,7 +6340,7 @@ extern "C" void AGO3_vAddPart(unsigned int PartNumber, MTH3D_tdstVector_* pPosit
         break;
 
     case 3:
-        GLIPS2_vAddMatrixDeformationEffect(pPosition, 0, 1.0f, 1.0f);
+        GLIPS2_vAddMatrixDeformationEffect(pPosition, 1.0f, 0, 1.0f);
         break;
 
     case 4:
@@ -6371,7 +6371,7 @@ extern "C" void AGO3_vAddPart(unsigned int PartNumber, MTH3D_tdstVector_* pPosit
             Pos2.xX = pPosition->xX + AGO3_M_xRand(-1.0f, 1.0f);
             Pos2.xY = pPosition->xY + AGO3_M_xRand(-1.0f, 1.0f);
             Pos2.xZ = pPosition->xZ + AGO3_M_xRand(-1.0f, 1.0f);
-            GLIPS2_vAddMatrixDeformationEffect(&Pos2, 0, 1.2f, 1.2f);
+            GLIPS2_vAddMatrixDeformationEffect(&Pos2, 1.2f, 0, 1.2f);
         }
         break;
 
@@ -6398,7 +6398,7 @@ extern "C" void AGO3_vAddPart(unsigned int PartNumber, MTH3D_tdstVector_* pPosit
             Pos.xX = pPosition->xX + AGO3_M_xRand(-1.0f, 1.0f);
             Pos.xY = pPosition->xY + AGO3_M_xRand(-1.0f, 1.0f);
             Pos.xZ = pPosition->xZ + AGO3_M_xRand(-1.0f, 1.0f);
-            GLIPS2_vAddMatrixDeformationEffect(&Pos, 0, 1.2f, 1.2f);
+            GLIPS2_vAddMatrixDeformationEffect(&Pos, 1.2f, 0, 1.2f);
         }
         break;
     }

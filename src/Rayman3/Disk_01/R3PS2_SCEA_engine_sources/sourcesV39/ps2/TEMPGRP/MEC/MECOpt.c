@@ -238,7 +238,7 @@ void MEC_fn_vSpeedLimit(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransfor
 void MEC_fn_vPositionLimit(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stSafePreviousPosition);
 void MEC_fn_vAdditionnalTranslation(DNM_stDynamics* p_stDynamic);
 void MEC_fn_vImposeRotation(DNM_stDynamics* p_stDynamic);
-void MEC_fn_vAddStream(DNM_stDynamics* p_stDynamic, int xDT, unsigned char bSlide);
+void MEC_fn_vAddStream(DNM_stDynamics* p_stDynamic, float xDT, unsigned char bSlide);
 void MEC_fn_vProposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix);
 void MEC_fn_vAddSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix);
 void MEC_fn_vImposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix);
@@ -281,7 +281,7 @@ inline float MTH_M_xMax(float _xA, float _xB)
 
 extern void MAT_fn_vSetRotationMatrix(MAT_tdstTransformation_*, MTH3D_tdstMatrix_*);
 
-extern void MEC_fn_vComputeStream(MTH3D_tdstVector_*, DNM_stDynamics*, int);
+extern void MEC_fn_vComputeStream(MTH3D_tdstVector_* p_stStream, DNM_stDynamics* p_stDynamic, float xDT, unsigned char bSlide);
 
 extern void MAT_fn_vInvert(MAT_tdstTransformation_*, MAT_tdstTransformation_*);
 extern void MAT_fn_vRotateVector(MTH3D_tdstVector_*, MAT_tdstTransformation_*, MTH3D_tdstVector_*);
@@ -534,10 +534,10 @@ void MEC_fn_vProposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransf
     stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ; if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2]; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
-void MEC_fn_vAddStream(DNM_stDynamics* p_stDynamic, int xDT, unsigned char bSlide)
+void MEC_fn_vAddStream(DNM_stDynamics* p_stDynamic, float xDT, unsigned char bSlide)
 {
     MTH3D_tdstVector_ stTranslation;
-    MEC_fn_vComputeStream(&stTranslation, p_stDynamic, xDT);
+    MEC_fn_vComputeStream(&stTranslation, p_stDynamic, xDT, bSlide);
     p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xX += stTranslation.xX;
     p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xY += stTranslation.xY;
     p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xZ += stTranslation.xZ;

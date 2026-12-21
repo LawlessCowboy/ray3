@@ -271,7 +271,7 @@ extern int MEC_fn_bDynamicsNeedCollide(DNM_stDynamics* p_stDynamic);
 extern int MEC_fn_bNoMove(DNM_stDynamics* p_stDynamic);
 extern int MEC_fn_lComputeCall(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, float xDT, float xCoef);
 extern void MEC_fn_vAddSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix);
-extern void MEC_fn_vAddStream(DNM_stDynamics* p_stDynamic, int bSlide, float xDT);
+extern void MEC_fn_vAddStream(DNM_stDynamics* p_stDynamic, float xDT, unsigned char bSlide);
 extern void MEC_fn_vAddTiltSpeed(DNM_stDynamics* p_stDynamic, float xDT);
 extern void MEC_fn_vAdditionnalTranslation(DNM_stDynamics* p_stDynamic);
 extern void MEC_fn_vAdjustScaleData(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix);
@@ -715,7 +715,7 @@ DNM_stDynamics* MEC_p_stDynamicsBaseMechanics(DNM_stDynamics* p_stDynamic, HIE_t
         if (DNM_M_bDynamicsIsStream(p_stDynamic))
         {
             if (p_stDynamic->m_tdstDynamicsAdvancedBlock.m_xStreamPrority == 0.0f)
-                MEC_fn_vAddStream(p_stDynamic, TRUE, xMul);
+                MEC_fn_vAddStream(p_stDynamic, xMul, TRUE);
         }
 
         /* inertia */
@@ -764,7 +764,7 @@ DNM_stDynamics* MEC_p_stDynamicsBaseMechanics(DNM_stDynamics* p_stDynamic, HIE_t
         if (DNM_M_bDynamicsIsStream(p_stDynamic))
         {
             if (p_stDynamic->m_tdstDynamicsAdvancedBlock.m_xStreamPrority == 1.0f)
-                MEC_fn_vAddStream(p_stDynamic, FALSE, xMul);
+                MEC_fn_vAddStream(p_stDynamic, xMul, FALSE);
         }
 
         /* Speed limit */

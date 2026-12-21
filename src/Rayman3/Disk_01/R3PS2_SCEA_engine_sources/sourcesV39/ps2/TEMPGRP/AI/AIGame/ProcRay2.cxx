@@ -779,8 +779,9 @@ extern "C" char* Strcat(char*, const char*);
 tdstNodeInterpret_* fn_p_stTextSuperImposed(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     tdstGetSetParam_ stParam;
-    fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     TEXT_gc_ViewportFixed = stParam.uParam.lValue;
+    return p_stTree;
 }
 
 tdstNodeInterpret_* fn_p_stTextIntegerParameter(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
@@ -2234,8 +2235,9 @@ tdstNodeInterpret_* fn_p_stSetSPOCoordinates(HIE_tdstSuperObject_* p_SuperObjPer
     if (ucNbArrays > 4) {
         ucNbArrays = 4;
     }
-    fn_v_TranslateObjectsLinkedToSpos(p_SuperObjPerso, p_stTree, &stParam, &stTranslation, hSpo, ucNbArrays);
+    p_stTree = fn_v_TranslateObjectsLinkedToSpos(p_SuperObjPerso, p_stTree, &stParam, &stTranslation, hSpo, ucNbArrays);
     g_bNoInterpolationForThisSPOMove = 0;
+    return p_stTree;
 }
 
 /* MTH_M_xNeg: negating the parameter in place keeps retail's FPR colouring. */
@@ -2416,7 +2418,8 @@ extern "C" tdstNodeInterpret_* fn_p_stSPORotate(HIE_tdstSuperObject_* p_SuperObj
     if (ucNbArrays > 4) {
         ucNbArrays = 4;
     }
-    fn_v_RotateObjectsLinkedToSpos(p_SuperObjPerso, p_stTree, &stParam, &stRotationMatrix, hSpo, ucNbArrays);
+    p_stTree = fn_v_RotateObjectsLinkedToSpos(p_SuperObjPerso, p_stTree, &stParam, &stRotationMatrix, hSpo, ucNbArrays);
+    return p_stTree;
 }
 
 tdstNodeInterpret_* fn_p_stSPORotateToIdentity(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)

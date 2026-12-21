@@ -11,6 +11,10 @@ typedef struct SECT_tdstSector_ SECT_tdstSector_;
 typedef struct SCT_tdstListOfSoundEvent_ SCT_tdstListOfSoundEvent_;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
 typedef union _SND_tduRefEvt _SND_tduRefEvt;
+union _SND_tduRefEvt {
+    unsigned int Id; /* +0x0 */
+    int pstPtr; /* +0x0 */
+};
 
 union GEO_tduVSObject_ {
     int p_stGeometricObject; /* +0x0 */
@@ -64,10 +68,6 @@ struct GEO_tdstEdge_ {
     /* array */ int st_VectorPoints[2]; /* +0x4 */
 };
 
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    int pstPtr; /* +0x0 */
-};
 
 int GeoHandle;
 float VoidReal;

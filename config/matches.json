@@ -58186,10 +58186,10 @@
     },
     "0x00357d30": {
       "address": "0x00357d30",
-      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "@515",
       "size": 37,
-      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO2.c",
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO2_Mem.c",
       "status": "MATCH"
     },
     "0x00357d60": {
@@ -80988,10 +80988,10 @@
     },
     "0x001e0dc0": {
       "address": "0x001e0dc0",
-      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "AGO2_MEM_Alloc",
       "size": 532,
-      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO2.c",
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO2_Mem.c",
       "status": "MATCH"
     },
     "0x001e0fe0": {

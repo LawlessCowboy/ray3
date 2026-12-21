@@ -263,7 +263,7 @@ extern short INO_fn_wActivateDevice(stDevice*);
 extern short INO_fn_wInvalidateHandle(stDevice**);
 extern void INO_fn_vRelease(void);
 extern void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
-extern signed char INO_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, stDevice* pDevice, float xFadeOutStopValue, float xFadeOutTime);
+extern signed char INO_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, stDevice* pDevice, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime);
 extern void INO_fn_vStopAllFFBEffectForAllDevice(void);
 extern void INO_fn_vStopAllFFBEffectForDevice(unsigned int ulCurrentTime, stDevice* pDevice);
 extern void INO_fn_vStopFFBEffect(unsigned int ulCurrentTime, stDevice* pDevice, signed char cEffectNumber);
@@ -689,7 +689,7 @@ void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
 
 signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime)
 {
-    return INO_fn_cStopFFBEffectWithFade(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeOutStopValue, xFadeOutTime);
+    return INO_fn_cStopFFBEffectWithFade(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber, xFadeOutStopValue, xFadeOutTime);
 }
 
 void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)

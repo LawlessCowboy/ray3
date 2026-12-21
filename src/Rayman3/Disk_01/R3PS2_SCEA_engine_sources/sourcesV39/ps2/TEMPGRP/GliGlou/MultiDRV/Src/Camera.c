@@ -46,7 +46,7 @@ struct GLD_tdstDeviceAttributes_ {
     stRECT rtWindowRect; /* +0x50 */
 };
 
-static GLI_tdstCamera_* p_stCamAntiBug;
+GLI_tdstCamera_* p_stCamAntiBug;
 int GLI_BIG_GLOBALS_gs_st_CameraMatrix;
 float GLI_g_fCurrentCameraxAngle;
 char GLI_g_StereoVisionMode;

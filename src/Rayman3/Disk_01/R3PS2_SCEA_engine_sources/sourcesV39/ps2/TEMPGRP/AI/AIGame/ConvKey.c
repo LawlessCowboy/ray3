@@ -119,5 +119,5 @@ tdstKeyWordEntry_ a_stKeyWordTable[37] = {
 
 tdstNodeInterpret_* fn_p_stEvalKeyWord(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    a_stKeyWordTable[p_stTree->uDummy.uId.eKeyWordId].p_fn_p_stKeyWordFunction(p_SuperObjPerso, (tdstNodeInterpret_ *)((unsigned char *)p_stTree + 8), p_stValue);
+    return a_stKeyWordTable[p_stTree->uDummy.uId.eKeyWordId].p_fn_p_stKeyWordFunction(p_SuperObjPerso, (tdstNodeInterpret_ *)((unsigned char *)p_stTree + 8), p_stValue);
 }

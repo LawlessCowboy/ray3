@@ -131,7 +131,7 @@ CINE_tdstCine_* CINE_fn_pFindCine(char* szName);
 #pragma optimize_for_size reset
 
 void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor);
-void* HMU_fn_p_vMalloc(unsigned int uiSize);
+void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 extern unsigned int g_ulMode;
 void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSuperObject);
 void MEC_vImposeRotationMatrix(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation_* hRotationMatrix);
@@ -516,7 +516,7 @@ void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
 
         if (hElement->bIsASubAnim)
         {
-            hElement->hSubAnimInUse = (tdstSubAnimInUse_*)HMU_fn_p_vMalloc(0x28);
+            hElement->hSubAnimInUse = (tdstSubAnimInUse_*)HMU_fn_p_vMalloc(0x28, 1);
             hElement->hSubAnimInUse->p_stTheSubAnim = &hElement->stSubAnim;
             hElement->hSubAnimInUse->ulCustombit = 0;
             hElement->hSubAnimInUse->xFrameNumber = 0;

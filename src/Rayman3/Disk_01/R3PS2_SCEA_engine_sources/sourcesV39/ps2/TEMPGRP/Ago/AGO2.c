@@ -166,14 +166,6 @@ int g_PadCircle;
 float g_ffFrameTime;
 float g_fTimeDifference;
 float g_AGO_AnimTimeScale;
-/* The memory manager state lives in AGO2_Mem.c (its symbols are file-local
- * there, so the debug record that attributes AGO2_MEM_Alloc to this unit is
- * off by one function at the object boundary). */
-extern unsigned int g_AGO2_MEM_NbOfAllocatedBlocs;
-extern unsigned int g_AGO2_MEM_CurrentHandle;
-extern unsigned int g_AGO2_MEM_NumberOfFreeZones;
-extern AGO2_MEM_HandleDescriptors_ g_AGO2_MEM_HandleDescriptors[5000];
-extern AGO2_MEM_FreeZone_ g_AGO2_MEM_FreeZones[1000];
 void AGO2_MEM_Shrink(void);
 extern int printf(const char*, ...);
 float PS2SQRTF(float x);
@@ -3112,61 +3104,4 @@ void AGO2_vTestExploseWall(void)
             }
         }
     }
-}
-
-unsigned int AGO2_MEM_Alloc(unsigned int Size)
-{
-    unsigned int i;
-    unsigned int TempSize;
-    unsigned int* Pointer;
-    unsigned int MinZone;
-    unsigned int MinDifference;
-    unsigned int j;
-    unsigned int Difference;
-
-    if (g_AGO2_MEM_NbOfAllocatedBlocs >= 5000)
-    {
-        printf("AGO2 : Too many allocations done !!\n");
-        return 0;
-    }
-
-    TempSize = (Size + 0x1F) & 0xFFFFFFF0;
-
-    for (i = 0; i < g_AGO2_MEM_NumberOfFreeZones && g_AGO2_MEM_FreeZones[i].Size < TempSize; i++);
-
-    if (i == g_AGO2_MEM_NumberOfFreeZones)
-    {
-        if (g_AGO2_MEM_NumberOfFreeZones < 2)
-            return 0;
-        AGO2_MEM_Shrink();
-        return AGO2_MEM_Alloc(Size);
-    }
-
-    MinDifference = g_AGO2_MEM_FreeZones[i].Size - TempSize;
-    MinZone = i;
-    for (j = i + 1; j < g_AGO2_MEM_NumberOfFreeZones; j++)
-    {
-        if (g_AGO2_MEM_FreeZones[j].Size < TempSize)
-        {
-            Difference = g_AGO2_MEM_FreeZones[j].Size - TempSize;
-            if (Difference < MinDifference)
-            {
-                MinDifference = Difference;
-                MinZone = j;
-            }
-        }
-    }
-
-    g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer = g_AGO2_MEM_FreeZones[MinZone].pStart;
-    memset((void*)g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer, 0, TempSize);
-    g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Handle = g_AGO2_MEM_CurrentHandle;
-    g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Size = TempSize;
-    Pointer = (unsigned int*)g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer;
-    *Pointer = g_AGO2_MEM_CurrentHandle;
-    *(Pointer + 1) = TempSize;
-    g_AGO2_MEM_FreeZones[MinZone].pStart += TempSize;
-    g_AGO2_MEM_FreeZones[MinZone].Size -= TempSize;
-    g_AGO2_MEM_NbOfAllocatedBlocs++;
-    g_AGO2_MEM_CurrentHandle++;
-    return g_AGO2_MEM_CurrentHandle - 1;
 }
