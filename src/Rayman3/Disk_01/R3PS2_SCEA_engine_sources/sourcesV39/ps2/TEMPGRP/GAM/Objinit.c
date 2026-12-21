@@ -1500,7 +1500,7 @@ struct SectorCache_ {
 extern SectorCache_ GLOBAL_SectorCache[128];
 int gp_stInactiveDynamicWorld;
 int gp_stDynamicWorld;
-int g_lSoundObjectTypeAnim;
+extern int g_lSoundObjectTypeAnim;
 tdstEngineStructure_ g_stEngineStructure;
 unsigned short g_DEMO_KeybTest;
 int gp_stNewDynamicWorld;

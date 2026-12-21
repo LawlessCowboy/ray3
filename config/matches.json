@@ -65672,6 +65672,22 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
       "status": "MATCH"
     },
+    "0x0036a038": {
+      "address": "0x0036a038",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "__vt__14C_CharacterSdl",
+      "size": 12,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLMain.cpp",
+      "status": "MATCH"
+    },
+    "0x0036a048": {
+      "address": "0x0036a048",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "__vt__5C_Sdl",
+      "size": 12,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLMain.cpp",
+      "status": "MATCH"
+    },
     "0x0036a060": {
       "address": "0x0036a060",
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",

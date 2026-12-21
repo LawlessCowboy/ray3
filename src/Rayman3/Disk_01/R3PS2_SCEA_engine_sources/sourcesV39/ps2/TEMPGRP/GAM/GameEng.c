@@ -1625,7 +1625,7 @@ tdstEngineStructure_ g_stEngineStructure;
 short g_xFixIndex;
 tdstAlways_ g_stAlways;
 HIE_tdstSuperObject_* g_a_hSOCurrentMainSector[4];
-int g_lSoundObjectTypeAnim;
+extern int g_lSoundObjectTypeAnim;
 unsigned char g_ucIsEdInGhostMode;
 unsigned short g_DEMO_KeybTest;
 int g_p_stCurrentMatrix;

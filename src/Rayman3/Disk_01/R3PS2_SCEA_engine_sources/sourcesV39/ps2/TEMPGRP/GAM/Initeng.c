@@ -1721,8 +1721,8 @@ int g_a_hSOCurrentMainSector[4];
 int SECT_hFatherSector;
 char GLI_cGlobalFogIsOn;
 int g_a_pfnDynamicFunction[2];
-_SND_tduRefEvt g_stBeginMapSoundEvent;
-int g_lSoundObjectTypeMusic;
+extern _SND_tduRefEvt g_stBeginMapSoundEvent;
+extern int g_lSoundObjectTypeMusic;
 unsigned char g_bInGameMenu;
 int g_AlphabetCharacterPointer;
 unsigned char GLI_g_bSaveFog;
@@ -1738,7 +1738,7 @@ int g_iArraySizes;
 stFile_ ax_FileCache[2048];
 unsigned char g_ucDebugCamera;
 int iNumLoop;
-int g_lSoundObjectTypeAnim;
+extern int g_lSoundObjectTypeAnim;
 
 DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_* h_Dynam);
 unsigned char GMT_fn_b_ulIsValid(GMT_tdstGameMaterial_* hGameMaterial);
@@ -1778,8 +1778,7 @@ void WPG_fn_vReinitAllGraphs(void);
 void CAM_fn_vActualizeAViewport(int lViewport);
 void GLI_vInitWaterplaneModule(void);
 void GAM_fn_vSaveBlockEventSlotMemory(_SND_tdstBlockEvent* pst_BlockEvent, int s32_Index);
-int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId,
-                               _SND_tduRefEvt u_RefEvt, void* pData, void* pData2);
+int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 void MOR_fn_vRemoveAllMorphedObjects(void);
 void SPO_ReinitSuperimposedArray(void);
 void IPT_fn_vActivateAllEntryElements(void);
@@ -1814,8 +1813,7 @@ void* SAI_fn_p_vGetTableValuePointerOf(void* p_vValue, unsigned short eFlags);
 void GLI_vInitWaterplaneModule(void);
 void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdstSuperObject_* h_SupObject);
 _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index);
-int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId,
-                               _SND_tduRefEvt u_RefEvt, void* pData, void* pData2);
+int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 void GAM_MultiVP_fn_vInitMultiPlayerMode(void);
 void IPO_fn_vLevelReInitRLI(void);
 void CAM_fn_vAssignCameraToAViewport(int lViewportNumber, HIE_tdstSuperObject_* hCamera);
@@ -1940,7 +1938,7 @@ void fn_vInitDeadLoop(void)
     if (g_stEngineStructure.eEngineMode == 7 && g_bBeginMapSoundEventFlag)
     {
         uSoundEvent.pstPtr = GAM_p_stGetBlockEventSlotMemory(0);
-        SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, uSoundEvent, NULL, NULL);
+        SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, uSoundEvent, 0, NULL);
     }
 
     GAM_MultiVP_fn_vInitMultiPlayerMode();
@@ -1995,7 +1993,7 @@ void fn_vReinitTheMap(void)
     if (g_bBeginMapSoundEventFlag)
     {
         GAM_fn_vSaveBlockEventSlotMemory(g_stBeginMapSoundEvent.pstPtr, 0);
-        SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, g_stBeginMapSoundEvent, NULL, NULL);
+        SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, g_stBeginMapSoundEvent, 0, NULL);
     }
 
     MOR_fn_vRemoveAllMorphedObjects();

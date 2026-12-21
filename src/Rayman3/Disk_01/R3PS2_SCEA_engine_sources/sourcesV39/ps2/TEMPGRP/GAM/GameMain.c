@@ -625,7 +625,7 @@ short hDevice;
 char g_cChooseLevel;
 /* aggregate */ int g_st_3DOS_EntryActions;
 /* aggregate */ int g_a_pfnDynamicFunction;
-_SND_tduRefEvt g_stBeginMapSoundEvent;
+extern _SND_tduRefEvt g_stBeginMapSoundEvent;
 int gp_lBeginMapSoundEventID;
 int g_hStaticCollisionGeoObj;
 int g_hCollisionGeoObj;

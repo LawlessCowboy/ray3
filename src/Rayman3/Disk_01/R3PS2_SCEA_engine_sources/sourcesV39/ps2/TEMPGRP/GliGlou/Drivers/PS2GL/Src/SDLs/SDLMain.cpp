@@ -910,10 +910,12 @@ struct C_Sdl {
     int m_SkinIndex; /* +0x3c */
     GLI_tdstMaterial_* m_SkinMaterial; /* +0x40 */
     int m_bIsBlinking; /* +0x44 */
+    /* vtable pointer at +0x48 (retail __vt__5C_Sdl: Start; MWCC places it
+       after the data members, so the member offsets are unchanged). */
+    virtual void Start(void);
     void StealthDestroy(void);
     void Draw(int bProcessRefs);
     void End(void);
-    void Start(void);
     void UpdateFogs(void);
     void ProcessAllRefs(void);
     void Preprocess(void);
@@ -2196,7 +2198,6 @@ unsigned int SDL_g_HasDrawn;
 float GLI_g_fBSMultiplicatorMap = 1.00001f;
 float GLI_g_fBSMultiplicatorActor = 5.00001f;
 unsigned int GLI_g_SDLIsBlinking;
-anon_2 __vt__14C_CharacterSdl;
 unsigned int GLI_g_InstanceLists;
 tagGLcontext g_PS2glContext;
 void (*PS2glLiberator)(void*);
@@ -2225,7 +2226,6 @@ unsigned int GLI_g_bInterpol;
 unsigned int GLI_g_NO_INTERPOLATION_FOR_NEXT_FRAME;
 int PS2glReallocator;
 void* (*PS2glAllocator64)(unsigned int size);
-anon_0 __vt__5C_Sdl;
 
 /* The sprite controller class is shared with VUSprites.cpp; only the data
  * members and the constructor are needed here. */

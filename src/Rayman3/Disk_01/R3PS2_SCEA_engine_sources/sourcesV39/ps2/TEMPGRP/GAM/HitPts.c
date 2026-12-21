@@ -144,7 +144,7 @@ tdstDisplayVignetteDuringPlaying_ g_stDisplayVignetteDuringPlaying;
 char g_cChooseLevel;
 tdst_EntryActions_ g_st_3DOS_EntryActions;
 int g_a_pfnDynamicFunction[2];
-_SND_tduRefEvt g_stBeginMapSoundEvent;
+extern _SND_tduRefEvt g_stBeginMapSoundEvent;
 int gp_lBeginMapSoundEventID;
 int g_hStaticCollisionGeoObj;
 int g_hCollisionGeoObj;

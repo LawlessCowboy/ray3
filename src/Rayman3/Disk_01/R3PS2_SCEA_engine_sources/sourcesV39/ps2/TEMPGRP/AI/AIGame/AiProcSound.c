@@ -2945,22 +2945,22 @@ struct SECT_tdstListOfSOSectorsInActivityInteraction_ {
 };
 
 unsigned char g_bUseMarkersForNextRequest;
-int g_lSoundObjectTypeMusic;
-int g_lSoundVolumeLineMenu;
+extern int g_lSoundObjectTypeMusic;
+extern int g_lSoundVolumeLineMenu;
 
 /* Defined by AIBase/Intell.c; keep the recovered return type visible here so
  * MWCC does not fall back to an implicit int for this cross-TU call. */
 tdstNodeInterpret_* fn_p_stEvalTree(HIE_tdstSuperObject_* p_SuperObjPerso,
                                     tdstNodeInterpret_* p_stTree,
                                     tdstGetSetParam_* p_stValue);
-int g_lSoundVolumeLineAmbiance;
-int g_lSoundVolumeLineMusic;
-int g_lSoundVolumeLineVoices;
-int g_lSoundVolumeLineSound;
-int g_lSoundObjectTypeMenu;
-int g_lSoundObjectTypeAmbiance;
-int g_lSoundObjectTypeVoice;
-int g_lSoundObjectTypeAnim;
+extern int g_lSoundVolumeLineAmbiance;
+extern int g_lSoundVolumeLineMusic;
+extern int g_lSoundVolumeLineVoices;
+extern int g_lSoundVolumeLineSound;
+extern int g_lSoundObjectTypeMenu;
+extern int g_lSoundObjectTypeAmbiance;
+extern int g_lSoundObjectTypeVoice;
+extern int g_lSoundObjectTypeAnim;
 
 void SND_fn_p_stPS2SetReverbOn(int s32_Channels, int s32_On);
 void fn_vOnAIErm_M_UpdateLastError(int FatalErrorNum, char* szMsg);

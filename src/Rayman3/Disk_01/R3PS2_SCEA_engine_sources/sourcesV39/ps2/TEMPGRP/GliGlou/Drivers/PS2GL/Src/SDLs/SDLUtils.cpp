@@ -135,7 +135,8 @@ struct C_Sdl {
     int m_SkinIndex; /* +0x3c */
     struct GLI_tdstMaterial_* m_SkinMaterial; /* +0x40 */
     int m_bIsBlinking; /* +0x44 */
-    virtual ~C_Sdl(); /* vtable pointer at +0x48 (retail __vt__5C_Sdl) */
+    /* vtable pointer at +0x48 (retail __vt__5C_Sdl: Start, its only slot). */
+    virtual void Start(void);
     static void* operator new(unsigned int uiSize);
     void Init(void);
     C_Sdl() { Init(); }

@@ -20,19 +20,19 @@ unsigned int g_aSoundEventID[11] = {
     0x0064000A
 };
 int g_aSoundEvent[11] = { 0 };
-int g_lSoundObjectTypeMenu;
-int g_lSoundObjectTypeAnim;
-int g_lSoundObjectTypeMusic;
-int g_lSoundObjectTypeVoice;
-int g_lSoundVolumeLineMenu;
-int g_lSoundVolumeLineAmbiance;
-int g_lSoundVolumeLineSound;
-int g_lSoundVolumeLineMusic;
-int g_lSoundVolumeLineVoices;
+extern int g_lSoundObjectTypeMenu;
+extern int g_lSoundObjectTypeAnim;
+extern int g_lSoundObjectTypeMusic;
+extern int g_lSoundObjectTypeVoice;
+extern int g_lSoundVolumeLineMenu;
+extern int g_lSoundVolumeLineAmbiance;
+extern int g_lSoundVolumeLineSound;
+extern int g_lSoundVolumeLineMusic;
+extern int g_lSoundVolumeLineVoices;
 
 void SND_fn_vSetStereoSound(int bStereo);
 void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
-int SND_fn_s32SendRequestSound(int lObjectId, int lPersoId, int lObjectType, _SND_tduRefEvt uEvent, int lParam1, int lParam2);
+int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 void SND_fn_vResumeSound(void);
 
 /* The functions below are in their original source-line order (retail

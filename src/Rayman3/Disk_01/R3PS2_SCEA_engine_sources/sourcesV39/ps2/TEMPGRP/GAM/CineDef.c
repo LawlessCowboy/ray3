@@ -3345,10 +3345,10 @@ struct SECT_tdstListOfSOSectorsInActivityInteraction_ {
 
 tdstEngineStructure_ g_stEngineStructure;
 int HIE_gs_lCurrentFrame;
-int g_lSoundObjectTypeAmbiance;
-int g_lSoundObjectTypeVoice;
-int g_lSoundObjectTypeMusic;
-int g_lSoundObjectTypeAnim;
+extern int g_lSoundObjectTypeAmbiance;
+extern int g_lSoundObjectTypeVoice;
+extern int g_lSoundObjectTypeMusic;
+extern int g_lSoundObjectTypeAnim;
 
 float fn_fUncompressNumber(short n);
 
@@ -3393,8 +3393,7 @@ void fn_vSetRepeatAnimationInState(tdstState_* hState, unsigned char ucRepeat);
 void fn_vSetSpeedInState(tdstState_* hState, signed char scSpeed);
 
 void SND_fn_vSetPan(int b_pan);
-int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId,
-                               _SND_tduRefEvt u_RefEvt, void* pData, void* pData2);
+int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGame);
 
 int strcasecmp(const char*, const char*);

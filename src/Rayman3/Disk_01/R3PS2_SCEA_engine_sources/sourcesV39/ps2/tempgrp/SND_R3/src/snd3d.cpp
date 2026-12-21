@@ -600,12 +600,12 @@ struct _SND_tdstBlockEvent {
 
 _SND_tduRefEvt g_oLastTheme = { 0 };
 _SND_tduRefEvt g_oLastSavedTheme = { 0 };
-int g_lSoundObjectTypeMusic;
-int g_lSoundVolumeLineVoices;
-int g_lSoundVolumeLineSound;
-int g_lSoundVolumeLineMusic;
-int g_lSoundVolumeLineAmbiance;
-int g_lSoundVolumeLineMenu;
+extern int g_lSoundObjectTypeMusic;
+extern int g_lSoundVolumeLineVoices;
+extern int g_lSoundVolumeLineSound;
+extern int g_lSoundVolumeLineMusic;
+extern int g_lSoundVolumeLineAmbiance;
+extern int g_lSoundVolumeLineMenu;
 unsigned int gs_uiCritSect;
 int g_bInStereo = 1;
 static int g_bUseNearestMicro;

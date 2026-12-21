@@ -1423,7 +1423,7 @@ int gp_stNewDynamicWorld;
 int gp_stActualWorld;
 int gp_stNewActualWorld;
 int g_a_hSOCurrentMainSector[4];
-int g_lSoundObjectTypeAmbiance;
+extern int g_lSoundObjectTypeAmbiance;
 /* Functions in specif/ps2/transition.cxx (0x28d8a0-0x28d8e0), not data. */
 void fn_vTransitionDeallocatorEven(void*);
 void fn_vTransitionDeallocatorOdd(void*);

@@ -70,8 +70,8 @@ tdstNodeInterpret_* fn_p_stEvalTree(HIE_tdstSuperObject_* p_SuperObjPerso,
 int SND_fn_bGetStereoSound(void);
 int SND_fn_bIsTypePlayingSound(int s32_TypeId);
 
-int g_lSoundObjectTypeVoice;
-int g_lSoundObjectTypeMusic;
+extern int g_lSoundObjectTypeVoice;
+extern int g_lSoundObjectTypeMusic;
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

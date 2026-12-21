@@ -1195,11 +1195,11 @@ struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn {
 typedef union { MTH3D_tdstVector_ v; int i[3]; } UV3;
 
 unsigned short g_DEMO_AutoPlay;
-int g_lSoundObjectTypeVoice;
-int g_lSoundObjectTypeAnim;
-int g_lSoundObjectTypeMenu;
-int g_lSoundObjectTypeMusic;
-int g_lSoundObjectTypeAmbiance;
+extern int g_lSoundObjectTypeVoice;
+extern int g_lSoundObjectTypeAnim;
+extern int g_lSoundObjectTypeMenu;
+extern int g_lSoundObjectTypeMusic;
+extern int g_lSoundObjectTypeAmbiance;
 
 /* The engine structure is shared with the engine module.  Only the counter
    the morph distance check iterates over is needed here; the debug records

@@ -2915,16 +2915,16 @@ struct SCT_tdstListOfSoundEvent_ {
     _SND_tduRefEvt uSoundEvent; /* +0x4 */
 };
 
-int g_lSoundVolumeLineAmbiance;
-int g_lSoundVolumeLineVoices;
-int g_lSoundVolumeLineSound;
-int g_lSoundVolumeLineMusic;
-int g_lSoundVolumeLineMenu;
-int g_lSoundObjectTypeMenu;
-int g_lSoundObjectTypeAmbiance;
-int g_lSoundObjectTypeMusic;
-int g_lSoundObjectTypeVoice;
-int g_lSoundObjectTypeAnim;
+extern int g_lSoundVolumeLineAmbiance;
+extern int g_lSoundVolumeLineVoices;
+extern int g_lSoundVolumeLineSound;
+extern int g_lSoundVolumeLineMusic;
+extern int g_lSoundVolumeLineMenu;
+extern int g_lSoundObjectTypeMenu;
+extern int g_lSoundObjectTypeAmbiance;
+extern int g_lSoundObjectTypeMusic;
+extern int g_lSoundObjectTypeVoice;
+extern int g_lSoundObjectTypeAnim;
 
 /* Engine float-to-int macro (MTH): retail converts through f30 with cvt.w.s, which MWCC never picks itself. */
 inline long MTH_M_xRealToLong(float _xValue)

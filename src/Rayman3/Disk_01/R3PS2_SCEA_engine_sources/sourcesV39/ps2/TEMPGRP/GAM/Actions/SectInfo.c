@@ -1130,7 +1130,7 @@ struct AI_tdstMind_ {
 int g_hCharacterLauchingSoundEvents;
 HIE_tdstSuperObject_* SECT_hFatherSector;
 HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
-int g_lSoundObjectTypeMusic;
+extern int g_lSoundObjectTypeMusic;
 unsigned char g_ucGameModuleId;
 
 /* The functions below are in their original source-line order (retail
@@ -1161,7 +1161,7 @@ static inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransfo
 
 void MAT_fn_vGetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecI, MTH3D_tdstVector_* _p_stVecJ, MTH3D_tdstVector_* _p_stVecK);
 void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, MTH3D_tdstVector_* _p_stAfterAbsolutePosition, HIE_tdstSuperObject_** _p_hSectorSOWhereIWas);
-int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, void* pData, void* pData2);
+int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 void HIE_fn_vIsolate(HIE_tdstSuperObject_* _hSprObj);
 void SECT_fn_vIsolateCharListNode(SECT_tdstListOfSOCharacters_* hNode);
 void SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject_* hSector, SECT_tdstListOfSOCharacters_* hNode);

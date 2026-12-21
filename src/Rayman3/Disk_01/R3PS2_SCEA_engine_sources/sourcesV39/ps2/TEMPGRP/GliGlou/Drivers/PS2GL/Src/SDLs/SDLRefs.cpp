@@ -51,6 +51,8 @@ struct C_Sdl {
     int m_SkinIndex; /* +0x3c */
     GLI_tdstMaterial_* m_SkinMaterial; /* +0x40 */
     int m_bIsBlinking; /* +0x44 */
+    /* vtable pointer at +0x48 (retail __vt__5C_Sdl: Start). */
+    virtual void Start(void);
     void ProcessAllRefs(void);
 };
 

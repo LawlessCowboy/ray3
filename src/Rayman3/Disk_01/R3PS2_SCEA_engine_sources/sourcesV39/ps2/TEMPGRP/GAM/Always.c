@@ -1519,7 +1519,7 @@ struct tdstStructureHandleFunction_ {
 static int g_swAlwaysNumber = -1;
 tdstAlways_ g_stAlways;
 unsigned char g_ucGameModuleId;
-int g_lSoundObjectTypeAnim;
+extern int g_lSoundObjectTypeAnim;
 tdstEngineStructure_ g_stEngineStructure;
 tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12];
 int SECT_hFatherSector;

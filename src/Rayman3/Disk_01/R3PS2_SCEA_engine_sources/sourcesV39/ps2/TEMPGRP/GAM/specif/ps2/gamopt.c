@@ -121,11 +121,11 @@ extern signed char INO_aJoyUsedByAI[16];
 int g_GameHasNotStartedTheFirstBootCheck;
 char g_a_szSlotNames[4];
 tdstEngineStructure_ g_stEngineStructure;
-int g_lSoundVolumeLineMenu;
-int g_lSoundVolumeLineAmbiance;
-int g_lSoundVolumeLineMusic;
-int g_lSoundVolumeLineVoices;
-int g_lSoundVolumeLineSound;
+extern int g_lSoundVolumeLineMenu;
+extern int g_lSoundVolumeLineAmbiance;
+extern int g_lSoundVolumeLineMusic;
+extern int g_lSoundVolumeLineVoices;
+extern int g_lSoundVolumeLineSound;
 anon_enum_008b49ff g_eVideoMode;
 
 extern int g_i_CurrentStorageBank;
