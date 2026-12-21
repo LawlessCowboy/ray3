@@ -20,7 +20,6 @@ typedef struct anon_24 anon_24;
 typedef struct anon_18 anon_18;
 typedef struct tagGsLoadImage tagGsLoadImage;
 typedef struct tagListData tagListData;
-typedef struct GLI_tdstTexturePS2GL_ GLI_tdstTexturePS2GL_;
 typedef union unFunction unFunction;
 typedef struct tagGLlistnode tagGLlistnode;
 typedef struct tagGLlistcalls tagGLlistcalls;
@@ -41,7 +40,6 @@ typedef struct anon_9 anon_9;
 typedef struct anon_10 anon_10;
 typedef struct anon_11 anon_11;
 typedef struct anon_12 anon_12;
-typedef struct tagsceGsReg tagsceGsReg;
 typedef struct anon_14 anon_14;
 typedef struct anon_16 anon_16;
 typedef struct anon_40 anon_40;
@@ -217,10 +215,6 @@ struct tagListData {
     unsigned long ModFlgs; /* +0x28 */
     float (*pLastExecDmaBuffer)[4]; /* +0x30 */
     signed char ucSDLObjectReserveSize; /* +0x34 */
-};
-
-struct GLI_tdstTexturePS2GL_ {
-    unsigned int TextureID; /* +0x0 */
 };
 
 union unFunction {
@@ -404,10 +398,6 @@ struct anon_11 {
 struct anon_12 {
     unsigned long MSK : 2; /* bit 0, byte +0x0 */
     unsigned long pad02 : 62; /* bit 2, byte +0x0 */
-};
-
-struct tagsceGsReg {
-    unsigned long DATA; /* +0x0 */
 };
 
 struct anon_14 {

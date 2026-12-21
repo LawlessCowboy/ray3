@@ -3,21 +3,15 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/COL.h"
+#include "r3/MOR.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct MOR_stMorphStruct_ MOR_stMorphStruct_;
 typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
 typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct COL_tdstOctree_ COL_tdstOctree_;
-typedef struct COL_tdstParallelBox_ COL_tdstParallelBox_;
-typedef struct COL_tdstOctreeNode_ COL_tdstOctreeNode_;
 typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
-typedef struct COL_tdstBoundingSphere_ COL_tdstBoundingSphere_;
 typedef struct tdstEngineObject_ tdstEngineObject_;
 typedef struct tdst3dData_ tdst3dData_;
 typedef struct tdstObjectsTablesList_ tdstObjectsTablesList_;
@@ -30,57 +24,6 @@ struct tdstPhysicalCollSet_ {
     COL_tdstCollideObject_* hZdd; /* +0x4 */
     COL_tdstCollideObject_* hZde; /* +0x8 */
     COL_tdstCollideObject_* hZdr; /* +0xc */
-};
-
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct COL_tdstCollideObject_ {
-    short xNbPoints; /* +0x0 */
-    short xNbElements; /* +0x2 */
-    short xNbParallelBoxes; /* +0x4 */
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
-    COL_tdstOctree_* p_stOctree; /* +0x14 */
-    COL_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    float xBoudingSphereRadius; /* +0x1c */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x20 */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
-struct COL_tdstOctree_ {
-    COL_tdstOctreeNode_* p_stOctreeRoot; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    int d_xElementBasesTable; /* +0x8 */
-    MTH3D_tdstVector_ stMinBoundingBox; /* +0xc */
-    MTH3D_tdstVector_ stMaxBoundingBox; /* +0x18 */
-};
-
-struct COL_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct COL_tdstOctreeNode_ {
-    MTH3D_tdstVector_ stMinPart; /* +0x0 */
-    MTH3D_tdstVector_ stMaxPart; /* +0xc */
-    COL_tdstOctreeNode_** p_pstChildList; /* +0x18 */
-    int d_xFaceIndexList; /* +0x1c */
-};
-
-struct COL_tdstBoundingSphere_ {
-    MTH4D_tdstVector_ stCenterPoint; /* +0x0 */
-    float xRadius; /* +0x10 */
 };
 
 struct GEO_tdstVisualSet_ {
@@ -137,23 +80,6 @@ struct PO_tdstPhysicalObject_ {
     tdstPhysicalCollSet_* _hCollideSet; /* +0x4 */
     COL_tdstBoundingSphere_* _hVisualBoundingVolume; /* +0x8 */
     COL_tdstBoundingSphere_* _hCollideBoundingVolume; /* +0xc */
-};
-
-struct MOR_stMorphStruct_ {
-    unsigned char bInUse; /* +0x0 */
-    HIE_tdstSuperObject_* hActorSuperObject; /* +0x4 */
-    short xStartIndexInObjectTable; /* +0x8 */
-    short axEndIndexInObjectTable[10]; /* +0xa */
-    unsigned char ucMorphType; /* +0x1e */
-    unsigned char ucbMarkedForTermination; /* +0x1f */
-    int iNbMillisecond; /* +0x20 */
-    short xChannelIndex; /* +0x24 */
-    unsigned char ucNbTarget; /* +0x26 */
-    float axStart[10]; /* +0x28 */
-    float axEnd[10]; /* +0x50 */
-    float axCurrent[10]; /* +0x78 */
-    PO_tdstPhysicalObject_* pOriginalPhysicalObject; /* +0xa0 */
-    PO_tdstPhysicalObject_* pMorphedPhysicalObject; /* +0xa4 */
 };
 
 extern MOR_stMorphStruct_ g_MorphTasksList[50];

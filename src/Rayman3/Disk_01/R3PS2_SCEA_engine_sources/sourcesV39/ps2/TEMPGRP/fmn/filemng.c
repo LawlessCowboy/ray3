@@ -13,14 +13,8 @@ extern int sceCdDiskReady(int);
 extern void FMN_SCE_ConvertPathDos2Unix(char*);
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct anon_0 anon_0;
 typedef struct stSCEFile stSCEFile;
 typedef struct anon_1 anon_1;
-
-struct anon_0 {
-    int BaseNameStart; /* +0x0 */
-    int Path; /* +0x4 */
-};
 
 struct stSCEFile {
     int pcBuffer; /* +0x0 */

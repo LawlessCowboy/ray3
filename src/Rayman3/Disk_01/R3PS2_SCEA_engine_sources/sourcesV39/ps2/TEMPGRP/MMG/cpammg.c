@@ -4,6 +4,7 @@
 
 #include <stddef.h>
 #include "r3/DNM.h"
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct DNM_stDynamics DNM_stDynamics;
@@ -12,8 +13,6 @@ typedef struct tdstBlockInfoPriv_ tdstBlockInfoPriv_;
 typedef struct tdstChannelInfo_ tdstChannelInfo_;
 typedef struct tdstGeneralChannelsInfo_ tdstGeneralChannelsInfo_;
 typedef struct tdstCurrentModeInfo_ tdstCurrentModeInfo_;
-typedef struct tdstBlockInfo_ tdstBlockInfo_;
-typedef struct _stCriticalSection _stCriticalSection;
 
 /* Only the base block is reached from this module; the remaining blocks of
  * the retail DNM_stDynamics live in the MEC module's own copy. */
@@ -49,19 +48,6 @@ struct tdstCurrentModeInfo_ {
     unsigned char ucModuleId; /* +0x0 */
     unsigned char ucMode; /* +0x1 */
     tdstBlockInfoPriv_* p_vTdstBlockInfoOrTdstDynInfo; /* +0x4 */
-};
-
-struct tdstBlockInfo_ {
-    int p_cBeginBlock; /* +0x0 */
-    int p_cEndBlock; /* +0x4 */
-    int p_cFirstFree; /* +0x8 */
-    int p_cMaxMem; /* +0xc */
-};
-
-struct _stCriticalSection {
-    int Sid; /* +0x0 */
-    int OwnerThreadId; /* +0x4 */
-    int ReentrancyCount; /* +0x8 */
 };
 
 /* The static allocator works on 16-byte cells.  The first quad word of a

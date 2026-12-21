@@ -3,22 +3,16 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* This unit was built without optimization. */
 #pragma optimization_level 0
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct SVG_stMCStatus_ SVG_stMCStatus_;
 typedef struct anon_1 anon_1;
 typedef struct anon_0 anon_0;
 typedef struct anon_2 anon_2;
 typedef struct anon_3 anon_3;
-
-struct SVG_stMCStatus_ {
-    int iPort; /* +0x0 */
-    int iSlot; /* +0x4 */
-    int iStatus; /* +0x8 */
-};
 
 struct anon_1 {
     unsigned char Resv2; /* +0x0 */

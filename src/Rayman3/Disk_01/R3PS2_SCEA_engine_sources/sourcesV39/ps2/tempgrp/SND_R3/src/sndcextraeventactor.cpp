@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 extern "C" void usnd_free(void* pv);
 extern "C" void* usnd_malloc(unsigned int uiSize);
@@ -25,7 +26,6 @@ typedef struct stree stree;
 typedef struct V3Ds V3Ds;
 namespace usnd { struct C3DDirection; }
 typedef usnd::C3DDirection C3DDirection;
-typedef struct _RollOffParam _RollOffParam;
 typedef struct CExtraEventActor CExtraEventActor;
 struct CExtraEventActorPool {
     int _placeholder;
@@ -89,7 +89,6 @@ namespace usnd { struct CActorResObj; }
 typedef usnd::CActorResObj CActorResObj;
 namespace usnd { struct CFloatVarType; }
 typedef usnd::CFloatVarType CFloatVarType;
-typedef struct _stVector _stVector;
 namespace usnd { struct CBoolRefParam; }
 typedef usnd::CBoolRefParam CBoolRefParam;
 namespace usnd { struct CLookupElement; }
@@ -97,10 +96,8 @@ typedef usnd::CLookupElement CLookupElement;
 typedef struct sTreeLink sTreeLink;
 namespace usnd { struct CProgramHdr; }
 typedef usnd::CProgramHdr CProgramHdr;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 namespace usnd { struct CSrcFlow; }
 typedef usnd::CSrcFlow CSrcFlow;
-typedef struct stMusicMarkerSlot stMusicMarkerSlot;
 namespace usnd { struct CSndVarType; }
 typedef usnd::CSndVarType CSndVarType;
 namespace usnd { struct CCmdInterface; }
@@ -113,7 +110,6 @@ namespace usnd { struct CClassInfo; }
 typedef usnd::CClassInfo CClassInfo;
 namespace usnd { struct CActorResData; }
 typedef usnd::CActorResData CActorResData;
-typedef struct TTypedVarData TTypedVarData;
 namespace usnd { struct CBaseVarType; }
 typedef usnd::CBaseVarType CBaseVarType;
 namespace usnd { struct CNotifTarget; }
@@ -194,12 +190,6 @@ struct CInterface {
     virtual void fv_vAddRef(void);
 };
 }
-
-struct _RollOffParam {
-    int rDistSatur; /* +0x0 */
-    int rDistBackGround; /* +0x4 */
-    unsigned char ucBackgroundVol; /* +0x8 */
-};
 
 /* The constructor and f_vIsolate are defined out of line at the end of this
  * file (original lines 251-256 and 232-239) and marked auto_inline, so that
@@ -586,12 +576,6 @@ struct usnd::CFloatVarType {
     static CFloatVarType& fs_roGetInst(void);
 };
 
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
-};
-
 struct usnd::CBoolRefParam {
     unsigned int uiRefType; /* +0x0 */
     CVal m_uValue; /* +0x4 */
@@ -616,20 +600,9 @@ struct sTreeLink {
 /* usnd::CProgramHdr is defined before fn_bIsResourcesAllowed, after the
  * usnd STL templates its handler map needs. */
 
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
-};
-
 struct usnd::CSrcFlow {
     /* C++ base CFlow at +0x0. */
     CFlow CFlow; /* +0x8 */
-};
-
-struct stMusicMarkerSlot {
-    char szName[32]; /* +0x0 */
-    int szBuffer; /* +0x20 */
-    int iBufferSize; /* +0x24 */
 };
 
 struct usnd::CSndVarType {
@@ -687,11 +660,6 @@ struct CLinkTypeActorCont : smap {
 };
 
 extern CMusicMarkerNotifTarget g_oMusicMarkerNotifTarget;
-
-struct TTypedVarData {
-    /* C++ base CVarData at +0x0. */
-    float m_oValue; /* +0x8 */
-};
 
 struct usnd::CBaseVarType {
     /* C++ base CSndVarType at +0x0. */

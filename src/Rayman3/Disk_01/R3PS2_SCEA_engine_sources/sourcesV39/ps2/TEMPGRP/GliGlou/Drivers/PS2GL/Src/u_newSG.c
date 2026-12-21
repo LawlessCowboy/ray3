@@ -8,6 +8,7 @@
 #pragma cplusplus on
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 extern "C" {
 
@@ -15,23 +16,6 @@ extern int printf(const char*, ...);
 extern void* (*PS2glAllocator64)(unsigned int size);
 extern void* malloc(unsigned int size);
 extern int rand(void);
-
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct J_New_ParticleFace_ J_New_ParticleFace_;
-typedef struct J_New_InterpolPoint_ J_New_InterpolPoint_;
-
-struct J_New_ParticleFace_ {
-    float pPoints[3][4]; /* +0x0 */
-    float pColors[3][4]; /* +0x30 */
-    float pUVs[3][2]; /* +0x60 */
-    unsigned int Pad[2]; /* +0x78 */
-};
-
-struct J_New_InterpolPoint_ {
-    float Pos[4]; /* +0x0 */
-    float Color[4]; /* +0x10 */
-    float UVs[2]; /* +0x20 */
-};
 
 float* J_New_g_pNoiseTable;
 float J_New_g_NoiseLevel;

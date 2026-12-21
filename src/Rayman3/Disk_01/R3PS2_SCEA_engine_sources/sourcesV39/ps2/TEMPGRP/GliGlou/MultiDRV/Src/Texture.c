@@ -5,13 +5,6 @@
 #include <stddef.h>
 #include "r3/GLI.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct TEX_tdstPalette_ TEX_tdstPalette_;
-
-struct TEX_tdstPalette_ {
-    unsigned char a1024_uccolors[1024]; /* +0x0 */
-};
-
 /* These debug symbols are 32-bit pointers to the channel tables, not the
  * table storage itself.  The original TU received their declarations from
  * its platform headers; retain the ELF symbol size (4 bytes) here. */

@@ -6,8 +6,6 @@
 #include "r3/ENG.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 /* Defined by GAM/SOL.c; referenced by this platform-specific helper. */
 extern unsigned char GAM_g_ucNbMovedOnes;
 

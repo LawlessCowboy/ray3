@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 void MAT_fn_vNormQuatToMatrix(MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
 
 /* The functions below are in their original source-line order (retail

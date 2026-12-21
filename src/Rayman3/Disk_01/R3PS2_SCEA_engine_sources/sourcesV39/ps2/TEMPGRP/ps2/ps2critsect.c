@@ -53,8 +53,6 @@ void PS2_fn_vLeaveCriticalSection(_stCriticalSection* p_stCS)
     }
 }
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 int channel_debug_printf(int a0, int a1, ...)
 {
     return 0;

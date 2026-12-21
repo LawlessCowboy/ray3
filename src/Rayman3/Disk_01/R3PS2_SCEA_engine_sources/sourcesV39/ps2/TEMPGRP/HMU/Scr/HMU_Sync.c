@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 unsigned char HMU_g_bInitialized;
 unsigned char HMU_g_bHMU_CS_Created;
 _stCriticalSection g_stHMU_CS;

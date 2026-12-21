@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct less less;
@@ -12,7 +13,6 @@ typedef struct spair spair;
 typedef struct sTreeNode sTreeNode;
 typedef struct CLinkMicroCont CLinkMicroCont;
 typedef struct iterator_base iterator_base;
-typedef struct _stVector _stVector;
 typedef struct CLinkMicro CLinkMicro;
 typedef struct _tdstAllRetMicroSound _tdstAllRetMicroSound;
 typedef struct sset sset;
@@ -66,12 +66,6 @@ struct sTreeNode : sTreeLink {
 
 struct iterator_base {
     sTreeLink* _Ptr; /* +0x0 */
-};
-
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
 };
 
 struct CLinkMicro {

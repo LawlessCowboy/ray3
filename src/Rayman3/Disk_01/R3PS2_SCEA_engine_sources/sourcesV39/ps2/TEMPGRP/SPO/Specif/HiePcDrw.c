@@ -12,11 +12,9 @@
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 
 long g_lDisplayPriority;
 unsigned char g_ucNbRLIUse;

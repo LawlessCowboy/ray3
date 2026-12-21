@@ -3,15 +3,10 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
-
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
-};
 
 unsigned int g_uiInitialised;
 unsigned int g_aSoundEventID[11] = {

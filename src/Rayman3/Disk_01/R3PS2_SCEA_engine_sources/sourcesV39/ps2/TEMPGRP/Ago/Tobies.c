@@ -3,28 +3,16 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 #include "r3/MTH.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _Toby_Part_ _Toby_Part_;
-typedef struct _Toby_ _Toby_;
-typedef struct _TobyContainer_ _TobyContainer_;
 
 struct _Toby_Part_ {
     float pStart[4]; /* +0x0 */
     float pEnd[4]; /* +0x10 */
-};
-
-struct _Toby_ {
-    unsigned int NbAllocatedSegments; /* +0x0 */
-    unsigned int NbActualSegments; /* +0x4 */
-    float fTransparency; /* +0x8 */
-    _Toby_Part_* pSegments; /* +0xc */
-};
-
-struct _TobyContainer_ {
-    _Toby_ pTobies[5]; /* +0x0 */
 };
 
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);

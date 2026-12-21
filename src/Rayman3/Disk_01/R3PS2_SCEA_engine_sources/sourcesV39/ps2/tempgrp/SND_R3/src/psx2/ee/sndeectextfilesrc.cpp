@@ -10,7 +10,6 @@ extern "C" void usnd_free(void* pv_Ptr);
 extern "C" void* usnd_malloc(unsigned int ui_Size);
 extern "C" void* usnd_memcpy(void* p_Dst, const void* p_Src, unsigned int ui_Size);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 namespace usnd
 {
 struct CResData;

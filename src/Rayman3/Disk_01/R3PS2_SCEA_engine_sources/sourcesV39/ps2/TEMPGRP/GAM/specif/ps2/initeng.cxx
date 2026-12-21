@@ -13,8 +13,6 @@
 #include "r3/MAT.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct stFile_ stFile_;
 typedef struct _SND_tdstInitStruct _SND_tdstInitStruct;
 struct _SND_tdstInitStruct {

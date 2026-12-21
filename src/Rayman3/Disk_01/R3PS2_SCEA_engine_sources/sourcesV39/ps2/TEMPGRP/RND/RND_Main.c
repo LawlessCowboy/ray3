@@ -6,8 +6,6 @@
 #include "r3/ENG.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 extern int CreateSema(SemaParam* param);
 
 unsigned char g_ucRNDModuleId = 0xFF;

@@ -33,7 +33,6 @@ typedef struct tagGLcontext tagGLcontext;
 typedef union anon_2 anon_2;
 typedef struct anon_3 anon_3;
 typedef struct anon_4 anon_4;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
 typedef struct anon_6 anon_6;
 typedef struct anon_8 anon_8;
 typedef struct SemaParam SemaParam;
@@ -722,22 +721,6 @@ struct anon_4 {
     unsigned char FINISH_Modified : 1; /* bit 52, byte +0x0 */
     unsigned char LABEL_Modified : 1; /* bit 53, byte +0x6 */
     unsigned char _extractor_padding_00[1];
-};
-
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
 };
 
 struct anon_6 {

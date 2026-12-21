@@ -28,7 +28,6 @@ typedef struct CVar CVar;
 typedef struct smap smap;
 typedef struct CCritSect CCritSect;
 typedef struct CActorProgramContext CActorProgramContext;
-typedef struct _stVector _stVector;
 typedef struct V3Ds V3Ds;
 typedef struct C3DDirection C3DDirection;
 typedef struct C3DParam C3DParam;
@@ -43,7 +42,6 @@ typedef struct CLookupElement CLookupElement;
 typedef struct TTypedVar TTypedVar;
 typedef struct CCmdInterface CCmdInterface;
 typedef struct CSndVarType CSndVarType;
-typedef struct CStringIsLess CStringIsLess;
 typedef struct CIdObj CIdObj;
 typedef struct CRefIdObj CRefIdObj;
 typedef struct streebase streebase;
@@ -288,12 +286,6 @@ struct CActorProgramContext {
     CCritSect m_oMutex; /* +0x4c */
 };
 
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
-};
-
 struct V3Ds {
     float fX; /* +0x0 */
     float fY; /* +0x4 */
@@ -374,10 +366,6 @@ struct CCmdInterface {
 struct CSndVarType {
     tdeType m_eType; /* +0x4 */
     int m_czTypeName; /* +0x8 */
-};
-
-struct CStringIsLess {
-    /* C++ base binary_function at +0x0. */
 };
 
 struct CProgramContext {

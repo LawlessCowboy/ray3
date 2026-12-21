@@ -3,13 +3,13 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* This unit was built without optimization. */
 #pragma optimization_level 0
 #pragma peephole on
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct SVG_stMCStatus_ SVG_stMCStatus_;
 
 typedef enum anon_enum_0003f5a6 {
     MC_SAVE_NOMEMORYCARD = 0,
@@ -46,12 +46,6 @@ typedef enum anon_enum_0003f5a6 {
     MC_DUMMYSTRINGa = 31,
     MC_TOTALNUMBEROFSTRINGS = 32,
 } anon_enum_0003f5a6;
-
-struct SVG_stMCStatus_ {
-    int iPort; /* +0x0 */
-    int iSlot; /* +0x4 */
-    int iStatus; /* +0x8 */
-};
 
 int MC_OLDBackupStrings[16];
 char* MC_BackupStrings[32] = {

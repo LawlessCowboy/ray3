@@ -6,17 +6,7 @@
 #include "r3/GLI.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstAligned2DVector_ GLI_tdstAligned2DVector_;
-
 float GLI_BIG_GLOBALS_xGlobalAlpha;
-
-struct GLI_tdstAligned2DVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xOoZ; /* +0x8 */
-    unsigned int ulPackedColor; /* +0xc */
-};
 
 /* R5900 min.s/max.s (48 retail game sites in 15 functions); MWCC compiles
  * the C comparison as compare-and-branch instead. */

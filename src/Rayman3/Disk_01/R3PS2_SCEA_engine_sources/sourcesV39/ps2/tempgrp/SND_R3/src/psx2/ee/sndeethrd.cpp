@@ -7,7 +7,6 @@
 #pragma exceptions off
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct _SHiResTime _SHiResTime;
 typedef struct _usnd_STimerStruct _usnd_STimerStruct;
 typedef struct ThreadParam ThreadParam;
 typedef struct SemaParam SemaParam;
@@ -34,11 +33,6 @@ extern "C" void* usnd_malloc(unsigned int uiSize);
 extern "C" void usnd_free(void* pBuffer);
 extern "C" int _gp;
 int usnd_uiTimerHandler(int iArg);
-
-struct _SHiResTime {
-    unsigned int m_uiHighWord; /* +0x0 */
-    unsigned int m_uiLowWord; /* +0x4 */
-};
 
 struct _usnd_STimerStruct {
     void (*m_pfnCallback)(unsigned int, unsigned int); /* +0x0 */

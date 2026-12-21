@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/SAI.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 /* Random module state is defined by RND_Main.c and shared by this init TU. */
 extern unsigned char g_ucRNDModuleId;
 extern RND_tdstRandom_ RND_g_stRandomStructure;

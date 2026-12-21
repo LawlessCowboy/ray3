@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/LST2.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
@@ -144,26 +145,6 @@ struct GLD_tdstViewportAttributes_ {
 struct GLI_tdstSpecificAttributesFor3D_ {
     GLI_tdstCamera_* p_stCam; /* +0x0 */
     float xNear; /* +0x4 */
-};
-struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn {
-    tdstNodeCamera_* hFirstElementDyn; /* +0x0 */
-    tdstNodeCamera_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-struct LST2_tdstAnchorTotdxHandleToFamilyListDyn {
-    tdstFamilyList_* hFirstElementDyn; /* +0x0 */
-    tdstFamilyList_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn {
-    tdstAlwaysActiveCharacter_* hFirstElementDyn; /* +0x0 */
-    tdstAlwaysActiveCharacter_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn {
-    tdstNodeMainCharacter_* hFirstElementDyn; /* +0x0 */
-    tdstNodeMainCharacter_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 struct tdstLanguageStructure_ {
     char szLanguageCode[20]; /* +0x0 */

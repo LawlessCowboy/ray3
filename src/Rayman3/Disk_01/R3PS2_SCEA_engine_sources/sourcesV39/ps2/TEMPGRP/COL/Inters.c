@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/MTH.h"
 
 /* R5900 accumulator multiply-add (mula.s/madda.s/madd.s), as in MECBhv.c. */
 #define MTH_SQR3_TO(_result, _x, _y, _z) \
@@ -81,15 +82,6 @@ inline float MTH_xAbs(float _x)
     asm { abs.s _r, _x }
     return _r;
 }
-
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
 
 MTH3D_tdstVector_ COL_g_a6_stBoxSidesNormal[6];
 

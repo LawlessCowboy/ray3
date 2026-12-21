@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 ISI_tdstColor_ IPO_g_tdstBlack;
 
 /* Debug signature rejected: type-record data leaked into it. */

@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/GLI.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 int gs_lNumberOfTextureToCreate;
 unsigned int GLI_g_ulNumberOfLoadedTexture;
 int *gs_aDEFTableOfTextureMemoryChannels;

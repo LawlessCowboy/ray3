@@ -3,30 +3,16 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/IPT.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct ISI_tdstISI_ ISI_tdstISI_;
-typedef struct ISI_tdstColor_ ISI_tdstColor_;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef struct ISI_tdstISILOD_ ISI_tdstISILOD_;
 
 struct ISI_tdstISI_ {
     short xNbISILOD; /* +0x0 */
     ISI_tdstISILOD_* d_stISILOD; /* +0x4 */
-};
-
-struct ISI_tdstColor_ {
-    short xRed; /* +0x0 */
-    short xGreen; /* +0x2 */
-    short xBlue; /* +0x4 */
-    short xAlpha; /* +0x6 */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
 };
 
 struct ISI_tdstISILOD_ {
@@ -38,11 +24,8 @@ struct ISI_tdstISILOD_ {
 ISI_tdstColor_* g_p_stRawRLIsForThisObject;
 
 /* Input-device layouts (shared with Ipt/ipt_main.c). */
-typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct stDevice stDevice;
 typedef struct anon_0 anon_0;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct IPT_tdstPadReadingOutput_ IPT_tdstPadReadingOutput_;
 typedef struct IPT_tdstDevice_ IPT_tdstDevice_;
 typedef struct IPT_tdstInput_ IPT_tdstInput_;
 
@@ -57,22 +40,6 @@ struct stDevice {
     anon_0* m_p_stState; /* +0x8 */
     anon_0* m_p_stLastState; /* +0xc */
     short (*m_pfnRead)(stDevice*); /* +0x10 */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
-struct IPT_tdstPadReadingOutput_ {
-    MTH3D_tdstVector_ stGlobalVector; /* +0x0 */
-    short wHorizontalAxis; /* +0xc */
-    short wVerticalAxis; /* +0xe */
-    float xAnalogForce; /* +0x10 */
-    float xTrueAnalogForce; /* +0x14 */
-    float xRotationAngle; /* +0x18 */
-    int lSector; /* +0x1c */
 };
 
 struct IPT_tdstDevice_ {

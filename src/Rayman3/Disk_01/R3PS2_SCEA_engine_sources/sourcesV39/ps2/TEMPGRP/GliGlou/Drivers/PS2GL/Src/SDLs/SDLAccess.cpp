@@ -16,15 +16,11 @@ extern "C" int printf(const char*, ...);
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef union unFunction unFunction;
 typedef struct C_SdlRef C_SdlRef;
 typedef struct GLI_tdstUVTransformation GLI_tdstUVTransformation;
 typedef struct GLI_tdstMultiTextureMaterial GLI_tdstMultiTextureMaterial;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct tag_stVU1Parameters tag_stVU1Parameters;
-typedef struct GLI_tdstZBufferForLight_ GLI_tdstZBufferForLight_;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct tagGLlistnode tagGLlistnode;
 typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct C_Sdl C_Sdl;
@@ -172,73 +168,6 @@ struct GLI_tdstMaterial_ {
     unsigned int ulMultiTextureType; /* +0x80 */
     unsigned int ulNbTextureStages; /* +0x84 */
     GLI_tdstMultiTextureMaterial a_stMultiMaterial[4]; /* +0x88 */
-};
-
-struct tag_stVU1Parameters {
-    int tagDMA[4]; /* +0x0 */
-    int ivUnpackCode[4]; /* +0x10 */
-    float vAmbient[4]; /* +0x20 */
-    float vScreenScale[4]; /* +0x30 */
-    float vScreenOrg[4]; /* +0x40 */
-    float vColorRange[4]; /* +0x50 */
-    float fAlpha; /* +0x60 */
-    float fShininess; /* +0x64 */
-    unsigned int nColorMatMasks; /* +0x68 */
-    unsigned int bFogging; /* +0x6c */
-    unsigned int eFogMode; /* +0x70 */
-    float fFogDensity; /* +0x74 */
-    float fFogLinearStart; /* +0x78 */
-    float fFogLinearEnd; /* +0x7c */
-    unsigned int bTriangleFan; /* +0x80 */
-    unsigned int uiClippingMask; /* +0x84 */
-    unsigned int uiClippingStep; /* +0x88 */
-    unsigned int bAutoNormalize; /* +0x8c */
-    unsigned int uiNurbsReturnAddr; /* +0x90 */
-    unsigned int ui_TandL_Entrance; /* +0x94 */
-    unsigned int uiNurbsRowCount; /* +0x98 */
-    unsigned int eClippingMode; /* +0x9c */
-};
-
-struct GLI_tdstZBufferForLight_ {
-    int lSizeX; /* +0x0 */
-    int lSizeY; /* +0x4 */
-    float fCoefX; /* +0x8 */
-    float fCoefY; /* +0xc */
-    int p_stZBufferMap; /* +0x10 */
-    int p_stMiddleZBufferMap; /* +0x14 */
-};
-
-struct GLI_tdstLight_ {
-    int b_lOnOff; /* +0x0 */
-    int bThisLightIsZBuffered; /* +0x4 */
-    int lTypeOfLight; /* +0x8 */
-    float xFar; /* +0xc */
-    float xNear; /* +0x10 */
-    float xLittleAlpha; /* +0x14 */
-    float xBigAlpha; /* +0x18 */
-    float xLittleTangent; /* +0x1c */
-    float xBigTangent; /* +0x20 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x24..0x2f */
-    MAT_tdstTransformation_ stMatrix; /* +0x30 */
-    GEO_tdstColor_ stColor; /* +0x90 */
-    float SqNear; /* +0xa0 */
-    float SqFar; /* +0xa4 */
-    float OOSqDiv; /* +0xa8 */
-    GLI_tdstZBufferForLight_ stZBuffer; /* +0xac */
-    unsigned char bValid; /* +0xc4 */
-    unsigned char ucObjectLighted; /* +0xc5 */
-    unsigned char bIsPainting; /* +0xc6 */
-    unsigned char ucIsAlpha; /* +0xc7 */
-    MTH3D_tdstVector_ xInter_Min_Pos; /* +0xc8 */
-    MTH3D_tdstVector_ xExter_Min_Pos; /* +0xd4 */
-    MTH3D_tdstVector_ xInter_Max_Pos; /* +0xe0 */
-    MTH3D_tdstVector_ xExter_Max_Pos; /* +0xec */
-    MTH3D_tdstVector_ xCenterBox; /* +0xf8 */
-    float xRadius; /* +0x104 */
-    float xIntensity_Min; /* +0x108 */
-    float xIntensity_Max; /* +0x10c */
-    GEO_tdstColor_ stBackgroundColor; /* +0x110 */
-    int bCreatesShadows; /* +0x120 */
 };
 
 struct tagGLlistnode {

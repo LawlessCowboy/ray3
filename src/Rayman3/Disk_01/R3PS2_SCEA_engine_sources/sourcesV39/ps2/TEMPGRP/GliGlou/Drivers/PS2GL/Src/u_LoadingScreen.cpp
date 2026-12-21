@@ -62,8 +62,6 @@ typedef struct tagGLlistdatas tagGLlistdatas;
 typedef struct tagGLtexblock tagGLtexblock;
 typedef struct tagGsLoadImage tagGsLoadImage;
 typedef struct SemaParam SemaParam;
-typedef struct S_TXR_Header_ S_TXR_Header_;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
 typedef struct tagListNodeSingle tagListNodeSingle;
 typedef struct tagGLlistpool tagGLlistpool;
 typedef struct stParamBegin stParamBegin;
@@ -699,29 +697,6 @@ struct SemaParam {
     int numWaitThreads; /* +0xc */
     unsigned int attr; /* +0x10 */
     unsigned int option; /* +0x14 */
-};
-
-struct S_TXR_Header_ {
-    unsigned int VersionID; /* +0x0 */
-    unsigned int Flags; /* +0x4 */
-    unsigned int SizeX; /* +0x8 */
-    unsigned int SizeY; /* +0xc */
-};
-
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
 };
 
 struct tagListNodeSingle {

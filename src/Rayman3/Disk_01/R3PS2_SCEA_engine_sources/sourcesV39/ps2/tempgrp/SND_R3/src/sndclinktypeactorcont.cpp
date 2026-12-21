@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 extern "C" char* strncpy(char*, const char*, unsigned int);
 extern "C" void* usnd_malloc(unsigned int ui_Size);
@@ -194,7 +195,6 @@ typedef struct _tdstAllRetObjectSound _tdstAllRetObjectSound;
 typedef struct CUUID CUUID;
 typedef struct spair spair;
 typedef struct sTreeNode sTreeNode;
-typedef struct const_iterator const_iterator;
 typedef struct CVolumeActorModifier CVolumeActorModifier;
 typedef struct CResObjParams CResObjParams;
 typedef struct sstring sstring;
@@ -203,7 +203,6 @@ typedef struct CSndVarType CSndVarType;
 typedef struct less less;
 typedef struct stree stree;
 typedef struct CResData CResData;
-typedef struct _RollOffParam _RollOffParam;
 typedef struct CExtraEventActor CExtraEventActor;
 typedef struct CLinkActor CLinkActor;
 typedef struct CLinkTypeActorCont CLinkTypeActorCont;
@@ -227,11 +226,8 @@ typedef struct CAllocBlock CAllocBlock;
 typedef struct CLinkTypeActor CLinkTypeActor;
 typedef struct CProgramContext CProgramContext;
 typedef struct iterator iterator;
-typedef struct _Node _Node;
-typedef struct _stVector _stVector;
 typedef struct CCmdInterface CCmdInterface;
 typedef struct CResType CResType;
-typedef struct CStringIsLess CStringIsLess;
 typedef struct CActorModifiers CActorModifiers;
 typedef struct CIndexAllocator CIndexAllocator;
 typedef struct TTypedVar TTypedVar;
@@ -239,11 +235,9 @@ typedef struct CBankDesc CBankDesc;
 typedef struct streebase streebase;
 typedef struct CPS2IdObjLoader CPS2IdObjLoader;
 typedef struct CBankDescCont CBankDescCont;
-typedef struct slist slist;
 typedef struct CVar CVar;
 typedef struct CIdObj CIdObj;
 typedef struct CRefIdObj CRefIdObj;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 
 typedef enum _Redbl {
     _Red = 0,
@@ -308,10 +302,6 @@ struct sTreeNode : sTreeLink {
     spair m_oValue; /* +0x10 */
 };
 
-struct const_iterator {
-    _Node* _Ptr; /* +0x0 */
-};
-
 struct CVolumeActorModifier {
     /* C++ base CActorModifiers at +0x0. */
 };
@@ -371,12 +361,6 @@ struct CRefIdObj : CIdObj {
 struct CResData : CRefIdObj {
     unsigned int m_uiVersionId; /* +0x10 */
     sstring m_strName; /* +0x14 */
-};
-
-struct _RollOffParam {
-    int rDistSatur; /* +0x0 */
-    int rDistBackGround; /* +0x4 */
-    unsigned char ucBackgroundVol; /* +0x8 */
 };
 
 struct CExtraEventActor {
@@ -549,18 +533,6 @@ struct iterator {
     /* C++ base iterator_base at +0x0. */
 };
 
-struct _Node {
-    _Node* _pNext; /* +0x0 */
-    _Node* _pPrev; /* +0x4 */
-    int _Value; /* +0x8 */
-};
-
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
-};
-
 struct CCmdInterface {
     smap m_oCommands; /* +0x0 */
     smap m_oInterfaces; /* +0x10 */
@@ -575,10 +547,6 @@ struct CResType {
     CCmdInterface m_oInterface; /* +0x4 */
     int m_czResDataClassName; /* +0x38 */
     smap m_oCommands; /* +0x3c */
-};
-
-struct CStringIsLess {
-    /* C++ base binary_function at +0x0. */
 };
 
 struct CActorModifiers {
@@ -625,17 +593,6 @@ struct CBankDescCont : usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::ss
         static CBankDescCont o_Singleton;
         return o_Singleton;
     }
-};
-
-struct slist {
-    sallocator m_oAllocator; /* +0x0 */
-    _Node* _Head; /* +0x4 */
-    unsigned int _Size; /* +0x8 */
-};
-
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
 };
 
 struct CSoundSemaphoreInfo {

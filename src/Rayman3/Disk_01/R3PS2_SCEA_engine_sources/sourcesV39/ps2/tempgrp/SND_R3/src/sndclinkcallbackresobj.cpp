@@ -35,7 +35,6 @@ typedef struct CActorProgramContext CActorProgramContext;
 typedef struct CActorResObj CActorResObj;
 typedef struct streebase streebase;
 typedef struct CActorModifiers CActorModifiers;
-typedef struct less less;
 typedef struct sTreeLink sTreeLink;
 typedef struct CRefIdObj CRefIdObj;
 
@@ -283,10 +282,6 @@ struct CActorResObj : CResObj {
     unsigned char m_b2DParamsComputed; /* +0x84 */
     CVolumeActorModifier m_oVolModifier; /* +0x88 */
     CActorProgramContext m_oProgramContext; /* +0xac */
-};
-
-struct less {
-    /* C++ base binary_function at +0x0. */
 };
 
 struct sTreeLink {

@@ -11,25 +11,68 @@
 #include "r3/MTH.h"
 
 typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
+typedef struct AGO2_MEM_HandleDescriptors_ AGO2_MEM_HandleDescriptors_;
+typedef struct AGO_V4D_ AGO_V4D_;
+typedef struct CAM_tdstComputedPosition_ CAM_tdstComputedPosition_;
+typedef struct CAM_tdstUpdateCamera_ CAM_tdstUpdateCamera_;
+typedef struct DelayedFrees_ DelayedFrees_;
 typedef struct FON_tdstGeneral_ FON_tdstGeneral_;
+typedef struct GEO_tdstFaceMapDescriptor_ GEO_tdstFaceMapDescriptor_;
 typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
+typedef struct HMU_tdstMemoryStructure_ HMU_tdstMemoryStructure_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct ISI_tdstColor_ ISI_tdstColor_;
+typedef struct J_New_InterpolPoint_ J_New_InterpolPoint_;
+typedef struct J_New_ParticleFace_ J_New_ParticleFace_;
+typedef struct J_ParticleFace_ J_ParticleFace_;
+typedef struct J_ParticleSprite_ J_ParticleSprite_;
+typedef struct LifeBarStruct_ LifeBarStruct_;
 typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
+typedef struct PS2STRIP_ PS2STRIP_;
+typedef struct PS2STRIP_Vtx_ PS2STRIP_Vtx_;
 typedef struct RGBAComponent_ RGBAComponent_;
 typedef union RGBAStruct_ RGBAStruct_;
 typedef struct RND_tdstRandom_ RND_tdstRandom_;
+typedef struct SAV2_MenuOptionHeader_ SAV2_MenuOptionHeader_;
+typedef struct SAV2_tdstElement_ SAV2_tdstElement_;
+typedef union SAV2_tduData_ SAV2_tduData_;
 typedef struct SCT_tdstListOfSoundEvent_ SCT_tdstListOfSoundEvent_;
+typedef struct SVG_stMCStatus_ SVG_stMCStatus_;
+typedef struct S_TXR_Header_ S_TXR_Header_;
 typedef struct SemaParam SemaParam;
+typedef struct _Bigint _Bigint;
+typedef struct _GL_BUFFERINFO _GL_BUFFERINFO;
 typedef struct _RollOffParam _RollOffParam;
 typedef union _SND_tduRefEvt _SND_tduRefEvt;
+typedef struct _Toby_ _Toby_;
+typedef struct __sbuf __sbuf;
+typedef struct _atexit _atexit;
+typedef struct _glue _glue;
 typedef struct _sceDmaTag _sceDmaTag;
 typedef struct _stCriticalSection _stCriticalSection;
 typedef struct _stTimerCount _stTimerCount;
+typedef struct _stVector _stVector;
+typedef struct _tdstBitmapFont _tdstBitmapFont;
+typedef struct _tdstDefCharacter _tdstDefCharacter;
+typedef struct _tdstFont _tdstFont;
+typedef union _tduRefRes _tduRefRes;
+typedef struct defAttribDepthBufferBit defAttribDepthBufferBit;
+typedef struct defAttribEnableBit defAttribEnableBit;
+typedef struct defAttribEvalBit defAttribEvalBit;
+typedef struct defAttribLineBit defAttribLineBit;
+typedef struct defAttribListBit defAttribListBit;
+typedef struct defAttribNode defAttribNode;
+typedef struct defAttribPixelModeBit defAttribPixelModeBit;
+typedef struct defAttribPointBit defAttribPointBit;
+typedef struct defAttribPolygonBit defAttribPolygonBit;
+typedef struct defAttribPolygonStippleBit defAttribPolygonStippleBit;
 typedef struct stColliderInfo_ stColliderInfo_;
+typedef struct stInfoTextAffiche_ stInfoTextAffiche_;
 typedef struct stInterpolatedPosition stInterpolatedPosition;
 typedef struct stLanguage_ stLanguage_;
 typedef struct stMorphData stMorphData;
+typedef struct stMusicMarkerSlot stMusicMarkerSlot;
+typedef struct stTfmtLineResults_ stTfmtLineResults_;
 typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLlistdatas tagGLlistdatas;
 typedef struct tagGLlistpool tagGLlistpool;
@@ -38,27 +81,45 @@ typedef struct tagGLtexindex tagGLtexindex;
 typedef struct tagGLtexname tagGLtexname;
 typedef struct tagListNode tagListNode;
 typedef struct tagListNodeSingle tagListNodeSingle;
+typedef struct tagListVertexBuffer tagListVertexBuffer;
 typedef struct tag_GLlight tag_GLlight;
 typedef struct tag_GLmaterial tag_GLmaterial;
 typedef struct tag_GLtexture tag_GLtexture;
 typedef struct tag_GLtexture_image tag_GLtexture_image;
 typedef struct tag_GLtexture_set tag_GLtexture_set;
+typedef struct tag_stMultiTextureParameters tag_stMultiTextureParameters;
+typedef struct tag_stVU1MatriceL tag_stVU1MatriceL;
+typedef struct tag_stVU1MatriceT tag_stVU1MatriceT;
+typedef struct tag_stVU1MatriceTinSDL tag_stVU1MatriceTinSDL;
+typedef struct tag_stVU1MatriceToutSDL tag_stVU1MatriceToutSDL;
+typedef struct tag_stVU1Parameters tag_stVU1Parameters;
+typedef struct tagsceGsReg tagsceGsReg;
 typedef struct tagstVIFCode tagstVIFCode;
 typedef struct tdst3dData_ tdst3dData_;
+typedef struct tdstA3dGENERAL_ForTransitions_ tdstA3dGENERAL_ForTransitions_;
 typedef struct tdstAChannel_ tdstAChannel_;
 typedef struct tdstActionParam_ tdstActionParam_;
 typedef struct tdstActionTableEntry_ tdstActionTableEntry_;
 typedef struct tdstActionTable_ tdstActionTable_;
+typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
+typedef struct tdstAlwaysModelList_ tdstAlwaysModelList_;
 typedef struct tdstAnim3d_ tdstAnim3d_;
 typedef struct tdstArrayData_ tdstArrayData_;
 typedef struct tdstAveragePosition_ tdstAveragePosition_;
+typedef struct tdstBlockInfo_ tdstBlockInfo_;
 typedef struct tdstBooleanData_ tdstBooleanData_;
 typedef struct tdstBrain_ tdstBrain_;
+typedef struct tdstChannel_ tdstChannel_;
 typedef struct tdstCineinfo_ tdstCineinfo_;
 typedef struct tdstCollSet_ tdstCollSet_;
+typedef struct tdstCollideZdxList_ tdstCollideZdxList_;
 typedef struct tdstComport_ tdstComport_;
 typedef struct tdstCouple_ tdstCouple_;
+typedef struct tdstCsaList_ tdstCsaList_;
 typedef struct tdstDataPath_ tdstDataPath_;
+typedef struct tdstDeformation_ tdstDeformation_;
+typedef struct tdstDemoCompressedTransform_ tdstDemoCompressedTransform_;
+typedef struct tdstDemoSOList_ tdstDemoSOList_;
 typedef struct tdstDisplayVignetteDuringPlaying_ tdstDisplayVignetteDuringPlaying_;
 typedef struct tdstDsgMem_ tdstDsgMem_;
 typedef struct tdstDsgVarInfo_ tdstDsgVarInfo_;
@@ -72,33 +133,44 @@ typedef struct tdstEvent_ tdstEvent_;
 typedef struct tdstFamilyList_ tdstFamilyList_;
 typedef struct tdstFogParams_ tdstFogParams_;
 typedef struct tdstFrame3d_ tdstFrame3d_;
+typedef struct tdstGameOptions_ tdstGameOptions_;
 typedef struct tdstGliCaps_ tdstGliCaps_;
 typedef struct tdstGraphChainedListNode_ tdstGraphChainedListNode_;
+typedef struct tdstHierarchy_ tdstHierarchy_;
 typedef struct tdstIntelligence_ tdstIntelligence_;
 typedef struct tdstInternalStructurCineinfo_ tdstInternalStructurCineinfo_;
+typedef struct tdstKerningPair tdstKerningPair;
+typedef struct tdstKeyFrame_ tdstKeyFrame_;
 typedef struct tdstLanguageStructure_ tdstLanguageStructure_;
 typedef struct tdstLipsSynchValue_ tdstLipsSynchValue_;
 typedef struct tdstListOfMacro_ tdstListOfMacro_;
+typedef struct tdstList_ tdstList_;
 typedef struct tdstMSLight_ tdstMSLight_;
 typedef struct tdstMSSound_ tdstMSSound_;
 typedef struct tdstMSWay_ tdstMSWay_;
 typedef struct tdstMacro_ tdstMacro_;
 typedef struct tdstMicro_ tdstMicro_;
 typedef struct tdstMorphChannelList_ tdstMorphChannelList_;
+typedef struct tdstNTTO_ tdstNTTO_;
 typedef struct tdstNodeCamera_ tdstNodeCamera_;
 typedef struct tdstNodeMainCharacter_ tdstNodeMainCharacter_;
 typedef struct tdstObjectTypeElement_ tdstObjectTypeElement_;
 typedef struct tdstObjectType_ tdstObjectType_;
 typedef struct tdstObjectsTableElement_ tdstObjectsTableElement_;
 typedef struct tdstObjectsTablesList_ tdstObjectsTablesList_;
+typedef struct tdstOnlyFrame_ tdstOnlyFrame_;
 typedef struct tdstPLA_DeformationLink_ tdstPLA_DeformationLink_;
 typedef struct tdstPLA_Deformation_ tdstPLA_Deformation_;
 typedef struct tdstPLA_Hierarchy_ tdstPLA_Hierarchy_;
+typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstPointerData_ tdstPointerData_;
 typedef struct tdstProhibit_ tdstProhibit_;
+typedef struct tdstSaveBuffer_ tdstSaveBuffer_;
+typedef struct tdstSaveGameSlot_ tdstSaveGameSlot_;
 typedef struct tdstScriptAI_ tdstScriptAI_;
 typedef struct tdstSectInfo_ tdstSectInfo_;
 typedef struct tdstSightAxisSystem_ tdstSightAxisSystem_;
+typedef struct tdstStackInfos_ tdstStackInfos_;
 typedef struct tdstStandardGame_ tdstStandardGame_;
 typedef struct tdstState_ tdstState_;
 typedef struct tdstSubAnimInUse_ tdstSubAnimInUse_;
@@ -108,10 +180,15 @@ typedef struct tdstTransition_ tdstTransition_;
 typedef struct tdstTransparentSuperObjectForCamera_ tdstTransparentSuperObjectForCamera_;
 typedef struct tdstTreeInterpret_ tdstTreeInterpret_;
 typedef struct tdstViewportManagement_ tdstViewportManagement_;
+typedef struct tdstZdxIndexList_ tdstZdxIndexList_;
+typedef struct tdstZdxList_ tdstZdxList_;
+typedef struct tdstZoneSetEncapsulation_ tdstZoneSetEncapsulation_;
+typedef struct tdstZoneSetList_ tdstZoneSetList_;
 typedef struct tdst_EntryActions_ tdst_EntryActions_;
 typedef union tduGetSetParamForNode_ tduGetSetParamForNode_;
 typedef union tduGetSetParam_ tduGetSetParam_;
 typedef union tduIdInterpret_ tduIdInterpret_;
+typedef struct tm tm;
 
 struct ACP_tdst2DUVValues_ {
     float xU; /* +0x0 */
@@ -3016,6 +3093,998 @@ union tduIdInterpret_ {
     tdeFieldId_ eFieldId; /* +0x0 */
     tdeMetaActionId_ eMetaActionId; /* +0x0 */
     struct IPT_tdstEntryElement_* hInputAction; /* +0x0 */
+};
+
+struct AGO2_MEM_HandleDescriptors_ {
+    unsigned int Handle; /* +0x0 */
+    unsigned int Size; /* +0x4 */
+    int Pointer; /* +0x8 */
+    unsigned int Shrinked; /* +0xc */
+};
+
+struct AGO_V4D_ {
+    float xX; /* +0x0 */
+    float xY; /* +0x4 */
+    float xZ; /* +0x8 */
+    float xW; /* +0xc */
+};
+
+struct CAM_tdstComputedPosition_ {
+    MTH3D_tdstVector_ stTarget; /* +0x0 */
+    MTH3D_tdstVector_ stMovePos; /* +0xc */
+    MTH3D_tdstVector_ stRefAxisZ; /* +0x18 */
+    float xLinearSpeed; /* +0x24 */
+    float xAngularSpeed; /* +0x28 */
+    float xTargetSpeed; /* +0x2c */
+};
+
+struct CAM_tdstUpdateCamera_ {
+    struct DNM_stReport* p_stReport; /* +0x0 */
+    struct DNM_stDynamics* p_stDynamics; /* +0x4 */
+    struct tdstCineinfo_* hCineinfo; /* +0x8 */
+    struct tdstInternalStructurCineinfo_* hCineinfoWork; /* +0xc */
+    struct tdstInternalStructurCineinfo_* hCineinfoCurrent; /* +0x10 */
+    struct tdstInternalStructurCineinfo_* hCineinfoInit; /* +0x14 */
+    struct tdstInternalStructurCineinfo_* hCineinfoVisibility; /* +0x18 */
+    struct HIE_tdstSuperObject_* hSuperObjCamera; /* +0x1c */
+    MTH3D_tdstVector_ stCurrentCameraPos; /* +0x20 */
+    MTH3D_tdstVector_ stWantedCameraPos; /* +0x2c */
+    MTH3D_tdstVector_ stRealWantedCameraPos; /* +0x38 */
+    MTH3D_tdstVector_ stTargetedPersoRealPos; /* +0x44 */
+    MTH3D_tdstVector_ stTargetedPersoPos; /* +0x50 */
+    MTH3D_tdstVector_ stSecondTargetedPersoRealPos; /* +0x5c */
+    MTH3D_tdstVector_ stSecondTargetedPersoPos; /* +0x68 */
+    char cHasCutAlpha; /* +0x74 */
+    float xAngleAlphaCut; /* +0x78 */
+    float xAngleDeltaAlphaCut; /* +0x7c */
+    char cTgtPersoIsMovingAbsolute; /* +0x80 */
+    MTH3D_tdstVector_ stTgtPersoMoveAbsolute; /* +0x84 */
+    char cTgtPersoIsMovingRelative; /* +0x90 */
+    MTH3D_tdstVector_ stTgtPersoMoveRelative; /* +0x94 */
+    CAM_tdstComputedPosition_ stCptPos; /* +0xa0 */
+};
+
+struct DelayedFrees_ {
+    int Pointer; /* +0x0 */
+    unsigned int CurrentFrame; /* +0x4 */
+    unsigned int DisplayList; /* +0x8 */
+};
+
+typedef enum GAM_eLoadingMode {
+    GAM_eFixLoading = 0,
+    GAM_eLevelLoading = 1,
+    GAM_eTransitionLoading = 2,
+} GAM_eLoadingMode;
+
+struct GEO_tdstFaceMapDescriptor_ {
+    ACP_tdst2DUVValues_ stUVValues[3]; /* +0x0 */
+    struct GLI_tdstMaterial_* hVisualMaterial; /* +0x18 */
+};
+
+typedef enum e_ucHMUStaticBlocks {
+    E_ucHMUFirstMemoryBlock = 0,
+    E_ucHMUFixNormalMemoryBlock = 0,
+    E_ucHMUFixTempMemoryBlock = 1,
+    E_ucHMULevelNormalMemoryBlock = 2,
+    E_ucHMULevelTempMemoryBlock = 3,
+    E_ucHMUTransition1NormalMemoryBlock = 4,
+    E_ucHMUTransition1TempMemoryBlock = 5,
+    E_ucHMUTransition2NormalMemoryBlock = 6,
+    E_ucHMUTransition2TempMemoryBlock = 7,
+    E_ucHMUBinaryMemoryBlock = 8,
+    E_ucHMUMaxBlocksNb = 9,
+} e_ucHMUStaticBlocks;
+
+struct HMU_tdstMemoryStructure_ {
+    e_ucHMUStaticBlocks m_eActualNormalMemoryBlock; /* +0x0 */
+    e_ucHMUStaticBlocks m_eActualTempMemoryBlock; /* +0x4 */
+    unsigned char bUseDynamicMemory[9]; /* +0x8 */
+    unsigned char bIsInitialized[9]; /* +0x11 */
+    unsigned int u32NumberOfAllocation[9]; /* +0x1c */
+};
+
+struct J_New_InterpolPoint_ {
+    float Pos[4]; /* +0x0 */
+    float Color[4]; /* +0x10 */
+    float UVs[2]; /* +0x20 */
+};
+
+struct J_New_ParticleFace_ {
+    float pPoints[3][4]; /* +0x0 */
+    float pColors[3][4]; /* +0x30 */
+    float pUVs[3][2]; /* +0x60 */
+    unsigned int Pad[2]; /* +0x78 */
+};
+
+struct J_ParticleFace_ {
+    float pPoints[3][4]; /* +0x0 */
+    float pColors[3][4]; /* +0x30 */
+    float pUVs[3][2]; /* +0x60 */
+    unsigned int Pad[2]; /* +0x78 */
+};
+
+struct J_ParticleSprite_ {
+    float Pos[4]; /* +0x0 */
+    float Color[4]; /* +0x10 */
+    float FaceNormal[4]; /* +0x20 */
+    unsigned int Flags; /* +0x30 */
+    unsigned int bFirst; /* +0x34 */
+    unsigned int Pad[2]; /* +0x38 */
+};
+
+struct LifeBarStruct_ {
+    float PosRightX; /* +0x0 */
+    float PosBottomY; /* +0x4 */
+    float CirclePerCent; /* +0x8 */
+    float CurrentLife; /* +0xc */
+    float MaxLife; /* +0x10 */
+    float CenterIcon; /* +0x14 */
+    float fAlpha; /* +0x18 */
+    struct GLI_tdstMaterial_* pMat; /* +0x1c */
+};
+
+typedef enum PIC_tdeModePicking_ {
+    PIC_C_ModePickingFace = 0,
+    PIC_C_ModePickingEdge = 1,
+    PIC_C_ModePickingPoint = 2,
+} PIC_tdeModePicking_;
+
+struct PS2STRIP_ {
+    unsigned int NbIndices; /* +0x0 */
+    unsigned int NbIndicesADC; /* +0x4 */
+    unsigned int NbTriangles; /* +0x8 */
+    unsigned int NbAllocated; /* +0xc */
+    int pIndices; /* +0x10 */
+    int pADC; /* +0x14 */
+};
+
+struct PS2STRIP_Vtx_ {
+    float Position[4]; /* +0x0 */
+    unsigned int Color[4]; /* +0x10 */
+    unsigned int UVs[3]; /* +0x20 */
+    unsigned int Normal; /* +0x2c */
+    unsigned int Org; /* +0x30 */
+};
+
+struct SAV2_MenuOptionHeader_ {
+    float fCenteringX; /* +0x0 */
+    float fCenteringY; /* +0x4 */
+    char bWideScreen; /* +0x8 */
+    char bVibration; /* +0x9 */
+    char bInversionHor; /* +0xa */
+    char bInversionVert; /* +0xb */
+};
+
+typedef enum SAV2_tdeDataType_ {
+    SAV2_eU8 = 1,
+    SAV2_eU16 = 2,
+    SAV2_eU32 = 3,
+    SAV2_eFloat = 4,
+    SAV2_eVector = 5,
+    SAV2_eString = 6,
+    SAV2_eNbType = 7,
+} SAV2_tdeDataType_;
+
+union SAV2_tduData_ {
+    unsigned char u8Data; /* +0x0 */
+    unsigned short u16Data; /* +0x0 */
+    unsigned int u32Data; /* +0x0 */
+    float fFloat; /* +0x0 */
+    struct MTH3D_tdstVector_* p_stVector; /* +0x0 */
+    int p_szString; /* +0x0 */
+    int p_vArray; /* +0x0 */
+};
+
+struct SAV2_tdstElement_ {
+    struct SAV2_tdstElement_* hNextBrotherDyn; /* +0x0 */
+    struct SAV2_tdstElement_* hPrevBrotherDyn; /* +0x4 */
+    struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn* hFatherDyn; /* +0x8 */
+    int p_szElementName; /* +0xc */
+    unsigned char ucDataInformation; /* +0x10 */
+    unsigned char ucNumberOfData; /* +0x11 */
+    SAV2_tduData_ uData; /* +0x14 */
+};
+
+struct SVG_stMCStatus_ {
+    int iPort; /* +0x0 */
+    int iSlot; /* +0x4 */
+    int iStatus; /* +0x8 */
+};
+
+struct S_TXR_Header_ {
+    unsigned int VersionID; /* +0x0 */
+    unsigned int Flags; /* +0x4 */
+    unsigned int SizeX; /* +0x8 */
+    unsigned int SizeY; /* +0xc */
+};
+
+struct _Bigint {
+    struct _Bigint* _next; /* +0x0 */
+    int _k; /* +0x4 */
+    int _maxwds; /* +0x8 */
+    int _sign; /* +0xc */
+    int _wds; /* +0x10 */
+    unsigned int _x[1]; /* +0x14 */
+};
+
+struct _GL_BUFFERINFO {
+    int iFrameBufferDepth; /* +0x0 */
+    int iDepthBufferDepth; /* +0x4 */
+    int iStencilBufferDepth; /* +0x8 */
+    int iAccumBufferDepth; /* +0xc */
+    int iAuxBufferBase; /* +0x10 */
+    int iAuxBufferSize; /* +0x14 */
+    int iAuxBufferPSM; /* +0x18 */
+    int iAccumBufferBase; /* +0x1c */
+    int iAccumBufferPSM; /* +0x20 */
+    unsigned char bDoubleBufferMode; /* +0x24 */
+    unsigned char bPlainBufferMode; /* +0x25 */
+    int iScreenWidth; /* +0x28 */
+    int iScreenHeight; /* +0x2c */
+    int iSecondBufferWidth; /* +0x30 */
+    int iSecondBufferHeight; /* +0x34 */
+    int iSecondBufferWidthPower; /* +0x38 */
+    int iSecondBufferHeightPower; /* +0x3c */
+    int iSecondBufferBase; /* +0x40 */
+    int iSecondBufferZBase; /* +0x44 */
+    int iSecondBufferPSM; /* +0x48 */
+    int iSecondBufferZPSM; /* +0x4c */
+    int iSuperWidth; /* +0x50 */
+    int iSuperHeight; /* +0x54 */
+};
+
+typedef enum _SIF_eInfoTypeId {
+    SIF_E_UNDEFINED_INFO = -1,
+    SIF_E_ENVIRONMENT_INFO = 0,
+    SIF_E_MATERIAL_INFO = 1,
+    SIF_E_SIZE_INFO = 2,
+} _SIF_eInfoTypeId;
+
+struct _Toby_ {
+    unsigned int NbAllocatedSegments; /* +0x0 */
+    unsigned int NbActualSegments; /* +0x4 */
+    float fTransparency; /* +0x8 */
+    struct _Toby_Part_* pSegments; /* +0xc */
+};
+
+struct __sbuf {
+    int _base; /* +0x0 */
+    int _size; /* +0x4 */
+};
+
+struct _atexit {
+    struct _atexit* _next; /* +0x0 */
+    int _ind; /* +0x4 */
+    int _fns[32]; /* +0x8 */
+};
+
+struct _glue {
+    struct _glue* _next; /* +0x0 */
+    int _niobs; /* +0x4 */
+    struct __sFILE* _iobs; /* +0x8 */
+};
+
+struct _stVector {
+    float f32x; /* +0x0 */
+    float f32y; /* +0x4 */
+    float f32z; /* +0x8 */
+};
+
+typedef enum _tdeAreaName {
+    E_FixArea = 0,
+    E_LvlArea = 1,
+    E_TransitionArea = 2,
+    E_TransitionAreaOdd = 2,
+    E_TransitionAreaEven = 3,
+    E_VertexBufferArea = 4,
+    E_FixKeyFramesArea = 5,
+    E_LvlKeyFramesArea = 6,
+    E_FirstKeyFramesArea = 7,
+    E_KeyFramesArea0 = 7,
+    E_KeyFramesArea1 = 8,
+    E_KeyFramesArea2 = 9,
+    E_KeyFramesArea3 = 10,
+    E_KeyFramesArea4 = 11,
+    E_KeyFramesArea5 = 12,
+    E_KeyFramesArea6 = 13,
+    E_KeyFramesArea7 = 14,
+    E_KeyFramesArea8 = 15,
+    E_KeyFramesArea9 = 16,
+    E_KeyFramesArea10 = 17,
+    E_KeyFramesArea11 = 18,
+    E_KeyFramesArea12 = 19,
+    E_KeyFramesArea13 = 20,
+    E_KeyFramesArea14 = 21,
+    E_KeyFramesArea15 = 22,
+    E_KeyFramesArea16 = 23,
+    E_KeyFramesArea17 = 24,
+    E_KeyFramesArea18 = 25,
+    E_KeyFramesArea19 = 26,
+    E_KeyFramesArea20 = 27,
+    E_KeyFramesArea21 = 28,
+    E_KeyFramesArea22 = 29,
+    E_KeyFramesArea23 = 30,
+    E_KeyFramesArea24 = 31,
+    E_KeyFramesArea25 = 32,
+    E_KeyFramesArea26 = 33,
+    E_KeyFramesArea27 = 34,
+    E_KeyFramesArea28 = 35,
+    E_KeyFramesArea29 = 36,
+    E_KeyFramesArea30 = 37,
+    E_KeyFramesArea31 = 38,
+    E_KeyFramesArea32 = 39,
+    E_KeyFramesArea33 = 40,
+    E_KeyFramesArea34 = 41,
+    E_KeyFramesArea35 = 42,
+    E_KeyFramesArea36 = 43,
+    E_KeyFramesArea37 = 44,
+    E_KeyFramesArea38 = 45,
+    E_KeyFramesArea39 = 46,
+    E_KeyFramesArea40 = 47,
+    E_KeyFramesArea41 = 48,
+    E_KeyFramesArea42 = 49,
+    E_KeyFramesArea43 = 50,
+    E_KeyFramesArea44 = 51,
+    E_KeyFramesArea45 = 52,
+    E_KeyFramesArea46 = 53,
+    E_KeyFramesArea47 = 54,
+    E_KeyFramesArea48 = 55,
+    E_KeyFramesArea49 = 56,
+    E_KeyFramesArea50 = 57,
+    E_KeyFramesArea51 = 58,
+    E_KeyFramesArea52 = 59,
+    E_KeyFramesArea53 = 60,
+    E_KeyFramesArea54 = 61,
+    E_KeyFramesArea55 = 62,
+    E_KeyFramesArea56 = 63,
+    E_KeyFramesArea57 = 64,
+    E_KeyFramesArea58 = 65,
+    E_KeyFramesArea59 = 66,
+    E_KeyFramesArea60 = 67,
+    E_KeyFramesArea61 = 68,
+    E_KeyFramesArea62 = 69,
+    E_KeyFramesArea63 = 70,
+    E_KeyFramesArea64 = 71,
+    E_KeyFramesArea65 = 72,
+    E_KeyFramesArea66 = 73,
+    E_KeyFramesArea67 = 74,
+    E_KeyFramesArea68 = 75,
+    E_KeyFramesArea69 = 76,
+    E_KeyFramesArea70 = 77,
+    E_KeyFramesArea71 = 78,
+    E_KeyFramesArea72 = 79,
+    E_KeyFramesArea73 = 80,
+    E_KeyFramesArea74 = 81,
+    E_KeyFramesArea75 = 82,
+    E_KeyFramesArea76 = 83,
+    E_KeyFramesArea77 = 84,
+    E_KeyFramesArea78 = 85,
+    E_KeyFramesArea79 = 86,
+    E_KeyFramesArea80 = 87,
+    E_KeyFramesArea81 = 88,
+    E_KeyFramesArea82 = 89,
+    E_KeyFramesArea83 = 90,
+    E_KeyFramesArea84 = 91,
+    E_KeyFramesArea85 = 92,
+    E_KeyFramesArea86 = 93,
+    E_KeyFramesArea87 = 94,
+    E_KeyFramesArea88 = 95,
+    E_KeyFramesArea89 = 96,
+    E_KeyFramesArea90 = 97,
+    E_KeyFramesArea91 = 98,
+    E_KeyFramesArea92 = 99,
+    E_KeyFramesArea93 = 100,
+    E_KeyFramesArea94 = 101,
+    E_KeyFramesArea95 = 102,
+    E_KeyFramesArea96 = 103,
+    E_KeyFramesArea97 = 104,
+    E_KeyFramesArea98 = 105,
+    E_KeyFramesArea99 = 106,
+    E_LastKeyFramesArea = 106,
+    E_FirstAnimationsArea = 107,
+    E_AnimationsArea0 = 107,
+    E_AnimationsArea1 = 108,
+    E_AnimationsArea2 = 109,
+    E_AnimationsArea3 = 110,
+    E_AnimationsArea4 = 111,
+    E_AnimationsArea5 = 112,
+    E_AnimationsArea6 = 113,
+    E_AnimationsArea7 = 114,
+    E_AnimationsArea8 = 115,
+    E_AnimationsArea9 = 116,
+    E_AnimationsArea10 = 117,
+    E_AnimationsArea11 = 118,
+    E_AnimationsArea12 = 119,
+    E_AnimationsArea13 = 120,
+    E_AnimationsArea14 = 121,
+    E_AnimationsArea15 = 122,
+    E_AnimationsArea16 = 123,
+    E_AnimationsArea17 = 124,
+    E_AnimationsArea18 = 125,
+    E_AnimationsArea19 = 126,
+    E_AnimationsArea20 = 127,
+    E_AnimationsArea21 = 128,
+    E_AnimationsArea22 = 129,
+    E_AnimationsArea23 = 130,
+    E_AnimationsArea24 = 131,
+    E_AnimationsArea25 = 132,
+    E_AnimationsArea26 = 133,
+    E_AnimationsArea27 = 134,
+    E_AnimationsArea28 = 135,
+    E_AnimationsArea29 = 136,
+    E_AnimationsArea30 = 137,
+    E_AnimationsArea31 = 138,
+    E_AnimationsArea32 = 139,
+    E_AnimationsArea33 = 140,
+    E_AnimationsArea34 = 141,
+    E_AnimationsArea35 = 142,
+    E_AnimationsArea36 = 143,
+    E_AnimationsArea37 = 144,
+    E_AnimationsArea38 = 145,
+    E_AnimationsArea39 = 146,
+    E_AnimationsArea40 = 147,
+    E_AnimationsArea41 = 148,
+    E_AnimationsArea42 = 149,
+    E_AnimationsArea43 = 150,
+    E_AnimationsArea44 = 151,
+    E_AnimationsArea45 = 152,
+    E_AnimationsArea46 = 153,
+    E_AnimationsArea47 = 154,
+    E_AnimationsArea48 = 155,
+    E_AnimationsArea49 = 156,
+    E_AnimationsArea50 = 157,
+    E_AnimationsArea51 = 158,
+    E_AnimationsArea52 = 159,
+    E_AnimationsArea53 = 160,
+    E_AnimationsArea54 = 161,
+    E_AnimationsArea55 = 162,
+    E_AnimationsArea56 = 163,
+    E_AnimationsArea57 = 164,
+    E_AnimationsArea58 = 165,
+    E_AnimationsArea59 = 166,
+    E_AnimationsArea60 = 167,
+    E_AnimationsArea61 = 168,
+    E_AnimationsArea62 = 169,
+    E_AnimationsArea63 = 170,
+    E_AnimationsArea64 = 171,
+    E_AnimationsArea65 = 172,
+    E_AnimationsArea66 = 173,
+    E_AnimationsArea67 = 174,
+    E_AnimationsArea68 = 175,
+    E_AnimationsArea69 = 176,
+    E_AnimationsArea70 = 177,
+    E_AnimationsArea71 = 178,
+    E_AnimationsArea72 = 179,
+    E_AnimationsArea73 = 180,
+    E_AnimationsArea74 = 181,
+    E_AnimationsArea75 = 182,
+    E_AnimationsArea76 = 183,
+    E_AnimationsArea77 = 184,
+    E_AnimationsArea78 = 185,
+    E_AnimationsArea79 = 186,
+    E_AnimationsArea80 = 187,
+    E_AnimationsArea81 = 188,
+    E_AnimationsArea82 = 189,
+    E_AnimationsArea83 = 190,
+    E_AnimationsArea84 = 191,
+    E_AnimationsArea85 = 192,
+    E_AnimationsArea86 = 193,
+    E_AnimationsArea87 = 194,
+    E_AnimationsArea88 = 195,
+    E_AnimationsArea89 = 196,
+    E_AnimationsArea90 = 197,
+    E_AnimationsArea91 = 198,
+    E_AnimationsArea92 = 199,
+    E_AnimationsArea93 = 200,
+    E_AnimationsArea94 = 201,
+    E_AnimationsArea95 = 202,
+    E_AnimationsArea96 = 203,
+    E_AnimationsArea97 = 204,
+    E_AnimationsArea98 = 205,
+    E_AnimationsArea99 = 206,
+    E_LastAnimationsArea = 206,
+    E_FirstLanguageArea = 207,
+    E_LanguageArea0 = 207,
+    E_LanguageArea1 = 208,
+    E_LanguageArea2 = 209,
+    E_LanguageArea3 = 210,
+    E_LanguageArea4 = 211,
+    E_LanguageArea5 = 212,
+    E_LanguageArea6 = 213,
+    E_LanguageArea7 = 214,
+    E_LanguageArea8 = 215,
+    E_LanguageArea9 = 216,
+    E_LastLanguageArea = 216,
+    E_AreaNumber = 217,
+} _tdeAreaName;
+
+struct _tdstBitmapFont {
+    struct GLI_tdstTexture_* p_TextureData; /* +0x0 */
+};
+
+struct _tdstDefCharacter {
+    unsigned short uwX; /* +0x0 */
+    unsigned short uwY; /* +0x2 */
+    unsigned short uwH; /* +0x4 */
+    unsigned short uwW; /* +0x6 */
+    unsigned short uwXBlackBox; /* +0x8 */
+    short wYBaseLine; /* +0xa */
+    unsigned char ucRefToFontBitmap; /* +0xc */
+    unsigned char ucDef; /* +0xd */
+};
+
+struct tdstKerningPair {
+    short wFirst; /* +0x0 */
+    short wSecond; /* +0x2 */
+    short wKernAmount; /* +0x4 */
+};
+
+struct _tdstFont {
+    _tdstDefCharacter TabOfCharacter[256]; /* +0x0 */
+    tdstKerningPair TabOfKerningPairsNotNull[200]; /* +0xe00 */
+    unsigned short uwNbKerning; /* +0x12b0 */
+};
+
+union _tduRefRes {
+    unsigned int Id; /* +0x0 */
+    struct _tdstBlockResourceMem* pstPtr; /* +0x0 */
+};
+
+struct defAttribNode {
+    int iAttribType; /* +0x0 */
+    int EOP; /* +0x4 */
+    int DummyA; /* +0x8 */
+    struct defAttribNode* pNext; /* +0xc */
+};
+
+struct defAttribDepthBufferBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    unsigned char eDepthWriteMask; /* +0x14 */
+};
+
+struct defAttribEnableBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    unsigned int nLightBits; /* +0x14 */
+    unsigned int nTextureEnableBits; /* +0x18 */
+    unsigned int nTexGenBits; /* +0x1c */
+};
+
+struct defAttribEvalBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nTexGenBits; /* +0x10 */
+};
+
+struct defAttribLineBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    int iLineFactor; /* +0x14 */
+    unsigned short nLineMask; /* +0x18 */
+    float fLineWidth; /* +0x1c */
+};
+
+struct defAttribListBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int uiListBase; /* +0x10 */
+};
+
+struct defAttribPixelModeBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int eBufferReadMode; /* +0x10 */
+    unsigned char bMapColor; /* +0x14 */
+    unsigned char bMapStencil; /* +0x15 */
+    int iIndexShift; /* +0x18 */
+    int iIndexOffset; /* +0x1c */
+    float fRedBias; /* +0x20 */
+    float fRedScale; /* +0x24 */
+    float fGreenBias; /* +0x28 */
+    float fGreenScale; /* +0x2c */
+    float fBlueBias; /* +0x30 */
+    float fBlueScale; /* +0x34 */
+    float fAlphaBias; /* +0x38 */
+    float fAlphaScale; /* +0x3c */
+    float fDepthBias; /* +0x40 */
+    float fDepthScale; /* +0x44 */
+    float fPixelZoomX; /* +0x48 */
+    float fPixelZoomY; /* +0x4c */
+};
+
+struct defAttribPointBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    float fPointSize; /* +0x14 */
+};
+
+struct defAttribPolygonBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned int nEnableBits; /* +0x10 */
+    unsigned int eCullFaceMode; /* +0x14 */
+    unsigned int eFrontFaceMode; /* +0x18 */
+    unsigned int ePolygonMode[2]; /* +0x1c */
+};
+
+struct defAttribPolygonStippleBit {
+    defAttribNode AttribHead; /* +0x0 */
+    unsigned char aPolygonMask[128]; /* +0x10 */
+};
+
+struct stInfoTextAffiche_ {
+    int bFirstInit; /* +0x0 */
+    unsigned int ulCurrentDelay; /* +0x4 */
+    unsigned int ulTimer; /* +0x8 */
+    unsigned int ulEvent; /* +0xc */
+    short wCurrentLetterInString; /* +0x10 */
+};
+
+struct stMusicMarkerSlot {
+    char szName[32]; /* +0x0 */
+    int szBuffer; /* +0x20 */
+    int iBufferSize; /* +0x24 */
+};
+
+struct stTfmtLineResults_ {
+    short wStartChar; /* +0x0 */
+    short wEndChar; /* +0x2 */
+    MTH3D_tdstVector_ stLineOrigin; /* +0x4 */
+};
+
+struct tagListVertexBuffer {
+    float avData[256][4]; /* +0x0 */
+    unsigned char abCode[256]; /* +0x1000 */
+    unsigned int aeTexUnit[256]; /* +0x1100 */
+    unsigned int nCount; /* +0x1500 */
+};
+
+struct tag_stMultiTextureParameters {
+    int ivUnpackCode[4]; /* +0x0 */
+    float fTexture1UOffset; /* +0x10 */
+    float fTexture1VOffset; /* +0x14 */
+    unsigned int bTexture1Enable; /* +0x18 */
+    unsigned int bReserve; /* +0x1c */
+    float fTexture0UOffset; /* +0x20 */
+    float fTexture0VOffset; /* +0x24 */
+    unsigned int uiPRMODE1; /* +0x28 */
+    unsigned int uiReserve1; /* +0x2c */
+    int ivReserve1[4]; /* +0x30 */
+    int ivReserve2[4]; /* +0x40 */
+    int ivReserve3[4]; /* +0x50 */
+    int ivReserve4[4]; /* +0x60 */
+};
+
+struct tag_stVU1MatriceL {
+    int ivUnpackCode[4]; /* +0x0 */
+    float mDiffuseLightColor[4][4]; /* +0x10 */
+    float mDiffuseLightPosition[4][4]; /* +0x50 */
+    float mSpecularLightColor[4][4]; /* +0x90 */
+    float mSpecularLightReflection[4][4]; /* +0xd0 */
+};
+
+struct tag_stVU1MatriceT {
+    int ivUnpackCode[4]; /* +0x0 */
+    float mClipping[4][4]; /* +0x10 */
+    float mNormal[4][4]; /* +0x50 */
+    float mClippingScreen[4][4]; /* +0x90 */
+    int ivUnpackCode2[4]; /* +0xd0 */
+    float mLocalScreen[4][4]; /* +0xe0 */
+    float mModelView[4][4]; /* +0x120 */
+    int ivUnpackCode3[4]; /* +0x160 */
+    float mGuardBandClipping[4][4]; /* +0x170 */
+    float mGuardBandClippingScreen[4][4]; /* +0x1b0 */
+};
+
+struct tag_stVU1MatriceTinSDL {
+    int ivUnpackCode[4]; /* +0x0 */
+    float mLocalWorld[4][4]; /* +0x10 */
+    float mNormal[4][4]; /* +0x50 */
+};
+
+struct tag_stVU1MatriceToutSDL {
+    _sceDmaTag tagDMA; /* +0x0 */
+    int ivUnpackCode[4]; /* +0x10 */
+    float mClippingScreen[4][4]; /* +0x20 */
+    int ivUnpackCode2[4]; /* +0x60 */
+    float mProjection[4][4]; /* +0x70 */
+    float mWorldView[4][4]; /* +0xb0 */
+    float mGuardBandProjection[4][4]; /* +0xf0 */
+    float mGuardBandClipping[4][4]; /* +0x130 */
+    float mGuardBandClippingScreen[4][4]; /* +0x170 */
+};
+
+struct tag_stVU1Parameters {
+    int tagDMA[4]; /* +0x0 */
+    int ivUnpackCode[4]; /* +0x10 */
+    float vAmbient[4]; /* +0x20 */
+    float vScreenScale[4]; /* +0x30 */
+    float vScreenOrg[4]; /* +0x40 */
+    float vColorRange[4]; /* +0x50 */
+    float fAlpha; /* +0x60 */
+    float fShininess; /* +0x64 */
+    unsigned int nColorMatMasks; /* +0x68 */
+    unsigned int bFogging; /* +0x6c */
+    unsigned int eFogMode; /* +0x70 */
+    float fFogDensity; /* +0x74 */
+    float fFogLinearStart; /* +0x78 */
+    float fFogLinearEnd; /* +0x7c */
+    unsigned int bTriangleFan; /* +0x80 */
+    unsigned int uiClippingMask; /* +0x84 */
+    unsigned int uiClippingStep; /* +0x88 */
+    unsigned int bAutoNormalize; /* +0x8c */
+    unsigned int uiNurbsReturnAddr; /* +0x90 */
+    unsigned int ui_TandL_Entrance; /* +0x94 */
+    unsigned int uiNurbsRowCount; /* +0x98 */
+    unsigned int eClippingMode; /* +0x9c */
+};
+
+struct tagsceGsReg {
+    unsigned long DATA; /* +0x0 */
+};
+
+typedef enum tdeFieldTypeId_ {
+    eFieldType_Integer = 0,
+    eFieldType_Float = 1,
+    eFieldType_Vector = 2,
+    eFieldType_Comport = 3,
+    eFieldType_0To255 = 4,
+    eNbFieldType = 5,
+} tdeFieldTypeId_;
+
+typedef enum tdeSOL_ObjPersistence_ {
+    eSOL_UnknownPersistence = 0,
+    eSOL_Persistent = 1,
+    eSOL_NonPersistent = 2,
+} tdeSOL_ObjPersistence_;
+
+typedef enum tdeSOL_ObjType_ {
+    eSOL_Error = 0,
+    eSOL_SPO = 1,
+    eSOL_Character = 2,
+    eSOL_Waypoint = 3,
+} tdeSOL_ObjType_;
+
+typedef enum tdeTypeInterpret_ {
+    E_ti_KeyWord = 0,
+    E_ti_Condition = 1,
+    E_ti_Operator = 2,
+    E_ti_Function = 3,
+    E_ti_Procedure = 4,
+    E_ti_MetaAction = 5,
+    E_ti_BeginMacro = 6,
+    E_ti_EndMacro = 7,
+    E_ti_EndTree = 8,
+    E_ti_Field = 9,
+    E_ti_DsgVar = 10,
+    E_ti_DsgVarRef = 11,
+    E_ti_Constant = 12,
+    E_ti_Real = 13,
+    E_ti_Button = 14,
+    E_ti_ConstantVector = 15,
+    E_ti_Vector = 16,
+    E_ti_Mask = 17,
+    E_ti_Module = 18,
+    E_ti_DsgVarId = 19,
+    E_ti_String = 20,
+    E_ti_LipsSynchroRef = 21,
+    E_ti_FamilyRef = 22,
+    E_ti_PersoRef = 23,
+    E_ti_ActionRef = 24,
+    E_ti_SuperObjectRef = 25,
+    E_ti_SOLinksRef = 26,
+    E_ti_WayPointRef = 27,
+    E_ti_TextRef = 28,
+    E_ti_ComportRef = 29,
+    E_ti_ModuleRef = 30,
+    E_ti_SoundEventRef = 31,
+    E_ti_ObjectTableRef = 32,
+    E_ti_GameMaterialRef = 33,
+    E_ti_VisualMaterialRef = 34,
+    E_ti_ParticleGenerator = 35,
+    E_ti_Color = 36,
+    E_ti_ModelRef = 37,
+    E_ti_Light = 38,
+    E_ti_Caps = 39,
+    E_ti_Graph = 40,
+    E_ti_MacroRef = 41,
+    E_ti_Unknown = 42,
+    E_ti_CineRef = 43,
+    E_ti_NbTypes = 44,
+} tdeTypeInterpret_;
+
+struct tdstA3dGENERAL_ForTransitions_ {
+    unsigned short uwPrevious; /* +0x0 */
+    unsigned short uwNext; /* +0x2 */
+    unsigned short uwPreviousFrame; /* +0x4 */
+    unsigned short uwNextFrame; /* +0x6 */
+    unsigned short uwNumberOfMorphData; /* +0x8 */
+    unsigned short uwNoSpeed; /* +0xa */
+    float xNLParameter; /* +0xc */
+};
+
+struct tdstAlwaysActiveCharacter_ {
+    struct tdstAlwaysActiveCharacter_* hNextBrotherDyn; /* +0x0 */
+    struct tdstAlwaysActiveCharacter_* hPrevBrotherDyn; /* +0x4 */
+    struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn* hFatherDyn; /* +0x8 */
+    struct HIE_tdstSuperObject_* hAlwActSuperObject; /* +0xc */
+    unsigned char bDynamicAlwaysActive; /* +0x10 */
+};
+
+struct tdstAlwaysModelList_ {
+    struct tdstAlwaysModelList_* hNextBrotherDyn; /* +0x0 */
+    struct tdstAlwaysModelList_* hPrevBrotherDyn; /* +0x4 */
+    struct LST2_tdstAnchorToALW_tdxHandleToModelListDyn* hFatherDyn; /* +0x8 */
+    int otObjectModelType; /* +0xc */
+    struct tdstEngineObject_* p_stAlwaysObject; /* +0x10 */
+};
+
+struct tdstBlockInfo_ {
+    int p_cBeginBlock; /* +0x0 */
+    int p_cEndBlock; /* +0x4 */
+    int p_cFirstFree; /* +0x8 */
+    int p_cMaxMem; /* +0xc */
+};
+
+struct tdstChannel_ {
+    unsigned short uwNumberOfKeys; /* +0x0 */
+    unsigned short uwChannelNumber; /* +0x2 */
+    unsigned short uwNumOfLocalPivotPos; /* +0x4 */
+    unsigned short uwNumOfFirstFrame; /* +0x6 */
+    unsigned int ulNumOfFirstFrameKF; /* +0x8 */
+    unsigned int ulNumOfFirstKeyFrame; /* +0xc */
+};
+
+struct tdstCollideZdxList_ {
+    struct COL_tdstCollideObject_* hGeoObj; /* +0x0 */
+};
+
+struct tdstCsaList_ {
+    LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt hZoneSetEncapsulationList; /* +0x0 */
+};
+
+struct tdstDeformation_ {
+    unsigned short uwChannel1; /* +0x0 */
+    unsigned short uwFrontier1; /* +0x2 */
+    unsigned short uwChannel2; /* +0x4 */
+    unsigned short uwFrontier2; /* +0x6 */
+};
+
+struct tdstDemoCompressedTransform_ {
+    unsigned short uwType; /* +0x0 */
+    short a_sCoef[20]; /* +0x2 */
+};
+
+struct tdstDemoSOList_ {
+    struct HIE_tdstSuperObject_* hCharacterSupObject; /* +0x0 */
+    unsigned char ucReInit; /* +0x4 */
+    unsigned char ucDeltaCounter; /* +0x5 */
+    MTH3D_tdstVector_ _stTrs; /* +0x8 */
+    tdstDemoCompressedTransform_ stCompressedTransform; /* +0x14 */
+    short wStateNumber; /* +0x3e */
+    unsigned short uwCurrentFrame; /* +0x40 */
+    unsigned char ucActivate; /* +0x42 */
+    unsigned char ucTransparence; /* +0x43 */
+};
+
+struct tdstSaveGameSlot_ {
+    unsigned int ulDate; /* +0x0 */
+    char szNewSlotName[2]; /* +0x4 */
+    char szOldSlotName[2]; /* +0x6 */
+};
+
+struct tdstGameOptions_ {
+    char szDefaultFileName[256]; /* +0x0 */
+    char szCurrentFileName[256]; /* +0x100 */
+    tdstSaveGameSlot_ a_stSaveGameSlots[1]; /* +0x200 */
+    unsigned int ulNbOfSlots; /* +0x208 */
+    unsigned int ulCurrentSlot; /* +0x20c */
+    unsigned int ulDetails; /* +0x210 */
+    unsigned int ulScreenSize; /* +0x214 */
+    unsigned int ulPal60; /* +0x218 */
+    unsigned int ulScreenSizeLoad; /* +0x21c */
+    int s32VolumeSound; /* +0x220 */
+    int s32VolumeVoice; /* +0x224 */
+    int s32VolumeMusic; /* +0x228 */
+    int s32VolumeAmbiance; /* +0x22c */
+    int s32VolumeMenu; /* +0x230 */
+};
+
+struct tdstHierarchy_ {
+    unsigned short uwChild; /* +0x0 */
+    unsigned short uwFather; /* +0x2 */
+};
+
+struct tdstKeyFrame_ {
+    unsigned short uwFrameNumber; /* +0x0 */
+    unsigned short uwMask; /* +0x2 */
+    unsigned short uwNumOfQuatOri; /* +0x4 */
+    unsigned short uwNumOfQuatSca; /* +0x6 */
+    unsigned short uwNumOfScaleValues; /* +0x8 */
+    unsigned short uwNumOfPosition; /* +0xa */
+    short swInterpolationParameter; /* +0xc */
+};
+
+struct tdstList_ {
+    unsigned char ucNbElt; /* +0x0 */
+    unsigned char ucMaxSize; /* +0x1 */
+    struct HIE_tdstSuperObject_** p_hTabElt; /* +0x4 */
+};
+
+struct tdstNTTO_ {
+    unsigned short uwTypeOfObject; /* +0x0 */
+    unsigned short ucNumberInTable; /* +0x2 */
+    unsigned char ucTransparency; /* +0x4 */
+};
+
+struct tdstOnlyFrame_ {
+    unsigned short uwNumOfAngularSpeedQuat; /* +0x0 */
+    unsigned short uwNumOfSpeedVector; /* +0x2 */
+    unsigned short uwHierarchyNbCouples; /* +0x4 */
+    unsigned short uwNumOfFirstHierarchyCouple; /* +0x6 */
+    unsigned short uwDeformationNb; /* +0x8 */
+    unsigned short uwNumOfFirstDeformation; /* +0xa */
+    unsigned short uwNumOfSavedFrame; /* +0xc */
+};
+
+struct tdstPhysicalCollSet_ {
+    struct COL_tdstCollideObject_* hZdm; /* +0x0 */
+    struct COL_tdstCollideObject_* hZdd; /* +0x4 */
+    struct COL_tdstCollideObject_* hZde; /* +0x8 */
+    struct COL_tdstCollideObject_* hZdr; /* +0xc */
+};
+
+struct tdstSaveBuffer_ {
+    int lCurrentPosition; /* +0x0 */
+    int lSize; /* +0x4 */
+    int szFileName; /* +0x8 */
+    int szVmsComment; /* +0xc */
+    int szBootRomComment; /* +0x10 */
+    int szGameName; /* +0x14 */
+    int p_vIconPalette; /* +0x18 */
+    int p_vIconData; /* +0x1c */
+    unsigned short uwNbIcon; /* +0x20 */
+    unsigned short uwIconSpeed; /* +0x22 */
+    int p_vVisualData; /* +0x24 */
+    unsigned short uwVisualType; /* +0x28 */
+    int szFileMode; /* +0x2c */
+    int szSaveBuffer; /* +0x30 */
+    char cFileMode; /* +0x34 */
+};
+
+struct tdstStackInfos_ {
+    unsigned int ulPosAlloc; /* +0x0 */
+    unsigned int ulStackPos; /* +0x4 */
+    unsigned int ulMaxPos; /* +0x8 */
+    unsigned int ulResetPos; /* +0xc */
+    unsigned int ulFamilyPos; /* +0x10 */
+};
+
+struct tdstZdxIndexList_ {
+    unsigned short uwZdxIndex; /* +0x0 */
+};
+
+struct tdstZdxList_ {
+    LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt hGeoZdxList; /* +0x0 */
+    unsigned short uwNumberOfZdx; /* +0x8 */
+};
+
+struct tdstZoneSetEncapsulation_ {
+    struct tdstZoneSetList_* p_stZoneSetList; /* +0x0 */
+    unsigned short uwIndex; /* +0x4 */
+};
+
+struct tdstZoneSetList_ {
+    LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt hZdxIndexList; /* +0x0 */
+};
+
+struct tm {
+    int tm_sec; /* +0x0 */
+    int tm_min; /* +0x4 */
+    int tm_hour; /* +0x8 */
+    int tm_mday; /* +0xc */
+    int tm_mon; /* +0x10 */
+    int tm_year; /* +0x14 */
+    int tm_wday; /* +0x18 */
+    int tm_yday; /* +0x1c */
+    int tm_isdst; /* +0x20 */
 };
 
 #endif /* R3_ENG_H */

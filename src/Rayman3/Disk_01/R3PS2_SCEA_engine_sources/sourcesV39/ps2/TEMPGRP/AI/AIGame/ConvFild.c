@@ -13,7 +13,6 @@
 #include "r3/HIE.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -21,7 +20,6 @@ typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct tdstLipsSynchroTable_ tdstLipsSynchroTable_;
 typedef struct tdstParticleGenerator_ tdstParticleGenerator_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 typedef struct anon_0 anon_0;
 typedef struct tdstFieldTypeEntry_ tdstFieldTypeEntry_;
@@ -29,15 +27,6 @@ typedef struct tdstGetSetParam_ tdstGetSetParam_;
 typedef union anon_1 anon_1;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
 typedef struct tdstFieldEntry_ tdstFieldEntry_;
-
-typedef enum tdeFieldTypeId_ {
-    eFieldType_Integer = 0,
-    eFieldType_Float = 1,
-    eFieldType_Vector = 2,
-    eFieldType_Comport = 3,
-    eFieldType_0To255 = 4,
-    eNbFieldType = 5,
-} tdeFieldTypeId_;
 
 struct anon_0 {
     tduGetSetParam_ uParam; /* +0x0 */

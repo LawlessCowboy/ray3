@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 namespace usnd {
 struct CVar {
@@ -21,7 +22,6 @@ template <class T> struct TTypedVar : CVar {
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _tdstAllRetMicroSound _tdstAllRetMicroSound;
-typedef struct _stVector _stVector;
 
 /* Member signatures from sndclinkmicrocont.cpp and retail symbol names.
  * The singleton call has no receiver; no container layout is needed here. */
@@ -49,12 +49,6 @@ struct _tdstAllRetMicroSound {
     int (*pfnVelocity)(int, _stVector*); /* +0x38 */
     int (*pfnNormal)(int, _stVector*); /* +0x3c */
     int (*pfnTangent)(int, _stVector*); /* +0x40 */
-};
-
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
 };
 
 namespace usnd {

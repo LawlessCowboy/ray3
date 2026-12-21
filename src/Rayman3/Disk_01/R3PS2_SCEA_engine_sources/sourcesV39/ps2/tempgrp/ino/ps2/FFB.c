@@ -3,13 +3,13 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stDevice stDevice;
 typedef struct anon_0 anon_0;
 typedef struct INO_stForceFeedBack INO_stForceFeedBack;
 typedef struct INO_stDIDevice INO_stDIDevice;
-typedef struct SVG_stMCStatus_ SVG_stMCStatus_;
 
 struct stDevice {
     unsigned short m_uwType; /* +0x0 */
@@ -39,12 +39,6 @@ struct INO_stForceFeedBack {
 struct INO_stDIDevice {
     INO_stForceFeedBack m_stForceFeedBack[3]; /* +0x0 */
     INO_stForceFeedBack m_stForceFeedBackPrecreated[20]; /* +0x6c */
-};
-
-struct SVG_stMCStatus_ {
-    int iPort; /* +0x0 */
-    int iSlot; /* +0x4 */
-    int iStatus; /* +0x8 */
 };
 
 static int INO_gs_EffectsArePaused;

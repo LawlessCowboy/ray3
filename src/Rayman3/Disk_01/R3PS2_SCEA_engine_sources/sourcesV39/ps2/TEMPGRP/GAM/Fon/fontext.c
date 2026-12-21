@@ -14,11 +14,8 @@ extern unsigned char g_ucFONModuleId;
 extern unsigned char Erm_fn_ucInitErrMsg(unsigned char);
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct WP_tdstGraph_ WP_tdstGraph_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 
 FON_tdstGeneral_ FON_g_stGeneral;

@@ -3,57 +3,23 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/GMT.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
 typedef struct COL_tdstGVForCollision_ COL_tdstGVForCollision_;
 typedef struct COL_tdstOctree_ COL_tdstOctree_;
 typedef struct COL_tdstParallelBox_ COL_tdstParallelBox_;
-typedef struct GMT_tdstGameMaterial_ GMT_tdstGameMaterial_;
 typedef struct COL_tdstOctreeNode_ COL_tdstOctreeNode_;
 typedef struct COL_tdstElementIndexedTriangles_ COL_tdstElementIndexedTriangles_;
 typedef struct COL_tdstIndexedSphere_ COL_tdstIndexedSphere_;
-typedef struct GEO_tdstTripledIndex_ GEO_tdstTripledIndex_;
 typedef struct COL_tdstBoundingSphere_ COL_tdstBoundingSphere_;
 typedef struct COL_tdstTripledIndex_ COL_tdstTripledIndex_;
 typedef struct COL_tdstElementSpheres_ COL_tdstElementSpheres_;
-typedef struct GMT_tdstCollideMaterial_ GMT_tdstCollideMaterial_;
-typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
-typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
 typedef struct COL_tdstElementAlignedBoxes_ COL_tdstElementAlignedBoxes_;
 typedef struct COL_tdstIndexedAlignedBox_ COL_tdstIndexedAlignedBox_;
-
-typedef enum MAT_tdeTranformationType_ {
-    MAT_eTransform_Uninitialized = 0,
-    MAT_eTransform_Identity = 1,
-    MAT_eTransform_Translation = 2,
-    MAT_eTransform_Zoom = 3,
-    MAT_eTransform_Scale = 4,
-    MAT_eTransform_Rotation = 5,
-    MAT_eTransform_RotationZoom = 6,
-    MAT_eTransform_RotationScale = 7,
-    MAT_eTransform_ComplexRotationScale = 8,
-    MAT_eTransform_Undefined = 9,
-} MAT_tdeTranformationType_;
-
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct MTH4D_tdstMatrix_ {
-    MTH4D_tdstVector_ stCol_0; /* +0x0 */
-    MTH4D_tdstVector_ stCol_1; /* +0x10 */
-    MTH4D_tdstVector_ stCol_2; /* +0x20 */
-    MTH4D_tdstVector_ stCol_3; /* +0x30 */
-};
 
 struct COL_tdstCollideObject_ {
     short xNbPoints; /* +0x0 */
@@ -66,19 +32,6 @@ struct COL_tdstCollideObject_ {
     COL_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
     float xBoudingSphereRadius; /* +0x1c */
     MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x20 */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
-struct MAT_tdstTransformation_ {
-    MAT_tdeTranformationType_ eType; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    MTH4D_tdstMatrix_ stTransformMatrix; /* +0x10 */
-    MTH4D_tdstVector_ stScaleVector; /* +0x50 */
 };
 
 struct COL_tdstGVForCollision_ {
@@ -160,11 +113,6 @@ struct COL_tdstParallelBox_ {
     MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
 };
 
-struct GMT_tdstGameMaterial_ {
-    int hSoundMaterial; /* +0x0 */
-    GMT_tdstCollideMaterial_* hCollideMaterial; /* +0x4 */
-};
-
 struct COL_tdstOctreeNode_ {
     MTH3D_tdstVector_ stMinPart; /* +0x0 */
     MTH3D_tdstVector_ stMaxPart; /* +0xc */
@@ -191,10 +139,6 @@ struct COL_tdstIndexedSphere_ {
     short xCenterPoint; /* +0x8 */
 };
 
-struct GEO_tdstTripledIndex_ {
-    short a3_xIndex[3]; /* +0x0 */
-};
-
 struct COL_tdstBoundingSphere_ {
     MTH4D_tdstVector_ stCenterPoint; /* +0x0 */
     float xRadius; /* +0x10 */
@@ -208,39 +152,6 @@ struct COL_tdstElementSpheres_ {
     COL_tdstIndexedSphere_* d_stListOfSpheres; /* +0x0 */
     short xNbSpheres; /* +0x4 */
     short xIndexOfParallelBox; /* +0x6 */
-};
-
-struct GMT_tdstCollideMaterial_ {
-    short wTypeOfZone; /* +0x0 */
-    unsigned short xIdentifier; /* +0x2 */
-    MTH3D_tdstVector_ stDirection; /* +0x4 */
-    float xCoeff; /* +0x10 */
-    unsigned short wTypeForAi; /* +0x14 */
-};
-
-struct ACP_tdst2DUVValues_ {
-    float xU; /* +0x0 */
-    float xV; /* +0x4 */
-};
-
-struct GEO_tdstElementIndexedTriangles_ {
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    short xNbElementUV; /* +0x6 */
-    short xNbUVStages; /* +0x8 */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripled; /* +0xc */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripledIndexUV; /* +0x10 */
-    MTH3D_tdstVector_* d_stListOfFacesNormals; /* +0x14 */
-    ACP_tdst2DUVValues_* d_stListOfElementUV; /* +0x18 */
-    GEO_tdstTripledIndex_* d_stListOfFacesEdges; /* +0x1c */
-    GEO_tdstTripledIndex_* d_stListOfFacesAdjacent; /* +0x20 */
-    int d_stListOfIndexUsedByThisElement; /* +0x24 */
-    short xNumberOfIndexsUsed; /* +0x28 */
-    short xIndexOfParallelBox; /* +0x2a */
-    unsigned int glDisplayList; /* +0x2c */
-    int p_xSpecialValue; /* +0x30 */
-    unsigned char bVisibleInPortal; /* +0x34 */
-    unsigned int pVertexArrays[4]; /* +0x38 */
 };
 
 struct COL_tdstElementAlignedBoxes_ {

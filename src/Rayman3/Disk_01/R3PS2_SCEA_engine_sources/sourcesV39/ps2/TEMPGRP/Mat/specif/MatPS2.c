@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 /* sqrt.s has no C form under the baseline (MWCC calls sqrtf). */
 inline float MTH_xSqrt(float _xValue)
 {

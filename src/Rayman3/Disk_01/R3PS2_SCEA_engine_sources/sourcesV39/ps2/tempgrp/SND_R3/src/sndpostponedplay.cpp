@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CVarAccess CVarAccess;
@@ -17,7 +18,6 @@ typedef struct PostponedPlay PostponedPlay;
 typedef struct CStringIsLess CStringIsLess;
 typedef struct stree stree;
 typedef struct smap smap;
-typedef struct _RollOffParam _RollOffParam;
 typedef struct CResObjParams CResObjParams;
 typedef struct CExtraEventActor CExtraEventActor;
 typedef struct CLinkActor CLinkActor;
@@ -28,14 +28,12 @@ typedef struct CResObjState CResObjState;
 typedef struct CCritSect CCritSect;
 typedef struct CActorProgramContext CActorProgramContext;
 typedef struct C2DParams C2DParams;
-typedef struct _stVector _stVector;
 typedef struct CRolloffParam CRolloffParam;
 typedef struct C3DParam C3DParam;
 typedef struct CPitchActorModifier CPitchActorModifier;
 typedef struct CVolumeActorModifier CVolumeActorModifier;
 typedef struct CActorResObj CActorResObj;
 typedef struct CRefIdObj CRefIdObj;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct streebase streebase;
 typedef struct TTypedVar TTypedVar;
 typedef struct CLookupElement CLookupElement;
@@ -163,12 +161,6 @@ struct stree : streebase {
 
 struct smap {
     stree _Tr; /* +0x0 */
-};
-
-struct _RollOffParam {
-    int rDistSatur; /* +0x0 */
-    int rDistBackGround; /* +0x4 */
-    unsigned char ucBackgroundVol; /* +0x8 */
 };
 
 struct CResObjParams {
@@ -303,12 +295,6 @@ struct C2DParams {
     float m_fSpace; /* +0xc */
 };
 
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
-};
-
 struct CRolloffParam {
     float m_fStabilisationDistance; /* +0x0 */
     float m_fSaturationDistance; /* +0x4 */
@@ -340,11 +326,6 @@ struct CActorResObj : CResObj {
     unsigned char m_b2DParamsComputed; /* +0x84 */
     CVolumeActorModifier m_oVolModifier; /* +0x88 */
     CActorProgramContext m_oProgramContext; /* +0xac */
-};
-
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
 };
 
 struct sset {

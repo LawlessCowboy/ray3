@@ -3,21 +3,13 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct defAttribNode defAttribNode;
-typedef struct defAttribEvalBit defAttribEvalBit;
-typedef struct _sceDmaTag _sceDmaTag;
 typedef struct anon_0 anon_0;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct defAttribColorBufferBit defAttribColorBufferBit;
-typedef struct tag_GLtexture tag_GLtexture;
-typedef struct tagListNodeSingle tagListNodeSingle;
-typedef struct tagGLlistpool tagGLlistpool;
 typedef struct defAttribFogBit defAttribFogBit;
-typedef struct defAttribPolygonBit defAttribPolygonBit;
-typedef struct tagListNode tagListNode;
-typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct anon_3 anon_3;
 typedef struct anon_6 anon_6;
 typedef struct anon_8 anon_8;
@@ -30,54 +22,18 @@ typedef struct anon_9 anon_9;
 typedef struct anon_11 anon_11;
 typedef struct anon_7 anon_7;
 typedef struct tagGsSetTex tagGsSetTex;
-typedef struct tagGLtexname tagGLtexname;
-typedef struct tagGLtexblock tagGLtexblock;
-typedef struct tagGLtexindex tagGLtexindex;
-typedef struct tag_GLlight tag_GLlight;
-typedef struct tag_GLmaterial tag_GLmaterial;
-typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
 typedef struct anon_2 anon_2;
 typedef struct defAttribLightingBit defAttribLightingBit;
-typedef struct defAttribLineBit defAttribLineBit;
 typedef struct defAttribTextureBit defAttribTextureBit;
-typedef struct tagstVIFCode tagstVIFCode;
-typedef struct defAttribListBit defAttribListBit;
 typedef struct defAttribCurrentBit defAttribCurrentBit;
 typedef struct defAttribTransformBit defAttribTransformBit;
 typedef struct defAttribScissorBit defAttribScissorBit;
-typedef struct defAttribDepthBufferBit defAttribDepthBufferBit;
 typedef union unFunction unFunction;
 typedef struct tagGLlistnode tagGLlistnode;
 typedef struct tagGLlistcalls tagGLlistcalls;
-typedef struct defAttribPixelModeBit defAttribPixelModeBit;
-typedef struct tagGLlistdatas tagGLlistdatas;
-typedef struct defAttribEnableBit defAttribEnableBit;
-typedef struct defAttribPolygonStippleBit defAttribPolygonStippleBit;
 typedef struct tagListData tagListData;
 typedef struct defAttribViewportBit defAttribViewportBit;
-typedef struct defAttribPointBit defAttribPointBit;
-
-struct defAttribNode {
-    int iAttribType; /* +0x0 */
-    int EOP; /* +0x4 */
-    int DummyA; /* +0x8 */
-    defAttribNode* pNext; /* +0xc */
-};
-
-struct defAttribEvalBit {
-    defAttribNode AttribHead; /* +0x0 */
-    unsigned int nTexGenBits; /* +0x10 */
-};
-
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
-};
 
 struct anon_0 {
     unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
@@ -132,32 +88,6 @@ struct defAttribColorBufferBit {
     unsigned int eLogicOpCode; /* +0x3c */
 };
 
-struct tag_GLtexture {
-    float vTexBorderColor[4]; /* +0x0 */
-    unsigned int eDimension; /* +0x10 */
-    unsigned int eTexFilterMin; /* +0x14 */
-    unsigned int eTexFilterMag; /* +0x18 */
-    unsigned int eTexWrapS; /* +0x1c */
-    unsigned int eTexWrapT; /* +0x20 */
-    int Image[7]; /* +0x24 */
-    int iClutOffset; /* +0x40 */
-    int iClutSize; /* +0x44 */
-    int clut; /* +0x48 */
-    unsigned char bClutUserMaintain; /* +0x4c */
-};
-
-struct tagListNodeSingle {
-    unsigned int nIndex; /* +0x0 */
-    tagListData* pData; /* +0x4 */
-};
-
-struct tagGLlistpool {
-    unsigned int nFreeIndex; /* +0x0 */
-    tagListNodeSingle aSingleIndex[64]; /* +0x4 */
-    tagListNode* pFirstNode; /* +0x204 */
-    tagListNode* pLastNode; /* +0x208 */
-};
-
 struct defAttribFogBit {
     defAttribNode AttribHead; /* +0x0 */
     int ivFogColor[4]; /* +0x10 */
@@ -167,35 +97,6 @@ struct defAttribFogBit {
     float fFogLinearStart; /* +0x2c */
     float fFogLinearEnd; /* +0x30 */
     float fFogIndex; /* +0x34 */
-};
-
-struct defAttribPolygonBit {
-    defAttribNode AttribHead; /* +0x0 */
-    unsigned int nEnableBits; /* +0x10 */
-    unsigned int eCullFaceMode; /* +0x14 */
-    unsigned int eFrontFaceMode; /* +0x18 */
-    unsigned int ePolygonMode[2]; /* +0x1c */
-};
-
-struct tagListNode {
-    tagListNode* pNext; /* +0x0 */
-    unsigned int nIndex; /* +0x4 */
-    int iSize; /* +0x8 */
-    int apData[1]; /* +0xc */
-};
-
-struct tag_GLtexture_set {
-    float vTexEnvColor[4]; /* +0x0 */
-    unsigned int eTexEnvMode; /* +0x10 */
-    unsigned int nTexGenBits; /* +0x14 */
-    unsigned short nTexGenModeS; /* +0x18 */
-    unsigned short nTexGenModeT; /* +0x1a */
-    unsigned short nTexGenModeR; /* +0x1c */
-    unsigned short nTexGenModeQ; /* +0x1e */
-    float vTexGenCoeffS[4]; /* +0x20 */
-    float vTexGenCoeffT[4]; /* +0x30 */
-    float vTexGenCoeffR[4]; /* +0x40 */
-    float vTexGenCoeffQ[4]; /* +0x50 */
 };
 
 struct anon_3 {
@@ -326,60 +227,6 @@ struct tagGsSetTex {
     long miptbp2addr; /* +0x58 */
     anon_7 clamp; /* +0x60 */
     long clampaddr; /* +0x68 */
-};
-
-struct tagGLtexname {
-    unsigned char bAllocated; /* +0x0 */
-    unsigned char bResident; /* +0x1 */
-    float fPrioritize; /* +0x4 */
-    unsigned int eDimension; /* +0x8 */
-    int iTexBlock; /* +0xc */
-    tag_GLtexture* pTex1D; /* +0x10 */
-    tag_GLtexture* pTex2D; /* +0x14 */
-    tag_GLtexture* pTexCube; /* +0x18 */
-};
-
-struct tagGLtexblock {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-    int nLength : 11; /* bit 21, byte +0x0 */
-};
-
-struct tagGLtexindex {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-};
-
-struct tag_GLlight {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vPosition[4]; /* +0x30 */
-    float vDirection[4]; /* +0x40 */
-    float fSpotExponent; /* +0x50 */
-    float fSpotCutoff; /* +0x54 */
-    float fCosCutoff; /* +0x58 */
-    float fConstantAttenuation; /* +0x5c */
-    float fLinearAttenuation; /* +0x60 */
-    float fQuadraticAttenuation; /* +0x64 */
-} __attribute__((aligned(16)));
-
-struct tag_GLmaterial {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vEmission[4]; /* +0x30 */
-    float fShininess; /* +0x40 */
-    float fAmbientIndex; /* +0x44 */
-    float fDiffuseIndex; /* +0x48 */
-    float fSpecularIndex; /* +0x4c */
-} __attribute__((aligned(16)));
-
-struct tagGLArrayInfo {
-    int size; /* +0x0 */
-    unsigned int type; /* +0x4 */
-    int stride; /* +0x8 */
-    int pointer; /* +0xc */
 };
 
 struct tagGLcontext {
@@ -675,22 +522,6 @@ struct tagGLcontext {
     unsigned char VU1Package[10000]; /* +0x6ca0 */
 };
 
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
-};
-
 struct anon_2 {
     float vObjectBS[4]; /* +0x0 */
     unsigned char bFinalCompile; /* +0x10 */
@@ -713,30 +544,11 @@ struct defAttribLightingBit {
     unsigned int eShadeModel; /* +0x458 */
 };
 
-struct defAttribLineBit {
-    defAttribNode AttribHead; /* +0x0 */
-    unsigned int nEnableBits; /* +0x10 */
-    int iLineFactor; /* +0x14 */
-    unsigned short nLineMask; /* +0x18 */
-    float fLineWidth; /* +0x1c */
-};
-
 struct defAttribTextureBit {
     defAttribNode AttribHead; /* +0x0 */
     tag_GLtexture_set TextureSet[2]; /* +0x10 */
     unsigned int nTexGenBits; /* +0xd0 */
     tag_GLtexture_set* pCurTexture; /* +0xd4 */
-};
-
-struct tagstVIFCode {
-    unsigned short IMMEDIATE; /* +0x0 */
-    unsigned char NUM; /* +0x2 */
-    unsigned char CMD; /* +0x3 */
-};
-
-struct defAttribListBit {
-    defAttribNode AttribHead; /* +0x0 */
-    unsigned int uiListBase; /* +0x10 */
 };
 
 struct defAttribCurrentBit {
@@ -772,12 +584,6 @@ struct defAttribScissorBit {
     unsigned int nEnableBits; /* +0x20 */
 };
 
-struct defAttribDepthBufferBit {
-    defAttribNode AttribHead; /* +0x0 */
-    unsigned int nEnableBits; /* +0x10 */
-    unsigned char eDepthWriteMask; /* +0x14 */
-};
-
 union unFunction {
     void (*pfnPlayVoid)(void); /* +0x0 */
     void (*pfnPlayParam)(void*); /* +0x0 */
@@ -793,45 +599,6 @@ struct tagGLlistcalls {
     tagGLlistcalls* pNext; /* +0x0 */
     unsigned int cbCalls; /* +0x4 */
     tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
-struct defAttribPixelModeBit {
-    defAttribNode AttribHead; /* +0x0 */
-    unsigned int eBufferReadMode; /* +0x10 */
-    unsigned char bMapColor; /* +0x14 */
-    unsigned char bMapStencil; /* +0x15 */
-    int iIndexShift; /* +0x18 */
-    int iIndexOffset; /* +0x1c */
-    float fRedBias; /* +0x20 */
-    float fRedScale; /* +0x24 */
-    float fGreenBias; /* +0x28 */
-    float fGreenScale; /* +0x2c */
-    float fBlueBias; /* +0x30 */
-    float fBlueScale; /* +0x34 */
-    float fAlphaBias; /* +0x38 */
-    float fAlphaScale; /* +0x3c */
-    float fDepthBias; /* +0x40 */
-    float fDepthScale; /* +0x44 */
-    float fPixelZoomX; /* +0x48 */
-    float fPixelZoomY; /* +0x4c */
-};
-
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
-};
-
-struct defAttribEnableBit {
-    defAttribNode AttribHead; /* +0x0 */
-    unsigned int nEnableBits; /* +0x10 */
-    unsigned int nLightBits; /* +0x14 */
-    unsigned int nTextureEnableBits; /* +0x18 */
-    unsigned int nTexGenBits; /* +0x1c */
-};
-
-struct defAttribPolygonStippleBit {
-    defAttribNode AttribHead; /* +0x0 */
-    unsigned char aPolygonMask[128]; /* +0x10 */
 };
 
 struct tagListData {
@@ -855,12 +622,6 @@ struct defAttribViewportBit {
     float ViewPort[4]; /* +0x10 */
     float ViewOrg[2]; /* +0x20 */
     float DepthRange[2]; /* +0x28 */
-};
-
-struct defAttribPointBit {
-    defAttribNode AttribHead; /* +0x0 */
-    unsigned int nEnableBits; /* +0x10 */
-    float fPointSize; /* +0x14 */
 };
 
 defAttribNode* pAttribListHead;

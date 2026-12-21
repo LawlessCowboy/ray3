@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 unsigned char g_ucFONModuleId = 0xFF;
 int g_a_szFONInformationModule[3];
 int g_szFONModuleName;

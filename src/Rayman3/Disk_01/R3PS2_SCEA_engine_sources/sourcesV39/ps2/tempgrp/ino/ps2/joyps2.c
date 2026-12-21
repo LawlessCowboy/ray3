@@ -3,10 +3,10 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stButtonCaps stButtonCaps;
-typedef struct SVG_stMCStatus_ SVG_stMCStatus_;
 typedef struct stDevice stDevice;
 typedef struct anon_0 anon_0;
 typedef struct stAxisCaps stAxisCaps;
@@ -16,12 +16,6 @@ typedef struct PS2_tdstControllerData_ PS2_tdstControllerData_;
 
 struct stButtonCaps {
     int m_lRange; /* +0x0 */
-};
-
-struct SVG_stMCStatus_ {
-    int iPort; /* +0x0 */
-    int iSlot; /* +0x4 */
-    int iStatus; /* +0x8 */
 };
 
 struct stDevice {

@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/LST2.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
@@ -15,8 +16,6 @@ typedef struct tdstEngineObject_ tdstEngineObject_;
 typedef struct tdstCollideZdxList_ tdstCollideZdxList_;
 typedef struct tdstZoneSetList_ tdstZoneSetList_;
 typedef union HIE_tduLinkedObject_ HIE_tduLinkedObject_;
-typedef struct LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt;
-typedef struct LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt;
 
 struct tdstEngineObject_ {
     void* h_3dData; /* +0x0 */
@@ -41,11 +40,6 @@ struct tdstCollideZdxList_ {
     COL_tdstCollideObject_* hGeoObj; /* +0x0 */
 };
 
-struct LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt {
-    tdstCollideZdxList_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
 struct tdstZdxList_ {
     LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt hGeoZdxList; /* +0x0 */
     unsigned short uwNumberOfZdx; /* +0x8 */
@@ -53,11 +47,6 @@ struct tdstZdxList_ {
 
 struct tdstZdxIndexList_ {
     unsigned short uwZdxIndex; /* +0x0 */
-};
-
-struct LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt {
-    tdstZdxIndexList_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 struct tdstZoneSetList_ {

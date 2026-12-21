@@ -6,8 +6,6 @@
 #include "r3/ENG.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 float GEO_g_xZFarTransparencyLevel;
 float GEO_g_xOoZFarTransparencyZone;
 float GEO_g_xZFarTransparencyZone;

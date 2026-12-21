@@ -10,16 +10,9 @@
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct COL_tdstTripledIndex_ COL_tdstTripledIndex_;
 typedef struct COL_tdstElementIndexedTriangles_ COL_tdstElementIndexedTriangles_;
 typedef struct COL_tdstElementSpheres_ COL_tdstElementSpheres_;
-typedef struct COL_tdstElementAlignedBoxes_ COL_tdstElementAlignedBoxes_;
 typedef struct COL_tdstIndexedSphere_ COL_tdstIndexedSphere_;
-typedef struct COL_tdstIndexedAlignedBox_ COL_tdstIndexedAlignedBox_;
-
-struct COL_tdstTripledIndex_ {
-    short a3_xIndex[3]; /* +0x0 */
-};
 
 struct COL_tdstElementIndexedTriangles_ {
     GMT_tdstGameMaterial_* hMaterial; /* +0x0 */
@@ -40,22 +33,10 @@ struct COL_tdstElementSpheres_ {
     short xIndexOfParallelBox; /* +0x6 */
 };
 
-struct COL_tdstElementAlignedBoxes_ {
-    COL_tdstIndexedAlignedBox_* d_stListOfAlignedBoxes; /* +0x0 */
-    short xNbAlignedBoxes; /* +0x4 */
-    short xIndexOfParallelBox; /* +0x6 */
-};
-
 struct COL_tdstIndexedSphere_ {
     float xRadius; /* +0x0 */
     GMT_tdstGameMaterial_* hMaterial; /* +0x4 */
     short xCenterPoint; /* +0x8 */
-};
-
-struct COL_tdstIndexedAlignedBox_ {
-    short xMinPoint; /* +0x0 */
-    short xMaxPoint; /* +0x2 */
-    GMT_tdstGameMaterial_* hMaterial; /* +0x4 */
 };
 
 int COL_g_d_xSelectedFaceIndexList;

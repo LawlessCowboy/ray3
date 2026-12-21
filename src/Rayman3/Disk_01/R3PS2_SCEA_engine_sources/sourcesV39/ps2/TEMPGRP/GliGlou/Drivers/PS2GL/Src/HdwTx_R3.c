@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/GEO.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct tag_GLtexture_set tag_GLtexture_set;
@@ -24,7 +25,6 @@ typedef struct anon_23 anon_23;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct _sceDmaTag _sceDmaTag;
 typedef struct tagGLprimbuf tagGLprimbuf;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct anon_3 anon_3;
 typedef struct anon_4 anon_4;
@@ -43,7 +43,6 @@ typedef struct anon_11 anon_11;
 typedef struct anon_12 anon_12;
 typedef struct tagListNode tagListNode;
 typedef struct anon_13 anon_13;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
 typedef struct anon_14 anon_14;
 typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
 typedef struct anon_15 anon_15;
@@ -307,13 +306,6 @@ struct tagGLprimbuf {
     int vData[4]; /* +0x40 */
 };
 
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
-};
-
 struct GLI_tdstMaterial_ {
     unsigned int xMaterialType; /* +0x0 */
     GEO_tdstColor_ stAmbient; /* +0x4 */
@@ -515,22 +507,6 @@ struct tagListNode {
 struct anon_13 {
     unsigned long MSK : 2; /* bit 0, byte +0x0 */
     unsigned long pad02 : 62; /* bit 2, byte +0x0 */
-};
-
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
 };
 
 struct anon_14 {

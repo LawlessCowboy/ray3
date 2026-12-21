@@ -22,7 +22,6 @@ typedef struct CRolloffParam CRolloffParam;
 typedef struct CActorResData CActorResData;
 typedef struct CUUID CUUID;
 typedef struct CIdObj CIdObj;
-typedef struct _stVector _stVector;
 typedef struct CProgramContext CProgramContext;
 typedef struct CResData CResData;
 typedef struct sTreeLink sTreeLink;
@@ -171,12 +170,6 @@ struct CUUID {
 struct CIdObj {
     /* C++ base CRTTIClass at +0x0. */
     CUUID m_oId; /* +0x4 */
-};
-
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
 };
 
 struct CProgramContext {

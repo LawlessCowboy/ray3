@@ -3,31 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
-
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct HMU_tdstMemoryStructure_ HMU_tdstMemoryStructure_;
-
-typedef enum e_ucHMUStaticBlocks {
-    E_ucHMUFirstMemoryBlock = 0,
-    E_ucHMUFixNormalMemoryBlock = 0,
-    E_ucHMUFixTempMemoryBlock = 1,
-    E_ucHMULevelNormalMemoryBlock = 2,
-    E_ucHMULevelTempMemoryBlock = 3,
-    E_ucHMUTransition1NormalMemoryBlock = 4,
-    E_ucHMUTransition1TempMemoryBlock = 5,
-    E_ucHMUTransition2NormalMemoryBlock = 6,
-    E_ucHMUTransition2TempMemoryBlock = 7,
-    E_ucHMUBinaryMemoryBlock = 8,
-    E_ucHMUMaxBlocksNb = 9,
-} e_ucHMUStaticBlocks;
-
-struct HMU_tdstMemoryStructure_ {
-    e_ucHMUStaticBlocks m_eActualNormalMemoryBlock; /* +0x0 */
-    e_ucHMUStaticBlocks m_eActualTempMemoryBlock; /* +0x4 */
-    unsigned char bUseDynamicMemory[9]; /* +0x8 */
-    unsigned char bIsInitialized[9]; /* +0x11 */
-    unsigned int u32NumberOfAllocation[9]; /* +0x1c */
-};
+#include "r3/ENG.h"
 
 unsigned char HMU_g_bInitialized;
 HMU_tdstMemoryStructure_ HMU_g_stMemoryStructure;

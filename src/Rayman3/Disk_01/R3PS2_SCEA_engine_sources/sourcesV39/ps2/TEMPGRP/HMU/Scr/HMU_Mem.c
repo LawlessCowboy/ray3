@@ -3,44 +3,14 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct sceDmaChan sceDmaChan;
-typedef struct tdstBlockInfo_ tdstBlockInfo_;
-typedef struct HMU_tdstMemoryStructure_ HMU_tdstMemoryStructure_;
 typedef struct sceGsStoreImage sceGsStoreImage;
 
 struct sceGsStoreImage {
     unsigned char data[0x60];
-};
-
-typedef enum e_ucHMUStaticBlocks {
-    E_ucHMUFirstMemoryBlock = 0,
-    E_ucHMUFixNormalMemoryBlock = 0,
-    E_ucHMUFixTempMemoryBlock = 1,
-    E_ucHMULevelNormalMemoryBlock = 2,
-    E_ucHMULevelTempMemoryBlock = 3,
-    E_ucHMUTransition1NormalMemoryBlock = 4,
-    E_ucHMUTransition1TempMemoryBlock = 5,
-    E_ucHMUTransition2NormalMemoryBlock = 6,
-    E_ucHMUTransition2TempMemoryBlock = 7,
-    E_ucHMUBinaryMemoryBlock = 8,
-    E_ucHMUMaxBlocksNb = 9,
-} e_ucHMUStaticBlocks;
-
-struct tdstBlockInfo_ {
-    int p_cBeginBlock; /* +0x0 */
-    int p_cEndBlock; /* +0x4 */
-    int p_cFirstFree; /* +0x8 */
-    int p_cMaxMem; /* +0xc */
-};
-
-struct HMU_tdstMemoryStructure_ {
-    e_ucHMUStaticBlocks m_eActualNormalMemoryBlock; /* +0x0 */
-    e_ucHMUStaticBlocks m_eActualTempMemoryBlock; /* +0x4 */
-    unsigned char bUseDynamicMemory[9]; /* +0x8 */
-    unsigned char bIsInitialized[9]; /* +0x11 */
-    unsigned int u32NumberOfAllocation[9]; /* +0x1c */
 };
 
 unsigned char g_ucHMUModuleId;

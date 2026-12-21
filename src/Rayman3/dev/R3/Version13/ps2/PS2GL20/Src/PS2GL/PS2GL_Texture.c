@@ -47,7 +47,6 @@ typedef union unFunction unFunction;
 typedef struct tagGLlistnode tagGLlistnode;
 typedef struct tagListData tagListData;
 typedef struct anon_14 anon_14;
-typedef struct anon_15 anon_15;
 typedef struct anon_17 anon_17;
 typedef struct tagListNode tagListNode;
 typedef struct _GL_BUFFERINFO _GL_BUFFERINFO;
@@ -480,16 +479,6 @@ struct tagListData {
 struct anon_14 {
     unsigned int ID; /* +0x0 */
     unsigned int IDMSK; /* +0x4 */
-};
-
-struct anon_15 {
-    unsigned int FBP : 9; /* bit 0, byte +0x0 */
-    unsigned int FBW : 6; /* bit 9, byte +0x0 */
-    unsigned int PSM : 5; /* bit 15, byte +0x0 */
-    unsigned int p0 : 12; /* bit 20, byte +0x0 */
-    unsigned int DBX : 11; /* bit 0, byte +0x4 */
-    unsigned int DBY : 11; /* bit 11, byte +0x4 */
-    unsigned int p1 : 10; /* bit 22, byte +0x4 */
 };
 
 struct anon_17 {

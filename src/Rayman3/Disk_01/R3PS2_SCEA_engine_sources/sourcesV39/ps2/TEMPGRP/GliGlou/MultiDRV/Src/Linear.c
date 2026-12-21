@@ -10,8 +10,6 @@
 /* Defined by the light-list implementation; shared with the multi-driver. */
 extern unsigned char g_ucTableOfActiveLightsForChar[300];
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 int GLI_BIG_GLOBALS_p_stObj;
 int GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint;
 MAT_tdstTransformation_ GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix;

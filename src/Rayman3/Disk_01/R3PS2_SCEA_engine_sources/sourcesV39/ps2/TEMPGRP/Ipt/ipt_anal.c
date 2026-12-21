@@ -8,7 +8,6 @@
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct stDevice stDevice;
-typedef struct IPT_tdstKeyAndPadDefine_ IPT_tdstKeyAndPadDefine_;
 typedef struct IPT_tdstDevice_ IPT_tdstDevice_;
 typedef struct IPT_tdstScriptValue_ IPT_tdstScriptValue_;
 typedef struct IPT_tdstInput_ IPT_tdstInput_;
@@ -26,12 +25,6 @@ struct stDevice {
     anon_0* m_p_stState; /* +0x8 */
     anon_0* m_p_stLastState; /* +0xc */
     short (*m_pfnRead)(stDevice*); /* +0x10 */
-};
-
-struct IPT_tdstKeyAndPadDefine_ {
-    unsigned short uwBasedKey; /* +0x0 */
-    int p_szFrenchKey; /* +0x4 */
-    int p_szAmericanKey; /* +0x8 */
 };
 
 struct IPT_tdstDevice_ {

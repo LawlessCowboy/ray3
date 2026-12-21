@@ -3,21 +3,14 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 #include "r3/IPT.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct ISI_tdstColor_ ISI_tdstColor_;
 typedef struct stDevice stDevice;
 typedef struct anon_0 anon_0;
 typedef struct IPT_tdstDevice_ IPT_tdstDevice_;
 typedef struct IPT_tdstInput_ IPT_tdstInput_;
-
-struct ISI_tdstColor_ {
-    short xRed; /* +0x0 */
-    short xGreen; /* +0x2 */
-    short xBlue; /* +0x4 */
-    short xAlpha; /* +0x6 */
-};
 
 struct stDevice {
     unsigned short m_uwType; /* +0x0 */

@@ -13,19 +13,9 @@ typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GEO_tdstTripledIndex_ GEO_tdstTripledIndex_;
-typedef struct GEO_tdstFaceMapTriangle_ GEO_tdstFaceMapTriangle_;
-typedef struct GEO_tdstSprite_ GEO_tdstSprite_;
-typedef struct GEO_tdstFaceMapDescriptor_ GEO_tdstFaceMapDescriptor_;
-typedef struct GEO_tdstElementFaceMapDescriptors_ GEO_tdstElementFaceMapDescriptors_;
 typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
-typedef struct MTH2D_tdstVector_ MTH2D_tdstVector_;
-typedef struct GEO_tdstIndexedSprite_ GEO_tdstIndexedSprite_;
-typedef struct GEO_tdstElementSprite_ GEO_tdstElementSprite_;
-typedef struct GEO_tdstElementLines_ GEO_tdstElementLines_;
 typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
-typedef struct GEO_tdstElementTMeshes_ GEO_tdstElementTMeshes_;
 typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
 
 struct ACP_tdst2DUVValues_ {
     float xU; /* +0x0 */
@@ -75,32 +65,6 @@ struct GEO_tdstTripledIndex_ {
     short a3_xIndex[3]; /* +0x0 */
 };
 
-struct GEO_tdstFaceMapTriangle_ {
-    GEO_tdstTripledIndex_ stFaceTripled; /* +0x0 */
-    GEO_tdstFaceMapDescriptor_* hFaceMapDescriptor; /* +0x8 */
-};
-
-struct GEO_tdstSprite_ {
-    short xNbSprites; /* +0x0 */
-    int d_xSpriteDrawMode; /* +0x4 */
-    int d_xThresholds; /* +0x8 */
-    MTH2D_tdstVector_* d_xSizeOfSprite; /* +0xc */
-    MTH2D_tdstVector_* d_xDisplacementOfSprite; /* +0x10 */
-    GLI_tdstMaterial_** d_hVisualMaterial; /* +0x14 */
-};
-
-struct GEO_tdstFaceMapDescriptor_ {
-    ACP_tdst2DUVValues_ stUVValues[3]; /* +0x0 */
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x18 */
-};
-
-struct GEO_tdstElementFaceMapDescriptors_ {
-    short xNbFaces; /* +0x0 */
-    GEO_tdstFaceMapTriangle_* d_stListOfFacesQuadrupled; /* +0x4 */
-    MTH3D_tdstVector_* d_stListOfFacesNormals; /* +0x8 */
-    short xIndexOfParallelBox; /* +0xc */
-};
-
 struct GEO_tdstElementIndexedTriangles_ {
     GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
     short xNbFaces; /* +0x4 */
@@ -121,62 +85,13 @@ struct GEO_tdstElementIndexedTriangles_ {
     unsigned int pVertexArrays[4]; /* +0x38 */
 };
 
-struct MTH2D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-};
-
-struct GEO_tdstIndexedSprite_ {
-    GEO_tdstSprite_* hSprite; /* +0x0 */
-    MTH2D_tdstVector_ stSize; /* +0x4 */
-    MTH3D_tdstVector_ stAxe; /* +0xc */
-    ACP_tdst2DUVValues_ stUVpos; /* +0x18 */
-    ACP_tdst2DUVValues_ stUVsize; /* +0x20 */
-    short xCenterPoint; /* +0x28 */
-};
-
-struct GEO_tdstElementSprite_ {
-    GEO_tdstIndexedSprite_* d_stListOfSprites; /* +0x0 */
-    short xNbSprites; /* +0x4 */
-    short xIndexOfParallelBox; /* +0x6 */
-    char cFastDraw; /* +0x8 */
-    int p_stOwnerObject; /* +0xc */
-};
-
-struct GEO_tdstElementLines_ {
-    float xThickness; /* +0x0 */
-    GEO_tdstDoubledIndex_* d_stListOfLineIndex; /* +0x4 */
-    GLI_tdstMaterial_** d_hListOfLinesVisualMaterial; /* +0x8 */
-    GEO_tdstColor_* d_stListOfLinesReceivedLightIntensity; /* +0xc */
-    short xNbLines; /* +0x10 */
-    short xIndexOfParallelBox; /* +0x12 */
-};
-
 struct GEO_tdstParallelBox_ {
     MTH4D_tdstVector_ stMinPoint; /* +0x0 */
     MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
 };
 
-struct GEO_tdstElementTMeshes_ {
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
-    short xNbMeshAtoms; /* +0x4 */
-    short xNbFaces; /* +0x6 */
-    short xNbUV; /* +0x8 */
-    int d_stListOfMeshAtoms; /* +0xc */
-    MTH3D_tdstVector_* d_stListOfFacesNormals; /* +0x10 */
-    ACP_tdst2DUVValues_* d_stListOfElementUV; /* +0x14 */
-    short xIndexOfParallelBox; /* +0x18 */
-};
-
 struct GEO_tdstDoubledIndex_ {
     short a2_xIndex[2]; /* +0x0 */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
 };
 
 /* Minimal layouts for the camera access below (full definitions in DevVpt.c/Camera.c). */

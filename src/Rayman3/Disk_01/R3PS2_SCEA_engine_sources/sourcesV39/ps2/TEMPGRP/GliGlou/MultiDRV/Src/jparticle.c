@@ -3,32 +3,15 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct J_InterpolPoint_ J_InterpolPoint_;
-typedef struct J_ParticleFace_ J_ParticleFace_;
-typedef struct J_ParticleSprite_ J_ParticleSprite_;
 
 struct J_InterpolPoint_ {
     float Pos[4]; /* +0x0 */
     float Color[4]; /* +0x10 */
     float UVs[2]; /* +0x20 */
-};
-
-struct J_ParticleFace_ {
-    float pPoints[3][4]; /* +0x0 */
-    float pColors[3][4]; /* +0x30 */
-    float pUVs[3][2]; /* +0x60 */
-    unsigned int Pad[2]; /* +0x78 */
-};
-
-struct J_ParticleSprite_ {
-    float Pos[4]; /* +0x0 */
-    float Color[4]; /* +0x10 */
-    float FaceNormal[4]; /* +0x20 */
-    unsigned int Flags; /* +0x30 */
-    unsigned int bFirst; /* +0x34 */
-    unsigned int Pad[2]; /* +0x38 */
 };
 
 float* J_g_pNoiseTable;

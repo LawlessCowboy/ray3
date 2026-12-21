@@ -5,19 +5,10 @@
 #include <stddef.h>
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef union anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
 typedef struct anon_3 anon_3;
 typedef struct SemaParam SemaParam;
-
-union anon_0 {
-    long double q; /* +0x0 */
-    unsigned long l[2]; /* +0x0 */
-    unsigned int i[4]; /* +0x0 */
-    unsigned short s[8]; /* +0x0 */
-    unsigned char c[16]; /* +0x0 */
-};
 
 struct anon_1 {
     unsigned int d4madr; /* +0x0 */

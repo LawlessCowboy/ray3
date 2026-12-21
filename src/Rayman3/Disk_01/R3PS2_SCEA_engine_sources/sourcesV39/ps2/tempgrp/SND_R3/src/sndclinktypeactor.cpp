@@ -15,7 +15,6 @@ typedef struct C3DParam C3DParam;
 typedef struct less less;
 typedef struct stree stree;
 typedef struct smap smap;
-typedef struct _RollOffParam _RollOffParam;
 typedef struct CExtraEventActor CExtraEventActor;
 typedef struct CLinkActor CLinkActor;
 typedef struct CLinkTypeActor CLinkTypeActor;
@@ -38,7 +37,6 @@ typedef struct CVar CVar;
 typedef struct CResData CResData;
 typedef struct CResObj CResObj;
 typedef struct CProgramContext CProgramContext;
-typedef struct _stVector _stVector;
 typedef struct CSndVarType CSndVarType;
 typedef struct CCmdInterface CCmdInterface;
 typedef struct CResType CResType;
@@ -47,7 +45,6 @@ typedef struct CActorModifiers CActorModifiers;
 typedef struct sTreeLink sTreeLink;
 typedef struct CUUID CUUID;
 typedef struct CIdObj CIdObj;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct CRefIdObj CRefIdObj;
 
 typedef enum tdeEventType {
@@ -336,12 +333,6 @@ struct CResData : CRefIdObj {
 struct CProgramContext {
     CVarAccess* m_poGlobVarAcc; /* +0x4 */
     CVarAccess* m_poOwnerVarAcc; /* +0x8 */
-};
-
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
 };
 
 struct CSndVarType {

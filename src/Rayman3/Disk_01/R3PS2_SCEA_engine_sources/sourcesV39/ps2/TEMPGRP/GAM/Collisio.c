@@ -16,9 +16,6 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-
 int COL_g_lMaxNumberOfCollisions = 75;
 int COL_g_lNbElementsInTable;
 int COL_g_stCollisionCaseReal;

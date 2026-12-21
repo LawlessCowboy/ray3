@@ -3,15 +3,10 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct _stTimerCount _stTimerCount;
 typedef struct _tdstTimer _tdstTimer;
-
-struct _stTimerCount {
-    unsigned long m_ulLowPart; /* +0x0 */
-    unsigned long m_ulHighPart; /* +0x8 */
-};
 
 struct _tdstTimer {
     short m_wTimerType; /* +0x0 */

@@ -15,18 +15,11 @@
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
-typedef struct tdstCsaList_ tdstCsaList_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct tdstZdxList_ tdstZdxList_;
-typedef struct tdstZoneSetList_ tdstZoneSetList_;
-typedef struct tdstAlwaysModelList_ tdstAlwaysModelList_;
 typedef struct LST2_tdstAnchorToALW_tdxHandleToModelListDyn LST2_tdstAnchorToALW_tdxHandleToModelListDyn;
 typedef struct tdstAlways_ tdstAlways_;
 typedef struct tdst3DOSLinkTable_ tdst3DOSLinkTable_;
@@ -43,14 +36,6 @@ typedef enum anon_enum_0075f80a {
     DNM_eCamera = 0,
     DNM_eBase = 1,
 } anon_enum_0075f80a;
-
-struct tdstAlwaysModelList_ {
-    tdstAlwaysModelList_* hNextBrotherDyn; /* +0x0 */
-    tdstAlwaysModelList_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToALW_tdxHandleToModelListDyn* hFatherDyn; /* +0x8 */
-    int otObjectModelType; /* +0xc */
-    tdstEngineObject_* p_stAlwaysObject; /* +0x10 */
-};
 
 struct LST2_tdstAnchorToALW_tdxHandleToModelListDyn {
     tdstAlwaysModelList_* hFirstElementDyn; /* +0x0 */

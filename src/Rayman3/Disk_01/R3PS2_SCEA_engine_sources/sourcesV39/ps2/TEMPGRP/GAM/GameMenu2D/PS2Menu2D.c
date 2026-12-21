@@ -3,17 +3,15 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/GLI.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
 typedef struct anon_0 anon_0;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct tdstMenuCacheEntry_ tdstMenuCacheEntry_;
 typedef struct tdstMenu2DPages_ tdstMenu2DPages_;
-typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
 
 typedef enum anon_enum_0095d68a {
     eM2D_BG = 0,
@@ -51,13 +49,6 @@ struct anon_0 {
     int TextureSpace; /* +0x0 */
     GLI_tdstMaterial_* hUsedBy; /* +0x4 */
     int MaxSize; /* +0x8 */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
 };
 
 struct anon_1 {
@@ -125,12 +116,6 @@ struct tdstMenu2DPages_ {
     unsigned int NbSelection; /* +0x244 */
     unsigned int NbEntry; /* +0x248 */
     unsigned int CurrentFirstEntry; /* +0x24c */
-};
-
-struct GLI_tdstAnimatedTextureNode_ {
-    GLI_tdstTexture_* p_stTexture; /* +0x0 */
-    float xDisplayTime; /* +0x4 */
-    GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode; /* +0x8 */
 };
 
 static int gs_M2DInitDone;

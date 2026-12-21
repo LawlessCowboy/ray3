@@ -9,38 +9,6 @@ typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct tdst3dData_ tdst3dData_;
 typedef struct tdstAnim3d_ tdstAnim3d_;
 typedef struct tdstEvent_ tdstEvent_;
-typedef struct tdstA3dGENERAL_ tdstA3dGENERAL_;
-
-struct tdstA3dGENERAL_ {
-    unsigned short uwAnimationSpeed; /* +0x0 */
-    unsigned short uwNumberOfVectors; /* +0x2 */
-    unsigned short uwNumberOfQuaternions; /* +0x4 */
-    unsigned short uwNumberOfHierarchies; /* +0x6 */
-    unsigned short uwNumberOfNTTO; /* +0x8 */
-    unsigned short uwNumberOfSavedFrames; /* +0xa */
-    unsigned short uwNumberOfDeformations; /* +0xc */
-    unsigned short uwNumberOfChannels; /* +0xe */
-    unsigned short uwNumberOfFrames; /* +0x10 */
-    unsigned int ulNumberOfKeyFrames; /* +0x14 */
-    unsigned short uwNumberOfEvents; /* +0x18 */
-    unsigned short uwNumOfFirstPosition; /* +0x1a */
-    unsigned short uwStartFrame; /* +0x1c */
-    unsigned short uwEndFrame; /* +0x1e */
-    unsigned short uwFakeAnimSpeed; /* +0x20 */
-    unsigned short uwFlags; /* +0x22 */
-    unsigned short uwNumOfAnimationTranslationOffset; /* +0x24 */
-    unsigned short uwNumOfAnimationRotationOffset; /* +0x26 */
-    unsigned short uwNumberOfMorphData; /* +0x28 */
-    unsigned short uwNumOfFirstVector; /* +0x2a */
-    unsigned short uwNumOfFirstQuaternion; /* +0x2c */
-    unsigned short uwNumOfFirstHierarchy; /* +0x2e */
-    unsigned short uwNumOfFirstNTTO; /* +0x30 */
-    unsigned short uwNumOfFirstDeformation; /* +0x32 */
-    unsigned short uwNumOfFirstOnlyFrame; /* +0x34 */
-    unsigned short uwNumOfFirstChannel; /* +0x36 */
-    unsigned short uwNumOfFirstEvent; /* +0x38 */
-    unsigned short uwNumOfFirstMorphData; /* +0x3a */
-};
 
 int p_uwLastA3dGENERAL;
 int gp_stA3dGENERAL;

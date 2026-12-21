@@ -8,9 +8,6 @@
 #include "r3/MOR.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void Mmg_fn_cCheckAlignmentValidity(void);

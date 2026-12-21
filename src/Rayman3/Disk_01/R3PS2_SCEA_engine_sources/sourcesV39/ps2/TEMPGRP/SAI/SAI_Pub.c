@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/SAI.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 SAI_tdstInternalStructure_ SAI_g_stInternalStructure;
 
 extern unsigned char g_ucSAIModuleId;

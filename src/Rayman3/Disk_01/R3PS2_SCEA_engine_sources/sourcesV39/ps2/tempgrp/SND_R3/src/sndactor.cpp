@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 typedef struct sallocator sallocator;
 struct sallocator {
@@ -13,7 +14,6 @@ typedef struct CVarAccess CVarAccess;
 typedef struct PostponedPlay PostponedPlay;
 typedef struct CSoundSemaphoreCont CSoundSemaphoreCont;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct _stVector _stVector;
 typedef struct less less;
 typedef struct stree stree;
 typedef struct V3Ds V3Ds;
@@ -32,9 +32,7 @@ typedef struct CActorResObj CActorResObj;
 typedef struct CCmdInterface CCmdInterface;
 typedef struct TTypedVar TTypedVar;
 typedef struct iterator_base iterator_base;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct sTreeLink sTreeLink;
-typedef struct _RollOffParam _RollOffParam;
 typedef struct CLinkTypeActorCont CLinkTypeActorCont;
 typedef struct CResObjParams CResObjParams;
 typedef struct CExtraEventActor CExtraEventActor;
@@ -48,7 +46,6 @@ typedef struct CResObj CResObj;
 typedef struct CResData CResData;
 typedef struct spair spair;
 typedef struct sTreeNode sTreeNode;
-typedef struct CStringIsLess CStringIsLess;
 typedef struct streebase streebase;
 typedef struct CLinkTypeActor CLinkTypeActor;
 typedef struct CRefIdObj CRefIdObj;
@@ -82,12 +79,6 @@ typedef enum tdeType {
     ERESID = 4,
     EENUM = 5,
 } tdeType;
-
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
-};
 
 struct less {
     /* C++ base binary_function at +0x0. */
@@ -255,22 +246,11 @@ struct iterator_base {
     sTreeLink* _Ptr; /* +0x0 */
 };
 
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
-};
-
 struct sTreeLink {
     sTreeLink* m_poLeft; /* +0x0 */
     sTreeLink* m_poParent; /* +0x4 */
     sTreeLink* m_poRight; /* +0x8 */
     _Redbl m_eColor; /* +0xc */
-};
-
-struct _RollOffParam {
-    int rDistSatur; /* +0x0 */
-    int rDistBackGround; /* +0x4 */
-    unsigned char ucBackgroundVol; /* +0x8 */
 };
 
 /* The usnd containers are a renamed Dinkumware red-black tree.  The members
@@ -472,10 +452,6 @@ struct spair {
 
 struct sTreeNode : sTreeLink {
     spair m_oValue; /* +0x10 */
-};
-
-struct CStringIsLess {
-    /* C++ base binary_function at +0x0. */
 };
 
 struct CLinkTypeActor {

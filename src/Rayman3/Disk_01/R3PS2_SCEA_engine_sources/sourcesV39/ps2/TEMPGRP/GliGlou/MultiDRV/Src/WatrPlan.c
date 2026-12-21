@@ -3,12 +3,12 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/MTH.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
 typedef struct GEO_tdstColor_ GEO_tdstColor_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef union GLI_tdstSinEffectAmp_ GLI_tdstSinEffectAmp_;
 typedef union GLI_tdstWaterPlaneColor_ GLI_tdstWaterPlaneColor_;
 typedef union GLI_tdstWaterPlaneNormale_ GLI_tdstWaterPlaneNormale_;
@@ -19,12 +19,6 @@ struct GEO_tdstColor_ {
     float xG; /* +0x4 */
     float xB; /* +0x8 */
     float xA; /* +0xc */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
 };
 
 /* A scalar with both an int and a float view: the retail code stores raw

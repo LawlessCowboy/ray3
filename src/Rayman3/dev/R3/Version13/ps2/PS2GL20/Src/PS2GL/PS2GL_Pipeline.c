@@ -25,7 +25,6 @@ typedef struct anon_10 anon_10;
 typedef struct anon_6 anon_6;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct anon_2 anon_2;
-typedef struct tagListVertexBuffer tagListVertexBuffer;
 typedef struct tagGLcontext tagGLcontext;
 
 struct anon_0 {
@@ -236,13 +235,6 @@ struct anon_2 {
     unsigned char bFinalCompile; /* +0x10 */
     unsigned int mode; /* +0x14 */
     tagGLprimbuf* pPrimBuf; /* +0x18 */
-};
-
-struct tagListVertexBuffer {
-    float avData[256][4]; /* +0x0 */
-    unsigned char abCode[256]; /* +0x1000 */
-    unsigned int aeTexUnit[256]; /* +0x1100 */
-    unsigned int nCount; /* +0x1500 */
 };
 
 struct tagGLcontext {

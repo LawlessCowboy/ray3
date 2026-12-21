@@ -3,92 +3,15 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
-#include "r3/GEO.h"
 #include "r3/DNM.h"
+#include "r3/ENG.h"
+#include "r3/GEO.h"
 #include "r3/MAT.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct DNM_stMecObstacle DNM_stMecObstacle;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct tdstFootPath_ tdstFootPath_;
-typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
-typedef struct tdstWaterStreakEffect_ tdstWaterStreakEffect_;
-typedef struct tdstWaterFoam_ tdstWaterFoam_;
-typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
-
-struct tdstFootPath_ {
-    short xNumberOfAlphaLevels; /* +0x0 */
-    float a8_xAlphaColor[8]; /* +0x4 */
-    short a8_xNumberOfPoints[8]; /* +0x24 */
-    short a8_xMaxNumberOfFaces[8]; /* +0x34 */
-    short a8_xNumberOfFaces[8]; /* +0x44 */
-    short a8_xNextFaces[8]; /* +0x54 */
-    MTH3D_tdstVector_ a2_stOffset[2]; /* +0x64 */
-    float a2_xScale[2]; /* +0x7c */
-    int a8_hGeomObj[8]; /* +0x84 */
-    GLI_tdstMaterial_* hFootPrintVisualMaterial; /* +0xa4 */
-};
-
-struct GLD_tdstViewportAttributes_ {
-    unsigned int dwInitialHeight; /* +0x0 */
-    unsigned int dwInitialWidth; /* +0x4 */
-    unsigned int dwHeight; /* +0x8 */
-    unsigned int dwWidth; /* +0xc */
-    unsigned int dwTopInPix; /* +0x10 */
-    unsigned int dwBottomInPix; /* +0x14 */
-    unsigned int dwLeftInPix; /* +0x18 */
-    unsigned int dwRightInPix; /* +0x1c */
-    unsigned int dwTopInPixForClip; /* +0x20 */
-    unsigned int dwBottomInPixForClip; /* +0x24 */
-    unsigned int dwLeftInPixForClip; /* +0x28 */
-    unsigned int dwRightInPixForClip; /* +0x2c */
-    unsigned int dwWidthInPercent; /* +0x30 */
-    unsigned int dwHeightInPercent; /* +0x34 */
-    unsigned int dwClipTopInPix; /* +0x38 */
-    unsigned int dwClipBottomInPix; /* +0x3c */
-    unsigned int dwClipLeftInPix; /* +0x40 */
-    unsigned int dwClipRightInPix; /* +0x44 */
-    unsigned int dwClipTopInPerMille; /* +0x48 */
-    unsigned int dwClipBottomInPerMille; /* +0x4c */
-    unsigned int dwClipLeftInPerMille; /* +0x50 */
-    unsigned int dwClipRightInPerMille; /* +0x54 */
-    int iOffsetPosX; /* +0x58 */
-    int iOffsetPosY; /* +0x5c */
-    int p_cVirtualScreen; /* +0x60 */
-    int lPitch; /* +0x64 */
-    int p_vSpecificToXD; /* +0x68 */
-    short hDevice; /* +0x6c */
-    short hViewport; /* +0x6e */
-};
-
-struct tdstWaterStreakEffect_ {
-    int lNbFoams; /* +0x0 */
-    int lNbGraphicFoams; /* +0x4 */
-    tdstWaterFoam_* a_stFoams; /* +0x8 */
-    unsigned int ulLastTimeOfShift; /* +0xc */
-    float xFoamXZoom; /* +0x10 */
-    float xFoamYZoom; /* +0x14 */
-    int lFoamFrameCounter; /* +0x18 */
-    GEO_tdstGeometricObject_** a_hFoamObjectTable; /* +0x1c */
-    float xAttenuationCoeff; /* +0x20 */
-    float xLifeTimeFrequency; /* +0x24 */
-    int lLifeTime; /* +0x28 */
-    int lTimeBetweenTwoShifts; /* +0x2c */
-    float xTimeWindow; /* +0x30 */
-    float xGap; /* +0x34 */
-};
-
-struct tdstWaterFoam_ {
-    MTH3D_tdstVector_ stPosition; /* +0x0 */
-    unsigned char bFoamIsActive; /* +0xc */
-    int lLifeTime; /* +0x10 */
-};
-
-struct ACP_tdst2DUVValues_ {
-    float xU; /* +0x0 */
-    float xV; /* +0x4 */
-};
 
 int g_p_stCurrentMatrix;
 int HIE_g_hCurrentMatrix;
@@ -96,7 +19,6 @@ int HIE_g_a_hMatrixStack[50];
 int HIE_g_lNbMatrixInStack;
 int gp_stLight;
 
-typedef struct tdstEngineObject_ tdstEngineObject_;
 typedef union HIE_tduLinkedObject_ HIE_tduLinkedObject_;
 
 union HIE_tduLinkedObject_ {
@@ -122,20 +44,6 @@ struct HIE_tdstSuperObject_ {
     HIE_tdstSuperObject_* hFatherDyn; /* +0x1c */
     MAT_tdstTransformation_* hLocalMatrix; /* +0x20 */
     MAT_tdstTransformation_* hGlobalMatrix; /* +0x24 */
-};
-
-struct tdstEngineObject_ {
-    struct tdst3dData_* h_3dData; /* +0x0 */
-    struct tdstStandardGame_* h_StandardGame; /* +0x4 */
-    struct tdstDynam_* h_Dynam; /* +0x8 */
-    struct tdstBrain_* h_Brain; /* +0xc */
-    struct tdstCineinfo_* h_Cineinfo; /* +0x10 */
-    struct tdstCollSet_* h_CollSet; /* +0x14 */
-    struct tdstMSWay_* h_MSWay; /* +0x18 */
-    struct tdstMSLight_* h_MSLight; /* +0x1c */
-    struct tdstSectInfo_* h_SectInfo; /* +0x20 */
-    struct tdstMicro_* h_Micro; /* +0x24 */
-    struct tdstMSSound_* h_MSSound; /* +0x28 */
 };
 
 struct DNM_stMecObstacle {

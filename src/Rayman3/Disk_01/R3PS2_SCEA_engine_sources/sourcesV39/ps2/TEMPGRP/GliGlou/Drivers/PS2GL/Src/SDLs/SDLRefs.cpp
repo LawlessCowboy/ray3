@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 #include "r3/GEO.h"
 #include "r3/GLI.h"
 
@@ -10,7 +11,6 @@
 typedef struct _SDC_Instance_ _SDC_Instance_;
 typedef struct tdstSDLCacheEntry_ tdstSDLCacheEntry_;
 typedef struct C_Sdl C_Sdl;
-typedef struct tagGLlistdatas tagGLlistdatas;
 typedef struct AGO_Light_ AGO_Light_;
 typedef struct C_SdlRef_LocalMatrix C_SdlRef_LocalMatrix;
 typedef struct C_SdlRef_TextureIdMatrix C_SdlRef_TextureIdMatrix;
@@ -25,11 +25,9 @@ typedef struct tagGLlistnode tagGLlistnode;
 typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct C_SdlRef_FogParameters C_SdlRef_FogParameters;
 typedef struct C_SdlRef C_SdlRef;
-typedef struct _sceDmaTag _sceDmaTag;
 typedef struct sceGifTag sceGifTag;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct C_SdlRef_TextureOffset C_SdlRef_TextureOffset;
-typedef struct tag_stVU1Parameters tag_stVU1Parameters;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 
 struct C_Sdl {
@@ -59,11 +57,6 @@ struct C_Sdl {
 struct tdstSDLCacheEntry_ {
     _SDC_Instance_* pInstance; /* +0x0 */
     tdstSDLCacheEntry_* pNext; /* +0x4 */
-};
-
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
 };
 
 struct AGO_Light_ {
@@ -191,14 +184,6 @@ struct C_SdlRef_FogParameters : C_SdlRef {
     void Process(void);
 };
 
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
-};
-
 struct sceGifTag {
     unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
     unsigned long EOP : 1; /* bit 15, byte +0x0 */
@@ -248,31 +233,6 @@ struct C_SdlRef_TextureOffset : C_SdlRef {
     void ProcessNoInterpol(void);
     void ProcessWithInterpol(void);
     void Process(void);
-};
-
-struct tag_stVU1Parameters {
-    int tagDMA[4]; /* +0x0 */
-    int ivUnpackCode[4]; /* +0x10 */
-    float vAmbient[4]; /* +0x20 */
-    float vScreenScale[4]; /* +0x30 */
-    float vScreenOrg[4]; /* +0x40 */
-    float vColorRange[4]; /* +0x50 */
-    float fAlpha; /* +0x60 */
-    float fShininess; /* +0x64 */
-    unsigned int nColorMatMasks; /* +0x68 */
-    unsigned int bFogging; /* +0x6c */
-    unsigned int eFogMode; /* +0x70 */
-    float fFogDensity; /* +0x74 */
-    float fFogLinearStart; /* +0x78 */
-    float fFogLinearEnd; /* +0x7c */
-    unsigned int bTriangleFan; /* +0x80 */
-    unsigned int uiClippingMask; /* +0x84 */
-    unsigned int uiClippingStep; /* +0x88 */
-    unsigned int bAutoNormalize; /* +0x8c */
-    unsigned int uiNurbsReturnAddr; /* +0x90 */
-    unsigned int ui_TandL_Entrance; /* +0x94 */
-    unsigned int uiNurbsRowCount; /* +0x98 */
-    unsigned int eClippingMode; /* +0x9c */
 };
 
 struct GLI_tdstMaterial_ {

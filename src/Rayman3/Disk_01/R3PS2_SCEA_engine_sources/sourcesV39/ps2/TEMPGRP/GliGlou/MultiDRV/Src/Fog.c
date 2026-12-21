@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 char GLI_cGlobalFogIsOn;
 tdstFogParams_ GLI_ga_stFogTable[16];
 tdstFogParams_* GLI_gp_stCurrentFog = GLI_ga_stFogTable;

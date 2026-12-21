@@ -3,61 +3,12 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/COL.h"
+#include "r3/GMT.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct COL_tdstOctreeNode_ COL_tdstOctreeNode_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct COL_tdstParallelBox_ COL_tdstParallelBox_;
-typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
-typedef struct COL_tdstDoubledIndex_ COL_tdstDoubledIndex_;
 typedef struct COL_tdstElementSpheres_ COL_tdstElementSpheres_;
 typedef struct COL_tdstIndexedSphere_ COL_tdstIndexedSphere_;
-typedef struct GMT_tdstGameMaterial_ GMT_tdstGameMaterial_;
-typedef struct GMT_tdstCollideMaterial_ GMT_tdstCollideMaterial_;
-typedef struct COL_tdstOctree_ COL_tdstOctree_;
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
-struct COL_tdstOctreeNode_ {
-    MTH3D_tdstVector_ stMinPart; /* +0x0 */
-    MTH3D_tdstVector_ stMaxPart; /* +0xc */
-    COL_tdstOctreeNode_** p_pstChildList; /* +0x18 */
-    int d_xFaceIndexList; /* +0x1c */
-};
-
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct COL_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct COL_tdstCollideObject_ {
-    short xNbPoints; /* +0x0 */
-    short xNbElements; /* +0x2 */
-    short xNbParallelBoxes; /* +0x4 */
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
-    COL_tdstOctree_* p_stOctree; /* +0x14 */
-    COL_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    float xBoudingSphereRadius; /* +0x1c */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x20 */
-};
-
-struct COL_tdstDoubledIndex_ {
-    short a2_xIndex[2]; /* +0x0 */
-};
 
 struct COL_tdstElementSpheres_ {
     COL_tdstIndexedSphere_* d_stListOfSpheres; /* +0x0 */
@@ -69,27 +20,6 @@ struct COL_tdstIndexedSphere_ {
     float xRadius; /* +0x0 */
     GMT_tdstGameMaterial_* hMaterial; /* +0x4 */
     short xCenterPoint; /* +0x8 */
-};
-
-struct GMT_tdstGameMaterial_ {
-    int hSoundMaterial; /* +0x0 */
-    GMT_tdstCollideMaterial_* hCollideMaterial; /* +0x4 */
-};
-
-struct GMT_tdstCollideMaterial_ {
-    short wTypeOfZone; /* +0x0 */
-    unsigned short xIdentifier; /* +0x2 */
-    MTH3D_tdstVector_ stDirection; /* +0x4 */
-    float xCoeff; /* +0x10 */
-    unsigned short wTypeForAi; /* +0x14 */
-};
-
-struct COL_tdstOctree_ {
-    COL_tdstOctreeNode_* p_stOctreeRoot; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    int d_xElementBasesTable; /* +0x8 */
-    MTH3D_tdstVector_ stMinBoundingBox; /* +0xc */
-    MTH3D_tdstVector_ stMaxBoundingBox; /* +0x18 */
 };
 
 /* normals of the faces of a box */

@@ -9,25 +9,15 @@
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GEO_tdstIndexedCone_ GEO_tdstIndexedCone_;
-typedef struct GEO_tdstInteriorPoints_ GEO_tdstInteriorPoints_;
-typedef struct GEO_tdstElementDeformationSetInfo_ GEO_tdstElementDeformationSetInfo_;
 typedef struct GEO_tdstElementCones_ GEO_tdstElementCones_;
-typedef struct GEO_tdstElementIndexedQuads_ GEO_tdstElementIndexedQuads_;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
-typedef struct GEO_tdstQuadIndex_ GEO_tdstQuadIndex_;
 typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
-typedef struct GEO_tdstDeformationInfluence_ GEO_tdstDeformationInfluence_;
 typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
-typedef struct GEO_tdstDeformationBorder_ GEO_tdstDeformationBorder_;
 typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
-typedef struct GEO_tdstElementPoints_ GEO_tdstElementPoints_;
 typedef struct GEO_tdstTripledIndex_ GEO_tdstTripledIndex_;
-typedef struct GEO_tdstElementAlignedBoxes_ GEO_tdstElementAlignedBoxes_;
-typedef struct GEO_tdstDeformationVertex_ GEO_tdstDeformationVertex_;
 typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
 typedef struct GEO_tdstElementSpheres_ GEO_tdstElementSpheres_;
 typedef struct GEO_tdstIndexedSphere_ GEO_tdstIndexedSphere_;
-typedef struct GEO_tdstIndexedAlignedBox_ GEO_tdstIndexedAlignedBox_;
 
 struct GEO_tdstGeometricObject_ {
     MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
@@ -65,33 +55,10 @@ struct GEO_tdstIndexedCone_ {
     GLI_tdstMaterial_* hVisualMaterial; /* +0x8 */
 };
 
-struct GEO_tdstInteriorPoints_ {
-    MTH3D_tdstVector_ st_4Points[4]; /* +0x0 */
-};
-
-struct GEO_tdstElementDeformationSetInfo_ {
-    GEO_tdstDeformationVertex_* p_stDeformationVertexTable; /* +0x0 */
-    GEO_tdstDeformationBorder_* p_stBorderTable; /* +0x4 */
-    short xNumberOfDeformationVertex; /* +0x8 */
-    unsigned char ucNumberOfLinks; /* +0xa */
-    unsigned char Align; /* +0xb */
-};
-
 struct GEO_tdstElementCones_ {
     GEO_tdstIndexedCone_* d_stListOfCones; /* +0x0 */
     short xNbCones; /* +0x4 */
     short xIndexOfParallelBox; /* +0x6 */
-};
-
-struct GEO_tdstElementIndexedQuads_ {
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    short xNbElementUV; /* +0x6 */
-    GEO_tdstQuadIndex_* d_stListOfFacesQuad; /* +0x8 */
-    MTH3D_tdstVector_* d_stListOfFacesNormals; /* +0xc */
-    GEO_tdstQuadIndex_* d_stListOfFacesQuadIndexUV; /* +0x10 */
-    ACP_tdst2DUVValues_* d_stListOfElementUV; /* +0x14 */
-    GEO_tdstInteriorPoints_* d_stListOfInteriorPoints; /* +0x18 */
 };
 
 struct GEO_tdstEdge_ {
@@ -99,19 +66,9 @@ struct GEO_tdstEdge_ {
     MTH3D_tdstVector_ st_VectorPoints[2]; /* +0x4 */
 };
 
-struct GEO_tdstQuadIndex_ {
-    short a4_xIndex[4]; /* +0x0 */
-};
-
 struct GEO_tdstParallelBox_ {
     MTH4D_tdstVector_ stMinPoint; /* +0x0 */
     MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct GEO_tdstDeformationInfluence_ {
-    unsigned short uwInfluence; /* +0x0 */
-    unsigned char ucLinkNumber; /* +0x2 */
-    unsigned char Align; /* +0x3 */
 };
 
 struct ACP_tdst2DUVValues_ {
@@ -119,42 +76,12 @@ struct ACP_tdst2DUVValues_ {
     float xV; /* +0x4 */
 };
 
-struct GEO_tdstDeformationBorder_ {
-    MTH3D_tdstVector_ stLinkNeutralPosition; /* +0x0 */
-    MTH3D_tdstMatrix_ stLinkNeutralOrientation; /* +0xc */
-    int p_xVertexTable; /* +0x30 */
-    unsigned short uwNumberOfVertices; /* +0x34 */
-    unsigned char ucLinkIndex; /* +0x36 */
-    unsigned char Align; /* +0x37 */
-};
-
 struct GEO_tdstDoubledIndex_ {
     short a2_xIndex[2]; /* +0x0 */
 };
 
-struct GEO_tdstElementPoints_ {
-    float xFatness; /* +0x0 */
-    int d_xListOfPointIndex; /* +0x4 */
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x8 */
-    short xNbPoints; /* +0xc */
-    short xIndexOfParallelBox; /* +0xe */
-};
-
 struct GEO_tdstTripledIndex_ {
     short a3_xIndex[3]; /* +0x0 */
-};
-
-struct GEO_tdstElementAlignedBoxes_ {
-    GEO_tdstIndexedAlignedBox_* d_stListOfAlignedBoxes; /* +0x0 */
-    short xNbAlignedBoxes; /* +0x4 */
-    short xIndexOfParallelBox; /* +0x6 */
-};
-
-struct GEO_tdstDeformationVertex_ {
-    GEO_tdstDeformationInfluence_* p_stInfluenceTable; /* +0x0 */
-    short xVertexIndex; /* +0x4 */
-    unsigned char ucNumberOfInfluences; /* +0x6 */
-    unsigned char Align; /* +0x7 */
 };
 
 struct GEO_tdstElementIndexedTriangles_ {
@@ -187,12 +114,6 @@ struct GEO_tdstIndexedSphere_ {
     float xRadius; /* +0x0 */
     GLI_tdstMaterial_* hVisualMaterial; /* +0x4 */
     short xCenterPoint; /* +0x8 */
-};
-
-struct GEO_tdstIndexedAlignedBox_ {
-    short xMinPoint; /* +0x0 */
-    short xMaxPoint; /* +0x2 */
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x4 */
 };
 
 unsigned char g_ucGEOModuleId;

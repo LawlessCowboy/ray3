@@ -13,11 +13,8 @@
 #include "r3/SECT.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct MOR_stMorphObject_ MOR_stMorphObject_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstEngineObject_ tdstEngineObject_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 
 int GeoHandle;
 float VoidReal;

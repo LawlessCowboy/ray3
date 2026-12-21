@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 float g_xVideoFrameDurationInSeconds = 1.0f / 60.0f;
 
 typedef struct _tdstTimer {

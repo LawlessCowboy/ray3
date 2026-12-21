@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/FIL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 unsigned char g_ucFILModuleId = 0xFF;
 FIL_tdstInternalGeneral_ g_stInternalGeneral;
 

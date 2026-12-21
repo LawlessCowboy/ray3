@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct aggregate aggregate;
@@ -10,7 +11,6 @@ typedef struct sceGsBitbltbuf sceGsBitbltbuf;
 typedef union unFunction unFunction;
 typedef struct tagGLlistnode tagGLlistnode;
 typedef struct tagGLlistcalls tagGLlistcalls;
-typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct sceGifTag sceGifTag;
 typedef struct sceGsTrxpos sceGsTrxpos;
 typedef struct sceGsTrxreg sceGsTrxreg;
@@ -23,65 +23,37 @@ typedef struct sceGsMiptbp1 sceGsMiptbp1;
 typedef struct sceGsMiptbp2 sceGsMiptbp2;
 typedef struct sceGsClamp sceGsClamp;
 typedef struct tagGsSetTex tagGsSetTex;
-typedef struct tagGLtexname tagGLtexname;
-typedef struct tagGLtexblock tagGLtexblock;
-typedef struct tagGLtexindex tagGLtexindex;
-typedef struct tag_GLlight tag_GLlight;
-typedef struct tag_GLmaterial tag_GLmaterial;
-typedef struct tagListNodeSingle tagListNodeSingle;
-typedef struct tagGLlistpool tagGLlistpool;
-typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
 typedef struct sceGsSignal sceGsSignal;
 typedef struct tagListData tagListData;
-typedef struct tagstVIFCode tagstVIFCode;
 typedef struct GLI_tdstUVTransformation GLI_tdstUVTransformation;
-typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
 typedef struct sceGsFog sceGsFog;
-typedef struct tag_GLtexture tag_GLtexture;
 typedef struct sceGsXyz sceGsXyz;
-typedef struct _sceDmaTag _sceDmaTag;
 typedef struct tagGLprimbuf tagGLprimbuf;
-typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
-typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
-typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef struct sceGsSt sceGsSt;
 typedef struct GLI_tdstMultiTextureMaterial GLI_tdstMultiTextureMaterial;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
 typedef union QWORD QWORD;
-typedef struct tagGLlistdatas tagGLlistdatas;
 typedef struct C_GrassFx C_GrassFx;
 typedef struct sceGsFogcol sceGsFogcol;
 typedef struct sceGsPrmodecont sceGsPrmodecont;
-typedef struct GEO_tdstTripledIndex_ GEO_tdstTripledIndex_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
 typedef struct sceGsXyzf sceGsXyzf;
 typedef struct sceGsTest sceGsTest;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct sceGsTex2 sceGsTex2;
 typedef struct SDC_VertexArrays_ SDC_VertexArrays_;
 typedef struct tdstBaseFxListElement_ tdstBaseFxListElement_;
 typedef struct C_BaseFx C_BaseFx;
 typedef struct sceGsRgbaq sceGsRgbaq;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
 typedef struct sceGsFrame sceGsFrame;
 typedef struct stParamBegin stParamBegin;
-typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
 typedef struct sceGsZbuf sceGsZbuf;
 typedef struct sceGsPabe sceGsPabe;
-typedef struct tagListNode tagListNode;
 typedef struct C_FxList C_FxList;
 typedef struct sceGsTexa sceGsTexa;
 typedef struct sceGsScanmsk sceGsScanmsk;
-typedef struct tagsceGsReg tagsceGsReg;
 typedef struct sceGsPrim sceGsPrim;
-typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
 typedef struct sceGsColclamp sceGsColclamp;
 typedef struct sceGsDthe sceGsDthe;
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct sceGsUv sceGsUv;
 typedef struct sceGsXyoffset sceGsXyoffset;
 typedef struct sceGsPrmode sceGsPrmode;
@@ -123,20 +95,6 @@ struct tagGLlistcalls {
     tagGLlistcalls* pNext; /* +0x0 */
     unsigned int cbCalls; /* +0x4 */
     tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
-struct tag_GLtexture_set {
-    float vTexEnvColor[4]; /* +0x0 */
-    unsigned int eTexEnvMode; /* +0x10 */
-    unsigned int nTexGenBits; /* +0x14 */
-    unsigned short nTexGenModeS; /* +0x18 */
-    unsigned short nTexGenModeT; /* +0x1a */
-    unsigned short nTexGenModeR; /* +0x1c */
-    unsigned short nTexGenModeQ; /* +0x1e */
-    float vTexGenCoeffS[4]; /* +0x20 */
-    float vTexGenCoeffT[4]; /* +0x30 */
-    float vTexGenCoeffR[4]; /* +0x40 */
-    float vTexGenCoeffQ[4]; /* +0x50 */
 };
 
 struct sceGifTag {
@@ -279,72 +237,6 @@ struct tagGsSetTex {
     long miptbp2addr; /* +0x58 */
     sceGsClamp clamp; /* +0x60 */
     long clampaddr; /* +0x68 */
-};
-
-struct tagGLtexname {
-    unsigned char bAllocated; /* +0x0 */
-    unsigned char bResident; /* +0x1 */
-    float fPrioritize; /* +0x4 */
-    unsigned int eDimension; /* +0x8 */
-    int iTexBlock; /* +0xc */
-    tag_GLtexture* pTex1D; /* +0x10 */
-    tag_GLtexture* pTex2D; /* +0x14 */
-    tag_GLtexture* pTexCube; /* +0x18 */
-};
-
-struct tagGLtexblock {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-    int nLength : 11; /* bit 21, byte +0x0 */
-};
-
-struct tagGLtexindex {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-};
-
-struct tag_GLlight {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vPosition[4]; /* +0x30 */
-    float vDirection[4]; /* +0x40 */
-    float fSpotExponent; /* +0x50 */
-    float fSpotCutoff; /* +0x54 */
-    float fCosCutoff; /* +0x58 */
-    float fConstantAttenuation; /* +0x5c */
-    float fLinearAttenuation; /* +0x60 */
-    float fQuadraticAttenuation; /* +0x64 */
-} __attribute__((aligned(16)));
-
-struct tag_GLmaterial {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vEmission[4]; /* +0x30 */
-    float fShininess; /* +0x40 */
-    float fAmbientIndex; /* +0x44 */
-    float fDiffuseIndex; /* +0x48 */
-    float fSpecularIndex; /* +0x4c */
-} __attribute__((aligned(16)));
-
-struct tagListNodeSingle {
-    unsigned int nIndex; /* +0x0 */
-    tagListData* pData; /* +0x4 */
-};
-
-struct tagGLlistpool {
-    unsigned int nFreeIndex; /* +0x0 */
-    tagListNodeSingle aSingleIndex[64]; /* +0x4 */
-    tagListNode* pFirstNode; /* +0x204 */
-    tagListNode* pLastNode; /* +0x208 */
-};
-
-struct tagGLArrayInfo {
-    int size; /* +0x0 */
-    unsigned int type; /* +0x4 */
-    int stride; /* +0x8 */
-    int pointer; /* +0xc */
 };
 
 struct tagGLcontext {
@@ -661,21 +553,9 @@ struct tagListData {
     signed char ucSDLObjectReserveSize; /* +0x34 */
 };
 
-struct tagstVIFCode {
-    unsigned short IMMEDIATE; /* +0x0 */
-    unsigned char NUM; /* +0x2 */
-    unsigned char CMD; /* +0x3 */
-};
-
 struct GLI_tdstUVTransformation {
     float stMat[2][2]; /* +0x0 */
     float stTrans[2]; /* +0x10 */
-};
-
-struct GLI_tdstAnimatedTextureNode_ {
-    GLI_tdstTexture_* p_stTexture; /* +0x0 */
-    float xDisplayTime; /* +0x4 */
-    GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode; /* +0x8 */
 };
 
 struct sceGsFog {
@@ -683,32 +563,10 @@ struct sceGsFog {
     unsigned long F : 8; /* bit 56, byte +0x0 */
 };
 
-struct tag_GLtexture {
-    float vTexBorderColor[4]; /* +0x0 */
-    unsigned int eDimension; /* +0x10 */
-    unsigned int eTexFilterMin; /* +0x14 */
-    unsigned int eTexFilterMag; /* +0x18 */
-    unsigned int eTexWrapS; /* +0x1c */
-    unsigned int eTexWrapT; /* +0x20 */
-    int Image[7]; /* +0x24 */
-    int iClutOffset; /* +0x40 */
-    int iClutSize; /* +0x44 */
-    int clut; /* +0x48 */
-    unsigned char bClutUserMaintain; /* +0x4c */
-};
-
 struct sceGsXyz {
     unsigned long X : 16; /* bit 0, byte +0x0 */
     unsigned long Y : 16; /* bit 16, byte +0x0 */
     unsigned long Z : 32; /* bit 32, byte +0x0 */
-};
-
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
 };
 
 struct tagGLprimbuf {
@@ -722,42 +580,6 @@ struct tagGLprimbuf {
     _sceDmaTag tagDma; /* +0x20 */
     sceGifTag tagGif; /* +0x30 */
     int vData[4]; /* +0x40 */
-};
-
-struct GEO_tdstElementIndexedTriangles_ {
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    short xNbElementUV; /* +0x6 */
-    short xNbUVStages; /* +0x8 */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripled; /* +0xc */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripledIndexUV; /* +0x10 */
-    MTH3D_tdstVector_* d_stListOfFacesNormals; /* +0x14 */
-    ACP_tdst2DUVValues_* d_stListOfElementUV; /* +0x18 */
-    GEO_tdstTripledIndex_* d_stListOfFacesEdges; /* +0x1c */
-    GEO_tdstTripledIndex_* d_stListOfFacesAdjacent; /* +0x20 */
-    int d_stListOfIndexUsedByThisElement; /* +0x24 */
-    short xNumberOfIndexsUsed; /* +0x28 */
-    short xIndexOfParallelBox; /* +0x2a */
-    unsigned int glDisplayList; /* +0x2c */
-    int p_xSpecialValue; /* +0x30 */
-    unsigned char bVisibleInPortal; /* +0x34 */
-    unsigned int pVertexArrays[4]; /* +0x38 */
-};
-
-struct GEO_tdstDoubledIndex_ {
-    short a2_xIndex[2]; /* +0x0 */
-};
-
-struct ACP_tdst2DUVValues_ {
-    float xU; /* +0x0 */
-    float xV; /* +0x4 */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
 };
 
 struct sceGsSt {
@@ -807,32 +629,6 @@ struct GLI_tdstMaterial_ {
     GLI_tdstMultiTextureMaterial a_stMultiMaterial[4]; /* +0x88 */
 };
 
-struct GLI_tdstTexture_ {
-    int bIsAvailable; /* +0x0 */
-    int lTextureQuality; /* +0x4 */
-    int p_vBitMap; /* +0x8 */
-    int p_vColorTable; /* +0xc */
-    int p_stSpecParam; /* +0x10 */
-    int lTextureCaps; /* +0x14 */
-    unsigned short lHeight; /* +0x18 */
-    unsigned short lWidth; /* +0x1a */
-    unsigned short lRealHeight; /* +0x1c */
-    unsigned short lRealWidth; /* +0x1e */
-    float fAddU; /* +0x20 */
-    float fAddV; /* +0x24 */
-    int lIncrementIsEnable; /* +0x28 */
-    unsigned int lChromakeyColorRGBA; /* +0x2c */
-    unsigned int ulBlendColorRGBA; /* +0x30 */
-    int lNumberOfLod; /* +0x34 */
-    unsigned int lCompressionCounter; /* +0x38 */
-    unsigned int lTypeOfCompression; /* +0x3c */
-    unsigned int lTypeOfMipMapping; /* +0x40 */
-    GLI_tdstTexture_* p_TextureOfSubstitution; /* +0x44 */
-    unsigned char ucBilinearMode; /* +0x48 */
-    unsigned char ucCylingMode; /* +0x49 */
-    char a255_cFileName[128]; /* +0x4a */
-};
-
 union QWORD {
     signed char bData[16]; /* +0x0 */
     unsigned char ubData[16]; /* +0x0 */
@@ -844,11 +640,6 @@ union QWORD {
     unsigned long u64Data[2]; /* +0x0 */
     float fData[4]; /* +0x0 */
     double dData[2]; /* +0x0 */
-};
-
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
 };
 
 struct C_BaseFx {
@@ -906,22 +697,6 @@ struct sceGsPrmodecont {
     unsigned long pad01 : 63; /* bit 1, byte +0x0 */
 };
 
-struct GEO_tdstTripledIndex_ {
-    short a3_xIndex[3]; /* +0x0 */
-};
-
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct GEO_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
 struct sceGsXyzf {
     unsigned long X : 16; /* bit 0, byte +0x0 */
     unsigned long Y : 16; /* bit 16, byte +0x0 */
@@ -940,12 +715,6 @@ struct sceGsTest {
     unsigned char ZTST : 2; /* bit 17, byte +0x2 */
     unsigned char _pad19 : 5;
     unsigned char _pad24[5];
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
 };
 
 struct sceGsTex2 {
@@ -984,22 +753,6 @@ struct sceGsRgbaq {
     float Q; /* +0x4 */
 };
 
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
-};
-
 struct sceGsFrame {
     unsigned long FBP : 9; /* bit 0, byte +0x0 */
     unsigned long pad09 : 7; /* bit 9, byte +0x0 */
@@ -1017,38 +770,6 @@ struct stParamBegin {
     tagGLprimbuf* pPrimBuf; /* +0x18 */
 };
 
-struct GLD_tdstViewportAttributes_ {
-    unsigned int dwInitialHeight; /* +0x0 */
-    unsigned int dwInitialWidth; /* +0x4 */
-    unsigned int dwHeight; /* +0x8 */
-    unsigned int dwWidth; /* +0xc */
-    unsigned int dwTopInPix; /* +0x10 */
-    unsigned int dwBottomInPix; /* +0x14 */
-    unsigned int dwLeftInPix; /* +0x18 */
-    unsigned int dwRightInPix; /* +0x1c */
-    unsigned int dwTopInPixForClip; /* +0x20 */
-    unsigned int dwBottomInPixForClip; /* +0x24 */
-    unsigned int dwLeftInPixForClip; /* +0x28 */
-    unsigned int dwRightInPixForClip; /* +0x2c */
-    unsigned int dwWidthInPercent; /* +0x30 */
-    unsigned int dwHeightInPercent; /* +0x34 */
-    unsigned int dwClipTopInPix; /* +0x38 */
-    unsigned int dwClipBottomInPix; /* +0x3c */
-    unsigned int dwClipLeftInPix; /* +0x40 */
-    unsigned int dwClipRightInPix; /* +0x44 */
-    unsigned int dwClipTopInPerMille; /* +0x48 */
-    unsigned int dwClipBottomInPerMille; /* +0x4c */
-    unsigned int dwClipLeftInPerMille; /* +0x50 */
-    unsigned int dwClipRightInPerMille; /* +0x54 */
-    int iOffsetPosX; /* +0x58 */
-    int iOffsetPosY; /* +0x5c */
-    int p_cVirtualScreen; /* +0x60 */
-    int lPitch; /* +0x64 */
-    int p_vSpecificToXD; /* +0x68 */
-    short hDevice; /* +0x6c */
-    short hViewport; /* +0x6e */
-};
-
 struct sceGsZbuf {
     unsigned long ZBP : 9; /* bit 0, byte +0x0 */
     unsigned long pad09 : 15; /* bit 9, byte +0x0 */
@@ -1061,13 +782,6 @@ struct sceGsZbuf {
 struct sceGsPabe {
     unsigned long PABE : 1; /* bit 0, byte +0x0 */
     unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct tagListNode {
-    tagListNode* pNext; /* +0x0 */
-    unsigned int nIndex; /* +0x4 */
-    int iSize; /* +0x8 */
-    int apData[1]; /* +0xc */
 };
 
 struct C_FxList {
@@ -1092,10 +806,6 @@ struct sceGsScanmsk {
     unsigned long pad02 : 62; /* bit 2, byte +0x0 */
 };
 
-struct tagsceGsReg {
-    unsigned long DATA; /* +0x0 */
-};
-
 struct sceGsPrim {
     unsigned long PRIM : 3; /* bit 0, byte +0x0 */
     unsigned long IIP : 1; /* bit 3, byte +0x0 */
@@ -1109,11 +819,6 @@ struct sceGsPrim {
     unsigned long pad11 : 53; /* bit 11, byte +0x0 */
 };
 
-struct GEO_tdstEdge_ {
-    short xPoints[2]; /* +0x0 */
-    MTH3D_tdstVector_ st_VectorPoints[2]; /* +0x4 */
-};
-
 struct sceGsColclamp {
     unsigned long CLAMP : 1; /* bit 0, byte +0x0 */
     unsigned long pad01 : 63; /* bit 1, byte +0x0 */
@@ -1122,33 +827,6 @@ struct sceGsColclamp {
 struct sceGsDthe {
     unsigned long DTHE : 1; /* bit 0, byte +0x0 */
     unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct GEO_tdstGeometricObject_ {
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
-    MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
-    int d_dfVertexTransparency; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
-    GEO_tdstEdge_* d_stListOfEdges; /* +0x14 */
-    GEO_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    unsigned int ulType; /* +0x1c */
-    short xNbPoints; /* +0x20 */
-    short xNbElements; /* +0x22 */
-    short xNbEdges; /* +0x24 */
-    short xNbParallelBoxes; /* +0x26 */
-    float xBoudingSphereRadius; /* +0x28 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x2c..0x2f */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x30 */
-    GEO_tdstDoubledIndex_* d_stListOfEdgesDI; /* +0x40 */
-    short xNbEdgesDI; /* +0x44 */
-    short xNbOctreeEdges; /* +0x46 */
-    int bUsedForShadowDrawing; /* +0x48 */
-    int bUsedForShadowCreating; /* +0x4c */
-    int pSDC_Data; /* +0x50 */
-    unsigned int bIsStatic; /* +0x54 */
-    unsigned int glDisplayList; /* +0x58 */
-    unsigned char bVTForSinus; /* +0x5c */
 };
 
 struct sceGsUv {

@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/VID.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 VID_tdstGeneral_ VID_g_stGeneralVideos;
 unsigned char g_ucVIDModuleId;
 

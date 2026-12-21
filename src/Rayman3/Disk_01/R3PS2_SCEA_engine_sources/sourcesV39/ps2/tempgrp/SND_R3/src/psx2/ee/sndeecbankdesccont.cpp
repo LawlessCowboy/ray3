@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 extern "C" unsigned int strlen(const char* pch_Str);
 extern "C" void* usnd_malloc(unsigned int ui_Size);
@@ -26,10 +27,6 @@ typedef struct stree stree;
 typedef struct smap smap;
 namespace usnd { struct CResData; }
 typedef usnd::CResData CResData;
-typedef struct _RollOffParam _RollOffParam;
-typedef struct CResObjParams CResObjParams;
-typedef struct CExtraEventActor CExtraEventActor;
-typedef struct CLinkActor CLinkActor;
 typedef struct TTypedVar TTypedVar;
 typedef struct CPS2IdObjLoader CPS2IdObjLoader;
 typedef struct CBankDescCont CBankDescCont;
@@ -45,8 +42,6 @@ typedef struct CResObjState CResObjState;
 typedef struct sTreeLink sTreeLink;
 typedef struct CRolloffParam CRolloffParam;
 typedef struct CActorResData CActorResData;
-typedef union CVal CVal;
-typedef struct CBoolRefParam CBoolRefParam;
 typedef struct CActorProgramContext CActorProgramContext;
 typedef struct CIndexAllocator CIndexAllocator;
 typedef struct V3Ds V3Ds;
@@ -61,15 +56,9 @@ typedef struct CActorResObj CActorResObj;
 typedef struct CAllocBlock CAllocBlock;
 typedef struct CActorModifiers CActorModifiers;
 typedef struct CSndVarType CSndVarType;
-typedef struct _tdstAllRetObjectSound _tdstAllRetObjectSound;
-typedef struct CLinkTypeActor CLinkTypeActor;
-typedef struct _stVector _stVector;
-typedef struct PostponedPlay PostponedPlay;
 typedef struct streebase streebase;
 namespace usnd { struct CIdObj; }
 typedef usnd::CIdObj CIdObj;
-typedef struct CStringIsLess CStringIsLess;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct CLinkTypeActorCont CLinkTypeActorCont;
 typedef struct CProgramContext CProgramContext;
 typedef struct CIdObjPtr CIdObjPtr;
@@ -186,56 +175,6 @@ struct usnd::CRefIdObj : CIdObj {
 struct usnd::CResData : CRefIdObj {
     unsigned int m_uiVersionId; /* +0x10 */
     sstring m_strName; /* +0x14 */
-};
-
-struct _RollOffParam {
-    int rDistSatur; /* +0x0 */
-    int rDistBackGround; /* +0x4 */
-    unsigned char ucBackgroundVol; /* +0x8 */
-};
-
-struct CResObjParams {
-    /* C++ base CInterface at +0x0: vtable pointer (retail
-     * __vt__Q216CExtraEventActor13CResObjParams: fv_vRelease, fv_vAddRef). */
-    virtual void fv_vRelease(void);
-    virtual void fv_vAddRef(void);
-    CResObjParams* m_poNext; /* +0x4 */
-    CResObjParams* m_poPrevious; /* +0x8 */
-    unsigned int m_uiNbRefs; /* +0xc */
-    int m_s32Handle; /* +0x10 */
-    CResData* m_poResData; /* +0x14 */
-    void (*m_pfn_Proc)(int); /* +0x18 */
-};
-
-struct CExtraEventActor {
-    CExtraEventActor* m_poNext; /* +0x0 */
-    CExtraEventActor* m_poPrevious; /* +0x4 */
-    TTypedVar* m_poIntSwitchVar; /* +0x8 */
-    CActorResObj* mpoActorObj; /* +0xc */
-    TTypedVar* mpoVolumeModifier; /* +0x10 */
-    TTypedVar* mpoPitchModifier; /* +0x14 */
-    CLinkTypeActor* mpoActorType; /* +0x18 */
-    int ms32ACPObjectId; /* +0x1c */
-    int ms32ACPChannelId; /* +0x20 */
-    tdeEventType meExtraCoeff; /* +0x24 */
-    float mfCoeffA; /* +0x28 */
-    float mfCoeffB; /* +0x2c */
-    float mfCoeffC; /* +0x30 */
-    float mfCoeffD; /* +0x34 */
-    int ms32RefreshChannel; /* +0x38 */
-    _RollOffParam mstRollOff; /* +0x3c */
-    unsigned char mbWaitForKill; /* +0x48 */
-    unsigned char mbAllSoundPaused; /* +0x49 */
-    CResObjParams m_oResObjParams; /* +0x4c */
-};
-
-struct CLinkActor {
-    CLinkTypeActor* mpoType; /* +0x0 */
-    int ms32ACPObjectId; /* +0x4 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x8..0xb */
-    CExtraEventActor m_oExtraActors; /* +0xc */
-    CLinkActor* m_poNext; /* +0x74 */
-    CLinkActor* m_poPrevious; /* +0x78 */
 };
 
 struct sset {
@@ -440,17 +379,6 @@ struct CActorResData : usnd::CResData {
     CVarAccess* m_poGlobalVarAccess; /* +0x48 */
 };
 
-union CVal {
-    int pcBool; /* +0x0 */
-    TTypedVar* poBoolVar; /* +0x0 */
-};
-
-struct CBoolRefParam {
-    unsigned int uiRefType; /* +0x0 */
-    CVal m_uValue; /* +0x4 */
-    unsigned int m_uiValue; /* +0x8 */
-};
-
 struct CActorProgramContext {
     /* C++ base CProgramContext at +0x0. */
     /* C++ base CVarAccess at +0xc. */
@@ -546,58 +474,6 @@ struct CActorModifiers {
 struct CSndVarType {
     tdeType m_eType; /* +0x4 */
     int m_czTypeName; /* +0x8 */
-};
-
-struct _tdstAllRetObjectSound {
-    int (*X)(int); /* +0x0 */
-    int (*Y)(int); /* +0x4 */
-    int (*Z)(int); /* +0x8 */
-    int (*VX)(int); /* +0xc */
-    int (*VY)(int); /* +0x10 */
-    int (*VZ)(int); /* +0x14 */
-    unsigned char (*REVERB)(int); /* +0x18 */
-    void (*ExtraCoef)(int, _SND_tduRefEvt, int*, int*, int*); /* +0x1c */
-    int (*Switch)(int, int); /* +0x20 */
-    int (*MicroLink)(int, int); /* +0x24 */
-    int (*pfnPosition)(int, int, _stVector*); /* +0x28 */
-    int (*pfnVelocity)(int, int, _stVector*); /* +0x2c */
-    int (*pfnMicroLink)(int, int, int); /* +0x30 */
-    int (*pfnRollOff)(int, int, _RollOffParam*); /* +0x34 */
-    int (*pfnInfo)(int, int, char*, int); /* +0x38 */
-};
-
-struct CLinkTypeActor {
-    CLinkActor m_oActors; /* +0x0 */
-    TTypedVar* mroVolumeModifier; /* +0x7c */
-    int ms32TypeId; /* +0x80 */
-    int ms32LineId; /* +0x84 */
-    _tdstAllRetObjectSound mstIActor; /* +0x88 */
-};
-
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
-};
-
-struct PostponedPlay {
-    PostponedPlay* m_pNext; /* +0x0 */
-    PostponedPlay* m_pPrev; /* +0x4 */
-    CEventResData* m_pData; /* +0x8 */
-    int m_s32Handle; /* +0xc */
-    int m_s32LastCmd; /* +0x10 */
-    void (*m_pProc)(int); /* +0x14 */
-    CExtraEventActor* m_pEActor; /* +0x18 */
-    unsigned int m_u32EngineContext; /* +0x1c */
-};
-
-struct CStringIsLess {
-    /* C++ base binary_function at +0x0. */
-};
-
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
 };
 
 struct CLinkTypeActorCont : smap {

@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 extern "C" void* usnd_malloc(unsigned int ui_Size);
 extern "C" int usnd_memcmp(void* pvDest, void* pvSrc, unsigned int uiSize);
@@ -20,7 +21,6 @@ typedef usnd::CStringIsLess CStringIsLess;
 typedef struct stree stree;
 namespace usnd { struct CSndVarType; }
 typedef usnd::CSndVarType CSndVarType;
-typedef struct _RollOffParam _RollOffParam;
 typedef struct CResObjParams CResObjParams;
 typedef struct CExtraEventActor CExtraEventActor;
 typedef struct CLinkActor CLinkActor;
@@ -76,11 +76,9 @@ namespace usnd { struct CPS2IdObjLoader; }
 typedef usnd::CPS2IdObjLoader CPS2IdObjLoader;
 namespace usnd { struct CResObj; }
 typedef usnd::CResObj CResObj;
-typedef struct _stVector _stVector;
 namespace usnd { struct CProgramContext; }
 typedef usnd::CProgramContext CProgramContext;
 typedef union CVal CVal;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct sTreeNode sTreeNode;
 namespace usnd { struct CVar; }
 typedef usnd::CVar CVar;
@@ -165,12 +163,6 @@ struct TTypedVar : CVar {
 struct usnd::CSndVarType {
     tdeType m_eType; /* +0x4 */
     int m_czTypeName; /* +0x8 */
-};
-
-struct _RollOffParam {
-    int rDistSatur; /* +0x0 */
-    int rDistBackGround; /* +0x4 */
-    unsigned char ucBackgroundVol; /* +0x8 */
 };
 
 struct CResObjParams {
@@ -592,12 +584,6 @@ struct CIdObjPtrMgr {
 };
 }
 
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
-};
-
 struct usnd::CProgramContext {
     CVarAccess* m_poGlobVarAcc; /* +0x4 */
     CVarAccess* m_poOwnerVarAcc; /* +0x8 */
@@ -606,11 +592,6 @@ struct usnd::CProgramContext {
 union CVal {
     int pcBool; /* +0x0 */
     TTypedVar* poBoolVar; /* +0x0 */
-};
-
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
 };
 
 struct sTreeNode : sTreeLink {

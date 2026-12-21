@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct tagListData tagListData;
@@ -27,7 +28,6 @@ typedef struct anon_15 anon_15;
 typedef struct anon_16 anon_16;
 typedef struct anon_17 anon_17;
 typedef union anon_18 anon_18;
-typedef struct anon_19 anon_19;
 typedef struct anon_20 anon_20;
 typedef struct anon_21 anon_21;
 typedef struct anon_22 anon_22;
@@ -35,7 +35,6 @@ typedef struct anon_23 anon_23;
 typedef struct anon_24 anon_24;
 typedef struct anon_25 anon_25;
 typedef struct anon_26 anon_26;
-typedef struct _sceDmaTag _sceDmaTag;
 typedef struct anon_30 anon_30;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct anon_27 anon_27;
@@ -47,10 +46,7 @@ typedef struct anon_33 anon_33;
 typedef struct anon_34 anon_34;
 typedef struct anon_35 anon_35;
 typedef struct anon_36 anon_36;
-typedef struct tag_GLtexture tag_GLtexture;
 typedef struct anon_37 anon_37;
-typedef struct tagListNodeSingle tagListNodeSingle;
-typedef struct tagGLlistpool tagGLlistpool;
 typedef struct anon_38 anon_38;
 typedef struct anon_39 anon_39;
 typedef struct anon_40 anon_40;
@@ -60,9 +56,7 @@ typedef struct anon_43 anon_43;
 typedef struct anon_44 anon_44;
 typedef struct anon_45 anon_45;
 typedef struct anon_46 anon_46;
-typedef struct tagListNode tagListNode;
 typedef struct anon_47 anon_47;
-typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct anon_143 anon_143;
 typedef struct anon_165 anon_165;
 typedef struct anon_180 anon_180;
@@ -73,12 +67,6 @@ typedef struct anon_66 anon_66;
 typedef struct anon_188 anon_188;
 typedef struct anon_178 anon_178;
 typedef struct tagGsSetTex tagGsSetTex;
-typedef struct tagGLtexname tagGLtexname;
-typedef struct tagGLtexblock tagGLtexblock;
-typedef struct tagGLtexindex tagGLtexindex;
-typedef struct tag_GLlight tag_GLlight;
-typedef struct tag_GLmaterial tag_GLmaterial;
-typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
 typedef struct anon_48 anon_48;
 typedef struct anon_49 anon_49;
@@ -87,7 +75,6 @@ typedef struct anon_51 anon_51;
 typedef struct anon_52 anon_52;
 typedef struct anon_53 anon_53;
 typedef struct anon_54 anon_54;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
 typedef struct anon_55 anon_55;
 typedef struct anon_56 anon_56;
 typedef struct anon_57 anon_57;
@@ -131,12 +118,10 @@ typedef struct anon_95 anon_95;
 typedef struct anon_96 anon_96;
 typedef struct anon_97 anon_97;
 typedef struct anon_98 anon_98;
-typedef struct tagstVIFCode tagstVIFCode;
 typedef struct anon_99 anon_99;
 typedef struct anon_100 anon_100;
 typedef struct anon_101 anon_101;
 typedef struct anon_102 anon_102;
-typedef struct tagsceGsReg tagsceGsReg;
 typedef struct anon_103 anon_103;
 typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_104 anon_104;
@@ -168,7 +153,6 @@ typedef struct anon_110 anon_110;
 typedef struct anon_111 anon_111;
 typedef struct anon_112 anon_112;
 typedef struct anon_113 anon_113;
-typedef struct tagGLlistdatas tagGLlistdatas;
 typedef struct anon_115 anon_115;
 typedef struct anon_117 anon_117;
 typedef struct anon_118 anon_118;
@@ -416,64 +400,6 @@ union anon_18 {
     double dData[2]; /* +0x0 */
 };
 
-struct anon_19 {
-    unsigned char PRIM_Modified : 1; /* bit 0, byte +0x0 */
-    unsigned char RGBAQ_Modified : 1; /* bit 1, byte +0x0 */
-    unsigned char ST_Modified : 1; /* bit 2, byte +0x0 */
-    unsigned char UV_Modified : 1; /* bit 3, byte +0x0 */
-    unsigned char XYZF2_Modified : 1; /* bit 4, byte +0x0 */
-    unsigned char XYZ2_Modified : 1; /* bit 5, byte +0x0 */
-    unsigned char TEX0_1_Modified : 1; /* bit 6, byte +0x0 */
-    unsigned char TEX0_2_Modified : 1; /* bit 7, byte +0x0 */
-    unsigned char CLAMP_1_Modified : 1; /* bit 8, byte +0x0 */
-    unsigned char CLAMP_2_Modified : 1; /* bit 9, byte +0x0 */
-    unsigned char FOG_Modified : 1; /* bit 10, byte +0x0 */
-    unsigned char XYZF3_Modified : 1; /* bit 11, byte +0x0 */
-    unsigned char XYZ3_Modified : 1; /* bit 12, byte +0x0 */
-    unsigned char TEX1_1_Modified : 1; /* bit 13, byte +0x0 */
-    unsigned char TEX1_2_Modified : 1; /* bit 14, byte +0x0 */
-    unsigned char TEX2_1_Modified : 1; /* bit 15, byte +0x0 */
-    unsigned char TEX2_2_Modified : 1; /* bit 16, byte +0x0 */
-    unsigned char XYOFFSET_1_Modified : 1; /* bit 17, byte +0x0 */
-    unsigned char XYOFFSET_2_Modified : 1; /* bit 18, byte +0x0 */
-    unsigned char PRMODECONT_Modified : 1; /* bit 19, byte +0x0 */
-    unsigned char PRMODE_Modified : 1; /* bit 20, byte +0x0 */
-    unsigned char TEXCLUT_Modified : 1; /* bit 21, byte +0x0 */
-    unsigned char SCANMSK_Modified : 1; /* bit 22, byte +0x0 */
-    unsigned char MIPTBP1_1_Modified : 1; /* bit 23, byte +0x0 */
-    unsigned char MIPTBP1_2_Modified : 1; /* bit 24, byte +0x0 */
-    unsigned char MIPTBP2_1_Modified : 1; /* bit 25, byte +0x0 */
-    unsigned char MIPTBP2_2_Modified : 1; /* bit 26, byte +0x0 */
-    unsigned char TEXA_Modified : 1; /* bit 27, byte +0x0 */
-    unsigned char FOGCOL_Modified : 1; /* bit 28, byte +0x0 */
-    unsigned char TEXFLUSH_Modified : 1; /* bit 29, byte +0x0 */
-    unsigned char SCISSOR_1_Modified : 1; /* bit 30, byte +0x0 */
-    unsigned char SCISSOR_2_Modified : 1; /* bit 31, byte +0x0 */
-    unsigned char ALPHA_1_Modified : 1; /* bit 32, byte +0x0 */
-    unsigned char ALPHA_2_Modified : 1; /* bit 33, byte +0x0 */
-    unsigned char DIMX_Modified : 1; /* bit 34, byte +0x0 */
-    unsigned char DTHE_Modified : 1; /* bit 35, byte +0x0 */
-    unsigned char COLCLAMP_Modified : 1; /* bit 36, byte +0x0 */
-    unsigned char TEST_1_Modified : 1; /* bit 37, byte +0x0 */
-    unsigned char TEST_2_Modified : 1; /* bit 38, byte +0x0 */
-    unsigned char PABE_Modified : 1; /* bit 39, byte +0x0 */
-    unsigned char FBA_1_Modified : 1; /* bit 40, byte +0x0 */
-    unsigned char FBA_2_Modified : 1; /* bit 41, byte +0x0 */
-    unsigned char FRAME_1_Modified : 1; /* bit 42, byte +0x0 */
-    unsigned char FRAME_2_Modified : 1; /* bit 43, byte +0x0 */
-    unsigned char ZBUF_1_Modified : 1; /* bit 44, byte +0x0 */
-    unsigned char ZBUF_2_Modified : 1; /* bit 45, byte +0x0 */
-    unsigned char BITBLTBUF_Modified : 1; /* bit 46, byte +0x0 */
-    unsigned char TRXPOS_Modified : 1; /* bit 47, byte +0x0 */
-    unsigned char TRXREG_Modified : 1; /* bit 48, byte +0x0 */
-    unsigned char TRXDIR_Modified : 1; /* bit 49, byte +0x0 */
-    unsigned char HWREG_Modified : 1; /* bit 50, byte +0x0 */
-    unsigned char SIGNAL_Modified : 1; /* bit 51, byte +0x0 */
-    unsigned char FINISH_Modified : 1; /* bit 52, byte +0x0 */
-    unsigned char LABEL_Modified : 1; /* bit 53, byte +0x6 */
-    unsigned char _extractor_padding_00[1];
-};
-
 struct anon_20 {
     float red; /* +0x0 */
     float green; /* +0x4 */
@@ -515,14 +441,6 @@ struct anon_26 {
     unsigned int coord; /* +0x0 */
     unsigned int pname; /* +0x4 */
     int params; /* +0x8 */
-};
-
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
 };
 
 struct anon_30 {
@@ -627,37 +545,11 @@ struct anon_36 {
     unsigned int mask; /* +0x0 */
 };
 
-struct tag_GLtexture {
-    float vTexBorderColor[4]; /* +0x0 */
-    unsigned int eDimension; /* +0x10 */
-    unsigned int eTexFilterMin; /* +0x14 */
-    unsigned int eTexFilterMag; /* +0x18 */
-    unsigned int eTexWrapS; /* +0x1c */
-    unsigned int eTexWrapT; /* +0x20 */
-    int Image[7]; /* +0x24 */
-    int iClutOffset; /* +0x40 */
-    int iClutSize; /* +0x44 */
-    int clut; /* +0x48 */
-    unsigned char bClutUserMaintain; /* +0x4c */
-};
-
 struct anon_37 {
     int x; /* +0x0 */
     int y; /* +0x4 */
     int width; /* +0x8 */
     int height; /* +0xc */
-};
-
-struct tagListNodeSingle {
-    unsigned int nIndex; /* +0x0 */
-    tagListData* pData; /* +0x4 */
-};
-
-struct tagGLlistpool {
-    unsigned int nFreeIndex; /* +0x0 */
-    tagListNodeSingle aSingleIndex[64]; /* +0x4 */
-    tagListNode* pFirstNode; /* +0x204 */
-    tagListNode* pLastNode; /* +0x208 */
 };
 
 struct anon_38 {
@@ -723,30 +615,9 @@ struct anon_46 {
     int height; /* +0xc */
 };
 
-struct tagListNode {
-    tagListNode* pNext; /* +0x0 */
-    unsigned int nIndex; /* +0x4 */
-    int iSize; /* +0x8 */
-    int apData[1]; /* +0xc */
-};
-
 struct anon_47 {
     unsigned int pname; /* +0x0 */
     int params; /* +0x4 */
-};
-
-struct tag_GLtexture_set {
-    float vTexEnvColor[4]; /* +0x0 */
-    unsigned int eTexEnvMode; /* +0x10 */
-    unsigned int nTexGenBits; /* +0x14 */
-    unsigned short nTexGenModeS; /* +0x18 */
-    unsigned short nTexGenModeT; /* +0x1a */
-    unsigned short nTexGenModeR; /* +0x1c */
-    unsigned short nTexGenModeQ; /* +0x1e */
-    float vTexGenCoeffS[4]; /* +0x20 */
-    float vTexGenCoeffT[4]; /* +0x30 */
-    float vTexGenCoeffR[4]; /* +0x40 */
-    float vTexGenCoeffQ[4]; /* +0x50 */
 };
 
 struct anon_143 {
@@ -852,60 +723,6 @@ struct tagGsSetTex {
     long miptbp2addr; /* +0x58 */
     anon_178 clamp; /* +0x60 */
     long clampaddr; /* +0x68 */
-};
-
-struct tagGLtexname {
-    unsigned char bAllocated; /* +0x0 */
-    unsigned char bResident; /* +0x1 */
-    float fPrioritize; /* +0x4 */
-    unsigned int eDimension; /* +0x8 */
-    int iTexBlock; /* +0xc */
-    tag_GLtexture* pTex1D; /* +0x10 */
-    tag_GLtexture* pTex2D; /* +0x14 */
-    tag_GLtexture* pTexCube; /* +0x18 */
-};
-
-struct tagGLtexblock {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-    int nLength : 11; /* bit 21, byte +0x0 */
-};
-
-struct tagGLtexindex {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-};
-
-struct tag_GLlight {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vPosition[4]; /* +0x30 */
-    float vDirection[4]; /* +0x40 */
-    float fSpotExponent; /* +0x50 */
-    float fSpotCutoff; /* +0x54 */
-    float fCosCutoff; /* +0x58 */
-    float fConstantAttenuation; /* +0x5c */
-    float fLinearAttenuation; /* +0x60 */
-    float fQuadraticAttenuation; /* +0x64 */
-} __attribute__((aligned(16)));
-
-struct tag_GLmaterial {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vEmission[4]; /* +0x30 */
-    float fShininess; /* +0x40 */
-    float fAmbientIndex; /* +0x44 */
-    float fDiffuseIndex; /* +0x48 */
-    float fSpecularIndex; /* +0x4c */
-} __attribute__((aligned(16)));
-
-struct tagGLArrayInfo {
-    int size; /* +0x0 */
-    unsigned int type; /* +0x4 */
-    int stride; /* +0x8 */
-    int pointer; /* +0xc */
 };
 
 struct tagGLcontext {
@@ -1249,22 +1066,6 @@ struct anon_54 {
     int param; /* +0x4 */
 };
 
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
-};
-
 struct anon_55 {
     float u; /* +0x0 */
     float v; /* +0x4 */
@@ -1528,12 +1329,6 @@ struct anon_98 {
     double depth; /* +0x0 */
 };
 
-struct tagstVIFCode {
-    unsigned short IMMEDIATE; /* +0x0 */
-    unsigned char NUM; /* +0x2 */
-    unsigned char CMD; /* +0x3 */
-};
-
 struct anon_99 {
     unsigned long pad00 : 20; /* bit 0, byte +0x0 */
     unsigned long PSM : 6; /* bit 20, byte +0x0 */
@@ -1569,10 +1364,6 @@ struct anon_102 {
     unsigned char FIX : 1; /* bit 10, byte +0x1 */
     unsigned char pad11 : 5; /* bit 11, byte +0x1 */
     unsigned char _extractor_padding_anon102[6]; /* +0x2..0x7 */
-};
-
-struct tagsceGsReg {
-    unsigned long DATA; /* +0x0 */
 };
 
 struct anon_103 {
@@ -1833,11 +1624,6 @@ struct anon_113 {
     int vn; /* +0xc */
     float v1; /* +0x10 */
     float v2; /* +0x14 */
-};
-
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
 };
 
 struct anon_115 {

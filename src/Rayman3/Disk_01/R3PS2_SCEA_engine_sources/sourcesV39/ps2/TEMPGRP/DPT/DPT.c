@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 char DPT_g_szTrueSaveGamePath[256];
 tdstDataPath_ g_stDataPath;
 

@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 typedef struct C_SdlRef C_SdlRef;
 struct C_SdlRef {
@@ -14,10 +15,7 @@ extern "C" int printf(const char*, ...);
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct PS2GL_VU1_InterpolMatrixData_ PS2GL_VU1_InterpolMatrixData_;
-typedef struct tag_stVU1MatriceT tag_stVU1MatriceT;
 typedef struct tdstMatrixesOutSDLRemember_ tdstMatrixesOutSDLRemember_;
-typedef struct _sceDmaTag _sceDmaTag;
-typedef struct tag_stVU1MatriceToutSDL tag_stVU1MatriceToutSDL;
 
 struct PS2GL_VU1_InterpolMatrixData_ {
     tag_stVU1MatriceT* pstMatriceT; /* +0x0 */
@@ -31,46 +29,13 @@ struct PS2GL_VU1_InterpolMatrixData_ {
     float (*pCameraMatrix)[4][4]; /* +0xd0 */
 } __attribute__((aligned(16)));
 
-struct tag_stVU1MatriceT {
-    int ivUnpackCode[4]; /* +0x0 */
-    float mClipping[4][4]; /* +0x10 */
-    float mNormal[4][4]; /* +0x50 */
-    float mClippingScreen[4][4]; /* +0x90 */
-    int ivUnpackCode2[4]; /* +0xd0 */
-    float mLocalScreen[4][4]; /* +0xe0 */
-    float mModelView[4][4]; /* +0x120 */
-    int ivUnpackCode3[4]; /* +0x160 */
-    float mGuardBandClipping[4][4]; /* +0x170 */
-    float mGuardBandClippingScreen[4][4]; /* +0x1b0 */
-};
-
 struct tdstMatrixesOutSDLRemember_ {
     tag_stVU1MatriceToutSDL* p; /* +0x0 */
     unsigned int bDrawingMirrored; /* +0x4 */
 };
 
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
-};
-
 /* A 4x4 matrix, 16-byte aligned like the retail VU matrices. */
 typedef float __attribute__((aligned(16))) tMatrix4x4[4][4];
-
-struct tag_stVU1MatriceToutSDL {
-    _sceDmaTag tagDMA; /* +0x0 */
-    int ivUnpackCode[4]; /* +0x10 */
-    float mClippingScreen[4][4]; /* +0x20 */
-    int ivUnpackCode2[4]; /* +0x60 */
-    float mProjection[4][4]; /* +0x70 */
-    float mWorldView[4][4]; /* +0xb0 */
-    float mGuardBandProjection[4][4]; /* +0xf0 */
-    float mGuardBandClipping[4][4]; /* +0x130 */
-    float mGuardBandClippingScreen[4][4]; /* +0x170 */
-};
 
 extern "C" void VU1_RE_UpdateMatriceOutsideSDL(tag_stVU1MatriceToutSDL* pstMatriceToutSDL, float (*NewModelView)[4][4]);
 extern "C" void VU1ReUpdateMatrice(PS2GL_VU1_InterpolMatrixData_* pInterpolData);

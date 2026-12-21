@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/GLI.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 static int bIsWriteEnable = 1;
 static short xSaveFogIsOn;
 static unsigned char ucSaveCyclingMode[2] = { 0xff, 0xff };

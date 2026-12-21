@@ -22,8 +22,6 @@ typedef struct anon_7 anon_7;
 typedef struct anon_10 anon_10;
 typedef struct anon_15 anon_15;
 typedef struct anon_8 anon_8;
-typedef struct anon_16 anon_16;
-typedef struct anon_9 anon_9;
 typedef struct anon_11 anon_11;
 typedef struct anon_20 anon_20;
 typedef struct anon_22 anon_22;
@@ -181,37 +179,6 @@ struct anon_8 {
     long xyz2baddr; /* +0x48 */
     anon_23 testb; /* +0x50 */
     long testbaddr; /* +0x58 */
-};
-
-struct anon_16 {
-    unsigned int DIR : 1; /* bit 0, byte +0x0 */
-    unsigned int p0 : 1; /* bit 1, byte +0x0 */
-    unsigned int MOD : 2; /* bit 2, byte +0x0 */
-    unsigned int ASP : 2; /* bit 4, byte +0x0 */
-    unsigned int TTE : 1; /* bit 6, byte +0x0 */
-    unsigned int TIE : 1; /* bit 7, byte +0x0 */
-    unsigned int STR : 1; /* bit 8, byte +0x0 */
-    unsigned int p1 : 7; /* bit 9, byte +0x0 */
-    unsigned int TAG : 16; /* bit 16, byte +0x0 */
-};
-
-struct anon_9 {
-    anon_16 chcr; /* +0x0 */
-    unsigned int p0[3]; /* +0x4 */
-    int madr; /* +0x10 */
-    unsigned int p1[3]; /* +0x14 */
-    unsigned int qwc; /* +0x20 */
-    unsigned int p2[3]; /* +0x24 */
-    _sceDmaTag* tadr; /* +0x30 */
-    unsigned int p3[3]; /* +0x34 */
-    int as0; /* +0x40 */
-    unsigned int p4[3]; /* +0x44 */
-    int as1; /* +0x50 */
-    unsigned int p5[3]; /* +0x54 */
-    unsigned int p6[4]; /* +0x60 */
-    unsigned int p7[4]; /* +0x70 */
-    int sadr; /* +0x80 */
-    unsigned int p8[3]; /* +0x84 */
 };
 
 struct anon_11 {

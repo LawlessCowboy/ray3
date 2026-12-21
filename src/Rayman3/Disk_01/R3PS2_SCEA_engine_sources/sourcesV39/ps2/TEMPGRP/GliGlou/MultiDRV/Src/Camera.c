@@ -10,20 +10,9 @@
 #include "r3/MTH.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct J_ParticleSprite_ J_ParticleSprite_;
 typedef struct stRECT stRECT;
 typedef struct stPOINT stPOINT;
-typedef struct GLI_tdstAligned2DVector_ GLI_tdstAligned2DVector_;
 typedef struct GLD_tdstDeviceAttributes_ GLD_tdstDeviceAttributes_;
-
-struct J_ParticleSprite_ {
-    float Pos[4]; /* +0x0 */
-    float Color[4]; /* +0x10 */
-    float FaceNormal[4]; /* +0x20 */
-    unsigned int Flags; /* +0x30 */
-    unsigned int bFirst; /* +0x34 */
-    unsigned int Pad[2]; /* +0x38 */
-};
 
 struct stRECT {
     int left; /* +0x0 */
@@ -35,13 +24,6 @@ struct stRECT {
 struct stPOINT {
     int x; /* +0x0 */
     int y; /* +0x4 */
-};
-
-struct GLI_tdstAligned2DVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xOoZ; /* +0x8 */
-    unsigned int ulPackedColor; /* +0xc */
 };
 
 struct GLD_tdstDeviceAttributes_ {

@@ -5,8 +5,6 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 float GLI_g_NegVect[4];
 int GLD_RenderingCounter;
 int GLD_p_lRenderingCounter;

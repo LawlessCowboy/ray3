@@ -7,7 +7,6 @@
 #include "r3/HIE.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 /* SAI's private table state is referenced by the recovered wrapper below.
  * The original project supplied this through its shared SAI declarations;

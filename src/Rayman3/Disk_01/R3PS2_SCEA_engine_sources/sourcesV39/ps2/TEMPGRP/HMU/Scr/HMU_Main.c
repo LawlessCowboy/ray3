@@ -3,16 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
-
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct tdstBlockInfo_ tdstBlockInfo_;
-
-struct tdstBlockInfo_ {
-    int p_cBeginBlock; /* +0x0 */
-    int p_cEndBlock; /* +0x4 */
-    int p_cFirstFree; /* +0x8 */
-    int p_cMaxMem; /* +0xc */
-};
+#include "r3/ENG.h"
 
 unsigned char g_ucHMUModuleId = 0xFF;
 /* aggregate */ int HMU_g_stMemoryStructure;
