@@ -66917,7 +66917,7 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "lFirst$221",
       "size": 4,
-      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/Light.c",
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/Init_Gli.c",
       "status": "MATCH"
     },
     "0x0036a6fc": {
@@ -88674,6 +88674,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedu1.cxx",
       "status": "MATCH"
     },
+    "0x00230990": {
+      "address": "0x00230990",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_p_stReadAnalogJoystickMario",
+      "size": 5896,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedu1.cxx",
+      "status": "MATCH"
+    },
     "0x002320a0": {
       "address": "0x002320a0",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -96503,7 +96511,7 @@
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
       "name": "fn_vDisplayFix",
       "size": 492,
-      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/LoadLvl.c",
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/PC/DspFix.c",
       "status": "MATCH"
     },
     "0x00282da0": {
@@ -99287,7 +99295,7 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "GLI_xInitGli",
       "size": 316,
-      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/Light.c",
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/Init_Gli.c",
       "status": "MATCH"
     },
     "0x002a8a20": {

@@ -371,39 +371,5 @@ void fn_vDisplayInGameMenu2D(GLD_tdstViewportAttributes_* p_stVpt);
 void Erm_fn_ClearLastError(int);
 void Erm_fn_v_UpdateLastError(int, int, int, int, int, int, int, int);
 
-/* The target writes COP0 register 24 (mtc0 $zero, $24); C cannot express it.
- * Spelled with the R5900 alias mtbpc, MWCC schedules it like retail did. 'asm volatile'
- * also stops MWCC keeping &a_stFixViewportAttr[_ucIndex] in a saved register across
- * fn_vDisplayFix's calls: retail recomputes it (and re-masks the index) for each call. */
-inline void LVL_vClearCop0Register24(void)
-{
-    asm volatile { mtbpc zero }
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\LoadLvl.c lines 68–100 */
-/* addr: 0x00282bb0  size: 492 bytes */
-void fn_vDisplayFix(unsigned char _ucIndex)
-{
-    int bCanWrite;
-
-    LVL_vClearCop0Register24();
-    GLI_xClearViewingList();
-    if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixViewportAttr[_ucIndex], &bCanWrite))
-    {
-        Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 42, -1, 255, 255, 0);
-    }
-    GEO_fn_vComputeCameraParametersForCulling(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex], 0.0f);
-    HIE_fn_bSendSPOToFixViewport(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex], g_stEngineStructure.ulDisplayMode);
-    AGO_vDisplayGAUGES(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
-    AGO_fn_vDisplayBitmaps(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
-    if (g_InGameMenu2DActivated)
-        fn_vDisplayInGameMenu2D(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
-    GLI_xSendListToViewport(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
-    if (!GLD_bWriteToViewportFinished(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex]))
-    {
-        Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 43, -1, 255, 255, 0);
-    }
-    LVL_vClearCop0Register24();
-}
+/* fn_vDisplayFix (0x282bb0) belongs to GAM/specif/PC/DspFix.c: the retail
+ * debug gives this unit no code, only types and globals. */

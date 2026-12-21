@@ -1774,33 +1774,6 @@ tdst_EntryActions_ g_st_3DOS_EntryActions;
 int g_bAnimConstantSpeed;
 int HIE_gs_lCurrentFrame;
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c lines 56–101 */
-/* addr: 0x00282bb0  size: 492 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 56
- *   +0x0010 -> line 68
- *   +0x0018 -> line 77
- *   +0x0064 -> line 80
- *   +0x0090 -> line 82
- *   +0x00b8 -> line 84
- *   +0x00e4 -> line 86
- *   +0x0108 -> line 87
- *   +0x012c -> line 90
- *   +0x0138 -> line 91
- *   +0x015c -> line 95
- *   +0x0180 -> line 97
- *   +0x01ac -> line 98
- *   +0x01d8 -> line 100
- *   +0x01dc -> line 101
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-void fn_vDisplayFix(unsigned char _ucVPIndex)
-{
-    int bEnabledWrite;
-    /* TODO: decompile from asm/... */
-}
-
 int CD_OpenFile(char* szName);
 int CD_Read(int FileHandle, char* Buffer, int Size);
 void CD_Close(int fh);

@@ -248,7 +248,6 @@ extern int GLI_BIG_GLOBALS_p_stActiveFog;
 extern int GLI_BIG_GLOBALS_xFogIsOn;
 extern int GLI_BIG_GLOBALS_xGlobalAlpha;
 extern float g_xVideoFrameDurationInSeconds;
-extern int GLI_gsIsInit;
 extern tdstGliCaps_ GLI_g_stCaps;
 
 void GLI_xCreateMaterial(void** hMaterial);
@@ -263,7 +262,6 @@ void GLI_vSetModifierIntensity(int lMul, int lAdd);
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
-void GLI_xInitGli(void);
 float GLI_fn_xFogGetBlendFar(GLI_tdstLight_* p_stLight);
 float GLI_fn_xFogGetBlendNear(GLI_tdstLight_* p_stLight);
 float GLI_fn_xFogGetInfinite(GLI_tdstLight_* p_stLight);
@@ -582,34 +580,3 @@ float GLI_fn_xFogGetBlendFar(GLI_tdstLight_* p_stLight)
     return *(float*)((unsigned char*)p_stLight + 0x108);
 }
 
-void GLI_xInitGli(void)
-{
-    static int lFirst = 1;
-    if (lFirst)
-    {
-        lFirst = 0;
-        gs_aDEFTableOfTextureMemoryChannels = (int)malloc(0x640);
-        memset(gs_aDEFTableOfTextureMemoryChannels, 0, 0x640);
-        gs_aDEFTableOfTextureAlreadyRead = (int)malloc(0x640);
-        memset(gs_aDEFTableOfTextureAlreadyRead, 0, 0x640);
-        GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint = (int)HMU_fn_p_vMalloc(0x13890, 1);
-        GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint = (int)(((unsigned int)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint + 15) & 0xFFFFFFF0);
-        GLI_BIG_GLOBALS_GLI_aDEF_stEnvUV = (int)HMU_fn_p_vMalloc(0x9C40, 1);
-        GLI_BIG_GLOBALS_p_stActiveFog = 0;
-        GLI_BIG_GLOBALS_xFogIsOn = 0;
-        GLI_BIG_GLOBALS_xGlobalAlpha = 0;
-        GLI_xCreateMaterial(&gs_hDefaultMaterial);
-        GLI_vIniTextRead();
-        GLI_vCreateObjectsReference();
-        GLI_vInitWaterplaneModule();
-        GLI_vInitLensFlare();
-        GLI_xInitMatrixStack();
-        GLI_fn_vInitMenuBackground();
-    }
-    GLI_g_stCaps.fRefreshRate = 0.0f;
-    GLI_DRV_xInitDriver(NULL, 1, 0x280, 0x1C0, 0x20);
-    GLI_g_stCaps.fRefreshRate = 60.0f;
-    g_xVideoFrameDurationInSeconds = 1.0f / GLI_g_stCaps.fRefreshRate;
-    GLI_vSetModifierIntensity(100, 0);
-    GLI_gsIsInit = 1;
-}
