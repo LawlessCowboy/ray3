@@ -1167,18 +1167,9 @@ int VAC_Acquire(void* hContainer, float (*pMatrix)[4][4], GLI_tdstMaterial_* pMa
     pContainer->SetMatrix(pMatrix);
     pContainer->m_AnimatedTextureToUse = GLI_g_AnimatedTextureToUse;
     pContainer->m_pMat = pMat;
-    {
-        char* pc = (char*)pContainer + 4;
-        VAC_g_CurrentpV = ((int*)pc)[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
-    }
-    {
-        char* pc = (char*)pContainer + 0xc;
-        VAC_g_CurrentpC = ((int*)pc)[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
-    }
-    {
-        char* pc = (char*)pContainer + 0x14;
-        VAC_g_CurrentpT = ((int*)pc)[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
-    }
+    VAC_g_CurrentpV = pContainer->m_pV[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
+    VAC_g_CurrentpC = pContainer->m_pC[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
+    VAC_g_CurrentpT = pContainer->m_pT[pContainer->m_CurrentFrameIndex] + pContainer->m_CurrentIndex * 16;
     nbSpritesLeft = (pContainer->m_TotalNbVertices - pContainer->m_CurrentIndex) / 6;
     VAC_g_NbSpritesLefts = nbSpritesLeft;
     if (nbSpritesLeft < 0) {
@@ -1227,7 +1218,7 @@ int C_LoadingScreen::LoadTexture(char* TextureFileName, unsigned int** ppTexture
     CD_Read(hFile, (char*)*ppTextureData, (int)SizeOfFile);
     PS2glGenTextures(1, pTextureName);
     pHeader = (S_TXR_Header_*)*ppTextureData;
-    pData = (unsigned char*)pHeader + 0x10;
+    pData = (unsigned char*)(pHeader + 1);
     PS2glBindTexture(0xDE1, *pTextureName);
     g_PS2glContext.eTexUserMaintainMode = 2;
     g_PS2glContext.eTexConvMode = 3;

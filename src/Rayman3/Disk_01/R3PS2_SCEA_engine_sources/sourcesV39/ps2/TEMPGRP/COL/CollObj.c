@@ -307,7 +307,7 @@ MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(COL_tdstParallelBox_* _p_stP
 
 MTH3D_tdstVector_* COL_fn_pGetMaxPointOfParallelBox(COL_tdstParallelBox_* _p_stParallelBox)
 {
-    return (MTH3D_tdstVector_*)((unsigned char*)_p_stParallelBox + 0x10);
+    return (MTH3D_tdstVector_*)&_p_stParallelBox->stMaxPoint;
 }
 
 void COL_fn_vGetInfoFromGeometricSphere(MTH3D_tdstVector_* _p_stSphereCenter, float* _p_xSphereRadius, COL_tdstCollideObject_* _hBoundingVolume)

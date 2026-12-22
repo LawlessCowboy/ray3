@@ -27,6 +27,13 @@ struct stDevice {
     short (*m_pfnRead)(stDevice*); /* +0x10 */
 };
 
+typedef struct IPT_tdstJoystickState_ IPT_tdstJoystickState_;
+struct IPT_tdstJoystickState_ {
+    short sStatus;
+    short sDirections;
+    unsigned int ulButtons;
+};
+
 struct IPT_tdstDevice_ {
     unsigned char ucValideAndActiveDevice; /* +0x0 */
     stDevice* hDeviceHandle; /* +0x4 */
@@ -176,7 +183,7 @@ unsigned char IPT_fn_bAButtonPadJustPressed(void)
             hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
             do
             {
-                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
+                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
                     !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                 {
                     return 1;

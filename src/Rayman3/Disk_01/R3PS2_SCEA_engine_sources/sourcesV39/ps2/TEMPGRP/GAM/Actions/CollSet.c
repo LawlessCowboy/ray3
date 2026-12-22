@@ -365,9 +365,7 @@ unsigned char fn_ucCollSetGetColliderType(tdstCollSet_* _hCollSet)
 
 HIE_tdstSuperObject_* fn_stCollSetGetColliderActor(tdstCollSet_* _hCollSet, short _wIndex)
 {
-    /* Matching idiom: see fn_xCollSetGetColliderReal (char* base plus a dead
-       scaled-index assignment).  Not original source, needs cleanup. */
-    int index = _wIndex; int iIndex; char *pc = (char*)_hCollSet; pc = pc + 0x44; return (index >= 0 && index < 2) ? *(HIE_tdstSuperObject_**)((char*)pc + (iIndex = index * 4)) : NULL;
+    return ((_wIndex >= 0) && (_wIndex < 2)) ? (HIE_tdstSuperObject_*)_hCollSet->stColliderInfo.a_stColliderActors[_wIndex] : NULL;
 }
 
 MTH3D_tdstVector_ fn_stCollSetGetColliderVector(tdstCollSet_* _hCollSet, short _wIndex)
@@ -379,17 +377,7 @@ MTH3D_tdstVector_ fn_stCollSetGetColliderVector(tdstCollSet_* _hCollSet, short _
 
 float fn_xCollSetGetColliderReal(tdstCollSet_* _hCollSet, short _wIndex)
 {
-    /* Matching idiom: a char* base plus a dead scaled-index assignment keeps
-       the retail's unfolded address (base addiu + index shift) with the whole
-       index chain in one register.  Not original source, needs cleanup. */
-    /* Permuter-found (verified): the constant bound in a local and the masked
-       index assignment change only the temporary numbering.  Not original source. */
-    int new_var;
-    int index = _wIndex; int iIndex; char *pc = (char*)_hCollSet;
-    int new_var2;
-    pc = pc + 0x64;
-    new_var = 2;
-    return (index >= 0 && index < new_var) ? *(float*)((char*)pc + (iIndex = (new_var2 = (index & 0xFFFFFFFF) * 4))) : 0.0f;
+    return ((_wIndex >= 0) && (_wIndex < 2)) ? _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] : 0.0f;
 }
 
 void fn_vCollSetSetColliderPriority(tdstCollSet_* _hCollSet, unsigned char _ucPri)
@@ -410,18 +398,14 @@ void fn_vCollSetSetColliderVector(tdstCollSet_* _hCollSet, short _wIndex, MTH3D_
 
 void fn_vCollSetSetColliderActor(tdstCollSet_* _hCollSet, short _wIndex, HIE_tdstSuperObject_* _hActor)
 {
-    /* Matching idiom: the scaled index computed inside the condition (comma expression) and a char*
-       byte offset reproduce retail's unfolded store and delay-slot sll. Not original source and needs cleaning up. */
-    int o; if (_wIndex >= 0 && (o = _wIndex * 4, _wIndex < 2))
-        *(int*)((char*)&_hCollSet->stColliderInfo.a_stColliderActors[0] + o) = (int)_hActor;
+    if ((_wIndex >= 0) && (_wIndex < 2))
+        _hCollSet->stColliderInfo.a_stColliderActors[_wIndex] = (int)_hActor;
 }
 
 void fn_vCollSetSetColliderReal(tdstCollSet_* _hCollSet, short _wIndex, float _xReal)
 {
-    /* Matching idiom: the scaled index computed inside the condition (comma expression) and a char*
-       byte offset reproduce retail's unfolded store and delay-slot sll. Not original source and needs cleaning up. */
-    int o; if (_wIndex >= 0 && (o = _wIndex * 4, _wIndex < 2))
-        *(float*)((char*)&_hCollSet->stColliderInfo.a_xColliderReals[0] + o) = _xReal;
+    if ((_wIndex >= 0) && (_wIndex < 2))
+        _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] = _xReal;
 }
 
 tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdstSuperObject_* hSuperObj)

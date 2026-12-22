@@ -417,7 +417,7 @@ inline HIE_tdstSuperObject_* MEC_fn_hFA(HIE_tdstSuperObject_* h)
 
 int MEC_fn_bGroundNormal(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stNormal)
 {
-    return p_stNormal->xZ >= *(float*)((char*)p_stDynamic + 0x18);
+    return p_stNormal->xZ >= p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope;
 }
 
 int MEC_fn_bCeilObstacle(DNM_stDynamics* p_stDynamic, DNM_stMecObstacle* p_stObstacle)
@@ -965,14 +965,14 @@ void MEC_fn_vTranslateMatrixOn(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p
 
 void MEC_fn_vTranslateMatrixOff(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stMatrixTranslation)
 {
-    MAT_fn_vTranslate((MAT_tdstTransformation_*)((unsigned char*)p_stDynamic + 0xE0), p_stMatrixTranslation);
+    MAT_fn_vTranslate(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, p_stMatrixTranslation);
 }
 
 void MEC_fn_vAdjustScaleVector(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVector)
 {
-    p_stVector->xX *= *(float*)((char*)p_stDynamic + 0x48);
-    p_stVector->xY *= *(float*)((char*)p_stDynamic + 0x4C);
-    p_stVector->xZ *= *(float*)((char*)p_stDynamic + 0x50);
+    p_stVector->xX *= p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale.xX;
+    p_stVector->xY *= p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale.xY;
+    p_stVector->xZ *= p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale.xZ;
 }
 
 inline unsigned char MEC_fn_bIsNullVector(MTH3D_tdstVector_* p_stVector)
@@ -1334,7 +1334,7 @@ HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(HIE_tdstSuperObject_* hSupObj)
 
 void MEC_fn_vSetInitialFrameTranslation(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVector)
 {
-    MAT_fn_vTranslate((MAT_tdstTransformation_*)((unsigned char*)p_stDynamic + 0xE0), p_stVector);
+    MAT_fn_vTranslate(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, p_stVector);
 }
 
 void MEC_fn_vComputeStream(MTH3D_tdstVector_* p_stStream, DNM_stDynamics* p_stDynamic, float xDT, unsigned char bSlide)

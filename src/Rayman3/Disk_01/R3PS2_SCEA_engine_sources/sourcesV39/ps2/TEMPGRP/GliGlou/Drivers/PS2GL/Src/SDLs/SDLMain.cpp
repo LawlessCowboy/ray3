@@ -1378,8 +1378,8 @@ void C_Sdl::Preprocess(void)
                         while (*pFogColorSearcher != 0x563412)
                             pFogColorSearcher--;
                         pFogRef->m_pDestFogColor = (int)pFogColorSearcher;
-                        pFogRef->m_pDestFogStart = (int)((char*)ppP[0] + 0x78);
-                        pFogRef->m_pDestFogEnd = (int)((char*)ppP[0] + 0x7C);
+                        pFogRef->m_pDestFogStart = (int)&ppP[0]->fFogLinearStart;
+                        pFogRef->m_pDestFogEnd = (int)&ppP[0]->fFogLinearEnd;
                     }
                     refindex++;
                     MustLoop = 1;
@@ -1415,8 +1415,8 @@ void C_Sdl::Preprocess(void)
                         while (*pFogColorSearcher != 0x563412)
                             pFogColorSearcher--;
                         pFogRef->m_pDestFogColor = (int)pFogColorSearcher;
-                        pFogRef->m_pDestFogStart = (int)((char*)ppP[0] + 0x78);
-                        pFogRef->m_pDestFogEnd = (int)((char*)ppP[0] + 0x7C);
+                        pFogRef->m_pDestFogStart = (int)&ppP[0]->fFogLinearStart;
+                        pFogRef->m_pDestFogEnd = (int)&ppP[0]->fFogLinearEnd;
                     }
                     refindex++;
                     MustLoop = 1;

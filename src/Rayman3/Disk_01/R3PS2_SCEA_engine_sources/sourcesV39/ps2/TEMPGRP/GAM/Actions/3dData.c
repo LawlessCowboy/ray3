@@ -853,7 +853,7 @@ void fn_vStopSubAnimationAtEnd(HIE_tdstSuperObject_* _hCharacter, unsigned int u
 
 int fn_bSubAnimRunning(HIE_tdstSuperObject_* _hCharacter)
 {
-    return *(int*)((char*)_hCharacter->hLinkedObject.p_stCharacter->h_3dData + 0x1bc) > 0;
+    return _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.lNumberOfElementsDyn > 0;
 }
 
 int fn_bTestSubAnimNearEnd(HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim)

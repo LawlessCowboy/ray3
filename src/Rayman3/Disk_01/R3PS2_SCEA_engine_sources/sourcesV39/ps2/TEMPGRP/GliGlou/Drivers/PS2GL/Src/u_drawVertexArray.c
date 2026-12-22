@@ -696,7 +696,7 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
         return;
     Mask = 0xf;
     GLI_vClearCop0Register24();
-    pIndices = (short*)((char*)p_stEIT->d_stListOfFacesAdjacent + 4);
+    pIndices = &p_stEIT->d_stListOfFacesAdjacent->a3_xIndex[2];
     pInstanceNormals = (unsigned int*)((unsigned int)pInstanceNormals | 0x20000000);
     if (*pVBLWait == 0)
     {

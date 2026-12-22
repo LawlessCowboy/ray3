@@ -755,7 +755,7 @@ void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdstSuperObject_* h_SupObject)
     HIE_tdstSuperObject_* h_Character = h_SupObject->hLinkedObject.p_stSuperObject;
     HIE_fn_vChangeFather(h_SupObject,
                          (HIE_tdstSuperObject_*)gp_stDynamicWorld,
-                         *(unsigned char*)((char*)h_Character->hLinkedObject.p_stSuperObject + 0x28));
+                         (unsigned char)h_Character->hLinkedObject.p_stSuperObject->lLastComputeFrame);
 }
 
 void fn_vDestructAllFatherSonLinks(void)

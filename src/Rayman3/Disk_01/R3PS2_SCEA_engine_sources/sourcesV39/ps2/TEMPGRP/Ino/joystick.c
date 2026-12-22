@@ -21,6 +21,13 @@ struct stDevice {
     short (*m_pfnRead)(stDevice*); /* +0x10 */
 };
 
+typedef struct IPT_tdstJoystickState_ IPT_tdstJoystickState_;
+struct IPT_tdstJoystickState_ {
+    short sStatus;
+    short sDirections;
+    unsigned int ulButtons;
+};
+
 extern unsigned char INO_gs_ucINOInitOK;
 extern int INO_gs_a_tdhDevice[2];
 extern short INOPS2_fn_wInit(void);
@@ -32,5 +39,5 @@ unsigned int INO_fn_ulJoyPreviousButtons(stDevice* _hDev);
 
 unsigned int INO_fn_ulJoyPreviousButtons(stDevice* _hDev)
 {
-    return *(unsigned int*)((char*)_hDev->m_p_stLastState + 4);
+    return ((IPT_tdstJoystickState_*)_hDev->m_p_stLastState)->ulButtons;
 }

@@ -1210,7 +1210,7 @@ void GLI_v_CalculateVectorsFor3DRainVU0(MAT_tdstTransformation_* pInvertedCam, f
     V1[0] = 0.0f;
     V1[1] = 0.0f;
     V1[2] = -1.0f;
-    pMat = (float*)((char*)pInvertedCam + 0x10);
+    pMat = (float*)&pInvertedCam->stTransformMatrix;
     V1[3] = 0.0f;
     pX = GLI_g_stXVecta;
     pV1 = V1;
@@ -1335,7 +1335,7 @@ void GLI_vDisplaySerialParticleRain(GLD_tdstViewportAttributes_* param0, AGO2_Ra
         {
             if (pParticleArray->Flags == 0)
             {
-                unsigned char* pPrefetch = (unsigned char*)pParticleArray + 0x60;
+                unsigned char* pPrefetch = (unsigned char*)(pParticleArray + 2);
                 float* pColor;
                 float* pPos;
                 asm { pref 0x0, 0x0(pPrefetch) }
@@ -1542,7 +1542,7 @@ void GLI_vDisplaySerialFlow(GLD_tdstViewportAttributes_* param0, AGO2_FlowPartic
         {
             if (pParticleArray->Flags == 0)
             {
-                pPrefetch = (unsigned char*)pParticleArray + 0x80;
+                pPrefetch = (unsigned char*)(pParticleArray + 2);
                 asm {
                     pref 0x0, 0x0(pPrefetch)
                 }
@@ -1652,7 +1652,7 @@ void GLI_vDisplaySerialFlowBlured(GLD_tdstViewportAttributes_* param0, AGO2_Flow
         {
             if (pParticleArray->Flags == 0)
             {
-                pPrefetch = (unsigned char*)pParticleArray + 0x80;
+                pPrefetch = (unsigned char*)(pParticleArray + 2);
                 asm {
                     pref 0x0, 0x0(pPrefetch)
                 }
@@ -1753,7 +1753,7 @@ void GLI_vDisplaySerialLeaves(GLD_tdstViewportAttributes_* pViewport, AGO2_Leave
         {
             if (pParticleArray->Flags == 0)
             {
-                pPrefetch = (unsigned char*)pParticleArray + 0x120;
+                pPrefetch = (unsigned char*)(pParticleArray + 2);
                 asm {
                     pref 0x0, 0x0(pPrefetch)
                 }
@@ -1882,7 +1882,7 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
         if (pParticleArray->Flags == 0)
         {
             unsigned char* pPrefetch;
-            pPrefetch = (unsigned char*)pParticleArray + 0xA0;
+            pPrefetch = (unsigned char*)(pParticleArray + 2);
             asm {
                 pref 0x0, 0x0(pPrefetch)
             }
@@ -1959,7 +1959,7 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
         if (_pParticleArray_->Flags == 0)
         {
             unsigned char* pPrefetch;
-            pPrefetch = (unsigned char*)_pParticleArray_ + 0xA0;
+            pPrefetch = (unsigned char*)(_pParticleArray_ + 2);
             asm {
                 pref 0x0, 0x0(pPrefetch)
             }

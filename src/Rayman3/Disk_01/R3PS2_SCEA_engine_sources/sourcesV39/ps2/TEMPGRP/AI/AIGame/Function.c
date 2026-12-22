@@ -5250,7 +5250,7 @@ tdstNodeInterpret_* fn_p_stFFBFunctions(HIE_tdstSuperObject_* p_SuperObjPerso, t
 tdstNodeInterpret_* fn_p_stScreenFunctions(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
-    eFuncId = *(tdeFuncId_ *)((char *)p_stTree - 8);
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
     switch (eFuncId)
     {
         case 0x1b4:
@@ -5263,7 +5263,7 @@ tdstNodeInterpret_* fn_p_stScreenFunctions(HIE_tdstSuperObject_* p_SuperObjPerso
 tdstNodeInterpret_* fn_p_stMCFunc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
-    eFuncId = *(tdeFuncId_ *)((char *)p_stTree - 8);
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
     switch (eFuncId)
     {
         case 0x1b5:
@@ -5315,28 +5315,28 @@ tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(HIE_tdstSuperObject_* p_Supe
 tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
 tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
 tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
 tdstNodeInterpret_* fn_p_st_SFX_IsWaterCirclesPossible(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -5349,13 +5349,13 @@ tdstNodeInterpret_* fn_p_st_FormatMC(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
 {
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
 tdstNodeInterpret_* fn_p_st_GetPadInversions(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    tdeFuncId_ eFuncId = *(tdeFuncId_ *)((char *)p_stTree - 8);
+    tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     switch (eFuncId)
     {
@@ -5377,6 +5377,6 @@ tdstNodeInterpret_* fn_p_st_AGO_GetHandle(HIE_tdstSuperObject_* p_SuperObjPerso,
     int iHandle;
     iHandle = AGO3_dwGetLastHandle();
     *(int *)p_stValue = iHandle;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }

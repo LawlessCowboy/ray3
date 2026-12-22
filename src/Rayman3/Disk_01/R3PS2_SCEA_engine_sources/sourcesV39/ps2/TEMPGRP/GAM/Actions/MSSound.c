@@ -830,30 +830,30 @@ void fn_vMSSoundCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_*
 
 int fn_xMSSoundGetSaturationDistance(tdstMSSound_* h_MSSound)
 {
-    return *(int*)((unsigned char*)h_MSSound + 0x0);
+    return h_MSSound->stRollOff.rDistSatur;
 }
 
 void fn_vMSSoundSetSaturationDistance(tdstMSSound_* h_MSSound, int _xSaturationDistance)
 {
-    *(int*)((unsigned char*)h_MSSound + 0x0) = _xSaturationDistance;
+    h_MSSound->stRollOff.rDistSatur = _xSaturationDistance;
 }
 
 int fn_xMSSoundGetBackGroundDistance(tdstMSSound_* h_MSSound)
 {
-    return *(int*)((unsigned char*)h_MSSound + 0x4);
+    return h_MSSound->stRollOff.rDistBackGround;
 }
 
 void fn_vMSSoundSetBackGroundDistance(tdstMSSound_* h_MSSound, int _xBackGroundDistance)
 {
-    *(int*)((unsigned char*)h_MSSound + 0x4) = _xBackGroundDistance;
+    h_MSSound->stRollOff.rDistBackGround = _xBackGroundDistance;
 }
 
 HIE_tdstSuperObject_* fn_hMSSoundGetMechaCharacter(tdstMSSound_* h_MSSound)
 {
-    return *(HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC);
+    return h_MSSound->hMechaCharacter;
 }
 
 void fn_vMSSoundSetMechaCharacter(tdstMSSound_* h_MSSound, HIE_tdstSuperObject_* _hMechaCharacter)
 {
-    *(HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC) = _hMechaCharacter;
+    h_MSSound->hMechaCharacter = _hMechaCharacter;
 }

@@ -47,6 +47,6 @@ short INO_fn_wIsJoystickConnected(stDevice* _hDev)
 short INO_fn_wIsJoystickConnectedFast(stDevice* _hDev)
 {
     if (*(unsigned short *)_hDev == 0x10)
-        return INOPS2_fn_wJoyCheckConnectionFast(*(short *)((unsigned char *)_hDev + 2));
+        return INOPS2_fn_wJoyCheckConnectionFast(_hDev->m_wPort);
     return -1;
 }

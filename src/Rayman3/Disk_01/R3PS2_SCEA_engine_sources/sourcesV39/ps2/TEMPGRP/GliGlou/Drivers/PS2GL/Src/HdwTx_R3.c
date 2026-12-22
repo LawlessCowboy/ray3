@@ -2108,7 +2108,7 @@ int GLI_iLoadTexture(GLI_tdstTexture_* p_stTexture, void* pWhereDoIPutTheData, i
     param0 = p_stTexture->p_stSpecParam;
     p_stTexture->bIsAvailable = 1;
     g_LevelTextureLoaded++;
-    GLI_g_CurrentTextureBuffer = GLI_g_CurrentTexture = (int)((char*)pHeader + 0x10);
+    GLI_g_CurrentTextureBuffer = GLI_g_CurrentTexture = (int)(pHeader + 1);
     {
         unsigned int Flag = pHeader->Flags & 0xF;
         if (Flag == 1)

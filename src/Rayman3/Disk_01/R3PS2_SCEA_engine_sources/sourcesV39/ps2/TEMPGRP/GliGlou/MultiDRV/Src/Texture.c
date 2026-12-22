@@ -22,7 +22,7 @@ int TEX_fn_lGetTextureRealHeight(GLI_tdstTexture_* p_stTexture);
 /* addr: 0x002ab360  size: 16 bytes */
 void TEX_vSetTextureQualityLevel(GLI_tdstTexture_* p_stTexture, char ucTextQuality)
 {
-    *(int *)((char *)p_stTexture + 4) = ucTextQuality;
+    p_stTexture->lTextureQuality = ucTextQuality;
 }
 
 int TEX_fn_lGetTextureRealHeight(GLI_tdstTexture_* p_stTexture)

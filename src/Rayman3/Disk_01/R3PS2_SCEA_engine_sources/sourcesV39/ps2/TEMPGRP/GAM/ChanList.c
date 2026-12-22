@@ -194,7 +194,6 @@ void fn_vFreeCSOList(tdstAChannel_** p_hChannelArray)
 
 void fn_vTakeControlOfChannel(tdstEngineObject_* _hActor, unsigned short _uwChannel, unsigned char _bControlled)
 {
-    char* new_var;
     unsigned int ulI;
     tdstAChannel_* p_stChannel;
     tdst3dData_* hCurrent3dData;
@@ -202,11 +201,10 @@ void fn_vTakeControlOfChannel(tdstEngineObject_* _hActor, unsigned short _uwChan
     unsigned int ulOffset;
 
     hCurrent3dData = _hActor->h_3dData;
-    p_stChannel = *(tdstAChannel_**)((char*)hCurrent3dData + 0xa8);
+    p_stChannel = hCurrent3dData->hArrayOfChannels;
     if (p_stChannel != NULL)
     {
-        new_var = (char*)hCurrent3dData + 0xac;
-        ulNumberOfChannels = *(unsigned int*)new_var;
+        ulNumberOfChannels = hCurrent3dData->ulNumberOfChannels;
         if (_uwChannel != 0xffff)
         {
             /* Not original source, needs cleaning up: the offset assignment inside
@@ -227,7 +225,6 @@ void fn_vTakeControlOfLipChannel(tdstEngineObject_* _hActor, unsigned short _uwC
 {
     static tdstAChannel_* p_stLastControlledChannel = NULL;
     tdstAChannel_* p_stChannel;
-    unsigned int iIndex;
 
     if (_hActor == NULL && _uwChannel == 0)
     {
@@ -242,12 +239,8 @@ void fn_vTakeControlOfLipChannel(tdstEngineObject_* _hActor, unsigned short _uwC
             {
                 p_stLastControlledChannel->bLipsChannel = 0;
             }
-            /* Not original source, needs cleaning up: the split index keeps the
-             * bLipsChannel offset unfolded and shared with the channel pointer. */
-            iIndex = _uwChannel;
-            iIndex *= sizeof(tdstAChannel_);
-            *((unsigned char*)&p_stChannel->bLipsChannel + iIndex) = 1;
-            p_stLastControlledChannel = (tdstAChannel_*)((char*)p_stChannel + iIndex);
+            p_stChannel[_uwChannel].bLipsChannel = 1;
+            p_stLastControlledChannel = &p_stChannel[_uwChannel];
         }
     }
 }
@@ -255,14 +248,11 @@ void fn_vTakeControlOfLipChannel(tdstEngineObject_* _hActor, unsigned short _uwC
 void fn_vLooseControlOfLipChannel(tdstEngineObject_* _hActor, unsigned short _uwChannel)
 {
     tdstAChannel_* p_stChannel;
-    int iIndex;
 
     p_stChannel = _hActor->h_3dData->hArrayOfChannels;
     if (p_stChannel != NULL)
     {
-        /* Not original source, needs cleaning up: the scaled-index assignment
-         * keeps the bLipsChannel offset unfolded, as retail does. */
-        *((unsigned char*)&p_stChannel->bLipsChannel + (iIndex = _uwChannel * sizeof(tdstAChannel_))) = 0;
+        p_stChannel[_uwChannel].bLipsChannel = 0;
     }
 }
 

@@ -67,24 +67,9 @@ extern size_t strlen(const char*);
 /* addr: 0x001fa4d0  size: 104 bytes */
 void fn_vSetActionParamxValue(unsigned char ucN, HIE_tdstSuperObject_* p_SuperObjPerso, float xValue)
 {
-    unsigned char* p;
-    unsigned char* base;
-    unsigned char* array;
-    unsigned int stride;
-
-    p = *(unsigned char**)((char*)p_SuperObjPerso + 4);
-    p = *(unsigned char**)(p + 0xc);
-    p = *(unsigned char**)p;
-    if (*(unsigned char*)(p + 0x10) != 0)
-        p = *(unsigned char**)(p + 4);
-    else
-        p = *(unsigned char**)(p + 8);
-    base = *(unsigned char**)(p + 0x10);
-    stride = (unsigned int)*(unsigned char*)(base + 6);
-    array = *(unsigned char**)base;
-    ucN &= 0xff;
-    p = array + stride * 104 + (unsigned int)ucN * 12;
-    *(float*)p = xValue;
+    tdstActionTable_* p_stActionTable;
+    p_stActionTable = (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel ? p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence : p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex)->p_stActionTable;
+    p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].xValue = xValue;
 }
 
 inline int MTH_M_xRealToLong(float xValue)

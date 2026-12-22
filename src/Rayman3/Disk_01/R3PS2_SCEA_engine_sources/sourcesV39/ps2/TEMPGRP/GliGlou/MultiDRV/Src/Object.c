@@ -304,7 +304,7 @@ void GLI_xSendObjectToViewportWithLights(GLD_tdstViewportAttributes_* p_stVpt, G
     {
         stPrevMatrix = *g_p_stCurrentMatrix;
         GEO_vTurnLookAt(p_stObj, p_stVpt, NULL, g_p_stCurrentMatrix);
-        MAT_fn_vCompose(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, (MAT_tdstTransformation_*)((int)p_stSpecifAttrib3D->p_stCam + 0x10), (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix);
+        MAT_fn_vCompose(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &p_stSpecifAttrib3D->p_stCam->stMatrix, (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix);
     }
     else
     {
@@ -348,7 +348,7 @@ void GLI_xSendObjectToViewportWithLightsFlag(GLD_tdstViewportAttributes_* p_stVp
     {
         stPrevMatrix = *g_p_stCurrentMatrix;
         GEO_vTurnLookAt(p_stObj, p_stVpt, NULL, g_p_stCurrentMatrix);
-        MAT_fn_vCompose(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, (MAT_tdstTransformation_*)((int)p_stSpecifAttrib3D->p_stCam + 0x10), (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix);
+        MAT_fn_vCompose(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &p_stSpecifAttrib3D->p_stCam->stMatrix, (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix);
     }
     else
     {

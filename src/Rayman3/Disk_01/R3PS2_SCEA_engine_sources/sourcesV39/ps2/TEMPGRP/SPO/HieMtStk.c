@@ -83,7 +83,7 @@ unsigned char HIE_fn_bLoadIdentity(void)
 unsigned char HIE_fn_bInitCameraMatrixStack(GLD_tdstViewportAttributes_* _hVpt)
 {
     HIE_g_lNbMatrixInCameraStack = 0;
-    HIE_g_a_stCameraMatrixStack[0] = *(MAT_tdstTransformation_*)((unsigned char *)(*(int *)(*(int *)((unsigned char *)_hVpt + 0x68))) + 0x10);
+    HIE_g_a_stCameraMatrixStack[0] = (*(GLI_tdstCamera_**)_hVpt->p_vSpecificToXD)->stMatrix;
     HIE_g_lNbMatrixInCameraStack++;
     g_p_stCurrentInCamCoordsMatrix = (int)((unsigned char *)&HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack - 1]);
     return 1;

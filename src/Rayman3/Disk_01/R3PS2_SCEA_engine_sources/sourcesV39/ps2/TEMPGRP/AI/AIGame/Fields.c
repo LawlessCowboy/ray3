@@ -242,8 +242,8 @@ unsigned char fn_ucGetFieldShadowScaleX(HIE_tdstSuperObject_* hSuperObjPerso, td
 {
     tdstEngineObject_* p_stObject;
     p_stObject = hSuperObjPerso->hLinkedObject.p_stCharacter;
-    p_stGetSetParam->uDummy.uParam.xValue = *(float*)((char*)p_stObject->h_3dData + 0xF8);
-    *((tdeVariableType_*)((char*)p_stGetSetParam + 12)) = E_vt_Float;
+    p_stGetSetParam->uDummy.uParam.xValue = p_stObject->h_3dData->xShadowScaleX;
+    p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
@@ -252,7 +252,7 @@ unsigned char fn_ucSetFieldShadowScaleX(HIE_tdstSuperObject_* hSuperObjPerso, td
 {
     tdstEngineObject_* p_stObject;
     p_stObject = hSuperObjPerso->hLinkedObject.p_stCharacter;
-    *(float*)((char*)p_stObject->h_3dData + 0xF8) = p_stGetSetParam->uDummy.uParam.xValue;
+    p_stObject->h_3dData->xShadowScaleX = p_stGetSetParam->uDummy.uParam.xValue;
     return 1;
 }
 
@@ -261,8 +261,8 @@ unsigned char fn_ucGetFieldShadowScaleY(HIE_tdstSuperObject_* hSuperObjPerso, td
 {
     tdstEngineObject_* p_stObject;
     p_stObject = hSuperObjPerso->hLinkedObject.p_stCharacter;
-    p_stGetSetParam->uDummy.uParam.xValue = *(float*)((char*)p_stObject->h_3dData + 0xFC);
-    *((tdeVariableType_*)((char*)p_stGetSetParam + 12)) = E_vt_Float;
+    p_stGetSetParam->uDummy.uParam.xValue = p_stObject->h_3dData->xShadowScaleY;
+    p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
@@ -271,7 +271,7 @@ unsigned char fn_ucSetFieldShadowScaleY(HIE_tdstSuperObject_* hSuperObjPerso, td
 {
     tdstEngineObject_* p_stObject;
     p_stObject = hSuperObjPerso->hLinkedObject.p_stCharacter;
-    *(float*)((char*)p_stObject->h_3dData + 0xFC) = p_stGetSetParam->uDummy.uParam.xValue;
+    p_stObject->h_3dData->xShadowScaleY = p_stGetSetParam->uDummy.uParam.xValue;
     return 1;
 }
 
@@ -281,7 +281,7 @@ unsigned char fn_ucGetFieldPosition(HIE_tdstSuperObject_* hSuperObjPerso, tdstGe
     ((int*)p_stGetSetParam)[0] = ((int*)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3)[0];
     ((int*)p_stGetSetParam)[1] = ((int*)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3)[1];
     ((int*)p_stGetSetParam)[2] = ((int*)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3)[2];
-    *(tdeVariableType_*)((char*)p_stGetSetParam + 12) = E_vt_Vector;
+    p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }
 
@@ -462,7 +462,7 @@ unsigned char fn_ucSetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam_* 
 unsigned char fn_ucGetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
-    *(tdeVariableType_*)((char*)p_stGetSetParam + 0xC) = E_vt_Float;
+    p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
@@ -477,7 +477,7 @@ unsigned char fn_ucSetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam_* p
 unsigned char fn_ucGetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
-    *(tdeVariableType_*)((char*)p_stGetSetParam + 0xC) = E_vt_Float;
+    p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
@@ -492,7 +492,7 @@ unsigned char fn_ucSetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam
 unsigned char fn_ucGetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed);
-    *(tdeVariableType_*)((char*)p_stGetSetParam + 0xC) = E_vt_Float;
+    p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
@@ -507,7 +507,7 @@ unsigned char fn_ucSetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam_*
 unsigned char fn_ucGetFieldPadSector(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
     *(int*)p_stGetSetParam = IPT_fn_xGetSectorForPadNumber(AI_g_ucLastMarioPadUsed);
-    *(tdeVariableType_*)((char*)p_stGetSetParam + 0xC) = E_vt_Integer;
+    p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 
@@ -521,8 +521,8 @@ unsigned char fn_ucSetFieldPadSector(void* p_stContext, tdstGetSetParam_* p_stGe
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 409–411 */
 unsigned char fn_ucGetFieldSystemDate(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
-    *(int*)((char*)p_stGetSetParam + 0x0) = 0;
-    *(tdeVariableType_*)((char*)p_stGetSetParam + 0xC) = E_vt_Integer;
+    p_stGetSetParam->uDummy.uParam.lValue = 0;
+    p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 
@@ -535,8 +535,8 @@ unsigned char fn_ucSetFieldSystemDate(void)
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Fields.c lines 430–432 */
 unsigned char fn_ucGetFieldSystemTime(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
-    *(int*)((char*)p_stGetSetParam + 0x0) = 0;
-    *(tdeVariableType_*)((char*)p_stGetSetParam + 0xC) = E_vt_Integer;
+    p_stGetSetParam->uDummy.uParam.lValue = 0;
+    p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 

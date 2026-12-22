@@ -200,14 +200,12 @@ int videoDecSetStream(anon_0* vd, int strType, int ch, int (*cb)(anon_2*, anon_3
 
 void videoDecBeginPut(anon_0* vd, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1)
 {
-    viBufBeginPut((anon_4*)((unsigned char*)vd + 0x48), ptr0, len0, ptr1, len1);
+    viBufBeginPut(&vd->vibuf, ptr0, len0, ptr1, len1);
 }
 
 void videoDecEndPut(anon_0* vd, int size)
 {
-    /* The recovered mpeg aggregate is oversized by 0x28; the target ABI
-     * passes the embedded viBuf at the debug-recorded +0x48 offset. */
-    viBufEndPut((anon_4*)((unsigned char*)vd + 0x48), size);
+    viBufEndPut(&vd->vibuf, size);
 }
 
 int videoDecDelete(anon_0* vd)
@@ -219,7 +217,7 @@ int videoDecDelete(anon_0* vd)
 
 int videoDecAbort(anon_0* vd)
 {
-    *(unsigned int*)((unsigned char*)vd + 0xa8) = 1;
+    vd->state = 1;
     return 0;
 }
 

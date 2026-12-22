@@ -324,7 +324,7 @@ tdstNodeInterpret_* fn_p_stEvalMacro(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
 tdstNodeInterpret_* fn_p_stEvalColor(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     p_stValue->uDummy.uParam.ulValue = p_stTree->uDummy.uParam.ulValue;
-    p_stTree = (tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stTree = (tdstNodeInterpret_*)((char*)p_stTree + 8); /* = p_stTree + 1; p_stTree++ schedules the return differently (here and below) */
     p_stValue->eType = E_vt_Color;
     return p_stTree;
 }

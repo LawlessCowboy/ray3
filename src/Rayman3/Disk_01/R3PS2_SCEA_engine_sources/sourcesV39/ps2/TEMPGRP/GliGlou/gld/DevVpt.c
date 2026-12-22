@@ -510,7 +510,7 @@ int GLD_bDeleteViewport(int _unused, short hVP)
     memset(pstVP, 0xCC, sizeof(GLD_stViewport));
     Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, 0xFF, 0);
     fn_vGenFree(pstVP, 0);
-    ((GLD_stViewport**)((char*)pstDev + 0x60))[(short)hDev] = NULL;
+    pstDev->pstViewports[(short)hDev] = NULL;
     g_bGLDBlockSwaping = 0;
     return 1;
 }

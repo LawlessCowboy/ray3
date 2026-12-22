@@ -4448,10 +4448,6 @@ tdstNodeInterpret_* fn_p_RegisterDesignVar(HIE_tdstSuperObject_* p_SuperObjPerso
     tdeProcedureId_ eProcedureId;
     HIE_tdstSuperObject_* hCamera;
     HIE_tdstSuperObject_* p_stResultOwnerPerso;
-    /* Unfolded member offset with the index scaled first: field address as a
-       char* plus a dead scaled-index assignment (insight: unfolded element-offset,
-       single-access case). Not original source, needs cleaning up. */
-    int iIndex;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
@@ -4467,23 +4463,23 @@ tdstNodeInterpret_* fn_p_RegisterDesignVar(HIE_tdstSuperObject_* p_SuperObjPerso
     {
     case eProc_CSHRegisterIntegerVar:
         if (iCSVarId >= 0 && iCSVarId < 5)
-            *(int *)((char *)&pCamShooter->aiExternDsgVarInt + (iIndex = iCSVarId * 4)) = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
+            pCamShooter->aiExternDsgVarInt[iCSVarId] = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
         break;
     case eProc_CSHRegisterVectorVar:
         if (iCSVarId >= 0 && iCSVarId < 5)
-            *(int *)((char *)&pCamShooter->avExternDsgVarVector + (iIndex = iCSVarId * 4)) = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
+            pCamShooter->avExternDsgVarVector[iCSVarId] = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
         break;
     case eProc_CSHRegisterPersoVar:
         if (iCSVarId >= 0 && iCSVarId < 5)
-            *(int *)((char *)&pCamShooter->apExternDsgVarPerso + (iIndex = iCSVarId * 4)) = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
+            pCamShooter->apExternDsgVarPerso[iCSVarId] = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
         break;
     case eProc_CSHRegisterBooleanVar:
         if (iCSVarId >= 0 && iCSVarId < 5)
-            *(int *)((char *)&pCamShooter->abExternDsgVarBoolean + (iIndex = iCSVarId * 4)) = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
+            pCamShooter->abExternDsgVarBoolean[iCSVarId] = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
         break;
     case eProc_CSHRegisterFloatVar:
         if (iCSVarId >= 0 && iCSVarId < 5)
-            *(int *)((char *)&pCamShooter->axExternDsgVarFloat + (iIndex = iCSVarId * 4)) = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
+            pCamShooter->axExternDsgVarFloat[iCSVarId] = param0->p_stDsgMem->p_cDsgMemBuffer + (*param0->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
         break;
     }
 
@@ -4518,10 +4514,6 @@ tdstNodeInterpret_* fn_p_AddMainActor(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     CAM_Shooter_* pcs;
     HIE_tdstSuperObject_* pMainActor;
     tdstGetSetParam_ stValue;
-    char* pc;
-    int iIndex;
-    /* Matching idiom for the unfolded member offset (char* base plus offset, dead scaled-index
-       assignment); found by scanning matched functions. Not original source and needs cleaning up. */
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     pMainActor = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
@@ -4529,8 +4521,7 @@ tdstNodeInterpret_* fn_p_AddMainActor(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
     if (fn_bIsValidObject(pMainActor) && pcs->iNumberOfMainActors < 4)
     {
-        pc = (char*)&pcs->apMainActors;
-        *(HIE_tdstSuperObject_**)(pc + (iIndex = pcs->iNumberOfMainActors * 4)) = pMainActor;
+        pcs->apMainActors[pcs->iNumberOfMainActors] = pMainActor;
         pcs->iNumberOfMainActors++;
     }
     return p_stTree;
@@ -4627,10 +4618,6 @@ tdstNodeInterpret_* fn_p_SetSkin(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNode
     int iSkinIndex;
     CAM_Shooter_* pcs;
     tdstGetSetParam_ stValue;
-    /* Unfolded member offset with the scaled index computed inside the last &&
-       operand (it lands in the bltz delay slot, as in retail). Not original
-       source, needs cleaning up. */
-    int iIndex;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     pSkin = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
@@ -4638,9 +4625,9 @@ tdstNodeInterpret_* fn_p_SetSkin(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNode
     iSkinIndex = stValue.uDummy.uParam.ulValue;
     hCineInfo = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
-    if (fn_bIsValidObject(pSkin) && iSkinIndex < pcs->iNumberOfMainActors && (iIndex = iSkinIndex * 4, iSkinIndex >= 0))
+    if (fn_bIsValidObject(pSkin) && iSkinIndex < pcs->iNumberOfMainActors && iSkinIndex >= 0)
     {
-        *(HIE_tdstSuperObject_**)((char*)&pcs->apSkins + iIndex) = pSkin;
+        pcs->apSkins[iSkinIndex] = pSkin;
     }
     return p_stTree;
 }

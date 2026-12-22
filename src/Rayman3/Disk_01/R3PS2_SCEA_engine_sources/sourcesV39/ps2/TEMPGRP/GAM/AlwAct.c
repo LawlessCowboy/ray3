@@ -120,7 +120,7 @@ unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterList(HIE_tdstSuperObjec
 /* addr: 0x0025b150  size: 8 bytes */
 HIE_tdstSuperObject_* fn_hGetCharacterInAlwaysActiveCharacterNode(tdstAlwaysActiveCharacter_* hCharNode)
 {
-    return *(HIE_tdstSuperObject_* *)((char *)hCharNode + 0xc);
+    return hCharNode->hAlwActSuperObject;
 }
 
 unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterList(HIE_tdstSuperObject_* hCharacter)

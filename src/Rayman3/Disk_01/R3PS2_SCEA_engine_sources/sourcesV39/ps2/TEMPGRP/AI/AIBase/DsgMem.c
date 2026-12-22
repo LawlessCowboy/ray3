@@ -191,7 +191,7 @@ unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucN
 unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, void* param0, tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = *(float*)pMyVarAddr;
-    *((tdeVariableType_*)((char*)p_stGetSetParam + 12)) = E_vt_Float;
+    p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
@@ -381,7 +381,7 @@ unsigned char fn_ucGetDsgVarGameMaterial(void* pMyVarAddr, void* param0, tdstGet
     GMT_tdstGameMaterial_* hGameMaterial;
     hGameMaterial = *(GMT_tdstGameMaterial_**)pMyVarAddr;
     *(GMT_tdstGameMaterial_**)p_stGetSetParam = hGameMaterial;
-    *((tdeVariableType_*)((char*)p_stGetSetParam + 12)) = E_vt_GameMaterial;
+    p_stGetSetParam->eType = E_vt_GameMaterial;
     return GMT_fn_b_ulIsValid(hGameMaterial) != 0;
 }
 

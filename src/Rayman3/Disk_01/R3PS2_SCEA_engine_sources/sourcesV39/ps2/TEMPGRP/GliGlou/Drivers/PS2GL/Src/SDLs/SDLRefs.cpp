@@ -6,6 +6,7 @@
 #include "r3/ENG.h"
 #include "r3/GEO.h"
 #include "r3/GLI.h"
+#include "r3/HIE.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _SDC_Instance_ _SDC_Instance_;
@@ -383,7 +384,7 @@ void C_SdlRef_LocalMatrix::Process(void)
 {
     float (*pDest)[4] = (float (*)[4])m_vpDestinationPointer;
     PS2_M_vCopyMatrix(OldMat, pDest);
-    if (GLI_g_SDLIsBlinking || ((*(int*)((char*)m_vpOriginPointer + 0x30) & 2) == 2))
+    if (GLI_g_SDLIsBlinking || ((((HIE_tdstSuperObject_*)m_vpOriginPointer)->ulFlags & 2) == 2))
         pDest[3][2] -= 50000.0f;
 }
 
@@ -396,18 +397,18 @@ void C_SdlRef_LocalMatrix::ProcessWithInterpol(void)
     }
     else
     {
-        InterpolateMatrixAndStoreWithThreshold((float*)m_vpDestinationPointer, (float*)(*(char**)((char*)m_vpOriginPointer + 0x24) + 0x10), &OldMat[0][0]);
-        if (GLI_g_SDLIsBlinking || ((*(int*)((char*)m_vpOriginPointer + 0x30) & 2) == 2))
+        InterpolateMatrixAndStoreWithThreshold((float*)m_vpDestinationPointer, (float*)&((HIE_tdstSuperObject_*)m_vpOriginPointer)->hGlobalMatrix->stTransformMatrix, &OldMat[0][0]);
+        if (GLI_g_SDLIsBlinking || ((((HIE_tdstSuperObject_*)m_vpOriginPointer)->ulFlags & 2) == 2))
             ((float (*)[4])m_vpDestinationPointer)[3][2] -= 50000.0f;
     }
 }
 
 void C_SdlRef_LocalMatrix::ProcessNoInterpol(void)
 {
-    char* pOrigin = (char*)m_vpOriginPointer;
+    HIE_tdstSuperObject_* pOrigin = (HIE_tdstSuperObject_*)m_vpOriginPointer;
     float (*pDest)[4] = (float (*)[4])m_vpDestinationPointer;
-    PS2_M_vCopyMatrix2((float (*)[4])(*(char**)(pOrigin + 0x24) + 0x10), pDest, OldMat);
-    if (GLI_g_SDLIsBlinking || ((*(int*)(pOrigin + 0x30) & 2) == 2))
+    PS2_M_vCopyMatrix2((float (*)[4])&pOrigin->hGlobalMatrix->stTransformMatrix, pDest, OldMat);
+    if (GLI_g_SDLIsBlinking || ((pOrigin->ulFlags & 2) == 2))
         pDest[3][2] -= 50000.0f;
 }
 
@@ -452,7 +453,7 @@ void C_SdlRef_TextureMatrix::Process(void)
     {
         float* pDest = (float*)m_vpDestinationPointer;
         float* pCamera = &GLI_g_SDL_pInterpolatedCameraMatrix[0][0];
-        float* pHalf = GLI_g_SDL_pHalfVect; float* pObject = (float*)(*(char**)((char*)m_vpOriginPointer + 0x24) + 0x10);
+        float* pHalf = GLI_g_SDL_pHalfVect; float* pObject = (float*)&((HIE_tdstSuperObject_*)m_vpOriginPointer)->hGlobalMatrix->stTransformMatrix;
         asm
         {
             lqc2 vf5, 0x0(pHalf)

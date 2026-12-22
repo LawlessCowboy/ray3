@@ -722,7 +722,7 @@ unsigned char IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdstKeyWordElement_
         {
             ulMask = IPT_g_ulPadAndJoyButtonFlag[swKeyWord - 28];
             /* See IPT_fn_bIsKeyWordValid_PadJustReleased. Not original source, needs cleaning up. */
-            ucReturn = ((unsigned char)((ulMask & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == ulMask) &&
+            ucReturn = ((unsigned char)((ulMask & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == ulMask) &&
                         !((unsigned char)((ulMask & INO_fn_ulJoyPreviousButtons(hPad)) == ulMask))) ? 1 : 0;
         }
     }
@@ -748,7 +748,7 @@ unsigned char IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdstKeyWordElement
         {
             ulMask = IPT_g_ulPadAndJoyButtonFlag[swKeyWord - 28];
             /* See IPT_fn_bIsKeyWordValid_PadJustReleased. Not original source, needs cleaning up. */
-            ucReturn = (!((unsigned char)((ulMask & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == ulMask)) &&
+            ucReturn = (!((unsigned char)((ulMask & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == ulMask)) &&
                         (unsigned char)((ulMask & INO_fn_ulJoyPreviousButtons(hPad)) == ulMask)) ? 1 : 0;
         }
     }

@@ -389,7 +389,7 @@ void fn_vUpdateCurrentActivationForCharacter(HIE_tdstSuperObject_* _hCharacter)
 
 int fn_iCmpZoneSetIndex(void* p_stZSE1, void* p_stZSE2)
 {
-    return *(unsigned short*)((char*)p_stZSE1 + 4) - *(unsigned short*)((char*)p_stZSE2 + 4);
+    return ((tdstZoneSetEncapsulation_*)p_stZSE1)->uwIndex - ((tdstZoneSetEncapsulation_*)p_stZSE2)->uwIndex;
 }
 
 int fn_bHadToCorrectActivationList(tdstCsaList_* _p_stCsaList)

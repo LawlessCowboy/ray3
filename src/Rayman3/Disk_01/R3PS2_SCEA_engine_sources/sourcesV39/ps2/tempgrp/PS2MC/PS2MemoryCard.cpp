@@ -3124,7 +3124,7 @@ void PS2MC_fn_vLoadScreenShot(char* _pFileName, char* _pBuffer)
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5459–5460 */
 void* PS2MC_fn_pGetLoadGameBuffer(void)
 {
-    return (void*)((char*)PS2MC_g_Manager + 0xA515);
+    return ((C_PS2MC_Manager*)PS2MC_g_Manager)->m_pLoadSaveBuffer;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5474–5475 */

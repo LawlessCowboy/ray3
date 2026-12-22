@@ -198,12 +198,12 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 /* addr: 0x0026e610  size: 424 bytes */
 void CAM_fn_vLoadCameraConstants(void)
 {
-    /* Matching idiom: taking the copy source through a char* base makes the
-       global address a computed (non-rematerialisable) value, so MWCC keeps it
-       in a1 and materialises it in the prologue exactly like retail.  The
+    /* Taking the copy source in a pointer local keeps the global address
+       in a1, materialised in the prologue exactly like retail (a plain
+       &CAM_g_stCameraConstants is enough; no char* offset is needed).  The
        xDynSpeed_TargetMulPerso constant is 1.0f (retail stores the same
        register as the two xCutAngleFactor values). */
-    CAM_tdstCameraConstants_ *pSrc = (CAM_tdstCameraConstants_*)((char*)&CAM_g_stCameraConstants + 0);
+    CAM_tdstCameraConstants_ *pSrc = &CAM_g_stCameraConstants;
     CAM_g_stCameraConstants.xRayCameraSphereToGo1 = 0.35f;
     CAM_g_stCameraConstants.xRayCameraSphereToGo2 = 0.35f;
     CAM_g_stCameraConstants.xRayCameraSphereToSee1 = 0.1f;

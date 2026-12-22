@@ -4397,7 +4397,7 @@ tdstNodeInterpret_* fn_p_stScreenProc(HIE_tdstSuperObject_* p_SuperObjPerso, tds
 tdstNodeInterpret_* fn_p_stMCProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     tdeProcedureId_ eProcedureId;
-    eProcedureId = *(tdeProcedureId_*)((char*)p_stTree - 8);
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     switch (eProcedureId)
     {
         case eProc_SetSaveGameAccessType:
@@ -4414,7 +4414,7 @@ tdstNodeInterpret_* fn_p_stMCProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
 tdstNodeInterpret_* fn_p_stBulletTimeProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     tdeProcedureId_ eProcedureId;
-    eProcedureId = *(tdeProcedureId_*)((char*)p_stTree - 8);
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     switch (eProcedureId)
     {
         case eProc_SetFakeSpeedPercentage:
@@ -4432,7 +4432,7 @@ tdstNodeInterpret_* fn_p_stDemoProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstN
 {
     int stParam[4];
     tdeProcedureId_ eProcedureId;
-    eProcedureId = *(tdeProcedureId_*)((char*)p_stTree - 8);
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     if (eProcedureId != eProc_ExitFromDemo) {
         return p_stTree;
     }

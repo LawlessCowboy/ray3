@@ -81,7 +81,7 @@ tdstNodeInterpret_* fn_p_stIsTypePlaying(HIE_tdstSuperObject_* p_SuperObjPerso, 
     int s32_TypeId;
     (void)p_SuperObjPerso;
     s32_TypeId = 0;
-    eCondId = *(tdeCondId_*)((char*)p_stTree - 8);
+    eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
     switch (eCondId) {
     case 0xaf:
         s32_TypeId = g_lSoundObjectTypeMusic;

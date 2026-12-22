@@ -1150,9 +1150,9 @@ void fn_vPlayEvent(tdstEvent_* p_stEvent, int iMode, HIE_tdstSuperObject_* p_stS
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\playevts.c lines 638–639 */
 unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(HIE_tdstSuperObject_* p_stSuperObject)
 {
-    tdstEngineObject_* p_stCharacter = (tdstEngineObject_ *)p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    tdstEngineObject_* p_stCharacter = p_stSuperObject->hLinkedObject.p_stCharacter;
 
-    return *(unsigned short *)((char *)p_stCharacter + 0x102);
+    return p_stCharacter->h_3dData->uwNbEngineFrameSinceLastMechEvent;
 }
 
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\playevts.c lines 651–652 */

@@ -884,9 +884,9 @@ void PLD_fn_vLoadFix(void)
     {
         tdstBrain_* h_Brain;
         { void** ppv = &g_stFixInfo.a20_stObjects[i]; *ppv = M_READ(void*); }
-        h_Brain = ((HIE_tdstSuperObject_*)((void**)((char*)&g_stFixInfo + 4))[i])->hLinkedObject.p_stCharacter->h_Brain;
+        h_Brain = ((HIE_tdstSuperObject_*)g_stFixInfo.a20_stObjects[i])->hLinkedObject.p_stCharacter->h_Brain;
         if (h_Brain)
-            memcpy((char*)g_a_LinksOfSuperObjectInFix + i * 0x18, (char*)h_Brain + 8, 0x18);
+            memcpy((char*)g_a_LinksOfSuperObjectInFix + i * 0x18, &h_Brain->bWarnMechanicsFlag, 0x18);
     }
 
     M_READ_STRUCT(&RND_g_stRandomStructure, 183);
@@ -1200,9 +1200,9 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     {
         for (i = 0; i < g_stFixInfo.ulNbObject; i++)
         {
-            h_Brain = ((HIE_tdstSuperObject_*)((void**)((char*)&g_stFixInfo + 4))[i])->hLinkedObject.p_stCharacter->h_Brain;
+            h_Brain = ((HIE_tdstSuperObject_*)g_stFixInfo.a20_stObjects[i])->hLinkedObject.p_stCharacter->h_Brain;
             if (h_Brain)
-                memcpy((char*)h_Brain + 8, (char*)g_a_LinksOfSuperObjectInFix + i * 0x18, 0x18);
+                memcpy(&h_Brain->bWarnMechanicsFlag, (char*)g_a_LinksOfSuperObjectInFix + i * 0x18, 0x18);
         }
     }
 

@@ -168,7 +168,7 @@ void COL_vCreateElementAlignedBoxes(COL_tdstCollideObject_* hObject, short* p_hE
 void COL_vGetMinMaxPointOfIndexedAlignedBox(COL_tdstCollideObject_* hObject, short hElement, short xNumberOfAlignedBox, short* p_xMinPoint, short* p_xMaxPoint)
 {
     *p_xMinPoint = (*(COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement]->d_stListOfAlignedBoxes[xNumberOfAlignedBox].xMinPoint;
-    *p_xMaxPoint = ((short *)((char *)(*(COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement]->d_stListOfAlignedBoxes + 2))[xNumberOfAlignedBox * 4];
+    *p_xMaxPoint = ((short *)((char *)(*(COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement]->d_stListOfAlignedBoxes + 2))[xNumberOfAlignedBox * 4]; /* = d_stListOfAlignedBoxes[n].xMaxPoint, kept unfolded as retail */
 }
 
 GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedAlignedBox(COL_tdstCollideObject_* hObject, short hElement, short xNumberOfAlignedBox)
@@ -184,5 +184,5 @@ GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedAlignedBox(COL_tdstCollideOb
 
 short COL_lGetAlignedBoxNbBoxes(COL_tdstCollideObject_* hObject, short hElement)
 {
-    return *(short *)((char *)(*(COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement] + 4);
+    return (*(COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement]->xNbAlignedBoxes;
 }

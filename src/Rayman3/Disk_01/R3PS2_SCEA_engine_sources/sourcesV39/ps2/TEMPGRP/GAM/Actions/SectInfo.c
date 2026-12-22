@@ -121,7 +121,7 @@ unsigned int fn_ulSectInfoSizeOf(void)
 
 static inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation_* p_stMatrix)
 {
-    return (MTH3D_tdstVector_*)((int)p_stMatrix + 0x40);
+    return (MTH3D_tdstVector_*)((int)p_stMatrix + 0x40); /* &p_stMatrix->stTransformMatrix.stCol_3 folds into the caller's offset; retail adds 0x40 separately */
 }
 
 void MAT_fn_vGetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecI, MTH3D_tdstVector_* _p_stVecJ, MTH3D_tdstVector_* _p_stVecK);

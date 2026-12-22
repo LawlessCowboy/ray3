@@ -1323,7 +1323,7 @@ void GLI_v_CalculateInverseCamMat(MAT_tdstTransformation_* pInvertedCam, GLD_tds
 
     p_stCam = *(GLI_tdstCamera_**)_p_stViewport->p_vSpecificToXD;
     GLI_g_p_stCurrentCam = (int)p_stCam;
-    MAT_fn_vInvert(pInvertedCam, (MAT_tdstTransformation_* )((char*)p_stCam + 0x10));
+    MAT_fn_vInvert(pInvertedCam, &p_stCam->stMatrix);
 }
 
 void GLI_v_CalculateVectorsFor3DSpriteGenVU0(MAT_tdstTransformation_* pInvertedCam, J_ParticleSprite_* p, float sx, float sy)
@@ -1339,7 +1339,7 @@ void GLI_v_CalculateVectorsFor3DSpriteGenVU0(MAT_tdstTransformation_* pInvertedC
     V1[1] = 0.0f;
     V1[2] = -1.0f;
     pDirection = p->FaceNormal;
-    pMat = (float*)((char*)pInvertedCam + 0x10);
+    pMat = (float*)&pInvertedCam->stTransformMatrix;
     V1[3] = 0.0f;
     pX = GLI_g_stXVecta;
     pV1 = V1;

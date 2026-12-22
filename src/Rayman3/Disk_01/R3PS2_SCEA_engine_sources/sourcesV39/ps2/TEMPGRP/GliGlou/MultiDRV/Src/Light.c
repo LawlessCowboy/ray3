@@ -286,14 +286,14 @@ void GLI_xSetLightColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_stColor)
 {
     /* line map: */
     /*   line 687 @ +0x000 */
-    *(GEO_tdstColor_* )((unsigned char*)p_stLight + 0x90) = *(GEO_tdstColor_*)p_stColor;
+    p_stLight->stColor = *p_stColor;
 }
 
 void GLI_xGetLightColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_stColor)
 {
     /* line map: */
     /*   line 692 @ +0x000 */
-    *(GEO_tdstColor_*)p_stColor = *(GEO_tdstColor_* )((unsigned char*)p_stLight + 0x90);
+    *p_stColor = p_stLight->stColor;
 }
 
 void GLI_xSetLightMatrix(GLI_tdstLight_* p_stLight, MAT_tdstTransformation_* p_stMatrix)
@@ -345,12 +345,12 @@ void GLI_xGetLightBackgroundColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_s
 {
     /* line map: */
     /*   line 834 @ +0x000 */
-    *(GEO_tdstColor_*)p_stColor = *(GEO_tdstColor_* )((unsigned char*)p_stLight + 0x110);
+    *p_stColor = p_stLight->stBackgroundColor;
 }
 
 unsigned char GLI_ucGetObjectLighted(GLI_tdstLight_* p_stLight)
 {
-    return *(unsigned char*)((unsigned char*)p_stLight + 0xC5);
+    return p_stLight->ucObjectLighted;
 }
 
 float GLI_fn_xFogGetNear(GLI_tdstLight_* p_stLight)
@@ -375,6 +375,6 @@ float GLI_fn_xFogGetBlendNear(GLI_tdstLight_* p_stLight)
 
 float GLI_fn_xFogGetBlendFar(GLI_tdstLight_* p_stLight)
 {
-    return *(float*)((unsigned char*)p_stLight + 0x108);
+    return p_stLight->xIntensity_Min;
 }
 
