@@ -1847,6 +1847,30 @@ void GLI_vManageStuffForRasters(void)
     }
 }
 
+#if R3_VERSION == R3_EU
+/* Fraction of a frame between two counter values. The time is set again in
+ * both arms: that keeps the if/else a statement (MWCC turns it into a ?:
+ * otherwise), and only statement joins get retail's alignment nops. */
+static inline float TR_fFramePct(unsigned int ulStart, unsigned int ulEnd)
+{
+    unsigned int ulTime = TR_ulDelta(ulEnd, ulStart);
+    float fFrame;
+
+    if (YRES == 448)
+    {
+        fFrame = 60.0f;
+        ulEnd = ulTime;
+    }
+    else
+    {
+        fFrame = 50.0f;
+        ulEnd = ulTime;
+    }
+    fFrame = 294912000.0f / fFrame;
+    return (float)ulEnd / fFrame;
+}
+#endif
+
 void GLI_vEndOfAI(void)
 {
     TR_IAMeca = TR_ulGetCount();
@@ -1856,7 +1880,7 @@ void GLI_vEndOfAI(void)
     GLI_vEndNormalRecomputation();
     TR_IAMecaPlusDisp1 = TR_ulGetCount();
 #if R3_VERSION == R3_EU
-    while (TR_fPct(TR_StartFrame_Copy, TR_IAMecaPlusDisp1) < 1.0f) TR_IAMecaPlusDisp1 = TR_ulGetCount();
+    while (TR_fFramePct(TR_StartFrame_Copy, TR_IAMecaPlusDisp1) < 1.0f) TR_IAMecaPlusDisp1 = TR_ulGetCount();
 #else
     while ((float)TR_ulDelta(TR_IAMecaPlusDisp1, TR_StartFrame_Copy) / 4915200.0f < 1.0f) TR_IAMecaPlusDisp1 = TR_ulGetCount();
 #endif

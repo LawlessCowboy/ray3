@@ -35586,6 +35586,15 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Init_PS2GL.c",
       "status": "MATCH"
     },
+    "0x002a6500": {
+      "address": "0x002a6500",
+      "compiler_profile": "mwccps2-3.0.3-020716-o3",
+      "korean_address": "0x002a6200",
+      "name": "GLI_vEndOfAI",
+      "size": 504,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Init_PS2GL.c",
+      "status": "MATCH"
+    },
     "0x002a6700": {
       "address": "0x002a6700",
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
