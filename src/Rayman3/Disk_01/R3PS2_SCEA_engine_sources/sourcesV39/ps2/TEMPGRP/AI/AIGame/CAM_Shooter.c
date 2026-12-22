@@ -5209,6 +5209,43 @@ inline HIE_tdstSuperObject_* CSH_fn_hGetMainActorFromSkin(CAM_Shooter_* pcs, HIE
     return 0;
 }
 
+/* Not original source, needs cleaning up. Reads two values into a dead vector
+   copy: it emits no code, but the reads become common subexpressions and get
+   their own low-numbered float temporaries, which is retail's register order
+   in CSH_fn_vMouseViewFinder. */
+#define CSH_M_vReadPair(_xA, _xB) \
+    { MTH3D_tdstVector_ vPairA, vPairB; vPairA.xX = (_xA); vPairA.xY = (_xB); vPairB = vPairA; }
+
+inline float CSH_xSqrNorm(float _xX, float _xY, float _xZ)
+{
+    float xSquared;
+
+    asm { mula.s _xX, _xX }
+    asm { madda.s _xY, _xY }
+    asm { madd.s xSquared, _xZ, _xZ }
+    return xSquared;
+}
+
+/* Squared distance with the component locals reused for the differences (dx in
+   xBX, dy in xBY, dz in xAY), as in AGO2_xSqrDistanceReuse (AGO2.c): dz takes
+   the register of the vOrigin.xY load, as in retail. The declaration order
+   matters. The name is not recovered. */
+inline float CSH_xSqrDistanceReuse(MTH3D_tdstVector_* p_vA, MTH3D_tdstVector_* p_vB)
+{
+    float xAX, xBX, xAY, xBY, xAZ, xBZ;
+
+    xAX = p_vA->xX;
+    xBX = p_vB->xX;
+    xAY = p_vA->xY;
+    xBY = p_vB->xY;
+    xAZ = p_vA->xZ;
+    xBZ = p_vB->xZ;
+    xBX = xAX - xBX;
+    xBY = xAY - xBY;
+    xAY = xAZ - xBZ;
+    return CSH_xSqrNorm(xBX, xBY, xAY);
+}
+
 inline void CSH_fn_vMouseViewFinder(CAM_Shooter_* pcs)
 {
     CSH_tduWordVector vDir;
@@ -5256,19 +5293,25 @@ inline void CSH_fn_vMouseViewFinder(CAM_Shooter_* pcs)
             if (!pcs->bAutoAim)
             {
                 {
-                float xZ, xY, xX, xSquared;
-                xX = vOrigin.xX - g_stCollideResultPoint.v.xX; xY = vOrigin.xY - g_stCollideResultPoint.v.xY; xZ = vOrigin.xZ - g_stCollideResultPoint.v.xZ; MTH_SQR3_TO(xSquared, xX, xY, xZ); MTH_SQRT_TO(xMinDist, xSquared);
+                float xSquared;
+
+                CSH_M_vReadPair(vOrigin.xX, g_stCollideResultPoint.v.xX);
+                xSquared = CSH_xSqrDistanceReuse(&vOrigin, &g_stCollideResultPoint.v);
+                MTH_SQRT_TO(xMinDist, xSquared);
                 }
                 for (i = 0; i < pcs->iNumberOfMainActors; i++)
                 {
                     vCenter.xX = vVectorZ.v.xX + pcs->apMainActors[i]->hGlobalMatrix->stTransformMatrix.stCol_3.xX;
                     vCenter.xY = vVectorZ.v.xY + pcs->apMainActors[i]->hGlobalMatrix->stTransformMatrix.stCol_3.xY;
                     vCenter.xZ = vVectorZ.v.xZ + pcs->apMainActors[i]->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
+                    CSH_M_vReadPair(vVectorZ.v.xX, vVectorZ.v.xX);
                     if (INT_fn_bIntersectSemiAxeWithSphere(&vOrigin, &vDir.v, &vCenter, 2.0f, &bBack, &xT, &vHit, &vNormal))
                     {
-                        float xZ, xY, xX, xD, xSquared;
+                        float xD, xSquared;
 
-                        xX = vOrigin.xX - vHit.xX; xY = vOrigin.xY - vHit.xY; xZ = vOrigin.xZ - vHit.xZ; MTH_SQR3_TO(xSquared, xX, xY, xZ); MTH_SQRT_TO(xD, xSquared);
+                        CSH_M_vReadPair(vOrigin.xX, vHit.xX);
+                        xSquared = CSH_xSqrDistanceReuse(&vOrigin, &vHit);
+                        MTH_SQRT_TO(xD, xSquared);
                         if (xD < xMinDist)
                         {
                             xMinDist = xD;

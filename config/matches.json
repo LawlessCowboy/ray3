@@ -88914,6 +88914,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedu1.cxx",
       "status": "MATCH"
     },
+    "0x002358d0": {
+      "address": "0x002358d0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "name": "fn_p_st3DProc",
+      "size": 5168,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedu1.cxx",
+      "status": "MATCH"
+    },
     "0x00236d00": {
       "address": "0x00236d00",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -89687,6 +89695,14 @@
       "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
       "name": "fn_GetTheoreticalPosition_UsingRealPosition",
       "size": 664,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Shooter.c",
+      "status": "MATCH"
+    },
+    "0x00246bd0": {
+      "address": "0x00246bd0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "name": "fn_BackMode",
+      "size": 8388,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Shooter.c",
       "status": "MATCH"
     },
@@ -101592,6 +101608,14 @@
       "name": "FastPS2Copy",
       "size": 224,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawVertexArray.c",
+      "status": "MATCH"
+    },
+    "0x002bdcd0": {
+      "address": "0x002bdcd0",
+      "compiler_profile": "mwccps2-3.0.3-020716-o3",
+      "name": "GLI_vUpdateCharacterVAReal",
+      "size": 1356,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_texture.c",
       "status": "MATCH"
     },
     "0x002be220": {

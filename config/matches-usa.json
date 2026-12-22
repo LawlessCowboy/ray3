@@ -24132,6 +24132,15 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedu1.cxx",
       "status": "MATCH"
     },
+    "0x002358d0": {
+      "address": "0x002358d0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x002358d0",
+      "name": "fn_p_st3DProc",
+      "size": 5168,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedu1.cxx",
+      "status": "MATCH"
+    },
     "0x00236d00": {
       "address": "0x00236d00",
       "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
@@ -25002,6 +25011,15 @@
       "korean_address": "0x00246930",
       "name": "fn_GetTheoreticalPosition_UsingRealPosition",
       "size": 664,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Shooter.c",
+      "status": "MATCH"
+    },
+    "0x00246bd0": {
+      "address": "0x00246bd0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
+      "korean_address": "0x00246bd0",
+      "name": "fn_BackMode",
+      "size": 8388,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Shooter.c",
       "status": "MATCH"
     },
@@ -37803,12 +37821,120 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
       "status": "MATCH"
     },
+    "0x002b5e40": {
+      "address": "0x002b5e40",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": null,
+      "name": "GLIPS2_lChooseLanguage",
+      "size": 4576,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
     "0x002b7020": {
       "address": "0x002b7020",
       "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
       "korean_address": null,
       "name": "GLIPS2_vDrawLanguageScreen",
       "size": 704,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b72e0": {
+      "address": "0x002b72e0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b5e40",
+      "name": "GLI_vLoadCarton",
+      "size": 64,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b7320": {
+      "address": "0x002b7320",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b5e80",
+      "name": "GLI_vShowVignetteFromHandle",
+      "size": 1608,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b7970": {
+      "address": "0x002b7970",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b64d0",
+      "name": "ChangeClippingMode",
+      "size": 16,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b7980": {
+      "address": "0x002b7980",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b64e0",
+      "name": "AskForLevelStartWithName",
+      "size": 36,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b79b0": {
+      "address": "0x002b79b0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b6510",
+      "name": "AskForLevelStart",
+      "size": 40,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b79e0": {
+      "address": "0x002b79e0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b6540",
+      "name": "GLI_PrintDebugString",
+      "size": 8,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b79f0": {
+      "address": "0x002b79f0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b6550",
+      "name": "ClearScreenAfterInit",
+      "size": 340,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b7b50": {
+      "address": "0x002b7b50",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b66b0",
+      "name": "GLI_vSetProgressCallBack",
+      "size": 80,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b7ba0": {
+      "address": "0x002b7ba0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b6700",
+      "name": "GLI_vProgressCallBack",
+      "size": 28,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b7bc0": {
+      "address": "0x002b7bc0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b6720",
+      "name": "GLI_vShowVignette",
+      "size": 1648,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
+      "status": "MATCH"
+    },
+    "0x002b8230": {
+      "address": "0x002b8230",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x002b6d90",
+      "name": "GLI_vDisplayLogo",
+      "size": 8,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c",
       "status": "MATCH"
     },
@@ -38305,6 +38431,15 @@
       "name": "FastPS2Copy",
       "size": 224,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawVertexArray.c",
+      "status": "MATCH"
+    },
+    "0x002bf170": {
+      "address": "0x002bf170",
+      "compiler_profile": "mwccps2-3.0.3-020716-o3",
+      "korean_address": "0x002bdcd0",
+      "name": "GLI_vUpdateCharacterVAReal",
+      "size": 1356,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_texture.c",
       "status": "MATCH"
     },
     "0x002bf6c0": {

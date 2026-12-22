@@ -2275,6 +2275,33 @@ inline short INOPS2_fn_wIsDualShockId(unsigned char _ucId)
     return 0;
 }
 
+/* One flag of the picture, as a translucent rectangle. */
+static inline void GLIPS2_vDrawFlag(int lFlag, float r, float g, float b, float a)
+{
+    float x0, y0, x1, y1;
+
+    y1 = FlagsPosition[lFlag * 4 + 3];
+    x1 = FlagsPosition[lFlag * 4 + 2];
+    y0 = FlagsPosition[lFlag * 4 + 1];
+    x0 = FlagsPosition[lFlag * 4 + 0];
+    x0 *= (100.0f / 512.0f);
+    y0 *= (100.0f / 512.0f);
+    x1 *= (100.0f / 512.0f);
+    y1 *= (100.0f / 512.0f);
+    PS2glBegin(4);
+    PS2glColor4f(r, g, b, a);
+    GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
+    PS2glEnd();
+}
+
+/* An inline call: the block that tests FileHandle follows its body, which
+ * is what puts FileHandle ahead of pBitmap in the register allocation. */
+static inline void GLIPS2_vInitPad(int lPad)
+{
+    INO_fn_wInit(lPad, 0);
+    INOPS2_fn_wRegisterJoystick(lPad);
+}
+
 /* Shows the flag screen once and returns the chosen game language. */
 int GLIPS2_lChooseLanguage(void)
 {
@@ -2288,7 +2315,6 @@ int GLIPS2_lChooseLanguage(void)
     unsigned char ucSwap;
     float fBlink;
     float fBlinkStep;
-    float x0, y0, x1, y1;
     unsigned int i;
     int lFrame;
     int bKeyPressed;
@@ -2314,20 +2340,21 @@ int GLIPS2_lChooseLanguage(void)
     ulFlag = PS2_fn_lGetConsoleLanguageFlag();
     if (ulFlag > 4)
         ulFlag = 4;
+    /* Constant conditions, not #if: the literal argument order of the flag
+     * colours depends on how much was parsed before them, and this form keeps
+     * that right in both releases. */
+    if (R3_VERSION == R3_USA && ulFlag == 0)
+        ulFlag = 2;
+    else if (R3_VERSION == R3_USA && ulFlag == 2)
+        ulFlag = 0;
 #if R3_VERSION == R3_EU
     sprintf(szFileName, "VIG\\SELECTUK.TGA");
 #else
-    if (ulFlag == 0)
-        ulFlag = 2;
-    else if (ulFlag == 2)
-        ulFlag = 0;
-
     sprintf(szFileName, "VIG\\SELECTUS.TGA");
 #endif
     FileHandle = CD_OpenFileWithNameConversion(PLD_szPrependGamedataName(szFileName));
 
-    INO_fn_wInit(0, 0);
-    INOPS2_fn_wRegisterJoystick(0);
+    GLIPS2_vInitPad(0);
 
     if (FileHandle >= 0)
     {
@@ -2459,33 +2486,11 @@ int GLIPS2_lChooseLanguage(void)
         {
             if (i != ulFlag)
             {
-                y1 = FlagsPosition[i * 4 + 3];
-                x1 = FlagsPosition[i * 4 + 2];
-                y0 = FlagsPosition[i * 4 + 1];
-                x0 = FlagsPosition[i * 4 + 0];
-                x0 *= (100.0f / 512.0f);
-                y0 *= (100.0f / 512.0f);
-                x1 *= (100.0f / 512.0f);
-                y1 *= (100.0f / 512.0f);
-                PS2glBegin(4);
-                PS2glColor4f(0.45f, 0.45f, 0.45f, 0.5f);
-                GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
-                PS2glEnd();
+                GLIPS2_vDrawFlag(i, 0.45f, 0.45f, 0.45f, 0.5f);
             }
             else
             {
-                y1 = FlagsPosition[i * 4 + 3];
-                x1 = FlagsPosition[i * 4 + 2];
-                y0 = FlagsPosition[i * 4 + 1];
-                x0 = FlagsPosition[i * 4 + 0];
-                x0 *= (100.0f / 512.0f);
-                y0 *= (100.0f / 512.0f);
-                x1 *= (100.0f / 512.0f);
-                y1 *= (100.0f / 512.0f);
-                PS2glBegin(4);
-                PS2glColor4f(0.45f * fBlink, 0.45f * fBlink, 0.45f * fBlink, 0.5f);
-                GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
-                PS2glEnd();
+                GLIPS2_vDrawFlag(i, 0.45f * fBlink, 0.45f * fBlink, 0.45f * fBlink, 0.5f);
             }
         }
 
@@ -2518,8 +2523,6 @@ int GLIPS2_lChooseLanguage(void)
     /* fade the other flags out */
     for (lFrame = 0; lFrame < 5; lFrame++)
     {
-        float x0, y0, x1, y1;
-
         PS2glMatrixMode(0x1701);
         PS2glLoadIdentity();
         PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
@@ -2545,18 +2548,7 @@ int GLIPS2_lChooseLanguage(void)
         {
             if (i != ulFlag)
             {
-                y1 = FlagsPosition[i * 4 + 3];
-                x1 = FlagsPosition[i * 4 + 2];
-                y0 = FlagsPosition[i * 4 + 1];
-                x0 = FlagsPosition[i * 4 + 0];
-                x0 *= (100.0f / 512.0f);
-                y0 *= (100.0f / 512.0f);
-                x1 *= (100.0f / 512.0f);
-                y1 *= (100.0f / 512.0f);
-                PS2glBegin(4);
-                PS2glColor4f(0.0f, 0.0f, 0.0f, 0.0f);
-                GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
-                PS2glEnd();
+                GLIPS2_vDrawFlag(i, 0.0f, 0.0f, 0.0f, 0.0f);
             }
         }
         PS2glColorMask(1, 1, 1, 0);
@@ -2577,7 +2569,9 @@ int GLIPS2_lChooseLanguage(void)
             paddata = 0;
         GLI_vClearCop0Register24();
     }
-    GLI_vClearCop0Register24();
+    /* not the inline: a block after an inlined body weighs more in the
+     * register allocation, and retail colours FileHandle before pBitmap */
+    asm volatile { mtbpc zero }
 
     if (pBitmap)
     {

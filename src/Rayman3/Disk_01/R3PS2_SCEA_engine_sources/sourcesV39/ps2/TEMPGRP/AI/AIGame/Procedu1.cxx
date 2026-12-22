@@ -2002,12 +2002,10 @@ inline float AI_xAbs(float _xValue)
 typedef union AI_tduFloatBits_ { float f; unsigned int u; } AI_tduFloatBits_;
 inline float AI_xSign(float _xValue)
 {
-    AI_tduFloatBits_ uValue;
     AI_tduFloatBits_ uSign;
-    uValue.f = _xValue;
-    if ((uValue.u & 0x7FFFFFFF) == 0)
+    if ((*(unsigned int*)&_xValue & 0x7FFFFFFF) == 0)
         return 0.0f;
-    uSign.u = uValue.u;
+    uSign.u = *(unsigned int*)&_xValue;
     uSign.u &= 0x80000000;
     uSign.u |= 0x3F800000;
     return uSign.f;
@@ -2408,7 +2406,7 @@ tdstNodeInterpret_* fn_p_st3DProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
     MTH3D_tdstVector_ stI;
     MTH3D_tdstVector_ stJ;
     MTH3D_tdstVector_ stK;
-    int b_ucKisUp;
+    unsigned char b_ucKisUp;
     HIE_tdstSuperObject_* hChild;
     DNM_stDynamics* pstDynamic;
     MAT_tdstTransformation_* hMatrix;
@@ -2673,7 +2671,7 @@ tdstNodeInterpret_* fn_p_st3DProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
             stTempVector.xY = -stJ.xY;
             stTempVector.xZ = stJ.xZ + 2.0f;
         }
-        b_ucKisUp = (unsigned char)(AI_xSign(stK.xZ) >= 0.0f);
+        b_ucKisUp = AI_xSign(stK.xZ) >= 0.0f;
         AI_M_vCrossProduct(stI, stTempVector, stJ);
         stI.xZ = 0.0f;
         AI_M_vCrossProduct(stK, stI, stJ);

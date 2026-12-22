@@ -234,3 +234,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectdra
 # (from library-3.0.3-sources.txt)
 # PS2GL_Fog.c (user-approved 2026-12-16): impPS2glFogfv matches under library 3.0.3 with a plain (unsigned int)fValue cast.
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Fog.c
+# u_texture.c (2026-12-22): GLI_vUpdateCharacterVAReal matches 1356/1356 on kr, usa and eu only under the 3.0.3 family, with asm volatile on its index loop (3.0.1: 1396). The 9 other recorded matches and 9 data objects hold.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_texture.c

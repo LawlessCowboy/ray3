@@ -390,12 +390,11 @@ void* TBF_pReadLevelTRSBloc(char* LevelName)
     return Buffer;
 }
 
-/* GLI_vUpdateCharacterVAReal: retail is unrotated level-1 code (no CSE across
- * calls, for loops entered through their test) that is still scheduled, so it
- * is built with optimization_level 1 plus schedule on.  The index loop is a
- * hand-written asm block (one line-map entry per instruction, 'add' not 'addu'). */
+/* The index loop of GLI_vUpdateCharacterVAReal is a hand-written asm block (one
+ * line-map entry per instruction, 'add' not 'addu').  'asm volatile' turns the
+ * IR optimiser off for the function, which gives retail's unrotated loops. */
 #define GLI_M_WAIT_DMA(chcr) { int j = 0; int i; while (*(volatile unsigned int*)(chcr) & 0x100) { for (i = 0; i < 100; i++) { j += i; j &= 0x746; } } gs_keepit += j; }
-#define GLI_M_DMA_TO_SPR(src, dst, nb) { *(volatile unsigned int*)0x1000D410 = (unsigned int)(src) & Mask; *(volatile unsigned int*)0x1000D480 = (unsigned int)(dst) & 0x3FF0; *(volatile unsigned int*)0x1000D420 = ((int)((nb) * sizeof(MTH3D_tdstVector_)) + 15) >> 4; }
+#define GLI_M_DMA_TO_SPR(src, dst, nb) { *(volatile unsigned int*)0x1000D410 = (unsigned int)(src) & 0x0FFFFFF0; *(volatile unsigned int*)0x1000D480 = (unsigned int)(dst) & 0x3FF0; *(volatile unsigned int*)0x1000D420 = ((int)((nb) * sizeof(MTH3D_tdstVector_)) + 15) >> 4; *(volatile unsigned int*)0x1000D400 = 0x100; }
 
 static inline void GLI_vSyncAround(float (*p)[4]) { float (*q)[4] = p; SyncDCache(q - 1, q + 1); }
 
@@ -601,9 +600,6 @@ static inline void GLI_vSyncAround(float (*p)[4]) { float (*q)[4] = p; SyncDCach
  * Place reconstructed statements at these boundaries;
  * compare a candidate object's line table as an extra checkpoint.
  */
-#pragma push
-#pragma optimization_level 1
-#pragma schedule on
 void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stPoints, unsigned int NbPoints, unsigned int NbDestPoints)
 {
     float* pV;
@@ -616,8 +612,6 @@ void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTrian
     unsigned int NbPointsToTransfert;
     char* pSprWork;
     unsigned int NbPointsToProcessNext;
-    unsigned int ulFF;
-    unsigned int Mask;
     unsigned int* p;
     unsigned short* pusTable;
 
@@ -643,10 +637,9 @@ void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTrian
     pV = (float*)((unsigned int)pDestPV | 0x30000000);
 
     p = (unsigned int*)0x70000000;
-    ulFF = 0xFFFFFFFF;
-    p[0] = ulFF;
-    p[1] = ulFF;
-    p[2] = ulFF;
+    p[0] = 0xFFFFFFFF;
+    p[1] = 0xFFFFFFFF;
+    p[2] = 0xFFFFFFFF;
     p[3] = 0;
 
     p[4] = 0;
@@ -663,13 +656,9 @@ void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTrian
     pSprDest = (char*)0x70000200 + (CurrentBuffer << 13);
     if (RemainingNbPointsNext < 60) NbPointsToProcessNext = RemainingNbPointsNext; else NbPointsToProcessNext = 60;
     RemainingNbPointsNext -= NbPointsToProcessNext;
-    /* retail: the +3 sits in a3 (NbPointsToProcess's register) and li -4 is numbered after the mask lui */
-    NbPointsToProcess = NbPointsToProcessNext + 3;
-    Mask = 0x0FFFFFF0;
-    NbPointsToTransfert = NbPointsToProcess & ~3;
+    NbPointsToTransfert = (NbPointsToProcessNext + 3) & ~3;
     GLI_M_DMA_TO_SPR(p_stPoints, pSprDest, NbPointsToTransfert);
     p_stPoints += NbPointsToProcessNext;
-    *(volatile unsigned int*)0x1000D400 = 0x100;
 
     do
     {
@@ -686,15 +675,12 @@ void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTrian
             pSprDest = (char*)0x70000200 + (CurrentBuffer << 13);
             if (RemainingNbPointsNext < 60) NbPointsToProcessNext = RemainingNbPointsNext; else NbPointsToProcessNext = 60;
             RemainingNbPointsNext -= NbPointsToProcessNext;
-            *(volatile unsigned int*)0x1000D410 = (unsigned int)p_stPoints & Mask;
             NbPointsToTransfert = (NbPointsToProcessNext + 3) & ~3;
-            *(volatile unsigned int*)0x1000D480 = (unsigned int)pSprDest & 0x3FF0;
-            *(volatile unsigned int*)0x1000D420 = ((int)(NbPointsToTransfert * sizeof(MTH3D_tdstVector_)) + 15) >> 4;
+            GLI_M_DMA_TO_SPR(p_stPoints, pSprDest, NbPointsToTransfert);
             p_stPoints += NbPointsToProcessNext;
-            *(volatile unsigned int*)0x1000D400 = 0x100;
         }
 
-        asm
+        asm volatile
         {
             .set noreorder
             lui t0, 0x7000
@@ -824,4 +810,3 @@ void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTrian
         }
     } while (RemainingNbPoints);
 }
-#pragma pop

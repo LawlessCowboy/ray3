@@ -1918,9 +1918,34 @@ void fn_vGotoSubMenu(int SubPage)
         }
 
 #if R3_VERSION == R3_EU
-        p = &aMenu2DPages[g_NextPage];
-        for (i = 0; i < 10; i++)
-            p->abGrayed[i] = 0;
+        /* fn_vReinitGrayedEntries(g_NextPage), inlined as in ReturnFromSubMenu. */
+        {
+            int PageNumber = g_NextPage;
+            i = 0;
+            do
+            {
+                p = &aMenu2DPages[PageNumber];
+                p->abGrayed[i] = 0;
+                p->abGrayed[i + 1] = 0;
+                p->abGrayed[i + 2] = 0;
+                p->abGrayed[i + 3] = 0;
+                p->abGrayed[i + 4] = 0;
+                p->abGrayed[i + 5] = 0;
+                p->abGrayed[i + 6] = 0;
+                p->abGrayed[i + 7] = 0;
+                i += 8;
+            } while (i < 2);
+
+            if (i < 10)
+            {
+                do
+                {
+                    p = &aMenu2DPages[PageNumber];
+                    p->abGrayed[i] = 0;
+                    i++;
+                } while (i < 10);
+            }
+        }
 #else
         i = 0;
         do
