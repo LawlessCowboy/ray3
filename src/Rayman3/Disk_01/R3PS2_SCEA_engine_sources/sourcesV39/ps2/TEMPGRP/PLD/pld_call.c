@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 #include "r3/AI.h"
 #include "r3/CINE.h"
 #include "r3/COL.h"
@@ -554,6 +555,9 @@ int sprintf(char* s, const char* format, ...);
 
 typedef void* (*MNC_tfnAllocator_)(unsigned int);
 void GLI_vSetProgressCallBack(unsigned int SizeToRead);
+#if R3_VERSION >= R3_USA
+int GLIPS2_lChooseLanguage(void);
+#endif
 void GLI_PrintDebugString(char* szString);
 void CTL_SetCurrentMap(char* Map);
 void GLI_HysteresisLevelStart(char* levelname);
@@ -807,7 +811,12 @@ void PLD_fn_vLoadFix(void)
     int iTemp;
 
     PLD_vClearCop0Register24Sched();
+#if R3_VERSION >= R3_USA
+    /* USA and Europe: the flag screen. */
+    ChosenLanguage = GLIPS2_lChooseLanguage();
+#else
     ChosenLanguage = 1;
+#endif
     g_stEngineStructure.ucCurrentLanguage = *(unsigned char*)&ChosenLanguage;
     printf("Loading fix\n");
     GLI_PrintDebugString("Loading FIX");

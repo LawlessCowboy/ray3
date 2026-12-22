@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 #include "r3/ENG.h"
 
 /* This unit was built without optimization. */
@@ -83,7 +84,11 @@ char* MC_BackupStrings[32] = {
     "\\jcDS String requireda",
 };
 int MC_ManagmentState;
+#if R3_VERSION == R3_EU
+char* MC_Strings[32];
+#else
 char MC_Strings[32][768];
+#endif
 int MC_g_MemoryCardOperationBackGroundTexture;
 int MC_g_GroupSaveGameAndOptions;
 volatile unsigned int paddata;
@@ -1831,6 +1836,13 @@ void MC_SetBackgroundMaterial(void* pMaterial)
 
 void MC_AddString(int Number, char* String)
 {
+#if R3_VERSION == R3_EU
+    /* The European build keeps a pointer to each localised string. */
+    if (Number < 32)
+    {
+        MC_Strings[Number] = String;
+    }
+#else
     char* pDest;
     char* psrc;
     char* p;
@@ -1873,6 +1885,7 @@ void MC_AddString(int Number, char* String)
             } while (p != NULL);
         }
     }
+#endif
 }
 
 void MC_CheckStrings(void)
@@ -1883,7 +1896,11 @@ void MC_CheckStrings(void)
     {
         if (!MC_Strings[i])
         {
+#if R3_VERSION == R3_EU
+            MC_Strings[i] = MC_BackupStrings[i];
+#else
             strcpy(MC_Strings[i], MC_BackupStrings[i]);
+#endif
         }
     }
 }

@@ -1,0 +1,12 @@
+# Code and data only the USA ELF has (hand-written; tools/target_map.py does
+# not touch this file).  kind: function (default), object (global data) or
+# local (a static).  Names: u_drawInterf.c's globals are the ones the Korean
+# debug information still declares (FlagsPosition, ...); the rest are ours.
+# target_address	size	name	source	kind
+002b5e40	4576	GLIPS2_lChooseLanguage	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c
+002b7020	704	GLIPS2_vDrawLanguageScreen	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c
+00319c50	132	PS2_fn_lGetConsoleLanguageFlag	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/ps2/ps2Threads.c
+00347a60	80	FlagsPosition	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	object
+0036cf18	4	GLI_g_CurrentLanguageSelectedFromFlags	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	object
+0036cf1c	4	GLI_g_lCurrentVersion	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	object
+0036bd4c	4	lPadWait$1	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	local

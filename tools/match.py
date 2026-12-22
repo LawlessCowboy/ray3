@@ -12,6 +12,7 @@ import bisect
 import argparse
 import contextlib
 import fcntl
+import functools
 import hashlib
 import json
 import os
@@ -54,8 +55,21 @@ INDEX_PATH = BUILD_ROOT / 'source-index.json'
 COMPILEABILITY_PATH = BUILD_ROOT / 'compileability.json'
 LEASES_PATH = BUILD_ROOT / 'source-leases.json'
 MANIFEST_PATH = ROOT / 'config' / 'matches.json'
+KOREAN_MANIFEST_PATH = MANIFEST_PATH
 INSIGHTS_PATH = ROOT / 'docs' / 'matching-insights.md'
 TARGET_PATH = ROOT / 'SLKA_250.78'
+# The Korean ELF (symbols, debug info) is the baseline; the stripped USA and
+# European ELFs are verified through its symbol table moved by the tables
+# tools/target_map.py writes under config/targets/ (see select_target).
+KOREAN_PATH = TARGET_PATH
+TARGET = 'kr'
+TARGETS = {
+    # name: (retail ELF in the repository root, manifest, R3_VERSION value)
+    'kr': ('SLKA_250.78', 'matches.json', None),
+    'usa': ('SLUS_206.01', 'matches-usa.json', 'R3_USA'),
+    'eu': ('SLES_512.22', 'matches-eu.json', 'R3_EU'),
+}
+TARGET_TABLES = ROOT / 'config' / 'targets'
 DEFAULT_WIBO = ROOT / 'wibo-x86_64'
 DEFAULT_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0-011126' / 'mwccps2.exe'
 # Game sources match MWCC 3.0.1 (2002-01-23) better than 3.0 (2001-11-26):
@@ -131,11 +145,74 @@ def mwcc_flags(owner: Path | str) -> list[str]:
     """Return the compiler flags for a translation unit, by its owning source.
 
     C++ units (.cpp/.cxx/.cc) also get '-RTTI off': retail has a NULL RTTI word
-    at +0 in 149 of the 152 vtables in the ELF (user-approved 2026-12-20)."""
+    at +0 in 149 of the 152 vtables in the ELF (user-approved 2026-12-20).
+    A USA or European target adds '-DR3_VERSION=<n>' (include/r3/Version.h);
+    the Korean default passes no define, so its flags are unchanged."""
     flags = _mwcc_flags_base(owner)
     if Path(owner).suffix.lower() in ('.cpp', '.cxx', '.cc'):
         flags = flags + ['-RTTI', 'off']
+    version = TARGETS[TARGET][2]
+    if version is not None:
+        flags = flags + [f'-DR3_VERSION={version}']
     return flags
+
+
+def select_target(name: str) -> None:
+    """Verify against another retail release from now on (kr, usa, eu).
+
+    Selects the retail ELF, the match manifest and the R3_VERSION define; the
+    function and symbol addresses come from config/targets/<name>-*.tsv.
+    Exported as R3_TARGET so helper processes follow the same target."""
+    global TARGET, TARGET_PATH, MANIFEST_PATH, _TARGET_CONTEXT
+    if name not in TARGETS:
+        raise ValueError(f"unknown target {name!r} (choose {', '.join(TARGETS)})")
+    elf, manifest, _ = TARGETS[name]
+    TARGET = name
+    TARGET_PATH = Path(os.environ.get(f'R3_{name.upper()}_ELF', ROOT / elf))
+    MANIFEST_PATH = ROOT / 'config' / manifest
+    _TARGET_CONTEXT = None
+    os.environ['R3_TARGET'] = name
+
+
+def target_tables() -> tuple[dict[int, tuple[int, int]], list[tuple[int, int]], int | None,
+                             list[dict]]:
+    """The non-Korean target's tables: Korean function address -> (address,
+    size), data shift rows (Korean start, delta), target _gp, and the
+    target-only functions of <target>-extra.tsv."""
+    functions: dict[int, tuple[int, int]] = {}
+    for line in (TARGET_TABLES / f'{TARGET}-functions.tsv').read_text().splitlines():
+        if line.startswith('#') or not line.strip():
+            continue
+        status, korean, _, _, address, size = line.split('\t')
+        if status != 'missing' and address:
+            functions[int(korean, 16)] = (int(address, 16), int(size))
+    shifts: list[tuple[int, int]] = []
+    gp = None
+    for line in (TARGET_TABLES / f'{TARGET}-shifts.tsv').read_text().splitlines():
+        if line.startswith('#') or not line.strip():
+            continue
+        start, value = line.split('\t')
+        if start == 'gp':
+            gp = int(value, 16)
+        else:
+            shifts.append((int(start, 16), int(value)))
+    extras = []
+    extra_path = TARGET_TABLES / f'{TARGET}-extra.tsv'
+    if extra_path.exists():
+        for line in extra_path.read_text().splitlines():
+            if line.startswith('#') or not line.strip():
+                continue
+            fields = line.split('\t')
+            address, size, name, source = fields[:4]
+            kind = fields[4] if len(fields) > 4 and fields[4] else 'function'
+            extras.append({'address': int(address, 16), 'size': int(size),
+                           'name': name, 'source': source, 'kind': kind})
+    return functions, sorted(shifts), gp, extras
+
+
+def shift_address(shifts: list[tuple[int, int]], address: int) -> int:
+    index = bisect.bisect_right(shifts, (address, float('inf'))) - 1
+    return address + shifts[index][1] if index >= 0 else address
 
 
 def _mwcc_flags_base(owner: Path | str) -> list[str]:
@@ -544,7 +621,7 @@ def source_index(target_symbols: list[Symbol], main: Section) -> list[dict]:
     # scan above no longer sees those functions.  Their owner is still
     # recorded in the manifest; use it so a refresh keeps them assigned.
     recorded_sources = {}
-    for record in load_manifest().get('functions', {}).values():
+    for record in load_manifest(KOREAN_MANIFEST_PATH).get('functions', {}).values():
         source = record.get('source')
         if source and (ROOT / source).is_file():
             recorded_sources[int(record['address'], 16)] = source
@@ -585,12 +662,22 @@ def cached_source_index(target_symbols: list[Symbol], main: Section,
     Function address comments and ownership do not change during normal body
     matching.  Refresh explicitly after extractor/Splat work; body edits do
     not need a rebuild and therefore keep the match loop fast.
+
+    For a USA or European target the index is the Korean one moved to the
+    target's addresses (target_entries).
     """
+    if TARGET != 'kr':
+        return target_entries(refresh)
+    return korean_source_index(target_symbols, main, refresh)
+
+
+def korean_source_index(target_symbols: list[Symbol], main: Section,
+                        refresh: bool = False) -> list[dict]:
     if not refresh and INDEX_PATH.exists():
         try:
             payload = json.loads(INDEX_PATH.read_text())
             if (payload.get('schema_version') == 3
-                    and payload.get('target_size') == TARGET_PATH.stat().st_size):
+                    and payload.get('target_size') == KOREAN_PATH.stat().st_size):
                 return payload['entries']
         except (OSError, ValueError, KeyError):
             pass
@@ -601,7 +688,7 @@ def cached_source_index(target_symbols: list[Symbol], main: Section,
     temporary = INDEX_PATH.with_name(f'{INDEX_PATH.name}.{os.getpid()}.tmp')
     temporary.write_text(json.dumps({
         'schema_version': 3,
-        'target_size': TARGET_PATH.stat().st_size,
+        'target_size': KOREAN_PATH.stat().st_size,
         'entries': entries,
     }, separators=(',', ':')))
     os.replace(temporary, INDEX_PATH)
@@ -610,6 +697,44 @@ def cached_source_index(target_symbols: list[Symbol], main: Section,
 
 _TARGET_CONTEXT = None
 _TARGET_CONTEXT_LOCK = threading.Lock()
+
+
+@functools.lru_cache(maxsize=1)
+def korean_context():
+    """The Korean ELF's (sections, symbols, main), whatever the target."""
+    sections = read_sections(KOREAN_PATH)
+    return sections, parse_symbols(sections), named_sections(sections)['main']
+
+
+def target_entries(refresh: bool = False) -> list[dict]:
+    """The Korean source index moved to the selected target's addresses.
+
+    Each entry keeps its Korean address as ``korean_address``.  Functions
+    missing from the target are left out; target-only functions come from
+    config/targets/<target>-extra.tsv.  The stripped ELFs have no line
+    information, so ``line_map`` is empty and ``lines`` reports n/a.
+    """
+    _, symbols, main = korean_context()
+    korean_manifest = load_manifest(KOREAN_MANIFEST_PATH)
+    korean = [prefer_recorded_owner(entry, korean_manifest)
+              for entry in korean_source_index(symbols, main, refresh)]
+    functions, _, _, extras = target_tables()
+    entries = []
+    for entry in korean:
+        moved = functions.get(entry['address'])
+        if moved is None:
+            continue
+        entries.append(dict(entry, korean_address=entry['address'], address=moved[0],
+                            size=moved[1], line_map=[], lines_na=True))
+    for extra in extras:
+        if extra['kind'] != 'function':
+            continue
+        language = 'C++' if Path(extra['source']).suffix.lower() in {'.cpp', '.cxx'} else 'C'
+        entries.append(dict(extra, korean_address=None, language=language, todo=False,
+                            line_map=[], lines_na=True,
+                            difficulty={'score': 0, 'label': 'unknown', 'model': 'unknown',
+                                        'thinking': 'unknown'}))
+    return entries
 
 
 def retail_image() -> bytes:
@@ -633,11 +758,14 @@ def target_context_cached():
 
 def _load_target_context() -> tuple[list[Section], list[Symbol], Section, dict[int, Symbol], dict[str, Symbol]]:
     if not TARGET_PATH.exists():
-        raise FileNotFoundError('retail ELF missing: place it at SLKA_250.78')
+        raise FileNotFoundError(f'retail ELF missing: place it at {TARGET_PATH.name}')
     sections = read_sections(TARGET_PATH)
+    if TARGET != 'kr':
+        sections, symbols = _moved_target_symbols(sections)
+    else:
+        symbols = parse_symbols(sections)
     by_name = named_sections(sections)
     main = by_name['main']
-    symbols = parse_symbols(sections)
     addresses = {}
     names = {}
     for symbol in symbols:
@@ -652,6 +780,39 @@ def _load_target_context() -> tuple[list[Section], list[Symbol], Section, dict[i
             addresses.setdefault(symbol.value, symbol)
     resolve_vu_microcode_labels(sections, symbols, names)
     return sections, symbols, main, addresses, names
+
+
+def _moved_target_symbols(sections: list[Section]) -> tuple[list[Section], list[Symbol]]:
+    """A stripped target ELF's sections, with its loaded section named
+    ``main``, and the Korean symbol table moved to the target's addresses:
+    functions through <target>-functions.tsv (functions the target lacks
+    are dropped), everything else in the image through the shift rows, and
+    ``_gp`` to the target's value.  Target-only functions are added."""
+    main = max((section for section in sections if section.addr and section.type == 1),
+               key=lambda section: section.size)
+    sections = [dataclass_replace(section, name='main') if section is main else section
+                for section in sections]
+    functions, shifts, gp, extras = target_tables()
+    _, korean_symbols, korean_main = korean_context()
+    end = max(symbol.value for symbol in korean_symbols if symbol.name == '_end')
+    symbols = []
+    for symbol in korean_symbols:
+        value, size = symbol.value, symbol.size
+        if symbol.type == STT_FUNC and symbol.value in functions:
+            value, size = functions[symbol.value]
+        elif symbol.type == STT_FUNC and korean_main.addr <= symbol.value < korean_main.addr + korean_main.size:
+            continue
+        elif symbol.name == '_gp' and gp is not None:
+            value = gp
+        elif korean_main.addr <= symbol.value <= end:
+            value = shift_address(shifts, symbol.value)
+        symbols.append(dataclass_replace(symbol, index=len(symbols), value=value, size=size))
+    for extra in extras:
+        kind = STT_FUNC if extra['kind'] == 'function' else STT_OBJECT
+        binding = 0 if extra['kind'] == 'local' else 0x10
+        symbols.append(Symbol(len(symbols), extra['name'], extra['address'], extra['size'],
+                              binding | kind, main.index))
+    return sections, symbols
 
 
 VIF_MPG = 0x4A
@@ -714,7 +875,7 @@ def find_entry(query: str, entries: list[dict]) -> dict:
     return prefer_recorded_owner(matches[0])
 
 
-def prefer_recorded_owner(entry: dict) -> dict:
+def prefer_recorded_owner(entry: dict, manifest: dict | None = None) -> dict:
     """Point an entry at the file that actually produced its recorded match.
 
     The extractor sometimes writes the retail's address comment into a second
@@ -723,7 +884,8 @@ def prefer_recorded_owner(entry: dict) -> dict:
     the function to the stub.  The manifest records where a verified match was
     actually produced, so prefer that source when it exists.
     """
-    manifest = load_manifest()
+    if manifest is None:
+        manifest = load_manifest()
     for record in manifest.get('functions', {}).values():
         if int(record['address'], 16) != entry['address']:
             continue
@@ -1557,10 +1719,11 @@ def compare(entry: dict, verbose: bool = False, source_override: Path | None = N
     }
 
 
-def load_manifest() -> dict:
-    if not MANIFEST_PATH.exists():
+def load_manifest(path: Path | None = None) -> dict:
+    path = path or MANIFEST_PATH
+    if not path.exists():
         return {'schema_version': 1, 'functions': {}, 'data': {}}
-    return json.loads(MANIFEST_PATH.read_text())
+    return json.loads(path.read_text())
 
 
 def save_manifest(manifest: dict) -> None:
@@ -2048,6 +2211,12 @@ def command_jump_tables(args: argparse.Namespace) -> int:
 
 
 def command_check_data(args: argparse.Namespace) -> int:
+    if TARGET != 'kr':
+        # Data ownership comes from the Korean .relmain; the stripped ELFs
+        # have none.  String literals of a function are still compared by
+        # 'check' (anonymous literals must carry the same bytes).
+        print('check-data supports only the Korean target')
+        return 2
     _, symbols, main, _, _ = target_context()
     objects = data_ownership()
     manifest = load_manifest()
@@ -2498,11 +2667,18 @@ def asm_differ_view(result: dict, args: argparse.Namespace) -> bool:
         fmt = 'color' if args.color or (args.color is None and sys.stdout.isatty()) else 'plain'
         print(asmdiff.render(result, target_context(), {
             'read_sections': read_sections, 'parse_symbols': parse_symbols,
-            'local_static_target': local_static_target}, fmt=fmt))
+            'local_static_target': local_static_target, 'target_path': TARGET_PATH}, fmt=fmt))
         return True
     except Exception as error:  # fall back to the positional word table
         print(f'(asm-differ view unavailable: {error}; showing word table)')
         return False
+
+
+def lines_label(result: dict) -> str:
+    """ok/different; n/a for a stripped target ELF, which has no line map."""
+    if result['entry'].get('lines_na'):
+        return 'n/a'
+    return 'ok' if result['line_offsets_equal'] else 'different'
 
 
 def command_check(args: argparse.Namespace) -> int:
@@ -2540,7 +2716,7 @@ def command_check(args: argparse.Namespace) -> int:
     else:
         print(f"{result['status']} {entry['name']} text={result['candidate_size']}/{result['target_size']} "
               f"relocs={len(result['relocations']) - len(result['unresolved_relocations'])}/"
-              f"{len(result['relocations'])} lines={'ok' if result['line_offsets_equal'] else 'different'} "
+              f"{len(result['relocations'])} lines={lines_label(result)} "
               f"build={result['build']}")
         if result['first_difference'] is not None:
             print(f"first difference: +0x{result['first_difference']:x}")
@@ -2566,6 +2742,10 @@ def command_check(args: argparse.Namespace) -> int:
             'source': entry['source'], 'status': 'MATCH',
             'compiler_profile': compiler_profile(entry['source'], entry['name']),
         }
+        if TARGET != 'kr':
+            korean = entry.get('korean_address')
+            manifest['functions'][f"0x{entry['address']:08x}"]['korean_address'] = (
+                f'0x{korean:08x}' if korean is not None else None)
         save_manifest(manifest)
         print('recorded verified match')
     if args.record_equivalent and result['status'] == 'EQUIVALENT':
@@ -3037,6 +3217,8 @@ def command_batch(args: argparse.Namespace) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--target', choices=sorted(TARGETS), default=os.environ.get('R3_TARGET', 'kr'),
+                        help='retail release to verify against (default kr, or $R3_TARGET)')
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('doctor').set_defaults(func=command_doctor)
     index_parser = sub.add_parser('index')
@@ -3155,10 +3337,25 @@ def main() -> int:
     lease_parser.add_argument('source', nargs='?')
     lease_parser.add_argument('--owner', default=os.environ.get('CODEX_MODEL', 'worker'))
     lease_parser.set_defaults(func=command_lease)
-    args = parser.parse_args()
+    # --target may also follow the subcommand ('check FN --target usa').
+    argv = sys.argv[1:]
+    for position, word in enumerate(argv):
+        if word == '--target' and position + 1 < len(argv):
+            argv = ['--target', argv[position + 1]] + argv[:position] + argv[position + 2:]
+            break
+        if word.startswith('--target='):
+            argv = ['--target', word.split('=', 1)[1]] + argv[:position] + argv[position + 1:]
+            break
+    args = parser.parse_args(argv)
+    select_target(args.target)
     if args.command == 'insight' and args.action == 'add' and not args.text:
         parser.error('insight add requires text')
     return args.func(args)
+
+
+# Library users (sweep.py, permute.py, ...) follow $R3_TARGET too.
+if os.environ.get('R3_TARGET', 'kr') != 'kr':
+    select_target(os.environ['R3_TARGET'])
 
 
 if __name__ == '__main__':

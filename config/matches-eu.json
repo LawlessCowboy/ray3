@@ -1,0 +1,231 @@
+{
+  "data": {},
+  "functions": {
+    "0x0012e630": {
+      "address": "0x0012e630",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "korean_address": "0x0012e630",
+      "name": "PLD_fn_vLoadFix",
+      "size": 2428,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_call.c",
+      "status": "MATCH"
+    },
+    "0x001376f0": {
+      "address": "0x001376f0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": null,
+      "name": "MC_CheckStrings",
+      "size": 124,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00137770": {
+      "address": "0x00137770",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": null,
+      "name": "MC_AddString",
+      "size": 68,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138260": {
+      "address": "0x00138260",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x001383d0",
+      "name": "MC_AskForInsertion",
+      "size": 288,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138380": {
+      "address": "0x00138380",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x001384f0",
+      "name": "MC_LoadAskForInsertion",
+      "size": 252,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138480": {
+      "address": "0x00138480",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x001385f0",
+      "name": "MC_ManageFormatting",
+      "size": 440,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138640": {
+      "address": "0x00138640",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x001387b0",
+      "name": "MC_AreYouSure",
+      "size": 252,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138740": {
+      "address": "0x00138740",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x001388b0",
+      "name": "MC_Changed",
+      "size": 224,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138820": {
+      "address": "0x00138820",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x00138990",
+      "name": "MC_NotEnoughtSpace",
+      "size": 244,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138920": {
+      "address": "0x00138920",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x00138a90",
+      "name": "MC_NotEnoughtSpaceBoot",
+      "size": 244,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138a20": {
+      "address": "0x00138a20",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x00138b90",
+      "name": "MC_AskForOverwrite",
+      "size": 112,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138a90": {
+      "address": "0x00138a90",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x00138c00",
+      "name": "MC_AskForOverwriteSettings",
+      "size": 112,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138b00": {
+      "address": "0x00138b00",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x00138c70",
+      "name": "MC_AskToReconnectPad",
+      "size": 276,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138c20": {
+      "address": "0x00138c20",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x00138d90",
+      "name": "MC_Save",
+      "size": 196,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138cf0": {
+      "address": "0x00138cf0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x00138e60",
+      "name": "MC_Load",
+      "size": 160,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00138f70": {
+      "address": "0x00138f70",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x001390e0",
+      "name": "MC_CheckNeededSize",
+      "size": 252,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00139320": {
+      "address": "0x00139320",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x00139490",
+      "name": "MC_NewGameLoad",
+      "size": 752,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00139be0": {
+      "address": "0x00139be0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x00139d50",
+      "name": "MC_LoadGame",
+      "size": 796,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x00139f00": {
+      "address": "0x00139f00",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x0013a070",
+      "name": "MC_LoadSettings",
+      "size": 644,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x0013a950": {
+      "address": "0x0013a950",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x0013aac0",
+      "name": "MC_CheckLanguages",
+      "size": 356,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x0013aac0": {
+      "address": "0x0013aac0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-o3",
+      "korean_address": "0x0013ac30",
+      "name": "LoadPartieMenu",
+      "size": 1076,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c",
+      "status": "MATCH"
+    },
+    "0x0020f180": {
+      "address": "0x0020f180",
+      "compiler_profile": "mwccps2-3.0.3-020716-o3",
+      "korean_address": "0x0020f2f0",
+      "name": "fn_p_stScreenCondition",
+      "size": 60,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Cond.c",
+      "status": "MATCH"
+    },
+    "0x002a8310": {
+      "address": "0x002a8310",
+      "compiler_profile": "mwccps2-3.0.3-020716-o3",
+      "korean_address": "0x002a7f00",
+      "name": "GLI_fn_vFirstInitOpenGL",
+      "size": 1420,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Init_PS2GL.c",
+      "status": "MATCH"
+    },
+    "0x00319a80": {
+      "address": "0x00319a80",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "korean_address": "0x00318200",
+      "name": "ClearVRAM",
+      "size": 528,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/ps2/ps2init.c",
+      "status": "MATCH"
+    },
+    "0x0031a030": {
+      "address": "0x0031a030",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "korean_address": null,
+      "name": "PS2_fn_lGetConsoleLanguageFlag",
+      "size": 132,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/ps2/ps2Threads.c",
+      "status": "MATCH"
+    }
+  },
+  "schema_version": 1
+}

@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 #include "r3/CINE.h"
 #include "r3/COL.h"
 #include "r3/GMT.h"
@@ -1326,12 +1327,21 @@ void GLI_fn_vFirstInitOpenGL(void)
     GLI_vInitDelayedFrees();
     PS2auxInitDisplayMode(0x992);
     PS2GL_SetProgressiveScanMode(0);
+#if R3_VERSION == R3_EU
+    /* The European build starts in the 512-line PAL mode. */
+    PS2auxInitPosition(100, 100, 512, 512);
+#else
     PS2auxInitPosition(100, 100, 640, 448);
+#endif
     PS2auxInitWindow("Stencil Test");
     PS2glEnable(0xF02);
     PS2glEnable(0xF04);
     PS2glEnable(0xF03);
+#if R3_VERSION == R3_EU
+    PS2glViewport(0, 0, 512, 512);
+#else
     PS2glViewport(0, 0, 640, 448);
+#endif
     PS2glDepthRange(0.0, 1.0);
     g_PS2glContext.bAlphaChannelReduce = 0;
     g_PS2glContext.nEnableBits &= ~0x200; g_gsContext.DTHE.DTHE = 0; g_gsContext.ModFlgs.DTHE_Modified = 1;

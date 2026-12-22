@@ -2,6 +2,7 @@
 /* Language: C */
 /* Compiler: MW MIPS C Compiler */
 
+#include "r3/Version.h"
 #include <stddef.h>
 #include "r3/ENG.h"
 
@@ -290,7 +291,11 @@ void ClearVRAM(unsigned char r, unsigned char g, unsigned char b, unsigned char 
     sceGifPkAddGsData(&gif_pkt, (unsigned long)0x10 << 16);
     sceGifPkAddGsData(&gif_pkt, 0x4c);
 
+#if R3_VERSION == R3_EU
+    sceGifPkAddGsData(&gif_pkt, (unsigned long)sceGszbufaddr(0, 640, 448) | ((unsigned long)0x31 << 24) | ((unsigned long)1 << 32));
+#else
     sceGifPkAddGsData(&gif_pkt, (unsigned long)sceGszbufaddr(0, 512, 512) | ((unsigned long)0x31 << 24) | ((unsigned long)1 << 32));
+#endif
     sceGifPkAddGsData(&gif_pkt, 0x4e);
 
     sceGifPkAddGsData(&gif_pkt, 0);

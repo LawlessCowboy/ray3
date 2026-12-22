@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 #include "r3/AI.h"
 #include "r3/COL.h"
 #include "r3/DNM.h"
@@ -3840,6 +3841,9 @@ tdstNodeInterpret_* fn_p_stScreenCondition(HIE_tdstSuperObject_* p_SuperObjPerso
         lValue = GLI_g_bWideScreenMode;
         break;
     case eCond_EngineIsInPAL:
+#if R3_VERSION == R3_EU
+        lValue = 1;
+#endif
         break;
     }
     *p_lValue = lValue;

@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _sceDmaTag _sceDmaTag;
@@ -4606,6 +4607,13 @@ void AE_Filter_AutoGlow(float r, float g, float b, float Brightness)
     }
     else
     {
+#if R3_VERSION == R3_USA
+        /* FILLER (USA only): two unused locals; their 192 bytes of parse heap move the
+         * 10.0f y1 literal below off a dirty parse-heap byte, which gives the USA
+         * build's mov.s order around this call (Korea and Europe keep the old layout). */
+        int iUnused;
+        int iUnused2;
+#endif
         AE_DrawWindow(10.0f, 10.0f, 60.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f);
     }
 

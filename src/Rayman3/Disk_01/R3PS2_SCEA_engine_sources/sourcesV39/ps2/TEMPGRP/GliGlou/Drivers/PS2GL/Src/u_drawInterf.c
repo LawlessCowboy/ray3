@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 #include "r3/CINE.h"
 #include "r3/COL.h"
 #include "r3/GMT.h"
@@ -997,9 +998,23 @@ unsigned int g_ProgressTime;
 unsigned char AllTheLevelNamesInit[100][30];
 unsigned char AllTheLevelNames[100][30];
 unsigned char GLI_Level_LevelChecked;
+#if R3_VERSION >= R3_USA
+/* The flags of the language screen in its 512x512 picture: x0, y0, x1, y1
+ * (Germany, France, USA, Italy, Spain). */
+float FlagsPosition[20] = {
+    92.0f, 256.0f, 159.0f, 340.0f,
+    159.0f, 263.0f, 219.0f, 354.0f,
+    220.0f, 270.0f, 287.0f, 365.0f,
+    287.0f, 267.0f, 350.0f, 352.0f,
+    350.0f, 250.0f, 418.0f, 345.0f,
+};
+int GLI_g_CurrentLanguageSelectedFromFlags;
+static int ax_iFlagsToLanguageMapping[5] = { 4, 0, 1, 3, 2 };
+#else
 float FlagsPosition[20];
 int GLI_g_CurrentLanguageSelectedFromFlags;
 static int ax_iFlagsToLanguageMapping[5];
+#endif
 float Slips_Positions[5][4];
 float BAR_POS[4] = { 30.0f, 70.0f, 70.0f, 72.0f };
 unsigned int GLI_g_lCurrentVersion;
@@ -2175,6 +2190,393 @@ void GLI_vLoadCarton(char* levelname)
     GLI_vShowVignetteFromHandle(FileHandle);
 
 }
+
+#if R3_VERSION >= R3_USA
+/* USA and European releases: the language (flag) screen. */
+
+/* The flag picture, 512x512, as two 512x256 textures (top, bottom). */
+void GLIPS2_vDrawLanguageScreen(int* p_TexHandle, float fAlpha)
+{
+    PS2glEnable(0xDE1);
+
+    PS2glBindTexture(0xDE1, p_TexHandle[0]);
+    PS2glBegin(4);
+    PS2glColor4f(0.5f * fAlpha, 0.5f * fAlpha, 0.5f * fAlpha, 1.0f);
+    PS2glTexCoord2f(0.0f, 0.0f);
+    PS2glVertex2f(0.0f, 100.0f);
+    PS2glTexCoord2f(1.0f, 0.0f);
+    PS2glVertex2f(100.0f, 100.0f);
+    PS2glTexCoord2f(1.0f, 1.0f);
+    PS2glVertex2f(100.0f, 49.9f);
+    PS2glTexCoord2f(0.0f, 0.0f);
+    PS2glVertex2f(0.0f, 100.0f);
+    PS2glTexCoord2f(1.0f, 1.0f);
+    PS2glVertex2f(100.0f, 49.9f);
+    PS2glTexCoord2f(0.0f, 1.0f);
+    PS2glVertex2f(0.0f, 49.9f);
+    PS2glEnd();
+
+    PS2glBindTexture(0xDE1, p_TexHandle[1]);
+    PS2glBegin(4);
+    PS2glColor4f(0.5f * fAlpha, 0.5f * fAlpha, 0.5f * fAlpha, fAlpha);
+    PS2glTexCoord2f(0.0f, 0.0f);
+    PS2glVertex2f(0.0f, 50.0f);
+    PS2glTexCoord2f(1.0f, 0.0f);
+    PS2glVertex2f(100.0f, 50.0f);
+    PS2glTexCoord2f(1.0f, 1.0f);
+    PS2glVertex2f(100.0f, 0.0f);
+    PS2glTexCoord2f(0.0f, 0.0f);
+    PS2glVertex2f(0.0f, 50.0f);
+    PS2glTexCoord2f(1.0f, 1.0f);
+    PS2glVertex2f(100.0f, 0.0f);
+    PS2glTexCoord2f(0.0f, 1.0f);
+    PS2glVertex2f(0.0f, 0.0f);
+    PS2glEnd();
+}
+
+extern void PS2glBlendFunc(unsigned int, unsigned int);
+extern void PS2glSetGsRegister(int, unsigned long, unsigned long);
+extern int scePadRead(int, int, unsigned char*);
+extern int scePadSetMainMode(int, int, int, int);
+extern int INOPS2_fn_iWaitCmd(int, int, int);
+extern short INO_fn_wInit(int, int);
+extern short INOPS2_fn_wRegisterJoystick(short);
+extern unsigned int CD_Seek(int, int, int);
+extern void CD_Close(int);
+extern void GLI_fn_vTimerPS2Counter(unsigned int*);
+extern int PS2_fn_lGetConsoleLanguageFlag(void);
+extern int printf(const char*, ...);
+static inline void GLIPS2_vDrawBarQuad(float x0, float y0, float x1, float y1);
+
+/* COP0 register 24 (mtc0 zero, $24): C cannot express it (u_drawVertexArray.c). */
+inline void GLI_vClearCop0Register24(void)
+{
+    asm { mtbpc zero }
+}
+
+inline short INOPS2_fn_wIsDualShockId(unsigned char _ucId)
+{
+    if (_ucId == 0x79)
+        return 1;
+    if (_ucId == 0x73)
+        return 1;
+    return 0;
+}
+
+/* Shows the flag screen once and returns the chosen game language. */
+int GLIPS2_lChooseLanguage(void)
+{
+    static int lPadWait = 10;
+    char szFileName[512];
+    unsigned char rdata[32];
+    int TexHandle[2];
+    unsigned int ulLastTime;
+    unsigned int ulTime;
+    unsigned char* pBitmap;
+    unsigned char* pAlignedBitmap;
+    unsigned char* pPixel;
+    unsigned char ucSwap;
+    int FileHandle;
+    unsigned int i;
+    unsigned int ulFlag;
+    int bKeyPressed;
+    unsigned int ulNbLoops;
+    int lFrame;
+    float fBlink;
+    float fBlinkStep;
+    float x0, y0, x1, y1;
+    int lLanguage;
+
+    pBitmap = NULL;
+    ulNbLoops = 0;
+    fBlinkStep = -0.05f;
+    fBlink = 1.0f;
+    bKeyPressed = 0;
+
+    if (GLI_g_lCurrentVersion)
+        return g_stEngineStructure.ucCurrentLanguage;
+    GLI_g_lCurrentVersion = 1;
+
+    ulFlag = PS2_fn_lGetConsoleLanguageFlag();
+    if (ulFlag > 4)
+        ulFlag = 4;
+    if (ulFlag == 0)
+        ulFlag = 2;
+    else if (ulFlag == 2)
+        ulFlag = 0;
+
+    sprintf(szFileName, "VIG\\SELECTUS.TGA");
+    FileHandle = CD_OpenFileWithNameConversion(PLD_szPrependGamedataName(szFileName));
+
+    INO_fn_wInit(0, 0);
+    INOPS2_fn_wRegisterJoystick(0);
+
+    if (FileHandle >= 0)
+    {
+        g_PS2glContext.eTexConvMode = 3;
+        g_PS2glContext.eTexUserMaintainMode = 2;
+        g_PS2glContext.eClutConvMode = 2;
+
+        pBitmap = (unsigned char*)malloc(0x100080);
+        if (pBitmap == NULL)
+        {
+            printf("Error, not enough memory to load flags !\n");
+            return 0;
+        }
+        pAlignedBitmap = (unsigned char*)(((int)pBitmap + 0x7F) & ~0x7F);
+
+        /* TGA: 18-byte header, then 512x512 BGRA */
+        CD_Seek(FileHandle, 0x12, 0);
+        CD_Read(FileHandle, (unsigned int)pAlignedBitmap, 0x100000);
+        pPixel = pAlignedBitmap;
+        for (i = 0; i < 0x40000; i++)
+        {
+            ucSwap = pPixel[0];
+            pPixel[0] = pPixel[2];
+            pPixel[2] = ucSwap;
+            pPixel[3] >>= 1;
+            pPixel += 4;
+        }
+        CD_Close(FileHandle);
+
+        PS2glGenTextures(2, TexHandle);
+        PS2glEnable(0xDE1);
+        PS2glBindTexture(0xDE1, TexHandle[0]);
+        PS2glTexImage2D(0xDE1, 0, 0x1908, 0x200, 0x100, 0, 0x1908, 0x1401, pAlignedBitmap);
+        PS2glBindTexture(0xDE1, TexHandle[1]);
+        PS2glTexImage2D(0xDE1, 0, 0x1908, 0x200, 0x100, 0, 0x1908, 0x1401, pAlignedBitmap + 0x80000);
+    }
+
+    GLI_fn_vTimerPS2Counter(&ulLastTime);
+    do
+    {
+        if (scePadRead(0, 0, rdata) != 32)
+        {
+            paddata = 0;
+            lPadWait = 60;
+        }
+        else if (!INOPS2_fn_wIsDualShockId(rdata[1]))
+        {
+            paddata = 0;
+            INOPS2_fn_iWaitCmd(0, 0, 10);
+            scePadSetMainMode(0, 0, 1, 3);
+            INOPS2_fn_iWaitCmd(0, 0, 10);
+            lPadWait = 60;
+        }
+        else if (lPadWait == 60)
+        {
+            paddata = 0;
+            INOPS2_fn_iWaitCmd(0, 0, 10);
+            scePadSetMainMode(0, 0, 1, 3);
+            INOPS2_fn_iWaitCmd(0, 0, 10);
+            lPadWait--;
+        }
+        else if (lPadWait)
+        {
+            paddata = 0;
+            lPadWait--;
+        }
+        else
+        {
+            paddata = 0xFFFF ^ ((rdata[2] << 8) | rdata[3]);
+            if (rdata[6] > 200)
+                paddata |= 0x2000;
+            if (rdata[6] < 50)
+                paddata |= 0x8000;
+        }
+
+        if (paddata & 0x8000)
+        {
+            if (!bKeyPressed)
+            {
+                if (ulFlag == 0)
+                    ulFlag = 4;
+                else
+                    ulFlag--;
+                bKeyPressed = 1;
+            }
+        }
+        else if (paddata & 0x2000)
+        {
+            if (!bKeyPressed)
+            {
+                if (ulFlag == 4)
+                    ulFlag = 0;
+                else
+                    ulFlag++;
+                bKeyPressed = 1;
+            }
+        }
+        else
+        {
+            bKeyPressed = 0;
+        }
+
+        PS2glMatrixMode(0x1701);
+        PS2glLoadIdentity();
+        PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+        PS2glMatrixMode(0x1700);
+        PS2glLoadIdentity();
+
+        PS2glDisable(0xB71);
+        PS2glDisable(0xB57);
+        PS2glDisable(0xDE1);
+        PS2glDisable(0xBC0);
+        PS2glDisable(0xB50);
+        PS2glDisable(0xB60);
+        PS2glDisable(0xB44);
+        PS2glColorMask(1, 1, 1, 1);
+        PS2glDepthMask(0);
+        PS2glBlendFunc(0x302, 0x303);
+        PS2glDisable(0xBE2);
+        GLIPS2_vDrawLanguageScreen(TexHandle, 1.0f);
+
+        PS2glDisable(0xDE1);
+        PS2glEnable(0xBE2);
+        PS2glBlendFunc(0x302, 0x303);
+        PS2glSetGsRegister(0x42, 0x52 | ((unsigned long)0x80 << 32), 0);
+        PS2glColorMask(1, 1, 1, 0);
+        for (i = 0; i < 5; i++)
+        {
+            if (i != ulFlag)
+            {
+                x0 = FlagsPosition[i * 4 + 0] * (100.0f / 512.0f);
+                y0 = FlagsPosition[i * 4 + 1] * (100.0f / 512.0f);
+                x1 = FlagsPosition[i * 4 + 2] * (100.0f / 512.0f);
+                y1 = FlagsPosition[i * 4 + 3] * (100.0f / 512.0f);
+                PS2glBegin(4);
+                PS2glColor4f(0.45f, 0.45f, 0.45f, 0.5f);
+            }
+            else
+            {
+                x0 = FlagsPosition[i * 4 + 0] * (100.0f / 512.0f);
+                y0 = FlagsPosition[i * 4 + 1] * (100.0f / 512.0f);
+                x1 = FlagsPosition[i * 4 + 2] * (100.0f / 512.0f);
+                y1 = FlagsPosition[i * 4 + 3] * (100.0f / 512.0f);
+                PS2glBegin(4);
+                PS2glColor4f(0.45f * fBlink, 0.45f * fBlink, 0.45f * fBlink, 0.5f);
+            }
+            GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
+            PS2glEnd();
+        }
+
+        fBlink += fBlinkStep;
+        if (fBlink <= 0.0f)
+        {
+            fBlink = 0.0f;
+            fBlinkStep = -fBlinkStep;
+        }
+        else if (fBlink >= 1.0f)
+        {
+            fBlink = 1.0f;
+            fBlinkStep = -fBlinkStep;
+        }
+
+        PS2glColorMask(1, 1, 1, 1);
+        PS2glFinish();
+        PS2auxSwapBuffers();
+
+        GLI_fn_vTimerPS2Counter(&ulTime);
+        if (ulTime < ulLastTime)
+        {
+            ulLastTime = ulTime;
+            ulNbLoops++;
+        }
+        GLI_fn_vTimerPS2Counter(&ulLastTime);
+        GLI_vClearCop0Register24();
+    } while (!(paddata & 0x40) && ulNbLoops < 100);
+
+    /* fade the other flags out */
+    for (lFrame = 0; lFrame < 5; lFrame++)
+    {
+        PS2glMatrixMode(0x1701);
+        PS2glLoadIdentity();
+        PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
+        PS2glMatrixMode(0x1700);
+        PS2glLoadIdentity();
+
+        PS2glDisable(0xB71);
+        PS2glDisable(0xB57);
+        PS2glEnable(0xDE1);
+        PS2glDisable(0xBC0);
+        PS2glDisable(0xB50);
+        PS2glDisable(0xB60);
+        PS2glDisable(0xB44);
+        PS2glColorMask(1, 1, 1, 1);
+        PS2glDepthMask(0);
+        PS2glBlendFunc(0x302, 0x303);
+        PS2glDisable(0xBE2);
+        GLIPS2_vDrawLanguageScreen(TexHandle, 0.45f);
+
+        PS2glColorMask(0, 0, 0, 1);
+        PS2glDisable(0xBE2);
+        for (i = 0; i < 5; i++)
+        {
+            if (i != ulFlag)
+            {
+                x0 = FlagsPosition[i * 4 + 0] * (100.0f / 512.0f);
+                y0 = FlagsPosition[i * 4 + 1] * (100.0f / 512.0f);
+                x1 = FlagsPosition[i * 4 + 2] * (100.0f / 512.0f);
+                y1 = FlagsPosition[i * 4 + 3] * (100.0f / 512.0f);
+                PS2glBegin(4);
+                PS2glColor4f(0.0f, 0.0f, 0.0f, 0.0f);
+                GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
+                PS2glEnd();
+            }
+        }
+        PS2glColorMask(1, 1, 1, 0);
+        PS2glEnable(0xBE2);
+        PS2glSetGsRegister(0x42, 0x54 | ((unsigned long)0x80 << 32), 0);
+        GLIPS2_vDrawLanguageScreen(TexHandle, 1.0f);
+        PS2glColorMask(1, 1, 1, 1);
+        PS2glFinish();
+        PS2auxSwapBuffers();
+    }
+
+    /* wait for the button to be released */
+    while (paddata & 0x40)
+    {
+        if (scePadRead(0, 0, rdata) > 0)
+            paddata = 0xFFFF ^ ((rdata[2] << 8) | rdata[3]);
+        else
+            paddata = 0;
+        GLI_vClearCop0Register24();
+    }
+    GLI_vClearCop0Register24();
+
+    if (pBitmap)
+    {
+        PS2glDeleteTextures(2, TexHandle);
+        free(pBitmap);
+        g_PS2glContext.eTexUserMaintainMode = 0;
+        g_PS2glContext.eTexConvMode = 0;
+    }
+
+    switch (ulFlag)
+    {
+    case 0:
+        lLanguage = 4;
+        break;
+    case 1:
+        lLanguage = 0;
+        break;
+    case 2:
+        lLanguage = 1;
+        break;
+    case 3:
+        lLanguage = 3;
+        break;
+    case 4:
+        lLanguage = 2;
+        break;
+    default:
+        lLanguage = 1;
+        break;
+    }
+    GLI_g_CurrentLanguageSelectedFromFlags = lLanguage;
+    return GLI_g_CurrentLanguageSelectedFromFlags;
+}
+#endif
 
 static inline void GLIPS2_vDrawBarQuad(float x0, float y0, float x1, float y1)
 {
