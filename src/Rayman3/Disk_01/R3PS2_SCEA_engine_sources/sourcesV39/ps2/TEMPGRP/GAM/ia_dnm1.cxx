@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\ia_dnm1.cxx */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct DNM_stDynamics DNM_stDynamics;
 typedef struct DNM_stReport DNM_stReport;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;

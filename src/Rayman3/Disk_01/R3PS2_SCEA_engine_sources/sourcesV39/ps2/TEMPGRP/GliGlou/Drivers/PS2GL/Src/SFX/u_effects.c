@@ -1,11 +1,17 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\u_effects.c */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/Version.h"
+#include "r3/COL.h"
+#include "r3/DNM.h"
+#include "r3/GLI.h"
+#include "r3/GMT.h"
+#include "r3/HIE.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
+#include "r3/WP.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _sceDmaTag _sceDmaTag;
 typedef struct anon_3 anon_3;
 typedef struct tagGLprimbuf tagGLprimbuf;
@@ -53,7 +59,6 @@ typedef struct anon_26 anon_26;
 typedef struct anon_32 anon_32;
 typedef struct tagGScontext tagGScontext;
 typedef struct Water2DEffect_ Water2DEffect_;
-typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
 typedef struct tagListNode tagListNode;
 typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct tagGsLoadImage tagGsLoadImage;
@@ -66,20 +71,14 @@ typedef struct tag_GLlight tag_GLlight;
 typedef struct tag_GLmaterial tag_GLmaterial;
 typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
 typedef struct tag_GLtexture_image tag_GLtexture_image;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef struct anon_37 anon_37;
 typedef struct anon_40 anon_40;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct anon_6 anon_6;
 typedef struct _GL_BUFFERINFO _GL_BUFFERINFO;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
 typedef struct tagstVIFCode tagstVIFCode;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct tagGLlistdatas tagGLlistdatas;
 typedef struct tagListData tagListData;
 typedef struct GLI_tdstMatrixDeformationEffect_ GLI_tdstMatrixDeformationEffect_;
@@ -636,12 +635,6 @@ struct Water2DEffect_ {
     float fSizeMultiplier; /* +0x24 */
 } __attribute__((aligned(16)));
 
-struct GLI_tdstAnimatedTextureNode_ {
-    GLI_tdstTexture_* p_stTexture; /* +0x0 */
-    float xDisplayTime; /* +0x4 */
-    GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode; /* +0x8 */
-};
-
 struct tagListNode {
     tagListNode* pNext; /* +0x0 */
     unsigned int nIndex; /* +0x4 */
@@ -1042,32 +1035,6 @@ struct tagGLcontext {
     unsigned char VU1Package[10000]; /* +0x6ca0 */
 };
 
-struct GLI_tdstTexture_ {
-    int bIsAvailable; /* +0x0 */
-    int lTextureQuality; /* +0x4 */
-    int p_vBitMap; /* +0x8 */
-    int p_vColorTable; /* +0xc */
-    int p_stSpecParam; /* +0x10 */
-    int lTextureCaps; /* +0x14 */
-    unsigned short lHeight; /* +0x18 */
-    unsigned short lWidth; /* +0x1a */
-    unsigned short lRealHeight; /* +0x1c */
-    unsigned short lRealWidth; /* +0x1e */
-    float fAddU; /* +0x20 */
-    float fAddV; /* +0x24 */
-    int lIncrementIsEnable; /* +0x28 */
-    unsigned int lChromakeyColorRGBA; /* +0x2c */
-    unsigned int ulBlendColorRGBA; /* +0x30 */
-    int lNumberOfLod; /* +0x34 */
-    unsigned int lCompressionCounter; /* +0x38 */
-    unsigned int lTypeOfCompression; /* +0x3c */
-    unsigned int lTypeOfMipMapping; /* +0x40 */
-    GLI_tdstTexture_* p_TextureOfSubstitution; /* +0x44 */
-    unsigned char ucBilinearMode; /* +0x48 */
-    unsigned char ucCylingMode; /* +0x49 */
-    char a255_cFileName[128]; /* +0x4a */
-};
-
 struct tag_GLtexture_image {
     unsigned int target; /* +0x0 */
     int inputComponents; /* +0x4 */
@@ -1082,13 +1049,6 @@ struct tag_GLtexture_image {
     unsigned char bConverted; /* +0x25 */
     unsigned char bUserMaintain; /* +0x26 */
     unsigned int uiSpan; /* +0x28 */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
 };
 
 struct anon_37 {
@@ -1171,12 +1131,6 @@ struct _GL_BUFFERINFO {
     int iSuperHeight; /* +0x54 */
 };
 
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
 struct GLD_tdstViewportAttributes_ {
     unsigned int dwInitialHeight; /* +0x0 */
     unsigned int dwInitialWidth; /* +0x4 */
@@ -1213,23 +1167,6 @@ struct tagstVIFCode {
     unsigned short IMMEDIATE; /* +0x0 */
     unsigned char NUM; /* +0x2 */
     unsigned char CMD; /* +0x3 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct tagGLlistdatas {
@@ -4330,12 +4267,10 @@ void WAT_vTest(float (*pPos)[4])
     char* pCur;
     char* pOld;
     int i;
-    /* TODO: decompile from asm/... */
 }
 
 void GLIPS2_vProcessRedEnviromentEffect(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void AE_SimpleBlurWINDOWED(int Counter)

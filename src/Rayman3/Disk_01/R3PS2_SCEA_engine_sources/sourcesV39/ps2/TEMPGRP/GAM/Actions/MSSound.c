@@ -1,12 +1,11 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSSound.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
 #include "r3/LST2.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
@@ -28,7 +27,6 @@ typedef struct tdstZdxList_ tdstZdxList_;
 typedef struct tdstZoneSetList_ tdstZoneSetList_;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct CINE_tdstCine_ CINE_tdstCine_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct tdstEvent_ tdstEvent_;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
 typedef struct tdstEngineObject_ tdstEngineObject_;
@@ -135,12 +133,6 @@ struct CINE_tdstCine_ {
     unsigned char bPlaying; /* +0x18 */
     int lGenerateEvent; /* +0x1c */
     int szName; /* +0x20 */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
 };
 
 struct tdstEvent_ {
@@ -737,7 +729,6 @@ void SND_fn_vGetDefaultRollOff(_RollOffParam* p_stRollOff);
 int SAI_fn_bInsertLongInTable(void* _p_vValue, int _eFlags);
 int SAI_fn_bInsertCharInTable(void* _p_vValue, int _eFlags);
 
-/* addr: 0x00271590  size: 8 bytes */
 unsigned int fn_ulMSSoundSizeOf(void)
 {
     return 0x10;

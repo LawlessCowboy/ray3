@@ -1,12 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\PO\Specif\PhObjs.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GEO.h"
 #include "r3/MOR.h"
+#include "r3/GLIMat.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct PIC_tdstPickedObject_ PIC_tdstPickedObject_;
 typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
@@ -26,7 +24,6 @@ struct PO_tdstPhysicalObject_ {
 };
 
 typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
-typedef struct GLI_tdstDataOfElement_ GLI_tdstDataOfElement_;
 
 typedef enum PIC_tdeModePicking_ {
     PIC_C_ModePickingFace = 0,
@@ -39,15 +36,6 @@ struct MAT_tdstTransformation_ {
     unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
     MTH4D_tdstMatrix_ stTransformMatrix; /* +0x10 */
     MTH4D_tdstVector_ stScaleVector; /* +0x50 */
-};
-
-struct GLI_tdstDataOfElement_ {
-    MTH3D_tdstVector_ stHit; /* +0x0 */
-    float xDistance; /* +0xc */
-    short xElements; /* +0x10 */
-    short xIndexOfFace; /* +0x12 */
-    short xIndexOfEdge; /* +0x14 */
-    short xIndexOfPoint; /* +0x16 */
 };
 
 struct PIC_tdstPickedObject_ {
@@ -71,7 +59,6 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVector_*
       (VectDest)->xY = (VectA)->xY + (VectB)->xY; \
       (VectDest)->xZ = (VectA)->xZ + (VectB)->xZ; }
 
-/* addr: 0x003181f0  size: 8 bytes */
 GEO_tdstVisualSet_* PO_fn_hGetVisualSet(PO_tdstPhysicalObject_* _hPhysicalObject)
 {
     return *(GEO_tdstVisualSet_**)_hPhysicalObject;

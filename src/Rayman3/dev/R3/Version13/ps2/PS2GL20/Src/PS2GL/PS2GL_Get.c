@@ -1,16 +1,11 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct tagListData tagListData;
 typedef struct anon_0 anon_0;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct anon_3 anon_3;
 typedef struct anon_9 anon_9;
@@ -68,23 +63,6 @@ struct anon_0 {
     unsigned long REGS13 : 4; /* bit 52, byte +0x8 */
     unsigned long REGS14 : 4; /* bit 56, byte +0x8 */
     unsigned long REGS15 : 4; /* bit 60, byte +0x8 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct tagGLprimbuf {
@@ -626,37 +604,30 @@ unsigned int impPS2glGetError(void)
 
 void impPS2glGetLightfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetLightiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetMapdv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetMapfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetMapiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetMaterialfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetMaterialiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void PS2glSetInteger(unsigned int pname, int param)
@@ -713,17 +684,14 @@ void PS2glSetInteger(unsigned int pname, int param)
 
 void impPS2glGetPixelMapfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetPixelMapuiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetPixelMapusv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetPointerv(unsigned int pname, void** params)
@@ -753,7 +721,6 @@ void impPS2glGetPointerv(unsigned int pname, void** params)
 
 void impPS2glGetPolygonStipple(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 unsigned int impPS2glGetString(void)
@@ -763,50 +730,40 @@ unsigned int impPS2glGetString(void)
 
 void impPS2glGetTexEnvfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetTexEnviv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetTexGendv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetTexGenfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetTexGeniv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetTexImage(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetTexLevelParameterfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetTexLevelParameteriv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetTexParameterfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glGetTexParameteriv(void)
 {
-    /* TODO: decompile from asm/... */
 }

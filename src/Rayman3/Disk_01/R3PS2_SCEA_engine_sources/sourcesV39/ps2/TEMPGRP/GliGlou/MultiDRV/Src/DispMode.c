@@ -1,13 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\DispMode.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 
 extern unsigned int GetCop0(int reg);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstDisplayMode_ GLI_tdstDisplayMode_;
 typedef struct anon_0 anon_0;
 
@@ -46,7 +43,6 @@ void GLI_fn_vTimerPS2Counter(unsigned int* pCount);
 void GLI_fn_vDoCompleteFadeOut(void);
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
 
-/* addr: 0x002a8560  size: 68 bytes */
 void GLI_fn_vSetBrightness(int _lValue)
 {
     if (_lValue < 0)

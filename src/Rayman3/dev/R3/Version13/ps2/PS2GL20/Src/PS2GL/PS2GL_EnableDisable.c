@@ -1,20 +1,15 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_EnableDisable.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 struct tagPS2glVector4 { float f[4]; } __attribute__((aligned(16)));
 struct tagPS2glMatrix4 { float f[4][4]; } __attribute__((aligned(16)));
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_3 anon_3;
 typedef struct anon_4 anon_4;
 typedef struct anon_5 anon_5;
@@ -112,23 +107,6 @@ struct anon_2 {
     unsigned char pad11 : 5; /* bit 11, byte +0x1 */
     unsigned char _extractor_padding_anon2[6]; /* +0x2..0x7 */
 } __attribute__((aligned(4)));
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
 
 struct anon_3 {
     unsigned long TA0 : 8; /* bit 0, byte +0x0 */

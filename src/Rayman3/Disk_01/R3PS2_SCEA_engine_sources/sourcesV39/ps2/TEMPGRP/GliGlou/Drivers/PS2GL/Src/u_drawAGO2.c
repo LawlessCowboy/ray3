@@ -1,11 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawAGO2.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AGO2_BeeParticle_ AGO2_BeeParticle_;
 typedef struct AGO2_RainParticle_ AGO2_RainParticle_;
 typedef struct anon_0 anon_0;
@@ -56,9 +54,6 @@ typedef struct tagGsSetTex tagGsSetTex;
 typedef struct tagGLcontext tagGLcontext;
 typedef struct AGO2_FlowParticle_ AGO2_FlowParticle_;
 typedef struct anon_8 anon_8;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct tagListData tagListData;
 typedef struct anon_31 anon_31;
 typedef struct anon_37 anon_37;
@@ -942,23 +937,6 @@ struct anon_8 {
     tagGLprimbuf* pPrimBuf; /* +0x18 */
 };
 
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 struct tagListData {
     unsigned int eMode; /* +0x0 */
     tagGLlistcalls* pCalls; /* +0x4 */
@@ -1091,7 +1069,6 @@ extern void VAC_UnAcquireAndDraw(void* hContainer, unsigned int NbSprites);
 
 int VAC_Acquire(void* hContainer, float (*pMatrix)[4][4], GLI_tdstMaterial_* pMat);
 
-/* addr: 0x002b5790  size: 84 bytes */
 float FRR(float a, float b)
 {
     float r;
@@ -2066,5 +2043,4 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
 
 void AGO2_vDisplayWall(void)
 {
-    /* TODO: decompile from asm/... */
 }

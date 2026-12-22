@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_newSG.c */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 /* The debug records mark this .c unit as C++: the vertex-array container is
  * built by a C++ constructor (__ct__22C_VertexArrayContainerFUi).  The game

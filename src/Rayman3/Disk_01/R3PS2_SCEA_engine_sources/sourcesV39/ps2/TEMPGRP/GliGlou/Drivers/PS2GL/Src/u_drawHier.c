@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawHier.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -9,8 +7,8 @@
 #include "r3/HIE.h"
 #include "r3/MOR.h"
 #include "r3/SECT.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
@@ -34,9 +32,6 @@ typedef struct anon_6 anon_6;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct tagGLcontext tagGLcontext;
 typedef struct anon_1 anon_1;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct tagListData tagListData;
 
 struct SDC_VertexArrays_ {
@@ -566,23 +561,6 @@ struct anon_1 {
     unsigned char bFinalCompile; /* +0x10 */
     unsigned int mode; /* +0x14 */
     tagGLprimbuf* pPrimBuf; /* +0x18 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct tagListData {
@@ -1191,12 +1169,10 @@ void GLI_vCleanAllSDLs(void)
 
 void GLI_vResetVertexColorsForIPO(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void GLI_xSetUpdateGeometricForMaterialCoefChange(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void GLI_vSetObjectDeformed(GEO_tdstGeometricObject_* pObj)

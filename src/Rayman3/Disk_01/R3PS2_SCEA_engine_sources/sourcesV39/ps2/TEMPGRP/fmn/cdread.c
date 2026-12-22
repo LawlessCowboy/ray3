@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\fmn\cdread.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _CD_FILE_Internal_ _CD_FILE_Internal_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -68,7 +65,6 @@ void CD_Init(void);
 /* Debug info says void, but the result is passed on to CD_OpenFile. */
 char* FMN_SCE_ConvertPath2DVD(char* buffer);
 
-/* addr: 0x00258cf0  size: 8 bytes */
 void CD_SetCallBack(void* FunctionPointer)
 {
     CD_ProgressCallBack = (int)FunctionPointer;

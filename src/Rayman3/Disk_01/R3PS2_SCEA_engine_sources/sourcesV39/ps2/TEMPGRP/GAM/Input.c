@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Input.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,7 +12,6 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -108,7 +105,6 @@ void fn_vLoadEngineClock(void);
 HIE_tdstSuperObject_* fn_hGetDebugCamera(int index);
 void CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, HIE_tdstSuperObject_* _hCamera);
 
-/* addr: 0x002650e0  size: 304 bytes */
 void fn_vAnalyse3DOSSpecialInputActions(void)
 {
     HIE_tdstSuperObject_* hCamera;

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\MNC\load\loadarea.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -9,7 +7,6 @@ typedef void* (*MNC_tfnAllocator_)(unsigned int);
 extern void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 extern void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct _tdstLink _tdstLink;
 typedef struct anon_1 anon_1;

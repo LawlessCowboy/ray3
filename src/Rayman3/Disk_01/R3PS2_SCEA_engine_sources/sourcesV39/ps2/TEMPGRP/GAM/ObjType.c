@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\ObjType.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,7 +12,6 @@
 #include "r3/HIE.h"
 extern void* memcpy(void*, const void*, size_t);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -100,7 +97,6 @@ char* fn_szFindModelTypeNameOfModelType(int otType);
 int fn_otFindFamilyTypeOfFamilyTypeName(char* szType);
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType);
 
-/* addr: 0x00268140  size: 76 bytes */
 void fn_vFirstInitObjectTypeStructure(void)
 {
     g_stObjectTypes.hFamilyType.hFirstElementDyn = NULL; g_stObjectTypes.hFamilyType.hLastElementDyn = NULL; g_stObjectTypes.hFamilyType.lNumberOfElementsDyn = 0;

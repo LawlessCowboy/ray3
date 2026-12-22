@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\ZdxStuff.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,7 +11,6 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -95,14 +92,10 @@ void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdst
 void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
 float cosf(float _xValue);
 float sinf(float _xValue);
-typedef struct tdstZdxIndexList_ tdstZdxIndexList_;
-typedef struct tdstZdxList_ tdstZdxList_;
-typedef struct tdstZoneSetList_ tdstZoneSetList_;
 unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, tdstCollSet_* _hCollSet, short _wIndex);
 tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdstSuperObject_* hSuperObj);
 tdstZoneSetList_* fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType, tdstCollSet_* _hCollSet);
 
-/* addr: 0x0026ced0  size: 308 bytes */
 COL_tdstCollideObject_* fn_hIsThisZoneActive(HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType, unsigned char _ucZoneNumber)
 {
     unsigned char ePrivileged;
@@ -709,7 +702,7 @@ unsigned char fn_bThisZdeFromOneVsThisZdeFromTwo(HIE_tdstSuperObject_* _hCharact
     COL_tdstCollideObject_* hGeoObj2;
     GMT_tdstGameMaterial_* hMat1;
     GMT_tdstGameMaterial_* hMat2;
-    /* TODO: decompile from asm/... */    hGeoObj1 = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterONE, 2, _ucModuleOrCharacterForONE, _ucChannelNumberForONE, &p_stMatrix1);
+    hGeoObj1 = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterONE, 2, _ucModuleOrCharacterForONE, _ucChannelNumberForONE, &p_stMatrix1);
     hGeoObj2 = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterTWO, 2, _ucModuleOrCharacterForTWO, _ucChannelNumberForTWO, &p_stMatrix2);
     if (!hGeoObj1 || !hGeoObj2)
         return 0;

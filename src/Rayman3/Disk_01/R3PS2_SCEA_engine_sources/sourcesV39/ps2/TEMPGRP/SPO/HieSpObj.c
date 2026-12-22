@@ -1,26 +1,14 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\HieSpObj.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/COL.h"
 #include "r3/ENG.h"
 #include "r3/HIE.h"
+#include "r3/GLIMat.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct HIE_tdstPickInfo_ HIE_tdstPickInfo_;
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
-typedef struct GLI_tdstDataOfElement_ GLI_tdstDataOfElement_;
 typedef struct PIC_tdstPickedObject_ PIC_tdstPickedObject_;
-
-struct GLI_tdstDataOfElement_ {
-    MTH3D_tdstVector_ stHit;
-    float xDistance;
-    short xElements;
-    short xIndexOfFace;
-    short xIndexOfEdge;
-    short xIndexOfPoint;
-};
 
 struct PIC_tdstPickedObject_ {
     PIC_tdeModePicking_ xModePicking;

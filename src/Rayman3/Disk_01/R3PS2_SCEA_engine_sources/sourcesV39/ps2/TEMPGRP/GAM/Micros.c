@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -27,7 +25,6 @@ inline float MTH_xSqrt(float x)
     return r;
 }
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
@@ -763,14 +760,11 @@ int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId);
 void fn_vRetObjectExtraCoefNull(int s32_Unused, _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol);
 unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 24–24 */
-
 unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId)
 {
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 26–32 */
 void fn_vRetObjectExtraCoefNull(int s32_Unused, _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
 {
     if (pr_Pitch != NULL)
@@ -781,19 +775,16 @@ void fn_vRetObjectExtraCoefNull(int s32_Unused, _SND_tduRefEvt u_Unused, int* pr
         *pr_Vol = 0x400000;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 33–33 */
 int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId)
 {
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 34–34 */
 int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId)
 {
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 39–46 */
 int fn_bObjectPositionNull(int s32_Unused0, int s32_Unused1, _stVector* pst_Vector)
 {
     int b_Answer = 0;
@@ -807,13 +798,11 @@ int fn_bObjectPositionNull(int s32_Unused0, int s32_Unused1, _stVector* pst_Vect
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 47–47 */
 int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId)
 {
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 52–58 */
 int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, _RollOffParam* pst_RollOff)
 {
     int b_Answer = 0;
@@ -826,7 +815,6 @@ int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, _RollOffParam* ps
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 68–82 */
 HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
 {
     HIE_tdstSuperObject_* h_Object;
@@ -847,7 +835,6 @@ HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
     return h_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 84–112 */
 int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector)
 {
     union { MTH3D_tdstVector_ v; int i[3]; } st_Vertex;
@@ -880,7 +867,6 @@ int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, _stVect
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 114–147 */
 int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector)
 {
     union { MTH3D_tdstVector_ v; int i[3]; } st_Vertex;
@@ -920,7 +906,6 @@ int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVect
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 149–155 */
 int fn_s32ObjectTypeAnimationX(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -933,7 +918,6 @@ int fn_s32ObjectTypeAnimationX(int s32_ObjectId)
     return (int)(st_Answer.f32x * 65536.0f);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 157–163 */
 int fn_s32ObjectTypeAnimationY(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -947,7 +931,6 @@ int fn_s32ObjectTypeAnimationY(int s32_ObjectId)
     return (int)(*pf_Answer * 65536.0f);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 165–171 */
 int fn_s32ObjectTypeAnimationZ(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -961,7 +944,6 @@ int fn_s32ObjectTypeAnimationZ(int s32_ObjectId)
     return (int)(*pf_Answer * 65536.0f);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 173–179 */
 int fn_s32ObjectTypeAnimationVX(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -973,7 +955,6 @@ int fn_s32ObjectTypeAnimationVX(int s32_ObjectId)
     return s32_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 181–187 */
 int fn_s32ObjectTypeAnimationVY(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -985,7 +966,6 @@ int fn_s32ObjectTypeAnimationVY(int s32_ObjectId)
     return s32_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 189–195 */
 int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -997,7 +977,6 @@ int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId)
     return s32_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 199–278 */
 void fn_s32ObjectTypeAnimationExtraCoef(int s32_ObjectId, _SND_tduRefEvt u_RefEvt, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
 {
     HIE_tdstSuperObject_* hParent;
@@ -1067,7 +1046,6 @@ void fn_s32ObjectTypeAnimationExtraCoef(int s32_ObjectId, _SND_tduRefEvt u_RefEv
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 280–363 */
 int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
 {
     int s32_Answer;
@@ -1135,7 +1113,6 @@ int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
     return s32_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 367–416 */
 int fn_bObjectTypeAnimationLink(int objet, int micro)
 {
     HIE_tdstSuperObject_* hParent;
@@ -1188,19 +1165,16 @@ int fn_bObjectTypeAnimationLink(int objet, int micro)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 419–419 */
 int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId)
 {
     return fn_bObjectTypeAnimationLink(s32_Unused, s32_MicroId);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 448–450 */
 int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, _RollOffParam* pst_RollOff)
 {
     HIE_tdstSuperObject_* h_Object; tdstMSSound_* h_MSSound; int b_Answer = 0; h_Object = fn_hGetSuperObjectActorHandle(s32_ObjectId); if (h_Object != NULL) { h_MSSound = h_Object->hLinkedObject.p_stCharacter->h_MSSound; if (h_MSSound != NULL) { pst_RollOff->rDistSatur = h_MSSound->stRollOff.rDistSatur; pst_RollOff->rDistBackGround = h_MSSound->stRollOff.rDistBackGround; pst_RollOff->ucBackgroundVol = h_MSSound->stRollOff.ucBackgroundVol; } else { SND_fn_vGetDefaultRollOff(pst_RollOff); } b_Answer = 1; } return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 452–508 */
 int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
 {
     union { float xValue; void* pVoid; } u_Link;
@@ -1245,7 +1219,6 @@ int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_Stri
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 530–560 */
 inline HIE_tdstSuperObject_* fn_hGetActorInline(int s32_ObjectId)
 {
     HIE_tdstSuperObject_* h_Object;
@@ -1299,21 +1272,18 @@ int fn_bObjectTypeVoiceInfo(int s32_ObjectId, int s32_Unused, char* pch_String, 
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 580–583 */
 int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
 {
     sprintf(pch_String, "Object type music n\xb0 %d\n", s32_ObjectId);
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 603–606 */
 int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size)
 {
     sprintf(pch_Buffer, "Object type ambiance n\xb0 %d\n", s32_ObjectId);
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 629–739 */
 int GAM_fn_bInitSoundTypes(void)
 {
     _tdstAllRetObjectSound st_IObjectTypeAnimation = {
@@ -1409,13 +1379,11 @@ int GAM_fn_bInitSoundTypes(void)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 751–752 */
 void GAM_fn_vSaveBlockEventSlotMemory(_SND_tdstBlockEvent* pst_BlockEvent, int s32_Index)
 {
     ga_pstBlockEventSlotMemory[s32_Index] = (int)pst_BlockEvent;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Micros.c lines 764–765 */
 _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index)
 {
     return (_SND_tdstBlockEvent*)ga_pstBlockEventSlotMemory[s32_Index];

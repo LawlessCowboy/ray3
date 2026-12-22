@@ -1,19 +1,14 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\HdwTx_R3.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GEO.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct tagGLtexindex tagGLtexindex;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_41 anon_41;
 typedef struct anon_2 anon_2;
 typedef struct anon_16 anon_16;
@@ -166,23 +161,6 @@ struct anon_1 {
 struct tagGLtexindex {
     unsigned int nTexID : 10; /* bit 0, byte +0x0 */
     int nStart : 11; /* bit 10, byte +0x0 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct anon_41 {
@@ -1272,7 +1250,6 @@ void PS2glGenTextures(int NbTextures, void* pTextures);
 void PS2glDeleteTextures(int NbTextures, void* pTextures);
 void GLI_vUncompress_256x256_Screenshot(unsigned char* pUncompressed, unsigned char* pCompressed);
 
-/* addr: 0x002c71c0  size: 144 bytes */
 unsigned int GetTotalSizeWithMipMaps(unsigned int OriginalSize)
 {
     OriginalSize = (unsigned int)(1.34f * (float)OriginalSize);
@@ -2352,7 +2329,6 @@ void GLI_vFreeTextureBloc(unsigned int TextureBlocId)
 
 void ProcessSky(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 int GLI_bLoadSnapShotTexture(char* _pFileName)

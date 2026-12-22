@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_VertexBuffers.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -10,7 +8,6 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
@@ -83,8 +80,6 @@ TempVertexArrayID_ GLI_g_TempVAAllocatedIDs[512];
 int Global_CharacterBeingDisplayed;
 
 /* Debug signature rejected: type-record data leaked into it. */
-/* addr: 0x002c7250  size: 8 bytes */
 void GLI_vReinitTempVertexArrays(void)
 {
-    /* TODO: decompile from asm/... */
 }

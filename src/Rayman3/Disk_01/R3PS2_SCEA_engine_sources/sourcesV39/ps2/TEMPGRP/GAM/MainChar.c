@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\MainChar.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,7 +12,6 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -102,10 +99,6 @@ tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(void);
 HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(tdstNodeMainCharacter_* hMainCharNode);
 void MC_fn_vSetCharacterInMainCharacterNode(tdstNodeMainCharacter_* hMainCharNode, HIE_tdstSuperObject_* hCharacter);
 
-typedef struct tdstNodeMainCharacter_ tdstNodeMainCharacter_;
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\MainChar.c lines 67–73 */
-/* addr: 0x00265510  size: 60 bytes */
 unsigned char MC_fn_ucIsCharacterInMainCharacterList(HIE_tdstSuperObject_* hCharacter) { tdstNodeMainCharacter_* hMainCharNode = g_stEngineStructure.hMainCharacterList.hFirstElementDyn; while (hMainCharNode != NULL) {
     if (hMainCharNode->hCharacter == hCharacter) {
         return 1;

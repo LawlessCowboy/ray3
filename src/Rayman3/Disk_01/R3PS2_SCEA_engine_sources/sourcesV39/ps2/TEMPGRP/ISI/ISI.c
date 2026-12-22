@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\ISI\ISI.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/IPT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct ISI_tdstISI_ ISI_tdstISI_;
 typedef struct ISI_tdstISILOD_ ISI_tdstISILOD_;
 

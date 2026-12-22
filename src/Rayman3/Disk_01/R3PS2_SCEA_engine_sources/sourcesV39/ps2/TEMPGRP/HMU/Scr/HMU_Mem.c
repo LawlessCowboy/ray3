@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\HMU\Scr\HMU_Mem.c */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct sceDmaChan sceDmaChan;
 typedef struct sceGsStoreImage sceGsStoreImage;
 
@@ -61,7 +58,6 @@ void GLI_vGsStoreFrameBufferInto128x128x16__FPUssiis(unsigned short* _Destinatio
     short spsm;
     int h;
     sceGsStoreImage gssi;
-    /* TODO: decompile from asm/... */
 }
 
 /* The functions below are in their original source-line order (retail

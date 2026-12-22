@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\WPWayPt.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -17,7 +15,6 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -58,7 +55,6 @@ float fn_xGetDistanceWaypointMin(void);
 void fn_vSetDistanceWaypointMax(float xDistWP);
 void fn_vSetDistanceWaypointMin(float xDistWP);
 
-/* addr: 0x00200c10  size: 12 bytes */
 void fn_vInitDistanceWaypoint(void)
 {
     g_DistanceWaypointMin = 0.0f;

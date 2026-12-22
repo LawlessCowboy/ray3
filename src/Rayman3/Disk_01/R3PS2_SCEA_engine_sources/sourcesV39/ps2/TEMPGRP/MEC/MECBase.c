@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECBase.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -11,7 +9,6 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -166,7 +163,6 @@ inline int MTH_M_xRealToLong(float _xValue)
     return _lResult;
 }
 
-/* addr: 0x003053d0  size: 312 bytes */
 int MEC_fn_lComputeCall(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, float xDT, float xCoef)
 {
     float xX;

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\TXT\DisplayText.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,20 +12,17 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/WPArc.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstLipsSynchroTable_ tdstLipsSynchroTable_;
 typedef struct tdstParticleGenerator_ tdstParticleGenerator_;
 typedef union anon_0 anon_0;
 typedef struct _JFFTXT_ _JFFTXT_;
-typedef struct WP_tdstArc_ WP_tdstArc_;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
 typedef struct stMACDPID stMACDPID;
 typedef struct DNM_stDynamicsComplexBlock DNM_stDynamicsComplexBlock;
-typedef struct LST2_tdstAnchorToWP_tdHandleOfArcDyn LST2_tdstAnchorToWP_tdHandleOfArcDyn;
-typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
 typedef struct anon_3 anon_3;
 typedef struct anon_4 anon_4;
@@ -61,17 +56,6 @@ struct _JFFTXT_ {
     unsigned char ucDrawThisStringDuringPauseGame; /* +0x22 */
     unsigned char ucDrawThisStringDuringPauseInventory; /* +0x23 */
     unsigned char ucDrawThisStringDuringSaveGame; /* +0x24 */
-};
-
-struct WP_tdstArc_ {
-    WP_tdstArc_* hNextBrotherDyn; /* +0x0 */
-    WP_tdstArc_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn* hFatherDyn; /* +0x8 */
-    WP_tdstGraphNode_* m_hNode; /* +0xc */
-    unsigned int m_ulCapability; /* +0x10 */
-    unsigned int m_ulCapabilityInit; /* +0x14 */
-    int m_lWeight; /* +0x18 */
-    int m_lWeightInit; /* +0x1c */
 };
 
 struct anon_1 {
@@ -116,16 +100,6 @@ struct DNM_stDynamicsComplexBlock {
     unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0xac..0xaf */
     MAT_tdstTransformation_ m_stAbsolutePreviousMatrix; /* +0xb0 */
     MAT_tdstTransformation_ m_stPrevPreviousMatrix; /* +0x110 */
-};
-
-struct LST2_tdstAnchorToWP_tdHandleOfArcDyn {
-    WP_tdstArc_* hFirstElementDyn; /* +0x0 */
-    WP_tdstArc_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct WP_tdstListOfArc_ {
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn m_hArc; /* +0x0 */
 };
 
 struct tdstNodeInterpret_ {
@@ -310,8 +284,6 @@ void TXT_PauseInvIWantToDrawThisStringNumber(int _iStringNumber);
         }                                                    \
     }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\TXT\DisplayText.c lines 158–163 */
-/* addr: 0x00327e70  size: 68 bytes */
 void TXT_PauseGameIWantToDrawThisStringNumber(int _iStringNumber)
 {
     _JFFTXT_* p;

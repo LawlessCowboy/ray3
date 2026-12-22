@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\WaterFx.cpp */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -10,73 +8,27 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/GLIMat.h"
+#include "r3/GS.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct sceGsBitbltbuf sceGsBitbltbuf;
-typedef struct GLI_tdstUVTransformation GLI_tdstUVTransformation;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
 typedef struct C_FxList C_FxList;
 typedef struct tdstBaseFxListElement_ tdstBaseFxListElement_;
-typedef struct sceGsTrxdir sceGsTrxdir;
-typedef struct GLI_tdstMultiTextureMaterial GLI_tdstMultiTextureMaterial;
 typedef struct C_BaseFx C_BaseFx;
 typedef struct tagListData tagListData;
-typedef struct sceGsMiptbp2 sceGsMiptbp2;
 typedef struct C_WaterFx C_WaterFx;
-typedef struct sceGsTrxpos sceGsTrxpos;
 typedef struct SDC_VertexArrays_ SDC_VertexArrays_;
-typedef struct sceGifTag sceGifTag;
-typedef struct tagGLlistcalls tagGLlistcalls;
-typedef struct sceGsTrxreg sceGsTrxreg;
 typedef struct tagGsLoadImage tagGsLoadImage;
-typedef struct sceGsTexflush sceGsTexflush;
-typedef struct sceGsTex0 sceGsTex0;
-typedef struct sceGsTex1 sceGsTex1;
-typedef struct sceGsMiptbp1 sceGsMiptbp1;
-typedef struct sceGsClamp sceGsClamp;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct tagGLcontext tagGLcontext;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct stParamBegin stParamBegin;
-
-struct sceGsBitbltbuf {
-    unsigned long SBP : 14; /* bit 0, byte +0x0 */
-    unsigned long pad14 : 2; /* bit 14, byte +0x0 */
-    unsigned long SBW : 6; /* bit 16, byte +0x0 */
-    unsigned long pad22 : 2; /* bit 22, byte +0x0 */
-    unsigned long SPSM : 6; /* bit 24, byte +0x0 */
-    unsigned long pad30 : 2; /* bit 30, byte +0x0 */
-    unsigned long DBP : 14; /* bit 32, byte +0x0 */
-    unsigned long pad46 : 2; /* bit 46, byte +0x0 */
-    unsigned long DBW : 6; /* bit 48, byte +0x0 */
-    unsigned long pad54 : 2; /* bit 54, byte +0x0 */
-    unsigned long DPSM : 6; /* bit 56, byte +0x0 */
-    unsigned long pad62 : 2; /* bit 62, byte +0x0 */
-};
-
-struct GLI_tdstUVTransformation {
-    float stMat[2][2]; /* +0x0 */
-    float stTrans[2]; /* +0x10 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
 
 struct C_FxList {
     tdstBaseFxListElement_* pFirst; /* +0x0 */
@@ -90,27 +42,6 @@ struct C_FxList {
 struct tdstBaseFxListElement_ {
     C_BaseFx* pFx; /* +0x0 */
     tdstBaseFxListElement_* pNext; /* +0x4 */
-};
-
-struct sceGsTrxdir {
-    unsigned long XDR : 2; /* bit 0, byte +0x0 */
-    unsigned long pad02 : 62; /* bit 2, byte +0x0 */
-};
-
-struct GLI_tdstMultiTextureMaterial {
-    GLI_tdstTexture_* pst_Texture; /* +0x0 */
-    char c_Operator; /* +0x4 */
-    char c_ColorOperator; /* +0x5 */
-    char c_UVSource; /* +0x6 */
-    char c_Flags; /* +0x7 */
-    unsigned int ulTextureProperties; /* +0x8 */
-    GLI_tdstUVTransformation st_UVStaticPos; /* +0xc */
-    GLI_tdstUVTransformation st_UVDynamicPos; /* +0x24 */
-    float fDynamicAngle; /* +0x3c */
-    float fStaticAngle; /* +0x40 */
-    unsigned int ulSetMaterialFunction; /* +0x44 */
-    float fScaleU; /* +0x48 */
-    float fScaleV; /* +0x4c */
 };
 
 struct C_BaseFx {
@@ -143,16 +74,6 @@ struct tagListData {
     unsigned long ModFlgs; /* +0x28 */
     float (*pLastExecDmaBuffer)[4]; /* +0x30 */
     signed char ucSDLObjectReserveSize; /* +0x34 */
-};
-
-struct sceGsMiptbp2 {
-    unsigned long TBP4 : 14; /* bit 0, byte +0x0 */
-    unsigned long TBW4 : 6; /* bit 14, byte +0x0 */
-    unsigned long TBP5 : 14; /* bit 20, byte +0x0 */
-    unsigned long TBW5 : 6; /* bit 34, byte +0x0 */
-    unsigned long TBP6 : 14; /* bit 40, byte +0x0 */
-    unsigned long TBW6 : 6; /* bit 54, byte +0x0 */
-    unsigned long pad60 : 4; /* bit 60, byte +0x0 */
 };
 
 struct C_WaterFx : C_BaseFx {
@@ -191,18 +112,6 @@ struct C_WaterFx : C_BaseFx {
     void DeleteSDLs(void);
 };
 
-struct sceGsTrxpos {
-    unsigned long SSAX : 11; /* bit 0, byte +0x0 */
-    unsigned long pad11 : 5; /* bit 11, byte +0x0 */
-    unsigned long SSAY : 11; /* bit 16, byte +0x0 */
-    unsigned long pad27 : 5; /* bit 27, byte +0x0 */
-    unsigned long DSAX : 11; /* bit 32, byte +0x0 */
-    unsigned long pad43 : 5; /* bit 43, byte +0x0 */
-    unsigned long DSAY : 11; /* bit 48, byte +0x0 */
-    unsigned long DIR : 2; /* bit 59, byte +0x0 */
-    unsigned long pad61 : 3; /* bit 61, byte +0x0 */
-};
-
 struct SDC_VertexArrays_ {
     unsigned int OptType; /* +0x0 */
     unsigned int NbElements; /* +0x4 */
@@ -215,46 +124,6 @@ struct SDC_VertexArrays_ {
     int pSDLs; /* +0x20 */
 };
 
-struct sceGifTag {
-    unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
-    unsigned long EOP : 1; /* bit 15, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long id : 14; /* bit 32, byte +0x0 */
-    unsigned long PRE : 1; /* bit 46, byte +0x0 */
-    unsigned long PRIM : 11; /* bit 47, byte +0x0 */
-    unsigned long FLG : 2; /* bit 58, byte +0x0 */
-    unsigned long NREG : 4; /* bit 60, byte +0x0 */
-    unsigned long REGS0 : 4; /* bit 0, byte +0x8 */
-    unsigned long REGS1 : 4; /* bit 4, byte +0x8 */
-    unsigned long REGS2 : 4; /* bit 8, byte +0x8 */
-    unsigned long REGS3 : 4; /* bit 12, byte +0x8 */
-    unsigned long REGS4 : 4; /* bit 16, byte +0x8 */
-    unsigned long REGS5 : 4; /* bit 20, byte +0x8 */
-    unsigned long REGS6 : 4; /* bit 24, byte +0x8 */
-    unsigned long REGS7 : 4; /* bit 28, byte +0x8 */
-    unsigned long REGS8 : 4; /* bit 32, byte +0x8 */
-    unsigned long REGS9 : 4; /* bit 36, byte +0x8 */
-    unsigned long REGS10 : 4; /* bit 40, byte +0x8 */
-    unsigned long REGS11 : 4; /* bit 44, byte +0x8 */
-    unsigned long REGS12 : 4; /* bit 48, byte +0x8 */
-    unsigned long REGS13 : 4; /* bit 52, byte +0x8 */
-    unsigned long REGS14 : 4; /* bit 56, byte +0x8 */
-    unsigned long REGS15 : 4; /* bit 60, byte +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
-struct sceGsTrxreg {
-    unsigned long RRW : 12; /* bit 0, byte +0x0 */
-    unsigned long pad12 : 20; /* bit 12, byte +0x0 */
-    unsigned long RRH : 12; /* bit 32, byte +0x0 */
-    unsigned long pad44 : 20; /* bit 44, byte +0x0 */
-};
-
 struct tagGsLoadImage {
     sceGifTag gifTag; /* +0x0 */
     sceGsBitbltbuf bitbltbuf; /* +0x10 */
@@ -265,59 +134,6 @@ struct tagGsLoadImage {
     long trxregaddr; /* +0x38 */
     sceGsTrxdir trxdir; /* +0x40 */
     long trxdiraddr; /* +0x48 */
-};
-
-struct sceGsTexflush {
-    unsigned long pad00; /* +0x0 */
-};
-
-struct sceGsTex0 {
-    unsigned long TBP0 : 14; /* bit 0, byte +0x0 */
-    unsigned long TBW : 6; /* bit 14, byte +0x0 */
-    unsigned long PSM : 6; /* bit 20, byte +0x0 */
-    unsigned long TW : 4; /* bit 26, byte +0x0 */
-    unsigned long TH : 4; /* bit 30, byte +0x0 */
-    unsigned long TCC : 1; /* bit 34, byte +0x0 */
-    unsigned long TFX : 2; /* bit 35, byte +0x0 */
-    unsigned long CBP : 14; /* bit 37, byte +0x0 */
-    unsigned long CPSM : 4; /* bit 51, byte +0x0 */
-    unsigned long CSM : 1; /* bit 55, byte +0x0 */
-    unsigned long CSA : 5; /* bit 56, byte +0x0 */
-    unsigned long CLD : 3; /* bit 61, byte +0x0 */
-};
-
-struct sceGsTex1 {
-    unsigned long LCM : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 1; /* bit 1, byte +0x0 */
-    unsigned long MXL : 3; /* bit 2, byte +0x0 */
-    unsigned long MMAG : 1; /* bit 5, byte +0x0 */
-    unsigned long MMIN : 3; /* bit 6, byte +0x0 */
-    unsigned long MTBA : 1; /* bit 9, byte +0x0 */
-    unsigned long pad10 : 9; /* bit 10, byte +0x0 */
-    unsigned long L : 2; /* bit 19, byte +0x0 */
-    unsigned long pad21 : 11; /* bit 21, byte +0x0 */
-    unsigned long K : 12; /* bit 32, byte +0x0 */
-    unsigned long pad44 : 20; /* bit 44, byte +0x0 */
-};
-
-struct sceGsMiptbp1 {
-    unsigned long TBP1 : 14; /* bit 0, byte +0x0 */
-    unsigned long TBW1 : 6; /* bit 14, byte +0x0 */
-    unsigned long TBP2 : 14; /* bit 20, byte +0x0 */
-    unsigned long TBW2 : 6; /* bit 34, byte +0x0 */
-    unsigned long TBP3 : 14; /* bit 40, byte +0x0 */
-    unsigned long TBW3 : 6; /* bit 54, byte +0x0 */
-    unsigned long pad60 : 4; /* bit 60, byte +0x0 */
-};
-
-struct sceGsClamp {
-    unsigned long WMS : 2; /* bit 0, byte +0x0 */
-    unsigned long WMT : 2; /* bit 2, byte +0x0 */
-    unsigned long MINU : 10; /* bit 4, byte +0x0 */
-    unsigned long MAXU : 10; /* bit 14, byte +0x0 */
-    unsigned long MINV : 10; /* bit 24, byte +0x0 */
-    unsigned long MAXV : 10; /* bit 34, byte +0x0 */
-    unsigned long pad44 : 20; /* bit 44, byte +0x0 */
 };
 
 struct tagGsSetTex {
@@ -666,13 +482,6 @@ struct GLI_tdstMaterial_ {
     unsigned int ulMultiTextureType; /* +0x80 */
     unsigned int ulNbTextureStages; /* +0x84 */
     GLI_tdstMultiTextureMaterial a_stMultiMaterial[4]; /* +0x88 */
-};
-
-struct stParamBegin {
-    float vObjectBS[4]; /* +0x0 */
-    unsigned char bFinalCompile; /* +0x10 */
-    unsigned int mode; /* +0x14 */
-    tagGLprimbuf* pPrimBuf; /* +0x18 */
 };
 
 /* tagGScontext and its member types, as recovered for u_effects.c (the
@@ -1227,7 +1036,6 @@ extern "C" void WaterFx_vDestroySDLs(void);
 extern "C" void WaterFx_vInit(void);
 extern "C" void WaterFx_vProcessAndDisplay(int bTransparent);
 
-/* addr: 0x002ec460  size: 88 bytes */
 C_WaterFx::C_WaterFx()
 {
     m_pGrids[0] = 0;

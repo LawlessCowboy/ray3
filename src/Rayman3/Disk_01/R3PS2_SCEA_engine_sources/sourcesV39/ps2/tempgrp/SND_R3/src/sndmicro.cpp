@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndmicro.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -20,7 +18,6 @@ template <class T> struct TTypedVar : CVar {
 };
 }
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _tdstAllRetMicroSound _tdstAllRetMicroSound;
 
 /* Member signatures from sndclinkmicrocont.cpp and retail symbol names.

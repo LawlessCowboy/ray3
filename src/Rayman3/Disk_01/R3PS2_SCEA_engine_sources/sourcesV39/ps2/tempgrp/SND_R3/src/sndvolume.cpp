@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndvolume.cpp */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/COL.h"
@@ -8,10 +6,10 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/WP.h"
+#include "r3/SNDTypes.h"
 
 extern "C" int sprintf(char*, const char*, ...);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -108,15 +106,6 @@ typedef enum _Redbl {
     _Red = 0,
     _Black = 1,
 } _Redbl;
-
-typedef enum tdeType {
-    EBASE = 0,
-    EARRAY = 1,
-    ESTRUCT = 2,
-    EOBJECT = 3,
-    ERESID = 4,
-    EENUM = 5,
-} tdeType;
 
 struct less {
     /* C++ base binary_function at +0x0. */

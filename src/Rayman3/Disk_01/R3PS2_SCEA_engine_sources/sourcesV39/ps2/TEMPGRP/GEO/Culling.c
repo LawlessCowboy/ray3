@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\Culling.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -40,7 +38,6 @@ void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_
 
 float MAT_fn_xGetMaxScaleNonOpt(MAT_tdstTransformation_* _hTransform);
 
-/* addr: 0x002a1500  size: 8 bytes */
 float GEO_xGetZFar(void)
 {
     return GEO_g_xZFar;

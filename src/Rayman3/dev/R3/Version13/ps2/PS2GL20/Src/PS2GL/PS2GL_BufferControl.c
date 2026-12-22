@@ -1,11 +1,9 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_BufferControl.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
@@ -14,9 +12,6 @@ typedef struct anon_28 anon_28;
 typedef struct anon_45 anon_45;
 typedef struct tag_stDoubleBufAdd tag_stDoubleBufAdd;
 typedef union anon_3 anon_3;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_53 anon_53;
 typedef struct anon_10 anon_10;
 typedef union anon_23 anon_23;
@@ -182,23 +177,6 @@ union anon_3 {
     unsigned int p1 : 10; /* bit 22, byte +0x4 */
     };
     unsigned long long u64;
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct anon_53 {

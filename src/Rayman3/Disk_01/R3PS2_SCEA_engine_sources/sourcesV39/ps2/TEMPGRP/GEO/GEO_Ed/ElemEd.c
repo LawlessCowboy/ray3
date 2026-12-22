@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\ElemEd.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/MTH.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
@@ -126,7 +123,6 @@ int GEO_lGetIndexedTriangleNbFaces(GEO_tdstGeometricObject_* hObject, short hEle
 void GEO_vSetIndexedUVOfFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short xUV1, short xUV2, short xUV3);
 void GEO_vGetFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short* p_xPoint1, short* p_xPoint2, short* p_xPoint3);
 
-/* addr: 0x002a4170  size: 92 bytes */
 void GEO_vSetFaceOfIndexedTriangles(GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short xPoint1, short xPoint2, short xPoint3)
 {
     GEO_tdstElementIndexedTriangles_* param0;

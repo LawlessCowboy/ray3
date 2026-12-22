@@ -1,16 +1,15 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\SwitchMgr.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 
 extern "C" void* usnd_malloc(unsigned int ui_Size);
 extern "C" int usnd_memcmp(void* pvDest, void* pvSrc, unsigned int uiSize);
 extern "C" void SND_fn_vSynchroSound(void);
 inline void* operator new(size_t, void* p) { return p; }
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 namespace usnd { struct CVarAccess; }
 typedef usnd::CVarAccess CVarAccess;
 typedef struct JingleList JingleList;
@@ -32,7 +31,6 @@ typedef usnd::CResData CResData;
 typedef struct less less;
 namespace usnd { struct CResObjState; }
 typedef usnd::CResObjState CResObjState;
-typedef struct V3Ds V3Ds;
 namespace usnd { struct C3DDirection; }
 typedef usnd::C3DDirection C3DDirection;
 namespace usnd { struct C3DParam; }
@@ -41,7 +39,6 @@ namespace usnd { struct CPitchActorModifier; }
 typedef usnd::CPitchActorModifier CPitchActorModifier;
 namespace usnd { struct CRolloffParam; }
 typedef usnd::CRolloffParam CRolloffParam;
-typedef struct C2DParams C2DParams;
 namespace usnd { struct CVolumeActorModifier; }
 typedef usnd::CVolumeActorModifier CVolumeActorModifier;
 typedef struct smap smap;
@@ -103,25 +100,6 @@ typedef enum _Redbl {
     _Red = 0,
     _Black = 1,
 } _Redbl;
-
-typedef enum tdeType {
-    EBASE = 0,
-    EARRAY = 1,
-    ESTRUCT = 2,
-    EOBJECT = 3,
-    ERESID = 4,
-    EENUM = 5,
-} tdeType;
-
-typedef enum tdeEventType {
-    EPLAYEVENT = 0,
-    ESTOPEVENT = 1,
-    EPITCHEVENT = 2,
-    EVOLUMEEVENT = 3,
-    EEXTRAEVENT = 4,
-    ESTOPALLEVENT = 5,
-    ESTOPANDGO = 6,
-} tdeEventType;
 
 struct sstring {
     int m_pcData; /* +0x0 */
@@ -289,12 +267,6 @@ struct usnd::CResObjState {
     }
 };
 
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
-};
-
 struct usnd::C3DDirection {
     V3Ds m_oFront; /* +0x0 */
     V3Ds m_oTop; /* +0xc */
@@ -328,13 +300,6 @@ struct usnd::CRolloffParam {
     float m_fStabilisationDistance; /* +0x0 */
     float m_fSaturationDistance; /* +0x4 */
     float m_fStabilisationVolume; /* +0x8 */
-};
-
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
 };
 
 struct usnd::CVolumeActorModifier : CActorModifiers {

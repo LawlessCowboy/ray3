@@ -1,27 +1,24 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndactor.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 
 typedef struct sallocator sallocator;
 struct sallocator {
 };
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CVarAccess CVarAccess;
 typedef struct PostponedPlay PostponedPlay;
 typedef struct CSoundSemaphoreCont CSoundSemaphoreCont;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct less less;
 typedef struct stree stree;
-typedef struct V3Ds V3Ds;
 typedef struct C3DDirection C3DDirection;
 typedef struct C3DParam C3DParam;
 typedef struct CPitchActorModifier CPitchActorModifier;
 typedef struct CRolloffParam CRolloffParam;
-typedef struct C2DParams C2DParams;
 typedef struct sstring sstring;
 typedef struct CVolumeActorModifier CVolumeActorModifier;
 typedef struct CResObjState CResObjState;
@@ -61,25 +58,6 @@ typedef enum _Redbl {
     _Black = 1,
 } _Redbl;
 
-typedef enum tdeEventType {
-    EPLAYEVENT = 0,
-    ESTOPEVENT = 1,
-    EPITCHEVENT = 2,
-    EVOLUMEEVENT = 3,
-    EEXTRAEVENT = 4,
-    ESTOPALLEVENT = 5,
-    ESTOPANDGO = 6,
-} tdeEventType;
-
-typedef enum tdeType {
-    EBASE = 0,
-    EARRAY = 1,
-    ESTRUCT = 2,
-    EOBJECT = 3,
-    ERESID = 4,
-    EENUM = 5,
-} tdeType;
-
 struct less {
     /* C++ base binary_function at +0x0. */
 };
@@ -93,12 +71,6 @@ struct streebase {
 struct stree : streebase {
     sallocator allocator; /* +0xc */
     less key_compare; /* +0xd */
-};
-
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
 };
 
 struct C3DDirection {
@@ -116,13 +88,6 @@ struct CRolloffParam {
     float m_fStabilisationDistance; /* +0x0 */
     float m_fSaturationDistance; /* +0x4 */
     float m_fStabilisationVolume; /* +0x8 */
-};
-
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
 };
 
 struct sstring {

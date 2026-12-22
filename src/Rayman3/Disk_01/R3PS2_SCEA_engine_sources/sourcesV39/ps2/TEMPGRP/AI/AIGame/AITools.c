@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -37,7 +35,6 @@ void WP_fnv_WayPoint_ComputeLocation(void* _hWayPoint, void* _p_stVertex);
 float atanf(float);
 extern char* FON_fn_szGetTextPointerForHandle(int hString);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -201,8 +198,6 @@ static inline void MAT_fn_vApplyOnVertexInlined(MTH3D_tdstVector_* VectDest, MAT
     *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 133–145 */
-
 char* fn_szGetStringFromTextOrStringParam(tdstGetSetParam_* p_stValue)
 {
     char* pszString;
@@ -215,7 +210,6 @@ char* fn_szGetStringFromTextOrStringParam(tdstGetSetParam_* p_stValue)
     return pszString;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 168–181 */
 void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject_* hPerso, MTH3D_tdstVector_* p_stVertex)
 {
     COL_tdstBoundingSphere_* hBoundingSphere;
@@ -230,7 +224,6 @@ void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject_* hPerso, MTH3D_tdstVecto
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 184–191 */
 float fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject_* p_SuperObjPerso, WP_tdstWayPoint_* hWP)
 {
     MTH3D_tdstVector_ stVertex1;
@@ -244,7 +237,6 @@ float fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject_* p_SuperObjPerso, WP_td
     return xDist;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 229–255 */
 /* The squared-norm inline below ends each 2D case with sqrt.s followed by two
  * hazard nops, while the 3D case falls straight into the epilogue: retail
  * schedules nothing into either, so both are written as noreorder asm. */
@@ -353,7 +345,6 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 291–311 */
 float fn_xComputeDirectionAngle(MTH3D_tdstVector_* p_stVector)
 {
     float xAngle;
@@ -382,7 +373,6 @@ float fn_xComputeDirectionAngle(MTH3D_tdstVector_* p_stVector)
     return xAngle;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 317–333 */
 float fn_xComputeBestEcartDirectionAngle(float xAngleFollowed, float xAngleToFollow)
 {
     float xDeltaAngle;
@@ -398,7 +388,6 @@ float fn_xComputeBestEcartDirectionAngle(float xAngleFollowed, float xAngleToFol
     return xDeltaAngle;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 362–371 */
 DNM_stReport* fn_pstGetDNMReport(HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     DNM_stDynamics* p_stDynamics;
@@ -410,7 +399,6 @@ DNM_stReport* fn_pstGetDNMReport(HIE_tdstSuperObject_* p_SuperObjPerso)
     p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam); return (p_stDynamics == NULL) ? NULL : p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 380–396 */
 float fn_xRealModuloAround(float xFrom, float xModulus, float xValue)
 {
     xValue -= xFrom;
@@ -424,7 +412,6 @@ float fn_xRealModuloAround(float xFrom, float xModulus, float xValue)
     return xValue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 413–430 */
 unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam_* p_stParam)
 {
     int lValue;
@@ -449,7 +436,6 @@ unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam_* p_stPar
     return ucIsThereFloat;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 434–451 */
 unsigned char fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam_* p_stParam1, tdstGetSetParam_* p_stParam2)
 {
     unsigned char ucIsThereFloat;
@@ -469,7 +455,6 @@ unsigned char fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam_* p_stParam1, t
     return ucIsThereFloat;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 500–518 */
 unsigned char fn_ucInternalTurn(HIE_tdstSuperObject_* p_SuperObjPerso, float xAngle)
 {
     tdstDynam_* h_Dynam;
@@ -484,7 +469,6 @@ unsigned char fn_ucInternalTurn(HIE_tdstSuperObject_* p_SuperObjPerso, float xAn
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 527–542 */
 void fn_vConvertParamToColor(tdstGetSetParam_* p_stParam, GEO_tdstColor_* p_stColor)
 {
     float fValue;
@@ -528,7 +512,6 @@ void fn_vConvertParamToColor(tdstGetSetParam_* p_stParam, GEO_tdstColor_* p_stCo
     p_stColor->xA = fValue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\AITools.c lines 546–551 */
 void fn_vConvertColorToParam(GEO_tdstColor_* p_stColor, tdstGetSetParam_* p_stParam)
 {
     p_stParam->uDummy.uParam.ColorValue.Component.Red = (unsigned int)(100.0f * p_stColor->xR);

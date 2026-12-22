@@ -1,36 +1,11 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLUtils.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GLI.h"
+#include "r3/GLIMat.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstUVTransformation GLI_tdstUVTransformation;
-typedef struct GLI_tdstMultiTextureMaterial GLI_tdstMultiTextureMaterial;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct SDC_VertexArrays_ SDC_VertexArrays_;
-
-struct GLI_tdstUVTransformation {
-    float stMat[2][2]; /* +0x0 */
-    float stTrans[2]; /* +0x10 */
-};
-
-struct GLI_tdstMultiTextureMaterial {
-    GLI_tdstTexture_* pst_Texture; /* +0x0 */
-    char c_Operator; /* +0x4 */
-    char c_ColorOperator; /* +0x5 */
-    char c_UVSource; /* +0x6 */
-    char c_Flags; /* +0x7 */
-    unsigned int ulTextureProperties; /* +0x8 */
-    GLI_tdstUVTransformation st_UVStaticPos; /* +0xc */
-    GLI_tdstUVTransformation st_UVDynamicPos; /* +0x24 */
-    float fDynamicAngle; /* +0x3c */
-    float fStaticAngle; /* +0x40 */
-    unsigned int ulSetMaterialFunction; /* +0x44 */
-    float fScaleU; /* +0x48 */
-    float fScaleV; /* +0x4c */
-};
 
 struct GLI_tdstMaterial_ {
     unsigned int xMaterialType; /* +0x0 */

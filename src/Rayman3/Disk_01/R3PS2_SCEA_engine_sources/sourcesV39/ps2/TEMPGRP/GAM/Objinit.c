@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Objinit.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,7 +11,6 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -205,7 +202,6 @@ void fn_vPartiallyDestroyHierarchy(HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vRemoveWorldSectInfo(void);
 void fn_vRemoveCharactersFromTransitionSector(HIE_tdstSuperObject_* _hSprObjSector);
 
-/* addr: 0x0025ad10  size: 568 bytes */
 void fn_vDestroyAllHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
 {
     HIE_tdstSuperObject_* p_stNextChild;

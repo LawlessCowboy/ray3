@@ -1,19 +1,13 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\GameDisp.cxx */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/GMT.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
+#include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct tdstEngineStructure_ tdstEngineStructure_;
-
-struct MTH3D_tdstVector_ {
-    float xX;
-    float xY;
-    float xZ;
-};
 
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GEO_tdstColor_ { float xR; float xG; float xB; } GEO_tdstColor_;

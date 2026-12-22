@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SAI\SAI_Priv.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct SAI_tdstInternalStructure_ SAI_tdstInternalStructure_;
 typedef struct tdstPointerData_ tdstPointerData_;
 typedef struct tdstArrayData_ tdstArrayData_;
@@ -84,7 +81,6 @@ unsigned char SAI_fn_bRestoreAnElementFromList(SAI_tdstListEntry_* hListEntry);
 #pragma auto_inline on
 void Erm_fn_ClearLastError();
 
-/* addr: 0x00319870  size: 276 bytes */
 unsigned short SAI_fn_eVerifyFlags(unsigned short eFlags)
 {
     eFlags &= 0x3FF;

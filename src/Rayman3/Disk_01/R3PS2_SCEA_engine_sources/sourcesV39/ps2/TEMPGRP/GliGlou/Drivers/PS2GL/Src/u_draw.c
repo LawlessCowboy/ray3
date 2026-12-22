@@ -1,14 +1,19 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_draw.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/COL.h"
+#include "r3/DNM.h"
+#include "r3/FIL.h"
+#include "r3/GLI.h"
+#include "r3/GMT.h"
+#include "r3/HIE.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
+#include "r3/WP.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
-typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
-typedef struct WP_tdstWayPoint_ WP_tdstWayPoint_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
 typedef struct tdstCineinfo_ tdstCineinfo_;
@@ -24,50 +29,24 @@ typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstSectInfo_ tdstSectInfo_;
 typedef struct tdstState_ tdstState_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct LST2_tdstAnchorToWP_tdhGraphNodeDyn LST2_tdstAnchorToWP_tdhGraphNodeDyn;
-typedef union HIE_tduLinkedObject_ HIE_tduLinkedObject_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct SECT_tdstListOfDNMLights_ SECT_tdstListOfDNMLights_;
-typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct anon_0 anon_0;
-typedef struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
-typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
-typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
 typedef struct tdstObjectsTableElement_ tdstObjectsTableElement_;
-typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
 typedef struct tdstMorphChannelList_ tdstMorphChannelList_;
 typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tag_GLtexture_image tag_GLtexture_image;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn;
 typedef struct tdstBrain_ tdstBrain_;
 typedef struct tdstGraphChainedListNode_ tdstGraphChainedListNode_;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
-typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn LST2_tdstAnchorToCINE_tdxHandleToCineDyn;
 typedef struct stInterpolatedPosition stInterpolatedPosition;
 typedef struct tdstAChannel_ tdstAChannel_;
-typedef struct WP_tdstGraph_ WP_tdstGraph_;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
 typedef struct anon_3 anon_3;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn;
 typedef struct CINE_tdstCine_ CINE_tdstCine_;
-typedef struct GMT_tdstGameMaterial_ GMT_tdstGameMaterial_;
 typedef struct tdstElement3d_ tdstElement3d_;
 typedef struct tagsceGsReg tagsceGsReg;
 typedef struct anon_4 anon_4;
 typedef struct tdstEvent_ tdstEvent_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt;
-typedef struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt;
 typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
 typedef struct _sceDmaTag _sceDmaTag;
@@ -75,9 +54,6 @@ typedef struct anon_17 anon_17;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct tag_GLlight tag_GLlight;
 typedef struct stMorphData stMorphData;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
-typedef struct GLI_tdstZBufferForLight_ GLI_tdstZBufferForLight_;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct anon_5 anon_5;
 typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct anon_14 anon_14;
@@ -114,50 +90,32 @@ typedef struct anon_38 anon_38;
 typedef struct anon_25 anon_25;
 typedef union anon_27 anon_27;
 typedef struct tagGScontext tagGScontext;
-typedef struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn;
 typedef struct SECT_tdstListOfSOSectorsInGraphicInteraction_ SECT_tdstListOfSOSectorsInGraphicInteraction_;
-typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
 typedef struct anon_30 anon_30;
 typedef struct anon_35 anon_35;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct tdstEventInTable_ tdstEventInTable_;
-typedef struct GLI_tdst2DVertex_ GLI_tdst2DVertex_;
-typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
 typedef struct Triangle_Disp_ Triangle_Disp_;
 typedef struct GLI_SpecificPS2GL_Structure_ GLI_SpecificPS2GL_Structure_;
 typedef struct tdstAnim3d_ tdstAnim3d_;
-typedef struct COL_tdstBoundingSphere_ COL_tdstBoundingSphere_;
 typedef struct SECT_tdstListOfSOCharacters_ SECT_tdstListOfSOCharacters_;
 typedef struct CINE_Manager_ CINE_Manager_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
-typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
 typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
-typedef struct LST2_tdstAnchorTotdxHandleToSubAnimOpt LST2_tdstAnchorTotdxHandleToSubAnimOpt;
-typedef struct MOR_stMorphVector_ MOR_stMorphVector_;
 typedef struct tagstVIFCode tagstVIFCode;
 typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
 typedef struct SECT_tdstListOfSOSectorsInCollisionInteraction_ SECT_tdstListOfSOSectorsInCollisionInteraction_;
 typedef struct tdstSubAnim_ tdstSubAnim_;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn;
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
 typedef struct tdstSubAnimInUse_ tdstSubAnimInUse_;
 typedef struct GLI_g_PS2GL_ShadowVolume_ GLI_g_PS2GL_ShadowVolume_;
 typedef struct tdstPLA_Hierarchy_ tdstPLA_Hierarchy_;
 typedef struct tdstPLA_Deformation_ tdstPLA_Deformation_;
 typedef struct tdstFrame3d_ tdstFrame3d_;
-typedef struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn;
-typedef struct MTH3D_tdstMatrix_ MTH3D_tdstMatrix_;
 typedef struct tdstViewportManagement_ tdstViewportManagement_;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct tdst3dData_ tdst3dData_;
 typedef struct _stTimerCount _stTimerCount;
 typedef struct tdstEngineTimerStructure_ tdstEngineTimerStructure_;
-typedef struct GLI_tdstSpecificAttributesFor3D_ GLI_tdstSpecificAttributesFor3D_;
-typedef struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn LST2_tdstAnchorTotdxHandleToNodeCameraDyn;
-typedef struct LST2_tdstAnchorTotdxHandleToFamilyListDyn LST2_tdstAnchorTotdxHandleToFamilyListDyn;
-typedef struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn;
 typedef struct tdstEngineStructure_ tdstEngineStructure_;
 typedef struct tag_GLmaterial tag_GLmaterial;
 typedef struct tdstStandardGame_ tdstStandardGame_;
@@ -165,14 +123,9 @@ typedef struct tagGLtexname tagGLtexname;
 typedef struct SECT_tdstListOfSOSectorsInActivityInteraction_ SECT_tdstListOfSOSectorsInActivityInteraction_;
 typedef struct SECT_tdstListOfStaticLights_ SECT_tdstListOfStaticLights_;
 typedef struct tagGLlistdatas tagGLlistdatas;
-typedef union GEO_tduVSObject_ GEO_tduVSObject_;
-typedef struct GEO_tdstTripledIndex_ GEO_tdstTripledIndex_;
 typedef struct SECT_tdstListOfSOSectorsInSoundInteraction_ SECT_tdstListOfSOSectorsInSoundInteraction_;
-typedef struct LST2_tdstAnchorTotdxHandleToStateOpt LST2_tdstAnchorTotdxHandleToStateOpt;
-typedef struct LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt;
 typedef struct tdstFamilyList_ tdstFamilyList_;
 typedef struct tag_GLtexture tag_GLtexture;
-typedef struct MOR_stMorphObject_ MOR_stMorphObject_;
 typedef struct tdstObjectsTablesList_ tdstObjectsTablesList_;
 typedef struct tagListData tagListData;
 typedef struct SCT_tdstListOfSoundEvent_ SCT_tdstListOfSoundEvent_;
@@ -183,87 +136,18 @@ typedef struct tdstEngineObject_ tdstEngineObject_;
 typedef struct tdstCouple_ tdstCouple_;
 typedef struct CINE_tdstChannelLink_ CINE_tdstChannelLink_;
 typedef struct tagGLtexindex tagGLtexindex;
-typedef struct GMT_tdstCollideMaterial_ GMT_tdstCollideMaterial_;
 typedef struct tdstLipsSynchValue_ tdstLipsSynchValue_;
 typedef struct anon_31 anon_31;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
 typedef struct tagListNodeSingle tagListNodeSingle;
-typedef struct HIE_tdstModifierObject_ HIE_tdstModifierObject_;
 typedef struct tdstNodeCamera_ tdstNodeCamera_;
 typedef struct tdstPLA_DeformationLink_ tdstPLA_DeformationLink_;
 typedef struct tagListNode tagListNode;
 typedef struct tdstLanguageStructure_ tdstLanguageStructure_;
 typedef struct _GL_BUFFERINFO _GL_BUFFERINFO;
 typedef struct tagGLlistpool tagGLlistpool;
-typedef struct WP_tdstGraphNode_ WP_tdstGraphNode_;
 typedef struct tagGLcontext tagGLcontext;
-
-typedef enum MAT_tdeTranformationType_ {
-    MAT_eTransform_Uninitialized = 0,
-    MAT_eTransform_Identity = 1,
-    MAT_eTransform_Translation = 2,
-    MAT_eTransform_Zoom = 3,
-    MAT_eTransform_Scale = 4,
-    MAT_eTransform_Rotation = 5,
-    MAT_eTransform_RotationZoom = 6,
-    MAT_eTransform_RotationScale = 7,
-    MAT_eTransform_ComplexRotationScale = 8,
-    MAT_eTransform_Undefined = 9,
-} MAT_tdeTranformationType_;
-
-struct LST2_tdstAnchorToWP_tdhGraphNodeDyn {
-    WP_tdstGraphNode_* hFirstElementDyn; /* +0x0 */
-    WP_tdstGraphNode_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-union HIE_tduLinkedObject_ {
-    HIE_tdstSuperObject_* p_stSuperObject; /* +0x0 */
-    GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
-    PO_tdstPhysicalObject_* p_stPhysicalObject; /* +0x0 */
-    IPO_tdstInstanciatedPhysicalObject_* p_stInstanciatedPhysicalObject; /* +0x0 */
-    SECT_tdstSector_* p_stSector; /* +0x0 */
-    tdstEngineObject_* p_stCharacter; /* +0x0 */
-    GLI_tdstLight_* p_stLight; /* +0x0 */
-    HIE_tdstModifierObject_* p_stModifierObject; /* +0x0 */
-    int p_Void; /* +0x0 */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
-struct HIE_tdstSuperObject_ {
-    unsigned int ulTypeOfLinkedObject; /* +0x0 */
-    HIE_tduLinkedObject_ hLinkedObject; /* +0x4 */
-    HIE_tdstSuperObject_* hFirstElementDyn; /* +0x8 */
-    HIE_tdstSuperObject_* hLastElementDyn; /* +0xc */
-    int lNumberOfElementsDyn; /* +0x10 */
-    HIE_tdstSuperObject_* hNextBrotherDyn; /* +0x14 */
-    HIE_tdstSuperObject_* hPrevBrotherDyn; /* +0x18 */
-    HIE_tdstSuperObject_* hFatherDyn; /* +0x1c */
-    MAT_tdstTransformation_* hLocalMatrix; /* +0x20 */
-    MAT_tdstTransformation_* hGlobalMatrix; /* +0x24 */
-    int lLastComputeFrame; /* +0x28 */
-    int lDrawModeMask; /* +0x2c */
-    unsigned int ulFlags; /* +0x30 */
-    int hVisualBoundingVolume; /* +0x34 */
-    int hCollideBoundingVolume; /* +0x38 */
-    MTH3D_tdstVector_ stSemiLookAtVector; /* +0x3c */
-    float fTransparenceLevel; /* +0x48 */
-    unsigned int ulOutlineColor; /* +0x4c */
-    int lDisplayPrioriry; /* +0x50 */
-    int lIL_Status; /* +0x54 */
-    MTH3D_tdstVector_ stIL_AmbientColor; /* +0x58 */
-    MTH3D_tdstVector_ stIL_ParallelDirection; /* +0x64 */
-    MTH3D_tdstVector_ stIL_ParallelColor; /* +0x70 */
-    unsigned char ucSuperImposedOnWhichViewport; /* +0x7c */
-    unsigned char bIsSPO; /* +0x7d */
-    unsigned char xTransition; /* +0x7e */
-};
 
 struct SECT_tdstListOfDNMLights_ {
     GLI_tdstLight_* hDNMLights; /* +0x0 */
@@ -272,89 +156,9 @@ struct SECT_tdstListOfDNMLights_ {
     LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn* hFatherDyn; /* +0xc */
 };
 
-struct GEO_tdstElementIndexedTriangles_ {
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    short xNbElementUV; /* +0x6 */
-    short xNbUVStages; /* +0x8 */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripled; /* +0xc */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripledIndexUV; /* +0x10 */
-    MTH3D_tdstVector_* d_stListOfFacesNormals; /* +0x14 */
-    ACP_tdst2DUVValues_* d_stListOfElementUV; /* +0x18 */
-    GEO_tdstTripledIndex_* d_stListOfFacesEdges; /* +0x1c */
-    GEO_tdstTripledIndex_* d_stListOfFacesAdjacent; /* +0x20 */
-    int d_stListOfIndexUsedByThisElement; /* +0x24 */
-    short xNumberOfIndexsUsed; /* +0x28 */
-    short xIndexOfParallelBox; /* +0x2a */
-    unsigned int glDisplayList; /* +0x2c */
-    int p_xSpecialValue; /* +0x30 */
-    unsigned char bVisibleInPortal; /* +0x34 */
-    unsigned int pVertexArrays[4]; /* +0x38 */
-};
-
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct GEO_tdstGeometricObject_ {
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
-    MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
-    int d_dfVertexTransparency; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
-    GEO_tdstEdge_* d_stListOfEdges; /* +0x14 */
-    GEO_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    unsigned int ulType; /* +0x1c */
-    short xNbPoints; /* +0x20 */
-    short xNbElements; /* +0x22 */
-    short xNbEdges; /* +0x24 */
-    short xNbParallelBoxes; /* +0x26 */
-    float xBoudingSphereRadius; /* +0x28 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x2c..0x2f */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x30 */
-    GEO_tdstDoubledIndex_* d_stListOfEdgesDI; /* +0x40 */
-    short xNbEdgesDI; /* +0x44 */
-    short xNbOctreeEdges; /* +0x46 */
-    int bUsedForShadowDrawing; /* +0x48 */
-    int bUsedForShadowCreating; /* +0x4c */
-    int pSDC_Data; /* +0x50 */
-    unsigned int bIsStatic; /* +0x54 */
-    unsigned int glDisplayList; /* +0x58 */
-    unsigned char bVTForSinus; /* +0x5c */
-};
-
 struct anon_0 {
     unsigned int ID; /* +0x0 */
     unsigned int IDMSK; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn {
-    tdstMorphChannelList_* hFirstElementDyn; /* +0x0 */
-    tdstMorphChannelList_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct MTH4D_tdstMatrix_ {
-    MTH4D_tdstVector_ stCol_0; /* +0x0 */
-    MTH4D_tdstVector_ stCol_1; /* +0x10 */
-    MTH4D_tdstVector_ stCol_2; /* +0x20 */
-    MTH4D_tdstVector_ stCol_3; /* +0x30 */
-};
-
-struct MAT_tdstTransformation_ {
-    MAT_tdeTranformationType_ eType; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    MTH4D_tdstMatrix_ stTransformMatrix; /* +0x10 */
-    MTH4D_tdstVector_ stScaleVector; /* +0x50 */
-};
-
-struct GLI_tdstAnimatedTextureNode_ {
-    GLI_tdstTexture_* p_stTexture; /* +0x0 */
-    float xDisplayTime; /* +0x4 */
-    GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode; /* +0x8 */
 };
 
 struct tdstObjectsTableElement_ {
@@ -365,11 +169,6 @@ struct tdstObjectsTableElement_ {
     unsigned char ucPhoneme; /* +0xe */
     unsigned char ucIntensity; /* +0xf */
     unsigned char ucExpression; /* +0x10 */
-};
-
-struct GEO_tdstEdge_ {
-    short xPoints[2]; /* +0x0 */
-    MTH3D_tdstVector_ st_VectorPoints[2]; /* +0x4 */
 };
 
 struct tdstMorphChannelList_ {
@@ -403,12 +202,6 @@ struct tag_GLtexture_image {
     unsigned int uiSpan; /* +0x28 */
 };
 
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn {
-    SECT_tdstListOfDNMLights_* hFirstElementDyn; /* +0x0 */
-    SECT_tdstListOfDNMLights_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct tdstBrain_ {
     AI_tdstMind_* p_stMind; /* +0x0 */
     GMT_tdstGameMaterial_* hLastCollidedGoThroughMaterial; /* +0x4 */
@@ -419,43 +212,6 @@ struct tdstBrain_ {
 struct tdstGraphChainedListNode_ {
     WP_tdstGraph_* GraphChainedListNodeInfo; /* +0x0 */
     tdstGraphChainedListNode_* p_NextGraphChainedListNode; /* +0x4 */
-};
-
-struct GLI_tdstTexture_ {
-    int bIsAvailable; /* +0x0 */
-    int lTextureQuality; /* +0x4 */
-    int p_vBitMap; /* +0x8 */
-    int p_vColorTable; /* +0xc */
-    int p_stSpecParam; /* +0x10 */
-    int lTextureCaps; /* +0x14 */
-    unsigned short lHeight; /* +0x18 */
-    unsigned short lWidth; /* +0x1a */
-    unsigned short lRealHeight; /* +0x1c */
-    unsigned short lRealWidth; /* +0x1e */
-    float fAddU; /* +0x20 */
-    float fAddV; /* +0x24 */
-    int lIncrementIsEnable; /* +0x28 */
-    unsigned int lChromakeyColorRGBA; /* +0x2c */
-    unsigned int ulBlendColorRGBA; /* +0x30 */
-    int lNumberOfLod; /* +0x34 */
-    unsigned int lCompressionCounter; /* +0x38 */
-    unsigned int lTypeOfCompression; /* +0x3c */
-    unsigned int lTypeOfMipMapping; /* +0x40 */
-    GLI_tdstTexture_* p_TextureOfSubstitution; /* +0x44 */
-    unsigned char ucBilinearMode; /* +0x48 */
-    unsigned char ucCylingMode; /* +0x49 */
-    char a255_cFileName[128]; /* +0x4a */
-};
-
-struct GEO_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn {
-    CINE_tdstCine_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstCine_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct stInterpolatedPosition {
@@ -476,10 +232,6 @@ struct tdstAChannel_ {
     unsigned char bControlledChannel; /* +0x89 */
     unsigned char bLipsChannel; /* +0x8a */
     unsigned char bActiveChannel; /* +0x8b */
-};
-
-struct WP_tdstGraph_ {
-    LST2_tdstAnchorToWP_tdhGraphNodeDyn m_hListOfNode; /* +0x0 */
 };
 
 struct anon_1 {
@@ -506,12 +258,6 @@ struct anon_3 {
     unsigned long pad30 : 34; /* bit 30, byte +0x0 */
 };
 
-struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn {
-    CINE_tdstCineActor_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstCineActor_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct CINE_tdstCine_ {
     LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn hActorList; /* +0x0 */
     CINE_tdstCine_* hNextBrotherDyn; /* +0xc */
@@ -520,11 +266,6 @@ struct CINE_tdstCine_ {
     unsigned char bPlaying; /* +0x18 */
     int lGenerateEvent; /* +0x1c */
     char szName[255]; /* +0x20 */
-};
-
-struct GMT_tdstGameMaterial_ {
-    int hSoundMaterial; /* +0x0 */
-    GMT_tdstCollideMaterial_* hCollideMaterial; /* +0x4 */
 };
 
 struct tdstElement3d_ {
@@ -551,42 +292,6 @@ struct tdstEvent_ {
     unsigned short uwFrameNumber; /* +0x6 */
     unsigned short uwChannelNumber; /* +0x8 */
     unsigned short uwIsLocalized; /* +0xa */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
-    SECT_tdstListOfSOCharacters_* hFirstElementDyn; /* +0x0 */
-    SECT_tdstListOfSOCharacters_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt {
-    SECT_tdstListOfStaticLights_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt {
-    SECT_tdstListOfSOSectorsInGraphicInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt {
-    SECT_tdstListOfSOSectorsInCollisionInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt {
-    SECT_tdstListOfSOSectorsInActivityInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt {
-    SECT_tdstListOfSOSectorsInSoundInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt {
-    SCT_tdstListOfSoundEvent_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 union _SND_tduRefEvt {
@@ -693,55 +398,6 @@ struct stMorphData {
     unsigned char ucAlign[3]; /* +0x5 */
     short a_xIndexTargetMT[10]; /* +0x8 */
     unsigned char a_ucMorphingAmountMT[10]; /* +0x1c */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
-};
-
-struct GLI_tdstZBufferForLight_ {
-    int lSizeX; /* +0x0 */
-    int lSizeY; /* +0x4 */
-    float fCoefX; /* +0x8 */
-    float fCoefY; /* +0xc */
-    int p_stZBufferMap; /* +0x10 */
-    int p_stMiddleZBufferMap; /* +0x14 */
-};
-
-struct GLI_tdstLight_ {
-    int b_lOnOff; /* +0x0 */
-    int bThisLightIsZBuffered; /* +0x4 */
-    int lTypeOfLight; /* +0x8 */
-    float xFar; /* +0xc */
-    float xNear; /* +0x10 */
-    float xLittleAlpha; /* +0x14 */
-    float xBigAlpha; /* +0x18 */
-    float xLittleTangent; /* +0x1c */
-    float xBigTangent; /* +0x20 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x24..0x2f */
-    MAT_tdstTransformation_ stMatrix; /* +0x30 */
-    GEO_tdstColor_ stColor; /* +0x90 */
-    float SqNear; /* +0xa0 */
-    float SqFar; /* +0xa4 */
-    float OOSqDiv; /* +0xa8 */
-    GLI_tdstZBufferForLight_ stZBuffer; /* +0xac */
-    unsigned char bValid; /* +0xc4 */
-    unsigned char ucObjectLighted; /* +0xc5 */
-    unsigned char bIsPainting; /* +0xc6 */
-    unsigned char ucIsAlpha; /* +0xc7 */
-    MTH3D_tdstVector_ xInter_Min_Pos; /* +0xc8 */
-    MTH3D_tdstVector_ xExter_Min_Pos; /* +0xd4 */
-    MTH3D_tdstVector_ xInter_Max_Pos; /* +0xe0 */
-    MTH3D_tdstVector_ xExter_Max_Pos; /* +0xec */
-    MTH3D_tdstVector_ xCenterBox; /* +0xf8 */
-    float xRadius; /* +0x104 */
-    float xIntensity_Min; /* +0x108 */
-    float xIntensity_Max; /* +0x10c */
-    GEO_tdstColor_ stBackgroundColor; /* +0x110 */
-    int bCreatesShadows; /* +0x120 */
 };
 
 struct anon_5 {
@@ -1198,20 +854,10 @@ struct tagGScontext {
     signed char iRegs; /* +0x222c */
 };
 
-struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn {
-    tdstAlwaysActiveCharacter_* hFirstElementDyn; /* +0x0 */
-    tdstAlwaysActiveCharacter_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
     short wLevelOfDetail; /* +0x0 */
     char cDisplayMode; /* +0x2 */
     HIE_tdstSuperObject_* hPointerOfSectorSO; /* +0x4 */
-};
-
-struct GEO_tdstDoubledIndex_ {
-    short a2_xIndex[2]; /* +0x0 */
 };
 
 struct anon_30 {
@@ -1270,39 +916,6 @@ struct tdstEventInTable_ {
     unsigned int u32SemaphoreId; /* +0x8 */
 };
 
-struct GLI_tdst2DVertex_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xOoZ; /* +0x8 */
-};
-
-struct GLI_tdstCamera_ {
-    int lCameraMode; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    MAT_tdstTransformation_ stMatrix; /* +0x10 */
-    float xAlphaX; /* +0x70 */
-    float xAlphaY; /* +0x74 */
-    float xNear; /* +0x78 */
-    float xFar; /* +0x7c */
-    float xScreen; /* +0x80 */
-    GLI_tdst2DVertex_ stScale; /* +0x84 */
-    GLI_tdst2DVertex_ stTrans; /* +0x90 */
-    float xXProjectionRatio; /* +0x9c */
-    float xYProjectionRatio; /* +0xa0 */
-    MTH3D_tdstVector_ stNormPlaneLeft; /* +0xa4 */
-    float xDistPlaneLeft; /* +0xb0 */
-    MTH3D_tdstVector_ stNormPlaneRight; /* +0xb4 */
-    float xDistPlaneRight; /* +0xc0 */
-    MTH3D_tdstVector_ stNormPlaneUp; /* +0xc4 */
-    float xDistPlaneUp; /* +0xd0 */
-    MTH3D_tdstVector_ stNormPlaneDown; /* +0xd4 */
-    float xDistPlaneDown; /* +0xe0 */
-    float xRatio; /* +0xe4 */
-    unsigned char ucCameraTransparency; /* +0xe8 */
-    float xTranspDist; /* +0xec */
-    unsigned char bCameraIsMirrored; /* +0xf0 */
-};
-
 struct Triangle_Disp_ {
     MTH4D_tdstVector_ Position[3]; /* +0x0 */
     float RGBAColor[4]; /* +0x30 */
@@ -1334,11 +947,6 @@ struct tdstAnim3d_ {
     unsigned char ucFlagMergeAnim; /* +0xf */
 };
 
-struct COL_tdstBoundingSphere_ {
-    MTH4D_tdstVector_ stCenterPoint; /* +0x0 */
-    float xRadius; /* +0x10 */
-};
-
 struct SECT_tdstListOfSOCharacters_ {
     HIE_tdstSuperObject_* hPointerOfCharacter; /* +0x0 */
     SECT_tdstListOfSOCharacters_* hNextBrotherDyn; /* +0x4 */
@@ -1361,29 +969,9 @@ struct IPO_tdstInstanciatedPhysicalObject_ {
     float fLastRatioUsed; /* +0x14 */
 };
 
-struct GEO_tdstVisualSet_ {
-    float xLastDistance; /* +0x0 */
-    short xNbLodDefinitions; /* +0x4 */
-    short xType; /* +0x6 */
-    int d_xThresholdsTable; /* +0x8 */
-    GEO_tduVSObject_* d_p_stLodDefinitions; /* +0xc */
-    int d_hRLI; /* +0x10 */
-    int lNumberOfRLI; /* +0x14 */
-};
-
 struct ACP_tdst2DUVValues_ {
     float xU; /* +0x0 */
     float xV; /* +0x4 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToSubAnimOpt {
-    tdstSubAnim_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct MOR_stMorphVector_ {
-    short xVertexIndex; /* +0x0 */
-    MTH3D_tdstVector_ stDeformationVector; /* +0x4 */
 };
 
 struct tagstVIFCode {
@@ -1430,12 +1018,6 @@ struct SECT_tdstListOfSOSectorsInCollisionInteraction_ {
 
 struct tdstSubAnim_ {
     tdstAnim3d_* p_stSubAnim; /* +0x0 */
-};
-
-struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn {
-    CINE_tdstChannelLink_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstChannelLink_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct CINE_tdstCineActor_ {
@@ -1533,40 +1115,11 @@ struct tdstFrame3d_ {
     unsigned char ucCacheEntry; /* +0x23 */
 };
 
-struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn {
-    tdstSubAnimInUse_* hFirstElementDyn; /* +0x0 */
-    tdstSubAnimInUse_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct MTH3D_tdstMatrix_ {
-    MTH3D_tdstVector_ stCol_0; /* +0x0 */
-    MTH3D_tdstVector_ stCol_1; /* +0xc */
-    MTH3D_tdstVector_ stCol_2; /* +0x18 */
-};
-
 struct tdstViewportManagement_ {
     HIE_tdstSuperObject_* hCamera; /* +0x0 */
     HIE_tdstSuperObject_* hTempCamera; /* +0x4 */
     GLI_tdstCamera_* p_stCamera; /* +0x8 */
     unsigned char bValid; /* +0xc */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct tdst3dData_ {
@@ -1657,29 +1210,6 @@ struct tdstEngineTimerStructure_ {
     _stTimerCount stRealTimeCount; /* +0x60 */
     _stTimerCount stPauseTime; /* +0x70 */
     unsigned int ulTickPerMS; /* +0x80 */
-};
-
-struct GLI_tdstSpecificAttributesFor3D_ {
-    GLI_tdstCamera_* p_stCam; /* +0x0 */
-    float xNear; /* +0x4 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn {
-    tdstNodeCamera_* hFirstElementDyn; /* +0x0 */
-    tdstNodeCamera_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToFamilyListDyn {
-    tdstFamilyList_* hFirstElementDyn; /* +0x0 */
-    tdstFamilyList_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn {
-    tdstNodeMainCharacter_* hFirstElementDyn; /* +0x0 */
-    tdstNodeMainCharacter_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct tdstEngineStructure_ {
@@ -1813,28 +1343,9 @@ struct tagGLlistdatas {
     int apData[3]; /* +0x4 */
 };
 
-union GEO_tduVSObject_ {
-    GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
-    MOR_stMorphObject_* p_stMorphObject; /* +0x0 */
-};
-
-struct GEO_tdstTripledIndex_ {
-    short a3_xIndex[3]; /* +0x0 */
-};
-
 struct SECT_tdstListOfSOSectorsInSoundInteraction_ {
     HIE_tdstSuperObject_* hPointerOfSectorSO; /* +0x0 */
     int lVolume; /* +0x4 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToStateOpt {
-    tdstState_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt {
-    tdstObjectsTablesList_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 struct tdstFamilyList_ {
@@ -1869,12 +1380,6 @@ struct tag_GLtexture {
     int iClutSize; /* +0x44 */
     int clut; /* +0x48 */
     unsigned char bClutUserMaintain; /* +0x4c */
-};
-
-struct MOR_stMorphObject_ {
-    GEO_tdstGeometricObject_* hBaseObject; /* +0x0 */
-    unsigned int ulNbVectors; /* +0x4 */
-    MOR_stMorphVector_* d_stMorphVector; /* +0x8 */
 };
 
 struct tdstObjectsTablesList_ {
@@ -1962,14 +1467,6 @@ struct tagGLtexindex {
     int nStart : 11; /* bit 10, byte +0x0 */
 };
 
-struct GMT_tdstCollideMaterial_ {
-    short wTypeOfZone; /* +0x0 */
-    unsigned short xIdentifier; /* +0x2 */
-    MTH3D_tdstVector_ stDirection; /* +0x4 */
-    float xCoeff; /* +0x10 */
-    unsigned short wTypeForAi; /* +0x14 */
-};
-
 struct tdstLipsSynchValue_ {
     char cCode; /* +0x0 */
     float xX; /* +0x4 */
@@ -2007,12 +1504,6 @@ struct PO_tdstPhysicalObject_ {
 struct tagListNodeSingle {
     unsigned int nIndex; /* +0x0 */
     tagListData* pData; /* +0x4 */
-};
-
-struct HIE_tdstModifierObject_ {
-    GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
-    int lMulIntensity; /* +0x4 */
-    int lAddIntensity; /* +0x8 */
 };
 
 struct tdstNodeCamera_ {
@@ -2072,16 +1563,6 @@ struct tagGLlistpool {
     tagListNodeSingle aSingleIndex[64]; /* +0x4 */
     tagListNode* pFirstNode; /* +0x204 */
     tagListNode* pLastNode; /* +0x208 */
-};
-
-struct WP_tdstGraphNode_ {
-    WP_tdstGraphNode_* hNextBrotherDyn; /* +0x0 */
-    WP_tdstGraphNode_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToWP_tdhGraphNodeDyn* hFatherDyn; /* +0x8 */
-    WP_tdstWayPoint_* m_hWayPoint; /* +0xc */
-    int m_lTypeOfWP; /* +0x10 */
-    int m_lTypeOfWPInit; /* +0x14 */
-    WP_tdstListOfArc_* m_hListOfArc; /* +0x18 */
 };
 
 struct tagGLcontext {

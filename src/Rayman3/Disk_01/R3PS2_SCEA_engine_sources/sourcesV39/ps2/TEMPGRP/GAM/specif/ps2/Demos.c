@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\Demos.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,7 +12,6 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -291,7 +288,6 @@ int printf(const char* fmt, ...);
 
 /* Word view of a vector: retail copies the components with lw/sw. */
 typedef union { MTH3D_tdstVector_ v; int i[3]; } tduDemoV;
-/* addr: 0x00287740  size: 420 bytes */
 void fn_vDecompressTransform(MAT_tdstTransformation_* hTransform, tdstDemoCompressedTransform_* _p_stCompressedTransform)
 {
     short* p;

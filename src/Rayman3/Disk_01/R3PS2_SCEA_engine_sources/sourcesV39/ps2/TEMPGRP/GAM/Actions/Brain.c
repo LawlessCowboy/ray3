@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\Brain.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,7 +11,6 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -111,7 +108,6 @@ void fn_vReinitAI(AI_tdstMind_* p_stMind);
 void fn_vSecondPassOfMindLoading(AI_tdstMind_* p_stMind, unsigned char bIsInFix, tdeObjectTreeInit_ eObjectInit);
 void AI_fn_vInsertDsgVarInSAI(AI_tdstMind_* p_stMind);
 
-/* addr: 0x0026d3e0  size: 8 bytes */
 unsigned int fn_ulBrainSizeOf(void)
 {
     return 0xC;

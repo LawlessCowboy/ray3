@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMMTH.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/DNM.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stMACDPID stMACDPID;
 typedef struct DNM_stDynamics DNM_stDynamics;
 typedef struct DNM_stDynamicsComplexBlock DNM_stDynamicsComplexBlock;
@@ -67,7 +64,6 @@ MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_s
     asm { madda.s _ay, _by }                                \
     asm { madd.s _result, _az, _bz }
 
-/* addr: 0x00302b40  size: 272 bytes */
 void MTH_fn_vVectorPlaneProjection(MTH3D_tdstVector_* _p_stResult, MTH3D_tdstVector_* _p_stSource, MTH3D_tdstVector_* _p_stPlaneNorm, MTH3D_tdstVector_* _p_stProjDirection)
 {
     float xDotProduct;

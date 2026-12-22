@@ -1,14 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/COL.h"
 #include "r3/DNM.h"
 #include "r3/GMT.h"
 #include "r3/HIE.h"
+#include "r3/WPArc.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -37,7 +35,6 @@ typedef union anon_1 anon_1;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
 typedef struct LST2_tdstAnchorToWP_tdhGraphNodeDyn LST2_tdstAnchorToWP_tdhGraphNodeDyn;
 typedef struct WP_tdstGraph_ WP_tdstGraph_;
-typedef struct WP_tdstArc_ WP_tdstArc_;
 typedef struct tdstSubAnim_ tdstSubAnim_;
 typedef struct tdstPLA_Hierarchy_ tdstPLA_Hierarchy_;
 typedef struct tdstPLA_Deformation_ tdstPLA_Deformation_;
@@ -66,7 +63,6 @@ typedef struct tdstSubAnimInUse_ tdstSubAnimInUse_;
 typedef union GEO_tduVSObject_ GEO_tduVSObject_;
 typedef struct WP_tdstGraphNode_ WP_tdstGraphNode_;
 typedef struct AI_tdstMind_ AI_tdstMind_;
-typedef struct LST2_tdstAnchorToWP_tdHandleOfArcDyn LST2_tdstAnchorToWP_tdHandleOfArcDyn;
 typedef struct LST2_tdstAnchorTotdxHandleToTransitionOpt LST2_tdstAnchorTotdxHandleToTransitionOpt;
 typedef struct LST2_tdstAnchorTotdxHandleToProhibitOpt LST2_tdstAnchorTotdxHandleToProhibitOpt;
 typedef struct tdstState_ tdstState_;
@@ -108,7 +104,6 @@ typedef struct stInfoTextAffiche_ stInfoTextAffiche_;
 typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn;
 typedef struct CINE_tdstCine_ CINE_tdstCine_;
 typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn;
-typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct AI_tdstAIModel_ AI_tdstAIModel_;
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
 typedef struct tdstMacro_ tdstMacro_;
@@ -1926,17 +1921,6 @@ struct WP_tdstGraph_ {
     LST2_tdstAnchorToWP_tdhGraphNodeDyn m_hListOfNode; /* +0x0 */
 };
 
-struct WP_tdstArc_ {
-    WP_tdstArc_* hNextBrotherDyn; /* +0x0 */
-    WP_tdstArc_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn* hFatherDyn; /* +0x8 */
-    WP_tdstGraphNode_* m_hNode; /* +0xc */
-    unsigned int m_ulCapability; /* +0x10 */
-    unsigned int m_ulCapabilityInit; /* +0x14 */
-    int m_lWeight; /* +0x18 */
-    int m_lWeightInit; /* +0x1c */
-};
-
 struct tdstSubAnim_ {
     tdstAnim3d_* p_stSubAnim; /* +0x0 */
 };
@@ -2312,12 +2296,6 @@ struct AI_tdstMind_ {
     tdstIntelligence_* p_stReflex; /* +0x8 */
     tdstDsgMem_* p_stDsgMem; /* +0xc */
     unsigned char bDoingIntel; /* +0x10 */
-};
-
-struct LST2_tdstAnchorToWP_tdHandleOfArcDyn {
-    WP_tdstArc_* hFirstElementDyn; /* +0x0 */
-    WP_tdstArc_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct LST2_tdstAnchorTotdxHandleToTransitionOpt {
@@ -2726,10 +2704,6 @@ struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
     SECT_tdstListOfSOCharacters_* hFirstElementDyn; /* +0x0 */
     SECT_tdstListOfSOCharacters_* hLastElementDyn; /* +0x4 */
     int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct WP_tdstListOfArc_ {
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn m_hArc; /* +0x0 */
 };
 
 struct AI_tdstAIModel_ {

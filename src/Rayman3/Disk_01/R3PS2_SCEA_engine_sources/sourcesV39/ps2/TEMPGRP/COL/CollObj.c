@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollObj.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/COL.h"
@@ -17,7 +15,6 @@
     asm { madda.s _y, _y }                 \
     asm { madd.s _result, _z, _z }
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct COL_tdstElementSpheres_ COL_tdstElementSpheres_;
 typedef struct COL_tdstElementIndexedTriangles_ COL_tdstElementIndexedTriangles_;

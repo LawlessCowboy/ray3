@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\FFB.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stDevice stDevice;
 typedef struct anon_0 anon_0;
 typedef struct INO_stForceFeedBack INO_stForceFeedBack;
@@ -87,7 +84,6 @@ signed char INO_fn_cPreCreateConstantFFBEffect(stDevice* hDev, float xFadeInStar
 #pragma optimization_level 4
 extern int scePadInfoMode(int, int, int, int);
 
-/* addr: 0x002f1b60  size: 104 bytes */
 void fn_vUpdateIsFfbTable(unsigned char _ucJoyNb)
 {
     INO_gs_a_bIsForceFeedBack[_ucJoyNb] = scePadInfoMode(

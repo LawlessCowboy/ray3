@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\FIL\fil_pub.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/FIL.h"
@@ -15,7 +13,6 @@ unsigned int FIL_fn_ulGetNumberOfFiles(FIL_tdstFileNameList_* hHandleToFileNameL
 
 extern unsigned char Erm_fn_ucInitErrMsg(unsigned char);
 
-/* addr: 0x00258490  size: 56 bytes */
 void FIL_fn_vFirstInit(void)
 {
     if (g_ucFILModuleId == 255)

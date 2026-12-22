@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawInterf.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/Version.h"
@@ -11,8 +9,8 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -20,8 +18,6 @@ typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 typedef struct tagListData tagListData;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
@@ -71,7 +67,6 @@ typedef struct anon_30 anon_30;
 typedef struct anon_40 anon_40;
 typedef struct anon_39 anon_39;
 typedef struct tagGScontext tagGScontext;
-typedef struct tagGLlistcalls tagGLlistcalls;
 
 struct tagListData {
     unsigned int eMode; /* +0x0 */
@@ -87,17 +82,6 @@ struct tagListData {
     unsigned long ModFlgs; /* +0x28 */
     float (*pLastExecDmaBuffer)[4]; /* +0x30 */
     signed char ucSDLObjectReserveSize; /* +0x34 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
 };
 
 struct anon_0 {
@@ -986,12 +970,6 @@ struct tagGScontext {
     signed char iRegs; /* +0x222c */
 };
 
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 unsigned int g_ProgressSizeToRead;
 unsigned int g_ProgressSizeHaveRead;
 unsigned int g_ProgressTime;
@@ -1097,7 +1075,6 @@ void GLI_vProgressCallBack(unsigned int NbBytesReadThisTime);
 
 extern _GL_BUFFERINFO g_stBufferInfo;
 
-/* addr: 0x002b6d90  size: 8 bytes */
 void GLI_vDisplayLogo(void)
 {
 }
@@ -2032,7 +2009,6 @@ void ClearScreenAfterInit(void)
 
 void GLI_PrintDebugString(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 /* Retail keeps the 0x110 frame for the unused GamedataDir buffer and calls

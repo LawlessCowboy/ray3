@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MS_Micro.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,7 +11,6 @@
 
 extern void* memcpy(void*, const void*, size_t);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -194,8 +191,6 @@ HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* p_stSta
 
 DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_*);
 float fn_rClampValue(float r_Value);
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MS_Micro.c lines 132–132 */
-/* addr: 0x00273330  size: 8 bytes */
 unsigned int fn_ulMicroSizeOf(void)
 {
     return sizeof(tdstMicro_);
@@ -339,7 +334,6 @@ tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex)
 }
 #pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MS_Micro.c lines 354–378 */
 static inline int fn_bGetMicroPosition(int s32_ObjectId, _stVector* pst_Vector)
 {
     MSMicroVector st_Vertex;

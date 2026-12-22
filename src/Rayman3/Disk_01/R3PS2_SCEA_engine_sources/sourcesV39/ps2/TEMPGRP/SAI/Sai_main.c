@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SAI\Sai_main.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/SAI.h"
@@ -12,7 +10,6 @@ extern RND_tdstRandom_ RND_g_stRandomStructure;
 unsigned char g_ucSAIModuleId = 0xFF;
 SAI_tdstInternalStructure_ SAI_g_stInternalStructure;
 
-/* addr: 0x003191f0  size: 56 bytes */
 void SAI_fn_vFirstInit(void)
 {
     if (g_ucSAIModuleId == 255)

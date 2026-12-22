@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\HieMtStk.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/COL.h"
@@ -12,7 +10,6 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct MOR_stMorphObject_ MOR_stMorphObject_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 
@@ -40,7 +37,6 @@ unsigned char HIE_fn_bLoadIdentity(void);
 void HIE_fn_vInitMatrixStack(void);
 void HIE_fn_vCreateMatrixStack(void);
 
-/* addr: 0x00320430  size: 56 bytes */
 MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
 {
     MAT_tdstTransformation_* hReturn;

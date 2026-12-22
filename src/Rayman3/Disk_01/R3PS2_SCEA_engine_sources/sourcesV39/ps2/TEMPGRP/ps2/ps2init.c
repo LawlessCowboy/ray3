@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\ps2\ps2init.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include "r3/Version.h"
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_19 anon_19;
 typedef struct anon_6 anon_6;
 typedef struct anon_2 anon_2;

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\ConvFunc.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -16,7 +14,6 @@ typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
 typedef struct tdstGetSetParam_ tdstGetSetParam_;
 typedef tdstNodeInterpret_* (*tdstFunctionPointer_)(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;

@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\Tobies.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/MTH.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _Toby_Part_ _Toby_Part_;
 
@@ -37,7 +34,6 @@ void Toby_Destroy(unsigned int IDNumber);
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
-/* addr: 0x001ea500  size: 180 bytes */
 void Toby_DestroyAll(void)
 {
     unsigned int i;

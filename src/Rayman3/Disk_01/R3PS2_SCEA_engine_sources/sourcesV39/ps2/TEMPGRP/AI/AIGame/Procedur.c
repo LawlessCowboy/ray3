@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Procedur.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/Version.h"
@@ -13,8 +11,8 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/WPArc.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -39,9 +37,6 @@ typedef struct anon_5 anon_5;
 typedef struct AI_tdstBatchOrder_ AI_tdstBatchOrder_;
 typedef struct stTfmtStatus_ stTfmtStatus_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct LST2_tdstAnchorToWP_tdHandleOfArcDyn LST2_tdstAnchorToWP_tdHandleOfArcDyn;
-typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
-typedef struct WP_tdstArc_ WP_tdstArc_;
 typedef struct anon_2 anon_2;
 typedef struct _stMenuPause _stMenuPause;
 
@@ -200,27 +195,6 @@ struct tdstSuperObjectLinks_ {
     tdeSOL_ObjType_* eTypeOfLinkedObj; /* +0x7c */
     MAT_tdstTransformation_* POS_InitOfLinkedObj; /* +0x80 */
     tdeSOL_ObjPersistence_* ePersistenceOfLinkedObj; /* +0x84 */
-};
-
-struct LST2_tdstAnchorToWP_tdHandleOfArcDyn {
-    WP_tdstArc_* hFirstElementDyn; /* +0x0 */
-    WP_tdstArc_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct WP_tdstListOfArc_ {
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn m_hArc; /* +0x0 */
-};
-
-struct WP_tdstArc_ {
-    WP_tdstArc_* hNextBrotherDyn; /* +0x0 */
-    WP_tdstArc_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn* hFatherDyn; /* +0x8 */
-    WP_tdstGraphNode_* m_hNode; /* +0xc */
-    unsigned int m_ulCapability; /* +0x10 */
-    unsigned int m_ulCapabilityInit; /* +0x14 */
-    int m_lWeight; /* +0x18 */
-    int m_lWeightInit; /* +0x1c */
 };
 
 struct anon_2 {

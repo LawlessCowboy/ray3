@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Material.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -10,7 +8,6 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
@@ -116,7 +113,6 @@ unsigned char EngineIsFrozen(void);
 void* HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char ucMode);
 void* memset(void* p, int c, size_t n);
 
-/* addr: 0x002aa0f0  size: 304 bytes */
 void GLI_xCreateMaterial(GLI_tdstMaterial_** hMaterial)
 {
     *hMaterial = (GLI_tdstMaterial_*)HMU_fn_p_vMalloc(sizeof(GLI_tdstMaterial_), 0);

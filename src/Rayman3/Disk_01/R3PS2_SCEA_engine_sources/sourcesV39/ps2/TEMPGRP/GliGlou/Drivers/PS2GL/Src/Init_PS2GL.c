@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\Init_PS2GL.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/Version.h"
@@ -11,8 +9,8 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -68,9 +66,6 @@ typedef struct anon_15 anon_15;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct tagGLcontext tagGLcontext;
 typedef struct anon_9 anon_9;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct tagListData tagListData;
 
 struct anon_0 {
@@ -959,23 +954,6 @@ struct anon_9 {
     tagGLprimbuf* pPrimBuf; /* +0x18 */
 };
 
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 struct tagListData {
     unsigned int eMode; /* +0x0 */
     tagGLlistcalls* pCalls; /* +0x4 */
@@ -1190,7 +1168,6 @@ void PS2glInternalSetScreenCalebration(unsigned int target, unsigned int uiNewVa
 void TR_Report(void);
 void GLI_vManageStuffForRasters(void);
 
-/* addr: 0x002a8510  size: 12 bytes */
 void GLI_fn_vTimerPS2Counter(unsigned int* pCount)
 {
     register unsigned int counter;
@@ -1301,7 +1278,6 @@ int MyDMAInterruptHandler(void);
 
 void GLI_vStartSoundCounter(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void GLI_vEndSoundCounter(void)
@@ -1441,7 +1417,6 @@ void GLI_DRV_vClearDevice(int ZBuffer, int ColorBuffer, unsigned int Color)
 
 void GLI_vSecondInitPS2GL(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void GLI_v_InformJustLoadedLevel(void)

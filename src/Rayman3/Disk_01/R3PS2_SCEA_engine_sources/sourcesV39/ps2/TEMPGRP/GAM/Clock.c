@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Clock.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -10,7 +8,6 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct WP_tdstGraph_ WP_tdstGraph_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
@@ -60,7 +57,6 @@ short TMR_fn_wInitLibrary(void);
 short TMR_fn_wCreateTimer(short wTimerType);
 unsigned long long fn_ulTimerTickPerSecond(short wTimerType);
 
-/* addr: 0x0025e6a0  size: 80 bytes */
 void fn_vFirstInitEngineClock(void)
 {
 

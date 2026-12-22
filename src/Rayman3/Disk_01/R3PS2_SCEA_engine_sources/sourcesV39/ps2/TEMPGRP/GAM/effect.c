@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\effect.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/DNM.h"
@@ -8,7 +6,6 @@
 #include "r3/GEO.h"
 #include "r3/MAT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct DNM_stMecObstacle DNM_stMecObstacle;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
@@ -74,7 +71,6 @@ void COL_fn_vResetNbCollidedEdges(void);
 HIE_tdstSuperObject_* fn_h_SectInfoGetCurrentSector(struct tdstSectInfo_* h_SectInfo);
 void COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject_* _hCharacter, HIE_tdstSuperObject_* _hSector, MAT_tdstTransformation_* _p_stStartMatrix, MAT_tdstTransformation_* _p_stEndMatrix);
 
-/* addr: 0x0025f0a0  size: 8 bytes */
 void fn_vInitWaterStreakEffect(void)
 {
 }

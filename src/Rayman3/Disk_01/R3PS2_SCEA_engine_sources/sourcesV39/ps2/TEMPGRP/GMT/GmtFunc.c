@@ -6,7 +6,6 @@
  * GMT_tdstCollideMaterial_ records emitted by other translation units, and
  * globals from their GP-relative .symtab entries.
  */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GMT.h"

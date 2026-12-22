@@ -1,65 +1,23 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\VUSprites.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/GLIMat.h"
+#include "r3/GS.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct aggregate aggregate;
 typedef struct CSpriteController CSpriteController;
-typedef struct sceGsTexflush sceGsTexflush;
-typedef struct GLI_tdstUVTransformation GLI_tdstUVTransformation;
-typedef struct GLI_tdstMultiTextureMaterial GLI_tdstMultiTextureMaterial;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct sceGsBitbltbuf sceGsBitbltbuf;
-typedef struct sceGsSignal sceGsSignal;
 typedef struct sceGsPrim sceGsPrim;
-typedef struct sceGsRgbaq sceGsRgbaq;
-typedef struct sceGsSt sceGsSt;
-typedef struct sceGsUv sceGsUv;
-typedef struct sceGsXyzf sceGsXyzf;
-typedef struct sceGsXyz sceGsXyz;
-typedef struct sceGsTex0 sceGsTex0;
-typedef struct sceGsClamp sceGsClamp;
-typedef struct sceGsFog sceGsFog;
-typedef struct sceGsTex1 sceGsTex1;
-typedef struct sceGsTex2 sceGsTex2;
-typedef struct sceGsXyoffset sceGsXyoffset;
-typedef struct sceGsPrmodecont sceGsPrmodecont;
 typedef struct sceGsPrmode sceGsPrmode;
-typedef struct sceGsTexclut sceGsTexclut;
-typedef struct sceGsScanmsk sceGsScanmsk;
-typedef struct sceGsMiptbp1 sceGsMiptbp1;
-typedef struct sceGsMiptbp2 sceGsMiptbp2;
-typedef struct sceGsTexa sceGsTexa;
-typedef struct sceGsFogcol sceGsFogcol;
-typedef struct sceGsScissor sceGsScissor;
-typedef struct sceGsAlpha sceGsAlpha;
-typedef struct sceGsDimx sceGsDimx;
-typedef struct sceGsDthe sceGsDthe;
-typedef struct sceGsColclamp sceGsColclamp;
 typedef struct sceGsTest sceGsTest;
-typedef struct sceGsPabe sceGsPabe;
-typedef struct sceGsFba sceGsFba;
-typedef struct sceGsFrame sceGsFrame;
-typedef struct sceGsZbuf sceGsZbuf;
-typedef struct sceGsTrxpos sceGsTrxpos;
-typedef struct sceGsTrxreg sceGsTrxreg;
-typedef struct sceGsTrxdir sceGsTrxdir;
-typedef struct sceGsLabel sceGsLabel;
-typedef union QWORD QWORD;
 typedef struct tagGScontext tagGScontext;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
-typedef struct sceGifTag sceGifTag;
 typedef struct tagGsLoadImage tagGsLoadImage;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct tagGLcontext tagGLcontext;
 typedef struct tagListData tagListData;
 typedef struct tagGLprimbuf tagGLprimbuf;
-typedef struct stParamBegin stParamBegin;
 
 struct CSpriteController {
     int m_SpBufferVP[2]; /* +0x0 */
@@ -125,31 +83,6 @@ struct CSpriteController {
     CSpriteController(unsigned int MaxNbSprites);
 };
 
-struct sceGsTexflush {
-    unsigned long pad00; /* +0x0 */
-};
-
-struct GLI_tdstUVTransformation {
-    float stMat[2][2]; /* +0x0 */
-    float stTrans[2]; /* +0x10 */
-};
-
-struct GLI_tdstMultiTextureMaterial {
-    GLI_tdstTexture_* pst_Texture; /* +0x0 */
-    char c_Operator; /* +0x4 */
-    char c_ColorOperator; /* +0x5 */
-    char c_UVSource; /* +0x6 */
-    char c_Flags; /* +0x7 */
-    unsigned int ulTextureProperties; /* +0x8 */
-    GLI_tdstUVTransformation st_UVStaticPos; /* +0xc */
-    GLI_tdstUVTransformation st_UVDynamicPos; /* +0x24 */
-    float fDynamicAngle; /* +0x3c */
-    float fStaticAngle; /* +0x40 */
-    unsigned int ulSetMaterialFunction; /* +0x44 */
-    float fScaleU; /* +0x48 */
-    float fScaleV; /* +0x4c */
-};
-
 struct GLI_tdstMaterial_ {
     unsigned int xMaterialType; /* +0x0 */
     GEO_tdstColor_ stAmbient; /* +0x4 */
@@ -176,26 +109,6 @@ struct GLI_tdstMaterial_ {
     GLI_tdstMultiTextureMaterial a_stMultiMaterial[4]; /* +0x88 */
 };
 
-struct sceGsBitbltbuf {
-    unsigned long SBP : 14; /* bit 0, byte +0x0 */
-    unsigned long pad14 : 2; /* bit 14, byte +0x0 */
-    unsigned long SBW : 6; /* bit 16, byte +0x0 */
-    unsigned long pad22 : 2; /* bit 22, byte +0x0 */
-    unsigned long SPSM : 6; /* bit 24, byte +0x0 */
-    unsigned long pad30 : 2; /* bit 30, byte +0x0 */
-    unsigned long DBP : 14; /* bit 32, byte +0x0 */
-    unsigned long pad46 : 2; /* bit 46, byte +0x0 */
-    unsigned long DBW : 6; /* bit 48, byte +0x0 */
-    unsigned long pad54 : 2; /* bit 54, byte +0x0 */
-    unsigned long DPSM : 6; /* bit 56, byte +0x0 */
-    unsigned long pad62 : 2; /* bit 62, byte +0x0 */
-};
-
-struct sceGsSignal {
-    unsigned int ID; /* +0x0 */
-    unsigned int IDMSK; /* +0x4 */
-};
-
 struct sceGsPrim {
     unsigned long PRIM : 3; /* bit 0, byte +0x0 */
     unsigned long IIP : 1; /* bit 3, byte +0x0 */
@@ -207,106 +120,6 @@ struct sceGsPrim {
     unsigned long CTXT : 1; /* bit 9, byte +0x0 */
     unsigned long FIX : 1; /* bit 10, byte +0x0 */
     unsigned long pad11 : 53; /* bit 11, byte +0x0 */
-};
-
-struct sceGsRgbaq {
-    unsigned int R : 8; /* bit 0, byte +0x0 */
-    unsigned int G : 8; /* bit 8, byte +0x0 */
-    unsigned int B : 8; /* bit 16, byte +0x0 */
-    unsigned int A : 8; /* bit 24, byte +0x0 */
-    float Q; /* +0x4 */
-};
-
-struct sceGsSt {
-    float S; /* +0x0 */
-    float T; /* +0x4 */
-};
-
-struct sceGsUv {
-    unsigned long U : 14; /* bit 0, byte +0x0 */
-    unsigned long pad14 : 2; /* bit 14, byte +0x0 */
-    unsigned long V : 14; /* bit 16, byte +0x0 */
-    unsigned long pad30 : 34; /* bit 30, byte +0x0 */
-};
-
-struct sceGsXyzf {
-    unsigned long X : 16; /* bit 0, byte +0x0 */
-    unsigned long Y : 16; /* bit 16, byte +0x0 */
-    unsigned long Z : 24; /* bit 32, byte +0x0 */
-    unsigned long F : 8; /* bit 56, byte +0x0 */
-};
-
-struct sceGsXyz {
-    unsigned long X : 16; /* bit 0, byte +0x0 */
-    unsigned long Y : 16; /* bit 16, byte +0x0 */
-    unsigned long Z : 32; /* bit 32, byte +0x0 */
-};
-
-struct sceGsTex0 {
-    unsigned long TBP0 : 14; /* bit 0, byte +0x0 */
-    unsigned long TBW : 6; /* bit 14, byte +0x0 */
-    unsigned long PSM : 6; /* bit 20, byte +0x0 */
-    unsigned long TW : 4; /* bit 26, byte +0x0 */
-    unsigned long TH : 4; /* bit 30, byte +0x0 */
-    unsigned long TCC : 1; /* bit 34, byte +0x0 */
-    unsigned long TFX : 2; /* bit 35, byte +0x0 */
-    unsigned long CBP : 14; /* bit 37, byte +0x0 */
-    unsigned long CPSM : 4; /* bit 51, byte +0x0 */
-    unsigned long CSM : 1; /* bit 55, byte +0x0 */
-    unsigned long CSA : 5; /* bit 56, byte +0x0 */
-    unsigned long CLD : 3; /* bit 61, byte +0x0 */
-};
-
-struct sceGsClamp {
-    unsigned long WMS : 2; /* bit 0, byte +0x0 */
-    unsigned long WMT : 2; /* bit 2, byte +0x0 */
-    unsigned long MINU : 10; /* bit 4, byte +0x0 */
-    unsigned long MAXU : 10; /* bit 14, byte +0x0 */
-    unsigned long MINV : 10; /* bit 24, byte +0x0 */
-    unsigned long MAXV : 10; /* bit 34, byte +0x0 */
-    unsigned long pad44 : 20; /* bit 44, byte +0x0 */
-};
-
-struct sceGsFog {
-    unsigned long pad00 : 56; /* bit 0, byte +0x0 */
-    unsigned long F : 8; /* bit 56, byte +0x0 */
-};
-
-struct sceGsTex1 {
-    unsigned long LCM : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 1; /* bit 1, byte +0x0 */
-    unsigned long MXL : 3; /* bit 2, byte +0x0 */
-    unsigned long MMAG : 1; /* bit 5, byte +0x0 */
-    unsigned long MMIN : 3; /* bit 6, byte +0x0 */
-    unsigned long MTBA : 1; /* bit 9, byte +0x0 */
-    unsigned long pad10 : 9; /* bit 10, byte +0x0 */
-    unsigned long L : 2; /* bit 19, byte +0x0 */
-    unsigned long pad21 : 11; /* bit 21, byte +0x0 */
-    unsigned long K : 12; /* bit 32, byte +0x0 */
-    unsigned long pad44 : 20; /* bit 44, byte +0x0 */
-};
-
-struct sceGsTex2 {
-    unsigned long pad00 : 20; /* bit 0, byte +0x0 */
-    unsigned long PSM : 6; /* bit 20, byte +0x0 */
-    unsigned long pad26 : 11; /* bit 26, byte +0x0 */
-    unsigned long CBP : 14; /* bit 37, byte +0x0 */
-    unsigned long CPSM : 4; /* bit 51, byte +0x0 */
-    unsigned long CSM : 1; /* bit 55, byte +0x0 */
-    unsigned long CSA : 5; /* bit 56, byte +0x0 */
-    unsigned long CLD : 3; /* bit 61, byte +0x0 */
-};
-
-struct sceGsXyoffset {
-    unsigned long OFX : 16; /* bit 0, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long OFY : 16; /* bit 32, byte +0x0 */
-    unsigned long pad48 : 16; /* bit 48, byte +0x0 */
-};
-
-struct sceGsPrmodecont {
-    unsigned long AC : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
 };
 
 struct sceGsPrmode {
@@ -322,120 +135,6 @@ struct sceGsPrmode {
     unsigned long pad11 : 53; /* bit 11, byte +0x0 */
 };
 
-struct sceGsTexclut {
-    unsigned long CBW : 6; /* bit 0, byte +0x0 */
-    unsigned long COU : 6; /* bit 6, byte +0x0 */
-    unsigned long COV : 10; /* bit 12, byte +0x0 */
-    unsigned long pad22 : 42; /* bit 22, byte +0x0 */
-};
-
-struct sceGsScanmsk {
-    unsigned long MSK : 2; /* bit 0, byte +0x0 */
-    unsigned long pad02 : 62; /* bit 2, byte +0x0 */
-};
-
-struct sceGsMiptbp1 {
-    unsigned long TBP1 : 14; /* bit 0, byte +0x0 */
-    unsigned long TBW1 : 6; /* bit 14, byte +0x0 */
-    unsigned long TBP2 : 14; /* bit 20, byte +0x0 */
-    unsigned long TBW2 : 6; /* bit 34, byte +0x0 */
-    unsigned long TBP3 : 14; /* bit 40, byte +0x0 */
-    unsigned long TBW3 : 6; /* bit 54, byte +0x0 */
-    unsigned long pad60 : 4; /* bit 60, byte +0x0 */
-};
-
-struct sceGsMiptbp2 {
-    unsigned long TBP4 : 14; /* bit 0, byte +0x0 */
-    unsigned long TBW4 : 6; /* bit 14, byte +0x0 */
-    unsigned long TBP5 : 14; /* bit 20, byte +0x0 */
-    unsigned long TBW5 : 6; /* bit 34, byte +0x0 */
-    unsigned long TBP6 : 14; /* bit 40, byte +0x0 */
-    unsigned long TBW6 : 6; /* bit 54, byte +0x0 */
-    unsigned long pad60 : 4; /* bit 60, byte +0x0 */
-};
-
-struct sceGsTexa {
-    unsigned long TA0 : 8; /* bit 0, byte +0x0 */
-    unsigned long pad08 : 7; /* bit 8, byte +0x0 */
-    unsigned long AEM : 1; /* bit 15, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long TA1 : 8; /* bit 32, byte +0x0 */
-    unsigned long pad40 : 24; /* bit 40, byte +0x0 */
-};
-
-struct sceGsFogcol {
-    unsigned long FCR : 8; /* bit 0, byte +0x0 */
-    unsigned long FCG : 8; /* bit 8, byte +0x0 */
-    unsigned long FCB : 8; /* bit 16, byte +0x0 */
-    unsigned long pad24 : 40; /* bit 24, byte +0x0 */
-};
-
-struct sceGsScissor {
-    unsigned long SCAX0 : 11; /* bit 0, byte +0x0 */
-    unsigned long pad11 : 5; /* bit 11, byte +0x0 */
-    unsigned long SCAX1 : 11; /* bit 16, byte +0x0 */
-    unsigned long pad27 : 5; /* bit 27, byte +0x0 */
-    unsigned long SCAY0 : 11; /* bit 32, byte +0x0 */
-    unsigned long pad43 : 5; /* bit 43, byte +0x0 */
-    unsigned long SCAY1 : 11; /* bit 48, byte +0x0 */
-    unsigned long pad59 : 5; /* bit 59, byte +0x0 */
-};
-
-struct sceGsAlpha {
-    unsigned long A : 2; /* bit 0, byte +0x0 */
-    unsigned long B : 2; /* bit 2, byte +0x0 */
-    unsigned long C : 2; /* bit 4, byte +0x0 */
-    unsigned long D : 2; /* bit 6, byte +0x0 */
-    unsigned long pad8 : 24; /* bit 8, byte +0x0 */
-    unsigned long FIX : 8; /* bit 32, byte +0x0 */
-    unsigned long pad40 : 24; /* bit 40, byte +0x0 */
-};
-
-struct sceGsDimx {
-    unsigned long DIMX00 : 3; /* bit 0, byte +0x0 */
-    unsigned long pad00 : 1; /* bit 3, byte +0x0 */
-    unsigned long DIMX01 : 3; /* bit 4, byte +0x0 */
-    unsigned long pad01 : 1; /* bit 7, byte +0x0 */
-    unsigned long DIMX02 : 3; /* bit 8, byte +0x0 */
-    unsigned long pad02 : 1; /* bit 11, byte +0x0 */
-    unsigned long DIMX03 : 3; /* bit 12, byte +0x0 */
-    unsigned long pad03 : 1; /* bit 15, byte +0x0 */
-    unsigned long DIMX10 : 3; /* bit 16, byte +0x0 */
-    unsigned long pad10 : 1; /* bit 19, byte +0x0 */
-    unsigned long DIMX11 : 3; /* bit 20, byte +0x0 */
-    unsigned long pad11 : 1; /* bit 23, byte +0x0 */
-    unsigned long DIMX12 : 3; /* bit 24, byte +0x0 */
-    unsigned long pad12 : 1; /* bit 27, byte +0x0 */
-    unsigned long DIMX13 : 3; /* bit 28, byte +0x0 */
-    unsigned long pad13 : 1; /* bit 31, byte +0x0 */
-    unsigned long DIMX20 : 3; /* bit 32, byte +0x0 */
-    unsigned long pad20 : 1; /* bit 35, byte +0x0 */
-    unsigned long DIMX21 : 3; /* bit 36, byte +0x0 */
-    unsigned long pad21 : 1; /* bit 39, byte +0x0 */
-    unsigned long DIMX22 : 3; /* bit 40, byte +0x0 */
-    unsigned long pad22 : 1; /* bit 43, byte +0x0 */
-    unsigned long DIMX23 : 3; /* bit 44, byte +0x0 */
-    unsigned long pad23 : 1; /* bit 47, byte +0x0 */
-    unsigned long DIMX30 : 3; /* bit 48, byte +0x0 */
-    unsigned long pad30 : 1; /* bit 51, byte +0x0 */
-    unsigned long DIMX31 : 3; /* bit 52, byte +0x0 */
-    unsigned long pad31 : 1; /* bit 55, byte +0x0 */
-    unsigned long DIMX32 : 3; /* bit 56, byte +0x0 */
-    unsigned long pad32 : 1; /* bit 59, byte +0x0 */
-    unsigned long DIMX33 : 3; /* bit 60, byte +0x0 */
-    unsigned long pad33 : 1; /* bit 63, byte +0x0 */
-};
-
-struct sceGsDthe {
-    unsigned long DTHE : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct sceGsColclamp {
-    unsigned long CLAMP : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
 struct sceGsTest {
     unsigned long ATE : 1; /* bit 0, byte +0x0 */
     unsigned long ATST : 3; /* bit 1, byte +0x0 */
@@ -446,135 +145,6 @@ struct sceGsTest {
     unsigned long ZTE : 1; /* bit 16, byte +0x0 */
     unsigned long ZTST : 2; /* bit 17, byte +0x0 */
     unsigned long pad19 : 45; /* bit 19, byte +0x0 */
-};
-
-struct sceGsPabe {
-    unsigned long PABE : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct sceGsFba {
-    unsigned long FBA : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct sceGsFrame {
-    unsigned long FBP : 9; /* bit 0, byte +0x0 */
-    unsigned long pad09 : 7; /* bit 9, byte +0x0 */
-    unsigned long FBW : 6; /* bit 16, byte +0x0 */
-    unsigned long pad22 : 2; /* bit 22, byte +0x0 */
-    unsigned long PSM : 6; /* bit 24, byte +0x0 */
-    unsigned long pad30 : 2; /* bit 30, byte +0x0 */
-    unsigned long FBMSK : 32; /* bit 32, byte +0x0 */
-};
-
-struct sceGsZbuf {
-    unsigned long ZBP : 9; /* bit 0, byte +0x0 */
-    unsigned long pad09 : 15; /* bit 9, byte +0x0 */
-    unsigned long PSM : 4; /* bit 24, byte +0x0 */
-    unsigned long pad28 : 4; /* bit 28, byte +0x0 */
-    unsigned long ZMSK : 1; /* bit 32, byte +0x0 */
-    unsigned long pad33 : 31; /* bit 33, byte +0x0 */
-};
-
-struct sceGsTrxpos {
-    unsigned long SSAX : 11; /* bit 0, byte +0x0 */
-    unsigned long pad11 : 5; /* bit 11, byte +0x0 */
-    unsigned long SSAY : 11; /* bit 16, byte +0x0 */
-    unsigned long pad27 : 5; /* bit 27, byte +0x0 */
-    unsigned long DSAX : 11; /* bit 32, byte +0x0 */
-    unsigned long pad43 : 5; /* bit 43, byte +0x0 */
-    unsigned long DSAY : 11; /* bit 48, byte +0x0 */
-    unsigned long DIR : 2; /* bit 59, byte +0x0 */
-    unsigned long pad61 : 3; /* bit 61, byte +0x0 */
-};
-
-struct sceGsTrxreg {
-    unsigned long RRW : 12; /* bit 0, byte +0x0 */
-    unsigned long pad12 : 20; /* bit 12, byte +0x0 */
-    unsigned long RRH : 12; /* bit 32, byte +0x0 */
-    unsigned long pad44 : 20; /* bit 44, byte +0x0 */
-};
-
-struct sceGsTrxdir {
-    unsigned long XDR : 2; /* bit 0, byte +0x0 */
-    unsigned long pad02 : 62; /* bit 2, byte +0x0 */
-};
-
-struct sceGsLabel {
-    unsigned int ID; /* +0x0 */
-    unsigned int IDMSK; /* +0x4 */
-};
-
-union QWORD {
-    signed char bData[16]; /* +0x0 */
-    unsigned char ubData[16]; /* +0x0 */
-    short sData[8]; /* +0x0 */
-    unsigned short usData[8]; /* +0x0 */
-    int iData[4]; /* +0x0 */
-    unsigned int uiData[4]; /* +0x0 */
-    long i64Data[2]; /* +0x0 */
-    unsigned long u64Data[2]; /* +0x0 */
-    float fData[4]; /* +0x0 */
-    double dData[2]; /* +0x0 */
-};
-
-struct GS_tdstModFlgs {
-    unsigned char PRIM_Modified : 1; /* bit 0, byte +0x0 */
-    unsigned char RGBAQ_Modified : 1; /* bit 1, byte +0x0 */
-    unsigned char ST_Modified : 1; /* bit 2, byte +0x0 */
-    unsigned char UV_Modified : 1; /* bit 3, byte +0x0 */
-    unsigned char XYZF2_Modified : 1; /* bit 4, byte +0x0 */
-    unsigned char XYZ2_Modified : 1; /* bit 5, byte +0x0 */
-    unsigned char TEX0_1_Modified : 1; /* bit 6, byte +0x0 */
-    unsigned char TEX0_2_Modified : 1; /* bit 7, byte +0x0 */
-    unsigned char CLAMP_1_Modified : 1; /* bit 8, byte +0x0 */
-    unsigned char CLAMP_2_Modified : 1; /* bit 9, byte +0x0 */
-    unsigned char FOG_Modified : 1; /* bit 10, byte +0x0 */
-    unsigned char XYZF3_Modified : 1; /* bit 11, byte +0x0 */
-    unsigned char XYZ3_Modified : 1; /* bit 12, byte +0x0 */
-    unsigned char TEX1_1_Modified : 1; /* bit 13, byte +0x0 */
-    unsigned char TEX1_2_Modified : 1; /* bit 14, byte +0x0 */
-    unsigned char TEX2_1_Modified : 1; /* bit 15, byte +0x0 */
-    unsigned char TEX2_2_Modified : 1; /* bit 16, byte +0x0 */
-    unsigned char XYOFFSET_1_Modified : 1; /* bit 17, byte +0x0 */
-    unsigned char XYOFFSET_2_Modified : 1; /* bit 18, byte +0x0 */
-    unsigned char PRMODECONT_Modified : 1; /* bit 19, byte +0x0 */
-    unsigned char PRMODE_Modified : 1; /* bit 20, byte +0x0 */
-    unsigned char TEXCLUT_Modified : 1; /* bit 21, byte +0x0 */
-    unsigned char SCANMSK_Modified : 1; /* bit 22, byte +0x0 */
-    unsigned char MIPTBP1_1_Modified : 1; /* bit 23, byte +0x0 */
-    unsigned char MIPTBP1_2_Modified : 1; /* bit 24, byte +0x0 */
-    unsigned char MIPTBP2_1_Modified : 1; /* bit 25, byte +0x0 */
-    unsigned char MIPTBP2_2_Modified : 1; /* bit 26, byte +0x0 */
-    unsigned char TEXA_Modified : 1; /* bit 27, byte +0x0 */
-    unsigned char FOGCOL_Modified : 1; /* bit 28, byte +0x0 */
-    unsigned char TEXFLUSH_Modified : 1; /* bit 29, byte +0x0 */
-    unsigned char SCISSOR_1_Modified : 1; /* bit 30, byte +0x0 */
-    unsigned char SCISSOR_2_Modified : 1; /* bit 31, byte +0x0 */
-    unsigned char ALPHA_1_Modified : 1; /* bit 32, byte +0x0 */
-    unsigned char ALPHA_2_Modified : 1; /* bit 33, byte +0x0 */
-    unsigned char DIMX_Modified : 1; /* bit 34, byte +0x0 */
-    unsigned char DTHE_Modified : 1; /* bit 35, byte +0x0 */
-    unsigned char COLCLAMP_Modified : 1; /* bit 36, byte +0x0 */
-    unsigned char TEST_1_Modified : 1; /* bit 37, byte +0x0 */
-    unsigned char TEST_2_Modified : 1; /* bit 38, byte +0x0 */
-    unsigned char PABE_Modified : 1; /* bit 39, byte +0x0 */
-    unsigned char FBA_1_Modified : 1; /* bit 40, byte +0x0 */
-    unsigned char FBA_2_Modified : 1; /* bit 41, byte +0x0 */
-    unsigned char FRAME_1_Modified : 1; /* bit 42, byte +0x0 */
-    unsigned char FRAME_2_Modified : 1; /* bit 43, byte +0x0 */
-    unsigned char ZBUF_1_Modified : 1; /* bit 44, byte +0x0 */
-    unsigned char ZBUF_2_Modified : 1; /* bit 45, byte +0x0 */
-    unsigned char BITBLTBUF_Modified : 1; /* bit 46, byte +0x0 */
-    unsigned char TRXPOS_Modified : 1; /* bit 47, byte +0x0 */
-    unsigned char TRXREG_Modified : 1; /* bit 48, byte +0x0 */
-    unsigned char TRXDIR_Modified : 1; /* bit 49, byte +0x0 */
-    unsigned char HWREG_Modified : 1; /* bit 50, byte +0x0 */
-    unsigned char SIGNAL_Modified : 1; /* bit 51, byte +0x0 */
-    unsigned char FINISH_Modified : 1; /* bit 52, byte +0x0 */
-    unsigned char LABEL_Modified : 1; /* bit 53, byte +0x6 */
-    unsigned char _extractor_padding_00[1];
 };
 
 struct tagGScontext {
@@ -640,50 +210,6 @@ struct tagGScontext {
     QWORD* pqCurrent; /* +0x2224 */
     sceGifTag* pCurTag; /* +0x2228 */
     signed char iRegs; /* +0x222c */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
-struct sceGifTag {
-    unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
-    unsigned long EOP : 1; /* bit 15, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long id : 14; /* bit 32, byte +0x0 */
-    unsigned long PRE : 1; /* bit 46, byte +0x0 */
-    unsigned long PRIM : 11; /* bit 47, byte +0x0 */
-    unsigned long FLG : 2; /* bit 58, byte +0x0 */
-    unsigned long NREG : 4; /* bit 60, byte +0x0 */
-    unsigned long REGS0 : 4; /* bit 0, byte +0x8 */
-    unsigned long REGS1 : 4; /* bit 4, byte +0x8 */
-    unsigned long REGS2 : 4; /* bit 8, byte +0x8 */
-    unsigned long REGS3 : 4; /* bit 12, byte +0x8 */
-    unsigned long REGS4 : 4; /* bit 16, byte +0x8 */
-    unsigned long REGS5 : 4; /* bit 20, byte +0x8 */
-    unsigned long REGS6 : 4; /* bit 24, byte +0x8 */
-    unsigned long REGS7 : 4; /* bit 28, byte +0x8 */
-    unsigned long REGS8 : 4; /* bit 32, byte +0x8 */
-    unsigned long REGS9 : 4; /* bit 36, byte +0x8 */
-    unsigned long REGS10 : 4; /* bit 40, byte +0x8 */
-    unsigned long REGS11 : 4; /* bit 44, byte +0x8 */
-    unsigned long REGS12 : 4; /* bit 48, byte +0x8 */
-    unsigned long REGS13 : 4; /* bit 52, byte +0x8 */
-    unsigned long REGS14 : 4; /* bit 56, byte +0x8 */
-    unsigned long REGS15 : 4; /* bit 60, byte +0x8 */
 };
 
 struct tagGsLoadImage {
@@ -1036,13 +562,6 @@ struct tagGLprimbuf {
     int vData[4]; /* +0x40 */
 };
 
-struct stParamBegin {
-    float vObjectBS[4]; /* +0x0 */
-    unsigned char bFinalCompile; /* +0x10 */
-    unsigned int mode; /* +0x14 */
-    tagGLprimbuf* pPrimBuf; /* +0x18 */
-};
-
 CSpriteController *pSpriteController;
 unsigned int GLI_g_UseAlphaTest;
 float GLI_BIG_GLOBALS_xGlobalAlpha;
@@ -1110,122 +629,8 @@ int CSpriteController::SimpleSpriteOriented_WithUVs(MTH3D_tdstVector_* pPosition
     unsigned int UMin;
     float (*pV)[4];
     unsigned int* param0;
-    /* TODO: decompile from asm/... */
 }
 
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 700
- *   +0x0004 -> line 707
- *   +0x0008 -> line 700
- *   +0x000c -> line 707
- *   +0x0010 -> line 700
- *   +0x0014 -> line 707
- *   +0x0018 -> line 700
- *   +0x001c -> line 707
- *   +0x0020 -> line 700
- *   +0x0024 -> line 707
- *   +0x0028 -> line 700
- *   +0x002c -> line 707
- *   +0x0030 -> line 700
- *   +0x0034 -> line 707
- *   +0x0038 -> line 700
- *   +0x003c -> line 707
- *   +0x0040 -> line 700
- *   +0x005c -> line 707
- *   +0x0060 -> line 708
- *   +0x0064 -> line 700
- *   +0x0068 -> line 707
- *   +0x006c -> line 700
- *   +0x0070 -> line 711
- *   +0x0074 -> line 700
- *   +0x0078 -> line 707
- *   +0x007c -> line 700
- *   +0x0080 -> line 707
- *   +0x0084 -> line 700
- *   +0x0088 -> line 707
- *   +0x008c -> line 700
- *   +0x0090 -> line 707
- *   +0x0094 -> line 700
- *   +0x0098 -> line 707
- *   +0x009c -> line 700
- *   +0x00a0 -> line 707
- *   +0x00a4 -> line 700
- *   +0x00a8 -> line 707
- *   +0x00ac -> line 700
- *   +0x00b0 -> line 707
- *   +0x00b4 -> line 700
- *   +0x00b8 -> line 707
- *   +0x00bc -> line 700
- *   +0x00c0 -> line 707
- *   +0x00c4 -> line 700
- *   +0x00c8 -> line 707
- *   +0x00cc -> line 700
- *   +0x00d0 -> line 707
- *   +0x00d4 -> line 700
- *   +0x00d8 -> line 707
- *   +0x00dc -> line 700
- *   +0x00e0 -> line 707
- *   +0x00e4 -> line 700
- *   +0x00e8 -> line 707
- *   +0x00ec -> line 700
- *   +0x00f0 -> line 707
- *   +0x00f4 -> line 700
- *   +0x00f8 -> line 707
- *   +0x00fc -> line 700
- *   +0x0100 -> line 707
- *   +0x0104 -> line 700
- *   +0x0108 -> line 707
- *   +0x010c -> line 700
- *   +0x0110 -> line 707
- *   +0x0114 -> line 700
- *   +0x0118 -> line 707
- *   +0x011c -> line 700
- *   +0x0120 -> line 707
- *   +0x0124 -> line 700
- *   +0x0128 -> line 707
- *   +0x012c -> line 700
- *   +0x0130 -> line 707
- *   +0x0134 -> line 700
- *   +0x0138 -> line 707
- *   +0x013c -> line 700
- *   +0x0140 -> line 707
- *   +0x0144 -> line 700
- *   +0x0148 -> line 707
- *   +0x014c -> line 700
- *   +0x0150 -> line 707
- *   +0x0154 -> line 700
- *   +0x0158 -> line 707
- *   +0x015c -> line 700
- *   +0x0160 -> line 707
- *   +0x0164 -> line 700
- *   +0x0168 -> line 707
- *   +0x016c -> line 700
- *   +0x0170 -> line 707
- *   +0x0174 -> line 700
- *   +0x0178 -> line 707
- *   +0x017c -> line 700
- *   +0x0180 -> line 707
- *   +0x0184 -> line 700
- *   +0x0188 -> line 707
- *   +0x018c -> line 700
- *   +0x0190 -> line 707
- *   +0x0194 -> line 700
- *   +0x0198 -> line 707
- *   +0x019c -> line 700
- *   +0x01a0 -> line 707
- *   +0x01a4 -> line 700
- *   +0x01a8 -> line 707
- *   +0x01ac -> line 700
- *   +0x01b0 -> line 707
- *   +0x01b4 -> line 700
- *   +0x01b8 -> line 707
- *   +0x01bc -> line 700
- *   +0x01c0 -> line 707
- *   +0x01c4 -> line 700
- *   +0x01c8 -> line 707
- *   Place reconstructed statements at these boundaries;
- *   compare a candidate object's line table as an extra checkpoint.
- */
 extern "C" float cosf(float x);
 extern "C" float sinf(float x);
 
@@ -2920,12 +2325,10 @@ extern "C" void GLI_vDrawWorldQuadWithUVsAndFade(GLD_tdstViewportAttributes_* pa
 
 extern "C" void GLI_vDrawWorldTwoTrianglesWithUVs(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 extern "C" void GLI_v_DisplayTobies(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 /* The debug record lists 7 parameters, but all three retail callers pass a0-a3/t0 and

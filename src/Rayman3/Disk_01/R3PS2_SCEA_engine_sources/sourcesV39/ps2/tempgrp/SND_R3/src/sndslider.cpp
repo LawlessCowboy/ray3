@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndslider.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -30,7 +28,6 @@ extern "C" void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
 
 unsigned char fn_bCreateVolumeModifier(const char* pch_Buffer, float f32x_Volume);
 
-/* addr: 0x001867c0  size: 112 bytes */
 extern "C" int SND_fn_s32AddVolumeLineSound(void)
 {
     static int s32_LineId = 0;

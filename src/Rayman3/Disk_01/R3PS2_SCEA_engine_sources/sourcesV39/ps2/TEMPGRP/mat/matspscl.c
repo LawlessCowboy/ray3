@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/MAT.h"
@@ -20,7 +18,6 @@ void MAT_fn_vScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_s
 /* Retail uses sqrt.s, which C cannot express (sqrtf becomes a library call). */
 #define MTH_SQRT_TO(_result, _value) asm { sqrt.s _result, _value }
 
-/* addr: 0x002fe4d0  size: 400 bytes */
 void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
 {
     MTH4D_tdstMatrix_* p_stMatrix;
@@ -120,8 +117,6 @@ inline float MTH4D_xSqr3(float xX, float yY, float zZ)
 
 float PS2SQRTF(float x);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c lines 98–170 */
-
 void MAT_fn_vScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale)
 {
     MTH4D_tdstMatrix_* p_stMatrix;
@@ -198,7 +193,6 @@ void MAT_fn_vScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_s
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c lines 178–295 */
 void MAT_fn_vSetZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
 {
     MTH4D_tdstMatrix_* p_stMatrix;
@@ -313,7 +307,6 @@ void MAT_fn_vSetZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c lines 303–419 */
 void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale)
 {
     MTH4D_tdstMatrix_* p_stMatrix;
@@ -440,7 +433,6 @@ void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c lines 427–521 */
 void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSource)
 {
     MTH4D_tdstMatrix_* p_stMatrix;
@@ -524,7 +516,6 @@ void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c lines 576–601 */
 void MAT_fn_vGetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScaleVector)
 {
     switch (_hTransform->eType)
@@ -549,7 +540,6 @@ void MAT_fn_vGetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c lines 616–668 */
 float MAT_fn_xGetMaxScaleNonOpt(MAT_tdstTransformation_* _hTransform)
 {
     MTH4D_tdstVector_* p_stScale;
@@ -591,7 +581,6 @@ float MAT_fn_xGetMaxScaleNonOpt(MAT_tdstTransformation_* _hTransform)
     return xMax;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c lines 681–712 */
 float MAT_fn_xGetXScale(MAT_tdstTransformation_* _hTransform)
 {
     float xScale;
@@ -625,7 +614,6 @@ float MAT_fn_xGetXScale(MAT_tdstTransformation_* _hTransform)
     return xScale;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matspscl.c lines 725–756 */
 float MAT_fn_xGetYScale(MAT_tdstTransformation_* _hTransform)
 {
     float xScale;

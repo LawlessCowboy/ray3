@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\WParc.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -11,6 +9,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/WPArc.h"
 
 /* Defined by the AI runtime; this TU only references the module id. */
 extern unsigned char g_ucAIModuleId;
@@ -21,7 +20,6 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
 unsigned char fn_bScriptTransitionDeallocationCondition(void);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -29,32 +27,8 @@ typedef struct tdstDynam_ tdstDynam_;
 typedef struct tdstLipsSynchroTable_ tdstLipsSynchroTable_;
 typedef struct tdstParticleGenerator_ tdstParticleGenerator_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct LST2_tdstAnchorToWP_tdHandleOfArcDyn LST2_tdstAnchorToWP_tdHandleOfArcDyn;
-typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
-typedef struct WP_tdstArc_ WP_tdstArc_;
 typedef union anon_0 anon_0;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
-
-struct LST2_tdstAnchorToWP_tdHandleOfArcDyn {
-    WP_tdstArc_* hFirstElementDyn; /* +0x0 */
-    WP_tdstArc_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct WP_tdstListOfArc_ {
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn m_hArc; /* +0x0 */
-};
-
-struct WP_tdstArc_ {
-    WP_tdstArc_* hNextBrotherDyn; /* +0x0 */
-    WP_tdstArc_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn* hFatherDyn; /* +0x8 */
-    WP_tdstGraphNode_* m_hNode; /* +0xc */
-    unsigned int m_ulCapability; /* +0x10 */
-    unsigned int m_ulCapabilityInit; /* +0x14 */
-    int m_lWeight; /* +0x18 */
-    int m_lWeightInit; /* +0x1c */
-};
 
 union anon_0 {
     tduIdInterpret_ uId; /* +0x0 */
@@ -102,7 +76,6 @@ void WPARCLST_fn_vDestroy(WP_tdstListOfArc_* hList);
     (_p_stList)->lNumberOfElementsDyn++; \
 }
 
-/* addr: 0x001feeb0  size: 80 bytes */
 WP_tdstListOfArc_* WPARCLST_fn_hInit(void)
 {
     WP_tdstListOfArc_* hList;

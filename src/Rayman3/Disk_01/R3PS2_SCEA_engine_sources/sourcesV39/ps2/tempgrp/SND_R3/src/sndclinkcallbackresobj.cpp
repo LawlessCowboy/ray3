@@ -1,12 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinkcallbackresobj.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CVarAccess CVarAccess;
-typedef struct V3Ds V3Ds;
 typedef struct C3DDirection C3DDirection;
 typedef struct C3DParam C3DParam;
 typedef struct CResObjState CResObjState;
@@ -16,7 +14,6 @@ typedef struct CVolumeActorModifier CVolumeActorModifier;
 typedef struct smap smap;
 typedef struct CCmdInterface CCmdInterface;
 typedef struct CResType CResType;
-typedef struct C2DParams C2DParams;
 typedef struct CResObj CResObj;
 typedef struct CProgramContext CProgramContext;
 typedef struct sstring sstring;
@@ -42,12 +39,6 @@ typedef enum _Redbl {
     _Red = 0,
     _Black = 1,
 } _Redbl;
-
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
-};
 
 struct C3DDirection {
     V3Ds m_oFront; /* +0x0 */
@@ -132,13 +123,6 @@ struct CResType {
     CCmdInterface m_oInterface; /* +0x4 */
     int m_czResDataClassName; /* +0x38 */
     smap m_oCommands; /* +0x3c */
-};
-
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
 };
 
 struct CResObj {

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Texture.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GLI.h"
@@ -19,7 +17,6 @@ int TEX_fn_lGetTextureCaps(GLI_tdstTexture_* p_stTexture);
 int TEX_fn_lGetTextureRealWidth(GLI_tdstTexture_* p_stTexture);
 int TEX_fn_lGetTextureRealHeight(GLI_tdstTexture_* p_stTexture);
 
-/* addr: 0x002ab360  size: 16 bytes */
 void TEX_vSetTextureQualityLevel(GLI_tdstTexture_* p_stTexture, char ucTextQuality)
 {
     p_stTexture->lTextureQuality = ucTextQuality;

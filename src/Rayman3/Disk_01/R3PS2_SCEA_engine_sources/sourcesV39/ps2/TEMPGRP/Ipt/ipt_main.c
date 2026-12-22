@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ipt\ipt_main.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/IPT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct stDevice stDevice;
 typedef struct IPT_tdstDevice_ IPT_tdstDevice_;
@@ -217,7 +214,6 @@ unsigned char IPT_fn_bIsKeyWordValid_Sequence(IPT_tdstKeyWordElement_* hKeyWordE
 unsigned char IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdstKeyWordElement_* hKeyWordElement);
 unsigned char IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdstKeyWordElement_* hKeyWordElement);
 
-/* addr: 0x002f73d0  size: 48 bytes */
 void IPT_fn_vFirstInitInput(void)
 {
     if (g_ucIPTModuleId == 255)

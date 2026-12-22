@@ -1,15 +1,14 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeethrd.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/CINE.h"
+#include "r3/SAI.h"
+#include "r3/SECT.h"
 
 #pragma exceptions off
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _usnd_STimerStruct _usnd_STimerStruct;
 typedef struct ThreadParam ThreadParam;
-typedef struct SemaParam SemaParam;
 
 extern "C" void DeleteSema(int);
 extern "C" int CreateSema(SemaParam* pst_Param);
@@ -57,15 +56,6 @@ struct ThreadParam {
     int waitType; /* +0x24 */
     int waitId; /* +0x28 */
     int wakeupCount; /* +0x2c */
-};
-
-struct SemaParam {
-    int currentCount; /* +0x0 */
-    int maxCount; /* +0x4 */
-    int initCount; /* +0x8 */
-    int numWaitThreads; /* +0xc */
-    unsigned int attr; /* +0x10 */
-    unsigned int option; /* +0x14 */
 };
 
 unsigned long usnd_guiTickT0;

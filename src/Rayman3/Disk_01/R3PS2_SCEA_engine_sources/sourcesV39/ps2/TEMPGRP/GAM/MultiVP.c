@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\MultiVP.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,7 +11,6 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -1100,8 +1097,6 @@ unsigned char GAM_MultiVP_fn_ucGetMaxNumberOfPlayers(void);
 HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber);
 void CAM_fn_vCineInfoSetSuperObjectTargeted(tdstInternalStructurCineinfo_* _hIntCineinfo, HIE_tdstSuperObject_* _hSuperObject);
 
-
-/* addr: 0x00267df0  size: 12 bytes */
 unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
 {
     return g_stEngineStructure.ucNumberOfPlayersInMultiMode;

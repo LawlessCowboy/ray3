@@ -1,11 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSpriteGen.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
@@ -43,9 +41,6 @@ typedef struct GLI_SpecificPS2GL_Structure_ GLI_SpecificPS2GL_Structure_;
 typedef struct anon_18 anon_18;
 typedef struct anon_21 anon_21;
 typedef struct anon_22 anon_22;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_24 anon_24;
 typedef struct anon_26 anon_26;
 typedef struct anon_27 anon_27;
@@ -779,23 +774,6 @@ struct anon_22 {
     unsigned int IDMSK; /* +0x4 */
 };
 
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 struct anon_24 {
     float S; /* +0x0 */
     float T; /* +0x4 */
@@ -1168,7 +1146,6 @@ inline void J_vAcquireSpriteVectors(GLI_tdstMaterial_* pMat, float sx, float sy)
     GLI_g_stYVect.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * sy;
 }
 
-/* addr: 0x002bc760  size: 1048 bytes */
 void J_DrawSpriteGenList(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pParticleList, unsigned int NbSprites)
 {
     unsigned int i;

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\ps2\ps2exceptions.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -32,7 +30,6 @@ int InitThread(void);
 int GetThreadId(void);
 int ReferThreadStatus(int tid, ThreadParam* info);
 
-/* addr: 0x00318d90  size: 40 bytes */
 int channel_debug_printf(int a0, int a1, ...)
 {
     return 0;

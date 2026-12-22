@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\gamopt.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -13,7 +11,6 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct WP_tdstGraph_ WP_tdstGraph_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -143,7 +140,6 @@ unsigned char GAM_fn_bUpdateSavingFile(void);
 extern void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
 extern void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
 
-/* addr: 0x00280600  size: 452 bytes */
 void fn_vValidateAllOption(void)
 {
     g_stGameOptions.s32VolumeSound = M_Clamp(g_stGameOptions.s32VolumeSound, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, g_stGameOptions.s32VolumeSound); VID_fn_vSetVideoSoundVolume(g_stGameOptions.s32VolumeSound);

@@ -1,6 +1,3 @@
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
-
 #include <stddef.h>
 #include "r3/AI.h"
 #include "r3/COL.h"
@@ -12,7 +9,6 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -957,7 +953,6 @@ void CAM_fn_vLoadCameraConstants(void);
 void GAM_fn_vSetEngineInLevelMode(void);
 void CAM_fn_vReInitCameras(void);
 
-/* addr: 0x0026aa50  size: 52 bytes */
 HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber)
 {
     tdstViewportManagement_* p_stViewport;

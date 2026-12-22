@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -12,7 +10,6 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -79,10 +76,8 @@ unsigned char fn_bDoIntelligencePerso(HIE_tdstSuperObject_* p_SuperObjPerso);
 void AI_fn_vFirstInit(void);
 AI_tdstMind_* fn_pstAllocMind(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 1539–1668 */
 tdstActionTable_* fn_p_stSimulateAllocActionTable(char** p_ptr, unsigned char ucActionTableNbEntry);
 
-/* addr: 0x001fb810  size: 8 bytes */
 void fn_vTestUnusedComport(void)
 {
 }
@@ -186,8 +181,6 @@ inline void fn_vInsertOneDsgVarInSAI(void* p_vAddr, tdeDsgVarTypeId_ eDsgVarType
 
 unsigned char fn_bIntelligenceEngine(HIE_tdstSuperObject_* p_SuperObjPerso, tdstIntelligence_* p_stIntelligence);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 193–229 */
-
 AI_tdstMind_* fn_pstAllocMind(void)
 {
     extern void* HMU_fn_p_vMalloc(unsigned int u32Size,
@@ -204,14 +197,12 @@ AI_tdstMind_* fn_pstAllocMind(void)
     return p_stMind;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 232–241 */
 void AI_fn_vFirstInit(void)
 {
     if (g_ucAIModuleId == 255)
         g_ucAIModuleId = Erm_fn_ucInitErrMsg(g_ucAIModuleId);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 480–498 */
 unsigned char fn_bDoIntelligencePerso(HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     AI_tdstMind_* p_stPerso;
@@ -227,7 +218,6 @@ unsigned char fn_bDoIntelligencePerso(HIE_tdstSuperObject_* p_SuperObjPerso)
 /* The debug record decodes as int, but the result is returned unmasked from
  * the unsigned char fn_bIntelligenceEngine, like fn_bDoIntelligencePerso. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 504–520 */
 unsigned char fn_bDoReflexPerso(HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     AI_tdstMind_* p_stPerso;
@@ -240,7 +230,6 @@ unsigned char fn_bDoReflexPerso(HIE_tdstSuperObject_* p_SuperObjPerso)
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 698–758 */
 void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind_* p_stMind, tdeObjectTreeInit_ eObjIniType)
 {
     if (p_stMind != NULL)
@@ -297,7 +286,6 @@ void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind_* p_stMind, tdeObjectTreeI
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 785–831 */
 void ReinitDesignerVariables(AI_tdstMind_* p_stMind)
 {
     char* ptrDst;
@@ -337,7 +325,6 @@ void ReinitDesignerVariables(AI_tdstMind_* p_stMind)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 870–921 */
 void AI_fn_vInsertDsgVarInSAI(AI_tdstMind_* p_stMind)
 {
     if (p_stMind != NULL)
@@ -373,12 +360,10 @@ void AI_fn_vInsertDsgVarInSAI(AI_tdstMind_* p_stMind)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 1342–1342 */
 void fn_vSecondPassOfMindLoading(void)
 {
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 1386–1395 */
 void fn_vReinitAI(AI_tdstMind_* p_stMind)
 {
     if (p_stMind)
@@ -388,7 +373,6 @@ void fn_vReinitAI(AI_tdstMind_* p_stMind)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 1417–1426 */
 void fn_vReinitAIWithFlags(AI_tdstMind_* p_stMind, tdeObjectTreeInit_ eObjIniType)
 {
     if (p_stMind)
@@ -398,7 +382,6 @@ void fn_vReinitAIWithFlags(AI_tdstMind_* p_stMind, tdeObjectTreeInit_ eObjIniTyp
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\AI_Proto.c lines 1473–1514 */
 tdstActionTable_* fn_p_stSimulateAllocActionTable(char** p_ptr, unsigned char ucActionTableNbEntry)
 {
     tdstActionTable_* p_stActionTable;

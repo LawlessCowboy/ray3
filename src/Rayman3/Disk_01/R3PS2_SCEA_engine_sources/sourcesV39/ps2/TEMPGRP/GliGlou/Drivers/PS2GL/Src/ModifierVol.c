@@ -1,15 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\ModifierVol.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/MOR.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct GEO_tdstDoubledIndexDWORD_ GEO_tdstDoubledIndexDWORD_;
@@ -62,23 +57,6 @@ typedef struct anon_40 anon_40;
 typedef struct anon_39 anon_39;
 typedef struct tagGScontext tagGScontext;
 typedef struct tagGLcontext tagGLcontext;
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
 
 struct anon_0 {
     unsigned long pad00 : 20; /* bit 0, byte +0x0 */
@@ -1065,10 +1043,8 @@ void GLI_vSetDynShadowState(unsigned char bOnOff);
 void GLI_vDrawDynamicShadow(void);
 MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrix(void);
 
-/* addr: 0x002b3530  size: 8 bytes */
 void GLI_vSetModifierIntensity(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 static inline void GLI_vDrawObjectDynamicShadow(int p_stObj)

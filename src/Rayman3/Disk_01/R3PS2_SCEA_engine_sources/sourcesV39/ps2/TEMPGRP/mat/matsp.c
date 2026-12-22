@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matsp.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -77,7 +75,6 @@
 /* Unaligned view: copying it moves four floats through registers rather than lq/sq. */
 struct MAT_v4 { float a, b, c, d; };
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
 typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
@@ -151,8 +148,6 @@ typedef union MTH_tduVector4Words {
     unsigned int auWords[4];
 } MTH_tduVector4Words;
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matsp.c lines 102–105 */
-/* addr: 0x002fd530  size: 96 bytes */
 void MAT_fn_vSetIdentity(MAT_tdstTransformation_* _hTransform)
 {
     _hTransform->eType = MAT_eTransform_Identity;

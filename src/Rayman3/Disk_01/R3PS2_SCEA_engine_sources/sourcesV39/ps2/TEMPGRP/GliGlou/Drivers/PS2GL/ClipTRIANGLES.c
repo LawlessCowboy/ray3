@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\ClipTRIANGLES.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
@@ -60,7 +57,6 @@ GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, short xN
 void GLI_fn_vDrawMirror(void);
 void GLI_DRV_xSendListToViewport(void);
 
-/* addr: 0x002a5090  size: 8 bytes */
 void GLI_DRV_xClearViewingList(void)
 {
 }

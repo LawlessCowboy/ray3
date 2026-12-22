@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\SectList.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/SECT.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 /* SAI's private table state is referenced by the recovered wrapper below.
  * The original project supplied this through its shared SAI declarations;
@@ -36,7 +33,6 @@ void SECT_fn_vDesactivateSector(HIE_tdstSuperObject_* _hSectorSO);
 void SECT_fn_vRemoveSectorFromList(HIE_tdstSuperObject_* _hSectorSO);
 void SECT_fn_vActivateSector(HIE_tdstSuperObject_* _hSectorSO);
 
-/* addr: 0x00319c90  size: 96 bytes */
 void SECT_fn_vAddSectorInList(HIE_tdstSuperObject_* _hSectorSO)
 {
     SECT_tdstSector_* hSector = _hSectorSO->hLinkedObject.p_stSector;

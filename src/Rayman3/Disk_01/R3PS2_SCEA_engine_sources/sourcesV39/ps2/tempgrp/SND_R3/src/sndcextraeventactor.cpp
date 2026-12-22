@@ -1,9 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndcextraeventactor.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 
 extern "C" void usnd_free(void* pv);
 extern "C" void* usnd_malloc(unsigned int uiSize);
@@ -13,7 +13,6 @@ struct sallocator {};
 typedef int CFlow;
 typedef struct CExtraEventActorPool CExtraEventActorPool;
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 namespace usnd { struct CRTTIClass; }
 typedef usnd::CRTTIClass CRTTIClass;
 namespace usnd { struct CVarAccess; }
@@ -23,7 +22,6 @@ typedef struct pointer pointer;
 namespace usnd { struct CStringIsLess; }
 typedef usnd::CStringIsLess CStringIsLess;
 typedef struct stree stree;
-typedef struct V3Ds V3Ds;
 namespace usnd { struct C3DDirection; }
 typedef usnd::C3DDirection C3DDirection;
 typedef struct CExtraEventActor CExtraEventActor;
@@ -53,7 +51,6 @@ namespace usnd { struct CPitchActorModifier; }
 typedef usnd::CPitchActorModifier CPitchActorModifier;
 typedef struct spair spair;
 typedef struct sTreeNode sTreeNode;
-typedef struct C2DParams C2DParams;
 typedef struct const_iterator const_iterator;
 typedef union CVal CVal;
 namespace usnd { struct CRolloffParam; }
@@ -123,29 +120,10 @@ typedef struct stMiniStackDesc stMiniStackDesc;
 typedef struct iterator iterator;
 typedef struct CMarkerNotifTarget CMarkerNotifTarget;
 
-typedef enum tdeType {
-    EBASE = 0,
-    EARRAY = 1,
-    ESTRUCT = 2,
-    EOBJECT = 3,
-    ERESID = 4,
-    EENUM = 5,
-} tdeType;
-
 typedef enum _Redbl {
     _Red = 0,
     _Black = 1,
 } _Redbl;
-
-typedef enum tdeEventType {
-    EPLAYEVENT = 0,
-    ESTOPEVENT = 1,
-    EPITCHEVENT = 2,
-    EVOLUMEEVENT = 3,
-    EEXTRAEVENT = 4,
-    ESTOPALLEVENT = 5,
-    ESTOPANDGO = 6,
-} tdeEventType;
 
 typedef enum tdeBaseType {
     EINT = 0,
@@ -169,12 +147,6 @@ struct streebase {
 struct stree : streebase {
     sallocator allocator; /* +0xc */
     CStringIsLess key_compare; /* +0xd */
-};
-
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
 };
 
 struct usnd::C3DDirection {
@@ -394,13 +366,6 @@ struct spair {
 struct sTreeNode {
     /* C++ base sTreeLink at +0x0. */
     spair m_oValue; /* +0x10 */
-};
-
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
 };
 
 struct const_iterator {

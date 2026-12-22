@@ -1,11 +1,9 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_PixelOperation.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct anon_5 anon_5;
 typedef struct tagGLprimbuf tagGLprimbuf;
@@ -49,9 +47,6 @@ typedef struct anon_26 anon_26;
 typedef struct anon_52 anon_52;
 typedef struct anon_11 anon_11;
 typedef struct anon_13 anon_13;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_17 anon_17;
 typedef struct anon_18 anon_18;
 typedef struct anon_48 anon_48;
@@ -886,23 +881,6 @@ struct anon_13 {
     unsigned long pad01 : 63; /* bit 1, byte +0x0 */
 };
 
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 struct anon_17 {
     unsigned long pad00 : 20; /* bit 0, byte +0x0 */
     unsigned long PSM : 6; /* bit 20, byte +0x0 */
@@ -1699,42 +1677,34 @@ void impPS2glDrawPixels(int width, int height, unsigned int format, unsigned int
 
 void impPS2glPixelMapfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPixelMapuiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPixelMapusv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPixelStoref(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPixelStorei(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPixelTransferf(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPixelTransferi(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPixelZoom(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glRasterPos2d(double x, double y)

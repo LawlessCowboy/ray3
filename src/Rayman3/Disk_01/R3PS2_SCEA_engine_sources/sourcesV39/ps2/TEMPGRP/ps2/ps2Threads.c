@@ -1,20 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\ps2\ps2Threads.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/Version.h"
+#include "r3/CINE.h"
+#include "r3/SAI.h"
+#include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct _stCriticalSection _stCriticalSection;
 typedef struct ThreadParam ThreadParam;
-typedef struct SemaParam SemaParam;
-
-struct _stCriticalSection {
-    int Sid; /* +0x0 */
-    int OwnerThreadId; /* +0x4 */
-    int ReentrancyCount; /* +0x8 */
-};
 
 struct ThreadParam {
     int status; /* +0x0 */
@@ -29,15 +21,6 @@ struct ThreadParam {
     int waitType; /* +0x24 */
     int waitId; /* +0x28 */
     int wakeupCount; /* +0x2c */
-};
-
-struct SemaParam {
-    int currentCount; /* +0x0 */
-    int maxCount; /* +0x4 */
-    int initCount; /* +0x8 */
-    int numWaitThreads; /* +0xc */
-    unsigned int attr; /* +0x10 */
-    unsigned int option; /* +0x14 */
 };
 
 int g_iThreadDebugOutput;

@@ -1,11 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeeini.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CVarAccess CVarAccess;
 typedef struct CStringIsLess CStringIsLess;
 typedef int sallocator;
@@ -26,10 +25,8 @@ typedef struct CProgramContext CProgramContext;
 typedef struct CResData CResData;
 typedef struct sTreeLink sTreeLink;
 typedef struct CPitchActorModifier CPitchActorModifier;
-typedef struct V3Ds V3Ds;
 typedef struct C3DDirection C3DDirection;
 typedef struct C3DParam C3DParam;
-typedef struct C2DParams C2DParams;
 typedef struct CVolumeActorModifier CVolumeActorModifier;
 typedef struct CResObjState CResObjState;
 typedef struct CCritSect CCritSect;
@@ -48,29 +45,10 @@ typedef struct CSndVarType CSndVarType;
 typedef struct CActorModifiers CActorModifiers;
 typedef struct CResType CResType;
 
-typedef enum tdeEventType {
-    EPLAYEVENT = 0,
-    ESTOPEVENT = 1,
-    EPITCHEVENT = 2,
-    EVOLUMEEVENT = 3,
-    EEXTRAEVENT = 4,
-    ESTOPALLEVENT = 5,
-    ESTOPANDGO = 6,
-} tdeEventType;
-
 typedef enum _Redbl {
     _Red = 0,
     _Black = 1,
 } _Redbl;
-
-typedef enum tdeType {
-    EBASE = 0,
-    EARRAY = 1,
-    ESTRUCT = 2,
-    EOBJECT = 3,
-    ERESID = 4,
-    EENUM = 5,
-} tdeType;
 
 struct CStringIsLess {
     /* C++ base binary_function at +0x0. */
@@ -194,12 +172,6 @@ struct CPitchActorModifier {
     /* C++ base CActorModifiers at +0x0. */
 };
 
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
-};
-
 struct C3DDirection {
     V3Ds m_oFront; /* +0x0 */
     V3Ds m_oTop; /* +0xc */
@@ -209,13 +181,6 @@ struct C3DParam {
     V3Ds m_oPos; /* +0x0 */
     V3Ds m_oSpeed; /* +0xc */
     C3DDirection m_oDir; /* +0x18 */
-};
-
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
 };
 
 struct CVolumeActorModifier {

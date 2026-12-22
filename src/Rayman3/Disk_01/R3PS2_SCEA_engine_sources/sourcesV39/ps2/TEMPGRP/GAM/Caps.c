@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Caps.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -12,7 +10,6 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
@@ -717,7 +714,6 @@ void fn_vSubCapabilities(tdstEngineObject_* _p_stObject, unsigned int _ubf32Capa
 void fn_vAddCapabilities(tdstEngineObject_* _p_stObject, unsigned int _ubf32Capabilities);
 unsigned int fn_ulGetCapabilities(tdstEngineObject_* _p_stObject);
 
-/* addr: 0x0025d5b0  size: 12 bytes */
 void fn_vSetCapabilities(tdstEngineObject_* _p_stObject, unsigned int _ubf32Capabilities)
 {
     _p_stObject->h_StandardGame->ubf32Capabilities = _ubf32Capabilities;

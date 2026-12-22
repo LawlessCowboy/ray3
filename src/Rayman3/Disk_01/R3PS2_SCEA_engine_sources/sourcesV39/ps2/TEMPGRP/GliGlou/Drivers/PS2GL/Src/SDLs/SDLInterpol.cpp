@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLInterpol.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -13,7 +11,6 @@ struct C_SdlRef {
 extern void* (*PS2glAllocator64)(unsigned int);
 extern "C" int printf(const char*, ...);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct PS2GL_VU1_InterpolMatrixData_ PS2GL_VU1_InterpolMatrixData_;
 typedef struct tdstMatrixesOutSDLRemember_ tdstMatrixesOutSDLRemember_;
 
@@ -61,7 +58,6 @@ inline void PS2_M_vCopyMatrix(float (*_src)[4], float (*_dst)[4])
     }
 }
 
-/* addr: 0x002d8500  size: 100 bytes */
 void GLI_vSaveCameraMatrix(void)
 {
     PS2_M_vCopyMatrix(GLI_g_SDL_pNonInterpolatedCameraMatrix, GLI_g_PreviousCameraMatrix);
@@ -395,7 +391,7 @@ extern "C" void GLI_vInterpolAllNormalMatrix(void)
                 }
                 else
                 {
-                    p->pCameraMatrix = pCamMat[p->bMirror];
+                    p->pCameraMatrix = ((tMatrix4x4**)(int)pCamMat)[p->bMirror];
                 }
                 VU1ReUpdateMatrice(p);
             }
@@ -423,7 +419,7 @@ extern "C" void GLI_vFinalUpdateAllNormalMatrix(void)
             }
             else
             {
-                p->pCameraMatrix = pCamMat[p->bMirror];
+                p->pCameraMatrix = ((tMatrix4x4**)(int)pCamMat)[p->bMirror];
             }
             VU1ReUpdateMatrice(p);
         }

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\WPgraphe.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,8 +12,8 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/WPArc.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -30,9 +28,6 @@ typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
 /* Forward declaration required by the recovered source ordering.  The
  * random-path wrapper precedes the full definition in the original TU. */
 WP_tdstGraph_* WPG_fn_lBuildOrderedPath(WP_tdstGraph_*, WP_tdstWayPoint_*, int, int);
-typedef struct LST2_tdstAnchorToWP_tdHandleOfArcDyn LST2_tdstAnchorToWP_tdHandleOfArcDyn;
-typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
-typedef struct WP_tdstArc_ WP_tdstArc_;
 
 union anon_0 {
     tduIdInterpret_ uId; /* +0x0 */
@@ -44,27 +39,6 @@ struct tdstNodeInterpret_ {
     unsigned short uwNodeToSkip; /* +0x4 */
     unsigned char ucDepth; /* +0x6 */
     unsigned char eType; /* +0x7 */
-};
-
-struct LST2_tdstAnchorToWP_tdHandleOfArcDyn {
-    WP_tdstArc_* hFirstElementDyn; /* +0x0 */
-    WP_tdstArc_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct WP_tdstListOfArc_ {
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn m_hArc; /* +0x0 */
-};
-
-struct WP_tdstArc_ {
-    WP_tdstArc_* hNextBrotherDyn; /* +0x0 */
-    WP_tdstArc_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn* hFatherDyn; /* +0x8 */
-    WP_tdstGraphNode_* m_hNode; /* +0xc */
-    unsigned int m_ulCapability; /* +0x10 */
-    unsigned int m_ulCapabilityInit; /* +0x14 */
-    int m_lWeight; /* +0x18 */
-    int m_lWeightInit; /* +0x1c */
 };
 
 tdstEngineStructure_ g_stEngineStructure;
@@ -125,7 +99,6 @@ int WPG_fn_lAddWayPoint(WP_tdstGraph_* _hGraph, WP_tdstWayPoint_* _hWayPoint, in
 void WPG_fn_vDestroy(WP_tdstGraph_* hGraph);
 void WPG_fn_vClearAllocMode(void);
 
-/* addr: 0x00200a80  size: 8 bytes */
 void WPG_fn_vSetAllocMode(void)
 {
     GAM_fn_vPushAllocMode(2);

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndcsoundsemaphore.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -211,7 +209,6 @@ struct CSoundSemaphore : usnd::smap<int, CSoundSemaphoreInfo*, usnd::less<int>, 
  * the class body above. */
 void _NilElmt__Q24usnd9streebase(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 /* Placeholder destructor: the retail object destroys the container with
@@ -232,7 +229,6 @@ CSoundSemaphore::~CSoundSemaphore(void)
 void _Erase__Q24usnd215stree<i,Q24usnd32spair<Ci,P19CSoundSemaphoreInfo>,Q34usnd90smap<i,P19CSoundSemaphoreInfo,Q24usnd7less<i>,Q24usnd34sallocator<P19CSoundSemaphoreInfo>>4_Kfn,Q24usnd7less<i>,Q24usnd34sallocator<P19CSoundSemaphoreInfo>>FPQ34usnd215stree<i,Q24usnd32spair<Ci,P19CSoundSemaphoreInfo>,Q34usnd90smap<i,P19CSoundSemaphoreInfo,Q24usnd7less<i>,Q24usnd34sallocator<P19CSoundSemaphoreInfo>>4_Kfn,Q24usnd7less<i>,Q24usnd34sallocator<P19CSoundSemaphoreInfo>>9sTreeNode(sTreeNode* _pNode)
 {
     sTreeNode* _pNode2;
-    /* TODO: decompile from asm/... */
 }
 
 #endif

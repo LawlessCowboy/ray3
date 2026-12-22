@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\rm3\winmain.c */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 /* The debug records mark this .c unit as C++: main's function-local static
  * counter carries a C++ init guard (init$544). Everything keeps C linkage. */
@@ -9,8 +7,6 @@
 #include <stddef.h>
 
 extern "C" {
-
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stRECT stRECT;
 typedef struct stPOINT stPOINT;
 typedef struct GLD_tdstDeviceAttributes_ GLD_tdstDeviceAttributes_;

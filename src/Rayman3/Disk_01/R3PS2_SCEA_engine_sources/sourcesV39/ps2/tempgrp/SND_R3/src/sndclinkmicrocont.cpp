@@ -1,11 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinkmicrocont.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct less less;
 typedef struct stree stree;
 typedef struct sTreeLink sTreeLink;
@@ -18,7 +16,6 @@ typedef struct _tdstAllRetMicroSound _tdstAllRetMicroSound;
 typedef struct sset sset;
 namespace usnd { struct CMicrophone; }
 typedef usnd::CMicrophone CMicrophone;
-typedef struct V3Ds V3Ds;
 typedef struct C3DDirection C3DDirection;
 typedef struct smap smap;
 typedef struct iterator iterator;
@@ -105,12 +102,6 @@ struct _tdstAllRetMicroSound {
 
 struct sset {
     stree _Tr; /* +0x0 */
-};
-
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
 };
 
 struct C3DDirection {

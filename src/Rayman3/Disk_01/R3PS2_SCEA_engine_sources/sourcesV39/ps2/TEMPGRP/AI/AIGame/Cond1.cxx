@@ -1,8 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/AI.h"
+#include "r3/GEO.h"
+#include "r3/GMT.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
+#include "r3/WP.h"
 
 /* The retail null-vector test uses abs.s for each component. */
 inline float MTH_xAbs(float xValue)
@@ -12,12 +16,9 @@ inline float MTH_xAbs(float xValue)
     return xResult;
 }
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct DNM_stDynamics DNM_stDynamics;
 typedef struct DNM_stReport DNM_stReport;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct WP_tdstWayPoint_ WP_tdstWayPoint_;
 typedef struct tdstBrain_ tdstBrain_;
 typedef struct tdstCollSet_ tdstCollSet_;
 typedef struct tdstDynam_ tdstDynam_;
@@ -59,17 +60,6 @@ typedef struct {
     unsigned char xDemoMode;
 } tdstEngineStructure_;
 extern tdstEngineStructure_ g_stEngineStructure;
-struct MTH3D_tdstVector_ {
-    float xX;
-    float xY;
-    float xZ;
-};
-/* Recovered WPWayPt.c layout. */
-struct WP_tdstWayPoint_ {
-    MTH3D_tdstVector_ m_stVertex;
-    float m_xRadius;
-    HIE_tdstSuperObject_* m_hSuperObject;
-};
 extern "C" void WP_fnv_WayPoint_ComputeLocation(WP_tdstWayPoint_*, MTH3D_tdstVector_*);
 struct GMT_tdstGameMaterial_;
 struct DNM_stObstacle {
@@ -79,16 +69,6 @@ struct DNM_stObstacle {
     GMT_tdstGameMaterial_* hMyMaterial; /* +0x1c */
     GMT_tdstGameMaterial_* hCollidedMaterial; /* +0x20 */
     HIE_tdstSuperObject_* mp_stSupObj; /* +0x24 */
-};
-
-struct MTH_stRotation {
-    float m_xAngle; /* +0x0 */
-    MTH3D_tdstVector_ m_stAxis; /* +0x4 */
-};
-
-struct MTH_stMove {
-    MTH3D_tdstVector_ m_stLinear; /* +0x0 */
-    MTH_stRotation m_stAngular; /* +0xc */
 };
 
 struct DNM_stReport {
@@ -114,31 +94,12 @@ typedef enum MAT_tdeTranformationType_ {
     MAT_eTransform_RotationZoom = 6, MAT_eTransform_RotationScale = 7,
     MAT_eTransform_ComplexRotationScale = 8, MAT_eTransform_Undefined = 9
 } MAT_tdeTranformationType_;
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct MTH4D_tdstMatrix_ {
-    MTH4D_tdstVector_ stCol_0; /* +0x0 */
-    MTH4D_tdstVector_ stCol_1; /* +0x10 */
-    MTH4D_tdstVector_ stCol_2; /* +0x20 */
-    MTH4D_tdstVector_ stCol_3; /* +0x30 */
-};
 
 struct MAT_tdstTransformation_ {
     MAT_tdeTranformationType_ eType; /* +0x0 */
     unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
     MTH4D_tdstMatrix_ stTransformMatrix; /* +0x10 */
     MTH4D_tdstVector_ stScaleVector; /* +0x50 */
-};
-
-struct MTH3D_tdstMatrix_ {
-    MTH3D_tdstVector_ stCol_0; /* +0x0 */
-    MTH3D_tdstVector_ stCol_1; /* +0xc */
-    MTH3D_tdstVector_ stCol_2; /* +0x18 */
 };
 
 struct DNM_stDynamicsBaseBlock {
@@ -369,13 +330,6 @@ struct AI_tdstAIModel_;
 struct tdstIntelligence_;
 struct tdstDsgMem_;
 struct GMT_tdstGameMaterial_;
-struct AI_tdstMind_ {
-    AI_tdstAIModel_* p_stAIModel;
-    tdstIntelligence_* p_stIntelligence;
-    tdstIntelligence_* p_stReflex;
-    tdstDsgMem_* p_stDsgMem;
-    unsigned char bDoingIntel;
-};
 extern "C" unsigned char fn_ucSetDsgVar(unsigned char, unsigned char, AI_tdstMind_*, tdstGetSetParam_*);
 extern "C" tdstNodeInterpret_* fn_p_stOperatorGetPerso(HIE_tdstSuperObject_*, tdstNodeInterpret_*, HIE_tdstSuperObject_**);
 extern "C" tdstNodeInterpret_* fn_p_stSkipThisArgument(tdstNodeInterpret_*);
@@ -469,7 +423,6 @@ inline unsigned char TestCollidedMaterial(GMT_tdstGameMaterial_* hMaterial, unsi
     return xTestMask == (xTestMask & xIdentifier);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 14–69 */
 tdstNodeInterpret_* fn_p_stZDMCollideWithObstacle(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     unsigned short xTestMask;
@@ -509,7 +462,6 @@ tdstNodeInterpret_* fn_p_stZDMCollideWithObstacle(HIE_tdstSuperObject_* p_SuperO
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 85–137 */
 tdstNodeInterpret_* fn_p_stCustomBitsCond(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     unsigned int ulMask;
@@ -544,7 +496,6 @@ tdstNodeInterpret_* fn_p_stCustomBitsCond(HIE_tdstSuperObject_* p_SuperObjPerso,
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 150–193 */
 tdstNodeInterpret_* fn_p_stCollisionWP(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     MTH3D_tdstVector_ stPosWP;
@@ -591,7 +542,6 @@ tdstNodeInterpret_* fn_p_stCollisionWP(HIE_tdstSuperObject_* p_SuperObjPerso, td
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 209–221 */
 #pragma optimize_for_size off
 tdstNodeInterpret_* fn_p_stNullVector(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
@@ -617,7 +567,6 @@ tdstNodeInterpret_* fn_p_stNullVector(HIE_tdstSuperObject_* p_SuperObjPerso, tds
 union tduVector3Words { MTH3D_tdstVector_ v; unsigned int w[3]; };
 inline void AI_vCopyVectorF(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pSrc) { *(tduVector3Words*)_pDst = *(tduVector3Words*)_pSrc; }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 231–395 */
 tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     DNM_stDynamics* pstDynamic;
@@ -730,7 +679,6 @@ tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso,
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 407–439 */
 tdstNodeInterpret_* fn_p_stCheckAnimEnd(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -755,7 +703,6 @@ tdstNodeInterpret_* fn_p_stCheckAnimEnd(HIE_tdstSuperObject_* p_SuperObjPerso, t
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 450–469 */
 tdstNodeInterpret_* fn_p_stCheckAnimSmooth(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -772,7 +719,6 @@ tdstNodeInterpret_* fn_p_stCheckAnimSmooth(HIE_tdstSuperObject_* p_SuperObjPerso
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 478–524 */
 tdstNodeInterpret_* fn_p_stHierarchySon(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstDynam_* h_Dynam;
@@ -810,7 +756,6 @@ tdstNodeInterpret_* fn_p_stHierarchySon(HIE_tdstSuperObject_* p_SuperObjPerso, t
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 542–631 */
 tdstNodeInterpret_* fn_p_stCheckCapabilities(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -858,7 +803,6 @@ tdstNodeInterpret_* fn_p_stCheckCapabilities(HIE_tdstSuperObject_* p_SuperObjPer
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 642–655 */
 tdstNodeInterpret_* fn_p_stIsPersoActive(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstGetSetParam_ stParam;
@@ -870,7 +814,6 @@ tdstNodeInterpret_* fn_p_stIsPersoActive(HIE_tdstSuperObject_* p_SuperObjPerso, 
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 670–708 */
 tdstNodeInterpret_* fn_p_stIsCollisionFlag(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstCollSet_* hCollSet;
@@ -899,7 +842,6 @@ tdstNodeInterpret_* fn_p_stIsCollisionFlag(HIE_tdstSuperObject_* p_SuperObjPerso
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 720–757 */
 tdstNodeInterpret_* fn_p_stIsOf(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -929,7 +871,6 @@ tdstNodeInterpret_* fn_p_stIsOf(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeI
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 777–792 */
 tdstNodeInterpret_* fn_p_stAJoypadIsConnected(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstGetSetParam_ stParam;
@@ -938,28 +879,24 @@ tdstNodeInterpret_* fn_p_stAJoypadIsConnected(HIE_tdstSuperObject_* p_SuperObjPe
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 799–807 */
 tdstNodeInterpret_* fn_p_stAKeyJustPressed(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     *p_lValue = IPT_fn_bAKeyJustPressed();
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 812–816 */
 tdstNodeInterpret_* fn_p_stAButtonPadJustPressed(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     *p_lValue = IPT_fn_bAButtonPadJustPressed();
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 823–825 */
 tdstNodeInterpret_* fn_p_stDemoCondition(void* p_unknown, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     *p_lValue = g_stEngineStructure.xDemoMode;
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 868–902 */
 tdstNodeInterpret_* fn_p_stTooFarCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstStandardGame_* param0;
@@ -979,7 +916,6 @@ tdstNodeInterpret_* fn_p_stTooFarCondition(HIE_tdstSuperObject_* p_SuperObjPerso
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 920–953 */
 tdstNodeInterpret_* fn_p_stCheckSubAnim(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -1006,7 +942,6 @@ tdstNodeInterpret_* fn_p_stCheckSubAnim(HIE_tdstSuperObject_* p_SuperObjPerso, t
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 971–1005 */
 tdstNodeInterpret_* fn_p_stCheckCustomBitSubAnim(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -1028,14 +963,12 @@ tdstNodeInterpret_* fn_p_stCheckCustomBitSubAnim(HIE_tdstSuperObject_* p_SuperOb
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 1029–1046 */
 tdstNodeInterpret_* fn_p_stLoadInProgress(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     *p_lValue = fn_bIsLoadInProgress();
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 1054–1080 */
 tdstNodeInterpret_* fn_p_stCheckSAV2LastError(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdeCondId_ eCondId;
@@ -1050,7 +983,6 @@ tdstNodeInterpret_* fn_p_stCheckSAV2LastError(HIE_tdstSuperObject_* p_SuperObjPe
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Cond1.cxx lines 1085–1116 */
 tdstNodeInterpret_* fn_p_stCheckMCStatus(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     tdstGetSetParam_ stParam;

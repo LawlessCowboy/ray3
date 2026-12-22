@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\HMU\Scr\HMU_Sync.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -17,7 +15,6 @@ void HMU_fn_vEnterCriticalSection(void);
 
 extern void PS2_fn_vCreateCriticalSection(_stCriticalSection* p_stCS);
 
-/* addr: 0x002ee650  size: 48 bytes */
 void HMU_fn_vCreateCriticalSection(void)
 {
     if (HMU_g_bHMU_CS_Created == 0)

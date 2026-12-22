@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\IPO\IPO_RLI.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/COL.h"
@@ -9,7 +7,6 @@
 #include "r3/HIE.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -705,7 +702,6 @@ unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName);
 void IPO_fn_vReInitIPO(HIE_tdstSuperObject_* _hSO);
 void IPO_fn_vLevelReInitRLI(void);
 
-/* addr: 0x002f31d0  size: 156 bytes */
 void IPO_fn_vLevelDesinitRLITables(void)
 {
     int i;

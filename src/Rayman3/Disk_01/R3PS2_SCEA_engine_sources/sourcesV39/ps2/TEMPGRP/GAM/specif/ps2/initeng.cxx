@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\initeng.cxx */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -12,7 +10,6 @@
 #include "r3/HIE.h"
 #include "r3/MAT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stFile_ stFile_;
 typedef struct _SND_tdstInitStruct _SND_tdstInitStruct;
 struct _SND_tdstInitStruct {
@@ -194,7 +191,6 @@ char* FMN_SCE_ConvertPath2DVD(char* buffer);
 void GLI_fn_vOpenBigFileTextures(char* filename);
 int sprintf(char*, const char*, ...);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\initeng.cxx lines 82–99 */
 #pragma auto_inline on
 void GAM_fn_vLoadTextures(void)
 {
@@ -257,7 +253,6 @@ inline float GetDS(stFile_* pCache)
     return size;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\initeng.cxx lines 148–163 */
 void fn_vTVS(void)
 {
     char format[10] = ".I%sE%c%c";
@@ -277,7 +272,6 @@ void fn_vTVS(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\initeng.cxx lines 171–534 */
 void fn_vBbInit(void);
 void fn_vInitDefaultValuesForSoundVolumes(void);
 void fn_vFirstInitEngineClock(void);
@@ -513,7 +507,6 @@ void fn_vFirstInitEngine(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\initeng.cxx lines 554–628 */
 void fn_vInitEngineWhenInitApplication(void)
 {
     HMU_fn_vFirstInit();
@@ -543,7 +536,6 @@ void fn_vInitEngineWhenInitApplication(void)
     GAM_fn_vSetEngineInFixMode();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\initeng.cxx lines 671–1070 */
 void fn_vInitLevelLoop(void)
 {
     char cDoInit;
@@ -665,7 +657,6 @@ void fn_vInitLevelLoop(void)
    target line map in the comment above), and MWCC emits one line-table row
    per source line, so the grouping is what makes the line offsets match. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\initeng.cxx lines 1110–1292 */
 void fn_vDesInitLevelLoop(void)
 {
     int i;

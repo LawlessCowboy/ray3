@@ -1,19 +1,19 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\ProcRay2.cxx */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/LST2.h"
+#include "r3/AI.h"
+#include "r3/GEO.h"
+#include "r3/GMT.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct DNM_stDynamics DNM_stDynamics;
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct WP_tdstGraphNode_ WP_tdstGraphNode_;
 typedef struct WP_tdstGraph_ WP_tdstGraph_;
 typedef struct WP_tdstWayPoint_ WP_tdstWayPoint_;
@@ -31,7 +31,6 @@ typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 typedef enum tdeProcedureId_ { eProcedureId_Dummy = 0 } tdeProcedureId_;
 typedef enum tdeVariableType_ { eVariableType_Dummy = 0 } tdeVariableType_;
 typedef enum tdeDsgVarTypeId_ { eDsgVarTypeId_Dummy = 0 } tdeDsgVarTypeId_;
-struct MTH3D_tdstVector_ { float xX; float xY; float xZ; };
 /* Concrete transformation layout recovered in 3dData.c. */
 typedef enum MAT_tdeTranformationType_ {
     MAT_eTransform_Uninitialized = 0,
@@ -45,19 +44,6 @@ typedef enum MAT_tdeTranformationType_ {
     MAT_eTransform_ComplexRotationScale = 8,
     MAT_eTransform_Undefined = 9,
 } MAT_tdeTranformationType_;
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct MTH4D_tdstMatrix_ {
-    MTH4D_tdstVector_ stCol_0; /* +0x0 */
-    MTH4D_tdstVector_ stCol_1; /* +0x10 */
-    MTH4D_tdstVector_ stCol_2; /* +0x20 */
-    MTH4D_tdstVector_ stCol_3; /* +0x30 */
-};
 
 struct MAT_tdstTransformation_ {
     MAT_tdeTranformationType_ eType; /* +0x0 */
@@ -72,7 +58,6 @@ typedef union tduGetSetParam_ {
     void* pValue;
 } tduGetSetParam_;
 struct tdstGetSetParam_ { tduGetSetParam_ uParam; tdeVariableType_ eType; };
-struct GEO_tdstColor_ { float xR; float xG; float xB; float xA; };
 /* Shared layout recovered in DataRay2.c. */
 struct tdstExtendDatas4Ray_ {
     int iMagicPoints4Ray;
@@ -166,24 +151,10 @@ struct tdstListOfMacro_ {
     tdstMacro_* p_stMacro;
     unsigned char ucNbMacro;
 };
-struct AI_tdstAIModel_ {
-    tdstScriptAI_* p_stScriptAIIntell;
-    tdstScriptAI_* p_stScriptAIReflex;
-    tdstDsgVar_* p_stDsgVar;
-    tdstListOfMacro_* p_stListOfMacro;
-    unsigned char ucSecondPassDone;
-};
 struct tdstDsgMem_ {
     tdstDsgVar_** p_p_stDsgVar;
     int p_cDsgMemBufferInit;
     int p_cDsgMemBuffer;
-};
-struct AI_tdstMind_ {
-    AI_tdstAIModel_* p_stAIModel;
-    tdstIntelligence_* p_stIntelligence;
-    tdstIntelligence_* p_stReflex;
-    tdstDsgMem_* p_stDsgMem;
-    unsigned char bDoingIntel;
 };
 struct tdstArray_ {
     tdeDsgVarTypeId_ eType;

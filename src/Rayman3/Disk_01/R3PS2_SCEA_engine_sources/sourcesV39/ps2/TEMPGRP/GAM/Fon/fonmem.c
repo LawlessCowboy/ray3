@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Fon\fonmem.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -18,7 +16,6 @@ unsigned char g_ucFONModuleId;
 
 extern unsigned char Erm_fn_ucInitErrMsg(unsigned char);
 
-/* addr: 0x00274be0  size: 48 bytes */
 void FON_fn_vFirstInit(void)
 {
     if (g_ucFONModuleId == 255)

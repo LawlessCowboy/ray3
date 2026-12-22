@@ -1,11 +1,9 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_VU1_Pipeline.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_8 anon_8;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct anon_0 anon_0;
@@ -31,9 +29,6 @@ typedef struct anon_5 anon_5;
 typedef struct tagListData tagListData;
 typedef struct anon_6 anon_6;
 typedef struct tagSPRInfo tagSPRInfo;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_7 anon_7;
 typedef struct anon_10 anon_10;
 typedef struct anon_11 anon_11;
@@ -599,23 +594,6 @@ struct anon_6 {
 
 struct tagSPRInfo {
     unsigned int uiState; /* +0x0 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct anon_7 {

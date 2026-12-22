@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\HitPts.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,7 +11,6 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -149,7 +146,6 @@ char g_cIsLevelOk;
 tdstEngineStructure_ g_stEngineStructure;
 tdst3DOSLinkTable_ g_st3DOSLinkTable;
 
-/* addr: 0x00262510  size: 12 bytes */
 unsigned char fn_ucGetHitPoints(tdstEngineObject_* _p_stObject)
 {
     return _p_stObject->h_StandardGame->ucHitPoints;
@@ -167,7 +163,6 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
     DNM_stDynamics* p_stDynamic;
     tdstDynam_* h_Dynam;
     MTH3D_tdstVector_ stOldV;
-    /* TODO: decompile from asm/... */
 }
 
 /* The functions below are in their original source-line order (retail

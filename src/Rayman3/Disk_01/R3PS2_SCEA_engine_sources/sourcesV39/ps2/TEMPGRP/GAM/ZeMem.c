@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\ZeMem.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/LST2.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct tdstZdxIndexList_ tdstZdxIndexList_;
@@ -70,7 +67,6 @@ unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);
 void GLI_TEX_vKillMemoryChannel(unsigned char ucCurrentChannel);
 void PLD_fn_vUnLoadLevel(void);
 
-/* addr: 0x0026d040  size: 52 bytes */
 void fn_vFreeLevelAllowedMemory(void)
 {
     GLI_TEX_vKillMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());

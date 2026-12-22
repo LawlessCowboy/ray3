@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -9,7 +7,6 @@
 #include "r3/HIE.h"
 #include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -190,7 +187,6 @@ extern void GLI_vDrawWorldQuadOpt(GLD_tdstViewportAttributes_* param0, float* x1
 
 void AGO2_MEM_Init(void);
 
-/* addr: 0x001ea150  size: 120 bytes */
 void AGO2_vReInit(void)
 {
     g_ulNumberOfAgos2 = 0;

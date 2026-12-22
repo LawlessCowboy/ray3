@@ -1,10 +1,8 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Texture.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct defAttribViewportBit defAttribViewportBit;
 typedef struct _sceDmaTag _sceDmaTag;
 typedef struct anon_25 anon_25;
@@ -43,8 +41,6 @@ typedef struct tag_GLtexture tag_GLtexture;
 typedef struct tagListNodeSingle tagListNodeSingle;
 typedef struct tag_stTexPackage tag_stTexPackage;
 typedef struct anon_13 anon_13;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
 typedef struct tagListData tagListData;
 typedef struct anon_14 anon_14;
 typedef struct anon_17 anon_17;
@@ -77,7 +73,6 @@ typedef struct anon_36 anon_36;
 typedef struct tagstVIFCode tagstVIFCode;
 typedef struct tagsceGsReg tagsceGsReg;
 typedef struct anon_40 anon_40;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_41 anon_41;
 typedef struct anon_44 anon_44;
 typedef struct anon_47 anon_47;
@@ -447,17 +442,6 @@ struct anon_13 {
     unsigned int B : 8; /* bit 16, byte +0x0 */
     unsigned int p0 : 8; /* bit 24, byte +0x0 */
     unsigned int p1; /* +0x4 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
 };
 
 struct tagListData {
@@ -1138,12 +1122,6 @@ struct anon_40 {
     unsigned long CLD : 3; /* bit 61, byte +0x0 */
 };
 
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 struct anon_41 {
     unsigned char pad00 : 3; /* bit 0, byte +0x0 */
     unsigned char IIP : 1; /* bit 3, byte +0x0 */
@@ -1277,7 +1255,6 @@ anon_34 g_stDoubleBuf;
 /* impPS2glTexParameter* expand these helpers two levels deep. */
 #pragma inline_depth(4)
 
-/* addr: 0x00176180  size: 292 bytes */
 int BlockConv4to32(unsigned char* p_input, unsigned char* p_output)
 {
     unsigned int i, j, k, i0, i2;
@@ -2125,22 +2102,18 @@ void impPS2glBindTexture(unsigned int target, unsigned int texture)
 
 void impPS2glCopyTexImage1D(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glCopyTexImage2D(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glCopyTexSubImage1D(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glCopyTexSubImage2D(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glTexSubImage1D(unsigned int target, int level, int xoffset, int width, unsigned int format, unsigned int type, void* pixels)

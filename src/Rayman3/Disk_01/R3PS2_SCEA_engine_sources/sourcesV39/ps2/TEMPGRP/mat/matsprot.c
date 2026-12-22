@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\mat\matsprot.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/MAT.h"
@@ -187,7 +185,6 @@ void* HMU_fn_p_vMalloc(unsigned int _uSize, int _iType);
     (_p_stMat)->stCol_0.xW = 0.0f; \
 } while (0)
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct ISI_tdstColor_ ISI_tdstColor_;
 typedef struct ISI_tdstLOD_ ISI_tdstLOD_;
 typedef struct ISI_tdstISI_ ISI_tdstISI_;

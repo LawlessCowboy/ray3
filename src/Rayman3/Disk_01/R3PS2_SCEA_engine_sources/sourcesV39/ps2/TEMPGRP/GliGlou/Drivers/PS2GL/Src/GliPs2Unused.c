@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\GliPs2Unused.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -25,10 +23,8 @@ void GLI_xSendListToViewport(GLD_tdstViewportAttributes_* p_stVpt);
 void GLI_xClearViewingList(void);
 int GLI_fnl_InitDll(void);
 
-/* addr: 0x002b3660  size: 8 bytes */
 void GLD_fn_vInitSmoothSynchro(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 int GLI_fnl_InitDll(void)

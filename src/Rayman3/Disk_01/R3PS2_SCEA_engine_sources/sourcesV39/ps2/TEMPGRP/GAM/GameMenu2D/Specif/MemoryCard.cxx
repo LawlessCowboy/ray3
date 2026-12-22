@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\Specif\MemoryCard.cxx */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/Version.h"
@@ -196,7 +194,6 @@ int sprintf(char* s, const char* format, ...);
 int strcmp(const char* s1, const char* s2);
 size_t strlen(const char* s);
 
-/* addr: 0x0029f410  size: 232 bytes */
 void fn_vGetScreenShotDefaultName(void)
 {
     int Found;

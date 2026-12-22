@@ -1,9 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/Version.h"
+#include "r3/MC.h"
 /* The whole unit builds at optimization_level 4: at level 3 the inlined
  * PS2MC_vFillTestPattern loop in C_PS2MC_Manager::ManageLoadGame takes
  * li at,0xa515 where retail uses li v0,0xa515; addu a0,s0,v0. All 42
@@ -21,13 +20,7 @@ extern "C" void* memcpy(void*, const void*, size_t);
 extern "C" int sprintf(char*, const char*, ...);
 extern "C" void SVG_fn_szAsciiToSJIS(char*, unsigned short, char*, unsigned short*);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct sceMcIconSys sceMcIconSys;
-typedef struct _SceeMemCardStatus _SceeMemCardStatus;
-typedef struct sceMcStDateTime sceMcStDateTime;
-typedef struct sceMcTblGetDir sceMcTblGetDir;
 typedef struct C_PS2MC_Manager C_PS2MC_Manager;
-typedef struct MC_tdstFileEntry MC_tdstFileEntry;
 typedef struct PS2MC_tdstIconDescription PS2MC_tdstIconDescription;
 typedef struct PS2MC_tdstIcon_ PS2MC_tdstIcon_;
 typedef struct PS2MC_tdstIconVertex_ PS2MC_tdstIconVertex_;
@@ -136,50 +129,6 @@ typedef enum ESceeResult {
 } ESceeResult;
 #pragma enumsalwaysint reset
 
-struct sceMcIconSys {
-    unsigned char Head[4]; /* +0x0 */
-    unsigned short Reserv1; /* +0x4 */
-    unsigned short OffsLF; /* +0x6 */
-    unsigned int Reserv2; /* +0x8 */
-    unsigned int TransRate; /* +0xc */
-    int BgColor[4][4]; /* +0x10 */
-    float LightDir[3][4]; /* +0x50 */
-    float LightColor[3][4]; /* +0x80 */
-    float Ambient[4]; /* +0xb0 */
-    unsigned char TitleName[68]; /* +0xc0 */
-    unsigned char FnameView[64]; /* +0x104 */
-    unsigned char FnameCopy[64]; /* +0x144 */
-    unsigned char FnameDel[64]; /* +0x184 */
-    unsigned char Reserve3[512]; /* +0x1c4 */
-};
-
-struct _SceeMemCardStatus {
-    int type; /* +0x0 */
-    int numFreeClusters; /* +0x4 */
-    int formatStatus; /* +0x8 */
-};
-
-struct sceMcStDateTime {
-    unsigned char Resv2; /* +0x0 */
-    unsigned char Sec; /* +0x1 */
-    unsigned char Min; /* +0x2 */
-    unsigned char Hour; /* +0x3 */
-    unsigned char Day; /* +0x4 */
-    unsigned char Month; /* +0x5 */
-    unsigned short Year; /* +0x6 */
-};
-
-struct sceMcTblGetDir {
-    sceMcStDateTime _Create; /* +0x0 */
-    sceMcStDateTime _Modify; /* +0x8 */
-    unsigned int FileSizeByte; /* +0x10 */
-    unsigned short AttrFile; /* +0x14 */
-    unsigned short Reserve1; /* +0x16 */
-    unsigned int Reserve2; /* +0x18 */
-    unsigned int PdaAplNo; /* +0x1c */
-    unsigned char EntryName[32]; /* +0x20 */
-};
-
 struct C_PS2MC_Manager {
     int m_bActivated; /* +0x0 */
     int m_bPromptIsOn; /* +0x4 */
@@ -256,15 +205,6 @@ struct C_PS2MC_Manager {
     void CreateIconFile(void);
     void FillIconSys(char* _szTitleName, char bPhoto);
     unsigned int Init(unsigned int _Port, unsigned int _Slot);
-};
-
-struct MC_tdstFileEntry {
-    unsigned int Reserved_Key; /* +0x0 */
-    unsigned int Reserved_Key2; /* +0x4 */
-    char Name[8]; /* +0x8 */
-    char DateTime[26]; /* +0x10 */
-    unsigned int ulScore; /* +0x2c */
-    unsigned int ulNbCage; /* +0x30 */
 };
 
 struct PS2MC_tdstIconDescription {
@@ -389,7 +329,6 @@ extern "C" ESceeResult sceeMemCardGetDirList(unsigned int, unsigned int, char*, 
 extern "C" int sceScfGetLocalTimefromRTC(sceCdCLOCK*);
 extern "C" size_t strlen(const char*);
 
-/* addr: 0x00331dd0  size: 116 bytes */
 C_PS2MC_Manager::C_PS2MC_Manager()
 {
     m_uiNextState = 2;
@@ -505,7 +444,6 @@ extern "C" void PS2MC_DisableAutoSave(void);
 extern "C" int fn_bAutoSaveFinished(void);
 extern "C" int PS2MC_fn_bHasBootCheckBeenDoneYet(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 580–693 */
 unsigned int C_PS2MC_Manager::Init(unsigned int _Port, unsigned int _Slot)
 {
     ESceeResult RetValue;
@@ -563,7 +501,6 @@ unsigned int C_PS2MC_Manager::Init(unsigned int _Port, unsigned int _Slot)
     return RetValue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 745–808 */
 void C_PS2MC_Manager::FillIconSys(char* _szTitleName, char bPhoto)
 {
     char Title[66];
@@ -592,7 +529,6 @@ void C_PS2MC_Manager::FillIconSys(char* _szTitleName, char bPhoto)
     strcpy((char*)m_iconSys.FnameDel, (char*)PS2MC_g_IconDesc[0].szFileNameSave);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 880–949 */
 void C_PS2MC_Manager::CreateIconFile(void)
 {
     PS2MC_tdstIconAnimSection_* pIconAnimation;
@@ -632,7 +568,6 @@ void C_PS2MC_Manager::CreateIconFile(void)
         pIconVtx[11].Color = 0xA0A0A0A0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 1065–1397 */
 void C_PS2MC_Manager::UpdateStatus(void)
 {
     m_MemoryCardModuleMode = sceeMemCardUpdate(m_uiPort, m_uiSlot, &m_MemoryCardInternalStatus);
@@ -819,7 +754,6 @@ void C_PS2MC_Manager::UpdateStatus(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 1420–1549 */
 void C_PS2MC_Manager::ManageCheckOneDirectory(void)
 {
     char TempString[1024];
@@ -920,7 +854,6 @@ void C_PS2MC_Manager::ManageCheckOneDirectory(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 1603–1898 */
 void C_PS2MC_Manager::ManageGetSavedGamesEntries(void)
 {
     MC_tdstFileEntry Temp;
@@ -1100,7 +1033,6 @@ void C_PS2MC_Manager::ManageGetSavedGamesEntries(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 1928–2111 */
 void C_PS2MC_Manager::ManageGetScreenshotsEntries(void)
 {
     MC_tdstFileEntry Temp;
@@ -1199,7 +1131,6 @@ void C_PS2MC_Manager::ManageGetScreenshotsEntries(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 2137–2206 */
 void C_PS2MC_Manager::ManagePreBootCheck(void)
 {
     static int LoopCount;
@@ -1256,7 +1187,6 @@ void C_PS2MC_Manager::ManagePreBootCheck(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 2218–2868 */
 void C_PS2MC_Manager::ManageBootCheck(void)
 {
     int NameIndex;
@@ -1669,7 +1599,6 @@ void C_PS2MC_Manager::ManageBootCheck(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 2881–3078 */
 void C_PS2MC_Manager::ManageFormatting(void)
 {
     _SceeMemCardFunctionResult functionResult;
@@ -1819,7 +1748,6 @@ void C_PS2MC_Manager::ManageFormatting(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 3124–3266 */
 void C_PS2MC_Manager::ManageAutoSaveGame(void)
 {
     _SceeMemCardFunctionResult functionResult;
@@ -1923,7 +1851,6 @@ void C_PS2MC_Manager::ManageAutoSaveGame(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 3278–3369 */
 void C_PS2MC_Manager::ManageAreYouSureBeforeSave(void)
 {
     unsigned int Value;
@@ -2003,7 +1930,6 @@ void C_PS2MC_Manager::ManageAreYouSureBeforeSave(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 3379–3962 */
 void C_PS2MC_Manager::ManageSaveGame(void)
 {
     _SceeMemCardFunctionResult functionResult;
@@ -2366,7 +2292,6 @@ void C_PS2MC_Manager::ManageSaveGame(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 3973–4183 */
 void C_PS2MC_Manager::ManageLoadGame(void)
 {
     ESceeResult Result;
@@ -2528,7 +2453,6 @@ void C_PS2MC_Manager::ManageLoadGame(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 4194–4382 */
 void C_PS2MC_Manager::ManageLoadScreenShot(void)
 {
     ESceeResult Result;
@@ -2667,7 +2591,6 @@ void C_PS2MC_Manager::ManageLoadScreenShot(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 4394–4881 */
 void C_PS2MC_Manager::ManageSaveScreenShot(void)
 {
     _SceeMemCardFunctionResult functionResult;
@@ -2959,7 +2882,6 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 4905–4910 */
 void C_PS2MC_Manager::CalculateCheckSum(char* pDataOrg, unsigned int ulSize)
 {
     unsigned char* pData;
@@ -2974,7 +2896,6 @@ void C_PS2MC_Manager::CalculateCheckSum(char* pDataOrg, unsigned int ulSize)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 4961–4977 */
 void C_PS2MC_Manager::SaveGame(char* _pData, char* _pFileName)
 {
     if (!strcmp(_pFileName, "PSONE")) GLI_g_ChristianSlaterMode = 1; else GLI_g_ChristianSlaterMode = 0;
@@ -2994,7 +2915,6 @@ void C_PS2MC_Manager::SaveGame(char* _pData, char* _pFileName)
     m_uiIdleState = (unsigned char)STATE_SAVE_ARE_YOU_SURE;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5037–5062 */
 void C_PS2MC_Manager::AutoSaveGame(char* _pData, char* _pFileName)
 {
     unsigned char* pData;
@@ -3025,7 +2945,6 @@ void C_PS2MC_Manager::AutoSaveGame(char* _pData, char* _pFileName)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5203–5209 */
 unsigned int PS2MC_fn_uiInit(unsigned int Port, unsigned int Slot)
 {
     C_PS2MC_Manager* pManager = new C_PS2MC_Manager;
@@ -3033,13 +2952,11 @@ unsigned int PS2MC_fn_uiInit(unsigned int Port, unsigned int Slot)
     return pManager->Init(Port, Slot);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5223–5223 */
 void PS2MC_fn_vUpdateStatus(void)
 {
     ((C_PS2MC_Manager*)PS2MC_g_Manager)->UpdateStatus();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5235–5236 */
 void PS2MC_fn_vStartMachine(void)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
@@ -3049,7 +2966,6 @@ void PS2MC_fn_vStartMachine(void)
     pManager->m_uiNextState = (unsigned char)STATE_IDLE;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5260–5261 */
 void PS2MC_fn_vDoBootCheck(void)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
@@ -3057,7 +2973,6 @@ void PS2MC_fn_vDoBootCheck(void)
     pManager->m_uiIdleState = 5;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5274–5291 */
 void PS2MC_fn_vSaveGame(char* _pData, char* _pFileName, unsigned int SaveGameSizeInBytes)
 {
     if (SaveGameSizeInBytes != 986)
@@ -3069,19 +2984,16 @@ void PS2MC_fn_vSaveGame(char* _pData, char* _pFileName, unsigned int SaveGameSiz
         pManager->SaveGame(_pData, _pFileName);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5327–5329 */
 void PS2MC_fn_vGetMemoryCardFileHeaders(MC_tdstFileEntry* _p_stEntryArray, unsigned int _NbMaxEntries, unsigned int* _p_uiNbFilesFound, int bFast)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; pManager->m_FastGetSavedGamesHeaders = bFast; pManager->m_pCurrentFileEntryArray = _p_stEntryArray; pManager->m_uiCurrentNbEntriesInArray = _NbMaxEntries; pManager->m_uiNextEntry = 0; pManager->m_Flags[2] = 0; pManager->m_p_uiNbFilesFound = (int)_p_uiNbFilesFound; *(unsigned int*)pManager->m_p_uiNbFilesFound = 0; fn_vInterruptMenu2D(1); pManager->m_uiIdleState = (unsigned char)STATE_GET_SAVED_GAMES_ENTRIES;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5345–5347 */
 void PS2MC_fn_vGetMemoryCardScreenShotsHeaders(MC_tdstFileEntry* _p_stEntryArray, unsigned int _NbMaxEntries, unsigned int* _p_uiNbFilesFound)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; pManager->m_pCurrentFileEntryArray = _p_stEntryArray; pManager->m_uiCurrentNbEntriesInArray = _NbMaxEntries; pManager->m_uiNextEntry = 0; pManager->m_Flags[3] = 0; pManager->m_p_uiNbFilesFound = (int)_p_uiNbFilesFound; *(unsigned int*)pManager->m_p_uiNbFilesFound = 0; fn_vInterruptMenu2D(1); pManager->m_uiIdleState = (unsigned char)STATE_GET_SCREENSHOTS_ENTRIES;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5363–5364 */
 unsigned int PS2MC_fn_iGetFunctionResult(PS2MC_tdstFunctionFlags FlagID)
 {
     char* pFlags;
@@ -3092,67 +3004,56 @@ unsigned int PS2MC_fn_iGetFunctionResult(PS2MC_tdstFunctionFlags FlagID)
     return ((unsigned int*)pFlags)[iIndex = (unsigned int)FlagID & 0xff];
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5374–5376 */
 void PS2MC_fn_vStopPrompts(void)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; PS2MC_RemoveCurrentMessage(); pManager->m_bPromptIsOn = 0; if (pManager->m_bCurrentlyWarningAboutMCRemoval) { pManager->m_bCurrentlyWarningAboutMCRemoval = 0; pManager->m_bMemoryCardWasRemovedWhilePromptWasOff = 1; }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5388–5389 */
 void PS2MC_fn_vEnablePrompts(void)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; if (!pManager->m_bPromptIsOn) { pManager->m_bPromptIsOn = 1; pManager->m_MemoryCardInternalStatus.type = -10; pManager->m_uiState = (unsigned char)STATE_PROMPT_LAST_ERROR; pManager->m_uiSubState = 0; pManager->m_uiNextState = (unsigned char)STATE_IDLE; }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5403–5405 */
 void PS2MC_fn_vSaveScreenShot(char* _pData, char* _pFileName)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; pManager->m_pDataToSave = (int)_pData; pManager->CalculateCheckSum((char*)pManager->m_pDataToSave, 0x14004); char* pData = (char*)pManager->m_pDataToSave; pData[0x14000] = pManager->m_ulCheckSum >> 24; pData[0x14001] = pManager->m_ulCheckSum >> 16; pData[0x14002] = pManager->m_ulCheckSum >> 8; pData[0x14003] = pManager->m_ulCheckSum; pManager->m_Flags[5] = 0; strcpy(pManager->m_aGameName, _pFileName); strcpy(pManager->m_aDirExtension, "P"); Strcat(pManager->m_aDirExtension, _pFileName); strcpy(pManager->m_aFullFileName, pManager->m_aFilePrefix); Strcat(pManager->m_aFullFileName, "P"); Strcat(pManager->m_aFullFileName, _pFileName); fn_vInterruptMenu2D(1); pManager->m_uiCurrentSavingProcedure = (unsigned char)STATE_SAVE_SCREENSHOT; pManager->m_uiIdleState = (unsigned char)STATE_SAVE_ARE_YOU_SURE;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5420–5421 */
 void* PS2MC_GetScreenShotPreviewData(void)
 {
     return (void*)((char*)PS2MC_g_Manager + 0x580);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5434–5436 */
 void PS2MC_fn_vLoadGame(char* _pFileName)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; if (!strcmp(_pFileName, "PSONE")) GLI_g_ChristianSlaterMode = 1; else GLI_g_ChristianSlaterMode = 0; pManager->m_Flags[6] = 0; strcpy(pManager->m_aGameName, _pFileName); strcpy(pManager->m_aDirExtension, "S"); Strcat(pManager->m_aDirExtension, _pFileName); strcpy(pManager->m_aFullFileName, pManager->m_aFilePrefix); Strcat(pManager->m_aFullFileName, "S"); Strcat(pManager->m_aFullFileName, _pFileName); fn_vInterruptMenu2D(1); pManager->m_uiIdleState = (unsigned char)STATE_LOAD_GAME;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5447–5449 */
 void PS2MC_fn_vLoadScreenShot(char* _pFileName, char* _pBuffer)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; pManager->m_Flags[7] = 0; strcpy(pManager->m_aGameName, _pFileName); strcpy(pManager->m_aDirExtension, "P"); Strcat(pManager->m_aDirExtension, _pFileName); strcpy(pManager->m_aFullFileName, pManager->m_aFilePrefix); Strcat(pManager->m_aFullFileName, "P"); Strcat(pManager->m_aFullFileName, _pFileName); pManager->m_pScreenShotLoadBuffer = (int)_pBuffer; fn_vInterruptMenu2D(1); pManager->m_uiIdleState = (unsigned char)STATE_LOAD_SCREENSHOT;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5459–5460 */
 void* PS2MC_fn_pGetLoadGameBuffer(void)
 {
     return ((C_PS2MC_Manager*)PS2MC_g_Manager)->m_pLoadSaveBuffer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5474–5475 */
 int PS2MC_GetCurrentMemoryCardStatus(void)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; if (*(int*)&pManager->m_MemoryCardInternalStatus != -10) return pManager->m_MemoryCardInternalStatus.type; else return pManager->m_PreviousMemoryCardInternalStatus.type;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5489–5490 */
 int PS2MC_HasToCheckMCFull(void)
 {
     return ((C_PS2MC_Manager*)PS2MC_g_Manager)->m_bNeedToCheckAndWarnForMCFull;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5512–5514 */
 void PS2MC_vActivateMemoryCard(void)
 {
     ((C_PS2MC_Manager*)PS2MC_g_Manager)->m_bActivated = 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5519–5520 */
 void PS2MC_vClearFlag(int FlagID)
 {
     /* Not original source, needs cleaning up: the scaled-index assignment keeps
@@ -3160,7 +3061,6 @@ void PS2MC_vClearFlag(int FlagID)
     *(int *)((char *)&((C_PS2MC_Manager*)PS2MC_g_Manager)->m_Flags + (FlagID *= 4)) = 0xFFFFFFFF;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5526–5527 */
 void PS2MC_DisableAutoSave(void)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
@@ -3169,13 +3069,11 @@ void PS2MC_DisableAutoSave(void)
     pManager->m_bAutoSaveWasntEvenTried = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5533–5535 */
 int fn_bAutoSaveFinished(void)
 {
     return ((C_PS2MC_Manager*)PS2MC_g_Manager)->m_Flags[1] != 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\PS2MC\PS2MemoryCard.cpp lines 5542–5554 */
 int PS2MC_fn_bHasBootCheckBeenDoneYet(void)
 {
     if (g_GameHasNotStartedTheFirstBootCheck)

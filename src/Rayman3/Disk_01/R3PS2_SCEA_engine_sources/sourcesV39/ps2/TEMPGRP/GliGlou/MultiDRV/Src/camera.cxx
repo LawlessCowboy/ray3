@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\camera.cxx */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 /* The retail unit was built as C: its debug records say "Language: C" and its
  * symbols carry no C++ ABI suffix, so the .cxx extension is compiled with the
@@ -9,7 +7,6 @@
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GLD_tdstDeviceAttributes_ GLD_tdstDeviceAttributes_;
 typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
@@ -149,7 +146,6 @@ extern char g_cSinusEffectState;
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
-/* addr: 0x002b2260  size: 224 bytes */
 void GLI_xCreateCamera(GLI_tdstCamera_** h_stCam, int lCameraMode)
 {
     *h_stCam = (GLI_tdstCamera_*)HMU_fn_p_vMalloc(0x100, 0);

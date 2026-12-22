@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
 typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
 typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
@@ -289,38 +286,6 @@ extern float powf(float, float);
 
 extern int printf(const char* format, ...);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 801–858 */
-/* addr: 0x002bdbf0  size: 224 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0004 -> line 801
- *   +0x000c -> line 802
- *   +0x0010 -> line 801
- *   +0x0014 -> line 802
- *   +0x0018 -> line 809
- *   +0x001c -> line 801
- *   +0x0020 -> line 809
- *   +0x0048 -> line 816
- *   +0x0060 -> line 819
- *   +0x0068 -> line 821
- *   +0x0070 -> line 826
- *   +0x0074 -> line 827
- *   +0x0078 -> line 828
- *   +0x007c -> line 829
- *   +0x0080 -> line 831
- *   +0x0084 -> line 833
- *   +0x0088 -> line 834
- *   +0x008c -> line 835
- *   +0x0090 -> line 836
- *   +0x0094 -> line 838
- *   +0x0098 -> line 839
- *   +0x009c -> line 849
- *   +0x00a4 -> line 850
- *   +0x00ac -> line 851
- *   +0x00d8 -> line 858
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars)
 {
     unsigned int NbQW;
@@ -367,24 +332,10 @@ void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 891–891 */
-/* addr: 0x002bdbe0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 891
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vRemoveLights(void)
 {
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 896–896 */
-/* addr: 0x002bdbd0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 896
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vRemovePointLightsAfterProcessing(void)
 {
     AGO_g_ulNbLights = 0;
@@ -395,37 +346,6 @@ void GLI_vRemovePointLightsAfterProcessing(void)
  * MWCC definition record omits the unreferenced leading pointer parameter, so
  * it is restored here to keep the retail ABI. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 905–917 */
-/* addr: 0x002bdaf0  size: 216 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 905
- *   +0x0010 -> line 909
- *   +0x0028 -> line 910
- *   +0x002c -> line 909
- *   +0x0030 -> line 910
- *   +0x0038 -> line 912
- *   +0x003c -> line 909
- *   +0x0040 -> line 911
- *   +0x0044 -> line 910
- *   +0x0048 -> line 911
- *   +0x0050 -> line 912
- *   +0x005c -> line 913
- *   +0x0060 -> line 912
- *   +0x0064 -> line 910
- *   +0x0068 -> line 913
- *   +0x006c -> line 911
- *   +0x0070 -> line 912
- *   +0x0074 -> line 913
- *   +0x007c -> line 914
- *   +0x0088 -> line 911
- *   +0x008c -> line 912
- *   +0x00bc -> line 913
- *   +0x00c0 -> line 914
- *   +0x00c4 -> line 915
- *   +0x00d0 -> line 917
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void TestAddAGOLight(void* pUnused, MTH3D_tdstVector_* pPosition, float* Color, float fardist)
 {
     int i;
@@ -441,33 +361,6 @@ void TestAddAGOLight(void* pUnused, MTH3D_tdstVector_* pPosition, float* Color, 
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 951–994 */
-/* addr: 0x002bda20  size: 196 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 951
- *   +0x0008 -> line 964
- *   +0x0014 -> line 966
- *   +0x0020 -> line 967
- *   +0x0028 -> line 979
- *   +0x0030 -> line 989
- *   +0x0038 -> line 985
- *   +0x003c -> line 981
- *   +0x0040 -> line 982
- *   +0x0044 -> line 983
- *   +0x0048 -> line 985
- *   +0x004c -> line 986
- *   +0x0058 -> line 988
- *   +0x005c -> line 992
- *   +0x0060 -> line 988
- *   +0x0068 -> line 989
- *   +0x0080 -> line 990
- *   +0x0090 -> line 991
- *   +0x009c -> line 992
- *   +0x00a8 -> line 993
- *   +0x00b8 -> line 994
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vUpdateCharacterVARealInterp(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stPoints, unsigned int NbPoints)
 {
     unsigned int offset;
@@ -506,28 +399,6 @@ void GLI_vUpdateCharacterVARealInterp(float (*pDestPV)[4], GEO_tdstElementIndexe
         NbPoints--; }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 1134–1145 */
-/* addr: 0x002bd9b0  size: 112 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1136
- *   +0x0004 -> line 1134
- *   +0x0008 -> line 1136
- *   +0x000c -> line 1134
- *   +0x0010 -> line 1136
- *   +0x0020 -> line 1137
- *   +0x0024 -> line 1141
- *   +0x0028 -> line 1137
- *   +0x002c -> line 1138
- *   +0x0034 -> line 1139
- *   +0x003c -> line 1140
- *   +0x0044 -> line 1141
- *   +0x004c -> line 1142
- *   +0x0054 -> line 1143
- *   +0x005c -> line 1144
- *   +0x0064 -> line 1145
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void InitNormalPacker(void)
 {
     float fadd;
@@ -543,140 +414,6 @@ void InitNormalPacker(void)
     GLI_g_MulVal[3] = 0.0f;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 1157–1385 */
-/* addr: 0x002bd6f0  size: 700 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1157
- *   +0x001c -> line 1171
- *   +0x0020 -> line 1157
- *   +0x003c -> line 1159
- *   +0x0040 -> line 1157
- *   +0x0044 -> line 1159
- *   +0x0048 -> line 1175
- *   +0x0050 -> line 1171
- *   +0x0054 -> line 1175
- *   +0x005c -> line 1177
- *   +0x0060 -> line 1181
- *   +0x0064 -> line 1187
- *   +0x0068 -> line 1183
- *   +0x006c -> line 1187
- *   +0x0074 -> line 1190
- *   +0x007c -> line 1193
- *   +0x008c -> line 1195
- *   +0x0098 -> line 1198
- *   +0x00a0 -> line 1201
- *   +0x00a4 -> line 1203
- *   +0x00a8 -> line 1204
- *   +0x00ac -> line 1207
- *   +0x00b4 -> line 1212
- *   +0x00b8 -> line 1213
- *   +0x00bc -> line 1214
- *   +0x00c0 -> line 1215
- *   +0x00c4 -> line 1216
- *   +0x00c8 -> line 1217
- *   +0x00cc -> line 1220
- *   +0x00d0 -> line 1221
- *   +0x00d4 -> line 1222
- *   +0x00d8 -> line 1223
- *   +0x00dc -> line 1224
- *   +0x00e0 -> line 1225
- *   +0x00e4 -> line 1226
- *   +0x00e8 -> line 1227
- *   +0x00ec -> line 1228
- *   +0x00f0 -> line 1230
- *   +0x00f4 -> line 1231
- *   +0x00f8 -> line 1232
- *   +0x00fc -> line 1234
- *   +0x0100 -> line 1235
- *   +0x0104 -> line 1236
- *   +0x0108 -> line 1237
- *   +0x010c -> line 1238
- *   +0x0110 -> line 1239
- *   +0x0114 -> line 1241
- *   +0x0118 -> line 1242
- *   +0x011c -> line 1243
- *   +0x0120 -> line 1245
- *   +0x0124 -> line 1246
- *   +0x0128 -> line 1248
- *   +0x012c -> line 1249
- *   +0x0130 -> line 1250
- *   +0x0134 -> line 1252
- *   +0x0138 -> line 1253
- *   +0x013c -> line 1254
- *   +0x0140 -> line 1255
- *   +0x0144 -> line 1256
- *   +0x0148 -> line 1258
- *   +0x014c -> line 1259
- *   +0x0150 -> line 1261
- *   +0x0154 -> line 1262
- *   +0x0158 -> line 1263
- *   +0x015c -> line 1265
- *   +0x0160 -> line 1266
- *   +0x0164 -> line 1268
- *   +0x0168 -> line 1270
- *   +0x016c -> line 1272
- *   +0x0170 -> line 1274
- *   +0x0174 -> line 1276
- *   +0x0178 -> line 1278
- *   +0x017c -> line 1279
- *   +0x0180 -> line 1280
- *   +0x0184 -> line 1282
- *   +0x0188 -> line 1283
- *   +0x018c -> line 1284
- *   +0x0190 -> line 1291
- *   +0x0194 -> line 1294
- *   +0x01b0 -> line 1296
- *   +0x01b4 -> line 1298
- *   +0x01c0 -> line 1300
- *   +0x01c4 -> line 1302
- *   +0x01d4 -> line 1304
- *   +0x01d8 -> line 1305
- *   +0x01dc -> line 1307
- *   +0x01e0 -> line 1309
- *   +0x01e4 -> line 1310
- *   +0x01e8 -> line 1311
- *   +0x01ec -> line 1313
- *   +0x01f0 -> line 1314
- *   +0x01f4 -> line 1316
- *   +0x01f8 -> line 1319
- *   +0x01fc -> line 1320
- *   +0x0200 -> line 1322
- *   +0x0204 -> line 1323
- *   +0x0208 -> line 1325
- *   +0x020c -> line 1326
- *   +0x0210 -> line 1327
- *   +0x0214 -> line 1329
- *   +0x0218 -> line 1331
- *   +0x021c -> line 1333
- *   +0x0220 -> line 1335
- *   +0x0224 -> line 1337
- *   +0x0228 -> line 1339
- *   +0x022c -> line 1340
- *   +0x0230 -> line 1341
- *   +0x0234 -> line 1342
- *   +0x0238 -> line 1343
- *   +0x023c -> line 1345
- *   +0x0240 -> line 1346
- *   +0x0244 -> line 1351
- *   +0x0248 -> line 1352
- *   +0x024c -> line 1353
- *   +0x0250 -> line 1354
- *   +0x0258 -> line 1355
- *   +0x025c -> line 1357
- *   +0x0260 -> line 1359
- *   +0x0264 -> line 1360
- *   +0x0268 -> line 1365
- *   +0x026c -> line 1366
- *   +0x0270 -> line 1368
- *   +0x0274 -> line 1369
- *   +0x0278 -> line 1371
- *   +0x027c -> line 1372
- *   +0x0280 -> line 1375
- *   +0x0284 -> line 1384
- *   +0x028c -> line 1385
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* pPoints, unsigned int xNbPoints, unsigned int NbVertices, unsigned int* pVBLWait)
 {
     unsigned int FMask;
@@ -838,21 +575,6 @@ void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdst
     GLI_vClearCop0Register24();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 1413–1424 */
-/* addr: 0x002bd6a0  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1413
- *   +0x0010 -> line 1415
- *   +0x002c -> line 1417
- *   +0x0030 -> line 1418
- *   +0x0034 -> line 1419
- *   +0x0038 -> line 1420
- *   +0x003c -> line 1421
- *   +0x0040 -> line 1422
- *   +0x0044 -> line 1424
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vRecomputeCharacterNormals(_SDC_Instance_* pInstance, unsigned int* pInstanceNormals, GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* pPoints, unsigned int xNbPoints, unsigned int NbVertices)
 {
     GLI_tdstNormalsToRecompute_* p;
@@ -868,34 +590,11 @@ void GLI_vRecomputeCharacterNormals(_SDC_Instance_* pInstance, unsigned int* pIn
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 1429–1429 */
-/* addr: 0x002bd690  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1429
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vStartNormalRecomp(void)
 {
     GLI_g_CurrentNormalToRecompute = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 1446–1458 */
-/* addr: 0x002bd5f0  size: 152 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1446
- *   +0x0004 -> line 1447
- *   +0x0008 -> line 1446
- *   +0x000c -> line 1450
- *   +0x0014 -> line 1452
- *   +0x0030 -> line 1453
- *   +0x004c -> line 1454
- *   +0x0058 -> line 1455
- *   +0x0080 -> line 1457
- *   +0x008c -> line 1458
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vRecomputeAllCharacterNormalsAndWaitForSyncPath(void)
 {
     GLI_tdstNormalsToRecompute_* p;
@@ -909,33 +608,12 @@ void GLI_vRecomputeAllCharacterNormalsAndWaitForSyncPath(void)
     sceGsSyncPath(0, 0);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 1462–1464 */
-/* addr: 0x002bd5e0  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1462
- *   +0x0004 -> line 1464
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vEndNormalRecomputation(void)
 {
     GLI_g_CurrentNormalToRecompute = 0;
     GLI_g_NbNormalsToRecompute = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 1469–1478 */
-/* addr: 0x002bd560  size: 116 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1469
- *   +0x0004 -> line 1472
- *   +0x000c -> line 1474
- *   +0x0020 -> line 1475
- *   +0x003c -> line 1476
- *   +0x0048 -> line 1477
- *   +0x0068 -> line 1478
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vRecomputeNormalsWhileWaitingForVBL(void)
 {
     GLI_tdstNormalsToRecompute_* p;
@@ -948,29 +626,6 @@ void GLI_vRecomputeNormalsWhileWaitingForVBL(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawVertexArray.c lines 35–47 */
-/* addr: 0x002bd4c0  size: 152 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 35
- *   +0x0004 -> line 41
- *   +0x0008 -> line 35
- *   +0x000c -> line 41
- *   +0x0010 -> line 35
- *   +0x0014 -> line 39
- *   +0x0020 -> line 41
- *   +0x0028 -> line 40
- *   +0x002c -> line 41
- *   +0x0060 -> line 42
- *   +0x0064 -> line 41
- *   +0x006c -> line 42
- *   +0x0070 -> line 41
- *   +0x0074 -> line 42
- *   +0x007c -> line 44
- *   +0x0084 -> line 46
- *   +0x0088 -> line 47
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vPrepareDisplayingAGOs(GLD_tdstViewportAttributes_* _p_stViewport)
 {
     MTH4D_tdstMatrix_* p_stWorldMatrix;

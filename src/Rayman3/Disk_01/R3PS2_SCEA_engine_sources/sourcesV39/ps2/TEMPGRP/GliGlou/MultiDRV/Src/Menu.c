@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Menu.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GEO.h"
 #include "r3/MTH.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_1 anon_1;
 typedef struct anon_0 anon_0;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
@@ -116,7 +113,6 @@ extern int g_lNbMatrixInStack;
 extern MAT_tdstTransformation_* g_p_stCurrentMatrix;
 void MAT_fn_vSetIdentity(MAT_tdstTransformation_* p_stMatrix);
 
-/* addr: 0x002aa2b0  size: 8 bytes */
 void GLI_fn_vInitMenuBackground(void)
 {
 }

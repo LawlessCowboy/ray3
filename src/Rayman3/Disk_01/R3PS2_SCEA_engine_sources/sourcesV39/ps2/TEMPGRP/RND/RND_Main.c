@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\RND\RND_Main.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -21,7 +19,6 @@ unsigned int RND_fn_ulGetUnsignedLongRandomValue(unsigned int _lIndexNumber, uns
 void RDN_fn_vSetRandomSeed(unsigned int _lIndexNumber, int _lNewSeed);
 unsigned int RND_fn_hReserveANewHandleIndex(void);
 
-/* addr: 0x003191b0  size: 56 bytes */
 void RND_fn_vFirstInitRandom(void)
 {
     if (g_ucRNDModuleId == 255)

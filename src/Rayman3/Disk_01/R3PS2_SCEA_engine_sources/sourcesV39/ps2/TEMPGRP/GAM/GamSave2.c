@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
 #include "r3/FIL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GEO_tdstDeformationInfluence_ GEO_tdstDeformationInfluence_;
 typedef struct GEO_tdstDeformationVertex_ GEO_tdstDeformationVertex_;
 typedef struct GEO_tdstElementDeformationSetInfo_ GEO_tdstElementDeformationSetInfo_;
@@ -1038,7 +1035,6 @@ void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, uns
 void Mmg_fn_cCheckAlignmentValidity(void);
 void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModuleId, int _p_stMyBlocksInfo, unsigned int _ulSize, unsigned int _ulMaxNbOfMalloc, unsigned char _ucAlignment, unsigned char _ucMode);
 
-/* addr: 0x0028d040  size: 188 bytes */
 void SAV2_fn_vFirstInit(void)
 {
     if (g_ucSAV2ModuleId == 0xFF)

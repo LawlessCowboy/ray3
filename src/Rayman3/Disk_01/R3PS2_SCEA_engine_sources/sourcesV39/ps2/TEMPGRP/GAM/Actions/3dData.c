@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\3dData.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -20,7 +18,6 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -191,7 +188,6 @@ int RND_fn_lGetLongRandomValue(unsigned int ulChannel, int lMin, int lMax);
 void Erm_fn_ClearLastError(unsigned int ulChannelId);
 void Erm_fn_v_UpdateLastError();
 
-/* addr: 0x00289fb0  size: 152 bytes */
 void fn_v3dDataAlloc(tdstEngineObject_* p_stObject)
 {
     if (p_stObject == NULL)

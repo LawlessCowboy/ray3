@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectmir.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/HIE.h"
 #include "r3/LST2.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -362,7 +359,6 @@ inline float MTH3D_M_xDotProduct(float _xAX, float _xBX, float _xAY, float _xBY,
 
 #pragma push
 #pragma optimization_level 4
-/* addr: 0x0031c080  size: 652 bytes */
 void SCT_fn_vGetSymMatrixOfCameraInMirror(MAT_tdstTransformation_* hMatrixOfCamera, MAT_tdstTransformation_* hMatrixOfSymCamera, MTH3D_tdstVector_* pstGlobalPositionOfSymCamera, MTH3D_tdstVector_* pstGlobalNormalOfMirror, MTH3D_tdstVector_* pstGlobalPointOfMirror)
 {
     MAT_tdstTransformation_ stGlobalMatrixOfCamera;

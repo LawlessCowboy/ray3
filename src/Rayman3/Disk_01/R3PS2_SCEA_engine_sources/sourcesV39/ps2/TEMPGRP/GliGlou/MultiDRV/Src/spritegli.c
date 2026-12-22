@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\spritegli.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_SpecificPS2GL_Structure_ GLI_SpecificPS2GL_Structure_;
 typedef struct stLensFlareTab_ stLensFlareTab_;
 typedef struct anon_0 anon_0;
@@ -110,7 +107,6 @@ void GLI_vEndNewSprite(void);
 float GLI_vGetGlobalAlpha(void);
 void GLI_vSetGlobalAlpha(float Alpha);
 
-/* addr: 0x002b0860  size: 12 bytes */
 void GLI_vInitLensFlare(void)
 {
     g_stLensFlare.lNumberOfLensFlare = 0;

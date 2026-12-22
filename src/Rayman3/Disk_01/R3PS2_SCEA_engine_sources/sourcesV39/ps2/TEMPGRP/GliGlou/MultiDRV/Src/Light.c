@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
 
 unsigned int GLI_g_ExcluLightIsOn;
@@ -85,8 +82,6 @@ void GLI_vAddLightToViewport(int lUnused, GLI_tdstLight_* p_stLight);
 
 float tanf(float x);
 
-
-/* addr: 0x002a92e0  size: 24 bytes */
 void GLI_vResetTableOfActiveLightsForChar(char _cValue)
 {
     memset(g_ucTableOfActiveLightsForChar, _cValue, 300);

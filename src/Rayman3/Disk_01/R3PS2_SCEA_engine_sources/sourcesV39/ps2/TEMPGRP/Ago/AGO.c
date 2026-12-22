@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO.c */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/LST2.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
@@ -1332,7 +1329,6 @@ extern void AGO2_vReInit(void);
 extern void GLI_vDesinitLifeBars(void);
 extern void GLI_vDesinitBigBossLifeBars(void);
 
-/* addr: 0x001e05e0  size: 72 bytes */
 void AGO_GetMainCharacterPosition(MTH3D_tdstVector_* pPos)
 {
     MTH4D_tdstMatrix_* pMat;

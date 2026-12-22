@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\HMU\Scr\HMU_Public.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -62,7 +60,6 @@ void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, uns
 extern unsigned char Erm_fn_ucInitErrMsg(void);
 void Mmg_fn_cCheckAlignmentValidity(void);
 
-/* addr: 0x002ee5e0  size: 8 bytes */
 unsigned char HMU_fn_bIsInitialized(void)
 {
     return HMU_g_bInitialized;

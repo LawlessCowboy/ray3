@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Linear.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GEO.h"
@@ -27,7 +25,6 @@ inline float MTH3D_M_xDotProduct(float _xAX, float _xBX, float _xAY, float _xBY,
     return _xResult;
 }
 
-/* addr: 0x002a9300  size: 352 bytes */
 void GLI_xSerialLinearOp(int lNbOfVertex, MTH3D_tdstVector_* p_stSource, GLI_tdstAligned3DVector_* p_stDest, MAT_tdstTransformation_* p_stMatrix)
 {
     GLI_UV4 stX;

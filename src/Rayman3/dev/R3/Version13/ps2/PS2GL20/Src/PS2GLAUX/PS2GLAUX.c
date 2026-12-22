@@ -1,15 +1,10 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_1 anon_1;
 typedef struct _AUX_EVENTREC _AUX_EVENTREC;
 typedef struct tag_stKeyMap tag_stKeyMap;
@@ -73,23 +68,6 @@ struct anon_0 {
     unsigned long CTXT : 1; /* bit 9, byte +0x0 */
     unsigned long FIX : 1; /* bit 10, byte +0x0 */
     unsigned long pad11 : 53; /* bit 11, byte +0x0 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct anon_1 {
@@ -1060,7 +1038,6 @@ void PS2glMatrixMode(unsigned int mode);
 void PS2glLoadIdentity(void);
 void PS2glOrtho(float left, float right, float bottom, float top, float zNear, float zFar);
 
-/* addr: 0x00186200  size: 140 bytes */
 void DefaultHandleReshape(int w, int h)
 {
     PS2glViewport(0, 0, w, h);
@@ -1071,10 +1048,8 @@ void DefaultHandleReshape(int w, int h)
     PS2glLoadIdentity();
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GLAUX\PS2GLAUX.c lines 126–126 */
 void DefaultHandleExpose(int param0, int param1)
 {
-    /* TODO: decompile from asm/... */
 }
 
 unsigned int MouseLoc(int x, int y, unsigned int button)

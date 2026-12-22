@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\State.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct LST2_tdstAnchorTotdxHandleToTransitionOpt LST2_tdstAnchorTotdxHandleToTransitionOpt;
 typedef struct LST2_tdstAnchorTotdxHandleToProhibitOpt LST2_tdstAnchorTotdxHandleToProhibitOpt;
 typedef struct tdstState_ tdstState_;
@@ -121,7 +118,6 @@ void fn_vSetAnimInState(tdstState_* h_State, tdstAnim3d_* p_stAnim);
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 void* memset(void*, int, unsigned int);
 
-/* addr: 0x00268360  size: 8 bytes */
 tdstAnim3d_* fn_p_stGetAnimInState(tdstState_* h_State)
 {
     /* tdstState_ is still opaque; the target reads its first pointer field. */

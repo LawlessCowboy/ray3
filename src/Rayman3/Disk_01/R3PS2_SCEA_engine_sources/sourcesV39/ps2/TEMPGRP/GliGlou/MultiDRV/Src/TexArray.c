@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\TexArray.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GLI.h"
@@ -18,7 +16,6 @@ void GLI_vUnCompressExistantTexture(void);
 int GLI_lGetBigestSizeOfTexture(void);
 void GLI_fn_vUnallocAllTextures(void);
 
-/* addr: 0x002ab2d0  size: 80 bytes */
 void GLI_fn_vUnallocTextureInChannel(unsigned char _ucChannel)
 {
     int lTextureCounter;

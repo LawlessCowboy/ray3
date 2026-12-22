@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SVG\mcmngr.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -9,7 +7,6 @@
 /* This unit was built without optimization. */
 #pragma optimization_level 0
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_1 anon_1;
 typedef struct anon_0 anon_0;
 typedef struct anon_2 anon_2;

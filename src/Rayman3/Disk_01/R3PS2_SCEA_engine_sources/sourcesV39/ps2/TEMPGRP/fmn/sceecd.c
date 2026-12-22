@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\fmn\sceecd.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
 extern int CD_ProgressCallBack;
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stFile_ stFile_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;

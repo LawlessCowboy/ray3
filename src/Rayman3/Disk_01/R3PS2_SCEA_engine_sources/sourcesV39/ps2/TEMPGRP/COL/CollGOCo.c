@@ -1,13 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollGOCo.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/COL.h"
 #include "r3/ENG.h"
 #include "r3/GMT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct COL_tdstCollisionCase_ COL_tdstCollisionCase_;
 typedef struct COL_tdstElementIndexedTriangles_ COL_tdstElementIndexedTriangles_;
@@ -105,13 +102,6 @@ int COL_g_lMaxNumberOfCollisions;
  * - The case index of the collided edge is the unsigned... no: the signed
  *   byte offset of the case from COL_g_stCollisionCaseReal divided by the
  *   case size (the retail uses the signed mult/mfhi division sequence).
- * - TODO: the remaining residual is MWCC's branch polarity and register
- *   allocation, not source shape: the candidate has the retail structure and
- *   all 45 relocations, but 382 of 1728 bytes still differ.  The first
- *   difference (+0x6c) is the material check, where the retail branches to the
- *   case-adding code with 'beq (id & 4) == 4' while MWCC branches to the
- *   return with 'bne'; the rest is the s0/s1/s2 and a2/a3 allocation and the
- *   order of the two instructions in the element-counting loop.
  */
 
 /* The functions below are in their original source-line order (retail

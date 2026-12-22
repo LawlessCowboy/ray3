@@ -1,10 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\IntersGO.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GMT.h"
 #include "r3/MAT.h"
+#include "r3/GLIMat.h"
 
 /* Recovered PS2 MTH scalar helpers used by the original vector macros. */
 #define MTH_SQR3_TO(_result, _x, _y, _z) \
@@ -35,7 +34,6 @@ inline float MTH_xDot3(float _x1, float _x2, float _y1, float _y2, float _z1, fl
 
 extern void* memcpy(void*, const void*, size_t);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
 typedef struct GEO_tdstElementAlignedBoxes_ GEO_tdstElementAlignedBoxes_;
@@ -45,7 +43,6 @@ typedef struct COL_tdstOctreeNode_ COL_tdstOctreeNode_;
 typedef struct COL_tdstTripledIndex_ COL_tdstTripledIndex_;
 typedef struct COL_tdstElementIndexedTriangles_ COL_tdstElementIndexedTriangles_;
 typedef struct COL_tdstElementSpheres_ COL_tdstElementSpheres_;
-typedef struct GLI_tdstDataOfElement_ GLI_tdstDataOfElement_;
 typedef struct COL_tdstElementAlignedBoxes_ COL_tdstElementAlignedBoxes_;
 typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
 typedef struct COL_tdstDoubledIndex_ COL_tdstDoubledIndex_;
@@ -132,15 +129,6 @@ struct COL_tdstElementSpheres_ {
     COL_tdstIndexedSphere_* d_stListOfSpheres; /* +0x0 */
     short xNbSpheres; /* +0x4 */
     short xIndexOfParallelBox; /* +0x6 */
-};
-
-struct GLI_tdstDataOfElement_ {
-    MTH3D_tdstVector_ stHit; /* +0x0 */
-    float xDistance; /* +0xc */
-    short xElements; /* +0x10 */
-    short xIndexOfFace; /* +0x12 */
-    short xIndexOfEdge; /* +0x14 */
-    short xIndexOfPoint; /* +0x16 */
 };
 
 struct COL_tdstElementAlignedBoxes_ {

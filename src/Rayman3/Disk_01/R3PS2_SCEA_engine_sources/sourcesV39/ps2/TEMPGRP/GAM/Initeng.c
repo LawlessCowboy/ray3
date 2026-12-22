@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,12 +11,11 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/GLIMat.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct GLI_tdstDataOfElement_ GLI_tdstDataOfElement_;
 typedef struct anon_0 anon_0;
 typedef struct stDynSpoInitialPosition stDynSpoInitialPosition;
 typedef struct stFile_ stFile_;
@@ -37,15 +34,6 @@ typedef enum anon_enum_007728c2 {
     DNM_eCamera = 0,
     DNM_eBase = 1,
 } anon_enum_007728c2;
-
-struct GLI_tdstDataOfElement_ {
-    MTH3D_tdstVector_ stHit;
-    float xDistance;
-    short xElements;
-    short xIndexOfFace;
-    short xIndexOfEdge;
-    short xIndexOfPoint;
-};
 
 struct anon_0 {
     float m_xAngle; /* +0x0 */
@@ -287,7 +275,6 @@ void fn_vTestUnusedComport(void);
 void TFMT_vInitTextAfficheStructure(void);
 void GAM_MultiVP_fn_vInitMultiPlayerMode(void);
 
-/* addr: 0x00265050  size: 76 bytes */
 void fn_vLastDesinitEngine(void)
 {
     GAM_fn_vSetEngineInFixMode();
@@ -517,7 +504,6 @@ unsigned char EngineIsFrozen(void)
     return g_stEngineStructure.bEngineFrozen;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Initeng.c lines 13–114 */
 inline void MTH3D_M_vAddVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
     VectDest->xX = VectA->xX + VectB->xX; VectDest->xY = VectA->xY + VectB->xY; VectDest->xZ = VectA->xZ + VectB->xZ;

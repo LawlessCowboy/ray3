@@ -1435,8 +1435,53 @@ def _inside_root(path: Path | str) -> bool:
     return True
 
 
+ARRAY_DTOR = re.compile(r'__arraydtor\$\d+')
+
+
+def helper_symbols(name: str, obj_symbols: list[Symbol]) -> list[Symbol]:
+    """The object functions a retail symbol can stand for: the same name, or,
+    for an array-destructor thunk, every thunk of the unit (``$N`` is a
+    per-compilation counter; compare() pairs them by content)."""
+    thunk = ARRAY_DTOR.fullmatch(name)
+    return [symbol for symbol in obj_symbols if symbol.type == STT_FUNC and symbol.size
+            and (ARRAY_DTOR.fullmatch(symbol.name) if thunk else symbol.name == name)]
+
+
+def helper_owner(entry: dict, entries: list[dict]) -> str | None:
+    """Unit that emits a compiler-generated game helper without debug info.
+
+    The linker keeps each object's code together, so the helper belongs to
+    the unit of the nearest owned function before or after it (header-owned
+    inline functions are emitted by a unit too and say nothing).  Of those one
+    or two units, the owner is the only one whose object both defines the
+    helper and refers to it from code.  This only selects the object:
+    compare() still checks bytes, size and relocations.
+    """
+    if code_category(entries).get(entry['address']) != 'game':
+        return None
+    owned = [other for other in entries if other['source'] and not is_header_owned(other)]
+    before = max((other for other in owned if other['address'] < entry['address']),
+                 key=lambda other: other['address'], default=None)
+    after = min((other for other in owned if other['address'] > entry['address']),
+                key=lambda other: other['address'], default=None)
+    emitting = []
+    for source in dict.fromkeys(other['source'] for other in (before, after) if other):
+        obj_path, _ = compile_source(ROOT / source, owner=source)
+        if obj_path is None:
+            continue
+        sections = read_sections(obj_path)
+        symbols = parse_symbols(sections)
+        helpers = {symbol.index for symbol in helper_symbols(entry['name'], symbols)}
+        code_sections = {symbol.shndx for symbol in symbols if symbol.type == STT_FUNC and symbol.size}
+        if any(index in helpers for section in sections
+               if section.type == 9 and section.info in code_sections
+               for _, index, _ in parse_relocations(section)):
+            emitting.append(source)
+    return emitting[0] if len(emitting) == 1 else None
+
+
 def compare(entry: dict, verbose: bool = False, source_override: Path | None = None,
-            owner: Path | None = None) -> dict:
+            owner: Path | None = None, object_symbol: str | None = None) -> dict:
     sections, target_symbols, main, _, target_names = target_context()
     if source_override is None:
         entry = prefer_recorded_owner(entry)
@@ -1464,8 +1509,17 @@ def compare(entry: dict, verbose: bool = False, source_override: Path | None = N
         return {'status': 'COMPILE_ERROR', 'entry': entry, 'detail': build_state}
     obj_sections = read_sections(obj_path)
     obj_symbols = parse_symbols(obj_sections)
-    candidates = [symbol for symbol in obj_symbols if symbol.type == STT_FUNC
-                  and symbol.name == entry['name'] and symbol.size]
+    candidates = helper_symbols(entry['name'], obj_symbols)
+    if object_symbol is not None:
+        candidates = [symbol for symbol in candidates if symbol.name == object_symbol]
+    elif len(candidates) > 1 and ARRAY_DTOR.fullmatch(entry['name']):
+        # Thunks differ only in the array they destroy, so the full check
+        # (relocations included) tells them apart; two matches stay ambiguous.
+        results = [compare(entry, verbose, source_override, owner, symbol.name)
+                   for symbol in candidates]
+        matching = [result for result in results if result['status'] == 'MATCH']
+        if len(matching) < 2:
+            return (matching or results)[0]
     # The debug stream records C++ source names, while MWCC's relocatable
     # objects retain its CodeWarrior ABI suffix (for example
     # ``fn_bStreamSize__FUi``).  C functions must remain an exact-name match;
@@ -2683,7 +2737,10 @@ def lines_label(result: dict) -> str:
 
 def command_check(args: argparse.Namespace) -> int:
     _, symbols, main, _, _ = target_context()
-    entry = find_entry(args.function, cached_source_index(symbols, main))
+    entries = cached_source_index(symbols, main)
+    entry = find_entry(args.function, entries)
+    if entry['source'] is None:
+        entry = dict(entry, source=helper_owner(entry, entries), language='C++', lines_na=True)
     if entry['source'] is None:
         print(f"SOURCE_UNRECOVERED {entry['name']}: no debug-owned source template")
         return 1

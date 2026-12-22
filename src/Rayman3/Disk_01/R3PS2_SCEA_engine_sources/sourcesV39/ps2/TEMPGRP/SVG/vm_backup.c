@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SVG\vm_backup.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -17,7 +15,6 @@ extern unsigned char fn_bLoadUnknowFileFromSlot();
 extern int SVG_fn_s32ReadFromFile(int, int, char*, void*, unsigned int);
 extern int SVG_fn_s32ReadUnknownFile();
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;

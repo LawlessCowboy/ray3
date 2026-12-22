@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\transition.cxx */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 /* The debug records mark this .cxx unit as C, and retail function-local
  * statics have no C++ init guard (iOnce in fn_vOneTrameThread). */

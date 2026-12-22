@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\ActMain.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -41,7 +39,6 @@ typedef enum MAT_tdeTranformationType_ { MAT_eTransform_Uninitialized = 0, MAT_e
 typedef enum tdeObjectTreeInit_ { OTI_WhenGameStart = 0, OTI_MapLoaded = 1, OTI_ReinitTheMap = 2, OTI_LoadSavedGame = 3, OTI_PlayerDead = 4, OTI_WhenGoOutOfZone = 4, OTI_Always = 4, OTI_AlwaysCreated = 5 } tdeObjectTreeInit_;
 typedef enum tdeMetaActionId_ { eMetaAction_FrozenWait = 0, eMetaAction_ExecuteAction = 1, eMetaAction_ExecuteActionSmooth = 2, eMetaAction_WaitEndOfAction = 3, eMetaAction_WaitEndOfAnim = 4, eMetaAction_CamCineMoveAToBTgtC = 5, eMetaAction_CamCineMoveAToBTgtAC = 6, eMetaAction_CamCinePosATgtB = 7, eMetaAction_CamCinePosAMoveTgtBToC = 8, eMetaAction_CamCinePosATgtBTurnPosH = 9, eMetaAction_CamCinePosATgtBTurnTgtH = 10, eMetaAction_CamCinePosATgtBTurnPosV = 11, eMetaAction_CamCinePosATgtBTurnTgtV = 12, eNbMetaAction = 13 } tdeMetaActionId_;
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;

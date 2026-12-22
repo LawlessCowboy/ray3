@@ -1,6 +1,4 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_UnImplemented.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -56,240 +54,192 @@ void impPS2glEvalCoord1d(void);
 void impPS2glEdgeFlagv(void);
 void impPS2glEdgeFlag(void);
 
-/* addr: 0x001765b0  size: 8 bytes */
 void impPS2glBitmap(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEdgeFlag(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEdgeFlagv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalCoord1d(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalCoord1dv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalCoord1f(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalCoord1fv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalCoord2d(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalCoord2dv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalCoord2f(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalCoord2fv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalMesh1(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalMesh2(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalPoint1(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glEvalPoint2(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glFeedbackBuffer(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexMask(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexd(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexdv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexf(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexi(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexs(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexsv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexub(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glIndexubv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glInitNames(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glLineStipple(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glLineWidth(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glLoadName(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glMap1d(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glMap1f(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glMap2d(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glMap2f(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glMapGrid1d(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glMapGrid1f(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glMapGrid2d(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glMapGrid2f(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPassThrough(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPolygonMode(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPolygonOffset(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPolygonStipple(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPopClientAttrib(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPopName(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPushClientAttrib(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void impPS2glPushName(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 int impPS2glRenderMode(void)
@@ -299,5 +249,4 @@ int impPS2glRenderMode(void)
 
 void impPS2glSelectBuffer(void)
 {
-    /* TODO: decompile from asm/... */
 }

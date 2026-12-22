@@ -1,15 +1,14 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/LST2.h"
+#include "r3/GS.h"
+#include "r3/PS2GL.h"
 
 extern "C" int printf(const char*, ...);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void* PS2ASM_SearchBlocInChain(void* Chain, void* Bloc);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct J_New_InterpolPoint_ J_New_InterpolPoint_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -70,14 +69,10 @@ typedef struct tagListData tagListData;
 typedef struct MTH3D_tdstMatrix_ MTH3D_tdstMatrix_;
 typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
 typedef struct tdstEventInTable_ tdstEventInTable_;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct tdstPLA_DeformationLink_ tdstPLA_DeformationLink_;
 typedef struct SECT_tdstListOfSOSectorsInGraphicInteraction_ SECT_tdstListOfSOSectorsInGraphicInteraction_;
 typedef struct tdstObjectsTablesList_ tdstObjectsTablesList_;
 typedef struct _sceDmaTag _sceDmaTag;
-typedef struct sceGifTag sceGifTag;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct tdstObjectsTableElement_ tdstObjectsTableElement_;
 typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
@@ -667,23 +662,6 @@ struct tdstEventInTable_ {
     unsigned int u32SemaphoreId; /* +0x8 */
 };
 
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 struct tdstPLA_DeformationLink_ {
     unsigned short wChannel1; /* +0x0 */
     unsigned short wBorder1; /* +0x2 */
@@ -710,33 +688,6 @@ struct _sceDmaTag {
     unsigned char id; /* +0x3 */
     _sceDmaTag* next; /* +0x4 */
     unsigned int p[2]; /* +0x8 */
-};
-
-struct sceGifTag {
-    unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
-    unsigned long EOP : 1; /* bit 15, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long id : 14; /* bit 32, byte +0x0 */
-    unsigned long PRE : 1; /* bit 46, byte +0x0 */
-    unsigned long PRIM : 11; /* bit 47, byte +0x0 */
-    unsigned long FLG : 2; /* bit 58, byte +0x0 */
-    unsigned long NREG : 4; /* bit 60, byte +0x0 */
-    unsigned long REGS0 : 4; /* bit 0, byte +0x8 */
-    unsigned long REGS1 : 4; /* bit 4, byte +0x8 */
-    unsigned long REGS2 : 4; /* bit 8, byte +0x8 */
-    unsigned long REGS3 : 4; /* bit 12, byte +0x8 */
-    unsigned long REGS4 : 4; /* bit 16, byte +0x8 */
-    unsigned long REGS5 : 4; /* bit 20, byte +0x8 */
-    unsigned long REGS6 : 4; /* bit 24, byte +0x8 */
-    unsigned long REGS7 : 4; /* bit 28, byte +0x8 */
-    unsigned long REGS8 : 4; /* bit 32, byte +0x8 */
-    unsigned long REGS9 : 4; /* bit 36, byte +0x8 */
-    unsigned long REGS10 : 4; /* bit 40, byte +0x8 */
-    unsigned long REGS11 : 4; /* bit 44, byte +0x8 */
-    unsigned long REGS12 : 4; /* bit 48, byte +0x8 */
-    unsigned long REGS13 : 4; /* bit 52, byte +0x8 */
-    unsigned long REGS14 : 4; /* bit 56, byte +0x8 */
-    unsigned long REGS15 : 4; /* bit 60, byte +0x8 */
 };
 
 struct tagGLprimbuf {
@@ -1073,7 +1024,6 @@ DMMBloc* PS2GL_pMemoryBloc;
 int PS2GL_SDL_DataBuffer;
 C_SdlCache* GLI_g_SdlCache;
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 75–131 */
 struct J_New_InterpolPoint_ {
     float Pos[4]; /* +0x0 */
     float Color[4]; /* +0x10 */
@@ -1093,34 +1043,8 @@ extern "C" void PS2GL_free(void* p);
 extern "C" void* PS2GL_malloc(unsigned int size);
 extern "C" void PS2GL_vInitMemoryBloc(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1351–1351 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1343–1344 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1329–1337 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1295–1325 */
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1264–1292 */
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1229–1260 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1217–1226 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1145–1197 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1018–1082 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 839–965 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 628–796 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 554–577 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 499–526 */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 237–278 */
 extern "C" void* malloc(unsigned int size);
 
-/* addr: 0x002d0dc0  size: 48 bytes */
 extern "C" asm void* PS2ASM_SearchBlocInChain(void* Chain, void* Bloc)
 {
     b L_ChainTest
@@ -1611,7 +1535,6 @@ void SetAllocMode(int mode)
 
 void CheckAllocMode(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void J_New_GetParticleSpriteFromInterpolatedPoints(float (*pParticles)[4], J_New_InterpolPoint_* p1, J_New_InterpolPoint_* p2, float V)

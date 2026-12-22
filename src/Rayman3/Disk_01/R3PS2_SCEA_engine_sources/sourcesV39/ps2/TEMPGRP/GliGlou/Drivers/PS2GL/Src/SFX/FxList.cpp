@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\FxList.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
 typedef int anon_0;
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct tdstBaseFxListElement_ tdstBaseFxListElement_;
 typedef struct C_BaseFx C_BaseFx;
 typedef struct C_FxList C_FxList;

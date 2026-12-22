@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\transition.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,7 +11,6 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -971,8 +968,6 @@ extern void PS2_fn_vFlipThreadsPriority(void);
 
 extern void fn_vMicroInit(tdstEngineObject_*, tdeObjectTreeInit_);
 
-
-/* addr: 0x0028db40  size: 8 bytes */
 unsigned char fn_bDoTransition(void)
 {
     return g_bDoTransition;

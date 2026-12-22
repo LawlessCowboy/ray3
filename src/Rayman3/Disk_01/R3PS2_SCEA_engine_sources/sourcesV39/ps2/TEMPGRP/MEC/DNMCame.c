@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMCame.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -60,7 +58,6 @@
         MTH_SQR3_TO(_result, _mthX, _mthY, _mthZ);          \
     } while (0)
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -273,7 +270,6 @@ inline void CAM_M_vCopyVectorWords(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector
     ((unsigned int*)_p_stDst)[2] = ((unsigned int*)_p_stSrc)[2];
 }
 
-/* addr: 0x00301b90  size: 776 bytes */
 float CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector_* _p_stOrgVector, MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVector_* _p_stAxisZ)
 {
     MTH3D_tdstVector_ stVect1, stVect2, stAxisZ;
@@ -1064,7 +1060,7 @@ DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(DNM_stMecObstacle* _p_stObstac
 
                 if (cWantSecond || cNormalHere)
                 {
-                    /* TODO: matches only under 3.0.3-pad7b-spunfold, which keeps retail's
+                    /* Matches only under 3.0.3-pad7b-spunfold, which keeps retail's
                        unfolded stack-array base ('addiu base,sp,0x1f0; addu base,base,off')
                        for plain indexing; stock 3.0.3 folds it ('addu off,sp; addiu 0x1f0'). */
                     if (uiNumNormals <= 1 || CAM_M_bEqualVector(p_stObstacleNorm, &a_stNormals[uiNumNormals - 1]) || uiNumCross == 5)

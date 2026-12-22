@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ino\joyinit.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -11,7 +9,6 @@ extern void PS2_fn_vCreateCriticalSection(_stCriticalSection* p_stCS);
 extern int INOPS2_fn_wJoyCheckConnectionFast(short _wJoystickNum);
 extern int INOPS2_fn_wJoyCheckConnection(short _wJoystickNum);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stDevice stDevice;
 typedef struct anon_0 anon_0;
 

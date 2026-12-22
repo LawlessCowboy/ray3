@@ -1,9 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactorcont.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 
 extern "C" char* strncpy(char*, const char*, unsigned int);
 extern "C" void* usnd_malloc(unsigned int ui_Size);
@@ -188,7 +188,6 @@ struct CClassFactory {
 };
 }
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CVarAccess CVarAccess;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct _tdstAllRetObjectSound _tdstAllRetObjectSound;
@@ -206,12 +205,10 @@ typedef struct CResData CResData;
 typedef struct CExtraEventActor CExtraEventActor;
 typedef struct CLinkActor CLinkActor;
 typedef struct CLinkTypeActorCont CLinkTypeActorCont;
-typedef struct V3Ds V3Ds;
 typedef struct C3DDirection C3DDirection;
 typedef struct C3DParam C3DParam;
 typedef struct CPitchActorModifier CPitchActorModifier;
 typedef struct CRolloffParam CRolloffParam;
-typedef struct C2DParams C2DParams;
 typedef struct CResObjState CResObjState;
 typedef struct smap smap;
 typedef struct CCritSect CCritSect;
@@ -243,25 +240,6 @@ typedef enum _Redbl {
     _Red = 0,
     _Black = 1,
 } _Redbl;
-
-typedef enum tdeEventType {
-    EPLAYEVENT = 0,
-    ESTOPEVENT = 1,
-    EPITCHEVENT = 2,
-    EVOLUMEEVENT = 3,
-    EEXTRAEVENT = 4,
-    ESTOPALLEVENT = 5,
-    ESTOPANDGO = 6,
-} tdeEventType;
-
-typedef enum tdeType {
-    EBASE = 0,
-    EARRAY = 1,
-    ESTRUCT = 2,
-    EOBJECT = 3,
-    ERESID = 4,
-    EENUM = 5,
-} tdeType;
 
 struct _tdstAllRetObjectSound {
     int (*X)(int); /* +0x0 */
@@ -410,12 +388,6 @@ struct CLinkTypeActorCont : usnd::smap<int, CLinkTypeActor*, usnd::less<int>, us
     unsigned char mfn_bInitActorResData(void);
 };
 
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
-};
-
 struct C3DDirection {
     V3Ds m_oFront; /* +0x0 */
     V3Ds m_oTop; /* +0xc */
@@ -435,13 +407,6 @@ struct CRolloffParam {
     float m_fStabilisationDistance; /* +0x0 */
     float m_fSaturationDistance; /* +0x4 */
     float m_fStabilisationVolume; /* +0x8 */
-};
-
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
 };
 
 struct CResObjState {
@@ -601,7 +566,6 @@ struct CSoundSemaphoreInfo {
     int ms32HandleId; /* +0x8 */
 };
 
-/* addr: 0x001cca20  size: 8 bytes */
 int fn_s32GhostObjectCoordinate__Fi(void)
 {
     return 0;
@@ -621,7 +585,6 @@ static _tdstAllRetObjectSound gst_IGhostActor;
 sTreeNode* ms_czNil__Q24usnd7sstring(sTreeLink* _pParent, _Redbl _eColor)
 {
     sTreeNode* _pNode;
-    /* TODO: decompile from asm/... */
 }
 
 /* The functions below are in their original source-line order (retail

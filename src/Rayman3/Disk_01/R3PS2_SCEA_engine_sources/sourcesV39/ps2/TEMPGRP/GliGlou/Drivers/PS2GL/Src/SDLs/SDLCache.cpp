@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SDLs\SDLCache.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -9,53 +7,22 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/HIE.h"
+#include "r3/GLIMat.h"
+#include "r3/GS.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
-typedef struct sceGifTag sceGifTag;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct tdstSDLCacheEntry_ tdstSDLCacheEntry_;
 typedef struct C_SdlCache C_SdlCache;
 typedef struct _SDC_Instance_ _SDC_Instance_;
 typedef struct tagListData tagListData;
-typedef struct GLI_tdstUVTransformation GLI_tdstUVTransformation;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct C_InstanceList C_InstanceList;
-typedef struct GLI_tdstMultiTextureMaterial GLI_tdstMultiTextureMaterial;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct C_Sdl C_Sdl;
 typedef struct C_SdlRef C_SdlRef;
-
-struct sceGifTag {
-    unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
-    unsigned long EOP : 1; /* bit 15, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long id : 14; /* bit 32, byte +0x0 */
-    unsigned long PRE : 1; /* bit 46, byte +0x0 */
-    unsigned long PRIM : 11; /* bit 47, byte +0x0 */
-    unsigned long FLG : 2; /* bit 58, byte +0x0 */
-    unsigned long NREG : 4; /* bit 60, byte +0x0 */
-    unsigned long REGS0 : 4; /* bit 0, byte +0x8 */
-    unsigned long REGS1 : 4; /* bit 4, byte +0x8 */
-    unsigned long REGS2 : 4; /* bit 8, byte +0x8 */
-    unsigned long REGS3 : 4; /* bit 12, byte +0x8 */
-    unsigned long REGS4 : 4; /* bit 16, byte +0x8 */
-    unsigned long REGS5 : 4; /* bit 20, byte +0x8 */
-    unsigned long REGS6 : 4; /* bit 24, byte +0x8 */
-    unsigned long REGS7 : 4; /* bit 28, byte +0x8 */
-    unsigned long REGS8 : 4; /* bit 32, byte +0x8 */
-    unsigned long REGS9 : 4; /* bit 36, byte +0x8 */
-    unsigned long REGS10 : 4; /* bit 40, byte +0x8 */
-    unsigned long REGS11 : 4; /* bit 44, byte +0x8 */
-    unsigned long REGS12 : 4; /* bit 48, byte +0x8 */
-    unsigned long REGS13 : 4; /* bit 52, byte +0x8 */
-    unsigned long REGS14 : 4; /* bit 56, byte +0x8 */
-    unsigned long REGS15 : 4; /* bit 60, byte +0x8 */
-};
 
 struct tagGLprimbuf {
     tagGLprimbuf* pNext; /* +0x0 */
@@ -110,48 +77,10 @@ struct tagListData {
     signed char ucSDLObjectReserveSize; /* +0x34 */
 };
 
-struct GLI_tdstUVTransformation {
-    float stMat[2][2]; /* +0x0 */
-    float stTrans[2]; /* +0x10 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 struct C_InstanceList {
     unsigned int m_NbInstances; /* +0x0 */
     _SDC_Instance_** m_pList; /* +0x4 */
     void Stealth_RemoveAndDeleteInstance(_SDC_Instance_* pInstance);
-};
-
-struct GLI_tdstMultiTextureMaterial {
-    GLI_tdstTexture_* pst_Texture; /* +0x0 */
-    char c_Operator; /* +0x4 */
-    char c_ColorOperator; /* +0x5 */
-    char c_UVSource; /* +0x6 */
-    char c_Flags; /* +0x7 */
-    unsigned int ulTextureProperties; /* +0x8 */
-    GLI_tdstUVTransformation st_UVStaticPos; /* +0xc */
-    GLI_tdstUVTransformation st_UVDynamicPos; /* +0x24 */
-    float fDynamicAngle; /* +0x3c */
-    float fStaticAngle; /* +0x40 */
-    unsigned int ulSetMaterialFunction; /* +0x44 */
-    float fScaleU; /* +0x48 */
-    float fScaleV; /* +0x4c */
 };
 
 struct GLI_tdstMaterial_ {

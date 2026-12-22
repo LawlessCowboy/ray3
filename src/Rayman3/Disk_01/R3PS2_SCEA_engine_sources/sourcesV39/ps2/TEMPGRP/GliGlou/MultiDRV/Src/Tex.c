@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Tex.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/MTH.h"
+#include "r3/GLIMat.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstAligned2DVector_ GLI_tdstAligned2DVector_;
 typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
 typedef struct tdstGliCaps_ tdstGliCaps_;
@@ -68,13 +65,6 @@ tdstGliCaps_ GLI_g_stCaps;
 int gs_lNumberOfTextureToCreate;
 unsigned char g_ucGEOModuleId;
 
-struct GLI_tdstAligned2DVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xOoZ; /* +0x8 */
-    unsigned int ulPackedColor; /* +0xc */
-};
-
 typedef struct GLI_tdst2DVertex_ {
     float xX; /* +0x0 */
     float xY; /* +0x4 */
@@ -119,7 +109,6 @@ int GLI_lGetLog2n(int ln);
 void GLI_vUnloadTexturePartial(unsigned char ucChannel);
 void GLI_fn_vUnallocTextureInChannel(unsigned char _ucChannel);
 
-/* addr: 0x002ab140  size: 12 bytes */
 void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel)
 {
     GLI_gsCurrentMemoryChannel = ucCurrentChannel;

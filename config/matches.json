@@ -81578,6 +81578,54 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
       "status": "MATCH"
     },
+    "0x001ecdb0": {
+      "address": "0x001ecdb0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "__dt__23AGO3Smoke_InternalData_Fv",
+      "size": 68,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
+      "status": "MATCH"
+    },
+    "0x001ece00": {
+      "address": "0x001ece00",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "__ct__23AGO3Smoke_InternalData_Fv",
+      "size": 8,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
+      "status": "MATCH"
+    },
+    "0x001ece10": {
+      "address": "0x001ece10",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "__dt__18AGO3_FS_SpriteDataFv",
+      "size": 100,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
+      "status": "MATCH"
+    },
+    "0x001ece80": {
+      "address": "0x001ece80",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "__ct__18AGO3_FS_SpriteDataFv",
+      "size": 68,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
+      "status": "MATCH"
+    },
+    "0x001ecee0": {
+      "address": "0x001ecee0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "__dt__19AGO3_TFS_SpriteDataFv",
+      "size": 100,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
+      "status": "MATCH"
+    },
+    "0x001ecf50": {
+      "address": "0x001ecf50",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "__ct__19AGO3_TFS_SpriteDataFv",
+      "size": 68,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
+      "status": "MATCH"
+    },
     "0x001ecff0": {
       "address": "0x001ecff0",
       "compiler_profile": "mwccps2-3.0.3-pad7b-unfold-o3",
@@ -82391,6 +82439,22 @@
       "compiler_profile": "mwccps2-3.0.3-020716-o3",
       "name": "Display__16AGO3_ScrollMatUVFP27GLD_tdstViewportAttributes_",
       "size": 8,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
+      "status": "MATCH"
+    },
+    "0x001f9f80": {
+      "address": "0x001f9f80",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "__arraydtor$764",
+      "size": 28,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
+      "status": "MATCH"
+    },
+    "0x001f9fa0": {
+      "address": "0x001f9fa0",
+      "compiler_profile": "mwccps2-3.0.3-pad7b-spunfold-o3",
+      "name": "__arraydtor$762",
+      "size": 28,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp",
       "status": "MATCH"
     },
@@ -102175,6 +102239,14 @@
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
       "name": "GLI_c_DrawUnoptimizedMap",
       "size": 2208,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_SDL.cpp",
+      "status": "MATCH"
+    },
+    "0x002c8b80": {
+      "address": "0x002c8b80",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "__as__17MTH4D_tdstVector_FRC17MTH4D_tdstVector_",
+      "size": 40,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_SDL.cpp",
       "status": "MATCH"
     },

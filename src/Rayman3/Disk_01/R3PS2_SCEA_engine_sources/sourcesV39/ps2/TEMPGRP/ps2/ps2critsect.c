@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\ps2\ps2critsect.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -18,7 +16,6 @@ void PS2_fn_vEnterCriticalSection(_stCriticalSection* p_stCS);
 
 extern int CreateSema(SemaParam* param);
 
-/* addr: 0x00318ea0  size: 68 bytes */
 void PS2_fn_vCreateCriticalSection(_stCriticalSection* p_stCS)
 {
     SemaParam S;

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMDynam.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/DNM.h"
@@ -8,7 +6,6 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
@@ -159,7 +156,6 @@ DNM_stMecReport g_stReport;
     }
 void DNM_p_stReportDefaultInit(DNM_stReport* p_stReport);
 
-/* addr: 0x00302520  size: 340 bytes */
 void DNM_fn_vDynamicsInitDefault(DNM_stDynamics* p_stDynamic)
 {
     DNM_stReport* p_stReport;

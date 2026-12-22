@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GeoMem.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -34,7 +32,6 @@ extern unsigned int g_uiAnotherRandom;
 extern unsigned char Erm_fn_ucInitErrMsg(void);
 extern void GLI_vSignalCurrentMemoryChannel(int ucCurrentChannel);
 
-/* addr: 0x002a0880  size: 60 bytes */
 void GEO_xInitGEOError(void)
 {
     if (g_ucGEOModuleId == 255)

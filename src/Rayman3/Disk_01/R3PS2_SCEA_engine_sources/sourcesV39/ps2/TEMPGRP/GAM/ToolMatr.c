@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\ToolMatr.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/MAT.h"
 #include "r3/MTH.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct tdstViewportManagement_ tdstViewportManagement_;
 typedef struct tdstEngineStructure_ tdstEngineStructure_;
@@ -43,7 +40,6 @@ HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber);
 void fn_vTurnMatrixZ(MAT_tdstTransformation_* _p_stMatrix, float _xAngle);
 void fn_vTurnMatrixY(MAT_tdstTransformation_* _p_stMatrix, float _xAngle);
 
-/* addr: 0x0026ac50  size: 224 bytes */
 void fn_vTurnMatrixX(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
 {
     float xSin;

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\BlackBox.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -31,7 +29,6 @@ int fn_bBbStopMonitoring(void);
 int fn_bBbStartMonitoring(void);
 short fn_wBbDeclareVariable2Monitor(void);
 
-/* addr: 0x0028d140  size: 8 bytes */
 void fn_vBbInit(void)
 {
 }

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\Sectdraw.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -10,7 +8,6 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -163,7 +160,6 @@ float GLI_fn_xFogGetFar(GLI_tdstLight_* p_stLight);
 float GLI_fn_xFogGetInfinite(GLI_tdstLight_* p_stLight);
 void GLI_vSetFog2(float xBlendNear, float xNear, float xBlendFar, float xFar, float xInfinite, GEO_tdstColor_* p_stColor);
 extern char GLI_cGlobalFogIsOn;
-/* addr: 0x0031a950  size: 12 bytes */
 void SCT_fn_vInitMaterialForGoThrough(void)
 {
     bNotCreateDefaultMaterial = 1;

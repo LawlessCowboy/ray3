@@ -22,23 +22,22 @@ located by `tools/target_map.py` and recorded in their own manifests.
 
 | | Korea (`SLKA-250.78`) | USA (`SLUS_206.01`) | Europe (`SLES_512.22`) |
 | --- | --- | --- | --- |
-| Game functions | **4,125 / 4,134** | **4,128 / 4,137** | **4,129 / 4,138** |
-| Game code bytes | 1,507,356 / 1,507,864 (99.97%) | 1,512,768 / 1,513,276 (99.97%) | 1,513,720 / 1,514,228 (99.97%) |
+| Game functions | **4,134 / 4,134** | **4,137 / 4,137** | **4,138 / 4,138** |
+| Game code bytes | 1,507,864 (100%) | 1,513,276 (100%) | 1,514,228 (100%) |
 | Library functions | 1,200 / 1,200 | 1,200 / 1,200 | 1,200 / 1,200 |
-| **All functions** | **5,325 / 5,334** | **5,328 / 5,337** | **5,329 / 5,338** |
-| **All code bytes** | **99.97%** | **99.97%** | **99.97%** |
+| **All functions** | **5,334 / 5,334** | **5,337 / 5,337** | **5,338 / 5,338** |
+| **All code bytes** | **1,806,412 (100%)** | **1,811,824 (100%)** | **1,812,776 (100%)** |
 | Translation units fully matched | 343 / 343 | 343 / 343 | 343 / 343 |
 | Data bytes | 137,362 / 141,992 (96.74%) | not checked | not checked |
 | Manifest | `config/matches.json` | `config/matches-usa.json` | `config/matches-eu.json` |
 
-### Still unmatched
+Every in-scope function byte-matches on all three releases. Data is the
+remaining matching work: 1,571 of 1,881 Korean data objects are recorded, and
+data has not been checked for USA or Europe.
 
-| Function | Korea | USA | Europe |
-| --- | --- | --- | --- |
-| Nine compiler-generated AGO3 / `MTH4D` constructors, destructors, array destructors and assignment operators | unverified | unverified | unverified |
-
-The nine compiler-generated helpers have no source template of their own, so
-`tools/match.py` currently cannot check them (`SOURCE_UNRECOVERED`).
+"Matching" here is per function and per data object. The project does not yet
+link a byte-identical ELF, and part of the code still depends on patched
+builds of the compiler (see the compiler notes below).
 
 ### Notes on the figures
 
@@ -59,34 +58,31 @@ The nine compiler-generated helpers have no source template of their own, so
   and the harmonx sound middleware. The split is computed by `code_category()`
   in `tools/match.py`.
 - Translation units count only sources recovered into `src/Rayman3/`.
-- Register-equivalent functions differ only by register renaming and are not
-  counted as matched.
+- A few functions match through forms the original developers probably did not
+  write (for example a parse-heap filler or a dead copy that steers register
+  order). They are commented in the source.
 
 ## Status
 
 - The canonical recovered tree is [`src/Rayman3`](src/Rayman3). It follows the
   source paths recorded in the target debug stream.
-- Function ownership, names, sizes, line maps, a substantial set of parameter
-  names/types, and many aggregate member layouts are recovered from debug
-  data.
-- Small/simple functions are being replaced with C/C++ implementations first.
-- The project can compile individual translation units when a compatible local
-  toolchain and headers are supplied. Full byte-matching linking is not yet
-  available: the original PS2 SDK/runtime objects and final link environment
-  have not been reconstructed.
+- Every in-scope function has a matching C/C++ reconstruction, and the
+  translation units have been cleaned of extractor scaffolding. Shared types
+  live in `include/r3/`.
+- The project compiles individual translation units with a compatible local
+  toolchain and headers. Full byte-matching linking is not yet available: the
+  original PS2 SDK/runtime objects and final link environment have not been
+  reconstructed.
 
 ## Roadmap
 
-1. **Match every function.** Reconstruct C/C++ for all functions in the
-   recovered translation units until each one byte-matches all three retail
-   ELFs (progress tables above).
-2. **Clean up the code.** Once a translation unit is fully matched, remove the
-   extractor scaffolding (address/size and line-map comments), tidy names and
-   types, and replace matching workarounds with readable source wherever the
-   match still holds.
-3. **Port to PC (long term).** Use the matched, cleaned-up source as the basis
-   for a native PC port, replacing the PS2-specific layers (PS2GL rendering,
-   VU microcode, sound, input, memory card) with portable implementations.
+1. **Match the remaining data objects**, and check data for USA and Europe.
+2. **Drop the patched compilers**, so every match uses a released build.
+3. **Keep cleaning up.** Tidy names and types, share more type definitions and
+   replace matching workarounds with readable source wherever the match holds.
+4. **Port to PC (long term).** Use the matched source as the basis for a native
+   PC port, replacing the PS2-specific layers (PS2GL rendering, VU microcode,
+   sound, input, memory card) with portable implementations.
 
 ## Repository layout
 
@@ -205,14 +201,9 @@ temporary output directory:
 python3 tools/extract_debug.py /path/to/SLKA_250.78 --out /tmp/ray3-extract
 ```
 
-The Make target intentionally requires an explicit target path. It refreshes
-the checked-in templates while preserving every non-TODO function body by its
-linked address, so parser and ownership improvements do not erase matching
-work:
-
-```sh
-make extract TARGET=/path/to/SLKA_250.78
-```
+**Do not run `make extract` over the current tree.** It preserves function
+bodies by the address comments the extractor wrote, and cleanup has removed
+those, so it would no longer keep the recovered code.
 
 ## Bulk matching workflow
 
@@ -335,16 +326,15 @@ export workflow.
 ## Contributing
 
 Contributions are very welcome, whether you are an experienced decompiler or
-just curious. There is plenty to do at every level: a few compiler-generated
-helpers still need matching, fully matched files need cleaning
-up, the port to PC has not started, and tooling, documentation and research into compiler behaviour all help.
-You do not need to own the game to improve the tools or docs, and AI-assisted
-work is welcome as long as every claimed match is verified by
-`tools/match.py`.
+just curious. Data objects still need matching, some matches still rely on
+patched compilers, the source can be made more readable, and tooling,
+documentation and research into compiler behaviour all help. You do not need to
+own the game to improve the tools or docs, and AI-assisted work is welcome as
+long as every claimed match is verified by `tools/match.py`.
 
 To get started, read [AGENTS.md](AGENTS.md) for the matching workflow, pick a
-function from `python3 tools/match.py list --unmatched --compileable`, and open
-a pull request against `main`. Questions, ideas and partial findings are
+data object with `python3 tools/match.py check-data SOURCE` or a source file to
+tidy, and open a pull request against `main`. Questions, ideas and partial findings are
 welcome too: open an issue, or record a failed attempt with its diagnosis so
 the next person can pick it up.
 

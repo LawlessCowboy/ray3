@@ -1,12 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
 #include "r3/LST2.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
+#include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
@@ -57,7 +57,6 @@ typedef struct SECT_tdstListOfSOSectorsInSoundInteraction_ SECT_tdstListOfSOSect
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
 typedef struct SECT_tdstListOfSOSectorsInActivityInteraction_ SECT_tdstListOfSOSectorsInActivityInteraction_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
 typedef struct GMT_tdstGameMaterial_ GMT_tdstGameMaterial_;
 typedef struct SCT_tdstListOfSoundEvent_ SCT_tdstListOfSoundEvent_;
@@ -130,12 +129,6 @@ typedef enum tdeObjectTreeInit_ {
     OTI_Always = 4,
     OTI_AlwaysCreated = 5,
 } tdeObjectTreeInit_;
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
 
 struct tdstMSLight_ {
     unsigned char bLocalLight; /* +0x0 */
@@ -656,22 +649,17 @@ void fn_vLightAlloc(tdstEngineObject_* p_stObject);
 unsigned int fn_ulLightSizeOf(void);
 GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRadius);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 714–714 */
-
 void* memcpy(void*, const void*, unsigned int);
 void GLI_vCopyLight(GLI_tdstLight_* p_stDest, GLI_tdstLight_* p_stSrc);
 
 void GLI_vRemoveLightForInit(GLI_tdstLight_* p_stLight, unsigned short eUserFlags);
 int SAI_fn_bRemoveValueFromTable(void* _p_vValue, int _eFlags);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 234–288 */
-
 void GEO_vCreateElementSpheres(GEO_tdstGeometricObject_* hObject, short* p_hElement, short xNbSpheres);
 void GEO_vSetCenterPointOfIndexedSphere(GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, short xIndexOfPoint);
 void GEO_vSetRadiusOfIndexedSphere(GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, float xRadius);
 void GEO_vSetVisualMaterialOfIndexedSphere(GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, GLI_tdstMaterial_* hVisualMaterial);
 
-/* addr: 0x00271050  size: 412 bytes */
 GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, float xRadius)
 {
     GEO_tdstGeometricObject_* p_stSphere;
@@ -760,13 +748,11 @@ GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRa
     return p_stSphere;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 472–472 */
 unsigned int fn_ulLightSizeOf(void)
 {
     return 0x40;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 486–497 */
 void fn_vLightAlloc(tdstEngineObject_* p_stObject)
 {
     tdstMSLight_* hMSLight;
@@ -781,7 +767,6 @@ void fn_vLightAlloc(tdstEngineObject_* p_stObject)
     hMSLight = p_stObject->h_MSLight; GLI_vStoreLightForInit(hMSLight->p_stLight, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stOffsetVect, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stAngle, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bPulsing, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepPulse, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xMaxRangePulse, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bOnlyLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bGiroPhare, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepGiro, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xGiroAngle, 0x32);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 525–538 */
 void fn_vLightFree(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -814,7 +799,6 @@ static inline float fn_xMSLightGetOffsetZ(tdstMSLight_* h_MSLight)
     return h_MSLight->stOffsetVect.xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 552–597 */
 void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
 {
     HIE_tdstSuperObject_* hSuperObjFather;
@@ -857,7 +841,6 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 652–671 */
 void fn_vLightDesinit(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -868,7 +851,6 @@ void fn_vLightDesinit(tdstEngineObject_* p_stObject)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 685–698 */
 void fn_vLightCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _p_stObjectSrc)
 {
     GLI_tdstLight_* p_stLight;
@@ -896,7 +878,6 @@ void fn_vMSLightSetTypeOfLight(tdstMSLight_* h_MSLight, unsigned short lTypeOfLi
     GLI_vSetLightType(h_MSLight->p_stLight, lTypeOfLight);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1003–1008 */
 unsigned char fn_ucMSLightGetOnOff(tdstMSLight_* h_MSLight)
 {
     int lOnOff;
@@ -904,19 +885,16 @@ unsigned char fn_ucMSLightGetOnOff(tdstMSLight_* h_MSLight)
     return lOnOff;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1012–1012 */
 void fn_vMSLightSetOnOff(tdstMSLight_* h_MSLight, unsigned char ucOnOff)
 {
     GLI_xSetLightState(h_MSLight->p_stLight, (int)ucOnOff);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1017–1017 */
 void fn_vMSLightSetNearFar(tdstMSLight_* h_MSLight, float xNear, float xFar)
 {
     GLI_vSetLightNearFar(h_MSLight->p_stLight, xNear, xFar);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1028–1032 */
 void fn_vMSLightSetLittleAlpha(tdstMSLight_* h_MSLight, float xLittleAlpha)
 {
     float xLittleIni;
@@ -925,7 +903,6 @@ void fn_vMSLightSetLittleAlpha(tdstMSLight_* h_MSLight, float xLittleAlpha)
     GLI_vSetLightAlphas(h_MSLight->p_stLight, xLittleAlpha, xBigIni);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1035–1039 */
 void fn_vMSLightSetBigAlpha(tdstMSLight_* h_MSLight, float xBigAlpha)
 {
     float xLittleIni;
@@ -934,7 +911,6 @@ void fn_vMSLightSetBigAlpha(tdstMSLight_* h_MSLight, float xBigAlpha)
     GLI_vSetLightAlphas(h_MSLight->p_stLight, xLittleIni, xBigAlpha);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1047–1055 */
 void fn_vMSLightSetColorRGBA(tdstMSLight_* h_MSLight, float xR, float xG, float xB, float xA)
 {
     GEO_tdstColor_ stColor;
@@ -945,52 +921,44 @@ void fn_vMSLightSetColorRGBA(tdstMSLight_* h_MSLight, float xR, float xG, float 
     GLI_xSetLightColor(h_MSLight->p_stLight, &stColor);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1060–1060 */
 #pragma auto_inline on
 GLI_tdstLight_* fn_p_stMSLightGetLight(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->p_stLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1064–1064 */
 void fn_vMSLightSetLocalLight(tdstMSLight_* h_MSLight, unsigned char bLocalLight)
 {
     h_MSLight->bLocalLight = bLocalLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1068–1068 */
 #pragma auto_inline on
 unsigned char fn_bMSLightGetLocalLight(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bLocalLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1072–1072 */
 void fn_vMSLightSetOnlyLocalLight(tdstMSLight_* h_MSLight, unsigned char bOnlyLocalLight)
 {
     h_MSLight->bOnlyLocalLight = bOnlyLocalLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1076–1076 */
 unsigned char fn_bMSLightGetOnlyLocalLight(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bOnlyLocalLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1080–1082 */
 void fn_vMSLightSetGiroPhare(tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep)
 {
     h_MSLight->bGiroPhare = bOnOff;
     h_MSLight->xStepGiro = xStep;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1087–1087 */
 unsigned char fn_bMSLightGetGiroPhare(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bGiroPhare;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1091–1094 */
 void fn_vMSLightSetPulse(tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep, float xMaxRange)
 {
     h_MSLight->bPulsing = bOnOff;
@@ -998,13 +966,11 @@ void fn_vMSLightSetPulse(tdstMSLight_* h_MSLight, unsigned char bOnOff, float xS
     h_MSLight->xMaxRangePulse = xMaxRange;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1099–1099 */
 unsigned char fn_bMSLightGetPulse(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bPulsing;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1116–1142 */
 float fn_xComputeAngleOfPerso(HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     MTH3D_tdstVector_ p_stI;
@@ -1061,7 +1027,6 @@ static inline void LU_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_t
     MTH3D_M_vCopyVector(_p_stTrans, (MTH3D_tdstVector_*)&_hMatrix->xTransX);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1159–1256 */
 void fn_vUpdateLight(HIE_tdstSuperObject_* hSupObject)
 {
     static float z;
@@ -1166,7 +1131,6 @@ void fn_vUpdateLight(HIE_tdstSuperObject_* hSupObject)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1308–1313 */
 static inline unsigned char fn_ucGetNumberOfRLI(tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
 {
     if (hMSLight)
@@ -1190,7 +1154,6 @@ unsigned char fn_ucGetNumberOfRLIFromCharacter(HIE_tdstSuperObject_* hSprObj, un
     return ucNbRLIUse;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1327–1333 */
 void fn_vMSLightSetRLIParameter(tdstMSLight_* hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent)
 {
     if (hMSLight != NULL) {
@@ -1201,7 +1164,6 @@ void fn_vMSLightSetRLIParameter(tdstMSLight_* hMSLight, int lNbRLI, int lIndex1,
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1344–1353 */
 GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     tdstMSLight_* hMSLight;

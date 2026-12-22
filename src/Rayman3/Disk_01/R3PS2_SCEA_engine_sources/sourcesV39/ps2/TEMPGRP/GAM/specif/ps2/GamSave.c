@@ -1,13 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\GamSave.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
 #include "r3/HIE.h"
 #include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct WP_tdstGraph_ WP_tdstGraph_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -75,7 +72,6 @@ unsigned char SVG_fn_bIsActivVmsConnected(void);
 int VMS_lGetFileDate(int drive, char* fname, anon_0* fDate);
 extern int memcmp(const void* a, const void* b, unsigned int n);
 
-/* addr: 0x00280ee0  size: 8 bytes */
 unsigned char fn_bLoadPlayerSaveGameAfterLoadLevel(void)
 {
     return 0;
