@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -1260,8 +1261,13 @@ static inline void fn_vDrawPal60QuestionPage(void)
     char szMsg[512];
 
     sprintf(szMsg, "\\jc\\z200:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[0]);
+#if R3_VERSION == R3_EU
+    TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 10.0f * g_XText, 400.0f, 0.0f, 0xFFF5E9CF);
+    fn_vDrawCenteredYesNo(10.0f * g_XText, 510.0f, g_CurrentSelection - 1);
+#else
     TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, szMsg, 10.0f * g_XText, 260.0f, 0.0f, 0xFFF5E9CF);
     fn_vDrawCenteredYesNo(10.0f * g_XText, 750.0f, g_CurrentSelection - 1);
+#endif
 }
 
 static inline void fn_vDrawLevelPage(void)

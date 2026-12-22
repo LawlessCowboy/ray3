@@ -10,7 +10,10 @@ through the Korean symbol table, moved by the tables this script writes:
     address and size in the target image.  Status ``exact`` (same bytes),
     ``masked`` (same code with relocatable fields masked: jump targets,
     ``lui``/``%lo``/load/store immediates), ``changed`` (found by an anchor
-    window inside it, but the code differs) or ``missing``.
+    window inside it, but the code differs; or a short stub alone between two
+    placed functions, given the code between them) or ``missing``.  Functions
+    are placed in Korean link order; between candidates with the same masked
+    code the one with the most identical unrelocated words wins.
 ``config/targets/<target>-shifts.tsv``
     the data moves: ``korean_start delta`` rows, sorted.  A Korean data
     address takes the delta of the last row at or below it.  Derived from the
@@ -63,7 +66,13 @@ def words(data: bytes) -> tuple[int, ...]:
     return struct.unpack(f'<{len(data) // 4}I', data[:len(data) // 4 * 4])
 
 
-def map_functions(kbase, kwords, tbase, twords, functions):
+def map_functions(kbase, kwords, tbase, twords, functions, relocated=frozenset()):
+    """Place each Korean function in the target image.
+
+    ``relocated`` holds the indices of the Korean words with a relocation;
+    the others (constants, registers, branch offsets) are compared raw to
+    tell apart functions whose masked code is the same.
+    """
     kmask = [mask(w) for w in kwords]
     tmask = [mask(w) for w in twords]
     index = collections.defaultdict(list)
@@ -71,17 +80,30 @@ def map_functions(kbase, kwords, tbase, twords, functions):
         index[tuple(tmask[i:i + WINDOW])].append(i)
     rows = []
     delta = 0
+    cursor = 0      # end of the last placed function: the link order is kept
     for address, size, name in functions:
         i0 = (address - kbase) // 4
         n = size // 4
         seq = kmask[i0:i0 + n]
         guess = i0 + delta
         candidates = index.get(tuple(seq[:WINDOW]), []) if n >= WINDOW else [guess]
-        best = next((c for c in sorted(candidates, key=lambda c: abs(c - guess))
-                     if tmask[c:c + n] == seq), None)
-        if best is not None:
+        candidates = sorted((c for c in candidates if c >= cursor and tmask[c:c + n] == seq),
+                            key=lambda c: abs(c - guess))
+        if candidates:
+            # Functions with the same masked code (a run of near-identical
+            # setters, say) can differ in their constants: among the
+            # candidates close to the nearest, take the one with the most
+            # identical unrelocated words, then the nearest.
+            near = abs(candidates[0] - guess) + 4 * n + 64
+            fixed = [k for k in range(n) if i0 + k not in relocated]
+
+            def same(c):
+                return sum(kwords[i0 + k] == twords[c + k] for k in fixed)
+            best = min((c for c in candidates if abs(c - guess) <= near),
+                       key=lambda c: (-same(c), abs(c - guess)))
             status = 'exact' if kwords[i0:i0 + n] == twords[best:best + n] else 'masked'
             delta = best - i0
+            cursor = best + n
             rows.append([status, address, size, name, tbase + best * 4])
             continue
         rows.append(['missing', address, size, name, None])
@@ -98,9 +120,21 @@ def map_functions(kbase, kwords, tbase, twords, functions):
         if i > 0:
             before = rows[i - 1]
             cursor = (before[4] - tbase + before[2]) // 4
+            previous = (before[4] - tbase) // 4
         else:
-            cursor = 0
+            cursor = previous = 0
         limit = (rows[j][4] - tbase) // 4 if j < len(rows) else len(twords)
+        if j - i == 1 and i > 0 and rows[i][2] // 4 < WINDOW:
+            # A lone function too short to vote for (a stub the target
+            # build filled in): it takes the code between its neighbours.
+            start_index = cursor
+            while start_index < limit and not twords[start_index]:
+                start_index += 1
+            if start_index < limit:
+                rows[i][0] = 'changed'
+                rows[i][4] = tbase + start_index * 4
+            i = j
+            continue
         for row in rows[i:j]:
             i0 = (row[1] - kbase) // 4
             n = row[2] // 4
@@ -111,21 +145,23 @@ def map_functions(kbase, kwords, tbase, twords, functions):
                         votes[c - k] += 1
             if votes:
                 start_index = max(votes.items(), key=lambda item: (item[1], -item[0]))[0]
-                if (tbase + start_index * 4) % 8:
-                    # The first instructions changed: the function starts
-                    # at the aligned address after the previous one.
-                    align = 16 if row[1] % 16 == 0 else 8
-                    start_index = (-(-(tbase + cursor * 4) // align) * align - tbase) // 4
-                # Code grown at the front: with no function end (jr ra)
-                # between the previous function and the voted start, the
-                # function starts right after the previous one.
-                if cursor < start_index and 0x03e00008 not in twords[cursor:start_index]:
-                    start_index = cursor
+                if tmask[start_index:start_index + WINDOW] != kmask[i0:i0 + WINDOW]:
+                    # The first instructions changed (code grown, shrunk or
+                    # rewritten at the front): the function starts after the
+                    # last function end (jr ra and its delay slot) before
+                    # the voted start, or right after the previous function
+                    # when there is none.  The previous function may itself
+                    # have grown past its Korean size, so the search starts
+                    # at its start.
+                    ends = [k for k in range(previous, start_index - 1)
+                            if twords[k] == 0x03e00008]
+                    start_index = ends[-1] + 2 if ends else cursor
                 # Skip nop padding the Korean function does not start with.
                 while kwords[i0] and not twords[start_index] and start_index + 1 < limit:
                     start_index += 1
                 row[0] = 'changed'
                 row[4] = tbase + start_index * 4
+                previous = start_index
                 cursor = start_index + n
         i = j
     # Target sizes of changed functions: the span to the next function, less
@@ -298,7 +334,9 @@ def main() -> int:
     tbase, tdata = load_image(args.elf)
     functions = sorted({(s.value, s.size, s.name) for s in parse_symbols(ksections)
                         if s.type == STT_FUNC and s.size and kbase <= s.value < kbase + len(kdata)})
-    rows = map_functions(kbase, words(kdata), tbase, words(tdata), functions)
+    relmain = next(s for s in ksections if s.name == '.relmain')
+    relocated = {(site - kbase) // 4 for site, _, _ in parse_relocations(relmain)}
+    rows = map_functions(kbase, words(kdata), tbase, words(tdata), functions, relocated)
     segments, conflicts, gp, npairs, ambiguous = data_shifts(ksections, kbase, kdata, tbase, tdata, rows)
     args.output.mkdir(parents=True, exist_ok=True)
     with open(args.output / f'{args.target}-functions.tsv', 'w') as out:

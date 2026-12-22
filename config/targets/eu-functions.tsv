@@ -6349,9 +6349,9 @@ exact	002a50f0	8	GLI_DRV_vNoBlackPolygon	002a51f0	8
 changed	002a5100	388	GLI_vRestoreVideoModeAfterVideos	002a5200	556
 masked	002a5290	192	GLI_vChangeVideoModeForVideos	002a5430	192
 masked	002a5350	172	ClearScreenAndWait2Frames	002a54f0	172
-missing	002a5400	8	GLI_fn_vSwitchTo50Hz		0
-masked	002a5410	180	GLI_fn_vSwitchToProgressive60Hz	002a55a0	180
-masked	002a54d0	180	GLI_fn_vSwitchTo60Hz	002a5660	180
+changed	002a5400	8	GLI_fn_vSwitchTo50Hz	002a55a0	180
+masked	002a5410	180	GLI_fn_vSwitchToProgressive60Hz	002a5660	180
+masked	002a54d0	180	GLI_fn_vSwitchTo60Hz	002a5720	180
 masked	002a5590	880	GLIPS2_vInitOtherVideoStuff	002a57e0	880
 masked	002a5900	184	GLIPS2_vChangeResolutionNTSCProgressive	002a5c00	184
 masked	002a59c0	184	GLIPS2_vChangeResolutionNTSC	002a5cc0	184
@@ -6360,8 +6360,8 @@ masked	002a5b40	44	MC_SwapBuffers	002a5e40	44
 masked	002a5b70	184	GLI_HysteresisLevelStart	002a5e70	184
 masked	002a5c30	176	CheckData	002a5f30	176
 masked	002a5ce0	1308	GLI_fn_vEndOfDisplay	002a5fe0	1308
-changed	002a6200	432	GLI_vEndOfAI	002a6500	632
-changed	002a63b0	3280	GLI_vManageStuffForRasters	002a6778	3280
+changed	002a6200	432	GLI_vEndOfAI	002a6500	504
+changed	002a63b0	3280	GLI_vManageStuffForRasters	002a6700	3400
 masked	002a7080	1264	GLI_vProcessColoredFade	002a7450	1264
 exact	002a7570	16	GLIPS2_vActualizeClock	002a7940	16
 masked	002a7580	120	GLI_vDoCompleteFade	002a7950	120

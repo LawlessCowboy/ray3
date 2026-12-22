@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 
 #include "r3/ENG.h"
 
@@ -587,6 +588,10 @@ int fn_vDefinePalVideoPages(int IndSubMenuPage)
     strcpy(aMenu2DPages[g_PAL60Page3].Title, "");
     aMenu2DPages[g_PAL60Page3].NbEntry = aMenu2DPages[g_PAL60Page3].NbSelection = 2;
     strcpy(aMenu2DPages[g_PAL60Page3].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[93].hText));
+#if R3_VERSION == R3_EU
+    strcpy(aMenu2DPages[g_PAL60Page3].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText));
+    strcpy(aMenu2DPages[g_PAL60Page3].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText));
+#endif
 
     return IndSubMenuPage + 3;
 }
@@ -612,6 +617,10 @@ int fn_vDefineProgressiveScanPages(int IndSubMenuPage)
     strcpy(aMenu2DPages[g_PScanPage3].Title, "");
     aMenu2DPages[g_PScanPage3].NbEntry = aMenu2DPages[g_PScanPage3].NbSelection = 2;
     strcpy(aMenu2DPages[g_PScanPage3].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[93].hText));
+#if R3_VERSION == R3_EU
+    strcpy(aMenu2DPages[g_PScanPage3].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText));
+    strcpy(aMenu2DPages[g_PScanPage3].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText));
+#endif
 
     return IndSubMenuPage + 3;
 }
@@ -645,7 +654,12 @@ void fn_vManageValidatePalAndProgressiveVideoPage(void)
         if (g_CurrentSelection == 1)
         {
             GLI_fn_vSwitchToProgressive60Hz();
+#if R3_VERSION == R3_EU
+            strcpy(aMenu2DPages[g_VideoOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[90].hText));
+            strcpy(aMenu2DPages[g_VideoOptionPage].aText[3], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[95].hText));
+#else
             strcpy(aMenu2DPages[g_VideoOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[98].hText));
+#endif
         }
         ReturnFromSubMenu();
         break;

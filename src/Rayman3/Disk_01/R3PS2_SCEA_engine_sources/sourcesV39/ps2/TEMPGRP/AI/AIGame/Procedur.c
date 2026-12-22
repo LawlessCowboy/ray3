@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 #include "r3/AI.h"
 #include "r3/CINE.h"
 #include "r3/COL.h"
@@ -3350,7 +3351,11 @@ void PS2_fn_vSetControllerMessage(void)
             strcpy(myMenuPause.pszPadString, "\\jcController disconnected.\\lPlease reconnect the controller\\lin the controller port 1 and\\lpress the START button to continue.");
             break;
         case 2:
+#if R3_VERSION == R3_EU
+            strcpy(myMenuPause.pszPadString, "\\jcNo hay ningún mando conectado.\\lVuelve a conectar el mando\\len el puerto de mando 1\\ly pulsa el botón START para continuar.");
+#else
             strcpy(myMenuPause.pszPadString, "\\jcNo hay ningún control conectado.\\lVuelve a conectar el control\\len el puerto de control 1\\ly pulsa el botón START para continuar.");
+#endif
             break;
         case 3:
             strcpy(myMenuPause.pszPadString, "\\jcController scollegato.\\lRicollega il controller\\lnell'ingresso controller 1 e premi\\lil tasto START per continuare.");
@@ -3371,7 +3376,11 @@ void PS2_fn_vSetControllerMessage(void)
             strcpy(myMenuPause.pszPadString, "\\jcPlease reconnect the controller\\lin the controller port 1.");
             break;
         case 2:
+#if R3_VERSION == R3_EU
+            strcpy(myMenuPause.pszPadString, "\\jcVuelve a conectar el mando\\len el puerto de mando 1.");
+#else
             strcpy(myMenuPause.pszPadString, "\\jcVuelve a conectar el control\\len el puerto de control 1.");
+#endif
             break;
         case 3:
             strcpy(myMenuPause.pszPadString, "\\jcRicollega il controller\\lnell'ingresso controller 1.");

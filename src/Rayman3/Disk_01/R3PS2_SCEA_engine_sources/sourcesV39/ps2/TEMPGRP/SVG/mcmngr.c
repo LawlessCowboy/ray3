@@ -4,6 +4,7 @@
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/Version.h"
 
 /* This unit was built without optimization. */
 #pragma optimization_level 0
@@ -63,6 +64,11 @@ int gUpdateFielInfo = 1;
 int bSetMC;
 int bCheckMC;
 int bOverwriteMC;
+#if R3_VERSION == R3_EU
+/* European product codes (SLES-51222), chosen by an index the build never sets. */
+char SVG_g_a2_szProductCode[2][32] = { "51222", "51222" };
+int SVG_g_lProductCodeIndex;
+#endif
 static anon_2 SVG_gs_a3_stIconDesc[3] = {
     { "host:view.icn", "view.ico", 0, 0 },
     { "host:copy.icn", "copy.ico", 0, 0 },
@@ -934,7 +940,13 @@ char* SVG_fn_szGetSonyCompliantDirName(char* _szUserName)
 
     if (strlen(_szUserName) <= 8)
     {
+#if R3_VERSION == R3_EU
+        sprintf(s_szCompliantName, "%s%s-%s%s", "BE", "SLES", SVG_g_a2_szProductCode[SVG_g_lProductCodeIndex], _szUserName);
+#elif R3_VERSION == R3_USA
+        sprintf(s_szCompliantName, "%s%s-%s%s", "BA", "SLUS", "20601", _szUserName);
+#else
         sprintf(s_szCompliantName, "%s%s-%s%s", "BK", "SLKA", "25078", _szUserName);
+#endif
 
         return s_szCompliantName;
     }

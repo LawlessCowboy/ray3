@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 
 static int gs_keepit2;
 static int gs_keepit1;
@@ -421,7 +422,11 @@ inline void fn_vSetImageGlStates(float _fNear, float _fFar)
     PS2glDepthMask(0);
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
+#if R3_VERSION == R3_EU
+    PS2glOrtho(0.0f, 512.0f, 512.0f, 0.0f, _fNear, _fFar);
+#else
     PS2glOrtho(0.0f, 640.0f, 448.0f, 0.0f, _fNear, _fFar);
+#endif
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
 }
@@ -469,7 +474,11 @@ void fn_vDisplayImage(void* _p_ImageBuffer, unsigned int _ulWidth, unsigned int 
     int iTexWidth;
     int nbTex;
 
+#if R3_VERSION == R3_EU
+    fImage2ScreenRatioX = 512.0f / (float)_ulWidth;
+#else
     fImage2ScreenRatioX = 640.0f / (float)_ulWidth;
+#endif
     PS2MC_fn_vUpdateStatus();
     if (vagSynchroToWait() < 0)
     {
@@ -483,15 +492,23 @@ void fn_vDisplayImage(void* _p_ImageBuffer, unsigned int _ulWidth, unsigned int 
     FlushCache(0);
     for (i = 0; i < nbTex; i++)
     {
+#if R3_VERSION == R3_EU
+        iTexWidth = ((unsigned int)(_ulWidth - i * 64) > 64) ? 64 : (int)(_ulWidth - i * 64);
+#else
         iTexWidth = (int)(_ulWidth - i * 64);
         if ((unsigned int)(_ulWidth - i * 64) > 64)
         {
             iTexWidth = 64;
         }
+#endif
         fn_vConvertIpuToTex(p_cTextures, (char*)_p_ImageBuffer, 64, (int)_ulHeight, iTexWidth, i * 64);
         fn_vFeedTexToGl((unsigned char)i, p_cTextures, (unsigned int)iTexWidth, (unsigned int)_ulHeight,
                         (int)(fImage2ScreenRatioX * (float)(i * 64)), 0,
+#if R3_VERSION == R3_EU
+                        (int)(fImage2ScreenRatioX * (float)(i * 64 + iTexWidth)), 512);
+#else
                         (int)(fImage2ScreenRatioX * (float)(i * 64 + iTexWidth)), 448);
+#endif
     }
     PS2glDepthMask(1);
     iSync = vagSynchroToWait();
@@ -501,7 +518,11 @@ void fn_vDisplayImage(void* _p_ImageBuffer, unsigned int _ulWidth, unsigned int 
         {
             switchThread();
             GLI_fn_vTimerPS2Counter(&EndFrame);
+#if R3_VERSION == R3_EU
+        } while (((float)(EndFrame - StartFrame) / 5898240.0f) < ((float)iSync + 1.1f));
+#else
         } while (((float)(EndFrame - StartFrame) / 4915200.0f) < ((float)iSync + 1.1f));
+#endif
         PS2glFlush();
         PS2glFinish();
         PS2auxSwapBuffers();

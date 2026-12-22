@@ -1002,11 +1002,19 @@ unsigned char GLI_Level_LevelChecked;
 /* The flags of the language screen in its 512x512 picture: x0, y0, x1, y1
  * (Germany, France, USA, Italy, Spain). */
 float FlagsPosition[20] = {
+#if R3_VERSION == R3_EU
+    92.0f, 270.0f, 158.0f, 347.0f,
+    160.0f, 280.0f, 217.0f, 358.0f,
+    223.0f, 283.0f, 288.0f, 356.0f,
+    288.0f, 285.0f, 352.0f, 359.0f,
+    351.0f, 276.0f, 420.0f, 359.0f,
+#else
     92.0f, 256.0f, 159.0f, 340.0f,
     159.0f, 263.0f, 219.0f, 354.0f,
     220.0f, 270.0f, 287.0f, 365.0f,
     287.0f, 267.0f, 350.0f, 352.0f,
     350.0f, 250.0f, 418.0f, 345.0f,
+#endif
 };
 int GLI_g_CurrentLanguageSelectedFromFlags;
 static int ax_iFlagsToLanguageMapping[5] = { 4, 0, 1, 3, 2 };
@@ -2197,6 +2205,8 @@ void GLI_vLoadCarton(char* levelname)
 /* The flag picture, 512x512, as two 512x256 textures (top, bottom). */
 void GLIPS2_vDrawLanguageScreen(int* p_TexHandle, float fAlpha)
 {
+    float fHalf = 49.9f;
+
     PS2glEnable(0xDE1);
 
     PS2glBindTexture(0xDE1, p_TexHandle[0]);
@@ -2207,13 +2217,13 @@ void GLIPS2_vDrawLanguageScreen(int* p_TexHandle, float fAlpha)
     PS2glTexCoord2f(1.0f, 0.0f);
     PS2glVertex2f(100.0f, 100.0f);
     PS2glTexCoord2f(1.0f, 1.0f);
-    PS2glVertex2f(100.0f, 49.9f);
+    PS2glVertex2f(100.0f, fHalf);
     PS2glTexCoord2f(0.0f, 0.0f);
     PS2glVertex2f(0.0f, 100.0f);
     PS2glTexCoord2f(1.0f, 1.0f);
-    PS2glVertex2f(100.0f, 49.9f);
+    PS2glVertex2f(100.0f, fHalf);
     PS2glTexCoord2f(0.0f, 1.0f);
-    PS2glVertex2f(0.0f, 49.9f);
+    PS2glVertex2f(0.0f, fHalf);
     PS2glEnd();
 
     PS2glBindTexture(0xDE1, p_TexHandle[1]);
@@ -2248,10 +2258,12 @@ extern int PS2_fn_lGetConsoleLanguageFlag(void);
 extern int printf(const char*, ...);
 static inline void GLIPS2_vDrawBarQuad(float x0, float y0, float x1, float y1);
 
-/* COP0 register 24 (mtc0 zero, $24): C cannot express it (u_drawVertexArray.c). */
+/* COP0 register 24 (mtc0 zero, $24): C cannot express it (u_drawVertexArray.c).
+ * volatile: the asm analyser then disables the IR optimiser for the caller
+ * (retail keeps the swap loop rolled, branches for ?:, no CSE across stores). */
 inline void GLI_vClearCop0Register24(void)
 {
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
 }
 
 inline short INOPS2_fn_wIsDualShockId(unsigned char _ucId)
@@ -2272,22 +2284,24 @@ int GLIPS2_lChooseLanguage(void)
     int TexHandle[2];
     unsigned int ulLastTime;
     unsigned int ulTime;
-    unsigned char* pBitmap;
-    unsigned char* pAlignedBitmap;
     unsigned char* pPixel;
     unsigned char ucSwap;
-    int FileHandle;
-    unsigned int i;
-    unsigned int ulFlag;
-    int bKeyPressed;
-    unsigned int ulNbLoops;
-    int lFrame;
     float fBlink;
     float fBlinkStep;
     float x0, y0, x1, y1;
+    unsigned int i;
+    int lFrame;
+    int bKeyPressed;
+    unsigned int ulFlag;
+    unsigned int ulNbLoops;
+    unsigned char* pPadData;
+    unsigned char* pAlignedBitmap;
+    int FileHandle;
+    unsigned char* pBitmap;
     int lLanguage;
 
     pBitmap = NULL;
+    pPadData = rdata;
     ulNbLoops = 0;
     fBlinkStep = -0.05f;
     fBlink = 1.0f;
@@ -2300,12 +2314,16 @@ int GLIPS2_lChooseLanguage(void)
     ulFlag = PS2_fn_lGetConsoleLanguageFlag();
     if (ulFlag > 4)
         ulFlag = 4;
+#if R3_VERSION == R3_EU
+    sprintf(szFileName, "VIG\\SELECTUK.TGA");
+#else
     if (ulFlag == 0)
         ulFlag = 2;
     else if (ulFlag == 2)
         ulFlag = 0;
 
     sprintf(szFileName, "VIG\\SELECTUS.TGA");
+#endif
     FileHandle = CD_OpenFileWithNameConversion(PLD_szPrependGamedataName(szFileName));
 
     INO_fn_wInit(0, 0);
@@ -2318,7 +2336,7 @@ int GLIPS2_lChooseLanguage(void)
         g_PS2glContext.eClutConvMode = 2;
 
         pBitmap = (unsigned char*)malloc(0x100080);
-        if (pBitmap == NULL)
+        if (!pBitmap)
         {
             printf("Error, not enough memory to load flags !\n");
             return 0;
@@ -2378,7 +2396,8 @@ int GLIPS2_lChooseLanguage(void)
         }
         else
         {
-            paddata = 0xFFFF ^ ((rdata[2] << 8) | rdata[3]);
+            pPadData = rdata;
+            paddata = 0xFFFF ^ ((pPadData[2] << 8) | pPadData[3]);
             if (rdata[6] > 200)
                 paddata |= 0x2000;
             if (rdata[6] < 50)
@@ -2440,24 +2459,34 @@ int GLIPS2_lChooseLanguage(void)
         {
             if (i != ulFlag)
             {
-                x0 = FlagsPosition[i * 4 + 0] * (100.0f / 512.0f);
-                y0 = FlagsPosition[i * 4 + 1] * (100.0f / 512.0f);
-                x1 = FlagsPosition[i * 4 + 2] * (100.0f / 512.0f);
-                y1 = FlagsPosition[i * 4 + 3] * (100.0f / 512.0f);
+                y1 = FlagsPosition[i * 4 + 3];
+                x1 = FlagsPosition[i * 4 + 2];
+                y0 = FlagsPosition[i * 4 + 1];
+                x0 = FlagsPosition[i * 4 + 0];
+                x0 *= (100.0f / 512.0f);
+                y0 *= (100.0f / 512.0f);
+                x1 *= (100.0f / 512.0f);
+                y1 *= (100.0f / 512.0f);
                 PS2glBegin(4);
                 PS2glColor4f(0.45f, 0.45f, 0.45f, 0.5f);
+                GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
+                PS2glEnd();
             }
             else
             {
-                x0 = FlagsPosition[i * 4 + 0] * (100.0f / 512.0f);
-                y0 = FlagsPosition[i * 4 + 1] * (100.0f / 512.0f);
-                x1 = FlagsPosition[i * 4 + 2] * (100.0f / 512.0f);
-                y1 = FlagsPosition[i * 4 + 3] * (100.0f / 512.0f);
+                y1 = FlagsPosition[i * 4 + 3];
+                x1 = FlagsPosition[i * 4 + 2];
+                y0 = FlagsPosition[i * 4 + 1];
+                x0 = FlagsPosition[i * 4 + 0];
+                x0 *= (100.0f / 512.0f);
+                y0 *= (100.0f / 512.0f);
+                x1 *= (100.0f / 512.0f);
+                y1 *= (100.0f / 512.0f);
                 PS2glBegin(4);
                 PS2glColor4f(0.45f * fBlink, 0.45f * fBlink, 0.45f * fBlink, 0.5f);
+                GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
+                PS2glEnd();
             }
-            GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
-            PS2glEnd();
         }
 
         fBlink += fBlinkStep;
@@ -2489,6 +2518,8 @@ int GLIPS2_lChooseLanguage(void)
     /* fade the other flags out */
     for (lFrame = 0; lFrame < 5; lFrame++)
     {
+        float x0, y0, x1, y1;
+
         PS2glMatrixMode(0x1701);
         PS2glLoadIdentity();
         PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
@@ -2514,10 +2545,14 @@ int GLIPS2_lChooseLanguage(void)
         {
             if (i != ulFlag)
             {
-                x0 = FlagsPosition[i * 4 + 0] * (100.0f / 512.0f);
-                y0 = FlagsPosition[i * 4 + 1] * (100.0f / 512.0f);
-                x1 = FlagsPosition[i * 4 + 2] * (100.0f / 512.0f);
-                y1 = FlagsPosition[i * 4 + 3] * (100.0f / 512.0f);
+                y1 = FlagsPosition[i * 4 + 3];
+                x1 = FlagsPosition[i * 4 + 2];
+                y0 = FlagsPosition[i * 4 + 1];
+                x0 = FlagsPosition[i * 4 + 0];
+                x0 *= (100.0f / 512.0f);
+                y0 *= (100.0f / 512.0f);
+                x1 *= (100.0f / 512.0f);
+                y1 *= (100.0f / 512.0f);
                 PS2glBegin(4);
                 PS2glColor4f(0.0f, 0.0f, 0.0f, 0.0f);
                 GLIPS2_vDrawBarQuad(x0, y0, x1, y1);
@@ -2536,8 +2571,8 @@ int GLIPS2_lChooseLanguage(void)
     /* wait for the button to be released */
     while (paddata & 0x40)
     {
-        if (scePadRead(0, 0, rdata) > 0)
-            paddata = 0xFFFF ^ ((rdata[2] << 8) | rdata[3]);
+        if (scePadRead(0, 0, pPadData) > 0)
+            paddata = 0xFFFF ^ ((pPadData[2] << 8) | pPadData[3]);
         else
             paddata = 0;
         GLI_vClearCop0Register24();
@@ -2554,6 +2589,17 @@ int GLIPS2_lChooseLanguage(void)
 
     switch (ulFlag)
     {
+#if R3_VERSION == R3_EU
+    case 0:
+        lLanguage = 1;
+        break;
+    case 1:
+        lLanguage = 0;
+        break;
+    case 2:
+        lLanguage = 4;
+        break;
+#else
     case 0:
         lLanguage = 4;
         break;
@@ -2563,6 +2609,7 @@ int GLIPS2_lChooseLanguage(void)
     case 2:
         lLanguage = 1;
         break;
+#endif
     case 3:
         lLanguage = 3;
         break;

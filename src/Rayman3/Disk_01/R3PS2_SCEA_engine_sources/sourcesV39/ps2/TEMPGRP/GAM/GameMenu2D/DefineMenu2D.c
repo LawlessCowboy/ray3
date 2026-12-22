@@ -13,6 +13,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/Version.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -1534,10 +1535,19 @@ void fn_vInitMenuPages(void)
     g_VideoOptionPage = IndSubMenuPage + 5;
     aMenu2DPages[g_VideoOptionPage].eTypePage = 7;
     strcpy(aMenu2DPages[g_VideoOptionPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[54].hText));
+#if R3_VERSION == R3_EU
+    aMenu2DPages[g_VideoOptionPage].NbEntry = aMenu2DPages[g_VideoOptionPage].NbSelection = 4;
+#else
     aMenu2DPages[g_VideoOptionPage].NbEntry = aMenu2DPages[g_VideoOptionPage].NbSelection = 3;
+#endif
     strcpy(aMenu2DPages[g_VideoOptionPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[87].hText));
     strcpy(aMenu2DPages[g_VideoOptionPage].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[86].hText));
+#if R3_VERSION == R3_EU
+    strcpy(aMenu2DPages[g_VideoOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[90].hText));
+    strcpy(aMenu2DPages[g_VideoOptionPage].aText[3], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[88].hText));
+#else
     strcpy(aMenu2DPages[g_VideoOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[97].hText));
+#endif
 
     g_ArcadePage = IndSubMenuPage + 6;
     aMenu2DPages[g_ArcadePage].eTypePage = 9;
@@ -1873,11 +1883,33 @@ void fn_vGotoSubMenu(int SubPage)
             g_NoValidate = 1;
         }
 
+#if R3_VERSION == R3_EU
+        /* British English: "Centre Screen" and "centre" in the screen-position texts. */
+        if (SubPage == g_VideoOptionPage && g_CurrentLanguage == 1)
+        {
+            char* szCenter;
+            extern char* strstr(const char*, const char*);
+
+            strcpy(aMenu2DPages[g_VideoOptionPage].aText[0], "Centre Screen");
+            strcpy(aMenu2DPages[g_CenterScreenPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[89].hText));
+            szCenter = strstr(aMenu2DPages[g_CenterScreenPage].aText[0], "center");
+            if (szCenter)
+            {
+                szCenter[4] = 'r';
+                szCenter[5] = 'e';
+            }
+        }
+
+#endif
         if (SubPage == g_VideoOptionPage)
         {
             if (g_2DMenuID == 1)
             {
+#if R3_VERSION == R3_EU
+                aMenu2DPages[g_VideoOptionPage].NbEntry = aMenu2DPages[g_VideoOptionPage].NbSelection = 4;
+#else
                 aMenu2DPages[g_VideoOptionPage].NbEntry = aMenu2DPages[g_VideoOptionPage].NbSelection = 3;
+#endif
             }
             else
             {
@@ -1885,6 +1917,11 @@ void fn_vGotoSubMenu(int SubPage)
             }
         }
 
+#if R3_VERSION == R3_EU
+        p = &aMenu2DPages[g_NextPage];
+        for (i = 0; i < 10; i++)
+            p->abGrayed[i] = 0;
+#else
         i = 0;
         do
         {
@@ -1910,6 +1947,7 @@ void fn_vGotoSubMenu(int SubPage)
             } while (i < 10);
         }
 
+#endif
         if (g_2DMenuID == 3)
             aMenu2DPages[g_GamePage].abGrayed[2] = 1;
 
@@ -2693,11 +2731,13 @@ void fn_vManageMenu2D(void)
                         switch (g_CurrentSelection)
                         {
                         case 0:
+#if R3_VERSION != R3_EU
                             if (g_CurrentLanguage == 2)
                             {
                                 strcpy(aMenu2DPages[g_OptionsPage].aText[0], "Opciones del control");
                                 strcpy(aMenu2DPages[g_ControlOptionPage].Title, "Opciones del control");
                             }
+#endif
                             fn_vGotoSubMenu(g_OptionsPage);
                             break;
                         case 1:
@@ -2860,6 +2900,36 @@ void fn_vManageMenu2D(void)
                             break;
                         case 1:
                             break;
+#if R3_VERSION == R3_EU
+                        case 2:
+                            g_PreviousVideoMode = GLI_g_50_or_60_HzMode;
+                            if (g_PreviousVideoMode == 60 || g_PreviousVideoMode == 70)
+                            {
+                                fn_vPlaySoundInGameMenu2D(3);
+                                GLI_fn_vSwitchTo50Hz();
+                                strcpy(aMenu2DPages[g_VideoOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[90].hText));
+                                strcpy(aMenu2DPages[g_VideoOptionPage].aText[3], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[88].hText));
+                            }
+                            else
+                            {
+                                fn_vGotoSubMenu(g_PAL60Page1);
+                            }
+                            break;
+                        case 3:
+                            g_PreviousVideoMode = GLI_g_50_or_60_HzMode;
+                            if (g_PreviousVideoMode == 70)
+                            {
+                                fn_vPlaySoundInGameMenu2D(3);
+                                GLI_fn_vSwitchTo50Hz();
+                                strcpy(aMenu2DPages[g_VideoOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[90].hText));
+                                strcpy(aMenu2DPages[g_VideoOptionPage].aText[3], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[88].hText));
+                            }
+                            else
+                            {
+                                fn_vGotoSubMenu(g_PScanPage1);
+                            }
+                            break;
+#else
                         case 2:
                             g_PreviousVideoMode = GLI_g_50_or_60_HzMode;
                             if (g_PreviousVideoMode == 70)
@@ -2873,6 +2943,7 @@ void fn_vManageMenu2D(void)
                                 fn_vGotoSubMenu(g_PScanPage1);
                             }
                             break;
+#endif
                         }
                         break;
                     case 15:
@@ -2909,11 +2980,13 @@ void fn_vManageMenu2D(void)
                             fn_vGotoSubMenu(g_LoadPage);
                             break;
                         case 2:
+#if R3_VERSION != R3_EU
                             if (g_CurrentLanguage == 2)
                             {
                                 strcpy(aMenu2DPages[g_OptionsPage].aText[0], "Opciones del control");
                                 strcpy(aMenu2DPages[g_ControlOptionPage].Title, "Opciones del control");
                             }
+#endif
                             fn_vGotoSubMenu(g_OptionsPage);
                             break;
                         case 3:

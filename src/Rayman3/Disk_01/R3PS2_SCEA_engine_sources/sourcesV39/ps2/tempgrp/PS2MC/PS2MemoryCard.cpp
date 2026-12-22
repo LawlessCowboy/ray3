@@ -3,6 +3,7 @@
 /* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 /* The whole unit builds at optimization_level 4: at level 3 the inlined
  * PS2MC_vFillTestPattern loop in C_PS2MC_Manager::ManageLoadGame takes
  * li at,0xa515 where retail uses li v0,0xa515; addu a0,s0,v0. All 42
@@ -516,7 +517,13 @@ unsigned int C_PS2MC_Manager::Init(unsigned int _Port, unsigned int _Slot)
     m_uiSlot = _Slot;
     m_uiState = 0;
     m_uiSubState = 0;
+#if R3_VERSION == R3_EU
+    RetValue = sceeMemCardInit("BE", "SLES-51222");
+#elif R3_VERSION == R3_USA
+    RetValue = sceeMemCardInit("BA", "SLUS-20601");
+#else
     RetValue = sceeMemCardInit("BK", "SLKA-25078");
+#endif
     if (RetValue)
     {
         sceeMemCardCreateUserDataFileName(m_aFilePrefix, "");

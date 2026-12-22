@@ -1110,6 +1110,9 @@ void GLI_vRestoreVideoModeAfterVideos(void);
 void GLI_vChangeVideoModeForVideos(void);
 void ClearScreenAndWait2Frames(void);
 void GLI_fn_vSwitchTo50Hz(void);
+#if R3_VERSION == R3_EU
+void GLIPS2_vChangeResolutionPAL(void);
+#endif
 void GLI_fn_vSwitchToProgressive60Hz(void);
 void GLI_fn_vSwitchTo60Hz(void);
 void GLIPS2_vInitOtherVideoStuff(void);
@@ -1253,7 +1256,11 @@ static inline unsigned int TR_ulDeltaSE(unsigned int s, unsigned int e)
 static inline float TR_fPct(unsigned int s, unsigned int e)
 {
     unsigned int d = TR_ulDeltaSE(s, e);
+#if R3_VERSION == R3_EU
+    float k = 294912000.0f / (YRES == 448 ? 60.0f : 50.0f);
+#else
     float k = 4915200.0f;
+#endif
     return (float)d / k;
 }
 #define GLI_M_READ_PAD() Oldpaddata = paddata; if (scePadRead(0, 0, rdata) > 0) { paddata = 0xffff ^ ((rdata[2] << 8) | rdata[3]); CheckData(); } else { paddata = 0; }
@@ -1499,7 +1506,11 @@ void TR_Report(void)
     unsigned int ulNbFrames;
     unsigned int ulTime;
 
+#if R3_VERSION == R3_EU
+    ulTime = TR_ulDiff(TR_EndFrame, TR_StartFrame);ulNbFrames = (unsigned int)((float)ulTime / (294912000.0f / (YRES == 448 ? 60.0f : 50.0f)));
+#else
     ulTime = TR_ulDiff(TR_EndFrame, TR_StartFrame);ulNbFrames = (unsigned int)((float)ulTime / 4915200.0f);
+#endif
     if ((ulNbFrames < 2) || (ulNbFrames > 2))
     {
         Wait = 20;
@@ -1844,7 +1855,11 @@ void GLI_vEndOfAI(void)
     Fog_RandomValue = (float)rand() / 2147483648.0f; GLI_g_ulDynShadowCpt = 0; PS2_fn_vSignalEndOfDisplay(); PS2GL_thingsToDoWhenYoureDead = (int)GLI_vRecomputeNormalsWhileWaitingForVBL; GLI_g_EnableSwapBufferCallback = 1; PS2glFakeSwapBuffers(); GLI_g_EnableSwapBufferCallback = 0; PS2GL_thingsToDoWhenYoureDead = 0;
     GLI_vEndNormalRecomputation();
     TR_IAMecaPlusDisp1 = TR_ulGetCount();
+#if R3_VERSION == R3_EU
+    while (TR_fPct(TR_StartFrame_Copy, TR_IAMecaPlusDisp1) < 1.0f) TR_IAMecaPlusDisp1 = TR_ulGetCount();
+#else
     while ((float)TR_ulDelta(TR_IAMecaPlusDisp1, TR_StartFrame_Copy) / 4915200.0f < 1.0f) TR_IAMecaPlusDisp1 = TR_ulGetCount();
+#endif
     GLI_vUpdateAllRefs(0);
     GLI_vUpdateAllMatricesOutSDL();
     GLI_vFinalUpdateAllNormalMatrix();
@@ -2076,6 +2091,29 @@ void GLIPS2_vChangeResolutionNTSCProgressive(void)
         GLIPS2_vCleanReinitForResChange();
 }
 
+#if R3_VERSION == R3_EU
+void GLIPS2_vChangeResolutionPAL(void)
+{
+    GLI_vUpdateAllRefs(0);
+    GLI_vReinitFrame(1);
+    GLI_vUpdateAllMatricesOutSDL();
+    GLI_vFinalUpdateAllNormalMatrix();
+    GLIPS2_vInitOtherVideoStuff();
+    PS2GL_SetProgressiveScanMode(0);
+    PS2auxInitDisplayMode(0x992);
+    PS2auxInitPosition(100, 100, 512, 512);
+    PS2glViewport(0, 0, 512, 512);
+    PS2auxInitWindow("truc");
+    XRESf = 512.0f;
+    YRESf = 512.0f;
+    XRES = 512;
+    YRES = 512;
+    GLIPS2_vInitOtherVideoStuff();
+    if (!g_ResChangeVideo)
+        GLIPS2_vCleanReinitForResChange();
+}
+
+#endif
 void GLIPS2_vInitOtherVideoStuff(void)
 {
     PS2glDepthRange(0.0, 1.0);
@@ -2137,7 +2175,19 @@ void GLI_fn_vSwitchToProgressive60Hz(void)
 
 void GLI_fn_vSwitchTo50Hz(void)
 {
-    /* TODO: decompile from asm/... */
+#if R3_VERSION == R3_EU
+    if (GLI_g_50_or_60_HzMode != 50)
+    {
+        GLIPS2_vChangeResolutionPAL();
+        GLI_g_50_or_60_HzMode = 50;
+
+        g_xVideoFrameDurationInSeconds = 1.0f / 50.0f;
+        fn_vInitFrameLenght();
+
+        GLI_g_ScreenPos_DXBase = (float)PS2glInternalGetScreenCalebration(0xf43);
+        GLI_g_ScreenPos_DYBase = (float)PS2glInternalGetScreenCalebration(0xf44);
+    }
+#endif
 }
 
 void ClearScreenAndWait2Frames(void)
@@ -2160,7 +2210,11 @@ void GLI_vChangeVideoModeForVideos(void)
 {
     g_ResChangeVideo = 1;
     GLI_g_VideoModeBeforeVideos = GLI_g_50_or_60_HzMode;
+#if R3_VERSION == R3_EU
+    if (GLI_g_50_or_60_HzMode != 0x32) { GLIPS2_vChangeResolutionPAL(); GLI_g_50_or_60_HzMode = 0x32; g_xVideoFrameDurationInSeconds = 1.0f / 50.0f; fn_vInitFrameLenght(); GLI_g_ScreenPos_DXBase = (float)PS2glInternalGetScreenCalebration(0xf43); GLI_g_ScreenPos_DYBase = (float)PS2glInternalGetScreenCalebration(0xf44); }
+#else
     if (GLI_g_50_or_60_HzMode != 0x3C) { GLIPS2_vChangeResolutionNTSC(); GLI_g_50_or_60_HzMode = 0x3C; g_xVideoFrameDurationInSeconds = 1.0f / 60.0f; fn_vInitFrameLenght(); GLI_g_ScreenPos_DXBase = (float)PS2glInternalGetScreenCalebration(0xf43); GLI_g_ScreenPos_DYBase = (float)PS2glInternalGetScreenCalebration(0xf44); }
+#endif
     g_ResChangeVideo = 0;
 }
 
@@ -2170,6 +2224,9 @@ void GLI_vRestoreVideoModeAfterVideos(void)
     switch (GLI_g_VideoModeBeforeVideos)
     {
     case 0x32:
+#if R3_VERSION == R3_EU
+        if (GLI_g_50_or_60_HzMode != 0x32) { GLIPS2_vChangeResolutionPAL(); GLI_g_50_or_60_HzMode = 0x32; g_xVideoFrameDurationInSeconds = 1.0f / 50.0f; fn_vInitFrameLenght(); GLI_g_ScreenPos_DXBase = (float)PS2glInternalGetScreenCalebration(0xf43); GLI_g_ScreenPos_DYBase = (float)PS2glInternalGetScreenCalebration(0xf44); }
+#endif
         break;
     case 0x3C:
         if (GLI_g_50_or_60_HzMode != 0x3C) { GLIPS2_vChangeResolutionNTSC(); GLI_g_50_or_60_HzMode = 0x3C; g_xVideoFrameDurationInSeconds = 1.0f / 60.0f; fn_vInitFrameLenght(); GLI_g_ScreenPos_DXBase = (float)PS2glInternalGetScreenCalebration(0xf43); GLI_g_ScreenPos_DYBase = (float)PS2glInternalGetScreenCalebration(0xf44); }

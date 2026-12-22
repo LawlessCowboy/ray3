@@ -12,3 +12,7 @@
 # Rewritten in the European build (pointer strings): too different to map.
 001376f0	124	MC_CheckStrings	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c
 00137770	68	MC_AddString	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c
+# Product code table of the European SVG_fn_szGetSonyCompliantDirName (mcmngr.c) and its index (sbss, never written).
+003420d0	64	SVG_g_a2_szProductCode	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mcmngr.c	object
+0036d320	4	SVG_g_lProductCodeIndex	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mcmngr.c	object
+002a5b50	176	GLIPS2_vChangeResolutionPAL	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Init_PS2GL.c

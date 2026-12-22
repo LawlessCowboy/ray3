@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/HIE.h"
+#include "r3/Version.h"
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstElementInList_ GLI_tdstElementInList_;
@@ -88,7 +89,11 @@ void GLI_xInitGli(void)
     }
     GLI_g_stCaps.fRefreshRate = 0.0f;
     GLI_DRV_xInitDriver(NULL, 1, 0x280, 0x1C0, 0x20);
+#if R3_VERSION == R3_EU
+    GLI_g_stCaps.fRefreshRate = 50.0f;
+#else
     GLI_g_stCaps.fRefreshRate = 60.0f;
+#endif
     g_xVideoFrameDurationInSeconds = 1.0f / GLI_g_stCaps.fRefreshRate;
     GLI_vSetModifierIntensity(100, 0);
     GLI_gsIsInit = 1;
