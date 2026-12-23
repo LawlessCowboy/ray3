@@ -1,23 +1,21 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndpostponedplay.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CVarAccess CVarAccess;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct sTreeNode sTreeNode;
 typedef struct spair spair;
 typedef struct less less;
 typedef struct CSndVarType CSndVarType;
-typedef struct V3Ds V3Ds;
 typedef struct C3DDirection C3DDirection;
 typedef struct PostponedPlay PostponedPlay;
 typedef struct CStringIsLess CStringIsLess;
 typedef struct stree stree;
 typedef struct smap smap;
-typedef struct _RollOffParam _RollOffParam;
 typedef struct CResObjParams CResObjParams;
 typedef struct CExtraEventActor CExtraEventActor;
 typedef struct CLinkActor CLinkActor;
@@ -27,15 +25,12 @@ typedef struct sstring sstring;
 typedef struct CResObjState CResObjState;
 typedef struct CCritSect CCritSect;
 typedef struct CActorProgramContext CActorProgramContext;
-typedef struct C2DParams C2DParams;
-typedef struct _stVector _stVector;
 typedef struct CRolloffParam CRolloffParam;
 typedef struct C3DParam C3DParam;
 typedef struct CPitchActorModifier CPitchActorModifier;
 typedef struct CVolumeActorModifier CVolumeActorModifier;
 typedef struct CActorResObj CActorResObj;
 typedef struct CRefIdObj CRefIdObj;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct streebase streebase;
 typedef struct TTypedVar TTypedVar;
 typedef struct CLookupElement CLookupElement;
@@ -52,29 +47,10 @@ typedef struct CActorModifiers CActorModifiers;
 /* Empty allocator support object used by the recovered STL tree. */
 struct sallocator {};
 
-typedef enum tdeType {
-    EBASE = 0,
-    EARRAY = 1,
-    ESTRUCT = 2,
-    EOBJECT = 3,
-    ERESID = 4,
-    EENUM = 5,
-} tdeType;
-
 typedef enum _Redbl {
     _Red = 0,
     _Black = 1,
 } _Redbl;
-
-typedef enum tdeEventType {
-    EPLAYEVENT = 0,
-    ESTOPEVENT = 1,
-    EPITCHEVENT = 2,
-    EVOLUMEEVENT = 3,
-    EEXTRAEVENT = 4,
-    ESTOPALLEVENT = 5,
-    ESTOPANDGO = 6,
-} tdeEventType;
 
 struct less {
     /* C++ base binary_function at +0x0. */
@@ -83,12 +59,6 @@ struct less {
 struct CSndVarType {
     tdeType m_eType; /* +0x4 */
     int m_czTypeName; /* +0x8 */
-};
-
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
 };
 
 struct C3DDirection {
@@ -139,6 +109,8 @@ struct PostponedPlay {
     void f_vSet(const CEventResData& ro_EventResData, int s32_Handle, void (*pfn_Proc)(int), CExtraEventActor* pEActor, PostponedPlay* pNext, PostponedPlay* pPrev);
 };
 
+unsigned int PostponedPlay::ms_uiMaxPlay = 4;
+
 /* Global flag copied into each postponed-play entry (see fs_vSynchro). */
 unsigned char g_bUseMarkersForNextRequest;
 
@@ -161,12 +133,6 @@ struct stree : streebase {
 
 struct smap {
     stree _Tr; /* +0x0 */
-};
-
-struct _RollOffParam {
-    int rDistSatur; /* +0x0 */
-    int rDistBackGround; /* +0x4 */
-    unsigned char ucBackgroundVol; /* +0x8 */
 };
 
 struct CResObjParams {
@@ -294,19 +260,6 @@ struct CActorProgramContext {
     CCritSect m_oMutex; /* +0x4c */
 };
 
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
-};
-
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
-};
-
 struct CRolloffParam {
     float m_fStabilisationDistance; /* +0x0 */
     float m_fSaturationDistance; /* +0x4 */
@@ -338,11 +291,6 @@ struct CActorResObj : CResObj {
     unsigned char m_b2DParamsComputed; /* +0x84 */
     CVolumeActorModifier m_oVolModifier; /* +0x88 */
     CActorProgramContext m_oProgramContext; /* +0xac */
-};
-
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
 };
 
 struct sset {
@@ -548,8 +496,7 @@ template struct stree<int, spair<const int, CLinkMicro*>, tMicroMap::_Kfn, less<
 
 /* The retail symbol at 0x001d0210 is the mangled template
  * _Insert__Q24usnd179stree<i, usnd::spair<const int, CLinkMicro*>, ...>::_Insert;
- * the extractor named it after the PostponedPlay data member ms_uiMaxPlay.
- * TODO: reconstruct the usnd::stree template instantiation. */
+ * the extractor named it after the PostponedPlay data member ms_uiMaxPlay. */
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

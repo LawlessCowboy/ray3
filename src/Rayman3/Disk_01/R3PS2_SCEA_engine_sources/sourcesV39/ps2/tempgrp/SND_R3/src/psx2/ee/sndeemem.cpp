@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeemem.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -17,6 +15,13 @@ extern "C" void usnd_memset(void* pvDest, unsigned char uiVal, unsigned int uiSi
 extern "C" int usnd_memcmp(void* pvDest, void* pvSrc, unsigned int uiSize);
 extern "C" void usnd_memcpy(void* pvDest, void* pvSrc, unsigned int uiSize);
 extern "C" void usnd_free(void* pv);
+
+extern "C" void HMU_fn_pvSndMalloc(unsigned int u32Size);
+
+void usnd_malloc(unsigned int uiSize)
+{
+    return HMU_fn_pvSndMalloc(uiSize);
+}
 
 extern "C" void usnd_free(void* pv)
 {

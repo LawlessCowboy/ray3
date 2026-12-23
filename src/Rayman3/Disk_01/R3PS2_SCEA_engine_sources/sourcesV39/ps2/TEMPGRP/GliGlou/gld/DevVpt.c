@@ -1,51 +1,13 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
 typedef struct GLD_stViewport GLD_stViewport;
 typedef struct stPOINT stPOINT;
 typedef struct stRECT stRECT;
 typedef struct GLD_tdstDeviceAttributes_ GLD_tdstDeviceAttributes_;
 typedef struct GLD_stDevice GLD_stDevice;
-typedef struct tdstBlockInfo_ tdstBlockInfo_;
-typedef struct tdstGliCaps_ tdstGliCaps_;
-
-struct GLD_tdstViewportAttributes_ {
-    unsigned int dwInitialHeight; /* +0x0 */
-    unsigned int dwInitialWidth; /* +0x4 */
-    unsigned int dwHeight; /* +0x8 */
-    unsigned int dwWidth; /* +0xc */
-    unsigned int dwTopInPix; /* +0x10 */
-    unsigned int dwBottomInPix; /* +0x14 */
-    unsigned int dwLeftInPix; /* +0x18 */
-    unsigned int dwRightInPix; /* +0x1c */
-    unsigned int dwTopInPixForClip; /* +0x20 */
-    unsigned int dwBottomInPixForClip; /* +0x24 */
-    unsigned int dwLeftInPixForClip; /* +0x28 */
-    unsigned int dwRightInPixForClip; /* +0x2c */
-    unsigned int dwWidthInPercent; /* +0x30 */
-    unsigned int dwHeightInPercent; /* +0x34 */
-    unsigned int dwClipTopInPix; /* +0x38 */
-    unsigned int dwClipBottomInPix; /* +0x3c */
-    unsigned int dwClipLeftInPix; /* +0x40 */
-    unsigned int dwClipRightInPix; /* +0x44 */
-    unsigned int dwClipTopInPerMille; /* +0x48 */
-    unsigned int dwClipBottomInPerMille; /* +0x4c */
-    unsigned int dwClipLeftInPerMille; /* +0x50 */
-    unsigned int dwClipRightInPerMille; /* +0x54 */
-    int iOffsetPosX; /* +0x58 */
-    int iOffsetPosY; /* +0x5c */
-    int p_cVirtualScreen; /* +0x60 */
-    int lPitch; /* +0x64 */
-    int p_vSpecificToXD; /* +0x68 */
-    short hDevice; /* +0x6c */
-    short hViewport; /* +0x6e */
-};
 
 struct GLD_stViewport {
     GLD_tdstViewportAttributes_ stViewAttrib; /* +0x0 */
@@ -94,34 +56,6 @@ struct GLD_stDevice {
     unsigned int dwBackgroundColor; /* +0xbc */
 };
 
-struct tdstBlockInfo_ {
-    int p_cBeginBlock; /* +0x0 */
-    int p_cEndBlock; /* +0x4 */
-    int p_cFirstFree; /* +0x8 */
-    int p_cMaxMem; /* +0xc */
-};
-
-struct tdstGliCaps_ {
-    unsigned int ulSize; /* +0x0 */
-    unsigned int ulDriverCaps; /* +0x4 */
-    unsigned int ulTextureCaps; /* +0x8 */
-    unsigned int ulSurfaceCaps; /* +0xc */
-    unsigned int ulMemoryCaps; /* +0x10 */
-    unsigned int ulTextureMaxSize; /* +0x14 */
-    unsigned int ulTotalTextureMemory; /* +0x18 */
-    unsigned int ulTotalVideoMemory; /* +0x1c */
-    unsigned int ulTotalAGPMemory; /* +0x20 */
-    unsigned int ulTexturePerChannelMemory[4]; /* +0x24 */
-    unsigned char ucPrimarySurfacePixelFormat; /* +0x34 */
-    float fRefreshRate; /* +0x38 */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
 unsigned char g_ucGLDModuleId;
 int GLD_RenderingCounter;
 int g_bGLDSwapInProgress;
@@ -168,7 +102,21 @@ int GLD_bCreateDevice(GLD_tdstDeviceAttributes_* pstDevAttrib, short* phDev);
 int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice);
 void fn_vUpdateViewportSizesInPixels(GLD_stDevice* p_stDev, GLD_stViewport* p_stVP);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 166–273 */
+#define GLD_M_vCloseAll()                \
+    {                                    \
+        GLD_bDeleteViewport(0, 0);       \
+        g_bGLDBlockSwaping = 1;          \
+        while (g_bGLDSwapInProgress)     \
+            ;                            \
+        GLD_bDeleteDevice(0);            \
+    }
+void exit(int status);
+
+void GLD_vCloseErr(void)
+{
+    GLD_M_vCloseAll();
+    exit(-4);
+}
 
 void fn_vUpdateViewportSizesInPixels(GLD_stDevice* p_stDev, GLD_stViewport* p_stVP)
 {
@@ -287,7 +235,6 @@ void fn_vUpdateViewportSizesInPixels(GLD_stDevice* p_stDev, GLD_stViewport* p_st
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 472–476 */
 int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice)
 {
     GLI_vReinitViewport();
@@ -295,10 +242,9 @@ int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 517–565 */
 int GLD_bCreateDevice(GLD_tdstDeviceAttributes_* pstDevAttrib, short* phDev)
 {
-    static int bFirstTime;
+    static int bFirstTime = 1;
     GLD_stDevice* pstDev;
     short i;
     int bOk;
@@ -353,7 +299,6 @@ found:
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 705–720 */
 int GLD_bGetDeviceAttributes(short hDev, GLD_tdstDeviceAttributes_* pstDevAttrib)
 {
     GLD_stDevice* pstDev;
@@ -369,7 +314,6 @@ int GLD_bGetDeviceAttributes(short hDev, GLD_tdstDeviceAttributes_* pstDevAttrib
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 731–785 */
 inline int fn_bGetVPHandle(short hDev, short* phVP)
 {
     short hOldVP;
@@ -436,7 +380,6 @@ int GLD_bCreateViewport(short hDev, GLD_tdstViewportAttributes_* pstViewAttrib, 
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 794–825 */
 int GLD_bGetViewportAttributes(int _unused, short hVP, GLD_tdstViewportAttributes_* pstViewAttrib)
 {
     GLD_stDevice* pstDev;
@@ -459,20 +402,17 @@ int GLD_bGetViewportAttributes(int _unused, short hVP, GLD_tdstViewportAttribute
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 845–848 */
 int GLD_bBeginWriteToDevice(void)
 {
     GLI_vReinitViewport();
     return GLI_DRV_bBeginScene();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 864–864 */
 int GLD_bEndWriteToDevice(void)
 {
     return GLI_DRV_bEndScene();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 882–913 */
 int GLD_bRequestWriteToViewport(int _unused, short hVP, GLD_tdstViewportAttributes_* pstViewAttrib, int* pbCanWrite)
 {
     GLD_stDevice* pstDev;
@@ -495,7 +435,6 @@ int GLD_bRequestWriteToViewport(int _unused, short hVP, GLD_tdstViewportAttribut
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 933–935 */
 int GLD_bWriteToViewportFinished(int _unused, short hVP)
 {
     GLD_stDevice* p_stDev;
@@ -511,7 +450,6 @@ int GLD_bWriteToViewportFinished(int _unused, short hVP)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 1097–1134 */
 int GLD_bSetViewportPosition(int _unused, short hVP, GLD_tdstViewportAttributes_* pstViewAttrib)
 {
     GLD_stDevice* pstDev;
@@ -537,7 +475,6 @@ int GLD_bSetViewportPosition(int _unused, short hVP, GLD_tdstViewportAttributes_
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 1144–1183 */
 int GLD_bDeleteViewport(int _unused, short hVP)
 {
     GLD_stDevice* pstDev;
@@ -556,12 +493,11 @@ int GLD_bDeleteViewport(int _unused, short hVP)
     memset(pstVP, 0xCC, sizeof(GLD_stViewport));
     Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, 0xFF, 0);
     fn_vGenFree(pstVP, 0);
-    ((GLD_stViewport**)((char*)pstDev + 0x60))[(short)hDev] = NULL;
+    pstDev->pstViewports[(short)hDev] = NULL;
     g_bGLDBlockSwaping = 0;
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 1191–1231 */
 int GLD_bDeleteDevice(short hDev)
 {
     short hVP;
@@ -586,7 +522,6 @@ int GLD_bDeleteDevice(short hDev)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 1685–1695 */
 int GLD_bGiveSpecificAttributesToViewport(short hDev, short hVP, void* p_vSpecAttrib)
 {
     GLD_stDevice* pstDev;
@@ -602,7 +537,6 @@ int GLD_bGiveSpecificAttributesToViewport(short hDev, short hVP, void* p_vSpecAt
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 1704–1706 */
 int GLD_bSetBackgroundColorForDevice(short hDevice, unsigned int crRGB)
 {
     (void)hDevice;
@@ -610,7 +544,6 @@ int GLD_bSetBackgroundColorForDevice(short hDevice, unsigned int crRGB)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\gld\DevVpt.c lines 313–315 */
 void GLI_vSetWaterplane(int _unused, MTH3D_tdstVector_* p_stNormale, float xDistance)
 {
     stWaterPlaneNormale = *p_stNormale;

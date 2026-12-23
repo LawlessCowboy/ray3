@@ -31,3 +31,13 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/F
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c
 # MEC/DNMCame.c: +DNM_p_stObstacleCameraObstacle (plain stack-array indexing); all 9 other recorded matches rechecked under this compiler, none lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/DNMCame.c
+# Demos.c: moved to spunfold (user-approved 2026-12-20) so strcpy(szFilename, ax_cName + strlen("cdrom0:")) needs no int cast; all 23 recorded matches rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/Demos.c
+# HdwTx_R3.c: moved from unfold to spunfold (user-approved 2026-12-20): Temp[i] needs no int cast and GLI_xLoadTextureTXR still keeps the unfolded base; all 33 recorded matches rechecked, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/HdwTx_R3.c
+# PLD/pld_call.c: moved from unfold to spunfold (user-approved 2026-12-20): TempString[i] needs no int cast and fn_v_Transition_CorrectTextureChannelTable still matches; all 15 recorded matches rechecked, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_call.c
+# fmn/cdread.c: added to spunfold (user-approved 2026-12-20) so pTempName[i] needs no int cast; all 9 recorded matches rechecked under this compiler, none lost (they also matched under 3.0.1).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/fmn/cdread.c
+# fmn/sceecd.c: added to spunfold (user-approved 2026-12-20) so work[j] needs no int cast; all 4 recorded matches rechecked, none lost (it stays in the 3.0.3 list for ReadDirInCache).
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/fmn/sceecd.c

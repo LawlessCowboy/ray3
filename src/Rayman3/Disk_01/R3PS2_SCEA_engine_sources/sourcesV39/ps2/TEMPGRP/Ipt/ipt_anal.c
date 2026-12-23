@@ -1,14 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ipt\ipt_anal.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/IPT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct stDevice stDevice;
-typedef struct IPT_tdstKeyAndPadDefine_ IPT_tdstKeyAndPadDefine_;
 typedef struct IPT_tdstDevice_ IPT_tdstDevice_;
 typedef struct IPT_tdstScriptValue_ IPT_tdstScriptValue_;
 typedef struct IPT_tdstInput_ IPT_tdstInput_;
@@ -28,10 +24,11 @@ struct stDevice {
     short (*m_pfnRead)(stDevice*); /* +0x10 */
 };
 
-struct IPT_tdstKeyAndPadDefine_ {
-    unsigned short uwBasedKey; /* +0x0 */
-    int p_szFrenchKey; /* +0x4 */
-    int p_szAmericanKey; /* +0x8 */
+typedef struct IPT_tdstJoystickState_ IPT_tdstJoystickState_;
+struct IPT_tdstJoystickState_ {
+    short sStatus;
+    short sDirections;
+    unsigned int ulButtons;
 };
 
 struct IPT_tdstDevice_ {
@@ -183,7 +180,7 @@ unsigned char IPT_fn_bAButtonPadJustPressed(void)
             hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
             do
             {
-                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
+                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
                     !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                 {
                     return 1;

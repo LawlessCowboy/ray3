@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Tex.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/MTH.h"
+#include "r3/GLIMat.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstAligned2DVector_ GLI_tdstAligned2DVector_;
 typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
 typedef struct tdstGliCaps_ tdstGliCaps_;
@@ -52,7 +49,7 @@ struct tdstGliCaps_ {
     float fRefreshRate; /* +0x38 */
 };
 
-int g_lTextureMode;
+int g_lTextureMode = 6;
 GLI_tdstTexture_ gst_Texture;
 unsigned int GLI_g_ExternalTextureHeader;
 unsigned char GLI_g_GlobalBpp;
@@ -67,13 +64,6 @@ int gs_aDEFTableOfTextureMemoryChannels;
 tdstGliCaps_ GLI_g_stCaps;
 int gs_lNumberOfTextureToCreate;
 unsigned char g_ucGEOModuleId;
-
-struct GLI_tdstAligned2DVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xOoZ; /* +0x8 */
-    unsigned int ulPackedColor; /* +0xc */
-};
 
 typedef struct GLI_tdst2DVertex_ {
     float xX; /* +0x0 */
@@ -118,6 +108,11 @@ int GLI_lGetLog2n(int ln);
 
 void GLI_vUnloadTexturePartial(unsigned char ucChannel);
 void GLI_fn_vUnallocTextureInChannel(unsigned char _ucChannel);
+
+void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel)
+{
+    GLI_gsCurrentMemoryChannel = ucCurrentChannel;
+}
 
 void GLI_TEX_vKillMemoryChannel(unsigned char ucCurrentChannel)
 {

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\HitPts.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,20 +11,12 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
-typedef struct tdstCsaList_ tdstCsaList_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct tdstZdxList_ tdstZdxList_;
-typedef struct tdstZoneSetList_ tdstZoneSetList_;
-typedef struct tdstAlwaysModelList_ tdstAlwaysModelList_;
 typedef struct LST2_tdstAnchorToALW_tdxHandleToModelListDyn LST2_tdstAnchorToALW_tdxHandleToModelListDyn;
 typedef struct tdstAlways_ tdstAlways_;
 typedef struct tdst3DOSLinkTable_ tdst3DOSLinkTable_;
@@ -43,14 +33,6 @@ typedef enum anon_enum_0075f80a {
     DNM_eCamera = 0,
     DNM_eBase = 1,
 } anon_enum_0075f80a;
-
-struct tdstAlwaysModelList_ {
-    tdstAlwaysModelList_* hNextBrotherDyn; /* +0x0 */
-    tdstAlwaysModelList_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToALW_tdxHandleToModelListDyn* hFatherDyn; /* +0x8 */
-    int otObjectModelType; /* +0xc */
-    tdstEngineObject_* p_stAlwaysObject; /* +0x10 */
-};
 
 struct LST2_tdstAnchorToALW_tdxHandleToModelListDyn {
     tdstAlwaysModelList_* hFirstElementDyn; /* +0x0 */
@@ -144,7 +126,7 @@ tdstDisplayVignetteDuringPlaying_ g_stDisplayVignetteDuringPlaying;
 char g_cChooseLevel;
 tdst_EntryActions_ g_st_3DOS_EntryActions;
 int g_a_pfnDynamicFunction[2];
-_SND_tduRefEvt g_stBeginMapSoundEvent;
+extern _SND_tduRefEvt g_stBeginMapSoundEvent;
 int gp_lBeginMapSoundEventID;
 int g_hStaticCollisionGeoObj;
 int g_hCollisionGeoObj;
@@ -164,6 +146,11 @@ char g_cIsLevelOk;
 tdstEngineStructure_ g_stEngineStructure;
 tdst3DOSLinkTable_ g_st3DOSLinkTable;
 
+unsigned char fn_ucGetHitPoints(tdstEngineObject_* _p_stObject)
+{
+    return _p_stObject->h_StandardGame->ucHitPoints;
+}
+
 void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
 {
     tdstAnim3d_* p_stCurrentAnim;
@@ -176,7 +163,6 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
     DNM_stDynamics* p_stDynamic;
     tdstDynam_* h_Dynam;
     MTH3D_tdstVector_ stOldV;
-    /* TODO: decompile from asm/... */
 }
 
 /* The functions below are in their original source-line order (retail

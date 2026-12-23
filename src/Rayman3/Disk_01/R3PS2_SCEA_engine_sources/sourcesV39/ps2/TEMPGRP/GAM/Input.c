@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Input.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,18 +12,11 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
-typedef struct tdstCsaList_ tdstCsaList_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct tdstZdxList_ tdstZdxList_;
-typedef struct tdstZoneSetList_ tdstZoneSetList_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct stMACDPID stMACDPID;
@@ -108,6 +99,57 @@ tdst_EntryActions_ g_st_3DOS_EntryActions;
 void fn_vLastDesinitEngine(void);
 void fn_vEngineReadInput(void);
 
+unsigned char IPT_fn_bIsJustValidated(IPT_tdstEntryElement_* _hEntryElement);
+void fn_vSaveEngineClock(void);
+void fn_vLoadEngineClock(void);
+HIE_tdstSuperObject_* fn_hGetDebugCamera(int index);
+void CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, HIE_tdstSuperObject_* _hCamera);
+
+void fn_vAnalyse3DOSSpecialInputActions(void)
+{
+    HIE_tdstSuperObject_* hCamera;
+    unsigned char bDoIt;
+
+    bDoIt = IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hScreenSnapShot) == 1;
+    if (bDoIt)
+    {
+        fn_vSaveEngineClock();
+        fn_vLoadEngineClock();
+    }
+
+    if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hDebugCamera) == 1 && g_stEngineStructure.h_DbgCamCharacter)
+    {
+        if (g_ucDebugCamera && !g_ucControlFrom2ndViewport)
+        {
+            g_ucControlFrom2ndViewport = 1;
+            g_stEngineStructure.h_StdCamCaracter = g_stEngineStructure.h_DbgCamCharacter;
+        }
+        else if (++g_ucDebugCamera < g_stEngineStructure.hCameraList.lNumberOfElementsDyn)
+        {
+            g_ucControlFrom2ndViewport = 0;
+            hCamera = fn_hGetDebugCamera(g_ucDebugCamera);
+            if (hCamera)
+            {
+                CAM_fn_vAssignCameraToAViewport(0, hCamera);
+                if (g_ucDebugCamera == 1)
+                {
+                    CAM_fn_vAssignCameraToAViewport(1, g_stEngineStructure.h_StdCamCaracter);
+                    g_stEngineStructure.h_DbgCamCharacter = g_stEngineStructure.h_StdCamCaracter;
+                }
+                g_stEngineStructure.h_StdCamCaracter = fn_hGetDebugCamera(g_ucDebugCamera);
+            }
+            else
+                g_ucDebugCamera = 0;
+        }
+        else
+        {
+            g_stEngineStructure.h_StdCamCaracter = g_stEngineStructure.h_DbgCamCharacter;
+            CAM_fn_vAssignCameraToAViewport(0, g_stEngineStructure.h_StdCamCaracter);
+            g_ucDebugCamera = 0;
+        }
+    }
+}
+
 void fn_vEngineReadInput(void)
 {
     fn_vManageControlerDisconnection();
@@ -116,21 +158,4 @@ void fn_vEngineReadInput(void)
         IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
         fn_vAnalyse3DOSSpecialInputActions();
     }
-}
-
-void fn_vLastDesinitEngine(void)
-{
-    GAM_fn_vSetEngineInFixMode();
-
-    GAM_fn_vDestroyGameDeviceAndViewPorts();
-
-    IPT_fn_vDesinitInput();
-
-    SND_fn_bDesInitDataLoadSnd();
-    SND_fn_iDesInitSound();
-
-    fn_vLastDesinitFamilyStructure();
-
-    DEMO_fn_vDesInitGame();
-
 }

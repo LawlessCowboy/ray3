@@ -1,19 +1,15 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/DNM.h"
+#include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct DNM_stDynamics DNM_stDynamics;
 typedef struct tdstInformationHeaderOfBolckWithoutFree_ tdstInformationHeaderOfBolckWithoutFree_;
 typedef struct tdstBlockInfoPriv_ tdstBlockInfoPriv_;
 typedef struct tdstChannelInfo_ tdstChannelInfo_;
 typedef struct tdstGeneralChannelsInfo_ tdstGeneralChannelsInfo_;
 typedef struct tdstCurrentModeInfo_ tdstCurrentModeInfo_;
-typedef struct tdstBlockInfo_ tdstBlockInfo_;
-typedef struct _stCriticalSection _stCriticalSection;
 
 /* Only the base block is reached from this module; the remaining blocks of
  * the retail DNM_stDynamics live in the MEC module's own copy. */
@@ -51,27 +47,14 @@ struct tdstCurrentModeInfo_ {
     tdstBlockInfoPriv_* p_vTdstBlockInfoOrTdstDynInfo; /* +0x4 */
 };
 
-struct tdstBlockInfo_ {
-    int p_cBeginBlock; /* +0x0 */
-    int p_cEndBlock; /* +0x4 */
-    int p_cFirstFree; /* +0x8 */
-    int p_cMaxMem; /* +0xc */
-};
-
-struct _stCriticalSection {
-    int Sid; /* +0x0 */
-    int OwnerThreadId; /* +0x4 */
-    int ReentrancyCount; /* +0x8 */
-};
-
 /* The static allocator works on 16-byte cells.  The first quad word of a
  * cell holds the size of the free space (in cells), the second one the link
  * to the next free cell; the link lives in the user area of a freed cell, so
  * a free cell spans at least two cells and the user pointer is cell + 0x10. */
 typedef __int128 tdstFreeCell_;
 
-unsigned char g_ucMmgModuleId;
-unsigned char Mmg_g_bAllocationError;
+unsigned char g_ucMmgModuleId = 0xFF;
+unsigned char Mmg_g_bAllocationError = 1;
 tdstGeneralChannelsInfo_ g_stGeneralChannelInfo;
 _stCriticalSection g_MmgCriticalSection;
 int g_d_stCurrentModeInfo;
@@ -117,7 +100,10 @@ unsigned long long* fn_p_vDynAlloc(unsigned int ulSize);
 
 /* Overflow-key helpers, inlined into Mmg_fn_vInitSpecificBlock and
  * fn_p_vStaAlloc (retail emits no out-of-line copy). */
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 215–441 */
+
+void Mmg_fn_cCheckAlignmentValidity(void)
+{
+}
 
 inline char Mmg_fn_b_cIsItEqualToOverflowCheckKey(char* p_cTarget)
 {
@@ -233,7 +219,6 @@ void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModule
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 544–576 */
 void Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucMode, tdstBlockInfoPriv_* p_stMyBlocksInfo)
 {
     tdstBlockInfoPriv_* p_stMyBlockInfo;
@@ -242,7 +227,6 @@ void Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucMode, tdstBloc
     p_stMyBlockInfo->p_cBeginBlock = -1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 594–692 */
 unsigned long long* fn_p_vDynAlloc(unsigned int ulSize)
 {
     unsigned long long* p_uaMalloc;
@@ -274,7 +258,6 @@ unsigned long long* fn_p_vDynAlloc(unsigned int ulSize)
     return (unsigned long long*)((char*)p_uaMalloc + 16);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 961–1292 */
 void* fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel)
 {
     tdstBlockInfoPriv_* p_stMyBlockInfo = *((tdstBlockInfoPriv_**)&((tdstCurrentModeInfo_*)g_d_stCurrentModeInfo)->p_vTdstBlockInfoOrTdstDynInfo + ucChannel * 2);
@@ -384,7 +367,6 @@ void* fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 1304–1518 */
 void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel)
 {
     tdstFreeCell_* param0;
@@ -438,7 +420,6 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel)
     PS2_fn_vLeaveCriticalSection(&g_MmgCriticalSection);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 2632–2745 */
 void fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel)
 {
     /* Permuter-found match (register allocation); the dead if and the
@@ -457,7 +438,6 @@ void fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 2755–2782 */
 void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel)
 {
     /* Permuter-found match (register allocation); the dead if re-reading the
@@ -477,7 +457,6 @@ void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 4221–4264 */
 void Mmg_fn_vWhereIs(void* p_vPtr, unsigned short* p_uwModuleBlockId, void** pp_vBeginAdr)
 {
     unsigned char ucModuleId, ucBlockId;
@@ -517,7 +496,6 @@ void Mmg_fn_vWhereIs(void* p_vPtr, unsigned short* p_uwModuleBlockId, void** pp_
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 4480–4497 */
 void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel)
 {
     /* Retail addresses the mode-info array as (base + field offset) + index,
@@ -531,7 +509,6 @@ void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, un
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 4511–4587 */
 void Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
 {
     unsigned char ucI;
@@ -545,7 +522,6 @@ void Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
     PS2_fn_vCreateCriticalSection(&g_MmgCriticalSection);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 4624–4708 */
 void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb)
 {
     unsigned char ucI;
@@ -559,19 +535,16 @@ void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 5148–5148 */
 void Mmg_fn_vDisableAllocationError(void)
 {
     Mmg_g_bAllocationError = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 5152–5153 */
 void Mmg_fn_vEnableAllocationError(void)
 {
     Mmg_g_bAllocationError = 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MMG\cpammg.c lines 44–48 */
 unsigned char MEC_fn_bWallNormal(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stNormal)
 {
     if (p_stNormal->xZ > -p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope) { if (p_stNormal->xZ < p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope) {

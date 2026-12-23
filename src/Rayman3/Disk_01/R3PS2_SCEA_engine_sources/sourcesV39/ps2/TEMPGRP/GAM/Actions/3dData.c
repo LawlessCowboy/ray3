@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\3dData.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -20,63 +18,22 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
-typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
-typedef struct tdstComport_ tdstComport_;
-typedef struct tdstDsgMem_ tdstDsgMem_;
-typedef struct tdstDsgVar_ tdstDsgVar_;
-typedef struct tdstIntelligence_ tdstIntelligence_;
-typedef struct tdstListOfMacro_ tdstListOfMacro_;
-typedef struct tdstNodeCamera_ tdstNodeCamera_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-typedef struct tdstScriptAI_ tdstScriptAI_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct tdstViewportManagement_ tdstViewportManagement_;
-typedef struct LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt;
-typedef struct tdstCsaList_ tdstCsaList_;
-typedef struct LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt;
-typedef struct tdstZoneSetList_ tdstZoneSetList_;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct stMACDPID stMACDPID;
 typedef struct DNM_stDynamicsComplexBlock DNM_stDynamicsComplexBlock;
 typedef struct DNM_stDynamics DNM_stDynamics;
-typedef struct LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt;
-typedef struct tdstZdxList_ tdstZdxList_;
-typedef struct tdstCollideZdxList_ tdstCollideZdxList_;
-typedef struct tdstZdxIndexList_ tdstZdxIndexList_;
-typedef struct tdstZoneSetEncapsulation_ tdstZoneSetEncapsulation_;
 
 typedef enum anon_enum_0091e2f9 {
     DNM_eMIC_Error = -1,
     DNM_eCamera = 0,
     DNM_eBase = 1,
 } anon_enum_0091e2f9;
-
-struct LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt {
-    tdstZoneSetEncapsulation_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct tdstCsaList_ {
-    LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt hZoneSetEncapsulationList; /* +0x0 */
-};
-
-struct LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt {
-    tdstZdxIndexList_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct tdstZoneSetList_ {
-    LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt hZdxIndexList; /* +0x0 */
-};
 
 struct tdstDynam_ {
     DNM_stDynamics* p_stDynamics; /* +0x0 */
@@ -134,30 +91,7 @@ struct DNM_stDynamics {
     DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock; /* +0x200 */
 };
 
-struct LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt {
-    tdstCollideZdxList_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct tdstZdxList_ {
-    LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt hGeoZdxList; /* +0x0 */
-    unsigned short uwNumberOfZdx; /* +0x8 */
-};
-
-struct tdstCollideZdxList_ {
-    COL_tdstCollideObject_* hGeoObj; /* +0x0 */
-};
-
-struct tdstZdxIndexList_ {
-    unsigned short uwZdxIndex; /* +0x0 */
-};
-
-struct tdstZoneSetEncapsulation_ {
-    tdstZoneSetList_* p_stZoneSetList; /* +0x0 */
-    unsigned short uwIndex; /* +0x4 */
-};
-
-float g_fGlobalAccelerationFactorForAnims;
+float g_fGlobalAccelerationFactorForAnims = 1.0f;
 tdstEngineStructure_ g_stEngineStructure;
 unsigned char g_ucGameModuleId;
 
@@ -250,6 +184,24 @@ void fn_vFreeMorphList(LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn** p_hMorp
 
 void MAT_fn_vSetIdentity(MAT_tdstTransformation_* p_stMatrix);
 int RND_fn_lGetLongRandomValue(unsigned int ulChannel, int lMin, int lMax);
+
+void Erm_fn_ClearLastError(unsigned int ulChannelId);
+void Erm_fn_v_UpdateLastError();
+
+void fn_v3dDataAlloc(tdstEngineObject_* p_stObject)
+{
+    if (p_stObject == NULL)
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (p_stObject->h_3dData != NULL)
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
+    }
+    p_stObject->h_3dData = fn_h_3dDataRealAlloc();
+}
 
 tdst3dData_* fn_h_3dDataRealAlloc(void)
 {
@@ -897,7 +849,7 @@ void fn_vStopSubAnimationAtEnd(HIE_tdstSuperObject_* _hCharacter, unsigned int u
 
 int fn_bSubAnimRunning(HIE_tdstSuperObject_* _hCharacter)
 {
-    return *(int*)((char*)_hCharacter->hLinkedObject.p_stCharacter->h_3dData + 0x1bc) > 0;
+    return _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.lNumberOfElementsDyn > 0;
 }
 
 int fn_bTestSubAnimNearEnd(HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim)
@@ -914,20 +866,6 @@ int fn_bTestSubAnimNearEnd(HIE_tdstSuperObject_* _hCharacter, unsigned int ulNum
                        * ((float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)
                    > (float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames) != 0);
         }
-    }
-    return 0;
-}
-
-unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine_* hCine)
-{
-    CINE_tdstCineActor_* hElement;
-    hElement = hCine->hActorList.hFirstElementDyn;
-    if (hElement != NULL) {
-        do {
-            CINE_CheckEndCineActor(hElement);
-            if (hElement->bPlayingAnim) return 1;
-            hElement = hElement->hNextBrotherDyn;
-        } while (hElement != NULL);
     }
     return 0;
 }

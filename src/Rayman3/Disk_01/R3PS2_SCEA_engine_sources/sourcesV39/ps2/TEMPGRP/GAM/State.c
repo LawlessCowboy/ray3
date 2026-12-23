@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\State.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct LST2_tdstAnchorTotdxHandleToTransitionOpt LST2_tdstAnchorTotdxHandleToTransitionOpt;
 typedef struct LST2_tdstAnchorTotdxHandleToProhibitOpt LST2_tdstAnchorTotdxHandleToProhibitOpt;
 typedef struct tdstState_ tdstState_;
@@ -121,6 +118,12 @@ void fn_vSetAnimInState(tdstState_* h_State, tdstAnim3d_* p_stAnim);
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 void* memset(void*, int, unsigned int);
 
+tdstAnim3d_* fn_p_stGetAnimInState(tdstState_* h_State)
+{
+    /* tdstState_ is still opaque; the target reads its first pointer field. */
+    return *(tdstAnim3d_**)h_State;
+}
+
 void fn_vSetAnimInState(tdstState_* h_State, tdstAnim3d_* p_stAnim)
 {
     h_State->p_stAnim = p_stAnim;
@@ -221,11 +224,4 @@ void fn_h_TmpStateFree(tdstState_* h_State)
 {
     extern void HMU_fn_vFree(void*, int);
     HMU_fn_vFree(&h_State, 1);
-}
-
-void fn_vFirstInitObjectTypeStructure(void)
-{
-    g_stObjectTypes.hFamilyType.hFirstElementDyn = NULL; g_stObjectTypes.hFamilyType.hLastElementDyn = NULL; g_stObjectTypes.hFamilyType.lNumberOfElementsDyn = 0;
-    g_stObjectTypes.hModelType.hFirstElementDyn = NULL; g_stObjectTypes.hModelType.hLastElementDyn = NULL; g_stObjectTypes.hModelType.lNumberOfElementsDyn = 0;
-    g_stObjectTypes.hPersonalType.hFirstElementDyn = NULL; g_stObjectTypes.hPersonalType.hLastElementDyn = NULL; g_stObjectTypes.hPersonalType.lNumberOfElementsDyn = 0;
 }

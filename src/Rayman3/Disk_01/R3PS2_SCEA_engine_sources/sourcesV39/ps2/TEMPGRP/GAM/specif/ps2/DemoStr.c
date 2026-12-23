@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\DemoStr.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -8,8 +6,8 @@
 extern unsigned char g_bDoTransition;
 
 unsigned int g_DEMO_u32ActiveBuffer;
-unsigned int g_DEMO_u32StreamFileHandle;
-unsigned int g_DEMO_u32StreamRequestHandle;
+unsigned int g_DEMO_u32StreamFileHandle = 0xFFFFFFFF;
+unsigned int g_DEMO_u32StreamRequestHandle = 0xFFFFFFFF;
 unsigned int g_DEMO_u32StreamFileOffset;
 char g_DEMO_aEventBuffer[2][131072];
 unsigned int g_DEMO_u32PlayMode;
@@ -61,9 +59,4 @@ char* DEMO_pcGetNextFlowSegment(void)
     default:
         printf("DEMO_pcGetNextFlowSegment() : incorrect playback mode\n");
     }
-}
-
-unsigned char fn_bDoTransition(void)
-{
-    return g_bDoTransition;
 }

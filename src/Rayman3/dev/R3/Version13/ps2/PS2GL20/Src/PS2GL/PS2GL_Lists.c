@@ -1,18 +1,11 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct tag_GLtexture tag_GLtexture;
 typedef struct anon_0 anon_0;
-typedef struct tag_stVU1MatriceL tag_stVU1MatriceL;
 typedef struct tagListData tagListData;
-typedef struct _sceDmaTag _sceDmaTag;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_40 anon_40;
 typedef struct anon_5 anon_5;
 typedef struct anon_20 anon_20;
@@ -33,7 +26,6 @@ typedef struct anon_25 anon_25;
 typedef struct anon_34 anon_34;
 typedef struct anon_1 anon_1;
 typedef struct anon_14 anon_14;
-typedef struct tagsceGsReg tagsceGsReg;
 typedef struct anon_13 anon_13;
 typedef struct anon_3 anon_3;
 typedef struct anon_30 anon_30;
@@ -53,51 +45,18 @@ typedef struct anon_23 anon_23;
 typedef struct anon_33 anon_33;
 typedef union anon_31 anon_31;
 typedef struct tagGScontext tagGScontext;
-typedef struct tagGLlistdatas tagGLlistdatas;
-typedef struct tagGLtexblock tagGLtexblock;
 typedef struct tagGLprimbuf tagGLprimbuf;
-typedef struct tagListNode tagListNode;
 typedef struct tagGsLoadImage tagGsLoadImage;
-typedef struct tag_GLtexture_set tag_GLtexture_set;
-typedef struct tagGLtexindex tagGLtexindex;
 typedef struct anon_12 anon_12;
 typedef struct tagGsSetTex tagGsSetTex;
-typedef struct tag_stVU1Parameters tag_stVU1Parameters;
 typedef struct anon_8 anon_8;
-typedef struct tagGLtexname tagGLtexname;
-typedef struct tag_GLlight tag_GLlight;
-typedef struct tag_GLmaterial tag_GLmaterial;
-typedef struct tagListNodeSingle tagListNodeSingle;
-typedef struct tagGLlistpool tagGLlistpool;
-typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
-typedef struct tagListVertexBuffer tagListVertexBuffer;
-typedef struct tagPS2glApiTable tagPS2glApiTable;
-typedef struct tag_stMultiTextureParameters tag_stMultiTextureParameters;
 typedef struct anon_26 anon_26;
 typedef struct anon_29 anon_29;
-typedef struct tag_stVU1MatriceTinSDL tag_stVU1MatriceTinSDL;
-typedef struct tag_stVU1MatriceT tag_stVU1MatriceT;
-typedef struct tagstVIFCode tagstVIFCode;
 
 /* 16-byte aligned float quadruple: the retail list code copies float[4]
    payloads with a single lq/sq quadword pair. */
 typedef struct { float f[4]; } __attribute__((aligned(16))) quad;
-
-struct tag_GLtexture {
-    float vTexBorderColor[4]; /* +0x0 */
-    unsigned int eDimension; /* +0x10 */
-    unsigned int eTexFilterMin; /* +0x14 */
-    unsigned int eTexFilterMag; /* +0x18 */
-    unsigned int eTexWrapS; /* +0x1c */
-    unsigned int eTexWrapT; /* +0x20 */
-    int Image[7]; /* +0x24 */
-    int iClutOffset; /* +0x40 */
-    int iClutSize; /* +0x44 */
-    int clut; /* +0x48 */
-    unsigned char bClutUserMaintain; /* +0x4c */
-};
 
 struct anon_0 {
     unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
@@ -126,14 +85,6 @@ struct anon_0 {
     unsigned long REGS15 : 4; /* bit 60, byte +0x8 */
 };
 
-struct tag_stVU1MatriceL {
-    int ivUnpackCode[4]; /* +0x0 */
-    float mDiffuseLightColor[4][4]; /* +0x10 */
-    float mDiffuseLightPosition[4][4]; /* +0x50 */
-    float mSpecularLightColor[4][4]; /* +0x90 */
-    float mSpecularLightReflection[4][4]; /* +0xd0 */
-};
-
 struct tagListData {
     unsigned int eMode; /* +0x0 */
     tagGLlistcalls* pCalls; /* +0x4 */
@@ -148,31 +99,6 @@ struct tagListData {
     unsigned long ModFlgs; /* +0x28 */
     float (*pLastExecDmaBuffer)[4]; /* +0x30 */
     signed char ucSDLObjectReserveSize; /* +0x34 */
-};
-
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct anon_40 {
@@ -348,10 +274,6 @@ struct anon_14 {
     unsigned long FCG : 8; /* bit 8, byte +0x0 */
     unsigned long FCB : 8; /* bit 16, byte +0x0 */
     unsigned long pad24 : 40; /* bit 24, byte +0x0 */
-};
-
-struct tagsceGsReg {
-    unsigned long DATA; /* +0x0 */
 };
 
 struct anon_13 {
@@ -646,17 +568,6 @@ struct tagGScontext {
     signed char iRegs; /* +0x222c */
 };
 
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
-};
-
-struct tagGLtexblock {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-    int nLength : 11; /* bit 21, byte +0x0 */
-};
-
 struct tagGLprimbuf {
     tagGLprimbuf* pNext; /* +0x0 */
     unsigned int nCount; /* +0x4 */
@@ -670,13 +581,6 @@ struct tagGLprimbuf {
     int vData[4]; /* +0x40 */
 };
 
-struct tagListNode {
-    tagListNode* pNext; /* +0x0 */
-    unsigned int nIndex; /* +0x4 */
-    int iSize; /* +0x8 */
-    int apData[1]; /* +0xc */
-};
-
 struct tagGsLoadImage {
     anon_0 gifTag; /* +0x0 */
     anon_10 bitbltbuf; /* +0x10 */
@@ -687,25 +591,6 @@ struct tagGsLoadImage {
     long trxregaddr; /* +0x38 */
     anon_15 trxdir; /* +0x40 */
     long trxdiraddr; /* +0x48 */
-};
-
-struct tag_GLtexture_set {
-    float vTexEnvColor[4]; /* +0x0 */
-    unsigned int eTexEnvMode; /* +0x10 */
-    unsigned int nTexGenBits; /* +0x14 */
-    unsigned short nTexGenModeS; /* +0x18 */
-    unsigned short nTexGenModeT; /* +0x1a */
-    unsigned short nTexGenModeR; /* +0x1c */
-    unsigned short nTexGenModeQ; /* +0x1e */
-    float vTexGenCoeffS[4]; /* +0x20 */
-    float vTexGenCoeffT[4]; /* +0x30 */
-    float vTexGenCoeffR[4]; /* +0x40 */
-    float vTexGenCoeffQ[4]; /* +0x50 */
-};
-
-struct tagGLtexindex {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
 };
 
 struct anon_12 {
@@ -728,91 +613,11 @@ struct tagGsSetTex {
     long clampaddr; /* +0x68 */
 };
 
-struct tag_stVU1Parameters {
-    int tagDMA[4]; /* +0x0 */
-    int ivUnpackCode[4]; /* +0x10 */
-    float vAmbient[4]; /* +0x20 */
-    float vScreenScale[4]; /* +0x30 */
-    float vScreenOrg[4]; /* +0x40 */
-    float vColorRange[4]; /* +0x50 */
-    float fAlpha; /* +0x60 */
-    float fShininess; /* +0x64 */
-    unsigned int nColorMatMasks; /* +0x68 */
-    unsigned int bFogging; /* +0x6c */
-    unsigned int eFogMode; /* +0x70 */
-    float fFogDensity; /* +0x74 */
-    float fFogLinearStart; /* +0x78 */
-    float fFogLinearEnd; /* +0x7c */
-    unsigned int bTriangleFan; /* +0x80 */
-    unsigned int uiClippingMask; /* +0x84 */
-    unsigned int uiClippingStep; /* +0x88 */
-    unsigned int bAutoNormalize; /* +0x8c */
-    unsigned int uiNurbsReturnAddr; /* +0x90 */
-    unsigned int ui_TandL_Entrance; /* +0x94 */
-    unsigned int uiNurbsRowCount; /* +0x98 */
-    unsigned int eClippingMode; /* +0x9c */
-};
-
 struct anon_8 {
     float vObjectBS[4]; /* +0x0 */
     unsigned char bFinalCompile; /* +0x10 */
     unsigned int mode; /* +0x14 */
     tagGLprimbuf* pPrimBuf; /* +0x18 */
-};
-
-struct tagGLtexname {
-    unsigned char bAllocated; /* +0x0 */
-    unsigned char bResident; /* +0x1 */
-    float fPrioritize; /* +0x4 */
-    unsigned int eDimension; /* +0x8 */
-    int iTexBlock; /* +0xc */
-    tag_GLtexture* pTex1D; /* +0x10 */
-    tag_GLtexture* pTex2D; /* +0x14 */
-    tag_GLtexture* pTexCube; /* +0x18 */
-};
-
-struct tag_GLlight {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vPosition[4]; /* +0x30 */
-    float vDirection[4]; /* +0x40 */
-    float fSpotExponent; /* +0x50 */
-    float fSpotCutoff; /* +0x54 */
-    float fCosCutoff; /* +0x58 */
-    float fConstantAttenuation; /* +0x5c */
-    float fLinearAttenuation; /* +0x60 */
-    float fQuadraticAttenuation; /* +0x64 */
-} __attribute__((aligned(16)));
-
-struct tag_GLmaterial {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vEmission[4]; /* +0x30 */
-    float fShininess; /* +0x40 */
-    float fAmbientIndex; /* +0x44 */
-    float fDiffuseIndex; /* +0x48 */
-    float fSpecularIndex; /* +0x4c */
-} __attribute__((aligned(16)));
-
-struct tagListNodeSingle {
-    unsigned int nIndex; /* +0x0 */
-    tagListData* pData; /* +0x4 */
-};
-
-struct tagGLlistpool {
-    unsigned int nFreeIndex; /* +0x0 */
-    tagListNodeSingle aSingleIndex[64]; /* +0x4 */
-    tagListNode* pFirstNode; /* +0x204 */
-    tagListNode* pLastNode; /* +0x208 */
-};
-
-struct tagGLArrayInfo {
-    int size; /* +0x0 */
-    unsigned int type; /* +0x4 */
-    int stride; /* +0x8 */
-    int pointer; /* +0xc */
 };
 
 struct tagGLcontext {
@@ -1111,460 +916,6 @@ struct tagGLcontext {
     unsigned char VU1Package[10000]; /* +0x6ca0 */
 };
 
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
-};
-
-struct tagListVertexBuffer {
-    float avData[256][4]; /* +0x0 */
-    unsigned char abCode[256]; /* +0x1000 */
-    unsigned int aeTexUnit[256]; /* +0x1100 */
-    unsigned int nCount; /* +0x1500 */
-};
-
-struct tagPS2glApiTable {
-    void (*pfn_PS2glAccum)(unsigned int, float); /* +0x0 */
-    void (*pfn_PS2glAlphaFunc)(unsigned int, float); /* +0x4 */
-    unsigned char (*pfn_PS2glAreTexturesResident)(int, unsigned int*, unsigned char*); /* +0x8 */
-    void (*pfn_PS2glArrayElement)(int); /* +0xc */
-    void (*pfn_PS2glBegin)(unsigned int); /* +0x10 */
-    void (*pfn_PS2glBindTexture)(unsigned int, unsigned int); /* +0x14 */
-    void (*pfn_PS2glBitmap)(int, int, float, float, float, float, unsigned char*); /* +0x18 */
-    void (*pfn_PS2glBlendFunc)(unsigned int, unsigned int); /* +0x1c */
-    void (*pfn_PS2glCallList)(unsigned int); /* +0x20 */
-    void (*pfn_PS2glCallLists)(int, unsigned int, void*); /* +0x24 */
-    void (*pfn_PS2glClear)(unsigned int); /* +0x28 */
-    void (*pfn_PS2glClearAccum)(float, float, float, float); /* +0x2c */
-    void (*pfn_PS2glClearColor)(float, float, float, float); /* +0x30 */
-    void (*pfn_PS2glClearDepth)(double); /* +0x34 */
-    void (*pfn_PS2glClearIndex)(float); /* +0x38 */
-    void (*pfn_PS2glClearStencil)(int); /* +0x3c */
-    void (*pfn_PS2glClipPlane)(unsigned int, double*); /* +0x40 */
-    void (*pfn_PS2glColor3b)(signed char, signed char, signed char); /* +0x44 */
-    void (*pfn_PS2glColor3bv)(signed char*); /* +0x48 */
-    void (*pfn_PS2glColor3d)(double, double, double); /* +0x4c */
-    void (*pfn_PS2glColor3dv)(double*); /* +0x50 */
-    void (*pfn_PS2glColor3f)(float, float, float); /* +0x54 */
-    void (*pfn_PS2glColor3fv)(float*); /* +0x58 */
-    void (*pfn_PS2glColor3i)(int, int, int); /* +0x5c */
-    void (*pfn_PS2glColor3iv)(int*); /* +0x60 */
-    void (*pfn_PS2glColor3s)(short, short, short); /* +0x64 */
-    void (*pfn_PS2glColor3sv)(short*); /* +0x68 */
-    void (*pfn_PS2glColor3ub)(unsigned char, unsigned char, unsigned char); /* +0x6c */
-    void (*pfn_PS2glColor3ubv)(unsigned char*); /* +0x70 */
-    void (*pfn_PS2glColor3ui)(unsigned int, unsigned int, unsigned int); /* +0x74 */
-    void (*pfn_PS2glColor3uiv)(unsigned int*); /* +0x78 */
-    void (*pfn_PS2glColor3us)(unsigned short, unsigned short, unsigned short); /* +0x7c */
-    void (*pfn_PS2glColor3usv)(unsigned short*); /* +0x80 */
-    void (*pfn_PS2glColor4b)(signed char, signed char, signed char, signed char); /* +0x84 */
-    void (*pfn_PS2glColor4bv)(signed char*); /* +0x88 */
-    void (*pfn_PS2glColor4d)(double, double, double, double); /* +0x8c */
-    void (*pfn_PS2glColor4dv)(double*); /* +0x90 */
-    void (*pfn_PS2glColor4f)(float, float, float, float); /* +0x94 */
-    void (*pfn_PS2glColor4fv)(float*); /* +0x98 */
-    void (*pfn_PS2glColor4i)(int, int, int, int); /* +0x9c */
-    void (*pfn_PS2glColor4iv)(int*); /* +0xa0 */
-    void (*pfn_PS2glColor4s)(short, short, short, short); /* +0xa4 */
-    void (*pfn_PS2glColor4sv)(short*); /* +0xa8 */
-    void (*pfn_PS2glColor4ub)(unsigned char, unsigned char, unsigned char, unsigned char); /* +0xac */
-    void (*pfn_PS2glColor4ubv)(unsigned char*); /* +0xb0 */
-    void (*pfn_PS2glColor4ui)(unsigned int, unsigned int, unsigned int, unsigned int); /* +0xb4 */
-    void (*pfn_PS2glColor4uiv)(unsigned int*); /* +0xb8 */
-    void (*pfn_PS2glColor4us)(unsigned short, unsigned short, unsigned short, unsigned short); /* +0xbc */
-    void (*pfn_PS2glColor4usv)(unsigned short*); /* +0xc0 */
-    void (*pfn_PS2glColorMask)(unsigned char, unsigned char, unsigned char, unsigned char); /* +0xc4 */
-    void (*pfn_PS2glColorMaterial)(unsigned int, unsigned int); /* +0xc8 */
-    void (*pfn_PS2glColorPointer)(int, unsigned int, int, void*); /* +0xcc */
-    void (*pfn_PS2glCopyPixels)(int, int, int, int, unsigned int); /* +0xd0 */
-    void (*pfn_PS2glCopyTexImage1D)(unsigned int, int, unsigned int, int, int, int, int); /* +0xd4 */
-    void (*pfn_PS2glCopyTexImage2D)(unsigned int, int, unsigned int, int, int, int, int, int); /* +0xd8 */
-    void (*pfn_PS2glCopyTexSubImage1D)(unsigned int, int, int, int, int, int); /* +0xdc */
-    void (*pfn_PS2glCopyTexSubImage2D)(unsigned int, int, int, int, int, int, int, int); /* +0xe0 */
-    void (*pfn_PS2glCullFace)(unsigned int); /* +0xe4 */
-    void (*pfn_PS2glDeleteLists)(unsigned int, int); /* +0xe8 */
-    void (*pfn_PS2glDeleteTextures)(int, unsigned int*); /* +0xec */
-    void (*pfn_PS2glDepthFunc)(unsigned int); /* +0xf0 */
-    void (*pfn_PS2glDepthMask)(unsigned char); /* +0xf4 */
-    void (*pfn_PS2glDepthRange)(double, double); /* +0xf8 */
-    void (*pfn_PS2glDisable)(unsigned int); /* +0xfc */
-    void (*pfn_PS2glDisableClientState)(unsigned int); /* +0x100 */
-    void (*pfn_PS2glDrawArrays)(unsigned int, int, int); /* +0x104 */
-    void (*pfn_PS2glDrawBuffer)(unsigned int); /* +0x108 */
-    void (*pfn_PS2glDrawElements)(unsigned int, int, unsigned int, void*); /* +0x10c */
-    void (*pfn_PS2glDrawPixels)(int, int, unsigned int, unsigned int, void*); /* +0x110 */
-    void (*pfn_PS2glEdgeFlag)(unsigned char); /* +0x114 */
-    void (*pfn_PS2glEdgeFlagPointer)(int, void*); /* +0x118 */
-    void (*pfn_PS2glEdgeFlagv)(unsigned char*); /* +0x11c */
-    void (*pfn_PS2glEnable)(unsigned int); /* +0x120 */
-    void (*pfn_PS2glEnableClientState)(unsigned int); /* +0x124 */
-    void (*pfn_PS2glEnd)(void); /* +0x128 */
-    void (*pfn_PS2glEndList)(void); /* +0x12c */
-    void (*pfn_PS2glEvalCoord1d)(double); /* +0x130 */
-    void (*pfn_PS2glEvalCoord1dv)(double*); /* +0x134 */
-    void (*pfn_PS2glEvalCoord1f)(float); /* +0x138 */
-    void (*pfn_PS2glEvalCoord1fv)(float*); /* +0x13c */
-    void (*pfn_PS2glEvalCoord2d)(double, double); /* +0x140 */
-    void (*pfn_PS2glEvalCoord2dv)(double*); /* +0x144 */
-    void (*pfn_PS2glEvalCoord2f)(float, float); /* +0x148 */
-    void (*pfn_PS2glEvalCoord2fv)(float*); /* +0x14c */
-    void (*pfn_PS2glEvalMesh1)(unsigned int, int, int); /* +0x150 */
-    void (*pfn_PS2glEvalMesh2)(unsigned int, int, int, int, int); /* +0x154 */
-    void (*pfn_PS2glEvalPoint1)(int); /* +0x158 */
-    void (*pfn_PS2glEvalPoint2)(int, int); /* +0x15c */
-    void (*pfn_PS2glFeedbackBuffer)(int, unsigned int, float*); /* +0x160 */
-    void (*pfn_PS2glFinish)(void); /* +0x164 */
-    void (*pfn_PS2glFlush)(void); /* +0x168 */
-    void (*pfn_PS2glFogf)(unsigned int, float); /* +0x16c */
-    void (*pfn_PS2glFogfv)(unsigned int, float*); /* +0x170 */
-    void (*pfn_PS2glFogi)(unsigned int, int); /* +0x174 */
-    void (*pfn_PS2glFogiv)(unsigned int, int*); /* +0x178 */
-    void (*pfn_PS2glFrontFace)(unsigned int); /* +0x17c */
-    void (*pfn_PS2glFrustum)(double, double, double, double, double, double); /* +0x180 */
-    unsigned int (*pfn_PS2glGenLists)(int); /* +0x184 */
-    void (*pfn_PS2glGenTextures)(int, unsigned int*); /* +0x188 */
-    void (*pfn_PS2glGetBooleanv)(unsigned int, unsigned char*); /* +0x18c */
-    void (*pfn_PS2glGetClipPlane)(unsigned int, double*); /* +0x190 */
-    void (*pfn_PS2glGetDoublev)(unsigned int, double*); /* +0x194 */
-    unsigned int (*pfn_PS2glGetError)(void); /* +0x198 */
-    void (*pfn_PS2glGetFloatv)(unsigned int, float*); /* +0x19c */
-    void (*pfn_PS2glGetIntegerv)(unsigned int, int*); /* +0x1a0 */
-    void (*pfn_PS2glGetLightfv)(unsigned int, unsigned int, float*); /* +0x1a4 */
-    void (*pfn_PS2glGetLightiv)(unsigned int, unsigned int, int*); /* +0x1a8 */
-    void (*pfn_PS2glGetMapdv)(unsigned int, unsigned int, double*); /* +0x1ac */
-    void (*pfn_PS2glGetMapfv)(unsigned int, unsigned int, float*); /* +0x1b0 */
-    void (*pfn_PS2glGetMapiv)(unsigned int, unsigned int, int*); /* +0x1b4 */
-    void (*pfn_PS2glGetMaterialfv)(unsigned int, unsigned int, float*); /* +0x1b8 */
-    void (*pfn_PS2glGetMaterialiv)(unsigned int, unsigned int, int*); /* +0x1bc */
-    void (*pfn_PS2glGetPixelMapfv)(unsigned int, float*); /* +0x1c0 */
-    void (*pfn_PS2glGetPixelMapuiv)(unsigned int, unsigned int*); /* +0x1c4 */
-    void (*pfn_PS2glGetPixelMapusv)(unsigned int, unsigned short*); /* +0x1c8 */
-    void (*pfn_PS2glGetPointerv)(unsigned int, char**); /* +0x1cc */
-    void (*pfn_PS2glGetPolygonStipple)(unsigned char*); /* +0x1d0 */
-    unsigned char* (*pfn_PS2glGetString)(unsigned int); /* +0x1d4 */
-    void (*pfn_PS2glGetTexEnvfv)(unsigned int, unsigned int, float*); /* +0x1d8 */
-    void (*pfn_PS2glGetTexEnviv)(unsigned int, unsigned int, int*); /* +0x1dc */
-    void (*pfn_PS2glGetTexGendv)(unsigned int, unsigned int, double*); /* +0x1e0 */
-    void (*pfn_PS2glGetTexGenfv)(unsigned int, unsigned int, float*); /* +0x1e4 */
-    void (*pfn_PS2glGetTexGeniv)(unsigned int, unsigned int, int*); /* +0x1e8 */
-    void (*pfn_PS2glGetTexImage)(unsigned int, int, unsigned int, unsigned int, void*); /* +0x1ec */
-    void (*pfn_PS2glGetTexLevelParameterfv)(unsigned int, int, unsigned int, float*); /* +0x1f0 */
-    void (*pfn_PS2glGetTexLevelParameteriv)(unsigned int, int, unsigned int, int*); /* +0x1f4 */
-    void (*pfn_PS2glGetTexParameterfv)(unsigned int, unsigned int, float*); /* +0x1f8 */
-    void (*pfn_PS2glGetTexParameteriv)(unsigned int, unsigned int, int*); /* +0x1fc */
-    void (*pfn_PS2glHint)(unsigned int, unsigned int); /* +0x200 */
-    void (*pfn_PS2glIndexMask)(unsigned int); /* +0x204 */
-    void (*pfn_PS2glIndexPointer)(unsigned int, int, void*); /* +0x208 */
-    void (*pfn_PS2glIndexd)(double); /* +0x20c */
-    void (*pfn_PS2glIndexdv)(double*); /* +0x210 */
-    void (*pfn_PS2glIndexf)(float); /* +0x214 */
-    void (*pfn_PS2glIndexfv)(float*); /* +0x218 */
-    void (*pfn_PS2glIndexi)(int); /* +0x21c */
-    void (*pfn_PS2glIndexiv)(int*); /* +0x220 */
-    void (*pfn_PS2glIndexs)(short); /* +0x224 */
-    void (*pfn_PS2glIndexsv)(short*); /* +0x228 */
-    void (*pfn_PS2glIndexub)(unsigned char); /* +0x22c */
-    void (*pfn_PS2glIndexubv)(unsigned char*); /* +0x230 */
-    void (*pfn_PS2glInitNames)(void); /* +0x234 */
-    void (*pfn_PS2glInterleavedArrays)(unsigned int, int, void*); /* +0x238 */
-    unsigned char (*pfn_PS2glIsEnabled)(unsigned int); /* +0x23c */
-    unsigned char (*pfn_PS2glIsList)(unsigned int); /* +0x240 */
-    unsigned char (*pfn_PS2glIsTexture)(unsigned int); /* +0x244 */
-    void (*pfn_PS2glLightModelf)(unsigned int, float); /* +0x248 */
-    void (*pfn_PS2glLightModelfv)(unsigned int, float*); /* +0x24c */
-    void (*pfn_PS2glLightModeli)(unsigned int, int); /* +0x250 */
-    void (*pfn_PS2glLightModeliv)(unsigned int, int*); /* +0x254 */
-    void (*pfn_PS2glLightf)(unsigned int, unsigned int, float); /* +0x258 */
-    void (*pfn_PS2glLightfv)(unsigned int, unsigned int, float*); /* +0x25c */
-    void (*pfn_PS2glLighti)(unsigned int, unsigned int, int); /* +0x260 */
-    void (*pfn_PS2glLightiv)(unsigned int, unsigned int, int*); /* +0x264 */
-    void (*pfn_PS2glLineStipple)(int, unsigned short); /* +0x268 */
-    void (*pfn_PS2glLineWidth)(float); /* +0x26c */
-    void (*pfn_PS2glListBase)(unsigned int); /* +0x270 */
-    void (*pfn_PS2glLoadIdentity)(void); /* +0x274 */
-    void (*pfn_PS2glLoadMatrixd)(double*); /* +0x278 */
-    void (*pfn_PS2glLoadMatrixf)(float*); /* +0x27c */
-    void (*pfn_PS2glLoadName)(unsigned int); /* +0x280 */
-    void (*pfn_PS2glLogicOp)(unsigned int); /* +0x284 */
-    void (*pfn_PS2glMap1d)(unsigned int, double, double, int, int, double*); /* +0x288 */
-    void (*pfn_PS2glMap1f)(unsigned int, float, float, int, int, float*); /* +0x28c */
-    void (*pfn_PS2glMap2d)(unsigned int, double, double, int, int, double, double, int, int, double*); /* +0x290 */
-    void (*pfn_PS2glMap2f)(unsigned int, float, float, int, int, float, float, int, int, float*); /* +0x294 */
-    void (*pfn_PS2glMapGrid1d)(int, double, double); /* +0x298 */
-    void (*pfn_PS2glMapGrid1f)(int, float, float); /* +0x29c */
-    void (*pfn_PS2glMapGrid2d)(int, double, double, int, double, double); /* +0x2a0 */
-    void (*pfn_PS2glMapGrid2f)(int, float, float, int, float, float); /* +0x2a4 */
-    void (*pfn_PS2glMaterialf)(unsigned int, unsigned int, float); /* +0x2a8 */
-    void (*pfn_PS2glMaterialfv)(unsigned int, unsigned int, float*); /* +0x2ac */
-    void (*pfn_PS2glMateriali)(unsigned int, unsigned int, int); /* +0x2b0 */
-    void (*pfn_PS2glMaterialiv)(unsigned int, unsigned int, int*); /* +0x2b4 */
-    void (*pfn_PS2glMatrixMode)(unsigned int); /* +0x2b8 */
-    void (*pfn_PS2glMultMatrixd)(double*); /* +0x2bc */
-    void (*pfn_PS2glMultMatrixf)(float*); /* +0x2c0 */
-    void (*pfn_PS2glNewList)(unsigned int, unsigned int); /* +0x2c4 */
-    void (*pfn_PS2glNormal3b)(signed char, signed char, signed char); /* +0x2c8 */
-    void (*pfn_PS2glNormal3bv)(signed char*); /* +0x2cc */
-    void (*pfn_PS2glNormal3d)(double, double, double); /* +0x2d0 */
-    void (*pfn_PS2glNormal3dv)(double*); /* +0x2d4 */
-    void (*pfn_PS2glNormal3f)(float, float, float); /* +0x2d8 */
-    void (*pfn_PS2glNormal3fv)(float*); /* +0x2dc */
-    void (*pfn_PS2glNormal3i)(int, int, int); /* +0x2e0 */
-    void (*pfn_PS2glNormal3iv)(int*); /* +0x2e4 */
-    void (*pfn_PS2glNormal3s)(short, short, short); /* +0x2e8 */
-    void (*pfn_PS2glNormal3sv)(short*); /* +0x2ec */
-    void (*pfn_PS2glNormalPointer)(unsigned int, int, void*); /* +0x2f0 */
-    void (*pfn_PS2glOrtho)(float, float, float, float, float, float); /* +0x2f4 */
-    void (*pfn_PS2glPassThrough)(float); /* +0x2f8 */
-    void (*pfn_PS2glPixelMapfv)(unsigned int, int, float*); /* +0x2fc */
-    void (*pfn_PS2glPixelMapuiv)(unsigned int, int, unsigned int*); /* +0x300 */
-    void (*pfn_PS2glPixelMapusv)(unsigned int, int, unsigned short*); /* +0x304 */
-    void (*pfn_PS2glPixelStoref)(unsigned int, float); /* +0x308 */
-    void (*pfn_PS2glPixelStorei)(unsigned int, int); /* +0x30c */
-    void (*pfn_PS2glPixelTransferf)(unsigned int, float); /* +0x310 */
-    void (*pfn_PS2glPixelTransferi)(unsigned int, int); /* +0x314 */
-    void (*pfn_PS2glPixelZoom)(float, float); /* +0x318 */
-    void (*pfn_PS2glPointSize)(float); /* +0x31c */
-    void (*pfn_PS2glPolygonMode)(unsigned int, unsigned int); /* +0x320 */
-    void (*pfn_PS2glPolygonOffset)(float, float); /* +0x324 */
-    void (*pfn_PS2glPolygonStipple)(unsigned char*); /* +0x328 */
-    void (*pfn_PS2glPopAttrib)(void); /* +0x32c */
-    void (*pfn_PS2glPopClientAttrib)(void); /* +0x330 */
-    void (*pfn_PS2glPopMatrix)(void); /* +0x334 */
-    void (*pfn_PS2glPopName)(void); /* +0x338 */
-    void (*pfn_PS2glPrioritizeTextures)(int, unsigned int*, float*); /* +0x33c */
-    void (*pfn_PS2glPushAttrib)(unsigned int); /* +0x340 */
-    void (*pfn_PS2glPushClientAttrib)(unsigned int); /* +0x344 */
-    void (*pfn_PS2glPushMatrix)(void); /* +0x348 */
-    void (*pfn_PS2glPushName)(unsigned int); /* +0x34c */
-    void (*pfn_PS2glRasterPos2d)(double, double); /* +0x350 */
-    void (*pfn_PS2glRasterPos2dv)(double*); /* +0x354 */
-    void (*pfn_PS2glRasterPos2f)(float, float); /* +0x358 */
-    void (*pfn_PS2glRasterPos2fv)(float*); /* +0x35c */
-    void (*pfn_PS2glRasterPos2i)(int, int); /* +0x360 */
-    void (*pfn_PS2glRasterPos2iv)(int*); /* +0x364 */
-    void (*pfn_PS2glRasterPos2s)(short, short); /* +0x368 */
-    void (*pfn_PS2glRasterPos2sv)(short*); /* +0x36c */
-    void (*pfn_PS2glRasterPos3d)(double, double, double); /* +0x370 */
-    void (*pfn_PS2glRasterPos3dv)(double*); /* +0x374 */
-    void (*pfn_PS2glRasterPos3f)(float, float, float); /* +0x378 */
-    void (*pfn_PS2glRasterPos3fv)(float*); /* +0x37c */
-    void (*pfn_PS2glRasterPos3i)(int, int, int); /* +0x380 */
-    void (*pfn_PS2glRasterPos3iv)(int*); /* +0x384 */
-    void (*pfn_PS2glRasterPos3s)(short, short, short); /* +0x388 */
-    void (*pfn_PS2glRasterPos3sv)(short*); /* +0x38c */
-    void (*pfn_PS2glRasterPos4d)(double, double, double, double); /* +0x390 */
-    void (*pfn_PS2glRasterPos4dv)(double*); /* +0x394 */
-    void (*pfn_PS2glRasterPos4f)(float, float, float, float); /* +0x398 */
-    void (*pfn_PS2glRasterPos4fv)(float*); /* +0x39c */
-    void (*pfn_PS2glRasterPos4i)(int, int, int, int); /* +0x3a0 */
-    void (*pfn_PS2glRasterPos4iv)(int*); /* +0x3a4 */
-    void (*pfn_PS2glRasterPos4s)(short, short, short, short); /* +0x3a8 */
-    void (*pfn_PS2glRasterPos4sv)(short*); /* +0x3ac */
-    void (*pfn_PS2glReadBuffer)(unsigned int); /* +0x3b0 */
-    void (*pfn_PS2glReadPixels)(int, int, int, int, unsigned int, unsigned int, void*); /* +0x3b4 */
-    void (*pfn_PS2glRectd)(double, double, double, double); /* +0x3b8 */
-    void (*pfn_PS2glRectdv)(double*, double*); /* +0x3bc */
-    void (*pfn_PS2glRectf)(float, float, float, float); /* +0x3c0 */
-    void (*pfn_PS2glRectfv)(float*, float*); /* +0x3c4 */
-    void (*pfn_PS2glRecti)(int, int, int, int); /* +0x3c8 */
-    void (*pfn_PS2glRectiv)(int*, int*); /* +0x3cc */
-    void (*pfn_PS2glRects)(short, short, short, short); /* +0x3d0 */
-    void (*pfn_PS2glRectsv)(short*, short*); /* +0x3d4 */
-    int (*pfn_PS2glRenderMode)(unsigned int); /* +0x3d8 */
-    void (*pfn_PS2glRotated)(double, double, double, double); /* +0x3dc */
-    void (*pfn_PS2glRotatef)(float, float, float, float); /* +0x3e0 */
-    void (*pfn_PS2glScaled)(double, double, double); /* +0x3e4 */
-    void (*pfn_PS2glScalef)(float, float, float); /* +0x3e8 */
-    void (*pfn_PS2glScissor)(int, int, int, int); /* +0x3ec */
-    void (*pfn_PS2glSelectBuffer)(int, unsigned int*); /* +0x3f0 */
-    void (*pfn_PS2glShadeModel)(unsigned int); /* +0x3f4 */
-    void (*pfn_PS2glStencilFunc)(unsigned int, int, unsigned int); /* +0x3f8 */
-    void (*pfn_PS2glStencilMask)(unsigned int); /* +0x3fc */
-    void (*pfn_PS2glStencilOp)(unsigned int, unsigned int, unsigned int); /* +0x400 */
-    void (*pfn_PS2glTexCoord1d)(double); /* +0x404 */
-    void (*pfn_PS2glTexCoord1dv)(double*); /* +0x408 */
-    void (*pfn_PS2glTexCoord1f)(float); /* +0x40c */
-    void (*pfn_PS2glTexCoord1fv)(float*); /* +0x410 */
-    void (*pfn_PS2glTexCoord1i)(int); /* +0x414 */
-    void (*pfn_PS2glTexCoord1iv)(int*); /* +0x418 */
-    void (*pfn_PS2glTexCoord1s)(short); /* +0x41c */
-    void (*pfn_PS2glTexCoord1sv)(short*); /* +0x420 */
-    void (*pfn_PS2glTexCoord2d)(double, double); /* +0x424 */
-    void (*pfn_PS2glTexCoord2dv)(double*); /* +0x428 */
-    void (*pfn_PS2glTexCoord2f)(float, float); /* +0x42c */
-    void (*pfn_PS2glTexCoord2fv)(float*); /* +0x430 */
-    void (*pfn_PS2glTexCoord2i)(int, int); /* +0x434 */
-    void (*pfn_PS2glTexCoord2iv)(int*); /* +0x438 */
-    void (*pfn_PS2glTexCoord2s)(short, short); /* +0x43c */
-    void (*pfn_PS2glTexCoord2sv)(short*); /* +0x440 */
-    void (*pfn_PS2glTexCoord3d)(double, double, double); /* +0x444 */
-    void (*pfn_PS2glTexCoord3dv)(double*); /* +0x448 */
-    void (*pfn_PS2glTexCoord3f)(float, float, float); /* +0x44c */
-    void (*pfn_PS2glTexCoord3fv)(float*); /* +0x450 */
-    void (*pfn_PS2glTexCoord3i)(int, int, int); /* +0x454 */
-    void (*pfn_PS2glTexCoord3iv)(int*); /* +0x458 */
-    void (*pfn_PS2glTexCoord3s)(short, short, short); /* +0x45c */
-    void (*pfn_PS2glTexCoord3sv)(short*); /* +0x460 */
-    void (*pfn_PS2glTexCoord4d)(double, double, double, double); /* +0x464 */
-    void (*pfn_PS2glTexCoord4dv)(double*); /* +0x468 */
-    void (*pfn_PS2glTexCoord4f)(float, float, float, float); /* +0x46c */
-    void (*pfn_PS2glTexCoord4fv)(float*); /* +0x470 */
-    void (*pfn_PS2glTexCoord4i)(int, int, int, int); /* +0x474 */
-    void (*pfn_PS2glTexCoord4iv)(int*); /* +0x478 */
-    void (*pfn_PS2glTexCoord4s)(short, short, short, short); /* +0x47c */
-    void (*pfn_PS2glTexCoord4sv)(short*); /* +0x480 */
-    void (*pfn_PS2glTexCoordPointer)(int, unsigned int, int, void*); /* +0x484 */
-    void (*pfn_PS2glTexEnvf)(unsigned int, unsigned int, float); /* +0x488 */
-    void (*pfn_PS2glTexEnvfv)(unsigned int, unsigned int, float*); /* +0x48c */
-    void (*pfn_PS2glTexEnvi)(unsigned int, unsigned int, int); /* +0x490 */
-    void (*pfn_PS2glTexEnviv)(unsigned int, unsigned int, int*); /* +0x494 */
-    void (*pfn_PS2glTexGend)(unsigned int, unsigned int, double); /* +0x498 */
-    void (*pfn_PS2glTexGendv)(unsigned int, unsigned int, double*); /* +0x49c */
-    void (*pfn_PS2glTexGenf)(unsigned int, unsigned int, float); /* +0x4a0 */
-    void (*pfn_PS2glTexGenfv)(unsigned int, unsigned int, float*); /* +0x4a4 */
-    void (*pfn_PS2glTexGeni)(unsigned int, unsigned int, int); /* +0x4a8 */
-    void (*pfn_PS2glTexGeniv)(unsigned int, unsigned int, int*); /* +0x4ac */
-    void (*pfn_PS2glTexImage1D)(unsigned int, int, int, int, int, unsigned int, unsigned int, void*); /* +0x4b0 */
-    void (*pfn_PS2glTexImage2D)(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*); /* +0x4b4 */
-    void (*pfn_PS2glTexParameterf)(unsigned int, unsigned int, float); /* +0x4b8 */
-    void (*pfn_PS2glTexParameterfv)(unsigned int, unsigned int, float*); /* +0x4bc */
-    void (*pfn_PS2glTexParameteri)(unsigned int, unsigned int, int); /* +0x4c0 */
-    void (*pfn_PS2glTexParameteriv)(unsigned int, unsigned int, int*); /* +0x4c4 */
-    void (*pfn_PS2glTexSubImage1D)(unsigned int, int, int, int, unsigned int, unsigned int, void*); /* +0x4c8 */
-    void (*pfn_PS2glTexSubImage2D)(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*); /* +0x4cc */
-    void (*pfn_PS2glTranslated)(double, double, double); /* +0x4d0 */
-    void (*pfn_PS2glTranslatef)(float, float, float); /* +0x4d4 */
-    void (*pfn_PS2glVertex2d)(double, double); /* +0x4d8 */
-    void (*pfn_PS2glVertex2dv)(double*); /* +0x4dc */
-    void (*pfn_PS2glVertex2f)(float, float); /* +0x4e0 */
-    void (*pfn_PS2glVertex2fv)(float*); /* +0x4e4 */
-    void (*pfn_PS2glVertex2i)(int, int); /* +0x4e8 */
-    void (*pfn_PS2glVertex2iv)(int*); /* +0x4ec */
-    void (*pfn_PS2glVertex2s)(short, short); /* +0x4f0 */
-    void (*pfn_PS2glVertex2sv)(short*); /* +0x4f4 */
-    void (*pfn_PS2glVertex3d)(double, double, double); /* +0x4f8 */
-    void (*pfn_PS2glVertex3dv)(double*); /* +0x4fc */
-    void (*pfn_PS2glVertex3f)(float, float, float); /* +0x500 */
-    void (*pfn_PS2glVertex3fv)(float*); /* +0x504 */
-    void (*pfn_PS2glVertex3i)(int, int, int); /* +0x508 */
-    void (*pfn_PS2glVertex3iv)(int*); /* +0x50c */
-    void (*pfn_PS2glVertex3s)(short, short, short); /* +0x510 */
-    void (*pfn_PS2glVertex3sv)(short*); /* +0x514 */
-    void (*pfn_PS2glVertex4d)(double, double, double, double); /* +0x518 */
-    void (*pfn_PS2glVertex4dv)(double*); /* +0x51c */
-    void (*pfn_PS2glVertex4f)(float, float, float, float); /* +0x520 */
-    void (*pfn_PS2glVertex4fv)(float*); /* +0x524 */
-    void (*pfn_PS2glVertex4i)(int, int, int, int); /* +0x528 */
-    void (*pfn_PS2glVertex4iv)(int*); /* +0x52c */
-    void (*pfn_PS2glVertex4s)(short, short, short, short); /* +0x530 */
-    void (*pfn_PS2glVertex4sv)(short*); /* +0x534 */
-    void (*pfn_PS2glVertexPointer)(int, unsigned int, int, void*); /* +0x538 */
-    void (*pfn_PS2glViewport)(int, int, int, int); /* +0x53c */
-    void (*pfn_PS2glColorTableEXT)(unsigned int, unsigned int, int, unsigned int, unsigned int, void*); /* +0x540 */
-    void (*pfn_PS2glColorSubTableEXT)(unsigned int, int, int, unsigned int, unsigned int, void*); /* +0x544 */
-    void (*pfn_PS2glGetColorTableEXT)(unsigned int, unsigned int, unsigned int, void*); /* +0x548 */
-    void (*pfn_PS2glGetColorTableParameterivEXT)(unsigned int, unsigned int, int*); /* +0x54c */
-    void (*pfn_PS2glGetColorTableParameterfvEXT)(unsigned int, unsigned int, float*); /* +0x550 */
-    void (*pfn_PS2glSetGsRegister)(int, unsigned long, unsigned long); /* +0x554 */
-    void (*pfn_PS2glGetGsRegister)(int, unsigned long*); /* +0x558 */
-    void (*pfn_PS2glActiveTextureARB)(unsigned int); /* +0x55c */
-    void (*pfn_PS2glClientActiveTextureARB)(unsigned int); /* +0x560 */
-    void (*pfn_PS2glMultiTexCoord1dARB)(unsigned int, double); /* +0x564 */
-    void (*pfn_PS2glMultiTexCoord1dvARB)(unsigned int, double*); /* +0x568 */
-    void (*pfn_PS2glMultiTexCoord1fARB)(unsigned int, float); /* +0x56c */
-    void (*pfn_PS2glMultiTexCoord1fvARB)(unsigned int, float*); /* +0x570 */
-    void (*pfn_PS2glMultiTexCoord1iARB)(unsigned int, int); /* +0x574 */
-    void (*pfn_PS2glMultiTexCoord1ivARB)(unsigned int, int*); /* +0x578 */
-    void (*pfn_PS2glMultiTexCoord1sARB)(unsigned int, short); /* +0x57c */
-    void (*pfn_PS2glMultiTexCoord1svARB)(unsigned int, short*); /* +0x580 */
-    void (*pfn_PS2glMultiTexCoord2dARB)(unsigned int, double, double); /* +0x584 */
-    void (*pfn_PS2glMultiTexCoord2dvARB)(unsigned int, double*); /* +0x588 */
-    void (*pfn_PS2glMultiTexCoord2fARB)(unsigned int, float, float); /* +0x58c */
-    void (*pfn_PS2glMultiTexCoord2fvARB)(unsigned int, float*); /* +0x590 */
-    void (*pfn_PS2glMultiTexCoord2iARB)(unsigned int, int, int); /* +0x594 */
-    void (*pfn_PS2glMultiTexCoord2ivARB)(unsigned int, int*); /* +0x598 */
-    void (*pfn_PS2glMultiTexCoord2sARB)(unsigned int, short, short); /* +0x59c */
-    void (*pfn_PS2glMultiTexCoord2svARB)(unsigned int, short*); /* +0x5a0 */
-    void (*pfn_PS2glMultiTexCoord3dARB)(unsigned int, double, double, double); /* +0x5a4 */
-    void (*pfn_PS2glMultiTexCoord3dvARB)(unsigned int, double*); /* +0x5a8 */
-    void (*pfn_PS2glMultiTexCoord3fARB)(unsigned int, float, float, float); /* +0x5ac */
-    void (*pfn_PS2glMultiTexCoord3fvARB)(unsigned int, float*); /* +0x5b0 */
-    void (*pfn_PS2glMultiTexCoord3iARB)(unsigned int, int, int, int); /* +0x5b4 */
-    void (*pfn_PS2glMultiTexCoord3ivARB)(unsigned int, int*); /* +0x5b8 */
-    void (*pfn_PS2glMultiTexCoord3sARB)(unsigned int, short, short, short); /* +0x5bc */
-    void (*pfn_PS2glMultiTexCoord3svARB)(unsigned int, short*); /* +0x5c0 */
-    void (*pfn_PS2glMultiTexCoord4dARB)(unsigned int, double, double, double, double); /* +0x5c4 */
-    void (*pfn_PS2glMultiTexCoord4dvARB)(unsigned int, double*); /* +0x5c8 */
-    void (*pfn_PS2glMultiTexCoord4fARB)(unsigned int, float, float, float, float); /* +0x5cc */
-    void (*pfn_PS2glMultiTexCoord4fvARB)(unsigned int, float*); /* +0x5d0 */
-    void (*pfn_PS2glMultiTexCoord4iARB)(unsigned int, int, int, int, int); /* +0x5d4 */
-    void (*pfn_PS2glMultiTexCoord4ivARB)(unsigned int, int*); /* +0x5d8 */
-    void (*pfn_PS2glMultiTexCoord4sARB)(unsigned int, short, short, short, short); /* +0x5dc */
-    void (*pfn_PS2glMultiTexCoord4svARB)(unsigned int, short*); /* +0x5e0 */
-    void (*pfn_PS2glMultiColor3bARB)(unsigned int, signed char, signed char, signed char); /* +0x5e4 */
-    void (*pfn_PS2glMultiColor3bvARB)(unsigned int, signed char*); /* +0x5e8 */
-    void (*pfn_PS2glMultiColor3dARB)(unsigned int, double, double, double); /* +0x5ec */
-    void (*pfn_PS2glMultiColor3dvARB)(unsigned int, double*); /* +0x5f0 */
-    void (*pfn_PS2glMultiColor3fARB)(unsigned int, float, float, float); /* +0x5f4 */
-    void (*pfn_PS2glMultiColor3fvARB)(unsigned int, float*); /* +0x5f8 */
-    void (*pfn_PS2glMultiColor3iARB)(unsigned int, int, int, int); /* +0x5fc */
-    void (*pfn_PS2glMultiColor3ivARB)(unsigned int, int*); /* +0x600 */
-    void (*pfn_PS2glMultiColor3sARB)(unsigned int, short, short, short); /* +0x604 */
-    void (*pfn_PS2glMultiColor3svARB)(unsigned int, short*); /* +0x608 */
-    void (*pfn_PS2glMultiColor3ubARB)(unsigned int, unsigned char, unsigned char, unsigned char); /* +0x60c */
-    void (*pfn_PS2glMultiColor3ubvARB)(unsigned int, unsigned char*); /* +0x610 */
-    void (*pfn_PS2glMultiColor3uiARB)(unsigned int, unsigned int, unsigned int, unsigned int); /* +0x614 */
-    void (*pfn_PS2glMultiColor3uivARB)(unsigned int, unsigned int*); /* +0x618 */
-    void (*pfn_PS2glMultiColor3usARB)(unsigned int, unsigned short, unsigned short, unsigned short); /* +0x61c */
-    void (*pfn_PS2glMultiColor3usvARB)(unsigned int, unsigned short*); /* +0x620 */
-    void (*pfn_PS2glMultiColor4bARB)(unsigned int, signed char, signed char, signed char, signed char); /* +0x624 */
-    void (*pfn_PS2glMultiColor4bvARB)(unsigned int, signed char*); /* +0x628 */
-    void (*pfn_PS2glMultiColor4dARB)(unsigned int, double, double, double, double); /* +0x62c */
-    void (*pfn_PS2glMultiColor4dvARB)(unsigned int, double*); /* +0x630 */
-    void (*pfn_PS2glMultiColor4fARB)(unsigned int, float, float, float, float); /* +0x634 */
-    void (*pfn_PS2glMultiColor4fvARB)(unsigned int, float*); /* +0x638 */
-    void (*pfn_PS2glMultiColor4iARB)(unsigned int, int, int, int, int); /* +0x63c */
-    void (*pfn_PS2glMultiColor4ivARB)(unsigned int, int*); /* +0x640 */
-    void (*pfn_PS2glMultiColor4sARB)(unsigned int, short, short, short, short); /* +0x644 */
-    void (*pfn_PS2glMultiColor4svARB)(unsigned int, short*); /* +0x648 */
-    void (*pfn_PS2glMultiColor4ubARB)(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char); /* +0x64c */
-    void (*pfn_PS2glMultiColor4ubvARB)(unsigned int, unsigned char*); /* +0x650 */
-    void (*pfn_PS2glMultiColor4uiARB)(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int); /* +0x654 */
-    void (*pfn_PS2glMultiColor4uivARB)(unsigned int, unsigned int*); /* +0x658 */
-    void (*pfn_PS2glMultiColor4usARB)(unsigned int, unsigned short, unsigned short, unsigned short, unsigned short); /* +0x65c */
-    void (*pfn_PS2glMultiColor4usvARB)(unsigned int, unsigned short*); /* +0x660 */
-    void (*pfn_PS2glMultiColorMaskARB)(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char); /* +0x664 */
-    void (*pfn_PS2glMultiColorMaterialARB)(unsigned int, unsigned int, unsigned int); /* +0x668 */
-    void (*pfn_PS2glMultiColorPointerARB)(unsigned int, int, unsigned int, int, void*); /* +0x66c */
-};
-
-struct tag_stMultiTextureParameters {
-    int ivUnpackCode[4]; /* +0x0 */
-    float fTexture1UOffset; /* +0x10 */
-    float fTexture1VOffset; /* +0x14 */
-    unsigned int bTexture1Enable; /* +0x18 */
-    unsigned int bReserve; /* +0x1c */
-    float fTexture0UOffset; /* +0x20 */
-    float fTexture0VOffset; /* +0x24 */
-    unsigned int uiPRMODE1; /* +0x28 */
-    unsigned int uiReserve1; /* +0x2c */
-    int ivReserve1[4]; /* +0x30 */
-    int ivReserve2[4]; /* +0x40 */
-    int ivReserve3[4]; /* +0x50 */
-    int ivReserve4[4]; /* +0x60 */
-};
-
 struct anon_26 {
     float vObjectBS[4]; /* +0x0 */
     unsigned int mode; /* +0x10 */
@@ -1581,34 +932,9 @@ struct anon_29 {
     int indices; /* +0xc */
 };
 
-struct tag_stVU1MatriceTinSDL {
-    int ivUnpackCode[4]; /* +0x0 */
-    float mLocalWorld[4][4]; /* +0x10 */
-    float mNormal[4][4]; /* +0x50 */
-};
-
-struct tag_stVU1MatriceT {
-    int ivUnpackCode[4]; /* +0x0 */
-    float mClipping[4][4]; /* +0x10 */
-    float mNormal[4][4]; /* +0x50 */
-    float mClippingScreen[4][4]; /* +0x90 */
-    int ivUnpackCode2[4]; /* +0xd0 */
-    float mLocalScreen[4][4]; /* +0xe0 */
-    float mModelView[4][4]; /* +0x120 */
-    int ivUnpackCode3[4]; /* +0x160 */
-    float mGuardBandClipping[4][4]; /* +0x170 */
-    float mGuardBandClippingScreen[4][4]; /* +0x1b0 */
-};
-
-struct tagstVIFCode {
-    unsigned short IMMEDIATE; /* +0x0 */
-    unsigned char NUM; /* +0x2 */
-    unsigned char CMD; /* +0x3 */
-};
-
 float g_fBSMultiplicator;
-int MY_UNPACKR[4];
-int MY_MSCNT[4];
+int MY_UNPACKR[4] = { 0, 0, 0, 0x6CC78000 };
+int MY_MSCNT[4] = { 0x17000000, 0, 0, 0 };
 unsigned int PS2GL_g_DontReallocSDLs;
 int PS2GL_SDL_DataBufferToUse;
 tagGLcontext g_PS2glContext;
@@ -1617,12 +943,1607 @@ tagGScontext g_gsContext;
    function pointer; the debug record typed it as int. */
 void* (*PS2glAllocator)(int);
 int g_pPS2glApiTable;
-tagPS2glApiTable g_PS2glApiTableImp;
+/* PS2GL entry points dispatched through the API tables below. */
+void impPS2glAccum(unsigned int, float);
+void impPS2glAlphaFunc(unsigned int, float);
+unsigned char impPS2glAreTexturesResident(int, unsigned int*, unsigned char*);
+void impPS2glArrayElement(int);
+void impPS2glBegin(unsigned int);
+void impPS2glBindTexture(unsigned int, unsigned int);
+void impPS2glBitmap(int, int, float, float, float, float, unsigned char*);
+void impPS2glBlendFunc(unsigned int, unsigned int);
+void impPS2glCallList(unsigned int);
+void impPS2glCallLists(int, unsigned int, void*);
+void impPS2glClear(unsigned int);
+void impPS2glClearAccum(float, float, float, float);
+void impPS2glClearColor(float, float, float, float);
+void impPS2glClearDepth(double);
+void impPS2glClearIndex(float);
+void impPS2glClearStencil(int);
+void impPS2glClipPlane(unsigned int, double*);
+void impPS2glColor3b(signed char, signed char, signed char);
+void impPS2glColor3bv(signed char*);
+void impPS2glColor3d(double, double, double);
+void impPS2glColor3dv(double*);
+void impPS2glColor3f(float, float, float);
+void impPS2glColor3fv(float*);
+void impPS2glColor3i(int, int, int);
+void impPS2glColor3iv(int*);
+void impPS2glColor3s(short, short, short);
+void impPS2glColor3sv(short*);
+void impPS2glColor3ub(unsigned char, unsigned char, unsigned char);
+void impPS2glColor3ubv(unsigned char*);
+void impPS2glColor3ui(unsigned int, unsigned int, unsigned int);
+void impPS2glColor3uiv(unsigned int*);
+void impPS2glColor3us(unsigned short, unsigned short, unsigned short);
+void impPS2glColor3usv(unsigned short*);
+void impPS2glColor4b(signed char, signed char, signed char, signed char);
+void impPS2glColor4bv(signed char*);
+void impPS2glColor4d(double, double, double, double);
+void impPS2glColor4dv(double*);
+void impPS2glColor4f(float, float, float, float);
+void impPS2glColor4fv(float*);
+void impPS2glColor4i(int, int, int, int);
+void impPS2glColor4iv(int*);
+void impPS2glColor4s(short, short, short, short);
+void impPS2glColor4sv(short*);
+void impPS2glColor4ub(unsigned char, unsigned char, unsigned char, unsigned char);
+void impPS2glColor4ubv(unsigned char*);
+void impPS2glColor4ui(unsigned int, unsigned int, unsigned int, unsigned int);
+void impPS2glColor4uiv(unsigned int*);
+void impPS2glColor4us(unsigned short, unsigned short, unsigned short, unsigned short);
+void impPS2glColor4usv(unsigned short*);
+void impPS2glColorMask(unsigned char, unsigned char, unsigned char, unsigned char);
+void impPS2glColorMaterial(unsigned int, unsigned int);
+void impPS2glColorPointer(int, unsigned int, int, void*);
+void impPS2glCopyPixels(int, int, int, int, unsigned int);
+void impPS2glCopyTexImage1D(unsigned int, int, unsigned int, int, int, int, int);
+void impPS2glCopyTexImage2D(unsigned int, int, unsigned int, int, int, int, int, int);
+void impPS2glCopyTexSubImage1D(unsigned int, int, int, int, int, int);
+void impPS2glCopyTexSubImage2D(unsigned int, int, int, int, int, int, int, int);
+void impPS2glCullFace(unsigned int);
+void impPS2glDeleteLists(unsigned int, int);
+void impPS2glDeleteTextures(int, unsigned int*);
+void impPS2glDepthFunc(unsigned int);
+void impPS2glDepthMask(unsigned char);
+void impPS2glDepthRange(double, double);
+void impPS2glDisable(unsigned int);
+void impPS2glDisableClientState(unsigned int);
+void impPS2glDrawArrays(unsigned int, int, int);
+void impPS2glDrawBuffer(unsigned int);
+void impPS2glDrawElements(unsigned int, int, unsigned int, void*);
+void impPS2glDrawPixels(int, int, unsigned int, unsigned int, void*);
+void impPS2glEdgeFlag(unsigned char);
+void impPS2glEdgeFlagPointer(int, void*);
+void impPS2glEdgeFlagv(unsigned char*);
+void impPS2glEnable(unsigned int);
+void impPS2glEnableClientState(unsigned int);
+void impPS2glEnd(void);
+void impPS2glEndList(void);
+void impPS2glEvalCoord1d(double);
+void impPS2glEvalCoord1dv(double*);
+void impPS2glEvalCoord1f(float);
+void impPS2glEvalCoord1fv(float*);
+void impPS2glEvalCoord2d(double, double);
+void impPS2glEvalCoord2dv(double*);
+void impPS2glEvalCoord2f(float, float);
+void impPS2glEvalCoord2fv(float*);
+void impPS2glEvalMesh1(unsigned int, int, int);
+void impPS2glEvalMesh2(unsigned int, int, int, int, int);
+void impPS2glEvalPoint1(int);
+void impPS2glEvalPoint2(int, int);
+void impPS2glFeedbackBuffer(int, unsigned int, float*);
+void impPS2glFinish(void);
+void impPS2glFlush(void);
+void impPS2glFogf(unsigned int, float);
+void impPS2glFogfv(unsigned int, float*);
+void impPS2glFogi(unsigned int, int);
+void impPS2glFogiv(unsigned int, int*);
+void impPS2glFrontFace(unsigned int);
+void impPS2glFrustum(double, double, double, double, double, double);
+unsigned int impPS2glGenLists(int);
+void impPS2glGenTextures(int, unsigned int*);
+void impPS2glGetBooleanv(unsigned int, unsigned char*);
+void impPS2glGetClipPlane(unsigned int, double*);
+void impPS2glGetDoublev(unsigned int, double*);
+unsigned int impPS2glGetError(void);
+void impPS2glGetFloatv(unsigned int, float*);
+void impPS2glGetIntegerv(unsigned int, int*);
+void impPS2glGetLightfv(unsigned int, unsigned int, float*);
+void impPS2glGetLightiv(unsigned int, unsigned int, int*);
+void impPS2glGetMapdv(unsigned int, unsigned int, double*);
+void impPS2glGetMapfv(unsigned int, unsigned int, float*);
+void impPS2glGetMapiv(unsigned int, unsigned int, int*);
+void impPS2glGetMaterialfv(unsigned int, unsigned int, float*);
+void impPS2glGetMaterialiv(unsigned int, unsigned int, int*);
+void impPS2glGetPixelMapfv(unsigned int, float*);
+void impPS2glGetPixelMapuiv(unsigned int, unsigned int*);
+void impPS2glGetPixelMapusv(unsigned int, unsigned short*);
+void impPS2glGetPointerv(unsigned int, char**);
+void impPS2glGetPolygonStipple(unsigned char*);
+unsigned char* impPS2glGetString(unsigned int);
+void impPS2glGetTexEnvfv(unsigned int, unsigned int, float*);
+void impPS2glGetTexEnviv(unsigned int, unsigned int, int*);
+void impPS2glGetTexGendv(unsigned int, unsigned int, double*);
+void impPS2glGetTexGenfv(unsigned int, unsigned int, float*);
+void impPS2glGetTexGeniv(unsigned int, unsigned int, int*);
+void impPS2glGetTexImage(unsigned int, int, unsigned int, unsigned int, void*);
+void impPS2glGetTexLevelParameterfv(unsigned int, int, unsigned int, float*);
+void impPS2glGetTexLevelParameteriv(unsigned int, int, unsigned int, int*);
+void impPS2glGetTexParameterfv(unsigned int, unsigned int, float*);
+void impPS2glGetTexParameteriv(unsigned int, unsigned int, int*);
+void impPS2glHint(unsigned int, unsigned int);
+void impPS2glIndexMask(unsigned int);
+void impPS2glIndexPointer(unsigned int, int, void*);
+void impPS2glIndexd(double);
+void impPS2glIndexdv(double*);
+void impPS2glIndexf(float);
+void impPS2glIndexfv(float*);
+void impPS2glIndexi(int);
+void impPS2glIndexiv(int*);
+void impPS2glIndexs(short);
+void impPS2glIndexsv(short*);
+void impPS2glIndexub(unsigned char);
+void impPS2glIndexubv(unsigned char*);
+void impPS2glInitNames(void);
+void impPS2glInterleavedArrays(unsigned int, int, void*);
+unsigned char impPS2glIsEnabled(unsigned int);
+unsigned char impPS2glIsList(unsigned int);
+unsigned char impPS2glIsTexture(unsigned int);
+void impPS2glLightModelf(unsigned int, float);
+void impPS2glLightModelfv(unsigned int, float*);
+void impPS2glLightModeli(unsigned int, int);
+void impPS2glLightModeliv(unsigned int, int*);
+void impPS2glLightf(unsigned int, unsigned int, float);
+void impPS2glLightfv(unsigned int, unsigned int, float*);
+void impPS2glLighti(unsigned int, unsigned int, int);
+void impPS2glLightiv(unsigned int, unsigned int, int*);
+void impPS2glLineStipple(int, unsigned short);
+void impPS2glLineWidth(float);
+void impPS2glListBase(unsigned int);
+void impPS2glLoadIdentity(void);
+void impPS2glLoadMatrixd(double*);
+void impPS2glLoadMatrixf(float*);
+void impPS2glLoadName(unsigned int);
+void impPS2glLogicOp(unsigned int);
+void impPS2glMap1d(unsigned int, double, double, int, int, double*);
+void impPS2glMap1f(unsigned int, float, float, int, int, float*);
+void impPS2glMap2d(unsigned int, double, double, int, int, double, double, int, int, double*);
+void impPS2glMap2f(unsigned int, float, float, int, int, float, float, int, int, float*);
+void impPS2glMapGrid1d(int, double, double);
+void impPS2glMapGrid1f(int, float, float);
+void impPS2glMapGrid2d(int, double, double, int, double, double);
+void impPS2glMapGrid2f(int, float, float, int, float, float);
+void impPS2glMaterialf(unsigned int, unsigned int, float);
+void impPS2glMaterialfv(unsigned int, unsigned int, float*);
+void impPS2glMateriali(unsigned int, unsigned int, int);
+void impPS2glMaterialiv(unsigned int, unsigned int, int*);
+void impPS2glMatrixMode(unsigned int);
+void impPS2glMultMatrixd(double*);
+void impPS2glMultMatrixf(float*);
+void impPS2glNewList(unsigned int, unsigned int);
+void impPS2glNormal3b(signed char, signed char, signed char);
+void impPS2glNormal3bv(signed char*);
+void impPS2glNormal3d(double, double, double);
+void impPS2glNormal3dv(double*);
+void impPS2glNormal3f(float, float, float);
+void impPS2glNormal3fv(float*);
+void impPS2glNormal3i(int, int, int);
+void impPS2glNormal3iv(int*);
+void impPS2glNormal3s(short, short, short);
+void impPS2glNormal3sv(short*);
+void impPS2glNormalPointer(unsigned int, int, void*);
+void impPS2glOrtho(float, float, float, float, float, float);
+void impPS2glPassThrough(float);
+void impPS2glPixelMapfv(unsigned int, int, float*);
+void impPS2glPixelMapuiv(unsigned int, int, unsigned int*);
+void impPS2glPixelMapusv(unsigned int, int, unsigned short*);
+void impPS2glPixelStoref(unsigned int, float);
+void impPS2glPixelStorei(unsigned int, int);
+void impPS2glPixelTransferf(unsigned int, float);
+void impPS2glPixelTransferi(unsigned int, int);
+void impPS2glPixelZoom(float, float);
+void impPS2glPointSize(float);
+void impPS2glPolygonMode(unsigned int, unsigned int);
+void impPS2glPolygonOffset(float, float);
+void impPS2glPolygonStipple(unsigned char*);
+void impPS2glPopAttrib(void);
+void impPS2glPopClientAttrib(void);
+void impPS2glPopMatrix(void);
+void impPS2glPopName(void);
+void impPS2glPrioritizeTextures(int, unsigned int*, float*);
+void impPS2glPushAttrib(unsigned int);
+void impPS2glPushClientAttrib(unsigned int);
+void impPS2glPushMatrix(void);
+void impPS2glPushName(unsigned int);
+void impPS2glRasterPos2d(double, double);
+void impPS2glRasterPos2dv(double*);
+void impPS2glRasterPos2f(float, float);
+void impPS2glRasterPos2fv(float*);
+void impPS2glRasterPos2i(int, int);
+void impPS2glRasterPos2iv(int*);
+void impPS2glRasterPos2s(short, short);
+void impPS2glRasterPos2sv(short*);
+void impPS2glRasterPos3d(double, double, double);
+void impPS2glRasterPos3dv(double*);
+void impPS2glRasterPos3f(float, float, float);
+void impPS2glRasterPos3fv(float*);
+void impPS2glRasterPos3i(int, int, int);
+void impPS2glRasterPos3iv(int*);
+void impPS2glRasterPos3s(short, short, short);
+void impPS2glRasterPos3sv(short*);
+void impPS2glRasterPos4d(double, double, double, double);
+void impPS2glRasterPos4dv(double*);
+void impPS2glRasterPos4f(float, float, float, float);
+void impPS2glRasterPos4fv(float*);
+void impPS2glRasterPos4i(int, int, int, int);
+void impPS2glRasterPos4iv(int*);
+void impPS2glRasterPos4s(short, short, short, short);
+void impPS2glRasterPos4sv(short*);
+void impPS2glReadBuffer(unsigned int);
+void impPS2glReadPixels(int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glRectd(double, double, double, double);
+void impPS2glRectdv(double*, double*);
+void impPS2glRectf(float, float, float, float);
+void impPS2glRectfv(float*, float*);
+void impPS2glRecti(int, int, int, int);
+void impPS2glRectiv(int*, int*);
+void impPS2glRects(short, short, short, short);
+void impPS2glRectsv(short*, short*);
+int impPS2glRenderMode(unsigned int);
+void impPS2glRotated(double, double, double, double);
+void impPS2glRotatef(float, float, float, float);
+void impPS2glScaled(double, double, double);
+void impPS2glScalef(float, float, float);
+void impPS2glScissor(int, int, int, int);
+void impPS2glSelectBuffer(int, unsigned int*);
+void impPS2glShadeModel(unsigned int);
+void impPS2glStencilFunc(unsigned int, int, unsigned int);
+void impPS2glStencilMask(unsigned int);
+void impPS2glStencilOp(unsigned int, unsigned int, unsigned int);
+void impPS2glTexCoord1d(double);
+void impPS2glTexCoord1dv(double*);
+void impPS2glTexCoord1f(float);
+void impPS2glTexCoord1fv(float*);
+void impPS2glTexCoord1i(int);
+void impPS2glTexCoord1iv(int*);
+void impPS2glTexCoord1s(short);
+void impPS2glTexCoord1sv(short*);
+void impPS2glTexCoord2d(double, double);
+void impPS2glTexCoord2dv(double*);
+void impPS2glTexCoord2f(float, float);
+void impPS2glTexCoord2fv(float*);
+void impPS2glTexCoord2i(int, int);
+void impPS2glTexCoord2iv(int*);
+void impPS2glTexCoord2s(short, short);
+void impPS2glTexCoord2sv(short*);
+void impPS2glTexCoord3d(double, double, double);
+void impPS2glTexCoord3dv(double*);
+void impPS2glTexCoord3f(float, float, float);
+void impPS2glTexCoord3fv(float*);
+void impPS2glTexCoord3i(int, int, int);
+void impPS2glTexCoord3iv(int*);
+void impPS2glTexCoord3s(short, short, short);
+void impPS2glTexCoord3sv(short*);
+void impPS2glTexCoord4d(double, double, double, double);
+void impPS2glTexCoord4dv(double*);
+void impPS2glTexCoord4f(float, float, float, float);
+void impPS2glTexCoord4fv(float*);
+void impPS2glTexCoord4i(int, int, int, int);
+void impPS2glTexCoord4iv(int*);
+void impPS2glTexCoord4s(short, short, short, short);
+void impPS2glTexCoord4sv(short*);
+void impPS2glTexCoordPointer(int, unsigned int, int, void*);
+void impPS2glTexEnvf(unsigned int, unsigned int, float);
+void impPS2glTexEnvfv(unsigned int, unsigned int, float*);
+void impPS2glTexEnvi(unsigned int, unsigned int, int);
+void impPS2glTexEnviv(unsigned int, unsigned int, int*);
+void impPS2glTexGend(unsigned int, unsigned int, double);
+void impPS2glTexGendv(unsigned int, unsigned int, double*);
+void impPS2glTexGenf(unsigned int, unsigned int, float);
+void impPS2glTexGenfv(unsigned int, unsigned int, float*);
+void impPS2glTexGeni(unsigned int, unsigned int, int);
+void impPS2glTexGeniv(unsigned int, unsigned int, int*);
+void impPS2glTexImage1D(unsigned int, int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glTexImage2D(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glTexParameterf(unsigned int, unsigned int, float);
+void impPS2glTexParameterfv(unsigned int, unsigned int, float*);
+void impPS2glTexParameteri(unsigned int, unsigned int, int);
+void impPS2glTexParameteriv(unsigned int, unsigned int, int*);
+void impPS2glTexSubImage1D(unsigned int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glTexSubImage2D(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*);
+void impPS2glTranslated(double, double, double);
+void impPS2glTranslatef(float, float, float);
+void impPS2glVertex2d(double, double);
+void impPS2glVertex2dv(double*);
+void impPS2glVertex2f(float, float);
+void impPS2glVertex2fv(float*);
+void impPS2glVertex2i(int, int);
+void impPS2glVertex2iv(int*);
+void impPS2glVertex2s(short, short);
+void impPS2glVertex2sv(short*);
+void impPS2glVertex3d(double, double, double);
+void impPS2glVertex3dv(double*);
+void impPS2glVertex3f(float, float, float);
+void impPS2glVertex3fv(float*);
+void impPS2glVertex3i(int, int, int);
+void impPS2glVertex3iv(int*);
+void impPS2glVertex3s(short, short, short);
+void impPS2glVertex3sv(short*);
+void impPS2glVertex4d(double, double, double, double);
+void impPS2glVertex4dv(double*);
+void impPS2glVertex4f(float, float, float, float);
+void impPS2glVertex4fv(float*);
+void impPS2glVertex4i(int, int, int, int);
+void impPS2glVertex4iv(int*);
+void impPS2glVertex4s(short, short, short, short);
+void impPS2glVertex4sv(short*);
+void impPS2glVertexPointer(int, unsigned int, int, void*);
+void impPS2glViewport(int, int, int, int);
+void impPS2glColorTableEXT(unsigned int, unsigned int, int, unsigned int, unsigned int, void*);
+void impPS2glColorSubTableEXT(unsigned int, int, int, unsigned int, unsigned int, void*);
+void impPS2glGetColorTableEXT(unsigned int, unsigned int, unsigned int, void*);
+void impPS2glGetColorTableParameterivEXT(unsigned int, unsigned int, int*);
+void impPS2glGetColorTableParameterfvEXT(unsigned int, unsigned int, float*);
+void impPS2glSetGsRegister(int, unsigned long, unsigned long);
+void impPS2glGetGsRegister(int, unsigned long*);
+void impPS2glActiveTextureARB(unsigned int);
+void impPS2glClientActiveTextureARB(unsigned int);
+void impPS2glMultiTexCoord1dARB(unsigned int, double);
+void impPS2glMultiTexCoord1dvARB(unsigned int, double*);
+void impPS2glMultiTexCoord1fARB(unsigned int, float);
+void impPS2glMultiTexCoord1fvARB(unsigned int, float*);
+void impPS2glMultiTexCoord1iARB(unsigned int, int);
+void impPS2glMultiTexCoord1ivARB(unsigned int, int*);
+void impPS2glMultiTexCoord1sARB(unsigned int, short);
+void impPS2glMultiTexCoord1svARB(unsigned int, short*);
+void impPS2glMultiTexCoord2dARB(unsigned int, double, double);
+void impPS2glMultiTexCoord2dvARB(unsigned int, double*);
+void impPS2glMultiTexCoord2fARB(unsigned int, float, float);
+void impPS2glMultiTexCoord2fvARB(unsigned int, float*);
+void impPS2glMultiTexCoord2iARB(unsigned int, int, int);
+void impPS2glMultiTexCoord2ivARB(unsigned int, int*);
+void impPS2glMultiTexCoord2sARB(unsigned int, short, short);
+void impPS2glMultiTexCoord2svARB(unsigned int, short*);
+void impPS2glMultiTexCoord3dARB(unsigned int, double, double, double);
+void impPS2glMultiTexCoord3dvARB(unsigned int, double*);
+void impPS2glMultiTexCoord3fARB(unsigned int, float, float, float);
+void impPS2glMultiTexCoord3fvARB(unsigned int, float*);
+void impPS2glMultiTexCoord3iARB(unsigned int, int, int, int);
+void impPS2glMultiTexCoord3ivARB(unsigned int, int*);
+void impPS2glMultiTexCoord3sARB(unsigned int, short, short, short);
+void impPS2glMultiTexCoord3svARB(unsigned int, short*);
+void impPS2glMultiTexCoord4dARB(unsigned int, double, double, double, double);
+void impPS2glMultiTexCoord4dvARB(unsigned int, double*);
+void impPS2glMultiTexCoord4fARB(unsigned int, float, float, float, float);
+void impPS2glMultiTexCoord4fvARB(unsigned int, float*);
+void impPS2glMultiTexCoord4iARB(unsigned int, int, int, int, int);
+void impPS2glMultiTexCoord4ivARB(unsigned int, int*);
+void impPS2glMultiTexCoord4sARB(unsigned int, short, short, short, short);
+void impPS2glMultiTexCoord4svARB(unsigned int, short*);
+void impPS2glMultiColor3bARB(unsigned int, signed char, signed char, signed char);
+void impPS2glMultiColor3bvARB(unsigned int, signed char*);
+void impPS2glMultiColor3dARB(unsigned int, double, double, double);
+void impPS2glMultiColor3dvARB(unsigned int, double*);
+void impPS2glMultiColor3fARB(unsigned int, float, float, float);
+void impPS2glMultiColor3fvARB(unsigned int, float*);
+void impPS2glMultiColor3iARB(unsigned int, int, int, int);
+void impPS2glMultiColor3ivARB(unsigned int, int*);
+void impPS2glMultiColor3sARB(unsigned int, short, short, short);
+void impPS2glMultiColor3svARB(unsigned int, short*);
+void impPS2glMultiColor3ubARB(unsigned int, unsigned char, unsigned char, unsigned char);
+void impPS2glMultiColor3ubvARB(unsigned int, unsigned char*);
+void impPS2glMultiColor3uiARB(unsigned int, unsigned int, unsigned int, unsigned int);
+void impPS2glMultiColor3uivARB(unsigned int, unsigned int*);
+void impPS2glMultiColor3usARB(unsigned int, unsigned short, unsigned short, unsigned short);
+void impPS2glMultiColor3usvARB(unsigned int, unsigned short*);
+void impPS2glMultiColor4bARB(unsigned int, signed char, signed char, signed char, signed char);
+void impPS2glMultiColor4bvARB(unsigned int, signed char*);
+void impPS2glMultiColor4dARB(unsigned int, double, double, double, double);
+void impPS2glMultiColor4dvARB(unsigned int, double*);
+void impPS2glMultiColor4fARB(unsigned int, float, float, float, float);
+void impPS2glMultiColor4fvARB(unsigned int, float*);
+void impPS2glMultiColor4iARB(unsigned int, int, int, int, int);
+void impPS2glMultiColor4ivARB(unsigned int, int*);
+void impPS2glMultiColor4sARB(unsigned int, short, short, short, short);
+void impPS2glMultiColor4svARB(unsigned int, short*);
+void impPS2glMultiColor4ubARB(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char);
+void impPS2glMultiColor4ubvARB(unsigned int, unsigned char*);
+void impPS2glMultiColor4uiARB(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+void impPS2glMultiColor4uivARB(unsigned int, unsigned int*);
+void impPS2glMultiColor4usARB(unsigned int, unsigned short, unsigned short, unsigned short, unsigned short);
+void impPS2glMultiColor4usvARB(unsigned int, unsigned short*);
+
+tagPS2glApiTable g_PS2glApiTableImp = {
+    impPS2glAccum,
+    impPS2glAlphaFunc,
+    impPS2glAreTexturesResident,
+    impPS2glArrayElement,
+    impPS2glBegin,
+    impPS2glBindTexture,
+    impPS2glBitmap,
+    impPS2glBlendFunc,
+    impPS2glCallList,
+    impPS2glCallLists,
+    impPS2glClear,
+    impPS2glClearAccum,
+    impPS2glClearColor,
+    impPS2glClearDepth,
+    impPS2glClearIndex,
+    impPS2glClearStencil,
+    impPS2glClipPlane,
+    impPS2glColor3b,
+    impPS2glColor3bv,
+    impPS2glColor3d,
+    impPS2glColor3dv,
+    impPS2glColor3f,
+    impPS2glColor3fv,
+    impPS2glColor3i,
+    impPS2glColor3iv,
+    impPS2glColor3s,
+    impPS2glColor3sv,
+    impPS2glColor3ub,
+    impPS2glColor3ubv,
+    impPS2glColor3ui,
+    impPS2glColor3uiv,
+    impPS2glColor3us,
+    impPS2glColor3usv,
+    impPS2glColor4b,
+    impPS2glColor4bv,
+    impPS2glColor4d,
+    impPS2glColor4dv,
+    impPS2glColor4f,
+    impPS2glColor4fv,
+    impPS2glColor4i,
+    impPS2glColor4iv,
+    impPS2glColor4s,
+    impPS2glColor4sv,
+    impPS2glColor4ub,
+    impPS2glColor4ubv,
+    impPS2glColor4ui,
+    impPS2glColor4uiv,
+    impPS2glColor4us,
+    impPS2glColor4usv,
+    impPS2glColorMask,
+    impPS2glColorMaterial,
+    impPS2glColorPointer,
+    impPS2glCopyPixels,
+    impPS2glCopyTexImage1D,
+    impPS2glCopyTexImage2D,
+    impPS2glCopyTexSubImage1D,
+    impPS2glCopyTexSubImage2D,
+    impPS2glCullFace,
+    impPS2glDeleteLists,
+    impPS2glDeleteTextures,
+    impPS2glDepthFunc,
+    impPS2glDepthMask,
+    impPS2glDepthRange,
+    impPS2glDisable,
+    impPS2glDisableClientState,
+    impPS2glDrawArrays,
+    impPS2glDrawBuffer,
+    impPS2glDrawElements,
+    impPS2glDrawPixels,
+    impPS2glEdgeFlag,
+    impPS2glEdgeFlagPointer,
+    impPS2glEdgeFlagv,
+    impPS2glEnable,
+    impPS2glEnableClientState,
+    impPS2glEnd,
+    impPS2glEndList,
+    impPS2glEvalCoord1d,
+    impPS2glEvalCoord1dv,
+    impPS2glEvalCoord1f,
+    impPS2glEvalCoord1fv,
+    impPS2glEvalCoord2d,
+    impPS2glEvalCoord2dv,
+    impPS2glEvalCoord2f,
+    impPS2glEvalCoord2fv,
+    impPS2glEvalMesh1,
+    impPS2glEvalMesh2,
+    impPS2glEvalPoint1,
+    impPS2glEvalPoint2,
+    impPS2glFeedbackBuffer,
+    impPS2glFinish,
+    impPS2glFlush,
+    impPS2glFogf,
+    impPS2glFogfv,
+    impPS2glFogi,
+    impPS2glFogiv,
+    impPS2glFrontFace,
+    impPS2glFrustum,
+    impPS2glGenLists,
+    impPS2glGenTextures,
+    impPS2glGetBooleanv,
+    impPS2glGetClipPlane,
+    impPS2glGetDoublev,
+    impPS2glGetError,
+    impPS2glGetFloatv,
+    impPS2glGetIntegerv,
+    impPS2glGetLightfv,
+    impPS2glGetLightiv,
+    impPS2glGetMapdv,
+    impPS2glGetMapfv,
+    impPS2glGetMapiv,
+    impPS2glGetMaterialfv,
+    impPS2glGetMaterialiv,
+    impPS2glGetPixelMapfv,
+    impPS2glGetPixelMapuiv,
+    impPS2glGetPixelMapusv,
+    impPS2glGetPointerv,
+    impPS2glGetPolygonStipple,
+    impPS2glGetString,
+    impPS2glGetTexEnvfv,
+    impPS2glGetTexEnviv,
+    impPS2glGetTexGendv,
+    impPS2glGetTexGenfv,
+    impPS2glGetTexGeniv,
+    impPS2glGetTexImage,
+    impPS2glGetTexLevelParameterfv,
+    impPS2glGetTexLevelParameteriv,
+    impPS2glGetTexParameterfv,
+    impPS2glGetTexParameteriv,
+    impPS2glHint,
+    impPS2glIndexMask,
+    impPS2glIndexPointer,
+    impPS2glIndexd,
+    impPS2glIndexdv,
+    impPS2glIndexf,
+    impPS2glIndexfv,
+    impPS2glIndexi,
+    impPS2glIndexiv,
+    impPS2glIndexs,
+    impPS2glIndexsv,
+    impPS2glIndexub,
+    impPS2glIndexubv,
+    impPS2glInitNames,
+    impPS2glInterleavedArrays,
+    impPS2glIsEnabled,
+    impPS2glIsList,
+    impPS2glIsTexture,
+    impPS2glLightModelf,
+    impPS2glLightModelfv,
+    impPS2glLightModeli,
+    impPS2glLightModeliv,
+    impPS2glLightf,
+    impPS2glLightfv,
+    impPS2glLighti,
+    impPS2glLightiv,
+    impPS2glLineStipple,
+    impPS2glLineWidth,
+    impPS2glListBase,
+    impPS2glLoadIdentity,
+    impPS2glLoadMatrixd,
+    impPS2glLoadMatrixf,
+    impPS2glLoadName,
+    impPS2glLogicOp,
+    impPS2glMap1d,
+    impPS2glMap1f,
+    impPS2glMap2d,
+    impPS2glMap2f,
+    impPS2glMapGrid1d,
+    impPS2glMapGrid1f,
+    impPS2glMapGrid2d,
+    impPS2glMapGrid2f,
+    impPS2glMaterialf,
+    impPS2glMaterialfv,
+    impPS2glMateriali,
+    impPS2glMaterialiv,
+    impPS2glMatrixMode,
+    impPS2glMultMatrixd,
+    impPS2glMultMatrixf,
+    impPS2glNewList,
+    impPS2glNormal3b,
+    impPS2glNormal3bv,
+    impPS2glNormal3d,
+    impPS2glNormal3dv,
+    impPS2glNormal3f,
+    impPS2glNormal3fv,
+    impPS2glNormal3i,
+    impPS2glNormal3iv,
+    impPS2glNormal3s,
+    impPS2glNormal3sv,
+    impPS2glNormalPointer,
+    impPS2glOrtho,
+    impPS2glPassThrough,
+    impPS2glPixelMapfv,
+    impPS2glPixelMapuiv,
+    impPS2glPixelMapusv,
+    impPS2glPixelStoref,
+    impPS2glPixelStorei,
+    impPS2glPixelTransferf,
+    impPS2glPixelTransferi,
+    impPS2glPixelZoom,
+    impPS2glPointSize,
+    impPS2glPolygonMode,
+    impPS2glPolygonOffset,
+    impPS2glPolygonStipple,
+    impPS2glPopAttrib,
+    impPS2glPopClientAttrib,
+    impPS2glPopMatrix,
+    impPS2glPopName,
+    impPS2glPrioritizeTextures,
+    impPS2glPushAttrib,
+    impPS2glPushClientAttrib,
+    impPS2glPushMatrix,
+    impPS2glPushName,
+    impPS2glRasterPos2d,
+    impPS2glRasterPos2dv,
+    impPS2glRasterPos2f,
+    impPS2glRasterPos2fv,
+    impPS2glRasterPos2i,
+    impPS2glRasterPos2iv,
+    impPS2glRasterPos2s,
+    impPS2glRasterPos2sv,
+    impPS2glRasterPos3d,
+    impPS2glRasterPos3dv,
+    impPS2glRasterPos3f,
+    impPS2glRasterPos3fv,
+    impPS2glRasterPos3i,
+    impPS2glRasterPos3iv,
+    impPS2glRasterPos3s,
+    impPS2glRasterPos3sv,
+    impPS2glRasterPos4d,
+    impPS2glRasterPos4dv,
+    impPS2glRasterPos4f,
+    impPS2glRasterPos4fv,
+    impPS2glRasterPos4i,
+    impPS2glRasterPos4iv,
+    impPS2glRasterPos4s,
+    impPS2glRasterPos4sv,
+    impPS2glReadBuffer,
+    impPS2glReadPixels,
+    impPS2glRectd,
+    impPS2glRectdv,
+    impPS2glRectf,
+    impPS2glRectfv,
+    impPS2glRecti,
+    impPS2glRectiv,
+    impPS2glRects,
+    impPS2glRectsv,
+    impPS2glRenderMode,
+    impPS2glRotated,
+    impPS2glRotatef,
+    impPS2glScaled,
+    impPS2glScalef,
+    impPS2glScissor,
+    impPS2glSelectBuffer,
+    impPS2glShadeModel,
+    impPS2glStencilFunc,
+    impPS2glStencilMask,
+    impPS2glStencilOp,
+    impPS2glTexCoord1d,
+    impPS2glTexCoord1dv,
+    impPS2glTexCoord1f,
+    impPS2glTexCoord1fv,
+    impPS2glTexCoord1i,
+    impPS2glTexCoord1iv,
+    impPS2glTexCoord1s,
+    impPS2glTexCoord1sv,
+    impPS2glTexCoord2d,
+    impPS2glTexCoord2dv,
+    impPS2glTexCoord2f,
+    impPS2glTexCoord2fv,
+    impPS2glTexCoord2i,
+    impPS2glTexCoord2iv,
+    impPS2glTexCoord2s,
+    impPS2glTexCoord2sv,
+    impPS2glTexCoord3d,
+    impPS2glTexCoord3dv,
+    impPS2glTexCoord3f,
+    impPS2glTexCoord3fv,
+    impPS2glTexCoord3i,
+    impPS2glTexCoord3iv,
+    impPS2glTexCoord3s,
+    impPS2glTexCoord3sv,
+    impPS2glTexCoord4d,
+    impPS2glTexCoord4dv,
+    impPS2glTexCoord4f,
+    impPS2glTexCoord4fv,
+    impPS2glTexCoord4i,
+    impPS2glTexCoord4iv,
+    impPS2glTexCoord4s,
+    impPS2glTexCoord4sv,
+    impPS2glTexCoordPointer,
+    impPS2glTexEnvf,
+    impPS2glTexEnvfv,
+    impPS2glTexEnvi,
+    impPS2glTexEnviv,
+    impPS2glTexGend,
+    impPS2glTexGendv,
+    impPS2glTexGenf,
+    impPS2glTexGenfv,
+    impPS2glTexGeni,
+    impPS2glTexGeniv,
+    impPS2glTexImage1D,
+    impPS2glTexImage2D,
+    impPS2glTexParameterf,
+    impPS2glTexParameterfv,
+    impPS2glTexParameteri,
+    impPS2glTexParameteriv,
+    impPS2glTexSubImage1D,
+    impPS2glTexSubImage2D,
+    impPS2glTranslated,
+    impPS2glTranslatef,
+    impPS2glVertex2d,
+    impPS2glVertex2dv,
+    impPS2glVertex2f,
+    impPS2glVertex2fv,
+    impPS2glVertex2i,
+    impPS2glVertex2iv,
+    impPS2glVertex2s,
+    impPS2glVertex2sv,
+    impPS2glVertex3d,
+    impPS2glVertex3dv,
+    impPS2glVertex3f,
+    impPS2glVertex3fv,
+    impPS2glVertex3i,
+    impPS2glVertex3iv,
+    impPS2glVertex3s,
+    impPS2glVertex3sv,
+    impPS2glVertex4d,
+    impPS2glVertex4dv,
+    impPS2glVertex4f,
+    impPS2glVertex4fv,
+    impPS2glVertex4i,
+    impPS2glVertex4iv,
+    impPS2glVertex4s,
+    impPS2glVertex4sv,
+    impPS2glVertexPointer,
+    impPS2glViewport,
+    impPS2glColorTableEXT,
+    impPS2glColorSubTableEXT,
+    impPS2glGetColorTableEXT,
+    impPS2glGetColorTableParameterivEXT,
+    impPS2glGetColorTableParameterfvEXT,
+    impPS2glSetGsRegister,
+    impPS2glGetGsRegister,
+    impPS2glActiveTextureARB,
+    impPS2glClientActiveTextureARB,
+    impPS2glMultiTexCoord1dARB,
+    impPS2glMultiTexCoord1dvARB,
+    impPS2glMultiTexCoord1fARB,
+    impPS2glMultiTexCoord1fvARB,
+    impPS2glMultiTexCoord1iARB,
+    impPS2glMultiTexCoord1ivARB,
+    impPS2glMultiTexCoord1sARB,
+    impPS2glMultiTexCoord1svARB,
+    impPS2glMultiTexCoord2dARB,
+    impPS2glMultiTexCoord2dvARB,
+    impPS2glMultiTexCoord2fARB,
+    impPS2glMultiTexCoord2fvARB,
+    impPS2glMultiTexCoord2iARB,
+    impPS2glMultiTexCoord2ivARB,
+    impPS2glMultiTexCoord2sARB,
+    impPS2glMultiTexCoord2svARB,
+    impPS2glMultiTexCoord3dARB,
+    impPS2glMultiTexCoord3dvARB,
+    impPS2glMultiTexCoord3fARB,
+    impPS2glMultiTexCoord3fvARB,
+    impPS2glMultiTexCoord3iARB,
+    impPS2glMultiTexCoord3ivARB,
+    impPS2glMultiTexCoord3sARB,
+    impPS2glMultiTexCoord3svARB,
+    impPS2glMultiTexCoord4dARB,
+    impPS2glMultiTexCoord4dvARB,
+    impPS2glMultiTexCoord4fARB,
+    impPS2glMultiTexCoord4fvARB,
+    impPS2glMultiTexCoord4iARB,
+    impPS2glMultiTexCoord4ivARB,
+    impPS2glMultiTexCoord4sARB,
+    impPS2glMultiTexCoord4svARB,
+    impPS2glMultiColor3bARB,
+    impPS2glMultiColor3bvARB,
+    impPS2glMultiColor3dARB,
+    impPS2glMultiColor3dvARB,
+    impPS2glMultiColor3fARB,
+    impPS2glMultiColor3fvARB,
+    impPS2glMultiColor3iARB,
+    impPS2glMultiColor3ivARB,
+    impPS2glMultiColor3sARB,
+    impPS2glMultiColor3svARB,
+    impPS2glMultiColor3ubARB,
+    impPS2glMultiColor3ubvARB,
+    impPS2glMultiColor3uiARB,
+    impPS2glMultiColor3uivARB,
+    impPS2glMultiColor3usARB,
+    impPS2glMultiColor3usvARB,
+    impPS2glMultiColor4bARB,
+    impPS2glMultiColor4bvARB,
+    impPS2glMultiColor4dARB,
+    impPS2glMultiColor4dvARB,
+    impPS2glMultiColor4fARB,
+    impPS2glMultiColor4fvARB,
+    impPS2glMultiColor4iARB,
+    impPS2glMultiColor4ivARB,
+    impPS2glMultiColor4sARB,
+    impPS2glMultiColor4svARB,
+    impPS2glMultiColor4ubARB,
+    impPS2glMultiColor4ubvARB,
+    impPS2glMultiColor4uiARB,
+    impPS2glMultiColor4uivARB,
+    impPS2glMultiColor4usARB,
+    impPS2glMultiColor4usvARB,
+    0,
+    0,
+    0,
+};
 tagListVertexBuffer g_PS2glListVBuf;
 int PS2glReallocator;
 unsigned int uiMaxVifDmaBufLength;
 void (*PS2glLiberator)(void*);
-tagPS2glApiTable g_PS2glApiTableList;
+/* Display-list recorders: commands that cannot be compiled into a list
+   keep their immediate-mode entry point. */
+void recPS2glAccum(unsigned int, float);
+void recPS2glAlphaFunc(unsigned int, float);
+void recPS2glArrayElement(int);
+void recPS2glBegin(unsigned int);
+void recPS2glBindTexture(unsigned int, unsigned int);
+void recPS2glBitmap(int, int, float, float, float, float, unsigned char*);
+void recPS2glBlendFunc(unsigned int, unsigned int);
+void recPS2glCallList(unsigned int);
+void recPS2glCallLists(int, unsigned int, void*);
+void recPS2glClear(unsigned int);
+void recPS2glClearAccum(float, float, float, float);
+void recPS2glClearColor(float, float, float, float);
+void recPS2glClearDepth(double);
+void recPS2glClearIndex(float);
+void recPS2glClearStencil(int);
+void recPS2glClipPlane(unsigned int, double*);
+void recPS2glColor3b(signed char, signed char, signed char);
+void recPS2glColor3bv(signed char*);
+void recPS2glColor3d(double, double, double);
+void recPS2glColor3dv(double*);
+void recPS2glColor3f(float, float, float);
+void recPS2glColor3fv(float*);
+void recPS2glColor3i(int, int, int);
+void recPS2glColor3iv(int*);
+void recPS2glColor3s(short, short, short);
+void recPS2glColor3sv(short*);
+void recPS2glColor3ub(unsigned char, unsigned char, unsigned char);
+void recPS2glColor3ubv(unsigned char*);
+void recPS2glColor3ui(unsigned int, unsigned int, unsigned int);
+void recPS2glColor3uiv(unsigned int*);
+void recPS2glColor3us(unsigned short, unsigned short, unsigned short);
+void recPS2glColor3usv(unsigned short*);
+void recPS2glColor4b(signed char, signed char, signed char, signed char);
+void recPS2glColor4bv(signed char*);
+void recPS2glColor4d(double, double, double, double);
+void recPS2glColor4dv(double*);
+void recPS2glColor4f(float, float, float, float);
+void recPS2glColor4fv(float*);
+void recPS2glColor4i(int, int, int, int);
+void recPS2glColor4iv(int*);
+void recPS2glColor4s(short, short, short, short);
+void recPS2glColor4sv(short*);
+void recPS2glColor4ub(unsigned char, unsigned char, unsigned char, unsigned char);
+void recPS2glColor4ubv(unsigned char*);
+void recPS2glColor4ui(unsigned int, unsigned int, unsigned int, unsigned int);
+void recPS2glColor4uiv(unsigned int*);
+void recPS2glColor4us(unsigned short, unsigned short, unsigned short, unsigned short);
+void recPS2glColor4usv(unsigned short*);
+void recPS2glColorMask(unsigned char, unsigned char, unsigned char, unsigned char);
+void recPS2glColorMaterial(unsigned int, unsigned int);
+void recPS2glCopyPixels(int, int, int, int, unsigned int);
+void recPS2glCopyTexImage1D(unsigned int, int, unsigned int, int, int, int, int);
+void recPS2glCopyTexImage2D(unsigned int, int, unsigned int, int, int, int, int, int);
+void recPS2glCopyTexSubImage1D(unsigned int, int, int, int, int, int);
+void recPS2glCopyTexSubImage2D(unsigned int, int, int, int, int, int, int, int);
+void recPS2glCullFace(unsigned int);
+void recPS2glDepthFunc(unsigned int);
+void recPS2glDepthMask(unsigned char);
+void recPS2glDepthRange(double, double);
+void recPS2glDisable(unsigned int);
+void recPS2glDisableClientState(unsigned int);
+void recPS2glDrawArrays(unsigned int, int, int);
+void recPS2glDrawBuffer(unsigned int);
+void recPS2glDrawElements(unsigned int, int, unsigned int, void*);
+void recPS2glDrawPixels(int, int, unsigned int, unsigned int, void*);
+void recPS2glEdgeFlag(unsigned char);
+void recPS2glEdgeFlagv(unsigned char*);
+void recPS2glEnable(unsigned int);
+void recPS2glEnableClientState(unsigned int);
+void recPS2glEnd(void);
+void recPS2glEvalCoord1d(double);
+void recPS2glEvalCoord1dv(double*);
+void recPS2glEvalCoord1f(float);
+void recPS2glEvalCoord1fv(float*);
+void recPS2glEvalCoord2d(double, double);
+void recPS2glEvalCoord2dv(double*);
+void recPS2glEvalCoord2f(float, float);
+void recPS2glEvalCoord2fv(float*);
+void recPS2glEvalMesh1(unsigned int, int, int);
+void recPS2glEvalMesh2(unsigned int, int, int, int, int);
+void recPS2glEvalPoint1(int);
+void recPS2glEvalPoint2(int, int);
+void recPS2glFogf(unsigned int, float);
+void recPS2glFogfv(unsigned int, float*);
+void recPS2glFogi(unsigned int, int);
+void recPS2glFogiv(unsigned int, int*);
+void recPS2glFrontFace(unsigned int);
+void recPS2glFrustum(double, double, double, double, double, double);
+void recPS2glHint(unsigned int, unsigned int);
+void recPS2glIndexMask(unsigned int);
+void recPS2glIndexd(double);
+void recPS2glIndexdv(double*);
+void recPS2glIndexf(float);
+void recPS2glIndexfv(float*);
+void recPS2glIndexi(int);
+void recPS2glIndexiv(int*);
+void recPS2glIndexs(short);
+void recPS2glIndexsv(short*);
+void recPS2glIndexub(unsigned char);
+void recPS2glIndexubv(unsigned char*);
+void recPS2glInitNames(void);
+void recPS2glLightModelf(unsigned int, float);
+void recPS2glLightModelfv(unsigned int, float*);
+void recPS2glLightModeli(unsigned int, int);
+void recPS2glLightModeliv(unsigned int, int*);
+void recPS2glLightf(unsigned int, unsigned int, float);
+void recPS2glLightfv(unsigned int, unsigned int, float*);
+void recPS2glLighti(unsigned int, unsigned int, int);
+void recPS2glLightiv(unsigned int, unsigned int, int*);
+void recPS2glLineStipple(int, unsigned short);
+void recPS2glLineWidth(float);
+void recPS2glListBase(unsigned int);
+void recPS2glLoadIdentity(void);
+void recPS2glLoadMatrixd(double*);
+void recPS2glLoadMatrixf(float*);
+void recPS2glLoadName(unsigned int);
+void recPS2glLogicOp(unsigned int);
+void recPS2glMap1d(unsigned int, double, double, int, int, double*);
+void recPS2glMap1f(unsigned int, float, float, int, int, float*);
+void recPS2glMap2d(unsigned int, double, double, int, int, double, double, int, int, double*);
+void recPS2glMap2f(unsigned int, float, float, int, int, float, float, int, int, float*);
+void recPS2glMapGrid1d(int, double, double);
+void recPS2glMapGrid1f(int, float, float);
+void recPS2glMapGrid2d(int, double, double, int, double, double);
+void recPS2glMapGrid2f(int, float, float, int, float, float);
+void recPS2glMaterialf(unsigned int, unsigned int, float);
+void recPS2glMaterialfv(unsigned int, unsigned int, float*);
+void recPS2glMateriali(unsigned int, unsigned int, int);
+void recPS2glMaterialiv(unsigned int, unsigned int, int*);
+void recPS2glMatrixMode(unsigned int);
+void recPS2glMultMatrixd(double*);
+void recPS2glMultMatrixf(float*);
+void recPS2glNewList(unsigned int, unsigned int);
+void recPS2glNormal3b(signed char, signed char, signed char);
+void recPS2glNormal3bv(signed char*);
+void recPS2glNormal3d(double, double, double);
+void recPS2glNormal3dv(double*);
+void recPS2glNormal3f(float, float, float);
+void recPS2glNormal3fv(float*);
+void recPS2glNormal3i(int, int, int);
+void recPS2glNormal3iv(int*);
+void recPS2glNormal3s(short, short, short);
+void recPS2glNormal3sv(short*);
+void recPS2glOrtho(float, float, float, float, float, float);
+void recPS2glPassThrough(float);
+void recPS2glPixelMapfv(unsigned int, int, float*);
+void recPS2glPixelMapuiv(unsigned int, int, unsigned int*);
+void recPS2glPixelMapusv(unsigned int, int, unsigned short*);
+void recPS2glPixelTransferf(unsigned int, float);
+void recPS2glPixelTransferi(unsigned int, int);
+void recPS2glPixelZoom(float, float);
+void recPS2glPointSize(float);
+void recPS2glPolygonMode(unsigned int, unsigned int);
+void recPS2glPolygonOffset(float, float);
+void recPS2glPolygonStipple(unsigned char*);
+void recPS2glPopAttrib(void);
+void recPS2glPopClientAttrib(void);
+void recPS2glPopMatrix(void);
+void recPS2glPopName(void);
+void recPS2glPrioritizeTextures(int, unsigned int*, float*);
+void recPS2glPushAttrib(unsigned int);
+void recPS2glPushClientAttrib(unsigned int);
+void recPS2glPushMatrix(void);
+void recPS2glPushName(unsigned int);
+void recPS2glRasterPos2d(double, double);
+void recPS2glRasterPos2dv(double*);
+void recPS2glRasterPos2f(float, float);
+void recPS2glRasterPos2fv(float*);
+void recPS2glRasterPos2i(int, int);
+void recPS2glRasterPos2iv(int*);
+void recPS2glRasterPos2s(short, short);
+void recPS2glRasterPos2sv(short*);
+void recPS2glRasterPos3d(double, double, double);
+void recPS2glRasterPos3dv(double*);
+void recPS2glRasterPos3f(float, float, float);
+void recPS2glRasterPos3fv(float*);
+void recPS2glRasterPos3i(int, int, int);
+void recPS2glRasterPos3iv(int*);
+void recPS2glRasterPos3s(short, short, short);
+void recPS2glRasterPos3sv(short*);
+void recPS2glRasterPos4d(double, double, double, double);
+void recPS2glRasterPos4dv(double*);
+void recPS2glRasterPos4f(float, float, float, float);
+void recPS2glRasterPos4fv(float*);
+void recPS2glRasterPos4i(int, int, int, int);
+void recPS2glRasterPos4iv(int*);
+void recPS2glRasterPos4s(short, short, short, short);
+void recPS2glRasterPos4sv(short*);
+void recPS2glReadBuffer(unsigned int);
+void recPS2glRectd(double, double, double, double);
+void recPS2glRectdv(double*, double*);
+void recPS2glRectf(float, float, float, float);
+void recPS2glRectfv(float*, float*);
+void recPS2glRecti(int, int, int, int);
+void recPS2glRectiv(int*, int*);
+void recPS2glRects(short, short, short, short);
+void recPS2glRectsv(short*, short*);
+void recPS2glRotated(double, double, double, double);
+void recPS2glRotatef(float, float, float, float);
+void recPS2glScaled(double, double, double);
+void recPS2glScalef(float, float, float);
+void recPS2glScissor(int, int, int, int);
+void recPS2glShadeModel(unsigned int);
+void recPS2glStencilFunc(unsigned int, int, unsigned int);
+void recPS2glStencilMask(unsigned int);
+void recPS2glStencilOp(unsigned int, unsigned int, unsigned int);
+void recPS2glTexCoord1d(double);
+void recPS2glTexCoord1dv(double*);
+void recPS2glTexCoord1f(float);
+void recPS2glTexCoord1fv(float*);
+void recPS2glTexCoord1i(int);
+void recPS2glTexCoord1iv(int*);
+void recPS2glTexCoord1s(short);
+void recPS2glTexCoord1sv(short*);
+void recPS2glTexCoord2d(double, double);
+void recPS2glTexCoord2dv(double*);
+void recPS2glTexCoord2f(float, float);
+void recPS2glTexCoord2fv(float*);
+void recPS2glTexCoord2i(int, int);
+void recPS2glTexCoord2iv(int*);
+void recPS2glTexCoord2s(short, short);
+void recPS2glTexCoord2sv(short*);
+void recPS2glTexCoord3d(double, double, double);
+void recPS2glTexCoord3dv(double*);
+void recPS2glTexCoord3f(float, float, float);
+void recPS2glTexCoord3fv(float*);
+void recPS2glTexCoord3i(int, int, int);
+void recPS2glTexCoord3iv(int*);
+void recPS2glTexCoord3s(short, short, short);
+void recPS2glTexCoord3sv(short*);
+void recPS2glTexCoord4d(double, double, double, double);
+void recPS2glTexCoord4dv(double*);
+void recPS2glTexCoord4f(float, float, float, float);
+void recPS2glTexCoord4fv(float*);
+void recPS2glTexCoord4i(int, int, int, int);
+void recPS2glTexCoord4iv(int*);
+void recPS2glTexCoord4s(short, short, short, short);
+void recPS2glTexCoord4sv(short*);
+void recPS2glTexEnvf(unsigned int, unsigned int, float);
+void recPS2glTexEnvfv(unsigned int, unsigned int, float*);
+void recPS2glTexEnvi(unsigned int, unsigned int, int);
+void recPS2glTexEnviv(unsigned int, unsigned int, int*);
+void recPS2glTexGend(unsigned int, unsigned int, double);
+void recPS2glTexGendv(unsigned int, unsigned int, double*);
+void recPS2glTexGenf(unsigned int, unsigned int, float);
+void recPS2glTexGenfv(unsigned int, unsigned int, float*);
+void recPS2glTexGeni(unsigned int, unsigned int, int);
+void recPS2glTexGeniv(unsigned int, unsigned int, int*);
+void recPS2glTexImage1D(unsigned int, int, int, int, int, unsigned int, unsigned int, void*);
+void recPS2glTexImage2D(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*);
+void recPS2glTexParameterf(unsigned int, unsigned int, float);
+void recPS2glTexParameterfv(unsigned int, unsigned int, float*);
+void recPS2glTexParameteri(unsigned int, unsigned int, int);
+void recPS2glTexParameteriv(unsigned int, unsigned int, int*);
+void recPS2glTexSubImage1D(unsigned int, int, int, int, unsigned int, unsigned int, void*);
+void recPS2glTexSubImage2D(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*);
+void recPS2glTranslated(double, double, double);
+void recPS2glTranslatef(float, float, float);
+void recPS2glVertex2d(double, double);
+void recPS2glVertex2dv(double*);
+void recPS2glVertex2f(float, float);
+void recPS2glVertex2fv(float*);
+void recPS2glVertex2i(int, int);
+void recPS2glVertex2iv(int*);
+void recPS2glVertex2s(short, short);
+void recPS2glVertex2sv(short*);
+void recPS2glVertex3d(double, double, double);
+void recPS2glVertex3dv(double*);
+void recPS2glVertex3f(float, float, float);
+void recPS2glVertex3fv(float*);
+void recPS2glVertex3i(int, int, int);
+void recPS2glVertex3iv(int*);
+void recPS2glVertex3s(short, short, short);
+void recPS2glVertex3sv(short*);
+void recPS2glVertex4d(double, double, double, double);
+void recPS2glVertex4dv(double*);
+void recPS2glVertex4f(float, float, float, float);
+void recPS2glVertex4fv(float*);
+void recPS2glVertex4i(int, int, int, int);
+void recPS2glVertex4iv(int*);
+void recPS2glVertex4s(short, short, short, short);
+void recPS2glVertex4sv(short*);
+void recPS2glViewport(int, int, int, int);
+void recPS2glColorTableEXT(unsigned int, unsigned int, int, unsigned int, unsigned int, void*);
+void recPS2glColorSubTableEXT(unsigned int, int, int, unsigned int, unsigned int, void*);
+void recPS2glGetColorTableEXT(unsigned int, unsigned int, unsigned int, void*);
+void recPS2glGetColorTableParameterivEXT(unsigned int, unsigned int, int*);
+void recPS2glGetColorTableParameterfvEXT(unsigned int, unsigned int, float*);
+void recPS2glSetGsRegister(int, unsigned long, unsigned long);
+void recPS2glActiveTextureARB(unsigned int);
+void recPS2glClientActiveTextureARB(unsigned int);
+void recPS2glMultiTexCoord1dARB(unsigned int, double);
+void recPS2glMultiTexCoord1dvARB(unsigned int, double*);
+void recPS2glMultiTexCoord1fARB(unsigned int, float);
+void recPS2glMultiTexCoord1fvARB(unsigned int, float*);
+void recPS2glMultiTexCoord1iARB(unsigned int, int);
+void recPS2glMultiTexCoord1ivARB(unsigned int, int*);
+void recPS2glMultiTexCoord1sARB(unsigned int, short);
+void recPS2glMultiTexCoord1svARB(unsigned int, short*);
+void recPS2glMultiTexCoord2dARB(unsigned int, double, double);
+void recPS2glMultiTexCoord2dvARB(unsigned int, double*);
+void recPS2glMultiTexCoord2fARB(unsigned int, float, float);
+void recPS2glMultiTexCoord2fvARB(unsigned int, float*);
+void recPS2glMultiTexCoord2iARB(unsigned int, int, int);
+void recPS2glMultiTexCoord2ivARB(unsigned int, int*);
+void recPS2glMultiTexCoord2sARB(unsigned int, short, short);
+void recPS2glMultiTexCoord2svARB(unsigned int, short*);
+void recPS2glMultiTexCoord3dARB(unsigned int, double, double, double);
+void recPS2glMultiTexCoord3dvARB(unsigned int, double*);
+void recPS2glMultiTexCoord3fARB(unsigned int, float, float, float);
+void recPS2glMultiTexCoord3fvARB(unsigned int, float*);
+void recPS2glMultiTexCoord3iARB(unsigned int, int, int, int);
+void recPS2glMultiTexCoord3ivARB(unsigned int, int*);
+void recPS2glMultiTexCoord3sARB(unsigned int, short, short, short);
+void recPS2glMultiTexCoord3svARB(unsigned int, short*);
+void recPS2glMultiTexCoord4dARB(unsigned int, double, double, double, double);
+void recPS2glMultiTexCoord4dvARB(unsigned int, double*);
+void recPS2glMultiTexCoord4fARB(unsigned int, float, float, float, float);
+void recPS2glMultiTexCoord4fvARB(unsigned int, float*);
+void recPS2glMultiTexCoord4iARB(unsigned int, int, int, int, int);
+void recPS2glMultiTexCoord4ivARB(unsigned int, int*);
+void recPS2glMultiTexCoord4sARB(unsigned int, short, short, short, short);
+void recPS2glMultiTexCoord4svARB(unsigned int, short*);
+void recPS2glMultiColor3bARB(unsigned int, signed char, signed char, signed char);
+void recPS2glMultiColor3bvARB(unsigned int, signed char*);
+void recPS2glMultiColor3dARB(unsigned int, double, double, double);
+void recPS2glMultiColor3dvARB(unsigned int, double*);
+void recPS2glMultiColor3fARB(unsigned int, float, float, float);
+void recPS2glMultiColor3fvARB(unsigned int, float*);
+void recPS2glMultiColor3iARB(unsigned int, int, int, int);
+void recPS2glMultiColor3ivARB(unsigned int, int*);
+void recPS2glMultiColor3sARB(unsigned int, short, short, short);
+void recPS2glMultiColor3svARB(unsigned int, short*);
+void recPS2glMultiColor3ubARB(unsigned int, unsigned char, unsigned char, unsigned char);
+void recPS2glMultiColor3ubvARB(unsigned int, unsigned char*);
+void recPS2glMultiColor3uiARB(unsigned int, unsigned int, unsigned int, unsigned int);
+void recPS2glMultiColor3uivARB(unsigned int, unsigned int*);
+void recPS2glMultiColor3usARB(unsigned int, unsigned short, unsigned short, unsigned short);
+void recPS2glMultiColor3usvARB(unsigned int, unsigned short*);
+void recPS2glMultiColor4bARB(unsigned int, signed char, signed char, signed char, signed char);
+void recPS2glMultiColor4bvARB(unsigned int, signed char*);
+void recPS2glMultiColor4dARB(unsigned int, double, double, double, double);
+void recPS2glMultiColor4dvARB(unsigned int, double*);
+void recPS2glMultiColor4fARB(unsigned int, float, float, float, float);
+void recPS2glMultiColor4fvARB(unsigned int, float*);
+void recPS2glMultiColor4iARB(unsigned int, int, int, int, int);
+void recPS2glMultiColor4ivARB(unsigned int, int*);
+void recPS2glMultiColor4sARB(unsigned int, short, short, short, short);
+void recPS2glMultiColor4svARB(unsigned int, short*);
+void recPS2glMultiColor4ubARB(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char);
+void recPS2glMultiColor4ubvARB(unsigned int, unsigned char*);
+void recPS2glMultiColor4uiARB(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+void recPS2glMultiColor4uivARB(unsigned int, unsigned int*);
+void recPS2glMultiColor4usARB(unsigned int, unsigned short, unsigned short, unsigned short, unsigned short);
+void recPS2glMultiColor4usvARB(unsigned int, unsigned short*);
+
+tagPS2glApiTable g_PS2glApiTableList = {
+    recPS2glAccum,
+    recPS2glAlphaFunc,
+    impPS2glAreTexturesResident,
+    recPS2glArrayElement,
+    recPS2glBegin,
+    recPS2glBindTexture,
+    recPS2glBitmap,
+    recPS2glBlendFunc,
+    recPS2glCallList,
+    recPS2glCallLists,
+    recPS2glClear,
+    recPS2glClearAccum,
+    recPS2glClearColor,
+    recPS2glClearDepth,
+    recPS2glClearIndex,
+    recPS2glClearStencil,
+    recPS2glClipPlane,
+    recPS2glColor3b,
+    recPS2glColor3bv,
+    recPS2glColor3d,
+    recPS2glColor3dv,
+    recPS2glColor3f,
+    recPS2glColor3fv,
+    recPS2glColor3i,
+    recPS2glColor3iv,
+    recPS2glColor3s,
+    recPS2glColor3sv,
+    recPS2glColor3ub,
+    recPS2glColor3ubv,
+    recPS2glColor3ui,
+    recPS2glColor3uiv,
+    recPS2glColor3us,
+    recPS2glColor3usv,
+    recPS2glColor4b,
+    recPS2glColor4bv,
+    recPS2glColor4d,
+    recPS2glColor4dv,
+    recPS2glColor4f,
+    recPS2glColor4fv,
+    recPS2glColor4i,
+    recPS2glColor4iv,
+    recPS2glColor4s,
+    recPS2glColor4sv,
+    recPS2glColor4ub,
+    recPS2glColor4ubv,
+    recPS2glColor4ui,
+    recPS2glColor4uiv,
+    recPS2glColor4us,
+    recPS2glColor4usv,
+    recPS2glColorMask,
+    recPS2glColorMaterial,
+    impPS2glColorPointer,
+    recPS2glCopyPixels,
+    recPS2glCopyTexImage1D,
+    recPS2glCopyTexImage2D,
+    recPS2glCopyTexSubImage1D,
+    recPS2glCopyTexSubImage2D,
+    recPS2glCullFace,
+    impPS2glDeleteLists,
+    impPS2glDeleteTextures,
+    recPS2glDepthFunc,
+    recPS2glDepthMask,
+    recPS2glDepthRange,
+    recPS2glDisable,
+    recPS2glDisableClientState,
+    recPS2glDrawArrays,
+    recPS2glDrawBuffer,
+    recPS2glDrawElements,
+    recPS2glDrawPixels,
+    recPS2glEdgeFlag,
+    impPS2glEdgeFlagPointer,
+    recPS2glEdgeFlagv,
+    recPS2glEnable,
+    recPS2glEnableClientState,
+    recPS2glEnd,
+    impPS2glEndList,
+    recPS2glEvalCoord1d,
+    recPS2glEvalCoord1dv,
+    recPS2glEvalCoord1f,
+    recPS2glEvalCoord1fv,
+    recPS2glEvalCoord2d,
+    recPS2glEvalCoord2dv,
+    recPS2glEvalCoord2f,
+    recPS2glEvalCoord2fv,
+    recPS2glEvalMesh1,
+    recPS2glEvalMesh2,
+    recPS2glEvalPoint1,
+    recPS2glEvalPoint2,
+    impPS2glFeedbackBuffer,
+    impPS2glFinish,
+    impPS2glFlush,
+    recPS2glFogf,
+    recPS2glFogfv,
+    recPS2glFogi,
+    recPS2glFogiv,
+    recPS2glFrontFace,
+    recPS2glFrustum,
+    impPS2glGenLists,
+    impPS2glGenTextures,
+    impPS2glGetBooleanv,
+    impPS2glGetClipPlane,
+    impPS2glGetDoublev,
+    impPS2glGetError,
+    impPS2glGetFloatv,
+    impPS2glGetIntegerv,
+    impPS2glGetLightfv,
+    impPS2glGetLightiv,
+    impPS2glGetMapdv,
+    impPS2glGetMapfv,
+    impPS2glGetMapiv,
+    impPS2glGetMaterialfv,
+    impPS2glGetMaterialiv,
+    impPS2glGetPixelMapfv,
+    impPS2glGetPixelMapuiv,
+    impPS2glGetPixelMapusv,
+    impPS2glGetPointerv,
+    impPS2glGetPolygonStipple,
+    impPS2glGetString,
+    impPS2glGetTexEnvfv,
+    impPS2glGetTexEnviv,
+    impPS2glGetTexGendv,
+    impPS2glGetTexGenfv,
+    impPS2glGetTexGeniv,
+    impPS2glGetTexImage,
+    impPS2glGetTexLevelParameterfv,
+    impPS2glGetTexLevelParameteriv,
+    impPS2glGetTexParameterfv,
+    impPS2glGetTexParameteriv,
+    recPS2glHint,
+    recPS2glIndexMask,
+    impPS2glIndexPointer,
+    recPS2glIndexd,
+    recPS2glIndexdv,
+    recPS2glIndexf,
+    recPS2glIndexfv,
+    recPS2glIndexi,
+    recPS2glIndexiv,
+    recPS2glIndexs,
+    recPS2glIndexsv,
+    recPS2glIndexub,
+    recPS2glIndexubv,
+    recPS2glInitNames,
+    impPS2glInterleavedArrays,
+    impPS2glIsEnabled,
+    impPS2glIsList,
+    impPS2glIsTexture,
+    recPS2glLightModelf,
+    recPS2glLightModelfv,
+    recPS2glLightModeli,
+    recPS2glLightModeliv,
+    recPS2glLightf,
+    recPS2glLightfv,
+    recPS2glLighti,
+    recPS2glLightiv,
+    recPS2glLineStipple,
+    recPS2glLineWidth,
+    recPS2glListBase,
+    recPS2glLoadIdentity,
+    recPS2glLoadMatrixd,
+    recPS2glLoadMatrixf,
+    recPS2glLoadName,
+    recPS2glLogicOp,
+    recPS2glMap1d,
+    recPS2glMap1f,
+    recPS2glMap2d,
+    recPS2glMap2f,
+    recPS2glMapGrid1d,
+    recPS2glMapGrid1f,
+    recPS2glMapGrid2d,
+    recPS2glMapGrid2f,
+    recPS2glMaterialf,
+    recPS2glMaterialfv,
+    recPS2glMateriali,
+    recPS2glMaterialiv,
+    recPS2glMatrixMode,
+    recPS2glMultMatrixd,
+    recPS2glMultMatrixf,
+    recPS2glNewList,
+    recPS2glNormal3b,
+    recPS2glNormal3bv,
+    recPS2glNormal3d,
+    recPS2glNormal3dv,
+    recPS2glNormal3f,
+    recPS2glNormal3fv,
+    recPS2glNormal3i,
+    recPS2glNormal3iv,
+    recPS2glNormal3s,
+    recPS2glNormal3sv,
+    impPS2glNormalPointer,
+    recPS2glOrtho,
+    recPS2glPassThrough,
+    recPS2glPixelMapfv,
+    recPS2glPixelMapuiv,
+    recPS2glPixelMapusv,
+    impPS2glPixelStoref,
+    impPS2glPixelStorei,
+    recPS2glPixelTransferf,
+    recPS2glPixelTransferi,
+    recPS2glPixelZoom,
+    recPS2glPointSize,
+    recPS2glPolygonMode,
+    recPS2glPolygonOffset,
+    recPS2glPolygonStipple,
+    recPS2glPopAttrib,
+    recPS2glPopClientAttrib,
+    recPS2glPopMatrix,
+    recPS2glPopName,
+    recPS2glPrioritizeTextures,
+    recPS2glPushAttrib,
+    recPS2glPushClientAttrib,
+    recPS2glPushMatrix,
+    recPS2glPushName,
+    recPS2glRasterPos2d,
+    recPS2glRasterPos2dv,
+    recPS2glRasterPos2f,
+    recPS2glRasterPos2fv,
+    recPS2glRasterPos2i,
+    recPS2glRasterPos2iv,
+    recPS2glRasterPos2s,
+    recPS2glRasterPos2sv,
+    recPS2glRasterPos3d,
+    recPS2glRasterPos3dv,
+    recPS2glRasterPos3f,
+    recPS2glRasterPos3fv,
+    recPS2glRasterPos3i,
+    recPS2glRasterPos3iv,
+    recPS2glRasterPos3s,
+    recPS2glRasterPos3sv,
+    recPS2glRasterPos4d,
+    recPS2glRasterPos4dv,
+    recPS2glRasterPos4f,
+    recPS2glRasterPos4fv,
+    recPS2glRasterPos4i,
+    recPS2glRasterPos4iv,
+    recPS2glRasterPos4s,
+    recPS2glRasterPos4sv,
+    recPS2glReadBuffer,
+    impPS2glReadPixels,
+    recPS2glRectd,
+    recPS2glRectdv,
+    recPS2glRectf,
+    recPS2glRectfv,
+    recPS2glRecti,
+    recPS2glRectiv,
+    recPS2glRects,
+    recPS2glRectsv,
+    impPS2glRenderMode,
+    recPS2glRotated,
+    recPS2glRotatef,
+    recPS2glScaled,
+    recPS2glScalef,
+    recPS2glScissor,
+    impPS2glSelectBuffer,
+    recPS2glShadeModel,
+    recPS2glStencilFunc,
+    recPS2glStencilMask,
+    recPS2glStencilOp,
+    recPS2glTexCoord1d,
+    recPS2glTexCoord1dv,
+    recPS2glTexCoord1f,
+    recPS2glTexCoord1fv,
+    recPS2glTexCoord1i,
+    recPS2glTexCoord1iv,
+    recPS2glTexCoord1s,
+    recPS2glTexCoord1sv,
+    recPS2glTexCoord2d,
+    recPS2glTexCoord2dv,
+    recPS2glTexCoord2f,
+    recPS2glTexCoord2fv,
+    recPS2glTexCoord2i,
+    recPS2glTexCoord2iv,
+    recPS2glTexCoord2s,
+    recPS2glTexCoord2sv,
+    recPS2glTexCoord3d,
+    recPS2glTexCoord3dv,
+    recPS2glTexCoord3f,
+    recPS2glTexCoord3fv,
+    recPS2glTexCoord3i,
+    recPS2glTexCoord3iv,
+    recPS2glTexCoord3s,
+    recPS2glTexCoord3sv,
+    recPS2glTexCoord4d,
+    recPS2glTexCoord4dv,
+    recPS2glTexCoord4f,
+    recPS2glTexCoord4fv,
+    recPS2glTexCoord4i,
+    recPS2glTexCoord4iv,
+    recPS2glTexCoord4s,
+    recPS2glTexCoord4sv,
+    impPS2glTexCoordPointer,
+    recPS2glTexEnvf,
+    recPS2glTexEnvfv,
+    recPS2glTexEnvi,
+    recPS2glTexEnviv,
+    recPS2glTexGend,
+    recPS2glTexGendv,
+    recPS2glTexGenf,
+    recPS2glTexGenfv,
+    recPS2glTexGeni,
+    recPS2glTexGeniv,
+    recPS2glTexImage1D,
+    recPS2glTexImage2D,
+    recPS2glTexParameterf,
+    recPS2glTexParameterfv,
+    recPS2glTexParameteri,
+    recPS2glTexParameteriv,
+    recPS2glTexSubImage1D,
+    recPS2glTexSubImage2D,
+    recPS2glTranslated,
+    recPS2glTranslatef,
+    recPS2glVertex2d,
+    recPS2glVertex2dv,
+    recPS2glVertex2f,
+    recPS2glVertex2fv,
+    recPS2glVertex2i,
+    recPS2glVertex2iv,
+    recPS2glVertex2s,
+    recPS2glVertex2sv,
+    recPS2glVertex3d,
+    recPS2glVertex3dv,
+    recPS2glVertex3f,
+    recPS2glVertex3fv,
+    recPS2glVertex3i,
+    recPS2glVertex3iv,
+    recPS2glVertex3s,
+    recPS2glVertex3sv,
+    recPS2glVertex4d,
+    recPS2glVertex4dv,
+    recPS2glVertex4f,
+    recPS2glVertex4fv,
+    recPS2glVertex4i,
+    recPS2glVertex4iv,
+    recPS2glVertex4s,
+    recPS2glVertex4sv,
+    impPS2glVertexPointer,
+    recPS2glViewport,
+    recPS2glColorTableEXT,
+    recPS2glColorSubTableEXT,
+    recPS2glGetColorTableEXT,
+    recPS2glGetColorTableParameterivEXT,
+    recPS2glGetColorTableParameterfvEXT,
+    recPS2glSetGsRegister,
+    impPS2glGetGsRegister,
+    recPS2glActiveTextureARB,
+    recPS2glClientActiveTextureARB,
+    recPS2glMultiTexCoord1dARB,
+    recPS2glMultiTexCoord1dvARB,
+    recPS2glMultiTexCoord1fARB,
+    recPS2glMultiTexCoord1fvARB,
+    recPS2glMultiTexCoord1iARB,
+    recPS2glMultiTexCoord1ivARB,
+    recPS2glMultiTexCoord1sARB,
+    recPS2glMultiTexCoord1svARB,
+    recPS2glMultiTexCoord2dARB,
+    recPS2glMultiTexCoord2dvARB,
+    recPS2glMultiTexCoord2fARB,
+    recPS2glMultiTexCoord2fvARB,
+    recPS2glMultiTexCoord2iARB,
+    recPS2glMultiTexCoord2ivARB,
+    recPS2glMultiTexCoord2sARB,
+    recPS2glMultiTexCoord2svARB,
+    recPS2glMultiTexCoord3dARB,
+    recPS2glMultiTexCoord3dvARB,
+    recPS2glMultiTexCoord3fARB,
+    recPS2glMultiTexCoord3fvARB,
+    recPS2glMultiTexCoord3iARB,
+    recPS2glMultiTexCoord3ivARB,
+    recPS2glMultiTexCoord3sARB,
+    recPS2glMultiTexCoord3svARB,
+    recPS2glMultiTexCoord4dARB,
+    recPS2glMultiTexCoord4dvARB,
+    recPS2glMultiTexCoord4fARB,
+    recPS2glMultiTexCoord4fvARB,
+    recPS2glMultiTexCoord4iARB,
+    recPS2glMultiTexCoord4ivARB,
+    recPS2glMultiTexCoord4sARB,
+    recPS2glMultiTexCoord4svARB,
+    recPS2glMultiColor3bARB,
+    recPS2glMultiColor3bvARB,
+    recPS2glMultiColor3dARB,
+    recPS2glMultiColor3dvARB,
+    recPS2glMultiColor3fARB,
+    recPS2glMultiColor3fvARB,
+    recPS2glMultiColor3iARB,
+    recPS2glMultiColor3ivARB,
+    recPS2glMultiColor3sARB,
+    recPS2glMultiColor3svARB,
+    recPS2glMultiColor3ubARB,
+    recPS2glMultiColor3ubvARB,
+    recPS2glMultiColor3uiARB,
+    recPS2glMultiColor3uivARB,
+    recPS2glMultiColor3usARB,
+    recPS2glMultiColor3usvARB,
+    recPS2glMultiColor4bARB,
+    recPS2glMultiColor4bvARB,
+    recPS2glMultiColor4dARB,
+    recPS2glMultiColor4dvARB,
+    recPS2glMultiColor4fARB,
+    recPS2glMultiColor4fvARB,
+    recPS2glMultiColor4iARB,
+    recPS2glMultiColor4ivARB,
+    recPS2glMultiColor4sARB,
+    recPS2glMultiColor4svARB,
+    recPS2glMultiColor4ubARB,
+    recPS2glMultiColor4ubvARB,
+    recPS2glMultiColor4uiARB,
+    recPS2glMultiColor4uivARB,
+    recPS2glMultiColor4usARB,
+    recPS2glMultiColor4usvARB,
+    0,
+    0,
+    0,
+};
 void plyPS2glDrawElements(anon_29*);
 void plyPS2glDrawArrays(anon_26*);
 void plyPS2glBegin(anon_8*);
@@ -1713,28 +2634,6 @@ inline float PS2gl_xSqrt(float x)
     return r;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 30–53 */
-/* addr: 0x00154b90  size: 132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 31
- *   +0x0004 -> line 30
- *   +0x0008 -> line 31
- *   +0x000c -> line 30
- *   +0x0010 -> line 38
- *   +0x0014 -> line 40
- *   +0x0020 -> line 41
- *   +0x0028 -> line 42
- *   +0x0038 -> line 44
- *   +0x0040 -> line 46
- *   +0x0048 -> line 47
- *   +0x0060 -> line 48
- *   +0x006c -> line 49
- *   +0x0070 -> line 50
- *   +0x0078 -> line 52
- *   +0x007c -> line 53
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 tagListData** PS2glSearchList(unsigned int list)
 {
@@ -1760,36 +2659,6 @@ tagListData** PS2glSearchList(unsigned int list)
     return NULL;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 56–98 */
-/* addr: 0x00154aa0  size: 232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 56
- *   +0x0014 -> line 61
- *   +0x0024 -> line 62
- *   +0x0034 -> line 64
- *   +0x003c -> line 70
- *   +0x0040 -> line 68
- *   +0x0044 -> line 72
- *   +0x0050 -> line 76
- *   +0x0054 -> line 77
- *   +0x005c -> line 79
- *   +0x006c -> line 80
- *   +0x0070 -> line 83
- *   +0x0084 -> line 84
- *   +0x0088 -> line 87
- *   +0x008c -> line 85
- *   +0x0090 -> line 83
- *   +0x0094 -> line 86
- *   +0x0098 -> line 87
- *   +0x00a4 -> line 89
- *   +0x00b4 -> line 90
- *   +0x00b8 -> line 91
- *   +0x00bc -> line 93
- *   +0x00cc -> line 95
- *   +0x00d4 -> line 98
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tagListData** PS2glAddLists(unsigned int list, int range)
 {
     tagListNode* pNode;
@@ -1824,30 +2693,6 @@ tagListData** PS2glAddLists(unsigned int list, int range)
     return (tagListData**)pNode->apData;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 101–175 */
-/* addr: 0x001549f0  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 101
- *   +0x0014 -> line 106
- *   +0x001c -> line 123
- *   +0x0020 -> line 128
- *   +0x0028 -> line 135
- *   +0x0034 -> line 136
- *   +0x0038 -> line 137
- *   +0x0048 -> line 153
- *   +0x0050 -> line 157
- *   +0x005c -> line 162
- *   +0x0068 -> line 163
- *   +0x006c -> line 164
- *   +0x0070 -> line 165
- *   +0x007c -> line 170
- *   +0x0088 -> line 171
- *   +0x008c -> line 172
- *   +0x0090 -> line 174
- *   +0x0098 -> line 175
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glFreeListDataPartially(tagListData* pDataOfList)
 {
     tagGLprimbuf* pPrimBuf;
@@ -1883,42 +2728,6 @@ void PS2glFreeListDataPartially(tagListData* pDataOfList)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 178–248 */
-/* addr: 0x00154870  size: 372 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 178
- *   +0x001c -> line 183
- *   +0x0024 -> line 188
- *   +0x0028 -> line 186
- *   +0x002c -> line 187
- *   +0x0030 -> line 188
- *   +0x003c -> line 190
- *   +0x0048 -> line 191
- *   +0x004c -> line 192
- *   +0x0058 -> line 194
- *   +0x0064 -> line 195
- *   +0x0068 -> line 209
- *   +0x0070 -> line 212
- *   +0x0074 -> line 211
- *   +0x0078 -> line 212
- *   +0x0080 -> line 213
- *   +0x0084 -> line 214
- *   +0x0090 -> line 217
- *   +0x0098 -> line 220
- *   +0x00b0 -> line 221
- *   +0x00c8 -> line 222
- *   +0x00e0 -> line 223
- *   +0x00ec -> line 225
- *   +0x00f8 -> line 228
- *   +0x0100 -> line 242
- *   +0x0118 -> line 243
- *   +0x0130 -> line 244
- *   +0x013c -> line 246
- *   +0x0148 -> line 247
- *   +0x0154 -> line 248
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glFreeListData(tagListData* pDataOfList)
 {
     tagGLprimbuf* pNext;
@@ -1973,29 +2782,6 @@ void PS2glFreeListData(tagListData* pDataOfList)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 251–269 */
-/* addr: 0x001547d0  size: 156 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 251
- *   +0x0010 -> line 252
- *   +0x0020 -> line 253
- *   +0x002c -> line 254
- *   +0x0040 -> line 257
- *   +0x004c -> line 258
- *   +0x0050 -> line 261
- *   +0x0054 -> line 258
- *   +0x0058 -> line 259
- *   +0x005c -> line 260
- *   +0x0060 -> line 261
- *   +0x0064 -> line 262
- *   +0x006c -> line 263
- *   +0x0078 -> line 264
- *   +0x0080 -> line 266
- *   +0x0084 -> line 268
- *   +0x0088 -> line 269
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void* PS2glListSaveParamSpace(int cbParam)
 {
     tagGLlistdatas* pDatas;
@@ -2023,32 +2809,6 @@ void* PS2glListSaveParamSpace(int cbParam)
     return pBuf;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 272–291 */
-/* addr: 0x00154710  size: 188 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 272
- *   +0x001c -> line 273
- *   +0x002c -> line 274
- *   +0x0034 -> line 275
- *   +0x003c -> line 274
- *   +0x0040 -> line 275
- *   +0x0048 -> line 276
- *   +0x005c -> line 279
- *   +0x0068 -> line 280
- *   +0x006c -> line 283
- *   +0x0070 -> line 280
- *   +0x0074 -> line 281
- *   +0x0078 -> line 282
- *   +0x007c -> line 283
- *   +0x0080 -> line 284
- *   +0x0088 -> line 285
- *   +0x0094 -> line 286
- *   +0x009c -> line 288
- *   +0x00a0 -> line 290
- *   +0x00a4 -> line 291
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void* PS2glListSaveParam(void* pParam, int cbParam)
 {
     tagGLlistdatas* pDatas;
@@ -2077,35 +2837,6 @@ void* PS2glListSaveParam(void* pParam, int cbParam)
     return pBuf;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 294–328 */
-/* addr: 0x00154640  size: 204 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 294
- *   +0x0004 -> line 295
- *   +0x0008 -> line 294
- *   +0x0018 -> line 295
- *   +0x001c -> line 300
- *   +0x0020 -> line 301
- *   +0x0024 -> line 302
- *   +0x0030 -> line 305
- *   +0x004c -> line 308
- *   +0x0058 -> line 309
- *   +0x0068 -> line 311
- *   +0x006c -> line 312
- *   +0x0074 -> line 315
- *   +0x0078 -> line 316
- *   +0x0088 -> line 318
- *   +0x0090 -> line 319
- *   +0x0094 -> line 320
- *   +0x0098 -> line 322
- *   +0x00a4 -> line 323
- *   +0x00a8 -> line 325
- *   +0x00b4 -> line 328
- *   +0x00b8 -> line 327
- *   +0x00bc -> line 328
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tagGLlistnode* PS2glListAllocNode(int cbParams)
 {
     tagGLlistcalls* pCurCalls = g_PS2glContext.pCurListCalls;
@@ -2140,24 +2871,6 @@ tagGLlistnode* PS2glListAllocNode(int cbParams)
     return param0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 332–342 */
-/* addr: 0x00154590  size: 176 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 332
- *   +0x0004 -> line 333
- *   +0x0008 -> line 332
- *   +0x0020 -> line 333
- *   +0x0030 -> line 335
- *   +0x0038 -> line 338
- *   +0x0050 -> line 339
- *   +0x0068 -> line 340
- *   +0x0080 -> line 341
- *   +0x0084 -> line 340
- *   +0x0088 -> line 341
- *   +0x0098 -> line 342
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glSaveListCallMultiTex(unsigned int eCode, unsigned int texture, float (*pData)[4])
 {
     if (g_PS2glListVBuf.nCount >= 256)
@@ -2168,24 +2881,6 @@ void PS2glSaveListCallMultiTex(unsigned int eCode, unsigned int texture, float (
     g_PS2glListVBuf.nCount++;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 346–358 */
-/* addr: 0x001544e0  size: 164 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 346
- *   +0x0004 -> line 347
- *   +0x0008 -> line 346
- *   +0x0018 -> line 347
- *   +0x0028 -> line 349
- *   +0x0030 -> line 352
- *   +0x0048 -> line 354
- *   +0x0060 -> line 356
- *   +0x0078 -> line 357
- *   +0x007c -> line 356
- *   +0x0080 -> line 357
- *   +0x0090 -> line 358
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glSaveListCall(unsigned int eCode, float (*pData)[4])
 {
     if (g_PS2glListVBuf.nCount >= 256)
@@ -2196,33 +2891,6 @@ void PS2glSaveListCall(unsigned int eCode, float (*pData)[4])
     g_PS2glListVBuf.nCount++;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 361–387 */
-/* addr: 0x00154390  size: 328 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 361
- *   +0x0004 -> line 362
- *   +0x0008 -> line 361
- *   +0x0014 -> line 362
- *   +0x0030 -> line 364
- *   +0x0040 -> line 365
- *   +0x0050 -> line 367
- *   +0x005c -> line 369
- *   +0x0070 -> line 370
- *   +0x0088 -> line 371
- *   +0x00a0 -> line 372
- *   +0x00bc -> line 374
- *   +0x00d4 -> line 375
- *   +0x00f0 -> line 378
- *   +0x00fc -> line 381
- *   +0x0100 -> line 382
- *   +0x0104 -> line 381
- *   +0x0108 -> line 382
- *   +0x0114 -> line 383
- *   +0x0124 -> line 385
- *   +0x0134 -> line 387
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glListSaveVBuf(unsigned char EOP)
 {
     tagGLprimbuf* pBuf;
@@ -2246,26 +2914,6 @@ void PS2glListSaveVBuf(unsigned char EOP)
     g_PS2glContext.pCurListTexUnit = (int*)g_PS2glListVBuf.aeTexUnit;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 412–422 */
-/* addr: 0x00154320  size: 108 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 421
- *   +0x0008 -> line 412
- *   +0x0010 -> line 413
- *   +0x0018 -> line 414
- *   +0x0020 -> line 415
- *   +0x0028 -> line 417
- *   +0x0030 -> line 418
- *   +0x0038 -> line 412
- *   +0x0040 -> line 413
- *   +0x0048 -> line 414
- *   +0x0050 -> line 415
- *   +0x0058 -> line 417
- *   +0x0060 -> line 418
- *   +0x0064 -> line 422
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glResetPrimBuffer(void)
 {
     g_PS2glContext.pVBuf = g_PS2glContext.pVBuf0;
@@ -2277,97 +2925,6 @@ void PS2glResetPrimBuffer(void)
     g_PS2glContext.iBufCount = 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 453–552 */
-/* addr: 0x001540f0  size: 552 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 453
- *   +0x0004 -> line 462
- *   +0x0008 -> line 453
- *   +0x000c -> line 492
- *   +0x0010 -> line 462
- *   +0x0014 -> line 465
- *   +0x0018 -> line 462
- *   +0x001c -> line 465
- *   +0x0020 -> line 483
- *   +0x0024 -> line 474
- *   +0x0030 -> line 466
- *   +0x0034 -> line 474
- *   +0x0038 -> line 466
- *   +0x003c -> line 483
- *   +0x0040 -> line 467
- *   +0x0044 -> line 475
- *   +0x0048 -> line 467
- *   +0x004c -> line 484
- *   +0x0050 -> line 468
- *   +0x0054 -> line 476
- *   +0x0058 -> line 468
- *   +0x005c -> line 485
- *   +0x0060 -> line 470
- *   +0x0064 -> line 477
- *   +0x0068 -> line 470
- *   +0x006c -> line 486
- *   +0x0070 -> line 471
- *   +0x0074 -> line 479
- *   +0x0078 -> line 471
- *   +0x007c -> line 488
- *   +0x0080 -> line 480
- *   +0x0084 -> line 492
- *   +0x0090 -> line 494
- *   +0x0094 -> line 501
- *   +0x0098 -> line 494
- *   +0x009c -> line 495
- *   +0x00a4 -> line 496
- *   +0x00ac -> line 497
- *   +0x00b4 -> line 498
- *   +0x00bc -> line 499
- *   +0x00c4 -> line 501
- *   +0x00d4 -> line 503
- *   +0x00dc -> line 504
- *   +0x00e4 -> line 505
- *   +0x00ec -> line 506
- *   +0x00f4 -> line 507
- *   +0x00fc -> line 508
- *   +0x0100 -> line 509
- *   +0x0108 -> line 512
- *   +0x0110 -> line 513
- *   +0x0118 -> line 514
- *   +0x0120 -> line 515
- *   +0x0128 -> line 516
- *   +0x0130 -> line 517
- *   +0x0138 -> line 519
- *   +0x0140 -> line 520
- *   +0x0148 -> line 521
- *   +0x0150 -> line 522
- *   +0x0158 -> line 523
- *   +0x0160 -> line 524
- *   +0x0168 -> line 528
- *   +0x016c -> line 550
- *   +0x0170 -> line 544
- *   +0x0174 -> line 550
- *   +0x0178 -> line 544
- *   +0x0184 -> line 545
- *   +0x0194 -> line 528
- *   +0x0198 -> line 529
- *   +0x01a0 -> line 530
- *   +0x01a8 -> line 531
- *   +0x01b0 -> line 532
- *   +0x01b8 -> line 533
- *   +0x01c0 -> line 545
- *   +0x01c4 -> line 535
- *   +0x01c8 -> line 544
- *   +0x01cc -> line 535
- *   +0x01d0 -> line 536
- *   +0x01d8 -> line 537
- *   +0x01e0 -> line 538
- *   +0x01e8 -> line 539
- *   +0x01f0 -> line 540
- *   +0x01f8 -> line 545
- *   +0x01fc -> line 550
- *   +0x0208 -> line 551
- *   +0x021c -> line 552
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glListAssembleQuads(void)
 {
     float (*pV1)[4];
@@ -2464,90 +3021,6 @@ void PS2glListAssembleQuads(void)
     g_PS2glContext.iBufCount = iQuadCount * 6;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 563–635 */
-/* addr: 0x00153e70  size: 628 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 563
- *   +0x0008 -> line 565
- *   +0x000c -> line 570
- *   +0x0010 -> line 566
- *   +0x0014 -> line 570
- *   +0x0018 -> line 567
- *   +0x001c -> line 565
- *   +0x0020 -> line 566
- *   +0x0024 -> line 567
- *   +0x0028 -> line 570
- *   +0x0030 -> line 572
- *   +0x0034 -> line 573
- *   +0x0044 -> line 574
- *   +0x0050 -> line 575
- *   +0x0060 -> line 576
- *   +0x0068 -> line 577
- *   +0x006c -> line 578
- *   +0x007c -> line 579
- *   +0x0088 -> line 580
- *   +0x0098 -> line 581
- *   +0x00a0 -> line 582
- *   +0x00a4 -> line 583
- *   +0x00b4 -> line 584
- *   +0x00c0 -> line 585
- *   +0x00d0 -> line 586
- *   +0x00d8 -> line 588
- *   +0x00e8 -> line 589
- *   +0x00f0 -> line 592
- *   +0x00fc -> line 598
- *   +0x0100 -> line 593
- *   +0x0104 -> line 598
- *   +0x0108 -> line 594
- *   +0x010c -> line 595
- *   +0x0110 -> line 592
- *   +0x0114 -> line 596
- *   +0x0118 -> line 593
- *   +0x011c -> line 595
- *   +0x0120 -> line 594
- *   +0x0124 -> line 593
- *   +0x0128 -> line 594
- *   +0x012c -> line 598
- *   +0x0134 -> line 600
- *   +0x0138 -> line 601
- *   +0x013c -> line 600
- *   +0x0140 -> line 601
- *   +0x0144 -> line 602
- *   +0x0154 -> line 603
- *   +0x0160 -> line 604
- *   +0x0170 -> line 605
- *   +0x0178 -> line 606
- *   +0x0180 -> line 607
- *   +0x0190 -> line 608
- *   +0x0198 -> line 609
- *   +0x01a8 -> line 610
- *   +0x01b0 -> line 611
- *   +0x01b8 -> line 612
- *   +0x01c8 -> line 613
- *   +0x01d0 -> line 614
- *   +0x01e0 -> line 615
- *   +0x01e8 -> line 617
- *   +0x01f8 -> line 619
- *   +0x020c -> line 620
- *   +0x0214 -> line 621
- *   +0x0218 -> line 622
- *   +0x0220 -> line 624
- *   +0x0224 -> line 625
- *   +0x0228 -> line 626
- *   +0x022c -> line 627
- *   +0x0230 -> line 628
- *   +0x0234 -> line 629
- *   +0x0238 -> line 631
- *   +0x0240 -> line 634
- *   +0x024c -> line 632
- *   +0x0250 -> line 633
- *   +0x0254 -> line 632
- *   +0x0258 -> line 633
- *   +0x025c -> line 634
- *   +0x026c -> line 635
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glComputeBS(float* pfvBS, float (*pV)[4], int iCount, float* pBB, unsigned char bDivQ)
 {
     int i;
@@ -2641,28 +3114,6 @@ void PS2glComputeBS(float* pfvBS, float (*pV)[4], int iCount, float* pBB, unsign
     pfvBS[3] = PS2gl_xSqrt(g_fBSMultiplicator * (fWidth * fWidth + fHeight * fHeight + fDepth * fDepth));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 641–665 */
-/* addr: 0x00153dd0  size: 148 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 641
- *   +0x0008 -> line 645
- *   +0x0020 -> line 646
- *   +0x0028 -> line 649
- *   +0x0040 -> line 650
- *   +0x0048 -> line 653
- *   +0x0050 -> line 651
- *   +0x0054 -> line 653
- *   +0x005c -> line 654
- *   +0x0064 -> line 659
- *   +0x0068 -> line 661
- *   +0x006c -> line 659
- *   +0x0070 -> line 661
- *   +0x0074 -> line 659
- *   +0x0078 -> line 661
- *   +0x008c -> line 665
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glMergeBB(float* pDstBB, float* pSrcBB)
 {
     int i;
@@ -2687,30 +3138,6 @@ void PS2glMergeBB(float* pDstBB, float* pSrcBB)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 671–678 */
-/* addr: 0x00153d50  size: 124 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 671
- *   +0x000c -> line 673
- *   +0x0014 -> line 671
- *   +0x0018 -> line 672
- *   +0x0020 -> line 671
- *   +0x0024 -> line 673
- *   +0x0028 -> line 671
- *   +0x002c -> line 673
- *   +0x0030 -> line 674
- *   +0x0034 -> line 672
- *   +0x003c -> line 674
- *   +0x0040 -> line 677
- *   +0x004c -> line 675
- *   +0x0050 -> line 677
- *   +0x0054 -> line 675
- *   +0x005c -> line 676
- *   +0x0068 -> line 677
- *   +0x0074 -> line 678
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glComputeBSfromBB(float* pfvBS, float* pBB)
 {
     float* pfFirst;
@@ -2729,623 +3156,6 @@ void PS2glComputeBSfromBB(float* pfvBS, float* pBB)
     pfvBS[3] = PS2gl_xSqrt(g_fBSMultiplicator * (fWidth * fWidth + fHeight * fHeight + fDepth * fDepth));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 686–1339 */
-/* addr: 0x001526c0  size: 5776 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 686
- *   +0x0004 -> line 695
- *   +0x0008 -> line 686
- *   +0x0030 -> line 695
- *   +0x0040 -> line 698
- *   +0x006c -> line 701
- *   +0x00e4 -> line 702
- *   +0x00ec -> line 704
- *   +0x0168 -> line 709
- *   +0x0184 -> line 710
- *   +0x0190 -> line 711
- *   +0x01ac -> line 712
- *   +0x01b4 -> line 713
- *   +0x01c4 -> line 714
- *   +0x01d8 -> line 715
- *   +0x01e0 -> line 717
- *   +0x01ec -> line 718
- *   +0x0208 -> line 720
- *   +0x0218 -> line 721
- *   +0x0220 -> line 722
- *   +0x022c -> line 723
- *   +0x0244 -> line 724
- *   +0x0250 -> line 725
- *   +0x0268 -> line 726
- *   +0x0278 -> line 728
- *   +0x027c -> line 729
- *   +0x0280 -> line 728
- *   +0x0284 -> line 735
- *   +0x0288 -> line 729
- *   +0x028c -> line 735
- *   +0x0290 -> line 729
- *   +0x0294 -> line 728
- *   +0x0298 -> line 729
- *   +0x029c -> line 735
- *   +0x02a8 -> line 737
- *   +0x02b4 -> line 739
- *   +0x02b8 -> line 740
- *   +0x02bc -> line 744
- *   +0x02c8 -> line 746
- *   +0x02d4 -> line 750
- *   +0x02ec -> line 751
- *   +0x02fc -> line 752
- *   +0x0304 -> line 754
- *   +0x0318 -> line 756
- *   +0x032c -> line 758
- *   +0x0344 -> line 759
- *   +0x0348 -> line 758
- *   +0x0350 -> line 759
- *   +0x035c -> line 761
- *   +0x0364 -> line 763
- *   +0x0368 -> line 766
- *   +0x037c -> line 768
- *   +0x038c -> line 770
- *   +0x0390 -> line 774
- *   +0x0394 -> line 770
- *   +0x0398 -> line 781
- *   +0x039c -> line 779
- *   +0x03a0 -> line 772
- *   +0x03a4 -> line 779
- *   +0x03a8 -> line 774
- *   +0x03ac -> line 780
- *   +0x03b0 -> line 779
- *   +0x03b4 -> line 780
- *   +0x03b8 -> line 793
- *   +0x03bc -> line 780
- *   +0x03c0 -> line 785
- *   +0x03c4 -> line 781
- *   +0x03c8 -> line 786
- *   +0x03d4 -> line 794
- *   +0x03d8 -> line 781
- *   +0x03dc -> line 784
- *   +0x03e0 -> line 781
- *   +0x03e4 -> line 784
- *   +0x03ec -> line 785
- *   +0x03f0 -> line 784
- *   +0x03f4 -> line 785
- *   +0x0400 -> line 789
- *   +0x0404 -> line 785
- *   +0x0410 -> line 786
- *   +0x0420 -> line 789
- *   +0x0428 -> line 794
- *   +0x042c -> line 789
- *   +0x0438 -> line 794
- *   +0x0444 -> line 795
- *   +0x044c -> line 797
- *   +0x0450 -> line 795
- *   +0x0454 -> line 797
- *   +0x0458 -> line 795
- *   +0x045c -> line 797
- *   +0x0468 -> line 799
- *   +0x0474 -> line 802
- *   +0x0478 -> line 804
- *   +0x047c -> line 802
- *   +0x0480 -> line 805
- *   +0x0484 -> line 802
- *   +0x0488 -> line 815
- *   +0x0490 -> line 802
- *   +0x0494 -> line 815
- *   +0x0498 -> line 803
- *   +0x04a4 -> line 804
- *   +0x04ac -> line 814
- *   +0x04b0 -> line 805
- *   +0x04b4 -> line 814
- *   +0x04b8 -> line 806
- *   +0x04bc -> line 815
- *   +0x04c4 -> line 817
- *   +0x04c8 -> line 818
- *   +0x04cc -> line 819
- *   +0x04d0 -> line 820
- *   +0x04d4 -> line 817
- *   +0x04d8 -> line 818
- *   +0x04dc -> line 819
- *   +0x04e0 -> line 820
- *   +0x04e4 -> line 817
- *   +0x04e8 -> line 818
- *   +0x04ec -> line 819
- *   +0x04f0 -> line 820
- *   +0x04f4 -> line 817
- *   +0x04f8 -> line 818
- *   +0x04fc -> line 819
- *   +0x0500 -> line 821
- *   +0x0504 -> line 820
- *   +0x0508 -> line 821
- *   +0x0510 -> line 822
- *   +0x0518 -> line 823
- *   +0x0524 -> line 824
- *   +0x0528 -> line 825
- *   +0x0534 -> line 826
- *   +0x0540 -> line 827
- *   +0x054c -> line 828
- *   +0x0550 -> line 829
- *   +0x055c -> line 830
- *   +0x0568 -> line 831
- *   +0x0574 -> line 832
- *   +0x0578 -> line 833
- *   +0x0584 -> line 834
- *   +0x0590 -> line 835
- *   +0x059c -> line 836
- *   +0x05a0 -> line 838
- *   +0x05a8 -> line 839
- *   +0x05ac -> line 838
- *   +0x05c4 -> line 839
- *   +0x05dc -> line 841
- *   +0x05e0 -> line 840
- *   +0x05e4 -> line 841
- *   +0x0600 -> line 843
- *   +0x0604 -> line 844
- *   +0x0610 -> line 847
- *   +0x0618 -> line 848
- *   +0x0620 -> line 851
- *   +0x0624 -> line 853
- *   +0x0628 -> line 851
- *   +0x062c -> line 854
- *   +0x0630 -> line 851
- *   +0x0634 -> line 862
- *   +0x0638 -> line 851
- *   +0x063c -> line 852
- *   +0x0648 -> line 853
- *   +0x0650 -> line 858
- *   +0x0654 -> line 854
- *   +0x0658 -> line 858
- *   +0x065c -> line 855
- *   +0x0660 -> line 862
- *   +0x0668 -> line 864
- *   +0x0678 -> line 865
- *   +0x067c -> line 866
- *   +0x0694 -> line 867
- *   +0x0698 -> line 868
- *   +0x069c -> line 867
- *   +0x06a8 -> line 868
- *   +0x06c4 -> line 870
- *   +0x06c8 -> line 871
- *   +0x06d8 -> line 874
- *   +0x06e0 -> line 879
- *   +0x06e4 -> line 878
- *   +0x06e8 -> line 880
- *   +0x06ec -> line 878
- *   +0x06f0 -> line 884
- *   +0x06f4 -> line 878
- *   +0x06f8 -> line 879
- *   +0x0700 -> line 884
- *   +0x0704 -> line 880
- *   +0x0708 -> line 884
- *   +0x070c -> line 881
- *   +0x0710 -> line 884
- *   +0x0718 -> line 885
- *   +0x0728 -> line 889
- *   +0x073c -> line 891
- *   +0x0748 -> line 893
- *   +0x0754 -> line 896
- *   +0x0758 -> line 898
- *   +0x075c -> line 896
- *   +0x0760 -> line 899
- *   +0x0764 -> line 896
- *   +0x0768 -> line 909
- *   +0x0770 -> line 896
- *   +0x0774 -> line 909
- *   +0x0778 -> line 897
- *   +0x0784 -> line 898
- *   +0x078c -> line 908
- *   +0x0790 -> line 899
- *   +0x0794 -> line 908
- *   +0x0798 -> line 900
- *   +0x079c -> line 909
- *   +0x07a4 -> line 911
- *   +0x07a8 -> line 915
- *   +0x07ac -> line 912
- *   +0x07b0 -> line 911
- *   +0x07b4 -> line 912
- *   +0x07bc -> line 911
- *   +0x07c4 -> line 912
- *   +0x07c8 -> line 914
- *   +0x07cc -> line 912
- *   +0x07d4 -> line 914
- *   +0x07e8 -> line 915
- *   +0x07fc -> line 917
- *   +0x0800 -> line 916
- *   +0x0804 -> line 917
- *   +0x0820 -> line 919
- *   +0x0824 -> line 920
- *   +0x0830 -> line 923
- *   +0x0838 -> line 940
- *   +0x083c -> line 927
- *   +0x0840 -> line 929
- *   +0x0844 -> line 927
- *   +0x0848 -> line 940
- *   +0x084c -> line 930
- *   +0x0850 -> line 927
- *   +0x0854 -> line 940
- *   +0x0858 -> line 928
- *   +0x0864 -> line 929
- *   +0x086c -> line 939
- *   +0x0870 -> line 930
- *   +0x0874 -> line 939
- *   +0x0878 -> line 931
- *   +0x087c -> line 940
- *   +0x0884 -> line 942
- *   +0x0888 -> line 950
- *   +0x088c -> line 943
- *   +0x0890 -> line 944
- *   +0x0894 -> line 945
- *   +0x0898 -> line 942
- *   +0x089c -> line 945
- *   +0x08a0 -> line 943
- *   +0x08a4 -> line 942
- *   +0x08a8 -> line 944
- *   +0x08ac -> line 942
- *   +0x08b0 -> line 945
- *   +0x08b4 -> line 948
- *   +0x08b8 -> line 943
- *   +0x08c0 -> line 944
- *   +0x08c4 -> line 948
- *   +0x08d4 -> line 944
- *   +0x08d8 -> line 945
- *   +0x08dc -> line 949
- *   +0x08e0 -> line 945
- *   +0x08e8 -> line 949
- *   +0x08fc -> line 950
- *   +0x0914 -> line 952
- *   +0x0918 -> line 951
- *   +0x091c -> line 952
- *   +0x0938 -> line 954
- *   +0x093c -> line 955
- *   +0x0948 -> line 959
- *   +0x0950 -> line 960
- *   +0x0958 -> line 963
- *   +0x095c -> line 965
- *   +0x0960 -> line 963
- *   +0x0964 -> line 966
- *   +0x0968 -> line 963
- *   +0x096c -> line 971
- *   +0x0970 -> line 963
- *   +0x0974 -> line 964
- *   +0x0980 -> line 965
- *   +0x0988 -> line 970
- *   +0x098c -> line 966
- *   +0x0990 -> line 970
- *   +0x0994 -> line 971
- *   +0x099c -> line 973
- *   +0x09ac -> line 974
- *   +0x09c0 -> line 975
- *   +0x09c4 -> line 976
- *   +0x09e0 -> line 977
- *   +0x09fc -> line 979
- *   +0x0a0c -> line 980
- *   +0x0a1c -> line 983
- *   +0x0a24 -> line 988
- *   +0x0a28 -> line 987
- *   +0x0a2c -> line 989
- *   +0x0a30 -> line 987
- *   +0x0a34 -> line 993
- *   +0x0a38 -> line 987
- *   +0x0a3c -> line 988
- *   +0x0a44 -> line 993
- *   +0x0a48 -> line 989
- *   +0x0a4c -> line 993
- *   +0x0a50 -> line 990
- *   +0x0a54 -> line 993
- *   +0x0a5c -> line 994
- *   +0x0a6c -> line 998
- *   +0x0a80 -> line 1001
- *   +0x0a84 -> line 1011
- *   +0x0a88 -> line 1001
- *   +0x0a8c -> line 1003
- *   +0x0a90 -> line 1001
- *   +0x0a94 -> line 1011
- *   +0x0a98 -> line 1004
- *   +0x0a9c -> line 1011
- *   +0x0aa0 -> line 1001
- *   +0x0aa4 -> line 1011
- *   +0x0aa8 -> line 1002
- *   +0x0ab4 -> line 1003
- *   +0x0abc -> line 1010
- *   +0x0ac0 -> line 1004
- *   +0x0ac4 -> line 1010
- *   +0x0ac8 -> line 1005
- *   +0x0acc -> line 1011
- *   +0x0ad4 -> line 1014
- *   +0x0b14 -> line 1015
- *   +0x0b58 -> line 1016
- *   +0x0b9c -> line 1017
- *   +0x0be0 -> line 1018
- *   +0x0bec -> line 1019
- *   +0x0bf0 -> line 1022
- *   +0x0bfc -> line 1023
- *   +0x0c00 -> line 1026
- *   +0x0c0c -> line 1027
- *   +0x0c10 -> line 1030
- *   +0x0c1c -> line 1031
- *   +0x0c20 -> line 1035
- *   +0x0c28 -> line 1036
- *   +0x0c2c -> line 1035
- *   +0x0c44 -> line 1036
- *   +0x0c5c -> line 1037
- *   +0x0c60 -> line 1038
- *   +0x0c64 -> line 1037
- *   +0x0c68 -> line 1038
- *   +0x0c84 -> line 1040
- *   +0x0c88 -> line 1041
- *   +0x0c94 -> line 1044
- *   +0x0c9c -> line 1047
- *   +0x0ca4 -> line 1050
- *   +0x0ca8 -> line 1051
- *   +0x0cac -> line 1050
- *   +0x0cb0 -> line 1056
- *   +0x0cb4 -> line 1050
- *   +0x0cbc -> line 1052
- *   +0x0cc0 -> line 1051
- *   +0x0cc8 -> line 1056
- *   +0x0ccc -> line 1052
- *   +0x0cd0 -> line 1056
- *   +0x0cd4 -> line 1053
- *   +0x0cd8 -> line 1056
- *   +0x0ce0 -> line 1057
- *   +0x0cf0 -> line 1061
- *   +0x0cf8 -> line 1064
- *   +0x0cfc -> line 1065
- *   +0x0d00 -> line 1064
- *   +0x0d04 -> line 1066
- *   +0x0d08 -> line 1064
- *   +0x0d10 -> line 1069
- *   +0x0d14 -> line 1065
- *   +0x0d18 -> line 1066
- *   +0x0d1c -> line 1069
- *   +0x0d24 -> line 1070
- *   +0x0d28 -> line 1074
- *   +0x0d2c -> line 1077
- *   +0x0d30 -> line 1074
- *   +0x0d34 -> line 1077
- *   +0x0d38 -> line 1074
- *   +0x0d3c -> line 1077
- *   +0x0d44 -> line 1085
- *   +0x0d58 -> line 1102
- *   +0x0d5c -> line 1104
- *   +0x0d74 -> line 1105
- *   +0x0d80 -> line 1106
- *   +0x0d98 -> line 1109
- *   +0x0da8 -> line 1114
- *   +0x0dac -> line 1111
- *   +0x0db4 -> line 1112
- *   +0x0dc4 -> line 1114
- *   +0x0dd4 -> line 1116
- *   +0x0de4 -> line 1119
- *   +0x0de8 -> line 1122
- *   +0x0dec -> line 1119
- *   +0x0df0 -> line 1121
- *   +0x0df4 -> line 1119
- *   +0x0df8 -> line 1123
- *   +0x0dfc -> line 1119
- *   +0x0e00 -> line 1123
- *   +0x0e04 -> line 1119
- *   +0x0e14 -> line 1122
- *   +0x0e18 -> line 1123
- *   +0x0e24 -> line 1124
- *   +0x0e2c -> line 1126
- *   +0x0e30 -> line 1124
- *   +0x0e34 -> line 1126
- *   +0x0e38 -> line 1124
- *   +0x0e3c -> line 1126
- *   +0x0e48 -> line 1128
- *   +0x0e54 -> line 1131
- *   +0x0e58 -> line 1133
- *   +0x0e5c -> line 1131
- *   +0x0e60 -> line 1134
- *   +0x0e64 -> line 1131
- *   +0x0e68 -> line 1139
- *   +0x0e6c -> line 1131
- *   +0x0e70 -> line 1132
- *   +0x0e7c -> line 1133
- *   +0x0e84 -> line 1138
- *   +0x0e88 -> line 1134
- *   +0x0e8c -> line 1138
- *   +0x0e90 -> line 1139
- *   +0x0e98 -> line 1141
- *   +0x0ea8 -> line 1142
- *   +0x0ebc -> line 1143
- *   +0x0ec0 -> line 1144
- *   +0x0ee0 -> line 1145
- *   +0x0efc -> line 1147
- *   +0x0f0c -> line 1148
- *   +0x0f1c -> line 1151
- *   +0x0f24 -> line 1155
- *   +0x0f28 -> line 1156
- *   +0x0f2c -> line 1155
- *   +0x0f30 -> line 1157
- *   +0x0f34 -> line 1155
- *   +0x0f38 -> line 1161
- *   +0x0f3c -> line 1155
- *   +0x0f40 -> line 1156
- *   +0x0f48 -> line 1161
- *   +0x0f4c -> line 1157
- *   +0x0f50 -> line 1161
- *   +0x0f54 -> line 1158
- *   +0x0f58 -> line 1161
- *   +0x0f60 -> line 1162
- *   +0x0f70 -> line 1215
- *   +0x0f84 -> line 1218
- *   +0x0f88 -> line 1219
- *   +0x0f8c -> line 1218
- *   +0x0f90 -> line 1224
- *   +0x0f94 -> line 1218
- *   +0x0f9c -> line 1220
- *   +0x0fa0 -> line 1219
- *   +0x0fa8 -> line 1224
- *   +0x0fac -> line 1220
- *   +0x0fb0 -> line 1224
- *   +0x0fb4 -> line 1221
- *   +0x0fb8 -> line 1224
- *   +0x0fc0 -> line 1225
- *   +0x0fd0 -> line 1229
- *   +0x0fd4 -> line 1231
- *   +0x0fd8 -> line 1229
- *   +0x0fdc -> line 1231
- *   +0x0fe0 -> line 1229
- *   +0x0fe4 -> line 1231
- *   +0x0fec -> line 1239
- *   +0x0ff4 -> line 1242
- *   +0x1004 -> line 1244
- *   +0x1014 -> line 1245
- *   +0x1018 -> line 1247
- *   +0x101c -> line 1245
- *   +0x1020 -> line 1249
- *   +0x1024 -> line 1246
- *   +0x1028 -> line 1249
- *   +0x102c -> line 1247
- *   +0x1030 -> line 1249
- *   +0x1038 -> line 1250
- *   +0x1048 -> line 1252
- *   +0x1054 -> line 1257
- *   +0x105c -> line 1259
- *   +0x1088 -> line 1263
- *   +0x1098 -> line 1265
- *   +0x10ac -> line 1266
- *   +0x10b0 -> line 1265
- *   +0x10c0 -> line 1266
- *   +0x10d0 -> line 1267
- *   +0x10d4 -> line 1266
- *   +0x10e4 -> line 1267
- *   +0x10f4 -> line 1268
- *   +0x10f8 -> line 1267
- *   +0x1108 -> line 1268
- *   +0x1118 -> line 1270
- *   +0x111c -> line 1268
- *   +0x112c -> line 1270
- *   +0x113c -> line 1271
- *   +0x1140 -> line 1270
- *   +0x1150 -> line 1271
- *   +0x1160 -> line 1272
- *   +0x1164 -> line 1271
- *   +0x1174 -> line 1272
- *   +0x1184 -> line 1273
- *   +0x1188 -> line 1272
- *   +0x1198 -> line 1273
- *   +0x11a8 -> line 1275
- *   +0x11ac -> line 1273
- *   +0x11bc -> line 1275
- *   +0x11cc -> line 1276
- *   +0x11d0 -> line 1275
- *   +0x11e0 -> line 1276
- *   +0x11f0 -> line 1277
- *   +0x11f4 -> line 1276
- *   +0x1204 -> line 1277
- *   +0x1214 -> line 1278
- *   +0x1218 -> line 1277
- *   +0x1228 -> line 1278
- *   +0x1244 -> line 1280
- *   +0x124c -> line 1283
- *   +0x1260 -> line 1284
- *   +0x1264 -> line 1283
- *   +0x1274 -> line 1284
- *   +0x1284 -> line 1285
- *   +0x1288 -> line 1284
- *   +0x1298 -> line 1285
- *   +0x12a8 -> line 1286
- *   +0x12ac -> line 1285
- *   +0x12bc -> line 1286
- *   +0x12cc -> line 1288
- *   +0x12d0 -> line 1286
- *   +0x12e0 -> line 1288
- *   +0x12f0 -> line 1289
- *   +0x12f4 -> line 1288
- *   +0x1304 -> line 1289
- *   +0x1314 -> line 1290
- *   +0x1318 -> line 1289
- *   +0x1328 -> line 1290
- *   +0x1338 -> line 1291
- *   +0x133c -> line 1290
- *   +0x134c -> line 1291
- *   +0x135c -> line 1293
- *   +0x1360 -> line 1291
- *   +0x1370 -> line 1293
- *   +0x1380 -> line 1294
- *   +0x1384 -> line 1293
- *   +0x1394 -> line 1294
- *   +0x13a4 -> line 1295
- *   +0x13a8 -> line 1294
- *   +0x13b8 -> line 1295
- *   +0x13c8 -> line 1296
- *   +0x13cc -> line 1295
- *   +0x13dc -> line 1296
- *   +0x13fc -> line 1300
- *   +0x1400 -> line 1309
- *   +0x1404 -> line 1300
- *   +0x1408 -> line 1309
- *   +0x140c -> line 1300
- *   +0x1410 -> line 1309
- *   +0x1414 -> line 1301
- *   +0x141c -> line 1302
- *   +0x1420 -> line 1301
- *   +0x1424 -> line 1302
- *   +0x1428 -> line 1303
- *   +0x142c -> line 1302
- *   +0x1430 -> line 1303
- *   +0x1434 -> line 1305
- *   +0x1438 -> line 1303
- *   +0x143c -> line 1305
- *   +0x1440 -> line 1306
- *   +0x1444 -> line 1305
- *   +0x1448 -> line 1306
- *   +0x144c -> line 1300
- *   +0x1450 -> line 1306
- *   +0x1454 -> line 1300
- *   +0x1458 -> line 1301
- *   +0x1460 -> line 1302
- *   +0x1468 -> line 1303
- *   +0x1470 -> line 1305
- *   +0x1478 -> line 1306
- *   +0x147c -> line 1311
- *   +0x1484 -> line 1328
- *   +0x1488 -> line 1314
- *   +0x1498 -> line 1315
- *   +0x149c -> line 1314
- *   +0x14ac -> line 1315
- *   +0x14bc -> line 1316
- *   +0x14c0 -> line 1315
- *   +0x14d0 -> line 1316
- *   +0x14e0 -> line 1317
- *   +0x14e4 -> line 1316
- *   +0x14f4 -> line 1317
- *   +0x1504 -> line 1328
- *   +0x1508 -> line 1317
- *   +0x1518 -> line 1328
- *   +0x151c -> line 1319
- *   +0x1524 -> line 1320
- *   +0x1528 -> line 1319
- *   +0x152c -> line 1320
- *   +0x1530 -> line 1321
- *   +0x1534 -> line 1320
- *   +0x1538 -> line 1321
- *   +0x153c -> line 1322
- *   +0x1540 -> line 1321
- *   +0x1544 -> line 1322
- *   +0x1548 -> line 1324
- *   +0x154c -> line 1322
- *   +0x1550 -> line 1324
- *   +0x1554 -> line 1325
- *   +0x1558 -> line 1324
- *   +0x155c -> line 1325
- *   +0x1560 -> line 1319
- *   +0x1564 -> line 1325
- *   +0x1568 -> line 1319
- *   +0x156c -> line 1320
- *   +0x1574 -> line 1321
- *   +0x157c -> line 1322
- *   +0x1584 -> line 1324
- *   +0x158c -> line 1325
- *   +0x1590 -> line 1329
- *   +0x1598 -> line 1331
- *   +0x15f8 -> line 1334
- *   +0x1600 -> line 1337
- *   +0x1664 -> line 1339
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* Retail maps each case body of PS2glListSaveBuffer's first switch to one
  * source line and lists no iSrc/iDst-like locals: inlined helpers. */
 inline void PS2glListStripToTriangles(void)
@@ -3872,26 +3682,6 @@ void PS2glListSaveBuffer(unsigned char EOP)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1446–1480 */
-/* addr: 0x00152630  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1446
- *   +0x0004 -> line 1447
- *   +0x0014 -> line 1450
- *   +0x001c -> line 1453
- *   +0x0030 -> line 1454
- *   +0x0038 -> line 1456
- *   +0x0044 -> line 1457
- *   +0x004c -> line 1460
- *   +0x0050 -> line 1462
- *   +0x0060 -> line 1466
- *   +0x0068 -> line 1469
- *   +0x006c -> line 1475
- *   +0x0074 -> line 1478
- *   +0x0080 -> line 1480
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glAddPrimBuffer(tagGLprimbuf* pBuf, unsigned char EOP)
 {
     pBuf->bEOP = EOP;
@@ -3920,28 +3710,6 @@ void PS2glAddPrimBuffer(tagGLprimbuf* pBuf, unsigned char EOP)
         g_PS2glContext.pCurListData->pPrimBufTail = pBuf;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1498–1528 */
-/* addr: 0x00152590  size: 160 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1498
- *   +0x0004 -> line 1505
- *   +0x000c -> line 1511
- *   +0x0024 -> line 1507
- *   +0x0028 -> line 1511
- *   +0x0030 -> line 1513
- *   +0x003c -> line 1515
- *   +0x0058 -> line 1518
- *   +0x005c -> line 1519
- *   +0x0060 -> line 1520
- *   +0x0064 -> line 1521
- *   +0x0068 -> line 1522
- *   +0x006c -> line 1523
- *   +0x0088 -> line 1524
- *   +0x008c -> line 1525
- *   +0x0098 -> line 1528
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int PS2glCountListObject(tagListData* pData)
 {
     tagGLlistcalls* pCalls;
@@ -3979,30 +3747,6 @@ int PS2glCountListObject(tagListData* pData)
     return iCount;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1531–1570 */
-/* addr: 0x001524d0  size: 192 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1531
- *   +0x0004 -> line 1547
- *   +0x0008 -> line 1531
- *   +0x000c -> line 1547
- *   +0x0010 -> line 1531
- *   +0x001c -> line 1540
- *   +0x0020 -> line 1549
- *   +0x0028 -> line 1551
- *   +0x002c -> line 1555
- *   +0x0038 -> line 1557
- *   +0x0068 -> line 1561
- *   +0x0070 -> line 1562
- *   +0x0074 -> line 1563
- *   +0x0078 -> line 1564
- *   +0x0090 -> line 1566
- *   +0x0094 -> line 1567
- *   +0x00a0 -> line 1569
- *   +0x00a8 -> line 1570
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glExecuteListData(tagListData* pData)
 {
     unsigned int cbNode;
@@ -4028,49 +3772,16 @@ void PS2glExecuteListData(tagListData* pData)
     g_PS2glContext.bInDisplayListExecution = 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1578–1579 */
-/* addr: 0x001524c0  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1578
- *   +0x0004 -> line 1579
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glListBase(unsigned int base)
 {
     g_PS2glContext.uiListBase = base;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1582–1584 */
-/* addr: 0x001524a0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1582
- *   +0x0008 -> line 1583
- *   +0x0010 -> line 1584
- *   +0x0014 -> line 1583
- *   +0x0018 -> line 1584
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char impPS2glIsList(unsigned int list)
 {
     return PS2glSearchList(list) != 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1596–1601 */
-/* addr: 0x00152440  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1596
- *   +0x0004 -> line 1597
- *   +0x0008 -> line 1596
- *   +0x0018 -> line 1597
- *   +0x001c -> line 1598
- *   +0x0038 -> line 1600
- *   +0x003c -> line 1599
- *   +0x004c -> line 1601
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int impPS2glGenLists(int range)
 {
     unsigned int nIndex;
@@ -4082,70 +3793,6 @@ unsigned int impPS2glGenLists(int range)
     return nIndex;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1604–1695 */
-/* addr: 0x001521e0  size: 600 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1604
- *   +0x0004 -> line 1606
- *   +0x0008 -> line 1604
- *   +0x0024 -> line 1605
- *   +0x0028 -> line 1604
- *   +0x002c -> line 1605
- *   +0x0030 -> line 1604
- *   +0x0034 -> line 1607
- *   +0x0038 -> line 1606
- *   +0x003c -> line 1610
- *   +0x0044 -> line 1612
- *   +0x0050 -> line 1614
- *   +0x0054 -> line 1616
- *   +0x0060 -> line 1618
- *   +0x0068 -> line 1619
- *   +0x006c -> line 1621
- *   +0x0074 -> line 1623
- *   +0x0084 -> line 1624
- *   +0x0088 -> line 1626
- *   +0x0090 -> line 1628
- *   +0x00b4 -> line 1633
- *   +0x00b8 -> line 1631
- *   +0x00bc -> line 1632
- *   +0x00c8 -> line 1633
- *   +0x00d4 -> line 1634
- *   +0x00e4 -> line 1635
- *   +0x00e8 -> line 1637
- *   +0x00f0 -> line 1639
- *   +0x0100 -> line 1642
- *   +0x0108 -> line 1644
- *   +0x010c -> line 1645
- *   +0x0110 -> line 1646
- *   +0x0118 -> line 1645
- *   +0x0120 -> line 1646
- *   +0x012c -> line 1647
- *   +0x0130 -> line 1649
- *   +0x013c -> line 1652
- *   +0x0140 -> line 1653
- *   +0x0158 -> line 1656
- *   +0x0160 -> line 1657
- *   +0x0180 -> line 1659
- *   +0x018c -> line 1663
- *   +0x0190 -> line 1664
- *   +0x0198 -> line 1665
- *   +0x01b8 -> line 1666
- *   +0x01c0 -> line 1669
- *   +0x01cc -> line 1672
- *   +0x01d4 -> line 1675
- *   +0x01dc -> line 1677
- *   +0x01ec -> line 1680
- *   +0x01f4 -> line 1683
- *   +0x0200 -> line 1685
- *   +0x020c -> line 1688
- *   +0x0218 -> line 1690
- *   +0x0220 -> line 1692
- *   +0x0224 -> line 1693
- *   +0x0228 -> line 1694
- *   +0x0230 -> line 1695
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glDeleteLists(unsigned int list, int range)
 {
     tagListNodeSingle* pSingleIndex;
@@ -4238,21 +3885,6 @@ void impPS2glDeleteLists(unsigned int list, int range)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1702–1718 */
-/* addr: 0x00152180  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1702
- *   +0x0004 -> line 1708
- *   +0x0008 -> line 1702
- *   +0x0010 -> line 1703
- *   +0x0018 -> line 1710
- *   +0x0024 -> line 1712
- *   +0x002c -> line 1715
- *   +0x0034 -> line 1717
- *   +0x0044 -> line 1718
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glPartialDeleteLists(unsigned int list)
 {
     int I;
@@ -4270,77 +3902,6 @@ void impPS2glPartialDeleteLists(unsigned int list)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1722–1783 */
-/* addr: 0x00151fb0  size: 464 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1722
- *   +0x0018 -> line 1723
- *   +0x0020 -> line 1727
- *   +0x0024 -> line 1723
- *   +0x0028 -> line 1727
- *   +0x0038 -> line 1728
- *   +0x0040 -> line 1730
- *   +0x0048 -> line 1732
- *   +0x0058 -> line 1735
- *   +0x0064 -> line 1736
- *   +0x006c -> line 1738
- *   +0x007c -> line 1739
- *   +0x0080 -> line 1738
- *   +0x0084 -> line 1739
- *   +0x0090 -> line 1743
- *   +0x0094 -> line 1751
- *   +0x0098 -> line 1743
- *   +0x009c -> line 1751
- *   +0x00a0 -> line 1744
- *   +0x00a4 -> line 1751
- *   +0x00a8 -> line 1744
- *   +0x00ac -> line 1751
- *   +0x00b0 -> line 1745
- *   +0x00b4 -> line 1755
- *   +0x00b8 -> line 1745
- *   +0x00bc -> line 1751
- *   +0x00c8 -> line 1755
- *   +0x00cc -> line 1757
- *   +0x00d8 -> line 1751
- *   +0x00e0 -> line 1755
- *   +0x00e8 -> line 1757
- *   +0x00f0 -> line 1751
- *   +0x00f4 -> line 1757
- *   +0x00f8 -> line 1751
- *   +0x00fc -> line 1757
- *   +0x0104 -> line 1763
- *   +0x0108 -> line 1751
- *   +0x010c -> line 1755
- *   +0x0114 -> line 1757
- *   +0x0124 -> line 1759
- *   +0x0128 -> line 1763
- *   +0x0138 -> line 1764
- *   +0x0140 -> line 1771
- *   +0x0144 -> line 1765
- *   +0x0148 -> line 1772
- *   +0x014c -> line 1774
- *   +0x0150 -> line 1771
- *   +0x0154 -> line 1772
- *   +0x0158 -> line 1774
- *   +0x015c -> line 1777
- *   +0x0160 -> line 1765
- *   +0x0164 -> line 1766
- *   +0x0170 -> line 1767
- *   +0x017c -> line 1771
- *   +0x0184 -> line 1772
- *   +0x018c -> line 1774
- *   +0x0194 -> line 1770
- *   +0x019c -> line 1777
- *   +0x01a0 -> line 1779
- *   +0x01a4 -> line 1782
- *   +0x01a8 -> line 1779
- *   +0x01ac -> line 1782
- *   +0x01b0 -> line 1779
- *   +0x01b4 -> line 1782
- *   +0x01b8 -> line 1783
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glNewList(unsigned int list, unsigned int mode)
 {
     tagListData* pData;
@@ -4388,120 +3949,6 @@ void impPS2glNewList(unsigned int list, unsigned int mode)
         return;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1789–1966 */
-/* addr: 0x00151b20  size: 1168 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1789
- *   +0x0004 -> line 1791
- *   +0x0008 -> line 1789
- *   +0x0020 -> line 1791
- *   +0x0024 -> line 1799
- *   +0x0028 -> line 1792
- *   +0x002c -> line 1791
- *   +0x0034 -> line 1799
- *   +0x003c -> line 1802
- *   +0x0044 -> line 1805
- *   +0x0058 -> line 1806
- *   +0x0060 -> line 1808
- *   +0x0068 -> line 1812
- *   +0x0074 -> line 1813
- *   +0x007c -> line 1814
- *   +0x008c -> line 1815
- *   +0x0094 -> line 1817
- *   +0x00a4 -> line 1820
- *   +0x00b0 -> line 1821
- *   +0x00b4 -> line 1820
- *   +0x00b8 -> line 1821
- *   +0x00bc -> line 1820
- *   +0x00c0 -> line 1821
- *   +0x00c4 -> line 1820
- *   +0x00c8 -> line 1821
- *   +0x00d0 -> line 1826
- *   +0x00d4 -> line 1821
- *   +0x00d8 -> line 1826
- *   +0x00dc -> line 1829
- *   +0x00e0 -> line 1830
- *   +0x00e4 -> line 1835
- *   +0x00e8 -> line 1830
- *   +0x00f0 -> line 1829
- *   +0x00f4 -> line 1830
- *   +0x00f8 -> line 1835
- *   +0x0100 -> line 1836
- *   +0x0108 -> line 1838
- *   +0x0130 -> line 1849
- *   +0x0140 -> line 1851
- *   +0x0160 -> line 1853
- *   +0x0168 -> line 1851
- *   +0x0188 -> line 1854
- *   +0x01a0 -> line 1855
- *   +0x01b8 -> line 1857
- *   +0x01d0 -> line 1858
- *   +0x01fc -> line 1860
- *   +0x0204 -> line 1861
- *   +0x0274 -> line 1883
- *   +0x0278 -> line 1886
- *   +0x0280 -> line 1893
- *   +0x0284 -> line 1887
- *   +0x0288 -> line 1894
- *   +0x028c -> line 1887
- *   +0x0294 -> line 1889
- *   +0x029c -> line 1890
- *   +0x02a4 -> line 1893
- *   +0x02b4 -> line 1894
- *   +0x02bc -> line 1895
- *   +0x02c0 -> line 1907
- *   +0x02c4 -> line 1895
- *   +0x02c8 -> line 1907
- *   +0x02cc -> line 1904
- *   +0x02d0 -> line 1907
- *   +0x02d8 -> line 1906
- *   +0x02dc -> line 1907
- *   +0x02e0 -> line 1904
- *   +0x02e8 -> line 1906
- *   +0x02ec -> line 1907
- *   +0x02fc -> line 1908
- *   +0x030c -> line 1909
- *   +0x031c -> line 1914
- *   +0x0320 -> line 1911
- *   +0x0324 -> line 1912
- *   +0x0328 -> line 1913
- *   +0x032c -> line 1914
- *   +0x0330 -> line 1915
- *   +0x0338 -> line 1916
- *   +0x0340 -> line 1924
- *   +0x0358 -> line 1926
- *   +0x0378 -> line 1928
- *   +0x039c -> line 1934
- *   +0x03a0 -> line 1932
- *   +0x03a4 -> line 1934
- *   +0x03b0 -> line 1936
- *   +0x03b8 -> line 1938
- *   +0x03bc -> line 1939
- *   +0x03d0 -> line 1940
- *   +0x03dc -> line 1942
- *   +0x03e0 -> line 1941
- *   +0x03e4 -> line 1942
- *   +0x03ec -> line 1944
- *   +0x03f0 -> line 1946
- *   +0x03f4 -> line 1944
- *   +0x03fc -> line 1945
- *   +0x0400 -> line 1946
- *   +0x0410 -> line 1947
- *   +0x041c -> line 1948
- *   +0x0428 -> line 1949
- *   +0x0430 -> line 1952
- *   +0x0438 -> line 1956
- *   +0x0440 -> line 1958
- *   +0x0450 -> line 1959
- *   +0x0458 -> line 1962
- *   +0x045c -> line 1961
- *   +0x0460 -> line 1962
- *   +0x0464 -> line 1965
- *   +0x0468 -> line 1963
- *   +0x0470 -> line 1966
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int PS2glComposeStaticDisplayList(tagListData* pListData)
 {
     int i;
@@ -4619,43 +4066,6 @@ int PS2glComposeStaticDisplayList(tagListData* pListData)
     return 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 1971–2023 */
-/* addr: 0x001519e0  size: 316 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1971
- *   +0x0004 -> line 1973
- *   +0x0008 -> line 1971
- *   +0x000c -> line 1973
- *   +0x0018 -> line 1975
- *   +0x0024 -> line 1976
- *   +0x002c -> line 1979
- *   +0x0030 -> line 1980
- *   +0x0048 -> line 1983
- *   +0x0054 -> line 1989
- *   +0x005c -> line 1990
- *   +0x006c -> line 1992
- *   +0x0078 -> line 1995
- *   +0x007c -> line 1998
- *   +0x009c -> line 2002
- *   +0x00a4 -> line 2003
- *   +0x00ac -> line 2009
- *   +0x00b0 -> line 2006
- *   +0x00b4 -> line 2009
- *   +0x00b8 -> line 2006
- *   +0x00bc -> line 2011
- *   +0x00c0 -> line 2006
- *   +0x00c4 -> line 2011
- *   +0x00e0 -> line 2014
- *   +0x00ec -> line 2015
- *   +0x00fc -> line 2017
- *   +0x0104 -> line 2018
- *   +0x010c -> line 2019
- *   +0x0120 -> line 2020
- *   +0x0128 -> line 2022
- *   +0x0130 -> line 2023
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glEndList(void)
 {
     tagGLlistcalls* pCalls;
@@ -4696,47 +4106,6 @@ void impPS2glEndList(void)
     g_PS2glContext.pCurListData = NULL;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2026–2102 */
-/* addr: 0x00151880  size: 348 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2026
- *   +0x001c -> line 2030
- *   +0x0024 -> line 2062
- *   +0x0034 -> line 2064
- *   +0x003c -> line 2067
- *   +0x0050 -> line 2069
- *   +0x005c -> line 2071
- *   +0x0064 -> line 2074
- *   +0x0068 -> line 2075
- *   +0x0070 -> line 2076
- *   +0x0078 -> line 2078
- *   +0x008c -> line 2079
- *   +0x009c -> line 2080
- *   +0x00a0 -> line 2081
- *   +0x00a4 -> line 2082
- *   +0x00ac -> line 2085
- *   +0x00b0 -> line 2088
- *   +0x00b4 -> line 2085
- *   +0x00b8 -> line 2088
- *   +0x00c8 -> line 2089
- *   +0x00d8 -> line 2092
- *   +0x00dc -> line 2090
- *   +0x00e4 -> line 2093
- *   +0x00e8 -> line 2092
- *   +0x00ec -> line 2090
- *   +0x00f0 -> line 2093
- *   +0x00fc -> line 2094
- *   +0x010c -> line 2095
- *   +0x0110 -> line 2096
- *   +0x0118 -> line 2098
- *   +0x011c -> line 2100
- *   +0x0120 -> line 2098
- *   +0x0128 -> line 2099
- *   +0x012c -> line 2100
- *   +0x0140 -> line 2102
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glSDLInstancing(unsigned int* pIDs)
 {
     unsigned int uiRealSize;
@@ -4781,34 +4150,6 @@ void PS2glSDLInstancing(unsigned int* pIDs)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2106–2137 */
-/* addr: 0x00151710  size: 360 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2106
- *   +0x0004 -> line 2111
- *   +0x0008 -> line 2106
- *   +0x0010 -> line 2111
- *   +0x0014 -> line 2108
- *   +0x0018 -> line 2111
- *   +0x0020 -> line 2112
- *   +0x0028 -> line 2116
- *   +0x0044 -> line 2118
- *   +0x004c -> line 2116
- *   +0x006c -> line 2119
- *   +0x007c -> line 2120
- *   +0x0090 -> line 2122
- *   +0x00a0 -> line 2123
- *   +0x00c8 -> line 2125
- *   +0x00d0 -> line 2126
- *   +0x0130 -> line 2129
- *   +0x013c -> line 2130
- *   +0x0140 -> line 2129
- *   +0x0148 -> line 2130
- *   +0x0154 -> line 2135
- *   +0x0158 -> line 2137
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glReinitAfterSDLs(void)
 {
     int i;
@@ -4834,81 +4175,6 @@ void PS2glReinitAfterSDLs(void)
     pctx->bTexCubeChanged = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2140–2248 */
-/* addr: 0x00151330  size: 992 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2140
- *   +0x0018 -> line 2144
- *   +0x001c -> line 2142
- *   +0x0020 -> line 2144
- *   +0x002c -> line 2147
- *   +0x003c -> line 2149
- *   +0x004c -> line 2151
- *   +0x0050 -> line 2152
- *   +0x0058 -> line 2153
- *   +0x0060 -> line 2154
- *   +0x0068 -> line 2157
- *   +0x0080 -> line 2159
- *   +0x009c -> line 2160
- *   +0x00ac -> line 2162
- *   +0x00c4 -> line 2163
- *   +0x00d4 -> line 2164
- *   +0x00ec -> line 2165
- *   +0x00f8 -> line 2167
- *   +0x0104 -> line 2168
- *   +0x0120 -> line 2169
- *   +0x0130 -> line 2170
- *   +0x0148 -> line 2171
- *   +0x0154 -> line 2172
- *   +0x0160 -> line 2181
- *   +0x0170 -> line 2183
- *   +0x0180 -> line 2184
- *   +0x0188 -> line 2185
- *   +0x0190 -> line 2188
- *   +0x019c -> line 2189
- *   +0x01a4 -> line 2191
- *   +0x01b0 -> line 2195
- *   +0x01c4 -> line 2197
- *   +0x01d4 -> line 2198
- *   +0x01dc -> line 2199
- *   +0x01e0 -> line 2201
- *   +0x01e4 -> line 2199
- *   +0x01ec -> line 2200
- *   +0x01f0 -> line 2201
- *   +0x01f4 -> line 2202
- *   +0x01fc -> line 2203
- *   +0x0204 -> line 2205
- *   +0x0208 -> line 2206
- *   +0x0210 -> line 2209
- *   +0x021c -> line 2211
- *   +0x0220 -> line 2213
- *   +0x0234 -> line 2214
- *   +0x023c -> line 2215
- *   +0x024c -> line 2216
- *   +0x0250 -> line 2217
- *   +0x0254 -> line 2216
- *   +0x0258 -> line 2217
- *   +0x0264 -> line 2221
- *   +0x0274 -> line 2222
- *   +0x0288 -> line 2224
- *   +0x0298 -> line 2227
- *   +0x02b4 -> line 2229
- *   +0x02bc -> line 2227
- *   +0x02dc -> line 2230
- *   +0x02ec -> line 2231
- *   +0x0300 -> line 2233
- *   +0x0310 -> line 2234
- *   +0x0338 -> line 2236
- *   +0x0340 -> line 2237
- *   +0x03a0 -> line 2240
- *   +0x03ac -> line 2241
- *   +0x03b0 -> line 2240
- *   +0x03b8 -> line 2241
- *   +0x03c4 -> line 2246
- *   +0x03c8 -> line 2248
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glCallSDL(tagListData* pListData)
 {
     _sceDmaTag* pDmaTag;
@@ -5016,70 +4282,6 @@ void PS2glCallSDL(tagListData* pListData)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2251–2358 */
-/* addr: 0x00151130  size: 512 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2251
- *   +0x001c -> line 2254
- *   +0x0028 -> line 2256
- *   +0x0030 -> line 2258
- *   +0x0034 -> line 2259
- *   +0x0040 -> line 2260
- *   +0x0048 -> line 2263
- *   +0x0050 -> line 2265
- *   +0x0054 -> line 2267
- *   +0x005c -> line 2272
- *   +0x0060 -> line 2274
- *   +0x0064 -> line 2272
- *   +0x0068 -> line 2276
- *   +0x006c -> line 2273
- *   +0x0070 -> line 2279
- *   +0x0074 -> line 2270
- *   +0x0078 -> line 2280
- *   +0x007c -> line 2277
- *   +0x0080 -> line 2280
- *   +0x008c -> line 2282
- *   +0x0090 -> line 2283
- *   +0x009c -> line 2285
- *   +0x00a4 -> line 2287
- *   +0x00a8 -> line 2289
- *   +0x00ac -> line 2290
- *   +0x00c0 -> line 2292
- *   +0x00c8 -> line 2303
- *   +0x00d0 -> line 2304
- *   +0x00d4 -> line 2306
- *   +0x00d8 -> line 2307
- *   +0x00e4 -> line 2308
- *   +0x00ec -> line 2311
- *   +0x00fc -> line 2314
- *   +0x0108 -> line 2315
- *   +0x0110 -> line 2316
- *   +0x011c -> line 2317
- *   +0x0124 -> line 2320
- *   +0x012c -> line 2321
- *   +0x013c -> line 2324
- *   +0x0144 -> line 2325
- *   +0x014c -> line 2326
- *   +0x0158 -> line 2327
- *   +0x0160 -> line 2331
- *   +0x0170 -> line 2334
- *   +0x0174 -> line 2336
- *   +0x017c -> line 2337
- *   +0x0188 -> line 2340
- *   +0x018c -> line 2341
- *   +0x0190 -> line 2343
- *   +0x01a0 -> line 2346
- *   +0x01ac -> line 2347
- *   +0x01b4 -> line 2348
- *   +0x01c0 -> line 2349
- *   +0x01c8 -> line 2350
- *   +0x01d0 -> line 2351
- *   +0x01d8 -> line 2352
- *   +0x01e4 -> line 2353
- *   +0x01e8 -> line 2358
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int PS2glSDLModificationHelper(unsigned int pname, unsigned int* params)
 {
     unsigned int uiReturn;
@@ -5185,19 +4387,6 @@ unsigned int PS2glSDLModificationHelper(unsigned int pname, unsigned int* params
     return uiReturn;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2363–2387 */
-/* addr: 0x001510e0  size: 68 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2363
- *   +0x0008 -> line 2364
- *   +0x0010 -> line 2381
- *   +0x0014 -> line 2383
- *   +0x0020 -> line 2384
- *   +0x0030 -> line 2386
- *   +0x0038 -> line 2387
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glCallList(unsigned int list)
 {
     tagListData** ppListData;
@@ -5211,28 +4400,6 @@ void impPS2glCallList(unsigned int list)
         PS2glExecuteListData(pListData);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Lists.c lines 2390–2412 */
-/* addr: 0x00150f60  size: 384 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2390
- *   +0x0018 -> line 2395
- *   +0x001c -> line 2390
- *   +0x002c -> line 2392
- *   +0x0030 -> line 2395
- *   +0x0038 -> line 2397
- *   +0x0060 -> line 2400
- *   +0x006c -> line 2402
- *   +0x007c -> line 2403
- *   +0x00d4 -> line 2404
- *   +0x00e8 -> line 2405
- *   +0x00f8 -> line 2406
- *   +0x0108 -> line 2408
- *   +0x0118 -> line 2410
- *   +0x0150 -> line 2411
- *   +0x0160 -> line 2412
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glCallLists(int n, unsigned int type, void* lists)
 {
     int I;

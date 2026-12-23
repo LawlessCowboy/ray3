@@ -1,8 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\Specif\MemoryCard.cxx */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 
 #include "r3/ENG.h"
 
@@ -188,6 +187,46 @@ int fn_dwFindPreviousSnappedPicture(int lSnapID, char* _szFileName);
 int fn_vSpecificManageMenu2D(void);
 
 #define M_vGrayLoadEntry(_Page) { aMenu2DPages[_Page].abGrayed[1] = 1; if (g_CurrentSelection == 1) fn_vPreviousSelection(); }
+
+extern char g_CurrentNameForSavePage[10];
+extern int g_CurrentSelectedCharNumber;
+int sprintf(char* s, const char* format, ...);
+int strcmp(const char* s1, const char* s2);
+size_t strlen(const char* s);
+
+void fn_vGetScreenShotDefaultName(void)
+{
+    int Found;
+    int Number;
+    int i;
+    char TestFileName[8];
+
+    Number = 1;
+    do
+    {
+        i = 0;
+        Found = 0;
+        sprintf(TestFileName, "%s%02d", g_CurrentSaveName, Number);
+        while (i < PS2MC_g_NbFilesFound && !Found)
+        {
+            if (!strcmp(g_aFileEntryArray[i].Name, TestFileName))
+            {
+                Found = 1;
+            }
+            else
+            {
+                i++;
+            }
+        }
+        Number++;
+    } while (Found);
+    strcpy(g_CurrentNameForSavePage, TestFileName);
+    g_CurrentSelectedCharNumber = strlen(g_CurrentNameForSavePage);
+    if (g_CurrentSelectedCharNumber == 7)
+    {
+        g_CurrentSelectedCharNumber--;
+    }
+}
 
 int fn_vSpecificManageMenu2D(void)
 {
@@ -546,6 +585,10 @@ int fn_vDefinePalVideoPages(int IndSubMenuPage)
     strcpy(aMenu2DPages[g_PAL60Page3].Title, "");
     aMenu2DPages[g_PAL60Page3].NbEntry = aMenu2DPages[g_PAL60Page3].NbSelection = 2;
     strcpy(aMenu2DPages[g_PAL60Page3].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[93].hText));
+#if R3_VERSION == R3_EU
+    strcpy(aMenu2DPages[g_PAL60Page3].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText));
+    strcpy(aMenu2DPages[g_PAL60Page3].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText));
+#endif
 
     return IndSubMenuPage + 3;
 }
@@ -571,6 +614,10 @@ int fn_vDefineProgressiveScanPages(int IndSubMenuPage)
     strcpy(aMenu2DPages[g_PScanPage3].Title, "");
     aMenu2DPages[g_PScanPage3].NbEntry = aMenu2DPages[g_PScanPage3].NbSelection = 2;
     strcpy(aMenu2DPages[g_PScanPage3].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[93].hText));
+#if R3_VERSION == R3_EU
+    strcpy(aMenu2DPages[g_PScanPage3].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText));
+    strcpy(aMenu2DPages[g_PScanPage3].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText));
+#endif
 
     return IndSubMenuPage + 3;
 }
@@ -604,7 +651,12 @@ void fn_vManageValidatePalAndProgressiveVideoPage(void)
         if (g_CurrentSelection == 1)
         {
             GLI_fn_vSwitchToProgressive60Hz();
+#if R3_VERSION == R3_EU
+            strcpy(aMenu2DPages[g_VideoOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[90].hText));
+            strcpy(aMenu2DPages[g_VideoOptionPage].aText[3], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[95].hText));
+#else
             strcpy(aMenu2DPages[g_VideoOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[98].hText));
+#endif
         }
         ReturnFromSubMenu();
         break;

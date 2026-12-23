@@ -7,8 +7,10 @@ typedef struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn LST2_tdstAnchorTo
 typedef struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn;
 typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn;
 typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn LST2_tdstAnchorToCINE_tdxHandleToCineDyn;
+typedef struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt;
 typedef struct LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn;
 typedef struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn;
+typedef struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn LST2_tdstAnchorToSAV2_tdxHandleToElementDyn;
 typedef struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt;
 typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt;
 typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn;
@@ -18,6 +20,9 @@ typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt 
 typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt;
 typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt;
 typedef struct LST2_tdstAnchorToWP_tdhGraphNodeDyn LST2_tdstAnchorToWP_tdhGraphNodeDyn;
+typedef struct LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt;
+typedef struct LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt;
+typedef struct LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt;
 typedef struct LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn;
 typedef struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn;
 typedef struct LST2_tdstAnchorTotdxHandleToFamilyListDyn LST2_tdstAnchorTotdxHandleToFamilyListDyn;
@@ -165,6 +170,32 @@ struct LST2_tdstAnchorTotdxHandleToSubAnimOpt {
 
 struct LST2_tdstAnchorTotdxHandleToTransitionOpt {
     struct tdstTransition_* hFirstElementOpt; /* +0x0 */
+    int lNumberOfElementsOpt; /* +0x4 */
+};
+
+struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt {
+    struct tdstDemoSOList_* hFirstElementOpt; /* +0x0 */
+    int lNumberOfElementsOpt; /* +0x4 */
+};
+
+struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn {
+    struct SAV2_tdstElement_* hFirstElementDyn; /* +0x0 */
+    struct SAV2_tdstElement_* hLastElementDyn; /* +0x4 */
+    int lNumberOfElementsDyn; /* +0x8 */
+};
+
+struct LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt {
+    struct tdstCollideZdxList_* hFirstElementOpt; /* +0x0 */
+    int lNumberOfElementsOpt; /* +0x4 */
+};
+
+struct LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt {
+    struct tdstZdxIndexList_* hFirstElementOpt; /* +0x0 */
+    int lNumberOfElementsOpt; /* +0x4 */
+};
+
+struct LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt {
+    struct tdstZoneSetEncapsulation_* hFirstElementOpt; /* +0x0 */
     int lNumberOfElementsOpt; /* +0x4 */
 };
 

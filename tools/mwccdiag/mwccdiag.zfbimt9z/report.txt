@@ -1,0 +1,15 @@
+FUNCTION fn_MarioMode
+==============================================================================
+ORACLE EDIT at "After coalesce registers" (before the next pass runs)   *** DIAGNOSTIC ONLY: the object is NOT a real compile ***
+  before edit: B379 (41 instructions; [k] = position used by the SPEC):
+     [ 0] L6669 lwc1     f740, 444, r32
+     [ 1] L6669 lwc1     f741, 460, r32
+     [ 2] L6669 sub.s    f742, f740, f741
+     [ 3] L6669 la       r36, @1440-8, sp
+     [ 4] L6669 swc1     f742, 0, r36
+     [ 5] L6669 lw       r919, 164, r32
+     [ 6] L6669 lw       r920, 0, r919
+     [ 7] L6669 sw       r920, @1439-32, sp
+     [ 8] L6669 lw       r921, 164, r32
+     [ 9] L6669 lw       r922, 4, r921
+     [10] L6669 sw       r922, @1439-28, sp

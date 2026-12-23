@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeectextfilesrc.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -10,7 +8,6 @@ extern "C" void usnd_free(void* pv_Ptr);
 extern "C" void* usnd_malloc(unsigned int ui_Size);
 extern "C" void* usnd_memcpy(void* p_Dst, const void* p_Src, unsigned int ui_Size);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 namespace usnd
 {
 struct CResData;

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\CAM_Fnct.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -19,25 +17,19 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct tdstLipsSynchroTable_ tdstLipsSynchroTable_;
 typedef struct tdstParticleGenerator_ tdstParticleGenerator_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 typedef struct anon_0 anon_0;
 typedef struct tdstGetSetParam_ tdstGetSetParam_;
 typedef union anon_3 anon_3;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
-typedef struct CAM_tdstComputedPosition_ CAM_tdstComputedPosition_;
-typedef struct CAM_tdstUpdateCamera_ CAM_tdstUpdateCamera_;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
 typedef struct stMACDPID stMACDPID;
@@ -63,41 +55,6 @@ struct tdstNodeInterpret_ {
     unsigned short uwNodeToSkip; /* +0x4 */
     unsigned char ucDepth; /* +0x6 */
     unsigned char eType; /* +0x7 */
-};
-
-struct CAM_tdstComputedPosition_ {
-    MTH3D_tdstVector_ stTarget; /* +0x0 */
-    MTH3D_tdstVector_ stMovePos; /* +0xc */
-    MTH3D_tdstVector_ stRefAxisZ; /* +0x18 */
-    float xLinearSpeed; /* +0x24 */
-    float xAngularSpeed; /* +0x28 */
-    float xTargetSpeed; /* +0x2c */
-};
-
-struct CAM_tdstUpdateCamera_ {
-    DNM_stReport* p_stReport; /* +0x0 */
-    DNM_stDynamics* p_stDynamics; /* +0x4 */
-    tdstCineinfo_* hCineinfo; /* +0x8 */
-    tdstInternalStructurCineinfo_* hCineinfoWork; /* +0xc */
-    tdstInternalStructurCineinfo_* hCineinfoCurrent; /* +0x10 */
-    tdstInternalStructurCineinfo_* hCineinfoInit; /* +0x14 */
-    tdstInternalStructurCineinfo_* hCineinfoVisibility; /* +0x18 */
-    HIE_tdstSuperObject_* hSuperObjCamera; /* +0x1c */
-    MTH3D_tdstVector_ stCurrentCameraPos; /* +0x20 */
-    MTH3D_tdstVector_ stWantedCameraPos; /* +0x2c */
-    MTH3D_tdstVector_ stRealWantedCameraPos; /* +0x38 */
-    MTH3D_tdstVector_ stTargetedPersoRealPos; /* +0x44 */
-    MTH3D_tdstVector_ stTargetedPersoPos; /* +0x50 */
-    MTH3D_tdstVector_ stSecondTargetedPersoRealPos; /* +0x5c */
-    MTH3D_tdstVector_ stSecondTargetedPersoPos; /* +0x68 */
-    char cHasCutAlpha; /* +0x74 */
-    float xAngleAlphaCut; /* +0x78 */
-    float xAngleDeltaAlphaCut; /* +0x7c */
-    char cTgtPersoIsMovingAbsolute; /* +0x80 */
-    MTH3D_tdstVector_ stTgtPersoMoveAbsolute; /* +0x84 */
-    char cTgtPersoIsMovingRelative; /* +0x90 */
-    MTH3D_tdstVector_ stTgtPersoMoveRelative; /* +0x94 */
-    CAM_tdstComputedPosition_ stCptPos; /* +0xa0 */
 };
 
 struct anon_1 {

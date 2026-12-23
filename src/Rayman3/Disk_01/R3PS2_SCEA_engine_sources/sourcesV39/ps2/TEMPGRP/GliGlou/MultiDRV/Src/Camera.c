@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Camera.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
@@ -9,21 +7,9 @@
 #include "r3/MAT.h"
 #include "r3/MTH.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct J_ParticleSprite_ J_ParticleSprite_;
 typedef struct stRECT stRECT;
 typedef struct stPOINT stPOINT;
-typedef struct GLI_tdstAligned2DVector_ GLI_tdstAligned2DVector_;
 typedef struct GLD_tdstDeviceAttributes_ GLD_tdstDeviceAttributes_;
-
-struct J_ParticleSprite_ {
-    float Pos[4]; /* +0x0 */
-    float Color[4]; /* +0x10 */
-    float FaceNormal[4]; /* +0x20 */
-    unsigned int Flags; /* +0x30 */
-    unsigned int bFirst; /* +0x34 */
-    unsigned int Pad[2]; /* +0x38 */
-};
 
 struct stRECT {
     int left; /* +0x0 */
@@ -35,13 +21,6 @@ struct stRECT {
 struct stPOINT {
     int x; /* +0x0 */
     int y; /* +0x4 */
-};
-
-struct GLI_tdstAligned2DVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xOoZ; /* +0x8 */
-    unsigned int ulPackedColor; /* +0xc */
 };
 
 struct GLD_tdstDeviceAttributes_ {
@@ -64,7 +43,7 @@ struct GLD_tdstDeviceAttributes_ {
     stRECT rtWindowRect; /* +0x50 */
 };
 
-static GLI_tdstCamera_* p_stCamAntiBug;
+GLI_tdstCamera_* p_stCamAntiBug;
 int GLI_BIG_GLOBALS_gs_st_CameraMatrix;
 float GLI_g_fCurrentCameraxAngle;
 char GLI_g_StereoVisionMode;
@@ -195,30 +174,4 @@ void GLD_fn_vD3DUpdateViewMatrixFromCamera(GLD_tdstViewportAttributes_* _p_stVpt
     GLI_vReinitViewport(_p_stVpt);
     if (*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD) GLI_g_fCurrentCameraxAngle = 0.75f * (180.0f * (*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD)->xAlphaX) / 3.1415927f;
     GLI_BIG_GLOBALS_gs_st_CameraMatrix = (int)&(*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD)->stMatrix;
-}
-
-void J_RemoveRedundantSprites(J_ParticleSprite_* pList, unsigned int NbSprites)
-{
-    unsigned int i;
-    unsigned int j;
-    int bSame;
-    float xEps;
-
-    xEps = 1.0e-7f;
-    for (i = 0; i < NbSprites; i++)
-    {
-        if (pList[i].Flags == 1)
-        {
-            for (j = i + 1; j < NbSprites; j++)
-            {
-                if (pList[j].Flags == 1)
-                {
-                    if (J_M_xAbs(pList[j].Pos[0] - pList[i].Pos[0]) < xEps && J_M_xAbs(pList[j].Pos[1] - pList[i].Pos[1]) < xEps && J_M_xAbs(pList[j].Pos[2] - pList[i].Pos[2]) < xEps) bSame = 1; else bSame = 0; if (bSame)
-                    {
-                        pList[j].Flags = 2;
-                    }
-                }
-            }
-        }
-    }
 }

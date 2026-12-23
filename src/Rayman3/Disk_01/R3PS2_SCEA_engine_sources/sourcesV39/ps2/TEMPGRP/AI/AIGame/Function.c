@@ -1,10 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/COL.h"
+#include "r3/DNM.h"
+#include "r3/GMT.h"
+#include "r3/HIE.h"
+#include "r3/WPArc.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -33,23 +35,12 @@ typedef union anon_1 anon_1;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
 typedef struct LST2_tdstAnchorToWP_tdhGraphNodeDyn LST2_tdstAnchorToWP_tdhGraphNodeDyn;
 typedef struct WP_tdstGraph_ WP_tdstGraph_;
-typedef struct WP_tdstArc_ WP_tdstArc_;
 typedef struct tdstSubAnim_ tdstSubAnim_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
-typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
 typedef struct tdstPLA_Hierarchy_ tdstPLA_Hierarchy_;
 typedef struct tdstPLA_Deformation_ tdstPLA_Deformation_;
 typedef struct tdstFrame3d_ tdstFrame3d_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn;
 typedef struct tdst3dData_ tdst3dData_;
-typedef struct DNM_stObstacle DNM_stObstacle;
-typedef struct MTH_stRotation MTH_stRotation;
-typedef struct MTH_stMove MTH_stMove;
-typedef struct DNM_stReport DNM_stReport;
-typedef union HIE_tduLinkedObject_ HIE_tduLinkedObject_;
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct tdstInternalStructurCineinfo_ tdstInternalStructurCineinfo_;
 typedef struct tdstEngineObject_ tdstEngineObject_;
 typedef union tduGetSetParam_ tduGetSetParam_;
@@ -57,11 +48,9 @@ typedef struct anon_2 anon_2;
 typedef struct tdstGetSetParam_ tdstGetSetParam_;
 typedef struct tdstComport_ tdstComport_;
 typedef struct tdstStandardGame_ tdstStandardGame_;
-typedef struct COL_tdstBoundingSphere_ COL_tdstBoundingSphere_;
 typedef struct tdstGraphChainedListNode_ tdstGraphChainedListNode_;
 typedef struct WP_tdstWayPoint_ WP_tdstWayPoint_;
 typedef struct tdstBrain_ tdstBrain_;
-typedef struct _atexit _atexit;
 typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef struct _RollOffParam _RollOffParam;
 typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
@@ -72,28 +61,17 @@ typedef struct tdstCineinfo_ tdstCineinfo_;
 typedef struct tdstAChannel_ tdstAChannel_;
 typedef struct tdstSubAnimInUse_ tdstSubAnimInUse_;
 typedef union GEO_tduVSObject_ GEO_tduVSObject_;
-typedef struct stTfmtStatus_ stTfmtStatus_;
 typedef struct WP_tdstGraphNode_ WP_tdstGraphNode_;
 typedef struct AI_tdstMind_ AI_tdstMind_;
-typedef struct LST2_tdstAnchorToWP_tdHandleOfArcDyn LST2_tdstAnchorToWP_tdHandleOfArcDyn;
 typedef struct LST2_tdstAnchorTotdxHandleToTransitionOpt LST2_tdstAnchorTotdxHandleToTransitionOpt;
 typedef struct LST2_tdstAnchorTotdxHandleToProhibitOpt LST2_tdstAnchorTotdxHandleToProhibitOpt;
 typedef struct tdstState_ tdstState_;
 typedef struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn LST2_tdstAnchorTotdxHandleToNodeCameraDyn;
 typedef struct tdstActionParam_ tdstActionParam_;
-typedef struct MTH3D_tdstMatrix_ MTH3D_tdstMatrix_;
-typedef struct DNM_stDynamicsBaseBlock DNM_stDynamicsBaseBlock;
-typedef struct DNM_stDynamicsAdvancedBlock DNM_stDynamicsAdvancedBlock;
-typedef struct stMACDPID stMACDPID;
-typedef struct DNM_stDynamicsComplexBlock DNM_stDynamicsComplexBlock;
-typedef struct DNM_stDynamics DNM_stDynamics;
 typedef struct tdstNodeCamera_ tdstNodeCamera_;
 typedef struct SECT_tdstListOfSOCharacters_ SECT_tdstListOfSOCharacters_;
-typedef struct __sbuf __sbuf;
 typedef struct tdstMSSound_ tdstMSSound_;
-typedef struct GMT_tdstGameMaterial_ GMT_tdstGameMaterial_;
 typedef struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn;
-typedef struct GMT_tdstCollideMaterial_ GMT_tdstCollideMaterial_;
 typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn LST2_tdstAnchorToCINE_tdxHandleToCineDyn;
 typedef struct CINE_Manager_ CINE_Manager_;
 typedef struct LST2_tdstAnchorTotdxHandleToStateOpt LST2_tdstAnchorTotdxHandleToStateOpt;
@@ -106,7 +84,6 @@ typedef struct GLI_tdstSpecificAttributesFor3D_ GLI_tdstSpecificAttributesFor3D_
 typedef struct LST2_tdstAnchorTotdxHandleToFamilyListDyn LST2_tdstAnchorTotdxHandleToFamilyListDyn;
 typedef struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn;
 typedef struct tdstEngineStructure_ tdstEngineStructure_;
-typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct anon_0 anon_0;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
 typedef struct tdstCouple_ tdstCouple_;
@@ -117,9 +94,7 @@ typedef struct GLI_tdst2DVertex_ GLI_tdst2DVertex_;
 typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
 typedef struct CINE_tdstChannelLink_ CINE_tdstChannelLink_;
 typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn;
-typedef struct stTfmtLineResults_ stTfmtLineResults_;
 typedef struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn;
-typedef struct HIE_tdstModifierObject_ HIE_tdstModifierObject_;
 typedef struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn;
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct tdstMorphChannelList_ tdstMorphChannelList_;
@@ -129,7 +104,6 @@ typedef struct stInfoTextAffiche_ stInfoTextAffiche_;
 typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn;
 typedef struct CINE_tdstCine_ CINE_tdstCine_;
 typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn;
-typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct AI_tdstAIModel_ AI_tdstAIModel_;
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
 typedef struct tdstMacro_ tdstMacro_;
@@ -151,40 +125,21 @@ typedef struct SECT_tdstListOfSOSectorsInCollisionInteraction_ SECT_tdstListOfSO
 typedef struct tdstLipsSynchValue_ tdstLipsSynchValue_;
 typedef struct tdstViewportManagement_ tdstViewportManagement_;
 typedef struct SECT_tdstListOfSOSectorsInSoundInteraction_ SECT_tdstListOfSOSectorsInSoundInteraction_;
-typedef struct COL_tdstOctree_ COL_tdstOctree_;
-typedef union anon_3 anon_3;
-typedef struct _glue _glue;
-typedef struct __sFILE __sFILE;
-typedef struct _reent _reent;
 typedef struct tdstActionTable_ tdstActionTable_;
 typedef struct tdstDsgVarInfo_ tdstDsgVarInfo_;
-typedef struct COL_tdstParallelBox_ COL_tdstParallelBox_;
 typedef struct SECT_tdstListOfSOSectorsInActivityInteraction_ SECT_tdstListOfSOSectorsInActivityInteraction_;
 typedef struct tdstDsgVar_ tdstDsgVar_;
 typedef struct stMorphData stMorphData;
 typedef struct tdstLanguageStructure_ tdstLanguageStructure_;
 typedef struct tdstElement3d_ tdstElement3d_;
 typedef struct SCT_tdstListOfSoundEvent_ SCT_tdstListOfSoundEvent_;
-typedef struct _Bigint _Bigint;
 typedef struct tdstEventInTable_ tdstEventInTable_;
 typedef struct tdstEvent_ tdstEvent_;
 typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
 typedef struct tdstTransition_ tdstTransition_;
 typedef struct tdstAnim3d_ tdstAnim3d_;
-typedef struct COL_tdstOctreeNode_ COL_tdstOctreeNode_;
-typedef struct anon_4 anon_4;
-typedef struct tdstProhibit_ tdstProhibit_;
-typedef struct tm tm;
-typedef struct LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt;
 typedef struct RGBAComponent_ RGBAComponent_;
-typedef struct MOR_stMorphVector_ MOR_stMorphVector_;
 typedef struct tdstList_ tdstList_;
-typedef struct MOR_stMorphObject_ MOR_stMorphObject_;
-typedef struct stInterpolatedPosition stInterpolatedPosition;
-typedef struct anon_5 anon_5;
-typedef struct anon_6 anon_6;
-typedef struct tdstListOfMacro_ tdstListOfMacro_;
-typedef struct anon_7 anon_7;
 typedef union RGBAStruct_ RGBAStruct_;
 
 tdstNodeInterpret_* fn_p_stEvalTree(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
@@ -1019,19 +974,6 @@ typedef enum tdeObjectTreeInit_ {
     OTI_Always = 4,
     OTI_AlwaysCreated = 5,
 } tdeObjectTreeInit_;
-
-typedef enum MAT_tdeTranformationType_ {
-    MAT_eTransform_Uninitialized = 0,
-    MAT_eTransform_Identity = 1,
-    MAT_eTransform_Translation = 2,
-    MAT_eTransform_Zoom = 3,
-    MAT_eTransform_Scale = 4,
-    MAT_eTransform_Rotation = 5,
-    MAT_eTransform_RotationZoom = 6,
-    MAT_eTransform_RotationScale = 7,
-    MAT_eTransform_ComplexRotationScale = 8,
-    MAT_eTransform_Undefined = 9,
-} MAT_tdeTranformationType_;
 
 typedef enum tdeProcedureId_ {
     eProc_SetHitPoints = 0,
@@ -1913,39 +1855,6 @@ typedef enum tdeProcedureId_ {
     eNbProcedure = 876,
 } tdeProcedureId_;
 
-typedef enum tdeOperatorId_ {
-    eOperator_ScalarPlusScalar = 0,
-    eOperator_ScalarMinusScalar = 1,
-    eOperator_ScalarMulScalar = 2,
-    eOperator_ScalarDivScalar = 3,
-    eOperator_ScalarUnaryMinus = 4,
-    eOperator_ScalarModulo = 5,
-    eOperator_PlusAffect = 6,
-    eOperator_MinusAffect = 7,
-    eOperator_MulAffect = 8,
-    eOperator_DivAffect = 9,
-    eOperator_PlusPlusAffect = 10,
-    eOperator_MinusMinusAffect = 11,
-    eOperator_Affect = 12,
-    eOperator_Dot = 13,
-    eOperator_GetVectorX = 14,
-    eOperator_GetVectorY = 15,
-    eOperator_GetVectorZ = 16,
-    eOperator_VectorPlusVector = 17,
-    eOperator_VectorMinusVector = 18,
-    eOperator_VectorUnaryMinus = 19,
-    eOperator_VectorMulScalar = 20,
-    eOperator_VectorDivScalar = 21,
-    eOperator_SetVectorX = 22,
-    eOperator_SetVectorY = 23,
-    eOperator_SetVectorZ = 24,
-    eOperator_Ultra = 25,
-    eOperator_ModelCast = 26,
-    eOperator_Array = 27,
-    eOperator_AffectArray = 28,
-    eNbOperator = 29,
-} tdeOperatorId_;
-
 union tduIdInterpret_ {
     tdeCondId_ eCondId; /* +0x0 */
     tdeKeyWordId_ eKeyWordId; /* +0x0 */
@@ -2012,40 +1921,8 @@ struct WP_tdstGraph_ {
     LST2_tdstAnchorToWP_tdhGraphNodeDyn m_hListOfNode; /* +0x0 */
 };
 
-struct WP_tdstArc_ {
-    WP_tdstArc_* hNextBrotherDyn; /* +0x0 */
-    WP_tdstArc_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn* hFatherDyn; /* +0x8 */
-    WP_tdstGraphNode_* m_hNode; /* +0xc */
-    unsigned int m_ulCapability; /* +0x10 */
-    unsigned int m_ulCapabilityInit; /* +0x14 */
-    int m_lWeight; /* +0x18 */
-    int m_lWeightInit; /* +0x1c */
-};
-
 struct tdstSubAnim_ {
     tdstAnim3d_* p_stSubAnim; /* +0x0 */
-};
-
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct MTH4D_tdstMatrix_ {
-    MTH4D_tdstVector_ stCol_0; /* +0x0 */
-    MTH4D_tdstVector_ stCol_1; /* +0x10 */
-    MTH4D_tdstVector_ stCol_2; /* +0x20 */
-    MTH4D_tdstVector_ stCol_3; /* +0x30 */
-};
-
-struct MAT_tdstTransformation_ {
-    MAT_tdeTranformationType_ eType; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    MTH4D_tdstMatrix_ stTransformMatrix; /* +0x10 */
-    MTH4D_tdstVector_ stScaleVector; /* +0x50 */
 };
 
 struct tdstPLA_Hierarchy_ {
@@ -2068,12 +1945,6 @@ struct tdstFrame3d_ {
     unsigned short uwFrameNumber; /* +0x20 */
     unsigned char ucMatrixUpdated; /* +0x22 */
     unsigned char ucCacheEntry; /* +0x23 */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
 };
 
 struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn {
@@ -2151,82 +2022,6 @@ struct tdst3dData_ {
     unsigned char _extractor_padding_02[12]; /* implicitly added by extractor; +0x1c8..0x1d3 */
     unsigned int NbSkinMaterials; /* +0x1d4 */
     short xSkinIndex[4]; /* +0x1d8 */
-};
-
-struct DNM_stObstacle {
-    float m_xRate; /* +0x0 */
-    MTH3D_tdstVector_ m_stNorm; /* +0x4 */
-    MTH3D_tdstVector_ m_stContact; /* +0x10 */
-    GMT_tdstGameMaterial_* hMyMaterial; /* +0x1c */
-    GMT_tdstGameMaterial_* hCollidedMaterial; /* +0x20 */
-    HIE_tdstSuperObject_* mp_stSupObj; /* +0x24 */
-};
-
-struct MTH_stRotation {
-    float m_xAngle; /* +0x0 */
-    MTH3D_tdstVector_ m_stAxis; /* +0x4 */
-};
-
-struct MTH_stMove {
-    MTH3D_tdstVector_ m_stLinear; /* +0x0 */
-    MTH_stRotation m_stAngular; /* +0xc */
-};
-
-struct DNM_stReport {
-    unsigned int m_ulPrevSurfaceState; /* +0x0 */
-    unsigned int m_ulCurrSurfaceState; /* +0x4 */
-    DNM_stObstacle m_stObstacle; /* +0x8 */
-    DNM_stObstacle m_stGround; /* +0x30 */
-    DNM_stObstacle m_stWall; /* +0x58 */
-    DNM_stObstacle m_stCharacter; /* +0x80 */
-    DNM_stObstacle m_stWater; /* +0xa8 */
-    DNM_stObstacle m_stCeil; /* +0xd0 */
-    MTH_stMove m_stAbsolutePrevSpeed; /* +0xf8 */
-    MTH_stMove m_stAbsoluteCurrSpeed; /* +0x114 */
-    MTH_stMove m_stAbsolutePrevPosition; /* +0x130 */
-    MTH_stMove m_stAbsoluteCurrPosition; /* +0x14c */
-    char m_cBitField; /* +0x168 */
-};
-
-union HIE_tduLinkedObject_ {
-    HIE_tdstSuperObject_* p_stSuperObject; /* +0x0 */
-    GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
-    PO_tdstPhysicalObject_* p_stPhysicalObject; /* +0x0 */
-    IPO_tdstInstanciatedPhysicalObject_* p_stInstanciatedPhysicalObject; /* +0x0 */
-    SECT_tdstSector_* p_stSector; /* +0x0 */
-    tdstEngineObject_* p_stCharacter; /* +0x0 */
-    GLI_tdstLight_* p_stLight; /* +0x0 */
-    HIE_tdstModifierObject_* p_stModifierObject; /* +0x0 */
-    int p_Void; /* +0x0 */
-};
-
-struct HIE_tdstSuperObject_ {
-    unsigned int ulTypeOfLinkedObject; /* +0x0 */
-    HIE_tduLinkedObject_ hLinkedObject; /* +0x4 */
-    HIE_tdstSuperObject_* hFirstElementDyn; /* +0x8 */
-    HIE_tdstSuperObject_* hLastElementDyn; /* +0xc */
-    int lNumberOfElementsDyn; /* +0x10 */
-    HIE_tdstSuperObject_* hNextBrotherDyn; /* +0x14 */
-    HIE_tdstSuperObject_* hPrevBrotherDyn; /* +0x18 */
-    HIE_tdstSuperObject_* hFatherDyn; /* +0x1c */
-    MAT_tdstTransformation_* hLocalMatrix; /* +0x20 */
-    MAT_tdstTransformation_* hGlobalMatrix; /* +0x24 */
-    int lLastComputeFrame; /* +0x28 */
-    int lDrawModeMask; /* +0x2c */
-    unsigned int ulFlags; /* +0x30 */
-    int hVisualBoundingVolume; /* +0x34 */
-    int hCollideBoundingVolume; /* +0x38 */
-    MTH3D_tdstVector_ stSemiLookAtVector; /* +0x3c */
-    float fTransparenceLevel; /* +0x48 */
-    unsigned int ulOutlineColor; /* +0x4c */
-    int lDisplayPrioriry; /* +0x50 */
-    int lIL_Status; /* +0x54 */
-    MTH3D_tdstVector_ stIL_AmbientColor; /* +0x58 */
-    MTH3D_tdstVector_ stIL_ParallelDirection; /* +0x64 */
-    MTH3D_tdstVector_ stIL_ParallelColor; /* +0x70 */
-    unsigned char ucSuperImposedOnWhichViewport; /* +0x7c */
-    unsigned char bIsSPO; /* +0x7d */
-    unsigned char xTransition; /* +0x7e */
 };
 
 struct tdstInternalStructurCineinfo_ {
@@ -2363,11 +2158,6 @@ struct tdstStandardGame_ {
     MTH3D_tdstVector_ a_stCustomVectors[2]; /* +0x4c */
 };
 
-struct COL_tdstBoundingSphere_ {
-    MTH4D_tdstVector_ stCenterPoint; /* +0x0 */
-    float xRadius; /* +0x10 */
-};
-
 struct tdstGraphChainedListNode_ {
     WP_tdstGraph_* GraphChainedListNodeInfo; /* +0x0 */
     tdstGraphChainedListNode_* p_NextGraphChainedListNode; /* +0x4 */
@@ -2384,12 +2174,6 @@ struct tdstBrain_ {
     GMT_tdstGameMaterial_* hLastCollidedGoThroughMaterial; /* +0x4 */
     unsigned char bWarnMechanicsFlag; /* +0x8 */
     unsigned char bActiveDuringTransition; /* +0x9 */
-};
-
-struct _atexit {
-    _atexit* _next; /* +0x0 */
-    int _ind; /* +0x4 */
-    int _fns[32]; /* +0x8 */
 };
 
 struct GEO_tdstColor_ {
@@ -2496,21 +2280,6 @@ union GEO_tduVSObject_ {
     /*type_0x23*/ int p_stMorphObject; /* +0x0 */
 };
 
-struct stTfmtStatus_ {
-    float xScreenWidth; /* +0x0 */
-    float xBaseCharX; /* +0x4 */
-    float xBaseCharZ; /* +0x8 */
-    float xBaseToAddX; /* +0xc */
-    float xRandomPosRadius; /* +0x10 */
-    float xCharWidth; /* +0x14 */
-    float xLineHeight; /* +0x18 */
-    float xCharZoom; /* +0x1c */
-    float xCurCharZoom; /* +0x20 */
-    float xCurCharWidth; /* +0x24 */
-    tdstObjectsTablesList_* hSourceObjectTable; /* +0x28 */
-    char cJustificationMode; /* +0x2c */
-};
-
 struct WP_tdstGraphNode_ {
     WP_tdstGraphNode_* hNextBrotherDyn; /* +0x0 */
     WP_tdstGraphNode_* hPrevBrotherDyn; /* +0x4 */
@@ -2527,12 +2296,6 @@ struct AI_tdstMind_ {
     tdstIntelligence_* p_stReflex; /* +0x8 */
     tdstDsgMem_* p_stDsgMem; /* +0xc */
     unsigned char bDoingIntel; /* +0x10 */
-};
-
-struct LST2_tdstAnchorToWP_tdHandleOfArcDyn {
-    WP_tdstArc_* hFirstElementDyn; /* +0x0 */
-    WP_tdstArc_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct LST2_tdstAnchorTotdxHandleToTransitionOpt {
@@ -2569,99 +2332,6 @@ struct tdstActionParam_ {
     tduGetSetParam_ a_uParam[8]; /* +0x0 */
 };
 
-struct MTH3D_tdstMatrix_ {
-    MTH3D_tdstVector_ stCol_0; /* +0x0 */
-    MTH3D_tdstVector_ stCol_1; /* +0xc */
-    MTH3D_tdstVector_ stCol_2; /* +0x18 */
-};
-
-struct DNM_stDynamicsBaseBlock {
-    int m_lObjectType; /* +0x0 */
-    int m_pCurrentIdCard; /* +0x4 */
-    unsigned int ulFlags; /* +0x8 */
-    unsigned int ulEndFlags; /* +0xc */
-    float m_xGravity; /* +0x10 */
-    float m_xSlopeLimit; /* +0x14 */
-    float m_xCosSlope; /* +0x18 */
-    float m_xSlide; /* +0x1c */
-    float m_xRebound; /* +0x20 */
-    MTH3D_tdstVector_ m_stImposeSpeed; /* +0x24 */
-    MTH3D_tdstVector_ m_stProposeSpeed; /* +0x30 */
-    MTH3D_tdstVector_ m_stPreviousSpeed; /* +0x3c */
-    MTH3D_tdstVector_ m_stScale; /* +0x48 */
-    MTH3D_tdstVector_ m_stSpeedAnim; /* +0x54 */
-    MTH3D_tdstVector_ m_stSafeTranslation; /* +0x60 */
-    MTH3D_tdstVector_ m_stAddTranslation; /* +0x6c */
-    MAT_tdstTransformation_ m_stPreviousMatrix; /* +0x80 */
-    MAT_tdstTransformation_ m_stCurrentMatrix; /* +0xe0 */
-    MTH3D_tdstMatrix_ m_stImposeRotationMatrix; /* +0x140 */
-    unsigned char m_ucNbFrame; /* +0x164 */
-    DNM_stReport* m_pstReport; /* +0x168 */
-};
-
-struct DNM_stDynamicsAdvancedBlock {
-    float m_xInertiaX; /* +0x0 */
-    float m_xInertiaY; /* +0x4 */
-    float m_xInertiaZ; /* +0x8 */
-    float m_xStreamPrority; /* +0xc */
-    float m_xStreamFactor; /* +0x10 */
-    float m_xSlideFactorX; /* +0x14 */
-    float m_xSlideFactorY; /* +0x18 */
-    float m_xSlideFactorZ; /* +0x1c */
-    float m_xPreviousSlide; /* +0x20 */
-    MTH3D_tdstVector_ m_stMaxSpeed; /* +0x24 */
-    MTH3D_tdstVector_ m_stStreamSpeed; /* +0x30 */
-    MTH3D_tdstVector_ m_stAddSpeed; /* +0x3c */
-    MTH3D_tdstVector_ m_stLimit; /* +0x48 */
-    MTH3D_tdstVector_ m_stCollisionTranslation; /* +0x54 */
-    MTH3D_tdstVector_ m_stInertiaTranslation; /* +0x60 */
-    MTH3D_tdstVector_ m_stGroundNormal; /* +0x6c */
-    MTH3D_tdstVector_ m_stWallNormal; /* +0x78 */
-    char m_cCollideCounter; /* +0x84 */
-};
-
-struct stMACDPID {
-    float m_xData0; /* +0x0 */
-    MTH3D_tdstVector_ m_stData1; /* +0x4 */
-    MTH3D_tdstVector_ m_stData2; /* +0x10 */
-    MTH3D_tdstVector_ m_stData3; /* +0x1c */
-    float m_xData3; /* +0x28 */
-    float m_xData4; /* +0x2c */
-    float m_xData5; /* +0x30 */
-    /*type_0x23*/ int m_stData6; /* +0x34 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x38..0x43 */
-    /*type_0x23*/ int m_stData7; /* +0x44 */
-    unsigned char _extractor_padding_01[12]; /* implicitly added by extractor; +0x48..0x53 */
-    char m_cData8; /* +0x54 */
-    unsigned short m_uwData9; /* +0x56 */
-    MTH3D_tdstVector_ m_stData10; /* +0x58 */
-    float m_xData11; /* +0x64 */
-    MTH3D_tdstVector_ m_stData12; /* +0x68 */
-    float m_xData13; /* +0x74 */
-    unsigned char m_bData14; /* +0x78 */
-};
-
-struct DNM_stDynamicsComplexBlock {
-    float m_xTiltIntensity; /* +0x0 */
-    float m_xTiltInertia; /* +0x4 */
-    float m_xTiltOrigin; /* +0x8 */
-    float m_xTiltAngle; /* +0xc */
-    float m_xHangingLimit; /* +0x10 */
-    MTH3D_tdstVector_ m_stContact; /* +0x14 */
-    MTH3D_tdstVector_ m_stFallTranslation; /* +0x20 */
-    stMACDPID m_stExternalDatas; /* +0x2c */
-    HIE_tdstSuperObject_* m_hPlatform; /* +0xa8 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0xac..0xaf */
-    MAT_tdstTransformation_ m_stAbsolutePreviousMatrix; /* +0xb0 */
-    MAT_tdstTransformation_ m_stPrevPreviousMatrix; /* +0x110 */
-};
-
-struct DNM_stDynamics {
-    DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock; /* +0x0 */
-    DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock; /* +0x170 */
-    DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock; /* +0x200 */
-};
-
 struct tdstNodeCamera_ {
     HIE_tdstSuperObject_* p_stSuperObjectCamera; /* +0x0 */
     tdstNodeCamera_* hNextBrotherDyn; /* +0x4 */
@@ -2676,33 +2346,15 @@ struct SECT_tdstListOfSOCharacters_ {
     LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn* hFatherDyn; /* +0xc */
 };
 
-struct __sbuf {
-    int _base; /* +0x0 */
-    int _size; /* +0x4 */
-};
-
 struct tdstMSSound_ {
     _RollOffParam stRollOff; /* +0x0 */
     HIE_tdstSuperObject_* hMechaCharacter; /* +0xc */
-};
-
-struct GMT_tdstGameMaterial_ {
-    int hSoundMaterial; /* +0x0 */
-    GMT_tdstCollideMaterial_* hCollideMaterial; /* +0x4 */
 };
 
 struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn {
     tdstNodeMainCharacter_* hFirstElementDyn; /* +0x0 */
     tdstNodeMainCharacter_* hLastElementDyn; /* +0x4 */
     int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct GMT_tdstCollideMaterial_ {
-    short wTypeOfZone; /* +0x0 */
-    unsigned short xIdentifier; /* +0x2 */
-    MTH3D_tdstVector_ stDirection; /* +0x4 */
-    float xCoeff; /* +0x10 */
-    unsigned short wTypeForAi; /* +0x14 */
 };
 
 struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn {
@@ -2881,19 +2533,6 @@ struct tdstEngineStructure_ {
     CINE_Manager_* stCineManager; /* +0x1b8c */
 };
 
-struct COL_tdstCollideObject_ {
-    short xNbPoints; /* +0x0 */
-    short xNbElements; /* +0x2 */
-    short xNbParallelBoxes; /* +0x4 */
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
-    COL_tdstOctree_* p_stOctree; /* +0x14 */
-    COL_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    float xBoudingSphereRadius; /* +0x1c */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x20 */
-};
-
 struct anon_0 {
     int iMagicPoints4Ray; /* +0x0 */
     int iMagicPointsMax4Ray; /* +0x4 */
@@ -2979,22 +2618,10 @@ struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn {
     int lNumberOfElementsDyn; /* +0x8 */
 };
 
-struct stTfmtLineResults_ {
-    short wStartChar; /* +0x0 */
-    short wEndChar; /* +0x2 */
-    MTH3D_tdstVector_ stLineOrigin; /* +0x4 */
-};
-
 struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn {
     CINE_tdstChannelLink_* hFirstElementDyn; /* +0x0 */
     CINE_tdstChannelLink_* hLastElementDyn; /* +0x4 */
     int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct HIE_tdstModifierObject_ {
-    GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
-    int lMulIntensity; /* +0x4 */
-    int lAddIntensity; /* +0x8 */
 };
 
 struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn {
@@ -3077,10 +2704,6 @@ struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
     SECT_tdstListOfSOCharacters_* hFirstElementDyn; /* +0x0 */
     SECT_tdstListOfSOCharacters_* hLastElementDyn; /* +0x4 */
     int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct WP_tdstListOfArc_ {
-    LST2_tdstAnchorToWP_tdHandleOfArcDyn m_hArc; /* +0x0 */
 };
 
 struct AI_tdstAIModel_ {
@@ -3273,74 +2896,6 @@ struct SECT_tdstListOfSOSectorsInSoundInteraction_ {
     int lVolume; /* +0x4 */
 };
 
-struct COL_tdstOctree_ {
-    COL_tdstOctreeNode_* p_stOctreeRoot; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    int d_xElementBasesTable; /* +0x8 */
-    MTH3D_tdstVector_ stMinBoundingBox; /* +0xc */
-    MTH3D_tdstVector_ stMaxBoundingBox; /* +0x18 */
-};
-
-union anon_3 {
-    /*type_0x23*/ int _reent; /* +0x0 */
-    /*type_0x23*/ int _unused; /* +0x0 */
-};
-
-struct _glue {
-    _glue* _next; /* +0x0 */
-    int _niobs; /* +0x4 */
-    __sFILE* _iobs; /* +0x8 */
-};
-
-struct __sFILE {
-    int _p; /* +0x0 */
-    int _r; /* +0x4 */
-    int _w; /* +0x8 */
-    short _flags; /* +0xc */
-    short _file; /* +0xe */
-    __sbuf _bf; /* +0x10 */
-    int _lbfsize; /* +0x18 */
-    int _cookie; /* +0x1c */
-    int (*_read)(void*, char*, int); /* +0x20 */
-    int (*_write)(void*, char*, int); /* +0x24 */
-    long (*_seek)(void*, long, int); /* +0x28 */
-    int (*_close)(void*); /* +0x2c */
-    __sbuf _ub; /* +0x30 */
-    int _up; /* +0x38 */
-    int _ur; /* +0x3c */
-    unsigned char _ubuf[3]; /* +0x40 */
-    unsigned char _nbuf[1]; /* +0x43 */
-    __sbuf _lb; /* +0x44 */
-    int _blksize; /* +0x4c */
-    int _offset; /* +0x50 */
-    _reent* _data; /* +0x54 */
-};
-
-struct _reent {
-    int _errno; /* +0x0 */
-    __sFILE* _stdin; /* +0x4 */
-    __sFILE* _stdout; /* +0x8 */
-    __sFILE* _stderr; /* +0xc */
-    int _inc; /* +0x10 */
-    char _emergency[25]; /* +0x14 */
-    int _current_category; /* +0x30 */
-    int _current_locale; /* +0x34 */
-    int __sdidinit; /* +0x38 */
-    void (*__cleanup)(_reent*); /* +0x3c */
-    _Bigint* _result; /* +0x40 */
-    int _result_k; /* +0x44 */
-    _Bigint* _p5s; /* +0x48 */
-    _Bigint** _freelist; /* +0x4c */
-    int _cvtlen; /* +0x50 */
-    int _cvtbuf; /* +0x54 */
-    anon_3 _new; /* +0x58 */
-    _atexit* _atexit; /* +0x148 */
-    _atexit _atexit0; /* +0x14c */
-    void (**_sig_func)(int); /* +0x1d4 */
-    _glue __sglue; /* +0x1d8 */
-    __sFILE __sf[3]; /* +0x1e4 */
-};
-
 struct tdstActionTable_ {
     tdstActionTableEntry_* p_stEntry; /* +0x0 */
     unsigned char ucNbEntries; /* +0x4 */
@@ -3353,11 +2908,6 @@ struct tdstDsgVarInfo_ {
     tdeDsgVarTypeId_ eDsgVarTypeId; /* +0x4 */
     unsigned short eSaveType; /* +0x8 */
     tdeObjectTreeInit_ eInitType; /* +0xc */
-};
-
-struct COL_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
 };
 
 struct SECT_tdstListOfSOSectorsInActivityInteraction_ {
@@ -3398,15 +2948,6 @@ struct tdstElement3d_ {
 struct SCT_tdstListOfSoundEvent_ {
     HIE_tdstSuperObject_* hPointerOfSectorSO; /* +0x0 */
     _SND_tduRefEvt uSoundEvent; /* +0x4 */
-};
-
-struct _Bigint {
-    _Bigint* _next; /* +0x0 */
-    int _k; /* +0x4 */
-    int _maxwds; /* +0x8 */
-    int _sign; /* +0xc */
-    int _wds; /* +0x10 */
-    unsigned int _x[1]; /* +0x14 */
 };
 
 struct tdstEventInTable_ {
@@ -3453,46 +2994,6 @@ struct tdstAnim3d_ {
     unsigned char ucFlagMergeAnim; /* +0xf */
 };
 
-struct COL_tdstOctreeNode_ {
-    MTH3D_tdstVector_ stMinPart; /* +0x0 */
-    MTH3D_tdstVector_ stMaxPart; /* +0xc */
-    COL_tdstOctreeNode_** p_pstChildList; /* +0x18 */
-    int d_xFaceIndexList; /* +0x1c */
-};
-
-struct anon_4 {
-    unsigned int _unused_rand; /* +0x0 */
-    int _strtok_last; /* +0x4 */
-    /*type_0x23*/ int _asctime_buf; /* +0x8 */
-    unsigned char _extractor_padding_00[24]; /* implicitly added by extractor; +0xc..0x23 */
-    /*type_0x23*/ int _localtime_buf; /* +0x24 */
-    unsigned char _extractor_padding_01[32]; /* implicitly added by extractor; +0x28..0x47 */
-    int _gamma_signgam; /* +0x48 */
-    unsigned char _extractor_padding_02[4]; /* implicitly added by extractor; +0x4c..0x4f */
-    int _rand_next; /* +0x50 */
-};
-
-struct tdstProhibit_ {
-    tdstState_* h_ProhibitedState; /* +0x0 */
-};
-
-struct tm {
-    int tm_sec; /* +0x0 */
-    int tm_min; /* +0x4 */
-    int tm_hour; /* +0x8 */
-    int tm_mday; /* +0xc */
-    int tm_mon; /* +0x10 */
-    int tm_year; /* +0x14 */
-    int tm_wday; /* +0x18 */
-    int tm_yday; /* +0x1c */
-    int tm_isdst; /* +0x20 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt {
-    tdstObjectsTablesList_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
 struct RGBAComponent_ {
     unsigned char Red; /* +0x0 */
     unsigned char Green; /* +0x1 */
@@ -3500,49 +3001,10 @@ struct RGBAComponent_ {
     unsigned char Alpha; /* +0x3 */
 };
 
-struct MOR_stMorphVector_ {
-    short xVertexIndex; /* +0x0 */
-    MTH3D_tdstVector_ stDeformationVector; /* +0x4 */
-};
-
 struct tdstList_ {
     unsigned char ucNbElt; /* +0x0 */
     unsigned char ucMaxSize; /* +0x1 */
     HIE_tdstSuperObject_** p_hTabElt; /* +0x4 */
-};
-
-struct MOR_stMorphObject_ {
-    GEO_tdstGeometricObject_* hBaseObject; /* +0x0 */
-    unsigned int ulNbVectors; /* +0x4 */
-    /*type_0x23*/ int d_stMorphVector; /* +0x8 */
-};
-
-struct stInterpolatedPosition {
-    float stRot[4]; /* +0x0 */
-    float stRotSca[4]; /* +0x10 */
-    MTH3D_tdstVector_ stPos; /* +0x20 */
-    MTH3D_tdstVector_ stVecSca; /* +0x2c */
-    float xPercent; /* +0x38 */
-};
-
-struct anon_5 {
-    float m_xAngle; /* +0x0 */
-    MTH3D_tdstVector_ m_stAxis; /* +0x4 */
-};
-
-struct anon_6 {
-    float m_xAngle; /* +0x0 */
-    MTH3D_tdstVector_ m_stAxis; /* +0x4 */
-};
-
-struct tdstListOfMacro_ {
-    tdstMacro_* p_stMacro; /* +0x0 */
-    unsigned char ucNbMacro; /* +0x4 */
-};
-
-struct anon_7 {
-    int _nextf[30]; /* +0x0 */
-    unsigned int _nmalloc[30]; /* +0x78 */
 };
 
 union RGBAStruct_ {
@@ -3802,23 +3264,6 @@ inline float MTH_xSqrt(float _xValue)
     return xResult;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 100–121 */
-/* addr: 0x00216f20  size: 152 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 100
- *   +0x001c -> line 106
- *   +0x0020 -> line 101
- *   +0x0024 -> line 106
- *   +0x0030 -> line 109
- *   +0x0050 -> line 112
- *   +0x0058 -> line 113
- *   +0x0060 -> line 115
- *   +0x006c -> line 119
- *   +0x0078 -> line 120
- *   +0x007c -> line 121
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 tdstNodeInterpret_* fn_p_stR3GetValue(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
@@ -3877,35 +3322,6 @@ asm { .set reorder }
     *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 134–182 */
-/* addr: 0x00216d40  size: 476 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 134
- *   +0x001c -> line 146
- *   +0x0038 -> line 150
- *   +0x004c -> line 151
- *   +0x0058 -> line 157
- *   +0x005c -> line 156
- *   +0x0060 -> line 160
- *   +0x0068 -> line 164
- *   +0x0074 -> line 162
- *   +0x0078 -> line 164
- *   +0x00dc -> line 165
- *   +0x00e4 -> line 167
- *   +0x00ec -> line 169
- *   +0x00f4 -> line 173
- *   +0x0104 -> line 171
- *   +0x0108 -> line 173
- *   +0x016c -> line 174
- *   +0x0174 -> line 176
- *   +0x0180 -> line 179
- *   +0x01a4 -> line 180
- *   +0x01b8 -> line 181
- *   +0x01bc -> line 180
- *   +0x01c4 -> line 182
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stDistanceToPersoCenter(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     COL_tdstBoundingSphere_* hBoundingSphere1;
@@ -3949,28 +3365,6 @@ tdstNodeInterpret_* fn_p_stDistanceToPersoCenter(HIE_tdstSuperObject_* p_SuperOb
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 191–226 */
-/* addr: 0x00216c50  size: 240 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 191
- *   +0x001c -> line 203
- *   +0x0038 -> line 207
- *   +0x0048 -> line 210
- *   +0x0064 -> line 213
- *   +0x0074 -> line 214
- *   +0x007c -> line 217
- *   +0x0088 -> line 219
- *   +0x008c -> line 220
- *   +0x0090 -> line 223
- *   +0x009c -> line 220
- *   +0x00a0 -> line 223
- *   +0x00b8 -> line 224
- *   +0x00cc -> line 225
- *   +0x00d0 -> line 224
- *   +0x00d8 -> line 226
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stDistanceToPerso(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -3998,18 +3392,6 @@ tdstNodeInterpret_* fn_p_stDistanceToPerso(HIE_tdstSuperObject_* p_SuperObjPerso
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 236–245 */
-/* addr: 0x00216bc0  size: 140 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 236
- *   +0x001c -> line 240
- *   +0x0038 -> line 243
- *   +0x0040 -> line 244
- *   +0x0044 -> line 243
- *   +0x0074 -> line 245
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stGetPersoAbsolutePosition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -4019,33 +3401,12 @@ tdstNodeInterpret_* fn_p_stGetPersoAbsolutePosition(HIE_tdstSuperObject_* p_Supe
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 259–261 */
-/* addr: 0x00216b80  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 260
- *   +0x0004 -> line 259
- *   +0x002c -> line 261
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stGetMyAbsolutePosition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xZ; p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 265–274 */
-/* addr: 0x00216b30  size: 72 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 265
- *   +0x0010 -> line 269
- *   +0x0018 -> line 271
- *   +0x0024 -> line 272
- *   +0x0030 -> line 273
- *   +0x0034 -> line 274
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stGetRadiusWP(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     float xReal;
@@ -4057,129 +3418,6 @@ tdstNodeInterpret_* fn_p_stGetRadiusWP(HIE_tdstSuperObject_* p_SuperObjPerso, td
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 312–439 */
-/* addr: 0x00216690  size: 1184 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 312
- *   +0x0038 -> line 337
- *   +0x0054 -> line 342
- *   +0x0080 -> line 343
- *   +0x0084 -> line 342
- *   +0x0088 -> line 343
- *   +0x00b0 -> line 346
- *   +0x00b4 -> line 343
- *   +0x00b8 -> line 346
- *   +0x00bc -> line 343
- *   +0x00c8 -> line 346
- *   +0x00d0 -> line 347
- *   +0x00d4 -> line 346
- *   +0x00d8 -> line 349
- *   +0x00e8 -> line 350
- *   +0x00ec -> line 352
- *   +0x00fc -> line 356
- *   +0x0104 -> line 353
- *   +0x0108 -> line 356
- *   +0x0110 -> line 357
- *   +0x0114 -> line 356
- *   +0x0118 -> line 357
- *   +0x0124 -> line 362
- *   +0x012c -> line 357
- *   +0x0138 -> line 358
- *   +0x013c -> line 362
- *   +0x0168 -> line 366
- *   +0x016c -> line 367
- *   +0x0170 -> line 366
- *   +0x0178 -> line 367
- *   +0x0180 -> line 370
- *   +0x01a0 -> line 374
- *   +0x01a4 -> line 375
- *   +0x01a8 -> line 374
- *   +0x01b0 -> line 375
- *   +0x01b8 -> line 378
- *   +0x01d0 -> line 382
- *   +0x01d4 -> line 383
- *   +0x01d8 -> line 382
- *   +0x01e0 -> line 383
- *   +0x01e8 -> line 387
- *   +0x01f0 -> line 388
- *   +0x01fc -> line 389
- *   +0x0208 -> line 392
- *   +0x0210 -> line 393
- *   +0x0214 -> line 400
- *   +0x021c -> line 406
- *   +0x0220 -> line 392
- *   +0x0224 -> line 407
- *   +0x0228 -> line 392
- *   +0x022c -> line 393
- *   +0x0230 -> line 392
- *   +0x0234 -> line 393
- *   +0x023c -> line 392
- *   +0x0244 -> line 393
- *   +0x024c -> line 392
- *   +0x0250 -> line 393
- *   +0x0254 -> line 392
- *   +0x0258 -> line 393
- *   +0x0260 -> line 392
- *   +0x026c -> line 393
- *   +0x0270 -> line 392
- *   +0x0278 -> line 393
- *   +0x027c -> line 401
- *   +0x0280 -> line 392
- *   +0x0288 -> line 400
- *   +0x028c -> line 412
- *   +0x0290 -> line 400
- *   +0x0294 -> line 401
- *   +0x0298 -> line 403
- *   +0x029c -> line 402
- *   +0x02a0 -> line 392
- *   +0x02a4 -> line 405
- *   +0x02b0 -> line 393
- *   +0x02b4 -> line 405
- *   +0x02bc -> line 406
- *   +0x02cc -> line 407
- *   +0x02d8 -> line 413
- *   +0x02dc -> line 406
- *   +0x02e0 -> line 407
- *   +0x02e4 -> line 413
- *   +0x02ec -> line 414
- *   +0x02f0 -> line 418
- *   +0x02f4 -> line 417
- *   +0x02f8 -> line 418
- *   +0x02fc -> line 417
- *   +0x0300 -> line 418
- *   +0x0304 -> line 424
- *   +0x0308 -> line 423
- *   +0x030c -> line 417
- *   +0x0310 -> line 418
- *   +0x0314 -> line 419
- *   +0x0318 -> line 422
- *   +0x0320 -> line 424
- *   +0x0324 -> line 422
- *   +0x0328 -> line 424
- *   +0x032c -> line 420
- *   +0x0330 -> line 422
- *   +0x0334 -> line 423
- *   +0x0344 -> line 422
- *   +0x0348 -> line 424
- *   +0x034c -> line 423
- *   +0x0350 -> line 424
- *   +0x0358 -> line 426
- *   +0x0388 -> line 427
- *   +0x03e8 -> line 431
- *   +0x0400 -> line 432
- *   +0x0410 -> line 431
- *   +0x0420 -> line 432
- *   +0x0428 -> line 433
- *   +0x0434 -> line 434
- *   +0x0444 -> line 433
- *   +0x0454 -> line 434
- *   +0x045c -> line 437
- *   +0x0464 -> line 438
- *   +0x0468 -> line 437
- *   +0x046c -> line 439
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #define M_GetDsgVarOwnerAndId(_ucVarId) { HIE_tdstSuperObject_* p_stResultOwnerPerso; if (p_stTree->eType == 2) p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso); else p_stResultOwnerPerso = p_SuperObjPerso; p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; _ucVarId = p_stTree->uDummy.uParam.ucValue; p_stTree++; }
 
 void WP_fnv_WayPoint_GetVertex(WP_tdstWayPoint_* _hWayPoint, MTH3D_tdstVector_* _p_stVertex);
@@ -4355,221 +3593,6 @@ inline float MTH3D_M_xSqrVector(MTH3D_tdstVector_* VectA)
 
 #define M_NormalizeVector(_p_stVect) { float xNorm; xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(_p_stVect)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVectorInPlace(_p_stVect, xNorm, _p_stVect); } }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 449–730 */
-/* addr: 0x002158b0  size: 3548 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 449
- *   +0x0068 -> line 487
- *   +0x0084 -> line 489
- *   +0x0088 -> line 493
- *   +0x0090 -> line 489
- *   +0x0094 -> line 493
- *   +0x00bc -> line 494
- *   +0x00c0 -> line 493
- *   +0x00c4 -> line 494
- *   +0x00ec -> line 496
- *   +0x00f0 -> line 494
- *   +0x00f4 -> line 496
- *   +0x00f8 -> line 494
- *   +0x0104 -> line 496
- *   +0x010c -> line 497
- *   +0x0110 -> line 496
- *   +0x0114 -> line 499
- *   +0x0124 -> line 502
- *   +0x012c -> line 500
- *   +0x0130 -> line 502
- *   +0x0138 -> line 503
- *   +0x013c -> line 505
- *   +0x0154 -> line 509
- *   +0x0158 -> line 510
- *   +0x015c -> line 509
- *   +0x0164 -> line 510
- *   +0x016c -> line 513
- *   +0x0174 -> line 514
- *   +0x0180 -> line 515
- *   +0x018c -> line 517
- *   +0x01d4 -> line 518
- *   +0x0240 -> line 519
- *   +0x0274 -> line 520
- *   +0x02e4 -> line 522
- *   +0x02ec -> line 523
- *   +0x02f8 -> line 524
- *   +0x0304 -> line 526
- *   +0x0310 -> line 528
- *   +0x0314 -> line 527
- *   +0x0318 -> line 526
- *   +0x0324 -> line 527
- *   +0x032c -> line 526
- *   +0x0330 -> line 527
- *   +0x0338 -> line 526
- *   +0x033c -> line 528
- *   +0x0358 -> line 527
- *   +0x0364 -> line 529
- *   +0x0370 -> line 531
- *   +0x039c -> line 532
- *   +0x03e0 -> line 534
- *   +0x03e4 -> line 535
- *   +0x03ec -> line 541
- *   +0x0454 -> line 543
- *   +0x0480 -> line 545
- *   +0x048c -> line 543
- *   +0x0490 -> line 545
- *   +0x04b0 -> line 546
- *   +0x04c4 -> line 550
- *   +0x04c8 -> line 547
- *   +0x04cc -> line 550
- *   +0x04d0 -> line 547
- *   +0x04e4 -> line 548
- *   +0x0508 -> line 550
- *   +0x052c -> line 551
- *   +0x0540 -> line 552
- *   +0x054c -> line 558
- *   +0x0550 -> line 553
- *   +0x0568 -> line 554
- *   +0x056c -> line 552
- *   +0x0570 -> line 554
- *   +0x0590 -> line 558
- *   +0x05c0 -> line 559
- *   +0x05cc -> line 562
- *   +0x05dc -> line 567
- *   +0x05e0 -> line 568
- *   +0x05e4 -> line 567
- *   +0x05ec -> line 568
- *   +0x05f4 -> line 572
- *   +0x0604 -> line 577
- *   +0x0608 -> line 578
- *   +0x060c -> line 577
- *   +0x0614 -> line 578
- *   +0x061c -> line 582
- *   +0x067c -> line 591
- *   +0x0680 -> line 592
- *   +0x0684 -> line 591
- *   +0x068c -> line 592
- *   +0x0694 -> line 596
- *   +0x06c4 -> line 598
- *   +0x06dc -> line 599
- *   +0x06ec -> line 598
- *   +0x06fc -> line 599
- *   +0x0704 -> line 600
- *   +0x0710 -> line 601
- *   +0x0720 -> line 600
- *   +0x0730 -> line 601
- *   +0x0738 -> line 603
- *   +0x073c -> line 604
- *   +0x0740 -> line 603
- *   +0x0748 -> line 604
- *   +0x0750 -> line 608
- *   +0x0780 -> line 610
- *   +0x0798 -> line 611
- *   +0x07a8 -> line 610
- *   +0x07b8 -> line 611
- *   +0x07c0 -> line 612
- *   +0x07cc -> line 613
- *   +0x07dc -> line 612
- *   +0x07ec -> line 613
- *   +0x07f4 -> line 615
- *   +0x07f8 -> line 616
- *   +0x07fc -> line 615
- *   +0x0804 -> line 616
- *   +0x080c -> line 620
- *   +0x0818 -> line 626
- *   +0x0844 -> line 627
- *   +0x0870 -> line 630
- *   +0x0890 -> line 632
- *   +0x08a4 -> line 633
- *   +0x08ac -> line 636
- *   +0x08c8 -> line 638
- *   +0x08d8 -> line 639
- *   +0x08e0 -> line 642
- *   +0x08fc -> line 644
- *   +0x090c -> line 645
- *   +0x0914 -> line 650
- *   +0x0918 -> line 651
- *   +0x091c -> line 650
- *   +0x0924 -> line 651
- *   +0x092c -> line 655
- *   +0x0940 -> line 659
- *   +0x0950 -> line 656
- *   +0x095c -> line 659
- *   +0x0968 -> line 660
- *   +0x096c -> line 659
- *   +0x0970 -> line 663
- *   +0x0974 -> line 659
- *   +0x0978 -> line 660
- *   +0x0994 -> line 661
- *   +0x09cc -> line 663
- *   +0x09fc -> line 664
- *   +0x0a64 -> line 666
- *   +0x0a9c -> line 668
- *   +0x0ab4 -> line 669
- *   +0x0ab8 -> line 668
- *   +0x0abc -> line 669
- *   +0x0acc -> line 672
- *   +0x0af0 -> line 673
- *   +0x0b08 -> line 676
- *   +0x0b24 -> line 677
- *   +0x0b2c -> line 679
- *   +0x0b48 -> line 680
- *   +0x0b50 -> line 686
- *   +0x0b54 -> line 685
- *   +0x0b5c -> line 686
- *   +0x0b64 -> line 689
- *   +0x0b6c -> line 693
- *   +0x0b7c -> line 694
- *   +0x0b8c -> line 689
- *   +0x0bac -> line 690
- *   +0x0bdc -> line 693
- *   +0x0bf4 -> line 694
- *   +0x0bfc -> line 695
- *   +0x0c08 -> line 696
- *   +0x0c18 -> line 695
- *   +0x0c28 -> line 696
- *   +0x0c30 -> line 698
- *   +0x0c38 -> line 699
- *   +0x0c44 -> line 708
- *   +0x0c60 -> line 709
- *   +0x0c74 -> line 710
- *   +0x0c8c -> line 713
- *   +0x0c90 -> line 712
- *   +0x0c94 -> line 713
- *   +0x0c98 -> line 716
- *   +0x0c9c -> line 713
- *   +0x0ca0 -> line 716
- *   +0x0ca4 -> line 714
- *   +0x0ca8 -> line 716
- *   +0x0cac -> line 712
- *   +0x0cb0 -> line 716
- *   +0x0cb4 -> line 712
- *   +0x0cb8 -> line 715
- *   +0x0cbc -> line 714
- *   +0x0cc8 -> line 712
- *   +0x0ccc -> line 714
- *   +0x0ce0 -> line 715
- *   +0x0cf8 -> line 716
- *   +0x0d00 -> line 717
- *   +0x0d08 -> line 721
- *   +0x0d10 -> line 722
- *   +0x0d14 -> line 721
- *   +0x0d18 -> line 722
- *   +0x0d1c -> line 721
- *   +0x0d20 -> line 722
- *   +0x0d28 -> line 721
- *   +0x0d30 -> line 722
- *   +0x0d38 -> line 724
- *   +0x0d44 -> line 725
- *   +0x0d48 -> line 724
- *   +0x0d4c -> line 725
- *   +0x0d50 -> line 724
- *   +0x0d54 -> line 725
- *   +0x0d5c -> line 724
- *   +0x0d64 -> line 725
- *   +0x0d6c -> line 727
- *   +0x0d74 -> line 728
- *   +0x0d78 -> line 727
- *   +0x0d7c -> line 730
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma push
 #pragma optimization_level 4
 tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
@@ -4804,28 +3827,6 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 739–767 */
-/* addr: 0x00215810  size: 148 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 739
- *   +0x0010 -> line 742
- *   +0x0018 -> line 743
- *   +0x001c -> line 746
- *   +0x0024 -> line 748
- *   +0x0030 -> line 751
- *   +0x0038 -> line 753
- *   +0x003c -> line 754
- *   +0x0044 -> line 758
- *   +0x0060 -> line 760
- *   +0x0068 -> line 763
- *   +0x006c -> line 764
- *   +0x0070 -> line 763
- *   +0x0078 -> line 764
- *   +0x007c -> line 766
- *   +0x0080 -> line 767
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     WP_tdstWayPoint_* hWP;
@@ -4851,75 +3852,6 @@ tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(HIE_tdstSuperObject_* p_SuperOb
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 773–871 */
-/* addr: 0x00215500  size: 776 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 773
- *   +0x002c -> line 774
- *   +0x0030 -> line 782
- *   +0x0048 -> line 785
- *   +0x0070 -> line 792
- *   +0x007c -> line 793
- *   +0x0080 -> line 794
- *   +0x0084 -> line 792
- *   +0x00a0 -> line 793
- *   +0x00b8 -> line 794
- *   +0x00c0 -> line 804
- *   +0x00d0 -> line 805
- *   +0x00e0 -> line 812
- *   +0x00e4 -> line 810
- *   +0x00fc -> line 812
- *   +0x010c -> line 813
- *   +0x0114 -> line 814
- *   +0x012c -> line 818
- *   +0x0130 -> line 814
- *   +0x0134 -> line 820
- *   +0x013c -> line 821
- *   +0x0140 -> line 818
- *   +0x0150 -> line 820
- *   +0x0154 -> line 818
- *   +0x0160 -> line 819
- *   +0x0170 -> line 820
- *   +0x0174 -> line 819
- *   +0x0178 -> line 820
- *   +0x017c -> line 819
- *   +0x0184 -> line 820
- *   +0x01a4 -> line 821
- *   +0x01ac -> line 822
- *   +0x01c4 -> line 824
- *   +0x01d4 -> line 827
- *   +0x01d8 -> line 824
- *   +0x01e0 -> line 826
- *   +0x01e4 -> line 824
- *   +0x01e8 -> line 826
- *   +0x01ec -> line 827
- *   +0x01f4 -> line 832
- *   +0x0200 -> line 833
- *   +0x0210 -> line 834
- *   +0x0218 -> line 835
- *   +0x0224 -> line 841
- *   +0x0234 -> line 842
- *   +0x0240 -> line 844
- *   +0x026c -> line 847
- *   +0x0274 -> line 848
- *   +0x027c -> line 849
- *   +0x0284 -> line 850
- *   +0x028c -> line 851
- *   +0x0294 -> line 853
- *   +0x029c -> line 854
- *   +0x02a4 -> line 856
- *   +0x02ac -> line 857
- *   +0x02b4 -> line 858
- *   +0x02bc -> line 860
- *   +0x02c4 -> line 861
- *   +0x02c8 -> line 865
- *   +0x02d4 -> line 866
- *   +0x02dc -> line 867
- *   +0x02e0 -> line 866
- *   +0x02e4 -> line 871
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stDistanceFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     HIE_tdstSuperObject_* p_SuperObjTarget;
@@ -5004,42 +3936,6 @@ tdstNodeInterpret_* fn_p_stDistanceFunction(HIE_tdstSuperObject_* p_SuperObjPers
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 878–949 */
-/* addr: 0x00215300  size: 504 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 878
- *   +0x001c -> line 879
- *   +0x0020 -> line 883
- *   +0x002c -> line 885
- *   +0x0038 -> line 888
- *   +0x0040 -> line 891
- *   +0x0060 -> line 892
- *   +0x006c -> line 893
- *   +0x0070 -> line 892
- *   +0x0074 -> line 893
- *   +0x0090 -> line 896
- *   +0x00cc -> line 899
- *   +0x00e0 -> line 900
- *   +0x00e8 -> line 903
- *   +0x00fc -> line 904
- *   +0x0104 -> line 907
- *   +0x0118 -> line 908
- *   +0x0120 -> line 911
- *   +0x0134 -> line 912
- *   +0x013c -> line 915
- *   +0x0154 -> line 929
- *   +0x015c -> line 932
- *   +0x0168 -> line 933
- *   +0x0188 -> line 935
- *   +0x0190 -> line 936
- *   +0x0198 -> line 940
- *   +0x01a0 -> line 942
- *   +0x01b0 -> line 943
- *   +0x01d0 -> line 947
- *   +0x01dc -> line 949
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stMathTernarReal(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     unsigned char bTestResult;
@@ -5098,31 +3994,6 @@ tdstNodeInterpret_* fn_p_stMathTernarReal(HIE_tdstSuperObject_* p_SuperObjPerso,
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 956–984 */
-/* addr: 0x002151e0  size: 276 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 956
- *   +0x0024 -> line 957
- *   +0x0028 -> line 960
- *   +0x0030 -> line 961
- *   +0x0034 -> line 960
- *   +0x0038 -> line 961
- *   +0x0060 -> line 963
- *   +0x0080 -> line 971
- *   +0x008c -> line 972
- *   +0x0090 -> line 971
- *   +0x0094 -> line 972
- *   +0x00bc -> line 974
- *   +0x00c8 -> line 976
- *   +0x00d0 -> line 978
- *   +0x00d4 -> line 979
- *   +0x00e0 -> line 982
- *   +0x00e8 -> line 983
- *   +0x00ec -> line 982
- *   +0x00f0 -> line 984
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stMathFunctionInt(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     int lFirstValue;
@@ -5148,21 +4019,6 @@ tdstNodeInterpret_* fn_p_stMathFunctionInt(HIE_tdstSuperObject_* p_SuperObjPerso
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 994–1006 */
-/* addr: 0x00215180  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 994
- *   +0x000c -> line 998
- *   +0x0014 -> line 1001
- *   +0x0018 -> line 998
- *   +0x001c -> line 1001
- *   +0x0038 -> line 1004
- *   +0x0044 -> line 1005
- *   +0x0048 -> line 1004
- *   +0x004c -> line 1006
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stMathAbsoluteValue(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     float xValue;
@@ -5174,84 +4030,6 @@ tdstNodeInterpret_* fn_p_stMathAbsoluteValue(HIE_tdstSuperObject_* p_SuperObjPer
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1013–1166 */
-/* addr: 0x00214d90  size: 1008 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1013
- *   +0x0028 -> line 1014
- *   +0x002c -> line 1017
- *   +0x0034 -> line 1018
- *   +0x0038 -> line 1017
- *   +0x003c -> line 1018
- *   +0x0058 -> line 1020
- *   +0x0080 -> line 1026
- *   +0x0094 -> line 1027
- *   +0x009c -> line 1030
- *   +0x00b0 -> line 1031
- *   +0x00b8 -> line 1035
- *   +0x00c0 -> line 1038
- *   +0x00d4 -> line 1039
- *   +0x00dc -> line 1045
- *   +0x00ec -> line 1048
- *   +0x00f0 -> line 1045
- *   +0x00f4 -> line 1048
- *   +0x011c -> line 1050
- *   +0x0124 -> line 1053
- *   +0x0168 -> line 1056
- *   +0x0170 -> line 1060
- *   +0x0174 -> line 1061
- *   +0x017c -> line 1068
- *   +0x018c -> line 1069
- *   +0x0190 -> line 1068
- *   +0x0194 -> line 1069
- *   +0x01b0 -> line 1070
- *   +0x01c0 -> line 1071
- *   +0x01c4 -> line 1070
- *   +0x01c8 -> line 1071
- *   +0x01e4 -> line 1073
- *   +0x01f4 -> line 1076
- *   +0x01f8 -> line 1077
- *   +0x01fc -> line 1080
- *   +0x0200 -> line 1094
- *   +0x0210 -> line 1095
- *   +0x0230 -> line 1096
- *   +0x0240 -> line 1097
- *   +0x0260 -> line 1099
- *   +0x0268 -> line 1105
- *   +0x0278 -> line 1106
- *   +0x027c -> line 1105
- *   +0x0280 -> line 1106
- *   +0x029c -> line 1110
- *   +0x02a4 -> line 1116
- *   +0x02b4 -> line 1117
- *   +0x02b8 -> line 1116
- *   +0x02bc -> line 1117
- *   +0x02d8 -> line 1121
- *   +0x02e0 -> line 1124
- *   +0x02ec -> line 1125
- *   +0x02f4 -> line 1128
- *   +0x0300 -> line 1129
- *   +0x0308 -> line 1135
- *   +0x0318 -> line 1136
- *   +0x0338 -> line 1137
- *   +0x0348 -> line 1139
- *   +0x034c -> line 1141
- *   +0x0354 -> line 1142
- *   +0x035c -> line 1145
- *   +0x0368 -> line 1146
- *   +0x036c -> line 1145
- *   +0x0370 -> line 1146
- *   +0x038c -> line 1153
- *   +0x039c -> line 1157
- *   +0x03a4 -> line 1160
- *   +0x03ac -> line 1161
- *   +0x03b8 -> line 1164
- *   +0x03c0 -> line 1165
- *   +0x03c4 -> line 1164
- *   +0x03c8 -> line 1166
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stMathFunctionReal(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     float xModulo;
@@ -5345,18 +4123,6 @@ tdstNodeInterpret_* fn_p_stMathFunctionReal(HIE_tdstSuperObject_* p_SuperObjPers
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1173–1184 */
-/* addr: 0x00214d10  size: 124 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1173
- *   +0x001c -> line 1177
- *   +0x0038 -> line 1179
- *   +0x004c -> line 1181
- *   +0x0060 -> line 1183
- *   +0x0064 -> line 1184
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stLocalToGlobal(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -5367,31 +4133,11 @@ tdstNodeInterpret_* fn_p_stLocalToGlobal(HIE_tdstSuperObject_* p_SuperObjPerso, 
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1194–1194 */
-/* addr: 0x00214d00  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1194
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stDummyFunction(int lUnused, tdstNodeInterpret_* p_stTree)
 {
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1200–1215 */
-/* addr: 0x00214c70  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1200
- *   +0x001c -> line 1206
- *   +0x0038 -> line 1208
- *   +0x004c -> line 1211
- *   +0x005c -> line 1212
- *   +0x006c -> line 1214
- *   +0x0070 -> line 1215
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stGlobalToLocal(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     MAT_tdstTransformation_ stInvertRotation;
@@ -5404,93 +4150,6 @@ tdstNodeInterpret_* fn_p_stGlobalToLocal(HIE_tdstSuperObject_* p_SuperObjPerso, 
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1223–1387 */
-/* addr: 0x00214570  size: 1792 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1223
- *   +0x0020 -> line 1224
- *   +0x0024 -> line 1227
- *   +0x002c -> line 1229
- *   +0x0058 -> line 1234
- *   +0x0064 -> line 1240
- *   +0x0068 -> line 1234
- *   +0x006c -> line 1240
- *   +0x0070 -> line 1234
- *   +0x007c -> line 1238
- *   +0x0090 -> line 1240
- *   +0x0098 -> line 1241
- *   +0x00b8 -> line 1242
- *   +0x00d0 -> line 1245
- *   +0x00e4 -> line 1249
- *   +0x0108 -> line 1250
- *   +0x013c -> line 1251
- *   +0x0140 -> line 1250
- *   +0x0144 -> line 1251
- *   +0x0164 -> line 1253
- *   +0x02a0 -> line 1254
- *   +0x02a8 -> line 1258
- *   +0x02b4 -> line 1260
- *   +0x02b8 -> line 1258
- *   +0x02bc -> line 1260
- *   +0x02d8 -> line 1263
- *   +0x02e0 -> line 1272
- *   +0x02ec -> line 1274
- *   +0x02f0 -> line 1272
- *   +0x02f4 -> line 1274
- *   +0x02f8 -> line 1272
- *   +0x0300 -> line 1274
- *   +0x0308 -> line 1275
- *   +0x0328 -> line 1279
- *   +0x034c -> line 1280
- *   +0x0354 -> line 1283
- *   +0x03bc -> line 1292
- *   +0x0400 -> line 1300
- *   +0x0408 -> line 1303
- *   +0x040c -> line 1304
- *   +0x0414 -> line 1307
- *   +0x0418 -> line 1309
- *   +0x0420 -> line 1312
- *   +0x0424 -> line 1313
- *   +0x0428 -> line 1314
- *   +0x0430 -> line 1317
- *   +0x0438 -> line 1318
- *   +0x043c -> line 1322
- *   +0x044c -> line 1327
- *   +0x0484 -> line 1328
- *   +0x04a8 -> line 1329
- *   +0x04d0 -> line 1333
- *   +0x04d8 -> line 1340
- *   +0x04e4 -> line 1342
- *   +0x04e8 -> line 1340
- *   +0x04ec -> line 1342
- *   +0x04f0 -> line 1340
- *   +0x04f8 -> line 1342
- *   +0x0500 -> line 1344
- *   +0x0544 -> line 1346
- *   +0x05a8 -> line 1348
- *   +0x05cc -> line 1350
- *   +0x05e8 -> line 1353
- *   +0x05f0 -> line 1355
- *   +0x060c -> line 1357
- *   +0x0614 -> line 1366
- *   +0x0620 -> line 1367
- *   +0x0624 -> line 1366
- *   +0x0628 -> line 1367
- *   +0x062c -> line 1366
- *   +0x0634 -> line 1367
- *   +0x063c -> line 1368
- *   +0x065c -> line 1369
- *   +0x0668 -> line 1370
- *   +0x066c -> line 1369
- *   +0x068c -> line 1370
- *   +0x06a4 -> line 1372
- *   +0x06ac -> line 1376
- *   +0x06d4 -> line 1377
- *   +0x06dc -> line 1386
- *   +0x06e0 -> line 1387
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* fn_p_stVectorFunction: the Rayman 2 'if (eFuncId == eFunc_VectorCombination ||
  * xScalar == 0.0f)' test puts 3.0.3 in its dead delay-slot copy mode, as retail. */
 void MAT_fn_vQuatToMatrix(MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
@@ -5637,39 +4296,6 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1391–1451 */
-/* addr: 0x002143a0  size: 456 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1391
- *   +0x0020 -> line 1395
- *   +0x0028 -> line 1396
- *   +0x002c -> line 1395
- *   +0x0030 -> line 1396
- *   +0x004c -> line 1398
- *   +0x0058 -> line 1399
- *   +0x0078 -> line 1401
- *   +0x0088 -> line 1402
- *   +0x00a8 -> line 1406
- *   +0x0110 -> line 1415
- *   +0x0154 -> line 1423
- *   +0x015c -> line 1426
- *   +0x0160 -> line 1427
- *   +0x0168 -> line 1430
- *   +0x016c -> line 1432
- *   +0x0174 -> line 1435
- *   +0x0178 -> line 1436
- *   +0x017c -> line 1437
- *   +0x0184 -> line 1440
- *   +0x018c -> line 1441
- *   +0x0190 -> line 1445
- *   +0x0194 -> line 1449
- *   +0x0198 -> line 1446
- *   +0x019c -> line 1447
- *   +0x01a0 -> line 1449
- *   +0x01a8 -> line 1451
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stRealFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     float xValue1, xValue2, xCoeff, xResult, xTmp;
@@ -5717,46 +4343,6 @@ tdstNodeInterpret_* fn_p_stRealFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1460–1514 */
-/* addr: 0x00214190  size: 528 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1460
- *   +0x0020 -> line 1461
- *   +0x0024 -> line 1466
- *   +0x0030 -> line 1472
- *   +0x005c -> line 1475
- *   +0x0064 -> line 1476
- *   +0x006c -> line 1480
- *   +0x007c -> line 1481
- *   +0x0080 -> line 1480
- *   +0x0084 -> line 1481
- *   +0x00b8 -> line 1482
- *   +0x00c0 -> line 1483
- *   +0x00c8 -> line 1487
- *   +0x00d8 -> line 1488
- *   +0x00dc -> line 1487
- *   +0x00e0 -> line 1488
- *   +0x0114 -> line 1489
- *   +0x011c -> line 1492
- *   +0x0124 -> line 1493
- *   +0x012c -> line 1496
- *   +0x013c -> line 1497
- *   +0x0140 -> line 1496
- *   +0x0144 -> line 1497
- *   +0x0178 -> line 1498
- *   +0x0180 -> line 1499
- *   +0x0188 -> line 1503
- *   +0x0198 -> line 1504
- *   +0x019c -> line 1503
- *   +0x01a0 -> line 1504
- *   +0x01d4 -> line 1505
- *   +0x01dc -> line 1509
- *   +0x01e0 -> line 1512
- *   +0x01ec -> line 1513
- *   +0x01f0 -> line 1514
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stHitPointsAndHitPointsMaxFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     int lValue;
@@ -5809,29 +4395,6 @@ tdstNodeInterpret_* fn_p_stHitPointsAndHitPointsMaxFunction(HIE_tdstSuperObject_
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1521–1551 */
-/* addr: 0x00214100  size: 140 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1521
- *   +0x0004 -> line 1523
- *   +0x0008 -> line 1521
- *   +0x000c -> line 1525
- *   +0x0010 -> line 1521
- *   +0x0018 -> line 1522
- *   +0x001c -> line 1523
- *   +0x0020 -> line 1525
- *   +0x003c -> line 1534
- *   +0x0044 -> line 1535
- *   +0x0048 -> line 1534
- *   +0x004c -> line 1536
- *   +0x0058 -> line 1539
- *   +0x0060 -> line 1542
- *   +0x0068 -> line 1549
- *   +0x0074 -> line 1550
- *   +0x0078 -> line 1551
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stTimeFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     unsigned int ulSavedTime;
@@ -5861,24 +4424,6 @@ tdstNodeInterpret_* fn_p_stTimeFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1558–1585 */
-/* addr: 0x00214010  size: 236 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1558
- *   +0x001c -> line 1560
- *   +0x0020 -> line 1562
- *   +0x0028 -> line 1563
- *   +0x002c -> line 1565
- *   +0x004c -> line 1568
- *   +0x0054 -> line 1569
- *   +0x0058 -> line 1568
- *   +0x005c -> line 1569
- *   +0x00b4 -> line 1570
- *   +0x00c0 -> line 1574
- *   +0x00d0 -> line 1585
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stListFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdstList_* p_stList;
@@ -5908,75 +4453,6 @@ void IPT_fn_vGetJoystickAxesForPadNumber2(unsigned char ucPadNumber, IPT_tdstEnt
 unsigned char IPT_fn_ucGetFirstValidJoystick(void);
 unsigned int IPT_fn_ulGetUniqueValueForHandle(IPT_tdstEntryElement_* _hElement);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1592–1691 */
-/* addr: 0x00213af0  size: 1308 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1592
- *   +0x0004 -> line 1598
- *   +0x0008 -> line 1592
- *   +0x0020 -> line 1593
- *   +0x0024 -> line 1598
- *   +0x00ac -> line 1601
- *   +0x00b4 -> line 1603
- *   +0x00c8 -> line 1604
- *   +0x00d0 -> line 1607
- *   +0x00dc -> line 1609
- *   +0x00e0 -> line 1607
- *   +0x00e4 -> line 1609
- *   +0x0150 -> line 1610
- *   +0x015c -> line 1612
- *   +0x0174 -> line 1613
- *   +0x017c -> line 1614
- *   +0x0184 -> line 1616
- *   +0x0194 -> line 1618
- *   +0x019c -> line 1622
- *   +0x01a8 -> line 1624
- *   +0x01ac -> line 1622
- *   +0x01b0 -> line 1624
- *   +0x021c -> line 1625
- *   +0x0228 -> line 1627
- *   +0x0240 -> line 1628
- *   +0x0248 -> line 1629
- *   +0x0250 -> line 1631
- *   +0x0260 -> line 1633
- *   +0x0268 -> line 1636
- *   +0x0270 -> line 1638
- *   +0x0274 -> line 1636
- *   +0x0278 -> line 1638
- *   +0x02e4 -> line 1639
- *   +0x02ec -> line 1643
- *   +0x02f8 -> line 1645
- *   +0x02fc -> line 1643
- *   +0x0300 -> line 1645
- *   +0x036c -> line 1646
- *   +0x0378 -> line 1648
- *   +0x0390 -> line 1649
- *   +0x0398 -> line 1650
- *   +0x03a0 -> line 1652
- *   +0x03b0 -> line 1654
- *   +0x03b8 -> line 1658
- *   +0x03c4 -> line 1660
- *   +0x03c8 -> line 1658
- *   +0x03cc -> line 1660
- *   +0x0438 -> line 1661
- *   +0x0444 -> line 1663
- *   +0x045c -> line 1664
- *   +0x0464 -> line 1665
- *   +0x046c -> line 1667
- *   +0x047c -> line 1669
- *   +0x0484 -> line 1673
- *   +0x0494 -> line 1674
- *   +0x04a0 -> line 1676
- *   +0x04b8 -> line 1677
- *   +0x04c0 -> line 1678
- *   +0x04cc -> line 1680
- *   +0x04dc -> line 1682
- *   +0x04e4 -> line 1684
- *   +0x04fc -> line 1690
- *   +0x0500 -> line 1691
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stInputFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     IPT_tdstEntryElement_* hJoystickAxeX;
@@ -6079,45 +4555,6 @@ tdstNodeInterpret_* fn_p_stInputFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1699–1800 */
-/* addr: 0x00213900  size: 488 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1699
- *   +0x0004 -> line 1701
- *   +0x0008 -> line 1699
- *   +0x0028 -> line 1700
- *   +0x002c -> line 1701
- *   +0x0068 -> line 1705
- *   +0x0084 -> line 1706
- *   +0x0090 -> line 1711
- *   +0x0098 -> line 1712
- *   +0x009c -> line 1711
- *   +0x00a0 -> line 1712
- *   +0x00a8 -> line 1719
- *   +0x00b4 -> line 1721
- *   +0x00c8 -> line 1723
- *   +0x00d4 -> line 1725
- *   +0x00dc -> line 1731
- *   +0x00e4 -> line 1733
- *   +0x00e8 -> line 1734
- *   +0x00f0 -> line 1744
- *   +0x00f8 -> line 1748
- *   +0x00fc -> line 1751
- *   +0x010c -> line 1775
- *   +0x0114 -> line 1777
- *   +0x0124 -> line 1780
- *   +0x012c -> line 1782
- *   +0x0134 -> line 1783
- *   +0x0154 -> line 1785
- *   +0x0164 -> line 1783
- *   +0x0178 -> line 1785
- *   +0x0188 -> line 1788
- *   +0x01c0 -> line 1790
- *   +0x01c4 -> line 1788
- *   +0x01c8 -> line 1800
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline void MAT_M_vSetTranslation(MTH4D_tdstVector_* p_stDest, MTH3D_tdstVector_* p_stSrc)
 {
     *(int*)&p_stDest->xX = *(int*)&p_stSrc->xX; *(int*)&p_stDest->xY = *(int*)&p_stSrc->xY; *(int*)&p_stDest->xZ = *(int*)&p_stSrc->xZ;
@@ -6174,36 +4611,6 @@ tdstNodeInterpret_* fn_p_stMiscFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1808–1860 */
-/* addr: 0x002137c0  size: 312 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1808
- *   +0x0004 -> line 1810
- *   +0x0008 -> line 1808
- *   +0x002c -> line 1810
- *   +0x0030 -> line 1809
- *   +0x0034 -> line 1817
- *   +0x004c -> line 1819
- *   +0x0074 -> line 1825
- *   +0x0088 -> line 1828
- *   +0x008c -> line 1829
- *   +0x009c -> line 1832
- *   +0x00a8 -> line 1835
- *   +0x00b0 -> line 1837
- *   +0x00bc -> line 1838
- *   +0x00c8 -> line 1840
- *   +0x00d4 -> line 1842
- *   +0x00dc -> line 1844
- *   +0x00e8 -> line 1847
- *   +0x00f0 -> line 1851
- *   +0x0100 -> line 1852
- *   +0x0108 -> line 1858
- *   +0x0110 -> line 1859
- *   +0x0114 -> line 1858
- *   +0x0118 -> line 1860
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stGameMaterialFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     unsigned short xMask;
@@ -6254,53 +4661,6 @@ tdstNodeInterpret_* fn_p_stGameMaterialFunction(HIE_tdstSuperObject_* p_SuperObj
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1869–1969 */
-/* addr: 0x00213610  size: 420 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1869
- *   +0x0014 -> line 1870
- *   +0x0018 -> line 1877
- *   +0x0020 -> line 1878
- *   +0x0024 -> line 1879
- *   +0x002c -> line 1881
- *   +0x0054 -> line 1887
- *   +0x005c -> line 1889
- *   +0x0068 -> line 1890
- *   +0x0070 -> line 1898
- *   +0x007c -> line 1900
- *   +0x0088 -> line 1901
- *   +0x0090 -> line 1909
- *   +0x009c -> line 1911
- *   +0x00a4 -> line 1912
- *   +0x00a8 -> line 1911
- *   +0x00ac -> line 1912
- *   +0x00b4 -> line 1919
- *   +0x00bc -> line 1921
- *   +0x00c8 -> line 1922
- *   +0x00d0 -> line 1929
- *   +0x00d8 -> line 1931
- *   +0x00e4 -> line 1932
- *   +0x00ec -> line 1936
- *   +0x0100 -> line 1938
- *   +0x0108 -> line 1939
- *   +0x010c -> line 1938
- *   +0x0110 -> line 1939
- *   +0x0118 -> line 1943
- *   +0x012c -> line 1945
- *   +0x0134 -> line 1946
- *   +0x0138 -> line 1945
- *   +0x013c -> line 1946
- *   +0x0144 -> line 1950
- *   +0x0158 -> line 1951
- *   +0x0160 -> line 1955
- *   +0x0174 -> line 1956
- *   +0x017c -> line 1967
- *   +0x0184 -> line 1968
- *   +0x0188 -> line 1967
- *   +0x018c -> line 1969
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stVisualMaterialFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
@@ -6361,22 +4721,6 @@ tdstNodeInterpret_* fn_p_stVisualMaterialFunction(HIE_tdstSuperObject_* p_SuperO
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 1991–2005 */
-/* addr: 0x00213580  size: 144 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1991
- *   +0x0010 -> line 1994
- *   +0x001c -> line 1995
- *   +0x0020 -> line 1994
- *   +0x0024 -> line 1995
- *   +0x0050 -> line 2002
- *   +0x006c -> line 2003
- *   +0x0078 -> line 2005
- *   +0x0084 -> line 2004
- *   +0x0088 -> line 2005
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* lValue)
 {
     tdstGetSetParam_ stParam;
@@ -6389,33 +4733,6 @@ tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2087–2112 */
-/* addr: 0x002134b0  size: 200 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2087
- *   +0x0004 -> line 2093
- *   +0x0008 -> line 2094
- *   +0x000c -> line 2096
- *   +0x0014 -> line 2097
- *   +0x001c -> line 2098
- *   +0x0024 -> line 2099
- *   +0x0028 -> line 2096
- *   +0x002c -> line 2099
- *   +0x0030 -> line 2097
- *   +0x0034 -> line 2098
- *   +0x0038 -> line 2101
- *   +0x0058 -> line 2102
- *   +0x0074 -> line 2103
- *   +0x0090 -> line 2104
- *   +0x00ac -> line 2106
- *   +0x00b0 -> line 2107
- *   +0x00b4 -> line 2108
- *   +0x00b8 -> line 2109
- *   +0x00bc -> line 2111
- *   +0x00c0 -> line 2112
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_lAddColor(int color1, int color2)
 {
     int a;
@@ -6447,72 +4764,6 @@ int fn_lAddColor(int color1, int color2)
     return c3.Color;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2119–2217 */
-/* addr: 0x00213100  size: 936 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2119
- *   +0x0004 -> line 2121
- *   +0x0008 -> line 2119
- *   +0x0024 -> line 2120
- *   +0x0028 -> line 2127
- *   +0x0054 -> line 2130
- *   +0x0058 -> line 2131
- *   +0x00c0 -> line 2135
- *   +0x00c4 -> line 2136
- *   +0x0114 -> line 2141
- *   +0x011c -> line 2142
- *   +0x0120 -> line 2141
- *   +0x0128 -> line 2142
- *   +0x0130 -> line 2143
- *   +0x014c -> line 2144
- *   +0x0154 -> line 2148
- *   +0x0160 -> line 2149
- *   +0x0170 -> line 2150
- *   +0x0174 -> line 2149
- *   +0x0178 -> line 2150
- *   +0x01a4 -> line 2152
- *   +0x01bc -> line 2153
- *   +0x01c4 -> line 2157
- *   +0x01d0 -> line 2158
- *   +0x01e0 -> line 2159
- *   +0x01e4 -> line 2158
- *   +0x01e8 -> line 2159
- *   +0x0214 -> line 2161
- *   +0x022c -> line 2162
- *   +0x0234 -> line 2166
- *   +0x0240 -> line 2167
- *   +0x0250 -> line 2168
- *   +0x0254 -> line 2167
- *   +0x0258 -> line 2168
- *   +0x0284 -> line 2170
- *   +0x029c -> line 2171
- *   +0x02a4 -> line 2175
- *   +0x02b0 -> line 2176
- *   +0x02c0 -> line 2177
- *   +0x02c4 -> line 2176
- *   +0x02c8 -> line 2177
- *   +0x02f4 -> line 2179
- *   +0x030c -> line 2180
- *   +0x0314 -> line 2184
- *   +0x031c -> line 2185
- *   +0x0320 -> line 2186
- *   +0x0328 -> line 2189
- *   +0x0330 -> line 2190
- *   +0x0334 -> line 2191
- *   +0x033c -> line 2194
- *   +0x0344 -> line 2195
- *   +0x0348 -> line 2196
- *   +0x0350 -> line 2199
- *   +0x0358 -> line 2200
- *   +0x035c -> line 2199
- *   +0x0360 -> line 2214
- *   +0x037c -> line 2215
- *   +0x0384 -> line 2216
- *   +0x0388 -> line 2215
- *   +0x038c -> line 2217
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline tdstNodeInterpret_* fn_p_stEvalRGB(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     int lBlue;
@@ -6614,22 +4865,6 @@ tdstNodeInterpret_* fn_p_stColorFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
 }
 
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2225–2244 */
-/* addr: 0x00213070  size: 140 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2225
- *   +0x001c -> line 2232
- *   +0x0028 -> line 2234
- *   +0x002c -> line 2232
- *   +0x0030 -> line 2233
- *   +0x0034 -> line 2234
- *   +0x003c -> line 2237
- *   +0x0054 -> line 2239
- *   +0x0068 -> line 2242
- *   +0x0074 -> line 2244
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_SPO_GetDrawFlag(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     int lBit;
@@ -6651,56 +4886,18 @@ tdstNodeInterpret_* fn_p_st_SPO_GetDrawFlag(HIE_tdstSuperObject_* p_SuperObjPers
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2255–2257 */
-/* addr: 0x00213050  size: 28 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2255
- *   +0x000c -> line 2256
- *   +0x0010 -> line 2255
- *   +0x0014 -> line 2257
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stGetFrameLength(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     p_stValue->uDummy.uParam.xValue = g_stEngineStructure.stEngineTimer.xFrameLength; p_stValue->eType = E_vt_Float;
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2266–2271 */
-/* addr: 0x00212f20  size: 292 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2266
- *   +0x0004 -> line 2268
- *   +0x0008 -> line 2266
- *   +0x0014 -> line 2268
- *   +0x0090 -> line 2269
- *   +0x0110 -> line 2271
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vReInitAllDynamicActors(void)
 {
     fn_vReinitActors(gp_stDynamicWorld);
     fn_vReinitActors(gp_stInactiveDynamicWorld);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2274–2289 */
-/* addr: 0x00212e00  size: 288 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2274
- *   +0x0004 -> line 2280
- *   +0x0008 -> line 2274
- *   +0x0018 -> line 2280
- *   +0x0024 -> line 2283
- *   +0x0048 -> line 2284
- *   +0x0054 -> line 2285
- *   +0x005c -> line 2287
- *   +0x0070 -> line 2288
- *   +0x0108 -> line 2289
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* Rayman 2 style HIE accessor (HieExt.h); the inlined call changes MWCC's
  * register numbering so both levels of the recursive walk match retail. */
 static inline HIE_tdstSuperObject_* HIE_fn_hGetSuperObjectFirstChild(HIE_tdstSuperObject_* hSuperObj)
@@ -6725,25 +4922,6 @@ void fn_vReinitActors(HIE_tdstSuperObject_* hSuperObj)
 }
 #pragma auto_inline reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2295–2326 */
-/* addr: 0x00212d40  size: 192 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2295
- *   +0x0004 -> line 2299
- *   +0x0008 -> line 2295
- *   +0x0018 -> line 2296
- *   +0x001c -> line 2299
- *   +0x0040 -> line 2303
- *   +0x0054 -> line 2304
- *   +0x005c -> line 2308
- *   +0x0070 -> line 2309
- *   +0x0078 -> line 2315
- *   +0x0084 -> line 2317
- *   +0x00a8 -> line 2325
- *   +0x00ac -> line 2326
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_MultiPlayerFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdstGetSetParam_ stParam;
@@ -6771,31 +4949,6 @@ tdstNodeInterpret_* fn_p_st_MultiPlayerFunction(HIE_tdstSuperObject_* p_SuperObj
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2330–2363 */
-/* addr: 0x00212c40  size: 248 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2330
- *   +0x001c -> line 2337
- *   +0x0020 -> line 2339
- *   +0x0024 -> line 2337
- *   +0x002c -> line 2341
- *   +0x0038 -> line 2343
- *   +0x0040 -> line 2345
- *   +0x0048 -> line 2347
- *   +0x0050 -> line 2349
- *   +0x0070 -> line 2350
- *   +0x0078 -> line 2352
- *   +0x009c -> line 2354
- *   +0x00a0 -> line 2355
- *   +0x00a4 -> line 2354
- *   +0x00ac -> line 2358
- *   +0x00b0 -> line 2359
- *   +0x00bc -> line 2360
- *   +0x00d8 -> line 2362
- *   +0x00dc -> line 2363
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int fn_iGetActiveMainActors(HIE_tdstSuperObject_** pp_SuperObjArray)
 {
     tdstEngineObject_* p_stEngObj;
@@ -6820,35 +4973,6 @@ int fn_iGetActiveMainActors(HIE_tdstSuperObject_** pp_SuperObjArray)
     return i;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2369–2413 */
-/* addr: 0x00212ad0  size: 364 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2369
- *   +0x0004 -> line 2378
- *   +0x0008 -> line 2369
- *   +0x0034 -> line 2370
- *   +0x0038 -> line 2378
- *   +0x0048 -> line 2384
- *   +0x0054 -> line 2386
- *   +0x005c -> line 2388
- *   +0x0090 -> line 2390
- *   +0x0098 -> line 2388
- *   +0x009c -> line 2390
- *   +0x00a0 -> line 2388
- *   +0x00ac -> line 2390
- *   +0x00c4 -> line 2392
- *   +0x00d8 -> line 2395
- *   +0x00e0 -> line 2398
- *   +0x0104 -> line 2399
- *   +0x0108 -> line 2400
- *   +0x011c -> line 2402
- *   +0x0120 -> line 2403
- *   +0x0130 -> line 2405
- *   +0x013c -> line 2412
- *   +0x0140 -> line 2413
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_GetActiveMainActors(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
@@ -6894,22 +5018,6 @@ tdstNodeInterpret_* fn_p_st_GetActiveMainActors(HIE_tdstSuperObject_* p_SuperObj
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2417–2437 */
-/* addr: 0x00212a60  size: 112 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2417
- *   +0x0004 -> line 2423
- *   +0x0008 -> line 2417
- *   +0x0018 -> line 2418
- *   +0x001c -> line 2423
- *   +0x002c -> line 2426
- *   +0x0038 -> line 2427
- *   +0x0040 -> line 2429
- *   +0x0058 -> line 2436
- *   +0x005c -> line 2437
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_RLIFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     char* pszString;
@@ -6931,34 +5039,6 @@ tdstNodeInterpret_* fn_p_st_RLIFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2440–2477 */
-/* addr: 0x00212910  size: 324 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2440
- *   +0x0014 -> line 2441
- *   +0x001c -> line 2446
- *   +0x0024 -> line 2447
- *   +0x0028 -> line 2448
- *   +0x0038 -> line 2450
- *   +0x0060 -> line 2453
- *   +0x0068 -> line 2454
- *   +0x0084 -> line 2455
- *   +0x008c -> line 2457
- *   +0x00a4 -> line 2458
- *   +0x00ac -> line 2460
- *   +0x00c4 -> line 2461
- *   +0x00cc -> line 2463
- *   +0x00dc -> line 2464
- *   +0x00e4 -> line 2466
- *   +0x00f4 -> line 2467
- *   +0x00fc -> line 2469
- *   +0x010c -> line 2470
- *   +0x0114 -> line 2472
- *   +0x0128 -> line 2476
- *   +0x012c -> line 2477
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_PAD2_Function(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     MTH3D_tdstVector_ stVector;
@@ -7008,30 +5088,6 @@ tdstNodeInterpret_* fn_p_st_PAD2_Function(HIE_tdstSuperObject_* p_SuperObjPerso,
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2483–2521 */
-/* addr: 0x00212820  size: 232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2483
- *   +0x0004 -> line 2492
- *   +0x0008 -> line 2483
- *   +0x002c -> line 2484
- *   +0x0030 -> line 2492
- *   +0x0040 -> line 2495
- *   +0x004c -> line 2496
- *   +0x0058 -> line 2500
- *   +0x0060 -> line 2502
- *   +0x0074 -> line 2504
- *   +0x007c -> line 2506
- *   +0x0080 -> line 2508
- *   +0x008c -> line 2510
- *   +0x00a4 -> line 2511
- *   +0x00a8 -> line 2513
- *   +0x00b0 -> line 2516
- *   +0x00c0 -> line 2520
- *   +0x00c4 -> line 2521
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_TXT_Function(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     char* pszString;
@@ -7068,32 +5124,6 @@ tdstNodeInterpret_* fn_p_st_TXT_Function(HIE_tdstSuperObject_* p_SuperObjPerso, 
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2525–2573 */
-/* addr: 0x002126e0  size: 316 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2525
- *   +0x0004 -> line 2533
- *   +0x0008 -> line 2525
- *   +0x0030 -> line 2526
- *   +0x0034 -> line 2533
- *   +0x003c -> line 2535
- *   +0x0048 -> line 2536
- *   +0x0054 -> line 2539
- *   +0x0094 -> line 2543
- *   +0x009c -> line 2544
- *   +0x00a4 -> line 2545
- *   +0x00ac -> line 2549
- *   +0x00b8 -> line 2550
- *   +0x00bc -> line 2549
- *   +0x00c0 -> line 2550
- *   +0x00e8 -> line 2551
- *   +0x00f4 -> line 2552
- *   +0x00fc -> line 2568
- *   +0x0114 -> line 2572
- *   +0x0118 -> line 2573
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stSAV2SaveFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
@@ -7130,87 +5160,12 @@ tdstNodeInterpret_* fn_p_stSAV2SaveFunction(HIE_tdstSuperObject_* p_SuperObjPers
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2579–2583 */
-/* addr: 0x00212690  size: 80 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2579
- *   +0x0004 -> line 2580
- *   +0x0008 -> line 2579
- *   +0x0018 -> line 2580
- *   +0x0034 -> line 2582
- *   +0x0038 -> line 2580
- *   +0x003c -> line 2583
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stGetTransitionSectorIDFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     p_stValue->uDummy.uParam.lValue = GAM_fn_hGetCurrentSector(g_stEngineStructure.h_StdCamCaracter)->hLinkedObject.p_stSector->xTransition; p_stValue->eType = (tdeVariableType_)6;
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2587–2641 */
-/* addr: 0x00212430  size: 604 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2587
- *   +0x0004 -> line 2595
- *   +0x0008 -> line 2587
- *   +0x0028 -> line 2597
- *   +0x002c -> line 2587
- *   +0x0034 -> line 2588
- *   +0x0038 -> line 2595
- *   +0x003c -> line 2597
- *   +0x0044 -> line 2598
- *   +0x0048 -> line 2599
- *   +0x0058 -> line 2601
- *   +0x0084 -> line 2605
- *   +0x0090 -> line 2606
- *   +0x0094 -> line 2605
- *   +0x0098 -> line 2606
- *   +0x00a4 -> line 2607
- *   +0x00a8 -> line 2606
- *   +0x00ac -> line 2607
- *   +0x00b4 -> line 2608
- *   +0x00c4 -> line 2609
- *   +0x00cc -> line 2608
- *   +0x00d0 -> line 2609
- *   +0x00d8 -> line 2610
- *   +0x00dc -> line 2609
- *   +0x00e0 -> line 2610
- *   +0x00f4 -> line 2612
- *   +0x0118 -> line 2613
- *   +0x0120 -> line 2617
- *   +0x012c -> line 2618
- *   +0x013c -> line 2619
- *   +0x0144 -> line 2618
- *   +0x0148 -> line 2619
- *   +0x0150 -> line 2620
- *   +0x0160 -> line 2621
- *   +0x0168 -> line 2620
- *   +0x016c -> line 2621
- *   +0x0174 -> line 2622
- *   +0x0178 -> line 2621
- *   +0x017c -> line 2622
- *   +0x0188 -> line 2624
- *   +0x018c -> line 2622
- *   +0x0194 -> line 2624
- *   +0x01b8 -> line 2625
- *   +0x01c0 -> line 2629
- *   +0x01cc -> line 2630
- *   +0x01d0 -> line 2631
- *   +0x01e0 -> line 2632
- *   +0x01e4 -> line 2631
- *   +0x01e8 -> line 2632
- *   +0x01f4 -> line 2634
- *   +0x01fc -> line 2632
- *   +0x0204 -> line 2634
- *   +0x021c -> line 2639
- *   +0x0220 -> line 2640
- *   +0x0224 -> line 2639
- *   +0x0234 -> line 2641
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stFFBFunctions(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
@@ -7266,21 +5221,10 @@ tdstNodeInterpret_* fn_p_stFFBFunctions(HIE_tdstSuperObject_* p_SuperObjPerso, t
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2654–2675 */
-/* addr: 0x002123f0  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2654
- *   +0x0004 -> line 2661
- *   +0x0018 -> line 2668
- *   +0x0028 -> line 2674
- *   +0x002c -> line 2675
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stScreenFunctions(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
-    eFuncId = *(tdeFuncId_ *)((char *)p_stTree - 8);
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
     switch (eFuncId)
     {
         case 0x1b4:
@@ -7290,21 +5234,10 @@ tdstNodeInterpret_* fn_p_stScreenFunctions(HIE_tdstSuperObject_* p_SuperObjPerso
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2682–2703 */
-/* addr: 0x002123c0  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2682
- *   +0x0004 -> line 2689
- *   +0x0018 -> line 2696
- *   +0x0024 -> line 2702
- *   +0x0028 -> line 2703
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stMCFunc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdeFuncId_ eFuncId;
-    eFuncId = *(tdeFuncId_ *)((char *)p_stTree - 8);
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
     switch (eFuncId)
     {
         case 0x1b5:
@@ -7314,24 +5247,6 @@ tdstNodeInterpret_* fn_p_stMCFunc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2716–2738 */
-/* addr: 0x002122e0  size: 220 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2716
- *   +0x0020 -> line 2724
- *   +0x002c -> line 2725
- *   +0x0034 -> line 2727
- *   +0x0038 -> line 2725
- *   +0x003c -> line 2727
- *   +0x0060 -> line 2732
- *   +0x00ac -> line 2736
- *   +0x00b0 -> line 2732
- *   +0x00b4 -> line 2736
- *   +0x00bc -> line 2737
- *   +0x00c0 -> line 2738
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stMonitoringSetVariable(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     HIE_tdstSuperObject_* p_stResultOwnerPerso;
@@ -7357,24 +5272,6 @@ tdstNodeInterpret_* fn_p_stMonitoringSetVariable(HIE_tdstSuperObject_* p_SuperOb
     return p_stTree + 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2753–2767 */
-/* addr: 0x00212260  size: 120 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2753
- *   +0x0010 -> line 2757
- *   +0x0018 -> line 2758
- *   +0x0024 -> line 2757
- *   +0x0028 -> line 2758
- *   +0x002c -> line 2761
- *   +0x0030 -> line 2758
- *   +0x0038 -> line 2761
- *   +0x0040 -> line 2764
- *   +0x0048 -> line 2766
- *   +0x004c -> line 2764
- *   +0x0064 -> line 2767
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     union { MTH3D_tdstVector_ stVector; unsigned int a3_ulWord[3]; } uVector;
@@ -7389,116 +5286,50 @@ tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(HIE_tdstSuperObject_* p_Supe
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2788–2791 */
-/* addr: 0x00212240  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2788
- *   +0x0008 -> line 2790
- *   +0x000c -> line 2791
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2812–2815 */
-/* addr: 0x00212220  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2812
- *   +0x0008 -> line 2814
- *   +0x000c -> line 2815
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2842–2845 */
-/* addr: 0x00212200  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2842
- *   +0x0008 -> line 2844
- *   +0x000c -> line 2845
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2872–2875 */
-/* addr: 0x002121e0  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2872
- *   +0x0008 -> line 2874
- *   +0x000c -> line 2875
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_SFX_IsWaterCirclesPossible(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2889–2889 */
-/* addr: 0x002121d0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2889
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_stIsMcValid(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2919–2934 */
-/* addr: 0x002121a0  size: 48 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2919
- *   +0x000c -> line 2923
- *   +0x0014 -> line 2932
- *   +0x0020 -> line 2934
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_FormatMC(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     *(int *)p_stValue = 0;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2954–2969 */
-/* addr: 0x00212110  size: 136 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2954
- *   +0x0004 -> line 2956
- *   +0x0020 -> line 2959
- *   +0x0048 -> line 2960
- *   +0x0050 -> line 2962
- *   +0x007c -> line 2968
- *   +0x0080 -> line 2969
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_GetPadInversions(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    tdeFuncId_ eFuncId = *(tdeFuncId_ *)((char *)p_stTree - 8);
+    tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     switch (eFuncId)
     {
@@ -7515,22 +5346,11 @@ tdstNodeInterpret_* fn_p_st_GetPadInversions(HIE_tdstSuperObject_* p_SuperObjPer
     return p_stTree;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Function.c lines 2983–2995 */
-/* addr: 0x002120d0  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 2983
- *   +0x0014 -> line 2986
- *   +0x001c -> line 2993
- *   +0x0028 -> line 2994
- *   +0x002c -> line 2995
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 tdstNodeInterpret_* fn_p_st_AGO_GetHandle(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     int iHandle;
     iHandle = AGO3_dwGetLastHandle();
     *(int *)p_stValue = iHandle;
-    *(int *)((char *)p_stValue + 0xc) = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }

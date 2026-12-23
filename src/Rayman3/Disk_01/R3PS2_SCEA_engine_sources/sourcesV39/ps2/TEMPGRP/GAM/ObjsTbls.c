@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\ObjsTbls.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -12,7 +10,6 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
@@ -767,6 +764,21 @@ void fn_vReInitObjectTable(tdstObjectsTablesList_* param0);
 unsigned short fn_uwGetObjectTableNumberOfelements(tdstObjectsTablesList_* _hTargetTable);
 void fn_vCopyObjectFromObjectTabletoAnother(tdstObjectsTablesList_* _hTargetTable, tdstObjectsTablesList_* _hSourceTable, unsigned short _uwTargetObject, unsigned short _uwSourceObject);
 
+void fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdstSuperObject_* p_stSuperObject, unsigned short w_ObjectA, unsigned short w_ObjectB)
+{
+    tdstObjectsTableElement_ stObjectsTableElement;
+    if (p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable) {
+        memcpy(&stObjectsTableElement,
+               &p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectB],
+               sizeof(stObjectsTableElement));
+        memcpy(&p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectB],
+               &p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectA],
+               sizeof(stObjectsTableElement));
+        memcpy(&p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectA],
+               &stObjectsTableElement, sizeof(stObjectsTableElement));
+    }
+}
+
 void fn_vCopyObjectFromObjectTabletoAnother(tdstObjectsTablesList_* _hTargetTable, tdstObjectsTablesList_* _hSourceTable, unsigned short _uwTargetObject, unsigned short _uwSourceObject)
 {
     if (!_hTargetTable || !_hSourceTable) return;
@@ -794,9 +806,4 @@ tdstObjectsTableElement_* fn_d_hGetInitObjectsTable(tdstObjectsTablesList_* h_Ob
 unsigned char fn_bObjectTableHasZde(tdstObjectsTablesList_* _hObjectTableList)
 {
     return (_hObjectTableList->wZDxUsed & 2) != 0;
-}
-
-unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
-{
-    return g_stEngineStructure.ucNumberOfPlayersInMultiMode;
 }

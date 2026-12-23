@@ -1,47 +1,15 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/MAT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
 typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
-typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
 typedef struct GLI_tdst2DVertex_ GLI_tdst2DVertex_;
 typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
 typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
-
-typedef enum MAT_tdeTranformationType_ {
-    MAT_eTransform_Uninitialized = 0,
-    MAT_eTransform_Identity = 1,
-    MAT_eTransform_Translation = 2,
-    MAT_eTransform_Zoom = 3,
-    MAT_eTransform_Scale = 4,
-    MAT_eTransform_Rotation = 5,
-    MAT_eTransform_RotationZoom = 6,
-    MAT_eTransform_RotationScale = 7,
-    MAT_eTransform_ComplexRotationScale = 8,
-    MAT_eTransform_Undefined = 9,
-} MAT_tdeTranformationType_;
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
 
 struct GEO_tdstGeometricObject_ {
     MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
@@ -105,20 +73,6 @@ struct GLD_tdstViewportAttributes_ {
     GLI_tdstCamera_** p_vSpecificToXD; /* +0x68 */
     short hDevice; /* +0x6c */
     short hViewport; /* +0x6e */
-};
-
-struct MTH4D_tdstMatrix_ {
-    MTH4D_tdstVector_ stCol_0; /* +0x0 */
-    MTH4D_tdstVector_ stCol_1; /* +0x10 */
-    MTH4D_tdstVector_ stCol_2; /* +0x20 */
-    MTH4D_tdstVector_ stCol_3; /* +0x30 */
-};
-
-struct MAT_tdstTransformation_ {
-    MAT_tdeTranformationType_ eType; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    MTH4D_tdstMatrix_ stTransformMatrix; /* +0x10 */
-    MTH4D_tdstVector_ stScaleVector; /* +0x50 */
 };
 
 struct GLI_tdst2DVertex_ {
@@ -188,19 +142,22 @@ unsigned char GEO_bIsLookAt(GEO_tdstGeometricObject_* p_stObj);
 void GEO_vCreateTMPGeometricObjectWithEdges(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements, short xNbEdges);
 void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 140–144 */
-/* addr: 0x002a4c40  size: 228 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 140
- *   +0x0028 -> line 141
- *   +0x00a0 -> line 142
- *   +0x00a4 -> line 141
- *   +0x00b0 -> line 142
- *   +0x00bc -> line 143
- *   +0x00c4 -> line 144
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, short xNbElements)
+{
+    GEO_tdstGeometricObject_* p_stObjectToCreate;
+
+    p_stObjectToCreate = (GEO_tdstGeometricObject_*)HMU_fn_p_vMalloc(sizeof(GEO_tdstGeometricObject_), 1);
+    p_stObjectToCreate->xNbElements = xNbElements;
+    p_stObjectToCreate->xNbPoints = xNbPoints;
+    p_stObjectToCreate->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 1);
+    p_stObjectToCreate->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 1);
+    p_stObjectToCreate->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 1);
+    memset(p_stObjectToCreate->d_stListOfPoints, 0, xNbPoints * sizeof(MTH3D_tdstVector_));
+    p_stObjectToCreate->d_stListOfPointsNormals = NULL;
+    p_stObjectToCreate->d_dfVertexTransparency = 0;
+    p_stObjectToCreate->d_stListOfEdges = NULL;
+    return p_stObjectToCreate;
+}
 
 void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements)
 {
@@ -211,19 +168,6 @@ void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short x
     (*p_hObject)->xNbEdges = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 147–151 */
-/* addr: 0x002a4ba0  size: 152 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 147
- *   +0x0028 -> line 148
- *   +0x005c -> line 149
- *   +0x0060 -> line 148
- *   +0x0064 -> line 149
- *   +0x0070 -> line 150
- *   +0x0078 -> line 151
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GEO_vCreateTMPGeometricObjectWithEdges(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements, short xNbEdges)
 {
     GEO_tdstGeometricObject_* p_stObj = GEO_hAllocTMPGeometricObject(xNbPoints, xNbElements); p_stObj->d_stListOfEdges = (GEO_tdstEdge_*)HMU_fn_p_vMalloc(xNbEdges * sizeof(GEO_tdstEdge_), 1); *p_hObject = p_stObj;
@@ -231,13 +175,6 @@ void GEO_vCreateTMPGeometricObjectWithEdges(GEO_tdstGeometricObject_** p_hObject
     (*p_hObject)->xNbEdges = xNbEdges;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 868–868 */
-/* addr: 0x002a4b90  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 868
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char GEO_bIsLookAt(GEO_tdstGeometricObject_* p_stObj)
 {
     return p_stObj->ulType;
@@ -299,62 +236,6 @@ inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* 
         ((unsigned int*)(VectDest))[2] = ((unsigned int*)(VectA))[2]; \
     }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 875–966 */
-/* addr: 0x002a4650  size: 1332 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 875
- *   +0x0014 -> line 887
- *   +0x0034 -> line 890
- *   +0x0048 -> line 891
- *   +0x004c -> line 890
- *   +0x0074 -> line 891
- *   +0x00b0 -> line 894
- *   +0x0110 -> line 916
- *   +0x0120 -> line 920
- *   +0x0134 -> line 922
- *   +0x0138 -> line 920
- *   +0x013c -> line 922
- *   +0x017c -> line 923
- *   +0x0198 -> line 924
- *   +0x01b0 -> line 926
- *   +0x0204 -> line 928
- *   +0x0230 -> line 929
- *   +0x0234 -> line 928
- *   +0x0238 -> line 929
- *   +0x0248 -> line 931
- *   +0x0250 -> line 932
- *   +0x0258 -> line 936
- *   +0x026c -> line 939
- *   +0x0270 -> line 936
- *   +0x0274 -> line 939
- *   +0x02b4 -> line 940
- *   +0x02d0 -> line 941
- *   +0x02e8 -> line 943
- *   +0x033c -> line 945
- *   +0x0368 -> line 946
- *   +0x036c -> line 945
- *   +0x0370 -> line 946
- *   +0x0380 -> line 948
- *   +0x0388 -> line 953
- *   +0x038c -> line 954
- *   +0x0390 -> line 953
- *   +0x0394 -> line 954
- *   +0x0398 -> line 953
- *   +0x03a0 -> line 954
- *   +0x03a4 -> line 953
- *   +0x03b0 -> line 954
- *   +0x0410 -> line 956
- *   +0x0454 -> line 957
- *   +0x0470 -> line 958
- *   +0x0488 -> line 960
- *   +0x04dc -> line 962
- *   +0x0508 -> line 963
- *   +0x050c -> line 962
- *   +0x0510 -> line 963
- *   +0x0520 -> line 966
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma push
 #pragma optimization_level 4
 void GEO_vTurnLookAt(GEO_tdstGeometricObject_* p_stObj, GLD_tdstViewportAttributes_* hVpt, GLI_tdstCamera_* _pstCameraFromPushBuffer, MAT_tdstTransformation_* p_stCurrentMatrix)
@@ -398,54 +279,3 @@ void GEO_vTurnLookAt(GEO_tdstGeometricObject_* p_stObj, GLD_tdstViewportAttribut
     }
 }
 #pragma pop
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoObjEd.c lines 187–207 */
-/* addr: 0x002a4530  size: 276 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 187
- *   +0x0024 -> line 188
- *   +0x0038 -> line 189
- *   +0x004c -> line 191
- *   +0x0064 -> line 193
- *   +0x006c -> line 195
- *   +0x007c -> line 197
- *   +0x0094 -> line 199
- *   +0x009c -> line 203
- *   +0x00ac -> line 205
- *   +0x00b0 -> line 203
- *   +0x00c4 -> line 204
- *   +0x00d4 -> line 205
- *   +0x00d8 -> line 204
- *   +0x0108 -> line 205
- *   +0x010c -> line 207
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-void GEO_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedSphereCenter, float* _p_xReturnedSphereRadius, MTH3D_tdstVector_* _p_stFirstSphereCenter, float _xFirstSphereRadius, MTH3D_tdstVector_* _p_stSecondSphereCenter, float _xSecondSphereRadius)
-{
-    float xAlpha;
-    float xX, xY, xZ;
-    float xSqrNorm;
-    float xNorm;
-
-    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX; xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY; xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
-    MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
-    if (xNorm + _xFirstSphereRadius <= _xSecondSphereRadius)
-    {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stSecondSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stSecondSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stSecondSphereCenter->xZ;
-
-        *_p_xReturnedSphereRadius = _xSecondSphereRadius;
-    }
-    else if (xNorm + _xSecondSphereRadius < _xFirstSphereRadius)
-    {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stFirstSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stFirstSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stFirstSphereCenter->xZ;
-
-        *_p_xReturnedSphereRadius = _xFirstSphereRadius;
-    }
-    else
-    {
-        xAlpha = (1.0f - (_xFirstSphereRadius - _xSecondSphereRadius) / xNorm) / 2.0f;
-        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX); _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY); _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
-        *_p_xReturnedSphereRadius = (xNorm + _xFirstSphereRadius + _xSecondSphereRadius) / 2.0f;
-    }
-}

@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\ToolMatr.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/MAT.h"
 #include "r3/MTH.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct tdstViewportManagement_ tdstViewportManagement_;
 typedef struct tdstEngineStructure_ tdstEngineStructure_;
@@ -42,6 +39,29 @@ inline float MTH_xAbs(float _xValue)
 HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber);
 void fn_vTurnMatrixZ(MAT_tdstTransformation_* _p_stMatrix, float _xAngle);
 void fn_vTurnMatrixY(MAT_tdstTransformation_* _p_stMatrix, float _xAngle);
+
+void fn_vTurnMatrixX(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
+{
+    float xSin;
+    float xCos;
+    MTH3D_tdstVector_ I;
+    MTH3D_tdstVector_ J;
+    MTH3D_tdstVector_ K;
+    MAT_tdstTransformation_ TmpMatrix;
+
+    MAT_fn_vSetIdentity(&TmpMatrix);
+    xCos = cosf(_xAngle);
+    xSin = sinf(_xAngle);
+    if (MTH_xAbs(xCos) < 0.0001f)
+        xCos = 0.0f;
+    if (MTH_xAbs(xSin) < 0.0001f)
+        xSin = 0.0f;
+    I.xX = 1.0f; I.xY = 0.0f; I.xZ = 0.0f;
+    J.xX = 0.0f; J.xY = xCos; J.xZ = xSin;
+    K.xX = 0.0f; K.xY = -xSin; K.xZ = xCos;
+    MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
+    MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
+}
 
 void fn_vTurnMatrixY(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
 {
@@ -87,11 +107,4 @@ void fn_vTurnMatrixZ(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
     K.xX = 0.0f; K.xY = 0.0f; K.xZ = 1.0f;
     MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
     MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
-}
-
-HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber)
-{
-    tdstViewportManagement_* p_stViewport;
-    if ((_lViewportNumber >= 5) || (_lViewportNumber < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[_lViewportNumber];
-    return p_stViewport->hActiveCamera;
 }

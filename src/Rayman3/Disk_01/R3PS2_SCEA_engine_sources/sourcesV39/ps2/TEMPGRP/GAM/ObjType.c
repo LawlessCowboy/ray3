@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\ObjType.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,15 +12,9 @@
 #include "r3/HIE.h"
 extern void* memcpy(void*, const void*, size_t);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstCsaList_ tdstCsaList_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-typedef struct tdstZdxList_ tdstZdxList_;
-typedef struct tdstZoneSetList_ tdstZoneSetList_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct stMACDPID stMACDPID;
@@ -105,6 +97,13 @@ char* fn_szFindModelTypeNameOfModelType(int otType);
 int fn_otFindFamilyTypeOfFamilyTypeName(char* szType);
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType);
 
+void fn_vFirstInitObjectTypeStructure(void)
+{
+    g_stObjectTypes.hFamilyType.hFirstElementDyn = NULL; g_stObjectTypes.hFamilyType.hLastElementDyn = NULL; g_stObjectTypes.hFamilyType.lNumberOfElementsDyn = 0;
+    g_stObjectTypes.hModelType.hFirstElementDyn = NULL; g_stObjectTypes.hModelType.hLastElementDyn = NULL; g_stObjectTypes.hModelType.lNumberOfElementsDyn = 0;
+    g_stObjectTypes.hPersonalType.hFirstElementDyn = NULL; g_stObjectTypes.hPersonalType.hLastElementDyn = NULL; g_stObjectTypes.hPersonalType.lNumberOfElementsDyn = 0;
+}
+
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
 {
     tdstObjectTypeElement_* hHandleToObjectTypeElement;
@@ -158,19 +157,4 @@ char* fn_szFindPersonalTypeNameOfPersonalType(int otType)
     if (hHandleToObjectTypeElement)
         return (char*)hHandleToObjectTypeElement->szName;
     return NULL;
-}
-
-void fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdstSuperObject_* p_stSuperObject, unsigned short w_ObjectA, unsigned short w_ObjectB)
-{
-    tdstObjectsTableElement_ stObjectsTableElement;
-    if (p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable) {
-        memcpy(&stObjectsTableElement,
-               &p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectB],
-               sizeof(stObjectsTableElement));
-        memcpy(&p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectB],
-               &p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectA],
-               sizeof(stObjectsTableElement));
-        memcpy(&p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[w_ObjectA],
-               &stObjectsTableElement, sizeof(stObjectsTableElement));
-    }
 }

@@ -1,16 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\RND\RND_Main.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
 extern int CreateSema(SemaParam* param);
 
-unsigned char g_ucRNDModuleId;
+unsigned char g_ucRNDModuleId = 0xFF;
 unsigned int RND_BaseSeed;
 RND_tdstRandom_ RND_g_stRandomStructure;
 
@@ -22,6 +18,13 @@ int RND_fn_lGetLongRandomValue(unsigned int _lIndexNumber, int _lMin, int _lMax)
 unsigned int RND_fn_ulGetUnsignedLongRandomValue(unsigned int _lIndexNumber, unsigned int _ulMin, unsigned int _ulMax);
 void RDN_fn_vSetRandomSeed(unsigned int _lIndexNumber, int _lNewSeed);
 unsigned int RND_fn_hReserveANewHandleIndex(void);
+
+void RND_fn_vFirstInitRandom(void)
+{
+    if (g_ucRNDModuleId == 255)
+        g_ucRNDModuleId = Erm_fn_ucInitErrMsg(g_ucRNDModuleId);
+    RND_g_stRandomStructure.hLastUsedIndex = 0;
+}
 
 unsigned int RND_fn_hReserveANewHandleIndex(void)
 {
@@ -70,14 +73,4 @@ float RND_fn_xGetRealRandomValue(unsigned int _lIndexNumber, float _xMin, float 
     RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]++; RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] += RND_BaseSeed % 255; if (RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] >= RND_g_stRandomStructure.ulSizeOfTable) RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] = 0;
 
     return xValue;
-}
-
-void PS2_fn_vCreateCriticalSection(_stCriticalSection* p_stCS)
-{
-    SemaParam S;
-    S.initCount = 1;
-    S.maxCount = 1;
-    p_stCS->Sid = CreateSema(&S);
-    p_stCS->OwnerThreadId = -1;
-    p_stCS->ReentrancyCount = 0;
 }

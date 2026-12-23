@@ -1,0 +1,127 @@
+FUNCTION GLI_vManageStuffForRasters
+==============================================================================
+ORACLE EDIT at "After pipeline1" (before the next pass runs)   *** DIAGNOSTIC ONLY: the object is NOT a real compile ***
+  before edit: B54 (6 instructions; [k] = position used by the SPEC):
+     [ 0] L3735 mtc1     zero, $f12
+     [ 1] L3735 mtc1     zero, $f13
+     [ 2] L3735 mtc1     zero, $f14
+     [ 3] L3735 lui      r267, 0x3f80
+     [ 4] L3735 mtc1     r267, $f15
+     [ 5] L3735 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+  before edit: B56 (6 instructions; [k] = position used by the SPEC):
+     [ 0] L3737 mtc1     zero, $f12
+     [ 1] L3737 mtc1     zero, $f13
+     [ 2] L3737 mtc1     zero, $f14
+     [ 3] L3737 lui      r270, 0x3f80
+     [ 4] L3737 mtc1     r270, $f15
+     [ 5] L3737 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+  before edit: B60 (6 instructions; [k] = position used by the SPEC):
+     [ 0] L3741 mtc1     zero, $f12
+     [ 1] L3741 mtc1     zero, $f13
+     [ 2] L3741 mtc1     zero, $f14
+     [ 3] L3741 lui      r279, 0x3f80
+     [ 4] L3741 mtc1     r279, $f15
+     [ 5] L3741 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+  before edit: B64 (6 instructions; [k] = position used by the SPEC):
+     [ 0] L3745 mtc1     zero, $f12
+     [ 1] L3745 mtc1     zero, $f13
+     [ 2] L3745 mtc1     zero, $f14
+     [ 3] L3745 lui      r287, 0x3f80
+     [ 4] L3745 mtc1     r287, $f15
+     [ 5] L3745 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+  before edit: B65 (4 instructions; [k] = position used by the SPEC):
+     [ 0] L3746 mtc1     zero, $f12
+     [ 1] L3746 lui      r289, 0x42c8
+     [ 2] L3746 mtc1     r289, $f13
+     [ 3] L3746 jal      PS2glVertex2f, use:$f12, use:$f13
+  before edit: B78 (11 instructions; [k] = position used by the SPEC):
+     [ 0] L3774 mtc1     zero, $f12
+     [ 1] L3774 lui      r301, 0x42c8
+     [ 2] L3774 mtc1     r301, $f13
+     [ 3] L3774 lui      r302, 0x42c8
+     [ 4] L3774 mtc1     r302, $f14
+     [ 5] L3774 mtc1     zero, $f15
+     [ 6] L3774 lui      r303, 0xbf80
+     [ 7] L3774 mtc1     r303, $f16
+     [ 8] L3774 lui      r304, 0x3f80
+     [ 9] L3774 mtc1     r304, $f17
+     [10] L3774 jal      PS2glOrtho, use:$f12, use:$f13, use:$f14, use:$f15, use:$f16, use:$f17
+  before edit: B98 (5 instructions; [k] = position used by the SPEC):
+     [ 0] L3801 mtc1     zero, $f12
+     [ 1] L3801 mtc1     zero, $f13
+     [ 2] L3801 mtc1     zero, $f14
+     [ 3] L3801 lwc1     $f15, GLI_g_CompleteFadeCurrentValue, gp
+     [ 4] L3801 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+   swap B54[0] <-> [1]
+  after edit: B54 (6 instructions; [k] = position used by the SPEC):
+     [ 0] L3735 mtc1     zero, $f13
+     [ 1] L3735 mtc1     zero, $f12
+     [ 2] L3735 mtc1     zero, $f14
+     [ 3] L3735 lui      r267, 0x3f80
+     [ 4] L3735 mtc1     r267, $f15
+     [ 5] L3735 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+   swap B56[0] <-> [1]
+  after edit: B56 (6 instructions; [k] = position used by the SPEC):
+     [ 0] L3737 mtc1     zero, $f13
+     [ 1] L3737 mtc1     zero, $f12
+     [ 2] L3737 mtc1     zero, $f14
+     [ 3] L3737 lui      r270, 0x3f80
+     [ 4] L3737 mtc1     r270, $f15
+     [ 5] L3737 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+   swap B64[0] <-> [1]
+  after edit: B64 (6 instructions; [k] = position used by the SPEC):
+     [ 0] L3745 mtc1     zero, $f13
+     [ 1] L3745 mtc1     zero, $f12
+     [ 2] L3745 mtc1     zero, $f14
+     [ 3] L3745 lui      r287, 0x3f80
+     [ 4] L3745 mtc1     r287, $f15
+     [ 5] L3745 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+   order B60: 0,2,1 (+ the rest in order)
+  after edit: B60 (6 instructions; [k] = position used by the SPEC):
+     [ 0] L3741 mtc1     zero, $f12
+     [ 1] L3741 mtc1     zero, $f14
+     [ 2] L3741 mtc1     zero, $f13
+     [ 3] L3741 lui      r279, 0x3f80
+     [ 4] L3741 mtc1     r279, $f15
+     [ 5] L3741 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+   order B65: 1,2,0 (+ the rest in order)
+  after edit: B65 (4 instructions; [k] = position used by the SPEC):
+     [ 0] L3746 lui      r289, 0x42c8
+     [ 1] L3746 mtc1     r289, $f13
+     [ 2] L3746 mtc1     zero, $f12
+     [ 3] L3746 jal      PS2glVertex2f, use:$f12, use:$f13
+   order B98: 1,2,0 (+ the rest in order)
+  after edit: B98 (5 instructions; [k] = position used by the SPEC):
+     [ 0] L3801 mtc1     zero, $f13
+     [ 1] L3801 mtc1     zero, $f14
+     [ 2] L3801 mtc1     zero, $f12
+     [ 3] L3801 lwc1     $f15, GLI_g_CompleteFadeCurrentValue, gp
+     [ 4] L3801 jal      PS2glColor4f, use:$f12, use:$f13, use:$f14, use:$f15
+   order B78: 1,2,0 (+ the rest in order)
+  after edit: B78 (11 instructions; [k] = position used by the SPEC):
+     [ 0] L3774 lui      r301, 0x42c8
+     [ 1] L3774 mtc1     r301, $f13
+     [ 2] L3774 mtc1     zero, $f12
+     [ 3] L3774 lui      r302, 0x42c8
+     [ 4] L3774 mtc1     r302, $f14
+     [ 5] L3774 mtc1     zero, $f15
+     [ 6] L3774 lui      r303, 0xbf80
+     [ 7] L3774 mtc1     r303, $f16
+     [ 8] L3774 lui      r304, 0x3f80
+     [ 9] L3774 mtc1     r304, $f17
+     [10] L3774 jal      PS2glOrtho, use:$f12, use:$f13, use:$f14, use:$f15, use:$f16, use:$f17
+==============================================================================
+ORACLE EDIT at "After coalesce registers" (before the next pass runs)   *** DIAGNOSTIC ONLY: the object is NOT a real compile ***
+  before edit: B78 (10 instructions; [k] = position used by the SPEC):
+     [ 0] L3774 lui      r301, 0x42c8
+     [ 1] L3774 mtc1     r301, $f13
+     [ 2] L3774 mtc1     zero, $f12
+     [ 3] L3774 fcopy    $f14, $f13
+     [ 4] L3774 fcopy    $f15, $f12
+     [ 5] L3774 lui      r303, 0xbf80
+     [ 6] L3774 mtc1     r303, $f16
+     [ 7] L3774 lui      r304, 0x3f80
+     [ 8] L3774 mtc1     r304, $f17
+     [ 9] L3774 jal      PS2glOrtho, use:$f12, use:$f13, use:$f14, use:$f15, use:$f16, use:$f17
+   ghost B78[2] -> inserted at B78[1]: L3774 mtc1     zero, f147   (new def f147, removed again after "After schedule before")
+!! ghost never removed: pass "After schedule before" did not run after it was inserted

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Family.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,17 +12,10 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
-typedef struct tdstCsaList_ tdstCsaList_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct tdstZdxList_ tdstZdxList_;
-typedef struct tdstZoneSetList_ tdstZoneSetList_;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -104,6 +95,18 @@ tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(tdstFamilyList_* _hFa
 COL_tdstBoundingSphere_* fn_vGetBoundingVolumeOfFamily(tdstFamilyList_* h_Family);
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
 
+void fn_vLastDesinitFamilyStructure(void)
+{
+    tdstFamilyList_* param0;
+    tdstFamilyList_* p_stNextFamily;
+
+    for (param0 = g_stEngineStructure.hFamilyList.hFirstElementDyn, p_stNextFamily = param0 ? param0->hNextBrotherDyn : NULL; param0;
+         param0 = p_stNextFamily, p_stNextFamily = param0 ? param0->hNextBrotherDyn : NULL)
+    {
+        if (param0->hNextBrotherDyn) param0->hNextBrotherDyn->hPrevBrotherDyn = param0->hPrevBrotherDyn; if (param0->hPrevBrotherDyn) param0->hPrevBrotherDyn->hNextBrotherDyn = param0->hNextBrotherDyn; if (param0->hFatherDyn) { param0->hFatherDyn->lNumberOfElementsDyn--; if (param0->hFatherDyn->hFirstElementDyn == param0) param0->hFatherDyn->hFirstElementDyn = param0->hNextBrotherDyn; if (param0->hFatherDyn->hLastElementDyn == param0) param0->hFatherDyn->hLastElementDyn = param0->hPrevBrotherDyn; } param0->hNextBrotherDyn = NULL; param0->hPrevBrotherDyn = NULL; param0->hFatherDyn = NULL;
+    }
+}
+
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority)
 {
     tdstFamilyList_* p_stThisFamily;
@@ -132,8 +135,4 @@ tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(tdstFamilyList_* _hFa
 unsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask)
 {
     return (unsigned char)(h_Family->ucProperties & ucPropertyMask);
-}
-
-void fn_vEmptyFunction2(void)
-{
 }

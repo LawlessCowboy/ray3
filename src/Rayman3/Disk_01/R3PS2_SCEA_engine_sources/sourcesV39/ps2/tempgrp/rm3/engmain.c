@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\rm3\engmain.c */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -30,6 +28,10 @@ extern unsigned char g_ucMmgModuleId;
 extern unsigned char Erm_fn_ucInitErrMsg(void);
 extern void Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
 extern void GMT_fn_vInitFor3DOS(void);
+
+void fn_v_EngMain_EmptyFunction__Fv(void)
+{
+}
 
 void fn_v_EngMain_ModuleInit(void)
 {

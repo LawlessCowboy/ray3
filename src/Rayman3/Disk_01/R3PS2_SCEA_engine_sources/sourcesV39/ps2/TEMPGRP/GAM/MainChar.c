@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\MainChar.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -14,17 +12,10 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
-typedef struct tdstCsaList_ tdstCsaList_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct tdstZdxList_ tdstZdxList_;
-typedef struct tdstZoneSetList_ tdstZoneSetList_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct stMACDPID stMACDPID;
@@ -108,6 +99,14 @@ tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(void);
 HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(tdstNodeMainCharacter_* hMainCharNode);
 void MC_fn_vSetCharacterInMainCharacterNode(tdstNodeMainCharacter_* hMainCharNode, HIE_tdstSuperObject_* hCharacter);
 
+unsigned char MC_fn_ucIsCharacterInMainCharacterList(HIE_tdstSuperObject_* hCharacter) { tdstNodeMainCharacter_* hMainCharNode = g_stEngineStructure.hMainCharacterList.hFirstElementDyn; while (hMainCharNode != NULL) {
+    if (hMainCharNode->hCharacter == hCharacter) {
+        return 1;
+    }
+    hMainCharNode = hMainCharNode->hNextBrotherDyn; }
+    return 0;
+}
+
 void MC_fn_vSetCharacterInMainCharacterNode(tdstNodeMainCharacter_* hMainCharNode, HIE_tdstSuperObject_* hCharacter)
 {
     hMainCharNode->hCharacter = hCharacter;
@@ -136,42 +135,4 @@ void MC_fn_vSetNewMainCharacter(tdstNodeMainCharacter_* hMainCharNode, HIE_tdstS
 HIE_tdstSuperObject_* MC_fn_hGetNewMainCharacter(tdstNodeMainCharacter_* hMainCharNode)
 {
     return hMainCharNode->hNewCharacterForTheNextFrame;
-}
-
-int fn_bGetVectorFromPhonem(MTH3D_tdstVector_* p_stVector, char cPhonem, tdstFamilyList_* p_stFamily)
-{
-    unsigned int i;
-    char* pc;
-    int iIndex;
-    /* Matching idiom for the unfolded member offset (byte/char* base plus offset, dead scaled-index
-       assignment); found by scanning matched functions. Not original source and needs cleaning up. */
-
-    for (i = 0; i < p_stFamily->ulNumberLipSynchValues; i++)
-    {
-        if (p_stFamily->ax_stLipsSynchValues[i].cCode == cPhonem)
-        {
-            pc = (char*)p_stFamily->ax_stLipsSynchValues;
-            pc = pc + 4;
-            p_stVector->xX = ((float*)pc)[iIndex = i * 4];
-            pc = (char*)p_stFamily->ax_stLipsSynchValues;
-            pc = pc + 8;
-            p_stVector->xY = ((float*)pc)[iIndex = i * 4];
-            pc = (char*)p_stFamily->ax_stLipsSynchValues;
-            pc = pc + 12;
-            p_stVector->xZ = ((float*)pc)[iIndex = i * 4];
-            return 1;
-        }
-    }
-
-    p_stVector->xX = 1.0f;
-    p_stVector->xY = 1.0f;
-    p_stVector->xZ = 1.0f;
-
-    if (cPhonem == 0x32)
-    {
-        SND_fn_vResetLastMarker();
-        return 0;
-    }
-
-    return 1;
 }

@@ -1,13 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Tmr\specif\TimerPrv.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-
-float g_xVideoFrameDurationInSeconds;
+float g_xVideoFrameDurationInSeconds = 1.0f / 60.0f;
 
 typedef struct _tdstTimer {
     short m_wTimerType; /* +0x0 */

@@ -1,11 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\Domat_PS2GL.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GLI.h"
-
-/* Recovered aggregate layouts from MWCC debug type records. */
 
 static int bIsWriteEnable = 1;
 static short xSaveFogIsOn;
@@ -22,6 +18,11 @@ int GLI_DRV_bEndScene(void);
 int GLI_DRV_bBeginScene(void);
 void GLI_fn_vInitRenderParameters(void);
 void GLI_DRV_vAddBlackPolygon(void);
+
+void GLI_DRV_vNoBlackPolygon(void)
+{
+    g_lNumberOfBlackTriangles = 0;
+}
 
 void GLI_DRV_vAddBlackPolygon(void)
 {
@@ -45,8 +46,4 @@ int GLI_DRV_bBeginScene(void)
 int GLI_DRV_bEndScene(void)
 {
     return 1;
-}
-
-void GLI_DRV_xClearViewingList(void)
-{
 }

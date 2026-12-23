@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\Specif\HiePcDrw.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -10,13 +8,10 @@
 #include "r3/SECT.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct tdstDynam_ tdstDynam_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 
 long g_lDisplayPriority;
 unsigned char g_ucNbRLIUse;
@@ -51,6 +46,17 @@ PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(IPO_tdstInstanciatedPhysicalOb
 void GLI_lSendVisualSetToViewportWithRLI2(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstVisualSet_* p_stVisualSet, int lUnused, int lDrawModeMask, void* hISI);
 void GLI_fn_vDrawMirror(int bMirror);
 void GLI_xSendObjectToViewportWithLights(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeometricObject_* p_stObj, int lDrawModeMask);
+
+void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent)
+{
+    if (ucNbRLI <= 2 || ucNbRLI >= 0)
+    {
+        g_ucNbRLIUse = ucNbRLI;
+        g_ucIndex1 = (char)ucIndex1 - 1;
+        g_ucIndex2 = (char)ucIndex2 - 1;
+        g_xPercent = xPercent;
+    }
+}
 
 void fn_vSendOneModuleToViewPort(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSuperObject_* _hSprObj, int _lDrawMask)
 {

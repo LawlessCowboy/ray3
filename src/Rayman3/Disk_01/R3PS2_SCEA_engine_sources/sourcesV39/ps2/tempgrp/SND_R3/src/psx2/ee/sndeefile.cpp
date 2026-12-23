@@ -1,29 +1,11 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeefile.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct aggregate aggregate;
-typedef struct _glue _glue;
-typedef struct __sbuf __sbuf;
 typedef struct __sFILE __sFILE;
-typedef struct _Bigint _Bigint;
-typedef struct _atexit _atexit;
 typedef struct _reent _reent;
-typedef struct tm tm;
-
-struct _glue {
-    _glue* _next; /* +0x0 */
-    int _niobs; /* +0x4 */
-    __sFILE* _iobs; /* +0x8 */
-};
-
-struct __sbuf {
-    int _base; /* +0x0 */
-    int _size; /* +0x4 */
-};
 
 struct __sFILE {
     int _p; /* +0x0 */
@@ -47,21 +29,6 @@ struct __sFILE {
     int _blksize; /* +0x4c */
     int _offset; /* +0x50 */
     _reent* _data; /* +0x54 */
-};
-
-struct _Bigint {
-    _Bigint* _next; /* +0x0 */
-    int _k; /* +0x4 */
-    int _maxwds; /* +0x8 */
-    int _sign; /* +0xc */
-    int _wds; /* +0x10 */
-    unsigned int _x[1]; /* +0x14 */
-};
-
-struct _atexit {
-    _atexit* _next; /* +0x0 */
-    int _ind; /* +0x4 */
-    int _fns[32]; /* +0x8 */
 };
 
 struct _reent {
@@ -88,18 +55,6 @@ struct _reent {
     void (**_sig_func)(int); /* +0x1d4 */
     _glue __sglue; /* +0x1d8 */
     __sFILE __sf[3]; /* +0x1e4 */
-};
-
-struct tm {
-    int tm_sec; /* +0x0 */
-    int tm_min; /* +0x4 */
-    int tm_hour; /* +0x8 */
-    int tm_mday; /* +0xc */
-    int tm_mon; /* +0x10 */
-    int tm_year; /* +0x14 */
-    int tm_wday; /* +0x18 */
-    int tm_yday; /* +0x1c */
-    int tm_isdst; /* +0x20 */
 };
 
 extern "C" int fclose(__sFILE*);

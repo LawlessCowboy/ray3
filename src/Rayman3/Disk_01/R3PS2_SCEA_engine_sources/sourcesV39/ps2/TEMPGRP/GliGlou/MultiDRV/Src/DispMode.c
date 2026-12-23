@@ -1,13 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\DispMode.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 
 extern unsigned int GetCop0(int reg);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstDisplayMode_ GLI_tdstDisplayMode_;
 typedef struct anon_0 anon_0;
 
@@ -25,7 +22,7 @@ struct anon_0 {
 
 int GLI_gs_lNumberOfDisplayModes;
 int GLI_gs_lRequestedDisplayMode;
-float GLI_g_xBrightness;
+float GLI_g_xBrightness = 0.5f;
 float GLI_g_CompleteFadeDirection;
 float GLI_g_CompleteFadeCurrentValue;
 unsigned int GLI_g_ulFadeCurrentFrameOut;
@@ -46,6 +43,15 @@ void GLI_fn_vTimerPS2Counter(unsigned int* pCount);
 void GLI_fn_vDoCompleteFadeOut(void);
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
 
+void GLI_fn_vSetBrightness(int _lValue)
+{
+    if (_lValue < 0)
+        _lValue = 0;
+    else if (_lValue >= 100)
+        _lValue = 100;
+    GLI_g_xBrightness = (float)_lValue / 100.0f;
+}
+
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame)
 {
     GLI_g_ulFadeNumberOfFrameIn = ulNumberOfFrame;
@@ -57,11 +63,4 @@ void GLI_fn_vDoCompleteFadeOut(void)
     float fSpeed = 0.1f;
     GLI_g_CompleteFadeDirection = -fSpeed;
     GLI_g_CompleteFadeCurrentValue = 1.0f - GLI_g_CompleteFadeDirection;
-}
-
-void GLI_fn_vTimerPS2Counter(unsigned int* pCount)
-{
-    register unsigned int counter;
-    asm { mfc0 counter, $9 }
-    *pCount = counter;
 }

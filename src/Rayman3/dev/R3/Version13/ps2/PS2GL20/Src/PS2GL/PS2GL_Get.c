@@ -1,23 +1,12 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct tagListData tagListData;
-typedef struct tag_GLtexture tag_GLtexture;
 typedef struct anon_0 anon_0;
-typedef struct _sceDmaTag _sceDmaTag;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
-typedef struct tagGLlistdatas tagGLlistdatas;
-typedef struct tagGLtexblock tagGLtexblock;
 typedef struct tagGLprimbuf tagGLprimbuf;
-typedef struct tag_GLmaterial tag_GLmaterial;
-typedef struct tagGLtexindex tagGLtexindex;
-typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct anon_3 anon_3;
 typedef struct anon_9 anon_9;
 typedef struct anon_11 anon_11;
@@ -27,20 +16,11 @@ typedef struct anon_6 anon_6;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
-typedef struct tagListNodeSingle tagListNodeSingle;
 typedef struct anon_4 anon_4;
 typedef struct anon_5 anon_5;
 typedef struct anon_7 anon_7;
 typedef struct tagGsLoadImage tagGsLoadImage;
-typedef struct tagListNode tagListNode;
-typedef struct _GL_BUFFERINFO _GL_BUFFERINFO;
-typedef struct tagGLlistpool tagGLlistpool;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
-typedef struct tagGLtexname tagGLtexname;
-typedef struct tag_GLlight tag_GLlight;
-typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
-typedef struct tagstVIFCode tagstVIFCode;
 
 struct tagListData {
     unsigned int eMode; /* +0x0 */
@@ -56,20 +36,6 @@ struct tagListData {
     unsigned long ModFlgs; /* +0x28 */
     float (*pLastExecDmaBuffer)[4]; /* +0x30 */
     signed char ucSDLObjectReserveSize; /* +0x34 */
-};
-
-struct tag_GLtexture {
-    float vTexBorderColor[4]; /* +0x0 */
-    unsigned int eDimension; /* +0x10 */
-    unsigned int eTexFilterMin; /* +0x14 */
-    unsigned int eTexFilterMag; /* +0x18 */
-    unsigned int eTexWrapS; /* +0x1c */
-    unsigned int eTexWrapT; /* +0x20 */
-    int Image[7]; /* +0x24 */
-    int iClutOffset; /* +0x40 */
-    int iClutSize; /* +0x44 */
-    int clut; /* +0x48 */
-    unsigned char bClutUserMaintain; /* +0x4c */
 };
 
 struct anon_0 {
@@ -99,42 +65,6 @@ struct anon_0 {
     unsigned long REGS15 : 4; /* bit 60, byte +0x8 */
 };
 
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
-};
-
-struct tagGLtexblock {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-    int nLength : 11; /* bit 21, byte +0x0 */
-};
-
 struct tagGLprimbuf {
     tagGLprimbuf* pNext; /* +0x0 */
     unsigned int nCount; /* +0x4 */
@@ -146,36 +76,6 @@ struct tagGLprimbuf {
     _sceDmaTag tagDma; /* +0x20 */
     anon_0 tagGif; /* +0x30 */
     int vData[4]; /* +0x40 */
-};
-
-struct tag_GLmaterial {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vEmission[4]; /* +0x30 */
-    float fShininess; /* +0x40 */
-    float fAmbientIndex; /* +0x44 */
-    float fDiffuseIndex; /* +0x48 */
-    float fSpecularIndex; /* +0x4c */
-} __attribute__((aligned(16)));
-
-struct tagGLtexindex {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-};
-
-struct tag_GLtexture_set {
-    float vTexEnvColor[4]; /* +0x0 */
-    unsigned int eTexEnvMode; /* +0x10 */
-    unsigned int nTexGenBits; /* +0x14 */
-    unsigned short nTexGenModeS; /* +0x18 */
-    unsigned short nTexGenModeT; /* +0x1a */
-    unsigned short nTexGenModeR; /* +0x1c */
-    unsigned short nTexGenModeQ; /* +0x1e */
-    float vTexGenCoeffS[4]; /* +0x20 */
-    float vTexGenCoeffT[4]; /* +0x30 */
-    float vTexGenCoeffR[4]; /* +0x40 */
-    float vTexGenCoeffQ[4]; /* +0x50 */
 };
 
 struct anon_3 {
@@ -279,11 +179,6 @@ struct anon_2 {
     unsigned long pad62 : 2; /* bit 62, byte +0x0 */
 };
 
-struct tagListNodeSingle {
-    unsigned int nIndex; /* +0x0 */
-    tagListData* pData; /* +0x4 */
-};
-
 struct anon_4 {
     unsigned long XDR : 2; /* bit 0, byte +0x0 */
     unsigned long pad02 : 62; /* bit 2, byte +0x0 */
@@ -318,94 +213,6 @@ struct tagGsLoadImage {
     long trxregaddr; /* +0x38 */
     anon_4 trxdir; /* +0x40 */
     long trxdiraddr; /* +0x48 */
-};
-
-struct tagListNode {
-    tagListNode* pNext; /* +0x0 */
-    unsigned int nIndex; /* +0x4 */
-    int iSize; /* +0x8 */
-    int apData[1]; /* +0xc */
-};
-
-struct _GL_BUFFERINFO {
-    int iFrameBufferDepth; /* +0x0 */
-    int iDepthBufferDepth; /* +0x4 */
-    int iStencilBufferDepth; /* +0x8 */
-    int iAccumBufferDepth; /* +0xc */
-    int iAuxBufferBase; /* +0x10 */
-    int iAuxBufferSize; /* +0x14 */
-    int iAuxBufferPSM; /* +0x18 */
-    int iAccumBufferBase; /* +0x1c */
-    int iAccumBufferPSM; /* +0x20 */
-    unsigned char bDoubleBufferMode; /* +0x24 */
-    unsigned char bPlainBufferMode; /* +0x25 */
-    int iScreenWidth; /* +0x28 */
-    int iScreenHeight; /* +0x2c */
-    int iSecondBufferWidth; /* +0x30 */
-    int iSecondBufferHeight; /* +0x34 */
-    int iSecondBufferWidthPower; /* +0x38 */
-    int iSecondBufferHeightPower; /* +0x3c */
-    int iSecondBufferBase; /* +0x40 */
-    int iSecondBufferZBase; /* +0x44 */
-    int iSecondBufferPSM; /* +0x48 */
-    int iSecondBufferZPSM; /* +0x4c */
-    int iSuperWidth; /* +0x50 */
-    int iSuperHeight; /* +0x54 */
-};
-
-struct tagGLlistpool {
-    unsigned int nFreeIndex; /* +0x0 */
-    tagListNodeSingle aSingleIndex[64]; /* +0x4 */
-    tagListNode* pFirstNode; /* +0x204 */
-    tagListNode* pLastNode; /* +0x208 */
-};
-
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
-};
-
-struct tagGLtexname {
-    unsigned char bAllocated; /* +0x0 */
-    unsigned char bResident; /* +0x1 */
-    float fPrioritize; /* +0x4 */
-    unsigned int eDimension; /* +0x8 */
-    int iTexBlock; /* +0xc */
-    tag_GLtexture* pTex1D; /* +0x10 */
-    tag_GLtexture* pTex2D; /* +0x14 */
-    tag_GLtexture* pTexCube; /* +0x18 */
-};
-
-struct tag_GLlight {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vPosition[4]; /* +0x30 */
-    float vDirection[4]; /* +0x40 */
-    float fSpotExponent; /* +0x50 */
-    float fSpotCutoff; /* +0x54 */
-    float fCosCutoff; /* +0x58 */
-    float fConstantAttenuation; /* +0x5c */
-    float fLinearAttenuation; /* +0x60 */
-    float fQuadraticAttenuation; /* +0x64 */
-} __attribute__((aligned(16)));
-
-struct tagGLArrayInfo {
-    int size; /* +0x0 */
-    unsigned int type; /* +0x4 */
-    int stride; /* +0x8 */
-    int pointer; /* +0xc */
 };
 
 struct tagGLcontext {
@@ -701,12 +508,6 @@ struct tagGLcontext {
     unsigned char VU1Package[10000]; /* +0x6ca0 */
 };
 
-struct tagstVIFCode {
-    unsigned short IMMEDIATE; /* +0x0 */
-    unsigned char NUM; /* +0x2 */
-    unsigned char CMD; /* +0x3 */
-};
-
 tagGLcontext g_PS2glContext;
 _GL_BUFFERINFO g_stBufferInfo;
 
@@ -776,189 +577,59 @@ int printf(const char* format, ...);
 
 void PS2glGet(unsigned int type, unsigned int pname, void* params);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1308–1308 */
-/* addr: 0x0017e050  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0008 -> line 1308
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 void impPS2glGetBooleanv(unsigned int pname, unsigned char* params)
 {
     PS2glGet(0x140B, pname, params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1313–1313 */
-/* addr: 0x0017e030  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0008 -> line 1313
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetIntegerv(unsigned int pname, int* params)
 {
     PS2glGet(0x1404, pname, params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1318–1318 */
-/* addr: 0x0017e010  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0008 -> line 1318
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetFloatv(unsigned int pname, float* params)
 {
     PS2glGet(0x1406, pname, params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1323–1323 */
-/* addr: 0x0017dff0  size: 20 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0008 -> line 1323
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetDoublev(unsigned int pname, double* params)
 {
     PS2glGet(0x140A, pname, params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1329–1329 */
-/* addr: 0x0017dfe0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1329
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int impPS2glGetError(void)
 {
     return 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1334–1334 */
-/* addr: 0x0017dfd0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1334
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetLightfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1339–1339 */
-/* addr: 0x0017dfc0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1339
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetLightiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1344–1344 */
-/* addr: 0x0017dfb0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1344
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetMapdv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1349–1349 */
-/* addr: 0x0017dfa0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1349
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetMapfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1354–1354 */
-/* addr: 0x0017df90  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1354
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetMapiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1359–1359 */
-/* addr: 0x0017df80  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1359
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetMaterialfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1364–1364 */
-/* addr: 0x0017df70  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1364
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetMaterialiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1368–1422 */
-/* addr: 0x0017dd30  size: 572 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1368
- *   +0x0004 -> line 1369
- *   +0x0008 -> line 1368
- *   +0x0014 -> line 1369
- *   +0x0078 -> line 1376
- *   +0x0098 -> line 1379
- *   +0x00a0 -> line 1380
- *   +0x00a8 -> line 1379
- *   +0x00b0 -> line 1380
- *   +0x00b4 -> line 1381
- *   +0x00bc -> line 1384
- *   +0x00c0 -> line 1385
- *   +0x00c8 -> line 1384
- *   +0x00d0 -> line 1385
- *   +0x00d4 -> line 1387
- *   +0x00dc -> line 1390
- *   +0x00e4 -> line 1393
- *   +0x00ec -> line 1396
- *   +0x00f4 -> line 1399
- *   +0x00fc -> line 1402
- *   +0x0104 -> line 1404
- *   +0x010c -> line 1405
- *   +0x0114 -> line 1410
- *   +0x0130 -> line 1411
- *   +0x0164 -> line 1413
- *   +0x016c -> line 1414
- *   +0x0178 -> line 1415
- *   +0x017c -> line 1416
- *   +0x0180 -> line 1415
- *   +0x0188 -> line 1417
- *   +0x0220 -> line 1418
- *   +0x0228 -> line 1422
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2glSetInteger(unsigned int pname, int param)
 {
     int I;
@@ -1011,61 +682,18 @@ void PS2glSetInteger(unsigned int pname, int param)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1427–1427 */
-/* addr: 0x0017dd20  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1427
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetPixelMapfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1432–1432 */
-/* addr: 0x0017dd10  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1432
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetPixelMapuiv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1437–1437 */
-/* addr: 0x0017dd00  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1437
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetPixelMapusv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1441–1470 */
-/* addr: 0x0017dc40  size: 192 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1441
- *   +0x0034 -> line 1444
- *   +0x003c -> line 1445
- *   +0x0044 -> line 1447
- *   +0x004c -> line 1448
- *   +0x0054 -> line 1451
- *   +0x0070 -> line 1455
- *   +0x0078 -> line 1457
- *   +0x0080 -> line 1458
- *   +0x0088 -> line 1461
- *   +0x00a4 -> line 1465
- *   +0x00ac -> line 1467
- *   +0x00b8 -> line 1470
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetPointerv(unsigned int pname, void** params)
 {
     switch (pname)
@@ -1091,225 +719,51 @@ void impPS2glGetPointerv(unsigned int pname, void** params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1475–1475 */
-/* addr: 0x0017dc30  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1475
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetPolygonStipple(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1480–1480 */
-/* addr: 0x0017dc20  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1480
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned int impPS2glGetString(void)
 {
     return 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1485–1485 */
-/* addr: 0x0017dc10  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1485
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexEnvfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1490–1490 */
-/* addr: 0x0017dc00  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1490
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexEnviv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1495–1495 */
-/* addr: 0x0017dbf0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1495
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexGendv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1500–1500 */
-/* addr: 0x0017dbe0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1500
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexGenfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1505–1505 */
-/* addr: 0x0017dbd0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1505
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexGeniv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1510–1510 */
-/* addr: 0x0017dbc0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1510
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexImage(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1515–1515 */
-/* addr: 0x0017dbb0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1515
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexLevelParameterfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1520–1520 */
-/* addr: 0x0017dba0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1520
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexLevelParameteriv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1525–1525 */
-/* addr: 0x0017db90  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1525
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexParameterfv(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 1530–1530 */
-/* addr: 0x0017db80  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1530
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetTexParameteriv(void)
 {
-    /* TODO: decompile from asm/... */
-}
-
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_Get.c lines 17–39 */
-/* addr: 0x0017da50  size: 292 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 21
- *   +0x0004 -> line 24
- *   +0x0008 -> line 21
- *   +0x000c -> line 17
- *   +0x0010 -> line 18
- *   +0x0014 -> line 22
- *   +0x0018 -> line 18
- *   +0x001c -> line 22
- *   +0x0020 -> line 18
- *   +0x0024 -> line 24
- *   +0x0028 -> line 18
- *   +0x0038 -> line 24
- *   +0x005c -> line 26
- *   +0x0064 -> line 27
- *   +0x006c -> line 28
- *   +0x0074 -> line 29
- *   +0x007c -> line 30
- *   +0x0084 -> line 31
- *   +0x008c -> line 32
- *   +0x0094 -> line 33
- *   +0x0098 -> line 36
- *   +0x009c -> line 37
- *   +0x00a0 -> line 36
- *   +0x00a4 -> line 37
- *   +0x00a8 -> line 36
- *   +0x00ac -> line 37
- *   +0x00b0 -> line 36
- *   +0x00b8 -> line 37
- *   +0x00bc -> line 36
- *   +0x00c4 -> line 37
- *   +0x00c8 -> line 36
- *   +0x00f0 -> line 37
- *   +0x011c -> line 39
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-void impPS2glAlphaFunc(unsigned int func, float ref)
-{
-    signed char bGsFunc;
-    signed char bGsRef;
-
-    g_PS2glContext.eAlphaTestFunc = func;
-    g_PS2glContext.fAlphaTestRef = ref;
-    bGsFunc = 1;
-    bGsRef = (signed char)(128.0f * ref);
-    switch (func)
-    {
-    case 0x200:
-        bGsFunc = 0;
-        break;
-    case 0x207:
-        bGsFunc = 1;
-        break;
-    case 0x201:
-        bGsFunc = 2;
-        break;
-    case 0x203:
-        bGsFunc = 3;
-        break;
-    case 0x202:
-        bGsFunc = 4;
-        break;
-    case 0x206:
-        bGsFunc = 5;
-        break;
-    case 0x204:
-        bGsFunc = 6;
-        break;
-    case 0x205:
-        bGsFunc = 7;
-        break;
-    }
-    g_gsContext.TEST_1.ATST = bGsFunc; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.AREF = bGsRef; g_gsContext.ModFlgs.TEST_1_Modified = 1;
 }

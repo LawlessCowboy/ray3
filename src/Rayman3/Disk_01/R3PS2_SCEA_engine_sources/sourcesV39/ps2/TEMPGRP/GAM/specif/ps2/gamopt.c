@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\gamopt.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/CINE.h"
@@ -13,27 +11,10 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
-typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
-typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
 typedef struct WP_tdstGraph_ WP_tdstGraph_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstAlwaysActiveCharacter_ tdstAlwaysActiveCharacter_;
-typedef struct tdstComport_ tdstComport_;
-typedef struct tdstEngineObject_ tdstEngineObject_;
-typedef struct tdstFamilyList_ tdstFamilyList_;
-typedef struct tdstNodeCamera_ tdstNodeCamera_;
-typedef struct tdstNodeMainCharacter_ tdstNodeMainCharacter_;
-typedef struct tdstState_ tdstState_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
-typedef struct tdstViewportManagement_ tdstViewportManagement_;
-typedef struct tdstSaveBuffer_ tdstSaveBuffer_;
-typedef struct _StructRecupPosSlot _StructRecupPosSlot;
-typedef struct tdstSaveGameSlot_ tdstSaveGameSlot_;
-typedef struct tdstGameOptions_ tdstGameOptions_;
-typedef struct SVG_stMCStatus_ SVG_stMCStatus_;
 
 typedef enum anon_enum_008b49ff {
     VGA = 0,
@@ -41,60 +22,6 @@ typedef enum anon_enum_008b49ff {
     PAL_50 = 2,
     PAL_60 = 3,
 } anon_enum_008b49ff;
-
-struct tdstSaveBuffer_ {
-    int lCurrentPosition; /* +0x0 */
-    int lSize; /* +0x4 */
-    int szFileName; /* +0x8 */
-    int szVmsComment; /* +0xc */
-    int szBootRomComment; /* +0x10 */
-    int szGameName; /* +0x14 */
-    int p_vIconPalette; /* +0x18 */
-    int p_vIconData; /* +0x1c */
-    unsigned short uwNbIcon; /* +0x20 */
-    unsigned short uwIconSpeed; /* +0x22 */
-    int p_vVisualData; /* +0x24 */
-    unsigned short uwVisualType; /* +0x28 */
-    int szFileMode; /* +0x2c */
-    int szSaveBuffer; /* +0x30 */
-    char cFileMode; /* +0x34 */
-};
-
-struct _StructRecupPosSlot {
-    int lNumDir; /* +0x0 */
-    _StructRecupPosSlot* pt_NextStructRecupPosSlot; /* +0x4 */
-    char a_szSlotNames[11]; /* +0x8 */
-    char a_szOldSlotNames[11]; /* +0x13 */
-};
-
-struct tdstSaveGameSlot_ {
-    unsigned int ulDate; /* +0x0 */
-    char szNewSlotName[2]; /* +0x4 */
-    char szOldSlotName[2]; /* +0x6 */
-};
-
-struct tdstGameOptions_ {
-    char szDefaultFileName[256]; /* +0x0 */
-    char szCurrentFileName[256]; /* +0x100 */
-    tdstSaveGameSlot_ a_stSaveGameSlots[1]; /* +0x200 */
-    unsigned int ulNbOfSlots; /* +0x208 */
-    unsigned int ulCurrentSlot; /* +0x20c */
-    unsigned int ulDetails; /* +0x210 */
-    unsigned int ulScreenSize; /* +0x214 */
-    unsigned int ulPal60; /* +0x218 */
-    unsigned int ulScreenSizeLoad; /* +0x21c */
-    int s32VolumeSound; /* +0x220 */
-    int s32VolumeVoice; /* +0x224 */
-    int s32VolumeMusic; /* +0x228 */
-    int s32VolumeAmbiance; /* +0x22c */
-    int s32VolumeMenu; /* +0x230 */
-};
-
-struct SVG_stMCStatus_ {
-    int iPort; /* +0x0 */
-    int iSlot; /* +0x4 */
-    int iStatus; /* +0x8 */
-};
 
 unsigned char PAUSE_g_ucPauseCause;
 extern void fn_vResetEngineFromPaused(void);
@@ -121,11 +48,11 @@ extern signed char INO_aJoyUsedByAI[16];
 int g_GameHasNotStartedTheFirstBootCheck;
 char g_a_szSlotNames[4];
 tdstEngineStructure_ g_stEngineStructure;
-int g_lSoundVolumeLineMenu;
-int g_lSoundVolumeLineAmbiance;
-int g_lSoundVolumeLineMusic;
-int g_lSoundVolumeLineVoices;
-int g_lSoundVolumeLineSound;
+extern int g_lSoundVolumeLineMenu;
+extern int g_lSoundVolumeLineAmbiance;
+extern int g_lSoundVolumeLineMusic;
+extern int g_lSoundVolumeLineVoices;
+extern int g_lSoundVolumeLineSound;
 anon_enum_008b49ff g_eVideoMode;
 
 extern int g_i_CurrentStorageBank;
@@ -212,6 +139,15 @@ unsigned char GAM_fn_bUpdateSavingFile(void);
 
 extern void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
 extern void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
+
+void fn_vValidateAllOption(void)
+{
+    g_stGameOptions.s32VolumeSound = M_Clamp(g_stGameOptions.s32VolumeSound, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, g_stGameOptions.s32VolumeSound); VID_fn_vSetVideoSoundVolume(g_stGameOptions.s32VolumeSound);
+    g_stGameOptions.s32VolumeVoice = M_Clamp(g_stGameOptions.s32VolumeVoice, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineVoices, g_stGameOptions.s32VolumeVoice);
+    g_stGameOptions.s32VolumeMusic = M_Clamp(g_stGameOptions.s32VolumeMusic, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, g_stGameOptions.s32VolumeMusic);
+    g_stGameOptions.s32VolumeAmbiance = M_Clamp(g_stGameOptions.s32VolumeAmbiance, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineAmbiance, g_stGameOptions.s32VolumeAmbiance);
+    g_stGameOptions.s32VolumeMenu = M_Clamp(g_stGameOptions.s32VolumeAmbiance, 0, 127); SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, g_stGameOptions.s32VolumeMenu);
+}
 
 void fn_vChangeDetailsValue(unsigned int _ulValue)
 {

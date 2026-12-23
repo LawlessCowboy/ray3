@@ -1,5 +1,6 @@
 # Functions verified with a different compiler from the rest of their unit:
-# FUNCTION COMPILER, where COMPILER is 3.0.1, 3.0.3-pad7b or 3.0.3-pad7b-unfold.
+# FUNCTION COMPILER, where COMPILER is a name in tools/match.py FUNCTION_COMPILER_NAMES
+# (3.0.3, 3.0.1, 3.0.3-pad7b, 3.0.3-pad7b-unfold, 3.0.3-pad7b-spunfold, 3.0.3-pad7b-asmvars).
 # tools/match.py compiles the whole unit with that compiler to check the
 # function. The Makefile still builds each unit with one compiler. An override
 # marks a unit whose retail build matches none of our compilers on its own.
@@ -8,7 +9,7 @@
 # (unsigned int)float conversion, where 3.0.1 calls fptoui. Under pad7b the
 # unit matches 26/27, but TXT_vDrawAStringOnLine fails because 3.0.3 folds
 # szNum's stack address into its terminator stores and retail does not.
-TXT_vAfficheSpecialWithTransparency 3.0.3-pad7b
+TXT_vAfficheSpecialWithTransparency 3.0.3
 #
 # GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (3.0.1): GLIPS2_vAE_PushPop inlines
 # its two (unsigned int)float conversions, where 3.0.1 calls fptoui, and
@@ -16,20 +17,20 @@ TXT_vAfficheSpecialWithTransparency 3.0.3-pad7b
 # recorded matches all hold except DoFullScreenWaterEffect and
 # DoFullScreenWaterEffectForMirror (3.0.3 schedules their int-to-float and
 # stack-array address setup differently), so the unit stays on 3.0.1.
-GLIPS2_vAE_PushPop 3.0.3-pad7b
+GLIPS2_vAE_PushPop 3.0.3
 #
 # Same unit: GLI_vProcessMedalionAfterEffect converts float to unsigned inline
 # as retail does; 3.0.1 calls fptoui.
-GLI_vProcessMedalionAfterEffect 3.0.3-pad7b
+GLI_vProcessMedalionAfterEffect 3.0.3
 #
 # Same unit (user-approved 2026-12-03): GLIPS2_vProcessWater2DEffect needs the
 # 3.0.3 loop-head nop, direct sp store and loop setup scheduling.
-GLIPS2_vProcessWater2DEffect 3.0.3-pad7b
-AE_PrepareMatrixEffect 3.0.3-pad7b
+GLIPS2_vProcessWater2DEffect 3.0.3
+AE_PrepareMatrixEffect 3.0.3
 # GLIPS2_Water2D_DisplayNearClippedTriangle is hand-written VU0 asm followed by
 # the ClipTriangleOverXLow call; 3.0.1 loads the stack argument C2 before the
 # register argument moves, 3.0.3 after them as retail does (364/364 MATCH).
-GLIPS2_Water2D_DisplayNearClippedTriangle 3.0.3-pad7b
+GLIPS2_Water2D_DisplayNearClippedTriangle 3.0.3
 #
 # dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_VU1_Pipeline.c (library 3.0.1):
 # VU1UpdateParameters matches byte for byte under pad7b. Under 3.0.1 its two
@@ -37,7 +38,7 @@ GLIPS2_Water2D_DisplayNearClippedTriangle 3.0.3-pad7b
 # materialised &g_gsContext, and the pListData->pSDLIndices[size++] stores load
 # the base before storing the size (about 300 diff rows). The rest of the unit
 # needs 3.0.1 (PS2glFlushBuffer is 596/596 only there), so it stays on 3.0.1.
-VU1UpdateParameters 3.0.3-pad7b
+VU1UpdateParameters 3.0.3
 #
 # Ago/AGO.c (3.0.3-pad7b): CreateType52AGO matched under 3.0.1 before AGO.c
 # moved to 3.0.3 for the rest of the unit. 3.0.3 folds sp+0x70 into the loop's
@@ -49,7 +50,7 @@ CreateType52AGO 3.0.1
 # impPS2glVertex4f matches only under pad7b (3.0 and 3.0.1 both mismatch).
 # Moving the unit to pad7b loses about 75 recorded matches (the TexCoord,
 # Normal and Color wrappers), so it stays on 3.0. Same case as VU1UpdateParameters.
-impPS2glVertex4f 3.0.3-pad7b
+impPS2glVertex4f 3.0.3
 #
 # dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Matrix.c (library 3.0):
 # impPS2glMatrixMode matches only under pad7b-unfold (retail keeps the array
@@ -62,50 +63,50 @@ impPS2glMatrixMode 3.0.3-pad7b-unfold
 # no source variant removes; under pad7b the size and code match apart from a
 # float register rotation (f6/f7/f8). The unit stays on 3.0.1, which its five
 # recorded matches were verified under.
-INT_fn_bDetectIntersectSegmentWithTriangle 3.0.3-pad7b
+INT_fn_bDetectIntersectSegmentWithTriangle 3.0.3
 #
 # TEMPGRP/COL/Inters.c (3.0.1): INT_fn_bIntersectBoxWithBox is three
 # max.s/min.s compares. Under 3.0.1 the MTH_M_xMax/xMin asm wrappers get a
 # hazard nop after each max.s (184/172 bytes, EQUIVALENT only) that no source
 # variant removes; under pad7b it matches 172/172. The unit stays on 3.0.1,
 # which its other recorded matches were verified under.
-INT_fn_bIntersectBoxWithBox 3.0.3-pad7b
+INT_fn_bIntersectBoxWithBox 3.0.3
 #
 # TEMPGRP/COL/Inters.c (3.0.1): INT_fn_bIntersectSegmentWithCylinder uses MTH_M_xMin (min.s); 3.0.1 adds a hazard nop after it (1392/1388) that retail and 3.0.3 omit. Under pad7b it is 1388/1388 with only float register rows left (permuter work). User-approved 2026-11-21.
-INT_fn_bIntersectSegmentWithCylinder 3.0.3-pad7b
+INT_fn_bIntersectSegmentWithCylinder 3.0.3
 #
 # TEMPGRP/COL/Inters.c (3.0.1): INT_fn_bIntersectSegmentWithTriangle, INT_fn_bIntersectSegmentWithTriangle2 and INT_fn_xDistancePointToLine all use the asm dot-product helpers. Under 3.0.1 the next constant's lui is scheduled after the add.s (and a hazard nop pair follows madd.s) where retail and 3.0.3 hoist it. Triangle2 matched byte for byte under pad7b (472/472). Same family as the existing Inters.c overrides above. User-approved 2026-11-22.
-INT_fn_bIntersectSegmentWithTriangle 3.0.3-pad7b
-INT_fn_bIntersectSegmentWithTriangle2 3.0.3-pad7b
-INT_fn_xDistancePointToLine 3.0.3-pad7b
+INT_fn_bIntersectSegmentWithTriangle 3.0.3
+INT_fn_bIntersectSegmentWithTriangle2 3.0.3
+INT_fn_xDistancePointToLine 3.0.3
 #
 # VID/Specif/vibuf.c (3.0.1): viBufPutTs stores f->ts[f->wt_ts].pts/dts/pos/len; retail applies the field offsets after the i*size multiply (addiu v0,v0,8/0x10/0x14 then 0(v0) stores). Only pad7b-unfold reproduces that (312/312, 3 relocs); 3.0.1 gives 300/312. User-approved 2026-11-26.
 viBufPutTs 3.0.3-pad7b-unfold
 #
 # GliGlou/Drivers/PS2GL/Src/u_SDL.cpp (3.0.1): GLI_vProcessBigRain converts (long)(float) with __fixsfdi in retail; 3.0.1 inlines trunc.w.s whatever the spelling (2372/2404). Under pad7b it is 2404/2404 with relocs 119/119 and register rows left (permuter work). Moving the whole unit to 3.0.3 would break GLI_vProcessSinusEffectOnObject. User-approved 2026-12-02.
-GLI_vProcessBigRain 3.0.3-pad7b
+GLI_vProcessBigRain 3.0.3
 # GliGlou/Drivers/PS2GL/Src/u_SDL.cpp (3.0.1): GLI_c_DrawActorInstance converts float to unsigned inline in retail; 3.0.1 calls fptoui (3664/3860). Matches 3860/3860 under pad7b. User-approved 2026-12-03.
-GLI_c_DrawActorInstance 3.0.3-pad7b
+GLI_c_DrawActorInstance 3.0.3
 # GliGlou/Drivers/PS2GL/Src/u_SDL.cpp (3.0.1): GT3_DisplayAllReflections converts float to unsigned inline in retail; 3.0.1 calls fptoui (3076/3188). Matches 3188/3188 relocs 268/268 under pad7b. User-approved 2026-12-17.
-GT3_DisplayAllReflections 3.0.3-pad7b
+GT3_DisplayAllReflections 3.0.3
 # PS2GL/Src/PS2GL/PS2GSPackage.c (library 3.0): GsUpdateRegisters reads *(unsigned long*)&g_gsContext.member with the offset folded into %lo; 3.0 emits addiu + ld 0(r) (4964/4756). Matches 4756/4756 under pad7b. User-approved 2026-12-04.
-GsUpdateRegisters 3.0.3-pad7b
+GsUpdateRegisters 3.0.3
 # COL/Inters.c (3.0.1): INT_fn_bIntersectSegmentWithBox reloads the global array element address for each word of the normal copy; 3.0.1 keeps it in a register (1824/1728). Matches 1728/1728 under pad7b. User-approved 2026-12-05.
-INT_fn_bIntersectSegmentWithBox 3.0.3-pad7b
+INT_fn_bIntersectSegmentWithBox 3.0.3
 # COL/Inters.c (3.0.1): INT_fn_xTrinomeResolution schedules lui/li before add.s after a plain asm sqrt.s; 3.0.1 emits two leading hazard nops and a different branch tail (260/232). Matches 232/232 under pad7b. User-approved 2026-12-06.
-INT_fn_xTrinomeResolution 3.0.3-pad7b
+INT_fn_xTrinomeResolution 3.0.3
 # PS2GL/Src/u_newSG.c (3.0.3): J_New_GetInterpolPointOnEdge loads the pUVs base unfolded and computes pUV1 after the VU0 asm block; plain 3.0.3 gives 272/276. Matches 276/276 under pad7b-unfold, like its twin J_GetInterpolPointOnEdge (jparticle.c). User-approved 2026-12-06.
 J_New_GetInterpolPointOnEdge 3.0.3-pad7b-unfold
 # PS2GL/Src/PS2GL/PS2GL_Texture.c (3.0.1): PS2glTexCopyImage needs retail's inline float-to-unsigned (c.le.s 2^31, cvt.w.s, or 0x80000000); 3.0.1 emits jal fptoui ten times (5272/5636). 5636/5636 relocs 72/72 under 3.0.3-pad7b (about 33 FP register rows left). User-approved 2026-12-07.
-PS2glTexCopyImage 3.0.3-pad7b
+PS2glTexCopyImage 3.0.3
 # PS2GL/Src/PS2GL/PS2GL_Texture.c (3.0.1): image-slot getter PS2glGetTargetTexImage needs retail's base-first 'addu slot,base,scaled' with the 0x24 offset unfolded; no spelling gives it under 3.0/3.0.1. Spelled (char*)pTex->Image + (level << 2): 1040/1040, 1120/1120, 2380/2380 under pad7b-unfold. A whole-file move to unfold loses impPS2glPushAttrib (2432/2512); user-approved 2026-12-16.
 impPS2glTexSubImage1D 3.0.3-pad7b-unfold
 impPS2glTexSubImage2D 3.0.3-pad7b-unfold
 impPS2glTexImage2D 3.0.3-pad7b-unfold
 # PS2GL/Src/PS2GL/PS2GL_Texture.c (3.0.1): impPS2glColorSubTableEXT clut destination (unsigned int*)clut + start needs retail's 'addu dst,clut,scaled'; 1756/1756 under any 3.0.3 build, swapped under 3.0.1; user-approved 2026-12-16.
-impPS2glColorSubTableEXT 3.0.3-pad7b
+impPS2glColorSubTableEXT 3.0.3
 # PS2GL/Src/SFX/u_effects.c (3.0.1): GLIPS2_vProcessWater2DEffectOLD is 5432 bytes under 3.0.1 vs 5424 retail; 5424/5424 relocs 432/432 under 3.0.3-pad7b (19 register/scheduling rows left). User-approved 2026-12-09.
-GLIPS2_vProcessWater2DEffectOLD 3.0.3-pad7b
+GLIPS2_vProcessWater2DEffectOLD 3.0.3
 #
 # SPO/HieSpObj.c (3.0.1; user-approved 2026-12-13): fn_xIntersectSegmentWithRepositioningSuperObject
 # inlines the MatSp.h vertex copy with its static-address stores folded into
@@ -113,20 +114,40 @@ GLIPS2_vProcessWater2DEffectOLD 3.0.3-pad7b
 # registers (1588/1580 bytes under 3.0.1, 1580/1580 under 3.0.3). The rest of
 # the unit needs 3.0.1: HIE_fn_vRefreshHierarchy, HIE_fn_vInvalidate... and
 # ApplyFunctionOnHierarchy drop to EQUIVALENT under 3.0.3.
-fn_xIntersectSegmentWithRepositioningSuperObject 3.0.3-pad7b
+fn_xIntersectSegmentWithRepositioningSuperObject 3.0.3
 # PS2glMotionBlur (user-approved 2026-12-16): matches only under 3.0.3-pad7b with the inline PS2glMotionBlurQuad(float) source; the other 11 functions in PS2GL_BufferControl.c stay on library 3.0.1.
-PS2glMotionBlur 3.0.3-pad7b
+PS2glMotionBlur 3.0.3
 # user-approved 2026-12-17: each matches only under the named build; the other functions in their units keep the unit compiler.
 GLI_CalculateBoundingBoxForElement 3.0.3-pad7b-unfold
 fn_fDrawAChar 3.0.3-pad7b-unfold
 PS2glInternalDrawArrays 3.0.3-pad7b-unfold
-AE_Filter_Glow 3.0.3-pad7b
-GLIPS2_vProcessMatrixDeformations 3.0.3-pad7b
-GLI_vProcessFilters 3.0.3-pad7b
-AE_Filter_AutoGlow 3.0.3-pad7b
+AE_Filter_Glow 3.0.3
+GLIPS2_vProcessMatrixDeformations 3.0.3
+GLI_vProcessFilters 3.0.3
+AE_Filter_AutoGlow 3.0.3
 # GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (3.0.1): GLIPS2_Water2D_DisplayClippedTriangle is 1712 bytes under 3.0.1 vs 1704 retail (nop in the bnez delay slot at +0xac, unreachable ori at +0x1cc); 1704/1704 relocs 26/26 under 3.0.3-pad7b (also every 3.0.3 build; not 3.0, 3.0.1 or the betas). Trade-off: none known, the other 60 u_effects.c matches are unaffected.
-GLIPS2_Water2D_DisplayClippedTriangle 3.0.3-pad7b
+GLIPS2_Water2D_DisplayClippedTriangle 3.0.3
 #
 # GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (3.0.1): AE_DrawDeformedScreen is 2440 bytes under 3.0.1 (fptoui calls) vs 3524 retail; byte-for-byte 3524/3524 under 3.0.3 and every 3.0.3 build (pad7b chosen, same as the other u_effects.c overrides). The match uses a layout-dependent stand-in for stack-array element 0 (AE_DDS_*0 macros, see the comment above the function): retail folds the zero offset of a non-escaped variable-indexed stack array into an address register, which no source spelling reproduces. User-approved 2026-12-19.
-AE_DrawDeformedScreen 3.0.3-pad7b
+AE_DrawDeformedScreen 3.0.3
 
+# GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (user-approved 2026-12-19): the file builds with 3.0.3-pad7b; these two are 8 bytes short there (3.0.3 schedules the int-to-float and stack-array address setup differently) and match under 3.0.1.
+DoFullScreenWaterEffect 3.0.1
+DoFullScreenWaterEffectForMirror 3.0.1
+# GEO/GeoObj.c (3.0.1): GEO_vGetFaceSurfaceSpeed ends its asm madd.s sequence with 'li v0,1' before the last swc1 as retail does only under the 3.0.3 family (3.0/3.0.1 emit swc1 first); moving the whole file to 3.0.3 breaks GEO_xComputeIndexUsedByElements (1096/1080). User-approved 2026-12-19.
+GEO_vGetFaceSurfaceSpeed 3.0.3
+# GliGlou/Drivers/PS2GL/Src/u_drawVertexArray.c (3.0.1): GLI_vRecomputeCharacterNormalsReal needs the 3.0.3 family so the schedulable mtbpc clear lets the mtbpc/addiu/lw/lui/bnez/or block schedule as retail; moving the whole file to 3.0.3 loses GLI_vPrepareDisplayingAGOs and FastPS2Copy. User-approved 2026-12-19.
+# Since 2026-12-21 (user-approved compiler patch) it uses 3.0.3-pad7b-asmvars
+# (tools/patch_mwcc_asmvars.py): pad7b whose back end, in a function where inline
+# asm disabled the IR optimiser (DisableDueToAsm), keeps a dead definition of a
+# NAMED variable through the pre-RA peephole and dead-code pass; the post-RA
+# peephole deletes it. With the dead 'pSPR = (void*)0x70000000;' in block 0
+# (retail .debug lists pSPR assigned but never coloured) it is 700/700, under
+# pad7b the extra pre-RA instruction is missing (2 rows, ori/li order).
+# Blast radius: the patch applied to every recorded MATCH built by a 3.0.3
+# compiler (2861 functions in 168 unit/compiler groups, each on a patched copy of
+# its own build) loses none; the same rule simulated in gdb on every unit with an
+# asm-disabled function (28 groups incl. 3.0.1) loses none. Keeping ALL dead
+# instructions of asm-disabled functions loses 11 (fn_vEngine, DisplayShadowVolumes,
+# PLD_fn_vLoadLevel, ...), so the named-variable condition is needed.
+GLI_vRecomputeCharacterNormalsReal 3.0.3-pad7b-asmvars

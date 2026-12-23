@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\ERM\CpaError.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct tdstLastErrorInfo_ tdstLastErrorInfo_;
 
 struct tdstLastErrorInfo_ {
@@ -13,7 +10,7 @@ struct tdstLastErrorInfo_ {
     unsigned int ulChannelId; /* +0x4 */
 };
 
-unsigned char g_ucErmModuleId;
+unsigned char g_ucErmModuleId = 0xFF;
 unsigned char g_ucErmNbOfModule;
 int p_fn_ExitAppliCallBack;
 tdstLastErrorInfo_ g_stErmTheLastErrorInfo[3];

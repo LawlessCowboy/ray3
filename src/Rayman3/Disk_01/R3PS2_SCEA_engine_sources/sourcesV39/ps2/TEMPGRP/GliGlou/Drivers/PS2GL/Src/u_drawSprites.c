@@ -1,13 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct J_ParticleSprite_ J_ParticleSprite_;
-typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
-typedef struct _sceDmaTag _sceDmaTag;
 typedef struct anon_1 anon_1;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct anon_0 anon_0;
@@ -17,13 +13,6 @@ typedef struct anon_24 anon_24;
 typedef struct anon_17 anon_17;
 typedef struct tagGsLoadImage tagGsLoadImage;
 typedef struct tagListData tagListData;
-typedef struct tag_GLtexture_set tag_GLtexture_set;
-typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
-typedef struct tagGLtexindex tagGLtexindex;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
 typedef union anon_2 anon_2;
 typedef struct anon_3 anon_3;
 typedef struct anon_15 anon_15;
@@ -34,39 +23,25 @@ typedef struct anon_34 anon_34;
 typedef struct anon_22 anon_22;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct anon_4 anon_4;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
-typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
 typedef struct anon_5 anon_5;
 typedef struct anon_6 anon_6;
-typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
 typedef struct anon_7 anon_7;
 typedef struct anon_8 anon_8;
-typedef struct tagListNodeSingle tagListNodeSingle;
 typedef struct anon_9 anon_9;
 typedef struct anon_10 anon_10;
 typedef struct GEO_tdstSprite_ GEO_tdstSprite_;
 typedef struct anon_11 anon_11;
 typedef struct MTH2D_tdstVector_ MTH2D_tdstVector_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
 typedef struct GEO_tdstIndexedSprite_ GEO_tdstIndexedSprite_;
 typedef struct anon_12 anon_12;
-typedef struct tagListNode tagListNode;
 typedef struct anon_14 anon_14;
-typedef struct GLI_tdst2DVertex_ GLI_tdst2DVertex_;
-typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
 typedef struct GLI_PS2GL_IndexedSprite_ GLI_PS2GL_IndexedSprite_;
 typedef struct anon_16 anon_16;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
 typedef struct anon_18 anon_18;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef struct anon_33 anon_33;
 typedef struct anon_36 anon_36;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct anon_20 anon_20;
-typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
-typedef struct tagsceGsReg tagsceGsReg;
 typedef struct anon_21 anon_21;
 typedef struct anon_23 anon_23;
 typedef struct anon_41 anon_41;
@@ -82,45 +57,7 @@ typedef struct anon_39 anon_39;
 typedef struct anon_38 anon_38;
 typedef struct anon_26 anon_26;
 typedef struct tagGScontext tagGScontext;
-typedef struct tagGLlistpool tagGLlistpool;
-typedef struct tag_GLtexture tag_GLtexture;
-typedef struct tagGLtexname tagGLtexname;
-typedef struct tagGLtexblock tagGLtexblock;
-typedef struct tag_GLlight tag_GLlight;
-typedef struct tag_GLmaterial tag_GLmaterial;
-typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
-typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
-typedef struct tagstVIFCode tagstVIFCode;
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
-typedef struct tagGLlistdatas tagGLlistdatas;
-
-typedef enum MAT_tdeTranformationType_ {
-    MAT_eTransform_Uninitialized = 0,
-    MAT_eTransform_Identity = 1,
-    MAT_eTransform_Translation = 2,
-    MAT_eTransform_Zoom = 3,
-    MAT_eTransform_Scale = 4,
-    MAT_eTransform_Rotation = 5,
-    MAT_eTransform_RotationZoom = 6,
-    MAT_eTransform_RotationScale = 7,
-    MAT_eTransform_ComplexRotationScale = 8,
-    MAT_eTransform_Undefined = 9,
-} MAT_tdeTranformationType_;
-
-struct GLI_tdstAnimatedTextureNode_ {
-    GLI_tdstTexture_* p_stTexture; /* +0x0 */
-    float xDisplayTime; /* +0x4 */
-    GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode; /* +0x8 */
-};
-
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
-};
 
 struct anon_1 {
     unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
@@ -240,100 +177,6 @@ struct tagListData {
     unsigned long ModFlgs; /* +0x28 */
     float (*pLastExecDmaBuffer)[4]; /* +0x30 */
     signed char ucSDLObjectReserveSize; /* +0x34 */
-};
-
-struct tag_GLtexture_set {
-    float vTexEnvColor[4]; /* +0x0 */
-    unsigned int eTexEnvMode; /* +0x10 */
-    unsigned int nTexGenBits; /* +0x14 */
-    unsigned short nTexGenModeS; /* +0x18 */
-    unsigned short nTexGenModeT; /* +0x1a */
-    unsigned short nTexGenModeR; /* +0x1c */
-    unsigned short nTexGenModeQ; /* +0x1e */
-    float vTexGenCoeffS[4]; /* +0x20 */
-    float vTexGenCoeffT[4]; /* +0x30 */
-    float vTexGenCoeffR[4]; /* +0x40 */
-    float vTexGenCoeffQ[4]; /* +0x50 */
-};
-
-struct GLD_tdstViewportAttributes_ {
-    unsigned int dwInitialHeight; /* +0x0 */
-    unsigned int dwInitialWidth; /* +0x4 */
-    unsigned int dwHeight; /* +0x8 */
-    unsigned int dwWidth; /* +0xc */
-    unsigned int dwTopInPix; /* +0x10 */
-    unsigned int dwBottomInPix; /* +0x14 */
-    unsigned int dwLeftInPix; /* +0x18 */
-    unsigned int dwRightInPix; /* +0x1c */
-    unsigned int dwTopInPixForClip; /* +0x20 */
-    unsigned int dwBottomInPixForClip; /* +0x24 */
-    unsigned int dwLeftInPixForClip; /* +0x28 */
-    unsigned int dwRightInPixForClip; /* +0x2c */
-    unsigned int dwWidthInPercent; /* +0x30 */
-    unsigned int dwHeightInPercent; /* +0x34 */
-    unsigned int dwClipTopInPix; /* +0x38 */
-    unsigned int dwClipBottomInPix; /* +0x3c */
-    unsigned int dwClipLeftInPix; /* +0x40 */
-    unsigned int dwClipRightInPix; /* +0x44 */
-    unsigned int dwClipTopInPerMille; /* +0x48 */
-    unsigned int dwClipBottomInPerMille; /* +0x4c */
-    unsigned int dwClipLeftInPerMille; /* +0x50 */
-    unsigned int dwClipRightInPerMille; /* +0x54 */
-    int iOffsetPosX; /* +0x58 */
-    int iOffsetPosY; /* +0x5c */
-    int p_cVirtualScreen; /* +0x60 */
-    int lPitch; /* +0x64 */
-    int p_vSpecificToXD; /* +0x68 */
-    short hDevice; /* +0x6c */
-    short hViewport; /* +0x6e */
-};
-
-struct tagGLtexindex {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
-struct GLI_tdstTexture_ {
-    int bIsAvailable; /* +0x0 */
-    int lTextureQuality; /* +0x4 */
-    int p_vBitMap; /* +0x8 */
-    int p_vColorTable; /* +0xc */
-    int p_stSpecParam; /* +0x10 */
-    int lTextureCaps; /* +0x14 */
-    unsigned short lHeight; /* +0x18 */
-    unsigned short lWidth; /* +0x1a */
-    unsigned short lRealHeight; /* +0x1c */
-    unsigned short lRealWidth; /* +0x1e */
-    float fAddU; /* +0x20 */
-    float fAddV; /* +0x24 */
-    int lIncrementIsEnable; /* +0x28 */
-    unsigned int lChromakeyColorRGBA; /* +0x2c */
-    unsigned int ulBlendColorRGBA; /* +0x30 */
-    int lNumberOfLod; /* +0x34 */
-    unsigned int lCompressionCounter; /* +0x38 */
-    unsigned int lTypeOfCompression; /* +0x3c */
-    unsigned int lTypeOfMipMapping; /* +0x40 */
-    GLI_tdstTexture_* p_TextureOfSubstitution; /* +0x44 */
-    unsigned char ucBilinearMode; /* +0x48 */
-    unsigned char ucCylingMode; /* +0x49 */
-    char a255_cFileName[128]; /* +0x4a */
 };
 
 union anon_2 {
@@ -488,27 +331,6 @@ struct anon_4 {
     unsigned long pad40 : 24; /* bit 40, byte +0x0 */
 };
 
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct MTH4D_tdstMatrix_ {
-    MTH4D_tdstVector_ stCol_0; /* +0x0 */
-    MTH4D_tdstVector_ stCol_1; /* +0x10 */
-    MTH4D_tdstVector_ stCol_2; /* +0x20 */
-    MTH4D_tdstVector_ stCol_3; /* +0x30 */
-};
-
-struct MAT_tdstTransformation_ {
-    MAT_tdeTranformationType_ eType; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    MTH4D_tdstMatrix_ stTransformMatrix; /* +0x10 */
-    MTH4D_tdstVector_ stScaleVector; /* +0x50 */
-};
-
 struct anon_5 {
     float vObjectBS[4]; /* +0x0 */
     unsigned char bFinalCompile; /* +0x10 */
@@ -519,10 +341,6 @@ struct anon_5 {
 struct anon_6 {
     unsigned long AC : 1; /* bit 0, byte +0x0 */
     unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct GEO_tdstDoubledIndex_ {
-    short a2_xIndex[2]; /* +0x0 */
 };
 
 struct anon_7 {
@@ -538,11 +356,6 @@ struct anon_7 {
 struct anon_8 {
     unsigned long DTHE : 1; /* bit 0, byte +0x0 */
     unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct tagListNodeSingle {
-    unsigned int nIndex; /* +0x0 */
-    tagListData* pData; /* +0x4 */
 };
 
 struct anon_9 {
@@ -579,17 +392,6 @@ struct MTH2D_tdstVector_ {
     float xY; /* +0x4 */
 };
 
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
-struct ACP_tdst2DUVValues_ {
-    float xU; /* +0x0 */
-    float xV; /* +0x4 */
-};
-
 struct GEO_tdstIndexedSprite_ {
     GEO_tdstSprite_* hSprite; /* +0x0 */
     MTH2D_tdstVector_ stSize; /* +0x4 */
@@ -604,49 +406,9 @@ struct anon_12 {
     unsigned long pad02 : 62; /* bit 2, byte +0x0 */
 };
 
-struct tagListNode {
-    tagListNode* pNext; /* +0x0 */
-    unsigned int nIndex; /* +0x4 */
-    int iSize; /* +0x8 */
-    int apData[1]; /* +0xc */
-};
-
 struct anon_14 {
     unsigned long pad00 : 56; /* bit 0, byte +0x0 */
     unsigned long F : 8; /* bit 56, byte +0x0 */
-};
-
-struct GLI_tdst2DVertex_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xOoZ; /* +0x8 */
-};
-
-struct GLI_tdstCamera_ {
-    int lCameraMode; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    MAT_tdstTransformation_ stMatrix; /* +0x10 */
-    float xAlphaX; /* +0x70 */
-    float xAlphaY; /* +0x74 */
-    float xNear; /* +0x78 */
-    float xFar; /* +0x7c */
-    float xScreen; /* +0x80 */
-    GLI_tdst2DVertex_ stScale; /* +0x84 */
-    GLI_tdst2DVertex_ stTrans; /* +0x90 */
-    float xXProjectionRatio; /* +0x9c */
-    float xYProjectionRatio; /* +0xa0 */
-    MTH3D_tdstVector_ stNormPlaneLeft; /* +0xa4 */
-    float xDistPlaneLeft; /* +0xb0 */
-    MTH3D_tdstVector_ stNormPlaneRight; /* +0xb4 */
-    float xDistPlaneRight; /* +0xc0 */
-    MTH3D_tdstVector_ stNormPlaneUp; /* +0xc4 */
-    float xDistPlaneUp; /* +0xd0 */
-    MTH3D_tdstVector_ stNormPlaneDown; /* +0xd4 */
-    float xDistPlaneDown; /* +0xe0 */
-    float xRatio; /* +0xe4 */
-    unsigned char ucCameraTransparency; /* +0xe8 */
-    float xTranspDist; /* +0xec */
-    unsigned char bCameraIsMirrored; /* +0xf0 */
 };
 
 struct GLI_PS2GL_IndexedSprite_ {
@@ -666,34 +428,11 @@ struct anon_16 {
     unsigned long pad59 : 5; /* bit 59, byte +0x0 */
 };
 
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
-};
-
 struct anon_18 {
     unsigned long FCR : 8; /* bit 0, byte +0x0 */
     unsigned long FCG : 8; /* bit 8, byte +0x0 */
     unsigned long FCB : 8; /* bit 16, byte +0x0 */
     unsigned long pad24 : 40; /* bit 24, byte +0x0 */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
 };
 
 struct anon_33 {
@@ -751,15 +490,6 @@ struct anon_20 {
     unsigned long PSM : 6; /* bit 24, byte +0x0 */
     unsigned long pad30 : 2; /* bit 30, byte +0x0 */
     unsigned long FBMSK : 32; /* bit 32, byte +0x0 */
-};
-
-struct GEO_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct tagsceGsReg {
-    unsigned long DATA; /* +0x0 */
 };
 
 struct anon_21 {
@@ -961,76 +691,6 @@ struct tagGScontext {
     anon_2* pqCurrent; /* +0x2224 */
     anon_1* pCurTag; /* +0x2228 */
     signed char iRegs; /* +0x222c */
-};
-
-struct tagGLlistpool {
-    unsigned int nFreeIndex; /* +0x0 */
-    tagListNodeSingle aSingleIndex[64]; /* +0x4 */
-    tagListNode* pFirstNode; /* +0x204 */
-    tagListNode* pLastNode; /* +0x208 */
-};
-
-struct tag_GLtexture {
-    float vTexBorderColor[4]; /* +0x0 */
-    unsigned int eDimension; /* +0x10 */
-    unsigned int eTexFilterMin; /* +0x14 */
-    unsigned int eTexFilterMag; /* +0x18 */
-    unsigned int eTexWrapS; /* +0x1c */
-    unsigned int eTexWrapT; /* +0x20 */
-    int Image[7]; /* +0x24 */
-    int iClutOffset; /* +0x40 */
-    int iClutSize; /* +0x44 */
-    int clut; /* +0x48 */
-    unsigned char bClutUserMaintain; /* +0x4c */
-};
-
-struct tagGLtexname {
-    unsigned char bAllocated; /* +0x0 */
-    unsigned char bResident; /* +0x1 */
-    float fPrioritize; /* +0x4 */
-    unsigned int eDimension; /* +0x8 */
-    int iTexBlock; /* +0xc */
-    tag_GLtexture* pTex1D; /* +0x10 */
-    tag_GLtexture* pTex2D; /* +0x14 */
-    tag_GLtexture* pTexCube; /* +0x18 */
-};
-
-struct tagGLtexblock {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-    int nLength : 11; /* bit 21, byte +0x0 */
-};
-
-struct tag_GLlight {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vPosition[4]; /* +0x30 */
-    float vDirection[4]; /* +0x40 */
-    float fSpotExponent; /* +0x50 */
-    float fSpotCutoff; /* +0x54 */
-    float fCosCutoff; /* +0x58 */
-    float fConstantAttenuation; /* +0x5c */
-    float fLinearAttenuation; /* +0x60 */
-    float fQuadraticAttenuation; /* +0x64 */
-} __attribute__((aligned(16)));
-
-struct tag_GLmaterial {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vEmission[4]; /* +0x30 */
-    float fShininess; /* +0x40 */
-    float fAmbientIndex; /* +0x44 */
-    float fDiffuseIndex; /* +0x48 */
-    float fSpecularIndex; /* +0x4c */
-} __attribute__((aligned(16)));
-
-struct tagGLArrayInfo {
-    int size; /* +0x0 */
-    unsigned int type; /* +0x4 */
-    int stride; /* +0x8 */
-    int pointer; /* +0xc */
 };
 
 struct tagGLcontext {
@@ -1326,49 +986,6 @@ struct tagGLcontext {
     unsigned char VU1Package[10000]; /* +0x6ca0 */
 };
 
-struct GEO_tdstEdge_ {
-    short xPoints[2]; /* +0x0 */
-    MTH3D_tdstVector_ st_VectorPoints[2]; /* +0x4 */
-};
-
-struct tagstVIFCode {
-    unsigned short IMMEDIATE; /* +0x0 */
-    unsigned char NUM; /* +0x2 */
-    unsigned char CMD; /* +0x3 */
-};
-
-struct GEO_tdstGeometricObject_ {
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
-    MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
-    int d_dfVertexTransparency; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
-    GEO_tdstEdge_* d_stListOfEdges; /* +0x14 */
-    GEO_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    unsigned int ulType; /* +0x1c */
-    short xNbPoints; /* +0x20 */
-    short xNbElements; /* +0x22 */
-    short xNbEdges; /* +0x24 */
-    short xNbParallelBoxes; /* +0x26 */
-    float xBoudingSphereRadius; /* +0x28 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x2c..0x2f */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x30 */
-    GEO_tdstDoubledIndex_* d_stListOfEdgesDI; /* +0x40 */
-    short xNbEdgesDI; /* +0x44 */
-    short xNbOctreeEdges; /* +0x46 */
-    int bUsedForShadowDrawing; /* +0x48 */
-    int bUsedForShadowCreating; /* +0x4c */
-    int pSDC_Data; /* +0x50 */
-    unsigned int bIsStatic; /* +0x54 */
-    unsigned int glDisplayList; /* +0x58 */
-    unsigned char bVTForSinus; /* +0x5c */
-};
-
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
-};
-
 unsigned int GLI_g_NbOfIndexedSprites;
 unsigned int g_ucImposeWhiteForTexts;
 int PS2_gs_glBeginPending2;
@@ -1393,15 +1010,6 @@ float GLI_g_NegVect[4];
 MAT_tdstTransformation_* GLI_BIG_GLOBALS_gs_st_CurrentMatrix;
 MAT_tdstTransformation_ GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix;
 unsigned int GLI_g_CurrentStage;
-
-struct J_ParticleSprite_ {
-    float Pos[4]; /* +0x0 */
-    float Color[4]; /* +0x10 */
-    float FaceNormal[4]; /* +0x20 */
-    unsigned int Flags; /* +0x30 */
-    unsigned int bFirst; /* +0x34 */
-    unsigned int Pad[2]; /* +0x38 */
-};
 
 extern unsigned int g_UseFullMatrix;
 extern int GLI_g_p_stCurrentCam;
@@ -1442,288 +1050,6 @@ inline void J_vAcquireSpriteVectors(GLI_tdstMaterial_* pMat, float sx, float sy)
     GLI_g_stYVect.xX = TempMatrix.stTransformMatrix.stCol_1.xX * sy;
     GLI_g_stYVect.xY = TempMatrix.stTransformMatrix.stCol_1.xY * sy;
     GLI_g_stYVect.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * sy;
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 160–334 */
-/* addr: 0x002bc760  size: 1048 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 160
- *   +0x0028 -> line 164
- *   +0x002c -> line 170
- *   +0x0034 -> line 174
- *   +0x0040 -> line 175
- *   +0x0044 -> line 178
- *   +0x004c -> line 174
- *   +0x0050 -> line 178
- *   +0x006c -> line 179
- *   +0x0090 -> line 182
- *   +0x0104 -> line 184
- *   +0x0108 -> line 182
- *   +0x015c -> line 184
- *   +0x0164 -> line 186
- *   +0x016c -> line 188
- *   +0x0178 -> line 189
- *   +0x0180 -> line 196
- *   +0x0184 -> line 193
- *   +0x0188 -> line 194
- *   +0x018c -> line 196
- *   +0x0198 -> line 199
- *   +0x019c -> line 198
- *   +0x01a0 -> line 199
- *   +0x01a4 -> line 200
- *   +0x01a8 -> line 198
- *   +0x01b0 -> line 200
- *   +0x01bc -> line 202
- *   +0x01c4 -> line 205
- *   +0x01c8 -> line 206
- *   +0x01cc -> line 205
- *   +0x01dc -> line 206
- *   +0x01e8 -> line 250
- *   +0x01ec -> line 243
- *   +0x01f0 -> line 250
- *   +0x01f4 -> line 261
- *   +0x01f8 -> line 255
- *   +0x01fc -> line 261
- *   +0x0200 -> line 255
- *   +0x0204 -> line 261
- *   +0x0208 -> line 247
- *   +0x020c -> line 242
- *   +0x0210 -> line 247
- *   +0x0214 -> line 242
- *   +0x021c -> line 261
- *   +0x0220 -> line 242
- *   +0x0224 -> line 261
- *   +0x0228 -> line 243
- *   +0x022c -> line 261
- *   +0x0230 -> line 243
- *   +0x0234 -> line 261
- *   +0x0238 -> line 243
- *   +0x023c -> line 261
- *   +0x0240 -> line 248
- *   +0x0244 -> line 243
- *   +0x0248 -> line 248
- *   +0x024c -> line 244
- *   +0x0254 -> line 261
- *   +0x0258 -> line 245
- *   +0x025c -> line 261
- *   +0x0260 -> line 244
- *   +0x0268 -> line 245
- *   +0x026c -> line 249
- *   +0x0270 -> line 245
- *   +0x0274 -> line 249
- *   +0x0278 -> line 245
- *   +0x027c -> line 252
- *   +0x0284 -> line 253
- *   +0x028c -> line 254
- *   +0x0294 -> line 247
- *   +0x029c -> line 248
- *   +0x02a4 -> line 249
- *   +0x02ac -> line 252
- *   +0x02b4 -> line 253
- *   +0x02bc -> line 254
- *   +0x02c4 -> line 262
- *   +0x02c8 -> line 263
- *   +0x02cc -> line 264
- *   +0x02d0 -> line 265
- *   +0x02d4 -> line 266
- *   +0x02d8 -> line 267
- *   +0x02dc -> line 269
- *   +0x02e0 -> line 270
- *   +0x02e4 -> line 272
- *   +0x02e8 -> line 273
- *   +0x02ec -> line 280
- *   +0x02fc -> line 283
- *   +0x0300 -> line 282
- *   +0x0304 -> line 283
- *   +0x0310 -> line 285
- *   +0x0314 -> line 286
- *   +0x0318 -> line 287
- *   +0x031c -> line 290
- *   +0x0320 -> line 291
- *   +0x0324 -> line 292
- *   +0x0328 -> line 293
- *   +0x032c -> line 294
- *   +0x0330 -> line 295
- *   +0x0334 -> line 298
- *   +0x0338 -> line 299
- *   +0x033c -> line 302
- *   +0x0340 -> line 303
- *   +0x0344 -> line 304
- *   +0x0348 -> line 305
- *   +0x034c -> line 308
- *   +0x0350 -> line 309
- *   +0x0354 -> line 310
- *   +0x0358 -> line 311
- *   +0x035c -> line 312
- *   +0x0360 -> line 313
- *   +0x0364 -> line 316
- *   +0x0368 -> line 317
- *   +0x036c -> line 318
- *   +0x0370 -> line 319
- *   +0x0374 -> line 320
- *   +0x0378 -> line 321
- *   +0x037c -> line 325
- *   +0x0380 -> line 326
- *   +0x0384 -> line 327
- *   +0x0388 -> line 328
- *   +0x038c -> line 329
- *   +0x0390 -> line 330
- *   +0x03a0 -> line 332
- *   +0x03b8 -> line 333
- *   +0x03bc -> line 332
- *   +0x03c4 -> line 333
- *   +0x03c8 -> line 332
- *   +0x03ec -> line 333
- *   +0x03f4 -> line 334
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-void J_DrawSpriteGenList(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pParticleList, unsigned int NbSprites)
-{
-    unsigned int i;
-    float sx;
-    float sy;
-    J_ParticleSprite_* p;
-    unsigned int NbSpritesReal;
-    float MulColor[4];
-    float AddColor[4];
-    float (*pUV)[4];
-    float (*pColor)[4];
-    float (*pV)[4];
-    float Uv1[4];
-    float Uv2[4];
-    float Uv3[4];
-    float Uv4[4];
-
-    NbSpritesReal = 0;
-    if (NbSprites == 0)
-        return;
-
-    sx = 10.0f * pMat->stAmbient.xR;
-    sy = 10.0f * pMat->stAmbient.xG;
-    if (sx <= 0.0f)
-        sx = 0.01f;
-    if (sy <= 0.0f)
-        sy = 0.01f;
-
-    J_vAcquireSpriteVectors(pMat, sx, sy);
-
-    NbSprites = (NbSprites < VAC_g_NbSpritesLefts) ? NbSprites : VAC_g_NbSpritesLefts;
-    if (NbSprites == 0)
-    {
-        VAC_UnAcquireAndDraw(GLI_g_hVAContainer, 0);
-        return;
-    }
-
-    pUV = (float (*)[4])VAC_g_CurrentpT;
-    pColor = (float (*)[4])VAC_g_CurrentpC;
-    pV = (float (*)[4])VAC_g_CurrentpV;
-
-    if (pMat->a_stMultiMaterial[0].ulTextureProperties & 0x20)
-    {
-        MulColor[0] = MulColor[1] = MulColor[2] = 0.0f;
-        MulColor[3] = 1.0f;
-        AddColor[0] = AddColor[1] = AddColor[2] = 0.5f;
-        AddColor[3] = 0.0f;
-    }
-    else
-    {
-        MulColor[0] = MulColor[1] = MulColor[2] = MulColor[3] = 1.0f;
-        AddColor[0] = AddColor[1] = AddColor[2] = AddColor[3] = 0.0f;
-    }
-
-    Uv1[0] = 0.0f; Uv1[1] = 0.0f; Uv1[2] = 0.0f; Uv1[3] = 0.0f;
-    Uv2[0] = 1.0f; Uv2[1] = 0.0f; Uv2[2] = 0.0f; Uv2[3] = 0.0f;
-    Uv3[0] = 1.0f; Uv3[1] = 1.0f; Uv3[2] = 0.0f; Uv3[3] = 0.0f;
-    Uv4[0] = 0.0f; Uv4[1] = 1.0f; Uv4[2] = 0.0f; Uv4[3] = 0.0f;
-
-    GLI_g_stXVecta[0] = GLI_g_stXVect.xX;
-    GLI_g_stXVecta[1] = GLI_g_stXVect.xY;
-    GLI_g_stXVecta[2] = GLI_g_stXVect.xZ;
-    GLI_g_stXVecta[3] = 0.0f;
-
-    GLI_g_stYVecta[0] = GLI_g_stYVect.xX;
-    GLI_g_stYVecta[1] = GLI_g_stYVect.xY;
-    GLI_g_stYVecta[2] = GLI_g_stYVect.xZ;
-    GLI_g_stYVecta[3] = 0.0f;
-
-    {
-    float* pXV = GLI_g_stXVecta;
-    float* pYV = GLI_g_stYVecta;
-    float* pUv1 = Uv1;
-    float* pUv2 = Uv2;
-    float* pUv3 = Uv3;
-    float* pUv4 = Uv4;
-    float* pMul = MulColor;
-    float* pAdd = AddColor;
-    asm {
-        lqc2 vf4, 0x0(pXV)
-        lqc2 vf5, 0x0(pYV)
-        lqc2 vf17, 0x0(pUv1)
-        lqc2 vf18, 0x0(pUv2)
-        lqc2 vf19, 0x0(pUv3)
-        lqc2 vf20, 0x0(pUv4)
-
-        vsub.xyzw vf15, vf4, vf5
-        vadd.xyzw vf16, vf4, vf5
-
-        lqc2 vf21, 0x0(pMul)
-        lqc2 vf22, 0x0(pAdd)
-    }
-    }
-
-    for (i = 0; i < NbSprites; i++)
-    {
-        p = &pParticleList[i];
-        if (p->Flags != 2)
-        {
-            float* pCol = p->Color;
-            asm {
-                lqc2 vf1, 0x0(pCol)
-                lqc2 vf2, 0x0(p)
-
-                sqc2 vf17, 0x0(pUV)
-                sqc2 vf18, 0x10(pUV)
-                sqc2 vf19, 0x20(pUV)
-                sqc2 vf17, 0x30(pUV)
-                sqc2 vf19, 0x40(pUV)
-                sqc2 vf20, 0x50(pUV)
-
-                vmul.xyzw vf10, vf1, vf21
-                vadd.xyzw vf10, vf10, vf22
-
-                vsub.xyzw vf6, vf2, vf16
-                vadd.xyzw vf7, vf2, vf15
-                vadd.xyzw vf8, vf2, vf16
-                vsub.xyzw vf9, vf2, vf15
-
-                sqc2 vf10, 0x0(pColor)
-                sqc2 vf10, 0x10(pColor)
-                sqc2 vf10, 0x20(pColor)
-                sqc2 vf10, 0x30(pColor)
-                sqc2 vf10, 0x40(pColor)
-                sqc2 vf10, 0x50(pColor)
-
-                sqc2 vf6, 0x0(pV)
-                sqc2 vf7, 0x10(pV)
-                sqc2 vf8, 0x20(pV)
-                sqc2 vf6, 0x30(pV)
-                sqc2 vf8, 0x40(pV)
-                sqc2 vf9, 0x50(pV)
-            }
-            NbSpritesReal++;
-            pColor += 6;
-            pUV += 6;
-            pV += 6;
-        }
-    }
-
-    VAC_g_NbSpritesLefts -= NbSpritesReal;
-    VAC_g_CurrentNbSprites += NbSpritesReal;
-    VAC_g_CurrentpV += NbSpritesReal * 96;
-    VAC_g_CurrentpC += NbSpritesReal * 96;
-    VAC_g_CurrentpT += NbSpritesReal * 96;
-    VAC_UnAcquireAndDraw(GLI_g_hVAContainer, 0);
 }
 
 void PS2glColor4f(float red, float green, float blue, float alpha);
@@ -1772,57 +1098,6 @@ inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float
      updated through byte accesses;
    - the draw mask is saved, forced to -0x409 and restored at the end. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 1855–1937 */
-/* addr: 0x002bcb80  size: 700 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1855
- *   +0x0024 -> line 1869
- *   +0x0068 -> line 1871
- *   +0x006c -> line 1874
- *   +0x0070 -> line 1871
- *   +0x0074 -> line 1879
- *   +0x007c -> line 1888
- *   +0x00c8 -> line 1902
- *   +0x00cc -> line 1897
- *   +0x00d0 -> line 1898
- *   +0x00d4 -> line 1892
- *   +0x00d8 -> line 1888
- *   +0x00dc -> line 1892
- *   +0x00e0 -> line 1888
- *   +0x00e4 -> line 1899
- *   +0x00e8 -> line 1894
- *   +0x00ec -> line 1902
- *   +0x00f0 -> line 1900
- *   +0x00f4 -> line 1899
- *   +0x00f8 -> line 1902
- *   +0x0100 -> line 1904
- *   +0x010c -> line 1905
- *   +0x0114 -> line 1908
- *   +0x0120 -> line 1909
- *   +0x0134 -> line 1908
- *   +0x0138 -> line 1909
- *   +0x0168 -> line 1908
- *   +0x016c -> line 1909
- *   +0x0170 -> line 1908
- *   +0x0174 -> line 1909
- *   +0x01ec -> line 1911
- *   +0x01f0 -> line 1909
- *   +0x0214 -> line 1911
- *   +0x021c -> line 1913
- *   +0x0238 -> line 1917
- *   +0x0244 -> line 1918
- *   +0x0254 -> line 1920
- *   +0x0260 -> line 1921
- *   +0x0270 -> line 1923
- *   +0x027c -> line 1924
- *   +0x028c -> line 1926
- *   +0x0294 -> line 1928
- *   +0x0298 -> line 1929
- *   +0x029c -> line 1930
- *   +0x02a0 -> line 1937
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float (*coordinates)[3], float (*uvs)[2], void* pVisualMaterial)
 {
     unsigned char zTst;
@@ -1884,33 +1159,11 @@ void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float
     g_bOneShotAnim = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 1562–1562 */
-/* addr: 0x002bce40  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1562
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vEnd2DSpritesWithUVs(void)
 {
     GLI_vEndNewSprite();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 684–699 */
-/* addr: 0x002bce50  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 684
- *   +0x0008 -> line 689
- *   +0x0010 -> line 691
- *   +0x001c -> line 693
- *   +0x0034 -> line 694
- *   +0x003c -> line 695
- *   +0x0040 -> line 696
- *   +0x0044 -> line 697
- *   +0x0048 -> line 699
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GLI_vEndWorldSprites(void)
 {
 
@@ -1950,89 +1203,6 @@ void GLI_vEndWorldSprites(void)
      +0x23c of DrawAllIndexedSprites (its fZero match is fragile), so the
      plain read is kept until that function is re-matched. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 184–272 */
-/* addr: 0x002bceb0  size: 872 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 184
- *   +0x0034 -> line 195
- *   +0x005c -> line 197
- *   +0x0064 -> line 206
- *   +0x0078 -> line 208
- *   +0x007c -> line 215
- *   +0x0080 -> line 216
- *   +0x0084 -> line 217
- *   +0x0088 -> line 218
- *   +0x008c -> line 219
- *   +0x0090 -> line 220
- *   +0x0094 -> line 208
- *   +0x0098 -> line 222
- *   +0x009c -> line 208
- *   +0x00a4 -> line 211
- *   +0x00a8 -> line 222
- *   +0x00ac -> line 215
- *   +0x00b0 -> line 211
- *   +0x00b4 -> line 222
- *   +0x00b8 -> line 216
- *   +0x00bc -> line 217
- *   +0x00c0 -> line 218
- *   +0x00c4 -> line 219
- *   +0x00c8 -> line 222
- *   +0x00d0 -> line 233
- *   +0x0138 -> line 236
- *   +0x0144 -> line 237
- *   +0x0150 -> line 243
- *   +0x0154 -> line 247
- *   +0x0158 -> line 243
- *   +0x015c -> line 247
- *   +0x0168 -> line 243
- *   +0x0178 -> line 247
- *   +0x017c -> line 243
- *   +0x0184 -> line 244
- *   +0x018c -> line 247
- *   +0x0190 -> line 244
- *   +0x01ac -> line 245
- *   +0x01b4 -> line 247
- *   +0x01b8 -> line 245
- *   +0x01d4 -> line 247
- *   +0x0218 -> line 267
- *   +0x021c -> line 247
- *   +0x0220 -> line 251
- *   +0x0224 -> line 247
- *   +0x0228 -> line 267
- *   +0x022c -> line 251
- *   +0x0230 -> line 247
- *   +0x0238 -> line 255
- *   +0x023c -> line 247
- *   +0x0240 -> line 252
- *   +0x0244 -> line 251
- *   +0x024c -> line 263
- *   +0x0250 -> line 252
- *   +0x0254 -> line 263
- *   +0x0258 -> line 252
- *   +0x0260 -> line 264
- *   +0x0264 -> line 253
- *   +0x0268 -> line 256
- *   +0x026c -> line 264
- *   +0x0270 -> line 253
- *   +0x027c -> line 265
- *   +0x0284 -> line 255
- *   +0x0288 -> line 259
- *   +0x028c -> line 255
- *   +0x0290 -> line 259
- *   +0x0294 -> line 256
- *   +0x0298 -> line 260
- *   +0x029c -> line 257
- *   +0x02a0 -> line 256
- *   +0x02a4 -> line 260
- *   +0x02a8 -> line 257
- *   +0x02ac -> line 261
- *   +0x02b0 -> line 257
- *   +0x02b4 -> line 261
- *   +0x02b8 -> line 267
- *   +0x0338 -> line 272
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 /* MatSp.h inline MAT_fn_vApplyOnVertex: the VU0 macro-mode instructions
    have no C form; the .set noreorder wrapper pins retail's schedule. */
 inline void MAT_fn_vApplyOnVertex_(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
@@ -2166,50 +1336,6 @@ extern void GLI_vClearSendMatStates(void);
    - each indexed sprite is drawn as two triangles sharing the 0-2 diagonal,
      with the quad's (0,0) (1,0) (1,1) (0,1) texture coordinates. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_drawSprites.c lines 106–176 */
-/* addr: 0x002bd220  size: 668 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 106
- *   +0x0014 -> line 130
- *   +0x0020 -> line 136
- *   +0x0028 -> line 137
- *   +0x0034 -> line 138
- *   +0x0040 -> line 139
- *   +0x0054 -> line 138
- *   +0x0058 -> line 139
- *   +0x0088 -> line 138
- *   +0x008c -> line 139
- *   +0x0090 -> line 138
- *   +0x0094 -> line 139
- *   +0x010c -> line 140
- *   +0x0110 -> line 139
- *   +0x0134 -> line 144
- *   +0x013c -> line 146
- *   +0x0148 -> line 150
- *   +0x0150 -> line 151
- *   +0x015c -> line 152
- *   +0x0164 -> line 155
- *   +0x0178 -> line 157
- *   +0x0180 -> line 158
- *   +0x019c -> line 159
- *   +0x01a8 -> line 160
- *   +0x01b8 -> line 161
- *   +0x01cc -> line 162
- *   +0x01dc -> line 163
- *   +0x01ec -> line 164
- *   +0x01fc -> line 166
- *   +0x0208 -> line 167
- *   +0x0218 -> line 168
- *   +0x0228 -> line 169
- *   +0x0238 -> line 170
- *   +0x024c -> line 171
- *   +0x025c -> line 172
- *   +0x0268 -> line 173
- *   +0x0280 -> line 174
- *   +0x0284 -> line 176
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DrawAllIndexedSprites(void)
 {
     unsigned char zTst;

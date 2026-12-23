@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\fmn\filemng.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/FIL.h"
@@ -12,15 +10,8 @@ extern void GLI_PrintDebugString(void);
 extern int sceCdDiskReady(int);
 extern void FMN_SCE_ConvertPathDos2Unix(char*);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct anon_0 anon_0;
 typedef struct stSCEFile stSCEFile;
 typedef struct anon_1 anon_1;
-
-struct anon_0 {
-    int BaseNameStart; /* +0x0 */
-    int Path; /* +0x4 */
-};
 
 struct stSCEFile {
     int pcBuffer; /* +0x0 */
@@ -73,11 +64,4 @@ char* FMN_SCE_AddBaseDirectory(char* buffer)
     static char s_szFileName[256];
     strcpy(s_szFileName, buffer);
     return s_szFileName;
-}
-
-void FIL_fn_vFirstInit(void)
-{
-    if (g_ucFILModuleId == 255)
-        g_ucFILModuleId = Erm_fn_ucInitErrMsg(g_ucFILModuleId);
-    g_stInternalGeneral.ucDisplayInformation = 255;
 }

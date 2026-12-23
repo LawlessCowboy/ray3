@@ -1,23 +1,13 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ipt\ipt_kwan.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 #include "r3/IPT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct ISI_tdstColor_ ISI_tdstColor_;
 typedef struct stDevice stDevice;
 typedef struct anon_0 anon_0;
 typedef struct IPT_tdstDevice_ IPT_tdstDevice_;
 typedef struct IPT_tdstInput_ IPT_tdstInput_;
-
-struct ISI_tdstColor_ {
-    short xRed; /* +0x0 */
-    short xGreen; /* +0x2 */
-    short xBlue; /* +0x4 */
-    short xAlpha; /* +0x6 */
-};
 
 struct stDevice {
     unsigned short m_uwType; /* +0x0 */
@@ -81,7 +71,16 @@ struct IPT_tdstInput_ {
 };
 
 ISI_tdstColor_ IPO_g_tdstBlack;
-float IPT_g_fNormCorrectionTable[46];
+float IPT_g_fNormCorrectionTable[46] = {
+    1.000000f, 1.000247f, 1.000987f, 1.002220f, 1.003943f, 1.006154f,
+    1.008850f, 1.012026f, 1.015680f, 1.019804f, 1.024394f, 1.029443f,
+    1.034945f, 1.040892f, 1.047277f, 1.054093f, 1.061329f, 1.068979f,
+    1.077033f, 1.085482f, 1.094318f, 1.103530f, 1.113109f, 1.123047f,
+    1.133333f, 1.143959f, 1.154914f, 1.166190f, 1.177778f, 1.189667f,
+    1.201850f, 1.214318f, 1.227061f, 1.240072f, 1.253341f, 1.266862f,
+    1.280625f, 1.294623f, 1.308849f, 1.323296f, 1.337955f, 1.352821f,
+    1.367886f, 1.383144f, 1.398588f, 1.414214f,
+};
 unsigned int IPT_g_ulSequenceAnalyseNumber;
 int IPT_g_hNextParameter;
 int g_h_ActualEntryInput;
@@ -720,7 +719,7 @@ unsigned char IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdstKeyWordElement_
         {
             ulMask = IPT_g_ulPadAndJoyButtonFlag[swKeyWord - 28];
             /* See IPT_fn_bIsKeyWordValid_PadJustReleased. Not original source, needs cleaning up. */
-            ucReturn = ((unsigned char)((ulMask & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == ulMask) &&
+            ucReturn = ((unsigned char)((ulMask & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == ulMask) &&
                         !((unsigned char)((ulMask & INO_fn_ulJoyPreviousButtons(hPad)) == ulMask))) ? 1 : 0;
         }
     }
@@ -746,7 +745,7 @@ unsigned char IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdstKeyWordElement
         {
             ulMask = IPT_g_ulPadAndJoyButtonFlag[swKeyWord - 28];
             /* See IPT_fn_bIsKeyWordValid_PadJustReleased. Not original source, needs cleaning up. */
-            ucReturn = (!((unsigned char)((ulMask & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == ulMask)) &&
+            ucReturn = (!((unsigned char)((ulMask & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == ulMask)) &&
                         (unsigned char)((ulMask & INO_fn_ulJoyPreviousButtons(hPad)) == ulMask)) ? 1 : 0;
         }
     }

@@ -2,6 +2,9 @@
 # locally as SLKA_250.78 when running the extractor or Splat.
 /SLKA_250.78
 /SLKA_250.78.ld
+# USA and European ELFs (or links to them) for match.py --target usa|eu.
+/SLUS_206.01
+/SLES_512.22
 /asm/
 /build/
 

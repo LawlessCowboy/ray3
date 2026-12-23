@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMMTH.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/DNM.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stMACDPID stMACDPID;
 typedef struct DNM_stDynamics DNM_stDynamics;
 typedef struct DNM_stDynamicsComplexBlock DNM_stDynamicsComplexBlock;
@@ -61,6 +58,47 @@ void DNM_p_stReportDefaultInit(DNM_stReport* p_stReport);
 void DNM_fn_vDynamicsInitDefault(DNM_stDynamics* p_stDynamic);
 MTH3D_tdstVector_* MTH_p_stRotationMulVector(MTH_stRotation* _p_stRotation, MTH3D_tdstVector_* _p_stSource, MTH3D_tdstVector_* _p_stResult);
 MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_stResult, MTH3D_tdstVector_* _p_stSrcUnitVector, MTH3D_tdstVector_* _p_stImaUnitVector);
+
+#define MTH_DOT3_TO(_result, _ax, _bx, _ay, _by, _az, _bz) \
+    asm { mula.s _ax, _bx }                                 \
+    asm { madda.s _ay, _by }                                \
+    asm { madd.s _result, _az, _bz }
+
+void MTH_fn_vVectorPlaneProjection(MTH3D_tdstVector_* _p_stResult, MTH3D_tdstVector_* _p_stSource, MTH3D_tdstVector_* _p_stPlaneNorm, MTH3D_tdstVector_* _p_stProjDirection)
+{
+    float xDotProduct;
+    float xAlpha;
+    MTH3D_tdstVector_* p_stTmp;
+    MTH3D_tdstVector_ a_stVector[1];
+
+    p_stTmp = a_stVector;
+    if (_p_stProjDirection != _p_stPlaneNorm)
+    {
+        float xAX, xBX, xAY, xBY, xAZ, xBZ;
+        xBX = _p_stPlaneNorm->xX; xAX = _p_stProjDirection->xX; xBY = _p_stPlaneNorm->xY; xAY = _p_stProjDirection->xY; xBZ = _p_stPlaneNorm->xZ; xAZ = _p_stProjDirection->xZ; MTH_DOT3_TO(xDotProduct, xAX, xBX, xAY, xBY, xAZ, xBZ)
+    }
+    else
+        xDotProduct = 1.0f;
+
+    if (xDotProduct != 0.0f)
+    {
+        {
+            float xAX, xBX, xAY, xBY, xAZ, xBZ;
+            float xDot;
+            xBX = _p_stPlaneNorm->xX; xAX = _p_stSource->xX; xBY = _p_stPlaneNorm->xY; xAY = _p_stSource->xY; xBZ = _p_stPlaneNorm->xZ; xAZ = _p_stSource->xZ; MTH_DOT3_TO(xDot, xAX, xBX, xAY, xBY, xAZ, xBZ) xAlpha = -xDot;
+        }
+        xAlpha /= xDotProduct;
+
+        *(int*)&p_stTmp->xX = *(int*)&_p_stProjDirection->xX; *(int*)&p_stTmp->xY = *(int*)&_p_stProjDirection->xY; *(int*)&p_stTmp->xZ = *(int*)&_p_stProjDirection->xZ;
+        p_stTmp->xX = xAlpha * p_stTmp->xX; p_stTmp->xY = xAlpha * p_stTmp->xY; p_stTmp->xZ = xAlpha * p_stTmp->xZ;
+
+        if (_p_stResult != _p_stSource)
+        {
+            *(int*)&_p_stResult->xX = *(int*)&_p_stSource->xX; *(int*)&_p_stResult->xY = *(int*)&_p_stSource->xY; *(int*)&_p_stResult->xZ = *(int*)&_p_stSource->xZ;
+        }
+        _p_stResult->xX = _p_stResult->xX + p_stTmp->xX; _p_stResult->xY = _p_stResult->xY + p_stTmp->xY; _p_stResult->xZ = _p_stResult->xZ + p_stTmp->xZ;
+    }
+}
 
 /* PS2 MTH scalar helpers: abs.s, sqrt.s and the R5900 accumulator ops have
    no C form under the baseline. */
@@ -125,35 +163,6 @@ float acosf(float x);
 float cosf(float x);
 float sinf(float x);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMMTH.c lines 74–151 */
-/* addr: 0x00302900  size: 576 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 74
- *   +0x000c -> line 91
- *   +0x0018 -> line 89
- *   +0x001c -> line 91
- *   +0x0064 -> line 92
- *   +0x0068 -> line 91
- *   +0x006c -> line 92
- *   +0x00c0 -> line 117
- *   +0x0120 -> line 124
- *   +0x012c -> line 125
- *   +0x0134 -> line 128
- *   +0x013c -> line 130
- *   +0x0144 -> line 133
- *   +0x01a4 -> line 135
- *   +0x01c8 -> line 136
- *   +0x01e4 -> line 138
- *   +0x01ec -> line 139
- *   +0x01f4 -> line 140
- *   +0x020c -> line 142
- *   +0x0218 -> line 143
- *   +0x0220 -> line 146
- *   +0x022c -> line 150
- *   +0x0230 -> line 151
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma push
 #pragma optimization_level 4
 MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_stResult, MTH3D_tdstVector_* _p_stSrcUnitVector, MTH3D_tdstVector_* _p_stImaUnitVector)
@@ -215,37 +224,6 @@ MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_s
 }
 #pragma pop
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMMTH.c lines 164–201 */
-/* addr: 0x00302680  size: 636 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 164
- *   +0x0024 -> line 181
- *   +0x0028 -> line 182
- *   +0x0030 -> line 183
- *   +0x003c -> line 184
- *   +0x0040 -> line 186
- *   +0x0118 -> line 187
- *   +0x0144 -> line 189
- *   +0x0170 -> line 191
- *   +0x0178 -> line 190
- *   +0x017c -> line 189
- *   +0x0184 -> line 190
- *   +0x018c -> line 191
- *   +0x0190 -> line 190
- *   +0x0198 -> line 191
- *   +0x019c -> line 190
- *   +0x01a0 -> line 191
- *   +0x01b8 -> line 193
- *   +0x01c0 -> line 194
- *   +0x01d8 -> line 195
- *   +0x01dc -> line 200
- *   +0x01e0 -> line 195
- *   +0x0200 -> line 197
- *   +0x0230 -> line 198
- *   +0x0260 -> line 201
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 MTH3D_tdstVector_* MTH_p_stRotationMulVector(MTH_stRotation* _p_stRotation, MTH3D_tdstVector_* _p_stSource, MTH3D_tdstVector_* _p_stResult)
 {
     MTH3D_tdstVector_ VectTmp;
@@ -277,96 +255,4 @@ MTH3D_tdstVector_* MTH_p_stRotationMulVector(MTH_stRotation* _p_stRotation, MTH3
     _p_stResult->xX = _p_stResult->xX + VectTmp.xX; _p_stResult->xY = _p_stResult->xY + VectTmp.xY; _p_stResult->xZ = _p_stResult->xZ + VectTmp.xZ;
 
     return _p_stResult;
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMMTH.c lines 224–299 */
-/* addr: 0x00302520  size: 340 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 224
- *   +0x0004 -> line 242
- *   +0x0008 -> line 224
- *   +0x000c -> line 242
- *   +0x0010 -> line 224
- *   +0x001c -> line 242
- *   +0x0020 -> line 224
- *   +0x0024 -> line 242
- *   +0x0030 -> line 245
- *   +0x0034 -> line 246
- *   +0x0040 -> line 255
- *   +0x0044 -> line 246
- *   +0x004c -> line 247
- *   +0x0050 -> line 255
- *   +0x0060 -> line 257
- *   +0x0064 -> line 258
- *   +0x006c -> line 266
- *   +0x009c -> line 267
- *   +0x00c4 -> line 268
- *   +0x00d0 -> line 275
- *   +0x00d4 -> line 276
- *   +0x00dc -> line 277
- *   +0x00e0 -> line 281
- *   +0x00e4 -> line 284
- *   +0x00e8 -> line 281
- *   +0x00f4 -> line 284
- *   +0x00f8 -> line 287
- *   +0x010c -> line 289
- *   +0x0110 -> line 293
- *   +0x0128 -> line 295
- *   +0x012c -> line 298
- *   +0x013c -> line 299
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-void DNM_fn_vDynamicsInitDefault(DNM_stDynamics* p_stDynamic)
-{
-    DNM_stReport* p_stReport;
-    unsigned int ulEndFlags;
-
-    p_stReport = NULL;
-    memset(&g_stReport, 0, 0x274);
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = 0;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= 0x0004400Fu;
-    ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags;
-
-    if ((ulEndFlags & 0x4000) ? 1 : 0)
-    {
-        p_stReport = p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport;
-        DNM_p_stReportDefaultInit(p_stReport);
-    }
-
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
-    {
-        memset(p_stDynamic, 0, sizeof(DNM_stDynamics));
-    }
-    else if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
-    {
-        memset(p_stDynamic, 0, sizeof(DNM_stDynamics) - sizeof(DNM_stDynamicsComplexBlock));
-    }
-    else
-    {
-        memset(p_stDynamic, 0, sizeof(DNM_stDynamicsBaseBlock));
-    }
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
-
-    if (p_stReport != NULL)
-    {
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport = p_stReport;
-    }
-
-    ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags | 0x80;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
-    p_stDynamic->m_tdstDynamicsBaseBlock.m_ucNbFrame = 1;
-
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
-    {
-        p_stDynamic->m_tdstDynamicsAdvancedBlock.m_xStreamFactor = 1.0f;
-    }
-
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
-    {
-        p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
-    }
-
-    memset(&g_stReport, 0, 0x274);
 }

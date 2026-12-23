@@ -1,11 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\TexArray.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/GLI.h"
-
-/* Recovered aggregate layouts from MWCC debug type records. */
 
 int gs_lNumberOfTextureToCreate;
 unsigned int GLI_g_ulNumberOfLoadedTexture;
@@ -19,6 +15,23 @@ void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);
 void GLI_vUnCompressExistantTexture(void);
 int GLI_lGetBigestSizeOfTexture(void);
 void GLI_fn_vUnallocAllTextures(void);
+
+void GLI_fn_vUnallocTextureInChannel(unsigned char _ucChannel)
+{
+    int lTextureCounter;
+    int lTextureOffset;
+
+    lTextureCounter = 0;
+    lTextureOffset = 0;
+    do {
+        if (*(int*)((char*)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset) == _ucChannel) {
+            *(int*)((char*)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset) = 0xC0DE0005;
+            *(int*)((char*)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset) = 0;
+        }
+        lTextureCounter++;
+        lTextureOffset += 4;
+    } while (lTextureCounter < 0x190);
+}
 
 void GLI_fn_vUnallocAllTextures(void)
 {
@@ -72,9 +85,4 @@ void GLI_vUnCompressExistantTexture(void)
         lTextureCounter++;
         lTextureOffset += 4;
     } while (lTextureCounter < 0x190);
-}
-
-void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel)
-{
-    GLI_gsCurrentMemoryChannel = ucCurrentChannel;
 }

@@ -1,8 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\disp.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
 
 static int gs_keepit2;
 static int gs_keepit1;
@@ -63,22 +62,6 @@ void fn_vFeedTexToGl(unsigned char _ucTexNumber, void* _p_vTexture, unsigned int
 void DesinitGlDevice(void);
 void InitGlDevice(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\disp.c lines 92–119 */
-/* addr: 0x00130870  size: 84 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 92
- *   +0x0008 -> line 108
- *   +0x0010 -> line 110
- *   +0x001c -> line 111
- *   +0x0028 -> line 114
- *   +0x0034 -> line 118
- *   +0x0038 -> line 114
- *   +0x003c -> line 118
- *   +0x0048 -> line 119
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
 void InitGlDevice(void)
 {
 
@@ -92,56 +75,6 @@ void InitGlDevice(void)
     PS2glGenTextures(16, s_iTexGlTable);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\disp.c lines 124–196 */
-/* addr: 0x00130630  size: 576 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 124
- *   +0x000c -> line 128
- *   +0x0010 -> line 132
- *   +0x0018 -> line 133
- *   +0x0020 -> line 134
- *   +0x0048 -> line 135
- *   +0x0050 -> line 136
- *   +0x0058 -> line 140
- *   +0x0060 -> line 142
- *   +0x0068 -> line 143
- *   +0x0070 -> line 144
- *   +0x0078 -> line 145
- *   +0x0080 -> line 146
- *   +0x0088 -> line 147
- *   +0x0090 -> line 148
- *   +0x0098 -> line 149
- *   +0x00a0 -> line 150
- *   +0x00b4 -> line 151
- *   +0x00bc -> line 152
- *   +0x00c4 -> line 153
- *   +0x00d0 -> line 155
- *   +0x00d8 -> line 156
- *   +0x00e0 -> line 157
- *   +0x00f8 -> line 158
- *   +0x0104 -> line 159
- *   +0x011c -> line 160
- *   +0x0130 -> line 161
- *   +0x0148 -> line 162
- *   +0x0158 -> line 163
- *   +0x0170 -> line 164
- *   +0x017c -> line 165
- *   +0x0194 -> line 166
- *   +0x01a4 -> line 167
- *   +0x01bc -> line 168
- *   +0x01d0 -> line 169
- *   +0x01d8 -> line 171
- *   +0x01ec -> line 174
- *   +0x01f4 -> line 175
- *   +0x01fc -> line 178
- *   +0x0204 -> line 179
- *   +0x0214 -> line 181
- *   +0x0220 -> line 182
- *   +0x0228 -> line 194
- *   +0x0230 -> line 196
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void DesinitGlDevice(void)
 {
     int i;
@@ -193,8 +126,6 @@ void DesinitGlDevice(void)
     GLI_vRestoreVideoModeAfterVideos();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\disp.c lines 328–378 */
-/* addr: 0x00130350  size: 728 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
  *   +0x0000 -> line 328
  *   +0x004c -> line 331
@@ -266,8 +197,6 @@ void fn_vFeedTexToGl(unsigned char _ucTexNumber, void* _p_vTexture, unsigned int
     PS2glEnd();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\disp.c lines 425–509 */
-/* addr: 0x0012fa10  size: 2364 bytes */
 /* Target MWCC statement boundaries (code offset -> source line):
  *   +0x0000 -> line 425
  *   +0x0004 -> line 433
@@ -421,45 +350,15 @@ inline void fn_vSetImageGlStates(float _fNear, float _fFar)
     PS2glDepthMask(0);
     PS2glMatrixMode(0x1701);
     PS2glLoadIdentity();
+#if R3_VERSION == R3_EU
+    PS2glOrtho(0.0f, 512.0f, 512.0f, 0.0f, _fNear, _fFar);
+#else
     PS2glOrtho(0.0f, 640.0f, 448.0f, 0.0f, _fNear, _fFar);
+#endif
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\disp.c lines 519–579 */
-/* addr: 0x0012f6f0  size: 796 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 519
- *   +0x0004 -> line 523
- *   +0x0008 -> line 519
- *   +0x000c -> line 523
- *   +0x0010 -> line 519
- *   +0x003c -> line 523
- *   +0x0080 -> line 529
- *   +0x0088 -> line 533
- *   +0x0098 -> line 535
- *   +0x009c -> line 536
- *   +0x00a8 -> line 537
- *   +0x00b0 -> line 549
- *   +0x00b4 -> line 548
- *   +0x00bc -> line 550
- *   +0x00c0 -> line 549
- *   +0x00c4 -> line 550
- *   +0x00c8 -> line 549
- *   +0x00cc -> line 550
- *   +0x016c -> line 552
- *   +0x0174 -> line 554
- *   +0x0184 -> line 556
- *   +0x0198 -> line 557
- *   +0x01b4 -> line 561
- *   +0x01fc -> line 566
- *   +0x0210 -> line 569
- *   +0x02d8 -> line 573
- *   +0x02e4 -> line 574
- *   +0x02ec -> line 579
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vDisplayImage(void* _p_ImageBuffer, unsigned int _ulWidth, unsigned int _ulHeight)
 {
     char* p_cTextures;
@@ -469,7 +368,11 @@ void fn_vDisplayImage(void* _p_ImageBuffer, unsigned int _ulWidth, unsigned int 
     int iTexWidth;
     int nbTex;
 
+#if R3_VERSION == R3_EU
+    fImage2ScreenRatioX = 512.0f / (float)_ulWidth;
+#else
     fImage2ScreenRatioX = 640.0f / (float)_ulWidth;
+#endif
     PS2MC_fn_vUpdateStatus();
     if (vagSynchroToWait() < 0)
     {
@@ -483,15 +386,23 @@ void fn_vDisplayImage(void* _p_ImageBuffer, unsigned int _ulWidth, unsigned int 
     FlushCache(0);
     for (i = 0; i < nbTex; i++)
     {
+#if R3_VERSION == R3_EU
+        iTexWidth = ((unsigned int)(_ulWidth - i * 64) > 64) ? 64 : (int)(_ulWidth - i * 64);
+#else
         iTexWidth = (int)(_ulWidth - i * 64);
         if ((unsigned int)(_ulWidth - i * 64) > 64)
         {
             iTexWidth = 64;
         }
+#endif
         fn_vConvertIpuToTex(p_cTextures, (char*)_p_ImageBuffer, 64, (int)_ulHeight, iTexWidth, i * 64);
         fn_vFeedTexToGl((unsigned char)i, p_cTextures, (unsigned int)iTexWidth, (unsigned int)_ulHeight,
                         (int)(fImage2ScreenRatioX * (float)(i * 64)), 0,
+#if R3_VERSION == R3_EU
+                        (int)(fImage2ScreenRatioX * (float)(i * 64 + iTexWidth)), 512);
+#else
                         (int)(fImage2ScreenRatioX * (float)(i * 64 + iTexWidth)), 448);
+#endif
     }
     PS2glDepthMask(1);
     iSync = vagSynchroToWait();
@@ -501,7 +412,11 @@ void fn_vDisplayImage(void* _p_ImageBuffer, unsigned int _ulWidth, unsigned int 
         {
             switchThread();
             GLI_fn_vTimerPS2Counter(&EndFrame);
+#if R3_VERSION == R3_EU
+        } while (((float)(EndFrame - StartFrame) / 5898240.0f) < ((float)iSync + 1.1f));
+#else
         } while (((float)(EndFrame - StartFrame) / 4915200.0f) < ((float)iSync + 1.1f));
+#endif
         PS2glFlush();
         PS2glFinish();
         PS2auxSwapBuffers();

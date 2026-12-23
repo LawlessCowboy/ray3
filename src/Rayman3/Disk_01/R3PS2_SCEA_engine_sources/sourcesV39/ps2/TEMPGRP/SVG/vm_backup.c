@@ -1,8 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SVG\vm_backup.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
 /* This unit was built without optimization. */
 #pragma optimization_level 0
@@ -16,32 +15,11 @@ extern unsigned char fn_bLoadUnknowFileFromSlot();
 extern int SVG_fn_s32ReadFromFile(int, int, char*, void*, unsigned int);
 extern int SVG_fn_s32ReadUnknownFile();
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct tdstSaveBuffer_ tdstSaveBuffer_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
-typedef struct SVG_stMCStatus_ SVG_stMCStatus_;
 typedef struct anon_3 anon_3;
 typedef struct anon_2_local anon_2_local;
-
-struct tdstSaveBuffer_ {
-    int lCurrentPosition; /* +0x0 */
-    int lSize; /* +0x4 */
-    int szFileName; /* +0x8 */
-    int szVmsComment; /* +0xc */
-    int szBootRomComment; /* +0x10 */
-    int szGameName; /* +0x14 */
-    int p_vIconPalette; /* +0x18 */
-    int p_vIconData; /* +0x1c */
-    unsigned short uwNbIcon; /* +0x20 */
-    unsigned short uwIconSpeed; /* +0x22 */
-    int p_vVisualData; /* +0x24 */
-    unsigned short uwVisualType; /* +0x28 */
-    int szFileMode; /* +0x2c */
-    int szSaveBuffer; /* +0x30 */
-    char cFileMode; /* +0x34 */
-};
 
 struct anon_0 {
     unsigned char Resv2; /* +0x0 */
@@ -71,12 +49,6 @@ struct anon_2 {
     unsigned int Reserve2; /* +0x18 */
     unsigned int PdaAplNo; /* +0x1c */
     unsigned char EntryName[32]; /* +0x20 */
-};
-
-struct SVG_stMCStatus_ {
-    int iPort; /* +0x0 */
-    int iSlot; /* +0x4 */
-    int iStatus; /* +0x8 */
 };
 
 struct anon_3 {
@@ -109,7 +81,7 @@ struct anon_2_local {
 extern int SVG_fn_s32GetFileInfo(int, int, char*, anon_2*);
 extern void sceScfGetLocalTimefromRTC(anon_3*);
 
-int VMS_g_a8_lDriveNo[8];
+int VMS_g_a8_lDriveNo[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
 int VMS_lSynchroEnabled;
 int VMS_lInitOk;
 int VMS_lFilenameListSize;

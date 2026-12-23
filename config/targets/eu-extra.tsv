@@ -1,0 +1,18 @@
+# Code and data only the European ELF has (hand-written; tools/target_map.py
+# does not touch this file).  kind: function (default), object (global data)
+# or local (a static).  See usa-extra.tsv for the names.
+# target_address	size	name	source	kind
+002b6250	4528	GLIPS2_lChooseLanguage	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c
+002b7400	704	GLIPS2_vDrawLanguageScreen	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c
+0031a030	132	PS2_fn_lGetConsoleLanguageFlag	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/ps2/ps2Threads.c
+00347ea0	80	FlagsPosition	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	object
+0036d318	4	GLI_g_CurrentLanguageSelectedFromFlags	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	object
+0036d31c	4	GLI_g_lCurrentVersion	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	object
+0036c14c	4	lPadWait$1	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	local
+# Rewritten in the European build (pointer strings): too different to map.
+001376f0	124	MC_CheckStrings	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c
+00137770	68	MC_AddString	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c
+# Product code table of the European SVG_fn_szGetSonyCompliantDirName (mcmngr.c) and its index (sbss, never written).
+003420d0	64	SVG_g_a2_szProductCode	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mcmngr.c	object
+0036d320	4	SVG_g_lProductCodeIndex	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mcmngr.c	object
+002a5b50	176	GLIPS2_vChangeResolutionPAL	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/Init_PS2GL.c

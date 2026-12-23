@@ -1,8 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeeldbin.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/SNDTypes.h"
 
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct CAllocBlock CAllocBlock;
@@ -40,16 +39,6 @@ typedef enum anon_enum_001a827b {
 typedef enum anon_enum_001a8842 {
     E_BUFFER_SIZE = 1024,
 } anon_enum_001a8842;
-
-typedef enum tdeEventType {
-    EPLAYEVENT = 0,
-    ESTOPEVENT = 1,
-    EPITCHEVENT = 2,
-    EVOLUMEEVENT = 3,
-    EEXTRAEVENT = 4,
-    ESTOPALLEVENT = 5,
-    ESTOPANDGO = 6,
-} tdeEventType;
 
 extern "C" void* usnd_malloc(unsigned int ui_Size);
 extern "C" void usnd_free(void* p_Mem);

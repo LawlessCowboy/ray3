@@ -1,6 +1,4 @@
 /* C:\Program Files\Metrowerks\CodeWarrior\PS2 Support\gcc_wrapper.c */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 

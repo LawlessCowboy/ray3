@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\Getset.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -17,39 +15,18 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
-typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
-typedef struct WP_tdstWayPoint_ WP_tdstWayPoint_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstCollSet_ tdstCollSet_;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct tdstLipsSynchroTable_ tdstLipsSynchroTable_;
-typedef struct tdstMSLight_ tdstMSLight_;
-typedef struct tdstMSWay_ tdstMSWay_;
-typedef struct tdstMicro_ tdstMicro_;
-typedef struct tdstObjectsTablesList_ tdstObjectsTablesList_;
 typedef struct tdstParticleGenerator_ tdstParticleGenerator_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-typedef struct tdstSectInfo_ tdstSectInfo_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 typedef union anon_0 anon_0;
 typedef struct tdstGetSetParam_ tdstGetSetParam_;
 typedef union anon_1 anon_1;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
-
-typedef enum tdeFieldTypeId_ {
-    eFieldType_Integer = 0,
-    eFieldType_Float = 1,
-    eFieldType_Vector = 2,
-    eFieldType_Comport = 3,
-    eFieldType_0To255 = 4,
-    eNbFieldType = 5,
-} tdeFieldTypeId_;
 
 /* The debug record for this anonymous value is a union, not a nested
  * structure.  MWCC consequently exposes each alternative directly through
@@ -97,6 +74,11 @@ void fn_vSetFieldTypeVector(void);
 tdeFieldTypeId_ fn_eGetEngineFieldType(tdeFieldId_ eFieldId);
 unsigned char (*fn_p_fn_pGetFieldGetFunctionPtr(tdeFieldId_ eFieldId))(HIE_tdstSuperObject_*, tdstGetSetParam_*);
 void (*fn_p_fn_pGetFieldTypeGetFunctionPtr(tdeFieldTypeId_ eFieldTypeId))(tdstGetSetParam_*);
+
+void fn_vSetFieldTypeComport(void)
+{
+    return;
+}
 
 /* Engine float-to-int conversion: retail converts through $f30 at 164 sites
  * in 77 game functions ("cvt.w.s $f30, x; mfc1 r, $f30"), a register MWCC
@@ -153,12 +135,10 @@ unsigned char fn_ucSetFieldValue(tdeFieldId_ eFieldId, HIE_tdstSuperObject_* hSu
 
 void fn_vGetFieldTypeComport(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void fn_vGetFieldTypeVector(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void fn_vGetFieldTypeFloat(tdstGetSetParam_* p_stGetSetParam)
@@ -205,49 +185,4 @@ unsigned char fn_ucGetFieldValue(tdeFieldId_ eFieldId, HIE_tdstSuperObject_* hSu
         p_fn_vGetFieldTypeFunction(p_stGetSetParam);
 
     return ret;
-}
-
-unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt)
-{
-    switch (eDsgVarTypeId) {
-    case eDsgVarType_Caps: return 4;
-    case eDsgVarType_Graph: return 4;
-    case eDsgVarType_Boolean: return 1;
-    case eDsgVarType__128To127: return 1;
-    case eDsgVarType_0To255: return 1;
-    case eDsgVarType__32768To32767: return 2;
-    case eDsgVarType_0To65535: return 2;
-    case eDsgVarType_Integer: return 4;
-    case eDsgVarType_PositiveInteger: return 4;
-    case eDsgVarType_Float: return 4;
-    case eDsgVarType_WayPoint: return 4;
-    case eDsgVarType_Perso: return 4;
-    case eDsgVarType_Input: return 4;
-    case eDsgVarType_SoundEvent: return 4;
-    case eDsgVarType_Light: return 4;
-    case eDsgVarType_SuperObject: return 4;
-    case eDsgVarType_SOLinks: return 4;
-    case eDsgVarType_Text: return 4;
-    case eDsgVarType_List: return 8;
-    case eDsgVarType_Vector: return 12;
-    case eDsgVarType_Action: return 4;
-    case eDsgVarType_Comport: return 4;
-    case eDsgVarType_GameMaterial: return 4;
-    case eDsgVarType_VisualMaterial: return 4;
-    case eDsgVarType_VectorArray:
-        return (unsigned int)ucNbElt * 12 + 8;
-    case eDsgVarType_IntegerArray:
-    case eDsgVarType_FloatArray:
-    case eDsgVarType_PersoArray:
-    case eDsgVarType_WayPointArray:
-    case eDsgVarType_GraphArray:
-    case eDsgVarType_TextArray:
-    case eDsgVarType_SuperObjectArray:
-    case eDsgVarType_SOLinksArray:
-    case eDsgVarType_SoundEventArray:
-    case eDsgVarType_VisualMatArray:
-        return ((unsigned int)ucNbElt - 1) * 4 + 12;
-    default:
-        return 0;
-    }
 }

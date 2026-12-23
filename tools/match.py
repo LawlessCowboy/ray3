@@ -12,6 +12,7 @@ import bisect
 import argparse
 import contextlib
 import fcntl
+import functools
 import hashlib
 import json
 import os
@@ -54,8 +55,21 @@ INDEX_PATH = BUILD_ROOT / 'source-index.json'
 COMPILEABILITY_PATH = BUILD_ROOT / 'compileability.json'
 LEASES_PATH = BUILD_ROOT / 'source-leases.json'
 MANIFEST_PATH = ROOT / 'config' / 'matches.json'
+KOREAN_MANIFEST_PATH = MANIFEST_PATH
 INSIGHTS_PATH = ROOT / 'docs' / 'matching-insights.md'
 TARGET_PATH = ROOT / 'SLKA_250.78'
+# The Korean ELF (symbols, debug info) is the baseline; the stripped USA and
+# European ELFs are verified through its symbol table moved by the tables
+# tools/target_map.py writes under config/targets/ (see select_target).
+KOREAN_PATH = TARGET_PATH
+TARGET = 'kr'
+TARGETS = {
+    # name: (retail ELF in the repository root, manifest, R3_VERSION value)
+    'kr': ('SLKA_250.78', 'matches.json', None),
+    'usa': ('SLUS_206.01', 'matches-usa.json', 'R3_USA'),
+    'eu': ('SLES_512.22', 'matches-eu.json', 'R3_EU'),
+}
+TARGET_TABLES = ROOT / 'config' / 'targets'
 DEFAULT_WIBO = ROOT / 'wibo-x86_64'
 DEFAULT_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0-011126' / 'mwccps2.exe'
 # Game sources match MWCC 3.0.1 (2002-01-23) better than 3.0 (2001-11-26):
@@ -63,6 +77,10 @@ DEFAULT_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0-011126' / 'mwccps2.exe'
 # PS2GL loses matches under the later builds, so the library stays on 3.0.
 # ``MWCC`` in the environment overrides both (probes, sweeps).
 GAME_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.1-020123' / 'mwccps2.exe'
+# Unmodified 3.0.3-020716 (config/compiler-3.0.3-stock-sources.txt, takes priority over
+# every other list): files whose recorded matches do not need the patched builds below.
+STOCK_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-020716' / 'mwccps2.exe'
+STOCK_SOURCES_PATH = ROOT / 'config' / 'compiler-3.0.3-stock-sources.txt'
 # 3.0.3-020716 with the padloop limit raised from 6 to 7; retail's build was
 # never released. Built by tools/patch_mwcc_303.py.
 LATE_GAME_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b' / 'mwccps2.exe'
@@ -75,6 +93,10 @@ UNFOLD_SOURCES_PATH = ROOT / 'config' / 'compiler-3.0.3-unfold-sources.txt'
 # does (tools/patch_mwcc_303.py). The list takes priority over the unfold list.
 SPUNFOLD_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b-spunfold' / 'mwccps2.exe'
 SPUNFOLD_SOURCES_PATH = ROOT / 'config' / 'compiler-3.0.3-spunfold-sources.txt'
+# pad7b whose back end keeps dead definitions of named variables until after
+# register allocation in functions whose IR optimiser was disabled by inline asm
+# (tools/patch_mwcc_asmvars.py). Function overrides only.
+ASMVARS_MWCC = ROOT / 'Compiler' / 'mwcps2-3.0.3-pad7b-asmvars' / 'mwccps2.exe'
 # Library files that additionally take '-O3,p' (see that file for evidence).
 LIBRARY_O3P_SOURCES_PATH = ROOT / 'config' / 'library-O3p-sources.txt'
 # Library files built with 3.0.1 (2002-01-23) instead of 3.0 (see that file).
@@ -120,7 +142,80 @@ def is_game_source(owner: Path | str) -> bool:
 
 
 def mwcc_flags(owner: Path | str) -> list[str]:
-    """Return the compiler flags for a translation unit, by its owning source."""
+    """Return the compiler flags for a translation unit, by its owning source.
+
+    C++ units (.cpp/.cxx/.cc) also get '-RTTI off': retail has a NULL RTTI word
+    at +0 in 149 of the 152 vtables in the ELF (user-approved 2026-12-20).
+    A USA or European target adds '-DR3_VERSION=<n>' (include/r3/Version.h);
+    the Korean default passes no define, so its flags are unchanged."""
+    flags = _mwcc_flags_base(owner)
+    if Path(owner).suffix.lower() in ('.cpp', '.cxx', '.cc'):
+        flags = flags + ['-RTTI', 'off']
+    version = TARGETS[TARGET][2]
+    if version is not None:
+        flags = flags + [f'-DR3_VERSION={version}']
+    return flags
+
+
+def select_target(name: str) -> None:
+    """Verify against another retail release from now on (kr, usa, eu).
+
+    Selects the retail ELF, the match manifest and the R3_VERSION define; the
+    function and symbol addresses come from config/targets/<name>-*.tsv.
+    Exported as R3_TARGET so helper processes follow the same target."""
+    global TARGET, TARGET_PATH, MANIFEST_PATH, _TARGET_CONTEXT
+    if name not in TARGETS:
+        raise ValueError(f"unknown target {name!r} (choose {', '.join(TARGETS)})")
+    elf, manifest, _ = TARGETS[name]
+    TARGET = name
+    TARGET_PATH = Path(os.environ.get(f'R3_{name.upper()}_ELF', ROOT / elf))
+    MANIFEST_PATH = ROOT / 'config' / manifest
+    _TARGET_CONTEXT = None
+    os.environ['R3_TARGET'] = name
+
+
+def target_tables() -> tuple[dict[int, tuple[int, int]], list[tuple[int, int]], int | None,
+                             list[dict]]:
+    """The non-Korean target's tables: Korean function address -> (address,
+    size), data shift rows (Korean start, delta), target _gp, and the
+    target-only functions of <target>-extra.tsv."""
+    functions: dict[int, tuple[int, int]] = {}
+    for line in (TARGET_TABLES / f'{TARGET}-functions.tsv').read_text().splitlines():
+        if line.startswith('#') or not line.strip():
+            continue
+        status, korean, _, _, address, size = line.split('\t')
+        if status != 'missing' and address:
+            functions[int(korean, 16)] = (int(address, 16), int(size))
+    shifts: list[tuple[int, int]] = []
+    gp = None
+    for line in (TARGET_TABLES / f'{TARGET}-shifts.tsv').read_text().splitlines():
+        if line.startswith('#') or not line.strip():
+            continue
+        start, value = line.split('\t')
+        if start == 'gp':
+            gp = int(value, 16)
+        else:
+            shifts.append((int(start, 16), int(value)))
+    extras = []
+    extra_path = TARGET_TABLES / f'{TARGET}-extra.tsv'
+    if extra_path.exists():
+        for line in extra_path.read_text().splitlines():
+            if line.startswith('#') or not line.strip():
+                continue
+            fields = line.split('\t')
+            address, size, name, source = fields[:4]
+            kind = fields[4] if len(fields) > 4 and fields[4] else 'function'
+            extras.append({'address': int(address, 16), 'size': int(size),
+                           'name': name, 'source': source, 'kind': kind})
+    return functions, sorted(shifts), gp, extras
+
+
+def shift_address(shifts: list[tuple[int, int]], address: int) -> int:
+    index = bisect.bisect_right(shifts, (address, float('inf'))) - 1
+    return address + shifts[index][1] if index >= 0 else address
+
+
+def _mwcc_flags_base(owner: Path | str) -> list[str]:
     if is_game_source(owner):
         return MWCC_FLAGS + GAME_MWCC_FLAGS
     # The library was built with deferred inlining too: in every PS2GL unit
@@ -156,6 +251,18 @@ def late_game_sources() -> set[str]:
         lines = LATE_GAME_SOURCES_PATH.read_text().splitlines() if LATE_GAME_SOURCES_PATH.exists() else []
         _LATE_GAME_SOURCES = {line.strip() for line in lines if line.strip() and not line.startswith('#')}
     return _LATE_GAME_SOURCES
+
+
+_STOCK_SOURCES: set[str] | None = None
+
+
+def stock_sources() -> set[str]:
+    """Files built with unmodified 3.0.3 (config/compiler-3.0.3-stock-sources.txt)."""
+    global _STOCK_SOURCES
+    if _STOCK_SOURCES is None:
+        lines = STOCK_SOURCES_PATH.read_text().splitlines() if STOCK_SOURCES_PATH.exists() else []
+        _STOCK_SOURCES = {line.strip() for line in lines if line.strip() and not line.startswith('#')}
+    return _STOCK_SOURCES
 
 
 _SPUNFOLD_SOURCES: set[str] | None = None
@@ -220,6 +327,8 @@ def library_303_sources() -> set[str]:
 
 def owner_compiler(owner: Path | str) -> tuple[Path, str]:
     """(compiler, profile name) for a translation unit's owning source."""
+    if _relative_owner(owner) in stock_sources():
+        return STOCK_MWCC, f"mwccps2-3.0.3-020716-{'o3' if is_game_source(owner) else 'lib'}"
     if _relative_owner(owner) in spunfold_sources():
         suffix = 'o3' if is_game_source(owner) else 'lib'
         return SPUNFOLD_MWCC, f'mwccps2-3.0.3-pad7b-spunfold-{suffix}'
@@ -244,10 +353,12 @@ def compiler_profile(owner: Path | str, function: str | None = None) -> str:
 
 _FUNCTION_COMPILERS: dict[str, str] | None = None
 FUNCTION_COMPILER_NAMES = {
+    '3.0.3': (STOCK_MWCC, 'mwccps2-3.0.3-020716'),
     '3.0.1': (GAME_MWCC, 'mwccps2-3.0.1-020123'),
     '3.0.3-pad7b': (LATE_GAME_MWCC, 'mwccps2-3.0.3-pad7b'),
     '3.0.3-pad7b-unfold': (UNFOLD_MWCC, 'mwccps2-3.0.3-pad7b-unfold'),
     '3.0.3-pad7b-spunfold': (SPUNFOLD_MWCC, 'mwccps2-3.0.3-pad7b-spunfold'),
+    '3.0.3-pad7b-asmvars': (ASMVARS_MWCC, 'mwccps2-3.0.3-pad7b-asmvars'),
 }
 
 
@@ -510,7 +621,7 @@ def source_index(target_symbols: list[Symbol], main: Section) -> list[dict]:
     # scan above no longer sees those functions.  Their owner is still
     # recorded in the manifest; use it so a refresh keeps them assigned.
     recorded_sources = {}
-    for record in load_manifest().get('functions', {}).values():
+    for record in load_manifest(KOREAN_MANIFEST_PATH).get('functions', {}).values():
         source = record.get('source')
         if source and (ROOT / source).is_file():
             recorded_sources[int(record['address'], 16)] = source
@@ -551,12 +662,22 @@ def cached_source_index(target_symbols: list[Symbol], main: Section,
     Function address comments and ownership do not change during normal body
     matching.  Refresh explicitly after extractor/Splat work; body edits do
     not need a rebuild and therefore keep the match loop fast.
+
+    For a USA or European target the index is the Korean one moved to the
+    target's addresses (target_entries).
     """
+    if TARGET != 'kr':
+        return target_entries(refresh)
+    return korean_source_index(target_symbols, main, refresh)
+
+
+def korean_source_index(target_symbols: list[Symbol], main: Section,
+                        refresh: bool = False) -> list[dict]:
     if not refresh and INDEX_PATH.exists():
         try:
             payload = json.loads(INDEX_PATH.read_text())
             if (payload.get('schema_version') == 3
-                    and payload.get('target_size') == TARGET_PATH.stat().st_size):
+                    and payload.get('target_size') == KOREAN_PATH.stat().st_size):
                 return payload['entries']
         except (OSError, ValueError, KeyError):
             pass
@@ -567,7 +688,7 @@ def cached_source_index(target_symbols: list[Symbol], main: Section,
     temporary = INDEX_PATH.with_name(f'{INDEX_PATH.name}.{os.getpid()}.tmp')
     temporary.write_text(json.dumps({
         'schema_version': 3,
-        'target_size': TARGET_PATH.stat().st_size,
+        'target_size': KOREAN_PATH.stat().st_size,
         'entries': entries,
     }, separators=(',', ':')))
     os.replace(temporary, INDEX_PATH)
@@ -576,6 +697,44 @@ def cached_source_index(target_symbols: list[Symbol], main: Section,
 
 _TARGET_CONTEXT = None
 _TARGET_CONTEXT_LOCK = threading.Lock()
+
+
+@functools.lru_cache(maxsize=1)
+def korean_context():
+    """The Korean ELF's (sections, symbols, main), whatever the target."""
+    sections = read_sections(KOREAN_PATH)
+    return sections, parse_symbols(sections), named_sections(sections)['main']
+
+
+def target_entries(refresh: bool = False) -> list[dict]:
+    """The Korean source index moved to the selected target's addresses.
+
+    Each entry keeps its Korean address as ``korean_address``.  Functions
+    missing from the target are left out; target-only functions come from
+    config/targets/<target>-extra.tsv.  The stripped ELFs have no line
+    information, so ``line_map`` is empty and ``lines`` reports n/a.
+    """
+    _, symbols, main = korean_context()
+    korean_manifest = load_manifest(KOREAN_MANIFEST_PATH)
+    korean = [prefer_recorded_owner(entry, korean_manifest)
+              for entry in korean_source_index(symbols, main, refresh)]
+    functions, _, _, extras = target_tables()
+    entries = []
+    for entry in korean:
+        moved = functions.get(entry['address'])
+        if moved is None:
+            continue
+        entries.append(dict(entry, korean_address=entry['address'], address=moved[0],
+                            size=moved[1], line_map=[], lines_na=True))
+    for extra in extras:
+        if extra['kind'] != 'function':
+            continue
+        language = 'C++' if Path(extra['source']).suffix.lower() in {'.cpp', '.cxx'} else 'C'
+        entries.append(dict(extra, korean_address=None, language=language, todo=False,
+                            line_map=[], lines_na=True,
+                            difficulty={'score': 0, 'label': 'unknown', 'model': 'unknown',
+                                        'thinking': 'unknown'}))
+    return entries
 
 
 def retail_image() -> bytes:
@@ -599,11 +758,14 @@ def target_context_cached():
 
 def _load_target_context() -> tuple[list[Section], list[Symbol], Section, dict[int, Symbol], dict[str, Symbol]]:
     if not TARGET_PATH.exists():
-        raise FileNotFoundError('retail ELF missing: place it at SLKA_250.78')
+        raise FileNotFoundError(f'retail ELF missing: place it at {TARGET_PATH.name}')
     sections = read_sections(TARGET_PATH)
+    if TARGET != 'kr':
+        sections, symbols = _moved_target_symbols(sections)
+    else:
+        symbols = parse_symbols(sections)
     by_name = named_sections(sections)
     main = by_name['main']
-    symbols = parse_symbols(sections)
     addresses = {}
     names = {}
     for symbol in symbols:
@@ -618,6 +780,39 @@ def _load_target_context() -> tuple[list[Section], list[Symbol], Section, dict[i
             addresses.setdefault(symbol.value, symbol)
     resolve_vu_microcode_labels(sections, symbols, names)
     return sections, symbols, main, addresses, names
+
+
+def _moved_target_symbols(sections: list[Section]) -> tuple[list[Section], list[Symbol]]:
+    """A stripped target ELF's sections, with its loaded section named
+    ``main``, and the Korean symbol table moved to the target's addresses:
+    functions through <target>-functions.tsv (functions the target lacks
+    are dropped), everything else in the image through the shift rows, and
+    ``_gp`` to the target's value.  Target-only functions are added."""
+    main = max((section for section in sections if section.addr and section.type == 1),
+               key=lambda section: section.size)
+    sections = [dataclass_replace(section, name='main') if section is main else section
+                for section in sections]
+    functions, shifts, gp, extras = target_tables()
+    _, korean_symbols, korean_main = korean_context()
+    end = max(symbol.value for symbol in korean_symbols if symbol.name == '_end')
+    symbols = []
+    for symbol in korean_symbols:
+        value, size = symbol.value, symbol.size
+        if symbol.type == STT_FUNC and symbol.value in functions:
+            value, size = functions[symbol.value]
+        elif symbol.type == STT_FUNC and korean_main.addr <= symbol.value < korean_main.addr + korean_main.size:
+            continue
+        elif symbol.name == '_gp' and gp is not None:
+            value = gp
+        elif korean_main.addr <= symbol.value <= end:
+            value = shift_address(shifts, symbol.value)
+        symbols.append(dataclass_replace(symbol, index=len(symbols), value=value, size=size))
+    for extra in extras:
+        kind = STT_FUNC if extra['kind'] == 'function' else STT_OBJECT
+        binding = 0 if extra['kind'] == 'local' else 0x10
+        symbols.append(Symbol(len(symbols), extra['name'], extra['address'], extra['size'],
+                              binding | kind, main.index))
+    return sections, symbols
 
 
 VIF_MPG = 0x4A
@@ -680,7 +875,7 @@ def find_entry(query: str, entries: list[dict]) -> dict:
     return prefer_recorded_owner(matches[0])
 
 
-def prefer_recorded_owner(entry: dict) -> dict:
+def prefer_recorded_owner(entry: dict, manifest: dict | None = None) -> dict:
     """Point an entry at the file that actually produced its recorded match.
 
     The extractor sometimes writes the retail's address comment into a second
@@ -689,7 +884,8 @@ def prefer_recorded_owner(entry: dict) -> dict:
     the function to the stub.  The manifest records where a verified match was
     actually produced, so prefer that source when it exists.
     """
-    manifest = load_manifest()
+    if manifest is None:
+        manifest = load_manifest()
     for record in manifest.get('functions', {}).values():
         if int(record['address'], 16) != entry['address']:
             continue
@@ -1239,8 +1435,53 @@ def _inside_root(path: Path | str) -> bool:
     return True
 
 
+ARRAY_DTOR = re.compile(r'__arraydtor\$\d+')
+
+
+def helper_symbols(name: str, obj_symbols: list[Symbol]) -> list[Symbol]:
+    """The object functions a retail symbol can stand for: the same name, or,
+    for an array-destructor thunk, every thunk of the unit (``$N`` is a
+    per-compilation counter; compare() pairs them by content)."""
+    thunk = ARRAY_DTOR.fullmatch(name)
+    return [symbol for symbol in obj_symbols if symbol.type == STT_FUNC and symbol.size
+            and (ARRAY_DTOR.fullmatch(symbol.name) if thunk else symbol.name == name)]
+
+
+def helper_owner(entry: dict, entries: list[dict]) -> str | None:
+    """Unit that emits a compiler-generated game helper without debug info.
+
+    The linker keeps each object's code together, so the helper belongs to
+    the unit of the nearest owned function before or after it (header-owned
+    inline functions are emitted by a unit too and say nothing).  Of those one
+    or two units, the owner is the only one whose object both defines the
+    helper and refers to it from code.  This only selects the object:
+    compare() still checks bytes, size and relocations.
+    """
+    if code_category(entries).get(entry['address']) != 'game':
+        return None
+    owned = [other for other in entries if other['source'] and not is_header_owned(other)]
+    before = max((other for other in owned if other['address'] < entry['address']),
+                 key=lambda other: other['address'], default=None)
+    after = min((other for other in owned if other['address'] > entry['address']),
+                key=lambda other: other['address'], default=None)
+    emitting = []
+    for source in dict.fromkeys(other['source'] for other in (before, after) if other):
+        obj_path, _ = compile_source(ROOT / source, owner=source)
+        if obj_path is None:
+            continue
+        sections = read_sections(obj_path)
+        symbols = parse_symbols(sections)
+        helpers = {symbol.index for symbol in helper_symbols(entry['name'], symbols)}
+        code_sections = {symbol.shndx for symbol in symbols if symbol.type == STT_FUNC and symbol.size}
+        if any(index in helpers for section in sections
+               if section.type == 9 and section.info in code_sections
+               for _, index, _ in parse_relocations(section)):
+            emitting.append(source)
+    return emitting[0] if len(emitting) == 1 else None
+
+
 def compare(entry: dict, verbose: bool = False, source_override: Path | None = None,
-            owner: Path | None = None) -> dict:
+            owner: Path | None = None, object_symbol: str | None = None) -> dict:
     sections, target_symbols, main, _, target_names = target_context()
     if source_override is None:
         entry = prefer_recorded_owner(entry)
@@ -1268,8 +1509,17 @@ def compare(entry: dict, verbose: bool = False, source_override: Path | None = N
         return {'status': 'COMPILE_ERROR', 'entry': entry, 'detail': build_state}
     obj_sections = read_sections(obj_path)
     obj_symbols = parse_symbols(obj_sections)
-    candidates = [symbol for symbol in obj_symbols if symbol.type == STT_FUNC
-                  and symbol.name == entry['name'] and symbol.size]
+    candidates = helper_symbols(entry['name'], obj_symbols)
+    if object_symbol is not None:
+        candidates = [symbol for symbol in candidates if symbol.name == object_symbol]
+    elif len(candidates) > 1 and ARRAY_DTOR.fullmatch(entry['name']):
+        # Thunks differ only in the array they destroy, so the full check
+        # (relocations included) tells them apart; two matches stay ambiguous.
+        results = [compare(entry, verbose, source_override, owner, symbol.name)
+                   for symbol in candidates]
+        matching = [result for result in results if result['status'] == 'MATCH']
+        if len(matching) < 2:
+            return (matching or results)[0]
     # The debug stream records C++ source names, while MWCC's relocatable
     # objects retain its CodeWarrior ABI suffix (for example
     # ``fn_bStreamSize__FUi``).  C functions must remain an exact-name match;
@@ -1523,10 +1773,11 @@ def compare(entry: dict, verbose: bool = False, source_override: Path | None = N
     }
 
 
-def load_manifest() -> dict:
-    if not MANIFEST_PATH.exists():
+def load_manifest(path: Path | None = None) -> dict:
+    path = path or MANIFEST_PATH
+    if not path.exists():
         return {'schema_version': 1, 'functions': {}, 'data': {}}
-    return json.loads(MANIFEST_PATH.read_text())
+    return json.loads(path.read_text())
 
 
 def save_manifest(manifest: dict) -> None:
@@ -1762,7 +2013,18 @@ def compare_data_object(address: int, item: dict, retail: bytes, obj_sections: l
     if symbol is None and '$' in name:
         statics = [entry for entry in obj_symbols if '$' in entry.name and entry.size == item['size']
                    and local_static_base(entry.name) == local_static_base(name)]
-        symbol = statics[0] if len(statics) == 1 else None
+        if len(statics) == 1:
+            symbol = statics[0]
+        elif len(statics) > 1:
+            # Same-name, same-size statics in different functions (two
+            # block_table32$N): pair them by order, the retail peers by
+            # address with the candidate's by section position.
+            peers = sorted(entry.value for entry in target_symbols
+                           if '$' in entry.name and entry.size == item['size'] and entry.value
+                           and local_static_base(entry.name) == local_static_base(name))
+            if len(peers) == len(statics) and address in peers:
+                ordered = sorted(statics, key=lambda entry: (entry.shndx, entry.value))
+                symbol = ordered[peers.index(address)]
     if symbol is None:
         return 'SKIP', 'not in this object'
     if not 0 < symbol.shndx < len(obj_sections) or obj_sections[symbol.shndx].type == 8:
@@ -1833,13 +2095,43 @@ def _compare_relocated(symbol: Symbol, retail: bytes, obj_sections: list[Section
 
 
 def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict], str]:
-    """Compare the data objects one translation unit can own."""
+    """Compare the data objects one translation unit can own.
+
+    The unit is compiled with its own compiler.  A compiler-generated @N table
+    (a switch table) belongs to a function that may be listed in
+    compiler-function-overrides.txt and so be built by another compiler, whose
+    table layout differs; an @N object that does not match under the unit
+    compiler is therefore also tried against the unit built once with each
+    override compiler used by a recorded function of this source.
+    """
     sections, symbols, main, _, names = target_context()
     obj_path, message = compile_source(ROOT / source, source)
     if obj_path is None:
         return [], message
-    obj_sections = read_sections(obj_path)
-    obj_symbols = parse_symbols(obj_sections)
+    builds = [(read_sections(obj_path), None)]
+    builds[0] = (builds[0][0], parse_symbols(builds[0][0]))
+    alternates = None
+
+    def alternate_builds() -> list[tuple[list[Section], list[Symbol]]]:
+        nonlocal alternates
+        if alternates is None:
+            alternates = []
+            seen = set()
+            recorded = json.loads(MANIFEST_PATH.read_text()).get('functions', {}) if MANIFEST_PATH.exists() else {}
+            for entry in recorded.values():
+                if entry.get('source') != source:
+                    continue
+                override = function_compiler(entry.get('name'), source)
+                if override is None or override[0] in seen:
+                    continue
+                seen.add(override[0])
+                path, _ = compile_source(ROOT / source, source, compiler=override[0])
+                if path is not None:
+                    sec = read_sections(path)
+                    alternates.append((sec, parse_symbols(sec)))
+        return alternates
+
+    obj_sections, obj_symbols = builds[0]
     rows = []
     for address, item in sorted(objects.items()):
         if source not in item['owners']:
@@ -1848,8 +2140,35 @@ def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict]
         retail = main.data[start:start + item['size']]
         status, reason = compare_data_object(address, item, retail, obj_sections, obj_symbols,
                                              names, symbols, sections)
+        if status == 'MISMATCH' and item['name'].startswith('@'):
+            for alt_sections, alt_symbols in alternate_builds():
+                alt_status, alt_reason = compare_data_object(address, item, retail, alt_sections,
+                                                             alt_symbols, names, symbols, sections)
+                if alt_status == 'MATCH':
+                    status, reason = alt_status, alt_reason
+                    break
         rows.append({'address': address, 'name': item['name'], 'size': item['size'],
                      'scope': item['scope'], 'status': status, 'reason': reason})
+    # An object is often defined by a unit that never references it (the owner
+    # is derived from .relmain, i.e. from code that refers to the object).  Credit
+    # a MATCH to this unit when it defines the object as a global with an
+    # initialiser (not .bss) and the bytes agree with retail.  Only matches are
+    # added; a mismatch there is not this unit's concern.
+    owned = {row['address'] for row in rows}
+    defined = {s.name: s for s in obj_symbols
+               if s.name and not s.name.startswith('@') and s.size and (s.info >> 4) == 1
+               and 0 < s.shndx < len(obj_sections) and obj_sections[s.shndx].type != 8}
+    for address, item in sorted(objects.items()):
+        if address in owned or item['name'].startswith('@') or item['name'] not in defined:
+            continue
+        start = address - main.addr
+        retail = main.data[start:start + item['size']]
+        status, reason = compare_data_object(address, item, retail, obj_sections, obj_symbols,
+                                             names, symbols, sections)
+        if status == 'MATCH':
+            rows.append({'address': address, 'name': item['name'], 'size': item['size'],
+                         'scope': item['scope'], 'status': status,
+                         'reason': 'defined here, referenced by another unit'})
     return rows, ''
 
 
@@ -1946,6 +2265,12 @@ def command_jump_tables(args: argparse.Namespace) -> int:
 
 
 def command_check_data(args: argparse.Namespace) -> int:
+    if TARGET != 'kr':
+        # Data ownership comes from the Korean .relmain; the stripped ELFs
+        # have none.  String literals of a function are still compared by
+        # 'check' (anonymous literals must carry the same bytes).
+        print('check-data supports only the Korean target')
+        return 2
     _, symbols, main, _, _ = target_context()
     objects = data_ownership()
     manifest = load_manifest()
@@ -2396,16 +2721,26 @@ def asm_differ_view(result: dict, args: argparse.Namespace) -> bool:
         fmt = 'color' if args.color or (args.color is None and sys.stdout.isatty()) else 'plain'
         print(asmdiff.render(result, target_context(), {
             'read_sections': read_sections, 'parse_symbols': parse_symbols,
-            'local_static_target': local_static_target}, fmt=fmt))
+            'local_static_target': local_static_target, 'target_path': TARGET_PATH}, fmt=fmt))
         return True
     except Exception as error:  # fall back to the positional word table
         print(f'(asm-differ view unavailable: {error}; showing word table)')
         return False
 
 
+def lines_label(result: dict) -> str:
+    """ok/different; n/a for a stripped target ELF, which has no line map."""
+    if result['entry'].get('lines_na'):
+        return 'n/a'
+    return 'ok' if result['line_offsets_equal'] else 'different'
+
+
 def command_check(args: argparse.Namespace) -> int:
     _, symbols, main, _, _ = target_context()
-    entry = find_entry(args.function, cached_source_index(symbols, main))
+    entries = cached_source_index(symbols, main)
+    entry = find_entry(args.function, entries)
+    if entry['source'] is None:
+        entry = dict(entry, source=helper_owner(entry, entries), language='C++', lines_na=True)
     if entry['source'] is None:
         print(f"SOURCE_UNRECOVERED {entry['name']}: no debug-owned source template")
         return 1
@@ -2438,7 +2773,7 @@ def command_check(args: argparse.Namespace) -> int:
     else:
         print(f"{result['status']} {entry['name']} text={result['candidate_size']}/{result['target_size']} "
               f"relocs={len(result['relocations']) - len(result['unresolved_relocations'])}/"
-              f"{len(result['relocations'])} lines={'ok' if result['line_offsets_equal'] else 'different'} "
+              f"{len(result['relocations'])} lines={lines_label(result)} "
               f"build={result['build']}")
         if result['first_difference'] is not None:
             print(f"first difference: +0x{result['first_difference']:x}")
@@ -2464,6 +2799,10 @@ def command_check(args: argparse.Namespace) -> int:
             'source': entry['source'], 'status': 'MATCH',
             'compiler_profile': compiler_profile(entry['source'], entry['name']),
         }
+        if TARGET != 'kr':
+            korean = entry.get('korean_address')
+            manifest['functions'][f"0x{entry['address']:08x}"]['korean_address'] = (
+                f'0x{korean:08x}' if korean is not None else None)
         save_manifest(manifest)
         print('recorded verified match')
     if args.record_equivalent and result['status'] == 'EQUIVALENT':
@@ -2935,6 +3274,8 @@ def command_batch(args: argparse.Namespace) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--target', choices=sorted(TARGETS), default=os.environ.get('R3_TARGET', 'kr'),
+                        help='retail release to verify against (default kr, or $R3_TARGET)')
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('doctor').set_defaults(func=command_doctor)
     index_parser = sub.add_parser('index')
@@ -3053,10 +3394,25 @@ def main() -> int:
     lease_parser.add_argument('source', nargs='?')
     lease_parser.add_argument('--owner', default=os.environ.get('CODEX_MODEL', 'worker'))
     lease_parser.set_defaults(func=command_lease)
-    args = parser.parse_args()
+    # --target may also follow the subcommand ('check FN --target usa').
+    argv = sys.argv[1:]
+    for position, word in enumerate(argv):
+        if word == '--target' and position + 1 < len(argv):
+            argv = ['--target', argv[position + 1]] + argv[:position] + argv[position + 2:]
+            break
+        if word.startswith('--target='):
+            argv = ['--target', word.split('=', 1)[1]] + argv[:position] + argv[position + 1:]
+            break
+    args = parser.parse_args(argv)
+    select_target(args.target)
     if args.command == 'insight' and args.action == 'add' and not args.text:
         parser.error('insight add requires text')
     return args.func(args)
+
+
+# Library users (sweep.py, permute.py, ...) follow $R3_TARGET too.
+if os.environ.get('R3_TARGET', 'kr') != 'kr':
+    select_target(os.environ['R3_TARGET'])
 
 
 if __name__ == '__main__':

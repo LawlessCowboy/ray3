@@ -1,13 +1,11 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SendMat.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/GEO.h"
 #include "r3/GLI.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct tagGLprimbuf tagGLprimbuf;
@@ -20,10 +18,6 @@ typedef struct anon_24 anon_24;
 typedef struct anon_18 anon_18;
 typedef struct tagGsLoadImage tagGsLoadImage;
 typedef struct tagListData tagListData;
-typedef struct GLI_tdstTexturePS2GL_ GLI_tdstTexturePS2GL_;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_4 anon_4;
 typedef struct anon_15 anon_15;
 typedef struct anon_32 anon_32;
@@ -41,7 +35,6 @@ typedef struct anon_9 anon_9;
 typedef struct anon_10 anon_10;
 typedef struct anon_11 anon_11;
 typedef struct anon_12 anon_12;
-typedef struct tagsceGsReg tagsceGsReg;
 typedef struct anon_14 anon_14;
 typedef struct anon_16 anon_16;
 typedef struct anon_40 anon_40;
@@ -219,27 +212,6 @@ struct tagListData {
     signed char ucSDLObjectReserveSize; /* +0x34 */
 };
 
-struct GLI_tdstTexturePS2GL_ {
-    unsigned int TextureID; /* +0x0 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 struct anon_4 {
     unsigned long TA0 : 8; /* bit 0, byte +0x0 */
     unsigned long pad08 : 7; /* bit 8, byte +0x0 */
@@ -404,10 +376,6 @@ struct anon_11 {
 struct anon_12 {
     unsigned long MSK : 2; /* bit 0, byte +0x0 */
     unsigned long pad02 : 62; /* bit 2, byte +0x0 */
-};
-
-struct tagsceGsReg {
-    unsigned long DATA; /* +0x0 */
 };
 
 struct anon_14 {
@@ -1001,21 +969,21 @@ unsigned int GLI_g_DontRefreshAnimated;
 int GLI_g_HasVertexTransparency;
 int GLI_g_HasVertexTransparency2;
 int g_TextMatrixIsIdentity;
-int GLI_g_LastCyclingMode;
+int GLI_g_LastCyclingMode = 0xFF;
 unsigned int GLI_g_CurrentFogMode;
 int GLI_g_AnimatedTextureToUse;
-float g_fFogColor[4];
-float g_fFogColorZero[4];
+float g_fFogColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+float g_fFogColorZero[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 float g_fFogColorHalf[4];
 float g_fFogStart;
 int g_b_UsingFog;
 unsigned int GLI_g_CurrentSDLFogColor;
 float GLI_g_OOStartMinusEnd;
-float g_fFogEnd;
+float g_fFogEnd = 200.0f;
 char GLI_g_RecoverMode;
 unsigned int GLI_g_bChromeEffectOnThisLayer;
 unsigned int GLI_g_BadColorMask;
-unsigned int g_fFogColorDummy[4];
+unsigned int g_fFogColorDummy[4] = { 0x12, 0x34, 0x56, 0x78 };
 char GLI_b_CreatingActorSDL;
 unsigned int GLI_g_ThisLayerHasScrolling;
 GLI_tdstMaterial_* GLI_BIG_GLOBALS_hCurrentMaterial;
@@ -1089,6 +1057,17 @@ extern void PS2glTranslatef(float x, float y, float z);
 extern void GLI_vRefreshMultiTexturePart(GLI_tdstMaterial_* _pst_Material);
 extern unsigned int SDL_REF_GetNewTextureOffsetRef(float du, float dv, unsigned int Index, GLI_tdstMaterial_* hMaterial);
 extern char* strstr(const char* s1, const char* s2);
+
+void GLI_vClearSendMatStates(void)
+{
+    GLI_g_Previous_Material_Was_Opaque = 0;
+    GLI_g_p_stLastTexture = 0;
+    GLI_g_LastCyclingMode = 0xff;
+    GLI_g_LastTextureMode = 0;
+    GLI_g_DontRefreshAnimated = 0;
+    g_TextMatrixIsIdentity = 0;
+    GLI_g_CurrentStage = 0;
+}
 
 /* The engine's MTH float-to-int helper: retail converts through the
  * callee-saved $f30 ("cvt.w.s $f30, x; mfc1 r, $f30"), which only the MTH

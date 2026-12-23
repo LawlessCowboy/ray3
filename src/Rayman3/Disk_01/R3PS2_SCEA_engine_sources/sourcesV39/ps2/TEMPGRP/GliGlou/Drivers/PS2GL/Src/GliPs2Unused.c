@@ -1,11 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\GliPs2Unused.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
-
-/* Recovered aggregate layouts from MWCC debug type records. */
 
 float GLI_g_NegVect[4];
 int GLD_RenderingCounter;
@@ -26,6 +22,10 @@ void GLI_ClearZBufferRegion(void);
 void GLI_xSendListToViewport(GLD_tdstViewportAttributes_* p_stVpt);
 void GLI_xClearViewingList(void);
 int GLI_fnl_InitDll(void);
+
+void GLD_fn_vInitSmoothSynchro(void)
+{
+}
 
 int GLI_fnl_InitDll(void)
 {
@@ -65,9 +65,4 @@ void GLI_fn_vFreeSurfaceForBlit(void)
 
 void GLI_fn_vBlitSurfaceForBlitInBackBuffer(void)
 {
-}
-
-void GLI_vSetModifierIntensity(void)
-{
-    /* TODO: decompile from asm/... */
 }

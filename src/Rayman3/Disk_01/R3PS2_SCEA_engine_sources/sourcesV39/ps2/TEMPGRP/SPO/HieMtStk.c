@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SPO\HieMtStk.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/COL.h"
@@ -12,12 +10,8 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct MOR_stMorphObject_ MOR_stMorphObject_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstEngineObject_ tdstEngineObject_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 
 int GeoHandle;
 float VoidReal;
@@ -42,6 +36,15 @@ unsigned char HIE_fn_bInitCameraMatrixStack(GLD_tdstViewportAttributes_* _hVpt);
 unsigned char HIE_fn_bLoadIdentity(void);
 void HIE_fn_vInitMatrixStack(void);
 void HIE_fn_vCreateMatrixStack(void);
+
+MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
+{
+    MAT_tdstTransformation_* hReturn;
+
+    hReturn = (MAT_tdstTransformation_ *)HMU_fn_p_vMalloc(0x60, 0);
+    MAT_fn_vSetIdentity(hReturn);
+    return hReturn;
+}
 
 void HIE_fn_vCreateMatrixStack(void)
 {
@@ -76,7 +79,7 @@ unsigned char HIE_fn_bLoadIdentity(void)
 unsigned char HIE_fn_bInitCameraMatrixStack(GLD_tdstViewportAttributes_* _hVpt)
 {
     HIE_g_lNbMatrixInCameraStack = 0;
-    HIE_g_a_stCameraMatrixStack[0] = *(MAT_tdstTransformation_*)((unsigned char *)(*(int *)(*(int *)((unsigned char *)_hVpt + 0x68))) + 0x10);
+    HIE_g_a_stCameraMatrixStack[0] = (*(GLI_tdstCamera_**)_hVpt->p_vSpecificToXD)->stMatrix;
     HIE_g_lNbMatrixInCameraStack++;
     g_p_stCurrentInCamCoordsMatrix = (int)((unsigned char *)&HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack - 1]);
     return 1;

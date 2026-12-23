@@ -1,14 +1,11 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct tagListData tagListData;
 typedef struct anon_0 anon_0;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
 typedef struct anon_3 anon_3;
@@ -27,7 +24,6 @@ typedef struct anon_15 anon_15;
 typedef struct anon_16 anon_16;
 typedef struct anon_17 anon_17;
 typedef union anon_18 anon_18;
-typedef struct anon_19 anon_19;
 typedef struct anon_20 anon_20;
 typedef struct anon_21 anon_21;
 typedef struct anon_22 anon_22;
@@ -35,7 +31,6 @@ typedef struct anon_23 anon_23;
 typedef struct anon_24 anon_24;
 typedef struct anon_25 anon_25;
 typedef struct anon_26 anon_26;
-typedef struct _sceDmaTag _sceDmaTag;
 typedef struct anon_30 anon_30;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct anon_27 anon_27;
@@ -47,10 +42,7 @@ typedef struct anon_33 anon_33;
 typedef struct anon_34 anon_34;
 typedef struct anon_35 anon_35;
 typedef struct anon_36 anon_36;
-typedef struct tag_GLtexture tag_GLtexture;
 typedef struct anon_37 anon_37;
-typedef struct tagListNodeSingle tagListNodeSingle;
-typedef struct tagGLlistpool tagGLlistpool;
 typedef struct anon_38 anon_38;
 typedef struct anon_39 anon_39;
 typedef struct anon_40 anon_40;
@@ -60,9 +52,7 @@ typedef struct anon_43 anon_43;
 typedef struct anon_44 anon_44;
 typedef struct anon_45 anon_45;
 typedef struct anon_46 anon_46;
-typedef struct tagListNode tagListNode;
 typedef struct anon_47 anon_47;
-typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct anon_143 anon_143;
 typedef struct anon_165 anon_165;
 typedef struct anon_180 anon_180;
@@ -73,12 +63,6 @@ typedef struct anon_66 anon_66;
 typedef struct anon_188 anon_188;
 typedef struct anon_178 anon_178;
 typedef struct tagGsSetTex tagGsSetTex;
-typedef struct tagGLtexname tagGLtexname;
-typedef struct tagGLtexblock tagGLtexblock;
-typedef struct tagGLtexindex tagGLtexindex;
-typedef struct tag_GLlight tag_GLlight;
-typedef struct tag_GLmaterial tag_GLmaterial;
-typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
 typedef struct anon_48 anon_48;
 typedef struct anon_49 anon_49;
@@ -87,7 +71,6 @@ typedef struct anon_51 anon_51;
 typedef struct anon_52 anon_52;
 typedef struct anon_53 anon_53;
 typedef struct anon_54 anon_54;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
 typedef struct anon_55 anon_55;
 typedef struct anon_56 anon_56;
 typedef struct anon_57 anon_57;
@@ -131,14 +114,11 @@ typedef struct anon_95 anon_95;
 typedef struct anon_96 anon_96;
 typedef struct anon_97 anon_97;
 typedef struct anon_98 anon_98;
-typedef struct tagstVIFCode tagstVIFCode;
 typedef struct anon_99 anon_99;
 typedef struct anon_100 anon_100;
 typedef struct anon_101 anon_101;
 typedef struct anon_102 anon_102;
-typedef struct tagsceGsReg tagsceGsReg;
 typedef struct anon_103 anon_103;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct anon_104 anon_104;
 typedef struct anon_105 anon_105;
 typedef struct anon_126 anon_126;
@@ -168,7 +148,6 @@ typedef struct anon_110 anon_110;
 typedef struct anon_111 anon_111;
 typedef struct anon_112 anon_112;
 typedef struct anon_113 anon_113;
-typedef struct tagGLlistdatas tagGLlistdatas;
 typedef struct anon_115 anon_115;
 typedef struct anon_117 anon_117;
 typedef struct anon_118 anon_118;
@@ -218,7 +197,6 @@ typedef struct anon_176 anon_176;
 typedef struct anon_177 anon_177;
 typedef struct anon_181 anon_181;
 typedef struct anon_183 anon_183;
-typedef struct tagPS2glApiTable tagPS2glApiTable;
 typedef struct anon_184 anon_184;
 typedef struct anon_186 anon_186;
 typedef struct anon_189 anon_189;
@@ -243,17 +221,6 @@ struct tagListData {
 struct anon_0 {
     float xfactor; /* +0x0 */
     float yfactor; /* +0x4 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
 };
 
 struct anon_1 {
@@ -416,64 +383,6 @@ union anon_18 {
     double dData[2]; /* +0x0 */
 };
 
-struct anon_19 {
-    unsigned char PRIM_Modified : 1; /* bit 0, byte +0x0 */
-    unsigned char RGBAQ_Modified : 1; /* bit 1, byte +0x0 */
-    unsigned char ST_Modified : 1; /* bit 2, byte +0x0 */
-    unsigned char UV_Modified : 1; /* bit 3, byte +0x0 */
-    unsigned char XYZF2_Modified : 1; /* bit 4, byte +0x0 */
-    unsigned char XYZ2_Modified : 1; /* bit 5, byte +0x0 */
-    unsigned char TEX0_1_Modified : 1; /* bit 6, byte +0x0 */
-    unsigned char TEX0_2_Modified : 1; /* bit 7, byte +0x0 */
-    unsigned char CLAMP_1_Modified : 1; /* bit 8, byte +0x0 */
-    unsigned char CLAMP_2_Modified : 1; /* bit 9, byte +0x0 */
-    unsigned char FOG_Modified : 1; /* bit 10, byte +0x0 */
-    unsigned char XYZF3_Modified : 1; /* bit 11, byte +0x0 */
-    unsigned char XYZ3_Modified : 1; /* bit 12, byte +0x0 */
-    unsigned char TEX1_1_Modified : 1; /* bit 13, byte +0x0 */
-    unsigned char TEX1_2_Modified : 1; /* bit 14, byte +0x0 */
-    unsigned char TEX2_1_Modified : 1; /* bit 15, byte +0x0 */
-    unsigned char TEX2_2_Modified : 1; /* bit 16, byte +0x0 */
-    unsigned char XYOFFSET_1_Modified : 1; /* bit 17, byte +0x0 */
-    unsigned char XYOFFSET_2_Modified : 1; /* bit 18, byte +0x0 */
-    unsigned char PRMODECONT_Modified : 1; /* bit 19, byte +0x0 */
-    unsigned char PRMODE_Modified : 1; /* bit 20, byte +0x0 */
-    unsigned char TEXCLUT_Modified : 1; /* bit 21, byte +0x0 */
-    unsigned char SCANMSK_Modified : 1; /* bit 22, byte +0x0 */
-    unsigned char MIPTBP1_1_Modified : 1; /* bit 23, byte +0x0 */
-    unsigned char MIPTBP1_2_Modified : 1; /* bit 24, byte +0x0 */
-    unsigned char MIPTBP2_1_Modified : 1; /* bit 25, byte +0x0 */
-    unsigned char MIPTBP2_2_Modified : 1; /* bit 26, byte +0x0 */
-    unsigned char TEXA_Modified : 1; /* bit 27, byte +0x0 */
-    unsigned char FOGCOL_Modified : 1; /* bit 28, byte +0x0 */
-    unsigned char TEXFLUSH_Modified : 1; /* bit 29, byte +0x0 */
-    unsigned char SCISSOR_1_Modified : 1; /* bit 30, byte +0x0 */
-    unsigned char SCISSOR_2_Modified : 1; /* bit 31, byte +0x0 */
-    unsigned char ALPHA_1_Modified : 1; /* bit 32, byte +0x0 */
-    unsigned char ALPHA_2_Modified : 1; /* bit 33, byte +0x0 */
-    unsigned char DIMX_Modified : 1; /* bit 34, byte +0x0 */
-    unsigned char DTHE_Modified : 1; /* bit 35, byte +0x0 */
-    unsigned char COLCLAMP_Modified : 1; /* bit 36, byte +0x0 */
-    unsigned char TEST_1_Modified : 1; /* bit 37, byte +0x0 */
-    unsigned char TEST_2_Modified : 1; /* bit 38, byte +0x0 */
-    unsigned char PABE_Modified : 1; /* bit 39, byte +0x0 */
-    unsigned char FBA_1_Modified : 1; /* bit 40, byte +0x0 */
-    unsigned char FBA_2_Modified : 1; /* bit 41, byte +0x0 */
-    unsigned char FRAME_1_Modified : 1; /* bit 42, byte +0x0 */
-    unsigned char FRAME_2_Modified : 1; /* bit 43, byte +0x0 */
-    unsigned char ZBUF_1_Modified : 1; /* bit 44, byte +0x0 */
-    unsigned char ZBUF_2_Modified : 1; /* bit 45, byte +0x0 */
-    unsigned char BITBLTBUF_Modified : 1; /* bit 46, byte +0x0 */
-    unsigned char TRXPOS_Modified : 1; /* bit 47, byte +0x0 */
-    unsigned char TRXREG_Modified : 1; /* bit 48, byte +0x0 */
-    unsigned char TRXDIR_Modified : 1; /* bit 49, byte +0x0 */
-    unsigned char HWREG_Modified : 1; /* bit 50, byte +0x0 */
-    unsigned char SIGNAL_Modified : 1; /* bit 51, byte +0x0 */
-    unsigned char FINISH_Modified : 1; /* bit 52, byte +0x0 */
-    unsigned char LABEL_Modified : 1; /* bit 53, byte +0x6 */
-    unsigned char _extractor_padding_00[1];
-};
-
 struct anon_20 {
     float red; /* +0x0 */
     float green; /* +0x4 */
@@ -515,14 +424,6 @@ struct anon_26 {
     unsigned int coord; /* +0x0 */
     unsigned int pname; /* +0x4 */
     int params; /* +0x8 */
-};
-
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
 };
 
 struct anon_30 {
@@ -627,37 +528,11 @@ struct anon_36 {
     unsigned int mask; /* +0x0 */
 };
 
-struct tag_GLtexture {
-    float vTexBorderColor[4]; /* +0x0 */
-    unsigned int eDimension; /* +0x10 */
-    unsigned int eTexFilterMin; /* +0x14 */
-    unsigned int eTexFilterMag; /* +0x18 */
-    unsigned int eTexWrapS; /* +0x1c */
-    unsigned int eTexWrapT; /* +0x20 */
-    int Image[7]; /* +0x24 */
-    int iClutOffset; /* +0x40 */
-    int iClutSize; /* +0x44 */
-    int clut; /* +0x48 */
-    unsigned char bClutUserMaintain; /* +0x4c */
-};
-
 struct anon_37 {
     int x; /* +0x0 */
     int y; /* +0x4 */
     int width; /* +0x8 */
     int height; /* +0xc */
-};
-
-struct tagListNodeSingle {
-    unsigned int nIndex; /* +0x0 */
-    tagListData* pData; /* +0x4 */
-};
-
-struct tagGLlistpool {
-    unsigned int nFreeIndex; /* +0x0 */
-    tagListNodeSingle aSingleIndex[64]; /* +0x4 */
-    tagListNode* pFirstNode; /* +0x204 */
-    tagListNode* pLastNode; /* +0x208 */
 };
 
 struct anon_38 {
@@ -723,30 +598,9 @@ struct anon_46 {
     int height; /* +0xc */
 };
 
-struct tagListNode {
-    tagListNode* pNext; /* +0x0 */
-    unsigned int nIndex; /* +0x4 */
-    int iSize; /* +0x8 */
-    int apData[1]; /* +0xc */
-};
-
 struct anon_47 {
     unsigned int pname; /* +0x0 */
     int params; /* +0x4 */
-};
-
-struct tag_GLtexture_set {
-    float vTexEnvColor[4]; /* +0x0 */
-    unsigned int eTexEnvMode; /* +0x10 */
-    unsigned int nTexGenBits; /* +0x14 */
-    unsigned short nTexGenModeS; /* +0x18 */
-    unsigned short nTexGenModeT; /* +0x1a */
-    unsigned short nTexGenModeR; /* +0x1c */
-    unsigned short nTexGenModeQ; /* +0x1e */
-    float vTexGenCoeffS[4]; /* +0x20 */
-    float vTexGenCoeffT[4]; /* +0x30 */
-    float vTexGenCoeffR[4]; /* +0x40 */
-    float vTexGenCoeffQ[4]; /* +0x50 */
 };
 
 struct anon_143 {
@@ -852,60 +706,6 @@ struct tagGsSetTex {
     long miptbp2addr; /* +0x58 */
     anon_178 clamp; /* +0x60 */
     long clampaddr; /* +0x68 */
-};
-
-struct tagGLtexname {
-    unsigned char bAllocated; /* +0x0 */
-    unsigned char bResident; /* +0x1 */
-    float fPrioritize; /* +0x4 */
-    unsigned int eDimension; /* +0x8 */
-    int iTexBlock; /* +0xc */
-    tag_GLtexture* pTex1D; /* +0x10 */
-    tag_GLtexture* pTex2D; /* +0x14 */
-    tag_GLtexture* pTexCube; /* +0x18 */
-};
-
-struct tagGLtexblock {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-    int nLength : 11; /* bit 21, byte +0x0 */
-};
-
-struct tagGLtexindex {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-};
-
-struct tag_GLlight {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vPosition[4]; /* +0x30 */
-    float vDirection[4]; /* +0x40 */
-    float fSpotExponent; /* +0x50 */
-    float fSpotCutoff; /* +0x54 */
-    float fCosCutoff; /* +0x58 */
-    float fConstantAttenuation; /* +0x5c */
-    float fLinearAttenuation; /* +0x60 */
-    float fQuadraticAttenuation; /* +0x64 */
-} __attribute__((aligned(16)));
-
-struct tag_GLmaterial {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vEmission[4]; /* +0x30 */
-    float fShininess; /* +0x40 */
-    float fAmbientIndex; /* +0x44 */
-    float fDiffuseIndex; /* +0x48 */
-    float fSpecularIndex; /* +0x4c */
-} __attribute__((aligned(16)));
-
-struct tagGLArrayInfo {
-    int size; /* +0x0 */
-    unsigned int type; /* +0x4 */
-    int stride; /* +0x8 */
-    int pointer; /* +0xc */
 };
 
 struct tagGLcontext {
@@ -1249,22 +1049,6 @@ struct anon_54 {
     int param; /* +0x4 */
 };
 
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
-};
-
 struct anon_55 {
     float u; /* +0x0 */
     float v; /* +0x4 */
@@ -1528,12 +1312,6 @@ struct anon_98 {
     double depth; /* +0x0 */
 };
 
-struct tagstVIFCode {
-    unsigned short IMMEDIATE; /* +0x0 */
-    unsigned char NUM; /* +0x2 */
-    unsigned char CMD; /* +0x3 */
-};
-
 struct anon_99 {
     unsigned long pad00 : 20; /* bit 0, byte +0x0 */
     unsigned long PSM : 6; /* bit 20, byte +0x0 */
@@ -1571,20 +1349,10 @@ struct anon_102 {
     unsigned char _extractor_padding_anon102[6]; /* +0x2..0x7 */
 };
 
-struct tagsceGsReg {
-    unsigned long DATA; /* +0x0 */
-};
-
 struct anon_103 {
     unsigned int coord; /* +0x0 */
     unsigned int pname; /* +0x4 */
     int param; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
 };
 
 struct anon_104 {
@@ -1833,11 +1601,6 @@ struct anon_113 {
     int vn; /* +0xc */
     float v1; /* +0x10 */
     float v2; /* +0x14 */
-};
-
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
 };
 
 struct anon_115 {
@@ -2102,421 +1865,6 @@ struct anon_181 {
 
 struct anon_183 {
     int u; /* +0x0 */
-};
-
-struct tagPS2glApiTable {
-    void (*pfn_PS2glAccum)(unsigned int, float); /* +0x0 */
-    void (*pfn_PS2glAlphaFunc)(unsigned int, float); /* +0x4 */
-    unsigned char (*pfn_PS2glAreTexturesResident)(int, unsigned int*, unsigned char*); /* +0x8 */
-    void (*pfn_PS2glArrayElement)(int); /* +0xc */
-    void (*pfn_PS2glBegin)(unsigned int); /* +0x10 */
-    void (*pfn_PS2glBindTexture)(unsigned int, unsigned int); /* +0x14 */
-    void (*pfn_PS2glBitmap)(int, int, float, float, float, float, unsigned char*); /* +0x18 */
-    void (*pfn_PS2glBlendFunc)(unsigned int, unsigned int); /* +0x1c */
-    void (*pfn_PS2glCallList)(unsigned int); /* +0x20 */
-    void (*pfn_PS2glCallLists)(int, unsigned int, void*); /* +0x24 */
-    void (*pfn_PS2glClear)(unsigned int); /* +0x28 */
-    void (*pfn_PS2glClearAccum)(float, float, float, float); /* +0x2c */
-    void (*pfn_PS2glClearColor)(float, float, float, float); /* +0x30 */
-    void (*pfn_PS2glClearDepth)(double); /* +0x34 */
-    void (*pfn_PS2glClearIndex)(float); /* +0x38 */
-    void (*pfn_PS2glClearStencil)(int); /* +0x3c */
-    void (*pfn_PS2glClipPlane)(unsigned int, double*); /* +0x40 */
-    void (*pfn_PS2glColor3b)(signed char, signed char, signed char); /* +0x44 */
-    void (*pfn_PS2glColor3bv)(signed char*); /* +0x48 */
-    void (*pfn_PS2glColor3d)(double, double, double); /* +0x4c */
-    void (*pfn_PS2glColor3dv)(double*); /* +0x50 */
-    void (*pfn_PS2glColor3f)(float, float, float); /* +0x54 */
-    void (*pfn_PS2glColor3fv)(float*); /* +0x58 */
-    void (*pfn_PS2glColor3i)(int, int, int); /* +0x5c */
-    void (*pfn_PS2glColor3iv)(int*); /* +0x60 */
-    void (*pfn_PS2glColor3s)(short, short, short); /* +0x64 */
-    void (*pfn_PS2glColor3sv)(short*); /* +0x68 */
-    void (*pfn_PS2glColor3ub)(unsigned char, unsigned char, unsigned char); /* +0x6c */
-    void (*pfn_PS2glColor3ubv)(unsigned char*); /* +0x70 */
-    void (*pfn_PS2glColor3ui)(unsigned int, unsigned int, unsigned int); /* +0x74 */
-    void (*pfn_PS2glColor3uiv)(unsigned int*); /* +0x78 */
-    void (*pfn_PS2glColor3us)(unsigned short, unsigned short, unsigned short); /* +0x7c */
-    void (*pfn_PS2glColor3usv)(unsigned short*); /* +0x80 */
-    void (*pfn_PS2glColor4b)(signed char, signed char, signed char, signed char); /* +0x84 */
-    void (*pfn_PS2glColor4bv)(signed char*); /* +0x88 */
-    void (*pfn_PS2glColor4d)(double, double, double, double); /* +0x8c */
-    void (*pfn_PS2glColor4dv)(double*); /* +0x90 */
-    void (*pfn_PS2glColor4f)(float, float, float, float); /* +0x94 */
-    void (*pfn_PS2glColor4fv)(float*); /* +0x98 */
-    void (*pfn_PS2glColor4i)(int, int, int, int); /* +0x9c */
-    void (*pfn_PS2glColor4iv)(int*); /* +0xa0 */
-    void (*pfn_PS2glColor4s)(short, short, short, short); /* +0xa4 */
-    void (*pfn_PS2glColor4sv)(short*); /* +0xa8 */
-    void (*pfn_PS2glColor4ub)(unsigned char, unsigned char, unsigned char, unsigned char); /* +0xac */
-    void (*pfn_PS2glColor4ubv)(unsigned char*); /* +0xb0 */
-    void (*pfn_PS2glColor4ui)(unsigned int, unsigned int, unsigned int, unsigned int); /* +0xb4 */
-    void (*pfn_PS2glColor4uiv)(unsigned int*); /* +0xb8 */
-    void (*pfn_PS2glColor4us)(unsigned short, unsigned short, unsigned short, unsigned short); /* +0xbc */
-    void (*pfn_PS2glColor4usv)(unsigned short*); /* +0xc0 */
-    void (*pfn_PS2glColorMask)(unsigned char, unsigned char, unsigned char, unsigned char); /* +0xc4 */
-    void (*pfn_PS2glColorMaterial)(unsigned int, unsigned int); /* +0xc8 */
-    void (*pfn_PS2glColorPointer)(int, unsigned int, int, void*); /* +0xcc */
-    void (*pfn_PS2glCopyPixels)(int, int, int, int, unsigned int); /* +0xd0 */
-    void (*pfn_PS2glCopyTexImage1D)(unsigned int, int, unsigned int, int, int, int, int); /* +0xd4 */
-    void (*pfn_PS2glCopyTexImage2D)(unsigned int, int, unsigned int, int, int, int, int, int); /* +0xd8 */
-    void (*pfn_PS2glCopyTexSubImage1D)(unsigned int, int, int, int, int, int); /* +0xdc */
-    void (*pfn_PS2glCopyTexSubImage2D)(unsigned int, int, int, int, int, int, int, int); /* +0xe0 */
-    void (*pfn_PS2glCullFace)(unsigned int); /* +0xe4 */
-    void (*pfn_PS2glDeleteLists)(unsigned int, int); /* +0xe8 */
-    void (*pfn_PS2glDeleteTextures)(int, unsigned int*); /* +0xec */
-    void (*pfn_PS2glDepthFunc)(unsigned int); /* +0xf0 */
-    void (*pfn_PS2glDepthMask)(unsigned char); /* +0xf4 */
-    void (*pfn_PS2glDepthRange)(double, double); /* +0xf8 */
-    void (*pfn_PS2glDisable)(unsigned int); /* +0xfc */
-    void (*pfn_PS2glDisableClientState)(unsigned int); /* +0x100 */
-    void (*pfn_PS2glDrawArrays)(unsigned int, int, int); /* +0x104 */
-    void (*pfn_PS2glDrawBuffer)(unsigned int); /* +0x108 */
-    void (*pfn_PS2glDrawElements)(unsigned int, int, unsigned int, void*); /* +0x10c */
-    void (*pfn_PS2glDrawPixels)(int, int, unsigned int, unsigned int, void*); /* +0x110 */
-    void (*pfn_PS2glEdgeFlag)(unsigned char); /* +0x114 */
-    void (*pfn_PS2glEdgeFlagPointer)(int, void*); /* +0x118 */
-    void (*pfn_PS2glEdgeFlagv)(unsigned char*); /* +0x11c */
-    void (*pfn_PS2glEnable)(unsigned int); /* +0x120 */
-    void (*pfn_PS2glEnableClientState)(unsigned int); /* +0x124 */
-    void (*pfn_PS2glEnd)(void); /* +0x128 */
-    void (*pfn_PS2glEndList)(void); /* +0x12c */
-    void (*pfn_PS2glEvalCoord1d)(double); /* +0x130 */
-    void (*pfn_PS2glEvalCoord1dv)(double*); /* +0x134 */
-    void (*pfn_PS2glEvalCoord1f)(float); /* +0x138 */
-    void (*pfn_PS2glEvalCoord1fv)(float*); /* +0x13c */
-    void (*pfn_PS2glEvalCoord2d)(double, double); /* +0x140 */
-    void (*pfn_PS2glEvalCoord2dv)(double*); /* +0x144 */
-    void (*pfn_PS2glEvalCoord2f)(float, float); /* +0x148 */
-    void (*pfn_PS2glEvalCoord2fv)(float*); /* +0x14c */
-    void (*pfn_PS2glEvalMesh1)(unsigned int, int, int); /* +0x150 */
-    void (*pfn_PS2glEvalMesh2)(unsigned int, int, int, int, int); /* +0x154 */
-    void (*pfn_PS2glEvalPoint1)(int); /* +0x158 */
-    void (*pfn_PS2glEvalPoint2)(int, int); /* +0x15c */
-    void (*pfn_PS2glFeedbackBuffer)(int, unsigned int, float*); /* +0x160 */
-    void (*pfn_PS2glFinish)(void); /* +0x164 */
-    void (*pfn_PS2glFlush)(void); /* +0x168 */
-    void (*pfn_PS2glFogf)(unsigned int, float); /* +0x16c */
-    void (*pfn_PS2glFogfv)(unsigned int, float*); /* +0x170 */
-    void (*pfn_PS2glFogi)(unsigned int, int); /* +0x174 */
-    void (*pfn_PS2glFogiv)(unsigned int, int*); /* +0x178 */
-    void (*pfn_PS2glFrontFace)(unsigned int); /* +0x17c */
-    void (*pfn_PS2glFrustum)(double, double, double, double, double, double); /* +0x180 */
-    unsigned int (*pfn_PS2glGenLists)(int); /* +0x184 */
-    void (*pfn_PS2glGenTextures)(int, unsigned int*); /* +0x188 */
-    void (*pfn_PS2glGetBooleanv)(unsigned int, unsigned char*); /* +0x18c */
-    void (*pfn_PS2glGetClipPlane)(unsigned int, double*); /* +0x190 */
-    void (*pfn_PS2glGetDoublev)(unsigned int, double*); /* +0x194 */
-    unsigned int (*pfn_PS2glGetError)(void); /* +0x198 */
-    void (*pfn_PS2glGetFloatv)(unsigned int, float*); /* +0x19c */
-    void (*pfn_PS2glGetIntegerv)(unsigned int, int*); /* +0x1a0 */
-    void (*pfn_PS2glGetLightfv)(unsigned int, unsigned int, float*); /* +0x1a4 */
-    void (*pfn_PS2glGetLightiv)(unsigned int, unsigned int, int*); /* +0x1a8 */
-    void (*pfn_PS2glGetMapdv)(unsigned int, unsigned int, double*); /* +0x1ac */
-    void (*pfn_PS2glGetMapfv)(unsigned int, unsigned int, float*); /* +0x1b0 */
-    void (*pfn_PS2glGetMapiv)(unsigned int, unsigned int, int*); /* +0x1b4 */
-    void (*pfn_PS2glGetMaterialfv)(unsigned int, unsigned int, float*); /* +0x1b8 */
-    void (*pfn_PS2glGetMaterialiv)(unsigned int, unsigned int, int*); /* +0x1bc */
-    void (*pfn_PS2glGetPixelMapfv)(unsigned int, float*); /* +0x1c0 */
-    void (*pfn_PS2glGetPixelMapuiv)(unsigned int, unsigned int*); /* +0x1c4 */
-    void (*pfn_PS2glGetPixelMapusv)(unsigned int, unsigned short*); /* +0x1c8 */
-    void (*pfn_PS2glGetPointerv)(unsigned int, char**); /* +0x1cc */
-    void (*pfn_PS2glGetPolygonStipple)(unsigned char*); /* +0x1d0 */
-    unsigned char* (*pfn_PS2glGetString)(unsigned int); /* +0x1d4 */
-    void (*pfn_PS2glGetTexEnvfv)(unsigned int, unsigned int, float*); /* +0x1d8 */
-    void (*pfn_PS2glGetTexEnviv)(unsigned int, unsigned int, int*); /* +0x1dc */
-    void (*pfn_PS2glGetTexGendv)(unsigned int, unsigned int, double*); /* +0x1e0 */
-    void (*pfn_PS2glGetTexGenfv)(unsigned int, unsigned int, float*); /* +0x1e4 */
-    void (*pfn_PS2glGetTexGeniv)(unsigned int, unsigned int, int*); /* +0x1e8 */
-    void (*pfn_PS2glGetTexImage)(unsigned int, int, unsigned int, unsigned int, void*); /* +0x1ec */
-    void (*pfn_PS2glGetTexLevelParameterfv)(unsigned int, int, unsigned int, float*); /* +0x1f0 */
-    void (*pfn_PS2glGetTexLevelParameteriv)(unsigned int, int, unsigned int, int*); /* +0x1f4 */
-    void (*pfn_PS2glGetTexParameterfv)(unsigned int, unsigned int, float*); /* +0x1f8 */
-    void (*pfn_PS2glGetTexParameteriv)(unsigned int, unsigned int, int*); /* +0x1fc */
-    void (*pfn_PS2glHint)(unsigned int, unsigned int); /* +0x200 */
-    void (*pfn_PS2glIndexMask)(unsigned int); /* +0x204 */
-    void (*pfn_PS2glIndexPointer)(unsigned int, int, void*); /* +0x208 */
-    void (*pfn_PS2glIndexd)(double); /* +0x20c */
-    void (*pfn_PS2glIndexdv)(double*); /* +0x210 */
-    void (*pfn_PS2glIndexf)(float); /* +0x214 */
-    void (*pfn_PS2glIndexfv)(float*); /* +0x218 */
-    void (*pfn_PS2glIndexi)(int); /* +0x21c */
-    void (*pfn_PS2glIndexiv)(int*); /* +0x220 */
-    void (*pfn_PS2glIndexs)(short); /* +0x224 */
-    void (*pfn_PS2glIndexsv)(short*); /* +0x228 */
-    void (*pfn_PS2glIndexub)(unsigned char); /* +0x22c */
-    void (*pfn_PS2glIndexubv)(unsigned char*); /* +0x230 */
-    void (*pfn_PS2glInitNames)(void); /* +0x234 */
-    void (*pfn_PS2glInterleavedArrays)(unsigned int, int, void*); /* +0x238 */
-    unsigned char (*pfn_PS2glIsEnabled)(unsigned int); /* +0x23c */
-    unsigned char (*pfn_PS2glIsList)(unsigned int); /* +0x240 */
-    unsigned char (*pfn_PS2glIsTexture)(unsigned int); /* +0x244 */
-    void (*pfn_PS2glLightModelf)(unsigned int, float); /* +0x248 */
-    void (*pfn_PS2glLightModelfv)(unsigned int, float*); /* +0x24c */
-    void (*pfn_PS2glLightModeli)(unsigned int, int); /* +0x250 */
-    void (*pfn_PS2glLightModeliv)(unsigned int, int*); /* +0x254 */
-    void (*pfn_PS2glLightf)(unsigned int, unsigned int, float); /* +0x258 */
-    void (*pfn_PS2glLightfv)(unsigned int, unsigned int, float*); /* +0x25c */
-    void (*pfn_PS2glLighti)(unsigned int, unsigned int, int); /* +0x260 */
-    void (*pfn_PS2glLightiv)(unsigned int, unsigned int, int*); /* +0x264 */
-    void (*pfn_PS2glLineStipple)(int, unsigned short); /* +0x268 */
-    void (*pfn_PS2glLineWidth)(float); /* +0x26c */
-    void (*pfn_PS2glListBase)(unsigned int); /* +0x270 */
-    void (*pfn_PS2glLoadIdentity)(void); /* +0x274 */
-    void (*pfn_PS2glLoadMatrixd)(double*); /* +0x278 */
-    void (*pfn_PS2glLoadMatrixf)(float*); /* +0x27c */
-    void (*pfn_PS2glLoadName)(unsigned int); /* +0x280 */
-    void (*pfn_PS2glLogicOp)(unsigned int); /* +0x284 */
-    void (*pfn_PS2glMap1d)(unsigned int, double, double, int, int, double*); /* +0x288 */
-    void (*pfn_PS2glMap1f)(unsigned int, float, float, int, int, float*); /* +0x28c */
-    void (*pfn_PS2glMap2d)(unsigned int, double, double, int, int, double, double, int, int, double*); /* +0x290 */
-    void (*pfn_PS2glMap2f)(unsigned int, float, float, int, int, float, float, int, int, float*); /* +0x294 */
-    void (*pfn_PS2glMapGrid1d)(int, double, double); /* +0x298 */
-    void (*pfn_PS2glMapGrid1f)(int, float, float); /* +0x29c */
-    void (*pfn_PS2glMapGrid2d)(int, double, double, int, double, double); /* +0x2a0 */
-    void (*pfn_PS2glMapGrid2f)(int, float, float, int, float, float); /* +0x2a4 */
-    void (*pfn_PS2glMaterialf)(unsigned int, unsigned int, float); /* +0x2a8 */
-    void (*pfn_PS2glMaterialfv)(unsigned int, unsigned int, float*); /* +0x2ac */
-    void (*pfn_PS2glMateriali)(unsigned int, unsigned int, int); /* +0x2b0 */
-    void (*pfn_PS2glMaterialiv)(unsigned int, unsigned int, int*); /* +0x2b4 */
-    void (*pfn_PS2glMatrixMode)(unsigned int); /* +0x2b8 */
-    void (*pfn_PS2glMultMatrixd)(double*); /* +0x2bc */
-    void (*pfn_PS2glMultMatrixf)(float*); /* +0x2c0 */
-    void (*pfn_PS2glNewList)(unsigned int, unsigned int); /* +0x2c4 */
-    void (*pfn_PS2glNormal3b)(signed char, signed char, signed char); /* +0x2c8 */
-    void (*pfn_PS2glNormal3bv)(signed char*); /* +0x2cc */
-    void (*pfn_PS2glNormal3d)(double, double, double); /* +0x2d0 */
-    void (*pfn_PS2glNormal3dv)(double*); /* +0x2d4 */
-    void (*pfn_PS2glNormal3f)(float, float, float); /* +0x2d8 */
-    void (*pfn_PS2glNormal3fv)(float*); /* +0x2dc */
-    void (*pfn_PS2glNormal3i)(int, int, int); /* +0x2e0 */
-    void (*pfn_PS2glNormal3iv)(int*); /* +0x2e4 */
-    void (*pfn_PS2glNormal3s)(short, short, short); /* +0x2e8 */
-    void (*pfn_PS2glNormal3sv)(short*); /* +0x2ec */
-    void (*pfn_PS2glNormalPointer)(unsigned int, int, void*); /* +0x2f0 */
-    void (*pfn_PS2glOrtho)(float, float, float, float, float, float); /* +0x2f4 */
-    void (*pfn_PS2glPassThrough)(float); /* +0x2f8 */
-    void (*pfn_PS2glPixelMapfv)(unsigned int, int, float*); /* +0x2fc */
-    void (*pfn_PS2glPixelMapuiv)(unsigned int, int, unsigned int*); /* +0x300 */
-    void (*pfn_PS2glPixelMapusv)(unsigned int, int, unsigned short*); /* +0x304 */
-    void (*pfn_PS2glPixelStoref)(unsigned int, float); /* +0x308 */
-    void (*pfn_PS2glPixelStorei)(unsigned int, int); /* +0x30c */
-    void (*pfn_PS2glPixelTransferf)(unsigned int, float); /* +0x310 */
-    void (*pfn_PS2glPixelTransferi)(unsigned int, int); /* +0x314 */
-    void (*pfn_PS2glPixelZoom)(float, float); /* +0x318 */
-    void (*pfn_PS2glPointSize)(float); /* +0x31c */
-    void (*pfn_PS2glPolygonMode)(unsigned int, unsigned int); /* +0x320 */
-    void (*pfn_PS2glPolygonOffset)(float, float); /* +0x324 */
-    void (*pfn_PS2glPolygonStipple)(unsigned char*); /* +0x328 */
-    void (*pfn_PS2glPopAttrib)(void); /* +0x32c */
-    void (*pfn_PS2glPopClientAttrib)(void); /* +0x330 */
-    void (*pfn_PS2glPopMatrix)(void); /* +0x334 */
-    void (*pfn_PS2glPopName)(void); /* +0x338 */
-    void (*pfn_PS2glPrioritizeTextures)(int, unsigned int*, float*); /* +0x33c */
-    void (*pfn_PS2glPushAttrib)(unsigned int); /* +0x340 */
-    void (*pfn_PS2glPushClientAttrib)(unsigned int); /* +0x344 */
-    void (*pfn_PS2glPushMatrix)(void); /* +0x348 */
-    void (*pfn_PS2glPushName)(unsigned int); /* +0x34c */
-    void (*pfn_PS2glRasterPos2d)(double, double); /* +0x350 */
-    void (*pfn_PS2glRasterPos2dv)(double*); /* +0x354 */
-    void (*pfn_PS2glRasterPos2f)(float, float); /* +0x358 */
-    void (*pfn_PS2glRasterPos2fv)(float*); /* +0x35c */
-    void (*pfn_PS2glRasterPos2i)(int, int); /* +0x360 */
-    void (*pfn_PS2glRasterPos2iv)(int*); /* +0x364 */
-    void (*pfn_PS2glRasterPos2s)(short, short); /* +0x368 */
-    void (*pfn_PS2glRasterPos2sv)(short*); /* +0x36c */
-    void (*pfn_PS2glRasterPos3d)(double, double, double); /* +0x370 */
-    void (*pfn_PS2glRasterPos3dv)(double*); /* +0x374 */
-    void (*pfn_PS2glRasterPos3f)(float, float, float); /* +0x378 */
-    void (*pfn_PS2glRasterPos3fv)(float*); /* +0x37c */
-    void (*pfn_PS2glRasterPos3i)(int, int, int); /* +0x380 */
-    void (*pfn_PS2glRasterPos3iv)(int*); /* +0x384 */
-    void (*pfn_PS2glRasterPos3s)(short, short, short); /* +0x388 */
-    void (*pfn_PS2glRasterPos3sv)(short*); /* +0x38c */
-    void (*pfn_PS2glRasterPos4d)(double, double, double, double); /* +0x390 */
-    void (*pfn_PS2glRasterPos4dv)(double*); /* +0x394 */
-    void (*pfn_PS2glRasterPos4f)(float, float, float, float); /* +0x398 */
-    void (*pfn_PS2glRasterPos4fv)(float*); /* +0x39c */
-    void (*pfn_PS2glRasterPos4i)(int, int, int, int); /* +0x3a0 */
-    void (*pfn_PS2glRasterPos4iv)(int*); /* +0x3a4 */
-    void (*pfn_PS2glRasterPos4s)(short, short, short, short); /* +0x3a8 */
-    void (*pfn_PS2glRasterPos4sv)(short*); /* +0x3ac */
-    void (*pfn_PS2glReadBuffer)(unsigned int); /* +0x3b0 */
-    void (*pfn_PS2glReadPixels)(int, int, int, int, unsigned int, unsigned int, void*); /* +0x3b4 */
-    void (*pfn_PS2glRectd)(double, double, double, double); /* +0x3b8 */
-    void (*pfn_PS2glRectdv)(double*, double*); /* +0x3bc */
-    void (*pfn_PS2glRectf)(float, float, float, float); /* +0x3c0 */
-    void (*pfn_PS2glRectfv)(float*, float*); /* +0x3c4 */
-    void (*pfn_PS2glRecti)(int, int, int, int); /* +0x3c8 */
-    void (*pfn_PS2glRectiv)(int*, int*); /* +0x3cc */
-    void (*pfn_PS2glRects)(short, short, short, short); /* +0x3d0 */
-    void (*pfn_PS2glRectsv)(short*, short*); /* +0x3d4 */
-    int (*pfn_PS2glRenderMode)(unsigned int); /* +0x3d8 */
-    void (*pfn_PS2glRotated)(double, double, double, double); /* +0x3dc */
-    void (*pfn_PS2glRotatef)(float, float, float, float); /* +0x3e0 */
-    void (*pfn_PS2glScaled)(double, double, double); /* +0x3e4 */
-    void (*pfn_PS2glScalef)(float, float, float); /* +0x3e8 */
-    void (*pfn_PS2glScissor)(int, int, int, int); /* +0x3ec */
-    void (*pfn_PS2glSelectBuffer)(int, unsigned int*); /* +0x3f0 */
-    void (*pfn_PS2glShadeModel)(unsigned int); /* +0x3f4 */
-    void (*pfn_PS2glStencilFunc)(unsigned int, int, unsigned int); /* +0x3f8 */
-    void (*pfn_PS2glStencilMask)(unsigned int); /* +0x3fc */
-    void (*pfn_PS2glStencilOp)(unsigned int, unsigned int, unsigned int); /* +0x400 */
-    void (*pfn_PS2glTexCoord1d)(double); /* +0x404 */
-    void (*pfn_PS2glTexCoord1dv)(double*); /* +0x408 */
-    void (*pfn_PS2glTexCoord1f)(float); /* +0x40c */
-    void (*pfn_PS2glTexCoord1fv)(float*); /* +0x410 */
-    void (*pfn_PS2glTexCoord1i)(int); /* +0x414 */
-    void (*pfn_PS2glTexCoord1iv)(int*); /* +0x418 */
-    void (*pfn_PS2glTexCoord1s)(short); /* +0x41c */
-    void (*pfn_PS2glTexCoord1sv)(short*); /* +0x420 */
-    void (*pfn_PS2glTexCoord2d)(double, double); /* +0x424 */
-    void (*pfn_PS2glTexCoord2dv)(double*); /* +0x428 */
-    void (*pfn_PS2glTexCoord2f)(float, float); /* +0x42c */
-    void (*pfn_PS2glTexCoord2fv)(float*); /* +0x430 */
-    void (*pfn_PS2glTexCoord2i)(int, int); /* +0x434 */
-    void (*pfn_PS2glTexCoord2iv)(int*); /* +0x438 */
-    void (*pfn_PS2glTexCoord2s)(short, short); /* +0x43c */
-    void (*pfn_PS2glTexCoord2sv)(short*); /* +0x440 */
-    void (*pfn_PS2glTexCoord3d)(double, double, double); /* +0x444 */
-    void (*pfn_PS2glTexCoord3dv)(double*); /* +0x448 */
-    void (*pfn_PS2glTexCoord3f)(float, float, float); /* +0x44c */
-    void (*pfn_PS2glTexCoord3fv)(float*); /* +0x450 */
-    void (*pfn_PS2glTexCoord3i)(int, int, int); /* +0x454 */
-    void (*pfn_PS2glTexCoord3iv)(int*); /* +0x458 */
-    void (*pfn_PS2glTexCoord3s)(short, short, short); /* +0x45c */
-    void (*pfn_PS2glTexCoord3sv)(short*); /* +0x460 */
-    void (*pfn_PS2glTexCoord4d)(double, double, double, double); /* +0x464 */
-    void (*pfn_PS2glTexCoord4dv)(double*); /* +0x468 */
-    void (*pfn_PS2glTexCoord4f)(float, float, float, float); /* +0x46c */
-    void (*pfn_PS2glTexCoord4fv)(float*); /* +0x470 */
-    void (*pfn_PS2glTexCoord4i)(int, int, int, int); /* +0x474 */
-    void (*pfn_PS2glTexCoord4iv)(int*); /* +0x478 */
-    void (*pfn_PS2glTexCoord4s)(short, short, short, short); /* +0x47c */
-    void (*pfn_PS2glTexCoord4sv)(short*); /* +0x480 */
-    void (*pfn_PS2glTexCoordPointer)(int, unsigned int, int, void*); /* +0x484 */
-    void (*pfn_PS2glTexEnvf)(unsigned int, unsigned int, float); /* +0x488 */
-    void (*pfn_PS2glTexEnvfv)(unsigned int, unsigned int, float*); /* +0x48c */
-    void (*pfn_PS2glTexEnvi)(unsigned int, unsigned int, int); /* +0x490 */
-    void (*pfn_PS2glTexEnviv)(unsigned int, unsigned int, int*); /* +0x494 */
-    void (*pfn_PS2glTexGend)(unsigned int, unsigned int, double); /* +0x498 */
-    void (*pfn_PS2glTexGendv)(unsigned int, unsigned int, double*); /* +0x49c */
-    void (*pfn_PS2glTexGenf)(unsigned int, unsigned int, float); /* +0x4a0 */
-    void (*pfn_PS2glTexGenfv)(unsigned int, unsigned int, float*); /* +0x4a4 */
-    void (*pfn_PS2glTexGeni)(unsigned int, unsigned int, int); /* +0x4a8 */
-    void (*pfn_PS2glTexGeniv)(unsigned int, unsigned int, int*); /* +0x4ac */
-    void (*pfn_PS2glTexImage1D)(unsigned int, int, int, int, int, unsigned int, unsigned int, void*); /* +0x4b0 */
-    void (*pfn_PS2glTexImage2D)(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*); /* +0x4b4 */
-    void (*pfn_PS2glTexParameterf)(unsigned int, unsigned int, float); /* +0x4b8 */
-    void (*pfn_PS2glTexParameterfv)(unsigned int, unsigned int, float*); /* +0x4bc */
-    void (*pfn_PS2glTexParameteri)(unsigned int, unsigned int, int); /* +0x4c0 */
-    void (*pfn_PS2glTexParameteriv)(unsigned int, unsigned int, int*); /* +0x4c4 */
-    void (*pfn_PS2glTexSubImage1D)(unsigned int, int, int, int, unsigned int, unsigned int, void*); /* +0x4c8 */
-    void (*pfn_PS2glTexSubImage2D)(unsigned int, int, int, int, int, int, unsigned int, unsigned int, void*); /* +0x4cc */
-    void (*pfn_PS2glTranslated)(double, double, double); /* +0x4d0 */
-    void (*pfn_PS2glTranslatef)(float, float, float); /* +0x4d4 */
-    void (*pfn_PS2glVertex2d)(double, double); /* +0x4d8 */
-    void (*pfn_PS2glVertex2dv)(double*); /* +0x4dc */
-    void (*pfn_PS2glVertex2f)(float, float); /* +0x4e0 */
-    void (*pfn_PS2glVertex2fv)(float*); /* +0x4e4 */
-    void (*pfn_PS2glVertex2i)(int, int); /* +0x4e8 */
-    void (*pfn_PS2glVertex2iv)(int*); /* +0x4ec */
-    void (*pfn_PS2glVertex2s)(short, short); /* +0x4f0 */
-    void (*pfn_PS2glVertex2sv)(short*); /* +0x4f4 */
-    void (*pfn_PS2glVertex3d)(double, double, double); /* +0x4f8 */
-    void (*pfn_PS2glVertex3dv)(double*); /* +0x4fc */
-    void (*pfn_PS2glVertex3f)(float, float, float); /* +0x500 */
-    void (*pfn_PS2glVertex3fv)(float*); /* +0x504 */
-    void (*pfn_PS2glVertex3i)(int, int, int); /* +0x508 */
-    void (*pfn_PS2glVertex3iv)(int*); /* +0x50c */
-    void (*pfn_PS2glVertex3s)(short, short, short); /* +0x510 */
-    void (*pfn_PS2glVertex3sv)(short*); /* +0x514 */
-    void (*pfn_PS2glVertex4d)(double, double, double, double); /* +0x518 */
-    void (*pfn_PS2glVertex4dv)(double*); /* +0x51c */
-    void (*pfn_PS2glVertex4f)(float, float, float, float); /* +0x520 */
-    void (*pfn_PS2glVertex4fv)(float*); /* +0x524 */
-    void (*pfn_PS2glVertex4i)(int, int, int, int); /* +0x528 */
-    void (*pfn_PS2glVertex4iv)(int*); /* +0x52c */
-    void (*pfn_PS2glVertex4s)(short, short, short, short); /* +0x530 */
-    void (*pfn_PS2glVertex4sv)(short*); /* +0x534 */
-    void (*pfn_PS2glVertexPointer)(int, unsigned int, int, void*); /* +0x538 */
-    void (*pfn_PS2glViewport)(int, int, int, int); /* +0x53c */
-    void (*pfn_PS2glColorTableEXT)(unsigned int, unsigned int, int, unsigned int, unsigned int, void*); /* +0x540 */
-    void (*pfn_PS2glColorSubTableEXT)(unsigned int, int, int, unsigned int, unsigned int, void*); /* +0x544 */
-    void (*pfn_PS2glGetColorTableEXT)(unsigned int, unsigned int, unsigned int, void*); /* +0x548 */
-    void (*pfn_PS2glGetColorTableParameterivEXT)(unsigned int, unsigned int, int*); /* +0x54c */
-    void (*pfn_PS2glGetColorTableParameterfvEXT)(unsigned int, unsigned int, float*); /* +0x550 */
-    void (*pfn_PS2glSetGsRegister)(int, unsigned long, unsigned long); /* +0x554 */
-    void (*pfn_PS2glGetGsRegister)(int, unsigned long*); /* +0x558 */
-    void (*pfn_PS2glActiveTextureARB)(unsigned int); /* +0x55c */
-    void (*pfn_PS2glClientActiveTextureARB)(unsigned int); /* +0x560 */
-    void (*pfn_PS2glMultiTexCoord1dARB)(unsigned int, double); /* +0x564 */
-    void (*pfn_PS2glMultiTexCoord1dvARB)(unsigned int, double*); /* +0x568 */
-    void (*pfn_PS2glMultiTexCoord1fARB)(unsigned int, float); /* +0x56c */
-    void (*pfn_PS2glMultiTexCoord1fvARB)(unsigned int, float*); /* +0x570 */
-    void (*pfn_PS2glMultiTexCoord1iARB)(unsigned int, int); /* +0x574 */
-    void (*pfn_PS2glMultiTexCoord1ivARB)(unsigned int, int*); /* +0x578 */
-    void (*pfn_PS2glMultiTexCoord1sARB)(unsigned int, short); /* +0x57c */
-    void (*pfn_PS2glMultiTexCoord1svARB)(unsigned int, short*); /* +0x580 */
-    void (*pfn_PS2glMultiTexCoord2dARB)(unsigned int, double, double); /* +0x584 */
-    void (*pfn_PS2glMultiTexCoord2dvARB)(unsigned int, double*); /* +0x588 */
-    void (*pfn_PS2glMultiTexCoord2fARB)(unsigned int, float, float); /* +0x58c */
-    void (*pfn_PS2glMultiTexCoord2fvARB)(unsigned int, float*); /* +0x590 */
-    void (*pfn_PS2glMultiTexCoord2iARB)(unsigned int, int, int); /* +0x594 */
-    void (*pfn_PS2glMultiTexCoord2ivARB)(unsigned int, int*); /* +0x598 */
-    void (*pfn_PS2glMultiTexCoord2sARB)(unsigned int, short, short); /* +0x59c */
-    void (*pfn_PS2glMultiTexCoord2svARB)(unsigned int, short*); /* +0x5a0 */
-    void (*pfn_PS2glMultiTexCoord3dARB)(unsigned int, double, double, double); /* +0x5a4 */
-    void (*pfn_PS2glMultiTexCoord3dvARB)(unsigned int, double*); /* +0x5a8 */
-    void (*pfn_PS2glMultiTexCoord3fARB)(unsigned int, float, float, float); /* +0x5ac */
-    void (*pfn_PS2glMultiTexCoord3fvARB)(unsigned int, float*); /* +0x5b0 */
-    void (*pfn_PS2glMultiTexCoord3iARB)(unsigned int, int, int, int); /* +0x5b4 */
-    void (*pfn_PS2glMultiTexCoord3ivARB)(unsigned int, int*); /* +0x5b8 */
-    void (*pfn_PS2glMultiTexCoord3sARB)(unsigned int, short, short, short); /* +0x5bc */
-    void (*pfn_PS2glMultiTexCoord3svARB)(unsigned int, short*); /* +0x5c0 */
-    void (*pfn_PS2glMultiTexCoord4dARB)(unsigned int, double, double, double, double); /* +0x5c4 */
-    void (*pfn_PS2glMultiTexCoord4dvARB)(unsigned int, double*); /* +0x5c8 */
-    void (*pfn_PS2glMultiTexCoord4fARB)(unsigned int, float, float, float, float); /* +0x5cc */
-    void (*pfn_PS2glMultiTexCoord4fvARB)(unsigned int, float*); /* +0x5d0 */
-    void (*pfn_PS2glMultiTexCoord4iARB)(unsigned int, int, int, int, int); /* +0x5d4 */
-    void (*pfn_PS2glMultiTexCoord4ivARB)(unsigned int, int*); /* +0x5d8 */
-    void (*pfn_PS2glMultiTexCoord4sARB)(unsigned int, short, short, short, short); /* +0x5dc */
-    void (*pfn_PS2glMultiTexCoord4svARB)(unsigned int, short*); /* +0x5e0 */
-    void (*pfn_PS2glMultiColor3bARB)(unsigned int, signed char, signed char, signed char); /* +0x5e4 */
-    void (*pfn_PS2glMultiColor3bvARB)(unsigned int, signed char*); /* +0x5e8 */
-    void (*pfn_PS2glMultiColor3dARB)(unsigned int, double, double, double); /* +0x5ec */
-    void (*pfn_PS2glMultiColor3dvARB)(unsigned int, double*); /* +0x5f0 */
-    void (*pfn_PS2glMultiColor3fARB)(unsigned int, float, float, float); /* +0x5f4 */
-    void (*pfn_PS2glMultiColor3fvARB)(unsigned int, float*); /* +0x5f8 */
-    void (*pfn_PS2glMultiColor3iARB)(unsigned int, int, int, int); /* +0x5fc */
-    void (*pfn_PS2glMultiColor3ivARB)(unsigned int, int*); /* +0x600 */
-    void (*pfn_PS2glMultiColor3sARB)(unsigned int, short, short, short); /* +0x604 */
-    void (*pfn_PS2glMultiColor3svARB)(unsigned int, short*); /* +0x608 */
-    void (*pfn_PS2glMultiColor3ubARB)(unsigned int, unsigned char, unsigned char, unsigned char); /* +0x60c */
-    void (*pfn_PS2glMultiColor3ubvARB)(unsigned int, unsigned char*); /* +0x610 */
-    void (*pfn_PS2glMultiColor3uiARB)(unsigned int, unsigned int, unsigned int, unsigned int); /* +0x614 */
-    void (*pfn_PS2glMultiColor3uivARB)(unsigned int, unsigned int*); /* +0x618 */
-    void (*pfn_PS2glMultiColor3usARB)(unsigned int, unsigned short, unsigned short, unsigned short); /* +0x61c */
-    void (*pfn_PS2glMultiColor3usvARB)(unsigned int, unsigned short*); /* +0x620 */
-    void (*pfn_PS2glMultiColor4bARB)(unsigned int, signed char, signed char, signed char, signed char); /* +0x624 */
-    void (*pfn_PS2glMultiColor4bvARB)(unsigned int, signed char*); /* +0x628 */
-    void (*pfn_PS2glMultiColor4dARB)(unsigned int, double, double, double, double); /* +0x62c */
-    void (*pfn_PS2glMultiColor4dvARB)(unsigned int, double*); /* +0x630 */
-    void (*pfn_PS2glMultiColor4fARB)(unsigned int, float, float, float, float); /* +0x634 */
-    void (*pfn_PS2glMultiColor4fvARB)(unsigned int, float*); /* +0x638 */
-    void (*pfn_PS2glMultiColor4iARB)(unsigned int, int, int, int, int); /* +0x63c */
-    void (*pfn_PS2glMultiColor4ivARB)(unsigned int, int*); /* +0x640 */
-    void (*pfn_PS2glMultiColor4sARB)(unsigned int, short, short, short, short); /* +0x644 */
-    void (*pfn_PS2glMultiColor4svARB)(unsigned int, short*); /* +0x648 */
-    void (*pfn_PS2glMultiColor4ubARB)(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char); /* +0x64c */
-    void (*pfn_PS2glMultiColor4ubvARB)(unsigned int, unsigned char*); /* +0x650 */
-    void (*pfn_PS2glMultiColor4uiARB)(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int); /* +0x654 */
-    void (*pfn_PS2glMultiColor4uivARB)(unsigned int, unsigned int*); /* +0x658 */
-    void (*pfn_PS2glMultiColor4usARB)(unsigned int, unsigned short, unsigned short, unsigned short, unsigned short); /* +0x65c */
-    void (*pfn_PS2glMultiColor4usvARB)(unsigned int, unsigned short*); /* +0x660 */
-    void (*pfn_PS2glMultiColorMaskARB)(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char); /* +0x664 */
-    void (*pfn_PS2glMultiColorMaterialARB)(unsigned int, unsigned int, unsigned int); /* +0x668 */
-    void (*pfn_PS2glMultiColorPointerARB)(unsigned int, int, unsigned int, int, void*); /* +0x66c */
 };
 
 struct anon_184 {
@@ -3344,20 +2692,24 @@ void recPS2glActiveTextureARB(unsigned int texture);
 void plyPS2glActiveTextureARB(anon_138* pParam);
 void recPS2glAccum(unsigned int op, float value);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6000–6007 */
 /* worker A */
 void* memcpy(void* dest, const void* src, unsigned int count);
 void impPS2glSetGsRegister(int, unsigned long, unsigned long);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5942–5942 */
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5891–5932 */
 /* worker A */
 void PS2glListAssembleQuads(void);
 void PS2glListSaveBuffer(int);
+void impPS2glAccum(unsigned int op, float value);
+
+void plyPS2glAccum(anon_29* param0)
+{
+    impPS2glAccum(*(unsigned int*)param0, ((float*)param0)[1]);
+}
+
 /* Not original source, needs cleaning up: permuter-found inline cast that
  * reproduces the retail register allocation of the quad copies. */
 inline quad* PS2glAsQuad(float* p)
@@ -3365,92 +2717,68 @@ inline quad* PS2glAsQuad(float* p)
     return (quad*)p;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5882–5882 */
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5862–5862 */
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5842–5842 */
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5776–5776 */
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5756–5756 */
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5724–5731 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5682–5684 */
 void impPS2glTexSubImage2D(unsigned int target, int level, int xoffset, int yoffset, int width, int height, unsigned int format, unsigned int type, void* pixels);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5649–5649 */
 void impPS2glTexSubImage1D(unsigned int, int, int, int, unsigned int, unsigned int, void*);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5595–5602 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5541–5548 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5506–5508 */
 void impPS2glTexImage2D(unsigned int target, int level, int components, int width, int height, int border, unsigned int format, unsigned int type, void* pixels);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5472–5472 */
 void impPS2glTexImage1D(unsigned int target, int level, int components, int width, int border, unsigned int format, unsigned int type, void* pixels);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5417–5424 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5363–5370 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5314–5316 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5271–5278 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5216–5223 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4801–4823 */
 void PS2glSaveListCall(unsigned int eCode, float (*pData)[4]);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4596–4603 */
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4564–4572 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
@@ -3491,55 +2819,47 @@ void PS2glSaveListCall(unsigned int eCode, float (*pData)[4]);
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4173–4179 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4144–4150 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4115–4121 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3703–3719 */
+#pragma auto_inline on
+
+#pragma auto_inline reset
+
 /* worker A */
 void impPS2glOrtho(float, float, float, float, float, float);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3483–3490 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3428–3435 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3401–3411 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3367–3374 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3325–3325 */
 /* Full callback signature is preserved in tagPS2glApiTable. */
 void impPS2glMap2f(unsigned int target, float u1, float u2, int ustride, int uorder, float v1, float v2, int vstride, int vorder, float* points);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3280–3282 */
 void impPS2glMap2d(unsigned int target, double u1, double u2, int ustride, int uorder, double v1, double v2, int vstride, int vorder, double* points);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3024–3045 */
 /* worker B */
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2937–2944 */
 #pragma auto_inline on
 #pragma auto_inline on
 
@@ -3547,66 +2867,53 @@ void impPS2glMap2d(unsigned int target, double u1, double u2, int ustride, int u
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2963–2983 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3000–3007 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2956–2960 */
 void* memcpy(void* dest, const void* src, unsigned int count);
 void impPS2glLightfv(unsigned int light, unsigned int pname, float* params);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2886–2892 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2837–2843 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2668–2673 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2508–2514 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2459–2465 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2336–2342 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2281–2286 */
 #pragma auto_inline on
 
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2210–2242 */
 /* worker B */
 void PS2glListSaveVBuf(unsigned char EOP);
 void PS2glComputeBSfromBB(float* pfvBS, float* pBB);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2025–2059 */
 int PS2glInternalArraysSize(unsigned int mode, int count);
 int PS2glListSaveParamSpace(int space);
 void PS2glInternalDrawArrays(unsigned int mode, int first, int count, int stride, unsigned int flags);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1970–2022 */
 void impPS2glBegin(unsigned int mode);
 void impPS2glDrawArrays(unsigned int mode, int first, int count);
 void impPS2glEnd(void);
@@ -3614,34 +2921,26 @@ void impPS2glFlush(void);
 int VU1BufferFreeSpace(void);
 void GsUpdate(void);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1824–1824 */
 void impPS2glCopyTexSubImage2D(unsigned int, int, int, int, int, int, int, int);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1760–1760 */
 void impPS2glCopyTexImage2D(unsigned int, int, unsigned int, int, int, int, int, int);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1727–1727 */
 void impPS2glCopyTexImage1D(unsigned int, int, unsigned int, int, int, int, int);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 952–952 */
 void impPS2glBitmap(int, int, float, float, float, float, unsigned char*);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 860–912 */
 /* worker B */
 int Mode2Prim(unsigned int mode);
 void PS2glMergeBB(float* pDstBB, float* pSrcBB);
 void PS2glResetPrimBuffer(void);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 718–803 */
 void PS2glAssembleQuads(void);
 void PS2glFlushBuffer(int mode);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 618–715 */
 /* worker B */
 void PS2glVU1ListTexCoordsCubeMappingVectorTo2D(tagGLprimbuf* pPrimBuf);
 void impPS2glBegin(unsigned int mode);
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 511–517 */
 void recPS2glAccum(unsigned int op, float value)
 {
     anon_29* pParam;
@@ -3653,13 +2952,11 @@ void recPS2glAccum(unsigned int op, float value)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glAccum;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 531–531 */
 void plyPS2glActiveTextureARB(anon_138* pParam)
 {
     impPS2glActiveTextureARB(pParam->texture);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 535–540 */
 void recPS2glActiveTextureARB(unsigned int texture)
 {
     tagGLlistnode* pNode;
@@ -3668,13 +2965,11 @@ void recPS2glActiveTextureARB(unsigned int texture)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glActiveTextureARB;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 546–546 */
 void plyPS2glClientActiveTextureARB(anon_138* pParam)
 {
     impPS2glClientActiveTextureARB(pParam->texture);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 550–555 */
 void recPS2glClientActiveTextureARB(unsigned int texture)
 {
     tagGLlistnode* pNode;
@@ -3683,13 +2978,11 @@ void recPS2glClientActiveTextureARB(unsigned int texture)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glClientActiveTextureARB;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 569–569 */
 void plyPS2glAlphaFunc(anon_60* param0)
 {
     impPS2glAlphaFunc(param0->func, param0->ref);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 573–579 */
 void recPS2glAlphaFunc(unsigned int func, float ref)
 {
     anon_60* pParam;
@@ -3701,13 +2994,11 @@ void recPS2glAlphaFunc(unsigned int func, float ref)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glAlphaFunc;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 590–590 */
 void plyPS2glArrayElement(anon_166* pParam)
 {
     impPS2glArrayElement(pParam->i);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 594–599 */
 void recPS2glArrayElement(int i)
 {
     tagGLlistnode* pNode;
@@ -3824,7 +3115,6 @@ void PS2glExecuteListVBuf(tagGLprimbuf* pPrimBuf)
     PS2glFlushBuffer(1);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 810–855 */
 int Mode2Prim(unsigned int mode)
 {
     int iReturn;
@@ -3902,13 +3192,11 @@ void recPS2glBegin(unsigned int mode)
     g_PS2glContext.bInBeginEndPair = 1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 925–925 */
 void plyPS2glBindTexture(anon_40* param0)
 {
     impPS2glBindTexture(param0->target, param0->texture);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 929–935 */
 void recPS2glBindTexture(unsigned int target, unsigned int texture)
 {
     anon_40* pParam;
@@ -3925,7 +3213,6 @@ void plyPS2glBitmap(anon_83* pParam)
     impPS2glBitmap(pParam->width, pParam->height, pParam->xorig, pParam->yorig, pParam->xmove, pParam->ymove, *(unsigned char**)&pParam->bitmap);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 956–967 */
 void recPS2glBitmap(int width, int height, float xorig, float yorig, float xmove, float ymove, unsigned char* bitmap)
 {
     tagGLlistnode* pNode;
@@ -3942,13 +3229,11 @@ void recPS2glBitmap(int width, int height, float xorig, float yorig, float xmove
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glBitmap;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 979–979 */
 void plyPS2glBlendFunc(anon_65* param0)
 {
     impPS2glBlendFunc(param0->sfactor, param0->dfactor);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 983–989 */
 void recPS2glBlendFunc(unsigned int sfactor, unsigned int dfactor)
 {
     anon_65* pParam;
@@ -3960,13 +3245,11 @@ void recPS2glBlendFunc(unsigned int sfactor, unsigned int dfactor)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glBlendFunc;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1000–1000 */
 void plyPS2glCallList(anon_170* pParam)
 {
     impPS2glCallList(pParam->list);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1004–1009 */
 void recPS2glCallList(unsigned int list)
 {
     tagGLlistnode* pNode;
@@ -3975,13 +3258,11 @@ void recPS2glCallList(unsigned int list)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glCallList;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1022–1022 */
 void plyPS2glCallLists(anon_111* pParam)
 {
     impPS2glCallLists(pParam->n, pParam->type, pParam->lists);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1026–1033 */
 void recPS2glCallLists(int n, unsigned int type, void* lists)
 {
     tagGLlistnode* pNode;
@@ -4029,13 +3310,11 @@ void recPS2glCallLists(int n, unsigned int type, void* lists)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glCallLists;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1044–1044 */
 void plyPS2glClear(anon_81* pParam)
 {
     impPS2glClear(pParam->mask);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1048–1053 */
 void recPS2glClear(unsigned int mask)
 {
     tagGLlistnode* pNode;
@@ -4044,13 +3323,11 @@ void recPS2glClear(unsigned int mask)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glClear;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1067–1067 */
 void plyPS2glClearAccum(anon_20* pParam)
 {
     impPS2glClearAccum(pParam->red, pParam->green, pParam->blue, pParam->alpha);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1071–1079 */
 void recPS2glClearAccum(float red, float green, float blue, float alpha)
 {
     anon_20* pParam;
@@ -4064,13 +3341,11 @@ void recPS2glClearAccum(float red, float green, float blue, float alpha)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glClearAccum;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1093–1093 */
 void plyPS2glClearColor(anon_136* pParam)
 {
     impPS2glClearColor(pParam->red, pParam->green, pParam->blue, pParam->alpha);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1097–1105 */
 void recPS2glClearColor(float red, float green, float blue, float alpha)
 {
     anon_136* pParam;
@@ -4084,13 +3359,11 @@ void recPS2glClearColor(float red, float green, float blue, float alpha)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glClearColor;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1116–1116 */
 void plyPS2glClearDepth(anon_98* pParam)
 {
     impPS2glClearDepth(pParam->depth);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1120–1125 */
 void recPS2glClearDepth(double depth)
 {
     tagGLlistnode* pNode;
@@ -4099,13 +3372,11 @@ void recPS2glClearDepth(double depth)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glClearDepth;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1136–1136 */
 void plyPS2glClearIndex(anon_96* pParam)
 {
     impPS2glClearIndex(pParam->c);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1140–1145 */
 void recPS2glClearIndex(float c)
 {
     tagGLlistnode* pNode;
@@ -4114,13 +3385,11 @@ void recPS2glClearIndex(float c)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glClearIndex;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1156–1156 */
 void plyPS2glClearStencil(anon_93* pParam)
 {
     impPS2glClearStencil(pParam->s);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1160–1165 */
 void recPS2glClearStencil(int s)
 {
     tagGLlistnode* pNode;
@@ -4129,13 +3398,11 @@ void recPS2glClearStencil(int s)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glClearStencil;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1177–1177 */
 void plyPS2glClipPlane(anon_89* param0)
 {
     impPS2glClipPlane(param0->plane, (double*)param0->equation);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1181–1187 */
 void recPS2glClipPlane(unsigned int plane, double* equation)
 {
     tagGLlistnode* pNode;
@@ -4147,103 +3414,86 @@ void recPS2glClipPlane(unsigned int plane, double* equation)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glClipPlane;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1196–1198 */
 void recPS2glColor3b(signed char red, signed char green, signed char blue)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 127.0f; g_PS2glContext.valistColor[0][1] = (float)green / 127.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 127.0f; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1201–1203 */
 void recPS2glColor3d(double red, double green, double blue)
 {
     g_PS2glContext.valistColor[0][0] = (float)red; g_PS2glContext.valistColor[0][1] = (float)green; g_PS2glContext.valistColor[0][2] = (float)blue; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1206–1208 */
 void recPS2glColor3f(float red, float green, float blue)
 {
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1211–1213 */
 void recPS2glColor3i(int red, int green, int blue)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 2147483647.0f; g_PS2glContext.valistColor[0][1] = (float)green / 2147483647.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 2147483647.0f; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1216–1218 */
 void recPS2glColor3s(short red, short green, short blue)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 32767.0f; g_PS2glContext.valistColor[0][1] = (float)green / 32767.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 32767.0f; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1221–1223 */
 void recPS2glColor3ub(unsigned char red, unsigned char green, unsigned char blue)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 255.0f; g_PS2glContext.valistColor[0][1] = (float)green / 255.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 255.0f; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1226–1228 */
 void recPS2glColor3ui(unsigned int red, unsigned int green, unsigned int blue)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 4294967295.0f; g_PS2glContext.valistColor[0][1] = (float)green / 4294967295.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 4294967295.0f; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1231–1234 */
 void recPS2glColor3us(unsigned short red, unsigned short green, unsigned short blue)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 65535.0f; g_PS2glContext.valistColor[0][1] = (float)green / 65535.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 65535.0f; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1237–1240 */
 void recPS2glColor4b(signed char red, signed char green, signed char blue, signed char alpha)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 127.0f; g_PS2glContext.valistColor[0][1] = (float)green / 127.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 127.0f; g_PS2glContext.valistColor[0][3] = (float)alpha / 127.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1243–1272 */
 void recPS2glColor4f(float red, float green, float blue, float alpha)
 {
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1275–1277 */
 void recPS2glColor4d(double R, double G, double B, double A)
 {
     g_PS2glContext.valistColor[0][0] = (float)R; g_PS2glContext.valistColor[0][1] = (float)G; g_PS2glContext.valistColor[0][2] = (float)B; g_PS2glContext.valistColor[0][3] = (float)A; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1280–1283 */
 void recPS2glColor4i(int red, int green, int blue, int alpha)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 2147483647.0f; g_PS2glContext.valistColor[0][1] = (float)green / 2147483647.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 2147483647.0f; g_PS2glContext.valistColor[0][3] = (float)alpha / 2147483647.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1286–1289 */
 void recPS2glColor4s(short red, short green, short blue, short alpha)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 32767.0f; g_PS2glContext.valistColor[0][1] = (float)green / 32767.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 32767.0f; g_PS2glContext.valistColor[0][3] = (float)alpha / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1292–1295 */
 void recPS2glColor4ub(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 255.0f; g_PS2glContext.valistColor[0][1] = (float)green / 255.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 255.0f; g_PS2glContext.valistColor[0][3] = (float)alpha / 255.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1298–1301 */
 void recPS2glColor4ui(unsigned int red, unsigned int green, unsigned int blue, unsigned int alpha)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 4294967295.0f; g_PS2glContext.valistColor[0][1] = (float)green / 4294967295.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 4294967295.0f; g_PS2glContext.valistColor[0][3] = (float)alpha / 4294967295.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1304–1307 */
 void recPS2glColor4us(unsigned short red, unsigned short green, unsigned short blue, unsigned short alpha)
 {
     g_PS2glContext.valistColor[0][0] = (float)red / 65535.0f; g_PS2glContext.valistColor[0][1] = (float)green / 65535.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 65535.0f; g_PS2glContext.valistColor[0][3] = (float)alpha / 65535.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1310–1312 */
 void recPS2glColor3bv(signed char* v)
 {
     float blue, green, red;
@@ -4251,7 +3501,6 @@ void recPS2glColor3bv(signed char* v)
     g_PS2glContext.valistColor[0][3] = 1.0f; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][0] = red; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1315–1317 */
 void recPS2glColor3dv(double* v)
 {
     float red, green, blue;
@@ -4259,7 +3508,6 @@ void recPS2glColor3dv(double* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1320–1322 */
 void recPS2glColor3fv(float* v)
 {
     float red, green, blue;
@@ -4267,7 +3515,6 @@ void recPS2glColor3fv(float* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1325–1327 */
 void recPS2glColor3iv(int* v)
 {
     float blue, green, red;
@@ -4275,7 +3522,6 @@ void recPS2glColor3iv(int* v)
     g_PS2glContext.valistColor[0][3] = 1.0f; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][0] = red; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1330–1332 */
 void recPS2glColor3sv(short* v)
 {
     float blue, green, red;
@@ -4283,7 +3529,6 @@ void recPS2glColor3sv(short* v)
     g_PS2glContext.valistColor[0][3] = 1.0f; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][0] = red; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1335–1337 */
 void recPS2glColor3ubv(unsigned char* v)
 {
     float red, green, blue;
@@ -4291,7 +3536,6 @@ void recPS2glColor3ubv(unsigned char* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1340–1342 */
 void recPS2glColor3uiv(unsigned int* v)
 {
     float red, green, blue;
@@ -4299,7 +3543,6 @@ void recPS2glColor3uiv(unsigned int* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1345–1347 */
 void recPS2glColor3usv(unsigned short* v)
 {
     float red, green, blue;
@@ -4307,7 +3550,6 @@ void recPS2glColor3usv(unsigned short* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1350–1352 */
 void recPS2glColor4bv(signed char* v)
 {
     float alpha, blue, green, red;
@@ -4315,7 +3557,6 @@ void recPS2glColor4bv(signed char* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1355–1357 */
 void recPS2glColor4dv(double* v)
 {
     float red, green, blue, alpha;
@@ -4323,13 +3564,11 @@ void recPS2glColor4dv(double* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1360–1380 */
 void recPS2glColor4fv(float* v)
 {
     *(quad*)g_PS2glContext.valistColor[0] = *(quad*)v; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1383–1386 */
 void recPS2glColor4iv(int* v)
 {
     int alpha, blue, green, red;
@@ -4337,7 +3576,6 @@ void recPS2glColor4iv(int* v)
     g_PS2glContext.valistColor[0][3] = (float)alpha / 2147483647.0f; g_PS2glContext.valistColor[0][2] = (float)blue / 2147483647.0f; g_PS2glContext.valistColor[0][1] = (float)green / 2147483647.0f; g_PS2glContext.valistColor[0][0] = (float)red / 2147483647.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1389–1392 */
 void recPS2glColor4sv(short* v)
 {
     float alpha, blue, green, red;
@@ -4345,7 +3583,6 @@ void recPS2glColor4sv(short* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1395–1398 */
 void recPS2glColor4ubv(unsigned char* v)
 {
     float red, green, blue, alpha;
@@ -4353,7 +3590,6 @@ void recPS2glColor4ubv(unsigned char* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1401–1404 */
 void recPS2glColor4uiv(unsigned int* v)
 {
     float red, green, blue, alpha;
@@ -4361,7 +3597,6 @@ void recPS2glColor4uiv(unsigned int* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1407–1410 */
 void recPS2glColor4usv(unsigned short* v)
 {
     float red, green, blue, alpha;
@@ -4369,103 +3604,86 @@ void recPS2glColor4usv(unsigned short* v)
     g_PS2glContext.valistColor[0][0] = red; g_PS2glContext.valistColor[0][1] = green; g_PS2glContext.valistColor[0][2] = blue; g_PS2glContext.valistColor[0][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(0, &g_PS2glContext.valistColor[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1415–1417 */
 void recPS2glMultiColor3bARB(unsigned int texture, signed char red, signed char green, signed char blue)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 127.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 127.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 127.0f; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1420–1422 */
 void recPS2glMultiColor3dARB(unsigned int texture, double red, double green, double blue)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red; g_PS2glContext.valistColor[texture][1] = (float)green; g_PS2glContext.valistColor[texture][2] = (float)blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1425–1427 */
 void recPS2glMultiColor3fARB(unsigned int texture, float red, float green, float blue)
 {
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1430–1432 */
 void recPS2glMultiColor3iARB(unsigned int texture, int red, int green, int blue)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 2147483647.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 2147483647.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 2147483647.0f; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1435–1437 */
 void recPS2glMultiColor3sARB(unsigned int texture, short red, short green, short blue)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 32767.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 32767.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 32767.0f; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1440–1442 */
 void recPS2glMultiColor3ubARB(unsigned int texture, unsigned char red, unsigned char green, unsigned char blue)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 255.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 255.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 255.0f; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1445–1447 */
 void recPS2glMultiColor3uiARB(unsigned int texture, unsigned int red, unsigned int green, unsigned int blue)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 4294967295.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 4294967295.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 4294967295.0f; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1450–1453 */
 void recPS2glMultiColor3usARB(unsigned int texture, unsigned short red, unsigned short green, unsigned short blue)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 65535.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 65535.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 65535.0f; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1456–1459 */
 void recPS2glMultiColor4bARB(unsigned int texture, signed char red, signed char green, signed char blue, signed char alpha)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 127.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 127.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 127.0f; g_PS2glContext.valistColor[texture][3] = (float)alpha / 127.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1462–1473 */
 void recPS2glMultiColor4fARB(unsigned int texture, float red, float green, float blue, float alpha)
 {
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1476–1478 */
 void recPS2glMultiColor4dARB(unsigned int texture, double R, double G, double B, double A)
 {
     g_PS2glContext.valistColor[texture][0] = (float)R; g_PS2glContext.valistColor[texture][1] = (float)G; g_PS2glContext.valistColor[texture][2] = (float)B; g_PS2glContext.valistColor[texture][3] = (float)A; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1481–1484 */
 void recPS2glMultiColor4iARB(unsigned int texture, int red, int green, int blue, int alpha)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 2147483647.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 2147483647.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 2147483647.0f; g_PS2glContext.valistColor[texture][3] = (float)alpha / 2147483647.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1487–1490 */
 void recPS2glMultiColor4sARB(unsigned int texture, short red, short green, short blue, short alpha)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 32767.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 32767.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 32767.0f; g_PS2glContext.valistColor[texture][3] = (float)alpha / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1493–1496 */
 void recPS2glMultiColor4ubARB(unsigned int texture, unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 255.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 255.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 255.0f; g_PS2glContext.valistColor[texture][3] = (float)alpha / 255.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1499–1502 */
 void recPS2glMultiColor4uiARB(unsigned int texture, unsigned int red, unsigned int green, unsigned int blue, unsigned int alpha)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 4294967295.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 4294967295.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 4294967295.0f; g_PS2glContext.valistColor[texture][3] = (float)alpha / 4294967295.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1505–1508 */
 void recPS2glMultiColor4usARB(unsigned int texture, unsigned short red, unsigned short green, unsigned short blue, unsigned short alpha)
 {
     g_PS2glContext.valistColor[texture][0] = (float)red / 65535.0f; g_PS2glContext.valistColor[texture][1] = (float)green / 65535.0f; g_PS2glContext.valistColor[texture][2] = (float)blue / 65535.0f; g_PS2glContext.valistColor[texture][3] = (float)alpha / 65535.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1511–1513 */
 void recPS2glMultiColor3bvARB(unsigned int texture, signed char* v)
 {
     float red, green, blue;
@@ -4473,7 +3691,6 @@ void recPS2glMultiColor3bvARB(unsigned int texture, signed char* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1516–1518 */
 void recPS2glMultiColor3dvARB(unsigned int texture, double* v)
 {
     float red, green, blue;
@@ -4481,7 +3698,6 @@ void recPS2glMultiColor3dvARB(unsigned int texture, double* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1521–1523 */
 void recPS2glMultiColor3fvARB(unsigned int texture, float* v)
 {
     float red, green, blue;
@@ -4489,7 +3705,6 @@ void recPS2glMultiColor3fvARB(unsigned int texture, float* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1526–1528 */
 void recPS2glMultiColor3ivARB(unsigned int texture, int* v)
 {
     float blue, green, red;
@@ -4497,7 +3712,6 @@ void recPS2glMultiColor3ivARB(unsigned int texture, int* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1531–1533 */
 void recPS2glMultiColor3svARB(unsigned int texture, short* v)
 {
     float red, green, blue;
@@ -4505,7 +3719,6 @@ void recPS2glMultiColor3svARB(unsigned int texture, short* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1536–1538 */
 void recPS2glMultiColor3ubvARB(unsigned int texture, unsigned char* v)
 {
     float red, green, blue;
@@ -4513,7 +3726,6 @@ void recPS2glMultiColor3ubvARB(unsigned int texture, unsigned char* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1541–1543 */
 void recPS2glMultiColor3uivARB(unsigned int texture, unsigned int* v)
 {
     float red, green, blue;
@@ -4521,7 +3733,6 @@ void recPS2glMultiColor3uivARB(unsigned int texture, unsigned int* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1546–1548 */
 void recPS2glMultiColor3usvARB(unsigned int texture, unsigned short* v)
 {
     float red, green, blue;
@@ -4529,7 +3740,6 @@ void recPS2glMultiColor3usvARB(unsigned int texture, unsigned short* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = 1.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1551–1553 */
 void recPS2glMultiColor4bvARB(unsigned int texture, signed char* v)
 {
     float red, green, blue, alpha;
@@ -4537,7 +3747,6 @@ void recPS2glMultiColor4bvARB(unsigned int texture, signed char* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1556–1558 */
 void recPS2glMultiColor4dvARB(unsigned int texture, double* v)
 {
     float red, green, blue, alpha;
@@ -4545,13 +3754,11 @@ void recPS2glMultiColor4dvARB(unsigned int texture, double* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1561–1569 */
 void recPS2glMultiColor4fvARB(unsigned int texture, float* v)
 {
     *(quad*)g_PS2glContext.valistColor[texture] = *(quad*)v; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1572–1575 */
 void recPS2glMultiColor4ivARB(unsigned int texture, int* v)
 {
     float alpha, blue, green, red;
@@ -4559,7 +3766,6 @@ void recPS2glMultiColor4ivARB(unsigned int texture, int* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1578–1581 */
 void recPS2glMultiColor4svARB(unsigned int texture, short* v)
 {
     float red, green, blue, alpha;
@@ -4567,7 +3773,6 @@ void recPS2glMultiColor4svARB(unsigned int texture, short* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1584–1587 */
 void recPS2glMultiColor4ubvARB(unsigned int texture, unsigned char* v)
 {
     float red, green, blue, alpha;
@@ -4575,7 +3780,6 @@ void recPS2glMultiColor4ubvARB(unsigned int texture, unsigned char* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1590–1593 */
 void recPS2glMultiColor4uivARB(unsigned int texture, unsigned int* v)
 {
     float red, green, blue, alpha;
@@ -4583,7 +3787,6 @@ void recPS2glMultiColor4uivARB(unsigned int texture, unsigned int* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1596–1599 */
 void recPS2glMultiColor4usvARB(unsigned int texture, unsigned short* v)
 {
     float red, green, blue, alpha;
@@ -4591,13 +3794,11 @@ void recPS2glMultiColor4usvARB(unsigned int texture, unsigned short* v)
     g_PS2glContext.valistColor[texture][0] = red; g_PS2glContext.valistColor[texture][1] = green; g_PS2glContext.valistColor[texture][2] = blue; g_PS2glContext.valistColor[texture][3] = alpha; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(6, texture, &g_PS2glContext.valistColor[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1622–1622 */
 void plyPS2glColorMask(anon_154* pParam)
 {
     impPS2glColorMask(pParam->red, pParam->green, pParam->blue, pParam->alpha);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1626–1634 */
 void recPS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha)
 {
     anon_154* pParam;
@@ -4611,13 +3812,11 @@ void recPS2glColorMask(unsigned char red, unsigned char green, unsigned char blu
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glColorMask;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1646–1646 */
 void plyPS2glColorMaterial(anon_32* param0)
 {
     impPS2glColorMaterial(param0->face, param0->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1650–1656 */
 void recPS2glColorMaterial(unsigned int face, unsigned int mode)
 {
     anon_32* pParam;
@@ -4629,13 +3828,11 @@ void recPS2glColorMaterial(unsigned int face, unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glColorMaterial;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1697–1697 */
 void plyPS2glCopyPixels(anon_27* pParam)
 {
     impPS2glCopyPixels(pParam->x, pParam->y, pParam->width, pParam->height, pParam->type);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1701–1710 */
 void recPS2glCopyPixels(int x, int y, int width, int height, unsigned int type)
 {
     anon_27* pParam;
@@ -4655,7 +3852,6 @@ void plyPS2glCopyTexImage1D(anon_14* pParam)
     impPS2glCopyTexImage1D(pParam->target, pParam->level, pParam->internalFormat, pParam->x, pParam->y, pParam->width, pParam->border);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1731–1742 */
 void recPS2glCopyTexImage1D(unsigned int target, int level, unsigned int internalFormat, int x, int y, int width, int border)
 {
     anon_14* pParam;
@@ -4677,7 +3873,6 @@ void plyPS2glCopyTexImage2D(anon_24* pParam)
     impPS2glCopyTexImage2D(pParam->target, pParam->level, pParam->internalFormat, pParam->x, pParam->y, pParam->width, pParam->height, pParam->border);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1764–1776 */
 void recPS2glCopyTexImage2D(unsigned int target, int level, unsigned int internalFormat, int x, int y, int width, int height, int border)
 {
     anon_24* pParam;
@@ -4695,13 +3890,11 @@ void recPS2glCopyTexImage2D(unsigned int target, int level, unsigned int interna
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glCopyTexImage2D;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1792–1792 */
 void plyPS2glCopyTexSubImage1D(anon_91* pParam)
 {
     impPS2glCopyTexSubImage1D(pParam->target, pParam->level, pParam->xoffset, pParam->x, pParam->y, pParam->width);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1796–1806 */
 void recPS2glCopyTexSubImage1D(unsigned int target, int level, int xoffset, int x, int y, int width)
 {
     anon_91* pParam;
@@ -4722,7 +3915,6 @@ void plyPS2glCopyTexSubImage2D(anon_90* pParam)
     impPS2glCopyTexSubImage2D(pParam->target, pParam->level, pParam->xoffset, pParam->yoffset, pParam->x, pParam->y, pParam->width, pParam->height);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1828–1840 */
 void recPS2glCopyTexSubImage2D(unsigned int target, int level, int xoffset, int yoffset, int x, int y, int width, int height)
 {
     anon_90* pParam;
@@ -4740,13 +3932,11 @@ void recPS2glCopyTexSubImage2D(unsigned int target, int level, int xoffset, int 
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glCopyTexSubImage2D;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1851–1851 */
 void plyPS2glCullFace(anon_151* pParam)
 {
     impPS2glCullFace(pParam->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1855–1860 */
 void recPS2glCullFace(unsigned int mode)
 {
     tagGLlistnode* pNode;
@@ -4755,13 +3945,11 @@ void recPS2glCullFace(unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glCullFace;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1871–1871 */
 void plyPS2glDepthFunc(anon_147* pParam)
 {
     impPS2glDepthFunc(pParam->func);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1875–1880 */
 void recPS2glDepthFunc(unsigned int func)
 {
     tagGLlistnode* pNode;
@@ -4770,13 +3958,11 @@ void recPS2glDepthFunc(unsigned int func)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glDepthFunc;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1891–1891 */
 void plyPS2glDepthMask(anon_144* pParam)
 {
     impPS2glDepthMask(pParam->flag);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1895–1900 */
 void recPS2glDepthMask(unsigned char flag)
 {
     tagGLlistnode* pNode;
@@ -4785,13 +3971,11 @@ void recPS2glDepthMask(unsigned char flag)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glDepthMask;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1912–1912 */
 void plyPS2glDepthRange(anon_75* param0)
 {
     impPS2glDepthRange(param0->zNear, param0->zFar);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1916–1922 */
 void recPS2glDepthRange(double zNear, double zFar)
 {
     anon_75* pParam;
@@ -4803,13 +3987,11 @@ void recPS2glDepthRange(double zNear, double zFar)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glDepthRange;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1933–1933 */
 void plyPS2glDisable(anon_172* pParam)
 {
     impPS2glDisable(pParam->cap);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1937–1942 */
 void recPS2glDisable(unsigned int cap)
 {
     tagGLlistnode* pNode;
@@ -4818,13 +4000,11 @@ void recPS2glDisable(unsigned int cap)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glDisable;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1953–1953 */
 void plyPS2glDisableClientState(anon_171* pParam)
 {
     impPS2glDisableClientState(pParam->array);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 1957–1962 */
 void recPS2glDisableClientState(unsigned int array)
 {
     tagGLlistnode* pNode;
@@ -4920,13 +4100,11 @@ void recPS2glDrawArrays(unsigned int mode, int first, int count)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2070–2070 */
 void plyPS2glDrawBuffer(anon_84* pParam)
 {
     impPS2glDrawBuffer(pParam->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2074–2079 */
 void recPS2glDrawBuffer(unsigned int mode)
 {
     tagGLlistnode* pNode;
@@ -4935,13 +4113,11 @@ void recPS2glDrawBuffer(unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glDrawBuffer;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2085–2085 */
 void plyPS2glDrawElements(anon_11* pParam)
 {
     impPS2glDrawElements(pParam->mode, pParam->count, pParam->type, pParam->indices);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2089–2097 */
 void recPS2glDrawElements(unsigned int mode, int count, unsigned int type, void* indices)
 {
     tagGLlistnode* pNode;
@@ -4990,13 +4166,11 @@ void recPS2glDrawElements(unsigned int mode, int count, unsigned int type, void*
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glDrawElements;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2112–2112 */
 void plyPS2glDrawPixels(anon_5* pParam)
 {
     impPS2glDrawPixels(pParam->width, pParam->height, pParam->format, pParam->type, pParam->pixels);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2116–2125 */
 void recPS2glDrawPixels(int width, int height, unsigned int format, unsigned int type, void* pixels)
 {
     anon_5* pParam;
@@ -5011,13 +4185,11 @@ void recPS2glDrawPixels(int width, int height, unsigned int format, unsigned int
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glDrawPixels;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2136–2136 */
 void plyPS2glEdgeFlag(anon_164* pParam)
 {
     impPS2glEdgeFlag(pParam->flag);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2140–2145 */
 void recPS2glEdgeFlag(unsigned char flag)
 {
     tagGLlistnode* pNode;
@@ -5026,13 +4198,11 @@ void recPS2glEdgeFlag(unsigned char flag)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glEdgeFlag;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2156–2156 */
 void plyPS2glEdgeFlagv(anon_161* pParam)
 {
     impPS2glEdgeFlagv((void*)(pParam->flag));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2160–2165 */
 void recPS2glEdgeFlagv(unsigned char* flag)
 {
     tagGLlistnode* pNode;
@@ -5041,13 +4211,11 @@ void recPS2glEdgeFlagv(unsigned char* flag)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glEdgeFlagv;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2176–2176 */
 void plyPS2glEnable(anon_159* pParam)
 {
     impPS2glEnable(pParam->cap);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2180–2185 */
 void recPS2glEnable(unsigned int cap)
 {
     tagGLlistnode* pNode;
@@ -5056,13 +4224,11 @@ void recPS2glEnable(unsigned int cap)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glEnable;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2196–2196 */
 void plyPS2glEnableClientState(anon_156* pParam)
 {
     impPS2glEnableClientState(pParam->array);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2200–2205 */
 void recPS2glEnableClientState(unsigned int array)
 {
     tagGLlistnode* pNode;
@@ -5097,7 +4263,6 @@ void recPS2glEnd(void)
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2257–2259 */
 void recPS2glEvalCoord1d(double u)
 {
     recPS2glEvalCoord1f((float)u);
@@ -5105,7 +4270,6 @@ void recPS2glEvalCoord1d(double u)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2264–2266 */
 void recPS2glEvalCoord1dv(double* u)
 {
     recPS2glEvalCoord1f((float)u[0]);
@@ -5113,7 +4277,6 @@ void recPS2glEvalCoord1dv(double* u)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2277–2277 */
 void plyPS2glEvalCoord1f(anon_186* pParam)
 {
     impPS2glEvalCoord1f(pParam->u);
@@ -5130,13 +4293,11 @@ void recPS2glEvalCoord1f(float u)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2297–2297 */
 void plyPS2glEvalCoord1fv(anon_183* pParam)
 {
     impPS2glEvalCoord1fv((void*)(pParam->u));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2301–2306 */
 void recPS2glEvalCoord1fv(float* u)
 {
     tagGLlistnode* pNode;
@@ -5145,19 +4306,16 @@ void recPS2glEvalCoord1fv(float* u)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glEvalCoord1fv;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2311–2313 */
 void recPS2glEvalCoord2d(double u, double v)
 {
     recPS2glEvalCoord2f((float)u, (float)v);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2318–2320 */
 void recPS2glEvalCoord2dv(double* u)
 {
     recPS2glEvalCoord2f((float)u[0], (float)u[1]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2332–2332 */
 void plyPS2glEvalCoord2f(anon_55* pParam)
 {
     impPS2glEvalCoord2f(pParam->u, pParam->v);
@@ -5177,20 +4335,17 @@ void recPS2glEvalCoord2f(float u, float v)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2347–2349 */
 void recPS2glEvalCoord2fv(float* u)
 {
     recPS2glEvalCoord2f(u[0], u[1]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2362–2362 */
 void plyPS2glEvalMesh1(anon_43* pParam)
 {
     impPS2glEvalMesh1(pParam->mode, pParam->i1, pParam->i2);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2366–2373 */
 void recPS2glEvalMesh1(unsigned int mode, int i1, int i2)
 {
     anon_43* pParam;
@@ -5203,13 +4358,11 @@ void recPS2glEvalMesh1(unsigned int mode, int i1, int i2)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glEvalMesh1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2388–2388 */
 void plyPS2glEvalMesh2(anon_95* pParam)
 {
     impPS2glEvalMesh2(pParam->mode, pParam->i1, pParam->i2, pParam->j1, pParam->j2);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2392–2401 */
 void recPS2glEvalMesh2(unsigned int mode, int i1, int i2, int j1, int j2)
 {
     anon_95* pParam;
@@ -5224,13 +4377,11 @@ void recPS2glEvalMesh2(unsigned int mode, int i1, int i2, int j1, int j2)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glEvalMesh2;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2412–2412 */
 void plyPS2glEvalPoint1(anon_73* pParam)
 {
     impPS2glEvalPoint1(pParam->i);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2416–2421 */
 void recPS2glEvalPoint1(int i)
 {
     tagGLlistnode* pNode;
@@ -5239,13 +4390,11 @@ void recPS2glEvalPoint1(int i)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glEvalPoint1;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2433–2433 */
 void plyPS2glEvalPoint2(anon_68* param0)
 {
     impPS2glEvalPoint2(param0->i, param0->j);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2437–2443 */
 void recPS2glEvalPoint2(int i, int j)
 {
     anon_68* pParam;
@@ -5257,7 +4406,6 @@ void recPS2glEvalPoint2(int i, int j)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glEvalPoint2;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2455–2455 */
 void plyPS2glFogf(anon_15* param0)
 {
     impPS2glFogf(param0->pname, param0->param);
@@ -5276,13 +4424,11 @@ void recPS2glFogf(unsigned int pname, float param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2477–2477 */
 void plyPS2glFogfv(anon_70* param0)
 {
     impPS2glFogfv(param0->pname, param0->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2481–2492 */
 void recPS2glFogfv(unsigned int pname, float* params)
 {
     tagGLlistnode* pNode;
@@ -5301,7 +4447,6 @@ void recPS2glFogfv(unsigned int pname, float* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2504–2504 */
 void plyPS2glFogi(anon_23* param0)
 {
     impPS2glFogi(param0->pname, param0->param);
@@ -5320,13 +4465,11 @@ void recPS2glFogi(unsigned int pname, int param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2526–2526 */
 void plyPS2glFogiv(anon_69* param0)
 {
     impPS2glFogiv(param0->pname, param0->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2530–2541 */
 void recPS2glFogiv(unsigned int pname, int* params)
 {
     tagGLlistnode* pNode;
@@ -5345,13 +4488,11 @@ void recPS2glFogiv(unsigned int pname, int* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2552–2552 */
 void plyPS2glFrontFace(anon_163* pParam)
 {
     impPS2glFrontFace(pParam->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2556–2561 */
 void recPS2glFrontFace(unsigned int mode)
 {
     tagGLlistnode* pNode;
@@ -5360,13 +4501,11 @@ void recPS2glFrontFace(unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glFrontFace;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2577–2577 */
 void plyPS2glFrustum(anon_142* pParam)
 {
     impPS2glFrustum(pParam->left, pParam->right, pParam->bottom, pParam->top, pParam->zNear, pParam->zFar);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2581–2597 */
 void recPS2glFrustum(double left, double right, double bottom, double top, double zNear, double zFar)
 {
     unsigned int tmp;
@@ -5384,13 +4523,11 @@ void recPS2glFrustum(double left, double right, double bottom, double top, doubl
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glFrustum;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2609–2609 */
 void plyPS2glHint(anon_123* param0)
 {
     impPS2glHint(param0->target, param0->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2613–2619 */
 void recPS2glHint(unsigned int target, unsigned int mode)
 {
     anon_123* pParam;
@@ -5402,13 +4539,11 @@ void recPS2glHint(unsigned int target, unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glHint;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2630–2630 */
 void plyPS2glIndexMask(anon_36* pParam)
 {
     impPS2glIndexMask(pParam->mask);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2634–2639 */
 void recPS2glIndexMask(unsigned int mask)
 {
     tagGLlistnode* pNode;
@@ -5418,7 +4553,6 @@ void recPS2glIndexMask(unsigned int mask)
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2644–2646 */
 void recPS2glIndexd(double c)
 {
     recPS2glIndexf((float)c);
@@ -5426,7 +4560,6 @@ void recPS2glIndexd(double c)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2651–2653 */
 void recPS2glIndexdv(double* c)
 {
     recPS2glIndexf((float)c[0]);
@@ -5434,7 +4567,6 @@ void recPS2glIndexdv(double* c)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2664–2664 */
 void plyPS2glIndexf(anon_152* pParam)
 {
     impPS2glIndexf(pParam->c);
@@ -5451,13 +4583,11 @@ void recPS2glIndexf(float c)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2684–2684 */
 void plyPS2glIndexfv(anon_148* pParam)
 {
     impPS2glIndexfv((void*)(pParam->c));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2688–2693 */
 void recPS2glIndexfv(float* c)
 {
     tagGLlistnode* pNode;
@@ -5466,13 +4596,11 @@ void recPS2glIndexfv(float* c)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glIndexfv;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2704–2704 */
 void plyPS2glIndexi(anon_146* pParam)
 {
     impPS2glIndexi(pParam->c);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2708–2713 */
 void recPS2glIndexi(int c)
 {
     tagGLlistnode* pNode;
@@ -5481,13 +4609,11 @@ void recPS2glIndexi(int c)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glIndexi;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2724–2724 */
 void plyPS2glIndexiv(anon_141* pParam)
 {
     impPS2glIndexiv((void*)(pParam->c));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2728–2733 */
 void recPS2glIndexiv(int* c)
 {
     tagGLlistnode* pNode;
@@ -5496,13 +4622,11 @@ void recPS2glIndexiv(int* c)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glIndexiv;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2744–2744 */
 void plyPS2glIndexs(anon_140* pParam)
 {
     impPS2glIndexs(pParam->c);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2748–2753 */
 void recPS2glIndexs(short c)
 {
     tagGLlistnode* pNode;
@@ -5511,13 +4635,11 @@ void recPS2glIndexs(short c)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glIndexs;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2764–2764 */
 void plyPS2glIndexsv(anon_137* pParam)
 {
     impPS2glIndexsv((void*)(pParam->c));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2768–2773 */
 void recPS2glIndexsv(short* c)
 {
     tagGLlistnode* pNode;
@@ -5526,13 +4648,11 @@ void recPS2glIndexsv(short* c)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glIndexsv;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2784–2784 */
 void plyPS2glIndexub(anon_135* pParam)
 {
     impPS2glIndexub(pParam->c);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2788–2793 */
 void recPS2glIndexub(unsigned char c)
 {
     tagGLlistnode* pNode;
@@ -5541,13 +4661,11 @@ void recPS2glIndexub(unsigned char c)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glIndexub;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2804–2804 */
 void plyPS2glIndexubv(anon_130* pParam)
 {
     impPS2glIndexubv((void*)(pParam->c));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2808–2813 */
 void recPS2glIndexubv(unsigned char* c)
 {
     tagGLlistnode* pNode;
@@ -5556,7 +4674,6 @@ void recPS2glIndexubv(unsigned char* c)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glIndexubv;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2818–2821 */
 void recPS2glInitNames(void)
 {
     tagGLlistnode* pNode;
@@ -5564,7 +4681,6 @@ void recPS2glInitNames(void)
     pNode->pfns.pfnPlayVoid = impPS2glInitNames;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2833–2833 */
 void plyPS2glLightModelf(anon_6* param0)
 {
     impPS2glLightModelf(param0->pname, param0->param);
@@ -5583,13 +4699,11 @@ void recPS2glLightModelf(unsigned int pname, float param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2855–2855 */
 void plyPS2glLightModelfv(anon_47* param0)
 {
     impPS2glLightModelfv(param0->pname, param0->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2859–2870 */
 void recPS2glLightModelfv(unsigned int pname, float* params)
 {
     tagGLlistnode* pNode;
@@ -5608,7 +4722,6 @@ void recPS2glLightModelfv(unsigned int pname, float* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2882–2882 */
 void plyPS2glLightModeli(anon_74* param0)
 {
     impPS2glLightModeli(param0->pname, param0->param);
@@ -5627,13 +4740,11 @@ void recPS2glLightModeli(unsigned int pname, int param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2904–2904 */
 void plyPS2glLightModeliv(anon_105* param0)
 {
     impPS2glLightModeliv(param0->pname, param0->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2908–2920 */
 void recPS2glLightModeliv(unsigned int pname, int* params)
 {
     tagGLlistnode* pNode;
@@ -5652,7 +4763,6 @@ void recPS2glLightModeliv(unsigned int pname, int* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2933–2933 */
 void plyPS2glLightf(anon_77* pParam)
 {
     impPS2glLightf(pParam->light, pParam->pname, pParam->param);
@@ -5705,7 +4815,6 @@ void recPS2glLightfv(unsigned int light, unsigned int pname, float* params)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 2996–2996 */
 void plyPS2glLighti(anon_61* pParam)
 {
     impPS2glLighti(pParam->light, pParam->pname, pParam->param);
@@ -5747,13 +4856,11 @@ void recPS2glLightiv(unsigned int light, unsigned int pname, int* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3057–3057 */
 void plyPS2glLineStipple(anon_48* param0)
 {
     impPS2glLineStipple(param0->factor, param0->pattern);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3061–3067 */
 void recPS2glLineStipple(int factor, unsigned short pattern)
 {
     anon_48* pParam;
@@ -5765,13 +4872,11 @@ void recPS2glLineStipple(int factor, unsigned short pattern)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glLineStipple;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3078–3078 */
 void plyPS2glLineWidth(anon_87* pParam)
 {
     impPS2glLineWidth(pParam->width);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3082–3087 */
 void recPS2glLineWidth(float width)
 {
     tagGLlistnode* pNode;
@@ -5780,13 +4885,11 @@ void recPS2glLineWidth(float width)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glLineWidth;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3098–3098 */
 void plyPS2glListBase(anon_86* pParam)
 {
     impPS2glListBase(pParam->base);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3102–3107 */
 void recPS2glListBase(unsigned int base)
 {
     tagGLlistnode* pNode;
@@ -5795,7 +4898,6 @@ void recPS2glListBase(unsigned int base)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glListBase;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3112–3115 */
 void recPS2glLoadIdentity(void)
 {
     tagGLlistnode* pNode;
@@ -5803,13 +4905,11 @@ void recPS2glLoadIdentity(void)
     pNode->pfns.pfnPlayVoid = impPS2glLoadIdentity;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3126–3126 */
 void plyPS2glLoadMatrixd(anon_160* pParam)
 {
     impPS2glLoadMatrixd((void*)(pParam->m));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3130–3135 */
 void recPS2glLoadMatrixd(double* m)
 {
     tagGLlistnode* pNode;
@@ -5818,13 +4918,11 @@ void recPS2glLoadMatrixd(double* m)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glLoadMatrixd;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3146–3146 */
 void plyPS2glLoadMatrixf(anon_168* pParam)
 {
     impPS2glLoadMatrixf((void*)(pParam->m));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3150–3155 */
 void recPS2glLoadMatrixf(float* m)
 {
     tagGLlistnode* pNode;
@@ -5833,13 +4931,11 @@ void recPS2glLoadMatrixf(float* m)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glLoadMatrixf;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3166–3166 */
 void plyPS2glLoadName(anon_177* pParam)
 {
     impPS2glLoadName(pParam->name);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3170–3175 */
 void recPS2glLoadName(unsigned int name)
 {
     tagGLlistnode* pNode;
@@ -5848,13 +4944,11 @@ void recPS2glLoadName(unsigned int name)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glLoadName;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3186–3186 */
 void plyPS2glLogicOp(anon_174* pParam)
 {
     impPS2glLogicOp(pParam->opcode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3190–3195 */
 void recPS2glLogicOp(unsigned int opcode)
 {
     tagGLlistnode* pNode;
@@ -5863,13 +4957,11 @@ void recPS2glLogicOp(unsigned int opcode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glLogicOp;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3211–3211 */
 void plyPS2glMap1d(anon_167* pParam)
 {
     impPS2glMap1d(pParam->target, pParam->u1, pParam->u2, pParam->stride, pParam->order, pParam->points);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3215–3231 */
 void recPS2glMap1d(unsigned int target, double u1, double u2, int stride, int order, double* points)
 {
     unsigned int tmp;
@@ -5887,13 +4979,11 @@ void recPS2glMap1d(unsigned int target, double u1, double u2, int stride, int or
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glMap1d;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3247–3247 */
 void plyPS2glMap1f(anon_3* pParam)
 {
     impPS2glMap1f(pParam->target, pParam->u1, pParam->u2, pParam->stride, pParam->order, pParam->points);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3251–3261 */
 void recPS2glMap1f(unsigned int target, float u1, float u2, int stride, int order, float* points)
 {
     tagGLlistnode* pNode;
@@ -5914,7 +5004,6 @@ void plyPS2glMap2d(anon_44* pParam)
     impPS2glMap2d(pParam->target, pParam->u1, pParam->u2, pParam->ustride, pParam->uorder, pParam->v1, pParam->v2, pParam->vstride, pParam->vorder, (double*)pParam->points);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3285–3305 */
 void recPS2glMap2d(unsigned int target, double u1, double u2, int ustride, int uorder, double v1, double v2, int vstride, int vorder, double* points)
 {
     unsigned int tmp;
@@ -5941,7 +5030,6 @@ void plyPS2glMap2f(anon_94* pParam)
     impPS2glMap2f(pParam->target, pParam->u1, pParam->u2, pParam->ustride, pParam->uorder, pParam->v1, pParam->v2, pParam->vstride, pParam->vorder, *(float**)&pParam->points);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3329–3343 */
 void recPS2glMap2f(unsigned int target, float u1, float u2, int ustride, int uorder, float v1, float v2, int vstride, int vorder, float* points)
 {
     tagGLlistnode* pNode;
@@ -5962,7 +5050,6 @@ void recPS2glMap2f(unsigned int target, float u1, float u2, int ustride, int uor
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3348–3350 */
 void recPS2glMapGrid1d(int un, double u1, double u2)
 {
     recPS2glMapGrid1f(un, (float)u1, (float)u2);
@@ -5970,7 +5057,6 @@ void recPS2glMapGrid1d(int un, double u1, double u2)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3363–3363 */
 void plyPS2glMapGrid1f(anon_88* pParam)
 {
     impPS2glMapGrid1f(pParam->un, pParam->u1, pParam->u2);
@@ -5992,7 +5078,6 @@ void recPS2glMapGrid1f(int un, float u1, float u2)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3379–3381 */
 void recPS2glMapGrid2d(int un, double u1, double u2, int vn, double v1, double v2)
 {
     recPS2glMapGrid2f(un, (float)u1, (float)u2, vn, (float)v1, (float)v2);
@@ -6000,7 +5085,6 @@ void recPS2glMapGrid2d(int un, double u1, double u2, int vn, double v1, double v
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3397–3397 */
 void plyPS2glMapGrid2f(anon_113* pParam)
 {
     impPS2glMapGrid2f(pParam->un, pParam->u1, pParam->u2, pParam->vn, pParam->v1, pParam->v2);
@@ -6024,7 +5108,6 @@ void recPS2glMapGrid2f(int un, float u1, float u2, int vn, float v1, float v2)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3424–3424 */
 void plyPS2glMaterialf(anon_52* pParam)
 {
     impPS2glMaterialf(pParam->face, pParam->pname, pParam->param);
@@ -6044,13 +5127,11 @@ void recPS2glMaterialf(unsigned int face, unsigned int pname, float param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3448–3448 */
 void plyPS2glMaterialfv(anon_134* pParam)
 {
     impPS2glMaterialfv(pParam->face, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3452–3466 */
 void recPS2glMaterialfv(unsigned int face, unsigned int pname, float* params)
 {
     tagGLlistnode* pNode;
@@ -6070,7 +5151,6 @@ void recPS2glMaterialfv(unsigned int face, unsigned int pname, float* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3479–3479 */
 void plyPS2glMateriali(anon_35* pParam)
 {
     impPS2glMateriali(pParam->face, pParam->pname, pParam->param);
@@ -6090,13 +5170,11 @@ void recPS2glMateriali(unsigned int face, unsigned int pname, int param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3503–3503 */
 void plyPS2glMaterialiv(anon_115* pParam)
 {
     impPS2glMaterialiv(pParam->face, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3507–3521 */
 void recPS2glMaterialiv(unsigned int face, unsigned int pname, int* params)
 {
     tagGLlistnode* pNode;
@@ -6116,13 +5194,11 @@ void recPS2glMaterialiv(unsigned int face, unsigned int pname, int* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3532–3532 */
 void plyPS2glMatrixMode(anon_108* pParam)
 {
     impPS2glMatrixMode(pParam->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3536–3541 */
 void recPS2glMatrixMode(unsigned int mode)
 {
     tagGLlistnode* pNode;
@@ -6131,13 +5207,11 @@ void recPS2glMatrixMode(unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glMatrixMode;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3552–3552 */
 void plyPS2glMultMatrixd(anon_107* pParam)
 {
     impPS2glMultMatrixd((void*)(pParam->m));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3556–3561 */
 void recPS2glMultMatrixd(double* m)
 {
     tagGLlistnode* pNode;
@@ -6146,13 +5220,11 @@ void recPS2glMultMatrixd(double* m)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glMultMatrixd;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3572–3572 */
 void plyPS2glMultMatrixf(anon_117* pParam)
 {
     impPS2glMultMatrixf((void*)(pParam->m));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3576–3581 */
 void recPS2glMultMatrixf(float* m)
 {
     tagGLlistnode* pNode;
@@ -6161,13 +5233,11 @@ void recPS2glMultMatrixf(float* m)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glMultMatrixf;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3593–3593 */
 void plyPS2glNewList(anon_63* param0)
 {
     impPS2glNewList(param0->list, param0->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3597–3603 */
 void recPS2glNewList(unsigned int list, unsigned int mode)
 {
     anon_63* pParam;
@@ -6179,37 +5249,31 @@ void recPS2glNewList(unsigned int list, unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glNewList;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3613–3615 */
 void recPS2glNormal3b(signed char nx, signed char ny, signed char nz)
 {
     g_PS2glContext.vlistNormal[0] = (float)nx / 127.0f; g_PS2glContext.vlistNormal[1] = (float)ny / 127.0f; g_PS2glContext.vlistNormal[2] = (float)nz / 127.0f; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3618–3620 */
 void recPS2glNormal3s(short nx, short ny, short nz)
 {
     g_PS2glContext.vlistNormal[0] = (float)nx / 32767.0f; g_PS2glContext.vlistNormal[1] = (float)ny / 32767.0f; g_PS2glContext.vlistNormal[2] = (float)nz / 32767.0f; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3623–3625 */
 void recPS2glNormal3i(int nx, int ny, int nz)
 {
     g_PS2glContext.vlistNormal[0] = (float)nx / 2147483648.0f; g_PS2glContext.vlistNormal[1] = (float)ny / 2147483648.0f; g_PS2glContext.vlistNormal[2] = (float)nz / 2147483648.0f; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3628–3630 */
 void recPS2glNormal3d(double nx, double ny, double nz)
 {
     g_PS2glContext.vlistNormal[0] = (float)nx; g_PS2glContext.vlistNormal[1] = (float)ny; g_PS2glContext.vlistNormal[2] = (float)nz; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3633–3643 */
 void recPS2glNormal3f(float nx, float ny, float nz)
 {
     g_PS2glContext.vlistNormal[0] = nx; g_PS2glContext.vlistNormal[1] = ny; g_PS2glContext.vlistNormal[2] = nz; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3646–3648 */
 void recPS2glNormal3bv(signed char* v)
 {
     float x, y, z;
@@ -6217,7 +5281,6 @@ void recPS2glNormal3bv(signed char* v)
     g_PS2glContext.vlistNormal[0] = x; g_PS2glContext.vlistNormal[1] = y; g_PS2glContext.vlistNormal[2] = z; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3651–3653 */
 void recPS2glNormal3sv(short* v)
 {
     float x, y, z;
@@ -6225,14 +5288,12 @@ void recPS2glNormal3sv(short* v)
     g_PS2glContext.vlistNormal[0] = x; g_PS2glContext.vlistNormal[1] = y; g_PS2glContext.vlistNormal[2] = z; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3656–3658 */
 void recPS2glNormal3iv(int* v)
 {
     float z = (float)v[2] / 2147483648.0f, y = (float)v[1] / 2147483648.0f, x = (float)v[0] / 2147483648.0f;
     g_PS2glContext.vlistNormal[0] = x; g_PS2glContext.vlistNormal[1] = y; g_PS2glContext.vlistNormal[2] = z; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3661–3663 */
 void recPS2glNormal3dv(double* v)
 {
     float x, y, z;
@@ -6240,13 +5301,11 @@ void recPS2glNormal3dv(double* v)
     g_PS2glContext.vlistNormal[0] = x; g_PS2glContext.vlistNormal[1] = y; g_PS2glContext.vlistNormal[2] = z; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3666–3676 */
 void recPS2glNormal3fv(float* v)
 {
     g_PS2glContext.vlistNormal[0] = v[0]; g_PS2glContext.vlistNormal[1] = v[1]; g_PS2glContext.vlistNormal[2] = v[2]; g_PS2glContext.vlistNormal[3] = 0.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(2, (float (*)[4])g_PS2glContext.vlistNormal);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3698–3700 */
 void plyPS2glOrtho(anon_82* pParam)
 {
     impPS2glOrtho(pParam->left, pParam->right, pParam->bottom, pParam->top, pParam->zNear, pParam->zFar);
@@ -6269,13 +5328,11 @@ void recPS2glOrtho(float left, float right, float bottom, float top, float zNear
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glOrtho;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3730–3730 */
 void plyPS2glPassThrough(anon_110* pParam)
 {
     impPS2glPassThrough(pParam->token);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3734–3739 */
 void recPS2glPassThrough(float token)
 {
     tagGLlistnode* pNode;
@@ -6284,13 +5341,11 @@ void recPS2glPassThrough(float token)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPassThrough;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3752–3752 */
 void plyPS2glPixelMapfv(anon_51* pParam)
 {
     impPS2glPixelMapfv(pParam->map, pParam->mapsize, pParam->values);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3756–3763 */
 void recPS2glPixelMapfv(unsigned int map, int mapsize, float* values)
 {
     tagGLlistnode* pNode;
@@ -6303,13 +5358,11 @@ void recPS2glPixelMapfv(unsigned int map, int mapsize, float* values)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPixelMapfv;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3776–3776 */
 void plyPS2glPixelMapuiv(anon_12* pParam)
 {
     impPS2glPixelMapuiv(pParam->map, pParam->mapsize, pParam->values);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3780–3787 */
 void recPS2glPixelMapuiv(unsigned int map, int mapsize, unsigned int* values)
 {
     tagGLlistnode* pNode;
@@ -6322,13 +5375,11 @@ void recPS2glPixelMapuiv(unsigned int map, int mapsize, unsigned int* values)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPixelMapuiv;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3800–3800 */
 void plyPS2glPixelMapusv(anon_59* pParam)
 {
     impPS2glPixelMapusv(pParam->map, pParam->mapsize, pParam->values);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3804–3811 */
 void recPS2glPixelMapusv(unsigned int map, int mapsize, unsigned short* values)
 {
     tagGLlistnode* pNode;
@@ -6341,13 +5392,11 @@ void recPS2glPixelMapusv(unsigned int map, int mapsize, unsigned short* values)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPixelMapusv;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3823–3823 */
 void plyPS2glPixelTransferf(anon_4* param0)
 {
     impPS2glPixelTransferf(param0->pname, param0->param);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3827–3833 */
 void recPS2glPixelTransferf(unsigned int pname, float param)
 {
     anon_4* pParam;
@@ -6359,13 +5408,11 @@ void recPS2glPixelTransferf(unsigned int pname, float param)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPixelTransferf;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3845–3845 */
 void plyPS2glPixelTransferi(anon_54* param0)
 {
     impPS2glPixelTransferi(param0->pname, param0->param);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3849–3855 */
 void recPS2glPixelTransferi(unsigned int pname, int param)
 {
     anon_54* pParam;
@@ -6377,13 +5424,11 @@ void recPS2glPixelTransferi(unsigned int pname, int param)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPixelTransferi;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3867–3867 */
 void plyPS2glPixelZoom(anon_0* pParam)
 {
     impPS2glPixelZoom(pParam->xfactor, pParam->yfactor);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3871–3877 */
 void recPS2glPixelZoom(float xfactor, float yfactor)
 {
     anon_0* pParam;
@@ -6395,13 +5440,11 @@ void recPS2glPixelZoom(float xfactor, float yfactor)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPixelZoom;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3888–3888 */
 void plyPS2glPointSize(anon_124* pParam)
 {
     impPS2glPointSize(pParam->size);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3892–3897 */
 void recPS2glPointSize(float size)
 {
     tagGLlistnode* pNode;
@@ -6410,13 +5453,11 @@ void recPS2glPointSize(float size)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPointSize;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3909–3909 */
 void plyPS2glPolygonMode(anon_50* param0)
 {
     impPS2glPolygonMode(param0->face, param0->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3913–3919 */
 void recPS2glPolygonMode(unsigned int face, unsigned int mode)
 {
     anon_50* pParam;
@@ -6428,13 +5469,11 @@ void recPS2glPolygonMode(unsigned int face, unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPolygonMode;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3931–3931 */
 void plyPS2glPolygonOffset(anon_92* pParam)
 {
     impPS2glPolygonOffset(pParam->factor, pParam->units);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3935–3941 */
 void recPS2glPolygonOffset(float factor, float units)
 {
     anon_92* pParam;
@@ -6446,13 +5485,11 @@ void recPS2glPolygonOffset(float factor, float units)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPolygonOffset;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3952–3952 */
 void plyPS2glPolygonStipple(anon_184* pParam)
 {
     impPS2glPolygonStipple((void*)(pParam->mask));
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3956–3961 */
 void recPS2glPolygonStipple(unsigned char* mask)
 {
     tagGLlistnode* pNode;
@@ -6461,7 +5498,6 @@ void recPS2glPolygonStipple(unsigned char* mask)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPolygonStipple;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3966–3969 */
 void recPS2glPopAttrib(void)
 {
     tagGLlistnode* pNode;
@@ -6469,7 +5505,6 @@ void recPS2glPopAttrib(void)
     pNode->pfns.pfnPlayVoid = impPS2glPopAttrib;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3974–3977 */
 void recPS2glPopClientAttrib(void)
 {
     tagGLlistnode* pNode;
@@ -6477,7 +5512,6 @@ void recPS2glPopClientAttrib(void)
     pNode->pfns.pfnPlayVoid = impPS2glPopClientAttrib;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3982–3985 */
 void recPS2glPopMatrix(void)
 {
     tagGLlistnode* pNode;
@@ -6485,7 +5519,6 @@ void recPS2glPopMatrix(void)
     pNode->pfns.pfnPlayVoid = impPS2glPopMatrix;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 3990–3993 */
 void recPS2glPopName(void)
 {
     tagGLlistnode* pNode;
@@ -6493,13 +5526,11 @@ void recPS2glPopName(void)
     pNode->pfns.pfnPlayVoid = impPS2glPopName;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4006–4006 */
 void plyPS2glPrioritizeTextures(anon_67* pParam)
 {
     impPS2glPrioritizeTextures(pParam->n, pParam->textures, pParam->priorities);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4010–4017 */
 void recPS2glPrioritizeTextures(int n, unsigned int* textures, float* priorities)
 {
     tagGLlistnode* pNode;
@@ -6512,13 +5543,11 @@ void recPS2glPrioritizeTextures(int n, unsigned int* textures, float* priorities
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPrioritizeTextures;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4028–4028 */
 void plyPS2glPushAttrib(anon_1* pParam)
 {
     impPS2glPushAttrib(pParam->mask);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4032–4037 */
 void recPS2glPushAttrib(unsigned int mask)
 {
     tagGLlistnode* pNode;
@@ -6527,13 +5556,11 @@ void recPS2glPushAttrib(unsigned int mask)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPushAttrib;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4048–4048 */
 void plyPS2glPushClientAttrib(anon_189* pParam)
 {
     impPS2glPushClientAttrib(pParam->mask);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4052–4057 */
 void recPS2glPushClientAttrib(unsigned int mask)
 {
     tagGLlistnode* pNode;
@@ -6542,7 +5569,6 @@ void recPS2glPushClientAttrib(unsigned int mask)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPushClientAttrib;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4062–4065 */
 void recPS2glPushMatrix(void)
 {
     tagGLlistnode* pNode;
@@ -6550,13 +5576,11 @@ void recPS2glPushMatrix(void)
     pNode->pfns.pfnPlayVoid = impPS2glPushMatrix;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4076–4076 */
 void plyPS2glPushName(anon_85* pParam)
 {
     impPS2glPushName(pParam->name);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4080–4085 */
 void recPS2glPushName(unsigned int name)
 {
     tagGLlistnode* pNode;
@@ -6565,19 +5589,16 @@ void recPS2glPushName(unsigned int name)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glPushName;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4090–4092 */
 void recPS2glRasterPos2d(double x, double y)
 {
     recPS2glRasterPos2f(x, y);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4097–4099 */
 void recPS2glRasterPos2dv(double* v)
 {
     recPS2glRasterPos2f((float)v[0], (float)v[1]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4111–4111 */
 void plyPS2glRasterPos2f(anon_13* pParam)
 {
     impPS2glRasterPos2f(pParam->x, pParam->y);
@@ -6597,14 +5618,12 @@ void recPS2glRasterPos2f(float x, float y)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4126–4128 */
 void recPS2glRasterPos2fv(float* v)
 {
     recPS2glRasterPos2f(v[0], v[1]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4140–4140 */
 void plyPS2glRasterPos2i(anon_62* param0)
 {
     impPS2glRasterPos2i(param0->x, param0->y);
@@ -6624,14 +5643,12 @@ void recPS2glRasterPos2i(int x, int y)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4155–4157 */
 void recPS2glRasterPos2iv(int* v)
 {
     recPS2glRasterPos2i(v[0], v[1]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4169–4169 */
 void plyPS2glRasterPos2s(anon_45* param0)
 {
     impPS2glRasterPos2s(param0->x, param0->y);
@@ -6651,33 +5668,28 @@ void recPS2glRasterPos2s(short x, short y)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4184–4186 */
 void recPS2glRasterPos2sv(short* v)
 {
     recPS2glRasterPos2s(v[0], v[1]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4191–4193 */
 void recPS2glRasterPos3d(double x, double y, double z)
 {
     recPS2glRasterPos3f((float)x, (float)y, (float)z);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4198–4200 */
 void recPS2glRasterPos3dv(double* v)
 {
     recPS2glRasterPos3f((float)v[0], (float)v[1], (float)v[2]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4213–4213 */
 void plyPS2glRasterPos3f(anon_76* pParam)
 {
     impPS2glRasterPos3f(pParam->x, pParam->y, pParam->z);
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4217–4224 */
 void recPS2glRasterPos3f(float x, float y, float z)
 {
     tagGLlistnode* pNode;
@@ -6692,21 +5704,18 @@ void recPS2glRasterPos3f(float x, float y, float z)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4229–4231 */
 void recPS2glRasterPos3fv(float* v)
 {
     recPS2glRasterPos3f(v[0], v[1], v[2]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4244–4244 */
 void plyPS2glRasterPos3i(anon_34* pParam)
 {
     impPS2glRasterPos3i(pParam->x, pParam->y, pParam->z);
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4248–4255 */
 void recPS2glRasterPos3i(int x, int y, int z)
 {
     anon_34* pParam;
@@ -6721,21 +5730,18 @@ void recPS2glRasterPos3i(int x, int y, int z)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4260–4262 */
 void recPS2glRasterPos3iv(int* v)
 {
     recPS2glRasterPos3i(v[0], v[1], v[2]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4275–4275 */
 void plyPS2glRasterPos3s(anon_57* pParam)
 {
     impPS2glRasterPos3s(pParam->x, pParam->y, pParam->z);
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4279–4286 */
 void recPS2glRasterPos3s(short x, short y, short z)
 {
     anon_57* pParam;
@@ -6750,33 +5756,28 @@ void recPS2glRasterPos3s(short x, short y, short z)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4291–4293 */
 void recPS2glRasterPos3sv(short* v)
 {
     recPS2glRasterPos3s(v[0], v[1], v[2]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4298–4300 */
 void recPS2glRasterPos4d(double x, double y, double z, double w)
 {
     recPS2glRasterPos4f((float)x, (float)y, (float)z, (float)w);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4305–4307 */
 void recPS2glRasterPos4dv(double* v)
 {
     recPS2glRasterPos4f((float)v[0], (float)v[1], (float)v[2], (float)v[3]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4321–4321 */
 void plyPS2glRasterPos4f(anon_125* pParam)
 {
     impPS2glRasterPos4f(pParam->x, pParam->y, pParam->z, pParam->w);
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4325–4333 */
 void recPS2glRasterPos4f(float x, float y, float z, float w)
 {
     tagGLlistnode* pNode;
@@ -6792,21 +5793,18 @@ void recPS2glRasterPos4f(float x, float y, float z, float w)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4338–4340 */
 void recPS2glRasterPos4fv(float* v)
 {
     recPS2glRasterPos4f(v[0], v[1], v[2], v[3]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4354–4354 */
 void plyPS2glRasterPos4i(anon_149* pParam)
 {
     impPS2glRasterPos4i(pParam->x, pParam->y, pParam->z, pParam->w);
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4358–4366 */
 void recPS2glRasterPos4i(int x, int y, int z, int w)
 {
     anon_149* pParam;
@@ -6822,21 +5820,18 @@ void recPS2glRasterPos4i(int x, int y, int z, int w)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4371–4373 */
 void recPS2glRasterPos4iv(int* v)
 {
     recPS2glRasterPos4i(v[0], v[1], v[2], v[3]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4387–4387 */
 void plyPS2glRasterPos4s(anon_7* pParam)
 {
     impPS2glRasterPos4s(pParam->x, pParam->y, pParam->z, pParam->w);
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4391–4399 */
 void recPS2glRasterPos4s(short x, short y, short z, short w)
 {
     anon_7* pParam;
@@ -6852,20 +5847,17 @@ void recPS2glRasterPos4s(short x, short y, short z, short w)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4404–4406 */
 void recPS2glRasterPos4sv(short* v)
 {
     recPS2glRasterPos4s(v[0], v[1], v[2], v[3]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4417–4417 */
 void plyPS2glReadBuffer(anon_25* pParam)
 {
     impPS2glReadBuffer(pParam->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4421–4426 */
 void recPS2glReadBuffer(unsigned int mode)
 {
     tagGLlistnode* pNode;
@@ -6874,26 +5866,22 @@ void recPS2glReadBuffer(unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glReadBuffer;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4431–4433 */
 void recPS2glRectd(double x1, double y1, double x2, double y2)
 {
     recPS2glRectf((float)x1, (float)y1, (float)x2, (float)y2);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4438–4440 */
 void recPS2glRectdv(double* v1, double* v2)
 {
     recPS2glRectf((float)v1[0], (float)v1[1], (float)v2[0], (float)v2[1]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4454–4454 */
 void plyPS2glRectf(anon_10* pParam)
 {
     impPS2glRectf(pParam->x1, pParam->y1, pParam->x2, pParam->y2);
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4458–4466 */
 void recPS2glRectf(float x1, float y1, float x2, float y2)
 {
     tagGLlistnode* pNode;
@@ -6909,21 +5897,18 @@ void recPS2glRectf(float x1, float y1, float x2, float y2)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4471–4473 */
 void recPS2glRectfv(float* v1, float* v2)
 {
     recPS2glRectf(v1[0], v1[1], v2[0], v2[1]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4487–4487 */
 void plyPS2glRecti(anon_39* pParam)
 {
     impPS2glRecti(pParam->x1, pParam->y1, pParam->x2, pParam->y2);
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4491–4499 */
 void recPS2glRecti(int x1, int y1, int x2, int y2)
 {
     anon_39* pParam;
@@ -6939,21 +5924,18 @@ void recPS2glRecti(int x1, int y1, int x2, int y2)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4504–4506 */
 void recPS2glRectiv(int* v1, int* v2)
 {
     recPS2glRecti(v1[0], v1[1], v2[0], v2[1]);
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4520–4520 */
 void plyPS2glRects(anon_58* pParam)
 {
     impPS2glRects(pParam->x1, pParam->y1, pParam->x2, pParam->y2);
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4524–4532 */
 void recPS2glRects(short x1, short y1, short x2, short y2)
 {
     anon_58* pParam;
@@ -6969,7 +5951,6 @@ void recPS2glRects(short x1, short y1, short x2, short y2)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4537–4539 */
 void recPS2glRectsv(short* v1, short* v2)
 {
     recPS2glRects(v1[0], v1[1], v2[0], v2[1]);
@@ -6977,7 +5958,6 @@ void recPS2glRectsv(short* v1, short* v2)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4544–4546 */
 void recPS2glRotated(double angle, double x, double y, double z)
 {
     recPS2glRotatef((float)angle, (float)x, (float)y, (float)z);
@@ -6985,7 +5965,6 @@ void recPS2glRotated(double angle, double x, double y, double z)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4560–4560 */
 void plyPS2glRotatef(anon_131* pParam)
 {
     impPS2glRotatef(pParam->angle, pParam->x, pParam->y, pParam->z);
@@ -7008,7 +5987,6 @@ void recPS2glRotatef(float angle, float x, float y, float z)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4577–4579 */
 void recPS2glScaled(double x, double y, double z)
 {
     recPS2glScalef((float)x, (float)y, (float)z);
@@ -7016,7 +5994,6 @@ void recPS2glScaled(double x, double y, double z)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4592–4592 */
 void plyPS2glScalef(anon_112* pParam)
 {
     impPS2glScalef(pParam->x, pParam->y, pParam->z);
@@ -7037,13 +6014,11 @@ void recPS2glScalef(float x, float y, float z)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4617–4617 */
 void plyPS2glScissor(anon_46* pParam)
 {
     impPS2glScissor(pParam->x, pParam->y, pParam->width, pParam->height);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4621–4629 */
 void recPS2glScissor(int x, int y, int width, int height)
 {
     anon_46* pParam;
@@ -7057,13 +6032,11 @@ void recPS2glScissor(int x, int y, int width, int height)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glScissor;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4640–4640 */
 void plyPS2glShadeModel(anon_162* pParam)
 {
     impPS2glShadeModel(pParam->mode);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4644–4649 */
 void recPS2glShadeModel(unsigned int mode)
 {
     tagGLlistnode* pNode;
@@ -7072,13 +6045,11 @@ void recPS2glShadeModel(unsigned int mode)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glShadeModel;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4662–4662 */
 void plyPS2glStencilFunc(anon_100* pParam)
 {
     impPS2glStencilFunc(pParam->func, pParam->ref, pParam->mask);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4666–4673 */
 void recPS2glStencilFunc(unsigned int func, int ref, unsigned int mask)
 {
     anon_100* pParam;
@@ -7091,13 +6062,11 @@ void recPS2glStencilFunc(unsigned int func, int ref, unsigned int mask)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glStencilFunc;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4684–4684 */
 void plyPS2glStencilMask(anon_21* pParam)
 {
     impPS2glStencilMask(pParam->mask);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4688–4693 */
 void recPS2glStencilMask(unsigned int mask)
 {
     tagGLlistnode* pNode;
@@ -7106,13 +6075,11 @@ void recPS2glStencilMask(unsigned int mask)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glStencilMask;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4706–4706 */
 void plyPS2glStencilOp(anon_16* pParam)
 {
     impPS2glStencilOp(pParam->fail, pParam->zfail, pParam->zpass);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4710–4717 */
 void recPS2glStencilOp(unsigned int fail, unsigned int zfail, unsigned int zpass)
 {
     anon_16* pParam;
@@ -7125,7 +6092,6 @@ void recPS2glStencilOp(unsigned int fail, unsigned int zfail, unsigned int zpass
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glStencilOp;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4727–4729 */
 void recPS2glTexCoord1s(short s)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)s / 32767.0f;
@@ -7133,19 +6099,16 @@ void recPS2glTexCoord1s(short s)
         PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4732–4734 */
 void recPS2glTexCoord1i(int s)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)s / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4737–4739 */
 void recPS2glTexCoord1d(double s)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)s; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4742–4762 */
 void recPS2glTexCoord1f(float s)
 {
     g_PS2glContext.valistTexCoords[0][0] = s;
@@ -7153,25 +6116,21 @@ void recPS2glTexCoord1f(float s)
         PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4765–4767 */
 void recPS2glTexCoord1sv(short* v)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)v[0] / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4770–4772 */
 void recPS2glTexCoord1iv(int* v)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)v[0] / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4775–4777 */
 void recPS2glTexCoord1dv(double* v)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)v[0]; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4780–4782 */
 void recPS2glTexCoord1fv(float* v)
 {
     g_PS2glContext.valistTexCoords[0][0] = v[0];
@@ -7179,19 +6138,16 @@ void recPS2glTexCoord1fv(float* v)
         PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4786–4788 */
 void recPS2glTexCoord2s(short s, short t)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)s / 32767.0f; g_PS2glContext.valistTexCoords[0][1] = (float)t / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4791–4793 */
 void recPS2glTexCoord2i(int s, int t)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)s / 2147483648.0f; g_PS2glContext.valistTexCoords[0][1] = (float)t / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4796–4798 */
 void recPS2glTexCoord2d(double s, double t)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)s; g_PS2glContext.valistTexCoords[0][1] = (float)t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
@@ -7205,7 +6161,6 @@ void recPS2glTexCoord2f(float s, float t)
         PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4826–4828 */
 void recPS2glTexCoord2sv(short* v)
 {
     float s, t;
@@ -7213,7 +6168,6 @@ void recPS2glTexCoord2sv(short* v)
     g_PS2glContext.valistTexCoords[0][0] = s; g_PS2glContext.valistTexCoords[0][1] = t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4831–4833 */
 void recPS2glTexCoord2iv(int* v)
 {
     float s, t;
@@ -7221,7 +6175,6 @@ void recPS2glTexCoord2iv(int* v)
     g_PS2glContext.valistTexCoords[0][0] = s; g_PS2glContext.valistTexCoords[0][1] = t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4836–4838 */
 void recPS2glTexCoord2dv(double* v)
 {
     float s, t;
@@ -7229,38 +6182,32 @@ void recPS2glTexCoord2dv(double* v)
     g_PS2glContext.valistTexCoords[0][0] = s; g_PS2glContext.valistTexCoords[0][1] = t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4841–4843 */
 void recPS2glTexCoord2fv(float* v)
 {
     float s = v[0], t = v[1];
     g_PS2glContext.valistTexCoords[0][0] = s; g_PS2glContext.valistTexCoords[0][1] = t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4847–4849 */
 void recPS2glTexCoord3s(short s, short t, short r)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)s / 32767.0f; g_PS2glContext.valistTexCoords[0][1] = (float)t / 32767.0f; g_PS2glContext.valistTexCoords[0][2] = (float)r / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4852–4854 */
 void recPS2glTexCoord3i(int s, int t, int r)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)s / 2147483648.0f; g_PS2glContext.valistTexCoords[0][1] = (float)t / 2147483648.0f; g_PS2glContext.valistTexCoords[0][2] = (float)r / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4857–4859 */
 void recPS2glTexCoord3d(double s, double t, double r)
 {
     g_PS2glContext.valistTexCoords[0][0] = (float)s; g_PS2glContext.valistTexCoords[0][1] = (float)t; g_PS2glContext.valistTexCoords[0][2] = (float)r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4862–4887 */
 void recPS2glTexCoord3f(float s, float t, float r)
 {
     g_PS2glContext.valistTexCoords[0][0] = s; g_PS2glContext.valistTexCoords[0][1] = t; g_PS2glContext.valistTexCoords[0][2] = r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4890–4892 */
 void recPS2glTexCoord3sv(short* v)
 {
     float s, t, r;
@@ -7268,7 +6215,6 @@ void recPS2glTexCoord3sv(short* v)
     g_PS2glContext.valistTexCoords[0][0] = s; g_PS2glContext.valistTexCoords[0][1] = t; g_PS2glContext.valistTexCoords[0][2] = r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4895–4897 */
 void recPS2glTexCoord3iv(int* v)
 {
     float s, t, r;
@@ -7276,7 +6222,6 @@ void recPS2glTexCoord3iv(int* v)
     g_PS2glContext.valistTexCoords[0][0] = s; g_PS2glContext.valistTexCoords[0][1] = t; g_PS2glContext.valistTexCoords[0][2] = r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4900–4902 */
 void recPS2glTexCoord3dv(double* v)
 {
     float s, t, r;
@@ -7284,7 +6229,6 @@ void recPS2glTexCoord3dv(double* v)
     g_PS2glContext.valistTexCoords[0][0] = s; g_PS2glContext.valistTexCoords[0][1] = t; g_PS2glContext.valistTexCoords[0][2] = r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4905–4907 */
 void recPS2glTexCoord3fv(float* v)
 {
     float s, t, r;
@@ -7292,31 +6236,26 @@ void recPS2glTexCoord3fv(float* v)
     g_PS2glContext.valistTexCoords[0][0] = s; g_PS2glContext.valistTexCoords[0][1] = t; g_PS2glContext.valistTexCoords[0][2] = r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4911–4914 */
 void recPS2glTexCoord4s(short s, short t, short r, short q)
 {
     (*g_PS2glContext.pvlistTexCoord)[0] = (float)s / 32767.0f; (*g_PS2glContext.pvlistTexCoord)[1] = (float)t / 32767.0f; (*g_PS2glContext.pvlistTexCoord)[2] = (float)r / 32767.0f; (*g_PS2glContext.pvlistTexCoord)[3] = (float)q / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4917–4920 */
 void recPS2glTexCoord4i(int s, int t, int r, int q)
 {
     (*g_PS2glContext.pvlistTexCoord)[0] = (float)s / 2147483648.0f; (*g_PS2glContext.pvlistTexCoord)[1] = (float)t / 2147483648.0f; (*g_PS2glContext.pvlistTexCoord)[2] = (float)r / 2147483648.0f; (*g_PS2glContext.pvlistTexCoord)[3] = (float)q / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4923–4925 */
 void recPS2glTexCoord4d(double s, double t, double r, double q)
 {
     (*g_PS2glContext.pvlistTexCoord)[0] = (float)s; (*g_PS2glContext.pvlistTexCoord)[1] = (float)t; (*g_PS2glContext.pvlistTexCoord)[2] = (float)r; (*g_PS2glContext.pvlistTexCoord)[3] = (float)q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4928–4948 */
 void recPS2glTexCoord4f(float s, float t, float r, float q)
 {
     (*g_PS2glContext.pvlistTexCoord)[0] = s; (*g_PS2glContext.pvlistTexCoord)[1] = t; (*g_PS2glContext.pvlistTexCoord)[2] = r; (*g_PS2glContext.pvlistTexCoord)[3] = q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4951–4954 */
 void recPS2glTexCoord4sv(short* v)
 {
     float s, t, r, q;
@@ -7324,7 +6263,6 @@ void recPS2glTexCoord4sv(short* v)
     (*g_PS2glContext.pvlistTexCoord)[0] = s; (*g_PS2glContext.pvlistTexCoord)[1] = t; (*g_PS2glContext.pvlistTexCoord)[2] = r; (*g_PS2glContext.pvlistTexCoord)[3] = q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4957–4960 */
 void recPS2glTexCoord4iv(int* v)
 {
     float s, t, r, q;
@@ -7332,7 +6270,6 @@ void recPS2glTexCoord4iv(int* v)
     (*g_PS2glContext.pvlistTexCoord)[0] = s; (*g_PS2glContext.pvlistTexCoord)[1] = t; (*g_PS2glContext.pvlistTexCoord)[2] = r; (*g_PS2glContext.pvlistTexCoord)[3] = q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4963–4965 */
 void recPS2glTexCoord4dv(double* v)
 {
     float s, t, r, q;
@@ -7340,85 +6277,71 @@ void recPS2glTexCoord4dv(double* v)
     (*g_PS2glContext.pvlistTexCoord)[0] = s; (*g_PS2glContext.pvlistTexCoord)[1] = t; (*g_PS2glContext.pvlistTexCoord)[2] = r; (*g_PS2glContext.pvlistTexCoord)[3] = q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4968–4987 */
 void recPS2glTexCoord4fv(float* v)
 {
     *(quad*)g_PS2glContext.valistTexCoords[0] = *(quad*)v; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCall(3, &g_PS2glContext.valistTexCoords[0]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4991–4993 */
 void recPS2glMultiTexCoord1sARB(unsigned int texture, short s)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 4996–4998 */
 void recPS2glMultiTexCoord1iARB(unsigned int texture, int s)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5001–5003 */
 void recPS2glMultiTexCoord1dARB(unsigned int texture, double s)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5006–5014 */
 void recPS2glMultiTexCoord1fARB(unsigned int texture, float s)
 {
     g_PS2glContext.valistTexCoords[texture][0] = s; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5017–5019 */
 void recPS2glMultiTexCoord1svARB(unsigned int texture, short* v)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)v[0] / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5022–5024 */
 void recPS2glMultiTexCoord1ivARB(unsigned int texture, int* v)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)v[0] / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5027–5029 */
 void recPS2glMultiTexCoord1dvARB(unsigned int texture, double* v)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)v[0]; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5032–5034 */
 void recPS2glMultiTexCoord1fvARB(unsigned int texture, float* v)
 {
     g_PS2glContext.valistTexCoords[texture][0] = v[0]; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5038–5040 */
 void recPS2glMultiTexCoord2sARB(unsigned int texture, short s, short t)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s / 32767.0f; g_PS2glContext.valistTexCoords[texture][1] = (float)t / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5043–5045 */
 void recPS2glMultiTexCoord2iARB(unsigned int texture, int s, int t)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s / 2147483648.0f; g_PS2glContext.valistTexCoords[texture][1] = (float)t / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5048–5050 */
 void recPS2glMultiTexCoord2dARB(unsigned int texture, double s, double t)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s; g_PS2glContext.valistTexCoords[texture][1] = (float)t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5053–5062 */
 void recPS2glMultiTexCoord2fARB(unsigned int texture, float s, float t)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s; g_PS2glContext.valistTexCoords[texture][1] = (float)t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5065–5067 */
 void recPS2glMultiTexCoord2svARB(unsigned int texture, short* v)
 {
     float s, t;
@@ -7426,7 +6349,6 @@ void recPS2glMultiTexCoord2svARB(unsigned int texture, short* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5070–5072 */
 void recPS2glMultiTexCoord2ivARB(unsigned int texture, int* v)
 {
     float s, t;
@@ -7434,7 +6356,6 @@ void recPS2glMultiTexCoord2ivARB(unsigned int texture, int* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5075–5077 */
 void recPS2glMultiTexCoord2dvARB(unsigned int texture, double* v)
 {
     float s, t;
@@ -7442,7 +6363,6 @@ void recPS2glMultiTexCoord2dvARB(unsigned int texture, double* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5080–5082 */
 void recPS2glMultiTexCoord2fvARB(unsigned int texture, float* v)
 {
     float s, t;
@@ -7450,31 +6370,26 @@ void recPS2glMultiTexCoord2fvARB(unsigned int texture, float* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5086–5088 */
 void recPS2glMultiTexCoord3sARB(unsigned int texture, short s, short t, short r)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s / 32767.0f; g_PS2glContext.valistTexCoords[texture][1] = (float)t / 32767.0f; g_PS2glContext.valistTexCoords[texture][2] = (float)r / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5091–5093 */
 void recPS2glMultiTexCoord3iARB(unsigned int texture, int s, int t, int r)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s / 2147483648.0f; g_PS2glContext.valistTexCoords[texture][1] = (float)t / 2147483648.0f; g_PS2glContext.valistTexCoords[texture][2] = (float)r / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5096–5098 */
 void recPS2glMultiTexCoord3dARB(unsigned int texture, double s, double t, double r)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s; g_PS2glContext.valistTexCoords[texture][1] = (float)t; g_PS2glContext.valistTexCoords[texture][2] = (float)r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5101–5111 */
 void recPS2glMultiTexCoord3fARB(unsigned int texture, float s, float t, float r)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s; g_PS2glContext.valistTexCoords[texture][1] = (float)t; g_PS2glContext.valistTexCoords[texture][2] = (float)r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5114–5116 */
 void recPS2glMultiTexCoord3svARB(unsigned int texture, short* v)
 {
     float s, t, r;
@@ -7482,7 +6397,6 @@ void recPS2glMultiTexCoord3svARB(unsigned int texture, short* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; g_PS2glContext.valistTexCoords[texture][2] = r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5119–5121 */
 void recPS2glMultiTexCoord3ivARB(unsigned int texture, int* v)
 {
     float s, t, r;
@@ -7490,7 +6404,6 @@ void recPS2glMultiTexCoord3ivARB(unsigned int texture, int* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; g_PS2glContext.valistTexCoords[texture][2] = r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5124–5126 */
 void recPS2glMultiTexCoord3dvARB(unsigned int texture, double* v)
 {
     float s, t, r;
@@ -7498,7 +6411,6 @@ void recPS2glMultiTexCoord3dvARB(unsigned int texture, double* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; g_PS2glContext.valistTexCoords[texture][2] = r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5129–5131 */
 void recPS2glMultiTexCoord3fvARB(unsigned int texture, float* v)
 {
     float s, t, r;
@@ -7506,31 +6418,26 @@ void recPS2glMultiTexCoord3fvARB(unsigned int texture, float* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; g_PS2glContext.valistTexCoords[texture][2] = r; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5135–5138 */
 void recPS2glMultiTexCoord4sARB(unsigned int texture, short s, short t, short r, short q)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s / 32767.0f; g_PS2glContext.valistTexCoords[texture][1] = (float)t / 32767.0f; g_PS2glContext.valistTexCoords[texture][2] = (float)r / 32767.0f; g_PS2glContext.valistTexCoords[texture][3] = (float)q / 32767.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5141–5144 */
 void recPS2glMultiTexCoord4iARB(unsigned int texture, int s, int t, int r, int q)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s / 2147483648.0f; g_PS2glContext.valistTexCoords[texture][1] = (float)t / 2147483648.0f; g_PS2glContext.valistTexCoords[texture][2] = (float)r / 2147483648.0f; g_PS2glContext.valistTexCoords[texture][3] = (float)q / 2147483648.0f; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5147–5149 */
 void recPS2glMultiTexCoord4dARB(unsigned int texture, double s, double t, double r, double q)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s; g_PS2glContext.valistTexCoords[texture][1] = (float)t; g_PS2glContext.valistTexCoords[texture][2] = (float)r; g_PS2glContext.valistTexCoords[texture][3] = (float)q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5152–5163 */
 void recPS2glMultiTexCoord4fARB(unsigned int texture, float s, float t, float r, float q)
 {
     g_PS2glContext.valistTexCoords[texture][0] = (float)s; g_PS2glContext.valistTexCoords[texture][1] = (float)t; g_PS2glContext.valistTexCoords[texture][2] = (float)r; g_PS2glContext.valistTexCoords[texture][3] = (float)q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5166–5169 */
 void recPS2glMultiTexCoord4svARB(unsigned int texture, short* v)
 {
     float s, t, r, q;
@@ -7538,7 +6445,6 @@ void recPS2glMultiTexCoord4svARB(unsigned int texture, short* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; g_PS2glContext.valistTexCoords[texture][2] = r; g_PS2glContext.valistTexCoords[texture][3] = q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5172–5175 */
 void recPS2glMultiTexCoord4ivARB(unsigned int texture, int* v)
 {
     float s, t, r, q;
@@ -7546,7 +6452,6 @@ void recPS2glMultiTexCoord4ivARB(unsigned int texture, int* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; g_PS2glContext.valistTexCoords[texture][2] = r; g_PS2glContext.valistTexCoords[texture][3] = q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5178–5180 */
 void recPS2glMultiTexCoord4dvARB(unsigned int texture, double* v)
 {
     float s, t, r, q;
@@ -7554,13 +6459,11 @@ void recPS2glMultiTexCoord4dvARB(unsigned int texture, double* v)
     g_PS2glContext.valistTexCoords[texture][0] = s; g_PS2glContext.valistTexCoords[texture][1] = t; g_PS2glContext.valistTexCoords[texture][2] = r; g_PS2glContext.valistTexCoords[texture][3] = q; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5183–5191 */
 void recPS2glMultiTexCoord4fvARB(unsigned int texture, float* v)
 {
     *(quad*)g_PS2glContext.valistTexCoords[texture] = *(quad*)v; if (!g_PS2glContext.bFinalCompile) PS2glSaveListCallMultiTex(5, texture, &g_PS2glContext.valistTexCoords[texture]);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5212–5212 */
 void plyPS2glTexEnvf(anon_71* pParam)
 {
     impPS2glTexEnvf(pParam->target, pParam->pname, pParam->param);
@@ -7580,13 +6483,11 @@ void recPS2glTexEnvf(unsigned int target, unsigned int pname, float param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5236–5236 */
 void plyPS2glTexEnvfv(anon_97* pParam)
 {
     impPS2glTexEnvfv(pParam->target, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5240–5254 */
 void recPS2glTexEnvfv(unsigned int target, unsigned int pname, float* params)
 {
     tagGLlistnode* pNode;
@@ -7606,7 +6507,6 @@ void recPS2glTexEnvfv(unsigned int target, unsigned int pname, float* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5267–5267 */
 void plyPS2glTexEnvi(anon_8* pParam)
 {
     impPS2glTexEnvi(pParam->target, pParam->pname, pParam->param);
@@ -7626,13 +6526,11 @@ void recPS2glTexEnvi(unsigned int target, unsigned int pname, int param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5291–5291 */
 void plyPS2glTexEnviv(anon_106* pParam)
 {
     impPS2glTexEnviv(pParam->target, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5295–5309 */
 void recPS2glTexEnviv(unsigned int target, unsigned int pname, int* params)
 {
     tagGLlistnode* pNode;
@@ -7659,13 +6557,11 @@ void recPS2glTexGend(unsigned int coord, unsigned int pname, double param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5329–5329 */
 void plyPS2glTexGendv(anon_122* pParam)
 {
     impPS2glTexGendv(pParam->coord, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5333–5346 */
 void recPS2glTexGendv(unsigned int coord, unsigned int pname, double* params)
 {
     tagGLlistnode* pNode;
@@ -7685,7 +6581,6 @@ void recPS2glTexGendv(unsigned int coord, unsigned int pname, double* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5359–5359 */
 void plyPS2glTexGenf(anon_79* pParam)
 {
     impPS2glTexGenf(pParam->coord, pParam->pname, pParam->param);
@@ -7705,13 +6600,11 @@ void recPS2glTexGenf(unsigned int coord, unsigned int pname, float param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5383–5383 */
 void plyPS2glTexGenfv(anon_153* pParam)
 {
     impPS2glTexGenfv(pParam->coord, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5387–5400 */
 void recPS2glTexGenfv(unsigned int coord, unsigned int pname, float* params)
 {
     tagGLlistnode* pNode;
@@ -7731,7 +6624,6 @@ void recPS2glTexGenfv(unsigned int coord, unsigned int pname, float* params)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5413–5413 */
 void plyPS2glTexGeni(anon_103* pParam)
 {
     impPS2glTexGeni(pParam->coord, pParam->pname, pParam->param);
@@ -7751,13 +6643,11 @@ void recPS2glTexGeni(unsigned int coord, unsigned int pname, int param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5437–5437 */
 void plyPS2glTexGeniv(anon_26* pParam)
 {
     impPS2glTexGeniv(pParam->coord, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5441–5454 */
 void recPS2glTexGeniv(unsigned int coord, unsigned int pname, int* params)
 {
     tagGLlistnode* pNode;
@@ -7782,7 +6672,6 @@ void plyPS2glTexImage1D(anon_175* pParam)
     impPS2glTexImage1D(pParam->target, pParam->level, pParam->components, pParam->width, pParam->border, pParam->format, pParam->type, *(void**)&pParam->pixels);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5476–5488 */
 void recPS2glTexImage1D(unsigned int target, int level, int components, int width, int border, unsigned int format, unsigned int type, void* pixels)
 {
     anon_175* pParam;
@@ -7805,7 +6694,6 @@ void plyPS2glTexImage2D(anon_49* pParam)
     impPS2glTexImage2D(pParam->target, pParam->level, pParam->components, pParam->width, pParam->height, pParam->border, pParam->format, pParam->type, *(void**)&pParam->pixels);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5511–5524 */
 void recPS2glTexImage2D(unsigned int target, int level, int components, int width, int height, int border, unsigned int format, unsigned int type, void* pixels)
 {
     anon_49* pParam;
@@ -7824,7 +6712,6 @@ void recPS2glTexImage2D(unsigned int target, int level, int components, int widt
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glTexImage2D;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5537–5537 */
 void plyPS2glTexParameterf(anon_101* pParam)
 {
     impPS2glTexParameterf(pParam->target, pParam->pname, pParam->param);
@@ -7844,13 +6731,11 @@ void recPS2glTexParameterf(unsigned int target, unsigned int pname, float param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5561–5561 */
 void plyPS2glTexParameterfv(anon_22* pParam)
 {
     impPS2glTexParameterfv(pParam->target, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5565–5578 */
 void recPS2glTexParameterfv(unsigned int target, unsigned int pname, float* params)
 {
     tagGLlistnode* pNode;
@@ -7870,7 +6755,6 @@ void recPS2glTexParameterfv(unsigned int target, unsigned int pname, float* para
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5591–5591 */
 void plyPS2glTexParameteri(anon_109* pParam)
 {
     impPS2glTexParameteri(pParam->target, pParam->pname, pParam->param);
@@ -7890,13 +6774,11 @@ void recPS2glTexParameteri(unsigned int target, unsigned int pname, int param)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5615–5615 */
 void plyPS2glTexParameteriv(anon_41* pParam)
 {
     impPS2glTexParameteriv(pParam->target, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5619–5632 */
 void recPS2glTexParameteriv(unsigned int target, unsigned int pname, int* params)
 {
     tagGLlistnode* pNode;
@@ -7921,7 +6803,6 @@ void plyPS2glTexSubImage1D(anon_176* pParam)
     impPS2glTexSubImage1D(pParam->target, pParam->level, pParam->xoffset, pParam->width, pParam->format, pParam->type, *(void**)&pParam->pixels);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5653–5664 */
 void recPS2glTexSubImage1D(unsigned int target, int level, int xoffset, int width, unsigned int format, unsigned int type, void* pixels)
 {
     anon_176* pParam;
@@ -7943,7 +6824,6 @@ void plyPS2glTexSubImage2D(anon_28* pParam)
     impPS2glTexSubImage2D(pParam->target, pParam->level, pParam->xoffset, pParam->yoffset, pParam->width, pParam->height, pParam->format, pParam->type, *(void**)&pParam->pixels);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5687–5700 */
 void recPS2glTexSubImage2D(unsigned int target, int level, int xoffset, int yoffset, int width, int height, unsigned int format, unsigned int type, void* pixels)
 {
     anon_28* pParam;
@@ -7963,7 +6843,6 @@ void recPS2glTexSubImage2D(unsigned int target, int level, int xoffset, int yoff
 }
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5705–5707 */
 void recPS2glTranslated(double x, double y, double z)
 {
     recPS2glTranslatef((float)x, (float)y, (float)z);
@@ -7971,7 +6850,6 @@ void recPS2glTranslated(double x, double y, double z)
 #pragma auto_inline reset
 
 #pragma auto_inline on
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5720–5720 */
 void plyPS2glTranslatef(anon_133* pParam)
 {
     impPS2glTranslatef(pParam->x, pParam->y, pParam->z);
@@ -7992,19 +6870,16 @@ void recPS2glTranslatef(float x, float y, float z)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5740–5742 */
 void recPS2glVertex2d(double x, double y)
 {
     recPS2glVertex4f((float)x, (float)y, 0.0f, 1.0f);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5746–5746 */
 void recPS2glVertex2f(float x, float y)
 {
     recPS2glVertex4f(x, y, 0.0f, 1.0f);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5751–5751 */
 void recPS2glVertex2i(int x, int y)
 {
     recPS2glVertex4f(x / 2147483648.0f, y / 2147483648.0f, 0.0f, 1.0f);
@@ -8017,19 +6892,16 @@ void recPS2glVertex2s(short x, short y)
 }
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5760–5762 */
 void recPS2glVertex3d(double x, double y, double z)
 {
     recPS2glVertex4f((float)x, (float)y, (float)z, 1.0f);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5766–5766 */
 void recPS2glVertex3f(float x, float y, float z)
 {
     recPS2glVertex4f(x, y, z, 1.0f);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5771–5771 */
 void recPS2glVertex3i(int x, int y, int z)
 {
     recPS2glVertex4f(x / 2147483648.0f, y / 2147483648.0f, z / 2147483648.0f, 1.0f);
@@ -8042,7 +6914,6 @@ void recPS2glVertex3s(short x, short y, short z)
 }
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5780–5828 */
 void recPS2glVertex4f(float x, float y, float z, float w)
 {
     float V[1][4];
@@ -8068,13 +6939,11 @@ void recPS2glVertex4f(float x, float y, float z, float w)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5831–5833 */
 void recPS2glVertex4d(double X, double Y, double Z, double W)
 {
     recPS2glVertex4f((float)X, (float)Y, (float)Z, (float)W);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5837–5837 */
 void recPS2glVertex4i(int x, int y, int z, int w)
 {
     recPS2glVertex4f(x / 2147483648.0f, y / 2147483648.0f, z / 2147483648.0f, w / 2147483648.0f);
@@ -8087,7 +6956,6 @@ void recPS2glVertex4s(short x, short y, short z, short w)
 }
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5846–5848 */
 void recPS2glVertex2dv(double* v)
 {
     float x = (float)v[0];
@@ -8095,13 +6963,11 @@ void recPS2glVertex2dv(double* v)
     recPS2glVertex4f(x, y, 0.0f, 1.0f);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5852–5852 */
 void recPS2glVertex2fv(float* v)
 {
     recPS2glVertex4f(v[0], v[1], 0.0f, 1.0f);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5857–5857 */
 void recPS2glVertex2iv(int* v)
 {
     recPS2glVertex4f(v[0] / 2147483648.0f, v[1] / 2147483648.0f, 0.0f, 1.0f);
@@ -8114,19 +6980,16 @@ void recPS2glVertex2sv(short* v)
 }
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5866–5868 */
 void recPS2glVertex3dv(double* v)
 {
     recPS2glVertex4f((float)v[0], (float)v[1], (float)v[2], 1.0f);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5872–5872 */
 void recPS2glVertex3fv(float* v)
 {
     recPS2glVertex4f(v[0], v[1], v[2], 1.0f);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5877–5877 */
 void recPS2glVertex3iv(int* v)
 {
     recPS2glVertex4f(v[0] / 2147483648.0f, v[1] / 2147483648.0f, v[2] / 2147483648.0f, 1.0f);
@@ -8139,7 +7002,6 @@ void recPS2glVertex3sv(short* v)
 }
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5886–5888 */
 void recPS2glVertex4dv(double* v)
 {
     recPS2glVertex4f((float)v[0], (float)v[1], (float)v[2], (float)v[3]);
@@ -8165,7 +7027,6 @@ void recPS2glVertex4fv(float* v)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5936–5936 */
 void recPS2glVertex4iv(int* v)
 {
     recPS2glVertex4f(v[0] / 2147483648.0f, v[1] / 2147483648.0f, v[2] / 2147483648.0f, v[3] / 2147483648.0f);
@@ -8178,13 +7039,11 @@ void recPS2glVertex4sv(short* v)
 }
 #pragma optimize_for_size reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5964–5964 */
 void plyPS2glViewport(anon_37* pParam)
 {
     impPS2glViewport(pParam->x, pParam->y, pParam->width, pParam->height);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5968–5976 */
 void recPS2glViewport(int x, int y, int width, int height)
 {
     anon_37* pParam;
@@ -8198,7 +7057,6 @@ void recPS2glViewport(int x, int y, int width, int height)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glViewport;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 5991–5997 */
 void plyPS2glSetGsRegister(anon_181* pParam)
 {
     unsigned long value;
@@ -8220,13 +7078,11 @@ void recPS2glSetGsRegister(int address, unsigned long value, unsigned long mask)
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glSetGsRegister;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6027–6027 */
 void plyPS2glColorTableEXT(anon_127* pParam)
 {
     impPS2glColorTableEXT(pParam->target, pParam->internalFormat, pParam->width, pParam->format, pParam->type, pParam->data);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6031–6043 */
 void recPS2glColorTableEXT(unsigned int target, unsigned int internalFormat, int width, unsigned int format, unsigned int type, void* data)
 {
     anon_127* pParam;
@@ -8242,13 +7098,11 @@ void recPS2glColorTableEXT(unsigned int target, unsigned int internalFormat, int
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glColorTableEXT;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6058–6058 */
 void plyPS2glColorSubTableEXT(anon_121* pParam)
 {
     impPS2glColorSubTableEXT(pParam->target, pParam->start, pParam->count, pParam->format, pParam->type, pParam->data);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6062–6074 */
 void recPS2glColorSubTableEXT(unsigned int target, int start, int count, unsigned int format, unsigned int type, void* data)
 {
     anon_121* pParam;
@@ -8264,13 +7118,11 @@ void recPS2glColorSubTableEXT(unsigned int target, int start, int count, unsigne
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glColorSubTableEXT;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6086–6086 */
 void plyPS2glGetColorTableEXT(anon_38* pParam)
 {
     impPS2glGetColorTableEXT(pParam->target, pParam->format, pParam->type, pParam->data);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6090–6100 */
 void recPS2glGetColorTableEXT(unsigned int target, unsigned int format, unsigned int type, void* data)
 {
     anon_38* pParam;
@@ -8284,13 +7136,11 @@ void recPS2glGetColorTableEXT(unsigned int target, unsigned int format, unsigned
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glGetColorTableEXT;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6111–6111 */
 void plyPS2glGetColorTableParameterivEXT(anon_132* pParam)
 {
     impPS2glGetColorTableParameterivEXT(pParam->target, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6115–6124 */
 void recPS2glGetColorTableParameterivEXT(unsigned int target, unsigned int pname, int* params)
 {
     anon_132* pParam;
@@ -8303,13 +7153,11 @@ void recPS2glGetColorTableParameterivEXT(unsigned int target, unsigned int pname
     pNode->pfns.pfnPlayParam = (void (*)(void*))plyPS2glGetColorTableParameterivEXT;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6135–6135 */
 void plyPS2glGetColorTableParameterfvEXT(anon_78* pParam)
 {
     impPS2glGetColorTableParameterfvEXT(pParam->target, pParam->pname, pParam->params);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GL_ListsRecPly.c lines 6139–6148 */
 void recPS2glGetColorTableParameterfvEXT(unsigned int target, unsigned int pname, float* params)
 {
     anon_78* pParam;

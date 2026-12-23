@@ -1,0 +1,785 @@
+mwccdiag  u_drawVertexArray.c :: GLI_vRecomputeCharacterNormalsReal
+compiler  mwcps2-3.0.3-pad7b (sha1 4310d1776bc1)
+flags     -c -g -opt level=3 -farcall off -sdatathreshold 8 -inline on -strings reuse,nopool,readonly -enum int -Cpp_exceptions off -pragma fast_fptosi on -pragma padloop on -pragma optimize_for_size off -pragma dividefix on -inline deferred -O3,p
+FUNCTION GLI_vRecomputeCharacterNormalsReal
+==============================================================================
+SCHEDULE  block B0  BEFORE register allocation (virtual regs)   issue width 2
+  DAG (id = original position).  len = longest latency path to block end, lat = latency,
+  pri = tie-break class (pre-RA only; lower wins): 0 copy, 1 no-def, 2 def+use, 3 flag2, 4 const-def(li/lui)
+    0: .start                                   len=7 lat=1 pri=1 deadline=0 preds=0 -> 11 10 9 8 7 6 5 4 3 2 1
+    1: dmove    r32, a0                         len=1 lat=1 pri=0 deadline=6 preds=1 -> 11
+    2: dmove    r33, a1                         len=1 lat=1 pri=0 deadline=6 preds=1 -> 11
+    3: dmove    r34, a2                         len=1 lat=1 pri=0 deadline=6 preds=1 -> 11
+    4: dmove    r35, a3                         len=1 lat=1 pri=0 deadline=6 preds=1 -> 11
+    5: dmove    r36, t1                         len=1 lat=1 pri=0 deadline=6 preds=1 -> 11
+    6: la       r42, GLI_g_TempArray, zero      len=1 lat=1 pri=2 deadline=6 preds=1 -> 11
+    7: lui      r47, 0x7f7f                     len=2 lat=1 pri=4 deadline=5 preds=1 -> 8(+1)
+    8: ori      r44, r47, 0x7f7f                len=1 lat=1 pri=2 deadline=6 preds=2 -> 11
+    9: addiu    r43, zero, 15                   len=1 lat=1 pri=2 deadline=6 preds=1 -> 11
+   10: lw       r49, 32, a1                     len=7 lat=6 pri=3 deadline=0 preds=1 -> 11(+6)
+   11: beq      r49, zero, B22                  len=1 lat=1 pri=1 deadline=6 preds=10 -> 
+  picks: REGISTER-PRESSURE mode is on (a class with live >= limit: class2 0>=0, class6 0>=0), so the pick is the ready
+         instruction with the LOWEST pc (16, -(1+w) per register whose last use this is, +w per new
+         live def; w = max(1, live-limit) of the class); ties -> earliest original position.
+   cycle 0  ready: 0[dl=0 unb=9 len=7 pri=1 pc=16]
+            -> pick 0  .start                              only ready instruction
+   cycle 0  ready: 1[dl=6 unb=0 len=1 pri=0 pc=15]  2[dl=6 unb=0 len=1 pri=0 pc=17]  3[dl=6 unb=0 len=1 pri=0 pc=15]  4[dl=6 unb=0 len=1 pri=0 pc=15]  5[dl=6 unb=0 len=1 pri=0 pc=15]  6[dl=6 unb=0 len=1 pri=2 pc=17]  7[dl=5 unb=1 len=2 pri=4 pc=17]  9[dl=6 unb=0 len=1 pri=2 pc=17]  10[dl=0 unb=0 len=7 pri=3 pc=17]
+            -> pick 1  dmove    r32, a0                    lowest pressure cost pc=15 (tie -> earliest original position)
+   cycle 1  ready: 2[dl=6 unb=0 len=1 pri=0 pc=17]  3[dl=6 unb=0 len=1 pri=0 pc=15]  4[dl=6 unb=0 len=1 pri=0 pc=15]  5[dl=6 unb=0 len=1 pri=0 pc=15]  6[dl=6 unb=0 len=1 pri=2 pc=17]  7[dl=5 unb=1 len=2 pri=4 pc=17]  9[dl=6 unb=0 len=1 pri=2 pc=17]  10[dl=0 unb=0 len=7 pri=3 pc=17]
+            -> pick 3  dmove    r34, a2                    lowest pressure cost pc=15 (tie -> earliest original position)
+   cycle 1  ready: 2[dl=6 unb=0 len=1 pri=0 pc=17]  4[dl=6 unb=0 len=1 pri=0 pc=15]  5[dl=6 unb=0 len=1 pri=0 pc=15]  6[dl=6 unb=0 len=1 pri=2 pc=17]  7[dl=5 unb=1 len=2 pri=4 pc=17]  9[dl=6 unb=0 len=1 pri=2 pc=17]  10[dl=0 unb=0 len=7 pri=3 pc=17]
+            -> pick 4  dmove    r35, a3                    lowest pressure cost pc=15 (tie -> earliest original position)
+   cycle 2  ready: 2[dl=6 unb=0 len=1 pri=0 pc=17]  5[dl=6 unb=0 len=1 pri=0 pc=15]  6[dl=6 unb=0 len=1 pri=2 pc=17]  7[dl=5 unb=1 len=2 pri=4 pc=17]  9[dl=6 unb=0 len=1 pri=2 pc=17]  10[dl=0 unb=0 len=7 pri=3 pc=17]
+            -> pick 5  dmove    r36, t1                    lowest pressure cost pc=15
+   cycle 2  ready: 2[dl=6 unb=0 len=1 pri=0 pc=17]  6[dl=6 unb=0 len=1 pri=2 pc=17]  7[dl=5 unb=1 len=2 pri=4 pc=17]  9[dl=6 unb=0 len=1 pri=2 pc=17]  10[dl=0 unb=0 len=7 pri=3 pc=17]
+            -> pick 2  dmove    r33, a1                    lowest pressure cost pc=17 (tie -> earliest original position)
+   cycle 3  ready: 6[dl=6 unb=0 len=1 pri=2 pc=17]  7[dl=5 unb=1 len=2 pri=4 pc=17]  9[dl=6 unb=0 len=1 pri=2 pc=17]  10[dl=0 unb=0 len=7 pri=3 pc=15]
+            -> pick 10  lw       r49, 32, a1                lowest pressure cost pc=15
+   cycle 3  ready: 6[dl=6 unb=0 len=1 pri=2 pc=17]  7[dl=5 unb=1 len=2 pri=4 pc=17]  9[dl=6 unb=0 len=1 pri=2 pc=17]
+            -> pick 6  la       r42, GLI_g_TempArray, zer  lowest pressure cost pc=17 (tie -> earliest original position)
+   cycle 4  ready: 7[dl=5 unb=1 len=2 pri=4 pc=17]  9[dl=6 unb=0 len=1 pri=2 pc=17]
+            -> pick 7  lui      r47, 0x7f7f                lowest pressure cost pc=17 (tie -> earliest original position)
+   cycle 4  ready: 9[dl=6 unb=0 len=1 pri=2 pc=17]   (latency-held: 8)
+            -> pick 9  addiu    r43, zero, 15              only ready instruction
+   cycle 5  ready: 8[dl=6 unb=1 len=1 pri=2 pc=15]
+            -> pick 8  ori      r44, r47, 0x7f7f           only ready instruction
+   cycle 9  ready: 11[dl=6 unb=0 len=1 pri=1 pc=16]
+            -> pick 11  beq      r49, zero, B22             only ready instruction
+==============================================================================
+PCODE  After schedule before   (function GLI_vRecomputeCharacterNormalsReal)
+  columns: source line | instruction (first reg operand is usually the def; rN/fN = virtual)
+B0:  preds=[] succs=[22, 1]  flags=0xc
+    L681  .start   
+          dmove    r32, a0
+          dmove    r34, a2
+          dmove    r35, a3
+          dmove    r36, t1
+          dmove    r33, a1
+    L694  lw       r49, 32, a1
+    L691  la       r42, GLI_g_TempArray, zero
+    L692  lui      r47, 0x7f7f
+    L693  addiu    r43, zero, 15
+    L692  ori      r44, r47, 0x7f7f
+    L694  beq      r49, zero, B22
+B1:  preds=[0] succs=[3, 2]  flags=0xc
+    L697  mtbpc    zero, $c2_4
+    L698  addiu    r41, r49, 4
+    L699  lui      r53, 0x2000
+    L700  lw       r55, 0, r36
+    L699  or       r32, r32, r53
+    L700  bne      r55, zero, B3
+B2:  preds=[1] succs=[22]  flags=0xc
+    L702  mtbpc    zero, $c2_4
+    L703  b        B22
+B3:  preds=[1] succs=[4]  flags=0xc
+    L705  sll      a2, r35, 4
+    L705  dmove    a0, r42
+    L705  dmove    a1, zero
+    L705  jal      memset, use:a0, use:a1, use:a2
+B4:  preds=[3] succs=[6, 5]  flags=0xc
+    L706  lw       r58, 0, r36
+    L706  bne      r58, zero, B6
+B5:  preds=[4] succs=[22]  flags=0xc
+    L708  mtbpc    zero, $c2_4
+    L709  b        B22
+B6:  preds=[4] succs=[8]  flags=0xc
+    L711  lw       r39, 12, r33
+    L712  mtbpc    zero, $c2_4
+    L713  mtbpc    zero, $c2_4
+    L714  lh       r40, 4, r33
+    L715  b        B8
+B7:  preds=[9] succs=[8]  flags=0xc
+    L718  sub      at, at, at
+    L719  sub      v0, v0, v0
+    L720  sub      v1, v1, v1
+    L721  lh       t6, 0, r39
+    L722  lh       t7, 2, r39
+    L723  lh       s0, 4, r39
+    L724  sll      a0, t6, 3
+    L725  sll      a1, t7, 3
+    L726  sll      a2, s0, 3
+    L727  sll      at, t6, 2
+    L728  sll      v0, t7, 2
+    L729  sll      v1, s0, 2
+    L730  add      at, at, a0
+    L731  add      v0, v0, a1
+    L732  add      v1, v1, a2
+    L733  add      at, at, r34
+    L734  add      v0, v0, r34
+    L735  add      v1, v1, r34
+    L736  lq       a0, 0, at
+    L737  lq       a1, 16, at
+    L738  lq       a2, 0, v0
+    L739  lq       a3, 16, v0
+    L740  lq       t0, 0, v1
+    L741  lq       t1, 16, v1
+    L742  and      at, at, r43
+    L743  and      v0, v0, r43
+    L744  and      v1, v1, r43
+    L745  mtsa     at, $c2_6
+    L746  qfsrv    a0, a1, a0, $c2_6
+    L747  sll      t6, t6, 4
+    L748  sll      t7, t7, 4
+    L749  sll      s0, s0, 4
+    L750  mtsa     v0, $c2_6
+    L751  qfsrv    a2, a3, a2, $c2_6
+    L752  add      t6, t6, r42
+    L753  add      t7, t7, r42
+    L754  add      s0, s0, r42
+    L755  mtsa     v1, $c2_6
+    L756  qfsrv    t0, t1, t0, $c2_6
+    L757  qmtc2    a0, $c5_1
+    L758  qmtc2    a2, $c5_2
+    L759  qmtc2    t0, $c5_3
+    L760  vsub     15, $c5_4, $c5_2, $c5_1
+    L761  vsub     15, $c5_5, $c5_3, $c5_2
+    L762  lqc2     $c5_7, 0, t6
+    L763  vopmula  $c6_2, $c5_4, $c5_5, zero
+    L764  lqc2     $c5_8, 0, t7
+    L765  vopmsub  $c5_6, $c5_5, $c5_4, $c6_2, zero
+    L766  lqc2     $c5_9, 0, s0
+    L767  vadd     15, $c5_7, $c5_7, $c5_6
+    L768  vadd     15, $c5_8, $c5_8, $c5_6
+    L769  vadd     15, $c5_9, $c5_9, $c5_6
+    L770  sqc2     $c5_7, 0, t6
+    L771  sqc2     $c5_8, 0, t7
+    L772  sqc2     $c5_9, 0, s0
+    L774  addiu    r39, r39, 6
+    L775  addiu    r40, r40, -1
+B8:  preds=[6, 7] succs=[10, 9]  flags=0xc
+    L776  p2alignl 3
+    L776  beq      r40, zero, B10
+B9:  preds=[8] succs=[10, 7]  flags=0xc
+    L776  lw       r64, 0, r36
+    L776  bne      r64, zero, B7
+B10:  preds=[8, 9] succs=[22, 11]  flags=0xc
+    L776  p2alignl 3
+    L777  mtbpc    zero, $c2_4
+    L778  lw       r65, 0, r36
+    L778  beq      r65, zero, B22
+B11:  preds=[10] succs=[12]  flags=0x400c
+    L780  mtc0     zero, $c2_24
+B12:  preds=[11] succs=[25]  flags=0xc
+    L782  la       r38, GLI_g_NormalPacker, zero
+    L783  la       r37, GLI_g_MulVal, zero
+    L785  lqc2     $c5_15, 0, r38
+    L786  lqc2     $c5_16, 0, r37
+    L787  lqc2     $c5_4, 0, r42
+    L788  vmul     14, $c5_5, $c5_4, $c5_4
+    L789  vaddy    8, $c5_5, $c5_5, $c5_5
+    L790  vaddz    8, $c5_5, $c5_5, $c5_5
+    L791  vrsqrt   $c6_1, $c5_0, $c5_5
+    L792  vwaitq   
+    L793  addi     r42, r42, 16
+B25:  preds=[12] succs=[13]  flags=0x4
+B13:  preds=[25, 18] succs=[17, 14]  flags=0x400c
+    L796  vwaitq   
+    L797  vmulq    14, $c5_7, $c5_4, $c6_1
+    L798  lqc2     $c5_4, 0, r42
+    L799  lw       zero, 16, r42
+    L800  vmul     14, $c5_5, $c5_4, $c5_4
+    L801  vaddy    8, $c5_5, $c5_5, $c5_5
+    L802  vaddz    8, $c5_5, $c5_5, $c5_5
+    L803  vrsqrt   $c6_1, $c5_0, $c5_5
+    L804  vmul     15, $c5_7, $c5_7, $c5_16
+    L805  vadd     15, $c5_7, $c5_7, $c5_16
+    L806  vadd     15, $c5_7, $c5_7, $c5_15
+    L807  qmfc2    at, $c5_7
+    L808  sub      v0, v0, v0
+    L809  ppach    at, at, at
+    L810  ppacb    at, at, at
+    L811  lh       v0, 0, r41
+    L812  psubb    at, at, r44
+    L813  beqz     v0, B17
+B14:  preds=[13] succs=[24]  flags=0x400c
+    L814  addi     r41, r41, 2
+B24:  preds=[14] succs=[15]  flags=0x4
+B15:  preds=[24, 15] succs=[16, 15]  flags=0x400c
+    L816  addi     v0, v0, -1
+    L817  lh       v1, 0, r41
+    L818  addi     r41, r41, 2
+    L819  addiu    a0, zero, 0x7fff
+    L820  and      v1, v1, a0
+    L821  sll      v1, v1, 2
+    L822  add      v1, v1, r32
+    L823  bnez     v0, B15
+B16:  preds=[15] succs=[17]  flags=0x400c
+    L824  sw       at, 0, v1
+B17:  preds=[13, 16] succs=[20, 18]  flags=0x400c
+    L826  lw       a0, 0, r36
+    L827  addi     r35, r35, -1
+    L828  beqz     a0, B20
+B18:  preds=[17] succs=[19, 13]  flags=0x400c
+    L829  nop      
+    L830  bnez     r35, B13
+B19:  preds=[18] succs=[20]  flags=0x400c
+    L831  addi     r42, r42, 16
+B20:  preds=[17, 19] succs=[21]  flags=0x400c
+    L833  nop      
+B21:  preds=[20] succs=[22]  flags=0x4
+    L837  mtbpc    zero, $c2_4
+B22:  preds=[0, 2, 5, 10, 21] succs=[23]  flags=0x4
+    L838  .end     v0
+B23:  preds=[22] succs=[]  flags=0x4
+==============================================================================
+COLOURING  class 0 (GPR)  iteration 1   36 virtual registers to colour
+  volatile pool (lowest register number wins): v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,t8,t9
+  callee-saved, handed out on demand in this order: s0 s1 s2 s3 s4 s5 s6 s7 fp   (already in use: 0)
+  order below IS the colouring order (reverse of simplification: nodes are removed in
+  ascending virtual number while degree < K, so the highest number is coloured first).
+  "blocked" lists the registers already taken by interfering nodes when this node was coloured.
+  r43   -> s1   "Mask" deg=36 cost=23 [pool exhausted -> took NEW callee-saved s1]
+           defs=1 uses=3  first def B0 L693: addiu    r43, zero, 15
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,t8,t9,ra} 
+           free at that point: s1
+  r42   -> s2   "pTempArray" deg=39 cost=63 flags=0x42 [pool exhausted -> took NEW callee-saved s2]
+           defs=3 uses=9  first def B0 L691: la       r42, GLI_g_TempArray, zero
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,t8,t9,ra} s1<-r43
+           free at that point: s2
+  r41   -> s3   "pIndices" deg=37 cost=11 flags=0x42 [pool exhausted -> took NEW callee-saved s3]
+           defs=3 uses=4  first def B1 L698: addiu    r41, r49, 4
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,t8,t9,ra} s1<-r43 s2<-r42
+           free at that point: s3
+  r36   -> s4   "pVBLWait" deg=39 cost=39 [pool exhausted -> took NEW callee-saved s4]
+           defs=1 uses=5  first def B0: dmove    r36, t1
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,t8,t9,ra} s1<-r43 s2<-r42 s3<-r41
+           free at that point: s4
+  r34   -> s5   "pPoints" deg=36 cost=49 [pool exhausted -> took NEW callee-saved s5]
+           defs=1 uses=3  first def B0: dmove    r34, a2
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,t8,t9,ra} s1<-r43 s2<-r42 s3<-r41 s4<-r36
+           free at that point: s5
+  r35   -> s6   "xNbPoints" deg=39 cost=8 flags=0x42 [pool exhausted -> took NEW callee-saved s6]
+           defs=2 uses=3  first def B0: dmove    r35, a3
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,t8,t9,ra} s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34
+           free at that point: s6
+  r32   -> s7   "pInstanceNormals" deg=39 cost=6 flags=0x42 [pool exhausted -> took NEW callee-saved s7]
+           defs=2 uses=2  first def B0: dmove    r32, a0
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,t8,t9,ra} s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34 s6<-r35
+           free at that point: s7
+  r33   -> s0   "p_stEIT" deg=33 cost=5
+           defs=1 uses=2  first def B0: dmove    r33, a1
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,ra} s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34 s6<-r35 s7<-r32
+           free at that point: s0
+  r44   -> fp   "FMask" deg=38 cost=3 [pool exhausted -> took NEW callee-saved fp]
+           defs=1 uses=1  first def B0 L692: ori      r44, r47, 0x7f7f
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,t8,t9,ra} s0<-r33 s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34 s6<-r35 s7<-r32
+           free at that point: fp
+  r67   -> v0   deg=0 cost=0
+  r66   -> v0   deg=0 cost=0
+  r65   -> v1   deg=8 cost=24
+           defs=1 uses=1  first def B10 L778: lw       r65, 0, r36
+           blocked: fixed/call-clobbered{zero,v0} s2<-r42 s3<-r41 s4<-r36 s6<-r35 s7<-r32 fp<-r44
+           free at that point: v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,s1,s5,t8,t9
+  r64   -> a0   deg=14 cost=24
+           defs=1 uses=1  first def B9 L776: lw       r64, 0, r36
+           blocked: fixed/call-clobbered{zero,at,v0,v1} s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34 s6<-r35 s7<-r32 fp<-r44
+           free at that point: a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,t8,t9
+  r63   -> v0   deg=0 cost=0
+  r62   -> v0   deg=0 cost=0
+  r61   -> v0   deg=0 cost=0
+  r60   -> v0   deg=0 cost=0
+  r59   -> v0   deg=0 cost=0
+  r58   -> a0   deg=13 cost=3
+           defs=1 uses=1  first def B4 L706: lw       r58, 0, r36
+           blocked: fixed/call-clobbered{zero,at,v0,v1} s0<-r33 s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34 s6<-r35 s7<-r32 fp<-r44
+           free at that point: a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,t8,t9
+  r57   -> v0   deg=0 cost=0
+  r56   -> v0   deg=0 cost=0
+  r55   -> v1   deg=13 cost=3
+           defs=1 uses=1  first def B1 L700: lw       r55, 0, r36
+           blocked: fixed/call-clobbered{zero,at,v0} s0<-r33 s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34 s6<-r35 s7<-r32 fp<-r44
+           free at that point: v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,t8,t9
+  r54   -> v0   deg=0 cost=0
+  r53   -> a0   deg=13 cost=0
+           defs=1 uses=1  first def B1 L699: lui      r53, 0x2000
+           blocked: fixed/call-clobbered{zero,at,v0} v1<-r55 s0<-r33 s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34 s6<-r35 s7<-r32 fp<-r44
+           free at that point: a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,t8,t9
+  r52   -> v0   deg=0 cost=0
+  r51   -> v0   deg=0 cost=0
+  r50   -> v0   deg=0 cost=0
+  r49   -> v1   deg=12 cost=5
+           defs=1 uses=2  first def B0 L694: lw       r49, 32, a1
+           blocked: fixed/call-clobbered{zero,at,v0} s0<-r33 s1<-r43 s2<-r42 s4<-r36 s5<-r34 s6<-r35 s7<-r32 fp<-r44
+           free at that point: v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s3,t8,t9
+  r48   -> v0   deg=0 cost=0
+  r47   -> a0   deg=11 cost=0
+           defs=1 uses=1  first def B0 L692: lui      r47, 0x7f7f
+           blocked: fixed/call-clobbered{zero,at,v0} v1<-r49 s0<-r33 s1<-r43 s2<-r42 s4<-r36 s5<-r34 s6<-r35 s7<-r32
+           free at that point: a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s3,t8,t9,fp
+  r46   -> v0   deg=0 cost=0
+  r45   -> v0   deg=0 cost=0
+  r40   -> t2   "i" deg=23 cost=41 flags=0x42
+           defs=2 uses=2  first def B6 L714: lh       r40, 4, r33
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t6,t7,s0} a0<-r64 s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34 s6<-r35 s7<-r32 fp<-r44
+           free at that point: t2,t3,t4,t5,t8,t9
+  r39   -> t3   "pIndexArray" deg=24 cost=73 flags=0x42
+           defs=2 uses=4  first def B6 L711: lw       r39, 12, r33
+           blocked: fixed/call-clobbered{zero,at,v0,v1,a0,a1,a2,a3,t0,t1,t6,t7,s0} a0<-r64 t2<-r40 s0<-r33 s1<-r43 s2<-r42 s3<-r41 s4<-r36 s5<-r34 s6<-r35 s7<-r32 fp<-r44
+           free at that point: t3,t4,t5,t8,t9
+  r38   -> v1   "pPacker" deg=9 cost=3
+           defs=1 uses=1  first def B12 L782: la       r38, GLI_g_NormalPacker, zero
+           blocked: fixed/call-clobbered{zero,v0} s2<-r42 s3<-r41 s4<-r36 s6<-r35 s7<-r32 fp<-r44
+           free at that point: v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,s1,s5,t8,t9
+  r37   -> a0   "pMul" deg=8 cost=3
+           defs=1 uses=1  first def B12 L783: la       r37, GLI_g_MulVal, zero
+           blocked: fixed/call-clobbered{v0} v1<-r38 s2<-r42 s3<-r41 s4<-r36 s6<-r35 s7<-r32 fp<-r44
+           free at that point: a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,s1,s5,t8,t9
+==============================================================================
+PCODE  After register   (function GLI_vRecomputeCharacterNormalsReal)
+  columns: source line | instruction (first reg operand is usually the def; rN/fN = virtual)
+B0:  preds=[] succs=[22, 1]  flags=0x4
+    L681  .start   
+          dmove    s7, a0
+          dmove    s5, a2
+          dmove    s6, a3
+          dmove    s4, t1
+          dmove    s0, a1
+    L694  lw       v1, 32, a1
+    L691  la       s2, GLI_g_TempArray, zero
+    L692  lui      a0, 0x7f7f
+    L693  addiu    s1, zero, 15
+    L692  ori      fp, a0, 0x7f7f
+    L694  beq      v1, zero, B22
+B1:  preds=[0] succs=[3, 2]  flags=0x4
+    L697  mtbpc    zero, $c2_4
+    L698  addiu    s3, v1, 4
+    L699  lui      a0, 0x2000
+    L700  lw       v1, 0, s4
+    L699  or       s7, s7, a0
+    L700  bne      v1, zero, B3
+B2:  preds=[1] succs=[22]  flags=0x4
+    L702  mtbpc    zero, $c2_4
+    L703  b        B22
+B3:  preds=[1] succs=[4]  flags=0x4
+    L705  sll      a2, s6, 4
+    L705  dmove    a0, s2
+    L705  dmove    a1, zero
+    L705  jal      memset, use:a0, use:a1, use:a2
+B4:  preds=[3] succs=[6, 5]  flags=0x4
+    L706  lw       a0, 0, s4
+    L706  bne      a0, zero, B6
+B5:  preds=[4] succs=[22]  flags=0x4
+    L708  mtbpc    zero, $c2_4
+    L709  b        B22
+B6:  preds=[4] succs=[8]  flags=0x4
+    L711  lw       t3, 12, s0
+    L712  mtbpc    zero, $c2_4
+    L713  mtbpc    zero, $c2_4
+    L714  lh       t2, 4, s0
+    L715  b        B8
+B7:  preds=[9] succs=[8]  flags=0x4
+    L718  sub      at, at, at
+    L719  sub      v0, v0, v0
+    L720  sub      v1, v1, v1
+    L721  lh       t6, 0, t3
+    L722  lh       t7, 2, t3
+    L723  lh       s0, 4, t3
+    L724  sll      a0, t6, 3
+    L725  sll      a1, t7, 3
+    L726  sll      a2, s0, 3
+    L727  sll      at, t6, 2
+    L728  sll      v0, t7, 2
+    L729  sll      v1, s0, 2
+    L730  add      at, at, a0
+    L731  add      v0, v0, a1
+    L732  add      v1, v1, a2
+    L733  add      at, at, s5
+    L734  add      v0, v0, s5
+    L735  add      v1, v1, s5
+    L736  lq       a0, 0, at
+    L737  lq       a1, 16, at
+    L738  lq       a2, 0, v0
+    L739  lq       a3, 16, v0
+    L740  lq       t0, 0, v1
+    L741  lq       t1, 16, v1
+    L742  and      at, at, s1
+    L743  and      v0, v0, s1
+    L744  and      v1, v1, s1
+    L745  mtsa     at, $c2_6
+    L746  qfsrv    a0, a1, a0, $c2_6
+    L747  sll      t6, t6, 4
+    L748  sll      t7, t7, 4
+    L749  sll      s0, s0, 4
+    L750  mtsa     v0, $c2_6
+    L751  qfsrv    a2, a3, a2, $c2_6
+    L752  add      t6, t6, s2
+    L753  add      t7, t7, s2
+    L754  add      s0, s0, s2
+    L755  mtsa     v1, $c2_6
+    L756  qfsrv    t0, t1, t0, $c2_6
+    L757  qmtc2    a0, $c5_1
+    L758  qmtc2    a2, $c5_2
+    L759  qmtc2    t0, $c5_3
+    L760  vsub     15, $c5_4, $c5_2, $c5_1
+    L761  vsub     15, $c5_5, $c5_3, $c5_2
+    L762  lqc2     $c5_7, 0, t6
+    L763  vopmula  $c6_2, $c5_4, $c5_5, zero
+    L764  lqc2     $c5_8, 0, t7
+    L765  vopmsub  $c5_6, $c5_5, $c5_4, $c6_2, zero
+    L766  lqc2     $c5_9, 0, s0
+    L767  vadd     15, $c5_7, $c5_7, $c5_6
+    L768  vadd     15, $c5_8, $c5_8, $c5_6
+    L769  vadd     15, $c5_9, $c5_9, $c5_6
+    L770  sqc2     $c5_7, 0, t6
+    L771  sqc2     $c5_8, 0, t7
+    L772  sqc2     $c5_9, 0, s0
+    L774  addiu    t3, t3, 6
+    L775  addiu    t2, t2, -1
+B8:  preds=[6, 7] succs=[10, 9]  flags=0x4
+    L776  p2alignl 3
+    L776  beq      t2, zero, B10
+B9:  preds=[8] succs=[10, 7]  flags=0x4
+    L776  lw       a0, 0, s4
+    L776  bne      a0, zero, B7
+B10:  preds=[8, 9] succs=[22, 11]  flags=0x4
+    L776  p2alignl 3
+    L777  mtbpc    zero, $c2_4
+    L778  lw       v1, 0, s4
+    L778  beq      v1, zero, B22
+B11:  preds=[10] succs=[12]  flags=0x4004
+    L780  mtc0     zero, $c2_24
+B12:  preds=[11] succs=[25]  flags=0x4
+    L782  la       v1, GLI_g_NormalPacker, zero
+    L783  la       a0, GLI_g_MulVal, zero
+    L785  lqc2     $c5_15, 0, v1
+    L786  lqc2     $c5_16, 0, a0
+    L787  lqc2     $c5_4, 0, s2
+    L788  vmul     14, $c5_5, $c5_4, $c5_4
+    L789  vaddy    8, $c5_5, $c5_5, $c5_5
+    L790  vaddz    8, $c5_5, $c5_5, $c5_5
+    L791  vrsqrt   $c6_1, $c5_0, $c5_5
+    L792  vwaitq   
+    L793  addi     s2, s2, 16
+B25:  preds=[12] succs=[13]  flags=0x4
+B13:  preds=[25, 18] succs=[17, 14]  flags=0x4004
+    L796  vwaitq   
+    L797  vmulq    14, $c5_7, $c5_4, $c6_1
+    L798  lqc2     $c5_4, 0, s2
+    L799  lw       zero, 16, s2
+    L800  vmul     14, $c5_5, $c5_4, $c5_4
+    L801  vaddy    8, $c5_5, $c5_5, $c5_5
+    L802  vaddz    8, $c5_5, $c5_5, $c5_5
+    L803  vrsqrt   $c6_1, $c5_0, $c5_5
+    L804  vmul     15, $c5_7, $c5_7, $c5_16
+    L805  vadd     15, $c5_7, $c5_7, $c5_16
+    L806  vadd     15, $c5_7, $c5_7, $c5_15
+    L807  qmfc2    at, $c5_7
+    L808  sub      v0, v0, v0
+    L809  ppach    at, at, at
+    L810  ppacb    at, at, at
+    L811  lh       v0, 0, s3
+    L812  psubb    at, at, fp
+    L813  beqz     v0, B17
+B14:  preds=[13] succs=[24]  flags=0x4004
+    L814  addi     s3, s3, 2
+B24:  preds=[14] succs=[15]  flags=0x4
+B15:  preds=[24, 15] succs=[16, 15]  flags=0x4004
+    L816  addi     v0, v0, -1
+    L817  lh       v1, 0, s3
+    L818  addi     s3, s3, 2
+    L819  addiu    a0, zero, 0x7fff
+    L820  and      v1, v1, a0
+    L821  sll      v1, v1, 2
+    L822  add      v1, v1, s7
+    L823  bnez     v0, B15
+B16:  preds=[15] succs=[17]  flags=0x4004
+    L824  sw       at, 0, v1
+B17:  preds=[13, 16] succs=[20, 18]  flags=0x4004
+    L826  lw       a0, 0, s4
+    L827  addi     s6, s6, -1
+    L828  beqz     a0, B20
+B18:  preds=[17] succs=[19, 13]  flags=0x4004
+    L829  nop      
+    L830  bnez     s6, B13
+B19:  preds=[18] succs=[20]  flags=0x4004
+    L831  addi     s2, s2, 16
+B20:  preds=[17, 19] succs=[21]  flags=0x4004
+    L833  nop      
+B21:  preds=[20] succs=[22]  flags=0x4
+    L837  mtbpc    zero, $c2_4
+B22:  preds=[0, 2, 5, 10, 21] succs=[23]  flags=0x4
+    L838  .end     v0
+B23:  preds=[22] succs=[]  flags=0x4
+==============================================================================
+SCHEDULE  block B0  AFTER register allocation (final order)   issue width 2
+  DAG (id = original position).  len = longest latency path to block end, lat = latency,
+  pri = tie-break class (pre-RA only; lower wins): 0 copy, 1 no-def, 2 def+use, 3 flag2, 4 const-def(li/lui)
+    0: addiu    sp, sp, -160                    len=18 lat=1 pri=2 deadline=0 preds=0 -> 10(+1) 9(+1) 8(+1) 7(+1) 6(+1) 5(+1) 4(+1) 3(+1) 2(+1) 1(+1)
+    1: sd       ra, 144, sp                     len=17 lat=1 pri=1 deadline=1 preds=1 -> 10(+1) 9(+1) 8(+1) 7(+1) 6(+1) 5(+1) 4(+1) 3(+1) 2(+1) 16(+1)
+    2: sq       fp, 128, sp                     len=16 lat=1 pri=1 deadline=2 preds=2 -> 10(+1) 9(+1) 8(+1) 7(+1) 6(+1) 5(+1) 4(+1) 3(+1) 16(+1) 21(+1)
+    3: sq       s7, 112, sp                     len=15 lat=1 pri=1 deadline=3 preds=3 -> 10(+1) 9(+1) 8(+1) 7(+1) 6(+1) 5(+1) 4(+1) 16(+1) 11(+1)
+    4: sq       s6, 96, sp                      len=14 lat=1 pri=1 deadline=4 preds=4 -> 10(+1) 9(+1) 8(+1) 7(+1) 6(+1) 5(+1) 16(+1) 13(+1)
+    5: sq       s5, 80, sp                      len=13 lat=1 pri=1 deadline=5 preds=5 -> 10(+1) 9(+1) 8(+1) 7(+1) 6(+1) 16(+1) 12(+1)
+    6: sq       s4, 64, sp                      len=12 lat=1 pri=1 deadline=6 preds=6 -> 10(+1) 9(+1) 8(+1) 7(+1) 16(+1) 14(+1)
+    7: sq       s3, 48, sp                      len=11 lat=1 pri=1 deadline=7 preds=7 -> 10(+1) 9(+1) 8(+1) 16(+1)
+    8: sq       s2, 32, sp                      len=10 lat=1 pri=1 deadline=8 preds=8 -> 10(+1) 9(+1) 16(+1) 17(+1)
+    9: sq       s1, 16, sp                      len=9 lat=1 pri=1 deadline=9 preds=9 -> 10(+1) 16(+1) 20(+1)
+   10: sq       s0, 0, sp                       len=8 lat=1 pri=1 deadline=10 preds=10 -> 16(+1) 15(+1)
+   11: dmove    s7, a0                          len=3 lat=1 pri=0 deadline=15 preds=1 -> 19(+1)
+   12: dmove    s5, a2                          len=1 lat=1 pri=0 deadline=17 preds=1 -> 22
+   13: dmove    s6, a3                          len=1 lat=1 pri=0 deadline=17 preds=1 -> 22
+   14: dmove    s4, t1                          len=1 lat=1 pri=0 deadline=17 preds=1 -> 22
+   15: dmove    s0, a1                          len=1 lat=1 pri=0 deadline=17 preds=1 -> 22
+   16: lw       v1, 32, a1                      len=7 lat=6 pri=3 deadline=11 preds=10 -> 22(+6)
+   17: lui      s2, 0                           len=2 lat=1 pri=4 deadline=16 preds=1 -> 18(+1)
+   18: addiu    s2, s2, 0                       len=1 lat=1 pri=2 deadline=17 preds=1 -> 22
+   19: lui      a0, 0x7f7f                      len=2 lat=1 pri=4 deadline=16 preds=1 -> 21(+1)
+   20: addiu    s1, zero, 15                    len=1 lat=1 pri=2 deadline=17 preds=1 -> 22
+   21: ori      fp, a0, 0x7f7f                  len=1 lat=1 pri=2 deadline=17 preds=2 -> 22
+   22: beq      v1, zero, B22                   len=1 lat=1 pri=1 deadline=17 preds=8 -> 
+  picks (rule order: 1 deadline<=cycle beats not, 2 more successors unblocked [unb],
+         3 longer len, 4 pre-RA only: lower pri, 5 earliest original position):
+   cycle 0  ready: 0[dl=0 unb=1 len=18 pri=2]
+            -> pick 0  addiu    sp, sp, -160               only ready instruction
+   cycle 1  ready: 1[dl=1 unb=1 len=17 pri=1]
+            -> pick 1  sd       ra, 144, sp                only ready instruction
+   cycle 2  ready: 2[dl=2 unb=1 len=16 pri=1]
+            -> pick 2  sq       fp, 128, sp                only ready instruction
+   cycle 3  ready: 3[dl=3 unb=2 len=15 pri=1]
+            -> pick 3  sq       s7, 112, sp                only ready instruction
+   cycle 4  ready: 4[dl=4 unb=2 len=14 pri=1]  11[dl=15 unb=1 len=3 pri=0]
+            -> pick 4  sq       s6, 96, sp                 tie on every rule: earliest original position
+   cycle 4  ready: 11[dl=15 unb=1 len=3 pri=0]   (latency-held: 5 13)
+            -> pick 11  dmove    s7, a0                     only ready instruction
+   cycle 5  ready: 5[dl=5 unb=2 len=13 pri=1]  13[dl=17 unb=0 len=1 pri=0]  19[dl=16 unb=1 len=2 pri=4]
+            -> pick 5  sq       s5, 80, sp                 tie on every rule: earliest original position
+   cycle 5  ready: 13[dl=17 unb=0 len=1 pri=0]  19[dl=16 unb=1 len=2 pri=4]   (latency-held: 6 12)
+            -> pick 19  lui      a0, 0x7f7f                 rule 2: unblocks more successors (1)
+   cycle 6  ready: 6[dl=6 unb=2 len=12 pri=1]  12[dl=17 unb=0 len=1 pri=0]  13[dl=17 unb=0 len=1 pri=0]  21[dl=17 unb=0 len=1 pri=2]
+            -> pick 6  sq       s4, 64, sp                 tie on every rule: earliest original position
+   cycle 6  ready: 12[dl=17 unb=0 len=1 pri=0]  13[dl=17 unb=0 len=1 pri=0]  21[dl=17 unb=0 len=1 pri=2]   (latency-held: 7 14)
+            -> pick 12  dmove    s5, a2                     tie on every rule: earliest original position
+   cycle 7  ready: 7[dl=7 unb=1 len=11 pri=1]  13[dl=17 unb=0 len=1 pri=0]  14[dl=17 unb=0 len=1 pri=0]  21[dl=17 unb=0 len=1 pri=2]
+            -> pick 7  sq       s3, 48, sp                 tie on every rule: earliest original position
+   cycle 7  ready: 13[dl=17 unb=0 len=1 pri=0]  14[dl=17 unb=0 len=1 pri=0]  21[dl=17 unb=0 len=1 pri=2]   (latency-held: 8)
+            -> pick 13  dmove    s6, a3                     tie on every rule: earliest original position
+   cycle 8  ready: 8[dl=8 unb=2 len=10 pri=1]  14[dl=17 unb=0 len=1 pri=0]  21[dl=17 unb=0 len=1 pri=2]
+            -> pick 8  sq       s2, 32, sp                 tie on every rule: earliest original position
+   cycle 8  ready: 14[dl=17 unb=0 len=1 pri=0]  21[dl=17 unb=0 len=1 pri=2]   (latency-held: 9 17)
+            -> pick 14  dmove    s4, t1                     tie on every rule: earliest original position
+   cycle 9  ready: 9[dl=9 unb=2 len=9 pri=1]  17[dl=16 unb=1 len=2 pri=4]  21[dl=17 unb=0 len=1 pri=2]
+            -> pick 9  sq       s1, 16, sp                 tie on every rule: earliest original position
+   cycle 9  ready: 17[dl=16 unb=1 len=2 pri=4]  21[dl=17 unb=0 len=1 pri=2]   (latency-held: 10 20)
+            -> pick 17  lui      s2, 0                      rule 2: unblocks more successors (1)
+   cycle 10 ready: 10[dl=10 unb=2 len=8 pri=1]  18[dl=17 unb=0 len=1 pri=2]  20[dl=17 unb=0 len=1 pri=2]  21[dl=17 unb=0 len=1 pri=2]
+            -> pick 10  sq       s0, 0, sp                  tie on every rule: earliest original position
+   cycle 10 ready: 18[dl=17 unb=0 len=1 pri=2]  20[dl=17 unb=0 len=1 pri=2]  21[dl=17 unb=0 len=1 pri=2]   (latency-held: 15 16)
+            -> pick 18  addiu    s2, s2, 0                  tie on every rule: earliest original position
+   cycle 11 ready: 15[dl=17 unb=0 len=1 pri=0]  16[dl=11 unb=0 len=7 pri=3]  20[dl=17 unb=0 len=1 pri=2]  21[dl=17 unb=0 len=1 pri=2]
+            -> pick 16  lw       v1, 32, a1                 rule 1: deadline 11 <= cycle 11 (critical)
+   cycle 11 ready: 15[dl=17 unb=0 len=1 pri=0]  20[dl=17 unb=0 len=1 pri=2]  21[dl=17 unb=0 len=1 pri=2]
+            -> pick 15  dmove    s0, a1                     tie on every rule: earliest original position
+   cycle 12 ready: 20[dl=17 unb=0 len=1 pri=2]  21[dl=17 unb=0 len=1 pri=2]
+            -> pick 20  addiu    s1, zero, 15               tie on every rule: earliest original position
+   cycle 12 ready: 21[dl=17 unb=1 len=1 pri=2]
+            -> pick 21  ori      fp, a0, 0x7f7f             only ready instruction
+   cycle 17 ready: 22[dl=17 unb=0 len=1 pri=1]
+            -> pick 22  beq      v1, zero, B22              only ready instruction
+==============================================================================
+PCODE  After NOP   (function GLI_vRecomputeCharacterNormalsReal)
+  columns: source line | encoded word (before relocation/branch fix-up) | instruction (first reg operand is usually the def; rN/fN = virtual)
+  NOTE: a branch/jump is listed AFTER the instruction that the assembler places in its delay slot.
+B0:  preds=[] succs=[22, 1]  flags=0x4
+    L681  27bdff60  addiu    sp, sp, -160
+    L681  ffbf0090  sd       ra, 144, sp
+    L681  7fbe0080  sq       fp, 128, sp
+    L681  7fb70070  sq       s7, 112, sp
+    L681  7fb60060  sq       s6, 96, sp
+          0080b82d  dmove    s7, a0
+    L681  7fb50050  sq       s5, 80, sp
+    L692  3c047f7f  lui      a0, 0x7f7f
+    L681  7fb40040  sq       s4, 64, sp
+          00c0a82d  dmove    s5, a2
+    L681  7fb30030  sq       s3, 48, sp
+          00e0b02d  dmove    s6, a3
+    L681  7fb20020  sq       s2, 32, sp
+          0120a02d  dmove    s4, t1
+    L681  7fb10010  sq       s1, 16, sp
+    L691  3c120000  lui      s2, 0
+    L681  7fb00000  sq       s0, 0, sp
+    L691  26520000  addiu    s2, s2, 0
+    L694  8ca30020  lw       v1, 32, a1
+          00a0802d  dmove    s0, a1
+    L693  2411000f  addiu    s1, zero, 15
+    L694  349e7f7f  ori      fp, a0, 0x7f7f
+    L694  10600000  beq      v1, zero, B22
+B1:  preds=[0] succs=[3, 2]  flags=0x4
+    L697  4080c000  mtbpc    zero, $c2_4
+    L698  24730004  addiu    s3, v1, 4
+    L700  8e830000  lw       v1, 0, s4
+    L699  3c042000  lui      a0, 0x2000
+    L700  02e4b825  or       s7, s7, a0
+    L700  14600000  bne      v1, zero, B3
+B2:  preds=[1] succs=[22]  flags=0x4
+    L703  4080c000  mtbpc    zero, $c2_4
+    L703  10000000  b        B22
+B3:  preds=[1] succs=[4]  flags=0x4
+    L705  00163100  sll      a2, s6, 4
+    L705  0240202d  dmove    a0, s2
+    L705  0000282d  dmove    a1, zero
+    L705  0c000000  jal      memset, use:a0, use:a1, use:a2
+B4:  preds=[3] succs=[6, 5]  flags=0x4
+    L706  8e840000  lw       a0, 0, s4
+    L706  00000000  nop      
+    L706  14800000  bne      a0, zero, B6
+B5:  preds=[4] succs=[22]  flags=0x4
+    L709  4080c000  mtbpc    zero, $c2_4
+    L709  10000000  b        B22
+B6:  preds=[4] succs=[8]  flags=0x4
+    L711  8e0b000c  lw       t3, 12, s0
+    L712  4080c000  mtbpc    zero, $c2_4
+    L713  4080c000  mtbpc    zero, $c2_4
+    L715  860a0004  lh       t2, 4, s0
+    L715  10000000  b        B8
+B7:  preds=[9] succs=[8]  flags=0xc
+    L718  00210822  sub      at, at, at
+    L719  00421022  sub      v0, v0, v0
+    L720  00631822  sub      v1, v1, v1
+    L721  856e0000  lh       t6, 0, t3
+    L722  856f0002  lh       t7, 2, t3
+    L723  85700004  lh       s0, 4, t3
+    L724  000e20c0  sll      a0, t6, 3
+    L725  000f28c0  sll      a1, t7, 3
+    L726  001030c0  sll      a2, s0, 3
+    L727  000e0880  sll      at, t6, 2
+    L728  000f1080  sll      v0, t7, 2
+    L729  00101880  sll      v1, s0, 2
+    L730  00240820  add      at, at, a0
+    L731  00451020  add      v0, v0, a1
+    L732  00661820  add      v1, v1, a2
+    L733  00350820  add      at, at, s5
+    L734  00551020  add      v0, v0, s5
+    L735  00751820  add      v1, v1, s5
+    L736  78240000  lq       a0, 0, at
+    L737  78250010  lq       a1, 16, at
+    L738  78460000  lq       a2, 0, v0
+    L739  78470010  lq       a3, 16, v0
+    L740  78680000  lq       t0, 0, v1
+    L741  78690010  lq       t1, 16, v1
+    L742  00310824  and      at, at, s1
+    L743  00511024  and      v0, v0, s1
+    L744  00711824  and      v1, v1, s1
+    L745  00200029  mtsa     at, $c2_6
+    L746  70a426e8  qfsrv    a0, a1, a0, $c2_6
+    L747  000e7100  sll      t6, t6, 4
+    L748  000f7900  sll      t7, t7, 4
+    L749  00108100  sll      s0, s0, 4
+    L750  00400029  mtsa     v0, $c2_6
+    L751  70e636e8  qfsrv    a2, a3, a2, $c2_6
+    L752  01d27020  add      t6, t6, s2
+    L753  01f27820  add      t7, t7, s2
+    L754  02128020  add      s0, s0, s2
+    L755  00600029  mtsa     v1, $c2_6
+    L756  712846e8  qfsrv    t0, t1, t0, $c2_6
+    L757  48a40800  qmtc2    a0, $c5_1
+    L758  48a61000  qmtc2    a2, $c5_2
+    L759  48a81800  qmtc2    t0, $c5_3
+    L760  4be1112c  vsub     15, $c5_4, $c5_2, $c5_1
+    L761  4be2196c  vsub     15, $c5_5, $c5_3, $c5_2
+    L762  d9c70000  lqc2     $c5_7, 0, t6
+    L763  4bc522fe  vopmula  $c6_2, $c5_4, $c5_5, zero
+    L764  d9e80000  lqc2     $c5_8, 0, t7
+    L765  4bc429ae  vopmsub  $c5_6, $c5_5, $c5_4, $c6_2, zero
+    L766  da090000  lqc2     $c5_9, 0, s0
+    L767  4be639e8  vadd     15, $c5_7, $c5_7, $c5_6
+    L768  4be64228  vadd     15, $c5_8, $c5_8, $c5_6
+    L769  4be64a68  vadd     15, $c5_9, $c5_9, $c5_6
+    L770  f9c70000  sqc2     $c5_7, 0, t6
+    L771  f9e80000  sqc2     $c5_8, 0, t7
+    L772  fa090000  sqc2     $c5_9, 0, s0
+    L774  256b0006  addiu    t3, t3, 6
+    L775  254affff  addiu    t2, t2, -1
+B8:  preds=[6, 7] succs=[10, 9]  flags=0x4
+    L776  00000000  p2alignl 3
+    L776  00000000  nop      
+    L776  11400000  beq      t2, zero, B10
+B9:  preds=[8] succs=[10, 7]  flags=0x4
+    L776  8e840000  lw       a0, 0, s4
+    L776  00000000  nop      
+    L776  14800000  bne      a0, zero, B7
+B10:  preds=[8, 9] succs=[22, 11]  flags=0x4
+    L776  00000000  p2alignl 3
+    L777  4080c000  mtbpc    zero, $c2_4
+    L778  8e830000  lw       v1, 0, s4
+    L778  00000000  nop      
+    L778  10600000  beq      v1, zero, B22
+B11:  preds=[10] succs=[12]  flags=0x4004
+    L780  4080c000  mtc0     zero, $c2_24
+B12:  preds=[11] succs=[25]  flags=0xc
+    L782  3c030000  lui      v1, 0
+    L783  3c040000  lui      a0, 0
+    L782  24630000  addiu    v1, v1, 0
+    L783  24840000  addiu    a0, a0, 0
+    L785  d86f0000  lqc2     $c5_15, 0, v1
+    L786  d8900000  lqc2     $c5_16, 0, a0
+    L787  da440000  lqc2     $c5_4, 0, s2
+    L788  4bc4216a  vmul     14, $c5_5, $c5_4, $c5_4
+    L789  4b052941  vaddy    8, $c5_5, $c5_5, $c5_5
+    L790  4b052942  vaddz    8, $c5_5, $c5_5, $c5_5
+    L791  4a6503be  vrsqrt   $c6_1, $c5_0, $c5_5
+    L792  4a0003bf  vwaitq   
+    L793  22520010  addi     s2, s2, 16
+B25:  preds=[12] succs=[27]  flags=0x4
+B27:  preds=[25] succs=[13]  flags=0x4
+B13:  preds=[27, 18] succs=[17, 14]  flags=0x400c
+    L796  4a0003bf  vwaitq   
+    L797  4bc021dc  vmulq    14, $c5_7, $c5_4, $c6_1
+    L798  da440000  lqc2     $c5_4, 0, s2
+    L799  8e400010  lw       zero, 16, s2
+    L800  4bc4216a  vmul     14, $c5_5, $c5_4, $c5_4
+    L801  4b052941  vaddy    8, $c5_5, $c5_5, $c5_5
+    L802  4b052942  vaddz    8, $c5_5, $c5_5, $c5_5
+    L803  4a6503be  vrsqrt   $c6_1, $c5_0, $c5_5
+    L804  4bf039ea  vmul     15, $c5_7, $c5_7, $c5_16
+    L805  4bf039e8  vadd     15, $c5_7, $c5_7, $c5_16
+    L806  4bef39e8  vadd     15, $c5_7, $c5_7, $c5_15
+    L807  48213800  qmfc2    at, $c5_7
+    L808  00421022  sub      v0, v0, v0
+    L809  70210dc8  ppach    at, at, at
+    L810  70210ec8  ppacb    at, at, at
+    L811  86620000  lh       v0, 0, s3
+    L812  703e0a48  psubb    at, at, fp
+    L813  10400000  beqz     v0, B17
+B14:  preds=[13] succs=[24]  flags=0x4004
+    L814  22730002  addi     s3, s3, 2
+B24:  preds=[14] succs=[26]  flags=0x4
+B26:  preds=[24] succs=[15]  flags=0x4
+B15:  preds=[26, 15] succs=[16, 15]  flags=0x400c
+    L816  2042ffff  addi     v0, v0, -1
+    L817  86630000  lh       v1, 0, s3
+    L818  22730002  addi     s3, s3, 2
+    L819  24047fff  addiu    a0, zero, 0x7fff
+    L820  00641824  and      v1, v1, a0
+    L821  00031880  sll      v1, v1, 2
+    L822  00771820  add      v1, v1, s7
+    L823  14400000  bnez     v0, B15
+B16:  preds=[15] succs=[17]  flags=0x4004
+    L824  ac610000  sw       at, 0, v1
+B17:  preds=[13, 16] succs=[20, 18]  flags=0x400c
+    L826  8e840000  lw       a0, 0, s4
+    L827  22d6ffff  addi     s6, s6, -1
+    L828  10800000  beqz     a0, B20
+B18:  preds=[17] succs=[19, 13]  flags=0x400c
+    L829  00000000  nop      
+    L830  16c00000  bnez     s6, B13
+B19:  preds=[18] succs=[20]  flags=0x4004
+    L831  22520010  addi     s2, s2, 16
+B20:  preds=[17, 19] succs=[21]  flags=0x4004
+    L833  00000000  nop      
+B21:  preds=[20] succs=[22]  flags=0x4
+    L837  4080c000  mtbpc    zero, $c2_4
+    L837  00000000  nop      
+B22:  preds=[0, 2, 5, 10, 21] succs=[23]  flags=0x4
+    L838  dfbf0090  ld       ra, 144, sp
+    L838  7bbe0080  lq       fp, 128, sp
+    L838  7bb70070  lq       s7, 112, sp
+    L838  7bb60060  lq       s6, 96, sp
+    L838  7bb50050  lq       s5, 80, sp
+    L838  7bb40040  lq       s4, 64, sp
+    L838  7bb30030  lq       s3, 48, sp
+    L838  7bb20020  lq       s2, 32, sp
+    L838  7bb10010  lq       s1, 16, sp
+    L838  7bb00000  lq       s0, 0, sp
+    L838  27bd00a0  addiu    sp, sp, 160
+    L838  03e00008  jr       ra
+B23:  preds=[22] succs=[]  flags=0x4

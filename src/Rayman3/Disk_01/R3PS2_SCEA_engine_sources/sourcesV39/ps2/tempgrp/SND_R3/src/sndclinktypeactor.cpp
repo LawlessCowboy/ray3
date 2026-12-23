@@ -1,21 +1,18 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinktypeactor.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CVarAccess CVarAccess;
 typedef struct _tdstAllRetObjectSound _tdstAllRetObjectSound;
 typedef struct CResObjParams CResObjParams;
-typedef struct V3Ds V3Ds;
 typedef struct C3DDirection C3DDirection;
 typedef struct C3DParam C3DParam;
 typedef struct less less;
 typedef struct stree stree;
 typedef struct smap smap;
-typedef struct _RollOffParam _RollOffParam;
 typedef struct CExtraEventActor CExtraEventActor;
 typedef struct CLinkActor CLinkActor;
 typedef struct CLinkTypeActor CLinkTypeActor;
@@ -24,7 +21,6 @@ struct sallocator {
 };
 typedef struct CPitchActorModifier CPitchActorModifier;
 typedef struct CRolloffParam CRolloffParam;
-typedef struct C2DParams C2DParams;
 typedef struct sstring sstring;
 typedef struct CVolumeActorModifier CVolumeActorModifier;
 typedef struct CResObjState CResObjState;
@@ -38,7 +34,6 @@ typedef struct CVar CVar;
 typedef struct CResData CResData;
 typedef struct CResObj CResObj;
 typedef struct CProgramContext CProgramContext;
-typedef struct _stVector _stVector;
 typedef struct CSndVarType CSndVarType;
 typedef struct CCmdInterface CCmdInterface;
 typedef struct CResType CResType;
@@ -47,32 +42,12 @@ typedef struct CActorModifiers CActorModifiers;
 typedef struct sTreeLink sTreeLink;
 typedef struct CUUID CUUID;
 typedef struct CIdObj CIdObj;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct CRefIdObj CRefIdObj;
-
-typedef enum tdeEventType {
-    EPLAYEVENT = 0,
-    ESTOPEVENT = 1,
-    EPITCHEVENT = 2,
-    EVOLUMEEVENT = 3,
-    EEXTRAEVENT = 4,
-    ESTOPALLEVENT = 5,
-    ESTOPANDGO = 6,
-} tdeEventType;
 
 typedef enum _Redbl {
     _Red = 0,
     _Black = 1,
 } _Redbl;
-
-typedef enum tdeType {
-    EBASE = 0,
-    EARRAY = 1,
-    ESTRUCT = 2,
-    EOBJECT = 3,
-    ERESID = 4,
-    EENUM = 5,
-} tdeType;
 
 struct _tdstAllRetObjectSound {
     int (*X)(int); /* +0x0 */
@@ -103,12 +78,6 @@ struct CResObjParams {
     int m_s32Handle; /* +0x10 */
     CResData* m_poResData; /* +0x14 */
     void (*m_pfn_Proc)(int); /* +0x18 */
-};
-
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
 };
 
 struct C3DDirection {
@@ -223,13 +192,6 @@ struct CRolloffParam {
     float m_fStabilisationVolume; /* +0x8 */
 };
 
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
-};
-
 struct sstring {
     int m_pcData; /* +0x0 */
 };
@@ -338,12 +300,6 @@ struct CProgramContext {
     CVarAccess* m_poOwnerVarAcc; /* +0x8 */
 };
 
-struct _stVector {
-    float f32x; /* +0x0 */
-    float f32y; /* +0x4 */
-    float f32z; /* +0x8 */
-};
-
 struct CSndVarType {
     tdeType m_eType; /* +0x4 */
     int m_czTypeName; /* +0x8 */
@@ -371,11 +327,6 @@ struct sTreeLink {
     sTreeLink* m_poRight; /* +0x8 */
     _Redbl m_eColor; /* +0xc */
 };
-
-int fn_s32GhostObjectCoordinate__Fi(void)
-{
-    return 0;
-}
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

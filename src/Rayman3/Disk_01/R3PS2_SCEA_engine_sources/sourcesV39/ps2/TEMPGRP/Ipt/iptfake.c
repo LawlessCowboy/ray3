@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ipt\iptfake.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -10,6 +8,10 @@ typedef struct IPT_tdstConvertValue_ {
 } IPT_tdstConvertValue_;
 
 extern IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[];
+
+void IPT_fn_vInitCommandLines(void)
+{
+}
 
 short IPT_fn_swConvertAZERTYtoQWERTY(short swAZERTY)
 {

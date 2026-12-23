@@ -3,6 +3,7 @@
 #ifndef R3_GLI_H
 #define R3_GLI_H
 
+#include "r3/GEO.h"
 #include "r3/MAT.h"
 #include "r3/MTH.h"
 
@@ -10,8 +11,11 @@ typedef struct GLI_tdst2DVertex_ GLI_tdst2DVertex_;
 typedef struct GLI_tdstAligned3DVector_ GLI_tdstAligned3DVector_;
 typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
 typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
+typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstSpecificAttributesFor3D_ GLI_tdstSpecificAttributesFor3D_;
+typedef struct GLI_tdstTexturePS2GL_ GLI_tdstTexturePS2GL_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
+typedef struct GLI_tdstZBufferForLight_ GLI_tdstZBufferForLight_;
 
 struct GLI_tdst2DVertex_ {
     float xX; /* +0x0 */
@@ -88,6 +92,52 @@ struct GLI_tdstTexture_ {
     unsigned char ucBilinearMode; /* +0x48 */
     unsigned char ucCylingMode; /* +0x49 */
     char a255_cFileName[128]; /* +0x4a */
+};
+
+struct GLI_tdstZBufferForLight_ {
+    int lSizeX; /* +0x0 */
+    int lSizeY; /* +0x4 */
+    float fCoefX; /* +0x8 */
+    float fCoefY; /* +0xc */
+    int p_stZBufferMap; /* +0x10 */
+    int p_stMiddleZBufferMap; /* +0x14 */
+};
+
+struct GLI_tdstLight_ {
+    int b_lOnOff; /* +0x0 */
+    int bThisLightIsZBuffered; /* +0x4 */
+    int lTypeOfLight; /* +0x8 */
+    float xFar; /* +0xc */
+    float xNear; /* +0x10 */
+    float xLittleAlpha; /* +0x14 */
+    float xBigAlpha; /* +0x18 */
+    float xLittleTangent; /* +0x1c */
+    float xBigTangent; /* +0x20 */
+    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x24..0x2f */
+    MAT_tdstTransformation_ stMatrix; /* +0x30 */
+    GEO_tdstColor_ stColor; /* +0x90 */
+    float SqNear; /* +0xa0 */
+    float SqFar; /* +0xa4 */
+    float OOSqDiv; /* +0xa8 */
+    GLI_tdstZBufferForLight_ stZBuffer; /* +0xac */
+    unsigned char bValid; /* +0xc4 */
+    unsigned char ucObjectLighted; /* +0xc5 */
+    unsigned char bIsPainting; /* +0xc6 */
+    unsigned char ucIsAlpha; /* +0xc7 */
+    MTH3D_tdstVector_ xInter_Min_Pos; /* +0xc8 */
+    MTH3D_tdstVector_ xExter_Min_Pos; /* +0xd4 */
+    MTH3D_tdstVector_ xInter_Max_Pos; /* +0xe0 */
+    MTH3D_tdstVector_ xExter_Max_Pos; /* +0xec */
+    MTH3D_tdstVector_ xCenterBox; /* +0xf8 */
+    float xRadius; /* +0x104 */
+    float xIntensity_Min; /* +0x108 */
+    float xIntensity_Max; /* +0x10c */
+    GEO_tdstColor_ stBackgroundColor; /* +0x110 */
+    int bCreatesShadows; /* +0x120 */
+};
+
+struct GLI_tdstTexturePS2GL_ {
+    unsigned int TextureID; /* +0x0 */
 };
 
 #endif /* R3_GLI_H */

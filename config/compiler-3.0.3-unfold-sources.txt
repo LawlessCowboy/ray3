@@ -67,8 +67,6 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Dri
 # d_stListOfSpheres[i].xCenterPoint +8 member offset unfolded, addiu a1,a1,8;
 # addu; lh 0(a1)); the other recorded matches in the file still MATCH, 0 lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SPO/HiePick.c
-# HdwTx_R3.c: +GLI_xLoadTextureTXR (retail keeps array field offset unfolded: addiu v0,a1,0x100; addu; lw 0(v0)); all 30 recorded matches probed under both pad7b and unfold, 0 lost.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/HdwTx_R3.c
 # jparticle.c: +J_GetInterpolPointOnEdge (target keeps the unfolded addiu a2,a0,0x60 base on pFace->pUVs[p][0]; MATCH 276/276 under unfold, 272/276 under 3.0.3). Other recorded functions in the file checked under unfold, 0 lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/MultiDRV/Src/jparticle.c
 # SDLCheap.cpp (user-approved 2026-12-02): gains
@@ -89,8 +87,6 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/IntersG
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLLights.cpp
 # GEO/GeoMem.c (user-approved 2026-12-16): fn_uiGetSomeBytes matches only under unfold (_puiArray[i - 1] offset kept unfolded, with optimization_level 4); sole function in the file.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoMem.c
-# PLD/pld_call.c (user-approved 2026-12-16): fn_v_Transition_CorrectTextureChannelTable matches only under unfold (inline PLD_vSetTextureChannel helper); all other recorded matches in the file re-checked.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_call.c
 # GEO/GEO_Ed/GeoBdvEd.c (user-approved 2026-12-17): GEO_fn_vAddObjectToSphere matches only under unfold; other recorded matches in the file re-checked.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GEO_Ed/GeoBdvEd.c
 # mat/matsprot.c (user-approved 2026-12-17): ISI_hComputeBlendRLI matches only under unfold; other recorded matches in the file re-checked. Unfold takes precedence over the 3.0.3 list entry.
@@ -105,3 +101,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/P
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSpriteGen.c
 # u_drawSprites.c (user-approved 2026-12-19): GLI_vDrawIndexedSprite matches only under unfold (retail's unfolded array offsets, addiu a3,a3,4 / t1,t1,8); all other recorded matches in the file rechecked under this compiler, none lost. Unfold takes precedence over the 3.0.3 list entry.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawSprites.c
+# GAM/GamSave2.c (user-approved 2026-12-19): fn_vComputeDeformationPS2 matches only under unfold (retail's unfolded link-array member offsets, addiu v1,v1,4 / addu / lhu 0(v1)); all 28 other recorded matches in the file rechecked under this compiler, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GamSave2.c

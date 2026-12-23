@@ -1,30 +1,15 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\Tobies.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 #include "r3/MTH.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _Toby_Part_ _Toby_Part_;
-typedef struct _Toby_ _Toby_;
-typedef struct _TobyContainer_ _TobyContainer_;
 
 struct _Toby_Part_ {
     float pStart[4]; /* +0x0 */
     float pEnd[4]; /* +0x10 */
-};
-
-struct _Toby_ {
-    unsigned int NbAllocatedSegments; /* +0x0 */
-    unsigned int NbActualSegments; /* +0x4 */
-    float fTransparency; /* +0x8 */
-    _Toby_Part_* pSegments; /* +0xc */
-};
-
-struct _TobyContainer_ {
-    _Toby_ pTobies[5]; /* +0x0 */
 };
 
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
@@ -48,6 +33,30 @@ void Toby_SetMaterial(void* unused, GLI_tdstMaterial_* hVisualMaterial);
 void Toby_Destroy(unsigned int IDNumber);
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
+
+void Toby_DestroyAll(void)
+{
+    unsigned int i;
+
+    if (Toby_g_Container)
+    {
+        for (i = 0; i < 5; i++)
+        {
+            if (((_Toby_*)Toby_g_Container)[i].pSegments)
+            {
+                HMU_fn_vFree((void**)&((_Toby_*)Toby_g_Container)[i].pSegments, 1);
+                ((_Toby_*)Toby_g_Container)[i].NbAllocatedSegments = 0;
+                ((_Toby_*)Toby_g_Container)[i].NbActualSegments = 0;
+                ((_Toby_*)Toby_g_Container)[i].fTransparency = 0;
+                ((_Toby_*)Toby_g_Container)[i].pSegments = 0;
+            }
+        }
+        HMU_fn_vFree((void**)&Toby_g_Container, 1);
+    }
+    Toby_g_Container = 0;
+    AGO_g_TobyMaterial = 0;
+    bIsInitAllDone = 0;
+}
 
 void Toby_Destroy(unsigned int IDNumber)
 {
@@ -121,11 +130,4 @@ void Toby_AddSegment(unsigned int IDNumber, MTH3D_tdstVector_* pPos1, MTH3D_tdst
         param0->pEnd[2] = pPos2->xZ;
         param0->pEnd[3] = 1.0f;
     }
-}
-
-void AGO2_vReInit(void)
-{
-    g_ulNumberOfAgos2 = 0;
-    AGO2_MEM_Init();
-    { int i; float fAngle = 0.0f; for (i = 0; i < 512; i++) { AGO2_g_pfCosTable[i] = PS2_dl_cosf(fAngle); fAngle += 6.2831855f / 512.0f; } }
 }

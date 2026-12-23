@@ -1,10 +1,11 @@
-# Rayman 3: Hoodlum Havoc — PlayStation 2 Korean decompilation
+# Rayman 3: Hoodlum Havoc — PlayStation 2 decompilation
 
 This is an in-progress decompilation project for the
 Korean PS2 release of *Rayman 3: Hoodlum Havoc* (`SLKA-250.78`). That build is
 especially useful because its linked ELF retains Metrowerks CodeWarrior debug
 information: original source paths, function names, many signatures, local
-names, aggregate layouts, line maps, and function sizes.
+names, aggregate layouts, line maps, and function sizes. The recovered sources
+also build for the USA and European releases (see the progress table).
 
 The repository contains only recovered source, symbols/configuration, parser
 and extraction tools, and documentation. It does **not** contain game files,
@@ -15,62 +16,73 @@ The startup source `crt0.s` is tracked; generated disassembly is not.
 
 ## Verified matching progress
 
-Checked with `python3 tools/match.py coverage` at each matching commit:
+The same sources are checked against three retail releases. The Korean release
+is the baseline; the USA and European ELFs are stripped, so their functions are
+located by `tools/target_map.py` and recorded in their own manifests.
 
-| Scope | Functions | Code bytes |
-| --- | --- | --- |
-| **Game code** | **4,103 / 4,134** | **1,432,552 / 1,507,864** (**95.0054%**) |
-| Library code | 1,200 / 1,200 | 298,548 / 298,548 (100.0000%) |
-| **Total** | **5,303 / 5,334** | **1,731,100 / 1,806,412** (**95.8309%**) |
+| | Korea (`SLKA-250.78`) | USA (`SLUS_206.01`) | Europe (`SLES_512.22`) |
+| --- | --- | --- | --- |
+| Game functions | **4,134 / 4,134** | **4,137 / 4,137** | **4,138 / 4,138** |
+| Game code bytes | 1,507,864 (100%) | 1,513,276 (100%) | 1,514,228 (100%) |
+| Library functions | 1,200 / 1,200 | 1,200 / 1,200 | 1,200 / 1,200 |
+| **All functions** | **5,334 / 5,334** | **5,337 / 5,337** | **5,338 / 5,338** |
+| **All code bytes** | **1,806,412 (100%)** | **1,811,824 (100%)** | **1,812,776 (100%)** |
+| Translation units fully matched | 343 / 343 | 343 / 343 | 343 / 343 |
+| Data bytes | 137,362 / 141,992 (96.74%) | not checked | not checked |
+| Manifest | `config/matches.json` | `config/matches-usa.json` | `config/matches-eu.json` |
 
+Every in-scope function byte-matches on all three releases. Data is the
+remaining matching work: 1,571 of 1,881 Korean data objects are recorded, and
+data has not been checked for USA or Europe.
+
+"Matching" here is per function and per data object. The project does not yet
+link a byte-identical ELF, and part of the code still depends on patched
+builds of the compiler (see the compiler notes below).
+
+### Notes on the figures
+
+- Regenerate them with `python3 tools/match.py coverage` and
+  `python3 tools/match.py tus --summary`; add `--target usa` or `--target eu`
+  for the other releases. `coverage` currently fails on the stripped targets at
+  its data step, so their function and byte figures come from the same
+  calculation with data left out.
+- USA and European totals differ from Korea's because of code that only those
+  releases have (listed in `config/targets/<target>-extra.tsv`).
 - Out of scope and excluded from these totals: 177 library header functions
   (Pustl STL, `CIdObjPtr`, MTH/PS2GL support headers) and 2,321 third-party
   library functions built without debug info (Sony SDK, C/C++ runtime, most
   of the harmonx `usnd` sound middleware, memory-card library). Library code
   above is only the PS2GL and harmonx sources with recovered debug info.
-- Translation units (`python3 tools/match.py tus --summary`): **341 / 354**
-  fully matched (game 319 / 332, library 22 / 22), with 13 more partially
-  matched. Only sources recovered into `src/Rayman3/` are counted, so SDK and
-  runtime code without a source file is excluded.
-- Data: **23,302 / 141,992 bytes** (**16.4108%**) in scope, 713 / 1,881
-  objects matched; 500 third-party objects (26,058 bytes) excluded.
-  `tools/match.py check-data SOURCE` compares a unit's data.
-- Register-equivalent functions differ only by register renaming and are not
-  counted as matched.
 - *Game code* is the engine and game sources (including the SND_R3 sound glue)
-  plus compiler-generated helpers linked among them. *Library code* is PS2GL,
-  the harmonx sound middleware, the Metrowerks C/C++ runtime, the SCE SDK and
-  other functions built without debug information. The split is computed by
-  `code_category()` in `tools/match.py`.
-- The 177 functions the retail debug attributes to a library header (the
-  C4_R3 `Pustl` portable STL, the public MTH/Mat headers, the PS2GL support
-  headers) are **out of scope** and are excluded from the totals above.
+  plus compiler-generated helpers linked among them. *Library code* is PS2GL
+  and the harmonx sound middleware. The split is computed by `code_category()`
+  in `tools/match.py`.
+- Translation units count only sources recovered into `src/Rayman3/`.
+- A few functions match through forms the original developers probably did not
+  write (for example a parse-heap filler or a dead copy that steers register
+  order). They are commented in the source.
 
 ## Status
 
 - The canonical recovered tree is [`src/Rayman3`](src/Rayman3). It follows the
   source paths recorded in the target debug stream.
-- Function ownership, names, sizes, line maps, a substantial set of parameter
-  names/types, and many aggregate member layouts are recovered from debug
-  data.
-- Small/simple functions are being replaced with C/C++ implementations first.
-- The project can compile individual translation units when a compatible local
-  toolchain and headers are supplied. Full byte-matching linking is not yet
-  available: the original PS2 SDK/runtime objects and final link environment
-  have not been reconstructed.
+- Every in-scope function has a matching C/C++ reconstruction, and the
+  translation units have been cleaned of extractor scaffolding. Shared types
+  live in `include/r3/`.
+- The project compiles individual translation units with a compatible local
+  toolchain and headers. Full byte-matching linking is not yet available: the
+  original PS2 SDK/runtime objects and final link environment have not been
+  reconstructed.
 
 ## Roadmap
 
-1. **Match every function.** Reconstruct C/C++ for all functions in the
-   recovered translation units until each one byte-matches the retail ELF
-   (progress table above).
-2. **Clean up the code.** Once a translation unit is fully matched, remove the
-   extractor scaffolding (address/size and line-map comments), tidy names and
-   types, and replace matching workarounds with readable source wherever the
-   match still holds.
-3. **Port to PC (long term).** Use the matched, cleaned-up source as the basis
-   for a native PC port, replacing the PS2-specific layers (PS2GL rendering,
-   VU microcode, sound, input, memory card) with portable implementations.
+1. **Match the remaining data objects**, and check data for USA and Europe.
+2. **Drop the patched compilers**, so every match uses a released build.
+3. **Keep cleaning up.** Tidy names and types, share more type definitions and
+   replace matching workarounds with readable source wherever the match holds.
+4. **Port to PC (long term).** Use the matched source as the basis for a native
+   PC port, replacing the PS2-specific layers (PS2GL rendering, VU microcode,
+   sound, input, memory card) with portable implementations.
 
 ## Repository layout
 
@@ -87,6 +99,21 @@ Checked with `python3 tools/match.py coverage` at each matching commit:
 
 Use a legally obtained Korean retail ELF and keep it outside Git. The expected
 SHA-1 is `c2c3f5c2ccceedc6745b4738102409f27bbb9f10`.
+
+To check the other releases, place (or link) their ELFs in the repository root,
+or point `R3_USA_ELF` / `R3_EU_ELF` at them:
+
+| Release | File | SHA-1 |
+| --- | --- | --- |
+| USA | `SLUS_206.01` | `2bafeee1a9018ce5b8b95d35b0e22c123632cba4` |
+| Europe | `SLES_512.22` | `c326c841fdec14cce3b4c938765aebbbbea88f48` |
+
+```sh
+python3 tools/match.py --target eu check FUNCTION --diff
+```
+
+Version-specific code is selected with `R3_VERSION` (`include/r3/Version.h`);
+see the targets section of [AGENTS.md](AGENTS.md).
 
 The optional compile workflow additionally needs:
 
@@ -174,14 +201,9 @@ temporary output directory:
 python3 tools/extract_debug.py /path/to/SLKA_250.78 --out /tmp/ray3-extract
 ```
 
-The Make target intentionally requires an explicit target path. It refreshes
-the checked-in templates while preserving every non-TODO function body by its
-linked address, so parser and ownership improvements do not erase matching
-work:
-
-```sh
-make extract TARGET=/path/to/SLKA_250.78
-```
+**Do not run `make extract` over the current tree.** It preserves function
+bodies by the address comments the extractor wrote, and cleanup has removed
+those, so it would no longer keep the recovered code.
 
 ## Bulk matching workflow
 
@@ -304,16 +326,15 @@ export workflow.
 ## Contributing
 
 Contributions are very welcome, whether you are an experienced decompiler or
-just curious. There is plenty to do at every level: about thirty hard
-functions still need matching, fully matched files need cleaning
-up, the port to PC has not started, and tooling, documentation and research into compiler behaviour all help.
-You do not need to own the game to improve the tools or docs, and AI-assisted
-work is welcome as long as every claimed match is verified by
-`tools/match.py`.
+just curious. Data objects still need matching, some matches still rely on
+patched compilers, the source can be made more readable, and tooling,
+documentation and research into compiler behaviour all help. You do not need to
+own the game to improve the tools or docs, and AI-assisted work is welcome as
+long as every claimed match is verified by `tools/match.py`.
 
 To get started, read [AGENTS.md](AGENTS.md) for the matching workflow, pick a
-function from `python3 tools/match.py list --unmatched --compileable`, and open
-a pull request against `main`. Questions, ideas and partial findings are
+data object with `python3 tools/match.py check-data SOURCE` or a source file to
+tidy, and open a pull request against `main`. Questions, ideas and partial findings are
 welcome too: open an issue, or record a failed attempt with its diagnosis so
 the next person can pick it up.
 

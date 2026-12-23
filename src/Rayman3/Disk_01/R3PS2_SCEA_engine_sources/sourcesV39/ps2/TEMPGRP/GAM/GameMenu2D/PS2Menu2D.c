@@ -1,19 +1,14 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/GLI.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
 typedef struct anon_0 anon_0;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct tdstMenuCacheEntry_ tdstMenuCacheEntry_;
 typedef struct tdstMenu2DPages_ tdstMenu2DPages_;
-typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
 
 typedef enum anon_enum_0095d68a {
     eM2D_BG = 0,
@@ -51,13 +46,6 @@ struct anon_0 {
     int TextureSpace; /* +0x0 */
     GLI_tdstMaterial_* hUsedBy; /* +0x4 */
     int MaxSize; /* +0x8 */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
 };
 
 struct anon_1 {
@@ -127,12 +115,6 @@ struct tdstMenu2DPages_ {
     unsigned int CurrentFirstEntry; /* +0x24c */
 };
 
-struct GLI_tdstAnimatedTextureNode_ {
-    GLI_tdstTexture_* p_stTexture; /* +0x0 */
-    float xDisplayTime; /* +0x4 */
-    GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode; /* +0x8 */
-};
-
 static int gs_M2DInitDone;
 unsigned int gs_ulTextureCacheFrameNumber;
 char g_BackgroundPalette[1024];
@@ -180,22 +162,10 @@ int GLI_iGetOneMenuTextureNames(void);
 
 int GLI_iLoadMenuTexture(GLI_tdstTexture_** pp_stTexture, char* TxrName, int TextureSpace, int MaxSize);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c lines 130–142 */
-/* addr: 0x0029fcb0  size: 156 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 130
- *   +0x0004 -> line 135
- *   +0x0008 -> line 130
- *   +0x0010 -> line 133
- *   +0x0020 -> line 136
- *   +0x0060 -> line 135
- *   +0x0064 -> line 136
- *   +0x0068 -> line 135
- *   +0x0074 -> line 136
- *   +0x0094 -> line 142
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
+int M2D_fn_iNbTexturesNeededForMenu(void)
+{
+    return 30;
+}
 
 void FreeMenu2DTextures(void)
 {
@@ -208,73 +178,23 @@ void FreeMenu2DTextures(void)
         g_ax_stTPTitles[i].hUsedBy = NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c lines 152–152 */
-/* addr: 0x0029fca0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 152
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void M2D_StartBGLoading(void)
 {
     gs_eTextureType = eM2D_BG;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c lines 156–158 */
-/* addr: 0x0029fc90  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 156
- *   +0x0004 -> line 157
- *   +0x0008 -> line 158
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void M2D_StartFixLoading(void)
 {
     gs_iNbFixTextures = 0;
     gs_eTextureType = eM2D_FIX;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c lines 162–164 */
-/* addr: 0x0029fc80  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 162
- *   +0x0004 -> line 163
- *   +0x0008 -> line 164
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void M2D_StartTitlesLoading(void)
 {
     gs_iNbTitleTextures = 0;
     gs_eTextureType = eM2D_TITLE;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c lines 169–204 */
-/* addr: 0x0029fb80  size: 248 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 169
- *   +0x0004 -> line 176
- *   +0x0008 -> line 169
- *   +0x0010 -> line 173
- *   +0x0014 -> line 176
- *   +0x0018 -> line 173
- *   +0x001c -> line 176
- *   +0x0040 -> line 180
- *   +0x0050 -> line 181
- *   +0x0058 -> line 186
- *   +0x008c -> line 187
- *   +0x0094 -> line 188
- *   +0x009c -> line 191
- *   +0x00a0 -> line 192
- *   +0x00d0 -> line 193
- *   +0x00d4 -> line 194
- *   +0x00e0 -> line 195
- *   +0x00e4 -> line 196
- *   +0x00e8 -> line 204
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void M2D_iLoadMenuTexture(GLI_tdstTexture_** pp_stTexture, char* TxrName)
 {
     int i;
@@ -303,56 +223,6 @@ void M2D_iLoadMenuTexture(GLI_tdstTexture_** pp_stTexture, char* TxrName)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c lines 241–281 */
-/* addr: 0x0029fa50  size: 300 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 241
- *   +0x0004 -> line 243
- *   +0x0008 -> line 241
- *   +0x001c -> line 243
- *   +0x0028 -> line 244
- *   +0x0030 -> line 247
- *   +0x0034 -> line 250
- *   +0x0038 -> line 248
- *   +0x003c -> line 247
- *   +0x0040 -> line 250
- *   +0x0044 -> line 255
- *   +0x0048 -> line 250
- *   +0x0050 -> line 251
- *   +0x0054 -> line 252
- *   +0x0058 -> line 253
- *   +0x005c -> line 257
- *   +0x0064 -> line 263
- *   +0x0068 -> line 259
- *   +0x0074 -> line 263
- *   +0x0078 -> line 259
- *   +0x0084 -> line 264
- *   +0x0088 -> line 260
- *   +0x008c -> line 264
- *   +0x0090 -> line 260
- *   +0x0094 -> line 263
- *   +0x0098 -> line 260
- *   +0x009c -> line 263
- *   +0x00a0 -> line 266
- *   +0x00a8 -> line 269
- *   +0x00b8 -> line 270
- *   +0x00bc -> line 269
- *   +0x00c0 -> line 272
- *   +0x00c4 -> line 271
- *   +0x00c8 -> line 270
- *   +0x00cc -> line 272
- *   +0x00d0 -> line 273
- *   +0x00d4 -> line 272
- *   +0x00d8 -> line 275
- *   +0x00e8 -> line 277
- *   +0x00f0 -> line 278
- *   +0x00f4 -> line 277
- *   +0x00f8 -> line 278
- *   +0x0104 -> line 280
- *   +0x010c -> line 281
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void InitPS2Menu2DTextures(void)
 {
     char* EndOfDMAList2;
@@ -375,7 +245,7 @@ void InitPS2Menu2DTextures(void)
         {
             g_MenuTextureCache[i].pDataAddress = (int)(EndOfDMAList1 - 0x40410);
             g_MenuTextureCache[i].MaxSize = 0x40410;
-            ((unsigned int*)(EndOfDMAList1 - 0x40410))[-4] = 0xF0F1F2F3;
+            *((unsigned int*)(EndOfDMAList1 - 0x40410) - 4) = 0xF0F1F2F3;
             EndOfDMAList1 -= 0x40420;
         }
         else
@@ -394,18 +264,6 @@ void InitPS2Menu2DTextures(void)
     gs_M2DInitDone = 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c lines 289–295 */
-/* addr: 0x0029f9e0  size: 108 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 289
- *   +0x0008 -> line 291
- *   +0x0014 -> line 292
- *   +0x0018 -> line 291
- *   +0x001c -> line 292
- *   +0x0064 -> line 295
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void PS2M2D_vReinitMenuTextures(void)
 {
     unsigned int i;
@@ -418,41 +276,6 @@ void PS2M2D_vReinitMenuTextures(void)
     gs_ulTextureCacheFrameNumber = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c lines 299–340 */
-/* addr: 0x0029f860  size: 380 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 299
- *   +0x0004 -> line 300
- *   +0x0008 -> line 303
- *   +0x0010 -> line 305
- *   +0x0040 -> line 307
- *   +0x004c -> line 311
- *   +0x0068 -> line 312
- *   +0x0074 -> line 316
- *   +0x007c -> line 317
- *   +0x00a8 -> line 319
- *   +0x00b4 -> line 321
- *   +0x00b8 -> line 322
- *   +0x00c0 -> line 325
- *   +0x00f8 -> line 326
- *   +0x00fc -> line 327
- *   +0x0108 -> line 332
- *   +0x0114 -> line 333
- *   +0x0118 -> line 332
- *   +0x0120 -> line 334
- *   +0x0124 -> line 332
- *   +0x012c -> line 334
- *   +0x0134 -> line 333
- *   +0x013c -> line 334
- *   +0x0140 -> line 333
- *   +0x0144 -> line 334
- *   +0x0154 -> line 333
- *   +0x0158 -> line 334
- *   +0x016c -> line 339
- *   +0x0170 -> line 340
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int PS2M2D_vCheckMaterialInCache(GLI_tdstMaterial_* pMaterial)
 {
     unsigned int i;
@@ -487,57 +310,6 @@ int PS2M2D_vCheckMaterialInCache(GLI_tdstMaterial_* pMaterial)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\PS2Menu2D.c lines 345–426 */
-/* addr: 0x0029f670  size: 488 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 345
- *   +0x0004 -> line 356
- *   +0x0008 -> line 345
- *   +0x0018 -> line 355
- *   +0x001c -> line 356
- *   +0x0028 -> line 358
- *   +0x0030 -> line 360
- *   +0x0034 -> line 361
- *   +0x0038 -> line 360
- *   +0x003c -> line 362
- *   +0x0058 -> line 361
- *   +0x005c -> line 362
- *   +0x0064 -> line 369
- *   +0x0070 -> line 372
- *   +0x0074 -> line 374
- *   +0x0078 -> line 372
- *   +0x007c -> line 380
- *   +0x0080 -> line 374
- *   +0x0084 -> line 380
- *   +0x0088 -> line 374
- *   +0x008c -> line 380
- *   +0x00a0 -> line 382
- *   +0x00b4 -> line 388
- *   +0x00bc -> line 391
- *   +0x00c0 -> line 394
- *   +0x00c4 -> line 391
- *   +0x00c8 -> line 394
- *   +0x00d8 -> line 396
- *   +0x00e0 -> line 397
- *   +0x00f4 -> line 398
- *   +0x0100 -> line 402
- *   +0x0124 -> line 404
- *   +0x012c -> line 405
- *   +0x0148 -> line 406
- *   +0x0154 -> line 411
- *   +0x015c -> line 414
- *   +0x0160 -> line 411
- *   +0x0164 -> line 414
- *   +0x018c -> line 416
- *   +0x019c -> line 418
- *   +0x01a4 -> line 419
- *   +0x01b4 -> line 422
- *   +0x01bc -> line 423
- *   +0x01c4 -> line 425
- *   +0x01d0 -> line 426
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void CheckMenu2DTextures(void)
 {
     char* EndOfDMAList1;

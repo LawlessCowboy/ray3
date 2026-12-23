@@ -1,221 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Light.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
-typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
-typedef struct tdstEngineObject_ tdstEngineObject_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
-typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
-typedef struct GLI_tdstZBufferForLight_ GLI_tdstZBufferForLight_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
-typedef union HIE_tduLinkedObject_ HIE_tduLinkedObject_;
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
-typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
-typedef struct HIE_tdstModifierObject_ HIE_tdstModifierObject_;
-typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
-typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
-typedef struct tdstGliCaps_ tdstGliCaps_;
-
-typedef enum MAT_tdeTranformationType_ {
-    MAT_eTransform_Uninitialized = 0,
-    MAT_eTransform_Identity = 1,
-    MAT_eTransform_Translation = 2,
-    MAT_eTransform_Zoom = 3,
-    MAT_eTransform_Scale = 4,
-    MAT_eTransform_Rotation = 5,
-    MAT_eTransform_RotationZoom = 6,
-    MAT_eTransform_RotationScale = 7,
-    MAT_eTransform_ComplexRotationScale = 8,
-    MAT_eTransform_Undefined = 9,
-} MAT_tdeTranformationType_;
-
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct MTH4D_tdstMatrix_ {
-    MTH4D_tdstVector_ stCol_0; /* +0x0 */
-    MTH4D_tdstVector_ stCol_1; /* +0x10 */
-    MTH4D_tdstVector_ stCol_2; /* +0x20 */
-    MTH4D_tdstVector_ stCol_3; /* +0x30 */
-};
-
-struct MAT_tdstTransformation_ {
-    MAT_tdeTranformationType_ eType; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    MTH4D_tdstMatrix_ stTransformMatrix; /* +0x10 */
-    MTH4D_tdstVector_ stScaleVector; /* +0x50 */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
-};
-
-struct GLI_tdstZBufferForLight_ {
-    int lSizeX; /* +0x0 */
-    int lSizeY; /* +0x4 */
-    float fCoefX; /* +0x8 */
-    float fCoefY; /* +0xc */
-    int p_stZBufferMap; /* +0x10 */
-    int p_stMiddleZBufferMap; /* +0x14 */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
-struct GLI_tdstLight_ {
-    int b_lOnOff; /* +0x0 */
-    int bThisLightIsZBuffered; /* +0x4 */
-    int lTypeOfLight; /* +0x8 */
-    float xFar; /* +0xc */
-    float xNear; /* +0x10 */
-    float xLittleAlpha; /* +0x14 */
-    float xBigAlpha; /* +0x18 */
-    float xLittleTangent; /* +0x1c */
-    float xBigTangent; /* +0x20 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x24..0x2f */
-    MAT_tdstTransformation_ stMatrix; /* +0x30 */
-    GEO_tdstColor_ stColor; /* +0x90 */
-    float SqNear; /* +0xa0 */
-    float SqFar; /* +0xa4 */
-    float OOSqDiv; /* +0xa8 */
-    GLI_tdstZBufferForLight_ stZBuffer; /* +0xac */
-    unsigned char bValid; /* +0xc4 */
-    unsigned char ucObjectLighted; /* +0xc5 */
-    unsigned char bIsPainting; /* +0xc6 */
-    unsigned char ucIsAlpha; /* +0xc7 */
-    MTH3D_tdstVector_ xInter_Min_Pos; /* +0xc8 */
-    MTH3D_tdstVector_ xExter_Min_Pos; /* +0xd4 */
-    MTH3D_tdstVector_ xInter_Max_Pos; /* +0xe0 */
-    MTH3D_tdstVector_ xExter_Max_Pos; /* +0xec */
-    MTH3D_tdstVector_ xCenterBox; /* +0xf8 */
-    float xRadius; /* +0x104 */
-    float xIntensity_Min; /* +0x108 */
-    float xIntensity_Max; /* +0x10c */
-    GEO_tdstColor_ stBackgroundColor; /* +0x110 */
-    int bCreatesShadows; /* +0x120 */
-};
-
-union HIE_tduLinkedObject_ {
-    HIE_tdstSuperObject_* p_stSuperObject; /* +0x0 */
-    GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
-    PO_tdstPhysicalObject_* p_stPhysicalObject; /* +0x0 */
-    IPO_tdstInstanciatedPhysicalObject_* p_stInstanciatedPhysicalObject; /* +0x0 */
-    SECT_tdstSector_* p_stSector; /* +0x0 */
-    tdstEngineObject_* p_stCharacter; /* +0x0 */
-    GLI_tdstLight_* p_stLight; /* +0x0 */
-    HIE_tdstModifierObject_* p_stModifierObject; /* +0x0 */
-    int p_Void; /* +0x0 */
-};
-
-struct HIE_tdstSuperObject_ {
-    unsigned int ulTypeOfLinkedObject; /* +0x0 */
-    HIE_tduLinkedObject_ hLinkedObject; /* +0x4 */
-    HIE_tdstSuperObject_* hFirstElementDyn; /* +0x8 */
-    HIE_tdstSuperObject_* hLastElementDyn; /* +0xc */
-    int lNumberOfElementsDyn; /* +0x10 */
-    HIE_tdstSuperObject_* hNextBrotherDyn; /* +0x14 */
-    HIE_tdstSuperObject_* hPrevBrotherDyn; /* +0x18 */
-    HIE_tdstSuperObject_* hFatherDyn; /* +0x1c */
-    MAT_tdstTransformation_* hLocalMatrix; /* +0x20 */
-    MAT_tdstTransformation_* hGlobalMatrix; /* +0x24 */
-    int lLastComputeFrame; /* +0x28 */
-    int lDrawModeMask; /* +0x2c */
-    unsigned int ulFlags; /* +0x30 */
-    int hVisualBoundingVolume; /* +0x34 */
-    int hCollideBoundingVolume; /* +0x38 */
-    MTH3D_tdstVector_ stSemiLookAtVector; /* +0x3c */
-    float fTransparenceLevel; /* +0x48 */
-    unsigned int ulOutlineColor; /* +0x4c */
-    int lDisplayPrioriry; /* +0x50 */
-    int lIL_Status; /* +0x54 */
-    MTH3D_tdstVector_ stIL_AmbientColor; /* +0x58 */
-    MTH3D_tdstVector_ stIL_ParallelDirection; /* +0x64 */
-    MTH3D_tdstVector_ stIL_ParallelColor; /* +0x70 */
-    unsigned char ucSuperImposedOnWhichViewport; /* +0x7c */
-    unsigned char bIsSPO; /* +0x7d */
-    unsigned char xTransition; /* +0x7e */
-};
-
-struct GEO_tdstGeometricObject_ {
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
-    MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
-    int d_dfVertexTransparency; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
-    GEO_tdstEdge_* d_stListOfEdges; /* +0x14 */
-    GEO_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    unsigned int ulType; /* +0x1c */
-    short xNbPoints; /* +0x20 */
-    short xNbElements; /* +0x22 */
-    short xNbEdges; /* +0x24 */
-    short xNbParallelBoxes; /* +0x26 */
-    float xBoudingSphereRadius; /* +0x28 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x2c..0x2f */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x30 */
-    GEO_tdstDoubledIndex_* d_stListOfEdgesDI; /* +0x40 */
-    short xNbEdgesDI; /* +0x44 */
-    short xNbOctreeEdges; /* +0x46 */
-    int bUsedForShadowDrawing; /* +0x48 */
-    int bUsedForShadowCreating; /* +0x4c */
-    int pSDC_Data; /* +0x50 */
-    unsigned int bIsStatic; /* +0x54 */
-    unsigned int glDisplayList; /* +0x58 */
-    unsigned char bVTForSinus; /* +0x5c */
-};
-
-struct GEO_tdstDoubledIndex_ {
-    short a2_xIndex[2]; /* +0x0 */
-};
-
-struct HIE_tdstModifierObject_ {
-    GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
-    int lMulIntensity; /* +0x4 */
-    int lAddIntensity; /* +0x8 */
-};
-
-struct GEO_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct GEO_tdstEdge_ {
-    short xPoints[2]; /* +0x0 */
-    MTH3D_tdstVector_ st_VectorPoints[2]; /* +0x4 */
-};
-
-struct tdstGliCaps_ {
-    unsigned int ulSize; /* +0x0 */
-    unsigned int ulDriverCaps; /* +0x4 */
-    unsigned int ulTextureCaps; /* +0x8 */
-    unsigned int ulSurfaceCaps; /* +0xc */
-    unsigned int ulMemoryCaps; /* +0x10 */
-    unsigned int ulTextureMaxSize; /* +0x14 */
-    unsigned int ulTotalTextureMemory; /* +0x18 */
-    unsigned int ulTotalVideoMemory; /* +0x1c */
-    unsigned int ulTotalAGPMemory; /* +0x20 */
-    unsigned int ulTexturePerChannelMemory[4]; /* +0x24 */
-    unsigned char ucPrimarySurfacePixelFormat; /* +0x34 */
-    float fRefreshRate; /* +0x38 */
-};
 
 unsigned int GLI_g_ExcluLightIsOn;
 static MTH3D_tdstVector_ stPositionOfTheLightInTheObjectMatrix;
@@ -248,7 +37,6 @@ extern int GLI_BIG_GLOBALS_p_stActiveFog;
 extern int GLI_BIG_GLOBALS_xFogIsOn;
 extern int GLI_BIG_GLOBALS_xGlobalAlpha;
 extern float g_xVideoFrameDurationInSeconds;
-extern int GLI_gsIsInit;
 extern tdstGliCaps_ GLI_g_stCaps;
 
 void GLI_xCreateMaterial(void** hMaterial);
@@ -263,7 +51,6 @@ void GLI_vSetModifierIntensity(int lMul, int lAdd);
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
-void GLI_xInitGli(void);
 float GLI_fn_xFogGetBlendFar(GLI_tdstLight_* p_stLight);
 float GLI_fn_xFogGetBlendNear(GLI_tdstLight_* p_stLight);
 float GLI_fn_xFogGetInfinite(GLI_tdstLight_* p_stLight);
@@ -295,6 +82,10 @@ void GLI_vAddLightToViewport(int lUnused, GLI_tdstLight_* p_stLight);
 
 float tanf(float x);
 
+void GLI_vResetTableOfActiveLightsForChar(char _cValue)
+{
+    memset(g_ucTableOfActiveLightsForChar, _cValue, 300);
+}
 
 void GLI_vAddLightToViewport(int lUnused, GLI_tdstLight_* p_stLight)
 {
@@ -490,14 +281,14 @@ void GLI_xSetLightColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_stColor)
 {
     /* line map: */
     /*   line 687 @ +0x000 */
-    *(GEO_tdstColor_* )((unsigned char*)p_stLight + 0x90) = *(GEO_tdstColor_*)p_stColor;
+    p_stLight->stColor = *p_stColor;
 }
 
 void GLI_xGetLightColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_stColor)
 {
     /* line map: */
     /*   line 692 @ +0x000 */
-    *(GEO_tdstColor_*)p_stColor = *(GEO_tdstColor_* )((unsigned char*)p_stLight + 0x90);
+    *p_stColor = p_stLight->stColor;
 }
 
 void GLI_xSetLightMatrix(GLI_tdstLight_* p_stLight, MAT_tdstTransformation_* p_stMatrix)
@@ -549,12 +340,12 @@ void GLI_xGetLightBackgroundColor(GLI_tdstLight_* p_stLight, GEO_tdstColor_* p_s
 {
     /* line map: */
     /*   line 834 @ +0x000 */
-    *(GEO_tdstColor_*)p_stColor = *(GEO_tdstColor_* )((unsigned char*)p_stLight + 0x110);
+    *p_stColor = p_stLight->stBackgroundColor;
 }
 
 unsigned char GLI_ucGetObjectLighted(GLI_tdstLight_* p_stLight)
 {
-    return *(unsigned char*)((unsigned char*)p_stLight + 0xC5);
+    return p_stLight->ucObjectLighted;
 }
 
 float GLI_fn_xFogGetNear(GLI_tdstLight_* p_stLight)
@@ -579,37 +370,6 @@ float GLI_fn_xFogGetBlendNear(GLI_tdstLight_* p_stLight)
 
 float GLI_fn_xFogGetBlendFar(GLI_tdstLight_* p_stLight)
 {
-    return *(float*)((unsigned char*)p_stLight + 0x108);
+    return p_stLight->xIntensity_Min;
 }
 
-void GLI_xInitGli(void)
-{
-    static int lFirst = 1;
-    if (lFirst)
-    {
-        lFirst = 0;
-        gs_aDEFTableOfTextureMemoryChannels = (int)malloc(0x640);
-        memset(gs_aDEFTableOfTextureMemoryChannels, 0, 0x640);
-        gs_aDEFTableOfTextureAlreadyRead = (int)malloc(0x640);
-        memset(gs_aDEFTableOfTextureAlreadyRead, 0, 0x640);
-        GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint = (int)HMU_fn_p_vMalloc(0x13890, 1);
-        GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint = (int)(((unsigned int)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint + 15) & 0xFFFFFFF0);
-        GLI_BIG_GLOBALS_GLI_aDEF_stEnvUV = (int)HMU_fn_p_vMalloc(0x9C40, 1);
-        GLI_BIG_GLOBALS_p_stActiveFog = 0;
-        GLI_BIG_GLOBALS_xFogIsOn = 0;
-        GLI_BIG_GLOBALS_xGlobalAlpha = 0;
-        GLI_xCreateMaterial(&gs_hDefaultMaterial);
-        GLI_vIniTextRead();
-        GLI_vCreateObjectsReference();
-        GLI_vInitWaterplaneModule();
-        GLI_vInitLensFlare();
-        GLI_xInitMatrixStack();
-        GLI_fn_vInitMenuBackground();
-    }
-    GLI_g_stCaps.fRefreshRate = 0.0f;
-    GLI_DRV_xInitDriver(NULL, 1, 0x280, 0x1C0, 0x20);
-    GLI_g_stCaps.fRefreshRate = 60.0f;
-    g_xVideoFrameDurationInSeconds = 1.0f / GLI_g_stCaps.fRefreshRate;
-    GLI_vSetModifierIntensity(100, 0);
-    GLI_gsIsInit = 1;
-}

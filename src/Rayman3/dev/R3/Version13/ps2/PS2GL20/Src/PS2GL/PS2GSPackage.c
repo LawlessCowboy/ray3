@@ -1,34 +1,22 @@
 /* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/PS2GL.h"
 
 /* External PS2GL entry points used by this translation unit. */
 void impPS2glFlush(void);
 unsigned int VU1BufferFreeSpace(void);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct tag_GLmaterial tag_GLmaterial;
 typedef struct anon_0 anon_0;
-typedef struct tag_GLtexture tag_GLtexture;
 typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
-typedef struct _sceDmaTag _sceDmaTag;
 typedef struct tagListData tagListData;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
-typedef struct tagGLlistdatas tagGLlistdatas;
-typedef struct tagGLtexblock tagGLtexblock;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct anon_3 anon_3;
-typedef struct tagsceGsReg tagsceGsReg;
 typedef struct anon_4 anon_4;
 typedef struct anon_5 anon_5;
 typedef struct anon_6 anon_6;
-typedef struct tagGLtexindex tagGLtexindex;
-typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct anon_42 anon_42;
 typedef struct anon_7 anon_7;
 typedef struct anon_24 anon_24;
@@ -102,30 +90,9 @@ typedef struct tagGScontext tagGScontext;
 typedef struct anon_16 anon_16;
 typedef struct tagGsSetTex tagGsSetTex;
 typedef struct tagGsLoadImage tagGsLoadImage;
-typedef struct anon_38 anon_38;
-typedef struct anon_11 anon_11;
 typedef struct anon_12 anon_12;
-typedef struct tagListNodeSingle tagListNodeSingle;
-typedef struct tagListNode tagListNode;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
-typedef struct tagGLlistpool tagGLlistpool;
-typedef struct tagGLtexname tagGLtexname;
-typedef struct tag_GLlight tag_GLlight;
-typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
 void gifSetTag(anon_1* pTag, unsigned short nLoop, unsigned char EOP, unsigned char PRE, unsigned short PRIM, unsigned short FLG, unsigned char nReg, unsigned char* pRegs);
-typedef struct tagstVIFCode tagstVIFCode;
-
-struct tag_GLmaterial {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vEmission[4]; /* +0x30 */
-    float fShininess; /* +0x40 */
-    float fAmbientIndex; /* +0x44 */
-    float fDiffuseIndex; /* +0x48 */
-    float fSpecularIndex; /* +0x4c */
-} __attribute__((aligned(16)));
 
 struct anon_0 {
     unsigned long pad00 : 20; /* bit 0, byte +0x0 */
@@ -136,20 +103,6 @@ struct anon_0 {
     unsigned long CSM : 1; /* bit 55, byte +0x0 */
     unsigned long CSA : 5; /* bit 56, byte +0x0 */
     unsigned long CLD : 3; /* bit 61, byte +0x0 */
-};
-
-struct tag_GLtexture {
-    float vTexBorderColor[4]; /* +0x0 */
-    unsigned int eDimension; /* +0x10 */
-    unsigned int eTexFilterMin; /* +0x14 */
-    unsigned int eTexFilterMag; /* +0x18 */
-    unsigned int eTexWrapS; /* +0x1c */
-    unsigned int eTexWrapT; /* +0x20 */
-    int Image[7]; /* +0x24 */
-    int iClutOffset; /* +0x40 */
-    int iClutSize; /* +0x44 */
-    int clut; /* +0x48 */
-    unsigned char bClutUserMaintain; /* +0x4c */
 };
 
 struct anon_1 {
@@ -193,14 +146,6 @@ struct anon_2 {
     unsigned char _extractor_padding_anon2[6]; /* +0x2..0x7 */
 };
 
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
-};
-
 struct tagListData {
     unsigned int eMode; /* +0x0 */
     tagGLlistcalls* pCalls; /* +0x4 */
@@ -215,34 +160,6 @@ struct tagListData {
     unsigned long ModFlgs; /* +0x28 */
     float (*pLastExecDmaBuffer)[4]; /* +0x30 */
     signed char ucSDLObjectReserveSize; /* +0x34 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
-};
-
-struct tagGLtexblock {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-    int nLength : 11; /* bit 21, byte +0x0 */
 };
 
 struct tagGLprimbuf {
@@ -267,10 +184,6 @@ struct anon_3 {
     unsigned long pad40 : 24; /* bit 40, byte +0x0 */
 };
 
-struct tagsceGsReg {
-    unsigned long DATA; /* +0x0 */
-};
-
 struct anon_4 {
     unsigned long AC : 1; /* bit 0, byte +0x0 */
     unsigned long pad01 : 63; /* bit 1, byte +0x0 */
@@ -289,25 +202,6 @@ struct anon_5 {
 struct anon_6 {
     unsigned long DTHE : 1; /* bit 0, byte +0x0 */
     unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct tagGLtexindex {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-};
-
-struct tag_GLtexture_set {
-    float vTexEnvColor[4]; /* +0x0 */
-    unsigned int eTexEnvMode; /* +0x10 */
-    unsigned int nTexGenBits; /* +0x14 */
-    unsigned short nTexGenModeS; /* +0x18 */
-    unsigned short nTexGenModeT; /* +0x1a */
-    unsigned short nTexGenModeR; /* +0x1c */
-    unsigned short nTexGenModeQ; /* +0x1e */
-    float vTexGenCoeffS[4]; /* +0x20 */
-    float vTexGenCoeffT[4]; /* +0x30 */
-    float vTexGenCoeffR[4]; /* +0x40 */
-    float vTexGenCoeffQ[4]; /* +0x50 */
 };
 
 struct anon_42 {
@@ -909,109 +803,11 @@ struct tagGsLoadImage {
     long trxdiraddr; /* +0x48 */
 };
 
-struct anon_38 {
-    unsigned int DIR : 1; /* bit 0, byte +0x0 */
-    unsigned int p0 : 1; /* bit 1, byte +0x0 */
-    unsigned int MOD : 2; /* bit 2, byte +0x0 */
-    unsigned int ASP : 2; /* bit 4, byte +0x0 */
-    unsigned int TTE : 1; /* bit 6, byte +0x0 */
-    unsigned int TIE : 1; /* bit 7, byte +0x0 */
-    unsigned int STR : 1; /* bit 8, byte +0x0 */
-    unsigned int p1 : 7; /* bit 9, byte +0x0 */
-    unsigned int TAG : 16; /* bit 16, byte +0x0 */
-};
-
-struct anon_11 {
-    anon_38 chcr; /* +0x0 */
-    unsigned int p0[3]; /* +0x4 */
-    int madr; /* +0x10 */
-    unsigned int p1[3]; /* +0x14 */
-    unsigned int qwc; /* +0x20 */
-    unsigned int p2[3]; /* +0x24 */
-    _sceDmaTag* tadr; /* +0x30 */
-    unsigned int p3[3]; /* +0x34 */
-    int as0; /* +0x40 */
-    unsigned int p4[3]; /* +0x44 */
-    int as1; /* +0x50 */
-    unsigned int p5[3]; /* +0x54 */
-    unsigned int p6[4]; /* +0x60 */
-    unsigned int p7[4]; /* +0x70 */
-    int sadr; /* +0x80 */
-    unsigned int p8[3]; /* +0x84 */
-};
-
 struct anon_12 {
     float vObjectBS[4]; /* +0x0 */
     unsigned char bFinalCompile; /* +0x10 */
     unsigned int mode; /* +0x14 */
     tagGLprimbuf* pPrimBuf; /* +0x18 */
-};
-
-struct tagListNodeSingle {
-    unsigned int nIndex; /* +0x0 */
-    tagListData* pData; /* +0x4 */
-};
-
-struct tagListNode {
-    tagListNode* pNext; /* +0x0 */
-    unsigned int nIndex; /* +0x4 */
-    int iSize; /* +0x8 */
-    int apData[1]; /* +0xc */
-};
-
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
-};
-
-struct tagGLlistpool {
-    unsigned int nFreeIndex; /* +0x0 */
-    tagListNodeSingle aSingleIndex[64]; /* +0x4 */
-    tagListNode* pFirstNode; /* +0x204 */
-    tagListNode* pLastNode; /* +0x208 */
-};
-
-struct tagGLtexname {
-    unsigned char bAllocated; /* +0x0 */
-    unsigned char bResident; /* +0x1 */
-    float fPrioritize; /* +0x4 */
-    unsigned int eDimension; /* +0x8 */
-    int iTexBlock; /* +0xc */
-    tag_GLtexture* pTex1D; /* +0x10 */
-    tag_GLtexture* pTex2D; /* +0x14 */
-    tag_GLtexture* pTexCube; /* +0x18 */
-};
-
-struct tag_GLlight {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vPosition[4]; /* +0x30 */
-    float vDirection[4]; /* +0x40 */
-    float fSpotExponent; /* +0x50 */
-    float fSpotCutoff; /* +0x54 */
-    float fCosCutoff; /* +0x58 */
-    float fConstantAttenuation; /* +0x5c */
-    float fLinearAttenuation; /* +0x60 */
-    float fQuadraticAttenuation; /* +0x64 */
-} __attribute__((aligned(16)));
-
-struct tagGLArrayInfo {
-    int size; /* +0x0 */
-    unsigned int type; /* +0x4 */
-    int stride; /* +0x8 */
-    int pointer; /* +0xc */
 };
 
 struct tagGLcontext {
@@ -1307,13 +1103,16 @@ struct tagGLcontext {
     unsigned char VU1Package[10000]; /* +0x6ca0 */
 };
 
-struct tagstVIFCode {
-    unsigned short IMMEDIATE; /* +0x0 */
-    unsigned char NUM; /* +0x2 */
-    unsigned char CMD; /* +0x3 */
+short iRegisterTable[128] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, -1, 11, 12, -1, -1,
+    -1, -1, -1, -1, 13, 14, 15, 16, 17, 18, 19, 20, 21, -1, -1, -1,
+    -1, -1, 22, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 23, 24, 25, 26, -1, -1, -1, 27, -1, 28, -1, 29,
+    30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45,
+    46, 47, 48, 49, 50, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    51, 52, 53, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
 };
-
-short iRegisterTable[128];
 tagGScontext g_gsContext;
 tagGLcontext g_PS2glContext;
 
@@ -1333,31 +1132,47 @@ void impPS2glSetGsRegister(int address, unsigned long value, unsigned long mask)
 #pragma auto_inline on
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 136–148 */
-/* addr: 0x00179a80  size: 132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 136
- *   +0x0004 -> line 137
- *   +0x0008 -> line 136
- *   +0x000c -> line 141
- *   +0x0010 -> line 136
- *   +0x0014 -> line 142
- *   +0x0018 -> line 137
- *   +0x0020 -> line 143
- *   +0x002c -> line 145
- *   +0x0030 -> line 139
- *   +0x0034 -> line 145
- *   +0x0038 -> line 140
- *   +0x003c -> line 145
- *   +0x0040 -> line 141
- *   +0x0044 -> line 142
- *   +0x0048 -> line 145
- *   +0x0050 -> line 147
- *   +0x0074 -> line 148
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
+void gifSetTag(anon_1* pTag, unsigned short nLoop, unsigned char EOP, unsigned char PRE, unsigned short PRIM, unsigned short FLG, unsigned char nReg, unsigned char* pRegs)
+{
+    pTag->NLOOP = nLoop;
+    pTag->EOP = EOP;
+    pTag->PRE = PRE;
+    pTag->PRIM = PRIM;
+    pTag->FLG = FLG;
+    if (nReg > 16)
+    {
+        nReg = 16;
+    }
+    pTag->NREG = (nReg == 16) ? 0 : nReg;
+    if (nReg > 0)
+    {
+        pRegs += nReg - 1;
+        if (pRegs != NULL)
+        {
+            switch (nReg)
+            {
+            case 0:  pTag->REGS15 = *(pRegs--);
+            case 15: pTag->REGS14 = *(pRegs--);
+            case 14: pTag->REGS13 = *(pRegs--);
+            case 13: pTag->REGS12 = *(pRegs--);
+            case 12: pTag->REGS11 = *(pRegs--);
+            case 11: pTag->REGS10 = *(pRegs--);
+            case 10: pTag->REGS9  = *(pRegs--);
+            case 9:  pTag->REGS8  = *(pRegs--);
+            case 8:  pTag->REGS7  = *(pRegs--);
+            case 7:  pTag->REGS6  = *(pRegs--);
+            case 6:  pTag->REGS5  = *(pRegs--);
+            case 5:  pTag->REGS4  = *(pRegs--);
+            case 4:  pTag->REGS3  = *(pRegs--);
+            case 3:  pTag->REGS2  = *(pRegs--);
+            case 2:  pTag->REGS1  = *(pRegs--);
+            case 1:  pTag->REGS0  = *(pRegs--);
+            }
+        }
+    }
+}
+
 void dmaSendGsPackage(anon_10* pPackage, unsigned long ulLength)
 {
     _sceDmaTag* pDmaTag;
@@ -1372,31 +1187,6 @@ void dmaSendGsPackage(anon_10* pPackage, unsigned long ulLength)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 312–331 */
-/* addr: 0x001799c0  size: 180 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 312
- *   +0x0004 -> line 315
- *   +0x0018 -> line 316
- *   +0x0020 -> line 317
- *   +0x0034 -> line 318
- *   +0x003c -> line 320
- *   +0x0048 -> line 321
- *   +0x004c -> line 320
- *   +0x005c -> line 321
- *   +0x0064 -> line 320
- *   +0x0070 -> line 321
- *   +0x007c -> line 322
- *   +0x0084 -> line 327
- *   +0x0088 -> line 328
- *   +0x008c -> line 327
- *   +0x0094 -> line 329
- *   +0x0098 -> line 328
- *   +0x009c -> line 329
- *   +0x00a8 -> line 331
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glSetGsRegister(int address, unsigned long value, unsigned long mask)
 {
     anon_10 qwTemp;
@@ -1414,19 +1204,6 @@ void impPS2glSetGsRegister(int address, unsigned long value, unsigned long mask)
     }
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 337–344 */
-/* addr: 0x00179960  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 337
- *   +0x0014 -> line 338
- *   +0x001c -> line 339
- *   +0x0030 -> line 340
- *   +0x0038 -> line 341
- *   +0x0054 -> line 343
- *   +0x0058 -> line 344
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void impPS2glGetGsRegister(int address, unsigned long* pValue)
 {
     int iOffset;
@@ -1439,27 +1216,6 @@ void impPS2glGetGsRegister(int address, unsigned long* pValue)
         *pValue = 0;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 350–354 */
-/* addr: 0x00179900  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 352
- *   +0x0004 -> line 351
- *   +0x0008 -> line 352
- *   +0x000c -> line 351
- *   +0x0014 -> line 350
- *   +0x0018 -> line 351
- *   +0x001c -> line 354
- *   +0x0020 -> line 353
- *   +0x002c -> line 354
- *   +0x0030 -> line 353
- *   +0x0034 -> line 354
- *   +0x0038 -> line 350
- *   +0x003c -> line 354
- *   +0x0040 -> line 350
- *   +0x0044 -> line 354
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void GsResetBuffer(void)
 {
@@ -1471,26 +1227,6 @@ void GsResetBuffer(void)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 358–369 */
-/* addr: 0x001797e0  size: 276 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 358
- *   +0x0004 -> line 359
- *   +0x0008 -> line 358
- *   +0x0010 -> line 359
- *   +0x0020 -> line 361
- *   +0x0024 -> line 362
- *   +0x0028 -> line 361
- *   +0x0034 -> line 362
- *   +0x0044 -> line 361
- *   +0x0048 -> line 362
- *   +0x004c -> line 361
- *   +0x0058 -> line 362
- *   +0x00ac -> line 368
- *   +0x0104 -> line 369
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma auto_inline on
 void GsFlushBuffer(void)
 {
@@ -1502,46 +1238,6 @@ void GsFlushBuffer(void)
 }
 #pragma auto_inline reset
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 372–399 */
-/* addr: 0x00179450  size: 912 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 372
- *   +0x0004 -> line 374
- *   +0x0008 -> line 372
- *   +0x001c -> line 374
- *   +0x002c -> line 375
- *   +0x011c -> line 378
- *   +0x0130 -> line 380
- *   +0x0144 -> line 381
- *   +0x023c -> line 385
- *   +0x0240 -> line 384
- *   +0x0244 -> line 385
- *   +0x0258 -> line 384
- *   +0x026c -> line 385
- *   +0x027c -> line 386
- *   +0x0284 -> line 387
- *   +0x0298 -> line 393
- *   +0x02ac -> line 394
- *   +0x02b0 -> line 395
- *   +0x02b8 -> line 393
- *   +0x02d4 -> line 394
- *   +0x02d8 -> line 393
- *   +0x02ec -> line 394
- *   +0x0310 -> line 395
- *   +0x0314 -> line 394
- *   +0x032c -> line 395
- *   +0x0334 -> line 397
- *   +0x0338 -> line 395
- *   +0x0344 -> line 397
- *   +0x0348 -> line 398
- *   +0x034c -> line 397
- *   +0x0350 -> line 398
- *   +0x0354 -> line 397
- *   +0x035c -> line 398
- *   +0x0378 -> line 399
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline void gifSetReg(unsigned long* p, unsigned long mask, unsigned long val, int shift)
 {
     mask = ~mask;
@@ -1571,118 +1267,6 @@ void GsSendData(signed char type, anon_10* pdata)
     *g_gsContext.pqCurrent++ = *pdata;
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 415–505 */
-/* addr: 0x00177c40  size: 6156 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 415
- *   +0x0004 -> line 417
- *   +0x0008 -> line 415
- *   +0x0014 -> line 422
- *   +0x0018 -> line 415
- *   +0x0024 -> line 417
- *   +0x0028 -> line 416
- *   +0x002c -> line 422
- *   +0x0030 -> line 418
- *   +0x0034 -> line 422
- *   +0x0038 -> line 424
- *   +0x004c -> line 425
- *   +0x0054 -> line 427
- *   +0x0064 -> line 430
- *   +0x0068 -> line 427
- *   +0x006c -> line 430
- *   +0x0074 -> line 427
- *   +0x0078 -> line 430
- *   +0x00d8 -> line 431
- *   +0x0144 -> line 432
- *   +0x01a8 -> line 433
- *   +0x0214 -> line 434
- *   +0x0280 -> line 435
- *   +0x02ec -> line 437
- *   +0x0318 -> line 439
- *   +0x0380 -> line 440
- *   +0x03e0 -> line 441
- *   +0x044c -> line 442
- *   +0x04b8 -> line 443
- *   +0x051c -> line 444
- *   +0x0588 -> line 445
- *   +0x05f4 -> line 446
- *   +0x0660 -> line 447
- *   +0x06cc -> line 448
- *   +0x0738 -> line 449
- *   +0x07a4 -> line 450
- *   +0x0810 -> line 451
- *   +0x0874 -> line 452
- *   +0x08e0 -> line 453
- *   +0x094c -> line 454
- *   +0x09b8 -> line 455
- *   +0x0a24 -> line 456
- *   +0x0a90 -> line 457
- *   +0x0af4 -> line 458
- *   +0x0b60 -> line 459
- *   +0x0bcc -> line 460
- *   +0x0c38 -> line 461
- *   +0x0ca4 -> line 462
- *   +0x0d10 -> line 463
- *   +0x0d7c -> line 464
- *   +0x0de8 -> line 465
- *   +0x0e54 -> line 466
- *   +0x0ec0 -> line 467
- *   +0x0f2c -> line 468
- *   +0x0f98 -> line 469
- *   +0x0ffc -> line 470
- *   +0x1068 -> line 471
- *   +0x10d4 -> line 472
- *   +0x1140 -> line 473
- *   +0x11ac -> line 474
- *   +0x1218 -> line 475
- *   +0x127c -> line 476
- *   +0x12e8 -> line 477
- *   +0x1354 -> line 478
- *   +0x13c0 -> line 479
- *   +0x142c -> line 480
- *   +0x1498 -> line 481
- *   +0x1504 -> line 482
- *   +0x1570 -> line 483
- *   +0x15dc -> line 484
- *   +0x1640 -> line 488
- *   +0x1644 -> line 492
- *   +0x1648 -> line 489
- *   +0x164c -> line 492
- *   +0x1650 -> line 490
- *   +0x1658 -> line 502
- *   +0x165c -> line 490
- *   +0x1660 -> line 497
- *   +0x1664 -> line 491
- *   +0x166c -> line 492
- *   +0x1670 -> line 493
- *   +0x1678 -> line 494
- *   +0x1680 -> line 490
- *   +0x1684 -> line 499
- *   +0x1688 -> line 502
- *   +0x1690 -> line 490
- *   +0x1698 -> line 501
- *   +0x169c -> line 491
- *   +0x16a0 -> line 500
- *   +0x16a4 -> line 501
- *   +0x16a8 -> line 491
- *   +0x16b4 -> line 492
- *   +0x16c4 -> line 493
- *   +0x16d4 -> line 494
- *   +0x16e4 -> line 497
- *   +0x16e8 -> line 498
- *   +0x16ec -> line 499
- *   +0x16f0 -> line 500
- *   +0x16f4 -> line 501
- *   +0x16f8 -> line 502
- *   +0x16fc -> line 504
- *   +0x1700 -> line 502
- *   +0x1704 -> line 504
- *   +0x1708 -> line 502
- *   +0x1710 -> line 504
- *   +0x17ec -> line 505
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GsUpdate(void)
 {
     anon_10 qword;
@@ -1774,69 +1358,6 @@ void GsUpdate(void)
     if (g_gsContext.iBufCount > 1) { unsigned long iCount; _sceDmaTag* pNewTag; g_gsContext.pCurTag->EOP = 1; iCount = g_gsContext.iBufCount; pNewTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail; pNewTag->qwc = iCount; pNewTag->mark = 0; pNewTag->id = 0x10; pNewTag->p[0] = 0x11000000; pNewTag->p[1] = iCount | 0x50000000; memcpy(pNewTag + 1, g_gsContext.PackageBuffer, iCount * 16); g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iCount + 1); } g_gsContext.iRegs = 0; g_gsContext.iBufCount = 1; g_gsContext.pqCurrent = &g_gsContext.PackageBuffer[1]; g_gsContext.pCurTag = (anon_1*)&g_gsContext.PackageBuffer[0]; gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 509–546 */
-/* addr: 0x00177860  size: 984 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 509
- *   +0x0004 -> line 511
- *   +0x0008 -> line 509
- *   +0x0014 -> line 516
- *   +0x0018 -> line 509
- *   +0x0024 -> line 511
- *   +0x0028 -> line 510
- *   +0x002c -> line 516
- *   +0x0030 -> line 512
- *   +0x0034 -> line 516
- *   +0x0038 -> line 518
- *   +0x004c -> line 519
- *   +0x0054 -> line 521
- *   +0x0064 -> line 523
- *   +0x0068 -> line 521
- *   +0x006c -> line 523
- *   +0x0074 -> line 521
- *   +0x0078 -> line 523
- *   +0x00d8 -> line 524
- *   +0x0144 -> line 525
- *   +0x01a8 -> line 526
- *   +0x020c -> line 529
- *   +0x0210 -> line 533
- *   +0x0214 -> line 530
- *   +0x0218 -> line 533
- *   +0x021c -> line 531
- *   +0x0224 -> line 543
- *   +0x0228 -> line 531
- *   +0x022c -> line 538
- *   +0x0230 -> line 532
- *   +0x0238 -> line 533
- *   +0x023c -> line 534
- *   +0x0244 -> line 535
- *   +0x024c -> line 531
- *   +0x0250 -> line 540
- *   +0x0254 -> line 543
- *   +0x025c -> line 531
- *   +0x0264 -> line 542
- *   +0x0268 -> line 532
- *   +0x026c -> line 541
- *   +0x0270 -> line 542
- *   +0x0274 -> line 532
- *   +0x0280 -> line 533
- *   +0x0290 -> line 534
- *   +0x02a0 -> line 535
- *   +0x02b0 -> line 538
- *   +0x02b4 -> line 539
- *   +0x02b8 -> line 540
- *   +0x02bc -> line 541
- *   +0x02c0 -> line 542
- *   +0x02c4 -> line 543
- *   +0x02c8 -> line 545
- *   +0x02cc -> line 543
- *   +0x02d0 -> line 545
- *   +0x02d4 -> line 543
- *   +0x02dc -> line 545
- *   +0x03b8 -> line 546
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GsUpdateLimited(void)
 {
     anon_10 qword;
@@ -1874,69 +1395,6 @@ void GsUpdateLimited(void)
     if (g_gsContext.iBufCount > 1) { unsigned long iCount; _sceDmaTag* pNewTag; g_gsContext.pCurTag->EOP = 1; iCount = g_gsContext.iBufCount; pNewTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail; pNewTag->qwc = iCount; pNewTag->mark = 0; pNewTag->id = 0x10; pNewTag->p[0] = 0x11000000; pNewTag->p[1] = iCount | 0x50000000; memcpy(pNewTag + 1, g_gsContext.PackageBuffer, iCount * 16); g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iCount + 1); } g_gsContext.iRegs = 0; g_gsContext.iBufCount = 1; g_gsContext.pqCurrent = &g_gsContext.PackageBuffer[1]; g_gsContext.pCurTag = (anon_1*)&g_gsContext.PackageBuffer[0]; gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
 }
 
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 559–643 */
-/* addr: 0x001765c0  size: 4756 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 559
- *   +0x0004 -> line 591
- *   +0x0008 -> line 559
- *   +0x0010 -> line 583
- *   +0x0018 -> line 591
- *   +0x0070 -> line 592
- *   +0x00cc -> line 593
- *   +0x011c -> line 594
- *   +0x0178 -> line 595
- *   +0x01d4 -> line 596
- *   +0x0228 -> line 597
- *   +0x0284 -> line 598
- *   +0x02e0 -> line 599
- *   +0x033c -> line 600
- *   +0x0398 -> line 601
- *   +0x03f4 -> line 602
- *   +0x0450 -> line 603
- *   +0x04ac -> line 604
- *   +0x0500 -> line 605
- *   +0x055c -> line 606
- *   +0x05b8 -> line 607
- *   +0x0614 -> line 608
- *   +0x0670 -> line 609
- *   +0x06cc -> line 610
- *   +0x0720 -> line 611
- *   +0x077c -> line 612
- *   +0x07d8 -> line 613
- *   +0x0834 -> line 614
- *   +0x0890 -> line 615
- *   +0x08ec -> line 616
- *   +0x0948 -> line 617
- *   +0x099c -> line 618
- *   +0x09f8 -> line 619
- *   +0x0a54 -> line 620
- *   +0x0ab0 -> line 621
- *   +0x0b0c -> line 622
- *   +0x0b68 -> line 623
- *   +0x0bc4 -> line 624
- *   +0x0c20 -> line 625
- *   +0x0c74 -> line 626
- *   +0x0cd0 -> line 627
- *   +0x0d2c -> line 628
- *   +0x0d88 -> line 629
- *   +0x0de4 -> line 630
- *   +0x0e40 -> line 631
- *   +0x0e9c -> line 632
- *   +0x0ef8 -> line 633
- *   +0x0f4c -> line 634
- *   +0x0fa8 -> line 635
- *   +0x1004 -> line 636
- *   +0x1060 -> line 637
- *   +0x10bc -> line 638
- *   +0x1118 -> line 639
- *   +0x1174 -> line 640
- *   +0x11d0 -> line 641
- *   +0x122c -> line 642
- *   +0x1284 -> line 643
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GsUpdateRegisters(void)
 {
     anon_10 qword;
@@ -2004,16 +1462,4 @@ void GsUpdateRegisters(void)
     GS_UPDATE_REGISTER(XYZF2, 0x04)
     GS_UPDATE_REGISTER(XYZ2, 0x05)
     GS_UPDATE_REGISTER(TEXFLUSH, 0x3F)
-}
-
-/* D:\dev\R3\Version13\ps2\PS2GL20\Src\PS2GL\PS2GSPackage.c lines 7–7 */
-/* addr: 0x001765b0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 7
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-void impPS2glBitmap(void)
-{
-    /* TODO: decompile from asm/... */
 }

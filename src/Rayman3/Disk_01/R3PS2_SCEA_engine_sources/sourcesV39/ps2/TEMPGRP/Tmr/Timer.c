@@ -1,17 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Tmr\Timer.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct _stTimerCount _stTimerCount;
 typedef struct _tdstTimer _tdstTimer;
-
-struct _stTimerCount {
-    unsigned long m_ulLowPart; /* +0x0 */
-    unsigned long m_ulHighPart; /* +0x8 */
-};
 
 struct _tdstTimer {
     short m_wTimerType; /* +0x0 */
@@ -23,7 +15,7 @@ struct _tdstTimer {
     void (*m_p_fn_vEventCallback)(void); /* +0x3c */
 };
 
-unsigned char g_ucTmrModuleId;
+unsigned char g_ucTmrModuleId = 0xFF;
 short wTimerCount;
 short TimerLibOk;
 short TMR_g_wErmOK;
@@ -279,15 +271,4 @@ short TMR_fn_wWait(unsigned int ulTimeToWait)
     fn_vTimerWait(ulTimeToWait * 294912);
 
     return 0;
-}
-
-void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent)
-{
-    if (ucNbRLI <= 2 || ucNbRLI >= 0)
-    {
-        g_ucNbRLIUse = ucNbRLI;
-        g_ucIndex1 = (char)ucIndex1 - 1;
-        g_ucIndex2 = (char)ucIndex2 - 1;
-        g_xPercent = xPercent;
-    }
 }

@@ -1,13 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\DNMRepor.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/DNM.h"
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct DNM_stMecObstacle DNM_stMecObstacle;
 typedef struct DNM_stMecReport DNM_stMecReport;
 
@@ -57,38 +54,10 @@ DNM_stMecReport g_stReport;
     asm { madda.s _ay, _by }                                \
     asm { madd.s _result, _az, _bz }
 
-void MTH_fn_vVectorPlaneProjection(MTH3D_tdstVector_* _p_stResult, MTH3D_tdstVector_* _p_stSource, MTH3D_tdstVector_* _p_stPlaneNorm, MTH3D_tdstVector_* _p_stProjDirection)
+extern void* memset(void*, int, unsigned int);
+
+DNM_stReport* DNM_p_stReportDefaultInit(DNM_stReport* _p_stReport)
 {
-    float xDotProduct;
-    float xAlpha;
-    MTH3D_tdstVector_* p_stTmp;
-    MTH3D_tdstVector_ a_stVector[1];
-
-    p_stTmp = a_stVector;
-    if (_p_stProjDirection != _p_stPlaneNorm)
-    {
-        float xAX, xBX, xAY, xBY, xAZ, xBZ;
-        xBX = _p_stPlaneNorm->xX; xAX = _p_stProjDirection->xX; xBY = _p_stPlaneNorm->xY; xAY = _p_stProjDirection->xY; xBZ = _p_stPlaneNorm->xZ; xAZ = _p_stProjDirection->xZ; MTH_DOT3_TO(xDotProduct, xAX, xBX, xAY, xBY, xAZ, xBZ)
-    }
-    else
-        xDotProduct = 1.0f;
-
-    if (xDotProduct != 0.0f)
-    {
-        {
-            float xAX, xBX, xAY, xBY, xAZ, xBZ;
-            float xDot;
-            xBX = _p_stPlaneNorm->xX; xAX = _p_stSource->xX; xBY = _p_stPlaneNorm->xY; xAY = _p_stSource->xY; xBZ = _p_stPlaneNorm->xZ; xAZ = _p_stSource->xZ; MTH_DOT3_TO(xDot, xAX, xBX, xAY, xBY, xAZ, xBZ) xAlpha = -xDot;
-        }
-        xAlpha /= xDotProduct;
-
-        *(int*)&p_stTmp->xX = *(int*)&_p_stProjDirection->xX; *(int*)&p_stTmp->xY = *(int*)&_p_stProjDirection->xY; *(int*)&p_stTmp->xZ = *(int*)&_p_stProjDirection->xZ;
-        p_stTmp->xX = xAlpha * p_stTmp->xX; p_stTmp->xY = xAlpha * p_stTmp->xY; p_stTmp->xZ = xAlpha * p_stTmp->xZ;
-
-        if (_p_stResult != _p_stSource)
-        {
-            *(int*)&_p_stResult->xX = *(int*)&_p_stSource->xX; *(int*)&_p_stResult->xY = *(int*)&_p_stSource->xY; *(int*)&_p_stResult->xZ = *(int*)&_p_stSource->xZ;
-        }
-        _p_stResult->xX = _p_stResult->xX + p_stTmp->xX; _p_stResult->xY = _p_stResult->xY + p_stTmp->xY; _p_stResult->xZ = _p_stResult->xZ + p_stTmp->xZ;
-    }
+    memset(_p_stReport, 0, 0x16C);
+    return _p_stReport;
 }

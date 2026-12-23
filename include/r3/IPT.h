@@ -6,6 +6,7 @@
 #include "r3/MTH.h"
 
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
+typedef struct IPT_tdstKeyAndPadDefine_ IPT_tdstKeyAndPadDefine_;
 typedef struct IPT_tdstKeyWordElement_ IPT_tdstKeyWordElement_;
 typedef union tdu_KeyWordElementUnion_ tdu_KeyWordElementUnion_;
 typedef struct IPT_tdstPadReadingOutput_ IPT_tdstPadReadingOutput_;
@@ -70,6 +71,12 @@ struct IPT_tdstHistoricElement_ {
     unsigned char bf6DeviceType; /* +0x1 */
     unsigned char ucCounter; /* +0x2 */
     short swDeviceValue; /* +0x4 */
+};
+
+struct IPT_tdstKeyAndPadDefine_ {
+    unsigned short uwBasedKey; /* +0x0 */
+    int p_szFrenchKey; /* +0x4 */
+    int p_szAmericanKey; /* +0x8 */
 };
 
 #endif /* R3_IPT_H */

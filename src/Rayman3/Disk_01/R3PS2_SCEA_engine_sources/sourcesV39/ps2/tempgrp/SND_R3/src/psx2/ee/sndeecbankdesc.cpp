@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\psx2\ee\sndeecbankdesc.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -191,9 +189,4 @@ CResData* CBankDesc::mfn_poAddCResDataAlone(const CUUID& ro_cuuid)
     }
 
     return po_Answer;
-}
-
-void usnd_malloc(unsigned int uiSize)
-{
-    return HMU_fn_pvSndMalloc(uiSize);
 }

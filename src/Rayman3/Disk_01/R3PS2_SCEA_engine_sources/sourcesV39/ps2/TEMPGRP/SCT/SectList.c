@@ -1,13 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SCT\SectList.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/SECT.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 /* SAI's private table state is referenced by the recovered wrapper below.
  * The original project supplied this through its shared SAI declarations;
@@ -36,6 +32,33 @@ HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListHead(void);
 void SECT_fn_vDesactivateSector(HIE_tdstSuperObject_* _hSectorSO);
 void SECT_fn_vRemoveSectorFromList(HIE_tdstSuperObject_* _hSectorSO);
 void SECT_fn_vActivateSector(HIE_tdstSuperObject_* _hSectorSO);
+
+void SECT_fn_vAddSectorInList(HIE_tdstSuperObject_* _hSectorSO)
+{
+    SECT_tdstSector_* hSector = _hSectorSO->hLinkedObject.p_stSector;
+
+    if (!hSector->ucInList)
+    {
+
+        if (SECT_g_hActiveSectorList_Tail)
+        {
+
+            SECT_g_hActiveSectorList_Tail->hLinkedObject.p_stSector->h_NextSectorInList = _hSectorSO;
+            hSector->h_PreviousSectorInList = SECT_g_hActiveSectorList_Tail;
+
+            SECT_g_hActiveSectorList_Tail = _hSectorSO;
+        }
+        else
+        {
+            SECT_g_hActiveSectorList_Head = SECT_g_hActiveSectorList_Tail = _hSectorSO;
+            hSector->h_PreviousSectorInList = NULL;
+        }
+
+        hSector->h_NextSectorInList = NULL;
+        hSector->ucInList = 1;
+        SECT_g_uwActiveSectorList_NumberOfElements++;
+    }
+}
 
 void SECT_fn_vActivateSector(HIE_tdstSuperObject_* _hSectorSO)
 {

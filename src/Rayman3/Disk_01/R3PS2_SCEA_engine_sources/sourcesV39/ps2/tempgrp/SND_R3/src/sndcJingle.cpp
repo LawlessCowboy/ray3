@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndcJingle.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 namespace usnd {
 struct CResData {
     void* m_pVtable;
@@ -44,6 +41,8 @@ struct Jingle {
     static void fs_vSynchronise(void);
     static void fs_vAddJingle(int, int, int, int);
 };
+
+float Jingle::ms_fVolReduction = 0.5f;
 
 extern "C" int SND_fn_s32GetSoundHandleState(int s32_ObjectId, int s32_TypeId, int s32_HandleId);
 extern "C" void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);

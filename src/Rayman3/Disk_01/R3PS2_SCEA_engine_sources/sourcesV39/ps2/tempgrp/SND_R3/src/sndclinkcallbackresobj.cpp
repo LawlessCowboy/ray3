@@ -1,12 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinkcallbackresobj.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CVarAccess CVarAccess;
-typedef struct V3Ds V3Ds;
 typedef struct C3DDirection C3DDirection;
 typedef struct C3DParam C3DParam;
 typedef struct CResObjState CResObjState;
@@ -16,7 +14,6 @@ typedef struct CVolumeActorModifier CVolumeActorModifier;
 typedef struct smap smap;
 typedef struct CCmdInterface CCmdInterface;
 typedef struct CResType CResType;
-typedef struct C2DParams C2DParams;
 typedef struct CResObj CResObj;
 typedef struct CProgramContext CProgramContext;
 typedef struct sstring sstring;
@@ -35,7 +32,6 @@ typedef struct CActorProgramContext CActorProgramContext;
 typedef struct CActorResObj CActorResObj;
 typedef struct streebase streebase;
 typedef struct CActorModifiers CActorModifiers;
-typedef struct less less;
 typedef struct sTreeLink sTreeLink;
 typedef struct CRefIdObj CRefIdObj;
 
@@ -43,12 +39,6 @@ typedef enum _Redbl {
     _Red = 0,
     _Black = 1,
 } _Redbl;
-
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
-};
 
 struct C3DDirection {
     V3Ds m_oFront; /* +0x0 */
@@ -133,13 +123,6 @@ struct CResType {
     CCmdInterface m_oInterface; /* +0x4 */
     int m_czResDataClassName; /* +0x38 */
     smap m_oCommands; /* +0x3c */
-};
-
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
 };
 
 struct CResObj {
@@ -285,10 +268,6 @@ struct CActorResObj : CResObj {
     CActorProgramContext m_oProgramContext; /* +0xac */
 };
 
-struct less {
-    /* C++ base binary_function at +0x0. */
-};
-
 struct sTreeLink {
     sTreeLink* m_poLeft; /* +0x0 */
     sTreeLink* m_poParent; /* +0x4 */
@@ -299,28 +278,6 @@ struct sTreeLink {
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinkcallbackresobj.cpp lines 57–100 */
-/* addr: 0x001c9930  size: 172 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 57
- *   +0x0004 -> line 84
- *   +0x0008 -> line 57
- *   +0x000c -> line 84
- *   +0x0010 -> line 57
- *   +0x001c -> line 84
- *   +0x0020 -> line 83
- *   +0x0024 -> line 84
- *   +0x0034 -> line 87
- *   +0x0044 -> line 89
- *   +0x005c -> line 92
- *   +0x0064 -> line 94
- *   +0x0078 -> line 95
- *   +0x008c -> line 97
- *   +0x0094 -> line 99
- *   +0x0098 -> line 100
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 
 unsigned char CLinkCallbackResObj::mfn_bSynchroCallbackResObj(void)
 {
@@ -343,25 +300,6 @@ unsigned char CLinkCallbackResObj::mfn_bSynchroCallbackResObj(void)
     return b_Answer;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\sndclinkcallbackresobj.cpp lines 49–67 */
-/* addr: 0x001c9830  size: 244 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 49
- *   +0x0014 -> line 56
- *   +0x0024 -> line 58
- *   +0x002c -> line 60
- *   +0x003c -> line 62
- *   +0x0090 -> line 63
- *   +0x0098 -> line 62
- *   +0x00a4 -> line 63
- *   +0x00ac -> line 64
- *   +0x00b0 -> line 65
- *   +0x00dc -> line 67
- *   +0x00e0 -> line 66
- *   +0x00e4 -> line 67
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char CLinkCallbackResObjCont::mfn_bSynchroCallbackInstance(void)
 {
     CLinkCallbackResObj* ro_LinkCallback;

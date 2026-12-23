@@ -1,14 +1,11 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/MTH.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
 typedef struct GEO_tdstColor_ GEO_tdstColor_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef union GLI_tdstSinEffectAmp_ GLI_tdstSinEffectAmp_;
 typedef union GLI_tdstWaterPlaneColor_ GLI_tdstWaterPlaneColor_;
 typedef union GLI_tdstWaterPlaneNormale_ GLI_tdstWaterPlaneNormale_;
@@ -19,12 +16,6 @@ struct GEO_tdstColor_ {
     float xG; /* +0x4 */
     float xB; /* +0x8 */
     float xA; /* +0xc */
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
 };
 
 /* A scalar with both an int and a float view: the retail code stores raw
@@ -66,13 +57,13 @@ union GLI_tdstSinEffectAmp_ {
     MTH3D_tdstVector_ v;
 };
 
-static int GLI_gsWaterPlaneRefraction;
-static int GLI_gsWaterPlaneDepthSizeOf2DMove;
-static int GLI_gsWaterPlaneDepthStartOf2DMove;
-int GLI_gsfWaterPlaneFogStart;
-GLI_tdstFloatInt_ g_xSinusSizeMulx;
-GLI_tdstFloatInt_ g_xSinusSizeMuly;
-GLI_tdstFloatInt_ g_xSinusSizeMulz;
+static int GLI_gsWaterPlaneRefraction = 0x3F19999A;
+static int GLI_gsWaterPlaneDepthSizeOf2DMove = 0x40000000;
+static int GLI_gsWaterPlaneDepthStartOf2DMove = 0xBF800000;
+int GLI_gsfWaterPlaneFogStart = 0x40000000;
+GLI_tdstFloatInt_ g_xSinusSizeMulx = { 1.0f };
+GLI_tdstFloatInt_ g_xSinusSizeMuly = { 1.0f };
+GLI_tdstFloatInt_ g_xSinusSizeMulz = { 1.0f };
 float gs_xFactor;
 float a3_lSinRLIAmp[3];
 float a3_lSinRLIBase[3];
@@ -145,30 +136,25 @@ void GLI_vSetWaterplaneOn(void);
 unsigned char fn_bIsEngineInPause(void);
 unsigned char EngineIsFrozen(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 348–349 */
-
 void GLI_vSetWaterplaneOn(void)
 {
     bWaterPlaneState |= 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 358–359 */
 void GLI_vSetWaterplaneOff(void)
 {
     bWaterPlaneState &= ~1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 384–385 */
 void GLI_vWaterplaneDisable2DSinus(void)
 {
     bWaterPlaneState |= 0x20;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 832–893 */
 void GLI_vInitWaterplaneModule(void)
 {
     int lCounter;
-    static unsigned char lIsAlreadyInit;
+    static unsigned char lIsAlreadyInit = 1;
     /* The retail code loads the powf() constants left to right, so the
      * arguments are passed through named locals to keep that order. */
     float xPowBase;
@@ -222,7 +208,6 @@ void GLI_vInitWaterplaneModule(void)
     g_cSinusEffectFlag = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 905–909 */
 void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z)
 {
     g_xSinusSizeMulx.f = X;
@@ -230,37 +215,31 @@ void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z)
     g_xSinusSizeMulz.f = Z;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 921–921 */
 void GLI_fn_SinusEffect_vSetState(char _cState)
 {
     g_cSinusEffectState = _cState;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 926–926 */
 char GLI_fn_SinusEffect_vGetState(void)
 {
     return g_cSinusEffectState;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 936–936 */
 void GLI_fn_SinusEffect_vSetFlag(char _cFlag)
 {
     g_cSinusEffectFlag = _cFlag;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 941–941 */
 char GLI_fn_SinusEffect_vGetFlag(void)
 {
     return g_cSinusEffectFlag;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 952–953 */
 char GLI_fn_SinusEffect_cIsSecondViewportAffected(void)
 {
     return g_cSinusEffectFlag & 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 963–966 */
 void GLI_fn_SinusEffect_vSetFreqMesh(int _lXFreq, int _lYFreq, int _lZFreq)
 {
     a3_lSinEffectFreqMesh[0] = _lXFreq;
@@ -268,7 +247,6 @@ void GLI_fn_SinusEffect_vSetFreqMesh(int _lXFreq, int _lYFreq, int _lZFreq)
     a3_lSinEffectFreqMesh[2] = _lZFreq;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 970–973 */
 void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq)
 {
     a3_lSinEffectFreqRLI[0] = _lXFreq;
@@ -276,7 +254,6 @@ void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq)
     a3_lSinEffectFreqRLI[2] = _lZFreq;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 982–983 */
 void GLI_fn_SinusEffect_vSetAmplitude(GLI_tdstSinEffectAmp_* _p_stAmpVector)
 {
     stSinEffectAmp.l.xX = _p_stAmpVector->l.xX;
@@ -284,7 +261,6 @@ void GLI_fn_SinusEffect_vSetAmplitude(GLI_tdstSinEffectAmp_* _p_stAmpVector)
     stSinEffectAmp.l.xZ = _p_stAmpVector->l.xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 1055–1075 */
 void GLI_vUpdateEffectData(unsigned int _ulDeltaT)
 {
     float xFactor;
@@ -303,7 +279,6 @@ void GLI_vUpdateEffectData(unsigned int _ulDeltaT)
     a3_xSinEffectBaseRLI[2] += (float)a3_lSinEffectFreqRLI[2] * xFactor;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 1109–1137 */
 void GLI_vSinusEffetOn3DVertex(MTH3D_tdstVector_* p_stVertex3D)
 {
     int lVertice;
@@ -326,7 +301,6 @@ void GLI_vSinusEffetOn3DVertex(MTH3D_tdstVector_* p_stVertex3D)
     p_stVertex3D->xZ = xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 1141–1144 */
 void GLI_vSetSinusEffectOnRLIAmp(float xRed, float xGreen, float xBlue)
 {
     a3_lSinRLIAmp[0] = xRed;
@@ -334,7 +308,6 @@ void GLI_vSetSinusEffectOnRLIAmp(float xRed, float xGreen, float xBlue)
     a3_lSinRLIAmp[2] = xBlue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 1147–1150 */
 void GLI_vSetSinusEffectOnRLIBase(float xRed, float xGreen, float xBlue)
 {
     a3_lSinRLIBase[0] = xRed;
@@ -342,13 +315,11 @@ void GLI_vSetSinusEffectOnRLIBase(float xRed, float xGreen, float xBlue)
     a3_lSinRLIBase[2] = xBlue;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 1154–1154 */
 void GLI_vSetSinEffetBase(float xBase)
 {
     GLI_fSinEffectBase = xBase;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 1159–1169 */
 void GLI_vSaveSinusContext(void)
 {
     int i;
@@ -368,7 +339,6 @@ void GLI_vSaveSinusContext(void)
     g_cSinusEffectFlagSaved = g_cSinusEffectFlag;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 1173–1184 */
 void GLI_vRestoreSinusContext(void)
 {
     int i;
@@ -388,7 +358,6 @@ void GLI_vRestoreSinusContext(void)
     g_cSinusEffectFlag = g_cSinusEffectFlagSaved;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c lines 118–152 */
 GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(int lNbLOD)
 {
     GEO_tdstGeometricObject_** ppGeo;

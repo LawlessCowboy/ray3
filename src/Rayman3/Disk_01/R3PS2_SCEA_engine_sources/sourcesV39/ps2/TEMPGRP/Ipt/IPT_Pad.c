@@ -1,11 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ipt\IPT_Pad.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/IPT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct IPT_tdstDevice_ IPT_tdstDevice_;
 typedef struct stDevice stDevice;
 typedef struct anon_0 anon_0;
@@ -111,6 +108,19 @@ void IPT_fn_vGetJoystickAxesForPadNumber(unsigned char ucPadNumber, IPT_tdstEntr
 void IPT_fn_vSetKeyboardCancelInertiaForPadNumber(unsigned char ucPadNumber, unsigned char bCancelInertia);
 void IPT_fn_vSetKeyboardAxesForPadNumber(unsigned char ucPadNumber, IPT_tdstEntryElement_* hLeft, IPT_tdstEntryElement_* hRight, IPT_tdstEntryElement_* hUp, IPT_tdstEntryElement_* hDown, IPT_tdstEntryElement_* hSpeedUp);
 void IPT_fn_vSetJoystickAxesForPadNumber(unsigned char ucPadNumber, IPT_tdstEntryElement_* hJoyAxeX, IPT_tdstEntryElement_* hJoyAxeY);
+
+unsigned char IPT_fn_ucGetFirstValidJoystick(void)
+{
+    unsigned char ucReturn;
+    unsigned int i;
+    ucReturn = 0xFF;
+    for (i = 2; i < 0x12 && ucReturn == 0xFF; i++) {
+        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2) {
+            ucReturn = (unsigned char)(i - 2);
+        }
+    }
+    return ucReturn;
+}
 
 void IPT_fn_vSetJoystickAxesForPadNumber(unsigned char ucPadNumber, IPT_tdstEntryElement_* hJoyAxeX, IPT_tdstEntryElement_* hJoyAxeY)
 {
@@ -355,9 +365,4 @@ void IPT_fn_vGetJoystickAxesForPadNumber2(unsigned char ucPadNumber, IPT_tdstEnt
 {
     *p_hJoyAxeX = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeZ;
     *p_hJoyAxeY = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeR;
-}
-
-void IPT_fn_vInitCommandLines(void)
-{
-    /* TODO: decompile from asm/... */
 }

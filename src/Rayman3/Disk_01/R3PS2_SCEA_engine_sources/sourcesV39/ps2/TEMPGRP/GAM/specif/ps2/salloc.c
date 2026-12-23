@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\specif\ps2\salloc.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
@@ -9,7 +7,6 @@
  * automatic inlining; -inline auto project-wide regresses other units. */
 #pragma auto_inline on
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 
@@ -88,38 +85,4 @@ void* fn_pvAllocAllocator(anon_0* pstAllocator, unsigned int u32Size)
 void fn_vFreeAllocator(anon_0* pstAllocator, void* pvClientAddress)
 {
     channel_debug_printf(-1, "(%08x)->trfree (%08x)\n", pstAllocator, pvClientAddress);
-}
-
-void fn_vGetScreenShotDefaultName(void)
-{
-    int Found;
-    int Number;
-    int i;
-    char TestFileName[8];
-
-    Number = 1;
-    do
-    {
-        i = 0;
-        Found = 0;
-        sprintf(TestFileName, "%s%02d", g_CurrentSaveName, Number);
-        while (i < PS2MC_g_NbFilesFound && !Found)
-        {
-            if (!strcmp(g_aFileEntryArray[i].Name, TestFileName))
-            {
-                Found = 1;
-            }
-            else
-            {
-                i++;
-            }
-        }
-        Number++;
-    } while (Found);
-    strcpy(g_CurrentNameForSavePage, TestFileName);
-    g_CurrentSelectedCharNumber = strlen(g_CurrentNameForSavePage);
-    if (g_CurrentSelectedCharNumber == 7)
-    {
-        g_CurrentSelectedCharNumber--;
-    }
 }

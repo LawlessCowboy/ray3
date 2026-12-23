@@ -1,10 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/AI.h"
+#include "r3/LST2.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
+#include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
@@ -39,57 +41,32 @@ typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct tdstBrain_ tdstBrain_;
 typedef struct SECT_tdstListOfDNMLights_ SECT_tdstListOfDNMLights_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn;
 typedef struct SECT_tdstListOfSOCharacters_ SECT_tdstListOfSOCharacters_;
 typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
 typedef struct HIE_tdstModifierObject_ HIE_tdstModifierObject_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn;
 typedef struct tdstCouple_ tdstCouple_;
 typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
 typedef struct CINE_tdstChannelLink_ CINE_tdstChannelLink_;
 typedef struct tdstEngineObject_ tdstEngineObject_;
 typedef struct SECT_tdstListOfSOSectorsInGraphicInteraction_ SECT_tdstListOfSOSectorsInGraphicInteraction_;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt;
-typedef struct AI_tdstAIModel_ AI_tdstAIModel_;
 typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef struct SECT_tdstListOfStaticLights_ SECT_tdstListOfStaticLights_;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn;
 typedef struct CINE_tdstCine_ CINE_tdstCine_;
 typedef struct SECT_tdstListOfSOSectorsInCollisionInteraction_ SECT_tdstListOfSOSectorsInCollisionInteraction_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt;
-typedef struct tdstPLA_Hierarchy_ tdstPLA_Hierarchy_;
 typedef struct SECT_tdstListOfSOSectorsInSoundInteraction_ SECT_tdstListOfSOSectorsInSoundInteraction_;
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt;
-typedef struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn;
 typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
 typedef struct SECT_tdstListOfSOSectorsInActivityInteraction_ SECT_tdstListOfSOSectorsInActivityInteraction_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
-typedef struct tdstPLA_DeformationLink_ tdstPLA_DeformationLink_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt;
-typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct GMT_tdstGameMaterial_ GMT_tdstGameMaterial_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt;
-typedef struct tdstPLA_Deformation_ tdstPLA_Deformation_;
-typedef struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt;
 typedef struct SCT_tdstListOfSoundEvent_ SCT_tdstListOfSoundEvent_;
 typedef struct stMorphData stMorphData;
 typedef struct tdstSubAnimInUse_ tdstSubAnimInUse_;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn LST2_tdstAnchorToCINE_tdxHandleToCineDyn;
 typedef struct GMT_tdstCollideMaterial_ GMT_tdstCollideMaterial_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
 typedef struct tdstSubAnim_ tdstSubAnim_;
-typedef struct tdstElement3d_ tdstElement3d_;
 typedef struct tdstEvent_ tdstEvent_;
-typedef struct MTH3D_tdstMatrix_ MTH3D_tdstMatrix_;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
 typedef struct tdstEventInTable_ tdstEventInTable_;
 typedef struct tdstAnim3d_ tdstAnim3d_;
-typedef struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn;
-typedef struct tdstFrame3d_ tdstFrame3d_;
 
 /* Cross-TU light helpers need their real prototypes so MWCC keeps float
  * arguments in the PS2 float ABI and can form the original tail call. */
@@ -152,12 +129,6 @@ typedef enum tdeObjectTreeInit_ {
     OTI_Always = 4,
     OTI_AlwaysCreated = 5,
 } tdeObjectTreeInit_;
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
 
 struct tdstMSLight_ {
     unsigned char bLocalLight; /* +0x0 */
@@ -386,12 +357,6 @@ struct SECT_tdstListOfDNMLights_ {
     LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn* hFatherDyn; /* +0xc */
 };
 
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
-    SECT_tdstListOfSOCharacters_* hFirstElementDyn; /* +0x0 */
-    SECT_tdstListOfSOCharacters_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct SECT_tdstListOfSOCharacters_ {
     HIE_tdstSuperObject_* hPointerOfCharacter; /* +0x0 */
     SECT_tdstListOfSOCharacters_* hNextBrotherDyn; /* +0x4 */
@@ -407,12 +372,6 @@ struct HIE_tdstModifierObject_ {
     GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
     int lMulIntensity; /* +0x4 */
     int lAddIntensity; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn {
-    SECT_tdstListOfDNMLights_* hFirstElementDyn; /* +0x0 */
-    SECT_tdstListOfDNMLights_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct tdstCouple_ {
@@ -454,25 +413,6 @@ struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
     HIE_tdstSuperObject_* hPointerOfSectorSO; /* +0x4 */
 };
 
-struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn {
-    CINE_tdstChannelLink_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstChannelLink_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt {
-    SECT_tdstListOfStaticLights_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct AI_tdstAIModel_ {
-    tdstScriptAI_* p_stScriptAIIntell; /* +0x0 */
-    tdstScriptAI_* p_stScriptAIReflex; /* +0x4 */
-    tdstDsgVar_* p_stDsgVar; /* +0x8 */
-    tdstListOfMacro_* p_stListOfMacro; /* +0xc */
-    unsigned char ucSecondPassDone; /* +0x10 */
-};
-
 struct GEO_tdstColor_ {
     float xR; /* +0x0 */
     float xG; /* +0x4 */
@@ -482,12 +422,6 @@ struct GEO_tdstColor_ {
 
 struct SECT_tdstListOfStaticLights_ {
     GLI_tdstLight_* hStaticLights; /* +0x0 */
-};
-
-struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn {
-    CINE_tdstCineActor_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstCineActor_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct CINE_tdstCine_ {
@@ -502,16 +436,6 @@ struct CINE_tdstCine_ {
 
 struct SECT_tdstListOfSOSectorsInCollisionInteraction_ {
     HIE_tdstSuperObject_* hPointerOfSectorSO; /* +0x0 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt {
-    SECT_tdstListOfSOSectorsInSoundInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct tdstPLA_Hierarchy_ {
-    unsigned int ulNbOfCouples; /* +0x0 */
-    tdstCouple_* d_stCouples; /* +0x4 */
 };
 
 struct SECT_tdstListOfSOSectorsInSoundInteraction_ {
@@ -571,17 +495,6 @@ struct CINE_tdstCineActor_ {
     LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn* hFatherDyn; /* +0x188 */
 };
 
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt {
-    SECT_tdstListOfSOSectorsInActivityInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn {
-    tdstMorphChannelList_* hFirstElementDyn; /* +0x0 */
-    tdstMorphChannelList_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct GEO_tdstEdge_ {
     int xPoints; /* +0x0 */
     int st_VectorPoints; /* +0x4 */
@@ -624,49 +537,9 @@ struct SECT_tdstSector_ {
     int hTransitionSoundEvent; /* +0x90 */
 };
 
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
-};
-
-struct tdstPLA_DeformationLink_ {
-    unsigned short wChannel1; /* +0x0 */
-    unsigned short wBorder1; /* +0x2 */
-    unsigned short wChannel2; /* +0x4 */
-    unsigned short wBorder2; /* +0x6 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt {
-    SECT_tdstListOfSOSectorsInCollisionInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct AI_tdstMind_ {
-    AI_tdstAIModel_* p_stAIModel; /* +0x0 */
-    tdstIntelligence_* p_stIntelligence; /* +0x4 */
-    tdstIntelligence_* p_stReflex; /* +0x8 */
-    tdstDsgMem_* p_stDsgMem; /* +0xc */
-    unsigned char bDoingIntel; /* +0x10 */
-};
-
 struct GMT_tdstGameMaterial_ {
     int hSoundMaterial; /* +0x0 */
     GMT_tdstCollideMaterial_* hCollideMaterial; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt {
-    SECT_tdstListOfSOSectorsInGraphicInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct tdstPLA_Deformation_ {
-    unsigned int ulNbOfDeformationLinks; /* +0x0 */
-    tdstPLA_DeformationLink_* d_stDeformationLinks; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt {
-    SCT_tdstListOfSoundEvent_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 struct SCT_tdstListOfSoundEvent_ {
@@ -699,12 +572,6 @@ struct tdstSubAnimInUse_ {
     unsigned char bMerge; /* +0x26 */
 };
 
-struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn {
-    CINE_tdstCine_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstCine_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct GMT_tdstCollideMaterial_ {
     short wTypeOfZone; /* +0x0 */
     unsigned short xIdentifier; /* +0x2 */
@@ -714,24 +581,8 @@ struct GMT_tdstCollideMaterial_ {
     unsigned short wTypeForAi; /* +0x14 */
 };
 
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
 struct tdstSubAnim_ {
     tdstAnim3d_* p_stSubAnim; /* +0x0 */
-};
-
-struct tdstElement3d_ {
-    unsigned short wElement : 15; /* bit 0, byte +0x0 */
-    unsigned short bf1ActiveStatus : 1; /* bit 15, byte +0x0 */
-    unsigned char ucChannelNumber; /* +0x2 */
-    unsigned char eTypeOfElement; /* +0x3 */
-    unsigned char ucTransparency; /* +0x4 */
-    unsigned char ucAnimLevel; /* +0x5 */
 };
 
 struct tdstEvent_ {
@@ -740,24 +591,6 @@ struct tdstEvent_ {
     unsigned short uwFrameNumber; /* +0x6 */
     unsigned short uwChannelNumber; /* +0x8 */
     unsigned short uwIsLocalized; /* +0xa */
-};
-
-struct MTH3D_tdstMatrix_ {
-    int stCol_0; /* +0x0 */
-    unsigned char _extractor_padding_00[8]; /* implicitly added by extractor; +0x4..0xb */
-    int stCol_1; /* +0xc */
-    unsigned char _extractor_padding_01[8]; /* implicitly added by extractor; +0x10..0x17 */
-    int stCol_2; /* +0x18 */
-};
-
-struct MTH4D_tdstMatrix_ {
-    int stCol_0; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    int stCol_1; /* +0x10 */
-    unsigned char _extractor_padding_01[12]; /* implicitly added by extractor; +0x14..0x1f */
-    int stCol_2; /* +0x20 */
-    unsigned char _extractor_padding_02[12]; /* implicitly added by extractor; +0x24..0x2f */
-    int stCol_3; /* +0x30 */
 };
 
 struct tdstEventInTable_ {
@@ -778,25 +611,6 @@ struct tdstAnim3d_ {
     unsigned short uwNumOfA3dGENERAL; /* +0xc */
     unsigned char ucNumberOfEvents; /* +0xe */
     unsigned char ucFlagMergeAnim; /* +0xf */
-};
-
-struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn {
-    tdstSubAnimInUse_* hFirstElementDyn; /* +0x0 */
-    tdstSubAnimInUse_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct tdstFrame3d_ {
-    tdstElement3d_* p_stArrayOfElts3d; /* +0x0 */
-    MTH3D_tdstMatrix_* p_stAngularSpeedMatrix; /* +0x4 */
-    MTH3D_tdstVector_* p_stLinearSpeedVector; /* +0x8 */
-    tdstPLA_Hierarchy_ stHierarchy; /* +0xc */
-    int stDeformation; /* +0x14 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x18..0x1b */
-    tdstAnim3d_* p_stAnim; /* +0x1c */
-    unsigned short uwFrameNumber; /* +0x20 */
-    unsigned char ucMatrixUpdated; /* +0x22 */
-    unsigned char ucCacheEntry; /* +0x23 */
 };
 
 unsigned char g_bShowLight;
@@ -835,15 +649,60 @@ void fn_vLightAlloc(tdstEngineObject_* p_stObject);
 unsigned int fn_ulLightSizeOf(void);
 GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRadius);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 714–714 */
-
 void* memcpy(void*, const void*, unsigned int);
 void GLI_vCopyLight(GLI_tdstLight_* p_stDest, GLI_tdstLight_* p_stSrc);
 
 void GLI_vRemoveLightForInit(GLI_tdstLight_* p_stLight, unsigned short eUserFlags);
 int SAI_fn_bRemoveValueFromTable(void* _p_vValue, int _eFlags);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 234–288 */
+void GEO_vCreateElementSpheres(GEO_tdstGeometricObject_* hObject, short* p_hElement, short xNbSpheres);
+void GEO_vSetCenterPointOfIndexedSphere(GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, short xIndexOfPoint);
+void GEO_vSetRadiusOfIndexedSphere(GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, float xRadius);
+void GEO_vSetVisualMaterialOfIndexedSphere(GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, GLI_tdstMaterial_* hVisualMaterial);
+
+GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, float xRadius)
+{
+    GEO_tdstGeometricObject_* p_stSphere;
+    MTH3D_tdstVector_ stCenter;
+    short hElement;
+    GLI_tdstMaterial_* hMaterial;
+    GEO_tdstColor_ stColor;
+
+    GEO_vCreateGeometricObject(&p_stSphere, 1, 1);
+    stCenter.xX = x;
+    stCenter.xY = y;
+    stCenter.xZ = z;
+    GEO_vSetPointOfObject(p_stSphere, &stCenter, 0);
+    GEO_vCreateElementSpheres(p_stSphere, &hElement, 1);
+    GEO_vSetCenterPointOfIndexedSphere(p_stSphere, hElement, 0, 0);
+    GEO_vSetRadiusOfIndexedSphere(p_stSphere, hElement, 0, xRadius);
+
+    GLI_xCreateMaterial(&hMaterial);
+    stColor.xR = 0.1f;
+    stColor.xG = 0.1f;
+    stColor.xB = 0.1f;
+    stColor.xA = 0.0f;
+    GLI_xSetMaterialAmbientCoef(hMaterial, &stColor);
+    stColor.xR = 0.7f;
+    stColor.xG = 0.7f;
+    stColor.xB = 0.7f;
+    stColor.xA = 0.0f;
+    GLI_xSetMaterialDiffuseCoef(hMaterial, &stColor);
+    stColor.xR = 0.7f;
+    stColor.xG = 0.7f;
+    stColor.xB = 0.7f;
+    stColor.xA = 0.0f;
+    GLI_xSetMaterialSpecularCoef(hMaterial, 0, &stColor);
+    stColor.xR = 0.8f;
+    stColor.xG = 0.8f;
+    stColor.xB = 0.8f;
+    stColor.xA = -400000000.0f;
+    GLI_xSetMaterialColor(hMaterial, &stColor);
+    GLI_xSetMaterialType(hMaterial, 0x7fa);
+    GEO_vSetVisualMaterialOfIndexedSphere(p_stSphere, hElement, 0, hMaterial);
+    GEO_vEndModifyObject(p_stSphere);
+    return p_stSphere;
+}
 
 GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRadius)
 {
@@ -889,13 +748,11 @@ GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRa
     return p_stSphere;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 472–472 */
 unsigned int fn_ulLightSizeOf(void)
 {
     return 0x40;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 486–497 */
 void fn_vLightAlloc(tdstEngineObject_* p_stObject)
 {
     tdstMSLight_* hMSLight;
@@ -910,7 +767,6 @@ void fn_vLightAlloc(tdstEngineObject_* p_stObject)
     hMSLight = p_stObject->h_MSLight; GLI_vStoreLightForInit(hMSLight->p_stLight, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stOffsetVect, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stAngle, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bPulsing, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepPulse, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xMaxRangePulse, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bOnlyLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bGiroPhare, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepGiro, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xGiroAngle, 0x32);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 525–538 */
 void fn_vLightFree(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -943,7 +799,6 @@ static inline float fn_xMSLightGetOffsetZ(tdstMSLight_* h_MSLight)
     return h_MSLight->stOffsetVect.xZ;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 552–597 */
 void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
 {
     HIE_tdstSuperObject_* hSuperObjFather;
@@ -986,7 +841,6 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 652–671 */
 void fn_vLightDesinit(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -997,7 +851,6 @@ void fn_vLightDesinit(tdstEngineObject_* p_stObject)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 685–698 */
 void fn_vLightCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _p_stObjectSrc)
 {
     GLI_tdstLight_* p_stLight;
@@ -1025,7 +878,6 @@ void fn_vMSLightSetTypeOfLight(tdstMSLight_* h_MSLight, unsigned short lTypeOfLi
     GLI_vSetLightType(h_MSLight->p_stLight, lTypeOfLight);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1003–1008 */
 unsigned char fn_ucMSLightGetOnOff(tdstMSLight_* h_MSLight)
 {
     int lOnOff;
@@ -1033,19 +885,16 @@ unsigned char fn_ucMSLightGetOnOff(tdstMSLight_* h_MSLight)
     return lOnOff;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1012–1012 */
 void fn_vMSLightSetOnOff(tdstMSLight_* h_MSLight, unsigned char ucOnOff)
 {
     GLI_xSetLightState(h_MSLight->p_stLight, (int)ucOnOff);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1017–1017 */
 void fn_vMSLightSetNearFar(tdstMSLight_* h_MSLight, float xNear, float xFar)
 {
     GLI_vSetLightNearFar(h_MSLight->p_stLight, xNear, xFar);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1028–1032 */
 void fn_vMSLightSetLittleAlpha(tdstMSLight_* h_MSLight, float xLittleAlpha)
 {
     float xLittleIni;
@@ -1054,7 +903,6 @@ void fn_vMSLightSetLittleAlpha(tdstMSLight_* h_MSLight, float xLittleAlpha)
     GLI_vSetLightAlphas(h_MSLight->p_stLight, xLittleAlpha, xBigIni);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1035–1039 */
 void fn_vMSLightSetBigAlpha(tdstMSLight_* h_MSLight, float xBigAlpha)
 {
     float xLittleIni;
@@ -1063,7 +911,6 @@ void fn_vMSLightSetBigAlpha(tdstMSLight_* h_MSLight, float xBigAlpha)
     GLI_vSetLightAlphas(h_MSLight->p_stLight, xLittleIni, xBigAlpha);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1047–1055 */
 void fn_vMSLightSetColorRGBA(tdstMSLight_* h_MSLight, float xR, float xG, float xB, float xA)
 {
     GEO_tdstColor_ stColor;
@@ -1074,52 +921,44 @@ void fn_vMSLightSetColorRGBA(tdstMSLight_* h_MSLight, float xR, float xG, float 
     GLI_xSetLightColor(h_MSLight->p_stLight, &stColor);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1060–1060 */
 #pragma auto_inline on
 GLI_tdstLight_* fn_p_stMSLightGetLight(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->p_stLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1064–1064 */
 void fn_vMSLightSetLocalLight(tdstMSLight_* h_MSLight, unsigned char bLocalLight)
 {
     h_MSLight->bLocalLight = bLocalLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1068–1068 */
 #pragma auto_inline on
 unsigned char fn_bMSLightGetLocalLight(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bLocalLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1072–1072 */
 void fn_vMSLightSetOnlyLocalLight(tdstMSLight_* h_MSLight, unsigned char bOnlyLocalLight)
 {
     h_MSLight->bOnlyLocalLight = bOnlyLocalLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1076–1076 */
 unsigned char fn_bMSLightGetOnlyLocalLight(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bOnlyLocalLight;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1080–1082 */
 void fn_vMSLightSetGiroPhare(tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep)
 {
     h_MSLight->bGiroPhare = bOnOff;
     h_MSLight->xStepGiro = xStep;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1087–1087 */
 unsigned char fn_bMSLightGetGiroPhare(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bGiroPhare;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1091–1094 */
 void fn_vMSLightSetPulse(tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep, float xMaxRange)
 {
     h_MSLight->bPulsing = bOnOff;
@@ -1127,13 +966,11 @@ void fn_vMSLightSetPulse(tdstMSLight_* h_MSLight, unsigned char bOnOff, float xS
     h_MSLight->xMaxRangePulse = xMaxRange;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1099–1099 */
 unsigned char fn_bMSLightGetPulse(tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bPulsing;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1116–1142 */
 float fn_xComputeAngleOfPerso(HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     MTH3D_tdstVector_ p_stI;
@@ -1190,12 +1027,11 @@ static inline void LU_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_t
     MTH3D_M_vCopyVector(_p_stTrans, (MTH3D_tdstVector_*)&_hMatrix->xTransX);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1159–1256 */
 void fn_vUpdateLight(HIE_tdstSuperObject_* hSupObject)
 {
     static float z;
     static float y;
-    static float step;
+    static float step = 0.2f;
     static float x;
     MAT_tdstTransformation_ stMatrixD;
     MAT_tdstTransformation_ stMatrix3;
@@ -1295,7 +1131,6 @@ void fn_vUpdateLight(HIE_tdstSuperObject_* hSupObject)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1308–1313 */
 static inline unsigned char fn_ucGetNumberOfRLI(tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
 {
     if (hMSLight)
@@ -1319,7 +1154,6 @@ unsigned char fn_ucGetNumberOfRLIFromCharacter(HIE_tdstSuperObject_* hSprObj, un
     return ucNbRLIUse;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1327–1333 */
 void fn_vMSLightSetRLIParameter(tdstMSLight_* hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent)
 {
     if (hMSLight != NULL) {
@@ -1330,7 +1164,6 @@ void fn_vMSLightSetRLIParameter(tdstMSLight_* hMSLight, int lNbRLI, int lIndex1,
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 1344–1353 */
 GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     tdstMSLight_* hMSLight;
@@ -1342,10 +1175,4 @@ GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject_* p_SuperObjPers
         return (hMSLight && fn_bMSLightGetLocalLight(hMSLight) ? fn_p_stMSLightGetLight(hMSLight) : NULL);
     }
     return NULL;
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c lines 168–168 */
-unsigned int fn_ulDynamSizeOf(void)
-{
-    return 0x0C;
 }

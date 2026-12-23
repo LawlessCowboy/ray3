@@ -1,18 +1,15 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\VID\Specif\VID_Specif.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/VID.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct tdstVideoQuality_ tdstVideoQuality_;
 
 struct tdstVideoQuality_ {
     unsigned char ucTransfertQuality; /* +0x0 */
 };
 
-static float gs_fVideoVolume;
+static float gs_fVideoVolume = 1.0f;
 tdstVideoQuality_ g_stVideoQuality;
 VID_tdstGeneral_ VID_g_stGeneralVideos;
 

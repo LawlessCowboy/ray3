@@ -1,10 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/AI.h"
+#include "r3/FIL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct GEO_tdstDeformationInfluence_ GEO_tdstDeformationInfluence_;
 typedef struct GEO_tdstDeformationVertex_ GEO_tdstDeformationVertex_;
 typedef struct GEO_tdstElementDeformationSetInfo_ GEO_tdstElementDeformationSetInfo_;
@@ -36,7 +35,6 @@ typedef struct tdstViewportManagement_ tdstViewportManagement_;
 typedef struct anon_3 anon_3;
 typedef struct SAV2_MenuOptionHeader_ SAV2_MenuOptionHeader_;
 typedef struct SAV2_tdstHeader_ SAV2_tdstHeader_;
-typedef struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn LST2_tdstAnchorToSAV2_tdxHandleToElementDyn;
 typedef struct SAV2_tdstList_ SAV2_tdstList_;
 typedef struct SECT_tdstListOfDNMLights_ SECT_tdstListOfDNMLights_;
 typedef struct tdstGraphChainedListNode_ tdstGraphChainedListNode_;
@@ -53,14 +51,10 @@ typedef struct stMorphData stMorphData;
 typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
 typedef struct SECT_tdstListOfSOCharacters_ SECT_tdstListOfSOCharacters_;
 typedef struct SECT_tdstListOfStaticLights_ SECT_tdstListOfStaticLights_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn;
-typedef struct AI_tdstAIModel_ AI_tdstAIModel_;
 typedef struct tdstEventInTable_ tdstEventInTable_;
 typedef struct tdstAnim3d_ tdstAnim3d_;
 typedef union _SND_tduRefEvt _SND_tduRefEvt;
-typedef struct FIL_tdstFileNameListElement_ FIL_tdstFileNameListElement_;
 typedef struct GLI_tdst2DVertex_ GLI_tdst2DVertex_;
-typedef struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn;
 typedef struct RGBAComponent_ RGBAComponent_;
 typedef struct tdstSubAnimInUse_ tdstSubAnimInUse_;
 typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
@@ -68,10 +62,6 @@ typedef union RGBAStruct_ RGBAStruct_;
 typedef union tduGetSetParam_ tduGetSetParam_;
 typedef struct anon_0 anon_0;
 typedef struct tdstGetSetParam_ tdstGetSetParam_;
-typedef struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn;
-typedef struct LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn;
-typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn LST2_tdstAnchorToCINE_tdxHandleToCineDyn;
 typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
 typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
 typedef struct CINE_Manager_ CINE_Manager_;
@@ -80,43 +70,21 @@ typedef struct GMT_tdstCollideMaterial_ GMT_tdstCollideMaterial_;
 typedef struct _stTimerCount _stTimerCount;
 typedef struct tdstEngineTimerStructure_ tdstEngineTimerStructure_;
 typedef struct GLI_tdstSpecificAttributesFor3D_ GLI_tdstSpecificAttributesFor3D_;
-typedef struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn LST2_tdstAnchorTotdxHandleToNodeCameraDyn;
-typedef struct LST2_tdstAnchorTotdxHandleToFamilyListDyn LST2_tdstAnchorTotdxHandleToFamilyListDyn;
-typedef struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn;
 typedef struct tdstEngineStructure_ tdstEngineStructure_;
 typedef struct CINE_tdstChannelLink_ CINE_tdstChannelLink_;
-typedef struct tm tm;
-typedef struct anon_2 anon_2;
-typedef struct anon_4 anon_4;
-typedef union anon_1 anon_1;
-typedef struct _atexit _atexit;
-typedef struct _glue _glue;
-typedef struct __sbuf __sbuf;
-typedef struct __sFILE __sFILE;
-typedef struct _reent _reent;
 typedef struct SVG_stMCStatus_ SVG_stMCStatus_;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn;
 typedef struct CINE_tdstCine_ CINE_tdstCine_;
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
 typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn;
-typedef struct _Bigint _Bigint;
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct tdstSaveGameSlot_ tdstSaveGameSlot_;
 typedef struct HIE_tdstModifierObject_ HIE_tdstModifierObject_;
 typedef struct tdstBlockInfo_ tdstBlockInfo_;
 typedef struct tdstGameOptions_ tdstGameOptions_;
 typedef struct SECT_tdstListOfSOSectorsInGraphicInteraction_ SECT_tdstListOfSOSectorsInGraphicInteraction_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt;
 typedef struct tdstLanguageStructure_ tdstLanguageStructure_;
 typedef struct SECT_tdstListOfSOSectorsInCollisionInteraction_ SECT_tdstListOfSOSectorsInCollisionInteraction_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt;
 typedef struct SECT_tdstListOfSOSectorsInSoundInteraction_ SECT_tdstListOfSOSectorsInSoundInteraction_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt;
-typedef struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt;
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
 typedef struct GMT_tdstGameMaterial_ GMT_tdstGameMaterial_;
 typedef struct SECT_tdstListOfSOSectorsInActivityInteraction_ SECT_tdstListOfSOSectorsInActivityInteraction_;
@@ -225,12 +193,6 @@ struct SAV2_tdstHeader_ {
     int RevisitOriginEnvironment; /* +0x88 */
     char szLevelName[20]; /* +0x8c */
     char szLevelNameAfterRevisit[20]; /* +0xa0 */
-};
-
-struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn {
-    SAV2_tdstElement_* hFirstElementDyn; /* +0x0 */
-    SAV2_tdstElement_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct SAV2_tdstList_ {
@@ -394,20 +356,6 @@ struct SECT_tdstListOfStaticLights_ {
     GLI_tdstLight_* hStaticLights; /* +0x0 */
 };
 
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
-    SECT_tdstListOfSOCharacters_* hFirstElementDyn; /* +0x0 */
-    SECT_tdstListOfSOCharacters_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct AI_tdstAIModel_ {
-    tdstScriptAI_* p_stScriptAIIntell; /* +0x0 */
-    tdstScriptAI_* p_stScriptAIReflex; /* +0x4 */
-    tdstDsgVar_* p_stDsgVar; /* +0x8 */
-    tdstListOfMacro_* p_stListOfMacro; /* +0xc */
-    unsigned char ucSecondPassDone; /* +0x10 */
-};
-
 struct tdstEventInTable_ {
     int p_xEvent; /* +0x0 */
     unsigned char ucTypeOfEvent; /* +0x4 */
@@ -433,23 +381,10 @@ union _SND_tduRefEvt {
     _SND_tdstBlockEvent* pstPtr; /* +0x0 */
 };
 
-struct FIL_tdstFileNameListElement_ {
-    FIL_tdstFileNameListElement_* hNextBrotherDyn; /* +0x0 */
-    FIL_tdstFileNameListElement_* hPrevBrotherDyn; /* +0x4 */
-    LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn* hFatherDyn; /* +0x8 */
-    int szFileName; /* +0xc */
-};
-
 struct GLI_tdst2DVertex_ {
     float xX; /* +0x0 */
     float xY; /* +0x4 */
     float xOoZ; /* +0x8 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn {
-    tdstAlwaysActiveCharacter_* hFirstElementDyn; /* +0x0 */
-    tdstAlwaysActiveCharacter_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct RGBAComponent_ {
@@ -532,28 +467,6 @@ struct tdstGetSetParam_ {
     tdeVariableType_ eType; /* +0xc */
 };
 
-struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn {
-    tdstSubAnimInUse_* hFirstElementDyn; /* +0x0 */
-    tdstSubAnimInUse_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn {
-    FIL_tdstFileNameListElement_* hFirstElementDyn; /* +0x0 */
-    FIL_tdstFileNameListElement_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct FIL_tdstFileNameList_ {
-    LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn hFileNameListAnchor; /* +0x0 */
-};
-
-struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn {
-    CINE_tdstCine_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstCine_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct MTH4D_tdstMatrix_ {
     MTH4D_tdstVector_ stCol_0; /* +0x0 */
     MTH4D_tdstVector_ stCol_1; /* +0x10 */
@@ -609,24 +522,6 @@ struct tdstEngineTimerStructure_ {
 struct GLI_tdstSpecificAttributesFor3D_ {
     GLI_tdstCamera_* p_stCam; /* +0x0 */
     float xNear; /* +0x4 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn {
-    tdstNodeCamera_* hFirstElementDyn; /* +0x0 */
-    tdstNodeCamera_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToFamilyListDyn {
-    tdstFamilyList_* hFirstElementDyn; /* +0x0 */
-    tdstFamilyList_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn {
-    tdstNodeMainCharacter_* hFirstElementDyn; /* +0x0 */
-    tdstNodeMainCharacter_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct tdstEngineStructure_ {
@@ -701,120 +596,10 @@ struct CINE_tdstChannelLink_ {
     LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn* hFatherDyn; /* +0x10 */
 };
 
-struct tm {
-    int tm_sec; /* +0x0 */
-    int tm_min; /* +0x4 */
-    int tm_hour; /* +0x8 */
-    int tm_mday; /* +0xc */
-    int tm_mon; /* +0x10 */
-    int tm_year; /* +0x14 */
-    int tm_wday; /* +0x18 */
-    int tm_yday; /* +0x1c */
-    int tm_isdst; /* +0x20 */
-};
-
-struct anon_2 {
-    unsigned int _unused_rand; /* +0x0 */
-    int _strtok_last; /* +0x4 */
-    char _asctime_buf[26]; /* +0x8 */
-    tm _localtime_buf; /* +0x24 */
-    int _gamma_signgam; /* +0x48 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x4c..0x4f */
-    int _rand_next; /* +0x50 */
-};
-
-struct anon_4 {
-    int _nextf[30]; /* +0x0 */
-    unsigned int _nmalloc[30]; /* +0x78 */
-};
-
-union anon_1 {
-    anon_2 _reent; /* +0x0 */
-    anon_4 _unused; /* +0x0 */
-};
-
-struct _atexit {
-    _atexit* _next; /* +0x0 */
-    int _ind; /* +0x4 */
-    int _fns[32]; /* +0x8 */
-};
-
-struct _glue {
-    _glue* _next; /* +0x0 */
-    int _niobs; /* +0x4 */
-    __sFILE* _iobs; /* +0x8 */
-};
-
-struct __sbuf {
-    int _base; /* +0x0 */
-    int _size; /* +0x4 */
-};
-
-struct __sFILE {
-    int _p; /* +0x0 */
-    int _r; /* +0x4 */
-    int _w; /* +0x8 */
-    short _flags; /* +0xc */
-    short _file; /* +0xe */
-    __sbuf _bf; /* +0x10 */
-    int _lbfsize; /* +0x18 */
-    int _cookie; /* +0x1c */
-    int (*_read)(void*, char*, int); /* +0x20 */
-    int (*_write)(void*, char*, int); /* +0x24 */
-    long (*_seek)(void*, long, int); /* +0x28 */
-    int (*_close)(void*); /* +0x2c */
-    __sbuf _ub; /* +0x30 */
-    int _up; /* +0x38 */
-    int _ur; /* +0x3c */
-    unsigned char _ubuf[3]; /* +0x40 */
-    unsigned char _nbuf[1]; /* +0x43 */
-    __sbuf _lb; /* +0x44 */
-    int _blksize; /* +0x4c */
-    int _offset; /* +0x50 */
-    _reent* _data; /* +0x54 */
-};
-
-struct _reent {
-    int _errno; /* +0x0 */
-    __sFILE* _stdin; /* +0x4 */
-    __sFILE* _stdout; /* +0x8 */
-    __sFILE* _stderr; /* +0xc */
-    int _inc; /* +0x10 */
-    char _emergency[25]; /* +0x14 */
-    int _current_category; /* +0x30 */
-    int _current_locale; /* +0x34 */
-    int __sdidinit; /* +0x38 */
-    void (*__cleanup)(_reent*); /* +0x3c */
-    _Bigint* _result; /* +0x40 */
-    int _result_k; /* +0x44 */
-    _Bigint* _p5s; /* +0x48 */
-    _Bigint** _freelist; /* +0x4c */
-    int _cvtlen; /* +0x50 */
-    int _cvtbuf; /* +0x54 */
-    anon_1 _new; /* +0x58 */
-    _atexit* _atexit; /* +0x148 */
-    _atexit _atexit0; /* +0x14c */
-    void (**_sig_func)(int); /* +0x1d4 */
-    _glue __sglue; /* +0x1d8 */
-    __sFILE __sf[3]; /* +0x1e4 */
-};
-
 struct SVG_stMCStatus_ {
     int iPort; /* +0x0 */
     int iSlot; /* +0x4 */
     int iStatus; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn {
-    CINE_tdstChannelLink_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstChannelLink_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn {
-    CINE_tdstCineActor_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstCineActor_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct CINE_tdstCine_ {
@@ -905,21 +690,6 @@ struct GLI_tdstCamera_ {
     unsigned char bCameraIsMirrored; /* +0xf0 */
 };
 
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn {
-    SECT_tdstListOfDNMLights_* hFirstElementDyn; /* +0x0 */
-    SECT_tdstListOfDNMLights_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct _Bigint {
-    _Bigint* _next; /* +0x0 */
-    int _k; /* +0x4 */
-    int _maxwds; /* +0x8 */
-    int _sign; /* +0xc */
-    int _wds; /* +0x10 */
-    unsigned int _x[1]; /* +0x14 */
-};
-
 struct GEO_tdstGeometricObject_ {
     MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
     MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
@@ -989,11 +759,6 @@ struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
     HIE_tdstSuperObject_* hPointerOfSectorSO; /* +0x4 */
 };
 
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt {
-    SECT_tdstListOfStaticLights_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
 struct tdstLanguageStructure_ {
     char szLanguageCode[20]; /* +0x0 */
     char szLanguageText[20]; /* +0x14 */
@@ -1003,34 +768,9 @@ struct SECT_tdstListOfSOSectorsInCollisionInteraction_ {
     HIE_tdstSuperObject_* hPointerOfSectorSO; /* +0x0 */
 };
 
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt {
-    SECT_tdstListOfSOSectorsInSoundInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
 struct SECT_tdstListOfSOSectorsInSoundInteraction_ {
     HIE_tdstSuperObject_* hPointerOfSectorSO; /* +0x0 */
     int lVolume; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt {
-    SECT_tdstListOfSOSectorsInGraphicInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt {
-    SECT_tdstListOfSOSectorsInCollisionInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt {
-    SECT_tdstListOfSOSectorsInActivityInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt {
-    SCT_tdstListOfSoundEvent_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 struct SECT_tdstSector_ {
@@ -1077,7 +817,7 @@ struct SCT_tdstListOfSoundEvent_ {
     _SND_tduRefEvt uSoundEvent; /* +0x4 */
 };
 
-unsigned char g_ucSAV2ModuleId;
+unsigned char g_ucSAV2ModuleId = 0xFF;
 unsigned int g_SAV2_ActiveMemoryCard;
 unsigned char SAV2_ExitCode;
 int SAV2_g_hExistSaveOnDisk;
@@ -1225,7 +965,7 @@ typedef struct tdst3dData_ {
 } tdst3dData_;
 
 extern tdst3dData_* gh_st3dData;
-extern int g_iArraySizes;
+extern volatile int g_iArraySizes;
 extern int no_optim;
 void VU0_fn_vLoadPrgPlayAnim(void);
 void VU0_fn_vWaitEndLoadVU0(void);
@@ -1290,6 +1030,29 @@ extern void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel);
 /* The "SAV2_fn_p_vMalloc" trace names the allocator; retail expands it into
  * its callers. */
 #pragma auto_inline on
+unsigned char Erm_fn_ucInitErrMsg(void);
+void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned int ulMaxNbOfMalloc);
+void Mmg_fn_cCheckAlignmentValidity(void);
+void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModuleId, int _p_stMyBlocksInfo, unsigned int _ulSize, unsigned int _ulMaxNbOfMalloc, unsigned char _ucAlignment, unsigned char _ucMode);
+
+void SAV2_fn_vFirstInit(void)
+{
+    if (g_ucSAV2ModuleId == 0xFF)
+        g_ucSAV2ModuleId = Erm_fn_ucInitErrMsg();
+    Mmg_fn_v_InitMmg(g_ucSAV2ModuleId, 1, 100000);
+    Mmg_fn_cCheckAlignmentValidity();
+    Mmg_fn_vInitSpecificBlock(0, g_ucSAV2ModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucSAV2ModuleId], 0x20000, 100000, 4, 12);
+    SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn = NULL;
+    SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn = NULL;
+    SAV2_g_stList.SAV2_ListAnchor.lNumberOfElementsDyn = 0;
+    SAV2_g_ulSizeByType[1] = 1;
+    SAV2_g_ulSizeByType[2] = 2;
+    SAV2_g_ulSizeByType[3] = 4;
+    SAV2_g_ulSizeByType[4] = 4;
+    SAV2_g_ulSizeByType[5] = 4;
+    SAV2_g_ulSizeByType[6] = 4;
+}
+
 static void* SAV2_fn_p_vMalloc(unsigned int ulSize)
 {
     void* p_vPtr;
@@ -1362,38 +1125,6 @@ extern void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel);
 
 char* Strchr(char* p_cString, int cChar);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 157–188 */
-/* addr: 0x0028ce20  size: 536 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 157
- *   +0x0004 -> line 159
- *   +0x0008 -> line 157
- *   +0x0028 -> line 159
- *   +0x0030 -> line 160
- *   +0x0034 -> line 164
- *   +0x0058 -> line 165
- *   +0x0064 -> line 166
- *   +0x0084 -> line 167
- *   +0x0088 -> line 170
- *   +0x00ac -> line 171
- *   +0x00b8 -> line 172
- *   +0x00d8 -> line 173
- *   +0x00dc -> line 176
- *   +0x0104 -> line 177
- *   +0x0110 -> line 178
- *   +0x0134 -> line 179
- *   +0x0140 -> line 180
- *   +0x0164 -> line 181
- *   +0x0170 -> line 182
- *   +0x0194 -> line 183
- *   +0x01a0 -> line 184
- *   +0x01c4 -> line 185
- *   +0x01d0 -> line 186
- *   +0x01f4 -> line 187
- *   +0x01fc -> line 188
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, SAV2_tdeDataType_* p_ucType, unsigned char* p_bStatic, unsigned char* p_bSave)
 {
     *p_ucType = SAV2_eU8;
@@ -1421,25 +1152,6 @@ void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, SAV2_td
         *p_ucType = SAV2_eString;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 204–220 */
-/* addr: 0x0028cd80  size: 156 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 204
- *   +0x001c -> line 205
- *   +0x0024 -> line 206
- *   +0x0034 -> line 207
- *   +0x003c -> line 208
- *   +0x0050 -> line 209
- *   +0x0058 -> line 210
- *   +0x0060 -> line 211
- *   +0x0068 -> line 212
- *   +0x0074 -> line 213
- *   +0x007c -> line 214
- *   +0x0090 -> line 215
- *   +0x0094 -> line 220
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType_ _eIAType) { SAV2_tdeDataType_ eDataType = 0; if ((_eIAType == E_vt_Boolean) || (_eIAType == E_vt__128To127) || (_eIAType == E_vt_0To255))
         eDataType = SAV2_eU8;
     else if ((_eIAType == E_vt__32768To32767) || (_eIAType == E_vt_0To65535))
@@ -1455,33 +1167,6 @@ SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType_ _eIAType) 
     return eDataType;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 246–272 */
-/* addr: 0x0028caf0  size: 644 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 246
- *   +0x001c -> line 249
- *   +0x0094 -> line 251
- *   +0x0098 -> line 249
- *   +0x00a0 -> line 251
- *   +0x00ac -> line 253
- *   +0x00c0 -> line 255
- *   +0x00cc -> line 256
- *   +0x0118 -> line 257
- *   +0x0120 -> line 258
- *   +0x0128 -> line 260
- *   +0x0130 -> line 261
- *   +0x0178 -> line 263
- *   +0x01a0 -> line 264
- *   +0x01a8 -> line 265
- *   +0x01bc -> line 266
- *   +0x01ec -> line 267
- *   +0x01f4 -> line 268
- *   +0x021c -> line 270
- *   +0x0244 -> line 271
- *   +0x0268 -> line 272
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vFreeAnElement(SAV2_tdstElement_* p_stElement)
 {
     unsigned int ulIndex;
@@ -1537,21 +1222,6 @@ void SAV2_fn_vFreeAnElement(SAV2_tdstElement_* p_stElement)
     if (p_stElement != NULL) { Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); fn_vGenFree(p_stElement, 0); }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 275–286 */
-/* addr: 0x0028ca90  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 275
- *   +0x0004 -> line 279
- *   +0x0008 -> line 275
- *   +0x0014 -> line 279
- *   +0x0020 -> line 281
- *   +0x0034 -> line 282
- *   +0x003c -> line 283
- *   +0x0048 -> line 285
- *   +0x004c -> line 286
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 SAV2_tdstElement_* SAV2_fn_p_stFindElementByName(char* p_szElementName)
 {
     SAV2_tdstElement_* p_stElement;
@@ -1565,45 +1235,11 @@ SAV2_tdstElement_* SAV2_fn_p_stFindElementByName(char* p_szElementName)
     return NULL;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 289–291 */
-/* addr: 0x0028ca20  size: 108 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 289
- *   +0x0004 -> line 290
- *   +0x0008 -> line 289
- *   +0x0014 -> line 290
- *   +0x0050 -> line 291
- *   +0x0054 -> line 290
- *   +0x0058 -> line 291
- *   +0x0060 -> line 290
- *   +0x0064 -> line 291
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char SAV2_fn_bIsExist(char* p_szElementName)
 {
     return (SAV2_fn_p_stFindElementByNameExpanded(p_szElementName) != NULL) ? 1 : 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 294–310 */
-/* addr: 0x0028c750  size: 716 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 294
- *   +0x0004 -> line 297
- *   +0x0008 -> line 294
- *   +0x003c -> line 297
- *   +0x0074 -> line 298
- *   +0x007c -> line 299
- *   +0x0084 -> line 301
- *   +0x0158 -> line 304
- *   +0x015c -> line 301
- *   +0x0164 -> line 304
- *   +0x016c -> line 306
- *   +0x01c4 -> line 309
- *   +0x02a0 -> line 310
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave)
 {
     SAV2_tdstElement_* p_stElement; SAV2_tdstElement_* p_stFound; char* p_szName; void* p_vArray; unsigned int ulSize;
@@ -1621,19 +1257,6 @@ void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNu
     if (p_stElement->hNextBrotherDyn != NULL) { p_stElement->hNextBrotherDyn->hPrevBrotherDyn = p_stElement->hPrevBrotherDyn; } if (p_stElement->hPrevBrotherDyn != NULL) { p_stElement->hPrevBrotherDyn->hNextBrotherDyn = p_stElement->hNextBrotherDyn; } if (p_stElement->hFatherDyn != NULL) { p_stElement->hFatherDyn->lNumberOfElementsDyn--; if (p_stElement->hFatherDyn->hFirstElementDyn == p_stElement) { p_stElement->hFatherDyn->hFirstElementDyn = p_stElement->hNextBrotherDyn; } if (p_stElement->hFatherDyn->hLastElementDyn == p_stElement) { p_stElement->hFatherDyn->hLastElementDyn = p_stElement->hPrevBrotherDyn; } } p_stElement->hNextBrotherDyn = NULL; p_stElement->hPrevBrotherDyn = NULL; p_stElement->hFatherDyn = NULL; p_stElement->hNextBrotherDyn = NULL; p_stElement->hPrevBrotherDyn = SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn; p_stElement->hFatherDyn = &SAV2_g_stList.SAV2_ListAnchor; if (SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn == NULL) { SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn = p_stElement; } else { SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn->hNextBrotherDyn = p_stElement; } SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn = p_stElement; SAV2_g_stList.SAV2_ListAnchor.lNumberOfElementsDyn++;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 313–319 */
-/* addr: 0x0028c6e0  size: 112 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 313
- *   +0x0004 -> line 316
- *   +0x0008 -> line 313
- *   +0x0014 -> line 316
- *   +0x004c -> line 317
- *   +0x0054 -> line 318
- *   +0x005c -> line 319
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vDeleteAField(char* p_szElementName)
 {
     SAV2_tdstElement_* p_stElement;
@@ -1642,19 +1265,6 @@ void SAV2_fn_vDeleteAField(char* p_szElementName)
         SAV2_fn_vFreeAnElement(p_stElement);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 322–330 */
-/* addr: 0x0028c650  size: 144 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 322
- *   +0x0004 -> line 326
- *   +0x0008 -> line 322
- *   +0x0010 -> line 326
- *   +0x0030 -> line 328
- *   +0x0060 -> line 329
- *   +0x0080 -> line 330
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vDeleteAllPipeline(void)
 {
     SAV2_tdstElement_* p_stNextElement;
@@ -1666,19 +1276,6 @@ void SAV2_fn_vDeleteAllPipeline(void)
         p_stElement = p_stNextElement; p_stNextElement = (p_stNextElement != NULL) ? p_stNextElement->hNextBrotherDyn : NULL; }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 333–339 */
-/* addr: 0x0028c5d0  size: 128 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 333
- *   +0x0004 -> line 336
- *   +0x0008 -> line 333
- *   +0x0014 -> line 336
- *   +0x004c -> line 337
- *   +0x0064 -> line 338
- *   +0x006c -> line 339
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vDeletePipelineElement(char* p_szElementName)
 {
     SAV2_tdstElement_* p_stElement;
@@ -1687,20 +1284,6 @@ void SAV2_fn_vDeletePipelineElement(char* p_szElementName)
         SAV2_fn_vFreeAnElement(p_stElement);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 357–366 */
-/* addr: 0x0028c550  size: 120 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 357
- *   +0x0004 -> line 361
- *   +0x0008 -> line 357
- *   +0x000c -> line 361
- *   +0x0020 -> line 362
- *   +0x0040 -> line 364
- *   +0x0048 -> line 365
- *   +0x0068 -> line 366
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vDeleteAllList(void)
 {
     SAV2_tdstElement_* p_stNextElement;
@@ -1712,66 +1295,6 @@ void SAV2_fn_vDeleteAllList(void)
         p_stElement = p_stNextElement; p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL; }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 369–476 */
-/* addr: 0x0028c040  size: 1292 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 369
- *   +0x0004 -> line 373
- *   +0x0008 -> line 369
- *   +0x002c -> line 373
- *   +0x0064 -> line 374
- *   +0x006c -> line 376
- *   +0x0094 -> line 378
- *   +0x00a4 -> line 380
- *   +0x00ac -> line 382
- *   +0x00d8 -> line 385
- *   +0x00dc -> line 386
- *   +0x00e4 -> line 388
- *   +0x00e8 -> line 389
- *   +0x00f0 -> line 391
- *   +0x00f4 -> line 392
- *   +0x00fc -> line 394
- *   +0x0100 -> line 395
- *   +0x0108 -> line 398
- *   +0x0114 -> line 399
- *   +0x0138 -> line 400
- *   +0x0180 -> line 401
- *   +0x0198 -> line 402
- *   +0x01a0 -> line 406
- *   +0x01a8 -> line 407
- *   +0x01b4 -> line 408
- *   +0x01d8 -> line 409
- *   +0x0230 -> line 410
- *   +0x023c -> line 413
- *   +0x0268 -> line 416
- *   +0x027c -> line 417
- *   +0x0288 -> line 422
- *   +0x0290 -> line 425
- *   +0x02bc -> line 428
- *   +0x02c8 -> line 429
- *   +0x02d0 -> line 431
- *   +0x02e0 -> line 432
- *   +0x02e8 -> line 434
- *   +0x02f8 -> line 435
- *   +0x0300 -> line 437
- *   +0x0310 -> line 438
- *   +0x0318 -> line 441
- *   +0x0330 -> line 442
- *   +0x0354 -> line 443
- *   +0x03a4 -> line 444
- *   +0x03c4 -> line 445
- *   +0x03cc -> line 449
- *   +0x03d8 -> line 450
- *   +0x03f0 -> line 451
- *   +0x0414 -> line 452
- *   +0x0474 -> line 453
- *   +0x0488 -> line 456
- *   +0x04b4 -> line 459
- *   +0x04d0 -> line 460
- *   +0x04e8 -> line 476
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma push
 #pragma opt_lifetimes off
 void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam)
@@ -1870,71 +1393,6 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
 #pragma pop
 
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 479–570 */
-/* addr: 0x0028bda0  size: 660 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 479
- *   +0x0004 -> line 483
- *   +0x0008 -> line 479
- *   +0x0024 -> line 483
- *   +0x005c -> line 484
- *   +0x0064 -> line 486
- *   +0x0074 -> line 488
- *   +0x007c -> line 490
- *   +0x00a8 -> line 493
- *   +0x00ac -> line 494
- *   +0x00b0 -> line 493
- *   +0x00b4 -> line 495
- *   +0x00bc -> line 497
- *   +0x00c0 -> line 498
- *   +0x00c4 -> line 497
- *   +0x00c8 -> line 499
- *   +0x00d0 -> line 501
- *   +0x00d4 -> line 502
- *   +0x00d8 -> line 501
- *   +0x00dc -> line 503
- *   +0x00e4 -> line 505
- *   +0x00e8 -> line 506
- *   +0x00ec -> line 505
- *   +0x00f0 -> line 507
- *   +0x00f8 -> line 509
- *   +0x00fc -> line 510
- *   +0x0100 -> line 509
- *   +0x0118 -> line 511
- *   +0x0120 -> line 513
- *   +0x0130 -> line 515
- *   +0x013c -> line 517
- *   +0x0144 -> line 518
- *   +0x0150 -> line 525
- *   +0x0158 -> line 528
- *   +0x0184 -> line 531
- *   +0x0188 -> line 532
- *   +0x018c -> line 531
- *   +0x0198 -> line 533
- *   +0x01a0 -> line 535
- *   +0x01a8 -> line 536
- *   +0x01ac -> line 535
- *   +0x01b8 -> line 537
- *   +0x01c0 -> line 539
- *   +0x01c8 -> line 540
- *   +0x01cc -> line 539
- *   +0x01d8 -> line 541
- *   +0x01e0 -> line 543
- *   +0x01e8 -> line 544
- *   +0x01ec -> line 543
- *   +0x01f8 -> line 545
- *   +0x0200 -> line 547
- *   +0x0208 -> line 548
- *   +0x020c -> line 547
- *   +0x022c -> line 549
- *   +0x0234 -> line 551
- *   +0x0244 -> line 553
- *   +0x025c -> line 555
- *   +0x0264 -> line 556
- *   +0x0278 -> line 570
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam)
 {
     char* p_szString;
@@ -2022,56 +1480,22 @@ void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 574–574 */
-/* addr: 0x0028bd90  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0004 -> line 574
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam)
 {
     SAV2_fn_vSetAValueAtIndex(p_szElementName, 0, p_stParam);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 579–579 */
-/* addr: 0x0028bd80  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0004 -> line 579
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_xGetASingleValue(char* p_szElementName, void* p_stParam)
 {
     SAV2_fn_xGetAValueAtIndex(p_szElementName, 0, p_stParam);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 583–588 */
-/* addr: 0x0028bd20  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 583
- *   +0x0014 -> line 586
- *   +0x0038 -> line 587
- *   +0x0048 -> line 588
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vSetValueInPipeline(char* p_szElementName, void* p_stParam)
 {
     SAV2_fn_vDeclareAField(p_szElementName, (unsigned char)SAV2_fn_eGiveElementTypeFromAIType(((tdstGetSetParam_*)p_stParam)->eType), 1, 1, 0);
     SAV2_fn_vSetAValueAtIndex(p_szElementName, 0, p_stParam);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 591–596 */
-/* addr: 0x0028bcc0  size: 92 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 591
- *   +0x0014 -> line 594
- *   +0x0038 -> line 595
- *   +0x0048 -> line 596
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vSetValueForSave(char* p_szElementName, void* p_stParam)
 {
 
@@ -2079,121 +1503,11 @@ void SAV2_fn_vSetValueForSave(char* p_szElementName, void* p_stParam)
     SAV2_fn_vSetAValueAtIndex(p_szElementName, 0, p_stParam);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 641–644 */
-/* addr: 0x0028bca0  size: 32 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 641
- *   +0x0008 -> line 642
- *   +0x0014 -> line 644
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GAM_vAllocateSaveBloc(void)
 {
     PS2_g_SaveBloc = malloc(0x1000);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 649–987 */
-/* addr: 0x0028b3c0  size: 2268 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 649
- *   +0x0024 -> line 701
- *   +0x0034 -> line 702
- *   +0x0040 -> line 720
- *   +0x0044 -> line 722
- *   +0x0058 -> line 788
- *   +0x0098 -> line 794
- *   +0x009c -> line 788
- *   +0x00a4 -> line 789
- *   +0x00b0 -> line 795
- *   +0x01a0 -> line 797
- *   +0x01b4 -> line 799
- *   +0x01c8 -> line 802
- *   +0x01cc -> line 804
- *   +0x01d0 -> line 802
- *   +0x01d4 -> line 820
- *   +0x01d8 -> line 807
- *   +0x01dc -> line 802
- *   +0x0208 -> line 808
- *   +0x020c -> line 802
- *   +0x0214 -> line 809
- *   +0x0218 -> line 802
- *   +0x021c -> line 804
- *   +0x0220 -> line 812
- *   +0x0224 -> line 804
- *   +0x0228 -> line 807
- *   +0x022c -> line 813
- *   +0x0230 -> line 807
- *   +0x0234 -> line 808
- *   +0x0238 -> line 814
- *   +0x023c -> line 808
- *   +0x0240 -> line 809
- *   +0x0248 -> line 812
- *   +0x0250 -> line 813
- *   +0x0258 -> line 814
- *   +0x0260 -> line 820
- *   +0x0294 -> line 822
- *   +0x02cc -> line 825
- *   +0x02dc -> line 827
- *   +0x02ec -> line 829
- *   +0x02f8 -> line 830
- *   +0x0330 -> line 831
- *   +0x0368 -> line 832
- *   +0x0398 -> line 833
- *   +0x03c8 -> line 834
- *   +0x03d8 -> line 836
- *   +0x0404 -> line 838
- *   +0x0408 -> line 839
- *   +0x0438 -> line 840
- *   +0x0440 -> line 842
- *   +0x0470 -> line 843
- *   +0x0478 -> line 845
- *   +0x04a8 -> line 846
- *   +0x04b0 -> line 848
- *   +0x04e0 -> line 849
- *   +0x04e8 -> line 851
- *   +0x051c -> line 852
- *   +0x0524 -> line 853
- *   +0x0528 -> line 854
- *   +0x0534 -> line 855
- *   +0x0568 -> line 856
- *   +0x05a0 -> line 859
- *   +0x05a8 -> line 862
- *   +0x05d4 -> line 864
- *   +0x05d8 -> line 865
- *   +0x060c -> line 866
- *   +0x0614 -> line 867
- *   +0x0618 -> line 868
- *   +0x0654 -> line 869
- *   +0x065c -> line 870
- *   +0x0660 -> line 871
- *   +0x069c -> line 872
- *   +0x06a4 -> line 873
- *   +0x06a8 -> line 874
- *   +0x06e4 -> line 875
- *   +0x06ec -> line 876
- *   +0x06f0 -> line 877
- *   +0x0700 -> line 878
- *   +0x077c -> line 879
- *   +0x0784 -> line 880
- *   +0x0788 -> line 881
- *   +0x0798 -> line 883
- *   +0x07ac -> line 884
- *   +0x07e0 -> line 885
- *   +0x0820 -> line 886
- *   +0x0824 -> line 885
- *   +0x0828 -> line 886
- *   +0x0844 -> line 890
- *   +0x0848 -> line 891
- *   +0x0858 -> line 895
- *   +0x088c -> line 944
- *   +0x08a0 -> line 945
- *   +0x08b0 -> line 987
- *   +0x08b4 -> line 950
- *   +0x08b8 -> line 987
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
 {
     SAV2_MenuOptionHeader_* p;
@@ -2315,18 +1629,6 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1018–1284 */
-/* addr: 0x0028b380  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1018
- *   +0x0010 -> line 1081
- *   +0x0020 -> line 1085
- *   +0x002c -> line 1284
- *   +0x0030 -> line 1087
- *   +0x0034 -> line 1284
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
 {
     printf("Trying to Load \"%s\" from MC\n", p_szSaveName);
@@ -2335,82 +1637,6 @@ unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1300–1414 */
-/* addr: 0x0028aca0  size: 1756 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1300
- *   +0x001c -> line 1304
- *   +0x0020 -> line 1305
- *   +0x0024 -> line 1312
- *   +0x002c -> line 1321
- *   +0x00a8 -> line 1324
- *   +0x00d0 -> line 1326
- *   +0x00d4 -> line 1329
- *   +0x00d8 -> line 1326
- *   +0x00dc -> line 1329
- *   +0x0100 -> line 1331
- *   +0x0120 -> line 1333
- *   +0x0128 -> line 1335
- *   +0x0130 -> line 1337
- *   +0x0150 -> line 1338
- *   +0x0170 -> line 1339
- *   +0x0190 -> line 1340
- *   +0x01ac -> line 1341
- *   +0x01f8 -> line 1342
- *   +0x0208 -> line 1344
- *   +0x0234 -> line 1346
- *   +0x0238 -> line 1347
- *   +0x0254 -> line 1348
- *   +0x025c -> line 1349
- *   +0x0260 -> line 1350
- *   +0x027c -> line 1351
- *   +0x0284 -> line 1352
- *   +0x0288 -> line 1353
- *   +0x02a4 -> line 1354
- *   +0x02ac -> line 1355
- *   +0x02b0 -> line 1356
- *   +0x02cc -> line 1357
- *   +0x02d4 -> line 1358
- *   +0x02d8 -> line 1359
- *   +0x0320 -> line 1360
- *   +0x0340 -> line 1361
- *   +0x0348 -> line 1363
- *   +0x0368 -> line 1364
- *   +0x03b0 -> line 1365
- *   +0x03d4 -> line 1368
- *   +0x03e0 -> line 1371
- *   +0x040c -> line 1373
- *   +0x0410 -> line 1374
- *   +0x0430 -> line 1375
- *   +0x0438 -> line 1377
- *   +0x0460 -> line 1378
- *   +0x0468 -> line 1380
- *   +0x0490 -> line 1381
- *   +0x0498 -> line 1383
- *   +0x04c0 -> line 1384
- *   +0x04c8 -> line 1386
- *   +0x04d0 -> line 1388
- *   +0x0520 -> line 1389
- *   +0x0528 -> line 1388
- *   +0x0530 -> line 1389
- *   +0x0578 -> line 1390
- *   +0x059c -> line 1391
- *   +0x05a4 -> line 1392
- *   +0x05a8 -> line 1393
- *   +0x05b0 -> line 1395
- *   +0x05d0 -> line 1396
- *   +0x0620 -> line 1397
- *   +0x0628 -> line 1396
- *   +0x0630 -> line 1397
- *   +0x0660 -> line 1398
- *   +0x0684 -> line 1401
- *   +0x0688 -> line 1403
- *   +0x06a8 -> line 1404
- *   +0x06b4 -> line 1410
- *   +0x06bc -> line 1414
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char SAV2_fn_bUpdateAllDataFromLoadedFile(void)
 {
     unsigned char* pStartAddress;
@@ -2515,17 +1741,6 @@ unsigned char SAV2_fn_bUpdateAllDataFromLoadedFile(void)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1419–1436 */
-/* addr: 0x0028ac50  size: 68 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1419
- *   +0x0008 -> line 1421
- *   +0x0030 -> line 1434
- *   +0x0034 -> line 1435
- *   +0x0038 -> line 1436
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char SAV2_fn_bRemoveSaveFromDisk(void)
 {
     static int start;
@@ -2535,17 +1750,6 @@ unsigned char SAV2_fn_bRemoveSaveFromDisk(void)
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1447–1470 */
-/* addr: 0x0028ac10  size: 64 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1447
- *   +0x0008 -> line 1454
- *   +0x0030 -> line 1470
- *   +0x0034 -> line 1469
- *   +0x0038 -> line 1470
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char SAV2_fn_bActualizeExistingSave(void)
 {
     static int start;
@@ -2557,15 +1761,6 @@ unsigned char SAV2_fn_bActualizeExistingSave(void)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1473–1478 */
-/* addr: 0x0028abe0  size: 44 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1473
- *   +0x0008 -> line 1475
- *   +0x0020 -> line 1478
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 unsigned char SAV2_fn_ucGetNumberOfExistingSave(void)
 {
     if (SAV2_g_hExistSaveOnDisk)
@@ -2575,15 +1770,6 @@ unsigned char SAV2_fn_ucGetNumberOfExistingSave(void)
     return 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1481–1497 */
-/* addr: 0x0028aba0  size: 60 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1481
- *   +0x0008 -> line 1486
- *   +0x0030 -> line 1497
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_p_szGetSaveNameOfSaveNumber(void)
 {
     static int start;
@@ -2594,35 +1780,11 @@ void SAV2_fn_p_szGetSaveNameOfSaveNumber(void)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1502–1503 */
-/* addr: 0x0028ab90  size: 16 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1502
- *   +0x0008 -> line 1503
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int SAV2_LastError(void)
 {
     return !SAV2_ExitCode;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1506–1519 */
-/* addr: 0x0028ab30  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1511
- *   +0x0004 -> line 1506
- *   +0x0008 -> line 1511
- *   +0x0014 -> line 1506
- *   +0x0018 -> line 1511
- *   +0x0024 -> line 1508
- *   +0x0028 -> line 1511
- *   +0x0040 -> line 1519
- *   +0x0044 -> line 1515
- *   +0x0050 -> line 1519
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 int SAV2_CheckMCStatus(int _id)
 {
     int Value;
@@ -2632,20 +1794,6 @@ int SAV2_CheckMCStatus(int _id)
     return (Bidon == 0) ^ 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1581–1592 */
-/* addr: 0x0028aaf0  size: 60 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1581
- *   +0x0004 -> line 1582
- *   +0x0008 -> line 1581
- *   +0x000c -> line 1584
- *   +0x0018 -> line 1586
- *   +0x0020 -> line 1587
- *   +0x0028 -> line 1590
- *   +0x0030 -> line 1592
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vUpdateVibrations(void)
 {
     unsigned int ulCurrentTime;
@@ -2656,69 +1804,6 @@ void SAV2_fn_vUpdateVibrations(void)
         IPT_fn_vPauseAllConstantFFBEffectForAllDevices(ulCurrentTime);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 1597–1662 */
-/* addr: 0x0028a850  size: 660 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1597
- *   +0x0004 -> line 1599
- *   +0x0008 -> line 1597
- *   +0x000c -> line 1599
- *   +0x0010 -> line 1602
- *   +0x0014 -> line 1618
- *   +0x001c -> line 1602
- *   +0x0020 -> line 1603
- *   +0x0028 -> line 1604
- *   +0x0030 -> line 1610
- *   +0x0038 -> line 1611
- *   +0x0040 -> line 1612
- *   +0x0044 -> line 1618
- *   +0x004c -> line 1619
- *   +0x005c -> line 1621
- *   +0x0068 -> line 1623
- *   +0x0074 -> line 1624
- *   +0x0080 -> line 1625
- *   +0x008c -> line 1626
- *   +0x0098 -> line 1628
- *   +0x00a0 -> line 1631
- *   +0x00a8 -> line 1632
- *   +0x0198 -> line 1635
- *   +0x01a0 -> line 1639
- *   +0x01a4 -> line 1658
- *   +0x01a8 -> line 1639
- *   +0x01ac -> line 1658
- *   +0x01b8 -> line 1639
- *   +0x01d0 -> line 1642
- *   +0x01d8 -> line 1645
- *   +0x01dc -> line 1642
- *   +0x01e0 -> line 1645
- *   +0x01e4 -> line 1639
- *   +0x01e8 -> line 1645
- *   +0x01ec -> line 1639
- *   +0x0208 -> line 1646
- *   +0x0210 -> line 1647
- *   +0x0214 -> line 1646
- *   +0x0218 -> line 1647
- *   +0x021c -> line 1650
- *   +0x0220 -> line 1647
- *   +0x0224 -> line 1650
- *   +0x0228 -> line 1651
- *   +0x022c -> line 1650
- *   +0x0230 -> line 1651
- *   +0x0234 -> line 1652
- *   +0x0238 -> line 1651
- *   +0x023c -> line 1652
- *   +0x0240 -> line 1653
- *   +0x0244 -> line 1652
- *   +0x0248 -> line 1654
- *   +0x024c -> line 1656
- *   +0x0250 -> line 1653
- *   +0x0254 -> line 1654
- *   +0x0258 -> line 1658
- *   +0x0260 -> line 1660
- *   +0x0288 -> line 1662
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
 {
     SAV2_MenuOptionHeader_* p;
@@ -2764,6 +1849,16 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
         IPT_fn_vPauseAllConstantFFBEffectForAllDevices(ulCurrentTime);
 }
 
+static inline tdstAChannel_* fn_p_stGetChannelArrayPS2(tdst3dData_* h_3dData)
+{
+    return h_3dData->hArrayOfChannels;
+}
+
+static inline MAT_tdstTransformation_* fn_hGetSuperObjectGlobalMatrixPS2(HIE_tdstSuperObject_* hSuperObject)
+{
+    return hSuperObject->hGlobalMatrix;
+}
+
 typedef struct SPR_tdstRow_ { unsigned int a_ul[4]; } SPR_tdstRow;
 typedef struct SPR_tdstVector4_ { float xX, xY, xZ, xW; } SPR_tdstVector4;
 
@@ -2785,8 +1880,10 @@ static inline void SPR_fn_vSetPosition(int j, unsigned int ulValue)
 {
     ((unsigned int*)&((SPR_tdstRow*)0x70000040)[3])[j] = ulValue;
 }
-static inline void SPR_fn_vSetBorderMatrix(GEO_tdstDeformationBorder_* p_stBorder)
+static inline void SPR_fn_vSetBorderMatrix(GEO_tdstElementDeformationSetInfo_* p_stInfo, unsigned int ulIndex)
 {
+    unsigned int ulOffset = ulIndex * sizeof(GEO_tdstDeformationBorder_);
+    GEO_tdstDeformationBorder_* p_stBorder = (GEO_tdstDeformationBorder_*)((char*)p_stInfo->p_stBorderTable + ulOffset);
     SPR_fn_vSetElement(0, 0, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xX);
     SPR_fn_vSetElement(0, 1, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xY);
     SPR_fn_vSetElement(0, 2, *(unsigned int*)&p_stBorder->stLinkNeutralOrientation.stCol_0.xZ);
@@ -2804,220 +1901,16 @@ static inline void SPR_fn_vSetBorderMatrix(GEO_tdstDeformationBorder_* p_stBorde
     SPR_fn_vSetFlat(0, 14);
     SPR_fn_vSetFlat(0x3f800000, 15);
 }
-static inline void SPR_fn_vSetBorderPosition(GEO_tdstDeformationBorder_* p_stBorder)
+static inline void SPR_fn_vSetBorderPosition(GEO_tdstElementDeformationSetInfo_* p_stInfo, unsigned int ulIndex)
 {
+    unsigned int ulOffset = ulIndex * sizeof(GEO_tdstDeformationBorder_);
+    GEO_tdstDeformationBorder_* p_stBorder = (GEO_tdstDeformationBorder_*)((char*)p_stInfo->p_stBorderTable + ulOffset);
     SPR_fn_vSetPosition(0, *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xX);
     SPR_fn_vSetPosition(1, *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xY);
     SPR_fn_vSetPosition(2, *(unsigned int*)&p_stBorder->stLinkNeutralPosition.xZ);
     SPR_fn_vSetPosition(3, 0x3f800000);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GamSave2.c lines 36–464 */
-/* addr: 0x0028a050  size: 2036 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 36
- *   +0x003c -> line 68
- *   +0x0040 -> line 36
- *   +0x0044 -> line 68
- *   +0x0048 -> line 76
- *   +0x0050 -> line 87
- *   +0x0074 -> line 88
- *   +0x0080 -> line 89
- *   +0x0088 -> line 91
- *   +0x0094 -> line 95
- *   +0x00a0 -> line 103
- *   +0x016c -> line 105
- *   +0x0174 -> line 110
- *   +0x0178 -> line 111
- *   +0x017c -> line 112
- *   +0x0180 -> line 113
- *   +0x0184 -> line 115
- *   +0x0188 -> line 116
- *   +0x018c -> line 117
- *   +0x0190 -> line 118
- *   +0x0194 -> line 120
- *   +0x0198 -> line 129
- *   +0x019c -> line 126
- *   +0x01a0 -> line 129
- *   +0x01a4 -> line 128
- *   +0x01a8 -> line 130
- *   +0x01ac -> line 129
- *   +0x01b8 -> line 128
- *   +0x01bc -> line 129
- *   +0x01c4 -> line 130
- *   +0x01cc -> line 132
- *   +0x01d4 -> line 133
- *   +0x01fc -> line 132
- *   +0x0200 -> line 133
- *   +0x0204 -> line 132
- *   +0x0220 -> line 133
- *   +0x0228 -> line 136
- *   +0x0234 -> line 137
- *   +0x0240 -> line 139
- *   +0x0250 -> line 141
- *   +0x025c -> line 144
- *   +0x0260 -> line 141
- *   +0x0264 -> line 144
- *   +0x0274 -> line 150
- *   +0x0284 -> line 154
- *   +0x0288 -> line 156
- *   +0x028c -> line 157
- *   +0x0290 -> line 158
- *   +0x0294 -> line 159
- *   +0x0298 -> line 160
- *   +0x029c -> line 161
- *   +0x02a0 -> line 162
- *   +0x02a4 -> line 163
- *   +0x02a8 -> line 164
- *   +0x02ac -> line 165
- *   +0x02b0 -> line 166
- *   +0x02b4 -> line 169
- *   +0x02dc -> line 170
- *   +0x02e4 -> line 171
- *   +0x02e8 -> line 181
- *   +0x02ec -> line 182
- *   +0x02f0 -> line 183
- *   +0x02f4 -> line 184
- *   +0x02f8 -> line 185
- *   +0x02fc -> line 187
- *   +0x0304 -> line 196
- *   +0x0308 -> line 187
- *   +0x0310 -> line 196
- *   +0x031c -> line 187
- *   +0x0324 -> line 196
- *   +0x0328 -> line 187
- *   +0x032c -> line 196
- *   +0x0410 -> line 200
- *   +0x0450 -> line 202
- *   +0x0478 -> line 225
- *   +0x047c -> line 228
- *   +0x0480 -> line 229
- *   +0x0484 -> line 230
- *   +0x0488 -> line 231
- *   +0x048c -> line 232
- *   +0x0490 -> line 233
- *   +0x0494 -> line 234
- *   +0x0498 -> line 235
- *   +0x049c -> line 241
- *   +0x04ac -> line 243
- *   +0x04b0 -> line 241
- *   +0x04b4 -> line 244
- *   +0x04cc -> line 245
- *   +0x04dc -> line 248
- *   +0x04e4 -> line 252
- *   +0x04f0 -> line 254
- *   +0x04f4 -> line 252
- *   +0x04f8 -> line 254
- *   +0x0508 -> line 260
- *   +0x050c -> line 261
- *   +0x0510 -> line 262
- *   +0x0514 -> line 263
- *   +0x0518 -> line 264
- *   +0x051c -> line 265
- *   +0x0520 -> line 266
- *   +0x0524 -> line 267
- *   +0x0528 -> line 268
- *   +0x052c -> line 269
- *   +0x0530 -> line 274
- *   +0x053c -> line 275
- *   +0x0540 -> line 283
- *   +0x0544 -> line 275
- *   +0x0548 -> line 284
- *   +0x054c -> line 293
- *   +0x0550 -> line 285
- *   +0x0554 -> line 293
- *   +0x0560 -> line 285
- *   +0x0564 -> line 288
- *   +0x0568 -> line 291
- *   +0x056c -> line 288
- *   +0x0570 -> line 285
- *   +0x057c -> line 293
- *   +0x0584 -> line 300
- *   +0x0594 -> line 306
- *   +0x0598 -> line 307
- *   +0x059c -> line 308
- *   +0x05a0 -> line 310
- *   +0x05a4 -> line 311
- *   +0x05a8 -> line 312
- *   +0x05b0 -> line 313
- *   +0x05b8 -> line 314
- *   +0x05c0 -> line 327
- *   +0x05ec -> line 329
- *   +0x05f0 -> line 330
- *   +0x05f4 -> line 331
- *   +0x05fc -> line 330
- *   +0x0600 -> line 331
- *   +0x0614 -> line 332
- *   +0x0618 -> line 333
- *   +0x061c -> line 338
- *   +0x0620 -> line 339
- *   +0x0624 -> line 340
- *   +0x062c -> line 339
- *   +0x0630 -> line 340
- *   +0x0644 -> line 341
- *   +0x0648 -> line 342
- *   +0x064c -> line 347
- *   +0x0650 -> line 348
- *   +0x0654 -> line 349
- *   +0x065c -> line 348
- *   +0x0660 -> line 349
- *   +0x0674 -> line 350
- *   +0x0678 -> line 351
- *   +0x067c -> line 356
- *   +0x0680 -> line 357
- *   +0x0684 -> line 358
- *   +0x068c -> line 357
- *   +0x0690 -> line 358
- *   +0x06a4 -> line 359
- *   +0x06a8 -> line 360
- *   +0x06ac -> line 366
- *   +0x06b0 -> line 370
- *   +0x06b8 -> line 388
- *   +0x06bc -> line 389
- *   +0x06c0 -> line 390
- *   +0x06c4 -> line 391
- *   +0x06c8 -> line 392
- *   +0x06cc -> line 393
- *   +0x06d0 -> line 394
- *   +0x06d4 -> line 401
- *   +0x06dc -> line 402
- *   +0x06e4 -> line 403
- *   +0x06ec -> line 404
- *   +0x06f0 -> line 405
- *   +0x06f4 -> line 406
- *   +0x06f8 -> line 410
- *   +0x06fc -> line 409
- *   +0x0700 -> line 415
- *   +0x0704 -> line 410
- *   +0x0710 -> line 416
- *   +0x0714 -> line 410
- *   +0x071c -> line 416
- *   +0x0728 -> line 419
- *   +0x0738 -> line 420
- *   +0x0740 -> line 426
- *   +0x0744 -> line 427
- *   +0x0748 -> line 428
- *   +0x074c -> line 429
- *   +0x0750 -> line 430
- *   +0x0754 -> line 431
- *   +0x0758 -> line 432
- *   +0x075c -> line 433
- *   +0x0760 -> line 435
- *   +0x0764 -> line 436
- *   +0x0768 -> line 437
- *   +0x076c -> line 440
- *   +0x0778 -> line 441
- *   +0x0784 -> line 442
- *   +0x0790 -> line 448
- *   +0x079c -> line 449
- *   +0x07a8 -> line 450
- *   +0x07b8 -> line 455
- *   +0x07bc -> line 456
- *   +0x07c0 -> line 457
- *   +0x07c4 -> line 464
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned int ulChannelNumber, tdstPLA_Deformation_* p_stDeformation, GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo)
 {
     MTH3D_tdstVector_* p_stVectorInObject;
@@ -3039,13 +1932,13 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
     int f1;
     int f2;
     int f3;
-    int* p;
 
     pref3 = 0; pref2 = 0; pref1 = 0;
 
     VU0_fn_vLoadPrgPlayAnim();
 
-    ChannelArray = gh_st3dData->hArrayOfChannels; p_stChannel = &ChannelArray[(unsigned short)ulChannelNumber];
+    p_stChannel = gh_st3dData->hArrayOfChannels;
+    p_stChannel = &p_stChannel[(unsigned short)ulChannelNumber];
     if (p_stChannel->hZoomSupObject != NULL)
         p_stObjectGlobalMatrix = p_stChannel->hZoomSupObject->hGlobalMatrix;
     else
@@ -3057,8 +1950,6 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
 
     VU0_fn_vWaitEndLoadVU0();
 
-    /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
 asm {
         addiu t0, zero, 2
         ctc2 t0, vi7
@@ -3072,20 +1963,20 @@ asm {
 
         vcallms 0
     }
-asm { .set reorder }
 
     ulIndex2 = 0;
 
-    ChannelArray = gh_st3dData->hArrayOfChannels;
-    ulIndex3 = p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 + 1;
-    ulIndex3 = (ulIndex3 < p_stDeformationSetInfo->ucNumberOfLinks) ? ulIndex3 : p_stDeformationSetInfo->ucNumberOfLinks;
+    ChannelArray = fn_p_stGetChannelArrayPS2(gh_st3dData);
+#define PLA_M_MIN(a, b) (((a) < (b)) ? (a) : (b))
+    ulIndex3 = PLA_M_MIN((unsigned int)(p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 + 1),
+                         p_stDeformationSetInfo->ucNumberOfLinks);
     p_stChannel = &ChannelArray[p_stDeformation->d_stDeformationLinks[ulIndex2].wChannel2];
     for (ulIndex = 0; ulIndex < ulIndex3; ulIndex++)
     {
         if (p_stChannel->hZoomSupObject != NULL)
-            p_stMyGlobalMatrix = p_stChannel->hZoomSupObject->hGlobalMatrix;
+            p_stMyGlobalMatrix = fn_hGetSuperObjectGlobalMatrixPS2(p_stChannel->hZoomSupObject);
         else
-            p_stMyGlobalMatrix = p_stChannel->hSupObject->hGlobalMatrix;
+            p_stMyGlobalMatrix = fn_hGetSuperObjectGlobalMatrixPS2(p_stChannel->hSupObject);
 
         pref3 = p_stDeformation->d_stDeformationLinks[ulIndex2 + 2].wChannel2;
 
@@ -3093,6 +1984,7 @@ asm { .set reorder }
         {
             ((unsigned int*)0x70001000)[ulIndex] = 0;
             asm {
+                .set noreorder
                 sync
               wait1:
                 cfc2 t0, vi6
@@ -3106,31 +1998,28 @@ asm { .set reorder }
                 addiu t0, zero, 1
                 ctc2 t0, vi6
                 sync
+                .set reorder
             }
             p_stChannel = &ChannelArray[p_stDeformation->d_stDeformationLinks[ulIndex2 + 1].wChannel2];
         }
         else
         {
-            p = (int*)&p_stMyGlobalMatrix->stTransformMatrix;
-            /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
-                lqc2 vf10, 0x0(p)
-                lqc2 vf11, 0x10(p)
-                lqc2 vf12, 0x20(p)
-                lqc2 vf13, 0x30(p)
+        asm {
+                addiu t0, p_stMyGlobalMatrix, 0x10
+                lqc2 vf10, 0x0(t0)
+                lqc2 vf11, 0x10(t0)
+                lqc2 vf12, 0x20(t0)
+                lqc2 vf13, 0x30(t0)
             }
-asm { .set reorder }
-            pref2 = *(int*)&p_stDeformationSetInfo->p_stBorderTable[ulIndex + 1].stLinkNeutralOrientation;
-            SPR_fn_vSetBorderMatrix(&p_stDeformationSetInfo->p_stBorderTable[ulIndex]);
-            SPR_fn_vSetBorderPosition(&p_stDeformationSetInfo->p_stBorderTable[ulIndex]);
+            pref1 = *(int*)&p_stDeformationSetInfo->p_stBorderTable[ulIndex + 1].stLinkNeutralOrientation;
+            SPR_fn_vSetBorderMatrix(p_stDeformationSetInfo, ulIndex);
+            SPR_fn_vSetBorderPosition(p_stDeformationSetInfo, ulIndex);
 
             p_stChannel = &ChannelArray[p_stDeformation->d_stDeformationLinks[ulIndex2 + 1].wChannel2];
-            p = (int*)&p_stChannel->hZoomSupObject;
-            /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
-                lw pref1, 0x0(p)
+                    asm { addiu t0, p_stChannel, 4 }
+            asm {
+                .set noreorder
+                lw pref2, 0x0(t0)
                 lui t0, 0x7000
                 lqc2 vf18, 0x40(t0)
                 lqc2 vf19, 0x50(t0)
@@ -3138,18 +2027,19 @@ asm {
                 lqc2 vf21, 0x70(t0)
                 addiu t0, zero, 1
                 ctc2 t0, vi6
+                .set reorder
             }
-asm { .set reorder }
             ((unsigned int*)0x70001000)[ulIndex] = 0xFFFFFFFF;
             ulIndex2++;
         }
     }
-    no_optim += pref2 + pref1 + pref3;
+    no_optim += pref1 + pref2 + pref3;
 
     for (; ulIndex < p_stDeformationSetInfo->ucNumberOfLinks; ulIndex++)
         ((unsigned int*)0x70001000)[ulIndex] = 0;
 
     asm {
+        .set noreorder
       wait2:
         cfc2 t0, vi6
         nop
@@ -3161,19 +2051,26 @@ asm { .set reorder }
         addiu t0, zero, 2
         ctc2 t0, vi7
         ctc2 t0, vi6
+        .set reorder
     }
 
     SPR_M_ul(0x2c) = 0x3f800000;
-    pLastVectorToUpdate = (MTH3D_tdstVector_*)0x70000200;
+    {
+    unsigned int* p_ulSPR = (unsigned int*)0x70000000;
+    int* p;
+
+    p = (int*)0x70000200;
+    pLastVectorToUpdate = (MTH3D_tdstVector_*)p;
     p_stDeformationVertex = p_stDeformationSetInfo->p_stDeformationVertexTable;
-    p_stDeformationVertexEnd = p_stDeformationVertex + p_stDeformationSetInfo->xNumberOfDeformationVertex;
-    p_stDeformationInfluence = p_stDeformationVertex->p_stInfluenceTable;
+    ulIndex3 = p_stDeformationSetInfo->xNumberOfDeformationVertex;
     p_stVectorInObject = p_stGeoObj->d_stListOfPoints + p_stDeformationVertex->xVertexIndex;
+    p_stDeformationVertexEnd = p_stDeformationVertex + ulIndex3;
+    p_stDeformationInfluence = p_stDeformationVertex->p_stInfluenceTable;
     while (p_stDeformationVertex != p_stDeformationVertexEnd)
     {
+        pref1 = *(int*)&p_stDeformationInfluence[4];
         if ((unsigned int)p_stDeformationVertex->xVertexIndex >= ulNbVertices)
             break;
-        pref2 = *(int*)&p_stDeformationInfluence[4];
         f1 = *(int*)&p_stVectorInObject->xX;
         f2 = *(int*)&p_stVectorInObject->xY;
         f3 = *(int*)&p_stVectorInObject->xZ;
@@ -3184,45 +2081,71 @@ asm { .set reorder }
         SPR_M_ul(0x20) = f1;
         SPR_M_ul(0x24) = f2;
         SPR_M_ul(0x28) = f3;
-        pref1 = *(int*)&p_stDeformationVertex[3];
+        pref2 = *(int*)&p_stDeformationVertex[3];
+        /* The link index goes through f1/f3/f2/f1 (their registers in retail). */
         switch (p_stDeformationVertex->ucNumberOfInfluences)
         {
         case 4:
-            ulIndex4 = (p_stDeformationInfluence[3].ucLinkNumber - 1) * 4;
-            f1 = (p_stDeformationInfluence[3].uwInfluence >> 1) & SPR_M_ul(0x1000 + ulIndex4);
-            SPR_M_ul(0xc) = ulIndex4;
-            SPR_M_ul(0x1c) = f1;
+        {
+            unsigned int ulOffset;
+            unsigned int ulWeight;
+
+            f1 = p_stDeformationInfluence[3].ucLinkNumber - 1;
+            ulOffset = f1 << 2;
+            ulWeight = ((unsigned int)p_stDeformationInfluence[3].uwInfluence >> 1) & *(unsigned int*)((char*)0x70001000 + ulOffset);
+            p_ulSPR[3] = ulOffset;
+            p_ulSPR[7] = ulWeight;
+        }
         case 3:
-            ulIndex4 = (p_stDeformationInfluence[2].ucLinkNumber - 1) * 4;
-            f1 = (p_stDeformationInfluence[2].uwInfluence >> 1) & SPR_M_ul(0x1000 + ulIndex4);
-            SPR_M_ul(0x8) = ulIndex4;
-            SPR_M_ul(0x18) = f1;
+        {
+            unsigned int ulOffset;
+            unsigned int ulWeight;
+
+            f3 = p_stDeformationInfluence[2].ucLinkNumber - 1;
+            ulOffset = f3 << 2;
+            ulWeight = ((unsigned int)p_stDeformationInfluence[2].uwInfluence >> 1) & *(unsigned int*)((char*)0x70001000 + ulOffset);
+            p_ulSPR[2] = ulOffset;
+            p_ulSPR[6] = ulWeight;
+        }
         case 2:
-            ulIndex4 = (p_stDeformationInfluence[1].ucLinkNumber - 1) * 4;
-            f1 = (p_stDeformationInfluence[1].uwInfluence >> 1) & SPR_M_ul(0x1000 + ulIndex4);
-            SPR_M_ul(0x4) = ulIndex4;
-            SPR_M_ul(0x14) = f1;
+        {
+            unsigned int ulOffset;
+            unsigned int ulWeight;
+
+            f2 = p_stDeformationInfluence[1].ucLinkNumber - 1;
+            ulOffset = f2 << 2;
+            ulWeight = ((unsigned int)p_stDeformationInfluence[1].uwInfluence >> 1) & *(unsigned int*)((char*)0x70001000 + ulOffset);
+            p_ulSPR[1] = ulOffset;
+            p_ulSPR[5] = ulWeight;
+        }
         case 1:
-            ulIndex4 = (p_stDeformationInfluence[0].ucLinkNumber - 1) * 4;
-            f1 = (p_stDeformationInfluence[0].uwInfluence >> 1) & SPR_M_ul(0x1000 + ulIndex4);
-            SPR_M_ul(0x0) = ulIndex4;
-            SPR_M_ul(0x10) = f1;
+        {
+            unsigned int ulOffset;
+            unsigned int ulWeight;
+
+            f1 = p_stDeformationInfluence[0].ucLinkNumber - 1;
+            ulOffset = f1 << 2;
+            ulWeight = ((unsigned int)p_stDeformationInfluence[0].uwInfluence >> 1) & *(unsigned int*)((char*)0x70001000 + ulOffset);
+            p_ulSPR[0] = ulOffset;
+            p_ulSPR[4] = ulWeight;
+        }
         }
         asm {
             lw pref3, 0x20(p_stVectorInObject)
+            nop
         }
-        /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
-            lui t0, 0x7000
-            lqc2 vf3, 0x0(t0)
-            lqc2 vf2, 0x10(t0)
-            lqc2 vf15, 0x20(t0)
-            sqc2 vf1, 0x30(t0)
-            addiu t0, zero, 1
-            ctc2 t0, vi6
+        /* Retail's scratch register here is f3's (s3); `f3` itself parses as an
+         * FPU register in asm, so it is reached through a coalesced copy. */
+        ulIndex4 = f3;
+        asm {
+            lui ulIndex4, 0x7000
+            lqc2 vf3, 0x0(ulIndex4)
+            lqc2 vf2, 0x10(ulIndex4)
+            lqc2 vf15, 0x20(ulIndex4)
+            sqc2 vf1, 0x30(ulIndex4)
+            addiu ulIndex4, zero, 1
+            ctc2 ulIndex4, vi6
         }
-asm { .set reorder }
         f1 = SPR_M_ul(0x30);
         f2 = SPR_M_ul(0x34);
         f3 = SPR_M_ul(0x38);
@@ -3230,17 +2153,16 @@ asm { .set reorder }
         *(int*)&pLastVectorToUpdate->xY = f2;
         *(int*)&pLastVectorToUpdate->xZ = f3;
         pLastVectorToUpdate = p_stVectorInObject;
+        p_stVectorInObject = p_stGeoObj->d_stListOfPoints + p_stDeformationVertex[1].xVertexIndex;
         p_stDeformationInfluence = p_stDeformationVertex[1].p_stInfluenceTable;
         p_stDeformationVertex++;
-        p_stVectorInObject = p_stGeoObj->d_stListOfPoints + p_stDeformationVertex->xVertexIndex;
     }
-    no_optim += pref2 + pref1 + pref3;
+    no_optim += pref1 + pref2 + pref3;
 
     if (pLastVectorToUpdate != NULL)
     {
-        /* noreorder pins the VU0 block to retail's schedule. */
-asm { .set noreorder }
-asm {
+    asm {
+            .set noreorder
           wait3:
             cfc2 t0, vi6
             nop
@@ -3253,11 +2175,12 @@ asm {
             lui t0, 0x7000
             sqc2 vf1, 0x20(t0)
             sync
+            .set reorder
         }
-asm { .set reorder }
         *(int*)&pLastVectorToUpdate->xX = SPR_M_ul(0x20);
         *(int*)&pLastVectorToUpdate->xY = SPR_M_ul(0x24);
         *(int*)&pLastVectorToUpdate->xZ = SPR_M_ul(0x28);
+    }
     }
 
     if (g_iArraySizes != 0)

@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\WPWayPt.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -17,24 +15,13 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
-typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstCollSet_ tdstCollSet_;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct tdstLipsSynchroTable_ tdstLipsSynchroTable_;
-typedef struct tdstMSLight_ tdstMSLight_;
-typedef struct tdstMSWay_ tdstMSWay_;
-typedef struct tdstMicro_ tdstMicro_;
-typedef struct tdstObjectsTablesList_ tdstObjectsTablesList_;
 typedef struct tdstParticleGenerator_ tdstParticleGenerator_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-typedef struct tdstSectInfo_ tdstSectInfo_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 typedef union anon_0 anon_0;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
@@ -67,6 +54,12 @@ float fn_xGetDistanceWaypointMax(void);
 float fn_xGetDistanceWaypointMin(void);
 void fn_vSetDistanceWaypointMax(float xDistWP);
 void fn_vSetDistanceWaypointMin(float xDistWP);
+
+void fn_vInitDistanceWaypoint(void)
+{
+    g_DistanceWaypointMin = 0.0f;
+    g_DistanceWaypointMax = 0.0f;
+}
 
 /* MatSp.h inline: the VU0 macro-mode instructions have no C form. */
 inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
@@ -154,9 +147,4 @@ void WP_fnv_WayPoint_ComputeLocation(WP_tdstWayPoint_* _hWayPoint, MTH3D_tdstVec
     }
     else
         *_p_stVertex = _hWayPoint->m_stVertex;
-}
-
-void WPG_fn_vSetAllocMode(void)
-{
-    GAM_fn_vPushAllocMode(2);
 }

@@ -96,3 +96,50 @@ Screen cheaply: both permuter matches found so far (PS2glComputeBSfromBB,
 fn_vTakeControlOfChannel) scored zero within about 50 iterations, while runs
 that fail go thousands of iterations without one. A short screen (60-90 s) per
 function finds most hits.
+
+## Before the permuter
+
+If the residual is register-only or order-only, run `tools/mwccdiag/mwccdiag.py`
+first (see `docs/mwcc-probe-playbook.md`, "Look inside the compiler before
+sweeping"). It often names the deciding rule, which gives a targeted source
+hypothesis the permuter's random search would only hit by luck.
+
+## Oracle-driven search
+
+The permuter's score is the instruction diff, which is flat for a
+register-only or order-only residual. `tools/oracle_search.py` (also reachable
+as `python3 tools/permute.py oracle-search ...`) scores source variants by the
+compiler-internal decision that has to change instead. It never certifies a
+match: `match.py check --candidate` (or `permute.py verify`) still does that.
+
+```sh
+# 1. Which internal change gives retail's bytes?  Greedy search over virtual
+#    register renumberings (mwccdiag --oracle "xchg ..."), about 1 s per try,
+#    or pass an answer you already have with --spec.
+python3 tools/oracle_search.py solve FUNCTION [--source FILE] [--spec "xchg r60 r61; xchg r72 r66"]
+# 2. Rank natural-C variants by how many of those constraints the UNMODIFIED
+#    compiler now meets.  variants.py is a tools/sweep.py variants file;
+#    --auto adds declaration-order and adjacent-statement swaps.
+python3 tools/oracle_search.py search FUNCTION variants.py [--auto] [--base FILE] [--compilers owner|all|a,b]
+python3 tools/oracle_search.py selftest     # parser/constraint smoke test, no compiler
+```
+
+`solve` writes `build/oracle-search/FUNCTION/solution.json`: the oracle spec
+and, for each renumbering, constraints of the form "the value defined by
+`addiu(lw(gp_stOnlyFrames,gp),12)` in block 3 must be numbered below the one
+defined by `addu(lhu(52,VAR),lhu(4,VAR))`". Values are named by their defining
+expression, so the constraints still apply after a source edit renumbers
+everything. `search` prints, per variant and compiler, the status, the diff
+rows and the unmet constraints, best first; variants with identical object
+code share one compiler-inspection run.
+
+Limits: only `xchg` (numbering) answers become constraints. If `solve` cannot
+reach MATCH the residual is a scheduling or interference decision; use
+`mwccdiag --oracle-search swap,move,ghost,interfere` and form the hypothesis
+by hand. Run it with one job at a time under `ulimit -v 4000000`.
+
+Read the constraints before sweeping. A constraint that wants a global load or
+a `base + offset` numbered LOW, although the source never names that value, is
+the mark of a common-subexpression temporary: the retail source computed the
+value a second time in code that is otherwise dead. First match found this
+way: fn_vComputeFinalFrameMatrixForInterAnim (see `insight search "mirror"`).

@@ -1,14 +1,14 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/LST2.h"
+#include "r3/GS.h"
+#include "r3/PS2GL.h"
 
 extern "C" int printf(const char*, ...);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void* PS2ASM_SearchBlocInChain(void* Chain, void* Bloc);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct J_New_InterpolPoint_ J_New_InterpolPoint_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -37,27 +37,20 @@ typedef struct tagGLlistdatas tagGLlistdatas;
 typedef struct SECT_tdstListOfDNMLights_ SECT_tdstListOfDNMLights_;
 typedef union HIE_tduLinkedObject_ HIE_tduLinkedObject_;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn LST2_tdstAnchorToCINE_tdxHandleToCineDyn;
 typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
-typedef struct LST2_tdstAnchorTotdxHandleToSubAnimOpt LST2_tdstAnchorTotdxHandleToSubAnimOpt;
 typedef struct DMM_tdstFreeBloc_ DMM_tdstFreeBloc_;
 typedef struct C_InstanceList C_InstanceList;
 typedef struct tdstSubAnim_ tdstSubAnim_;
 typedef struct tdstSubAnimInUse_ tdstSubAnimInUse_;
 typedef struct tdstEngineObject_ tdstEngineObject_;
 typedef struct C_SdlRef C_SdlRef;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn;
 typedef struct CINE_tdstCine_ CINE_tdstCine_;
 typedef struct tdstPLA_Hierarchy_ tdstPLA_Hierarchy_;
-typedef struct LST2_tdstAnchorTotdxHandleToStateOpt LST2_tdstAnchorTotdxHandleToStateOpt;
 typedef struct HIE_tdstModifierObject_ HIE_tdstModifierObject_;
 typedef struct tdstAnim3d_ tdstAnim3d_;
 typedef struct tag_stVU1Parameters tag_stVU1Parameters;
-typedef struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn;
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
-typedef struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt;
 typedef struct SECT_tdstListOfStaticLights_ SECT_tdstListOfStaticLights_;
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GEO_tdstColor_ GEO_tdstColor_;
@@ -70,27 +63,18 @@ typedef struct SECT_tdstListOfSOSectorsInCollisionInteraction_ SECT_tdstListOfSO
 typedef struct stInterpolatedPosition stInterpolatedPosition;
 typedef struct tdstAChannel_ tdstAChannel_;
 typedef struct tdstElement3d_ tdstElement3d_;
-typedef struct LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt;
 typedef struct tdstFamilyList_ tdstFamilyList_;
 typedef struct _SDC_Instance_ _SDC_Instance_;
 typedef struct tagListData tagListData;
 typedef struct MTH3D_tdstMatrix_ MTH3D_tdstMatrix_;
-typedef struct LST2_tdstAnchorTotdxHandleToFamilyListDyn LST2_tdstAnchorTotdxHandleToFamilyListDyn;
 typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
 typedef struct tdstEventInTable_ tdstEventInTable_;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
 typedef struct tdstPLA_DeformationLink_ tdstPLA_DeformationLink_;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt;
 typedef struct SECT_tdstListOfSOSectorsInGraphicInteraction_ SECT_tdstListOfSOSectorsInGraphicInteraction_;
 typedef struct tdstObjectsTablesList_ tdstObjectsTablesList_;
 typedef struct _sceDmaTag _sceDmaTag;
-typedef struct sceGifTag sceGifTag;
 typedef struct tagGLprimbuf tagGLprimbuf;
 typedef struct tdstObjectsTableElement_ tdstObjectsTableElement_;
-typedef struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn;
 typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
 typedef struct SECT_tdstListOfSOCharacters_ SECT_tdstListOfSOCharacters_;
 typedef struct tdstSDLCacheEntry_ tdstSDLCacheEntry_;
@@ -100,11 +84,6 @@ typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
 typedef struct tdst3dData_ tdst3dData_;
 typedef struct tdstLipsSynchValue_ tdstLipsSynchValue_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
-typedef struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt;
-typedef struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt;
 typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
 typedef struct tdstBrain_ tdstBrain_;
@@ -290,20 +269,9 @@ struct HIE_tdstSuperObject_ {
     unsigned char xTransition; /* +0x7e */
 };
 
-struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn {
-    CINE_tdstCine_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstCine_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct GEO_tdstParallelBox_ {
     MTH4D_tdstVector_ stMinPoint; /* +0x0 */
     MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToSubAnimOpt {
-    tdstSubAnim_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 struct DMM_tdstFreeBloc_ {
@@ -358,12 +326,6 @@ struct C_SdlRef {
     int m_vpDestinationPointer; /* +0xc */
 };
 
-struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn {
-    CINE_tdstCineActor_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstCineActor_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct CINE_tdstCine_ {
     LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn hActorList; /* +0x0 */
     CINE_tdstCine_* hNextBrotherDyn; /* +0xc */
@@ -377,11 +339,6 @@ struct CINE_tdstCine_ {
 struct tdstPLA_Hierarchy_ {
     unsigned int ulNbOfCouples; /* +0x0 */
     tdstCouple_* d_stCouples; /* +0x4 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToStateOpt {
-    tdstState_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 struct HIE_tdstModifierObject_ {
@@ -424,12 +381,6 @@ struct tag_stVU1Parameters {
     unsigned int ui_TandL_Entrance; /* +0x94 */
     unsigned int uiNurbsRowCount; /* +0x98 */
     unsigned int eClippingMode; /* +0x9c */
-};
-
-struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn {
-    CINE_tdstChannelLink_* hFirstElementDyn; /* +0x0 */
-    CINE_tdstChannelLink_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct CINE_tdstCineActor_ {
@@ -483,12 +434,6 @@ struct CINE_tdstCineActor_ {
     LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn* hFatherDyn; /* +0x188 */
 };
 
-struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn {
-    tdstSubAnimInUse_* hFirstElementDyn; /* +0x0 */
-    tdstSubAnimInUse_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct GLI_tdstTexture_ {
     int bIsAvailable; /* +0x0 */
     int lTextureQuality; /* +0x4 */
@@ -513,11 +458,6 @@ struct GLI_tdstTexture_ {
     unsigned char ucBilinearMode; /* +0x48 */
     unsigned char ucCylingMode; /* +0x49 */
     char a255_cFileName[128]; /* +0x4a */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt {
-    SECT_tdstListOfSOSectorsInCollisionInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 struct SECT_tdstListOfStaticLights_ {
@@ -655,11 +595,6 @@ struct tdstElement3d_ {
     unsigned char ucAnimLevel; /* +0x5 */
 };
 
-struct LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt {
-    tdstObjectsTablesList_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
 struct tdstFamilyList_ {
     tdstFamilyList_* hNextBrotherDyn; /* +0x0 */
     tdstFamilyList_* hPrevBrotherDyn; /* +0x4 */
@@ -714,12 +649,6 @@ struct MTH3D_tdstMatrix_ {
     MTH3D_tdstVector_ stCol_2; /* +0x18 */
 };
 
-struct LST2_tdstAnchorTotdxHandleToFamilyListDyn {
-    tdstFamilyList_* hFirstElementDyn; /* +0x0 */
-    tdstFamilyList_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
 struct GEO_tdstDoubledIndex_ {
     short a2_xIndex[2]; /* +0x0 */
 };
@@ -733,33 +662,11 @@ struct tdstEventInTable_ {
     unsigned int u32SemaphoreId; /* +0x8 */
 };
 
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
 struct tdstPLA_DeformationLink_ {
     unsigned short wChannel1; /* +0x0 */
     unsigned short wBorder1; /* +0x2 */
     unsigned short wChannel2; /* +0x4 */
     unsigned short wBorder2; /* +0x6 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt {
-    SECT_tdstListOfSOSectorsInGraphicInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
@@ -783,33 +690,6 @@ struct _sceDmaTag {
     unsigned int p[2]; /* +0x8 */
 };
 
-struct sceGifTag {
-    unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
-    unsigned long EOP : 1; /* bit 15, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long id : 14; /* bit 32, byte +0x0 */
-    unsigned long PRE : 1; /* bit 46, byte +0x0 */
-    unsigned long PRIM : 11; /* bit 47, byte +0x0 */
-    unsigned long FLG : 2; /* bit 58, byte +0x0 */
-    unsigned long NREG : 4; /* bit 60, byte +0x0 */
-    unsigned long REGS0 : 4; /* bit 0, byte +0x8 */
-    unsigned long REGS1 : 4; /* bit 4, byte +0x8 */
-    unsigned long REGS2 : 4; /* bit 8, byte +0x8 */
-    unsigned long REGS3 : 4; /* bit 12, byte +0x8 */
-    unsigned long REGS4 : 4; /* bit 16, byte +0x8 */
-    unsigned long REGS5 : 4; /* bit 20, byte +0x8 */
-    unsigned long REGS6 : 4; /* bit 24, byte +0x8 */
-    unsigned long REGS7 : 4; /* bit 28, byte +0x8 */
-    unsigned long REGS8 : 4; /* bit 32, byte +0x8 */
-    unsigned long REGS9 : 4; /* bit 36, byte +0x8 */
-    unsigned long REGS10 : 4; /* bit 40, byte +0x8 */
-    unsigned long REGS11 : 4; /* bit 44, byte +0x8 */
-    unsigned long REGS12 : 4; /* bit 48, byte +0x8 */
-    unsigned long REGS13 : 4; /* bit 52, byte +0x8 */
-    unsigned long REGS14 : 4; /* bit 56, byte +0x8 */
-    unsigned long REGS15 : 4; /* bit 60, byte +0x8 */
-};
-
 struct tagGLprimbuf {
     tagGLprimbuf* pNext; /* +0x0 */
     unsigned int nCount; /* +0x4 */
@@ -831,18 +711,6 @@ struct tdstObjectsTableElement_ {
     unsigned char ucPhoneme; /* +0xe */
     unsigned char ucIntensity; /* +0xf */
     unsigned char ucExpression; /* +0x10 */
-};
-
-struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn {
-    tdstMorphChannelList_* hFirstElementDyn; /* +0x0 */
-    tdstMorphChannelList_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
-    SECT_tdstListOfSOCharacters_* hFirstElementDyn; /* +0x0 */
-    SECT_tdstListOfSOCharacters_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
 };
 
 struct GLI_tdstAnimatedTextureNode_ {
@@ -967,32 +835,6 @@ struct IPO_tdstInstanciatedPhysicalObject_ {
     HIE_tdstSuperObject_* hPortalCamera; /* +0xc */
     unsigned int ulLastTransitionID; /* +0x10 */
     float fLastRatioUsed; /* +0x14 */
-};
-
-struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt {
-    SCT_tdstListOfSoundEvent_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt {
-    SECT_tdstListOfStaticLights_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn {
-    SECT_tdstListOfDNMLights_* hFirstElementDyn; /* +0x0 */
-    SECT_tdstListOfDNMLights_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt {
-    SECT_tdstListOfSOSectorsInActivityInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt {
-    SECT_tdstListOfSOSectorsInSoundInteraction_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
 };
 
 union _SND_tduRefEvt {
@@ -1182,51 +1024,6 @@ DMMBloc* PS2GL_pMemoryBloc;
 int PS2GL_SDL_DataBuffer;
 C_SdlCache* GLI_g_SdlCache;
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 75–131 */
-/* addr: 0x002cfd30  size: 232 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 80
- *   +0x0004 -> line 75
- *   +0x0008 -> line 80
- *   +0x000c -> line 81
- *   +0x0024 -> line 80
- *   +0x0028 -> line 82
- *   +0x002c -> line 86
- *   +0x0030 -> line 81
- *   +0x0034 -> line 86
- *   +0x0038 -> line 80
- *   +0x003c -> line 86
- *   +0x0040 -> line 80
- *   +0x004c -> line 82
- *   +0x0054 -> line 81
- *   +0x005c -> line 86
- *   +0x0064 -> line 82
- *   +0x0068 -> line 81
- *   +0x006c -> line 82
- *   +0x0070 -> line 81
- *   +0x0088 -> line 86
- *   +0x0098 -> line 88
- *   +0x009c -> line 89
- *   +0x00a0 -> line 90
- *   +0x00a4 -> line 91
- *   +0x00a8 -> line 92
- *   +0x00ac -> line 93
- *   +0x00b0 -> line 94
- *   +0x00b4 -> line 95
- *   +0x00b8 -> line 97
- *   +0x00bc -> line 98
- *   +0x00c0 -> line 99
- *   +0x00c4 -> line 101
- *   +0x00c8 -> line 103
- *   +0x00cc -> line 104
- *   +0x00d0 -> line 106
- *   +0x00d4 -> line 108
- *   +0x00d8 -> line 110
- *   +0x00dc -> line 111
- *   +0x00e0 -> line 131
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 struct J_New_InterpolPoint_ {
     float Pos[4]; /* +0x0 */
     float Color[4]; /* +0x10 */
@@ -1246,333 +1043,24 @@ extern "C" void PS2GL_free(void* p);
 extern "C" void* PS2GL_malloc(unsigned int size);
 extern "C" void PS2GL_vInitMemoryBloc(void);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1351–1351 */
-/* addr: 0x002cfe20  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1351
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1343–1344 */
-/* addr: 0x002cfe30  size: 12 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1343
- *   +0x0004 -> line 1344
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1329–1337 */
-/* addr: 0x002cfe40  size: 160 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1329
- *   +0x0014 -> line 1335
- *   +0x0068 -> line 1336
- *   +0x006c -> line 1337
- *   +0x007c -> line 1336
- *   +0x0080 -> line 1337
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1295–1325 */
-/* addr: 0x002cfee0  size: 132 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1295
- *   +0x001c -> line 1308
- *   +0x0038 -> line 1309
- *   +0x0050 -> line 1312
- *   +0x0058 -> line 1315
- *   +0x006c -> line 1325
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1264–1292 */
-/* addr: 0x002cff70  size: 244 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1264
- *   +0x0004 -> line 1268
- *   +0x000c -> line 1270
- *   +0x0048 -> line 1288
- *   +0x00e8 -> line 1292
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1229–1260 */
-/* addr: 0x002d0070  size: 108 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1229
- *   +0x0018 -> line 1237
- *   +0x002c -> line 1238
- *   +0x0034 -> line 1241
- *   +0x0040 -> line 1243
- *   +0x0050 -> line 1256
- *   +0x0054 -> line 1260
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1217–1226 */
-/* addr: 0x002d00e0  size: 76 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1217
- *   +0x0008 -> line 1220
- *   +0x0028 -> line 1222
- *   +0x0040 -> line 1226
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1145–1197 */
-/* addr: 0x002d0130  size: 484 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1145
- *   +0x0028 -> line 1150
- *   +0x0030 -> line 1152
- *   +0x0034 -> line 1153
- *   +0x0044 -> line 1163
- *   +0x0048 -> line 1161
- *   +0x004c -> line 1163
- *   +0x00a0 -> line 1166
- *   +0x00a4 -> line 1167
- *   +0x00b0 -> line 1174
- *   +0x00c0 -> line 1176
- *   +0x00cc -> line 1179
- *   +0x00d8 -> line 1180
- *   +0x00e0 -> line 1184
- *   +0x00f0 -> line 1186
- *   +0x00f8 -> line 1188
- *   +0x00fc -> line 1189
- *   +0x0108 -> line 1192
- *   +0x0114 -> line 1193
- *   +0x01b8 -> line 1194
- *   +0x01bc -> line 1196
- *   +0x01c0 -> line 1197
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 1018–1082 */
-/* addr: 0x002d0320  size: 280 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 1018
- *   +0x0010 -> line 1025
- *   +0x0018 -> line 1033
- *   +0x001c -> line 1035
- *   +0x0020 -> line 1037
- *   +0x0024 -> line 1033
- *   +0x0034 -> line 1037
- *   +0x0088 -> line 1041
- *   +0x0094 -> line 1042
- *   +0x009c -> line 1045
- *   +0x00ac -> line 1058
- *   +0x00c0 -> line 1064
- *   +0x00cc -> line 1067
- *   +0x00d0 -> line 1076
- *   +0x00d4 -> line 1067
- *   +0x00d8 -> line 1076
- *   +0x00e0 -> line 1077
- *   +0x00e4 -> line 1076
- *   +0x00ec -> line 1077
- *   +0x00f4 -> line 1081
- *   +0x0104 -> line 1082
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 839–965 */
-/* addr: 0x002d0440  size: 496 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 839
- *   +0x0004 -> line 863
- *   +0x0008 -> line 839
- *   +0x000c -> line 863
- *   +0x0010 -> line 839
- *   +0x0014 -> line 864
- *   +0x0018 -> line 839
- *   +0x001c -> line 864
- *   +0x0020 -> line 839
- *   +0x002c -> line 875
- *   +0x0030 -> line 839
- *   +0x0034 -> line 864
- *   +0x0038 -> line 839
- *   +0x003c -> line 868
- *   +0x0040 -> line 869
- *   +0x0044 -> line 865
- *   +0x0048 -> line 875
- *   +0x0050 -> line 877
- *   +0x0060 -> line 887
- *   +0x0064 -> line 893
- *   +0x0068 -> line 889
- *   +0x0070 -> line 893
- *   +0x0080 -> line 896
- *   +0x0084 -> line 898
- *   +0x0090 -> line 907
- *   +0x0098 -> line 910
- *   +0x00a0 -> line 916
- *   +0x00b0 -> line 919
- *   +0x00c0 -> line 928
- *   +0x00c4 -> line 927
- *   +0x00c8 -> line 928
- *   +0x00d0 -> line 930
- *   +0x00dc -> line 933
- *   +0x0180 -> line 935
- *   +0x0184 -> line 936
- *   +0x018c -> line 940
- *   +0x0194 -> line 950
- *   +0x0198 -> line 964
- *   +0x019c -> line 950
- *   +0x01b0 -> line 953
- *   +0x01bc -> line 955
- *   +0x01cc -> line 965
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 628–796 */
-/* addr: 0x002d0630  size: 1284 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 628
- *   +0x0018 -> line 633
- *   +0x0024 -> line 635
- *   +0x0028 -> line 636
- *   +0x002c -> line 637
- *   +0x0030 -> line 638
- *   +0x0034 -> line 640
- *   +0x0070 -> line 642
- *   +0x0078 -> line 645
- *   +0x007c -> line 647
- *   +0x0088 -> line 649
- *   +0x008c -> line 650
- *   +0x0090 -> line 651
- *   +0x0098 -> line 652
- *   +0x009c -> line 655
- *   +0x00a8 -> line 657
- *   +0x0104 -> line 658
- *   +0x0114 -> line 660
- *   +0x0118 -> line 662
- *   +0x011c -> line 663
- *   +0x012c -> line 664
- *   +0x0134 -> line 665
- *   +0x0140 -> line 667
- *   +0x0144 -> line 677
- *   +0x0180 -> line 679
- *   +0x0188 -> line 684
- *   +0x01d0 -> line 685
- *   +0x01d8 -> line 701
- *   +0x01e4 -> line 713
- *   +0x01ec -> line 715
- *   +0x01f0 -> line 716
- *   +0x01f4 -> line 717
- *   +0x01f8 -> line 718
- *   +0x01fc -> line 719
- *   +0x020c -> line 720
- *   +0x0214 -> line 722
- *   +0x0218 -> line 723
- *   +0x0224 -> line 725
- *   +0x022c -> line 729
- *   +0x0230 -> line 731
- *   +0x0234 -> line 732
- *   +0x0238 -> line 733
- *   +0x023c -> line 736
- *   +0x0278 -> line 739
- *   +0x0288 -> line 741
- *   +0x0294 -> line 742
- *   +0x0298 -> line 745
- *   +0x02f4 -> line 746
- *   +0x0330 -> line 753
- *   +0x0338 -> line 758
- *   +0x0374 -> line 762
- *   +0x037c -> line 764
- *   +0x03d8 -> line 765
- *   +0x03e8 -> line 766
- *   +0x03f0 -> line 767
- *   +0x03fc -> line 769
- *   +0x0400 -> line 774
- *   +0x0410 -> line 778
- *   +0x0420 -> line 780
- *   +0x042c -> line 781
- *   +0x0434 -> line 782
- *   +0x0440 -> line 784
- *   +0x0444 -> line 787
- *   +0x0454 -> line 789
- *   +0x04b0 -> line 790
- *   +0x04ec -> line 796
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 554–577 */
-/* addr: 0x002d0b40  size: 96 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 554
- *   +0x0008 -> line 557
- *   +0x000c -> line 560
- *   +0x0010 -> line 557
- *   +0x0018 -> line 560
- *   +0x002c -> line 562
- *   +0x0038 -> line 566
- *   +0x0044 -> line 567
- *   +0x004c -> line 570
- *   +0x0054 -> line 574
- *   +0x0058 -> line 577
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 499–526 */
-/* addr: 0x002d0ba0  size: 260 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 499
- *   +0x0058 -> line 501
- *   +0x0064 -> line 505
- *   +0x006c -> line 506
- *   +0x0078 -> line 508
- *   +0x007c -> line 509
- *   +0x00b4 -> line 511
- *   +0x00bc -> line 516
- *   +0x00c4 -> line 519
- *   +0x00d0 -> line 520
- *   +0x00d8 -> line 521
- *   +0x00e4 -> line 522
- *   +0x00ec -> line 524
- *   +0x00fc -> line 526
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\DMM.CPP lines 237–278 */
-/* addr: 0x002d0cb0  size: 264 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 237
- *   +0x000c -> line 248
- *   +0x0014 -> line 250
- *   +0x0030 -> line 251
- *   +0x003c -> line 252
- *   +0x0044 -> line 253
- *   +0x004c -> line 254
- *   +0x0050 -> line 256
- *   +0x0054 -> line 258
- *   +0x0060 -> line 260
- *   +0x0074 -> line 261
- *   +0x0084 -> line 263
- *   +0x0098 -> line 271
- *   +0x00a8 -> line 273
- *   +0x00b0 -> line 271
- *   +0x00bc -> line 273
- *   +0x00c4 -> line 275
- *   +0x00c8 -> line 276
- *   +0x00cc -> line 275
- *   +0x00d8 -> line 276
- *   +0x00e8 -> line 277
- *   +0x00ec -> line 278
- *   +0x00f0 -> line 277
- *   +0x00f8 -> line 278
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 extern "C" void* malloc(unsigned int size);
+
+extern "C" asm void* PS2ASM_SearchBlocInChain(void* Chain, void* Bloc)
+{
+    b L_ChainTest
+    nop
+    lw $a0, 8($a0)
+L_ChainTest:
+    beqz $a0, L_ChainEnd
+    sltu $at, $a0, $a1
+    beqz $at, L_ChainEnd
+    nop
+    b L_ChainTest
+    lw $a0, 8($a0)
+L_ChainEnd:
+    nop
+    jr $ra; or $v0, $a0, $zero
+}
 
 DMMBloc::DMMBloc(unsigned int MemoryBlocSize, unsigned int Alignment)
 {
@@ -2047,7 +1535,6 @@ void SetAllocMode(int mode)
 
 void CheckAllocMode(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void J_New_GetParticleSpriteFromInterpolatedPoints(float (*pParticles)[4], J_New_InterpolPoint_* p1, J_New_InterpolPoint_* p2, float V)

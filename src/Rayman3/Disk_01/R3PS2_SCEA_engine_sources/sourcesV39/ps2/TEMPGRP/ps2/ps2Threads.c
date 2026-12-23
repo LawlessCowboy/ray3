@@ -1,19 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\ps2\ps2Threads.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/Version.h"
+#include "r3/CINE.h"
+#include "r3/SAI.h"
+#include "r3/SECT.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct _stCriticalSection _stCriticalSection;
 typedef struct ThreadParam ThreadParam;
-typedef struct SemaParam SemaParam;
-
-struct _stCriticalSection {
-    int Sid; /* +0x0 */
-    int OwnerThreadId; /* +0x4 */
-    int ReentrancyCount; /* +0x8 */
-};
 
 struct ThreadParam {
     int status; /* +0x0 */
@@ -30,24 +23,15 @@ struct ThreadParam {
     int wakeupCount; /* +0x2c */
 };
 
-struct SemaParam {
-    int currentCount; /* +0x0 */
-    int maxCount; /* +0x4 */
-    int initCount; /* +0x8 */
-    int numWaitThreads; /* +0xc */
-    unsigned int attr; /* +0x10 */
-    unsigned int option; /* +0x14 */
-};
-
 int g_iThreadDebugOutput;
-int MTid;
-int ETid;
-int LTid;
-int TOnSid;
-int TOffSid;
-int DisplaySid;
-int LoadSuspendSid;
-int ContextSaveSid;
+int MTid = -1;
+int ETid = -1;
+int LTid = -1;
+int TOnSid = -1;
+int TOffSid = -1;
+int DisplaySid = -1;
+int LoadSuspendSid = -1;
+int ContextSaveSid = -1;
 _stCriticalSection stGL_CS;
 unsigned char LTStack[131072];
 unsigned char ETStack[131072];
@@ -316,6 +300,57 @@ void PS2_fn_vFlipThreadsPriority(void)
     printf("CTP(%d, %d\n", bt_id, bt_priority);
     ChangeThreadPriority(bt_id, bt_priority);
 }
+
+#if R3_VERSION >= R3_USA
+/* Console language (system configuration) */
+#define SCE_JAPANESE_LANGUAGE   0
+#define SCE_ENGLISH_LANGUAGE    1
+#define SCE_FRENCH_LANGUAGE     2
+#define SCE_SPANISH_LANGUAGE    3
+#define SCE_GERMAN_LANGUAGE     4
+#define SCE_ITALIAN_LANGUAGE    5
+#define SCE_DUTCH_LANGUAGE      6
+#define SCE_PORTUGUESE_LANGUAGE 7
+extern int sceScfGetLanguage(void);
+
+/* USA/European releases only: the language the flag screen starts on. */
+int PS2_fn_lGetConsoleLanguageFlag(void)
+{
+    int lLanguage;
+
+    switch (sceScfGetLanguage())
+    {
+    case SCE_ENGLISH_LANGUAGE:
+        lLanguage = 0;
+        break;
+    case SCE_FRENCH_LANGUAGE:
+        lLanguage = 1;
+        break;
+    case SCE_GERMAN_LANGUAGE:
+        lLanguage = 2;
+        break;
+    case SCE_ITALIAN_LANGUAGE:
+        lLanguage = 3;
+        break;
+    case SCE_SPANISH_LANGUAGE:
+        lLanguage = 4;
+        break;
+    case SCE_DUTCH_LANGUAGE:
+        lLanguage = 0;
+        break;
+    case SCE_JAPANESE_LANGUAGE:
+        lLanguage = 0;
+        break;
+    case SCE_PORTUGUESE_LANGUAGE:
+        lLanguage = 0;
+        break;
+    default:
+        lLanguage = 0;
+        break;
+    }
+    return lLanguage;
+}
+#endif
 
 int PS2_fn_lInit(void)
 {

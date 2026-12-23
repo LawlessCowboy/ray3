@@ -1,11 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\snd3d.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 extern "C" int strcmp(const char*, const char*);
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CLinkCallbackResObj CLinkCallbackResObj;
 typedef struct CVarAccess CVarAccess;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -15,7 +14,6 @@ typedef struct _RollOffParam _RollOffParam;
 typedef struct CResObjParams CResObjParams;
 typedef struct CExtraEventActor CExtraEventActor;
 typedef struct CLinkActor CLinkActor;
-typedef struct V3Ds V3Ds;
 typedef struct smap smap;
 typedef struct CProgramHdr CProgramHdr;
 typedef struct CResType CResType;
@@ -25,7 +23,6 @@ typedef struct C3DDirection C3DDirection;
 typedef struct C3DParam C3DParam;
 typedef struct CPitchActorModifier CPitchActorModifier;
 typedef struct CRolloffParam CRolloffParam;
-typedef struct C2DParams C2DParams;
 typedef struct sstring sstring;
 typedef struct CResObjState CResObjState;
 typedef struct CCritSect CCritSect;
@@ -89,16 +86,6 @@ struct CSoundSemaphoreCont {
     CSoundSemaphore* mfn_poAddSoundSemaphore(int, int);
     CSoundSemaphore* mfn_poFindSoundSemaphore(int);
 };
-
-typedef enum tdeEventType {
-    EPLAYEVENT = 0,
-    ESTOPEVENT = 1,
-    EPITCHEVENT = 2,
-    EVOLUMEEVENT = 3,
-    EEXTRAEVENT = 4,
-    ESTOPALLEVENT = 5,
-    ESTOPANDGO = 6,
-} tdeEventType;
 
 struct less {
     /* C++ base binary_function at +0x0. */
@@ -169,12 +156,6 @@ struct CLinkActor {
     CLinkActor* m_poPrevious; /* +0x78 */
     CExtraEventActor* mfn_poGetExtraEventActorInstance(int, const usnd::CEventResData*);
     CExtraEventActor* mfn_poAddExtraEventActorInstance(int, const usnd::CEventResData*);
-};
-
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
 };
 
 struct smap {
@@ -338,13 +319,6 @@ struct CRolloffParam {
     float m_fStabilisationDistance; /* +0x0 */
     float m_fSaturationDistance; /* +0x4 */
     float m_fStabilisationVolume; /* +0x8 */
-};
-
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
 };
 
 struct sstring {
@@ -598,16 +572,16 @@ struct _SND_tdstBlockEvent {
     CIdObjPtr m_oResId; /* +0x2c */
 };
 
-_SND_tduRefEvt g_oLastTheme;
-_SND_tduRefEvt g_oLastSavedTheme;
-int g_lSoundObjectTypeMusic;
-int g_lSoundVolumeLineVoices;
-int g_lSoundVolumeLineSound;
-int g_lSoundVolumeLineMusic;
-int g_lSoundVolumeLineAmbiance;
-int g_lSoundVolumeLineMenu;
+_SND_tduRefEvt g_oLastTheme = { 0 };
+_SND_tduRefEvt g_oLastSavedTheme = { 0 };
+extern int g_lSoundObjectTypeMusic;
+extern int g_lSoundVolumeLineVoices;
+extern int g_lSoundVolumeLineSound;
+extern int g_lSoundVolumeLineMusic;
+extern int g_lSoundVolumeLineAmbiance;
+extern int g_lSoundVolumeLineMenu;
 unsigned int gs_uiCritSect;
-int g_bInStereo;
+int g_bInStereo = 1;
 static int g_bUseNearestMicro;
 
 char g_szMarker[2];
@@ -1001,7 +975,6 @@ extern "C" int SND_fn_bIsSoundPlaying(_SND_tduRefEvt u_RefEvt)
 
 void SND_fn_vChangeVolumeSound(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 int SND_fn_s32GetLastMarker(void)
@@ -1054,7 +1027,6 @@ void SND_fn_vSynchroSound(void)
 
 void SND_fn_vSetDopplerFactorSound(void)
 {
-    /* TODO: decompile from asm/... */
 }
 
 void SND_fn_vSetStereoSound(int b_Stereo)

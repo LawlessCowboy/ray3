@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIBase\DsgMem.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -17,45 +15,19 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
-typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
-typedef struct WP_tdstWayPoint_ WP_tdstWayPoint_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstCollSet_ tdstCollSet_;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct tdstLipsSynchroTable_ tdstLipsSynchroTable_;
-typedef struct tdstMSLight_ tdstMSLight_;
-typedef struct tdstMSWay_ tdstMSWay_;
-typedef struct tdstMicro_ tdstMicro_;
-typedef struct tdstObjectsTablesList_ tdstObjectsTablesList_;
 typedef struct tdstParticleGenerator_ tdstParticleGenerator_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-typedef struct tdstSectInfo_ tdstSectInfo_;
 typedef union anon_0 anon_0;
 typedef struct tdstGetSetParam_ tdstGetSetParam_;
-typedef struct tdstList_ tdstList_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 typedef struct tdstArray_ tdstArray_;
 typedef union anon_1 anon_1;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
-
-typedef enum tdeSOL_ObjType_ {
-    eSOL_Error = 0,
-    eSOL_SPO = 1,
-    eSOL_Character = 2,
-    eSOL_Waypoint = 3,
-} tdeSOL_ObjType_;
-
-typedef enum tdeSOL_ObjPersistence_ {
-    eSOL_UnknownPersistence = 0,
-    eSOL_Persistent = 1,
-    eSOL_NonPersistent = 2,
-} tdeSOL_ObjPersistence_;
 
 union anon_0 {
     tduGetSetParam_ uParam; /* +0x0 */
@@ -64,12 +36,6 @@ union anon_0 {
 struct tdstGetSetParam_ {
     anon_0 uDummy; /* +0x0 */
     tdeVariableType_ eType; /* +0xc */
-};
-
-struct tdstList_ {
-    unsigned char ucNbElt; /* +0x0 */
-    unsigned char ucMaxSize; /* +0x1 */
-    HIE_tdstSuperObject_** p_hTabElt; /* +0x4 */
 };
 
 struct tdstSuperObjectLinks_ {
@@ -173,10 +139,55 @@ unsigned char (*fn_p_fn_pGetDsgVarGetFunctionPtr(tdeDsgVarTypeId_ eDsgVarTypeId)
 
 unsigned char (*fn_p_fn_pGetDsgVarGetFunctionPtr(tdeDsgVarTypeId_ eDsgVarTypeId))(void*, unsigned char, tdstGetSetParam_*);
 
+unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt)
+{
+    switch (eDsgVarTypeId) {
+    case eDsgVarType_Caps: return 4;
+    case eDsgVarType_Graph: return 4;
+    case eDsgVarType_Boolean: return 1;
+    case eDsgVarType__128To127: return 1;
+    case eDsgVarType_0To255: return 1;
+    case eDsgVarType__32768To32767: return 2;
+    case eDsgVarType_0To65535: return 2;
+    case eDsgVarType_Integer: return 4;
+    case eDsgVarType_PositiveInteger: return 4;
+    case eDsgVarType_Float: return 4;
+    case eDsgVarType_WayPoint: return 4;
+    case eDsgVarType_Perso: return 4;
+    case eDsgVarType_Input: return 4;
+    case eDsgVarType_SoundEvent: return 4;
+    case eDsgVarType_Light: return 4;
+    case eDsgVarType_SuperObject: return 4;
+    case eDsgVarType_SOLinks: return 4;
+    case eDsgVarType_Text: return 4;
+    case eDsgVarType_List: return 8;
+    case eDsgVarType_Vector: return 12;
+    case eDsgVarType_Action: return 4;
+    case eDsgVarType_Comport: return 4;
+    case eDsgVarType_GameMaterial: return 4;
+    case eDsgVarType_VisualMaterial: return 4;
+    case eDsgVarType_VectorArray:
+        return (unsigned int)ucNbElt * 12 + 8;
+    case eDsgVarType_IntegerArray:
+    case eDsgVarType_FloatArray:
+    case eDsgVarType_PersoArray:
+    case eDsgVarType_WayPointArray:
+    case eDsgVarType_GraphArray:
+    case eDsgVarType_TextArray:
+    case eDsgVarType_SuperObjectArray:
+    case eDsgVarType_SOLinksArray:
+    case eDsgVarType_SoundEventArray:
+    case eDsgVarType_VisualMatArray:
+        return ((unsigned int)ucNbElt - 1) * 4 + 12;
+    default:
+        return 0;
+    }
+}
+
 unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, void* param0, tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = *(float*)pMyVarAddr;
-    *((tdeVariableType_*)((char*)p_stGetSetParam + 12)) = E_vt_Float;
+    p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
@@ -366,7 +377,7 @@ unsigned char fn_ucGetDsgVarGameMaterial(void* pMyVarAddr, void* param0, tdstGet
     GMT_tdstGameMaterial_* hGameMaterial;
     hGameMaterial = *(GMT_tdstGameMaterial_**)pMyVarAddr;
     *(GMT_tdstGameMaterial_**)p_stGetSetParam = hGameMaterial;
-    *((tdeVariableType_*)((char*)p_stGetSetParam + 12)) = E_vt_GameMaterial;
+    p_stGetSetParam->eType = E_vt_GameMaterial;
     return GMT_fn_b_ulIsValid(hGameMaterial) != 0;
 }
 
@@ -618,8 +629,4 @@ unsigned char fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex, AI_tdstM
     unsigned char (*p_fn_ucSetDsgVar)(void*, unsigned char, tdstGetSetParam_*);
     p_fn_ucSetDsgVar = fn_p_fn_pGetDsgVarSetFunctionPtr(DSG_VAR_INFO_FIELD(p_stPerso, ucId, eDsgVarTypeId, tdeDsgVarTypeId_));
     return p_fn_ucSetDsgVar((void*)(p_stPerso->p_stDsgMem->p_cDsgMemBuffer + DSG_VAR_INFO_FIELD(p_stPerso, ucId, ulOffsetInDsgMem, unsigned int)), ucIndex, p_stGetSetParam);
-}
-
-void fn_vTestUnusedComport(void)
-{
 }

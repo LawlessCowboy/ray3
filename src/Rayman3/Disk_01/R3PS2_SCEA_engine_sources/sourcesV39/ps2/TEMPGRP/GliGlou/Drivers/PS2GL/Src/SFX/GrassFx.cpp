@@ -1,194 +1,27 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp */
-/* Language: C++ */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
+#include "r3/GLIMat.h"
+#include "r3/GS.h"
+#include "r3/PS2GL.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct aggregate aggregate;
-typedef struct sceGsBitbltbuf sceGsBitbltbuf;
-typedef union unFunction unFunction;
-typedef struct tagGLlistnode tagGLlistnode;
-typedef struct tagGLlistcalls tagGLlistcalls;
-typedef struct tag_GLtexture_set tag_GLtexture_set;
-typedef struct sceGifTag sceGifTag;
-typedef struct sceGsTrxpos sceGsTrxpos;
-typedef struct sceGsTrxreg sceGsTrxreg;
-typedef struct sceGsTrxdir sceGsTrxdir;
 typedef struct tagGsLoadImage tagGsLoadImage;
-typedef struct sceGsTexflush sceGsTexflush;
-typedef struct sceGsTex0 sceGsTex0;
-typedef struct sceGsTex1 sceGsTex1;
-typedef struct sceGsMiptbp1 sceGsMiptbp1;
-typedef struct sceGsMiptbp2 sceGsMiptbp2;
-typedef struct sceGsClamp sceGsClamp;
 typedef struct tagGsSetTex tagGsSetTex;
-typedef struct tagGLtexname tagGLtexname;
-typedef struct tagGLtexblock tagGLtexblock;
-typedef struct tagGLtexindex tagGLtexindex;
-typedef struct tag_GLlight tag_GLlight;
-typedef struct tag_GLmaterial tag_GLmaterial;
-typedef struct tagListNodeSingle tagListNodeSingle;
-typedef struct tagGLlistpool tagGLlistpool;
-typedef struct tagGLArrayInfo tagGLArrayInfo;
 typedef struct tagGLcontext tagGLcontext;
-typedef struct sceGsSignal sceGsSignal;
 typedef struct tagListData tagListData;
-typedef struct tagstVIFCode tagstVIFCode;
-typedef struct GLI_tdstUVTransformation GLI_tdstUVTransformation;
-typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
-typedef struct sceGsFog sceGsFog;
-typedef struct tag_GLtexture tag_GLtexture;
-typedef struct sceGsXyz sceGsXyz;
-typedef struct _sceDmaTag _sceDmaTag;
 typedef struct tagGLprimbuf tagGLprimbuf;
-typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
-typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
-typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
-typedef struct sceGsSt sceGsSt;
-typedef struct GLI_tdstMultiTextureMaterial GLI_tdstMultiTextureMaterial;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
-typedef union QWORD QWORD;
-typedef struct tagGLlistdatas tagGLlistdatas;
 typedef struct C_GrassFx C_GrassFx;
-typedef struct sceGsFogcol sceGsFogcol;
-typedef struct sceGsPrmodecont sceGsPrmodecont;
-typedef struct GEO_tdstTripledIndex_ GEO_tdstTripledIndex_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
-typedef struct sceGsXyzf sceGsXyzf;
 typedef struct sceGsTest sceGsTest;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct sceGsTex2 sceGsTex2;
 typedef struct SDC_VertexArrays_ SDC_VertexArrays_;
 typedef struct tdstBaseFxListElement_ tdstBaseFxListElement_;
 typedef struct C_BaseFx C_BaseFx;
-typedef struct sceGsRgbaq sceGsRgbaq;
-typedef struct tag_GLtexture_image tag_GLtexture_image;
-typedef struct sceGsFrame sceGsFrame;
-typedef struct stParamBegin stParamBegin;
-typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
-typedef struct sceGsZbuf sceGsZbuf;
-typedef struct sceGsPabe sceGsPabe;
-typedef struct tagListNode tagListNode;
 typedef struct C_FxList C_FxList;
-typedef struct sceGsTexa sceGsTexa;
-typedef struct sceGsScanmsk sceGsScanmsk;
-typedef struct tagsceGsReg tagsceGsReg;
 typedef struct sceGsPrim sceGsPrim;
-typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
-typedef struct sceGsColclamp sceGsColclamp;
-typedef struct sceGsDthe sceGsDthe;
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
-typedef struct sceGsUv sceGsUv;
-typedef struct sceGsXyoffset sceGsXyoffset;
 typedef struct sceGsPrmode sceGsPrmode;
-typedef struct sceGsTexclut sceGsTexclut;
-typedef struct sceGsScissor sceGsScissor;
-typedef struct sceGsAlpha sceGsAlpha;
-typedef struct sceGsDimx sceGsDimx;
-typedef struct sceGsFba sceGsFba;
-typedef struct sceGsLabel sceGsLabel;
 typedef struct tagGScontext tagGScontext;
-
-struct sceGsBitbltbuf {
-    unsigned long SBP : 14; /* bit 0, byte +0x0 */
-    unsigned long pad14 : 2; /* bit 14, byte +0x0 */
-    unsigned long SBW : 6; /* bit 16, byte +0x0 */
-    unsigned long pad22 : 2; /* bit 22, byte +0x0 */
-    unsigned long SPSM : 6; /* bit 24, byte +0x0 */
-    unsigned long pad30 : 2; /* bit 30, byte +0x0 */
-    unsigned long DBP : 14; /* bit 32, byte +0x0 */
-    unsigned long pad46 : 2; /* bit 46, byte +0x0 */
-    unsigned long DBW : 6; /* bit 48, byte +0x0 */
-    unsigned long pad54 : 2; /* bit 54, byte +0x0 */
-    unsigned long DPSM : 6; /* bit 56, byte +0x0 */
-    unsigned long pad62 : 2; /* bit 62, byte +0x0 */
-};
-
-union unFunction {
-    void (*pfnPlayVoid)(void); /* +0x0 */
-    void (*pfnPlayParam)(void*); /* +0x0 */
-};
-
-struct tagGLlistnode {
-    unFunction pfns; /* +0x0 */
-    int cbParamCount; /* +0x4 */
-    unsigned char aParams[4]; /* +0x8 */
-};
-
-struct tagGLlistcalls {
-    tagGLlistcalls* pNext; /* +0x0 */
-    unsigned int cbCalls; /* +0x4 */
-    tagGLlistnode aNodes[1]; /* +0x8 */
-};
-
-struct tag_GLtexture_set {
-    float vTexEnvColor[4]; /* +0x0 */
-    unsigned int eTexEnvMode; /* +0x10 */
-    unsigned int nTexGenBits; /* +0x14 */
-    unsigned short nTexGenModeS; /* +0x18 */
-    unsigned short nTexGenModeT; /* +0x1a */
-    unsigned short nTexGenModeR; /* +0x1c */
-    unsigned short nTexGenModeQ; /* +0x1e */
-    float vTexGenCoeffS[4]; /* +0x20 */
-    float vTexGenCoeffT[4]; /* +0x30 */
-    float vTexGenCoeffR[4]; /* +0x40 */
-    float vTexGenCoeffQ[4]; /* +0x50 */
-};
-
-struct sceGifTag {
-    unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
-    unsigned long EOP : 1; /* bit 15, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long id : 14; /* bit 32, byte +0x0 */
-    unsigned long PRE : 1; /* bit 46, byte +0x0 */
-    unsigned long PRIM : 11; /* bit 47, byte +0x0 */
-    unsigned long FLG : 2; /* bit 58, byte +0x0 */
-    unsigned long NREG : 4; /* bit 60, byte +0x0 */
-    unsigned long REGS0 : 4; /* bit 0, byte +0x8 */
-    unsigned long REGS1 : 4; /* bit 4, byte +0x8 */
-    unsigned long REGS2 : 4; /* bit 8, byte +0x8 */
-    unsigned long REGS3 : 4; /* bit 12, byte +0x8 */
-    unsigned long REGS4 : 4; /* bit 16, byte +0x8 */
-    unsigned long REGS5 : 4; /* bit 20, byte +0x8 */
-    unsigned long REGS6 : 4; /* bit 24, byte +0x8 */
-    unsigned long REGS7 : 4; /* bit 28, byte +0x8 */
-    unsigned long REGS8 : 4; /* bit 32, byte +0x8 */
-    unsigned long REGS9 : 4; /* bit 36, byte +0x8 */
-    unsigned long REGS10 : 4; /* bit 40, byte +0x8 */
-    unsigned long REGS11 : 4; /* bit 44, byte +0x8 */
-    unsigned long REGS12 : 4; /* bit 48, byte +0x8 */
-    unsigned long REGS13 : 4; /* bit 52, byte +0x8 */
-    unsigned long REGS14 : 4; /* bit 56, byte +0x8 */
-    unsigned long REGS15 : 4; /* bit 60, byte +0x8 */
-};
-
-struct sceGsTrxpos {
-    unsigned long SSAX : 11; /* bit 0, byte +0x0 */
-    unsigned long pad11 : 5; /* bit 11, byte +0x0 */
-    unsigned long SSAY : 11; /* bit 16, byte +0x0 */
-    unsigned long pad27 : 5; /* bit 27, byte +0x0 */
-    unsigned long DSAX : 11; /* bit 32, byte +0x0 */
-    unsigned long pad43 : 5; /* bit 43, byte +0x0 */
-    unsigned long DSAY : 11; /* bit 48, byte +0x0 */
-    unsigned long DIR : 2; /* bit 59, byte +0x0 */
-    unsigned long pad61 : 3; /* bit 61, byte +0x0 */
-};
-
-struct sceGsTrxreg {
-    unsigned long RRW : 12; /* bit 0, byte +0x0 */
-    unsigned long pad12 : 20; /* bit 12, byte +0x0 */
-    unsigned long RRH : 12; /* bit 32, byte +0x0 */
-    unsigned long pad44 : 20; /* bit 44, byte +0x0 */
-};
-
-struct sceGsTrxdir {
-    unsigned long XDR : 2; /* bit 0, byte +0x0 */
-    unsigned long pad02 : 62; /* bit 2, byte +0x0 */
-};
 
 struct tagGsLoadImage {
     sceGifTag gifTag; /* +0x0 */
@@ -200,69 +33,6 @@ struct tagGsLoadImage {
     long trxregaddr; /* +0x38 */
     sceGsTrxdir trxdir; /* +0x40 */
     long trxdiraddr; /* +0x48 */
-};
-
-struct sceGsTexflush {
-    unsigned long pad00; /* +0x0 */
-};
-
-struct sceGsTex0 {
-    unsigned long TBP0 : 14; /* bit 0, byte +0x0 */
-    unsigned long TBW : 6; /* bit 14, byte +0x0 */
-    unsigned long PSM : 6; /* bit 20, byte +0x0 */
-    unsigned long TW : 4; /* bit 26, byte +0x0 */
-    unsigned long TH : 4; /* bit 30, byte +0x0 */
-    unsigned long TCC : 1; /* bit 34, byte +0x0 */
-    unsigned long TFX : 2; /* bit 35, byte +0x0 */
-    unsigned long CBP : 14; /* bit 37, byte +0x0 */
-    unsigned long CPSM : 4; /* bit 51, byte +0x0 */
-    unsigned long CSM : 1; /* bit 55, byte +0x0 */
-    unsigned long CSA : 5; /* bit 56, byte +0x0 */
-    unsigned long CLD : 3; /* bit 61, byte +0x0 */
-};
-
-struct sceGsTex1 {
-    unsigned long LCM : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 1; /* bit 1, byte +0x0 */
-    unsigned long MXL : 3; /* bit 2, byte +0x0 */
-    unsigned long MMAG : 1; /* bit 5, byte +0x0 */
-    unsigned long MMIN : 3; /* bit 6, byte +0x0 */
-    unsigned long MTBA : 1; /* bit 9, byte +0x0 */
-    unsigned long pad10 : 9; /* bit 10, byte +0x0 */
-    unsigned long L : 2; /* bit 19, byte +0x0 */
-    unsigned long pad21 : 11; /* bit 21, byte +0x0 */
-    unsigned long K : 12; /* bit 32, byte +0x0 */
-    unsigned long pad44 : 20; /* bit 44, byte +0x0 */
-};
-
-struct sceGsMiptbp1 {
-    unsigned long TBP1 : 14; /* bit 0, byte +0x0 */
-    unsigned long TBW1 : 6; /* bit 14, byte +0x0 */
-    unsigned long TBP2 : 14; /* bit 20, byte +0x0 */
-    unsigned long TBW2 : 6; /* bit 34, byte +0x0 */
-    unsigned long TBP3 : 14; /* bit 40, byte +0x0 */
-    unsigned long TBW3 : 6; /* bit 54, byte +0x0 */
-    unsigned long pad60 : 4; /* bit 60, byte +0x0 */
-};
-
-struct sceGsMiptbp2 {
-    unsigned long TBP4 : 14; /* bit 0, byte +0x0 */
-    unsigned long TBW4 : 6; /* bit 14, byte +0x0 */
-    unsigned long TBP5 : 14; /* bit 20, byte +0x0 */
-    unsigned long TBW5 : 6; /* bit 34, byte +0x0 */
-    unsigned long TBP6 : 14; /* bit 40, byte +0x0 */
-    unsigned long TBW6 : 6; /* bit 54, byte +0x0 */
-    unsigned long pad60 : 4; /* bit 60, byte +0x0 */
-};
-
-struct sceGsClamp {
-    unsigned long WMS : 2; /* bit 0, byte +0x0 */
-    unsigned long WMT : 2; /* bit 2, byte +0x0 */
-    unsigned long MINU : 10; /* bit 4, byte +0x0 */
-    unsigned long MAXU : 10; /* bit 14, byte +0x0 */
-    unsigned long MINV : 10; /* bit 24, byte +0x0 */
-    unsigned long MAXV : 10; /* bit 34, byte +0x0 */
-    unsigned long pad44 : 20; /* bit 44, byte +0x0 */
 };
 
 struct tagGsSetTex {
@@ -279,72 +49,6 @@ struct tagGsSetTex {
     long miptbp2addr; /* +0x58 */
     sceGsClamp clamp; /* +0x60 */
     long clampaddr; /* +0x68 */
-};
-
-struct tagGLtexname {
-    unsigned char bAllocated; /* +0x0 */
-    unsigned char bResident; /* +0x1 */
-    float fPrioritize; /* +0x4 */
-    unsigned int eDimension; /* +0x8 */
-    int iTexBlock; /* +0xc */
-    tag_GLtexture* pTex1D; /* +0x10 */
-    tag_GLtexture* pTex2D; /* +0x14 */
-    tag_GLtexture* pTexCube; /* +0x18 */
-};
-
-struct tagGLtexblock {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-    int nLength : 11; /* bit 21, byte +0x0 */
-};
-
-struct tagGLtexindex {
-    unsigned int nTexID : 10; /* bit 0, byte +0x0 */
-    int nStart : 11; /* bit 10, byte +0x0 */
-};
-
-struct tag_GLlight {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vPosition[4]; /* +0x30 */
-    float vDirection[4]; /* +0x40 */
-    float fSpotExponent; /* +0x50 */
-    float fSpotCutoff; /* +0x54 */
-    float fCosCutoff; /* +0x58 */
-    float fConstantAttenuation; /* +0x5c */
-    float fLinearAttenuation; /* +0x60 */
-    float fQuadraticAttenuation; /* +0x64 */
-} __attribute__((aligned(16)));
-
-struct tag_GLmaterial {
-    float vAmbient[4]; /* +0x0 */
-    float vDiffuse[4]; /* +0x10 */
-    float vSpecular[4]; /* +0x20 */
-    float vEmission[4]; /* +0x30 */
-    float fShininess; /* +0x40 */
-    float fAmbientIndex; /* +0x44 */
-    float fDiffuseIndex; /* +0x48 */
-    float fSpecularIndex; /* +0x4c */
-} __attribute__((aligned(16)));
-
-struct tagListNodeSingle {
-    unsigned int nIndex; /* +0x0 */
-    tagListData* pData; /* +0x4 */
-};
-
-struct tagGLlistpool {
-    unsigned int nFreeIndex; /* +0x0 */
-    tagListNodeSingle aSingleIndex[64]; /* +0x4 */
-    tagListNode* pFirstNode; /* +0x204 */
-    tagListNode* pLastNode; /* +0x208 */
-};
-
-struct tagGLArrayInfo {
-    int size; /* +0x0 */
-    unsigned int type; /* +0x4 */
-    int stride; /* +0x8 */
-    int pointer; /* +0xc */
 };
 
 struct tagGLcontext {
@@ -640,11 +344,6 @@ struct tagGLcontext {
     unsigned char VU1Package[10000]; /* +0x6ca0 */
 };
 
-struct sceGsSignal {
-    unsigned int ID; /* +0x0 */
-    unsigned int IDMSK; /* +0x4 */
-};
-
 struct tagListData {
     unsigned int eMode; /* +0x0 */
     tagGLlistcalls* pCalls; /* +0x4 */
@@ -661,56 +360,6 @@ struct tagListData {
     signed char ucSDLObjectReserveSize; /* +0x34 */
 };
 
-struct tagstVIFCode {
-    unsigned short IMMEDIATE; /* +0x0 */
-    unsigned char NUM; /* +0x2 */
-    unsigned char CMD; /* +0x3 */
-};
-
-struct GLI_tdstUVTransformation {
-    float stMat[2][2]; /* +0x0 */
-    float stTrans[2]; /* +0x10 */
-};
-
-struct GLI_tdstAnimatedTextureNode_ {
-    GLI_tdstTexture_* p_stTexture; /* +0x0 */
-    float xDisplayTime; /* +0x4 */
-    GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode; /* +0x8 */
-};
-
-struct sceGsFog {
-    unsigned long pad00 : 56; /* bit 0, byte +0x0 */
-    unsigned long F : 8; /* bit 56, byte +0x0 */
-};
-
-struct tag_GLtexture {
-    float vTexBorderColor[4]; /* +0x0 */
-    unsigned int eDimension; /* +0x10 */
-    unsigned int eTexFilterMin; /* +0x14 */
-    unsigned int eTexFilterMag; /* +0x18 */
-    unsigned int eTexWrapS; /* +0x1c */
-    unsigned int eTexWrapT; /* +0x20 */
-    int Image[7]; /* +0x24 */
-    int iClutOffset; /* +0x40 */
-    int iClutSize; /* +0x44 */
-    int clut; /* +0x48 */
-    unsigned char bClutUserMaintain; /* +0x4c */
-};
-
-struct sceGsXyz {
-    unsigned long X : 16; /* bit 0, byte +0x0 */
-    unsigned long Y : 16; /* bit 16, byte +0x0 */
-    unsigned long Z : 32; /* bit 32, byte +0x0 */
-};
-
-struct _sceDmaTag {
-    unsigned short qwc; /* +0x0 */
-    unsigned char mark; /* +0x2 */
-    unsigned char id; /* +0x3 */
-    _sceDmaTag* next; /* +0x4 */
-    unsigned int p[2]; /* +0x8 */
-};
-
 struct tagGLprimbuf {
     tagGLprimbuf* pNext; /* +0x0 */
     unsigned int nCount; /* +0x4 */
@@ -722,63 +371,6 @@ struct tagGLprimbuf {
     _sceDmaTag tagDma; /* +0x20 */
     sceGifTag tagGif; /* +0x30 */
     int vData[4]; /* +0x40 */
-};
-
-struct GEO_tdstElementIndexedTriangles_ {
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    short xNbElementUV; /* +0x6 */
-    short xNbUVStages; /* +0x8 */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripled; /* +0xc */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripledIndexUV; /* +0x10 */
-    MTH3D_tdstVector_* d_stListOfFacesNormals; /* +0x14 */
-    ACP_tdst2DUVValues_* d_stListOfElementUV; /* +0x18 */
-    GEO_tdstTripledIndex_* d_stListOfFacesEdges; /* +0x1c */
-    GEO_tdstTripledIndex_* d_stListOfFacesAdjacent; /* +0x20 */
-    int d_stListOfIndexUsedByThisElement; /* +0x24 */
-    short xNumberOfIndexsUsed; /* +0x28 */
-    short xIndexOfParallelBox; /* +0x2a */
-    unsigned int glDisplayList; /* +0x2c */
-    int p_xSpecialValue; /* +0x30 */
-    unsigned char bVisibleInPortal; /* +0x34 */
-    unsigned int pVertexArrays[4]; /* +0x38 */
-};
-
-struct GEO_tdstDoubledIndex_ {
-    short a2_xIndex[2]; /* +0x0 */
-};
-
-struct ACP_tdst2DUVValues_ {
-    float xU; /* +0x0 */
-    float xV; /* +0x4 */
-};
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
-};
-
-struct sceGsSt {
-    float S; /* +0x0 */
-    float T; /* +0x4 */
-};
-
-struct GLI_tdstMultiTextureMaterial {
-    GLI_tdstTexture_* pst_Texture; /* +0x0 */
-    char c_Operator; /* +0x4 */
-    char c_ColorOperator; /* +0x5 */
-    char c_UVSource; /* +0x6 */
-    char c_Flags; /* +0x7 */
-    unsigned int ulTextureProperties; /* +0x8 */
-    GLI_tdstUVTransformation st_UVStaticPos; /* +0xc */
-    GLI_tdstUVTransformation st_UVDynamicPos; /* +0x24 */
-    float fDynamicAngle; /* +0x3c */
-    float fStaticAngle; /* +0x40 */
-    unsigned int ulSetMaterialFunction; /* +0x44 */
-    float fScaleU; /* +0x48 */
-    float fScaleV; /* +0x4c */
 };
 
 struct GLI_tdstMaterial_ {
@@ -805,50 +397,6 @@ struct GLI_tdstMaterial_ {
     unsigned int ulMultiTextureType; /* +0x80 */
     unsigned int ulNbTextureStages; /* +0x84 */
     GLI_tdstMultiTextureMaterial a_stMultiMaterial[4]; /* +0x88 */
-};
-
-struct GLI_tdstTexture_ {
-    int bIsAvailable; /* +0x0 */
-    int lTextureQuality; /* +0x4 */
-    int p_vBitMap; /* +0x8 */
-    int p_vColorTable; /* +0xc */
-    int p_stSpecParam; /* +0x10 */
-    int lTextureCaps; /* +0x14 */
-    unsigned short lHeight; /* +0x18 */
-    unsigned short lWidth; /* +0x1a */
-    unsigned short lRealHeight; /* +0x1c */
-    unsigned short lRealWidth; /* +0x1e */
-    float fAddU; /* +0x20 */
-    float fAddV; /* +0x24 */
-    int lIncrementIsEnable; /* +0x28 */
-    unsigned int lChromakeyColorRGBA; /* +0x2c */
-    unsigned int ulBlendColorRGBA; /* +0x30 */
-    int lNumberOfLod; /* +0x34 */
-    unsigned int lCompressionCounter; /* +0x38 */
-    unsigned int lTypeOfCompression; /* +0x3c */
-    unsigned int lTypeOfMipMapping; /* +0x40 */
-    GLI_tdstTexture_* p_TextureOfSubstitution; /* +0x44 */
-    unsigned char ucBilinearMode; /* +0x48 */
-    unsigned char ucCylingMode; /* +0x49 */
-    char a255_cFileName[128]; /* +0x4a */
-};
-
-union QWORD {
-    signed char bData[16]; /* +0x0 */
-    unsigned char ubData[16]; /* +0x0 */
-    short sData[8]; /* +0x0 */
-    unsigned short usData[8]; /* +0x0 */
-    int iData[4]; /* +0x0 */
-    unsigned int uiData[4]; /* +0x0 */
-    long i64Data[2]; /* +0x0 */
-    unsigned long u64Data[2]; /* +0x0 */
-    float fData[4]; /* +0x0 */
-    double dData[2]; /* +0x0 */
-};
-
-struct tagGLlistdatas {
-    tagGLlistdatas* pNext; /* +0x0 */
-    int apData[3]; /* +0x4 */
 };
 
 struct C_BaseFx {
@@ -894,41 +442,6 @@ struct C_GrassFx : C_BaseFx {
     void DisplayGrassLayer(float X, float Y, float Z, float* a16_fWorldMatrix, int iPass);
 };
 
-struct sceGsFogcol {
-    unsigned long FCR : 8; /* bit 0, byte +0x0 */
-    unsigned long FCG : 8; /* bit 8, byte +0x0 */
-    unsigned long FCB : 8; /* bit 16, byte +0x0 */
-    unsigned long pad24 : 40; /* bit 24, byte +0x0 */
-};
-
-struct sceGsPrmodecont {
-    unsigned long AC : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct GEO_tdstTripledIndex_ {
-    short a3_xIndex[3]; /* +0x0 */
-};
-
-struct MTH4D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-    float xW; /* +0xc */
-} __attribute__((aligned(16)));
-
-struct GEO_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct sceGsXyzf {
-    unsigned long X : 16; /* bit 0, byte +0x0 */
-    unsigned long Y : 16; /* bit 16, byte +0x0 */
-    unsigned long Z : 24; /* bit 32, byte +0x0 */
-    unsigned long F : 8; /* bit 56, byte +0x0 */
-};
-
 struct sceGsTest {
     unsigned short ATE : 1; /* bit 0, byte +0x0 */
     unsigned short ATST : 3; /* bit 1, byte +0x0 */
@@ -940,23 +453,6 @@ struct sceGsTest {
     unsigned char ZTST : 2; /* bit 17, byte +0x2 */
     unsigned char _pad19 : 5;
     unsigned char _pad24[5];
-};
-
-struct MTH3D_tdstVector_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xZ; /* +0x8 */
-};
-
-struct sceGsTex2 {
-    unsigned long pad00 : 20; /* bit 0, byte +0x0 */
-    unsigned long PSM : 6; /* bit 20, byte +0x0 */
-    unsigned long pad26 : 11; /* bit 26, byte +0x0 */
-    unsigned long CBP : 14; /* bit 37, byte +0x0 */
-    unsigned long CPSM : 4; /* bit 51, byte +0x0 */
-    unsigned long CSM : 1; /* bit 55, byte +0x0 */
-    unsigned long CSA : 5; /* bit 56, byte +0x0 */
-    unsigned long CLD : 3; /* bit 61, byte +0x0 */
 };
 
 struct SDC_VertexArrays_ {
@@ -976,124 +472,12 @@ struct tdstBaseFxListElement_ {
     tdstBaseFxListElement_* pNext; /* +0x4 */
 };
 
-struct sceGsRgbaq {
-    unsigned int R : 8; /* bit 0, byte +0x0 */
-    unsigned int G : 8; /* bit 8, byte +0x0 */
-    unsigned int B : 8; /* bit 16, byte +0x0 */
-    unsigned int A : 8; /* bit 24, byte +0x0 */
-    float Q; /* +0x4 */
-};
-
-struct tag_GLtexture_image {
-    unsigned int target; /* +0x0 */
-    int inputComponents; /* +0x4 */
-    int width; /* +0x8 */
-    int height; /* +0xc */
-    unsigned int format; /* +0x10 */
-    int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
-    int cbPixels; /* +0x1c */
-    int cbPixelsAux; /* +0x20 */
-    unsigned char pixelsChanged; /* +0x24 */
-    unsigned char bConverted; /* +0x25 */
-    unsigned char bUserMaintain; /* +0x26 */
-    unsigned int uiSpan; /* +0x28 */
-};
-
-struct sceGsFrame {
-    unsigned long FBP : 9; /* bit 0, byte +0x0 */
-    unsigned long pad09 : 7; /* bit 9, byte +0x0 */
-    unsigned long FBW : 6; /* bit 16, byte +0x0 */
-    unsigned long pad22 : 2; /* bit 22, byte +0x0 */
-    unsigned long PSM : 6; /* bit 24, byte +0x0 */
-    unsigned long pad30 : 2; /* bit 30, byte +0x0 */
-    unsigned long FBMSK : 32; /* bit 32, byte +0x0 */
-};
-
-struct stParamBegin {
-    float vObjectBS[4]; /* +0x0 */
-    unsigned char bFinalCompile; /* +0x10 */
-    unsigned int mode; /* +0x14 */
-    tagGLprimbuf* pPrimBuf; /* +0x18 */
-};
-
-struct GLD_tdstViewportAttributes_ {
-    unsigned int dwInitialHeight; /* +0x0 */
-    unsigned int dwInitialWidth; /* +0x4 */
-    unsigned int dwHeight; /* +0x8 */
-    unsigned int dwWidth; /* +0xc */
-    unsigned int dwTopInPix; /* +0x10 */
-    unsigned int dwBottomInPix; /* +0x14 */
-    unsigned int dwLeftInPix; /* +0x18 */
-    unsigned int dwRightInPix; /* +0x1c */
-    unsigned int dwTopInPixForClip; /* +0x20 */
-    unsigned int dwBottomInPixForClip; /* +0x24 */
-    unsigned int dwLeftInPixForClip; /* +0x28 */
-    unsigned int dwRightInPixForClip; /* +0x2c */
-    unsigned int dwWidthInPercent; /* +0x30 */
-    unsigned int dwHeightInPercent; /* +0x34 */
-    unsigned int dwClipTopInPix; /* +0x38 */
-    unsigned int dwClipBottomInPix; /* +0x3c */
-    unsigned int dwClipLeftInPix; /* +0x40 */
-    unsigned int dwClipRightInPix; /* +0x44 */
-    unsigned int dwClipTopInPerMille; /* +0x48 */
-    unsigned int dwClipBottomInPerMille; /* +0x4c */
-    unsigned int dwClipLeftInPerMille; /* +0x50 */
-    unsigned int dwClipRightInPerMille; /* +0x54 */
-    int iOffsetPosX; /* +0x58 */
-    int iOffsetPosY; /* +0x5c */
-    int p_cVirtualScreen; /* +0x60 */
-    int lPitch; /* +0x64 */
-    int p_vSpecificToXD; /* +0x68 */
-    short hDevice; /* +0x6c */
-    short hViewport; /* +0x6e */
-};
-
-struct sceGsZbuf {
-    unsigned long ZBP : 9; /* bit 0, byte +0x0 */
-    unsigned long pad09 : 15; /* bit 9, byte +0x0 */
-    unsigned long PSM : 4; /* bit 24, byte +0x0 */
-    unsigned long pad28 : 4; /* bit 28, byte +0x0 */
-    unsigned long ZMSK : 1; /* bit 32, byte +0x0 */
-    unsigned long pad33 : 31; /* bit 33, byte +0x0 */
-};
-
-struct sceGsPabe {
-    unsigned long PABE : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct tagListNode {
-    tagListNode* pNext; /* +0x0 */
-    unsigned int nIndex; /* +0x4 */
-    int iSize; /* +0x8 */
-    int apData[1]; /* +0xc */
-};
-
 struct C_FxList {
     tdstBaseFxListElement_* pFirst; /* +0x0 */
     void DeleteAll(void);
     void DeleteAllNoFree(void);
     C_BaseFx* SearchElement(void* pSearchKey);
     void vAddElement(C_BaseFx* pElement);
-};
-
-struct sceGsTexa {
-    unsigned long TA0 : 8; /* bit 0, byte +0x0 */
-    unsigned long pad08 : 7; /* bit 8, byte +0x0 */
-    unsigned long AEM : 1; /* bit 15, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long TA1 : 8; /* bit 32, byte +0x0 */
-    unsigned long pad40 : 24; /* bit 40, byte +0x0 */
-};
-
-struct sceGsScanmsk {
-    unsigned long MSK : 2; /* bit 0, byte +0x0 */
-    unsigned long pad02 : 62; /* bit 2, byte +0x0 */
-};
-
-struct tagsceGsReg {
-    unsigned long DATA; /* +0x0 */
 };
 
 struct sceGsPrim {
@@ -1109,62 +493,6 @@ struct sceGsPrim {
     unsigned long pad11 : 53; /* bit 11, byte +0x0 */
 };
 
-struct GEO_tdstEdge_ {
-    short xPoints[2]; /* +0x0 */
-    MTH3D_tdstVector_ st_VectorPoints[2]; /* +0x4 */
-};
-
-struct sceGsColclamp {
-    unsigned long CLAMP : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct sceGsDthe {
-    unsigned long DTHE : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct GEO_tdstGeometricObject_ {
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
-    MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
-    int d_dfVertexTransparency; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
-    GEO_tdstEdge_* d_stListOfEdges; /* +0x14 */
-    GEO_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    unsigned int ulType; /* +0x1c */
-    short xNbPoints; /* +0x20 */
-    short xNbElements; /* +0x22 */
-    short xNbEdges; /* +0x24 */
-    short xNbParallelBoxes; /* +0x26 */
-    float xBoudingSphereRadius; /* +0x28 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x2c..0x2f */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x30 */
-    GEO_tdstDoubledIndex_* d_stListOfEdgesDI; /* +0x40 */
-    short xNbEdgesDI; /* +0x44 */
-    short xNbOctreeEdges; /* +0x46 */
-    int bUsedForShadowDrawing; /* +0x48 */
-    int bUsedForShadowCreating; /* +0x4c */
-    int pSDC_Data; /* +0x50 */
-    unsigned int bIsStatic; /* +0x54 */
-    unsigned int glDisplayList; /* +0x58 */
-    unsigned char bVTForSinus; /* +0x5c */
-};
-
-struct sceGsUv {
-    unsigned long U : 14; /* bit 0, byte +0x0 */
-    unsigned long pad14 : 2; /* bit 14, byte +0x0 */
-    unsigned long V : 14; /* bit 16, byte +0x0 */
-    unsigned long pad30 : 34; /* bit 30, byte +0x0 */
-};
-
-struct sceGsXyoffset {
-    unsigned long OFX : 16; /* bit 0, byte +0x0 */
-    unsigned long pad16 : 16; /* bit 16, byte +0x0 */
-    unsigned long OFY : 16; /* bit 32, byte +0x0 */
-    unsigned long pad48 : 16; /* bit 48, byte +0x0 */
-};
-
 struct sceGsPrmode {
     unsigned char pad00 : 3; /* bit 0, byte +0x0 */
     unsigned char IIP : 1; /* bit 3, byte +0x0 */
@@ -1177,137 +505,6 @@ struct sceGsPrmode {
     unsigned char FIX : 1; /* bit 10, byte +0x1 */
     unsigned char _pad11 : 5;
     unsigned char _pad16[6];
-};
-
-struct sceGsTexclut {
-    unsigned long CBW : 6; /* bit 0, byte +0x0 */
-    unsigned long COU : 6; /* bit 6, byte +0x0 */
-    unsigned long COV : 10; /* bit 12, byte +0x0 */
-    unsigned long pad22 : 42; /* bit 22, byte +0x0 */
-};
-
-struct sceGsScissor {
-    unsigned long SCAX0 : 11; /* bit 0, byte +0x0 */
-    unsigned long pad11 : 5; /* bit 11, byte +0x0 */
-    unsigned long SCAX1 : 11; /* bit 16, byte +0x0 */
-    unsigned long pad27 : 5; /* bit 27, byte +0x0 */
-    unsigned long SCAY0 : 11; /* bit 32, byte +0x0 */
-    unsigned long pad43 : 5; /* bit 43, byte +0x0 */
-    unsigned long SCAY1 : 11; /* bit 48, byte +0x0 */
-    unsigned long pad59 : 5; /* bit 59, byte +0x0 */
-};
-
-struct sceGsAlpha {
-    unsigned long A : 2; /* bit 0, byte +0x0 */
-    unsigned long B : 2; /* bit 2, byte +0x0 */
-    unsigned long C : 2; /* bit 4, byte +0x0 */
-    unsigned long D : 2; /* bit 6, byte +0x0 */
-    unsigned long pad8 : 24; /* bit 8, byte +0x0 */
-    unsigned long FIX : 8; /* bit 32, byte +0x0 */
-    unsigned long pad40 : 24; /* bit 40, byte +0x0 */
-};
-
-struct sceGsDimx {
-    unsigned long DIMX00 : 3; /* bit 0, byte +0x0 */
-    unsigned long pad00 : 1; /* bit 3, byte +0x0 */
-    unsigned long DIMX01 : 3; /* bit 4, byte +0x0 */
-    unsigned long pad01 : 1; /* bit 7, byte +0x0 */
-    unsigned long DIMX02 : 3; /* bit 8, byte +0x0 */
-    unsigned long pad02 : 1; /* bit 11, byte +0x0 */
-    unsigned long DIMX03 : 3; /* bit 12, byte +0x0 */
-    unsigned long pad03 : 1; /* bit 15, byte +0x0 */
-    unsigned long DIMX10 : 3; /* bit 16, byte +0x0 */
-    unsigned long pad10 : 1; /* bit 19, byte +0x0 */
-    unsigned long DIMX11 : 3; /* bit 20, byte +0x0 */
-    unsigned long pad11 : 1; /* bit 23, byte +0x0 */
-    unsigned long DIMX12 : 3; /* bit 24, byte +0x0 */
-    unsigned long pad12 : 1; /* bit 27, byte +0x0 */
-    unsigned long DIMX13 : 3; /* bit 28, byte +0x0 */
-    unsigned long pad13 : 1; /* bit 31, byte +0x0 */
-    unsigned long DIMX20 : 3; /* bit 32, byte +0x0 */
-    unsigned long pad20 : 1; /* bit 35, byte +0x0 */
-    unsigned long DIMX21 : 3; /* bit 36, byte +0x0 */
-    unsigned long pad21 : 1; /* bit 39, byte +0x0 */
-    unsigned long DIMX22 : 3; /* bit 40, byte +0x0 */
-    unsigned long pad22 : 1; /* bit 43, byte +0x0 */
-    unsigned long DIMX23 : 3; /* bit 44, byte +0x0 */
-    unsigned long pad23 : 1; /* bit 47, byte +0x0 */
-    unsigned long DIMX30 : 3; /* bit 48, byte +0x0 */
-    unsigned long pad30 : 1; /* bit 51, byte +0x0 */
-    unsigned long DIMX31 : 3; /* bit 52, byte +0x0 */
-    unsigned long pad31 : 1; /* bit 55, byte +0x0 */
-    unsigned long DIMX32 : 3; /* bit 56, byte +0x0 */
-    unsigned long pad32 : 1; /* bit 59, byte +0x0 */
-    unsigned long DIMX33 : 3; /* bit 60, byte +0x0 */
-    unsigned long pad33 : 1; /* bit 63, byte +0x0 */
-};
-
-struct sceGsFba {
-    unsigned long FBA : 1; /* bit 0, byte +0x0 */
-    unsigned long pad01 : 63; /* bit 1, byte +0x0 */
-};
-
-struct sceGsLabel {
-    unsigned int ID; /* +0x0 */
-    unsigned int IDMSK; /* +0x4 */
-};
-
-struct GS_tdstModFlgs {
-    unsigned char PRIM_Modified : 1; /* bit 0, byte +0x0 */
-    unsigned char RGBAQ_Modified : 1; /* bit 1, byte +0x0 */
-    unsigned char ST_Modified : 1; /* bit 2, byte +0x0 */
-    unsigned char UV_Modified : 1; /* bit 3, byte +0x0 */
-    unsigned char XYZF2_Modified : 1; /* bit 4, byte +0x0 */
-    unsigned char XYZ2_Modified : 1; /* bit 5, byte +0x0 */
-    unsigned char TEX0_1_Modified : 1; /* bit 6, byte +0x0 */
-    unsigned char TEX0_2_Modified : 1; /* bit 7, byte +0x0 */
-    unsigned char CLAMP_1_Modified : 1; /* bit 8, byte +0x0 */
-    unsigned char CLAMP_2_Modified : 1; /* bit 9, byte +0x0 */
-    unsigned char FOG_Modified : 1; /* bit 10, byte +0x0 */
-    unsigned char XYZF3_Modified : 1; /* bit 11, byte +0x0 */
-    unsigned char XYZ3_Modified : 1; /* bit 12, byte +0x0 */
-    unsigned char TEX1_1_Modified : 1; /* bit 13, byte +0x0 */
-    unsigned char TEX1_2_Modified : 1; /* bit 14, byte +0x0 */
-    unsigned char TEX2_1_Modified : 1; /* bit 15, byte +0x0 */
-    unsigned char TEX2_2_Modified : 1; /* bit 16, byte +0x0 */
-    unsigned char XYOFFSET_1_Modified : 1; /* bit 17, byte +0x0 */
-    unsigned char XYOFFSET_2_Modified : 1; /* bit 18, byte +0x0 */
-    unsigned char PRMODECONT_Modified : 1; /* bit 19, byte +0x0 */
-    unsigned char PRMODE_Modified : 1; /* bit 20, byte +0x0 */
-    unsigned char TEXCLUT_Modified : 1; /* bit 21, byte +0x0 */
-    unsigned char SCANMSK_Modified : 1; /* bit 22, byte +0x0 */
-    unsigned char MIPTBP1_1_Modified : 1; /* bit 23, byte +0x0 */
-    unsigned char MIPTBP1_2_Modified : 1; /* bit 24, byte +0x0 */
-    unsigned char MIPTBP2_1_Modified : 1; /* bit 25, byte +0x0 */
-    unsigned char MIPTBP2_2_Modified : 1; /* bit 26, byte +0x0 */
-    unsigned char TEXA_Modified : 1; /* bit 27, byte +0x0 */
-    unsigned char FOGCOL_Modified : 1; /* bit 28, byte +0x0 */
-    unsigned char TEXFLUSH_Modified : 1; /* bit 29, byte +0x0 */
-    unsigned char SCISSOR_1_Modified : 1; /* bit 30, byte +0x0 */
-    unsigned char SCISSOR_2_Modified : 1; /* bit 31, byte +0x0 */
-    unsigned char ALPHA_1_Modified : 1; /* bit 32, byte +0x0 */
-    unsigned char ALPHA_2_Modified : 1; /* bit 33, byte +0x0 */
-    unsigned char DIMX_Modified : 1; /* bit 34, byte +0x0 */
-    unsigned char DTHE_Modified : 1; /* bit 35, byte +0x0 */
-    unsigned char COLCLAMP_Modified : 1; /* bit 36, byte +0x0 */
-    unsigned char TEST_1_Modified : 1; /* bit 37, byte +0x0 */
-    unsigned char TEST_2_Modified : 1; /* bit 38, byte +0x0 */
-    unsigned char PABE_Modified : 1; /* bit 39, byte +0x0 */
-    unsigned char FBA_1_Modified : 1; /* bit 40, byte +0x0 */
-    unsigned char FBA_2_Modified : 1; /* bit 41, byte +0x0 */
-    unsigned char FRAME_1_Modified : 1; /* bit 42, byte +0x0 */
-    unsigned char FRAME_2_Modified : 1; /* bit 43, byte +0x0 */
-    unsigned char ZBUF_1_Modified : 1; /* bit 44, byte +0x0 */
-    unsigned char ZBUF_2_Modified : 1; /* bit 45, byte +0x0 */
-    unsigned char BITBLTBUF_Modified : 1; /* bit 46, byte +0x0 */
-    unsigned char TRXPOS_Modified : 1; /* bit 47, byte +0x0 */
-    unsigned char TRXREG_Modified : 1; /* bit 48, byte +0x0 */
-    unsigned char TRXDIR_Modified : 1; /* bit 49, byte +0x0 */
-    unsigned char HWREG_Modified : 1; /* bit 50, byte +0x0 */
-    unsigned char SIGNAL_Modified : 1; /* bit 51, byte +0x0 */
-    unsigned char FINISH_Modified : 1; /* bit 52, byte +0x0 */
-    unsigned char LABEL_Modified : 1; /* bit 53, byte +0x6 */
-    unsigned char _extractor_padding_00[1];
 };
 
 struct tagGScontext {
@@ -1464,7 +661,6 @@ extern "C" void GLI_vInitGLProjectionMatrix(void);
 #pragma opt_loop_invariants reset
 #pragma opt_strength_reduction reset
 
-/* addr: 0x002dcfb0  size: 156 bytes */
 C_GrassFx::~C_GrassFx()
 {
     if (m_pVNew)
@@ -1478,37 +674,6 @@ C_GrassFx::~C_GrassFx()
     m_pVNew = 0;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 147–205 */
-/* addr: 0x002dce40  size: 368 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 147
- *   +0x0020 -> line 155
- *   +0x0024 -> line 147
- *   +0x0030 -> line 155
- *   +0x0038 -> line 159
- *   +0x0044 -> line 156
- *   +0x0048 -> line 157
- *   +0x004c -> line 159
- *   +0x0054 -> line 160
- *   +0x005c -> line 161
- *   +0x0064 -> line 167
- *   +0x0088 -> line 170
- *   +0x0098 -> line 180
- *   +0x00a0 -> line 184
- *   +0x00c0 -> line 194
- *   +0x00c8 -> line 195
- *   +0x00d0 -> line 196
- *   +0x00dc -> line 197
- *   +0x00ec -> line 198
- *   +0x0100 -> line 199
- *   +0x0114 -> line 200
- *   +0x0128 -> line 201
- *   +0x0138 -> line 202
- *   +0x0144 -> line 203
- *   +0x0150 -> line 205
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void C_GrassFx::DisplayGrassLayer(float X, float Y, float Z, float* a16_fWorldMatrix, int iPass)
 {
     float ZOffsetMatrix[4][4];
@@ -1549,167 +714,6 @@ void C_GrassFx::DisplayGrassLayer(float X, float Y, float Z, float* a16_fWorldMa
     PS2glHint(0xF10, 0);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 209–503 */
-/* addr: 0x002dc4d0  size: 2404 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 209
- *   +0x0020 -> line 210
- *   +0x0024 -> line 212
- *   +0x0030 -> line 224
- *   +0x0034 -> line 221
- *   +0x003c -> line 224
- *   +0x008c -> line 303
- *   +0x0090 -> line 304
- *   +0x0094 -> line 224
- *   +0x0098 -> line 302
- *   +0x009c -> line 303
- *   +0x00a0 -> line 305
- *   +0x00a8 -> line 310
- *   +0x00f0 -> line 318
- *   +0x00f4 -> line 310
- *   +0x00f8 -> line 317
- *   +0x0100 -> line 318
- *   +0x0104 -> line 317
- *   +0x0108 -> line 318
- *   +0x010c -> line 317
- *   +0x0114 -> line 318
- *   +0x011c -> line 319
- *   +0x012c -> line 349
- *   +0x0140 -> line 350
- *   +0x0148 -> line 352
- *   +0x016c -> line 353
- *   +0x0178 -> line 352
- *   +0x0198 -> line 353
- *   +0x019c -> line 352
- *   +0x01a0 -> line 353
- *   +0x01a4 -> line 352
- *   +0x01a8 -> line 353
- *   +0x01d0 -> line 352
- *   +0x01d4 -> line 353
- *   +0x01d8 -> line 352
- *   +0x01ec -> line 353
- *   +0x0290 -> line 354
- *   +0x0298 -> line 355
- *   +0x02ac -> line 356
- *   +0x02b0 -> line 355
- *   +0x02b8 -> line 356
- *   +0x02bc -> line 355
- *   +0x02cc -> line 356
- *   +0x02d0 -> line 355
- *   +0x02e0 -> line 356
- *   +0x02e4 -> line 355
- *   +0x02e8 -> line 356
- *   +0x02ec -> line 355
- *   +0x02f4 -> line 356
- *   +0x02f8 -> line 355
- *   +0x02fc -> line 356
- *   +0x030c -> line 357
- *   +0x0310 -> line 355
- *   +0x0314 -> line 356
- *   +0x0318 -> line 355
- *   +0x031c -> line 356
- *   +0x0324 -> line 355
- *   +0x032c -> line 356
- *   +0x034c -> line 357
- *   +0x035c -> line 358
- *   +0x0374 -> line 360
- *   +0x0380 -> line 358
- *   +0x03b8 -> line 360
- *   +0x03c0 -> line 367
- *   +0x03d8 -> line 369
- *   +0x03dc -> line 367
- *   +0x03e0 -> line 369
- *   +0x03e4 -> line 367
- *   +0x03e8 -> line 369
- *   +0x03ec -> line 367
- *   +0x0424 -> line 374
- *   +0x042c -> line 375
- *   +0x0430 -> line 376
- *   +0x0438 -> line 378
- *   +0x0440 -> line 392
- *   +0x045c -> line 385
- *   +0x0460 -> line 392
- *   +0x0480 -> line 446
- *   +0x0488 -> line 447
- *   +0x048c -> line 448
- *   +0x0494 -> line 449
- *   +0x04a8 -> line 450
- *   +0x04d0 -> line 451
- *   +0x04d4 -> line 450
- *   +0x04dc -> line 451
- *   +0x04e0 -> line 450
- *   +0x04e4 -> line 451
- *   +0x04e8 -> line 450
- *   +0x04f8 -> line 451
- *   +0x04fc -> line 450
- *   +0x050c -> line 451
- *   +0x0510 -> line 450
- *   +0x0514 -> line 451
- *   +0x0518 -> line 450
- *   +0x0520 -> line 452
- *   +0x0528 -> line 450
- *   +0x0530 -> line 451
- *   +0x0534 -> line 450
- *   +0x053c -> line 452
- *   +0x0540 -> line 450
- *   +0x0544 -> line 452
- *   +0x0548 -> line 451
- *   +0x054c -> line 452
- *   +0x0550 -> line 451
- *   +0x0554 -> line 452
- *   +0x0558 -> line 451
- *   +0x055c -> line 452
- *   +0x0560 -> line 451
- *   +0x0574 -> line 452
- *   +0x0578 -> line 451
- *   +0x057c -> line 452
- *   +0x0580 -> line 451
- *   +0x0584 -> line 452
- *   +0x0598 -> line 451
- *   +0x05a8 -> line 452
- *   +0x05bc -> line 453
- *   +0x05c4 -> line 454
- *   +0x05cc -> line 455
- *   +0x0684 -> line 457
- *   +0x0688 -> line 455
- *   +0x068c -> line 457
- *   +0x0690 -> line 455
- *   +0x0694 -> line 457
- *   +0x0698 -> line 455
- *   +0x06bc -> line 457
- *   +0x0710 -> line 458
- *   +0x0740 -> line 480
- *   +0x0744 -> line 481
- *   +0x0748 -> line 480
- *   +0x0758 -> line 481
- *   +0x0764 -> line 488
- *   +0x0774 -> line 489
- *   +0x0790 -> line 490
- *   +0x0798 -> line 489
- *   +0x07b8 -> line 490
- *   +0x07bc -> line 489
- *   +0x07c0 -> line 490
- *   +0x07c4 -> line 489
- *   +0x07c8 -> line 490
- *   +0x07dc -> line 489
- *   +0x07f4 -> line 490
- *   +0x0804 -> line 491
- *   +0x0808 -> line 490
- *   +0x080c -> line 491
- *   +0x0810 -> line 490
- *   +0x0818 -> line 491
- *   +0x0838 -> line 490
- *   +0x084c -> line 491
- *   +0x08fc -> line 492
- *   +0x0904 -> line 494
- *   +0x0914 -> line 495
- *   +0x0924 -> line 498
- *   +0x092c -> line 499
- *   +0x0940 -> line 501
- *   +0x0944 -> line 503
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 inline void GrassFx_vEnableTexture2D(void)
 {
     g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
@@ -1855,18 +859,6 @@ asm { .set reorder }
 #pragma opt_strength_reduction reset
 #pragma opt_loop_invariants reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 518–529 */
-/* addr: 0x002dc370  size: 268 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 518
- *   +0x0018 -> line 522
- *   +0x002c -> line 524
- *   +0x0070 -> line 526
- *   +0x00e8 -> line 528
- *   +0x00f4 -> line 529
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GrassFx_vCreateEffectFromObjectAndEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT)
 {
     C_GrassFx* p;
@@ -1881,17 +873,6 @@ void GrassFx_vCreateEffectFromObjectAndEIT(GEO_tdstGeometricObject_* pObj, GEO_t
     GrassFx_g_List.vAddElement(p);
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 532–539 */
-/* addr: 0x002dc330  size: 52 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 532
- *   +0x000c -> line 534
- *   +0x0018 -> line 535
- *   +0x0020 -> line 537
- *   +0x0028 -> line 539
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GrassFx_vAddEITToDisplay(GEO_tdstElementIndexedTriangles_* p_stEIT)
 {
     C_GrassFx* p;
@@ -1901,21 +882,6 @@ void GrassFx_vAddEITToDisplay(GEO_tdstElementIndexedTriangles_* p_stEIT)
     }
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 542–556 */
-/* addr: 0x002dc2d0  size: 88 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 542
- *   +0x000c -> line 544
- *   +0x0010 -> line 545
- *   +0x0018 -> line 547
- *   +0x0020 -> line 551
- *   +0x0028 -> line 552
- *   +0x0030 -> line 553
- *   +0x0040 -> line 555
- *   +0x0048 -> line 556
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 void GrassFx_vProcessAndDisplay(void)
@@ -1938,89 +904,7 @@ void GrassFx_vProcessAndDisplay(void)
 #pragma opt_strength_reduction reset
 #pragma opt_loop_invariants reset
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 562–562 */
-/* addr: 0x002dc2c0  size: 8 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 562
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
 void GrassFx_vDesinit(void)
 {
     GrassFx_g_List.DeleteAll();
-}
-
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\SFX\GrassFx.cpp lines 38–65 */
-/* addr: 0x002dc1b0  size: 248 bytes */
-/* Target MWCC statement boundaries (code offset -> source line):
- *   +0x0000 -> line 48
- *   +0x0004 -> line 38
- *   +0x0008 -> line 48
- *   +0x000c -> line 47
- *   +0x0010 -> line 48
- *   +0x0014 -> line 38
- *   +0x0018 -> line 47
- *   +0x001c -> line 57
- *   +0x0020 -> line 48
- *   +0x0024 -> line 49
- *   +0x0028 -> line 47
- *   +0x002c -> line 52
- *   +0x0030 -> line 48
- *   +0x0034 -> line 57
- *   +0x0038 -> line 52
- *   +0x003c -> line 57
- *   +0x0040 -> line 49
- *   +0x0044 -> line 55
- *   +0x0048 -> line 47
- *   +0x004c -> line 52
- *   +0x0050 -> line 49
- *   +0x0054 -> line 55
- *   +0x0058 -> line 47
- *   +0x005c -> line 57
- *   +0x0060 -> line 49
- *   +0x0064 -> line 53
- *   +0x0068 -> line 54
- *   +0x006c -> line 57
- *   +0x0074 -> line 58
- *   +0x0084 -> line 59
- *   +0x0098 -> line 60
- *   +0x00a8 -> line 61
- *   +0x00b8 -> line 63
- *   +0x00bc -> line 64
- *   +0x00c0 -> line 63
- *   +0x00cc -> line 64
- *   +0x00d0 -> line 63
- *   +0x00d4 -> line 64
- *   +0x00d8 -> line 63
- *   +0x00dc -> line 64
- *   +0x00e0 -> line 63
- *   +0x00e4 -> line 64
- *   +0x00ec -> line 65
- * Place reconstructed statements at these boundaries;
- * compare a candidate object's line table as an extra checkpoint.
- */
-void GLI_vSetDummyLighting(void)
-{
-    float light_diffuse[4];
-    float light_direction[4];
-    /* Not original source, needs cleaning up: retail negates these at runtime (neg.s); debug lists only the two arrays. */
-    float x = 0.3f, y = 0.2f, z = -1.0f;
-
-    light_direction[0] = -x;
-    light_direction[1] = -y;
-    light_direction[2] = -z;
-    light_direction[3] = 0.0f;
-    light_diffuse[0] = 0.4f;
-    light_diffuse[1] = 0.4f;
-    light_diffuse[2] = 0.4f;
-    light_diffuse[3] = 1.0f;
-
-    PS2glLightfv(0x4000, 0x1200, light_ambient0);
-    PS2glLightfv(0x4000, 0x1201, light_diffuse);
-    PS2glLightfv(0x4000, 0x1202, light_specular0);
-    PS2glLighti(0x4000, 0x1205, 0x40);
-    PS2glLightfv(0x4000, 0x1203, light_direction);
-
-    ambientMaterial[0] = ambientMaterial[1] = ambientMaterial[2] = 0.1f;
-    PS2glMaterialfv(0x404, 0x1200, ambientMaterial);
 }

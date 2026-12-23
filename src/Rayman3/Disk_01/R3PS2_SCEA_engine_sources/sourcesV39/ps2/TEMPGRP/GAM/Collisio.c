@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Collisio.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -16,10 +14,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-
-int COL_g_lMaxNumberOfCollisions;
+int COL_g_lMaxNumberOfCollisions = 75;
 int COL_g_lNbElementsInTable;
 int COL_g_stCollisionCaseReal;
 unsigned char g_ucIsEdInGhostMode;
@@ -314,13 +309,4 @@ void COL_fn_vStaticCollisionWithPartOfTreeForSector(HIE_tdstSuperObject_* _p_stE
     {
         COL_fn_vStaticCollisionWithPartOfTreeForSector(_p_stEngineObj, pChild, _p_stDynamicGeoColl, _p_stStartMatrix, _p_stEndMatrix);
     }
-}
-
-void fn_vFirstInitEngineClock(void)
-{
-
-    TMR_fn_wInitLibrary();
-
-    g_stEngineStructure.stEngineTimer.sTimerHandle = TMR_fn_wCreateTimer(1);
-    g_stEngineStructure.stEngineTimer.ulTickPerMS = fn_ulTimerTickPerSecond(1) / 1000;
 }

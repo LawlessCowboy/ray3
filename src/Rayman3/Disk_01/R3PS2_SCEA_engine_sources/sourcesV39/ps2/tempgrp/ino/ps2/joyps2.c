@@ -1,12 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
+#include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct stButtonCaps stButtonCaps;
-typedef struct SVG_stMCStatus_ SVG_stMCStatus_;
 typedef struct stDevice stDevice;
 typedef struct anon_0 anon_0;
 typedef struct stAxisCaps stAxisCaps;
@@ -16,12 +13,6 @@ typedef struct PS2_tdstControllerData_ PS2_tdstControllerData_;
 
 struct stButtonCaps {
     int m_lRange; /* +0x0 */
-};
-
-struct SVG_stMCStatus_ {
-    int iPort; /* +0x0 */
-    int iSlot; /* +0x4 */
-    int iStatus; /* +0x8 */
 };
 
 struct stDevice {
@@ -64,9 +55,9 @@ struct PS2_tdstControllerData_ {
     unsigned char a12_ucReserved[12]; /* +0x14 */
 };
 
-SVG_stMCStatus_ g_axPadMapping[2];
+SVG_stMCStatus_ g_axPadMapping[2] = { { 0, 0, 0 }, { 1, 0, 0 } };
 static int gs_iScePadInit;
-signed char INO_aJoyUsedByAI[16];
+signed char INO_aJoyUsedByAI[16] = { 0 };
 static int gs_a_DeconnectedJoy[2];
 static int gs_a_InitializedJoy[2];
 __int128 a_u128PadDmaBuf[2][16];
@@ -88,11 +79,28 @@ short fn_wJoyGetJoystickState(short _wJoystickNum, stJoystickState* _p_stJoyStat
 void* memcpy(void* dst, const void* src, size_t n);
 short fn_wJoyGetJoystickState(short _wJoystickNum, stJoystickState* _p_stJoyState, stJoystickCaps* _p_stJoyCaps);
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c lines 325–587 */
-
 int fn_bIsEngineInPause(void);
 int scePadRead(int port, int slot, unsigned char* rdata);
 inline short INOPS2_fn_wIsDualShockId(unsigned char _ucId);
+
+extern int scePadGetState(int port, int slot);
+extern unsigned int fn_ulTimerWaitTicksPerSecond(void);
+extern void fn_vTimerWait(unsigned int ulTicksToWait);
+
+int INOPS2_fn_iWaitCmd(int _iPort, int _iSlot, int time_to_wait)
+{
+    int iSceInfo;
+
+    if ((time_to_wait >= 0) && (time_to_wait < 50)) {
+        time_to_wait = 50;
+    }
+
+    while (((iSceInfo = scePadGetState(_iPort, _iSlot)) == 5) && (time_to_wait >= 0)) {
+        fn_vTimerWait((unsigned int)((float)time_to_wait * (float)fn_ulTimerWaitTicksPerSecond() / 1000.0f));
+    }
+
+    return iSceInfo;
+}
 
 inline void INOPS2_fn_vDeadZone(unsigned char* _p_ucValue)
 {
@@ -231,7 +239,6 @@ short fn_wJoyGetJoystickState(short _wJoystickNum, stJoystickState* _p_stJoyStat
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c lines 598–605 */
 short INOPS2_fn_wInit(void)
 {
     if (gs_iScePadInit)
@@ -240,7 +247,6 @@ short INOPS2_fn_wInit(void)
     return gs_iScePadInit == 1 ? 1 : -1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c lines 623–684 */
 int scePadPortOpen(int port, int slot, void* addr);
 int scePadGetState(int port, int slot);
 void fn_vUpdateIsFfbTable(unsigned char _ucJoyNb);
@@ -275,7 +281,6 @@ short INOPS2_fn_wRegisterJoystick(short _wJoystickNum)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c lines 723–729 */
 short INOPS2_fn_wJoyGetJoystickCaps(int _unused, stJoystickCaps* _p_stJoyCaps)
 {
     _p_stJoyCaps->m_a_stAxisCaps[0].m_lRange = 128;
@@ -285,7 +290,6 @@ short INOPS2_fn_wJoyGetJoystickCaps(int _unused, stJoystickCaps* _p_stJoyCaps)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c lines 737–765 */
 int scePadGetState(int port, int slot);
 int scePadSetMainMode(int port, int slot, int offs, int lock);
 int scePadSetActAlign(int port, int slot, const unsigned char* data);
@@ -361,13 +365,11 @@ short INOPS2_fn_wJoyCheckConnection(short _wJoystickNum)
     return 1;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c lines 772–773 */
 short INOPS2_fn_wJoyCheckConnectionFast(short _wJoystickNum)
 {
     return !gs_a_DeconnectedJoy[(int)_wJoystickNum];
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c lines 791–802 */
 short INOPS2_fn_wReadJoystick(stDevice* _p_stDev)
 {
     stJoystickState* p_stState;
@@ -387,7 +389,6 @@ short INOPS2_fn_wReadJoystick(stDevice* _p_stDev)
     return wReturn;
 }
 
-/* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\ino\ps2\joyps2.c lines 27–28 */
 unsigned short INO_fn_uwJoyPreviousDirections(stDevice* _hDev)
 {
     return ((stJoystickState*)_hDev->m_p_stLastState)->m_uwDirections;

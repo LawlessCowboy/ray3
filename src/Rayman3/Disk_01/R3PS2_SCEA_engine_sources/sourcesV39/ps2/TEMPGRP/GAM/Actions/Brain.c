@@ -1,6 +1,4 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\Brain.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/AI.h"
@@ -13,15 +11,9 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstCsaList_ tdstCsaList_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-typedef struct tdstZdxList_ tdstZdxList_;
-typedef struct tdstZoneSetList_ tdstZoneSetList_;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -116,6 +108,11 @@ void fn_vReinitAI(AI_tdstMind_* p_stMind);
 void fn_vSecondPassOfMindLoading(AI_tdstMind_* p_stMind, unsigned char bIsInFix, tdeObjectTreeInit_ eObjectInit);
 void AI_fn_vInsertDsgVarInSAI(AI_tdstMind_* p_stMind);
 
+unsigned int fn_ulBrainSizeOf(void)
+{
+    return 0xC;
+}
+
 /* Inlined mind accessor (original name unknown). Retail loads the mind before
  * calling fn_bIsInFix for fn_vSecondPassOfMindLoading's arguments, which MWCC
  * only does when both arguments are calls; a plain field chain is loaded after. */
@@ -198,11 +195,4 @@ void fn_vBrainDesinit(tdstEngineObject_* p_stObject)
 void fn_vBrainCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _p_stObjectSrc)
 {
     fn_vSimulateMindAllocationFromAnotherMind(_p_stObjectSrc->h_Brain->p_stMind, _p_stObjectDest->h_Brain->p_stMind);
-}
-
-void fn_vFreeLevelAllowedMemory(void)
-{
-    GLI_TEX_vKillMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
-    PLD_fn_vUnLoadLevel();
-    HMU_fn_vSetMemoriesInFixMode();
 }

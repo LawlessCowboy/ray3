@@ -1,10 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\fmn\cdread.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct _CD_FILE_Internal_ _CD_FILE_Internal_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -68,6 +65,11 @@ void CD_Init(void);
 /* Debug info says void, but the result is passed on to CD_OpenFile. */
 char* FMN_SCE_ConvertPath2DVD(char* buffer);
 
+void CD_SetCallBack(void* FunctionPointer)
+{
+    CD_ProgressCallBack = (int)FunctionPointer;
+}
+
 void CD_Init(void)
 {
     int Handle;
@@ -101,11 +103,11 @@ int CD_OpenFile(char* FileName)
     p = &gs_CD_Files[Handle];
     sceCdDiskReady(0);
     for (i = 0; FileName[i] != 0; i++) {
-        *(char*)((int)pTempName + i) = toupper(FileName[i]);
-        if (*(char*)((int)pTempName + i) == '/')
-            *(char*)((int)pTempName + i) = '\\';
+        pTempName[i] = toupper(FileName[i]);
+        if (pTempName[i] == '/')
+            pTempName[i] = '\\';
     }
-    *(char*)((int)pTempName + i) = 0;
+    pTempName[i] = 0;
     strcpy(pTempName, FMN_SCE_AddBaseDirectory(pTempName));
     if (strstr(pTempName, ":") != NULL)
         pName = strstr(pTempName, ":") + 1;

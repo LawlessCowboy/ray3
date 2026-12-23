@@ -1,11 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SAI\SAI_Pub.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
 #include <stddef.h>
 #include "r3/SAI.h"
-
-/* Recovered aggregate layouts from MWCC debug type records. */
 
 SAI_tdstInternalStructure_ SAI_g_stInternalStructure;
 
@@ -107,28 +103,4 @@ int SAI_fn_bInsertArrayInTable(void* param0, unsigned int _ulSize, int _eFlags)
 int SAI_fn_bInitAllWhen(int _eUserFlags)
 {
     return SAI_fn_bInitAllTableWhen(&SAI_g_stInternalStructure, _eUserFlags);
-}
-
-unsigned short SAI_fn_eVerifyFlags(unsigned short eFlags)
-{
-    eFlags &= 0x3FF;
-
-    if (((eFlags & 0x40) && (eFlags & 0x80)) || ((eFlags & 0x100) && (eFlags & 0x200)))
-    {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(8, g_ucSAIModuleId, 0, 5, -1, 255, 255, NULL);
-    }
-
-    if ((eFlags & 0x40) || (eFlags & 0x80))
-        eFlags |= 4;
-
-    if ((eFlags & 0x100) || (eFlags & 0x200))
-        eFlags |= 8;
-
-    if ((eFlags & 0x80) || (eFlags & 0x200))
-    {
-        if (eFlags & 0x32)
-            Erm_fn_v_UpdateLastError(8, g_ucSAIModuleId, 0, 9, -1, 255, 255, NULL);
-    }
-
-    return eFlags;
 }

@@ -1,11 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\ps2\ps2init.c */
-/* Language: C */
-/* Compiler: MW MIPS C Compiler */
 
+#include "r3/Version.h"
 #include <stddef.h>
 #include "r3/ENG.h"
 
-/* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct anon_19 anon_19;
 typedef struct anon_6 anon_6;
 typedef struct anon_2 anon_2;
@@ -22,8 +20,6 @@ typedef struct anon_7 anon_7;
 typedef struct anon_10 anon_10;
 typedef struct anon_15 anon_15;
 typedef struct anon_8 anon_8;
-typedef struct anon_16 anon_16;
-typedef struct anon_9 anon_9;
 typedef struct anon_11 anon_11;
 typedef struct anon_20 anon_20;
 typedef struct anon_22 anon_22;
@@ -183,37 +179,6 @@ struct anon_8 {
     long testbaddr; /* +0x58 */
 };
 
-struct anon_16 {
-    unsigned int DIR : 1; /* bit 0, byte +0x0 */
-    unsigned int p0 : 1; /* bit 1, byte +0x0 */
-    unsigned int MOD : 2; /* bit 2, byte +0x0 */
-    unsigned int ASP : 2; /* bit 4, byte +0x0 */
-    unsigned int TTE : 1; /* bit 6, byte +0x0 */
-    unsigned int TIE : 1; /* bit 7, byte +0x0 */
-    unsigned int STR : 1; /* bit 8, byte +0x0 */
-    unsigned int p1 : 7; /* bit 9, byte +0x0 */
-    unsigned int TAG : 16; /* bit 16, byte +0x0 */
-};
-
-struct anon_9 {
-    anon_16 chcr; /* +0x0 */
-    unsigned int p0[3]; /* +0x4 */
-    int madr; /* +0x10 */
-    unsigned int p1[3]; /* +0x14 */
-    unsigned int qwc; /* +0x20 */
-    unsigned int p2[3]; /* +0x24 */
-    _sceDmaTag* tadr; /* +0x30 */
-    unsigned int p3[3]; /* +0x34 */
-    int as0; /* +0x40 */
-    unsigned int p4[3]; /* +0x44 */
-    int as1; /* +0x50 */
-    unsigned int p5[3]; /* +0x54 */
-    unsigned int p6[4]; /* +0x60 */
-    unsigned int p7[4]; /* +0x70 */
-    int sadr; /* +0x80 */
-    unsigned int p8[3]; /* +0x84 */
-};
-
 struct anon_11 {
     unsigned long NLOOP : 15; /* bit 0, byte +0x0 */
     unsigned long EOP : 1; /* bit 15, byte +0x0 */
@@ -323,7 +288,11 @@ void ClearVRAM(unsigned char r, unsigned char g, unsigned char b, unsigned char 
     sceGifPkAddGsData(&gif_pkt, (unsigned long)0x10 << 16);
     sceGifPkAddGsData(&gif_pkt, 0x4c);
 
+#if R3_VERSION == R3_EU
+    sceGifPkAddGsData(&gif_pkt, (unsigned long)sceGszbufaddr(0, 640, 448) | ((unsigned long)0x31 << 24) | ((unsigned long)1 << 32));
+#else
     sceGifPkAddGsData(&gif_pkt, (unsigned long)sceGszbufaddr(0, 512, 512) | ((unsigned long)0x31 << 24) | ((unsigned long)1 << 32));
+#endif
     sceGifPkAddGsData(&gif_pkt, 0x4e);
 
     sceGifPkAddGsData(&gif_pkt, 0);
@@ -350,9 +319,4 @@ void ClearVRAM(unsigned char r, unsigned char g, unsigned char b, unsigned char 
     sceGifPkTerminate(&gif_pkt);
     sceDmaSendN(dmaGIF, (void*)(gif_pkt.pBase & 0x0fffffff), sceGifPkSize(&gif_pkt));
     sceGsSyncPath(0, 0);
-}
-
-GEO_tdstVisualSet_* PO_fn_hGetVisualSet(PO_tdstPhysicalObject_* _hPhysicalObject)
-{
-    return *(GEO_tdstVisualSet_**)_hPhysicalObject;
 }
