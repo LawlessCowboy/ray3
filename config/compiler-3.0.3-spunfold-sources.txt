@@ -8,7 +8,7 @@
 # (2016/2028 under every stock build); its recorded matches were rechecked under this compiler.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/CsSphElt.c
 # Files with (T*)(int)array / (int)array + i*n stack-array casts moved here 2026-12-17 (user-approved): every recorded match in each file was rechecked under this compiler and none was lost (SDLInterpol 9, morph 17, IntersGO 4, KeyMenu2D 5, Sectmir 6, Functio1 47, WaterFx 18, PlayAnim 34, a3x_intn 16, camera 4, u_LoadingScreen 11, HiePick 4, ZdxStuff 24, AGO2 60, AGO3 107).
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLInterpol.cpp
+# SDLInterpol.cpp left the patched compilers on 2026-12-23 (every recorded match holds without them).
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MOR/specif/morph.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/IntersGO.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/KeyMenu2D.c

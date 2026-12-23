@@ -11,7 +11,7 @@
 # (-77) and PS2GL_Matrix.c (-2) gain under this build but lose recorded matches, so
 # they are not listed. Add a file only if every recorded match in it still MATCHes
 # and at least one more function matches. Paths are repo-relative.
-src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_PixelOperation.c
+# PS2GL_PixelOperation.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 src/Rayman3/dev/R3/Version13/ps2/PS2GL20/Src/PS2GL/PS2GL_Lists.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/AiFuncSound.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Shooter.c
@@ -86,9 +86,9 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/IntersG
 # SDLLights.cpp (user-approved 2026-12-16): GLI_vSetParaSphericalLight matches only under unfold (stVect copy via ((int*)&stVect)[i]); the 4 recorded matches in the file still MATCH.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLLights.cpp
 # GEO/GeoMem.c (user-approved 2026-12-16): fn_uiGetSomeBytes matches only under unfold (_puiArray[i - 1] offset kept unfolded, with optimization_level 4); sole function in the file.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoMem.c
+# GeoMem.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # GEO/GEO_Ed/GeoBdvEd.c (user-approved 2026-12-17): GEO_fn_vAddObjectToSphere matches only under unfold; other recorded matches in the file re-checked.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GEO_Ed/GeoBdvEd.c
+# GeoBdvEd.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # mat/matsprot.c (user-approved 2026-12-17): ISI_hComputeBlendRLI matches only under unfold; other recorded matches in the file re-checked. Unfold takes precedence over the 3.0.3 list entry.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/mat/matsprot.c
 # GliGlou/Drivers/PS2GL/Src/SFX/WaterFx.cpp (user-approved 2026-12-17): Process__9C_WaterFxFv matches only under unfold; other recorded matches in the file re-checked. Unfold takes precedence over the 3.0.3 list entry.

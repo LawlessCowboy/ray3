@@ -8,14 +8,14 @@
 # most of the earlier 3.0.3 evidence. Paths are repo-relative.
 # Add a file only with that evidence: every recorded match in it must still
 # MATCH under 3.0.3 and at least one more function must match.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIBase/Getset.c
+# Getset.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # AITools.c: fn_xRealModuloAround is byte-exact (100/100, lines ok) under the
 # 3.0.1 game build, because 3.0.3 pads the two short FP loops one nop less.
 # The file STAYS on 3.0.3 anyway: measured, moving it to 3.0.1 loses four
 # recorded matches (fn_vConvertColorToParam, fn_ucIsThereFloatIfYesConvertItToInteger,
 # fn_xDistanceBetweenPersoAndWP, fn_vGetCenterOfBoundingVolume) and gains one,
 # so the trade is -4/+1.  Verified 11/11 under 3.0.3, 7/11 under 3.0.1.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/AITools.c
+# AITools.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedur.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO2.c
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/SOL.c
@@ -36,7 +36,7 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mcmngr.
 # conversion, which 3.0.1 lowers to a jal fptoui.  With the functions in their
 # original source-line order (retail emits them in reverse), all nine
 # functions MATCH under 3.0.3-pad7b; under 3.0.1 the file matches 8/9.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Clock.c
+# Clock.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # AI/AIGame/Function.c: the file needs both builds, so this entry trades one
 # match for three. fn_p_stDistanceToPerso, fn_p_stMathFunctionInt and
 # fn_p_stSAV2SaveFunction are byte-exact only under 3.0.3-020716 (3.0.1 keeps
@@ -114,15 +114,15 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/AlwAct.
 # sndpostponedplay.cpp: fs_bIsPending__13PostponedPlayFP16CExtraEventActor
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndpostponedplay.cpp
 # MECTools.c: MEC_fn_vComputeInertiaTranslation
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/MEC/MECTools.c
+# MECTools.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # cineinfo.c: CAM_fn_vUpdateTargetPosition
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Actions/cineinfo.c
+# cineinfo.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # SDLRefs.cpp: Process__22C_SdlRef_TextureMatrixFv
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLRefs.cpp
+# SDLRefs.cpp left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # Procedu1.cxx: fn_p_stReleaseAnalogJoystick
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/Procedu1.cxx
 # mc_menu.c: MC_AskForInsertion
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SVG/mc_menu.c
+# mc_menu.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # SDLMain.cpp: PreprocessLightingForCheap__14C_CharacterSdlFP20HIE_tdstSuperObject_, __ct__17CSpriteControllerFUi
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLMain.cpp
 # TextFrmt.c: TEXT_vComputeLengthOgString
@@ -134,18 +134,18 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAni
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/ERM/CpaError.c
 # SFX/GrassFx.cpp: C_GrassFx::Display inlines float-to-unsigned (3.0.1 calls
 # fptoui); the file's 6 recorded matches all hold.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SFX/GrassFx.cpp
+# GrassFx.cpp left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # AI/AIGame/ProcRay2.cxx: fn_p_stMiscProcOnTypeOfWP folds its stack byte read and
 # loses a loop nop only under 3.0.3; the file's 41 recorded matches all hold.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/ProcRay2.cxx
 # a3x_intn.c: +fn_v_InitSinTab (delay-slot scheduling around the f30 float-to-int helper; 3.0.1 leaves 4 register rows), inline (unsigned)float in fn_vComputeFinalFrameMatrix; none of its 7 recorded matches lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/PlayAnim/Interpol/a3x_intn.c
 # GAM/GameEng.c: +fn_vToggleCinemascope (store scheduling) on the patched build, and fn_vEngine reaches retail's size; none of its 11 recorded matches lost.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameEng.c
+# GameEng.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # GAM/Objinit.c: +fn_vForceActiveAnObject (3.0.3 folds &v.xX of the int-copied stack vectors
 # around the VU0 MAT_fn_vApplyOnVertex inline while keeping &v.xY/&v.xZ in registers, as
 # retail does; 3.0.1 is 4 bytes longer). All 22 recorded matches still MATCH under both (-0/+1).
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/Objinit.c
+# Objinit.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # GAM/GamSave2.c: +SAV2_fn_xGetAValueAtIndex (3.0.3 allocates the array element address
 # base-first, addu a0,a0,a1, as retail; 3.0.1 swaps the registers under every index spelling)
 # and +SAV2_fn_bUpdateAllDataFromLoadedFile (register allocation; 3.0.1 misses it). The 23
@@ -163,7 +163,7 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Dri
 # which schedules the vertical-angle reload after the pi/2 constant's lui as
 # retail does; 3.0.1 issues the lwc1 first. The 14 other recorded matches in the
 # file are unchanged under 3.0.3 (15/20).
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/AI/AIGame/CAM_Tool.c
+# CAM_Tool.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # GliGlou/Drivers/PS2GL/Src/SendMat.c: GLI_vSendStaticMaterialToViewport's
 # MTH_M_xRealToLong conversions are scheduled as retail only under 3.0.3
 # (3.0.1 issues the zero-extension right after the asm mfc1). All 16 recorded
@@ -176,7 +176,7 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Dri
 # CsSphElt.c: moved for the permuter. COL_fn_vCollideStaticSphereWithStaticSphere is 1612/1612 under 3.0.3 (1632/1612 under 3.0.1, which materialises &tmp for the swap copy) with 44 scheduling rows left around the inlined MAT_fn_vApplyOnVertex copy-out. The two recorded matches (COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes, ...WithStaticElements) still MATCH under 3.0.3.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/COL/CsSphElt.c
 # SDLInterpol.cpp: trial under 3.0.3 (user-approved 2026-11-26) so GLI_vInterpolAllNormalMatrix gets retail delay-slot fills around the VU0 asm helper.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SDLs/SDLInterpol.cpp
+# SDLInterpol.cpp left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # DisplayMenu2D.c: trial under 3.0.3 (user-approved 2026-12-01): fn_vDrawRecapPage matches under both compilers and all 16 recorded matches hold; fn_vDrawGlobalInfo drops from 69 to 8 rows, Cinematic 14, Classic 30.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c
 # camera.cxx: gains GLI_vGet3DVertexFromScreenPos (3.0.1 keeps stack-local addresses in registers where retail folds them into off(sp), 664/652) and GLI_xAdjustCameraToViewport2 reaches its retail size; recorded GLI_xAdjustCameraToViewport still matches. Added under the standing no-loss rule, reported to the user 2026-12-06.
@@ -186,10 +186,10 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/SCT/Sectmir
 # GAM/specif/ps2/Demos.c: +1 (DEMO_fn_vReadAndTreatAllExtendedFlag, 7368/7368 only under 3.0.3-pad7b: inline float->unsigned conversion and the case 35 loop-padding nops); all 20 other recorded matches still MATCH, 0 lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/specif/ps2/Demos.c
 # GAM/GameMenu2D/PS2Menu2D.c: +1 (InitPS2Menu2DTextures 300/300 only under 3.0.3-pad7b: 3.0.3 splits the large negative store offset as lui at,0xfffc / sw -0x420(at), 3.0.1 computes the whole constant); all 7 other recorded matches kept.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/PS2Menu2D.c
+# PS2Menu2D.c left the patched compilers on 2026-12-23 (every recorded match holds without them).
 # fmn/sceecd.c: ReadDirInCache matches (512/512) only under 3.0.3 (3.0.1 stores g_NbSectRead and spindlctrl in the wrong order); SearchSectorCache and CD_SetCallBack still match, 0 lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/fmn/sceecd.c
 # GeoObj2.c: GEO_xComputeObjectNormals matches under pad7b (no loss: GEO_vComputeObjectParallelBox still matches)
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GEO/GeoObj2.c
 # GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c (user-approved 2026-12-19): the unit moves from 3.0.1 to 3.0.3-pad7b, which 63 of its 65 functions need (AE_DrawDeformedScreen, AE_DrawMatrixDeformation, the water and filter functions). DoFullScreenWaterEffect and DoFullScreenWaterEffectForMirror stay on 3.0.1 through function overrides. The per-function pad7b overrides for this file are now redundant but harmless.
-src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SFX/u_effects.c
+# u_effects.c left the patched compilers on 2026-12-23 (every recorded match holds without them).

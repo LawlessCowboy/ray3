@@ -151,3 +151,22 @@ GEO_vGetFaceSurfaceSpeed 3.0.3
 # instructions of asm-disabled functions loses 11 (fn_vEngine, DisplayShadowVolumes,
 # PLD_fn_vLoadLevel, ...), so the named-variable condition is needed.
 GLI_vRecomputeCharacterNormalsReal 3.0.3-pad7b-asmvars
+# 2026-12-23: single functions that need the other retail compiler after their unit left
+# the patched compilers (build/joint/no_patched_compilers/REPORT.md).
+fn_xRealModuloAround 3.0.1
+CAM_memcpy 3.0.1
+CAM_fn_vResetArrayOfTransparentSuperObject 3.0.1
+fn_ulDetermineUsefulDT 3.0.3
+fn_vEngine 3.0.3
+FreeMenu2DTextures 3.0.1
+fn_vForceActiveAnObject 3.0.3
+Process__22C_SdlRef_PointLightingFv 3.0.1
+GrassFx_vProcessAndDisplay 3.0.1
+GLIPS2_vInitMatrixDeformation 3.0.1
+MEC_fn_hGetFatherActor 3.0.1
+MC_WaitForXAndOButtonRelease 3.0.1
+MC_WaitForXAndTriangleButtonRelease 3.0.1
+MC_WaitForSquareAndTriangleButtonRelease 3.0.1
+MC_WaitForXButtonRelease 3.0.1
+MC_WaitForTriangleButtonRelease 3.0.1
+MC_WaitForSquareButtonRelease 3.0.1
