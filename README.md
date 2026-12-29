@@ -28,12 +28,13 @@ located by `tools/target_map.py` and recorded in their own manifests.
 | **All functions** | **5,334 / 5,334** | **5,337 / 5,337** | **5,338 / 5,338** |
 | **All code bytes** | **1,806,412 (100%)** | **1,811,824 (100%)** | **1,812,776 (100%)** |
 | Translation units fully matched | 343 / 343 | 343 / 343 | 343 / 343 |
-| Data bytes | 137,362 / 141,992 (96.74%) | not checked | not checked |
+| Data bytes | 137,932 / 137,939 (99.99%) | 138,107 / 138,114 (99.99%) | 138,145 / 138,152 (99.99%) |
+| Data objects | 1,622 / 1,623 | 1,627 / 1,628 | 1,626 / 1,627 |
 | Manifest | `config/matches.json` | `config/matches-usa.json` | `config/matches-eu.json` |
 
-Every in-scope function byte-matches on all three releases. Data is the
-remaining matching work: 1,571 of 1,881 Korean data objects are recorded, and
-data has not been checked for USA or Europe.
+Every in-scope function byte-matches on all three releases, and so does all
+in-scope initialised data except one unreferenced 7-byte string (`"ReInit"`) in
+each. Uninitialised data (BSS) is not checked.
 
 "Matching" here is per function and per data object. The project does not yet
 link a byte-identical ELF, and part of the code still depends on patched
@@ -43,9 +44,10 @@ builds of the compiler (see the compiler notes below).
 
 - Regenerate them with `python3 tools/match.py coverage` and
   `python3 tools/match.py tus --summary`; add `--target usa` or `--target eu`
-  for the other releases. `coverage` currently fails on the stripped targets at
-  its data step, so their function and byte figures come from the same
-  calculation with data left out.
+  for the other releases. `check-data` takes the same `--target`.
+- Data scope excludes objects belonging to third-party code (the Sony SDK,
+  runtime and `usnd::`/`std::` classes) and a few temporaries that come from
+  library header functions.
 - USA and European totals differ from Korea's because of code that only those
   releases have (listed in `config/targets/<target>-extra.tsv`).
 - Out of scope and excluded from these totals: 177 library header functions
@@ -76,11 +78,10 @@ builds of the compiler (see the compiler notes below).
 
 ## Roadmap
 
-1. **Match the remaining data objects**, and check data for USA and Europe.
-2. **Drop the patched compilers**, so every match uses a released build.
-3. **Keep cleaning up.** Tidy names and types, share more type definitions and
+1. **Drop the patched compilers**, so every match uses a released build.
+2. **Keep cleaning up.** Tidy names and types, share more type definitions and
    replace matching workarounds with readable source wherever the match holds.
-4. **Port to PC (long term).** Use the matched source as the basis for a native
+3. **Port to PC (long term).** Use the matched source as the basis for a native
    PC port, replacing the PS2-specific layers (PS2GL rendering, VU microcode,
    sound, input, memory card) with portable implementations.
 
@@ -326,15 +327,14 @@ export workflow.
 ## Contributing
 
 Contributions are very welcome, whether you are an experienced decompiler or
-just curious. Data objects still need matching, some matches still rely on
+just curious. Some matches still rely on
 patched compilers, the source can be made more readable, and tooling,
 documentation and research into compiler behaviour all help. You do not need to
 own the game to improve the tools or docs, and AI-assisted work is welcome as
 long as every claimed match is verified by `tools/match.py`.
 
 To get started, read [AGENTS.md](AGENTS.md) for the matching workflow, pick a
-data object with `python3 tools/match.py check-data SOURCE` or a source file to
-tidy, and open a pull request against `main`. Questions, ideas and partial findings are
+source file to tidy or a patched-compiler match to move to a released compiler, and open a pull request against `main`. Questions, ideas and partial findings are
 welcome too: open an issue, or record a failed attempt with its diagnosis so
 the next person can pick it up.
 

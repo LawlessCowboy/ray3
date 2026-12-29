@@ -464,7 +464,7 @@ R3_TARGET=eu python3 tools/sweep.py FUNCTION variants.py   # tools that import m
   `config/targets/<t>-extra.tsv`: `target_address size name source [kind]`,
   kind `function` (default), `object`, or `local` (a function static).
 - Targets have no debug info: `lines=n/a`, and the owning unit and signature
-  come from the Korean index. `check-data` is Korean-only.
+  come from the Korean index. `check-data` takes the same `--target`.
 - A change for a target must leave Korea byte-identical: run `verify-recorded`
   (Korean) for the touched units before and after.
 
