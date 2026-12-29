@@ -274,7 +274,7 @@ float fn_xAngleVectorXOY(MTH3D_tdstVector_* stVectorU, MTH3D_tdstVector_* stVect
     float xCross;
     vUtemp.xX = stVectorU->xX;
     vUtemp.xY = stVectorU->xY;
-    *(int*)&vUtemp2.xZ = 0;
+    vUtemp2.xZ = 0.0f;
     *(int*)&vUtemp.xZ = 0;
     vUtemp2.xX = stVectorV->xX;
     vUtemp2.xY = stVectorV->xY;

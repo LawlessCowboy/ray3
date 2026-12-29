@@ -123,10 +123,6 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor);
 void CINE_fn_pResetCineList(void);
 CINE_tdstCine_* CINE_fn_pFindCine(char* szName);
 
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
 void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor);
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 extern unsigned int g_ulMode;
@@ -474,8 +470,6 @@ static inline void HIE_fn_vValidateGlobalMatrix(HIE_tdstSuperObject_* _hSprObj)
     (hAnchor)->lNumberOfElementsDyn++; \
 }
 
-#pragma push
-#pragma opt_lifetimes off
 void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
 {
     CINE_tdstCineActor_* hElement;
@@ -588,7 +582,6 @@ void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
     }
     hCine->bPlaying = 1;
 }
-#pragma pop
 
 void fn_vStopEngineCinematics(CINE_tdstCine_* hCine)
 {
@@ -696,7 +689,6 @@ void fn_vStopEngineCinematics(CINE_tdstCine_* hCine)
     }
 }
 
-#pragma optimize_for_size off
 CINE_tdstCine_* CINE_fn_hGetCineAtIndex(int iPos)
 {
     int iIndex;
@@ -711,4 +703,3 @@ CINE_tdstCine_* CINE_fn_hGetCineAtIndex(int iPos)
     }
     return hCine;
 }
-#pragma optimize_for_size reset

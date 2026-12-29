@@ -2855,13 +2855,6 @@ static inline unsigned char fn_bIsTypeOfGMTCollide(HIE_tdstSuperObject_* p_Super
     return fn_bZDMMaterialMatch(p_stDynamReport->m_stGround.hCollidedMaterial, xTestMask);
 }
 
-#pragma opt_lifetimes off
-#pragma opt_strength_reduction off
-
-#pragma opt_lifetimes reset
-#pragma opt_strength_reduction reset
-
-
 tdstNodeInterpret_* fn_p_stComparisonCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     float xParam2;
@@ -2956,7 +2949,6 @@ tdstNodeInterpret_* fn_p_stComparisonCondition(HIE_tdstSuperObject_* p_SuperObjP
 }
 
 #pragma opt_lifetimes off
-#pragma opt_strength_reduction off
 tdstNodeInterpret_* fn_p_stBooleanCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     int l1;
@@ -3011,7 +3003,6 @@ tdstNodeInterpret_* fn_p_stBooleanCondition(HIE_tdstSuperObject_* p_SuperObjPers
         return p_stTree;
     }
 }
-#pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
 
 tdstNodeInterpret_* fn_p_stButtonCondition(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)

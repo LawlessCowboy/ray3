@@ -248,9 +248,6 @@ void GEO_xComputeIndexUsedByElements(GEO_tdstGeometricObject_* p_stObj);
 void GEO_vInitGeometricObject(GEO_tdstGeometricObject_* p_stObjectToCreate, short xNbPoints, short xNbElements);
 
 #pragma auto_inline on
-
-#pragma auto_inline reset
-#pragma auto_inline on
 void GEO_xComputeIndexUsedByElements(GEO_tdstGeometricObject_* p_stObj)
 {
     unsigned char aDEF_ulCountBuffer[625];
@@ -268,11 +265,12 @@ void GEO_xComputeIndexUsedByElements(GEO_tdstGeometricObject_* p_stObj)
             memset(aDEF_ulCountBuffer, 0, (p_stObj->xNbPoints + 7) >> 3);
             for (xTriangleIndex = 0; xTriangleIndex < p_stLocalElement->xNbFaces; xTriangleIndex++)
             {
-                /* Not original source: temp assignment found by the permuter. */
                 xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[0];
-                ((unsigned char*)aDEF_ulCountBuffer)[(unsigned int)xObjIndex / 8] |= (unsigned char)(1 << (p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[0] & 7));
-                ((unsigned char*)aDEF_ulCountBuffer)[(unsigned int)p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[1] / 8] |= (unsigned char)(1 << (p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[1] & 7));
-                ((unsigned char*)aDEF_ulCountBuffer)[(unsigned int)p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[2] / 8] |= (unsigned char)(1 << (p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[2] & 7));
+                ((unsigned char*)aDEF_ulCountBuffer)[xObjIndex / 8] |= (unsigned char)(1 << (xObjIndex & 7));
+                xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[1];
+                ((unsigned char*)aDEF_ulCountBuffer)[xObjIndex / 8] |= (unsigned char)(1 << (xObjIndex & 7));
+                xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[2];
+                ((unsigned char*)aDEF_ulCountBuffer)[xObjIndex / 8] |= (unsigned char)(1 << (xObjIndex & 7));
             }
             p_stLocalElement->xNumberOfIndexsUsed = 0;
             for (xObjIndex = 0; xObjIndex < ((unsigned int)p_stObj->xNbPoints + 7) >> 3; xObjIndex++)

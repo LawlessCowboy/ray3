@@ -384,7 +384,7 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel)
     p_uaAfterFreeSpace = (tdstFreeCell_*)p_stMyBlockInfo->p_cFirstFree;
     p_uaSizeMalloc = p_uaAfterFreeSpace;
     while (p_uaAfterFreeSpace != NULL && (unsigned int)p_uaAfterFreeSpace < (unsigned int)p_vMemBlock) {
-        p_uaNextFree = (tdstFreeCell_*)(int)p_uaAfterFreeSpace[1];
+        p_uaNextFree = (tdstFreeCell_*)p_uaAfterFreeSpace[1];
         p_uaSizeMalloc = p_uaAfterFreeSpace;
         if (p_uaAfterFreeSpace == p_uaNextFree || (char*)p_uaAfterFreeSpace == (char*)p_vMemBlock - 0x10) {
             return;
@@ -422,27 +422,21 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel)
 
 void fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel)
 {
-    /* Permuter-found match (register allocation); the dead if and the
-     * long long temporary are not original source and need cleaning up. */
-    long long new_var;
-    if (((tdstCurrentModeInfo_*)(&((tdstCurrentModeInfo_*)(new_var = g_d_stCurrentModeInfo))->ucMode))[ucChannel].ucModuleId != 0xff)
+    tdstCurrentModeInfo_* p_stInfo = (tdstCurrentModeInfo_*)g_d_stCurrentModeInfo;
+    if (p_stInfo[ucChannel].ucMode != 0xff)
     {
         fn_p_vStaAlloc(ulSize, ucChannel);
     }
     else
     {
-        if ((!((tdstCurrentModeInfo_*)(&((tdstCurrentModeInfo_*)g_d_stCurrentModeInfo)->ucMode))[ucChannel].ucModuleId) && (!((tdstCurrentModeInfo_*)(&((tdstCurrentModeInfo_*)g_d_stCurrentModeInfo)->ucMode))[ucChannel].ucModuleId))
-        {
-        }
         fn_p_vDynAlloc(ulSize);
     }
 }
 
 void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel)
 {
-    /* Permuter-found match (register allocation); the dead if re-reading the
-     * channel info is not original source and needs cleaning up. */
-    if (((tdstCurrentModeInfo_*)(&((tdstCurrentModeInfo_*)g_d_stCurrentModeInfo)->ucMode))[ucChannel].ucModuleId != 0xff)
+    tdstCurrentModeInfo_* p_stInfo = (tdstCurrentModeInfo_*)g_d_stCurrentModeInfo;
+    if (p_stInfo[ucChannel].ucMode != 0xff)
     {
         fn_vStaFree(p_vMemBlock, ucChannel);
     }
@@ -450,9 +444,6 @@ void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel)
     {
         PS2_fn_vEnterCriticalSection(&g_MmgCriticalSection);
         free((char*)p_vMemBlock - 16);
-        if (((tdstCurrentModeInfo_*)(&((tdstCurrentModeInfo_*)g_d_stCurrentModeInfo)->ucMode))[ucChannel].ucModuleId && ((tdstCurrentModeInfo_*)(&((tdstCurrentModeInfo_*)g_d_stCurrentModeInfo)->ucMode))[ucChannel].ucModuleId)
-        {
-        }
         PS2_fn_vLeaveCriticalSection(&g_MmgCriticalSection);
     }
 }

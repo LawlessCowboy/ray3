@@ -27,8 +27,6 @@ typedef struct GEOMEM_tdstEngineStructure_ {
 extern GEOMEM_tdstEngineStructure_ g_stEngineStructure;
 extern unsigned int g_uiAnotherRandom;
 
-#pragma push
-#pragma optimization_level 4
 extern unsigned char Erm_fn_ucInitErrMsg(void);
 extern void GLI_vSignalCurrentMemoryChannel(int ucCurrentChannel);
 
@@ -39,4 +37,3 @@ void GEO_xInitGEOError(void)
     GLI_vSignalCurrentMemoryChannel(255);
 }
 
-#pragma pop

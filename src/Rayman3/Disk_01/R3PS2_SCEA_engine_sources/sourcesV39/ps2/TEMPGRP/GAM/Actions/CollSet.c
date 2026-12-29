@@ -128,8 +128,6 @@ typedef struct CAM_tdstCameraConstants_ {
 extern CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
 extern CAM_tdstCameraConstants_ CAM_g_stCopyCameraConstants;
 
-#pragma optimize_for_size off
-
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void CAM_fn_vLoadCameraConstants(void);
@@ -176,8 +174,6 @@ void fn_vCollSetFree(tdstEngineObject_* p_stObject);
 tdstCollSet_* fn_h_CollSetRealAlloc(void);
 void fn_vCollSetAlloc(tdstEngineObject_* p_stObject);
 
-#pragma optimize_for_size reset
-
 unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, tdstCollSet_* _hCollSet);
 int fn_bHadToCorrectActivationList(tdstCsaList_* _p_stCsaList, int _lNumberOfState);
 
@@ -206,10 +202,6 @@ inline void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneTyp
     }
 }
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 /* Header inline (no out-of-line copy in the ELF). */
 inline tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType, tdstCollSet_* _hCollSet)
 {
@@ -234,7 +226,6 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 tdstCollSet_* fn_h_CollSetRealAlloc(void);
 int SAI_fn_bInsertCharInTable(void* _p_vValue, int _eFlags);
 
-#pragma optimize_for_size off
 void fn_vCollSetAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {

@@ -256,10 +256,6 @@ void CAM_fn_vComputeCineinfoWorkForAPosition(CAM_tdstUpdateCamera_* _p_stStruct,
 void CAM_fn_vComputeRefAxis(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* _p_stRefAxis);
 void CAM_fn_vComputeAnglesBetweenTwoVectors(tdstInternalStructurCineinfo_* _hCineinfo, MTH3D_tdstVector_* _p_stSourceVector, MTH3D_tdstVector_* _p_stTargetVector, float* _p_xHorizontalAngle, float* _p_xVerticalAngle, MTH3D_tdstVector_* _p_stRefAxisZ);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 char CAM_fn_cSendSegmentInDynamicWorld(MTH3D_tdstVector_* _p_stSource, MTH3D_tdstVector_* _p_stDest, HIE_tdstSuperObject_* _hSector, HIE_tdstSuperObject_* _hCamera, tdstCineinfo_* _hCineinfo)
 {
     SECT_tdstListOfSOCharacters_* hCharacterList;
@@ -832,7 +828,7 @@ char CAM_fn_cFindNewGoodIdealPos(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstV
     unsigned int ulCounter;
     int cFound;
 
-    *(int*)&_p_stComputeVector->xX = 0; *(int*)&_p_stComputeVector->xY = 0; *(int*)&_p_stComputeVector->xZ = 0; xPoundRef = 0.0f;
+    _p_stComputeVector->xX = 0.0f; _p_stComputeVector->xY = 0.0f; _p_stComputeVector->xZ = 0.0f; xPoundRef = 0.0f;
 
     if (_cMode & 8)
     {

@@ -294,10 +294,6 @@ inline float MTH_M_xMin(float _xA, float _xB)
 /* Not original source, needs cleaning up: scoped auto_inline makes MWCC
  * inline the recursive call one level, as in retail. */
 #pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
 void HIE_fn_vSendStaticWorldToViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSuperObject_* _hSprObj, int _DrawMask, int _lCullingResult)
 {
     HIE_tdstSuperObject_* hChild;

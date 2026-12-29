@@ -685,10 +685,6 @@ inline CExtraEventActor::CExtraEventActor(int s32_ACPObjectId)
     f_vInitActorObj(s32_ACPObjectId);
 }
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 namespace usnd {
 template <class T> struct CIdObjPtr {
     operator T*(void) const;
@@ -700,7 +696,7 @@ extern "C" int rand(void);
 extern unsigned char g_bUseMarkersForNextRequest;
 extern CMarkerNotifTarget g_oMarkerNotifTarget;
 
-extern "C" char g_szMarker[2];
+char g_szMarker[2] = "*";
 
 unsigned char CExtraEventActor::fn_bIsSoundPlaying(int s32_Handle)
 {
@@ -917,10 +913,6 @@ inline void fn_vSendRolloff(CActorResObj* po, const CRolloffParam& ro)
     po->fv_vExecCmd(0x44C, (void*)&ro);
 }
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 extern "C" void SND_fn_vGetDefaultRollOff(_RollOffParam* pst_RollOff);
 
 /* The constructor and f_vIsolate are defined out of line (original lines
@@ -978,29 +970,9 @@ extern "C" void SND_fn_iSetNbMusicMarkerSlots(int iNB);
 extern "C" int SND_fn_iGetSwitchMaterial(void);
 extern "C" void SND_fn_vSetSwitchMaterial(int iNB);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 #pragma defer_codegen off
 
 #pragma defer_codegen reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 void CMusicMarkerNotifTarget::fv_vVarDestroyed(CVar& roVar)
 {

@@ -150,26 +150,17 @@ void GAM_fn_vCheckIfDebugCamera(HIE_tdstSuperObject_** hCamera)
         *hCamera = g_stEngineStructure.h_StdCamCaracter;
 }
 
-/* The whole cinemascope block is one retail line (331): an inlined helper.
- * Retail re-reads g_bCinemascopeOn as a float (lwc1) instead of forwarding the
- * test load, and re-reads g_ulMinSize after the size stores; the volatile read
- * and the address-taken store reproduce both. The two clamp tests go through
- * int flag locals: that gives retail's v0/v1 colouring of the compared values. */
 inline void fn_vManageCinemascope(void)
 {
-    int bTooSmall;
-    int bTooLow;
     if (g_bCinemascopeOn)
     {
-        g_a2_ulSize[1] = (unsigned int)((float)g_a2_ulSize[1] - 0.1f * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (float)*(volatile int*)&g_bCinemascopeOn);
-        bTooSmall = g_a2_ulSize[1] < g_ulMinSize;
-        if (bTooSmall)
-            *(unsigned int*)&g_a2_ulSize[1] = g_ulMinSize;
+        g_a2_ulSize[1] = (unsigned int)((float)g_a2_ulSize[1] - 0.1f * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (float)g_bCinemascopeOn);
+        if (g_a2_ulSize[1] < g_ulMinSize)
+            g_a2_ulSize[1] = g_ulMinSize;
         if (g_a2_ulSize[1] > 100)
             g_a2_ulSize[1] = 100;
         g_a2_ulPos[1] = (100 - g_a2_ulSize[1]) / 2;
-        bTooLow = g_a2_ulPos[1] > (100 - g_ulMinSize) / 2;
-        if (bTooLow)
+        if (g_a2_ulPos[1] > (100 - g_ulMinSize) / 2)
             g_a2_ulPos[1] = (100 - g_ulMinSize) / 2;
         GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(0, g_a2_ulSize, g_a2_ulPos);
         if (g_bCinemascopeOn == -1 && g_a2_ulSize[1] == 100)
@@ -177,20 +168,13 @@ inline void fn_vManageCinemascope(void)
     }
 }
 
-/* The debug-camera loop: retail rotates it jump-to-test (spelled with goto),
- * keeps the never-read counter i, and keeps an empty-looking arm (bnez to the
- * step over a padded join). A dead copy into a local after the 'goto step'
- * survives with dead-assignment removal off: it keeps i alive and its block,
- * then coalesces to nothing. */
-#pragma push
-#pragma opt_dead_assignments off
 void fn_vDisplayAll(unsigned char _ucViewPortIndex)
 {
     tdstNodeCamera_* p_stNodeCamera;
     int i;
     int j;
+    HIE_tdstSuperObject_* hCam;
     tdstCineinfo_* h_CineInfo;
-    tdstCineinfo_* h_Other;
 
     fn_vManageCinemascope();
 
@@ -201,31 +185,25 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
 
     GLI_vUpdateEffectData(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
     CAM_fn_vActualizeAViewport(_ucViewPortIndex);
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
     GAM_MultiVP_fn_bWriteFrameToViewPort(_ucViewPortIndex);
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
     GAM_MultiVP_fn_vDisplayAllInOneViewPort(_ucViewPortIndex);
 
     if (g_ucDebugCamera && !_ucViewPortIndex)
     {
         j = 0;
-        p_stNodeCamera = g_stEngineStructure.hCameraList.hFirstElementDyn;
-        i = 0;
-        goto test;
-    body:
-        h_CineInfo = p_stNodeCamera->p_stSuperObjectCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
-        if (CAM_fn_bCineInfoGetIsDebugCamera(h_CineInfo->hCurrent))
-            j++;
-        if (j == g_ucDebugCamera && CAM_fn_bCineInfoGetIsDebugCamera(h_CineInfo->hCurrent)) goto step;
-        h_Other = h_CineInfo;
-    step:
-        p_stNodeCamera = p_stNodeCamera->hNextBrotherDyn;
-        i++;
-    test:
-        if (p_stNodeCamera) goto body;
+        for (p_stNodeCamera = g_stEngineStructure.hCameraList.hFirstElementDyn, i = 0; p_stNodeCamera; p_stNodeCamera = p_stNodeCamera->hNextBrotherDyn, i++)
+        {
+            h_CineInfo = p_stNodeCamera->p_stSuperObjectCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+            if (CAM_fn_bCineInfoGetIsDebugCamera(h_CineInfo->hCurrent))
+                j++;
+            if (j == g_ucDebugCamera && CAM_fn_bCineInfoGetIsDebugCamera(h_CineInfo->hCurrent))
+                continue;
+            hCam = p_stNodeCamera->p_stSuperObjectCamera; /* never read: retail keeps its empty block */
+        }
     }
 }
-#pragma pop
 
 void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
 {

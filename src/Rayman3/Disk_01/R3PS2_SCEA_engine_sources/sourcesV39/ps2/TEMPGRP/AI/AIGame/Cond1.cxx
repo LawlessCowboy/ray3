@@ -385,7 +385,6 @@ extern "C" tdstNodeInterpret_* fn_p_stZDMCollideWithObstacle(HIE_tdstSuperObject
 
 /* Target callback uses a1/a2 for tree/result; debug omitted unused a0. */
 
-#pragma optimize_for_size off
 inline int MTH_bIsNull(float xValue)
 {
     int bResult = 1;
@@ -393,8 +392,6 @@ inline int MTH_bIsNull(float xValue)
         bResult = 0;
     return bResult;
 }
-
-#pragma optimize_for_size reset
 
 inline int TestStateCustomBits(tdstState_* hState, unsigned int ulMask)
 {
@@ -542,7 +539,6 @@ tdstNodeInterpret_* fn_p_stCollisionWP(HIE_tdstSuperObject_* p_SuperObjPerso, td
     return p_stTree;
 }
 
-#pragma optimize_for_size off
 tdstNodeInterpret_* fn_p_stNullVector(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     MTH3D_tdstVector_* p_stVector;
@@ -560,7 +556,6 @@ tdstNodeInterpret_* fn_p_stNullVector(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     }
     return p_stTree;
 }
-#pragma optimize_for_size reset
 
 /* Word-copy of a vector through a union, as in Procedu1.cxx: MWCC loads all
  * three floats before storing them (a plain struct copy interleaves). */

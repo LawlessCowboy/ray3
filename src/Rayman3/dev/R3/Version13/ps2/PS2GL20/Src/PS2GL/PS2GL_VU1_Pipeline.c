@@ -1024,11 +1024,6 @@ void VU1FlushBuffer(void);
 void PS2glBufferTriangleFanToTriangle(float (*pBuf)[4], int iSrcStart, int iDstStart);
 void PS2glVU1TexCoordsCubeMappingVectorTo2D(tagGLcontext* pctx);
 void PS2glVIFSendBuffer(unsigned char bEOP);
-#pragma opt_lifetimes off
-#pragma opt_strength_reduction off
-
-#pragma opt_lifetimes reset
-#pragma opt_strength_reduction reset
 
 void impPS2glBegin(unsigned int mode);
 void impPS2glEnd(void);
@@ -2296,7 +2291,6 @@ void PS2glVIFSendBuffer(unsigned char bEOP)
 }
 
 #pragma opt_lifetimes off
-#pragma opt_strength_reduction off
 void PS2glFlushBuffer(unsigned char EOP)
 {
     int iDst;
@@ -2355,5 +2349,4 @@ void PS2glFlushBuffer(unsigned char EOP)
     }
     PS2glVIFSendBuffer(EOP);
 }
-#pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset

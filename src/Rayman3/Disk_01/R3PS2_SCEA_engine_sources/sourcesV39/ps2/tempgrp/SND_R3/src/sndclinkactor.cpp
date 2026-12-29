@@ -359,30 +359,6 @@ struct CResType {
 
 CLinkActor CLinkActorPool::ms_oPool;
 
-/* Scoped opt_lifetimes off: both loops share one poEEActor web, which gives
- * retail's s2 (actor) / s3 (bool temp) assignment in the -2 channel loop
- * (measured pragma sweep). */
-#pragma push
-#pragma opt_lifetimes off
-
-#pragma pop
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 CLinkActor::~CLinkActor(void)
 {
     f_vDesInit();

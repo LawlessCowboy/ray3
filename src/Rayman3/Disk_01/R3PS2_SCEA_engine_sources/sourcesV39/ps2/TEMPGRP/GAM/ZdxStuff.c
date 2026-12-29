@@ -174,10 +174,6 @@ GMT_tdstGameMaterial_* fn_hIsTypeExistsInGeoObj(COL_tdstCollideObject_* _hGeoObj
 
 tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdstSuperObject_* hSuperObj);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void COL_vCreateCollideObject(COL_tdstCollideObject_** p_hObject, short xNbPoints, short xNbElements);
 void COL_vCreateElementSpheres(COL_tdstCollideObject_* hObject, short* p_hElement, short xNbSpheres);
 void COL_vCreateElementAlignedBoxes(COL_tdstCollideObject_* hObject, short* p_hElement, short xNbAlignedBoxes);
@@ -249,10 +245,6 @@ unsigned char fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(tdstCollSet_* 
 COL_tdstCollideObject_* fn_hIsThisZoneActive(HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType, unsigned char _ucZoneNumber);
 
 tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdstSuperObject_* hSuperObj);
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 extern void qsort(void* base, unsigned int n, unsigned int size, int (*cmp)(void*, void*));
 int fn_iCmpZoneSetIndex(void* p_stZSE1, void* p_stZSE2);

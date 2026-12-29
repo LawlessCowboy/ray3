@@ -86,10 +86,6 @@ char fn_bFindModelInList(tdstList_* p_List, AI_tdstAIModel_* _p_stModel);
 char fn_bFindPersoInList(tdstList_* p_List, HIE_tdstSuperObject_* p_Perso);
 void fn_vInsertPersoAtPositionInList(tdstList_* p_List, HIE_tdstSuperObject_* p_Perso, unsigned char ucPosition);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void fn_vGetAllCharactersInContactWithThisZde(HIE_tdstSuperObject_*, unsigned char, unsigned char, HIE_tdstSuperObject_**, unsigned short*, unsigned short);
 void fn_vGetAllObjectsInZdd(HIE_tdstSuperObject_*, unsigned char, unsigned char, HIE_tdstSuperObject_**, unsigned short*);
 

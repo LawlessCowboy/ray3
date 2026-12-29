@@ -28,12 +28,12 @@ extern int gs_keepit;
 extern void SyncDCache(void*, void*);
 extern void InvalidDCache(void*, void*);
 
-int TBF_g_CurrentFile;
+int TBF_g_CurrentFile = -1;
 int printf(const char* format, ...);
 int TBF_g_CurrentFileBuffer;
 int TBF_g_CurrentFileSize;
 int TBF_g_CurrentFileAllocation;
-int TBF_g_UseTBFWriteCache;
+int TBF_g_UseTBFWriteCache = 1;
 extern int sceWrite(int, void*, int);
 extern int sceClose(int);
 extern void* memcpy(void*, const void*, size_t);

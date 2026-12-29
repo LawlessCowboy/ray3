@@ -514,12 +514,12 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
     GMT_tdstCollideMaterial_* hColMatHit = NULL;
     SECT_tdstBorder_** hInterList;
     HIE_tdstSuperObject_* hCurrentPerso;
-    *(int*)&g_stCollideResultPoint.xX = 0;
-    *(int*)&g_stCollideResultPoint.xY = 0;
-    *(int*)&g_stCollideResultPoint.xZ = 0;
-    *(int*)&g_stCollideResultVector.xX = 0;
-    *(int*)&g_stCollideResultVector.xY = 0;
-    *(int*)&g_stCollideResultVector.xZ = 0;
+    g_stCollideResultPoint.xX = 0.0f;
+    g_stCollideResultPoint.xY = 0.0f;
+    g_stCollideResultPoint.xZ = 0.0f;
+    g_stCollideResultVector.xX = 0.0f;
+    g_stCollideResultVector.xY = 0.0f;
+    g_stCollideResultVector.xZ = 0.0f;
     g_hSuperObjectHit = NULL;
     g_hColMatHit = NULL;
     hSuperObjectHit = NULL;
@@ -2861,7 +2861,7 @@ tdstNodeInterpret_* fn_p_stCreditsManagementFunctions(HIE_tdstSuperObject_* p_Su
                         begin = 1;
                         break;
                     }
-                    if (atoi(((char*)(unsigned int)buffer + (i + 2))) == lChapter)
+                    if (atoi(((char*)buffer + (i + 2))) == lChapter)
                         begin = 2;
                     else
                         begin = 0;

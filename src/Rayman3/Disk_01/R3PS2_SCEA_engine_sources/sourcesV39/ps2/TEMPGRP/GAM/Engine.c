@@ -139,7 +139,7 @@ void fn_vEmptyFunction2(void)
  * (including into branch delay slots). */
 inline void ENG_vClearCop0Register24(void)
 {
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
 }
 
 inline unsigned char ENG_bIsModeDeadLoop(void)
@@ -320,19 +320,15 @@ void fn_vOneTrame(void)
             GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, 0, 3);
             if (g_bSectorDisplayPriorityFixed)
             {
-                i = 0;
-                goto lpPriorityTest;
-            lpPriorityBody:
-                uc_ViewPortIndex = g_a4_ucSectorDisplayPriority[i];
-                if (uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode)
+                for (i = 0; i < 4; i++)
                 {
-                    g_ucCurrentViewport = uc_ViewPortIndex;
-                    ((void (*)(int))p_fn_vDisplayAll)(uc_ViewPortIndex);
+                    uc_ViewPortIndex = g_a4_ucSectorDisplayPriority[i];
+                    if (uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode)
+                    {
+                        g_ucCurrentViewport = uc_ViewPortIndex;
+                        ((void (*)(int))p_fn_vDisplayAll)(uc_ViewPortIndex);
+                    }
                 }
-                i++;
-            lpPriorityTest:
-                if (i < 4)
-                    goto lpPriorityBody;
             }
             else
             {
@@ -341,15 +337,11 @@ void fn_vOneTrame(void)
                     if (g_stEngineStructure.ucNumberOfPlayersInMultiMode == 1)
                         GLI_g_StereoVisionMode = 1;
                 }
-                uc_ViewPortIndex = 0;
-                goto lpViewportTest;
-            lpViewportBody:
-                g_ucCurrentViewport = uc_ViewPortIndex;
-                ((void (*)(unsigned char))p_fn_vDisplayAll)(uc_ViewPortIndex);
-                uc_ViewPortIndex++;
-            lpViewportTest:
-                if (uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode)
-                    goto lpViewportBody;
+                for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+                {
+                    g_ucCurrentViewport = uc_ViewPortIndex;
+                    ((void (*)(unsigned char))p_fn_vDisplayAll)(uc_ViewPortIndex);
+                }
                 if (GLI_g_AfterEffect == 4 && g_stEngineStructure.ucNumberOfPlayersInMultiMode == 1)
                 {
                     GLI_g_StereoVisionMode = 2;

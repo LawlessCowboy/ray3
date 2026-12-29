@@ -367,7 +367,7 @@ short INOPS2_fn_wJoyCheckConnection(short _wJoystickNum)
 
 short INOPS2_fn_wJoyCheckConnectionFast(short _wJoystickNum)
 {
-    return !gs_a_DeconnectedJoy[(int)_wJoystickNum];
+    return !gs_a_DeconnectedJoy[_wJoystickNum];
 }
 
 short INOPS2_fn_wReadJoystick(stDevice* _p_stDev)

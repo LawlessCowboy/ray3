@@ -1605,10 +1605,8 @@ extern "C" void GLIPS2_vRecurseRemoveInterpolationForSPOs(HIE_tdstSuperObject_* 
     unsigned int i;
     unsigned int j;
 
-    /* The retail compiles the early exit as a branch to the function-end
-     * label (the alignment nop in front of the epilogue is part of the
-     * label), which a plain 'return' does not reproduce. */
-    if (_hLinkedSpo == NULL) goto end;
+    if (_hLinkedSpo != NULL)
+    {
 
     if (pTranspSDL != NULL && pTranspSDL->m_NbReservedRefs) { for (i = 0; i < pTranspSDL->m_NbRefs; i++) { if (pTranspSDL->m_ppRefs[i] && pTranspSDL->m_ppRefs[i]->m_uRefType == 1) { pRef = (C_SdlRef_LocalMatrix*)pTranspSDL->m_ppRefs[i]; if (pRef->m_vpOriginPointer == (int)_hLinkedSpo) pRef->m_bNoInterpolation = 1; } } }
 
@@ -1619,8 +1617,7 @@ extern "C" void GLIPS2_vRecurseRemoveInterpolationForSPOs(HIE_tdstSuperObject_* 
          * the loop head. */
         if (hChild != NULL) { if (pTranspSDL != NULL) pTranspSDL->RemoveSPOInterpol(hChild); if (pOpaqueSDL != NULL) pOpaqueSDL->RemoveSPOInterpol(hChild); hSub = hChild->hFirstElementDyn; while (hSub != NULL) { GLIPS2_vRecurseRemoveInterpolationForSPOs(hSub, pOpaqueSDL, pTranspSDL); hSub = hSub->hNextBrotherDyn; } }
         hChild = hChild->hNextBrotherDyn; }
-end:
-    return;
+    }
 }
 
 void GLIPS2_vSetNoInterpolationForSPO(HIE_tdstSuperObject_* _hLinkedSpo)

@@ -8,20 +8,11 @@ int VU0_g_keepit1 __attribute__((section(".data")));
 extern unsigned int CollideVu0Microcode[];
 extern unsigned int PlayAnimMPG[];
 
-#pragma optimization_level 1
-
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void VU0_fn_vLoadPrgCollision(void);
 void VU0_fn_vLoadPrgPlayAnim(void);
 void VU0_fn_vWaitEndLoadVU0(void);
-
-#pragma optimization_level reset
-
-#pragma push
-#pragma optimization_level 0
-
-#pragma pop
 
 #pragma optimization_level 1
 #pragma optimization_level 0

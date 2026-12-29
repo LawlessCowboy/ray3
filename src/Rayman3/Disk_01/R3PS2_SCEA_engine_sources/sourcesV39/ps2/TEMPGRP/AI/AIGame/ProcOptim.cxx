@@ -141,23 +141,6 @@ extern "C" void InitListOfCheapCharacterList(void);
 
 extern "C" void AddCheapCharacterListAura(unsigned int, GLI_tdstMaterial_*, MTH3D_tdstVector_*, float, float);
 
-/* Not original source: the retail build leaves the "cActivity" member
- * address unfolded (list base + 0x34, then the scaled character index), which
- * the char* temp below reproduces.  Under MWCC 3.0 the body is register
- * equivalent to the retail one; 3.0.1 duplicates the index computation in the
- * else branch (4 bytes too long). */
-
-/* Not original source, needs cleaning up: retail adds each member offset to
- * the list base before adding the scaled character index; only the char*
- * temp plus the dead iIndex assignment reproduces that. */
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void InitListOfCheapCharacterList(void)
 {
     HIE_fn_CleanAllListOfFakeInstanceToViewport();
@@ -209,36 +192,18 @@ int lCreateCheapCharacterList(unsigned int ulMax, HIE_tdstSuperObject_* pRefObj)
 extern "C" void AddCheapCharacter(unsigned int ulInd, MTH3D_tdstVector_* pPos)
 {
     _tdstCheapCharacterList* pCheapList;
-    char* pc;
-    int iIndex;
 
     pCheapList = &g_aListOfCheapCharacterList[ulInd];
     if (pCheapList->NumberOfCheapCharacter < pCheapList->MaxNumberOfCheapCharacter) {
         if (pCheapList->NumberOfCheapCharacter < pCheapList->MaxNumberOfCheapCharacter) {
-            pc = (char*)pCheapList;
-            pc = pc + 0x10;
-            ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = pPos->x;
-            pc = (char*)pCheapList;
-            pc = pc + 0x14;
-            ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = pPos->y;
-            pc = (char*)pCheapList;
-            pc = pc + 0x18;
-            ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = pPos->z;
-            pc = (char*)pCheapList;
-            pc = pc + 0x20;
-            ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = 0.0f;
-            pc = (char*)pCheapList;
-            pc = pc + 0x24;
-            ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = 0.0f;
-            pc = (char*)pCheapList;
-            pc = pc + 0x28;
-            ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = 0.0f;
-            pc = (char*)pCheapList;
-            pc = pc + 0x34;
-            ((char*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 48] = 1;
-            pc = (char*)pCheapList;
-            pc = pc + 0x30;
-            ((unsigned int*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = 0;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stPosition.x = pPos->x;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stPosition.y = pPos->y;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stPosition.z = pPos->z;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stDirection.x = 0.0f;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stDirection.y = 0.0f;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stDirection.z = 0.0f;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].cActivity = 1;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].lTakenTime = 0;
             pCheapList->NumberOfCheapCharacter++;
         }
     }
@@ -282,8 +247,6 @@ unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, HIE_tdstSuperO
     float fMaxSqDistance;
     unsigned int i;
     MTH3D_tdstVector_* pPos;
-    char* pc;
-    int iIndex;
 
     fMinSqDistance = 1e9f;
     fMaxSqDistance = 0.0f;
@@ -308,27 +271,17 @@ unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, HIE_tdstSuperO
         }
     }
     if ((pCheapList->cTestMode & 1) && fMinSqDistance <= pCheapList->fSquaredMinDistance) {
-        pc = (char*)pCheapList;
-        pc = pc + 0x34;
-        ((char*)pc)[iIndex = pCheapList->lIndOfClosestDesactivateCharacter * 48] = 0;
-        pc = (char*)pCheapList;
-        pc = pc + 0x30;
-        ((unsigned int*)pc)[iIndex = pCheapList->lIndOfClosestDesactivateCharacter * 12] = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        pCheapList->List[pCheapList->lIndOfClosestDesactivateCharacter].cActivity = 0;
+        pCheapList->List[pCheapList->lIndOfClosestDesactivateCharacter].lTakenTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
         return 2;
     }
     if (pCheapList->cTestMode & 2) {
         if (!(fMaxSqDistance < pCheapList->fSquaredMaxDistance)) {
-            pc = (char*)pCheapList;
-            pc = pc + 0x34;
-            ((char*)pc)[iIndex = pCheapList->lIndOfFurthestDesactivateCharacter * 48] = 0;
+            pCheapList->List[pCheapList->lIndOfFurthestDesactivateCharacter].cActivity = 0;
             if (pCheapList->cTestMode == 3) {
-                pc = (char*)pCheapList;
-                pc = pc + 0x30;
-                ((unsigned int*)pc)[iIndex = pCheapList->lIndOfFurthestDesactivateCharacter * 12] = 0;
+                pCheapList->List[pCheapList->lIndOfFurthestDesactivateCharacter].lTakenTime = 0;
             } else {
-                pc = (char*)pCheapList;
-                pc = pc + 0x30;
-                ((unsigned int*)pc)[iIndex = pCheapList->lIndOfFurthestDesactivateCharacter * 12] = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+                pCheapList->List[pCheapList->lIndOfFurthestDesactivateCharacter].lTakenTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
             }
             return 2;
         }
@@ -356,40 +309,39 @@ tdstNodeInterpret_* fn_p_stCreateCheapCharacterList(HIE_tdstSuperObject_* p_Supe
     return p_stTree;
 }
 
-tdstNodeInterpret_* fn_p_stTestCheapCharacterList(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
+static inline unsigned int TestTimeOfCheapCharacter(unsigned int ulInd)
 {
-    HIE_tdstSuperObject_* hCharacter;
-    unsigned int ulInd;
-    unsigned int ulTestRes;
-    tdstGetSetParam_ stParam;
-    _tdstCheapCharacterList* pCheapList;
     unsigned int i;
-    char* pcAlias; /* Not original source, needs cleaning up (permuter alias) */
+    _tdstCheapCharacterList* pCheapList;
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    ulInd = stParam.uParam.ulValue;
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hCharacter = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->hStandardGame);
     pCheapList = &g_aListOfCheapCharacterList[ulInd];
     pCheapList->lIndOfReactivateCharacter = 0;
     if (pCheapList->lTimer != 0) {
         for (i = 0; i < pCheapList->NumberOfCheapCharacter; i++) {
             if (pCheapList->List[i].cActivity == 0 && pCheapList->List[i].lTakenTime != 0
                 && g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pCheapList->List[i].lTakenTime >= pCheapList->lTimer) {
-                int iIndex = i * 48;
-                char* pc;
-                ulTestRes = 1;
-                pc = (char*)pCheapList + 0x34;
-                pc[iIndex] = 1;
+                pCheapList->List[i].cActivity = 1;
                 pCheapList->lIndOfReactivateCharacter = i;
-                pc = (char*)pCheapList + 0x30;
-                *(unsigned int*)((pcAlias = pc) + iIndex) = 0;
-                goto done;
+                pCheapList->List[i].lTakenTime = 0;
+                return 1;
             }
         }
     }
-    ulTestRes = 0;
-done:
+    return 0;
+}
+
+tdstNodeInterpret_* fn_p_stTestCheapCharacterList(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
+{
+    HIE_tdstSuperObject_* hCharacter;
+    unsigned int ulInd;
+    unsigned int ulTestRes;
+    tdstGetSetParam_ stParam;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ulInd = stParam.uParam.ulValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hCharacter = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->hStandardGame);
+    ulTestRes = TestTimeOfCheapCharacter(ulInd);
     ulTestRes += TestPositionOfCheapCharacter(ulInd, hCharacter);
     p_stValue->uParam.ulValue = ulTestRes;
     p_stValue->eType = (tdeVariableType_)6;
@@ -482,22 +434,13 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterMode(HIE_tdstSuperObject_* p_SuperOb
     return p_stTree;
 }
 
-/* Not original source in two places: the retail branch layout needs the
- * guard written as an early return (it branches to the body on beqz and keeps
- * the skip as the fall-through), and the 843 branch needs the scaled index in
- * a local of its own (the retail keeps it in ulIndChar's callee-saved
- * register across the call) and the three pointer locals declared in reverse
- * order to land in s5/s4/s3. */
-
 tdstNodeInterpret_* fn_p_stSetCheapCharacterPos(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
-    unsigned int ulIndChar;
     _tdstCheapCharacterList* pCheapList;
+    unsigned int ulIndChar;
     tdeProcedureId_ eProcedureId;
     unsigned int ulInd;
     tdstGetSetParam_ stParam;
-    char* pc;
-    int iIndex;
 
     eProcedureId = (p_stTree - 1)->uDummy;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -510,65 +453,34 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterPos(HIE_tdstSuperObject_* p_SuperObj
     if (pCheapList->NumberOfCheapCharacter < ulIndChar)
         return p_stTree;
     if (eProcedureId == 842) {
-        iIndex = (int)ulIndChar * 48;
-        pc = (char*)pCheapList;
-        pc = pc + 0x10;
-        *(float*)((char*)pc + iIndex) = stPosition.x;
-        pc = (char*)pCheapList;
-        pc = pc + 0x14;
-        *(float*)((char*)pc + iIndex) = stPosition.y;
-        pc = (char*)pCheapList;
-        pc = pc + 0x18;
-        *(float*)((char*)pc + iIndex) = stPosition.z;
+        pCheapList->List[ulIndChar].stPosition.x = stPosition.x;
+        pCheapList->List[ulIndChar].stPosition.y = stPosition.y;
+        pCheapList->List[ulIndChar].stPosition.z = stPosition.z;
     } else if (eProcedureId == 843) {
-        int iIdx;
         float fNorm;
-        float* pfZ;
-        float* pfY;
-        float* pfX;
 
-        iIdx = (int)ulIndChar * 48;
-        pc = (char*)pCheapList;
-        pc = pc + 0x20;
-        pfX = (float*)((char*)pc + iIdx);
-        *pfX = stPosition.x;
-        pc = (char*)pCheapList;
-        pc = pc + 0x24;
-        pfY = (float*)((char*)pc + iIdx);
-        *pfY = stPosition.y;
-        pc = (char*)pCheapList;
-        pc = pc + 0x28;
-        pfZ = (float*)((char*)pc + iIdx);
-        *pfZ = stPosition.z;
-        fNorm = 1.0f / MTH_xSqrt(MTH_fn_xSqrAddSqrAddSqrOpt2(*pfX, *pfY, *pfZ));
-        *pfX = fNorm * *pfX;
-        *pfY = fNorm * *pfY;
-        *pfZ = fNorm * *pfZ;
-        pc = (char*)pCheapList;
-        pc = pc + 0x2c;
-        *(float*)((char*)pc + iIdx) = 1.0f;
+        pCheapList->List[ulIndChar].stDirection.x = stPosition.x;
+        pCheapList->List[ulIndChar].stDirection.y = stPosition.y;
+        pCheapList->List[ulIndChar].stDirection.z = stPosition.z;
+        fNorm = 1.0f / MTH_xSqrt(MTH_fn_xSqrAddSqrAddSqrOpt2(pCheapList->List[ulIndChar].stDirection.x, pCheapList->List[ulIndChar].stDirection.y, pCheapList->List[ulIndChar].stDirection.z));
+        pCheapList->List[ulIndChar].stDirection.x = fNorm * pCheapList->List[ulIndChar].stDirection.x;
+        pCheapList->List[ulIndChar].stDirection.y = fNorm * pCheapList->List[ulIndChar].stDirection.y;
+        pCheapList->List[ulIndChar].stDirection.z = fNorm * pCheapList->List[ulIndChar].stDirection.z;
+        pCheapList->List[ulIndChar].stDirection.w = 1.0f;
     }
     return p_stTree;
 }
-
-/* Not original source: the retail build inlines AddCheapCharacter() here and
- * keeps the whole inlined body on the call statement's line (543), and it
- * keeps the stPosition copy in memory.  Writing the body out with the vector
- * copy at its point of use reproduces the retail bytes and line map. */
 
 tdstNodeInterpret_* fn_p_stAddCheapCharacter(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     unsigned int ulInd;
     tdstGetSetParam_ stParam;
-    _tdstCheapCharacterList* pCheapList;
-    char* pc;
-    int iIndex;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulInd = stParam.uParam.ulValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     MTH3D_tdstVector_ stPosition = stParam.uParam.stVectorValue;
-    pCheapList = &g_aListOfCheapCharacterList[ulInd]; if (pCheapList->NumberOfCheapCharacter < pCheapList->MaxNumberOfCheapCharacter) { if (pCheapList->NumberOfCheapCharacter < pCheapList->MaxNumberOfCheapCharacter) { pc = (char*)pCheapList; pc = pc + 0x10; ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = stPosition.x; pc = (char*)pCheapList; pc = pc + 0x14; ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = stPosition.y; pc = (char*)pCheapList; pc = pc + 0x18; ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = stPosition.z; pc = (char*)pCheapList; pc = pc + 0x20; ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = 0.0f; pc = (char*)pCheapList; pc = pc + 0x24; ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = 0.0f; pc = (char*)pCheapList; pc = pc + 0x28; ((float*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = 0.0f; pc = (char*)pCheapList; pc = pc + 0x34; ((char*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 48] = 1; pc = (char*)pCheapList; pc = pc + 0x30; ((unsigned int*)pc)[iIndex = (int)pCheapList->NumberOfCheapCharacter * 12] = 0; pCheapList->NumberOfCheapCharacter++; } }
+    AddCheapCharacter(ulInd, &stPosition);
     return p_stTree;
 }
 
@@ -596,7 +508,6 @@ tdstNodeInterpret_* fn_p_stActivateCheapCharacter(HIE_tdstSuperObject_* p_SuperO
     unsigned int ulIndChar;
     tdeProcedureId_ eProcedureId;
     _tdstCheapCharacterList* pCheapList;
-    char* pc;
 
     eProcedureId = (p_stTree - 1)->uDummy;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -604,12 +515,10 @@ tdstNodeInterpret_* fn_p_stActivateCheapCharacter(HIE_tdstSuperObject_* p_SuperO
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulIndChar = stParam.uParam.ulValue;
     if (ulIndChar < pCheapList->NumberOfCheapCharacter) {
-        pc = (char*)pCheapList;
-        pc = pc + 0x34;
         if (eProcedureId == 846)
-            ((char*)pc)[ulIndChar * 48] = 1;
+            pCheapList->List[ulIndChar].cActivity = 1;
         else
-            ((char*)pc)[ulIndChar * 48] = 0;
+            pCheapList->List[ulIndChar].cActivity = 0;
     }
     return p_stTree;
 }

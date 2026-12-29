@@ -392,6 +392,14 @@ struct C_PS2MC_Message {
     float m_a3fMessagePosition[3]; /* +0x18 */
     int m_iCurrentMessage; /* +0x24 */
     unsigned int m_uiSaveGameRequiredSize; /* +0x28 */
+    C_PS2MC_Message(void)
+    {
+        m_pCurrentMessage = 0;
+        m_iCurrentChoice = 0;
+        m_iCurrentMessage = -1;
+        m_a2fAnalogStickValues[0] = m_a2fAnalogStickValues[1] = m_a2fPreviousAnalogStickValues[0] = m_a2fPreviousAnalogStickValues[1] = 0.0f;
+    }
+    ~C_PS2MC_Message(void) {}
     void CalculateMessagePosition(void);
     unsigned int GetAnswer(void);
     void Display(void);

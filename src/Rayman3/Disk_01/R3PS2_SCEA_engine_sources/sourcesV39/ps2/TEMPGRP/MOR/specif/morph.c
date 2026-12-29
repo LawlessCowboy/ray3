@@ -774,7 +774,6 @@ short MOR_fn_xStopMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xChanne
 {
     MOR_stMorphStruct_* mp;
     tdstObjectsTablesList_* hObjectsTable;
-    tdstObjectsTablesList_* hTable;
     HIE_tdstSuperObject_* hSuperObject;
     PO_tdstPhysicalObject_* pMorphedPhysicalObject;
     PO_tdstPhysicalObject_* pEndPhysicalObject;
@@ -801,9 +800,7 @@ short MOR_fn_xStopMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xChanne
     hSuperObject = mp->hActorSuperObject;
     pMorphedPhysicalObject = mp->pMorphedPhysicalObject;
     hObjectsTable = ((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable;
-    /* permuter: the copy into hTable gives retail register allocation */
-    hTable = hObjectsTable;
-    pEndPhysicalObject = *(PO_tdstPhysicalObject_**)(void*)((char*)&hTable->d_stObjectsTable[0].h_Target + mp->axEndIndexInObjectTable[0] * sizeof(tdstObjectsTableElement_));
+    pEndPhysicalObject = hObjectsTable->d_stObjectsTable[mp->axEndIndexInObjectTable[0]].h_Target;
     MOR_fn_bReplaceMorphedObjectInHierarchy(hSuperObject, pMorphedPhysicalObject, pEndPhysicalObject);
 
     mp->bInUse = 0;
@@ -1268,9 +1265,9 @@ void GEO_fn_vMorphAddInMainLoop(void)
             continue;
         for (j = 0; j < mp->ucNbTarget; j++)
         {
-            ((float*)(int)axRate)[j] = (mp->axEnd[j] - mp->axStart[j]) / (float)mp->iNbMillisecond;
+            ((float*)axRate)[j] = (mp->axEnd[j] - mp->axStart[j]) / (float)mp->iNbMillisecond;
             xDeltaTime = (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
-            mp->axCurrent[j] += xDeltaTime * ((float*)(int)axRate)[j];
+            mp->axCurrent[j] += xDeltaTime * ((float*)axRate)[j];
         }
         switch (mp->ucMorphType)
         {
@@ -1435,7 +1432,7 @@ int MOR_fn_bRemoveMorphedObjectFromHierarchy(HIE_tdstSuperObject_* hSuperObject,
 
 PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(short _xIndex)
 {
-    return g_MorphTasksList[(int)_xIndex].pMorphedPhysicalObject;
+    return g_MorphTasksList[_xIndex].pMorphedPhysicalObject;
 }
 
 void MOR_fn_vDoMorph(short _xIndex)

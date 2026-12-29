@@ -734,14 +734,6 @@ static inline int IPO_fn_bIsUpToDate(IPO_tdstInstanciatedPhysicalObject_* _hIPO)
     return 1;
 }
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 
 void IPO_fn_vLevelReInitRLI(void)
 {

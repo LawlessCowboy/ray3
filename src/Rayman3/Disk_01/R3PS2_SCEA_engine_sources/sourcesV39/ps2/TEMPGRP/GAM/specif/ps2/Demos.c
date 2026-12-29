@@ -428,10 +428,6 @@ char* DEMO_pcGetNextFlowSegment(void);
 void* memcpy(void* dst, const void* src, size_t n);
 int printf(const char* fmt, ...);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 int fn_lGetSubMapNumber(void);
 char* fn_p_szGetLevelName(void);
 char* FMN_SCE_ConvertPath2DVD(char* buffer);
@@ -734,7 +730,6 @@ char* DEMO_fn_pcBuildDemoPath(char* szFilename)
     strcpy(ax_cName, FMN_SCE_AddBaseDirectory(FMN_SCE_ConvertPath2DVD(szFilename)));
 
     if (strstr(ax_cName, "cdrom0:") == ax_cName)
-        /* Not original source, needs cleaning up: int-cast keeps the unfolded sp+0x30 addressing. */
         strcpy(szFilename, ax_cName + strlen("cdrom0:"));
     else
         strcpy(szFilename, ax_cName);

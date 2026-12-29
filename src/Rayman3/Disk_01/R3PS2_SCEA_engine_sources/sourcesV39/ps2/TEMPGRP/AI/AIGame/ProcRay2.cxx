@@ -2842,7 +2842,7 @@ tdstNodeInterpret_* fn_p_stSOLEdit(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNo
     case 0x1e8:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hWP = (WP_tdstWayPoint_*)stParam.uParam.pValue;
-        p_stVect = (MTH3D_tdstVector_*)(int)&Vect;
+        p_stVect = (MTH3D_tdstVector_*)&Vect;
         SOL_vCopy(p_stVect, &hWP->m_stVertex);
         MAT_fn_vSetIdentity(&MatrixInit);
         if (MatrixInit.eType == MAT_eTransform_Identity)

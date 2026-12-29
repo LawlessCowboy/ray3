@@ -32,6 +32,8 @@ typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 
 struct C_FxList {
     tdstBaseFxListElement_* pFirst; /* +0x0 */
+    C_FxList();
+    ~C_FxList();
     void DeleteAll();
     void DeleteAllNoFree(void);
     void DeleteAllSDLs();
@@ -1059,16 +1061,11 @@ C_WaterFx::C_WaterFx()
  * so MWCC schedules it like an ordinary instruction (delay slots, hazard nop). */
 inline void WaterFx_vClearCop0Register24(void)
 {
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
 }
 
 extern "C" void GLI_vSetOptimizedSDC(int flag);
 extern "C" void SDL_Draw(unsigned int hSDL);
-
-/* The retail loop is entered by a branch to its bottom test ("b 78") and has
-   no separate entry guard; MWCC only emits that rotated form for a loop that
-   is entered by an explicit jump, so the goto below reproduces it (and with it
-   the retail line map). */
 
 extern "C" void GLI_vInitGLProjectionMatrix(void);
 extern "C" void PS2glMatrixMode(unsigned int mode);
@@ -1777,8 +1774,7 @@ void WaterFx_vProcessAndDisplay(int bTransparent)
     if (p)
     {
         GLI_vSetOptimizedSDC(1);
-        goto waterfx_loop_test;
-    waterfx_loop:
+        for (; p; p = p->pNext)
         {
             pFx = (C_WaterFx*)p->pFx; if (pFx->m_bTransparent == bTransparent)
             {
@@ -1789,10 +1785,7 @@ void WaterFx_vProcessAndDisplay(int bTransparent)
                 if (((C_WaterFx*)p->pFx)->m_pSDL) SDL_Draw(((C_WaterFx*)p->pFx)->m_pSDL);
                 WaterFx_vClearCop0Register24();
             }
-            p = p->pNext;
         }
-        waterfx_loop_test:
-        if (p) goto waterfx_loop;
         GLI_vSetOptimizedSDC(0);
         if (bTransparent)
             WaterFx_g_ListToDisplay.DeleteAllNoFree();
@@ -1941,9 +1934,9 @@ void AE_Filter_BrightNess_n_Contrast(float* AE_Bright_Cont)
     Found = 0;
     for (i = 0; i < 3; i++)
     {
-        ((float*)(unsigned int)Colors)[i] = -AE_Bright_Cont[i];
-        if (((float*)(unsigned int)Colors)[i] <= 0.0f) { ((float*)(unsigned int)Colors)[i] = 0.0f; Found++; }
-        if (((float*)(unsigned int)Colors)[i] > 1.0f) ((float*)(unsigned int)Colors)[i] = 1.0f;
+        ((float*)Colors)[i] = -AE_Bright_Cont[i];
+        if (((float*)Colors)[i] <= 0.0f) { ((float*)Colors)[i] = 0.0f; Found++; }
+        if (((float*)Colors)[i] > 1.0f) ((float*)Colors)[i] = 1.0f;
     }
     if (Found < 3)
     {

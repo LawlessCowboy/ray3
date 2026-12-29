@@ -584,7 +584,7 @@ unsigned int gs_uiCritSect;
 int g_bInStereo = 1;
 static int g_bUseNearestMicro;
 
-char g_szMarker[2];
+extern char g_szMarker[2];
 
 namespace usnd {
 template <class T>

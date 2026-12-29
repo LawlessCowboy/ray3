@@ -242,11 +242,25 @@ int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice)
     return 1;
 }
 
+static inline void GLD_vGetFreeDevice(short* phDev)
+{
+    short i;
+
+    for (i = 0; i < 16; i++)
+    {
+        if (g_pstGLDDevices[i] == NULL)
+        {
+            *phDev = i;
+            return;
+        }
+    }
+    *phDev = -1;
+}
+
 int GLD_bCreateDevice(GLD_tdstDeviceAttributes_* pstDevAttrib, short* phDev)
 {
     static int bFirstTime = 1;
     GLD_stDevice* pstDev;
-    short i;
     int bOk;
 
     if (bFirstTime)
@@ -278,16 +292,7 @@ int GLD_bCreateDevice(GLD_tdstDeviceAttributes_* pstDevAttrib, short* phDev)
     memset(pstDev, 0, sizeof(GLD_stDevice));
     pstDevAttrib->dwWidth = 0x280;
     pstDevAttrib->dwHeight = 0x1E0;
-    for (i = 0; i < 16; i++)
-    {
-        if (g_pstGLDDevices[i] == NULL)
-        {
-            *phDev = i;
-            goto found;
-        }
-    }
-    *phDev = -1;
-found:
+    GLD_vGetFreeDevice(phDev);
     g_pstGLDDevices[*phDev] = pstDev;
     pstDevAttrib->xPixelDimensionX = 1.0f / 3200.0f;
     pstDevAttrib->xPixelDimensionY = 1.0f / 3200.0f;
@@ -464,7 +469,7 @@ int GLD_bSetViewportPosition(int _unused, short hVP, GLD_tdstViewportAttributes_
     pstDev = g_pstGLDDevices[hDev];
     lVP = hVP % 16;
     hDev = lVP;
-    pstVP = ((GLD_stViewport**)&pstDev->pstViewports[0])[(short)hDev];
+    pstVP = ((GLD_stViewport**)&pstDev->pstViewports[0])[hDev];
     memset(pstVP, 0, sizeof(GLD_stViewport));
     memcpy(pstVP, pstViewAttrib, sizeof(GLD_tdstViewportAttributes_));
     fn_vUpdateViewportSizesInPixels(pstDev, pstVP);
@@ -489,11 +494,11 @@ int GLD_bDeleteViewport(int _unused, short hVP)
     pstDev = g_pstGLDDevices[hDev];
     lVP = hVP % 16;
     hDev = lVP;
-    pstVP = ((GLD_stViewport**)&pstDev->pstViewports[0])[(short)hDev];
+    pstVP = ((GLD_stViewport**)&pstDev->pstViewports[0])[hDev];
     memset(pstVP, 0xCC, sizeof(GLD_stViewport));
     Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, 0xFF, 0);
     fn_vGenFree(pstVP, 0);
-    pstDev->pstViewports[(short)hDev] = NULL;
+    pstDev->pstViewports[hDev] = NULL;
     g_bGLDBlockSwaping = 0;
     return 1;
 }

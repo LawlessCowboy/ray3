@@ -2,8 +2,13 @@
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/Version.h"
 
+#if R3_VERSION == R3_EU
+float g_xVideoFrameDurationInSeconds = 1.0f / 50.0f;
+#else
 float g_xVideoFrameDurationInSeconds = 1.0f / 60.0f;
+#endif
 
 typedef struct _tdstTimer {
     short m_wTimerType; /* +0x0 */
@@ -39,9 +44,6 @@ void fn_vTimerWait(unsigned int ulTicksToWait);
 /* fn_vTimerGetCounter is inlined into its callers here yet still emitted as a
  * callable function, which MWCC only does with automatic inlining.  It is not
  * enabled for TMR_fn_wInitLibrary, which calls fn_ulTimerEventTickPerSecond. */
-#pragma auto_inline on
-
-#pragma auto_inline reset
 unsigned int fn_ulTimerEventTickPerSecond(short wTimerType)
 {
     return 0x11940000;

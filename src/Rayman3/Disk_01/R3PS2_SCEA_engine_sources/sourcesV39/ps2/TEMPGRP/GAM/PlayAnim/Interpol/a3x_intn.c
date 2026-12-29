@@ -115,7 +115,7 @@ struct tdstDynam_ {
     anon_enum_008a3453 eUsedMechanics; /* +0x8 */
 };
 
-float a4_xQuater1[4];
+float a4_xQuater1[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 MTH3D_tdstVector_ g_stTempoVector;
 tdstNTTO_* gp_stNTTO;
 unsigned short* gp_FramesNumOfNTTO;
@@ -728,9 +728,9 @@ tdstAnim3d_* fn_p_stCreateIntermediateAnimation(tdstAnim3d_* p_stPreviousAnim, t
 
     iNbMorphTask = 0;
     p_stCurrentChannel = &gp_stChannels[p_stCurrentA3dGENERAL->uwNumOfFirstChannel];
-    uwT_CurrentNTTO = ((tdstOnlyFrame_*)(int)gp_stOnlyFrames)[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + uwPreviousFrame].uwNumOfSavedFrame;
+    uwT_CurrentNTTO = ((tdstOnlyFrame_*)gp_stOnlyFrames)[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + uwPreviousFrame].uwNumOfSavedFrame;
     p_stNextChannel = &gp_stChannels[p_stNextA3dGENERAL->uwNumOfFirstChannel];
-    uwT_NextNTTO = ((tdstOnlyFrame_*)(int)gp_stOnlyFrames)[p_stNextA3dGENERAL->uwNumOfFirstOnlyFrame + uwNextFrame].uwNumOfSavedFrame;
+    uwT_NextNTTO = ((tdstOnlyFrame_*)gp_stOnlyFrames)[p_stNextA3dGENERAL->uwNumOfFirstOnlyFrame + uwNextFrame].uwNumOfSavedFrame;
 
     for (uwCnt1 = 0; (uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels) && (iNbMorphTask < 64); uwCnt1++)
     {

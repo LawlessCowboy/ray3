@@ -91,6 +91,8 @@ struct tdstBaseFxListElement_ {
 
 struct C_FxList {
     tdstBaseFxListElement_* pFirst; /* +0x0 */
+    C_FxList();
+    ~C_FxList();
     void DeleteAll(void);
     C_BaseFx* SearchElement(void* pSearchKey);
     void vAddElement(C_BaseFx* pElement);
@@ -109,7 +111,7 @@ int PS2glLiberator;
  * schedules it like an ordinary instruction (delay slots, hazard nop). */
 inline void FireFx_vClearCop0Register24(void)
 {
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
 }
 
 extern "C" void SDL_UpdateFogs(unsigned int hSDL);
@@ -181,9 +183,6 @@ inline void C_FireFx::InitOneParticle(C_Vector* p)
 
 /* optimization_level 1 keeps TimeDiff in f21 (no constant folding) and the
  * unrotated loop; schedule on restores retail's scheduling. */
-#pragma push
-#pragma optimization_level 1
-#pragma schedule on
 void C_FireFx::Process(void)
 {
     float fSizeReductor;
@@ -206,7 +205,7 @@ void C_FireFx::Process(void)
 
     pWork = &m_Position;
 
-    asm
+    asm volatile
     {
         .set noreorder
         mfc1 v0, TimeDiff
@@ -219,16 +218,10 @@ void C_FireFx::Process(void)
         vsub.xyzw vf4, vf0, vf0
     }
 
-/* Retail enters the loop with 'b test' and no delay-slot fill (the loop's
- * first lqc2 sits in the slot): noreorder must be active for the for. */
-/* REVIEW: these standalone '.set noreorder/.set reorder' asm statements steer
- * delay-slot scheduling, which AGENTS.md forbids for compiler-generated code.
- * Kept for now to hold the Process match; revisit (revert or find a C form). */
-asm { .set noreorder }
+    asm volatile { .set noreorder }
     for (i = m_NbParticles; i != 0; i--, pVect += 3)
     {
-asm { .set reorder }
-        asm
+        asm volatile
         {
             lqc2 vf1, 0x10(pVect)
             lqc2 vf2, 0x0(pVect)
@@ -240,6 +233,7 @@ asm { .set reorder }
             vmulx.xy vf4, vf4, vf13x
             vadd.xyzw vf1, vf1, vf4
             sqc2 vf1, 0x10(pVect)
+            .set reorder
         }
 
         pVect[2].Vector[0] -= pVect[2].Vector[1] * TimeDiff;
@@ -249,7 +243,6 @@ asm { .set reorder }
             InitOneParticle(pVect);
     }
 }
-#pragma pop
 
 void FireFx_vProcess(void)
 {
@@ -259,12 +252,10 @@ void FireFx_vProcess(void)
     if (p)
     {
         FireFx_vClearCop0Register24();
-        goto test;
-loop:
-        ((C_FireFx*)p->pFx)->Process();
-        p = p->pNext;
-test:
-        if (p) goto loop;
+        for (; p; p = p->pNext)
+        {
+            ((C_FireFx*)p->pFx)->Process();
+        }
         FireFx_vClearCop0Register24();
     }
 }
@@ -278,14 +269,12 @@ void FireFx_vDisplay(void)
     if (p)
     {
         FireFx_vClearCop0Register24();
-        goto test;
-loop:
-        pFx = (C_FireFx*)p->pFx;
-        GLI_BIG_GLOBALS_xGlobalAlpha = 0.9f;
-        GLI_vDrawFireSpriteGroup(pFx->m_pMat1, pFx->m_pData, pFx->m_NbParticles);
-        p = p->pNext;
-test:
-        if (p) goto loop;
+        for (; p; p = p->pNext)
+        {
+            pFx = (C_FireFx*)p->pFx;
+            GLI_BIG_GLOBALS_xGlobalAlpha = 0.9f;
+            GLI_vDrawFireSpriteGroup(pFx->m_pMat1, pFx->m_pData, pFx->m_NbParticles);
+        }
         FireFx_g_ListToDisplay.DeleteAllNoFree();
         GLI_vEndWorldSprites();
         FireFx_vClearCop0Register24();

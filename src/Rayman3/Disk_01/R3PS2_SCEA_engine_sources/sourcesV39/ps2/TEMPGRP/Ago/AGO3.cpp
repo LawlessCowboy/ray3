@@ -2782,7 +2782,6 @@ void AGO3_CanRipple::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVec
     }
 }
 
-#pragma push
 #pragma bool off
 void AGO3_CanRipple::Process(void)
 {
@@ -2850,7 +2849,6 @@ void AGO3_CanRipple::Process(void)
         }
     }
 }
-#pragma pop
 
 void AGO3_CanRipple::Display(GLD_tdstViewportAttributes_* hVp)
 {

@@ -650,19 +650,6 @@ void PS2glViewOrg(float xOrg, float yOrg);
 void impPS2glViewport(int x, int y, int width, int height);
 void impPS2glDepthRange(double zNear, double zFar);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma push
-#pragma peephole off
-
-#pragma pop
-
 /* Mesa gl_rotation_matrix form. Function-scoped optimization_level 4: at the
  * file's level the zero constant and the one_c*xy / one_c*zx temporaries take
  * f7/f8/f9 rotated (EQUIVALENT under every 3.0.x build). */

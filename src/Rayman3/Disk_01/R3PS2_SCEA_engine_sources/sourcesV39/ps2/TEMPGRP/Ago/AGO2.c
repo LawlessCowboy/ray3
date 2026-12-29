@@ -349,10 +349,6 @@ static inline float AGO2_xSqrDistance(MTH3D_tdstVector_* p_stA, MTH3D_tdstVector
 extern int GLI_vDrawWorldSpriteOpt(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime);
 extern void GLI_vSetGlobalAlpha(float Alpha);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 float GLI_vGetGlobalAlpha(void);
 void GLI_vEndWorldSprites(void);
 /* Called with the viewport and the wall; the recovered definition takes none. */

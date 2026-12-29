@@ -500,8 +500,8 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
 
             for (i = 0; i < 4; i++)
             {
-                pb = (unsigned char*)(int)p_bPointOfMirrorIsBehindCamera;
-                al = (MTH4D_tdstVector_*)(int)pstAligned3DPointOfRectangleMirror;
+                pb = (unsigned char*)p_bPointOfMirrorIsBehindCamera;
+                al = (MTH4D_tdstVector_*)pstAligned3DPointOfRectangleMirror;
                 if (!pb[i])
                 {
                     pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xX = al[i].xX;

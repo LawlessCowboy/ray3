@@ -68,10 +68,6 @@ inline C_BaseFx::~C_BaseFx()
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 C_FxList::C_FxList(void)
 {
     pFirst = 0;

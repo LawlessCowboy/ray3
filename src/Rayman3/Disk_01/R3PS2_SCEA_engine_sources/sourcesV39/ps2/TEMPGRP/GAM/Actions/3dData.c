@@ -131,23 +131,11 @@ tdst3dData_* fn_h_3dDataRealAlloc(void);
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
 void fn_vDesInitAllSubEvents(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hSubAnimInUse);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void fn_vPushAllocModeAccordingToObject(HIE_tdstSuperObject_* _hCharacter);
 void GAM_fn_vPopAllocMode(void);
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 void fn_vInitAllSubEvents(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hSubAnimInUse);
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 extern tdstEngineStructure_ g_stEngineStructure;
 signed char fn_scGetSpeedInState(tdstState_* h_State);
@@ -157,10 +145,6 @@ extern float g_fGlobalAccelerationFactorForAnims;
 void* memcpy(void* dst, const void* src, size_t n);
 
 int SAI_fn_bInsertArrayInTable(void* param0, unsigned int _ulSize, int _eFlags);
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StandardGame);
 void PLA_fn_vDesInitAllChildOfCharacter(HIE_tdstSuperObject_* p_stSuperObject, tdstEngineObject_* p_stObject);
 void fn_vFreeMorphList(LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn** p_hMorphList);

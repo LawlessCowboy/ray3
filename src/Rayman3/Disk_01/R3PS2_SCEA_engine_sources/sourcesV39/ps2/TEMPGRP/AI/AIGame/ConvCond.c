@@ -306,7 +306,7 @@ tdstNodeInterpret_* fn_p_stEvalCondition(HIE_tdstSuperObject_* p_SuperObjPerso, 
     tdstNodeInterpret_* p_stNextTree;
 
     p_stNextTree = p_stTree + 1;
-    p_stNextTree = a_stConditionTable[(unsigned int)p_stTree->uDummy.uId.eCondId].p_fn_p_stConditionFunction(p_SuperObjPerso, p_stNextTree, &lValue);
+    p_stNextTree = a_stConditionTable[p_stTree->uDummy.uId.eCondId].p_fn_p_stConditionFunction(p_SuperObjPerso, p_stNextTree, &lValue);
     bValue = lValue ? 1 : 0;
     *(int *)p_stValue = bValue;
     p_stValue->eType = E_vt_Integer;

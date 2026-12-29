@@ -494,7 +494,7 @@ unsigned char COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(C
     xRadius = 1.01f * p_stGV->xDynamicRadius;
     pCenter = &p_stGV->stDinST0Point;
 
-    asm
+    asm volatile
     {
         .set noreorder
         lwc1 $f6, 0x0(p_stVertex1)
@@ -581,10 +581,8 @@ unsigned char COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(C
         .set reorder
     }
 
-    if (result == 0)
-        goto LTrue;
-    return 0;
-LTrue:
+    if (result)
+        return 0;
     return 1;
 }
 

@@ -1273,14 +1273,6 @@ extern int GLI_xRefreshAnimatedTextureIfNeeded(int hMaterial);
 extern void AGO2_vDisplayAllParts(GLD_tdstViewportAttributes_* p_stViewport);
 extern void AGO3_vDisplayAll(GLD_tdstViewportAttributes_* p_stViewport);
 
-/* Target indexes g_AGO/LUM arrays by recomputing index*size (no strength
-   reduction, no unrolling). */
-#pragma opt_strength_reduction off
-#pragma opt_unroll_loops off
-
-#pragma opt_unroll_loops reset
-#pragma opt_strength_reduction reset
-
 extern void PS2GL_SetDestinationFrame(unsigned int ulFrame);
 extern void GLI_vProcessFilters(void);
 void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport);
@@ -1288,12 +1280,6 @@ void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport);
 extern void AGO2_vProcessAllParts(void);
 extern void AGO3_vBurryDiedParts(void);
 extern void AGO3_vProcessAll(void);
-
-#pragma opt_strength_reduction off
-#pragma opt_unroll_loops off
-
-#pragma opt_unroll_loops reset
-#pragma opt_strength_reduction reset
 
 extern int MC_fn_hGetFirstMainCharNode(void);
 extern HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(int hNode);
@@ -1887,9 +1873,6 @@ static inline void AGO_vDisplayFootStepsInline(GLD_tdstViewportAttributes_* _p_s
     GLI_vSetGlobalAlpha(255.0f);
 }
 
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
-#pragma opt_unroll_loops off
 void AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
 {
     static int LastFrozen;
@@ -2066,7 +2049,7 @@ void AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
             g_bTakeCareOfAnimationCoordination = 1;
         }
         g_BaseTimeForParticleAnimation = (float)p->AnimTime;
-        p->pTempTexture = GLI_xRefreshAnimatedTextureIfNeeded(((int*)&g_AGO[0].VisualMaterial)[(int)i * 36]);
+        p->pTempTexture = GLI_xRefreshAnimatedTextureIfNeeded(((int*)&g_AGO[0].VisualMaterial)[i * 36]);
         g_bOneShotAnim = 0;
         p->Displayed = 0;
         if (g_bHasTextureAnimationFinished != 0)
@@ -2111,7 +2094,7 @@ void AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
                 if (((void**)&g_AGO[0].pTempTexture)[i * 36] == CurrentTexture)
                 {
                     AGO_vProcessPart(i, _p_stViewport);
-                    ((unsigned int*)&g_AGO[0].Displayed)[(int)i * 36] = 1;
+                    ((unsigned int*)&g_AGO[0].Displayed)[i * 36] = 1;
                 }
                 else if (NextTexture == (void*)-1 && !((unsigned int*)&g_AGO[0].Displayed)[i * 36])
                 {
@@ -2133,9 +2116,6 @@ void AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
     g_AGO_MustReinitStaticVars = 0;
     AGO_vClearCop0Register24();
 }
-#pragma opt_unroll_loops reset
-#pragma opt_lifetimes reset
-#pragma opt_strength_reduction reset
 
 void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
 {
@@ -2183,9 +2163,6 @@ void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
     GLI_vProcessFilters();
 }
 
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
-#pragma opt_unroll_loops off
 void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
 {
     unsigned int i;
@@ -2253,7 +2230,7 @@ void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
                 if (((void**)&g_AGO[0].pTempTexture)[i * 36] == CurrentTexture)
                 {
                     AGO_vDisplayPart(i, _p_stViewport);
-                    ((unsigned int*)&g_AGO[0].Displayed)[(int)i * 36] = 1;
+                    ((unsigned int*)&g_AGO[0].Displayed)[i * 36] = 1;
                 }
                 else if (NextTexture == (void*)-1 && !((unsigned int*)&g_AGO[0].Displayed)[i * 36])
                 {
@@ -2277,9 +2254,6 @@ void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
     g_AGO_MustReinitStaticVars = 0;
     AGO_vClearCop0Register24();
 }
-#pragma opt_lifetimes reset
-#pragma opt_unroll_loops reset
-#pragma opt_strength_reduction reset
 
 inline void AGO_MTH3D_M_vCopyVector(MTH3D_tdstVector_* p_stDst, MTH3D_tdstVector_* p_stSrc)
 {
