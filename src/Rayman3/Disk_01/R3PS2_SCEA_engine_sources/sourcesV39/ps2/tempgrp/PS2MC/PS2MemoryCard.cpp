@@ -2996,12 +2996,8 @@ void PS2MC_fn_vGetMemoryCardScreenShotsHeaders(MC_tdstFileEntry* _p_stEntryArray
 
 unsigned int PS2MC_fn_iGetFunctionResult(PS2MC_tdstFunctionFlags FlagID)
 {
-    char* pFlags;
-    int iIndex;
-    /* Matching idiom for the unfolded member offset (char* base plus offset, dead scaled-index
-       assignment); found by scanning matched functions. Not original source and needs cleaning up. */
-    pFlags = (char*)PS2MC_g_Manager + 0x2c;
-    return ((unsigned int*)pFlags)[iIndex = (unsigned int)FlagID & 0xff];
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    return pManager->m_Flags[(unsigned char)FlagID];
 }
 
 void PS2MC_fn_vStopPrompts(void)
@@ -3056,9 +3052,8 @@ void PS2MC_vActivateMemoryCard(void)
 
 void PS2MC_vClearFlag(int FlagID)
 {
-    /* Not original source, needs cleaning up: the scaled-index assignment keeps
-     * the +0x2c member offset unfolded, as retail does. */
-    *(int *)((char *)&((C_PS2MC_Manager*)PS2MC_g_Manager)->m_Flags + (FlagID *= 4)) = 0xFFFFFFFF;
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    pManager->m_Flags[FlagID] = 0xFFFFFFFF;
 }
 
 void PS2MC_DisableAutoSave(void)

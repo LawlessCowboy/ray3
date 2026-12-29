@@ -207,10 +207,6 @@ tdstNodeInterpret_* fn_p_stIntelligenceEvalTreeEngine(HIE_tdstSuperObject_* p_Su
 void fn_vUnuseCurrentActionTableEntry(tdstIntelligence_* p_stIntelligence);
 void fn_vUnuseAllRulesWhichHaveGreaterNumRule(tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 static inline unsigned char fn_ucGetActionReturn(unsigned char ucActionReturn, tdstNodeInterpret_* p_stTree, unsigned char ucDepthInit)
 {
     if ((g_ucNewActionReturn & 0x20) != 0x20)

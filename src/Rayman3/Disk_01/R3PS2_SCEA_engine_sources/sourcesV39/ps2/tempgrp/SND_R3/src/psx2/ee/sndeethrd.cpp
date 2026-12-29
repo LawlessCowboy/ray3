@@ -213,26 +213,18 @@ int usnd_uiTimerHandler(int)
     usnd_guiTickT0++;
     bSignal = 0;
     pTimer = (_usnd_STimerStruct*)g_sTimers;
-    /* The retail code enters the list scan by jumping to the loop test and
-       tests the list pointer itself, which no plain while/for spelling
-       reproduces, so the rotation is spelled out here. */
-    goto timer_test;
-timer_body:
-    if (pTimer->m_uiTime == usnd_guiTickT0)
+    for (; pTimer; pTimer = pTimer->m_next)
     {
-        pTimer->m_uiTime += pTimer->m_uiPeriod;
-        pTimer->m_bCall = 1;
-        bSignal = 1;
-    }
-    pTimer = pTimer->m_next;
-timer_test:
-    if (pTimer)
-    {
-        goto timer_body;
+        if (pTimer->m_uiTime == usnd_guiTickT0)
+        {
+            pTimer->m_uiTime += pTimer->m_uiPeriod;
+            pTimer->m_bCall = 1;
+            bSignal = 1;
+        }
     }
     if (bSignal == 1)
         iSignalSema(g_uiTimerSem);
-    asm { sync }
+    asm volatile { sync }
     asm { ei }
     return 0;
 }

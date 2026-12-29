@@ -67,17 +67,15 @@ unsigned short GMT_fn_wGetCollideMaterialTypeForAi(GMT_tdstCollideMaterial_* hCo
 
 int GMT_fn_xTestCollideMaterialTypeOfIdentifier(GMT_tdstCollideMaterial_* hCollideMaterial, short wType)
 {
-    /* Permuter-found match (register allocation); the xMask reuse and the
-     * pointer to bResult are not original source and need cleaning up. */
     int bResult;
     unsigned short xTmp;
-    int* p_bResult;
     unsigned short xMask;
+    /* Permuter-found match (register allocation); the xMask reuse is not
+     * original source and needs cleaning up. */
     xMask = 1 << (xMask = wType);
     xTmp = (short)xMask & (short)hCollideMaterial->xIdentifier;
-    p_bResult = &bResult;
     bResult = (xTmp == 0);
-    return *p_bResult ^ 1;
+    return bResult ^ 1;
 }
 
 int GMT_fn_xMultipleTestCollideIdentifier(GMT_tdstCollideMaterial_* hCollideMaterial, unsigned short xMask)

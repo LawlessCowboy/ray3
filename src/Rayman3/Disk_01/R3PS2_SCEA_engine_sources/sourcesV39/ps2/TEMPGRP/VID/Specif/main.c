@@ -257,9 +257,6 @@ void fn_vAllocBuffers64(void);
 
 void* fn_pvMallocInBinaryPreservingTheCurrentMode(unsigned int size);
 
-#pragma auto_inline on
-#pragma auto_inline reset
-
 int scePadRead(int port, int slot, unsigned char* rdata);
 int sceMpegDemuxPssRing(anon_2* vd, unsigned char* data, int size, void* ring, int ringsize);
 int readBufBeginPut(anon_0* b, unsigned char** ptr);
@@ -278,18 +275,6 @@ inline void GAM_vClearCop0Register24(void)
 {
     asm { mtbpc zero }
 }
-
-/* Retail keeps the always-zero isPaused flag live (its own callee-saved
- * register and the two tests that read it).  MWCC 3.0.1 constant-propagates
- * the flag away, so the scoped pragma below keeps it. */
-#pragma push
-#pragma opt_propagation off
-#pragma opt_loop_invariants off
-#pragma opt_strength_reduction off
-
-#pragma opt_loop_invariants reset
-#pragma opt_strength_reduction reset
-#pragma pop
 
 int vagStop(void);
 void readBufDelete(anon_0* b);

@@ -199,10 +199,6 @@ void fn_vDesInitDeadLoop(void);
 void fn_vInitDeadLoop(void);
 void fn_vInitGameLoop(void);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 short fn_hGetGLDDevice(int lDevice);
 int GLD_bSetBackgroundColorForDevice(int hDevice, unsigned int crRGB);
 void InitListOfCheapCharacterList(void);

@@ -600,10 +600,6 @@ void GLI_vUnLockAnimatedTexture(GLI_tdstMaterial_* _hMaterial);
 void GLI_vSetCurrentAnimatedTextureNumber(GLI_tdstMaterial_* hMaterial, int lTextureNumber);
 void fn_RemoveTextureFromMaterial(GLI_tdstMaterial_* hMaterial);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 /* MatSp.h inline: the VU0 macro-mode instructions have no C form. */
 inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
 {
@@ -652,10 +648,6 @@ inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation
 
 void MEC_vTurnAbsolute(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVector);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void fn_vMSLightSetOnOff(tdstMSLight_* h_MSLight, unsigned char ucOnOff);
 void fn_vMSLightSetNearFar(tdstMSLight_* h_MSLight, float xNear, float xFar);
 void fn_vMSLightSetColorRGBA(tdstMSLight_* h_MSLight, float xR, float xG, float xB, float xA);
@@ -681,14 +673,6 @@ void fn_vSortListByModel(tdstList_* p_stList, AI_tdstAIModel_* _p_stModel);
 void fn_vFillListWithAllPersoOfAFamilly(tdstList_* _p_stList, HIE_tdstSuperObject_* _hFather, tdstFamilyList_* _hFamily);
 void fn_vFillListWithAllPersoOfAModel(tdstList_* _p_stList, HIE_tdstSuperObject_* _hFather, AI_tdstAIModel_* _p_stModel);
 HIE_tdstSuperObject_* fn_p_stGetPersoInList(tdstList_* p_List, unsigned char ucPosition);
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 HIE_tdstSuperObject_* CAM_fn_hCineInfoGetSuperObjectTargeted(tdstInternalStructurCineinfo_* hCineinfo);
 

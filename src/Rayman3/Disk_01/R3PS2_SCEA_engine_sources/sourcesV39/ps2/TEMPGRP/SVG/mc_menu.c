@@ -1696,8 +1696,6 @@ int MC_SquareOrTriangleButtonsPressed(void)
 #pragma peephole reset
 #pragma optimization_level reset
 
-#pragma optimization_level 2
-#pragma peephole off
 int MC_XorTriangleButtonsPressed(void)
 {
     MC_AskToReconnectPad(0);
@@ -1721,11 +1719,7 @@ int MC_XorTriangleButtonsPressed(void)
     }
     return 0;
 }
-#pragma peephole reset
-#pragma optimization_level reset
 
-#pragma optimization_level 2
-#pragma peephole off
 int MC_XorOButtonsPressed(void)
 {
     MC_AskToReconnectPad(0);
@@ -1749,11 +1743,7 @@ int MC_XorOButtonsPressed(void)
     }
     return 0;
 }
-#pragma peephole reset
-#pragma optimization_level reset
 
-#pragma optimization_level 2
-#pragma peephole off
 int MC_SquareButtonPressed(void)
 {
     MC_AskToReconnectPad(0);
@@ -1773,11 +1763,7 @@ int MC_SquareButtonPressed(void)
     }
     return 0;
 }
-#pragma peephole reset
-#pragma optimization_level reset
 
-#pragma optimization_level 2
-#pragma peephole off
 int MC_TriangleButtonPressed(void)
 {
     MC_AskToReconnectPad(0);
@@ -1797,11 +1783,7 @@ int MC_TriangleButtonPressed(void)
     }
     return 0;
 }
-#pragma peephole reset
-#pragma optimization_level reset
 
-#pragma optimization_level 2
-#pragma peephole off
 int MC_XButtonPressed(void)
 {
     MC_AskToReconnectPad(0);
@@ -1821,8 +1803,6 @@ int MC_XButtonPressed(void)
     }
     return 0;
 }
-#pragma peephole reset
-#pragma optimization_level reset
 
 void MC_SetBackgroundMaterial(void* pMaterial)
 {

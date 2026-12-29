@@ -2696,10 +2696,6 @@ void recPS2glAccum(unsigned int op, float value);
 void* memcpy(void* dest, const void* src, unsigned int count);
 void impPS2glSetGsRegister(int, unsigned long, unsigned long);
 
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
 /* worker A */
 void PS2glListAssembleQuads(void);
 void PS2glListSaveBuffer(int);
@@ -2717,142 +2713,18 @@ inline quad* PS2glAsQuad(float* p)
     return (quad*)p;
 }
 
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void impPS2glTexSubImage2D(unsigned int target, int level, int xoffset, int yoffset, int width, int height, unsigned int format, unsigned int type, void* pixels);
 
 void impPS2glTexSubImage1D(unsigned int, int, int, int, unsigned int, unsigned int, void*);
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 void impPS2glTexImage2D(unsigned int target, int level, int components, int width, int height, int border, unsigned int format, unsigned int type, void* pixels);
 
 void impPS2glTexImage1D(unsigned int target, int level, int components, int width, int border, unsigned int format, unsigned int type, void* pixels);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void PS2glSaveListCall(unsigned int eCode, float (*pData)[4]);
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 /* worker A */
 void impPS2glOrtho(float, float, float, float, float, float);
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 /* Full callback signature is preserved in tagPS2glApiTable. */
 void impPS2glMap2f(unsigned int target, float u1, float u2, int ustride, int uorder, float v1, float v2, int vstride, int vorder, float* points);
@@ -2861,50 +2733,10 @@ void impPS2glMap2d(unsigned int target, double u1, double u2, int ustride, int u
 
 /* worker B */
 #pragma auto_inline on
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
 #pragma auto_inline reset
 
 void* memcpy(void* dest, const void* src, unsigned int count);
 void impPS2glLightfv(unsigned int light, unsigned int pname, float* params);
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 /* worker B */
 void PS2glListSaveVBuf(unsigned char EOP);
@@ -6885,12 +6717,10 @@ void recPS2glVertex2i(int x, int y)
     recPS2glVertex4f(x / 2147483648.0f, y / 2147483648.0f, 0.0f, 1.0f);
 }
 
-#pragma optimize_for_size off
 void recPS2glVertex2s(short x, short y)
 {
     recPS2glVertex4f(x / 32767.0f, y / 32767.0f, 0.0f, 1.0f);
 }
-#pragma optimize_for_size reset
 
 void recPS2glVertex3d(double x, double y, double z)
 {
@@ -6907,12 +6737,10 @@ void recPS2glVertex3i(int x, int y, int z)
     recPS2glVertex4f(x / 2147483648.0f, y / 2147483648.0f, z / 2147483648.0f, 1.0f);
 }
 
-#pragma optimize_for_size off
 void recPS2glVertex3s(short x, short y, short z)
 {
     recPS2glVertex4f(x / 32767.0f, y / 32767.0f, z / 32767.0f, 1.0f);
 }
-#pragma optimize_for_size reset
 
 void recPS2glVertex4f(float x, float y, float z, float w)
 {
@@ -6949,12 +6777,10 @@ void recPS2glVertex4i(int x, int y, int z, int w)
     recPS2glVertex4f(x / 2147483648.0f, y / 2147483648.0f, z / 2147483648.0f, w / 2147483648.0f);
 }
 
-#pragma optimize_for_size off
 void recPS2glVertex4s(short x, short y, short z, short w)
 {
     recPS2glVertex4f(x / 32767.0f, y / 32767.0f, z / 32767.0f, w / 32767.0f);
 }
-#pragma optimize_for_size reset
 
 void recPS2glVertex2dv(double* v)
 {
@@ -6973,12 +6799,10 @@ void recPS2glVertex2iv(int* v)
     recPS2glVertex4f(v[0] / 2147483648.0f, v[1] / 2147483648.0f, 0.0f, 1.0f);
 }
 
-#pragma optimize_for_size off
 void recPS2glVertex2sv(short* v)
 {
     recPS2glVertex4f(v[0] / 32767.0f, v[1] / 32767.0f, 0.0f, 1.0f);
 }
-#pragma optimize_for_size reset
 
 void recPS2glVertex3dv(double* v)
 {
@@ -6995,12 +6819,10 @@ void recPS2glVertex3iv(int* v)
     recPS2glVertex4f(v[0] / 2147483648.0f, v[1] / 2147483648.0f, v[2] / 2147483648.0f, 1.0f);
 }
 
-#pragma optimize_for_size off
 void recPS2glVertex3sv(short* v)
 {
     recPS2glVertex4f(v[0] / 32767.0f, v[1] / 32767.0f, v[2] / 32767.0f, 1.0f);
 }
-#pragma optimize_for_size reset
 
 void recPS2glVertex4dv(double* v)
 {
@@ -7032,12 +6854,10 @@ void recPS2glVertex4iv(int* v)
     recPS2glVertex4f(v[0] / 2147483648.0f, v[1] / 2147483648.0f, v[2] / 2147483648.0f, v[3] / 2147483648.0f);
 }
 
-#pragma optimize_for_size off
 void recPS2glVertex4sv(short* v)
 {
     recPS2glVertex4f(v[0] / 32767.0f, v[1] / 32767.0f, v[2] / 32767.0f, v[3] / 32767.0f);
 }
-#pragma optimize_for_size reset
 
 void plyPS2glViewport(anon_37* pParam)
 {

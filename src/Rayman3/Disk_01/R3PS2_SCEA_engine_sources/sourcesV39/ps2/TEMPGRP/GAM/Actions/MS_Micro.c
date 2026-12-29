@@ -211,10 +211,6 @@ static inline MTH3D_tdstVector_ fn_stClampVector(MTH3D_tdstVector_* p_stVector)
 }
 
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void);
 void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stI, MTH3D_tdstVector_* _p_stJ, MTH3D_tdstVector_* _p_stK);

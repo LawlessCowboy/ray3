@@ -94,10 +94,6 @@ void SECT_fn_vSetCharacterPointerInCharacterList(SECT_tdstListOfSOCharacters_* h
 SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void);
 void SECT_fn_vGetMaxPointInBorder(SECT_tdstSector_* _hSector, MTH3D_tdstVector_* _p_stMaxPoint);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 #define MTH3D_M_vMiddleVector(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; (_d)->xX /= 2.0f; (_d)->xY /= 2.0f; (_d)->xZ /= 2.0f; }
 
 inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* _p_stV)

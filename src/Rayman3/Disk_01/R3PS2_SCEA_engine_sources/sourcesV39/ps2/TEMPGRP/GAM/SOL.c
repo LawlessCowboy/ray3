@@ -192,7 +192,7 @@ inline void MAT_vApplyOnVertexOnVU0(MTH3D_tdstVector_* VectDest, MAT_tdstTransfo
     MTH4D_tdstMatrix_* p_stMatrix;
 
     p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
-    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    Vtmp.xX = VectA->xX; Vtmp.xY = VectA->xY; Vtmp.xZ = VectA->xZ;
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
@@ -207,19 +207,12 @@ inline void MAT_vApplyOnVertexOnVU0(MTH3D_tdstVector_* VectDest, MAT_tdstTransfo
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+    VectDest->xX = Vtmp.xX; VectDest->xY = Vtmp.xY; VectDest->xZ = Vtmp.xZ;
 }
 
 unsigned int GAM_AlreadyReferencedInSOLinks(tdstSuperObjectLinks_* _hSOL, void* _pLinkedObj);
 void GAM_fn_vReAllocSOL(tdstSuperObjectLinks_* _hSOL, unsigned int Increment);
 
-#pragma auto_inline on
-
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
-#pragma auto_inline reset
 #pragma auto_inline on
 void GAM_fn_vAddMovedOneToTable(HIE_tdstSuperObject_* _hSpo, MTH3D_tdstVector_* _p_stMove)
 {
@@ -232,7 +225,6 @@ void GAM_fn_vAddMovedOneToTable(HIE_tdstSuperObject_* _hSpo, MTH3D_tdstVector_* 
 #pragma auto_inline reset
 
 #pragma auto_inline on
-#pragma optimize_for_size off
 unsigned char GAM_fn_bIsMovedOne(HIE_tdstSuperObject_* _hSpo, MTH3D_tdstVector_* _p_stMove)
 {
     unsigned char i;
@@ -244,7 +236,6 @@ unsigned char GAM_fn_bIsMovedOne(HIE_tdstSuperObject_* _hSpo, MTH3D_tdstVector_*
     }
     return 0;
 }
-#pragma optimize_for_size reset
 #pragma auto_inline reset
 
 #pragma auto_inline on
@@ -498,12 +489,8 @@ void fn_v_RotateMechanicsLinkedToOneSPO(DNM_stDynamics* _p_stDynamic, MAT_tdstTr
         MAT_fn_vCompose(hCurrentMatrix, _p_Transformation, hCurrentMatrix);
         MAT_fn_vNormalize(hCurrentMatrix);
         hPreviousMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
-        /* Not original source: redundant block and re-assignment found by the permuter. */
-        if (1) {
         MAT_fn_vCompose(hPreviousMatrix, _p_Transformation, hPreviousMatrix);
         MAT_fn_vNormalize(hPreviousMatrix);
-        hAbsolutePreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
-        }
         if ((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) {
             hAbsolutePreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
             MAT_fn_vCompose(hAbsolutePreviousMatrix, _p_Transformation, hAbsolutePreviousMatrix);

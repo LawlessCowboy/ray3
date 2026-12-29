@@ -1130,9 +1130,6 @@ void impPS2glGetGsRegister(int address, unsigned long* pValue);
 void impPS2glSetGsRegister(int address, unsigned long value, unsigned long mask);
 
 #pragma auto_inline on
-#pragma auto_inline reset
-
-#pragma auto_inline on
 void gifSetTag(anon_1* pTag, unsigned short nLoop, unsigned char EOP, unsigned char PRE, unsigned short PRIM, unsigned short FLG, unsigned char nReg, unsigned char* pRegs)
 {
     pTag->NLOOP = nLoop;

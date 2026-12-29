@@ -3195,10 +3195,6 @@ HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(tdstNodeMainCharact
 void fn_vReinitAIWithFlags(AI_tdstMind_* p_stMind, unsigned char ucFlags);
 HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject_* hSuperObj);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 /* Engine float-to-int conversion: retail converts through $f30 at 164 sites
  * in 77 game functions ("cvt.w.s $f30, x; mfc1 r, $f30"), a register MWCC
  * never picks for its own conversions. */
@@ -3847,7 +3843,7 @@ tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(HIE_tdstSuperObject_* p_SuperOb
     }
     else
     {
-        *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = 0; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = 0; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = 0; p_stValue->eType = E_vt_Vector;
+        p_stValue->uDummy.uParam.stVectorValue.xX = 0.0f; p_stValue->uDummy.uParam.stVectorValue.xY = 0.0f; p_stValue->uDummy.uParam.stVectorValue.xZ = 0.0f; p_stValue->eType = E_vt_Vector;
     }
     return p_stTree;
 }
@@ -3862,15 +3858,10 @@ tdstNodeInterpret_* fn_p_stDistanceFunction(HIE_tdstSuperObject_* p_SuperObjPers
     MTH3D_tdstVector_ stVector2;
     MTH3D_tdstVector_ stVector1;
     MTH3D_tdstVector_ stVector;
-    MTH3D_tdstVector_* p_stVector;
     /*type_0x83*/ int hNewSuperObjPerso;
     float xReal;
     unsigned char ucFlags;
     tdeFuncId_ eFuncId;
-    /* Permuter-found (verified MATCH): the p_stVector alias and this unused
-     * local together make MWCC set up the fn_xRealModuloAround float
-     * arguments f13-before-f12 as retail does. */
-    int lUnused;
 
     eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, (HIE_tdstSuperObject_**)&hNewSuperObjPerso);
@@ -3889,13 +3880,12 @@ tdstNodeInterpret_* fn_p_stDistanceFunction(HIE_tdstSuperObject_* p_SuperObjPers
 
         MTH3D_M_vSetVectorElements(&stVector1, 0.0f, -1.0f, 0.0f);
         MAT_fn_vApplyOnVector(&stVector1, ((HIE_tdstSuperObject_*)hNewSuperObjPerso)->hGlobalMatrix, &stVector1);
-        p_stVector = &stVector1;
         xAngleStart = fn_xComputeDirectionAngle(&stVector1);
         xAngleStart = fn_xRealModuloAround(0, 6.2831855f, xAngleStart);
 
-        MAT_M_vGetTranslation(((HIE_tdstSuperObject_*)hNewSuperObjPerso)->hGlobalMatrix, p_stVector);
+        MAT_M_vGetTranslation(((HIE_tdstSuperObject_*)hNewSuperObjPerso)->hGlobalMatrix, &stVector1);
         MAT_M_vGetTranslation(p_SuperObjTarget->hGlobalMatrix, &stVector);
-        MTH3D_M_vSubVector(&stVector, &stVector, p_stVector);
+        MTH3D_M_vSubVector(&stVector, &stVector, &stVector1);
         xAngleEnd = fn_xComputeDirectionAngle(&stVector);
         xAngleEnd = fn_xRealModuloAround(0, 6.2831855f, xAngleEnd);
         xDeltaAngle = fn_xComputeBestEcartDirectionAngle(xAngleStart, xAngleEnd);
@@ -4998,13 +4988,13 @@ tdstNodeInterpret_* fn_p_st_GetActiveMainActors(HIE_tdstSuperObject_* p_SuperObj
             p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; ucVarId = p_stTree->uDummy.uParam.ucValue; p_stTree++;
             if (fn_ucGetDsgVar(ucVarId, 0, p_stMind, &stParam) == 1)
             {
-                if (((int*)(int)pp_SuperObjArray)[i] == 0)
+                if (((int*)pp_SuperObjArray)[i] == 0)
                 {
                     stParam.uDummy.uParam.p_stEngObjValue = NULL;
                 }
                 else
                 {
-                    stParam.uDummy.uParam.p_stEngObjValue = (((HIE_tdstSuperObject_*)((int*)(int)pp_SuperObjArray)[i])->ulTypeOfLinkedObject != 2) ? NULL : ((HIE_tdstSuperObject_*)((int*)(int)pp_SuperObjArray)[i])->hLinkedObject.p_stCharacter;
+                    stParam.uDummy.uParam.p_stEngObjValue = (((HIE_tdstSuperObject_*)((int*)pp_SuperObjArray)[i])->ulTypeOfLinkedObject != 2) ? NULL : ((HIE_tdstSuperObject_*)((int*)pp_SuperObjArray)[i])->hLinkedObject.p_stCharacter;
                 }
                 fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
             }

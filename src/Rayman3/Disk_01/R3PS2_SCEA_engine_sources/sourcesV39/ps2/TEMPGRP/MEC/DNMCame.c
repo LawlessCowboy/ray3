@@ -860,7 +860,7 @@ inline char CAM_fn_cNormalHere(MTH3D_tdstVector_* _p_stArray, MTH3D_tdstVector_*
 
     for (uiIndex = 0; uiIndex < _uiNum; uiIndex++)
     {
-        if (_p_stVector->xX == ((MTH3D_tdstVector_*)(int)_p_stArray + uiIndex)->xX && _p_stVector->xY == ((MTH3D_tdstVector_*)(int)_p_stArray + uiIndex)->xY && _p_stVector->xZ == ((MTH3D_tdstVector_*)(int)_p_stArray + uiIndex)->xZ)
+        if (_p_stVector->xX == ((MTH3D_tdstVector_*)_p_stArray + uiIndex)->xX && _p_stVector->xY == ((MTH3D_tdstVector_*)_p_stArray + uiIndex)->xY && _p_stVector->xZ == ((MTH3D_tdstVector_*)_p_stArray + uiIndex)->xZ)
         {
             return 1;
         }

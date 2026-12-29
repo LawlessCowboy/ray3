@@ -97,10 +97,6 @@ unsigned char fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex, AI_tdstM
 unsigned char fn_ucGetFieldValue(tdeFieldId_ eFieldId, HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam);
 void fn_vOnAIErm_M_UpdateLastError(int FatalErrorNum, char* szMsg);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 /* abs.s has no C form under MWCC; only that instruction is asm. */
 inline float MTH_xAbs(float xValue)
 {

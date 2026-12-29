@@ -474,6 +474,8 @@ struct tdstBaseFxListElement_ {
 
 struct C_FxList {
     tdstBaseFxListElement_* pFirst; /* +0x0 */
+    C_FxList();
+    ~C_FxList();
     void DeleteAll(void);
     void DeleteAllNoFree(void);
     C_BaseFx* SearchElement(void* pSearchKey);
@@ -602,12 +604,6 @@ extern "C" void GrassFx_vProcessAndDisplay(void);
 extern "C" void GrassFx_vAddEITToDisplay(GEO_tdstElementIndexedTriangles_* p_stEIT);
 extern "C" void GrassFx_vCreateEffectFromObjectAndEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT);
 
-#pragma opt_loop_invariants off
-#pragma opt_strength_reduction off
-
-#pragma opt_loop_invariants reset
-#pragma opt_strength_reduction reset
-
 inline void C_GrassFx::Init(GEO_tdstElementIndexedTriangles_* p_stEIT, SDC_VertexArrays_* pSDC)
 {
     float (*pVOrg)[4];
@@ -654,12 +650,6 @@ extern "C" void GLI_vInitGLProjectionMatrix(void);
 
 #define PS2_M_vMulMatrixColumnsByVector(_dst, _vec, _src) \
     asm { lqc2 vf5, 0x0(_vec); lqc2 vf1, 0x0(_src); lqc2 vf2, 0x10(_src); lqc2 vf3, 0x20(_src); lqc2 vf4, 0x30(_src); vmul.xyzw vf1, vf1, vf5; vmul.xyzw vf2, vf2, vf5; vmul.xyzw vf3, vf3, vf5; vmul.xyzw vf4, vf4, vf5; sqc2 vf1, 0x0(_dst); sqc2 vf2, 0x10(_dst); sqc2 vf3, 0x20(_dst); sqc2 vf4, 0x30(_dst); }
-
-#pragma opt_loop_invariants off
-#pragma opt_strength_reduction off
-
-#pragma opt_loop_invariants reset
-#pragma opt_strength_reduction reset
 
 C_GrassFx::~C_GrassFx()
 {
@@ -768,8 +758,6 @@ inline void GrassFx_vDisableBlend(void)
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
 }
 
-#pragma opt_loop_invariants off
-#pragma opt_strength_reduction off
 void C_GrassFx::Display(void)
 {
     float a16_fWorldMatrix[4][4];
@@ -856,8 +844,6 @@ asm { .set reorder }
     PS2glColorMask(1, 1, 1, 0);
     GrassFx_vClearCop0Register24();
 }
-#pragma opt_strength_reduction reset
-#pragma opt_loop_invariants reset
 
 void GrassFx_vCreateEffectFromObjectAndEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT)
 {

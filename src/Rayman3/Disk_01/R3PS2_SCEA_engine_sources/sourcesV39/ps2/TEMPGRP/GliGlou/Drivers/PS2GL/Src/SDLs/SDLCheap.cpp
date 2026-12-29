@@ -831,7 +831,7 @@ void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, f
     pParticleList[2][3] = sy * YRESf;
 
     for (i = 0; i < NbSprites; i += 20)
-        *(int*)&(pParticleList + 4)[i * 2][3] = 0;
+        (pParticleList + 4)[i * 2][3] = 0.0f;
 
     PS2glVertexPointer(NbSprites, 0x1406, -2, pParticleList);
     PS2glInternalDrawSpriteArray(NbSprites);

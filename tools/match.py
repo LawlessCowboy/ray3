@@ -1893,18 +1893,88 @@ def code_category(entries: list[dict]) -> dict[int, str]:
     return categories
 
 
+# Static data members and vtables of the C++ library classes (harmonx usnd::
+# and the C++ runtime's std::), by the class qualifier of the mangled name,
+# and the version stamp in every Sony SDK library.
+LIBRARY_CLASS_DATA = re.compile(r'__Q\d_?(4usnd|3std)|^__ps2_libinfo__$')
+
+
+def relocation_links(sections: list[Section], symbols: list[Symbol],
+                     main: Section) -> list[tuple[int, int]]:
+    """(place, linked address) of every ``.relmain`` relocation.
+
+    A relocation against a named symbol links to that symbol.  One against a
+    section symbol (GCC objects reach their file-local data that way) says
+    only which section it is in, so the address comes from the linked words:
+    the R_MIPS_32 word, or the HI16/LO16 pair."""
+    def word(address: int) -> int | None:
+        start = address - main.addr
+        return struct.unpack_from('<I', main.data, start)[0] if 0 <= start <= main.size - 4 else None
+
+    links = []
+    high: dict[int, int] = {}
+    relocations = next(section for section in sections if section.name == '.relmain')
+    for offset, symbol_index, reloc_type in parse_relocations(relocations):
+        symbol = symbols[symbol_index]
+        value = word(offset) if symbol.type == 3 else None  # STT_SECTION
+        if value is None:
+            links.append((offset, symbol.value))
+        elif reloc_type == 2:
+            links.append((offset, value))
+        elif reloc_type == 5:
+            high[symbol_index] = value & 0xFFFF
+        elif reloc_type == 6 and symbol_index in high:
+            links.append((offset, ((high[symbol_index] << 16) + signed16(value & 0xFFFF)) & 0xFFFFFFFF))
+    return links
+
+
 def data_ownership() -> dict[int, dict]:
+    """data_ownership of the Korean ELF, moved to the selected target.
+
+    The USA and European ELFs are stripped, so what owns an object and
+    whether it is in scope come from the Korean links; the address comes from
+    the data shift rows, and the target-only objects from <target>-extra.tsv."""
+    korean = korean_data_ownership()
+    if TARGET == 'kr':
+        return korean
+    _, shifts, _, extras = target_tables()
+    # Korean objects that land on the same address: the lower one is a target
+    # omission (its shift row starts too early), so the later one wins.
+    objects = {shift_address(shifts, address): dict(item, korean_address=address)
+               for address, item in sorted(korean.items())}
+    main = target_context()[2]
+    # A row that names a Korean object of the same source replaces it: the
+    # shift rows are too coarse there, or the target's object has another size.
+    placed = {(extra['name'], extra['source']) for extra in extras}
+    objects = {address: item for address, item in objects.items()
+               if not any((item['name'], owner) in placed for owner in item['owners'])}
+    for extra in extras:
+        if extra['kind'] != 'function' and main.addr <= extra['address'] < main.addr + main.size:
+            objects[extra['address']] = {
+                'name': extra['name'], 'size': extra['size'], 'owners': {extra['source']},
+                'external': False, 'parents': set(), 'scope': 'owned', 'korean_address': None}
+    return objects
+
+
+def korean_data_ownership() -> dict[int, dict]:
     """Classify every initialised retail data object from the ``.relmain`` links.
 
     Returns address -> {name, size, owners, scope}.  ``owners`` holds the
     sources whose functions refer to the object, directly or through another
     data object such as a pointer table.  ``scope`` is 'owned' (one source),
     'shared' (several), 'unreferenced' (nothing links to it, so nothing shows
-    who owns it; kept in scope), or 'third-party' (only out-of-scope code, such
-    as the SDK or the C runtime, refers to it; excluded from coverage).
+    who owns it; kept in scope), or 'third-party' (excluded from coverage):
+    only out-of-scope code, such as the SDK or the C runtime, refers to it; or
+    it is a static member or vtable of a C++ library class (usnd::, std::),
+    defined by the library or its headers; or nothing refers to it and it lies
+    between third-party objects in link order (constants the SDK's compiler
+    folded into its code), the rule code_category uses for functions.  'header'
+    is the data of out-of-scope header functions, also excluded: the
+    unreferenced one-byte @N objects are the bool temporaries that every
+    stree<>::insert instantiation (Pustl stree.h) leaves behind.
     """
-    sections, symbols, main, _, _ = target_context()
-    entries = cached_source_index(symbols, main)
+    sections, symbols, main = korean_context()
+    entries = korean_source_index(symbols, main)
     categories = code_category(entries)
     objects: dict[int, dict] = {}
     for symbol in symbols:
@@ -1930,9 +2000,8 @@ def data_ownership() -> dict[int, dict]:
             return object_starts[index]
         return None
 
-    relocations = next(section for section in sections if section.name == '.relmain')
-    for offset, symbol_index, _ in parse_relocations(relocations):
-        target = containing_object(symbols[symbol_index].value)
+    for offset, linked in relocation_links(sections, symbols, main):
+        target = containing_object(linked)
         if target is None:
             continue
         function = containing_function(offset)
@@ -1946,6 +2015,9 @@ def data_ownership() -> dict[int, dict]:
         parent = containing_object(offset)
         if parent is not None and parent != target:
             objects[target]['parents'].add(parent)
+    for item in objects.values():
+        if LIBRARY_CLASS_DATA.search(item['name']):
+            item['owners'], item['external'] = set(), True
     # A table's owner also owns what only the table points to.
     changed = True
     while changed:
@@ -1962,12 +2034,33 @@ def data_ownership() -> dict[int, dict]:
         count = len(item['owners'])
         item['scope'] = ('owned' if count == 1 else 'shared' if count else
                          'third-party' if external else 'unreferenced')
+    # __sinit pointers (.ctor) are left out: their function names their unit.
+    ordered = [address for address in object_starts
+               if not objects[address]['name'].startswith('.p__sinit_')]
+    third_party = [index for index, address in enumerate(ordered)
+                   if objects[address]['scope'] == 'third-party']
+    for before, after in zip(third_party, third_party[1:]):
+        between = [objects[address] for address in ordered[before + 1:after]]
+        if all(item['scope'] == 'unreferenced' for item in between):
+            for item in between:
+                item['scope'] = 'third-party'
+    sources: dict[str, set[str]] = {}
+    for entry in entries:
+        if entry['source'] is not None:
+            sources.setdefault(Path(entry['source']).name, set()).add(entry['source'])
+    for item in objects.values():
+        if item['name'].startswith('.p__sinit_'):
+            # The .ctor pointer to a unit's static initialiser is that unit's.
+            item['owners'] = set(sources.get(item['name'][len('.p__sinit_'):], ()))
+            item['scope'] = 'owned' if item['owners'] else 'third-party'
+        elif item['scope'] == 'unreferenced' and item['name'].startswith('@') and item['size'] == 1:
+            item['scope'] = 'header'
     return objects
 
 
 def data_scope_addresses(objects: dict[int, dict] | None = None) -> set[int]:
     objects = data_ownership() if objects is None else objects
-    return {address for address, item in objects.items() if item['scope'] != 'third-party'}
+    return {address for address, item in objects.items() if item['scope'] not in ('third-party', 'header')}
 
 
 def _object_bytes(symbol: Symbol, obj_sections: list[Section]) -> bytes:
@@ -2094,6 +2187,17 @@ def _compare_relocated(symbol: Symbol, retail: bytes, obj_sections: list[Section
     return 'MATCH', ''
 
 
+def data_object_symbols(obj_sections: list[Section], source: str) -> list[Symbol]:
+    """An object's symbols, with the static initialiser named after its unit.
+
+    MWCC names __sinit_FILE and .p__sinit_FILE after the file it compiled, and
+    the object cache can hold a build of a scratch copy with the same text."""
+    symbols = parse_symbols(obj_sections)
+    return [dataclass_replace(symbol, name=match.group(1) + Path(source).name)
+            if (match := re.match(r'((?:\.p)?__sinit_).+\.', symbol.name)) else symbol
+            for symbol in symbols]
+
+
 def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict], str]:
     """Compare the data objects one translation unit can own.
 
@@ -2109,7 +2213,7 @@ def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict]
     if obj_path is None:
         return [], message
     builds = [(read_sections(obj_path), None)]
-    builds[0] = (builds[0][0], parse_symbols(builds[0][0]))
+    builds[0] = (builds[0][0], data_object_symbols(builds[0][0], source))
     alternates = None
 
     def alternate_builds() -> list[tuple[list[Section], list[Symbol]]]:
@@ -2128,7 +2232,7 @@ def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict]
                 path, _ = compile_source(ROOT / source, source, compiler=override[0])
                 if path is not None:
                     sec = read_sections(path)
-                    alternates.append((sec, parse_symbols(sec)))
+                    alternates.append((sec, data_object_symbols(sec, source)))
         return alternates
 
     obj_sections, obj_symbols = builds[0]
@@ -2158,8 +2262,13 @@ def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict]
     defined = {s.name: s for s in obj_symbols
                if s.name and not s.name.startswith('@') and s.size and (s.info >> 4) == 1
                and 0 < s.shndx < len(obj_sections) and obj_sections[s.shndx].type != 8}
+    statics = {s.name for s in obj_symbols if s.type == STT_OBJECT and (s.info >> 4) == 0}
     for address, item in sorted(objects.items()):
-        if address in owned or item['name'].startswith('@') or item['name'] not in defined:
+        if address in owned or item['name'].startswith('@'):
+            continue
+        # A static that no code refers to has no owner either.
+        if item['name'] not in defined and not (item['scope'] == 'unreferenced'
+                                                and item['name'] in statics):
             continue
         start = address - main.addr
         retail = main.data[start:start + item['size']]
@@ -2168,7 +2277,8 @@ def check_data_source(source: str, objects: dict[int, dict]) -> tuple[list[dict]
         if status == 'MATCH':
             rows.append({'address': address, 'name': item['name'], 'size': item['size'],
                          'scope': item['scope'], 'status': status,
-                         'reason': 'defined here, referenced by another unit'})
+                         'reason': ('defined here, not referenced' if item['scope'] == 'unreferenced'
+                                    else 'defined here, referenced by another unit')})
     return rows, ''
 
 
@@ -2265,24 +2375,26 @@ def command_jump_tables(args: argparse.Namespace) -> int:
 
 
 def command_check_data(args: argparse.Namespace) -> int:
-    if TARGET != 'kr':
-        # Data ownership comes from the Korean .relmain; the stripped ELFs
-        # have none.  String literals of a function are still compared by
-        # 'check' (anonymous literals must carry the same bytes).
-        print('check-data supports only the Korean target')
-        return 2
     _, symbols, main, _, _ = target_context()
     objects = data_ownership()
     manifest = load_manifest()
-    if args.recorded:
+    if args.all:
+        # Korean records name the units that define data without owning it.
+        korean = load_manifest(KOREAN_MANIFEST_PATH)
+        sources = sorted({source for item in objects.values() for source in item['owners']}
+                         | {record['source'] for record in korean.get('data', {}).values()})
+        sources = [source for source in sources if Path(source).suffix.lower() in {'.c', '.cpp', '.cxx'}]
+    elif args.recorded:
         sources = sorted({record['source'] for record in manifest.get('data', {}).values()})
     else:
         if not args.source:
-            print('give a SOURCE or --recorded')
+            print('give a SOURCE, --all or --recorded')
             return 2
         known = sorted({entry['source'] for entry in cached_source_index(symbols, main)
                         if entry['source']})
         sources = [source for source in known if source == args.source or args.source in source]
+        if not sources and (ROOT / args.source).is_file():
+            sources = [args.source]  # a unit that defines data but no function
         if len(sources) != 1:
             print(f'{len(sources)} sources match {args.source!r}')
             return 2
@@ -2307,7 +2419,7 @@ def command_check_data(args: argparse.Namespace) -> int:
             elif key in recorded and manifest['data'][key].get('source') == source:
                 print(f"REGRESSED {key} {row['name']}: {row['reason']}")
                 failed = True
-            if args.recorded:
+            if args.recorded and not args.all:
                 continue
             if args.verbose or row['status'] == 'MISMATCH':
                 print(f"{row['status']:8s} {key} {row['size']:6d} {row['scope']:6s} "
@@ -2329,8 +2441,6 @@ def coverage() -> dict:
     _, symbols, main, _, _ = target_context()
     manifest = load_manifest()
     code = [(s.value, s.value + s.size) for s in symbols if s.type == STT_FUNC and s.size
-            and main.addr <= s.value < main.addr + main.size]
-    data = [(s.value, s.value + s.size) for s in symbols if s.type == STT_OBJECT and s.size
             and main.addr <= s.value < main.addr + main.size]
     function_records = list(manifest.get('functions', {}).values())
     data_records = list(manifest.get('data', {}).values())
@@ -2375,12 +2485,10 @@ def coverage() -> dict:
     scope_code = [(s.value, s.value + s.size) for s in symbols if s.type == STT_FUNC and s.size
                   and main.addr <= s.value < main.addr + main.size]
     scope_code = [span for span in scope_code if span[0] in scope_addresses]
-    scope_data = [(s.value, s.value + s.size) for s in symbols if s.type == STT_OBJECT and s.size
-                  and main.addr <= s.value < main.addr + main.size]
     # Data has no source index entries: ownership comes from the .relmain links.
     data_objects = data_ownership()
     data_in_scope = data_scope_addresses(data_objects)
-    scope_data = [span for span in scope_data if span[0] in data_in_scope]
+    scope_data = [(address, address + data_objects[address]['size']) for address in data_in_scope]
     return {
         'matched_functions': len([r for r in function_records if r.get('status') == 'MATCH'
                                   and int(r['address'], 16) in scope_addresses]),
@@ -2395,17 +2503,18 @@ def coverage() -> dict:
         'code_bytes_total': intervals_size(scope_code),
         'data_objects_matched': len([r for r in data_records if r.get('status') == 'MATCH'
                                      and int(r['address'], 16) in data_in_scope]),
-        'data_objects_total': len({(s.value, s.size) for s in symbols if s.type == STT_OBJECT and s.size
-                                   and main.addr <= s.value < main.addr + main.size
-                                   and s.value in data_in_scope}),
+        'data_objects_total': len(data_in_scope),
         'data_bytes_matched': intervals_size([span for span in matched_data
                                               if span[0] in data_in_scope]),
         'data_bytes_total': intervals_size(scope_data),
         'header_functions_excluded': len(header_addresses),
-        'third_party_data_objects_excluded': len(data_objects) - len(data_in_scope),
+        'third_party_data_objects_excluded': sum(item['scope'] == 'third-party'
+                                                 for item in data_objects.values()),
+        'header_data_objects_excluded': sum(item['scope'] == 'header'
+                                            for item in data_objects.values()),
         'data_by_scope': {scope: sum(item['size'] for item in data_objects.values()
                                      if item['scope'] == scope)
-                          for scope in ('owned', 'shared', 'unreferenced', 'third-party')},
+                          for scope in ('owned', 'shared', 'unreferenced', 'third-party', 'header')},
         'unowned_library_functions_excluded': len(unowned_library_addresses),
         'split': split,
     }
@@ -2435,6 +2544,8 @@ def print_coverage(result: dict) -> None:
               f"unreferenced {scopes['unreferenced']}")
         print(f"excluded (third-party data objects, out of scope): "
               f"{result['third_party_data_objects_excluded']} ({scopes['third-party']} bytes)")
+        print(f"excluded (library header data, out of scope): "
+              f"{result['header_data_objects_excluded']} ({scopes['header']} bytes)")
     if result.get('header_functions_excluded'):
         print(f"excluded (library header functions, out of scope): "
               f"{result['header_functions_excluded']}")
@@ -3346,6 +3457,8 @@ def main() -> int:
     check_data_parser.add_argument('--record', action='store_true', help='record the matches')
     check_data_parser.add_argument('--recorded', action='store_true',
                                    help='recheck every source with recorded data')
+    check_data_parser.add_argument('--all', action='store_true',
+                                   help='check every source that owns or defines data')
     check_data_parser.add_argument('--verbose', action='store_true', help='also list matches and skips')
     check_data_parser.set_defaults(func=command_check_data)
     jump_parser = sub.add_parser('jump-tables',

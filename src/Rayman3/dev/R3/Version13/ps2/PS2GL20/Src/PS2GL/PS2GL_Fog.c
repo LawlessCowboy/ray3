@@ -922,6 +922,7 @@ void impPS2glFogfv(unsigned int pname, float* params);
 
 /* Clamp a colour component to the [0, 1] range the GS fog register expects. */
 #pragma auto_inline on
+#pragma inline_depth(4)
 void impPS2glFogf(unsigned int pname, float param)
 {
     switch (pname)
@@ -940,13 +941,10 @@ static float fogClamp01(float x)
 {
     return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
 }
-#pragma auto_inline reset
 
 void impPS2glFogfv(unsigned int pname, float* params)
 {
     int ivFogColor[4];
-    float fValue;
-    unsigned int uMode;
 
     if (pname == 0x0B66) /* GL_FOG_COLOR */
     {
@@ -954,56 +952,11 @@ void impPS2glFogfv(unsigned int pname, float* params)
         ivFogColor[1] = (int)(255.0f * fogClamp01(params[1]));
         ivFogColor[2] = (int)(255.0f * fogClamp01(params[2]));
 
-        if (pname == 0x0B66)
-        {
-            *(tag_int4*)&g_PS2glContext.ivFogColor = *(tag_int4*)ivFogColor;
-            g_gsContext.FOGCOL.FCR = (char)ivFogColor[0]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
-            g_gsContext.FOGCOL.FCG = (char)ivFogColor[1]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
-            g_gsContext.FOGCOL.FCB = (char)ivFogColor[2]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
-        }
-        else
-        {
-            switch (pname)
-            {
-            case 0x0B65: g_PS2glContext.eFogMode = ivFogColor[0]; break;
-            case 0x0B62: g_PS2glContext.fFogDensity = (float)ivFogColor[0]; break;
-            case 0x0B63: g_PS2glContext.fFogLinearStart = (float)ivFogColor[0]; break;
-            case 0x0B64: g_PS2glContext.fFogLinearEnd = (float)ivFogColor[0]; break;
-            case 0x0B61: g_PS2glContext.fFogIndex = (float)ivFogColor[0]; break;
-            default: goto fogDone;
-            }
-            g_PS2glContext.bFogChanged = 1;
-        fogDone:
-            ;
-        }
+        impPS2glFogiv(pname, ivFogColor);
     }
     else
     {
-        fValue = params[0];
-        switch (pname)
-        {
-        case 0x0B65: /* GL_FOG_MODE */
-            uMode = (unsigned int)fValue;
-            g_PS2glContext.eFogMode = uMode;
-            break;
-        case 0x0B62: /* GL_FOG_DENSITY */
-            g_PS2glContext.fFogDensity = fValue;
-            break;
-        case 0x0B63: /* GL_FOG_START */
-            g_PS2glContext.fFogLinearStart = fValue;
-            break;
-        case 0x0B64: /* GL_FOG_END */
-            g_PS2glContext.fFogLinearEnd = fValue;
-            break;
-        case 0x0B61: /* GL_FOG_INDEX */
-            g_PS2glContext.fFogIndex = fValue;
-            break;
-        default:
-            goto fogDone2;
-        }
-        g_PS2glContext.bFogChanged = 1;
-    fogDone2:
-        ;
+        impPS2glFogf(pname, params[0]);
     }
 }
 
@@ -1043,33 +996,8 @@ void impPS2glFogiv(unsigned int pname, int* params)
     }
     else
     {
-        int iValue = params[0];
-        switch (pname)
-        {
-        case 0x0B65: /* GL_FOG_MODE */
-            g_PS2glContext.eFogMode = iValue;
-            break;
-        case 0x0B62: /* GL_FOG_DENSITY */
-            g_PS2glContext.fFogDensity = (float)iValue;
-            break;
-        case 0x0B63: /* GL_FOG_START */
-            g_PS2glContext.fFogLinearStart = (float)iValue;
-            break;
-        case 0x0B64: /* GL_FOG_END */
-            g_PS2glContext.fFogLinearEnd = (float)iValue;
-            break;
-        case 0x0B61: /* GL_FOG_INDEX */
-            g_PS2glContext.fFogIndex = (float)iValue;
-            break;
-        default:
-            /* An unknown pname leaves the fog state untouched: it has to skip
-             * the bFogChanged store below.  A plain 'return' makes MWCC emit an
-             * extra trampoline block (b <epilogue>) that the retail code does
-             * not have, so jump straight to the end of the branch instead. */
-            goto bFogDone;
-        }
-        g_PS2glContext.bFogChanged = 1;
-    bFogDone:
-        ;
+        impPS2glFogi(pname, params[0]);
     }
 }
+
+#pragma auto_inline reset

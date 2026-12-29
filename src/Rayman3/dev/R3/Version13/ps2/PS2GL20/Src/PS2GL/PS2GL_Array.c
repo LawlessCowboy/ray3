@@ -991,11 +991,6 @@ void PS2glBegin(unsigned int mode);
 void PS2glEnd(void);
 void PS2glArrayElement(int iIndex);
 
-#pragma opt_unroll_loops off
-
-
-#pragma opt_unroll_loops reset
-#pragma opt_unroll_loops off
 void impPS2glColorPointer(int size, unsigned int type, int stride, void* pointer)
 {
     g_PS2glContext.ColorArray[g_PS2glContext.iCurClientTextureSet].size = size;
@@ -1003,35 +998,27 @@ void impPS2glColorPointer(int size, unsigned int type, int stride, void* pointer
     g_PS2glContext.ColorArray[g_PS2glContext.iCurClientTextureSet].stride = stride;
     g_PS2glContext.ColorArray[g_PS2glContext.iCurClientTextureSet].pointer = (int)pointer;
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void impPS2glEdgeFlagPointer(int stride, void* pointer)
 {
     g_PS2glContext.EdgeFlagArray.stride = stride;
     g_PS2glContext.EdgeFlagArray.pointer = (int)pointer;
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void impPS2glIndexPointer(unsigned int type, int stride, void* pointer)
 {
     g_PS2glContext.IndexArray.type = type;
     g_PS2glContext.IndexArray.stride = stride;
     g_PS2glContext.IndexArray.pointer = (int)pointer;
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void impPS2glNormalPointer(unsigned int type, int stride, void* pointer)
 {
     g_PS2glContext.NormalArray.type = type;
     g_PS2glContext.NormalArray.stride = stride;
     g_PS2glContext.NormalArray.pointer = (int)pointer;
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void impPS2glTexCoordPointer(int size, unsigned int type, int stride, void* pointer)
 {
     g_PS2glContext.TexArray[g_PS2glContext.iCurClientTextureSet].size = size;
@@ -1039,9 +1026,7 @@ void impPS2glTexCoordPointer(int size, unsigned int type, int stride, void* poin
     g_PS2glContext.TexArray[g_PS2glContext.iCurClientTextureSet].stride = stride;
     g_PS2glContext.TexArray[g_PS2glContext.iCurClientTextureSet].pointer = (int)pointer;
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void impPS2glVertexPointer(int size, unsigned int type, int stride, void* pointer)
 {
     g_PS2glContext.VertexArray.size = size;
@@ -1049,9 +1034,7 @@ void impPS2glVertexPointer(int size, unsigned int type, int stride, void* pointe
     g_PS2glContext.VertexArray.stride = stride;
     g_PS2glContext.VertexArray.pointer = (int)pointer;
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void impPS2glEnableClientState(unsigned int array)
 {
     unsigned int uMask;
@@ -1080,9 +1063,7 @@ void impPS2glEnableClientState(unsigned int array)
     }
     g_PS2glContext.nClientEnableBits |= uMask;
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void impPS2glDisableClientState(unsigned int array)
 {
     unsigned int uMask;
@@ -1111,9 +1092,7 @@ void impPS2glDisableClientState(unsigned int array)
     }
     g_PS2glContext.nClientEnableBits &= uMask;
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void* memcpy(void* dst, const void* src, unsigned int n);
 void PS2glNormal3sv(const short* v);
 void PS2glNormal3iv(const int* v);
@@ -1754,9 +1733,7 @@ void impPS2glArrayElement(int iIndex)
         }
     }
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 int PS2glInternalArraysSize(unsigned int mode, int count)
 {
     int iCountPerBuf;
@@ -1786,9 +1763,7 @@ int PS2glInternalArraysSize(unsigned int mode, int count)
     }
     return ((count + iCountPerBuf - 1) / iCountPerBuf) * iSizePerElement + 1;
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void WaitDMAFromSPR(void)
 {
     g_stSPRInfo.uiState &= ~1;
@@ -1798,9 +1773,7 @@ void WaitDMAFromSPR(void)
      * MWCC moves one preceding nop into the branch delay slot. */
     asm { wait_dma_from_spr: nop; nop; nop; nop; nop; nop; nop; bc0f wait_dma_from_spr; nop }
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 /* BEGIN InternalDrawArrays helpers */
 void* sceDmaGetChan(int id);
 void sceDmaSendN(void* d, void* addr, int size);
@@ -2597,9 +2570,6 @@ void PS2glInternalDrawArrays(unsigned int mode, int first, int count, int flag, 
     PS2GL_SpecialMode = 0;
 }
 
-#pragma opt_unroll_loops reset
-
-#pragma opt_unroll_loops off
 void impPS2glDrawArrays(unsigned int mode, int first, int count)
 {
     unsigned int uFlags;
@@ -3214,9 +3184,7 @@ void impPS2glDrawArrays(unsigned int mode, int first, int count)
 
     PS2glEnd();
 }
-#pragma opt_unroll_loops reset
 
-#pragma opt_unroll_loops off
 void impPS2glDrawElements(unsigned int mode, int count, unsigned int type, void* indices)
 {
     int i;
@@ -3239,7 +3207,6 @@ void impPS2glDrawElements(unsigned int mode, int count, unsigned int type, void*
     }
     PS2glEnd();
 }
-#pragma opt_unroll_loops reset
 
 void impPS2glInterleavedArrays(unsigned int format, int stride, void* pointer)
 {

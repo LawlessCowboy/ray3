@@ -81,16 +81,12 @@ void GLI_xAdjustCameraToViewport2(GLD_tdstDeviceAttributes_* p_stDev, GLD_tdstVi
 
 /* MultiVP's target call supplies near in f12 and far in f13; the unused
  * near parameter was omitted by debug extraction. */
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
 
 void GLI_vCopyCamera(GLI_tdstCamera_* p_stCamDest, GLI_tdstCamera_* p_stCamSource)
 {
     *p_stCamDest = *p_stCamSource;
 }
 
-#pragma optimize_for_size off
 void GLI_xSetCameraNearFar(GLI_tdstCamera_* p_stCam, float xNear, float xFar)
 {
     p_stCam->xNear = 0.25f;
@@ -99,7 +95,6 @@ void GLI_xSetCameraNearFar(GLI_tdstCamera_* p_stCam, float xNear, float xFar)
     else
         p_stCam->xFar = xFar;
 }
-#pragma optimize_for_size reset
 
 void GLI_xGetCameraMatrix(GLI_tdstCamera_* p_stCam, MAT_tdstTransformation_* p_stMatrix)
 {

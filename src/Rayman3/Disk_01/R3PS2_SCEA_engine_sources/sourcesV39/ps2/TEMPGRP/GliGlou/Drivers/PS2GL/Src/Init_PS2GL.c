@@ -970,10 +970,17 @@ struct tagListData {
     signed char ucSDLObjectReserveSize; /* +0x34 */
 };
 
-float XRESf;
-float YRESf;
-int XRES;
-int YRES;
+#if R3_VERSION == R3_EU
+float XRESf = 512.0f;
+float YRESf = 512.0f;
+int XRES = 512;
+int YRES = 512;
+#else
+float XRESf = 640.0f;
+float YRESf = 448.0f;
+int XRES = 640;
+int YRES = 448;
+#endif
 int g_ResChangeVideo;
 float GLI_g_ScreenPos_DXBase;
 float GLI_g_ScreenPos_DYBase;
@@ -981,7 +988,7 @@ float GLI_g_ScreenPos_DX;
 float GLI_g_ScreenPos_DY;
 unsigned int NbFacesComputed;
 unsigned int NbElementCulled;
-unsigned int GLI_g_FrameNumber;
+unsigned int GLI_g_FrameNumber = 1;
 unsigned int GLI_g_MustBlocIn30FPS;
 unsigned int GLI_g_OkToTestCC;
 unsigned int GLI_g_AgingTestTimeMarker;
@@ -989,9 +996,9 @@ unsigned int GLI_g_GeneralDisplayList;
 unsigned int GLI_MemoryUsedForVAs;
 unsigned int VU1FinishCounter;
 unsigned int Vu1CallCounter;
-float myColorRange[4];
-static int gs_iIH_VIF1;
-static int gs_iIH_BEIS;
+float myColorRange[4] = { 255.0f, 255.0f, 255.0f, 128.0f };
+static int gs_iIH_VIF1 = -1;
+static int gs_iIH_BEIS = -1;
 void (*GLI_p_fn_vClientSwapBufferCallback)(void);
 int GLI_g_EnableSwapBufferCallback;
 unsigned int GLI_g_bInExpertRasters;
@@ -1002,8 +1009,8 @@ unsigned int Oldpaddata;
 unsigned int GLI_g_CurrentVertexArrayIndexMax;
 unsigned int GLI_g_NbTransparentElements;
 unsigned int GLI_g_NbLightedElements;
-unsigned int GLI_g_FadeIsOn;
-float GLI_g_FadeTransparency;
+unsigned int GLI_g_FadeIsOn = 1;
+float GLI_g_FadeTransparency = 1.0f;
 float GLI_g_GOAL_FRAME;
 unsigned int GLI_g_NbHysteresisFrames;
 unsigned int GLI_g_NbHystChangeFrames;
@@ -1029,9 +1036,13 @@ float GLI_g_fInitialColoredFadeTime;
 float GLI_g_fCurrentColoredFadeValue;
 float GLI_g_fCurrentColoredFadeDirection;
 int Bug_Please_ReloadMenu_40;
-int G_MessageNotSet;
+int G_MessageNotSet = 1;
 int G_DoingAutoSave;
-int GLI_g_50_or_60_HzMode;
+#if R3_VERSION == R3_EU
+int GLI_g_50_or_60_HzMode = 50;
+#else
+int GLI_g_50_or_60_HzMode = 60;
+#endif
 unsigned int GLI_g_VideoModeBeforeVideos;
 float GLI_g_a3_fFadeColor[3];
 unsigned int GLI_g_NumberOfSDLsCreatedInThisFrame_Copy;
@@ -1960,8 +1971,8 @@ void GLI_fn_vEndOfDisplay(void)
 void CheckData(void)
 {
     int i;
-    static int Toto[1][32];
-    static int TotoT[1];
+    static int Toto[1][32] = { { 0x100, 0x10, 0x1000, 0x4000, 0x8, 0x1, 0x100, -1 } };
+    static int TotoT[1] = { 0 };
 
     if (Oldpaddata == 0)
         return;

@@ -690,12 +690,6 @@ inline void PLD_vClearCop0Register24Plain(void)
     asm volatile { mtc0 zero, $24 }
 }
 
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
-#pragma opt_dead_assignments reset
-#pragma opt_propagation reset
-
 void fn_v_Transition_CorrectTextureChannel(GLI_tdstTexture_* p_stTexture);
 
 void debug_printf(char* format, ...);
@@ -703,18 +697,8 @@ void debug_printf(char* format, ...);
 int toupper(char c);
 char* strstr(const char* s1, const char* s2);
 
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
 #define M_READ_STRUCTSP(dst, n) { if (dst) { unsigned int uN = p_stDef->u32ActualSize; memcpy((dst), pcCMBAddress, uN * (n)); } { unsigned int uS = p_stDef->u32ActualSize * (n); pcCMBAddress += uS; } }
 #define M_READ_STRUCTS(dst, id, n) { volatile stStructDef_* p_stDef = &g_stStructArray[id]; if (dst) { unsigned int uN = p_stDef->u32ActualSize; memcpy((dst), pcCMBAddress, uN * (n)); } { unsigned int uS = p_stDef->u32ActualSize * (n); pcCMBAddress += uS; } }
-
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
-
-#pragma opt_strength_reduction reset
-#pragma opt_lifetimes reset
 
 
 unsigned char PLD_fn_bIsInFix(void* Ptr)
@@ -754,13 +738,6 @@ char* PLD_fn_pcLoadArea(_tdeAreaName _eAreaId, char* _szAreaName)
     return MNC_fn_pcLoadArea(szFilename, u32AreaId);
 }
 
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
-/* Matches only under 3.0.3-pad7b. opt_loop_invariants off keeps the parse-time
- * loop weight, so the goto dead loop gets no alignment nop after it; the font
- * table base is then hoisted by hand, and routing the new cursor and the value
- * through iTemp lets the base take v1 as retail's hoisted temp did. */
-#pragma opt_loop_invariants off
 void PLD_fn_vLoadFix(void)
 {
     unsigned int i;
@@ -784,7 +761,7 @@ void PLD_fn_vLoadFix(void)
     unsigned int iIndex;
     int iTemp;
 
-    PLD_vClearCop0Register24Sched();
+    asm volatile { mtbpc zero }
 #if R3_VERSION >= R3_USA
     /* USA and Europe: the flag screen. */
     ChosenLanguage = GLIPS2_lChooseLanguage();
@@ -815,6 +792,7 @@ void PLD_fn_vLoadFix(void)
     if (u32DataClass != g_ulEngineClass)
     {
         printf("fix data class (0x%08x) not equal to engine class (0x%08x)\n", u32DataClass, g_ulEngineClass);
+        /* Retail has no alignment nop after this dead loop; every while/for/do form adds one. */
         L_Dead:
         goto L_Dead;
     }
@@ -866,7 +844,7 @@ void PLD_fn_vLoadFix(void)
     for (i = 0; i < g_stFixInfo.ulNbObject; i++)
     {
         tdstBrain_* h_Brain;
-        { void** ppv = &g_stFixInfo.a20_stObjects[i]; *ppv = M_READ(void*); }
+        *(int*)&g_stFixInfo.a20_stObjects[i] = M_READ(int);
         h_Brain = ((HIE_tdstSuperObject_*)g_stFixInfo.a20_stObjects[i])->hLinkedObject.p_stCharacter->h_Brain;
         if (h_Brain)
             memcpy((char*)g_a_LinksOfSuperObjectInFix + i * 0x18, &h_Brain->bWarnMechanicsFlag, 0x18);
@@ -897,17 +875,8 @@ void PLD_fn_vLoadFix(void)
     iTemp = (int)pcCur & 3;
     if (iTemp)
         pcCMBAddress = pcCur + (4 - iTemp);
-    {
-        int* piBase = (int*)&g_TabBitmapFont;
-        for (i = 0; i < g_ucNbFontBitmap; i++)
-        {
-            char* pcOld = pcCMBAddress;
-            iTemp = (int)(pcOld + 4);
-            pcCMBAddress = (char*)iTemp;
-            iTemp = *(int*)pcOld;
-            piBase[i] = iTemp;
-        }
-    }
+    for (i = 0; i < g_ucNbFontBitmap; i++)
+        ((int*)&g_TabBitmapFont)[i] = M_READ(int);
 
     M_READ_STRUCT(&IPT_g_hInputStructure, 113);
     M_READ_STRUCT(&g_st_3DOS_EntryActions, 111);
@@ -943,9 +912,6 @@ void PLD_fn_vLoadFix(void)
 
     HMU_fn_vSetMemoriesInFixMode();
 }
-#pragma opt_loop_invariants reset
-#pragma opt_lifetimes reset
-#pragma opt_strength_reduction reset
 
 /* The retail debug types iStartBank as unsigned short, but the code never
  * masks it to 16 bits (MWCC would emit andi on every use), so the build used int. */
@@ -979,7 +945,6 @@ void PLD_fn_vReadAnimationsBanks(char** _ppcCMBAddress, int iStartBank, int iNum
     printf("PLD_fn_vReadAnimationsBanks(iStartBank=%d,iNumberOfBanks=%d): block is %d bytes\n", iStartBank, iNumberOfBanks, (long)(*_ppcCMBAddress - pcCMBStartAddress));
 }
 
-#pragma optimize_for_size off
 void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks)
 {
     int iEndBank;
@@ -1019,7 +984,6 @@ void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks)
         } while (i < iEndBank);
     }
 }
-#pragma optimize_for_size reset
 
 void CheckForTutorial(char* Name)
 {
@@ -1532,7 +1496,6 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     if (!fn_bDoTransition())
         g_stEngineStructure.stCineManager = (CINE_Manager_*)g_stNewCineManager;
 }
-#pragma opt_propagation reset
 
 void PLD_fn_vUnLoadLevelFamilies(void)
 {

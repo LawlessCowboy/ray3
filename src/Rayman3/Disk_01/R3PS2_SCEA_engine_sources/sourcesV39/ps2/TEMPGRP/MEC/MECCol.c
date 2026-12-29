@@ -626,7 +626,7 @@ void MEC_fn_vEdgeAnalysis(DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMecO
     p_stNotGround = NULL;
     bNotGround = 0;
     lGround = 0;
-    *(int*)&stVector1.xX = 0; *(int*)&stVector1.xY = 0; *(int*)&stVector1.xZ = 0;
+    stVector1.xX = 0.0f; stVector1.xY = 0.0f; *(int*)&stVector1.xZ = 0;
     p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~0x40);
 
     if (p_stGround == NULL)

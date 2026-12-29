@@ -707,7 +707,7 @@ unsigned char MEC_fn_EdgeAnalysisForCliff(DNM_stDynamics* p_stDynamic, int lObst
                                 uV2.a3_ulWord[0] = *(unsigned int*)&param0->m_stNorm.xX;
                                 uV2.a3_ulWord[1] = *(unsigned int*)&param0->m_stNorm.xY;
                                 uV2.a3_ulWord[2] = *(unsigned int*)&param0->m_stNorm.xZ;
-                                *(float*)(int)&uV2.stVector.xZ = 0.0f;
+                                *(float*)&uV2.stVector.xZ = 0.0f;
                                 if (MTH_xDot3(V1.xX, uV2.stVector.xX, V1.xY, uV2.stVector.xY, V1.xZ, uV2.stVector.xZ) > 0.0f)
                                 {
                                     if ((g_stPersoMoveForCollision.xX == 0.0f) && (g_stPersoMoveForCollision.xY == 0.0f) && (g_stPersoMoveForCollision.xZ == 0.0f))
@@ -1015,8 +1015,8 @@ void MEC_fn_vAdjustSpeed(DNM_stDynamics* p_stDynamic, float xDT)
     xNorm = MTH_xDot3(uTranslation.stVector.xX, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX, uTranslation.stVector.xY, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY, uTranslation.stVector.xZ, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ);
     MTH3D_M_vMulScalarVector(&uTranslation.stVector, xNorm * xDT, &uTranslation.stVector);
     uPosition.stVector.xX = p_stPrevious->xX + uTranslation.stVector.xX;
-    uPosition.stVector.xY = (*(float*)(int)&p_stPrevious->xY) + uTranslation.stVector.xY;
-    uPosition.stVector.xZ = (*(float*)(int)&p_stPrevious->xZ) + uTranslation.stVector.xZ;
+    uPosition.stVector.xY = (*(float*)&p_stPrevious->xY) + uTranslation.stVector.xY;
+    uPosition.stVector.xZ = (*(float*)&p_stPrevious->xZ) + uTranslation.stVector.xZ;
     if (hCurrentMatrix->eType == MAT_eTransform_Identity)
         hCurrentMatrix->eType = MAT_eTransform_Translation;
     ((unsigned int*)&hCurrentMatrix->stTransformMatrix.stCol_3)[0] = uPosition.a3_ulWord[0];
@@ -1409,8 +1409,8 @@ void MEC_fn_vSlowMode(DNM_stDynamics* p_stDynamic, int lMode)
     stDelta.xY = xInvMode * stDelta.xY;
     stDelta.xZ = xInvMode * stDelta.xZ;
     uVector.stVector.xX = hPreviousMatrix->stTransformMatrix.stCol_3.xX + stDelta.xX;
-    uVector.stVector.xY = (*(float*)(int)&hPreviousMatrix->stTransformMatrix.stCol_3.xY) + stDelta.xY;
-    uVector.stVector.xZ = (*(float*)(int)&hPreviousMatrix->stTransformMatrix.stCol_3.xZ) + stDelta.xZ;
+    uVector.stVector.xY = (*(float*)&hPreviousMatrix->stTransformMatrix.stCol_3.xY) + stDelta.xY;
+    uVector.stVector.xZ = (*(float*)&hPreviousMatrix->stTransformMatrix.stCol_3.xZ) + stDelta.xZ;
     if (hCurrentMatrix->eType == MAT_eTransform_Identity)
         hCurrentMatrix->eType = MAT_eTransform_Translation;
     ((unsigned int*)&hCurrentMatrix->stTransformMatrix.stCol_3)[0] = uVector.a3_ulWord[0];
@@ -1438,8 +1438,8 @@ void MEC_fn_vNormalMode(DNM_stDynamics* p_stDynamic, int lMode)
     stDelta.xY = (float)lMode * stDelta.xY;
     stDelta.xZ = (float)lMode * stDelta.xZ;
     uVector.stVector.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - stDelta.xX;
-    uVector.stVector.xY = (*(float*)(int)&hCurrentMatrix->stTransformMatrix.stCol_3.xY) - stDelta.xY;
-    uVector.stVector.xZ = (*(float*)(int)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ) - stDelta.xZ;
+    uVector.stVector.xY = (*(float*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY) - stDelta.xY;
+    uVector.stVector.xZ = (*(float*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ) - stDelta.xZ;
     if (hPreviousMatrix->eType == MAT_eTransform_Identity)
         hPreviousMatrix->eType = MAT_eTransform_Translation;
     ((unsigned int*)&hPreviousMatrix->stTransformMatrix.stCol_3)[0] = uVector.a3_ulWord[0];

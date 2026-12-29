@@ -43,13 +43,13 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(GLD_tdstViewportAttributes
  * ordinary instruction (delay slots, hazard nop) as retail did. */
 inline void SCT_vClearCop0Register24Sched(void)
 {
-    asm { mtbpc zero }
+    asm volatile { mtbpc zero }
 }
 /* The write placed right before a call has no hazard nop in the target, which
  * only the noreorder spelling reproduces. */
 inline void SCT_vClearCop0Register24Open(void)
 {
-    asm {
+    asm volatile {
     .set noreorder
     mtc0 zero, $24
     }
@@ -73,14 +73,14 @@ void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositio
  * an ordinary instruction (delay slots, hazard nop) as retail did. */
 inline void SCT_vClearCop0Register24(void)
 {
-    asm {
+    asm volatile {
     .set noreorder
     mtc0 zero, $24
     }
 }
 inline void SCT_vClearCop0Register24Sync(void)
 {
-    asm {
+    asm volatile {
     .set noreorder
     mtc0 zero, $24
     nop
@@ -298,15 +298,6 @@ inline short SECT_fn_xSendStaticLightsToViewportForChar(GLD_tdstViewportAttribut
     return xNotAdd;
 }
 
-/* Retail keeps the never-read character-loop xI++ (Rayman 2's
- * LST2_M_DynamicForEachElementOf counter), enters that loop jump-to-test,
- * colours _p_stVpt into s0 and lists lDrawmaskOfCharacter, hSectorObject and
- * xNbLights as coalesced (reg 2) in its debug: all of that comes from this
- * function being built at optimization level 2 with scheduling on (the same
- * code as level 4 with opt_loop_invariants and opt_strength_reduction off). */
-#pragma push
-#pragma optimization_level 2
-#pragma schedule on
 void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask, int _lCullingResult)
 {
     short xI, xNbLights;
@@ -364,10 +355,7 @@ void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositio
             GLI_vPopLightsInViewport((int)_p_stVpt, (unsigned int)xNbLights);
     }
 }
-#pragma pop
 
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hSprObjSector, int _lDrawMask)
 {
     static char cDrawMap = 1;
@@ -461,5 +449,3 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
     GLI_vClearListOfLightInViewport(_p_stVpt);
     SCT_vClearCop0Register24Sched();
 }
-#pragma opt_strength_reduction reset
-#pragma opt_lifetimes reset

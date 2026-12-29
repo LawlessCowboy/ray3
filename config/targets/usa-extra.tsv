@@ -10,3 +10,18 @@
 0036cf18	4	GLI_g_CurrentLanguageSelectedFromFlags	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	object
 0036cf1c	4	GLI_g_lCurrentVersion	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	object
 0036bd4c	4	lPadWait$1	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	local
+# Data: Korean objects the shift rows misplace or whose size differs here
+# (same name and source: the row replaces the moved Korean one), and literals
+# (@name; ours, paired by content) only this ELF has.
+0035c320	17	@SELECTUS	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	local
+0035c340	42	@FlagsMemoryError	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/u_drawInterf.c	local
+0035e1a0	32	@ConsoleLanguageSwitch	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/ps2/ps2Threads.c	local
+0036a430	4	.p__sinit_sndeeldbin.cpp	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/psx2/ee/sndeeldbin.cpp	local
+0036a490	4	.p__sinit_sndclinktypeactorcont.cpp	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndclinktypeactorcont.cpp	local
+0036a494	4	.p__sinit_sndclinkactor.cpp	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndclinkactor.cpp	local
+0036a498	4	.p__sinit_sndcextraeventactor.cpp	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcextraeventactor.cpp	local
+0036a49c	4	.p__sinit_AGO3.cpp	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/Ago/AGO3.cpp	local
+0036a4a0	4	.p__sinit_GrassFx.cpp	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SFX/GrassFx.cpp	local
+0036a4a4	4	.p__sinit_WaterFx.cpp	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SFX/WaterFx.cpp	local
+0036a4a8	4	.p__sinit_FireFx.cpp	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GliGlou/Drivers/PS2GL/Src/SFX/FireFx.cpp	local
+0036a4ac	4	.p__sinit_PS2MC_Messages.cpp	src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/PS2MC/PS2MC_Messages.cpp	local

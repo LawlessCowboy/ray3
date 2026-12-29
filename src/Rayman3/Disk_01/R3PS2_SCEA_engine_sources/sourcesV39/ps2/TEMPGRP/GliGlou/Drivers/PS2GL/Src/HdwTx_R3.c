@@ -1270,18 +1270,8 @@ inline void GLI_vAllocTextureOfMaterial(GLI_tdstMaterial_* pMaterial)
 
 void GLI_vFreeTempTexture(GLI_tdstTexture_* p_stTexture);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void PS2_fn_vEnterGLCriticalSection(void);
 void PS2_fn_vLeaveGLCriticalSection(void);
-
-/* Not original source, needs cleaning up: retail inlines this into GLI_vFreeTempMaterial
-   (deferred inlining); scoped auto_inline reproduces that without affecting other functions. */
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 void GLI_vUnLockAnimatedTexture(GLI_tdstMaterial_* p_stMaterial);
 void GLI_Material_fn_vInitMultiTexturePart(GLI_tdstMaterial_* p_stMaterial);
@@ -1445,14 +1435,6 @@ int GAM_fn_bIsEngineInLevelMode(void);
 void HMU_fn_vSetMemoriesInLevelMode(void);
 int GAM_fn_bIsEngineInTransitionMode(void);
 void GAM_fn_vSetEngineInTransitionMode(void);
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
-#pragma auto_inline on
-
-#pragma auto_inline reset
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
@@ -1819,8 +1801,6 @@ void CTL_SetCurrentMap(char* Map)
     i = 0;
     CTL_Load_Ini_File();
     for (; Map[i]; i++)
-        /* Not original source, needs cleaning up: the int-cast address keeps
-         * sp+0x30 and the index as a separate addu, as in retail. */
         Temp[i] = toupper(Map[i]);
     Temp[i] = 0;
     for (i = 0; i < CTL_g_Infos.NumberOfMapsInIniFile && !strstr(CTL_g_Infos.Maps[i].MapName, Temp); i++)

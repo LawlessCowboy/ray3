@@ -365,10 +365,6 @@ extern "C" int SND_fn_iDesInitSound(void);
 extern "C" int SND_fn_iInitSound(void);
 void RackTestCB(void* param);
 
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
 extern "C" void SND_fn_vKillAllObjectSound(void);
 extern "C" void SND_fn_vSynchroSound(void);
 
@@ -493,7 +489,6 @@ void SND_fn_vSetDefaultRollOff(_RollOffParam* pst_RollOff)
     CLinkTypeActorCont* p_Instance = CLinkTypeActorCont::mfn_roGetInstance(); p_Instance->mfn_vSetDefaultRolloff(pst_RollOff);
 }
 
-#pragma optimize_for_size off
 void SND_fn_p_stPS2ChangeReverb(int s32_Channels, int s32_Mode, int s32_Vol, int s32_Delay, int s32_FeedBack)
 {
     CPS2BoxReverbAttribute sRevAttr;
@@ -504,7 +499,6 @@ void SND_fn_p_stPS2ChangeReverb(int s32_Channels, int s32_Mode, int s32_Vol, int
     if (s32_Channels & 1) usnd::CPS2Box::fs_vSetReverbAttribute(0, &sRevAttr);
     if (s32_Channels & 2) usnd::CPS2Box::fs_vSetReverbAttribute(1, &sRevAttr);
 }
-#pragma optimize_for_size reset
 
 void SND_fn_p_stPS2SetReverbOn(int s32_Channels, int s32_On)
 {

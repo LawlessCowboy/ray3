@@ -57,19 +57,6 @@ void CD_SetCallBack(void* FunctionPointer);
 int ReadDirInCache(stFile_* pLevel);
 int SCEECdSearchFile(anon_0* fp, char* name);
 
-/* The retail build keeps the directory-entry name copy rolled; the default
- * speed mode unrolls it by eight, so the unroller is switched off here. */
-#pragma opt_unroll_loops off
-
-#pragma opt_unroll_loops reset
-
-/* The retail build keeps the 'not found' size value in a temporary and
- * stores it only on the two failure paths, so the constant propagation that
- * would hoist the initialisation across the search loop is switched off. */
-#pragma opt_propagation off
-
-#pragma opt_propagation reset
-
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void CD_SetCallBack(void* FunctionPointer);
@@ -116,15 +103,6 @@ char* pBuffer;
     return 1;
 }
 
-#pragma opt_propagation off
-
-#pragma opt_propagation reset
-
-#pragma opt_unroll_loops off
-
-#pragma opt_unroll_loops reset
-
-#pragma opt_propagation off
 static inline int FindChild(stFile_** ppLevel, char* work)
 {
     int numBytes;
@@ -200,7 +178,6 @@ int SCEECdSearchFile(anon_0* fp, char* name)
     } while (++level < 8);
     return 0;
 }
-#pragma opt_propagation reset
 
 static inline int CD_ReadSector(unsigned long sector, unsigned char* buf)
 {
@@ -210,7 +187,6 @@ static inline int CD_ReadSector(unsigned long sector, unsigned char* buf)
     g_NbSectRead++;
     return SearchSectorCache(sector, buf);
 }
-#pragma opt_unroll_loops off
 int ReadDirInCache(stFile_* pLevel)
 {
     int i;
@@ -252,4 +228,3 @@ int ReadDirInCache(stFile_* pLevel)
     }
     return 0;
 }
-#pragma opt_unroll_loops reset

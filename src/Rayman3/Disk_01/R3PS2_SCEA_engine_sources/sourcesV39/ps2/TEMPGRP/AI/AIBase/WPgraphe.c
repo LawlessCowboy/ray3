@@ -145,10 +145,6 @@ int WPG_fn_lGetLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint,
 int WPG_fn_lGetLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint, WP_tdstWayPoint_* hDstWayPoint, unsigned int* p_ulCapability);
 void* memmove(void*, const void*, size_t);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 #define LST2_M_vAddElementToList(_p_stList, _hElement) \
 { \
     if ((_hElement)->hNextBrotherDyn) (_hElement)->hNextBrotherDyn->hPrevBrotherDyn = (_hElement)->hPrevBrotherDyn; \

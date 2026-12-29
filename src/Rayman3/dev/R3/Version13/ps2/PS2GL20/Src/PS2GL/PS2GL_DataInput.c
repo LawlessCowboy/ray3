@@ -1121,10 +1121,6 @@ int PS2glGsSyncPath(void);
 
 void impPS2glLightf(unsigned int light, unsigned int pname, float param);
 
-#pragma auto_inline on
-
-#pragma auto_inline reset
-
 void impPS2glMaterialfv(unsigned int face, unsigned int pname, float* params);
 
 void impPS2glBegin(unsigned int mode);

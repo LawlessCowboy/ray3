@@ -342,7 +342,7 @@ unsigned char CAM_fn_bPersoIsMoving(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_td
 
     if (_p_stMove)
     {
-        *(int*)&_p_stMove->xX = 0; *(int*)&_p_stMove->xY = 0; *(int*)&_p_stMove->xZ = 0;
+        _p_stMove->xX = 0.0f; _p_stMove->xY = 0.0f; _p_stMove->xZ = 0.0f;
     }
 
     return 0;

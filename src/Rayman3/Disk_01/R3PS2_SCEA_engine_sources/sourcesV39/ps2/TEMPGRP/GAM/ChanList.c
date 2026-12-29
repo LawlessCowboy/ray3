@@ -170,13 +170,6 @@ inline void CHN_fn_vUpdateSPOFlagsInline(HIE_tdstSuperObject_* _hSOChannel, unsi
     }
 }
 
-/* Not original source, needs cleaning up: permuter-found. The inline helper
- * fixes the operand order of the channel address, as in retail. */
-inline unsigned char* inline_fn(unsigned char* arg0, unsigned int arg1)
-{
-    return ((unsigned char*)arg0) + arg1;
-}
-
 void fn_vFreeCSOList(tdstAChannel_** p_hChannelArray)
 {
     tdstAChannel_* hArray;
@@ -194,7 +187,6 @@ void fn_vTakeControlOfChannel(tdstEngineObject_* _hActor, unsigned short _uwChan
     tdstAChannel_* p_stChannel;
     tdst3dData_* hCurrent3dData;
     unsigned int ulNumberOfChannels;
-    unsigned int ulOffset;
 
     hCurrent3dData = _hActor->h_3dData;
     p_stChannel = hCurrent3dData->hArrayOfChannels;
@@ -203,9 +195,7 @@ void fn_vTakeControlOfChannel(tdstEngineObject_* _hActor, unsigned short _uwChan
         ulNumberOfChannels = hCurrent3dData->ulNumberOfChannels;
         if (_uwChannel != 0xffff)
         {
-            /* Not original source, needs cleaning up: the offset assignment inside
-             * the address keeps bControlledChannel's offset unfolded. */
-            *inline_fn(&p_stChannel->bControlledChannel, ulOffset = (unsigned int)_uwChannel * sizeof(tdstAChannel_)) = _bControlled;
+            p_stChannel[_uwChannel].bControlledChannel = _bControlled;
         }
         else
         {

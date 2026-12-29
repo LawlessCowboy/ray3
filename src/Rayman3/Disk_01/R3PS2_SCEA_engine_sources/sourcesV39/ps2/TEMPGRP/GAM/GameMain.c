@@ -525,7 +525,7 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
             }
             fn_vMakeCharacterReact(hCharacter);
             if (hCharacter->hLinkedObject->h_StandardGame == NULL)
-                goto end;
+                return;
         }
     } else {
         DEMO_fn_vGetACompleteCharacterPosition(hCharacter);
@@ -559,6 +559,4 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
     }
     if (!fn_bIsTransitionInProgress() && bSectorChange)
         GAM_fn_vSectInfoTestChangeSectorForCharacter(hCharacter);
-end:
-    return;
 }

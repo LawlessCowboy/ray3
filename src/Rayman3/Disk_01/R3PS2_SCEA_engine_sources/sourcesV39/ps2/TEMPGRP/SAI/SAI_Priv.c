@@ -76,9 +76,6 @@ unsigned char SAI_fn_bRestoreAnElementFromList(SAI_tdstListEntry_* hListEntry);
    deferred inlining pass reads the pragma state there. The out-of-line copy
    is kept because the other modules call this function too. */
 #pragma auto_inline on
-
-#pragma auto_inline reset
-#pragma auto_inline on
 void Erm_fn_ClearLastError();
 
 unsigned short SAI_fn_eVerifyFlags(unsigned short eFlags)

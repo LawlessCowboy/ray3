@@ -192,6 +192,8 @@ typedef struct CVarAccess CVarAccess;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct _tdstAllRetObjectSound _tdstAllRetObjectSound;
 typedef struct CUUID CUUID;
+namespace usnd { struct CRolloffParam; }
+typedef usnd::CRolloffParam CRolloffParam;
 typedef struct spair spair;
 typedef struct sTreeNode sTreeNode;
 typedef struct CVolumeActorModifier CVolumeActorModifier;
@@ -208,7 +210,6 @@ typedef struct CLinkTypeActorCont CLinkTypeActorCont;
 typedef struct C3DDirection C3DDirection;
 typedef struct C3DParam C3DParam;
 typedef struct CPitchActorModifier CPitchActorModifier;
-typedef struct CRolloffParam CRolloffParam;
 typedef struct CResObjState CResObjState;
 typedef struct smap smap;
 typedef struct CCritSect CCritSect;
@@ -403,11 +404,15 @@ struct CPitchActorModifier {
     /* C++ base CActorModifiers at +0x0. */
 };
 
+namespace usnd {
 struct CRolloffParam {
+    CRolloffParam(void) {}
+    CRolloffParam(float f_StabilisationDistance, float f_SaturationDistance, float f_StabilisationVolume);
     float m_fStabilisationDistance; /* +0x0 */
     float m_fSaturationDistance; /* +0x4 */
     float m_fStabilisationVolume; /* +0x8 */
 };
+}
 
 struct CResObjState {
     CResObj* m_poResObj; /* +0x0 */
@@ -566,7 +571,9 @@ struct CSoundSemaphoreInfo {
     int ms32HandleId; /* +0x8 */
 };
 
-int fn_s32GhostObjectCoordinate__Fi(void)
+CRolloffParam CLinkTypeActorCont::moRolloff(10.0f, 100.0f, -100.0f);
+
+int fn_s32GhostObjectCoordinate(int Object)
 {
     return 0;
 }
@@ -580,7 +587,6 @@ static void mfn_vNameCSoundSemaphoreInfoContainer(void)
     usnd::smap<int, CSoundSemaphoreInfo*, usnd::less<int>, usnd::sallocator<CSoundSemaphoreInfo*> > o_Container;
 }
 
-static _tdstAllRetObjectSound gst_IGhostActor;
 
 sTreeNode* ms_czNil__Q24usnd7sstring(sTreeLink* _pParent, _Redbl _eColor)
 {
@@ -590,12 +596,12 @@ sTreeNode* ms_czNil__Q24usnd7sstring(sTreeLink* _pParent, _Redbl _eColor)
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 
-int fn_bGhostObjectInfo__FiiPci(int s32_Unused0, int s32_Unused1, char* pch_String, int s32_Size)
+int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char* pch_String, int s32_Size)
 {
     return strncpy(pch_String, "Nul string", s32_Size) != NULL;
 }
 
-int fn_bGhostObjectRollOff__FiiP13_RollOffParam(int s32_Unused0, int s32_Unused1, _RollOffParam* pst_RollOff)
+int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, _RollOffParam* pst_RollOff)
 {
     int b_Answer;
     b_Answer = 0;
@@ -608,12 +614,12 @@ int fn_bGhostObjectRollOff__FiiP13_RollOffParam(int s32_Unused0, int s32_Unused1
     return b_Answer;
 }
 
-int fn_bGhostObjectLinkBis__Fiii(void)
+int fn_bGhostObjectLinkBis(int Object, int LinkType, int LinkIndex)
 {
     return 1;
 }
 
-int fn_bObjectPosition__FiiP9_stVector(int s32_Unused0, int s32_Unused1, _stVector* pst_Vector)
+int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, _stVector* pst_Vector)
 {
     int b_Answer;
     b_Answer = 0;
@@ -626,12 +632,12 @@ int fn_bObjectPosition__FiiP9_stVector(int s32_Unused0, int s32_Unused1, _stVect
     return b_Answer;
 }
 
-int fn_bGhostObjectLink__Fii(void)
+int fn_bGhostObjectLink(int Object, int LinkType)
 {
     return 1;
 }
 
-int fn_s32GhostObjectSwitch__Fii(void)
+int fn_s32GhostObjectSwitch(int Object, int SwitchType)
 {
     return 0;
 }
@@ -639,7 +645,7 @@ int fn_s32GhostObjectSwitch__Fii(void)
 /* The callback type and mangled signature retain the two unused leading
  * parameters; the target receives the output pointers in a2, a3 and t0. */
 
-void fn_vGhostObjectExtraCoef__Fi14_SND_tduRefEvtPiPiPi(int Object, _SND_tduRefEvt Event, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
+void fn_vGhostObjectExtraCoef(int Object, _SND_tduRefEvt Event, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
 {
     if (pr_Pitch)
         *pr_Pitch = 65536;
@@ -649,10 +655,28 @@ void fn_vGhostObjectExtraCoef__Fi14_SND_tduRefEvtPiPiPi(int Object, _SND_tduRefE
         *pr_Vol = 4194304;
 }
 
-unsigned char fn_u8GhostObjectReverb__Fi(void)
+unsigned char fn_u8GhostObjectReverb(int Object)
 {
     return 0;
 }
+
+static const _tdstAllRetObjectSound gst_IGhostActor = {
+    fn_s32GhostObjectCoordinate,
+    fn_s32GhostObjectCoordinate,
+    fn_s32GhostObjectCoordinate,
+    fn_s32GhostObjectCoordinate,
+    fn_s32GhostObjectCoordinate,
+    fn_s32GhostObjectCoordinate,
+    fn_u8GhostObjectReverb,
+    fn_vGhostObjectExtraCoef,
+    fn_s32GhostObjectSwitch,
+    fn_bGhostObjectLink,
+    fn_bObjectPosition,
+    fn_bObjectPosition,
+    fn_bGhostObjectLinkBis,
+    fn_bGhostObjectRollOff,
+    fn_bGhostObjectInfo,
+};
 
 unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
 {
@@ -688,7 +712,7 @@ unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
         return 0;
     }
 
-    m_poStandardActorResData = (CActorResData*)(unsigned int)usnd::CClassFactory::fs_roGetInst().f_poCreateObj("CActorResData");
+    m_poStandardActorResData = (CActorResData*)usnd::CClassFactory::fs_roGetInst().f_poCreateObj("CActorResData");
     mfn_s32AddActorType(SND_fn_s32AddVolumeLineSound(), NULL);
 
     gro_BankLoader->f_vClearIndex();
