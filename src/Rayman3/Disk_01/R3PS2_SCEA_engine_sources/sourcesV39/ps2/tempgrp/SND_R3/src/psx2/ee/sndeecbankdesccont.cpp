@@ -8,93 +8,229 @@
 extern "C" unsigned int strlen(const char* pch_Str);
 extern "C" void* usnd_malloc(unsigned int ui_Size);
 extern "C" void usnd_memcpy(void* pv_Dest, void* pv_Src, unsigned int ui_Size);
+extern "C" int usnd_memcmp(void* pv_Dest, void* pv_Src, unsigned int ui_Size);
 extern "C" void usnd_free(void* pv_Ptr);
 
-typedef struct CVarAccess CVarAccess;
-typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct iterator iterator;
-typedef struct spair spair;
-typedef struct sTreeNode sTreeNode;
-namespace usnd { struct CUUID; }
-typedef usnd::CUUID CUUID;
-namespace usnd { struct sstring; }
-typedef usnd::sstring sstring;
-namespace usnd { struct CPS2IdObjInfo; }
-typedef usnd::CPS2IdObjInfo CPS2IdObjInfo;
-typedef struct less less;
-typedef struct stree stree;
-typedef struct smap smap;
-namespace usnd { struct CResData; }
-typedef usnd::CResData CResData;
-typedef struct TTypedVar TTypedVar;
-typedef struct CPS2IdObjLoader CPS2IdObjLoader;
-typedef struct CBankDescCont CBankDescCont;
-typedef struct CResObj CResObj;
-typedef struct sallocator sallocator;
-struct sallocator { int data[4]; };
-typedef struct iterator_base iterator_base;
-typedef struct sset sset;
-typedef struct CVar CVar;
-typedef struct CCritSect CCritSect;
-typedef struct CBankDesc CBankDesc;
-typedef struct CResObjState CResObjState;
-typedef struct sTreeLink sTreeLink;
-typedef struct CRolloffParam CRolloffParam;
-typedef struct CActorResData CActorResData;
-typedef struct CActorProgramContext CActorProgramContext;
-typedef struct CIndexAllocator CIndexAllocator;
-typedef struct C3DDirection C3DDirection;
-typedef struct C3DParam C3DParam;
-typedef struct CVolumeActorModifier CVolumeActorModifier;
-typedef struct CCmdInterface CCmdInterface;
-typedef struct CResType CResType;
-typedef struct CPitchActorModifier CPitchActorModifier;
-typedef struct CActorResObj CActorResObj;
-typedef struct CAllocBlock CAllocBlock;
-typedef struct CActorModifiers CActorModifiers;
-typedef struct CSndVarType CSndVarType;
-typedef struct streebase streebase;
-namespace usnd { struct CIdObj; }
-typedef usnd::CIdObj CIdObj;
-typedef struct CLinkTypeActorCont CLinkTypeActorCont;
-typedef struct CProgramContext CProgramContext;
-typedef struct CIdObjPtr CIdObjPtr;
-typedef struct CLookupElement CLookupElement;
-typedef struct CEventResData CEventResData;
-namespace usnd { struct CRefIdObj; }
-typedef usnd::CRefIdObj CRefIdObj;
-
-typedef enum _Redbl {
-    _Red = 0,
-    _Black = 1,
-} _Redbl;
-
-struct iterator {
-    /* C++ base iterator_base at +0x0. */
+/* The usnd containers (harmonx Pustl) are a renamed Dinkumware red-black
+ * tree.  Everything is defined in the class bodies, as in the library headers:
+ * MWCC's inline depth limit decides which members stay out of line. */
+namespace usnd {
+struct streebase {
+    enum _Redbl {
+        _Red = 0,
+        _Black = 1
+    };
+    struct sTreeLink {
+        sTreeLink* m_poLeft; /* +0x0 */
+        sTreeLink* m_poParent; /* +0x4 */
+        sTreeLink* m_poRight; /* +0x8 */
+        _Redbl m_eColor; /* +0xc */
+    };
+    struct iterator_base {
+        iterator_base(void) {}
+        iterator_base(sTreeLink* po_Link) : _Ptr(po_Link) {}
+        void _Inc(void);
+        bool operator==(const iterator_base& ro_It) const { return _Ptr == ro_It._Ptr; }
+        sTreeLink* _Ptr; /* +0x0 */
+    };
+    streebase(bool b_Multi) : _Multi(b_Multi) {}
+    sTreeLink* base_erase(sTreeLink* po_Node);
+    static sTreeLink _NilElmt;
+    sTreeLink* _HeadLink; /* +0x0 */
+    unsigned char _Multi; /* +0x4 */
+    unsigned int _Size; /* +0x8 */
 };
 
-struct spair {
-    iterator first; /* +0x0 */
-    unsigned char second; /* +0x4 */
+template <class A, class R> struct unary_function {
 };
 
-struct sTreeLink {
-    sTreeLink* m_poLeft; /* +0x0 */
-    sTreeLink* m_poParent; /* +0x4 */
-    sTreeLink* m_poRight; /* +0x8 */
-    _Redbl m_eColor; /* +0xc */
+template <class A, class B, class R> struct binary_function {
 };
 
-struct sTreeNode : sTreeLink {
-    spair m_oValue; /* +0x10 */
+template <class T> struct less : binary_function<T, T, bool> {
+    bool operator()(const T& ro_Left, const T& ro_Right) const { return ro_Left < ro_Right; }
 };
 
-struct usnd::CUUID {
+template <class T> struct sallocator {
+    void deallocate(void* pv_Ptr, unsigned int ui_Count) { usnd_free(pv_Ptr); }
+};
+
+template <class T1, class T2> struct spair {
+    spair(void) {}
+    spair(const T1& ro_First, const T2& ro_Second) : first(ro_First), second(ro_Second) {}
+    T1 first;
+    T2 second;
+};
+
+template <class T> inline void _Destroy(T* po_Object)
+{
+    po_Object->~T();
+}
+
+template <class K, class V, class KFN, class CMP, class ALLOC>
+struct stree : streebase {
+    struct sTreeNode : sTreeLink {
+        V m_oValue; /* +0x10 */
+    };
+    struct iterator : iterator_base {
+        iterator(void) {}
+        iterator(sTreeNode* po_Node) : iterator_base(po_Node) {}
+        iterator(const iterator& ro_It) : iterator_base(ro_It._Ptr) {}
+        V& operator*(void) const { return _Mynode()->m_oValue; }
+        iterator& operator++(void) { _Inc(); return *this; }
+        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
+        bool operator!=(const iterator_base& ro_It) const { return !(*this == ro_It); }
+        sTreeNode* _Mynode(void) const { return (sTreeNode*)_Ptr; }
+    };
+    stree(const CMP& ro_Pred, bool b_Multi, const ALLOC& ro_Alloc);
+    ~stree()
+    {
+        erase(begin(), end());
+        usnd_free(_HeadLink);
+        _HeadLink = 0;
+        _Size = 0;
+    }
+    iterator begin(void) { return iterator(_Lmost()); }
+    iterator end(void)
+    {
+        sTreeNode* poHead = _GetHead();
+        return iterator(poHead);
+    }
+    spair<iterator, bool> insert(const V& ro_Value);
+    iterator erase(iterator o_It)
+    {
+        sTreeNode* poNode = (sTreeNode*)base_erase((o_It++)._Ptr);
+        _Freenode(poNode);
+        return o_It;
+    }
+    iterator erase(iterator o_First, iterator o_Last)
+    {
+        if (_Size == 0 || o_First != begin() || o_Last != end())
+        {
+            while (o_First != o_Last)
+                erase(o_First++);
+            return o_First;
+        }
+        _Erase(_Root());
+        _Root() = (sTreeNode*)&_NilElmt;
+        _Size = 0;
+        _Lmost() = _GetHead();
+        _Rmost() = _GetHead();
+        return begin();
+    }
+    void clear(void) { erase(begin(), end()); }
+    iterator lower_bound(const K& ro_Key) { return iterator(_Lbound(ro_Key)); }
+    iterator find(const K& ro_Key)
+    {
+        iterator oIt = lower_bound(ro_Key);
+        return (oIt == end() || key_compare(ro_Key, _Key(oIt._Mynode()))) ? end() : oIt;
+    }
+    /* Map lookup returning the found value (end() when absent): the
+     * dereference sits on the ternary so the retail reads the result
+     * through the selected iterator instead of a returned copy. */
+    V& _FindValue(const K& ro_Key)
+    {
+        const iterator oIt = lower_bound(ro_Key);
+        return *((oIt == end() || key_compare(ro_Key, (*oIt).first)) ? end() : oIt);
+    }
+    void _Init(void)
+    {
+        _HeadLink = _Buynode(&_NilElmt, _Red);
+        _Size = 0;
+        _Lmost() = _GetHead();
+        _Rmost() = _GetHead();
+    }
+    static const K& _Key(sTreeNode* po_Node) { return KFN()(po_Node->m_oValue); }
+    sTreeNode* _GetHead(void) const { return (sTreeNode*)_HeadLink; }
+    sTreeNode*& _Root(void) { return (sTreeNode*&)_GetHead()->m_poParent; }
+    sTreeNode*& _Lmost(void) { return (sTreeNode*&)_GetHead()->m_poLeft; }
+    sTreeNode*& _Rmost(void) { return (sTreeNode*&)_GetHead()->m_poRight; }
+    sTreeNode* _Lbound(const K& ro_Key) const
+    {
+        sTreeNode* poX = (sTreeNode*)_HeadLink->m_poParent;
+        sTreeNode* poY = (sTreeNode*)_HeadLink;
+
+        while (poX != (sTreeNode*)&_NilElmt)
+        {
+            if (key_compare(_Key(poX), ro_Key))
+                poX = (sTreeNode*)poX->m_poRight;
+            else
+            {
+                poY = poX;
+                poX = (sTreeNode*)poX->m_poLeft;
+            }
+        }
+        return poY;
+    }
+    sTreeNode* _Buynode(sTreeLink* po_Parent, _Redbl e_Color)
+    {
+        sTreeNode* poNode = (sTreeNode*)usnd_malloc(sizeof(sTreeNode));
+        poNode->m_poParent = po_Parent;
+        poNode->m_eColor = e_Color;
+        return poNode;
+    }
+    void _Freenode(sTreeNode* po_Node)
+    {
+        _Destroy(&po_Node->m_oValue);
+        allocator.deallocate(po_Node, 1);
+    }
+    void _Erase(sTreeNode* po_Node)
+    {
+        for (sTreeNode* poNode = po_Node; po_Node != (sTreeNode*)&_NilElmt; poNode = po_Node)
+        {
+            _Erase((sTreeNode*)po_Node->m_poRight);
+            po_Node = (sTreeNode*)po_Node->m_poLeft;
+            _Destroy(&poNode->m_oValue);
+            allocator.deallocate(poNode, 1);
+        }
+    }
+    ALLOC allocator; /* +0xc */
+    CMP key_compare; /* +0xd */
+};
+
+template <class K, class T, class CMP, class ALLOC>
+struct smap {
+    typedef spair<const K, T> value_type;
+    struct _Kfn : unary_function<value_type, K> {
+        const K& operator()(const value_type& ro_Value) const { return ro_Value.first; }
+    };
+    typedef stree<K, value_type, _Kfn, CMP, ALLOC> _Imp;
+    typedef typename _Imp::iterator iterator;
+    smap(const CMP& ro_Pred = CMP(), const ALLOC& ro_Alloc = ALLOC()) : _Tr(ro_Pred, false, ro_Alloc) {}
+    iterator begin(void) { return _Tr.begin(); }
+    iterator end(void) { return _Tr.end(); }
+    void insert(const value_type& ro_Value) { _Tr.insert(ro_Value); }
+    iterator erase(iterator o_It) { return _Tr.erase(o_It); }
+    void clear(void) { _Tr.clear(); }
+    iterator find(const K& ro_Key) { return _Tr.find(ro_Key); }
+    T& _FindData(const K& ro_Key) { return _Tr._FindValue(ro_Key).second; }
+    _Imp _Tr; /* +0x0 */
+};
+
+template <class K, class CMP, class ALLOC>
+struct sset {
+    struct _Kfn : unary_function<K, K> {
+        const K& operator()(const K& ro_Value) const { return ro_Value; }
+    };
+    typedef stree<K, K, _Kfn, CMP, ALLOC> _Imp;
+    typedef typename _Imp::iterator iterator;
+    sset(const CMP& ro_Pred = CMP(), const ALLOC& ro_Alloc = ALLOC()) : _Tr(ro_Pred, false, ro_Alloc) {}
+    iterator begin(void) { return _Tr.begin(); }
+    iterator end(void) { return _Tr.end(); }
+    iterator erase(iterator o_It) { return _Tr.erase(o_It); }
+    iterator find(const K& ro_Key) { return _Tr.find(ro_Key); }
+    _Imp _Tr; /* +0x0 */
+};
+}
+
+namespace usnd {
+struct CUUID {
+    bool operator<(const CUUID& ro_Other) const;
     unsigned int m_uiHighWord; /* +0x0 */
     unsigned int m_uiLowWord; /* +0x4 */
 };
 
-struct usnd::sstring {
+struct sstring {
     char* m_pcData; /* +0x0 */
     static char* ms_czNil;
     void _Init(const char* pch_Str, unsigned int ui_Length);
@@ -116,213 +252,67 @@ struct usnd::sstring {
     bool operator<(const sstring& ro_Other) const;
 };
 
-struct usnd::CPS2IdObjInfo {
+struct CPS2IdObjInfo {
     CUUID m_oId; /* +0x0 */
     unsigned int m_uiOffset; /* +0x8 */
     sstring m_strFileName; /* +0xc */
 };
 
-struct less {
-    /* C++ base binary_function at +0x0. */
-};
-
-struct streebase {
-    sTreeLink* _HeadLink; /* +0x0 */
-    unsigned char _Multi; /* +0x4 */
-    unsigned int _Size; /* +0x8 */
-};
-
-struct stree : streebase {
-    sallocator allocator; /* +0xc */
-    less key_compare; /* +0xd */
-};
-
-struct smap {
-    stree _Tr; /* +0x0 */
-};
-
-struct usnd::CIdObj {
-    /* C++ base CRTTIClass at +0x0. */
-    CUUID m_oId; /* +0x4 */
-};
-
-struct usnd::CRefIdObj : CIdObj {
-    unsigned char m_bMarkFlag; /* +0xc */
-};
-
-struct usnd::CResData : CRefIdObj {
-    unsigned int m_uiVersionId; /* +0x10 */
-    sstring m_strName; /* +0x14 */
-};
-
-struct sset {
-    stree _Tr; /* +0x0 */
-};
-
-struct CVar {
-    CSndVarType* m_poType; /* +0x4 */
-    sset m_NotifTargets; /* +0x8 */
-    sstring m_strName; /* +0x18 */
-};
-
-struct TTypedVar : CVar {
-    float m_oValue; /* +0x1c */
-};
-
-/* Container templates recovered from the retail symbol names: the map is
-   usnd::smap<K,T,CMP,ALLOC> on top of
-   usnd::stree<K, spair<const K,T>, smap<K,T,CMP,ALLOC>::_Kfn, CMP, ALLOC>,
-   the set is usnd::sset<K,CMP,ALLOC> on top of
-   usnd::stree<K, K, sset<K,CMP,ALLOC>::_Kfn, CMP, ALLOC>. */
-namespace usnd {
-
-struct binary_function {
-};
-
-template <class T> struct less : binary_function {
-    bool operator()(const T& ro_A, const T& ro_B) const { return ro_A < ro_B; }
-};
-
-template <class T> struct sallocator {
-};
-
-template <class T1, class T2> struct spair {
-    T1 first;
-    T2 second;
-    spair(void) {}
-    spair(const T1& ro_First, const T2& ro_Second) : first(ro_First), second(ro_Second) {}
-};
-
-struct streebase {
-    struct sTreeLink {
-        sTreeLink* m_poLeft; /* +0x0 */
-        sTreeLink* m_poParent; /* +0x4 */
-        sTreeLink* m_poRight; /* +0x8 */
-        int m_eColor; /* +0xc */
-    };
-    struct iterator_base {
-        iterator_base(void) {}
-        iterator_base(sTreeLink* po_Link);
-        void _Inc(void);
-        sTreeLink* _Ptr; /* +0x0 */
-    };
-    sTreeLink* _HeadLink; /* +0x0 */
-    unsigned char _Multi; /* +0x4 */
-    unsigned int _Size; /* +0x8 */
-};
-
-template <class K, class V, class KFN, class CMP, class ALLOC>
-struct stree : streebase {
-    struct sTreeNode : sTreeLink {
-        V m_oValue; /* +0x10 */
-    };
-    struct iterator : iterator_base {
-        iterator(void) {}
-        /* The retail has no iterator(sTreeLink*) overload: the pointer
-         * constructor takes sTreeNode* and forwards to the base's
-         * iterator_base(sTreeLink*) constructor. */
-        iterator(sTreeNode* po_Node) : iterator_base((sTreeLink*)po_Node) {}
-        iterator(const iterator& ro_It) { _Ptr = ro_It._Ptr; }
-        V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
-        iterator& operator++(void) { _Inc(); return *this; }
-        bool operator==(const iterator& ro_It) const { return _Ptr == ro_It._Ptr; }
-        bool operator!=(const iterator& ro_It) const { return !(*this == ro_It); }
-    };
-    stree(const CMP& ro_Compare = CMP(), bool b_Multi = false, const ALLOC& ro_Alloc = ALLOC());
-    ~stree()
-    {
-        erase(iterator((sTreeNode*)_GetHead()->m_poLeft), iterator((sTreeNode*)_HeadLink));
-        usnd_free(_HeadLink);
-        _HeadLink = 0;
-        _Size = 0;
-    }
-    sTreeLink* _GetHead(void) const;
-    iterator erase(iterator o_First, iterator o_Last);
-    void clear(void) { erase(iterator((sTreeNode*)_GetHead()->m_poLeft), iterator((sTreeNode*)_HeadLink)); }
-    sTreeLink* _Lmost(void);
-    sTreeLink* _Lbound(const K& ro_Key) const;
-    spair<iterator, bool> insert(const V& ro_Value);
-    iterator begin(void) { return iterator((sTreeNode*)_Lmost()->m_poLeft); }
-    /* Map lookup returning the found value (end() when absent): the
-     * dereference sits on the ternary so the retail reads the result
-     * through the selected iterator instead of a returned copy. */
-    V& _FindValue(const K& ro_Key)
-    {
-        const iterator oIt = lower_bound(ro_Key);
-        return *((oIt == end() || key_compare(ro_Key, (*oIt).first)) ? end() : oIt);
-    }
-
-    iterator lower_bound(const K& ro_Key)
-    {
-        return iterator((sTreeNode*)_Lbound(ro_Key));
-    }
-    iterator end(void) { return iterator((sTreeNode*)_HeadLink); }
-    ALLOC allocator; /* +0xc */
-    CMP key_compare; /* +0xd */
-};
-
-template <class K, class T, class CMP, class ALLOC>
-struct smap {
-    struct _Kfn {
-        const K& operator()(const spair<const K, T>& ro_V) const { return ro_V.first; }
-    };
-    typedef stree<K, spair<const K, T>, _Kfn, CMP, ALLOC> _Imp;
-    typedef typename _Imp::iterator iterator;
-    iterator begin(void) { return _Tr.begin(); }
-    iterator end(void) { return _Tr.end(); }
-    T& _FindData(const K& ro_Key) { return _Tr._FindValue(ro_Key).second; }
-    typedef spair<const K, T> value_type;
-    void insert(const value_type& ro_V) { _Tr.insert(ro_V); }
-    _Imp _Tr; /* +0x0 */
-};
-
 template <class T, int N> struct CIndexAllocator {
+    void deallocate(void* pv_Ptr, unsigned int ui_Count);
     struct CAllocBlock* m_poAllocBlocks; /* +0x0 */
     char m_cRootNodeBuffer[N]; /* +0x4 */
     unsigned int m_uiNbAllocs; /* +0x2c */
 };
 
-template <class K, class CMP, class ALLOC>
-struct sset {
-    struct _Kfn {
-    };
-    typedef stree<K, K, _Kfn, CMP, ALLOC> _Imp;
-    sset(const CMP& ro_Pred = CMP(), const ALLOC& ro_Alloc = ALLOC()) : _Tr(ro_Pred, false, ro_Alloc) {}
-    _Imp _Tr; /* +0x0 */
+struct CIdObj {
+    /* C++ base CRTTIClass at +0x0 (vtable pointer). */
+    virtual ~CIdObj();
+    CUUID m_oId; /* +0x4 */
 };
 
-}
-
-struct CPS2IdObjLoader {
-    usnd::smap<usnd::CUUID, usnd::CIdObj*, usnd::less<usnd::CUUID>, usnd::sallocator<usnd::CIdObj*> > m_oIdObjsCache; /* +0x0 */
-    usnd::smap<usnd::CUUID, usnd::CPS2IdObjInfo, usnd::less<usnd::CUUID>, usnd::CIndexAllocator<usnd::CPS2IdObjInfo, 40> > m_oIndex; /* +0x10 */
+struct CRefIdObj : CIdObj {
+    unsigned char m_bMarkFlag; /* +0xc */
 };
 
-struct CBankDescCont : usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> > {
-    CPS2IdObjLoader moLoader; /* +0x10 */
-    ~CBankDescCont();
-    CBankDesc* mfn_poAddBankDesc(const char* pch_FileName);
+struct CResData : CRefIdObj {
+    unsigned int m_uiVersionId; /* +0x10 */
+    sstring m_strName; /* +0x14 */
+};
+
+struct CVarAccess;
+struct CSndVarType;
+struct CResType;
+struct CActorResObj;
+
+struct CVar {
+    CSndVarType* m_poType; /* +0x4 */
+    sset<struct CVarNotifTarget*, less<struct CVarNotifTarget*>, sallocator<struct CVarNotifTarget*> > m_NotifTargets; /* +0x8 */
+    sstring m_strName; /* +0x18 */
+};
+
+typedef smap<sstring, CVar*, less<sstring>, sallocator<CVar*> > CVarMap;
+
+struct CRolloffParam {
+    float m_fStabilisationDistance; /* +0x0 */
+    float m_fSaturationDistance; /* +0x4 */
+    float m_fStabilisationVolume; /* +0x8 */
+};
+
+struct CActorResData : CResData {
+    unsigned char m_b3DRes; /* +0x18 */
+    sset<CResData*, less<CResData*>, sallocator<CResData*> > m_oProgramList; /* +0x1c */
+    CVarMap m_oVariables; /* +0x2c */
+    CRolloffParam m_oRolloff; /* +0x3c */
+    CVarAccess* m_poGlobalVarAccess; /* +0x48 */
 };
 
 struct CResObj {
+    virtual ~CResObj();
+    virtual void fv_vExecCmd(unsigned int ui_CmdId, void* pv_Data);
+    CResData& f_roGetResData(void);
     CResType* m_roType; /* +0x4 */
     CResData* m_poResData; /* +0x8 */
-};
-
-struct iterator_base {
-    sTreeLink* _Ptr; /* +0x0 */
-};
-
-struct CCritSect {
-    unsigned int m_uiCS; /* +0x0 */
-};
-
-struct CBankDesc : usnd::sset<CResData*, usnd::less<CResData*>, usnd::sallocator<CResData*> > {
-    CPS2IdObjLoader* mroLoader; /* +0x10 */
-    sstring mostringName; /* +0x14 */
-    static void* operator new(size_t ui_Size) { return usnd_malloc(ui_Size); }
-    CBankDesc(CPS2IdObjLoader* ro_Loader, const char* pch_Name);
-    ~CBankDesc();
 };
 
 struct CResObjState {
@@ -335,41 +325,68 @@ struct CResObjState {
     unsigned char m_bAcceptsSet2DParamsCmd; /* +0xc */
     unsigned char m_bOwnerIsAProgram; /* +0xd */
     unsigned char m_bResident; /* +0xe */
-    int m_pvUserData; /* +0x10 */
+    void* m_pvUserData; /* +0x10 */
     int m_iUserDataSize; /* +0x14 */
     CResObjState* m_poNext; /* +0x18 */
     CResObjState* m_poPrevious; /* +0x1c */
     CResObj* m_poOwner; /* +0x20 */
     unsigned int m_uiLockCount; /* +0x24 */
+    void f_vExecCmd(unsigned int ui_Cmd, void* pv_Param);
+    bool f_bHasUserData(void* pv_UserData, int i_UserDataSize) const
+    {
+        if (m_iUserDataSize != i_UserDataSize)
+            return false;
+        if (m_iUserDataSize <= 0)
+            return m_pvUserData == pv_UserData;
+        return usnd_memcmp(m_pvUserData, pv_UserData, m_iUserDataSize) == 0;
+    }
 };
 
-struct CRolloffParam {
-    float m_fStabilisationDistance; /* +0x0 */
-    float m_fSaturationDistance; /* +0x4 */
-    float m_fStabilisationVolume; /* +0x8 */
-};
-
-struct CActorResData : usnd::CResData {
-    unsigned char m_b3DRes; /* +0x18 */
-    sset m_oProgramList; /* +0x1c */
-    smap m_oVariables; /* +0x2c */
-    CRolloffParam m_oRolloff; /* +0x3c */
-    CVarAccess* m_poGlobalVarAccess; /* +0x48 */
+struct CCritSect {
+    unsigned int m_uiCS; /* +0x0 */
 };
 
 struct CActorProgramContext {
-    /* C++ base CProgramContext at +0x0. */
+    /* C++ base CProgramContext at +0x0; virtual order from retail
+       __vt__Q24usnd20CActorProgramContext. */
+    virtual void fv_vAddRunningObj(CResObj& ro_Obj, void* pv_UserData, int s32_Data, bool b_Flag, CResObj* po_Parent);
+    virtual bool fv_bAddRunningObj(CResObj& ro_Obj, CResObj& ro_Parent, bool b_Flag);
+    virtual void fv_vRemoveRunningObj(CResObj& ro_Obj);
+    virtual unsigned int fv_uiGetAllRunningObjs(CResObj** ppo_Objs, unsigned int ui_Max);
+    virtual void fv_vCallHandler(const char* sz_Name, void* pv_Param);
+    virtual void fv_vAddRunningObjRef(CResObj& ro_Obj);
+    virtual void fv_vReleaseRunningObjRef(CResObj& ro_Obj);
+    virtual bool fv_bAreThereRunningObjs(void);
+    /* Inline helper: retail has each of its two loops in
+     * CBankDescCont::mfn_bRemoveBankDesc on one source line (175, 176). The name is a guess. */
+    void f_vExecCmdWithUserData(unsigned int ui_Cmd, void* pv_UserData)
+    {
+        CResObjState* poState;
+
+        for (poState = m_oObjStates.m_poNext; poState; poState = poState->m_poNext)
+        {
+            if (poState->f_bHasUserData(pv_UserData, -1))
+                poState->f_vExecCmd(ui_Cmd, NULL);
+        }
+    }
+    CVarAccess* m_poGlobVarAcc; /* +0x4 */
+    CVarAccess* m_poOwnerVarAcc; /* +0x8 */
     /* C++ base CVarAccess at +0xc. */
+    unsigned int ulVarAccessVptr; /* +0xc */
     CResObjState m_oObjStates; /* +0x10 */
     CActorResObj* m_pActor; /* +0x38 */
-    smap m_oVariables; /* +0x3c */
+    CVarMap m_oVariables; /* +0x3c */
     CCritSect m_oMutex; /* +0x4c */
 };
 
-struct CIndexAllocator {
-    CAllocBlock* m_poAllocBlocks; /* +0x0 */
-    char m_cRootNodeBuffer[40]; /* +0x4 */
-    unsigned int m_uiNbAllocs; /* +0x2c */
+struct CActorModifiers {
+    /* C++ base CVarNotifTarget at +0x0 (vtable pointer). */
+    virtual void fv_vVarChanged(CVar& ro_Var);
+    CActorResObj* m_pActor; /* +0x4 */
+    CVarMap m_oVariables; /* +0x8 */
+    float m_fDirectValue; /* +0x18 */
+    float m_fResultValue; /* +0x1c */
+    unsigned char m_bResultChanged; /* +0x20 */
 };
 
 struct C3DDirection {
@@ -383,93 +400,151 @@ struct C3DParam {
     C3DDirection m_oDir; /* +0x18 */
 };
 
-struct CVolumeActorModifier {
-    /* C++ base CActorModifiers at +0x0. */
-};
-
-struct CCmdInterface {
-    smap m_oCommands; /* +0x0 */
-    smap m_oInterfaces; /* +0x10 */
-    smap m_oSubInterfaces; /* +0x20 */
-    int m_czInterfaceName; /* +0x30 */
-};
-
-struct CResType {
-    unsigned char m_b2D; /* +0x0 */
-    unsigned char m_b3D; /* +0x1 */
-    unsigned char m_bPlayable; /* +0x2 */
-    CCmdInterface m_oInterface; /* +0x4 */
-    int m_czResDataClassName; /* +0x38 */
-    smap m_oCommands; /* +0x3c */
-};
-
-struct CPitchActorModifier {
-    /* C++ base CActorModifiers at +0x0. */
-};
-
 struct CActorResObj : CResObj {
+    virtual void fv_vSetPos(float f_X, float f_Y, float f_Z); /* vtable +0x10 */
+    virtual void fv_vCallHandler(const char* pcName, void* pvData); /* vtable +0x14 */
+    void f_vRefresh(void);
     C3DParam m_o3DParams; /* +0xc */
-    CPitchActorModifier m_oPitchModifier; /* +0x3c */
+    CActorModifiers m_oPitchModifier; /* +0x3c */
     CRolloffParam m_oRolloff; /* +0x60 */
     C2DParams m_o2DParams; /* +0x6c */
     unsigned char m_b3DParamsChanged; /* +0x7c */
     unsigned char m_b3DRes; /* +0x7d */
     sstring m_sName; /* +0x80 */
     unsigned char m_b2DParamsComputed; /* +0x84 */
-    CVolumeActorModifier m_oVolModifier; /* +0x88 */
+    CActorModifiers m_oVolModifier; /* +0x88 */
     CActorProgramContext m_oProgramContext; /* +0xac */
 };
+}
 
-struct CAllocBlock {
-    CAllocBlock* m_poNextBlock; /* +0x0 */
-    unsigned int m_uiBufferSize; /* +0x4 */
-    int m_pcBuffer; /* +0x8 */
-    int m_pcBufferPos; /* +0xc */
+typedef usnd::CResData CResData;
+typedef usnd::CActorResData CActorResData;
+typedef usnd::CActorProgramContext CActorProgramContext;
+typedef usnd::CResObjState CResObjState;
+
+struct CPS2IdObjLoader {
+    usnd::smap<usnd::CUUID, usnd::CIdObj*, usnd::less<usnd::CUUID>, usnd::sallocator<usnd::CIdObj*> > m_oIdObjsCache; /* +0x0 */
+    usnd::smap<usnd::CUUID, usnd::CPS2IdObjInfo, usnd::less<usnd::CUUID>, usnd::CIndexAllocator<usnd::CPS2IdObjInfo, 40> > m_oIndex; /* +0x10 */
 };
 
-struct CActorModifiers {
-    /* C++ base CVarNotifTarget at +0x0. */
-    CActorResObj* m_pActor; /* +0x4 */
-    smap m_oVariables; /* +0x8 */
-    float m_fDirectValue; /* +0x18 */
-    float m_fResultValue; /* +0x1c */
-    unsigned char m_bResultChanged; /* +0x20 */
+struct CBankDesc : usnd::sset<CResData*, usnd::less<CResData*>, usnd::sallocator<CResData*> > {
+    CPS2IdObjLoader* mroLoader; /* +0x10 */
+    usnd::sstring mostringName; /* +0x14 */
+    static void* operator new(size_t ui_Size) { return usnd_malloc(ui_Size); }
+    CBankDesc(CPS2IdObjLoader* ro_Loader, const char* pch_Name);
+    ~CBankDesc();
 };
 
-struct CSndVarType {
-    tdeType m_eType; /* +0x4 */
-    int m_czTypeName; /* +0x8 */
+struct CBankDescCont : usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> > {
+    CPS2IdObjLoader moLoader; /* +0x10 */
+    ~CBankDescCont();
+    CBankDesc* mfn_poAddBankDesc(const char* pch_FileName);
+    unsigned char mfn_bRemoveBankDesc(const char* pch_FileName);
 };
 
-struct CLinkTypeActorCont : smap {
+struct CLinkTypeActor;
+
+struct CExtraEventActor {
+    struct CResObjParams {
+        /* C++ base CInterface at +0x0 (vtable pointer). */
+        virtual void fv_vRelease(void);
+        virtual void fv_vAddRef(void);
+        CResObjParams* m_poNext; /* +0x4 */
+        CResObjParams* m_poPrevious; /* +0x8 */
+        unsigned int m_uiNbRefs; /* +0xc */
+        int m_s32Handle; /* +0x10 */
+        CResData* m_poResData; /* +0x14 */
+        void (*m_pfn_Proc)(int); /* +0x18 */
+    };
+    CExtraEventActor* m_poNext; /* +0x0 */
+    CExtraEventActor* m_poPrevious; /* +0x4 */
+    struct TTypedVar* m_poIntSwitchVar; /* +0x8 */
+    usnd::CActorResObj* mpoActorObj; /* +0xc */
+    struct TTypedVar* mpoVolumeModifier; /* +0x10 */
+    struct TTypedVar* mpoPitchModifier; /* +0x14 */
+    CLinkTypeActor* mpoActorType; /* +0x18 */
+    int ms32ACPObjectId; /* +0x1c */
+    int ms32ACPChannelId; /* +0x20 */
+    tdeEventType meExtraCoeff; /* +0x24 */
+    float mfCoeffA; /* +0x28 */
+    float mfCoeffB; /* +0x2c */
+    float mfCoeffC; /* +0x30 */
+    float mfCoeffD; /* +0x34 */
+    int ms32RefreshChannel; /* +0x38 */
+    _RollOffParam mstRollOff; /* +0x3c */
+    unsigned char mbWaitForKill; /* +0x48 */
+    unsigned char mbAllSoundPaused; /* +0x49 */
+    CResObjParams m_oResObjParams; /* +0x4c */
+    static int ss32CurrentRefreshChannel;
+};
+typedef CExtraEventActor::CResObjParams CResObjParams;
+
+struct CLinkActor {
+    CLinkTypeActor* mpoType; /* +0x0 */
+    int ms32ACPObjectId; /* +0x4 */
+    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x8..0xb */
+    CExtraEventActor m_oExtraActors; /* +0xc */
+    CLinkActor* m_poNext; /* +0x74 */
+    CLinkActor* m_poPrevious; /* +0x78 */
+};
+
+struct CLinkTypeActor {
+    CLinkActor m_oActors; /* +0x0 */
+    struct TTypedVar* mroVolumeModifier; /* +0x7c */
+    int ms32TypeId; /* +0x80 */
+    int ms32LineId; /* +0x84 */
+};
+
+struct CLinkTypeActorCont : usnd::smap<int, CLinkTypeActor*, usnd::less<int>, usnd::sallocator<CLinkTypeActor*> > {
+    static CLinkTypeActorCont& mfn_roGetInstance(void);
     CActorResData* m_poStandardActorResData; /* +0x10 */
     CActorResData* m_poMusicActorResData; /* +0x14 */
     CResData* m_poMusicProgramResData; /* +0x18 */
 };
 
-struct CProgramContext {
-    CVarAccess* m_poGlobVarAcc; /* +0x4 */
-    CVarAccess* m_poOwnerVarAcc; /* +0x8 */
+struct CSoundSemaphoreCont {
+    static CSoundSemaphoreCont& mfn_roGetInstance(void);
+    void mfn_vDelete(void);
 };
 
-struct CIdObjPtr {
-    CLookupElement* m_poElmt; /* +0x0 */
+struct PostponedPlay {
+    static PostponedPlay* ms_pFirst;
+    static PostponedPlay* ms_pFree;
+    static PostponedPlay* ms_pLast;
+    PostponedPlay* m_pNext; /* +0x0 */
+    PostponedPlay* m_pPrev; /* +0x4 */
+    CResData* m_pData; /* +0x8 */
+    int m_s32Handle; /* +0xc */
+    int m_s32LastCmd; /* +0x10 */
+    void (*m_pProc)(int); /* +0x14 */
+    CExtraEventActor* m_pEActor; /* +0x18 */
+    unsigned int m_u32EngineContext; /* +0x1c */
+    ~PostponedPlay()
+    {
+        if (m_pPrev)
+            m_pPrev->m_pNext = m_pNext;
+        else
+            ms_pFirst = ms_pFirst->m_pNext;
+        if (m_pNext)
+            m_pNext->m_pPrev = m_pPrev;
+        else
+            ms_pLast = m_pPrev;
+        m_pPrev = NULL;
+    }
+    void operator delete(void* pv_Ptr)
+    {
+        PostponedPlay* e = (PostponedPlay*)pv_Ptr;
+        e->m_pNext = ms_pFree;
+        ms_pFree = e;
+    }
+    /* Next entry of the list; NULL restarts from the first one. The name is
+     * a guess: retail has it inlined, so no symbol survives. */
+    static PostponedPlay* fs_pGetNext(PostponedPlay* e) { return e ? e->m_pNext : ms_pFirst; }
 };
 
-struct CLookupElement {
-    int m_iNbRef; /* +0x0 */
-    CUUID m_oId; /* +0x4 */
-    CIdObj* m_poIdObj; /* +0xc */
-};
-
-struct CEventResData : CResData {
-    float m_fCoeffA; /* +0x18 */
-    float m_fCoeffB; /* +0x1c */
-    float m_fCoeffC; /* +0x20 */
-    float m_fCoeffD; /* +0x24 */
-    tdeEventType m_eEventType; /* +0x28 */
-    CIdObjPtr m_pTargetRes; /* +0x2c */
-};
+unsigned char fn_bLockSound(bool bIgnoreIfCantAccess);
+void fn_vUnlockSound(void);
+extern "C" void SND_fn_vSynchroSound(void);
 
 /* Text file source classes.  CFlow is the virtual base of CSrcFlow, so
    CPS2FileSrcFlow carries MWCC's hidden virtual-base constructor argument and
@@ -529,16 +604,6 @@ struct CTextFileSrc : CTextFile {
     unsigned int mdwPosition; /* +0x848 */
 };
 
-/* Reconstruction in progress: 296/304 bytes, 5/5 relocations match.  Two
-   MWCC codegen residuals remain (the retail keeps 'this' in two stack slots
-   around the CPS2FileSrcFlow base-constructor call, and it materialises the
-   "read == 0x400" test as a value instead of branching on the argument
-   register); see the recorded attempt in config/matches.json. */
-
-/* The functions below are in their original source-line order (retail
- * emits them in reverse); these prototypes keep earlier calls valid. */
-
-/* lines 54–61 (the retail debug names sndclinkcallbackresobjcont.cpp) */
 CBankDescCont::~CBankDescCont()
 {
     iterator it;
@@ -547,7 +612,7 @@ CBankDescCont::~CBankDescCont()
     {
         delete (*it).second;
     }
-    _Tr.clear();
+    clear();
 }
 
 inline CBankDesc::CBankDesc(CPS2IdObjLoader* ro_Loader, const char* pch_Name) { mroLoader = ro_Loader; mostringName._Init(pch_Name, strlen(pch_Name)); }
@@ -558,6 +623,111 @@ CBankDesc* CBankDescCont::mfn_poAddBankDesc(const char* pch_FileName)
 
     insert(value_type(o_Key, new CBankDesc(&moLoader, pch_FileName)));
     return _FindData(o_Key);
+}
+
+unsigned char CBankDescCont::mfn_bRemoveBankDesc(const char* pch_FileName)
+{
+    unsigned char b_Answer = 0;
+    CBankDesc* po_testBank;
+    PostponedPlay* tmp;
+    CActorProgramContext* poContext;
+    CBankDesc* po_Bank;
+    iterator bankIt;
+    iterator testIt;
+    CBankDesc::iterator it;
+    PostponedPlay* e;
+    CLinkTypeActorCont::iterator itLTAC;
+    CLinkActor* poActor;
+    CExtraEventActor* poEEActor;
+    CResObjParams* pParams;
+
+    bankIt = find(pch_FileName);
+    if (bankIt != end())
+    {
+        po_Bank = (*bankIt).second;
+
+        /* Forget the resources that another bank still holds. */
+        for (testIt = begin(); testIt != end(); ++testIt)
+        {
+            po_testBank = (*testIt).second;
+
+            if (po_testBank != po_Bank)
+            {
+                for (it = po_testBank->begin(); it != po_testBank->end(); ++it)
+                {
+                    CBankDesc::iterator itFound = po_Bank->find(*it);
+                    if (itFound != po_Bank->end())
+                        po_Bank->erase(itFound);
+                }
+            }
+        }
+
+        fn_bLockSound(false);
+
+        /* Drop the postponed plays of the bank's resources. */
+        e = PostponedPlay::ms_pFirst;
+        while (e)
+        {
+            tmp = e;
+            e = PostponedPlay::fs_pGetNext(e);
+            if (po_Bank->find(tmp->m_pData) != po_Bank->end())
+                delete tmp;
+        }
+
+        /* Stop everything that plays one of the bank's resources. */
+        CLinkTypeActorCont& rLTAC = CLinkTypeActorCont::mfn_roGetInstance();
+
+        for (itLTAC = rLTAC.begin(); itLTAC != rLTAC.end(); ++itLTAC)
+        {
+            poActor = (*itLTAC).second->m_oActors.m_poNext;
+            while (poActor)
+            {
+                poEEActor = poActor->m_oExtraActors.m_poNext;
+                while (poEEActor)
+                {
+                    if (&poEEActor->mpoActorObj->f_roGetResData() == CLinkTypeActorCont::mfn_roGetInstance().m_poMusicActorResData)
+                    {
+                        poEEActor->mpoActorObj->fv_vCallHandler("ReInit", NULL);
+                        poEEActor->mpoActorObj->f_vRefresh();
+                    }
+
+                    poContext = &poEEActor->mpoActorObj->m_oProgramContext;
+                    if (poContext->fv_bAreThereRunningObjs())
+                    {
+                        pParams = poEEActor->m_oResObjParams.m_poNext;
+                        while (pParams)
+                        {
+                            if (po_Bank->find(pParams->m_poResData) != po_Bank->end())
+                            {
+                                poContext->f_vExecCmdWithUserData(2, pParams);
+                                poContext->f_vExecCmdWithUserData(1, pParams);
+                            }
+                            pParams = pParams->m_poNext;
+                        }
+                    }
+                    poEEActor = poEEActor->m_poNext;
+                }
+                poActor = poActor->m_poNext;
+            }
+        }
+
+        CExtraEventActor::ss32CurrentRefreshChannel = 0;
+        while (CExtraEventActor::ss32CurrentRefreshChannel < 5)
+        {
+            SND_fn_vSynchroSound();
+            SND_fn_vSynchroSound();
+            CExtraEventActor::ss32CurrentRefreshChannel++;
+        }
+
+        CSoundSemaphoreCont::mfn_roGetInstance().mfn_vDelete();
+
+        erase(bankIt);
+        delete po_Bank;
+
+        b_Answer = 1;
+        fn_vUnlockSound();
+    }
+    return b_Answer;
 }
 
 inline CTextFile::CTextFile(const char* pch_FilePath) {

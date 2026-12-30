@@ -3303,6 +3303,14 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/psx2/ee/sndeectextfilesrc.cpp",
       "status": "MATCH"
     },
+    "0x00357628": {
+      "address": "0x00357628",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "name": "@1789",
+      "size": 7,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/psx2/ee/sndeecbankdesccont.cpp",
+      "status": "MATCH"
+    },
     "0x00359000": {
       "address": "0x00359000",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -26646,6 +26654,15 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/psx2/ee/sndeecbankdesccont.cpp",
       "status": "MATCH"
     },
+    "0x0018bfe0": {
+      "address": "0x0018bfe0",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "korean_address": "0x0018bfe0",
+      "name": "mfn_bRemoveBankDesc__13CBankDescContFPCc",
+      "size": 2096,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/psx2/ee/sndeecbankdesccont.cpp",
+      "status": "MATCH"
+    },
     "0x0018cad0": {
       "address": "0x0018cad0",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -26853,6 +26870,24 @@
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcsoundsemaphore.cpp",
       "status": "MATCH"
     },
+    "0x001caf40": {
+      "address": "0x001caf40",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "korean_address": "0x001caf40",
+      "name": "mfn_bAddSoundRequest__15CSoundSemaphoreFiii",
+      "size": 368,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcsoundsemaphore.cpp",
+      "status": "MATCH"
+    },
+    "0x001cb380": {
+      "address": "0x001cb380",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "korean_address": "0x001cb380",
+      "name": "__dt__15CSoundSemaphoreFv",
+      "size": 304,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcsoundsemaphore.cpp",
+      "status": "MATCH"
+    },
     "0x001cb610": {
       "address": "0x001cb610",
       "compiler_profile": "mwccps2-3.0.1-020123-o3",
@@ -26877,6 +26912,15 @@
       "korean_address": "0x001cb760",
       "name": "_Buynode__Q24usnd215stree<i,Q24usnd32spair<Ci,P19CSoundSemaphoreInfo>,Q34usnd90smap<i,P19CSoundSemaphoreInfo,Q24usnd7less<i>,Q24usnd34sallocator<P19CSoundSemaphoreInfo>>4_Kfn,Q24usnd7less<i>,Q24usnd34sallocator<P19CSoundSemaphoreInfo>>FPQ34usnd9streebase9sTreeLinkQ34usnd9streebase6_Redbl",
       "size": 60,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndcsoundsemaphore.cpp",
+      "status": "MATCH"
+    },
+    "0x001cb7a0": {
+      "address": "0x001cb7a0",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "korean_address": "0x001cb7a0",
+      "name": "mfn_roGetInstance__18CLinkTypeActorContFv",
+      "size": 168,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndclinktypeactorcont.cpp",
       "status": "MATCH"
     },
@@ -26886,6 +26930,33 @@
       "korean_address": "0x001cbb50",
       "name": "mfn_vSetDefaultRolloff__18CLinkTypeActorContFPC13_RollOffParam",
       "size": 124,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndclinktypeactorcont.cpp",
+      "status": "MATCH"
+    },
+    "0x001cbbd0": {
+      "address": "0x001cbbd0",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "korean_address": "0x001cbbd0",
+      "name": "mfn_vSynchroActorInstance__18CLinkTypeActorContFv",
+      "size": 120,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndclinktypeactorcont.cpp",
+      "status": "MATCH"
+    },
+    "0x001cbd20": {
+      "address": "0x001cbd20",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "korean_address": "0x001cbd20",
+      "name": "mfn_bExecuteActorType__18CLinkTypeActorContFii",
+      "size": 984,
+      "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndclinktypeactorcont.cpp",
+      "status": "MATCH"
+    },
+    "0x001cc160": {
+      "address": "0x001cc160",
+      "compiler_profile": "mwccps2-3.0.1-020123-o3",
+      "korean_address": "0x001cc160",
+      "name": "mfn_s32AddActorType__18CLinkTypeActorContFiPC22_tdstAllRetObjectSound",
+      "size": 508,
       "source": "src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/tempgrp/SND_R3/src/sndclinktypeactorcont.cpp",
       "status": "MATCH"
     },

@@ -1732,9 +1732,7 @@ tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject_* p_S
                 MTH3D_tdstVector_ stDiff;
                 hWayPoint = WPG_fn_hGetWaypointOfGraph(hGraph, lIndex, &lTypeOfWP);
                 WP_fnv_WayPoint_ComputeLocation(hWayPoint, &stCurrentWPVector);
-                stDiff.xX = stCurrentWPVector.xX - stVectPosition.xX;
-                stDiff.xY = stCurrentWPVector.xY - stVectPosition.xY;
-                stDiff.xZ = stCurrentWPVector.xZ - stVectPosition.xZ;
+                MTH3D_M_vSubVector(&stDiff, &stCurrentWPVector, &stVectPosition);
                 xDist = MTH_xSqrt(MTH_xSqr3(stDiff.xX, stDiff.xY, stDiff.xZ));
                 if (xDist <= WP_fnx_WayPoint_GetRadius(hWayPoint)) {
                     if (xBestDist == -1.0f || xDist < xBestDist) {

@@ -6,6 +6,7 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/WPArc.h"
+#include "r3/Flags.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
@@ -4954,7 +4955,7 @@ int fn_iGetActiveMainActors(HIE_tdstSuperObject_** pp_SuperObjArray)
         if (hMainChar)
         {
             if (hMainChar->ulTypeOfLinkedObject != 2) p_stEngObj = NULL; else p_stEngObj = hMainChar->hLinkedObject.p_stCharacter;
-            if (p_stEngObj && (unsigned char)((p_stEngObj->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1)
+            if (p_stEngObj && M_bGetFlag(p_stEngObj->h_StandardGame->ucMiscFlags, 4) == 1)
             {
                 pp_SuperObjArray[i++] = hMainChar;
             }

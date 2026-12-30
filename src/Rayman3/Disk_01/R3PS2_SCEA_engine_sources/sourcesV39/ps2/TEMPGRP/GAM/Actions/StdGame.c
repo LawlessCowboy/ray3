@@ -10,6 +10,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/Flags.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -118,7 +119,33 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
 unsigned int fn_ulStdGameSizeOf(void)
 {
-    return 100;
+    return sizeof(tdstStandardGame_);
+}
+
+inline tdstStandardGame_* fn_h_StdGameRealAlloc(void)
+{
+    tdstStandardGame_* hStdGame = (tdstStandardGame_*)HMU_fn_p_vMalloc(sizeof(tdstStandardGame_), 0);
+
+    hStdGame->ulAICustomBits = 0;
+    hStdGame->ucTransparencyZoneMin = 70;
+    hStdGame->ucTransparencyZoneMax = 80;
+    hStdGame->ucMiscFlags &= ~1;
+    hStdGame->ucMiscFlags |= 2;
+    hStdGame->ucHitPoints = 0;
+    hStdGame->ucHitPointsMax = 0;
+    hStdGame->ucTooFarLimit = 70;
+    hStdGame->eInitFlagWhenOutOfZone = 5;
+    hStdGame->eInitFlagWhenDeadOrTaken = 2;
+    return hStdGame;
+}
+
+inline void fn_vStdGameSaveValues(tdstStandardGame_* hStdGame)
+{
+    hStdGame->ucSaveHitPoints = hStdGame->ucHitPoints;
+    hStdGame->ucSaveHitPointsMax = hStdGame->ucHitPointsMax;
+    hStdGame->ucSaveMiscFlags = hStdGame->ucMiscFlags & 7;
+    hStdGame->ulSaveCustomBits = hStdGame->ulCustomBits;
+    hStdGame->ulSaveAICustomBits = hStdGame->ulAICustomBits;
 }
 
 void fn_vStdGameAlloc(tdstEngineObject_* p_stObject)
@@ -130,29 +157,21 @@ void fn_vStdGameAlloc(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
-    {
-        tdstStandardGame_* hStdGame = (tdstStandardGame_*)HMU_fn_p_vMalloc(sizeof(tdstStandardGame_), 0);
-        hStdGame->ulAICustomBits = 0;
-        hStdGame->ucTransparencyZoneMin = 70;
-        hStdGame->ucTransparencyZoneMax = 80;
-        hStdGame->ucMiscFlags &= ~1;
-        hStdGame->ucMiscFlags |= 2;
-        hStdGame->ucHitPoints = 0;
-        hStdGame->ucHitPointsMax = 0;
-        hStdGame->ucTooFarLimit = 70;
-        hStdGame->eInitFlagWhenOutOfZone = 5;
-        hStdGame->eInitFlagWhenDeadOrTaken = 2;
-        p_stObject->h_StandardGame = hStdGame;
-    }
+    p_stObject->h_StandardGame = fn_h_StdGameRealAlloc();
+    fn_vStdGameSaveValues(p_stObject->h_StandardGame);
+}
 
-    {
-        tdstStandardGame_* hStdGame = p_stObject->h_StandardGame;
-        hStdGame->ucSaveHitPoints = hStdGame->ucHitPoints;
-        hStdGame->ucSaveHitPointsMax = hStdGame->ucHitPointsMax;
-        hStdGame->ucSaveMiscFlags = hStdGame->ucMiscFlags & 7;
-        hStdGame->ulSaveCustomBits = hStdGame->ulCustomBits;
-        hStdGame->ulSaveAICustomBits = hStdGame->ulAICustomBits;
-    }
+inline void fn_vStdGameRemoveMiscFlagsFromSAI(tdstStandardGame_* hStdGame)
+{
+    if (hStdGame->eInitFlagWhenDeadOrTaken == 5)
+        SAI_fn_bRemoveValueFromTable(&hStdGame->ucMiscFlags, 0x200);
+}
+
+inline void fn_vStdGameRemoveHitPointsFromSAI(tdstStandardGame_* hStdGame)
+{
+    SAI_fn_bRemoveValueFromTable(&hStdGame->ucHitPoints, 0x80);
+    SAI_fn_bRemoveValueFromTable(&hStdGame->ucHitPointsMax, 0x80);
+    SAI_fn_bRemoveValueFromTable(&hStdGame->ucHitPointsMaxMax, 0x80);
 }
 
 void fn_vStdGameFree(tdstEngineObject_* p_stObject)
@@ -164,16 +183,10 @@ void fn_vStdGameFree(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
-    if (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 5)
-        SAI_fn_bRemoveValueFromTable(&p_stObject->h_StandardGame->ucMiscFlags, 0x200);
+    fn_vStdGameRemoveMiscFlagsFromSAI(p_stObject->h_StandardGame);
 
     if (p_stObject == MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter)
-    {
-        tdstStandardGame_* hStdGame = p_stObject->h_StandardGame;
-        SAI_fn_bRemoveValueFromTable(&hStdGame->ucHitPoints, 0x80);
-        SAI_fn_bRemoveValueFromTable(&hStdGame->ucHitPointsMax, 0x80);
-        SAI_fn_bRemoveValueFromTable(&hStdGame->ucHitPointsMaxMax, 0x80);
-    }
+        fn_vStdGameRemoveHitPointsFromSAI(p_stObject->h_StandardGame);
 }
 
 unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stEngineObject);
@@ -199,6 +212,19 @@ inline void fn_vStandardGameSetActive(tdstStandardGame_* h_StdGame, unsigned cha
         h_StdGame->ucMiscFlags |= 2;
     else
         h_StdGame->ucMiscFlags &= ~2;
+}
+
+inline void fn_vStdGameInsertMiscFlagsInSAI(tdstStandardGame_* hStdGame)
+{
+    if (hStdGame->eInitFlagWhenDeadOrTaken == 5)
+        SAI_fn_bInsertBoolInTable(&hStdGame->ucMiscFlags, 1, 0x200);
+}
+
+inline void fn_vStdGameInsertHitPointsInSAI(tdstStandardGame_* hStdGame)
+{
+    SAI_fn_bInsertCharInTable(&hStdGame->ucHitPoints, 0x80);
+    SAI_fn_bInsertCharInTable(&hStdGame->ucHitPointsMax, 0x80);
+    SAI_fn_bInsertCharInTable(&hStdGame->ucHitPointsMaxMax, 0x80);
 }
 
 void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
@@ -245,7 +271,7 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
         break;
 
     case OTI_PlayerDead:
-        if (!fn_ucIsAnAlwaysModel(p_stObject) && (!(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 1) ? 1 : 0) || (unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 2) ? 1 : 0)))
+        if (!fn_ucIsAnAlwaysModel(p_stObject) && (!M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1) || M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 2)))
         {
             p_stObject->h_StandardGame->ucMiscFlags &= ~1;
             p_stObject->h_StandardGame->ucMiscFlags |= 2;
@@ -259,7 +285,7 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
         {
             if (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 5)
             {
-                fn_vStandardGameSetActive(p_stObject->h_StandardGame, !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 1) ? 1 : 0));
+                fn_vStandardGameSetActive(p_stObject->h_StandardGame, !M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1));
             }
             MTH3D_M_vCopyVector(&hPosition, POS_fn_p_stGetTranslationVector(p_stObject->h_3dData->p_stGLIObjectAbsoluteMatrix));
             fn_vSectInfoInitForSingleCharacter(p_stObject->h_StandardGame ? p_stObject->h_StandardGame->h_SuperObject : NULL, &hPosition);
@@ -267,25 +293,14 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
         break;
 
     case OTI_MapLoaded:
-        if (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 5)
-            SAI_fn_bInsertBoolInTable(&p_stObject->h_StandardGame->ucMiscFlags, 1, 0x200);
+        fn_vStdGameInsertMiscFlagsInSAI(p_stObject->h_StandardGame);
         p_stObject->h_StandardGame->ucMiscFlags |= 2;
-        h_StdGame = p_stObject->h_StandardGame;
-        if (h_StdGame->ulCustomBits & 0x80000000)
-        {
-            SAI_fn_bInsertCharInTable(&h_StdGame->ucHitPoints, 0x80);
-            SAI_fn_bInsertCharInTable(&h_StdGame->ucHitPointsMax, 0x80);
-            SAI_fn_bInsertCharInTable(&h_StdGame->ucHitPointsMaxMax, 0x80);
-        }
+        if (p_stObject->h_StandardGame->ulCustomBits & 0x80000000)
+            fn_vStdGameInsertHitPointsInSAI(p_stObject->h_StandardGame);
     case OTI_WhenGameStart:
-        if (!(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 8) ? 1 : 0))
+        if (!M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 8))
         {
-            h_StdGame = p_stObject->h_StandardGame;
-            h_StdGame->ucSaveHitPoints = h_StdGame->ucHitPoints;
-            h_StdGame->ucSaveHitPointsMax = h_StdGame->ucHitPointsMax;
-            h_StdGame->ucSaveMiscFlags = h_StdGame->ucMiscFlags & 7;
-            h_StdGame->ulSaveCustomBits = h_StdGame->ulCustomBits;
-            h_StdGame->ulSaveAICustomBits = h_StdGame->ulAICustomBits;
+            fn_vStdGameSaveValues(p_stObject->h_StandardGame);
         }
         break;
     }
@@ -412,12 +427,15 @@ void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject_* _hSO, long _lIndex, 
 
 int fn_lStandardGameGetCustomLongSO(HIE_tdstSuperObject_* _hSO, long _lIndex)
 {
-    int lValue = 0;
+    int lValue;
     int* p_lCustomLong;
     if ((_lIndex < 2) && (_lIndex >= 0))
     {
-        p_lCustomLong = &_hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_lCustomLongs[_lIndex]; lValue = *p_lCustomLong;
+        p_lCustomLong = &_hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_lCustomLongs[_lIndex];
+        lValue = *p_lCustomLong;
     }
+    else
+        lValue = 0;
     return lValue;
 }
 

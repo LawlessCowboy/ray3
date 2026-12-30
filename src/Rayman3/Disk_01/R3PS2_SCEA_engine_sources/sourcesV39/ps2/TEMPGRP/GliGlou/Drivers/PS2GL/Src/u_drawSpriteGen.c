@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -1381,21 +1382,17 @@ void GLI_v_CalculateVectorsFor3DSpriteGen(MAT_tdstTransformation_* pInvertedCam,
     MTH3D_tdstVector_ V3;
     float xNorm;
 
-    V1.xX = 0.0f;
-    V1.xY = 0.0f;
-    V1.xZ = -1.0f;
+    MTH3D_M_vSetVectorElements(&V1, 0.0f, 0.0f, -1.0f);
     MAT_fn_vApplyOnVector(&V2, pInvertedCam, &V1);
 
-    GLI_g_stYVect.xX = p->FaceNormal[0];
-    GLI_g_stYVect.xY = p->FaceNormal[1];
-    GLI_g_stYVect.xZ = p->FaceNormal[2];
+    MTH3D_M_vSetVectorElements(&GLI_g_stYVect, p->FaceNormal[0], p->FaceNormal[1], p->FaceNormal[2]);
 
     MTH3D_M_vCrossProductVector(&V3, &GLI_g_stYVect, &V2);
     xNorm = MTH3D_M_xNorm3(V3.xX, V3.xY, V3.xZ);
     if (xNorm != 0.0f)
     {
         xNorm = 1.0f / xNorm;
-        GLI_g_stXVect.xX = xNorm * V3.xX; GLI_g_stXVect.xY = xNorm * V3.xY; GLI_g_stXVect.xZ = xNorm * V3.xZ;
+        MTH3D_M_vMulScalarVector(&GLI_g_stXVect, xNorm, &V3);
     }
     else
     {
@@ -1893,7 +1890,7 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
 
     p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
-    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    MTH3D_M_vCopyVector(&Vtmp, VectA);
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
 asm {
@@ -1911,7 +1908,7 @@ asm {
         sqc2 vf6, 0x0(p_stVtmp)
     }
 asm { .set reorder }
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+    MTH3D_M_vCopyVector(VectDest, &Vtmp);
 }
 
 inline float MTH3D_M_xSqrNormVector(MTH3D_tdstVector_* p_stVector)
@@ -1919,7 +1916,6 @@ inline float MTH3D_M_xSqrNormVector(MTH3D_tdstVector_* p_stVector)
     return MTH_M_xSqrNorm(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
 }
 
-#define MTH3D_M_vSetVectorElements(v, x, y, z) { (v)->xX = (x); (v)->xY = (y); (v)->xZ = (z); }
 
 float SpriteGenCalculateNorm(MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_stMax)
 {

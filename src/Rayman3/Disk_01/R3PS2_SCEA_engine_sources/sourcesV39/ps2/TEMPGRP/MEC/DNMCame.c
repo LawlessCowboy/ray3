@@ -601,9 +601,7 @@ DNM_stDynamics* DNM_p_stDynamicsCameraParsing(DNM_stDynamics* _p_stDynamics, HIE
             stRotation.m_xAngle = _p_stExternData->xOutAlpha;
             MTH_p_stRotationMulVector(&stRotation, &stTempVector, &stTempVector);
         }
-        stTempVector.xX = xNorm * stTempVector.xX;
-        stTempVector.xY = xNorm * stTempVector.xY;
-        stTempVector.xZ = xNorm * stTempVector.xZ;
+        MTH3D_M_vMulScalarVector(&stTempVector, xNorm, &stTempVector);
         stTempVector.xX = -stTempVector.xX;
         stTempVector.xY = -stTempVector.xY;
         stTempVector.xZ = -stTempVector.xZ;

@@ -10,6 +10,7 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -238,9 +239,7 @@ tdstNodeInterpret_* fn_p_stVectorScalarOperator(HIE_tdstSuperObject_* p_SuperObj
     switch (eOperatorId)
     {
     case eOperator_VectorMulScalar:
-        p_stResult->xX = xFactor * p_stVector1->xX;
-        p_stResult->xY = xFactor * p_stVector1->xY;
-        p_stResult->xZ = xFactor * p_stVector1->xZ;
+        MTH3D_M_vMulScalarVector(p_stResult, xFactor, p_stVector1);
         return p_stTree;
     case eOperator_VectorDivScalar:
         if (MTH_xAbs(xFactor) > 1.1754951e-38f)
@@ -251,15 +250,11 @@ tdstNodeInterpret_* fn_p_stVectorScalarOperator(HIE_tdstSuperObject_* p_SuperObj
         }
         else
         {
-            p_stResult->xX = 0;
-            p_stResult->xY = 0;
-            p_stResult->xZ = 0;
+            MTH3D_M_vSetVectorElements(p_stResult, 0, 0, 0);
         }
         return p_stTree;
     default:
-        p_stResult->xX = 0;
-        p_stResult->xY = 0;
-        p_stResult->xZ = 0;
+        MTH3D_M_vSetVectorElements(p_stResult, 0, 0, 0);
         return p_stTree;
     }
 }
@@ -287,24 +282,16 @@ tdstNodeInterpret_* fn_p_stVectorOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
     switch (eOperatorId)
     {
     case eOperator_VectorPlusVector:
-        p_stResult->xX = p_stVector1->xX + p_stVector2->xX;
-        p_stResult->xY = p_stVector1->xY + p_stVector2->xY;
-        p_stResult->xZ = p_stVector1->xZ + p_stVector2->xZ;
+        MTH3D_M_vAddVector(p_stResult, p_stVector1, p_stVector2);
         return p_stTree;
     case eOperator_VectorMinusVector:
-        p_stResult->xX = p_stVector1->xX - p_stVector2->xX;
-        p_stResult->xY = p_stVector1->xY - p_stVector2->xY;
-        p_stResult->xZ = p_stVector1->xZ - p_stVector2->xZ;
+        MTH3D_M_vSubVector(p_stResult, p_stVector1, p_stVector2);
         return p_stTree;
     case eOperator_VectorUnaryMinus:
-        p_stResult->xX = -p_stVector1->xX;
-        p_stResult->xY = -p_stVector1->xY;
-        p_stResult->xZ = -p_stVector1->xZ;
+        MTH3D_M_vNegVector(p_stResult, p_stVector1);
         return p_stTree;
     default:
-        p_stResult->xX = 0;
-        p_stResult->xY = 0;
-        p_stResult->xZ = 0;
+        MTH3D_M_vSetVectorElements(p_stResult, 0, 0, 0);
         return p_stTree;
     }
 }
@@ -573,9 +560,7 @@ tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
             }
             else
             {
-                stParam2.uDummy.uParam.stVectorValue.xX = 0.0f;
-                stParam2.uDummy.uParam.stVectorValue.xY = 0.0f;
-                stParam2.uDummy.uParam.stVectorValue.xZ = 0.0f;
+                MTH3D_M_vNullVector(&stParam2.uDummy.uParam.stVectorValue);
                 fn_vSetVectorComponentForAffectOperator(ucXYZflag, &stParam2.uDummy.uParam.stVectorValue, 1.0f);
                 stParam2.eType = E_vt_Vector;
             }
@@ -589,9 +574,7 @@ tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
                     xReal = stParam2.uDummy.uParam.xValue;
                 else
                     xReal = (float)stParam2.uDummy.uParam.lValue;
-                stParam2.uDummy.uParam.stVectorValue.xX = 0.0f;
-                stParam2.uDummy.uParam.stVectorValue.xY = 0.0f;
-                stParam2.uDummy.uParam.stVectorValue.xZ = 0.0f;
+                MTH3D_M_vNullVector(&stParam2.uDummy.uParam.stVectorValue);
                 fn_vSetVectorComponentForAffectOperator(ucXYZflag, &stParam2.uDummy.uParam.stVectorValue, xReal);
                 stParam2.eType = E_vt_Vector;
             }
@@ -607,9 +590,7 @@ tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
                     ucIsVector = 1;
                 else
                 {
-                    stParam2.uDummy.uParam.stVectorValue.xX = 0.0f;
-                    stParam2.uDummy.uParam.stVectorValue.xY = 0.0f;
-                    stParam2.uDummy.uParam.stVectorValue.xZ = 0.0f;
+                    MTH3D_M_vNullVector(&stParam2.uDummy.uParam.stVectorValue);
                 }
             }
         }
@@ -631,9 +612,7 @@ tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
                     xReal = stParam2.uDummy.uParam.xValue;
                 else
                     xReal = (float)stParam2.uDummy.uParam.lValue;
-                ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)p_stVector1)[0];
-                ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)p_stVector1)[1];
-                ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)p_stVector1)[2];
+                MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, p_stVector1);
             }
             else
             {
@@ -653,15 +632,11 @@ tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
             case eOperator_MulAffect:
                 if (!ucXYZflag)
                 {
-                    p_stValue->uDummy.uParam.stVectorValue.xX = xReal * p_stVector1->xX;
-                    p_stValue->uDummy.uParam.stVectorValue.xY = xReal * p_stVector1->xY;
-                    p_stValue->uDummy.uParam.stVectorValue.xZ = xReal * p_stVector1->xZ;
+                    MTH3D_M_vMulScalarVector(&p_stValue->uDummy.uParam.stVectorValue, xReal, p_stVector1);
                 }
                 else
                 {
-                    ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)p_stVector1)[0];
-                    ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)p_stVector1)[1];
-                    ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)p_stVector1)[2];
+                    MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, p_stVector1);
                     switch (ucXYZflag)
                     {
                     case 1:
@@ -688,9 +663,7 @@ tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
                 }
                 else
                 {
-                    ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)p_stVector1)[0];
-                    ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)p_stVector1)[1];
-                    ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)p_stVector1)[2];
+                    MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, p_stVector1);
                     switch (ucXYZflag)
                     {
                     case 1:
@@ -710,20 +683,14 @@ tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
                 break;
             case eOperator_PlusAffect:
             case eOperator_PlusPlusAffect:
-                p_stValue->uDummy.uParam.stVectorValue.xX = p_stVector1->xX + p_stVector2->xX;
-                p_stValue->uDummy.uParam.stVectorValue.xY = p_stVector1->xY + p_stVector2->xY;
-                p_stValue->uDummy.uParam.stVectorValue.xZ = p_stVector1->xZ + p_stVector2->xZ;
+                MTH3D_M_vAddVector(&p_stValue->uDummy.uParam.stVectorValue, p_stVector1, p_stVector2);
                 break;
             case eOperator_MinusAffect:
             case eOperator_MinusMinusAffect:
-                p_stValue->uDummy.uParam.stVectorValue.xX = p_stVector1->xX - p_stVector2->xX;
-                p_stValue->uDummy.uParam.stVectorValue.xY = p_stVector1->xY - p_stVector2->xY;
-                p_stValue->uDummy.uParam.stVectorValue.xZ = p_stVector1->xZ - p_stVector2->xZ;
+                MTH3D_M_vSubVector(&p_stValue->uDummy.uParam.stVectorValue, p_stVector1, p_stVector2);
                 break;
             default:
-                p_stValue->uDummy.uParam.stVectorValue.xX = 0.0f;
-                p_stValue->uDummy.uParam.stVectorValue.xY = 0.0f;
-                p_stValue->uDummy.uParam.stVectorValue.xZ = 0.0f;
+                MTH3D_M_vNullVector(&p_stValue->uDummy.uParam.stVectorValue);
                 break;
             }
         }

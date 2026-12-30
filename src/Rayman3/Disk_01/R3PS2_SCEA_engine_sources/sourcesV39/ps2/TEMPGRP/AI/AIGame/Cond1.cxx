@@ -7,6 +7,7 @@
 #include "r3/IPT.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/Flags.h"
 
 /* The retail null-vector test uses abs.s for each component. */
 inline float MTH_xAbs(float xValue)
@@ -652,14 +653,14 @@ tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso,
     case 0x5b:
     case 0x5c:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x10000) ? 1 : 0;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~0x10000);
+        M_vSetFlag(pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x10000, 0);
         break;
     case 0x6f:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x2000) ? 1 : 0;
         break;
     case 0x70:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2000) ? 1 : 0;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~0x2000);
+        M_vSetFlag(pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x2000, 0);
         break;
     case 0x72:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80000) ? 1 : 0;
@@ -903,7 +904,7 @@ tdstNodeInterpret_* fn_p_stTooFarCondition(HIE_tdstSuperObject_* p_SuperObjPerso
         param0 = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_StandardGame;
         if (param0) {
             if (param0->ulCustomBits & 0x4c0000)
-                *p_lValue = (unsigned char)((param0->ucMiscFlags & 0x80) ? 1 : 0);
+                *p_lValue = M_bGetFlag(param0->ucMiscFlags, 0x80);
             else
                 *p_lValue = 0;
         }

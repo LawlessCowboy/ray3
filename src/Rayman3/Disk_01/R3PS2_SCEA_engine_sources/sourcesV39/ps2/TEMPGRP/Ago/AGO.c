@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/LST2.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
@@ -1827,9 +1828,7 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
             g_stEngineStructure.stEngineTimer.ulCurrentTimerCount = FrameTime;
             AGO_g_CurrentFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
             AGO_G_fCurrentTime = 0.001f * AGO_g_CurrentFrame;
-            AGO_g_stMainCharacterCurrentPosition.xX = AGO_g_stMainCharacterFinalPosition.xX;
-            AGO_g_stMainCharacterCurrentPosition.xY = AGO_g_stMainCharacterFinalPosition.xY;
-            AGO_g_stMainCharacterCurrentPosition.xZ = AGO_g_stMainCharacterFinalPosition.xZ;
+            MTH3D_M_vSetVectorElements(&AGO_g_stMainCharacterCurrentPosition, AGO_g_stMainCharacterFinalPosition.xX, AGO_g_stMainCharacterFinalPosition.xY, AGO_g_stMainCharacterFinalPosition.xZ);
         }
 
         PS2GL_SetDestinationFrame(AGO_G_CurrentVU1Frame);
@@ -2049,7 +2048,7 @@ void AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
             g_bTakeCareOfAnimationCoordination = 1;
         }
         g_BaseTimeForParticleAnimation = (float)p->AnimTime;
-        p->pTempTexture = GLI_xRefreshAnimatedTextureIfNeeded(((int*)&g_AGO[0].VisualMaterial)[i * 36]);
+        p->pTempTexture = GLI_xRefreshAnimatedTextureIfNeeded(g_AGO[i].VisualMaterial);
         g_bOneShotAnim = 0;
         p->Displayed = 0;
         if (g_bHasTextureAnimationFinished != 0)
@@ -2083,7 +2082,7 @@ void AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
         Start = 0;
         do
         {
-            CurrentTexture = ((void**)&g_AGO[0].pTempTexture)[Start * 36];
+            CurrentTexture = (void*)g_AGO[Start].pTempTexture;
             NextTexture = (void*)-1;
             i = Start;
             GLI_vEndWorldSprites();
@@ -2091,14 +2090,14 @@ void AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
             GLI_g_DontRefreshAnimated = 1;
             for (; i < g_ulNumberOfAgos; i++)
             {
-                if (((void**)&g_AGO[0].pTempTexture)[i * 36] == CurrentTexture)
+                if ((void*)g_AGO[i].pTempTexture == CurrentTexture)
                 {
                     AGO_vProcessPart(i, _p_stViewport);
-                    ((unsigned int*)&g_AGO[0].Displayed)[i * 36] = 1;
+                    g_AGO[i].Displayed = 1;
                 }
-                else if (NextTexture == (void*)-1 && !((unsigned int*)&g_AGO[0].Displayed)[i * 36])
+                else if (NextTexture == (void*)-1 && !g_AGO[i].Displayed)
                 {
-                    NextTexture = *(void**)((char*)&g_AGO[0].pTempTexture + i * 0x90);
+                    NextTexture = (void*)g_AGO[i].pTempTexture;
                     Start = i;
                 }
             }
@@ -2148,9 +2147,7 @@ void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
             g_stEngineStructure.stEngineTimer.ulCurrentTimerCount = FrameTime;
             AGO_g_CurrentFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
             AGO_G_fCurrentTime = 0.001f * AGO_g_CurrentFrame;
-            AGO_g_stMainCharacterCurrentPosition.xX = AGO_g_stMainCharacterFinalPosition.xX;
-            AGO_g_stMainCharacterCurrentPosition.xY = AGO_g_stMainCharacterFinalPosition.xY;
-            AGO_g_stMainCharacterCurrentPosition.xZ = AGO_g_stMainCharacterFinalPosition.xZ;
+            MTH3D_M_vSetVectorElements(&AGO_g_stMainCharacterCurrentPosition, AGO_g_stMainCharacterFinalPosition.xX, AGO_g_stMainCharacterFinalPosition.xY, AGO_g_stMainCharacterFinalPosition.xZ);
         }
 
         PS2GL_SetDestinationFrame(AGO_G_CurrentVU1Frame);
@@ -2216,10 +2213,10 @@ void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
     {
         Start = 0;
         for (; i < g_ulNumberOfAgos; i++)
-            ((unsigned int*)&g_AGO[0].Displayed)[i * 36] = 0;
+            g_AGO[i].Displayed = 0;
         do
         {
-            CurrentTexture = ((void**)&g_AGO[0].pTempTexture)[Start * 36];
+            CurrentTexture = (void*)g_AGO[Start].pTempTexture;
             NextTexture = (void*)-1;
             i = Start;
             GLI_vEndWorldSprites();
@@ -2227,16 +2224,16 @@ void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
             GLI_g_DontRefreshAnimated = 1;
             for (; i < g_ulNumberOfAgos; i++)
             {
-                if (((void**)&g_AGO[0].pTempTexture)[i * 36] == CurrentTexture)
+                if ((void*)g_AGO[i].pTempTexture == CurrentTexture)
                 {
                     AGO_vDisplayPart(i, _p_stViewport);
-                    ((unsigned int*)&g_AGO[0].Displayed)[i * 36] = 1;
+                    g_AGO[i].Displayed = 1;
                 }
-                else if (NextTexture == (void*)-1 && !((unsigned int*)&g_AGO[0].Displayed)[i * 36])
+                else if (NextTexture == (void*)-1 && !g_AGO[i].Displayed)
                 {
                     /* Spelled differently from the test above: the identical
                        spelling swaps the a0/v1 temporaries of the loop body. */
-                    NextTexture = *(void**)((char*)&g_AGO[0].pTempTexture + i * 0x90);
+                    NextTexture = (void*)g_AGO[i].pTempTexture;
                     Start = i;
                 }
             }
@@ -2257,9 +2254,7 @@ void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
 
 inline void AGO_MTH3D_M_vCopyVector(MTH3D_tdstVector_* p_stDst, MTH3D_tdstVector_* p_stSrc)
 {
-    *(int*)&p_stDst->xX = *(int*)&p_stSrc->xX;
-    *(int*)&p_stDst->xY = *(int*)&p_stSrc->xY;
-    *(int*)&p_stDst->xZ = *(int*)&p_stSrc->xZ;
+    MTH3D_M_vCopyVector(p_stDst, p_stSrc);
 }
 
 /* Squared length (R5900 accumulator ops) and sqrt.s: no C spelling under
@@ -2352,9 +2347,7 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             MTH3D_tdstVector_ stV1, stV2;
             float fNorm;
 
-            stV2.xX = -p->a3_fDirection[0];
-            stV2.xY = -p->a3_fDirection[1];
-            stV2.xZ = 0.0f;
+            MTH3D_M_vSetVectorElements(&stV2, -p->a3_fDirection[0], -p->a3_fDirection[1], 0.0f);
             fNorm = AGO_MTH_xSqrt(stV2.xX * stV2.xX + stV2.xY * stV2.xY);
             if (fNorm >= 0.01f)
             {
@@ -2402,17 +2395,13 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             if (xNorm != 0.0f)
             {
                 xNorm = 1.0f / xNorm;
-                vDir2.xX = xNorm * vDir.xX;
-                vDir2.xY = xNorm * vDir.xY;
-                vDir2.xZ = xNorm * vDir.xZ;
+                MTH3D_M_vMulScalarVector(&vDir2, xNorm, &vDir);
             }
             else
                 vDir2 = vDir;
             AGO_Define_OrthogonalVectors(&vDir2, &VX, &VY);
             AGO_MTH3D_M_vCopyVector(&OldModifiedPos, (MTH3D_tdstVector_*)p->a3_fPosition);
-            vDir.xX = 0.1f * vDir.xX;
-            vDir.xY = 0.1f * vDir.xY;
-            vDir.xZ = 0.1f * vDir.xZ;
+            MTH3D_M_vMulScalarVector(&vDir, 0.1f, &vDir);
             AGO_MTH3D_M_vCopyVector(&OldRegularPos, (MTH3D_tdstVector_*)p->a3_fPosition);
             Time = 50.0f * g_ffFrameTime;
             dPos = Time - (float)(unsigned int)Time;
@@ -2464,17 +2453,13 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             if (xNorm != 0.0f)
             {
                 xNorm = 1.0f / xNorm;
-                vDir2.xX = xNorm * vDir.xX;
-                vDir2.xY = xNorm * vDir.xY;
-                vDir2.xZ = xNorm * vDir.xZ;
+                MTH3D_M_vMulScalarVector(&vDir2, xNorm, &vDir);
             }
             else
                 vDir2 = vDir;
             AGO_Define_OrthogonalVectors(&vDir2, &VX, &VY);
             AGO_MTH3D_M_vCopyVector(&OldModifiedPos, (MTH3D_tdstVector_*)p->a3_fPosition);
-            vDir.xX = 0.2f * vDir.xX;
-            vDir.xY = 0.2f * vDir.xY;
-            vDir.xZ = 0.2f * vDir.xZ;
+            MTH3D_M_vMulScalarVector(&vDir, 0.2f, &vDir);
             {
                 float z = vDir.xZ;
                 float x = vDir.xX;
@@ -2527,9 +2512,7 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             TempPos.xX = p->a3_fInitialPosition[0] + 0.5f * stV1.xX;
             TempPos.xY = p->a3_fInitialPosition[1] + 0.5f * stV1.xY;
             TempPos.xZ = p->a3_fInitialPosition[2] + 0.5f * stV1.xZ;
-            stV2.xX = -stV1.xY;
-            stV2.xY = stV1.xZ;
-            stV2.xZ = 0.0f;
+            MTH3D_M_vSetVectorElements(&stV2, -stV1.xY, stV1.xZ, 0.0f);
             if ((p->ulType & 0xF0000000) == 0x60000000)
                 stV2.xY = stV1.xX;
             Val1 = stV1.xX * stV1.xX + stV1.xY * stV1.xY;
@@ -3363,9 +3346,7 @@ void CreateType35AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     MTH3D_tdstVector_ stV3;
     MTH3D_tdstVector_ stV1;
 
-    stV1.xX = p_stPosition->xX - p_stDirection->xX;
-    stV1.xY = p_stPosition->xY - p_stDirection->xY;
-    stV1.xZ = p_stPosition->xZ - p_stDirection->xZ;
+    MTH3D_M_vSubVector(&stV1, p_stPosition, p_stDirection);
     Mul1 = stV1.xX * stV1.xX + stV1.xY * stV1.xY + stV1.xZ * stV1.xZ;
     AGO_MTH_INVSQRT_TO(Mul1);
     stV1.xX *= Mul1;
@@ -3883,9 +3864,7 @@ void CreateType17AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     if (xNorm != 0.0f)
     {
         xNorm = 1.0f / xNorm;
-        Direction2.xX = xNorm * Direction2.xX;
-        Direction2.xY = xNorm * Direction2.xY;
-        Direction2.xZ = xNorm * Direction2.xZ;
+        MTH3D_M_vMulScalarVector(&Direction2, xNorm, &Direction2);
     }
 
     g_AGO_AnimTimeScale = AGO_gExtraParameter2[2];
@@ -5211,9 +5190,7 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
 
         can = (unsigned int)p_stDirection->xX;
 
-        p_stDirection->xX = 500.0f;
-        p_stDirection->xY = 1.0f;
-        p_stDirection->xZ = 10.0f;
+        MTH3D_M_vSetVectorElements(p_stDirection, 500.0f, 1.0f, 10.0f);
 
         AGO_gExtraParameter1[0] = FLOAT_RANGED_RANDOM(0.4f, 0.4f);
         AGO_gExtraParameter1[1] = 1.0f;
@@ -5844,9 +5821,7 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
     case 4608:
     {
         MTH4D_tdstVector_ Normal;
-        Normal.xX = AGO_gExtraParameter1[0];
-        Normal.xY = AGO_gExtraParameter1[1];
-        Normal.xZ = AGO_gExtraParameter1[2];
+        MTH3D_M_vSetVectorElements(&Normal, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2]);
         Normal.xW = 0.0f;
         AGO_vCreateFootStep(Pos, Direction, &Normal, hVisualMaterial);
     }
@@ -5963,9 +5938,7 @@ void AGO_Define_OrthogonalVectors(MTH3D_tdstVector_* p_stDirection, MTH3D_tdstVe
     p_stV2->xX = fY * z - fZ * y;
     p_stV2->xY = p_stDirection->xZ * x - p_stDirection->xX * z;
     p_stV2->xZ = p_stDirection->xX * y - p_stDirection->xY * x;
-    p_stV1->xX = x;
-    p_stV1->xY = y;
-    p_stV1->xZ = z;
+    MTH3D_M_vSetVectorElements(p_stV1, x, y, z);
 }
 
 void AGO_Define_OrthogonalVectorsV1Flat(MTH3D_tdstVector_* p_stDirection, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2)
@@ -5985,9 +5958,7 @@ void AGO_Define_OrthogonalVectorsV1Flat(MTH3D_tdstVector_* p_stDirection, MTH3D_
     p_stV2->xX = fY * z - p_stDirection->xZ * y;
     p_stV2->xY = p_stDirection->xZ * x - p_stDirection->xX * z;
     p_stV2->xZ = p_stDirection->xX * y - p_stDirection->xY * x;
-    p_stV1->xX = x;
-    p_stV1->xY = y;
-    p_stV1->xZ = z;
+    MTH3D_M_vSetVectorElements(p_stV1, x, y, z);
 }
 
 void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float U1, float V1, float U2, float V2, float U3, float V3, float DelayTime, unsigned int Parameter)
@@ -6163,13 +6134,9 @@ void AGO_vCreateFootStep(float* Pos, float* Direction, MTH4D_tdstVector_* p_stNo
         p = &AGO_g_FootSteps[AGO_g_NbFootSteps++];
     }
 
-    p->Position.xX = Pos[0];
-    p->Position.xY = Pos[1];
-    p->Position.xZ = Pos[2];
+    MTH3D_M_vSetVectorElements(&p->Position, Pos[0], Pos[1], Pos[2]);
     p->Position.xW = 1.0f;
-    p->Direction1.xX = Direction[0];
-    p->Direction1.xY = Direction[1];
-    p->Direction1.xZ = Direction[2];
+    MTH3D_M_vSetVectorElements(&p->Direction1, Direction[0], Direction[1], Direction[2]);
     p->Direction1.xW = 0.0f;
 
     AGO_vCrossProductVector4D(&p->Direction2, &p->Direction1, &Normal);
@@ -6177,15 +6144,11 @@ void AGO_vCreateFootStep(float* Pos, float* Direction, MTH4D_tdstVector_* p_stNo
 
     if (MTH_M_xDotProduct(Temp.xX, p->Direction1.xX, Temp.xY, p->Direction1.xY, Temp.xZ, p->Direction1.xZ) > 0.0f)
     {
-        p->Direction1.xX = Temp.xX;
-        p->Direction1.xY = Temp.xY;
-        p->Direction1.xZ = Temp.xZ;
+        MTH3D_M_vSetVectorElements(&p->Direction1, Temp.xX, Temp.xY, Temp.xZ);
     }
     else
     {
-        p->Direction1.xX = -Temp.xX;
-        p->Direction1.xY = -Temp.xY;
-        p->Direction1.xZ = -Temp.xZ;
+        MTH3D_M_vNegVector(&p->Direction1, &Temp);
     }
 
     p->fAlpha = 1.0f;

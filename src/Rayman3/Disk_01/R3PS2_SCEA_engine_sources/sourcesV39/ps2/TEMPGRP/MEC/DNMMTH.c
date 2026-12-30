@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/DNM.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct stMACDPID stMACDPID;
 typedef struct DNM_stDynamics DNM_stDynamics;
@@ -89,14 +90,14 @@ void MTH_fn_vVectorPlaneProjection(MTH3D_tdstVector_* _p_stResult, MTH3D_tdstVec
         }
         xAlpha /= xDotProduct;
 
-        *(int*)&p_stTmp->xX = *(int*)&_p_stProjDirection->xX; *(int*)&p_stTmp->xY = *(int*)&_p_stProjDirection->xY; *(int*)&p_stTmp->xZ = *(int*)&_p_stProjDirection->xZ;
-        p_stTmp->xX = xAlpha * p_stTmp->xX; p_stTmp->xY = xAlpha * p_stTmp->xY; p_stTmp->xZ = xAlpha * p_stTmp->xZ;
+        MTH3D_M_vCopyVector(p_stTmp, _p_stProjDirection);
+        MTH3D_M_vMulScalarVector(p_stTmp, xAlpha, p_stTmp);
 
         if (_p_stResult != _p_stSource)
         {
-            *(int*)&_p_stResult->xX = *(int*)&_p_stSource->xX; *(int*)&_p_stResult->xY = *(int*)&_p_stSource->xY; *(int*)&_p_stResult->xZ = *(int*)&_p_stSource->xZ;
+            MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
         }
-        _p_stResult->xX = _p_stResult->xX + p_stTmp->xX; _p_stResult->xY = _p_stResult->xY + p_stTmp->xY; _p_stResult->xZ = _p_stResult->xZ + p_stTmp->xZ;
+        MTH3D_M_vAddVector(_p_stResult, _p_stResult, p_stTmp);
     }
 }
 
@@ -187,7 +188,7 @@ MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_s
           && MTH_xAbs(_p_stSrcUnitVector->xZ - _p_stImaUnitVector->xZ) < 1.0e-5f
           )
         {
-            _p_stResult->m_xAngle = 0.0f; _p_stResult->m_stAxis.xX = 0.0f; _p_stResult->m_stAxis.xY = 0.0f; _p_stResult->m_stAxis.xZ = 0.0f;
+            _p_stResult->m_xAngle = 0.0f; MTH3D_M_vNullVector(&_p_stResult->m_stAxis);
         }
         else
         {
@@ -201,7 +202,7 @@ MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_s
             if (xNorm != 0.0f)
             {
                 xNorm = 1.0f / xNorm;
-                p_stAxis->xX = xNorm * p_stAxis->xX; p_stAxis->xY = xNorm * p_stAxis->xY; p_stAxis->xZ = xNorm * p_stAxis->xZ;
+                MTH3D_M_vMulScalarVector(p_stAxis, xNorm, p_stAxis);
             }
         }
 
@@ -212,7 +213,7 @@ MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_s
         }
         else if (xCos >= 1.0f)
         {
-            _p_stResult->m_xAngle = 0.0f; _p_stResult->m_stAxis.xX = 0.0f; _p_stResult->m_stAxis.xY = 0.0f; _p_stResult->m_stAxis.xZ = 0.0f;
+            _p_stResult->m_xAngle = 0.0f; MTH3D_M_vNullVector(&_p_stResult->m_stAxis);
         }
         else
         {
@@ -241,18 +242,18 @@ MTH3D_tdstVector_* MTH_p_stRotationMulVector(MTH_stRotation* _p_stRotation, MTH3
     p_stAxis = &_p_stRotation->m_stAxis;
 
     if (&VectTmp == p_stAxis || &VectTmp == _p_stSource) { MTH3D_vCrossProductVectorWithoutBuffer(&stTmp1, p_stAxis, _p_stSource); MTH3D_vCopyVector(&VectTmp, &stTmp1); } else { MTH3D_vCrossProductVectorWithoutBuffer(&VectTmp, p_stAxis, _p_stSource); }
-    VectTmp.xX = xSin * VectTmp.xX; VectTmp.xY = xSin * VectTmp.xY; VectTmp.xZ = xSin * VectTmp.xZ;
+    MTH3D_M_vMulScalarVector(&VectTmp, xSin, &VectTmp);
 
     xValue = MTH3D_xDotProductVector(p_stAxis, _p_stSource);
     xValue = (1.0f - xCos) * xValue;
-    MTH3D_vCopyVector(&stTmp0, p_stAxis); stTmp0.xX = xValue * stTmp0.xX; stTmp0.xY = xValue * stTmp0.xY; stTmp0.xZ = xValue * stTmp0.xZ;
+    MTH3D_vCopyVector(&stTmp0, p_stAxis); MTH3D_M_vMulScalarVector(&stTmp0, xValue, &stTmp0);
 
     if (_p_stSource != _p_stResult)
         MTH3D_vCopyVector(_p_stResult, _p_stSource);
-    _p_stResult->xX = xCos * _p_stResult->xX; _p_stResult->xY = xCos * _p_stResult->xY; _p_stResult->xZ = xCos * _p_stResult->xZ;
+    MTH3D_M_vMulScalarVector(_p_stResult, xCos, _p_stResult);
 
-    _p_stResult->xX = _p_stResult->xX + stTmp0.xX; _p_stResult->xY = _p_stResult->xY + stTmp0.xY; _p_stResult->xZ = _p_stResult->xZ + stTmp0.xZ;
-    _p_stResult->xX = _p_stResult->xX + VectTmp.xX; _p_stResult->xY = _p_stResult->xY + VectTmp.xY; _p_stResult->xZ = _p_stResult->xZ + VectTmp.xZ;
+    MTH3D_M_vAddVector(_p_stResult, _p_stResult, &stTmp0);
+    MTH3D_M_vAddVector(_p_stResult, _p_stResult, &VectTmp);
 
     return _p_stResult;
 }

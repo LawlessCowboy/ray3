@@ -10,6 +10,7 @@
 #include "r3/HIE.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
@@ -1165,7 +1166,6 @@ void fn_vRemoveAllSubAnimations(HIE_tdstSuperObject_* _hCharacter);
 
 /* Not original source, needs cleaning up: returns a channel super object to
    the PlayAnim heap; retail expands it inline (one source line per call). */
-#define PLA_M_vIsolateSupObj(_hSO) if ((_hSO)->hNextBrotherDyn) (_hSO)->hNextBrotherDyn->hPrevBrotherDyn = (_hSO)->hPrevBrotherDyn; if ((_hSO)->hPrevBrotherDyn) (_hSO)->hPrevBrotherDyn->hNextBrotherDyn = (_hSO)->hNextBrotherDyn; if ((_hSO)->hFatherDyn) { (_hSO)->hFatherDyn->lNumberOfElementsDyn--; if ((_hSO)->hFatherDyn->hFirstElementDyn == (_hSO)) (_hSO)->hFatherDyn->hFirstElementDyn = (_hSO)->hNextBrotherDyn; if ((_hSO)->hFatherDyn->hLastElementDyn == (_hSO)) (_hSO)->hFatherDyn->hLastElementDyn = (_hSO)->hPrevBrotherDyn; } (_hSO)->hNextBrotherDyn = NULL; (_hSO)->hPrevBrotherDyn = NULL; (_hSO)->hFatherDyn = NULL;
 static inline void PLA_fn_vReleaseSupObjInHeap(HIE_tdstSuperObject_* p_stSO)
 {
     GLI_vCleanDispTemporaryDataSPO(p_stSO);
@@ -1498,7 +1498,7 @@ void PLA_fn_vDoFrame(tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, HIE_tdst
                     {
                         p_stTargetSO->ulTypeOfLinkedObject = 1; p_stTargetSO->hLinkedObject.p_stSuperObject = NULL;
                         p_stSO_Child = PLA_fn_hFindNextFreeSupObj();
-                        PLA_M_vIsolateSupObj(p_stSO_Child) p_stSO_Child->hNextBrotherDyn = NULL; p_stSO_Child->hPrevBrotherDyn = p_stTargetSO->hLastElementDyn; p_stSO_Child->hFatherDyn = p_stTargetSO; if (p_stTargetSO->hFirstElementDyn == NULL) p_stTargetSO->hFirstElementDyn = p_stSO_Child; else p_stTargetSO->hLastElementDyn->hNextBrotherDyn = p_stSO_Child; p_stTargetSO->hLastElementDyn = p_stSO_Child; p_stTargetSO->lNumberOfElementsDyn++;
+                        LST2_M_DynamicAddTail(p_stTargetSO, p_stSO_Child);
                         p_stChannel->hZoomSupObject = p_stSO_Child;
                     }
                     else
@@ -1513,7 +1513,7 @@ void PLA_fn_vDoFrame(tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, HIE_tdst
                 }
                 else if (p_stChannel->hZoomSupObject)
                 {
-                    PLA_M_vIsolateSupObj(p_stChannel->hZoomSupObject)
+                    LST2_M_DynamicIsolate(p_stChannel->hZoomSupObject);
                     PLA_fn_vReleaseSupObjInHeap(p_stChannel->hZoomSupObject);
                     p_stChannel->hZoomSupObject = NULL;
                 }
@@ -1667,7 +1667,7 @@ void PLA_fn_vDoFrame(tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, HIE_tdst
         {
             if (p_stChannel->hZoomSupObject)
             {
-                PLA_M_vIsolateSupObj(p_stChannel->hZoomSupObject)
+                LST2_M_DynamicIsolate(p_stChannel->hZoomSupObject);
                 PLA_fn_vReleaseSupObjInHeap(p_stChannel->hZoomSupObject);
                 p_stChannel->hZoomSupObject = NULL;
             }
@@ -2014,7 +2014,7 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
                     if (hSubAnimInUse->bStop)
                     {
                         fn_vPlayLastSubEventsBeforeRestart(p_stSuperObject, hSubAnimInUse);
-                        PLA_M_vIsolateSupObj(hSubAnimInUse)
+                        LST2_M_DynamicIsolate(hSubAnimInUse);
                         HMU_fn_vFree((void**)&hSubAnimInUse, 1);
                     }
                 }
@@ -2163,7 +2163,7 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
                 {
                     unsigned char bBTLevel;
 
-                    PLA_M_vIsolateSupObj(hSubAnimInUse)
+                    LST2_M_DynamicIsolate(hSubAnimInUse);
                     bBTLevel = 0;
                     if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
                     {
@@ -2354,7 +2354,7 @@ HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void)
     if (PLA_g_ulMaxOccupationOfSupObjHeap < PLA_g_ulNbAllocInSupObjHeap)
         PLA_g_ulMaxOccupationOfSupObjHeap++;
 
-    if (p_stSO_Child->hNextBrotherDyn) p_stSO_Child->hNextBrotherDyn->hPrevBrotherDyn = p_stSO_Child->hPrevBrotherDyn; if (p_stSO_Child->hPrevBrotherDyn) p_stSO_Child->hPrevBrotherDyn->hNextBrotherDyn = p_stSO_Child->hNextBrotherDyn; if (p_stSO_Child->hFatherDyn) { p_stSO_Child->hFatherDyn->lNumberOfElementsDyn--; if (p_stSO_Child->hFatherDyn->hFirstElementDyn == p_stSO_Child) p_stSO_Child->hFatherDyn->hFirstElementDyn = p_stSO_Child->hNextBrotherDyn; if (p_stSO_Child->hFatherDyn->hLastElementDyn == p_stSO_Child) p_stSO_Child->hFatherDyn->hLastElementDyn = p_stSO_Child->hPrevBrotherDyn; } p_stSO_Child->hNextBrotherDyn = NULL; p_stSO_Child->hPrevBrotherDyn = NULL; p_stSO_Child->hFatherDyn = NULL;
+    LST2_M_DynamicIsolate(p_stSO_Child);
     p_stSO_Child->ulTypeOfLinkedObject = 1; p_stSO_Child->hLinkedObject.p_stSuperObject = NULL;
 
     return p_stSO_Child;
@@ -2432,7 +2432,7 @@ void fn_vInitCSOList(tdstAChannel_** p_hChannelArray, unsigned int ulNbChannels)
 /* Not original source: the hierarchy add-tail retail expands inline here. */
 static inline void PLA_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
 {
-    PLA_M_vIsolateSupObj(_hSprObj) _hSprObj->hNextBrotherDyn = NULL; _hSprObj->hPrevBrotherDyn = _hNewFather->hLastElementDyn; _hSprObj->hFatherDyn = _hNewFather; if (_hNewFather->hFirstElementDyn == NULL) _hNewFather->hFirstElementDyn = _hSprObj; else _hNewFather->hLastElementDyn->hNextBrotherDyn = _hSprObj; _hNewFather->hLastElementDyn = _hSprObj; _hNewFather->lNumberOfElementsDyn++;
+    LST2_M_DynamicAddTail(_hNewFather, _hSprObj);
 }
 
 void PLA_fn_vInitAllChildInHeapNewAnim(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim3d_* p_stCurrentAnim, unsigned short _uwFrameNumber)
@@ -2595,11 +2595,11 @@ void PLA_fn_vInitAllChildInHeapNewAnim(HIE_tdstSuperObject_* p_stSuperObject, td
         {
             if (p_stLastFrameChannel->hZoomSupObject)
             {
-                PLA_M_vIsolateSupObj(p_stLastFrameChannel->hZoomSupObject)
+                LST2_M_DynamicIsolate(p_stLastFrameChannel->hZoomSupObject);
                 PLA_fn_vReleaseSupObjInHeap(p_stLastFrameChannel->hZoomSupObject);
                 p_stLastFrameChannel->hZoomSupObject = NULL;
             }
-            PLA_M_vIsolateSupObj(p_stLastFrameChannel->hSupObject)
+            LST2_M_DynamicIsolate(p_stLastFrameChannel->hSupObject);
             PLA_fn_vReleaseSupObjInHeap(p_stLastFrameChannel->hSupObject);
             p_stLastFrameChannel->hSupObject = NULL;
             if (p_stLastFrameChannelForLink)
@@ -2663,13 +2663,13 @@ void PLA_fn_vDesInitAllChildOfCharacter(HIE_tdstSuperObject_* p_stSuperObject, t
 
             if (p_stChannel->hZoomSupObject)
             {
-                PLA_M_vIsolateSupObj(p_stChannel->hZoomSupObject)
+                LST2_M_DynamicIsolate(p_stChannel->hZoomSupObject);
                 PLA_fn_vReleaseSuperObjectInHeap(p_stChannel->hZoomSupObject);
                 p_stChannel->hZoomSupObject = NULL;
             }
             if (p_stChannel->hSupObject)
             {
-                PLA_M_vIsolateSupObj(p_stChannel->hSupObject)
+                LST2_M_DynamicIsolate(p_stChannel->hSupObject);
                 PLA_fn_vReleaseSuperObjectInHeap(p_stChannel->hSupObject);
                 p_stChannel->hSupObject = NULL;
             }

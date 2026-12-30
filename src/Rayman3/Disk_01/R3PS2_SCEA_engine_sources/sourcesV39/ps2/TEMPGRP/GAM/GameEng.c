@@ -11,6 +11,8 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/Flags.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -140,49 +142,14 @@ void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject_* _hSO);
 
 /* HieSpObj.h: retail emits these inline functions out of line in this unit
  * (weak symbols at 0x260380/0x260450), the only one that calls them. */
-#define HIE_M_vIsolateDyn(h)                                                        \
-{                                                                                   \
-    if ((h)->hNextBrotherDyn != NULL)                                               \
-        (h)->hNextBrotherDyn->hPrevBrotherDyn = (h)->hPrevBrotherDyn;               \
-    if ((h)->hPrevBrotherDyn != NULL)                                               \
-        (h)->hPrevBrotherDyn->hNextBrotherDyn = (h)->hNextBrotherDyn;               \
-    if ((h)->hFatherDyn != NULL)                                                    \
-    {                                                                               \
-        (h)->hFatherDyn->lNumberOfElementsDyn--;                                    \
-        if ((h)->hFatherDyn->hFirstElementDyn == (h))                               \
-            (h)->hFatherDyn->hFirstElementDyn = (h)->hNextBrotherDyn;               \
-        if ((h)->hFatherDyn->hLastElementDyn == (h))                                \
-            (h)->hFatherDyn->hLastElementDyn = (h)->hPrevBrotherDyn;                \
-    }                                                                               \
-    (h)->hNextBrotherDyn = NULL; (h)->hPrevBrotherDyn = NULL; (h)->hFatherDyn = NULL; \
-}
-
 inline void HIE_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
 {
-    HIE_M_vIsolateDyn(_hSprObj);
-    _hSprObj->hNextBrotherDyn = NULL;
-    _hSprObj->hPrevBrotherDyn = _hNewFather->hLastElementDyn;
-    _hSprObj->hFatherDyn = _hNewFather;
-    if (_hNewFather->hFirstElementDyn == NULL)
-        _hNewFather->hFirstElementDyn = _hSprObj;
-    else
-        _hNewFather->hLastElementDyn->hNextBrotherDyn = _hSprObj;
-    _hNewFather->hLastElementDyn = _hSprObj;
-    _hNewFather->lNumberOfElementsDyn++;
+    LST2_M_DynamicAddTail(_hNewFather, _hSprObj);
 }
 
 inline void HIE_fn_vSuperObjectAddHead(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
 {
-    HIE_M_vIsolateDyn(_hSprObj);
-    _hSprObj->hPrevBrotherDyn = NULL;
-    _hSprObj->hNextBrotherDyn = _hNewFather->hFirstElementDyn;
-    _hSprObj->hFatherDyn = _hNewFather;
-    if (_hNewFather->hLastElementDyn == NULL)
-        _hNewFather->hLastElementDyn = _hSprObj;
-    else
-        _hNewFather->hFirstElementDyn->hPrevBrotherDyn = _hSprObj;
-    _hNewFather->hFirstElementDyn = _hSprObj;
-    _hNewFather->lNumberOfElementsDyn++;
+    LST2_M_DynamicAddHead(_hNewFather, _hSprObj);
 }
 extern HIE_tdstSuperObject_* HIE_fn_hGetElementFormFixViewport(short xIndex);
 extern tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void);
@@ -198,10 +165,10 @@ inline void GAM_vActivateActor(HIE_tdstSuperObject_* hActor, unsigned char bIsAn
     tdstEngineObject_* p_stCharacter;
 
     p_stCharacter = hActor->hLinkedObject.p_stCharacter;
-    if (((unsigned char)((p_stCharacter->h_StandardGame->ucMiscFlags & 2) ? 1 : 0)) == 1
+    if ((M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 2)) == 1
         && p_stCharacter->h_StandardGame->ucImportance <= g_stEngineStructure.ucCurrentImportance
-        && !((!bIsAnInit || (((unsigned char)((p_stCharacter->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)) && p_stCharacter->h_StandardGame->eInitFlagWhenDeadOrTaken >= 2))
-             && ((unsigned char)((p_stCharacter->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)))
+        && !((!bIsAnInit || ((M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 1)) && p_stCharacter->h_StandardGame->eInitFlagWhenDeadOrTaken >= 2))
+             && (M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 1)))
         && hActor->hFatherDyn == (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)
     {
         if (hActor->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
@@ -217,45 +184,6 @@ extern HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListNext(HIE_tdstSuperObjec
 extern int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject_* hSectorSO);
 
 /* The dynamic list operations are macros in retail: they expand in place. */
-#define GAM_M_ListIsolate(h) \
-    if ((h)->hNextBrotherDyn != NULL) \
-        (h)->hNextBrotherDyn->hPrevBrotherDyn = (h)->hPrevBrotherDyn; \
-    if ((h)->hPrevBrotherDyn != NULL) \
-        (h)->hPrevBrotherDyn->hNextBrotherDyn = (h)->hNextBrotherDyn; \
-    if ((h)->hFatherDyn != NULL) \
-    { \
-        (h)->hFatherDyn->lNumberOfElementsDyn--; \
-        if ((h)->hFatherDyn->hFirstElementDyn == (h)) \
-            (h)->hFatherDyn->hFirstElementDyn = (h)->hNextBrotherDyn; \
-        if ((h)->hFatherDyn->hLastElementDyn == (h)) \
-            (h)->hFatherDyn->hLastElementDyn = (h)->hPrevBrotherDyn; \
-    } \
-    (h)->hNextBrotherDyn = NULL; \
-    (h)->hPrevBrotherDyn = NULL; \
-    (h)->hFatherDyn = NULL;
-
-#define GAM_M_ListAddHead(w, h) \
-    (h)->hPrevBrotherDyn = NULL; \
-    (h)->hNextBrotherDyn = (w)->hFirstElementDyn; \
-    (h)->hFatherDyn = (w); \
-    if ((w)->hLastElementDyn == NULL) \
-        (w)->hLastElementDyn = (h); \
-    else \
-        (w)->hFirstElementDyn->hPrevBrotherDyn = (h); \
-    (w)->hFirstElementDyn = (h); \
-    (w)->lNumberOfElementsDyn++;
-
-#define GAM_M_ListAddTail(w, h) \
-    (h)->hNextBrotherDyn = NULL; \
-    (h)->hPrevBrotherDyn = (w)->hLastElementDyn; \
-    (h)->hFatherDyn = (w); \
-    if ((w)->hFirstElementDyn == NULL) \
-        (w)->hFirstElementDyn = (h); \
-    else \
-        (w)->hLastElementDyn->hNextBrotherDyn = (h); \
-    (w)->hLastElementDyn = (h); \
-    (w)->lNumberOfElementsDyn++;
-
 extern void HIE_fn_vIsolate(HIE_tdstSuperObject_* hSuperObject);
 extern int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject_* hSectorSO);
 extern HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject_* hSuperObject);
@@ -298,7 +226,7 @@ inline int GAM_fn_lGetNbPersoActiveInSector(SECT_tdstSector_* hSector)
     lCount = 0;
     for (hCharList = hSector->stListOfCharacters.hFirstElementDyn; hCharList != NULL; hCharList = hCharList->hNextBrotherDyn)
     {
-        if (((unsigned char)((hCharList->hPointerOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 2) ? 1 : 0)) == 1)
+        if ((M_bGetFlag(hCharList->hPointerOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 2)) == 1)
             lCount++;
     }
     return lCount;
@@ -419,7 +347,7 @@ void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject_* _hSO)
         for (hMCN = MC_fn_hGetFirstMainCharNode(); hMCN != 0; )
         {
             hMainActor = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
-            if (((unsigned char)((hMainActor->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)))
+            if ((M_bGetFlag(hMainActor->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 1)))
             {
                 hMCN = MC_fn_hGetNextMainCharNode(hMCN);
                 continue;
@@ -792,7 +720,7 @@ unsigned char GAM_fn_bIsCharacterActive(HIE_tdstSuperObject_* hSuperObj)
     /* hFather is not in the debug locals (probably a macro temporary); the cached
        father load is what gives retail's register order. */
     HIE_tdstSuperObject_* hFather = hSuperObj->hFatherDyn;
-    return ((hFather == (HIE_tdstSuperObject_*)gp_stDynamicWorld || hFather->hFatherDyn == (HIE_tdstSuperObject_*)gp_stDynamicWorld) && ((unsigned char)(((((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags & 4) ? 1 : 0)) == 1));
+    return ((hFather == (HIE_tdstSuperObject_*)gp_stDynamicWorld || hFather->hFatherDyn == (HIE_tdstSuperObject_*)gp_stDynamicWorld) && (M_bGetFlag(((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags, 4) == 1));
 }
 
 void fn_vClearDynamicHierarchy(HIE_tdstSuperObject_* _hSOCurrentSector)
@@ -812,14 +740,12 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject_* _hSOCurrentSector)
             if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
             {
                 HIE_tdstSuperObject_* hWorld = (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld;
-                GAM_M_ListIsolate(hCharacter);
-                GAM_M_ListAddHead(hWorld, hCharacter);
+                LST2_M_DynamicAddHead(hWorld, hCharacter);
             }
             else
             {
                 HIE_tdstSuperObject_* hWorld = (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld;
-                GAM_M_ListIsolate(hCharacter);
-                GAM_M_ListAddTail(hWorld, hCharacter);
+                LST2_M_DynamicAddTail(hWorld, hCharacter);
             }
         }
     }
@@ -839,7 +765,7 @@ void fn_vDesinitInactivePerso(void)
 
     for (hCharacter = ((HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)->hFirstElementDyn; hCharacter != NULL; hCharacter = hCharacter->hNextBrotherDyn)
     {
-        if (((unsigned char)((hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0)) == 1)
+        if ((M_bGetFlag(hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4)) == 1)
         {
             if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
             {
@@ -907,7 +833,7 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
         for (ucIndex = 0; hMCN != 0; )
         {
             hMainActor = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
-            if ((unsigned char)((hMainActor->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 1) ? 1 : 0))
+            if (M_bGetFlag(hMainActor->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 1))
             {
                 hMCN = MC_fn_hGetNextMainCharNode(hMCN);
                 ucIndex++;
@@ -942,14 +868,12 @@ void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void)
                 if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
                 {
                     HIE_tdstSuperObject_* hWorld = (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld;
-                    GAM_M_ListIsolate(hCharacter);
-                    GAM_M_ListAddHead(hWorld, hCharacter);
+                    LST2_M_DynamicAddHead(hWorld, hCharacter);
                 }
                 else
                 {
                     HIE_tdstSuperObject_* hWorld = (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld;
-                    GAM_M_ListIsolate(hCharacter);
-                    GAM_M_ListAddTail(hWorld, hCharacter);
+                    LST2_M_DynamicAddTail(hWorld, hCharacter);
                 }
                 hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags &= ~4;
             }

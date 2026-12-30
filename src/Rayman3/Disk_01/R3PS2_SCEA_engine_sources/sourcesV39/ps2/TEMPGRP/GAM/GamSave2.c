@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/AI.h"
 #include "r3/FIL.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct GEO_tdstDeformationInfluence_ GEO_tdstDeformationInfluence_;
 typedef struct GEO_tdstDeformationVertex_ GEO_tdstDeformationVertex_;
@@ -1042,9 +1043,7 @@ void SAV2_fn_vFirstInit(void)
     Mmg_fn_v_InitMmg(g_ucSAV2ModuleId, 1, 100000);
     Mmg_fn_cCheckAlignmentValidity();
     Mmg_fn_vInitSpecificBlock(0, g_ucSAV2ModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucSAV2ModuleId], 0x20000, 100000, 4, 12);
-    SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn = NULL;
-    SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn = NULL;
-    SAV2_g_stList.SAV2_ListAnchor.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&SAV2_g_stList.SAV2_ListAnchor);
     SAV2_g_ulSizeByType[1] = 1;
     SAV2_g_ulSizeByType[2] = 2;
     SAV2_g_ulSizeByType[3] = 4;
@@ -1170,56 +1169,39 @@ SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType_ _eIAType) 
 void SAV2_fn_vFreeAnElement(SAV2_tdstElement_* p_stElement)
 {
     unsigned int ulIndex;
-    void* p_vElement;
-    void* p_vPtr;
-    if (p_stElement->hNextBrotherDyn != NULL) { p_stElement->hNextBrotherDyn->hPrevBrotherDyn = p_stElement->hPrevBrotherDyn; }
-    if (p_stElement->hPrevBrotherDyn != NULL) { p_stElement->hPrevBrotherDyn->hNextBrotherDyn = p_stElement->hNextBrotherDyn; }
-    if (p_stElement->hFatherDyn != NULL)
-    {
-        p_stElement->hFatherDyn->lNumberOfElementsDyn--;
-        if (p_stElement->hFatherDyn->hFirstElementDyn == p_stElement) { p_stElement->hFatherDyn->hFirstElementDyn = p_stElement->hNextBrotherDyn; }
-        if (p_stElement->hFatherDyn->hLastElementDyn == p_stElement) { p_stElement->hFatherDyn->hLastElementDyn = p_stElement->hPrevBrotherDyn; }
-    }
-    p_stElement->hNextBrotherDyn = NULL;
-    p_stElement->hPrevBrotherDyn = NULL;
-    p_stElement->hFatherDyn = NULL;
+
+    LST2_M_DynamicIsolate(p_stElement);
     if (p_stElement->ucNumberOfData != 1)
     {
         if ((p_stElement->ucDataInformation & 0xF) == SAV2_eVector)
         {
             for (ulIndex = 0; ulIndex < p_stElement->ucNumberOfData; ulIndex++)
             {
-                p_vElement = ((void**)p_stElement->uData.p_vArray)[ulIndex];
-                if (p_vElement != NULL) { Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); fn_vGenFree(p_vElement, 0); }
+                SAV2_M_Free(((void**)p_stElement->uData.p_vArray)[ulIndex]);
             }
         }
         else if ((p_stElement->ucDataInformation & 0xF) == SAV2_eString)
         {
             for (ulIndex = 0; ulIndex < p_stElement->ucNumberOfData; ulIndex++)
             {
-                p_vElement = ((void**)p_stElement->uData.p_vArray)[ulIndex];
-                if (p_vElement != NULL) { Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); fn_vGenFree(p_vElement, 0); }
+                SAV2_M_Free(((void**)p_stElement->uData.p_vArray)[ulIndex]);
             }
         }
-        p_vPtr = (void*)p_stElement->uData.p_vArray;
-        if (p_vPtr != NULL) { Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); fn_vGenFree(p_vPtr, 0); }
+        SAV2_M_Free((void*)p_stElement->uData.p_vArray);
     }
     else
     {
         if ((p_stElement->ucDataInformation & 0xF) == SAV2_eVector)
         {
-            p_vPtr = p_stElement->uData.p_stVector;
-            if (p_vPtr != NULL) { Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); fn_vGenFree(p_vPtr, 0); }
+            SAV2_M_Free(p_stElement->uData.p_stVector);
         }
         else if ((p_stElement->ucDataInformation & 0xF) == SAV2_eString)
         {
-            p_vPtr = (void*)p_stElement->uData.p_szString;
-            if (p_vPtr != NULL) { Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); fn_vGenFree(p_vPtr, 0); }
+            SAV2_M_Free((void*)p_stElement->uData.p_szString);
         }
     }
-    p_vPtr = (void*)p_stElement->p_szElementName;
-    if (p_vPtr != NULL) { Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); fn_vGenFree(p_vPtr, 0); }
-    if (p_stElement != NULL) { Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); fn_vGenFree(p_stElement, 0); }
+    SAV2_M_Free((void*)p_stElement->p_szElementName);
+    SAV2_M_Free(p_stElement);
 }
 
 SAV2_tdstElement_* SAV2_fn_p_stFindElementByName(char* p_szElementName)
@@ -1242,19 +1224,25 @@ unsigned char SAV2_fn_bIsExist(char* p_szElementName)
 
 void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave)
 {
-    SAV2_tdstElement_* p_stElement; SAV2_tdstElement_* p_stFound; char* p_szName; void* p_vArray; unsigned int ulSize;
-    p_stFound = SAV2_fn_p_stFindElementByNameExpanded(p_szElementName);
-    if (p_stFound != NULL)
-        SAV2_fn_vFreeAnElement(p_stFound);
+    SAV2_tdstElement_* p_stElement;
 
-    Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); p_stElement = (SAV2_tdstElement_*)fn_p_vGenAlloc(sizeof(SAV2_tdstElement_), 0); printf("SAV2_fn_p_vMalloc %d\n", sizeof(SAV2_tdstElement_)); if (p_stElement != NULL) { memset(p_stElement, 0, sizeof(SAV2_tdstElement_)); } ulSize = strlen(p_szElementName) + 1; Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); p_szName = (char*)fn_p_vGenAlloc(ulSize, 0); printf("SAV2_fn_p_vMalloc %d\n", ulSize); if (p_szName != NULL) { memset(p_szName, 0, ulSize); } p_stElement->p_szElementName = (int)p_szName; strcpy((char*)p_stElement->p_szElementName, p_szElementName); p_stElement->uData.p_vArray = NULL; p_stElement->ucDataInformation = ucType | ((char)bStatic * 0x10) | ((char)bSave * 0x30); p_stElement->ucNumberOfData = (unsigned char)ulNumberOfElement;
+    p_stElement = SAV2_fn_p_stFindElementByNameExpanded(p_szElementName);
+    if (p_stElement != NULL)
+        SAV2_fn_vFreeAnElement(p_stElement);
+
+    p_stElement = (SAV2_tdstElement_*)SAV2_fn_p_vMalloc(sizeof(SAV2_tdstElement_));
+    p_stElement->p_szElementName = (int)SAV2_fn_p_vMalloc(strlen(p_szElementName) + 1);
+    strcpy((char*)p_stElement->p_szElementName, p_szElementName);
+    p_stElement->uData.p_vArray = NULL;
+    p_stElement->ucDataInformation = ucType | ((char)bStatic * 0x10) | ((char)bSave * 0x30);
+    p_stElement->ucNumberOfData = (unsigned char)ulNumberOfElement;
 
     if (ulNumberOfElement != 1)
     {
-        ulSize = SAV2_g_ulSizeByType[ucType] * ulNumberOfElement; Mmg_fn_v_SetModeAlloc(g_ucSAV2ModuleId, 0, 0); p_vArray = fn_p_vGenAlloc(ulSize, 0); printf("SAV2_fn_p_vMalloc %d\n", ulSize); if (p_vArray != NULL) { memset(p_vArray, 0, ulSize); } p_stElement->uData.p_vArray = (int)p_vArray;
+        p_stElement->uData.p_vArray = (int)SAV2_fn_p_vMalloc(SAV2_g_ulSizeByType[ucType] * ulNumberOfElement);
     }
 
-    if (p_stElement->hNextBrotherDyn != NULL) { p_stElement->hNextBrotherDyn->hPrevBrotherDyn = p_stElement->hPrevBrotherDyn; } if (p_stElement->hPrevBrotherDyn != NULL) { p_stElement->hPrevBrotherDyn->hNextBrotherDyn = p_stElement->hNextBrotherDyn; } if (p_stElement->hFatherDyn != NULL) { p_stElement->hFatherDyn->lNumberOfElementsDyn--; if (p_stElement->hFatherDyn->hFirstElementDyn == p_stElement) { p_stElement->hFatherDyn->hFirstElementDyn = p_stElement->hNextBrotherDyn; } if (p_stElement->hFatherDyn->hLastElementDyn == p_stElement) { p_stElement->hFatherDyn->hLastElementDyn = p_stElement->hPrevBrotherDyn; } } p_stElement->hNextBrotherDyn = NULL; p_stElement->hPrevBrotherDyn = NULL; p_stElement->hFatherDyn = NULL; p_stElement->hNextBrotherDyn = NULL; p_stElement->hPrevBrotherDyn = SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn; p_stElement->hFatherDyn = &SAV2_g_stList.SAV2_ListAnchor; if (SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn == NULL) { SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn = p_stElement; } else { SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn->hNextBrotherDyn = p_stElement; } SAV2_g_stList.SAV2_ListAnchor.hLastElementDyn = p_stElement; SAV2_g_stList.SAV2_ListAnchor.lNumberOfElementsDyn++;
+    LST2_M_DynamicAddTail(&SAV2_g_stList.SAV2_ListAnchor, p_stElement);
 }
 
 void SAV2_fn_vDeleteAField(char* p_szElementName)

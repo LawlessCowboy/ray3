@@ -11,6 +11,7 @@
 #include "r3/GLIMat.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
@@ -1731,7 +1732,7 @@ void C_WaterFx::DisplayInSDL(void)
     unsigned int hRef;
 
     GLI_vInitGLProjectionMatrix();
-    m_Position.stCol_0.xX = 1.0f; m_Position.stCol_0.xY = 0.0f; m_Position.stCol_0.xZ = 0.0f; m_Position.stCol_0.xW = 0.0f; m_Position.stCol_1.xX = 0.0f; m_Position.stCol_1.xY = 1.0f; m_Position.stCol_1.xZ = 0.0f; m_Position.stCol_1.xW = 0.0f; m_Position.stCol_2.xX = 0.0f; m_Position.stCol_2.xY = 0.0f; m_Position.stCol_2.xZ = 1.0f; m_Position.stCol_2.xW = 0.0f; m_Position.stCol_3.xX = 0.0f; m_Position.stCol_3.xY = 0.0f; m_Position.stCol_3.xZ = 0.0f; m_Position.stCol_3.xW = 1.0f;
+    MTH3D_M_vSetVectorElements(&m_Position.stCol_0, 1.0f, 0.0f, 0.0f); m_Position.stCol_0.xW = 0.0f; MTH3D_M_vSetVectorElements(&m_Position.stCol_1, 0.0f, 1.0f, 0.0f); m_Position.stCol_1.xW = 0.0f; MTH3D_M_vSetVectorElements(&m_Position.stCol_2, 0.0f, 0.0f, 1.0f); m_Position.stCol_2.xW = 0.0f; MTH3D_M_vNullVector(&m_Position.stCol_3); m_Position.stCol_3.xW = 1.0f;
     m_Position.stCol_3.xZ = 0.001f;
     PS2glMatrixMode(0x1700);
     PS2glLoadMatrixf(&m_Position.stCol_0.xX);

@@ -11,6 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -153,19 +154,21 @@ HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGa
 
 int strcasecmp(const char*, const char*);
 
+#pragma auto_inline on
 unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine_* hCine)
 {
     CINE_tdstCineActor_* hElement;
     hElement = hCine->hActorList.hFirstElementDyn;
-    if (hElement != NULL) {
-        do {
-            CINE_CheckEndCineActor(hElement);
-            if (hElement->bPlayingAnim) return 1;
-            hElement = hElement->hNextBrotherDyn;
-        } while (hElement != NULL);
+    while (hElement != NULL)
+    {
+        CINE_CheckEndCineActor(hElement);
+        if (hElement->bPlayingAnim)
+            return 1;
+        hElement = hElement->hNextBrotherDyn;
     }
     return 0;
 }
+#pragma auto_inline reset
 
 CINE_tdstCine_* CINE_fn_pFindCine(char* szName)
 {
@@ -201,6 +204,12 @@ static inline HIE_tdstSuperObject_* CINE_GetChannelSupObject(tdst3dData_* h3d, u
     return NULL;
 }
 
+inline void CINE_fn_vChangeComport(tdstIntelligence_* p_stIntelligence, tdstComport_* p_stComport)
+{
+    if (p_stIntelligence->p_stCurrentComport != p_stComport)
+        fn_ucChangeComportIntell(p_stIntelligence, p_stComport);
+}
+
 void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
 {
     HIE_tdstSuperObject_* hSuperObj;
@@ -224,14 +233,7 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
             {
                 hSubAnimInUse = h_Current3dData->hForSubAnimInUseArray.hFirstElementDyn;
                 bSubAnimRun = 0;
-                if (hSubAnimInUse != NULL)
-                {
-                    hNextSubAnimInUse = hSubAnimInUse->hNextBrotherDyn;
-                }
-                else
-                {
-                    hNextSubAnimInUse = NULL;
-                }
+                hNextSubAnimInUse = (hSubAnimInUse != NULL) ? hSubAnimInUse->hNextBrotherDyn : NULL;
                 while (hSubAnimInUse != NULL)
                 {
                     if (hSubAnimInUse == h_Current3dData->h_CurrentCineActor->hSubAnimInUse)
@@ -260,13 +262,13 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
                     }
                     if ((h_Current3dData->h_CurrentCineActor->bPreviousIAState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipIA != 0))
                     {
-                        param0->ulCustomBits &= 0xFFFEFFFF;
+                        param0->ulCustomBits &= ~0x10000;
                     }
                     if ((h_Current3dData->h_CurrentCineActor->bPreviousMecaState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipMeca != 0))
                     {
-                        param0->ulCustomBits &= 0xFFFF7FFF;
+                        param0->ulCustomBits &= ~0x8000;
                     }
-                    param0->ulAICustomBits &= 0xFFBFFFFF;
+                    param0->ulAICustomBits &= ~0x400000;
                     if (h_Current3dData->h_CurrentCineActor->bMoveActorAtTheEnd != 0)
                     {
                         hSuperObj = CINE_GetChannelSupObject(h_Current3dData, h_Current3dData->h_CurrentCineActor->usChannel);
@@ -286,17 +288,11 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
                     PLA_fn_bSetNewState(hCharacter, h_Current3dData->h_CurrentCineActor->p_stStateAfterCine, 1, 0, 0, 0, 0.0f, 0);
                     if ((h_Current3dData->h_CurrentCineActor->bChangeComportEnd != 0) && (h_Current3dData->h_CurrentCineActor->p_stIntelEnd != NULL))
                     {
-                        if (((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stIntelligence->p_stCurrentComport != h_Current3dData->h_CurrentCineActor->p_stIntelEnd)
-                        {
-                            fn_ucChangeComportIntell(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stIntelligence, h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
-                        }
+                        CINE_fn_vChangeComport(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stIntelligence, h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
                     }
                     if ((h_Current3dData->h_CurrentCineActor->bChangeReflexEnd != 0) && (h_Current3dData->h_CurrentCineActor->p_stReflexBegin != NULL))
                     {
-                        if (((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stReflex->p_stCurrentComport != h_Current3dData->h_CurrentCineActor->p_stReflexEnd)
-                        {
-                            fn_ucChangeComportIntell(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stReflex, h_Current3dData->h_CurrentCineActor->p_stReflexEnd);
-                        }
+                        CINE_fn_vChangeComport(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stReflex, h_Current3dData->h_CurrentCineActor->p_stReflexEnd);
                     }
                 }
             }
@@ -412,62 +408,9 @@ void CINE_SendRequestsBeginSounds(CINE_tdstCineActor_* hElement)
     }
 }
 
-static inline unsigned char CINE_bCheckEndAllActors(CINE_tdstCine_* hCine)
-{
-    CINE_tdstCineActor_* hActor;
-
-    for (hActor = hCine->hActorList.hFirstElementDyn; hActor != NULL; hActor = hActor->hNextBrotherDyn)
-    {
-        CINE_CheckEndCineActor(hActor);
-        if (hActor->bPlayingAnim)
-        {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 static inline void HIE_fn_vValidateGlobalMatrix(HIE_tdstSuperObject_* _hSprObj)
 {
     _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;
-}
-
-#define LST2_M_DynamicInitElement(hElement) \
-{ \
-    (hElement)->hNextBrotherDyn = NULL; \
-    (hElement)->hPrevBrotherDyn = NULL; \
-    (hElement)->hFatherDyn = NULL; \
-}
-
-#define LST2_M_DynamicIsolate(hElement) \
-{ \
-    if ((hElement)->hNextBrotherDyn != NULL) \
-        (hElement)->hNextBrotherDyn->hPrevBrotherDyn = (hElement)->hPrevBrotherDyn; \
-    if ((hElement)->hPrevBrotherDyn != NULL) \
-        (hElement)->hPrevBrotherDyn->hNextBrotherDyn = (hElement)->hNextBrotherDyn; \
-    if ((hElement)->hFatherDyn != NULL) \
-    { \
-        (hElement)->hFatherDyn->lNumberOfElementsDyn--; \
-        if ((hElement)->hFatherDyn->hFirstElementDyn == (hElement)) \
-            (hElement)->hFatherDyn->hFirstElementDyn = (hElement)->hNextBrotherDyn; \
-        if ((hElement)->hFatherDyn->hLastElementDyn == (hElement)) \
-            (hElement)->hFatherDyn->hLastElementDyn = (hElement)->hPrevBrotherDyn; \
-    } \
-    LST2_M_DynamicInitElement(hElement); \
-}
-
-#define LST2_M_DynamicAddTail(hAnchor, hElement) \
-{ \
-    LST2_M_DynamicIsolate(hElement); \
-    (hElement)->hNextBrotherDyn = NULL; \
-    (hElement)->hPrevBrotherDyn = (hAnchor)->hLastElementDyn; \
-    (hElement)->hFatherDyn = (hAnchor); \
-    if ((hAnchor)->hFirstElementDyn == NULL) \
-        (hAnchor)->hFirstElementDyn = (hElement); \
-    else \
-        (hAnchor)->hLastElementDyn->hNextBrotherDyn = (hElement); \
-    (hAnchor)->hLastElementDyn = (hElement); \
-    (hAnchor)->lNumberOfElementsDyn++; \
 }
 
 void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
@@ -480,7 +423,7 @@ void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
     tdstDynam_* hDynam;
     HIE_tdstSuperObject_* hChild;
 
-    if (CINE_bCheckEndAllActors(hCine))
+    if (CINE_fn_bIsCinePlaying(hCine))
     {
         return;
     }
@@ -521,7 +464,7 @@ void fn_vLaunchEngineCinematics(CINE_tdstCine_* hCine)
 
         if (hElement->bIsASubAnim)
         {
-            hElement->hSubAnimInUse = (tdstSubAnimInUse_*)HMU_fn_p_vMalloc(0x28, 1);
+            hElement->hSubAnimInUse = (tdstSubAnimInUse_*)HMU_fn_p_vMalloc(sizeof(tdstSubAnimInUse_), 1);
             hElement->hSubAnimInUse->p_stTheSubAnim = &hElement->stSubAnim;
             hElement->hSubAnimInUse->ulCustombit = 0;
             hElement->hSubAnimInUse->xFrameNumber = 0;
@@ -594,7 +537,7 @@ void fn_vStopEngineCinematics(CINE_tdstCine_* hCine)
     tdstSubAnimInUse_* hSubAnimInUse;
     int bTest;
 
-    if (CINE_bCheckEndAllActors(hCine))
+    if (CINE_fn_bIsCinePlaying(hCine))
     {
         hElement = hCine->hActorList.hFirstElementDyn;
         while (hElement != NULL)
@@ -612,29 +555,7 @@ void fn_vStopEngineCinematics(CINE_tdstCine_* hCine)
                     {
                         if (hSubAnimInUse == hElement->hSubAnimInUse)
                         {
-                            if (hElement->hSubAnimInUse->hNextBrotherDyn != NULL)
-                            {
-                                hElement->hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hElement->hSubAnimInUse->hPrevBrotherDyn;
-                            }
-                            if (hElement->hSubAnimInUse->hPrevBrotherDyn != NULL)
-                            {
-                                hElement->hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hElement->hSubAnimInUse->hNextBrotherDyn;
-                            }
-                            if (hElement->hSubAnimInUse->hFatherDyn != NULL)
-                            {
-                                hElement->hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--;
-                                if (hElement->hSubAnimInUse->hFatherDyn->hFirstElementDyn == hElement->hSubAnimInUse)
-                                {
-                                    hElement->hSubAnimInUse->hFatherDyn->hFirstElementDyn = hElement->hSubAnimInUse->hNextBrotherDyn;
-                                }
-                                if (hElement->hSubAnimInUse->hFatherDyn->hLastElementDyn == hElement->hSubAnimInUse)
-                                {
-                                    hElement->hSubAnimInUse->hFatherDyn->hLastElementDyn = hElement->hSubAnimInUse->hPrevBrotherDyn;
-                                }
-                            }
-                            hElement->hSubAnimInUse->hNextBrotherDyn = NULL;
-                            hElement->hSubAnimInUse->hPrevBrotherDyn = NULL;
-                            hElement->hSubAnimInUse->hFatherDyn = NULL;
+                            LST2_M_DynamicIsolate(hElement->hSubAnimInUse);
                             fn_vDesInitAllSubEvents(p_stSuperObjCine, hElement->hSubAnimInUse);
                             HMU_fn_vFree((void**)&hElement->hSubAnimInUse, 1);
                         }
@@ -694,12 +615,7 @@ CINE_tdstCine_* CINE_fn_hGetCineAtIndex(int iPos)
     int iIndex;
     CINE_tdstCine_* hCine;
     hCine = g_stEngineStructure.stCineManager->hCineList.hFirstElementDyn;
-    iIndex = 0;
-    if (0 < iPos) {
-        do {
-            hCine = hCine->hNextBrotherDyn;
-            iIndex++;
-        } while (iIndex < iPos);
-    }
+    for (iIndex = 0; iIndex < iPos; iIndex++, hCine = hCine->hNextBrotherDyn)
+        ;
     return hCine;
 }

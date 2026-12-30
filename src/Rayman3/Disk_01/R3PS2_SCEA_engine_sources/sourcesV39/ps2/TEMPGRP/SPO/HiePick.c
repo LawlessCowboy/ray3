@@ -360,9 +360,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVer
         {
             if ((unsigned char)(_hSprObj->ulFlags & 4))
             {
-                stVertexALocal.xX = p_stVertexA->xX - p_stTranslation->xX;
-                stVertexALocal.xY = p_stVertexA->xY - p_stTranslation->xY;
-                stVertexALocal.xZ = p_stVertexA->xZ - p_stTranslation->xZ;
+                MTH3D_M_vSubVector(&stVertexALocal, p_stVertexA, p_stTranslation);
                 MTH3D_M_vCopyVector(&stVectAB, p_stVectAB);
             }
             else

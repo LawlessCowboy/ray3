@@ -7,6 +7,7 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/SECT.h"
+#include "r3/Flags.h"
 
 /* Recovered PS2 MTH scalar helpers used by the original vector macros. */
 #define MTH_DOT3_TO(_result, _ax, _ay, _az, _bx, _by, _bz) \
@@ -332,7 +333,7 @@ void MEC_fn_vReportCollision(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* 
                     {
                         if (MEC_fn_bMaterialHasType(p_stTmpObstacle->hCollidedMaterial, 1))
                         {
-                            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x8000000);
+                            M_vSetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x8000000, 1);
                         }
 
                         if (!bGround)
@@ -627,7 +628,7 @@ void MEC_fn_vEdgeAnalysis(DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMecO
     bNotGround = 0;
     lGround = 0;
     stVector1.xX = 0.0f; stVector1.xY = 0.0f; *(int*)&stVector1.xZ = 0;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~0x40);
+    M_vSetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x40, 0);
 
     if (p_stGround == NULL)
     {
@@ -733,7 +734,7 @@ void MEC_fn_vEdgeAnalysis(DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMecO
 
     if (stEdgeVector.xZ < 0.9848f && !((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x100) ? 1 : 0) && (bNotGround || g_NbTrameSinceLastCanFall < 10))
     {
-        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x40);
+        M_vSetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x40, 1);
         g_NbTrameSinceLastCanFall = 0;
         if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
         {
@@ -762,7 +763,7 @@ void MEC_fn_vCrashAnalysis(DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMec
     DNM_stMecObstacle* p_stGroundObstacle = NULL;
     DNM_stMecObstacle* p_stCeilObstacle = NULL;
 
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= 0xFFF7FFFF);
+    M_vSetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x80000, 0);
 
     for (lCounter = 0; lCounter < lObstacle; lCounter++)
     {
@@ -791,7 +792,7 @@ void MEC_fn_vCrashAnalysis(DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMec
 
     if (((p_stGroundObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stGroundObstacle))
         || ((p_stCeilObstacle->m_eType & 2) && MEC_fn_bCanCrashActor(p_stCeilObstacle)))
-        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x80000);
+        M_vSetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x80000, 1);
 }
 
 extern int g_lCallCounter;
@@ -815,7 +816,7 @@ inline void MEC_fn_vColBaseObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_t
     int lObstacle;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x10);
+    M_vSetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x10, 1);
     if (fn_ucCollSetGetCollComputeFrequencySO(hSupObj) > 1)
     {
         hInitialMatrix = &stInitialMatrix;
@@ -827,13 +828,13 @@ inline void MEC_fn_vColBaseObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_t
     else
         hInitialMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
 
-    if (MEC_fn_bCollision(&lObstacle, g_a_stObstacle, p_stDynamic, hSupObj, hInitialMatrix, hCurrentMatrix, (unsigned char)((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x400000) ? 1 : 0)))
+    if (MEC_fn_bCollision(&lObstacle, g_a_stObstacle, p_stDynamic, hSupObj, hInitialMatrix, hCurrentMatrix, M_bGetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x400000)))
     {
         MEC_fn_vEdgeAnalysis(p_stDynamic, lObstacle, g_a_stObstacle, NULL);
         MEC_fn_vCollideBaseMechanic(p_stDynamic, hSupObj, lObstacle, g_a_stObstacle, xDT);
     }
     else
-        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= 0xFFFEFFFF);
+        M_vSetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x10000, 0);
 }
 
 #define MEC_M_bColTypeOfGameMaterial(hGameMat, xTestMask) \

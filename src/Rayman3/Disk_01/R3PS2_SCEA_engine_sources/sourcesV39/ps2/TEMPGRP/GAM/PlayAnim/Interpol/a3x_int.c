@@ -78,13 +78,8 @@ float fn_xRModulus(float xValue, float xModulus)
     register float xTempo;
 
     xTempo = xModulus;
-    if (xModulus <= xValue)
-    {
-        do
-        {
-            xTempo = xTempo + xModulus;
-        } while (xTempo <= xValue);
-    }
+    while (xTempo <= xValue)
+        xTempo = xTempo + xModulus;
     return xValue - (xTempo - xModulus);
 }
 

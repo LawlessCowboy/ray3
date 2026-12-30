@@ -7,20 +7,23 @@
 
 extern "C" char* strncpy(char*, const char*, unsigned int);
 extern "C" void* usnd_malloc(unsigned int ui_Size);
+extern "C" void usnd_free(void* pv_Ptr);
 extern "C" int sprintf(char*, const char*, ...);
 extern "C" char* strcpy(char*, const char*);
 extern "C" char* FMN_SCE_AddBaseDirectory(char*);
 extern "C" int SND_fn_s32AddVolumeLineSound(void);
 extern "C" void __register_global_object(void*, void*);
 float int2dB(int s32_volume);
+unsigned char fn_bGetVolumeLineModifierString(int s32_VolId, char* pch_Buffer, int s32_Size);
 void fs_vUppercase(char* pc_String);
 
 typedef int sallocator;
 
-/* The usnd containers are a renamed Dinkumware red-black tree.  Only the
- * members this translation unit needs are declared here; the members that
- * are defined in the class body are inline, the others stay out of line so
- * that the calls to them keep the retail's jal/relocation shape. */
+inline void* operator new(size_t ui_Size, void* pv_Ptr) { return pv_Ptr; }
+
+/* The usnd containers (harmonx Pustl) are a renamed Dinkumware red-black
+ * tree.  Everything is defined in the class bodies, as in the library headers:
+ * MWCC's inline depth limit decides which members stay out of line. */
 namespace usnd {
 struct streebase {
     enum _Redbl {
@@ -35,9 +38,9 @@ struct streebase {
     };
     struct iterator_base {
         iterator_base(void) {}
-        iterator_base(sTreeLink* po_Link);
+        iterator_base(sTreeLink* po_Link) : _Ptr(po_Link) {}
         void _Inc(void);
-        bool operator==(const iterator_base& ro_It) const;
+        bool operator==(const iterator_base& ro_It) const { return _Ptr == ro_It._Ptr; }
         sTreeLink* _Ptr; /* +0x0 */
     };
     streebase(bool b_Multi) : _Multi(b_Multi) {}
@@ -48,15 +51,18 @@ struct streebase {
     unsigned int _Size; /* +0x8 */
 };
 
-template <class T> struct binary_function {
+template <class A, class R> struct unary_function {
 };
 
-template <class T> struct less : binary_function<T> {
-    bool operator()(const T& ro_Left, const T& ro_Right) const;
+template <class A, class B, class R> struct binary_function {
+};
+
+template <class T> struct less : binary_function<T, T, bool> {
+    bool operator()(const T& ro_Left, const T& ro_Right) const { return ro_Left < ro_Right; }
 };
 
 template <class T> struct sallocator {
-    void deallocate(void* pv_Ptr, unsigned int ui_Count);
+    void deallocate(void* pv_Ptr, unsigned int ui_Count) { usnd_free(pv_Ptr); }
 };
 
 template <class T1, class T2> struct spair {
@@ -66,6 +72,16 @@ template <class T1, class T2> struct spair {
     T2 second;
 };
 
+template <class T> inline void _Destroy(T* po_Object)
+{
+    po_Object->~T();
+}
+
+template <class T1, class T2> inline void _Construct(T1* po_Object, const T2& ro_Value)
+{
+    new (po_Object) T1(ro_Value);
+}
+
 template <class K, class V, class KFN, class CMP, class ALLOC>
 struct stree : streebase {
     struct sTreeNode : sTreeLink {
@@ -73,54 +89,110 @@ struct stree : streebase {
     };
     struct iterator : iterator_base {
         iterator(void) {}
-        iterator(sTreeLink* po_Link) : iterator_base(po_Link) {}
+        iterator(sTreeNode* po_Node) : iterator_base(po_Node) {}
         iterator(const iterator& ro_It) : iterator_base(ro_It._Ptr) {}
-        V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
+        V& operator*(void) const { return _Mynode()->m_oValue; }
         iterator& operator++(void) { _Inc(); return *this; }
-        bool operator!=(const iterator& ro_It) const { return !(_Ptr == ro_It._Ptr); }
-        sTreeNode* _Mynode(void) const;
+        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
+        bool operator!=(const iterator& ro_It) const { return !(*this == ro_It); }
+        sTreeNode* _Mynode(void) const { return (sTreeNode*)_Ptr; }
     };
     stree(const CMP& ro_Pred, bool b_Multi, const ALLOC& ro_Alloc) : streebase(b_Multi), allocator(ro_Alloc), key_compare(ro_Pred)
     {
         _Init();
     }
-    ~stree(void);
-
+    ~stree()
+    {
+        erase(begin(), end());
+        usnd_free(_HeadLink);
+        _HeadLink = 0;
+        _Size = 0;
+    }
+    iterator begin(void) { return iterator(_Lmost()); }
+    iterator end(void)
+    {
+        sTreeNode* poHead = _GetHead();
+        return iterator(poHead);
+    }
+    spair<iterator, bool> insert(const V& ro_Value);
+    iterator erase(iterator o_It)
+    {
+        sTreeNode* poNode = (sTreeNode*)base_erase((o_It++)._Ptr);
+        _Freenode(poNode);
+        return o_It;
+    }
+    iterator erase(iterator o_First, iterator o_Last)
+    {
+        if (_Size == 0 || o_First != begin() || o_Last != end())
+        {
+            while (o_First != o_Last)
+                erase(o_First++);
+            return o_First;
+        }
+        _Erase(_Root());
+        _Root() = (sTreeNode*)&_NilElmt;
+        _Size = 0;
+        _Lmost() = _GetHead();
+        _Rmost() = _GetHead();
+        return begin();
+    }
+    void clear(void) { erase(begin(), end()); }
+    iterator lower_bound(const K& ro_Key) { return iterator(_Lbound(ro_Key)); }
+    iterator find(const K& ro_Key)
+    {
+        iterator oIt = lower_bound(ro_Key);
+        return (oIt == end() || key_compare(ro_Key, _Key(oIt._Mynode()))) ? end() : oIt;
+    }
     void _Init(void)
     {
         _HeadLink = _Buynode(&_NilElmt, _Red);
         _Size = 0;
-        _GetHead()->m_poLeft = _HeadLink;
-        _GetHead()->m_poRight = _HeadLink;
+        _Lmost() = _GetHead();
+        _Rmost() = _GetHead();
     }
-    sTreeLink* _GetHead(void) const;
-    sTreeLink* _Buynode(sTreeLink* po_Parent, _Redbl e_Color)
+    static const K& _Key(sTreeNode* po_Node) { return KFN()(po_Node->m_oValue); }
+    sTreeNode* _GetHead(void) const { return (sTreeNode*)_HeadLink; }
+    sTreeNode*& _Root(void) { return (sTreeNode*&)_GetHead()->m_poParent; }
+    sTreeNode*& _Lmost(void) { return (sTreeNode*&)_GetHead()->m_poLeft; }
+    sTreeNode*& _Rmost(void) { return (sTreeNode*&)_GetHead()->m_poRight; }
+    sTreeNode* _Lbound(const K& ro_Key) const
+    {
+        sTreeNode* poX = (sTreeNode*)_HeadLink->m_poParent;
+        sTreeNode* poY = (sTreeNode*)_HeadLink;
+
+        while (poX != (sTreeNode*)&_NilElmt)
+        {
+            if (key_compare(_Key(poX), ro_Key))
+                poX = (sTreeNode*)poX->m_poRight;
+            else
+            {
+                poY = poX;
+                poX = (sTreeNode*)poX->m_poLeft;
+            }
+        }
+        return poY;
+    }
+    sTreeNode* _Buynode(sTreeLink* po_Parent, _Redbl e_Color)
     {
         sTreeNode* poNode = (sTreeNode*)usnd_malloc(sizeof(sTreeNode));
         poNode->m_poParent = po_Parent;
         poNode->m_eColor = e_Color;
         return poNode;
     }
-    sTreeLink*& _Lmost(void)
+    void _Freenode(sTreeNode* po_Node)
     {
-        return _GetHead()->m_poLeft;
+        _Destroy(&po_Node->m_oValue);
+        allocator.deallocate(po_Node, 1);
     }
-    iterator begin(void) { return iterator(_Lmost()); }
-    iterator end(void) { return iterator(_HeadLink); }
-    iterator lower_bound(const K& ro_Key);
-    static const K& _Key(sTreeNode* po_Node);
-    iterator find(const K& ro_Key)
+    void _Erase(sTreeNode* po_Node)
     {
-        iterator oIt = lower_bound(ro_Key);
-        return (oIt == end() || key_compare(ro_Key, _Key(oIt._Mynode()))) ? end() : oIt;
-    }
-    void erase(iterator o_It)
-    {
-        sTreeNode* poNode;
-        iterator oNode = o_It;
-        ++o_It;
-        poNode = (sTreeNode*)base_erase(oNode._Ptr);
-        allocator.deallocate(poNode, 1);
+        for (sTreeNode* poNode = po_Node; po_Node != (sTreeNode*)&_NilElmt; poNode = po_Node)
+        {
+            _Erase((sTreeNode*)po_Node->m_poRight);
+            po_Node = (sTreeNode*)po_Node->m_poLeft;
+            _Destroy(&poNode->m_oValue);
+            allocator.deallocate(poNode, 1);
+        }
     }
     ALLOC allocator; /* +0xc */
     CMP key_compare; /* +0xd */
@@ -128,17 +200,92 @@ struct stree : streebase {
 
 template <class K, class T, class CMP, class ALLOC>
 struct smap {
-    struct _Kfn {
+    typedef spair<const K, T> value_type;
+    struct _Kfn : unary_function<value_type, K> {
+        const K& operator()(const value_type& ro_Value) const { return ro_Value.first; }
     };
-    typedef stree<K, spair<const K, T>, _Kfn, CMP, ALLOC> _Imp;
+    typedef stree<K, value_type, _Kfn, CMP, ALLOC> _Imp;
     typedef typename _Imp::iterator iterator;
     smap(const CMP& ro_Pred = CMP(), const ALLOC& ro_Alloc = ALLOC()) : _Tr(ro_Pred, false, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
+    spair<iterator, bool> insert(const value_type& ro_Value) { return _Tr.insert(ro_Value); }
+    iterator erase(iterator o_It) { return _Tr.erase(o_It); }
+    void clear(void) { _Tr.clear(); }
     iterator find(const K& ro_Key) { return _Tr.find(ro_Key); }
-    iterator lower_bound(const K& ro_Key) { return _Tr.lower_bound(ro_Key); }
-    void erase(iterator o_It) { _Tr.erase(o_It); }
     _Imp _Tr; /* +0x0 */
+};
+
+template <class T, class ALLOC> struct slist {
+    struct _Node {
+        _Node* _pNext; /* +0x0 */
+        _Node* _pPrev; /* +0x4 */
+        T _Value; /* +0x8 */
+    };
+    struct const_iterator {
+        const_iterator(void) {}
+        const_iterator(_Node* po_Node) : _Ptr(po_Node) {}
+        const T& operator*(void) const { return _Ptr->_Value; }
+        bool operator==(const const_iterator& ro_It) const { return _Ptr == ro_It._Ptr; }
+        bool operator!=(const const_iterator& ro_It) const { return !(*this == ro_It); }
+        _Node* _Mynode(void) const { return _Ptr; }
+        _Node* _Ptr; /* +0x0 */
+    };
+    struct iterator : const_iterator {
+        iterator(void) {}
+        iterator(_Node* po_Node) : const_iterator(po_Node) {}
+        T& operator*(void) const { return _Ptr->_Value; }
+        iterator& operator++(void) { _Ptr = _Ptr->_pNext; return *this; }
+        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
+    };
+    slist(const ALLOC& ro_Alloc = ALLOC()) : m_oAllocator(ro_Alloc), _Head(_Buynode()), _Size(0) {}
+    ~slist()
+    {
+        erase(begin(), end());
+        usnd_free(_Head);
+        _Head = 0;
+        _Size = 0;
+    }
+    iterator begin(void) { return iterator(_Head->_pNext); }
+    iterator end(void) { return iterator(_Head); }
+    unsigned int size(void) const { return _Size; }
+    bool empty(void) const { return _Size == 0; }
+    void push_back(const T& ro_Value) { _Insert(end(), ro_Value); }
+    iterator erase(iterator o_It)
+    {
+        _Node* poNode = (o_It++)._Mynode();
+        poNode->_pPrev->_pNext = poNode->_pNext;
+        poNode->_pNext->_pPrev = poNode->_pPrev;
+        _Freenode(poNode);
+        --_Size;
+        return o_It;
+    }
+    iterator erase(iterator o_First, iterator o_Last)
+    {
+        while (o_First != o_Last)
+            erase(o_First++);
+        return o_First;
+    }
+    void _Insert(iterator o_It, const T& ro_Value)
+    {
+        _Node* poNode = o_It._Mynode();
+        poNode->_pPrev = _Buynode(poNode, poNode->_pPrev);
+        poNode = poNode->_pPrev;
+        poNode->_pPrev->_pNext = poNode;
+        _Construct(&poNode->_Value, ro_Value);
+        ++_Size;
+    }
+    _Node* _Buynode(_Node* po_Next = 0, _Node* po_Prev = 0)
+    {
+        _Node* poNode = (_Node*)usnd_malloc(sizeof(_Node));
+        poNode->_pPrev = po_Prev ? po_Prev : poNode;
+        poNode->_pNext = po_Next ? po_Next : poNode;
+        return poNode;
+    }
+    void _Freenode(_Node* po_Node) { m_oAllocator.deallocate(po_Node, 1); }
+    ALLOC m_oAllocator; /* +0x0 */
+    _Node* _Head; /* +0x4 */
+    unsigned int _Size; /* +0x8 */
 };
 
 /* The resource types the retail object names in the usnd namespace. */
@@ -167,6 +314,7 @@ struct CPS2IdObjInfo {
 template <class T, int N> struct CIndexAllocator {
     CIndexAllocator(void);
     ~CIndexAllocator(void);
+    void deallocate(void* pv_Ptr, unsigned int ui_Count);
     void* m_poAllocBlocks; /* +0x0 */
     char m_cRootNodeBuffer[40]; /* +0x4 */
     unsigned int m_uiNbAllocs; /* +0x2c */
@@ -180,6 +328,13 @@ struct CPS2IdObjLoader {
     CIdObj* f_poLoadIdObj(CUUID const& ro_Id);
     void f_vClearIndex(void);
     void fv_FlushCache(void);
+};
+
+template <class T> struct TTypedVar;
+
+struct CGlobalVarAccess {
+    static CGlobalVarAccess& fs_roGetInst(void);
+    virtual TTypedVar<float>* fv_poGetVar(char* pch_Name);
 };
 
 struct CClassFactory {
@@ -258,6 +413,12 @@ struct _tdstAllRetObjectSound {
     int (*pfnMicroLink)(int, int, int); /* +0x30 */
     int (*pfnRollOff)(int, int, _RollOffParam*); /* +0x34 */
     int (*pfnInfo)(int, int, char*, int); /* +0x38 */
+    /* Inline helper: retail has the whole test on one source line (281). */
+    int mfn_bIsValid(void) const
+    {
+        return X && Y && Z && VX && VY && VZ && REVERB && ExtraCoef && Switch && MicroLink
+            && pfnPosition && pfnVelocity && pfnMicroLink && pfnRollOff && pfnInfo;
+    }
 };
 
 struct CUUID {
@@ -387,6 +548,30 @@ struct CLinkTypeActorCont : usnd::smap<int, CLinkTypeActor*, usnd::less<int>, us
     CLinkTypeActor* mfn_poGetActorTypeFromId(int s32_TypeId);
     int mfn_s32AddActorType(int s32_VolId, const _tdstAllRetObjectSound* pst_IActor);
     unsigned char mfn_bInitActorResData(void);
+    unsigned char mfn_bExecuteActorType(int s32_CmdId, int s32_TypeId);
+    typedef usnd::slist<int, usnd::sallocator<int> > CTypeIdList;
+    CLinkTypeActorCont(void) : m_poStandardActorResData(NULL), m_poMusicActorResData(NULL), m_poMusicProgramResData(NULL) {}
+    void mfn_vSynchroActorInstance(void);
+    static CLinkTypeActorCont& mfn_roGetInstance(void);
+    void operator delete(void* pv_Ptr) { usnd_free(pv_Ptr); }
+    /* Inline helper: retail has the whole loop on one source line (324). */
+    bool mfn_bExecuteActorTypeList(int s32_CmdId, CTypeIdList& ro_List)
+    {
+        CTypeIdList::iterator it;
+        bool b_Answer = false;
+
+        if (ro_List.size())
+        {
+            b_Answer = true;
+            for (it = ro_List.begin(); it != ro_List.end(); ++it)
+            {
+                b_Answer = mfn_bExecuteActorType(s32_CmdId, *it) && b_Answer;
+                if (*it == -2)
+                    break;
+            }
+        }
+        return b_Answer;
+    }
 };
 
 struct C3DDirection {
@@ -487,11 +672,16 @@ struct CAllocBlock {
 };
 
 struct CLinkTypeActor {
+    CLinkTypeActor(usnd::TTypedVar<float>& ro_VolumeModifier, int s32_TypeId, int s32_LineId, const _tdstAllRetObjectSound* pst_IActor);
+    void* operator new(size_t ui_Size) { return usnd_malloc(ui_Size); }
+    unsigned char mfn_bExecuteActorInTypeActorInstance(int s32_CmdId, int s32_ObjectId);
+    void mfn_vSynchronizeActorInTypeActorInstance(void);
     CLinkActor m_oActors; /* +0x0 */
     TTypedVar* mroVolumeModifier; /* +0x7c */
     int ms32TypeId; /* +0x80 */
     int ms32LineId; /* +0x84 */
     _tdstAllRetObjectSound mstIActor; /* +0x88 */
+    virtual ~CLinkTypeActor(); /* vtable pointer at +0xc4 (retail __vt__14CLinkTypeActor) */
 };
 
 struct CProgramContext {
@@ -576,21 +766,6 @@ CRolloffParam CLinkTypeActorCont::moRolloff(10.0f, 100.0f, -100.0f);
 int fn_s32GhostObjectCoordinate(int Object)
 {
     return 0;
-}
-
-/* The retail object of this unit holds an out-of-line copy of the
- * usnd::stree::_BuyNode template member for the CSoundSemaphoreInfo
- * container (the container itself is owned by sndcsoundsemaphore.cpp).
- * Naming the instantiation here is what makes MWCC emit that copy. */
-static void mfn_vNameCSoundSemaphoreInfoContainer(void)
-{
-    usnd::smap<int, CSoundSemaphoreInfo*, usnd::less<int>, usnd::sallocator<CSoundSemaphoreInfo*> > o_Container;
-}
-
-
-sTreeNode* ms_czNil__Q24usnd7sstring(sTreeLink* _pParent, _Redbl _eColor)
-{
-    sTreeNode* _pNode;
 }
 
 /* The functions below are in their original source-line order (retail
@@ -734,6 +909,67 @@ CLinkTypeActor* CLinkTypeActorCont::mfn_poGetActorTypeFromId(int s32_TypeId)
     return po_Answer;
 }
 
+int CLinkTypeActorCont::mfn_s32AddActorType(int s32_VolId, const _tdstAllRetObjectSound* pst_IActor)
+{
+    static int s32_TypeId = 0;
+    const _tdstAllRetObjectSound* pst_ITmp;
+    int s32_Answer;
+    usnd::TTypedVar<float>* po_VolumeVar;
+    char ch_Buffer[256];
+
+    s32_Answer = -1;
+    pst_ITmp = &gst_IGhostActor;
+    if (pst_IActor && pst_IActor->mfn_bIsValid())
+        pst_ITmp = pst_IActor;
+
+    fn_bGetVolumeLineModifierString(s32_VolId, ch_Buffer, sizeof(ch_Buffer));
+    po_VolumeVar = usnd::CGlobalVarAccess::fs_roGetInst().fv_poGetVar(ch_Buffer);
+    if (po_VolumeVar)
+    {
+        CLinkTypeActor* po_Type = new CLinkTypeActor(*po_VolumeVar, s32_TypeId, s32_VolId, pst_ITmp);
+        if (po_Type)
+        {
+            value_type oPair(s32_TypeId, po_Type);
+            insert(oPair);
+            s32_Answer = s32_TypeId;
+        }
+        s32_TypeId++;
+    }
+    return s32_Answer;
+}
+
+unsigned char CLinkTypeActorCont::mfn_bExecuteActorType(int s32_CmdId, int s32_TypeId)
+{
+    unsigned char b_Answer = 0;
+
+    if (s32_TypeId != -2)
+    {
+        iterator it = find(s32_TypeId);
+        if (it != end())
+        {
+            b_Answer = (*it).second->mfn_bExecuteActorInTypeActorInstance(s32_CmdId, -2);
+        }
+    }
+    else
+    {
+        CTypeIdList o_TypeIdList;
+        iterator it;
+
+        for (it = begin(); it != end(); ++it)
+            o_TypeIdList.push_back((*it).first);
+        b_Answer = mfn_bExecuteActorTypeList(s32_CmdId, o_TypeIdList);
+    }
+    return b_Answer;
+}
+
+void CLinkTypeActorCont::mfn_vSynchroActorInstance(void)
+{
+    iterator it;
+
+    for (it = begin(); it != end(); ++it)
+        (*it).second->mfn_vSynchronizeActorInTypeActorInstance();
+}
+
 void CLinkTypeActorCont::mfn_vSetDefaultRolloff(const _RollOffParam* pst_RollOff)
 {
     moACPRolloff.rDistSatur = pst_RollOff->rDistSatur;
@@ -743,4 +979,11 @@ void CLinkTypeActorCont::mfn_vSetDefaultRolloff(const _RollOffParam* pst_RollOff
     moRolloff.m_fSaturationDistance = (float)pst_RollOff->rDistSatur / 65536.0f;
     moRolloff.m_fStabilisationDistance = (float)pst_RollOff->rDistBackGround / 65536.0f;
     moRolloff.m_fStabilisationVolume = int2dB(moACPRolloff.ucBackgroundVol);
+}
+
+CLinkTypeActorCont& CLinkTypeActorCont::mfn_roGetInstance(void)
+{
+    static CLinkTypeActorCont o_LinkTypeActorCont;
+
+    return o_LinkTypeActorCont;
 }

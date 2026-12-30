@@ -6,6 +6,7 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/LST2.h"
+#include "r3/Flags.h"
 
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -833,7 +834,7 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
         }
     }
 
-    if ((unsigned char)(_hHandleOfCharacter->ulFlags & 0x20) || !(unsigned char)((_hHandleOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0))
+    if ((unsigned char)(_hHandleOfCharacter->ulFlags & 0x20) || !M_bGetFlag(_hHandleOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
         return;
 
     if ((fn_ulStandardGameGetCustomBitsSO(_hHandleOfCharacter) & 0x200000) && (GEO_xGetZFarTransparencyLevel() == 0.0f))
@@ -882,7 +883,7 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
         hHandleOfFather = _hHandleOfCharacter->hFatherDyn;
         if (hHandleOfFather->ulTypeOfLinkedObject & 2)
         {
-            if ((fn_ulStandardGameGetCustomBitsSO(hHandleOfFather) & 0x200) && (unsigned char)((hHandleOfFather->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0))
+            if ((fn_ulStandardGameGetCustomBitsSO(hHandleOfFather) & 0x200) && M_bGetFlag(hHandleOfFather->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
             {
                 if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hHandleOfFather, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
                 {
@@ -897,7 +898,7 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
                 HIE_tdstSuperObject_* hCurrentPerso = hCharacterList->hPointerOfCharacter;
                 if (hCurrentPerso != _hHandleOfCharacter)
                 {
-                    if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200) && (unsigned char)((hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0))
+                    if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200) && M_bGetFlag(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
                     {
                         if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
                         {
@@ -930,7 +931,7 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
                     for (hCharacterList = hSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacterList != NULL; hCharacterList = hCharacterList->hNextBrotherDyn)
                     {
                         HIE_tdstSuperObject_* hCurrentPerso = hCharacterList->hPointerOfCharacter;
-                        if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200) && (unsigned char)((hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0))
+                        if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200) && M_bGetFlag(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
                         {
                             if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
                             {

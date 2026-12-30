@@ -9,6 +9,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/HIE.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -850,9 +851,7 @@ int fn_bGetVectorFromPhonem(MTH3D_tdstVector_* p_stVector, char cPhonem, tdstFam
         }
     }
 
-    p_stVector->xX = 1.0f;
-    p_stVector->xY = 1.0f;
-    p_stVector->xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(p_stVector, 1.0f, 1.0f, 1.0f);
 
     if (cPhonem == 0x32)
     {

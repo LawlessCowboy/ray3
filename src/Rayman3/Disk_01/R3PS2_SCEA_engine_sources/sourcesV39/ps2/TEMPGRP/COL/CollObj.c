@@ -5,6 +5,7 @@
 #include "r3/ENG.h"
 #include "r3/GMT.h"
 #include "r3/MAT.h"
+#include "r3/MTH3DVec.h"
 
 /* Recovered PS2 MTH scalar helpers: sqrt.s and the R5900 accumulator ops
    have no C form under the baseline. */
@@ -79,7 +80,6 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject_* hObject, short xParal
 void COL_vCreateObjectListOfParallelBox(COL_tdstCollideObject_* hObject, short xNumberOfParallelBoxes);
 void COL_fn_vUpdateMinMaxBoxWithPoint(MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, MTH3D_tdstVector_* p_stPoint);
 
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
 void COL_fn_vUpdateMinMaxBoxWithPoint(MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint, MTH3D_tdstVector_* p_stPoint)
 {
@@ -121,8 +121,8 @@ void COL_vCreateObjectListOfParallelBox(COL_tdstCollideObject_* hObject, short x
             hObject->d_stListOfParallelBoxes = (COL_tdstParallelBox_*)HMU_fn_p_vMalloc(hObject->xNbParallelBoxes * sizeof(COL_tdstParallelBox_), 0);
             for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++)
             {
-                hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xX = 3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xY = 3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xZ = 3.402822e38f;
-                hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xX = -3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xY = -3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xZ = -3.402822e38f;
+                MTH3D_M_vSetVectorElements(&hObject->d_stListOfParallelBoxes[xIndex].stMinPoint, 3.402822e38f, 3.402822e38f, 3.402822e38f);
+                MTH3D_M_vSetVectorElements(&hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint, -3.402822e38f, -3.402822e38f, -3.402822e38f);
             }
         }
     }
@@ -156,12 +156,8 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject_* hObject, short xParal
                 p_stETIT = ((COL_tdstElementIndexedTriangles_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stETIT->xNbFaces)
                 {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stETIT->xNbFaces; xIndexInElement++)
@@ -176,12 +172,8 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject_* hObject, short xParal
                 p_stES = ((COL_tdstElementSpheres_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stES->xNbSpheres)
                 {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stES->xNbSpheres; xIndexInElement++)
@@ -194,12 +186,8 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject_* hObject, short xParal
                 p_stEAB = ((COL_tdstElementAlignedBoxes_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEAB->xNbAlignedBoxes)
                 {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEAB->xNbAlignedBoxes; xIndexInElement++)
@@ -250,7 +238,7 @@ void COL_vCreateCollideObject(COL_tdstCollideObject_** p_hObject, short xNbPoint
     COL_tdstCollideObject_* p_stObj;
 
     hObject = (COL_tdstCollideObject_*)HMU_fn_p_vMalloc(sizeof(COL_tdstCollideObject_), 0); hObject->xNbElements = xNbElements; hObject->xNbPoints = xNbPoints; hObject->d_xListOfElementsTypes = (int)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 0); hObject->d_stListOfElements = (int)HMU_fn_p_vMalloc(xNbElements * 4, 0); hObject->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 0); *p_hObject = hObject;
-    p_stObj = *p_hObject; xNb = p_stObj->xNbElements; for (i = 0; i < xNb; i++) { ((short*)p_stObj->d_xListOfElementsTypes)[i] = 0; } p_stObj->p_stOctree = NULL; p_stObj->xNbParallelBoxes = 0; p_stObj->d_stListOfParallelBoxes = NULL; p_stObj->xBoudingSphereRadius = 0.0f; p_stObj->xBoudingSphereCenter.xX = 0.0f; p_stObj->xBoudingSphereCenter.xY = 0.0f; p_stObj->xBoudingSphereCenter.xZ = 0.0f;
+    p_stObj = *p_hObject; xNb = p_stObj->xNbElements; for (i = 0; i < xNb; i++) { ((short*)p_stObj->d_xListOfElementsTypes)[i] = 0; } p_stObj->p_stOctree = NULL; p_stObj->xNbParallelBoxes = 0; p_stObj->d_stListOfParallelBoxes = NULL; p_stObj->xBoudingSphereRadius = 0.0f; MTH3D_M_vNullVector(&p_stObj->xBoudingSphereCenter);
 }
 
 short COL_xGetCollideObjectNumberOfPoints(COL_tdstCollideObject_* hObject)
@@ -283,7 +271,7 @@ void COL_vGetNormalOfGeometricObjectElement(COL_tdstCollideObject_* hObject, sho
 {
     COL_tdstElementIndexedTriangles_* param0;
 
-    p_stNormal->xX = 0.0f; p_stNormal->xY = 0.0f; p_stNormal->xZ = 0.0f;
+    MTH3D_M_vNullVector(p_stNormal);
 
     switch (*(short*)(hObject->d_xListOfElementsTypes + xElementIndex * 2)) {
         case 1:
@@ -309,9 +297,7 @@ void COL_fn_vGetInfoFromGeometricSphere(MTH3D_tdstVector_* _p_stSphereCenter, fl
     MTH3D_tdstVector_* p_stCenter;
     p_stOneSphere = (*(COL_tdstElementSpheres_***)&_hBoundingVolume->d_stListOfElements)[0]->d_stListOfSpheres;
     p_stCenter = &_hBoundingVolume->d_stListOfPoints[p_stOneSphere->xCenterPoint];
-    ((int*)_p_stSphereCenter)[0] = ((int*)p_stCenter)[0];
-    ((int*)_p_stSphereCenter)[1] = ((int*)p_stCenter)[1];
-    ((int*)_p_stSphereCenter)[2] = ((int*)p_stCenter)[2];
+    MTH3D_M_vCopyVector(_p_stSphereCenter, p_stCenter);
     *_p_xSphereRadius = p_stOneSphere->xRadius;
 }
 
@@ -326,7 +312,7 @@ void COL_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(MTH3D_tdstVector_* _p_s
     MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
     if (xNorm <= _xFirstSphereRadius)
     {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stFirstSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stFirstSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stFirstSphereCenter->xZ;
+        MTH3D_M_vCopyVector(_p_stReturnedSphereCenter, _p_stFirstSphereCenter);
 
         *_p_xReturnedSphereRadius = _xFirstSphereRadius;
     }
@@ -349,13 +335,13 @@ void COL_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedS
     MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
     if (xNorm + _xFirstSphereRadius <= _xSecondSphereRadius)
     {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stSecondSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stSecondSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stSecondSphereCenter->xZ;
+        MTH3D_M_vCopyVector(_p_stReturnedSphereCenter, _p_stSecondSphereCenter);
 
         *_p_xReturnedSphereRadius = _xSecondSphereRadius;
     }
     else if (xNorm + _xSecondSphereRadius < _xFirstSphereRadius)
     {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stFirstSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stFirstSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stFirstSphereCenter->xZ;
+        MTH3D_M_vCopyVector(_p_stReturnedSphereCenter, _p_stFirstSphereCenter);
 
         *_p_xReturnedSphereRadius = _xFirstSphereRadius;
     }

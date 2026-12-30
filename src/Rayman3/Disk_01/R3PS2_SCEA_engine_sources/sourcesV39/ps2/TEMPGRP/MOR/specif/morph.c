@@ -740,6 +740,15 @@ short MOR_fn_xMorphing2(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartI
 short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType);
 short MOR_fn_xStopMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex);
 
+inline void MOR_fn_vFreeMorphTask(MOR_stMorphStruct_* mp)
+{
+    if (mp->bInUse)
+    {
+        memset(mp, 0, sizeof(MOR_stMorphStruct_));
+        mp->bInUse = 0;
+    }
+}
+
 inline unsigned char MOR_fn_bReplaceMorphedObjectInHierarchy(HIE_tdstSuperObject_* hSuperObject, PO_tdstPhysicalObject_* p_stPhysicalObjectToRemove, PO_tdstPhysicalObject_* p_stPhysicalObjectToPut)
 {
     HIE_tdstSuperObject_* hChild;
@@ -1278,11 +1287,7 @@ void GEO_fn_vMorphAddInMainLoop(void)
                 fn_vRemoveChannelFromMorphList(((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, mp->xChannelIndex);
                 GAM_fn_vPopAllocMode();
                 MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
-                if (mp->bInUse)
-                {
-                    memset(mp, 0, sizeof(MOR_stMorphStruct_));
-                    mp->bInUse = 0;
-                }
+                MOR_fn_vFreeMorphTask(mp);
             }
             else
             {
@@ -1312,20 +1317,26 @@ void GEO_fn_vMorphAddInMainLoop(void)
     }
 }
 
-void fn_vLastDeinitMorphTaskList(void) { short i; int lOffset = 0; MOR_stMorphStruct_* mp; HIE_tdstSuperObject_* hSuperObject; HIE_tdstSuperObject_* pFix;
+void fn_vLastDeinitMorphTaskList(void)
+{
+    short i;
+    MOR_stMorphStruct_* mp;
+    HIE_tdstSuperObject_* hSuperObject;
 
-    for (i = 0; i < 50; i++, lOffset += sizeof(MOR_stMorphStruct_)) {
-
-        mp = (MOR_stMorphStruct_ *)((char *)g_MorphTasksList + lOffset); if (mp->bInUse) {
-
-            hSuperObject = mp->hActorSuperObject; if (hSuperObject->ulTypeOfLinkedObject != 2) { pFix = NULL; } else { pFix = hSuperObject->hLinkedObject.p_stSuperObject; } if (fn_bIsInFix(pFix)) { continue; }
-
-            if (mp->bInUse) { memset(mp, 0, sizeof(MOR_stMorphStruct_));
-
-                mp->bInUse = 0; }
-        } else {
-
-            if (mp->pMorphedPhysicalObject) { MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject); }
+    for (i = 0; i < 50; i++)
+    {
+        mp = &g_MorphTasksList[i];
+        if (mp->bInUse)
+        {
+            hSuperObject = mp->hActorSuperObject;
+            if (fn_bIsInFix((hSuperObject->ulTypeOfLinkedObject != 2) ? NULL : hSuperObject->hLinkedObject.p_stSuperObject))
+                continue;
+            MOR_fn_vFreeMorphTask(mp);
+        }
+        else
+        {
+            if (mp->pMorphedPhysicalObject)
+                MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
             memset(mp, 0, sizeof(MOR_stMorphStruct_));
         }
     }
@@ -1403,11 +1414,7 @@ void MOR_fn_vRemoveAllMorphedObjects(void)
             }
             GAM_fn_vPopAllocMode();
             MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
-            if (mp->bInUse)
-            {
-                memset(mp, 0, sizeof(MOR_stMorphStruct_));
-                mp->bInUse = 0;
-            }
+            MOR_fn_vFreeMorphTask(mp);
         }
     }
 

@@ -22,19 +22,18 @@ located by `tools/target_map.py` and recorded in their own manifests.
 
 | | Korea (`SLKA-250.78`) | USA (`SLUS_206.01`) | Europe (`SLES_512.22`) |
 | --- | --- | --- | --- |
-| Game functions | **4,134 / 4,134** | **4,137 / 4,137** | **4,138 / 4,138** |
-| Game code bytes | 1,507,864 (100%) | 1,513,276 (100%) | 1,514,228 (100%) |
+| Game functions | **4,141 / 4,141** | **4,144 / 4,144** | **4,145 / 4,145** |
+| Game code bytes | 1,512,412 (100%) | 1,517,824 (100%) | 1,518,776 (100%) |
 | Library functions | 1,200 / 1,200 | 1,200 / 1,200 | 1,200 / 1,200 |
-| **All functions** | **5,334 / 5,334** | **5,337 / 5,337** | **5,338 / 5,338** |
-| **All code bytes** | **1,806,412 (100%)** | **1,811,824 (100%)** | **1,812,776 (100%)** |
+| **All functions** | **5,341 / 5,341** | **5,344 / 5,344** | **5,345 / 5,345** |
+| **All code bytes** | **1,810,960 (100%)** | **1,816,372 (100%)** | **1,817,324 (100%)** |
 | Translation units fully matched | 343 / 343 | 343 / 343 | 343 / 343 |
-| Data bytes | 137,932 / 137,939 (99.99%) | 138,107 / 138,114 (99.99%) | 138,145 / 138,152 (99.99%) |
-| Data objects | 1,622 / 1,623 | 1,627 / 1,628 | 1,626 / 1,627 |
+| Data bytes | 137,939 / 137,939 (100%) | 138,114 / 138,114 (100%) | 138,152 / 138,152 (100%) |
+| Data objects | 1,623 / 1,623 | 1,628 / 1,628 | 1,627 / 1,627 |
 | Manifest | `config/matches.json` | `config/matches-usa.json` | `config/matches-eu.json` |
 
-Every in-scope function byte-matches on all three releases, and so does all
-in-scope initialised data except one unreferenced 7-byte string (`"ReInit"`) in
-each. Uninitialised data (BSS) is not checked.
+Every in-scope function and all in-scope initialised data byte-match on all
+three releases. Uninitialised data (BSS) is not checked.
 
 "Matching" here is per function and per data object. The project does not yet
 link a byte-identical ELF, and part of the code still depends on patched
@@ -50,7 +49,7 @@ builds of the compiler (see the compiler notes below).
   library header functions.
 - USA and European totals differ from Korea's because of code that only those
   releases have (listed in `config/targets/<target>-extra.tsv`).
-- Out of scope and excluded from these totals: 177 library header functions
+- Out of scope and excluded from these totals: 170 library header functions
   (Pustl STL, `CIdObjPtr`, MTH/PS2GL support headers) and 2,321 third-party
   library functions built without debug info (Sony SDK, C/C++ runtime, most
   of the harmonx `usnd` sound middleware, memory-card library). Library code

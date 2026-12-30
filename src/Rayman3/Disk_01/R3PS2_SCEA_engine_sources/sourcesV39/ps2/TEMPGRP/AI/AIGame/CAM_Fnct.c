@@ -16,6 +16,7 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -547,7 +548,7 @@ tdstNodeInterpret_* CAM_fn_p_stComputeCurrentTarget(HIE_tdstSuperObject_* p_Supe
     if (!p_stParsingDatas)
         return p_stTree;
 
-    *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&p_stParsingDatas->stVector.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&p_stParsingDatas->stVector.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&p_stParsingDatas->stVector.xZ;
+    MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &p_stParsingDatas->stVector);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
@@ -563,7 +564,7 @@ tdstNodeInterpret_* CAM_fn_p_stGetBestPos(HIE_tdstSuperObject_* p_SuperObjPerso,
     hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     if (!hCineinfo->bCanDoBestPos)
     {
-        ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3)[0]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3)[1]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3)[2];
+        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &hCamera->hGlobalMatrix->stTransformMatrix.stCol_3);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
     }
@@ -581,15 +582,15 @@ tdstNodeInterpret_* CAM_fn_p_stGetBestPos(HIE_tdstSuperObject_* p_SuperObjPerso,
     CAM_fn_vForceFailureVisibility(&stStruct);
     if (stStruct.hCineinfo->eState == 2)
     {
-        ((unsigned int*)&stVec)[0] = ((unsigned int*)&stStruct.hCineinfo->stLastFailedWanted)[0]; ((unsigned int*)&stVec)[1] = ((unsigned int*)&stStruct.hCineinfo->stLastFailedWanted)[1]; ((unsigned int*)&stVec)[2] = ((unsigned int*)&stStruct.hCineinfo->stLastFailedWanted)[2];
+        MTH3D_M_vCopyVector(&stVec, &stStruct.hCineinfo->stLastFailedWanted);
         hCineinfo->bCanDoBestPos = 0;
     }
     else
     {
-        stVec.xX = 0.0f; stVec.xY = 0.0f; stVec.xZ = 0.0f;
+        MTH3D_M_vNullVector(&stVec);
     }
     stStruct.hCineinfo->eState = 0;
-    ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)&stVec)[0]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)&stVec)[1]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)&stVec)[2];
+    MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVec);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
@@ -658,9 +659,7 @@ tdstNodeInterpret_* CAM_fn_p_GetViewportCoordinates(HIE_tdstSuperObject_* p_Supe
     hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     _p_stViewport = &g_stEngineStructure.a_stViewportAttr[hCineInfo->hCurrent->eTypeOfViewport];
-    vWorldPoint.xX = stValue.uDummy.uParam.stVectorValue.xX;
-    vWorldPoint.xY = stValue.uDummy.uParam.stVectorValue.xY;
-    vWorldPoint.xZ = stValue.uDummy.uParam.stVectorValue.xZ;
+    MTH3D_M_vSetVectorElements(&vWorldPoint, stValue.uDummy.uParam.stVectorValue.xX, stValue.uDummy.uParam.stVectorValue.xY, stValue.uDummy.uParam.stVectorValue.xZ);
     GLI_vGet2DPercentPointFrom3DWorldPoint(_p_stViewport, &st2DVertex.v, &vWorldPoint);
     *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = st2DVertex.i[0]; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = st2DVertex.i[1]; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = st2DVertex.i[2]; p_stValue->eType = E_vt_Vector;
     return p_stTree;

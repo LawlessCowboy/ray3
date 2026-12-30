@@ -1077,7 +1077,7 @@ tdstNodeInterpret_* fn_p_stDynamProcedure(HIE_tdstSuperObject_* p_SuperObjPerso,
 
     switch (eProcedureId)
     {
-    case 0xAD:
+    case eProc_ForcePersoAveragePosition:
         if (g_stEngineStructure.h_StdCamCaracter)
         {
             hCineinfo = g_stEngineStructure.h_StdCamCaracter->hLinkedObject.p_stCharacter->h_Cineinfo;
@@ -1088,7 +1088,7 @@ tdstNodeInterpret_* fn_p_stDynamProcedure(HIE_tdstSuperObject_* p_SuperObjPerso,
                 {
                     hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = 0.03f;
                     hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f; hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f; hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
-                    *(int*)&hCineinfo->AveragePosition.a_CheckedPos[ulIndex].xX = *(int*)&p_stPos->xX; *(int*)&hCineinfo->AveragePosition.a_CheckedPos[ulIndex].xY = *(int*)&p_stPos->xY; *(int*)&hCineinfo->AveragePosition.a_CheckedPos[ulIndex].xZ = *(int*)&p_stPos->xZ;
+                    MTH3D_M_vCopyVector(&hCineinfo->AveragePosition.a_CheckedPos[ulIndex], p_stPos);
                 }
             }
         }
@@ -1408,14 +1408,12 @@ tdstNodeInterpret_* fn_p_stListProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, 
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
             hFamily = stParam2.uDummy.uParam.hFamily;
 
-            hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
-            while (hPerso)
+            while ((hPerso = fn_p_stGetPersoInList(p_stList, ucPos)) != NULL)
             {
                 if (hPerso->hLinkedObject.p_stCharacter->h_3dData->h_Family == hFamily)
                     fn_vDeletePersoAtPositionInList(p_stList, ucPos);
                 else
                     ucPos++;
-                hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
             }
         }
         return p_stTree;
@@ -1430,15 +1428,14 @@ tdstNodeInterpret_* fn_p_stListProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, 
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
             p_stModel = stParam2.uDummy.uParam.p_stModel;
 
-            hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
-            while (hPerso)
+            while ((hPerso = fn_p_stGetPersoInList(p_stList, ucPos)) != NULL)
             {
                 tdstBrain_* hBrain;
-                if (((hBrain = hPerso->hLinkedObject.p_stCharacter->h_Brain) != 0) && (hBrain->p_stMind->p_stAIModel == p_stModel))
+                hBrain = hPerso->hLinkedObject.p_stCharacter->h_Brain;
+                if (hBrain && hBrain->p_stMind->p_stAIModel == p_stModel)
                     fn_vDeletePersoAtPositionInList(p_stList, ucPos);
                 else
                     ucPos++;
-                hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
             }
         }
         return p_stTree;
@@ -2824,13 +2821,9 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NumeroIcone = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stV1.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stV1.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stV1.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stV1, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stV2.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stV2.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stV2.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stV2, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xTransparency = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2851,13 +2844,9 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NumeroGauge = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stV1.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stV1.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stV1.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stV1, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stV2.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stV2.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stV2.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stV2, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xNiveau = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2883,13 +2872,9 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NumeroBitmap = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stVect1.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stVect1.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stVect1.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stVect1, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stVect2.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stVect2.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stVect2.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stVect2, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         if (eProcedureId == eProc_MultiPlayer_LanceBitmapFile)
             p_ucFilenameOrMemoryAddress = fn_szGetStringFromTextOrStringParam(&stParam);
@@ -2909,13 +2894,9 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         PartType = stParam.uDummy.uParam.ulValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stDirection.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stDirection.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stDirection.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stDirection, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hVisualMaterial = stParam.uDummy.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2984,13 +2965,9 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         dwPartNumber = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stDirection.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stDirection.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stDirection.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stDirection, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hVisualMaterial = stParam.uDummy.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3073,9 +3050,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         StringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         pszString = fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3097,9 +3072,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         if (StringNumber < 0 || StringNumber > 60)
             StringNumber = 0;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xSize = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3107,9 +3080,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xParameter = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stOffset.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stOffset.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stOffset.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stOffset, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, xSize, (unsigned char*)pszString, xParameter, &stOffset);
         return p_stTree;
 
@@ -3132,9 +3103,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         if (StringNumber < 0 || StringNumber > 60)
             StringNumber = 0;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         stCameraPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
         stCameraPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
@@ -3144,9 +3113,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         pszString = fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stOffset.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stOffset.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stOffset.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stOffset, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xNear = stParam.uDummy.uParam.stVectorValue.xX;
         xFar = stParam.uDummy.uParam.stVectorValue.xY;
@@ -3180,9 +3147,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.iVmsStringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        myMenuPause.stVmsPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        myMenuPause.stVmsPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        myMenuPause.stVmsPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&myMenuPause.stVmsPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.pszVmsString = (int)fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3195,9 +3160,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.iPadStringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        myMenuPause.stPadPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        myMenuPause.stPadPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        myMenuPause.stPadPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&myMenuPause.stPadPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         strcpy(myMenuPause.pszPadString, fn_szGetStringFromTextOrStringParam(&stParam));
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3210,9 +3173,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.iPadStringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        myMenuPause.stPadPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        myMenuPause.stPadPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        myMenuPause.stPadPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&myMenuPause.stPadPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.pszMultitapString = (int)fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3225,9 +3186,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.iDemoStringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        myMenuPause.stDemoPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        myMenuPause.stDemoPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        myMenuPause.stDemoPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&myMenuPause.stDemoPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.pszDemoString = (int)fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3264,9 +3223,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         StringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         pszString = fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);

@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/MAT.h"
 #include "r3/MTH.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct tdstViewportManagement_ tdstViewportManagement_;
@@ -56,9 +57,9 @@ void fn_vTurnMatrixX(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
         xCos = 0.0f;
     if (MTH_xAbs(xSin) < 0.0001f)
         xSin = 0.0f;
-    I.xX = 1.0f; I.xY = 0.0f; I.xZ = 0.0f;
-    J.xX = 0.0f; J.xY = xCos; J.xZ = xSin;
-    K.xX = 0.0f; K.xY = -xSin; K.xZ = xCos;
+    MTH3D_M_vSetVectorElements(&I, 1.0f, 0.0f, 0.0f);
+    MTH3D_M_vSetVectorElements(&J, 0.0f, xCos, xSin);
+    MTH3D_M_vSetVectorElements(&K, 0.0f, -xSin, xCos);
     MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
     MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
 }
@@ -79,9 +80,9 @@ void fn_vTurnMatrixY(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
         xCos = 0.0f;
     if (MTH_xAbs(xSin) < 0.0001f)
         xSin = 0.0f;
-    I.xX = xCos; I.xY = 0.0f; I.xZ = -xSin;
-    J.xX = 0.0f; J.xY = 1.0f; J.xZ = 0.0f;
-    K.xX = xSin; K.xY = 0.0f; K.xZ = xCos;
+    MTH3D_M_vSetVectorElements(&I, xCos, 0.0f, -xSin);
+    MTH3D_M_vSetVectorElements(&J, 0.0f, 1.0f, 0.0f);
+    MTH3D_M_vSetVectorElements(&K, xSin, 0.0f, xCos);
     MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
     MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
 }
@@ -102,9 +103,9 @@ void fn_vTurnMatrixZ(MAT_tdstTransformation_* _p_stMatrix, float _xAngle)
         xCos = 0.0f;
     if (MTH_xAbs(xSin) < 0.0001f)
         xSin = 0.0f;
-    I.xX = xCos; I.xY = xSin; I.xZ = 0.0f;
-    J.xX = -xSin; J.xY = xCos; J.xZ = 0.0f;
-    K.xX = 0.0f; K.xY = 0.0f; K.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&I, xCos, xSin, 0.0f);
+    MTH3D_M_vSetVectorElements(&J, -xSin, xCos, 0.0f);
+    MTH3D_M_vSetVectorElements(&K, 0.0f, 0.0f, 1.0f);
     MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
     MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
 }

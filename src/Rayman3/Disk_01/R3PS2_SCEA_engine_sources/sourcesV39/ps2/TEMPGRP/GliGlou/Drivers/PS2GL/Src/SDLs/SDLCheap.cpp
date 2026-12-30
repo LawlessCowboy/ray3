@@ -10,6 +10,7 @@
 #include "r3/GLIMat.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -1621,17 +1622,11 @@ void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdstViewportAttributes_* _hVpt,
                 MTH3D_tdstVector_ stVecJ;
                 MTH3D_tdstVector_ stVecK;
 
-                stVecI.xX = -CharacterList->List[i].stDirection.xY;
-                stVecI.xY = CharacterList->List[i].stDirection.xX;
-                stVecI.xZ = 0.0f;
+                MTH3D_M_vSetVectorElements(&stVecI, -CharacterList->List[i].stDirection.xY, CharacterList->List[i].stDirection.xX, 0.0f);
 
-                stVecJ.xX = -CharacterList->List[i].stDirection.xX;
-                stVecJ.xY = -CharacterList->List[i].stDirection.xY;
-                stVecJ.xZ = 0.0f;
+                MTH3D_M_vSetVectorElements(&stVecJ, -CharacterList->List[i].stDirection.xX, -CharacterList->List[i].stDirection.xY, 0.0f);
 
-                stVecK.xX = 0.0f;
-                stVecK.xY = 0.0f;
-                stVecK.xZ = 1.0f;
+                MTH3D_M_vSetVectorElements(&stVecK, 0.0f, 0.0f, 1.0f);
 
                 MAT_fn_vSetRotationVectors(g_hFakeInstance->hLocalMatrix, &stVecI, &stVecJ, &stVecK);
 

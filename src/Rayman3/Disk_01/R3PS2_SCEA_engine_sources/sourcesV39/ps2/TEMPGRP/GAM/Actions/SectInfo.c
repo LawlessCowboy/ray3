@@ -10,6 +10,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -112,7 +113,7 @@ void fn_vSectInfoInitForSingleCharacter(HIE_tdstSuperObject_* hCharacter, MTH3D_
 
 unsigned int fn_ulSectInfoSizeOf(void)
 {
-    return 0x18;
+    return sizeof(tdstSectInfo_);
 }
 
 static inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation_* p_stMatrix)
@@ -150,6 +151,14 @@ void GAM_fn_vPopAllocMode(void);
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void);
 
+inline tdstSectInfo_* fn_h_SectInfoRealAlloc(void)
+{
+    tdstSectInfo_* hSectInfo = (tdstSectInfo_*)HMU_fn_p_vMalloc(sizeof(tdstSectInfo_), 0);
+
+    hSectInfo->hNodeInSector = SECT_fn_hCreateElementLstCharacter();
+    return hSectInfo;
+}
+
 void fn_vSectInfoAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -159,11 +168,7 @@ void fn_vSectInfoAlloc(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
-    {
-        tdstSectInfo_* hSectInfo = (tdstSectInfo_*)HMU_fn_p_vMalloc(sizeof(tdstSectInfo_), 0);
-        hSectInfo->hNodeInSector = SECT_fn_hCreateElementLstCharacter();
-        p_stObject->h_SectInfo = hSectInfo;
-    }
+    p_stObject->h_SectInfo = fn_h_SectInfoRealAlloc();
 }
 
 void fn_vSectInfoFree(tdstEngineObject_* p_stObject)
@@ -268,10 +273,7 @@ void fn_vSectInfoInitForSingleCharacter(HIE_tdstSuperObject_* hCharacter, MTH3D_
     hSectInfo = hCharacter->hLinkedObject.p_stCharacter->h_SectInfo;
 
     testSO = SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector, hPosition);
-    if (testSO)
-        hSectInfo->hCurrentSector = testSO;
-    else
-        hSectInfo->hCurrentSector = HIE_fn_hGetChildNumber(SECT_hFatherSector, SECT_hFatherSector->lNumberOfElementsDyn - 1);
+    hSectInfo->hCurrentSector = testSO ? testSO : HIE_fn_hGetChildNumber(SECT_hFatherSector, SECT_hFatherSector->lNumberOfElementsDyn - 1);
 
     SECT_fn_vSetCharacterPointerInCharacterList(hSectInfo->hNodeInSector, hCharacter);
 
@@ -349,49 +351,14 @@ HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(HIE_tdstSuperObject_* _hCharacter
         return _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo ? _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hCurrentSector : 0;
 }
 
-#define HIE_M_vIsolateDyn(h)                                                        \
-{                                                                                   \
-    if ((h)->hNextBrotherDyn != NULL)                                               \
-        (h)->hNextBrotherDyn->hPrevBrotherDyn = (h)->hPrevBrotherDyn;               \
-    if ((h)->hPrevBrotherDyn != NULL)                                               \
-        (h)->hPrevBrotherDyn->hNextBrotherDyn = (h)->hNextBrotherDyn;               \
-    if ((h)->hFatherDyn != NULL)                                                    \
-    {                                                                               \
-        (h)->hFatherDyn->lNumberOfElementsDyn--;                                    \
-        if ((h)->hFatherDyn->hFirstElementDyn == (h))                               \
-            (h)->hFatherDyn->hFirstElementDyn = (h)->hNextBrotherDyn;               \
-        if ((h)->hFatherDyn->hLastElementDyn == (h))                                \
-            (h)->hFatherDyn->hLastElementDyn = (h)->hPrevBrotherDyn;                \
-    }                                                                               \
-    (h)->hNextBrotherDyn = NULL; (h)->hPrevBrotherDyn = NULL; (h)->hFatherDyn = NULL; \
-}
-
 static inline void HIE_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
 {
-    HIE_M_vIsolateDyn(_hSprObj);
-    _hSprObj->hNextBrotherDyn = NULL;
-    _hSprObj->hPrevBrotherDyn = _hNewFather->hLastElementDyn;
-    _hSprObj->hFatherDyn = _hNewFather;
-    if (_hNewFather->hFirstElementDyn == NULL)
-        _hNewFather->hFirstElementDyn = _hSprObj;
-    else
-        _hNewFather->hLastElementDyn->hNextBrotherDyn = _hSprObj;
-    _hNewFather->hLastElementDyn = _hSprObj;
-    _hNewFather->lNumberOfElementsDyn++;
+    LST2_M_DynamicAddTail(_hNewFather, _hSprObj);
 }
 
 static inline void HIE_fn_vSuperObjectAddHead(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
 {
-    HIE_M_vIsolateDyn(_hSprObj);
-    _hSprObj->hPrevBrotherDyn = NULL;
-    _hSprObj->hNextBrotherDyn = _hNewFather->hFirstElementDyn;
-    _hSprObj->hFatherDyn = _hNewFather;
-    if (_hNewFather->hLastElementDyn == NULL)
-        _hNewFather->hLastElementDyn = _hSprObj;
-    else
-        _hNewFather->hFirstElementDyn->hPrevBrotherDyn = _hSprObj;
-    _hNewFather->hFirstElementDyn = _hSprObj;
-    _hNewFather->lNumberOfElementsDyn++;
+    LST2_M_DynamicAddHead(_hNewFather, _hSprObj);
 }
 
 #define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }

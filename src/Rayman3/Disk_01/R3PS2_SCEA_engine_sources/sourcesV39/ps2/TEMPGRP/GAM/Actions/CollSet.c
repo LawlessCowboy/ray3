@@ -179,7 +179,7 @@ int fn_bHadToCorrectActivationList(tdstCsaList_* _p_stCsaList, int _lNumberOfSta
 
 unsigned int fn_ulCollSetSizeOf(void)
 {
-    return 0x70;
+    return sizeof(tdstCollSet_);
 }
 
 /* Header inline (no out-of-line copy in the ELF). */
@@ -226,6 +226,18 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 tdstCollSet_* fn_h_CollSetRealAlloc(void);
 int SAI_fn_bInsertCharInTable(void* _p_vValue, int _eFlags);
 
+inline void fn_vCollSetInsertInSAI(tdstCollSet_* hCollSet)
+{
+    SAI_fn_bInsertCharInTable(&hCollSet->ucCollisionFlag, 0x13);
+    SAI_fn_bInsertCharInTable(&hCollSet->ucCollComputeFrequency, 0x13);
+}
+
+inline void fn_vCollSetRemoveFromSAI(tdstCollSet_* hCollSet)
+{
+    SAI_fn_bRemoveValueFromTable(&hCollSet->ucCollisionFlag, 0x13);
+    SAI_fn_bRemoveValueFromTable(&hCollSet->ucCollComputeFrequency, 0x13);
+}
+
 void fn_vCollSetAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -236,12 +248,7 @@ void fn_vCollSetAlloc(tdstEngineObject_* p_stObject)
     }
 
     p_stObject->h_CollSet = fn_h_CollSetRealAlloc();
-
-    {
-        tdstCollSet_* hCollSet = p_stObject->h_CollSet;
-        SAI_fn_bInsertCharInTable(&hCollSet->ucCollisionFlag, 0x13);
-        SAI_fn_bInsertCharInTable(&hCollSet->ucCollComputeFrequency, 0x13);
-    }
+    fn_vCollSetInsertInSAI(p_stObject->h_CollSet);
 }
 
 tdstCollSet_* fn_h_CollSetRealAlloc(void)
@@ -280,11 +287,7 @@ void fn_vCollSetFree(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
-    {
-        tdstCollSet_* hCollSet = p_stObject->h_CollSet;
-        SAI_fn_bRemoveValueFromTable(&hCollSet->ucCollisionFlag, 0x13);
-        SAI_fn_bRemoveValueFromTable(&hCollSet->ucCollComputeFrequency, 0x13);
-    }
+    fn_vCollSetRemoveFromSAI(p_stObject->h_CollSet);
 }
 
 void fn_vCollSetInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
@@ -301,11 +304,7 @@ void fn_vCollSetInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
     case OTI_WhenGameStart:
     case OTI_MapLoaded:
     case OTI_LoadSavedGame:
-        {
-            tdstCollSet_* hCollSet = p_stObject->h_CollSet;
-            SAI_fn_bInsertCharInTable(&hCollSet->ucCollisionFlag, 0x13);
-            SAI_fn_bInsertCharInTable(&hCollSet->ucCollComputeFrequency, 0x13);
-        }
+        fn_vCollSetInsertInSAI(p_stObject->h_CollSet);
         p_stObject->h_CollSet->stColliderInfo.ucColliderPriority = 0;
         p_stObject->h_CollSet->ulFBZddPriviligedZones = 0;
         p_stObject->h_CollSet->ulFBZdePriviligedZones = 0;
@@ -337,7 +336,7 @@ void fn_vCollSetDesinit(tdstEngineObject_* p_stObject)
 
 void fn_vCollSetCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _p_stObjectSrc)
 {
-    memcpy(_p_stObjectDest->h_CollSet, _p_stObjectSrc->h_CollSet, 0x44);
+    memcpy(_p_stObjectDest->h_CollSet, _p_stObjectSrc->h_CollSet, sizeof(tdstCollSet_) - sizeof(_p_stObjectSrc->h_CollSet->stColliderInfo));
 }
 
 unsigned char fn_ucCollSetGetColliderPriority(tdstCollSet_* _hCollSet)
@@ -468,7 +467,7 @@ void fn_vCollSetSetCharacterNoCollisionWithMap(tdstCollSet_* _hCollSet, int _bVa
     if (_bValue != 0)
         _hCollSet->ucCollisionFlag |= 1;
     else
-        _hCollSet->ucCollisionFlag &= 0xfe;
+        _hCollSet->ucCollisionFlag &= ~1;
 }
 
 void fn_vCollSetSetCharacterNoCollisionWithProjectile(tdstCollSet_* _hCollSet, int _bValue)
@@ -476,7 +475,7 @@ void fn_vCollSetSetCharacterNoCollisionWithProjectile(tdstCollSet_* _hCollSet, i
     if (_bValue != 0)
         _hCollSet->ucCollisionFlag |= 2;
     else
-        _hCollSet->ucCollisionFlag &= 0xfd;
+        _hCollSet->ucCollisionFlag &= ~2;
 }
 
 void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter(tdstCollSet_* _hCollSet, int _bValue)
@@ -484,7 +483,7 @@ void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter(tdstCollSet_* _hCo
     if (_bValue != 0)
         _hCollSet->ucCollisionFlag |= 4;
     else
-        _hCollSet->ucCollisionFlag &= 0xfb;
+        _hCollSet->ucCollisionFlag &= ~4;
 }
 
 void fn_vCollSetSetCharacterNoCollisionWithMainCharacter(tdstCollSet_* _hCollSet, int _bValue)
@@ -492,7 +491,7 @@ void fn_vCollSetSetCharacterNoCollisionWithMainCharacter(tdstCollSet_* _hCollSet
     if (_bValue != 0)
         _hCollSet->ucCollisionFlag |= 8;
     else
-        _hCollSet->ucCollisionFlag &= 0xf7;
+        _hCollSet->ucCollisionFlag &= ~8;
 }
 
 void fn_vCollSetSetCharacterNoCollisionWithOtherSectors(tdstCollSet_* _hCollSet, int _bValue)
@@ -500,7 +499,7 @@ void fn_vCollSetSetCharacterNoCollisionWithOtherSectors(tdstCollSet_* _hCollSet,
     if (_bValue != 0)
         _hCollSet->ucCollisionFlag |= 0x20;
     else
-        _hCollSet->ucCollisionFlag &= 0xdf;
+        _hCollSet->ucCollisionFlag &= ~0x20;
 }
 
 void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(tdstCollSet_* _hCollSet, int _bValue)
@@ -508,7 +507,7 @@ void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(tdstCollSet_* _hCollSet
     if (_bValue != 0)
         _hCollSet->ucCollisionFlag |= 0x40;
     else
-        _hCollSet->ucCollisionFlag &= 0xbf;
+        _hCollSet->ucCollisionFlag &= ~0x40;
 }
 
 unsigned char fn_bGetCharacterForceCollisionWhenNotMoving(HIE_tdstSuperObject_* _hSuperObject)
@@ -525,10 +524,7 @@ void fn_vCollSetSetCollComputeFrequency(tdstCollSet_* _hCollSet, unsigned char _
 
 unsigned char fn_ucCollSetGetCollComputeFrequency(tdstCollSet_* _hCollSet)
 {
-    int ucFrequency = 1;
-    if (_hCollSet != NULL)
-        ucFrequency = _hCollSet->ucCollComputeFrequency;
-    return ucFrequency;
+    return _hCollSet ? _hCollSet->ucCollComputeFrequency : 1;
 }
 
 unsigned char fn_ucCollSetGetCollComputeFrequencySO(HIE_tdstSuperObject_* hSuperObj)

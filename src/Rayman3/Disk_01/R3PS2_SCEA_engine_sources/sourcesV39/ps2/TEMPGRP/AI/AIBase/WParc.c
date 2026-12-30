@@ -10,6 +10,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/WPArc.h"
+#include "r3/LST2Dyn.h"
 
 /* Defined by the AI runtime; this TU only references the module id. */
 extern unsigned char g_ucAIModuleId;
@@ -54,28 +55,6 @@ void WPARCLST_fn_vDestroy(WP_tdstListOfArc_* hList);
 
 /* LST2 list insertion: unlink the element from its previous list, then append
    it to the given anchor. */
-#define LST2_M_vAddElementToList(_p_stList, _hElement) \
-{ \
-    if ((_hElement)->hNextBrotherDyn) (_hElement)->hNextBrotherDyn->hPrevBrotherDyn = (_hElement)->hPrevBrotherDyn; \
-    if ((_hElement)->hPrevBrotherDyn) (_hElement)->hPrevBrotherDyn->hNextBrotherDyn = (_hElement)->hNextBrotherDyn; \
-    if ((_hElement)->hFatherDyn) \
-    { \
-        (_hElement)->hFatherDyn->lNumberOfElementsDyn--; \
-        if ((_hElement)->hFatherDyn->hFirstElementDyn == (_hElement)) (_hElement)->hFatherDyn->hFirstElementDyn = (_hElement)->hNextBrotherDyn; \
-        if ((_hElement)->hFatherDyn->hLastElementDyn == (_hElement)) (_hElement)->hFatherDyn->hLastElementDyn = (_hElement)->hPrevBrotherDyn; \
-    } \
-    (_hElement)->hNextBrotherDyn = NULL; \
-    (_hElement)->hPrevBrotherDyn = NULL; \
-    (_hElement)->hFatherDyn = NULL; \
-    (_hElement)->hNextBrotherDyn = NULL; \
-    (_hElement)->hPrevBrotherDyn = (_p_stList)->hLastElementDyn; \
-    (_hElement)->hFatherDyn = (_p_stList); \
-    if ((_p_stList)->hFirstElementDyn == NULL) (_p_stList)->hFirstElementDyn = (_hElement); \
-    else (_p_stList)->hLastElementDyn->hNextBrotherDyn = (_hElement); \
-    (_p_stList)->hLastElementDyn = (_hElement); \
-    (_p_stList)->lNumberOfElementsDyn++; \
-}
-
 WP_tdstListOfArc_* WPARCLST_fn_hInit(void)
 {
     WP_tdstListOfArc_* hList;
@@ -86,7 +65,7 @@ WP_tdstListOfArc_* WPARCLST_fn_hInit(void)
 
     if (hList)
     {
-        hList->m_hArc.hFirstElementDyn = NULL; hList->m_hArc.hLastElementDyn = NULL; hList->m_hArc.lNumberOfElementsDyn = 0;
+        LST2_M_DynamicInitAnchor(&hList->m_hArc);
     }
     WPG_fn_vClearAllocMode();
 
@@ -104,17 +83,7 @@ void WPARCLST_fn_vDestroy(WP_tdstListOfArc_* hList)
         {
             for (hElement = hList->m_hArc.hFirstElementDyn, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL; hElement; hElement = hNextElement, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL)
             {
-                if (hElement->hNextBrotherDyn) hElement->hNextBrotherDyn->hPrevBrotherDyn = hElement->hPrevBrotherDyn;
-                if (hElement->hPrevBrotherDyn) hElement->hPrevBrotherDyn->hNextBrotherDyn = hElement->hNextBrotherDyn;
-                if (hElement->hFatherDyn)
-                {
-                    hElement->hFatherDyn->lNumberOfElementsDyn--;
-                    if (hElement->hFatherDyn->hFirstElementDyn == hElement) hElement->hFatherDyn->hFirstElementDyn = hElement->hNextBrotherDyn;
-                    if (hElement->hFatherDyn->hLastElementDyn == hElement) hElement->hFatherDyn->hLastElementDyn = hElement->hPrevBrotherDyn;
-                }
-                hElement->hNextBrotherDyn = NULL;
-                hElement->hPrevBrotherDyn = NULL;
-                hElement->hFatherDyn = NULL;
+                LST2_M_DynamicIsolate(hElement);
                 {
                     WP_tdstArc_* hArc = hElement;
                     WPG_fn_vSetAllocMode();
@@ -156,12 +125,12 @@ void WPARCLST_fn_vAdd(WP_tdstListOfArc_* hListOfArc, WP_tdstGraphNode_* hNode, i
         hElement = hElement->hNextBrotherDyn; }
     if (bOK == 0)
     {
-        WPG_fn_vSetAllocMode(); hElement = (WP_tdstArc_*)HMU_fn_p_vMalloc(0x20, 1); if (hElement != NULL) { hElement->hNextBrotherDyn = NULL; hElement->hPrevBrotherDyn = NULL; hElement->hFatherDyn = NULL; hElement->m_hNode = hNode; hElement->m_ulCapabilityInit = ulCapability; hElement->m_ulCapability = ulCapability; hElement->m_lWeightInit = lWeight; hElement->m_lWeight = lWeight; } WPG_fn_vClearAllocMode();
+        WPG_fn_vSetAllocMode(); hElement = (WP_tdstArc_*)HMU_fn_p_vMalloc(0x20, 1); if (hElement != NULL) { LST2_M_DynamicInitElement(hElement); hElement->m_hNode = hNode; hElement->m_ulCapabilityInit = ulCapability; hElement->m_ulCapability = ulCapability; hElement->m_lWeightInit = lWeight; hElement->m_lWeight = lWeight; } WPG_fn_vClearAllocMode();
         if (hElement == NULL)
         {
             return;
         }
-        LST2_M_vAddElementToList(&hListOfArc->m_hArc, hElement);
+        LST2_M_DynamicAddTail(&hListOfArc->m_hArc, hElement);
     }
 }
 

@@ -10,6 +10,7 @@
 #include "r3/HIE.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/Flags.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -3462,7 +3463,7 @@ tdstNodeInterpret_* fn_p_stValidityCondition(HIE_tdstSuperObject_* p_SuperObjPer
         hObject = stParam.uDummy.uParam.p_stEngObjValue;
         bTmp = hObject != NULL && (hStdGame = hObject->h_StandardGame) != NULL;
         if (bTmp) {
-            bTmp = !(unsigned char)((hStdGame->ucMiscFlags & 1) ? 1 : 0);
+            bTmp = !M_bGetFlag(hStdGame->ucMiscFlags, 1);
             if (bTmp)
                 bValid = 1;
         }
@@ -3663,7 +3664,7 @@ tdstNodeInterpret_* fn_p_st_ActivationCondition(HIE_tdstSuperObject_* p_SuperObj
     HIE_tdstSuperObject_* hNewSuperObjPerso;
 
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(p_stTree[-1].uDummy.uId.eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
-    *p_lValue = (unsigned char)((M_GetEngineObject(hNewSuperObjPerso)->h_StandardGame->ucMiscFlags & 2) ? 1 : 0) == 1;
+    *p_lValue = M_bGetFlag(M_GetEngineObject(hNewSuperObjPerso)->h_StandardGame->ucMiscFlags, 2) == 1;
     return p_stTree;
 }
 

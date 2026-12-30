@@ -13,6 +13,7 @@
 #include "r3/SAI.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/Flags.h"
 
 int COL_g_lMaxNumberOfCollisions = 75;
 int COL_g_lNbElementsInTable;
@@ -82,7 +83,7 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject_* hCharacter, CO
     COL_tdstBoundingSphere_* hBoundingVolumeStaticCharacter;
     COL_tdstBoundingSphere_* hBoundingVolumeCharacter;
 
-    if ((unsigned char)((hStaticCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 0x4) ? 1 : 0) != 1)
+    if (M_bGetFlag(hStaticCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 0x4) != 1)
         return;
 
     if (hStaticCharacter->ulFlags & 0x1)

@@ -750,12 +750,55 @@ GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRa
 
 unsigned int fn_ulLightSizeOf(void)
 {
-    return 0x40;
+    return sizeof(tdstMSLight_);
+}
+
+inline tdstMSLight_* fn_h_MSLightRealAlloc(void)
+{
+    tdstMSLight_* hMSLight;
+
+    hMSLight = (tdstMSLight_*)HMU_fn_p_vMalloc(sizeof(tdstMSLight_), 0);
+    hMSLight->xGiroAngle = 0.0f;
+    hMSLight->stOffsetVect.xX = 0.0f;
+    hMSLight->stOffsetVect.xY = 0.0f;
+    hMSLight->stOffsetVect.xZ = 0.0f;
+    GLI_xCreateLight(&hMSLight->p_stLight, 1);
+    hMSLight->hLightInSector = SECT_fn_hCreateElementLstDNMLights();
+    return hMSLight;
+}
+
+inline void fn_vMSLightInsertInSAI(tdstMSLight_* hMSLight)
+{
+    GLI_vStoreLightForInit(hMSLight->p_stLight, 0x32);
+    SAI_fn_bInsertMTHVectorInTable(&hMSLight->stOffsetVect, 0x32);
+    SAI_fn_bInsertMTHVectorInTable(&hMSLight->stAngle, 0x32);
+    SAI_fn_bInsertCharInTable(&hMSLight->bPulsing, 0x32);
+    SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepPulse, 0x32);
+    SAI_fn_bInsertMTHRealInTable(&hMSLight->xMaxRangePulse, 0x32);
+    SAI_fn_bInsertCharInTable(&hMSLight->bLocalLight, 0x32);
+    SAI_fn_bInsertCharInTable(&hMSLight->bOnlyLocalLight, 0x32);
+    SAI_fn_bInsertCharInTable(&hMSLight->bGiroPhare, 0x32);
+    SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepGiro, 0x32);
+    SAI_fn_bInsertMTHRealInTable(&hMSLight->xGiroAngle, 0x32);
+}
+
+inline void fn_vMSLightRemoveFromSAI(tdstMSLight_* hMSLight)
+{
+    GLI_vRemoveLightForInit(hMSLight->p_stLight, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->stOffsetVect, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->stAngle, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->bPulsing, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->xStepPulse, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->xMaxRangePulse, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->bLocalLight, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->bOnlyLocalLight, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->bGiroPhare, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->xStepGiro, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSLight->xGiroAngle, 0x32);
 }
 
 void fn_vLightAlloc(tdstEngineObject_* p_stObject)
 {
-    tdstMSLight_* hMSLight;
 
     if (!p_stObject) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
@@ -763,8 +806,8 @@ void fn_vLightAlloc(tdstEngineObject_* p_stObject)
     if (p_stObject->h_MSLight) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
-    hMSLight = (tdstMSLight_*)HMU_fn_p_vMalloc(0x40, 0); hMSLight->xGiroAngle = 0.0f; hMSLight->stOffsetVect.xX = 0.0f; hMSLight->stOffsetVect.xY = 0.0f; hMSLight->stOffsetVect.xZ = 0.0f; GLI_xCreateLight(&hMSLight->p_stLight, 1); hMSLight->hLightInSector = SECT_fn_hCreateElementLstDNMLights(); p_stObject->h_MSLight = hMSLight;
-    hMSLight = p_stObject->h_MSLight; GLI_vStoreLightForInit(hMSLight->p_stLight, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stOffsetVect, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stAngle, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bPulsing, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepPulse, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xMaxRangePulse, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bOnlyLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bGiroPhare, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepGiro, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xGiroAngle, 0x32);
+    p_stObject->h_MSLight = fn_h_MSLightRealAlloc();
+    fn_vMSLightInsertInSAI(p_stObject->h_MSLight);
 }
 
 void fn_vLightFree(tdstEngineObject_* p_stObject)
@@ -776,20 +819,7 @@ void fn_vLightFree(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
-    {
-        tdstMSLight_* hMSLight = p_stObject->h_MSLight;
-        GLI_vRemoveLightForInit(hMSLight->p_stLight, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->stOffsetVect, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->stAngle, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->bPulsing, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->xStepPulse, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->xMaxRangePulse, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->bLocalLight, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->bOnlyLocalLight, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->bGiroPhare, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->xStepGiro, 0x32);
-        SAI_fn_bRemoveValueFromTable(&hMSLight->xGiroAngle, 0x32);
-    }
+    fn_vMSLightRemoveFromSAI(p_stObject->h_MSLight);
 }
 
 /* Offset accessor (R2 fn_xMSLightGetOffsetZ); inlined, absent from the ELF.
@@ -803,7 +833,6 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
 {
     HIE_tdstSuperObject_* hSuperObjFather;
     MAT_tdstTransformation_ stMatrix2;
-    tdstMSLight_* hMSLight;
 
     if (!p_stObject) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
@@ -814,7 +843,7 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
     switch (eObjectInit)
     {
         case OTI_MapLoaded:
-            hMSLight = p_stObject->h_MSLight; GLI_vStoreLightForInit(hMSLight->p_stLight, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stOffsetVect, 0x32); SAI_fn_bInsertMTHVectorInTable(&hMSLight->stAngle, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bPulsing, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepPulse, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xMaxRangePulse, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bOnlyLocalLight, 0x32); SAI_fn_bInsertCharInTable(&hMSLight->bGiroPhare, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xStepGiro, 0x32); SAI_fn_bInsertMTHRealInTable(&hMSLight->xGiroAngle, 0x32);
+            fn_vMSLightInsertInSAI(p_stObject->h_MSLight);
         case OTI_WhenGameStart:
             if (3 != GLI_lGetLightType(p_stObject->h_MSLight->p_stLight))
             {

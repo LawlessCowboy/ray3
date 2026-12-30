@@ -23,12 +23,19 @@ after, and the trade-off is written into the list file.
 
 ## Scope: library header functions are out of scope
 
-The retail debug attributes 177 functions to headers (`.h`, `.hpp`, `.hxx`):
+The retail debug attributes 177 functions to headers (`.h`, `.hpp`, `.hxx`),
+and 170 of them are out of scope:
 the C4_R3 `harmonx` Pustl portable STL (`stree.h`, `streebase.h`, `smap.h`,
 `sset.h`, `slist.h`, `sfunctional.h`, `smemory.h`, `sstring.h`,
 `CStringIsLess.h`), the `CIdObjPtr`/`CIndexAllocator` services, and the
 public MTH/Mat and PS2GL support headers. Those are library support code, not
 game code, and they are **not** part of the decompilation effort.
+
+The other 7 are ordinary members of game classes whose debug entry also names
+a header. A real header function is multiply-defined, weak or local in the ELF;
+these have a single global definition, so `assign_header_globals()` in
+`tools/match.py` gives them to the neighbouring `.cpp` that defines the rest of
+their class, and they count as game code.
 
 `tools/match.py` enforces this: `list`, `worklist` and `batch` skip
 header-owned functions (`list --include-headers` still shows them), `coverage`

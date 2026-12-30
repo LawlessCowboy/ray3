@@ -11,6 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/Flags.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -132,7 +133,7 @@ unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActiv
     unsigned char bReturn;
 
     bReturn = 0;
-    if ((unsigned char)((hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 0x40) ? 1 : 0))
+    if (M_bGetFlag(hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 0x40))
     {
         for (hCharNode = g_stEngineStructure.hAlwaysActiveCharactersList.hFirstElementDyn; hCharNode; hCharNode = hCharNode->hNextBrotherDyn)
         {

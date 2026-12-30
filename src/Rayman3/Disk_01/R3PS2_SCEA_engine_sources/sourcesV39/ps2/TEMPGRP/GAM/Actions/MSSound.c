@@ -731,7 +731,30 @@ int SAI_fn_bInsertCharInTable(void* _p_vValue, int _eFlags);
 
 unsigned int fn_ulMSSoundSizeOf(void)
 {
-    return 0x10;
+    return sizeof(tdstMSSound_);
+}
+
+inline tdstMSSound_* fn_h_MSSoundRealAlloc(void)
+{
+    tdstMSSound_* hMSSound = (tdstMSSound_*)HMU_fn_p_vMalloc(sizeof(tdstMSSound_), 0);
+
+    SND_fn_vGetDefaultRollOff(&hMSSound->stRollOff);
+    hMSSound->hMechaCharacter = NULL;
+    return hMSSound;
+}
+
+inline void fn_vMSSoundInsertInSAI(tdstMSSound_* hMSSound)
+{
+    SAI_fn_bInsertLongInTable(&hMSSound->stRollOff.rDistSatur, 0x32);
+    SAI_fn_bInsertLongInTable(&hMSSound->stRollOff.rDistBackGround, 0x32);
+    SAI_fn_bInsertCharInTable(&hMSSound->stRollOff.ucBackgroundVol, 0x32);
+}
+
+inline void fn_vMSSoundRemoveFromSAI(tdstMSSound_* hMSSound)
+{
+    SAI_fn_bRemoveValueFromTable(&hMSSound->stRollOff.rDistSatur, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSSound->stRollOff.rDistBackGround, 0x32);
+    SAI_fn_bRemoveValueFromTable(&hMSSound->stRollOff.ucBackgroundVol, 0x32);
 }
 
 void fn_vMSSoundAlloc(tdstEngineObject_* p_stObject)
@@ -743,19 +766,8 @@ void fn_vMSSoundAlloc(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
-    {
-        tdstMSSound_* hMSSound = (tdstMSSound_*)HMU_fn_p_vMalloc(sizeof(tdstMSSound_), 0);
-        SND_fn_vGetDefaultRollOff(&hMSSound->stRollOff);
-        hMSSound->hMechaCharacter = NULL;
-        p_stObject->h_MSSound = hMSSound;
-    }
-
-    {
-        _RollOffParam* p_stRollOff = &p_stObject->h_MSSound->stRollOff;
-        SAI_fn_bInsertLongInTable(&p_stRollOff->rDistSatur, 0x32);
-        SAI_fn_bInsertLongInTable(&p_stRollOff->rDistBackGround, 0x32);
-        SAI_fn_bInsertCharInTable(&p_stRollOff->ucBackgroundVol, 0x32);
-    }
+    p_stObject->h_MSSound = fn_h_MSSoundRealAlloc();
+    fn_vMSSoundInsertInSAI(p_stObject->h_MSSound);
 }
 
 void fn_vMSSoundFree(tdstEngineObject_* p_stObject)
@@ -767,12 +779,7 @@ void fn_vMSSoundFree(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
-    {
-        _RollOffParam* p_stRollOff = &p_stObject->h_MSSound->stRollOff;
-        SAI_fn_bRemoveValueFromTable(&p_stRollOff->rDistSatur, 0x32);
-        SAI_fn_bRemoveValueFromTable(&p_stRollOff->rDistBackGround, 0x32);
-        SAI_fn_bRemoveValueFromTable(&p_stRollOff->ucBackgroundVol, 0x32);
-    }
+    fn_vMSSoundRemoveFromSAI(p_stObject->h_MSSound);
 }
 
 void fn_vMSSoundInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
@@ -791,12 +798,7 @@ void fn_vMSSoundInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
     case OTI_LoadSavedGame:
         break;
     case OTI_MapLoaded:
-        {
-            _RollOffParam* p_stRollOff = &p_stObject->h_MSSound->stRollOff;
-            SAI_fn_bInsertLongInTable(&p_stRollOff->rDistSatur, 0x32);
-            SAI_fn_bInsertLongInTable(&p_stRollOff->rDistBackGround, 0x32);
-            SAI_fn_bInsertCharInTable(&p_stRollOff->ucBackgroundVol, 0x32);
-        }
+        fn_vMSSoundInsertInSAI(p_stObject->h_MSSound);
         p_stObject->h_MSSound->hMechaCharacter = NULL;
         break;
     case OTI_PlayerDead:
@@ -816,7 +818,7 @@ void fn_vMSSoundDesinit(tdstEngineObject_* p_stObject)
 
 void fn_vMSSoundCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _p_stObjectSrc)
 {
-    memcpy(_p_stObjectDest->h_MSSound, _p_stObjectSrc->h_MSSound, 0x10);
+    memcpy(_p_stObjectDest->h_MSSound, _p_stObjectSrc->h_MSSound, sizeof(tdstMSSound_));
 }
 
 int fn_xMSSoundGetSaturationDistance(tdstMSSound_* h_MSSound)

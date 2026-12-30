@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/MTH3DVec.h"
 
 float GEO_g_xZFar;
 float GEO_g_xZFarTransparencyZone = 10.0f;
@@ -108,9 +109,7 @@ int GEO_lMainCullingSphere(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVecto
 
     pMat = &p_stMatrix->stTransformMatrix;
     pVect = &stVect;
-    *(int*)&stVect.xX = *(int*)&p_stShereCenter->xX;
-    *(int*)&stVect.xY = *(int*)&p_stShereCenter->xY;
-    *(int*)&stVect.xZ = *(int*)&p_stShereCenter->xZ;
+    MTH3D_M_vCopyVector(&stVect, p_stShereCenter);
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
 asm {
@@ -217,7 +216,7 @@ void GEO_fn_vComputeCameraParametersForCulling(GLD_tdstViewportAttributes_* p_st
 
     MAT_fn_vInvertRotation(&stMatrixInverse, &hCamera->stMatrix);
 
-    gs_stCameraPosInGlobal.xX = 0.0f; gs_stCameraPosInGlobal.xY = 0.0f; gs_stCameraPosInGlobal.xZ = -1.0f;
+    MTH3D_M_vSetVectorElements(&gs_stCameraPosInGlobal, 0.0f, 0.0f, -1.0f);
     MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneNear, &stMatrixInverse, &gs_stCameraPosInGlobal);
 
     *(int*)&gs_stCameraPosInGlobal.xX = ((int*)&stMatrixInverse.stTransformMatrix.stCol_3)[0]; *(int*)&gs_stCameraPosInGlobal.xY = ((int*)&stMatrixInverse.stTransformMatrix.stCol_3)[1]; *(int*)&gs_stCameraPosInGlobal.xZ = ((int*)&stMatrixInverse.stTransformMatrix.stCol_3)[2];

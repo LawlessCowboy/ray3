@@ -678,7 +678,7 @@ def korean_source_index(target_symbols: list[Symbol], main: Section,
             payload = json.loads(INDEX_PATH.read_text())
             if (payload.get('schema_version') == 3
                     and payload.get('target_size') == KOREAN_PATH.stat().st_size):
-                return payload['entries']
+                return assign_header_globals(payload['entries'], target_symbols)
         except (OSError, ValueError, KeyError):
             pass
     entries = source_index(target_symbols, main)
@@ -692,6 +692,55 @@ def korean_source_index(target_symbols: list[Symbol], main: Section,
         'entries': entries,
     }, separators=(',', ':')))
     os.replace(temporary, INDEX_PATH)
+    return assign_header_globals(entries, target_symbols)
+
+
+CLASS_MEMBER = re.compile(r'__(\d+)([A-Za-z_]\w*)')
+
+
+def member_class(name: str) -> str | None:
+    """Class of a mangled member of a plain (not nested or template) class."""
+    for match in CLASS_MEMBER.finditer(name, 1):
+        length = int(match.group(1))
+        if len(match.group(2)) > length and match.group(2)[length] in 'CF':
+            return match.group(2)[:length]
+    return None
+
+
+def assign_header_globals(entries: list[dict], symbols: list[Symbol]) -> list[dict]:
+    """Give header-attributed functions with an ordinary global symbol their unit.
+
+    The debug records of a few game functions that inline a lot of header code
+    name the inlined header as their source file.  The symbol binding tells
+    them apart: MWCC emits header functions and template members as weak (2)
+    or multiply-defined (13) symbols and header statics as local ones, so a
+    plain STB_GLOBAL function was defined in a .c/.cpp file.  Its unit is the
+    one that defines another member of the same class and is also the nearest
+    unit before or after it in link order; without exactly one such unit the
+    attribution is left alone.
+    """
+    bindings: dict[int, set[int]] = {}
+    for symbol in symbols:
+        if symbol.type == STT_FUNC and symbol.size:
+            bindings.setdefault(symbol.value, set()).add(symbol.info >> 4)
+    misplaced = [entry for entry in entries
+                 if is_header_owned(entry) and bindings.get(entry['address']) == {STB_GLOBAL}]
+    if not misplaced:
+        return entries
+    owned = sorted((entry for entry in entries if entry['source'] and not is_header_owned(entry)),
+                   key=lambda entry: entry['address'])
+    starts = [entry['address'] for entry in owned]
+    class_units: dict[str, set[str]] = {}
+    for entry in owned:
+        class_units.setdefault(member_class(entry['name']), set()).add(entry['source'])
+    for entry in misplaced:
+        index = bisect.bisect_left(starts, entry['address'])
+        nearest = {other['source'] for other in owned[max(index - 1, 0):index + 1]}
+        owner_class = member_class(entry['name'])
+        units = nearest & class_units.get(owner_class, set()) if owner_class else set()
+        if len(units) == 1:
+            entry['source'] = units.pop()
+            entry['language'] = 'C++'
     return entries
 
 
@@ -906,6 +955,9 @@ def tool_paths(owner: Path | str | None = None,
     return wibo, mwcc, includes
 
 
+# ELF symbol binding of an ordinary external function.
+STB_GLOBAL = 1
+
 HEADER_SUFFIXES = {'.h', '.hpp', '.hxx'}
 
 
@@ -915,7 +967,9 @@ def is_header_owned(entry: dict) -> bool:
     Header-owned functions live in library support code (the C4_R3 Pustl
     portable STL, the public MTH/Mat headers, the PS2GL support headers).
     They are not part of the game-code decompilation effort, so they are
-    excluded from the worklist and from coverage.
+    excluded from the worklist and from coverage.  Game functions the debug
+    wrongly attributes to a header get their real unit when the index is
+    loaded (assign_header_globals).
     """
     source = entry.get('source')
     return bool(source) and Path(source).suffix.lower() in HEADER_SUFFIXES

@@ -11,6 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -300,31 +301,31 @@ void fn_vDecompressTransform(MAT_tdstTransformation_* hTransform, tdstDemoCompre
     p_stVector = &_p_stMatrix->stCol_0;
     {
         float fX, fY, fZ, fW;
-        p = _p_stCompressedTransform->a_sCoef; fW = fn_fUncompressNumber(p[3]); fZ = fn_fUncompressNumber(p[2]); fY = fn_fUncompressNumber(p[1]); fX = fn_fUncompressNumber(p[0]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+        p = _p_stCompressedTransform->a_sCoef; fW = fn_fUncompressNumber(p[3]); fZ = fn_fUncompressNumber(p[2]); fY = fn_fUncompressNumber(p[1]); fX = fn_fUncompressNumber(p[0]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
     }
 
     p_stVector = &_p_stMatrix->stCol_1;
     {
         float fX, fY, fZ, fW;
-        fW = fn_fUncompressNumber(p[7]); fZ = fn_fUncompressNumber(p[6]); fY = fn_fUncompressNumber(p[5]); fX = fn_fUncompressNumber(p[4]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+        fW = fn_fUncompressNumber(p[7]); fZ = fn_fUncompressNumber(p[6]); fY = fn_fUncompressNumber(p[5]); fX = fn_fUncompressNumber(p[4]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
     }
 
     p_stVector = &_p_stMatrix->stCol_2;
     {
         float fX, fY, fZ, fW;
-        fW = fn_fUncompressNumber(p[11]); fZ = fn_fUncompressNumber(p[10]); fY = fn_fUncompressNumber(p[9]); fX = fn_fUncompressNumber(p[8]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+        fW = fn_fUncompressNumber(p[11]); fZ = fn_fUncompressNumber(p[10]); fY = fn_fUncompressNumber(p[9]); fX = fn_fUncompressNumber(p[8]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
     }
 
     p_stVector = &_p_stMatrix->stCol_3;
     {
         float fX, fY, fZ, fW;
-        fW = fn_fUncompressNumber(p[15]); fZ = fn_fUncompressNumber(p[14]); fY = fn_fUncompressNumber(p[13]); fX = fn_fUncompressNumber(p[12]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+        fW = fn_fUncompressNumber(p[15]); fZ = fn_fUncompressNumber(p[14]); fY = fn_fUncompressNumber(p[13]); fX = fn_fUncompressNumber(p[12]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
     }
 
     p_stVector = &hTransform->stScaleVector;
     {
         float fX, fY, fZ, fW;
-        fW = fn_fUncompressNumber(p[19]); fZ = fn_fUncompressNumber(p[18]); fY = fn_fUncompressNumber(p[17]); fX = fn_fUncompressNumber(p[16]); p_stVector->xX = fX; p_stVector->xY = fY; p_stVector->xZ = fZ; p_stVector->xW = fW;
+        fW = fn_fUncompressNumber(p[19]); fZ = fn_fUncompressNumber(p[18]); fY = fn_fUncompressNumber(p[17]); fX = fn_fUncompressNumber(p[16]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
     }
 }
 
@@ -508,9 +509,7 @@ float fn_fUncompressNumber(short n)
 
 inline void DEMO_vScaleColumn(MTH4D_tdstVector_* p_stVector, float xScale)
 {
-    p_stVector->xX = xScale * p_stVector->xX;
-    p_stVector->xY = xScale * p_stVector->xY;
-    p_stVector->xZ = xScale * p_stVector->xZ;
+    MTH3D_M_vMulScalarVector(p_stVector, xScale, p_stVector);
     p_stVector->xW = 1.0f;
 }
 
@@ -658,9 +657,7 @@ static int fn_bCanCompressVector(MTH3D_tdstVector_* _p_stVector, MTH3D_tdstVecto
 {
     MTH3D_tdstVector_ stDelta;
 
-    stDelta.xX = _p_stVector->xX - _p_stPreviousVector->xX;
-    stDelta.xY = _p_stVector->xY - _p_stPreviousVector->xY;
-    stDelta.xZ = _p_stVector->xZ - _p_stPreviousVector->xZ;
+    MTH3D_M_vSubVector(&stDelta, _p_stVector, _p_stPreviousVector);
 
     return fabs(stDelta.xX * 128.0) <= 127 &&
            fabs(stDelta.xY * 128.0) <= 127 &&
@@ -685,12 +682,8 @@ void DEMO_fn_vPrepareForReadNow(void)
     g_ulDEMO_DeltaTimerCount = 32;
     g_ulDEMO_StartDEMO_EngineTimerCount = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     gl_DEMO_CurrentFrame = 0;
-    stPos.xX = 1.0f;
-    stPos.xY = 1.0f;
-    stPos.xZ = 1000.0f;
-    stDir.xX = 1.0f;
-    stDir.xY = 1.0f;
-    stDir.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stPos, 1.0f, 1.0f, 1000.0f);
+    MTH3D_M_vSetVectorElements(&stDir, 1.0f, 1.0f, 1.0f);
     AGO_vInit();
     CreateType28AGO(&stPos, &stDir, 0, 0.0f);
     for (i = 0; i < 32; i++)
@@ -1777,9 +1770,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
         memcpy(&stTranslation, (void*)gp_DEMO_CurrentPosInMemory, 12);
         gp_DEMO_CurrentPosInMemory += 12;
         fn_vDemoReadCompressedTransform(&stCompressedTransform);
-        stDeltaTranslation.v.xX = stTranslation.v.xX - p_stListElement->_stTrs.xX;
-        stDeltaTranslation.v.xY = stTranslation.v.xY - p_stListElement->_stTrs.xY;
-        stDeltaTranslation.v.xZ = stTranslation.v.xZ - p_stListElement->_stTrs.xZ;
+        MTH3D_M_vSubVector(&stDeltaTranslation.v, &stTranslation.v, &p_stListElement->_stTrs);
     }
     if (((Demo_Flag & 0x80) == 0x80 ? 1 : 0))
     {
@@ -1793,9 +1784,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
         stDeltaTranslation.i[0] = pSrc[0];
         stDeltaTranslation.i[1] = pSrc[1];
         stDeltaTranslation.i[2] = pSrc[2];
-        stTranslation.v.xX = p_stListElement->_stTrs.xX + stDeltaTranslation.v.xX;
-        stTranslation.v.xY = p_stListElement->_stTrs.xY + stDeltaTranslation.v.xY;
-        stTranslation.v.xZ = p_stListElement->_stTrs.xZ + stDeltaTranslation.v.xZ;
+        MTH3D_M_vAddVector(&stTranslation.v, &p_stListElement->_stTrs, &stDeltaTranslation.v);
     }
     *hMatrix = stNewlyReadTransform;
     pY = &stTranslation.i[1];
@@ -1809,14 +1798,10 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
     if (bIsCamera)
     {
         xInvNorm = 1.0f / MTH_fn_xSqrtOpt2(MTH4D_fn_xSqrVector(&hMatrix->stTransformMatrix.stCol_0));
-        hMatrix->stTransformMatrix.stCol_0.xX = xInvNorm * hMatrix->stTransformMatrix.stCol_0.xX;
-        hMatrix->stTransformMatrix.stCol_0.xY = xInvNorm * hMatrix->stTransformMatrix.stCol_0.xY;
-        hMatrix->stTransformMatrix.stCol_0.xZ = xInvNorm * hMatrix->stTransformMatrix.stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(&hMatrix->stTransformMatrix.stCol_0, xInvNorm, &hMatrix->stTransformMatrix.stCol_0);
         hMatrix->stTransformMatrix.stCol_0.xW = 1.0f;
         xInvNorm = 1.0f / MTH_fn_xSqrtOpt2(MTH4D_fn_xSqrVector(&hMatrix->stTransformMatrix.stCol_1));
-        hMatrix->stTransformMatrix.stCol_1.xX = xInvNorm * hMatrix->stTransformMatrix.stCol_1.xX;
-        hMatrix->stTransformMatrix.stCol_1.xY = xInvNorm * hMatrix->stTransformMatrix.stCol_1.xY;
-        hMatrix->stTransformMatrix.stCol_1.xZ = xInvNorm * hMatrix->stTransformMatrix.stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(&hMatrix->stTransformMatrix.stCol_1, xInvNorm, &hMatrix->stTransformMatrix.stCol_1);
         hMatrix->stTransformMatrix.stCol_1.xW = 1.0f;
         DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_2.xX, hMatrix->stTransformMatrix.stCol_0.xY, hMatrix->stTransformMatrix.stCol_1.xZ, hMatrix->stTransformMatrix.stCol_0.xZ, hMatrix->stTransformMatrix.stCol_1.xY)
         DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_2.xY, hMatrix->stTransformMatrix.stCol_0.xZ, hMatrix->stTransformMatrix.stCol_1.xX, hMatrix->stTransformMatrix.stCol_0.xX, hMatrix->stTransformMatrix.stCol_1.xZ)

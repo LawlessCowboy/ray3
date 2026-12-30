@@ -5,6 +5,7 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/DNM.h"
+#include "r3/Flags.h"
 
 typedef struct DNM_stMecObstacle DNM_stMecObstacle;
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
@@ -784,9 +785,9 @@ unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacl
             else if (MEC_fn_bMaterialHasType(p_stTmpObstacle->hCollidedMaterial, 0x8000))
             {
                 if (MEC_fn_bMaterialHasType(p_stTmpObstacle->hCollidedMaterial, 0x40))
-                    bObstacleOk = (unsigned char)((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40) ? 1 : 0);
+                    bObstacleOk = M_bGetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags, 0x40);
                 else if (MEC_fn_bMaterialHasType(p_stTmpObstacle->hCollidedMaterial, 0x20))
-                    bObstacleOk = (unsigned char)((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10) ? 1 : 0);
+                    bObstacleOk = M_bGetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags, 0x10);
                 else if (MEC_fn_bMaterialIsSolid(p_stTmpObstacle->hCollidedMaterial))
                 {
                     bObstacleOk = 0;

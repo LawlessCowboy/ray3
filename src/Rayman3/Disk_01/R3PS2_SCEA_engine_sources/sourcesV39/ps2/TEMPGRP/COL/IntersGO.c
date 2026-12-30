@@ -4,6 +4,7 @@
 #include "r3/GMT.h"
 #include "r3/MAT.h"
 #include "r3/GLIMat.h"
+#include "r3/MTH3DVec.h"
 
 /* Recovered PS2 MTH scalar helpers used by the original vector macros. */
 #define MTH_SQR3_TO(_result, _x, _y, _z) \
@@ -285,12 +286,10 @@ void INT_fn_vViewAndAddFaceElementInList(short xNbMaxElements, short* p_xNbEleme
 
     if (xFaceIndex < xNbMaxElements)
     {
-        *(int*)&d_stDataOfElement[xFaceIndex].stHit.xX = *(int*)&p_stHit->xX;
-        *(int*)&d_stDataOfElement[xFaceIndex].stHit.xY = *(int*)&p_stHit->xY;
-        *(int*)&d_stDataOfElement[xFaceIndex].stHit.xZ = *(int*)&p_stHit->xZ;
-        ((float*)&d_stDataOfElement[0].xDistance)[xFaceIndex * 6] = xDistance;
-        ((short*)&d_stDataOfElement[0].xElements)[xFaceIndex * 12] = xElements;
-        ((short*)&d_stDataOfElement[0].xIndexOfFace)[xFaceIndex * 12] = xDataElementIndex;
+        MTH3D_M_vCopyVector(&d_stDataOfElement[xFaceIndex].stHit, p_stHit);
+        d_stDataOfElement[xFaceIndex].xDistance = xDistance;
+        d_stDataOfElement[xFaceIndex].xElements = xElements;
+        d_stDataOfElement[xFaceIndex].xIndexOfFace = xDataElementIndex;
         if (*p_xNbElements < xNbMaxElements)
         {
             *p_xNbElements = *p_xNbElements + 1;
@@ -907,8 +906,6 @@ unsigned char INT_fn_bIntersectSphereWithSphere(MTH3D_tdstVector_* p_stCenter1, 
 unsigned char INT_fn_bIntersectSphereWithBox(MTH3D_tdstVector_* p_stCenter, float xRadius, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint);
 void COL_fn_vMinMaxBox2VerticesBox(MTH3D_tdstVector_* a8_stBoxDest, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint);
 
-#define MTH3D_M_vSubVector(VectDest, VectA, VectB) \
-    { (VectDest)->xX = (VectA)->xX - (VectB)->xX; (VectDest)->xY = (VectA)->xY - (VectB)->xY; (VectDest)->xZ = (VectA)->xZ - (VectB)->xZ; }
 
 /* MatSp.h inline: the VU0 macro-mode instructions have no C form. */
 inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
@@ -935,7 +932,7 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         sqc2 vf6, 0x0(p_stVtmp)
     }
     asm { .set reorder }
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+    MTH3D_M_vCopyVector(VectDest, &Vtmp);
 }
 
 inline float MAT_M_xGetMaxScale(MAT_tdstTransformation_* _hTransform)

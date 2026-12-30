@@ -8,6 +8,7 @@
 #include "r3/HIE.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
@@ -1096,7 +1097,7 @@ void CAM_fn_vActualizeAViewport(int _lViewport)
         p_stGlobalMatrix = hCamera->hGlobalMatrix;
         MAT_fn_vGetRotationVectors(p_stGlobalMatrix, &K, &J, &I);
         stMatrix = *p_stGlobalMatrix;
-        J.xX = -J.xX; J.xY = -J.xY; J.xZ = -J.xZ;
+        MTH3D_M_vNegVector(&J, &J);
         MAT_fn_vSetRotationVectors(&stMatrix, &K, &I, &J);
         MAT_fn_vInvertRotation(&stMatrix, &stMatrix);
         p_Camera = p_stViewport->p_stCamera;
