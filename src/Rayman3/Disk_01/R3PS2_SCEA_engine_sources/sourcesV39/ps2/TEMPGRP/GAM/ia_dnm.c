@@ -11,6 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -218,7 +219,7 @@ void fn_vTransferSpeedInformationPLA_DNM(HIE_tdstSuperObject_* p_SuperObjPerso, 
             p_MthRotationMatrix = PLA_fn_stGetAngularSpeedMatrix(p_SuperObjPerso, xLastFrame);
             if (p_MthVector != NULL)
             {
-                *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xX = *(int*)&p_MthVector->xX; *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xY = *(int*)&p_MthVector->xY; *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xZ = *(int*)&p_MthVector->xZ;
+                MTH3D_M_vCopyVector(&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim, p_MthVector);
             }
             if (p_MthRotationMatrix != NULL)
             {

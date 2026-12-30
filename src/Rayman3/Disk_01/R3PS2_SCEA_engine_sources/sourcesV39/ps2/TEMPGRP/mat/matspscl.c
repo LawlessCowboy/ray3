@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/MAT.h"
+#include "r3/MTH3DVec.h"
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
@@ -41,30 +42,20 @@ void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
             p_stMatrix->stCol_2.xZ = _xZoomFactor;
             p_stMatrix->stCol_1.xY = _xZoomFactor;
             p_stMatrix->stCol_0.xX = _xZoomFactor;
-            _hTransform->stScaleVector.xX = _xZoomFactor;
-            _hTransform->stScaleVector.xY = _xZoomFactor;
-            _hTransform->stScaleVector.xZ = _xZoomFactor;
+            MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, _xZoomFactor, _xZoomFactor, _xZoomFactor);
             _hTransform->stScaleVector.xW = 1.0f;
             break;
         case MAT_eTransform_Rotation:
             _hTransform->eType = MAT_eTransform_RotationZoom;
         case MAT_eTransform_RotationZoom:
         case MAT_eTransform_RotationScale:
-            _hTransform->stScaleVector.xX = _xZoomFactor * _hTransform->stScaleVector.xX;
-            _hTransform->stScaleVector.xY = _xZoomFactor * _hTransform->stScaleVector.xY;
-            _hTransform->stScaleVector.xZ = _xZoomFactor * _hTransform->stScaleVector.xZ;
+            MTH3D_M_vMulScalarVector(&_hTransform->stScaleVector, _xZoomFactor, &_hTransform->stScaleVector);
         case MAT_eTransform_ComplexRotationScale:
-            p_stMatrix->stCol_0.xX = _xZoomFactor * p_stMatrix->stCol_0.xX;
-            p_stMatrix->stCol_0.xY = _xZoomFactor * p_stMatrix->stCol_0.xY;
-            p_stMatrix->stCol_0.xZ = _xZoomFactor * p_stMatrix->stCol_0.xZ;
+            MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_0, _xZoomFactor, &p_stMatrix->stCol_0);
             p_stMatrix->stCol_0.xW = 1.0f;
-            p_stMatrix->stCol_1.xX = _xZoomFactor * p_stMatrix->stCol_1.xX;
-            p_stMatrix->stCol_1.xY = _xZoomFactor * p_stMatrix->stCol_1.xY;
-            p_stMatrix->stCol_1.xZ = _xZoomFactor * p_stMatrix->stCol_1.xZ;
+            MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_1, _xZoomFactor, &p_stMatrix->stCol_1);
             p_stMatrix->stCol_1.xW = 1.0f;
-            p_stMatrix->stCol_2.xX = _xZoomFactor * p_stMatrix->stCol_2.xX;
-            p_stMatrix->stCol_2.xY = _xZoomFactor * p_stMatrix->stCol_2.xY;
-            p_stMatrix->stCol_2.xZ = _xZoomFactor * p_stMatrix->stCol_2.xZ;
+            MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_2, _xZoomFactor, &p_stMatrix->stCol_2);
             p_stMatrix->stCol_2.xW = 1.0f;
             p_stMatrix->stCol_2.xW = 0.0f;
             p_stMatrix->stCol_1.xW = 0.0f;
@@ -75,9 +66,7 @@ void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
             p_stMatrix->stCol_0.xX = p_stMatrix->stCol_0.xX * _xZoomFactor;
             p_stMatrix->stCol_1.xY = p_stMatrix->stCol_1.xY * _xZoomFactor;
             p_stMatrix->stCol_2.xZ = p_stMatrix->stCol_2.xZ * _xZoomFactor;
-            _hTransform->stScaleVector.xX = _xZoomFactor * _hTransform->stScaleVector.xX;
-            _hTransform->stScaleVector.xY = _xZoomFactor * _hTransform->stScaleVector.xY;
-            _hTransform->stScaleVector.xZ = _xZoomFactor * _hTransform->stScaleVector.xZ;
+            MTH3D_M_vMulScalarVector(&_hTransform->stScaleVector, _xZoomFactor, &_hTransform->stScaleVector);
             break;
     }
 }
@@ -147,9 +136,7 @@ void MAT_fn_vScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_s
         p_stMatrix->stCol_0.xX = _p_stScale->xX;
         p_stMatrix->stCol_1.xY = _p_stScale->xY;
         p_stMatrix->stCol_2.xZ = _p_stScale->xZ;
-        *(int*)&_hTransform->stScaleVector.xX = *(int*)&_p_stScale->xX;
-        *(int*)&_hTransform->stScaleVector.xY = *(int*)&_p_stScale->xY;
-        *(int*)&_hTransform->stScaleVector.xZ = *(int*)&_p_stScale->xZ;
+        MTH3D_M_vCopyVector(&_hTransform->stScaleVector, _p_stScale);
         break;
 
     case MAT_eTransform_Zoom:
@@ -172,19 +159,13 @@ void MAT_fn_vScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_s
         /* fall through */
     case MAT_eTransform_ComplexRotationScale:
         xScale = _p_stScale->xX;
-        p_stMatrix->stCol_0.xX = xScale * p_stMatrix->stCol_0.xX;
-        p_stMatrix->stCol_0.xY = xScale * p_stMatrix->stCol_0.xY;
-        p_stMatrix->stCol_0.xZ = xScale * p_stMatrix->stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_0, xScale, &p_stMatrix->stCol_0);
         p_stMatrix->stCol_0.xW = 1.0f;
         xScale = _p_stScale->xY;
-        p_stMatrix->stCol_1.xX = xScale * p_stMatrix->stCol_1.xX;
-        p_stMatrix->stCol_1.xY = xScale * p_stMatrix->stCol_1.xY;
-        p_stMatrix->stCol_1.xZ = xScale * p_stMatrix->stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_1, xScale, &p_stMatrix->stCol_1);
         p_stMatrix->stCol_1.xW = 1.0f;
         xScale = _p_stScale->xZ;
-        p_stMatrix->stCol_2.xX = xScale * p_stMatrix->stCol_2.xX;
-        p_stMatrix->stCol_2.xY = xScale * p_stMatrix->stCol_2.xY;
-        p_stMatrix->stCol_2.xZ = xScale * p_stMatrix->stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_2, xScale, &p_stMatrix->stCol_2);
         p_stMatrix->stCol_2.xW = 1.0f;
         p_stMatrix->stCol_2.xW = 0.0f;
         p_stMatrix->stCol_1.xW = 0.0f;
@@ -218,32 +199,22 @@ void MAT_fn_vSetZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
         p_stMatrix->stCol_2.xZ = _xZoomFactor;
         p_stMatrix->stCol_1.xY = _xZoomFactor;
         p_stMatrix->stCol_0.xX = _xZoomFactor;
-        _hTransform->stScaleVector.xX = _xZoomFactor;
-        _hTransform->stScaleVector.xY = _xZoomFactor;
-        _hTransform->stScaleVector.xZ = _xZoomFactor;
+        MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, _xZoomFactor, _xZoomFactor, _xZoomFactor);
         _hTransform->stScaleVector.xW = 1.0f;
         break;
 
     case MAT_eTransform_Rotation:
         _hTransform->eType = MAT_eTransform_RotationZoom;
-        p_stMatrix->stCol_0.xX = _xZoomFactor * p_stMatrix->stCol_0.xX;
-        p_stMatrix->stCol_0.xY = _xZoomFactor * p_stMatrix->stCol_0.xY;
-        p_stMatrix->stCol_0.xZ = _xZoomFactor * p_stMatrix->stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_0, _xZoomFactor, &p_stMatrix->stCol_0);
         p_stMatrix->stCol_0.xW = 1.0f;
-        p_stMatrix->stCol_1.xX = _xZoomFactor * p_stMatrix->stCol_1.xX;
-        p_stMatrix->stCol_1.xY = _xZoomFactor * p_stMatrix->stCol_1.xY;
-        p_stMatrix->stCol_1.xZ = _xZoomFactor * p_stMatrix->stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_1, _xZoomFactor, &p_stMatrix->stCol_1);
         p_stMatrix->stCol_1.xW = 1.0f;
-        p_stMatrix->stCol_2.xX = _xZoomFactor * p_stMatrix->stCol_2.xX;
-        p_stMatrix->stCol_2.xY = _xZoomFactor * p_stMatrix->stCol_2.xY;
-        p_stMatrix->stCol_2.xZ = _xZoomFactor * p_stMatrix->stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_2, _xZoomFactor, &p_stMatrix->stCol_2);
         p_stMatrix->stCol_2.xW = 1.0f;
         p_stMatrix->stCol_2.xW = 0.0f;
         p_stMatrix->stCol_1.xW = 0.0f;
         p_stMatrix->stCol_0.xW = 0.0f;
-        _hTransform->stScaleVector.xX = _xZoomFactor;
-        _hTransform->stScaleVector.xY = _xZoomFactor;
-        _hTransform->stScaleVector.xZ = _xZoomFactor;
+        MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, _xZoomFactor, _xZoomFactor, _xZoomFactor);
         _hTransform->stScaleVector.xW = 1.0f;
         break;
 
@@ -252,26 +223,18 @@ void MAT_fn_vSetZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
         /* fall through */
     case MAT_eTransform_RotationZoom:
         xScale = _xZoomFactor / _hTransform->stScaleVector.xX;
-        p_stMatrix->stCol_0.xX = xScale * p_stMatrix->stCol_0.xX;
-        p_stMatrix->stCol_0.xY = xScale * p_stMatrix->stCol_0.xY;
-        p_stMatrix->stCol_0.xZ = xScale * p_stMatrix->stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_0, xScale, &p_stMatrix->stCol_0);
         p_stMatrix->stCol_0.xW = 1.0f;
         xScale = _xZoomFactor / _hTransform->stScaleVector.xY;
-        p_stMatrix->stCol_1.xX = xScale * p_stMatrix->stCol_1.xX;
-        p_stMatrix->stCol_1.xY = xScale * p_stMatrix->stCol_1.xY;
-        p_stMatrix->stCol_1.xZ = xScale * p_stMatrix->stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_1, xScale, &p_stMatrix->stCol_1);
         p_stMatrix->stCol_1.xW = 1.0f;
         xScale = _xZoomFactor / _hTransform->stScaleVector.xZ;
-        p_stMatrix->stCol_2.xX = xScale * p_stMatrix->stCol_2.xX;
-        p_stMatrix->stCol_2.xY = xScale * p_stMatrix->stCol_2.xY;
-        p_stMatrix->stCol_2.xZ = xScale * p_stMatrix->stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_2, xScale, &p_stMatrix->stCol_2);
         p_stMatrix->stCol_2.xW = 1.0f;
         p_stMatrix->stCol_2.xW = 0.0f;
         p_stMatrix->stCol_1.xW = 0.0f;
         p_stMatrix->stCol_0.xW = 0.0f;
-        _hTransform->stScaleVector.xX = _xZoomFactor;
-        _hTransform->stScaleVector.xY = _xZoomFactor;
-        _hTransform->stScaleVector.xZ = _xZoomFactor;
+        MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, _xZoomFactor, _xZoomFactor, _xZoomFactor);
         _hTransform->stScaleVector.xW = 1.0f;
         break;
 
@@ -283,24 +246,16 @@ void MAT_fn_vSetZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
         MAT_vCopyVec4(&p_stMatrix->stCol_1, &TmpMat.stCol_1);
         MAT_vCopyVec4(&p_stMatrix->stCol_2, &TmpMat.stCol_2);
         MAT_vCopyVec4(&p_stMatrix->stCol_3, &TmpMat.stCol_3);
-        p_stMatrix->stCol_0.xX = _xZoomFactor * p_stMatrix->stCol_0.xX;
-        p_stMatrix->stCol_0.xY = _xZoomFactor * p_stMatrix->stCol_0.xY;
-        p_stMatrix->stCol_0.xZ = _xZoomFactor * p_stMatrix->stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_0, _xZoomFactor, &p_stMatrix->stCol_0);
         p_stMatrix->stCol_0.xW = 1.0f;
-        p_stMatrix->stCol_1.xX = _xZoomFactor * p_stMatrix->stCol_1.xX;
-        p_stMatrix->stCol_1.xY = _xZoomFactor * p_stMatrix->stCol_1.xY;
-        p_stMatrix->stCol_1.xZ = _xZoomFactor * p_stMatrix->stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_1, _xZoomFactor, &p_stMatrix->stCol_1);
         p_stMatrix->stCol_1.xW = 1.0f;
-        p_stMatrix->stCol_2.xX = _xZoomFactor * p_stMatrix->stCol_2.xX;
-        p_stMatrix->stCol_2.xY = _xZoomFactor * p_stMatrix->stCol_2.xY;
-        p_stMatrix->stCol_2.xZ = _xZoomFactor * p_stMatrix->stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_2, _xZoomFactor, &p_stMatrix->stCol_2);
         p_stMatrix->stCol_2.xW = 1.0f;
         p_stMatrix->stCol_2.xW = 0.0f;
         p_stMatrix->stCol_1.xW = 0.0f;
         p_stMatrix->stCol_0.xW = 0.0f;
-        _hTransform->stScaleVector.xX = _xZoomFactor;
-        _hTransform->stScaleVector.xY = _xZoomFactor;
-        _hTransform->stScaleVector.xZ = _xZoomFactor;
+        MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, _xZoomFactor, _xZoomFactor, _xZoomFactor);
         _hTransform->stScaleVector.xW = 1.0f;
         _hTransform->eType = MAT_eTransform_RotationZoom;
         break;
@@ -342,34 +297,24 @@ void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _
         p_stMatrix->stCol_0.xX = _p_stScale->xX;
         p_stMatrix->stCol_1.xY = _p_stScale->xY;
         p_stMatrix->stCol_2.xZ = _p_stScale->xZ;
-        *(int*)&_hTransform->stScaleVector.xX = *(int*)&_p_stScale->xX;
-        *(int*)&_hTransform->stScaleVector.xY = *(int*)&_p_stScale->xY;
-        *(int*)&_hTransform->stScaleVector.xZ = *(int*)&_p_stScale->xZ;
+        MTH3D_M_vCopyVector(&_hTransform->stScaleVector, _p_stScale);
         break;
 
     case MAT_eTransform_Rotation:
         _hTransform->eType = MAT_eTransform_RotationScale;
         xScale = _p_stScale->xX;
-        p_stMatrix->stCol_0.xX = xScale * p_stMatrix->stCol_0.xX;
-        p_stMatrix->stCol_0.xY = xScale * p_stMatrix->stCol_0.xY;
-        p_stMatrix->stCol_0.xZ = xScale * p_stMatrix->stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_0, xScale, &p_stMatrix->stCol_0);
         p_stMatrix->stCol_0.xW = 1.0f;
         xScale = _p_stScale->xY;
-        p_stMatrix->stCol_1.xX = xScale * p_stMatrix->stCol_1.xX;
-        p_stMatrix->stCol_1.xY = xScale * p_stMatrix->stCol_1.xY;
-        p_stMatrix->stCol_1.xZ = xScale * p_stMatrix->stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_1, xScale, &p_stMatrix->stCol_1);
         p_stMatrix->stCol_1.xW = 1.0f;
         xScale = _p_stScale->xZ;
-        p_stMatrix->stCol_2.xX = xScale * p_stMatrix->stCol_2.xX;
-        p_stMatrix->stCol_2.xY = xScale * p_stMatrix->stCol_2.xY;
-        p_stMatrix->stCol_2.xZ = xScale * p_stMatrix->stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_2, xScale, &p_stMatrix->stCol_2);
         p_stMatrix->stCol_2.xW = 1.0f;
         p_stMatrix->stCol_2.xW = 0.0f;
         p_stMatrix->stCol_1.xW = 0.0f;
         p_stMatrix->stCol_0.xW = 0.0f;
-        *(int*)&_hTransform->stScaleVector.xX = *(int*)&_p_stScale->xX;
-        *(int*)&_hTransform->stScaleVector.xY = *(int*)&_p_stScale->xY;
-        *(int*)&_hTransform->stScaleVector.xZ = *(int*)&_p_stScale->xZ;
+        MTH3D_M_vCopyVector(&_hTransform->stScaleVector, _p_stScale);
         break;
 
     case MAT_eTransform_RotationZoom:
@@ -377,26 +322,18 @@ void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _
         /* fall through */
     case MAT_eTransform_RotationScale:
         xScale = _p_stScale->xX / _hTransform->stScaleVector.xX;
-        p_stMatrix->stCol_0.xX = xScale * p_stMatrix->stCol_0.xX;
-        p_stMatrix->stCol_0.xY = xScale * p_stMatrix->stCol_0.xY;
-        p_stMatrix->stCol_0.xZ = xScale * p_stMatrix->stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_0, xScale, &p_stMatrix->stCol_0);
         p_stMatrix->stCol_0.xW = 1.0f;
         xScale = _p_stScale->xY / _hTransform->stScaleVector.xY;
-        p_stMatrix->stCol_1.xX = xScale * p_stMatrix->stCol_1.xX;
-        p_stMatrix->stCol_1.xY = xScale * p_stMatrix->stCol_1.xY;
-        p_stMatrix->stCol_1.xZ = xScale * p_stMatrix->stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_1, xScale, &p_stMatrix->stCol_1);
         p_stMatrix->stCol_1.xW = 1.0f;
         xScale = _p_stScale->xZ / _hTransform->stScaleVector.xZ;
-        p_stMatrix->stCol_2.xX = xScale * p_stMatrix->stCol_2.xX;
-        p_stMatrix->stCol_2.xY = xScale * p_stMatrix->stCol_2.xY;
-        p_stMatrix->stCol_2.xZ = xScale * p_stMatrix->stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_2, xScale, &p_stMatrix->stCol_2);
         p_stMatrix->stCol_2.xW = 1.0f;
         p_stMatrix->stCol_2.xW = 0.0f;
         p_stMatrix->stCol_1.xW = 0.0f;
         p_stMatrix->stCol_0.xW = 0.0f;
-        *(int*)&_hTransform->stScaleVector.xX = *(int*)&_p_stScale->xX;
-        *(int*)&_hTransform->stScaleVector.xY = *(int*)&_p_stScale->xY;
-        *(int*)&_hTransform->stScaleVector.xZ = *(int*)&_p_stScale->xZ;
+        MTH3D_M_vCopyVector(&_hTransform->stScaleVector, _p_stScale);
         break;
 
     case MAT_eTransform_ComplexRotationScale:
@@ -408,26 +345,18 @@ void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _
         MAT_vCopyVec4(&p_stMatrix->stCol_2, &TmpMat.stCol_2);
         MAT_vCopyVec4(&p_stMatrix->stCol_3, &TmpMat.stCol_3);
         xScale = _p_stScale->xX;
-        p_stMatrix->stCol_0.xX = xScale * p_stMatrix->stCol_0.xX;
-        p_stMatrix->stCol_0.xY = xScale * p_stMatrix->stCol_0.xY;
-        p_stMatrix->stCol_0.xZ = xScale * p_stMatrix->stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_0, xScale, &p_stMatrix->stCol_0);
         p_stMatrix->stCol_0.xW = 1.0f;
         xScale = _p_stScale->xY;
-        p_stMatrix->stCol_1.xX = xScale * p_stMatrix->stCol_1.xX;
-        p_stMatrix->stCol_1.xY = xScale * p_stMatrix->stCol_1.xY;
-        p_stMatrix->stCol_1.xZ = xScale * p_stMatrix->stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_1, xScale, &p_stMatrix->stCol_1);
         p_stMatrix->stCol_1.xW = 1.0f;
         xScale = _p_stScale->xZ;
-        p_stMatrix->stCol_2.xX = xScale * p_stMatrix->stCol_2.xX;
-        p_stMatrix->stCol_2.xY = xScale * p_stMatrix->stCol_2.xY;
-        p_stMatrix->stCol_2.xZ = xScale * p_stMatrix->stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(&p_stMatrix->stCol_2, xScale, &p_stMatrix->stCol_2);
         p_stMatrix->stCol_2.xW = 1.0f;
         p_stMatrix->stCol_2.xW = 0.0f;
         p_stMatrix->stCol_1.xW = 0.0f;
         p_stMatrix->stCol_0.xW = 0.0f;
-        *(int*)&_hTransform->stScaleVector.xX = *(int*)&_p_stScale->xX;
-        *(int*)&_hTransform->stScaleVector.xY = *(int*)&_p_stScale->xY;
-        *(int*)&_hTransform->stScaleVector.xZ = *(int*)&_p_stScale->xZ;
+        MTH3D_M_vCopyVector(&_hTransform->stScaleVector, _p_stScale);
         _hTransform->eType = MAT_eTransform_RotationScale;
         break;
     }
@@ -451,22 +380,14 @@ void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation
     case MAT_eTransform_Zoom:
     case MAT_eTransform_Scale:
         _hDest->eType = MAT_eTransform_Translation;
-        _hDest->stTransformMatrix.stCol_0.xX = 1.0f;
-        _hDest->stTransformMatrix.stCol_0.xY = 0.0f;
-        _hDest->stTransformMatrix.stCol_0.xZ = 0.0f;
+        MTH3D_M_vSetVectorElements(&_hDest->stTransformMatrix.stCol_0, 1.0f, 0.0f, 0.0f);
         _hDest->stTransformMatrix.stCol_0.xW = 0.0f;
-        _hDest->stTransformMatrix.stCol_1.xX = 0.0f;
-        _hDest->stTransformMatrix.stCol_1.xY = 1.0f;
-        _hDest->stTransformMatrix.stCol_1.xZ = 0.0f;
+        MTH3D_M_vSetVectorElements(&_hDest->stTransformMatrix.stCol_1, 0.0f, 1.0f, 0.0f);
         _hDest->stTransformMatrix.stCol_1.xW = 0.0f;
-        _hDest->stTransformMatrix.stCol_2.xX = 0.0f;
-        _hDest->stTransformMatrix.stCol_2.xY = 0.0f;
-        _hDest->stTransformMatrix.stCol_2.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&_hDest->stTransformMatrix.stCol_2, 0.0f, 0.0f, 1.0f);
         _hDest->stTransformMatrix.stCol_2.xW = 0.0f;
         MAT_vCopyVec4(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
-        _hDest->stScaleVector.xX = 1.0f;
-        _hDest->stScaleVector.xY = 1.0f;
-        _hDest->stScaleVector.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&_hDest->stScaleVector, 1.0f, 1.0f, 1.0f);
         _hDest->stScaleVector.xW = 1.0f;
         break;
 
@@ -474,27 +395,19 @@ void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation
     case MAT_eTransform_RotationScale:
         _hDest->eType = MAT_eTransform_Rotation;
         xScaleConversion = 1.0f / _hSource->stScaleVector.xX;
-        _hDest->stTransformMatrix.stCol_0.xX = xScaleConversion * _hSource->stTransformMatrix.stCol_0.xX;
-        _hDest->stTransformMatrix.stCol_0.xY = xScaleConversion * _hSource->stTransformMatrix.stCol_0.xY;
-        _hDest->stTransformMatrix.stCol_0.xZ = xScaleConversion * _hSource->stTransformMatrix.stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(&_hDest->stTransformMatrix.stCol_0, xScaleConversion, &_hSource->stTransformMatrix.stCol_0);
         _hDest->stTransformMatrix.stCol_0.xW = 1.0f;
         xScaleConversion = 1.0f / _hSource->stScaleVector.xY;
-        _hDest->stTransformMatrix.stCol_1.xX = xScaleConversion * _hSource->stTransformMatrix.stCol_1.xX;
-        _hDest->stTransformMatrix.stCol_1.xY = xScaleConversion * _hSource->stTransformMatrix.stCol_1.xY;
-        _hDest->stTransformMatrix.stCol_1.xZ = xScaleConversion * _hSource->stTransformMatrix.stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(&_hDest->stTransformMatrix.stCol_1, xScaleConversion, &_hSource->stTransformMatrix.stCol_1);
         _hDest->stTransformMatrix.stCol_1.xW = 1.0f;
         xScaleConversion = 1.0f / _hSource->stScaleVector.xZ;
-        _hDest->stTransformMatrix.stCol_2.xX = xScaleConversion * _hSource->stTransformMatrix.stCol_2.xX;
-        _hDest->stTransformMatrix.stCol_2.xY = xScaleConversion * _hSource->stTransformMatrix.stCol_2.xY;
-        _hDest->stTransformMatrix.stCol_2.xZ = xScaleConversion * _hSource->stTransformMatrix.stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(&_hDest->stTransformMatrix.stCol_2, xScaleConversion, &_hSource->stTransformMatrix.stCol_2);
         _hDest->stTransformMatrix.stCol_2.xW = 1.0f;
         MAT_vCopyVec4(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
         _hDest->stTransformMatrix.stCol_2.xW = 0.0f;
         _hDest->stTransformMatrix.stCol_1.xW = 0.0f;
         _hDest->stTransformMatrix.stCol_0.xW = 0.0f;
-        _hDest->stScaleVector.xX = 1.0f;
-        _hDest->stScaleVector.xY = 1.0f;
-        _hDest->stScaleVector.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&_hDest->stScaleVector, 1.0f, 1.0f, 1.0f);
         _hDest->stScaleVector.xW = 1.0f;
         break;
 
@@ -507,9 +420,7 @@ void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation
         MAT_vCopyVec4(&p_stMatrix->stCol_1, &TmpMat.stCol_1);
         MAT_vCopyVec4(&p_stMatrix->stCol_2, &TmpMat.stCol_2);
         MAT_vCopyVec4(&p_stMatrix->stCol_3, &TmpMat.stCol_3);
-        _hDest->stScaleVector.xX = 1.0f;
-        _hDest->stScaleVector.xY = 1.0f;
-        _hDest->stScaleVector.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&_hDest->stScaleVector, 1.0f, 1.0f, 1.0f);
         _hDest->stScaleVector.xW = 1.0f;
         _hDest->eType = MAT_eTransform_Rotation;
         break;
@@ -523,18 +434,18 @@ void MAT_fn_vGetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _
     case MAT_eTransform_Identity:
     case MAT_eTransform_Translation:
     case MAT_eTransform_Rotation:
-        _p_stScaleVector->xX = 1.0f; _p_stScaleVector->xY = 1.0f; _p_stScaleVector->xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(_p_stScaleVector, 1.0f, 1.0f, 1.0f);
         break;
 
     case MAT_eTransform_Zoom:
     case MAT_eTransform_Scale:
     case MAT_eTransform_RotationZoom:
     case MAT_eTransform_RotationScale:
-        *(int*)&_p_stScaleVector->xX = *(int*)&_hTransform->stScaleVector.xX; *(int*)&_p_stScaleVector->xY = *(int*)&_hTransform->stScaleVector.xY; *(int*)&_p_stScaleVector->xZ = *(int*)&_hTransform->stScaleVector.xZ;
+        MTH3D_M_vCopyVector(_p_stScaleVector, &_hTransform->stScaleVector);
         break;
 
     case MAT_eTransform_ComplexRotationScale:
-        _p_stScaleVector->xX = 1.0f; _p_stScaleVector->xY = 1.0f; _p_stScaleVector->xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(_p_stScaleVector, 1.0f, 1.0f, 1.0f);
         break;
 
     }

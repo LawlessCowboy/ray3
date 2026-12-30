@@ -880,9 +880,7 @@ void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject_* _hSuperObjPerso, CAM_tdst
         if (CAM_fn_hGetFather(_p_stStruct->hCineinfoWork->hSuperObjectTargeted) == NULL)
         {
             _p_stStruct->cTgtPersoIsMovingRelative = _p_stStruct->cTgtPersoIsMovingAbsolute;
-            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xX = *(int*)&_p_stStruct->stTgtPersoMoveAbsolute.xX;
-            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xY = *(int*)&_p_stStruct->stTgtPersoMoveAbsolute.xY;
-            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xZ = *(int*)&_p_stStruct->stTgtPersoMoveAbsolute.xZ;
+            MTH3D_M_vCopyVector(&_p_stStruct->stTgtPersoMoveRelative, &_p_stStruct->stTgtPersoMoveAbsolute);
         }
         else
         {
@@ -920,8 +918,8 @@ void CAM_fn_vSendParametersToParsing(CAM_tdstUpdateCamera_* _p_stStruct)
 
     p_stMACDPID->m_xData0 = _p_stStruct->hCineinfoWork->xAngleTheta;
 
-    *(int*)&p_stMACDPID->m_stData1.xX = *(int*)&_p_stStruct->stCptPos.stTarget.xX; *(int*)&p_stMACDPID->m_stData1.xY = *(int*)&_p_stStruct->stCptPos.stTarget.xY; *(int*)&p_stMACDPID->m_stData1.xZ = *(int*)&_p_stStruct->stCptPos.stTarget.xZ;
-    *(int*)&p_stMACDPID->m_stData2.xX = *(int*)&_p_stStruct->stCptPos.stMovePos.xX; *(int*)&p_stMACDPID->m_stData2.xY = *(int*)&_p_stStruct->stCptPos.stMovePos.xY; *(int*)&p_stMACDPID->m_stData2.xZ = *(int*)&_p_stStruct->stCptPos.stMovePos.xZ;
+    MTH3D_M_vCopyVector(&p_stMACDPID->m_stData1, &_p_stStruct->stCptPos.stTarget);
+    MTH3D_M_vCopyVector(&p_stMACDPID->m_stData2, &_p_stStruct->stCptPos.stMovePos);
 
     p_stMACDPID->m_stData6.m_stAxis.xX = _p_stStruct->stCptPos.xLinearSpeed;
     if (_p_stStruct->hCineinfoWork->xLinearIncreaseSpeed == 0.0f)
@@ -941,9 +939,9 @@ void CAM_fn_vSendParametersToParsing(CAM_tdstUpdateCamera_* _p_stStruct)
     p_stMACDPID->m_stData3.xY = _p_stStruct->hCineinfoWork->xTargetIncreaseSpeed;
     p_stMACDPID->m_stData3.xZ = _p_stStruct->hCineinfoWork->xTargetDecreaseSpeed;
 
-    *(int*)&p_stMACDPID->m_stData10.xX = *(int*)&_p_stStruct->stTargetedPersoPos.xX; *(int*)&p_stMACDPID->m_stData10.xY = *(int*)&_p_stStruct->stTargetedPersoPos.xY; *(int*)&p_stMACDPID->m_stData10.xZ = *(int*)&_p_stStruct->stTargetedPersoPos.xZ;
+    MTH3D_M_vCopyVector(&p_stMACDPID->m_stData10, &_p_stStruct->stTargetedPersoPos);
 
-    *(int*)&p_stMACDPID->m_stData12.xX = *(int*)&_p_stStruct->stCptPos.stRefAxisZ.xX; *(int*)&p_stMACDPID->m_stData12.xY = *(int*)&_p_stStruct->stCptPos.stRefAxisZ.xY; *(int*)&p_stMACDPID->m_stData12.xZ = *(int*)&_p_stStruct->stCptPos.stRefAxisZ.xZ;
+    MTH3D_M_vCopyVector(&p_stMACDPID->m_stData12, &_p_stStruct->stCptPos.stRefAxisZ);
 
     if (_p_stStruct->hCineinfo->ucVolIAFlags & 2)
     {

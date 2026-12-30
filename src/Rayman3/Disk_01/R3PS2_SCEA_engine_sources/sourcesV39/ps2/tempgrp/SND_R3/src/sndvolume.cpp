@@ -820,7 +820,12 @@ unsigned char fn_bGetVolumeLineModifierString__FiPci(int s32_ModifierId, char* p
     char ch_String[26] = "volume line modifier = %d";
     unsigned char bRet;
 
-    bRet = (unsigned char)(s32_Size >= 46); if (bRet) { sprintf(pch_Buffer, ch_String, s32_ModifierId); } return bRet;
+    bRet = (unsigned char)(s32_Size >= 46);
+    if (bRet)
+    {
+        sprintf(pch_Buffer, ch_String, s32_ModifierId);
+    }
+    return bRet;
 }
 
 namespace usnd {
@@ -828,6 +833,15 @@ struct CLanguageMng {
     static CLanguageMng* fs_roGetInst(void);
     void f_vSetCurrentLanguage(unsigned int uiLanguage);
 };
+}
+
+static inline float fn_xVolumeToDb(int s32_Volume)
+{
+    if (s32_Volume < 0)
+        s32_Volume = 0;
+    if (s32_Volume > 127)
+        s32_Volume = 127;
+    return dB[s32_Volume];
 }
 
 unsigned char fn_bSetVolumeModifier__FPCci(char* ch_buffer, int s32_volume)
@@ -841,7 +855,7 @@ unsigned char fn_bSetVolumeModifier__FPCci(char* ch_buffer, int s32_volume)
     po_FloatVar = (TTypedVar*)ro_GlobVar->fv_poGetVar(ch_buffer);
     if (po_FloatVar != NULL)
     {
-        if (s32_volume < 0) { s32_volume = 0; } if (s32_volume > 127) { s32_volume = 127; } po_FloatVar->f_vSetValue(dB[s32_volume]);
+        po_FloatVar->f_vSetValue(fn_xVolumeToDb(s32_volume));
         b_Answer = 1;
     }
     return b_Answer;

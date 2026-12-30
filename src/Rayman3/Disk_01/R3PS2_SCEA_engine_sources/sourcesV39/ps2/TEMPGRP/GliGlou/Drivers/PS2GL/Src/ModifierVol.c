@@ -4,6 +4,7 @@
 #include "r3/ENG.h"
 #include "r3/MOR.h"
 #include "r3/PS2GL.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -1277,7 +1278,6 @@ inline float MTH3D_M_xSqr3(float xX, float xY, float xZ)
             (VectDest)->xZ = xNorm * (VectDest)->xZ; \
         } \
     }
-#define MTH3D_M_vMulScalarVector(_d, _s, _a) { (_d)->xX = (_s) * (_a)->xX; (_d)->xY = (_s) * (_a)->xY; (_d)->xZ = (_s) * (_a)->xZ; }
 
 #pragma push
 #pragma optimization_level 4
@@ -1305,9 +1305,7 @@ void GLI_vDrawDynamicShadow(void)
         return;
     }
 
-    GLI_gs_stShadowLightDirectionWorld.xX = 0.0f;
-    GLI_gs_stShadowLightDirectionWorld.xY = 0.0f;
-    GLI_gs_stShadowLightDirectionWorld.xZ = -1.0f;
+    MTH3D_M_vSetVectorElements(&GLI_gs_stShadowLightDirectionWorld, 0.0f, 0.0f, -1.0f);
     MTH3D_M_vNormalizeVector(&GLI_gs_stShadowLightDirectionWorld, &GLI_gs_stShadowLightDirectionWorld);
     MAT_fn_vApplyOnVector(&GLI_gs_stShadowLightDirectionObjN, (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CameraMatrix, &GLI_gs_stShadowLightDirectionWorld);
     GLI_gs_stShadowLightDirectionObj[0] = GLI_gs_stShadowLightDirectionObjN.xX;

@@ -14,6 +14,7 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -69,7 +70,7 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstVector_* p_stVtmp;
 
     p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
-    *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
+    MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
@@ -84,7 +85,7 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+    MTH3D_M_vCopyVector(VectDest, &Vtmp);
 }
 
 void fn_vSetDistanceWaypointMin(float xDistWP)

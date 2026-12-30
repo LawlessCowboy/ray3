@@ -10,6 +10,7 @@
 #include "r3/HIE.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
@@ -1035,9 +1036,7 @@ inline void TRA_vChangeFather(HIE_tdstSuperObject_* hFather, HIE_tdstSuperObject
     if (hChild->hFatherDyn) { hChild->hFatherDyn->lNumberOfElementsDyn--;
     if (hChild->hFatherDyn->hFirstElementDyn == hChild) hChild->hFatherDyn->hFirstElementDyn = hChild->hNextBrotherDyn;
     if (hChild->hFatherDyn->hLastElementDyn == hChild) hChild->hFatherDyn->hLastElementDyn = hChild->hPrevBrotherDyn;
-    } hChild->hNextBrotherDyn = 0;
-    hChild->hPrevBrotherDyn = 0;
-    hChild->hFatherDyn = 0;
+    } LST2_M_DynamicInitElement(hChild);
     hChild->hNextBrotherDyn = 0;
     hChild->hPrevBrotherDyn = hFather->hLastElementDyn;
     hChild->hFatherDyn = hFather;
@@ -1096,7 +1095,7 @@ void fn_vEndTransition(void)
             hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hNodeInSector->hNextBrotherDyn = 0;
             hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hNodeInSector->hFatherDyn = 0;
             fn_vDesinitOneObject(hCharacter->ulTypeOfLinkedObject != 2 ? 0 : hCharacter->hLinkedObject.p_stCharacter, OTI_MapLoaded);
-            { HIE_tdstSuperObject_* hFather = (HIE_tdstSuperObject_*)gp_stNewDynamicWorld; if (hCharacter->hNextBrotherDyn) hCharacter->hNextBrotherDyn->hPrevBrotherDyn = hCharacter->hPrevBrotherDyn; if (hCharacter->hPrevBrotherDyn) hCharacter->hPrevBrotherDyn->hNextBrotherDyn = hCharacter->hNextBrotherDyn; if (hCharacter->hFatherDyn) { hCharacter->hFatherDyn->lNumberOfElementsDyn--; if (hCharacter->hFatherDyn->hFirstElementDyn == hCharacter) hCharacter->hFatherDyn->hFirstElementDyn = hCharacter->hNextBrotherDyn; if (hCharacter->hFatherDyn->hLastElementDyn == hCharacter) hCharacter->hFatherDyn->hLastElementDyn = hCharacter->hPrevBrotherDyn; } hCharacter->hNextBrotherDyn = 0; hCharacter->hPrevBrotherDyn = 0; hCharacter->hFatherDyn = 0; hCharacter->hNextBrotherDyn = 0; hCharacter->hPrevBrotherDyn = hFather->hLastElementDyn; hCharacter->hFatherDyn = hFather; if (hFather->hFirstElementDyn == 0) hFather->hFirstElementDyn = hCharacter; else hFather->hLastElementDyn->hNextBrotherDyn = hCharacter; hFather->hLastElementDyn = hCharacter; hFather->lNumberOfElementsDyn++; }
+            { HIE_tdstSuperObject_* hFather = (HIE_tdstSuperObject_*)gp_stNewDynamicWorld; LST2_M_DynamicAddTail(hFather, hCharacter); }
         }
         hCharacter = hNextCharacter; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);
     }

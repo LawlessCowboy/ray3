@@ -15,6 +15,7 @@ void HMU_fn_vEnterCriticalSection(void);
 
 extern void PS2_fn_vCreateCriticalSection(_stCriticalSection* p_stCS);
 
+#pragma auto_inline on
 void HMU_fn_vCreateCriticalSection(void)
 {
     if (HMU_g_bHMU_CS_Created == 0)
@@ -23,17 +24,12 @@ void HMU_fn_vCreateCriticalSection(void)
         HMU_g_bHMU_CS_Created = 1;
     }
 }
+#pragma auto_inline reset
 
 void HMU_fn_vEnterCriticalSection(void)
 {
     if (HMU_g_bHMU_CS_Created == 0)
-    {
-        if (HMU_g_bHMU_CS_Created == 0)
-        {
-            PS2_fn_vCreateCriticalSection(&g_stHMU_CS);
-            HMU_g_bHMU_CS_Created = 1;
-        }
-    }
+        HMU_fn_vCreateCriticalSection();
     PS2_fn_vEnterCriticalSection(&g_stHMU_CS);
 }
 

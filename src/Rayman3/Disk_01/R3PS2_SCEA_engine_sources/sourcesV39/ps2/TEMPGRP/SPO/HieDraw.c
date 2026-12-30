@@ -12,6 +12,7 @@
 #include "r3/MOR.h"
 #include "r3/MTH.h"
 #include "r3/SECT.h"
+#include "r3/Flags.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -655,7 +656,7 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
     if ((unsigned char)(_hSprObj->ulFlags & 0x20))
         return;
 
-    switch ((unsigned char)((_hSprObj->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0))
+    switch (M_bGetFlag(_hSprObj->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
     {
     default:
         return;

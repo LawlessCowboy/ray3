@@ -10,6 +10,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/HIE.h"
+#include "r3/Flags.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -110,7 +111,7 @@ void AI_fn_vInsertDsgVarInSAI(AI_tdstMind_* p_stMind);
 
 unsigned int fn_ulBrainSizeOf(void)
 {
-    return 0xC;
+    return sizeof(tdstBrain_);
 }
 
 /* Inlined mind accessor (original name unknown). Retail loads the mind before
@@ -121,6 +122,21 @@ static inline AI_tdstMind_* AI_M_p_stGetMind(tdstEngineObject_* p_stObject) { re
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 AI_tdstMind_* fn_pstAllocMind(void);
 
+inline void fn_vBrainInitValues(tdstBrain_* hBrain)
+{
+    hBrain->hLastCollidedGoThroughMaterial = (GMT_tdstGameMaterial_*)0xCDCDCDCD;
+    hBrain->bWarnMechanicsFlag = 0;
+}
+
+inline tdstBrain_* fn_h_BrainRealAlloc(void)
+{
+    tdstBrain_* hBrain = (tdstBrain_*)HMU_fn_p_vMalloc(sizeof(tdstBrain_), 0);
+
+    hBrain->p_stMind = fn_pstAllocMind();
+    fn_vBrainInitValues(hBrain);
+    return hBrain;
+}
+
 void fn_vBrainAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -130,13 +146,7 @@ void fn_vBrainAlloc(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
-    {
-        tdstBrain_* hBrain = (tdstBrain_*)HMU_fn_p_vMalloc(sizeof(tdstBrain_), 0);
-        hBrain->p_stMind = fn_pstAllocMind();
-        hBrain->hLastCollidedGoThroughMaterial = (GMT_tdstGameMaterial_*)0xCDCDCDCD;
-        hBrain->bWarnMechanicsFlag = 0;
-        p_stObject->h_Brain = hBrain;
-    }
+    p_stObject->h_Brain = fn_h_BrainRealAlloc();
 }
 
 void fn_vBrainFree(void)
@@ -171,7 +181,7 @@ void fn_vBrainInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
     case OTI_WhenGameStart:
         p_stObject->h_Brain->bActiveDuringTransition = 0;
     case OTI_MapLoaded:
-        if (!(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 8) ? 1 : 0))
+        if (!M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 8))
             fn_vSecondPassOfMindLoading(AI_M_p_stGetMind(p_stObject), fn_bIsInFix(p_stObject), eObjectInit);
         else
             fn_vReinitAI(p_stObject->h_Brain->p_stMind);

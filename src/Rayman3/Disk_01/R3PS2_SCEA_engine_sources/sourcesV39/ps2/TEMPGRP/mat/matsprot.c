@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/MAT.h"
+#include "r3/MTH3DVec.h"
 
 float sinf(float);
 float cosf(float);
@@ -246,9 +247,7 @@ inline void MTH4D_M_vCopyVector(MTH4D_tdstVector_* _p_stDst, MTH4D_tdstVector_* 
     float y = s->xY;
     float z = s->xZ;
     float w = s->xW;
-    _p_stDst->xX = x;
-    _p_stDst->xY = y;
-    _p_stDst->xZ = z;
+    MTH3D_M_vSetVectorElements(_p_stDst, x, y, z);
     _p_stDst->xW = w;
 }
 
@@ -293,9 +292,7 @@ void MAT_fn_vNormalize(MAT_tdstTransformation_* _hTransform)
     case MAT_eTransform_Scale:
         _hTransform->eType = MAT_eTransform_Translation;
         MAT_M_vSetIdentityRotationMatrix(_hTransform);
-        _hTransform->stScaleVector.xX = 1.0f;
-        _hTransform->stScaleVector.xY = 1.0f;
-        _hTransform->stScaleVector.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f);
         _hTransform->stScaleVector.xW = 1.0f;
         break;
 
@@ -347,9 +344,7 @@ void MAT_fn_vNormalize(MAT_tdstTransformation_* _hTransform)
                               p_stMatrix->stCol_0.xY,
                               p_stMatrix->stCol_0.xZ);
         MAT_M_vSetZeroW(p_stMatrix);
-        _hTransform->stScaleVector.xX = 1.0f;
-        _hTransform->stScaleVector.xY = 1.0f;
-        _hTransform->stScaleVector.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f);
         _hTransform->stScaleVector.xW = 1.0f;
         _hTransform->eType = MAT_eTransform_Rotation;
         break;
@@ -399,7 +394,7 @@ void MAT_fn_vInvertRotation(MAT_tdstTransformation_* _hDest, MAT_tdstTransformat
         p_stVec = &_hDest->stTransformMatrix.stCol_3;
         _hDest->eType = MAT_eTransform_Rotation;
         if (p_stTranspMatrix == &_hSource->stTransformMatrix) { MAT_M_vTransposeRotationMatrix(_hSource->stTransformMatrix); } else { MTH4D_fn_vInvertRotationMatrix2(p_stTranspMatrix, &_hSource->stTransformMatrix); }
-        p_stVec->xX = -_hSource->stTransformMatrix.stCol_3.xX; p_stVec->xY = -_hSource->stTransformMatrix.stCol_3.xY; p_stVec->xZ = -_hSource->stTransformMatrix.stCol_3.xZ; p_stVec->xW = 1.0f;
+        MTH3D_M_vNegVector(p_stVec, &_hSource->stTransformMatrix.stCol_3); p_stVec->xW = 1.0f;
         MTH4D_fn_vMulMatrixVectorWithoutBuffer(p_stVec, p_stTranspMatrix, p_stVec);
         MAT_M_vSetUnitScale(_hDest);
         break;
@@ -583,29 +578,19 @@ void MAT_fn_vSetXRotation(MAT_tdstTransformation_* _hTransform, float _xXAngle)
 
     _hTransform->eType = MAT_eTransform_Rotation;
 
-    _hTransform->stTransformMatrix.stCol_0.xX = 1.0f;
-    _hTransform->stTransformMatrix.stCol_0.xY = 0.0f;
-    _hTransform->stTransformMatrix.stCol_0.xZ = 0.0f;
+    MTH3D_M_vSetVectorElements(&_hTransform->stTransformMatrix.stCol_0, 1.0f, 0.0f, 0.0f);
     _hTransform->stTransformMatrix.stCol_0.xW = 0.0f;
 
-    _hTransform->stTransformMatrix.stCol_1.xX = 0.0f;
-    _hTransform->stTransformMatrix.stCol_1.xY = xCos;
-    _hTransform->stTransformMatrix.stCol_1.xZ = xSin;
+    MTH3D_M_vSetVectorElements(&_hTransform->stTransformMatrix.stCol_1, 0.0f, xCos, xSin);
     _hTransform->stTransformMatrix.stCol_1.xW = 0.0f;
 
-    _hTransform->stTransformMatrix.stCol_2.xX = 0.0f;
-    _hTransform->stTransformMatrix.stCol_2.xY = -xSin;
-    _hTransform->stTransformMatrix.stCol_2.xZ = xCos;
+    MTH3D_M_vSetVectorElements(&_hTransform->stTransformMatrix.stCol_2, 0.0f, -xSin, xCos);
     _hTransform->stTransformMatrix.stCol_2.xW = 0.0f;
 
-    _hTransform->stTransformMatrix.stCol_3.xX = 0.0f;
-    _hTransform->stTransformMatrix.stCol_3.xY = 0.0f;
-    _hTransform->stTransformMatrix.stCol_3.xZ = 0.0f;
+    MTH3D_M_vNullVector(&_hTransform->stTransformMatrix.stCol_3);
     _hTransform->stTransformMatrix.stCol_3.xW = 1.0f;
 
-    _hTransform->stScaleVector.xX = 1.0f;
-    _hTransform->stScaleVector.xY = 1.0f;
-    _hTransform->stScaleVector.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f);
     _hTransform->stScaleVector.xW = 1.0f;
 }
 
@@ -619,29 +604,19 @@ void MAT_fn_vSetZRotation(MAT_tdstTransformation_* _hTransform, float _xXAngle)
 
     _hTransform->eType = MAT_eTransform_Rotation;
 
-    _hTransform->stTransformMatrix.stCol_0.xX = xCos;
-    _hTransform->stTransformMatrix.stCol_0.xY = xSin;
-    _hTransform->stTransformMatrix.stCol_0.xZ = 0.0f;
+    MTH3D_M_vSetVectorElements(&_hTransform->stTransformMatrix.stCol_0, xCos, xSin, 0.0f);
     _hTransform->stTransformMatrix.stCol_0.xW = 0.0f;
 
-    _hTransform->stTransformMatrix.stCol_1.xX = -xSin;
-    _hTransform->stTransformMatrix.stCol_1.xY = xCos;
-    _hTransform->stTransformMatrix.stCol_1.xZ = 0.0f;
+    MTH3D_M_vSetVectorElements(&_hTransform->stTransformMatrix.stCol_1, -xSin, xCos, 0.0f);
     _hTransform->stTransformMatrix.stCol_1.xW = 0.0f;
 
-    _hTransform->stTransformMatrix.stCol_2.xX = 0.0f;
-    _hTransform->stTransformMatrix.stCol_2.xY = 0.0f;
-    _hTransform->stTransformMatrix.stCol_2.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&_hTransform->stTransformMatrix.stCol_2, 0.0f, 0.0f, 1.0f);
     _hTransform->stTransformMatrix.stCol_2.xW = 0.0f;
 
-    _hTransform->stTransformMatrix.stCol_3.xX = 0.0f;
-    _hTransform->stTransformMatrix.stCol_3.xY = 0.0f;
-    _hTransform->stTransformMatrix.stCol_3.xZ = 0.0f;
+    MTH3D_M_vNullVector(&_hTransform->stTransformMatrix.stCol_3);
     _hTransform->stTransformMatrix.stCol_3.xW = 1.0f;
 
-    _hTransform->stScaleVector.xX = 1.0f;
-    _hTransform->stScaleVector.xY = 1.0f;
-    _hTransform->stScaleVector.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f);
     _hTransform->stScaleVector.xW = 1.0f;
 }
 
@@ -657,26 +632,14 @@ void MAT_fn_vGetRotationMatrix(MAT_tdstTransformation_* _hTransform, MTH3D_tdstM
     case MAT_eTransform_Translation:
     case MAT_eTransform_Zoom:
     case MAT_eTransform_Scale:
-        _p_stRotationMatrix->stCol_0.xX = 1.0f;
-        _p_stRotationMatrix->stCol_0.xY = 0.0f;
-        _p_stRotationMatrix->stCol_0.xZ = 0.0f;
-        _p_stRotationMatrix->stCol_1.xX = 0.0f;
-        _p_stRotationMatrix->stCol_1.xY = 1.0f;
-        _p_stRotationMatrix->stCol_1.xZ = 0.0f;
-        _p_stRotationMatrix->stCol_2.xX = 0.0f;
-        _p_stRotationMatrix->stCol_2.xY = 0.0f;
-        _p_stRotationMatrix->stCol_2.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&_p_stRotationMatrix->stCol_0, 1.0f, 0.0f, 0.0f);
+        MTH3D_M_vSetVectorElements(&_p_stRotationMatrix->stCol_1, 0.0f, 1.0f, 0.0f);
+        MTH3D_M_vSetVectorElements(&_p_stRotationMatrix->stCol_2, 0.0f, 0.0f, 1.0f);
         break;
     case MAT_eTransform_Rotation:
-        ((unsigned int*)&_p_stRotationMatrix->stCol_0)[0] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_0)[0];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_0)[1] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_0)[1];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_0)[2] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_0)[2];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_1)[0] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_1)[0];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_1)[1] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_1)[1];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_1)[2] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_1)[2];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_2)[0] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_2)[0];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_2)[1] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_2)[1];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_2)[2] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_2)[2];
+        MTH3D_M_vCopyVector(&_p_stRotationMatrix->stCol_0, &_hTransform->stTransformMatrix.stCol_0);
+        MTH3D_M_vCopyVector(&_p_stRotationMatrix->stCol_1, &_hTransform->stTransformMatrix.stCol_1);
+        MTH3D_M_vCopyVector(&_p_stRotationMatrix->stCol_2, &_hTransform->stTransformMatrix.stCol_2);
         break;
     case MAT_eTransform_RotationZoom:
     case MAT_eTransform_RotationScale:
@@ -692,9 +655,7 @@ void MAT_fn_vGetRotationMatrix(MAT_tdstTransformation_* _hTransform, MTH3D_tdstM
         break;
     case MAT_eTransform_ComplexRotationScale:
         MAT_fn_vQuatToMatrix(&TmpMat, _hTransform->stScaleVector.xX, _hTransform->stScaleVector.xY, _hTransform->stScaleVector.xZ, _hTransform->stScaleVector.xW);
-        ((unsigned int*)&_p_stRotationMatrix->stCol_0)[0] = ((unsigned int*)&TmpMat.stCol_0)[0];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_0)[1] = ((unsigned int*)&TmpMat.stCol_0)[1];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_0)[2] = ((unsigned int*)&TmpMat.stCol_0)[2];
+        MTH3D_M_vCopyVector(&_p_stRotationMatrix->stCol_0, &TmpMat.stCol_0);
         ((unsigned int*)&_p_stRotationMatrix->stCol_1)[0] = ((unsigned int*)&TmpMat.stCol_1)[0];
         ((unsigned int*)&_p_stRotationMatrix->stCol_1)[1] = ((unsigned int*)&TmpMat.stCol_1)[1];
         ((unsigned int*)&_p_stRotationMatrix->stCol_1)[2] = ((unsigned int*)&TmpMat.stCol_1)[2];
@@ -717,44 +678,24 @@ void MAT_fn_vGetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdst
     case MAT_eTransform_Translation:
     case MAT_eTransform_Zoom:
     case MAT_eTransform_Scale:
-        _p_stVecI->xX = 1.0f;
-        _p_stVecI->xY = 0.0f;
-        _p_stVecI->xZ = 0.0f;
-        _p_stVecJ->xX = 0.0f;
-        _p_stVecJ->xY = 1.0f;
-        _p_stVecJ->xZ = 0.0f;
-        _p_stVecK->xX = 0.0f;
-        _p_stVecK->xY = 0.0f;
-        _p_stVecK->xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(_p_stVecI, 1.0f, 0.0f, 0.0f);
+        MTH3D_M_vSetVectorElements(_p_stVecJ, 0.0f, 1.0f, 0.0f);
+        MTH3D_M_vSetVectorElements(_p_stVecK, 0.0f, 0.0f, 1.0f);
         break;
     case MAT_eTransform_Rotation:
-        ((unsigned int*)_p_stVecI)[0] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_0)[0];
-        ((unsigned int*)_p_stVecI)[1] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_0)[1];
-        ((unsigned int*)_p_stVecI)[2] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_0)[2];
-        ((unsigned int*)_p_stVecJ)[0] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_1)[0];
-        ((unsigned int*)_p_stVecJ)[1] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_1)[1];
-        ((unsigned int*)_p_stVecJ)[2] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_1)[2];
-        ((unsigned int*)_p_stVecK)[0] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_2)[0];
-        ((unsigned int*)_p_stVecK)[1] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_2)[1];
-        ((unsigned int*)_p_stVecK)[2] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_2)[2];
+        MTH3D_M_vCopyVector(_p_stVecI, &_hTransform->stTransformMatrix.stCol_0);
+        MTH3D_M_vCopyVector(_p_stVecJ, &_hTransform->stTransformMatrix.stCol_1);
+        MTH3D_M_vCopyVector(_p_stVecK, &_hTransform->stTransformMatrix.stCol_2);
         break;
     case MAT_eTransform_RotationZoom:
     case MAT_eTransform_RotationScale:
-        _p_stVecI->xX = (1.0f / _hTransform->stScaleVector.xX) * _hTransform->stTransformMatrix.stCol_0.xX;
-        _p_stVecI->xY = (1.0f / _hTransform->stScaleVector.xX) * _hTransform->stTransformMatrix.stCol_0.xY;
-        _p_stVecI->xZ = (1.0f / _hTransform->stScaleVector.xX) * _hTransform->stTransformMatrix.stCol_0.xZ;
-        _p_stVecJ->xX = (1.0f / _hTransform->stScaleVector.xY) * _hTransform->stTransformMatrix.stCol_1.xX;
-        _p_stVecJ->xY = (1.0f / _hTransform->stScaleVector.xY) * _hTransform->stTransformMatrix.stCol_1.xY;
-        _p_stVecJ->xZ = (1.0f / _hTransform->stScaleVector.xY) * _hTransform->stTransformMatrix.stCol_1.xZ;
-        _p_stVecK->xX = (1.0f / _hTransform->stScaleVector.xZ) * _hTransform->stTransformMatrix.stCol_2.xX;
-        _p_stVecK->xY = (1.0f / _hTransform->stScaleVector.xZ) * _hTransform->stTransformMatrix.stCol_2.xY;
-        _p_stVecK->xZ = (1.0f / _hTransform->stScaleVector.xZ) * _hTransform->stTransformMatrix.stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(_p_stVecI, (1.0f / _hTransform->stScaleVector.xX), &_hTransform->stTransformMatrix.stCol_0);
+        MTH3D_M_vMulScalarVector(_p_stVecJ, (1.0f / _hTransform->stScaleVector.xY), &_hTransform->stTransformMatrix.stCol_1);
+        MTH3D_M_vMulScalarVector(_p_stVecK, (1.0f / _hTransform->stScaleVector.xZ), &_hTransform->stTransformMatrix.stCol_2);
         break;
     case MAT_eTransform_ComplexRotationScale:
         MAT_fn_vQuatToMatrix(&TmpMat, _hTransform->stScaleVector.xX, _hTransform->stScaleVector.xY, _hTransform->stScaleVector.xZ, _hTransform->stScaleVector.xW);
-        ((unsigned int*)_p_stVecI)[0] = ((unsigned int*)&TmpMat.stCol_0)[0];
-        ((unsigned int*)_p_stVecI)[1] = ((unsigned int*)&TmpMat.stCol_0)[1];
-        ((unsigned int*)_p_stVecI)[2] = ((unsigned int*)&TmpMat.stCol_0)[2];
+        MTH3D_M_vCopyVector(_p_stVecI, &TmpMat.stCol_0);
         ((unsigned int*)_p_stVecJ)[0] = ((unsigned int*)&TmpMat.stCol_1)[0];
         ((unsigned int*)_p_stVecJ)[1] = ((unsigned int*)&TmpMat.stCol_1)[1];
         ((unsigned int*)_p_stVecJ)[2] = ((unsigned int*)&TmpMat.stCol_1)[2];
@@ -773,25 +714,17 @@ void MAT_fn_vGetRotationVectorBaseI(MAT_tdstTransformation_* _hTransform, MTH3D_
     case MAT_eTransform_Translation:
     case MAT_eTransform_Zoom:
     case MAT_eTransform_Scale:
-        _p_stVecI->xX = 1.0f;
-        _p_stVecI->xY = 0.0f;
-        _p_stVecI->xZ = 0.0f;
+        MTH3D_M_vSetVectorElements(_p_stVecI, 1.0f, 0.0f, 0.0f);
         break;
     case MAT_eTransform_Rotation:
-        ((unsigned int*)_p_stVecI)[0] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_0)[0];
-        ((unsigned int*)_p_stVecI)[1] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_0)[1];
-        ((unsigned int*)_p_stVecI)[2] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_0)[2];
+        MTH3D_M_vCopyVector(_p_stVecI, &_hTransform->stTransformMatrix.stCol_0);
         break;
     case MAT_eTransform_RotationZoom:
     case MAT_eTransform_RotationScale:
-        _p_stVecI->xX = (1.0f / _hTransform->stScaleVector.xX) * _hTransform->stTransformMatrix.stCol_0.xX;
-        _p_stVecI->xY = (1.0f / _hTransform->stScaleVector.xX) * _hTransform->stTransformMatrix.stCol_0.xY;
-        _p_stVecI->xZ = (1.0f / _hTransform->stScaleVector.xX) * _hTransform->stTransformMatrix.stCol_0.xZ;
+        MTH3D_M_vMulScalarVector(_p_stVecI, (1.0f / _hTransform->stScaleVector.xX), &_hTransform->stTransformMatrix.stCol_0);
         break;
     case MAT_eTransform_ComplexRotationScale:
-        _p_stVecI->xX = 1.0f;
-        _p_stVecI->xY = 0.0f;
-        _p_stVecI->xZ = 0.0f;
+        MTH3D_M_vSetVectorElements(_p_stVecI, 1.0f, 0.0f, 0.0f);
         break;
     }
 }
@@ -806,20 +739,14 @@ void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation_* _hTransform, MTH3D_
     case MAT_eTransform_Translation:
     case MAT_eTransform_Zoom:
     case MAT_eTransform_Scale:
-        _p_stVecJ->xX = 0.0f;
-        _p_stVecJ->xY = 1.0f;
-        _p_stVecJ->xZ = 0.0f;
+        MTH3D_M_vSetVectorElements(_p_stVecJ, 0.0f, 1.0f, 0.0f);
         break;
     case MAT_eTransform_Rotation:
-        ((unsigned int*)_p_stVecJ)[0] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_1)[0];
-        ((unsigned int*)_p_stVecJ)[1] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_1)[1];
-        ((unsigned int*)_p_stVecJ)[2] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_1)[2];
+        MTH3D_M_vCopyVector(_p_stVecJ, &_hTransform->stTransformMatrix.stCol_1);
         break;
     case MAT_eTransform_RotationZoom:
     case MAT_eTransform_RotationScale:
-        _p_stVecJ->xX = (1.0f / _hTransform->stScaleVector.xY) * _hTransform->stTransformMatrix.stCol_1.xX;
-        _p_stVecJ->xY = (1.0f / _hTransform->stScaleVector.xY) * _hTransform->stTransformMatrix.stCol_1.xY;
-        _p_stVecJ->xZ = (1.0f / _hTransform->stScaleVector.xY) * _hTransform->stTransformMatrix.stCol_1.xZ;
+        MTH3D_M_vMulScalarVector(_p_stVecJ, (1.0f / _hTransform->stScaleVector.xY), &_hTransform->stTransformMatrix.stCol_1);
         break;
     case MAT_eTransform_ComplexRotationScale:
         MAT_fn_vQuatToMatrix(&TmpMat, _hTransform->stScaleVector.xX, _hTransform->stScaleVector.xY, _hTransform->stScaleVector.xZ, _hTransform->stScaleVector.xW);
@@ -838,25 +765,17 @@ void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation_* _hTransform, MTH3D_
     case MAT_eTransform_Translation:
     case MAT_eTransform_Zoom:
     case MAT_eTransform_Scale:
-        _p_stVecK->xX = 0.0f;
-        _p_stVecK->xY = 0.0f;
-        _p_stVecK->xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(_p_stVecK, 0.0f, 0.0f, 1.0f);
         break;
     case MAT_eTransform_Rotation:
-        ((unsigned int*)_p_stVecK)[0] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_2)[0];
-        ((unsigned int*)_p_stVecK)[1] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_2)[1];
-        ((unsigned int*)_p_stVecK)[2] = ((unsigned int*)&_hTransform->stTransformMatrix.stCol_2)[2];
+        MTH3D_M_vCopyVector(_p_stVecK, &_hTransform->stTransformMatrix.stCol_2);
         break;
     case MAT_eTransform_RotationZoom:
     case MAT_eTransform_RotationScale:
-        _p_stVecK->xX = (1.0f / _hTransform->stScaleVector.xZ) * _hTransform->stTransformMatrix.stCol_2.xX;
-        _p_stVecK->xY = (1.0f / _hTransform->stScaleVector.xZ) * _hTransform->stTransformMatrix.stCol_2.xY;
-        _p_stVecK->xZ = (1.0f / _hTransform->stScaleVector.xZ) * _hTransform->stTransformMatrix.stCol_2.xZ;
+        MTH3D_M_vMulScalarVector(_p_stVecK, (1.0f / _hTransform->stScaleVector.xZ), &_hTransform->stTransformMatrix.stCol_2);
         break;
     case MAT_eTransform_ComplexRotationScale:
-        _p_stVecK->xX = 0.0f;
-        _p_stVecK->xY = 0.0f;
-        _p_stVecK->xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(_p_stVecK, 0.0f, 0.0f, 1.0f);
         break;
     }
 }
@@ -870,17 +789,13 @@ static inline void MAT_vSwapFloats(float* a, float* b)
 
 static inline void MAT_vSetVec4(MTH4D_tdstVector_* d, float x, float y, float z, float w)
 {
-    d->xX = x;
-    d->xY = y;
-    d->xZ = z;
+    MTH3D_M_vSetVectorElements(d, x, y, z);
     d->xW = w;
 }
 
 static inline void MAT_vSetRotVec(MTH4D_tdstVector_* d, MTH3D_tdstVector_* s)
 {
-    *(int*)&d->xX = *(int*)&s->xX;
-    *(int*)&d->xY = *(int*)&s->xY;
-    *(int*)&d->xZ = *(int*)&s->xZ;
+    MTH3D_M_vCopyVector(d, s);
     d->xW = 1.0f;
 }
 
@@ -935,9 +850,7 @@ void MAT_fn_vSetRotationMatrix(MAT_tdstTransformation_* _hTransform, MTH3D_tdstM
         MAT_M_vSetRotationVector(TmpMat.stCol_0, &_p_stRotationMatrix->stCol_0);
         MAT_vSetRotVec(&TmpMat.stCol_1, &_p_stRotationMatrix->stCol_1);
         MAT_vSetRotVec(&TmpMat.stCol_2, &_p_stRotationMatrix->stCol_2);
-        TmpMat.stCol_3.xX = 0.0f;
-        TmpMat.stCol_3.xY = 0.0f;
-        TmpMat.stCol_3.xZ = 0.0f;
+        MTH3D_M_vNullVector(&TmpMat.stCol_3);
         TmpMat.stCol_3.xW = 1.0f;
         MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(pM, &TmpMat, pM);
         MAT_fn_v_MatrixToQuat(&TmpMat, &xQX, &xQY, &xQZ, &xQW);

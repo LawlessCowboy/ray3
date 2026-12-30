@@ -168,6 +168,30 @@ for (i = 0; i < length - 3; i += 4)
     fn_vXorEncrypt(_LastKey, length, 1);
 }
 
+inline void fn_vKeyToString(unsigned char* _szString, unsigned char* _Key, int _KeyLength)
+{
+    int i;
+    int total;
+    const char* pTable;
+
+    pTable = "134M568Q9BC+=DFNG7H-JKPW2RSTLVXZ";
+    i = 0;
+    total = 0;
+
+    while (i < _KeyLength)
+    {
+        if ((total & 3) == 3)
+        {
+            _szString[total] = ' ';
+            total++;
+        }
+        _szString[total] = pTable[_Key[i]];
+        i++;
+        total++;
+    }
+    _szString[total] = 0;
+}
+
 void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages, unsigned int _Id)
 {
     unsigned int Cages_Platform_Score;
@@ -176,8 +200,6 @@ void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages
     int total;
     unsigned char Value[256];
     unsigned char Key[256];
-    unsigned char* pKey;
-    const char* pTable;
     if (_Cages > 0x3C)
     {
         _Cages = 0x3C;
@@ -214,22 +236,7 @@ void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages
         total += Key[i];
     }
     Key[iLength] = (unsigned char)(((total & 0xFF) + 1) & 0x1F);
-    pTable = "134M568Q9BC+=DFNG7H-JKPW2RSTLVXZ";
-    i = 0;
-    total = 0;
-    pKey = Key;
-    while (i < iLength + 1)
-    {
-        if ((total & 3) == 3)
-        {
-            _Key[total] = ' ';
-            total++;
-        }
-        _Key[total] = pTable[pKey[i]];
-        i++;
-        total++;
-    }
-    _Key[total] = 0;
+    fn_vKeyToString(_Key, Key, iLength + 1);
 }
 
 void fn_vInitSoundInGameMenu2D(unsigned int uiPause)

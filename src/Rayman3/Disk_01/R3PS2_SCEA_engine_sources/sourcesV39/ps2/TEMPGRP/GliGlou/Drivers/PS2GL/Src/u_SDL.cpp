@@ -4,6 +4,7 @@
 #include "r3/LST2.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -2895,9 +2896,7 @@ void GT3_DisplayAllReflections(void)
                             Pos.xY = PLICPLOCVERTEXES[Vertex][1] + FRR(-10.5f, 10.5f);
                             Pos.xZ = PLICPLOCVERTEXES[Vertex][2] + FRR(0.2f, 0.3f);
 
-                            Dir.xX = 250.0f;
-                            Dir.xY = 1.0f;
-                            Dir.xZ = 0.1f;
+                            MTH3D_M_vSetVectorElements(&Dir, 250.0f, 1.0f, 0.1f);
 
                             AGO_vAddParticle(0x20, &Pos, &Dir, (void*)g_AGO_PloufMaterial, 1.0f);
                         }

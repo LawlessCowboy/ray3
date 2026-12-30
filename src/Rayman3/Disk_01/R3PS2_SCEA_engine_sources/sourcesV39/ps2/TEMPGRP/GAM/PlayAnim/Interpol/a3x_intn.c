@@ -10,6 +10,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -197,9 +198,7 @@ inline void MAT_fn_vSetTranslationVector(MAT_tdstTransformation_* _hMatrix, MTH3
 inline void MAT_fn_vSetTranslationSub(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
     MTH3D_tdstVector_ stTranslation;
-    stTranslation.xX = _p_stA->xX - _p_stB->xX;
-    stTranslation.xY = _p_stA->xY - _p_stB->xY;
-    stTranslation.xZ = _p_stA->xZ - _p_stB->xZ;
+    MTH3D_M_vSubVector(&stTranslation, _p_stA, _p_stB);
     MAT_fn_vSetTranslationVector(_hMatrix, &stTranslation);
 }
 void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor);
@@ -476,15 +475,9 @@ MTH3D_tdstVector_* fn_p_stGetLinearSpeedVectorForInterAnim(tdstAnim3d_* _p_stAni
     else
         memcpy(&stPreviousSpeed, &gp_a3_xVectors[p_stPreviousOnlyFrame->uwNumOfSpeedVector], sizeof(stPreviousSpeed));
 
-    g_stTempoVector.xX = stNextSpeed.xX - stPreviousSpeed.xX;
-    g_stTempoVector.xY = stNextSpeed.xY - stPreviousSpeed.xY;
-    g_stTempoVector.xZ = stNextSpeed.xZ - stPreviousSpeed.xZ;
-    g_stTempoVector.xX = fRatio * g_stTempoVector.xX;
-    g_stTempoVector.xY = fRatio * g_stTempoVector.xY;
-    g_stTempoVector.xZ = fRatio * g_stTempoVector.xZ;
-    g_stTempoVector.xX = stPreviousSpeed.xX + g_stTempoVector.xX;
-    g_stTempoVector.xY = stPreviousSpeed.xY + g_stTempoVector.xY;
-    g_stTempoVector.xZ = stPreviousSpeed.xZ + g_stTempoVector.xZ;
+    MTH3D_M_vSubVector(&g_stTempoVector, &stNextSpeed, &stPreviousSpeed);
+    MTH3D_M_vMulScalarVector(&g_stTempoVector, fRatio, &g_stTempoVector);
+    MTH3D_M_vAddVector(&g_stTempoVector, &stPreviousSpeed, &g_stTempoVector);
 
     return &g_stTempoVector;
 }
@@ -1127,9 +1120,7 @@ int fn_v_MergePositions(tdstChannel_* p_stChannel, tdstAChannel_* p_stCurrentCha
         }
     }
 
-    stVector.xX = 0.0f;
-    stVector.xY = 0.0f;
-    stVector.xZ = 0.0f;
+    MTH3D_M_vNullVector(&stVector);
     for (i = 0; i < p_stCurrentChannel->ucNbInterpolatedPositions; i++)
     {
         xRatio = p_stCurrentChannel->ax_InterpolatedPositions[i].xPercent;
@@ -1152,6 +1143,7 @@ int fn_v_MergePositions(tdstChannel_* p_stChannel, tdstAChannel_* p_stCurrentCha
 
 void fn_vComputeFinalFrameMatrix(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim3d_* _p_stAnim3d, float _xFrame)
 {
+    unsigned short uwFrame;
     unsigned short uwCnt1;
     tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
     tdstChannel_* p_stCurrentChannel;
@@ -1162,7 +1154,8 @@ void fn_vComputeFinalFrameMatrix(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim
        prototype in scope here took a trailing float the definition lacks. */
     extern void fn_vComputeFinalFrameMatrixForInterAnim(HIE_tdstSuperObject_*, tdstAnim3d_*, float);
 
-    if ((unsigned short)fn_ulFrameFromFloat(_xFrame) >= _p_stAnim3d->uwNumberOfFrames)
+    uwFrame = (unsigned short)fn_ulFrameFromFloat(_xFrame);
+    if (uwFrame >= _p_stAnim3d->uwNumberOfFrames)
         return;
 
     if (_p_stAnim3d->ucFlagMergeAnim)
@@ -1175,7 +1168,7 @@ void fn_vComputeFinalFrameMatrix(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim
 
     p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(_p_stAnim3d->uwNumOfA3dGENERAL, 0);
     p_stCurrentChannel = &gp_stChannels[p_stCurrentA3dGENERAL->uwNumOfFirstChannel];
-    uwT_NTTO = gp_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + (unsigned short)fn_ulFrameFromFloat(_xFrame)].uwNumOfSavedFrame;
+    uwT_NTTO = gp_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + uwFrame].uwNumOfSavedFrame;
 
     for (uwCnt1 = 0; uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels; uwCnt1++)
     {

@@ -10,6 +10,8 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/Flags.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -93,6 +95,14 @@ void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _
 float cosf(float _xValue);
 float sinf(float _xValue);
 unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, tdstCollSet_* _hCollSet, short _wIndex);
+
+/* Privileged state of a zone of the character; 3 without a collision set. */
+inline unsigned char ZDX_eGetPrivilegedActivationZone(HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType, short _wIndex)
+{
+    if (_hCharacter->hLinkedObject.p_stCharacter->h_CollSet)
+        return CS_fn_eGetPrivilegedActivationZone(_ucZoneType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet, _wIndex);
+    return 3;
+}
 tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdstSuperObject_* hSuperObj);
 tdstZoneSetList_* fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType, tdstCollSet_* _hCollSet);
 
@@ -105,10 +115,7 @@ COL_tdstCollideObject_* fn_hIsThisZoneActive(HIE_tdstSuperObject_* _hCharacter, 
     int iIndex;
     int iMax;
 
-    if (_hCharacter->hLinkedObject.p_stCharacter->h_CollSet)
-        ePrivileged = CS_fn_eGetPrivilegedActivationZone(_ucZoneType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet, _ucZoneNumber);
-    else
-        ePrivileged = 3;
+    ePrivileged = ZDX_eGetPrivilegedActivationZone(_hCharacter, _ucZoneType, _ucZoneNumber);
     if (ePrivileged == 1)
     {
         p_stZdxList = CS_fn_hGetZdxList(_ucZoneType, _hCharacter);
@@ -181,6 +188,13 @@ void COL_vEndModifyObject(COL_tdstCollideObject_* hObject);
 
 tdstZoneSetList_* fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType, tdstCollSet_* _hCollSet);
 unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, tdstCollSet_* _hCollSet);
+
+inline unsigned char ZDX_bHasNoPrivilegedActivationZone(HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType)
+{
+    if (_hCharacter->hLinkedObject.p_stCharacter->h_CollSet)
+        return CS_fn_ulGetPrivilegedActivationZoneInCollSet(_ucZoneType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet) == 0;
+    return 1;
+}
 unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, tdstCollSet_* _hCollSet, short _wIndex);
 COL_tdstCollideObject_* fn_hGetCollideZdxOfTypeAtIndex(unsigned char ucZoneType, unsigned short uwIndex, HIE_tdstSuperObject_* hSuperObj);
 COL_tdstCollideObject_* COL_fn_hTransformTableOfObjectInOneObjectForGAM(COL_tdstCollideObject_* _hGeoObj, COL_tdstCollideObject_** a_hTableOfGeoObj, short xNbOfObjects);
@@ -205,7 +219,7 @@ inline unsigned char fn_bIsCharacterInGeoObj(HIE_tdstSuperObject_* _hCharacter, 
     MTH3D_tdstVector_ stPoint;
     MAT_tdstTransformation_ stMatrix;
 
-    if ((unsigned char)((_hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) != 1)
+    if (M_bGetFlag(_hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) != 1)
         return 0;
     MAT_fn_vInvert(&stMatrix, _p_stMatrix);
     MAT_fn_vApplyOnVertex(&stPoint, &stMatrix, (MTH3D_tdstVector_*)&_hCharacter->hGlobalMatrix->stTransformMatrix.stCol_3);
@@ -459,7 +473,7 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(HIE_tdstSuperObject_* _hSuperObj
             hOther = hCharacterList->hPointerOfCharacter;
             if (_hSuperObj == hOther)
                 continue;
-            if ((unsigned char)((hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) != 1)
+            if (M_bGetFlag(hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) != 1)
                 continue;
             if (bThisActorIsAProjectile && hOther->hLinkedObject.p_stCharacter->h_CollSet && fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(hOther->hLinkedObject.p_stCharacter->h_CollSet))
                 continue;
@@ -483,7 +497,7 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(HIE_tdstSuperObject_* _hSuperObj
                 if (*_p_lCurrentNumberOfObjects < _lMaxNumberOfObjects)
                 {
                     hOther = hCharacterList->hPointerOfCharacter;
-                    if ((unsigned char)((hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) != 1)
+                    if (M_bGetFlag(hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) != 1)
                         continue;
                     if (bThisActorIsAProjectile && hOther->hLinkedObject.p_stCharacter->h_CollSet && fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(hOther->hLinkedObject.p_stCharacter->h_CollSet))
                         continue;
@@ -540,7 +554,7 @@ unsigned char fn_bIsThisZdeInClashWithCharacterZdeOfTypes(COL_tdstCollideObject_
     tdstZoneSetList_* hZoneSet;
     unsigned char ePriv;
 
-    if ((unsigned char)((_hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) != 1)
+    if (M_bGetFlag(_hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) != 1)
         return 0;
 
     hMat1 = NULL;
@@ -548,7 +562,7 @@ unsigned char fn_bIsThisZdeInClashWithCharacterZdeOfTypes(COL_tdstCollideObject_
     xI = 0;
     hZoneSet = ZDX_hGetZoneSet(_hCharacter, 2);
 
-    if ((unsigned char)(_hCharacter->hLinkedObject.p_stCharacter->h_CollSet ? CS_fn_ulGetPrivilegedActivationZoneInCollSet(2, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet) == 0 : 1))
+    if (ZDX_bHasNoPrivilegedActivationZone(_hCharacter, 2))
     {
         if (hZoneSet)
         {
@@ -573,10 +587,7 @@ unsigned char fn_bIsThisZdeInClashWithCharacterZdeOfTypes(COL_tdstCollideObject_
         uwCurrentIndexInActivation = (unsigned short)(p_stZdxIndex == NULL ? -1 : p_stZdxIndex->uwZdxIndex);
         while (xI < fn_lGetZdxListNumberOfElements(2, _hCharacter))
         {
-            if (_hCharacter->hLinkedObject.p_stCharacter->h_CollSet)
-                ePriv = CS_fn_eGetPrivilegedActivationZone(2, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet, xI);
-            else
-                ePriv = 3;
+            ePriv = ZDX_eGetPrivilegedActivationZone(_hCharacter, 2, xI);
             if (ePriv == 1 || (ePriv == 0 && uwCurrentIndexInActivation == xI))
             {
                 hStaticGeoObj = fn_hGetCollideZdxOfTypeAtIndex(2, xI, _hCharacter);
@@ -718,7 +729,7 @@ void fn_vThisTypeVsThisType(HIE_tdstSuperObject_* _hCharacter, unsigned short _w
         HIE_tdstSuperObject_* hOther = hCharacterList->hPointerOfCharacter;
         if (_hCharacter != hOther)
         {
-            if ((unsigned char)((hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1)
+            if (M_bGetFlag(hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) == 1)
             {
                 if (uwCurrentNumber < uwMaxNumber)
                 {
@@ -744,7 +755,7 @@ void fn_vThisTypeVsThisType(HIE_tdstSuperObject_* _hCharacter, unsigned short _w
             if (uwCurrentNumber < uwMaxNumber)
             {
                 HIE_tdstSuperObject_* hOther = hCharacterList->hPointerOfCharacter;
-                if ((unsigned char)((hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1)
+                if (M_bGetFlag(hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) == 1)
                 {
                     if (fn_bThisTypeFromOneVsThisTypeFromTwo(_hCharacter, _wCharacterMask, hOther, _wOthersMask))
                     {
@@ -780,7 +791,7 @@ unsigned char fn_bThisTypeFromOneVsThisTypeFromTwo(HIE_tdstSuperObject_* _hChara
     hModule = NULL;
     hZoneSet = ZDX_hGetZoneSet(_hCharacterONE, 2);
 
-    if ((unsigned char)(_hCharacterONE->hLinkedObject.p_stCharacter->h_CollSet ? CS_fn_ulGetPrivilegedActivationZoneInCollSet(2, _hCharacterONE->hLinkedObject.p_stCharacter->h_CollSet) == 0 : 1))
+    if (ZDX_bHasNoPrivilegedActivationZone(_hCharacterONE, 2))
     {
         if (hZoneSet)
         {
@@ -802,10 +813,7 @@ unsigned char fn_bThisTypeFromOneVsThisTypeFromTwo(HIE_tdstSuperObject_* _hChara
         uwCurrentIndexInActivation = (unsigned short)(p_stZdxIndex == NULL ? -1 : p_stZdxIndex->uwZdxIndex);
         while (xI < fn_lGetZdxListNumberOfElements(2, _hCharacterONE))
         {
-            if (_hCharacterONE->hLinkedObject.p_stCharacter->h_CollSet)
-                ePriv = CS_fn_eGetPrivilegedActivationZone(2, _hCharacterONE->hLinkedObject.p_stCharacter->h_CollSet, xI);
-            else
-                ePriv = 3;
+            ePriv = ZDX_eGetPrivilegedActivationZone(_hCharacterONE, 2, xI);
             if (ePriv == 1 || (ePriv == 0 && uwCurrentIndexInActivation == xI))
             {
                 hGeoObj1 = fn_hGetCollideZdxOfTypeAtIndex(2, xI, _hCharacterONE);
@@ -881,10 +889,7 @@ unsigned char fn_bIsCharacterTWODetectedByCharacterOne(HIE_tdstSuperObject_* _hC
     uwCurrentIndexInActivation = (unsigned short)(p_stZdxIndex == NULL ? -1 : p_stZdxIndex->uwZdxIndex);
     while (xI < fn_lGetZdxListNumberOfElements(0, _hCharacterONE))
     {
-        if (_hCharacterONE->hLinkedObject.p_stCharacter->h_CollSet)
-            ePriv = CS_fn_eGetPrivilegedActivationZone(0, _hCharacterONE->hLinkedObject.p_stCharacter->h_CollSet, xI);
-        else
-            ePriv = 3;
+        ePriv = ZDX_eGetPrivilegedActivationZone(_hCharacterONE, 0, xI);
         if (ePriv == 1 || (ePriv == 0 && uwCurrentIndexInActivation == xI))
         {
             hGeoObj1 = fn_hGetCollideZdxOfTypeAtIndex(0, xI, _hCharacterONE);
@@ -931,7 +936,7 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstVector_* p_stVtmp;
 
     p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
-    ((unsigned int*)&Vtmp)[0] = ((unsigned int*)VectA)[0]; ((unsigned int*)&Vtmp)[1] = ((unsigned int*)VectA)[1]; ((unsigned int*)&Vtmp)[2] = ((unsigned int*)VectA)[2];
+    MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
@@ -946,7 +951,7 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
-    ((unsigned int*)VectDest)[0] = ((unsigned int*)&Vtmp)[0]; ((unsigned int*)VectDest)[1] = ((unsigned int*)&Vtmp)[1]; ((unsigned int*)VectDest)[2] = ((unsigned int*)&Vtmp)[2];
+    MTH3D_M_vCopyVector(VectDest, &Vtmp);
 }
 
 void fn_vDetectAllObjectsInThisModule(HIE_tdstSuperObject_* _hCharacter, COL_tdstCollideObject_* _hModule, MAT_tdstTransformation_* _p_stMatrix, HIE_tdstSuperObject_** _p_hSuperObjTable, int _lMaxNumberOfObjects, int* _lCurrentNumberOfObjects)
@@ -960,7 +965,7 @@ void fn_vDetectAllObjectsInThisModule(HIE_tdstSuperObject_* _hCharacter, COL_tds
         HIE_tdstSuperObject_* hOther = hCharacterList->hPointerOfCharacter;
         if (_hCharacter != hOther)
         {
-            if ((unsigned char)((hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1)
+            if (M_bGetFlag(hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) == 1)
             {
                 if (fn_bIsCharacterInGeoObj(hOther, _hModule, _p_stMatrix))
                 {
@@ -984,7 +989,7 @@ void fn_vDetectAllObjectsInThisModule(HIE_tdstSuperObject_* _hCharacter, COL_tds
             for (hCharacterList = hActivityList->hPointerOfSectorSO->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacterList != NULL; hCharacterList = hCharacterList->hNextBrotherDyn)
             {
                 HIE_tdstSuperObject_* hOther = hCharacterList->hPointerOfCharacter;
-                if ((unsigned char)((hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1)
+                if (M_bGetFlag(hOther->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) == 1)
                 {
                     if (fn_bIsCharacterInGeoObj(hOther, _hModule, _p_stMatrix))
                     {
@@ -1072,7 +1077,7 @@ COL_tdstCollideObject_* fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneTyp
     xIndex = 0;
     hZoneSet = ZDX_hGetZoneSet(_hCharacter, _ucZoneType);
 
-    if ((unsigned char)(_hCharacter->hLinkedObject.p_stCharacter->h_CollSet ? CS_fn_ulGetPrivilegedActivationZoneInCollSet(_ucZoneType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet) == 0 : 1))
+    if (ZDX_bHasNoPrivilegedActivationZone(_hCharacter, _ucZoneType))
     {
         if (hZoneSet)
         {
@@ -1091,10 +1096,7 @@ COL_tdstCollideObject_* fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneTyp
         uwCurrentIndexInActivation = (unsigned short)(p_stZdxIndex == NULL ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
         while (xI < fn_lGetZdxListNumberOfElements(_ucZoneType, _hCharacter))
         {
-            if (_hCharacter->hLinkedObject.p_stCharacter->h_CollSet)
-                ePriv = CS_fn_eGetPrivilegedActivationZone(_ucZoneType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet, xI);
-            else
-                ePriv = 3;
+            ePriv = ZDX_eGetPrivilegedActivationZone(_hCharacter, _ucZoneType, xI);
             if (ePriv == 1 || (ePriv == 0 && uwCurrentIndexInActivation == xI))
             {
                 hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(_ucZoneType, xI, _hCharacter);

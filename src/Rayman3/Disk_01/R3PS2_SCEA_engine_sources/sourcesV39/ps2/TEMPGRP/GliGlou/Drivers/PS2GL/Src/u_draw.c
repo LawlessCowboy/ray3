@@ -11,6 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/PS2GL.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -2686,12 +2687,8 @@ void GLI_CalculateBoundingBoxForElement(GEO_tdstElementIndexedTriangles_* p_stEI
             if (z > zMax) zMax = z;
             p_stListOfFacesTripled++;
         }
-        p_stMin->xX = X;
-        p_stMin->xY = Y;
-        p_stMin->xZ = Z;
-        p_stMax->xX = xMax;
-        p_stMax->xY = yMax;
-        p_stMax->xZ = zMax;
+        MTH3D_M_vSetVectorElements(p_stMin, X, Y, Z);
+        MTH3D_M_vSetVectorElements(p_stMax, xMax, yMax, zMax);
     }
 }
 

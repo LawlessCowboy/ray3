@@ -752,7 +752,15 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
 unsigned int fn_ulMSWaySizeOf(void)
 {
-    return 12;
+    return sizeof(tdstMSWay_);
+}
+
+inline tdstMSWay_* fn_h_MSWayRealAlloc(void)
+{
+    tdstMSWay_* hMSWay = (tdstMSWay_*)HMU_fn_p_vMalloc(sizeof(tdstMSWay_), 0);
+
+    MSWay_fn_vDesinitPath(hMSWay);
+    return hMSWay;
 }
 
 void fn_vMSWayAlloc(tdstEngineObject_* p_stObject)
@@ -764,11 +772,7 @@ void fn_vMSWayAlloc(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
-    {
-        tdstMSWay_* hMSWay = (tdstMSWay_*)HMU_fn_p_vMalloc(sizeof(tdstMSWay_), 0);
-        MSWay_fn_vDesinitPath(hMSWay);
-        p_stObject->h_MSWay = hMSWay;
-    }
+    p_stObject->h_MSWay = fn_h_MSWayRealAlloc();
 }
 
 void fn_vMSWayFree(tdstEngineObject_* p_stObject)

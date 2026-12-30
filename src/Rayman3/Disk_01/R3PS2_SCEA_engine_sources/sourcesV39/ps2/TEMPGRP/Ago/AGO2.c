@@ -2444,9 +2444,7 @@ unsigned char AGO2_CreateBalloon(unsigned int ulParticleType, AGO2_Part_* p, AGO
                 pParticleArray->RotationAngles.xZ = AGO2_M_xRand(-5.0f, 5.0f);
                 xNorm = AGO2_M_xRand(0.5f, 3.0f);
                 xNorm = xParam3 * xNorm;
-                pParticleArray->Direction.xX = pParticleArray->CenterPosition.xX - p->Position.xX;
-                pParticleArray->Direction.xY = pParticleArray->CenterPosition.xY - p->Position.xY;
-                pParticleArray->Direction.xZ = pParticleArray->CenterPosition.xZ - p->Position.xZ;
+                MTH3D_M_vSubVector(&pParticleArray->Direction, &pParticleArray->CenterPosition, &p->Position);
                 AGO2_vNormalizeVector(&pParticleArray->Direction);
                 MTH3D_M_vMulScalarVector(&pParticleArray->Direction, xNorm, &pParticleArray->Direction);
                 pParticleArray->fTransparency = 512.0f;
@@ -2497,9 +2495,7 @@ void AGO2_ProcessBalloon(AGO2_Part_* p)
             FoundOneValidParticle = 1;
             for (j = 0; j < 4; j++)
             {
-                CenteredPoints[j].xX = pParticleArray->Points[j].xX - pParticleArray->CenterPosition.xX;
-                CenteredPoints[j].xY = pParticleArray->Points[j].xY - pParticleArray->CenterPosition.xY;
-                CenteredPoints[j].xZ = pParticleArray->Points[j].xZ - pParticleArray->CenterPosition.xZ;
+                MTH3D_M_vSubVector(&CenteredPoints[j], &pParticleArray->Points[j], &pParticleArray->CenterPosition);
             }
             pParticleArray->Direction.xZ -= 9.81f * g_fTimeDifference * pParticleArray->f_GSpeed;
             pParticleArray->CenterPosition.xX += pParticleArray->Direction.xX * g_fTimeDifference;
@@ -2531,9 +2527,7 @@ void AGO2_ProcessBalloon(AGO2_Part_* p)
             }
             for (j = 0; j < 4; j++)
             {
-                pParticleArray->Points[j].xX = pParticleArray->CenterPosition.xX + CenteredPoints[j].xX;
-                pParticleArray->Points[j].xY = pParticleArray->CenterPosition.xY + CenteredPoints[j].xY;
-                pParticleArray->Points[j].xZ = pParticleArray->CenterPosition.xZ + CenteredPoints[j].xZ;
+                MTH3D_M_vAddVector(&pParticleArray->Points[j], &pParticleArray->CenterPosition, &CenteredPoints[j]);
             }
         }
     }
@@ -2864,18 +2858,14 @@ void AGO2_ProcessForceField(AGO2_Part_* p)
             FoundOneValidParticle = 1;
             for (j = 0; j < 4; j++)
             {
-                CenteredPoints[j].xX = pParticleArray->Points[j].xX - p->Position.xX;
-                CenteredPoints[j].xY = pParticleArray->Points[j].xY - p->Position.xY;
-                CenteredPoints[j].xZ = pParticleArray->Points[j].xZ - p->Position.xZ;
+                MTH3D_M_vSubVector(&CenteredPoints[j], &pParticleArray->Points[j], &p->Position);
                 y = sin1 * -CenteredPoints[j].xX + cos1 * CenteredPoints[j].xY;
                 CenteredPoints[j].xX = cos1 * CenteredPoints[j].xX + sin1 * CenteredPoints[j].xY;
                 CenteredPoints[j].xY = y;
             }
             for (j = 0; j < 4; j++)
             {
-                pParticleArray->Points[j].xX = p->Position.xX + CenteredPoints[j].xX;
-                pParticleArray->Points[j].xY = p->Position.xY + CenteredPoints[j].xY;
-                pParticleArray->Points[j].xZ = p->Position.xZ + CenteredPoints[j].xZ;
+                MTH3D_M_vAddVector(&pParticleArray->Points[j], &p->Position, &CenteredPoints[j]);
             }
         }
     }
@@ -2915,9 +2905,7 @@ void AGO2_DisplayCylinder(AGO2_Part_* p)
     float xNorm;
 
     radius = p->Vector1.xX;
-    DirVect.xX = p->Direction.xX - p->Position.xX;
-    DirVect.xY = p->Direction.xY - p->Position.xY;
-    DirVect.xZ = p->Direction.xZ - p->Position.xZ;
+    MTH3D_M_vSubVector(&DirVect, &p->Direction, &p->Position);
     AGO2_vNormalizeVector((MTH3D_tdstVector_*)&DirVect);
     AGO_Define_OrthogonalVectors((MTH3D_tdstVector_*)&DirVect, (MTH3D_tdstVector_*)&V1, (MTH3D_tdstVector_*)&V2);
     c1 = radius * PS2_dl_cosf(0.0f); s1 = radius * PS2_dl_sinf(0.0f);
@@ -2940,8 +2928,8 @@ void AGO2_DisplayCylinder(AGO2_Part_* p)
         P4.xY = p->Direction.xY + c1 * V1.xY + s1 * V2.xY;
         P4.xZ = p->Direction.xZ + c1 * V1.xZ + s1 * V2.xZ;
         GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&P3, (float*)&P1, (float*)&P2, (float*)&P4, CurrentV, 0.0f, OldV, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
-        P1.xX = P3.xX; P1.xY = P3.xY; P1.xZ = P3.xZ;
-        P2.xX = P4.xX; P2.xY = P4.xY; P2.xZ = P4.xZ;
+        MTH3D_M_vSetVectorElements(&P1, P3.xX, P3.xY, P3.xZ);
+        MTH3D_M_vSetVectorElements(&P2, P4.xX, P4.xY, P4.xZ);
         OldV = CurrentV;
         angle += 0.628f;
     }
@@ -3096,13 +3084,9 @@ void AGO2_vTestExploseWall(void)
                 MTH3D_M_vAddVector(&B, &B, (MTH3D_tdstVector_*)&OriginalPart.Vertices[7]);
                 MTH3D_M_vMulScalarVector(&B, 0.25f, &B);
 
-                pp->Vertices[0].xX = A.xX;
-                pp->Vertices[0].xY = A.xY;
-                pp->Vertices[0].xZ = A.xZ;
+                MTH3D_M_vSetVectorElements(&pp->Vertices[0], A.xX, A.xY, A.xZ);
 
-                pp->Vertices[3].xX = B.xX;
-                pp->Vertices[3].xY = B.xY;
-                pp->Vertices[3].xZ = B.xZ;
+                MTH3D_M_vSetVectorElements(&pp->Vertices[3], B.xX, B.xY, B.xZ);
             }
         }
     }

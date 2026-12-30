@@ -16,6 +16,7 @@
 #include "r3/VID.h"
 #include "r3/WP.h"
 #include "r3/WPArc.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct _tdstBlockResourceMem _tdstBlockResourceMem;
 typedef struct tdstLipsSynchroTable_ tdstLipsSynchroTable_;
@@ -639,7 +640,7 @@ inline void PLD_fn_vAlign(char** ppc, int iAlign)
 #define M_RD(type) (*(*(type**)&pcCMBAddress)++)
 #define M_RDP(dst) (*(void**)&(dst) = M_RD(void*))
 inline void PLD_fn_vChangeFather(HIE_tdstSuperObject_* h, HIE_tdstSuperObject_* hFather)
-{ if (h->hNextBrotherDyn) h->hNextBrotherDyn->hPrevBrotherDyn = h->hPrevBrotherDyn; if (h->hPrevBrotherDyn) h->hPrevBrotherDyn->hNextBrotherDyn = h->hNextBrotherDyn; if (h->hFatherDyn) { h->hFatherDyn->lNumberOfElementsDyn--; { HIE_tdstSuperObject_* hF = h->hFatherDyn; if (hF->hFirstElementDyn == h) hF->hFirstElementDyn = h->hNextBrotherDyn; } { HIE_tdstSuperObject_* hF = h->hFatherDyn; if (hF->hLastElementDyn == h) hF->hLastElementDyn = h->hPrevBrotherDyn; } } h->hNextBrotherDyn = NULL; h->hPrevBrotherDyn = NULL; h->hFatherDyn = NULL; h->hNextBrotherDyn = NULL; h->hPrevBrotherDyn = hFather->hLastElementDyn; h->hFatherDyn = hFather; if (hFather->hFirstElementDyn == NULL) hFather->hFirstElementDyn = h; else hFather->hLastElementDyn->hNextBrotherDyn = h; hFather->hLastElementDyn = h; hFather->lNumberOfElementsDyn++; }
+{ LST2_M_DynamicAddTail(hFather, h); }
 inline void PLD_fn_vLoadFamilyAnimations(char* _szLevelName, unsigned char ucBank)
 {
     char szAnimName[40];

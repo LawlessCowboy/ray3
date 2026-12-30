@@ -131,6 +131,16 @@ unsigned char fn_ucFindPlaceInActionTable(tdstIntelligence_* p_stIntelligence)
     return ucNbEntries;
 }
 
+inline void fn_vSetActionTableEntry(tdstIntelligence_* p_stIntelligence, unsigned char ucNEntry, unsigned char ucNRule, tdstNodeInterpret_* p_stNode, unsigned char bUsed)
+{
+    p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].bUseDefaultActionReturn = g_ucUseDefaultActionReturn;
+    p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].ucNewActionReturn = g_ucNewActionReturn;
+    p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].bUsed = bUsed;
+    p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].p_stNode = p_stNode;
+    p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].ucNumRule = ucNRule;
+    memset(&p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].stActionParam, 0, sizeof(tdstActionParam_));
+}
+
 void fn_vUseCurrentActionTableEntry(tdstIntelligence_* p_stIntelligence, unsigned char ucNRule, tdstNodeInterpret_* p_stNode)
 {
     unsigned char ucCurrentEntry;
@@ -171,7 +181,7 @@ void fn_vUnuseAllRulesWhichHaveGreaterNumRule(tdstIntelligence_* p_stIntelligenc
             {
                 if (p_stEntry->ucNumRule > ucNumRule)
                 {
-                    p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].bUseDefaultActionReturn = g_ucUseDefaultActionReturn; p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].ucNewActionReturn = g_ucNewActionReturn; p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].bUsed = 0; p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].p_stNode = NULL; p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].ucNumRule = 0; memset(&p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].stActionParam, 0, sizeof(tdstActionParam_));
+                    fn_vSetActionTableEntry(p_stIntelligence, ucCurrentEntry, 0, NULL, 0);
                     p_stIntelligence->p_stActionTable->ucNbEntriesUsed--;
                 }
             }
@@ -195,7 +205,7 @@ void fn_vUnuseAllRulesFromSchedule(tdstIntelligence_* p_stIntelligence)
             {
                 if (p_stEntry->ucNumRule == 0)
                 {
-                    p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].bUseDefaultActionReturn = g_ucUseDefaultActionReturn; p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].ucNewActionReturn = g_ucNewActionReturn; p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].bUsed = 0; p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].p_stNode = NULL; p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].ucNumRule = 0; memset(&p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].stActionParam, 0, sizeof(tdstActionParam_));
+                    fn_vSetActionTableEntry(p_stIntelligence, ucCurrentEntry, 0, NULL, 0);
                     ucNbEntries--;
                 }
             }
@@ -215,7 +225,7 @@ void fn_vInitActionTable(tdstIntelligence_* p_stIntelligence)
 
     for (ucNEntry = 0; ucNEntry < ucNbEntries; ucNEntry++)
     {
-        p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].bUseDefaultActionReturn = g_ucUseDefaultActionReturn; p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].ucNewActionReturn = g_ucNewActionReturn; p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].bUsed = 0; p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].p_stNode = NULL; p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].ucNumRule = 0; memset(&p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].stActionParam, 0, sizeof(tdstActionParam_));
+        fn_vSetActionTableEntry(p_stIntelligence, ucNEntry, 0, NULL, 0);
     }
 }
 

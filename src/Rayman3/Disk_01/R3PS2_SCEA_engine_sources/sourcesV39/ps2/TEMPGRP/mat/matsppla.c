@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/HIE.h"
+#include "r3/MTH3DVec.h"
 
 void MAT_fn_vNormQuatToMatrix(MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
 
@@ -13,9 +14,7 @@ void MAT_fn_vInitTransformationWithNormQuaternion(MAT_tdstTransformation_* _hTra
 void MAT_fn_vInitTransformationWithNormQuaternion(MAT_tdstTransformation_* _hTransform, float* _a_xQuaternion)
 {
     _hTransform->eType = 5;
-    _hTransform->stScaleVector.xX = 1.0f;
-    _hTransform->stScaleVector.xY = 1.0f;
-    _hTransform->stScaleVector.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f);
     _hTransform->stScaleVector.xW = 1.0f;
     MAT_fn_vNormQuatToMatrix(&_hTransform->stTransformMatrix, _a_xQuaternion[0], _a_xQuaternion[1], _a_xQuaternion[2], _a_xQuaternion[3]);
 }

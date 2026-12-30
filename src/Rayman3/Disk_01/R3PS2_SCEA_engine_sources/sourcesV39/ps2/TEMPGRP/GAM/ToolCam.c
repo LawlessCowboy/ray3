@@ -8,6 +8,7 @@
 #include "r3/HIE.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
@@ -953,10 +954,17 @@ void CAM_fn_vLoadCameraConstants(void);
 void GAM_fn_vSetEngineInLevelMode(void);
 void CAM_fn_vReInitCameras(void);
 
+static inline tdstViewportManagement_* CAM_fn_p_stGetViewportManagement(int _lViewportNumber)
+{
+    if ((_lViewportNumber >= 5) || (_lViewportNumber < 0))
+        return NULL;
+    return &g_stEngineStructure.a_hViewportArray[_lViewportNumber];
+}
+
 HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber)
 {
     tdstViewportManagement_* p_stViewport;
-    if ((_lViewportNumber >= 5) || (_lViewportNumber < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[_lViewportNumber];
+    p_stViewport = CAM_fn_p_stGetViewportManagement(_lViewportNumber);
     return p_stViewport->hCamera;
 }
 
@@ -964,10 +972,7 @@ void CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, HIE_tdstSuperObject_*
 {
     tdstViewportManagement_* hViewport;
 
-    if ((_lViewportNumber >= 5) || (_lViewportNumber < 0))
-        hViewport = NULL;
-    else
-        hViewport = g_stEngineStructure.a_hViewportArray + _lViewportNumber;
+    hViewport = CAM_fn_p_stGetViewportManagement(_lViewportNumber);
     hViewport->hCamera = _hCamera;
     hViewport->bValid = 1;
 }
@@ -984,7 +989,7 @@ void CAM_fn_vReInitCameras(void)
 
     for (i = 0; i <= 4; i++)
     {
-        if ((i >= 5) || (i < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[i];
+        p_stViewport = CAM_fn_p_stGetViewportManagement(i);
         p_stViewport->hTempCamera = NULL;
         p_stViewport->bValid = 0;
     }
@@ -1003,7 +1008,7 @@ void CAM_fn_vReInitCameras(void)
                 if (hIntCineinfo->bIsActive && hIntCineinfo->eTypeOfViewport != CAM_e_NoViewport)
                 {
                     lViewport = hIntCineinfo->eTypeOfViewport;
-                    if ((lViewport >= 5) || (lViewport < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[lViewport];
+                    p_stViewport = CAM_fn_p_stGetViewportManagement(lViewport);
                     p_stViewport->hCamera = hCamera;
                     p_stViewport->bValid = 1;
                 }
@@ -1036,7 +1041,7 @@ void CAM_fn_vInitCameras(void)
     }
     for (i = 0; i <= 4; i++)
     {
-        if ((i >= 5) || (i < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[i];
+        p_stViewport = CAM_fn_p_stGetViewportManagement(i);
         GLI_xCreateCamera(&p_stViewport->p_stCamera, 0x67);
         xAlphaX = 1.5f;
         xRatio = 0.75f;
@@ -1069,7 +1074,7 @@ void CAM_fn_vInvalidateViewports(void)
 
     for (i = 3; i >= 0; i--)
     {
-        if ((i >= 5) || (i < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[i];
+        p_stViewport = CAM_fn_p_stGetViewportManagement(i);
         if (p_stViewport->hCamera && !fn_bIsInFix(p_stViewport->hCamera->ulTypeOfLinkedObject != 2 ? NULL : p_stViewport->hCamera->hLinkedObject.p_stCharacter))
             p_stViewport->bValid = 0;
     }
@@ -1096,7 +1101,7 @@ void CAM_fn_vActualizeAViewport(int _lViewport)
         p_stGlobalMatrix = hCamera->hGlobalMatrix;
         MAT_fn_vGetRotationVectors(p_stGlobalMatrix, &K, &J, &I);
         stMatrix = *p_stGlobalMatrix;
-        J.xX = -J.xX; J.xY = -J.xY; J.xZ = -J.xZ;
+        MTH3D_M_vNegVector(&J, &J);
         MAT_fn_vSetRotationVectors(&stMatrix, &K, &I, &J);
         MAT_fn_vInvertRotation(&stMatrix, &stMatrix);
         p_Camera = p_stViewport->p_stCamera;
@@ -1169,7 +1174,7 @@ void CAM_fn_vCameraManagement(void)
 
     for (i = 3; i >= 0; i--)
     {
-        if ((i >= 5) || (i < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[i];
+        p_stViewport = CAM_fn_p_stGetViewportManagement(i);
         if (p_stViewport->bValid)
             CAM_fn_vActualizeAViewport(i);
     }

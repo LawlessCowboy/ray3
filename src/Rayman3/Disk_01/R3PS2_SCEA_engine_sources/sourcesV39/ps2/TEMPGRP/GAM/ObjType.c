@@ -10,6 +10,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/HIE.h"
+#include "r3/LST2Dyn.h"
 extern void* memcpy(void*, const void*, size_t);
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -99,9 +100,9 @@ unsigned char fn_ucFindFamilyIdOfFamilyType(int otType);
 
 void fn_vFirstInitObjectTypeStructure(void)
 {
-    g_stObjectTypes.hFamilyType.hFirstElementDyn = NULL; g_stObjectTypes.hFamilyType.hLastElementDyn = NULL; g_stObjectTypes.hFamilyType.lNumberOfElementsDyn = 0;
-    g_stObjectTypes.hModelType.hFirstElementDyn = NULL; g_stObjectTypes.hModelType.hLastElementDyn = NULL; g_stObjectTypes.hModelType.lNumberOfElementsDyn = 0;
-    g_stObjectTypes.hPersonalType.hFirstElementDyn = NULL; g_stObjectTypes.hPersonalType.hLastElementDyn = NULL; g_stObjectTypes.hPersonalType.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&g_stObjectTypes.hFamilyType);
+    LST2_M_DynamicInitAnchor(&g_stObjectTypes.hModelType);
+    LST2_M_DynamicInitAnchor(&g_stObjectTypes.hPersonalType);
 }
 
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
@@ -120,13 +121,12 @@ int fn_otFindFamilyTypeOfFamilyTypeName(char* szType)
     i = 0;
     hHandleToObjectTypeElement = g_stObjectTypes.hFamilyType.hFirstElementDyn;
     otType = -1;
-    if (hHandleToObjectTypeElement) {
-        do {
-            if (!strcasecmp(szType, (char*)hHandleToObjectTypeElement->szName))
-                otType = i;
-            hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn;
-            i++;
-        } while (hHandleToObjectTypeElement);
+    while (hHandleToObjectTypeElement)
+    {
+        if (!strcasecmp(szType, (char*)hHandleToObjectTypeElement->szName))
+            otType = i;
+        hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn;
+        i++;
     }
     return otType;
 }

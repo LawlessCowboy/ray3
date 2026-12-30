@@ -164,6 +164,22 @@ inline unsigned char SAI_fn_ucComputeBitPosition(unsigned char _ucMask)
     return 10;
 }
 
+static inline SAI_tdstListEntry_* SAI_fn_hCreateListEntry(void)
+{
+    SAI_tdstListEntry_* hListEntry;
+
+    hListEntry = (SAI_tdstListEntry_*)HMU_fn_p_vMalloc(sizeof(SAI_tdstListEntry_), 1);
+    if (!hListEntry)
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(8, g_ucSAIModuleId, 0, 4, -1, 255, 255, NULL);
+    }
+
+    memset(hListEntry, 0, sizeof(SAI_tdstListEntry_));
+    hListEntry->ucMemoryLevel = HMU_fn_ucGetActualNormalMemoryBlockUsed();
+    return hListEntry;
+}
+
 unsigned char SAI_fn_bInsertAnElementInList(SAI_tdstInternalStructure_* p_stInternalStructure, void* p_stData, unsigned int ulSizeOfData, unsigned short eTypeOfData, unsigned short eUserFlags)
 {
     void* p_vBeginBloc;
@@ -179,15 +195,7 @@ unsigned char SAI_fn_bInsertAnElementInList(SAI_tdstInternalStructure_* p_stInte
 
     if (!hListEntry)
     {
-        hListEntry = (SAI_tdstListEntry_*)HMU_fn_p_vMalloc(0x18, 1);
-        if (!hListEntry)
-        {
-            Erm_fn_ClearLastError(0);
-            Erm_fn_v_UpdateLastError(8, g_ucSAIModuleId, 0, 4, -1, 255, 255, NULL);
-        }
-
-        memset(hListEntry, 0, 0x18);
-        hListEntry->ucMemoryLevel = HMU_fn_ucGetActualNormalMemoryBlockUsed();
+        hListEntry = SAI_fn_hCreateListEntry();
 
         if ((eTypeOfData & 0xffff) == 0x8000)
         {

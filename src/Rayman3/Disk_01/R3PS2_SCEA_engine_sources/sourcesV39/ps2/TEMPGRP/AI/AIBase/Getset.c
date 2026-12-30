@@ -14,6 +14,7 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -175,9 +176,7 @@ unsigned char fn_ucGetFieldValue(tdeFieldId_ eFieldId, HIE_tdstSuperObject_* hSu
     p_fn_cGetFieldFunction = fn_p_fn_pGetFieldGetFunctionPtr(eFieldId);
     p_fn_vGetFieldTypeFunction = fn_p_fn_pGetFieldTypeGetFunctionPtr(eFieldType);
 
-    p_stGetSetParam->uDummy.stVectorValue.xX = 0.0f;
-    p_stGetSetParam->uDummy.stVectorValue.xY = 0.0f;
-    p_stGetSetParam->uDummy.stVectorValue.xZ = 0.0f;
+    MTH3D_M_vNullVector(&p_stGetSetParam->uDummy.stVectorValue);
     p_stGetSetParam->eType = E_vt_None;
 
     ret = p_fn_cGetFieldFunction(hSuperObjPerso, p_stGetSetParam);

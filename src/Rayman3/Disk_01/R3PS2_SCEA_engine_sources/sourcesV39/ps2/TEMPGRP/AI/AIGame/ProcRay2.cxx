@@ -7,6 +7,7 @@
 #include "r3/GMT.h"
 #include "r3/IPT.h"
 #include "r3/MOR.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct DNM_stDynamics DNM_stDynamics;
@@ -229,7 +230,6 @@ struct HIE_tdstSuperObject_ {
 
 /* Word-wise vector copy: the retail code moves MTH vectors through int
    lvalues, which CodeWarrior lowers to interleaved lw/sw pairs. */
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
 /* Word-wise view of a 3D vector, used for the retail's bit-exact copies. */
 typedef union tduVectorWords_ {
@@ -540,9 +540,7 @@ inline void AI_vCopyVectorFloats(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_*
     float _xX = _p_stSrc->xX;
     float _xY = _p_stSrc->xY;
     float _xZ = _p_stSrc->xZ;
-    _p_stDst->xX = _xX;
-    _p_stDst->xY = _xY;
-    _p_stDst->xZ = _xZ;
+    MTH3D_M_vSetVectorElements(_p_stDst, _xX, _xY, _xZ);
 }
 
 /* Whole-quadword copy of a transformation: C++ copies its fields one by one. */
@@ -1369,9 +1367,7 @@ tdstNodeInterpret_* fn_p_stSPOSuperimpoed(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
         if (hMatrix->eType == MAT_eTransform_Identity)
             hMatrix->eType = MAT_eTransform_Translation;
-        *(int*)&hMatrix->stTransformMatrix.stCol_3.xX = ((int*)&stVertex)[0];
-        *(int*)&hMatrix->stTransformMatrix.stCol_3.xY = ((int*)&stVertex)[1];
-        *(int*)&hMatrix->stTransformMatrix.stCol_3.xZ = ((int*)&stVertex)[2];
+        MTH3D_M_vCopyVector(&hMatrix->stTransformMatrix.stCol_3, &stVertex);
         hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
         if ((h_Dynam != NULL) && ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) != NULL))
             MEC_vInitTranslation(p_stDynamics, hNewSuperObjPerso, &stVertex);
@@ -1606,7 +1602,7 @@ tdstNodeInterpret_* fn_p_stTurnToPosition(HIE_tdstSuperObject_* p_SuperObjPerso,
     MAT_fn_vApplyOnVertex(&stLocalPosition, &mGlobalToPerso, &stPosition);
     if ((0.0f == stLocalPosition.xX) && (0.0f == stLocalPosition.xY) && (0.0f == stLocalPosition.xZ))
         return p_stTree;
-    stRef.xX = 0.0f; stRef.xY = -1.0f; stRef.xZ = 0.0f;
+    MTH3D_M_vSetVectorElements(&stRef, 0.0f, -1.0f, 0.0f);
     {
         stLocalPosition.xZ = 0.0f;
         float xZ = stLocalPosition.xZ;
@@ -1679,14 +1675,10 @@ tdstNodeInterpret_* fn_p_stFixePositionFade(HIE_tdstSuperObject_* p_SuperObjPers
     if (hMatrix->eType == MAT_eTransform_Identity)
         hMatrix->eType = MAT_eTransform_Translation;
     /* Not original source: retail copies the vertex as three integer words. */
-    ((int*)&hMatrix->stTransformMatrix.stCol_3)[0] = ((int*)&stVertex)[0];
-    ((int*)&hMatrix->stTransformMatrix.stCol_3)[1] = ((int*)&stVertex)[1];
-    ((int*)&hMatrix->stTransformMatrix.stCol_3)[2] = ((int*)&stVertex)[2];
+    MTH3D_M_vCopyVector(&hMatrix->stTransformMatrix.stCol_3, &stVertex);
     hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
     xX = (float)g_stEngineStructure.ulWidth / 640.0f;
-    stScale.xX = xX;
-    stScale.xY = 1.0f;
-    stScale.xZ = xX;
+    MTH3D_M_vSetVectorElements(&stScale, xX, 1.0f, xX);
     MAT_fn_vScale(hMatrix, &stScale);
     return p_stTree;
 }
@@ -2168,7 +2160,7 @@ tdstNodeInterpret_* fn_p_stSetSPOCoordinates(HIE_tdstSuperObject_* p_SuperObjPer
     hSpo = (HIE_tdstSuperObject_*)stParam.uParam.pValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     { MAT_tdstTransformation_* pMatrix = hSpo->hGlobalMatrix; stCoordinatesBefore.auWords[0] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[0]; stCoordinatesBefore.auWords[1] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[1]; stCoordinatesBefore.auWords[2] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[2]; }
-    stTranslation.xX = stParam.uParam.stVectorValue.xX - stCoordinatesBefore.stVector.xX; stTranslation.xY = stParam.uParam.stVectorValue.xY - stCoordinatesBefore.stVector.xY; stTranslation.xZ = stParam.uParam.stVectorValue.xZ - stCoordinatesBefore.stVector.xZ;
+    MTH3D_M_vSubVector(&stTranslation, &stParam.uParam.stVectorValue, &stCoordinatesBefore.stVector);
     { MAT_tdstTransformation_* pMatrix = hSpo->hGlobalMatrix; p_stCoordinatesAfter = (MTH3D_tdstVector_*)&stParam.uParam.stVectorValue; if (pMatrix->eType == MAT_eTransform_Identity) pMatrix->eType = MAT_eTransform_Translation; MTH3D_M_vCopyVector((MTH3D_tdstVector_*)&pMatrix->stTransformMatrix.stCol_3, p_stCoordinatesAfter); pMatrix->stTransformMatrix.stCol_3.xW = 1.0f; }
     hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(hSpo);
@@ -2239,23 +2231,23 @@ void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, MTH3D_tdstVect
     switch (iProcId)
     {
     case 0x1EE: case 0x1EF: case 0x1F0: case 0x1F1: case 0x1F2:
-        stV1.xX = 1.0f; stV1.xY = 0.0f; stV1.xZ = 0.0f;
-        stV2.xX = 0.0f; stV2.xY = xCos; stV2.xZ = xSin;
-        stV3.xX = 0.0f; stV3.xY = -xSin; stV3.xZ = xCos;
+        MTH3D_M_vSetVectorElements(&stV1, 1.0f, 0.0f, 0.0f);
+        MTH3D_M_vSetVectorElements(&stV2, 0.0f, xCos, xSin);
+        MTH3D_M_vSetVectorElements(&stV3, 0.0f, -xSin, xCos);
         MAT_fn_vSetIdentity(hRotationMatrix);
         MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
         break;
     case 0x1F3: case 0x1F4: case 0x1F5: case 0x1F6: case 0x1F7:
-        stV1.xX = xCos; stV1.xY = 0.0f; stV1.xZ = -xSin;
-        stV2.xX = 0.0f; stV2.xY = 1.0f; stV2.xZ = 0.0f;
-        stV3.xX = xSin; stV3.xY = 0.0f; stV3.xZ = xCos;
+        MTH3D_M_vSetVectorElements(&stV1, xCos, 0.0f, -xSin);
+        MTH3D_M_vSetVectorElements(&stV2, 0.0f, 1.0f, 0.0f);
+        MTH3D_M_vSetVectorElements(&stV3, xSin, 0.0f, xCos);
         MAT_fn_vSetIdentity(hRotationMatrix);
         MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
         break;
     case 0x1F8: case 0x1F9: case 0x1FA: case 0x1FB: case 0x1FC:
-        stV1.xX = xCos; stV1.xY = xSin; stV1.xZ = 0.0f;
-        stV2.xX = -xSin; stV2.xY = xCos; stV2.xZ = 0.0f;
-        stV3.xX = 0.0f; stV3.xY = 0.0f; stV3.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, 0.0f);
+        MTH3D_M_vSetVectorElements(&stV2, -xSin, xCos, 0.0f);
+        MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
         MAT_fn_vSetIdentity(hRotationMatrix);
         MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
         break;
@@ -2267,15 +2259,15 @@ void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, MTH3D_tdstVect
         {
             if (c > 0.0f)
             {
-                stV1.xX = xCos; stV1.xY = xSin; stV1.xZ = 0.0f;
-                stV2.xX = -xSin; stV2.xY = xCos; stV2.xZ = 0.0f;
-                stV3.xX = 0.0f; stV3.xY = 0.0f; stV3.xZ = 1.0f;
+                MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, 0.0f);
+                MTH3D_M_vSetVectorElements(&stV2, -xSin, xCos, 0.0f);
+                MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
             }
             else
             {
-                stV1.xX = xCos; stV1.xY = -xSin; stV1.xZ = 0.0f;
-                stV2.xX = xSin; stV2.xY = xCos; stV2.xZ = 0.0f;
-                stV3.xX = 0.0f; stV3.xY = 0.0f; stV3.xZ = 1.0f;
+                MTH3D_M_vSetVectorElements(&stV1, xCos, -xSin, 0.0f);
+                MTH3D_M_vSetVectorElements(&stV2, xSin, xCos, 0.0f);
+                MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
             }
             MAT_fn_vSetIdentity(hRotationMatrix);
             MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
@@ -2289,9 +2281,9 @@ void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, MTH3D_tdstVect
             MAT_fn_vNormalize(&stAxisToLocalMatrix);
             MAT_fn_vSetIdentity(&stLocalToAxisMatrix);
             MAT_fn_vInvert(&stLocalToAxisMatrix, &stAxisToLocalMatrix);
-            stV1.xX = xCos; stV1.xY = xSin; stV1.xZ = 0.0f;
-            stV2.xX = -xSin; stV2.xY = xCos; stV2.xZ = 0.0f;
-            stV3.xX = 0.0f; stV3.xY = 0.0f; stV3.xZ = 1.0f;
+            MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, 0.0f);
+            MTH3D_M_vSetVectorElements(&stV2, -xSin, xCos, 0.0f);
+            MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
             MAT_fn_vSetIdentity(&stAxisRotationMatrix);
             MAT_fn_vSetRotationVectors(&stAxisRotationMatrix, &stV1, &stV2, &stV3);
             MAT_fn_vSetIdentity(hRotationMatrix);
@@ -2343,7 +2335,7 @@ extern "C" tdstNodeInterpret_* fn_p_stSPORotate(HIE_tdstSuperObject_* p_SuperObj
     case 0x201:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         AI_vCopyVectorV(&stAxis, &stParam.uParam.stVectorValue);
-        { float x = stAxis.xX; float y = stAxis.xY; float z = stAxis.xZ; float xS; MTH_SQR3_TO(xS, x, y, z); MTH_SQRT_TO(xNorm, xS); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; stAxis.xX = xNorm * stAxis.xX; stAxis.xY = xNorm * stAxis.xY; stAxis.xZ = xNorm * stAxis.xZ; } }
+        { float x = stAxis.xX; float y = stAxis.xY; float z = stAxis.xZ; float xS; MTH_SQR3_TO(xS, x, y, z); MTH_SQRT_TO(xNorm, xS); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&stAxis, xNorm, &stAxis); } }
         break;
     }
     fn_vComputeRotationMatrix(eProcId, xRelativeAngle, &stAxis, &stRotationMatrix);
@@ -2404,9 +2396,9 @@ tdstNodeInterpret_* fn_p_stSPORotateToIdentity(HIE_tdstSuperObject_* p_SuperObjP
     hSpo = (HIE_tdstSuperObject_*)stParam.uParam.pValue;
     if (hSpo) {
         MAT_tdstTransformation_* hMatrix = hSpo->hGlobalMatrix;
-        stV1.xX = 1.0f; stV1.xY = 0.0f; stV1.xZ = 0.0f;
-        stV2.xX = 0.0f; stV2.xY = 1.0f; stV2.xZ = 0.0f;
-        stV3.xX = 0.0f; stV3.xY = 0.0f; stV3.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&stV1, 1.0f, 0.0f, 0.0f);
+        MTH3D_M_vSetVectorElements(&stV2, 0.0f, 1.0f, 0.0f);
+        MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
         MAT_fn_vSetRotationVectors(hMatrix, &stV1, &stV2, &stV3);
         hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
         HIE_fn_vComputeNewRelativeMatrix(hSpo);
@@ -2479,15 +2471,11 @@ tdstNodeInterpret_* fn_p_stSPOChangeSighting(HIE_tdstSuperObject_* p_SuperObjPer
                 stSightVector.xZ = xNorm * stSightVector.xZ;
             }
         }
-        stV1.xX = -stSightVector.xY;
-        stV1.xY = stSightVector.xX;
-        stV1.xZ = 0.0f;
+        MTH3D_M_vSetVectorElements(&stV1, -stSightVector.xY, stSightVector.xX, 0.0f);
         stV2.xX = AI_xNeg(stSightVector.xX);
         stV2.xY = AI_xNeg(stSightVector.xY);
         stV2.xZ = 0.0f;
-        stV3.xX = 0.0f;
-        stV3.xY = 0.0f;
-        stV3.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
         MAT_fn_vSetRotationVectors(hMatrix, &stV1, &stV2, &stV3);
         hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
         HIE_fn_vComputeNewRelativeMatrix(hSpo);
@@ -2524,9 +2512,7 @@ tdstNodeInterpret_* fn_p_stSPOChangeSighting(HIE_tdstSuperObject_* p_SuperObjPer
         }
         else
         {
-            stTmpVector1.xX = 0.0f;
-            stTmpVector1.xY = 0.0f;
-            stTmpVector1.xZ = 1.0f;
+            MTH3D_M_vSetVectorElements(&stTmpVector1, 0.0f, 0.0f, 1.0f);
         }
         stTmpVector2.xX = SPO_xCross(stTmpVector1.xY, stSightVector.xZ, stTmpVector1.xZ, stSightVector.xY);
         stTmpVector2.xY = SPO_xCross(stTmpVector1.xZ, stSightVector.xX, stTmpVector1.xX, stSightVector.xZ);
@@ -2650,9 +2636,7 @@ void fn_v_TranslateSOL_FromWhere(tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector_
     {
     case 0x1dd:
     case 0x1e2:
-        stRealTranslation.xX = _p_stCoordinatesAfter->xX - stPosition.xX;
-        stRealTranslation.xY = _p_stCoordinatesAfter->xY - stPosition.xY;
-        stRealTranslation.xZ = _p_stCoordinatesAfter->xZ - stPosition.xZ;
+        MTH3D_M_vSubVector(&stRealTranslation, _p_stCoordinatesAfter, &stPosition);
         break;
     case 0x1de:
     case 0x1e3:
@@ -2668,9 +2652,7 @@ void fn_v_TranslateSOL_FromWhere(tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector_
         break;
     case 0x1df:
     case 0x1e4:
-        ((int*)&stRealTranslation)[0] = ((int*)_p_stCoordinatesAfter)[0];
-        ((int*)&stRealTranslation)[1] = ((int*)_p_stCoordinatesAfter)[1];
-        ((int*)&stRealTranslation)[2] = ((int*)_p_stCoordinatesAfter)[2];
+        MTH3D_M_vCopyVector(&stRealTranslation, _p_stCoordinatesAfter);
         break;
     case 0x1e0:
     case 0x1e5:
@@ -2812,9 +2794,7 @@ inline void SOL_vCopy(MTH3D_tdstVector_* _p_stDst, volatile MTH3D_tdstVector_* _
     float _xX = _p_stSrc->xX;
     float _xY = _p_stSrc->xY;
     float _xZ = _p_stSrc->xZ;
-    _p_stDst->xX = _xX;
-    _p_stDst->xY = _xY;
-    _p_stDst->xZ = _xZ;
+    MTH3D_M_vSetVectorElements(_p_stDst, _xX, _xY, _xZ);
 }
 tdstNodeInterpret_* fn_p_stSOLEdit(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {

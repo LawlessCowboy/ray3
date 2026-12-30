@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/COL.h"
 #include "r3/GMT.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct COL_tdstElementSpheres_ COL_tdstElementSpheres_;
 typedef struct COL_tdstIndexedSphere_ COL_tdstIndexedSphere_;
@@ -63,12 +64,12 @@ inline float MTH_M_xMax(float _xA, float _xB)
 void COL_fn_vMinMaxBox2VerticesBox(MTH3D_tdstVector_* a8_stBoxDest, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint)
 {
     a8_stBoxDest[0].xX = p_stMinPoint->xX; a8_stBoxDest[0].xY = p_stMinPoint->xY; a8_stBoxDest[0].xZ = p_stMinPoint->xZ;
-    a8_stBoxDest[1].xX = p_stMinPoint->xX; a8_stBoxDest[1].xY = p_stMinPoint->xY; a8_stBoxDest[1].xZ = p_stMaxPoint->xZ;
-    a8_stBoxDest[2].xX = p_stMinPoint->xX; a8_stBoxDest[2].xY = p_stMaxPoint->xY; a8_stBoxDest[2].xZ = p_stMinPoint->xZ;
-    a8_stBoxDest[3].xX = p_stMinPoint->xX; a8_stBoxDest[3].xY = p_stMaxPoint->xY; a8_stBoxDest[3].xZ = p_stMaxPoint->xZ;
-    a8_stBoxDest[4].xX = p_stMaxPoint->xX; a8_stBoxDest[4].xY = p_stMinPoint->xY; a8_stBoxDest[4].xZ = p_stMinPoint->xZ;
-    a8_stBoxDest[5].xX = p_stMaxPoint->xX; a8_stBoxDest[5].xY = p_stMinPoint->xY; a8_stBoxDest[5].xZ = p_stMaxPoint->xZ;
-    a8_stBoxDest[6].xX = p_stMaxPoint->xX; a8_stBoxDest[6].xY = p_stMaxPoint->xY; a8_stBoxDest[6].xZ = p_stMinPoint->xZ;
+    MTH3D_M_vSetVectorElements(&a8_stBoxDest[1], p_stMinPoint->xX, p_stMinPoint->xY, p_stMaxPoint->xZ);
+    MTH3D_M_vSetVectorElements(&a8_stBoxDest[2], p_stMinPoint->xX, p_stMaxPoint->xY, p_stMinPoint->xZ);
+    MTH3D_M_vSetVectorElements(&a8_stBoxDest[3], p_stMinPoint->xX, p_stMaxPoint->xY, p_stMaxPoint->xZ);
+    MTH3D_M_vSetVectorElements(&a8_stBoxDest[4], p_stMaxPoint->xX, p_stMinPoint->xY, p_stMinPoint->xZ);
+    MTH3D_M_vSetVectorElements(&a8_stBoxDest[5], p_stMaxPoint->xX, p_stMinPoint->xY, p_stMaxPoint->xZ);
+    MTH3D_M_vSetVectorElements(&a8_stBoxDest[6], p_stMaxPoint->xX, p_stMaxPoint->xY, p_stMinPoint->xZ);
     a8_stBoxDest[7].xX = p_stMaxPoint->xX; a8_stBoxDest[7].xY = p_stMaxPoint->xY; a8_stBoxDest[7].xZ = p_stMaxPoint->xZ;
 }
 

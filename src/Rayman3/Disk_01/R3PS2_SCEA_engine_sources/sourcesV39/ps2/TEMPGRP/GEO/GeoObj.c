@@ -496,8 +496,8 @@ void GEO_vCreateObjectListOfParallelBox(GEO_tdstGeometricObject_* hObject, short
             hObject->d_stListOfParallelBoxes = (GEO_tdstParallelBox_*)HMU_fn_p_vMalloc(hObject->xNbParallelBoxes * sizeof(GEO_tdstParallelBox_), 0);
             for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++)
             {
-                hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xX = 3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xY = 3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xZ = 3.402822e38f;
-                hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xX = -3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xY = -3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xZ = -3.402822e38f;
+                MTH3D_M_vSetVectorElements(&hObject->d_stListOfParallelBoxes[xIndex].stMinPoint, 3.402822e38f, 3.402822e38f, 3.402822e38f);
+                MTH3D_M_vSetVectorElements(&hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint, -3.402822e38f, -3.402822e38f, -3.402822e38f);
             }
         }
     }

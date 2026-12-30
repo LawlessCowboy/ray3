@@ -395,11 +395,8 @@ int GLD_bGetViewportAttributes(int _unused, short hVP, GLD_tdstViewportAttribute
     g_bGLDBlockSwaping = 1;
     while (g_bGLDSwapInProgress)
         ;
-    lVP = hVP / 16;
-    hDev = lVP;
-    pstDev = g_pstGLDDevices[hDev];
-    lVP = hVP % 16;
-    pstVpt = ((GLD_stViewport**)&pstDev->pstViewports[0])[(short)lVP];
+    pstDev = g_pstGLDDevices[(short)(hVP / 16)];
+    pstVpt = ((GLD_stViewport**)&pstDev->pstViewports[0])[(short)(hVP % 16)];
     pstVpt->stViewAttrib.lPitch = -1;
     pstVpt->stViewAttrib.p_cVirtualScreen = 0;
     memcpy(pstViewAttrib, pstVpt, sizeof(GLD_tdstViewportAttributes_));
@@ -465,11 +462,8 @@ int GLD_bSetViewportPosition(int _unused, short hVP, GLD_tdstViewportAttributes_
     g_bGLDBlockSwaping = 1;
     while (g_bGLDSwapInProgress)
         ;
-    hDev = (short)(hVP / 16);
-    pstDev = g_pstGLDDevices[hDev];
-    lVP = hVP % 16;
-    hDev = lVP;
-    pstVP = ((GLD_stViewport**)&pstDev->pstViewports[0])[hDev];
+    pstDev = g_pstGLDDevices[(short)(hVP / 16)];
+    pstVP = ((GLD_stViewport**)&pstDev->pstViewports[0])[(short)(hVP % 16)];
     memset(pstVP, 0, sizeof(GLD_stViewport));
     memcpy(pstVP, pstViewAttrib, sizeof(GLD_tdstViewportAttributes_));
     fn_vUpdateViewportSizesInPixels(pstDev, pstVP);

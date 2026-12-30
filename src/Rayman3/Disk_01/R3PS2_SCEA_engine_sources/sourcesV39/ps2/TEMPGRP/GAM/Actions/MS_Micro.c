@@ -8,6 +8,7 @@
 #include "r3/HIE.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/LST2Dyn.h"
 
 extern void* memcpy(void*, const void*, size_t);
 
@@ -216,6 +217,14 @@ MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void);
 void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stI, MTH3D_tdstVector_* _p_stJ, MTH3D_tdstVector_* _p_stK);
 
 
+inline tdstMicro_* fn_h_MicroRealAlloc(void)
+{
+    tdstMicro_* hMicro = (tdstMicro_*)HMU_fn_p_vMalloc(sizeof(tdstMicro_), 0);
+
+    hMicro->hMicroMatrix = GEO_fn_hCreateMatrix();
+    return hMicro;
+}
+
 void fn_vMicroAlloc(tdstEngineObject_* p_stObject)
 {
     MTH3D_tdstVector_ stI;
@@ -229,11 +238,7 @@ void fn_vMicroAlloc(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
-    {
-        tdstMicro_* hMicro = (tdstMicro_*)HMU_fn_p_vMalloc(sizeof(tdstMicro_), 0);
-        hMicro->hMicroMatrix = GEO_fn_hCreateMatrix();
-        p_stObject->h_Micro = hMicro;
-    }
+    p_stObject->h_Micro = fn_h_MicroRealAlloc();
 
     stJ.xX = -1.0f; stJ.xY = 0.0f; stJ.xZ = 0.0f;
     stK.xX = 0.0f; stK.xY = 0.0f; stK.xZ = 1.0f;
@@ -295,7 +300,7 @@ void fn_vMicroDesinit(tdstEngineObject_* p_stObject)
 
 void fn_vMicroCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _p_stObjectSrc)
 {
-    memcpy(_p_stObjectDest->h_Micro, _p_stObjectSrc->h_Micro, 8);
+    memcpy(_p_stObjectDest->h_Micro, _p_stObjectSrc->h_Micro, sizeof(tdstMicro_));
 }
 
 void fn_vMicroSetActivationFlag(tdstEngineObject_* hEngObj, tdstMicro_* h_MS_Micro, unsigned char _bActive)
@@ -653,10 +658,10 @@ void fn_vAddMicro(tdstEngineObject_* hEngObj)
     tdstIndexMicros_* hMicro;
 
     hMicro = (tdstIndexMicros_*)HMU_fn_p_vMalloc(sizeof(tdstIndexMicros_), 0);
-    hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = NULL; hMicro->hFatherDyn = NULL;
+    LST2_M_DynamicInitElement(hMicro);
     hMicro->lIndex = SND_fn_lCreateMicroSound();
     hMicro->hMicroObj = hEngObj;
-    if (hMicro->hNextBrotherDyn != NULL) { hMicro->hNextBrotherDyn->hPrevBrotherDyn = hMicro->hPrevBrotherDyn; } if (hMicro->hPrevBrotherDyn != NULL) { hMicro->hPrevBrotherDyn->hNextBrotherDyn = hMicro->hNextBrotherDyn; } if (hMicro->hFatherDyn != NULL) { hMicro->hFatherDyn->lNumberOfElementsDyn--; if (hMicro->hFatherDyn->hFirstElementDyn == hMicro) { hMicro->hFatherDyn->hFirstElementDyn = hMicro->hNextBrotherDyn; } { tdstIndexMicros_** ppLast = &hMicro->hFatherDyn->hLastElementDyn; if (hMicro->hFatherDyn->hLastElementDyn == hMicro) { *ppLast = hMicro->hPrevBrotherDyn; } } } hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = NULL; hMicro->hFatherDyn = NULL; hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = g_stIndexMicrosList.hMicrosList.hLastElementDyn; hMicro->hFatherDyn = &g_stIndexMicrosList.hMicrosList; if (g_stIndexMicrosList.hMicrosList.hFirstElementDyn == NULL) { g_stIndexMicrosList.hMicrosList.hFirstElementDyn = hMicro; } else { g_stIndexMicrosList.hMicrosList.hLastElementDyn->hNextBrotherDyn = hMicro; } g_stIndexMicrosList.hMicrosList.hLastElementDyn = hMicro; g_stIndexMicrosList.hMicrosList.lNumberOfElementsDyn++;
+    LST2_M_DynamicAddTail(&g_stIndexMicrosList.hMicrosList, hMicro);
     hEngObj->h_Micro->bIsActive = 1;
 }
 
@@ -674,7 +679,7 @@ void fn_vDeleteMicro(tdstEngineObject_* _hEngObj)
     if (hMicro != NULL)
     {
         SND_fn_vDestroyMicroSound(hMicro->lIndex);
-        if (hMicro->hNextBrotherDyn != NULL) { hMicro->hNextBrotherDyn->hPrevBrotherDyn = hMicro->hPrevBrotherDyn; } if (hMicro->hPrevBrotherDyn != NULL) { hMicro->hPrevBrotherDyn->hNextBrotherDyn = hMicro->hNextBrotherDyn; } if (hMicro->hFatherDyn != NULL) { hMicro->hFatherDyn->lNumberOfElementsDyn--; if (hMicro->hFatherDyn->hFirstElementDyn == hMicro) { hMicro->hFatherDyn->hFirstElementDyn = hMicro->hNextBrotherDyn; } { tdstIndexMicros_** ppLast = &hMicro->hFatherDyn->hLastElementDyn; if (hMicro->hFatherDyn->hLastElementDyn == hMicro) { *ppLast = hMicro->hPrevBrotherDyn; } } } hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = NULL; hMicro->hFatherDyn = NULL;
+        LST2_M_DynamicIsolate(hMicro);
         _hEngObj->h_Micro->bIsActive = 0;
     }
 }
@@ -687,9 +692,9 @@ void fn_vRemoveAllMicros(void)
     for (hMicro = g_stIndexMicrosList.hMicrosList.hFirstElementDyn, hNextElement = (hMicro != NULL) ? hMicro->hNextBrotherDyn : NULL; hMicro != NULL; hMicro = hNextElement, hNextElement = (hNextElement != NULL) ? hNextElement->hNextBrotherDyn : NULL)
     {
         SND_fn_vDestroyMicroSound(hMicro->lIndex);
-        if (hMicro->hNextBrotherDyn != NULL) { hMicro->hNextBrotherDyn->hPrevBrotherDyn = hMicro->hPrevBrotherDyn; } if (hMicro->hPrevBrotherDyn != NULL) { hMicro->hPrevBrotherDyn->hNextBrotherDyn = hMicro->hNextBrotherDyn; } if (hMicro->hFatherDyn != NULL) { hMicro->hFatherDyn->lNumberOfElementsDyn--; if (hMicro->hFatherDyn->hFirstElementDyn == hMicro) { hMicro->hFatherDyn->hFirstElementDyn = hMicro->hNextBrotherDyn; } { tdstIndexMicros_** ppLast = &hMicro->hFatherDyn->hLastElementDyn; if (hMicro->hFatherDyn->hLastElementDyn == hMicro) { *ppLast = hMicro->hPrevBrotherDyn; } } } hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = NULL; hMicro->hFatherDyn = NULL;
+        LST2_M_DynamicIsolate(hMicro);
     }
-    g_stIndexMicrosList.hMicrosList.hFirstElementDyn = NULL; g_stIndexMicrosList.hMicrosList.hLastElementDyn = NULL; g_stIndexMicrosList.hMicrosList.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&g_stIndexMicrosList.hMicrosList);
 }
 
 void fn_vInitMicrosFunction(void)
@@ -716,7 +721,7 @@ void fn_vInitMicrosFunction(void)
     st_pfnRetMicroSound.pfnTangent = fn_bGetMicroTangent;
 
     SND_fn_vSetRetMicroSound(&st_pfnRetMicroSound);
-    g_stIndexMicrosList.hMicrosList.hFirstElementDyn = NULL; g_stIndexMicrosList.hMicrosList.hLastElementDyn = NULL; g_stIndexMicrosList.hMicrosList.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&g_stIndexMicrosList.hMicrosList);
 }
 
 void GAM_fn_vChangeCharacterForMicro(HIE_tdstSuperObject_* _hCharacter)

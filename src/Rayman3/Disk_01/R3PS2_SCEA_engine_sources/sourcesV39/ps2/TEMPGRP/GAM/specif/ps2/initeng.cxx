@@ -9,6 +9,7 @@
 #include "r3/ENG.h"
 #include "r3/HIE.h"
 #include "r3/MAT.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct stFile_ stFile_;
 typedef struct _SND_tdstInitStruct _SND_tdstInitStruct;
@@ -384,15 +385,9 @@ void fn_vFirstInitEngine(void)
     g_stEngineStructure.eInputMode = 0;
     g_stEngineStructure.eDisplayFixMode = 0xFF;
 
-    g_stEngineStructure.hCameraList.hFirstElementDyn = NULL;
-    g_stEngineStructure.hCameraList.hLastElementDyn = NULL;
-    g_stEngineStructure.hCameraList.lNumberOfElementsDyn = 0;
-    g_stEngineStructure.hMainCharacterList.hFirstElementDyn = NULL;
-    g_stEngineStructure.hMainCharacterList.hLastElementDyn = NULL;
-    g_stEngineStructure.hMainCharacterList.lNumberOfElementsDyn = 0;
-    g_stEngineStructure.hAlwaysActiveCharactersList.hFirstElementDyn = NULL;
-    g_stEngineStructure.hAlwaysActiveCharactersList.hLastElementDyn = NULL;
-    g_stEngineStructure.hAlwaysActiveCharactersList.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hMainCharacterList);
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hAlwaysActiveCharactersList);
 
     g_stEngineStructure.ucPreviousLevel = 0;
     g_stEngineStructure.ucExitIdToQuitPrevLevel = 0;
@@ -574,7 +569,7 @@ void fn_vInitLevelLoop(void)
     {
         g_a_hSOCurrentMainSector[0] = 0; g_a_hSOCurrentMainSector[1] = 0; g_a_hSOCurrentMainSector[2] = 0; g_a_hSOCurrentMainSector[3] = 0;
     }
-    g_stEngineStructure.hCameraList.hFirstElementDyn = NULL; g_stEngineStructure.hCameraList.hLastElementDyn = NULL; g_stEngineStructure.hCameraList.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
     LoadTextureBloc(1, HMU_fn_ucGetLevelNormalMemoryBlock() & 0xFF);
     if (fn_bLevelHasTransitionMemory())
     {
@@ -713,7 +708,7 @@ void fn_vDesInitLevelLoop(void)
 
         for (i = 0; i < g_iNbPersoOfFixInDynamicHierarchy; i++)
         {
-            HIE_tdstSuperObject_* p_stWorld = gp_stDynamicWorld; HIE_tdstSuperObject_* p_stPerso = gp_stPersoInDynamicHierarchy[i]; if (p_stPerso->hNextBrotherDyn != NULL) { p_stPerso->hNextBrotherDyn->hPrevBrotherDyn = p_stPerso->hPrevBrotherDyn; } if (p_stPerso->hPrevBrotherDyn != NULL) { p_stPerso->hPrevBrotherDyn->hNextBrotherDyn = p_stPerso->hNextBrotherDyn; } if (p_stPerso->hFatherDyn != NULL) { p_stPerso->hFatherDyn->lNumberOfElementsDyn--; if (p_stPerso->hFatherDyn->hFirstElementDyn == p_stPerso) { p_stPerso->hFatherDyn->hFirstElementDyn = p_stPerso->hNextBrotherDyn; } if (p_stPerso->hFatherDyn->hLastElementDyn == p_stPerso) { p_stPerso->hFatherDyn->hLastElementDyn = p_stPerso->hPrevBrotherDyn; } } p_stPerso->hNextBrotherDyn = NULL; p_stPerso->hPrevBrotherDyn = NULL; p_stPerso->hFatherDyn = NULL; p_stPerso->hNextBrotherDyn = NULL; p_stPerso->hPrevBrotherDyn = p_stWorld->hLastElementDyn; p_stPerso->hFatherDyn = p_stWorld; if (p_stWorld->hFirstElementDyn == NULL) { p_stWorld->hFirstElementDyn = p_stPerso; } else { p_stWorld->hLastElementDyn->hNextBrotherDyn = p_stPerso; } p_stWorld->hLastElementDyn = p_stPerso; p_stWorld->lNumberOfElementsDyn++;
+            HIE_tdstSuperObject_* p_stWorld = gp_stDynamicWorld; HIE_tdstSuperObject_* p_stPerso = gp_stPersoInDynamicHierarchy[i]; LST2_M_DynamicAddTail(p_stWorld, p_stPerso);
         }
 
         hMainChar = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
@@ -737,14 +732,14 @@ void fn_vDesInitLevelLoop(void)
 
     fn_vReputGameViewportCamera();
 
-    g_stEngineStructure.hCameraList.hFirstElementDyn = NULL; g_stEngineStructure.hCameraList.hLastElementDyn = NULL; g_stEngineStructure.hCameraList.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
 
     if (fn_bLevelHasTransitionMemory() == 0)
     {
-        g_stEngineStructure.hMainCharacterList.hFirstElementDyn = NULL; g_stEngineStructure.hMainCharacterList.hLastElementDyn = NULL; g_stEngineStructure.hMainCharacterList.lNumberOfElementsDyn = 0;
+        LST2_M_DynamicInitAnchor(&g_stEngineStructure.hMainCharacterList);
     }
 
-    g_stEngineStructure.hAlwaysActiveCharactersList.hFirstElementDyn = NULL; g_stEngineStructure.hAlwaysActiveCharactersList.hLastElementDyn = NULL; g_stEngineStructure.hAlwaysActiveCharactersList.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hAlwaysActiveCharactersList);
 
     fn_vTakeControlOfLipChannel(NULL, NULL);
 

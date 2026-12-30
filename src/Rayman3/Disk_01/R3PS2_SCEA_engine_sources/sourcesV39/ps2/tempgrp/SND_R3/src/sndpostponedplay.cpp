@@ -99,6 +99,28 @@ struct PostponedPlay {
     void (*m_pProc)(int); /* +0x14 */
     CExtraEventActor* m_pEActor; /* +0x18 */
     unsigned int m_u32EngineContext; /* +0x1c */
+    static PostponedPlay* fs_pGetLast(void)
+    {
+        PostponedPlay* pLast = 0;
+        PostponedPlay* e = ms_pLast;
+
+        if (e)
+        {
+            ms_pLast = e->m_pPrev;
+            pLast = e;
+            if (ms_pLast)
+            {
+                ms_pLast->m_pNext = NULL;
+            }
+            else
+            {
+                ms_pFirst = NULL;
+            }
+            e->m_pNext = ms_pFree;
+            ms_pFree = e;
+        }
+        return pLast;
+    }
     static unsigned char fs_bIsPending(CExtraEventActor* pEActor);
     static void fs_vEmpty(void);
     static unsigned char fs_bExecute(int s32_CmdId, const CUUID& roId, CExtraEventActor* pEActor);
@@ -548,12 +570,11 @@ unsigned char PostponedPlay::fs_bPlay(const CEventResData& ro_EventResData, int 
 
 void PostponedPlay::fs_vSynchro(void)
 {
-    PostponedPlay* e;
     PostponedPlay* p;
     unsigned char bBak;
     while ((ms_uiCount < ms_uiMaxPlay) && ms_pLast)
     {
-        p = 0; e = ms_pLast; if (e) { ms_pLast = e->m_pPrev; p = e; if (ms_pLast) { ms_pLast->m_pNext = NULL; } else { ms_pFirst = NULL; } e->m_pNext = ms_pFree; ms_pFree = e; }
+        p = fs_pGetLast();
 
         bBak = g_bUseMarkersForNextRequest;
         g_bUseMarkersForNextRequest = (unsigned char)p->m_u32EngineContext;

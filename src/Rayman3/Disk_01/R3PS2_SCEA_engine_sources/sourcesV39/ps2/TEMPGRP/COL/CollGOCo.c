@@ -4,6 +4,7 @@
 #include "r3/COL.h"
 #include "r3/ENG.h"
 #include "r3/GMT.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct COL_tdstCollisionCase_ COL_tdstCollisionCase_;
@@ -69,7 +70,6 @@ int COL_g_lNbElementsInTable = 75;
 int g_NbCollidedEdges;
 COL_tdstGVForCollision_* g_pstGV;
 anon_0 g_aCollidedEdges[50];
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 /* R5900 abs.s: MWCC cannot emit it from plain C (fabsf lowers to a call). */
 #define MTH_ABS_IN_PLACE(_value) asm { abs.s _value, _value }
 extern GMT_tdstCollideMaterial_* GMT_fn_hGetCollideMaterial(GMT_tdstGameMaterial_* hGameMaterial);
@@ -154,9 +154,7 @@ inline void COL_fn_vAddCollidedEdge(int Ind)
     if (g_NbCollidedEdges < 50)
     {
         MTH3D_M_vCopyVector(&g_aCollidedEdges[g_NbCollidedEdges].A, g_pstGV->p_stVertex1);
-        g_aCollidedEdges[g_NbCollidedEdges].B.xX = g_pstGV->p_stVertex1->xX + g_pstGV->stEdgeVector.xX;
-        g_aCollidedEdges[g_NbCollidedEdges].B.xY = g_pstGV->p_stVertex1->xY + g_pstGV->stEdgeVector.xY;
-        g_aCollidedEdges[g_NbCollidedEdges].B.xZ = g_pstGV->p_stVertex1->xZ + g_pstGV->stEdgeVector.xZ;
+        MTH3D_M_vAddVector(&g_aCollidedEdges[g_NbCollidedEdges].B, g_pstGV->p_stVertex1, &g_pstGV->stEdgeVector);
         g_aCollidedEdges[g_NbCollidedEdges].Ind = Ind;
         g_NbCollidedEdges++;
     }

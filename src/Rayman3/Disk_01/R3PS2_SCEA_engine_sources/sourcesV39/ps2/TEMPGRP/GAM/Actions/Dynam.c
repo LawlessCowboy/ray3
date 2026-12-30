@@ -10,6 +10,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/Flags.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -130,7 +131,15 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
 unsigned int fn_ulDynamSizeOf(void)
 {
-    return 0x0C;
+    return sizeof(tdstDynam_);
+}
+
+inline tdstDynam_* fn_h_DynamRealAlloc(void)
+{
+    tdstDynam_* hDynam = (tdstDynam_*)HMU_fn_p_vMalloc(sizeof(tdstDynam_), 0);
+
+    hDynam->p_stParsingDatas = (DNM_stParsingDatas*)HMU_fn_p_vMalloc(sizeof(DNM_stParsingDatas), 0);
+    return hDynam;
 }
 
 void fn_vDynamAlloc(tdstEngineObject_* p_stObject)
@@ -142,25 +151,20 @@ void fn_vDynamAlloc(tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
-    {
-        tdstDynam_* hDynam = (tdstDynam_*)HMU_fn_p_vMalloc(sizeof(tdstDynam_), 0);
-        hDynam->p_stParsingDatas = (DNM_stParsingDatas*)HMU_fn_p_vMalloc(sizeof(DNM_stParsingDatas), 0);
-        p_stObject->h_Dynam = hDynam;
-    }
+    p_stObject->h_Dynam = fn_h_DynamRealAlloc();
     fn_v_DynamicAlloc(p_stObject->h_Dynam, eDynamicSizeBase, 0, fn_ucIsAnAlwaysObject(p_stObject));
 }
 
 void fn_v_DynamicAlloc(tdstDynam_* h_Dynam, eDynamicSize_ eSize, unsigned char bCollision, unsigned char bAlways)
 {
     DNM_stDynamics* p_stDynamic = NULL;
-    unsigned int ulFlags;
 
     if (bAlways)
     {
         switch (eSize)
         {
         case eDynamicSizeBase:
-            p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(0x170, 1);
+            p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(sizeof(DNM_stDynamicsBaseBlock), 1);
             p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 1;
             break;
         case eDynamicSizeAdvanced:
@@ -168,7 +172,7 @@ void fn_v_DynamicAlloc(tdstDynam_* h_Dynam, eDynamicSize_ eSize, unsigned char b
             p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 3;
             break;
         case eDynamicSizeComplex:
-            p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(0x370, 1);
+            p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(sizeof(DNM_stDynamics), 1);
             p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 7;
             break;
         }
@@ -178,7 +182,7 @@ void fn_v_DynamicAlloc(tdstDynam_* h_Dynam, eDynamicSize_ eSize, unsigned char b
         switch (eSize)
         {
         case eDynamicSizeBase:
-            p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(0x170, 0);
+            p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(sizeof(DNM_stDynamicsBaseBlock), 0);
             p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 1;
             break;
         case eDynamicSizeAdvanced:
@@ -186,7 +190,7 @@ void fn_v_DynamicAlloc(tdstDynam_* h_Dynam, eDynamicSize_ eSize, unsigned char b
             p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 3;
             break;
         case eDynamicSizeComplex:
-            p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(0x370, 0);
+            p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(sizeof(DNM_stDynamics), 0);
             p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 7;
             break;
         }
@@ -194,24 +198,21 @@ void fn_v_DynamicAlloc(tdstDynam_* h_Dynam, eDynamicSize_ eSize, unsigned char b
 
     h_Dynam->p_stDynamics = p_stDynamic;
 
-    /* One line in the retail source: the update stores the field in both arms
-     * and once more after the join. */
-    if (bAlways) { ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags | 0x40000; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags; } else { ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFBFFFF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags; } p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags;
+    M_vSetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x40000, bAlways);
 
     if (bCollision)
     {
         if (bAlways)
-            p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport = (DNM_stReport*)HMU_fn_p_vMalloc(0x16C, 1);
+            p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport = (DNM_stReport*)HMU_fn_p_vMalloc(sizeof(DNM_stReport), 1);
         else
-            p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport = (DNM_stReport*)HMU_fn_p_vMalloc(0x16C, 0);
+            p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport = (DNM_stReport*)HMU_fn_p_vMalloc(sizeof(DNM_stReport), 0);
     }
     else
     {
         p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport = NULL;
     }
 
-    /* One line in the retail source, as above. */
-    if (bCollision) { ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags | 0x4000; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags; } else { ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFBFFF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags; } p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags;
+    M_vSetFlag(p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x4000, bCollision);
 }
 
 #pragma auto_inline on
@@ -220,7 +221,8 @@ void fn_v_DynamicFree(tdstDynam_* h_Dynam)
     DNM_stDynamics* p_stDynamic;
     DNM_stDynamics* p_stDyn;
 
-    if ((p_stDynamic = p_stDyn = h_Dynam->p_stDynamics, p_stDyn != NULL))
+    p_stDynamic = p_stDyn = h_Dynam->p_stDynamics;
+    if (p_stDyn != NULL)
     {
         if ((p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40000) ? 1 : 0)
         {
@@ -308,7 +310,6 @@ void fn_vDynamCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _
     unsigned char bAlloc;
     tdstDynam_* hSrc;
     tdstDynam_* hDest;
-    unsigned int ulFlags;
 
     hDest = _p_stObjectDest->h_Dynam;
     hSrc = _p_stObjectSrc->h_Dynam;
@@ -322,10 +323,11 @@ void fn_vDynamCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _
 
     bAlways = fn_ucIsAnAlwaysObject(_p_stObjectDest);
 
-    /* The retail source keeps the size selection on a single line; the line
-     * table of the target only has one entry for it. */
-    if ((p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) eSize = eDynamicSizeComplex;
-    else { eSize = eDynamicSizeBase; if ((p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0) eSize = eDynamicSizeAdvanced; }
+    if ((p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0)
+        eSize = eDynamicSizeComplex;
+    else if ((p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0)
+        eSize= eDynamicSizeAdvanced;
+    else eSize = eDynamicSizeBase;
 
     if (p_stDestDynamic != NULL)
     {
@@ -350,16 +352,14 @@ void fn_vDynamCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _
         if (bAlloc) { fn_v_DynamicFree(hDest); }
     }
 
-    if (bAlloc) { fn_v_DynamicAlloc(hDest, eSize, (unsigned char)((p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0), bAlways); }
+    if (bAlloc) { fn_v_DynamicAlloc(hDest, eSize, M_bGetFlag(p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x4000), bAlways); }
 
     DNM_fn_vDynamicsCopyClone(hDest->p_stDynamics, hSrc->p_stDynamics);
     memcpy(hDest->p_stParsingDatas, hSrc->p_stParsingDatas, sizeof(DNM_stParsingDatas));
 
     hDest->eUsedMechanics = hSrc->eUsedMechanics;
 
-    /* One line in the retail source: the update stores the field in both arms
-     * and once more after the join. */
-    if (bAlways) { ulFlags = hDest->p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags | 0x40000; hDest->p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags; } else { ulFlags = hDest->p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFBFFFF; hDest->p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags; } hDest->p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags = ulFlags;
+    M_vSetFlag(hDest->p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags, 0x40000, bAlways);
 }
 
 DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_* h_Dynam)

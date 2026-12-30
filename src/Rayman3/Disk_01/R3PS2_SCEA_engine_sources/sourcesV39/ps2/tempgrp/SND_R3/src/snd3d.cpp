@@ -621,7 +621,7 @@ extern "C" void SND_fn_vClearLastTheme(void);
 extern "C" int SND_fn_bGetLastTheme(_SND_tduRefEvt* p_RefEvt);
 extern "C" void SND_fn_vSaveLastTheme(void);
 
-void fn_vUnlockSound__Fv(void)
+void fn_vUnlockSound(void)
 {
     return usnd_vLeaveCritSect(gs_uiCritSect);
 }
@@ -630,7 +630,7 @@ extern "C" unsigned int usnd_uiCreateCritSect(void);
 extern "C" unsigned int usnd_uiTryToEnterCritSect(unsigned int);
 extern "C" void usnd_vEnterCritSect(unsigned int);
 
-unsigned char fn_bLockSound__Fb(unsigned char bIgnoreIfCantAccess)
+unsigned char fn_bLockSound(bool bIgnoreIfCantAccess)
 {
     unsigned char bRet;
 
@@ -754,9 +754,13 @@ extern "C" int SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_
     int bRes;
 
     s32_Answer = -2;
-    if (!gs_uiCritSect) gs_uiCritSect = usnd_uiCreateCritSect(); bRes = usnd_uiTryToEnterCritSect(gs_uiCritSect) == 1; if (bRes)
+    if (!gs_uiCritSect)
+        gs_uiCritSect = usnd_uiCreateCritSect();
+    bRes = usnd_uiTryToEnterCritSect(gs_uiCritSect) == 1;
+    if (bRes)
     {
-        s32_Answer = -2; po_Channel = CSoundSemaphoreCont::mfn_roGetInstance()->mfn_poFindSoundSemaphore(s32_SemaphoreId);
+        s32_Answer = -2;
+        po_Channel = CSoundSemaphoreCont::mfn_roGetInstance()->mfn_poFindSoundSemaphore(s32_SemaphoreId);
         if (po_Channel != NULL && (po_Channel == NULL || po_Channel->mu32ChannelSize == po_Channel->_Tr._Size))
         {
         }
@@ -777,7 +781,10 @@ extern "C" int SND_fn_s32SendRequestJingle(int s32_ObjectId, int s32_ChannelId, 
     int bRes;
 
     s32_Answer = -2;
-    if (!gs_uiCritSect) gs_uiCritSect = usnd_uiCreateCritSect(); bRes = usnd_uiTryToEnterCritSect(gs_uiCritSect) == 1; if (bRes)
+    if (!gs_uiCritSect)
+        gs_uiCritSect = usnd_uiCreateCritSect();
+    bRes = usnd_uiTryToEnterCritSect(gs_uiCritSect) == 1;
+    if (bRes)
     {
         s32_Answer = SND_fn_s32SendRequestSound(s32_ObjectId, s32_ChannelId, s32_TypeId, u_RefEvt, s32_Prio, pfn_Proc);
         if (s32_Answer != -2)
@@ -821,7 +828,10 @@ extern "C" int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, i
     CLinkTypeActor* po_TypeActor;
     CExtraEventActor* po_EventActor;
     s32_Answer = -2;
-    if (!gs_uiCritSect) gs_uiCritSect = usnd_uiCreateCritSect(); bRes = usnd_uiTryToEnterCritSect(gs_uiCritSect) == 1; if (bRes)
+    if (!gs_uiCritSect)
+        gs_uiCritSect = usnd_uiCreateCritSect();
+    bRes = usnd_uiTryToEnterCritSect(gs_uiCritSect) == 1;
+    if (bRes)
     {
         GLI_vStartSoundCounter(0);
 
@@ -1008,7 +1018,9 @@ void SND_fn_vSynchroSound(void)
         inPause = currentPause;
         fn_vValidateAllOption();
     }
-    if (!gs_uiCritSect) gs_uiCritSect = usnd_uiCreateCritSect(); if ((usnd_uiTryToEnterCritSect(gs_uiCritSect) == 1) == 1)
+    if (!gs_uiCritSect)
+        gs_uiCritSect = usnd_uiCreateCritSect();
+    if ((usnd_uiTryToEnterCritSect(gs_uiCritSect) == 1) == 1)
     {
         PostponedPlay::fs_vSynchro();
         CLinkCallbackResObjCont::mfn_roGetInstance().mfn_bSynchroCallbackInstance();

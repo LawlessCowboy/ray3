@@ -244,7 +244,6 @@ unsigned char fn_bSaveFileInSlot(int drive, char* fileName, char* vmsComment, in
 {
     char* pData;
     char Title[32];
-    char szDirName[64];
     int lCheckSum;
 
     pData = (char*)__alloca(dataSize + 20);
@@ -256,9 +255,7 @@ unsigned char fn_bSaveFileInSlot(int drive, char* fileName, char* vmsComment, in
     memcpy(pData + 16 + dataSize, &lCheckSum, 4);
 
     Title[0] = 0;
-    strcpy(szDirName, SVG_fn_szGetSonyCompliantDirName(""));
-    if (strncmp(fileName, szDirName, strlen(szDirName)) == 0)
-        strcpy(Title, fileName + strlen(szDirName));
+    fn_bExtractSlotName(fileName, Title);
 
     fn_vEncryptBuffer((unsigned char*)pData + 16, dataSize + 4);
 

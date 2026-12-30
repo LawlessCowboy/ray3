@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/MTH.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
@@ -296,9 +297,7 @@ void GLI_vSinusEffetOn3DVertex(MTH3D_tdstVector_* p_stVertex3D)
     *(float*)((void*)&lVertice) = a3_xSinEffectBaseMesh[2] + (p_stVertex3D->xY * g_xSinusSizeMuly.f + p_stVertex3D->xX * g_xSinusSizeMulx.f) + fFreq;
     xZ = p_stVertex3D->xZ + stSinEffectAmp.v.xZ * a64_fSinTable[lVertice & 0x1FF];
 
-    p_stVertex3D->xX = xX;
-    p_stVertex3D->xY = xY;
-    p_stVertex3D->xZ = xZ;
+    MTH3D_M_vSetVectorElements(p_stVertex3D, xX, xY, xZ);
 }
 
 void GLI_vSetSinusEffectOnRLIAmp(float xRed, float xGreen, float xBlue)

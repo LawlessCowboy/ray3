@@ -382,10 +382,19 @@ void fn_vReinitAIWithFlags(AI_tdstMind_* p_stMind, tdeObjectTreeInit_ eObjIniTyp
     }
 }
 
+static inline tdstActionTableEntry_* fn_p_stSimulateAllocActionTableEntry(char** p_ptr, unsigned char ucNbEntry)
+{
+    tdstActionTableEntry_* p_stEntry;
+
+    p_stEntry = (tdstActionTableEntry_*)*p_ptr;
+    memset(*p_ptr, 0, ucNbEntry * sizeof(tdstActionTableEntry_));
+    *p_ptr += ucNbEntry * sizeof(tdstActionTableEntry_);
+    return p_stEntry;
+}
+
 tdstActionTable_* fn_p_stSimulateAllocActionTable(char** p_ptr, unsigned char ucActionTableNbEntry)
 {
     tdstActionTable_* p_stActionTable;
-    tdstActionTableEntry_* p_stEntry;
     /* The retail walks the entry array with a second pointer local; using the
      * same variable for the allocation and the walk swaps a0/a1 in the loop. */
     tdstActionTableEntry_* p_stCurEntry;
@@ -404,7 +413,7 @@ tdstActionTable_* fn_p_stSimulateAllocActionTable(char** p_ptr, unsigned char uc
     p_stActionTable->ucNbEntries = ucActionTableNbEntry;
     /* One retail source line: the entry area is cleared and the table filled in
      * the same statement group. */
-    p_stEntry = (tdstActionTableEntry_*)*p_ptr; memset(*p_ptr, 0, ucActionTableNbEntry * sizeof(tdstActionTableEntry_)); *p_ptr += ucActionTableNbEntry * sizeof(tdstActionTableEntry_); p_stActionTable->p_stEntry = p_stEntry;
+    p_stActionTable->p_stEntry = fn_p_stSimulateAllocActionTableEntry(p_ptr, ucActionTableNbEntry);
     p_stActionTable->ucNbEntriesUsed = 0;
     p_stActionTable->ucCurrentEntry = 0;
     for (p_stCurEntry = p_stActionTable->p_stEntry, ucNEntry = 0; ucNEntry < ucActionTableNbEntry; ucNEntry++, p_stCurEntry++)

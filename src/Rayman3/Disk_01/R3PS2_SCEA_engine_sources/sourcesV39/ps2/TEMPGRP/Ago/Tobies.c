@@ -58,7 +58,7 @@ void Toby_DestroyAll(void)
     bIsInitAllDone = 0;
 }
 
-void Toby_Destroy(unsigned int IDNumber)
+inline void Toby_FreeOne(unsigned int IDNumber)
 {
     int iIndex;
     /* Matching idiom for the unfolded member offset (byte/char* base plus offset, dead scaled-index
@@ -72,6 +72,11 @@ void Toby_Destroy(unsigned int IDNumber)
         *(int*)((char*)&((_Toby_*)Toby_g_Container)->fTransparency + iIndex) = 0;
         *(int*)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex) = 0;
     }
+}
+
+void Toby_Destroy(unsigned int IDNumber)
+{
+    Toby_FreeOne(IDNumber);
 }
 
 void Toby_SetMaterial(void* unused, GLI_tdstMaterial_* hVisualMaterial)
@@ -93,6 +98,21 @@ void Toby_SetTransparency(unsigned int IDNumber, float fAlphaValue)
     *(float*)(pc + (iIndex = IDNumber * sizeof(_Toby_))) = fAlphaValue;
 }
 
+inline void Toby_InitAll(void)
+{
+    unsigned int i;
+
+    Toby_g_Container = (int)HMU_fn_p_vMalloc(5 * sizeof(_Toby_), 1);
+    for (i = 0; i < 5; i++)
+    {
+        ((_Toby_*)Toby_g_Container)[i].NbAllocatedSegments = 0;
+        ((_Toby_*)Toby_g_Container)[i].NbActualSegments = 0;
+        ((_Toby_*)Toby_g_Container)[i].fTransparency = 0;
+        ((_Toby_*)Toby_g_Container)[i].pSegments = NULL;
+    }
+    bIsInitAllDone = 1;
+}
+
 void Toby_Allocate(unsigned int IDNumber, unsigned int NumberOfSegments)
 {
     int iIndex;
@@ -100,10 +120,10 @@ void Toby_Allocate(unsigned int IDNumber, unsigned int NumberOfSegments)
        assignment); found by scanning matched functions. Not original source and needs cleaning up. */
     if (!bIsInitAllDone)
     {
-        Toby_g_Container = (int)HMU_fn_p_vMalloc(0x50, 1); ((int*)Toby_g_Container)[0] = 0; ((int*)Toby_g_Container)[1] = 0; ((int*)Toby_g_Container)[2] = 0; ((int*)Toby_g_Container)[3] = 0; ((int*)Toby_g_Container)[4] = 0; ((int*)Toby_g_Container)[5] = 0; ((int*)Toby_g_Container)[6] = 0; ((int*)Toby_g_Container)[7] = 0; ((int*)Toby_g_Container)[8] = 0; ((int*)Toby_g_Container)[9] = 0; ((int*)Toby_g_Container)[10] = 0; ((int*)Toby_g_Container)[11] = 0; ((int*)Toby_g_Container)[12] = 0; ((int*)Toby_g_Container)[13] = 0; ((int*)Toby_g_Container)[14] = 0; ((int*)Toby_g_Container)[15] = 0; ((int*)Toby_g_Container)[16] = 0; ((int*)Toby_g_Container)[17] = 0; ((int*)Toby_g_Container)[18] = 0; ((int*)Toby_g_Container)[19] = 0; bIsInitAllDone = 1;
+        Toby_InitAll();
     }
 
-    iIndex = IDNumber * sizeof(_Toby_); if (*(int*)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex)) if (*(void**)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex)) { HMU_fn_vFree((void**)&((_Toby_*)((char*)Toby_g_Container + iIndex))->pSegments, 1); *(int*)((char*)Toby_g_Container + iIndex) = 0; *(int*)((char*)&((_Toby_*)Toby_g_Container)->NbActualSegments + iIndex) = 0; *(int*)((char*)&((_Toby_*)Toby_g_Container)->fTransparency + iIndex) = 0; *(int*)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex) = 0; }
+    iIndex = IDNumber * sizeof(_Toby_); if (*(int*)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex)) Toby_FreeOne(IDNumber);
 
     *(void**)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex) = HMU_fn_p_vMalloc(NumberOfSegments * 32, 1);
     *(int*)((char*)Toby_g_Container + iIndex) = NumberOfSegments;

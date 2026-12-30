@@ -7,6 +7,8 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/SECT.h"
+#include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -163,6 +165,15 @@ inline unsigned char MEC_fn_bHasIdentityCardOfType1(DNM_stDynamics* p_stDynamic)
     return (unsigned char)((((hIdCard = p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) != 0) && hIdCard && (DNM_fn_eIdentityCardGetType((void*)hIdCard) == 1)));
 }
 
+static inline void MEC_fn_vRemovePlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj)
+{
+    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
+    {
+        p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
+        fn_vReputCharacterSuperObjectAtTheWorld(hSupObj);
+    }
+}
+
 unsigned char MEC_fn_vBasePlatformManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj)
 {
     HIE_tdstSuperObject_* hObstacleSuperObject;
@@ -198,11 +209,7 @@ unsigned char MEC_fn_vBasePlatformManagement(DNM_stDynamics* p_stDynamic, HIE_td
                 {
                     if (p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform == hGeomSuperObject)
                         return 0;
-                    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
-                    {
-                        p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
-                        fn_vReputCharacterSuperObjectAtTheWorld(hSupObj);
-                    }
+                    MEC_fn_vRemovePlatformLink(p_stDynamic, hSupObj);
                     MEC_fn_vSetPlatformLink(p_stDynamic, hSupObj, hGeomSuperObject);
                     return 1;
                 }
@@ -213,11 +220,7 @@ unsigned char MEC_fn_vBasePlatformManagement(DNM_stDynamics* p_stDynamic, HIE_td
     }
     if ((unsigned char)(p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform != NULL))
     {
-        if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
-        {
-            p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
-            fn_vReputCharacterSuperObjectAtTheWorld(hSupObj);
-        }
+        MEC_fn_vRemovePlatformLink(p_stDynamic, hSupObj);
         return 1;
     }
     return 0;
@@ -228,8 +231,8 @@ void MEC_fn_vSetPlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* 
     if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
     {
         p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = hFatherSupObj;
-        if (hSupObj->hNextBrotherDyn) hSupObj->hNextBrotherDyn->hPrevBrotherDyn = hSupObj->hPrevBrotherDyn; if (hSupObj->hPrevBrotherDyn) hSupObj->hPrevBrotherDyn->hNextBrotherDyn = hSupObj->hNextBrotherDyn; if (hSupObj->hFatherDyn) { hSupObj->hFatherDyn->lNumberOfElementsDyn--; if (hSupObj->hFatherDyn->hFirstElementDyn == hSupObj) hSupObj->hFatherDyn->hFirstElementDyn = hSupObj->hNextBrotherDyn; if (hSupObj->hFatherDyn->hLastElementDyn == hSupObj) hSupObj->hFatherDyn->hLastElementDyn = hSupObj->hPrevBrotherDyn; } hSupObj->hNextBrotherDyn = NULL; hSupObj->hPrevBrotherDyn = NULL; hSupObj->hFatherDyn = NULL;
-        if (hSupObj->hNextBrotherDyn) hSupObj->hNextBrotherDyn->hPrevBrotherDyn = hSupObj->hPrevBrotherDyn; if (hSupObj->hPrevBrotherDyn) hSupObj->hPrevBrotherDyn->hNextBrotherDyn = hSupObj->hNextBrotherDyn; if (hSupObj->hFatherDyn) { hSupObj->hFatherDyn->lNumberOfElementsDyn--; if (hSupObj->hFatherDyn->hFirstElementDyn == hSupObj) hSupObj->hFatherDyn->hFirstElementDyn = hSupObj->hNextBrotherDyn; if (hSupObj->hFatherDyn->hLastElementDyn == hSupObj) hSupObj->hFatherDyn->hLastElementDyn = hSupObj->hPrevBrotherDyn; } hSupObj->hNextBrotherDyn = NULL; hSupObj->hPrevBrotherDyn = NULL; hSupObj->hFatherDyn = NULL; hSupObj->hNextBrotherDyn = NULL; hSupObj->hPrevBrotherDyn = hFatherSupObj->hLastElementDyn; hSupObj->hFatherDyn = hFatherSupObj; if (hFatherSupObj->hFirstElementDyn == NULL) hFatherSupObj->hFirstElementDyn = hSupObj; else hFatherSupObj->hLastElementDyn->hNextBrotherDyn = hSupObj; hFatherSupObj->hLastElementDyn = hSupObj; hFatherSupObj->lNumberOfElementsDyn++;
+        LST2_M_DynamicIsolate(hSupObj);
+        LST2_M_DynamicAddTail(hFatherSupObj, hSupObj);
     }
 }
 
@@ -248,15 +251,8 @@ void MEC_fn_vFreePlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_*
 {
     unsigned int ulFlags;
 
-    ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags;
-    ulFlags &= ~0x40000000;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
-    {
-        p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = 0;
-        fn_vReputCharacterSuperObjectAtTheWorld(hSupObj);
-    }
+    p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = (p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x40000000);
+    MEC_fn_vRemovePlatformLink(p_stDynamic, hSupObj);
 }
 
 extern void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
@@ -266,7 +262,6 @@ extern void MAT_fn_vInitTransformationAndType(MAT_tdstTransformation_* _hTransfo
 extern void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale);
 extern void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* _hSprObj);
 
-#define MEC_M_vPfmCopyCol3ToVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
 inline void MEC_vPfmSubVector(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {

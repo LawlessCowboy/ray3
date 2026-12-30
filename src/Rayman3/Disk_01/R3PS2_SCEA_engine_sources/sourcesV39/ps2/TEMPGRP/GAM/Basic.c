@@ -11,6 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -307,7 +308,9 @@ void fn_vFreeNextLevelName(void)
 
 unsigned char fn_bIsNextLevelNameValid(void)
 {
-    return (unsigned char)((g_stEngineStructure.szNextLevelName[0] == 0u) ^ 1u);
+    if (g_stEngineStructure.szNextLevelName[0] == 0)
+        return 0;
+    return 1;
 }
 
 void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue)
@@ -368,49 +371,14 @@ void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, uns
     }
 }
 
-#define HIE_M_vIsolateDyn(h)                                                        \
-{                                                                                   \
-    if ((h)->hNextBrotherDyn != NULL)                                               \
-        (h)->hNextBrotherDyn->hPrevBrotherDyn = (h)->hPrevBrotherDyn;               \
-    if ((h)->hPrevBrotherDyn != NULL)                                               \
-        (h)->hPrevBrotherDyn->hNextBrotherDyn = (h)->hNextBrotherDyn;               \
-    if ((h)->hFatherDyn != NULL)                                                    \
-    {                                                                               \
-        (h)->hFatherDyn->lNumberOfElementsDyn--;                                    \
-        if ((h)->hFatherDyn->hFirstElementDyn == (h))                               \
-            (h)->hFatherDyn->hFirstElementDyn = (h)->hNextBrotherDyn;               \
-        if ((h)->hFatherDyn->hLastElementDyn == (h))                                \
-            (h)->hFatherDyn->hLastElementDyn = (h)->hPrevBrotherDyn;                \
-    }                                                                               \
-    (h)->hNextBrotherDyn = NULL; (h)->hPrevBrotherDyn = NULL; (h)->hFatherDyn = NULL; \
-}
-
 static inline void HIE_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
 {
-    HIE_M_vIsolateDyn(_hSprObj);
-    _hSprObj->hNextBrotherDyn = NULL;
-    _hSprObj->hPrevBrotherDyn = _hNewFather->hLastElementDyn;
-    _hSprObj->hFatherDyn = _hNewFather;
-    if (_hNewFather->hFirstElementDyn == NULL)
-        _hNewFather->hFirstElementDyn = _hSprObj;
-    else
-        _hNewFather->hLastElementDyn->hNextBrotherDyn = _hSprObj;
-    _hNewFather->hLastElementDyn = _hSprObj;
-    _hNewFather->lNumberOfElementsDyn++;
+    LST2_M_DynamicAddTail(_hNewFather, _hSprObj);
 }
 
 static inline void HIE_fn_vSuperObjectAddHead(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)
 {
-    HIE_M_vIsolateDyn(_hSprObj);
-    _hSprObj->hPrevBrotherDyn = NULL;
-    _hSprObj->hNextBrotherDyn = _hNewFather->hFirstElementDyn;
-    _hSprObj->hFatherDyn = _hNewFather;
-    if (_hNewFather->hLastElementDyn == NULL)
-        _hNewFather->hLastElementDyn = _hSprObj;
-    else
-        _hNewFather->hFirstElementDyn->hPrevBrotherDyn = _hSprObj;
-    _hNewFather->hFirstElementDyn = _hSprObj;
-    _hNewFather->lNumberOfElementsDyn++;
+    LST2_M_DynamicAddHead(_hNewFather, _hSprObj);
 }
 
 #define MAT_M_vApplyOnVertex(VectDest, _hTransform, VectA)                                \
@@ -674,10 +642,33 @@ void GAM_fn_vSetEngineInTransitionMode(void)
     }
 }
 
+inline void GAM_fn_vSetAllocMode(unsigned short usMode)
+{
+    if (GAM_gs_tdeLoadingMode != usMode)
+    {
+        switch (usMode)
+        {
+        case GAM_eFixLoading:
+            GAM_gs_tdeLoadingMode = GAM_eFixLoading;
+            HMU_fn_vSetMemoriesInFixMode();
+            GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock());
+            break;
+        case GAM_eLevelLoading:
+            GAM_gs_tdeLoadingMode = GAM_eLevelLoading;
+            HMU_fn_vSetMemoriesInLevelMode();
+            GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
+            break;
+        case GAM_eTransitionLoading:
+            GAM_fn_vSetEngineInTransitionMode();
+            break;
+        }
+    }
+}
+
 void GAM_fn_vPushAllocMode(GAM_eLoadingMode eMode)
 {
     g_a_cAllocModeStack[g_iAllocModePos++] = GAM_gs_tdeLoadingMode;
-    if (GAM_gs_tdeLoadingMode != (unsigned short)eMode) switch ((unsigned short)eMode) { case GAM_eFixLoading: GAM_gs_tdeLoadingMode = GAM_eFixLoading; HMU_fn_vSetMemoriesInFixMode(); GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock()); break; case GAM_eLevelLoading: GAM_gs_tdeLoadingMode = GAM_eLevelLoading; HMU_fn_vSetMemoriesInLevelMode(); GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock()); break; case GAM_eTransitionLoading: GAM_fn_vSetEngineInTransitionMode(); break; }
+    GAM_fn_vSetAllocMode((unsigned short)eMode);
 }
 
 void GAM_fn_vPopAllocMode(void)
@@ -685,7 +676,7 @@ void GAM_fn_vPopAllocMode(void)
     unsigned short usMode;
 
     usMode = g_a_cAllocModeStack[--g_iAllocModePos];
-    if (GAM_gs_tdeLoadingMode != usMode) switch (usMode) { case GAM_eFixLoading: GAM_gs_tdeLoadingMode = GAM_eFixLoading; HMU_fn_vSetMemoriesInFixMode(); GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock()); break; case GAM_eLevelLoading: GAM_gs_tdeLoadingMode = GAM_eLevelLoading; HMU_fn_vSetMemoriesInLevelMode(); GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock()); break; case GAM_eTransitionLoading: GAM_fn_vSetEngineInTransitionMode(); break; }
+    GAM_fn_vSetAllocMode(usMode);
 }
 
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag)

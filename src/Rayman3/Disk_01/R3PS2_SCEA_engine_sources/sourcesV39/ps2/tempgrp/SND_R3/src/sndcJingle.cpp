@@ -126,12 +126,20 @@ void Jingle::fs_vSynchronise(void)
     }
 }
 
+static inline JingleList* fn_pFindJingleList(JingleList* pFirst, int iVolumeLine)
+{
+    JingleList* pList;
+
+    for (pList = pFirst; pList && (pList->m_iVolumeLine != iVolumeLine); pList = pList->m_pNext)
+        ;
+    return pList;
+}
+
 int Jingle::fs_uGetVolume(int uVol, int iVolumeLine)
 {
     JingleList* pList;
 
-    for (pList = ms_pFirst; pList && (pList->m_iVolumeLine != iVolumeLine); pList = pList->m_pNext)
-        ;
+    pList = fn_pFindJingleList(Jingle::ms_pFirst, iVolumeLine);
     if (pList)
     {
         pList->m_uOldVol = uVol;
@@ -144,8 +152,7 @@ int Jingle::fs_uGetOldVolume(int uVol, int iVolumeLine)
 {
     JingleList* pList;
 
-    for (pList = ms_pFirst; pList && (pList->m_iVolumeLine != iVolumeLine); pList = pList->m_pNext)
-        ;
+    pList = fn_pFindJingleList(Jingle::ms_pFirst, iVolumeLine);
     if (pList)
     {
         uVol = pList->m_uOldVol;

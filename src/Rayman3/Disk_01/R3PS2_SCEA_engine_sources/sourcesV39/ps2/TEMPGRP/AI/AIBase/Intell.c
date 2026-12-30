@@ -658,6 +658,11 @@ tdstNodeInterpret_* fn_p_stSkipThisArgument(tdstNodeInterpret_* p_stTree)
     return p_stTree;
 }
 
+static inline unsigned char fn_ucCallMetaActionFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdeMetaActionId_ eMetaActionId)
+{
+    return fn_p_fn_pGetMetaActionFunctionPtr(eMetaActionId)(p_SuperObjPerso);
+}
+
 tdstNodeInterpret_* fn_p_stEvalMetaAction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
     tdstNodeInterpret_* p_stTreeInit;
@@ -677,7 +682,7 @@ tdstNodeInterpret_* fn_p_stEvalMetaAction(HIE_tdstSuperObject_* p_SuperObjPerso,
             p_stTree = fn_p_stSkipArgumentInline(p_stTree);
             p_stTreeInit->uwNodeToSkip = p_stTree - p_stTreeInit;
         }
-        p_stValue->uDummy.uParam.ulValue = fn_p_fn_pGetMetaActionFunctionPtr(eMetaActionId)(p_SuperObjPerso); p_stValue->eType = E_vt_MetaActionReturn;
+        p_stValue->uDummy.uParam.ulValue = fn_ucCallMetaActionFunction(p_SuperObjPerso, eMetaActionId); p_stValue->eType = E_vt_MetaActionReturn;
         bSomethingDone = 1;
         return p_stTree;
     }
@@ -689,7 +694,10 @@ tdstNodeInterpret_* fn_p_stEvalMetaAction(HIE_tdstSuperObject_* p_SuperObjPerso,
             fn_vUseCurrentActionTableEntry(g_p_stIntelligence, g_ucNRule, p_stTree);
             eMetaActionId = p_stTree->uDummy.uId.eMetaActionId;
             bSomethingDone = 1;
-            p_stTree = fn_p_fn_pGetMetaActionInitFunctionPtr(eMetaActionId)(p_SuperObjPerso, p_stTree + 1); p_stValue->uDummy.uParam.ulValue = fn_p_fn_pGetMetaActionFunctionPtr(eMetaActionId)(p_SuperObjPerso); p_stValue->eType = E_vt_MetaActionReturn; return p_stTree;
+            p_stTree = fn_p_fn_pGetMetaActionInitFunctionPtr(eMetaActionId)(p_SuperObjPerso, p_stTree + 1);
+            p_stValue->uDummy.uParam.ulValue = fn_ucCallMetaActionFunction(p_SuperObjPerso, eMetaActionId);
+            p_stValue->eType = E_vt_MetaActionReturn;
+            return p_stTree;
         }
         else
         {

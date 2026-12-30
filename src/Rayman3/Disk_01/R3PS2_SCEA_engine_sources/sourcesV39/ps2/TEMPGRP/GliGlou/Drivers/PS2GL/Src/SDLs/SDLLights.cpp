@@ -8,6 +8,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/GLIMat.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct SDC_VertexArrays_ SDC_VertexArrays_;
@@ -326,9 +327,7 @@ void GLI_vCalculateLightingMatricesGhost(void)
         }
     }
 
-    stVect.xX = 0.0f;
-    stVect.xY = 0.0f;
-    stVect.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stVect, 0.0f, 0.0f, 1.0f);
 
     MAT_fn_vInvert(&TempMat, (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CameraMatrix);
     MAT_fn_vApplyOnVector(&stVect2, &TempMat, &stVect);

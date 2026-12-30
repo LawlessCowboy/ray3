@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/MAT.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -152,13 +153,13 @@ void GEO_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedS
     MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
     if (xNorm + _xFirstSphereRadius <= _xSecondSphereRadius)
     {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stSecondSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stSecondSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stSecondSphereCenter->xZ;
+        MTH3D_M_vCopyVector(_p_stReturnedSphereCenter, _p_stSecondSphereCenter);
 
         *_p_xReturnedSphereRadius = _xSecondSphereRadius;
     }
     else if (xNorm + _xSecondSphereRadius < _xFirstSphereRadius)
     {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stFirstSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stFirstSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stFirstSphereCenter->xZ;
+        MTH3D_M_vCopyVector(_p_stReturnedSphereCenter, _p_stFirstSphereCenter);
 
         *_p_xReturnedSphereRadius = _xFirstSphereRadius;
     }
@@ -181,7 +182,7 @@ void GEO_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(MTH3D_tdstVector_* _p_s
     MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
     if (xNorm <= _xFirstSphereRadius)
     {
-        *(int*)&_p_stReturnedSphereCenter->xX = *(int*)&_p_stFirstSphereCenter->xX; *(int*)&_p_stReturnedSphereCenter->xY = *(int*)&_p_stFirstSphereCenter->xY; *(int*)&_p_stReturnedSphereCenter->xZ = *(int*)&_p_stFirstSphereCenter->xZ;
+        MTH3D_M_vCopyVector(_p_stReturnedSphereCenter, _p_stFirstSphereCenter);
 
         *_p_xReturnedSphereRadius = _xFirstSphereRadius;
     }

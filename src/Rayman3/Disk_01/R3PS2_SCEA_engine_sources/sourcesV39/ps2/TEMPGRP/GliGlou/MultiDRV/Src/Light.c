@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/HIE.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
 
@@ -214,9 +215,7 @@ void GLI_vAddInternalLightToViewportGhost(void)
     p_stParallel = &GLI_g_IL_Parallel;
     GLI_g_IL_Parallel.lTypeOfLight = 1;
     MAT_fn_vSetIdentity(&GLI_g_IL_Parallel.stMatrix);
-    GLI_g_IL_Parallel.stMatrix.stTransformMatrix.stCol_2.xX = 0.0f;
-    GLI_g_IL_Parallel.stMatrix.stTransformMatrix.stCol_2.xY = 0.0f;
-    GLI_g_IL_Parallel.stMatrix.stTransformMatrix.stCol_2.xZ = -1.0f;
+    MTH3D_M_vSetVectorElements(&GLI_g_IL_Parallel.stMatrix.stTransformMatrix.stCol_2, 0.0f, 0.0f, -1.0f);
     GLI_g_IL_Parallel.b_lOnOff = 1;
     GLI_g_IL_Parallel.stColor.xR = 1.0f;
     GLI_g_IL_Parallel.stColor.xG = 1.0f;

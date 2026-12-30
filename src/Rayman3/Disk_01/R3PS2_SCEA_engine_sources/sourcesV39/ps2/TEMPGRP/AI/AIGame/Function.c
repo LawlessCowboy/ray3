@@ -6,6 +6,7 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/WPArc.h"
+#include "r3/Flags.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
@@ -3838,7 +3839,7 @@ tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(HIE_tdstSuperObject_* p_SuperOb
         }
         else
         {
-            *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&hWP->m_stVertex.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&hWP->m_stVertex.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&hWP->m_stVertex.xZ; p_stValue->eType = E_vt_Vector;
+            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &hWP->m_stVertex); p_stValue->eType = E_vt_Vector;
         }
     }
     else
@@ -4954,7 +4955,7 @@ int fn_iGetActiveMainActors(HIE_tdstSuperObject_** pp_SuperObjArray)
         if (hMainChar)
         {
             if (hMainChar->ulTypeOfLinkedObject != 2) p_stEngObj = NULL; else p_stEngObj = hMainChar->hLinkedObject.p_stCharacter;
-            if (p_stEngObj && (unsigned char)((p_stEngObj->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1)
+            if (p_stEngObj && M_bGetFlag(p_stEngObj->h_StandardGame->ucMiscFlags, 4) == 1)
             {
                 pp_SuperObjArray[i++] = hMainChar;
             }
@@ -5046,7 +5047,7 @@ tdstNodeInterpret_* fn_p_st_PAD2_Function(HIE_tdstSuperObject_* p_SuperObjPerso,
     {
     case eFunc_PAD2_GetGlobalVector:
         IPT_fn_vGetGlobalVectorForPadNumber(ucPadNumber, &stVector);
-        *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&stVector.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&stVector.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&stVector.xZ;
+        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVector);
         p_stValue->eType = E_vt_Vector;
         break;
     case eFunc_PAD2_GetHorizontalAxis:

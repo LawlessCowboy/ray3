@@ -103,20 +103,35 @@ inline short INO_fn_wIsHandleValid(stDevice* _hDev)
 }
 
 
+static inline short INO_fn_wDestroyDevice(short xIndex)
+{
+    stDevice* p_stDev;
+
+    if (xIndex >= INO_gs_xNbDevice)
+    {
+        return 0;
+    }
+    p_stDev = (stDevice*)INO_gs_a_tdhDevice[xIndex];
+    HMU_fn_vFree((void**)&p_stDev->m_p_stState, 1);
+    HMU_fn_vFree((void**)&p_stDev->m_p_stCaps, 1);
+    HMU_fn_vFree((void**)&p_stDev->m_p_stLastState, 1);
+    HMU_fn_vFree((void**)&p_stDev, 1);
+    INO_gs_xNbDevice--;
+    INO_gs_a_tdhDevice[xIndex] = INO_gs_a_tdhDevice[INO_gs_xNbDevice];
+    INO_gs_a_tdhDevice[INO_gs_xNbDevice] = 0;
+    return 1;
+}
+
 void INO_fn_vRelease(void)
 {
     short xIndex;
     short xIdx2;
-    stDevice* p_stDev;
 
     if (INO_gs_ucINOInitOK)
     {
         for (xIndex = INO_gs_xNbDevice - 1; xIndex >= 0; xIndex--)
         {
-            /* The retail source released a device with a single statement group:
-             * the range test, the four frees and the removal from the device
-             * table all share one source line. */
-            if (xIndex < INO_gs_xNbDevice) { p_stDev = (stDevice*)INO_gs_a_tdhDevice[xIndex]; HMU_fn_vFree((void**)&p_stDev->m_p_stState, 1); HMU_fn_vFree((void**)&p_stDev->m_p_stCaps, 1); HMU_fn_vFree((void**)&p_stDev->m_p_stLastState, 1); HMU_fn_vFree((void**)&p_stDev, 1); INO_gs_xNbDevice--; INO_gs_a_tdhDevice[xIndex] = INO_gs_a_tdhDevice[INO_gs_xNbDevice]; INO_gs_a_tdhDevice[INO_gs_xNbDevice] = 0; }
+            INO_fn_wDestroyDevice(xIndex);
         }
     }
     INO_gs_ucINOInitOK = 0;

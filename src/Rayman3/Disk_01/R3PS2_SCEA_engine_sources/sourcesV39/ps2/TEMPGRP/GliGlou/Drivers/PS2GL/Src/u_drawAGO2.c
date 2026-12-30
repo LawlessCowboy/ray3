@@ -1161,9 +1161,9 @@ void GLI_v_CalculateVectorsFor3DRain(MAT_tdstTransformation_* param0, float* pDi
     GLI_g_stYVect.xY = pDirection[1];
     GLI_g_stYVect.xZ = pDirection[2];
 
-    xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(GLI_g_stYVect.xX, GLI_g_stYVect.xY, GLI_g_stYVect.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; GLI_g_stYVect.xX = xNorm * GLI_g_stYVect.xX; GLI_g_stYVect.xY = xNorm * GLI_g_stYVect.xY; GLI_g_stYVect.xZ = xNorm * GLI_g_stYVect.xZ; }
+    xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(GLI_g_stYVect.xX, GLI_g_stYVect.xY, GLI_g_stYVect.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&GLI_g_stYVect, xNorm, &GLI_g_stYVect); }
     MTH3D_M_vCrossProductVector(&V3, &GLI_g_stYVect, &V2);
-    xNorm = MTH3D_M_xNorm3(V3.xX, V3.xY, V3.xZ); if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; GLI_g_stXVect.xX = xInv * V3.xX; GLI_g_stXVect.xY = xInv * V3.xY; GLI_g_stXVect.xZ = xInv * V3.xZ; } else { GLI_g_stXVect = V3; }
+    xNorm = MTH3D_M_xNorm3(V3.xX, V3.xY, V3.xZ); if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&GLI_g_stXVect, xInv, &V3); } else { GLI_g_stXVect = V3; }
 
     GLI_g_stXVect.xX *= sx;
     GLI_g_stXVect.xY *= sx;
@@ -1418,7 +1418,7 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes_* pViewport, MTH3D_tdstVe
         Direction2.xX = Pos2.xX - Pos1.xX;
         Direction2.xY = Pos2.xY - Pos1.xY;
         Direction2.xZ = Pos2.xZ - Pos1.xZ;
-        xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction2.xX, Direction2.xY, Direction2.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; Direction2.xX = xNorm * Direction2.xX; Direction2.xY = xNorm * Direction2.xY; Direction2.xZ = xNorm * Direction2.xZ; }
+        xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction2.xX, Direction2.xY, Direction2.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&Direction2, xNorm, &Direction2); }
 
         GLI_v_CalculateVectorsFor3DRain(&InvertedCam, (float*)&Direction2, xSize, 1.0f);
 

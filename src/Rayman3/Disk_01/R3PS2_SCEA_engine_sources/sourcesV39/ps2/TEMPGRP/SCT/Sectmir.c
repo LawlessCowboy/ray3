@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/HIE.h"
 #include "r3/LST2.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
 typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
@@ -329,10 +330,6 @@ void SCT_fn_vDoPreClippingForPortal(HIE_tdstSuperObject_* _hSector);
 void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror);
 
 
-#define MTH3D_M_vSetVectorElements(_d, _x, _y, _z) { (_d)->xX = (_x); (_d)->xY = (_y); (_d)->xZ = (_z); }
-#define MTH3D_M_vSubVector(_d, _a, _b) { (_d)->xX = (_a)->xX - (_b)->xX; (_d)->xY = (_a)->xY - (_b)->xY; (_d)->xZ = (_a)->xZ - (_b)->xZ; }
-#define MTH3D_M_vAddVector(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; }
-#define MTH3D_M_vMulScalarVector(_d, _s, _a) { (_d)->xX = (_s) * (_a)->xX; (_d)->xY = (_s) * (_a)->xY; (_d)->xZ = (_s) * (_a)->xZ; }
 #define MTH3D_M_xDotProductVector(_a, _b) MTH3D_M_xDotProduct((_a)->xX, (_b)->xX, (_a)->xY, (_b)->xY, (_a)->xZ, (_b)->xZ)
 inline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
 {
@@ -558,7 +555,7 @@ inline void SCT_vMirApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
 
     p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
-    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    MTH3D_M_vCopyVector(&Vtmp, VectA);
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
 asm {
@@ -576,16 +573,14 @@ asm {
         sqc2 vf6, 0x0(p_stVtmp)
     }
 asm { .set reorder }
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+    MTH3D_M_vCopyVector(VectDest, &Vtmp);
 }
 
 inline void SCT_vMirSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
 {
     if (_hMatrix->eType == MAT_eTransform_Identity)
         _hMatrix->eType = MAT_eTransform_Translation;
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xX = ((int*)_p_stTrans)[0];
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xY = ((int*)_p_stTrans)[1];
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xZ = ((int*)_p_stTrans)[2];
+    MTH3D_M_vCopyVector(&_hMatrix->stTransformMatrix.stCol_3, _p_stTrans);
     _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
@@ -595,9 +590,7 @@ inline void SCT_vMirSetCameraPosition(HIE_tdstSuperObject_* _hCamera, float _xX,
     MTH3D_tdstVector_ stPosition;
 
     fn_vReputCharacterSuperObjectAtTheWorld(_hCamera);
-    stPosition.xX = _xX;
-    stPosition.xY = _xY;
-    stPosition.xZ = _xZ;
+    MTH3D_M_vSetVectorElements(&stPosition, _xX, _xY, _xZ);
     SCT_vMirSetTranslation(_hCamera->hLocalMatrix, &stPosition);
     {
         MAT_tdstTransformation_* hLocalMatrix = _hCamera->hLocalMatrix;
@@ -607,7 +600,7 @@ inline void SCT_vMirSetCameraPosition(HIE_tdstSuperObject_* _hCamera, float _xX,
 
 inline void SCT_M_vCopyVectorWords(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
 {
-    ((int*)(_d))[0] = ((int*)(_s))[0]; ((int*)(_d))[1] = ((int*)(_s))[1]; ((int*)(_d))[2] = ((int*)(_s))[2];
+    MTH3D_M_vCopyVector(_d, _s);
 }
 
 inline void SCT_vMirGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
@@ -718,9 +711,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
             stTransMatrix = *p_hGlobalMatrixOfMirror[i];
             MAT_fn_vRemoveScale(&stTransMatrix, &stTransMatrix);
             MAT_fn_vApplyOnVector(&stNormalOfMirror, &stTransMatrix, &stTempVectorForMultiplication);
-            stI.xX = _p_stAbsolutePositionOfCamera->xX - stPointOfMirror.xX;
-            stI.xY = _p_stAbsolutePositionOfCamera->xY - stPointOfMirror.xY;
-            stI.xZ = _p_stAbsolutePositionOfCamera->xZ - stPointOfMirror.xZ;
+            MTH3D_M_vSubVector(&stI, _p_stAbsolutePositionOfCamera, &stPointOfMirror);
             if (SCT_xMirDotProduct(&stI, &stNormalOfMirror) < 0.0f)
                 p_bIDrawTheMirror[i] = 0;
 
@@ -798,21 +789,15 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                                 GEO_vGetPointOfObject(p_hHandleOfGeometricMirror[i], &stPoint[kk++], k);
                         }
                         qsort(stPoint, kk, sizeof(MTH3D_tdstVector_), fn_iZCompare);
-                        stVect1.xX = stPoint[1].xX - stPoint[0].xX;
-                        stVect1.xY = stPoint[1].xY - stPoint[0].xY;
-                        stVect1.xZ = stPoint[1].xZ - stPoint[0].xZ;
+                        MTH3D_M_vSubVector(&stVect1, &stPoint[1], &stPoint[0]);
                         fDot = SCT_xMirDotProduct(&stVect1, &stPreviousICam);
                         if (fDot < 0.0f)
                         {
-                            stVect1.xX = stPoint[1].xX - stPoint[0].xX;
-                            stVect1.xY = stPoint[1].xY - stPoint[0].xY;
-                            stVect1.xZ = stPoint[1].xZ - stPoint[0].xZ;
+                            MTH3D_M_vSubVector(&stVect1, &stPoint[1], &stPoint[0]);
                         }
                         else
                         {
-                            stVect1.xX = stPoint[0].xX - stPoint[1].xX;
-                            stVect1.xY = stPoint[0].xY - stPoint[1].xY;
-                            stVect1.xZ = stPoint[0].xZ - stPoint[1].xZ;
+                            MTH3D_M_vSubVector(&stVect1, &stPoint[0], &stPoint[1]);
                         }
                         {
                             float xNorm;
@@ -820,9 +805,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                             if (xNorm != 0.0f)
                             {
                                 xNorm = 1.0f / xNorm;
-                                stVect1.xX = xNorm * stVect1.xX;
-                                stVect1.xY = xNorm * stVect1.xY;
-                                stVect1.xZ = xNorm * stVect1.xZ;
+                                MTH3D_M_vMulScalarVector(&stVect1, xNorm, &stVect1);
                             }
                             else
                                 xNorm = 0.0f;
@@ -848,9 +831,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                             if (xNorm != 0.0f)
                             {
                                 xNorm = 1.0f / xNorm;
-                                stVect2.xX = xNorm * stVect2.xX;
-                                stVect2.xY = xNorm * stVect2.xY;
-                                stVect2.xZ = xNorm * stVect2.xZ;
+                                MTH3D_M_vMulScalarVector(&stVect2, xNorm, &stVect2);
                             }
                             else
                                 xNorm = 0.0f;
@@ -1033,9 +1014,7 @@ void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror)
                     {
                         GEO_vGetFaceOfIndexedTriangles(p_stObject, i, k, &idxPt1, &idxPt2, &idxPt3);
                         GEO_vGetPointOfObject(p_stObject, &stPoint.v, idxPt1);
-                        stVector.v.xX = stPosCam.v.xX - stPoint.v.xX;
-                        stVector.v.xY = stPosCam.v.xY - stPoint.v.xY;
-                        stVector.v.xZ = stPosCam.v.xZ - stPoint.v.xZ;
+                        MTH3D_M_vSubVector(&stVector.v, &stPosCam.v, &stPoint.v);
                         if (SCT_xMirDotProduct(&stNormal.v, &stVector.v) > 0.0f)
                         {
                             GEO_vSetElementVisibleInPortalFlag(p_stObject, i, 1);

@@ -4,6 +4,7 @@
 #include "r3/COL.h"
 #include "r3/ENG.h"
 #include "r3/GMT.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct COL_tdstElementIndexedTriangles_ COL_tdstElementIndexedTriangles_;
@@ -165,12 +166,8 @@ unsigned char INT_fn_bIntersectSemiAxeWithSphere(MTH3D_tdstVector_* p_stVertex1,
         p_stHit->xX = p_stVertex1->xX + *p_xT * p_stVect12->xX;
         p_stHit->xY = p_stVertex1->xY + *p_xT * p_stVect12->xY;
         p_stHit->xZ = p_stVertex1->xZ + *p_xT * p_stVect12->xZ;
-        p_stNormal->xX = p_stHit->xX - p_stSphereCenter->xX;
-        p_stNormal->xY = p_stHit->xY - p_stSphereCenter->xY;
-        p_stNormal->xZ = p_stHit->xZ - p_stSphereCenter->xZ;
-        p_stNormal->xX = xInvR * p_stNormal->xX;
-        p_stNormal->xY = xInvR * p_stNormal->xY;
-        p_stNormal->xZ = xInvR * p_stNormal->xZ;
+        MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
+        MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
         return 1;
             }
             *p_xT = MTH_M_xMax(xT1, xT2);
@@ -181,12 +178,8 @@ unsigned char INT_fn_bIntersectSemiAxeWithSphere(MTH3D_tdstVector_* p_stVertex1,
         p_stHit->xX = p_stVertex1->xX + *p_xT * p_stVect12->xX;
         p_stHit->xY = p_stVertex1->xY + *p_xT * p_stVect12->xY;
         p_stHit->xZ = p_stVertex1->xZ + *p_xT * p_stVect12->xZ;
-        p_stNormal->xX = p_stHit->xX - p_stSphereCenter->xX;
-        p_stNormal->xY = p_stHit->xY - p_stSphereCenter->xY;
-        p_stNormal->xZ = p_stHit->xZ - p_stSphereCenter->xZ;
-        p_stNormal->xX = xInvR * p_stNormal->xX;
-        p_stNormal->xY = xInvR * p_stNormal->xY;
-        p_stNormal->xZ = xInvR * p_stNormal->xZ;
+        MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
+        MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
         return 1;
             }
             break;
@@ -199,12 +192,8 @@ unsigned char INT_fn_bIntersectSemiAxeWithSphere(MTH3D_tdstVector_* p_stVertex1,
         p_stHit->xX = p_stVertex1->xX + *p_xT * p_stVect12->xX;
         p_stHit->xY = p_stVertex1->xY + *p_xT * p_stVect12->xY;
         p_stHit->xZ = p_stVertex1->xZ + *p_xT * p_stVect12->xZ;
-        p_stNormal->xX = p_stHit->xX - p_stSphereCenter->xX;
-        p_stNormal->xY = p_stHit->xY - p_stSphereCenter->xY;
-        p_stNormal->xZ = p_stHit->xZ - p_stSphereCenter->xZ;
-        p_stNormal->xX = xInvR * p_stNormal->xX;
-        p_stNormal->xY = xInvR * p_stNormal->xY;
-        p_stNormal->xZ = xInvR * p_stNormal->xZ;
+        MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
+        MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
         return 1;
             }
             break;

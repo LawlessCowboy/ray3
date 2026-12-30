@@ -10,6 +10,8 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/Flags.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -420,11 +422,11 @@ HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, HIE_tdstSuper
 
             if (h_stSuperObject->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType != 0)
             {
-                if (h_stSuperObject->hNextBrotherDyn != NULL) h_stSuperObject->hNextBrotherDyn->hPrevBrotherDyn = h_stSuperObject->hPrevBrotherDyn; if (h_stSuperObject->hPrevBrotherDyn != NULL) h_stSuperObject->hPrevBrotherDyn->hNextBrotherDyn = h_stSuperObject->hNextBrotherDyn; if (h_stSuperObject->hFatherDyn != NULL) { h_stSuperObject->hFatherDyn->lNumberOfElementsDyn--; if (h_stSuperObject->hFatherDyn->hFirstElementDyn == h_stSuperObject) h_stSuperObject->hFatherDyn->hFirstElementDyn = h_stSuperObject->hNextBrotherDyn; if (h_stSuperObject->hFatherDyn->hLastElementDyn == h_stSuperObject) h_stSuperObject->hFatherDyn->hLastElementDyn = h_stSuperObject->hPrevBrotherDyn; } h_stSuperObject->hNextBrotherDyn = NULL; h_stSuperObject->hPrevBrotherDyn = NULL; h_stSuperObject->hFatherDyn = NULL; h_stSuperObject->hPrevBrotherDyn = NULL; h_stSuperObject->hNextBrotherDyn = p_stFatherSuperObject->hFirstElementDyn; h_stSuperObject->hFatherDyn = p_stFatherSuperObject; if (p_stFatherSuperObject->hLastElementDyn == NULL) p_stFatherSuperObject->hLastElementDyn = h_stSuperObject; else p_stFatherSuperObject->hFirstElementDyn->hPrevBrotherDyn = h_stSuperObject; p_stFatherSuperObject->hFirstElementDyn = h_stSuperObject; p_stFatherSuperObject->lNumberOfElementsDyn++;
+                LST2_M_DynamicAddHead(p_stFatherSuperObject, h_stSuperObject);
             }
             else
             {
-                if (h_stSuperObject->hNextBrotherDyn != NULL) h_stSuperObject->hNextBrotherDyn->hPrevBrotherDyn = h_stSuperObject->hPrevBrotherDyn; if (h_stSuperObject->hPrevBrotherDyn != NULL) h_stSuperObject->hPrevBrotherDyn->hNextBrotherDyn = h_stSuperObject->hNextBrotherDyn; if (h_stSuperObject->hFatherDyn != NULL) { h_stSuperObject->hFatherDyn->lNumberOfElementsDyn--; if (h_stSuperObject->hFatherDyn->hFirstElementDyn == h_stSuperObject) h_stSuperObject->hFatherDyn->hFirstElementDyn = h_stSuperObject->hNextBrotherDyn; if (h_stSuperObject->hFatherDyn->hLastElementDyn == h_stSuperObject) h_stSuperObject->hFatherDyn->hLastElementDyn = h_stSuperObject->hPrevBrotherDyn; } h_stSuperObject->hNextBrotherDyn = NULL; h_stSuperObject->hPrevBrotherDyn = NULL; h_stSuperObject->hFatherDyn = NULL; h_stSuperObject->hNextBrotherDyn = NULL; h_stSuperObject->hPrevBrotherDyn = p_stFatherSuperObject->hLastElementDyn; h_stSuperObject->hFatherDyn = p_stFatherSuperObject; if (p_stFatherSuperObject->hFirstElementDyn == NULL) p_stFatherSuperObject->hFirstElementDyn = h_stSuperObject; else p_stFatherSuperObject->hLastElementDyn->hNextBrotherDyn = h_stSuperObject; p_stFatherSuperObject->hLastElementDyn = h_stSuperObject; p_stFatherSuperObject->lNumberOfElementsDyn++;
+                LST2_M_DynamicAddTail(p_stFatherSuperObject, h_stSuperObject);
             }
 
             p_stEngineObject->h_StandardGame->ucMiscFlags |= 2;
@@ -481,7 +483,7 @@ void fn_vKillAlwaysByPersonalType(int otPersonalType)
     fn_vRemoveObjectInSectorList(p_stAlwaysSuperObject);
     p_stEngineObject->h_StandardGame->otObjectFamilyType = -1;
     p_stEngineObject->h_StandardGame->otObjectModelType = -1;
-    p_stEngineObject->h_StandardGame->ucMiscFlags &= 0xFB;
+    p_stEngineObject->h_StandardGame->ucMiscFlags &= ~4;
     if (p_stEngineObject->h_Dynam != NULL)
     {
         fn_v_DynamicFree(p_stEngineObject->h_Dynam);
@@ -530,12 +532,25 @@ inline tdstEngineObject_* HIE_fn_hGetSuperObjectObject(HIE_tdstSuperObject_* hSO
     return hSO->hLinkedObject.p_stCharacter;
 }
 
+inline void fn_vResetAlwaysByPersonalType(int otPersonalType)
+{
+    HIE_tdstSuperObject_* p_stAlwaysSuperObject;
+    tdstEngineObject_* p_stEngineObject;
+
+    p_stAlwaysSuperObject = &g_stAlways.d_stAlwaysSuperObject[otPersonalType - 0x10000];
+    p_stEngineObject = p_stAlwaysSuperObject->hLinkedObject.p_stCharacter;
+    p_stEngineObject->h_StandardGame->otObjectPersonalType = 0x10000;
+    PLA_fn_vDesInitAllChildOfCharacter(p_stAlwaysSuperObject, p_stAlwaysSuperObject->hLinkedObject.p_stCharacter);
+    fn_vFreeMorphList(&p_stEngineObject->h_3dData->hMorphChannelList);
+    PLA_fn_vCleanMorphTargets(p_stEngineObject);
+    memset(p_stEngineObject, 0, sizeof(tdstEngineObject_));
+}
+
 void fn_vKillAllAlways(void)
 {
     int i;
     tdstEngineObject_* p_stEngineObject;
     HIE_tdstSuperObject_* p_stAlwaysSuperObject;
-    HIE_tdstSuperObject_* p_stAlwaysModel;
 
     /* The int index with an (unsigned int) cast keeps the superobject address
        unreduced (sll 7 per iteration) while d_hAlwaysGenerator[i] is reduced, as
@@ -557,13 +572,7 @@ void fn_vKillAllAlways(void)
             {
                 fn_vKillAlwaysByPersonalType(p_stEngineObject->h_StandardGame->otObjectPersonalType);
             }
-            p_stAlwaysModel = &g_stAlways.d_stAlwaysSuperObject[p_stEngineObject->h_StandardGame->otObjectPersonalType - 0x10000];
-            p_stEngineObject = p_stAlwaysModel->hLinkedObject.p_stCharacter;
-            p_stEngineObject->h_StandardGame->otObjectPersonalType = 0x10000;
-            PLA_fn_vDesInitAllChildOfCharacter(p_stAlwaysModel, p_stAlwaysModel->hLinkedObject.p_stCharacter);
-            fn_vFreeMorphList(&p_stEngineObject->h_3dData->hMorphChannelList);
-            PLA_fn_vCleanMorphTargets(p_stEngineObject);
-            memset(p_stEngineObject, 0, 0x2C);
+            fn_vResetAlwaysByPersonalType(p_stEngineObject->h_StandardGame->otObjectPersonalType);
         }
     }
 }
@@ -608,9 +617,7 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
         p_stAlwaysEngObj = hAlwaysSuperObject->hLinkedObject.p_stCharacter;
         if (p_stAlwaysEngObj->h_StandardGame != NULL && p_stAlwaysEngObj->h_StandardGame->otObjectFamilyType != -1)
         {
-            /* The misc-flag test is a materialised unsigned char boolean compared with 1, probably an
-               inlined flag accessor in the original. Not original source, needs cleaning up. */
-            if (((p_stAlwaysEngObj->h_StandardGame->eInitFlagWhenOutOfZone == 7) && ((unsigned char)(((*p_hGenerator)->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) != 1)) ||
+            if (((p_stAlwaysEngObj->h_StandardGame->eInitFlagWhenOutOfZone == 7) && (M_bGetFlag((*p_hGenerator)->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) != 1)) ||
                 ((p_stAlwaysEngObj->h_StandardGame->ulCustomBits & 0x20000) && PLA_fn_bTestIfEndOfAction(hAlwaysSuperObject)))
             {
                 fn_vKillEngineObjectOrAlwaysByPointer(p_stAlwaysEngObj);
@@ -625,21 +632,22 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
     }
 }
 
-unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdstSuperObject_* _hAlways, HIE_tdstSuperObject_* _hGenerator)
+inline HIE_tdstSuperObject_* fn_hGetAlwaysGenerator(HIE_tdstSuperObject_* _hAlways)
 {
     tdstEngineObject_* p_stEngineObject;
-    HIE_tdstSuperObject_* hGen;
     unsigned int ulRank;
+
+    if (_hAlways == NULL || _hAlways->hLinkedObject.p_stCharacter->h_StandardGame == NULL || (p_stEngineObject = _hAlways->hLinkedObject.p_stCharacter) == NULL)
+        return NULL;
+    ulRank = p_stEngineObject->h_StandardGame->otObjectPersonalType - 0x10000;
+    return g_stAlways.d_hAlwaysGenerator[ulRank];
+}
+
+unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdstSuperObject_* _hAlways, HIE_tdstSuperObject_* _hGenerator)
+{
     if (_hGenerator == NULL)
         return 0;
-    if (_hAlways == NULL || _hAlways->hLinkedObject.p_stCharacter->h_StandardGame == NULL || (p_stEngineObject = _hAlways->hLinkedObject.p_stCharacter) == NULL)
-        hGen = NULL;
-    else
-    {
-        ulRank = p_stEngineObject->h_StandardGame->otObjectPersonalType - 0x10000;
-        hGen = g_stAlways.d_hAlwaysGenerator[ulRank];
-    }
-    return (hGen == _hGenerator);
+    return fn_hGetAlwaysGenerator(_hAlways) == _hGenerator;
 }
 
 void fn_vClearUnusedAlwaysInDemoMode(void)
@@ -657,5 +665,7 @@ void fn_vClearUnusedAlwaysInDemoMode(void)
         {
             hAlwaysSuperObject->hNextBrotherDyn = NULL;
         }
-        param0++; hAlwaysSuperObject++; }
+        param0++;
+        hAlwaysSuperObject++;
+    }
 }

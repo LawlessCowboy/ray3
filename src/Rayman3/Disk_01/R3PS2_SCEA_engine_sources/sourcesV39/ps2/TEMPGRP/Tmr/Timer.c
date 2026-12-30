@@ -41,6 +41,38 @@ short TMR_fn_wStartTimer(short wTimerHandle);
 short TMR_fn_wCreateTimer(short wTimerType);
 
 
+static inline void fn_vAddTimerCount(_stTimerCount* p_stDst, unsigned long ulAddHigh, unsigned long ulAddLow)
+{
+    unsigned long ulLow = p_stDst->m_ulLowPart;
+    unsigned long ulSum = ulLow + ulAddLow;
+
+    if ((unsigned int)ulSum < ulLow)
+        p_stDst->m_ulHighPart++;
+    p_stDst->m_ulLowPart = (unsigned int)ulSum;
+    p_stDst->m_ulHighPart += ulAddHigh;
+}
+
+static inline void fn_vSubTimerCount(_stTimerCount* p_stDst, long ulHigh, unsigned long ulLow)
+{
+    if (p_stDst->m_ulHighPart == ulHigh)
+    {
+        p_stDst->m_ulLowPart -= ulLow;
+        p_stDst->m_ulHighPart = 0;
+        return;
+    }
+
+    if (p_stDst->m_ulLowPart >= ulLow)
+    {
+        p_stDst->m_ulLowPart -= ulLow;
+    }
+    else
+    {
+        p_stDst->m_ulLowPart += ((1UL << 32) - ulLow);
+        p_stDst->m_ulHighPart--;
+    }
+    p_stDst->m_ulHighPart -= ulHigh;
+}
+
 short TMR_fn_wCreateTimer(short wTimerType)
 {
     short i;
@@ -189,23 +221,15 @@ short TMR_fn_wReadTimer(short wTimerHandle, _stTimerCount* p_stTimerCount)
     {
     case 2:
         fn_vTimerGetCounter(a_stTimerTab[wTimerHandle].m_wTimerType, p_stTimerCount);
-        {
-            unsigned long ulInitLow = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
-            long ulInitHigh = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
-
-            if (p_stTimerCount->m_ulHighPart == ulInitHigh) { p_stTimerCount->m_ulLowPart -= ulInitLow; p_stTimerCount->m_ulHighPart = 0; } else { if (p_stTimerCount->m_ulLowPart >= ulInitLow) { p_stTimerCount->m_ulLowPart -= ulInitLow; } else { p_stTimerCount->m_ulLowPart += ((1UL << 32) - ulInitLow); p_stTimerCount->m_ulHighPart--; } p_stTimerCount->m_ulHighPart -= ulInitHigh; }
-        }
+        fn_vSubTimerCount(p_stTimerCount, a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart,
+            a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart);
         break;
 
     case 3:
         p_stTimerCount->m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulLowPart;
         p_stTimerCount->m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulHighPart;
-        {
-            unsigned long ulInitLow = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
-            long ulInitHigh = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
-
-            if (p_stTimerCount->m_ulHighPart == ulInitHigh) { p_stTimerCount->m_ulLowPart -= ulInitLow; p_stTimerCount->m_ulHighPart = 0; } else { if (p_stTimerCount->m_ulLowPart >= ulInitLow) { p_stTimerCount->m_ulLowPart -= ulInitLow; } else { p_stTimerCount->m_ulLowPart += ((1UL << 32) - ulInitLow); p_stTimerCount->m_ulHighPart--; } p_stTimerCount->m_ulHighPart -= ulInitHigh; }
-        }
+        fn_vSubTimerCount(p_stTimerCount, a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart,
+            a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart);
         break;
 
     case 1:
@@ -215,9 +239,8 @@ short TMR_fn_wReadTimer(short wTimerHandle, _stTimerCount* p_stTimerCount)
         break;
     }
 
-    {
-        unsigned long ulLow = p_stTimerCount->m_ulLowPart; unsigned long ulTotalHigh = a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart; long lSum = ulLow + a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart; if ((unsigned int)(int)lSum < ulLow) { p_stTimerCount->m_ulHighPart++; } p_stTimerCount->m_ulLowPart = (unsigned int)(int)lSum; p_stTimerCount->m_ulHighPart += ulTotalHigh;
-    }
+    fn_vAddTimerCount(p_stTimerCount, a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart,
+        a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart);
 
     return 0;
 }

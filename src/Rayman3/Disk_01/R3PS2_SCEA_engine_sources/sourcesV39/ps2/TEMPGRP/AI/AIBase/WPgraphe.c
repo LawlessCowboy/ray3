@@ -13,6 +13,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/WPArc.h"
+#include "r3/LST2Dyn.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -130,9 +131,7 @@ inline WP_tdstGraph_* WPG_fn_hCreateGraph(void)
     hGraph = (WP_tdstGraph_*)HMU_fn_p_vMalloc(sizeof(WP_tdstGraph_), 1);
     if (hGraph != NULL)
     {
-        hGraph->m_hListOfNode.hFirstElementDyn = NULL;
-        hGraph->m_hListOfNode.hLastElementDyn = NULL;
-        hGraph->m_hListOfNode.lNumberOfElementsDyn = 0;
+        LST2_M_DynamicInitAnchor(&hGraph->m_hListOfNode);
     }
     GAM_fn_vPopAllocMode();
     return hGraph;
@@ -144,28 +143,6 @@ int rand(void);
 int WPG_fn_lGetLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint, WP_tdstWayPoint_* hDstWayPoint, int* p_lWeight);
 int WPG_fn_lGetLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint, WP_tdstWayPoint_* hDstWayPoint, unsigned int* p_ulCapability);
 void* memmove(void*, const void*, size_t);
-
-#define LST2_M_vAddElementToList(_p_stList, _hElement) \
-{ \
-    if ((_hElement)->hNextBrotherDyn) (_hElement)->hNextBrotherDyn->hPrevBrotherDyn = (_hElement)->hPrevBrotherDyn; \
-    if ((_hElement)->hPrevBrotherDyn) (_hElement)->hPrevBrotherDyn->hNextBrotherDyn = (_hElement)->hNextBrotherDyn; \
-    if ((_hElement)->hFatherDyn) \
-    { \
-        (_hElement)->hFatherDyn->lNumberOfElementsDyn--; \
-        if ((_hElement)->hFatherDyn->hFirstElementDyn == (_hElement)) (_hElement)->hFatherDyn->hFirstElementDyn = (_hElement)->hNextBrotherDyn; \
-        if ((_hElement)->hFatherDyn->hLastElementDyn == (_hElement)) (_hElement)->hFatherDyn->hLastElementDyn = (_hElement)->hPrevBrotherDyn; \
-    } \
-    (_hElement)->hNextBrotherDyn = NULL; \
-    (_hElement)->hPrevBrotherDyn = NULL; \
-    (_hElement)->hFatherDyn = NULL; \
-    (_hElement)->hNextBrotherDyn = NULL; \
-    (_hElement)->hPrevBrotherDyn = (_p_stList)->hLastElementDyn; \
-    (_hElement)->hFatherDyn = (_p_stList); \
-    if ((_p_stList)->hFirstElementDyn == NULL) (_p_stList)->hFirstElementDyn = (_hElement); \
-    else (_p_stList)->hLastElementDyn->hNextBrotherDyn = (_hElement); \
-    (_p_stList)->hLastElementDyn = (_hElement); \
-    (_p_stList)->lNumberOfElementsDyn++; \
-}
 
 /* Not original source, needs cleaning up: the retail has no out-of-line copy
  * of the node constructor; it is inlined into WPG_fn_lAddWayPoint. */
@@ -180,9 +157,7 @@ inline WP_tdstGraphNode_* WPG_fn_hCreateGraphNode(WP_tdstWayPoint_* hWayPoint, i
         hNode = (WP_tdstGraphNode_*)HMU_fn_p_vMalloc(sizeof(WP_tdstGraphNode_), 1);
         if (hNode != NULL)
         {
-            hNode->hNextBrotherDyn = NULL;
-            hNode->hPrevBrotherDyn = NULL;
-            hNode->hFatherDyn = NULL;
+            LST2_M_DynamicInitElement(hNode);
             hNode->m_hWayPoint = hWayPoint;
             hNode->m_lTypeOfWP = lTypeOfWP;
             hNode->m_lTypeOfWPInit = lTypeOfWP;
@@ -225,17 +200,7 @@ void WPG_fn_vDestroy(WP_tdstGraph_* hGraph)
         GAM_fn_vPushAllocMode(2);
         for (hElement = hGraph->m_hListOfNode.hFirstElementDyn, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL; hElement; hElement = hNextElement, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL)
         {
-            if (hElement->hNextBrotherDyn) hElement->hNextBrotherDyn->hPrevBrotherDyn = hElement->hPrevBrotherDyn;
-            if (hElement->hPrevBrotherDyn) hElement->hPrevBrotherDyn->hNextBrotherDyn = hElement->hNextBrotherDyn;
-            if (hElement->hFatherDyn)
-            {
-                hElement->hFatherDyn->lNumberOfElementsDyn--;
-                if (hElement->hFatherDyn->hFirstElementDyn == hElement) hElement->hFatherDyn->hFirstElementDyn = hElement->hNextBrotherDyn;
-                if (hElement->hFatherDyn->hLastElementDyn == hElement) hElement->hFatherDyn->hLastElementDyn = hElement->hPrevBrotherDyn;
-            }
-            hElement->hNextBrotherDyn = NULL;
-            hElement->hPrevBrotherDyn = NULL;
-            hElement->hFatherDyn = NULL;
+            LST2_M_DynamicIsolate(hElement);
             WPG_fn_vDestroyGraphNode(hElement);
         }
         HMU_fn_vFree((void**)&hGraph, 1);
@@ -251,10 +216,18 @@ int WPG_fn_lAddWayPoint(WP_tdstGraph_* _hGraph, WP_tdstWayPoint_* _hWayPoint, in
     if ((_hGraph != NULL) && (_hWayPoint != NULL))
     {
         hNode = WPG_fn_hCreateGraphNode(_hWayPoint, _lTypeOfWP);
-        LST2_M_vAddElementToList(&_hGraph->m_hListOfNode, hNode);
+        LST2_M_DynamicAddTail(&_hGraph->m_hListOfNode, hNode);
         return 0;
     }
     return -1;
+}
+
+static inline void WPG_fn_vAddNodeLink(WP_tdstGraphNode_* hSrcNode, WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lWeight)
+{
+    if ((hSrcNode != NULL) && (hDstNode != NULL))
+    {
+        WPARCLST_fn_vAdd(hSrcNode->m_hListOfArc, hDstNode, lWeight, ulCapability);
+    }
 }
 
 int WPG_fn_lAddArcToWayPoint(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint, WP_tdstWayPoint_* hDstWayPoint, int lWeight, unsigned int ulCapability)
@@ -278,10 +251,7 @@ int WPG_fn_lAddArcToWayPoint(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoi
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        WPARCLST_fn_vAdd(hSrcNode->m_hListOfArc, hDstNode, lWeight, ulCapability);
-                    }
+                    WPG_fn_vAddNodeLink(hSrcNode, hDstNode, ulCapability, lWeight);
                     lResult = 0;
                     return lResult;
                 }
@@ -292,11 +262,19 @@ int WPG_fn_lAddArcToWayPoint(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoi
     return -1;
 }
 
+static inline int WPG_fn_lChangeNodeLinkCapabilities(WP_tdstGraphNode_* hSrcNode, WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lValue)
+{
+    if ((hSrcNode != NULL) && (hDstNode != NULL))
+    {
+        return WPARCLST_fn_lChangeCapabilities(hSrcNode->m_hListOfArc, hDstNode, ulCapability, lValue);
+    }
+    return -1;
+}
+
 int WPG_fn_lChangeLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint, WP_tdstWayPoint_* hDstWayPoint, unsigned int ulCapability, int lValue)
 {
     WP_tdstGraphNode_* hDstNode;
     WP_tdstGraphNode_* hSrcNode;
-    int lResult;
 
     if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
     {
@@ -313,15 +291,7 @@ int WPG_fn_lChangeLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrc
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        lResult = WPARCLST_fn_lChangeCapabilities(hSrcNode->m_hListOfArc, hDstNode, ulCapability, lValue);
-                    }
-                    else
-                    {
-                        lResult = -1;
-                    }
-                    return lResult;
+                    return WPG_fn_lChangeNodeLinkCapabilities(hSrcNode, hDstNode, ulCapability, lValue);
                 }
                 hSrcNode = hSrcNode->hNextBrotherDyn;
             }
@@ -334,7 +304,6 @@ int WPG_fn_lGetLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWay
 {
     WP_tdstGraphNode_* hDstNode;
     WP_tdstGraphNode_* hSrcNode;
-    int lResult;
 
     if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
     {
@@ -351,15 +320,7 @@ int WPG_fn_lGetLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWay
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        lResult = WPARCLST_fn_lGetCapabilities(hSrcNode->m_hListOfArc, hDstNode, p_ulCapability);
-                    }
-                    else
-                    {
-                        lResult = -1;
-                    }
-                    return lResult;
+                    return WPG_fn_lGetNodeLinkCapabilities(hSrcNode, hDstNode, p_ulCapability);
                 }
                 hSrcNode = hSrcNode->hNextBrotherDyn;
             }
@@ -368,11 +329,19 @@ int WPG_fn_lGetLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWay
     return -1;
 }
 
+static inline int WPG_fn_lChangeNodeLinkWeight(WP_tdstGraphNode_* hSrcNode, WP_tdstGraphNode_* hDstNode, int lWeight)
+{
+    if ((hSrcNode != NULL) && (hDstNode != NULL))
+    {
+        return WPARCLST_fn_lChangeWeight(hSrcNode->m_hListOfArc, hDstNode, lWeight);
+    }
+    return -1;
+}
+
 int WPG_fn_lChangeLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint, WP_tdstWayPoint_* hDstWayPoint, int lWeight)
 {
     WP_tdstGraphNode_* hDstNode;
     WP_tdstGraphNode_* hSrcNode;
-    int lResult;
 
     if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
     {
@@ -389,15 +358,7 @@ int WPG_fn_lChangeLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoi
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        lResult = WPARCLST_fn_lChangeWeight(hSrcNode->m_hListOfArc, hDstNode, lWeight);
-                    }
-                    else
-                    {
-                        lResult = -1;
-                    }
-                    return lResult;
+                    return WPG_fn_lChangeNodeLinkWeight(hSrcNode, hDstNode, lWeight);
                 }
                 hSrcNode = hSrcNode->hNextBrotherDyn;
             }
@@ -410,7 +371,6 @@ int WPG_fn_lGetLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint,
 {
     WP_tdstGraphNode_* hDstNode;
     WP_tdstGraphNode_* hSrcNode;
-    int lResult;
 
     if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
     {
@@ -427,15 +387,7 @@ int WPG_fn_lGetLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint,
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        lResult = WPARCLST_fn_lGetWeight(hSrcNode->m_hListOfArc, hDstNode, p_lWeight);
-                    }
-                    else
-                    {
-                        lResult = -1;
-                    }
-                    return lResult;
+                    return WPG_fn_lGetNodeLinkWeight(hSrcNode, hDstNode, p_lWeight);
                 }
                 hSrcNode = hSrcNode->hNextBrotherDyn;
             }
