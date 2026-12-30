@@ -730,7 +730,7 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstVector_* p_stVtmp;
 
     p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
-    ((unsigned int*)&Vtmp)[0] = ((unsigned int*)VectA)[0]; ((unsigned int*)&Vtmp)[1] = ((unsigned int*)VectA)[1]; ((unsigned int*)&Vtmp)[2] = ((unsigned int*)VectA)[2];
+    MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
@@ -745,7 +745,7 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
-    ((unsigned int*)VectDest)[0] = ((unsigned int*)&Vtmp)[0]; ((unsigned int*)VectDest)[1] = ((unsigned int*)&Vtmp)[1]; ((unsigned int*)VectDest)[2] = ((unsigned int*)&Vtmp)[2];
+    MTH3D_M_vCopyVector(VectDest, &Vtmp);
 }
 
 inline void fn_v_SetSpoPosition(HIE_tdstSuperObject_* _hLinkedSpo, MTH3D_tdstVector_* _p_stPosition)

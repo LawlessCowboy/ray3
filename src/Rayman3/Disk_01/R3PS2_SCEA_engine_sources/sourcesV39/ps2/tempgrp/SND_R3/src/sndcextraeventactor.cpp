@@ -1490,7 +1490,13 @@ unsigned char CExtraEventActor::mfn_bExecute(int s32_CmdId, const CUUID& roId)
         if (pParams->m_poResData->m_oId == roId)
         {
             /* The retail line map puts the whole inner loop on one line. */
-            pState = mpoActorObj->m_oProgramContext.m_oObjStates.m_poNext; while (pState) { if (pState->f_bHasUserData(pParams, -1)) pState->f_vExecCmd(s32_CmdId, NULL); pState = pState->m_poNext; }
+            pState = mpoActorObj->m_oProgramContext.m_oObjStates.m_poNext;
+            while (pState)
+            {
+                if (pState->f_bHasUserData(pParams, -1))
+                    pState->f_vExecCmd(s32_CmdId, NULL);
+                pState = pState->m_poNext;
+            }
             bAnswer = 1;
         }
         pParams = pParams->m_poNext;

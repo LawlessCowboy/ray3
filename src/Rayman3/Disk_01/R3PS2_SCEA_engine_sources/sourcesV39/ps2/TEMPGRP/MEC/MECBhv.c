@@ -954,7 +954,7 @@ inline float MTH_xAbs(float _x) { float _r; asm { abs.s _r, _x } return _r; }
 #define MTH3D_M_bIsNullVectorWithEps(_p, _eps) ((MTH_xAbs((_p)->xX) < (_eps)) && (MTH_xAbs((_p)->xY) < (_eps)) && (MTH_xAbs((_p)->xZ) < (_eps)))
 #define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 #define DNM_M_vSetEndFlags(_p, _ulValue) { unsigned int _ulFlags = (_ulValue); (_p)->m_tdstDynamicsBaseBlock.ulEndFlags = _ulFlags; (_p)->m_tdstDynamicsBaseBlock.ulEndFlags = _ulFlags; }
-#define MAT_M_vSetTranslation(_hMatrix, _p_stTrans) { if (((volatile MAT_tdstTransformation_*)(_hMatrix))->eType == MAT_eTransform_Identity) ((volatile MAT_tdstTransformation_*)(_hMatrix))->eType = MAT_eTransform_Translation; *(int*)&((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xX = *(int*)&((MTH3D_tdstVector_*)(_p_stTrans))->xX; *(int*)&((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xY = *(int*)&((MTH3D_tdstVector_*)(_p_stTrans))->xY; *(int*)&((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xZ = *(int*)&((MTH3D_tdstVector_*)(_p_stTrans))->xZ; ((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xW = 1.0f; }
+#define MAT_M_vSetTranslation(_hMatrix, _p_stTrans) { if (((volatile MAT_tdstTransformation_*)(_hMatrix))->eType == MAT_eTransform_Identity) ((volatile MAT_tdstTransformation_*)(_hMatrix))->eType = MAT_eTransform_Translation; MTH3D_M_vCopyVector(&((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3, (MTH3D_tdstVector_*)(_p_stTrans)); ((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xW = 1.0f; }
 unsigned char fn_ucCollSetGetCollComputeFrequencySO(HIE_tdstSuperObject_* hSuperObj);
 int MEC_fn_bCeilObstacle(DNM_stDynamics* p_stDynamic, DNM_stMecObstacle* p_stObstacle);
 int MEC_fn_bGroundNormal(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stNormal);
@@ -1160,9 +1160,7 @@ void MEC_fn_vBaseObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperOb
         if (hInitialMatrix->eType == MAT_eTransform_Identity) {
             hInitialMatrix->eType = MAT_eTransform_Translation;
         }
-        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xX = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xX;
-        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xY = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xY;
-        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xZ;
+        MTH3D_M_vCopyVector(&hInitialMatrix->stTransformMatrix.stCol_3, &p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation);
         hInitialMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
     } else {
         hInitialMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
@@ -2646,9 +2644,7 @@ void MEC_fn_vSwimObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperOb
         if (hInitialMatrix->eType == MAT_eTransform_Identity) {
             hInitialMatrix->eType = MAT_eTransform_Translation;
         }
-        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xX = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xX;
-        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xY = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xY;
-        *(int*)&hInitialMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation.xZ;
+        MTH3D_M_vCopyVector(&hInitialMatrix->stTransformMatrix.stCol_3, &p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation);
         hInitialMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
     } else {
         hInitialMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;

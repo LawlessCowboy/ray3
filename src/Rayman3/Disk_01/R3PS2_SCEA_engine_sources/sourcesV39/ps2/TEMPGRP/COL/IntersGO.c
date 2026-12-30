@@ -914,7 +914,7 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstVector_* p_stVtmp;
     MTH4D_tdstMatrix_* p_stMatrix;
 
-    *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
+    MTH3D_M_vCopyVector(&Vtmp, VectA);
     p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
     asm { .set noreorder }
     asm {

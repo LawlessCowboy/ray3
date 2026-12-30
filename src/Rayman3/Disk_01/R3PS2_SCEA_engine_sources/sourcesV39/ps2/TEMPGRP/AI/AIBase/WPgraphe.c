@@ -222,6 +222,14 @@ int WPG_fn_lAddWayPoint(WP_tdstGraph_* _hGraph, WP_tdstWayPoint_* _hWayPoint, in
     return -1;
 }
 
+static inline void WPG_fn_vAddNodeLink(WP_tdstGraphNode_* hSrcNode, WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lWeight)
+{
+    if ((hSrcNode != NULL) && (hDstNode != NULL))
+    {
+        WPARCLST_fn_vAdd(hSrcNode->m_hListOfArc, hDstNode, lWeight, ulCapability);
+    }
+}
+
 int WPG_fn_lAddArcToWayPoint(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint, WP_tdstWayPoint_* hDstWayPoint, int lWeight, unsigned int ulCapability)
 {
     WP_tdstGraphNode_* hDstNode;
@@ -243,10 +251,7 @@ int WPG_fn_lAddArcToWayPoint(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoi
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        WPARCLST_fn_vAdd(hSrcNode->m_hListOfArc, hDstNode, lWeight, ulCapability);
-                    }
+                    WPG_fn_vAddNodeLink(hSrcNode, hDstNode, ulCapability, lWeight);
                     lResult = 0;
                     return lResult;
                 }
@@ -257,11 +262,19 @@ int WPG_fn_lAddArcToWayPoint(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoi
     return -1;
 }
 
+static inline int WPG_fn_lChangeNodeLinkCapabilities(WP_tdstGraphNode_* hSrcNode, WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lValue)
+{
+    if ((hSrcNode != NULL) && (hDstNode != NULL))
+    {
+        return WPARCLST_fn_lChangeCapabilities(hSrcNode->m_hListOfArc, hDstNode, ulCapability, lValue);
+    }
+    return -1;
+}
+
 int WPG_fn_lChangeLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint, WP_tdstWayPoint_* hDstWayPoint, unsigned int ulCapability, int lValue)
 {
     WP_tdstGraphNode_* hDstNode;
     WP_tdstGraphNode_* hSrcNode;
-    int lResult;
 
     if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
     {
@@ -278,15 +291,7 @@ int WPG_fn_lChangeLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrc
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        lResult = WPARCLST_fn_lChangeCapabilities(hSrcNode->m_hListOfArc, hDstNode, ulCapability, lValue);
-                    }
-                    else
-                    {
-                        lResult = -1;
-                    }
-                    return lResult;
+                    return WPG_fn_lChangeNodeLinkCapabilities(hSrcNode, hDstNode, ulCapability, lValue);
                 }
                 hSrcNode = hSrcNode->hNextBrotherDyn;
             }
@@ -299,7 +304,6 @@ int WPG_fn_lGetLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWay
 {
     WP_tdstGraphNode_* hDstNode;
     WP_tdstGraphNode_* hSrcNode;
-    int lResult;
 
     if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
     {
@@ -316,15 +320,7 @@ int WPG_fn_lGetLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWay
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        lResult = WPARCLST_fn_lGetCapabilities(hSrcNode->m_hListOfArc, hDstNode, p_ulCapability);
-                    }
-                    else
-                    {
-                        lResult = -1;
-                    }
-                    return lResult;
+                    return WPG_fn_lGetNodeLinkCapabilities(hSrcNode, hDstNode, p_ulCapability);
                 }
                 hSrcNode = hSrcNode->hNextBrotherDyn;
             }
@@ -333,11 +329,19 @@ int WPG_fn_lGetLinkCapabilities(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWay
     return -1;
 }
 
+static inline int WPG_fn_lChangeNodeLinkWeight(WP_tdstGraphNode_* hSrcNode, WP_tdstGraphNode_* hDstNode, int lWeight)
+{
+    if ((hSrcNode != NULL) && (hDstNode != NULL))
+    {
+        return WPARCLST_fn_lChangeWeight(hSrcNode->m_hListOfArc, hDstNode, lWeight);
+    }
+    return -1;
+}
+
 int WPG_fn_lChangeLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint, WP_tdstWayPoint_* hDstWayPoint, int lWeight)
 {
     WP_tdstGraphNode_* hDstNode;
     WP_tdstGraphNode_* hSrcNode;
-    int lResult;
 
     if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
     {
@@ -354,15 +358,7 @@ int WPG_fn_lChangeLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoi
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        lResult = WPARCLST_fn_lChangeWeight(hSrcNode->m_hListOfArc, hDstNode, lWeight);
-                    }
-                    else
-                    {
-                        lResult = -1;
-                    }
-                    return lResult;
+                    return WPG_fn_lChangeNodeLinkWeight(hSrcNode, hDstNode, lWeight);
                 }
                 hSrcNode = hSrcNode->hNextBrotherDyn;
             }
@@ -375,7 +371,6 @@ int WPG_fn_lGetLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint,
 {
     WP_tdstGraphNode_* hDstNode;
     WP_tdstGraphNode_* hSrcNode;
-    int lResult;
 
     if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
     {
@@ -392,15 +387,7 @@ int WPG_fn_lGetLinkWeight(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSrcWayPoint,
             {
                 if (hSrcNode->m_hWayPoint == hSrcWayPoint)
                 {
-                    if ((hSrcNode != NULL) && (hDstNode != NULL))
-                    {
-                        lResult = WPARCLST_fn_lGetWeight(hSrcNode->m_hListOfArc, hDstNode, p_lWeight);
-                    }
-                    else
-                    {
-                        lResult = -1;
-                    }
-                    return lResult;
+                    return WPG_fn_lGetNodeLinkWeight(hSrcNode, hDstNode, p_lWeight);
                 }
                 hSrcNode = hSrcNode->hNextBrotherDyn;
             }

@@ -734,6 +734,11 @@ unsigned char fn_MarioMode(CAM_Shooter_* pcs);
 inline void fn_InitStrafeLockMode(CAM_Shooter_* pcs);
 unsigned char fn_StrafeLockMode(CAM_Shooter_* pcs);
 
+static inline void CSH_fn_vResetFlags(CAM_Shooter_* pcs)
+{
+    pcs->bIsBot = pcs->bRaiseCamera = pcs->bSideCollision = pcs->bStartAlignCamera = pcs->bVerticalCollision = pcs->bWasClimbing = pcs->bFastAlign = pcs->bIsJumpFalling = pcs->bLowCeiling = pcs->bObstacleCollision = pcs->bAlignCamera = pcs->bAutoAlign = pcs->bCollision = pcs->bCollisionAlign = 0;
+}
+
 tdstNodeInterpret_* fn_p_InitCamShooter(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     DNM_stDynamics* p_stDynamic;
@@ -798,7 +803,7 @@ tdstNodeInterpret_* fn_p_InitCamShooter(HIE_tdstSuperObject_* p_SuperObjPerso, t
         pcs->iViewportIndex = hCineInfo->hCurrent->eTypeOfViewport + 1;
     }
     fn_InitCSH_Common();
-    pcs->bIsBot = pcs->bRaiseCamera = pcs->bSideCollision = pcs->bStartAlignCamera = pcs->bVerticalCollision = pcs->bWasClimbing = pcs->bFastAlign = pcs->bIsJumpFalling = pcs->bLowCeiling = pcs->bObstacleCollision = pcs->bAlignCamera = pcs->bAutoAlign = pcs->bCollision = pcs->bCollisionAlign = 0;
+    CSH_fn_vResetFlags(pcs);
     return p_stTree;
 }
 
@@ -1652,6 +1657,14 @@ inline void CSH_fn_vForcePosition(CAM_Shooter_* pcs, MTH3D_tdstVector_* p_vPos)
     CAM_fn_vSetResetInternalFlag(pcs->hCineInfo, &pcs->hCineInfo->hCurrent->uwIAFlags, &pcs->hCineInfo->hVisibility->uwIAFlags, &pcs->hCineInfo->hWork->uwIAFlags, 1, 1, 0x2000);
 }
 
+static inline void CSH_fn_vSetDefaultParameters(CAM_Shooter_* pcs)
+{
+    pcs->xTheta_Default = stCamShooter_CV.xTheta_Init;
+    pcs->xTheta_Min = -0.8f;
+    pcs->xTheta_Max = 1.2f;
+    pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init;
+}
+
 unsigned char fn_BackMode(CAM_Shooter_* pcs)
 {
     MTH3D_tdstVector_ vPos;
@@ -1661,7 +1674,7 @@ unsigned char fn_BackMode(CAM_Shooter_* pcs)
     fn_GetPersoSighting(&pcs->vCameraSighting, pcs->pCamera);
 
     CSH_fn_vReadInputs(pcs);
-    pcs->xTheta_Default = stCamShooter_CV.xTheta_Init; pcs->xTheta_Min = -0.8f; pcs->xTheta_Max = 1.2f; pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init;
+    CSH_fn_vSetDefaultParameters(pcs);
 
     if (CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Climb))
     {
@@ -2646,7 +2659,7 @@ inline void fn_InitMarioMode(CAM_Shooter_* pcs)
 {
     MTH3D_tdstVector_ vShiftPos;
 
-    pcs->bIsBot = pcs->bRaiseCamera = pcs->bSideCollision = pcs->bStartAlignCamera = pcs->bVerticalCollision = pcs->bWasClimbing = pcs->bFastAlign = pcs->bIsJumpFalling = pcs->bLowCeiling = pcs->bObstacleCollision = pcs->bAlignCamera = pcs->bAutoAlign = pcs->bCollision = pcs->bCollisionAlign = 0;
+    CSH_fn_vResetFlags(pcs);
     CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags, &hCineInfo->hWork->uwIAFlags, 0, 0, 0x80);
     CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwDNMFlags, &hCineInfo->hVisibility->uwDNMFlags, &hCineInfo->hWork->uwDNMFlags, 0, 0, 4);
     CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwDNMFlags, &hCineInfo->hVisibility->uwDNMFlags, &hCineInfo->hWork->uwDNMFlags, 0, 0, 1);
@@ -2686,7 +2699,7 @@ inline void fn_InitBackMode(CAM_Shooter_* pcs)
 {
     MTH3D_tdstVector_ vShiftPos;
 
-    pcs->bIsBot = pcs->bRaiseCamera = pcs->bSideCollision = pcs->bStartAlignCamera = pcs->bVerticalCollision = pcs->bWasClimbing = pcs->bFastAlign = pcs->bIsJumpFalling = pcs->bLowCeiling = pcs->bObstacleCollision = pcs->bAlignCamera = pcs->bAutoAlign = pcs->bCollision = pcs->bCollisionAlign = 0;
+    CSH_fn_vResetFlags(pcs);
     MTH3D_M_vSetVectorElements(&vShiftPos, 0.0f, 0.0f, 2.5f);
     CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags, &hCineInfo->hWork->uwIAFlags, 0, 1, 0x80);
     CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwDNMFlags, &hCineInfo->hVisibility->uwDNMFlags, &hCineInfo->hWork->uwDNMFlags, 0, 0, 4);
@@ -2702,10 +2715,7 @@ inline void fn_InitBackMode(CAM_Shooter_* pcs)
     fn_ChangeCameraRealParameter(hCineInfo, (tdeProcedureId_)0x240, 0, 1, 0.0f);
     fn_ChangeCameraRealParameter(hCineInfo, (tdeProcedureId_)0x244, 0, 1, 56.0f);
 
-    pcs->xTheta_Default = stCamShooter_CV.xTheta_Init;
-    pcs->xTheta_Min = -0.8f;
-    pcs->xTheta_Max = 1.2f;
-    pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init;
+    CSH_fn_vSetDefaultParameters(pcs);
     pcs->xTheta_User = pcs->xTheta_Current = pcs->xTheta_Default;
     pcs->xDeltaTheta_User = 0.0f;
     fn_ChangeCameraRealParameter(hCineInfo, (tdeProcedureId_)0x242, 0, 1, pcs->xTheta_Current);
@@ -2755,10 +2765,7 @@ inline void fn_InitStrafeLockMode(CAM_Shooter_* pcs)
     else
         fn_ChangeCameraRealParameter(hCineInfo, (tdeProcedureId_)0x244, 0, 1, bGCubeVersion ? 60.0f : 36.0f);
 
-    pcs->xTheta_Default = stCamShooter_CV.xTheta_Init;
-    pcs->xTheta_Min = -0.8f;
-    pcs->xTheta_Max = 1.2f;
-    pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init;
+    CSH_fn_vSetDefaultParameters(pcs);
     pcs->xTheta_User = pcs->xTheta_Current = pcs->xTheta_Default;
 
     if (*(char *)pcs->abExternDsgVarBoolean[1])
@@ -2807,10 +2814,7 @@ unsigned char fn_StrafeLockMode(CAM_Shooter_* pcs)
     {
         CSH_fn_vCheckRestart(pcs);
 
-        pcs->xTheta_Default = stCamShooter_CV.xTheta_Init;
-        pcs->xTheta_Min = -0.8f;
-        pcs->xTheta_Max = 1.2f;
-        pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init;
+        CSH_fn_vSetDefaultParameters(pcs);
 
         CSH_fn_vReadInputs(pcs);
 

@@ -517,7 +517,7 @@ tdstNodeInterpret_* CAM_fn_p_stComputeTargetWithTgtPerso(HIE_tdstSuperObject_* p
     {
         /* The retail reads the zero vector through a null pointer; the PS2
            scratchpad at address 0 reads back as zero. */
-        ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)((MTH3D_tdstVector_*)0))[0]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)((MTH3D_tdstVector_*)0))[1]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)((MTH3D_tdstVector_*)0))[2]; p_stValue->eType = E_vt_Vector;
+        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, (MTH3D_tdstVector_*)0); p_stValue->eType = E_vt_Vector;
         return p_stTree;
     }
     else

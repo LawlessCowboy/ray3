@@ -77,14 +77,20 @@ void Erm_fn_ClearLastError(unsigned int ulChannelId)
     }
 }
 
-void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char ucModuleId, unsigned int ulChannelId, unsigned short uwErrNum, int lDebugInfo, unsigned char ucOpenInfoWindow, unsigned char ucStopForDebug, char* szPersonalMsg)
+static inline tdstLastErrorInfo_* Erm_fn_p_stFindLastErrorInfo(unsigned int ulChannelId)
 {
     unsigned char ucI;
-    tdstLastErrorInfo_* p_stLastErrorInfo;
 
     for (ucI = 0; ucI < 3 && g_stErmTheLastErrorInfo[ucI].uwLastErr != 0 && g_stErmTheLastErrorInfo[ucI].ulChannelId != ulChannelId; ucI++)
         ;
-    p_stLastErrorInfo = (ucI >= 3) ? NULL : &g_stErmTheLastErrorInfo[ucI];
+    return (ucI >= 3) ? NULL : &g_stErmTheLastErrorInfo[ucI];
+}
+
+void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char ucModuleId, unsigned int ulChannelId, unsigned short uwErrNum, int lDebugInfo, unsigned char ucOpenInfoWindow, unsigned char ucStopForDebug, char* szPersonalMsg)
+{
+    tdstLastErrorInfo_* p_stLastErrorInfo;
+
+    p_stLastErrorInfo = Erm_fn_p_stFindLastErrorInfo(ulChannelId);
 
     if (p_stLastErrorInfo == NULL)
     {

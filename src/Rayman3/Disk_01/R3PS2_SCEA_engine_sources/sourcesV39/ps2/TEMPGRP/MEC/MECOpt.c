@@ -270,7 +270,7 @@ static inline float MEC_M_xSqr3(float _xX, float _xY, float _xZ)
 }
 
 #define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
-#define MAT_M_vSetTranslation(_hMatrix, _p_stTrans) { if (((volatile MAT_tdstTransformation_*)(_hMatrix))->eType == MAT_eTransform_Identity) ((volatile MAT_tdstTransformation_*)(_hMatrix))->eType = MAT_eTransform_Translation; *(int*)&((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xX = *(int*)&((MTH3D_tdstVector_*)(_p_stTrans))->xX; *(int*)&((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xY = *(int*)&((MTH3D_tdstVector_*)(_p_stTrans))->xY; *(int*)&((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xZ = *(int*)&((MTH3D_tdstVector_*)(_p_stTrans))->xZ; ((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xW = 1.0f; }
+#define MAT_M_vSetTranslation(_hMatrix, _p_stTrans) { if (((volatile MAT_tdstTransformation_*)(_hMatrix))->eType == MAT_eTransform_Identity) ((volatile MAT_tdstTransformation_*)(_hMatrix))->eType = MAT_eTransform_Translation; MTH3D_M_vCopyVector(&((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3, (MTH3D_tdstVector_*)(_p_stTrans)); ((volatile MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xW = 1.0f; }
 
 extern float MEC_fn_xConvertScale(float, unsigned char);
 extern void MEC_fn_vInertiaCoeff(DNM_stDynamics*, float, float, float, float, MAT_tdstTransformation_*, MAT_tdstTransformation_*);
@@ -404,7 +404,7 @@ void MEC_fn_vCancelTilt(DNM_stDynamics* p_stDynamic)
         MTH3D_M_vCopyVector(&stInitialTranslation, (MTH3D_tdstVector_*)&hCurrentMatrix->stTransformMatrix.stCol_3);
         hCurrentMatrix->stTransformMatrix.stCol_3.xX -= xTiltX; hCurrentMatrix->stTransformMatrix.stCol_3.xY -= xTiltY; hCurrentMatrix->stTransformMatrix.stCol_3.xZ -= xTiltZ;
         MAT_fn_vRotateAroundAxis(hCurrentMatrix, &stVector, -xAngle);
-        if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = *(int*)&stInitialTranslation.xX; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = *(int*)&stInitialTranslation.xY; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&stInitialTranslation.xZ; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+        if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; MTH3D_M_vCopyVector(&hCurrentMatrix->stTransformMatrix.stCol_3, &stInitialTranslation); hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
         p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltAngle = 0.0f;
     }
 }

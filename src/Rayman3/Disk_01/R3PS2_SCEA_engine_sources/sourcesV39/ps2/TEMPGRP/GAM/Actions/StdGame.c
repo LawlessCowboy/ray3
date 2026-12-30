@@ -457,7 +457,7 @@ void fn_vStandardGameGetCustomVectorSO(HIE_tdstSuperObject_* _hSO, long _lIndex,
     if (_lIndex < 2 && _lIndex >= 0 && _p_stVec)
     {
         p_stTmpVec = &_hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_stCustomVectors[_lIndex];
-        *(int*)&_p_stVec->xX = *(int*)&p_stTmpVec->xX; *(int*)&_p_stVec->xY = *(int*)&p_stTmpVec->xY; *(int*)&_p_stVec->xZ = *(int*)&p_stTmpVec->xZ;
+        MTH3D_M_vCopyVector(_p_stVec, p_stTmpVec);
     }
 }
 
@@ -468,7 +468,7 @@ void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject_* _hSO, long _lIndex,
     if (_lIndex < 2 && _lIndex >= 0 && _p_stVec)
     {
         p_stTmpVec = &_hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_stCustomVectors[_lIndex];
-        *(int*)&p_stTmpVec->xX = *(int*)&_p_stVec->xX; *(int*)&p_stTmpVec->xY = *(int*)&_p_stVec->xY; *(int*)&p_stTmpVec->xZ = *(int*)&_p_stVec->xZ;
+        MTH3D_M_vCopyVector(p_stTmpVec, _p_stVec);
     }
 }
 

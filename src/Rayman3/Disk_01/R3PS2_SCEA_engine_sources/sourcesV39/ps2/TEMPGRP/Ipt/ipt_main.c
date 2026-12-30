@@ -355,6 +355,16 @@ void IPT_fn_vDesinitInput(void)
     INO_fn_vRelease();
 }
 
+static inline void IPT_fn_vResetPadReadingOutput(IPT_tdstPadReadingOutput_* p_stPadReadingOutput)
+{
+    p_stPadReadingOutput->wHorizontalAxis = 0;
+    p_stPadReadingOutput->wVerticalAxis = 0;
+    p_stPadReadingOutput->xAnalogForce = 0.0f;
+    p_stPadReadingOutput->xRotationAngle = 0.0f;
+    p_stPadReadingOutput->xTrueAnalogForce = 0.0f;
+    p_stPadReadingOutput->lSector = 0;
+}
+
 void IPT_fn_vResetInputEntry(void)
 {
     unsigned int i;
@@ -363,7 +373,7 @@ void IPT_fn_vResetInputEntry(void)
         IPT_g_hInputStructure.d_stEntryElementArray[i].xAnalogicValue = 0.0f;
     }
     for (i = 0; i < 18; i++) {
-        IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput.wHorizontalAxis = 0; IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput.wVerticalAxis = 0; IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput.xAnalogForce = 0.0f; IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput.xRotationAngle = 0.0f; IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput.xTrueAnalogForce = 0.0f; IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput.lSector = 0;
+        IPT_fn_vResetPadReadingOutput(&IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput);
     }
 }
 

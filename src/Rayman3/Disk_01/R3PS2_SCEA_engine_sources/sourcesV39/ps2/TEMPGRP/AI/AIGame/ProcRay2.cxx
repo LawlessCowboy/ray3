@@ -1367,9 +1367,7 @@ tdstNodeInterpret_* fn_p_stSPOSuperimpoed(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
         if (hMatrix->eType == MAT_eTransform_Identity)
             hMatrix->eType = MAT_eTransform_Translation;
-        *(int*)&hMatrix->stTransformMatrix.stCol_3.xX = ((int*)&stVertex)[0];
-        *(int*)&hMatrix->stTransformMatrix.stCol_3.xY = ((int*)&stVertex)[1];
-        *(int*)&hMatrix->stTransformMatrix.stCol_3.xZ = ((int*)&stVertex)[2];
+        MTH3D_M_vCopyVector(&hMatrix->stTransformMatrix.stCol_3, &stVertex);
         hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
         if ((h_Dynam != NULL) && ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) != NULL))
             MEC_vInitTranslation(p_stDynamics, hNewSuperObjPerso, &stVertex);

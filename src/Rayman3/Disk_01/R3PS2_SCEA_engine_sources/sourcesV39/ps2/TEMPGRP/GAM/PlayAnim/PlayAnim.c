@@ -2300,28 +2300,42 @@ static float PLA_fn_xGetSupObjHeapUsage(void)
     return (float)((double)PLA_g_ulNbAllocInSupObjHeap / 1024.0);
 }
 
-void PLA_fn_vInitHeaps(void)
+static inline void PLA_fn_vResetSupObjHeap(void)
 {
     HIE_tdstSuperObject_* p_stSO;
-    HIE_tdstSuperObject_* p_stEnd;
     MAT_tdstTransformation_* p_stMatrix;
+    HIE_tdstSuperObject_* p_stEnd;
+
+    p_stSO = (HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap;
+    p_stEnd = (HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap + 0x401;
+    p_stMatrix = (MAT_tdstTransformation_*)PLA_g_d_stMatrixHeap;
+    while (p_stSO != p_stEnd)
+    {
+        p_stSO->hFatherDyn = NULL;
+        p_stSO->hLocalMatrix = p_stMatrix;
+        p_stSO++;
+        p_stMatrix++;
+    }
+    PLA_g_ulCurrentPosInSupObjHeap = 0;
+    PLA_g_ulNbAllocInSupObjHeap = 0;
+}
+
+void PLA_fn_vInitHeaps(void)
+{
     unsigned int i;
 
     for (i = 0; i < (long)0x401; i++) MAT_fn_vSetIdentity((MAT_tdstTransformation_*)PLA_g_d_stMatrixHeap + i);
-    p_stSO = (HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap; p_stEnd = (HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap + 0x401; p_stMatrix = (MAT_tdstTransformation_*)PLA_g_d_stMatrixHeap; while (p_stSO != p_stEnd) { p_stSO->hFatherDyn = NULL; p_stSO->hLocalMatrix = p_stMatrix; p_stSO++; p_stMatrix++; } PLA_g_ulCurrentPosInSupObjHeap = 0; PLA_g_ulNbAllocInSupObjHeap = 0;
+    PLA_fn_vResetSupObjHeap();
 }
 
 void PLA_fn_vCreateAndInitHeaps(void)
 {
-    HIE_tdstSuperObject_* p_stSO;
-    HIE_tdstSuperObject_* p_stEnd;
-    MAT_tdstTransformation_* p_stMatrix;
     unsigned int i;
 
     PLA_g_d_stMatrixHeap = (int)HMU_fn_p_vMalloc(0x18060, 0);
     PLA_g_d_stSupObjHeap = (int)HIE_fn_p_stCreateSuperObjectTab(0x401); g_Randomhandle = 0;
     for (i = 0; i < (long)0x401; i++) MAT_fn_vSetIdentity((MAT_tdstTransformation_*)PLA_g_d_stMatrixHeap + i);
-    p_stSO = (HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap; p_stEnd = (HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap + 0x401; p_stMatrix = (MAT_tdstTransformation_*)PLA_g_d_stMatrixHeap; while (p_stSO != p_stEnd) { p_stSO->hFatherDyn = NULL; p_stSO->hLocalMatrix = p_stMatrix; p_stSO++; p_stMatrix++; } PLA_g_ulCurrentPosInSupObjHeap = 0; PLA_g_ulNbAllocInSupObjHeap = 0;
+    PLA_fn_vResetSupObjHeap();
     PLA_g_ulMaxOccupationOfSupObjHeap = 0;
     PLA_g_ulMaxOccupationOfChannels = 0;
 }

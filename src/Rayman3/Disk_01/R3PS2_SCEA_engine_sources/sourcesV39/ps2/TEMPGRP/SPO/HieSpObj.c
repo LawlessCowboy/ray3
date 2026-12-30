@@ -6,6 +6,7 @@
 #include "r3/HIE.h"
 #include "r3/GLIMat.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct HIE_tdstPickInfo_ HIE_tdstPickInfo_;
 typedef struct SECT_tdstSector_ SECT_tdstSector_;
@@ -71,7 +72,7 @@ static inline void MAT_M_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTra
     MTH4D_tdstMatrix_* p_stMatrix;
 
     p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
-    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm { .set noreorder }
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
@@ -88,7 +89,7 @@ static inline void MAT_M_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTra
         sqc2 vf6, 0x0(p_stVtmp)
     }
     asm { .set reorder }
-    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+    MTH3D_M_vCopyVector(VectDest, &Vtmp);
 }
 
 inline float MAT_M_xGetMaxScale(MAT_tdstTransformation_* _hTransform)
@@ -678,9 +679,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector_* p_stVe
                 stVertexALocal.xX = p_stVertexA->xX - _hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3.xX;
                 stVertexALocal.xY = p_stVertexA->xY - _hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3.xY;
                 stVertexALocal.xZ = p_stVertexA->xZ - _hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
-                *(unsigned int*)&stVectAB.xX = *(unsigned int*)&p_stVectAB->xX;
-                *(unsigned int*)&stVectAB.xY = *(unsigned int*)&p_stVectAB->xY;
-                *(unsigned int*)&stVectAB.xZ = *(unsigned int*)&p_stVectAB->xZ;
+                MTH3D_M_vCopyVector(&stVectAB, p_stVectAB);
             } else {
                 MAT_fn_vInvert(&stInvMatrix, _hSprObj->hGlobalMatrix);
                 MAT_M_vApplyOnVertex(&stVertexALocal, &stInvMatrix, p_stVertexA);
@@ -725,7 +724,7 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    MTH3D_M_vCopyVector(&Vtmp, VectA);
     p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
@@ -741,5 +740,5 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
-    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+    MTH3D_M_vCopyVector(VectDest, &Vtmp);
 }

@@ -1016,12 +1016,19 @@ void MEC_fn_vAdjustSpeed(DNM_stDynamics* p_stDynamic, float xDT)
 }
 #pragma pop
 
-void MEC_fn_vRoundVector(MTH3D_tdstVector_* p_stVector, float xEpsilon)
+static inline float MEC_fn_xRoundReal(float xValue, float xEpsilon)
 {
     float xTmp;
-    xTmp = MTH_M_xTruncate(p_stVector->xX / xEpsilon); p_stVector->xX = xTmp * xEpsilon;
-    xTmp = MTH_M_xTruncate(p_stVector->xY / xEpsilon); p_stVector->xY = xTmp * xEpsilon;
-    xTmp = MTH_M_xTruncate(p_stVector->xZ / xEpsilon); p_stVector->xZ = xTmp * xEpsilon;
+
+    xTmp = MTH_M_xTruncate(xValue / xEpsilon);
+    return xTmp * xEpsilon;
+}
+
+void MEC_fn_vRoundVector(MTH3D_tdstVector_* p_stVector, float xEpsilon)
+{
+    p_stVector->xX = MEC_fn_xRoundReal(p_stVector->xX, xEpsilon);
+    p_stVector->xY = MEC_fn_xRoundReal(p_stVector->xY, xEpsilon);
+    p_stVector->xZ = MEC_fn_xRoundReal(p_stVector->xZ, xEpsilon);
 }
 
 float MEC_fn_xConvertScale(float xValue, unsigned char bAdjust)

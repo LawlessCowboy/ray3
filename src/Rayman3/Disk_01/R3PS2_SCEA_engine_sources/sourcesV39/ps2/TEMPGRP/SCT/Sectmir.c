@@ -580,9 +580,7 @@ inline void SCT_vMirSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdst
 {
     if (_hMatrix->eType == MAT_eTransform_Identity)
         _hMatrix->eType = MAT_eTransform_Translation;
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xX = ((int*)_p_stTrans)[0];
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xY = ((int*)_p_stTrans)[1];
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xZ = ((int*)_p_stTrans)[2];
+    MTH3D_M_vCopyVector(&_hMatrix->stTransformMatrix.stCol_3, _p_stTrans);
     _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
@@ -602,7 +600,7 @@ inline void SCT_vMirSetCameraPosition(HIE_tdstSuperObject_* _hCamera, float _xX,
 
 inline void SCT_M_vCopyVectorWords(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
 {
-    ((int*)(_d))[0] = ((int*)(_s))[0]; ((int*)(_d))[1] = ((int*)(_s))[1]; ((int*)(_d))[2] = ((int*)(_s))[2];
+    MTH3D_M_vCopyVector(_d, _s);
 }
 
 inline void SCT_vMirGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)

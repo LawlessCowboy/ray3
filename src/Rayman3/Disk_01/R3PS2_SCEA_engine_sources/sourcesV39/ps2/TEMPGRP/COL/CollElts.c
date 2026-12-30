@@ -99,6 +99,17 @@ void COL_vGetGameMaterialOfIndexedTriangles(COL_tdstCollideObject_* hObject, sho
     *(GMT_tdstGameMaterial_**)p_hMaterial = (*(COL_tdstElementIndexedTriangles_***)&hObject->d_stListOfElements)[hElement]->hMaterial;
 }
 
+static inline COL_tdstElementSpheres_* COL_fn_p_stAllocElementSpheres(short xNbSpheres)
+{
+    COL_tdstElementSpheres_* p_stElement;
+
+    p_stElement = (COL_tdstElementSpheres_*)HMU_fn_p_vMalloc(sizeof(COL_tdstElementSpheres_), 0);
+    p_stElement->d_stListOfSpheres = (COL_tdstIndexedSphere_*)HMU_fn_p_vMalloc(xNbSpheres * sizeof(COL_tdstIndexedSphere_), 0);
+    p_stElement->xNbSpheres = xNbSpheres;
+    p_stElement->xIndexOfParallelBox = -1;
+    return p_stElement;
+}
+
 void COL_vCreateElementSpheres(COL_tdstCollideObject_* hObject, short* p_hElement, short xNbSpheres)
 {
     short xElementToBuild;
@@ -116,7 +127,8 @@ void COL_vCreateElementSpheres(COL_tdstCollideObject_* hObject, short* p_hElemen
     {
         hObject->d_xListOfElementsTypes[xElementToBuild] = COL_ELEMENTTYPE_SPHERES;
         *p_hElement = xElementToBuild;
-        p_stElement = (COL_tdstElementSpheres_*)HMU_fn_p_vMalloc(sizeof(COL_tdstElementSpheres_), 0); p_stElement->d_stListOfSpheres = (COL_tdstIndexedSphere_*)HMU_fn_p_vMalloc(xNbSpheres * sizeof(COL_tdstIndexedSphere_), 0); p_stElement->xNbSpheres = xNbSpheres; p_stElement->xIndexOfParallelBox = -1; (*(COL_tdstElementSpheres_***)&hObject->d_stListOfElements)[xElementToBuild] = p_stElement;
+        p_stElement = COL_fn_p_stAllocElementSpheres(xNbSpheres);
+        (*(COL_tdstElementSpheres_***)&hObject->d_stListOfElements)[xElementToBuild] = p_stElement;
     }
 }
 
@@ -141,6 +153,17 @@ void COL_vSetRadiusOfIndexedSphere(COL_tdstCollideObject_* hObject, short hEleme
     (*(COL_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres[xNumberOfSphere].xRadius = xRadius;
 }
 
+static inline COL_tdstElementAlignedBoxes_* COL_fn_p_stAllocElementAlignedBoxes(short xNbAlignedBoxes)
+{
+    COL_tdstElementAlignedBoxes_* p_stElement;
+
+    p_stElement = (COL_tdstElementAlignedBoxes_*)HMU_fn_p_vMalloc(sizeof(COL_tdstElementAlignedBoxes_), 0);
+    p_stElement->d_stListOfAlignedBoxes = (COL_tdstIndexedAlignedBox_*)HMU_fn_p_vMalloc(xNbAlignedBoxes * sizeof(COL_tdstIndexedAlignedBox_), 0);
+    p_stElement->xNbAlignedBoxes = xNbAlignedBoxes;
+    p_stElement->xIndexOfParallelBox = -1;
+    return p_stElement;
+}
+
 void COL_vCreateElementAlignedBoxes(COL_tdstCollideObject_* hObject, short* p_hElement, short xNbAlignedBoxes)
 {
     short xElementToBuild;
@@ -158,7 +181,8 @@ void COL_vCreateElementAlignedBoxes(COL_tdstCollideObject_* hObject, short* p_hE
     {
         hObject->d_xListOfElementsTypes[xElementToBuild] = COL_ELEMENTTYPE_ALIGNEDBOXES;
         *p_hElement = xElementToBuild;
-        p_stElement = (COL_tdstElementAlignedBoxes_*)HMU_fn_p_vMalloc(sizeof(COL_tdstElementAlignedBoxes_), 0); p_stElement->d_stListOfAlignedBoxes = (COL_tdstIndexedAlignedBox_*)HMU_fn_p_vMalloc(xNbAlignedBoxes * sizeof(COL_tdstIndexedAlignedBox_), 0); p_stElement->xNbAlignedBoxes = xNbAlignedBoxes; p_stElement->xIndexOfParallelBox = -1; (*(COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[xElementToBuild] = p_stElement;
+        p_stElement = COL_fn_p_stAllocElementAlignedBoxes(xNbAlignedBoxes);
+        (*(COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[xElementToBuild] = p_stElement;
     }
 }
 

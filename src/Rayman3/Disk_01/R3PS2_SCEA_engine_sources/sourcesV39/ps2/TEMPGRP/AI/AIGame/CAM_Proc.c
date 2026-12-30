@@ -175,9 +175,7 @@ inline void CAM_vSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVec
 {
     if (_hMatrix->eType == MAT_eTransform_Identity)
         _hMatrix->eType = MAT_eTransform_Translation;
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xX = ((int*)_p_stVector)[0];
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xY = ((int*)_p_stVector)[1];
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xZ = ((int*)_p_stVector)[2];
+    MTH3D_M_vCopyVector(&_hMatrix->stTransformMatrix.stCol_3, _p_stVector);
     _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
@@ -1457,9 +1455,7 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
             {
                 if (xDist3 <= xDist2)
                 {
-                    *(int*)&stWantedPosition.xX = ((int*)&stWpPosition)[0];
-                    *(int*)&stWantedPosition.xY = ((int*)&stWpPosition)[1];
-                    *(int*)&stWantedPosition.xZ = ((int*)&stWpPosition)[2];
+                    MTH3D_M_vCopyVector(&stWantedPosition, &stWpPosition);
                 }
                 else if (xDist1 <= xDist2)
                     Cam_fn_vComputeMovingOnRail(&stStruct, &stWantedPosition, &stWpPosition, &stPreviousWpPosition, xDistWanted);
@@ -1471,9 +1467,7 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
                 }
                 else
                 {
-                    *(int*)&stWantedPosition.xX = ((int*)&stPreviousWpPosition)[0];
-                    *(int*)&stWantedPosition.xY = ((int*)&stPreviousWpPosition)[1];
-                    *(int*)&stWantedPosition.xZ = ((int*)&stPreviousWpPosition)[2];
+                    MTH3D_M_vCopyVector(&stWantedPosition, &stPreviousWpPosition);
                 }
             }
             else if (xDist1 <= xDist2)
@@ -1486,9 +1480,7 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
             }
             else
             {
-                *(int*)&stWantedPosition.xX = ((int*)&stPreviousWpPosition)[0];
-                *(int*)&stWantedPosition.xY = ((int*)&stPreviousWpPosition)[1];
-                *(int*)&stWantedPosition.xZ = ((int*)&stPreviousWpPosition)[2];
+                MTH3D_M_vCopyVector(&stWantedPosition, &stPreviousWpPosition);
             }
         }
     }

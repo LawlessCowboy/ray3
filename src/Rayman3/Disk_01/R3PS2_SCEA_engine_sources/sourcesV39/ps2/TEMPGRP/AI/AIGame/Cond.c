@@ -11,6 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/Flags.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -3679,7 +3680,7 @@ tdstNodeInterpret_* fn_p_st_HandledCondition(HIE_tdstSuperObject_* p_SuperObjPer
 
 inline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
 {
-    *(int*)&_p_stTrans->xX = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; *(int*)&_p_stTrans->xY = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; *(int*)&_p_stTrans->xZ = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
+    MTH3D_M_vCopyVector(_p_stTrans, (MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3);
 }
 tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* _p_lValue)
 {
@@ -3719,9 +3720,7 @@ tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(HIE_tdstSuperObject_* p_SuperObjPers
         *_p_lValue = fn_b3dDataGetUserEventFlag(p_SuperObjPerso->hLinkedObject.p_stCharacter->h_3dData, ucVarId2, &stGlobalMatrix);
         if ((*_p_lValue != 0) && ((eCondId == eCond_UserEvent_IsSet2) || (eCondId == eCond_UserEvent_IsSet3))) {
             MAT_M_vGetTranslation(&stGlobalMatrix, &stPosition);
-            *(int*)&stParam.uDummy.uParam.vValue.xX = *(int*)&stPosition.xX;
-            *(int*)&stParam.uDummy.uParam.vValue.xY = *(int*)&stPosition.xY;
-            *(int*)&stParam.uDummy.uParam.vValue.xZ = *(int*)&stPosition.xZ;
+            MTH3D_M_vCopyVector(&stParam.uDummy.uParam.vValue, &stPosition);
             stParam.eType = E_vt_Vector;
             if (fn_ucSetDsgVar(ucEventIndex, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam) == 0)
                 *_p_lValue = 0;

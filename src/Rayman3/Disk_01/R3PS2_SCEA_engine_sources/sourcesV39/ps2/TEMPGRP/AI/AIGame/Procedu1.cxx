@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/Flags.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstBatchOrder_ AI_tdstBatchOrder_;
 typedef struct AI_tdstMind_ AI_tdstMind_;
@@ -1296,7 +1297,7 @@ inline void AI_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformatio
     MTH4D_tdstVector_* p_stMatrix;
 
     p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stData.stCol_1;
-    *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
+    MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
@@ -1311,7 +1312,7 @@ inline void AI_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformatio
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
+    MTH3D_M_vCopyVector(VectDest, &Vtmp);
 }
 inline void AI_vCopyVector3(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pSrc) { AI_tdstRawVector_* _pS = (AI_tdstRawVector_*)_pSrc; AI_tdstRawVector_* _pD = (AI_tdstRawVector_*)_pDst; unsigned long long _ulXY = ((volatile AI_tdstRawVector_*)_pS)->ulXY; float _xZ = _pS->xZ; _pD->ulXY = _ulXY; _pD->xZ = _xZ; }
 inline void AI_vAddVector(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pA, MTH3D_tdstVector_* _pB)
@@ -1871,9 +1872,7 @@ tdstNodeInterpret_* fn_p_stFixePositionPerso(HIE_tdstSuperObject_* p_SuperObjPer
         } else {
             MAT_tdstTransformation_* hMatrix = hPerso->hGlobalMatrix;
             if (*(unsigned int*)hMatrix == 1) *(unsigned int*)hMatrix = 2;
-            ((int*)&hMatrix->stData.stCol_4)[0] = ((int*)p_stVector)[0];
-            ((int*)&hMatrix->stData.stCol_4)[1] = ((int*)p_stVector)[1];
-            ((int*)&hMatrix->stData.stCol_4)[2] = ((int*)p_stVector)[2];
+            MTH3D_M_vCopyVector(&hMatrix->stData.stCol_4, p_stVector);
             hMatrix->stData.stCol_4.xW = 1.0f;
             HIE_fn_vComputeNewRelativeMatrix(hPerso);
         }
@@ -3208,9 +3207,7 @@ inline void AI_vCrossProductVector(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* 
         VectTmp.xX = AI_xCrossComponent(_pA->xY, _pB->xZ, _pA->xZ, _pB->xY);
         VectTmp.xY = AI_xCrossComponent(_pA->xZ, _pB->xX, _pA->xX, _pB->xZ);
         VectTmp.xZ = AI_xCrossComponent(_pA->xX, _pB->xY, _pA->xY, _pB->xX);
-        *(unsigned int*)&_pDst->xX = ((unsigned int*)&VectTmp)[0];
-        *(unsigned int*)&_pDst->xY = ((unsigned int*)&VectTmp)[1];
-        *(unsigned int*)&_pDst->xZ = ((unsigned int*)&VectTmp)[2];
+        MTH3D_M_vCopyVector(_pDst, &VectTmp);
     } else {
         AI_vCrossProductTo(_pDst, _pA, _pB);
     }
@@ -3509,9 +3506,7 @@ tdstNodeInterpret_* fn_p_stReadAnalogJoystickMario(HIE_tdstSuperObject_* p_Super
                 unsigned char bVectorToTargetIsNull;
                 {
                     MAT_tdstTransformation_* hCameraMatrix = AI_hGetSOMatrix(hCamera);
-                    ((unsigned int*)&stI)[0] = ((unsigned int*)&hCameraMatrix->stData.stCol_4)[0];
-                    *(unsigned int*)&stI.xY = ((unsigned int*)&hCameraMatrix->stData.stCol_4)[1];
-                    *(unsigned int*)&stI.xZ = ((unsigned int*)&hCameraMatrix->stData.stCol_4)[2];
+                    MTH3D_M_vCopyVector(&stI, &hCameraMatrix->stData.stCol_4);
                 }
                 AI_vGetCol4(&stJ, p_SuperObjPerso->hGlobalMatrix);
                 stJ.xX = stI.xX - stJ.xX;

@@ -934,13 +934,21 @@ void SwitchMgr::fs_vAddDataToDelete(CResData* pData)
     }
 }
 
+static inline JingleList* fn_pFindJingleList(JingleList* pFirst, int iVolumeLine)
+{
+    JingleList* pList;
+
+    for (pList = pFirst; pList && (pList->m_iVolumeLine != iVolumeLine); pList = pList->m_pNext)
+        ;
+    return pList;
+}
+
 void Jingle::fs_vAddJingle(int s32_ObjectId, int s32_TypeId, int s32_HandleId, int iVolumeLine)
 {
     int uVol;
     JingleList* pList;
 
-    for (pList = ms_pFirst; pList && (pList->m_iVolumeLine != iVolumeLine); pList = pList->m_pNext)
-        ;
+    pList = fn_pFindJingleList(Jingle::ms_pFirst, iVolumeLine);
     if (pList == NULL)
     {
         uVol = SND_fn_s32GetVolumeLineSound(iVolumeLine);

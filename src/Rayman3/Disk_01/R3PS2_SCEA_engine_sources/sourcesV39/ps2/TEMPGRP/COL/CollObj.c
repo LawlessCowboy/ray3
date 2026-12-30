@@ -201,11 +201,26 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject_* hObject, short xParal
     }
 }
 
-void COL_vEndModifyObject(COL_tdstCollideObject_* hObject)
+static inline void COL_fn_vComputeObjectParallelBoxes(COL_tdstCollideObject_* hObject)
 {
     short xIndex;
 
-    if (hObject->xNbParallelBoxes != 0) { if (hObject->d_stListOfParallelBoxes == NULL) { COL_vCreateObjectListOfParallelBox(hObject, hObject->xNbParallelBoxes); xIndex = 0; } for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++) { COL_vComputeObjectParallelBox(hObject, xIndex); } }
+    if (hObject->xNbParallelBoxes != 0)
+    {
+        if (hObject->d_stListOfParallelBoxes == NULL)
+        {
+            COL_vCreateObjectListOfParallelBox(hObject, hObject->xNbParallelBoxes);
+        }
+        for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++)
+        {
+            COL_vComputeObjectParallelBox(hObject, xIndex);
+        }
+    }
+}
+
+void COL_vEndModifyObject(COL_tdstCollideObject_* hObject)
+{
+    COL_fn_vComputeObjectParallelBoxes(hObject);
 
     hObject->xBoudingSphereCenter.xX = hObject->d_stListOfPoints[0].xX;
     hObject->xBoudingSphereCenter.xY = hObject->d_stListOfPoints[0].xY;
@@ -230,15 +245,43 @@ void COL_vGetPointOfObject(COL_tdstCollideObject_* hObject, MTH3D_tdstVector_* p
     *p_stPoint = hObject->d_stListOfPoints[xIndexOfPoint];
 }
 
+static inline COL_tdstCollideObject_* COL_fn_p_stAllocCollideObject(short xNbPoints, short xNbElements)
+{
+    COL_tdstCollideObject_* hObject;
+
+    hObject = (COL_tdstCollideObject_*)HMU_fn_p_vMalloc(sizeof(COL_tdstCollideObject_), 0);
+    hObject->xNbElements = xNbElements;
+    hObject->xNbPoints = xNbPoints;
+    hObject->d_xListOfElementsTypes = (int)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 0);
+    hObject->d_stListOfElements = (int)HMU_fn_p_vMalloc(xNbElements * 4, 0);
+    hObject->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 0);
+    return hObject;
+}
+
+static inline void COL_fn_vInitCollideObject(COL_tdstCollideObject_* hObject)
+{
+    short i;
+    short xNb;
+
+    xNb = hObject->xNbElements;
+    for (i = 0; i < xNb; i++)
+    {
+        ((short*)hObject->d_xListOfElementsTypes)[i] = 0;
+    }
+    hObject->p_stOctree = NULL;
+    hObject->xNbParallelBoxes = 0;
+    hObject->d_stListOfParallelBoxes = NULL;
+    hObject->xBoudingSphereRadius = 0.0f;
+    MTH3D_M_vNullVector(&hObject->xBoudingSphereCenter);
+}
+
 void COL_vCreateCollideObject(COL_tdstCollideObject_** p_hObject, short xNbPoints, short xNbElements)
 {
     COL_tdstCollideObject_* hObject;
-    short xNb;
-    short i;
-    COL_tdstCollideObject_* p_stObj;
 
-    hObject = (COL_tdstCollideObject_*)HMU_fn_p_vMalloc(sizeof(COL_tdstCollideObject_), 0); hObject->xNbElements = xNbElements; hObject->xNbPoints = xNbPoints; hObject->d_xListOfElementsTypes = (int)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 0); hObject->d_stListOfElements = (int)HMU_fn_p_vMalloc(xNbElements * 4, 0); hObject->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 0); *p_hObject = hObject;
-    p_stObj = *p_hObject; xNb = p_stObj->xNbElements; for (i = 0; i < xNb; i++) { ((short*)p_stObj->d_xListOfElementsTypes)[i] = 0; } p_stObj->p_stOctree = NULL; p_stObj->xNbParallelBoxes = 0; p_stObj->d_stListOfParallelBoxes = NULL; p_stObj->xBoudingSphereRadius = 0.0f; MTH3D_M_vNullVector(&p_stObj->xBoudingSphereCenter);
+    hObject = COL_fn_p_stAllocCollideObject(xNbPoints, xNbElements);
+    *p_hObject = hObject;
+    COL_fn_vInitCollideObject(*p_hObject);
 }
 
 short COL_xGetCollideObjectNumberOfPoints(COL_tdstCollideObject_* hObject)

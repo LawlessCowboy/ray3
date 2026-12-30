@@ -1408,10 +1408,9 @@ void fn_vInitCameraMatrix(GLI_tdstCamera_* _p_tdstCamera)
 void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
 {
     unsigned char uc_ViewPortIndex;
-    int lViewportOffset;
 
-    for (uc_ViewPortIndex = 0, lViewportOffset = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++, lViewportOffset += 2) {
-        GLD_bDeleteViewport(g_stEngineStructure.hGLDDevice, *(short*)((char*)&g_stEngineStructure + 0x354 + lViewportOffset));
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++) {
+        GLD_bDeleteViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[uc_ViewPortIndex]);
     }
 }
 

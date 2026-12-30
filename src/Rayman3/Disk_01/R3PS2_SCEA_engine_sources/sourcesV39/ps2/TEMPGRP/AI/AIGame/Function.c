@@ -3839,7 +3839,7 @@ tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(HIE_tdstSuperObject_* p_SuperOb
         }
         else
         {
-            *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&hWP->m_stVertex.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&hWP->m_stVertex.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&hWP->m_stVertex.xZ; p_stValue->eType = E_vt_Vector;
+            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &hWP->m_stVertex); p_stValue->eType = E_vt_Vector;
         }
     }
     else
@@ -5047,7 +5047,7 @@ tdstNodeInterpret_* fn_p_st_PAD2_Function(HIE_tdstSuperObject_* p_SuperObjPerso,
     {
     case eFunc_PAD2_GetGlobalVector:
         IPT_fn_vGetGlobalVectorForPadNumber(ucPadNumber, &stVector);
-        *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&stVector.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&stVector.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&stVector.xZ;
+        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVector);
         p_stValue->eType = E_vt_Vector;
         break;
     case eFunc_PAD2_GetHorizontalAxis:

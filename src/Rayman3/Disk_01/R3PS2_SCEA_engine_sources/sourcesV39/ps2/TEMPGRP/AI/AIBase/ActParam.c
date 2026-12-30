@@ -62,10 +62,15 @@ extern void fn_vSetActionParamStateValue(unsigned char, HIE_tdstSuperObject_*, t
 extern int toupper(int);
 extern size_t strlen(const char*);
 
+static inline AI_tdstMind_* fn_p_stGetMindOfPerso(HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    return p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+}
+
 void fn_vSetActionParamxValue(unsigned char ucN, HIE_tdstSuperObject_* p_SuperObjPerso, float xValue)
 {
     tdstActionTable_* p_stActionTable;
-    p_stActionTable = (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel ? p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence : p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex)->p_stActionTable;
+    p_stActionTable = (fn_p_stGetMindOfPerso(p_SuperObjPerso)->bDoingIntel ? fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stIntelligence : fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stReflex)->p_stActionTable;
     p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].xValue = xValue;
 }
 
@@ -94,21 +99,21 @@ float fn_xGetActionParamxValue(unsigned char ucN, HIE_tdstSuperObject_* p_SuperO
 float fn_xGetActionParamxValue(unsigned char ucN, HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     tdstActionTable_* p_stActionTable;
-    p_stActionTable = (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel ? p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence : p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex)->p_stActionTable;
+    p_stActionTable = (fn_p_stGetMindOfPerso(p_SuperObjPerso)->bDoingIntel ? fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stIntelligence : fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stReflex)->p_stActionTable;
     return p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].xValue;
 }
 
 void fn_vSetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject_* p_SuperObjPerso, int lValue)
 {
     tdstActionTable_* p_stActionTable;
-    p_stActionTable = (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel ? p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence : p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex)->p_stActionTable;
+    p_stActionTable = (fn_p_stGetMindOfPerso(p_SuperObjPerso)->bDoingIntel ? fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stIntelligence : fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stReflex)->p_stActionTable;
     p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].lValue = lValue;
 }
 
 int fn_lGetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     tdstActionTable_* p_stActionTable;
-    p_stActionTable = (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel ? p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence : p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex)->p_stActionTable;
+    p_stActionTable = (fn_p_stGetMindOfPerso(p_SuperObjPerso)->bDoingIntel ? fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stIntelligence : fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stReflex)->p_stActionTable;
     return p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].lValue;
 }
 
@@ -116,10 +121,10 @@ void fn_vSetActionParamStateValue(unsigned char ucN, HIE_tdstSuperObject_* p_Sup
 {
     tdstIntelligence_* p_stIntelligence;
 
-    if (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel)
-        p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence;
+    if (fn_p_stGetMindOfPerso(p_SuperObjPerso)->bDoingIntel)
+        p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stIntelligence;
     else
-        p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex;
+        p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stReflex;
     p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].tdxstHandleToState = hState;
 }
 
@@ -127,10 +132,10 @@ tdstState_* fn_xGetActionParamStateValue(unsigned char ucN, HIE_tdstSuperObject_
 {
     tdstIntelligence_* p_stIntelligence;
 
-    if (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel)
-        p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence;
+    if (fn_p_stGetMindOfPerso(p_SuperObjPerso)->bDoingIntel)
+        p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stIntelligence;
     else
-        p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex;
+        p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stReflex;
     return p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].tdxstHandleToState;
 }
 
@@ -138,10 +143,10 @@ void fn_vSetActionParamp_stVertex(unsigned char ucN, HIE_tdstSuperObject_* p_Sup
 {
     tdstIntelligence_* p_stIntelligence;
 
-    if (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel)
-        p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence;
+    if (fn_p_stGetMindOfPerso(p_SuperObjPerso)->bDoingIntel)
+        p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stIntelligence;
     else
-        p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex;
+        p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stReflex;
     MTH3D_M_vCopyVector(&p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].stVectorValue, p_stVertex);
 }
 
@@ -149,10 +154,10 @@ MTH3D_tdstVector_* fn_p_stGetActionParamp_stVertex(unsigned char ucN, HIE_tdstSu
 {
     tdstIntelligence_* p_stIntelligence;
 
-    if (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel)
-        p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence;
+    if (fn_p_stGetMindOfPerso(p_SuperObjPerso)->bDoingIntel)
+        p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stIntelligence;
     else
-        p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex;
+        p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stReflex;
     return &p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].stVectorValue;
 }
 

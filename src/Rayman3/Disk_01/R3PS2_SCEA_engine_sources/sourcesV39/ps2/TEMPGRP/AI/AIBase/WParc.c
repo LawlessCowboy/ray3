@@ -72,6 +72,17 @@ WP_tdstListOfArc_* WPARCLST_fn_hInit(void)
     return hList;
 }
 
+static inline void WPARC_fn_vDestroy(WP_tdstArc_* hArc)
+{
+    WPG_fn_vSetAllocMode();
+    if (hArc != NULL)
+    {
+        HMU_fn_vFree((void**)&hArc, 1);
+        hArc = NULL;
+    }
+    WPG_fn_vClearAllocMode();
+}
+
 void WPARCLST_fn_vDestroy(WP_tdstListOfArc_* hList)
 {
     WP_tdstArc_* hNextElement;
@@ -84,22 +95,32 @@ void WPARCLST_fn_vDestroy(WP_tdstListOfArc_* hList)
             for (hElement = hList->m_hArc.hFirstElementDyn, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL; hElement; hElement = hNextElement, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL)
             {
                 LST2_M_DynamicIsolate(hElement);
-                {
-                    WP_tdstArc_* hArc = hElement;
-                    WPG_fn_vSetAllocMode();
-                    if (hArc != NULL)
-                    {
-                        HMU_fn_vFree((void**)&hArc, 1);
-                        hArc = NULL;
-                    }
-                    WPG_fn_vClearAllocMode();
-                }
+                WPARC_fn_vDestroy(hElement);
             }
             HMU_fn_vFree((void**)&hList, 1);
             hList = NULL;
         }
         WPG_fn_vClearAllocMode();
     }
+}
+
+static inline WP_tdstArc_* WPARC_fn_hCreateArc(WP_tdstGraphNode_* hNode, int lWeight, unsigned int ulCapability)
+{
+    WP_tdstArc_* hElement;
+
+    WPG_fn_vSetAllocMode();
+    hElement = (WP_tdstArc_*)HMU_fn_p_vMalloc(0x20, 1);
+    if (hElement != NULL)
+    {
+        LST2_M_DynamicInitElement(hElement);
+        hElement->m_hNode = hNode;
+        hElement->m_ulCapabilityInit = ulCapability;
+        hElement->m_ulCapability = ulCapability;
+        hElement->m_lWeightInit = lWeight;
+        hElement->m_lWeight = lWeight;
+    }
+    WPG_fn_vClearAllocMode();
+    return hElement;
 }
 
 void WPARCLST_fn_vAdd(WP_tdstListOfArc_* hListOfArc, WP_tdstGraphNode_* hNode, int lWeight, unsigned int ulCapability)
@@ -125,7 +146,7 @@ void WPARCLST_fn_vAdd(WP_tdstListOfArc_* hListOfArc, WP_tdstGraphNode_* hNode, i
         hElement = hElement->hNextBrotherDyn; }
     if (bOK == 0)
     {
-        WPG_fn_vSetAllocMode(); hElement = (WP_tdstArc_*)HMU_fn_p_vMalloc(0x20, 1); if (hElement != NULL) { LST2_M_DynamicInitElement(hElement); hElement->m_hNode = hNode; hElement->m_ulCapabilityInit = ulCapability; hElement->m_ulCapability = ulCapability; hElement->m_lWeightInit = lWeight; hElement->m_lWeight = lWeight; } WPG_fn_vClearAllocMode();
+        hElement = WPARC_fn_hCreateArc(hNode, lWeight, ulCapability);
         if (hElement == NULL)
         {
             return;
