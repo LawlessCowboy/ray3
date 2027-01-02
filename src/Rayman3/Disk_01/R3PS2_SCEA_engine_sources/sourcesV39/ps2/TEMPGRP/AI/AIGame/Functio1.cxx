@@ -9,6 +9,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/AIIds.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
@@ -309,12 +310,6 @@ inline float MTH_xAbs(float _x) { float _r; asm { abs.s _r, _x } return _r; }
 /* R5900 accumulator square of three components and the R5900 square root. */
 inline float MTH_xSqr3(float _x, float _y, float _z) { float _r; asm { mula.s _x, _x } asm { madda.s _y, _y } asm { madd.s _r, _z, _z } return _r; }
 inline float MTH_xSqrt(float _x) { float _r; asm { sqrt.s _r, _x } return _r; }
-inline void MTH3D_M_vAddVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A, MTH3D_tdstVector_* B)
-{
-    R->xX = A->xX + B->xX;
-    R->xY = A->xY + B->xY;
-    R->xZ = A->xZ + B->xZ;
-}
 inline void MTH3D_M_vMulScalar(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A, float k)
 {
     R->xX = k * A->xX;
@@ -1305,19 +1300,6 @@ inline int DNM_M_bDynamicsIsFlag8(DNM_stDynamics* p_stDynamic)
 {
     return (p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 8) ? 1 : 0;
 }
-inline void MTH3D_M_vSetVectorElements(MTH3D_tdstVector_* V, float x, float y, float z)
-{
-    V->xX = x;
-    V->xY = y;
-    V->xZ = z;
-}
-inline void MTH3D_M_vNegVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
-{
-    R->xX = -A->xX;
-    R->xY = -A->xY;
-    R->xZ = -A->xZ;
-}
-
 inline void MTH3D_M_vCopyWords(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
 {
     ((int*)_d)[0] = ((int*)_s)[0];
@@ -1510,7 +1492,6 @@ extern "C" int GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(void*, short);
 extern "C" MTH3D_tdstVector_* GMT_fn_p_stGetCollideMaterialDirectionHandle(GMT_tdstCollideMaterial_*);
 extern "C" float GMT_fn_xGetCollideMaterialCoeff(GMT_tdstCollideMaterial_*);
 extern "C" unsigned short GMT_fn_wGetCollideMaterialTypeForAi(GMT_tdstCollideMaterial_*);
-#define MTH3D_M_vCopyVector(_d, _s) { ((int*)(_d))[0] = ((int*)(_s))[0]; ((int*)(_d))[1] = ((int*)(_s))[1]; ((int*)(_d))[2] = ((int*)(_s))[2]; }
 inline unsigned short fn_xGetObstacleMaterialId(DNM_stObstacle* p_stObstacle)
 {
     void* hGameMat;
@@ -1614,7 +1595,7 @@ tdstNodeInterpret_* fn_p_stGetCollidePoint(HIE_tdstSuperObject_* p_SuperObjPerso
             lWhichObstacle = 0xFFFF;
         switch (lWhichObstacle) {
         default:
-            MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &stVec);
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, &stVec);
             p_stValue->eType = E_vt_Vector;
             return p_stTree;
         case 0:
@@ -1636,7 +1617,7 @@ tdstNodeInterpret_* fn_p_stGetCollidePoint(HIE_tdstSuperObject_* p_SuperObjPerso
             p_stObstacle = &p_stDynamReport->m_stCeil;
             break;
         }
-        MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &p_stObstacle->m_stContact);
+        MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, &p_stObstacle->m_stContact);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
         }
@@ -1652,7 +1633,7 @@ tdstNodeInterpret_* fn_p_stGetCollidePoint(HIE_tdstSuperObject_* p_SuperObjPerso
         }
         return p_stTree;
     case eFunc_GetCollidePoint:
-        MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &p_stDynamReport->m_stObstacle.m_stContact);
+        MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, &p_stDynamReport->m_stObstacle.m_stContact);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
     case eFunc_GetCollideRate2:
@@ -1697,16 +1678,16 @@ tdstNodeInterpret_* fn_p_stGetCollidePoint(HIE_tdstSuperObject_* p_SuperObjPerso
         stNullVector.xY = 0.0f;
         stNullVector.xZ = 0.0f;
         if (fn_bIsTransitionInProgress()) {
-            MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &stNullVector);
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, &stNullVector);
             p_stValue->eType = E_vt_Vector;
             return p_stTree;
         }
         hCollideMat = GMT_fn_hGetCollideMaterial(p_stDynamReport->m_stObstacle.hCollidedMaterial);
         if (hCollideMat != NULL && hCollideMat != (GMT_tdstCollideMaterial_*)-1) {
-            MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, GMT_fn_p_stGetCollideMaterialDirectionHandle(hCollideMat));
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, GMT_fn_p_stGetCollideMaterialDirectionHandle(hCollideMat));
             p_stValue->eType = E_vt_Vector;
         } else {
-            MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &stNullVector);
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, &stNullVector);
             p_stValue->eType = E_vt_Vector;
         }
         return p_stTree;
@@ -1747,7 +1728,6 @@ tdstNodeInterpret_* fn_p_stGetCollidePoint(HIE_tdstSuperObject_* p_SuperObjPerso
     }
     return p_stTree;
 }
-#undef MTH3D_M_vCopyVector
 
 tdstNodeInterpret_* fn_p_stGetLastCollisionActor(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
@@ -2444,7 +2424,6 @@ tdstNodeInterpret_* fn_p_GetCustomValuesFunc(HIE_tdstSuperObject_* p_SuperObjPer
     return p_stTree;
 }
 
-inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s) { *_d = *_s; }
 extern "C" void* memcpy(void*, const void*, unsigned int);
 inline void* operator new(unsigned int, void* p) { return p; }
 inline MTH3D_tdstVector_ fn_stGetVectorParam(tdstGetSetParam_* p) { return p->uParam.stVectorValue; }

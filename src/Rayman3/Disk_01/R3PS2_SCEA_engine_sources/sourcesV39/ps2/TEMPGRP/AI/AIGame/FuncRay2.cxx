@@ -11,6 +11,7 @@
 #include "r3/WP.h"
 #include "r3/WPArc.h"
 #include "r3/AIIds.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct C4P_tdstRawVector_ C4P_tdstRawVector_;
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
@@ -170,18 +171,6 @@ struct COL_tdstCollideObject_ {
 extern void COL_fn_vGetInfoFromGeometricSphere(MTH3D_tdstVector_*, float*, COL_tdstCollideObject_*);
 extern void COL_vGetMinMaxPointOfIndexedAlignedBox(COL_tdstCollideObject_*, short, short, short*, short*);
 extern void COL_vGetPointOfObject(COL_tdstCollideObject_*, MTH3D_tdstVector_*, short);
-inline void MTH3D_M_vAddVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A, MTH3D_tdstVector_* B)
-{
-    R->xX = A->xX + B->xX;
-    R->xY = A->xY + B->xY;
-    R->xZ = A->xZ + B->xZ;
-}
-inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A, MTH3D_tdstVector_* B)
-{
-    R->xX = A->xX - B->xX;
-    R->xY = A->xY - B->xY;
-    R->xZ = A->xZ - B->xZ;
-}
 inline void MTH3D_M_vMulScalar(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A, float k)
 {
     R->xX = k * A->xX;
@@ -191,25 +180,7 @@ inline void MTH3D_M_vMulScalar(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A, float
 
 extern HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_*);
 extern void fn_vInternGetZDxCenter(HIE_tdstSuperObject_* _hCharacter, unsigned short _xMask, unsigned char _ucZoneType, unsigned char _bInGlobalCoordinates, MTH3D_tdstVector_* _p_stReturnVector);
-inline void MTH3D_M_vNegVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
-{
-    R->xX = -A->xX;
-    R->xY = -A->xY;
-    R->xZ = -A->xZ;
-}
 inline float MTH_M_xSqrNorm3(float _x, float _y, float _z) { return _x * _x + _y * _y + _z * _z; }
-inline void MTH3D_M_vNullVector(MTH3D_tdstVector_* R)
-{
-    *(int*)&R->xX = 0;
-    *(int*)&R->xY = 0;
-    *(int*)&R->xZ = 0;
-}
-inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
-{
-    R->xX = A->xX;
-    R->xY = A->xY;
-    R->xZ = A->xZ;
-}
 static HIE_tdstSuperObject_* g_hCharacterMaskedForResearch;
 unsigned char g_ucAIModuleId;
 float g_DistanceWaypointMin;

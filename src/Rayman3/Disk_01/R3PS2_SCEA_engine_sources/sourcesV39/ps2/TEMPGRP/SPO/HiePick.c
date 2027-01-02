@@ -7,6 +7,7 @@
 #include "r3/HIE.h"
 #include "r3/SECT.h"
 #include "r3/GLIMat.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -75,8 +76,6 @@ extern void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* p_stDest, MAT_tdstTransform
 #define MTH_SQRT_TO(_result, _value) \
     asm { sqrt.s _result, _value }
 
-#define MTH3D_M_vSubVector(p_stDst, p_stA, p_stB) { (p_stDst)->xX = (p_stA)->xX - (p_stB)->xX; (p_stDst)->xY = (p_stA)->xY - (p_stB)->xY; (p_stDst)->xZ = (p_stA)->xZ - (p_stB)->xZ; }
-#define MTH3D_M_vMulScalarVector(p_stDst, xScalar, p_stSrc) { (p_stDst)->xX = (xScalar) * (p_stSrc)->xX; (p_stDst)->xY = (xScalar) * (p_stSrc)->xY; (p_stDst)->xZ = (xScalar) * (p_stSrc)->xZ; }
 
 inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
 {
@@ -121,11 +120,6 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX;
     ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY;
     ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
-}
-
-inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
-{
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&VectA->xZ;
 }
 
 inline MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(HIE_tdstSuperObject_* hSuperObj)

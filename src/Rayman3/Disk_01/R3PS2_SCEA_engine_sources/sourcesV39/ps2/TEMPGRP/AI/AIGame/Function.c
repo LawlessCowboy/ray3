@@ -8,6 +8,7 @@
 #include "r3/WPArc.h"
 #include "r3/Flags.h"
 #include "r3/AIIds.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
@@ -1490,27 +1491,6 @@ inline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstV
     ((int*)_p_stTrans)[2] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
 }
 
-inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
-{
-    ((int*)VectDest)[0] = ((int*)VectA)[0];
-    ((int*)VectDest)[1] = ((int*)VectA)[1];
-    ((int*)VectDest)[2] = ((int*)VectA)[2];
-}
-
-inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
-{
-    VectDest->xX = VectA->xX - VectB->xX;
-    VectDest->xY = VectA->xY - VectB->xY;
-    VectDest->xZ = VectA->xZ - VectB->xZ;
-}
-
-inline void MTH3D_M_vSetVectorElements(MTH3D_tdstVector_* VectDest, float x, float y, float z)
-{
-    VectDest->xX = x;
-    VectDest->xY = y;
-    VectDest->xZ = z;
-}
-
 tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(void);
 tdstNodeMainCharacter_* MC_fn_hGetNextMainCharNode(tdstNodeMainCharacter_* hMCN);
 HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(tdstNodeMainCharacter_* hMainCharNode);
@@ -1863,10 +1843,10 @@ tdstNodeInterpret_* fn_p_stBezierBt3WP(HIE_tdstSuperObject_* p_SuperObjPerso, td
     { xNorm = MTH3D_M_xNormVector(&p_stDirection); if
  (xNorm != 0.0f) { xNorm = 1.0f / xNorm; p_stDirection.xX = xNorm * p_stDirection.xX; p_stDirection.xY = xNorm * p_stDirection.xY; p_stDirection.xZ = xNorm * p_stDirection.xZ; } }
 
-    MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &p_stResult);
+    MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &p_stResult);
     stParam.eType = E_vt_Vector;
     fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
-    MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &p_stDirection);
+    MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &p_stDirection);
     stParam.eType = E_vt_Vector;
     fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
 
@@ -1896,27 +1876,6 @@ inline float MTH3D_M_xDotProductVector(MTH3D_tdstVector_* VectA, MTH3D_tdstVecto
     xAX = VectA->xX;
     asm { mula.s xAX, xBX } asm { madda.s xAY, xBY } asm { madd.s xResult, xAZ, xBZ }
     return xResult;
-}
-
-inline void MTH3D_M_vAddVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
-{
-    VectDest->xX = VectA->xX + VectB->xX;
-    VectDest->xY = VectA->xY + VectB->xY;
-    VectDest->xZ = VectA->xZ + VectB->xZ;
-}
-
-inline void MTH3D_M_vMulScalarVector(MTH3D_tdstVector_* VectDest, float xScalar, MTH3D_tdstVector_* VectA)
-{
-    VectDest->xX = xScalar * VectA->xX;
-    VectDest->xY = xScalar * VectA->xY;
-    VectDest->xZ = xScalar * VectA->xZ;
-}
-
-inline void MTH3D_M_vNegVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
-{
-    VectDest->xX = -VectA->xX;
-    VectDest->xY = -VectA->xY;
-    VectDest->xZ = -VectA->xZ;
 }
 
 inline float MTH_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
@@ -2089,10 +2048,10 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
 
     if (xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 < xRadius)
     {
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV1);
+        MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &stPV1);
         stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stV1);
+        MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &stV1);
         stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
         p_stValue->uDummy.uParam.xValue = -2.0f;
@@ -2102,10 +2061,10 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
 
     if (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 < xRadius)
     {
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV2);
+        MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &stPV2);
         stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stV2);
+        MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &stV2);
         stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
         p_stValue->uDummy.uParam.xValue = 2.0f;
@@ -2140,7 +2099,8 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
         MTH3D_M_vMulScalarVector(&stCenter, xTimeParameter, &stPV1);
         MTH3D_M_vAddVector(&stCenter, &stCenter, &stP1);
 
-        MTH3D_M_vMulScalarVector(&stProjCharPos, -xPlaneDist - MTH3D_M_xDotProductVector(&stPlaneNormal, p_stCharPos), &stPlaneNormal);
+        xPlaneDist = -xPlaneDist - MTH3D_M_xDotProductVector(&stPlaneNormal, p_stCharPos);
+        MTH3D_M_vMulScalarVector(&stProjCharPos, xPlaneDist, &stPlaneNormal);
         MTH3D_M_vAddVector(&stProjCharPos, &stProjCharPos, p_stCharPos);
 
         MTH3D_M_vSubVector(&stRadiusVec, &stProjCharPos, &stCenter);
@@ -2168,10 +2128,10 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
         MTH3D_M_vMulScalarVector(&stRadiusVec, xTimeParameter, &stRadiusVec);
         MTH3D_M_vAddVector(&stProjCharPos, &stCenter, &stRadiusVec);
 
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stProjCharPos);
+        MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &stProjCharPos);
         stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stSighting);
+        MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &stSighting);
         stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
 
@@ -2189,17 +2149,17 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
             xReturnValue = xDP1 / (2.0f * xRadius);
             MTH3D_M_vMulScalarVector(&stPV1, xRadius, &stV1);
             MTH3D_M_vAddVector(&stPV1, &stPV1, &stPosCurrent);
-            MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV1);
+            MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &stPV1);
             stParam.eType = E_vt_Vector;
             fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
         }
         else
         {
-            MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPosCurrent);
+            MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &stPosCurrent);
             stParam.eType = E_vt_Vector;
             fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
         }
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stV1);
+        MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.stVectorValue, &stV1);
         stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
 
@@ -2225,7 +2185,7 @@ tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(HIE_tdstSuperObject_* p_SuperOb
         }
         else
         {
-            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &hWP->m_stVertex);
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uDummy.uParam.stVectorValue, &hWP->m_stVertex);
             p_stValue->eType = E_vt_Vector;
         }
     }
@@ -2237,6 +2197,17 @@ tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(HIE_tdstSuperObject_* p_SuperOb
         p_stValue->eType = E_vt_Vector;
     }
     return p_stTree;
+}
+
+/* Not macros here: fn_p_stDistanceFunction only matches with the operands taken once. */
+inline void MTH3D_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
+{
+    MTH3D_M_vCopyVectorIdx(VectDest, VectA);
+}
+
+inline void MTH3D_vSetVectorElements(MTH3D_tdstVector_* VectDest, float x, float y, float z)
+{
+    MTH3D_M_vSetVectorElements(VectDest, x, y, z);
 }
 
 tdstNodeInterpret_* fn_p_stDistanceFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
@@ -2261,7 +2232,7 @@ tdstNodeInterpret_* fn_p_stDistanceFunction(HIE_tdstSuperObject_* p_SuperObjPers
     {
     case eFunc_GetPersoAbsolutePosition:
         MAT_M_vGetTranslation(((HIE_tdstSuperObject_*)hNewSuperObjPerso)->hGlobalMatrix, &stVector2);
-        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVector2);
+        MTH3D_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVector2);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
 
@@ -2269,7 +2240,7 @@ tdstNodeInterpret_* fn_p_stDistanceFunction(HIE_tdstSuperObject_* p_SuperObjPers
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         p_SuperObjTarget = fn_h_StandardGameGetSuperObject(p_stValue->uDummy.uParam.p_stEngObjValue->h_StandardGame);
 
-        MTH3D_M_vSetVectorElements(&stVector1, 0.0f, -1.0f, 0.0f);
+        MTH3D_vSetVectorElements(&stVector1, 0.0f, -1.0f, 0.0f);
         MAT_fn_vApplyOnVector(&stVector1, ((HIE_tdstSuperObject_*)hNewSuperObjPerso)->hGlobalMatrix, &stVector1);
         xAngleStart = fn_xComputeDirectionAngle(&stVector1);
         xAngleStart = fn_xRealModuloAround(0, 6.2831855f, xAngleStart);
@@ -2557,7 +2528,7 @@ inline void MTH3D_M_vMulMatrixVector(MTH3D_tdstVector_* VectDest, MTH4D_tdstMatr
     MTH3D_tdstVector_ VectTmp;
     if (VectA == VectDest)
     {
-        MTH3D_M_vCopyVector(&VectTmp, VectA);
+        MTH3D_M_vCopyVectorIdx(&VectTmp, VectA);
         MTH3D_M_vMulMatrixVectorWithoutBuffer(VectDest, MatA, &VectTmp);
     }
     else
@@ -2608,7 +2579,7 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
         else
         {
             p_stTree = fn_p_stSkipThisArgument(p_stTree);
-            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stRotated);
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uDummy.uParam.stVectorValue, &stRotated);
             p_stValue->eType = E_vt_Vector;
         }
         return p_stTree;
@@ -2697,7 +2668,7 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
         stVertex.xX = xScalar * stVertex.xX;
         stVertex.xY = xScalar * stVertex.xY;
         stVertex.xZ = xScalar * stVertex.xZ;
-        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVertex);
+        MTH3D_M_vCopyVectorIdx(&p_stValue->uDummy.uParam.stVectorValue, &stVertex);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
 
@@ -3533,7 +3504,7 @@ tdstNodeInterpret_* fn_p_st_PAD2_Function(HIE_tdstSuperObject_* p_SuperObjPerso,
     {
     case eFunc_PAD2_GetGlobalVector:
         IPT_fn_vGetGlobalVectorForPadNumber(ucPadNumber, &stVector);
-        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVector);
+        MTH3D_M_vCopyVectorIdx(&p_stValue->uDummy.uParam.stVectorValue, &stVector);
         p_stValue->eType = E_vt_Vector;
         break;
     case eFunc_PAD2_GetHorizontalAxis:

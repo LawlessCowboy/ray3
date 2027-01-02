@@ -12,6 +12,7 @@
 #include "r3/WP.h"
 #include "r3/Flags.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -376,14 +377,15 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
 }
 
-inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
-{
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&VectA->xZ;
-}
-
 static inline tdstFrame3d_* fn_p_stGetFrame3d(tdst3dData_* h_3dData)
 {
     return &h_3dData->stFrame3d;
+}
+
+/* Not a macro here: fn_vForceActiveAnObject only matches with the operands taken once. */
+inline void MTH3D_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
+{
+    MTH3D_M_vCopyVector(VectDest, VectA);
 }
 
 inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation_* hMatrix)
@@ -617,7 +619,7 @@ void fn_vForceActiveAnObject(tdstEngineObject_* p_stObject)
 
     {
         MAT_tdstTransformation_* hFatherMatrix = fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame)->hFatherDyn->hGlobalMatrix;
-        MTH3D_M_vCopyVector(&hPosition, POS_fn_p_stGetTranslationVector(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame)->hLocalMatrix));
+        MTH3D_vCopyVector(&hPosition, POS_fn_p_stGetTranslationVector(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame)->hLocalMatrix));
         MAT_fn_vApplyOnVertex(&hPosition, hFatherMatrix, &hPosition);
     }
     fn_vSectInfoInitForSingleCharacter(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), &hPosition);

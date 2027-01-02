@@ -11,6 +11,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/Flags.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -200,14 +201,9 @@ void fn_vSectInfoInitForSingleCharacter(HIE_tdstSuperObject_* hCharacter, MTH3D_
 unsigned char SAI_fn_bInsertBoolInTable(void* _p_vValue, unsigned char ucMask, unsigned short _eFlags);
 int SAI_fn_bInsertCharInTable(void* _p_vValue, int _eFlags);
 
-inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
+inline void POS_fn_vGetTranslationVector(MAT_tdstTransformation_* hMatrix, MTH3D_tdstVector_* p_stTrans)
 {
-    *(unsigned int*)&VectDest->xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&VectA->xZ;
-}
-
-inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation_* hMatrix)
-{
-    return (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3;
+    MTH3D_M_vCopyVector(p_stTrans, (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3);
 }
 
 inline void fn_vStandardGameSetActive(tdstStandardGame_* h_StdGame, unsigned char bActive)
@@ -262,7 +258,7 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
         {
             p_stObject->h_StandardGame->ucMiscFlags &= ~1;
             p_stObject->h_StandardGame->ucMiscFlags |= 2;
-            MTH3D_M_vCopyVector(&hPosition, POS_fn_p_stGetTranslationVector(p_stObject->h_3dData->p_stGLIObjectAbsoluteMatrix));
+            POS_fn_vGetTranslationVector(p_stObject->h_3dData->p_stGLIObjectAbsoluteMatrix, &hPosition);
             fn_vSectInfoInitForSingleCharacter(p_stObject->h_StandardGame ? p_stObject->h_StandardGame->h_SuperObject : NULL, &hPosition);
         }
         break;
@@ -271,7 +267,7 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
         if (!fn_ucIsAnAlwaysModel(p_stObject))
         {
             p_stObject->h_StandardGame->ucMiscFlags |= 2;
-            MTH3D_M_vCopyVector(&hPosition, POS_fn_p_stGetTranslationVector(p_stObject->h_3dData->p_stGLIObjectAbsoluteMatrix));
+            POS_fn_vGetTranslationVector(p_stObject->h_3dData->p_stGLIObjectAbsoluteMatrix, &hPosition);
             fn_vSectInfoInitForSingleCharacter(p_stObject->h_StandardGame ? p_stObject->h_StandardGame->h_SuperObject : NULL, &hPosition);
         }
         break;
@@ -282,7 +278,7 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
         {
             p_stObject->h_StandardGame->ucMiscFlags &= ~1;
             p_stObject->h_StandardGame->ucMiscFlags |= 2;
-            MTH3D_M_vCopyVector(&hPosition, POS_fn_p_stGetTranslationVector(p_stObject->h_3dData->p_stGLIObjectAbsoluteMatrix));
+            POS_fn_vGetTranslationVector(p_stObject->h_3dData->p_stGLIObjectAbsoluteMatrix, &hPosition);
             fn_vSectInfoInitForSingleCharacter(p_stObject->h_StandardGame ? p_stObject->h_StandardGame->h_SuperObject : NULL, &hPosition);
         }
         break;
@@ -294,7 +290,7 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
             {
                 fn_vStandardGameSetActive(p_stObject->h_StandardGame, !M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1));
             }
-            MTH3D_M_vCopyVector(&hPosition, POS_fn_p_stGetTranslationVector(p_stObject->h_3dData->p_stGLIObjectAbsoluteMatrix));
+            POS_fn_vGetTranslationVector(p_stObject->h_3dData->p_stGLIObjectAbsoluteMatrix, &hPosition);
             fn_vSectInfoInitForSingleCharacter(p_stObject->h_StandardGame ? p_stObject->h_StandardGame->h_SuperObject : NULL, &hPosition);
         }
         break;
@@ -477,7 +473,7 @@ void fn_vStandardGameGetCustomVectorSO(HIE_tdstSuperObject_* _hSO, long _lIndex,
     if (_lIndex < 2 && _lIndex >= 0 && _p_stVec)
     {
         p_stTmpVec = &_hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_stCustomVectors[_lIndex];
-        MTH3D_M_vCopyVector(_p_stVec, p_stTmpVec);
+        MTH3D_M_vCopyVectorIdx(_p_stVec, p_stTmpVec);
     }
 }
 
@@ -488,7 +484,7 @@ void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject_* _hSO, long _lIndex,
     if (_lIndex < 2 && _lIndex >= 0 && _p_stVec)
     {
         p_stTmpVec = &_hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_stCustomVectors[_lIndex];
-        MTH3D_M_vCopyVector(p_stTmpVec, _p_stVec);
+        MTH3D_M_vCopyVectorIdx(p_stTmpVec, _p_stVec);
     }
 }
 

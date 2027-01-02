@@ -10,6 +10,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -184,37 +185,9 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     *(unsigned int*)&VectDest->xX = *(unsigned int*)&Vtmp.xX; *(unsigned int*)&VectDest->xY = *(unsigned int*)&Vtmp.xY; *(unsigned int*)&VectDest->xZ = *(unsigned int*)&Vtmp.xZ;
 }
 
-inline void MTH3D_M_vSetVectorElements(MTH3D_tdstVector_* VectDest, float x, float y, float z)
-{
-    VectDest->xX = x;
-    VectDest->xY = y;
-    VectDest->xZ = z;
-}
-
-inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
-{
-    VectDest->xX = VectA->xX - VectB->xX;
-    VectDest->xY = VectA->xY - VectB->xY;
-    VectDest->xZ = VectA->xZ - VectB->xZ;
-}
-
-inline void MTH3D_M_vMulScalarVector(MTH3D_tdstVector_* VectDest, float a, MTH3D_tdstVector_* VectA)
-{
-    VectDest->xX = a * VectA->xX;
-    VectDest->xY = a * VectA->xY;
-    VectDest->xZ = a * VectA->xZ;
-}
-
-inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
-{
-    ((unsigned int*)VectDest)[0] = ((unsigned int*)VectA)[0];
-    ((unsigned int*)VectDest)[1] = ((unsigned int*)VectA)[1];
-    ((unsigned int*)VectDest)[2] = ((unsigned int*)VectA)[2];
-}
-
 inline void POS_fn_vGetTranslationVector(MAT_tdstTransformation_* hMatrix, MTH3D_tdstVector_* p_stTrans)
 {
-    MTH3D_M_vCopyVector(p_stTrans, (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3);
+    MTH3D_M_vCopyVectorIdx(p_stTrans, (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3);
 }
 
 inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation_* hMatrix)
@@ -309,7 +282,7 @@ unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject_* hSuperObjPerso, tds
         MTH3D_M_vMulScalarVector(&stVertexDirection, 1.0f / xNorm, &stVertexDirection);
 
 
-    MTH3D_M_vCopyVector((MTH3D_tdstVector_*)p_stGetSetParam, &stVertexDirection);
+    MTH3D_M_vCopyVectorIdx((MTH3D_tdstVector_*)p_stGetSetParam, &stVertexDirection);
     p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }

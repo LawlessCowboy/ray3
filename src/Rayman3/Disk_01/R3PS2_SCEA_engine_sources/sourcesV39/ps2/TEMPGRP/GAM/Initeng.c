@@ -12,6 +12,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/GLIMat.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -488,20 +489,6 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject_* hSuperObject)
 unsigned char EngineIsFrozen(void)
 {
     return g_stEngineStructure.bEngineFrozen;
-}
-
-inline void MTH3D_M_vAddVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
-{
-    VectDest->xX = VectA->xX + VectB->xX;
-    VectDest->xY = VectA->xY + VectB->xY;
-    VectDest->xZ = VectA->xZ + VectB->xZ;
-}
-
-inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
-{
-    VectDest->xX = VectA->xX - VectB->xX;
-    VectDest->xY = VectA->xY - VectB->xY;
-    VectDest->xZ = VectA->xZ - VectB->xZ;
 }
 
 void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tdstVector_* p_stVector, unsigned int ulObstacleType, int ulMTIndex)

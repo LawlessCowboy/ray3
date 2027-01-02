@@ -12,6 +12,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/WPArc.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -626,30 +627,9 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     ((unsigned int*)VectDest)[2] = ((unsigned int*)&Vtmp)[2];
 }
 
-inline void MTH3D_M_vSetVectorElements(MTH3D_tdstVector_* VectDest, float x, float y, float z)
+inline void POS_fn_vGetTranslationVector(MAT_tdstTransformation_* hMatrix, MTH3D_tdstVector_* p_stTrans)
 {
-    VectDest->xX = x;
-    VectDest->xY = y;
-    VectDest->xZ = z;
-}
-
-inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
-{
-    VectDest->xX = VectA->xX - VectB->xX;
-    VectDest->xY = VectA->xY - VectB->xY;
-    VectDest->xZ = VectA->xZ - VectB->xZ;
-}
-
-inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
-{
-    ((int*)VectDest)[0] = ((int*)VectA)[0];
-    ((int*)VectDest)[1] = ((int*)VectA)[1];
-    ((int*)VectDest)[2] = ((int*)VectA)[2];
-}
-
-inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation_* hMatrix)
-{
-    return (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3;
+    MTH3D_M_vCopyVectorIdx(p_stTrans, (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3);
 }
 
 void MEC_vTurnAbsolute(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVector);
@@ -1098,7 +1078,7 @@ tdstNodeInterpret_* fn_p_stDynamProcedure(HIE_tdstSuperObject_* p_SuperObjPerso,
                     hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f;
                     hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f;
                     hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
-                    MTH3D_M_vCopyVector(&hCineinfo->AveragePosition.a_CheckedPos[ulIndex], p_stPos);
+                    MTH3D_M_vCopyVectorIdx(&hCineinfo->AveragePosition.a_CheckedPos[ulIndex], p_stPos);
                 }
             }
         }
@@ -2060,7 +2040,7 @@ tdstNodeInterpret_* fn_p_stTurnPersoProcedure(HIE_tdstSuperObject_* p_SuperObjPe
         p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
         if (p_stDynamic)
         {
-            MTH3D_M_vCopyVector(&stVertex1, POS_fn_p_stGetTranslationVector(hNewSuperObjPerso->hGlobalMatrix));
+            POS_fn_vGetTranslationVector(hNewSuperObjPerso->hGlobalMatrix, &stVertex1);
 
             switch (eProcedureId)
             {
@@ -2081,7 +2061,7 @@ tdstNodeInterpret_* fn_p_stTurnPersoProcedure(HIE_tdstSuperObject_* p_SuperObjPe
                 break;
 
             case eProc_TurnPerso:
-                MTH3D_M_vCopyVector(&stVertexDirection, POS_fn_p_stGetTranslationVector(p_stAimedObject->hGlobalMatrix));
+                POS_fn_vGetTranslationVector(p_stAimedObject->hGlobalMatrix, &stVertexDirection);
                 break;
 
             default:

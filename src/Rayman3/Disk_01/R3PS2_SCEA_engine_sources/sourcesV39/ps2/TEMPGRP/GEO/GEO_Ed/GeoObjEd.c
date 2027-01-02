@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/MAT.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
@@ -132,7 +133,6 @@ void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdst
     asm { mula.s _x, _x }                  \
     asm { madda.s _y, _y }                 \
     asm { madd.s _result, _z, _z }
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
@@ -202,13 +202,6 @@ inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* _p_stV)
     MTH_SQR3_TO(xSqr, x, y, z)
     MTH_SQRT_TO(xN, xSqr)
     return xN;
-}
-
-inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
-{
-    _p_stDest->xX = _p_stA->xX - _p_stB->xX;
-    _p_stDest->xY = _p_stA->xY - _p_stB->xY;
-    _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
 }
 
 #define MTH3D_M_vNormalizeVector(VectDest, VectA) \

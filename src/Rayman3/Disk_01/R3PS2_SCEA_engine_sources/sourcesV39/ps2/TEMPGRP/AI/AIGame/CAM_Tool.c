@@ -10,6 +10,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 /* The whole unit builds at optimization_level 4: at level 3 a few functions
  * (Cam_fn_xComputeProjectionRail, Cam_fn_vComputeMovingOnRail) only reach
  * register-only EQUIVALENT, and all 20 functions match at level 4. */
@@ -495,11 +496,6 @@ inline float MTH3D_M_xSqrVector(MTH3D_tdstVector_* _p_stV)
 }
 
 #define MTH3D_M_bIsNullVector(_p) ((_p)->xX == 0.0f && (_p)->xY == 0.0f && (_p)->xZ == 0.0f)
-
-inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stSrc)
-{
-    *(int*)&_p_stDest->xX = *(int*)&_p_stSrc->xX; *(int*)&_p_stDest->xY = *(int*)&_p_stSrc->xY; *(int*)&_p_stDest->xZ = *(int*)&_p_stSrc->xZ;
-}
 
 inline void MTH3D_M_vCrossProductVectorWithoutBuffer(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
