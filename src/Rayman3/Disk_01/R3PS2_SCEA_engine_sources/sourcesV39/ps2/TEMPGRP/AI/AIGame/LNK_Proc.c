@@ -11,6 +11,7 @@
 #include "r3/WP.h"
 #include "r3/WPArc.h"
 #include "r3/MTH3DVec.h"
+#include "r3/AIIds.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -592,11 +593,11 @@ tdstNodeInterpret_* LNK_fn_p_Kill(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
     if (p_link) {
         fn_ChangeState(p_link, 4);
         p_stValue->uDummy.uParam.lValue = 1;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     } else {
         p_stValue->uDummy.uParam.lValue = 0;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     }
 }
@@ -609,7 +610,7 @@ tdstNodeInterpret_* LNK_fn_p_GetNoCutPoints(HIE_tdstSuperObject_* p_SuperObjPers
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(p_stTree[-1].uDummy.uId.eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     p_stValue->uDummy.uParam.ulValue = (unsigned short)(p_link ? p_link->ui_CutPointNb : 0);
-    p_stValue->eType = (tdeVariableType_)6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -627,15 +628,15 @@ tdstNodeInterpret_* LNK_fn_p_GetCutPoint(HIE_tdstSuperObject_* p_SuperObjPerso, 
     if (p_link) {
         if (i < p_link->ui_CutPointNb && i >= 0) {
             MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &p_link->a_Cutpoint[i].Position);
-            p_stValue->eType = (tdeVariableType_)0x15;
+            p_stValue->eType = E_vt_Vector;
         } else {
             MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &vNullVector);
         }
-        p_stValue->eType = (tdeVariableType_)0x15;
+        p_stValue->eType = E_vt_Vector;
     } else {
         MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &vNullVector);
     }
-    p_stValue->eType = (tdeVariableType_)0x15;
+    p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
 
@@ -649,7 +650,7 @@ tdstNodeInterpret_* LNK_fn_p_SetGaugeSpeed(HIE_tdstSuperObject_* p_SuperObjPerso
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        p_link->xGaugeSpeedFactor = (stValue.eType == 8) ? stValue.uDummy.uParam.xValue : (float)stValue.uDummy.uParam.lValue;
+        p_link->xGaugeSpeedFactor = (stValue.eType == E_vt_Float) ? stValue.uDummy.uParam.xValue : (float)stValue.uDummy.uParam.lValue;
     }
     return p_stTree;
 }
@@ -742,7 +743,7 @@ tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(HIE_tdstSuperObject_* p_SuperOb
     p_link = fn_p_SPO2Link(p_SuperObjPerso);
     if (p_link) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        xSpeed = (stValue.eType == 8) ? stValue.uDummy.uParam.xValue : (float)stValue.uDummy.uParam.lValue;
+        xSpeed = (stValue.eType == E_vt_Float) ? stValue.uDummy.uParam.xValue : (float)stValue.uDummy.uParam.lValue;
         if (xSpeed <= 0.0f)
             xSpeed = p_link->xLaunchSpeed;
         if (p_link->ui_CutPointNb > 1) {
@@ -772,7 +773,7 @@ tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(HIE_tdstSuperObject_* p_SuperOb
     ((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue)->xX = ((tdstRawVector*)&vDirection)->xX;
     ((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue)->xY = ((tdstRawVector*)&vDirection)->xY;
     ((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue)->xZ = ((tdstRawVector*)&vDirection)->xZ;
-    p_stValue->eType = (tdeVariableType_)0x15;
+    p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
 

@@ -10,6 +10,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/WPArc.h"
+#include "r3/AIIds.h"
 
 typedef struct C4P_tdstRawVector_ C4P_tdstRawVector_;
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
@@ -47,8 +48,6 @@ typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
 typedef struct tdstStandardGame_ tdstStandardGame_;
 typedef struct tdstSectInfo_ tdstSectInfo_;
 
-typedef enum tdeFuncId_ { eFunc_Dummy = 0 } tdeFuncId_;
-typedef enum tdeVariableType_ { eVariableType_Dummy = 0 } tdeVariableType_;
 struct MAT_tdstTransformation_ { int eType; MTH4D_tdstMatrix_ stTransformMatrix; MTH4D_tdstVector_ stScaleVector; };
 typedef union tduGetSetParam_ { int lValue; unsigned char ucValue; float xValue; MTH3D_tdstVector_ stVectorValue; void* pValue; } tduGetSetParam_;
 struct tdstGetSetParam_ { tduGetSetParam_ uParam; tdeVariableType_ eType; };
@@ -596,7 +595,7 @@ tdstNodeInterpret_* fn_p_stCode4TextAffiche(HIE_tdstSuperObject_* p_SuperObjPers
     DestinationViewport = 0xFF;
     ViewPortIndex = 4;
 
-    if (eFuncId == 227) {
+    if (eFuncId == eFunc_MJTextAffiche) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         if (stParam.uParam.ucValue == 0) {
             ViewPortIndex = 4;
@@ -645,7 +644,7 @@ tdstNodeInterpret_* fn_p_stCode4TextAffiche(HIE_tdstSuperObject_* p_SuperObjPers
             break;
         }
         p_stValue->uParam.lValue = 0;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return fn_p_stSkipThisArgument(p_stTree);
     }
 
@@ -694,7 +693,7 @@ tdstNodeInterpret_* fn_p_stCode4TextAffiche(HIE_tdstSuperObject_* p_SuperObjPers
         ulEvent = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulEvent;
         if (wPositionInString >= (short)strlen(p_szString)) {
             p_stValue->uParam.lValue = ulEvent;
-            p_stValue->eType = (tdeVariableType_)6;
+            p_stValue->eType = E_vt_Integer;
             return p_stTree;
         }
     }
@@ -719,7 +718,7 @@ tdstNodeInterpret_* fn_p_stCode4TextAffiche(HIE_tdstSuperObject_* p_SuperObjPers
                 gp_SuperObjPersoGenerated[ucNumberOfCurrentTextAffiche] = (int)p_SuperObjPersoGenerated;
                 stParam.uParam.pValue = (p_SuperObjPersoGenerated == NULL) ? NULL
                     : (p_SuperObjPersoGenerated->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPersoGenerated->hLinkedObject.p_stCharacter;
-                stParam.eType = (tdeVariableType_)11;
+                stParam.eType = E_vt_Perso;
                 fn_ucSetDsgVar(ucPersoId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam);
                 if (ulDelay == 0) {
                     wPositionInString = -1;
@@ -812,11 +811,11 @@ tdstNodeInterpret_* fn_p_stCode4TextAffiche(HIE_tdstSuperObject_* p_SuperObjPers
     g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].bFirstInit = bFirstTime;
     g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulEvent = ulEvent;
     g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].wCurrentLetterInString = wPositionInString;
-    stParam.eType = (tdeVariableType_)6;
+    stParam.eType = E_vt_Integer;
     stParam.uParam.lValue = ulDelay;
     fn_ucSetDsgVar(ucDelayId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam);
     p_stValue->uParam.lValue = ulEvent;
-    p_stValue->eType = (tdeVariableType_)6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -830,17 +829,17 @@ tdstNodeInterpret_* fn_p_stCode4PointsDair(HIE_tdstSuperObject_* p_SuperObjPerso
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     xSign = 1.0f;
     switch (eFuncId) {
-    case 143:
+    case eFunc_LitPointsDair:
         xValue = stExtendDatas4Ray.xAirPoints4Ray;
         break;
-    case 144:
+    case eFunc_LitPointsDairMax:
         xValue = stExtendDatas4Ray.xAirPointsMax4Ray;
         break;
-    case 147:
+    case eFunc_EnleveEtLitPointsDair:
         xSign = -1.0f;
-    case 145:
+    case eFunc_AjouteEtLitPointsDair:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        xValue = xSign * ((stParam.eType == 8) ? stParam.uParam.xValue : (float)stParam.uParam.lValue);
+        xValue = xSign * ((stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (float)stParam.uParam.lValue);
         xValue = stExtendDatas4Ray.xAirPoints4Ray + xValue;
         if (xValue > stExtendDatas4Ray.xAirPointsMax4Ray) {
             xValue = stExtendDatas4Ray.xAirPointsMax4Ray;
@@ -849,11 +848,11 @@ tdstNodeInterpret_* fn_p_stCode4PointsDair(HIE_tdstSuperObject_* p_SuperObjPerso
         }
         stExtendDatas4Ray.xAirPoints4Ray = xValue;
         break;
-    case 148:
+    case eFunc_EnleveEtLitPointsDairMax:
         xSign = -1.0f;
-    case 146:
+    case eFunc_AjouteEtLitPointsDairMax:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        xValue = xSign * ((stParam.eType == 8) ? stParam.uParam.xValue : (float)stParam.uParam.lValue);
+        xValue = xSign * ((stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (float)stParam.uParam.lValue);
         xValue = stExtendDatas4Ray.xAirPointsMax4Ray + xValue;
         if (xValue < 0.0f) xValue = 0.0f;
         if (xValue < stExtendDatas4Ray.xAirPoints4Ray) {
@@ -865,7 +864,7 @@ tdstNodeInterpret_* fn_p_stCode4PointsDair(HIE_tdstSuperObject_* p_SuperObjPerso
         return p_stTree;
     }
     p_stValue->uParam.xValue = xValue;
-    p_stValue->eType = (tdeVariableType_)8;
+    p_stValue->eType = E_vt_Float;
     return p_stTree;
 }
 #pragma opt_lifetimes reset
@@ -877,15 +876,15 @@ tdstNodeInterpret_* fn_p_stCode4PointsDeMagie(HIE_tdstSuperObject_* p_SuperObjPe
     int lValue;
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     switch (eFuncId) {
-    case 137:
+    case eFunc_LitPointsDeMagie:
         lValue = stExtendDatas4Ray.iMagicPoints4Ray;
         break;
-    case 138:
+    case eFunc_LitPointsDeMagieMax:
         lValue = stExtendDatas4Ray.iMagicPointsMax4Ray;
         break;
-    case 139:
+    case eFunc_AjouteEtLitPointsDeMagie:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (stParam.eType == 8) {
+        if (stParam.eType == E_vt_Float) {
             lValue = MTH_M_xRealToLong(stParam.uParam.xValue);
         } else {
             lValue = stParam.uParam.lValue;
@@ -896,9 +895,9 @@ tdstNodeInterpret_* fn_p_stCode4PointsDeMagie(HIE_tdstSuperObject_* p_SuperObjPe
         }
         lValue = stExtendDatas4Ray.iMagicPoints4Ray;
         break;
-    case 140:
+    case eFunc_AjouteEtLitPointsDeMagieMax:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (stParam.eType == 8) {
+        if (stParam.eType == E_vt_Float) {
             lValue = MTH_M_xRealToLong(stParam.uParam.xValue);
         } else {
             lValue = stParam.uParam.lValue;
@@ -906,9 +905,9 @@ tdstNodeInterpret_* fn_p_stCode4PointsDeMagie(HIE_tdstSuperObject_* p_SuperObjPe
         stExtendDatas4Ray.iMagicPointsMax4Ray += lValue;
         lValue = stExtendDatas4Ray.iMagicPointsMax4Ray;
         break;
-    case 141:
+    case eFunc_EnleveEtLitPointsDeMagie:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (stParam.eType == 8) {
+        if (stParam.eType == E_vt_Float) {
             lValue = MTH_M_xRealToLong(stParam.uParam.xValue);
         } else {
             lValue = stParam.uParam.lValue;
@@ -919,9 +918,9 @@ tdstNodeInterpret_* fn_p_stCode4PointsDeMagie(HIE_tdstSuperObject_* p_SuperObjPe
         }
         lValue = stExtendDatas4Ray.iMagicPoints4Ray;
         break;
-    case 142:
+    case eFunc_EnleveEtLitPointsDeMagieMax:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (stParam.eType == 8) {
+        if (stParam.eType == E_vt_Float) {
             lValue = MTH_M_xRealToLong(stParam.uParam.xValue);
         } else {
             lValue = stParam.uParam.lValue;
@@ -936,7 +935,7 @@ tdstNodeInterpret_* fn_p_stCode4PointsDeMagie(HIE_tdstSuperObject_* p_SuperObjPe
         return p_stTree;
     }
     p_stValue->uParam.lValue = lValue;
-    p_stValue->eType = (tdeVariableType_)6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -1131,21 +1130,21 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
     float xXY;
     float xXYZ;
     switch (_eFuncId) {
-    case 150:
-    case 154:
-    case 158:
-    case 156:
-    case 160:
-    case 163:
-    case 165:
+    case eFunc_PersoLePlusProcheExtended:
+    case eFunc_NearerActorInFieldOfVisionExtended:
+    case eFunc_NearerActorInFieldOfVisionWithOffsetExtended:
+    case eFunc_NearerActorOfFamilyInFieldOfVisionExtended:
+    case eFunc_NearerActorOfFamilyInFOVWithOffsetExtended:
+    case eFunc_CibleLaPlusProcheExtended:
+    case eFunc_CibleLaPlusProcheAvecAnglesExtended:
         GetCBitFromAI = 1;
         break;
     default:
         GetCBitFromAI = 0;
         break;
     }
-    if (_eFuncId == 153 || _eFuncId == 154 || _eFuncId == 155 || _eFuncId == 156
-        || _eFuncId == 157 || _eFuncId == 158 || _eFuncId == 159 || _eFuncId == 160) {
+    if (_eFuncId == eFunc_NearerActorInFieldOfVision || _eFuncId == eFunc_NearerActorInFieldOfVisionExtended || _eFuncId == eFunc_NearerActorOfFamilyInFieldOfVision || _eFuncId == eFunc_NearerActorOfFamilyInFieldOfVisionExtended
+        || _eFuncId == eFunc_NearerActorInFieldOfVisionWithOffset || _eFuncId == eFunc_NearerActorInFieldOfVisionWithOffsetExtended || _eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffset || _eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffsetExtended) {
         bFoV = 1;
     } else {
         bFoV = 0;
@@ -1166,7 +1165,7 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
             }
             if (hStdGame != NULL && !fn_ucIsMaskedMiscFlag(hStdGame) && (_ulFilterCustomBits & ulStCustomBits) == _ulFilterCustomBits) {
                 POS_fn_vGetTranslationVectorCPS(hCharacterSO->hGlobalMatrix, &stVector);
-                if (_eFuncId == 149 || _eFuncId == 150) {
+                if (_eFuncId == eFunc_PersoLePlusProche || _eFuncId == eFunc_PersoLePlusProcheExtended) {
                     xNorm = MTH_xSqrt(MTH_xSqr3((&stVector.xX)[0] - _p_stMyVector->xX, (&stVector.xX)[1] - _p_stMyVector->xY, (&stVector.xX)[2] - _p_stMyVector->xZ));
                     if (xNorm < *_p_xBestDist && (xNorm > g_DistanceActMin || MTH_xAbs(g_DistanceActMin) < 0.001f) && (xNorm < g_DistanceActMax || MTH_xAbs(g_DistanceActMax) < 0.001f)) {
                         _hCloserSO = hCharacterSO;
@@ -1288,27 +1287,27 @@ tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperO
     HIE_tdstSuperObject_* hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    ulCustomBitValue = stParam.eType == 8 ? MTH_M_xRealToLong(stParam.uParam.xValue) : stParam.uParam.lValue;
+    ulCustomBitValue = stParam.eType == E_vt_Float ? MTH_M_xRealToLong(stParam.uParam.xValue) : stParam.uParam.lValue;
     switch (eFuncId) {
-    case 162:
-    case 163:
-    case 164:
-    case 165:
+    case eFunc_CibleLaPlusProche:
+    case eFunc_CibleLaPlusProcheExtended:
+    case eFunc_CibleLaPlusProcheAvecAngles:
+    case eFunc_CibleLaPlusProcheAvecAnglesExtended:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        xXWeight = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
+        xXWeight = stParam.eType == E_vt_Float ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        x2DWeight = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
+        x2DWeight = stParam.eType == E_vt_Float ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        x3DWeight = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
+        x3DWeight = stParam.eType == E_vt_Float ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         C4P_vCopyVector(&stDirection, &stParam.uParam.stVectorValue);
         xMask = 1;
-        if (eFuncId == 164 || eFuncId == 165) {
+        if (eFuncId == eFunc_CibleLaPlusProcheAvecAngles || eFuncId == eFunc_CibleLaPlusProcheAvecAnglesExtended) {
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            xCosXoY = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
+            xCosXoY = stParam.eType == E_vt_Float ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
             xCosXoY = cosf(0.017453292f * xCosXoY);
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            xCosYoZ = stParam.eType == 8 ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
+            xCosYoZ = stParam.eType == E_vt_Float ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
             xCosYoZ = cosf(0.017453292f * xCosYoZ);
         }
         {
@@ -1342,27 +1341,27 @@ tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperO
             MAT_fn_vInvertRotation(&stGlobToPerso, &stGlobPerso);
         }
         break;
-    case 149:
-    case 150:
+    case eFunc_PersoLePlusProche:
+    case eFunc_PersoLePlusProcheExtended:
         POS_fn_vGetTranslationVectorCPS(hNewSuperObjPerso->hGlobalMatrix, &stMyVector);
         break;
-    case 155:
-    case 156:
-    case 159:
-    case 160:
+    case eFunc_NearerActorOfFamilyInFieldOfVision:
+    case eFunc_NearerActorOfFamilyInFieldOfVisionExtended:
+    case eFunc_NearerActorOfFamilyInFOVWithOffset:
+    case eFunc_NearerActorOfFamilyInFOVWithOffsetExtended:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hFamily = (tdstFamilyList_*)stParam.uParam.pValue;
-    case 153:
-    case 154:
-    case 157:
-    case 158:
+    case eFunc_NearerActorInFieldOfVision:
+    case eFunc_NearerActorInFieldOfVisionExtended:
+    case eFunc_NearerActorInFieldOfVisionWithOffset:
+    case eFunc_NearerActorInFieldOfVisionWithOffsetExtended:
         {
             MAT_tdstTransformation_* hMatrix = hNewSuperObjPerso->hGlobalMatrix;
             ((unsigned int*)&stMyVector)[0] = ((unsigned int*)&hMatrix->stTransformMatrix.stCol_3)[0];
             ((unsigned int*)&stMyVector)[1] = ((unsigned int*)&hMatrix->stTransformMatrix.stCol_3)[1];
             ((unsigned int*)&stMyVector)[2] = ((unsigned int*)&hMatrix->stTransformMatrix.stCol_3)[2];
             MAT_fn_vGetRotationVectorBaseJ(hMatrix, &stActorSighting);
-            if (eFuncId == 159 || eFuncId == 160 || eFuncId == 157 || eFuncId == 158) {
+            if (eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffset || eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffsetExtended || eFuncId == eFunc_NearerActorInFieldOfVisionWithOffset || eFuncId == eFunc_NearerActorInFieldOfVisionWithOffsetExtended) {
                 MTH3D_tdstVector_ stOffSet;
                 p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
                 stOffSet = stParam.uParam.stVectorValue;
@@ -1381,7 +1380,7 @@ tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperO
         hCloserSO = fn_hGetClosestPersoInSector(hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector, &stActorSighting, &stGlobToPerso, hGraphicElement->hPointerOfSectorSO, ulCustomBitValue, xMask, xXWeight, x2DWeight, x3DWeight, xCosXoY, xCosYoZ, hFamily, eFuncId);
     }
     p_stValue->uParam.pValue = (hCloserSO == NULL ? NULL : (hCloserSO->ulTypeOfLinkedObject != 2 ? NULL : hCloserSO->hLinkedObject.p_stCharacter));
-    p_stValue->eType = (tdeVariableType_)11;
+    p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }
 
@@ -1403,47 +1402,47 @@ tdstNodeInterpret_* fn_p_stGraphFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     hWayPoint2 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
     if (hGraph == NULL) {
-        if (eFuncId == 204) {
+        if (eFuncId == eFunc_ReseauLitCapaciteLiaisonDansGraph) {
             p_stValue->uParam.lValue = 0;
-            p_stValue->eType = (tdeVariableType_)44;
+            p_stValue->eType = E_vt_Caps;
         } else {
             p_stValue->uParam.lValue = -1;
-            p_stValue->eType = (tdeVariableType_)6;
+            p_stValue->eType = E_vt_Integer;
         }
         return p_stTree;
     }
     switch (eFuncId) {
-    case 204:
+    case eFunc_ReseauLitCapaciteLiaisonDansGraph:
         if (WPG_fn_lGetLinkCapabilities(hGraph, hWayPoint1, hWayPoint2, &ulCaps) == -1) {
             p_stValue->uParam.lValue = 0;
-            p_stValue->eType = (tdeVariableType_)44;
+            p_stValue->eType = E_vt_Caps;
         } else {
             p_stValue->uParam.lValue = ulCaps;
-            p_stValue->eType = (tdeVariableType_)44;
+            p_stValue->eType = E_vt_Caps;
         }
         return p_stTree;
-    case 205:
+    case eFunc_ReseauChangeCapaciteLiaisonDansGraph:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         ulCaps = p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         ulNewCaps = p_stValue->uParam.lValue;
         p_stValue->uParam.lValue = WPG_fn_lChangeLinkCapabilities(hGraph, hWayPoint1, hWayPoint2, ulCaps, ulNewCaps);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 206:
+    case eFunc_ReseauLitPoidsLiaisonDansGraph:
         if (WPG_fn_lGetLinkWeight(hGraph, hWayPoint1, hWayPoint2, &lWeight) == -1) {
             p_stValue->uParam.lValue = -1;
-            p_stValue->eType = (tdeVariableType_)6;
+            p_stValue->eType = E_vt_Integer;
         } else {
             p_stValue->uParam.lValue = lWeight;
-            p_stValue->eType = (tdeVariableType_)6;
+            p_stValue->eType = E_vt_Integer;
         }
         return p_stTree;
-    case 207:
+    case eFunc_ReseauChangePoidsLiaisonDansGraph:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lWeight = p_stValue->uParam.lValue;
         p_stValue->uParam.lValue = WPG_fn_lChangeLinkWeight(hGraph, hWayPoint1, hWayPoint2, lWeight);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -1472,14 +1471,14 @@ tdstNodeInterpret_* fn_p_stGraphToWayFunction(HIE_tdstSuperObject_* p_SuperObjPe
     hGraph = (WP_tdstGraph_*)p_stValue->uParam.pValue;
     bIsCircular = 0;
     switch (eFuncId) {
-    case 183:
+    case eFunc_ReseauCheminLePlusCourt:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint1 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint2 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
         if (h_MSWay == NULL || hGraph == NULL) {
             p_stValue->uParam.lValue = 0;
-            p_stValue->eType = (tdeVariableType_)6;
+            p_stValue->eType = E_vt_Integer;
             return p_stTree;
         }
         ulPersoCapability = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? NULL : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
@@ -1492,16 +1491,16 @@ tdstNodeInterpret_* fn_p_stGraphToWayFunction(HIE_tdstSuperObject_* p_SuperObjPe
             lValue = 0;
         }
         p_stValue->uParam.lValue = lValue;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 185:
+    case eFunc_NetworkBuildOrderedPathCircular:
         bIsCircular = 1;
-    case 184:
+    case eFunc_NetworkBuildOrderedPath:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint1 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
         if (h_MSWay == NULL || hGraph == NULL) {
             p_stValue->uParam.lValue = 0;
-            p_stValue->eType = (tdeVariableType_)6;
+            p_stValue->eType = E_vt_Integer;
             return p_stTree;
         }
         hPath = WPG_fn_lBuildOrderedPath(hGraph, hWayPoint1, bIsCircular, 0);
@@ -1513,16 +1512,16 @@ tdstNodeInterpret_* fn_p_stGraphToWayFunction(HIE_tdstSuperObject_* p_SuperObjPe
             lValue = 0;
         }
         p_stValue->uParam.lValue = lValue;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 189:
+    case eFunc_NetworkBuildRandomCircularPath:
         bIsCircular = 1;
-    case 188:
+    case eFunc_NetworkBuildRandomPath:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint1 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
         if (h_MSWay == NULL || hGraph == NULL) {
             p_stValue->uParam.lValue = 0;
-            p_stValue->eType = (tdeVariableType_)6;
+            p_stValue->eType = E_vt_Integer;
             return p_stTree;
         }
         hPath = WPG_fn_lBuildRandomPath(hGraph, hWayPoint1, bIsCircular);
@@ -1534,14 +1533,14 @@ tdstNodeInterpret_* fn_p_stGraphToWayFunction(HIE_tdstSuperObject_* p_SuperObjPe
             lValue = 0;
         }
         p_stValue->uParam.lValue = lValue;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 187:
+    case eFunc_NetworkAllocateGraphToMSWayCircular:
         bIsCircular = 1;
-    case 186:
+    case eFunc_NetworkAllocateGraphToMSWay:
         if (h_MSWay == NULL || hGraph == NULL) {
             p_stValue->uParam.lValue = 0;
-            p_stValue->eType = (tdeVariableType_)6;
+            p_stValue->eType = E_vt_Integer;
             return p_stTree;
         }
         hCurrentNode = hGraph->m_hListOfNode.hFirstElementDyn;
@@ -1554,7 +1553,7 @@ tdstNodeInterpret_* fn_p_stGraphToWayFunction(HIE_tdstSuperObject_* p_SuperObjPe
             lValue = 0;
         }
         p_stValue->uParam.lValue = lValue;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -1578,58 +1577,58 @@ tdstNodeInterpret_* fn_p_stWayFunction(HIE_tdstSuperObject_* p_SuperObjPerso, td
     h_MSWay = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_MSWay;
     if (h_MSWay == NULL) {
         switch (eFuncId) {
-        case 196:
+        case eFunc_ReseauLitWPAIndex:
             p_stValue->uParam.lValue = 0;
-            p_stValue->eType = (tdeVariableType_)10;
+            p_stValue->eType = E_vt_WayPoint;
             break;
-        case 197:
+        case eFunc_ReseauLitCapaciteLiaisonAIndex:
             p_stValue->uParam.lValue = 0;
-            p_stValue->eType = (tdeVariableType_)44;
+            p_stValue->eType = E_vt_Caps;
             break;
         }
         p_stValue->uParam.lValue = -1;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     }
     switch (eFuncId) {
-    case 190:
+    case eFunc_ReseauLitIndexCourant:
         p_stValue->uParam.lValue = MSWay_fn_lGetCurrentIndexInPath(h_MSWay);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 191:
+    case eFunc_ReseauForceIndexCourant:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         p_stValue->uParam.lValue = MSWay_fn_lSetCurrentIndexInPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 192:
+    case eFunc_ReseauLitPremierIndex:
         p_stValue->uParam.lValue = MSWay_fn_lGetFirstIndexInPath(h_MSWay);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 193:
+    case eFunc_ReseauLitDernierIndex:
         p_stValue->uParam.lValue = MSWay_fn_lGetLastIndexInPath(h_MSWay);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 194:
+    case eFunc_ReseauIncrementIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         p_stValue->uParam.lValue = MSWay_fn_lIncrementCurrentIndexInPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 195:
+    case eFunc_ReseauDecrementIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         p_stValue->uParam.lValue = MSWay_fn_lIncrementCurrentIndexInPath(h_MSWay, -p_stValue->uParam.lValue);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 196:
+    case eFunc_ReseauLitWPAIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         p_stValue->uParam.pValue = MSWay_fn_hGetWayPointOfPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->eType = (tdeVariableType_)10;
+        p_stValue->eType = E_vt_WayPoint;
         return p_stTree;
-    case 197:
+    case eFunc_ReseauLitCapaciteLiaisonAIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         p_stValue->uParam.lValue = MSWay_fn_ulGetCapsForNextWayPointOfPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->eType = (tdeVariableType_)44;
+        p_stValue->eType = E_vt_Caps;
         return p_stTree;
-    case 198:
+    case eFunc_ReseauChangeCapaciteLiaisonAIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lIndex = p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
@@ -1637,27 +1636,27 @@ tdstNodeInterpret_* fn_p_stWayFunction(HIE_tdstSuperObject_* p_SuperObjPerso, td
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lValue = p_stValue->uParam.lValue;
         p_stValue->uParam.lValue = MSWay_fn_lChangeCapsForNextWayPointOfPath(h_MSWay, lIndex, ulNewCaps, lValue);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 199:
+    case eFunc_ReseauLitPoidsLiaisonAIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         p_stValue->uParam.lValue = MSWay_fn_lGetWeightForNextWayPointOfPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 200:
+    case eFunc_ReseauChangePoidsLiaisonAIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lIndex = p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lWeight = p_stValue->uParam.lValue;
         p_stValue->uParam.lValue = MSWay_fn_lChangeWeightForNextWayPointOfPath(h_MSWay, lIndex, lWeight);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 201:
+    case eFunc_NetworkGetIndexOfWPInMSWay:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         p_stValue->uParam.lValue = MSWay_fn_lLookForWPInMSWay(h_MSWay, (WP_tdstWayPoint_*)p_stValue->uParam.pValue);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
-    case 202:
+    case eFunc_NetworkForceWPToCurrent:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
         lIndex = MSWay_fn_lLookForWPInMSWay(h_MSWay, hWayPoint);
@@ -1667,7 +1666,7 @@ tdstNodeInterpret_* fn_p_stWayFunction(HIE_tdstSuperObject_* p_SuperObjPerso, td
             lValue = -1;
         }
         p_stValue->uParam.lValue = lValue;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -1685,9 +1684,9 @@ tdstNodeInterpret_* fn_p_stGetCloserNetwork(HIE_tdstSuperObject_* p_SuperObjPers
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     stPos = p_stValue->uParam.stVectorValue;
     switch (eFuncId) {
-    case 166:
+    case eFunc_GetCloserNetwork:
         hGraph = WPG_fn_hGetNearestGraph(&stPos);
-        p_stValue->uParam.pValue = hGraph; p_stValue->eType = (tdeVariableType_)45;
+        p_stValue->uParam.pValue = hGraph; p_stValue->eType = E_vt_Graph;
         return p_stTree;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -1720,10 +1719,10 @@ tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject_* p_S
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     hGraph = (WP_tdstGraph_*)p_stValue->uParam.pValue;
     switch (eFuncId) {
-    case 167:
+    case eFunc_NetWorkCloserCollisionWP:
         if (hGraph == NULL) {
             p_stValue->uParam.lValue = 0;
-            p_stValue->eType = (tdeVariableType_)10;
+            p_stValue->eType = E_vt_WayPoint;
             return p_stTree;
         } else {
             lNbWPInGraph = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
@@ -1744,7 +1743,7 @@ tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject_* p_S
                 }
             }
             p_stValue->uParam.pValue = hBestWP;
-            p_stValue->eType = (tdeVariableType_)10;
+            p_stValue->eType = E_vt_WayPoint;
             return p_stTree;
         }
     default:
@@ -1805,19 +1804,19 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
     xDistMin = fn_xGetDistanceWaypointMin();
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     hGraph = (WP_tdstGraph_*)p_stValue->uParam.pValue;
-    if (eFuncId != 175) {
+    if (eFuncId != eFunc_ReseauWPLePlusProcheAvecAngle) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lValue = p_stValue->uParam.lValue;
     }
     xAngle = 0.0f;
     MTH3D_M_vNullVectorReal(&stConeDir);
-    if (eFuncId == 175) {
+    if (eFuncId == eFunc_ReseauWPLePlusProcheAvecAngle) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         *(tduGetSetParam_*)&stConeTop = p_stValue->uParam;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         *(tduGetSetParam_*)&stConeDir = p_stValue->uParam;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        xAngle = p_stValue->eType == 8 ? p_stValue->uParam.xValue : (float)p_stValue->uParam.lValue;
+        xAngle = p_stValue->eType == E_vt_Float ? p_stValue->uParam.xValue : (float)p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lTypeOfWPToTest = p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
@@ -1825,28 +1824,28 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint2 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
     }
-    if (eFuncId == 169) {
+    if (eFuncId == eFunc_ReseauWPLePlusProcheZPoids) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         xZWeight = p_stValue->uParam.xValue * p_stValue->uParam.xValue;
     } else {
         xZWeight = 1.0f;
     }
     switch (eFuncId) {
-    case 170:
-    case 171:
-    case 172:
+    case eFunc_NetworkCloserWPOfType:
+    case eFunc_NetworkCloserCollisionWPOfType:
+    case eFunc_NetworkCloserWPOfExactType:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lTypeOfWPToTest = p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint1 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint2 = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
-    case 168:
-    case 169:
-    case 175:
+    case eFunc_ReseauWPLePlusProche:
+    case eFunc_ReseauWPLePlusProcheZPoids:
+    case eFunc_ReseauWPLePlusProcheAvecAngle:
         if (hGraph == NULL) {
             p_stValue->uParam.pValue = NULL;
-            p_stValue->eType = (tdeVariableType_)10;
+            p_stValue->eType = E_vt_WayPoint;
             return p_stTree;
         }
         {
@@ -1859,15 +1858,15 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
         lNbWPInGraph = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
         for (lIndex = 0; lIndex < lNbWPInGraph; lIndex++) {
             hWayPoint = WPG_fn_hGetWaypointOfGraph(hGraph, lIndex, &lTypeOfWP);
-            if (eFuncId == 168
-                || (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && (lTypeOfWPToTest & lTypeOfWP) == lTypeOfWPToTest && eFuncId != 172)
-                || (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && lTypeOfWPToTest == lTypeOfWP && eFuncId == 172)) {
+            if (eFuncId == eFunc_ReseauWPLePlusProche
+                || (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && (lTypeOfWPToTest & lTypeOfWP) == lTypeOfWPToTest && eFuncId != eFunc_NetworkCloserWPOfExactType)
+                || (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && lTypeOfWPToTest == lTypeOfWP && eFuncId == eFunc_NetworkCloserWPOfExactType)) {
                 WP_fnv_WayPoint_ComputeLocation(hWayPoint, &stCurrentWPVector);
                 MTH3D_M_vSubVector(&stTempVector, &stCurrentWPVector, &stPosPerso);
                 xTmp = MTH_xSqrt(MTH_M_xSqrNorm3(stTempVector.xX, stTempVector.xY, stTempVector.xZ * xZWeight));
-                if (eFuncId != 175) {
+                if (eFuncId != eFunc_ReseauWPLePlusProcheAvecAngle) {
                     if (xBestDist == -1.0f || xTmp < xBestDist) {
-                        if (eFuncId == 171) {
+                        if (eFuncId == eFunc_NetworkCloserCollisionWPOfType) {
                             bTestCollisionOk = 0;
                             if (xTmp <= WP_fnx_WayPoint_GetRadius(hWayPoint)) {
                                 if (xBestDist == -1.0f || xTmp < xBestDist) {
@@ -1911,12 +1910,12 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
             }
         }
         p_stValue->uParam.pValue = hBestWP;
-        p_stValue->eType = (tdeVariableType_)10;
+        p_stValue->eType = E_vt_WayPoint;
         return p_stTree;
-    case 174:
+    case eFunc_ReseauWPLePlusDansLAxe2:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lTypeOfWPToTest = p_stValue->uParam.lValue;
-    case 173: {
+    case eFunc_ReseauWPLePlusDansLAxe: {
         MTH3D_tdstVector_ stAxisVector;
         MTH3D_tdstVector_ stPersoWaypointVector;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
@@ -1927,7 +1926,7 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
         stAxisVector = stParam.uParam.stVectorValue;
         if (hGraph == NULL) {
             p_stValue->uParam.pValue = NULL;
-            p_stValue->eType = (tdeVariableType_)10;
+            p_stValue->eType = E_vt_WayPoint;
             return p_stTree;
         }
         {
@@ -1941,7 +1940,7 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
         hBestWP = NULL;
         for (lIndex = 0; lIndex < lNbWPInGraph; lIndex++) {
             hWayPoint = WPG_fn_hGetWaypointOfGraph(hGraph, lIndex, &lTypeOfWP);
-            if (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && (eFuncId != 174 || (lTypeOfWPToTest & lTypeOfWP) == lTypeOfWPToTest)) {
+            if (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && (eFuncId != eFunc_ReseauWPLePlusDansLAxe2 || (lTypeOfWPToTest & lTypeOfWP) == lTypeOfWPToTest)) {
                 WP_fnv_WayPoint_ComputeLocation(hWayPoint, &stCurrentWPVector);
                 MTH3D_M_vSubVector(&stPersoWaypointVector, &stCurrentWPVector, &stPosPerso);
                 xTmp = MTH_xSqrt(MTH_xSqr3(stPersoWaypointVector.xX, stPersoWaypointVector.xY, stPersoWaypointVector.xZ));
@@ -1962,7 +1961,7 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
             }
         }
         p_stValue->uParam.pValue = hBestWP;
-        p_stValue->eType = (tdeVariableType_)10;
+        p_stValue->eType = E_vt_WayPoint;
         return p_stTree;
     }
     default:
@@ -2000,32 +1999,32 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
     lWeightToTest = 0;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     hGraph = (WP_tdstGraph_*)p_stValue->uParam.pValue;
-    if (eFuncId == 181 || eFuncId == 182) {
+    if (eFuncId == eFunc_NetworkAffectTypeOfConnectedWP || eFuncId == eFunc_NetworkAffectTypeOfConnectedWPWithCapa) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lValue = p_stValue->uParam.lValue;
     }
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     hFirstWayPoint = (WP_tdstWayPoint_*)p_stValue->uParam.pValue;
     switch (eFuncId) {
-    case 178:
+    case eFunc_NetworkNextWPWithCapaOptimalWeight:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lWeightToTest = p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         ulCapaToTest = p_stValue->uParam.lValue;
         break;
-    case 176:
-    case 177:
-    case 182:
+    case eFunc_NetworkNextWPWithCapa:
+    case eFunc_NetworkNextWPWithExactCapa:
+    case eFunc_NetworkAffectTypeOfConnectedWPWithCapa:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         ulCapaToTest = p_stValue->uParam.lValue;
         break;
-    case 179:
-    case 180:
+    case eFunc_NetworkNextWPOfType:
+    case eFunc_NetworkNextWPOfExactType:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lTypeOfWPToTest = p_stValue->uParam.lValue;
         break;
     }
-    if (eFuncId == 181 || eFuncId == 182) {
+    if (eFuncId == eFunc_NetworkAffectTypeOfConnectedWP || eFuncId == eFunc_NetworkAffectTypeOfConnectedWPWithCapa) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lWPTypeToAffect = *(unsigned char*)&p_stValue->uParam.lValue;
     }
@@ -2040,25 +2039,25 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
         hListOfArc = WPG_fn_hGetArcList(hCurrentNode);
     }
     switch (eFuncId) {
-    case 176:
-    case 177:
-    case 178:
-    case 179:
-    case 180:
+    case eFunc_NetworkNextWPWithCapa:
+    case eFunc_NetworkNextWPWithExactCapa:
+    case eFunc_NetworkNextWPWithCapaOptimalWeight:
+    case eFunc_NetworkNextWPOfType:
+    case eFunc_NetworkNextWPOfExactType:
         hFoundFirstWayPoint = NULL;
         if (hListOfArc != NULL) {
             lWeightMin = 0x7FFFFFFF;
             lWeightMax = 0;
             for (hElement = hListOfArc->m_hArc.hFirstElementDyn; hElement != NULL; hElement = hElement->hNextBrotherDyn) {
                 hCurrentWayPoint = hElement->m_hNode->m_hWayPoint;
-                if (((eFuncId == 176 && (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest)
-                     || (eFuncId == 177 && hElement->m_ulCapability == ulCapaToTest)
-                     || (eFuncId == 179 && (lTypeOfWPToTest & hElement->m_hNode->m_lTypeOfWP) == lTypeOfWPToTest)
-                     || (eFuncId == 180 && hElement->m_hNode->m_lTypeOfWP == lTypeOfWPToTest))
+                if (((eFuncId == eFunc_NetworkNextWPWithCapa && (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest)
+                     || (eFuncId == eFunc_NetworkNextWPWithExactCapa && hElement->m_ulCapability == ulCapaToTest)
+                     || (eFuncId == eFunc_NetworkNextWPOfType && (lTypeOfWPToTest & hElement->m_hNode->m_lTypeOfWP) == lTypeOfWPToTest)
+                     || (eFuncId == eFunc_NetworkNextWPOfExactType && hElement->m_hNode->m_lTypeOfWP == lTypeOfWPToTest))
                     && hElement->m_lWeight < lWeightMin) {
                     lWeightMin = hElement->m_lWeight;
                     hFoundFirstWayPoint = hCurrentWayPoint;
-                } else if (eFuncId == 178 && (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest
+                } else if (eFuncId == eFunc_NetworkNextWPWithCapaOptimalWeight && (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest
                            && hElement->m_lWeight <= lWeightToTest && hElement->m_lWeight >= lWeightMax) {
                     lWeightMax = hElement->m_lWeight;
                     hFoundFirstWayPoint = hCurrentWayPoint;
@@ -2066,10 +2065,10 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
             }
         }
         p_stValue->uParam.pValue = hFoundFirstWayPoint;
-        p_stValue->eType = (tdeVariableType_)10;
+        p_stValue->eType = E_vt_WayPoint;
         break;
-    case 181:
-    case 182:
+    case eFunc_NetworkAffectTypeOfConnectedWP:
+    case eFunc_NetworkAffectTypeOfConnectedWPWithCapa:
         lNbOfConnectedWP = 0;
         if (lWPTypeToAffect == 2) {
             for (hCurrentNode = hGraph->m_hListOfNode.hFirstElementDyn; hCurrentNode != NULL; hCurrentNode = hCurrentNode->hNextBrotherDyn) {
@@ -2083,7 +2082,7 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
         if (hListOfArc != NULL) {
             for (hElement = hListOfArc->m_hArc.hFirstElementDyn; hElement != NULL; hElement = hElement->hNextBrotherDyn) {
-                if (eFuncId != 182 || (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest) {
+                if (eFuncId != eFunc_NetworkAffectTypeOfConnectedWPWithCapa || (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest) {
                     lNbOfConnectedWP++;
                     switch (lWPTypeToAffect) {
                     case 0:
@@ -2105,7 +2104,7 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
             }
         }
         p_stValue->uParam.lValue = lNbOfConnectedWP;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -2138,7 +2137,7 @@ tdstNodeInterpret_* fn_p_stMiscFuncOnTypeOfWP(HIE_tdstSuperObject_* p_SuperObjPe
     }
     lTypeOfWP = 0;
     if (hTheNode != NULL) lTypeOfWP = hTheNode->m_lTypeOfWP;
-    p_stValue->uParam.lValue = lTypeOfWP; p_stValue->eType = (tdeVariableType_)44;
+    p_stValue->uParam.lValue = lTypeOfWP; p_stValue->eType = E_vt_Caps;
     return p_stTree;
 }
 
@@ -2168,7 +2167,7 @@ tdstNodeInterpret_* fn_p_stGetSituationOnRail(HIE_tdstSuperObject_* p_SuperObjPe
     h_MSWay = hNewPerso->hLinkedObject.p_stCharacter->h_MSWay;
     if (h_MSWay == NULL) {
         p_stValue->uParam.lValue = -1;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     }
     lNbWp = MSWay_fn_lGetNumberWayPointInPath(h_MSWay);
@@ -2181,7 +2180,7 @@ tdstNodeInterpret_* fn_p_stGetSituationOnRail(HIE_tdstSuperObject_* p_SuperObjPe
         hWayPoint = MSWay_fn_hGetWayPointOfPath(h_MSWay, lCurrentIndex);
     } else {
         p_stValue->uParam.lValue = 0;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     }
     if (xDist == 0.0f) {
@@ -2191,10 +2190,10 @@ tdstNodeInterpret_* fn_p_stGetSituationOnRail(HIE_tdstSuperObject_* p_SuperObjPe
     WP_fnv_WayPoint_GetVertex(hWayPoint, &stWpPosition);
     if ((stWpPosition.xX != stPersoPosition.xX || stWpPosition.xY != stPersoPosition.xY || stWpPosition.xZ != stPersoPosition.xZ) && MTH_xSqrt(MTH_xSqr3(stWpPosition.xX - stPersoPosition.xX, stWpPosition.xY - stPersoPosition.xY, stWpPosition.xZ - stPersoPosition.xZ)) < xDist) {
         p_stValue->uParam.lValue = lValue;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
     } else {
         p_stValue->uParam.lValue = 0;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
     }
     return p_stTree;
 }
@@ -2206,7 +2205,7 @@ tdstNodeInterpret_* fn_p_stPersoCapabilityFunction(HIE_tdstSuperObject_* p_Super
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(*((tdeFuncId_*)p_stTree - 2)), p_SuperObjPerso, &hNewSuperObjPerso);
     ubf32Capabilities = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? NULL : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
     p_stValue->uParam.lValue = ubf32Capabilities;
-    p_stValue->eType = (tdeVariableType_)44;
+    p_stValue->eType = E_vt_Caps;
     return p_stTree;
 }
 
@@ -2214,7 +2213,7 @@ tdstNodeInterpret_* fn_p_stCapabilityFunction(HIE_tdstSuperObject_* p_SuperObjPe
 {
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     p_stValue->uParam.lValue = 1 << *(unsigned char*)&p_stValue->uParam;
-    p_stValue->eType = (tdeVariableType_)44;
+    p_stValue->eType = E_vt_Caps;
     return p_stTree;
 }
 
@@ -2226,10 +2225,10 @@ tdstNodeInterpret_* fn_p_stGetScrollSpeed(HIE_tdstSuperObject_* p_SuperObjPerso,
     tdeFuncId_ eFuncId;
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
-    if (eFuncId == 211) {
+    if (eFuncId == eFunc_GetScrollSpeed) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         fn_vGetScrollSpeedMatCollided(hNewSuperObjPerso, &uVector.stVector, *(unsigned int*)&stParam, -1);
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = uVector.vectorBits[0]; ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = uVector.vectorBits[1]; ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = uVector.vectorBits[2]; p_stValue->eType = (tdeVariableType_)21;
+        ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = uVector.vectorBits[0]; ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = uVector.vectorBits[1]; ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = uVector.vectorBits[2]; p_stValue->eType = E_vt_Vector;
         return p_stTree;
     }
     fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -2244,7 +2243,7 @@ tdstNodeInterpret_* fn_p_stMTGetScrollSpeed(HIE_tdstSuperObject_* p_SuperObjPers
     tdstGetSetParam_ stParam;
     tdeFuncId_ eFuncId;
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
-    if (eFuncId == 212) {
+    if (eFuncId == eFunc_MTGetScrollSpeed) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ulObstacleType = stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2252,7 +2251,7 @@ tdstNodeInterpret_* fn_p_stMTGetScrollSpeed(HIE_tdstSuperObject_* p_SuperObjPers
         ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = uVector.vectorBits[0];
         ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = uVector.vectorBits[1];
         ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = uVector.vectorBits[2];
-        p_stValue->eType = (tdeVariableType_)21;
+        p_stValue->eType = E_vt_Vector;
         return p_stTree;
     }
     fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -2265,9 +2264,9 @@ tdstNodeInterpret_* fn_p_stGetNbFrame(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     tdeFuncId_ eFuncId;
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
-    if (eFuncId == 213) {
+    if (eFuncId == eFunc_GetNbFrame) {
         p_stValue->uParam.lValue = PLA_fn_uwGetNbFrameInCurrAnim(hNewSuperObjPerso);
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     }
     fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -2281,7 +2280,7 @@ tdstNodeInterpret_* fn_p_stVectorOperations(HIE_tdstSuperObject_* p_SuperObjPers
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     switch (eFuncId) {
-    case 215:
+    case eFunc_CrossProduct:
     {
         MTH3D_tdstVector_ stV1 = p_stValue->uParam.stVectorValue;
         MTH3D_tdstVector_ stV2;
@@ -2292,7 +2291,7 @@ tdstNodeInterpret_* fn_p_stVectorOperations(HIE_tdstSuperObject_* p_SuperObjPers
         p_stValue->uParam.stVectorValue.xZ = MTH_xCross(stV1.xX, stV2.xY, stV1.xY, stV2.xX);
         return p_stTree;
     }
-    case 216:
+    case eFunc_Normalize:
         if (!(MTH_xAbs(p_stValue->uParam.stVectorValue.xX) < 1.0e-9f && MTH_xAbs(p_stValue->uParam.stVectorValue.xY) < 1.0e-9f && MTH_xAbs(p_stValue->uParam.stVectorValue.xZ) < 1.0e-9f)) {
             xNorm = MTH_xSqrt(MTH_xSqr3(p_stValue->uParam.stVectorValue.xX, p_stValue->uParam.stVectorValue.xY, p_stValue->uParam.stVectorValue.xZ));
             if (xNorm != 0.0f) {
@@ -2324,23 +2323,23 @@ tdstNodeInterpret_* fn_p_stGetSPOCoordinates(HIE_tdstSuperObject_* p_SuperObjPer
     uVector.stVector.xZ = 0;
     if (hSpo != NULL) {
         switch (eFuncId) {
-        case 217:
+        case eFunc_GetSPOCoordinates:
             uVector.vectorBits[0] = ((unsigned int*)hSpo->hLocalMatrix)[0x40 / 4];
             uVector.vectorBits[1] = ((unsigned int*)hSpo->hLocalMatrix)[0x44 / 4];
             uVector.vectorBits[2] = ((unsigned int*)hSpo->hLocalMatrix)[0x48 / 4];
             break;
-        case 218:
+        case eFunc_GetSPOSighting:
             uVector.vectorBits[0] = ((unsigned int*)hSpo->hLocalMatrix)[0x20 / 4];
             uVector.vectorBits[1] = ((unsigned int*)hSpo->hLocalMatrix)[0x24 / 4];
             uVector.vectorBits[2] = ((unsigned int*)hSpo->hLocalMatrix)[0x28 / 4];
             MTH3D_M_vNegVector(&uVector.stVector, &uVector.stVector);
             break;
-        case 219:
+        case eFunc_GetSPOHorizon:
             uVector.vectorBits[0] = ((unsigned int*)hSpo->hLocalMatrix)[0x10 / 4];
             uVector.vectorBits[1] = ((unsigned int*)hSpo->hLocalMatrix)[0x14 / 4];
             uVector.vectorBits[2] = ((unsigned int*)hSpo->hLocalMatrix)[0x18 / 4];
             break;
-        case 220:
+        case eFunc_GetSPOBanking:
             uVector.vectorBits[0] = ((unsigned int*)hSpo->hLocalMatrix)[0x30 / 4];
             uVector.vectorBits[1] = ((unsigned int*)hSpo->hLocalMatrix)[0x34 / 4];
             uVector.vectorBits[2] = ((unsigned int*)hSpo->hLocalMatrix)[0x38 / 4];
@@ -2353,7 +2352,7 @@ tdstNodeInterpret_* fn_p_stGetSPOCoordinates(HIE_tdstSuperObject_* p_SuperObjPer
     ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = uVector.vectorBits[0];
     ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = uVector.vectorBits[1];
     ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = uVector.vectorBits[2];
-    p_stValue->eType = (tdeVariableType_)21;
+    p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
 
@@ -2363,9 +2362,9 @@ tdstNodeInterpret_* fn_p_stGetNbActivePerso(HIE_tdstSuperObject_* p_SuperObjPers
 {
     tdeFuncId_ eFuncId;
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
-    if (eFuncId == 161) {
+    if (eFuncId == eFunc_GetNbActivePerso) {
         p_stValue->uParam.lValue = GAM_fn_lGetNbPersoActive();
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     } else {
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -2381,7 +2380,7 @@ tdstNodeInterpret_* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject_* p_SuperObj
     tdstGetSetParam_ stParam;
     CINE_tdstCine_* hCine;
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
-    if (eFuncId == 234) {
+    if (eFuncId == eFunc_CINEGetGenerateEvent) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
         hCine = CINE_fn_pFindCine(p_szString);
@@ -2390,7 +2389,7 @@ tdstNodeInterpret_* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject_* p_SuperObj
             lLastEvent = hCine->lGenerateEvent;
             hCine->lGenerateEvent = 0;
         }
-        p_stValue->uParam.lValue = lLastEvent; p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->uParam.lValue = lLastEvent; p_stValue->eType = E_vt_Integer;
         return p_stTree;
     } else {
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -2413,14 +2412,14 @@ tdstNodeInterpret_* fn_p_stTractionFactorFunction(HIE_tdstSuperObject_* p_SuperO
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     hEngineObj = ((HIE_fn_ulGetSuperObjectType(hNewSuperObjPerso) != 2) ? NULL : ((tdstEngineObject_*)(HIE_fn_hGetSuperObjectObject(hNewSuperObjPerso))));
     switch (eFuncId) {
-    case 221:
+    case eFunc_GetTractionFactor:
         ucTractionFactor = fn_ucStandardGameGetTractionFactor(hEngineObj->h_StandardGame);
         break;
     default:
         break;
     }
     *(unsigned char*)&p_stValue->uParam.lValue = ucTractionFactor;
-    p_stValue->eType = (tdeVariableType_)3;
+    p_stValue->eType = E_vt_0To255;
     return p_stTree;
 }
 
@@ -2439,23 +2438,23 @@ tdstNodeInterpret_* fn_p_stGetZDxCenter(HIE_tdstSuperObject_* p_SuperObjPerso, t
     p_stValue->uParam.stVectorValue.xY = 0;
     p_stValue->uParam.stVectorValue.xZ = 0;
     switch (eFuncId) {
-    case 222:
+    case eFunc_GetCenterZDEType:
         ucZoneType = 2;
         break;
-    case 223:
+    case eFunc_GetCenterZDMType:
         ucZoneType = 1;
         break;
-    case 224:
+    case eFunc_GetCenterZDRType:
         ucZoneType = 3;
         break;
-    case 225:
+    case eFunc_GetCenterZDDType:
         ucZoneType = 0;
         break;
     default:
         ucZoneType = 255;
         break;
     }
-    p_stValue->eType = (tdeVariableType_)21;
+    p_stValue->eType = E_vt_Vector;
     fn_vInternGetZDxCenter(hCharacter, xMask, ucZoneType, 0, &p_stValue->uParam.stVectorValue);
     return p_stTree;
 }
@@ -2488,7 +2487,7 @@ HIE_tdstSuperObject_* fn_hGetNearestActorInSectorWithAnyCustombit(HIE_tdstSuperO
 
         if (hCharacterSO != _hMe && g_hCharacterMaskedForResearch != hCharacterSO) {
             switch (_eFuncId) {
-            case 152:
+            case eFunc_PersoLePlusProcheDansSecteurCourantExtended:
                 ulCustomBits = fn_ulStandardGameGetAICustomBits(hCharacterSO->hLinkedObject.p_stCharacter->h_StandardGame);
                 break;
             default:
@@ -2519,7 +2518,7 @@ tdstNodeInterpret_* fn_p_stGetNearestActorInCurrentSector(HIE_tdstSuperObject_* 
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    if (stParam.eType == 8) {
+    if (stParam.eType == E_vt_Float) {
         ulCustomBits = MTH_M_xRealToLong(stParam.uParam.xValue);
     } else {
         ulCustomBits = (unsigned int)stParam.uParam.lValue;
@@ -2527,7 +2526,7 @@ tdstNodeInterpret_* fn_p_stGetNearestActorInCurrentSector(HIE_tdstSuperObject_* 
     hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_SectInfo);
     hCloserSO = fn_hGetNearestActorInSectorWithAnyCustombit(hNewSuperObjPerso, hCurrentSectorPerso, ulCustomBits, eFuncId);
     p_stValue->uParam.pValue = (hCloserSO == NULL ? NULL : (hCloserSO->ulTypeOfLinkedObject != 2 ? NULL : hCloserSO->hLinkedObject.p_stCharacter));
-    p_stValue->eType = (tdeVariableType_)11;
+    p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }
 
@@ -2538,7 +2537,7 @@ tdstNodeInterpret_* fn_p_stDotProduct(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     stV1 = p_stValue->uParam.stVectorValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     p_stValue->uParam.xValue = MTH_xDotProduct(&stV1, &p_stValue->uParam.stVectorValue);
-    p_stValue->eType = (tdeVariableType_)8;
+    p_stValue->eType = E_vt_Float;
     return p_stTree;
 }
 
@@ -2549,7 +2548,7 @@ tdstNodeInterpret_* fn_p_stGetCPUCounter(HIE_tdstSuperObject_* p_SuperObjPerso, 
 {
     unsigned int ulValue;
     ulValue = TMR_fn_ulFastGetInternalCounter();
-    p_stValue->uParam.lValue = ulValue; p_stValue->eType = (tdeVariableType_)6;
+    p_stValue->uParam.lValue = ulValue; p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -2630,7 +2629,7 @@ tdstNodeInterpret_* fn_p_stFunctTurnToPosition(HIE_tdstSuperObject_* p_SuperObjP
         }
     }
     p_stValue->uParam.xValue = 57.29578f * xAngle;
-    p_stValue->eType = (tdeVariableType_)8;
+    p_stValue->eType = E_vt_Float;
     return p_stTree;
 }
 
@@ -2642,18 +2641,18 @@ tdstNodeInterpret_* fn_p_stFunctPS2(HIE_tdstSuperObject_* p_SuperObjPerso, tdstN
     static int SAV2_NotInitialized = 1;
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     switch (eFuncId) {
-    case 231:
+    case eFunc_GetDefaultLanguage:
         ulValue = 0;
         break;
-    case 230:
+    case eFunc_FormatMemCard:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         ulValue = 0;
         break;
-    case 435:
+    case eFunc_PS2DemoGetParameter:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         ulValue = 0;
         break;
-    case 232:
+    case eFunc_PS2_MagicBox:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         Val1 = p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
@@ -2696,7 +2695,7 @@ tdstNodeInterpret_* fn_p_stFunctPS2(HIE_tdstSuperObject_* p_SuperObjPerso, tdstN
         return p_stTree;
     }
     p_stValue->uParam.lValue = ulValue;
-    p_stValue->eType = (tdeVariableType_)6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -2706,14 +2705,14 @@ tdstNodeInterpret_* fn_p_stSAV2_DoVarsNeedToBeSet(HIE_tdstSuperObject_* p_SuperO
     tdeFuncId_ eFuncId = *((tdeFuncId_*)p_stTree - 2);
     int lValue = 0;
 
-    if (eFuncId == 233)
+    if (eFuncId == eFunc_SAV2_DoVarsNeedToBeSet)
     {
         lValue = SAV2_NotInitialized;
         SAV2_NotInitialized = 0;
     }
 
     p_stValue->uParam.lValue = lValue;
-    p_stValue->eType = (tdeVariableType_)6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -2725,14 +2724,14 @@ tdstNodeInterpret_* fn_p_stTextComparison(HIE_tdstSuperObject_* p_SuperObjPerso,
     tdeFuncId_ eFuncId;
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     lValue = 0;
-    if (eFuncId == 235) {
+    if (eFuncId == eFunc_StringCompare) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         szString1 = fn_szGetStringFromTextOrStringParam(p_stValue);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         szString2 = fn_szGetStringFromTextOrStringParam(p_stValue);
         lValue = strcasecmp(szString1, szString2);
     }
-    p_stValue->uParam.lValue = lValue; p_stValue->eType = (tdeVariableType_)6;
+    p_stValue->uParam.lValue = lValue; p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -2742,9 +2741,9 @@ tdstNodeInterpret_* fn_p_stEmptyText(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
     static char szString[1] = "";
 
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
-    if (eFuncId == 236) {
+    if (eFuncId == eFunc_EmptyString) {
         p_stValue->uParam.pValue = szString;
-        p_stValue->eType = (tdeVariableType_)9;
+        p_stValue->eType = E_vt_String;
     }
     return p_stTree;
 }

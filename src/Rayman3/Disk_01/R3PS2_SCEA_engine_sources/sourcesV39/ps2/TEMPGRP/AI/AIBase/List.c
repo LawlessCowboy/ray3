@@ -9,6 +9,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/AIIds.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -519,7 +520,7 @@ tdstNodeInterpret_* fn_p_stListSort(tdstList_* p_List, unsigned char ucWantedNbE
     for (p_xCriteraResult = a_xCriteraResult; p_p_stPerso < p_List->p_hTabElt + p_List->ucNbElt; p_p_stPerso++, p_xCriteraResult++)
     {
         p_stTree = fn_p_stEvalTree(*p_p_stPerso, p_stTreeSv, &stParam);
-        *p_xCriteraResult = (stParam.eType == 8) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
+        *p_xCriteraResult = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
     }
 
     if (b_cIncrease == 0)

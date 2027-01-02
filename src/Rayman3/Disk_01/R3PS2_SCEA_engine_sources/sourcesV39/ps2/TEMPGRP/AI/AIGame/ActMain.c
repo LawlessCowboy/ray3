@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/AI.h"
+#include "r3/AIIds.h"
 
 typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
 typedef struct _stTimerCount _stTimerCount;
@@ -36,8 +37,6 @@ struct LST2_tdstAnchorTotdxHandleToProhibitOpt { void* hFirstElementOpt; int lNu
 struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn { void* hFirstElementDyn; void* hLastElementDyn; int lNumberOfElementsDyn; };
 
 typedef enum MAT_tdeTranformationType_ { MAT_eTransform_Uninitialized = 0, MAT_eTransform_Identity = 1, MAT_eTransform_Translation = 2, MAT_eTransform_Zoom = 3, MAT_eTransform_Scale = 4, MAT_eTransform_Rotation = 5, MAT_eTransform_RotationZoom = 6, MAT_eTransform_RotationScale = 7, MAT_eTransform_ComplexRotationScale = 8, MAT_eTransform_Undefined = 9 } MAT_tdeTranformationType_;
-typedef enum tdeObjectTreeInit_ { OTI_WhenGameStart = 0, OTI_MapLoaded = 1, OTI_ReinitTheMap = 2, OTI_LoadSavedGame = 3, OTI_PlayerDead = 4, OTI_WhenGoOutOfZone = 4, OTI_Always = 4, OTI_AlwaysCreated = 5 } tdeObjectTreeInit_;
-typedef enum tdeMetaActionId_ { eMetaAction_FrozenWait = 0, eMetaAction_ExecuteAction = 1, eMetaAction_ExecuteActionSmooth = 2, eMetaAction_WaitEndOfAction = 3, eMetaAction_WaitEndOfAnim = 4, eMetaAction_CamCineMoveAToBTgtC = 5, eMetaAction_CamCineMoveAToBTgtAC = 6, eMetaAction_CamCinePosATgtB = 7, eMetaAction_CamCinePosAMoveTgtBToC = 8, eMetaAction_CamCinePosATgtBTurnPosH = 9, eMetaAction_CamCinePosATgtBTurnTgtH = 10, eMetaAction_CamCinePosATgtBTurnPosV = 11, eMetaAction_CamCinePosATgtBTurnTgtV = 12, eNbMetaAction = 13 } tdeMetaActionId_;
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -118,44 +117,6 @@ typedef struct tdstMSSound_ tdstMSSound_;
 typedef struct tdst3dData_ tdst3dData_;
 typedef struct MTH3D_tdstMatrix_ MTH3D_tdstMatrix_;
 
-typedef enum tdeDsgVarTypeId_ {
-    eDsgVarType_Boolean = 0,
-    eDsgVarType__128To127 = 1,
-    eDsgVarType_0To255 = 2,
-    eDsgVarType__32768To32767 = 3,
-    eDsgVarType_0To65535 = 4,
-    eDsgVarType_Integer = 5,
-    eDsgVarType_PositiveInteger = 6,
-    eDsgVarType_Float = 7,
-    eDsgVarType_Vector = 8,
-    eDsgVarType_List = 9,
-    eDsgVarType_Comport = 10,
-    eDsgVarType_Action = 11,
-    eDsgVarType_Caps = 12,
-    eDsgVarType_Input = 13,
-    eDsgVarType_SoundEvent = 14,
-    eDsgVarType_Light = 15,
-    eDsgVarType_GameMaterial = 16,
-    eDsgVarType_VisualMaterial = 17,
-    eDsgVarType_Perso = 18,
-    eDsgVarType_WayPoint = 19,
-    eDsgVarType_Graph = 20,
-    eDsgVarType_Text = 21,
-    eDsgVarType_SuperObject = 22,
-    eDsgVarType_SOLinks = 23,
-    eDsgVarType_IntegerArray = 24,
-    eDsgVarType_FloatArray = 25,
-    eDsgVarType_VectorArray = 26,
-    eDsgVarType_PersoArray = 27,
-    eDsgVarType_WayPointArray = 28,
-    eDsgVarType_GraphArray = 29,
-    eDsgVarType_TextArray = 30,
-    eDsgVarType_SuperObjectArray = 31,
-    eDsgVarType_SOLinksArray = 32,
-    eDsgVarType_SoundEventArray = 33,
-    eDsgVarType_VisualMatArray = 34,
-    eNbDsgVarType = 35,
-} tdeDsgVarTypeId_;
 
 struct tdstIntelligence_ {
     tdstScriptAI_** p_p_stScriptAI; /* +0x0 */

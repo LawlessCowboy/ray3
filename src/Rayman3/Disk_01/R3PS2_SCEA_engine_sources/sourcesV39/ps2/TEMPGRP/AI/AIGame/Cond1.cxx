@@ -8,6 +8,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/Flags.h"
+#include "r3/AIIds.h"
 
 /* The retail null-vector test uses abs.s for each component. */
 inline float MTH_xAbs(float xValue)
@@ -46,7 +47,6 @@ struct tdstEngineObject_ {
     tdstMSSound_* h_MSSound;
 };
 
-typedef int tdeCondId_;
 union tduIdInterpret_ { tdeCondId_ eCondId; };
 union tduGetSetParamForNode_ { int lValue; unsigned int ulValue; float xValue; void* pValue; unsigned char ucValue; };
 union tduNodeDummy_ { tduIdInterpret_ uId; tduGetSetParamForNode_ uParam; };
@@ -280,7 +280,6 @@ struct tdstStandardGame_ {
     int a_lCustomLongs[2]; /* +0x44 */
     MTH3D_tdstVector_ a_stCustomVectors[2]; /* +0x4c */
 };
-typedef enum tdeVariableType_ { eVariableType_Dummy = 0 } tdeVariableType_;
 typedef union tduGetSetParam_ {
     int lValue;
     unsigned int ulValue;
@@ -440,19 +439,19 @@ tdstNodeInterpret_* fn_p_stZDMCollideWithObstacle(HIE_tdstSuperObject_* p_SuperO
     xTestMask = (unsigned short)stParam.uParam.lValue;
     *p_lValue = 0;
     switch (eCondId) {
-    case 0x49:
+    case eCond_IsZDMCollideWithObstacle:
         if (ulSurfState)
             *p_lValue = TestCollidedMaterial(p_stDynamReport->m_stObstacle.hCollidedMaterial, xTestMask);
         break;
-    case 0x4a:
+    case eCond_IsZDMCollideWithWall:
         if (ulSurfState & 4)
             *p_lValue = TestCollidedMaterial(p_stDynamReport->m_stWall.hCollidedMaterial, xTestMask);
         break;
-    case 0x4b:
+    case eCond_IsZDMCollideWithGround:
         if (ulSurfState & 1)
             *p_lValue = TestCollidedMaterial(p_stDynamReport->m_stGround.hCollidedMaterial, xTestMask);
         break;
-    case 0x4c:
+    case eCond_IsZDMCollideWithCeiling:
         if (ulSurfState & 0x10)
             *p_lValue = TestCollidedMaterial(p_stDynamReport->m_stCeil.hCollidedMaterial, xTestMask);
         break;
@@ -473,7 +472,7 @@ tdstNodeInterpret_* fn_p_stCustomBitsCond(HIE_tdstSuperObject_* p_SuperObjPerso,
     default:
         *p_lValue = 0;
         break;
-    case 0x57:
+    case eCond_IsCustomBitSet:
         {
             int iBit = stParam.uParam.lValue - 1;
             iBit = (short)iBit;
@@ -483,7 +482,7 @@ tdstNodeInterpret_* fn_p_stCustomBitsCond(HIE_tdstSuperObject_* p_SuperObjPerso,
                 *p_lValue = ((1 << (iBit - 32)) & hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_StandardGame->ulAICustomBits) ? 1 : 0;
         }
         break;
-    case 0x5a:
+    case eCond_IsCurrentStateCustomBitSet:
         ulMask = stParam.uParam.ulValue;
         {
             tdstState_* hState = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->h_CurrentState;
@@ -581,61 +580,61 @@ tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso,
     pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 
     switch (eCondId) {
-    case 0x5d:
+    case eCond_IsMechanicAnimation:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x1) ? 1 : 0;
         break;
-    case 0x5e:
+    case eCond_IsMechanicCollide:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x2) ? 1 : 0;
         break;
-    case 0x5f:
+    case eCond_IsMechanicGravity:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x4) ? 1 : 0;
         break;
-    case 0x60:
+    case eCond_IsMechanicTilt:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x8) ? 1 : 0;
         break;
-    case 0x61:
+    case eCond_IsMechanicGi:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10) ? 1 : 0;
         break;
-    case 0x62:
+    case eCond_IsMechanicClimb:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40) ? 1 : 0;
         break;
-    case 0x63:
+    case eCond_IsMechanicOnGround:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x20) ? 1 : 0;
         break;
-    case 0x64:
+    case eCond_IsMechanicSpider:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x100) ? 1 : 0;
         break;
-    case 0x65:
+    case eCond_IsMechanicShoot:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x200) ? 1 : 0;
         break;
-    case 0x66:
+    case eCond_IsMechanicSwim:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x200) ? 1 : 0;
         break;
-    case 0x67:
+    case eCond_IsMechanicNeverFall:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x200000) ? 1 : 0;
         break;
-    case 0x68:
+    case eCond_IsMechanicCollisionControl:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x80) ? 1 : 0;
         break;
-    case 0x69:
+    case eCond_IsMechanicKeepSpeedZ:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x100) ? 1 : 0;
         break;
-    case 0x6a:
+    case eCond_IsMechanicSpeedLimit:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x200) ? 1 : 0;
         break;
-    case 0x6b:
+    case eCond_IsMechanicInertia:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x400) ? 1 : 0;
         break;
-    case 0x6c:
+    case eCond_IsMechanicStream:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x800) ? 1 : 0;
         break;
-    case 0x6d:
+    case eCond_IsMechanicStickOnPlatform:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x1000) ? 1 : 0;
         break;
-    case 0x6e:
+    case eCond_IsMechanicPatformCrash:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x20) ? 1 : 0;
         break;
-    case 0x71:
+    case eCond_CanFall:
         if ((bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40) ? 1 : 0) != 0) {
             tdstGetSetParam_ stParam;
             AI_tdstMind_* p_stMind;
@@ -644,25 +643,25 @@ tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso,
             { HIE_tdstSuperObject_* p_stResultOwnerPerso; if (p_stTree->eType == 2) { p_stTree++; p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &p_stResultOwnerPerso); } else p_stResultOwnerPerso = p_SuperObjPerso; p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; ucVectorId = p_stTree->uDummy.uParam.ucValue; p_stTree++; }
 
             AI_vCopyVectorF(&stParam.uParam.stVectorValue, &pstDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation);
-            stParam.eType = (tdeVariableType_)0x15;
+            stParam.eType = E_vt_Vector;
             ucVectorId = fn_ucSetDsgVar(ucVectorId, 0, p_stMind, &stParam);
         } else {
             p_stTree = fn_p_stSkipThisArgument(p_stTree);
         }
         break;
-    case 0x5b:
-    case 0x5c:
+    case eCond_IsGiBlock:
+    case eCond_IsMechanicBlock:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x10000) ? 1 : 0;
         M_vSetFlag(pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x10000, 0);
         break;
-    case 0x6f:
+    case eCond_IsMechanicScale:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x2000) ? 1 : 0;
         break;
-    case 0x70:
+    case eCond_IsMechanicExec:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2000) ? 1 : 0;
         M_vSetFlag(pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x2000, 0);
         break;
-    case 0x72:
+    case eCond_IsMechanicCrash:
         bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80000) ? 1 : 0;
         break;
     default:
@@ -683,13 +682,13 @@ tdstNodeInterpret_* fn_p_stCheckAnimEnd(HIE_tdstSuperObject_* p_SuperObjPerso, t
     eCondId = p_stTree[-1].uDummy.uId.eCondId;
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
-    case 0x76:
+    case eCond_CheckAnimEnd:
         *p_lValue = PLA_fn_bTestIfEndOfAnim(hNewSuperObjPerso);
         return p_stTree;
-    case 0x59:
+    case eCond_CheckActionEnd:
         *p_lValue = PLA_fn_bTestIfEndOfAction(hNewSuperObjPerso);
         return p_stTree;
-    case 0x52:
+    case eCond_IsInAction:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         *p_lValue = PLA_fn_bTestCurrentAction(hNewSuperObjPerso, stParam.uParam.pValue);
         return p_stTree;
@@ -706,7 +705,7 @@ tdstNodeInterpret_* fn_p_stCheckAnimSmooth(HIE_tdstSuperObject_* p_SuperObjPerso
     eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
-    case 0x77:
+    case eCond_CheckAnimSmooth:
         *p_lValue = PLA_fn_bTestIfActorIsInSmoothAnim(hNewSuperObjPerso);
         return p_stTree;
     default:
@@ -763,14 +762,14 @@ tdstNodeInterpret_* fn_p_stCheckCapabilities(HIE_tdstSuperObject_* p_SuperObjPer
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     *p_lValue = 0;
     switch (eCondId) {
-    case 0x78:
-    case 0x79:
+    case eCond_HasTheCapability:
+    case eCond_HasOneOfTheCapabilities:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ubf32CapabilityToTest = stParam.uParam.ulValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ubf32BitOfCapability = stParam.uParam.ulValue;
         break;
-    case 0x7a:
+    case eCond_HasTheCapabilityNumber:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ubf32CapabilityToTest = stParam.uParam.ulValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -778,13 +777,13 @@ tdstNodeInterpret_* fn_p_stCheckCapabilities(HIE_tdstSuperObject_* p_SuperObjPer
             return p_stTree;
         ubf32BitOfCapability = 1 << (unsigned char)stParam.uParam.lValue;
         break;
-    case 0x7b:
-    case 0x7c:
+    case eCond_PersoHasTheCapability:
+    case eCond_PersoHasOneOfTheCapabilities:
         ubf32CapabilityToTest = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ubf32BitOfCapability = stParam.uParam.ulValue;
         break;
-    case 0x7d:
+    case eCond_PersoHasTheCapabilityNumber:
         ubf32CapabilityToTest = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         if ((unsigned char)stParam.uParam.lValue >= 32)
@@ -792,7 +791,7 @@ tdstNodeInterpret_* fn_p_stCheckCapabilities(HIE_tdstSuperObject_* p_SuperObjPer
         ubf32BitOfCapability = 1 << (unsigned char)stParam.uParam.lValue;
         break;
     }
-    if (eCondId == 0x79 || eCondId == 0x7c)
+    if (eCondId == eCond_HasOneOfTheCapabilities || eCondId == eCond_PersoHasOneOfTheCapabilities)
         *p_lValue = (ubf32CapabilityToTest & ubf32BitOfCapability) != 0;
     else
         *p_lValue = ubf32BitOfCapability == (ubf32BitOfCapability & ubf32CapabilityToTest);
@@ -819,19 +818,19 @@ tdstNodeInterpret_* fn_p_stIsCollisionFlag(HIE_tdstSuperObject_* p_SuperObjPerso
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     hCollSet = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_CollSet;
     switch (eCondId) {
-    case 0x7f:
+    case eCond_NEstPasEnCollisionAvecMap:
         *p_lValue = fn_bCollSetGetCharacterNoCollisionWithMap(hCollSet);
         break;
-    case 0x80:
+    case eCond_NEstPasEnCollisionAvecProjectile:
         *p_lValue = fn_bCollSetGetCharacterNoCollisionWithProjectile(hCollSet);
         break;
-    case 0x81:
+    case eCond_NEstPasEnCollisionAvecSecondCharact:
         *p_lValue = fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter(hCollSet);
         break;
-    case 0x82:
+    case eCond_NEstPasEnCollisionAvecMainCharact:
         *p_lValue = fn_bCollSetGetCharacterNoCollisionWithMainCharacter(hCollSet);
         break;
-    case 0x83:
+    case eCond_NEstPasEnCollisionAvecAutresSecteurs:
         *p_lValue = fn_bCollSetGetCharacterNoCollisionWithOtherSectors(hCollSet);
         break;
     }
@@ -849,10 +848,10 @@ tdstNodeInterpret_* fn_p_stIsOf(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeI
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     switch (eCondId) {
-    case 0x84:
+    case eCond_IsInFamily:
         *p_lValue = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->h_Family == stParam.uParam.pValue;
         return p_stTree;
-    case 0x85:
+    case eCond_IsInModel:
         hBrain = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain;
         {
             bResult = hBrain != 0;
@@ -920,15 +919,15 @@ tdstNodeInterpret_* fn_p_stCheckSubAnim(HIE_tdstSuperObject_* p_SuperObjPerso, t
     eCondId = p_stTree[-1].uDummy.uId.eCondId;
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
-    case 0x8c:
+    case eCond_IsSubAnimPlaying:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         *p_lValue = (fn_bTestSubAnim(hNewSuperObjPerso, stParam.uParam.lValue) != 0) ^ 1;
         return p_stTree;
-    case 0x8e:
+    case eCond_IsInSubAnim:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         *p_lValue = fn_bTestSubAnim(hNewSuperObjPerso, stParam.uParam.lValue);
         return p_stTree;
-    case 0x8f:
+    case eCond_IsSubAnimNearEnd:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         *p_lValue = fn_bTestSubAnimNearEnd(hNewSuperObjPerso, stParam.uParam.lValue);
         return p_stTree;
@@ -947,7 +946,7 @@ tdstNodeInterpret_* fn_p_stCheckCustomBitSubAnim(HIE_tdstSuperObject_* p_SuperOb
     eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
-    case 0x8d:
+    case eCond_TestCBSubAnim:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ulSubAnimNumber = stParam.uParam.ulValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -970,7 +969,7 @@ tdstNodeInterpret_* fn_p_stCheckSAV2LastError(HIE_tdstSuperObject_* p_SuperObjPe
     tdeCondId_ eCondId;
     eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
     switch (eCondId) {
-    case 0x97:
+    case eCond_SAV2LastError:
         *p_lValue = SAV2_LastError();
         return p_stTree;
     default:
@@ -985,7 +984,7 @@ tdstNodeInterpret_* fn_p_stCheckMCStatus(HIE_tdstSuperObject_* p_SuperObjPerso, 
     tdeCondId_ eCondId;
     eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
     switch (eCondId) {
-    case 0x98:
+    case eCond_CheckMCStatus:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         *p_lValue = SAV2_CheckMCStatus(stParam.uParam.lValue);
         return p_stTree;

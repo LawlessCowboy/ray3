@@ -1,6 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\ProcOptim.cxx */
 
 #include <stddef.h>
+#include "r3/AIIds.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
@@ -14,14 +15,11 @@ typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
  * engine header definitions.  Keep the records complete so MWCC can compile
  * the translation unit; their members will be recovered from the owning
  * shared types before these functions are decompiled. */
-typedef int tdeProcedureId_;
-typedef int tdeFuncId_;
 struct MTH3D_tdstVector_ {
     float x;
     float y;
     float z;
 };
-typedef enum tdeVariableType_ { eVariableType_Dummy = 0 } tdeVariableType_;
 typedef struct MTH4D_tdstVector_ { float x; float y; float z; float w; } MTH4D_tdstVector_;
 typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
 typedef struct tdstStandardGame_ tdstStandardGame_;
@@ -296,13 +294,13 @@ tdstNodeInterpret_* fn_p_stCreateCheapCharacterList(HIE_tdstSuperObject_* p_Supe
     tdstGetSetParam_ stParam;
     int lListIndex;
 
-    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator((p_stTree - 1)->uDummy), p_SuperObjPerso, &hNewSuperObjPerso);
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator((tdeFuncId_)(p_stTree - 1)->uDummy), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulMax = stParam.uParam.ulValue;
     lListIndex = lCreateCheapCharacterList(ulMax, hNewSuperObjPerso);
     if (lListIndex >= 0) {
         p_stValue->uParam.lValue = lListIndex;
-        p_stValue->eType = (tdeVariableType_)6;
+        p_stValue->eType = E_vt_Integer;
     } else {
         Erm_fn_iMessageBox("too many cheap character lists", "ERROR", 0x10);
     }
@@ -344,7 +342,7 @@ tdstNodeInterpret_* fn_p_stTestCheapCharacterList(HIE_tdstSuperObject_* p_SuperO
     ulTestRes = TestTimeOfCheapCharacter(ulInd);
     ulTestRes += TestPositionOfCheapCharacter(ulInd, hCharacter);
     p_stValue->uParam.ulValue = ulTestRes;
-    p_stValue->eType = (tdeVariableType_)6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -355,17 +353,17 @@ tdstNodeInterpret_* fn_p_stGetCheapCharacter(HIE_tdstSuperObject_* p_SuperObjPer
     unsigned int ulIndList;
     tdstGetSetParam_ stParam;
 
-    eFuncId = (p_stTree - 1)->uDummy;
+    eFuncId = (tdeFuncId_)(p_stTree - 1)->uDummy;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulIndList = stParam.uParam.ulValue;
     switch (eFuncId) {
-    case 134:
+    case eFunc_GetClosestCheapCharacter:
         ulRes = g_aListOfCheapCharacterList[ulIndList].lIndOfClosestDesactivateCharacter;
         break;
-    case 135:
+    case eFunc_GetFurthestCheapCharacter:
         ulRes = g_aListOfCheapCharacterList[ulIndList].lIndOfFurthestDesactivateCharacter;
         break;
-    case 136:
+    case eFunc_GetReactivateCheapCharacter:
         ulRes = g_aListOfCheapCharacterList[ulIndList].lIndOfReactivateCharacter;
         break;
     default:
@@ -373,7 +371,7 @@ tdstNodeInterpret_* fn_p_stGetCheapCharacter(HIE_tdstSuperObject_* p_SuperObjPer
         break;
     }
     p_stValue->uParam.ulValue = ulRes;
-    p_stValue->eType = (tdeVariableType_)6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -384,12 +382,12 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterDistance(HIE_tdstSuperObject_* p_Sup
     float fDistance;
     unsigned int ulInd;
 
-    eProcedureId = (p_stTree - 1)->uDummy;
+    eProcedureId = (tdeProcedureId_)(p_stTree - 1)->uDummy;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulInd = stParam.uParam.ulValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     fDistance = stParam.uParam.xValue;
-    if (eProcedureId == 836)
+    if (eProcedureId == eProc_SetCheapCharacterListMinDistance)
         g_aListOfCheapCharacterList[ulInd].fSquaredMinDistance = fDistance * fDistance;
     else
         g_aListOfCheapCharacterList[ulInd].fSquaredMaxDistance = fDistance * fDistance;
@@ -442,7 +440,7 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterPos(HIE_tdstSuperObject_* p_SuperObj
     unsigned int ulInd;
     tdstGetSetParam_ stParam;
 
-    eProcedureId = (p_stTree - 1)->uDummy;
+    eProcedureId = (tdeProcedureId_)(p_stTree - 1)->uDummy;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulInd = stParam.uParam.ulValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -452,11 +450,11 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterPos(HIE_tdstSuperObject_* p_SuperObj
     pCheapList = &g_aListOfCheapCharacterList[ulInd];
     if (pCheapList->NumberOfCheapCharacter < ulIndChar)
         return p_stTree;
-    if (eProcedureId == 842) {
+    if (eProcedureId == eProc_SetCheapCharacterNewPos) {
         pCheapList->List[ulIndChar].stPosition.x = stPosition.x;
         pCheapList->List[ulIndChar].stPosition.y = stPosition.y;
         pCheapList->List[ulIndChar].stPosition.z = stPosition.z;
-    } else if (eProcedureId == 843) {
+    } else if (eProcedureId == eProc_SetCheapCharacterNewDir) {
         float fNorm;
 
         pCheapList->List[ulIndChar].stDirection.x = stPosition.x;
@@ -509,13 +507,13 @@ tdstNodeInterpret_* fn_p_stActivateCheapCharacter(HIE_tdstSuperObject_* p_SuperO
     tdeProcedureId_ eProcedureId;
     _tdstCheapCharacterList* pCheapList;
 
-    eProcedureId = (p_stTree - 1)->uDummy;
+    eProcedureId = (tdeProcedureId_)(p_stTree - 1)->uDummy;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     pCheapList = &g_aListOfCheapCharacterList[stParam.uParam.ulValue];
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulIndChar = stParam.uParam.ulValue;
     if (ulIndChar < pCheapList->NumberOfCheapCharacter) {
-        if (eProcedureId == 846)
+        if (eProcedureId == eProc_ActivateCheapCharacter)
             pCheapList->List[ulIndChar].cActivity = 1;
         else
             pCheapList->List[ulIndChar].cActivity = 0;
@@ -538,9 +536,9 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterListAura(HIE_tdstSuperObject_* p_Sup
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     vSizeParam = stParam.uParam.stVectorValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    fTransparencyParam = (stParam.eType == 8) ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
+    fTransparencyParam = (stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    fTransparencyBlinkParam = (stParam.eType == 8) ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
+    fTransparencyBlinkParam = (stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (float)stParam.uParam.lValue;
     AddCheapCharacterListAura(ulInd, hVisualMaterial, &vSizeParam, fTransparencyParam, fTransparencyBlinkParam);
     return p_stTree;
 }
@@ -553,14 +551,14 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterOptions(HIE_tdstSuperObject_* p_Supe
     tdeProcedureId_ eProcedureId;
     _tdstCheapCharacterList* pCheapList;
 
-    eProcedureId = (p_stTree - 1)->uDummy;
+    eProcedureId = (tdeProcedureId_)(p_stTree - 1)->uDummy;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     pCheapList = &g_aListOfCheapCharacterList[stParam.uParam.ulValue];
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulBit = stParam.uParam.ulValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulValue = stParam.uParam.ulValue;
-    if (eProcedureId == 848) {
+    if (eProcedureId == eProc_SetCheapCharacterOptions) {
         if (ulValue == 1)
             pCheapList->ulOptionFlags |= 1 << (ulBit - 1);
         else
