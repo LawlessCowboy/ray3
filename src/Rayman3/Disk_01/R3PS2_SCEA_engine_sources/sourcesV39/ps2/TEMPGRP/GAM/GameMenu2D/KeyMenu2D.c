@@ -1,16 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\KeyMenu2D.c */
 
 #include <stddef.h>
-#include "r3/CINE.h"
-#include "r3/COL.h"
-#include "r3/FIL.h"
+#include "r3/ENG.h"
 #include "r3/HIE.h"
-#include "r3/MOR.h"
-#include "r3/SECT.h"
 
-typedef struct WP_tdstGraph_ WP_tdstGraph_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
-typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 
 unsigned int g_uiAnotherRandom;
 tdstEngineStructure_ g_stEngineStructure;
@@ -26,15 +20,6 @@ int SND_fn_s32SendRequestSound(int lObjectId, int lPersoId, int lObjectType, _SN
 void fn_vXorEncrypt(unsigned char* _LastKey, int length, int direction);
 void fn_vEncrypt(unsigned char* _LastKey, int length);
 int fn_iAppendKey(unsigned char* _LastKey, int _LastKeyLength, unsigned char* _NewValues, int _NewValuesLength);
-
-/* The functions below are in their original source-line order (retail
- * emits them in reverse); these prototypes keep earlier calls valid. */
-void fn_vInitSoundInGameMenu2D(unsigned int uiPause);
-void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages, unsigned int _Id);
-void fn_vEncrypt(unsigned char* _LastKey, int length);
-void fn_vXorEncrypt(unsigned char* _LastKey, int length, int direction);
-int fn_iAppendKey(unsigned char* _LastKey, int _LastKeyLength, unsigned char* _NewValues, int _NewValuesLength);
-
 
 #pragma push
 #pragma optimization_level 4
@@ -53,7 +38,7 @@ unsigned int fn_uiGetSomeBytes(unsigned int* _puiArray, unsigned int NbInts, uns
 
     for (i = 0; i < NbInts; i++)
     {
-        Seeds[0] = (Seeds[0] * 0x126CDD7 + 0x1E240) | 1;
+        Seeds[0] = (Seeds[0] * 0x126CDD7 + 123456) | 1;
         for (j = 1; j < 6; j++)
             Seeds[j] = Seeds[j - 1] ^ ((Seeds[j] + (Seeds[j - 1] >> 7)) * 0x127C3D1);
         _puiArray[i] = Seeds[j - 1];
@@ -140,26 +125,29 @@ void fn_vEncrypt(unsigned char* _LastKey, int length)
 
     fn_vXorEncrypt(_LastKey, length, -1);
     p = _LastKey;
-for (i = 0; i < length - 1; i += 2)
+    for (i = 0; i < length - 1; i += 2)
     {
-        val = (p[1] + (p[0] << 5)) * 130521; p[1] = (val >> 5) & 0x1F;
+        val = (p[1] + (p[0] << 5)) * 130521;
+        p[1] = (val >> 5) & 0x1F;
         p[0] = val & 0x1F;
         p += 2;
     }
     fn_vXorEncrypt(_LastKey, length, 1);
     p = _LastKey;
-for (i = 0; i < length - 2; i += 3)
+    for (i = 0; i < length - 2; i += 3)
     {
-        val = (p[0] + (p[1] << 5) + (p[2] << 10)) * 130521; p[1] = (val >> 10) & 0x1F;
+        val = (p[0] + (p[1] << 5) + (p[2] << 10)) * 130521;
+        p[1] = (val >> 10) & 0x1F;
         p[0] = (val >> 5) & 0x1F;
         p[2] = val & 0x1F;
         p += 3;
     }
     fn_vXorEncrypt(_LastKey, length, -1);
     p = _LastKey;
-for (i = 0; i < length - 3; i += 4)
+    for (i = 0; i < length - 3; i += 4)
     {
-        val = (p[0] + (p[1] << 5) + (p[2] << 10) + (p[3] << 15)) * 0x9DD7107; p[1] = (val >> 15) & 0x1F;
+        val = (p[0] + (p[1] << 5) + (p[2] << 10) + (p[3] << 15)) * 0x9DD7107;
+        p[1] = (val >> 15) & 0x1F;
         p[3] = (val >> 10) & 0x1F;
         p[0] = (val >> 5) & 0x1F;
         p[2] = val & 0x1F;
@@ -200,34 +188,34 @@ void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages
     int total;
     unsigned char Value[256];
     unsigned char Key[256];
-    if (_Cages > 0x3C)
+    if (_Cages > 60)
     {
-        _Cages = 0x3C;
+        _Cages = 60;
     }
-    if (_Score > 0x3567E0)
+    if (_Score > 3500000)
     {
-        _Score = 0x3567E0;
+        _Score = 3500000;
     }
     {
         unsigned int Platform;
         unsigned int ulValue;
-        ulValue = _Cages + _Score * 0x3D;
+        ulValue = _Cages + _Score * 61;
         Cages_Platform_Score = ulValue * 5 + 1;
         ulValue = (_Id & 0xFFFFF) * 0x1234567;
         Platform = ulValue & 0x1FFFFFF;
         Cages_Platform_Score ^= Platform;
         Value[4] = 0;
-        Value[1] = (unsigned char)Cages_Platform_Score;
-        Value[0] = (unsigned char)(Cages_Platform_Score >> 8);
-        Value[2] = (unsigned char)(Cages_Platform_Score >> 16);
-        Value[3] = (unsigned char)(Cages_Platform_Score >> 24);
-        iLength = fn_iAppendKey(Key, 0, Value, 0x1E);
+        Value[1] = Cages_Platform_Score;
+        Value[0] = (Cages_Platform_Score >> 8);
+        Value[2] = (Cages_Platform_Score >> 16);
+        Value[3] = (Cages_Platform_Score >> 24);
+        iLength = fn_iAppendKey(Key, 0, Value, 30);
         fn_vEncrypt(Key, iLength);
-        Value[0] = (unsigned char)ulValue;
-        Value[1] = (unsigned char)(Platform >> 8);
-        Value[2] = (unsigned char)(Platform >> 16);
-        Value[3] = (unsigned char)(Platform >> 24);
-        iLength = fn_iAppendKey(Key, iLength, Value, 0x19);
+        Value[0] = ulValue;
+        Value[1] = (Platform >> 8);
+        Value[2] = (Platform >> 16);
+        Value[3] = (Platform >> 24);
+        iLength = fn_iAppendKey(Key, iLength, Value, 25);
         fn_vEncrypt(Key, iLength);
     }
     total = 0;
@@ -235,29 +223,37 @@ void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages
     {
         total += Key[i];
     }
-    Key[iLength] = (unsigned char)(((total & 0xFF) + 1) & 0x1F);
+    Key[iLength] = ((total & 0xFF) + 1) & 0x1F;
     fn_vKeyToString(_Key, Key, iLength + 1);
+}
+
+static inline void fn_vSendMenuSound(_SND_tdstBlockEvent* pstEvent)
+{
+    _SND_tduRefEvt u_RefEvt;
+
+    if (pstEvent)
+    {
+        u_RefEvt.pstPtr = pstEvent;
+        SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMenu, u_RefEvt, 0, 0);
+    }
 }
 
 void fn_vInitSoundInGameMenu2D(unsigned int uiPause)
 {
     int i;
-    _SND_tduRefEvt u_RefEvt;
 
     if (g_uiInitialised != 1)
     {
-        i = 0;
-        do
+        for (i = 0; i < 11; i++)
         {
             g_aSoundEvent[i] = SND_fn_pstGetBlockEventFromId(g_aSoundEventID[i]);
-            i++;
-        } while (i < 11);
+        }
         g_uiInitialised = 1;
     }
     if (uiPause == 1)
     {
         SND_fn_vPauseSound();
     }
-    if (g_aSoundEvent[3] != 0) { u_RefEvt.pstPtr = g_aSoundEvent[3]; SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMenu, u_RefEvt, 0, 0); }
-    if (g_aSoundEvent[8] != 0) { u_RefEvt.pstPtr = g_aSoundEvent[8]; SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMenu, u_RefEvt, 0, 0); }
+    fn_vSendMenuSound(g_aSoundEvent[3]);
+    fn_vSendMenuSound(g_aSoundEvent[8]);
 }

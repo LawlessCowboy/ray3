@@ -11,7 +11,7 @@ unsigned int g_aSoundEventID[11] = {
     0x00550000, 0x00550000, 0x00550000, 0xFFFFFFFF, 0xFFFFFFFF,
     0x0064000A
 };
-int g_aSoundEvent[11] = { 0 };
+_SND_tdstBlockEvent* g_aSoundEvent[11] = { 0 };
 extern int g_lSoundObjectTypeMenu;
 extern int g_lSoundObjectTypeAnim;
 extern int g_lSoundObjectTypeMusic;
@@ -27,24 +27,27 @@ void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
 int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 void SND_fn_vResumeSound(void);
 
-/* The functions below are in their original source-line order (retail
- * emits them in reverse); these prototypes keep earlier calls valid. */
-int M2D_fn_iNbTexturesNeededForMenu(void);
-void fn_vSetStereoGameMenu2D(unsigned int uiSet);
-void fn_vUpdateVolumeLineGameMenu2D(unsigned int uiLine, unsigned int uiValue, unsigned int uiMax);
-void fn_vPlaySoundInGameMenu2D(unsigned int uiGameMenuSoundID);
-void fn_vDeinitSoundInGameMenu2D(unsigned int uiResume);
+static inline void fn_vSendMenuSound(_SND_tdstBlockEvent* pstEvent)
+{
+    _SND_tduRefEvt u_RefEvt;
+
+    if (pstEvent)
+    {
+        u_RefEvt.pstPtr = pstEvent;
+        SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMenu, u_RefEvt, 0, 0);
+    }
+}
 
 void fn_vDeinitSoundInGameMenu2D(unsigned int uiResume)
 {
-    if (g_aSoundEvent[1]) { _SND_tduRefEvt u_RefEvt; u_RefEvt.pstPtr = (_SND_tdstBlockEvent*)g_aSoundEvent[1]; SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMenu, u_RefEvt, 0, 0); }
-    if (g_aSoundEvent[9]) { _SND_tduRefEvt u_RefEvt; u_RefEvt.pstPtr = (_SND_tdstBlockEvent*)g_aSoundEvent[9]; SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMenu, u_RefEvt, 0, 0); }
+    fn_vSendMenuSound(g_aSoundEvent[1]);
+    fn_vSendMenuSound(g_aSoundEvent[9]);
 
     if (uiResume == 1)
         SND_fn_vResumeSound();
 }
 
-void fn_vPlaySoundInGameMenu2D(unsigned int uiGameMenuSoundID)
+static inline void fn_vInlinePlaySound(unsigned int uiGameMenuSoundID)
 {
     int uiTypeId;
     _SND_tduRefEvt u_RefEvt;
@@ -72,9 +75,14 @@ void fn_vPlaySoundInGameMenu2D(unsigned int uiGameMenuSoundID)
             break;
         }
 
-        u_RefEvt.pstPtr = (_SND_tdstBlockEvent*)g_aSoundEvent[uiGameMenuSoundID];
+        u_RefEvt.pstPtr = g_aSoundEvent[uiGameMenuSoundID];
         SND_fn_s32SendRequestSound(-1, -1, uiTypeId, u_RefEvt, 0, 0);
     }
+}
+
+void fn_vPlaySoundInGameMenu2D(unsigned int uiGameMenuSoundID)
+{
+    fn_vInlinePlaySound(uiGameMenuSoundID);
 }
 
 void fn_vUpdateVolumeLineGameMenu2D(unsigned int uiLine, unsigned int uiValue, unsigned int uiMax)
@@ -82,8 +90,6 @@ void fn_vUpdateVolumeLineGameMenu2D(unsigned int uiLine, unsigned int uiValue, u
     unsigned int uiSoundID;
     int uiLineId;
     unsigned int uiVolume;
-    int uiTypeId;
-    _SND_tduRefEvt u_RefEvt;
 
     switch (uiLine)
     {
@@ -102,7 +108,8 @@ void fn_vUpdateVolumeLineGameMenu2D(unsigned int uiLine, unsigned int uiValue, u
         break;
     }
 
-    uiVolume = (uiValue == uiMax) ? 127 : ((uiValue * 127) / uiMax); SND_fn_vSetVolumeLineSound(uiLineId, uiVolume);
+    uiVolume = (uiValue == uiMax) ? 127 : ((uiValue * 127) / uiMax);
+    SND_fn_vSetVolumeLineSound(uiLineId, uiVolume);
 
     if (uiLine == 1)
     {
@@ -110,15 +117,10 @@ void fn_vUpdateVolumeLineGameMenu2D(unsigned int uiLine, unsigned int uiValue, u
         SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, uiVolume);
     }
 
-    if (uiSoundID < 11 && g_aSoundEvent[uiSoundID]) { switch (uiSoundID) { case 5: uiTypeId = g_lSoundObjectTypeVoice; break; case 6: uiTypeId = g_lSoundObjectTypeMusic; break; case 7: uiTypeId = g_lSoundObjectTypeAnim; break; case 0: case 1: case 2: case 3: case 4: default: uiTypeId = g_lSoundObjectTypeMenu; break; } u_RefEvt.pstPtr = (_SND_tdstBlockEvent*)g_aSoundEvent[uiSoundID]; SND_fn_s32SendRequestSound(-1, -1, uiTypeId, u_RefEvt, 0, 0); }
+    fn_vInlinePlaySound(uiSoundID);
 }
 
 void fn_vSetStereoGameMenu2D(unsigned int uiSet)
 {
-    if (uiSet == 1) {
-        uiSet = 1;
-    } else {
-        uiSet = 0;
-    }
-    SND_fn_vSetStereoSound(uiSet);
+    SND_fn_vSetStereoSound((uiSet == 1) ? 1 : 0);
 }
