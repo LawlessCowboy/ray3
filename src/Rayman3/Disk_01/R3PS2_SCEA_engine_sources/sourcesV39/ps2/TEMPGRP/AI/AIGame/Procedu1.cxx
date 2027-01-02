@@ -151,21 +151,40 @@ extern "C" void fn_vCollSetSetCharacterNoCollisionWithOtherSectors(tdstCollSet_*
 extern "C" void fn_vCollSetSetCharacterNoCollisionWithProjectile(tdstCollSet_*, int);
 extern "C" void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(tdstCollSet_*, int);
 union tduVector3Words { MTH3D_tdstVector_ v; unsigned int w[3]; };
+/* DNM_stDynamics with its base, advanced and complex blocks flattened; field
+ * names and offsets as in r3/DNM.h and MEC/DNMDynam.c. The unions are for
+ * vectors that are also copied word by word. */
 struct DNM_stDynamics {
     int m_lObjectType;
     int m_pCurrentIdCard;
     unsigned int m_ulFlags; /* +0x8 */
     unsigned int m_ulEndFlags; /* +0xc */
-    float m_aPad10[(0x48 - 0x10) / 4];
+    float m_xGravity; /* +0x10 */
+    float m_xSlopeLimit; /* +0x14 */
+    float m_xCosSlope; /* +0x18 */
+    float m_xSlide; /* +0x1c */
+    float m_xRebound; /* +0x20 */
+    tduVector3Words m_uImposeSpeed; /* +0x24 */
+    tduVector3Words m_uProposeSpeed; /* +0x30 */
+    MTH3D_tdstVector_ m_stPreviousSpeed; /* +0x3c */
     MTH3D_tdstVector_ m_stScale; /* +0x48 */
-    float m_aPad54[(0x170 - 0x54) / 4];
+    float m_aPad54[(0x120 - 0x54) / 4];
+    tduVector3Words m_uCurrentTranslation; /* +0x120, translation of m_stCurrentMatrix */
+    float m_aPad12c[(0x170 - 0x12c) / 4];
     MTH3D_tdstVector_ m_stInertia; /* +0x170 */
-    float m_xStreamPrority;
-    float m_xStreamFactor;
+    float m_xStreamPrority; /* +0x17c */
+    float m_xStreamFactor; /* +0x180 */
     MTH3D_tdstVector_ m_stSlideFactor; /* +0x184 */
-    float m_xPad190;
+    float m_xPreviousSlide; /* +0x190 */
     tduVector3Words m_uMaxSpeed; /* +0x194 */
     tduVector3Words m_uStreamSpeed; /* +0x1a0 */
+    tduVector3Words m_uAddSpeed; /* +0x1ac */
+    tduVector3Words m_uLimit; /* +0x1b8 */
+    tduVector3Words m_uCollisionTranslation; /* +0x1c4 */
+    float m_aPad1d0[(0x200 - 0x1d0) / 4];
+    float m_xTiltIntensity; /* +0x200 */
+    float m_xTiltInertia; /* +0x204 */
+    float m_xTiltOrigin; /* +0x208 */
 };
 struct DNM_stReport { unsigned int m_ulPrevSurfaceState; unsigned int m_ulCurrSurfaceState; };
 extern "C" DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_*);
@@ -1985,9 +2004,9 @@ tdstNodeInterpret_* fn_p_SetMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso
     case 0x111:
         AI_M_SetOption(pstDynamic->m_ulFlags, 0x2);
         if (stValue.uParam.lValue) {
-            *(unsigned int*)((char*)pstDynamic + 0x1c4) = *(unsigned int*)((char*)pstDynamic + 0x120);
-            *(unsigned int*)((char*)pstDynamic + 0x1c8) = *(unsigned int*)((char*)pstDynamic + 0x124);
-            *(unsigned int*)((char*)pstDynamic + 0x1cc) = *(unsigned int*)((char*)pstDynamic + 0x128);
+            pstDynamic->m_uCollisionTranslation.w[0] = pstDynamic->m_uCurrentTranslation.w[0];
+            pstDynamic->m_uCollisionTranslation.w[1] = pstDynamic->m_uCurrentTranslation.w[1];
+            pstDynamic->m_uCollisionTranslation.w[2] = pstDynamic->m_uCurrentTranslation.w[2];
         }
         break;
     case 0x112:
@@ -2090,60 +2109,60 @@ tdstNodeInterpret_* fn_p_SetMechanicRealParameter(HIE_tdstSuperObject_* p_SuperO
     if (pstDynamic == 0) return p_stTree;
     switch ((int)eProcedureId) {
     case 0x123:
-        (*(float*)((char*)pstDynamic + 0x10)) = xValue;
+        pstDynamic->m_xGravity = xValue;
         break;
     case 0x124:
-        (*(float*)((char*)pstDynamic + 0x1c)) = xValue;
+        pstDynamic->m_xSlide = xValue;
         break;
     case 0x125:
-        (*(float*)((char*)pstDynamic + 0x20)) = xValue;
+        pstDynamic->m_xRebound = xValue;
         break;
     case 0x126: {
         float xTan = tanf(0.017453292f * xValue);
-        (*(float*)((char*)pstDynamic + 0x14)) = xTan;
-        (*(float*)((char*)pstDynamic + 0x18)) = AI_xSqrt(1.0f / (1.0f + xTan * xTan));
+        pstDynamic->m_xSlopeLimit = xTan;
+        pstDynamic->m_xCosSlope = AI_xSqrt(1.0f / (1.0f + xTan * xTan));
         break;
     }
     case 0x127:
-        (*(float*)((char*)pstDynamic + 0x170)) = xValue;
+        pstDynamic->m_stInertia.xX = xValue;
         break;
     case 0x128:
-        (*(float*)((char*)pstDynamic + 0x174)) = xValue;
+        pstDynamic->m_stInertia.xY = xValue;
         break;
     case 0x129:
-        (*(float*)((char*)pstDynamic + 0x178)) = xValue;
+        pstDynamic->m_stInertia.xZ = xValue;
         break;
     case 0x12b:
-        (*(float*)((char*)pstDynamic + 0x200)) = xValue;
+        pstDynamic->m_xTiltIntensity = xValue;
         break;
     case 0x12c:
-        (*(float*)((char*)pstDynamic + 0x204)) = xValue;
+        pstDynamic->m_xTiltInertia = xValue;
         break;
     case 0x12d:
-        (*(float*)((char*)pstDynamic + 0x208)) = xValue;
+        pstDynamic->m_xTiltOrigin = xValue;
         break;
     case 0x12f:
-        (*(float*)((char*)pstDynamic + 0x17c)) = xValue;
+        pstDynamic->m_xStreamPrority = xValue;
         break;
     case 0x131:
-        (*(float*)((char*)pstDynamic + 0x180)) = xValue;
+        pstDynamic->m_xStreamFactor = xValue;
         break;
     case 0x141:
-        (*(float*)((char*)pstDynamic + 0x184)) = xValue;
+        pstDynamic->m_stSlideFactor.xX = xValue;
         break;
     case 0x142:
-        (*(float*)((char*)pstDynamic + 0x188)) = xValue;
+        pstDynamic->m_stSlideFactor.xY = xValue;
         break;
     case 0x143:
-        (*(float*)((char*)pstDynamic + 0x18c)) = xValue;
+        pstDynamic->m_stSlideFactor.xZ = xValue;
         break;
     case 0x145:
         M_vSetFlag(pstDynamic->m_ulEndFlags, 0x400000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x2, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x80, 1);
-        (*(float*)((char*)pstDynamic + 0x1c)) = 1.0f;
-        (*(float*)((char*)pstDynamic + 0x20)) = 0.0f;
+        pstDynamic->m_xSlide = 1.0f;
+        pstDynamic->m_xRebound = 0.0f;
         DNM_fn_vSetHangingLimit(pstDynamic, xValue);
         break;
     case 0x147:
@@ -2258,62 +2277,62 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedVector(HIE_tdstSuperObject_* p_SuperObj
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x400000, 1);
-        *(unsigned int*)((char*)pstDynamic + 0x30) = ((unsigned int*)p_stVector)[0];
-        *(unsigned int*)((char*)pstDynamic + 0x34) = ((unsigned int*)p_stVector)[1];
-        *(unsigned int*)((char*)pstDynamic + 0x38) = ((unsigned int*)p_stVector)[2];
+        pstDynamic->m_uProposeSpeed.w[0] = ((unsigned int*)p_stVector)[0];
+        pstDynamic->m_uProposeSpeed.w[1] = ((unsigned int*)p_stVector)[1];
+        pstDynamic->m_uProposeSpeed.w[2] = ((unsigned int*)p_stVector)[2];
         break;
     case 0xc2:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x80000, 1);
-        *(unsigned int*)((char*)pstDynamic + 0x24) = ((unsigned int*)p_stVector)[0];
-        *(unsigned int*)((char*)pstDynamic + 0x28) = ((unsigned int*)p_stVector)[1];
-        *(unsigned int*)((char*)pstDynamic + 0x2c) = ((unsigned int*)p_stVector)[2];
+        pstDynamic->m_uImposeSpeed.w[0] = ((unsigned int*)p_stVector)[0];
+        pstDynamic->m_uImposeSpeed.w[1] = ((unsigned int*)p_stVector)[1];
+        pstDynamic->m_uImposeSpeed.w[2] = ((unsigned int*)p_stVector)[2];
         break;
     case 0xdc:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x2000000, 1);
-        *(unsigned int*)((char*)pstDynamic + 0x1ac) = ((unsigned int*)p_stVector)[0];
-        *(unsigned int*)((char*)pstDynamic + 0x1b0) = ((unsigned int*)p_stVector)[1];
-        *(unsigned int*)((char*)pstDynamic + 0x1b4) = ((unsigned int*)p_stVector)[2];
+        pstDynamic->m_uAddSpeed.w[0] = ((unsigned int*)p_stVector)[0];
+        pstDynamic->m_uAddSpeed.w[1] = ((unsigned int*)p_stVector)[1];
+        pstDynamic->m_uAddSpeed.w[2] = ((unsigned int*)p_stVector)[2];
         break;
     case 0xd4:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x400000, 1);
-        *(unsigned int*)((char*)pstDynamic + 0x30) = ((unsigned int*)p_stVector)[0];
-        *(unsigned int*)((char*)pstDynamic + 0x34) = ((unsigned int*)p_stVector)[1];
-        *(unsigned int*)((char*)pstDynamic + 0x38) = ((unsigned int*)p_stVector)[2];
+        pstDynamic->m_uProposeSpeed.w[0] = ((unsigned int*)p_stVector)[0];
+        pstDynamic->m_uProposeSpeed.w[1] = ((unsigned int*)p_stVector)[1];
+        pstDynamic->m_uProposeSpeed.w[2] = ((unsigned int*)p_stVector)[2];
         break;
     case 0xc8:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x80000, 1);
-        *(unsigned int*)((char*)pstDynamic + 0x24) = ((unsigned int*)p_stVector)[0];
-        *(unsigned int*)((char*)pstDynamic + 0x28) = ((unsigned int*)p_stVector)[1];
-        *(unsigned int*)((char*)pstDynamic + 0x2c) = ((unsigned int*)p_stVector)[2];
+        pstDynamic->m_uImposeSpeed.w[0] = ((unsigned int*)p_stVector)[0];
+        pstDynamic->m_uImposeSpeed.w[1] = ((unsigned int*)p_stVector)[1];
+        pstDynamic->m_uImposeSpeed.w[2] = ((unsigned int*)p_stVector)[2];
         break;
     case 0xe2:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x2000000, 1);
-        *(unsigned int*)((char*)pstDynamic + 0x1ac) = ((unsigned int*)p_stVector)[0];
-        *(unsigned int*)((char*)pstDynamic + 0x1b0) = ((unsigned int*)p_stVector)[1];
-        *(unsigned int*)((char*)pstDynamic + 0x1b4) = ((unsigned int*)p_stVector)[2];
+        pstDynamic->m_uAddSpeed.w[0] = ((unsigned int*)p_stVector)[0];
+        pstDynamic->m_uAddSpeed.w[1] = ((unsigned int*)p_stVector)[1];
+        pstDynamic->m_uAddSpeed.w[2] = ((unsigned int*)p_stVector)[2];
         break;
     case 0x134:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000000, 1);
-        *(unsigned int*)((char*)pstDynamic + 0x1b8) = ((unsigned int*)p_stVector)[0];
-        *(unsigned int*)((char*)pstDynamic + 0x1bc) = ((unsigned int*)p_stVector)[1];
-        *(unsigned int*)((char*)pstDynamic + 0x1c0) = ((unsigned int*)p_stVector)[2];
+        pstDynamic->m_uLimit.w[0] = ((unsigned int*)p_stVector)[0];
+        pstDynamic->m_uLimit.w[1] = ((unsigned int*)p_stVector)[1];
+        pstDynamic->m_uLimit.w[2] = ((unsigned int*)p_stVector)[2];
         break;
     }
     return p_stTree;
@@ -2340,21 +2359,21 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
-        *(float*)((char*)pstDynamic + 0x24) = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xX = xValueX;
         break;
     case 0xc4:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
-        *(float*)((char*)pstDynamic + 0x28) = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xY = xValueX;
         break;
     case 0xc5:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x80000, 1);
-        *(float*)((char*)pstDynamic + 0x2c) = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xZ = xValueX;
         break;
     case 0xc6:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2364,8 +2383,8 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
-        *(float*)((char*)pstDynamic + 0x24) = xValueX;
-        *(float*)((char*)pstDynamic + 0x28) = xValueY;
+        pstDynamic->m_uImposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xY = xValueY;
         break;
     case 0xc7:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2378,30 +2397,30 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x80000, 1);
-        *(float*)((char*)pstDynamic + 0x24) = xValueX;
-        *(float*)((char*)pstDynamic + 0x28) = xValueY;
-        *(float*)((char*)pstDynamic + 0x2c) = xValueZ;
+        pstDynamic->m_uImposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xY = xValueY;
+        pstDynamic->m_uImposeSpeed.v.xZ = xValueZ;
         break;
     case 0xcf:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
-        *(float*)((char*)pstDynamic + 0x30) = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xX = xValueX;
         break;
     case 0xd0:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
-        *(float*)((char*)pstDynamic + 0x34) = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xY = xValueX;
         break;
     case 0xd1:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x400000, 1);
-        *(float*)((char*)pstDynamic + 0x38) = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xZ = xValueX;
         break;
     case 0xd2:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2411,8 +2430,8 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
-        *(float*)((char*)pstDynamic + 0x30) = xValueX;
-        *(float*)((char*)pstDynamic + 0x34) = xValueY;
+        pstDynamic->m_uProposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xY = xValueY;
         break;
     case 0xd3:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2425,30 +2444,30 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x400000, 1);
-        *(float*)((char*)pstDynamic + 0x30) = xValueX;
-        *(float*)((char*)pstDynamic + 0x34) = xValueY;
-        *(float*)((char*)pstDynamic + 0x38) = xValueZ;
+        pstDynamic->m_uProposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xY = xValueY;
+        pstDynamic->m_uProposeSpeed.v.xZ = xValueZ;
         break;
     case 0xc9:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
-        *(float*)((char*)pstDynamic + 0x24) = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xX = xValueX;
         break;
     case 0xca:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
-        *(float*)((char*)pstDynamic + 0x28) = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xY = xValueX;
         break;
     case 0xcb:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x80000, 1);
-        *(float*)((char*)pstDynamic + 0x2c) = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xZ = xValueX;
         break;
     case 0xcc:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2458,8 +2477,8 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
-        *(float*)((char*)pstDynamic + 0x24) = xValueX;
-        *(float*)((char*)pstDynamic + 0x28) = xValueY;
+        pstDynamic->m_uImposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xY = xValueY;
         break;
     case 0xcd:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2472,30 +2491,30 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x80000, 1);
-        *(float*)((char*)pstDynamic + 0x24) = xValueX;
-        *(float*)((char*)pstDynamic + 0x28) = xValueY;
-        *(float*)((char*)pstDynamic + 0x2c) = xValueZ;
+        pstDynamic->m_uImposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xY = xValueY;
+        pstDynamic->m_uImposeSpeed.v.xZ = xValueZ;
         break;
     case 0xd5:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
-        *(float*)((char*)pstDynamic + 0x30) = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xX = xValueX;
         break;
     case 0xd6:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
-        *(float*)((char*)pstDynamic + 0x34) = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xY = xValueX;
         break;
     case 0xd7:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x400000, 1);
-        *(float*)((char*)pstDynamic + 0x38) = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xZ = xValueX;
         break;
     case 0xd8:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2505,8 +2524,8 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
-        *(float*)((char*)pstDynamic + 0x30) = xValueX;
-        *(float*)((char*)pstDynamic + 0x34) = xValueY;
+        pstDynamic->m_uProposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xY = xValueY;
         break;
     case 0xd9:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2519,30 +2538,30 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x400000, 1);
-        *(float*)((char*)pstDynamic + 0x30) = xValueX;
-        *(float*)((char*)pstDynamic + 0x34) = xValueY;
-        *(float*)((char*)pstDynamic + 0x38) = xValueZ;
+        pstDynamic->m_uProposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uProposeSpeed.v.xY = xValueY;
+        pstDynamic->m_uProposeSpeed.v.xZ = xValueZ;
         break;
     case 0xdd:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
-        *(float*)((char*)pstDynamic + 0x1ac) = xValueX;
+        pstDynamic->m_uAddSpeed.v.xX = xValueX;
         break;
     case 0xde:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
-        *(float*)((char*)pstDynamic + 0x1b0) = xValueX;
+        pstDynamic->m_uAddSpeed.v.xY = xValueX;
         break;
     case 0xdf:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x2000000, 1);
-        *(float*)((char*)pstDynamic + 0x1b4) = xValueX;
+        pstDynamic->m_uAddSpeed.v.xZ = xValueX;
         break;
     case 0xe0:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2552,8 +2571,8 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
-        *(float*)((char*)pstDynamic + 0x1ac) = xValueX;
-        *(float*)((char*)pstDynamic + 0x1b0) = xValueY;
+        pstDynamic->m_uAddSpeed.v.xX = xValueX;
+        pstDynamic->m_uAddSpeed.v.xY = xValueY;
         break;
     case 0xe1:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2566,30 +2585,30 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x2000000, 1);
-        *(float*)((char*)pstDynamic + 0x1ac) = xValueX;
-        *(float*)((char*)pstDynamic + 0x1b0) = xValueY;
-        *(float*)((char*)pstDynamic + 0x1b4) = xValueZ;
+        pstDynamic->m_uAddSpeed.v.xX = xValueX;
+        pstDynamic->m_uAddSpeed.v.xY = xValueY;
+        pstDynamic->m_uAddSpeed.v.xZ = xValueZ;
         break;
     case 0xe3:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
-        *(float*)((char*)pstDynamic + 0x24) = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xX = xValueX;
         break;
     case 0xe4:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
-        *(float*)((char*)pstDynamic + 0x28) = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xY = xValueX;
         break;
     case 0xe5:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x2000000, 1);
-        *(float*)((char*)pstDynamic + 0x2c) = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xZ = xValueX;
         break;
     case 0xe6:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2599,8 +2618,8 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
-        *(float*)((char*)pstDynamic + 0x24) = xValueX;
-        *(float*)((char*)pstDynamic + 0x28) = xValueY;
+        pstDynamic->m_uImposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xY = xValueY;
         break;
     case 0xe7:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2613,21 +2632,21 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x2000000, 1);
-        *(float*)((char*)pstDynamic + 0x24) = xValueX;
-        *(float*)((char*)pstDynamic + 0x28) = xValueY;
-        *(float*)((char*)pstDynamic + 0x2c) = xValueZ;
+        pstDynamic->m_uImposeSpeed.v.xX = xValueX;
+        pstDynamic->m_uImposeSpeed.v.xY = xValueY;
+        pstDynamic->m_uImposeSpeed.v.xZ = xValueZ;
         break;
     case 0x135:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000000, 1);
-        *(float*)((char*)pstDynamic + 0x1b8) = xValueX;
+        pstDynamic->m_uLimit.v.xX = xValueX;
         break;
     case 0x136:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000000, 1);
-        *(float*)((char*)pstDynamic + 0x1bc) = xValueX;
+        pstDynamic->m_uLimit.v.xY = xValueX;
         break;
     case 0x138:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -2639,15 +2658,15 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(HIE_tdstSuperObject_* p_SuperObjPe
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000000, 1);
-        *(float*)((char*)pstDynamic + 0x1b8) = xValueX;
-        *(float*)((char*)pstDynamic + 0x1bc) = xValueY;
-        *(float*)((char*)pstDynamic + 0x1c0) = xValueZ;
+        pstDynamic->m_uLimit.v.xX = xValueX;
+        pstDynamic->m_uLimit.v.xY = xValueY;
+        pstDynamic->m_uLimit.v.xZ = xValueZ;
         break;
     case 0x137:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uParam.xValue;
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000000, 1);
-        *(float*)((char*)pstDynamic + 0x1c0) = xValueX;
+        pstDynamic->m_uLimit.v.xZ = xValueX;
         break;
     case 0x139:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000000, 0);
