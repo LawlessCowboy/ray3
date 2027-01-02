@@ -18,6 +18,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -216,15 +217,11 @@ tdst3dData_* fn_h_3dDataRealAlloc(void)
     h_3dData->xShadowScaleY = 1.0f;
     h_3dData->xShadowQuality = 2;
     h_3dData->ucIsShadowClosed = 0;
-    h_3dData->stLightDirForDynamicShadow.xX = 0.0f;
-    h_3dData->stLightDirForDynamicShadow.xY = 0.0f;
-    h_3dData->stLightDirForDynamicShadow.xZ = -1.0f;
+    MTH3D_M_vSetVectorElements(&h_3dData->stLightDirForDynamicShadow, 0.0f, 0.0f, -1.0f);
     h_3dData->ucShadowRecLevel = 5;
     h_3dData->p_stShadowTexture = NULL;
     h_3dData->p_stShadowVisualMaterial = NULL;
-    h_3dData->stSHWDeformationVector.xX = 0.0f;
-    h_3dData->stSHWDeformationVector.xY = 0.0f;
-    h_3dData->stSHWDeformationVector.xZ = 0.0f;
+    MTH3D_M_vNullVector(&h_3dData->stSHWDeformationVector);
     h_3dData->xSHWHeight = 0.2f;
     fn_v3dDataSetBrainComputationFrequency(h_3dData, 1);
     h_3dData->cBrainCounter = -1;

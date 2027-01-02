@@ -11,6 +11,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -210,9 +211,7 @@ void fn_vSectInfoInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectI
             p_stObject->h_SectInfo->hSectorSynchroCharacter = NULL;
             fn_vSectInfoInitForSingleCharacter(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame),
                 p_stPosition = (MTH3D_tdstVector_*)&p_stObject->h_3dData->stGLIObjectMatrix.stTransformMatrix.stCol_3);
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xX = *(int*)&p_stPosition->xX;
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;
+            MTH3D_M_vCopyVector(&p_stObject->h_SectInfo->stPreviousPosition, p_stPosition);
         }
         break;
     case OTI_AlwaysCreated:
@@ -223,9 +222,7 @@ void fn_vSectInfoInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectI
             p_stPosition = (MTH3D_tdstVector_*)&h_SO->hGlobalMatrix->stTransformMatrix.stCol_3;
             fn_vInsertObjectInSectorList(p_stObject->h_SectInfo->hCurrentSector, h_SO);
             SECT_fn_vSetCharacterPointerInCharacterList(p_stObject->h_SectInfo->hNodeInSector, h_SO);
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xX = *(int*)&p_stPosition->xX;
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;
+            MTH3D_M_vCopyVector(&p_stObject->h_SectInfo->stPreviousPosition, p_stPosition);
             hLight = h_SO->hLinkedObject.p_stCharacter->h_MSLight;
             if (hLight)
                 SECT_fn_vSetHandleOfLightsInDNMLightsList(fn_hMSLightGetLightNodeInSector(hLight), fn_p_stMSLightGetLight(hLight));
@@ -369,9 +366,6 @@ static inline void HIE_fn_vSuperObjectAddHead(HIE_tdstSuperObject_* _hNewFather,
     LST2_M_DynamicAddHead(_hNewFather, _hSprObj);
 }
 
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
-#define MTH3D_M_vAddVector(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; }
-#define MTH3D_M_vMulScalarVector(_d, _s, _a) { (_d)->xX = (_s) * (_a)->xX; (_d)->xY = (_s) * (_a)->xY; (_d)->xZ = (_s) * (_a)->xZ; }
 
 static inline void POS_fn_vGetTranslationVector(MAT_tdstTransformation_* hMatrix, MTH3D_tdstVector_* p_stTrans)
 {

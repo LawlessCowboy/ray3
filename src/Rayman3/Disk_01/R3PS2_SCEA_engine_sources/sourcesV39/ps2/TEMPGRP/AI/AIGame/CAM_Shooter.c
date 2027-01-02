@@ -1893,9 +1893,7 @@ void fn_GetTheoreticalPosition_UsingRealPosition(MTH3D_tdstVector_* vTPosition, 
     MTH3D_tdstVector_ vCenter;
     float xX, xY, xZ, xSquared;
 
-    vCenter.xX = pcs->pTargetActor_position->xX + (iMode == 0 ? &hCineInfo->hCurrent->stShiftPos : &hCineInfo->hWork->stShiftPos)->xX;
-    vCenter.xY = pcs->pTargetActor_position->xY + (iMode == 0 ? &hCineInfo->hCurrent->stShiftPos : &hCineInfo->hWork->stShiftPos)->xY;
-    vCenter.xZ = pcs->pTargetActor_position->xZ + (iMode == 0 ? &hCineInfo->hCurrent->stShiftPos : &hCineInfo->hWork->stShiftPos)->xZ;
+    MTH3D_M_vAddVector(&vCenter, pcs->pTargetActor_position, (iMode == 0 ? &hCineInfo->hCurrent->stShiftPos : &hCineInfo->hWork->stShiftPos));
 
     MTH3D_M_vSubVector(&vDiff, pcs->vCameraPosition, &vCenter);
 
@@ -1912,9 +1910,7 @@ void fn_GetTheoreticalPosition_UsingRealPosition(MTH3D_tdstVector_* vTPosition, 
         return;
     }
 
-    vDiff.xX = vDiff.xX * (pcs->xDistMax / xNorm);
-    vDiff.xY = vDiff.xY * (pcs->xDistMax / xNorm);
-    vDiff.xZ = vDiff.xZ * (pcs->xDistMax / xNorm);
+    MTH3D_M_vMulVectorScalar(&vDiff, &vDiff, (pcs->xDistMax / xNorm));
 
     fn_GetPersoNegativeSighting(&vHorizon, pcs->pCamera);
     vHorizon.xZ = 0.0f;

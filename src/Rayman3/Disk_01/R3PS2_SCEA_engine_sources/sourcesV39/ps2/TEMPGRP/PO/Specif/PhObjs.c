@@ -4,6 +4,7 @@
 #include "r3/GEO.h"
 #include "r3/MOR.h"
 #include "r3/GLIMat.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct PIC_tdstPickedObject_ PIC_tdstPickedObject_;
@@ -54,10 +55,6 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVector_*
     asm { madda.s _y, _y }                 \
     asm { madd.s _result, _z, _z }
 
-#define MTH3D_M_vAddVector(VectDest, VectA, VectB) \
-    { (VectDest)->xX = (VectA)->xX + (VectB)->xX; \
-      (VectDest)->xY = (VectA)->xY + (VectB)->xY; \
-      (VectDest)->xZ = (VectA)->xZ + (VectB)->xZ; }
 
 GEO_tdstVisualSet_* PO_fn_hGetVisualSet(PO_tdstPhysicalObject_* _hPhysicalObject)
 {

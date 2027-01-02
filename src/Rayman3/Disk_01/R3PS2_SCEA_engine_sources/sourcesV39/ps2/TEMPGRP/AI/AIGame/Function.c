@@ -2191,9 +2191,7 @@ tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(HIE_tdstSuperObject_* p_SuperOb
     }
     else
     {
-        p_stValue->uDummy.uParam.stVectorValue.xX = 0.0f;
-        p_stValue->uDummy.uParam.stVectorValue.xY = 0.0f;
-        p_stValue->uDummy.uParam.stVectorValue.xZ = 0.0f;
+        MTH3D_M_vNullVector(&p_stValue->uDummy.uParam.stVectorValue);
         p_stValue->eType = E_vt_Vector;
     }
     return p_stTree;
@@ -2569,9 +2567,7 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
                 xTmp = -xHalf;
                 xAngle = (0.017453292f * xAngle) * xTmp;
             }
-            p_stValue->uDummy.uParam.stVectorValue.xX = p_stValue->uDummy.uParam.stVectorValue.xX * sinf(xAngle);
-            p_stValue->uDummy.uParam.stVectorValue.xY = p_stValue->uDummy.uParam.stVectorValue.xY * sinf(xAngle);
-            p_stValue->uDummy.uParam.stVectorValue.xZ = p_stValue->uDummy.uParam.stVectorValue.xZ * sinf(xAngle);
+            MTH3D_M_vMulVectorScalar(&p_stValue->uDummy.uParam.stVectorValue, &p_stValue->uDummy.uParam.stVectorValue, sinf(xAngle));
             MAT_fn_vQuatToMatrix(&stMatrix, p_stValue->uDummy.uParam.stVectorValue.xX, p_stValue->uDummy.uParam.stVectorValue.xY,
                 p_stValue->uDummy.uParam.stVectorValue.xZ, cosf(xAngle));
             MTH3D_M_vMulMatrixVector(&p_stValue->uDummy.uParam.stVectorValue, &stMatrix, &stRotated);
@@ -2625,12 +2621,8 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         MTH3D_M_vSubVector(&stV1, &stV1, &p_stValue->uDummy.uParam.stVectorValue);
-        stV1.xX = xScalar * stV1.xX;
-        stV1.xY = xScalar * stV1.xY;
-        stV1.xZ = xScalar * stV1.xZ;
-        p_stValue->uDummy.uParam.stVectorValue.xX = stV1.xX + p_stValue->uDummy.uParam.stVectorValue.xX;
-        p_stValue->uDummy.uParam.stVectorValue.xY = stV1.xY + p_stValue->uDummy.uParam.stVectorValue.xY;
-        p_stValue->uDummy.uParam.stVectorValue.xZ = stV1.xZ + p_stValue->uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vMulScalarVector(&stV1, xScalar, &stV1);
+        MTH3D_M_vAddVector(&p_stValue->uDummy.uParam.stVectorValue, &stV1, &p_stValue->uDummy.uParam.stVectorValue);
         return p_stTree;
 
     case eFunc_VectorContribution:
@@ -2644,16 +2636,12 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
             if (xNorm != 0.0f)
             {
                 xNorm = 1.0f / xNorm;
-                p_stValue->uDummy.uParam.stVectorValue.xX = xNorm * p_stValue->uDummy.uParam.stVectorValue.xX;
-                p_stValue->uDummy.uParam.stVectorValue.xY = xNorm * p_stValue->uDummy.uParam.stVectorValue.xY;
-                p_stValue->uDummy.uParam.stVectorValue.xZ = xNorm * p_stValue->uDummy.uParam.stVectorValue.xZ;
+                MTH3D_M_vMulScalarVector(&p_stValue->uDummy.uParam.stVectorValue, xNorm, &p_stValue->uDummy.uParam.stVectorValue);
             }
             xScalar = MTH_xDot3(p_stValue->uDummy.uParam.stVectorValue.xX, stProjectedVector.xX,
                 p_stValue->uDummy.uParam.stVectorValue.xY, stProjectedVector.xY, p_stValue->uDummy.uParam.stVectorValue.xZ,
                 stProjectedVector.xZ);
-            p_stValue->uDummy.uParam.stVectorValue.xX = xScalar * p_stValue->uDummy.uParam.stVectorValue.xX;
-            p_stValue->uDummy.uParam.stVectorValue.xY = xScalar * p_stValue->uDummy.uParam.stVectorValue.xY;
-            p_stValue->uDummy.uParam.stVectorValue.xZ = xScalar * p_stValue->uDummy.uParam.stVectorValue.xZ;
+            MTH3D_M_vMulScalarVector(&p_stValue->uDummy.uParam.stVectorValue, xScalar, &p_stValue->uDummy.uParam.stVectorValue);
         }
         else
         {
@@ -2665,9 +2653,7 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
         stVertex = p_stValue->uDummy.uParam.stVectorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         xScalar = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
-        stVertex.xX = xScalar * stVertex.xX;
-        stVertex.xY = xScalar * stVertex.xY;
-        stVertex.xZ = xScalar * stVertex.xZ;
+        MTH3D_M_vMulScalarVector(&stVertex, xScalar, &stVertex);
         MTH3D_M_vCopyVectorIdx(&p_stValue->uDummy.uParam.stVectorValue, &stVertex);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;

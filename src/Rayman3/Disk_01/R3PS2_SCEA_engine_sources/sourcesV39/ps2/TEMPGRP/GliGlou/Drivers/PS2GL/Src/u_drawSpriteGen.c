@@ -1137,12 +1137,8 @@ inline void J_vAcquireSpriteVectors(GLI_tdstMaterial_* pMat, float sx, float sy)
         MAT_fn_vInvert(&TempMatrix, GLI_g_p_stCurrentCam + 0x10);
     }
     VAC_Acquire(GLI_g_hVAContainer, M, pMat);
-    GLI_g_stXVect.xX = TempMatrix.stTransformMatrix.stCol_0.xX * sx;
-    GLI_g_stXVect.xY = TempMatrix.stTransformMatrix.stCol_0.xY * sx;
-    GLI_g_stXVect.xZ = TempMatrix.stTransformMatrix.stCol_0.xZ * sx;
-    GLI_g_stYVect.xX = TempMatrix.stTransformMatrix.stCol_1.xX * sy;
-    GLI_g_stYVect.xY = TempMatrix.stTransformMatrix.stCol_1.xY * sy;
-    GLI_g_stYVect.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * sy;
+    MTH3D_M_vMulVectorScalar(&GLI_g_stXVect, &TempMatrix.stTransformMatrix.stCol_0, sx);
+    MTH3D_M_vMulVectorScalar(&GLI_g_stYVect, &TempMatrix.stTransformMatrix.stCol_1, sy);
 }
 
 void J_DrawSpriteGenList(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pParticleList, unsigned int NbSprites)
@@ -1471,12 +1467,8 @@ void J_Draw3DSpriteGenList(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pParticle
     }
     VAC_Acquire(GLI_g_hVAContainer, M, pMat);
 
-    GLI_g_stXVect.xX = stMat.stTransformMatrix.stCol_0.xX * sx;
-    GLI_g_stXVect.xY = stMat.stTransformMatrix.stCol_0.xY * sx;
-    GLI_g_stXVect.xZ = stMat.stTransformMatrix.stCol_0.xZ * sx;
-    GLI_g_stYVect.xX = stMat.stTransformMatrix.stCol_1.xX * sy;
-    GLI_g_stYVect.xY = stMat.stTransformMatrix.stCol_1.xY * sy;
-    GLI_g_stYVect.xZ = stMat.stTransformMatrix.stCol_1.xZ * sy;
+    MTH3D_M_vMulVectorScalar(&GLI_g_stXVect, &stMat.stTransformMatrix.stCol_0, sx);
+    MTH3D_M_vMulVectorScalar(&GLI_g_stYVect, &stMat.stTransformMatrix.stCol_1, sy);
 
     NbSprites = (NbSprites < VAC_g_NbSpritesLefts) ? NbSprites : VAC_g_NbSpritesLefts;
     if (NbSprites == 0)
@@ -1799,12 +1791,8 @@ void J_DrawSpriteGenListAnimated(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pPa
     dv = -dv;
 
     MAT_fn_vInvert(&TempMatrix, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);
-    GLI_g_stXVect.xX = TempMatrix.stTransformMatrix.stCol_0.xX * sx;
-    GLI_g_stXVect.xY = TempMatrix.stTransformMatrix.stCol_0.xY * sx;
-    GLI_g_stXVect.xZ = TempMatrix.stTransformMatrix.stCol_0.xZ * sx;
-    GLI_g_stYVect.xX = TempMatrix.stTransformMatrix.stCol_1.xX * sy;
-    GLI_g_stYVect.xY = TempMatrix.stTransformMatrix.stCol_1.xY * sy;
-    GLI_g_stYVect.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * sy;
+    MTH3D_M_vMulVectorScalar(&GLI_g_stXVect, &TempMatrix.stTransformMatrix.stCol_0, sx);
+    MTH3D_M_vMulVectorScalar(&GLI_g_stYVect, &TempMatrix.stTransformMatrix.stCol_1, sy);
 
     SumX = GLI_g_stXVect.xX + GLI_g_stYVect.xX;
     SumY = GLI_g_stXVect.xY + GLI_g_stYVect.xY;

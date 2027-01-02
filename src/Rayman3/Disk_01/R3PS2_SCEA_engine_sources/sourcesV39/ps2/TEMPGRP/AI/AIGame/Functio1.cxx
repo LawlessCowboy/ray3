@@ -511,12 +511,8 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
     GMT_tdstCollideMaterial_* hColMatHit = NULL;
     SECT_tdstBorder_** hInterList;
     HIE_tdstSuperObject_* hCurrentPerso;
-    g_stCollideResultPoint.xX = 0.0f;
-    g_stCollideResultPoint.xY = 0.0f;
-    g_stCollideResultPoint.xZ = 0.0f;
-    g_stCollideResultVector.xX = 0.0f;
-    g_stCollideResultVector.xY = 0.0f;
-    g_stCollideResultVector.xZ = 0.0f;
+    MTH3D_M_vNullVector(&g_stCollideResultPoint);
+    MTH3D_M_vNullVector(&g_stCollideResultVector);
     g_hSuperObjectHit = NULL;
     g_hColMatHit = NULL;
     hSuperObjectHit = NULL;
@@ -611,21 +607,15 @@ tdstNodeInterpret_* fn_p_stCode4VitessePadAnalogique(HIE_tdstSuperObject_* p_Sup
     } else {
         lC = p_stValue->uParam.lValue;
     }
-    stSpeedVector.xX = 0.0f;
-    stSpeedVector.xY = 0.0f;
-    stSpeedVector.xZ = 0.0f;
+    MTH3D_M_vNullVector(&stSpeedVector);
     stSpeedVector.xX = (float)lC * (xB / 100.0f);
     stSpeedVector.xZ = (float)lC * (xA / 100.0f);
     xNorm = MTH_xSqrt(MTH_xSqr3(stSpeedVector.xX, stSpeedVector.xY, stSpeedVector.xZ));
     if (xNorm != 0.0f) {
         xNorm = 1.0f / xNorm;
-        stSpeedVector.xX = xNorm * stSpeedVector.xX;
-        stSpeedVector.xY = xNorm * stSpeedVector.xY;
-        stSpeedVector.xZ = xNorm * stSpeedVector.xZ;
+        MTH3D_M_vMulScalarVector(&stSpeedVector, xNorm, &stSpeedVector);
     }
-    stSpeedVector.xX = (float)lC * stSpeedVector.xX;
-    stSpeedVector.xY = (float)lC * stSpeedVector.xY;
-    stSpeedVector.xZ = (float)lC * stSpeedVector.xZ;
+    MTH3D_M_vMulScalarVector(&stSpeedVector, (float)lC, &stSpeedVector);
     ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = aSpeed[0];
     ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = aSpeed[1];
     ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = aSpeed[2];
@@ -682,9 +672,7 @@ tdstNodeInterpret_* fn_p_stCode4LitCentreZDx(HIE_tdstSuperObject_* p_SuperObjPer
             p_stValue->eType = E_vt_Vector;
             break;
         default:
-            stVectorMin.xX = 0.0f;
-            stVectorMin.xY = 0.0f;
-            stVectorMin.xZ = 0.0f;
+            MTH3D_M_vNullVector(&stVectorMin);
             ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = vectorBits[0];
             ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = vectorBits[1];
             ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = vectorBits[2];
@@ -692,9 +680,7 @@ tdstNodeInterpret_* fn_p_stCode4LitCentreZDx(HIE_tdstSuperObject_* p_SuperObjPer
             break;
         }
     } else {
-        stVectorMin.xX = 0.0f;
-        stVectorMin.xY = 0.0f;
-        stVectorMin.xZ = 0.0f;
+        MTH3D_M_vNullVector(&stVectorMin);
         ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = vectorBits[0];
         ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = vectorBits[1];
         ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = vectorBits[2];
@@ -737,9 +723,7 @@ tdstNodeInterpret_* fn_p_stCode4LitDimensionZDx(HIE_tdstSuperObject_* p_SuperObj
         switch (*hGeoObj->d_xListOfElementsTypes) {
         case 7:
             COL_fn_vGetInfoFromGeometricSphere(&stVectorMin, &xRadius, hGeoObj);
-            stVectorMin.xX = xRadius;
-            stVectorMin.xY = xRadius;
-            stVectorMin.xZ = xRadius;
+            MTH3D_M_vSetVectorElements(&stVectorMin, xRadius, xRadius, xRadius);
             break;
         case 8:
             COL_vGetMinMaxPointOfIndexedAlignedBox(hGeoObj, 0, 0, &xMinPoint, &xMaxPoint);
@@ -748,15 +732,11 @@ tdstNodeInterpret_* fn_p_stCode4LitDimensionZDx(HIE_tdstSuperObject_* p_SuperObj
             MTH3D_M_vAbsSubVector(&stVectorMin, &stVectorMin, &stVectorMax);
             break;
         default:
-            stVectorMin.xX = 0.0f;
-            stVectorMin.xY = 0.0f;
-            stVectorMin.xZ = 0.0f;
+            MTH3D_M_vNullVector(&stVectorMin);
             break;
         }
     } else {
-        stVectorMin.xX = 0.0f;
-        stVectorMin.xY = 0.0f;
-        stVectorMin.xZ = 0.0f;
+        MTH3D_M_vNullVector(&stVectorMin);
     }
     ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = vectorBits[0];
     ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = vectorBits[1];
@@ -801,9 +781,7 @@ tdstNodeInterpret_* fn_p_stCode4LitAxeZDx(HIE_tdstSuperObject_* p_SuperObjPerso,
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
         return p_stTree;
     }
-    stAxisVector.xX = 0.0f;
-    stAxisVector.xY = 0.0f;
-    stAxisVector.xZ = 0.0f;
+    MTH3D_M_vNullVector(&stAxisVector);
     if (hGeoObj != NULL) {
         switch (*hGeoObj->d_xListOfElementsTypes) {
         case 8:
@@ -821,15 +799,11 @@ tdstNodeInterpret_* fn_p_stCode4LitAxeZDx(HIE_tdstSuperObject_* p_SuperObjPerso,
             if (fMaxZ > fMaxX && fMaxZ > fMaxY) stAxisVector.xZ = 1.0f;
             break;
         default:
-            stVectorMin.xX = 0.0f;
-            stVectorMin.xY = 0.0f;
-            stVectorMin.xZ = 0.0f;
+            MTH3D_M_vNullVector(&stVectorMin);
             break;
         }
     } else {
-        stVectorMin.xX = 0.0f;
-        stVectorMin.xY = 0.0f;
-        stVectorMin.xZ = 0.0f;
+        MTH3D_M_vNullVector(&stVectorMin);
     }
     if (lLocalGlobal == 1) MAT_fn_vRotateVector(&stAxisVector, p_SuperObjPerso->hGlobalMatrix, &stAxisVector);
     ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = ((unsigned int*)&stAxisVector)[0];
@@ -865,16 +839,10 @@ tdstNodeInterpret_* fn_p_stCode4VecteurPointAxe(HIE_tdstSuperObject_* p_SuperObj
     switch (eFuncId) {
     case eFunc_VecteurPointSegment: {
         MTH3D_tdstVector_ stPVector = *param0;
-        stdVector.xX = p_stMVector->xX - p_stOVector->xX;
-        stdVector.xY = p_stMVector->xY - p_stOVector->xY;
-        stdVector.xZ = p_stMVector->xZ - p_stOVector->xZ;
-        param0->xX = param0->xX - p_stOVector->xX;
-        param0->xY = param0->xY - p_stOVector->xY;
-        param0->xZ = param0->xZ - p_stOVector->xZ;
+        MTH3D_M_vSubVector(&stdVector, p_stMVector, p_stOVector);
+        MTH3D_M_vSubVector(param0, param0, p_stOVector);
         if (MTH_xAbs(param0->xX) < 0.0001f && MTH_xAbs(param0->xY) < 0.0001f && MTH_xAbs(param0->xZ) < 0.0001f) {
-            stResult.xX = -stdVector.xX;
-            stResult.xY = -stdVector.xY;
-            stResult.xZ = -stdVector.xZ;
+            MTH3D_M_vNegVector(&stResult, &stdVector);
             break;
         }
         xNorm = MTH_xSqrt(MTH_xSqr3(param0->xX, param0->xY, param0->xZ));
@@ -882,9 +850,7 @@ tdstNodeInterpret_* fn_p_stCode4VecteurPointAxe(HIE_tdstSuperObject_* p_SuperObj
             float xInv = MTH_xSqrt(MTH_xSqr3(param0->xX, param0->xY, param0->xZ));
             if (xInv != 0.0f) {
                 xInv = 1.0f / xInv;
-                param0->xX = xInv * param0->xX;
-                param0->xY = xInv * param0->xY;
-                param0->xZ = xInv * param0->xZ;
+                MTH3D_M_vMulScalarVector(param0, xInv, param0);
             }
         }
         {
@@ -898,34 +864,24 @@ tdstNodeInterpret_* fn_p_stCode4VecteurPointAxe(HIE_tdstSuperObject_* p_SuperObj
             MTH3D_tdstVector_ stHVector;
             MTH3D_M_vMulScalar(&stHVector, param0, xDot);
             if (xDot > xNorm) {
-                stResult.xX = stPVector.xX - p_stMVector->xX;
-                stResult.xY = stPVector.xY - p_stMVector->xY;
-                stResult.xZ = stPVector.xZ - p_stMVector->xZ;
+                MTH3D_M_vSubVector(&stResult, &stPVector, p_stMVector);
             } else {
-                stResult.xX = stHVector.xX - stdVector.xX;
-                stResult.xY = stHVector.xY - stdVector.xY;
-                stResult.xZ = stHVector.xZ - stdVector.xZ;
+                MTH3D_M_vSubVector(&stResult, &stHVector, &stdVector);
             }
         }
         break;
     }
     case eFunc_VecteurPointAxe:
-        stdVector.xX = p_stMVector->xX - p_stOVector->xX;
-        stdVector.xY = p_stMVector->xY - p_stOVector->xY;
-        stdVector.xZ = p_stMVector->xZ - p_stOVector->xZ;
+        MTH3D_M_vSubVector(&stdVector, p_stMVector, p_stOVector);
         if (MTH_xAbs(param0->xX) < 0.0001f && MTH_xAbs(param0->xY) < 0.0001f && MTH_xAbs(param0->xZ) < 0.0001f) {
-            stResult.xX = 0.0f;
-            stResult.xY = 0.0f;
-            stResult.xZ = 0.0f;
+            MTH3D_M_vNullVector(&stResult);
             break;
         }
         {
             float xInv = MTH_xSqrt(MTH_xSqr3(param0->xX, param0->xY, param0->xZ));
             if (xInv != 0.0f) {
                 xInv = 1.0f / xInv;
-                param0->xX = xInv * param0->xX;
-                param0->xY = xInv * param0->xY;
-                param0->xZ = xInv * param0->xZ;
+                MTH3D_M_vMulScalarVector(param0, xInv, param0);
             }
         }
         {
@@ -1064,9 +1020,7 @@ tdstNodeInterpret_* fn_p_stGetNormalCollideVector(HIE_tdstSuperObject_* p_SuperO
     tdeFuncId_ eFuncId;
     eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
-    stNormalVector.xX = 0.0f;
-    stNormalVector.xY = 0.0f;
-    stNormalVector.xZ = 0.0f;
+    MTH3D_M_vNullVector(&stNormalVector);
     p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
     switch (eFuncId) {
     case eFunc_GetNormalCollideVector2:
@@ -1209,15 +1163,11 @@ tdstNodeInterpret_* fn_p_stCollideCommunicationFunc(HIE_tdstSuperObject_* p_Supe
                 x = p->xX;
                 y = p->xY;
                 z = p->xZ;
-                v.xX = x;
-                v.xY = y;
-                v.xZ = z;
+                MTH3D_M_vSetVectorElements(&v, x, y, z);
                 p_stValue->uParam.stVectorValue = v;
             }
         else {
-            p_stValue->uParam.stVectorValue.xX = 0.0f;
-            p_stValue->uParam.stVectorValue.xY = 0.0f;
-            p_stValue->uParam.stVectorValue.xZ = 0.0f;
+            MTH3D_M_vNullVector(&p_stValue->uParam.stVectorValue);
         }
         p_stValue->eType = E_vt_Vector;
         break;
@@ -1236,9 +1186,7 @@ tdstNodeInterpret_* fn_p_stGetPersoSighting(HIE_tdstSuperObject_* p_SuperObjPers
     HIE_tdstSuperObject_* hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator((p_stTree - 1)->uDummy.uId.eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     MAT_fn_vGetRotationVectorBaseJ(hNewSuperObjPerso->hGlobalMatrix, &p_stValue->uParam.stVectorValue);
-    p_stValue->uParam.stVectorValue.xX = -p_stValue->uParam.stVectorValue.xX;
-    p_stValue->uParam.stVectorValue.xY = -p_stValue->uParam.stVectorValue.xY;
-    p_stValue->uParam.stVectorValue.xZ = -p_stValue->uParam.stVectorValue.xZ;
+    MTH3D_M_vNegVector(&p_stValue->uParam.stVectorValue, &p_stValue->uParam.stVectorValue);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
@@ -1627,9 +1575,7 @@ tdstNodeInterpret_* fn_p_stGetCollidePoint(HIE_tdstSuperObject_* p_SuperObjPerso
         if (GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(p_stObstacle->hCollidedMaterial, 2)) {
             p_stValue->uParam = *(tduGetSetParam_*)&p_stObstacle->m_stContact;
         } else {
-            p_stValue->uParam.stVectorValue.xX = 0.0f;
-            p_stValue->uParam.stVectorValue.xY = 0.0f;
-            p_stValue->uParam.stVectorValue.xZ = 0.0f;
+            MTH3D_M_vNullVector(&p_stValue->uParam.stVectorValue);
         }
         return p_stTree;
     case eFunc_GetCollidePoint:
@@ -1674,9 +1620,7 @@ tdstNodeInterpret_* fn_p_stGetCollidePoint(HIE_tdstSuperObject_* p_SuperObjPerso
     case eFunc_GetCollideMaterialDirection:
         {
         MTH3D_tdstVector_ stNullVector;
-        stNullVector.xX = 0.0f;
-        stNullVector.xY = 0.0f;
-        stNullVector.xZ = 0.0f;
+        MTH3D_M_vNullVector(&stNullVector);
         if (fn_bIsTransitionInProgress()) {
             MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, &stNullVector);
             p_stValue->eType = E_vt_Vector;
@@ -1793,15 +1737,11 @@ tdstNodeInterpret_* fn_p_stGetCollision(HIE_tdstSuperObject_* p_SuperObjPerso, t
     }
     switch (eFuncId) {
     case eFunc_GetCollisionPoint:
-        *(int*)&p_stValue->uParam.stVectorValue.xX = *(int*)&g_stCollideResultPoint.xX;
-        *(int*)&p_stValue->uParam.stVectorValue.xY = *(int*)&g_stCollideResultPoint.xY;
-        *(int*)&p_stValue->uParam.stVectorValue.xZ = *(int*)&g_stCollideResultPoint.xZ;
+        MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &g_stCollideResultPoint);
         p_stValue->eType = E_vt_Vector;
         break;
     case eFunc_GetCollisionVector:
-        *(int*)&p_stValue->uParam.stVectorValue.xX = *(int*)&g_stCollideResultVector.xX;
-        *(int*)&p_stValue->uParam.stVectorValue.xY = *(int*)&g_stCollideResultVector.xY;
-        *(int*)&p_stValue->uParam.stVectorValue.xZ = *(int*)&g_stCollideResultVector.xZ;
+        MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &g_stCollideResultVector);
         p_stValue->eType = E_vt_Vector;
         break;
     case eFunc_GetCollisionPerso:
@@ -1861,9 +1801,7 @@ tdstNodeInterpret_* fn_p_stGetCollisionWithCollideMaterial(HIE_tdstSuperObject_*
         }
     }
     g_ulOverRideRayTraceSpoMask = 0x40;
-    *(int*)&p_stValue->uParam.stVectorValue.xX = *(int*)&g_stCollideResultPoint.xX;
-    *(int*)&p_stValue->uParam.stVectorValue.xY = *(int*)&g_stCollideResultPoint.xY;
-    *(int*)&p_stValue->uParam.stVectorValue.xZ = *(int*)&g_stCollideResultPoint.xZ;
+    MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &g_stCollideResultPoint);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
@@ -1882,9 +1820,7 @@ tdstNodeInterpret_* fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject_* p_SuperOb
     int* pSaveY;
     int* pSaveZ;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    *(int*)&g_stCollideParameterPoint.xX = *(int*)&stParam.uParam.stVectorValue.xX;
-    *(int*)&g_stCollideParameterPoint.xY = *(int*)&stParam.uParam.stVectorValue.xY;
-    *(int*)&g_stCollideParameterPoint.xZ = *(int*)&stParam.uParam.stVectorValue.xZ;
+    MTH3D_M_vCopyVector(&g_stCollideParameterPoint, &stParam.uParam.stVectorValue);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     pVecY = (int*)&g_stCollideParameterVector.xY;
     pVecZ = (int*)&g_stCollideParameterVector.xZ;
@@ -1937,9 +1873,7 @@ tdstNodeInterpret_* fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject_* p_SuperOb
         ucVarId = *(unsigned char*)p_stTree;
         p_stTree = p_stTree + 1;
         p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-        *(int*)&stParam.uParam.stVectorValue.xX = *(int*)&g_stCollideResultPoint.xX;
-        *(int*)&stParam.uParam.stVectorValue.xY = *(int*)&g_stCollideResultPoint.xY;
-        *(int*)&stParam.uParam.stVectorValue.xZ = *(int*)&g_stCollideResultPoint.xZ;
+        MTH3D_M_vCopyVector(&stParam.uParam.stVectorValue, &g_stCollideResultPoint);
         stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
     }
@@ -1953,9 +1887,7 @@ tdstNodeInterpret_* fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject_* p_SuperOb
         ucVarId = *(unsigned char*)p_stTree;
         p_stTree = p_stTree + 1;
         p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-        *(int*)&stParam.uParam.stVectorValue.xX = *(int*)&g_stCollideResultVector.xX;
-        *(int*)&stParam.uParam.stVectorValue.xY = *(int*)&g_stCollideResultVector.xY;
-        *(int*)&stParam.uParam.stVectorValue.xZ = *(int*)&g_stCollideResultVector.xZ;
+        MTH3D_M_vCopyVector(&stParam.uParam.stVectorValue, &g_stCollideResultVector);
         stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
     }
@@ -2239,9 +2171,7 @@ tdstNodeInterpret_* fn_p_GetMechanicParameter(HIE_tdstSuperObject_* p_SuperObjPe
         p_stValue->eType = E_vt_Float;
         return p_stTree;
     case eFunc_GetSpeedAnim:
-        *(int*)&p_stValue->uParam.stVectorValue.xX = *(int*)&pstDynamic->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xX;
-        *(int*)&p_stValue->uParam.stVectorValue.xY = *(int*)&pstDynamic->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xY;
-        *(int*)&p_stValue->uParam.stVectorValue.xZ = *(int*)&pstDynamic->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xZ;
+        MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &pstDynamic->m_tdstDynamicsBaseBlock.m_stSpeedAnim);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
     default:

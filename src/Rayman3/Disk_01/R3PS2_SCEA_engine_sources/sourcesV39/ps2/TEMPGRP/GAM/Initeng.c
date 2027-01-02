@@ -515,9 +515,7 @@ void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tds
     short xNbFaceCollided;
     int iX;
 
-    p_stVector->xX = 0.0f;
-    p_stVector->xY = 0.0f;
-    p_stVector->xZ = 0.0f;
+    MTH3D_M_vNullVector(p_stVector);
 
     h_Dynam = p_stSuperObj->hLinkedObject.p_stCharacter->h_Dynam;
     if (h_Dynam == NULL)

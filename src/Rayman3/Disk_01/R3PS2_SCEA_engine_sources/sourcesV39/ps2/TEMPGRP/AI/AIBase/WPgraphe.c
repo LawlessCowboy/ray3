@@ -14,6 +14,7 @@
 #include "r3/WP.h"
 #include "r3/WPArc.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -435,9 +436,7 @@ float WPG_xGetCloserWPDistInGraph(WP_tdstGraph_* _hGraph, MTH3D_tdstVector_* _p_
     lNbWp = _hGraph->m_hListOfNode.lNumberOfElementsDyn;
     hNode = _hGraph->m_hListOfNode.hFirstElementDyn;
     WP_fnv_WayPoint_ComputeLocation(hNode->m_hWayPoint, &stWpPos);
-    stWpPos.xX = stWpPos.xX - _p_stPos->xX;
-    stWpPos.xY = stWpPos.xY - _p_stPos->xY;
-    stWpPos.xZ = stWpPos.xZ - _p_stPos->xZ;
+    MTH3D_M_vSubVector(&stWpPos, &stWpPos, _p_stPos);
     {
         float xZ = stWpPos.xZ;
         float xX = stWpPos.xX;
@@ -451,9 +450,7 @@ float WPG_xGetCloserWPDistInGraph(WP_tdstGraph_* _hGraph, MTH3D_tdstVector_* _p_
     {
         for (i = 0, hNode = _hGraph->m_hListOfNode.hFirstElementDyn; i < (int)lIndex; i++, hNode = hNode->hNextBrotherDyn) ;
         WP_fnv_WayPoint_ComputeLocation(hNode->m_hWayPoint, &stWpPos);
-        stWpPos.xX = stWpPos.xX - _p_stPos->xX;
-        stWpPos.xY = stWpPos.xY - _p_stPos->xY;
-        stWpPos.xZ = stWpPos.xZ - _p_stPos->xZ;
+        MTH3D_M_vSubVector(&stWpPos, &stWpPos, _p_stPos);
         {
             float xZ = stWpPos.xZ;
             float xX = stWpPos.xX;

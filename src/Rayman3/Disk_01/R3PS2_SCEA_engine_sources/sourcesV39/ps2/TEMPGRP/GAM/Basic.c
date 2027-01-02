@@ -12,6 +12,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -391,14 +392,10 @@ static inline void GAM_fn_vPlaceCameraAfterTeleport(HIE_tdstSuperObject_* _hCame
 
     CAM_fn_vUpdateTargetPosition(_hCamera->hLinkedObject.p_stCharacter->h_Cineinfo);
     fn_vInitAveragePositionDatasIfNecessary(_hCamera->hLinkedObject.p_stCharacter->h_Cineinfo);
-    stCameraPos.xX = 0.0f;
-    stCameraPos.xY = 2.0f;
-    stCameraPos.xZ = 2.0f;
+    MTH3D_M_vSetVectorElements(&stCameraPos, 0.0f, 2.0f, 2.0f);
     MAT_M_vApplyOnVertex(&stCameraPos, hGlobalMatrix, &stCameraPos);
     CAM_fn_vForceCameraPos(_hCamera, &stCameraPos);
-    stZAxis.xX = 0.0f;
-    stZAxis.xY = 0.0f;
-    stZAxis.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stZAxis, 0.0f, 0.0f, 1.0f);
     CAM_fn_vForceCameraTgt(_hCamera, (MTH3D_tdstVector_*)&hGlobalMatrix->stTransformMatrix.stCol_3, &stZAxis);
     CAM_fn_vForceBestPosition(_hCamera);
 }

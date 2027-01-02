@@ -1075,9 +1075,7 @@ tdstNodeInterpret_* fn_p_stDynamProcedure(HIE_tdstSuperObject_* p_SuperObjPerso,
                 for (ulIndex = 0; ulIndex < 8; ulIndex++)
                 {
                     hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = 0.03f;
-                    hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f;
-                    hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f;
-                    hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
+                    MTH3D_M_vNullVector(&hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex]);
                     MTH3D_M_vCopyVectorIdx(&hCineinfo->AveragePosition.a_CheckedPos[ulIndex], p_stPos);
                 }
             }
@@ -2517,9 +2515,7 @@ tdstNodeInterpret_* fn_p_st_SinusEffect_SetAmplitude(HIE_tdstSuperObject_* p_Sup
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     *(&stAmp) = *(&stParam.uDummy.uParam.stVectorValue);
-    (&stAmp)->xX = 0.1f * (&stAmp)->xX;
-    (&stAmp)->xY = 0.1f * (&stAmp)->xY;
-    (&stAmp)->xZ = 0.1f * (&stAmp)->xZ;
+    MTH3D_M_vMulScalarVector((&stAmp), 0.1f, (&stAmp));
 
     GLI_fn_SinusEffect_vSetAmplitude(&stAmp);
 
@@ -3120,9 +3116,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
             stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        stCameraPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
-        stCameraPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
-        stCameraPosition.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        MTH3D_M_vCopyVectorFloats(&stCameraPosition, &stParam.uDummy.uParam.stVectorValue);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xSize = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);

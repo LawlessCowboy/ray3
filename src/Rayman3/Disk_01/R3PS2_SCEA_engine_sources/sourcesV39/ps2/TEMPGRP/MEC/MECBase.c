@@ -8,6 +8,7 @@
 #include "r3/HIE.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
@@ -141,8 +142,6 @@ extern DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_* h_Dynam);
 extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecJ);
 float acosf(float x);
 
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
-#define MTH3D_M_vSetVectorElements(_d, _x, _y, _z) { (_d)->xX = (_x); (_d)->xY = (_y); (_d)->xZ = (_z); }
 
 #define MTH_SQRT_TO(_result, _value) \
     asm { sqrt.s _result, _value }
@@ -275,7 +274,6 @@ extern void MAT_fn_vRotateAroundAxis(MAT_tdstTransformation_* _hTransform, MTH3D
 extern float cosf(float _xValue);
 extern float sinf(float _xValue);
 
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
 /* An inline copy, so the address of each member stays in a register. */
 inline void MEC_vCopyCol3ToVector(MTH3D_tdstVector_* _p_stDst, MTH4D_tdstVector_* _p_stSrc)
@@ -395,16 +393,12 @@ extern void MEC_fn_vInertia(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTran
 
 #define POS_fn_vCopyMatrix(_d, _s) (*(_d) = *(_s))
 #define POS_fn_p_stGetTranslationVector(_h) ((MTH3D_tdstVector_*)&(_h)->stTransformMatrix.stCol_3)
-#define MTH3D_M_vNullVector(_v) { (_v)->xX = 0.0f; (_v)->xY = 0.0f; (_v)->xZ = 0.0f; }
-#define MTH3D_M_vMulScalarVector(_d, _s, _v) { (_d)->xX = (_s) * (_v)->xX; (_d)->xY = (_s) * (_v)->xY; (_d)->xZ = (_s) * (_v)->xZ; }
 #define MTH3D_M_vDivScalarVector(_d, _v, _s) { (_d)->xX = (_v)->xX / (_s); (_d)->xY = (_v)->xY / (_s); (_d)->xZ = (_v)->xZ / (_s); }
-#define MTH3D_M_vSubVector(_d, _a, _b) { (_d)->xX = (_a)->xX - (_b)->xX; (_d)->xY = (_a)->xY - (_b)->xY; (_d)->xZ = (_a)->xZ - (_b)->xZ; }
 #define MTH3D_M_bIsNullVector(_v) ((_v)->xX == 0.0f && (_v)->xY == 0.0f && (_v)->xZ == 0.0f)
 #define MTH_M_bEqualWithEpsilon(_a, _b, _e) (MTH_M_xAbs((_a) - (_b)) < (_e))
 
 #define MTH_M_MoveSetNull(_m) { MTH3D_M_vNullVector(&(_m)->m_stLinear); (_m)->m_stAngular.m_xAngle = 0.0f; MTH3D_M_vNullVector(&(_m)->m_stAngular.m_stAxis); }
 #define MTH_M_MoveSetAngularToNull(_m) { (_m)->m_stAngular.m_xAngle = 0.0f; MTH3D_M_vNullVector(&(_m)->m_stAngular.m_stAxis); }
-#define MTH3D_M_vCopyVectorIdx(_d, _s) { ((int*)(_d))[0] = ((int*)(_s))[0]; ((int*)(_d))[1] = ((int*)(_s))[1]; ((int*)(_d))[2] = ((int*)(_s))[2]; }
 #define MTH_M_MoveSetAngularPosition(_m, _a, _v) { (_m)->m_stAngular.m_xAngle = (_a); MTH3D_M_vCopyVectorIdx(&(_m)->m_stAngular.m_stAxis, (_v)); }
 /* The speed and the position reach the report through two spellings: the
  * speed's components are read by index from the source vector, the position's
@@ -1075,15 +1069,9 @@ void MEC_vImposeRotationVector(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p
     unsigned int ulFlags;
     if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))
     {
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_0.xX = p_stX->xX;
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_0.xY = p_stX->xY;
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_0.xZ = p_stX->xZ;
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_1.xX = p_stY->xX;
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_1.xY = p_stY->xY;
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_1.xZ = p_stY->xZ;
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_2.xX = p_stZ->xX;
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_2.xY = p_stZ->xY;
-        p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_2.xZ = p_stZ->xZ;
+        MTH3D_M_vCopyVectorFloats(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_0, p_stX);
+        MTH3D_M_vCopyVectorFloats(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_1, p_stY);
+        MTH3D_M_vCopyVectorFloats(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_2, p_stZ);
         ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags | 0x20000000;
         p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
         p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
@@ -1262,9 +1250,7 @@ void MEC_vTurnAbsolute(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVecto
         stMatrix.stCol_1 = *p_stVector;
     }
 
-    stMatrix.stCol_1.xX = -stMatrix.stCol_1.xX;
-    stMatrix.stCol_1.xY = -stMatrix.stCol_1.xY;
-    stMatrix.stCol_1.xZ = -stMatrix.stCol_1.xZ;
+    MTH3D_M_vNegVector(&stMatrix.stCol_1, &stMatrix.stCol_1);
 
     MEC_M_vCrossWithoutBuffer(&stMatrix.stCol_0, &stMatrix.stCol_1, &stMatrix.stCol_2);
     if (&stMatrix.stCol_1 == &stMatrix.stCol_2)

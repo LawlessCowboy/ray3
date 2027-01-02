@@ -3092,17 +3092,11 @@ tdstNodeInterpret_* fn_p_stCode4InternalLights(HIE_tdstSuperObject_* p_SuperObjP
         break;
     case eProc_SetInternalLightParams:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        hSuperObj->stIL_AmbientColor.xX = stParam.uParam.stVectorValue.xX;
-        hSuperObj->stIL_AmbientColor.xY = stParam.uParam.stVectorValue.xY;
-        hSuperObj->stIL_AmbientColor.xZ = stParam.uParam.stVectorValue.xZ;
+        MTH3D_M_vCopyVectorFloats(&hSuperObj->stIL_AmbientColor, &stParam.uParam.stVectorValue);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        hSuperObj->stIL_ParallelDirection.xX = stParam.uParam.stVectorValue.xX;
-        hSuperObj->stIL_ParallelDirection.xY = stParam.uParam.stVectorValue.xY;
-        hSuperObj->stIL_ParallelDirection.xZ = stParam.uParam.stVectorValue.xZ;
+        MTH3D_M_vCopyVectorFloats(&hSuperObj->stIL_ParallelDirection, &stParam.uParam.stVectorValue);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        hSuperObj->stIL_ParallelColor.xX = stParam.uParam.stVectorValue.xX;
-        hSuperObj->stIL_ParallelColor.xY = stParam.uParam.stVectorValue.xY;
-        hSuperObj->stIL_ParallelColor.xZ = stParam.uParam.stVectorValue.xZ;
+        MTH3D_M_vCopyVectorFloats(&hSuperObj->stIL_ParallelColor, &stParam.uParam.stVectorValue);
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, 0);

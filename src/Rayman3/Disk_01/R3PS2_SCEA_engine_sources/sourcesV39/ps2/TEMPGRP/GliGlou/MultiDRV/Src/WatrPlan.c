@@ -257,9 +257,7 @@ void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq)
 
 void GLI_fn_SinusEffect_vSetAmplitude(GLI_tdstSinEffectAmp_* _p_stAmpVector)
 {
-    stSinEffectAmp.l.xX = _p_stAmpVector->l.xX;
-    stSinEffectAmp.l.xY = _p_stAmpVector->l.xY;
-    stSinEffectAmp.l.xZ = _p_stAmpVector->l.xZ;
+    MTH3D_M_vCopyVectorFloats(&stSinEffectAmp.l, &_p_stAmpVector->l);
 }
 
 void GLI_vUpdateEffectData(unsigned int _ulDeltaT)

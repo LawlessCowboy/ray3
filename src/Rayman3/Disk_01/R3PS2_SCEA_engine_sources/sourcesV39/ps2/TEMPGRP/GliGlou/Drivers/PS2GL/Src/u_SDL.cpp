@@ -2778,21 +2778,13 @@ void GLI_vDisplayAllTransparentSpriteGens(void)
     {
         p = &GLI_g_TransparentSpriteGens[i];
         pDst = (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix;
-        pDst->stTransformMatrix.stCol_0.xX = p->Matrix.stCol_0.xX;
-        pDst->stTransformMatrix.stCol_0.xY = p->Matrix.stCol_0.xY;
-        pDst->stTransformMatrix.stCol_0.xZ = p->Matrix.stCol_0.xZ;
+        MTH3D_M_vCopyVectorFloats(&pDst->stTransformMatrix.stCol_0, &p->Matrix.stCol_0);
         pDst->stTransformMatrix.stCol_0.xW = p->Matrix.stCol_0.xW;
-        pDst->stTransformMatrix.stCol_1.xX = p->Matrix.stCol_1.xX;
-        pDst->stTransformMatrix.stCol_1.xY = p->Matrix.stCol_1.xY;
-        pDst->stTransformMatrix.stCol_1.xZ = p->Matrix.stCol_1.xZ;
+        MTH3D_M_vCopyVectorFloats(&pDst->stTransformMatrix.stCol_1, &p->Matrix.stCol_1);
         pDst->stTransformMatrix.stCol_1.xW = p->Matrix.stCol_1.xW;
-        pDst->stTransformMatrix.stCol_2.xX = p->Matrix.stCol_2.xX;
-        pDst->stTransformMatrix.stCol_2.xY = p->Matrix.stCol_2.xY;
-        pDst->stTransformMatrix.stCol_2.xZ = p->Matrix.stCol_2.xZ;
+        MTH3D_M_vCopyVectorFloats(&pDst->stTransformMatrix.stCol_2, &p->Matrix.stCol_2);
         pDst->stTransformMatrix.stCol_2.xW = p->Matrix.stCol_2.xW;
-        pDst->stTransformMatrix.stCol_3.xX = p->Matrix.stCol_3.xX;
-        pDst->stTransformMatrix.stCol_3.xY = p->Matrix.stCol_3.xY;
-        pDst->stTransformMatrix.stCol_3.xZ = p->Matrix.stCol_3.xZ;
+        MTH3D_M_vCopyVectorFloats(&pDst->stTransformMatrix.stCol_3, &p->Matrix.stCol_3);
         pDst->stTransformMatrix.stCol_3.xW = p->Matrix.stCol_3.xW;
         PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadMatrixf((float*)p->CurrentMatrix);

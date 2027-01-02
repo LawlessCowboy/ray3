@@ -9,6 +9,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 extern void* memcpy(void*, const void*, size_t);
 
@@ -220,23 +221,15 @@ void fn_vMicroAlloc(tdstEngineObject_* p_stObject)
 
     p_stObject->h_Micro = fn_h_MicroRealAlloc();
 
-    stJ.xX = -1.0f;
-    stJ.xY = 0.0f;
-    stJ.xZ = 0.0f;
-    stK.xX = 0.0f;
-    stK.xY = 0.0f;
-    stK.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stJ, -1.0f, 0.0f, 0.0f);
+    MTH3D_M_vSetVectorElements(&stK, 0.0f, 0.0f, 1.0f);
     if (p_stObject->h_Cineinfo)
     {
-        stI.xX = 0.0f;
-        stI.xY = -1.0f;
-        stI.xZ = 0.0f;
+        MTH3D_M_vSetVectorElements(&stI, 0.0f, -1.0f, 0.0f);
     }
     else
     {
-        stI.xX = 0.0f;
-        stI.xY = 1.0f;
-        stI.xZ = 0.0f;
+        MTH3D_M_vSetVectorElements(&stI, 0.0f, 1.0f, 0.0f);
     }
 
     MAT_fn_vSetRotationVectors(p_stObject->h_Micro->hMicroMatrix, &stI, &stJ, &stK);
@@ -429,15 +422,11 @@ int fn_bGetMicroVelocity(int s32_ObjectId, _stVector* pst_Vector)
                         {
                             param0 = &p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport->m_stAbsolutePrevSpeed.m_stLinear;
                             xInvDTInSecond = 1000.0f / (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
-                            st_Velocity.xX = param0->xX * xInvDTInSecond;
-                            st_Velocity.xY = param0->xY * xInvDTInSecond;
-                            st_Velocity.xZ = param0->xZ * xInvDTInSecond;
+                            MTH3D_M_vMulVectorScalar(&st_Velocity, param0, xInvDTInSecond);
                         }
                         else
                         {
-                            st_Velocity.xX = p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX;
-                            st_Velocity.xY = p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY;
-                            st_Velocity.xZ = p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
+                            MTH3D_M_vCopyVectorFloats(&st_Velocity, &p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed);
                         }
 
                         st_Clamped = fn_stClampVector(&st_Velocity);

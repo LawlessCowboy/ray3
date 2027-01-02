@@ -13,6 +13,7 @@
 #include "r3/WP.h"
 #include "r3/Flags.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -350,9 +351,7 @@ void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject_* _hSO)
                 return;
             }
             hMainMatrix = hMainActor->hGlobalMatrix;
-            stDiff.xX = _hSO->hGlobalMatrix->stTransformMatrix.stCol_3.xX - hMainMatrix->stTransformMatrix.stCol_3.xX;
-            stDiff.xY = _hSO->hGlobalMatrix->stTransformMatrix.stCol_3.xY - hMainMatrix->stTransformMatrix.stCol_3.xY;
-            stDiff.xZ = _hSO->hGlobalMatrix->stTransformMatrix.stCol_3.xZ - hMainMatrix->stTransformMatrix.stCol_3.xZ;
+            MTH3D_M_vSubVector(&stDiff, &_hSO->hGlobalMatrix->stTransformMatrix.stCol_3, &hMainMatrix->stTransformMatrix.stCol_3);
             if (GAM_xAbs(stDiff.xZ) + (GAM_xAbs(stDiff.xX) + GAM_xAbs(stDiff.xY))
                 < (float)(unsigned int)hStdGame->ucTooFarLimit)
             {

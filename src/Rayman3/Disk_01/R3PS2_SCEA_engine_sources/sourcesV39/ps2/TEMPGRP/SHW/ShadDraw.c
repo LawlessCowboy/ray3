@@ -7,6 +7,7 @@
 #include "r3/HIE.h"
 #include "r3/LST2.h"
 #include "r3/Flags.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -858,12 +859,8 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
         int i;
         int bFound = 0;
 
-        stGlobalNormalOfPickedFace.xX = 0.0f;
-        stGlobalNormalOfPickedFace.xY = 0.0f;
-        stGlobalNormalOfPickedFace.xZ = 0.0f;
-        stPickedPoint.xX = 0.0f;
-        stPickedPoint.xY = 0.0f;
-        stPickedPoint.xZ = 0.0f;
+        MTH3D_M_vNullVector(&stGlobalNormalOfPickedFace);
+        MTH3D_M_vNullVector(&stPickedPoint);
 
         hGlobalMatrixOfCharacter = _hHandleOfCharacter->hGlobalMatrix;
         ((unsigned int*)&stStartPicking)[0] = ((unsigned int*)&hGlobalMatrixOfCharacter->stTransformMatrix.stCol_3)[0];
@@ -877,9 +874,7 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
         xScaleY = SHW_xAbs(_hHandleOfCharacter->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY);
 
         stStartPicking.xZ = stStartPicking.xZ + 0.3f;
-        stVertexAB.xX = 0.0f;
-        stVertexAB.xY = 0.0f;
-        stVertexAB.xZ = -30.0f;
+        MTH3D_M_vSetVectorElements(&stVertexAB, 0.0f, 0.0f, -30.0f);
 
         g_ulSpoMask = 0;
 
@@ -1020,13 +1015,9 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
             stUV.xV = 0.0f;
             GEO_vSetUVOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 0, &stUV);
 
-            stDblPicked.xX = 2.0f * stPickedPoint.xX;
-            stDblPicked.xY = 2.0f * stPickedPoint.xY;
-            stDblPicked.xZ = 2.0f * stPickedPoint.xZ;
+            MTH3D_M_vMulScalarVector(&stDblPicked, 2.0f, &stPickedPoint);
 
-            stPointOfShadowRectangle.xX = stDblPicked.xX - stPointOfShadowRectangle.xX;
-            stPointOfShadowRectangle.xY = stDblPicked.xY - stPointOfShadowRectangle.xY;
-            stPointOfShadowRectangle.xZ = stDblPicked.xZ - stPointOfShadowRectangle.xZ;
+            MTH3D_M_vSubVector(&stPointOfShadowRectangle, &stDblPicked, &stPointOfShadowRectangle);
 
             GEO_vSetPointOfObject(hHandleOfGeometricShadowObject, &stPointOfShadowRectangle, 2);
             stUV.xU = 1.0f;
@@ -1043,9 +1034,7 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
             stUV.xV = 0.0f;
             GEO_vSetUVOfIndexedTriangles(hHandleOfGeometricShadowObject, 0, 1, &stUV);
 
-            stPointOfShadowRectangle.xX = stDblPicked.xX - stPointOfShadowRectangle.xX;
-            stPointOfShadowRectangle.xY = stDblPicked.xY - stPointOfShadowRectangle.xY;
-            stPointOfShadowRectangle.xZ = stDblPicked.xZ - stPointOfShadowRectangle.xZ;
+            MTH3D_M_vSubVector(&stPointOfShadowRectangle, &stDblPicked, &stPointOfShadowRectangle);
 
             GEO_vSetPointOfObject(hHandleOfGeometricShadowObject, &stPointOfShadowRectangle, 3);
             stUV.xU = 0.0f;

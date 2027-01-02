@@ -166,9 +166,7 @@ unsigned char INT_fn_bIntersectSemiAxeWithSphere(MTH3D_tdstVector_* p_stVertex1,
             {
                 *bBack = 0;
                 xInvR = 1.0f / xSphereRadius;
-        p_stHit->xX = p_stVertex1->xX + *p_xT * p_stVect12->xX;
-        p_stHit->xY = p_stVertex1->xY + *p_xT * p_stVect12->xY;
-        p_stHit->xZ = p_stVertex1->xZ + *p_xT * p_stVect12->xZ;
+        MTH3D_M_vAddScaledVector(p_stHit, p_stVertex1, *p_xT, p_stVect12);
         MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
         MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
         return 1;
@@ -178,9 +176,7 @@ unsigned char INT_fn_bIntersectSemiAxeWithSphere(MTH3D_tdstVector_* p_stVertex1,
             {
                 *bBack = 1;
                 xInvR = 1.0f / xSphereRadius;
-        p_stHit->xX = p_stVertex1->xX + *p_xT * p_stVect12->xX;
-        p_stHit->xY = p_stVertex1->xY + *p_xT * p_stVect12->xY;
-        p_stHit->xZ = p_stVertex1->xZ + *p_xT * p_stVect12->xZ;
+        MTH3D_M_vAddScaledVector(p_stHit, p_stVertex1, *p_xT, p_stVect12);
         MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
         MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
         return 1;
@@ -192,9 +188,7 @@ unsigned char INT_fn_bIntersectSemiAxeWithSphere(MTH3D_tdstVector_* p_stVertex1,
                 *bBack = 1;
                 xInvR = 1.0f / xSphereRadius;
                 *p_xT = xT1;
-        p_stHit->xX = p_stVertex1->xX + *p_xT * p_stVect12->xX;
-        p_stHit->xY = p_stVertex1->xY + *p_xT * p_stVect12->xY;
-        p_stHit->xZ = p_stVertex1->xZ + *p_xT * p_stVect12->xZ;
+        MTH3D_M_vAddScaledVector(p_stHit, p_stVertex1, *p_xT, p_stVect12);
         MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
         MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
         return 1;

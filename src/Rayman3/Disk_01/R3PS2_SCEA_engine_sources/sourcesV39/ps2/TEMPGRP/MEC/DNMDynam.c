@@ -5,6 +5,7 @@
 #include "r3/GEO.h"
 #include "r3/GMT.h"
 #include "r3/HIE.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
@@ -216,7 +217,6 @@ inline float MTH_xAbs(float _xValue)
     asm { abs.s xResult, _xValue }
     return xResult;
 }
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
 inline float MTH_xSqrt(float _xValue)
 {

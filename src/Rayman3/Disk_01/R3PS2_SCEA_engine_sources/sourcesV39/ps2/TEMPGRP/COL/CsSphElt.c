@@ -832,9 +832,7 @@ void COL_fn_vCollideStaticSphereWithStaticSphere(COL_tdstGVForCollision_* p_stGV
                 { float xX, xY, xZ, xSqrNorm; xX = stCenterToCenter.xX; xY = stCenterToCenter.xY; xZ = stCenterToCenter.xZ; MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm) } if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&stTempNormal, xInv, &stCenterToCenter); } else stTempNormal = stCenterToCenter;
 
                 MAT_fn_vApplyOnVertex(&stTempHit, p_stGV->p_stStaticGeomObjMatrix, p_stGV->p_stStaticCenter);
-                stTempHit.xX = stTempHit.xX + p_stGV->p_stStaticIndexedSphere->xRadius * stTempNormal.xX;
-                stTempHit.xY = stTempHit.xY + p_stGV->p_stStaticIndexedSphere->xRadius * stTempNormal.xY;
-                stTempHit.xZ = stTempHit.xZ + p_stGV->p_stStaticIndexedSphere->xRadius * stTempNormal.xZ;
+                MTH3D_M_vAddScaledVector(&stTempHit, &stTempHit, p_stGV->p_stStaticIndexedSphere->xRadius, &stTempNormal);
 
 
                 MTH3D_M_vMulScalarVector(&stTempDistance, (xRadiusSum + 0.001f), &stTempNormal);

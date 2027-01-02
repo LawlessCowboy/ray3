@@ -8,6 +8,7 @@
 #include "r3/HIE.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -93,7 +94,6 @@ extern void MOR_fn_vDeletePhysicalObject(PO_tdstPhysicalObject_* _pPhysicalObjec
 extern void* memset(void*, int, size_t);
 extern int printf(const char*, ...);
 
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
 struct tdstObjectsTableElement_ {
     MTH3D_tdstVector_* p_stCustomZoom; /* +0x0 */
@@ -1171,15 +1171,9 @@ void MOR_fn_vMorphTo(MOR_stMorphStruct_* mp)
             {
                 MTH3D_tdstVector_ stTmp;
 
-                stTmp.xX = geo2->xBoudingSphereCenter.xX - geo1->xBoudingSphereCenter.xX;
-                stTmp.xY = geo2->xBoudingSphereCenter.xY - geo1->xBoudingSphereCenter.xY;
-                stTmp.xZ = geo2->xBoudingSphereCenter.xZ - geo1->xBoudingSphereCenter.xZ;
-                stTmp.xX = xMorphRatio * stTmp.xX;
-                stTmp.xY = xMorphRatio * stTmp.xY;
-                stTmp.xZ = xMorphRatio * stTmp.xZ;
-                geo3->xBoudingSphereCenter.xX = geo3->xBoudingSphereCenter.xX + stTmp.xX;
-                geo3->xBoudingSphereCenter.xY = geo3->xBoudingSphereCenter.xY + stTmp.xY;
-                geo3->xBoudingSphereCenter.xZ = geo3->xBoudingSphereCenter.xZ + stTmp.xZ;
+                MTH3D_M_vSubVector(&stTmp, &geo2->xBoudingSphereCenter, &geo1->xBoudingSphereCenter);
+                MTH3D_M_vMulScalarVector(&stTmp, xMorphRatio, &stTmp);
+                MTH3D_M_vAddVector(&geo3->xBoudingSphereCenter, &geo3->xBoudingSphereCenter, &stTmp);
             }
 
             NbVects = geo3->xNbPoints * 3;

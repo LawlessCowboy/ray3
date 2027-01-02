@@ -506,9 +506,7 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
                 al = (MTH4D_tdstVector_*)pstAligned3DPointOfRectangleMirror;
                 if (!pb[i])
                 {
-                    pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xX = al[i].xX;
-                    pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xY = al[i].xY;
-                    pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints].xZ = al[i].xZ;
+                    MTH3D_M_vCopyVectorFloats(&pstAligned3DCorrectedPointOfRectangleMirror[xNewNbPoints], &al[i]);
                     xNewNbPoints++;
                 }
                 else

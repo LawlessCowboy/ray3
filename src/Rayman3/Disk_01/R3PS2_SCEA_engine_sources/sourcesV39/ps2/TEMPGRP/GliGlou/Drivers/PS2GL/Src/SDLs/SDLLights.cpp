@@ -333,9 +333,7 @@ void GLI_vCalculateLightingMatricesGhost(void)
     fNorm = stVect2.xX * stVect2.xX + stVect2.xY * stVect2.xY + stVect2.xZ * stVect2.xZ;
     fNorm = 1.0f / fNorm;
 
-    stVect2.xX = stVect2.xX * fNorm;
-    stVect2.xY = stVect2.xY * fNorm;
-    stVect2.xZ = stVect2.xZ * fNorm;
+    MTH3D_M_vMulVectorScalar(&stVect2, &stVect2, fNorm);
 
     GLI_g_LightPositions[0][0] = -stVect2.xX;
     GLI_g_LightPositions[0][1] = -stVect2.xY;

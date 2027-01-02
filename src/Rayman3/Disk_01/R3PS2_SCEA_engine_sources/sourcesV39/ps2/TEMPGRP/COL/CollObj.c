@@ -225,9 +225,7 @@ void COL_vEndModifyObject(COL_tdstCollideObject_* hObject)
 {
     COL_fn_vComputeObjectParallelBoxes(hObject);
 
-    hObject->xBoudingSphereCenter.xX = hObject->d_stListOfPoints[0].xX;
-    hObject->xBoudingSphereCenter.xY = hObject->d_stListOfPoints[0].xY;
-    hObject->xBoudingSphereCenter.xZ = hObject->d_stListOfPoints[0].xZ;
+    MTH3D_M_vCopyVectorFloats(&hObject->xBoudingSphereCenter, &hObject->d_stListOfPoints[0]);
     hObject->xBoudingSphereCenter.xW = 1.0f;
     hObject->xBoudingSphereRadius = 0.0f;
     COL_fn_vAddObjectToSphere(hObject, &hObject->xBoudingSphereCenter, &hObject->xBoudingSphereRadius);

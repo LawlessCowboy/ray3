@@ -690,9 +690,7 @@ unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertex
         {
             xT = -(xDivid / xDotProdPara);
 
-            p_stHit->xX = p_stVertexA->xX + xT * p_stVectAB->xX;
-            p_stHit->xY = p_stVertexA->xY + xT * p_stVectAB->xY;
-            p_stHit->xZ = p_stVertexA->xZ + xT * p_stVectAB->xZ;
+            MTH3D_M_vAddScaledVector(p_stHit, p_stVertexA, xT, p_stVectAB);
 
             if (INT_fn_bGetPointInTriangle(p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal))
             {
@@ -740,9 +738,7 @@ unsigned char INT_fn_bIntersectSegmentWithTriangle2(MTH3D_tdstVector_* p_stVerte
         {
             xT = -(xDivid / xDotProduct);
 
-            p_stHit->xX = p_stVertexA->xX + xT * p_stVectAB->xX;
-            p_stHit->xY = p_stVertexA->xY + xT * p_stVectAB->xY;
-            p_stHit->xZ = p_stVertexA->xZ + xT * p_stVectAB->xZ;
+            MTH3D_M_vAddScaledVector(p_stHit, p_stVertexA, xT, p_stVectAB);
 
             if (INT_fn_bGetPointInTriangle(p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal))
             {
@@ -889,9 +885,7 @@ unsigned char INT_fn_bIntersectSegmentWithSphere(MTH3D_tdstVector_* p_stVertex1,
         if (xT >= 0.0f && xT <= 1.0f)
         {
             *p_xT = xT;
-            p_stHit->xX = p_stVertex1->xX + xT * p_stVect12->xX;
-            p_stHit->xY = p_stVertex1->xY + xT * p_stVect12->xY;
-            p_stHit->xZ = p_stVertex1->xZ + xT * p_stVect12->xZ;
+            MTH3D_M_vAddScaledVector(p_stHit, p_stVertex1, xT, p_stVect12);
             MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
             xInvR = 1.0f / xSphereRadius;
             MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
@@ -902,9 +896,7 @@ unsigned char INT_fn_bIntersectSegmentWithSphere(MTH3D_tdstVector_* p_stVertex1,
         if (xT1 >= 0.0f && xT1 <= 1.0f)
         {
             *p_xT = xT1;
-            p_stHit->xX = p_stVertex1->xX + xT1 * p_stVect12->xX;
-            p_stHit->xY = p_stVertex1->xY + xT1 * p_stVect12->xY;
-            p_stHit->xZ = p_stVertex1->xZ + xT1 * p_stVect12->xZ;
+            MTH3D_M_vAddScaledVector(p_stHit, p_stVertex1, xT1, p_stVect12);
             MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
             xInvR = 1.0f / xSphereRadius;
             MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
@@ -1110,16 +1102,12 @@ unsigned char INT_fn_bIntersectSegmentWithCylinder(MTH3D_tdstVector_* p_stVertex
             break;
         }
 
-        p_stHitSegment->xX = p_stVertex1->xX + *p_xTSegment * p_stVect12->xX;
-        p_stHitSegment->xY = p_stVertex1->xY + *p_xTSegment * p_stVect12->xY;
-        p_stHitSegment->xZ = p_stVertex1->xZ + *p_xTSegment * p_stVect12->xZ;
+        MTH3D_M_vAddScaledVector(p_stHitSegment, p_stVertex1, *p_xTSegment, p_stVect12);
 
         xTLine = xInvNorm * (xDotV1A + xDotV12 * *p_xTSegment);
         if (xTLine >= 0.0f && xTLine <= 1.0f)
         {
-            p_stHitLine->xX = p_stVertexA->xX + xTLine * p_stVectAB->xX;
-            p_stHitLine->xY = p_stVertexA->xY + xTLine * p_stVectAB->xY;
-            p_stHitLine->xZ = p_stVertexA->xZ + xTLine * p_stVectAB->xZ;
+            MTH3D_M_vAddScaledVector(p_stHitLine, p_stVertexA, xTLine, p_stVectAB);
             return 1;
         }
         else
@@ -1152,9 +1140,7 @@ float INT_fn_xDistancePointToLine(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector
         xDen = MTH_xDot3R(p_stVectAB->xX, p_stVectAB->xX, p_stVectAB->xY, p_stVectAB->xY, p_stVectAB->xZ, p_stVectAB->xZ);
         *p_xT = xNum / xDen;
 
-        p_stHit->xX = p_stVertexA->xX + *p_xT * p_stVectAB->xX;
-        p_stHit->xY = p_stVertexA->xY + *p_xT * p_stVectAB->xY;
-        p_stHit->xZ = p_stVertexA->xZ + *p_xT * p_stVectAB->xZ;
+        MTH3D_M_vAddScaledVector(p_stHit, p_stVertexA, *p_xT, p_stVectAB);
     }
     else
     {

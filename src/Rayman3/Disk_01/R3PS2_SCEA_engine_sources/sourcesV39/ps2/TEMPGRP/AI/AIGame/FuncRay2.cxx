@@ -672,9 +672,7 @@ tdstNodeInterpret_* fn_p_stCode4TextAffiche(HIE_tdstSuperObject_* p_SuperObjPers
     }
 
     if (p_SuperObjPersoTreated == NULL) {
-        stTextPosition.xX = 1.0f;
-        stTextPosition.xY = 1.0f;
-        stTextPosition.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&stTextPosition, 1.0f, 1.0f, 1.0f);
         if (p_stEngineObject != NULL && fn_ucIsAnAlwaysModel(p_stEngineObject)) {
             i_Num = p_stEngineObject->h_StandardGame->lObjectModelType;
             MAT_fn_vSetIdentity(&stMatrix);
@@ -1068,9 +1066,7 @@ inline HIE_tdstSuperObject_* SECT_GetCharacterInListCPS(SECT_tdstListOfSOCharact
 }
 inline void POS_fn_vGetTranslationVectorCPS(MAT_tdstTransformation_* h, MTH3D_tdstVector_* v)
 {
-    *(unsigned int*)&v->xX = *(unsigned int*)&h->stTransformMatrix.stCol_3.xX;
-    *(unsigned int*)&v->xY = *(unsigned int*)&h->stTransformMatrix.stCol_3.xY;
-    *(unsigned int*)&v->xZ = *(unsigned int*)&h->stTransformMatrix.stCol_3.xZ;
+    MTH3D_M_vCopyVector(v, &h->stTransformMatrix.stCol_3);
 }
 inline void MAT_fn_vApplyOnVertexCPS(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
 {
@@ -2320,9 +2316,7 @@ tdstNodeInterpret_* fn_p_stVectorOperations(HIE_tdstSuperObject_* p_SuperObjPers
             xNorm = MTH_xSqrt(MTH_xSqr3(p_stValue->uParam.stVectorValue.xX, p_stValue->uParam.stVectorValue.xY, p_stValue->uParam.stVectorValue.xZ));
             if (xNorm != 0.0f) {
                 xNorm = 1.0f / xNorm;
-                p_stValue->uParam.stVectorValue.xX = xNorm * p_stValue->uParam.stVectorValue.xX;
-                p_stValue->uParam.stVectorValue.xY = xNorm * p_stValue->uParam.stVectorValue.xY;
-                p_stValue->uParam.stVectorValue.xZ = xNorm * p_stValue->uParam.stVectorValue.xZ;
+                MTH3D_M_vMulScalarVector(&p_stValue->uParam.stVectorValue, xNorm, &p_stValue->uParam.stVectorValue);
             }
         }
         return p_stTree;
@@ -2342,9 +2336,7 @@ tdstNodeInterpret_* fn_p_stGetSPOCoordinates(HIE_tdstSuperObject_* p_SuperObjPer
     eFuncId = *((tdeFuncId_*)p_stTree - 2);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hSpo = (HIE_tdstSuperObject_*)stParam.uParam.pValue;
-    uVector.stVector.xX = 0;
-    uVector.stVector.xY = 0;
-    uVector.stVector.xZ = 0;
+    MTH3D_M_vNullVector(&uVector.stVector);
     if (hSpo != NULL) {
         switch (eFuncId) {
         case eFunc_GetSPOCoordinates:
@@ -2461,9 +2453,7 @@ tdstNodeInterpret_* fn_p_stGetZDxCenter(HIE_tdstSuperObject_* p_SuperObjPerso, t
     hCharacter = fn_h_StandardGameGetSuperObject(((tdstEngineObject_*)p_stValue->uParam.pValue)->h_StandardGame);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     xMask = (unsigned short)p_stValue->uParam.lValue;
-    p_stValue->uParam.stVectorValue.xX = 0;
-    p_stValue->uParam.stVectorValue.xY = 0;
-    p_stValue->uParam.stVectorValue.xZ = 0;
+    MTH3D_M_vNullVector(&p_stValue->uParam.stVectorValue);
     switch (eFuncId) {
     case eFunc_GetCenterZDEType:
         ucZoneType = 2;
@@ -2621,9 +2611,7 @@ tdstNodeInterpret_* fn_p_stFunctTurnToPosition(HIE_tdstSuperObject_* p_SuperObjP
     stVect = stParam.uParam.stVectorValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     xValue = 0.017453292f * stParam.uParam.xValue;
-    stZvect.xX = 0.0f;
-    stZvect.xY = 0.0f;
-    stZvect.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stZvect, 0.0f, 0.0f, 1.0f);
     POS_fn_vGetTranslationVector(p_stMatrix, &stPosition);
     MTH3D_M_vSubVector(&stTemp, &stVect, &stPosition);
     MAT_fn_vApplyOnVector(&stTemp, &stInvMatrix, &stTemp);
@@ -2633,9 +2621,7 @@ tdstNodeInterpret_* fn_p_stFunctTurnToPosition(HIE_tdstSuperObject_* p_SuperObjP
         MTH3D_M_vMulScalar(&stTemp, &stTemp, 1.0f / xNorm);
     }
 
-    stDir.xX = 0.0f;
-    stDir.xY = -1.0f;
-    stDir.xZ = 0.0f;
+    MTH3D_M_vSetVectorElements(&stDir, 0.0f, -1.0f, 0.0f);
     xCos = MTH_xDot3(stDir.xX, stTemp.xX, stDir.xY, stTemp.xY, stDir.xZ, stTemp.xZ);
     if (xCos > 1.0f) {
         xCos = 1.0f;
@@ -2655,12 +2641,8 @@ tdstNodeInterpret_* fn_p_stFunctTurnToPosition(HIE_tdstSuperObject_* p_SuperObjP
         xCos = cosf(-xValue);
     }
     xSin = sinf(xAngle);
-    stXvect.xX = xCos;
-    stXvect.xY = xSin;
-    stXvect.xZ = 0.0f;
-    stYvect.xX = -xSin;
-    stYvect.xY = xCos;
-    stYvect.xZ = 0.0f;
+    MTH3D_M_vSetVectorElements(&stXvect, xCos, xSin, 0.0f);
+    MTH3D_M_vSetVectorElements(&stYvect, -xSin, xCos, 0.0f);
     MAT_fn_vRotateVector(&stXvect, p_stMatrix, &stXvect);
     MAT_fn_vRotateVector(&stYvect, p_stMatrix, &stYvect);
     MAT_fn_vRotateVector(&stZvect, p_stMatrix, &stZvect);

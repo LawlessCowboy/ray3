@@ -267,9 +267,7 @@ extern void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* _hSprObj);
 
 inline void MEC_vPfmSubVector(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
-    _p_stDst->xX = _p_stA->xX - _p_stB->xX;
-    _p_stDst->xY = _p_stA->xY - _p_stB->xY;
-    _p_stDst->xZ = _p_stA->xZ - _p_stB->xZ;
+    MTH3D_M_vSubVector(_p_stDst, _p_stA, _p_stB);
 }
 #define MEC_M_vPfmSubVector(_d, _a, _b) { (_d)->xX = (_a)->xX - (_b)->xX; (_d)->xY = (_a)->xY - (_b)->xY; (_d)->xZ = (_a)->xZ - (_b)->xZ; }
 
@@ -339,18 +337,14 @@ void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstS
         MAT_fn_vGetRotationVectors(hPreviousDynamicMatrix, &stI, &stJ, &stK);
         stJ.xZ = 0.0f;
         MEC_M_vPfmNormalize(&stJ);
-        stK.xX = 0.0f;
-        stK.xY = 0.0f;
-        stK.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&stK, 0.0f, 0.0f, 1.0f);
         MEC_M_vPfmCross(&stI, &stJ, &stK);
         {
             xNorm = MEC_xPfmSqrt(MEC_xPfmSqr3(stI.xX, stI.xY, stI.xZ));
             if (xNorm != 0.0f)
             {
                 xNorm = 1.0f / xNorm;
-                stI.xX = xNorm * stI.xX;
-                stI.xY = xNorm * stI.xY;
-                stI.xZ = xNorm * stI.xZ;
+                MTH3D_M_vMulScalarVector(&stI, xNorm, &stI);
             }
         }
         MAT_fn_vInitTransformationAndType(hPreviousDynamicMatrix, MAT_eTransform_Rotation, &stI, &stJ, &stK,
@@ -360,18 +354,14 @@ void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstS
         MAT_fn_vGetRotationVectors(hCurrentDynamicMatrix, &stI, &stJ, &stK);
         stJ.xZ = 0.0f;
         MEC_M_vPfmNormalize(&stJ);
-        stK.xX = 0.0f;
-        stK.xY = 0.0f;
-        stK.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&stK, 0.0f, 0.0f, 1.0f);
         MEC_M_vPfmCross(&stI, &stJ, &stK);
         {
             xNorm = MEC_xPfmSqrt(MEC_xPfmSqr3(stI.xX, stI.xY, stI.xZ));
             if (xNorm != 0.0f)
             {
                 xNorm = 1.0f / xNorm;
-                stI.xX = xNorm * stI.xX;
-                stI.xY = xNorm * stI.xY;
-                stI.xZ = xNorm * stI.xZ;
+                MTH3D_M_vMulScalarVector(&stI, xNorm, &stI);
             }
         }
         MAT_fn_vInitTransformationAndType(hCurrentDynamicMatrix, MAT_eTransform_Rotation, &stI, &stJ, &stK,

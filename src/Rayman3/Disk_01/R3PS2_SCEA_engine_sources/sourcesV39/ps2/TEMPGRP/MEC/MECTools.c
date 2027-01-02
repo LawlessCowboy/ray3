@@ -1442,9 +1442,7 @@ void MEC_fn_vNormalMode(DNM_stDynamics* p_stDynamic, int lMode)
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     hPreviousMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
     MTH3D_M_vSubVector(&stDelta, &hCurrentMatrix->stTransformMatrix.stCol_3, &hPreviousMatrix->stTransformMatrix.stCol_3);
-    stDelta.xX = (float)lMode * stDelta.xX;
-    stDelta.xY = (float)lMode * stDelta.xY;
-    stDelta.xZ = (float)lMode * stDelta.xZ;
+    MTH3D_M_vMulScalarVector(&stDelta, (float)lMode, &stDelta);
     uVector.stVector.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - stDelta.xX;
     uVector.stVector.xY = (*(float*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY) - stDelta.xY;
     uVector.stVector.xZ = (*(float*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ) - stDelta.xZ;
@@ -1454,9 +1452,7 @@ void MEC_fn_vNormalMode(DNM_stDynamics* p_stDynamic, int lMode)
     ((unsigned int*)&hPreviousMatrix->stTransformMatrix.stCol_3)[1] = uVector.a3_ulWord[1];
     ((unsigned int*)&hPreviousMatrix->stTransformMatrix.stCol_3)[2] = uVector.a3_ulWord[2];
     hPreviousMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-    p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX = (float)lMode * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX;
-    p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY = (float)lMode * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY;
-    p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ = (float)lMode * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
+    MTH3D_M_vMulScalarVector(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed, (float)lMode, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed);
 }
 
 void MEC_fn_vRepeatMove(DNM_stDynamics* p_stDynamic)

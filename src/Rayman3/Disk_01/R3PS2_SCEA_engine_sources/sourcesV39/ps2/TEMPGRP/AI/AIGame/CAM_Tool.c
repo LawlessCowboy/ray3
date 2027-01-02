@@ -288,9 +288,7 @@ void CAM_fn_vForceCameraPos(HIE_tdstSuperObject_* _hSuperObjCamera, MTH3D_tdstVe
     CAM_fn_vSetTranslationInline(_hSuperObjCamera->hGlobalMatrix, (float*)_p_stPosition);
     CAM_fn_vSetTranslationInline(_hSuperObjCamera->hLocalMatrix, (float*)_p_stPosition);
 
-    p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xX = 0.0f;
-    p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xY = 0.0f;
-    p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xZ = 0.0f;
+    MTH3D_M_vNullVector(&p_stReport->m_stAbsolutePrevSpeed.m_stLinear);
 
     if (!fn_bIsTransitionInProgress())
     {
@@ -326,9 +324,7 @@ void CAM_fn_vForceCameraTgt(HIE_tdstSuperObject_* _hSuperObjCamera, MTH3D_tdstVe
     MAT_fn_vSetRotationVectors(_hSuperObjCamera->hLocalMatrix, &stX.stVector, &stY.stVector, &stZ.stVector);
     MAT_fn_vSetRotationVectors(_hSuperObjCamera->hGlobalMatrix, &stX.stVector, &stY.stVector, &stZ.stVector);
     *(int*)&p_stParsingDatas->stVector.xX = *(int*)&_p_stPosition->xX; *(int*)&p_stParsingDatas->stVector.xY = *(int*)&_p_stPosition->xY; *(int*)&p_stParsingDatas->stVector.xZ = *(int*)&_p_stPosition->xZ;
-    p_stReport->m_stAbsolutePrevPosition.m_stLinear.xX = 0.0f;
-    p_stReport->m_stAbsolutePrevPosition.m_stLinear.xY = 0.0f;
-    p_stReport->m_stAbsolutePrevPosition.m_stLinear.xZ = 0.0f;
+    MTH3D_M_vNullVector(&p_stReport->m_stAbsolutePrevPosition.m_stLinear);
 }
 #pragma auto_inline reset
 
@@ -352,9 +348,7 @@ unsigned char CAM_fn_bPersoIsMoving(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_td
 
     if (_p_stMove)
     {
-        _p_stMove->xX = 0.0f;
-        _p_stMove->xY = 0.0f;
-        _p_stMove->xZ = 0.0f;
+        MTH3D_M_vNullVector(_p_stMove);
     }
 
     return 0;
@@ -539,9 +533,7 @@ float CAM_fn_xComputeRotation(MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVect
             if (xNorm != 0.0f)
             {
                 xNorm = 1.0f / xNorm;
-                _p_stAxisVector->xX = xNorm * _p_stAxisVector->xX;
-                _p_stAxisVector->xY = xNorm * _p_stAxisVector->xY;
-                _p_stAxisVector->xZ = xNorm * _p_stAxisVector->xZ;
+                MTH3D_M_vMulScalarVector(_p_stAxisVector, xNorm, _p_stAxisVector);
             }
         }
     }
@@ -657,9 +649,7 @@ void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVec
     {
         *(int*)&_p_stAxisZ->xX = stTmpVector2.aiWords[0]; *(int*)&_p_stAxisZ->xY = stTmpVector2.aiWords[1]; *(int*)&_p_stAxisZ->xZ = stTmpVector2.aiWords[2];
     }
-    _p_stAxis->xX = -_p_stAxis->xX;
-    _p_stAxis->xY = -_p_stAxis->xY;
-    _p_stAxis->xZ = -_p_stAxis->xZ;
+    MTH3D_M_vNegVector(_p_stAxis, _p_stAxis);
 }
 
 inline float CAM_M_xVectorGapProj(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
@@ -698,12 +688,8 @@ float Cam_fn_xComputeProjectionRail(MTH3D_tdstVector_* _p_stTargetedPersoPos, MT
     float xSqrNorm;
     float xD1, xD2;
 
-    stTargetWp.xX = _p_stTargetedPersoPos->xX - _p_stWpPosition->xX;
-    stTargetWp.xY = _p_stTargetedPersoPos->xY - _p_stWpPosition->xY;
-    stTargetWp.xZ = _p_stTargetedPersoPos->xZ - _p_stWpPosition->xZ;
-    stAxe.xX = _p_stDestWpPosition->xX - _p_stWpPosition->xX;
-    stAxe.xY = _p_stDestWpPosition->xY - _p_stWpPosition->xY;
-    stAxe.xZ = _p_stDestWpPosition->xZ - _p_stWpPosition->xZ;
+    MTH3D_M_vSubVector(&stTargetWp, _p_stTargetedPersoPos, _p_stWpPosition);
+    MTH3D_M_vSubVector(&stAxe, _p_stDestWpPosition, _p_stWpPosition);
 
     xSqrNorm = MTH_xDotProduct3(stAxe.xX, stAxe.xX, stAxe.xY, stAxe.xY, stAxe.xZ, stAxe.xZ);
     if (xSqrNorm == 0.0f)
@@ -724,12 +710,8 @@ float Cam_fn_xComputeProjectionRail(MTH3D_tdstVector_* _p_stTargetedPersoPos, MT
             return xD1;
     }
 
-    stProjectedVector.xX = xFactor * stAxe.xX;
-    stProjectedVector.xY = xFactor * stAxe.xY;
-    stProjectedVector.xZ = xFactor * stAxe.xZ;
-    stProjectedPoint.xX = stProjectedVector.xX + _p_stWpPosition->xX;
-    stProjectedPoint.xY = stProjectedVector.xY + _p_stWpPosition->xY;
-    stProjectedPoint.xZ = stProjectedVector.xZ + _p_stWpPosition->xZ;
+    MTH3D_M_vMulScalarVector(&stProjectedVector, xFactor, &stAxe);
+    MTH3D_M_vAddVector(&stProjectedPoint, &stProjectedVector, _p_stWpPosition);
     return CAM_M_xVectorGapProjZ(&stProjectedPoint, _p_stTargetedPersoPos);
 
 }
@@ -748,23 +730,17 @@ inline float CAM_M_xSqrDot(MTH3D_tdstVector_* _p_stA)
 
 inline void CAM_M_vSubVectorPlain(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
-    _p_stDest->xX = _p_stA->xX - _p_stB->xX;
-    _p_stDest->xY = _p_stA->xY - _p_stB->xY;
-    _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
+    MTH3D_M_vSubVector(_p_stDest, _p_stA, _p_stB);
 }
 
 inline void CAM_M_vMulScalarPlain(MTH3D_tdstVector_* _p_stDest, float _xK, MTH3D_tdstVector_* _p_stA)
 {
-    _p_stDest->xX = _xK * _p_stA->xX;
-    _p_stDest->xY = _xK * _p_stA->xY;
-    _p_stDest->xZ = _xK * _p_stA->xZ;
+    MTH3D_M_vMulScalarVector(_p_stDest, _xK, _p_stA);
 }
 
 inline void CAM_M_vAddVectorPlain(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
-    _p_stDest->xX = _p_stA->xX + _p_stB->xX;
-    _p_stDest->xY = _p_stA->xY + _p_stB->xY;
-    _p_stDest->xZ = _p_stA->xZ + _p_stB->xZ;
+    MTH3D_M_vAddVector(_p_stDest, _p_stA, _p_stB);
 }
 
 inline float CAM_M_xDotPlain(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
@@ -786,9 +762,7 @@ inline float CAM_M_xVectorGapSqrRail(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector
 inline void CAM_M_vSubVectorRail(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
     float* d = (float*)_p_stDest;
-    _p_stDest->xX = _p_stA->xX - _p_stB->xX;
-    _p_stDest->xY = _p_stA->xY - _p_stB->xY;
-    _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
+    MTH3D_M_vSubVector(_p_stDest, _p_stA, _p_stB);
 }
 
 inline void CAM_M_vNormalizeVectorRail(MTH3D_tdstVector_* _p_stV)
@@ -798,17 +772,13 @@ inline void CAM_M_vNormalizeVectorRail(MTH3D_tdstVector_* _p_stV)
     if (xNorm != 0.0f)
     {
         xNorm = 1.0f / xNorm;
-        _p_stV->xX = xNorm * _p_stV->xX;
-        _p_stV->xY = xNorm * _p_stV->xY;
-        _p_stV->xZ = xNorm * _p_stV->xZ;
+        MTH3D_M_vMulScalarVector(_p_stV, xNorm, _p_stV);
     }
 }
 
 inline void CAM_M_vMulAddVectorRail(MTH3D_tdstVector_* _p_stDest, float _xK, MTH3D_tdstVector_* _p_stV, MTH3D_tdstVector_* _p_stA)
 {
-    _p_stDest->xX = _p_stA->xX + _xK * _p_stV->xX;
-    _p_stDest->xY = _p_stA->xY + _xK * _p_stV->xY;
-    _p_stDest->xZ = _p_stA->xZ + _xK * _p_stV->xZ;
+    MTH3D_M_vAddScaledVector(_p_stDest, _p_stA, _xK, _p_stV);
 }
 
 /* MTH_M_xSqr as an inline function: dist^2 then gets its own register. */
@@ -952,9 +922,7 @@ void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject_* _hSuperObjPerso, CAM_tdst
     _p_stStruct->hCineinfoVisibility = _hSuperObjPerso->hLinkedObject.p_stCharacter->h_Cineinfo->hVisibility;
     _p_stStruct->hSuperObjCamera = _hSuperObjPerso;
     pMatrix = _hSuperObjPerso->hGlobalMatrix;
-    *(int*)&_p_stStruct->stCurrentCameraPos.xX = *(int*)&pMatrix->stTransformMatrix.stCol_3.xX;
-    *(int*)&_p_stStruct->stCurrentCameraPos.xY = *(int*)&pMatrix->stTransformMatrix.stCol_3.xY;
-    *(int*)&_p_stStruct->stCurrentCameraPos.xZ = *(int*)&pMatrix->stTransformMatrix.stCol_3.xZ;
+    MTH3D_M_vCopyVector(&_p_stStruct->stCurrentCameraPos, &pMatrix->stTransformMatrix.stCol_3);
     if (_p_stStruct->hCineinfoWork->hSuperObjectTargeted)
     {
         _p_stStruct->cTgtPersoIsMovingAbsolute = CAM_fn_bPersoIsMovingInline(_p_stStruct, &_p_stStruct->stTgtPersoMoveAbsolute);
@@ -969,12 +937,8 @@ void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject_* _hSuperObjPerso, CAM_tdst
             stTempVector.i[0] = *(int*)&p_stDynamics->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix.stTransformMatrix.stCol_3.xX;
             stTempVector.i[1] = *(int*)&p_stDynamics->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix.stTransformMatrix.stCol_3.xY;
             stTempVector.i[2] = *(int*)&p_stDynamics->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix.stTransformMatrix.stCol_3.xZ;
-            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xX = *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xX;
-            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xY = *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xY;
-            *(int*)&_p_stStruct->stTgtPersoMoveRelative.xZ = *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xZ;
-            _p_stStruct->stTgtPersoMoveRelative.xX = stTempVector.v.xX - _p_stStruct->stTgtPersoMoveRelative.xX;
-            _p_stStruct->stTgtPersoMoveRelative.xY = stTempVector.v.xY - _p_stStruct->stTgtPersoMoveRelative.xY;
-            _p_stStruct->stTgtPersoMoveRelative.xZ = stTempVector.v.xZ - _p_stStruct->stTgtPersoMoveRelative.xZ;
+            MTH3D_M_vCopyVector(&_p_stStruct->stTgtPersoMoveRelative, &p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3);
+            MTH3D_M_vSubVector(&_p_stStruct->stTgtPersoMoveRelative, &stTempVector.v, &_p_stStruct->stTgtPersoMoveRelative);
             if (MTH_xSqrt(MTH3D_M_xSqrVector(&_p_stStruct->stTgtPersoMoveRelative)) > CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso)
                 _p_stStruct->cTgtPersoIsMovingRelative = 1;
             else
@@ -1033,17 +997,13 @@ void CAM_fn_vSendParametersToParsing(CAM_tdstUpdateCamera_* _p_stStruct)
 
     if (_p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
     {
-        p_stMACDPID->m_stData10.xX = 0.0f;
-        p_stMACDPID->m_stData10.xY = 0.0f;
-        p_stMACDPID->m_stData10.xZ = 0.0f;
+        MTH3D_M_vNullVector(&p_stMACDPID->m_stData10);
     }
 
     if (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000)
     {
         _p_stStruct->hCineinfoWork->uwDNMFlags |= 4;
-        p_stMACDPID->m_stData10.xX = 0.0f;
-        p_stMACDPID->m_stData10.xY = 0.0f;
-        p_stMACDPID->m_stData10.xZ = 0.0f;
+        MTH3D_M_vNullVector(&p_stMACDPID->m_stData10);
     }
 
     if (_p_stStruct->hCineinfoWork->uwDNMFlags & 0x80)

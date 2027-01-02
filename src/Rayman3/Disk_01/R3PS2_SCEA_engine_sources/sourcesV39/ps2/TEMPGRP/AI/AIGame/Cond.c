@@ -1861,9 +1861,7 @@ unsigned char fn_bPerso1Point1IntersectPerso2Point2(HIE_tdstSuperObject_* hPerso
     hSector2 = GAM_fn_hGetCurrentSector(hPerso2);
     if (hSector2 == NULL)
         return 0;
-    stTempVector.xX = p_stVertex2->xX - p_stVertex1->xX;
-    stTempVector.xY = p_stVertex2->xY - p_stVertex1->xY;
-    stTempVector.xZ = p_stVertex2->xZ - p_stVertex1->xZ;
+    MTH3D_M_vSubVector(&stTempVector, p_stVertex2, p_stVertex1);
     if (HIE_bDetectIntersectSegmentWithSuperObject(p_stVertex1, &stTempVector, hSector1))
         return 1;
     if (hSector1 != hSector2 && HIE_bDetectIntersectSegmentWithSuperObject(p_stVertex1, &stTempVector, hSector2))
@@ -1999,9 +1997,7 @@ tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(HIE_tdstSuperObject_* p_SuperObjPers
                 *_p_lValue = 0;
         }
         if ((*_p_lValue != 0) && (eCondId == eCond_UserEvent_IsSet3)) {
-            stSighting.xX = 0.0f;
-            stSighting.xY = -1.0f;
-            stSighting.xZ = 0.0f;
+            MTH3D_M_vSetVectorElements(&stSighting, 0.0f, -1.0f, 0.0f);
             MAT_fn_vApplyOnVector(&stSighting, &stGlobalMatrix, &stSighting);
             ((int*)&stParam.uDummy.uParam.vValue)[0] = ((int*)&stSighting)[0];
             ((int*)&stParam.uDummy.uParam.vValue)[1] = ((int*)&stSighting)[1];

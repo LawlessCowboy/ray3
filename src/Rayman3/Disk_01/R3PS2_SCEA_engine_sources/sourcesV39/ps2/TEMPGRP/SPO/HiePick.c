@@ -309,12 +309,8 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVer
             p_stMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
             p_stMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
 
-            stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX;
-            stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY;
-            stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
-            stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX;
-            stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY;
-            stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
+            MTH3D_M_vAddVector(&stMinPoint, p_stMinPoint, p_stTranslation);
+            MTH3D_M_vAddVector(&stMaxPoint, p_stMaxPoint, p_stTranslation);
         }
     }
     else

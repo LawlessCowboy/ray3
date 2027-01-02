@@ -9,6 +9,7 @@
 #include "r3/WP.h"
 #include "r3/Flags.h"
 #include "r3/AIIds.h"
+#include "r3/MTH3DVec.h"
 
 /* The retail null-vector test uses abs.s for each component. */
 inline float MTH_xAbs(float xValue)
@@ -508,13 +509,9 @@ tdstNodeInterpret_* fn_p_stCollisionWP(HIE_tdstSuperObject_* p_SuperObjPerso, td
     }
     if (hWP->m_hSuperObject) {
         WP_fnv_WayPoint_ComputeLocation(hWP, &stPosWP);
-        stPosWP.xX = stPosWP.xX - hPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xX;
-        stPosWP.xY = stPosWP.xY - hPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xY;
-        stPosWP.xZ = stPosWP.xZ - hPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
+        MTH3D_M_vSubVector(&stPosWP, &stPosWP, &hPerso->hGlobalMatrix->stTransformMatrix.stCol_3);
     } else {
-        stPosWP.xX = hWP->m_stVertex.xX - hPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xX;
-        stPosWP.xY = hWP->m_stVertex.xY - hPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xY;
-        stPosWP.xZ = hWP->m_stVertex.xZ - hPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
+        MTH3D_M_vSubVector(&stPosWP, &hWP->m_stVertex, &hPerso->hGlobalMatrix->stTransformMatrix.stCol_3);
     }
     {
         float xResult;

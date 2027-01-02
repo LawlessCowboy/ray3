@@ -13,6 +13,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -505,9 +506,7 @@ short TFMT_wPositionModulesAccordingToText(stTfmtStatus_* _p_stStatus, HIE_tdstS
 
                         if (MTH_xAbs(_p_stStatus->xCharZoom - 1.0f) > 0.0001f)
                         {
-                            stTransformation.xX = _p_stStatus->xCharZoom;
-                            stTransformation.xY = _p_stStatus->xCharZoom;
-                            stTransformation.xZ = _p_stStatus->xCharZoom;
+                            MTH3D_M_vSetVectorElements(&stTransformation, _p_stStatus->xCharZoom, _p_stStatus->xCharZoom, _p_stStatus->xCharZoom);
                             MAT_fn_vSetScale(hMatrix, &stTransformation);
                         }
                     }
@@ -519,9 +518,7 @@ short TFMT_wPositionModulesAccordingToText(stTfmtStatus_* _p_stStatus, HIE_tdstS
         if (_d_stLineResults && _wNbLines >= 0)
         {
             _d_stLineResults[wCurrentLine].wEndChar = _pszText - pszInitText;
-            _d_stLineResults[wCurrentLine].stLineOrigin.xX = xJustificationShift;
-            _d_stLineResults[wCurrentLine].stLineOrigin.xY = 0.0f;
-            _d_stLineResults[wCurrentLine].stLineOrigin.xZ = _p_stStatus->xBaseCharZ;
+            MTH3D_M_vSetVectorElements(&_d_stLineResults[wCurrentLine].stLineOrigin, xJustificationShift, 0.0f, _p_stStatus->xBaseCharZ);
         }
 
         if (_pszText < pszEndText)
@@ -893,9 +890,7 @@ void fn_vImplementChannelUpdate(HIE_tdstSuperObject_* _hSuperObjPerso, short _wC
 
         if (MTH_xAbs(_xCurCharZoom - 1.0f) > 0.0001f)
         {
-            stTransformation.xX = _xCurCharZoom;
-            stTransformation.xY = _xCurCharZoom;
-            stTransformation.xZ = _xCurCharZoom;
+            MTH3D_M_vSetVectorElements(&stTransformation, _xCurCharZoom, _xCurCharZoom, _xCurCharZoom);
             MAT_fn_vSetScale(hMatrix, &stTransformation);
         }
     }

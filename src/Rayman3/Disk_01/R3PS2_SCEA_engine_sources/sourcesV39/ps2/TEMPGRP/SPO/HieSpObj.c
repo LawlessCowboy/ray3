@@ -323,9 +323,7 @@ HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize)
         hNewSuperObject->lLastComputeFrame = 0;
         HIE_M_vInvalidateOneGlobalMatrix(hNewSuperObject);
 
-        hNewSuperObject->stSemiLookAtVector.xX = 0.0f;
-        hNewSuperObject->stSemiLookAtVector.xY = 0.0f;
-        hNewSuperObject->stSemiLookAtVector.xZ = 0.0f;
+        MTH3D_M_vNullVector(&hNewSuperObject->stSemiLookAtVector);
 
         hNewSuperObject->fTransparenceLevel = 255.0f;
 
@@ -339,15 +337,9 @@ HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize)
 
         hNewSuperObject->lIL_Status = 0;
 
-        hNewSuperObject->stIL_AmbientColor.xX = 0.0f;
-        hNewSuperObject->stIL_AmbientColor.xY = 0.0f;
-        hNewSuperObject->stIL_AmbientColor.xZ = 0.0f;
-        hNewSuperObject->stIL_ParallelDirection.xX = 0.0f;
-        hNewSuperObject->stIL_ParallelDirection.xY = 0.0f;
-        hNewSuperObject->stIL_ParallelDirection.xZ = 0.0f;
-        hNewSuperObject->stIL_ParallelColor.xX = 0.0f;
-        hNewSuperObject->stIL_ParallelColor.xY = 0.0f;
-        hNewSuperObject->stIL_ParallelColor.xZ = 0.0f;
+        MTH3D_M_vNullVector(&hNewSuperObject->stIL_AmbientColor);
+        MTH3D_M_vNullVector(&hNewSuperObject->stIL_ParallelDirection);
+        MTH3D_M_vNullVector(&hNewSuperObject->stIL_ParallelColor);
 
         hNewSuperObject->ucSuperImposedOnWhichViewport = 0;
     }
@@ -562,9 +554,7 @@ void HIE_fn_vInitPS2MatStack(void)
     unsigned int i;
     for (i = 0; i < 50; i++) {
         PS2_MatStack[i].eType = MAT_eTransform_Rotation;
-        PS2_MatStack[i].stScaleVector.xX = 1.0f;
-        PS2_MatStack[i].stScaleVector.xY = 1.0f;
-        PS2_MatStack[i].stScaleVector.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&PS2_MatStack[i].stScaleVector, 1.0f, 1.0f, 1.0f);
         PS2_MatStack[i].stScaleVector.xW = 1.0f;
     }
     PS2_MatStackIndex = 0;
@@ -680,12 +670,8 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector_* p_stVe
             p_stMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
             p_stMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
             p_stTranslation = (MTH3D_tdstVector_*)&_hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3;
-            stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX;
-            stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY;
-            stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
-            stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX;
-            stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY;
-            stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
+            MTH3D_M_vAddVector(&stMinPoint, p_stMinPoint, p_stTranslation);
+            MTH3D_M_vAddVector(&stMaxPoint, p_stMaxPoint, p_stTranslation);
         }
     } else {
         hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hCollideBoundingVolume;
@@ -714,9 +700,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector_* p_stVe
 
         if (hSentObject) {
             if (ulSpoFlags & 4) {
-                stVertexALocal.xX = p_stVertexA->xX - _hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3.xX;
-                stVertexALocal.xY = p_stVertexA->xY - _hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3.xY;
-                stVertexALocal.xZ = p_stVertexA->xZ - _hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
+                MTH3D_M_vSubVector(&stVertexALocal, p_stVertexA, &_hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3);
                 MTH3D_M_vCopyVector(&stVectAB, p_stVectAB);
             } else {
                 MAT_fn_vInvert(&stInvMatrix, _hSprObj->hGlobalMatrix);
@@ -731,17 +715,13 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector_* p_stVe
                     p_stPickInfo->hGeoObject = NULL;
                     p_stPickInfo->hCollideObject = hSentObject;
                     *p_xNbPickInfo = 1;
-                    p_stVectAB->xX = stPickedObject.aDEF_stDataOfElement[0].stHit.xX - p_stVertexA->xX;
-                    p_stVectAB->xY = stPickedObject.aDEF_stDataOfElement[0].stHit.xY - p_stVertexA->xY;
-                    p_stVectAB->xZ = stPickedObject.aDEF_stDataOfElement[0].stHit.xZ - p_stVertexA->xZ;
+                    MTH3D_M_vSubVector(p_stVectAB, &stPickedObject.aDEF_stDataOfElement[0].stHit, p_stVertexA);
                 } else if (stPickedObject.aDEF_stDataOfElement[0].xDistance < p_stPickInfo->stPickedObject.aDEF_stDataOfElement[0].xDistance) {
                     p_stPickInfo->stPickedObject = stPickedObject;
                     p_stPickInfo->hSprObject = _hSprObj;
                     p_stPickInfo->hGeoObject = NULL;
                     p_stPickInfo->hCollideObject = hSentObject;
-                    p_stVectAB->xX = stPickedObject.aDEF_stDataOfElement[0].stHit.xX - p_stVertexA->xX;
-                    p_stVectAB->xY = stPickedObject.aDEF_stDataOfElement[0].stHit.xY - p_stVertexA->xY;
-                    p_stVectAB->xZ = stPickedObject.aDEF_stDataOfElement[0].stHit.xZ - p_stVertexA->xZ;
+                    MTH3D_M_vSubVector(p_stVectAB, &stPickedObject.aDEF_stDataOfElement[0].stHit, p_stVertexA);
                 }
             }
         }

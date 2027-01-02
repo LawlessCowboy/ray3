@@ -169,9 +169,7 @@ void GLI_vAddInternalLightToViewport(int lUnused, MTH3D_tdstVector_* pAmbientCol
     p_stParallel = &GLI_g_IL_Parallel;
     GLI_g_IL_Parallel.lTypeOfLight = 1;
     MAT_fn_vSetIdentity(&GLI_g_IL_Parallel.stMatrix);
-    GLI_g_IL_Parallel.stMatrix.stTransformMatrix.stCol_2.xX = pParallelDirection->xX;
-    GLI_g_IL_Parallel.stMatrix.stTransformMatrix.stCol_2.xY = pParallelDirection->xY;
-    GLI_g_IL_Parallel.stMatrix.stTransformMatrix.stCol_2.xZ = pParallelDirection->xZ;
+    MTH3D_M_vCopyVectorFloats(&GLI_g_IL_Parallel.stMatrix.stTransformMatrix.stCol_2, pParallelDirection);
     GLI_g_IL_Parallel.b_lOnOff = 1;
     GLI_g_IL_Parallel.stColor.xR = pParallelColor->xX;
     GLI_g_IL_Parallel.stColor.xG = pParallelColor->xY;

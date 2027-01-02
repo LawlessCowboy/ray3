@@ -1261,9 +1261,7 @@ extern HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(int hNode);
 inline void AGO_vGetMainCharacterPosition(MTH3D_tdstVector_* p_stPos)
 {
     MTH4D_tdstVector_* p_stTrans = &MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hGlobalMatrix->stTransformMatrix.stCol_3;
-    p_stPos->xX = p_stTrans->xX;
-    p_stPos->xY = p_stTrans->xY;
-    p_stPos->xZ = p_stTrans->xZ;
+    MTH3D_M_vCopyVectorFloats(p_stPos, p_stTrans);
 }
 
 extern void GLI_fn_vBlitSurfaceForBlitInBackBuffer(int p_vSurface, long lWidth, long lHeight, long lX0, long lY0, long lX1, long lY1, long lFlags);
@@ -1293,9 +1291,7 @@ void AGO_GetMainCharacterPosition(MTH3D_tdstVector_* pPos)
     HIE_tdstSuperObject_* hMainCharacterObjet;
     hMainCharacterObjet = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
     pMat = &hMainCharacterObjet->hGlobalMatrix->stTransformMatrix;
-    pPos->xX = pMat->stCol_3.xX;
-    pPos->xY = pMat->stCol_3.xY;
-    pPos->xZ = pMat->stCol_3.xZ;
+    MTH3D_M_vCopyVectorFloats(pPos, &pMat->stCol_3);
 }
 
 void AGO_vInit(void)

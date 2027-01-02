@@ -11,6 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -124,7 +125,6 @@ void fn_v_SetRotationMechanicsImmediateTeleportation(DNM_stDynamics*, HIE_tdstSu
 void GLIPS2_vSetNoInterpolationForSPO(HIE_tdstSuperObject_*);
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 
 void GAM_fn_vInitTableOfMovedOnes(void)
 {
@@ -169,7 +169,6 @@ inline void MAT_vSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVec
     MTH3D_M_vCopyVector((MTH3D_tdstVector_*)&pGlobal->stTransformMatrix.stCol_3, (MTH3D_tdstVector_*)(_p_stTrans)) \
     pGlobal->stTransformMatrix.stCol_3.xW = 1.0f; \
 }
-#define MTH3D_M_vAddVector(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; }
 
 
 /* The functions below are in their original source-line order (retail
@@ -769,9 +768,7 @@ inline void fn_v_SetMechanicsImmediateTeleportation(DNM_stDynamics* _p_stDynamic
     MTH3D_tdstVector_ stMove;
 
     MTH4D_fn_vCopy4DTo3DVector(&stMove, &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3);
-    stMove.xX = ((MTH3D_tdstVector_*)_p_stPosition)->xX - stMove.xX;
-    stMove.xY = ((MTH3D_tdstVector_*)_p_stPosition)->xY - stMove.xY;
-    stMove.xZ = ((MTH3D_tdstVector_*)_p_stPosition)->xZ - stMove.xZ;
+    MTH3D_M_vSubVector(&stMove, ((MTH3D_tdstVector_*)_p_stPosition), &stMove);
     fn_v_TranslateMechanicsImmediateTeleportation(_p_stDynamic, &stMove);
 }
 

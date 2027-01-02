@@ -309,9 +309,7 @@ unsigned char fn_ucGetFieldSpeed(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSe
         }
     }
 
-    ((MTH3D_tdstVector_*)p_stGetSetParam)->xX = 0.0f;
-    ((MTH3D_tdstVector_*)p_stGetSetParam)->xY = 0.0f;
-    ((MTH3D_tdstVector_*)p_stGetSetParam)->xZ = 0.0f;
+    MTH3D_M_vNullVector(((MTH3D_tdstVector_*)p_stGetSetParam));
     return 1;
 }
 

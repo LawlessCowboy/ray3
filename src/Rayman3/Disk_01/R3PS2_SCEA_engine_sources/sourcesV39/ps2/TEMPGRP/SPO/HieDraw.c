@@ -13,6 +13,7 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 #include "r3/Flags.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -413,12 +414,8 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdstViewportAttributes_* _hVpt, HIE_t
         p_stMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
         p_stMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
         p_stTranslation = (MTH3D_tdstVector_*)&_hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3;
-        stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX;
-        stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY;
-        stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
-        stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX;
-        stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY;
-        stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
+        MTH3D_M_vAddVector(&stMinPoint, p_stMinPoint, p_stTranslation);
+        MTH3D_M_vAddVector(&stMaxPoint, p_stMaxPoint, p_stTranslation);
         MAT_fn_vSetIdentity(&stIdentityMatrix);
     }
 
@@ -810,13 +807,9 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
         if (_lCullingResult == 0)
         {
             xShadowRadius = 0.5f * xHeight;
-            stShadowCenter.xX = xShadowRadius * p_stLightDir->xX;
-            stShadowCenter.xY = xShadowRadius * p_stLightDir->xY;
-            stShadowCenter.xZ = xShadowRadius * p_stLightDir->xZ;
+            MTH3D_M_vMulScalarVector(&stShadowCenter, xShadowRadius, p_stLightDir);
             xShadowRadius += xSphereRadius;
-            stShadowCenter.xX = p_stSphereCenter->xX + stShadowCenter.xX;
-            stShadowCenter.xY = p_stSphereCenter->xY + stShadowCenter.xY;
-            stShadowCenter.xZ = p_stSphereCenter->xZ + stShadowCenter.xZ;
+            MTH3D_M_vAddVector(&stShadowCenter, p_stSphereCenter, &stShadowCenter);
             lShadowCullingResult = GEO_lMainCullingSphere(_hVpt, &stShadowCenter, xShadowRadius,
                 HIE_fn_pGetCurrentInCamCoordsMatrix(), _hSprObj->hGlobalMatrix, 0);
             if (lShadowCullingResult)

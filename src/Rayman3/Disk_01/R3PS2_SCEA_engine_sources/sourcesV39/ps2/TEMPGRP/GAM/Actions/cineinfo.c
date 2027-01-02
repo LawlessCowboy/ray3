@@ -12,6 +12,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/LST2Dyn.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -186,8 +187,6 @@ HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* _hStdGa
 void* MC_fn_hGetFirstMainCharNode(void);
 HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(void* hMainCharNode);
 
-#define MTH3D_M_vSetVectorElements(_p, _x, _y, _z) { (_p)->xX = (_x); (_p)->xY = (_y); (_p)->xZ = (_z); }
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 void* memset(void* dst, int c, unsigned int n);
 
 void CAM_fn_vLoadCameraConstants(void)
@@ -571,9 +570,7 @@ void fn_vInitAveragePositionDatasIfNecessary(tdstCineinfo_* _hCineinfo)
     for (ulIndex = 0; ulIndex < 8; ulIndex++)
     {
         _hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = xBaseTime;
-        _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f;
-        _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f;
-        _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
+        MTH3D_M_vNullVector(&_hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex]);
         CAM_M_vCopyHistoryVector(_hCineinfo->AveragePosition.a_CheckedPos[ulIndex], *p_stVectorPos);
     }
 }
@@ -607,9 +604,7 @@ void CAM_fn_vAverageSpeed(tdstCineinfo_* _hCineinfo, float xTimeWindow, MTH3D_td
     fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
 
     xCurrentTime = 0;
-    p_result->xX = 0;
-    p_result->xY = 0;
-    p_result->xZ = 0;
+    MTH3D_M_vNullVector(p_result);
 
     for (ulIndex = 0; ulIndex < 8; ulIndex++)
     {
@@ -648,9 +643,7 @@ void CAM_fn_vAveragePosition(tdstCineinfo_* _hCineinfo, float xTimeWindow, MTH3D
     fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
 
     xCurrentTime = 0;
-    p_result->xX = 0;
-    p_result->xY = 0;
-    p_result->xZ = 0;
+    MTH3D_M_vNullVector(p_result);
 
     for (ulIndex = 0; ulIndex < 8; ulIndex++)
     {
