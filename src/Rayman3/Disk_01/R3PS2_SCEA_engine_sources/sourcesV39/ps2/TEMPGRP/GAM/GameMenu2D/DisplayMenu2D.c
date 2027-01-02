@@ -1,6 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMenu2D\DisplayMenu2D.c */
 
 #include <stddef.h>
+#include "r3/Menu2D.h"
 #include "r3/Version.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -9,44 +10,6 @@ typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
 typedef struct anon_0 anon_0;
 typedef struct tdstMenu2DPages_ tdstMenu2DPages_;
 typedef struct tdst_Album_ tdst_Album_;
-
-typedef enum anon_enum_009454b5 {
-    eSaveFileTypePage = 0,
-    eLoadFileTypePage = 1,
-    eLevelTypePage = 2,
-    eGameTypePage = 3,
-    eOptionsTypePage = 4,
-    eControlOptionTypePage = 5,
-    eAudioOptionTypePage = 6,
-    eVideoOptionTypePage = 7,
-    eBonusTypePage = 8,
-    eArcadeTypePage = 9,
-    eCinematicTypePage = 10,
-    eXTraTypePage = 11,
-    eAlbumTypePage = 12,
-    eHallOfFameTypePage = 13,
-    eStartMenuTypePage = 14,
-    eCenterScreenTypePage = 15,
-    ePal60_1_TypePage = 16,
-    ePal60_2_TypePage = 17,
-    ePal60_3_TypePage = 18,
-    eProgressive_1_TypePage = 19,
-    eProgressive_2_TypePage = 20,
-    eProgressive_3_TypePage = 21,
-    eEndOfGamePage = 22,
-} anon_enum_009454b5;
-
-typedef enum anon_enum_00945fea {
-    eActionNothing = 0,
-    eActionWait = 1,
-    eActionEndOfPage = 2,
-    eActionBeginOfPage = 3,
-    eActionAnimeStamp = 4,
-    eActionShakeCamera = 5,
-    eActionValidateSelection = 6,
-    eActionAreYouSure = 7,
-    eActionHelp = 8,
-} anon_enum_00945fea;
 
 struct _tdstBinarizedDataForMenu {
     int hText; /* +0x0 */
@@ -95,7 +58,7 @@ struct anon_0 {
 
 struct tdstMenu2DPages_ {
     GLI_tdstMaterial_* hMaterial; /* +0x0 */
-    anon_enum_009454b5 eTypePage; /* +0x4 */
+    tdeMenu2DPageType_ eTypePage; /* +0x4 */
     char Title[50]; /* +0x8 */
     char aText[10][50]; /* +0x3a */
     char abGrayed[10]; /* +0x22e */
@@ -162,7 +125,7 @@ int g_InGameMenu2DActivated;
 tdstMenu2DPages_ aMenu2DPages[35];
 int g_CurrentMenu2DPage;
 int g_hFixMaterialForMenu2D;
-anon_enum_00945fea g_CurrentActionMenu2D;
+tdeMenu2DAction_ g_CurrentActionMenu2D;
 int g_NoValidate;
 int g_NoGameShortcut;
 int g_NoBonusShortcut;
@@ -1134,7 +1097,7 @@ static inline void fn_vDrawHelpLines(void)
     {
         fn_vDrawHelpText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[35].hText), 658.0f);
     }
-    else if (g_CurrentMenu2DPage != g_StartMenuPage && g_2DMenuID != 1 && !g_ExitForbidden)
+    else if (g_CurrentMenu2DPage != g_StartMenuPage && g_2DMenuID != eMenuStart && !g_ExitForbidden)
     {
         fn_vDrawHelpText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[34].hText), 634.0f);
     }
@@ -1145,7 +1108,7 @@ static inline void fn_vDrawHelpLines(void)
             TXT_vAfficheSimpleWithShadow((GLD_tdstViewportAttributes_*)g_p_stVpt, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[36].hText), 800.0f, Y, 0.0f, 0xFFED9E4F);
         }
     }
-    if (g_2DMenuID != 1)
+    if (g_2DMenuID != eMenuStart)
     {
         if (!g_NoBonusShortcut)
         {

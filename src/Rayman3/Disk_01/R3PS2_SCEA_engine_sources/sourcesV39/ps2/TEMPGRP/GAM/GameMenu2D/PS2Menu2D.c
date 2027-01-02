@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/GLI.h"
+#include "r3/Menu2D.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -15,32 +16,6 @@ typedef enum anon_enum_0095d68a {
     eM2D_FIX = 1,
     eM2D_TITLE = 2,
 } anon_enum_0095d68a;
-
-typedef enum anon_enum_0095df49 {
-    eSaveFileTypePage = 0,
-    eLoadFileTypePage = 1,
-    eLevelTypePage = 2,
-    eGameTypePage = 3,
-    eOptionsTypePage = 4,
-    eControlOptionTypePage = 5,
-    eAudioOptionTypePage = 6,
-    eVideoOptionTypePage = 7,
-    eBonusTypePage = 8,
-    eArcadeTypePage = 9,
-    eCinematicTypePage = 10,
-    eXTraTypePage = 11,
-    eAlbumTypePage = 12,
-    eHallOfFameTypePage = 13,
-    eStartMenuTypePage = 14,
-    eCenterScreenTypePage = 15,
-    ePal60_1_TypePage = 16,
-    ePal60_2_TypePage = 17,
-    ePal60_3_TypePage = 18,
-    eProgressive_1_TypePage = 19,
-    eProgressive_2_TypePage = 20,
-    eProgressive_3_TypePage = 21,
-    eEndOfGamePage = 22,
-} anon_enum_0095df49;
 
 struct anon_0 {
     int TextureSpace; /* +0x0 */
@@ -105,7 +80,7 @@ struct tdstMenuCacheEntry_ {
 
 struct tdstMenu2DPages_ {
     GLI_tdstMaterial_* hMaterial; /* +0x0 */
-    anon_enum_0095df49 eTypePage; /* +0x4 */
+    tdeMenu2DPageType_ eTypePage; /* +0x4 */
     char Title[50]; /* +0x8 */
     char aText[10][50]; /* +0x3a */
     char abGrayed[10]; /* +0x22e */
