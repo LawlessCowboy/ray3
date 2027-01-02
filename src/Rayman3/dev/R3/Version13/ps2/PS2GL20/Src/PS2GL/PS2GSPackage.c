@@ -1197,7 +1197,8 @@ void impPS2glSetGsRegister(int address, unsigned long value, unsigned long mask)
     } else {
         qwTemp.u64Data[0] = value & ~mask;
         qwTemp.u64Data[1] = 0;
-        qwTemp.ubData[8] = address; GsSendData(14, &qwTemp);
+        qwTemp.ubData[8] = address;
+        GsSendData(14, &qwTemp);
     }
 }
 
@@ -1352,7 +1353,25 @@ void GsUpdate(void)
     pDmaTag->p[0] = 0x11000000;
     pDmaTag->p[1] = (iRegs + 1) | 0x50000000;
     g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iRegs + 2);
-    if (g_gsContext.iBufCount > 1) { unsigned long iCount; _sceDmaTag* pNewTag; g_gsContext.pCurTag->EOP = 1; iCount = g_gsContext.iBufCount; pNewTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail; pNewTag->qwc = iCount; pNewTag->mark = 0; pNewTag->id = 0x10; pNewTag->p[0] = 0x11000000; pNewTag->p[1] = iCount | 0x50000000; memcpy(pNewTag + 1, g_gsContext.PackageBuffer, iCount * 16); g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iCount + 1); } g_gsContext.iRegs = 0; g_gsContext.iBufCount = 1; g_gsContext.pqCurrent = &g_gsContext.PackageBuffer[1]; g_gsContext.pCurTag = (anon_1*)&g_gsContext.PackageBuffer[0]; gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
+    if (g_gsContext.iBufCount > 1) {
+        unsigned long iCount;
+        _sceDmaTag* pNewTag;
+        g_gsContext.pCurTag->EOP = 1;
+        iCount = g_gsContext.iBufCount;
+        pNewTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail;
+        pNewTag->qwc = iCount;
+        pNewTag->mark = 0;
+        pNewTag->id = 0x10;
+        pNewTag->p[0] = 0x11000000;
+        pNewTag->p[1] = iCount | 0x50000000;
+        memcpy(pNewTag + 1, g_gsContext.PackageBuffer, iCount * 16);
+        g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iCount + 1);
+    }
+    g_gsContext.iRegs = 0;
+    g_gsContext.iBufCount = 1;
+    g_gsContext.pqCurrent = &g_gsContext.PackageBuffer[1];
+    g_gsContext.pCurTag = (anon_1*)&g_gsContext.PackageBuffer[0];
+    gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
 }
 
 void GsUpdateLimited(void)
@@ -1372,10 +1391,38 @@ void GsUpdateLimited(void)
     if (VU1BufferFreeSpace() < 6)
         impPS2glFlush();
     g_gsContext.GlobalModFlgs.flags |= g_gsContext.ModFlgs.flags;
-    if (g_gsContext.ModFlgs.bits.PRMODECONT_Modified) { iRegs++; qword.u64Data[0] = g_gsContext.PRMODECONT.u64; qword.ubData[8] = 0x1A; *pqCurrent = qword; pqCurrent++; g_gsContext.ModFlgs.bits.PRMODECONT_Modified = 0; }
-    if (g_gsContext.ModFlgs.bits.PRMODE_Modified) { iRegs++; qword.u64Data[0] = g_gsContext.PRMODE.u64; qword.ubData[8] = 0x1B; *pqCurrent = qword; pqCurrent++; g_gsContext.ModFlgs.bits.PRMODE_Modified = 0; }
-    if (g_gsContext.ModFlgs.bits.ALPHA_1_Modified) { iRegs++; qword.u64Data[0] = g_gsContext.ALPHA_1.u64; qword.ubData[8] = 0x42; *pqCurrent = qword; pqCurrent++; g_gsContext.ModFlgs.bits.ALPHA_1_Modified = 0; }
-    if (g_gsContext.ModFlgs.bits.FOGCOL_Modified) { iRegs++; qword.u64Data[0] = g_gsContext.FOGCOL.u64; qword.ubData[8] = 0x3D; *pqCurrent = qword; pqCurrent++; g_gsContext.ModFlgs.bits.FOGCOL_Modified = 0; }
+    if (g_gsContext.ModFlgs.bits.PRMODECONT_Modified) {
+        iRegs++;
+        qword.u64Data[0] = g_gsContext.PRMODECONT.u64;
+        qword.ubData[8] = 0x1A;
+        *pqCurrent = qword;
+        pqCurrent++;
+        g_gsContext.ModFlgs.bits.PRMODECONT_Modified = 0;
+    }
+    if (g_gsContext.ModFlgs.bits.PRMODE_Modified) {
+        iRegs++;
+        qword.u64Data[0] = g_gsContext.PRMODE.u64;
+        qword.ubData[8] = 0x1B;
+        *pqCurrent = qword;
+        pqCurrent++;
+        g_gsContext.ModFlgs.bits.PRMODE_Modified = 0;
+    }
+    if (g_gsContext.ModFlgs.bits.ALPHA_1_Modified) {
+        iRegs++;
+        qword.u64Data[0] = g_gsContext.ALPHA_1.u64;
+        qword.ubData[8] = 0x42;
+        *pqCurrent = qword;
+        pqCurrent++;
+        g_gsContext.ModFlgs.bits.ALPHA_1_Modified = 0;
+    }
+    if (g_gsContext.ModFlgs.bits.FOGCOL_Modified) {
+        iRegs++;
+        qword.u64Data[0] = g_gsContext.FOGCOL.u64;
+        qword.ubData[8] = 0x3D;
+        *pqCurrent = qword;
+        pqCurrent++;
+        g_gsContext.ModFlgs.bits.FOGCOL_Modified = 0;
+    }
     ((anon_10*)pCurTag)->u64Data[0] = 0;
     ((anon_10*)pCurTag)->u64Data[1] = 0;
     pCurTag->NLOOP = iRegs;
@@ -1389,7 +1436,25 @@ void GsUpdateLimited(void)
     pDmaTag->p[0] = 0x11000000;
     pDmaTag->p[1] = (iRegs + 1) | 0x50000000;
     g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iRegs + 2);
-    if (g_gsContext.iBufCount > 1) { unsigned long iCount; _sceDmaTag* pNewTag; g_gsContext.pCurTag->EOP = 1; iCount = g_gsContext.iBufCount; pNewTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail; pNewTag->qwc = iCount; pNewTag->mark = 0; pNewTag->id = 0x10; pNewTag->p[0] = 0x11000000; pNewTag->p[1] = iCount | 0x50000000; memcpy(pNewTag + 1, g_gsContext.PackageBuffer, iCount * 16); g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iCount + 1); } g_gsContext.iRegs = 0; g_gsContext.iBufCount = 1; g_gsContext.pqCurrent = &g_gsContext.PackageBuffer[1]; g_gsContext.pCurTag = (anon_1*)&g_gsContext.PackageBuffer[0]; gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
+    if (g_gsContext.iBufCount > 1) {
+        unsigned long iCount;
+        _sceDmaTag* pNewTag;
+        g_gsContext.pCurTag->EOP = 1;
+        iCount = g_gsContext.iBufCount;
+        pNewTag = (_sceDmaTag*)g_PS2glContext.pVIFIBufTail;
+        pNewTag->qwc = iCount;
+        pNewTag->mark = 0;
+        pNewTag->id = 0x10;
+        pNewTag->p[0] = 0x11000000;
+        pNewTag->p[1] = iCount | 0x50000000;
+        memcpy(pNewTag + 1, g_gsContext.PackageBuffer, iCount * 16);
+        g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFIBufTail + (iCount + 1);
+    }
+    g_gsContext.iRegs = 0;
+    g_gsContext.iBufCount = 1;
+    g_gsContext.pqCurrent = &g_gsContext.PackageBuffer[1];
+    g_gsContext.pCurTag = (anon_1*)&g_gsContext.PackageBuffer[0];
+    gifSetTag(g_gsContext.pCurTag, 1, 0, 0, 0, 0, 0, 0);
 }
 
 void GsUpdateRegisters(void)

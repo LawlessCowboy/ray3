@@ -277,7 +277,8 @@ void* fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel)
         p_uaMyFreeSpace = (tdstFreeCell_*)p_stMyBlockInfo->p_cFirstFree;
         p_uaBeforeMyFreeSpace = p_uaMyFreeSpace;
         while ((p_uaMyFreeSpace != (tdstFreeCell_*)0) && !b_ucFound) {
-            if (((char*)p_uaMyFreeSpace < (char*)p_stMyBlockInfo->p_cBeginBlock) || ((char*)p_uaMyFreeSpace > (char*)p_stMyBlockInfo->p_cEndBlock)) {
+            if (((char*)p_uaMyFreeSpace < (char*)p_stMyBlockInfo->p_cBeginBlock)
+                || ((char*)p_uaMyFreeSpace > (char*)p_stMyBlockInfo->p_cEndBlock)) {
                 Erm_fn_v_UpdateLastError(0x1D, g_ucMmgModuleId, 0, 0x17, -1, 0xFF, 0xFF, 0);
             }
             if ((*p_uaMyFreeSpace) >= (tdstFreeCell_)ulSize) {
@@ -474,7 +475,8 @@ void Mmg_fn_vWhereIs(void* p_vPtr, unsigned short* p_uwModuleBlockId, void** pp_
         if (a_stMyBlockInfo != NULL) {
             for (ucBlockId = 0; (ucBlockId < g_a_ucBlocksNbInModule[ucModuleId]) && (*p_uwModuleBlockId == 0xFFFF); ucBlockId++, a_stMyBlockInfo++) {
                 if ((a_stMyBlockInfo != NULL) && ((char*)a_stMyBlockInfo->p_cBeginBlock != (char*)-1)) {
-                    if ((p_vPtr >= (void*)a_stMyBlockInfo->p_cBeginBlock) && (p_vPtr <= (void*)a_stMyBlockInfo->p_cEndBlock)) {
+                    if ((p_vPtr >= (void*)a_stMyBlockInfo->p_cBeginBlock)
+                        && (p_vPtr <= (void*)a_stMyBlockInfo->p_cEndBlock)) {
                         *p_uwModuleBlockId = (unsigned short)((ucModuleId << 8) | ucBlockId);
                         *pp_vBeginAdr = (void*)a_stMyBlockInfo->p_cBeginBlock;
                         lastModuleId = ucModuleId;

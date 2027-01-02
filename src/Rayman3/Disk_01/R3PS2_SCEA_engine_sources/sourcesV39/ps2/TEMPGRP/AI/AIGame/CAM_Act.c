@@ -261,7 +261,8 @@ tdstNodeInterpret_* fn_p_stCamCineInit(HIE_tdstSuperObject_* p_SuperObjPerso, td
         fn_vSetActionParamlValue(5, p_SuperObjPerso, g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
         CAM_fn_vForceCameraPos(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso));
         CAM_fn_vForceCameraTgt(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso), &stTempVector);
-        if (eMetaActionId == eMetaAction_CamCinePosATgtBTurnTgtH || eMetaActionId == eMetaAction_CamCinePosATgtBTurnTgtV)
+        if (eMetaActionId == eMetaAction_CamCinePosATgtBTurnTgtH
+            || eMetaActionId == eMetaAction_CamCinePosATgtBTurnTgtV)
         {
             fn_vSetActionParamp_stVertex(0, p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
         }

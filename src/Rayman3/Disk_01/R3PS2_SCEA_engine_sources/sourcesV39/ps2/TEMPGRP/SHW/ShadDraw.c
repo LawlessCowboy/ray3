@@ -793,8 +793,9 @@ inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
     }
 inline float SHW_fn_xComputeZofShadowPoint(MTH3D_tdstVector_* _p_stPickedPoint, MTH3D_tdstVector_* _p_stGlobalNormalOfPickedFace, float _xInvGlobalNormalxZ, float _xOffsetX, float _xOffsetY)
 {
-    return _p_stPickedPoint->xZ
-        - _xInvGlobalNormalxZ * (_p_stGlobalNormalOfPickedFace->xX * (_xOffsetX - _p_stPickedPoint->xX) + _p_stGlobalNormalOfPickedFace->xY * (_xOffsetY - _p_stPickedPoint->xY));
+    return _p_stPickedPoint->xZ - _xInvGlobalNormalxZ
+            * (_p_stGlobalNormalOfPickedFace->xX * (_xOffsetX - _p_stPickedPoint->xX)
+            + _p_stGlobalNormalOfPickedFace->xY * (_xOffsetY - _p_stPickedPoint->xY));
 }
 
 void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hHandleOfCharacter, HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask)
@@ -882,8 +883,8 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
             if ((fn_ulStandardGameGetCustomBitsSO(hHandleOfFather) & 0x200)
                 && M_bGetFlag(hHandleOfFather->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
             {
-                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hHandleOfFather, &stPickedPoint,
-                    &stGlobalNormalOfPickedFace, &hTest, NULL))
+                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hHandleOfFather,
+                        &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
                 {
                     bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
                 }
@@ -899,8 +900,8 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
                     if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200)
                         && M_bGetFlag(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
                     {
-                        if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso, &stPickedPoint,
-                            &stGlobalNormalOfPickedFace, &hTest, NULL))
+                        if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso,
+                                &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
                         {
                             bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
                         }
@@ -952,8 +953,9 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
                 hCollisionElement = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.hFirstElementOpt; i > 0; hCollisionElement++,
                 i--)
             {
-                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCollisionElement->hPointerOfSectorSO,
-                    &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB,
+                        hCollisionElement->hPointerOfSectorSO, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest,
+                        NULL))
                 {
                     bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
                 }

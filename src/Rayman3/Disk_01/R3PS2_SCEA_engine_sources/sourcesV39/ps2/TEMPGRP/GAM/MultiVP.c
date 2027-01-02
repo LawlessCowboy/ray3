@@ -1400,8 +1400,8 @@ void fn_vCreateViewPort(unsigned char _ucIndex)
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL);
     }
-    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex],
-        &g_stEngineStructure.a_stFixAttributes3D[_ucIndex]))
+    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice,
+            g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixAttributes3D[_ucIndex]))
     {
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL);
@@ -1443,8 +1443,8 @@ void fn_vCreateGameViewPort(unsigned char _ucIndex)
     }
     g_stEngineStructure.a_stGameAttributes3D[_ucIndex].p_stCam = 0;
     g_stEngineStructure.a_stGameAttributes3D[_ucIndex].xNear = 0;
-    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex],
-        &g_stEngineStructure.a_stGameAttributes3D[_ucIndex]))
+    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice,
+            g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stGameAttributes3D[_ucIndex]))
     {
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL);

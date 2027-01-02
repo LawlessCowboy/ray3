@@ -9,6 +9,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -72,7 +73,6 @@ char* fn_szFindPersonalTypeNameOfPersonalType(int otType);
 void Erm_fn_v_UpdateLastError(int, unsigned char, int, int, int, int, int, char*);
 void Erm_fn_ClearLastError(int);
 #ifndef M_GetEngineObject
-#define M_GetEngineObject(h) ((h)->ulTypeOfLinkedObject != 2 ? (tdstEngineObject_*)0 : (h)->hLinkedObject.p_stCharacter)
 #endif
 inline int MTH_M_xRealToLong(float xValue)
 {
@@ -152,14 +152,14 @@ tdstNodeInterpret_* fn_p_stNoActionKeyWord(HIE_tdstSuperObject_* p_SuperObjPerso
 
 tdstNodeInterpret_* fn_p_stMeKeyWord(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjPerso->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPerso->hLinkedObject.p_stCharacter;
+    p_stValue->uDummy.uParam.p_stEngObjValue = M_GetEngineObject(p_SuperObjPerso);
     p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }
 
 tdstNodeInterpret_* fn_p_stMainActorKeyWord(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.p_stEngObjValue = (MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->ulTypeOfLinkedObject != 2) ? NULL : MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter;
+    p_stValue->uDummy.uParam.p_stEngObjValue = M_GetEngineObject(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()));
     p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }
@@ -388,7 +388,9 @@ tdstNodeInterpret_* fn_p_stIfKeyWord(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
     {
         if (p_stTree->eType != E_ti_EndTree)
             p_stTree = fn_p_stSkipNode(p_stTreeInit, p_stTree + 1);
-        if (p_stTree->ucDepth == p_stTreeInit->ucDepth && p_stTree->eType == E_ti_KeyWord && p_stTree->uDummy.uId.eKeyWordId == eKeyWord_Else)
+        if (p_stTree->ucDepth == p_stTreeInit->ucDepth
+            && p_stTree->eType == E_ti_KeyWord
+            && p_stTree->uDummy.uId.eKeyWordId == eKeyWord_Else)
             p_stTree++;
     }
     p_stValue->uDummy.uParam.lValue = 0;

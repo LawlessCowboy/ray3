@@ -313,8 +313,10 @@ static inline unsigned int TestTimeOfCheapCharacter(unsigned int ulInd)
     pCheapList->lIndOfReactivateCharacter = 0;
     if (pCheapList->lTimer != 0) {
         for (i = 0; i < pCheapList->NumberOfCheapCharacter; i++) {
-            if (pCheapList->List[i].cActivity == 0 && pCheapList->List[i].lTakenTime != 0
-                && g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pCheapList->List[i].lTakenTime >= pCheapList->lTimer) {
+            if (pCheapList->List[i].cActivity == 0
+                && pCheapList->List[i].lTakenTime != 0
+                && g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pCheapList->List[i].lTakenTime
+                    >= pCheapList->lTimer) {
                 pCheapList->List[i].cActivity = 1;
                 pCheapList->lIndOfReactivateCharacter = i;
                 pCheapList->List[i].lTakenTime = 0;

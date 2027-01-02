@@ -199,7 +199,9 @@ inline float CAM_M_xAbs(float _xValue)
 
 inline unsigned char CAM_M_bIsNullVector(MTH3D_tdstVector_* _p_stV)
 {
-    return CAM_M_bIsNullWithEpsilon(_p_stV->xX) && CAM_M_bIsNullWithEpsilon(_p_stV->xY) && CAM_M_bIsNullWithEpsilon(_p_stV->xZ);
+    return CAM_M_bIsNullWithEpsilon(_p_stV->xX)
+        && CAM_M_bIsNullWithEpsilon(_p_stV->xY)
+        && CAM_M_bIsNullWithEpsilon(_p_stV->xZ);
 }
 
 inline void CAM_M_vNormalizeVector(MTH3D_tdstVector_* _p_stV)
@@ -243,7 +245,9 @@ inline float MTH_xAbs(float _xValue)
 }
 inline unsigned char MEC_fn_bIsNullVector(MTH3D_tdstVector_* p_stVector)
 {
-    return (unsigned char)((MTH_xAbs(p_stVector->xX) < 0.001f) && (MTH_xAbs(p_stVector->xY) < 0.001f) && (MTH_xAbs(p_stVector->xZ) < 0.001f));
+    return (unsigned char)((MTH_xAbs(p_stVector->xX) < 0.001f)
+        && (MTH_xAbs(p_stVector->xY) < 0.001f)
+        && (MTH_xAbs(p_stVector->xZ) < 0.001f));
 }
 inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
 {
@@ -960,7 +964,8 @@ DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(DNM_stMecObstacle* _p_stObstac
         MAT_fn_vSetIdentity(&stBeginMatrix);
         MAT_fn_vSetIdentity(&stEndMatrix);
 
-        if (!CAM_fn_cCompareVectors(p_stComputedCurrentPosition, p_stComputedWantedPosition, 0.02f) || !(p_stMACDPID->m_uwData9 & 0x100))
+        if (!CAM_fn_cCompareVectors(p_stComputedCurrentPosition, p_stComputedWantedPosition, 0.02f)
+            || !(p_stMACDPID->m_uwData9 & 0x100))
         {
             do
             {
@@ -1079,7 +1084,9 @@ DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(DNM_stMecObstacle* _p_stObstac
                     /* Matches only under 3.0.3-pad7b-spunfold, which keeps retail's
                        unfolded stack-array base ('addiu base,sp,0x1f0; addu base,base,off')
                        for plain indexing; stock 3.0.3 folds it ('addu off,sp; addiu 0x1f0'). */
-                    if (uiNumNormals <= 1 || CAM_M_bEqualVector(p_stObstacleNorm, &a_stNormals[uiNumNormals - 1]) || uiNumCross == 5)
+                    if (uiNumNormals <= 1
+                        || CAM_M_bEqualVector(p_stObstacleNorm, &a_stNormals[uiNumNormals - 1])
+                        || uiNumCross == 5)
                     {
                         p_stReport->m_cBitField |= 2;
                         break;
@@ -1292,7 +1299,8 @@ DNM_stDynamics* DNM_p_stDynamicsCameraMechanics(DNM_stDynamics* _p_stDynamics, H
 
     DNM_p_stDynamicsCameraParsing(_p_stDynamics, _hSupObj, _p_stParsingDatas, _xDT);
     CAM_M_vCopyVectorWords(&stPosition, &_p_stParsingDatas->stPosition);
-    if (DNM_p_stObstacleCameraObstacle(&stObstacle, _p_stDynamics, _p_stParsingDatas, _hSupObj, &stPosition, &stPosition1, _xDT) == NULL)
+    if (DNM_p_stObstacleCameraObstacle(&stObstacle, _p_stDynamics, _p_stParsingDatas, _hSupObj, &stPosition,
+            &stPosition1, _xDT) == NULL)
     {
         return NULL;
     }

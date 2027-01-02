@@ -12,6 +12,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/MTH3DVec.h"
+#include "r3/DNMFlags.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -122,7 +123,7 @@ static inline unsigned char fn_bIsMiscFlag80(tdstStandardGame_* p_stStdGame)
 }
 static inline int fn_bHasEndFlag4000(DNM_stDynamics* p_stDyn)
 {
-    return (p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0;
+    return DNM_M_bDynamicsIsCollisionReport(p_stDyn);
 }
 /* The target writes COP0 register 24 (mtc0 zero, $24); C cannot express it.
  * Spelled with the R5900 alias mtbpc, MWCC schedules it like an ordinary

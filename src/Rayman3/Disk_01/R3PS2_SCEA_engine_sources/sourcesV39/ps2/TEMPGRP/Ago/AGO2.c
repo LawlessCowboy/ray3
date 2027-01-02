@@ -597,8 +597,9 @@ AGO2_Part_* AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D_* Position, AG
     p->xLimit = 0.0f;
     p->Channel = 0;
 
-    if (g_pAGO2Types[ulParticleType].pCreationFunction(ulParticleType, p, Position, Direction, Vector1, Vector2, Vector3, Vector4,
-        pMaterial1, pMaterial2, xParam1, xParam2, xParam3, xParam4, pLaunchingCharacter, ParticleNumber))
+    if (g_pAGO2Types[ulParticleType].pCreationFunction(ulParticleType, p, Position, Direction, Vector1, Vector2,
+            Vector3, Vector4, pMaterial1, pMaterial2, xParam1, xParam2, xParam3, xParam4, pLaunchingCharacter,
+            ParticleNumber))
         g_ulNumberOfAgos2++;
 
     return p;
@@ -791,8 +792,8 @@ void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned i
 void AGO2_DisplayOrdinarySprite(AGO2_Part_* p)
 {
     GLI_vSetGlobalAlpha(p->xTransparency);
-    if (GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)&p->Position, (GLI_tdstMaterial_*)p->pMaterial1, p->xSize[0], p->xSize[1],
-        (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime))
+    if (GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)&p->Position, (GLI_tdstMaterial_*)p->pMaterial1, p->xSize[0],
+            p->xSize[1], (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime))
 
         p->ulType |= 1;
 }
@@ -1352,7 +1353,8 @@ void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
         MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
         AGO2_vNormalizeV4D(&v1);
         if (pParticleArray->Position.xZ < p->xLimit
-            || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ) < 0.8f)
+            || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ,
+                AGO_g_CameraDirectionForRain.xZ) < 0.8f)
         {
             RandomValue = AGO2_M_xRand(10.0f, 100.0f);
             RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
@@ -1545,7 +1547,8 @@ void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AG
         MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
         AGO2_vNormalizeV4D(&v1);
         if (pParticleArray->Position.xZ < p->xLimit
-            || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ) < 0.8f)
+            || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ,
+                AGO_g_CameraDirectionForRain.xZ) < 0.8f)
         {
             float RandomValue;
             float RandomValueX;

@@ -836,11 +836,13 @@ short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIn
     for (uc = 0; uc < _ucNbTargets; uc++)
     {
         pEndPhysicalObject = ((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_xEndIndexInObjectTable[uc]].h_Target;
-        if (GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet) != GLI_lGetVisualSetNumbertOfLOD(pEndPhysicalObject->_hVisualSet))
+        if (GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet)
+                != GLI_lGetVisualSetNumbertOfLOD(pEndPhysicalObject->_hVisualSet))
             return -1;
         for (j = 0; j < GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet); j++)
         {
-            if (pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints != pEndPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints)
+            if (pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints
+                    != pEndPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints)
             {
                 printf("***** MORPHING IMPOSSIBLE : %d != %d *******\n",
                     pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints,
@@ -860,7 +862,9 @@ short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIn
         for (j = 0; j < 50; j++)
         {
             mp = &g_MorphTasksList[j];
-            if (!mp->bInUse && mp->pOriginalPhysicalObject == pStartPhysicalObject && !g_MorphTasksList[j].ucbMarkedForTermination)
+            if (!mp->bInUse
+                && mp->pOriginalPhysicalObject == pStartPhysicalObject
+                && !g_MorphTasksList[j].ucbMarkedForTermination)
             {
                 xMorphListIndex = j;
                 bCreateObject = 0;
@@ -929,9 +933,11 @@ short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIn
         for (uc = 0; uc < _ucNbTargets; uc++)
         {
             pEndPhysicalObject = ((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_xEndIndexInObjectTable[uc]].h_Target;
-            if (pEndPhysicalObject->_hCollideBoundingVolume != NULL && pStartPhysicalObject->_hCollideBoundingVolume != NULL)
+            if (pEndPhysicalObject->_hCollideBoundingVolume != NULL
+                && pStartPhysicalObject->_hCollideBoundingVolume != NULL)
             {
-                if (pEndPhysicalObject->_hCollideBoundingVolume->xRadius < pStartPhysicalObject->_hCollideBoundingVolume->xRadius)
+                if (pEndPhysicalObject->_hCollideBoundingVolume->xRadius
+                        < pStartPhysicalObject->_hCollideBoundingVolume->xRadius)
                     pNewPhysicalObject->_hCollideBoundingVolume = pStartPhysicalObject->_hCollideBoundingVolume;
                 else
                     pNewPhysicalObject->_hCollideBoundingVolume = pEndPhysicalObject->_hCollideBoundingVolume;
@@ -939,9 +945,11 @@ short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIn
             else
                 pNewPhysicalObject->_hCollideBoundingVolume = pStartPhysicalObject->_hCollideBoundingVolume;
 
-            if (pEndPhysicalObject->_hVisualBoundingVolume != NULL && pStartPhysicalObject->_hVisualBoundingVolume != NULL)
+            if (pEndPhysicalObject->_hVisualBoundingVolume != NULL
+                && pStartPhysicalObject->_hVisualBoundingVolume != NULL)
             {
-                if (pEndPhysicalObject->_hVisualBoundingVolume->xRadius < pStartPhysicalObject->_hVisualBoundingVolume->xRadius)
+                if (pEndPhysicalObject->_hVisualBoundingVolume->xRadius
+                        < pStartPhysicalObject->_hVisualBoundingVolume->xRadius)
                     pNewPhysicalObject->_hVisualBoundingVolume = pStartPhysicalObject->_hVisualBoundingVolume;
                 else
                     pNewPhysicalObject->_hVisualBoundingVolume = pEndPhysicalObject->_hVisualBoundingVolume;
@@ -1064,9 +1072,11 @@ short MOR_fn_xMorphing2(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartI
         for (uc = 0; uc < _ucNbTargets; uc++)
         {
             pEndPhysicalObject = ((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_xEndIndexInObjectTable[uc]].h_Target;
-            if (pEndPhysicalObject->_hCollideBoundingVolume != NULL && pStartPhysicalObject->_hCollideBoundingVolume != NULL)
+            if (pEndPhysicalObject->_hCollideBoundingVolume != NULL
+                && pStartPhysicalObject->_hCollideBoundingVolume != NULL)
             {
-                if (pEndPhysicalObject->_hCollideBoundingVolume->xRadius < pStartPhysicalObject->_hCollideBoundingVolume->xRadius)
+                if (pEndPhysicalObject->_hCollideBoundingVolume->xRadius
+                        < pStartPhysicalObject->_hCollideBoundingVolume->xRadius)
                     pNewPhysicalObject->_hCollideBoundingVolume = pStartPhysicalObject->_hCollideBoundingVolume;
                 else
                     pNewPhysicalObject->_hCollideBoundingVolume = pEndPhysicalObject->_hCollideBoundingVolume;
@@ -1074,9 +1084,11 @@ short MOR_fn_xMorphing2(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartI
             else
                 pNewPhysicalObject->_hCollideBoundingVolume = pStartPhysicalObject->_hCollideBoundingVolume;
 
-            if (pEndPhysicalObject->_hVisualBoundingVolume != NULL && pStartPhysicalObject->_hVisualBoundingVolume != NULL)
+            if (pEndPhysicalObject->_hVisualBoundingVolume != NULL
+                && pStartPhysicalObject->_hVisualBoundingVolume != NULL)
             {
-                if (pEndPhysicalObject->_hVisualBoundingVolume->xRadius < pStartPhysicalObject->_hVisualBoundingVolume->xRadius)
+                if (pEndPhysicalObject->_hVisualBoundingVolume->xRadius
+                        < pStartPhysicalObject->_hVisualBoundingVolume->xRadius)
                     pNewPhysicalObject->_hVisualBoundingVolume = pStartPhysicalObject->_hVisualBoundingVolume;
                 else
                     pNewPhysicalObject->_hVisualBoundingVolume = pEndPhysicalObject->_hVisualBoundingVolume;
@@ -1343,7 +1355,8 @@ void fn_vLastDeinitMorphTaskList(void)
         if (mp->bInUse)
         {
             hSuperObject = mp->hActorSuperObject;
-            if (fn_bIsInFix((hSuperObject->ulTypeOfLinkedObject != 2) ? NULL : hSuperObject->hLinkedObject.p_stSuperObject))
+            if (fn_bIsInFix((hSuperObject->ulTypeOfLinkedObject != 2) ? NULL
+                    : hSuperObject->hLinkedObject.p_stSuperObject))
                 continue;
             MOR_fn_vFreeMorphTask(mp);
         }

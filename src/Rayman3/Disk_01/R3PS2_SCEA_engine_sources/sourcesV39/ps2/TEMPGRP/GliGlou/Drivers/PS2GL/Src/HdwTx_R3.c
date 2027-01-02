@@ -2271,7 +2271,8 @@ void GLI_vFreeTextureBloc(unsigned int TextureBlocId)
         for (lTextureCounter = 0; lTextureCounter < 400; lTextureCounter++)
         {
             if (((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] != 0xC0DE0005
-                && (((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] == ChannelLow || ((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] == ChannelHigh))
+                && (((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] == ChannelLow
+                    || ((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] == ChannelHigh))
             {
                 p_stTexture = ((GLI_tdstTexture_**)gs_aDEFTableOfTextureAlreadyRead)[lTextureCounter];
                 if (p_stTexture)

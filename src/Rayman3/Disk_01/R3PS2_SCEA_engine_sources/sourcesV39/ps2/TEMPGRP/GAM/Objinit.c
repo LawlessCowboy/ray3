@@ -13,6 +13,7 @@
 #include "r3/Flags.h"
 #include "r3/LST2Dyn.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -239,12 +240,12 @@ void fn_vDestroyAllHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
         } while (p_stChild != (HIE_tdstSuperObject_*)0);
     }
     HIE_fn_vIsolate(p_stSuperObject);
-    switch (p_stSuperObject->ulTypeOfLinkedObject) { case 2: if (!fn_ucIsAnAlwaysObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+    switch (p_stSuperObject->ulTypeOfLinkedObject) { case 2: if (!fn_ucIsAnAlwaysObject(M_GetEngineObject(p_stSuperObject)))
     {
         {
-            if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+            if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)))
             {
-                fn_vDesinitOneObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter, OTI_MapLoaded);
+                fn_vDesinitOneObject(M_GetEngineObject(p_stSuperObject), OTI_MapLoaded);
             }
             else
             {
@@ -268,13 +269,13 @@ void fn_vDestroyAllHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
     } break; default: break; }
     if (p_stSuperObject->ulTypeOfLinkedObject == 2)
     {
-        if (fn_ucIsAnAlwaysObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+        if (fn_ucIsAnAlwaysObject(M_GetEngineObject(p_stSuperObject)))
         {
             return;
         }
-        if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+        if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)))
         {
-            fn_vDesinitOneObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter, OTI_MapLoaded);
+            fn_vDesinitOneObject(M_GetEngineObject(p_stSuperObject), OTI_MapLoaded);
         }
     }
 }
@@ -455,10 +456,10 @@ void fn_vRemoveCharactersFromTransitionSector(HIE_tdstSuperObject_* _hSprObjSect
         }
         hPrevChar = hCharacter;
         hCharacterSO = hCharacter->hPointerOfCharacter;
-        if (fn_bIsInFix(hCharacterSO->ulTypeOfLinkedObject != 2 ? 0 : hCharacterSO->hLinkedObject.p_stCharacter))
+        if (fn_bIsInFix(M_GetEngineObject(hCharacterSO)))
             hPrevChar = NULL;
         else
-            fn_vKillEngineObject(hCharacterSO->ulTypeOfLinkedObject != 2 ? 0 : hCharacterSO->hLinkedObject.p_stCharacter);
+            fn_vKillEngineObject(M_GetEngineObject(hCharacterSO));
     }
     if (hPrevChar)
     {
@@ -529,11 +530,11 @@ void fn_vPartiallyDestroyHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
     switch (p_stSuperObject->ulTypeOfLinkedObject)
     {
     case 2:
-        if (!fn_ucIsAnAlwaysObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+        if (!fn_ucIsAnAlwaysObject(M_GetEngineObject(p_stSuperObject)))
         {
-            if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+            if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)))
             {
-                fn_vDesinitOneObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter, OTI_MapLoaded);
+                fn_vDesinitOneObject(M_GetEngineObject(p_stSuperObject), OTI_MapLoaded);
             }
             else
             {
@@ -544,15 +545,15 @@ void fn_vPartiallyDestroyHierarchy(HIE_tdstSuperObject_* p_stSuperObject)
     }
     if (p_stSuperObject->ulTypeOfLinkedObject == 2)
     {
-        if (fn_ucIsAnAlwaysObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+        if (fn_ucIsAnAlwaysObject(M_GetEngineObject(p_stSuperObject)))
         {
             return;
         }
-        if (!fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter))
+        if (!fn_bIsInFix(M_GetEngineObject(p_stSuperObject)))
         {
             return;
         }
-        fn_vDesinitOneObject(p_stSuperObject->ulTypeOfLinkedObject != 2 ? 0 : p_stSuperObject->hLinkedObject.p_stCharacter, OTI_MapLoaded);
+        fn_vDesinitOneObject(M_GetEngineObject(p_stSuperObject), OTI_MapLoaded);
     }
 }
 
@@ -605,7 +606,8 @@ void fn_vForceActiveAnObject(tdstEngineObject_* p_stObject)
     tdstAnim3d_* p_stCurrentAnim;
     MTH3D_tdstVector_ hPosition;
 
-    if (fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame)->hFatherDyn == (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)
+    if (fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame)->hFatherDyn
+            == (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)
     {
         if (fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame)->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
         {
@@ -649,7 +651,8 @@ void fn_vDesactiveAnObject(tdstEngineObject_* p_stObject)
     PLA_fn_vDesInitAllChildOfCharacter(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), p_stObject);
     SND_fn_vKillObjectSound2(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), g_lSoundObjectTypeAnim);
 
-    if (!M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1) && M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 2) == 1)
+    if (!M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1)
+        && M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 2) == 1)
     {
         p_stObject->h_StandardGame->ucMiscFlags &= 0xFD;
         p_stObject->h_StandardGame->ucMiscFlags &= 0xFE;
@@ -722,7 +725,11 @@ void fn_vReInitActorsWhenSectorBecomesActive(HIE_tdstSuperObject_* _hSector)
         hCharacterList = hNextCharacterList, hCharacterList ? hNextCharacterList = hNextCharacterList->hNextBrotherDyn : 0)
     {
         p_stTreatObject = hCharacterList->hPointerOfCharacter->hLinkedObject.p_stCharacter;
-        if ((M_bGetFlag(p_stTreatObject->h_StandardGame->ucMiscFlags, 1) && (p_stTreatObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 0 || p_stTreatObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 1)) || (!M_bGetFlag(p_stTreatObject->h_StandardGame->ucMiscFlags, 1) && p_stTreatObject->h_StandardGame->eInitFlagWhenOutOfZone == 0))
+        if ((M_bGetFlag(p_stTreatObject->h_StandardGame->ucMiscFlags, 1)
+                && (p_stTreatObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 0
+                    || p_stTreatObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 1))
+            || (!M_bGetFlag(p_stTreatObject->h_StandardGame->ucMiscFlags, 1)
+                && p_stTreatObject->h_StandardGame->eInitFlagWhenOutOfZone == 0))
         {
             if (!fn_ucIsAnAlwaysObject(p_stTreatObject) && g_DEMO_KeybTest != 2)
                 fn_vInitOneObject(p_stTreatObject, 4);
@@ -756,7 +763,8 @@ void fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject_* hCharacter, HIE
                 hActivityListInPreviousSector = hPreviousSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; j > 0; j--,
                 hActivityListInPreviousSector++)
             {
-                if (hActivityListInPreviousSector->hPointerOfSectorSO == hActivityListInActiveSector->hPointerOfSectorSO)
+                if (hActivityListInPreviousSector->hPointerOfSectorSO
+                        == hActivityListInActiveSector->hPointerOfSectorSO)
                     bSectorWasAndIsActive = 1;
             }
         }
@@ -876,9 +884,11 @@ void fn_vInitAllObjectTree(tdeObjectTreeInit_ eObjIniType, HIE_tdstSuperObject_*
                 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 2
                 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 3
                 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 4
-                || (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 5 && !M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1)))
+                || (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 5
+                    && !M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1)))
             {
-                if (eObjIniType == OTI_LoadSavedGame && fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 4)
+                if (eObjIniType == OTI_LoadSavedGame
+                    && fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 4)
                     fn_vInitOneObject(p_stObject, OTI_ReinitTheMap);
                 else
                     fn_vInitOneObject(p_stObject, eObjIniType);
@@ -899,8 +909,10 @@ void fn_vInitAllObjectTree(tdeObjectTreeInit_ eObjIniType, HIE_tdstSuperObject_*
             if (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 0
                 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 1
                 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 2
-                || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 5 && !M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1))
-                || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 3 && !M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1)))
+                || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 5
+                    && !M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1))
+                || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 3
+                    && !M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1)))
             {
                 fn_vInitOneObject(p_stObject, eObjIniType);
             }

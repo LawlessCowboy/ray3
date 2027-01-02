@@ -441,10 +441,10 @@ unsigned char fn_ucFFBIntensityAtTime(INO_stForceFeedBack* _p_stFFB, unsigned in
 
     if ((_ulCurrentTime >= _p_stFFB->m_ulInUseSince) &&
         (_ulCurrentTime <= _p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime)) {
-        return (unsigned char)(((float)_ulCurrentTime - (float)_p_stFFB->m_ulInUseSince) *
-                               ((float)_p_stFFB->m_ucConstantValue - (float)_p_stFFB->m_ucFadeInStartValue) /
-                               ((float)(_p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime) - (float)_p_stFFB->m_ulInUseSince) +
-                               (float)_p_stFFB->m_ucFadeInStartValue);
+        return (unsigned char)(((float)_ulCurrentTime - (float)_p_stFFB->m_ulInUseSince)
+                * ((float)_p_stFFB->m_ucConstantValue - (float)_p_stFFB->m_ucFadeInStartValue)
+                / ((float)(_p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime) - (float)_p_stFFB->m_ulInUseSince)
+                + (float)_p_stFFB->m_ucFadeInStartValue);
     }
 
     if ((_p_stFFB->m_lConstantTime < 0) ||
@@ -453,11 +453,12 @@ unsigned char fn_ucFFBIntensityAtTime(INO_stForceFeedBack* _p_stFFB, unsigned in
         return _p_stFFB->m_ucConstantValue;
     }
 
-    return (unsigned char)(((float)_ulCurrentTime - (float)(_p_stFFB->m_lConstantTime + (_p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime))) *
-                           ((float)_p_stFFB->m_ucFadeOutStopValue - (float)_p_stFFB->m_ucConstantValue) /
-                           ((float)_p_stFFB->m_ulInUseUntil
-                               - (float)(_p_stFFB->m_lConstantTime + (_p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime))) +
-                           (float)_p_stFFB->m_ucConstantValue);
+    return (unsigned char)(((float)_ulCurrentTime
+            - (float)(_p_stFFB->m_lConstantTime + (_p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime)))
+            * ((float)_p_stFFB->m_ucFadeOutStopValue - (float)_p_stFFB->m_ucConstantValue)
+            / ((float)_p_stFFB->m_ulInUseUntil
+            - (float)(_p_stFFB->m_lConstantTime + (_p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime)))
+            + (float)_p_stFFB->m_ucConstantValue);
 }
 
 int INO_fn_bIsSmallActuatorActivated(unsigned int _ulCurrentTime, INO_stForceFeedBack* _p_stFFB)

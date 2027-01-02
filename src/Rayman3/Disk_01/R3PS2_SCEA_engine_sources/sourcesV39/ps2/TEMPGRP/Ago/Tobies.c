@@ -140,7 +140,8 @@ void Toby_AddSegment(unsigned int IDNumber, MTH3D_tdstVector_* pPos1, MTH3D_tdst
     /* Matching idiom for the unfolded member offset (byte/char* base plus offset, dead scaled-index
        assignment); found by scanning matched functions. Not original source and needs cleaning up. */
     iIndex = IDNumber * sizeof(_Toby_);
-    if (*(unsigned int*)((char*)&((_Toby_*)Toby_g_Container)->NbActualSegments + iIndex) < *(unsigned int*)((char*)Toby_g_Container + iIndex))
+    if (*(unsigned int*)((char*)&((_Toby_*)Toby_g_Container)->NbActualSegments + iIndex)
+            < *(unsigned int*)((char*)Toby_g_Container + iIndex))
     {
         param0 = *(_Toby_Part_**)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex)
             + (*(unsigned int*)((char*)&((_Toby_*)Toby_g_Container)->NbActualSegments + iIndex))++;

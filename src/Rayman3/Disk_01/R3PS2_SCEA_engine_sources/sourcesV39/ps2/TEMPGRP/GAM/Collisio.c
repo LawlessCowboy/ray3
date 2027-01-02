@@ -92,14 +92,16 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject_* hCharacter, CO
     hDynamicCollSet = hCharacter->hLinkedObject.p_stCharacter->h_CollSet;
     hStaticCollSet = hStaticCharacter->hLinkedObject.p_stCharacter->h_CollSet;
 
-    if (CS_fn_ucGetCharacterPriority(hDynamicCollSet) < (hStaticCollSet ? CS_fn_ucGetCharacterPriority(hStaticCollSet) : 0))
+    if (CS_fn_ucGetCharacterPriority(hDynamicCollSet)
+            < (hStaticCollSet ? CS_fn_ucGetCharacterPriority(hStaticCollSet) : 0))
         return;
 
     hMainChar = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
 
     if (hDynamicCollSet)
     {
-        if (fn_bCollSetGetCharacterNoCollisionWithProjectile(hDynamicCollSet) && (fn_ulStandardGameGetCustomBitsSO(hStaticCharacter) & 0x8))
+        if (fn_bCollSetGetCharacterNoCollisionWithProjectile(hDynamicCollSet)
+            && (fn_ulStandardGameGetCustomBitsSO(hStaticCharacter) & 0x8))
             return;
 
         if (hStaticCharacter == hMainChar)
@@ -114,7 +116,8 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject_* hCharacter, CO
 
     if (hStaticCollSet)
     {
-        if (fn_bCollSetGetCharacterNoCollisionWithProjectile(hStaticCollSet) && (fn_ulStandardGameGetCustomBitsSO(hCharacter) & 0x8))
+        if (fn_bCollSetGetCharacterNoCollisionWithProjectile(hStaticCollSet)
+            && (fn_ulStandardGameGetCustomBitsSO(hCharacter) & 0x8))
             return;
 
         if (hMainChar == hCharacter)
@@ -132,8 +135,8 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject_* hCharacter, CO
     if (hBoundingVolumeCharacter && hBoundingVolumeStaticCharacter)
     {
         if (!COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(hBoundingVolumeCharacter, p_stEndMatrix,
-            hBoundingVolumeStaticCharacter, hStaticCharacter->hGlobalMatrix, (unsigned char)(hStaticCharacter->ulFlags & 0x4),
-            (unsigned char)(hCharacter->ulFlags & 0x8), 0))
+                hBoundingVolumeStaticCharacter, hStaticCharacter->hGlobalMatrix,
+                (unsigned char)(hStaticCharacter->ulFlags & 0x4), (unsigned char)(hCharacter->ulFlags & 0x8), 0))
             return;
     }
 

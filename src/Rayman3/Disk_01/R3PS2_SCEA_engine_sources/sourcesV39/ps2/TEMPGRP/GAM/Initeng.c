@@ -603,7 +603,8 @@ void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tds
         INT_fn_bIntersectSegmentWithFaceOfGeometricObject(&vPt1.v, &vPt2.v, &vXYZSpeed, hObject, 1, &xNbFaceCollided, &stElement);
         if (xNbFaceCollided)
         {
-            if (GEO_vGetFaceSurfaceSpeed(hObject, stElement.xElements, stElement.xIndexOfFace, &vGlobalSpeed, ulMTIndex))
+            if (GEO_vGetFaceSurfaceSpeed(hObject, stElement.xElements, stElement.xIndexOfFace, &vGlobalSpeed,
+                    ulMTIndex))
             {
                 MAT_fn_vApplyOnVector(&vV12, p_stObjectCollided->hGlobalMatrix, &vGlobalSpeed);
                 MAT_fn_vInvert(&mGlobalToPerso, p_stSuperObj->hGlobalMatrix);

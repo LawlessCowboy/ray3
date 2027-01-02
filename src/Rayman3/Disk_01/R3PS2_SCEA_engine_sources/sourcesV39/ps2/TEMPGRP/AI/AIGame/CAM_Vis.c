@@ -359,15 +359,18 @@ char CAM_fn_cSendSegment(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* 
     if (cCanTestStatic && HIE_bDetectIntersectSegmentWithSuperObject(&stSource, &stTempVector, hCurrentSectorPerso))
         return 1;
 
-    if (cVisibilityWithDynWorld && CAM_fn_cSendSegmentInDynamicWorld(&stSource, &stDest, hCurrentSectorPerso, hCamera, _hCineinfo))
+    if (cVisibilityWithDynWorld
+        && CAM_fn_cSendSegmentInDynamicWorld(&stSource, &stDest, hCurrentSectorPerso, hCamera, _hCineinfo))
         return 1;
 
     if (hCurrentSectorPerso != hCurrentSectorCamera)
     {
-        if (cCanTestStatic && HIE_bDetectIntersectSegmentWithSuperObject(&stSource, &stTempVector, hCurrentSectorCamera))
+        if (cCanTestStatic
+            && HIE_bDetectIntersectSegmentWithSuperObject(&stSource, &stTempVector, hCurrentSectorCamera))
             return 1;
 
-        if (cVisibilityWithDynWorld && CAM_fn_cSendSegmentInDynamicWorld(&stSource, &stDest, hCurrentSectorCamera, hCamera, _hCineinfo))
+        if (cVisibilityWithDynWorld
+            && CAM_fn_cSendSegmentInDynamicWorld(&stSource, &stDest, hCurrentSectorCamera, hCamera, _hCineinfo))
             return 1;
     }
 
@@ -378,10 +381,12 @@ char CAM_fn_cSendSegment(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* 
         hSectorInCollision = hList->hPointerOfSectorSO;
         if (hSectorInCollision != hCurrentSectorCamera)
         {
-            if (cCanTestStatic && HIE_bDetectIntersectSegmentWithSuperObject(&stSource, &stTempVector, hSectorInCollision))
+            if (cCanTestStatic
+                && HIE_bDetectIntersectSegmentWithSuperObject(&stSource, &stTempVector, hSectorInCollision))
                 return 1;
 
-            if (cVisibilityWithDynWorld && CAM_fn_cSendSegmentInDynamicWorld(&stSource, &stDest, hSectorInCollision, hCamera, _hCineinfo))
+            if (cVisibilityWithDynWorld
+                && CAM_fn_cSendSegmentInDynamicWorld(&stSource, &stDest, hSectorInCollision, hCamera, _hCineinfo))
                 return 1;
         }
     }
@@ -393,12 +398,15 @@ char CAM_fn_cSendSegment(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* 
             HIE_tdstSuperObject_* hSectorInCollision;
 
             hSectorInCollision = hList->hPointerOfSectorSO;
-            if (!CAM_fn_cIsSectorInCollisionList(hCurrentSectorPerso, hSectorInCollision) && (hSectorInCollision != hCurrentSectorPerso))
+            if (!CAM_fn_cIsSectorInCollisionList(hCurrentSectorPerso, hSectorInCollision)
+                && (hSectorInCollision != hCurrentSectorPerso))
             {
-                if (cCanTestStatic && HIE_bDetectIntersectSegmentWithSuperObject(&stSource, &stTempVector, hSectorInCollision))
+                if (cCanTestStatic
+                    && HIE_bDetectIntersectSegmentWithSuperObject(&stSource, &stTempVector, hSectorInCollision))
                     return 1;
 
-                if (cVisibilityWithDynWorld && CAM_fn_cSendSegmentInDynamicWorld(&stSource, &stDest, hSectorInCollision, hCamera, _hCineinfo))
+                if (cVisibilityWithDynWorld
+                    && CAM_fn_cSendSegmentInDynamicWorld(&stSource, &stDest, hSectorInCollision, hCamera, _hCineinfo))
                     return 1;
             }
         }
@@ -508,8 +516,9 @@ char CAM_fn_cCameraCantGoFailure(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstV
     MTH3D_M_vMulScalarVector(&stTempVector, xNorm, &stTempVector);
     MTH3D_M_vAddVector(&stTempVector, &stTempVector, _p_stSourcePos);
 
-    return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, &stTempVector, CAM_g_stCameraConstants.xRayCameraSphereToGo1,
-        CAM_g_stCameraConstants.xRayCameraSphereToGo2, CAM_g_stCameraConstants.xNumRayCameraCanGo, NULL);
+    return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, &stTempVector,
+            CAM_g_stCameraConstants.xRayCameraSphereToGo1, CAM_g_stCameraConstants.xRayCameraSphereToGo2,
+            CAM_g_stCameraConstants.xNumRayCameraCanGo, NULL);
 }
 
 char CAM_fn_cCameraCantSee(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* _p_stSourcePos, MTH3D_tdstVector_* _p_stTargetPos)
@@ -518,8 +527,9 @@ char CAM_fn_cCameraCantSee(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_
     {
         CAM_fn_vResetArrayOfTransparentSuperObject(_p_stStruct->hCineinfo);
     }
-    return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, _p_stTargetPos, CAM_g_stCameraConstants.xRayCameraSphereToSee1,
-        CAM_g_stCameraConstants.xRayCameraSphereToSee2, CAM_g_stCameraConstants.xNumRayCameraCanSee, _p_stStruct->hCineinfo);
+    return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, _p_stTargetPos,
+            CAM_g_stCameraConstants.xRayCameraSphereToSee1, CAM_g_stCameraConstants.xRayCameraSphereToSee2,
+            CAM_g_stCameraConstants.xNumRayCameraCanSee, _p_stStruct->hCineinfo);
 }
 
 char CAM_fn_cIsWantedPosIncorrect(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector_* _p_stWantedPos, char _cMode)
@@ -527,7 +537,8 @@ char CAM_fn_cIsWantedPosIncorrect(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdst
     char cCant;
 
     if (MTH3D_xVectorGap(_p_stWantedPos,
-        &_p_stStruct->stTargetedPersoRealPos) < _p_stStruct->hCineinfoWork->xBoundDistMin + CAM_g_stCameraConstants.xOffsetMinDistPerso)
+            &_p_stStruct->stTargetedPersoRealPos) < _p_stStruct->hCineinfoWork->xBoundDistMin
+            + CAM_g_stCameraConstants.xOffsetMinDistPerso)
     {
         return 1;
     }
@@ -644,18 +655,21 @@ char CAM_fnc_IsDirectionCorrect(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVe
             return 0;
     }
 
-    if (MTH_xSqrt(MTH3D_xSqrVector(_pst_Dir)) < _p_stStruct->hCineinfoWork->xBoundDistMin + CAM_g_stCameraConstants.xOffsetMinDistPerso)
+    if (MTH_xSqrt(MTH3D_xSqrVector(_pst_Dir)) < _p_stStruct->hCineinfoWork->xBoundDistMin
+            + CAM_g_stCameraConstants.xOffsetMinDistPerso)
         return 0;
 
     if (!(_c_Mode & 4))
     {
-        if (CAM_fn_bEqualVectorWithEpsilon(&stTempVector, &_p_stStruct->stWantedCameraPos, CAM_g_stCameraConstants.xEpsilonForEqualVectors))
+        if (CAM_fn_bEqualVectorWithEpsilon(&stTempVector, &_p_stStruct->stWantedCameraPos,
+                CAM_g_stCameraConstants.xEpsilonForEqualVectors))
             return 0;
     }
 
     if (!(_c_Mode & 4) || (_c_Mode & 8))
     {
-        if (CAM_fn_bEqualVectorWithEpsilon(&stTempVector, &_p_stStruct->stCurrentCameraPos, CAM_g_stCameraConstants.xEpsilonForEqualVectors))
+        if (CAM_fn_bEqualVectorWithEpsilon(&stTempVector, &_p_stStruct->stCurrentCameraPos,
+                CAM_g_stCameraConstants.xEpsilonForEqualVectors))
             return 0;
     }
 
@@ -873,7 +887,8 @@ void CAM_fn_vTestBadDistance(CAM_tdstUpdateCamera_* _p_stStruct)
     float xY;
     float xZ;
 
-    if (_p_stStruct->hCineinfo->eState == CAM_e_State_GoToOptimal || _p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal)
+    if (_p_stStruct->hCineinfo->eState == CAM_e_State_GoToOptimal
+        || _p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal)
     {
     do {
         if (_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000)
@@ -981,7 +996,8 @@ void CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera_* _p_stStruct)
     char cFound;
     char cCant;
 
-    if ((_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal) && (_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal)
+    if ((_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal)
+            && (_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal)
         || (_p_stStruct->hCineinfoWork->uwIAFlags & 8)
         || (_p_stStruct->hCineinfo->ucVolIAFlags & 2))
     {
@@ -989,7 +1005,8 @@ void CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera_* _p_stStruct)
     }
 
     _p_stStruct->hCineinfo->xCounter2 = _p_stStruct->hCineinfo->xCounter2 + (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
-    if (_p_stStruct->hCineinfo->xCounter2 < 1000.0f * (float)CAM_g_stCameraConstants.xTickTestVisibility * g_stEngineStructure.stEngineTimer.xFrameLength)
+    if (_p_stStruct->hCineinfo->xCounter2 < 1000.0f * (float)CAM_g_stCameraConstants.xTickTestVisibility
+            * g_stEngineStructure.stEngineTimer.xFrameLength)
     {
         return;
     }
@@ -1046,20 +1063,24 @@ void CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera_* _p_stStruct)
     }
 
     _p_stStruct->hCineinfo->xCounter3 = _p_stStruct->hCineinfo->xCounter3 + (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
-    if (_p_stStruct->hCineinfo->xCounter3 > 1000.0f * (float)CAM_g_stCameraConstants.xTickFailureCantSee * g_stEngineStructure.stEngineTimer.xFrameLength)
+    if (_p_stStruct->hCineinfo->xCounter3 > 1000.0f * (float)CAM_g_stCameraConstants.xTickFailureCantSee
+            * g_stEngineStructure.stEngineTimer.xFrameLength)
     {
         _p_stStruct->hCineinfo->xCounter3 = 0.0f;
         CAM_fn_vForceFailureVisibility(_p_stStruct);
         return;
     }
 
-    if ((_p_stStruct->hCineinfoWork->uwIAFlags & 8) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || (_p_stStruct->hCineinfo->ucVolIAFlags & 2))
+    if ((_p_stStruct->hCineinfoWork->uwIAFlags & 8)
+        || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000)
+        || (_p_stStruct->hCineinfo->ucVolIAFlags & 2))
     {
         return;
     }
 
     if (MTH3D_xVectorGap(&_p_stStruct->stWantedCameraPos,
-        &_p_stStruct->stTargetedPersoRealPos) < _p_stStruct->hCineinfoWork->xBoundDistMin + CAM_g_stCameraConstants.xOffsetMinDistPerso)
+            &_p_stStruct->stTargetedPersoRealPos) < _p_stStruct->hCineinfoWork->xBoundDistMin
+            + CAM_g_stCameraConstants.xOffsetMinDistPerso)
     {
         cFound = 1;
     }
@@ -1114,7 +1135,8 @@ void CAM_fn_vTestOppositeCollision(CAM_tdstUpdateCamera_* _p_stStruct)
     char cMode;
     MTH3D_tdstVector_ stCameraMove;
 
-    if ((_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal) && (_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal))
+    if ((_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal)
+        && (_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal))
     {
         return;
     }
@@ -1211,7 +1233,8 @@ char CAM_fn_cCanResetConstraintMoveVisFailure(CAM_tdstUpdateCamera_* _p_stStruct
     if (_p_stStruct->hCineinfo->eState == CAM_e_State_GoToOptimal)
         return 1;
 
-    if (_p_stStruct->hCineinfo->xCounter4 >= 1000.0f * (float)CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove * g_stEngineStructure.stEngineTimer.xFrameLength)
+    if (_p_stStruct->hCineinfo->xCounter4 >= 1000.0f * (float)CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove
+            * g_stEngineStructure.stEngineTimer.xFrameLength)
         return 1;
 
     if (!(_p_stStruct->hCineinfo->ucPerIAFlags & 8))
@@ -1235,8 +1258,10 @@ void CAM_fn_vCheckForABetterPos(CAM_tdstUpdateCamera_* _p_stStruct)
     MTH3D_tdstVector_ stComputeVector;
 
     _p_stStruct->hCineinfo->xCounter1 = _p_stStruct->hCineinfo->xCounter1 + (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
-    if ((_p_stStruct->hCineinfo->xCounter1 >= 1000.0f * (float)CAM_g_stCameraConstants.xTickFindBetterPos * g_stEngineStructure.stEngineTimer.xFrameLength)
-        && !(CAM_g_stCameraConstants.wFlags & 0x20) && _p_stStruct->hCineinfo->bCanDoBestPos)
+    if ((_p_stStruct->hCineinfo->xCounter1 >= 1000.0f * (float)CAM_g_stCameraConstants.xTickFindBetterPos
+                * g_stEngineStructure.stEngineTimer.xFrameLength)
+        && !(CAM_g_stCameraConstants.wFlags & 0x20)
+        && _p_stStruct->hCineinfo->bCanDoBestPos)
     {
         _p_stStruct->hCineinfo->xCounter1 = 0.0f;
         cRes = CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, 11);

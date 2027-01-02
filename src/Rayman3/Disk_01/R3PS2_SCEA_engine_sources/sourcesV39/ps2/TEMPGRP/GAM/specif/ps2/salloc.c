@@ -71,7 +71,8 @@ void* fn_pvAllocAllocator(anon_0* pstAllocator, unsigned int u32Size)
 
     u32AlignedSize = (u32Size & 0xF) ? (u32Size & ~0xF) + 16 : u32Size;
     pstBlockDescriptor = (anon_1*)pstAllocator->pcTop;
-    if ((unsigned int)(u32AlignedSize + ((char*)pstBlockDescriptor - (char*)pstAllocator->pcBase) + 4) > pstAllocator->u32Limit)
+    if ((unsigned int)(u32AlignedSize + ((char*)pstBlockDescriptor - (char*)pstAllocator->pcBase) + 4)
+            > pstAllocator->u32Limit)
     {
         channel_debug_printf(-1, "(%08x)->tralloc(%d) fails\n", pstAllocator, u32Size);
         return NULL;

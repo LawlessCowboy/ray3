@@ -3135,7 +3135,11 @@ void PS2glMergeBB(float* pDstBB, float* pSrcBB)
         pDstBB[0] = 16777215.0f;
         /* The retail line table gives the last five stores one source line;
            keeping them together reproduces its DWARF line entries. */
-        pDstBB[1] = -16777215.0f; pDstBB[2] = 16777215.0f; pDstBB[3] = -16777215.0f; pDstBB[4] = 16777215.0f; pDstBB[5] = -16777215.0f;
+        pDstBB[1] = -16777215.0f;
+        pDstBB[2] = 16777215.0f;
+        pDstBB[3] = -16777215.0f;
+        pDstBB[4] = 16777215.0f;
+        pDstBB[5] = -16777215.0f;
     }
 }
 
@@ -3763,7 +3767,10 @@ void PS2glExecuteListData(tagListData* pData)
         cbCalls = 0;
         while (pCalls && cbCalls < pCalls->cbCalls)
         {
-            if (pNode->cbParamCount) pNode->pfns.pfnPlayParam(pNode->aParams); else pNode->pfns.pfnPlayVoid();
+            if (pNode->cbParamCount)
+                pNode->pfns.pfnPlayParam(pNode->aParams);
+            else
+                pNode->pfns.pfnPlayVoid();
             cbNode = pNode->cbParamCount + 8;
             pNode = (tagGLlistnode*)((char*)pNode + cbNode);
             cbCalls += cbNode;
@@ -4411,15 +4418,34 @@ void impPS2glCallLists(int n, unsigned int type, void* lists)
     {
         switch (type)
         {
-        case 0x1402: case 0x1403: list = *(unsigned short*)lists; lists = (unsigned short*)lists + 1; break;
-        case 0x1404: case 0x1405: list = *(unsigned int*)lists; lists = (unsigned int*)lists + 1; break;
-        case 0x1406: list = (unsigned int)*(float*)lists; lists = (float*)lists + 1; break;
+        case 0x1402:
+            case 0x1403:
+                list = *(unsigned short*)lists;
+                lists = (unsigned short*)lists + 1;
+                break;
+        case 0x1404:
+            case 0x1405:
+                list = *(unsigned int*)lists;
+                lists = (unsigned int*)lists + 1;
+                break;
+        case 0x1406:
+            list = (unsigned int)*(float*)lists;
+            lists = (float*)lists + 1;
+            break;
         case 0x1409: list = (list << 8) + *(unsigned char*)lists; lists = (unsigned char*)lists + 1;
         case 0x1408: list = (list << 8) + *(unsigned char*)lists; lists = (unsigned char*)lists + 1;
         case 0x1407: list = (list << 8) + *(unsigned char*)lists; lists = (unsigned char*)lists + 1;
         case 0x1400: case 0x1401:
-            list = (list << 8) + *(unsigned char*)lists; lists = (unsigned char*)lists + 1; break;
+            list = (list << 8) + *(unsigned char*)lists;
+            lists = (unsigned char*)lists + 1;
+            break;
         }
-        { tagListData* pListData = *PS2glSearchList(g_PS2glContext.uiListBase + list); if (pListData->pDmaBuffer) PS2glCallSDL(pListData); else PS2glExecuteListData(pListData); }
+        {
+            tagListData* pListData = *PS2glSearchList(g_PS2glContext.uiListBase + list);
+            if (pListData->pDmaBuffer)
+                PS2glCallSDL(pListData);
+            else
+                PS2glExecuteListData(pListData);
+        }
     }
 }

@@ -12,6 +12,7 @@
 #include "r3/WPArc.h"
 #include "r3/AIIds.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 typedef struct C4P_tdstRawVector_ C4P_tdstRawVector_;
 typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
@@ -416,7 +417,11 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
 }
 inline unsigned char MAT_M_bTransformHasScale(MAT_tdstTransformation_* _hTransform)
 {
-    return _hTransform->eType == 4 || _hTransform->eType == 3 || _hTransform->eType == 7 || _hTransform->eType == 6 || _hTransform->eType == 8;
+    return _hTransform->eType == 4
+        || _hTransform->eType == 3
+        || _hTransform->eType == 7
+        || _hTransform->eType == 6
+        || _hTransform->eType == 8;
 }
 struct tdst3dData_ {
     unsigned char _pad_00[0x14];
@@ -684,7 +689,7 @@ tdstNodeInterpret_* fn_p_stCode4TextAffiche(HIE_tdstSuperObject_* p_SuperObjPers
                 g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay = ulDelay;
                 gp_SuperObjPersoGenerated[ucNumberOfCurrentTextAffiche] = (int)p_SuperObjPersoGenerated;
                 stParam.uParam.pValue = (p_SuperObjPersoGenerated == NULL) ? NULL
-                    : (p_SuperObjPersoGenerated->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPersoGenerated->hLinkedObject.p_stCharacter;
+                    : M_GetEngineObject(p_SuperObjPersoGenerated);
                 stParam.eType = E_vt_Perso;
                 fn_ucSetDsgVar(ucPersoId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam);
                 if (ulDelay == 0) {
@@ -987,7 +992,9 @@ void fn_vInternGetZDxCenter(HIE_tdstSuperObject_* _hCharacter, unsigned short _x
     lMax = fn_lGetZdxListNumberOfElements(_ucZoneType, _hCharacter);
     for (lI = 0; lI < lMax; lI++) {
         hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(_ucZoneType, (unsigned short)lI, _hCharacter);
-        if (hGeoObj && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask) && fn_hIsThisZoneActive(_hCharacter, _ucZoneType, (unsigned char)lI)) {
+        if (hGeoObj
+            && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask)
+            && fn_hIsThisZoneActive(_hCharacter, _ucZoneType, (unsigned char)lI)) {
             if ((bFoundOne = fn_vGetZoneCenter(hGeoObj, _p_stReturnVector)) != 0) {
                 if (_bInGlobalCoordinates) {
                     MAT_fn_vApplyOnVertexZdx(_p_stReturnVector, _hCharacter->hGlobalMatrix, _p_stReturnVector);
@@ -1027,7 +1034,9 @@ void fn_vInternGetZDxCenter(HIE_tdstSuperObject_* _hCharacter, unsigned short _x
                     hGeoObj = NULL;
                     break;
                 }
-                if (hGeoObj && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask) && ((bFoundOne = fn_vGetZoneCenter(hGeoObj, _p_stReturnVector)) != 0)) {
+                if (hGeoObj
+                    && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask)
+                    && ((bFoundOne = fn_vGetZoneCenter(hGeoObj, _p_stReturnVector)) != 0)) {
                     MAT_fn_vApplyOnVertexZdx(_p_stReturnVector, hModule->hGlobalMatrix, _p_stReturnVector);
                     if (!_bInGlobalCoordinates) {
                         MAT_fn_vInvert(&stGlobToPerso, _hCharacter->hGlobalMatrix);
@@ -1126,12 +1135,14 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
         GetCBitFromAI = 0;
         break;
     }
-    if (_eFuncId == eFunc_NearerActorInFieldOfVision || _eFuncId == eFunc_NearerActorInFieldOfVisionExtended
-        || _eFuncId == eFunc_NearerActorOfFamilyInFieldOfVision || _eFuncId == eFunc_NearerActorOfFamilyInFieldOfVisionExtended
+    if (_eFuncId == eFunc_NearerActorInFieldOfVision
+        || _eFuncId == eFunc_NearerActorInFieldOfVisionExtended
+        || _eFuncId == eFunc_NearerActorOfFamilyInFieldOfVision
+        || _eFuncId == eFunc_NearerActorOfFamilyInFieldOfVisionExtended
         || _eFuncId == eFunc_NearerActorInFieldOfVisionWithOffset
-            || _eFuncId == eFunc_NearerActorInFieldOfVisionWithOffsetExtended
-            || _eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffset
-            || _eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffsetExtended) {
+        || _eFuncId == eFunc_NearerActorInFieldOfVisionWithOffsetExtended
+        || _eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffset
+        || _eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffsetExtended) {
         bFoV = 1;
     } else {
         bFoV = 0;
@@ -1139,7 +1150,8 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
     for (hCharacterElement = SECT_fn_hGetFirstCharListInSectorCPS(_hSector); hCharacterElement; hCharacterElement = SECT_fn_hGetNextCharListInSectorCPS(hCharacterElement)) {
         hCharacterSO = SECT_GetCharacterInListCPS(hCharacterElement);
         if (hCharacterSO != _hMe
-            && (_hFamily == NULL || _hFamily == ((tdst3dData_*)hCharacterSO->hLinkedObject.p_stCharacter->h_3dData)->h_Family)
+            && (_hFamily == NULL
+                || _hFamily == ((tdst3dData_*)hCharacterSO->hLinkedObject.p_stCharacter->h_3dData)->h_Family)
             && g_hCharacterMaskedForResearch != hCharacterSO) {
             hStdGame = hCharacterSO->hLinkedObject.p_stCharacter->h_StandardGame;
             ulStCustomBits = 0;
@@ -1150,7 +1162,9 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
                     ulStCustomBits = hStdGame->ulCustomBits;
                 }
             }
-            if (hStdGame != NULL && !fn_ucIsMaskedMiscFlag(hStdGame) && (_ulFilterCustomBits & ulStCustomBits) == _ulFilterCustomBits) {
+            if (hStdGame != NULL
+                && !fn_ucIsMaskedMiscFlag(hStdGame)
+                && (_ulFilterCustomBits & ulStCustomBits) == _ulFilterCustomBits) {
                 POS_fn_vGetTranslationVectorCPS(hCharacterSO->hGlobalMatrix, &stVector);
                 if (_eFuncId == eFunc_PersoLePlusProche || _eFuncId == eFunc_PersoLePlusProcheExtended) {
                     xNorm = MTH_xSqrt(MTH_xSqr3((&stVector.xX)[0] - _p_stMyVector->xX, (&stVector.xX)[1] - _p_stMyVector->xY,
@@ -1197,7 +1211,8 @@ HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(HIE_tdstSuperObject_* _hCloser
                         xX = xXYZ;
                         if (xX < 1.0f) xX = 1.0f;
                         xWeight += _x3DWeight / xX;
-                        if (xWeight > *_p_xPrevWeight && (xXYZ > g_DistanceActMin || MTH_xAbs(g_DistanceActMin) < 0.001f)
+                        if (xWeight > *_p_xPrevWeight
+                            && (xXYZ > g_DistanceActMin || MTH_xAbs(g_DistanceActMin) < 0.001f)
                             && (xXYZ < g_DistanceActMax || MTH_xAbs(g_DistanceActMax) < 0.001f)) {
                             _hCloserSO = hCharacterSO;
                             *_p_xPrevWeight = xWeight;
@@ -1382,7 +1397,7 @@ tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperO
             &stActorSighting, &stGlobToPerso, hGraphicElement->hPointerOfSectorSO, ulCustomBitValue, xMask, xXWeight, x2DWeight,
             x3DWeight, xCosXoY, xCosYoZ, hFamily, eFuncId);
     }
-    p_stValue->uParam.pValue = (hCloserSO == NULL ? NULL : (hCloserSO->ulTypeOfLinkedObject != 2 ? NULL : hCloserSO->hLinkedObject.p_stCharacter));
+    p_stValue->uParam.pValue = (hCloserSO == NULL ? NULL : M_GetEngineObject(hCloserSO));
     p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }
@@ -1484,7 +1499,7 @@ tdstNodeInterpret_* fn_p_stGraphToWayFunction(HIE_tdstSuperObject_* p_SuperObjPe
             p_stValue->eType = E_vt_Integer;
             return p_stTree;
         }
-        ulPersoCapability = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? NULL : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
+        ulPersoCapability = fn_ulGetCapabilities(M_GetEngineObject(hNewSuperObjPerso));
         hPath = WPG_fn_lShortestPath(hGraph, hWayPoint1, hWayPoint2, ulPersoCapability);
         if (hPath != NULL) {
             MSWay_fn_vSetPath(h_MSWay, hPath, 0);
@@ -1859,9 +1874,13 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
         for (lIndex = 0; lIndex < lNbWPInGraph; lIndex++) {
             hWayPoint = WPG_fn_hGetWaypointOfGraph(hGraph, lIndex, &lTypeOfWP);
             if (eFuncId == eFunc_ReseauWPLePlusProche
-                || (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && (lTypeOfWPToTest & lTypeOfWP) == lTypeOfWPToTest
+                || (hWayPoint != hWayPoint1
+                    && hWayPoint != hWayPoint2
+                    && (lTypeOfWPToTest & lTypeOfWP) == lTypeOfWPToTest
                     && eFuncId != eFunc_NetworkCloserWPOfExactType)
-                || (hWayPoint != hWayPoint1 && hWayPoint != hWayPoint2 && lTypeOfWPToTest == lTypeOfWP
+                || (hWayPoint != hWayPoint1
+                    && hWayPoint != hWayPoint2
+                    && lTypeOfWPToTest == lTypeOfWP
                     && eFuncId == eFunc_NetworkCloserWPOfExactType)) {
                 WP_fnv_WayPoint_ComputeLocation(hWayPoint, &stCurrentWPVector);
                 MTH3D_M_vSubVector(&stTempVector, &stCurrentWPVector, &stPosPerso);
@@ -1882,7 +1901,8 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
                         }
                         if ((xDistMax == 0.0f || (xTmp <= xDistMax && xTmp >= xDistMin)) && bTestCollisionOk) {
                             if (lValue) {
-                                if (!HIE_bDetectIntersectSegmentWithSuperObject(&stPosPerso, &stTempVector, hCurrentSectorPerso)) {
+                                if (!HIE_bDetectIntersectSegmentWithSuperObject(&stPosPerso, &stTempVector,
+                                        hCurrentSectorPerso)) {
                                     xBestDist = MTH_xSqrt(MTH_xSqr3(stTempVector.xX, stTempVector.xY, stTempVector.xZ));
                                     hBestWP = hWayPoint;
                                 }
@@ -1901,7 +1921,8 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
                             xNorm = MTH_xSqrt(MTH_xSqr3(stTempVector.xX, stTempVector.xY, stTempVector.xZ));
                             xDot = MTH_xDot3(stTempVector.xX, stConeDir.xX, stTempVector.xY, stConeDir.xY, stTempVector.xZ, stConeDir.xZ);
                             if (xNorm > 1.0e-5f) {
-                                if (xDot > MTH_xSqrt(MTH_xSqr3(stConeDir.xX, stConeDir.xY, stConeDir.xZ)) * (xNorm * cosf(0.017453292f * xAngle))) {
+                                if (xDot > MTH_xSqrt(MTH_xSqr3(stConeDir.xX, stConeDir.xY,
+                                        stConeDir.xZ)) * (xNorm * cosf(0.017453292f * xAngle))) {
                                     xBestDist = xTmp;
                                     hBestWP = hWayPoint;
                                 }
@@ -1950,7 +1971,8 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
                         stAxisVector.xZ, stPersoWaypointVector.xZ) / xTmp;
                     if (xBestDist == -1.0f || xAngle > xBestDist) {
                         if (lValue) {
-                            if (!HIE_bDetectIntersectSegmentWithSuperObject(&stPosPerso, &stPersoWaypointVector, hCurrentSectorPerso)) {
+                            if (!HIE_bDetectIntersectSegmentWithSuperObject(&stPosPerso, &stPersoWaypointVector,
+                                    hCurrentSectorPerso)) {
                                 xBestDist = xAngle;
                                 hBestWP = hWayPoint;
                             }
@@ -2052,15 +2074,20 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
             lWeightMax = 0;
             for (hElement = hListOfArc->m_hArc.hFirstElementDyn; hElement != NULL; hElement = hElement->hNextBrotherDyn) {
                 hCurrentWayPoint = hElement->m_hNode->m_hWayPoint;
-                if (((eFuncId == eFunc_NetworkNextWPWithCapa && (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest)
-                     || (eFuncId == eFunc_NetworkNextWPWithExactCapa && hElement->m_ulCapability == ulCapaToTest)
-                     || (eFuncId == eFunc_NetworkNextWPOfType && (lTypeOfWPToTest & hElement->m_hNode->m_lTypeOfWP) == lTypeOfWPToTest)
-                     || (eFuncId == eFunc_NetworkNextWPOfExactType && hElement->m_hNode->m_lTypeOfWP == lTypeOfWPToTest))
+                if (((eFuncId == eFunc_NetworkNextWPWithCapa
+                            && (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest)
+                        || (eFuncId == eFunc_NetworkNextWPWithExactCapa && hElement->m_ulCapability == ulCapaToTest)
+                        || (eFuncId == eFunc_NetworkNextWPOfType
+                            && (lTypeOfWPToTest & hElement->m_hNode->m_lTypeOfWP) == lTypeOfWPToTest)
+                        || (eFuncId == eFunc_NetworkNextWPOfExactType
+                            && hElement->m_hNode->m_lTypeOfWP == lTypeOfWPToTest))
                     && hElement->m_lWeight < lWeightMin) {
                     lWeightMin = hElement->m_lWeight;
                     hFoundFirstWayPoint = hCurrentWayPoint;
-                } else if (eFuncId == eFunc_NetworkNextWPWithCapaOptimalWeight && (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest
-                           && hElement->m_lWeight <= lWeightToTest && hElement->m_lWeight >= lWeightMax) {
+                } else if (eFuncId == eFunc_NetworkNextWPWithCapaOptimalWeight
+                    && (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest
+                    && hElement->m_lWeight <= lWeightToTest
+                    && hElement->m_lWeight >= lWeightMax) {
                     lWeightMax = hElement->m_lWeight;
                     hFoundFirstWayPoint = hCurrentWayPoint;
                 }
@@ -2084,7 +2111,8 @@ tdstNodeInterpret_* fn_p_stTravelOnAGraph(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
         if (hListOfArc != NULL) {
             for (hElement = hListOfArc->m_hArc.hFirstElementDyn; hElement != NULL; hElement = hElement->hNextBrotherDyn) {
-                if (eFuncId != eFunc_NetworkAffectTypeOfConnectedWPWithCapa || (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest) {
+                if (eFuncId != eFunc_NetworkAffectTypeOfConnectedWPWithCapa
+                    || (ulCapaToTest & hElement->m_ulCapability) == ulCapaToTest) {
                     lNbOfConnectedWP++;
                     switch (lWPTypeToAffect) {
                     case 0:
@@ -2189,8 +2217,11 @@ tdstNodeInterpret_* fn_p_stGetSituationOnRail(HIE_tdstSuperObject_* p_SuperObjPe
     }
     POS_fn_vGetTranslationVector(hNewPerso->hLocalMatrix, &stPersoPosition);
     WP_fnv_WayPoint_GetVertex(hWayPoint, &stWpPosition);
-    if ((stWpPosition.xX != stPersoPosition.xX || stWpPosition.xY != stPersoPosition.xY || stWpPosition.xZ != stPersoPosition.xZ)
-        && MTH_xSqrt(MTH_xSqr3(stWpPosition.xX - stPersoPosition.xX, stWpPosition.xY - stPersoPosition.xY, stWpPosition.xZ - stPersoPosition.xZ)) < xDist) {
+    if ((stWpPosition.xX != stPersoPosition.xX
+            || stWpPosition.xY != stPersoPosition.xY
+            || stWpPosition.xZ != stPersoPosition.xZ)
+        && MTH_xSqrt(MTH_xSqr3(stWpPosition.xX - stPersoPosition.xX, stWpPosition.xY - stPersoPosition.xY,
+            stWpPosition.xZ - stPersoPosition.xZ)) < xDist) {
         p_stValue->uParam.lValue = lValue;
         p_stValue->eType = E_vt_Integer;
     } else {
@@ -2205,7 +2236,7 @@ tdstNodeInterpret_* fn_p_stPersoCapabilityFunction(HIE_tdstSuperObject_* p_Super
     HIE_tdstSuperObject_* hNewSuperObjPerso;
     unsigned int ubf32Capabilities;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(*((tdeFuncId_*)p_stTree - 2)), p_SuperObjPerso, &hNewSuperObjPerso);
-    ubf32Capabilities = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? NULL : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
+    ubf32Capabilities = fn_ulGetCapabilities(M_GetEngineObject(hNewSuperObjPerso));
     p_stValue->uParam.lValue = ubf32Capabilities;
     p_stValue->eType = E_vt_Caps;
     return p_stTree;
@@ -2293,7 +2324,8 @@ tdstNodeInterpret_* fn_p_stVectorOperations(HIE_tdstSuperObject_* p_SuperObjPers
         return p_stTree;
     }
     case eFunc_Normalize:
-        if (!(MTH_xAbs(p_stValue->uParam.stVectorValue.xX) < 1.0e-9f && MTH_xAbs(p_stValue->uParam.stVectorValue.xY) < 1.0e-9f
+        if (!(MTH_xAbs(p_stValue->uParam.stVectorValue.xX) < 1.0e-9f
+            && MTH_xAbs(p_stValue->uParam.stVectorValue.xY) < 1.0e-9f
             && MTH_xAbs(p_stValue->uParam.stVectorValue.xZ) < 1.0e-9f)) {
             xNorm = MTH_xSqrt(MTH_xSqr3(p_stValue->uParam.stVectorValue.xX, p_stValue->uParam.stVectorValue.xY, p_stValue->uParam.stVectorValue.xZ));
             if (xNorm != 0.0f) {
@@ -2537,7 +2569,7 @@ tdstNodeInterpret_* fn_p_stGetNearestActorInCurrentSector(HIE_tdstSuperObject_* 
     }
     hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_SectInfo);
     hCloserSO = fn_hGetNearestActorInSectorWithAnyCustombit(hNewSuperObjPerso, hCurrentSectorPerso, ulCustomBits, eFuncId);
-    p_stValue->uParam.pValue = (hCloserSO == NULL ? NULL : (hCloserSO->ulTypeOfLinkedObject != 2 ? NULL : hCloserSO->hLinkedObject.p_stCharacter));
+    p_stValue->uParam.pValue = (hCloserSO == NULL ? NULL : M_GetEngineObject(hCloserSO));
     p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }

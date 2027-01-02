@@ -838,7 +838,8 @@ unsigned char fn_ucFrozenWait(HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     int lReturn;
 
-    if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount < (unsigned int)fn_lGetActionParamlValue(0, p_SuperObjPerso))
+    if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount < (unsigned int)fn_lGetActionParamlValue(0,
+            p_SuperObjPerso))
         lReturn = 1;
     else
         lReturn = 4;

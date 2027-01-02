@@ -11,6 +11,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/Flags.h"
+#include "r3/DNMFlags.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -227,9 +228,9 @@ void fn_v_DynamicFree(tdstDynam_* h_Dynam)
     p_stDynamic = p_stDyn = h_Dynam->p_stDynamics;
     if (p_stDyn != NULL)
     {
-        if ((p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40000) ? 1 : 0)
+        if (DNM_M_bEndFlag(p_stDyn, 0x40000))
         {
-            if ((p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0)
+            if (DNM_M_bDynamicsIsCollisionReport(p_stDyn))
                 HMU_fn_vFree((void**)&p_stDyn->m_tdstDynamicsBaseBlock.m_pstReport, 1);
             HMU_fn_vFree((void**)&p_stDynamic, 1);
         }
@@ -295,7 +296,7 @@ void fn_vDynamDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectI
     {
         DNM_stDynamics* p_stDynamic = p_stObject->h_Dynam->p_stDynamics;
 
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40000) ? 1 : 0)
+        if (DNM_M_bEndFlag(p_stDynamic, 0x40000))
         {
             fn_v_DynamicFree(p_stObject->h_Dynam);
         }
@@ -330,9 +331,9 @@ void fn_vDynamCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _
 
     bAlways = fn_ucIsAnAlwaysObject(_p_stObjectDest);
 
-    if ((p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0)
+    if (DNM_M_bDynamicsIsComplexSize(p_stSrcDynamic))
         eSize = eDynamicSizeComplex;
-    else if ((p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0)
+    else if (DNM_M_bDynamicsIsAdvancedSize(p_stSrcDynamic))
         eSize= eDynamicSizeAdvanced;
     else eSize = eDynamicSizeBase;
 
@@ -341,17 +342,17 @@ void fn_vDynamCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _
         switch (eSize)
         {
         case eDynamicSizeComplex:
-            bAlloc = !((p_stDestDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0);
+            bAlloc = !DNM_M_bDynamicsIsComplexSize(p_stDestDynamic);
             break;
         case eDynamicSizeAdvanced:
-            bAlloc = !((p_stDestDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0);
+            bAlloc = !DNM_M_bDynamicsIsAdvancedSize(p_stDestDynamic);
             break;
         case eDynamicSizeBase:
-            bAlloc = !((p_stDestDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 1) ? 1 : 0);
+            bAlloc = !DNM_M_bEndFlag(p_stDestDynamic, 1);
             break;
         }
 
-        if (((p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0) != ((p_stDestDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0))
+        if (DNM_M_bDynamicsIsCollisionReport(p_stSrcDynamic) != DNM_M_bDynamicsIsCollisionReport(p_stDestDynamic))
         {
             bAlloc = 1;
         }

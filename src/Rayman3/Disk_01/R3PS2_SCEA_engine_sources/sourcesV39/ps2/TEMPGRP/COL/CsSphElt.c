@@ -321,7 +321,8 @@ void COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision_* p_stGV, 
     if (p_stGV->stEdgeVector.xX == 0.0f && p_stGV->stEdgeVector.xY == 0.0f && p_stGV->stEdgeVector.xZ == 0.0f)
         return;
 
-    if (INT_fn_bDetectIntersectSegmentWithSphere(p_stGV->p_stVertex1, &p_stGV->stEdgeVector, &p_stGV->stDinST0Point, p_stGV->xDynamicRadius))
+    if (INT_fn_bDetectIntersectSegmentWithSphere(p_stGV->p_stVertex1, &p_stGV->stEdgeVector, &p_stGV->stDinST0Point,
+            p_stGV->xDynamicRadius))
     {
         MTH3D_tdstVector_ stMovementVector;
 
@@ -329,7 +330,8 @@ void COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision_* p_stGV, 
 
         COL_fn_vUseRealSphere(p_stGV);
 
-        if (INT_fn_bDetectIntersectSegmentWithSphere(p_stGV->p_stVertex1, &p_stGV->stEdgeVector, &p_stGV->stDinST1Point, p_stGV->xDynamicRadius))
+        if (INT_fn_bDetectIntersectSegmentWithSphere(p_stGV->p_stVertex1, &p_stGV->stEdgeVector, &p_stGV->stDinST1Point,
+                p_stGV->xDynamicRadius))
         {
             MTH3D_tdstVector_ stVertex1ToCenter;
             float xDotProduct;
@@ -637,7 +639,8 @@ unsigned char COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(COL_tdstGVFor
     MTH3D_M_vAddVector(&stSegmentStartPoint, &p_stGV->stDinST0Point, &stTempNormal);
     MTH3D_M_vMulScalarVector(&stSegmentVector, -2.0f, &stTempNormal);
 
-    if (INT_fn_bDetectIntersectSegmentWithTriangle(&stSegmentStartPoint, &stSegmentVector, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal, xDPlan))
+    if (INT_fn_bDetectIntersectSegmentWithTriangle(&stSegmentStartPoint, &stSegmentVector, p_stVertex1, p_stVertex2,
+            p_stVertex3, p_stNormal, xDPlan))
     {
         MTH3D_tdstVector_ stMovementVector;
 
@@ -701,8 +704,8 @@ unsigned char COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(COL_tdstGVFor
 
             MTH3D_M_vMulAddVector(&stT1Center, -p_stGV->xDynamicRadius, p_stNormal, &p_stGV->stDinST1Point);
 
-            if (INT_fn_bIntersectSegmentWithTriangle2(&stT1Center, &stMovementVector, p_stVertex1, p_stVertex2, p_stVertex3,
-                p_stNormal, xDPlan, xDotProduct, &xT, &stHit))
+            if (INT_fn_bIntersectSegmentWithTriangle2(&stT1Center, &stMovementVector, p_stVertex1, p_stVertex2,
+                    p_stVertex3, p_stNormal, xDPlan, xDotProduct, &xT, &stHit))
             {
                 MTH3D_tdstVector_ stTempHit;
                 MTH3D_tdstVector_ stTempNormal;
@@ -1080,7 +1083,8 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElements(COL_tdstGVForCollisio
     g_pstGV = p_stGV;
 
     if ((p_stGV->p_stStaticColObj->xNbParallelBoxes == 0)
-        || COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes(p_stGV, a_DEF_lBitsFieldOfCollisionsWithBoundingBox, p_stGV->p_stOctree != NULL))
+        || COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes(p_stGV,
+            a_DEF_lBitsFieldOfCollisionsWithBoundingBox, p_stGV->p_stOctree != NULL))
     {
         if (p_stGV->p_stOctree == NULL)
         {
@@ -1172,7 +1176,8 @@ unsigned char COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes(COL_t
         p_stMinPointBox = (MTH3D_tdstVector_*)&hBox->stMinPoint;
         p_stMaxPointBox = (MTH3D_tdstVector_*)&hBox->stMaxPoint;
 
-        if (COL_fn_bDetectCollisionBetweenTwoParallelBoxes(&stMaxPointSphere, &stMinPointSphere, p_stMaxPointBox, p_stMinPointBox))
+        if (COL_fn_bDetectCollisionBetweenTwoParallelBoxes(&stMaxPointSphere, &stMinPointSphere, p_stMaxPointBox,
+                p_stMinPointBox))
         {
             for (xIndexSphere = 0; xIndexSphere < p_stGV->p_stDynamicElementSpheres->xNbSpheres; xIndexSphere++)
             {
@@ -1181,7 +1186,8 @@ unsigned char COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes(COL_t
                 MAT_fn_vApplyOnVertex(&stFirstCenter, &p_stGV->stD2ST0TransformMatrix, param0);
                 COL_fn_vComputeBoundingBoxOfSphere(&stMinPointLocalSphere, &stMaxPointLocalSphere, &stFirstCenter,
                     p_stGV->p_stDynamicElementSpheres->d_stListOfSpheres[xIndexSphere].xRadius / p_stGV->xStaticScale);
-                if (COL_fn_bDetectCollisionBetweenTwoParallelBoxes(&stMaxPointLocalSphere, &stMinPointLocalSphere, p_stMaxPointBox, p_stMinPointBox))
+                if (COL_fn_bDetectCollisionBetweenTwoParallelBoxes(&stMaxPointLocalSphere, &stMinPointLocalSphere,
+                        p_stMaxPointBox, p_stMinPointBox))
                 {
                     *p_lCurrentBitsField |= 1 << xIndexSphere;
                     bResult = 1;
@@ -1281,17 +1287,20 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox(COL_tdstGVForCollision_* p_
 
     COL_fn_vMinMaxBox2VerticesBox(p_stGV->a8_stStatic8VBox, &p_stGV->StaticMinPoint, &p_stGV->StaticMaxPoint);
 
-    if (INT_fn_bIntersectSphereWithBox(&p_stGV->stDinST0Point, p_stGV->xDynamicRadius, &p_stGV->StaticMinPoint, &p_stGV->StaticMaxPoint))
+    if (INT_fn_bIntersectSphereWithBox(&p_stGV->stDinST0Point, p_stGV->xDynamicRadius, &p_stGV->StaticMinPoint,
+            &p_stGV->StaticMaxPoint))
     {
         COL_fn_vUseRealSphere(p_stGV);
 
         MTH3D_M_vNegVector(&stMovementVector, &p_stGV->stDinST01Vector);
 
-        if (INT_fn_bIntersectSphereWithBox(&p_stGV->stDinST1Point, p_stGV->xDynamicRadius, &p_stGV->StaticMinPoint, &p_stGV->StaticMaxPoint))
+        if (INT_fn_bIntersectSphereWithBox(&p_stGV->stDinST1Point, p_stGV->xDynamicRadius, &p_stGV->StaticMinPoint,
+                &p_stGV->StaticMaxPoint))
         {
             bCollide = 0xFF;
         }
-        else if (INT_fn_bIntersectSphereWithBox(&p_stGV->stDinST0Point, p_stGV->xDynamicRadius, &p_stGV->StaticMinPoint, &p_stGV->StaticMaxPoint))
+        else if (INT_fn_bIntersectSphereWithBox(&p_stGV->stDinST0Point, p_stGV->xDynamicRadius, &p_stGV->StaticMinPoint,
+                &p_stGV->StaticMaxPoint))
         {
             bCollide = 0xFF;
         }

@@ -1448,7 +1448,8 @@ void GLI_vDMAPreparePO(HIE_tdstSuperObject_* pSO, PO_tdstPhysicalObject_* PO)
 
         if (pObj->pSDC_Data == 0)
             return;
-        if ((((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType & 0xF) != 2 && (((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType & 0xF) != 5)
+        if ((((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType & 0xF) != 2
+            && (((SDC_VertexArrays_*)pObj->pSDC_Data)->OptType & 0xF) != 5)
             return;
 
         for (j = 0; j < pObj->xNbElements; j++)

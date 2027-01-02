@@ -852,7 +852,8 @@ void impPS2glPopAttrib(void)
                 break;
             }
             case 0x10:
-                memcpy(g_PS2glContext.aPolygonMask, ((defAttribPolygonStippleBit*)pAttribListHead)->aPolygonMask, sizeof(g_PS2glContext.aPolygonMask));
+                memcpy(g_PS2glContext.aPolygonMask, ((defAttribPolygonStippleBit*)pAttribListHead)->aPolygonMask,
+                    sizeof(g_PS2glContext.aPolygonMask));
                 break;
             case 0x80000:
             {
@@ -927,11 +928,15 @@ void impPS2glCopyPixels(int x, int y, int width, int height, unsigned int type)
     {
         case 0x1800:
             internalReadFastRgbaPixels(x, y, width, height, 0x1908, 0x1401, pixels);
-            if (g_PS2glContext.bRasterPosValid) internalPS2glDrawRgbaPixels((int)(0.5f + g_PS2glContext.fRasterPos[0]), (int)(0.5f + g_PS2glContext.fRasterPos[1]), width, height, 0x1908, 0x1401, pixels);
+            if (g_PS2glContext.bRasterPosValid)
+                internalPS2glDrawRgbaPixels((int)(0.5f + g_PS2glContext.fRasterPos[0]),
+                    (int)(0.5f + g_PS2glContext.fRasterPos[1]), width, height, 0x1908, 0x1401, pixels);
             break;
         case 0x1801:
             internalReadFastRgbaPixels(x, y, width, height, 0x1902, 0x1401, pixels);
-            if (g_PS2glContext.bRasterPosValid) internalPS2glDrawRgbaPixels((int)(0.5f + g_PS2glContext.fRasterPos[0]), (int)(0.5f + g_PS2glContext.fRasterPos[1]), width, height, 0x1902, 0x1401, pixels);
+            if (g_PS2glContext.bRasterPosValid)
+                internalPS2glDrawRgbaPixels((int)(0.5f + g_PS2glContext.fRasterPos[0]),
+                    (int)(0.5f + g_PS2glContext.fRasterPos[1]), width, height, 0x1902, 0x1401, pixels);
             break;
     }
     PS2glLiberator(pixels);

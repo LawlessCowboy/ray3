@@ -9,6 +9,7 @@
 #include "r3/Flags.h"
 #include "r3/AIIds.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
@@ -2037,7 +2038,8 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
         return p_stTree;
     }
 
-    if ((xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 > xRadius) || (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 > xRadius))
+    if ((xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 > xRadius)
+        || (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 > xRadius))
     {
         p_stValue->uDummy.uParam.xValue = 4.0f;
         p_stValue->eType = E_vt_Float;
@@ -2992,7 +2994,7 @@ tdstNodeInterpret_* fn_p_stMiscFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
                 p_SuperObjPersoGenerated = fn_p_stAllocateAlways(otModel, gp_stDynamicWorld, p_SuperObjPerso, 0, &stMatrix);
             }
         }
-        p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjPersoGenerated == NULL) ? NULL : ((p_SuperObjPersoGenerated->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPersoGenerated->hLinkedObject.p_stCharacter);
+        p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjPersoGenerated == NULL) ? NULL : M_GetEngineObject(p_SuperObjPersoGenerated);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     default:
@@ -3335,7 +3337,7 @@ void fn_vReinitActors(HIE_tdstSuperObject_* hSuperObj)
 
     if (hSuperObj->ulTypeOfLinkedObject == 2)
     {
-        tdstBrain_* hBrain = ((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_Brain; if (hBrain)
+        tdstBrain_* hBrain = M_GetEngineObject(hSuperObj)->h_Brain; if (hBrain)
             fn_vReinitAIWithFlags(hBrain->p_stMind, OTI_WhenGameStart);
     }
     else

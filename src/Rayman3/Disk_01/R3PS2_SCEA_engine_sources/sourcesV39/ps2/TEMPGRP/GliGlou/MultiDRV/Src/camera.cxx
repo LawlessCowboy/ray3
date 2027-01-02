@@ -465,10 +465,14 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
 
         for (j = 0; j < 4; j++)
         {
-            if (pstAligned2DProjectedPointOfRectangleMirror[j].xX < fXMin) fXMin = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
-            if (pstAligned2DProjectedPointOfRectangleMirror[j].xX > fXMax) fXMax = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
-            if (pstAligned2DProjectedPointOfRectangleMirror[j].xY < fYMin) fYMin = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
-            if (pstAligned2DProjectedPointOfRectangleMirror[j].xY > fYMax) fYMax = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
+            if (pstAligned2DProjectedPointOfRectangleMirror[j].xX < fXMin)
+                fXMin = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
+            if (pstAligned2DProjectedPointOfRectangleMirror[j].xX > fXMax)
+                fXMax = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
+            if (pstAligned2DProjectedPointOfRectangleMirror[j].xY < fYMin)
+                fYMin = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
+            if (pstAligned2DProjectedPointOfRectangleMirror[j].xY > fYMax)
+                fYMax = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
         }
 
         if (fXMin > fXMax) return 0;
@@ -552,10 +556,14 @@ unsigned char GLI_vAdjustCameraToMirror(GEO_tdstGeometricObject_* hHandleOfGomet
 
             for (j = 0; j < xNewNbPoints; j++)
             {
-                if (pstAligned2DProjectedPointOfRectangleMirror[j].xX < fXMin) fXMin = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
-                if (pstAligned2DProjectedPointOfRectangleMirror[j].xX > fXMax) fXMax = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
-                if (pstAligned2DProjectedPointOfRectangleMirror[j].xY < fYMin) fYMin = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
-                if (pstAligned2DProjectedPointOfRectangleMirror[j].xY > fYMax) fYMax = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
+                if (pstAligned2DProjectedPointOfRectangleMirror[j].xX < fXMin)
+                    fXMin = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
+                if (pstAligned2DProjectedPointOfRectangleMirror[j].xX > fXMax)
+                    fXMax = pstAligned2DProjectedPointOfRectangleMirror[j].xX;
+                if (pstAligned2DProjectedPointOfRectangleMirror[j].xY < fYMin)
+                    fYMin = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
+                if (pstAligned2DProjectedPointOfRectangleMirror[j].xY > fYMax)
+                    fYMax = pstAligned2DProjectedPointOfRectangleMirror[j].xY;
             }
 
             if (fXMin > fXMax) return 0;

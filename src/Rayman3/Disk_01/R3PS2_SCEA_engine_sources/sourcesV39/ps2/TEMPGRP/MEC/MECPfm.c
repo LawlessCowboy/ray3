@@ -9,6 +9,7 @@
 #include "r3/SECT.h"
 #include "r3/LST2Dyn.h"
 #include "r3/MTH3DVec.h"
+#include "r3/DNMFlags.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -169,7 +170,7 @@ inline unsigned char MEC_fn_bHasIdentityCardOfType1(DNM_stDynamics* p_stDynamic)
 
 static inline void MEC_fn_vRemovePlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj)
 {
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
+    if (!DNM_M_bFlag(p_stDynamic, 0x40000000))
     {
         p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
         fn_vReputCharacterSuperObjectAtTheWorld(hSupObj);
@@ -188,12 +189,12 @@ unsigned char MEC_fn_vBasePlatformManagement(DNM_stDynamics* p_stDynamic, HIE_td
     {
         p_stObstacle = &g_stReport.m_stCharacter;
         hObstacleSuperObject = p_stObstacle->mp_stSupObj;
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10) ? 1 : 0)
+        if (DNM_M_bDynamicsIsGi(p_stDynamic))
         {
             if (!MEC_fn_bCeilObstacle(p_stDynamic, p_stObstacle))
                 return 0;
         }
-        else if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40) ? 1 : 0)
+        else if (DNM_M_bDynamicsIsClimb(p_stDynamic))
         {
             if (!MEC_fn_bWallNormal(p_stDynamic, &p_stObstacle->m_stNorm))
                 return 0;
@@ -230,7 +231,7 @@ unsigned char MEC_fn_vBasePlatformManagement(DNM_stDynamics* p_stDynamic, HIE_td
 
 void MEC_fn_vSetPlatformLink(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, HIE_tdstSuperObject_* hFatherSupObj)
 {
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
+    if (!DNM_M_bFlag(p_stDynamic, 0x40000000))
     {
         p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = hFatherSupObj;
         LST2_M_DynamicIsolate(hSupObj);
@@ -330,7 +331,7 @@ void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstS
     MAT_fn_vCompose(hPreviousDynamicMatrix, &stMatrix, hPreviousDynamicMatrix);
     MAT_fn_vCompose(hCurrentDynamicMatrix, &stMatrix, hCurrentDynamicMatrix);
 
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x1000) ? 1 : 0) && !MAT_fn_bAreRotationEquivalent(hPreviousMatrix, hCurrentMatrix))
+    if (!DNM_M_bFlag(p_stDynamic, 0x1000) && !MAT_fn_bAreRotationEquivalent(hPreviousMatrix, hCurrentMatrix))
     {
         MAT_fn_vGetRotationVectors(hPreviousDynamicMatrix, &stI, &stJ, &stK);
         stJ.xZ = 0.0f;

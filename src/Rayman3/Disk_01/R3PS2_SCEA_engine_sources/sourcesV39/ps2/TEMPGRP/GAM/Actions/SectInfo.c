@@ -353,7 +353,8 @@ HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(HIE_tdstSuperObject_* _hCharacter
     if (_hCharacter->ulTypeOfLinkedObject != 2)
         return 0;
     else
-        return _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo ? _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hCurrentSector : 0;
+        return _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo
+                ? _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hCurrentSector : 0;
 }
 
 static inline void HIE_fn_vSuperObjectAddTail(HIE_tdstSuperObject_* _hNewFather, HIE_tdstSuperObject_* _hSprObj)

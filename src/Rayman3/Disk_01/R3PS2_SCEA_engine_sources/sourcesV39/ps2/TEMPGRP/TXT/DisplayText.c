@@ -323,7 +323,8 @@ inline float TXT_fn_fGetCharPixelWidth(unsigned char ucFont, unsigned char cChar
     _tdstDefCharacter* p_stDefC = &g_ListOfFonts[ucFont].TabOfCharacter[cChar];
     if (!p_stDefC->ucDef)
         return 16.0f;
-    return fSizeW * (TXT_g_CurrentWidthRatio * ((float)p_stDefC->uwW * (0.0015625f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth)));
+    return fSizeW * (TXT_g_CurrentWidthRatio
+            * ((float)p_stDefC->uwW * (0.0015625f * (float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth)));
 }
 
 inline float TXT_fn_fGetCharPixelHeight(unsigned char ucFont, unsigned char cChar, float fSizeH)
@@ -364,7 +365,8 @@ inline float TXT_fn_fGetKerning(unsigned char ucFirst, unsigned char ucSecond, _
 
     for (i = 0; i < p_stFont->uwNbKerning; i++)
     {
-        if (p_stFont->TabOfKerningPairsNotNull[i].wFirst == ucFirst && p_stFont->TabOfKerningPairsNotNull[i].wSecond == ucSecond)
+        if (p_stFont->TabOfKerningPairsNotNull[i].wFirst == ucFirst
+            && p_stFont->TabOfKerningPairsNotNull[i].wSecond == ucSecond)
         {
             if (p_stDefC->uwXBlackBox == 0)
                 return 0.0f;

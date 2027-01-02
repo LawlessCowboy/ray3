@@ -42,7 +42,9 @@ char* DEMO_pcGetNextFlowSegment(void)
     case 1:
         u32CurrentOffset = DEMO_fn_u32GetCurrentEventOffset();
 
-        if ((u32CurrentOffset & 0x1FFFF) && (u32CurrentOffset & 0x1FFFF) && (0x20000 - (u32CurrentOffset & 0x1FFFF)) < 0x20000)
+        if ((u32CurrentOffset & 0x1FFFF)
+            && (u32CurrentOffset & 0x1FFFF)
+            && (0x20000 - (u32CurrentOffset & 0x1FFFF)) < 0x20000)
             u32CurrentOffset += 0x20000 - (u32CurrentOffset & 0x1FFFF);
 
         return DEMO_fn_pcGetAddressForEventOffset(u32CurrentOffset);

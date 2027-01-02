@@ -12,6 +12,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -878,8 +879,6 @@ unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine_* hCine);
 #define M_DEMO_UNCOMPRESS_VECTOR(_p_stDst, _a_sSrc) \
     (_p_stDst)->xX = fn_fUncompressNumberInline((_a_sSrc)[0]); (_p_stDst)->xY = fn_fUncompressNumberInline((_a_sSrc)[1]); (_p_stDst)->xZ = fn_fUncompressNumberInline((_a_sSrc)[2]);
 
-#define M_GetEngineObject(_hSO) \
-    ((_hSO)->ulTypeOfLinkedObject != 2 ? NULL : (_hSO)->hLinkedObject.p_stCharacter)
 
 inline HIE_tdstSuperObject_* fn_hGetSuperObjectInChannel(tdstAChannel_* hChannelArray, unsigned short uwChannel)
 {
@@ -888,7 +887,8 @@ inline HIE_tdstSuperObject_* fn_hGetSuperObjectInChannel(tdstAChannel_* hChannel
 
 inline tdstState_* DEMO_hGetStateFromNumber(tdst3dData_* h_3dData, unsigned short iStateNumber)
 {
-    return iStateNumber < h_3dData->h_Family->hForStateArray.lNumberOfElementsOpt ? &h_3dData->h_Family->hForStateArray.hFirstElementOpt[iStateNumber] : NULL;
+    return iStateNumber < h_3dData->h_Family->hForStateArray.lNumberOfElementsOpt
+            ? &h_3dData->h_Family->hForStateArray.hFirstElementOpt[iStateNumber] : NULL;
 }
 
 #pragma push
@@ -2099,7 +2099,9 @@ unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
     }
 
     if (!(gl_DEMO_CurrentFrame < gl_DEMO_NumberOfFrames)
-        || (g_bTestInputDuringDemo && gl_DEMO_CurrentFrame > 0x3C && (unsigned char)IPT_fn_bIsValidated(g_st_3DOS_EntryActions.hFlyingModeDoubleSpeed) == 1))
+        || (g_bTestInputDuringDemo
+            && gl_DEMO_CurrentFrame > 0x3C
+            && (unsigned char)IPT_fn_bIsValidated(g_st_3DOS_EntryActions.hFlyingModeDoubleSpeed) == 1))
     {
         g_DEMO_KeybTest = 0;
         if (g_DEMO_AutoPlay == 1)

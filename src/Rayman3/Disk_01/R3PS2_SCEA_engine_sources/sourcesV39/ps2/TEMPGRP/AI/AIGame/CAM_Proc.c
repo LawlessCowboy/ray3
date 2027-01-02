@@ -12,6 +12,7 @@
 #include "r3/WP.h"
 #include "r3/WPArc.h"
 #include "r3/MTH3DVec.h"
+#include "r3/DNMFlags.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -292,9 +293,9 @@ tdstNodeInterpret_* CAM_fn_p_stUpdatePosition(HIE_tdstSuperObject_* _hSuperObjPe
     h_Dynam = stStruct.hCineinfoWork->hSuperObjectTargeted->hLinkedObject.p_stCharacter->h_Dynam;
     if ((h_Dynam == NULL) || ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL))
         return p_stTree;
-    if (!((p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))
+    if (!DNM_M_bDynamicsIsInit(p_stDynamics))
         MEC_fn_vUpdateSpeed(stStruct.hCineinfoWork->hSuperObjectTargeted);
-    if (!hCineinfo->bCanDoBestPos && ((p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags & 0x1000000) ? 1 : 0))
+    if (!hCineinfo->bCanDoBestPos && DNM_M_bEndFlag(p_stDynamics, 0x1000000))
         hCineinfo->bCanDoBestPos = 1;
     p_stReport = p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
     if ((p_stReport->m_stAbsoluteCurrPosition.m_stLinear.xX != 0.0f)
@@ -1400,7 +1401,8 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
         hWayPoint = MSWay_fn_hGetWayPointOfPath(h_MSWay, lCurrentIndex);
         MSWay_fn_lGetNumberWayPointInPath(h_MSWay);
         WP_fnv_WayPoint_GetVertex(hWayPoint, &stWpPosition);
-        if (CAM_fn_bEqualVectorWithEpsilon(&stWpPosition, &stStruct.stCurrentCameraPos, WP_fnx_WayPoint_GetRadius(hWayPoint)))
+        if (CAM_fn_bEqualVectorWithEpsilon(&stWpPosition, &stStruct.stCurrentCameraPos,
+                WP_fnx_WayPoint_GetRadius(hWayPoint)))
         {
             hPreviousWayPoint = MSWay_fn_hGetWayPointOfPath(h_MSWay, lCurrentIndex - 1);
             if (hPreviousWayPoint)

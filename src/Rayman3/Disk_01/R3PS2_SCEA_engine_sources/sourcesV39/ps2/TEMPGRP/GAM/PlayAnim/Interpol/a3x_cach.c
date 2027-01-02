@@ -1,6 +1,7 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_cach.c */
 
 #include <stddef.h>
+#include "r3/HIEMacros.h"
 
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 typedef struct tdst3dData_ tdst3dData_;
@@ -93,7 +94,7 @@ void fn_vInitAllEvents(HIE_tdstSuperObject_* p_stSuperObject, unsigned short uwF
 
     bBTLevel = 0;
     ucMemoryType = 0;
-    if (fn_bIsInFix((p_stSuperObject->ulTypeOfLinkedObject != 2) ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter)
+    if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject))
         && !GAM_fn_bIsEngineInFixMode())
     {
         ucMemoryType = HMU_fn_ucGetActualNormalMemoryBlockUsed();

@@ -10,6 +10,7 @@
 #include "r3/WP.h"
 #include "r3/AIIds.h"
 #include "r3/MTH3DVec.h"
+#include "r3/DNMFlags.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
@@ -561,14 +562,16 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
         hSectorObject = (*hInterList)->p_stBorder;
         SECT_fn_vGetMinPointInBorder(hSectorObject, &stMin);
         SECT_fn_vGetMaxPointInBorder(hSectorObject, &stMax);
-        if (INT_fn_bDetectIntersectSegmentWithBox(&g_stCollideParameterPoint, &g_stCollideParameterVector, &stMin, &stMax, NULL)) {
+        if (INT_fn_bDetectIntersectSegmentWithBox(&g_stCollideParameterPoint, &g_stCollideParameterVector, &stMin,
+                &stMax, NULL)) {
             for (hCharacterList = ((SECT_tdstBorder_*)hSector1)->p_stBorder->p_stFirstElement; hCharacterList != NULL; hCharacterList = hCharacterList->p_stNextElement) {
                 HIE_tdstSuperObject_* hCurrentPerso = hCharacterList->hSuperObject;
                 if (hCurrentPerso != hSender) {
                     if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x10)
                         && fn_bf1StandardGameGetIsActive(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame)) {
-                        if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector,
-                            hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit, &hColMatHit)) {
+                        if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint,
+                                &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint,
+                                &g_stCollideResultVector, &hSuperObjectHit, &hColMatHit)) {
                             while ((hSuperObjectHit != NULL) && (hSuperObjectHit->ulTypeOfLinkedObject != 2)) {
                                 hSuperObjectHit = hSuperObjectHit->hFatherDyn;
                             }
@@ -1222,7 +1225,7 @@ inline HIE_tdstSuperObject_* fn_hGetChannelSuperObject(tdst3dData_* h_3dData, un
 }
 inline int DNM_M_bDynamicsIsFlag8(DNM_stDynamics* p_stDynamic)
 {
-    return (p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 8) ? 1 : 0;
+    return DNM_M_bDynamicsIsTilt(p_stDynamic);
 }
 inline void MTH3D_M_vCopyWords(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
 {
@@ -1266,7 +1269,9 @@ tdstNodeInterpret_* fn_p_st3DFunc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
             if (hChannelSO)
                 hNewSuperObjPerso = hChannelSO;
         }
-        if (eFuncId == eFunc_GetModuleSighting || eFuncId == eFunc_GetModuleHorizon || eFuncId == eFunc_GetModuleBanking) {
+        if (eFuncId == eFunc_GetModuleSighting
+            || eFuncId == eFunc_GetModuleHorizon
+            || eFuncId == eFunc_GetModuleBanking) {
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
             lGlobalAxis = p_stValue->uParam.lValue;
         }
@@ -1370,7 +1375,8 @@ tdstNodeInterpret_* fn_p_stNamesFunc(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
                     break;
                 p_stValue->uParam.lValue = d_stLineResults[ucCurrentLine].wEndChar;
                 p_stValue->eType = E_vt_Integer;
-                if (fn_ucSetDsgVar(ucArrayEndCharId, ucCurrentLine, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, p_stValue) == 0)
+                if (fn_ucSetDsgVar(ucArrayEndCharId, ucCurrentLine,
+                        p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, p_stValue) == 0)
                     break;
                 MTH3D_M_vCopyWords(&p_stValue->uParam.stVectorValue, &d_stLineResults[ucCurrentLine].stLineOrigin);
                 p_stValue->eType = E_vt_Vector;
@@ -1694,7 +1700,10 @@ tdstNodeInterpret_* fn_p_stGetCollision(HIE_tdstSuperObject_* p_SuperObjPerso, t
     }
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     ulMode = p_stValue->uParam.lValue;
-    if (bCompute || g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount || g_ulMode != ulMode || g_ulTypeMode != 2) {
+    if (bCompute
+        || g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount
+        || g_ulMode != ulMode
+        || g_ulTypeMode != 2) {
         int* pVecY = (int*)&g_stCollideParameterVector.xY;
         int* pVecZ = (int*)&g_stCollideParameterVector.xZ;
         *(int*)&stVectorSave.xX = *(int*)&g_stCollideParameterVector.xX;
@@ -1757,7 +1766,10 @@ tdstNodeInterpret_* fn_p_stGetCollisionWithCollideMaterial(HIE_tdstSuperObject_*
         ulMode = p_stValue->uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         xTestedMask = (unsigned short)p_stValue->uParam.lValue;
-        if (bCompute || g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount || g_ulMode != ulMode || g_ulTypeMode != 1) {
+        if (bCompute
+            || g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount
+            || g_ulMode != ulMode
+            || g_ulTypeMode != 1) {
             int* pVecY = (int*)&g_stCollideParameterVector.xY;
             int* pVecZ = (int*)&g_stCollideParameterVector.xZ;
             *(int*)&stVectorSave.xX = *(int*)&g_stCollideParameterVector.xX;
@@ -2912,7 +2924,9 @@ tdstNodeInterpret_* fn_p_stCreditsManagementFunctions(HIE_tdstSuperObject_* p_Su
                 {
                     if (g_ppCreditsCurrentChapter[ulLine][1] == 'p')
                         break;
-                    if (NbNames == 0 && g_ppCreditsCurrentChapter[ulLine][1] == 's' && atoi(g_ppCreditsCurrentChapter[ulLine] + 2) == lLanguage)
+                    if (NbNames == 0
+                        && g_ppCreditsCurrentChapter[ulLine][1] == 's'
+                        && atoi(g_ppCreditsCurrentChapter[ulLine] + 2) == lLanguage)
                     {
                         for (ulChar = 2; ulChar < g_CreditsVariables[3]; ulChar++)
                             if (g_ppCreditsCurrentChapter[ulLine][ulChar] == ':')

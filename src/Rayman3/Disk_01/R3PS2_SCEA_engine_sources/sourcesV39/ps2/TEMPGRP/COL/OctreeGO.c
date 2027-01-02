@@ -92,7 +92,8 @@ void COL_fn_vExploreRecursiveOctreeWithBox(COL_tdstOctreeNode_* p_stNodeToBeExpl
 {
     COL_g_xDepth++;
 
-    if (INT_fn_bIntersectBoxWithBox(p_stMinSituation, p_stMaxSituation, &p_stNodeToBeExplored->stMinPart, &p_stNodeToBeExplored->stMaxPart))
+    if (INT_fn_bIntersectBoxWithBox(p_stMinSituation, p_stMaxSituation, &p_stNodeToBeExplored->stMinPart,
+            &p_stNodeToBeExplored->stMaxPart))
     {
         if (p_stNodeToBeExplored->p_pstChildList)
         {
@@ -142,7 +143,8 @@ void COL_fn_vExploreRecursiveOctreeWithSegment(COL_tdstOctreeNode_* p_stNodeToBe
 
     COL_g_xDepth++;
 
-    if (INT_fn_bDetectIntersectSegmentWithBox(p_stVertexA, p_stVectAB, &p_stNodeToBeExplored->stMinPart, &p_stNodeToBeExplored->stMaxPart, &xT))
+    if (INT_fn_bDetectIntersectSegmentWithBox(p_stVertexA, p_stVectAB, &p_stNodeToBeExplored->stMinPart,
+            &p_stNodeToBeExplored->stMaxPart, &xT))
     {
         if (p_stNodeToBeExplored->p_pstChildList)
         {

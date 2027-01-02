@@ -430,8 +430,12 @@ void COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(COL_tdstCollideObject_* _hG
     COL_g_stGVForCol.sParameter2 = _sParameter2;
 
 
-    if (_hGeometricObject1 == NULL || _hGeometricObject2 == NULL || _hGeometricObject1->xNbPoints == 0
-        || _hGeometricObject2->xNbPoints == 0 || _hGeometricObject1->xNbElements == 0 || _hGeometricObject2->xNbElements == 0)
+    if (_hGeometricObject1 == NULL
+        || _hGeometricObject2 == NULL
+        || _hGeometricObject1->xNbPoints == 0
+        || _hGeometricObject2->xNbPoints == 0
+        || _hGeometricObject1->xNbElements == 0
+        || _hGeometricObject2->xNbElements == 0)
         return;
 
 

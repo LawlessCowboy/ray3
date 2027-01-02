@@ -234,7 +234,8 @@ int SVG_fn_s32Format(int _iPort, int _iSlot);
 
 int SauvePartieMenu(int _iPort, int _iSlot, char* _szSonyCompliantName, char* _szTitle, void* _pData, unsigned int _u32DataSize, char* SavingName, int bSavingOptions)
 {
-    return LoadPartieMenu(_iPort, _iSlot, _szSonyCompliantName, _szTitle, _pData, _u32DataSize, SavingName, bSavingOptions);
+    return LoadPartieMenu(_iPort, _iSlot, _szSonyCompliantName, _szTitle, _pData, _u32DataSize, SavingName,
+            bSavingOptions);
 }
 
 #pragma peephole off
@@ -489,7 +490,11 @@ int MC_SaveSettingsOnEmpty(int _iPort, int _iSlot, char* _szSonyCompliantName, c
         {
             return 0;
         }
-        if (!MC_HasEnoughtSpace() && MC_Formatted() && MC_Present() && MC_CheckNeededSize(0, 0) == 2 && MC_AreYouSure() == 2)
+        if (!MC_HasEnoughtSpace()
+            && MC_Formatted()
+            && MC_Present()
+            && MC_CheckNeededSize(0, 0) == 2
+            && MC_AreYouSure() == 2)
         {
             return 0;
         }
@@ -801,7 +806,11 @@ int MC_NewGameSaveOnEmpty(int _iPort, int _iSlot, char* _szSonyCompliantName, ch
         {
             return 0;
         }
-        if (!MC_HasEnoughtSpace() && MC_Formatted() && MC_Present() && MC_CheckNeededSize(0, 0) == 2 && MC_AreYouSure() == 2)
+        if (!MC_HasEnoughtSpace()
+            && MC_Formatted()
+            && MC_Present()
+            && MC_CheckNeededSize(0, 0) == 2
+            && MC_AreYouSure() == 2)
         {
             return 0;
         }
@@ -876,7 +885,11 @@ int MC_NewGameSaveOnLock(int _iPort, int _iSlot, char* _szSonyCompliantName, cha
         {
             return 0;
         }
-        if (!MC_HasEnoughtSpace() && MC_Formatted() && MC_Present() && MC_CheckNeededSize(0, 0) == 2 && MC_AreYouSure() == 2)
+        if (!MC_HasEnoughtSpace()
+            && MC_Formatted()
+            && MC_Present()
+            && MC_CheckNeededSize(0, 0) == 2
+            && MC_AreYouSure() == 2)
         {
             return 0;
         }

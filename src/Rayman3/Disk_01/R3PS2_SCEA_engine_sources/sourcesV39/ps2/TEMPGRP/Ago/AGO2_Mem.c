@@ -136,7 +136,8 @@ char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle)
 
     i = 0;
     Offset = 0;
-    while ((i < g_AGO2_MEM_NbOfAllocatedBlocs) && (Handle != *(unsigned int*)((char*)g_AGO2_MEM_HandleDescriptors + Offset))) {
+    while ((i < g_AGO2_MEM_NbOfAllocatedBlocs)
+        && (Handle != *(unsigned int*)((char*)g_AGO2_MEM_HandleDescriptors + Offset))) {
         Offset += 16;
         i++;
     }
@@ -234,7 +235,9 @@ void AGO2_MEM_FreeFromHandle(unsigned int Handle)
     FreeZoneAfter = 1000;
 
     HandleDescIndex = 0;
-    while ((HandleDescIndex < g_AGO2_MEM_NbOfAllocatedBlocs) && (g_AGO2_MEM_HandleDescriptors[HandleDescIndex].Handle != Handle)) HandleDescIndex++;
+    while ((HandleDescIndex < g_AGO2_MEM_NbOfAllocatedBlocs)
+        && (g_AGO2_MEM_HandleDescriptors[HandleDescIndex].Handle != Handle))
+        HandleDescIndex++;
 
     if (HandleDescIndex == g_AGO2_MEM_NbOfAllocatedBlocs) {
         printf("HEHO !!! CA VA PAS LA TETE !!??\n\n");

@@ -892,7 +892,8 @@ void PLD_fn_vLoadFix(void)
 
     memcpy(&PLD_Saved_stNextVideoToPlay, &VID_g_stGeneralVideos.stNextVideoToPlay, 4);
     M_READ_STRUCT(&VID_g_stGeneralVideos, 214);
-    if (PLD_Saved_stNextVideoToPlay.bPlayAfterLevel == 1 && PLD_Saved_stNextVideoToPlay.ucVideoNumber < VID_g_stGeneralVideos.ulTrueNumberOfVideos)
+    if (PLD_Saved_stNextVideoToPlay.bPlayAfterLevel == 1
+        && PLD_Saved_stNextVideoToPlay.ucVideoNumber < VID_g_stGeneralVideos.ulTrueNumberOfVideos)
     {
         VID_g_stGeneralVideos.stNextVideoToPlay.ucVideoNumber = PLD_Saved_stNextVideoToPlay.ucVideoNumber;
         VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel = PLD_Saved_stNextVideoToPlay.bPlayAfterLevel;
@@ -1289,7 +1290,8 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
     for (i = g_lNumberOfTexturesInFix; i < gs_lNumberOfTextureToCreate; i++)
     {
         u32TextureChannel = M_RD(unsigned int);
-        if (u32TextureChannel == HMU_fn_ucGetTransition1NormalMemoryBlock() || u32TextureChannel == HMU_fn_ucGetTransition2NormalMemoryBlock())
+        if (u32TextureChannel == HMU_fn_ucGetTransition1NormalMemoryBlock()
+            || u32TextureChannel == HMU_fn_ucGetTransition2NormalMemoryBlock())
             ((int*)gs_aDEFTableOfTextureMemoryChannels)[i] = g_ucIdOfNextTransitionbloc;
         else
             ((int*)gs_aDEFTableOfTextureMemoryChannels)[i] = u32TextureChannel;
@@ -1553,7 +1555,8 @@ void PLD_fn_vUnLoadLevelFamilies(void)
         HIE_tdstSuperObject_* hCharacter;
         for (hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn; hCharacter; hCharacter = hCharacter->hNextBrotherDyn)
         {
-            if (hCharacter->ulTypeOfLinkedObject == 2 && (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucOptional & 2))
+            if (hCharacter->ulTypeOfLinkedObject == 2
+                && (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucOptional & 2))
             {
                 unsigned char ucCharacterId = fn_ucFindPersonalIdOfPersonalType(hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->otObjectPersonalType);
                 if (GAM_fn_bIsActorToLoad(ucCharacterId))

@@ -667,8 +667,8 @@ tdstNodeInterpret_* fn_p_stEvalMetaAction(HIE_tdstSuperObject_* p_SuperObjPerso,
     tdeMetaActionId_ eMetaActionId;
 
     p_stTreeInit = g_ucIsInMacro ? g_p_stTreeMacro : p_stTree;
-    if ((g_p_stIntelligence->p_stActionTable->ucCurrentEntry = fn_ucIsRuleAndNodeInActionTable(g_p_stIntelligence, g_ucNRule,
-        p_stTreeInit)) < g_p_stIntelligence->p_stActionTable->ucNbEntries)
+    if ((g_p_stIntelligence->p_stActionTable->ucCurrentEntry = fn_ucIsRuleAndNodeInActionTable(g_p_stIntelligence,
+            g_ucNRule, p_stTreeInit)) < g_p_stIntelligence->p_stActionTable->ucNbEntries)
     {
         eMetaActionId = p_stTree->uDummy.uId.eMetaActionId;
         if (p_stTree->uwNodeToSkip)
@@ -689,7 +689,8 @@ tdstNodeInterpret_* fn_p_stEvalMetaAction(HIE_tdstSuperObject_* p_SuperObjPerso,
     else
     {
         fn_vUnuseAllRulesWhichHaveGreaterNumRule(g_p_stIntelligence, g_ucNRule);
-        if ((g_p_stIntelligence->p_stActionTable->ucCurrentEntry = fn_ucFindPlaceInActionTable(g_p_stIntelligence)) < g_p_stIntelligence->p_stActionTable->ucNbEntries)
+        if ((g_p_stIntelligence->p_stActionTable->ucCurrentEntry = fn_ucFindPlaceInActionTable(g_p_stIntelligence))
+                < g_p_stIntelligence->p_stActionTable->ucNbEntries)
         {
             fn_vUseCurrentActionTableEntry(g_p_stIntelligence, g_ucNRule, p_stTree);
             eMetaActionId = p_stTree->uDummy.uId.eMetaActionId;

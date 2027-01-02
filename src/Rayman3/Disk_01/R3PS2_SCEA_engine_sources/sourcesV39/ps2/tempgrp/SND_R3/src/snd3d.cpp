@@ -816,7 +816,8 @@ inline void SND_fn_vCheckTheme(_SND_tduRefEvt u_RefEvt)
     if (po_EventResData == (CEventResData*)-1 || po_EventResData == NULL || po_EventResData->m_eEventType != EPLAYEVENT)
         return;
     po_ResData = po_EventResData->m_pTargetRes;
-    if (&po_ResData->fv_roGetResType() == &usnd::CRandomResType::fs_roGetInst() && ((usnd::CRandomResData*)po_ResData)->m_uiNbElements > 1)
+    if (&po_ResData->fv_roGetResType() == &usnd::CRandomResType::fs_roGetInst()
+        && ((usnd::CRandomResData*)po_ResData)->m_uiNbElements > 1)
         po_ResData = ((usnd::CRandomResData*)po_ResData)->m_poElements[0].m_oResData;
     if (&po_ResData->fv_roGetResType() != &usnd::CProgramResType::fs_roGetInst())
         return;

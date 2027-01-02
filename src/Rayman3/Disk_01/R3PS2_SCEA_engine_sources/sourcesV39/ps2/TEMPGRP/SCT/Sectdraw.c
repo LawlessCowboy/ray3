@@ -400,7 +400,8 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
                         {
                             if (hNeighbourSectorObject->FogIntensity == 0
                                 || (!SCT_g_DrawingMirrored && hNeighbourSectorObject->FogIntensity == 1)
-                                || (SCT_g_DrawingMirrored == 1 && ((volatile SECT_tdstSector_*)hNeighbourSectorObject)->FogIntensity == 2))
+                                || (SCT_g_DrawingMirrored == 1
+                                    && ((volatile SECT_tdstSector_*)hNeighbourSectorObject)->FogIntensity == 2))
                             {
                                 GLI_vUpdateFogFromSector(hNeighbourSectorObject);
                                 if (hNeighbourSectorObject->glOpaqueDisplayList)
@@ -441,7 +442,8 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
         hGraphicInteractionChild = hSectorObject->stListOfSectorsInGraphicInteraction.hFirstElementOpt;
         for (xI = 0; xI < hSectorObject->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt; xI++)
         {
-            if ((g_bInGameMenu || g_stEngineStructure.cCameraMode == 1 || hGraphicInteractionChild->cDisplayMode != 2) && cDrawPerso)
+            if ((g_bInGameMenu || g_stEngineStructure.cCameraMode == 1 || hGraphicInteractionChild->cDisplayMode != 2)
+                && cDrawPerso)
                 SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera, _p_stVpt,
                     hGraphicInteractionChild->hPointerOfSectorSO, _lDrawMask,
                     *(int*)((int)(a_lCullingResultArray + 1) + (int)((short)xI * sizeof(int))));

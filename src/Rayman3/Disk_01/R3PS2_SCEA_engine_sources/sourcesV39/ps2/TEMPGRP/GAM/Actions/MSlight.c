@@ -6,6 +6,7 @@
 #include "r3/IPT.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -1212,7 +1213,7 @@ GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject_* p_SuperObjPers
 
     if (p_SuperObjPerso->ulTypeOfLinkedObject == 2)
     {
-        hMSLight = ((p_SuperObjPerso->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPerso->hLinkedObject.p_stCharacter)->h_MSLight;
+        hMSLight = M_GetEngineObject(p_SuperObjPerso)->h_MSLight;
 
         return (hMSLight && fn_bMSLightGetLocalLight(hMSLight) ? fn_p_stMSLightGetLight(hMSLight) : NULL);
     }

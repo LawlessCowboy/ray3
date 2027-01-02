@@ -11,6 +11,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -584,7 +585,9 @@ tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
             ucIsVector = 2;
             if (stParam2.eType != E_vt_Vector)
             {
-                if ((unsigned int)(eOperatorId - eOperator_SetVectorX) <= 2 || (unsigned int)(eOperatorId - eOperator_MulAffect) <= 1 || ucXYZflag)
+                if ((unsigned int)(eOperatorId - eOperator_SetVectorX) <= 2
+                    || (unsigned int)(eOperatorId - eOperator_MulAffect) <= 1
+                    || ucXYZflag)
                     ucIsVector = 1;
                 else
                 {
@@ -816,7 +819,7 @@ tdstNodeInterpret_* fn_p_stModelCastOperator(HIE_tdstSuperObject_* p_SuperObjPer
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &hSuperObjPersoToCast);
 
-    p_stValue->uDummy.uParam.p_stEngObjValue = hSuperObjPersoToCast == 0 ? 0 : (hSuperObjPersoToCast->ulTypeOfLinkedObject != 2 ? 0 : hSuperObjPersoToCast->hLinkedObject.p_stCharacter);
+    p_stValue->uDummy.uParam.p_stEngObjValue = hSuperObjPersoToCast == 0 ? 0 : M_GetEngineObject(hSuperObjPersoToCast);
     p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }

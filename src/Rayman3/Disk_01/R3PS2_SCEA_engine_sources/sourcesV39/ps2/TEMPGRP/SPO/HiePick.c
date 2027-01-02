@@ -370,7 +370,9 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVer
                 MAT_fn_vApplyOnVector(&stVectAB, &stInvMatrix, p_stVectAB);
             }
 
-            if (hSentCollideObject && PIC_bIntersectSegmentWithCollideObject(&stVertexALocal, &stVectAB, hSentCollideObject, &stPickedObject))
+            if (hSentCollideObject
+                && PIC_bIntersectSegmentWithCollideObject(&stVertexALocal, &stVectAB, hSentCollideObject,
+                    &stPickedObject))
             {
                 if (cTypeOfSearch == 0)
                 {
@@ -385,7 +387,9 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVer
                 }
             }
 
-            if (hSentCollideObject && INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(&stVertexALocal, &stVectAB, hSentCollideObject))
+            if (hSentCollideObject
+                && INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(&stVertexALocal, &stVectAB,
+                    hSentCollideObject))
             {
                 if (cTypeOfSearch == 0)
                 {
@@ -447,5 +451,6 @@ int HIE_bDetectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVertexA, M
 
     lResult = 0;
     NumberOfObjectsFound = 0;
-    return 1 ^ (HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &lResult, &NumberOfObjectsFound) == 0);
+    return 1 ^ (HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &lResult,
+            &NumberOfObjectsFound) == 0);
 }

@@ -601,7 +601,8 @@ WP_tdstGraph_* WPG_fn_lShortestPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSr
                         }
                         else
                         {
-                            if (d_iValuationOfReached[iIndex] > hArc->m_lWeight + d_iValuationOfExplored[iCurrentWayPointInExplored])
+                            if (d_iValuationOfReached[iIndex] > hArc->m_lWeight
+                                    + d_iValuationOfExplored[iCurrentWayPointInExplored])
                             {
                                 d_iValuationOfReached[iIndex] = hArc->m_lWeight + d_iValuationOfExplored[iCurrentWayPointInExplored];
                                 d_iWayOfReached[iIndex] = iCurrentWayPointInExplored;
@@ -664,7 +665,8 @@ int WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(WP_tdstGraphNode_* _hStartingN
 
     for (i = 0; i < _iNbOfElementInTheGraph; i++)
     {
-        if ((_p_hListOfUsefulNodes[i] != NULL) && (_hStartingNode->m_hWayPoint == _p_hListOfUsefulNodes[i]->m_hWayPoint))
+        if ((_p_hListOfUsefulNodes[i] != NULL)
+            && (_hStartingNode->m_hWayPoint == _p_hListOfUsefulNodes[i]->m_hWayPoint))
         {
             _p_hListOfUsefulNodes[i] = NULL;
             break;
@@ -859,8 +861,10 @@ WP_tdstGraph_* WPG_fn_lBuildOrderedPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_*
             {
                 if (i != iCurrentIndex)
                 {
-                    if ((WPG_fn_lGetNodeLinkCapabilities(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[i], &ulCapability) != -1)
-                        && (WPG_fn_lGetNodeLinkWeight(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[i], &lRealArcWeight) != -1))
+                    if ((WPG_fn_lGetNodeLinkCapabilities(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[i],
+                                &ulCapability) != -1)
+                        && (WPG_fn_lGetNodeLinkWeight(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[i],
+                                &lRealArcWeight) != -1))
                     {
                         lPonderationTmp = bIsRandom ? rand() % 0x7FFFFFFF : lRealArcWeight;
                         if (lPonderationTmp < lPonderationMin)

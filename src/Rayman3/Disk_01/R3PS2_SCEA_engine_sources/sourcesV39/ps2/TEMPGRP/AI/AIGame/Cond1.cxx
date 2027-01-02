@@ -10,6 +10,8 @@
 #include "r3/Flags.h"
 #include "r3/AIIds.h"
 #include "r3/MTH3DVec.h"
+#include "r3/DNMFlags.h"
+#include "r3/HIEMacros.h"
 
 /* The retail null-vector test uses abs.s for each component. */
 inline float MTH_xAbs(float xValue)
@@ -579,61 +581,61 @@ tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso,
 
     switch (eCondId) {
     case eCond_IsMechanicAnimation:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x1) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsAnimation(pstDynamic);
         break;
     case eCond_IsMechanicCollide:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x2) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsCollide(pstDynamic);
         break;
     case eCond_IsMechanicGravity:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x4) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsGravity(pstDynamic);
         break;
     case eCond_IsMechanicTilt:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x8) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsTilt(pstDynamic);
         break;
     case eCond_IsMechanicGi:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsGi(pstDynamic);
         break;
     case eCond_IsMechanicClimb:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsClimb(pstDynamic);
         break;
     case eCond_IsMechanicOnGround:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x20) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsOnGround(pstDynamic);
         break;
     case eCond_IsMechanicSpider:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x100) ? 1 : 0;
+        bOption = DNM_M_bEndFlag(pstDynamic, 0x100);
         break;
     case eCond_IsMechanicShoot:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x200) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsShoot(pstDynamic);
         break;
     case eCond_IsMechanicSwim:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x200) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsShoot(pstDynamic);
         break;
     case eCond_IsMechanicNeverFall:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x200000) ? 1 : 0;
+        bOption = DNM_M_bEndFlag(pstDynamic, 0x200000);
         break;
     case eCond_IsMechanicCollisionControl:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x80) ? 1 : 0;
+        bOption = DNM_M_bFlag(pstDynamic, 0x80);
         break;
     case eCond_IsMechanicKeepSpeedZ:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x100) ? 1 : 0;
+        bOption = DNM_M_bFlag(pstDynamic, 0x100);
         break;
     case eCond_IsMechanicSpeedLimit:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x200) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsSpeedLimit(pstDynamic);
         break;
     case eCond_IsMechanicInertia:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x400) ? 1 : 0;
+        bOption = DNM_M_bFlag(pstDynamic, 0x400);
         break;
     case eCond_IsMechanicStream:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x800) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsStream(pstDynamic);
         break;
     case eCond_IsMechanicStickOnPlatform:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x1000) ? 1 : 0;
+        bOption = DNM_M_bFlag(pstDynamic, 0x1000);
         break;
     case eCond_IsMechanicPatformCrash:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x20) ? 1 : 0;
+        bOption = DNM_M_bEndFlag(pstDynamic, 0x20);
         break;
     case eCond_CanFall:
-        if ((bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40) ? 1 : 0) != 0) {
+        if ((bOption = DNM_M_bEndFlag(pstDynamic, 0x40)) != 0) {
             tdstGetSetParam_ stParam;
             AI_tdstMind_* p_stMind;
             unsigned char ucVectorId;
@@ -659,18 +661,18 @@ tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso,
         break;
     case eCond_IsGiBlock:
     case eCond_IsMechanicBlock:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x10000) ? 1 : 0;
+        bOption = DNM_M_bEndFlag(pstDynamic, 0x10000);
         M_vSetFlag(pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x10000, 0);
         break;
     case eCond_IsMechanicScale:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x2000) ? 1 : 0;
+        bOption = DNM_M_bDynamicsIsScale(pstDynamic);
         break;
     case eCond_IsMechanicExec:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2000) ? 1 : 0;
+        bOption = DNM_M_bEndFlag(pstDynamic, 0x2000);
         M_vSetFlag(pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x2000, 0);
         break;
     case eCond_IsMechanicCrash:
-        bOption = (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80000) ? 1 : 0;
+        bOption = DNM_M_bEndFlag(pstDynamic, 0x80000);
         break;
     default:
         bOption = 0;
@@ -738,7 +740,7 @@ tdstNodeInterpret_* fn_p_stHierarchySon(HIE_tdstSuperObject_* p_SuperObjPerso, t
     if (h_Dynam) {
         pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
         if (pstDynamic) {
-            if (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4 ? 1 : 0) {
+            if (DNM_M_bDynamicsIsComplexSize(pstDynamic)) {
                 if (pstDynamic->m_tdstDynamicsComplexBlock.m_hPlatform == hFather) {
                     *p_lValue = 1;
                 }
@@ -787,12 +789,12 @@ tdstNodeInterpret_* fn_p_stCheckCapabilities(HIE_tdstSuperObject_* p_SuperObjPer
         break;
     case eCond_PersoHasTheCapability:
     case eCond_PersoHasOneOfTheCapabilities:
-        ubf32CapabilityToTest = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
+        ubf32CapabilityToTest = fn_ulGetCapabilities(M_GetEngineObject(hNewSuperObjPerso));
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ubf32BitOfCapability = stParam.uParam.ulValue;
         break;
     case eCond_PersoHasTheCapabilityNumber:
-        ubf32CapabilityToTest = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
+        ubf32CapabilityToTest = fn_ulGetCapabilities(M_GetEngineObject(hNewSuperObjPerso));
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         if ((unsigned char)stParam.uParam.lValue >= 32)
             return p_stTree;

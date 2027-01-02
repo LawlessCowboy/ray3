@@ -201,7 +201,8 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xSta
     {
         pEndPhysicalObject = (PO_tdstPhysicalObject_*)((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_axEndIndexInObjectTable[uc]].h_Target;
 
-        if (GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet) != GLI_lGetVisualSetNumbertOfLOD(pEndPhysicalObject->_hVisualSet))
+        if (GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet)
+                != GLI_lGetVisualSetNumbertOfLOD(pEndPhysicalObject->_hVisualSet))
         {
             return -1;
         }
@@ -249,9 +250,11 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xSta
     pNewPhysicalObject->_hCollideSet = pStartPhysicalObject->_hCollideSet;
 
     pEndPhysicalObject = (PO_tdstPhysicalObject_*)((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_axEndIndexInObjectTable[0]].h_Target;
-    if ((pEndPhysicalObject->_hCollideBoundingVolume != NULL) && (pStartPhysicalObject->_hCollideBoundingVolume != NULL))
+    if ((pEndPhysicalObject->_hCollideBoundingVolume != NULL)
+        && (pStartPhysicalObject->_hCollideBoundingVolume != NULL))
     {
-        if (pEndPhysicalObject->_hCollideBoundingVolume->xRadius < pStartPhysicalObject->_hCollideBoundingVolume->xRadius)
+        if (pEndPhysicalObject->_hCollideBoundingVolume->xRadius
+                < pStartPhysicalObject->_hCollideBoundingVolume->xRadius)
         {
             pNewPhysicalObject->_hCollideBoundingVolume = pStartPhysicalObject->_hCollideBoundingVolume;
         }

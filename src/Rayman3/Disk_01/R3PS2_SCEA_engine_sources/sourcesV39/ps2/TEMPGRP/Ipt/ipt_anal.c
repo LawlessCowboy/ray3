@@ -181,9 +181,10 @@ unsigned char IPT_fn_bAButtonPadJustPressed(void)
             hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
             do
             {
-                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12])
-                    &&
-                    !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
+                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons)
+                            == IPT_g_ulPadAndJoyButtonFlag[j - 12])
+                    && !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad))
+                            == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                 {
                     return 1;
                 }

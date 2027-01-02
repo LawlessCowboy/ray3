@@ -277,7 +277,8 @@ unsigned char fn_ucIsAnAlwaysModel(tdstEngineObject_* p_stEngineObject)
 
     for (h_AlwaysModelChild = g_stAlways.ALW_h_LstAlwaysModel.hFirstElementDyn; h_AlwaysModelChild; h_AlwaysModelChild = h_AlwaysModelChild->hNextBrotherDyn)
     {
-        if (p_stEngineObject->h_StandardGame->otObjectPersonalType == h_AlwaysModelChild->p_stAlwaysObject->h_StandardGame->otObjectPersonalType)
+        if (p_stEngineObject->h_StandardGame->otObjectPersonalType
+                == h_AlwaysModelChild->p_stAlwaysObject->h_StandardGame->otObjectPersonalType)
             return 1;
     }
 
@@ -336,7 +337,8 @@ HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, HIE_tdstSuper
                             continue;
                         if (p_stBetterEngineObject->h_3dData == NULL)
                             continue;
-                        if (p_stBetterEngineObject->h_3dData->h_Family != h_AlwaysModelChild->p_stAlwaysObject->h_3dData->h_Family)
+                        if (p_stBetterEngineObject->h_3dData->h_Family
+                                != h_AlwaysModelChild->p_stAlwaysObject->h_3dData->h_Family)
                             continue;
                         MsNb = BetterInstNb;
                         h_stSuperObject = h_stBetterSuperObject;
@@ -620,9 +622,10 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
         p_stAlwaysEngObj = hAlwaysSuperObject->hLinkedObject.p_stCharacter;
         if (p_stAlwaysEngObj->h_StandardGame != NULL && p_stAlwaysEngObj->h_StandardGame->otObjectFamilyType != -1)
         {
-            if (((p_stAlwaysEngObj->h_StandardGame->eInitFlagWhenOutOfZone == 7) && (M_bGetFlag((*p_hGenerator)->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) != 1))
-                ||
-                ((p_stAlwaysEngObj->h_StandardGame->ulCustomBits & 0x20000) && PLA_fn_bTestIfEndOfAction(hAlwaysSuperObject)))
+            if (((p_stAlwaysEngObj->h_StandardGame->eInitFlagWhenOutOfZone == 7)
+                    && (M_bGetFlag((*p_hGenerator)->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) != 1))
+                || ((p_stAlwaysEngObj->h_StandardGame->ulCustomBits & 0x20000)
+                    && PLA_fn_bTestIfEndOfAction(hAlwaysSuperObject)))
             {
                 fn_vKillEngineObjectOrAlwaysByPointer(p_stAlwaysEngObj);
             }

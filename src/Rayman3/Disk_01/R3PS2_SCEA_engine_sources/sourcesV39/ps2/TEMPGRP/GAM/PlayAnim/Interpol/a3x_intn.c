@@ -12,6 +12,10 @@
 #include "r3/WP.h"
 #include "r3/MTH3DVec.h"
 
+/* Not a recovered name. */
+#define M_bIsQuaternionIdentity(_q) \
+    (MTH_xAbs((_q)[0]) < 0.005f && MTH_xAbs((_q)[1]) < 0.005f && MTH_xAbs((_q)[2]) < 0.005f && MTH_xAbs((_q)[3] - 1.0f) < 0.005f)
+
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -735,7 +739,8 @@ tdstAnim3d_* fn_p_stCreateIntermediateAnimation(tdstAnim3d_* p_stPreviousAnim, t
         p_NextFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stNextChannel->uwNumOfFirstFrame + uwT_NextNTTO];
         if (((unsigned char)gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject == 0)
             && ((unsigned char)gp_stNTTO[*p_NextFrameNumOfNTTO].uwTypeOfObject == 0)
-            && (gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucNumberInTable != gp_stNTTO[*p_NextFrameNumOfNTTO].ucNumberInTable))
+            && (gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucNumberInTable
+                    != gp_stNTTO[*p_NextFrameNumOfNTTO].ucNumberInTable))
         {
             tdstNTTO_* p_stNTTO = gp_stNTTO;
             for (uwCnt2 = 0; (uwCnt2 < ulNumberOfFramesForIntermAnim) && (iNbMorphTask < 64); uwCnt2++)
@@ -872,14 +877,16 @@ int fn_bTestSamePosition(tdstAnim3d_* p_stPreviousAnim, tdstAnim3d_* p_stNextAni
     for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
     {
         if (memcmp(&gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfPosition],
-            &gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfPosition], sizeof(MTH3D_tdstVector_)))
+                &gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfPosition],
+                sizeof(MTH3D_tdstVector_)))
             return 0;
         if (memcmp(&gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfQuatOri],
             &gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfQuatOri], 8))
             return 0;
         if (memcmp(&gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfScaleValues],
-            &gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfScaleValues], sizeof(MTH3D_tdstVector_)) ||
-            memcmp(&gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfQuatSca],
+                &gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfScaleValues],
+                sizeof(MTH3D_tdstVector_))
+            || memcmp(&gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfQuatSca],
                 &gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfQuatSca], 8))
             return 0;
     }
@@ -1093,13 +1100,12 @@ int fn_v_MergePositions(tdstChannel_* p_stChannel, tdstAChannel_* p_stCurrentCha
             && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xY - 1.0f) < 0.005f)
             && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ - 1.0f) < 0.005f)))
         {
-            if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xY) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ) < 0.005f))
+            if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX
+                        - p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xY) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX
+                        - p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ) < 0.005f))
                 MAT_fn_vZoom(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX);
-            else if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[0]) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[1]) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[2]) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[3] - 1.0f) < 0.005f))
+            else if (M_bIsQuaternionIdentity(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca))
                 MAT_fn_vSetScale(p_stCurrentChannel->hSupObject->hLocalMatrix, &p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca);
             else
             {
@@ -1116,13 +1122,12 @@ int fn_v_MergePositions(tdstChannel_* p_stChannel, tdstAChannel_* p_stCurrentCha
             && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY - 1.0f) < 0.005f)
             && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ - 1.0f) < 0.005f)))
         {
-            if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ) < 0.005f))
+            if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX
+                        - p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX
+                        - p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ) < 0.005f))
                 MAT_fn_vZoom(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX);
-            else if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[0]) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[1]) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[2]) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[3] - 1.0f) < 0.005f))
+            else if (M_bIsQuaternionIdentity(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca))
                 MAT_fn_vSetScale(p_stCurrentChannel->hSupObject->hLocalMatrix, &p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca);
             else
             {
@@ -1141,18 +1146,14 @@ int fn_v_MergePositions(tdstChannel_* p_stChannel, tdstAChannel_* p_stCurrentCha
             + p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY * p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent;
         stVector.xZ = p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ * p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent
             + p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ * p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent;
-        if (!((MTH_xAbs(stVector.xX - 1.0f) < 0.005f) && (MTH_xAbs(stVector.xY - 1.0f) < 0.005f) && (MTH_xAbs(stVector.xZ - 1.0f) < 0.005f)))
+        if (!((MTH_xAbs(stVector.xX - 1.0f) < 0.005f)
+            && (MTH_xAbs(stVector.xY - 1.0f) < 0.005f)
+            && (MTH_xAbs(stVector.xZ - 1.0f) < 0.005f)))
         {
             if ((MTH_xAbs(stVector.xX - stVector.xY) < 0.005f) && (MTH_xAbs(stVector.xX - stVector.xZ) < 0.005f))
                 MAT_fn_vZoom(p_stCurrentChannel->hSupObject->hLocalMatrix, stVector.xX);
-            else if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[0]) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[1]) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[2]) < 0.005f)
-                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[3] - 1.0f) < 0.005f)
-                  && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[0]) < 0.005f)
-                      && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[1]) < 0.005f)
-                      && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[2]) < 0.005f)
-                      && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[3] - 1.0f) < 0.005f))
+            else if (M_bIsQuaternionIdentity(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca)
+                  && M_bIsQuaternionIdentity(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca))
                 MAT_fn_vSetScale(p_stCurrentChannel->hSupObject->hLocalMatrix, &stVector);
             else
             {

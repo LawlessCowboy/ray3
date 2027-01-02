@@ -6,6 +6,10 @@
 #include "r3/GLIMat.h"
 #include "r3/MTH3DVec.h"
 
+/* Corner _n of triangle _i. Not a recovered name. */
+#define M_p_stTriangleVertex(_hObj, _hElt, _i, _n) \
+    (&(_hObj)->d_stListOfPoints[(_hElt)->d_stListOfFacesTripled[_i].a3_xIndex[_n]])
+
 /* Recovered PS2 MTH scalar helpers used by the original vector macros. */
 #define MTH_SQR3_TO(_result, _x, _y, _z) \
     asm { mula.s _x, _x }                  \
@@ -352,16 +356,15 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVector_*
 
                 for (xDataElementIndex = 0; xDataElementIndex < p_stElementIndexedTriangles->xNbFaces; xDataElementIndex++)
                 {
-                    p_stVertex1 = p_stGeomObj->d_stListOfPoints
-                        + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[0];
+                    p_stVertex1 = M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 0);
                     p_stNormal = p_stElementIndexedTriangles->d_stListOfFacesNormals + xDataElementIndex;
 
-                    if (INT_fn_bIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB,
-                            p_stVertex1,
-                            p_stGeomObj->d_stListOfPoints + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[1],
-                            p_stGeomObj->d_stListOfPoints + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[2],
-                            p_stNormal, -MTH_xDot3(p_stNormal->xX, p_stVertex1->xX, p_stNormal->xY, p_stVertex1->xY, p_stNormal->xZ, p_stVertex1->xZ),
-                            &xT, &stHit))
+                    if (INT_fn_bIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1,
+                            M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 1),
+                            M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 2),
+                            p_stNormal,
+                            -MTH_xDot3(p_stNormal->xX, p_stVertex1->xX, p_stNormal->xY, p_stVertex1->xY, p_stNormal->xZ,
+                            p_stVertex1->xZ), &xT, &stHit))
                     {
                         INT_fn_vViewAndAddFaceElementInList(xNbMaxElements, p_xNbElements, d_stDataOfElement,
                                                             p_stVertexA, 0, &stHit, xElementIndex, xDataElementIndex);
@@ -449,8 +452,8 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVector_*
                     xDataElementIndex = xData;
                 }
 
-                if (COL_g_d_lTaggedFacesTable[(p_stGeomObj->p_stOctree)->d_xElementBasesTable[xElementIndex] + xDataElementIndex]
-                    != COL_g_lFacesTagCounter)
+                if (COL_g_d_lTaggedFacesTable[(p_stGeomObj->p_stOctree)->d_xElementBasesTable[xElementIndex]
+                        + xDataElementIndex] != COL_g_lFacesTagCounter)
                 {
                     switch (p_stGeomObj->d_xListOfElementsTypes[xElementIndex])
                     {
@@ -474,16 +477,13 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVector_*
                         }
                         p_stElementIndexedTriangles = (COL_tdstElementIndexedTriangles_*)(p_stGeomObj->d_stListOfElements[xElementIndex]);
 
-                        p_stVertex1 = p_stGeomObj->d_stListOfPoints
-                            + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[0];
+                        p_stVertex1 = M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 0);
                         p_stNormal = p_stElementIndexedTriangles->d_stListOfFacesNormals + xDataElementIndex;
 
                         if (INT_fn_bIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB,
                                 p_stVertex1,
-                                p_stGeomObj->d_stListOfPoints
-                                    + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[1],
-                                p_stGeomObj->d_stListOfPoints
-                                    + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[2],
+                                M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 1),
+                                M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 2),
                                 p_stNormal, -MTH_xDot3(p_stNormal->xX, p_stVertex1->xX, p_stNormal->xY, p_stVertex1->xY,
                                     p_stNormal->xZ, p_stVertex1->xZ),
                                 &xT, &stHit))
@@ -499,8 +499,8 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVector_*
                         p_stIndexedSphere = p_stElementSpheres->d_stListOfSpheres + xDataElementIndex;
 
                         if (INT_fn_bIntersectSegmentWithSphere(p_stVertexA, p_stVectAB,
-                                p_stGeomObj->d_stListOfPoints + p_stIndexedSphere->xCenterPoint, p_stIndexedSphere->xRadius,
-                                &xT, &stHit, &stNormal))
+                                p_stGeomObj->d_stListOfPoints + p_stIndexedSphere->xCenterPoint,
+                                p_stIndexedSphere->xRadius, &xT, &stHit, &stNormal))
                         {
                             INT_fn_vViewAndAddFaceElementInList(xNbMaxElements, p_xNbElements, d_stDataOfElement,
                                                                 p_stVertexA, 0, &stHit, xElementIndex, xDataElementIndex);
@@ -561,15 +561,14 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfGeometricObject(MTH3D_tdstVector
             p_stElementIndexedTriangles = (GEO_tdstElementIndexedTriangles_*)p_stGeomObj->d_stListOfElements[xElementIndex];
             for (xDataElementIndex = 0; xDataElementIndex < p_stElementIndexedTriangles->xNbFaces; xDataElementIndex++)
             {
-                p_stVertex1 = &p_stGeomObj->d_stListOfPoints[p_stElementIndexedTriangles->d_stListOfFacesTripled[xDataElementIndex].a3_xIndex[0]];
+                p_stVertex1 = M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 0);
                 p_stNormal = &p_stElementIndexedTriangles->d_stListOfFacesNormals[xDataElementIndex];
-                if (INT_fn_bIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB,
-                        p_stVertex1,
-                        &p_stGeomObj->d_stListOfPoints[p_stElementIndexedTriangles->d_stListOfFacesTripled[xDataElementIndex].a3_xIndex[1]],
-                        &p_stGeomObj->d_stListOfPoints[p_stElementIndexedTriangles->d_stListOfFacesTripled[xDataElementIndex].a3_xIndex[2]],
+                if (INT_fn_bIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1,
+                        M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 1),
+                        M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 2),
                         p_stNormal,
-                        -MTH_xDot3(p_stNormal->xX, p_stVertex1->xX, p_stNormal->xY, p_stVertex1->xY, p_stNormal->xZ, p_stVertex1->xZ),
-                        &xT, &stHit))
+                        -MTH_xDot3(p_stNormal->xX, p_stVertex1->xX, p_stNormal->xY, p_stVertex1->xY, p_stNormal->xZ,
+                        p_stVertex1->xZ), &xT, &stHit))
                 {
                     INT_fn_vViewAndAddFaceElementInList(xNbMaxElements, p_xNbElements, d_stDataOfElement, p_stVertexA, 0, &stHit,
                         xElementIndex, xDataElementIndex);
@@ -584,8 +583,8 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfGeometricObject(MTH3D_tdstVector
             {
                 p_stIndexedSphere = &p_stElementSpheres->d_stListOfSpheres[xDataElementIndex];
                 if (INT_fn_bIntersectSegmentWithSphere(p_stVertexA, p_stVectAB,
-                    &p_stGeomObj->d_stListOfPoints[p_stIndexedSphere->xCenterPoint], p_stIndexedSphere->xRadius, &xT, &stHit,
-                    &stNormal))
+                        &p_stGeomObj->d_stListOfPoints[p_stIndexedSphere->xCenterPoint], p_stIndexedSphere->xRadius,
+                        &xT, &stHit, &stNormal))
                 {
                     INT_fn_vViewAndAddFaceElementInList(xNbMaxElements, p_xNbElements, d_stDataOfElement, p_stVertexA, 0, &stHit,
                         xElementIndex, xDataElementIndex);
@@ -653,14 +652,13 @@ unsigned char INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVe
 
                 for (xDataElementIndex = 0; xDataElementIndex < p_stElementIndexedTriangles->xNbFaces; xDataElementIndex++)
                 {
-                    p_stVertex1 = p_stGeomObj->d_stListOfPoints
-                        + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[0];
+                    p_stVertex1 = M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 0);
                     p_stNormal = p_stElementIndexedTriangles->d_stListOfFacesNormals + xDataElementIndex;
 
                     if (INT_fn_bDetectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB,
                             p_stVertex1,
-                            p_stGeomObj->d_stListOfPoints + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[1],
-                            p_stGeomObj->d_stListOfPoints + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[2],
+                            M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 1),
+                            M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 2),
                             p_stNormal, -MTH_xDot3(p_stNormal->xX, p_stVertex1->xX, p_stNormal->xY, p_stVertex1->xY,
                                 p_stNormal->xZ, p_stVertex1->xZ)))
                     {
@@ -757,8 +755,8 @@ unsigned char INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVe
                     xDataElementIndex = xData;
                 }
 
-                if (COL_g_d_lTaggedFacesTable[(p_stGeomObj->p_stOctree)->d_xElementBasesTable[xElementIndex] + xDataElementIndex]
-                    != COL_g_lFacesTagCounter)
+                if (COL_g_d_lTaggedFacesTable[(p_stGeomObj->p_stOctree)->d_xElementBasesTable[xElementIndex]
+                        + xDataElementIndex] != COL_g_lFacesTagCounter)
                 {
                     switch (p_stGeomObj->d_xListOfElementsTypes[xElementIndex])
                     {
@@ -770,16 +768,13 @@ unsigned char INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVe
                             && (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & 0xC000))
                             break;
 
-                        p_stVertex1 = p_stGeomObj->d_stListOfPoints
-                            + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[0];
+                        p_stVertex1 = M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 0);
                         p_stNormal = p_stElementIndexedTriangles->d_stListOfFacesNormals + xDataElementIndex;
 
                         if (INT_fn_bDetectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB,
                                 p_stVertex1,
-                                p_stGeomObj->d_stListOfPoints
-                                    + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[1],
-                                p_stGeomObj->d_stListOfPoints
-                                    + (p_stElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[2],
+                                M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 1),
+                                M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 2),
                                 p_stNormal, -MTH_xDot3(p_stNormal->xX, p_stVertex1->xX, p_stNormal->xY, p_stVertex1->xY,
                                     p_stNormal->xZ, p_stVertex1->xZ)))
                         {
@@ -864,15 +859,14 @@ unsigned char INT_fn_bGetInclusionPointInCollideObject(MTH3D_tdstVector_* p_stPo
             xNbIntersect = 0;
             for (xDataElementIndex = 0; xDataElementIndex < p_stElementIndexedTriangles->xNbFaces; xDataElementIndex++)
             {
-                p_stVertex1 = &p_stGeomObj->d_stListOfPoints[p_stElementIndexedTriangles->d_stListOfFacesTripled[xDataElementIndex].a3_xIndex[0]];
+                p_stVertex1 = M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 0);
                 p_stNormal = &p_stElementIndexedTriangles->d_stListOfFacesNormals[xDataElementIndex];
-                if (INT_fn_bIntersectSegmentWithTriangle(p_stPoint, &stZNormal,
-                        p_stVertex1,
-                        &p_stGeomObj->d_stListOfPoints[p_stElementIndexedTriangles->d_stListOfFacesTripled[xDataElementIndex].a3_xIndex[1]],
-                        &p_stGeomObj->d_stListOfPoints[p_stElementIndexedTriangles->d_stListOfFacesTripled[xDataElementIndex].a3_xIndex[2]],
+                if (INT_fn_bIntersectSegmentWithTriangle(p_stPoint, &stZNormal, p_stVertex1,
+                        M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 1),
+                        M_p_stTriangleVertex(p_stGeomObj, p_stElementIndexedTriangles, xDataElementIndex, 2),
                         p_stNormal,
-                        -MTH_xDot3(p_stNormal->xX, p_stVertex1->xX, p_stNormal->xY, p_stVertex1->xY, p_stNormal->xZ, p_stVertex1->xZ),
-                        &xT, &stHit))
+                        -MTH_xDot3(p_stNormal->xX, p_stVertex1->xX, p_stNormal->xY, p_stVertex1->xY, p_stNormal->xZ,
+                        p_stVertex1->xZ), &xT, &stHit))
                 {
                     xNbIntersect++;
                 }
@@ -889,8 +883,8 @@ unsigned char INT_fn_bGetInclusionPointInCollideObject(MTH3D_tdstVector_* p_stPo
             for (xDataElementIndex = 0; xDataElementIndex < p_stElementSpheres->xNbSpheres; xDataElementIndex++)
             {
                 p_stIndexedSphere = &p_stElementSpheres->d_stListOfSpheres[xDataElementIndex];
-                if (INT_fn_bGetInclusionPointInSphere(p_stPoint, &p_stGeomObj->d_stListOfPoints[p_stIndexedSphere->xCenterPoint],
-                    p_stIndexedSphere->xRadius))
+                if (INT_fn_bGetInclusionPointInSphere(p_stPoint,
+                        &p_stGeomObj->d_stListOfPoints[p_stIndexedSphere->xCenterPoint], p_stIndexedSphere->xRadius))
                 {
                     return 1;
                 }
@@ -903,8 +897,9 @@ unsigned char INT_fn_bGetInclusionPointInCollideObject(MTH3D_tdstVector_* p_stPo
             for (xDataElementIndex = 0; xDataElementIndex < p_stElementAlignedBoxes->xNbAlignedBoxes; xDataElementIndex++)
             {
                 p_stIndexedAlignedBox = &p_stElementAlignedBoxes->d_stListOfAlignedBoxes[xDataElementIndex];
-                if (INT_fn_bGetInclusionPointInBox(p_stPoint, &p_stGeomObj->d_stListOfPoints[p_stIndexedAlignedBox->xMinPoint],
-                    &p_stGeomObj->d_stListOfPoints[p_stIndexedAlignedBox->xMaxPoint]))
+                if (INT_fn_bGetInclusionPointInBox(p_stPoint,
+                        &p_stGeomObj->d_stListOfPoints[p_stIndexedAlignedBox->xMinPoint],
+                        &p_stGeomObj->d_stListOfPoints[p_stIndexedAlignedBox->xMaxPoint]))
                 {
                     return 1;
                 }
@@ -1049,9 +1044,10 @@ unsigned char INT_fn_bDetectIntersectGeomObjWithGeomObj(COL_tdstCollideObject_* 
                         {
                             p_stIndexedAlignedBox2 = p_stElementAlignedBoxes2->d_stListOfAlignedBoxes + xDataElementIndex2;
 
-                            if (INT_fn_bIntersectSphereWithBox(&stCenter1in2, (p_stIndexedSphere1->xRadius * xScale1) / xScale2,
-                                                               p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMinPoint,
-                                                               p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMaxPoint))
+                            if (INT_fn_bIntersectSphereWithBox(&stCenter1in2,
+                                    (p_stIndexedSphere1->xRadius * xScale1) / xScale2,
+                                    p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMinPoint,
+                                    p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMaxPoint))
                             {
                                 *_p_hMat1 = p_stIndexedSphere1->hMaterial;
                                 *_p_hMat2 = p_stIndexedAlignedBox2->hMaterial;
@@ -1094,9 +1090,10 @@ unsigned char INT_fn_bDetectIntersectGeomObjWithGeomObj(COL_tdstCollideObject_* 
                             MAT_fn_vApplyOnVertex(&stCenter2in1, &st21TransformMatrix,
                                 p_stGeomObj2->d_stListOfPoints + p_stIndexedSphere2->xCenterPoint);
 
-                            if (INT_fn_bIntersectSphereWithBox(&stCenter2in1, (p_stIndexedSphere2->xRadius * xScale2) / xScale1,
-                                                               p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMinPoint,
-                                                               p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMaxPoint))
+                            if (INT_fn_bIntersectSphereWithBox(&stCenter2in1,
+                                    (p_stIndexedSphere2->xRadius * xScale2) / xScale1,
+                                    p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMinPoint,
+                                    p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMaxPoint))
                             {
                                 *_p_hMat1 = p_stIndexedAlignedBox1->hMaterial;
                                 *_p_hMat2 = p_stIndexedSphere2->hMaterial;
@@ -1125,10 +1122,7 @@ unsigned char INT_fn_bDetectIntersectGeomObjWithGeomObj(COL_tdstCollideObject_* 
                                 MTH3D_M_vSubVector(&stEdgeVector, &(a8_st8VBox2in1[COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[1]]),
                                                                   &(a8_st8VBox2in1[COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0]]));
 
-                                if (INT_fn_bDetectIntersectSegmentWithBox(&(a8_st8VBox2in1[COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0]]),
-                                                                          &stEdgeVector,
-                                                                          p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMinPoint,
-                                                                          p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMaxPoint, NULL))
+                                if (INT_fn_bDetectIntersectSegmentWithBox(&(a8_st8VBox2in1[COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0]]), &stEdgeVector, p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMinPoint, p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMaxPoint, NULL))
                                 {
                                     *_p_hMat1 = p_stIndexedAlignedBox1->hMaterial;
                                     *_p_hMat2 = p_stIndexedAlignedBox2->hMaterial;
@@ -1149,10 +1143,7 @@ unsigned char INT_fn_bDetectIntersectGeomObjWithGeomObj(COL_tdstCollideObject_* 
                                 MTH3D_M_vSubVector(&stEdgeVector, &(a8_st8VBox1in2[COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[1]]),
                                                                   &(a8_st8VBox1in2[COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0]]));
 
-                                if (INT_fn_bDetectIntersectSegmentWithBox(&(a8_st8VBox1in2[COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0]]),
-                                                                          &stEdgeVector,
-                                                                          p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMinPoint,
-                                                                          p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMaxPoint, NULL))
+                                if (INT_fn_bDetectIntersectSegmentWithBox(&(a8_st8VBox1in2[COL_g_a12_stBoxEdges[xEdgeIndex].a2_xIndex[0]]), &stEdgeVector, p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMinPoint, p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMaxPoint, NULL))
                                 {
                                     *_p_hMat1 = p_stIndexedAlignedBox1->hMaterial;
                                     *_p_hMat2 = p_stIndexedAlignedBox2->hMaterial;

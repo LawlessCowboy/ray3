@@ -1941,7 +1941,8 @@ void GLI_vEndOfAI(void)
 #if R3_VERSION == R3_EU
     while (TR_fFramePct(TR_StartFrame_Copy, TR_IAMecaPlusDisp1) < 1.0f) TR_IAMecaPlusDisp1 = TR_ulGetCount();
 #else
-    while ((float)TR_ulDelta(TR_IAMecaPlusDisp1, TR_StartFrame_Copy) / 4915200.0f < 1.0f) TR_IAMecaPlusDisp1 = TR_ulGetCount();
+    while ((float)TR_ulDelta(TR_IAMecaPlusDisp1, TR_StartFrame_Copy) / 4915200.0f < 1.0f)
+        TR_IAMecaPlusDisp1 = TR_ulGetCount();
 #endif
     GLI_vUpdateAllRefs(0);
     GLI_vUpdateAllMatricesOutSDL();

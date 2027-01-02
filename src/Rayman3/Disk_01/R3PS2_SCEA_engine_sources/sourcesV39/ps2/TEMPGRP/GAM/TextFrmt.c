@@ -699,7 +699,8 @@ char* TFMT_pszReadNextChar2(stTfmtStatus_* _p_stStatus, HIE_tdstSuperObject_* _h
             if (ucChar == '/')
             {
                 /* Retail tests the slash itself plus one, not the next character. */
-                if ((unsigned char)(_pszCurrentChar[*wCurrentChar] + 1) == 'E' || (unsigned char)(_pszCurrentChar[*wCurrentChar] + 1) == 'e')
+                if ((unsigned char)(_pszCurrentChar[*wCurrentChar] + 1) == 'E'
+                    || (unsigned char)(_pszCurrentChar[*wCurrentChar] + 1) == 'e')
                 {
                     (*wCurrentChar)++;
                     *ulEvent = atoi(_pszCurrentChar + ++(*wCurrentChar));

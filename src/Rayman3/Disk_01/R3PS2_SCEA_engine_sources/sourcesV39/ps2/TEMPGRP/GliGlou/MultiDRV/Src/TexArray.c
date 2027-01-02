@@ -52,7 +52,8 @@ void GLI_vUnCompressExistantTexture(void)
 
     for (lTextureCounter = 0; lTextureCounter < 400; lTextureCounter++)
     {
-        if (gs_aDEFTableOfTextureMemoryChannels[lTextureCounter] != 0xC0DE0005 && gs_aDEFTableOfTextureAlreadyRead[lTextureCounter] != NULL)
+        if (gs_aDEFTableOfTextureMemoryChannels[lTextureCounter] != 0xC0DE0005
+            && gs_aDEFTableOfTextureAlreadyRead[lTextureCounter] != NULL)
         {
             gs_aDEFTableOfTextureAlreadyRead[lTextureCounter]->lHeight = gs_aDEFTableOfTextureAlreadyRead[lTextureCounter]->lRealHeight;
             gs_aDEFTableOfTextureAlreadyRead[lTextureCounter]->lWidth = gs_aDEFTableOfTextureAlreadyRead[lTextureCounter]->lRealWidth;

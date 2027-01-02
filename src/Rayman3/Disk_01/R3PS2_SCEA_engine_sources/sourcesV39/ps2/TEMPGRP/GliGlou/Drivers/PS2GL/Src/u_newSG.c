@@ -270,7 +270,8 @@ unsigned int J_New_CreateParticlesOnFace(float (*pParticles)[4], unsigned int Ma
         NbEdges = 0;
         U0 = pFace->pUVs[0][0];
         if (J_New_IsOnEdge(U, &pFace->pUVs[0][0], &pFace->pUVs[1][0])) Edge[NbEdges++] = 0;
-        if (J_New_IsOnEdge(U, &pFace->pUVs[1][0], &pFace->pUVs[2][0])) *(int*)((unsigned int)Edge + NbEdges++ * sizeof(int)) = 1;
+        if (J_New_IsOnEdge(U, &pFace->pUVs[1][0], &pFace->pUVs[2][0]))
+            *(int*)((unsigned int)Edge + NbEdges++ * sizeof(int)) = 1;
         if (J_New_IsOnEdgeB(U, &pFace->pUVs[2][0], U0)) *(int*)((unsigned int)Edge + NbEdges++ * sizeof(int)) = 2;
 
         if (NbEdges == 2)

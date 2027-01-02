@@ -1360,7 +1360,10 @@ int AGO_ulGetElderOne(void)
     {
         if (p->ulType & 0x01000000)
             return i;
-        if (p->fCreationTime < fOldestTime && p->ulType != 0x60000000 && (p->ulType & 0xFF) != 20 && (p->ulType & 0xFF) != 22)
+        if (p->fCreationTime < fOldestTime
+            && p->ulType != 0x60000000
+            && (p->ulType & 0xFF) != 20
+            && (p->ulType & 0xFF) != 22)
         {
             fOldestTime = p->fCreationTime;
             ulOldestIndex = i;
@@ -2348,8 +2351,9 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 stV1.xZ = 0.0f;
                 stV2.xX *= fNorm;
                 stV2.xY *= fNorm;
-                if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial,
-                    p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, &stV1, &stV2, 0))
+                if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition,
+                        (GLI_tdstMaterial_*)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime,
+                        &stV1, &stV2, 0))
                     p->ulType |= 0x1000000;
             }
             else
@@ -2362,8 +2366,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
         }
         else if ((p->ulType & 0xF0000000) == 0x80000000)
         {
-            if (GLI_vDrawWorldSpriteWithUVAnimation((GLI_tdstMaterial_*)p->VisualMaterial, (MTH3D_tdstVector_*)p->a3_fPosition,
-                p->fScale[0], p->fScale[1], (float)p->AnimTime))
+            if (GLI_vDrawWorldSpriteWithUVAnimation((GLI_tdstMaterial_*)p->VisualMaterial,
+                    (MTH3D_tdstVector_*)p->a3_fPosition, p->fScale[0], p->fScale[1], (float)p->AnimTime))
                 p->ulType |= 0x1000000;
         }
         else if ((p->ulType & 0xff) == 0x20)
@@ -2493,7 +2497,9 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 AGO_MTH3D_M_vCopyVector(&OldModifiedPos, &NewPos);
             }
         }
-        else if ((p->ulType & 0xF0000000) == 0x40000000 || (p->ulType & 0xF0000000) == 0x50000000 || (p->ulType & 0xF0000000) == 0x60000000)
+        else if ((p->ulType & 0xF0000000) == 0x40000000
+            || (p->ulType & 0xF0000000) == 0x50000000
+            || (p->ulType & 0xF0000000) == 0x60000000)
         {
             MTH3D_tdstVector_ stV1, stV2, stV3;
             float Val1, Val2;
@@ -2707,9 +2713,9 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
         }
         else if ((p->ulType & 0xF0000000) == 0x20000000)
         {
-            if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial,
-                p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, (MTH3D_tdstVector_*)p->a3_fInitialPosition,
-                (MTH3D_tdstVector_*)p->a3_fAdditionnalVector, 0))
+            if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition,
+                    (GLI_tdstMaterial_*)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime,
+                    (MTH3D_tdstVector_*)p->a3_fInitialPosition, (MTH3D_tdstVector_*)p->a3_fAdditionnalVector, 0))
                 p->ulType |= 0x1000000;
         }
         else if ((p->ulType & 0xF0000000) == 0x10000000)
@@ -2722,8 +2728,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
         {
             if (p->ulType & 0x8000000)
                 p->a3_fPosition[2] += p->fScale[1];
-            if (GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial, p->fScale[0],
-                p->fScale[1], _p_stViewport, p->AnimTime))
+            if (GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial,
+                    p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
                 p->ulType |= 0x1000000;
             if (p->ulType & 0x8000000)
                 p->a3_fPosition[2] -= p->fScale[1];
@@ -4157,7 +4163,12 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
 
     if (EngineIsFrozen() || fn_bIsEngineInPause())
     {
-        if (PartType != 110 && PartType != 125 && PartType != 120 && PartType != 50 && PartType != 4600 && PartType != 4601)
+        if (PartType != 110
+            && PartType != 125
+            && PartType != 120
+            && PartType != 50
+            && PartType != 4600
+            && PartType != 4601)
             return;
     }
 

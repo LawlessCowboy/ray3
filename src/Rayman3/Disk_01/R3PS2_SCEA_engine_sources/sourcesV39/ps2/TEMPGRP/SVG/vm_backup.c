@@ -340,7 +340,8 @@ int VMS_lInitFilenameList(int drive, int* lListSize)
 
     sprintf(wildcardName, "%s*", SVG_fn_szGetSonyCompliantDirName(""));
 
-    if ((lRet = SVG_fn_s32ReadNextName((&g_axPadMapping)[drive].iPort, (&g_axPadMapping)[drive].iSlot, wildcardName, 0, filename)) == 0)
+    if ((lRet = SVG_fn_s32ReadNextName((&g_axPadMapping)[drive].iPort, (&g_axPadMapping)[drive].iSlot, wildcardName, 0,
+            filename)) == 0)
         return 0;
     if (filename[0] == 0)
         return 0;

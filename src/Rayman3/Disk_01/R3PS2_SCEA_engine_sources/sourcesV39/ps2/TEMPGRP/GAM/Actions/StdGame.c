@@ -245,7 +245,9 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
 
     fn_ucIsAnAlwaysObject(p_stObject);
 
-    if (eObjectInit == OTI_ReinitTheMap || eObjectInit == OTI_PlayerDead || (eObjectInit == OTI_MapLoaded && fn_bIsInFix(p_stObject)))
+    if (eObjectInit == OTI_ReinitTheMap
+        || eObjectInit == OTI_PlayerDead
+        || (eObjectInit == OTI_MapLoaded && fn_bIsInFix(p_stObject)))
     {
         p_stObject->h_StandardGame->ulCustomBits = p_stObject->h_StandardGame->ulSaveCustomBits;
         p_stObject->h_StandardGame->ulAICustomBits = p_stObject->h_StandardGame->ulSaveAICustomBits;
@@ -274,7 +276,8 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
 
     case OTI_PlayerDead:
         if (!fn_ucIsAnAlwaysModel(p_stObject)
-            && (!M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1) || M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 2)))
+            && (!M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1)
+                || M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 2)))
         {
             p_stObject->h_StandardGame->ucMiscFlags &= ~1;
             p_stObject->h_StandardGame->ucMiscFlags |= 2;

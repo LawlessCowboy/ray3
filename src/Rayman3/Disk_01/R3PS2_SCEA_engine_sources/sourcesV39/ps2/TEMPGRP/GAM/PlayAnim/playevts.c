@@ -10,6 +10,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 /* Recovered PS2 MTH scalar helpers used by the original vector macros. */
 #define MTH_SQR3_TO(_result, _x, _y, _z) \
@@ -888,7 +889,8 @@ void fn_vDesInitAllEvents(HIE_tdstSuperObject_* p_stSuperObject, tdstState_* hNe
                                     {
                                         if (p_stNextEvent->p_stfEventInTBL->ucFirstCall == 0xFF)
                                         {
-                                            if (p_stEvent->p_stfEventInTBL->p_xEvent == p_stNextEvent->p_stfEventInTBL->p_xEvent)
+                                            if (p_stEvent->p_stfEventInTBL->p_xEvent
+                                                    == p_stNextEvent->p_stfEventInTBL->p_xEvent)
                                             {
                                                 bNeverPlayFound = 1;
                                                 break;
@@ -956,7 +958,8 @@ void fn_vPlayEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* p_stSuperObject)
         if (fn_scGetSpeedInState(h_State) > 0)
         {
             while (p_stAnim->ucNumberOfEvents != h_3dData->ucNextEvent
-                && p_stEvent[h_3dData->ucNextEvent].uwFrameNumber <= (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame))
+                && p_stEvent[h_3dData->ucNextEvent].uwFrameNumber
+                    <= (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame))
             {
                 if (((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] == 0)
                 {
@@ -974,7 +977,8 @@ void fn_vPlayEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* p_stSuperObject)
         else
         {
             while (h_3dData->ucNextEvent != 0xFF
-                && p_stEvent[h_3dData->ucNextEvent].uwFrameNumber >= (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame))
+                && p_stEvent[h_3dData->ucNextEvent].uwFrameNumber
+                    >= (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame))
             {
                 if (((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] == 0)
                 {
@@ -1170,7 +1174,7 @@ void fn_vInitAllSubEvents(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* 
 
     ucMemoryType = 0;
     bBTLevel = 0;
-    if (fn_bIsInFix(_hCharacter->ulTypeOfLinkedObject != 2 ? NULL : _hCharacter->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+    if (fn_bIsInFix(M_GetEngineObject(_hCharacter)) && !GAM_fn_bIsEngineInFixMode())
     {
         ucMemoryType = HMU_fn_ucGetActualNormalMemoryBlockUsed();
         HMU_fn_vSetMemoriesInFixMode();
@@ -1231,8 +1235,9 @@ void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* _hCharacter, tdst
     if (p_stEvent != NULL)
     {
         ucNumberOfEvents = hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucNumberOfEvents;
-        while ((unsigned char)hNewSubAnimInUse->ucNextEvent != ucNumberOfEvents &&
-               (float)(unsigned int)p_stEvent[hNewSubAnimInUse->ucNextEvent].uwFrameNumber <= hNewSubAnimInUse->xFrameNumber)
+        while ((unsigned char)hNewSubAnimInUse->ucNextEvent != ucNumberOfEvents
+            && (float)(unsigned int)p_stEvent[hNewSubAnimInUse->ucNextEvent].uwFrameNumber
+                <= hNewSubAnimInUse->xFrameNumber)
         {
             if (hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] == 0)
             {

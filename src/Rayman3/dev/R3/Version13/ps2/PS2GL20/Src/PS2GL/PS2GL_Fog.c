@@ -990,9 +990,12 @@ void impPS2glFogiv(unsigned int pname, int* params)
     if (pname == 0x0B66) /* GL_FOG_COLOR */
     {
         *(tag_int4*)&g_PS2glContext.ivFogColor = *(tag_int4*)params;
-        g_gsContext.FOGCOL.FCR = (char)params[0]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
-        g_gsContext.FOGCOL.FCG = (char)params[1]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
-        g_gsContext.FOGCOL.FCB = (char)params[2]; g_gsContext.ModFlgs.FOGCOL_Modified = 1;
+        g_gsContext.FOGCOL.FCR = (char)params[0];
+        g_gsContext.ModFlgs.FOGCOL_Modified = 1;
+        g_gsContext.FOGCOL.FCG = (char)params[1];
+        g_gsContext.ModFlgs.FOGCOL_Modified = 1;
+        g_gsContext.FOGCOL.FCB = (char)params[2];
+        g_gsContext.ModFlgs.FOGCOL_Modified = 1;
     }
     else
     {

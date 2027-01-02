@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/MTH.h"
+#include "r3/DNMFlags.h"
 
 typedef struct tdstBrain_ tdstBrain_;
 typedef struct tdstAlways_ tdstAlways_;
@@ -465,8 +466,8 @@ inline void GAM_vClearCop0Register24Sync(void)
 inline unsigned char fn_bStandardGameIsTooFar(tdstStandardGame_* p) {
     return (unsigned char)(p->ucMiscFlags & 0x80 ? 1 : 0);
 }
-inline int DNM_bIsEnd(DNM_stDynamics* p) { return (p->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0; }
-inline int DNM_bIsFlag(DNM_stDynamics* p) { return (p->m_tdstDynamicsBaseBlock.ulFlags & 2) ? 1 : 0; }
+inline int DNM_bIsEnd(DNM_stDynamics* p) { return DNM_M_bDynamicsIsAdvancedSize(p); }
+inline int DNM_bIsFlag(DNM_stDynamics* p) { return DNM_M_bDynamicsIsCollide(p); }
 
 void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
 {

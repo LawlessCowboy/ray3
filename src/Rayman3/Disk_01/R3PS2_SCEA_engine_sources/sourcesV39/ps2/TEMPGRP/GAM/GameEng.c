@@ -14,6 +14,8 @@
 #include "r3/Flags.h"
 #include "r3/LST2Dyn.h"
 #include "r3/MTH3DVec.h"
+#include "r3/DNMFlags.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -169,8 +171,9 @@ inline void GAM_vActivateActor(HIE_tdstSuperObject_* hActor, unsigned char bIsAn
     if ((M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 2)) == 1
         && p_stCharacter->h_StandardGame->ucImportance <= g_stEngineStructure.ucCurrentImportance
         && !((!bIsAnInit
-            || ((M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 1)) && p_stCharacter->h_StandardGame->eInitFlagWhenDeadOrTaken >= 2))
-             && (M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 1)))
+                || ((M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 1))
+                    && p_stCharacter->h_StandardGame->eInitFlagWhenDeadOrTaken >= 2))
+            && (M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 1)))
         && hActor->hFatherDyn == (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)
     {
         if (hActor->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
@@ -224,7 +227,8 @@ inline int GAM_fn_lGetNbPersoActiveInSector(SECT_tdstSector_* hSector)
     lCount = 0;
     for (hCharList = hSector->stListOfCharacters.hFirstElementDyn; hCharList != NULL; hCharList = hCharList->hNextBrotherDyn)
     {
-        if ((M_bGetFlag(hCharList->hPointerOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 2)) == 1)
+        if ((M_bGetFlag(hCharList->hPointerOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags,
+                2)) == 1)
             lCount++;
     }
     return lCount;
@@ -280,11 +284,11 @@ void CAM_fn_vCameraManagement(void);
 void GLI_vRefreshAllCyclingTextures(float);
 static inline int fn_bDynamicEndFlag2(DNM_stDynamics* p_stDyn)
 {
-    return (p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0;
+    return DNM_M_bDynamicsIsAdvancedSize(p_stDyn);
 }
 static inline int fn_bDynamicFlag2(DNM_stDynamics* p_stDyn)
 {
-    return (p_stDyn->m_tdstDynamicsBaseBlock.ulFlags & 2) ? 1 : 0;
+    return DNM_M_bDynamicsIsCollide(p_stDyn);
 }
 static inline int fn_hGetFixedCamera(void)
 {
@@ -520,7 +524,8 @@ void fn_vTreatCameraHierarchy(HIE_tdstSuperObject_* hSuperObj, unsigned char bFo
     bTmp = 0;
     HIE_fn_vPushMatrix(hSuperObj);
     if (hSuperObj->ulTypeOfLinkedObject == 2
-        && (!g_stEngineStructure.bEngineFrozen || (hSuperObj->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits & 0x100000)))
+        && (!g_stEngineStructure.bEngineFrozen
+            || (hSuperObj->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits & 0x100000)))
     {
         p_stObj = hSuperObj->hLinkedObject.p_stCharacter;
         if (bForcedActivity)
@@ -622,9 +627,10 @@ void fn_vEngine(void)
                         fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(hSprObjCamera->hLinkedObject.p_stCharacter->h_SectInfo),
                             hSprObjCamera);
                     }
-                    else if (!(unsigned char)(hSprObjCamera->ulFlags & 0x20) && (!CAM_fn_bSuperObjectIsACamera(hSprObjCamera)
-                        || g_stEngineStructure.cCameraMode != 1
-                        || !(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hWork->uwDNMFlags & 0x40)))
+                    else if (!(unsigned char)(hSprObjCamera->ulFlags & 0x20)
+                        && (!CAM_fn_bSuperObjectIsACamera(hSprObjCamera)
+                            || g_stEngineStructure.cCameraMode != 1
+                            || !(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hWork->uwDNMFlags & 0x40)))
                     {
                         h_Dynam = hSprObjCamera->hLinkedObject.p_stCharacter->h_Dynam;
                         if (h_Dynam != NULL)
@@ -729,8 +735,9 @@ unsigned char GAM_fn_bIsCharacterActive(HIE_tdstSuperObject_* hSuperObj)
     /* hFather is not in the debug locals (probably a macro temporary); the cached
        father load is what gives retail's register order. */
     HIE_tdstSuperObject_* hFather = hSuperObj->hFatherDyn;
-    return ((hFather == (HIE_tdstSuperObject_*)gp_stDynamicWorld || hFather->hFatherDyn == (HIE_tdstSuperObject_*)gp_stDynamicWorld)
-        && (M_bGetFlag(((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags, 4) == 1));
+    return ((hFather == (HIE_tdstSuperObject_*)gp_stDynamicWorld
+            || hFather->hFatherDyn == (HIE_tdstSuperObject_*)gp_stDynamicWorld)
+        && (M_bGetFlag(M_GetEngineObject(hSuperObj)->h_StandardGame->ucMiscFlags, 4) == 1));
 }
 
 void fn_vClearDynamicHierarchy(HIE_tdstSuperObject_* _hSOCurrentSector)

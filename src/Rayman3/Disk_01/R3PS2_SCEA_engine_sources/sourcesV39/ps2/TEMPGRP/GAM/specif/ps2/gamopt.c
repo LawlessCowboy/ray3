@@ -376,7 +376,8 @@ void fn_vManageControlerDisconnection(void)
             fn_vTXTAffichePause(1, DeconnectedPadId);
             if (INOPS2_fn_wJoyCheckConnectionFast((short)uDevicePaused))
             {
-                if (scePadRead(g_axPadMapping[uDevicePaused].iPort, g_axPadMapping[uDevicePaused].iSlot, buffer) == 0x20)
+                if (scePadRead(g_axPadMapping[uDevicePaused].iPort, g_axPadMapping[uDevicePaused].iSlot,
+                        buffer) == 0x20)
                 {
                     if ((buffer[2] & 8) == 0)
                     {
@@ -393,7 +394,8 @@ void fn_vManageControlerDisconnection(void)
                 fn_vTXTAffichePause(1, DeconnectedPadId);
                 if (INOPS2_fn_wJoyCheckConnectionFast((short)uDevicePaused))
                 {
-                    if (scePadRead(g_axPadMapping[uDevicePaused].iPort, g_axPadMapping[uDevicePaused].iSlot, buffer) == 0x20)
+                    if (scePadRead(g_axPadMapping[uDevicePaused].iPort, g_axPadMapping[uDevicePaused].iSlot,
+                            buffer) == 0x20)
                     {
                         if (buffer[2] & 8)
                         {

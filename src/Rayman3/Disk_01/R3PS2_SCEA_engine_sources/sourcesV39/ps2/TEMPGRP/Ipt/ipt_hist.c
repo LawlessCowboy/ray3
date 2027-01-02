@@ -140,8 +140,10 @@ void IPT_fn_vActualizeHistoric(void)
     hKeyboard = IPT_g_hInputStructure.a_stDevice[1].hDeviceHandle;
     for (i = 0; IPT_g_hScriptKeyValue[i].swKeyValue != -1; i++)
     {
-        if (hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] != 0
-            && hKeyboard->m_p_stState->aKeyState[(1 - hKeyboard->m_p_stState->sCurrentRow) * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] == 0)
+        if (hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256
+                + IPT_g_hScriptKeyValue[i].swKeyValue + 1] != 0
+            && hKeyboard->m_p_stState->aKeyState[(1 - hKeyboard->m_p_stState->sCurrentRow) * 256
+                + IPT_g_hScriptKeyValue[i].swKeyValue + 1] == 0)
         {
             lFound = 1;
             hHistoricElement.bf2State = 2;
@@ -153,8 +155,10 @@ void IPT_fn_vActualizeHistoric(void)
             hHistoricElement.ucCounter = 0;
             IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] = 0;
         }
-        else if (hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] == 0
-            && hKeyboard->m_p_stState->aKeyState[(1 - hKeyboard->m_p_stState->sCurrentRow) * 256 + IPT_g_hScriptKeyValue[i].swKeyValue + 1] != 0)
+        else if (hKeyboard->m_p_stState->aKeyState[hKeyboard->m_p_stState->sCurrentRow * 256
+                + IPT_g_hScriptKeyValue[i].swKeyValue + 1] == 0
+            && hKeyboard->m_p_stState->aKeyState[(1 - hKeyboard->m_p_stState->sCurrentRow) * 256
+                + IPT_g_hScriptKeyValue[i].swKeyValue + 1] != 0)
             IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] = 0;
         IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] =
             min(255, IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] + 1);
@@ -231,8 +235,11 @@ void IPT_fn_vActualizeHistoric(void)
 
                     for (j = 12; !lFound && j < 43; j++)
                     {
-                        if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12])
-                            && !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
+                        if (((IPT_g_ulPadAndJoyButtonFlag[j
+                                    - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons)
+                                    == IPT_g_ulPadAndJoyButtonFlag[j - 12])
+                            && !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad))
+                                    == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                         {
                             lFound = 1;
                             hHistoricElement.bf2State = 2;
@@ -241,8 +248,11 @@ void IPT_fn_vActualizeHistoric(void)
                             hHistoricElement.ucCounter = 0;
                             IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] = 0;
                         }
-                        else if (!((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12])
-                            && ((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
+                        else if (!((IPT_g_ulPadAndJoyButtonFlag[j
+                                    - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons)
+                                    == IPT_g_ulPadAndJoyButtonFlag[j - 12])
+                            && ((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad))
+                                    == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                             IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] = 0;
                         IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] =
                             min(255, IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] + 1);
@@ -275,7 +285,7 @@ void IPT_fn_vActualizeHistoric(void)
               && IPT_g_hInputStructure.hEventHistoric[i].bf2State == 2)
         {
             hPad = IPT_g_hInputStructure.a_stDevice[IPT_g_hInputStructure.hEventHistoric[i].bf6DeviceType].hDeviceHandle;
-            if (   (IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue == 0
+            if ((IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue == 0
                     && ((unsigned short)((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & 4))
                 || (IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue == 1
                     && ((unsigned short)((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & 8))
@@ -285,7 +295,10 @@ void IPT_fn_vActualizeHistoric(void)
                     && ((unsigned short)((IPT_tdstJoystickState_*)hPad->m_p_stState)->sDirections & 2))
                 || (IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue >= 12
                     && IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue < 28
-                    && ((IPT_g_ulPadAndJoyButtonFlag[IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue - 12])))
+                    && ((IPT_g_ulPadAndJoyButtonFlag[IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue
+                            - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons)
+                            == IPT_g_ulPadAndJoyButtonFlag[IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue
+                            - 12])))
             {
                 IPT_g_hInputStructure.hEventHistoric[i].ucCounter = min(255, IPT_g_hInputStructure.hEventHistoric[i].ucCounter + 1);
             }

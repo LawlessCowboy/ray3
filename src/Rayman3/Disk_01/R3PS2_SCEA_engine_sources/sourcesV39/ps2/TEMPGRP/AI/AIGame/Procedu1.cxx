@@ -1553,7 +1553,9 @@ tdstNodeInterpret_* fn_p_st3DProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
     case eProc_RotatePersoAroundY:
     case eProc_RotatePersoAroundZ:
         xAngle = AI_M_xGetRealParam(stParam);
-        if (eProcedureId == eProc_RotateModuleAroundX || eProcedureId == eProc_RotateModuleAroundY || eProcedureId == eProc_RotateModuleAroundZ) {
+        if (eProcedureId == eProc_RotateModuleAroundX
+            || eProcedureId == eProc_RotateModuleAroundY
+            || eProcedureId == eProc_RotateModuleAroundZ) {
             if (AI_xAbs(xAngle) < 1.0f)
                 return p_stTree;
         }
@@ -1751,7 +1753,9 @@ tdstNodeInterpret_* fn_p_st3DProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
         if (*(unsigned int*)hMatrix == 1) *(unsigned int*)hMatrix = 2;
         AI_vSetCol4(hMatrix, &stPositionToReach);
         hMatrix->stData.stCol_4.xW = 1.0f;
-        if ((eProcedureId == eProc_SetPersoAbsolutePosition || eProcedureId == eProc_RelativeMovePerso) && hDynam && fn_p_stDynamGetDynamics(hDynam))
+        if ((eProcedureId == eProc_SetPersoAbsolutePosition || eProcedureId == eProc_RelativeMovePerso)
+            && hDynam
+            && fn_p_stDynamGetDynamics(hDynam))
             MEC_vImposeTranslation(fn_p_stDynamGetDynamics(hDynam), &stPositionToReach);
         break;
     default:
@@ -4104,7 +4108,8 @@ tdstNodeInterpret_* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject_* p_SuperO
     hNewSuperObjPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
     if ((hNewSuperObjPerso->ulTypeOfLinkedObject != 2)
-        || (((ulCurrentBits = fn_ulStandardGameGetCustomBitsSO(hNewSuperObjPerso)) & 2) && (!hDynam || (ulCurrentBits & 0x8000))))
+        || (((ulCurrentBits = fn_ulStandardGameGetCustomBitsSO(hNewSuperObjPerso)) & 2)
+            && (!hDynam || (ulCurrentBits & 0x8000))))
         HIE_fn_vRefreshHierarchy(hNewSuperObjPerso);
     if (hDynam && fn_p_stDynamGetDynamics(hDynam))
         MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);

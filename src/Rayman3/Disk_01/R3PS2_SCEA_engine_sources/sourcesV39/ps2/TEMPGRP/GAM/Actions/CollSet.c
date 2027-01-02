@@ -357,7 +357,8 @@ unsigned char fn_ucCollSetGetColliderType(tdstCollSet_* _hCollSet)
 
 HIE_tdstSuperObject_* fn_stCollSetGetColliderActor(tdstCollSet_* _hCollSet, short _wIndex)
 {
-    return ((_wIndex >= 0) && (_wIndex < 2)) ? (HIE_tdstSuperObject_*)_hCollSet->stColliderInfo.a_stColliderActors[_wIndex] : NULL;
+    return ((_wIndex >= 0) && (_wIndex < 2))
+            ? (HIE_tdstSuperObject_*)_hCollSet->stColliderInfo.a_stColliderActors[_wIndex] : NULL;
 }
 
 MTH3D_tdstVector_ fn_stCollSetGetColliderVector(tdstCollSet_* _hCollSet, short _wIndex)

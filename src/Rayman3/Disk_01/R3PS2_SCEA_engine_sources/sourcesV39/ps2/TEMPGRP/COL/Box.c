@@ -102,9 +102,12 @@ void COL_fn_vComputeBoundingBoxOfSphereAndBox(MTH3D_tdstVector_* p_stMinBounding
 
 unsigned char COL_fn_bDetectCollisionBetweenTwoParallelBoxes(MTH3D_tdstVector_* _p_stFirstBoxMaxPoint, MTH3D_tdstVector_* _p_stFirstBoxMinPoint, MTH3D_tdstVector_* _p_stSecondBoxMaxPoint, MTH3D_tdstVector_* _p_stSecondBoxMinPoint)
 {
-    if ((_p_stSecondBoxMaxPoint->xX > _p_stFirstBoxMinPoint->xX) && (_p_stSecondBoxMinPoint->xX < _p_stFirstBoxMaxPoint->xX)
-        && (_p_stSecondBoxMaxPoint->xY > _p_stFirstBoxMinPoint->xY) && (_p_stSecondBoxMinPoint->xY < _p_stFirstBoxMaxPoint->xY)
-        && (_p_stSecondBoxMaxPoint->xZ > _p_stFirstBoxMinPoint->xZ) && (_p_stSecondBoxMinPoint->xZ < _p_stFirstBoxMaxPoint->xZ))
+    if ((_p_stSecondBoxMaxPoint->xX > _p_stFirstBoxMinPoint->xX)
+        && (_p_stSecondBoxMinPoint->xX < _p_stFirstBoxMaxPoint->xX)
+        && (_p_stSecondBoxMaxPoint->xY > _p_stFirstBoxMinPoint->xY)
+        && (_p_stSecondBoxMinPoint->xY < _p_stFirstBoxMaxPoint->xY)
+        && (_p_stSecondBoxMaxPoint->xZ > _p_stFirstBoxMinPoint->xZ)
+        && (_p_stSecondBoxMinPoint->xZ < _p_stFirstBoxMaxPoint->xZ))
     {
         return 1;
     }

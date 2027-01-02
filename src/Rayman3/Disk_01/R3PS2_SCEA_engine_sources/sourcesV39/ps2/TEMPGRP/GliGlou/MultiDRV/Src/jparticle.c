@@ -59,7 +59,8 @@ void J_RemoveRedundantSprites(J_ParticleSprite_* pList, unsigned int NbSprites)
             {
                 if (pList[j].Flags == 1)
                 {
-                    if (J_M_xAbs(pList[j].Pos[0] - pList[i].Pos[0]) < xEps && J_M_xAbs(pList[j].Pos[1] - pList[i].Pos[1]) < xEps
+                    if (J_M_xAbs(pList[j].Pos[0] - pList[i].Pos[0]) < xEps
+                        && J_M_xAbs(pList[j].Pos[1] - pList[i].Pos[1]) < xEps
                         && J_M_xAbs(pList[j].Pos[2] - pList[i].Pos[2]) < xEps)
                         bSame = 1;
                     else
@@ -310,11 +311,15 @@ unsigned int J_CreateParticlesOnFace(J_ParticleSprite_* pGeneratedSprites, unsig
         NbEdges = 0;
         U0 = pFace->pUVs[0][0];
         if (U == pFace->pUVs[0][0] && U == pFace->pUVs[1][0]) bOnEdge = 0;
-        else if ((U >= pFace->pUVs[0][0] && U <= pFace->pUVs[1][0]) || (U >= pFace->pUVs[1][0] && U <= pFace->pUVs[0][0])) bOnEdge = 1;
+        else if ((U >= pFace->pUVs[0][0] && U <= pFace->pUVs[1][0])
+            || (U >= pFace->pUVs[1][0] && U <= pFace->pUVs[0][0]))
+            bOnEdge = 1;
         else bOnEdge = 0;
         if (bOnEdge) Edge[NbEdges++] = 0;
         if (U == pFace->pUVs[1][0] && U == pFace->pUVs[2][0]) bOnEdge = 0;
-        else if ((U >= pFace->pUVs[1][0] && U <= pFace->pUVs[2][0]) || (U >= pFace->pUVs[2][0] && U <= pFace->pUVs[1][0])) bOnEdge = 1;
+        else if ((U >= pFace->pUVs[1][0] && U <= pFace->pUVs[2][0])
+            || (U >= pFace->pUVs[2][0] && U <= pFace->pUVs[1][0]))
+            bOnEdge = 1;
         else bOnEdge = 0;
         if (bOnEdge) *(int*)((unsigned int)Edge + NbEdges++ * sizeof(int)) = 1;
         if (U == pFace->pUVs[2][0] && U == U0) bOnEdge = 0;

@@ -258,7 +258,8 @@ unsigned char fn_bSaveFileInSlot(int drive, char* fileName, char* vmsComment, in
 
     fn_vEncryptBuffer((unsigned char*)pData + 16, dataSize + 4);
 
-    return SVG_fn_s32SaveGame((&g_axPadMapping)[drive].iPort, (&g_axPadMapping)[drive].iSlot, fileName, Title, pData, dataSize + 20) == 1;
+    return SVG_fn_s32SaveGame((&g_axPadMapping)[drive].iPort, (&g_axPadMapping)[drive].iSlot, fileName, Title, pData,
+            dataSize + 20) == 1;
 }
 
 unsigned char fn_bLoadUnknowFileFromSlot(int drive, char* fname, void** bufData, int* fileSize)

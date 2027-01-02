@@ -10,6 +10,7 @@
 #include "r3/MTH3DVec.h"
 #include "r3/AIIds.h"
 #include "r3/SOLIds.h"
+#include "r3/HIEMacros.h"
 
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct DNM_stDynamics DNM_stDynamics;
@@ -1172,7 +1173,7 @@ tdstNodeInterpret_* fn_p_stCapabilityProcedure(HIE_tdstSuperObject_* p_SuperObjP
     HIE_tdstSuperObject_* hNewSuperObjPerso;
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
-    tdstEngineObject_* hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    tdstEngineObject_* hCharacter = M_GetEngineObject(hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ubf32Capabilities = stParam.uParam.ulValue;
     switch (eProcedureId) {
@@ -1583,10 +1584,12 @@ tdstNodeInterpret_* fn_p_stTractionFactorProcedure(HIE_tdstSuperObject_* p_Super
     tdeProcedureId_ eProcedureId = p_stTree[-1].uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     /* Not original source: empty test found by the permuter (changes scheduling only). */
-    if (!hNewSuperObjPerso->ulTypeOfLinkedObject && !hNewSuperObjPerso->ulTypeOfLinkedObject && !hNewSuperObjPerso->ulTypeOfLinkedObject)
+    if (!hNewSuperObjPerso->ulTypeOfLinkedObject
+        && !hNewSuperObjPerso->ulTypeOfLinkedObject
+        && !hNewSuperObjPerso->ulTypeOfLinkedObject)
     {
     }
-    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    hCharacter = M_GetEngineObject(hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ucTractionFactor = (unsigned char)stParam.uParam.ulValue;
     switch (eProcedureId) {
@@ -1945,7 +1948,7 @@ tdstNodeInterpret_* fn_p_stSetTooFarLimit(HIE_tdstSuperObject_* p_SuperObjPerso,
     int lValue;
     tdstGetSetParam_ stParam;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator((p_stTree - 1)->uDummy.uId.eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
-    tdstEngineObject_* hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    tdstEngineObject_* hCharacter = M_GetEngineObject(hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = stParam.uParam.lValue;
     if (hCharacter && hCharacter->h_StandardGame)
@@ -1960,7 +1963,7 @@ tdstNodeInterpret_* fn_p_stSetTransparencyZone(HIE_tdstSuperObject_* p_SuperObjP
     int lValueMin;
     tdstGetSetParam_ stParam;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator((p_stTree - 1)->uDummy.uId.eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
-    tdstEngineObject_* hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    tdstEngineObject_* hCharacter = M_GetEngineObject(hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValueMin = stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2026,13 +2029,15 @@ tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_Su
         eDsgVarTypeId = p_stArray->eType;
         for (ul = 0; ul < ulMyVarSize; ul++)
         {
-            if (fn_ucGetDsgVar(ucVarId, (unsigned char)ul, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, p_stParam) == 1)
+            if (fn_ucGetDsgVar(ucVarId, (unsigned char)ul,
+                    p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, p_stParam) == 1)
             {
                 switch ((int)eDsgVarTypeId)
                 {
                 case eDsgVarType_SuperObject:
                     hLinkedSpo = (HIE_tdstSuperObject_*)p_stParam->uParam.pValue;
-                    if ((hLinkedSpo != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
+                    if ((hLinkedSpo != NULL)
+                        && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
                     {
                         *(int*)((unsigned int)TreatedObjects + NbOfTreatedObjects * 4) = (int)hLinkedSpo;
                         NbOfTreatedObjects++;
@@ -2050,7 +2055,8 @@ tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_Su
                     break;
                 case eDsgVarType_Graph:
                     hGraph = (WP_tdstGraph_*)p_stParam->uParam.pValue;
-                    if ((hGraph != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
+                    if ((hGraph != NULL)
+                        && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
                     {
                         *(int*)((unsigned int)TreatedObjects + NbOfTreatedObjects * 4) = (int)hGraph;
                         NbOfTreatedObjects++;
@@ -2065,7 +2071,8 @@ tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_Su
                     break;
                 case eDsgVarType_Perso:
                     hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject_*)p_stParam->uParam.pValue)->h_StandardGame);
-                    if ((hPerso != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
+                    if ((hPerso != NULL)
+                        && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
                     {
                         *(int*)((unsigned int)TreatedObjects + NbOfTreatedObjects * 4) = (int)hPerso;
                         NbOfTreatedObjects++;
@@ -2119,13 +2126,15 @@ tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_Super
         eDsgVarTypeId = p_stArray->eType;
         for (ul = 0; ul < ulMyVarSize; ul++)
         {
-            if (fn_ucGetDsgVar(ucVarId, (unsigned char)ul, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, p_stParam) == 1)
+            if (fn_ucGetDsgVar(ucVarId, (unsigned char)ul,
+                    p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, p_stParam) == 1)
             {
                 switch ((int)eDsgVarTypeId)
                 {
                 case eDsgVarType_SuperObject:
                     hLinkedSpo = (HIE_tdstSuperObject_*)p_stParam->uParam.pValue;
-                    if ((hLinkedSpo != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
+                    if ((hLinkedSpo != NULL)
+                        && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
                     {
                         *(int*)((unsigned int)TreatedObjects + NbOfTreatedObjects * 4) = (int)hLinkedSpo;
                         NbOfTreatedObjects++;
@@ -2143,7 +2152,8 @@ tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_Super
                     break;
                 case eDsgVarType_Graph:
                     hGraph = (WP_tdstGraph_*)p_stParam->uParam.pValue;
-                    if ((hGraph != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
+                    if ((hGraph != NULL)
+                        && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
                     {
                         *(int*)((unsigned int)TreatedObjects + NbOfTreatedObjects * 4) = (int)hGraph;
                         NbOfTreatedObjects++;
@@ -2158,7 +2168,8 @@ tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_Super
                     break;
                 case eDsgVarType_Perso:
                     hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject_*)p_stParam->uParam.pValue)->h_StandardGame);
-                    if ((hPerso != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
+                    if ((hPerso != NULL)
+                        && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
                     {
                         *(int*)((unsigned int)TreatedObjects + NbOfTreatedObjects * 4) = (int)hPerso;
                         NbOfTreatedObjects++;
@@ -3063,7 +3074,8 @@ tdstNodeInterpret_* fn_p_stCallSubRoutine(HIE_tdstSuperObject_* p_SuperObjPerso,
         param0 = p_stMind->p_stAIModel->p_stListOfMacro;
         for (i = 0; i < param0->ucNbMacro; i++) {
             if (&param0->p_stMacro[i] == p_stComportOrSubRoutine) {
-                return fn_p_stEvalSubRoutine(p_SuperObjPerso, p_stTree, &stGetSetParam, (tdstMacro_*)p_stComportOrSubRoutine);
+                return fn_p_stEvalSubRoutine(p_SuperObjPerso, p_stTree, &stGetSetParam,
+                        (tdstMacro_*)p_stComportOrSubRoutine);
             }
         }
         p_stReturn = p_stTree + 2;

@@ -505,7 +505,7 @@ void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName)
 
     fn_vSetDoTransition(1);
     if ((GAM_fn_hGetCurrentSector(g_stEngineStructure.h_StdCamCaracter)->xTransition
-         && GAM_fn_hGetCurrentSector(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))->xTransition)
+            && GAM_fn_hGetCurrentSector(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))->xTransition)
         || !fn_bLevelHasTransitionMemory())
     {
         if (g_bReInitAllDynamicActors)

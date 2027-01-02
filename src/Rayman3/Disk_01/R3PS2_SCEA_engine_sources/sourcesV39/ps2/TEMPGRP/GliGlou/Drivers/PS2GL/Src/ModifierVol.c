@@ -1132,7 +1132,8 @@ void GLI_vComputeEdges(void)
     p_stListOfEdges = (GEO_tdstDoubledIndexDWORD_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint;
     for (xElementCounter = 0; xElementCounter < ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbElements; xElementCounter++)
     {
-        if (((short*)((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_xListOfElementsTypes)[xElementCounter] != 1)
+        if (((short*)((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_xListOfElementsTypes)[xElementCounter]
+                != 1)
             continue;
         p_stEIT = ((GEO_tdstElementIndexedTriangles_**)((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfElements)[xElementCounter];
         bOk = GLI_bIsShadowElement(p_stEIT);
@@ -1338,7 +1339,8 @@ void GLI_vDrawDynamicShadow(void)
     GLI_gs_xShadowNumber = 0;
     for (xElementCounter = 0; xElementCounter < ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbElements; xElementCounter++)
     {
-        if (((short*)((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_xListOfElementsTypes)[xElementCounter] != 1)
+        if (((short*)((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_xListOfElementsTypes)[xElementCounter]
+                != 1)
         {
             continue;
         }
@@ -1356,7 +1358,8 @@ void GLI_vDrawDynamicShadow(void)
             }
         }
     }
-    if ((GLI_g_GlobalShadowNextPointFront != FirstPointOfShadowFront) || (GLI_g_GlobalShadowNextPointBack != FirstPointOfShadowBack))
+    if ((GLI_g_GlobalShadowNextPointFront != FirstPointOfShadowFront)
+        || (GLI_g_GlobalShadowNextPointBack != FirstPointOfShadowBack))
     {
         GLI_vAddShadowVolumeDisplayList(FirstPointOfShadowFront, GLI_g_GlobalShadowNextPointFront, GLI_a16_fTempWorldMatrix);
     }

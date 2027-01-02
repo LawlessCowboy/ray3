@@ -426,7 +426,8 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdstViewportAttributes_* _hVpt, HIE_t
     }
 
     if ((!hBoundingSphere && !hParallelBox)
-        || (!bBoxBoundingVolume && GEO_lCullingSphere(_hVpt, &stSphereCenter.v, xSphereRadius, _hSprObj->hGlobalMatrix, 0))
+        || (!bBoxBoundingVolume
+            && GEO_lCullingSphere(_hVpt, &stSphereCenter.v, xSphereRadius, _hSprObj->hGlobalMatrix, 0))
         || (bBoxBoundingVolume && GEO_lCullingBox(_hVpt, &stMinPoint, &stMaxPoint, 0)))
     {
         if (lType & 0x250)
@@ -496,8 +497,10 @@ void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSu
             _DrawMask &= _hSprObj->lDrawModeMask;
             ulCustomBit = fn_ulStandardGameGetCustomBitsSO(_hSprObj);
 
-            if ((((_DrawMask & 0x800000) && (_DrawMask & 0x2000000)) || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000)))
-                && !(unsigned char)(_hSprObj->ulFlags & 2) && _lCullingResult)
+            if ((((_DrawMask & 0x800000) && (_DrawMask & 0x2000000))
+                    || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000)))
+                && !(unsigned char)(_hSprObj->ulFlags & 2)
+                && _lCullingResult)
             {
                 ulCustomBit &= ~0x800;
                 bDisplayed = 1;
@@ -542,7 +545,8 @@ void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSu
     else
     {
         _DrawMask &= _hSprObj->lDrawModeMask;
-        if (((_DrawMask & 0x800000) && (_DrawMask & 0x2000000)) || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000)))
+        if (((_DrawMask & 0x800000) && (_DrawMask & 0x2000000))
+            || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000)))
         {
             if (!(unsigned char)(_hSprObj->ulFlags & 2))
                 fn_vSendOneModuleToViewPort(_hVpt, _hSprObj, _DrawMask);
@@ -710,7 +714,9 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
 
     bIsACinematicActor = 0;
     hFather = _hSprObj->hFatherDyn;
-    if (hFather != NULL && hFather->ulTypeOfLinkedObject == 2 && hFather->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
+    if (hFather != NULL
+        && hFather->ulTypeOfLinkedObject == 2
+        && hFather->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
     {
         bIsACinematicActor = 1;
         HIE_fn_vFastPS2PushMatrix(hFather);
@@ -795,8 +801,10 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
 
     h_Current3dData = _hSprObj->hLinkedObject.p_stCharacter->h_3dData;
     if (h_Current3dData->xShadowQuality == 3
-        && (((_DrawMask & 0x800000) && (_DrawMask & 0x2000000)) || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000)))
-        && (ulCustomBit & 0x100) && !(unsigned char)(_hSprObj->ulFlags & 2))
+        && (((_DrawMask & 0x800000) && (_DrawMask & 0x2000000))
+            || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000)))
+        && (ulCustomBit & 0x100)
+        && !(unsigned char)(_hSprObj->ulFlags & 2))
     {
         xHeight = h_Current3dData->xSHWHeight;
         p_stLightDir = &h_Current3dData->stLightDirForDynamicShadow;

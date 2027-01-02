@@ -807,8 +807,12 @@ int SVG_fn_s32GetFileCoherence(int _iPort, int _iSlot, char* _szFileName)
 
     sprintf(CompleteFilename, "%s", _szFileName, _szFileName);
 
-    if (gFileInfo._Create.Sec == 0 && gFileInfo._Create.Min == 0 && gFileInfo._Create.Hour == 0 && gFileInfo._Create.Day == 0
-        && gFileInfo._Create.Month == 0 && gFileInfo._Create.Year == 0)
+    if (gFileInfo._Create.Sec == 0
+        && gFileInfo._Create.Min == 0
+        && gFileInfo._Create.Hour == 0
+        && gFileInfo._Create.Day == 0
+        && gFileInfo._Create.Month == 0
+        && gFileInfo._Create.Year == 0)
     {
 
         return 1;

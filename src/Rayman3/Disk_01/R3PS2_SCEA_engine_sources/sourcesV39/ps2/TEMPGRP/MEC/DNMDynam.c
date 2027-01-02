@@ -6,6 +6,7 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/MTH3DVec.h"
+#include "r3/DNMFlags.h"
 
 typedef struct GLI_tdstLight_ GLI_tdstLight_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
@@ -174,11 +175,11 @@ void DNM_fn_vDynamicsInitDefault(DNM_stDynamics* p_stDynamic)
         DNM_p_stReportDefaultInit(p_stReport);
     }
 
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+    if (DNM_M_bDynamicsIsComplexSize(p_stDynamic))
     {
         memset(p_stDynamic, 0, sizeof(DNM_stDynamics));
     }
-    else if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
+    else if (DNM_M_bDynamicsIsAdvancedSize(p_stDynamic))
     {
         memset(p_stDynamic, 0, sizeof(DNM_stDynamics) - sizeof(DNM_stDynamicsComplexBlock));
     }
@@ -198,12 +199,12 @@ void DNM_fn_vDynamicsInitDefault(DNM_stDynamics* p_stDynamic)
     p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
     p_stDynamic->m_tdstDynamicsBaseBlock.m_ucNbFrame = 1;
 
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
+    if (DNM_M_bDynamicsIsAdvancedSize(p_stDynamic))
     {
         p_stDynamic->m_tdstDynamicsAdvancedBlock.m_xStreamFactor = 1.0f;
     }
 
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+    if (DNM_M_bDynamicsIsComplexSize(p_stDynamic))
     {
         p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = NULL;
     }
@@ -280,7 +281,7 @@ void DNM_fn_vInitDynamic(DNM_stDynamics* p_stDynamic, void* hIdCard)
     }
     else
     {
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+        if (DNM_M_bDynamicsIsComplexSize(p_stDynamic))
         {
             p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltIntensity = p_IdCard->m_xTiltIntensity;
             p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltInertia = p_IdCard->m_xTiltInertia;
@@ -300,16 +301,16 @@ void DNM_fn_vChangeIdCard(DNM_stDynamics* _p_stDynamics, void* _hNewIdCard)
 void DNM_fn_vDynamicsCopyClone(DNM_stDynamics* _p_stDst, DNM_stDynamics* _p_stSrc)
 {
     DNM_stReport* p_stReport = NULL;
-    if ((_p_stDst->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0)
+    if (DNM_M_bDynamicsIsCollisionReport(_p_stDst))
     {
         /* the destination owns the report buffer */
         p_stReport = _p_stDst->m_tdstDynamicsBaseBlock.m_pstReport;
     }
-    if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+    if (DNM_M_bDynamicsIsComplexSize(_p_stSrc))
     {
         memcpy(_p_stDst, _p_stSrc, sizeof(DNM_stDynamics));
     }
-    else if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
+    else if (DNM_M_bDynamicsIsAdvancedSize(_p_stSrc))
     {
         memcpy(_p_stDst, _p_stSrc, sizeof(DNM_stDynamics) - sizeof(DNM_stDynamicsComplexBlock));
     }
@@ -317,14 +318,16 @@ void DNM_fn_vDynamicsCopyClone(DNM_stDynamics* _p_stDst, DNM_stDynamics* _p_stSr
     if (p_stReport)
     {
         _p_stDst->m_tdstDynamicsBaseBlock.m_pstReport = p_stReport;
-        if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0)
+        if (DNM_M_bDynamicsIsCollisionReport(_p_stSrc))
             memcpy(p_stReport, _p_stSrc->m_tdstDynamicsBaseBlock.m_pstReport, sizeof(DNM_stReport));
     }
 }
 
 inline unsigned char MEC_fn_bIsNullVector(MTH3D_tdstVector_* p_stVector)
 {
-    return (unsigned char)((MTH_xAbs(p_stVector->xX) < 0.001f) && (MTH_xAbs(p_stVector->xY) < 0.001f) && (MTH_xAbs(p_stVector->xZ) < 0.001f));
+    return (unsigned char)((MTH_xAbs(p_stVector->xX) < 0.001f)
+        && (MTH_xAbs(p_stVector->xY) < 0.001f)
+        && (MTH_xAbs(p_stVector->xZ) < 0.001f));
 }
 inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
 {

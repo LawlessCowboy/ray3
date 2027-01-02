@@ -267,7 +267,8 @@ extern "C" void InterpolAndSaveCameraMatrix(unsigned int Mirror)
         {
             GLI_g_MatricesInterpolationTime[1] = GLI_g_FrameNumber;
             PS2_M_vCopyMatrix(&GLI_g_SDL_pInterpolatedCameraMatrixMirror, &GLI_g_SDL_pNonInterpolatedCameraMatrixMirror);
-            if (InterpolateMatrixAndTest((float*)&GLI_g_SDL_pInterpolatedCameraMatrixMirror, (float*)&GLI_g_PreviousCameraMatrixMirror))
+            if (InterpolateMatrixAndTest((float*)&GLI_g_SDL_pInterpolatedCameraMatrixMirror,
+                    (float*)&GLI_g_PreviousCameraMatrixMirror))
             {
                 GLI_g_NO_INTERPOLATION_FOR_NEXT_FRAME = 1;
             }
@@ -279,7 +280,8 @@ extern "C" void InterpolAndSaveCameraMatrix(unsigned int Mirror)
         {
             GLI_g_MatricesInterpolationTime[0] = GLI_g_FrameNumber;
             PS2_M_vCopyMatrix(&GLI_g_SDL_pInterpolatedCameraMatrix, &GLI_g_SDL_pNonInterpolatedCameraMatrix);
-            if (InterpolateMatrixAndTest((float*)&GLI_g_SDL_pInterpolatedCameraMatrix, (float*)&GLI_g_PreviousCameraMatrix))
+            if (InterpolateMatrixAndTest((float*)&GLI_g_SDL_pInterpolatedCameraMatrix,
+                    (float*)&GLI_g_PreviousCameraMatrix))
             {
                 GLI_g_NO_INTERPOLATION_FOR_NEXT_FRAME = 1;
             }

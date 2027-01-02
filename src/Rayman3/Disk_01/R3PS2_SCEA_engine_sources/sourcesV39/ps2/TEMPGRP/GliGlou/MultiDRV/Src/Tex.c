@@ -168,7 +168,8 @@ void GLI_vComputeTextures(void)
     GLI_vUnCompressExistantTexture();
     for (i = 0; i < 400; i++)
     {
-        if (((int*)gs_aDEFTableOfTextureMemoryChannels)[i] != 0xC0DE0005 && ((GLI_tdstTexture_**)gs_aDEFTableOfTextureAlreadyRead)[i]->lNumberOfLod)
+        if (((int*)gs_aDEFTableOfTextureMemoryChannels)[i] != 0xC0DE0005
+            && ((GLI_tdstTexture_**)gs_aDEFTableOfTextureAlreadyRead)[i]->lNumberOfLod)
             GLI_vRealyComputeLod(((GLI_tdstTexture_**)gs_aDEFTableOfTextureAlreadyRead)[i]);
     }
     GLI_gs_lConvertBufferMipMappingSizeInBytes = GLI_lGetBigestSizeOfTexture();

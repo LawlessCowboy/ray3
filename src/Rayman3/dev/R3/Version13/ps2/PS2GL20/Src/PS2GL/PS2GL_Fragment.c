@@ -1038,8 +1038,10 @@ void impPS2glAlphaFunc(unsigned int func, float ref)
         bGsFunc = 7;
         break;
     }
-    g_gsContext.TEST_1.ATST = bGsFunc; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.AREF = bGsRef; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.ATST = bGsFunc;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.AREF = bGsRef;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
 }
 
 void impPS2glBlendFunc(unsigned int sfactor, unsigned int dfactor)
@@ -1062,59 +1064,84 @@ void impPS2glBlendFunc(unsigned int sfactor, unsigned int dfactor)
             A = B = C = D = 2;
             break;
         case 1:
-            A = B = C = 2; D = 1;
+            A = B = C = 2;
+            D = 1;
             break;
         case 0x302:
-            A = 1; C = 0; B = D = 2;
+            A = 1;
+            C = 0;
+            B = D = 2;
             break;
         case 0x303:
-            A = 2; B = D = 1; C = 0;
+            A = 2;
+            B = D = 1;
+            C = 0;
             break;
         case 0x304:
-            C = A = 1; B = D = 2;
+            C = A = 1;
+            B = D = 2;
             break;
         case 0x305:
-            A = 2; C = B = D = 1;
+            A = 2;
+            C = B = D = 1;
         }
         break;
     case 1:
         switch (dfactor)
         {
         case 0:
-            A = B = C = 2; D = 0;
+            A = B = C = 2;
+            D = 0;
             break;
         case 1:
-            A = 0; B = 2;
-            C = 2; D = 1; FIX = 0x80;
+            A = 0;
+            B = 2;
+            C = 2;
+            D = 1;
+            FIX = 0x80;
             break;
         case 0x302:
-            A = 1; B = 2; C = 0; D = 0;
+            A = 1;
+            B = 2;
+            C = 0;
+            D = 0;
             break;
         case 0x303:
-            A = 0; B = D = 1; C = 0;
+            A = 0;
+            B = D = 1;
+            C = 0;
             break;
         case 0x304:
-            C = A = 1; B = 2; D = 0;
+            C = A = 1;
+            B = 2;
+            D = 0;
             break;
         case 0x305:
-            A = 0; C = B = D = 1;
+            A = 0;
+            C = B = D = 1;
         }
         break;
     case 0x302:
         switch (dfactor)
         {
         case 0:
-            A = 0; B = D = 2; C = 0;
+            A = 0;
+            B = D = 2;
+            C = 0;
             break;
         case 1:
-            A = 0; B = 2;
-            C = 0; D = 1;
+            A = 0;
+            B = 2;
+            C = 0;
+            D = 1;
             break;
         case 0x302:
         case 0x303:
         case 0x304:
         case 0x305:
-            A = 0; B = D = 1; C = 0;
+            A = 0;
+            B = D = 1;
+            C = 0;
         }
         break;
     case 0x303:
@@ -1126,24 +1153,30 @@ void impPS2glBlendFunc(unsigned int sfactor, unsigned int dfactor)
         case 0x303:
         case 0x304:
         case 0x305:
-            A = 1; B = D = 0; C = 0;
+            A = 1;
+            B = D = 0;
+            C = 0;
         }
         break;
     case 0x304:
         switch (dfactor)
         {
         case 0:
-            A = 0; B = D = 2; C = 1;
+            A = 0;
+            B = D = 2;
+            C = 1;
             break;
         case 1:
-            A = 0; B = 2;
+            A = 0;
+            B = 2;
             D = C = 1;
             break;
         case 0x302:
         case 0x303:
         case 0x304:
         case 0x305:
-            A = 0; C = B = D = 1;
+            A = 0;
+            C = B = D = 1;
         }
         break;
     case 0x305:
@@ -1155,25 +1188,37 @@ void impPS2glBlendFunc(unsigned int sfactor, unsigned int dfactor)
         case 0x303:
         case 0x304:
         case 0x305:
-            A = 1; B = D = 0; C = A;
+            A = 1;
+            B = D = 0;
+            C = A;
         }
     }
 
     if (g_PS2glContext.iCurTextureSet == 0)
     {
-        g_gsContext.ALPHA_1.A = A; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-        g_gsContext.ALPHA_1.B = B; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-        g_gsContext.ALPHA_1.C = C; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-        g_gsContext.ALPHA_1.D = D; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-        g_gsContext.ALPHA_1.FIX = FIX; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+        g_gsContext.ALPHA_1.A = A;
+        g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+        g_gsContext.ALPHA_1.B = B;
+        g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+        g_gsContext.ALPHA_1.C = C;
+        g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+        g_gsContext.ALPHA_1.D = D;
+        g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+        g_gsContext.ALPHA_1.FIX = FIX;
+        g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
     }
     else
     {
-        g_gsContext.ALPHA_2.A = A; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
-        g_gsContext.ALPHA_2.B = B; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
-        g_gsContext.ALPHA_2.C = C; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
-        g_gsContext.ALPHA_2.D = D; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
-        g_gsContext.ALPHA_2.FIX = FIX; g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+        g_gsContext.ALPHA_2.A = A;
+        g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+        g_gsContext.ALPHA_2.B = B;
+        g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+        g_gsContext.ALPHA_2.C = C;
+        g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+        g_gsContext.ALPHA_2.D = D;
+        g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
+        g_gsContext.ALPHA_2.FIX = FIX;
+        g_gsContext.ModFlgs.ALPHA_2_Modified = 1;
     }
 }
 
@@ -1191,7 +1236,8 @@ void impPS2glColorMask(unsigned char red, unsigned char green, unsigned char blu
     if (blue)  mask |= 0x00ff0000;
     if (alpha) mask |= 0xff000000;
 
-    g_gsContext.FRAME_1.FBMSK = ~mask; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+    g_gsContext.FRAME_1.FBMSK = ~mask;
+    g_gsContext.ModFlgs.FRAME_1_Modified = 1;
 }
 
 void impPS2glDepthFunc(unsigned int func)
@@ -1258,10 +1304,14 @@ void impPS2glScissor(int x, int y, int width, int height)
             down = g_stBufferInfo.iScreenHeight - 1 - y;
         }
 
-        g_gsContext.SCISSOR_1.SCAX0 = x; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
-        g_gsContext.SCISSOR_1.SCAX1 = x + width - 1; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
-        g_gsContext.SCISSOR_1.SCAY0 = down - height + 1; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
-        g_gsContext.SCISSOR_1.SCAY1 = down; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+        g_gsContext.SCISSOR_1.SCAX0 = x;
+        g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+        g_gsContext.SCISSOR_1.SCAX1 = x + width - 1;
+        g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+        g_gsContext.SCISSOR_1.SCAY0 = down - height + 1;
+        g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+        g_gsContext.SCISSOR_1.SCAY1 = down;
+        g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
     }
 }
 
@@ -1395,8 +1445,10 @@ void impPS2glClear(unsigned int mask)
     qword.ubData[8] = 1;
     GsSendData(0xE, &qword);
 
-    ((anon_35 *)&qword)->s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
-    ((anon_35 *)&qword2)->s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
+    ((anon_35 *)&qword)->s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1]
+        - g_PS2glContext.DepthRange[0]));
+    ((anon_35 *)&qword2)->s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1]
+        - g_PS2glContext.DepthRange[0]));
     X1 = (unsigned int)(16.0f * g_PS2glContext.ViewPort[0]);
     XLAST = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + g_PS2glContext.ViewPort[2]));
     *(unsigned short *)(&qword.c.b) = (unsigned short)(16.0f * g_PS2glContext.ViewPort[1]);
@@ -1676,8 +1728,10 @@ void internalFullScreenQuadJeff(unsigned int mask, float x1, float y1, float x2,
     qworduv.u64Data[1] = 0;
     qworduv.u64Data[0] = 0;
 
-    ((anon_35 *)&qword1)->s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
-    ((anon_35 *)&qword2)->s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
+    ((anon_35 *)&qword1)->s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1]
+        - g_PS2glContext.DepthRange[0]));
+    ((anon_35 *)&qword2)->s.f5 = (unsigned int)((1.0f - g_PS2glContext.fDepthClearValue) * (g_PS2glContext.DepthRange[1]
+        - g_PS2glContext.DepthRange[0]));
     ((anon_35 *)&qword1)->d.y = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (y1 * g_PS2glContext.ViewPort[3]) - 0.5f));
     ((anon_35 *)&qword2)->d.y = (unsigned short)(16.0f * (g_PS2glContext.ViewPort[1] + 0.01f * (y2 * g_PS2glContext.ViewPort[3]) - 0.5f));
     X1 = (unsigned int)(16.0f * (g_PS2glContext.ViewPort[0] + 0.01f * (x1 * g_PS2glContext.ViewPort[2]) - 0.5f));

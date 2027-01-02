@@ -1112,11 +1112,15 @@ void PS2glInit(void)
     sceDmaPutEnv(&denv);
     sceGsResetPath();
     PS2glInitContext(&g_PS2glContext);
-    memset(&g_gsContext, 0, sizeof(g_gsContext)); GsResetBuffer();
-    g_gsContext.PRMODECONT.AC = 0; g_gsContext.ModFlgs.PRMODECONT_Modified = 1;
+    memset(&g_gsContext, 0, sizeof(g_gsContext));
+    GsResetBuffer();
+    g_gsContext.PRMODECONT.AC = 0;
+    g_gsContext.ModFlgs.PRMODECONT_Modified = 1;
     impPS2glShadeModel(0x1D01);
     impPS2glDepthFunc(0x201);
-    sema.initCount = 0; sema.maxCount = 0; VBL_Sid = CreateSema(&sema);
+    sema.initCount = 0;
+    sema.maxCount = 0;
+    VBL_Sid = CreateSema(&sema);
 }
 
 void* PS2GL_fn_pvEndOfDMABuffer(int BufferNb)
@@ -1978,54 +1982,198 @@ void PS2glGet(unsigned int type, unsigned int pname, void* params)
         switch (type) {
         case 0x140B:
             switch (rawType) {
-            case 0x140B: *(unsigned char*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (unsigned char*)params + 1; break;
-            case 0x1400: *(unsigned char*)params = *(signed char*)pValues; pValues = (signed char*)pValues + 1; params = (unsigned char*)params + 1; break;
-            case 0x1401: *(unsigned char*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (unsigned char*)params + 1; break;
-            case 0x1402: *(unsigned char*)params = *(short*)pValues; pValues = (short*)pValues + 1; params = (unsigned char*)params + 1; break;
-            case 0x1403: *(unsigned char*)params = *(unsigned short*)pValues; pValues = (unsigned short*)pValues + 1; params = (unsigned char*)params + 1; break;
-            case 0x1404: *(unsigned char*)params = *(int*)pValues; pValues = (int*)pValues + 1; params = (unsigned char*)params + 1; break;
-            case 0x1405: *(unsigned char*)params = *(unsigned int*)pValues; pValues = (unsigned int*)pValues + 1; params = (unsigned char*)params + 1; break;
-            case 0x1406: *(unsigned char*)params = *(float*)pValues; pValues = (float*)pValues + 1; params = (unsigned char*)params + 1; break;
-            case 0x140A: *(unsigned char*)params = *(double*)pValues; pValues = (double*)pValues + 1; params = (unsigned char*)params + 1; break;
+            case 0x140B:
+                *(unsigned char*)params = *(unsigned char*)pValues;
+                pValues = (unsigned char*)pValues + 1;
+                params = (unsigned char*)params + 1;
+                break;
+            case 0x1400:
+                *(unsigned char*)params = *(signed char*)pValues;
+                pValues = (signed char*)pValues + 1;
+                params = (unsigned char*)params + 1;
+                break;
+            case 0x1401:
+                *(unsigned char*)params = *(unsigned char*)pValues;
+                pValues = (unsigned char*)pValues + 1;
+                params = (unsigned char*)params + 1;
+                break;
+            case 0x1402:
+                *(unsigned char*)params = *(short*)pValues;
+                pValues = (short*)pValues + 1;
+                params = (unsigned char*)params + 1;
+                break;
+            case 0x1403:
+                *(unsigned char*)params = *(unsigned short*)pValues;
+                pValues = (unsigned short*)pValues + 1;
+                params = (unsigned char*)params + 1;
+                break;
+            case 0x1404:
+                *(unsigned char*)params = *(int*)pValues;
+                pValues = (int*)pValues + 1;
+                params = (unsigned char*)params + 1;
+                break;
+            case 0x1405:
+                *(unsigned char*)params = *(unsigned int*)pValues;
+                pValues = (unsigned int*)pValues + 1;
+                params = (unsigned char*)params + 1;
+                break;
+            case 0x1406:
+                *(unsigned char*)params = *(float*)pValues;
+                pValues = (float*)pValues + 1;
+                params = (unsigned char*)params + 1;
+                break;
+            case 0x140A:
+                *(unsigned char*)params = *(double*)pValues;
+                pValues = (double*)pValues + 1;
+                params = (unsigned char*)params + 1;
+                break;
             }
             break;
         case 0x1404:
             switch (rawType) {
-            case 0x140B: *(int*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (int*)params + 1; break;
-            case 0x1400: *(int*)params = *(signed char*)pValues; pValues = (signed char*)pValues + 1; params = (int*)params + 1; break;
-            case 0x1401: *(int*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (int*)params + 1; break;
-            case 0x1402: *(int*)params = *(short*)pValues; pValues = (short*)pValues + 1; params = (int*)params + 1; break;
-            case 0x1403: *(int*)params = *(unsigned short*)pValues; pValues = (unsigned short*)pValues + 1; params = (int*)params + 1; break;
-            case 0x1404: *(int*)params = *(int*)pValues; pValues = (int*)pValues + 1; params = (int*)params + 1; break;
-            case 0x1405: *(int*)params = *(unsigned int*)pValues; pValues = (unsigned int*)pValues + 1; params = (int*)params + 1; break;
-            case 0x1406: *(int*)params = *(float*)pValues; pValues = (float*)pValues + 1; params = (int*)params + 1; break;
-            case 0x140A: *(int*)params = *(double*)pValues; pValues = (double*)pValues + 1; params = (int*)params + 1; break;
+            case 0x140B:
+                *(int*)params = *(unsigned char*)pValues;
+                pValues = (unsigned char*)pValues + 1;
+                params = (int*)params + 1;
+                break;
+            case 0x1400:
+                *(int*)params = *(signed char*)pValues;
+                pValues = (signed char*)pValues + 1;
+                params = (int*)params + 1;
+                break;
+            case 0x1401:
+                *(int*)params = *(unsigned char*)pValues;
+                pValues = (unsigned char*)pValues + 1;
+                params = (int*)params + 1;
+                break;
+            case 0x1402:
+                *(int*)params = *(short*)pValues;
+                pValues = (short*)pValues + 1;
+                params = (int*)params + 1;
+                break;
+            case 0x1403:
+                *(int*)params = *(unsigned short*)pValues;
+                pValues = (unsigned short*)pValues + 1;
+                params = (int*)params + 1;
+                break;
+            case 0x1404:
+                *(int*)params = *(int*)pValues;
+                pValues = (int*)pValues + 1;
+                params = (int*)params + 1;
+                break;
+            case 0x1405:
+                *(int*)params = *(unsigned int*)pValues;
+                pValues = (unsigned int*)pValues + 1;
+                params = (int*)params + 1;
+                break;
+            case 0x1406:
+                *(int*)params = *(float*)pValues;
+                pValues = (float*)pValues + 1;
+                params = (int*)params + 1;
+                break;
+            case 0x140A:
+                *(int*)params = *(double*)pValues;
+                pValues = (double*)pValues + 1;
+                params = (int*)params + 1;
+                break;
             }
             break;
         case 0x1406:
             switch (rawType) {
-            case 0x140B: *(float*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (float*)params + 1; break;
-            case 0x1400: *(float*)params = *(signed char*)pValues; pValues = (signed char*)pValues + 1; params = (float*)params + 1; break;
-            case 0x1401: *(float*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (float*)params + 1; break;
-            case 0x1402: *(float*)params = *(short*)pValues; pValues = (short*)pValues + 1; params = (float*)params + 1; break;
-            case 0x1403: *(float*)params = *(unsigned short*)pValues; pValues = (unsigned short*)pValues + 1; params = (float*)params + 1; break;
-            case 0x1404: *(float*)params = *(int*)pValues; pValues = (int*)pValues + 1; params = (float*)params + 1; break;
-            case 0x1405: *(float*)params = *(unsigned int*)pValues; pValues = (unsigned int*)pValues + 1; params = (float*)params + 1; break;
-            case 0x1406: *(float*)params = *(float*)pValues; pValues = (float*)pValues + 1; params = (float*)params + 1; break;
-            case 0x140A: *(float*)params = *(double*)pValues; pValues = (double*)pValues + 1; params = (float*)params + 1; break;
+            case 0x140B:
+                *(float*)params = *(unsigned char*)pValues;
+                pValues = (unsigned char*)pValues + 1;
+                params = (float*)params + 1;
+                break;
+            case 0x1400:
+                *(float*)params = *(signed char*)pValues;
+                pValues = (signed char*)pValues + 1;
+                params = (float*)params + 1;
+                break;
+            case 0x1401:
+                *(float*)params = *(unsigned char*)pValues;
+                pValues = (unsigned char*)pValues + 1;
+                params = (float*)params + 1;
+                break;
+            case 0x1402:
+                *(float*)params = *(short*)pValues;
+                pValues = (short*)pValues + 1;
+                params = (float*)params + 1;
+                break;
+            case 0x1403:
+                *(float*)params = *(unsigned short*)pValues;
+                pValues = (unsigned short*)pValues + 1;
+                params = (float*)params + 1;
+                break;
+            case 0x1404:
+                *(float*)params = *(int*)pValues;
+                pValues = (int*)pValues + 1;
+                params = (float*)params + 1;
+                break;
+            case 0x1405:
+                *(float*)params = *(unsigned int*)pValues;
+                pValues = (unsigned int*)pValues + 1;
+                params = (float*)params + 1;
+                break;
+            case 0x1406:
+                *(float*)params = *(float*)pValues;
+                pValues = (float*)pValues + 1;
+                params = (float*)params + 1;
+                break;
+            case 0x140A:
+                *(float*)params = *(double*)pValues;
+                pValues = (double*)pValues + 1;
+                params = (float*)params + 1;
+                break;
             }
             break;
         case 0x140A:
             switch (rawType) {
-            case 0x140B: *(double*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (double*)params + 1; break;
-            case 0x1400: *(double*)params = *(signed char*)pValues; pValues = (signed char*)pValues + 1; params = (double*)params + 1; break;
-            case 0x1401: *(double*)params = *(unsigned char*)pValues; pValues = (unsigned char*)pValues + 1; params = (double*)params + 1; break;
-            case 0x1402: *(double*)params = *(short*)pValues; pValues = (short*)pValues + 1; params = (double*)params + 1; break;
-            case 0x1403: *(double*)params = *(unsigned short*)pValues; pValues = (unsigned short*)pValues + 1; params = (double*)params + 1; break;
-            case 0x1404: *(double*)params = *(int*)pValues; pValues = (int*)pValues + 1; params = (double*)params + 1; break;
-            case 0x1405: *(double*)params = *(unsigned int*)pValues; pValues = (unsigned int*)pValues + 1; params = (double*)params + 1; break;
-            case 0x1406: *(double*)params = *(float*)pValues; pValues = (float*)pValues + 1; params = (double*)params + 1; break;
-            case 0x140A: *(double*)params = *(double*)pValues; pValues = (double*)pValues + 1; params = (double*)params + 1; break;
+            case 0x140B:
+                *(double*)params = *(unsigned char*)pValues;
+                pValues = (unsigned char*)pValues + 1;
+                params = (double*)params + 1;
+                break;
+            case 0x1400:
+                *(double*)params = *(signed char*)pValues;
+                pValues = (signed char*)pValues + 1;
+                params = (double*)params + 1;
+                break;
+            case 0x1401:
+                *(double*)params = *(unsigned char*)pValues;
+                pValues = (unsigned char*)pValues + 1;
+                params = (double*)params + 1;
+                break;
+            case 0x1402:
+                *(double*)params = *(short*)pValues;
+                pValues = (short*)pValues + 1;
+                params = (double*)params + 1;
+                break;
+            case 0x1403:
+                *(double*)params = *(unsigned short*)pValues;
+                pValues = (unsigned short*)pValues + 1;
+                params = (double*)params + 1;
+                break;
+            case 0x1404:
+                *(double*)params = *(int*)pValues;
+                pValues = (int*)pValues + 1;
+                params = (double*)params + 1;
+                break;
+            case 0x1405:
+                *(double*)params = *(unsigned int*)pValues;
+                pValues = (unsigned int*)pValues + 1;
+                params = (double*)params + 1;
+                break;
+            case 0x1406:
+                *(double*)params = *(float*)pValues;
+                pValues = (float*)pValues + 1;
+                params = (double*)params + 1;
+                break;
+            case 0x140A:
+                *(double*)params = *(double*)pValues;
+                pValues = (double*)pValues + 1;
+                params = (double*)params + 1;
+                break;
             }
             break;
         }

@@ -1118,7 +1118,8 @@ void impPS2glEnable(unsigned int cap)
         break;
     case GL_SCISSOR_TEST:
         g_PS2glContext.nEnableBits |= 0x20;
-        impPS2glScissor((int)g_PS2glContext.vScissorBox[0], (int)g_PS2glContext.vScissorBox[1], (int)g_PS2glContext.vScissorBox[2], (int)g_PS2glContext.vScissorBox[3]);
+        impPS2glScissor((int)g_PS2glContext.vScissorBox[0], (int)g_PS2glContext.vScissorBox[1],
+            (int)g_PS2glContext.vScissorBox[2], (int)g_PS2glContext.vScissorBox[3]);
         break;
     case GL_STENCIL_TEST:
         g_PS2glContext.nEnableBits |= 0x40;
@@ -1789,7 +1790,8 @@ void impPS2glHint(unsigned int target, unsigned int mode)
                 PS2glLiberator((void*)((unsigned int)g_PS2glContext.pVIFDMABufUnaligned & 0xCFFFFFFF));
             g_PS2glContext.pVIFDMABufUnaligned = (float(*)[4])((unsigned int)PS2glAllocator64((uiMaxVifDmaBufLength << 5) + 0x40) | 0x30000000);
             g_PS2glContext.pVIFDMABuf = (float(*)[4])((((unsigned int)g_PS2glContext.pVIFDMABufUnaligned) + 0x3F) & ~0x3F);
-            g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFDMABuf; g_PS2glContext.pVIFInBuf = g_PS2glContext.pVIFDMABuf;
+            g_PS2glContext.pVIFIBufTail = g_PS2glContext.pVIFDMABuf;
+            g_PS2glContext.pVIFInBuf = g_PS2glContext.pVIFDMABuf;
             g_PS2glContext.pVIFOutBuf = &g_PS2glContext.pVIFDMABuf[uiMaxVifDmaBufLength];
         }
         break;

@@ -533,17 +533,26 @@ void PS2glUpdateNormalMatrix(void)
                 - g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][1] * g_PS2glContext.ModelViewMatrix[1][2]
                 - g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[2][2]);
 
-    g_PS2glContext.NormalMatrix[0][0] = IMMV * (g_PS2glContext.ModelViewMatrix[1][1] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[1][2] * g_PS2glContext.ModelViewMatrix[2][1]);
-    g_PS2glContext.NormalMatrix[1][0] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[2][1]);
-    g_PS2glContext.NormalMatrix[2][0] = IMMV * (g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[1][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[1][1]);
+    g_PS2glContext.NormalMatrix[0][0] = IMMV * (g_PS2glContext.ModelViewMatrix[1][1] * g_PS2glContext.ModelViewMatrix[2][2]
+        - g_PS2glContext.ModelViewMatrix[1][2] * g_PS2glContext.ModelViewMatrix[2][1]);
+    g_PS2glContext.NormalMatrix[1][0] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[2][2]
+        - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[2][1]);
+    g_PS2glContext.NormalMatrix[2][0] = IMMV * (g_PS2glContext.ModelViewMatrix[0][1] * g_PS2glContext.ModelViewMatrix[1][2]
+        - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[1][1]);
 
-    g_PS2glContext.NormalMatrix[0][1] = IMMV * -(g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[1][2] * g_PS2glContext.ModelViewMatrix[2][0]);
-    g_PS2glContext.NormalMatrix[1][1] = IMMV * (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[2][0]);
-    g_PS2glContext.NormalMatrix[2][1] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][2] - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[1][0]);
+    g_PS2glContext.NormalMatrix[0][1] = IMMV * -(g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][2]
+        - g_PS2glContext.ModelViewMatrix[1][2] * g_PS2glContext.ModelViewMatrix[2][0]);
+    g_PS2glContext.NormalMatrix[1][1] = IMMV * (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][2]
+        - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[2][0]);
+    g_PS2glContext.NormalMatrix[2][1] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][2]
+        - g_PS2glContext.ModelViewMatrix[0][2] * g_PS2glContext.ModelViewMatrix[1][0]);
 
-    g_PS2glContext.NormalMatrix[0][2] = IMMV * (g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][1] - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[1][1]);
-    g_PS2glContext.NormalMatrix[1][2] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][1] - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[0][1]);
-    g_PS2glContext.NormalMatrix[2][2] = IMMV * (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][1] - g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[0][1]);
+    g_PS2glContext.NormalMatrix[0][2] = IMMV * (g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[2][1]
+        - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[1][1]);
+    g_PS2glContext.NormalMatrix[1][2] = IMMV * -(g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[2][1]
+        - g_PS2glContext.ModelViewMatrix[2][0] * g_PS2glContext.ModelViewMatrix[0][1]);
+    g_PS2glContext.NormalMatrix[2][2] = IMMV * (g_PS2glContext.ModelViewMatrix[0][0] * g_PS2glContext.ModelViewMatrix[1][1]
+        - g_PS2glContext.ModelViewMatrix[1][0] * g_PS2glContext.ModelViewMatrix[0][1]);
 
     g_PS2glContext.NormalMatrix[0][3] = g_PS2glContext.NormalMatrix[1][3] = g_PS2glContext.NormalMatrix[2][3] = 0.0f;
     g_PS2glContext.NormalMatrix[3][0] = g_PS2glContext.NormalMatrix[3][1] = g_PS2glContext.NormalMatrix[3][2] = 0.0f;
@@ -767,7 +776,12 @@ void impPS2glRotatef(float angle, float x, float y, float z)
 
 void impPS2glTranslated(double x, double y, double z)
 {
-    float (*m)[4] = *g_PS2glContext.pCurMatrix; m[3][0] = m[3][0] + (m[0][0] * (float)x + m[1][0] * (float)y + m[2][0] * (float)z); m[3][1] = m[3][1] + (m[0][1] * (float)x + m[1][1] * (float)y + m[2][1] * (float)z); m[3][2] = m[3][2] + (m[0][2] * (float)x + m[1][2] * (float)y + m[2][2] * (float)z); m[3][3] = m[3][3] + (m[0][3] * (float)x + m[1][3] * (float)y + m[2][3] * (float)z); g_PS2glContext.bMatrixChanged = 1;
+    float (*m)[4] = *g_PS2glContext.pCurMatrix;
+    m[3][0] = m[3][0] + (m[0][0] * (float)x + m[1][0] * (float)y + m[2][0] * (float)z);
+    m[3][1] = m[3][1] + (m[0][1] * (float)x + m[1][1] * (float)y + m[2][1] * (float)z);
+    m[3][2] = m[3][2] + (m[0][2] * (float)x + m[1][2] * (float)y + m[2][2] * (float)z);
+    m[3][3] = m[3][3] + (m[0][3] * (float)x + m[1][3] * (float)y + m[2][3] * (float)z);
+    g_PS2glContext.bMatrixChanged = 1;
 }
 
 void impPS2glTranslatef(float x, float y, float z)
@@ -786,7 +800,20 @@ void impPS2glTranslatef(float x, float y, float z)
 
 void impPS2glScaled(double x, double y, double z)
 {
-    float (*m)[4] = *g_PS2glContext.pCurMatrix; m[0][0] *= (float)x; m[1][0] *= (float)y; m[2][0] *= (float)z; m[0][1] *= (float)x; m[1][1] *= (float)y; m[2][1] *= (float)z; m[0][2] *= (float)x; m[1][2] *= (float)y; m[2][2] *= (float)z; m[0][3] *= (float)x; m[1][3] *= (float)y; m[2][3] *= (float)z; g_PS2glContext.bMatrixChanged = 1;
+    float (*m)[4] = *g_PS2glContext.pCurMatrix;
+    m[0][0] *= (float)x;
+    m[1][0] *= (float)y;
+    m[2][0] *= (float)z;
+    m[0][1] *= (float)x;
+    m[1][1] *= (float)y;
+    m[2][1] *= (float)z;
+    m[0][2] *= (float)x;
+    m[1][2] *= (float)y;
+    m[2][2] *= (float)z;
+    m[0][3] *= (float)x;
+    m[1][3] *= (float)y;
+    m[2][3] *= (float)z;
+    g_PS2glContext.bMatrixChanged = 1;
 }
 
 void impPS2glScalef(float x, float y, float z)
@@ -795,7 +822,9 @@ void impPS2glScalef(float x, float y, float z)
     float* param0 = (float*)*g_PS2glContext.pCurMatrix;
     for (i = 0; i < 4; i++)
     {
-        param0[i] *= x; param0[i + 4] *= y; param0[i + 8] *= z;
+        param0[i] *= x;
+        param0[i + 4] *= y;
+        param0[i + 8] *= z;
     }
     g_PS2glContext.bMatrixChanged = 1;
 }
@@ -887,10 +916,22 @@ void impPS2glFrustum(double left, double right, double bottom, double top, doubl
 {
     float m[4][4];
 
-    m[0][0] = (float)((2.0 * zNear) / (right - left)); m[1][0] = 0.0f; m[2][0] = (float)((right + left) / (right - left)); m[3][0] = 0.0f;
-    m[0][1] = 0.0f; m[1][1] = (float)((2.0 * zNear) / (top - bottom)); m[2][1] = (float)((top + bottom) / (top - bottom)); m[3][1] = 0.0f;
-    m[0][2] = 0.0f; m[1][2] = 0.0f; m[2][2] = (float)(-(zFar + zNear) / (zFar - zNear)); m[3][2] = (float)(-(2.0 * zFar * zNear) / (zFar - zNear));
-    m[0][3] = 0.0f; m[1][3] = 0.0f; m[2][3] = -1.0f; m[3][3] = 0.0f;
+    m[0][0] = (float)((2.0 * zNear) / (right - left));
+    m[1][0] = 0.0f;
+    m[2][0] = (float)((right + left) / (right - left));
+    m[3][0] = 0.0f;
+    m[0][1] = 0.0f;
+    m[1][1] = (float)((2.0 * zNear) / (top - bottom));
+    m[2][1] = (float)((top + bottom) / (top - bottom));
+    m[3][1] = 0.0f;
+    m[0][2] = 0.0f;
+    m[1][2] = 0.0f;
+    m[2][2] = (float)(-(zFar + zNear) / (zFar - zNear));
+    m[3][2] = (float)(-(2.0 * zFar * zNear) / (zFar - zNear));
+    m[0][3] = 0.0f;
+    m[1][3] = 0.0f;
+    m[2][3] = -1.0f;
+    m[3][3] = 0.0f;
     sceVu0MulMatrix(*g_PS2glContext.pCurMatrix, *g_PS2glContext.pCurMatrix, m);
     g_PS2glContext.bMatrixChanged = 1;
 }

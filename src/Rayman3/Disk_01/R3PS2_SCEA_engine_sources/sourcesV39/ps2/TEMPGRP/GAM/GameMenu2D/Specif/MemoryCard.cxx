@@ -305,7 +305,8 @@ int fn_vSpecificManageMenu2D(void)
 
     if (g_CurrentMenu2DPage == g_LoadPage)
     {
-        if (!((PS2MC_GetCurrentMemoryCardStatus() != 0 && g_MustCheckMC < 2) || g_CurrentActionMenu2D == eActionEndOfPage))
+        if (!((PS2MC_GetCurrentMemoryCardStatus() != 0 && g_MustCheckMC < 2)
+            || g_CurrentActionMenu2D == eActionEndOfPage))
         {
             ReturnFromSubMenu();
             return 0;

@@ -11,6 +11,7 @@
 #include "r3/WP.h"
 #include "r3/HIE.h"
 #include "r3/Flags.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -160,7 +161,7 @@ void fn_vBrainInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
     if (fn_bLevelHadTransitionMemory()
         && MC_fn_hGetFirstMainCharNode()
         && MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())
-        && ((MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->ulTypeOfLinkedObject != 2) ? NULL : MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter) == p_stObject)
+        && M_GetEngineObject(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())) == p_stObject)
         return;
 
     if (!p_stObject) {

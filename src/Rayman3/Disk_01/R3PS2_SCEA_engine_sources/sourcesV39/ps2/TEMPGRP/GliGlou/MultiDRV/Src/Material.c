@@ -338,7 +338,8 @@ void GLI_xRefreshAnimatedTexture(GLI_tdstMaterial_* hMaterial)
         GLI_vRefreshMultiTexturePart(hMaterial);
     if (hMaterial->p_stTexture != NULL)
     {
-        if (hMaterial->lNumberOfDisplayNode > 1 && hMaterial->lActualRefreshNumber != gs_lActualRefreshNumberForScolledTextures)
+        if (hMaterial->lNumberOfDisplayNode > 1
+            && hMaterial->lActualRefreshNumber != gs_lActualRefreshNumberForScolledTextures)
         {
             if (hMaterial->xIsLocked == 1)
             {
@@ -352,7 +353,8 @@ void GLI_xRefreshAnimatedTexture(GLI_tdstMaterial_* hMaterial)
                 {
                     hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
                     fNbFramesToDisplay = 60.0f * hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * g_AGO_AnimTimeScale;
-                    while (gs_fCoefOfMultiplicationForAnimatedTexture - g_BaseTimeForParticleAnimation > fNbFramesToDisplay)
+                    while (gs_fCoefOfMultiplicationForAnimatedTexture - g_BaseTimeForParticleAnimation
+                            > fNbFramesToDisplay)
                     {
                         g_BaseTimeForParticleAnimation += fNbFramesToDisplay;
                         if (hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode != NULL)
@@ -375,7 +377,8 @@ void GLI_xRefreshAnimatedTexture(GLI_tdstMaterial_* hMaterial)
                     if (hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime > 0.0f)
                     {
                         fNbFramesToDisplay = 60.0f * hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime;
-                        while (gs_fCoefOfMultiplicationForAnimatedTexture - hMaterial->xActualDisplayTimeSinceStartOfLastTexture > fNbFramesToDisplay)
+                        while (gs_fCoefOfMultiplicationForAnimatedTexture
+                                - hMaterial->xActualDisplayTimeSinceStartOfLastTexture > fNbFramesToDisplay)
                         {
                             hMaterial->xActualDisplayTimeSinceStartOfLastTexture += fNbFramesToDisplay;
                             if (hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode != NULL)

@@ -133,7 +133,8 @@ short fn_wJoyGetJoystickState(short _wJoystickNum, stJoystickState* _p_stJoyStat
     if ((fn_bIsEngineInPause() && !g_EngineHasBeenPausedBecauseOfMC) || GLI_g_bInMenu || GLI_g_bInExpertRasters)
         return 1;
 
-    if (scePadRead(g_axPadMapping[_wJoystickNum].iPort, g_axPadMapping[_wJoystickNum].iSlot, (unsigned char*)&stContData) != 32)
+    if (scePadRead(g_axPadMapping[_wJoystickNum].iPort, g_axPadMapping[_wJoystickNum].iSlot,
+            (unsigned char*)&stContData) != 32)
     {
         _p_stJoyState->m_a_fAxisValue[4] = _p_stJoyState->m_a_fAxisValue[3] = _p_stJoyState->m_a_fAxisValue[1] = _p_stJoyState->m_a_fAxisValue[0] = 0.0f;
         return -1;

@@ -11,6 +11,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/MTH3DVec.h"
+#include "r3/DNMFlags.h"
 /* The whole unit builds at optimization_level 4: at level 3 a few functions
  * (Cam_fn_xComputeProjectionRail, Cam_fn_vComputeMovingOnRail) only reach
  * register-only EQUIVALENT, and all 20 functions match at level 4. */
@@ -425,7 +426,7 @@ HIE_tdstSuperObject_* CAM_fn_hGetFather(HIE_tdstSuperObject_* _h_SuperObjPerso)
     if (p_stDynamics == NULL)
         return NULL;
 
-    if (!((p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0)) return NULL;
+    if (!DNM_M_bDynamicsIsComplexSize(p_stDynamics)) return NULL;
 
     return p_stDynamics->m_tdstDynamicsComplexBlock.m_hPlatform;
 }
@@ -931,7 +932,8 @@ void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject_* _hSuperObjPerso, CAM_tdst
             stTempVector.i[2] = *(int*)&p_stDynamics->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix.stTransformMatrix.stCol_3.xZ;
             MTH3D_M_vCopyVector(&_p_stStruct->stTgtPersoMoveRelative, &p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3);
             MTH3D_M_vSubVector(&_p_stStruct->stTgtPersoMoveRelative, &stTempVector.v, &_p_stStruct->stTgtPersoMoveRelative);
-            if (MTH_xSqrt(MTH3D_M_xSqrVector(&_p_stStruct->stTgtPersoMoveRelative)) > CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso)
+            if (MTH_xSqrt(MTH3D_M_xSqrVector(&_p_stStruct->stTgtPersoMoveRelative))
+                    > CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso)
                 _p_stStruct->cTgtPersoIsMovingRelative = 1;
             else
                 _p_stStruct->cTgtPersoIsMovingRelative = 0;

@@ -17,6 +17,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -424,7 +425,7 @@ tdstNodeInterpret_* CAM_fn_p_stGetTargetedSuperObject(HIE_tdstSuperObject_* p_Su
         else
             param0 = hCineInfo->hCurrent->hSuperObjectTargeted;
     }
-    p_stValue->uDummy.uParam.p_stEngObjValue = param0 == 0 ? 0 : (param0->ulTypeOfLinkedObject != 2 ? 0 : param0->hLinkedObject.p_stCharacter);
+    p_stValue->uDummy.uParam.p_stEngObjValue = param0 == 0 ? 0 : M_GetEngineObject(param0);
     p_stValue->eType = E_vt_Perso;
 
     return p_stTree;
@@ -490,11 +491,11 @@ tdstNodeInterpret_* CAM_fn_p_stGetCameraOfViewport(HIE_tdstSuperObject_* p_Super
     {
     case eFct_Cam_GetCameraOfViewport:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue) == 0 ? 0 : (CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue)->ulTypeOfLinkedObject != 2 ? 0 : CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue)->hLinkedObject.p_stCharacter);
+        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue) == 0 ? 0 : M_GetEngineObject(CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue));
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     case eFct_Cam_GetMainCamera:
-        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(0) == 0 ? 0 : (CAM_fn_hGetActiveCamera(0)->ulTypeOfLinkedObject != 2 ? 0 : CAM_fn_hGetActiveCamera(0)->hLinkedObject.p_stCharacter);
+        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(0) == 0 ? 0 : M_GetEngineObject(CAM_fn_hGetActiveCamera(0));
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     default:

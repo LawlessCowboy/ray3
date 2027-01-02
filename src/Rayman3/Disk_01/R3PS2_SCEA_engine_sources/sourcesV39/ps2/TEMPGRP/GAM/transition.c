@@ -11,6 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/LST2Dyn.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
@@ -1105,7 +1106,7 @@ void fn_vEndTransition(void)
             hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hNodeInSector->hPrevBrotherDyn = 0;
             hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hNodeInSector->hNextBrotherDyn = 0;
             hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hNodeInSector->hFatherDyn = 0;
-            fn_vDesinitOneObject(hCharacter->ulTypeOfLinkedObject != 2 ? 0 : hCharacter->hLinkedObject.p_stCharacter, OTI_MapLoaded);
+            fn_vDesinitOneObject(M_GetEngineObject(hCharacter), OTI_MapLoaded);
             {
                 HIE_tdstSuperObject_* hFather = (HIE_tdstSuperObject_*)gp_stNewDynamicWorld;
                 LST2_M_DynamicAddTail(hFather, hCharacter);

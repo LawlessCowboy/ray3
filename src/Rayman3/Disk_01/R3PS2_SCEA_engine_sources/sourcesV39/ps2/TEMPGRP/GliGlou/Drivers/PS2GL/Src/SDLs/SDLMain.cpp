@@ -980,7 +980,8 @@ void C_Sdl::Preprocess(void)
             }
             break;
         case 2:
-            if (!((C_SdlRef_TextureOffset*)m_ppRefs[i])->m_fpOffsetU || !((C_SdlRef_TextureOffset*)m_ppRefs[i])->m_fpOffsetV)
+            if (!((C_SdlRef_TextureOffset*)m_ppRefs[i])->m_fpOffsetU
+                || !((C_SdlRef_TextureOffset*)m_ppRefs[i])->m_fpOffsetV)
             {
                 delete m_ppRefs[i];
                 m_ppRefs[i] = NULL;
@@ -1774,7 +1775,12 @@ CSpriteController::CSpriteController(unsigned int MaxNbSprites)
     m_CurrentSpriteType = 0;
     m_pCurrentTexture = NULL;
     m_pCurrentAnimTexture = NULL;
-    if (!m_SpBufferVP[0] || !m_SpBufferVP[1] || !m_SpBufferVC[0] || !m_SpBufferVC[1] || !m_SpBufferVT[0] || !m_SpBufferVT[1])
+    if (!m_SpBufferVP[0]
+        || !m_SpBufferVP[1]
+        || !m_SpBufferVC[0]
+        || !m_SpBufferVC[1]
+        || !m_SpBufferVT[0]
+        || !m_SpBufferVT[1])
     {
         printf("!!! Couldn't allocate sprite buffers !!!\n");
         while (1);

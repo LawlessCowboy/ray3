@@ -9,6 +9,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
@@ -1074,7 +1075,7 @@ void CAM_fn_vInvalidateViewports(void)
     {
         p_stViewport = CAM_fn_p_stGetViewportManagement(i);
         if (p_stViewport->hCamera
-            && !fn_bIsInFix(p_stViewport->hCamera->ulTypeOfLinkedObject != 2 ? NULL : p_stViewport->hCamera->hLinkedObject.p_stCharacter))
+            && !fn_bIsInFix(M_GetEngineObject(p_stViewport->hCamera)))
             p_stViewport->bValid = 0;
     }
 }

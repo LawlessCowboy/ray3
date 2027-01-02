@@ -2012,7 +2012,8 @@ void MyglDeleteLists(unsigned int DisplayList)
         }
     }
     i = 0;
-    while (i < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]) && (GLI_g_DelayedFrees[i].DisplayList || GLI_g_DelayedFrees[i].Pointer))
+    while (i < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0])
+        && (GLI_g_DelayedFrees[i].DisplayList || GLI_g_DelayedFrees[i].Pointer))
         i++;
     if (i == sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]))
     {
@@ -2039,7 +2040,8 @@ void MyDelayedFree(void* p)
         }
     }
     i = 0;
-    while (i < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]) && (GLI_g_DelayedFrees[i].DisplayList || GLI_g_DelayedFrees[i].Pointer))
+    while (i < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0])
+        && (GLI_g_DelayedFrees[i].DisplayList || GLI_g_DelayedFrees[i].Pointer))
         i++;
     if (i == sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]))
     {
@@ -2395,7 +2397,8 @@ void GLI_c_DrawActorInstance(GEO_tdstGeometricObject_* pObj)
             if (!GLI_bIsShadowMaterial(pSDC->pArrayOfMaterials[iActualElement]))
             {
                 pInstance = pInstanceList->SearchInstance(pSPO, iActualElement);
-                if (pInstance && !GLIPS2_bCharacterHasTheRightSkin(p_stEIT->hVisualMaterial, pInstance->pSDL->m_SkinIndex))
+                if (pInstance
+                    && !GLIPS2_bCharacterHasTheRightSkin(p_stEIT->hVisualMaterial, pInstance->pSDL->m_SkinIndex))
                 {
                     pInstanceList->DeleteInstance(pInstance);
                     pInstance = NULL;
@@ -2492,7 +2495,8 @@ void GLI_c_DrawActorInstance(GEO_tdstGeometricObject_* pObj)
                     memcpy(pVertexArray, pVOrg, NbVertices * 16);
                     memcpy(pInstanceNormals, pNormals, NbVertices * 4);
 
-                    if (pSDC->pArrayOfMaterials[iActualElement] && pSDC->pArrayOfMaterials[iActualElement]->ulNbTextureStages)
+                    if (pSDC->pArrayOfMaterials[iActualElement]
+                        && pSDC->pArrayOfMaterials[iActualElement]->ulNbTextureStages)
                         NbStages = pSDC->pArrayOfMaterials[iActualElement]->ulNbTextureStages;
                     else
                         NbStages = 0;

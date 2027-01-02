@@ -1812,7 +1812,9 @@ void fn_vManageMenu2D(void)
                 }
                 else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_Up) == 1)
                 {
-                    if (g_CurrentMenu2DPage == g_LoadPage || g_CurrentMenu2DPage == g_ArcadePage || g_CurrentMenu2DPage == g_XTraPage)
+                    if (g_CurrentMenu2DPage == g_LoadPage
+                        || g_CurrentMenu2DPage == g_ArcadePage
+                        || g_CurrentMenu2DPage == g_XTraPage)
                     {
                         fn_vInlineStepPreviousSelection();
                         if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
@@ -1844,7 +1846,9 @@ void fn_vManageMenu2D(void)
                 }
                 else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_Down) == 1)
                 {
-                    if (g_CurrentMenu2DPage == g_LoadPage || g_CurrentMenu2DPage == g_ArcadePage || g_CurrentMenu2DPage == g_XTraPage)
+                    if (g_CurrentMenu2DPage == g_LoadPage
+                        || g_CurrentMenu2DPage == g_ArcadePage
+                        || g_CurrentMenu2DPage == g_XTraPage)
                     {
                         fn_vInlineStepNextSelection();
                         if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)

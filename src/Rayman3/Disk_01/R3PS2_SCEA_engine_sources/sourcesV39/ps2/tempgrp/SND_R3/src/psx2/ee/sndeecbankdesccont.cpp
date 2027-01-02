@@ -708,7 +708,8 @@ unsigned char CBankDescCont::mfn_bRemoveBankDesc(const char* pch_FileName)
                 poEEActor = poActor->m_oExtraActors.m_poNext;
                 while (poEEActor)
                 {
-                    if (&poEEActor->mpoActorObj->f_roGetResData() == CLinkTypeActorCont::mfn_roGetInstance().m_poMusicActorResData)
+                    if (&poEEActor->mpoActorObj->f_roGetResData()
+                            == CLinkTypeActorCont::mfn_roGetInstance().m_poMusicActorResData)
                     {
                         poEEActor->mpoActorObj->fv_vCallHandler("ReInit", NULL);
                         poEEActor->mpoActorObj->f_vRefresh();

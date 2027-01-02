@@ -434,7 +434,9 @@ inline void CSH_fn_vUpdateViewFinder(CAM_Shooter_* pcs)
     fn_vGetViewportCoordinates(&pcs->v2DViewFinderPosition, &pcs->vViewFinderPosition, pcs->p_stViewport);
     if (GAM_MultiVP_fn_ucGetNumberOfPlayers() == 2)
         pcs->v2DViewFinderPosition.xY *= 2.0f;
-    if (pcs->v2DViewFinderPosition.xX < -5.0f || pcs->v2DViewFinderPosition.xX > 105.0f || pcs->v2DViewFinderPosition.xY < 0.0f)
+    if (pcs->v2DViewFinderPosition.xX < -5.0f
+        || pcs->v2DViewFinderPosition.xX > 105.0f
+        || pcs->v2DViewFinderPosition.xY < 0.0f)
     {
         pcs->v2DViewFinderPosition.xY = pcs->v2DViewFinderPosition.xX = -300.0f;
         pcs->v2DViewFinderPosition.xZ = 0.0f;
@@ -580,7 +582,9 @@ inline void CSH_fn_vCheckCameraCollision(CAM_Shooter_* pcs)
         vDir.xY = vHorizon.xY - xCameraDistanceY;
         vDir.xZ = vHorizon.xZ - xCameraDistanceZ;
         fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, 0);
-        if (g_stCollideResultPoint.v.xX != 0.0f || g_stCollideResultPoint.v.xY != 0.0f || g_stCollideResultPoint.v.xZ != 0.0f)
+        if (g_stCollideResultPoint.v.xX != 0.0f
+            || g_stCollideResultPoint.v.xY != 0.0f
+            || g_stCollideResultPoint.v.xZ != 0.0f)
         {
             if (pcs->hWaterGMT)
             {
@@ -625,7 +629,9 @@ inline void CSH_fn_vCheckCameraCollision(CAM_Shooter_* pcs)
         vDir.xY = vHorizon.xY - xCameraDistanceY;
         vDir.xZ = vHorizon.xZ - xCameraDistanceZ;
         fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, 0);
-        if (g_stCollideResultPoint.v.xX != 0.0f || g_stCollideResultPoint.v.xY != 0.0f || g_stCollideResultPoint.v.xZ != 0.0f)
+        if (g_stCollideResultPoint.v.xX != 0.0f
+            || g_stCollideResultPoint.v.xY != 0.0f
+            || g_stCollideResultPoint.v.xZ != 0.0f)
         {
             if (pcs->hWaterGMT)
             {
@@ -1332,9 +1338,12 @@ inline void CSH_fn_vUpdateUserTheta(CAM_Shooter_* pcs)
     char bReset;
 
     bReset = *(char *)pcs->abExternDsgVarBoolean[2];
-    if (bMovedCameraY && (lInputAxisZ <= 0 ||
-        (pcs->vCeilingCollisionPoint.xX == 0.0f && pcs->vCeilingCollisionPoint.xY == 0.0f && pcs->vCeilingCollisionPoint.xZ == 0.0f)) &&
-        !bReset)
+    if (bMovedCameraY
+        && (lInputAxisZ <= 0
+            || (pcs->vCeilingCollisionPoint.xX == 0.0f
+                && pcs->vCeilingCollisionPoint.xY == 0.0f
+                && pcs->vCeilingCollisionPoint.xZ == 0.0f))
+        && !bReset)
     {
         if (pcs->bMouseDriven)
             xDelta = (-(float)lInputAxisZ * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime) / stCamShooter_CV.xMouseFactorY;
@@ -1498,7 +1507,8 @@ inline void CSH_fn_vMouseViewFinder(CAM_Shooter_* pcs)
     fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir.v, pcs->bAutoAim ? 2 : 0);
     if (g_hSuperObjectHit)
     {
-        if (((HIE_tdstSuperObject_ *)g_hSuperObjectHit)->ulTypeOfLinkedObject == 2 && (HIE_tdstSuperObject_ *)g_hSuperObjectHit != pcs->pTargetSkin)
+        if (((HIE_tdstSuperObject_ *)g_hSuperObjectHit)->ulTypeOfLinkedObject == 2
+            && (HIE_tdstSuperObject_ *)g_hSuperObjectHit != pcs->pTargetSkin)
         {
             MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &((HIE_tdstSuperObject_ *)g_hSuperObjectHit)->hGlobalMatrix->stTransformMatrix.stCol_3);
             pcs->vViewFinderPosition.xZ += 1.0f;
@@ -1521,7 +1531,8 @@ inline void CSH_fn_vMouseViewFinder(CAM_Shooter_* pcs)
                 {
                     MTH3D_M_vAddVector(&vCenter, &vVectorZ.v, &pcs->apMainActors[i]->hGlobalMatrix->stTransformMatrix.stCol_3);
                     CSH_M_vReadPair(vVectorZ.v.xX, vVectorZ.v.xX);
-                    if (INT_fn_bIntersectSemiAxeWithSphere(&vOrigin, &vDir.v, &vCenter, 2.0f, &bBack, &xT, &vHit, &vNormal))
+                    if (INT_fn_bIntersectSemiAxeWithSphere(&vOrigin, &vDir.v, &vCenter, 2.0f, &bBack, &xT, &vHit,
+                            &vNormal))
                     {
                         float xD, xSquared;
 
@@ -1645,7 +1656,8 @@ inline void CSH_fn_vPadViewFinder(CAM_Shooter_* pcs)
     fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, 2);
     if (g_hSuperObjectHit)
     {
-        if (((HIE_tdstSuperObject_ *)g_hSuperObjectHit)->ulTypeOfLinkedObject == 2 && (HIE_tdstSuperObject_ *)g_hSuperObjectHit != pcs->pTargetSkin)
+        if (((HIE_tdstSuperObject_ *)g_hSuperObjectHit)->ulTypeOfLinkedObject == 2
+            && (HIE_tdstSuperObject_ *)g_hSuperObjectHit != pcs->pTargetSkin)
         {
             MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &((HIE_tdstSuperObject_ *)g_hSuperObjectHit)->hGlobalMatrix->stTransformMatrix.stCol_3);
             pcs->vViewFinderPosition.xZ += 1.0f;
@@ -1795,13 +1807,14 @@ unsigned char fn_BackMode(CAM_Shooter_* pcs)
         pcs->xTheta_Default = stCamShooter_CV.xTheta_Init_Climb;
         pcs->xDistMax_Default = pcs->xDistMax = stCamShooter_CV.xDistMax_Init_Climb;
     }
-    else if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pcs->ulDelayTime < 1000 && fn_bCollideWithGround(pcs->pTargetSkin))
+    else if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pcs->ulDelayTime < 1000
+        && fn_bCollideWithGround(pcs->pTargetSkin))
     {
         pcs->xTheta_Default = stCamShooter_CV.xTheta_Init_Climb;
         pcs->xDistMax_Default = pcs->xDistMax = stCamShooter_CV.xDistMax_Init_Climb;
     }
-    else if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pcs->ulDelayTime < 2000 &&
-             CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Wait))
+    else if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pcs->ulDelayTime < 2000
+        && CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Wait))
     {
         fn_ChangeCameraRealParameter(hCineInfo, (tdeProcedureId_)0x244, 1, 1, 16.0f);
         fn_ChangeCameraRealParameter(hCineInfo, (tdeProcedureId_)0x247, 1, 1, 1.0f);
@@ -1840,9 +1853,9 @@ unsigned char fn_BackMode(CAM_Shooter_* pcs)
 
     CSH_fn_vCheckCameraCollision(pcs);
 
-    if (!CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Climb) &&
-        !CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Hang) &&
-        pcs->xTheta_Current < pcs->xTheta_Default)
+    if (!CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Climb)
+        && !CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Hang)
+        && pcs->xTheta_Current < pcs->xTheta_Default)
     {
         float xNorm;
 
@@ -1976,7 +1989,9 @@ void fn_PutCameraAgainstWall(CAM_Shooter_* pcs, MTH3D_tdstVector_* p_vOrigin, fl
         fn_RotateVectorByAngle(&vHorizon.v, -1.5707964f, &vVectorZ.v);
         fn_RotateVectorByAngle(&vRayCast.v, xNewTheta, &vHorizon.v);
         fn_CollisionRayCast(pcs->pCamera, &pcs->vRayCastOrigin, &vRayCast.v, 0);
-        if (g_stCollideResultPoint.v.xX == 0.0f && g_stCollideResultPoint.v.xY == 0.0f && g_stCollideResultPoint.v.xZ == 0.0f)
+        if (g_stCollideResultPoint.v.xX == 0.0f
+            && g_stCollideResultPoint.v.xY == 0.0f
+            && g_stCollideResultPoint.v.xZ == 0.0f)
         {
             pcs->xDistMax = pcs->xDistMax_Default;
         }
@@ -2172,8 +2187,10 @@ inline void CSH_fn_vMarioCheckClimb(CAM_Shooter_* pcs)
             pcs->xTheta_Default = 0.1f;
             bMovedCameraY = 0;
         }
-        else if (!fn_bCollideWithGround(pcs->pTargetSkin) && pcs->pTargetActor_speed->xZ < -0.2f &&
-                 !CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Climb))
+        else if (!fn_bCollideWithGround(pcs->pTargetSkin)
+            && pcs->pTargetActor_speed->xZ < -0.2f
+            && !CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind,
+                pcs->pMAComport_Climb))
         {
             float xZ, xY, xX, xN, xSquared, xSpeed;
 
@@ -2571,7 +2588,9 @@ inline void CSH_fn_vMarioCheckCollision(CAM_Shooter_* pcs)
                         fn_GetPersoNegativeSighting(&vTemp2, pcs->pTargetActor);
                         MTH3D_M_vMulScalarVector(&vTemp2, pcs->xDistMax_Default, &vTemp2);
                         fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vTemp2, 0);
-                        if (g_stCollideResultPoint.v.xX == 0.0f && g_stCollideResultPoint.v.xY == 0.0f && g_stCollideResultPoint.v.xZ == 0.0f)
+                        if (g_stCollideResultPoint.v.xX == 0.0f
+                            && g_stCollideResultPoint.v.xY == 0.0f
+                            && g_stCollideResultPoint.v.xZ == 0.0f)
                         {
                             if (!pcs->bAlignCamera)
                                 pcs->bStartAlignCamera = 1;
@@ -2605,7 +2624,8 @@ inline void CSH_fn_vMarioAlign(CAM_Shooter_* pcs)
         pcs->bAutoAlign = 1;
         pcs->bStartAlignCamera = 1;
     }
-    else if (CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Climb))
+    else if (CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind,
+            pcs->pMAComport_Climb))
         fn_GetPersoNegativeSighting(&pcs->vRefAxis, pcs->pTargetActor);
 
     if (pcs->bStartAlignCamera)
@@ -3156,9 +3176,11 @@ unsigned char fn_StrafeLockMode(CAM_Shooter_* pcs)
         CSH_fn_vUpdateViewFinder(pcs);
 
         pcs->xTheta_Current = hCineInfo->hCurrent->xAngleTheta;
-        if (!CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Climb) &&
-            !CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind, pcs->pMAComport_Hang) &&
-            pcs->xTheta_Current < pcs->xTheta_Default)
+        if (!CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind,
+                pcs->pMAComport_Climb)
+            && !CSH_fn_bIsInComport(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Brain->p_stMind,
+                pcs->pMAComport_Hang)
+            && pcs->xTheta_Current < pcs->xTheta_Default)
         {
             xNorm = 3.0f + (pcs->xDistMax_Default - 3.0f) * ((pcs->xTheta_Current - pcs->xTheta_Min) / (pcs->xTheta_Default - pcs->xTheta_Min));
             if (pcs->xDistMax > xNorm)

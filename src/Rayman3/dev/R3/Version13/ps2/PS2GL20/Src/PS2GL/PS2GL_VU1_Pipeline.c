@@ -1169,7 +1169,12 @@ unsigned int VU1BufferFreeSpace(void)
 
 inline unsigned char IsNotIdentity(float (*m)[4][4])
 {
-    if ((*m)[0][0] == 1.0f && (*m)[0][1] == 0.0f && (*m)[0][2] == 0.0f && (*m)[1][0] == 0.0f && (*m)[1][1] == 1.0f && (*m)[1][2] == 0.0f)
+    if ((*m)[0][0] == 1.0f
+        && (*m)[0][1] == 0.0f
+        && (*m)[0][2] == 0.0f
+        && (*m)[1][0] == 0.0f
+        && (*m)[1][1] == 1.0f
+        && (*m)[1][2] == 0.0f)
         return 0;
     return 1;
 }
@@ -1811,7 +1816,8 @@ void VU1UpdateParameters(tagGLcontext* pctx, unsigned int Mode)
         VU1AddFrameParams(pctx);
         if (g_PS2glContext.uiStaticDisplayListBits & 0x100)
         {
-            if (pctx->bMatrixChanged || (eOldClippingMode >> 1) != (*(unsigned int*)pctx->peClippingMode >> 1) || (g_PS2glContext.uiStaticDisplayListBits & 0x400))
+            if (pctx->bMatrixChanged || (eOldClippingMode >> 1) != (*(unsigned int*)pctx->peClippingMode >> 1)
+                || (g_PS2glContext.uiStaticDisplayListBits & 0x400))
             {
                 bSDLMatricesConjunction = VU1UpdateMatriceInsideSDL(pctx, &uiMask);
                 uiMask |= 0x01000000;
@@ -2206,7 +2212,8 @@ void PS2glVIFSendBuffer(unsigned char bEOP)
             memcpy(g_PS2glContext.pVIFIBufTail + iTbufOffset, pTBufSend_b, cbPartSize);
             memcpy(&g_PS2glContext.pVIFIBufTail[iTbufOffset + n + 1], pCBufSend_b, cbPartSize);
             g_PS2glContext.pVIFIBufTail += iBufSize;
-            ((int*)(g_PS2glContext.pVIFIBufTail - (g_PS2glContext.iBufCount * 4 + 5)))[3] = (unsigned char)(((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0) | 0x10);
+            ((int*)(g_PS2glContext.pVIFIBufTail
+                - (g_PS2glContext.iBufCount * 4 + 5)))[3] = (unsigned char)(((g_PS2glContext.nTextureEnableBits & 0x200) ? 1 : 0) | 0x10);
         }
     }
     else

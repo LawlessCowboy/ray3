@@ -1168,16 +1168,54 @@ int PS2glGsSyncPath(void)
 void impPS2glFlush(void)
 {
     g_PS2glContext.uiCurrentDmaBuffer++;
-    while (sceGsSyncPath(1, 0) & 4) { if (sceGsSyncPath(0, 100)) { printf("****** VU1 busy ...\n"); sceDevVu1Pause(); sceDevVif1Reset(); sceDevVu1Reset(); sceDevGifReset(); sceDevVu1Exec(0); break; } } PS2glFlushNotify(); if (g_gsContext.ModFlgs) GsUpdate(); VU1FlushBuffer();
+    while (sceGsSyncPath(1, 0) & 4)
+    {
+        if (sceGsSyncPath(0, 100))
+        {
+            printf("****** VU1 busy ...\n");
+            sceDevVu1Pause();
+            sceDevVif1Reset();
+            sceDevVu1Reset();
+            sceDevGifReset();
+            sceDevVu1Exec(0);
+            break;
+        }
+    }
+    PS2glFlushNotify();
+    if (g_gsContext.ModFlgs)
+        GsUpdate();
+    VU1FlushBuffer();
 }
 
 void impPS2glFinish(void)
 {
     int iRet;
 
-    g_PS2glContext.uiCurrentDmaBuffer++; while (sceGsSyncPath(1, 0) & 4) { if (sceGsSyncPath(0, 100)) { printf("****** VU1 busy ...\n"); sceDevVu1Pause(); sceDevVif1Reset(); sceDevVu1Reset(); sceDevGifReset(); sceDevVu1Exec(0); break; } } PS2glFlushNotify(); if (g_gsContext.ModFlgs) GsUpdate(); VU1FlushBuffer();
+    g_PS2glContext.uiCurrentDmaBuffer++;
+    while (sceGsSyncPath(1, 0) & 4)
+    {
+        if (sceGsSyncPath(0, 100))
+        {
+            printf("****** VU1 busy ...\n");
+            sceDevVu1Pause();
+            sceDevVif1Reset();
+            sceDevVu1Reset();
+            sceDevGifReset();
+            sceDevVu1Exec(0);
+            break;
+        }
+    }
+    PS2glFlushNotify();
+    if (g_gsContext.ModFlgs)
+        GsUpdate();
+    VU1FlushBuffer();
 
-    iRet = sceGsSyncPath(0, 0); if (iRet) { printf("\n\n************************************************\n************ sceGsSyncPath timeout.*************\n************************************************\n\n"); Bug_Please_ReloadMenu_40 = 1; }
+    iRet = sceGsSyncPath(0, 0);
+    if (iRet)
+    {
+        printf("\n\n************************************************\n************ sceGsSyncPath timeout.*************\n************************************************\n\n");
+        Bug_Please_ReloadMenu_40 = 1;
+    }
     if (iRet) printf("In PS2glFinish, SyncPath failure!\n");
 }
 
@@ -1188,7 +1226,19 @@ void impPS2glBegin(unsigned int mode)
     if (VU1BufferFreeSpace() < 0x80)
     {
         g_PS2glContext.uiCurrentDmaBuffer++;
-        while (sceGsSyncPath(1, 0) & 4) { if (sceGsSyncPath(0, 100)) { printf("****** VU1 busy ...\n"); sceDevVu1Pause(); sceDevVif1Reset(); sceDevVu1Reset(); sceDevGifReset(); sceDevVu1Exec(0); break; } }
+        while (sceGsSyncPath(1, 0) & 4)
+        {
+            if (sceGsSyncPath(0, 100))
+            {
+                printf("****** VU1 busy ...\n");
+                sceDevVu1Pause();
+                sceDevVif1Reset();
+                sceDevVu1Reset();
+                sceDevGifReset();
+                sceDevVu1Exec(0);
+                break;
+            }
+        }
         PS2glFlushNotify();
         if (g_gsContext.ModFlgs) GsUpdate();
         VU1FlushBuffer();
@@ -1302,47 +1352,74 @@ void impPS2glEnd(void)
 
 void impPS2glColor3b(signed char red, signed char green, signed char blue)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 127.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 127.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 127.0f; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 127.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 127.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 127.0f;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3d(double red, double green, double blue)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red; g_PS2glContext.vacurColor[0][1] = (float)green; g_PS2glContext.vacurColor[0][2] = (float)blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red;
+    g_PS2glContext.vacurColor[0][1] = (float)green;
+    g_PS2glContext.vacurColor[0][2] = (float)blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3f(float red, float green, float blue)
 {
-    g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3i(int red, int green, int blue)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 2147483648.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 2147483648.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 2147483648.0f; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 2147483648.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 2147483648.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 2147483648.0f;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3s(short red, short green, short blue)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 32767.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 32767.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 32767.0f; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 32767.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 32767.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 32767.0f;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3ub(unsigned char red, unsigned char green, unsigned char blue)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 255.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 255.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 255.0f; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 255.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 255.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 255.0f;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3ui(unsigned int red, unsigned int green, unsigned int blue)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 4294967295.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 4294967295.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 4294967295.0f; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 4294967295.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 4294967295.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 4294967295.0f;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3us(unsigned short red, unsigned short green, unsigned short blue)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 65535.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 65535.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 65535.0f; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 65535.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 65535.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 65535.0f;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor4b(signed char red, signed char green, signed char blue, signed char alpha)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 127.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 127.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 127.0f; g_PS2glContext.vacurColor[0][3] = (float)alpha / 127.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 127.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 127.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 127.0f;
+    g_PS2glContext.vacurColor[0][3] = (float)alpha / 127.0f;
 }
 
 void impPS2glColor4f(float red, float green, float blue, float alpha)
@@ -1355,92 +1432,172 @@ void impPS2glColor4f(float red, float green, float blue, float alpha)
 
 void impPS2glColor4d(double R, double G, double B, double A)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)R; g_PS2glContext.vacurColor[0][1] = (float)G; g_PS2glContext.vacurColor[0][2] = (float)B; g_PS2glContext.vacurColor[0][3] = (float)A;
+    g_PS2glContext.vacurColor[0][0] = (float)R;
+    g_PS2glContext.vacurColor[0][1] = (float)G;
+    g_PS2glContext.vacurColor[0][2] = (float)B;
+    g_PS2glContext.vacurColor[0][3] = (float)A;
 }
 
 void impPS2glColor4i(int red, int green, int blue, int alpha)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 2147483648.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 2147483648.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 2147483648.0f; g_PS2glContext.vacurColor[0][3] = (float)alpha / 2147483648.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 2147483648.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 2147483648.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 2147483648.0f;
+    g_PS2glContext.vacurColor[0][3] = (float)alpha / 2147483648.0f;
 }
 
 void impPS2glColor4s(short red, short green, short blue, short alpha)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 32767.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 32767.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 32767.0f; g_PS2glContext.vacurColor[0][3] = (float)alpha / 32767.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 32767.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 32767.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 32767.0f;
+    g_PS2glContext.vacurColor[0][3] = (float)alpha / 32767.0f;
 }
 
 void impPS2glColor4ub(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 255.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 255.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 255.0f; g_PS2glContext.vacurColor[0][3] = (float)alpha / 255.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 255.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 255.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 255.0f;
+    g_PS2glContext.vacurColor[0][3] = (float)alpha / 255.0f;
 }
 
 void impPS2glColor4ui(unsigned int red, unsigned int green, unsigned int blue, unsigned int alpha)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 4294967295.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 4294967295.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 4294967295.0f; g_PS2glContext.vacurColor[0][3] = (float)alpha / 4294967295.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 4294967295.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 4294967295.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 4294967295.0f;
+    g_PS2glContext.vacurColor[0][3] = (float)alpha / 4294967295.0f;
 }
 
 void impPS2glColor4us(unsigned short red, unsigned short green, unsigned short blue, unsigned short alpha)
 {
-    g_PS2glContext.vacurColor[0][0] = (float)red / 65535.0f; g_PS2glContext.vacurColor[0][1] = (float)green / 65535.0f; g_PS2glContext.vacurColor[0][2] = (float)blue / 65535.0f; g_PS2glContext.vacurColor[0][3] = (float)alpha / 65535.0f;
+    g_PS2glContext.vacurColor[0][0] = (float)red / 65535.0f;
+    g_PS2glContext.vacurColor[0][1] = (float)green / 65535.0f;
+    g_PS2glContext.vacurColor[0][2] = (float)blue / 65535.0f;
+    g_PS2glContext.vacurColor[0][3] = (float)alpha / 65535.0f;
 }
 
 void impPS2glColor3bv(signed char* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 127.0f; green = (float)v[1] / 127.0f; red = (float)v[0] / 127.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    blue = (float)v[2] / 127.0f;
+    green = (float)v[1] / 127.0f;
+    red = (float)v[0] / 127.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3dv(double* v)
 {
     float red, green, blue;
-    blue = (float)v[2]; green = (float)v[1]; red = (float)v[0]; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    blue = (float)v[2];
+    green = (float)v[1];
+    red = (float)v[0];
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3fv(float* v)
 {
     float red, green, blue;
-    blue = v[2]; green = v[1]; red = v[0]; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    blue = v[2];
+    green = v[1];
+    red = v[0];
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3iv(int* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 2147483648.0f; green = (float)v[1] / 2147483648.0f; red = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    blue = (float)v[2] / 2147483648.0f;
+    green = (float)v[1] / 2147483648.0f;
+    red = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3sv(short* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 32767.0f; green = (float)v[1] / 32767.0f; red = (float)v[0] / 32767.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    blue = (float)v[2] / 32767.0f;
+    green = (float)v[1] / 32767.0f;
+    red = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3ubv(unsigned char* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 255.0f; green = (float)v[1] / 255.0f; red = (float)v[0] / 255.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    blue = (float)v[2] / 255.0f;
+    green = (float)v[1] / 255.0f;
+    red = (float)v[0] / 255.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3uiv(unsigned int* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 4294967295.0f; green = (float)v[1] / 4294967295.0f; red = (float)v[0] / 4294967295.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    blue = (float)v[2] / 4294967295.0f;
+    green = (float)v[1] / 4294967295.0f;
+    red = (float)v[0] / 4294967295.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor3usv(unsigned short* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 65535.0f; green = (float)v[1] / 65535.0f; red = (float)v[0] / 65535.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = 1.0f;
+    blue = (float)v[2] / 65535.0f;
+    green = (float)v[1] / 65535.0f;
+    red = (float)v[0] / 65535.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = 1.0f;
 }
 
 void impPS2glColor4bv(signed char* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 127.0f; blue = (float)v[2] / 127.0f; green = (float)v[1] / 127.0f; red = (float)v[0] / 127.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = alpha;
+    alpha = (float)v[3] / 127.0f;
+    blue = (float)v[2] / 127.0f;
+    green = (float)v[1] / 127.0f;
+    red = (float)v[0] / 127.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = alpha;
 }
 
 void impPS2glColor4dv(double* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3]; blue = (float)v[2]; green = (float)v[1]; red = (float)v[0]; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = alpha;
+    alpha = (float)v[3];
+    blue = (float)v[2];
+    green = (float)v[1];
+    red = (float)v[0];
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = alpha;
 }
 
 void impPS2glColor4fv(float* v)
@@ -1455,76 +1612,138 @@ void impPS2glColor4fv(float* v)
 void impPS2glColor4iv(int* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 2147483648.0f; blue = (float)v[2] / 2147483648.0f; green = (float)v[1] / 2147483648.0f; red = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = alpha;
+    alpha = (float)v[3] / 2147483648.0f;
+    blue = (float)v[2] / 2147483648.0f;
+    green = (float)v[1] / 2147483648.0f;
+    red = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = alpha;
 }
 
 void impPS2glColor4sv(short* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 32767.0f; blue = (float)v[2] / 32767.0f; green = (float)v[1] / 32767.0f; red = (float)v[0] / 32767.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = alpha;
+    alpha = (float)v[3] / 32767.0f;
+    blue = (float)v[2] / 32767.0f;
+    green = (float)v[1] / 32767.0f;
+    red = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = alpha;
 }
 
 void impPS2glColor4ubv(unsigned char* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 255.0f; blue = (float)v[2] / 255.0f; green = (float)v[1] / 255.0f; red = (float)v[0] / 255.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = alpha;
+    alpha = (float)v[3] / 255.0f;
+    blue = (float)v[2] / 255.0f;
+    green = (float)v[1] / 255.0f;
+    red = (float)v[0] / 255.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = alpha;
 }
 
 void impPS2glColor4uiv(unsigned int* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 4294967295.0f; blue = (float)v[2] / 4294967295.0f; green = (float)v[1] / 4294967295.0f; red = (float)v[0] / 4294967295.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = alpha;
+    alpha = (float)v[3] / 4294967295.0f;
+    blue = (float)v[2] / 4294967295.0f;
+    green = (float)v[1] / 4294967295.0f;
+    red = (float)v[0] / 4294967295.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = alpha;
 }
 
 void impPS2glColor4usv(unsigned short* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 65535.0f; blue = (float)v[2] / 65535.0f; green = (float)v[1] / 65535.0f; red = (float)v[0] / 65535.0f; g_PS2glContext.vacurColor[0][0] = red; g_PS2glContext.vacurColor[0][1] = green; g_PS2glContext.vacurColor[0][2] = blue; g_PS2glContext.vacurColor[0][3] = alpha;
+    alpha = (float)v[3] / 65535.0f;
+    blue = (float)v[2] / 65535.0f;
+    green = (float)v[1] / 65535.0f;
+    red = (float)v[0] / 65535.0f;
+    g_PS2glContext.vacurColor[0][0] = red;
+    g_PS2glContext.vacurColor[0][1] = green;
+    g_PS2glContext.vacurColor[0][2] = blue;
+    g_PS2glContext.vacurColor[0][3] = alpha;
 }
 
 void impPS2glMultiColor3bARB(unsigned int texture, signed char red, signed char green, signed char blue)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 127.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 127.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 127.0f; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 127.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 127.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 127.0f;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3dARB(unsigned int texture, double red, double green, double blue)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red; g_PS2glContext.vacurColor[texture][1] = (float)green; g_PS2glContext.vacurColor[texture][2] = (float)blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red;
+    g_PS2glContext.vacurColor[texture][1] = (float)green;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3fARB(unsigned int texture, float red, float green, float blue)
 {
-    g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3iARB(unsigned int texture, int red, int green, int blue)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 2147483648.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 2147483648.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 2147483648.0f; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 2147483648.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 2147483648.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 2147483648.0f;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3sARB(unsigned int texture, short red, short green, short blue)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 32767.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 32767.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 32767.0f; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 32767.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 32767.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 32767.0f;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3ubARB(unsigned int texture, unsigned char red, unsigned char green, unsigned char blue)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 255.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 255.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 255.0f; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 255.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 255.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 255.0f;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3uiARB(unsigned int texture, unsigned int red, unsigned int green, unsigned int blue)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 4294967295.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 4294967295.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 4294967295.0f; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 4294967295.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 4294967295.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 4294967295.0f;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3usARB(unsigned int texture, unsigned short red, unsigned short green, unsigned short blue)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 65535.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 65535.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 65535.0f; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 65535.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 65535.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 65535.0f;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor4bARB(unsigned int texture, signed char red, signed char green, signed char blue, signed char alpha)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 127.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 127.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 127.0f; g_PS2glContext.vacurColor[texture][3] = (float)alpha / 127.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 127.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 127.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 127.0f;
+    g_PS2glContext.vacurColor[texture][3] = (float)alpha / 127.0f;
 }
 
 void impPS2glMultiColor4fARB(unsigned int texture, float red, float green, float blue, float alpha)
@@ -1537,92 +1756,172 @@ void impPS2glMultiColor4fARB(unsigned int texture, float red, float green, float
 
 void impPS2glMultiColor4dARB(unsigned int texture, double R, double G, double B, double A)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)R; g_PS2glContext.vacurColor[texture][1] = (float)G; g_PS2glContext.vacurColor[texture][2] = (float)B; g_PS2glContext.vacurColor[texture][3] = (float)A;
+    g_PS2glContext.vacurColor[texture][0] = (float)R;
+    g_PS2glContext.vacurColor[texture][1] = (float)G;
+    g_PS2glContext.vacurColor[texture][2] = (float)B;
+    g_PS2glContext.vacurColor[texture][3] = (float)A;
 }
 
 void impPS2glMultiColor4iARB(unsigned int texture, int red, int green, int blue, int alpha)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 2147483648.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 2147483648.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 2147483648.0f; g_PS2glContext.vacurColor[texture][3] = (float)alpha / 2147483648.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 2147483648.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 2147483648.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 2147483648.0f;
+    g_PS2glContext.vacurColor[texture][3] = (float)alpha / 2147483648.0f;
 }
 
 void impPS2glMultiColor4sARB(unsigned int texture, short red, short green, short blue, short alpha)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 32767.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 32767.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 32767.0f; g_PS2glContext.vacurColor[texture][3] = (float)alpha / 32767.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 32767.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 32767.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 32767.0f;
+    g_PS2glContext.vacurColor[texture][3] = (float)alpha / 32767.0f;
 }
 
 void impPS2glMultiColor4ubARB(unsigned int texture, unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 255.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 255.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 255.0f; g_PS2glContext.vacurColor[texture][3] = (float)alpha / 255.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 255.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 255.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 255.0f;
+    g_PS2glContext.vacurColor[texture][3] = (float)alpha / 255.0f;
 }
 
 void impPS2glMultiColor4uiARB(unsigned int texture, unsigned int red, unsigned int green, unsigned int blue, unsigned int alpha)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 4294967295.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 4294967295.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 4294967295.0f; g_PS2glContext.vacurColor[texture][3] = (float)alpha / 4294967295.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 4294967295.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 4294967295.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 4294967295.0f;
+    g_PS2glContext.vacurColor[texture][3] = (float)alpha / 4294967295.0f;
 }
 
 void impPS2glMultiColor4usARB(unsigned int texture, unsigned short red, unsigned short green, unsigned short blue, unsigned short alpha)
 {
-    g_PS2glContext.vacurColor[texture][0] = (float)red / 65535.0f; g_PS2glContext.vacurColor[texture][1] = (float)green / 65535.0f; g_PS2glContext.vacurColor[texture][2] = (float)blue / 65535.0f; g_PS2glContext.vacurColor[texture][3] = (float)alpha / 65535.0f;
+    g_PS2glContext.vacurColor[texture][0] = (float)red / 65535.0f;
+    g_PS2glContext.vacurColor[texture][1] = (float)green / 65535.0f;
+    g_PS2glContext.vacurColor[texture][2] = (float)blue / 65535.0f;
+    g_PS2glContext.vacurColor[texture][3] = (float)alpha / 65535.0f;
 }
 
 void impPS2glMultiColor3bvARB(unsigned int texture, signed char* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 127.0f; green = (float)v[1] / 127.0f; red = (float)v[0] / 127.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    blue = (float)v[2] / 127.0f;
+    green = (float)v[1] / 127.0f;
+    red = (float)v[0] / 127.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3dvARB(unsigned int texture, double* v)
 {
     float red, green, blue;
-    blue = (float)v[2]; green = (float)v[1]; red = (float)v[0]; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    blue = (float)v[2];
+    green = (float)v[1];
+    red = (float)v[0];
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3fvARB(unsigned int texture, float* v)
 {
     float red, green, blue;
-    blue = v[2]; green = v[1]; red = v[0]; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    blue = v[2];
+    green = v[1];
+    red = v[0];
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3ivARB(unsigned int texture, int* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 2147483648.0f; green = (float)v[1] / 2147483648.0f; red = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    blue = (float)v[2] / 2147483648.0f;
+    green = (float)v[1] / 2147483648.0f;
+    red = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3svARB(unsigned int texture, short* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 32767.0f; green = (float)v[1] / 32767.0f; red = (float)v[0] / 32767.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    blue = (float)v[2] / 32767.0f;
+    green = (float)v[1] / 32767.0f;
+    red = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3ubvARB(unsigned int texture, unsigned char* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 255.0f; green = (float)v[1] / 255.0f; red = (float)v[0] / 255.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    blue = (float)v[2] / 255.0f;
+    green = (float)v[1] / 255.0f;
+    red = (float)v[0] / 255.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3uivARB(unsigned int texture, unsigned int* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 4294967295.0f; green = (float)v[1] / 4294967295.0f; red = (float)v[0] / 4294967295.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    blue = (float)v[2] / 4294967295.0f;
+    green = (float)v[1] / 4294967295.0f;
+    red = (float)v[0] / 4294967295.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor3usvARB(unsigned int texture, unsigned short* v)
 {
     float red, green, blue;
-    blue = (float)v[2] / 65535.0f; green = (float)v[1] / 65535.0f; red = (float)v[0] / 65535.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = 1.0f;
+    blue = (float)v[2] / 65535.0f;
+    green = (float)v[1] / 65535.0f;
+    red = (float)v[0] / 65535.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = 1.0f;
 }
 
 void impPS2glMultiColor4bvARB(unsigned int texture, signed char* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 127.0f; blue = (float)v[2] / 127.0f; green = (float)v[1] / 127.0f; red = (float)v[0] / 127.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = alpha;
+    alpha = (float)v[3] / 127.0f;
+    blue = (float)v[2] / 127.0f;
+    green = (float)v[1] / 127.0f;
+    red = (float)v[0] / 127.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = alpha;
 }
 
 void impPS2glMultiColor4dvARB(unsigned int texture, double* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3]; blue = (float)v[2]; green = (float)v[1]; red = (float)v[0]; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = alpha;
+    alpha = (float)v[3];
+    blue = (float)v[2];
+    green = (float)v[1];
+    red = (float)v[0];
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = alpha;
 }
 
 void impPS2glMultiColor4fvARB(unsigned int texture, float* v)
@@ -1636,51 +1935,98 @@ void impPS2glMultiColor4fvARB(unsigned int texture, float* v)
 void impPS2glMultiColor4ivARB(unsigned int texture, int* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 2147483648.0f; blue = (float)v[2] / 2147483648.0f; green = (float)v[1] / 2147483648.0f; red = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = alpha;
+    alpha = (float)v[3] / 2147483648.0f;
+    blue = (float)v[2] / 2147483648.0f;
+    green = (float)v[1] / 2147483648.0f;
+    red = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = alpha;
 }
 
 void impPS2glMultiColor4svARB(unsigned int texture, short* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 32767.0f; blue = (float)v[2] / 32767.0f; green = (float)v[1] / 32767.0f; red = (float)v[0] / 32767.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = alpha;
+    alpha = (float)v[3] / 32767.0f;
+    blue = (float)v[2] / 32767.0f;
+    green = (float)v[1] / 32767.0f;
+    red = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = alpha;
 }
 
 void impPS2glMultiColor4ubvARB(unsigned int texture, unsigned char* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 255.0f; blue = (float)v[2] / 255.0f; green = (float)v[1] / 255.0f; red = (float)v[0] / 255.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = alpha;
+    alpha = (float)v[3] / 255.0f;
+    blue = (float)v[2] / 255.0f;
+    green = (float)v[1] / 255.0f;
+    red = (float)v[0] / 255.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = alpha;
 }
 
 void impPS2glMultiColor4uivARB(unsigned int texture, unsigned int* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 4294967295.0f; blue = (float)v[2] / 4294967295.0f; green = (float)v[1] / 4294967295.0f; red = (float)v[0] / 4294967295.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = alpha;
+    alpha = (float)v[3] / 4294967295.0f;
+    blue = (float)v[2] / 4294967295.0f;
+    green = (float)v[1] / 4294967295.0f;
+    red = (float)v[0] / 4294967295.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = alpha;
 }
 
 void impPS2glMultiColor4usvARB(unsigned int texture, unsigned short* v)
 {
     float red, green, blue, alpha;
-    alpha = (float)v[3] / 65535.0f; blue = (float)v[2] / 65535.0f; green = (float)v[1] / 65535.0f; red = (float)v[0] / 65535.0f; g_PS2glContext.vacurColor[texture][0] = red; g_PS2glContext.vacurColor[texture][1] = green; g_PS2glContext.vacurColor[texture][2] = blue; g_PS2glContext.vacurColor[texture][3] = alpha;
+    alpha = (float)v[3] / 65535.0f;
+    blue = (float)v[2] / 65535.0f;
+    green = (float)v[1] / 65535.0f;
+    red = (float)v[0] / 65535.0f;
+    g_PS2glContext.vacurColor[texture][0] = red;
+    g_PS2glContext.vacurColor[texture][1] = green;
+    g_PS2glContext.vacurColor[texture][2] = blue;
+    g_PS2glContext.vacurColor[texture][3] = alpha;
 }
 
 void impPS2glNormal3b(signed char nx, signed char ny, signed char nz)
 {
-    g_PS2glContext.vcurNormal[0] = (float)nx / 127.0f; g_PS2glContext.vcurNormal[1] = (float)ny / 127.0f; g_PS2glContext.vcurNormal[2] = (float)nz / 127.0f; g_PS2glContext.vcurNormal[3] = 0.0f;
+    g_PS2glContext.vcurNormal[0] = (float)nx / 127.0f;
+    g_PS2glContext.vcurNormal[1] = (float)ny / 127.0f;
+    g_PS2glContext.vcurNormal[2] = (float)nz / 127.0f;
+    g_PS2glContext.vcurNormal[3] = 0.0f;
 }
 
 void impPS2glNormal3s(short nx, short ny, short nz)
 {
-    g_PS2glContext.vcurNormal[0] = (float)nx / 32767.0f; g_PS2glContext.vcurNormal[1] = (float)ny / 32767.0f; g_PS2glContext.vcurNormal[2] = (float)nz / 32767.0f; g_PS2glContext.vcurNormal[3] = 0.0f;
+    g_PS2glContext.vcurNormal[0] = (float)nx / 32767.0f;
+    g_PS2glContext.vcurNormal[1] = (float)ny / 32767.0f;
+    g_PS2glContext.vcurNormal[2] = (float)nz / 32767.0f;
+    g_PS2glContext.vcurNormal[3] = 0.0f;
 }
 
 void impPS2glNormal3i(int nx, int ny, int nz)
 {
-    g_PS2glContext.vcurNormal[0] = (float)nx / 2147483648.0f; g_PS2glContext.vcurNormal[1] = (float)ny / 2147483648.0f; g_PS2glContext.vcurNormal[2] = (float)nz / 2147483648.0f; g_PS2glContext.vcurNormal[3] = 0.0f;
+    g_PS2glContext.vcurNormal[0] = (float)nx / 2147483648.0f;
+    g_PS2glContext.vcurNormal[1] = (float)ny / 2147483648.0f;
+    g_PS2glContext.vcurNormal[2] = (float)nz / 2147483648.0f;
+    g_PS2glContext.vcurNormal[3] = 0.0f;
 }
 
 void impPS2glNormal3d(double nx, double ny, double nz)
 {
-    g_PS2glContext.vcurNormal[0] = (float)nx; g_PS2glContext.vcurNormal[1] = (float)ny; g_PS2glContext.vcurNormal[2] = (float)nz; g_PS2glContext.vcurNormal[3] = 0.0f;
+    g_PS2glContext.vcurNormal[0] = (float)nx;
+    g_PS2glContext.vcurNormal[1] = (float)ny;
+    g_PS2glContext.vcurNormal[2] = (float)nz;
+    g_PS2glContext.vcurNormal[3] = 0.0f;
 }
 
 void impPS2glNormal3f(float nx, float ny, float nz)
@@ -1694,25 +2040,49 @@ void impPS2glNormal3f(float nx, float ny, float nz)
 void impPS2glNormal3bv(signed char* v)
 {
     float nx, ny, nz;
-    nz = (float)v[2] / 127.0f; ny = (float)v[1] / 127.0f; nx = (float)v[0] / 127.0f; g_PS2glContext.vcurNormal[0] = nx; g_PS2glContext.vcurNormal[1] = ny; g_PS2glContext.vcurNormal[2] = nz; g_PS2glContext.vcurNormal[3] = 0.0f;
+    nz = (float)v[2] / 127.0f;
+    ny = (float)v[1] / 127.0f;
+    nx = (float)v[0] / 127.0f;
+    g_PS2glContext.vcurNormal[0] = nx;
+    g_PS2glContext.vcurNormal[1] = ny;
+    g_PS2glContext.vcurNormal[2] = nz;
+    g_PS2glContext.vcurNormal[3] = 0.0f;
 }
 
 void impPS2glNormal3sv(short* v)
 {
     float nx, ny, nz;
-    nz = (float)v[2] / 32767.0f; ny = (float)v[1] / 32767.0f; nx = (float)v[0] / 32767.0f; g_PS2glContext.vcurNormal[0] = nx; g_PS2glContext.vcurNormal[1] = ny; g_PS2glContext.vcurNormal[2] = nz; g_PS2glContext.vcurNormal[3] = 0.0f;
+    nz = (float)v[2] / 32767.0f;
+    ny = (float)v[1] / 32767.0f;
+    nx = (float)v[0] / 32767.0f;
+    g_PS2glContext.vcurNormal[0] = nx;
+    g_PS2glContext.vcurNormal[1] = ny;
+    g_PS2glContext.vcurNormal[2] = nz;
+    g_PS2glContext.vcurNormal[3] = 0.0f;
 }
 
 void impPS2glNormal3iv(int* v)
 {
     float nx, ny, nz;
-    nz = (float)v[2] / 2147483648.0f; ny = (float)v[1] / 2147483648.0f; nx = (float)v[0] / 2147483648.0f; g_PS2glContext.vcurNormal[0] = nx; g_PS2glContext.vcurNormal[1] = ny; g_PS2glContext.vcurNormal[2] = nz; g_PS2glContext.vcurNormal[3] = 0.0f;
+    nz = (float)v[2] / 2147483648.0f;
+    ny = (float)v[1] / 2147483648.0f;
+    nx = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vcurNormal[0] = nx;
+    g_PS2glContext.vcurNormal[1] = ny;
+    g_PS2glContext.vcurNormal[2] = nz;
+    g_PS2glContext.vcurNormal[3] = 0.0f;
 }
 
 void impPS2glNormal3dv(double* v)
 {
     float nx, ny, nz;
-    nz = (float)v[2]; ny = (float)v[1]; nx = (float)v[0]; g_PS2glContext.vcurNormal[0] = nx; g_PS2glContext.vcurNormal[1] = ny; g_PS2glContext.vcurNormal[2] = nz; g_PS2glContext.vcurNormal[3] = 0.0f;
+    nz = (float)v[2];
+    ny = (float)v[1];
+    nx = (float)v[0];
+    g_PS2glContext.vcurNormal[0] = nx;
+    g_PS2glContext.vcurNormal[1] = ny;
+    g_PS2glContext.vcurNormal[2] = nz;
+    g_PS2glContext.vcurNormal[3] = 0.0f;
 }
 
 void impPS2glNormal3fv(float* v)
@@ -1726,50 +2096,209 @@ void impPS2glNormal3fv(float* v)
 }
 
 void impPS2glVertex2d(double x, double y) { int nCount = g_PS2glContext.iBufCount, nLimit = g_PS2glContext.iBufLimit; quad* pQuad;
-    if (nCount >= nLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x; (*g_PS2glContext.pVBuf)[1] = (float)y; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    if (nCount >= nLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x;
+    (*g_PS2glContext.pVBuf)[1] = (float)y;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
     g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex2f(float x, float y)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex2i(int x, int y)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x; (*g_PS2glContext.pVBuf)[1] = (float)y; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x;
+    (*g_PS2glContext.pVBuf)[1] = (float)y;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex2s(short x, short y)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x; (*g_PS2glContext.pVBuf)[1] = (float)y; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x;
+    (*g_PS2glContext.pVBuf)[1] = (float)y;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex3d(double x, double y, double z)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x; (*g_PS2glContext.pVBuf)[1] = (float)y; (*g_PS2glContext.pVBuf)[2] = (float)z; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x;
+    (*g_PS2glContext.pVBuf)[1] = (float)y;
+    (*g_PS2glContext.pVBuf)[2] = (float)z;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex3f(float x, float y, float z)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = z; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = z;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex3i(int x, int y, int z)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x; (*g_PS2glContext.pVBuf)[1] = (float)y; (*g_PS2glContext.pVBuf)[2] = (float)z; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x;
+    (*g_PS2glContext.pVBuf)[1] = (float)y;
+    (*g_PS2glContext.pVBuf)[2] = (float)z;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex3s(short x, short y, short z)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x; (*g_PS2glContext.pVBuf)[1] = (float)y; (*g_PS2glContext.pVBuf)[2] = (float)z; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x;
+    (*g_PS2glContext.pVBuf)[1] = (float)y;
+    (*g_PS2glContext.pVBuf)[2] = (float)z;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex4f(float x, float y, float z, float w)
@@ -1797,82 +2326,346 @@ void impPS2glVertex4f(float x, float y, float z, float w)
 void impPS2glVertex4d(double X, double Y, double Z, double W)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)X; (*g_PS2glContext.pVBuf)[1] = (float)Y; (*g_PS2glContext.pVBuf)[2] = (float)Z; (*g_PS2glContext.pVBuf++)[3] = (float)W; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)X;
+    (*g_PS2glContext.pVBuf)[1] = (float)Y;
+    (*g_PS2glContext.pVBuf)[2] = (float)Z;
+    (*g_PS2glContext.pVBuf++)[3] = (float)W;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex4i(int x, int y, int z, int w)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x; (*g_PS2glContext.pVBuf)[1] = (float)y; (*g_PS2glContext.pVBuf)[2] = (float)z; (*g_PS2glContext.pVBuf++)[3] = (float)w; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x;
+    (*g_PS2glContext.pVBuf)[1] = (float)y;
+    (*g_PS2glContext.pVBuf)[2] = (float)z;
+    (*g_PS2glContext.pVBuf++)[3] = (float)w;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex4s(short x, short y, short z, short w)
 {
     quad* pQuad;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x; (*g_PS2glContext.pVBuf)[1] = (float)y; (*g_PS2glContext.pVBuf)[2] = (float)z; (*g_PS2glContext.pVBuf++)[3] = (float)w; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x;
+    (*g_PS2glContext.pVBuf)[1] = (float)y;
+    (*g_PS2glContext.pVBuf)[2] = (float)z;
+    (*g_PS2glContext.pVBuf++)[3] = (float)w;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex2dv(double* v)
 {
     float x, y;
     quad* pQuad;
-    y = (float)v[1]; x = (float)v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    y = (float)v[1];
+    x = (float)v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex2fv(float* v)
 {
     float x, y;
     quad* pQuad;
-    y = v[1]; x = v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    y = v[1];
+    x = v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex2iv(int* v)
 {
     float x, y;
     quad* pQuad;
-    y = (float)v[1]; x = (float)v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    y = (float)v[1];
+    x = (float)v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex2sv(short* v)
 {
     float x, y;
     quad* pQuad;
-    y = (float)v[1]; x = (float)v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    y = (float)v[1];
+    x = (float)v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex3dv(double* v)
 {
     float x, y, z;
     quad* pQuad;
-    z = (float)v[2]; y = (float)v[1]; x = (float)v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = z; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    z = (float)v[2];
+    y = (float)v[1];
+    x = (float)v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = z;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex3fv(float* v)
 {
     float x, y, z;
     quad* pQuad;
-    z = v[2]; y = v[1]; x = v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = z; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    z = v[2];
+    y = v[1];
+    x = v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = z;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex3iv(int* v)
 {
     float x, y, z;
     quad* pQuad;
-    z = (float)v[2]; y = (float)v[1]; x = (float)v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = z; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    z = (float)v[2];
+    y = (float)v[1];
+    x = (float)v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = z;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex3sv(short* v)
 {
     float x, y, z;
     quad* pQuad;
-    z = (float)v[2]; y = (float)v[1]; x = (float)v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = z; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    z = (float)v[2];
+    y = (float)v[1];
+    x = (float)v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = z;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex4dv(double* v)
 {
     float x, y, z, w;
     quad* pQuad;
-    w = (float)v[3]; z = (float)v[2]; y = (float)v[1]; x = (float)v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = z; (*g_PS2glContext.pVBuf++)[3] = w; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    w = (float)v[3];
+    z = (float)v[2];
+    y = (float)v[1];
+    x = (float)v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = z;
+    (*g_PS2glContext.pVBuf++)[3] = w;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex4fv(float* v)
@@ -1884,12 +2677,18 @@ void impPS2glVertex4fv(float* v)
             PS2glAssembleQuads();
         PS2glFlushBuffer(0);
     }
-    pQuad = (quad*)g_PS2glContext.pVBuf++; *pQuad = *(quad*)v;
-    pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal;
-    pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
-    pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
-    pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
-    pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    pQuad = (quad*)g_PS2glContext.pVBuf++;
+    *pQuad = *(quad*)v;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
     g_PS2glContext.iBufCount++;
 }
 
@@ -1897,26 +2696,157 @@ void impPS2glVertex4iv(int* v)
 {
     float x, y, z, w;
     quad* pQuad;
-    w = (float)v[3]; z = (float)v[2]; y = (float)v[1]; x = (float)v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = z; (*g_PS2glContext.pVBuf++)[3] = w; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    w = (float)v[3];
+    z = (float)v[2];
+    y = (float)v[1];
+    x = (float)v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = z;
+    (*g_PS2glContext.pVBuf++)[3] = w;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glVertex4sv(short* v)
 {
     float x, y, z, w;
     quad* pQuad;
-    w = (float)v[3]; z = (float)v[2]; y = (float)v[1]; x = (float)v[0]; if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x; (*g_PS2glContext.pVBuf)[1] = y; (*g_PS2glContext.pVBuf)[2] = z; (*g_PS2glContext.pVBuf++)[3] = w; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    w = (float)v[3];
+    z = (float)v[2];
+    y = (float)v[1];
+    x = (float)v[0];
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x;
+    (*g_PS2glContext.pVBuf)[1] = y;
+    (*g_PS2glContext.pVBuf)[2] = z;
+    (*g_PS2glContext.pVBuf++)[3] = w;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
 }
 
 void impPS2glRectdv(double* v1, double* v2)
 {
     quad* pQuad;
     float x1, y1, x2, y2;
-    y2 = (float)v2[1]; x2 = (float)v2[0]; y1 = (float)v1[1]; x1 = (float)v1[0];
+    y2 = (float)v2[1];
+    x2 = (float)v2[0];
+    y1 = (float)v1[1];
+    x1 = (float)v1[0];
     impPS2glBegin(9);
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
     if (g_PS2glContext.eBeginMode == 7)
         PS2glAssembleQuads();
     PS2glFlushBuffer(1);
@@ -1927,12 +2857,95 @@ void impPS2glRectfv(float* v1, float* v2)
 {
     quad* pQuad;
     float x1, y1, x2, y2;
-    y2 = (float)v2[1]; x2 = (float)v2[0]; y1 = (float)v1[1]; x1 = (float)v1[0];
+    y2 = (float)v2[1];
+    x2 = (float)v2[0];
+    y1 = (float)v1[1];
+    x1 = (float)v1[0];
     impPS2glBegin(9);
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
     if (g_PS2glContext.eBeginMode == 7)
         PS2glAssembleQuads();
     PS2glFlushBuffer(1);
@@ -1943,12 +2956,95 @@ void impPS2glRectiv(int* v1, int* v2)
 {
     quad* pQuad;
     float x1, y1, x2, y2;
-    y2 = (float)v2[1]; x2 = (float)v2[0]; y1 = (float)v1[1]; x1 = (float)v1[0];
+    y2 = (float)v2[1];
+    x2 = (float)v2[0];
+    y1 = (float)v1[1];
+    x1 = (float)v1[0];
     impPS2glBegin(9);
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
     if (g_PS2glContext.eBeginMode == 7)
         PS2glAssembleQuads();
     PS2glFlushBuffer(1);
@@ -1959,12 +3055,95 @@ void impPS2glRectsv(short* v1, short* v2)
 {
     quad* pQuad;
     float x1, y1, x2, y2;
-    y2 = (float)v2[1]; x2 = (float)v2[0]; y1 = (float)v1[1]; x1 = (float)v1[0];
+    y2 = (float)v2[1];
+    x2 = (float)v2[0];
+    y1 = (float)v1[1];
+    x1 = (float)v1[0];
     impPS2glBegin(9);
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
     if (g_PS2glContext.eBeginMode == 7)
         PS2glAssembleQuads();
     PS2glFlushBuffer(1);
@@ -1975,10 +3154,90 @@ void impPS2glRectd(double x1, double y1, double x2, double y2)
 {
     quad* pQuad;
     impPS2glBegin(9);
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x1; (*g_PS2glContext.pVBuf)[1] = (float)y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x2; (*g_PS2glContext.pVBuf)[1] = (float)y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x2; (*g_PS2glContext.pVBuf)[1] = (float)y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x1; (*g_PS2glContext.pVBuf)[1] = (float)y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x1;
+    (*g_PS2glContext.pVBuf)[1] = (float)y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x2;
+    (*g_PS2glContext.pVBuf)[1] = (float)y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x2;
+    (*g_PS2glContext.pVBuf)[1] = (float)y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x1;
+    (*g_PS2glContext.pVBuf)[1] = (float)y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
     if (g_PS2glContext.eBeginMode == 7)
         PS2glAssembleQuads();
     PS2glFlushBuffer(1);
@@ -1989,10 +3248,90 @@ void impPS2glRectf(float x1, float y1, float x2, float y2)
 {
     quad* pQuad;
     impPS2glBegin(9);
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x2; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = x1; (*g_PS2glContext.pVBuf)[1] = y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x2;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = x1;
+    (*g_PS2glContext.pVBuf)[1] = y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
     if (g_PS2glContext.eBeginMode == 7)
         PS2glAssembleQuads();
     PS2glFlushBuffer(1);
@@ -2003,10 +3342,90 @@ void impPS2glRecti(int x1, int y1, int x2, int y2)
 {
     quad* pQuad;
     impPS2glBegin(9);
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x1; (*g_PS2glContext.pVBuf)[1] = (float)y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x2; (*g_PS2glContext.pVBuf)[1] = (float)y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x2; (*g_PS2glContext.pVBuf)[1] = (float)y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x1; (*g_PS2glContext.pVBuf)[1] = (float)y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x1;
+    (*g_PS2glContext.pVBuf)[1] = (float)y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x2;
+    (*g_PS2glContext.pVBuf)[1] = (float)y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x2;
+    (*g_PS2glContext.pVBuf)[1] = (float)y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x1;
+    (*g_PS2glContext.pVBuf)[1] = (float)y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
     if (g_PS2glContext.eBeginMode == 7)
         PS2glAssembleQuads();
     PS2glFlushBuffer(1);
@@ -2017,10 +3436,90 @@ void impPS2glRects(short x1, short y1, short x2, short y2)
 {
     quad* pQuad;
     impPS2glBegin(9);
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x1; (*g_PS2glContext.pVBuf)[1] = (float)y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x2; (*g_PS2glContext.pVBuf)[1] = (float)y1; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x2; (*g_PS2glContext.pVBuf)[1] = (float)y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
-    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit) { if (g_PS2glContext.eBeginMode == 7) PS2glAssembleQuads(); PS2glFlushBuffer(0); } (*g_PS2glContext.pVBuf)[0] = (float)x1; (*g_PS2glContext.pVBuf)[1] = (float)y2; (*g_PS2glContext.pVBuf)[2] = 0.0f; (*g_PS2glContext.pVBuf++)[3] = 1.0f; pQuad = (quad*)g_PS2glContext.pNBuf++; *pQuad = *(quad*)g_PS2glContext.vcurNormal; pQuad = (quad*)g_PS2glContext.pCBuf++; *pQuad = *(quad*)g_PS2glContext.vacurColor[0]; pQuad = (quad*)g_PS2glContext.pCBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurColor[1]; pQuad = (quad*)g_PS2glContext.pTBuf++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0]; pQuad = (quad*)g_PS2glContext.pTBuf_b++; *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1]; g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x1;
+    (*g_PS2glContext.pVBuf)[1] = (float)y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x2;
+    (*g_PS2glContext.pVBuf)[1] = (float)y1;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x2;
+    (*g_PS2glContext.pVBuf)[1] = (float)y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
+    if (g_PS2glContext.iBufCount >= g_PS2glContext.iBufLimit)
+    {
+        if (g_PS2glContext.eBeginMode == 7)
+            PS2glAssembleQuads();
+        PS2glFlushBuffer(0);
+    }
+    (*g_PS2glContext.pVBuf)[0] = (float)x1;
+    (*g_PS2glContext.pVBuf)[1] = (float)y2;
+    (*g_PS2glContext.pVBuf)[2] = 0.0f;
+    (*g_PS2glContext.pVBuf++)[3] = 1.0f;
+    pQuad = (quad*)g_PS2glContext.pNBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vcurNormal;
+    pQuad = (quad*)g_PS2glContext.pCBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[0];
+    pQuad = (quad*)g_PS2glContext.pCBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurColor[1];
+    pQuad = (quad*)g_PS2glContext.pTBuf++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[0];
+    pQuad = (quad*)g_PS2glContext.pTBuf_b++;
+    *pQuad = *(quad*)g_PS2glContext.vacurTexCoords[1];
+    g_PS2glContext.iBufCount++;
     if (g_PS2glContext.eBeginMode == 7)
         PS2glAssembleQuads();
     PS2glFlushBuffer(1);
@@ -2075,7 +3574,21 @@ void impPS2glMaterialf(unsigned int face, unsigned int pname, float param)
 
 void impPS2glMateriali(unsigned int face, unsigned int pname, int param)
 {
-    if (pname == 0x1601) { switch (face) { case 0x408: g_PS2glContext.Materials[0].fShininess = (float)param; case 0x405: g_PS2glContext.Materials[1].fShininess = (float)param; break; case 0x404: g_PS2glContext.Materials[0].fShininess = (float)param; break; }  g_PS2glContext.bMaterialChanged = 1; }
+    if (pname == 0x1601)
+    {
+        switch (face)
+        {
+            case 0x408:
+                g_PS2glContext.Materials[0].fShininess = (float)param;
+            case 0x405:
+                g_PS2glContext.Materials[1].fShininess = (float)param;
+                break;
+            case 0x404:
+                g_PS2glContext.Materials[0].fShininess = (float)param;
+                break;
+        }
+        g_PS2glContext.bMaterialChanged = 1;
+    }
 }
 
 void impPS2glMaterialfv(unsigned int face, unsigned int pname, float* params)
@@ -2100,7 +3613,8 @@ void impPS2glMaterialfv(unsigned int face, unsigned int pname, float* params)
     case 0x1202: *(quad*)pMaterial->vSpecular = *(quad*)params; break;
     case 0x1600: *(quad*)pMaterial->vEmission = *(quad*)params; break;
     case 0x1601:
-        pMaterial->fShininess = params[0]; break;
+        pMaterial->fShininess = params[0];
+        break;
     case 0x1603:
         pMaterial->fAmbientIndex = params[0];
         pMaterial->fDiffuseIndex = params[1];
@@ -2189,7 +3703,10 @@ void impPS2glLightModeliv(unsigned int pname, int* params)
         break;
     case 0xB53: {
         float v[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-        v[0] = (float)params[0] / 2147483648.0f; v[1] = (float)params[1] / 2147483648.0f; v[2] = (float)params[2] / 2147483648.0f; v[3] = (float)params[3] / 2147483648.0f;
+        v[0] = (float)params[0] / 2147483648.0f;
+        v[1] = (float)params[1] / 2147483648.0f;
+        v[2] = (float)params[2] / 2147483648.0f;
+        v[3] = (float)params[3] / 2147483648.0f;
         *(quad*)g_PS2glContext.vAmbient = *(quad*)v;
         break;
     }
@@ -2320,17 +3837,20 @@ void impPS2glLightiv(unsigned int light, unsigned int pname, int* params)
 
 void impPS2glTexCoord1s(short s)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 32767.0f; g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
 }
 
 void impPS2glTexCoord1i(int s)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
 }
 
 void impPS2glTexCoord1d(double s)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s; g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s;
+    g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
 }
 
 void impPS2glTexCoord1f(float s)
@@ -2341,37 +3861,44 @@ void impPS2glTexCoord1f(float s)
 
 void impPS2glTexCoord1sv(short* v)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)v[0] / 32767.0f; g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
 }
 
 void impPS2glTexCoord1iv(int* v)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
 }
 
 void impPS2glTexCoord1dv(double* v)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)v[0]; g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)v[0];
+    g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
 }
 
 void impPS2glTexCoord1fv(float* v)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = v[0]; g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = v[0];
+    g_PS2glContext.vacurTexCoords[0][1] = 0.0f;
 }
 
 void impPS2glTexCoord2s(short s, short t)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 32767.0f; g_PS2glContext.vacurTexCoords[0][1] = (float)t / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = (float)t / 32767.0f;
 }
 
 void impPS2glTexCoord2i(int s, int t)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][1] = (float)t / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = (float)t / 2147483648.0f;
 }
 
 void impPS2glTexCoord2d(double s, double t)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s; g_PS2glContext.vacurTexCoords[0][1] = (float)t;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s;
+    g_PS2glContext.vacurTexCoords[0][1] = (float)t;
 }
 
 void impPS2glTexCoord2f(float s, float t)
@@ -2383,39 +3910,56 @@ void impPS2glTexCoord2f(float s, float t)
 void impPS2glTexCoord2sv(short* v)
 {
     float s, t;
-    t = (float)v[1] / 32767.0f; s = (float)v[0] / 32767.0f; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t;
+    t = (float)v[1] / 32767.0f;
+    s = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
 }
 
 void impPS2glTexCoord2iv(int* v)
 {
     float s, t;
-    t = (float)v[1] / 2147483648.0f; s = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t;
+    t = (float)v[1] / 2147483648.0f;
+    s = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
 }
 
 void impPS2glTexCoord2dv(double* v)
 {
     float s, t;
-    t = (float)v[1]; s = (float)v[0]; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t;
+    t = (float)v[1];
+    s = (float)v[0];
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
 }
 
 void impPS2glTexCoord2fv(float* v)
 {
-    float t = v[1], s = v[0]; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t;
+    float t = v[1], s = v[0];
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
 }
 
 void impPS2glTexCoord3s(short s, short t, short r)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 32767.0f; g_PS2glContext.vacurTexCoords[0][1] = (float)t / 32767.0f; g_PS2glContext.vacurTexCoords[0][2] = (float)r / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = (float)t / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][2] = (float)r / 32767.0f;
 }
 
 void impPS2glTexCoord3i(int s, int t, int r)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][1] = (float)t / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][2] = (float)r / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = (float)t / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][2] = (float)r / 2147483648.0f;
 }
 
 void impPS2glTexCoord3d(double s, double t, double r)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s; g_PS2glContext.vacurTexCoords[0][1] = (float)t; g_PS2glContext.vacurTexCoords[0][2] = (float)r;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s;
+    g_PS2glContext.vacurTexCoords[0][1] = (float)t;
+    g_PS2glContext.vacurTexCoords[0][2] = (float)r;
 }
 
 void impPS2glTexCoord3f(float s, float t, float r)
@@ -2428,40 +3972,69 @@ void impPS2glTexCoord3f(float s, float t, float r)
 void impPS2glTexCoord3sv(short* v)
 {
     float s, t, r;
-    r = (float)v[2] / 32767.0f; t = (float)v[1] / 32767.0f; s = (float)v[0] / 32767.0f; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t; g_PS2glContext.vacurTexCoords[0][2] = r;
+    r = (float)v[2] / 32767.0f;
+    t = (float)v[1] / 32767.0f;
+    s = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
+    g_PS2glContext.vacurTexCoords[0][2] = r;
 }
 
 void impPS2glTexCoord3iv(int* v)
 {
     float s, t, r;
-    r = (float)v[2] / 2147483648.0f; t = (float)v[1] / 2147483648.0f; s = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t; g_PS2glContext.vacurTexCoords[0][2] = r;
+    r = (float)v[2] / 2147483648.0f;
+    t = (float)v[1] / 2147483648.0f;
+    s = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
+    g_PS2glContext.vacurTexCoords[0][2] = r;
 }
 
 void impPS2glTexCoord3dv(double* v)
 {
     float s, t, r;
-    r = (float)v[2]; t = (float)v[1]; s = (float)v[0]; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t; g_PS2glContext.vacurTexCoords[0][2] = r;
+    r = (float)v[2];
+    t = (float)v[1];
+    s = (float)v[0];
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
+    g_PS2glContext.vacurTexCoords[0][2] = r;
 }
 
 void impPS2glTexCoord3fv(float* v)
 {
     float s, t, r;
-    r = v[2]; t = v[1]; s = v[0]; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t; g_PS2glContext.vacurTexCoords[0][2] = r;
+    r = v[2];
+    t = v[1];
+    s = v[0];
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
+    g_PS2glContext.vacurTexCoords[0][2] = r;
 }
 
 void impPS2glTexCoord4s(short s, short t, short r, short q)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 32767.0f; g_PS2glContext.vacurTexCoords[0][1] = (float)t / 32767.0f; g_PS2glContext.vacurTexCoords[0][2] = (float)r / 32767.0f; g_PS2glContext.vacurTexCoords[0][3] = (float)q / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = (float)t / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][2] = (float)r / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][3] = (float)q / 32767.0f;
 }
 
 void impPS2glTexCoord4i(int s, int t, int r, int q)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][1] = (float)t / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][2] = (float)r / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][3] = (float)q / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][1] = (float)t / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][2] = (float)r / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][3] = (float)q / 2147483648.0f;
 }
 
 void impPS2glTexCoord4d(double s, double t, double r, double q)
 {
-    g_PS2glContext.vacurTexCoords[0][0] = (float)s; g_PS2glContext.vacurTexCoords[0][1] = (float)t; g_PS2glContext.vacurTexCoords[0][2] = (float)r; g_PS2glContext.vacurTexCoords[0][3] = (float)q;
+    g_PS2glContext.vacurTexCoords[0][0] = (float)s;
+    g_PS2glContext.vacurTexCoords[0][1] = (float)t;
+    g_PS2glContext.vacurTexCoords[0][2] = (float)r;
+    g_PS2glContext.vacurTexCoords[0][3] = (float)q;
 }
 
 void impPS2glTexCoord4f(float s, float t, float r, float q)
@@ -2475,19 +4048,40 @@ void impPS2glTexCoord4f(float s, float t, float r, float q)
 void impPS2glTexCoord4sv(short* v)
 {
     float s, t, r, q;
-    q = (float)v[3] / 32767.0f; r = (float)v[2] / 32767.0f; t = (float)v[1] / 32767.0f; s = (float)v[0] / 32767.0f; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t; g_PS2glContext.vacurTexCoords[0][2] = r; g_PS2glContext.vacurTexCoords[0][3] = q;
+    q = (float)v[3] / 32767.0f;
+    r = (float)v[2] / 32767.0f;
+    t = (float)v[1] / 32767.0f;
+    s = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
+    g_PS2glContext.vacurTexCoords[0][2] = r;
+    g_PS2glContext.vacurTexCoords[0][3] = q;
 }
 
 void impPS2glTexCoord4iv(int* v)
 {
     float s, t, r, q;
-    q = (float)v[3] / 2147483648.0f; r = (float)v[2] / 2147483648.0f; t = (float)v[1] / 2147483648.0f; s = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t; g_PS2glContext.vacurTexCoords[0][2] = r; g_PS2glContext.vacurTexCoords[0][3] = q;
+    q = (float)v[3] / 2147483648.0f;
+    r = (float)v[2] / 2147483648.0f;
+    t = (float)v[1] / 2147483648.0f;
+    s = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
+    g_PS2glContext.vacurTexCoords[0][2] = r;
+    g_PS2glContext.vacurTexCoords[0][3] = q;
 }
 
 void impPS2glTexCoord4dv(double* v)
 {
     float s, t, r, q;
-    q = (float)v[3]; r = (float)v[2]; t = (float)v[1]; s = (float)v[0]; g_PS2glContext.vacurTexCoords[0][0] = s; g_PS2glContext.vacurTexCoords[0][1] = t; g_PS2glContext.vacurTexCoords[0][2] = r; g_PS2glContext.vacurTexCoords[0][3] = q;
+    q = (float)v[3];
+    r = (float)v[2];
+    t = (float)v[1];
+    s = (float)v[0];
+    g_PS2glContext.vacurTexCoords[0][0] = s;
+    g_PS2glContext.vacurTexCoords[0][1] = t;
+    g_PS2glContext.vacurTexCoords[0][2] = r;
+    g_PS2glContext.vacurTexCoords[0][3] = q;
 }
 
 void impPS2glTexCoord4fv(float* v)
@@ -2497,17 +4091,20 @@ void impPS2glTexCoord4fv(float* v)
 
 void impPS2glMultiTexCoord1sARB(unsigned int texture, short s)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 32767.0f; g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
 }
 
 void impPS2glMultiTexCoord1iARB(unsigned int texture, int s)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
 }
 
 void impPS2glMultiTexCoord1dARB(unsigned int texture, double s)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s; g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s;
+    g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
 }
 
 void impPS2glMultiTexCoord1fARB(unsigned int texture, float s)
@@ -2518,37 +4115,44 @@ void impPS2glMultiTexCoord1fARB(unsigned int texture, float s)
 
 void impPS2glMultiTexCoord1svARB(unsigned int texture, short* v)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)v[0] / 32767.0f; g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
 }
 
 void impPS2glMultiTexCoord1ivARB(unsigned int texture, int* v)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
 }
 
 void impPS2glMultiTexCoord1dvARB(unsigned int texture, double* v)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)v[0]; g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)v[0];
+    g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
 }
 
 void impPS2glMultiTexCoord1fvARB(unsigned int texture, float* v)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = v[0]; g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = v[0];
+    g_PS2glContext.vacurTexCoords[texture][1] = 0.0f;
 }
 
 void impPS2glMultiTexCoord2sARB(unsigned int texture, short s, short t)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 32767.0f; g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 32767.0f;
 }
 
 void impPS2glMultiTexCoord2iARB(unsigned int texture, int s, int t)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 2147483648.0f;
 }
 
 void impPS2glMultiTexCoord2dARB(unsigned int texture, double s, double t)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s; g_PS2glContext.vacurTexCoords[texture][1] = (float)t;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s;
+    g_PS2glContext.vacurTexCoords[texture][1] = (float)t;
 }
 
 void impPS2glMultiTexCoord2fARB(unsigned int texture, float s, float t)
@@ -2560,39 +4164,56 @@ void impPS2glMultiTexCoord2fARB(unsigned int texture, float s, float t)
 void impPS2glMultiTexCoord2svARB(unsigned int texture, short* v)
 {
     float s, t;
-    t = (float)v[1] / 32767.0f; s = (float)v[0] / 32767.0f; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t;
+    t = (float)v[1] / 32767.0f;
+    s = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
 }
 
 void impPS2glMultiTexCoord2ivARB(unsigned int texture, int* v)
 {
     float s, t;
-    t = (float)v[1] / 2147483648.0f; s = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t;
+    t = (float)v[1] / 2147483648.0f;
+    s = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
 }
 
 void impPS2glMultiTexCoord2dvARB(unsigned int texture, double* v)
 {
     float s, t;
-    t = (float)v[1]; s = (float)v[0]; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t;
+    t = (float)v[1];
+    s = (float)v[0];
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
 }
 
 void impPS2glMultiTexCoord2fvARB(unsigned int texture, float* v)
 {
-    float t = v[1], s = v[0]; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t;
+    float t = v[1], s = v[0];
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
 }
 
 void impPS2glMultiTexCoord3sARB(unsigned int texture, short s, short t, short r)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 32767.0f; g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 32767.0f; g_PS2glContext.vacurTexCoords[texture][2] = (float)r / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][2] = (float)r / 32767.0f;
 }
 
 void impPS2glMultiTexCoord3iARB(unsigned int texture, int s, int t, int r)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][2] = (float)r / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][2] = (float)r / 2147483648.0f;
 }
 
 void impPS2glMultiTexCoord3dARB(unsigned int texture, double s, double t, double r)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s; g_PS2glContext.vacurTexCoords[texture][1] = (float)t; g_PS2glContext.vacurTexCoords[texture][2] = (float)r;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s;
+    g_PS2glContext.vacurTexCoords[texture][1] = (float)t;
+    g_PS2glContext.vacurTexCoords[texture][2] = (float)r;
 }
 
 void impPS2glMultiTexCoord3fARB(unsigned int texture, float s, float t, float r)
@@ -2605,40 +4226,69 @@ void impPS2glMultiTexCoord3fARB(unsigned int texture, float s, float t, float r)
 void impPS2glMultiTexCoord3svARB(unsigned int texture, short* v)
 {
     float s, t, r;
-    r = (float)v[2] / 32767.0f; t = (float)v[1] / 32767.0f; s = (float)v[0] / 32767.0f; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t; g_PS2glContext.vacurTexCoords[texture][2] = r;
+    r = (float)v[2] / 32767.0f;
+    t = (float)v[1] / 32767.0f;
+    s = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
+    g_PS2glContext.vacurTexCoords[texture][2] = r;
 }
 
 void impPS2glMultiTexCoord3ivARB(unsigned int texture, int* v)
 {
     float s, t, r;
-    r = (float)v[2] / 2147483648.0f; t = (float)v[1] / 2147483648.0f; s = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t; g_PS2glContext.vacurTexCoords[texture][2] = r;
+    r = (float)v[2] / 2147483648.0f;
+    t = (float)v[1] / 2147483648.0f;
+    s = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
+    g_PS2glContext.vacurTexCoords[texture][2] = r;
 }
 
 void impPS2glMultiTexCoord3dvARB(unsigned int texture, double* v)
 {
     float s, t, r;
-    r = (float)v[2]; t = (float)v[1]; s = (float)v[0]; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t; g_PS2glContext.vacurTexCoords[texture][2] = r;
+    r = (float)v[2];
+    t = (float)v[1];
+    s = (float)v[0];
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
+    g_PS2glContext.vacurTexCoords[texture][2] = r;
 }
 
 void impPS2glMultiTexCoord3fvARB(unsigned int texture, float* v)
 {
     float s, t, r;
-    r = v[2]; t = v[1]; s = v[0]; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t; g_PS2glContext.vacurTexCoords[texture][2] = r;
+    r = v[2];
+    t = v[1];
+    s = v[0];
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
+    g_PS2glContext.vacurTexCoords[texture][2] = r;
 }
 
 void impPS2glMultiTexCoord4sARB(unsigned int texture, short s, short t, short r, short q)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 32767.0f; g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 32767.0f; g_PS2glContext.vacurTexCoords[texture][2] = (float)r / 32767.0f; g_PS2glContext.vacurTexCoords[texture][3] = (float)q / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][2] = (float)r / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][3] = (float)q / 32767.0f;
 }
 
 void impPS2glMultiTexCoord4iARB(unsigned int texture, int s, int t, int r, int q)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][2] = (float)r / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][3] = (float)q / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][1] = (float)t / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][2] = (float)r / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][3] = (float)q / 2147483648.0f;
 }
 
 void impPS2glMultiTexCoord4dARB(unsigned int texture, double s, double t, double r, double q)
 {
-    g_PS2glContext.vacurTexCoords[texture][0] = (float)s; g_PS2glContext.vacurTexCoords[texture][1] = (float)t; g_PS2glContext.vacurTexCoords[texture][2] = (float)r; g_PS2glContext.vacurTexCoords[texture][3] = (float)q;
+    g_PS2glContext.vacurTexCoords[texture][0] = (float)s;
+    g_PS2glContext.vacurTexCoords[texture][1] = (float)t;
+    g_PS2glContext.vacurTexCoords[texture][2] = (float)r;
+    g_PS2glContext.vacurTexCoords[texture][3] = (float)q;
 }
 
 void impPS2glMultiTexCoord4fARB(unsigned int texture, float s, float t, float r, float q)
@@ -2652,19 +4302,40 @@ void impPS2glMultiTexCoord4fARB(unsigned int texture, float s, float t, float r,
 void impPS2glMultiTexCoord4svARB(unsigned int texture, short* v)
 {
     float s, t, r, q;
-    q = (float)v[3] / 32767.0f; r = (float)v[2] / 32767.0f; t = (float)v[1] / 32767.0f; s = (float)v[0] / 32767.0f; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t; g_PS2glContext.vacurTexCoords[texture][2] = r; g_PS2glContext.vacurTexCoords[texture][3] = q;
+    q = (float)v[3] / 32767.0f;
+    r = (float)v[2] / 32767.0f;
+    t = (float)v[1] / 32767.0f;
+    s = (float)v[0] / 32767.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
+    g_PS2glContext.vacurTexCoords[texture][2] = r;
+    g_PS2glContext.vacurTexCoords[texture][3] = q;
 }
 
 void impPS2glMultiTexCoord4ivARB(unsigned int texture, int* v)
 {
     float s, t, r, q;
-    q = (float)v[3] / 2147483648.0f; r = (float)v[2] / 2147483648.0f; t = (float)v[1] / 2147483648.0f; s = (float)v[0] / 2147483648.0f; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t; g_PS2glContext.vacurTexCoords[texture][2] = r; g_PS2glContext.vacurTexCoords[texture][3] = q;
+    q = (float)v[3] / 2147483648.0f;
+    r = (float)v[2] / 2147483648.0f;
+    t = (float)v[1] / 2147483648.0f;
+    s = (float)v[0] / 2147483648.0f;
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
+    g_PS2glContext.vacurTexCoords[texture][2] = r;
+    g_PS2glContext.vacurTexCoords[texture][3] = q;
 }
 
 void impPS2glMultiTexCoord4dvARB(unsigned int texture, double* v)
 {
     float s, t, r, q;
-    q = (float)v[3]; r = (float)v[2]; t = (float)v[1]; s = (float)v[0]; g_PS2glContext.vacurTexCoords[texture][0] = s; g_PS2glContext.vacurTexCoords[texture][1] = t; g_PS2glContext.vacurTexCoords[texture][2] = r; g_PS2glContext.vacurTexCoords[texture][3] = q;
+    q = (float)v[3];
+    r = (float)v[2];
+    t = (float)v[1];
+    s = (float)v[0];
+    g_PS2glContext.vacurTexCoords[texture][0] = s;
+    g_PS2glContext.vacurTexCoords[texture][1] = t;
+    g_PS2glContext.vacurTexCoords[texture][2] = r;
+    g_PS2glContext.vacurTexCoords[texture][3] = q;
 }
 
 void impPS2glMultiTexCoord4fvARB(unsigned int texture, float* v)
@@ -2704,24 +4375,50 @@ void PS2glAssembleQuads(void)
     int I;
     iQuadCount = g_PS2glContext.iBufCount >> 2;
     if (g_PS2glContext.pVBuf < g_PS2glContext.pVBuf1) {
-        pV = g_PS2glContext.pVBuf0; pN = g_PS2glContext.pNBuf0; pC = g_PS2glContext.pCBuf0;
-        pT = g_PS2glContext.pTBuf0; pC_b = g_PS2glContext.pCBuf0_b; pT_b = g_PS2glContext.pTBuf0_b;
+        pV = g_PS2glContext.pVBuf0;
+        pN = g_PS2glContext.pNBuf0;
+        pC = g_PS2glContext.pCBuf0;
+        pT = g_PS2glContext.pTBuf0;
+        pC_b = g_PS2glContext.pCBuf0_b;
+        pT_b = g_PS2glContext.pTBuf0_b;
     } else {
-        pV = g_PS2glContext.pVBuf1; pN = g_PS2glContext.pNBuf1; pC = g_PS2glContext.pCBuf1;
-        pT = g_PS2glContext.pTBuf1; pC_b = g_PS2glContext.pCBuf1_b; pT_b = g_PS2glContext.pTBuf1_b;
+        pV = g_PS2glContext.pVBuf1;
+        pN = g_PS2glContext.pNBuf1;
+        pC = g_PS2glContext.pCBuf1;
+        pT = g_PS2glContext.pTBuf1;
+        pC_b = g_PS2glContext.pCBuf1_b;
+        pT_b = g_PS2glContext.pTBuf1_b;
     }
-    pV1 = pV + iQuadCount * 6; pN1 = pN + iQuadCount * 6; pC1 = pC + iQuadCount * 6;
-    pT1 = pT + iQuadCount * 6; pC1_b = pC_b + iQuadCount * 6; pT1_b = pT_b + iQuadCount * 6;
-    pV += g_PS2glContext.iBufCount; pN += g_PS2glContext.iBufCount; pC += g_PS2glContext.iBufCount;
-    pT += g_PS2glContext.iBufCount; pC_b += g_PS2glContext.iBufCount; pT_b += g_PS2glContext.iBufCount;
+    pV1 = pV + iQuadCount * 6;
+    pN1 = pN + iQuadCount * 6;
+    pC1 = pC + iQuadCount * 6;
+    pT1 = pT + iQuadCount * 6;
+    pC1_b = pC_b + iQuadCount * 6;
+    pT1_b = pT_b + iQuadCount * 6;
+    pV += g_PS2glContext.iBufCount;
+    pN += g_PS2glContext.iBufCount;
+    pC += g_PS2glContext.iBufCount;
+    pT += g_PS2glContext.iBufCount;
+    pC_b += g_PS2glContext.iBufCount;
+    pT_b += g_PS2glContext.iBufCount;
 #define COPY6(d, s) *(quad*)&(d)[-1] = *(quad*)&(s)[-1]; *(quad*)&(d)[-2] = *(quad*)&(s)[-2]; *(quad*)&(d)[-4] = *(quad*)&(s)[-1]; *(quad*)&(d)[-3] = *(quad*)&(s)[-3]; *(quad*)&(d)[-5] = *(quad*)&(s)[-3]; *(quad*)&(d)[-6] = *(quad*)&(s)[-4];
     for (I = 0; I < iQuadCount; I++) {
         COPY6(pV1, pV)
         if (g_PS2glContext.nLightBits & 0x400) { COPY6(pN1, pN) } else { COPY6(pC1, pC) COPY6(pC1_b, pC_b) }
         COPY6(pT1, pT)
         COPY6(pT1_b, pT_b)
-        pV1 -= 6; pN1 -= 6; pC1 -= 6; pT1 -= 6; pC1_b -= 6; pT1_b -= 6;
-        pV -= 4; pN -= 4; pC -= 4; pT -= 4; pC_b -= 4; pT_b -= 4;
+        pV1 -= 6;
+        pN1 -= 6;
+        pC1 -= 6;
+        pT1 -= 6;
+        pC1_b -= 6;
+        pT1_b -= 6;
+        pV -= 4;
+        pN -= 4;
+        pC -= 4;
+        pT -= 4;
+        pC_b -= 4;
+        pT_b -= 4;
     }
 #undef COPY6
     g_PS2glContext.iBufCount = iQuadCount * 6;

@@ -716,7 +716,8 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector_* p_stVe
                     p_stPickInfo->hCollideObject = hSentObject;
                     *p_xNbPickInfo = 1;
                     MTH3D_M_vSubVector(p_stVectAB, &stPickedObject.aDEF_stDataOfElement[0].stHit, p_stVertexA);
-                } else if (stPickedObject.aDEF_stDataOfElement[0].xDistance < p_stPickInfo->stPickedObject.aDEF_stDataOfElement[0].xDistance) {
+                } else if (stPickedObject.aDEF_stDataOfElement[0].xDistance
+                        < p_stPickInfo->stPickedObject.aDEF_stDataOfElement[0].xDistance) {
                     p_stPickInfo->stPickedObject = stPickedObject;
                     p_stPickInfo->hSprObject = _hSprObj;
                     p_stPickInfo->hGeoObject = NULL;

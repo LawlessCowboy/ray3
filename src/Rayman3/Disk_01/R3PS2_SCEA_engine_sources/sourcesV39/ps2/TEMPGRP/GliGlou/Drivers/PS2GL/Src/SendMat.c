@@ -1257,7 +1257,8 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
             goto RecoverMode;
 
         HasVertexTransparency = GLI_g_HasVertexTransparency;
-        if (HasVertexTransparency || ((GLI_BIG_GLOBALS_xGlobalAlpha < 0.98f) && !(GLI_BIG_GLOBALS_lCurrentDrawMask & 8)))
+        if (HasVertexTransparency
+            || ((GLI_BIG_GLOBALS_xGlobalAlpha < 0.98f) && !(GLI_BIG_GLOBALS_lCurrentDrawMask & 8)))
         {
             bUseAlpha = 1;
         }
@@ -1483,7 +1484,8 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     PS2GL_g_DontUpdateTexture = 0;
                 }
 
-                if (hVisualMaterial->lIncrementIsEnable && !(hVisualMaterial && (hVisualMaterial->lMaterialAdditionnalType & 2)))
+                if (hVisualMaterial->lIncrementIsEnable
+                    && !(hVisualMaterial && (hVisualMaterial->lMaterialAdditionnalType & 2)))
                 {
                     if (hVisualMaterial->lIncrementIsEnable == 2)
                     {
@@ -2191,7 +2193,9 @@ void GLI_vAssignOptimizedFunctionToMaterial(GLI_tdstMaterial_* hVisualMaterial)
         }
     }
 
-    if ((hVisualMaterial->lNumberOfDisplayNode == 0) && (hVisualMaterial->ulNbTextureStages != 0) && (hVisualMaterial->lIncrementIsEnable == 0))
+    if ((hVisualMaterial->lNumberOfDisplayNode == 0)
+        && (hVisualMaterial->ulNbTextureStages != 0)
+        && (hVisualMaterial->lIncrementIsEnable == 0))
     {
         for (stage = 0; stage < hVisualMaterial->ulNbTextureStages; stage++)
         {
@@ -2284,7 +2288,8 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
         if (hVisualMaterial != NULL)
         {
             if (!GLI_b_CreatingActorSDL
-                && (GLI_g_HasVertexTransparency || ((GLI_BIG_GLOBALS_xGlobalAlpha < 0.98f) && !(GLI_BIG_GLOBALS_lCurrentDrawMask & 8))))
+                && (GLI_g_HasVertexTransparency
+                    || ((GLI_BIG_GLOBALS_xGlobalAlpha < 0.98f) && !(GLI_BIG_GLOBALS_lCurrentDrawMask & 8))))
                 bUseAlpha = 1;
             else
                 bUseAlpha = 0;
@@ -2508,7 +2513,8 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                         PS2GL_g_DontUpdateTexture = 0;
                     }
 
-                    if (hVisualMaterial->lIncrementIsEnable && !(hVisualMaterial && (hVisualMaterial->lMaterialAdditionnalType & 2)))
+                    if (hVisualMaterial->lIncrementIsEnable
+                        && !(hVisualMaterial && (hVisualMaterial->lMaterialAdditionnalType & 2)))
                     {
                         PS2glEnable(0xBA8);
                         PS2glMatrixMode(GL_TEXTURE);

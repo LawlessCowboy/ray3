@@ -13,6 +13,7 @@
 #include "r3/Flags.h"
 #include "r3/MTH3DVec.h"
 #include "r3/AIIds.h"
+#include "r3/HIEMacros.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -1064,7 +1065,6 @@ unsigned char IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsign
 unsigned char IPT_fn_bIsInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
 unsigned char IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
 unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdstSuperObject_* hAlways, HIE_tdstSuperObject_* hGenerator);
-#define M_GetEngineObject(h) ((h)->ulTypeOfLinkedObject != 2 ? (tdstEngineObject_*)0 : (h)->hLinkedObject.p_stCharacter)
 int INO_fn_wIsJoyConnected(int JoyNb);
 CINE_tdstCine_* CINE_fn_pFindCine(char* szName);
 unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine_* hCine);
@@ -1595,7 +1595,8 @@ tdstNodeInterpret_* fn_p_stReportThisPerso(HIE_tdstSuperObject_* p_SuperObjPerso
         *p_lValue = 0;
         return p_stTree;
     }
-    if ((p_stDynamReport->m_ulCurrSurfaceState & 0x10000) == 0x10000 && p_stDynamReport->m_stCharacter.mp_stSupObj != NULL) {
+    if ((p_stDynamReport->m_ulCurrSurfaceState & 0x10000) == 0x10000
+        && p_stDynamReport->m_stCharacter.mp_stSupObj != NULL) {
         hSupObj = MEC_fn_hGetFatherActor(p_stDynamReport->m_stCharacter.mp_stSupObj);
         *p_lValue = hSupObj == hPersoSupObj;
         return p_stTree;
@@ -1832,7 +1833,8 @@ tdstNodeInterpret_* fn_p_stMiscCondition(HIE_tdstSuperObject_* p_SuperObjPerso, 
         if (uwNbFrame != 0xFFFF) {
             stParam.uDummy.uParam.lValue = uwNbFrame;
             stParam.eType = E_vt_Integer;
-            if (fn_ucSetDsgVar(ucVarId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam) == 0)
+            if (fn_ucSetDsgVar(ucVarId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind,
+                    &stParam) == 0)
                 *p_lValue = 0;
             else
                 *p_lValue = 1;
@@ -1993,7 +1995,8 @@ tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(HIE_tdstSuperObject_* p_SuperObjPers
             MAT_M_vGetTranslation(&stGlobalMatrix, &stPosition);
             MTH3D_M_vCopyVector(&stParam.uDummy.uParam.vValue, &stPosition);
             stParam.eType = E_vt_Vector;
-            if (fn_ucSetDsgVar(ucEventIndex, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam) == 0)
+            if (fn_ucSetDsgVar(ucEventIndex, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind,
+                    &stParam) == 0)
                 *_p_lValue = 0;
         }
         if ((*_p_lValue != 0) && (eCondId == eCond_UserEvent_IsSet3)) {
@@ -2001,7 +2004,8 @@ tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(HIE_tdstSuperObject_* p_SuperObjPers
             MAT_fn_vApplyOnVector(&stSighting, &stGlobalMatrix, &stSighting);
             MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.vValue, &stSighting);
             stParam.eType = E_vt_Vector;
-            if (fn_ucSetDsgVar(ucVarId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam) == 0)
+            if (fn_ucSetDsgVar(ucVarId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind,
+                    &stParam) == 0)
                 *_p_lValue = 0;
         }
     } else {

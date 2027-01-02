@@ -31,7 +31,8 @@ extern "C" void fn_vCloseStream(unsigned int u32FileHandle)
 
 unsigned int fn_uiReadStream(unsigned int u32FileHandle, unsigned int u32FilePos, char* pcBuffer, unsigned int u32Size, unsigned int u32Priority)
 {
-    return fs_uiRead__Q24usnd11CPS2FileMgrFUiUiUiUiUiPFPv_vPv(u32FileHandle, u32FilePos, (unsigned int)pcBuffer, u32Size, u32Priority, 0, 0);
+    return fs_uiRead__Q24usnd11CPS2FileMgrFUiUiUiUiUiPFPv_vPv(u32FileHandle, u32FilePos, (unsigned int)pcBuffer,
+            u32Size, u32Priority, 0, 0);
 }
 
 extern "C" unsigned char fn_bSyncStream(unsigned int u32RequestHandle)

@@ -986,7 +986,8 @@ void CMusicMarkerNotifTarget::fv_vVarChanged(CVar& roVar)
         for (i = 0; i < SND_g_iNbMusicMarkerSlots - 1; i++)
         {
             const char* pcMarker = szMarker.m_pcData;
-            if (!strncasecmp(SND_g_a_tdstMusicMarkerSlots[i].szName, pcMarker, strlen(SND_g_a_tdstMusicMarkerSlots[i].szName)))
+            if (!strncasecmp(SND_g_a_tdstMusicMarkerSlots[i].szName, pcMarker,
+                    strlen(SND_g_a_tdstMusicMarkerSlots[i].szName)))
             {
                 memset((void*)SND_g_a_tdstMusicMarkerSlots[i].szBuffer, 0, SND_g_a_tdstMusicMarkerSlots[i].iBufferSize);
                 strncpy((char*)SND_g_a_tdstMusicMarkerSlots[i].szBuffer, szMarker.m_pcData, SND_g_a_tdstMusicMarkerSlots[i].iBufferSize - 1);

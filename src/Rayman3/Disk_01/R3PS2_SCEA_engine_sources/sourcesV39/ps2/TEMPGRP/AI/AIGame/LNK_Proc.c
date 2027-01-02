@@ -1028,7 +1028,9 @@ void fn_CheckNewCutPoint(LinkActorType_* p_link, unsigned short k)
 
     LNK_vRayCastCutPoint(p_link, p_stPoint, &p_Direction, 2);
 
-    if (!LNK_M_bIsNullVect(&g_stCollideResultPoint) && g_hSuperObjectHit != (int)p_link->p_RefFish && g_hSuperObjectHit != (int)p_link->p_RefFisher)
+    if (!LNK_M_bIsNullVect(&g_stCollideResultPoint)
+        && g_hSuperObjectHit != (int)p_link->p_RefFish
+        && g_hSuperObjectHit != (int)p_link->p_RefFisher)
     {
         if (p_link->bStraightLink)
         {
@@ -1279,7 +1281,9 @@ void fn_MoveCutPoint(LinkActorType_* p_link, unsigned short k)
         {
             MTH3D_M_vSubVector(&p_tempVector, &p_NewPointB, p_stPointB);
             LNK_vMoveCutPointRayCast(p_link, p_stPointB, &p_tempVector, 0);
-            if (g_stCollideResultPoint.xX == 0.0f && g_stCollideResultPoint.xY == 0.0f && g_stCollideResultPoint.xZ == 0.0f)
+            if (g_stCollideResultPoint.xX == 0.0f
+                && g_stCollideResultPoint.xY == 0.0f
+                && g_stCollideResultPoint.xZ == 0.0f)
             {
                 LNK_vMoveCutPointCopy(p_stPointB, &p_NewPointB);
             }
@@ -1816,7 +1820,8 @@ inline void LNK_vDisplaySegment(LinkActorType_* p_link, unsigned char a, unsigne
 {
     float xParam;
 
-    if (agoType == 21) xParam = floorf(0.1f + LNK_xVectorGap(&p_link->a_Cutpoint[b].Position, &p_link->a_Cutpoint[a].Position) / 1.5f);
+    if (agoType == 21)
+        xParam = floorf(0.1f + LNK_xVectorGap(&p_link->a_Cutpoint[b].Position, &p_link->a_Cutpoint[a].Position) / 1.5f);
     else xParam = agoXParam;
     if (p_link->bIsGhost || !p_link->p_GhostLinkSPO)
         AGO_vAddParticle(agoType, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position,

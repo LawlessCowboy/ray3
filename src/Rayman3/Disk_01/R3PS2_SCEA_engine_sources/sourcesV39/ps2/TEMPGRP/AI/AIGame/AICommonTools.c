@@ -11,6 +11,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/WPArc.h"
+#include "r3/DNMFlags.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -242,7 +243,7 @@ void fn_GetPersoBanking(MTH3D_tdstVector_* p_stDest, HIE_tdstSuperObject_* hSupe
     if (h_Dynam)
     {
         p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
-        if (p_stDynamic && ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 8) ? 1 : 0))
+        if (p_stDynamic && DNM_M_bDynamicsIsTilt(p_stDynamic))
         {
             p_stDest->xX = 0.0f;
             p_stDest->xY = 0.0f;

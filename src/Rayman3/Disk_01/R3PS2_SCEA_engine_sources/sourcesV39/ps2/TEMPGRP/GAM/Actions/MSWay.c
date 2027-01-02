@@ -1032,7 +1032,8 @@ unsigned int MSWay_fn_ulGetCapsForNextWayPointOfPath(tdstMSWay_* hWay, int iInde
             hWayPoint2 = MSWay_fn_hGetWayPointOfPath(hWay, iIndex + 1);
             if (hWayPoint2 != NULL)
             {
-                return (WPG_fn_lGetLinkCapabilities(hWay->m_hPath, hWayPoint1, hWayPoint2, &ulNewCaps) == -1) ? 0 : ulNewCaps;
+                return (WPG_fn_lGetLinkCapabilities(hWay->m_hPath, hWayPoint1, hWayPoint2,
+                        &ulNewCaps) == -1) ? 0 : ulNewCaps;
             }
         }
     }

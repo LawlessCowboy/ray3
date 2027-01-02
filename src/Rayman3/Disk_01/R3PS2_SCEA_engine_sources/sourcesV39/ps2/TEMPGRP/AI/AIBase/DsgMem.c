@@ -15,6 +15,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -196,7 +197,7 @@ unsigned char fn_ucGetDsgVarPerso(void* pMyVarAddr, unsigned char unused, tdstGe
 {
     HIE_tdstSuperObject_* param0;
     param0 = *(HIE_tdstSuperObject_**)pMyVarAddr;
-    p_stGetSetParam->uDummy.uParam.p_stEngObjValue = param0 == 0 ? 0 : (param0->ulTypeOfLinkedObject != 2 ? 0 : param0->hLinkedObject.p_stCharacter);
+    p_stGetSetParam->uDummy.uParam.p_stEngObjValue = param0 == 0 ? 0 : M_GetEngineObject(param0);
     p_stGetSetParam->eType = E_vt_Perso;
     if (!param0)
         return 0;
@@ -638,6 +639,6 @@ unsigned char fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex, AI_tdstM
 {
     unsigned char (*p_fn_ucSetDsgVar)(void*, unsigned char, tdstGetSetParam_*);
     p_fn_ucSetDsgVar = fn_p_fn_pGetDsgVarSetFunctionPtr(DSG_VAR_INFO_FIELD(p_stPerso, ucId, eDsgVarTypeId, tdeDsgVarTypeId_));
-    return p_fn_ucSetDsgVar((void*)(p_stPerso->p_stDsgMem->p_cDsgMemBuffer + DSG_VAR_INFO_FIELD(p_stPerso, ucId, ulOffsetInDsgMem, unsigned int)),
-        ucIndex, p_stGetSetParam);
+    return p_fn_ucSetDsgVar((void*)(p_stPerso->p_stDsgMem->p_cDsgMemBuffer + DSG_VAR_INFO_FIELD(p_stPerso, ucId,
+            ulOffsetInDsgMem, unsigned int)), ucIndex, p_stGetSetParam);
 }

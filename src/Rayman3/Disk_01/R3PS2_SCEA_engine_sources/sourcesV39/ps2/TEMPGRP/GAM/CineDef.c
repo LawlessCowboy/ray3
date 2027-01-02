@@ -256,11 +256,13 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
                     {
                         g_stEngineStructure.stCineManager->gp_stSPOHandleCamera = NULL;
                     }
-                    if ((h_Current3dData->h_CurrentCineActor->bPreviousIAState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipIA != 0))
+                    if ((h_Current3dData->h_CurrentCineActor->bPreviousIAState == 0)
+                        && (h_Current3dData->h_CurrentCineActor->bSkipIA != 0))
                     {
                         param0->ulCustomBits &= ~0x10000;
                     }
-                    if ((h_Current3dData->h_CurrentCineActor->bPreviousMecaState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipMeca != 0))
+                    if ((h_Current3dData->h_CurrentCineActor->bPreviousMecaState == 0)
+                        && (h_Current3dData->h_CurrentCineActor->bSkipMeca != 0))
                     {
                         param0->ulCustomBits &= ~0x8000;
                     }
@@ -282,7 +284,8 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
                         }
                     }
                     PLA_fn_bSetNewState(hCharacter, h_Current3dData->h_CurrentCineActor->p_stStateAfterCine, 1, 0, 0, 0, 0.0f, 0);
-                    if ((h_Current3dData->h_CurrentCineActor->bChangeComportEnd != 0) && (h_Current3dData->h_CurrentCineActor->p_stIntelEnd != NULL))
+                    if ((h_Current3dData->h_CurrentCineActor->bChangeComportEnd != 0)
+                        && (h_Current3dData->h_CurrentCineActor->p_stIntelEnd != NULL))
                     {
                         CINE_fn_vChangeComport(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stIntelligence,
                             h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
@@ -565,11 +568,13 @@ void fn_vStopEngineCinematics(CINE_tdstCine_* hCine)
                 else
                 {
                     PLA_fn_bSetNewState(p_stSuperObjCine, hElement->p_stStateAfterCine, 1, 0, 0, 0, 0.0f, 0);
-                    if ((h_Current3dData->h_CurrentCineActor->bPreviousIAState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipIA != 0))
+                    if ((h_Current3dData->h_CurrentCineActor->bPreviousIAState == 0)
+                        && (h_Current3dData->h_CurrentCineActor->bSkipIA != 0))
                     {
                         hStdGame->ulCustomBits &= 0xFFFEFFFF;
                     }
-                    if ((h_Current3dData->h_CurrentCineActor->bPreviousMecaState == 0) && (h_Current3dData->h_CurrentCineActor->bSkipMeca != 0))
+                    if ((h_Current3dData->h_CurrentCineActor->bPreviousMecaState == 0)
+                        && (h_Current3dData->h_CurrentCineActor->bSkipMeca != 0))
                     {
                         hStdGame->ulCustomBits &= 0xFFFF7FFF;
                     }

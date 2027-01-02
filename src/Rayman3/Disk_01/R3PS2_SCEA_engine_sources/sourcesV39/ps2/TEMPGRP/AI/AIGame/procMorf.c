@@ -102,7 +102,8 @@ tdstNodeInterpret_* fn_p_stPrepareMorph(HIE_tdstSuperObject_* p_SuperObjPerso, t
     xEnd = 1.0f;
 
     if (MOR_fn_xPrepareMorph(p_SuperObjPerso, stValue[0].uDummy.uParam.wValue, &xEndIndexInObjectTable, 1,
-        stValue[2].uDummy.uParam.lValue, &xStart, &xEnd, stValue[3].uDummy.uParam.cValue, stValue[4].uDummy.uParam.wValue) == -1)
+            stValue[2].uDummy.uParam.lValue, &xStart, &xEnd, stValue[3].uDummy.uParam.cValue,
+            stValue[4].uDummy.uParam.wValue) == -1)
     {
         Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires two objects with the same number of points");
         Erm_fn_ClearLastError(0);
@@ -288,7 +289,8 @@ tdstNodeInterpret_* fn_p_stMorphing(HIE_tdstSuperObject_* p_SuperObjPerso, tdstN
         MOR_fn_xStopMorph(p_SuperObjPerso, xChannelIndex);
     }
 
-    if (MOR_fn_xMorphing(p_SuperObjPerso, xStartIndexInObjectTable - 1, &xEndIndexInObjectTable, 1, &xRatio, xChannelIndex, 2) == -1)
+    if (MOR_fn_xMorphing(p_SuperObjPerso, xStartIndexInObjectTable - 1, &xEndIndexInObjectTable, 1, &xRatio,
+            xChannelIndex, 2) == -1)
     {
         Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires two objects with the same number of points");
         Erm_fn_ClearLastError(0);
@@ -375,7 +377,8 @@ tdstNodeInterpret_* fn_p_stMorphingMT(HIE_tdstSuperObject_* p_SuperObjPerso, tds
         }
     }
 
-    if (MOR_fn_xMorphing(p_SuperObjPerso, xStartIndexInObjectTable, axEndIndexInObjectTable, iMaxArraySize, axRatio, xChannelIndex, 2) == -1)
+    if (MOR_fn_xMorphing(p_SuperObjPerso, xStartIndexInObjectTable, axEndIndexInObjectTable, iMaxArraySize, axRatio,
+            xChannelIndex, 2) == -1)
     {
         Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires objects with the same number of points");
         Erm_fn_ClearLastError(0);

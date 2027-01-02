@@ -1939,7 +1939,8 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
     GLI_g_p_stCurrentCam = *(int*)pViewport->p_vSpecificToXD;
     GLI_vTransformToGLMatrix((float*)M, (MTH4D_tdstMatrix_*)(GLI_g_p_stCurrentCam + 0x20));
     VAC_Acquire((void*)GLI_g_hVAContainer, &M, NULL);
-    if ((NbParticles = ((NumberOfParticles * 3 < VAC_g_NbSpritesLefts) ? NumberOfParticles * 3 : VAC_g_NbSpritesLefts) / 3) == 0)
+    if ((NbParticles = ((NumberOfParticles * 3 < VAC_g_NbSpritesLefts) ? NumberOfParticles * 3 : VAC_g_NbSpritesLefts)
+            / 3) == 0)
     {
         {
             float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha;

@@ -274,7 +274,9 @@ void fn_vAnimeBeginPage(void)
     if (g_YButtonText > 80.0f)
         g_YButtonText -= 4.0f;
 
-    if (g_YTitle >= 12.0f && ((g_XText >= g_XTextLeft && g_GotoRight != 0) || (g_XText <= g_XTextLeft && g_GotoRight == 0)) && g_YButtonText <= 80.0f)
+    if (g_YTitle >= 12.0f
+        && ((g_XText >= g_XTextLeft && g_GotoRight != 0) || (g_XText <= g_XTextLeft && g_GotoRight == 0))
+        && g_YButtonText <= 80.0f)
     {
         g_XText = g_XTextLeft;
         if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
@@ -628,7 +630,8 @@ void fn_vChangeCurrentSelectedChar(void)
     if (N == strlen(szTmp) - 1)
     {
         if (g_CurrentSelectedCharNumber > 0
-            && (g_CurrentSelectedCharNumber != g_NbCharForSaveName - 1 || g_CurrentNameForSavePage[g_CurrentSelectedCharNumber] == 0))
+            && (g_CurrentSelectedCharNumber != g_NbCharForSaveName - 1
+                || g_CurrentNameForSavePage[g_CurrentSelectedCharNumber] == 0))
         {
             g_CurrentSelectedCharNumber--;
         }
@@ -1578,7 +1581,9 @@ void fn_vPlaySoundInGameMenu2D(unsigned int uiGameMenuSoundID);
 
 static inline void fn_vUpdateSelectedTextSize(void)
 {
-    if (g_IsUpdateSelectedTextSize && g_CurrentActionMenu2D != eActionAreYouSure && g_CurrentActionMenu2D != eActionHelp)
+    if (g_IsUpdateSelectedTextSize
+        && g_CurrentActionMenu2D != eActionAreYouSure
+        && g_CurrentActionMenu2D != eActionHelp)
     {
         if (g_IsIncreaseSelectedTextSize)
         {

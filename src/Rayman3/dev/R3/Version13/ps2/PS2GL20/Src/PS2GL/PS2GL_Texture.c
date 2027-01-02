@@ -1314,8 +1314,12 @@ inline tag_GLtexture* PS2glGetTargetTexture(unsigned int target)
 
     switch (target)
     {
-    case 0xDE0: ppTex = &g_PS2glContext.aTexName[g_PS2glContext.anCurTexName1D[g_PS2glContext.iCurTextureSet]].pTex1D; break;
-    case 0xDE1: ppTex = &g_PS2glContext.aTexName[g_PS2glContext.anCurTexName2D[g_PS2glContext.iCurTextureSet]].pTex2D; break;
+    case 0xDE0:
+        ppTex = &g_PS2glContext.aTexName[g_PS2glContext.anCurTexName1D[g_PS2glContext.iCurTextureSet]].pTex1D;
+        break;
+    case 0xDE1:
+        ppTex = &g_PS2glContext.aTexName[g_PS2glContext.anCurTexName2D[g_PS2glContext.iCurTextureSet]].pTex2D;
+        break;
     case 0x8513: ppTex = &g_PS2glContext.aTexName[g_PS2glContext.anCurTexName2D[0]].pTexCube; break;
     default: return 0;
     }
@@ -1455,7 +1459,11 @@ inline void PS2glTexSubImage(unsigned int target, int level, int xoffset, int yo
     pTexImage = PS2glGetTargetTexImage(target, level);
     if (!pTexImage)
         return;
-    if (xoffset < 0 || yoffset < 0 || width <= 0 || xoffset + width > pTexImage->width || yoffset + height > pTexImage->height)
+    if (xoffset < 0
+        || yoffset < 0
+        || width <= 0
+        || xoffset + width > pTexImage->width
+        || yoffset + height > pTexImage->height)
         return;
     if (pTexImage->target == 0x8513)
         yoffset += (target - 0x8515) * height;
@@ -2128,7 +2136,11 @@ void impPS2glTexSubImage2D(unsigned int target, int level, int xoffset, int yoff
     pTexImage = PS2glGetTargetTexImage(target, level);
     if (!pTexImage)
         return;
-    if (xoffset < 0 || yoffset < 0 || width <= 0 || xoffset + width > pTexImage->width || yoffset + height > pTexImage->height)
+    if (xoffset < 0
+        || yoffset < 0
+        || width <= 0
+        || xoffset + width > pTexImage->width
+        || yoffset + height > pTexImage->height)
         return;
     if (pTexImage->target == 0x8513)
         yoffset += (target - 0x8515) * height;
@@ -2240,7 +2252,24 @@ void impPS2glTexGenf(unsigned int coord, unsigned int pname, float param)
 void impPS2glTexGend(unsigned int coord, unsigned int pname, double param)
 {
     tag_GLtexture_set* pCurTexture = g_PS2glContext.pCurTexture;
-    if (pname == 0x2500) { switch (coord) { case 0x2000: pCurTexture->nTexGenModeS = (int)param; break; case 0x2001: pCurTexture->nTexGenModeT = (int)param; break; case 0x2002: pCurTexture->nTexGenModeR = (int)param; break; case 0x2003: pCurTexture->nTexGenModeQ = (int)param; break; } }
+    if (pname == 0x2500)
+    {
+        switch (coord)
+        {
+            case 0x2000:
+                pCurTexture->nTexGenModeS = (int)param;
+                break;
+            case 0x2001:
+                pCurTexture->nTexGenModeT = (int)param;
+                break;
+            case 0x2002:
+                pCurTexture->nTexGenModeR = (int)param;
+                break;
+            case 0x2003:
+                pCurTexture->nTexGenModeQ = (int)param;
+                break;
+        }
+    }
 }
 
 void impPS2glTexGendv(unsigned int coord, unsigned int pname, double* params)
@@ -2258,7 +2287,8 @@ void impPS2glTexGenfv(unsigned int coord, unsigned int pname, float* params)
     switch (pname)
     {
     case 0x2500:
-        iValue = (int)*params; PS2GL_TEXGEN_MODE_SWITCH(pCurTexture, coord, pname, iValue) break;
+        iValue = (int)*params;
+        PS2GL_TEXGEN_MODE_SWITCH(pCurTexture, coord, pname, iValue) break;
     case 0x2501:
     case 0x2502:
         switch (coord)
@@ -2296,8 +2326,12 @@ void PS2glUpdateTexParameter(unsigned int target)
 
     switch (target)
     {
-    case 0xDE0: pTexture = g_PS2glContext.aTexName[g_PS2glContext.anCurTexName1D[g_PS2glContext.iCurTextureSet]].pTex1D; break;
-    case 0xDE1: pTexture = g_PS2glContext.aTexName[g_PS2glContext.anCurTexName2D[g_PS2glContext.iCurTextureSet]].pTex2D; break;
+    case 0xDE0:
+        pTexture = g_PS2glContext.aTexName[g_PS2glContext.anCurTexName1D[g_PS2glContext.iCurTextureSet]].pTex1D;
+        break;
+    case 0xDE1:
+        pTexture = g_PS2glContext.aTexName[g_PS2glContext.anCurTexName2D[g_PS2glContext.iCurTextureSet]].pTex2D;
+        break;
     case 0x8513:
     case 0x8515:
     case 0x8516:
@@ -2707,7 +2741,8 @@ void PS2glComplanationCubeMap(unsigned char* pixels, tag_GLtexture_image* pTexIm
     int iSubWidth;
 
     /* The doubled assignment colours iSubWidth into s3 as retail does. */
-    iSubWidth = (iSubWidth = pTexImage->width); iSubHeight = pTexImage->height;
+    iSubWidth = (iSubWidth = pTexImage->width);
+    iSubHeight = pTexImage->height;
     pSrcSubImage = (char*)pTexImage->pixels;
     i = PS2glCubeBpp(pTexImage->format);
 
@@ -2963,13 +2998,19 @@ void PS2glTexUpdateImage(tag_GLtexture_image* pTexImage, unsigned int level, uns
     if (level >= 8)
         return;
 
-    tw = pTexImage->width; th = pTexImage->height;
-    uw.f = tw; uh.f = th; etw = (uw.i >> 23) - 127; eth = (uh.i >> 23) - 127;
+    tw = pTexImage->width;
+    th = pTexImage->height;
+    uw.f = tw;
+    uh.f = th;
+    etw = (uw.i >> 23) - 127;
+    eth = (uh.i >> 23) - 127;
 
     if (pTexImage->target == 0x8513)
     {
-        tw *= 4; th *= 3;
-        etw += 2; eth += 2;
+        tw *= 4;
+        th *= 3;
+        etw += 2;
+        eth += 2;
     }
 
     switch (pTexImage->format)
@@ -3156,7 +3197,12 @@ void PS2glUpdateScreenTexture(void)
     int ScreenBuffer;
     unsigned long ulBase;
     unsigned long ulPSM;
-    volatile union { anon_42 f; unsigned long l; } dispfb;
+    volatile union
+    {
+        anon_42 f;
+        unsigned long l;
+    }
+    dispfb;
 
     ScreenBuffer = g_PS2glContext.anCurTexName2D[g_PS2glContext.iCurTextureSet];
 
@@ -3235,8 +3281,12 @@ void PS2glUpdateTexture(unsigned int target)
     }
     switch (target)
     {
-    case 0xDE0: pTexture = g_PS2glContext.aTexName[g_PS2glContext.anCurTexName1D[g_PS2glContext.iCurTextureSet]].pTex1D; break;
-    case 0xDE1: pTexture = g_PS2glContext.aTexName[g_PS2glContext.anCurTexName2D[g_PS2glContext.iCurTextureSet]].pTex2D; break;
+    case 0xDE0:
+        pTexture = g_PS2glContext.aTexName[g_PS2glContext.anCurTexName1D[g_PS2glContext.iCurTextureSet]].pTex1D;
+        break;
+    case 0xDE1:
+        pTexture = g_PS2glContext.aTexName[g_PS2glContext.anCurTexName2D[g_PS2glContext.iCurTextureSet]].pTex2D;
+        break;
     case 0x8513:
     case 0x8515:
     case 0x8516:
@@ -3525,11 +3575,14 @@ void PS2glTexCopyImage(tag_GLtexture_image* pTexImage, unsigned char* pixels, in
         {
             if (tw > 1)
             {
-                wImg >>= 1; tw >>= 1; iLineSkip >>= 1;
+                wImg >>= 1;
+                tw >>= 1;
+                iLineSkip >>= 1;
             }
             else
             {
-                hImg >>= 1; th >>= 1;
+                hImg >>= 1;
+                th >>= 1;
             }
             border = 0;
         }
@@ -3573,7 +3626,8 @@ void PS2glTexCopyImage(tag_GLtexture_image* pTexImage, unsigned char* pixels, in
             || (format == 0x1908 && pTexImage->format == 0x8058))
         && (((pTexImage->format == 0x80E5 || pTexImage->format == 0x80E4) && !bShiftOffset) || !bScaleOrBias))
     {
-        PS2glTexCopyLines(pixels += border * (iLineSkip + iUnitSize), (unsigned char*)pTexImage->pixels, yOffset * iStoreSkip + xOffset * iUnitSize, iStoreSkip, iLineSkip, iUnitSize, wImg, hImg);
+        PS2glTexCopyLines(pixels += border * (iLineSkip + iUnitSize), (unsigned char*)pTexImage->pixels,
+            yOffset * iStoreSkip + xOffset * iUnitSize, iStoreSkip, iLineSkip, iUnitSize, wImg, hImg);
     }
     else
     {
@@ -3593,7 +3647,10 @@ void PS2glTexCopyImage(tag_GLtexture_image* pTexImage, unsigned char* pixels, in
                 short s;
 
                 pPixel = pLine + border * iUnitSize;
-                r = 0; g = 0; b = 0; a = 0xFF;
+                r = 0;
+                g = 0;
+                b = 0;
+                a = 0xFF;
 
                 for (I = 0; I < wImg; I++)
                 {
@@ -3621,43 +3678,50 @@ void PS2glTexCopyImage(tag_GLtexture_image* pTexImage, unsigned char* pixels, in
                         r = (u << 6) & 0xC0;
                         break;
                     case 0x804F:
-                        u = *(unsigned short*)pPixel; pPixel += 2;
+                        u = *(unsigned short*)pPixel;
+                        pPixel += 2;
                         r = (u << 4) & 0xF0;
                         g = u & 0xF0;
                         b = (u >> 4) & 0xF0;
                         a = 0xFF;
                         break;
                     case 0x8050:
-                        u = *(unsigned short*)pPixel; pPixel += 2;
+                        u = *(unsigned short*)pPixel;
+                        pPixel += 2;
                         r = (u << 3) & 0xF8;
                         g = (u >> 2) & 0xF8;
                         b = (u >> 7) & 0xF8;
                         a = 0xFF;
                         break;
                     case 0x8056:
-                        u = *(unsigned short*)pPixel; pPixel += 2;
+                        u = *(unsigned short*)pPixel;
+                        pPixel += 2;
                         r = (u << 4) & 0xF0;
                         g = u & 0xF0;
                         b = (u >> 4) & 0xF0;
                         a = ((u >> 12) & 0xF) * 0x11;
                         break;
                     case 0x8057:
-                        u = *(unsigned short*)pPixel; pPixel += 2;
+                        u = *(unsigned short*)pPixel;
+                        pPixel += 2;
                         r = (u << 3) & 0xF8;
                         g = (u >> 2) & 0xF8;
                         b = (u >> 7) & 0xF8;
                         a = -((u >> 15) & 1);
                         break;
                     case 0x1903:
-                        g = b = 0; a = 0xFF;
+                        g = b = 0;
+                        a = 0xFF;
                         r = *pPixel++;
                         break;
                     case 0x1904:
-                        r = b = 0; a = 0xFF;
+                        r = b = 0;
+                        a = 0xFF;
                         g = *pPixel++;
                         break;
                     case 0x1905:
-                        r = g = 0; a = 0xFF;
+                        r = g = 0;
+                        a = 0xFF;
                         b = *pPixel++;
                         break;
                     case 0x1906:
@@ -4335,7 +4399,8 @@ int PS2glAllocTexMem(int iTexSize, unsigned int nTexID)
         for (iTexIndexReplace = iRandomIndex; iTexIndexReplace >= 0; iTexIndexReplace--)
         {
             iBlock = g_PS2glContext.aTexLevelIndex[iTexIndexReplace + TEX_LEVEL_BASE[iLevel]].nStart;
-            if (nTexID_TEXTURE0_2D != g_PS2glContext.aBlockMap[iBlock].nTexID && g_PS2glContext.aBlockMap[iBlock].nLength >= iTexSize)
+            if (nTexID_TEXTURE0_2D != g_PS2glContext.aBlockMap[iBlock].nTexID
+                && g_PS2glContext.aBlockMap[iBlock].nLength >= iTexSize)
             {
                 pBlock = PS2glFreeTexBlock(iBlock, -1);
                 goto found;
@@ -4344,7 +4409,8 @@ int PS2glAllocTexMem(int iTexSize, unsigned int nTexID)
         for (iTexIndexReplace = iRandomIndex + 1; iTexIndexReplace < g_PS2glContext.aTexLevelCount[iLevel]; iTexIndexReplace++)
         {
             iBlock = g_PS2glContext.aTexLevelIndex[iTexIndexReplace + TEX_LEVEL_BASE[iLevel]].nStart;
-            if (nTexID_TEXTURE0_2D != g_PS2glContext.aBlockMap[iBlock].nTexID && g_PS2glContext.aBlockMap[iBlock].nLength >= iTexSize)
+            if (nTexID_TEXTURE0_2D != g_PS2glContext.aBlockMap[iBlock].nTexID
+                && g_PS2glContext.aBlockMap[iBlock].nLength >= iTexSize)
             {
                 pBlock = PS2glFreeTexBlock(iBlock, -1);
                 goto found;

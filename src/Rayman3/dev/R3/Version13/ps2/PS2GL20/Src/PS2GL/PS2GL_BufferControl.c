@@ -1284,9 +1284,18 @@ unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo)
 
         sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), bPAL ? 0 : (PS2GL_g_bProgressiveScan ? 1 : 0));
 
-        for (j = 0, i = 0; i < 16; i++) { sceGsSetDefLoadImage(&gsLoadImage, j, 4, 0, 0, 0, 256, 256); j += 0x400; FlushCache(0); PS2glGsSyncPath(); sceGsExecLoadImage(&gsLoadImage, pEmptyMemory); PS2glGsSyncPath(); }
+        for (j = 0, i = 0; i < 16; i++)
+        {
+            sceGsSetDefLoadImage(&gsLoadImage, j, 4, 0, 0, 0, 256, 256);
+            j += 0x400;
+            FlushCache(0);
+            PS2glGsSyncPath();
+            sceGsExecLoadImage(&gsLoadImage, pEmptyMemory);
+            PS2glGsSyncPath();
+        }
 
-        sceGsSetDefDBuffDc(&g_stDoubleBuf, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x3A, 1);
+        sceGsSetDefDBuffDc(&g_stDoubleBuf, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight, 3,
+            pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x3A, 1);
 
         g_stDoubleBuf.clear0.rgbaq.u64 = 0x3F80000080000000;
         g_stDoubleBuf.clear1.rgbaq.u64 = 0x3F80000080000000;
@@ -1312,7 +1321,8 @@ unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo)
         if (pBufferInfo->iFrameBufferDepth == 16)
         {
             sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), bPAL ? 0 : (PS2GL_g_bProgressiveScan ? 1 : 0));
-            sceGsSetDefDBuffDc(&g_stDoubleBuf, pBufferInfo->iDepthBufferDepth == 24 ? 0xA : 2, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x32, 0);
+            sceGsSetDefDBuffDc(&g_stDoubleBuf, pBufferInfo->iDepthBufferDepth == 24 ? 0xA : 2, g_stBufferInfo.iScreenWidth,
+                g_stBufferInfo.iScreenHeight, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x32, 0);
 
             g_stDoubleBuf.disp[0].dispfb.FBP = 0;
             g_stDoubleBuf.draw01.frame1.FBP = 0;
@@ -1376,7 +1386,8 @@ unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo)
         else
         {
             sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), bPAL ? 0 : (PS2GL_g_bProgressiveScan ? 1 : 0));
-            sceGsSetDefDBuffDc(&g_stDoubleBuf, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x3A, 0);
+            sceGsSetDefDBuffDc(&g_stDoubleBuf, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight, 3,
+                pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x3A, 0);
 
             g_stDoubleBuf.disp[0].dispfb.FBP = 0;
             g_stDoubleBuf.draw01.frame1.FBP = 0;
@@ -1482,7 +1493,8 @@ unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo)
         if (pBufferInfo->iFrameBufferDepth == 16)
         {
             sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), 1);
-            sceGsSetDefDBuffDc(&g_stDoubleBuf, pBufferInfo->iDepthBufferDepth == 24 ? 0xA : 2, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight >> 1, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x32, 0);
+            sceGsSetDefDBuffDc(&g_stDoubleBuf, pBufferInfo->iDepthBufferDepth == 24 ? 0xA : 2, g_stBufferInfo.iScreenWidth,
+                g_stBufferInfo.iScreenHeight >> 1, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x32, 0);
 
             PS2glSetInteger(0x422, pBufferInfo->iDepthBufferDepth == 24 ? 24 : 16);
             PS2glSetInteger(0x423, 32);
@@ -1497,7 +1509,8 @@ unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo)
         else
         {
             sceGsResetGraph(0, bInterlace ? 1 : 0, bPAL ? 3 : (PS2GL_g_bProgressiveScan ? 0x50 : 2), 1);
-            sceGsSetDefDBuffDc(&g_stDoubleBuf, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight >> 1, 3, pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x3A, 0);
+            sceGsSetDefDBuffDc(&g_stDoubleBuf, 0, g_stBufferInfo.iScreenWidth, g_stBufferInfo.iScreenHeight >> 1, 3,
+                pBufferInfo->iDepthBufferDepth == 24 ? 0x31 : 0x3A, 0);
 
             PS2glSetInteger(0x422, pBufferInfo->iDepthBufferDepth == 24 ? 24 : 16);
             PS2glSetInteger(0x423, 32);
@@ -1579,23 +1592,40 @@ unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo)
     g_stDoubleBuf.draw11.dthe.DTHE = 1;
     g_stDoubleBuf.draw12.dthe.DTHE = 1;
     g_PS2glContext.nEnableBits |= 0x200;
-    g_gsContext.DTHE.DTHE = 1; g_gsContext.ModFlgs.DTHE_Modified = 1;
-    g_gsContext.DIMX.DIMX00 = 4; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX01 = 2; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX02 = 5; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX03 = 3; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX10 = 0; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX11 = 6; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX12 = 1; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX13 = 7; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX20 = 5; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX21 = 3; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX22 = 4; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX23 = 2; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX30 = 1; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX31 = 7; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX32 = 0; g_gsContext.ModFlgs.DIMX_Modified = 1;
-    g_gsContext.DIMX.DIMX33 = 7; g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DTHE.DTHE = 1;
+    g_gsContext.ModFlgs.DTHE_Modified = 1;
+    g_gsContext.DIMX.DIMX00 = 4;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX01 = 2;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX02 = 5;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX03 = 3;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX10 = 0;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX11 = 6;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX12 = 1;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX13 = 7;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX20 = 5;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX21 = 3;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX22 = 4;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX23 = 2;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX30 = 1;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX31 = 7;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX32 = 0;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
+    g_gsContext.DIMX.DIMX33 = 7;
+    g_gsContext.ModFlgs.DIMX_Modified = 1;
 
     g_stDoubleBuf.draw01.test1addr = g_stDoubleBuf.draw11.test1addr = 0xF;
     g_stDoubleBuf.draw02.test2addr = g_stDoubleBuf.draw12.test2addr = 0xF;
@@ -1605,8 +1635,10 @@ unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo)
     g_stDoubleBuf.draw02.prmodecontaddr = g_stDoubleBuf.draw12.prmodecontaddr = 0xF;
 
     impPS2glDepthRange(0.0, 1.0);
-    g_gsContext.TEXA.TA0 = 0; g_gsContext.ModFlgs.TEXA_Modified = 1;
-    g_gsContext.TEXA.TA1 = 0x80; g_gsContext.ModFlgs.TEXA_Modified = 1;
+    g_gsContext.TEXA.TA0 = 0;
+    g_gsContext.ModFlgs.TEXA_Modified = 1;
+    g_gsContext.TEXA.TA1 = 0x80;
+    g_gsContext.ModFlgs.TEXA_Modified = 1;
 
     if (pBufferInfo->bPlainBufferMode)
     {
@@ -1619,7 +1651,8 @@ unsigned int PS2glInitBuffers(_GL_BUFFERINFO* pBufferInfo)
         PS2glSetInteger(0x431, g_stDoubleBuf.draw11.frame1.FBP << 5);
     }
 
-    g_gsContext.COLCLAMP.CLAMP = 1; g_gsContext.ModFlgs.COLCLAMP_Modified = 1;
+    g_gsContext.COLCLAMP.CLAMP = 1;
+    g_gsContext.ModFlgs.COLCLAMP_Modified = 1;
     PS2glSetInteger(0x421, g_stDoubleBuf.draw01.zbuf1.ZBP << 5);
 
     PS2glViewOrg(g_stDoubleBuf.draw01.xyoffset1.OFX / 16.0f, g_stDoubleBuf.draw01.xyoffset1.OFY / 16.0f);
@@ -1706,7 +1739,9 @@ void MySwapBuff3Dc(anon_33* db, int bufferNum)
  * materialised after it. */
 inline void PS2glMotionBlurQuad(float fColor)
 {
-    internalFullScreenQuad(0x4000, fColor, fColor, fColor, 0.001f * (float)g_PS2glContext.uiMotionBlurIntensity, 0.0f, (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8), (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 1);
+    internalFullScreenQuad(0x4000, fColor, fColor, fColor, 0.001f * (float)g_PS2glContext.uiMotionBlurIntensity, 0.0f,
+        (float)(g_stBufferInfo.bPlainBufferMode ? g_stBufferInfo.iScreenHeight * 16 : g_stBufferInfo.iScreenHeight * 8),
+        (float)(g_stBufferInfo.iScreenWidth * 16), 0.0f, 1);
 }
 
 void PS2glMotionBlur(void)
@@ -1715,24 +1750,32 @@ void PS2glMotionBlur(void)
     anon_47 qOldAlpha;
 
     qOldAlpha = *(anon_47*)&g_gsContext.ALPHA_1;
-    g_gsContext.ALPHA_1.A = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-    g_gsContext.ALPHA_1.B = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-    g_gsContext.ALPHA_1.C = 0; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
-    g_gsContext.ALPHA_1.D = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+    g_gsContext.ALPHA_1.A = 0;
+    g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+    g_gsContext.ALPHA_1.B = 1;
+    g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+    g_gsContext.ALPHA_1.C = 0;
+    g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
+    g_gsContext.ALPHA_1.D = 1;
+    g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
 
     qword.u64Data[0] = 0x60;
-    qword.ubData[8] = 0x14; GsSendData(0xE, &qword);
+    qword.ubData[8] = 0x14;
+    GsSendData(0xE, &qword);
 
     qword.u64Data[0] = (unsigned long)g_PS2glContext.iFrameBufferFront
           | ((unsigned long)(g_stBufferInfo.iScreenWidth / 64) << 14)
           | ((unsigned long)g_gsContext.FRAME_1.PSM << 20)
           | ((unsigned long)10 << 26) | ((unsigned long)9 << 30);
 
-    qword.ubData[8] = 6; GsSendData(0xE, &qword);
-    g_gsContext.TEXFLUSH.DATA = 1; g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
+    qword.ubData[8] = 6;
+    GsSendData(0xE, &qword);
+    g_gsContext.TEXFLUSH.DATA = 1;
+    g_gsContext.ModFlgs.TEXFLUSH_Modified = 1;
     PS2glMotionBlurQuad(0.5f);
 
-    qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
+    qOldAlpha.ubData[8] = 0x42;
+    GsSendData(0xE, &qOldAlpha);
     g_PS2glContext.bTexCubeChanged = 1;
 
     g_PS2glContext.abTex2DChanged[0] = 1;

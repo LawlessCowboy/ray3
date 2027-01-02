@@ -908,7 +908,8 @@ void CAM_fn_vComputeSpeed(CAM_tdstUpdateCamera_* _p_stStruct)
 
         _p_stStruct->stCptPos.xTargetSpeed = xNorm;
 
-        if ((!CAM_SPD_ISNULL(&stMoveTgt)) && (!CAM_SPD_ISNULL(&_p_stStruct->p_stReport->m_stAbsolutePrevPosition.m_stLinear)))
+        if ((!CAM_SPD_ISNULL(&stMoveTgt))
+            && (!CAM_SPD_ISNULL(&_p_stStruct->p_stReport->m_stAbsolutePrevPosition.m_stLinear)))
         {
             if (CAM_SPD_DOT(&stMoveTgt, &_p_stStruct->p_stReport->m_stAbsolutePrevPosition.m_stLinear) < -0.9f)
             {
@@ -1006,8 +1007,10 @@ char CAM_fn_cConstraintMoveCutTestAngle(CAM_tdstUpdateCamera_* _p_stStruct, floa
             + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoRealPos.xZ - stStruct.stTargetedPersoRealPos.xZ);
     }
     CAM_fn_vComputeMovePos(&stStruct);
-    if (((stStruct.hCineinfo->ucVolIAFlags & 2) == 0) && (stStruct.hCineinfoWork->hSuperObjectTargeted != NULL) && (cNoDynChangeTheta == 0) &&
-        CAM_fn_cDynChangeTheta(&stStruct, &stStruct.stWantedCameraPos))
+    if (((stStruct.hCineinfo->ucVolIAFlags & 2) == 0)
+        && (stStruct.hCineinfoWork->hSuperObjectTargeted != NULL)
+        && (cNoDynChangeTheta == 0)
+        && CAM_fn_cDynChangeTheta(&stStruct, &stStruct.stWantedCameraPos))
         CAM_fn_vComputeMovePos(&stStruct);
 
     if (cJustBetterPos)
@@ -1141,7 +1144,8 @@ restart:
     if (xNorm < CAM_g_stCameraConstants.xMinLinearSpeedCamera)
     {
         _p_stStruct->hCineinfo->ucVolIAFlags |= 4;
-        if (_p_stStruct->hCineinfo->xCounter4 < 1000.0f * (float)CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove * g_stEngineStructure.stEngineTimer.xFrameLength)
+        if (_p_stStruct->hCineinfo->xCounter4 < 1000.0f * (float)CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove
+                * g_stEngineStructure.stEngineTimer.xFrameLength)
             _p_stStruct->hCineinfo->xCounter4 = _p_stStruct->hCineinfo->xCounter4 + (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
     }
     else
@@ -1166,7 +1170,8 @@ restart:
         _p_stStruct->hCineinfo->eState = CAM_e_TempState_GhostMode;
     }
 
-    if (_p_stStruct->hCineinfoWork->hSuperObjectTargeted != NULL && _p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted != NULL)
+    if (_p_stStruct->hCineinfoWork->hSuperObjectTargeted != NULL
+        && _p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted != NULL)
     {
         _p_stStruct->hCineinfo->ucPerIAFlags &= ~8;
         _p_stStruct->hCineinfoWork->uwIAFlags |= 8;
@@ -1221,8 +1226,11 @@ restart:
     *(int*)&_p_stStruct->stRealWantedCameraPos.xZ = p_lWantedCameraPos[2];
     CAM_fn_vComputeMovePos(_p_stStruct);
 
-    if (!(_p_stStruct->hCineinfo->ucVolIAFlags & 2) && _p_stStruct->hCineinfoWork->hSuperObjectTargeted != NULL && !cNoDynChangeTheta &&
-        !(_p_stStruct->hCineinfo->ucPerIAFlags & 8) && !(_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000))
+    if (!(_p_stStruct->hCineinfo->ucVolIAFlags & 2)
+        && _p_stStruct->hCineinfoWork->hSuperObjectTargeted != NULL
+        && !cNoDynChangeTheta
+        && !(_p_stStruct->hCineinfo->ucPerIAFlags & 8)
+        && !(_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000))
     {
         if (CAM_fn_cDynChangeTheta(_p_stStruct, &_p_stStruct->stWantedCameraPos))
             CAM_fn_vComputeMovePos(_p_stStruct);
@@ -1242,8 +1250,10 @@ restart:
         }
     }
 
-    if ((CAM_g_stCameraConstants.wFlags & 0x10) && _p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal && _p_stStruct->cTgtPersoIsMovingRelative &&
-        CAM_fn_bEqualVectorWithEpsilon(&_p_stStruct->stCurrentCameraPos, &_p_stStruct->stWantedCameraPos,
+    if ((CAM_g_stCameraConstants.wFlags & 0x10)
+        && _p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal
+        && _p_stStruct->cTgtPersoIsMovingRelative
+        && CAM_fn_bEqualVectorWithEpsilon(&_p_stStruct->stCurrentCameraPos, &_p_stStruct->stWantedCameraPos,
             CAM_g_stCameraConstants.xEpsilonForEqualVectors))
     {
         if (_p_stStruct->hCineinfo->ucPerIAFlags & 2)

@@ -100,7 +100,9 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2
     float a4_xQuatS1[4];
     float a4_xQuatS2[4];
 
-    if ((_xT == 0.0f) || (_p_stKey1->uwNumOfQuatOri == _p_stKey2->uwNumOfQuatOri) || ((_p_stKey1->uwMask & 0x2000) == 0x2000))
+    if ((_xT == 0.0f)
+        || (_p_stKey1->uwNumOfQuatOri == _p_stKey2->uwNumOfQuatOri)
+        || ((_p_stKey1->uwMask & 0x2000) == 0x2000))
     {
         if (!(_p_stKey1->uwMask & 0x10))
         {
@@ -167,7 +169,9 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2
         }
     }
 
-    if ((_xT == 0.0f) || (_p_stKey1->uwNumOfPosition == _p_stKey2->uwNumOfPosition) || ((_p_stKey1->uwMask & 0x2000) == 0x2000))
+    if ((_xT == 0.0f)
+        || (_p_stKey1->uwNumOfPosition == _p_stKey2->uwNumOfPosition)
+        || ((_p_stKey1->uwMask & 0x2000) == 0x2000))
     {
         A3X_M_CopyVector3(&_p_stResult->stPos, &gp_a3_xVectors[_p_stKey1->uwNumOfPosition]);
         _p_stResult->stPos.xX += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[0];

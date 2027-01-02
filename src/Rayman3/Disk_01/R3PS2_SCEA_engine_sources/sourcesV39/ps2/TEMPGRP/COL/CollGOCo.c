@@ -168,10 +168,12 @@ void COL_fn_vAddInStaticCollisionTable(float _xT, MTH3D_tdstVector_* _p_stTransl
 
     hCollideMaterial = GMT_fn_hGetCollideMaterial(_hDynMat);
 
-    if ((hCollideMaterial != (GMT_tdstCollideMaterial_*) -1) && (GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial) & (1 << 3)))
+    if ((hCollideMaterial != (GMT_tdstCollideMaterial_*) -1)
+        && (GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial) & (1 << 3)))
     {
         hCollideMaterial = GMT_fn_hGetCollideMaterial(_hStatMat);
-        if ((hCollideMaterial == (GMT_tdstCollideMaterial_*) -1) || ((GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial) & 4) != 4))
+        if ((hCollideMaterial == (GMT_tdstCollideMaterial_*) -1)
+            || ((GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial) & 4) != 4))
             return;
     }
 

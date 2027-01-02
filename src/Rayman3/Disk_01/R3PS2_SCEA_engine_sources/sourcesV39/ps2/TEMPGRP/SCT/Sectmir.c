@@ -729,12 +729,12 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                         &stNormalOfMirror, &stPointOfMirror);
                     GLI_xSetCameraMatrix(&stSymCam, &stTransMatrix);
                     GLI_xSetViewportCamera(_hDevice, _hViewport, &stSymCam);
-                    if (!GLI_vAdjustCameraToMirror(p_hHandleOfGeometricMirror[i], p_hGlobalMatrixOfMirror[i], &stTransMatrix,
-                        &stSymCam, _p_stVpt, _lDrawMask))
+                    if (!GLI_vAdjustCameraToMirror(p_hHandleOfGeometricMirror[i], p_hGlobalMatrixOfMirror[i],
+                            &stTransMatrix, &stSymCam, _p_stVpt, _lDrawMask))
                         bRejected[i] = 1;
                     GLI_xAdjustCameraToViewport2(&stDevAttrib, _p_stVpt, &stSymCam);
-                    if (!GLI_vAdjustCameraToMirror(p_hHandleOfGeometricMirror[i], p_hGlobalMatrixOfMirror[i], &stTransMatrix,
-                        &stSymCam, _p_stVpt, _lDrawMask))
+                    if (!GLI_vAdjustCameraToMirror(p_hHandleOfGeometricMirror[i], p_hGlobalMatrixOfMirror[i],
+                            &stTransMatrix, &stSymCam, _p_stVpt, _lDrawMask))
                         bRejected[i] = 1;
                     GLI_xAdjustCameraToViewport2(&stDevAttrib, _p_stVpt, &stSymCam);
                     GEO_fn_vComputeCameraParametersForCulling(_p_stVpt, fn_xGetSectorZFar(_hSprObjSector));

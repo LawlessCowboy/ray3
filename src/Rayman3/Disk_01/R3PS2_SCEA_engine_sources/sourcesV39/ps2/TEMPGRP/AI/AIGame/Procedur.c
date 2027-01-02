@@ -13,6 +13,7 @@
 #include "r3/WP.h"
 #include "r3/WPArc.h"
 #include "r3/MTH3DVec.h"
+#include "r3/HIEMacros.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -330,7 +331,6 @@ void fn_vGetUltraOperatorPerso(unsigned char bYouHaveRightToUseThisFunction, HIE
 tdstNodeInterpret_* fn_p_stOperatorGetPerso(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, HIE_tdstSuperObject_** hSuperObjPersoFound);
 void PLA_fn_vUpdateTransparencyForModules(HIE_tdstSuperObject_* p_stSuperObject);
 #ifndef M_GetEngineObject
-#define M_GetEngineObject(h) ((h)->ulTypeOfLinkedObject != 2 ? (tdstEngineObject_*)0 : (h)->hLinkedObject.p_stCharacter)
 #endif
 
 unsigned char fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex, AI_tdstMind_* p_stPerso, tdstGetSetParam_* p_stGetSetParam);
@@ -872,7 +872,8 @@ tdstNodeInterpret_* fn_p_stKillPersoAndClearVariableProcedure(HIE_tdstSuperObjec
 
             for (i = 0; i < g_lNbListOfCheapCharacterList; i++)
             {
-                if (pCheapList[i].NumberOfCheapCharacter && M_GetEngineObject(pCheapList[i].pReferenceObject) == hKilledObject)
+                if (pCheapList[i].NumberOfCheapCharacter
+                    && M_GetEngineObject(pCheapList[i].pReferenceObject) == hKilledObject)
                     fn_vResetCheapCharacterList(i);
             }
 
@@ -892,7 +893,8 @@ tdstNodeInterpret_* fn_p_stKillPersoAndClearVariableProcedure(HIE_tdstSuperObjec
 
         for (i = 0; i < g_lNbListOfCheapCharacterList; i++)
         {
-            if (pCheapList[i].NumberOfCheapCharacter && M_GetEngineObject(pCheapList[i].pReferenceObject) == hKilledObject)
+            if (pCheapList[i].NumberOfCheapCharacter
+                && M_GetEngineObject(pCheapList[i].pReferenceObject) == hKilledObject)
                 fn_vResetCheapCharacterList(i);
         }
 
@@ -1670,7 +1672,8 @@ tdstNodeInterpret_* fn_p_stFogProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
     {
     case eProc_FogActivate:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if ((unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue))
+        if ((unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue)
+                : stParam.uDummy.uParam.lValue))
             GLI_cGlobalFogIsOn = 1;
         else
             GLI_cGlobalFogIsOn = 0;

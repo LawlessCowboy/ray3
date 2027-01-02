@@ -767,9 +767,10 @@ int fn_bTestSubAnimNearEnd(HIE_tdstSuperObject_* _hCharacter, unsigned int ulNum
         if (param0->p_stTheSubAnim == hSubAnimInFamily)
         {
             return ((((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount
-                + g_stEngineStructure.stEngineTimer.ulDeltaTimerCount - param0->ulStartFrame) / 1000.0f)
-                       * ((float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)
-                   > (float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames) != 0);
+                    + g_stEngineStructure.stEngineTimer.ulDeltaTimerCount - param0->ulStartFrame) / 1000.0f)
+                    * ((float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->ucFrameRate
+                    * g_fGlobalAccelerationFactorForAnims)
+                    > (float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames) != 0);
         }
     }
     return 0;
