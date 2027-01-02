@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -1156,7 +1157,7 @@ void GLI_vDisplayLifeBars(void)
 
     Life_fXCurrent = Life_fX4b - (CurrentLife / MaxLife) * (Life_fX4b - Life_fX5a);
 
-    PS2glBegin(5);
+    PS2glBegin(GL_TRIANGLE_STRIP);
     PS2glColor4f(0.5f, 0.5f, 0.5f, GLI_g_TheLifeBar.fAlpha);
 
     PS2glTexCoord2f(LB_MainPart[0], LB_MainPart[1]);
@@ -1233,7 +1234,7 @@ void GLI_vDisplayLifeBars(void)
     PS2glHint(0xF41, (unsigned int)myColorRange2);
     PS2glSetGsRegister(0x42, 0x44, 0);
 
-    PS2glBegin(5);
+    PS2glBegin(GL_TRIANGLE_STRIP);
 
     PS2glColor4f(0.0f, 0.0f, 0.0f, 0.0f);
 
@@ -1301,7 +1302,7 @@ void GLI_vDisplayLifeBars(void)
     PS2glSetGsRegister(0x42, 0x44, 0);
     PS2glSetGsRegister(0x47, 0x3C000, 0);
 
-    PS2glBegin(5);
+    PS2glBegin(GL_TRIANGLE_STRIP);
     PS2glColor4f(0.5f, 0.5f, 0.5f, GLI_g_TheLifeBar.fAlpha);
 
     PS2glTexCoord2f(LB_BarRight[0], LB_BarRight[1]);
@@ -1419,7 +1420,7 @@ void GLI_vDisplayBigBossLifeBars(void)
         fX2 = fXLeft - (100.0f - GLI_g_TheLifeBar.PosRightX) * fExtendScreenSize - fTexToScreenX * (BBLB_LowerCorner[2] - BBLB_LowerCorner[0]);
         Life_fXCurrent = Life_fX4b - (GLI_g_BigBossLifeBar.CurrentLife / GLI_g_BigBossLifeBar.MaxLife) * (Life_fX4b - Life_fX5a);
 
-        PS2glBegin(5);
+        PS2glBegin(GL_TRIANGLE_STRIP);
         PS2glColor4f(0.5f, 0.5f, 0.5f, GLI_g_BigBossLifeBar.fAlpha);
 
         PS2glTexCoord2f(BBLB_MainPart[0], BBLB_MainPart[1]);

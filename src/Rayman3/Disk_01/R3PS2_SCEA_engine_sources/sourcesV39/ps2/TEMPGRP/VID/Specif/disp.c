@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "r3/Version.h"
+#include "r3/GLConst.h"
 
 static int gs_keepit2;
 static int gs_keepit1;
@@ -80,29 +81,29 @@ void DesinitGlDevice(void)
     int i;
     for (i = 0; i < 4; i++)
     {
-        PS2glMatrixMode(0x1701);
+        PS2glMatrixMode(GL_PROJECTION);
         PS2glLoadIdentity();
         /* The near plane is spelled as a difference: MWCC then materialises
            the -1.0f constant before the 1.0f one, as the retail code does
            (a plain -1.0f literal is loaded last). */
         PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, (0.0f - 1.0f), 1.0f);
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadIdentity();
         GLI_DRV_vSetCommonGLRenderStates();
-        PS2glDisable(0xB71);
-        PS2glDisable(0xB57);
-        PS2glDisable(0xDE1);
-        PS2glDisable(0xBC0);
-        PS2glDisable(0xB50);
-        PS2glDisable(0xB60);
-        PS2glDisable(0xC11);
-        PS2glDisable(0xB44);
+        PS2glDisable(GL_DEPTH_TEST);
+        PS2glDisable(GL_COLOR_MATERIAL);
+        PS2glDisable(GL_TEXTURE_2D);
+        PS2glDisable(GL_ALPHA_TEST);
+        PS2glDisable(GL_LIGHTING);
+        PS2glDisable(GL_FOG);
+        PS2glDisable(GL_SCISSOR_TEST);
+        PS2glDisable(GL_CULL_FACE);
         PS2glColorMask(1, 1, 1, 1);
         PS2glDepthMask(0);
-        PS2glEnable(0xBE2);
-        PS2glBlendFunc(0x302, 0x303);
-        PS2glEnable(0xBE2);
-        PS2glBegin(4);
+        PS2glEnable(GL_BLEND);
+        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        PS2glEnable(GL_BLEND);
+        PS2glBegin(GL_TRIANGLES);
         PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
         PS2glVertex2f(0.0f, 0.0f);
         PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
@@ -165,22 +166,22 @@ void DesinitGlDevice(void)
 void fn_vFeedTexToGl(unsigned char _ucTexNumber, void* _p_vTexture, unsigned int _ulWidth, unsigned int _ulHeight, int x0, int y0f, int x1, int y1f)
 {
     float fz = 0.0f;
-    PS2glEnable(0xDE1);
-    PS2glBindTexture(0xDE1, s_iTexGlTable[_ucTexNumber]);
-    PS2glTexImage2D(0xDE1, 0, 0x1908, 0x40, 0x200, 0, 0x1908, 0x1401, _p_vTexture);
-    PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
-    PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
-    PS2glTexParameteri(0xDE1, 0x2800, 0x2601);
-    PS2glTexParameteri(0xDE1, 0x2801, 0x2601);
-    PS2glDisable(0xB44);
-    PS2glDisable(0xBC0);
-    PS2glDisable(0xB71);
-    PS2glDisable(0xB50);
-    PS2glDisable(0xBE2);
+    PS2glEnable(GL_TEXTURE_2D);
+    PS2glBindTexture(GL_TEXTURE_2D, s_iTexGlTable[_ucTexNumber]);
+    PS2glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 0x40, 0x200, 0, GL_RGBA, GL_UNSIGNED_BYTE, _p_vTexture);
+    PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
+    PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
+    PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    PS2glDisable(GL_CULL_FACE);
+    PS2glDisable(GL_ALPHA_TEST);
+    PS2glDisable(GL_DEPTH_TEST);
+    PS2glDisable(GL_LIGHTING);
+    PS2glDisable(GL_BLEND);
     PS2glDepthMask(0);
-    PS2glMatrixMode(0x1702);
+    PS2glMatrixMode(GL_TEXTURE);
     PS2glLoadIdentity();
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
     PS2glColor3f(0.5f, 0.5f, 0.5f);
     PS2glTexCoord2f(fz, fz);
     PS2glVertex2f((float)x0, (float)y0f);
@@ -345,17 +346,17 @@ inline void fn_vSetImageGlStates(float _fNear, float _fFar)
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     PS2glColorMask(1, 1, 1, 1);
     PS2glDepthMask(1);
-    PS2glDisable(0xB50);
-    PS2glClear(0x4100);
+    PS2glDisable(GL_LIGHTING);
+    PS2glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     PS2glDepthMask(0);
-    PS2glMatrixMode(0x1701);
+    PS2glMatrixMode(GL_PROJECTION);
     PS2glLoadIdentity();
 #if R3_VERSION == R3_EU
     PS2glOrtho(0.0f, 512.0f, 512.0f, 0.0f, _fNear, _fFar);
 #else
     PS2glOrtho(0.0f, 640.0f, 448.0f, 0.0f, _fNear, _fFar);
 #endif
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadIdentity();
 }
 

@@ -4,6 +4,7 @@
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
 #include "r3/MTH3DVec.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -2457,7 +2458,7 @@ void J_New_DrawSpriteGenList(GLI_tdstMaterial_* pMat, float (*pParticleList)[4],
         sy = 0.01f;
 
     GLI_vInitGLProjectionMatrix();
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
 
     PS2_M_vMulMatrixColumnsByVector((float (*)[4])(GLI_BIG_GLOBALS_gs_st_CurrentMatrix + 0x10), GLI_g_NegVect, ModelView);
     ModelView[3][3] = 1.0f;
@@ -2483,14 +2484,14 @@ void J_New_DrawSpriteGenList(GLI_tdstMaterial_* pMat, float (*pParticleList)[4],
         zTst = 1;
         switch (g_PS2glContext.eDepthFunc)
         {
-        case 0x200: zTst = 0; break;
-        case 0x207: zTst = 1; break;
-        case 0x203: zTst = 2; break;
-        case 0x201: zTst = 3; break;
-        case 0x202:
-        case 0x204:
-        case 0x205:
-        case 0x206:
+        case GL_NEVER: zTst = 0; break;
+        case GL_ALWAYS: zTst = 1; break;
+        case GL_LEQUAL: zTst = 2; break;
+        case GL_LESS: zTst = 3; break;
+        case GL_EQUAL:
+        case GL_GREATER:
+        case GL_NOTEQUAL:
+        case GL_GEQUAL:
             break;
         }
         g_gsContext.TEST_1.ZTST = zTst;
@@ -2518,15 +2519,15 @@ void J_New_DrawSpriteGenList(GLI_tdstMaterial_* pMat, float (*pParticleList)[4],
         CosVal += CosValAdd;
     }
 
-    PS2glVertexPointer(NbSprites, 0x1406, -2, pParticleList);
+    PS2glVertexPointer(NbSprites, GL_FLOAT, -2, pParticleList);
     PS2glInternalDrawSpriteArray(NbSprites);
     g_PS2glContext.eClippingFunction = 3;
 }
 
 void GLI_PS2GL_PrepareSpecificDataForLevel(void)
 {
-    PS2glTexParameteri(0xDE1, 0x2801, 0x2701);
-    PS2glTexParameteri(0xDE1, 0x2800, 0x2601);
+    PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
+    PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     GLI_vInitSdlCache();
     GLI_g_MustBlocIn30FPS = 0;
     GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
@@ -2551,15 +2552,15 @@ void GLI_PS2GL_PrepareSpecificDataForLevel(void)
     GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
     if (GLI_g_ChristianSlaterMode)
     {
-        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
-        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     }
     else
     {
-        PS2glTexParameteri(0xDE1, 0x2800, 0x2601);
-        PS2glTexParameteri(0xDE1, 0x2801, 0x2701);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
     }
     g_PS2glContext.uiStaticDisplayListMaxSize = 30000;
     GLI_g_StaticVertexArraySizePrevision = 0;

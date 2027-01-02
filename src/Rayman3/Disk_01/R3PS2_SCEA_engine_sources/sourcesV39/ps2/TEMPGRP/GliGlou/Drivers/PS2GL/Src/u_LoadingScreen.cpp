@@ -6,6 +6,7 @@
 #include "r3/SECT.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct aggregate aggregate;
@@ -649,7 +650,7 @@ void C_LoadingScreen::FreeTexture(unsigned int** ppTextureData, unsigned int* pT
 
 void C_LoadingScreen::DrawQuad(float X1, float Y1, float X2, float Y2, float U1, float V1, float U2, float V2, float R, float G, float B, float A)
 {
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
     PS2glColor4f(R, G, B, A);
     PS2glTexCoord2f(U1, V1);
     PS2glVertex2f(X1, Y1);
@@ -675,7 +676,7 @@ void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fS
     float s1;
     float c1;
     int i;
-    PS2glMatrixMode(0x1701);
+    PS2glMatrixMode(GL_PROJECTION);
     PS2glLoadIdentity();
     /* The block's locals (one unused) are not in the retail debug list; they
      * only fix MWCC's float-constant load order for this call and for
@@ -687,19 +688,19 @@ void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fS
         float fFar = 1.0f;
         PS2glOrtho(0.0f, fRight, 480.0f, fTop, 0.0f - 1.0f, fFar);
     }
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadIdentity();
-    PS2glMatrixMode(0x1702);
+    PS2glMatrixMode(GL_TEXTURE);
     PS2glLoadIdentity();
     g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
     g_gsContext.PRMODE.TME = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    PS2glBindTexture(0xDE1, m_ModelTextureName);
+    PS2glBindTexture(GL_TEXTURE_2D, m_ModelTextureName);
     g_PS2glContext.nEnableBits |= 0x100;
     g_gsContext.PRMODE.ABE = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x42, 0x44, 0);
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
     PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
     x = (640.0f * XX) / 100.0f;
     y = (480.0f * YY) / 100.0f;
@@ -762,20 +763,20 @@ void C_LoadingScreen::Display(void)
     /* 49/255 as a literal and 24/255 as a computed constant: only this mix
      * (with the block locals below) gives retail's float-constant load order. */
     PS2glClearColor(0.19215687f, 24.0f / 255.0f * 1.0f, 0.0f, 0.0f);
-    PS2glClear(0x4100);
+    PS2glClear(0x4100 /* GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT */);
     GLI_vReinitViewport();
     GLI_DRV_vSetCommonGLRenderStates();
-    PS2glMatrixMode(0x1701);
+    PS2glMatrixMode(GL_PROJECTION);
     PS2glLoadIdentity();
     PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadIdentity();
-    PS2glMatrixMode(0x1702);
+    PS2glMatrixMode(GL_TEXTURE);
     PS2glLoadIdentity();
     g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
     g_gsContext.PRMODE.TME = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    PS2glBindTexture(0xDE1, m_BackGroundTextureName);
+    PS2glBindTexture(GL_TEXTURE_2D, m_BackGroundTextureName);
     g_PS2glContext.nEnableBits &= ~0x100;
     g_gsContext.PRMODE.ABE = 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
@@ -800,12 +801,12 @@ void C_LoadingScreen::Display(void)
     }
     DisplayWheelWork(86.3f, 86.3f, 4.5f, -2.0f);
 
-    PS2glMatrixMode(0x1701);
+    PS2glMatrixMode(GL_PROJECTION);
     PS2glLoadIdentity();
     PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadIdentity();
-    PS2glMatrixMode(0x1702);
+    PS2glMatrixMode(GL_TEXTURE);
     PS2glLoadIdentity();
 
     if ((m_FadeValue > 0.0f && LoadingInProgress) || (m_FadeValue <= 1.0f && !LoadingInProgress))

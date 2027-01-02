@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/GEO.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct tag_GLtexture_set tag_GLtexture_set;
 typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
@@ -1547,7 +1548,7 @@ void GLI_vProcessRegisteredTextures(void)
         else
             GL_iTextureFormat = 0x1907;
         PS2_fn_vEnterGLCriticalSection();
-        PS2glBindTexture(0xDE1, pReg->TextureName);
+        PS2glBindTexture(GL_TEXTURE_2D, pReg->TextureName);
         GLI_g_GlobalBpp = pReg->Flags & 0xEFFFFFFF;
         GLI_g_CurrentTexture = pReg->pTextureData;
         GLI_v_SendTextureBitmapToPS2GL(pReg->p_stTexture, 0, GL_iTextureFormat);
@@ -1658,7 +1659,7 @@ void GLI_v_SendTextureBitmapToPS2GL(GLI_tdstTexture_* p_stTexture, unsigned int 
     g_PS2glContext.eClutConvMode = 2;
     if (GLI_g_GlobalBpp == 0x20)
     {
-        PS2glTexImage2D(0xDE1, 0, uTexFormat, p_stTexture->lWidth, p_stTexture->lHeight, 0, 0x1908, 0x1401, (void*)GLI_g_CurrentTexture);
+        PS2glTexImage2D(GL_TEXTURE_2D, 0, uTexFormat, p_stTexture->lWidth, p_stTexture->lHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, (void*)GLI_g_CurrentTexture);
         GLI_g_LoadedTexturesNumber++;
         GLI_g_LoadedTexturesSize += p_stTexture->lWidth * p_stTexture->lHeight * 4;
         if (uTexFormat == 0x1907)
@@ -1668,7 +1669,7 @@ void GLI_v_SendTextureBitmapToPS2GL(GLI_tdstTexture_* p_stTexture, unsigned int 
     }
     else if (GLI_g_GlobalBpp == 0x18)
     {
-        PS2glTexImage2D(0xDE1, 0, uTexFormat, p_stTexture->lWidth, p_stTexture->lHeight, 0, 0x1908, 0x1401, (void*)GLI_g_CurrentTexture);
+        PS2glTexImage2D(GL_TEXTURE_2D, 0, uTexFormat, p_stTexture->lWidth, p_stTexture->lHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, (void*)GLI_g_CurrentTexture);
         GLI_g_LoadedTexturesNumber++;
         GLI_g_LoadedTexturesSize += p_stTexture->lWidth * p_stTexture->lHeight * 4;
         if (uTexFormat == 0x1907)
@@ -1685,7 +1686,7 @@ void GLI_v_SendTextureBitmapToPS2GL(GLI_tdstTexture_* p_stTexture, unsigned int 
             CurrentLevel = 0;
             while (tx > 1)
             {
-                PS2glTexImage2D(0xDE1, CurrentLevel, 0x1900, tx, tx, 0, 0x80E5, 0x1401, ptr);
+                PS2glTexImage2D(GL_TEXTURE_2D, CurrentLevel, GL_COLOR_INDEX, tx, tx, 0, GL_COLOR_INDEX8_EXT, GL_UNSIGNED_BYTE, ptr);
                 CurrentSize = tx * tx;
                 CurrentLevel++;
                 tx >>= 1;
@@ -1701,7 +1702,7 @@ void GLI_v_SendTextureBitmapToPS2GL(GLI_tdstTexture_* p_stTexture, unsigned int 
         else
         {
             PS2glColorTableEXT(0xDE1, 0x8058, 0x100, 0x1908, 0x1401, (void*)GLI_g_CurrentTexture);
-            PS2glTexImage2D(0xDE1, 0, 0x1900, tx, ty, 0, 0x80E5, 0x1401, (void*)(GLI_g_CurrentTexture + 0x400));
+            PS2glTexImage2D(GL_TEXTURE_2D, 0, GL_COLOR_INDEX, tx, ty, 0, GL_COLOR_INDEX8_EXT, GL_UNSIGNED_BYTE, (void*)(GLI_g_CurrentTexture + 0x400));
             GLI_g_LoadedTexturesNumber++;
             GLI_g_LoadedTexturesSize += p_stTexture->lWidth * p_stTexture->lHeight + 0x400;
         }
@@ -1709,7 +1710,7 @@ void GLI_v_SendTextureBitmapToPS2GL(GLI_tdstTexture_* p_stTexture, unsigned int 
     else
     {
         PS2glColorTableEXT(0xDE1, 0x8058, 0x10, 0x1908, 0x1401, (void*)GLI_g_CurrentTexture);
-        PS2glTexImage2D(0xDE1, 0, 0x1900, tx, ty, 0, 0x80E4, 0x1401, (void*)(GLI_g_CurrentTexture + 0x40));
+        PS2glTexImage2D(GL_TEXTURE_2D, 0, GL_COLOR_INDEX, tx, ty, 0, GL_COLOR_INDEX4_EXT, GL_UNSIGNED_BYTE, (void*)(GLI_g_CurrentTexture + 0x40));
         GLI_g_LoadedTexturesNumber++;
         GLI_g_LoadedTexturesSize += ((int)(p_stTexture->lWidth * p_stTexture->lHeight) >> 1) + 0x40;
     }
@@ -2465,8 +2466,8 @@ void GLI_vUncompressScreenShotIntoMaterial(GLI_tdstMaterial_** ppMaterial)
     PS2glGenTextures(1, p_stSpecParam);
     g_PS2glContext.eTexUserMaintainMode = 2;
     g_PS2glContext.eTexConvMode = 0;
-    PS2glBindTexture(0xDE1, p_stSpecParam->TextureID);
-    PS2glTexImage2D(0xDE1, 0, 0x1907, p_stTexture->lWidth, p_stTexture->lHeight, 0, 0x1907, 0x1401, (void*)p_stTexture->p_vBitMap);
+    PS2glBindTexture(GL_TEXTURE_2D, p_stSpecParam->TextureID);
+    PS2glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, p_stTexture->lWidth, p_stTexture->lHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, (void*)p_stTexture->p_vBitMap);
 }
 
 int GLI_iGetOneMenuTextureNames(void)
@@ -2477,14 +2478,14 @@ int GLI_iGetOneMenuTextureNames(void)
     g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200;
     g_gsContext.PRMODE.TME = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    PS2glBindTexture(0xDE1, TexName);
+    PS2glBindTexture(GL_TEXTURE_2D, TexName);
     g_PS2glContext.eTexUserMaintainMode = 2;
     g_PS2glContext.eTexConvMode = 3;
     g_PS2glContext.eClutConvMode = 2;
     if (!GLI_g_CurrentTexture)
         GLI_g_CurrentTexture = GLI_g_TextureMemSpace[0];
     PS2glColorTableEXT(0xDE1, 0x8058, 0x100, 0x1908, 0x1401, (void*)GLI_g_CurrentTexture);
-    PS2glTexImage2D(0xDE1, 0, 0x1900, 0x200, 0x200, 0, 0x80E5, 0x1401, (void*)(GLI_g_CurrentTexture + 0x400));
+    PS2glTexImage2D(GL_TEXTURE_2D, 0, GL_COLOR_INDEX, 0x200, 0x200, 0, GL_COLOR_INDEX8_EXT, GL_UNSIGNED_BYTE, (void*)(GLI_g_CurrentTexture + 0x400));
     g_PS2glContext.eTexUserMaintainMode = 0;
     g_PS2glContext.eTexConvMode = 0;
     return TexName;

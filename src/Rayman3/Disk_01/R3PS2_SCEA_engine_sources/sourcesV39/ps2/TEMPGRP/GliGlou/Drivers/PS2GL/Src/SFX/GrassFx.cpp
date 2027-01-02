@@ -5,6 +5,7 @@
 #include "r3/GLIMat.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct aggregate aggregate;
 typedef struct tagGsLoadImage tagGsLoadImage;
@@ -680,7 +681,7 @@ void C_GrassFx::DisplayGrassLayer(float X, float Y, float Z, float* a16_fWorldMa
     ZOffsetMatrix[3][1] = Y;
     ZOffsetMatrix[3][2] = Z;
     sceVu0MulMatrix(NewMatrix, a16_fWorldMatrix, ZOffsetMatrix);
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf(&NewMatrix[0][0]);
     if (((*(unsigned int*)m_pSDC & 0xF) == 4) || ((*(unsigned int*)m_pSDC & 0xF) == 5))
     {
@@ -695,11 +696,11 @@ void C_GrassFx::DisplayGrassLayer(float X, float Y, float Z, float* a16_fWorldMa
     PS2glDepthMask(1);
     PS2glDepthMask(1);
     PS2glHint(0xF10, 0x341);
-    PS2glNormalPointer(0x1406, -2, pVOrg);
-    PS2glTexCoordPointer(NbVertices, 0x1406, -2, pUV1);
+    PS2glNormalPointer(GL_FLOAT, -2, pVOrg);
+    PS2glTexCoordPointer(NbVertices, GL_FLOAT, -2, pUV1);
     impPS2glColorPointer(NbVertices, 0x1406, -2, pColors);
-    PS2glVertexPointer(NbVertices, 0x1406, -2, pVOrg);
-    PS2glDrawArrays(5, 0, NbVertices);
+    PS2glVertexPointer(NbVertices, GL_FLOAT, -2, pVOrg);
+    PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, NbVertices);
     impPS2glHint(0xF10, 0);
     PS2glHint(0xF10, 0);
 }
@@ -720,11 +721,11 @@ inline void GrassFx_vEnableDepthTest(void)
     zTst = 1;
     switch (g_PS2glContext.eDepthFunc)
     {
-        case 0x200: zTst = 0; break;
-        case 0x207: zTst = 1; break;
-        case 0x203: zTst = 2; break;
-        case 0x201: zTst = 3; break;
-        case 0x202: case 0x204: case 0x205: case 0x206: break;
+        case GL_NEVER: zTst = 0; break;
+        case GL_ALWAYS: zTst = 1; break;
+        case GL_LEQUAL: zTst = 2; break;
+        case GL_LESS: zTst = 3; break;
+        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL: break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;

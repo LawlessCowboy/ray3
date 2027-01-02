@@ -12,6 +12,7 @@
 #include "r3/WP.h"
 #include "r3/PS2GL.h"
 #include "r3/MTH3DVec.h"
+#include "r3/GLConst.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct WP_tdstListOfArc_ WP_tdstListOfArc_;
@@ -2120,14 +2121,14 @@ void GLI_vRemoveScissors(void)
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
     zTst = 1;
     switch (g_PS2glContext.eDepthFunc) {
-    case 0x200: zTst = 0; break;
-    case 0x207: zTst = 1; break;
-    case 0x203: zTst = 2; break;
-    case 0x201: zTst = 3; break;
-    case 0x202:
-    case 0x204:
-    case 0x205:
-    case 0x206:
+    case GL_NEVER: zTst = 0; break;
+    case GL_ALWAYS: zTst = 1; break;
+    case GL_LEQUAL: zTst = 2; break;
+    case GL_LESS: zTst = 3; break;
+    case GL_EQUAL:
+    case GL_GREATER:
+    case GL_NOTEQUAL:
+    case GL_GEQUAL:
         break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
@@ -2145,7 +2146,7 @@ void DrawTriangles(void)
     unsigned int i;
     uW.i = 0x8000;
     GLI_vInitGLProjectionMatrix();
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf((float*)GLI_g_SDL_pNonInterpolatedCameraMatrix);
     g_PS2glContext.nEnableBits |= 0x800;
     {
@@ -2153,18 +2154,18 @@ void DrawTriangles(void)
         g_gsContext.TEST_1.ZTE = 1;
         g_gsContext.ModFlgs.TEST_1_Modified = 1;
         switch (g_PS2glContext.eDepthFunc) {
-            case 0x200:
+            case GL_NEVER:
                 uiZTST = 0;
                 break;
-            case 0x202: case 0x204: case 0x205: case 0x206:
+            case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
                 break;
-            case 0x207:
+            case GL_ALWAYS:
                 uiZTST = 1;
                 break;
-            case 0x203:
+            case GL_LEQUAL:
                 uiZTST = 2;
                 break;
-            case 0x201:
+            case GL_LESS:
                 uiZTST = 3;
                 break;
         }
@@ -2191,8 +2192,8 @@ void DrawTriangles(void)
     g_PS2glContext.nEnableBits |= 0x100;
     g_gsContext.PRMODE.ABE = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    PS2glBlendFunc(0x302, 0x303);
-    PS2glBegin(5);
+    PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    PS2glBegin(GL_TRIANGLE_STRIP);
     for (i = 0; i < NbTrianglesToDisplay; i++) {
         Triangle_Disp_* pTri = &TrianglesToDisplay[i];
         PS2glColor4fv(pTri->RGBAColor);
@@ -2247,7 +2248,7 @@ void DisplayShadowVolumes(void)
     GLI_vSaveCurrentBackBuffer();
 
     GLI_vInitGLProjectionMatrix();
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf(g_LeftHandedIdentityMatrix);
 
     g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0 ? ~2 : ~0x200);
@@ -2282,7 +2283,7 @@ void DisplayShadowVolumes(void)
 
     CColor = 0.47058827f;
     PS2glClearColor(CColor, CColor, CColor, CColor);
-    PS2glClear(0x4000);
+    PS2glClear(GL_COLOR_BUFFER_BIT);
 
     g_PS2glContext.uiFastPathBits = 1;
     if (g_PS2glContext.uiDmaOmitDataBits & 0x600) {
@@ -2296,17 +2297,17 @@ void DisplayShadowVolumes(void)
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
     g_gsContext.TEST_1.ZTST = 1;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    PS2glNormalPointer(0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
-    PS2glTexCoordPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
-    PS2glColorPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
-    PS2glVertexPointer(CountF, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayFront);
+    PS2glNormalPointer(GL_FLOAT, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glTexCoordPointer(CountF, GL_FLOAT, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glColorPointer(CountF, GL_FLOAT, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glVertexPointer(CountF, GL_FLOAT, -2, (void*)GLI_g_CurrentShadowVertexArrayFront);
     PS2glSetGsRegister(0x42, 0x800000068, 0);
-    PS2glDrawArrays(5, 0, CountF);
+    PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, CountF);
 
     g_PS2glContext.usDontUpdateBits = 5;
-    PS2glVertexPointer(CountB, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayBack);
+    PS2glVertexPointer(CountB, GL_FLOAT, -2, (void*)GLI_g_CurrentShadowVertexArrayBack);
     PS2glSetGsRegister(0x42, 0xF800000068, 0);
-    PS2glDrawArrays(5, 0, CountB);
+    PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, CountB);
 
     g_PS2glContext.usDontUpdateBits = 5;
     g_PS2glContext.nEnableBits |= 0x800;
@@ -2314,29 +2315,29 @@ void DisplayShadowVolumes(void)
     g_gsContext.TEST_1.ZTE = 1;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
     switch (g_PS2glContext.eDepthFunc) {
-    case 0x200: zTst = 0; break;
-    case 0x207: zTst = 1; break;
-    case 0x203: zTst = 2; break;
-    case 0x201: zTst = 3; break;
-    case 0x202:
-    case 0x204:
-    case 0x205:
-    case 0x206:
+    case GL_NEVER: zTst = 0; break;
+    case GL_ALWAYS: zTst = 1; break;
+    case GL_LEQUAL: zTst = 2; break;
+    case GL_LESS: zTst = 3; break;
+    case GL_EQUAL:
+    case GL_GREATER:
+    case GL_NOTEQUAL:
+    case GL_GEQUAL:
         break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    PS2glNormalPointer(0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
-    PS2glTexCoordPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
-    PS2glColorPointer(CountF, 0x1406, -2, (void*)GLI_g_GlobalShadowColorArray);
-    PS2glVertexPointer(CountF, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayFront);
+    PS2glNormalPointer(GL_FLOAT, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glTexCoordPointer(CountF, GL_FLOAT, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glColorPointer(CountF, GL_FLOAT, -2, (void*)GLI_g_GlobalShadowColorArray);
+    PS2glVertexPointer(CountF, GL_FLOAT, -2, (void*)GLI_g_CurrentShadowVertexArrayFront);
     PS2glSetGsRegister(0x42, 0xF800000068, 0);
-    PS2glDrawArrays(5, 0, CountF);
+    PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, CountF);
 
     g_PS2glContext.usDontUpdateBits = 5;
-    PS2glVertexPointer(CountB, 0x1406, -2, (void*)GLI_g_CurrentShadowVertexArrayBack);
+    PS2glVertexPointer(CountB, GL_FLOAT, -2, (void*)GLI_g_CurrentShadowVertexArrayBack);
     PS2glSetGsRegister(0x42, 0x800000068, 0);
-    PS2glDrawArrays(5, 0, CountB);
+    PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, CountB);
 
     g_PS2glContext.usDontUpdateBits = 0;
     if (g_PS2glContext.uiDmaOmitDataBits & 0x600) {
@@ -2387,14 +2388,14 @@ void GLI_DRV_vSetCommonGLRenderStates(void)
 {
     unsigned char zTst;
     if (GLI_g_ChristianSlaterMode) {
-        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
-        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     }
     else {
-        PS2glTexParameteri(0xDE1, 0x2800, 0x2601);
-        PS2glTexParameteri(0xDE1, 0x2801, 0x2701);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
     }
     if (GLI_g_StereoVisionMode == 2) {
         PS2glColorMask(0, 1, 1, 0);
@@ -2402,28 +2403,28 @@ void GLI_DRV_vSetCommonGLRenderStates(void)
     else if (GLI_g_StereoVisionMode == 1) {
         PS2glColorMask(1, 0, 0, 0);
     }
-    PS2glDepthFunc(0x203);
+    PS2glDepthFunc(GL_LEQUAL);
     g_PS2glContext.bCullfaceChanged = 1;
     g_PS2glContext.nEnableBits &= ~0x2000;
-    PS2glCullFace(0x405);
+    PS2glCullFace(GL_BACK);
     g_PS2glContext.nEnableBits |= 0x100;
     g_gsContext.PRMODE.ABE = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    PS2glBlendFunc(0x302, 0x303);
+    PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     PS2glDepthMask(0);
     g_PS2glContext.nEnableBits |= 0x800;
     zTst = 1;
     g_gsContext.TEST_1.ZTE = 1;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
     switch (g_PS2glContext.eDepthFunc) {
-    case 0x200: zTst = 0; break;
-    case 0x207: zTst = 1; break;
-    case 0x203: zTst = 2; break;
-    case 0x201: zTst = 3; break;
-    case 0x202:
-    case 0x204:
-    case 0x205:
-    case 0x206:
+    case GL_NEVER: zTst = 0; break;
+    case GL_ALWAYS: zTst = 1; break;
+    case GL_LEQUAL: zTst = 2; break;
+    case GL_LESS: zTst = 3; break;
+    case GL_EQUAL:
+    case GL_GREATER:
+    case GL_NOTEQUAL:
+    case GL_GEQUAL:
         break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
@@ -2436,7 +2437,7 @@ void GLI_DRV_vSetCommonGLRenderStates(void)
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glTexEnvf(0x2300, 0x2200, 8448.0f);
     g_PS2glContext.nLightBits &= ~0x400;
-    PS2glLightModelfv(0xB53, light_ambient0);
+    PS2glLightModelfv(GL_LIGHT_MODEL_AMBIENT, light_ambient0);
     PS2glLightModeli(0xF00, 1);
     PS2glMateriali(0x404, 0x1601, 0xA);
     GLI_g_ProjectionMode = 0xffff;
@@ -2502,10 +2503,10 @@ void TakeCareOfCinemascopePS2(void)
     if (g_bCinemascopeOn) {
         Height = (100 - g_a2_ulSize[1]) / 2;
 
-        PS2glMatrixMode(0x1701);
+        PS2glMatrixMode(GL_PROJECTION);
         PS2glLoadIdentity();
         PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadIdentity();
 
         g_PS2glContext.nTextureEnableBits &= g_PS2glContext.iCurTextureSet == 0 ? ~0x2 : ~0x200;
@@ -2528,9 +2529,9 @@ void TakeCareOfCinemascopePS2(void)
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
         *(unsigned char*)g_PS2glContext.pbFogging = 0;
 
-        PS2glBlendFunc(0x302, 0x303);
+        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-        PS2glBegin(4);
+        PS2glBegin(GL_TRIANGLES);
         PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
 
         PS2glVertex2f(0.0f, 0.0f);
@@ -2591,7 +2592,7 @@ void GLI_vInitGLProjectionMatrix(void)
     if (g_bCinemascopeOn && g_a2_ulSize[1]) {
         g_fxAngle *= 100.0f / g_a2_ulSize[1];
     }
-    PS2glMatrixMode(0x1701);
+    PS2glMatrixMode(GL_PROJECTION);
     PS2glLoadIdentity();
     TransformedxAngle = 1.0f + (1.3333334f / g_fCurrentRatio - 1.0f);
     TransformedxAngle *= g_fxAngle;
@@ -2626,12 +2627,12 @@ void GLI_vSetFullScreenOrthoProjection(void)
     g_gsContext.PRMODE.FGE = 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     *(unsigned char*)g_PS2glContext.pbFogging = 0;
-    PS2glMatrixMode(0x1701);
+    PS2glMatrixMode(GL_PROJECTION);
     PS2glLoadIdentity();
     PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, zFar);
-    PS2glMatrixMode(0x1702);
+    PS2glMatrixMode(GL_TEXTURE);
     PS2glLoadIdentity();
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadIdentity();
     GLI_g_ProjectionMode = 2;
 }
@@ -2652,12 +2653,12 @@ void GLI_vSetFIXFullScreenOrthoProjection(void)
     g_gsContext.PRMODE.FGE = 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     *(unsigned char*)g_PS2glContext.pbFogging = 0;
-    PS2glMatrixMode(0x1701);
+    PS2glMatrixMode(GL_PROJECTION);
     PS2glLoadIdentity();
     PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, zFar);
-    PS2glMatrixMode(0x1702);
+    PS2glMatrixMode(GL_TEXTURE);
     PS2glLoadIdentity();
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadIdentity();
     GLI_g_ProjectionMode = 2;
 }
@@ -2897,7 +2898,7 @@ void GLI_vDisplayAllShadows(void)
         PS2glSetGsRegister(0x42, 0x8000000044, 0);
 
         GLI_vInitGLProjectionMatrix();
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
 
         PS2_M_vMulMatrixColumnsByVector((float (*)[4])&((GLI_tdstCamera_*)*(int*)g_p_stCurrentViewport->p_vSpecificToXD)->stMatrix.stTransformMatrix,
             GLI_g_NegVect, (float (*)[4])a16_fWorldMatrix);
@@ -2908,12 +2909,12 @@ void GLI_vDisplayAllShadows(void)
 
         NbVertices = GLI_g_NbSimpleShadows * 6;
 
-        PS2glNormalPointer(0x1406, -2, GLI_g_SimpleShadowsRLIs[GLI_g_SimpleShadowBegin * 6]);
-        PS2glTexCoordPointer(NbVertices, 0x1406, -2, GLI_g_SimpleShadowsUVs[GLI_g_SimpleShadowBegin * 6]);
+        PS2glNormalPointer(GL_FLOAT, -2, GLI_g_SimpleShadowsRLIs[GLI_g_SimpleShadowBegin * 6]);
+        PS2glTexCoordPointer(NbVertices, GL_FLOAT, -2, GLI_g_SimpleShadowsUVs[GLI_g_SimpleShadowBegin * 6]);
         impPS2glColorPointer(NbVertices, 0x1406, -2, GLI_g_SimpleShadowsRLIs[GLI_g_SimpleShadowBegin * 6]);
-        PS2glVertexPointer(NbVertices, 0x1406, -2, GLI_g_SimpleShadowsPos[GLI_g_SimpleShadowBegin * 6]);
+        PS2glVertexPointer(NbVertices, GL_FLOAT, -2, GLI_g_SimpleShadowsPos[GLI_g_SimpleShadowBegin * 6]);
 
-        PS2glDrawArrays(4, 0, NbVertices);
+        PS2glDrawArrays(GL_TRIANGLES, 0, NbVertices);
 
         NbElementComputed[1]++;
 
@@ -3072,19 +3073,19 @@ void GLI_DRV_SendAllTransparentEITs(void)
     g_gsContext.TEST_1.ZTE = 1;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
     switch (g_PS2glContext.eDepthFunc) {
-        case 0x200:
+        case GL_NEVER:
             zTst = 0;
             break;
-        case 0x207:
+        case GL_ALWAYS:
             zTst = 1;
             break;
-        case 0x203:
+        case GL_LEQUAL:
             zTst = 2;
             break;
-        case 0x201:
+        case GL_LESS:
             zTst = 3;
             break;
-        case 0x202: case 0x204: case 0x205: case 0x206:
+        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
             break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
@@ -3177,7 +3178,7 @@ void GLI_v_DrawMirrorSuperObject(GLD_tdstViewportAttributes_* p_stVpt, HIE_tdstS
 
                                     PS2glDepthMask(1);
 
-                                    PS2glMatrixMode(0x1700);
+                                    PS2glMatrixMode(GL_MODELVIEW);
 
                                     if (g_PS2glContext.uiDmaOmitDataBits & 0x600) {
                                         *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
@@ -3201,7 +3202,7 @@ void GLI_v_DrawMirrorSuperObject(GLD_tdstViewportAttributes_* p_stVpt, HIE_tdstS
                                     g_gsContext.TEST_1.ZTST = 1;
                                     g_gsContext.ModFlgs.TEST_1_Modified = 1;
 
-                                    PS2glBegin(5);
+                                    PS2glBegin(GL_TRIANGLE_STRIP);
 
                                     for (face = 0; face < p_stEIT->xNbFaces; face++)
                                     {
@@ -3280,19 +3281,19 @@ void GLI_v_DrawMirrorSuperObject(GLD_tdstViewportAttributes_* p_stVpt, HIE_tdstS
                                         g_gsContext.TEST_1.ZTE = 1;
                                         g_gsContext.ModFlgs.TEST_1_Modified = 1;
                                         switch (g_PS2glContext.eDepthFunc) {
-                                            case 0x200:
+                                            case GL_NEVER:
                                                 zTst = 0;
                                                 break;
-                                            case 0x207:
+                                            case GL_ALWAYS:
                                                 zTst = 1;
                                                 break;
-                                            case 0x203:
+                                            case GL_LEQUAL:
                                                 zTst = 2;
                                                 break;
-                                            case 0x201:
+                                            case GL_LESS:
                                                 zTst = 3;
                                                 break;
-                                            case 0x202: case 0x204: case 0x205: case 0x206:
+                                            case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
                                                 break;
                                         }
                                         g_gsContext.TEST_1.ZTST = zTst;
@@ -3320,26 +3321,26 @@ void GLI_v_DrawMirrorSuperObject(GLD_tdstViewportAttributes_* p_stVpt, HIE_tdstS
         g_gsContext.TEST_1.ZTE = 1;
         g_gsContext.ModFlgs.TEST_1_Modified = 1;
         switch (g_PS2glContext.eDepthFunc) {
-            case 0x200:
+            case GL_NEVER:
                 zTst = 0;
                 break;
-            case 0x207:
+            case GL_ALWAYS:
                 zTst = 1;
                 break;
-            case 0x203:
+            case GL_LEQUAL:
                 zTst = 2;
                 break;
-            case 0x201:
+            case GL_LESS:
                 zTst = 3;
                 break;
-            case 0x202: case 0x204: case 0x205: case 0x206:
+            case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
                 break;
         }
         g_gsContext.TEST_1.ZTST = zTst;
         g_gsContext.ModFlgs.TEST_1_Modified = 1;
     }
     PS2glDepthMask(1);
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
     PS2glEnd();
     GLI_g_ProjectionMode = 2;
 }

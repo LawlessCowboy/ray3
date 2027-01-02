@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_1 anon_1;
 typedef struct tagGLprimbuf tagGLprimbuf;
@@ -1131,7 +1132,7 @@ void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float
     g_bHasTextureAnimationFinished = 0;
     GLI_DRV_SendMaterialToViewport((GLI_tdstMaterial_*)(GLI_BIG_GLOBALS_hCurrentMaterial = (int)pVisualMaterial));
     GLI_g_DontRefreshAnimated = 0;
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf(a16_fWorldMatrix);
 
     g_PS2glContext.nLightBits &= ~0x400;
@@ -1141,20 +1142,20 @@ void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float
     zTst = 1;
     switch (g_PS2glContext.eDepthFunc)
     {
-    case 0x200: zTst = 0; break;
-    case 0x207: zTst = 1; break;
-    case 0x203: zTst = 2; break;
-    case 0x201: zTst = 3; break;
-    case 0x202:
-    case 0x204:
-    case 0x205:
-    case 0x206:
+    case GL_NEVER: zTst = 0; break;
+    case GL_ALWAYS: zTst = 1; break;
+    case GL_LEQUAL: zTst = 2; break;
+    case GL_LESS: zTst = 3; break;
+    case GL_EQUAL:
+    case GL_GREATER:
+    case GL_NOTEQUAL:
+    case GL_GEQUAL:
         break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
 
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
     PS2glColor4f(0.5f, 0.5f, 0.5f, GLI_BIG_GLOBALS_xGlobalAlpha);
     PS2glTexCoord2f(uvs[0][0], uvs[0][1]);
     PS2glVertex3f(coordinates[0][0], coordinates[0][1], coordinates[0][2]);
@@ -1362,7 +1363,7 @@ void DrawAllIndexedSprites(void)
 
     if (GLI_g_NbOfIndexedSprites == 0) return;
 
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf(&GLI_BIG_GLOBALS_gs_st_CurrentMatrix->stTransformMatrix);
 
     g_PS2glContext.nLightBits &= ~0x400;
@@ -1372,14 +1373,14 @@ void DrawAllIndexedSprites(void)
     zTst = 1;
     switch (g_PS2glContext.eDepthFunc)
     {
-    case 0x200: zTst = 0; break;
-    case 0x207: zTst = 1; break;
-    case 0x203: zTst = 2; break;
-    case 0x201: zTst = 3; break;
-    case 0x202:
-    case 0x204:
-    case 0x205:
-    case 0x206:
+    case GL_NEVER: zTst = 0; break;
+    case GL_ALWAYS: zTst = 1; break;
+    case GL_LEQUAL: zTst = 2; break;
+    case GL_LESS: zTst = 3; break;
+    case GL_EQUAL:
+    case GL_GREATER:
+    case GL_NOTEQUAL:
+    case GL_GEQUAL:
         break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
@@ -1389,12 +1390,12 @@ void DrawAllIndexedSprites(void)
 
     for (i = 0, offset = 0; i < GLI_g_NbOfIndexedSprites; offset += sizeof(GLI_PS2GL_IndexedSprite_), i++)
     {
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadMatrixf(&GLI_BIG_GLOBALS_gs_st_CurrentMatrix->stTransformMatrix);
         GLI_AddNormalInterpolation(NULL);
         pSpr = (GLI_PS2GL_IndexedSprite_*)((char*)GLI_g_IndexedSpriteList + offset);
         GLI_DRV_SendMaterialToViewport(pSpr->hVisualMaterial);
-        PS2glBegin(4);
+        PS2glBegin(GL_TRIANGLES);
         PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
         PS2glTexCoord2f(0.0f, 0.0f);
         PS2glVertex3f(pSpr->points[0][0], pSpr->points[0][1], pSpr->points[0][2]);

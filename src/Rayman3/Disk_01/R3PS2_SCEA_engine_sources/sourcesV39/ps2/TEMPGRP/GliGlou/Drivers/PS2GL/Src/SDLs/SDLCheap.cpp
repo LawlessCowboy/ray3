@@ -11,6 +11,7 @@
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
 #include "r3/MTH3DVec.h"
+#include "r3/GLConst.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -805,7 +806,7 @@ void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, f
 
     GLI_vInitGLProjectionMatrix();
 
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2_M_vMulMatrixColumnsByVector((float (*)[4])(*(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD + 0x20),
         GLI_g_NegVect, ModelView);
     ModelView[3][3] = 1.0f;
@@ -831,19 +832,19 @@ void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, f
         zTst = 1;
         switch (g_PS2glContext.eDepthFunc)
         {
-            case 0x200:
+            case GL_NEVER:
                 zTst = 0;
                 break;
-            case 0x207:
+            case GL_ALWAYS:
                 zTst = 1;
                 break;
-            case 0x203:
+            case GL_LEQUAL:
                 zTst = 2;
                 break;
-            case 0x201:
+            case GL_LESS:
                 zTst = 3;
                 break;
-            case 0x202: case 0x204: case 0x205: case 0x206:
+            case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
                 break;
         }
         g_gsContext.TEST_1.ZTST = zTst;
@@ -866,7 +867,7 @@ void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, f
     for (i = 0; i < NbSprites; i += 20)
         (pParticleList + 4)[i * 2][3] = 0.0f;
 
-    PS2glVertexPointer(NbSprites, 0x1406, -2, pParticleList);
+    PS2glVertexPointer(NbSprites, GL_FLOAT, -2, pParticleList);
     PS2glInternalDrawSpriteArray(NbSprites);
 }
 
@@ -1032,18 +1033,18 @@ void CHEAP_DrawActorInstance__FP24GEO_tdstGeometricObject_PP17MTH4D_tdstMatrix_P
             g_PS2glContext.nLightBits |= 0x400;
             g_PS2glContext.bLightsChanged = 1;
             g_PS2glContext.nLightBits |= 1;
-            PS2glLightfv(0x4000, 0x1202, light_specular0);
+            PS2glLightfv(GL_LIGHT0, GL_SPECULAR, light_specular0);
 
             if (GLI_g_bChromeEffectOnThisLayer)
             {
                 impPS2glHint(0xf10, 0x404);
                 PS2glHint(0xf10, 0x404);
                 pUsedUV = pUVChrome;
-                PS2glTexParameteri(0xde1, 0x2802, 0x2901);
-                PS2glTexParameteri(0xde1, 0x2803, 0x2901);
+                PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+                PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
                 ((C_Sdl*)pCheapSDL)->AddRef(new C_SdlRef_TextureMatrix(GLI_g_NumberInList, (void*)CHEAP_CurrentSO));
                 PS2glEnable(0xba8);
-                PS2glMatrixMode(0x1702);
+                PS2glMatrixMode(GL_TEXTURE);
                 if (GLI_g_ThisLayerHasScrolling)
                     PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
                 else
@@ -1058,15 +1059,15 @@ void CHEAP_DrawActorInstance__FP24GEO_tdstGeometricObject_PP17MTH4D_tdstMatrix_P
             }
 
             impPS2glColorPointer(NbVertices, 0x1406, -2, pUsedUV);
-            PS2glNormalPointer(0x1406, -2, pNormals);
-            PS2glTexCoordPointer(NbVertices, 0x1406, -2, pUsedUV);
-            PS2glVertexPointer(NbVertices, 0x1406, -2, pVOrg);
-            PS2glMatrixMode(0x1700);
+            PS2glNormalPointer(GL_FLOAT, -2, pNormals);
+            PS2glTexCoordPointer(NbVertices, GL_FLOAT, -2, pUsedUV);
+            PS2glVertexPointer(NbVertices, GL_FLOAT, -2, pVOrg);
+            PS2glMatrixMode(GL_MODELVIEW);
             PS2glLoadMatrixf(&GLI_g_DummyNonIDMatrix[0][0]);
             if (bUsingStrips)
-                PS2glDrawArrays(5, 0, NbVertices);
+                PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, NbVertices);
             else
-                PS2glDrawArrays(4, 0, NbVertices);
+                PS2glDrawArrays(GL_TRIANGLES, 0, NbVertices);
 
             ((C_Sdl*)pCheapSDL)->m_NbElements++;
             ((C_Sdl*)pCheapSDL)->m_NbFaces += NbVertices / 3;
@@ -1114,18 +1115,18 @@ void CHEAP_DrawLastSDC__Fv(void)
     g_PS2glContext.nLightBits |= 0x400;
     g_PS2glContext.bLightsChanged = 1;
     g_PS2glContext.nLightBits |= 1;
-    PS2glLightfv(0x4000, 0x1202, light_specular0);
+    PS2glLightfv(GL_LIGHT0, GL_SPECULAR, light_specular0);
 
     impPS2glHint(0xf10, 0x644);
     PS2glHint(0xf10, 0x644);
 
     pUsedUV = pUVChrome;
-    PS2glTexParameteri(0xde1, 0x2802, 0x2901);
-    PS2glTexParameteri(0xde1, 0x2803, 0x2901);
+    PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     ((C_Sdl*)pCheapSDL)->AddRef(new C_SdlRef_TextureIdMatrix(GLI_g_NumberInList, (void*)CHEAP_CurrentSO));
 
     PS2glDisable(0xba8);
-    PS2glMatrixMode(0x1702);
+    PS2glMatrixMode(GL_TEXTURE);
     if (GLI_g_ThisLayerHasScrolling)
         PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
     else
@@ -1134,12 +1135,12 @@ void CHEAP_DrawLastSDC__Fv(void)
     GLI_g_LatestHadAChrome = 0;
     GLI_g_bChromeEffectOnThisLayer = 0;
     impPS2glColorPointer(NbVertices, 0x1406, -2, pUsedUV);
-    PS2glNormalPointer(0x1406, -2, pNormals);
-    PS2glTexCoordPointer(NbVertices, 0x1406, -2, pUsedUV);
-    PS2glVertexPointer(NbVertices, 0x1406, -2, pVOrg);
-    PS2glMatrixMode(0x1700);
+    PS2glNormalPointer(GL_FLOAT, -2, pNormals);
+    PS2glTexCoordPointer(NbVertices, GL_FLOAT, -2, pUsedUV);
+    PS2glVertexPointer(NbVertices, GL_FLOAT, -2, pVOrg);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf(&GLI_g_DummyNonIDMatrix[0][0]);
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
     PS2glEnd();
 
     ((C_Sdl*)pCheapSDL)->m_NbElements++;
@@ -1588,8 +1589,8 @@ void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdstViewportAttributes_* _hVpt,
         ((C_Sdl*)pCheapSDL)->m_bReduce = 1;
         ((C_Sdl*)pCheapSDL)->m_bIsTransparent = 0;
         ((C_Sdl*)pCheapSDL)->Start();
-        PS2glEnable(0xB50);
-        PS2glMatrixMode(0x1700);
+        PS2glEnable(GL_LIGHTING);
+        PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadMatrixf(g_LeftHandedIdentityMatrix);
         CharacterList->SDL = pCheapSDL;
         CHEAP_LastpSDC = 0;

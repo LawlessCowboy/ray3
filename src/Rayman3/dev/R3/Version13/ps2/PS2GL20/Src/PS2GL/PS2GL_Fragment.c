@@ -6,6 +6,7 @@
 
 #include <stddef.h>
 #include "r3/ENG.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -1361,7 +1362,7 @@ void impPS2glClear(unsigned int mask)
     qword.ubData[8] = 0;
     GsSendData(0xE, &qword);
 
-    if (g_stBufferInfo.iAuxBufferBase && g_PS2glContext.eDrawBuffer == 0x409)
+    if (g_stBufferInfo.iAuxBufferBase && g_PS2glContext.eDrawBuffer == GL_AUX0)
     {
         qword.c.r = 0x78;
         qword.c.g = 0x78;

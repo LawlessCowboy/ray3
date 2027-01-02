@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_8 anon_8;
 typedef struct tagGLprimbuf tagGLprimbuf;
@@ -1674,8 +1675,8 @@ void VU1UpdateCullFaceParam(tagGLcontext* pctx)
             ((int*)pctx->pvScreenScale)[1] = 0;
             break;
         }
-        if ((pctx->eCullFaceMode == 0x405 && pctx->eFrontFaceMode == 0x900) ||
-            (pctx->eCullFaceMode == 0x404 && pctx->eFrontFaceMode == 0x901))
+        if ((pctx->eCullFaceMode == GL_BACK && pctx->eFrontFaceMode == 0x900) ||
+            (pctx->eCullFaceMode == GL_FRONT && pctx->eFrontFaceMode == 0x901))
         {
             pctx->pvScreenScale[0][2] = -pctx->pvScreenScale[0][2];
         }

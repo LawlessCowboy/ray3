@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_0 anon_0;
 typedef struct tagListData tagListData;
@@ -4087,7 +4088,7 @@ void impPS2glEndList(void)
     }
     if (!g_PS2glContext.bFinalCompile && g_PS2glListVBuf.nCount)
     {
-        PS2glBegin(0);
+        PS2glBegin(GL_POINTS);
         PS2glEnd();
     }
     g_PS2glContext.bInBeginEndPair = 0;

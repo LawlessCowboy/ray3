@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct AGO2_BeeParticle_ AGO2_BeeParticle_;
 typedef struct AGO2_RainParticle_ AGO2_RainParticle_;
@@ -1443,7 +1444,7 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes_* pViewport, MTH3D_tdstVe
     xAlpha = GLI_xRandom(0.0f, 1.0f);
     GLI_BIG_GLOBALS_xGlobalAlpha = xAlpha;
 
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
     PS2glColor4f(0.5f, 0.5f, 0.5f, xAlpha);
 
     i = 0;

@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_5 anon_5;
@@ -1250,7 +1251,7 @@ void impPS2glDrawBuffer(unsigned int mode)
     switch (mode)
     {
         case 0x409:
-            if (g_PS2glContext.eDrawBuffer == 0x40A)
+            if (g_PS2glContext.eDrawBuffer == GL_AUX1)
             {
                 g_gsContext.FRAME_1.FBW = g_stBufferInfo.iScreenWidth >> 6; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 g_gsContext.XYOFFSET_1.OFX = g_stDoubleBuf.draw01.xyoffset1.OFX; g_gsContext.ModFlgs.XYOFFSET_1_Modified = 1;
@@ -1277,7 +1278,7 @@ void impPS2glDrawBuffer(unsigned int mode)
                 GsUpdate();
             }
 
-            if (g_PS2glContext.eDrawBuffer != 0x409)
+            if (g_PS2glContext.eDrawBuffer != GL_AUX0)
             {
                 g_PS2glContext.eDrawBuffer = mode;
 
@@ -1305,14 +1306,14 @@ void impPS2glDrawBuffer(unsigned int mode)
             break;
 
         case 0x40A:
-            if (g_PS2glContext.eDrawBuffer != 0x40A && g_stBufferInfo.iSecondBufferBase)
+            if (g_PS2glContext.eDrawBuffer != GL_AUX1 && g_stBufferInfo.iSecondBufferBase)
             {
                 g_PS2glContext.eDrawBuffer = mode;
 
                 if (g_PS2glContext.usDontUpdateBits & 0x10)
                     break;
 
-                if (g_PS2glContext.eDrawBuffer != 0x409)
+                if (g_PS2glContext.eDrawBuffer != GL_AUX0)
                 {
                     iOldAux1PSM = g_gsContext.FRAME_1.PSM;
                     iOldZPSM = g_gsContext.ZBUF_1.PSM;
@@ -1362,7 +1363,7 @@ void impPS2glDrawBuffer(unsigned int mode)
                 g_PS2glContext.bMatrixChanged = 1;
                 GsUpdate();
 
-                if (g_PS2glContext.eDrawBuffer == 0x409)
+                if (g_PS2glContext.eDrawBuffer == GL_AUX0)
                 {
                     qOldAlpha = *(anon_3*)&g_gsContext.ALPHA_1;
                     g_gsContext.ALPHA_1.A = 2; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
@@ -1398,7 +1399,7 @@ void impPS2glDrawBuffer(unsigned int mode)
             break;
 
         default:
-            if (g_PS2glContext.eDrawBuffer == 0x409)
+            if (g_PS2glContext.eDrawBuffer == GL_AUX0)
             {
                 g_PS2glContext.eDrawBuffer = mode;
 
@@ -1450,7 +1451,7 @@ void impPS2glDrawBuffer(unsigned int mode)
                 g_gsContext.COLCLAMP.CLAMP = iOldColorClamp; g_gsContext.ModFlgs.COLCLAMP_Modified = 1;
                 GsUpdate();
             }
-            else if (g_PS2glContext.eDrawBuffer == 0x40A)
+            else if (g_PS2glContext.eDrawBuffer == GL_AUX1)
             {
                 g_PS2glContext.eDrawBuffer = mode;
 
@@ -2221,7 +2222,7 @@ void impPS2glAccum(unsigned int op, float value)
                 g_gsContext.ALPHA_1.D = 1; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
                 g_gsContext.ALPHA_1.FIX = 0x80; g_gsContext.ModFlgs.ALPHA_1_Modified = 1;
 
-                qword.i64Data[0] = SCE_GS_SET_TEX0((g_PS2glContext.eBufferReadMode == 0x404) ? g_PS2glContext.iFrameBufferFront : g_PS2glContext.iFrameBufferBack, g_stBufferInfo.iScreenWidth >> 6, iOldPSM, 10, 9, 1, 0, 0, 0, 0, 0, 0);
+                qword.i64Data[0] = SCE_GS_SET_TEX0((g_PS2glContext.eBufferReadMode == GL_FRONT) ? g_PS2glContext.iFrameBufferFront : g_PS2glContext.iFrameBufferBack, g_stBufferInfo.iScreenWidth >> 6, iOldPSM, 10, 9, 1, 0, 0, 0, 0, 0, 0);
 
                 qword.ubData[8] = 6; GsSendData(0xE, &qword);
                 qword.u64Data[0] = 0;
@@ -2231,7 +2232,7 @@ void impPS2glAccum(unsigned int op, float value)
 
                 qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
 
-                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == 0x404) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == GL_FRONT) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 g_gsContext.FRAME_1.PSM = iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 g_PS2glContext.abTex1DChanged[0] = g_PS2glContext.abTex2DChanged[0] = g_PS2glContext.bTexCubeChanged = 1;
                 GsUpdate();
@@ -2262,7 +2263,7 @@ void impPS2glAccum(unsigned int op, float value)
 
                 qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
 
-                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == 0x404) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == GL_FRONT) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 g_gsContext.FRAME_1.PSM = iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 GsUpdate();
                 break;
@@ -2283,13 +2284,13 @@ void impPS2glAccum(unsigned int op, float value)
 
                 qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &qOldAlpha);
 
-                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == 0x404) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == GL_FRONT) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 g_gsContext.FRAME_1.PSM = iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 GsUpdate();
                 break;
 
             case 0x102:
-                if (g_PS2glContext.eDrawBuffer == 0x404)
+                if (g_PS2glContext.eDrawBuffer == GL_FRONT)
                 {
                     g_gsContext.FRAME_1.FBP = g_PS2glContext.iFrameBufferFront >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 }
@@ -2305,7 +2306,7 @@ void impPS2glAccum(unsigned int op, float value)
 
                 g_PS2glContext.abTex1DChanged[0] = g_PS2glContext.abTex2DChanged[0] = g_PS2glContext.bTexCubeChanged = 1;
 
-                if (g_PS2glContext.eDrawBuffer == 0x404)
+                if (g_PS2glContext.eDrawBuffer == GL_FRONT)
                 {
                     g_gsContext.FRAME_1.FBP = g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 }
@@ -2321,7 +2322,7 @@ void impPS2glAccum(unsigned int op, float value)
                 GsUpdate();
                 impPS2glClear(0x4000);
                 *(struct tagAccumVector4*)g_PS2glContext.vColorClearValue = *(struct tagAccumVector4*)vOldColor;
-                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == 0x404) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
+                g_gsContext.FRAME_1.FBP = (g_PS2glContext.eDrawBuffer == GL_FRONT) ? g_PS2glContext.iFrameBufferFront >> 5 : g_PS2glContext.iFrameBufferBack >> 5; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 g_gsContext.FRAME_1.PSM = iOldPSM; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
                 GsFlushBuffer();
                 break;
@@ -2428,8 +2429,8 @@ void AE_Begin(void)
     AE_g_iOldMSK = g_gsContext.FRAME_1.FBMSK;
     if (g_stBufferInfo.iAuxBufferSize)
         PS2glFreeTexBlockSafe(0, g_stBufferInfo.iAuxBufferSize);
-    AE_g_bOldDepthTest = PS2glIsEnabled(0xB71);
-    PS2glDisable(0xB71);
+    AE_g_bOldDepthTest = PS2glIsEnabled(GL_DEPTH_TEST);
+    PS2glDisable(GL_DEPTH_TEST);
     AE_g_qOldAlpha = *(anon_3*)&g_gsContext.ALPHA_1;
 }
 
@@ -2440,7 +2441,7 @@ void AE_End(void)
     g_gsContext.FRAME_1.FBMSK = AE_g_iOldMSK; g_gsContext.ModFlgs.FRAME_1_Modified = 1;
     g_PS2glContext.abTex1DChanged[0] = g_PS2glContext.abTex2DChanged[0] = g_PS2glContext.bTexCubeChanged = 1;
     if (AE_g_bOldDepthTest)
-        PS2glEnable(0xB71);
+        PS2glEnable(GL_DEPTH_TEST);
     AE_g_qOldAlpha.ubData[8] = 0x42; GsSendData(0xE, &AE_g_qOldAlpha);
     *(anon_3*)&g_gsContext.ALPHA_1 = AE_g_qOldAlpha;
     GsUpdate();

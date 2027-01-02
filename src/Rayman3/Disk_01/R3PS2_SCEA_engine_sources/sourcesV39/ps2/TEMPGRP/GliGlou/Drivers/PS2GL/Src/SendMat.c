@@ -5,6 +5,7 @@
 #include "r3/GEO.h"
 #include "r3/GLI.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -1021,10 +1022,10 @@ void SetFogc(void);
             g_gsContext.PRMODE.FGE = 1; \
             g_gsContext.ModFlgs.PRMODE_Modified = 1; \
             *(unsigned char*)g_PS2glContext.pbFogging = 1; \
-            PS2glFogi(0xB65, 0x2601); \
-            PS2glFogf(0xB63, g_fFogStart); \
-            PS2glFogf(0xB64, g_fFogEnd); \
-            PS2glFogfv(0xB66, COLOR); \
+            PS2glFogi(GL_FOG_MODE, GL_LINEAR); \
+            PS2glFogf(GL_FOG_START, g_fFogStart); \
+            PS2glFogf(GL_FOG_END, g_fFogEnd); \
+            PS2glFogfv(GL_FOG_COLOR, COLOR); \
             GLI_g_CurrentFogMode = (ON_MODE); \
         } \
     } \
@@ -1084,7 +1085,7 @@ inline int MTH_M_xRealToLong(float xValue)
 }
 
 #define GLI_M_STATIC_FOG(COLOR) \
-    if (GLI_BIG_GLOBALS_xFogIsOn) { PS2glEnable(0xB60); PS2glFogi(0xB65, 0x2601); PS2glFogf(0xB63, g_fFogStart); PS2glFogf(0xB64, g_fFogEnd); PS2glFogfv(0xB66, COLOR); } else PS2glDisable(0xB60)
+    if (GLI_BIG_GLOBALS_xFogIsOn) { PS2glEnable(GL_FOG); PS2glFogi(GL_FOG_MODE, GL_LINEAR); PS2glFogf(GL_FOG_START, g_fFogStart); PS2glFogf(GL_FOG_END, g_fFogEnd); PS2glFogfv(GL_FOG_COLOR, COLOR); } else PS2glDisable(GL_FOG)
 
 extern void PS2glColorMask(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
 /* PS2GL state changes, inlined in GLI_DRV_SendMaterialToViewport. */
@@ -1306,7 +1307,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
             if (p_stTexture && (p_stSpecParam = (GLI_tdstTexturePS2GL_*)p_stTexture->p_stSpecParam))
             {
                 M_ENABLE_TEXTURE();
-                PS2glBindTexture(0xDE1, p_stSpecParam->TextureID);
+                PS2glBindTexture(GL_TEXTURE_2D, p_stSpecParam->TextureID);
 
                 switch (Operator)
                 {
@@ -1332,7 +1333,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     case 3:
                     case 4:
                         M_ENABLE_BLEND();
-                        PS2glBlendFunc(0x302, 0x303);
+                        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                         PS2glDepthMask(0);
                         M_DISABLE_ALPHATEST();
                         SET_FOGC();
@@ -1343,7 +1344,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                         {
                             M_ENABLE_BLEND();
                             PS2glDepthMask(0);
-                            PS2glBlendFunc(0x302, 0x303);
+                            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                             PS2glSetGsRegister(0x42,
                                 0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
                                 0);
@@ -1395,7 +1396,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                         {
                             M_ENABLE_BLEND();
                             PS2glDepthMask(0);
-                            PS2glBlendFunc(0x302, 0x303);
+                            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                             PS2glSetGsRegister(0x42,
                                 0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
                                 0);
@@ -1413,14 +1414,14 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                 if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
                 {
                     if (pMat->ulTextureProperties & 1)
-                        PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
                     else
-                        PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
 
                     if (pMat->ulTextureProperties & 2)
-                        PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
                     else
-                        PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
 
                     GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
                     PS2GL_g_DontUpdateTexture = 0;
@@ -1442,7 +1443,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     du -= (float)(int)du;
                     dv -= (float)(int)dv;
 
-                    PS2glMatrixMode(0x1702);
+                    PS2glMatrixMode(GL_TEXTURE);
                     PS2glLoadIdentity();
                     PS2glTranslatef(du, dv, 0.0f);
 
@@ -1450,7 +1451,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                 }
                 else if (!g_TextMatrixIsIdentity)
                 {
-                    PS2glMatrixMode(0x1702);
+                    PS2glMatrixMode(GL_TEXTURE);
                     PS2glLoadIdentity();
                     g_TextMatrixIsIdentity = 1;
                 }
@@ -1473,7 +1474,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                 else
                 {
                     M_ENABLE_TEXTURE();
-                    PS2glBindTexture(0xDE1, p_stSpecParam->TextureID);
+                    PS2glBindTexture(GL_TEXTURE_2D, p_stSpecParam->TextureID);
                     GLI_g_p_stLastTexture = (int)p_stTexture;
                     PS2GL_g_DontUpdateTexture = 0;
                 }
@@ -1494,7 +1495,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     du -= (float)(int)du;
                     dv -= (float)(int)dv;
 
-                    PS2glMatrixMode(0x1702);
+                    PS2glMatrixMode(GL_TEXTURE);
                     PS2glLoadIdentity();
                     PS2glTranslatef(du, dv, 0.0f);
 
@@ -1502,7 +1503,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                 }
                 else if (!g_TextMatrixIsIdentity)
                 {
-                    PS2glMatrixMode(0x1702);
+                    PS2glMatrixMode(GL_TEXTURE);
                     PS2glLoadIdentity();
                     g_TextMatrixIsIdentity = 1;
                 }
@@ -1510,14 +1511,14 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                 if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
                 {
                     if (pMat->ulTextureProperties & 1)
-                        PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
                     else
-                        PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
 
                     if (pMat->ulTextureProperties & 2)
-                        PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
                     else
-                        PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
 
                     GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
                     PS2GL_g_DontUpdateTexture = 0;
@@ -1552,7 +1553,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     if (bUseAlpha)
                     {
                         M_ENABLE_BLEND();
-                        PS2glBlendFunc(0x302, 0x303);
+                        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                         PS2glDepthMask(0);
                     }
                     else
@@ -1561,7 +1562,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                         {
                             PS2glDepthMask(1);
                             M_ENABLE_ALPHATEST();
-                            PS2glAlphaFunc(0x204, 0.1f);
+                            PS2glAlphaFunc(GL_GREATER, 0.1f);
                             M_DISABLE_BLEND();
                         }
                         GLI_g_LastTextureMode = 2;
@@ -1574,7 +1575,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     M_ENABLE_BLEND();
                     if (bUseAlpha)
                     {
-                        PS2glBlendFunc(0x302, 1);
+                        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE);
                         PS2glSetGsRegister(0x42, 0x48, 0);
                         M_DISABLE_ALPHATEST();
                         SET_FOG(4, 3, g_fFogColorZero);
@@ -1584,7 +1585,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     {
                         if (Local_LastTextureMode != 4)
                         {
-                            PS2glBlendFunc(0x302, 1);
+                            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE);
                             PS2glSetGsRegister(0x42, 0x8000000068, 0);
                             M_DISABLE_ALPHATEST();
                             SET_FOG(4, 3, g_fFogColorZero);
@@ -1599,7 +1600,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     if (Local_LastTextureMode != 3)
                     {
                         M_ENABLE_BLEND();
-                        PS2glBlendFunc(0x302, 0x303);
+                        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                         PS2glDepthMask(0);
                         M_DISABLE_ALPHATEST();
                     }
@@ -1624,7 +1625,7 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
         M_DISABLE_TEXTURE();
         M_DISABLE_ALPHATEST();
         M_ENABLE_BLEND();
-        PS2glBlendFunc(0x302, 0x303);
+        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         PS2glDepthMask(0);
     }
     else
@@ -1674,26 +1675,26 @@ void SEND_MAT_OPT_OPAQUE(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
         g_gsContext.PRMODE.TME = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBindTexture(0xDE1, *(unsigned int*)p_stSpecParam);
+        PS2glBindTexture(GL_TEXTURE_2D, *(unsigned int*)p_stSpecParam);
         GLI_g_p_stLastTexture = (int)p_stTexture;
         PS2GL_g_DontUpdateTexture = 0;
     }
     if (g_TextMatrixIsIdentity == 0)
     {
-        PS2glMatrixMode(0x1702);
+        PS2glMatrixMode(GL_TEXTURE);
         PS2glLoadIdentity();
         g_TextMatrixIsIdentity = 1;
     }
     if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
     {
         if (pMat->ulTextureProperties & 1)
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
         if (pMat->ulTextureProperties & 2)
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
         GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -1735,26 +1736,26 @@ void SEND_MAT_OPT_NZ(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
         g_gsContext.PRMODE.TME = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBindTexture(0xDE1, *(unsigned int*)p_stSpecParam);
+        PS2glBindTexture(GL_TEXTURE_2D, *(unsigned int*)p_stSpecParam);
         GLI_g_p_stLastTexture = (int)p_stTexture;
         PS2GL_g_DontUpdateTexture = 0;
     }
     if (g_TextMatrixIsIdentity == 0)
     {
-        PS2glMatrixMode(0x1702);
+        PS2glMatrixMode(GL_TEXTURE);
         PS2glLoadIdentity();
         g_TextMatrixIsIdentity = 1;
     }
     if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
     {
         if (pMat->ulTextureProperties & 1)
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
         if (pMat->ulTextureProperties & 2)
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
         GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -1764,7 +1765,7 @@ void SEND_MAT_OPT_NZ(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nEnableBits |= 0x400;
         g_gsContext.TEST_1.ATE = 1;
         g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        PS2glAlphaFunc(0x204, 0.1f);
+        PS2glAlphaFunc(GL_GREATER, 0.1f);
         g_PS2glContext.nEnableBits &= ~0x100;
         g_gsContext.PRMODE.ABE = 0;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
@@ -1797,26 +1798,26 @@ void SEND_MAT_OPT_ADD(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
         g_gsContext.PRMODE.TME = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBindTexture(0xDE1, *(unsigned int*)p_stSpecParam);
+        PS2glBindTexture(GL_TEXTURE_2D, *(unsigned int*)p_stSpecParam);
         GLI_g_p_stLastTexture = (int)p_stTexture;
         PS2GL_g_DontUpdateTexture = 0;
     }
     if (g_TextMatrixIsIdentity == 0)
     {
-        PS2glMatrixMode(0x1702);
+        PS2glMatrixMode(GL_TEXTURE);
         PS2glLoadIdentity();
         g_TextMatrixIsIdentity = 1;
     }
     if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
     {
         if (pMat->ulTextureProperties & 1)
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
         if (pMat->ulTextureProperties & 2)
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
         GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -1859,26 +1860,26 @@ void SEND_MAT_OPT_ALPHA(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
         g_gsContext.PRMODE.TME = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBindTexture(0xDE1, *(unsigned int*)p_stSpecParam);
+        PS2glBindTexture(GL_TEXTURE_2D, *(unsigned int*)p_stSpecParam);
         GLI_g_p_stLastTexture = (int)p_stTexture;
         PS2GL_g_DontUpdateTexture = 0;
     }
     if (g_TextMatrixIsIdentity == 0)
     {
-        PS2glMatrixMode(0x1702);
+        PS2glMatrixMode(GL_TEXTURE);
         PS2glLoadIdentity();
         g_TextMatrixIsIdentity = 1;
     }
     if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
     {
         if (pMat->ulTextureProperties & 1)
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
         if (pMat->ulTextureProperties & 2)
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
         GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -1887,7 +1888,7 @@ void SEND_MAT_OPT_ALPHA(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nEnableBits |= 0x100;
         g_gsContext.PRMODE.ABE = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBlendFunc(0x302, 0x303);
+        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         PS2glDepthMask(0);
         g_PS2glContext.nEnableBits &= ~0x400;
         g_gsContext.TEST_1.ATE = 0;
@@ -1921,7 +1922,7 @@ void SEND_MAT_OPT_MULT_ALPHA(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
         g_gsContext.PRMODE.TME = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBindTexture(0xDE1, *(unsigned int*)p_stSpecParam);
+        PS2glBindTexture(GL_TEXTURE_2D, *(unsigned int*)p_stSpecParam);
         GLI_g_p_stLastTexture = (int)p_stTexture;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -1929,20 +1930,20 @@ void SEND_MAT_OPT_MULT_ALPHA(GLI_tdstMaterial_* hVisualMaterial)
         GLI_g_bChromeEffectOnThisLayer = 1;
     if (g_TextMatrixIsIdentity == 0)
     {
-        PS2glMatrixMode(0x1702);
+        PS2glMatrixMode(GL_TEXTURE);
         PS2glLoadIdentity();
         g_TextMatrixIsIdentity = 1;
     }
     if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
     {
         if (pMat->ulTextureProperties & 1)
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
         if (pMat->ulTextureProperties & 2)
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
         GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -1951,7 +1952,7 @@ void SEND_MAT_OPT_MULT_ALPHA(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nEnableBits |= 0x100;
         g_gsContext.PRMODE.ABE = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBlendFunc(0x302, 0x303);
+        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         PS2glDepthMask(0);
         g_PS2glContext.nEnableBits &= ~0x400;
         g_gsContext.TEST_1.ATE = 0;
@@ -1985,7 +1986,7 @@ void SEND_MAT_OPT_MULT_OPAQUE(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
         g_gsContext.PRMODE.TME = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBindTexture(0xDE1, *(unsigned int*)p_stSpecParam);
+        PS2glBindTexture(GL_TEXTURE_2D, *(unsigned int*)p_stSpecParam);
         GLI_g_p_stLastTexture = (int)p_stTexture;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -1993,20 +1994,20 @@ void SEND_MAT_OPT_MULT_OPAQUE(GLI_tdstMaterial_* hVisualMaterial)
         GLI_g_bChromeEffectOnThisLayer = 1;
     if (g_TextMatrixIsIdentity == 0)
     {
-        PS2glMatrixMode(0x1702);
+        PS2glMatrixMode(GL_TEXTURE);
         PS2glLoadIdentity();
         g_TextMatrixIsIdentity = 1;
     }
     if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
     {
         if (pMat->ulTextureProperties & 1)
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
         if (pMat->ulTextureProperties & 2)
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
         GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -2048,7 +2049,7 @@ void SEND_MAT_OPT_MULT_NZ(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
         g_gsContext.PRMODE.TME = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBindTexture(0xDE1, *(unsigned int*)p_stSpecParam);
+        PS2glBindTexture(GL_TEXTURE_2D, *(unsigned int*)p_stSpecParam);
         GLI_g_p_stLastTexture = (int)p_stTexture;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -2056,20 +2057,20 @@ void SEND_MAT_OPT_MULT_NZ(GLI_tdstMaterial_* hVisualMaterial)
         GLI_g_bChromeEffectOnThisLayer = 1;
     if (g_TextMatrixIsIdentity == 0)
     {
-        PS2glMatrixMode(0x1702);
+        PS2glMatrixMode(GL_TEXTURE);
         PS2glLoadIdentity();
         g_TextMatrixIsIdentity = 1;
     }
     if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
     {
         if (pMat->ulTextureProperties & 1)
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
         if (pMat->ulTextureProperties & 2)
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
         GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -2079,7 +2080,7 @@ void SEND_MAT_OPT_MULT_NZ(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nEnableBits |= 0x400;
         g_gsContext.TEST_1.ATE = 1;
         g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        PS2glAlphaFunc(0x204, 0.1f);
+        PS2glAlphaFunc(GL_GREATER, 0.1f);
         g_PS2glContext.nEnableBits &= ~0x100;
         g_gsContext.PRMODE.ABE = 0;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
@@ -2112,7 +2113,7 @@ void SEND_MAT_OPT_MULT_ADD(GLI_tdstMaterial_* hVisualMaterial)
         g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
         g_gsContext.PRMODE.TME = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBindTexture(0xDE1, *(unsigned int*)p_stSpecParam);
+        PS2glBindTexture(GL_TEXTURE_2D, *(unsigned int*)p_stSpecParam);
         GLI_g_p_stLastTexture = (int)p_stTexture;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -2120,20 +2121,20 @@ void SEND_MAT_OPT_MULT_ADD(GLI_tdstMaterial_* hVisualMaterial)
         GLI_g_bChromeEffectOnThisLayer = 1;
     if (g_TextMatrixIsIdentity == 0)
     {
-        PS2glMatrixMode(0x1702);
+        PS2glMatrixMode(GL_TEXTURE);
         PS2glLoadIdentity();
         g_TextMatrixIsIdentity = 1;
     }
     if (GLI_g_LastCyclingMode != (pMat->ulTextureProperties & 3))
     {
         if (pMat->ulTextureProperties & 1)
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
         if (pMat->ulTextureProperties & 2)
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         else
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
         GLI_g_LastCyclingMode = pMat->ulTextureProperties & 3;
         PS2GL_g_DontUpdateTexture = 0;
     }
@@ -2256,20 +2257,20 @@ void SetStaticFog(void)
     unsigned int hRef;
     if (GLI_BIG_GLOBALS_xFogIsOn != 0)
     {
-        PS2glEnable(0xB60);
-        PS2glFogi(0xB65, 0x2601);
-        PS2glFogf(0xB63, 19.5f);
-        PS2glFogf(0xB64, 47.2f);
+        PS2glEnable(GL_FOG);
+        PS2glFogi(GL_FOG_MODE, GL_LINEAR);
+        PS2glFogf(GL_FOG_START, 19.5f);
+        PS2glFogf(GL_FOG_END, 47.2f);
         PS2glFogiv(0xB66, g_fFogColorDummy);
         hRef = SDL_REF_GetNewFogRef(GLI_g_NumberInList);
         SDL_AddRef(hCurrentSDL, hRef);
     }
     else
     {
-        PS2glEnable(0xB60);
-        PS2glFogi(0xB65, 0x2601);
-        PS2glFogf(0xB63, 19.5f);
-        PS2glFogf(0xB64, 47.2f);
+        PS2glEnable(GL_FOG);
+        PS2glFogi(GL_FOG_MODE, GL_LINEAR);
+        PS2glFogf(GL_FOG_START, 19.5f);
+        PS2glFogf(GL_FOG_END, 47.2f);
         PS2glFogiv(0xB66, g_fFogColorDummy);
         hRef = SDL_REF_GetNewFogRef(GLI_g_NumberInList);
         SDL_AddRef(hCurrentSDL, hRef);
@@ -2358,15 +2359,15 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
 
                 if (p_stTexture && (p_stSpecParam = (GLI_tdstTexturePS2GL_*)p_stTexture->p_stSpecParam))
                 {
-                    PS2glEnable(0xDE1);
-                    PS2glBindTexture(0xDE1, p_stSpecParam->TextureID);
+                    PS2glEnable(GL_TEXTURE_2D);
+                    PS2glBindTexture(GL_TEXTURE_2D, p_stSpecParam->TextureID);
 
                     switch (Operator)
                     {
                         case 2:
                             if (bUseAlpha)
                             {
-                                PS2glEnable(0xBE2);
+                                PS2glEnable(GL_BLEND);
                                 PS2glDepthMask(0);
                                 PS2glSetGsRegister(0x42,
                                     0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
@@ -2375,28 +2376,28 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                             }
                             else
                             {
-                                PS2glDisable(0xBE2);
+                                PS2glDisable(GL_BLEND);
                                 PS2glDepthMask(1);
                                 SetStaticFog();
                             }
-                            PS2glDisable(0xBC0);
+                            PS2glDisable(GL_ALPHA_TEST);
                             break;
 
                         case 3:
                         case 4:
-                            PS2glEnable(0xBE2);
-                            PS2glBlendFunc(0x302, 0x303);
+                            PS2glEnable(GL_BLEND);
+                            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                             PS2glDepthMask(0);
-                            PS2glDisable(0xBC0);
+                            PS2glDisable(GL_ALPHA_TEST);
                             SetStaticFog();
                             break;
 
                         case 8:
                             if (bUseAlpha)
                             {
-                                PS2glEnable(0xBE2);
+                                PS2glEnable(GL_BLEND);
                                 PS2glDepthMask(0);
-                                PS2glBlendFunc(0x302, 0x303);
+                                PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                                 PS2glSetGsRegister(0x42,
                                     0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
                                     0);
@@ -2404,16 +2405,16 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                             }
                             else
                             {
-                                PS2glDisable(0xBE2);
+                                PS2glDisable(GL_BLEND);
                                 PS2glDepthMask(1);
                                 SetStaticFog();
                             }
-                            PS2glEnable(0xBC0);
+                            PS2glEnable(GL_ALPHA_TEST);
                             break;
 
                         case 1:
                         case 7:
-                            PS2glEnable(0xBE2);
+                            PS2glEnable(GL_BLEND);
                             if (bUseAlpha)
                             {
                                 PS2glSetGsRegister(0x42, 0x8000000048, 0);
@@ -2422,22 +2423,22 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                             {
                                 PS2glSetGsRegister(0x42, 0x8000000068, 0);
                             }
-                            PS2glDisable(0xBC0);
+                            PS2glDisable(GL_ALPHA_TEST);
                             GLI_M_STATIC_FOG(g_fFogColorZero);
                             PS2glDepthMask(0);
                             break;
 
                         case 0:
-                            PS2glEnable(0xBE2);
-                            PS2glDisable(0xBC0);
+                            PS2glEnable(GL_BLEND);
+                            PS2glDisable(GL_ALPHA_TEST);
                             PS2glSetGsRegister(0x42, 0x80000000A1, 0);
                             GLI_M_STATIC_FOG(g_fFogColorZero);
                             PS2glDepthMask(0);
                             break;
 
                         case 5:
-                            PS2glEnable(0xBE2);
-                            PS2glDisable(0xBC0);
+                            PS2glEnable(GL_BLEND);
+                            PS2glDisable(GL_ALPHA_TEST);
                             PS2glSetGsRegister(0x42, 0x8000000089, 0);
                             SetStaticFog();
                             PS2glDepthMask(0);
@@ -2446,52 +2447,52 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                         default:
                             if (bUseAlpha)
                             {
-                                PS2glEnable(0xBE2);
+                                PS2glEnable(GL_BLEND);
                                 PS2glDepthMask(0);
-                                PS2glBlendFunc(0x302, 0x303);
+                                PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                                 PS2glSetGsRegister(0x42,
                                     0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
                                     0);
                             }
                             else
                             {
-                                PS2glDisable(0xBE2);
+                                PS2glDisable(GL_BLEND);
                                 PS2glDepthMask(1);
                             }
-                            PS2glDisable(0xBC0);
+                            PS2glDisable(GL_ALPHA_TEST);
                             SetStaticFog();
                             break;
                     }
 
                     if (pMat->ulTextureProperties & 1)
-                        PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
                     else
-                        PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
 
                     if (pMat->ulTextureProperties & 2)
-                        PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
                     else
-                        PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
 
                     PS2GL_g_DontUpdateTexture = 0;
 
                     if (GLI_g_ChristianSlaterMode)
                     {
-                        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-                        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
-                        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-                        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
                     }
                     else
                     {
-                        PS2glTexParameteri(0xDE1, 0x2800, 0x2601);
-                        PS2glTexParameteri(0xDE1, 0x2801, 0x2701);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
                     }
 
                     if (pMat->c_Flags & 2)
                     {
                         PS2glEnable(0xBA8);
-                        PS2glMatrixMode(0x1702);
+                        PS2glMatrixMode(GL_TEXTURE);
                         PS2glLoadIdentity();
                         {
                             float fX = 3.0f;
@@ -2507,7 +2508,7 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     }
                     else
                     {
-                        PS2glMatrixMode(0x1702);
+                        PS2glMatrixMode(GL_TEXTURE);
                         PS2glLoadIdentity();
                     }
                     return;
@@ -2528,8 +2529,8 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     }
                     else
                     {
-                        PS2glEnable(0xDE1);
-                        PS2glBindTexture(0xDE1, p_stSpecParam->TextureID);
+                        PS2glEnable(GL_TEXTURE_2D);
+                        PS2glBindTexture(GL_TEXTURE_2D, p_stSpecParam->TextureID);
                         GLI_g_p_stLastTexture = (int)p_stTexture;
                         PS2GL_g_DontUpdateTexture = 0;
                     }
@@ -2537,7 +2538,7 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     if (hVisualMaterial->lIncrementIsEnable && !(hVisualMaterial && (hVisualMaterial->lMaterialAdditionnalType & 2)))
                     {
                         PS2glEnable(0xBA8);
-                        PS2glMatrixMode(0x1702);
+                        PS2glMatrixMode(GL_TEXTURE);
                         PS2glLoadIdentity();
                         PS2glTranslatef(3.0f, 0.1f, 1.5f);
                         g_TextMatrixIsIdentity = 0;
@@ -2548,51 +2549,51 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     }
                     else
                     {
-                        PS2glMatrixMode(0x1702);
+                        PS2glMatrixMode(GL_TEXTURE);
                         PS2glLoadIdentity();
                         g_TextMatrixIsIdentity = 1;
                     }
 
                     if (pMat->ulTextureProperties & 1)
-                        PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
                     else
-                        PS2glTexParameteri(0xDE1, 0x2802, 0x2900);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
 
                     if (pMat->ulTextureProperties & 2)
-                        PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
                     else
-                        PS2glTexParameteri(0xDE1, 0x2803, 0x2900);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
 
                     PS2GL_g_DontUpdateTexture = 0;
 
                     if (GLI_g_ChristianSlaterMode)
                     {
-                        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-                        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
-                        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-                        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
                     }
                     else
                     {
-                        PS2glTexParameteri(0xDE1, 0x2800, 0x2601);
-                        PS2glTexParameteri(0xDE1, 0x2801, 0x2701);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+                        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
                     }
 
                     if (!(p_stTexture->lTextureCaps & 0x12A) && !(pMat->ulTextureProperties & 0x60))
                     {
                         if (bUseAlpha)
                         {
-                            PS2glEnable(0xBE2);
+                            PS2glEnable(GL_BLEND);
                             PS2glDepthMask(0);
                             PS2glSetGsRegister(0x42, 0x8000000044, 0);
-                            PS2glDisable(0xBC0);
+                            PS2glDisable(GL_ALPHA_TEST);
                             SetStaticFog();
                         }
                         else
                         {
                             PS2glDepthMask(1);
-                            PS2glDisable(0xBC0);
-                            PS2glEnable(0xBE2);
+                            PS2glDisable(GL_ALPHA_TEST);
+                            PS2glEnable(GL_BLEND);
                             PS2glSetGsRegister(0x42, 0x80000000A8, 0);
                             SetStaticFog();
                         }
@@ -2602,36 +2603,36 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     {
                         if (bUseAlpha)
                         {
-                            PS2glEnable(0xBE2);
-                            PS2glBlendFunc(0x302, 0x303);
+                            PS2glEnable(GL_BLEND);
+                            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                             PS2glDepthMask(0);
                         }
                         else
                         {
                             PS2glDepthMask(1);
-                            PS2glEnable(0xBC0);
-                            PS2glAlphaFunc(0x204, 0.1f);
-                            PS2glDisable(0xBE2);
+                            PS2glEnable(GL_ALPHA_TEST);
+                            PS2glAlphaFunc(GL_GREATER, 0.1f);
+                            PS2glDisable(GL_BLEND);
                         }
                         SetStaticFog();
                         return;
                     }
                     else if ((pMat->ulTextureProperties & 0x20) || ((p_stTexture->lTextureCaps & 0x20) == 0x20))
                     {
-                        PS2glEnable(0xBE2);
+                        PS2glEnable(GL_BLEND);
                         if (bUseAlpha)
                         {
-                            PS2glBlendFunc(0x302, 1);
+                            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE);
                             PS2glSetGsRegister(0x42, 0x48, 0);
-                            PS2glDisable(0xBC0);
+                            PS2glDisable(GL_ALPHA_TEST);
                             GLI_M_STATIC_FOG(g_fFogColorZero);
                             PS2glDepthMask(0);
                         }
                         else
                         {
-                            PS2glBlendFunc(0x302, 1);
+                            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE);
                             PS2glSetGsRegister(0x42, 0x8000000068, 0);
-                            PS2glDisable(0xBC0);
+                            PS2glDisable(GL_ALPHA_TEST);
                             GLI_M_STATIC_FOG(g_fFogColorZero);
                             PS2glDepthMask(0);
                         }
@@ -2641,17 +2642,17 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                     {
                         if (strstr(p_stTexture->a255_cFileName, "_ZBUF"))
                         {
-                            PS2glEnable(0xBE2);
-                            PS2glBlendFunc(0x302, 0x303);
+                            PS2glEnable(GL_BLEND);
+                            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                             PS2glDepthMask(1);
-                            PS2glDisable(0xBC0);
+                            PS2glDisable(GL_ALPHA_TEST);
                         }
                         else
                         {
-                            PS2glEnable(0xBE2);
-                            PS2glBlendFunc(0x302, 0x303);
+                            PS2glEnable(GL_BLEND);
+                            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                             PS2glDepthMask(0);
-                            PS2glDisable(0xBC0);
+                            PS2glDisable(GL_ALPHA_TEST);
                         }
                         SetStaticFog();
                         return;
@@ -2669,32 +2670,32 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
 
         if (bUseAlpha)
         {
-            PS2glDisable(0xDE1);
-            PS2glDisable(0xBC0);
-            PS2glEnable(0xBE2);
-            PS2glBlendFunc(0x302, 0x303);
+            PS2glDisable(GL_TEXTURE_2D);
+            PS2glDisable(GL_ALPHA_TEST);
+            PS2glEnable(GL_BLEND);
+            PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
             PS2glDepthMask(0);
         }
         else
         {
-            PS2glDisable(0xBC0);
-            PS2glDisable(0xBE2);
-            PS2glDisable(0xDE1);
+            PS2glDisable(GL_ALPHA_TEST);
+            PS2glDisable(GL_BLEND);
+            PS2glDisable(GL_TEXTURE_2D);
             PS2glDepthMask(1);
         }
         SetStaticFog();
     }
     else
     {
-        PS2glDisable(0xBC0);
-        PS2glDisable(0xBE2);
-        PS2glDisable(0xDE1);
-        PS2glDisable(0xB60);
+        PS2glDisable(GL_ALPHA_TEST);
+        PS2glDisable(GL_BLEND);
+        PS2glDisable(GL_TEXTURE_2D);
+        PS2glDisable(GL_FOG);
         GLI_g_CurrentFogMode = 3;
         PS2glDepthMask(1);
         PS2glDepthMask(0);
-        PS2glDisable(0xB71);
-        PS2glEnable(0xBE2);
+        PS2glDisable(GL_DEPTH_TEST);
+        PS2glEnable(GL_BLEND);
         PS2glSetGsRegister(0x42, 0x2500000068, 0);
     }
 }

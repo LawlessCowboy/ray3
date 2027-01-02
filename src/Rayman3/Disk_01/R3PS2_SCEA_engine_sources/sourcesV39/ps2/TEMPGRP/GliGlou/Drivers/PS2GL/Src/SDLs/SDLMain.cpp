@@ -10,6 +10,7 @@
 #include "r3/GLIMat.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 extern "C" int printf(const char*, ...);
 
 typedef int anon_0;
@@ -1134,19 +1135,19 @@ void C_Sdl::Start(void)
     zTst = 1;
     switch (g_PS2glContext.eDepthFunc)
     {
-        case 0x200:
+        case GL_NEVER:
             zTst = 0;
             break;
-        case 0x207:
+        case GL_ALWAYS:
             zTst = 1;
             break;
-        case 0x203:
+        case GL_LEQUAL:
             zTst = 2;
             break;
-        case 0x201:
+        case GL_LESS:
             zTst = 3;
             break;
-        case 0x202: case 0x204: case 0x205: case 0x206:
+        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
             break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
@@ -1155,7 +1156,7 @@ void C_Sdl::Start(void)
     g_PS2glContext.nEnableBits |= 0x400;
     g_gsContext.TEST_1.ATE = 1;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    PS2glAlphaFunc(0x204, 0.1f);
+    PS2glAlphaFunc(GL_GREATER, 0.1f);
     g_PS2glContext.nEnableBits &= ~0x100;
     g_gsContext.PRMODE.ABE = 0 & 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
@@ -1164,19 +1165,19 @@ void C_Sdl::Start(void)
     PS2GL_SDL_DataBufferToUse = 0;
 
     m_DisplayList = PS2glGenLists(1);
-    PS2glNewList(m_DisplayList, 0x1300);
+    PS2glNewList(m_DisplayList, GL_COMPILE);
 
     if (GLI_g_ChristianSlaterMode)
     {
-        PS2glTexParameteri(0xde1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xde1, 0x2801, 0x2600);
-        PS2glTexParameteri(0xde1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xde1, 0x2801, 0x2600);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     }
     else
     {
-        PS2glTexParameteri(0xde1, 0x2800, 0x2601);
-        PS2glTexParameteri(0xde1, 0x2801, 0x2701);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
     }
 }
 
@@ -1226,19 +1227,19 @@ void C_CharacterSdl::Start(void)
     zTst = 1;
     switch (g_PS2glContext.eDepthFunc)
     {
-        case 0x200:
+        case GL_NEVER:
             zTst = 0;
             break;
-        case 0x207:
+        case GL_ALWAYS:
             zTst = 1;
             break;
-        case 0x203:
+        case GL_LEQUAL:
             zTst = 2;
             break;
-        case 0x201:
+        case GL_LESS:
             zTst = 3;
             break;
-        case 0x202: case 0x204: case 0x205: case 0x206:
+        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
             break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
@@ -1247,25 +1248,25 @@ void C_CharacterSdl::Start(void)
     g_PS2glContext.nEnableBits |= 0x400;
     g_gsContext.TEST_1.ATE = 1;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    PS2glAlphaFunc(0x204, 0.1f);
+    PS2glAlphaFunc(GL_GREATER, 0.1f);
     g_PS2glContext.nEnableBits &= ~0x100;
     g_gsContext.PRMODE.ABE = 0 & 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
 
     m_DisplayList = PS2glGenLists(1);
-    PS2glNewList(m_DisplayList, 0x1300);
+    PS2glNewList(m_DisplayList, GL_COMPILE);
 
     if (GLI_g_ChristianSlaterMode)
     {
-        PS2glTexParameteri(0xde1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xde1, 0x2801, 0x2600);
-        PS2glTexParameteri(0xde1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xde1, 0x2801, 0x2600);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     }
     else
     {
-        PS2glTexParameteri(0xde1, 0x2800, 0x2601);
-        PS2glTexParameteri(0xde1, 0x2801, 0x2701);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
     }
 }
 
@@ -1529,14 +1530,14 @@ void C_Sdl::End(void)
 {
     tagListData** ppListData;
 
-    PS2glDisable(0xB44);
-    PS2glEnable(0xBE2);
-    PS2glBlendFunc(0x302, 0x303);
+    PS2glDisable(GL_CULL_FACE);
+    PS2glEnable(GL_BLEND);
+    PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     PS2glDepthMask(1);
-    PS2glEnable(0xB71);
-    PS2glDisable(0xBE2);
-    PS2glDisable(0xBC0);
-    PS2glDisable(0xB50);
+    PS2glEnable(GL_DEPTH_TEST);
+    PS2glDisable(GL_BLEND);
+    PS2glDisable(GL_ALPHA_TEST);
+    PS2glDisable(GL_LIGHTING);
     g_PS2glContext.bPointLighting = 0;
     PS2glEndList();
     g_PS2glContext.usDontUpdateBits = 0;
@@ -1580,7 +1581,7 @@ void C_Sdl::Draw(int bProcessRefs)
     {
         GLI_g_ProjectionMode = 2;
         GLI_vInitGLProjectionMatrix();
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
         if (GLI_g_MatricesInterpolationTime[SCT_g_DrawingMirrored] == GLI_g_FrameNumber)
         {
             if (SCT_g_DrawingMirrored)
@@ -1621,15 +1622,15 @@ void C_Sdl::Draw(int bProcessRefs)
 
         if (GLI_g_ChristianSlaterMode)
         {
-            PS2glTexParameteri(0xde1, 0x2800, 0x2600);
-            PS2glTexParameteri(0xde1, 0x2801, 0x2600);
-            PS2glTexParameteri(0xde1, 0x2800, 0x2600);
-            PS2glTexParameteri(0xde1, 0x2801, 0x2600);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         }
         else
         {
-            PS2glTexParameteri(0xde1, 0x2800, 0x2601);
-            PS2glTexParameteri(0xde1, 0x2801, 0x2701);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
         }
 
         g_PS2glContext.usDontUpdateBits = 0;
@@ -1705,7 +1706,7 @@ void GLI_vSetOptimizedSDC(int flag)
         g_PS2glContext.uiDmaOmitDataBits = 0;
         g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000;
         GLI_vClearSendMatStates();
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadIdentity();
     }
 }

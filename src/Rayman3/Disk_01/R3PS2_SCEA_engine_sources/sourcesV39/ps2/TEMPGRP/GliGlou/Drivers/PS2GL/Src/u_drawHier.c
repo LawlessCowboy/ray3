@@ -8,6 +8,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -722,15 +723,15 @@ void BuildAllSDLs(void)
 
     if (GLI_g_ChristianSlaterMode)
     {
-        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
-        PS2glTexParameteri(0xDE1, 0x2800, 0x2600);
-        PS2glTexParameteri(0xDE1, 0x2801, 0x2600);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     }
     else
     {
-        PS2glTexParameteri(0xDE1, 0x2800, 0x2601);
-        PS2glTexParameteri(0xDE1, 0x2801, 0x2701);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
     }
     g_PS2glContext.uiStaticDisplayListMaxSize = 30000;
 
@@ -1261,11 +1262,11 @@ void GLI_vDMABufferParseTree(HIE_tdstSuperObject_* pSO)
                 GLI_NbSDLFaces = 0;
                 *phSdl = SDL_GetNew();
                 SDL_Start(*phSdl);
-                PS2glDisable(0xB60);
+                PS2glDisable(GL_FOG);
                 GLI_vUpdateFogFromSector(hSectorObject);
                 GLI_g_NumberInList = 0;
                 GLI_g_DrawingSPO = 0;
-                PS2glDisable(0xB50);
+                PS2glDisable(GL_LIGHTING);
                 DoingMainSector = 1;
                 if (GLI_g_DMA_PreparingOpaque) {
                     GLI_g_DMA_DrawingAllNZ = 0;
@@ -1705,7 +1706,7 @@ void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstEle
             hRef = SDL_REF_GetNewLocalMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
             SDL_AddRef(hCurrentSDL, hRef);
         }
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
 
         GLI_vSendStaticMaterialToViewport(hVisualMaterial);
@@ -1750,13 +1751,13 @@ void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstEle
                 hRef = SDL_REF_GetNewTextureMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
                 SDL_AddRef(hCurrentSDL, hRef);
             }
-            PS2glMatrixMode(0x1702);
+            PS2glMatrixMode(GL_TEXTURE);
             if (GLI_g_ThisLayerHasScrolling)
                 PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
             else
                 PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
             g_TextMatrixIsIdentity = 0;
             GLI_g_LatestHadAChrome = 0;
         }
@@ -1767,7 +1768,7 @@ void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstEle
                 hRef = SDL_REF_GetNewTextureIdMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
                 SDL_AddRef(hCurrentSDL, hRef);
             }
-            PS2glMatrixMode(0x1702);
+            PS2glMatrixMode(GL_TEXTURE);
             if (GLI_g_ThisLayerHasScrolling)
                 PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
             else
@@ -1802,7 +1803,7 @@ void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstEle
                 PS2glHint(0xF10, 0x740);
             }
 
-            PS2glDrawArrays(5, 0, NbRealStripVtx);
+            PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, NbRealStripVtx);
         }
 
         if (GLI_g_bChromeEffectOnThisLayer)
@@ -1812,11 +1813,11 @@ void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstEle
                 hRef = SDL_REF_GetNewTextureIdMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
                 SDL_AddRef(hCurrentSDL, hRef);
             }
-            PS2glMatrixMode(0x1702);
+            PS2glMatrixMode(GL_TEXTURE);
             PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
             g_TextMatrixIsIdentity = 0;
             GLI_g_LatestHadAChrome = 0;
-            PS2glBegin(4);
+            PS2glBegin(GL_TRIANGLES);
             PS2glEnd();
             GLI_g_NumberInList++;
         }
@@ -1968,7 +1969,7 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
             hRef = SDL_REF_GetNewLocalMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
             SDL_AddRef(hCurrentSDL, hRef);
         }
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
 
         GLI_vSendStaticMaterialToViewport(hVisualMaterial);
@@ -2018,13 +2019,13 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
                 hRef = SDL_REF_GetNewTextureMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
                 SDL_AddRef(hCurrentSDL, hRef);
             }
-            PS2glMatrixMode(0x1702);
+            PS2glMatrixMode(GL_TEXTURE);
             if (GLI_g_ThisLayerHasScrolling)
                 PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
             else
                 PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
-            PS2glTexParameteri(0xDE1, 0x2802, 0x2901);
-            PS2glTexParameteri(0xDE1, 0x2803, 0x2901);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+            PS2glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
             g_TextMatrixIsIdentity = 0;
             GLI_g_LatestHadAChrome = 0;
         }
@@ -2035,7 +2036,7 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
                 hRef = SDL_REF_GetNewTextureIdMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
                 SDL_AddRef(hCurrentSDL, hRef);
             }
-            PS2glMatrixMode(0x1702);
+            PS2glMatrixMode(GL_TEXTURE);
             if (GLI_g_ThisLayerHasScrolling)
                 PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
             else
@@ -2068,7 +2069,7 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
             PS2glHint(0xF10, 0x740);
         }
 
-        PS2glDrawArrays(4, 0, NbVertices);
+        PS2glDrawArrays(GL_TRIANGLES, 0, NbVertices);
 
         impPS2glHint(0xF10, 0x341);
         PS2glHint(0xF10, 0x341);
@@ -2080,11 +2081,11 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
                 hRef = SDL_REF_GetNewTextureIdMatrixRef((HIE_tdstSuperObject_*)G_pSO, GLI_g_NumberInList);
                 SDL_AddRef(hCurrentSDL, hRef);
             }
-            PS2glMatrixMode(0x1702);
+            PS2glMatrixMode(GL_TEXTURE);
             PS2glLoadMatrixf(GLI_g_TEXTUREMATRIX_Dummy);
             g_TextMatrixIsIdentity = 0;
             GLI_g_LatestHadAChrome = 0;
-            PS2glBegin(4);
+            PS2glBegin(GL_TRIANGLES);
             PS2glEnd();
             GLI_g_NumberInList++;
         }

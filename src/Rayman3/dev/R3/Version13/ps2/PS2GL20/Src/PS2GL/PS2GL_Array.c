@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -3210,123 +3211,123 @@ void impPS2glDrawElements(unsigned int mode, int count, unsigned int type, void*
 
 void impPS2glInterleavedArrays(unsigned int format, int stride, void* pointer)
 {
-    PS2glEnableClientState(0x8074); /* GL_VERTEX_ARRAY */
-    PS2glDisableClientState(0x8078); /* GL_TEXTURE_COORD_ARRAY */
-    PS2glDisableClientState(0x8075); /* GL_NORMAL_ARRAY */
-    PS2glDisableClientState(0x8076); /* GL_COLOR_ARRAY */
-    PS2glDisableClientState(0x8077); /* GL_INDEX_ARRAY */
-    PS2glDisableClientState(0x8079); /* GL_EDGE_FLAG_ARRAY */
+    PS2glEnableClientState(GL_VERTEX_ARRAY);
+    PS2glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+    PS2glDisableClientState(GL_NORMAL_ARRAY);
+    PS2glDisableClientState(GL_COLOR_ARRAY);
+    PS2glDisableClientState(GL_INDEX_ARRAY);
+    PS2glDisableClientState(GL_EDGE_FLAG_ARRAY);
     switch (format)
     {
     case 0x2A20: /* GL_V2F */
         if (stride == 0)
             stride = 8;
-        PS2glVertexPointer(2, 0x1406, stride, pointer);
+        PS2glVertexPointer(2, GL_FLOAT, stride, pointer);
         break;
     case 0x2A21: /* GL_V3F */
         if (stride == 0)
             stride = 12;
-        PS2glVertexPointer(3, 0x1406, stride, pointer);
+        PS2glVertexPointer(3, GL_FLOAT, stride, pointer);
         break;
     case 0x2A22: /* GL_C4UB_V2F */
-        PS2glEnableClientState(0x8076); /* GL_COLOR_ARRAY */
+        PS2glEnableClientState(GL_COLOR_ARRAY);
         if (stride == 0)
             stride = 12;
-        PS2glColorPointer(4, 0x1401, stride, pointer);
-        PS2glVertexPointer(2, 0x1406, stride, (unsigned char*)pointer + 4);
+        PS2glColorPointer(4, GL_UNSIGNED_BYTE, stride, pointer);
+        PS2glVertexPointer(2, GL_FLOAT, stride, (unsigned char*)pointer + 4);
         break;
     case 0x2A23: /* GL_C4UB_V3F */
-        PS2glEnableClientState(0x8076); /* GL_COLOR_ARRAY */
+        PS2glEnableClientState(GL_COLOR_ARRAY);
         if (stride == 0)
             stride = 16;
-        PS2glColorPointer(4, 0x1401, stride, pointer);
-        PS2glVertexPointer(3, 0x1406, stride, (unsigned char*)pointer + 4);
+        PS2glColorPointer(4, GL_UNSIGNED_BYTE, stride, pointer);
+        PS2glVertexPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 4);
         break;
     case 0x2A24: /* GL_C3F_V3F */
-        PS2glEnableClientState(0x8076); /* GL_COLOR_ARRAY */
+        PS2glEnableClientState(GL_COLOR_ARRAY);
         if (stride == 0)
             stride = 24;
-        PS2glColorPointer(3, 0x1406, stride, pointer);
-        PS2glVertexPointer(3, 0x1406, stride, (unsigned char*)pointer + 12);
+        PS2glColorPointer(3, GL_FLOAT, stride, pointer);
+        PS2glVertexPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 12);
         break;
     case 0x2A25: /* GL_N3F_V3F */
-        PS2glEnableClientState(0x8075); /* GL_NORMAL_ARRAY */
+        PS2glEnableClientState(GL_NORMAL_ARRAY);
         if (stride == 0)
             stride = 24;
-        PS2glNormalPointer(0x1406, stride, pointer);
-        PS2glVertexPointer(3, 0x1406, stride, (unsigned char*)pointer + 12);
+        PS2glNormalPointer(GL_FLOAT, stride, pointer);
+        PS2glVertexPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 12);
         break;
     case 0x2A26: /* GL_C4F_N3F_V3F */
-        PS2glEnableClientState(0x8076); /* GL_COLOR_ARRAY */
-        PS2glEnableClientState(0x8075); /* GL_NORMAL_ARRAY */
+        PS2glEnableClientState(GL_COLOR_ARRAY);
+        PS2glEnableClientState(GL_NORMAL_ARRAY);
         if (stride == 0)
             stride = 40;
-        PS2glColorPointer(4, 0x1406, stride, pointer);
-        PS2glNormalPointer(0x1406, stride, (unsigned char*)pointer + 16);
-        PS2glVertexPointer(3, 0x1406, stride, (unsigned char*)pointer + 28);
+        PS2glColorPointer(4, GL_FLOAT, stride, pointer);
+        PS2glNormalPointer(GL_FLOAT, stride, (unsigned char*)pointer + 16);
+        PS2glVertexPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 28);
         break;
     case 0x2A27: /* GL_T2F_V3F */
-        PS2glEnableClientState(0x8078); /* GL_TEXTURE_COORD_ARRAY */
+        PS2glEnableClientState(GL_TEXTURE_COORD_ARRAY);
         if (stride == 0)
             stride = 20;
-        PS2glTexCoordPointer(2, 0x1406, stride, pointer);
-        PS2glVertexPointer(3, 0x1406, stride, (unsigned char*)pointer + 8);
+        PS2glTexCoordPointer(2, GL_FLOAT, stride, pointer);
+        PS2glVertexPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 8);
         break;
     case 0x2A28: /* GL_T4F_V3F */
-        PS2glEnableClientState(0x8078); /* GL_TEXTURE_COORD_ARRAY */
+        PS2glEnableClientState(GL_TEXTURE_COORD_ARRAY);
         if (stride == 0)
             stride = 32;
-        PS2glTexCoordPointer(4, 0x1406, stride, pointer);
-        PS2glVertexPointer(4, 0x1406, stride, (unsigned char*)pointer + 16);
+        PS2glTexCoordPointer(4, GL_FLOAT, stride, pointer);
+        PS2glVertexPointer(4, GL_FLOAT, stride, (unsigned char*)pointer + 16);
         break;
     case 0x2A29: /* GL_T2F_C4UB_V3F */
-        PS2glEnableClientState(0x8078); /* GL_TEXTURE_COORD_ARRAY */
-        PS2glEnableClientState(0x8076); /* GL_COLOR_ARRAY */
+        PS2glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+        PS2glEnableClientState(GL_COLOR_ARRAY);
         if (stride == 0)
             stride = 24;
-        PS2glTexCoordPointer(2, 0x1406, stride, pointer);
-        PS2glColorPointer(4, 0x1401, stride, (unsigned char*)pointer + 8);
-        PS2glVertexPointer(3, 0x1406, stride, (unsigned char*)pointer + 12);
+        PS2glTexCoordPointer(2, GL_FLOAT, stride, pointer);
+        PS2glColorPointer(4, GL_UNSIGNED_BYTE, stride, (unsigned char*)pointer + 8);
+        PS2glVertexPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 12);
         break;
     case 0x2A2A: /* GL_T2F_C3F_V3F */
-        PS2glEnableClientState(0x8078); /* GL_TEXTURE_COORD_ARRAY */
-        PS2glEnableClientState(0x8076); /* GL_COLOR_ARRAY */
+        PS2glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+        PS2glEnableClientState(GL_COLOR_ARRAY);
         if (stride == 0)
             stride = 32;
-        PS2glTexCoordPointer(2, 0x1406, stride, pointer);
-        PS2glColorPointer(3, 0x1406, stride, (unsigned char*)pointer + 8);
-        PS2glVertexPointer(3, 0x1406, stride, (unsigned char*)pointer + 20);
+        PS2glTexCoordPointer(2, GL_FLOAT, stride, pointer);
+        PS2glColorPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 8);
+        PS2glVertexPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 20);
         break;
     case 0x2A2B: /* GL_T2F_N3F_V3F */
-        PS2glEnableClientState(0x8078); /* GL_TEXTURE_COORD_ARRAY */
-        PS2glEnableClientState(0x8075); /* GL_NORMAL_ARRAY */
+        PS2glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+        PS2glEnableClientState(GL_NORMAL_ARRAY);
         if (stride == 0)
             stride = 32;
-        PS2glTexCoordPointer(2, 0x1406, stride, pointer);
-        PS2glNormalPointer(0x1406, stride, (unsigned char*)pointer + 8);
-        PS2glVertexPointer(3, 0x1406, stride, (unsigned char*)pointer + 20);
+        PS2glTexCoordPointer(2, GL_FLOAT, stride, pointer);
+        PS2glNormalPointer(GL_FLOAT, stride, (unsigned char*)pointer + 8);
+        PS2glVertexPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 20);
         break;
     case 0x2A2C: /* GL_T2F_C4F_N3F_V3F */
-        PS2glEnableClientState(0x8078); /* GL_TEXTURE_COORD_ARRAY */
-        PS2glEnableClientState(0x8076); /* GL_COLOR_ARRAY */
-        PS2glEnableClientState(0x8075); /* GL_NORMAL_ARRAY */
+        PS2glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+        PS2glEnableClientState(GL_COLOR_ARRAY);
+        PS2glEnableClientState(GL_NORMAL_ARRAY);
         if (stride == 0)
             stride = 48;
-        PS2glTexCoordPointer(2, 0x1406, stride, pointer);
-        PS2glColorPointer(3, 0x1406, stride, (unsigned char*)pointer + 8);
-        PS2glNormalPointer(0x1406, stride, (unsigned char*)pointer + 24);
-        PS2glVertexPointer(3, 0x1406, stride, (unsigned char*)pointer + 36);
+        PS2glTexCoordPointer(2, GL_FLOAT, stride, pointer);
+        PS2glColorPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 8);
+        PS2glNormalPointer(GL_FLOAT, stride, (unsigned char*)pointer + 24);
+        PS2glVertexPointer(3, GL_FLOAT, stride, (unsigned char*)pointer + 36);
         break;
     case 0x2A2D: /* GL_T4F_C4F_N3F_V4F */
-        PS2glEnableClientState(0x8078); /* GL_TEXTURE_COORD_ARRAY */
-        PS2glEnableClientState(0x8076); /* GL_COLOR_ARRAY */
-        PS2glEnableClientState(0x8075); /* GL_NORMAL_ARRAY */
+        PS2glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+        PS2glEnableClientState(GL_COLOR_ARRAY);
+        PS2glEnableClientState(GL_NORMAL_ARRAY);
         if (stride == 0)
             stride = 60;
-        PS2glTexCoordPointer(4, 0x1406, stride, pointer);
-        PS2glColorPointer(4, 0x1406, stride, (unsigned char*)pointer + 16);
-        PS2glNormalPointer(0x1406, stride, (unsigned char*)pointer + 32);
-        PS2glVertexPointer(4, 0x1406, stride, (unsigned char*)pointer + 44);
+        PS2glTexCoordPointer(4, GL_FLOAT, stride, pointer);
+        PS2glColorPointer(4, GL_FLOAT, stride, (unsigned char*)pointer + 16);
+        PS2glNormalPointer(GL_FLOAT, stride, (unsigned char*)pointer + 32);
+        PS2glVertexPointer(4, GL_FLOAT, stride, (unsigned char*)pointer + 44);
         break;
     }
 }

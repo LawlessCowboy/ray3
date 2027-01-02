@@ -5,6 +5,7 @@
 #include "r3/GLIMat.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 extern "C" int CD_OpenFile(char* FileName);
 extern "C" unsigned int CD_Length(int FileHandle);
@@ -678,7 +679,7 @@ void C_VertexArrayContainer::UnAcquireAndDraw(unsigned int NbSprites)
         NbVertices = NbSprites * 6;
         GLI_vInitGLProjectionMatrix();
         if (m_bMatrixWasSet) {
-            PS2glMatrixMode(0x1700);
+            PS2glMatrixMode(GL_MODELVIEW);
             PS2glLoadMatrixf((float*)&m_Matrix);
         }
         if (m_pMat) {
@@ -693,14 +694,14 @@ void C_VertexArrayContainer::UnAcquireAndDraw(unsigned int NbSprites)
             GLI_g_AnimatedTextureToUse = (int)pAnimaterTextureToUseSaved;
             switch (g_PS2glContext.eDepthFunc)
             {
-            case 0x200: zTst = 0; break;
-            case 0x207: zTst = 1; break;
-            case 0x203: zTst = 2; break;
-            case 0x201: zTst = 3; break;
-            case 0x202:
-            case 0x204:
-            case 0x205:
-            case 0x206:
+            case GL_NEVER: zTst = 0; break;
+            case GL_ALWAYS: zTst = 1; break;
+            case GL_LEQUAL: zTst = 2; break;
+            case GL_LESS: zTst = 3; break;
+            case GL_EQUAL:
+            case GL_GREATER:
+            case GL_NOTEQUAL:
+            case GL_GEQUAL:
                 break;
             }
             g_gsContext.TEST_1.ZTST = zTst;
@@ -714,10 +715,10 @@ void C_VertexArrayContainer::UnAcquireAndDraw(unsigned int NbSprites)
         }
         g_PS2glContext.uiDmaOmitDataBits = 0;
         g_PS2glContext.uiFastPathBits = 1;
-        PS2glNormalPointer(0x1406, -2, (void*)(((int*)&m_pV[0])[m_CurrentFrameIndex] + m_CurrentIndex * 16));
-        PS2glTexCoordPointer(NbVertices, 0x1406, -2, (void*)(((int*)&m_pT[0])[m_CurrentFrameIndex] + m_CurrentIndex * 16));
-        PS2glColorPointer(NbVertices, 0x1406, -2, (void*)(((int*)&m_pC[0])[m_CurrentFrameIndex] + m_CurrentIndex * 16));
-        PS2glVertexPointer(NbVertices, 0x1406, -2, (void*)(((int*)&m_pV[0])[m_CurrentFrameIndex] + m_CurrentIndex * 16));
+        PS2glNormalPointer(GL_FLOAT, -2, (void*)(((int*)&m_pV[0])[m_CurrentFrameIndex] + m_CurrentIndex * 16));
+        PS2glTexCoordPointer(NbVertices, GL_FLOAT, -2, (void*)(((int*)&m_pT[0])[m_CurrentFrameIndex] + m_CurrentIndex * 16));
+        PS2glColorPointer(NbVertices, GL_FLOAT, -2, (void*)(((int*)&m_pC[0])[m_CurrentFrameIndex] + m_CurrentIndex * 16));
+        PS2glVertexPointer(NbVertices, GL_FLOAT, -2, (void*)(((int*)&m_pV[0])[m_CurrentFrameIndex] + m_CurrentIndex * 16));
         PS2glInternalDrawArrays(4, 0, NbVertices, g_PS2glContext.VertexArray.stride, 1);
         g_PS2glContext.eClippingFunction = 3;
     }
@@ -803,16 +804,16 @@ int C_LoadingScreen::LoadTexture(char* TextureFileName, unsigned int** ppTexture
     PS2glGenTextures(1, pTextureName);
     pHeader = (S_TXR_Header_*)*ppTextureData;
     pData = (unsigned char*)(pHeader + 1);
-    PS2glBindTexture(0xDE1, *pTextureName);
+    PS2glBindTexture(GL_TEXTURE_2D, *pTextureName);
     g_PS2glContext.eTexUserMaintainMode = 2;
     g_PS2glContext.eTexConvMode = 3;
     g_PS2glContext.eClutConvMode = 2;
     if (pHeader->Flags & 1) {
         PS2glColorTableEXT(0xDE1, 0x8058, 0x10, 0x1908, 0x1401, pData);
-        PS2glTexImage2D(0xDE1, 0, 0x1900, pHeader->SizeX, pHeader->SizeY, 0, 0x80E4, 0x1401, pData + 0x40);
+        PS2glTexImage2D(GL_TEXTURE_2D, 0, GL_COLOR_INDEX, pHeader->SizeX, pHeader->SizeY, 0, GL_COLOR_INDEX4_EXT, GL_UNSIGNED_BYTE, pData + 0x40);
     } else {
         PS2glColorTableEXT(0xDE1, 0x8058, 0x100, 0x1908, 0x1401, pData);
-        PS2glTexImage2D(0xDE1, 0, 0x1900, pHeader->SizeX, pHeader->SizeY, 0, 0x80E5, 0x1401, pData + 0x400);
+        PS2glTexImage2D(GL_TEXTURE_2D, 0, GL_COLOR_INDEX, pHeader->SizeX, pHeader->SizeY, 0, GL_COLOR_INDEX8_EXT, GL_UNSIGNED_BYTE, pData + 0x400);
     }
     CD_Close(hFile);
     return 1;

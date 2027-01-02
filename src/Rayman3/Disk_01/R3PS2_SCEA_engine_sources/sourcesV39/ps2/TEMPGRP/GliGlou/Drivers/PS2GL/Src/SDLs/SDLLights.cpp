@@ -9,6 +9,7 @@
 #include "r3/SECT.h"
 #include "r3/GLIMat.h"
 #include "r3/MTH3DVec.h"
+#include "r3/GLConst.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct SDC_VertexArrays_ SDC_VertexArrays_;
@@ -124,14 +125,14 @@ void GLI_vSetDummyLighting(void)
     light_diffuse[2] = 0.4f;
     light_diffuse[3] = 1.0f;
 
-    PS2glLightfv(0x4000, 0x1200, light_ambient0);
-    PS2glLightfv(0x4000, 0x1201, light_diffuse);
-    PS2glLightfv(0x4000, 0x1202, light_specular0);
-    PS2glLighti(0x4000, 0x1205, 0x40);
-    PS2glLightfv(0x4000, 0x1203, light_direction);
+    PS2glLightfv(GL_LIGHT0, GL_AMBIENT, light_ambient0);
+    PS2glLightfv(GL_LIGHT0, GL_DIFFUSE, light_diffuse);
+    PS2glLightfv(GL_LIGHT0, GL_SPECULAR, light_specular0);
+    PS2glLighti(GL_LIGHT0, GL_SPOT_EXPONENT, 0x40);
+    PS2glLightfv(GL_LIGHT0, GL_POSITION, light_direction);
 
     ambientMaterial[0] = ambientMaterial[1] = ambientMaterial[2] = 0.1f;
-    PS2glMaterialfv(0x404, 0x1200, ambientMaterial);
+    PS2glMaterialfv(GL_FRONT, GL_AMBIENT, ambientMaterial);
 }
 
 int GLI_vSetSphericalLight(GLI_tdstLight_* pLight, unsigned int LightID, float (*LightPos)[4][4], float (*LightColor)[4][4], float (*AmbientLight)[4])

@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -1041,10 +1042,10 @@ void PS2glOrtho(float left, float right, float bottom, float top, float zNear, f
 void DefaultHandleReshape(int w, int h)
 {
     PS2glViewport(0, 0, w, h);
-    PS2glMatrixMode(0x1701); /* GL_PROJECTION */
+    PS2glMatrixMode(GL_PROJECTION);
     PS2glLoadIdentity();
     PS2glOrtho(0.0f, (float)w, 0.0f, (float)h, -1.0f, 1.0f);
-    PS2glMatrixMode(0x1700); /* GL_MODELVIEW */
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadIdentity();
 }
 

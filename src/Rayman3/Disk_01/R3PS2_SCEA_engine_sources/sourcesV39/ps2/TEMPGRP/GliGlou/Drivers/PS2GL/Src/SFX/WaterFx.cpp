@@ -12,6 +12,7 @@
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
 #include "r3/MTH3DVec.h"
+#include "r3/GLConst.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
@@ -1750,13 +1751,13 @@ void C_WaterFx::DisplayInSDL(void)
     MTH3D_M_vNullVector(&m_Position.stCol_3);
     m_Position.stCol_3.xW = 1.0f;
     m_Position.stCol_3.xZ = 0.001f;
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf(&m_Position.stCol_0.xX);
 
     hRef = SDL_REF_GetNewLocalMatrixRef(m_pSO, GLI_g_NumberInList);
     SDL_AddRef(hCurrentSDL, hRef);
 
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf(GLI_g_SPOMATRIX_Dummy);
 
     if (m_hMaterial)
@@ -1769,7 +1770,7 @@ void C_WaterFx::DisplayInSDL(void)
     }
     else
     {
-        PS2glDisable(0xde1);
+        PS2glDisable(GL_TEXTURE_2D);
     }
 
     PS2glHint(0xf10, 0x341);
@@ -1779,10 +1780,10 @@ void C_WaterFx::DisplayInSDL(void)
         *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
     }
     g_PS2glContext.uiDmaOmitDataBits = 0x341;
-    PS2glTexCoordPointer(m_NbVertices, 0x1406, -2, (void*)m_pT);
+    PS2glTexCoordPointer(m_NbVertices, GL_FLOAT, -2, (void*)m_pT);
     impPS2glColorPointer(m_NbVertices, 0x1406, -2, (void*)m_pC);
-    PS2glVertexPointer(m_NbVertices, 0x1406, -2, m_pV);
-    PS2glDrawArrays(5, 0, m_NbVertices);
+    PS2glVertexPointer(m_NbVertices, GL_FLOAT, -2, m_pV);
+    PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, m_NbVertices);
     PS2glHint(0xf10, 0);
     if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
     {
@@ -1961,7 +1962,7 @@ void AE_Filter_BrightNess_n_Contrast(float* AE_Bright_Cont)
         if (Colors[i] > 1.0f) Colors[i] = 1.0f;
     }
 
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
     PS2glColor4f(Colors[0], Colors[1], Colors[2], 1.0f);
     PS2glVertex2f(0.0f, 0.0f);
     PS2glVertex2f(100.0f, 0.0f);
@@ -1986,7 +1987,7 @@ void AE_Filter_BrightNess_n_Contrast(float* AE_Bright_Cont)
     {
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0xA1, 0);
 
-        PS2glBegin(4);
+        PS2glBegin(GL_TRIANGLES);
         PS2glColor4f(Colors[0], Colors[1], Colors[2], 1.0f);
         PS2glVertex2f(0.0f, 0.0f);
         PS2glVertex2f(100.0f, 0.0f);

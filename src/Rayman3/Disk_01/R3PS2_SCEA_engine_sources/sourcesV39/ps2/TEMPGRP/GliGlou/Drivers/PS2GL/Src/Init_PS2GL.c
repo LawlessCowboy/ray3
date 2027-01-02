@@ -10,6 +10,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/PS2GL.h"
+#include "r3/GLConst.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
@@ -1370,13 +1371,13 @@ void GLI_fn_vFirstInitOpenGL(void)
 
     PS2glColorMask(1, 1, 1, 1);
     PS2glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-    PS2glClear(0x4100);
+    PS2glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     PS2glColorMask(1, 1, 1, 0);
     PS2glFinish();
     PS2auxSwapBuffers();
     PS2glColorMask(1, 1, 1, 1);
     PS2glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-    PS2glClear(0x4100);
+    PS2glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     PS2glColorMask(1, 1, 1, 0);
     PS2glFinish();
     PS2auxSwapBuffers();
@@ -1465,10 +1466,10 @@ void GLI_v_InformJustLoadedLevel(void)
     GLI_g_FadeTransparency = 1.0f;
     g_BlackScreenUntilNextMap = 5;
 
-    PS2glMatrixMode(0x1701);
+    PS2glMatrixMode(GL_PROJECTION);
     PS2glLoadIdentity();
     PS2glOrtho(0.0f, fWidth, fHeight, 0.0f, 0.0f - 1.0f, 1.0f);
-    PS2glMatrixMode(0x1700);
+    PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadIdentity();
 
     g_PS2glContext.nEnableBits |= 0x800;
@@ -1477,19 +1478,19 @@ void GLI_v_InformJustLoadedLevel(void)
     zTst = 1;
     switch (g_PS2glContext.eDepthFunc)
     {
-        case 0x200:
+        case GL_NEVER:
             zTst = 0;
             break;
-        case 0x207:
+        case GL_ALWAYS:
             zTst = 1;
             break;
-        case 0x203:
+        case GL_LEQUAL:
             zTst = 2;
             break;
-        case 0x201:
+        case GL_LESS:
             zTst = 3;
             break;
-        case 0x202: case 0x204: case 0x205: case 0x206:
+        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
             break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
@@ -1497,7 +1498,7 @@ void GLI_v_InformJustLoadedLevel(void)
     g_PS2glContext.nEnableBits |= 0x100;
     g_gsContext.PRMODE.ABE = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    PS2glBlendFunc(0x302, 0x303);
+    PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200;
     g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
@@ -1508,7 +1509,7 @@ void GLI_v_InformJustLoadedLevel(void)
     g_PS2glContext.bCullfaceChanged = 1;
     g_PS2glContext.nEnableBits &= ~0x2000;
     PS2glDepthMask(0);
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
 
     PS2glColor4f(0.0f, 0.0f, 0.0f, GLI_g_FadeTransparency);
     PS2glVertex2f(0.0f, 0.0f);
@@ -1522,7 +1523,7 @@ void GLI_v_InformJustLoadedLevel(void)
 
     PS2auxSwapBuffers();
 
-    PS2glBegin(4);
+    PS2glBegin(GL_TRIANGLES);
 
     PS2glColor4f(0.0f, 0.0f, 0.0f, GLI_g_FadeTransparency);
     PS2glVertex2f(0.0f, 0.0f);
@@ -1636,10 +1637,10 @@ void GLI_vProcessColoredFade(void)
             }
             if ((GLI_g_fCurrentColoredFadeValue <= 1.0f) && (GLI_g_fCurrentColoredFadeValue > 0.0f))
             {
-                PS2glMatrixMode(0x1701);
+                PS2glMatrixMode(GL_PROJECTION);
                 PS2glLoadIdentity();
                 PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, 0.0f - 1.0f, 1.0f);
-                PS2glMatrixMode(0x1700);
+                PS2glMatrixMode(GL_MODELVIEW);
                 PS2glLoadIdentity();
                 GLI_DRV_vSetCommonGLRenderStates();
 
@@ -1669,12 +1670,12 @@ void GLI_vProcessColoredFade(void)
                 g_PS2glContext.nEnableBits |= 0x100;
                 g_gsContext.PRMODE.ABE = 1;
                 g_gsContext.ModFlgs.PRMODE_Modified = 1;
-                PS2glBlendFunc(0x302, 0x303);
+                PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
                 g_PS2glContext.nEnableBits |= 0x100;
                 g_gsContext.PRMODE.ABE = 1;
                 g_gsContext.ModFlgs.PRMODE_Modified = 1;
-                PS2glBegin(4);
+                PS2glBegin(GL_TRIANGLES);
                 PS2glColor4f(GLI_g_a3_fFadeColor[0], GLI_g_a3_fFadeColor[1], GLI_g_a3_fFadeColor[2], GLI_g_fCurrentColoredFadeValue);
                 PS2glVertex2f(0.0f, 0.0f);
                 PS2glVertex2f(100.0f, 0.0f);
@@ -1801,10 +1802,10 @@ void GLI_vManageStuffForRasters(void)
     {
         g_BlackScreenUntilNextMap--;
 
-        PS2glMatrixMode(0x1701);
+        PS2glMatrixMode(GL_PROJECTION);
         PS2glLoadIdentity();
         PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadIdentity();
 
         GLI_DRV_vSetCommonGLRenderStates();
@@ -1835,12 +1836,12 @@ void GLI_vManageStuffForRasters(void)
         g_PS2glContext.nEnableBits |= 0x100;
         g_gsContext.PRMODE.ABE = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBlendFunc(0x302, 0x303);
+        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
         g_PS2glContext.nEnableBits |= 0x100;
         g_gsContext.PRMODE.ABE = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBegin(4);
+        PS2glBegin(GL_TRIANGLES);
         PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
         PS2glVertex2f(0.0f, 0.0f);
         PS2glColor4f(0.0f, 0.0f, 0.0f, 1.0f);
@@ -1878,10 +1879,10 @@ void GLI_vManageStuffForRasters(void)
             }
         }
 
-        PS2glMatrixMode(0x1701);
+        PS2glMatrixMode(GL_PROJECTION);
         PS2glLoadIdentity();
         PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, 0.0f - 1.0f, 1.0f);
-        PS2glMatrixMode(0x1700);
+        PS2glMatrixMode(GL_MODELVIEW);
         PS2glLoadIdentity();
 
         GLI_DRV_vSetCommonGLRenderStates();
@@ -1912,12 +1913,12 @@ void GLI_vManageStuffForRasters(void)
         g_PS2glContext.nEnableBits |= 0x100;
         g_gsContext.PRMODE.ABE = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBlendFunc(0x302, 0x303);
+        PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
         g_PS2glContext.nEnableBits |= 0x100;
         g_gsContext.PRMODE.ABE = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        PS2glBegin(4);
+        PS2glBegin(GL_TRIANGLES);
         PS2glColor4f(0.0f, 0.0f, 0.0f, GLI_g_CompleteFadeCurrentValue);
         PS2glVertex2f(0.0f, 0.0f);
         PS2glColor4f(0.0f, 0.0f, 0.0f, GLI_g_CompleteFadeCurrentValue);
@@ -1943,19 +1944,19 @@ void GLI_vManageStuffForRasters(void)
     zTst = 1;
     switch (g_PS2glContext.eDepthFunc)
     {
-        case 0x200:
+        case GL_NEVER:
             zTst = 0;
             break;
-        case 0x207:
+        case GL_ALWAYS:
             zTst = 1;
             break;
-        case 0x203:
+        case GL_LEQUAL:
             zTst = 2;
             break;
-        case 0x201:
+        case GL_LESS:
             zTst = 3;
             break;
-        case 0x202: case 0x204: case 0x205: case 0x206:
+        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
             break;
     }
     g_gsContext.TEST_1.ZTST = zTst;
@@ -2313,10 +2314,10 @@ void GLIPS2_vInitOtherVideoStuff(void)
 
     PS2glColorMask(1, 1, 1, 1);
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    PS2glClear(0x4100);
+    PS2glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     PS2glFinish();
     PS2auxSwapBuffers();
-    PS2glClear(0x4100);
+    PS2glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     PS2glColorMask(1, 1, 1, 1);
     PS2glFinish();
     PS2auxSwapBuffers();
@@ -2377,12 +2378,12 @@ void ClearScreenAndWait2Frames(void)
     g_BlackScreenUntilNextMap = 5;
     PS2glColorMask(1, 1, 1, 1);
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    PS2glClear(0x4100);
+    PS2glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     GLI_fn_vEndOfDisplay();
     GLI_vEndOfAI();
     PS2glColorMask(1, 1, 1, 1);
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    PS2glClear(0x4100);
+    PS2glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     GLI_fn_vEndOfDisplay();
     GLI_vEndOfAI();
     g_BlackScreenUntilNextMap = 5;
