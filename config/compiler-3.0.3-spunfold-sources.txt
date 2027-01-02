@@ -43,3 +43,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/fmn/cdread.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/fmn/sceecd.c
 # GameMenu2D/DefineMenu2D.c: moved from unfold to spunfold (user-approved 2027-01-02): szTmp[N] in fn_vDisplayScrollTextMenu2D needs no int cast, and fn_vNextSelection, fn_vPreviousSelection and their NoWrap forms still keep retail's unfolded abGrayed offset; all 36 functions rechecked on Korea, USA and Europe, none lost.
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DefineMenu2D.c
+# GameMenu2D/DisplayMenu2D.c: moved from unfold to spunfold (user-approved 2027-01-02): szTitle1[...] = 0 in DrawTitle needs no int cast, and DrawCurrentPage's control page still keeps retail's addiu v0,v0,0; all 28 functions rechecked on Korea, USA and Europe, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DisplayMenu2D.c
