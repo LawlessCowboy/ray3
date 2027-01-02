@@ -570,49 +570,15 @@ unsigned int M2D_fn_ulGetRevisitEnvironmentNumber(void)
 void fn_vR3RecomputeGlobalScore(void)
 {
     int i;
-    int offset;
-    anon_2 *p;
 
     g_aEnvValue[0].ulScore = 0;
-
-    i = 1;
-    offset = 8;
-    do
-    {
-        p = (anon_2 *)((char *)g_aEnvValue + offset);
-        g_aEnvValue[0].ulScore += p[0].ulScore;
-        g_aEnvValue[0].ulScore += p[1].ulScore;
-        g_aEnvValue[0].ulScore += p[2].ulScore;
-        g_aEnvValue[0].ulScore += p[3].ulScore;
-        g_aEnvValue[0].ulScore += p[4].ulScore;
-        g_aEnvValue[0].ulScore += p[5].ulScore;
-        g_aEnvValue[0].ulScore += p[6].ulScore;
-        g_aEnvValue[0].ulScore += p[7].ulScore;
-        i += 8;
-        offset += 64;
-    } while (i < 2);
-
-    offset = i * 8;
-    if (i < 10)
-    {
-        do
-        {
-            p = (anon_2 *)((char *)g_aEnvValue + offset);
-            g_aEnvValue[0].ulScore += p->ulScore;
-            i++;
-            offset += 8;
-        } while (i < 10);
-    }
-
+    for (i = 1; i < 10; i++)
+        g_aEnvValue[0].ulScore += g_aEnvValue[i].ulScore;
     g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
 }
 
 void fn_vR3SetEnvScoreWithRevisit(unsigned int ulIndE, unsigned int ulScore)
 {
-    int i;
-    int offset;
-    anon_2 *p;
-
     if (ulIndE < 10)
     {
         if (g_RevisitMode != 0)
@@ -638,73 +604,11 @@ void fn_vR3SetEnvScoreWithRevisit(unsigned int ulIndE, unsigned int ulScore)
                 g_aEnvValue[ulIndE].ulScore = ulScore;
             }
 
-            g_aEnvValue[0].ulScore = 0;
-
-            i = 1;
-            offset = 8;
-            do
-            {
-                p = (anon_2 *)((char *)g_aEnvValue + offset);
-                g_aEnvValue[0].ulScore += p[0].ulScore;
-                g_aEnvValue[0].ulScore += p[1].ulScore;
-                g_aEnvValue[0].ulScore += p[2].ulScore;
-                g_aEnvValue[0].ulScore += p[3].ulScore;
-                g_aEnvValue[0].ulScore += p[4].ulScore;
-                g_aEnvValue[0].ulScore += p[5].ulScore;
-                g_aEnvValue[0].ulScore += p[6].ulScore;
-                g_aEnvValue[0].ulScore += p[7].ulScore;
-                i += 8;
-                offset += 64;
-            } while (i < 2);
-
-            offset = i * 8;
-            if (i < 10)
-            {
-                do
-                {
-                    p = (anon_2 *)((char *)g_aEnvValue + offset);
-                    g_aEnvValue[0].ulScore += p->ulScore;
-                    i++;
-                    offset += 8;
-                } while (i < 10);
-            }
-
-            g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
+            fn_vR3InlineRecomputeGlobalScore();
         }
     }
 
-    g_aEnvValue[0].ulScore = 0;
-
-    i = 1;
-    offset = 8;
-    do
-    {
-        p = (anon_2 *)((char *)g_aEnvValue + offset);
-        g_aEnvValue[0].ulScore += p[0].ulScore;
-        g_aEnvValue[0].ulScore += p[1].ulScore;
-        g_aEnvValue[0].ulScore += p[2].ulScore;
-        g_aEnvValue[0].ulScore += p[3].ulScore;
-        g_aEnvValue[0].ulScore += p[4].ulScore;
-        g_aEnvValue[0].ulScore += p[5].ulScore;
-        g_aEnvValue[0].ulScore += p[6].ulScore;
-        g_aEnvValue[0].ulScore += p[7].ulScore;
-        i += 8;
-        offset += 64;
-    } while (i < 2);
-
-    offset = i * 8;
-    if (i < 10)
-    {
-        do
-        {
-            p = (anon_2 *)((char *)g_aEnvValue + offset);
-            g_aEnvValue[0].ulScore += p->ulScore;
-            i++;
-            offset += 8;
-        } while (i < 10);
-    }
-
-    g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
+    fn_vR3InlineRecomputeGlobalScore();
 }
 
 void fn_vR3SetEnvNbCage(unsigned int ulIndE, unsigned int ulNbCage)
@@ -715,42 +619,7 @@ void fn_vR3SetEnvNbCage(unsigned int ulIndE, unsigned int ulNbCage)
 
 unsigned int fn_ulR3GetEnvScore(unsigned int ulIndE)
 {
-    int i;
-    int offset;
-    anon_2 *p;
-
-    g_aEnvValue[0].ulScore = 0;
-
-    i = 1;
-    offset = 8;
-    do
-    {
-        p = (anon_2 *)((char *)g_aEnvValue + offset);
-        g_aEnvValue[0].ulScore += p[0].ulScore;
-        g_aEnvValue[0].ulScore += p[1].ulScore;
-        g_aEnvValue[0].ulScore += p[2].ulScore;
-        g_aEnvValue[0].ulScore += p[3].ulScore;
-        g_aEnvValue[0].ulScore += p[4].ulScore;
-        g_aEnvValue[0].ulScore += p[5].ulScore;
-        g_aEnvValue[0].ulScore += p[6].ulScore;
-        g_aEnvValue[0].ulScore += p[7].ulScore;
-        i += 8;
-        offset += 64;
-    } while (i < 2);
-
-    offset = i * 8;
-    if (i < 10)
-    {
-        do
-        {
-            p = (anon_2 *)((char *)g_aEnvValue + offset);
-            g_aEnvValue[0].ulScore += p->ulScore;
-            i++;
-            offset += 8;
-        } while (i < 10);
-    }
-
-    g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
+    fn_vR3InlineRecomputeGlobalScore();
 
     if (ulIndE < 10)
     {
@@ -762,42 +631,7 @@ unsigned int fn_ulR3GetEnvScore(unsigned int ulIndE)
 
 unsigned int fn_ulR3GetEnvScoreWithRevisit(unsigned int ulIndE)
 {
-    int i;
-    int offset;
-    anon_2 *p;
-
-    g_aEnvValue[0].ulScore = 0;
-
-    i = 1;
-    offset = 8;
-    do
-    {
-        p = (anon_2 *)((char *)g_aEnvValue + offset);
-        g_aEnvValue[0].ulScore += p[0].ulScore;
-        g_aEnvValue[0].ulScore += p[1].ulScore;
-        g_aEnvValue[0].ulScore += p[2].ulScore;
-        g_aEnvValue[0].ulScore += p[3].ulScore;
-        g_aEnvValue[0].ulScore += p[4].ulScore;
-        g_aEnvValue[0].ulScore += p[5].ulScore;
-        g_aEnvValue[0].ulScore += p[6].ulScore;
-        g_aEnvValue[0].ulScore += p[7].ulScore;
-        i += 8;
-        offset += 64;
-    } while (i < 2);
-
-    offset = i * 8;
-    if (i < 10)
-    {
-        do
-        {
-            p = (anon_2 *)((char *)g_aEnvValue + offset);
-            g_aEnvValue[0].ulScore += p->ulScore;
-            i++;
-            offset += 8;
-        } while (i < 10);
-    }
-
-    g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
+    fn_vR3InlineRecomputeGlobalScore();
 
     if (g_RevisitMode != 0)
     {
@@ -810,38 +644,7 @@ unsigned int fn_ulR3GetEnvScoreWithRevisit(unsigned int ulIndE)
     }
     else
     {
-        g_aEnvValue[0].ulScore = 0;
-
-        i = 1;
-        offset = 8;
-        do
-        {
-            p = (anon_2 *)((char *)g_aEnvValue + offset);
-            g_aEnvValue[0].ulScore += p[0].ulScore;
-            g_aEnvValue[0].ulScore += p[1].ulScore;
-            g_aEnvValue[0].ulScore += p[2].ulScore;
-            g_aEnvValue[0].ulScore += p[3].ulScore;
-            g_aEnvValue[0].ulScore += p[4].ulScore;
-            g_aEnvValue[0].ulScore += p[5].ulScore;
-            g_aEnvValue[0].ulScore += p[6].ulScore;
-            g_aEnvValue[0].ulScore += p[7].ulScore;
-            i += 8;
-            offset += 64;
-        } while (i < 2);
-
-        offset = i * 8;
-        if (i < 10)
-        {
-            do
-            {
-                p = (anon_2 *)((char *)g_aEnvValue + offset);
-                g_aEnvValue[0].ulScore += p->ulScore;
-                i++;
-                offset += 8;
-            } while (i < 10);
-        }
-
-        g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
+        fn_vR3InlineRecomputeGlobalScore();
 
         if (ulIndE < 10)
         {
