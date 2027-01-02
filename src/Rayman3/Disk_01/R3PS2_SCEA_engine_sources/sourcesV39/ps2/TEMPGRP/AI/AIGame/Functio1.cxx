@@ -1,58 +1,31 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\Functio1.cxx */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
+#include "r3/DNM.h"
 #include <stddef.h>
-#include "r3/LST2.h"
-#include "r3/GLI.h"
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/IPT.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
-#include "r3/AIIds.h"
 #include "r3/MTH3DVec.h"
 #include "r3/DNMFlags.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct DNM_stDynamics DNM_stDynamics;
-typedef struct DNM_stObstacle DNM_stObstacle;
-typedef struct DNM_stReport DNM_stReport;
-typedef struct SECT_tdstListOfSOCharacters_ SECT_tdstListOfSOCharacters_;
-typedef struct SECT_tdstListOfSOSectorsInActivityInteraction_ SECT_tdstListOfSOSectorsInActivityInteraction_;
-typedef struct SECT_tdstListOfSOSectorsInGraphicInteraction_ SECT_tdstListOfSOSectorsInGraphicInteraction_;
-typedef struct SECT_tdstSector_ SECT_tdstSector_;
 typedef struct __sFILE __sFILE;
-typedef struct stTfmtLineResults_ stTfmtLineResults_;
-typedef struct tdst3dData_ tdst3dData_;
-typedef struct tdstAChannel_ tdstAChannel_;
-typedef struct tdstCollSet_ tdstCollSet_;
 typedef struct tdstDynam_ tdstDynam_;
 typedef struct tdstGetSetParam_ tdstGetSetParam_;
-typedef struct tdstMSSound_ tdstMSSound_;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
-typedef struct tdstStandardGame_ tdstStandardGame_;
 
-/* Shared recovered AI value layout, also used by FuncRay2.cxx. */
-union tduGetSetParam_ {
-    int lValue;
-    unsigned int ulValue;
-    float xValue;
-    MTH3D_tdstVector_ stVectorValue;
-    void* pValue;
-};
 struct tdstGetSetParam_ {
     tduGetSetParam_ uParam;
     tdeVariableType_ eType;
 };
-union tduIdInterpret_ {
-    tdeFuncId_ eFuncId;
-};
-union tduGetSetParamForNode_ {
-    int lValue;
-    unsigned int ulValue;
-    float xValue;
-    void* pValue;
-};
+
 union tduNodeDummy_ {
     tduIdInterpret_ uId;
     tduGetSetParamForNode_ uParam;
@@ -82,206 +55,23 @@ struct stTfmtStatus_ {
 /* Recovered engine prefix and dependencies from 3dData.c; fields beyond the
  * language table are not used here. Preserve the recovered padding evidence. */
 struct GLI_tdstCamera_;
-struct tdstNodeCamera_;
-struct tdstFamilyList_;
-struct tdstAlwaysActiveCharacter_;
-struct tdstNodeMainCharacter_;
-struct tdstViewportManagement_;
-struct _stTimerCount {
-    unsigned long m_ulLowPart; /* +0x0 */
-    /* unsigned long is eight bytes on this compiler. The extractor's
-     * +4..+7 padding overlapped m_ulLowPart and moved the +8 field. */
-    unsigned long m_ulHighPart; /* +0x8 */
-};
-struct tdstEngineTimerStructure_ {
-    unsigned int ulTrameNumber; /* +0x0 */
-    short sTimerHandle; /* +0x4 */
-    unsigned int ulCurrentTimerCount; /* +0x8 */
-    unsigned int ulDeltaTimerCount; /* +0xc */
-    unsigned int a_ulCounter[16]; /* +0x10 */
-    unsigned int ulUsefulDeltaTime; /* +0x50 */
-    unsigned int ulPauseTime; /* +0x54 */
-    float xFrameLength; /* +0x58 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x5c..0x5f */
-    _stTimerCount stRealTimeCount; /* +0x60 */
-    _stTimerCount stPauseTime; /* +0x70 */
-    unsigned int ulTickPerMS; /* +0x80 */
-};
-struct GLD_tdstViewportAttributes_ {
-    unsigned int dwInitialHeight; /* +0x0 */
-    unsigned int dwInitialWidth; /* +0x4 */
-    unsigned int dwHeight; /* +0x8 */
-    unsigned int dwWidth; /* +0xc */
-    unsigned int dwTopInPix; /* +0x10 */
-    unsigned int dwBottomInPix; /* +0x14 */
-    unsigned int dwLeftInPix; /* +0x18 */
-    unsigned int dwRightInPix; /* +0x1c */
-    unsigned int dwTopInPixForClip; /* +0x20 */
-    unsigned int dwBottomInPixForClip; /* +0x24 */
-    unsigned int dwLeftInPixForClip; /* +0x28 */
-    unsigned int dwRightInPixForClip; /* +0x2c */
-    unsigned int dwWidthInPercent; /* +0x30 */
-    unsigned int dwHeightInPercent; /* +0x34 */
-    unsigned int dwClipTopInPix; /* +0x38 */
-    unsigned int dwClipBottomInPix; /* +0x3c */
-    unsigned int dwClipLeftInPix; /* +0x40 */
-    unsigned int dwClipRightInPix; /* +0x44 */
-    unsigned int dwClipTopInPerMille; /* +0x48 */
-    unsigned int dwClipBottomInPerMille; /* +0x4c */
-    unsigned int dwClipLeftInPerMille; /* +0x50 */
-    unsigned int dwClipRightInPerMille; /* +0x54 */
-    int iOffsetPosX; /* +0x58 */
-    int iOffsetPosY; /* +0x5c */
-    int p_cVirtualScreen; /* +0x60 */
-    int lPitch; /* +0x64 */
-    int p_vSpecificToXD; /* +0x68 */
-    short hDevice; /* +0x6c */
-    short hViewport; /* +0x6e */
-};
-struct tdstLanguageStructure_ {
-    char szLanguageCode[20]; /* +0x0 */
-    char szLanguageText[20]; /* +0x14 */
-};
-struct tdstEngineStructure_ {
-    unsigned char eEngineMode; /* +0x0 */
-    char szLevelName[30]; /* +0x1 */
-    char szNextLevelName[30]; /* +0x1f */
-    char szFirstLevelName[30]; /* +0x3d */
-    unsigned char eInputMode; /* +0x5b */
-    unsigned char eDisplayFixMode; /* +0x5c */
-    unsigned int ulDisplayMode; /* +0x60 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x64..0x67 */
-    tdstEngineTimerStructure_ stEngineTimer; /* +0x68 */
-    unsigned char ucNumberOfPlayersInMultiMode; /* +0xf0 */
-    unsigned char ucNumberOfColumnsInMultiMode; /* +0xf1 */
-    unsigned char ucMiniScreenRatioInMultiMode; /* +0xf2 */
-    int a_hSO_CurrentMainPlayers[4]; /* +0xf4 */
-    short hGLDDevice; /* +0x104 */
-    short a_hGLDViewport[5]; /* +0x106 */
-    GLD_tdstViewportAttributes_ a_stViewportAttr[5]; /* +0x110 */
-    int a_p_stGameViewportCamera[5]; /* +0x340 */
-    short a_hGLDFixViewport[5]; /* +0x354 */
-    GLD_tdstViewportAttributes_ a_stFixViewportAttr[5]; /* +0x360 */
-    GLI_tdstSpecificAttributesFor3D_ a_stFixAttributes3D[5]; /* +0x590 */
-    int a_p_stFixCamera[5]; /* +0x5b8 */
-    GLI_tdstSpecificAttributesFor3D_ a_stGameAttributes3D[5]; /* +0x5cc */
-    tdstViewportManagement_* a_hViewportArray; /* +0x5f4 */
-    LST2_tdstAnchorTotdxHandleToNodeCameraDyn hCameraList; /* +0x5f8 */
-    int hDrawSem; /* +0x604 */
-    LST2_tdstAnchorTotdxHandleToFamilyListDyn hFamilyList; /* +0x608 */
-    LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn hAlwaysActiveCharactersList; /* +0x614 */
-    LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn hMainCharacterList; /* +0x620 */
-    HIE_tdstSuperObject_* h_StdCamCaracter; /* +0x62c */
-    HIE_tdstSuperObject_* h_DbgCamCharacter; /* +0x630 */
-    tdstLanguageStructure_* p_stLanguageTable; /* +0x634 */
-    void* hLevelNameList; /* +0x638 */
-    unsigned char _extractor_padding_01[0x1b6b - 0x63c]; /* +0x63c: matrices, level and demo names */
-    unsigned char ucNumberOfDemos; /* +0x1b6b */
-    unsigned char ucNumberOfLevels; /* +0x1b6c */
-    unsigned char ucCurrentLevel; /* +0x1b6d */
-    unsigned char ucPreviousLevel; /* +0x1b6e */
-    unsigned char ucExitIdToQuitPrevLevel; /* +0x1b6f */
-    unsigned char ucLevelGlobalCounter; /* +0x1b70 */
-    unsigned char xDemoMode; /* +0x1b71 */
-    unsigned char ucCurrentLanguage; /* +0x1b72 */
-    unsigned char ucNbLanguages; /* +0x1b73 */
-};
+
 extern "C" tdstEngineStructure_ g_stEngineStructure;
 
-struct tdstEngineObject_;
 struct MAT_tdstTransformation_;
-struct tdstBrain_ { AI_tdstMind_* p_stMind; /* +0x0 */ };
+
 /* Recovered HIE layouts, as in MECTools.c. */
 struct GEO_tdstGeometricObject_;
-struct PO_tdstPhysicalObject_;
-struct IPO_tdstInstanciatedPhysicalObject_;
-struct SECT_tdstSector_;
 struct GLI_tdstLight_;
 struct HIE_tdstModifierObject_;
 
-struct tdstStandardGame_ {
-    int otObjectFamilyType; /* +0x0 */
-    int otObjectModelType; /* +0x4 */
-    int otObjectPersonalType; /* +0x8 */
-    HIE_tdstSuperObject_* h_SuperObject; /* +0xc */
-    unsigned char eInitFlagWhenOutOfZone; /* +0x10 */
-    unsigned char eInitFlagWhenDeadOrTaken; /* +0x11 */
-    unsigned int ulLastTrame; /* +0x14 */
-    unsigned int ubf32Capabilities; /* +0x18 */
-    unsigned char ucTractionFactor; /* +0x1c */
-    unsigned char ucHitPoints; /* +0x1d */
-    unsigned char ucHitPointsMax; /* +0x1e */
-    unsigned char ucHitPointsMaxMax; /* +0x1f */
-    unsigned int ulCustomBits; /* +0x20 */
-    unsigned int ulAICustomBits; /* +0x24 */
-    unsigned char ucPlatFormType; /* +0x28 */
-    unsigned char ucMiscFlags; /* +0x29 */
-    unsigned char ucTransparencyZoneMin; /* +0x2a */
-    unsigned char ucTransparencyZoneMax; /* +0x2b */
-    unsigned int ulSaveCustomBits; /* +0x2c */
-    unsigned int ulSaveAICustomBits; /* +0x30 */
-    unsigned char ucSaveHitPoints; /* +0x34 */
-    unsigned char ucSaveHitPointsMax; /* +0x35 */
-    unsigned char ucSaveMiscFlags; /* +0x36 */
-    unsigned char ucTooFarLimit; /* +0x37 */
-    unsigned char ucImportance; /* +0x38 */
-    unsigned char ucOptional; /* +0x39 */
-    float a_xCustomFloats[2]; /* +0x3c */
-    int a_lCustomLongs[2]; /* +0x44 */
-    MTH3D_tdstVector_ a_stCustomVectors[2]; /* +0x4c */
-};
-struct tdstAChannel_ {
-    HIE_tdstSuperObject_* hSupObject; /* +0x0 */
-    unsigned char _pad_04[0x8c - 0x4];
-};
-struct tdst3dData_ {
-    unsigned char _pad_00[0x84];
-    float xCurrentFrame; /* +0x84 */
-    unsigned char _pad_01[0xa8 - 0x88];
-    tdstAChannel_* hArrayOfChannels; /* +0xa8 */
-    unsigned char _pad_01b[0x182 - 0xac];
-    unsigned char ucBrainComputationFrequency; /* +0x182 */
-    unsigned char _pad_02[0x196 - 0x183];
-    unsigned char ucLightComputationFrequency; /* +0x196 */
-};
-struct tdstEngineObject_ {
-    tdst3dData_* h_3dData; /* +0x0 */
-    tdstStandardGame_* h_StandardGame; /* +0x4 */
-    tdstDynam_* h_Dynam; /* +0x8 */
-    tdstBrain_* h_Brain; /* +0xc */
-    void* h_Cineinfo; /* +0x10 */
-    tdstCollSet_* h_CollSet; /* +0x14 */
-    void* h_MSWay; /* +0x18 */
-    void* h_MSLight; /* +0x1c */
-    void* h_SectInfo; /* +0x20 */
-    void* h_Micro; /* +0x24 */
-    tdstMSSound_* h_MSSound; /* +0x28 */
-};
 extern "C" void fn_vOnAIErm_M_UpdateLastError(int FatalErrorNum, void* szMsg);
 
-struct tdstMSSound_ { int dummy; };
 extern "C" int fn_xMSSoundGetBackGroundDistance(tdstMSSound_*);
 extern "C" int fn_xMSSoundGetSaturationDistance(tdstMSSound_*);
 extern "C" HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_*);
 extern "C" HIE_tdstSuperObject_* fn_hSuperObjectGetLastCollidedCharacter(HIE_tdstSuperObject_*);
-struct DNM_stObstacle {
-    float m_xRate; /* +0x0 */
-    MTH3D_tdstVector_ m_stNorm; /* +0x4 */
-    MTH3D_tdstVector_ m_stContact; /* +0x10 */
-    void* hMyMaterial; /* +0x1c */
-    void* hCollidedMaterial; /* +0x20 */
-    HIE_tdstSuperObject_* mp_stSupObj; /* +0x24 */
-};
-struct DNM_stReport {
-    unsigned int m_ulPrevSurfaceState; /* +0x0 */
-    unsigned int m_ulCurrSurfaceState; /* +0x4 */
-    DNM_stObstacle m_stObstacle; /* +0x8 */
-    DNM_stObstacle m_stGround; /* +0x30 */
-    DNM_stObstacle m_stWall; /* +0x58 */
-    DNM_stObstacle m_stCharacter; /* +0x80 */
-    DNM_stObstacle m_stWater; /* +0xa8 */
-    DNM_stObstacle m_stCeil; /* +0xd0 */
-};
+
 extern "C" DNM_stReport* fn_pstGetDNMReport(HIE_tdstSuperObject_*);
 extern "C" unsigned char fn_ucCollSetGetCollComputeFrequency(tdstCollSet_*);
 extern "C" unsigned char fn_ucCollSetGetColliderType(tdstCollSet_*);
@@ -367,49 +157,14 @@ extern "C" unsigned char fn_ucSetDsgVar(unsigned char, unsigned char, AI_tdstMin
 extern "C" short TFMT_wPositionModulesAccordingToText(stTfmtStatus_*, HIE_tdstSuperObject_*, char*, int, int, float, stTfmtLineResults_*, short);
 extern "C" unsigned char IPT_fn_ucScanForAnASCIIKey(void);
 extern "C" size_t strlen(const char*);
-struct stTfmtLineResults_ {
-    short wStartChar; /* +0x0 */
-    short wEndChar; /* +0x2 */
-    MTH3D_tdstVector_ stLineOrigin; /* +0x4 */
-};
+
 extern "C" unsigned char fn_bIsTransitionInProgress(void);
 extern "C" void fn_vComputeCollideResult(HIE_tdstSuperObject_*, int);
 extern "C" int GMT_fn_hGetCollideMaterialIdentifier(int);
-/* Sector list / border layouts as seen by the retail collide code. */
-struct SECT_tdstSectorElement_ {
-    unsigned char ucField0; /* +0x0 */
-    unsigned char ucField1; /* +0x1 */
-    signed char ucType; /* +0x2 */
-    void* hSector; /* +0x4 */
-};
-struct SECT_tdstCharElement_ {
-    HIE_tdstSuperObject_* hSuperObject; /* +0x0 */
-    struct SECT_tdstCharElement_* p_stNextElement; /* +0x4 */
-};
-struct SECT_tdstBorderData_ {
-    SECT_tdstCharElement_* p_stFirstElement; /* +0x0 */
-};
-struct SECT_tdstBorder_ {
-    void* hField0; /* +0x0 */
-    SECT_tdstBorderData_* p_stBorder; /* +0x4 */
-};
-struct SECT_tdstSectorList_ {
-    SECT_tdstCharElement_* p_stFirstElement; /* +0x0 */
-    char aPad[0x1c];
-    SECT_tdstSectorElement_* p_aElement; /* +0x20 */
-    unsigned int ulNbElement; /* +0x24 */
-    char aPad2[8];
-    SECT_tdstBorder_** p_aBorder; /* +0x30 */
-    unsigned int ulNbBorder; /* +0x34 */
-};
-struct SECT_tdstSector_ {
-    void* hField0; /* +0x0 */
-    SECT_tdstSectorList_* p_stSectorList; /* +0x4 */
-};
 extern "C" {
     extern HIE_tdstSuperObject_* SECT_hFatherSector;
     extern unsigned int g_ulSpoMask;
-    extern SECT_tdstSector_* SECT_fn_hResearchInWhatSectorIAm(void*, MTH3D_tdstVector_*);
+    extern HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(void*, MTH3D_tdstVector_*);
     extern int SECT_fn_bIsThisSectorVirtual(void*);
     extern void SECT_fn_vGetMinPointInBorder(void*, MTH3D_tdstVector_*);
     extern void SECT_fn_vGetMaxPointInBorder(void*, MTH3D_tdstVector_*);
@@ -500,13 +255,13 @@ inline unsigned char fn_bf1StandardGameGetIsActive(tdstStandardGame_* h_StdGame)
 void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
 {
     HIE_tdstSuperObject_* hSuperObjectHit;
-    SECT_tdstCharElement_* hCharacterList;
-    void* hSector1;
-    SECT_tdstSectorElement_* hList;
-    SECT_tdstSector_* hSector;
+    SECT_tdstListOfSOCharacters_* hCharacterList;
+    HIE_tdstSuperObject_* hSector1;
+    SECT_tdstListOfSOSectorsInGraphicInteraction_* hList;
+    HIE_tdstSuperObject_* hSector;
     int i;
     GMT_tdstCollideMaterial_* hColMatHit = NULL;
-    SECT_tdstBorder_** hInterList;
+    SECT_tdstListOfSOSectorsInActivityInteraction_* hInterList;
     HIE_tdstSuperObject_* hCurrentPerso;
     MTH3D_M_vNullVector(&g_stCollideResultPoint);
     MTH3D_M_vNullVector(&g_stCollideResultVector);
@@ -522,9 +277,9 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
         } else {
             HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSector,
                 &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &hColMatHit);
-            for (i = hSector->p_stSectorList->ulNbElement, hList = hSector->p_stSectorList->p_aElement; i > 0; i--, hList++) {
-                if (hList->ucType == 2) { break; }
-                hSector1 = hList->hSector;
+            for (i = hSector->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt, hList = hSector->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction.hFirstElementOpt; i > 0; i--, hList++) {
+                if (hList->cDisplayMode == 2) { break; }
+                hSector1 = hList->hPointerOfSectorSO;
                 if (!SECT_fn_bIsThisSectorVirtual(hSector1)) {
                     HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSector1,
                         &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &hColMatHit);
@@ -537,9 +292,9 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
         }
     }
     g_ulSpoMask = 0;
-    for (i = 0, hCharacterList = hSector->p_stSectorList->p_stFirstElement; hCharacterList != NULL; i++,
-        hCharacterList = hCharacterList->p_stNextElement) {
-        hCurrentPerso = hCharacterList->hSuperObject;
+    for (i = 0, hCharacterList = hSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacterList != NULL; i++,
+        hCharacterList = hCharacterList->hNextBrotherDyn) {
+        hCurrentPerso = hCharacterList->hPointerOfCharacter;
         if (hCurrentPerso != hSender) {
             if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x10)
                 && fn_bf1StandardGameGetIsActive(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame)) {
@@ -555,17 +310,17 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject_* hSender, int lCollideType)
             }
         }
     }
-    for (i = hSector->p_stSectorList->ulNbBorder, hInterList = hSector->p_stSectorList->p_aBorder; i > 0; i--, hInterList++) {
+    for (i = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt, hInterList = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; i--, hInterList++) {
         MTH3D_tdstVector_ stMin, stMax;
-        SECT_tdstBorderData_* hSectorObject;
-        hSector1 = *hInterList;
-        hSectorObject = (*hInterList)->p_stBorder;
+        SECT_tdstSector_* hSectorObject;
+        hSector1 = hInterList->hPointerOfSectorSO;
+        hSectorObject = hInterList->hPointerOfSectorSO->hLinkedObject.p_stSector;
         SECT_fn_vGetMinPointInBorder(hSectorObject, &stMin);
         SECT_fn_vGetMaxPointInBorder(hSectorObject, &stMax);
         if (INT_fn_bDetectIntersectSegmentWithBox(&g_stCollideParameterPoint, &g_stCollideParameterVector, &stMin,
                 &stMax, NULL)) {
-            for (hCharacterList = ((SECT_tdstBorder_*)hSector1)->p_stBorder->p_stFirstElement; hCharacterList != NULL; hCharacterList = hCharacterList->p_stNextElement) {
-                HIE_tdstSuperObject_* hCurrentPerso = hCharacterList->hSuperObject;
+            for (hCharacterList = hSector1->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacterList != NULL; hCharacterList = hCharacterList->hNextBrotherDyn) {
+                HIE_tdstSuperObject_* hCurrentPerso = hCharacterList->hPointerOfCharacter;
                 if (hCurrentPerso != hSender) {
                     if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x10)
                         && fn_bf1StandardGameGetIsActive(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame)) {
@@ -1122,12 +877,12 @@ tdstNodeInterpret_* fn_p_stCollideCommunicationFunc(HIE_tdstSuperObject_* p_Supe
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         wIndex = (short)p_stValue->uParam.lValue;
         if (_hCollSet) {
-            p_stValue->uParam.pValue = (fn_stCollSetGetColliderActor(_hCollSet,
-                wIndex) == NULL) ? NULL : ((fn_stCollSetGetColliderActor(_hCollSet, wIndex)->ulTypeOfLinkedObject != 2) ? NULL : (void*)fn_stCollSetGetColliderActor(_hCollSet,
+            p_stValue->uParam.p_stEngObjValue = (fn_stCollSetGetColliderActor(_hCollSet,
+                wIndex) == NULL) ? NULL : ((fn_stCollSetGetColliderActor(_hCollSet, wIndex)->ulTypeOfLinkedObject != 2) ? NULL : fn_stCollSetGetColliderActor(_hCollSet,
                 wIndex)->hLinkedObject.p_stCharacter);
             p_stValue->eType = E_vt_Perso;
         } else {
-            p_stValue->uParam.pValue = NULL;
+            p_stValue->uParam.p_stEngObjValue = NULL;
             p_stValue->eType = E_vt_Perso;
         }
         break;
@@ -1172,37 +927,7 @@ tdstNodeInterpret_* fn_p_stGetPersoSighting(HIE_tdstSuperObject_* p_SuperObjPers
 
 /* Recovered DNM_stDynamics layout (DNMDynam.c); blocks not used here are
  * kept as padding. */
-struct DNM_stDynamicsBaseBlock {
-    int m_lObjectType; /* +0x0 */
-    int m_pCurrentIdCard; /* +0x4 */
-    unsigned int ulFlags; /* +0x8 */
-    unsigned int ulEndFlags; /* +0xc */
-    float m_xGravity; /* +0x10 */
-    float m_xSlopeLimit; /* +0x14 */
-    float m_xCosSlope; /* +0x18 */
-    float m_xSlide; /* +0x1c */
-    float m_xRebound; /* +0x20 */
-    MTH3D_tdstVector_ m_stImposeSpeed; /* +0x24 */
-    MTH3D_tdstVector_ m_stProposeSpeed; /* +0x30 */
-    MTH3D_tdstVector_ m_stPreviousSpeed; /* +0x3c */
-    MTH3D_tdstVector_ m_stScale; /* +0x48 */
-    MTH3D_tdstVector_ m_stSpeedAnim; /* +0x54 */
-    unsigned char _pad60[0x170 - 0x60]; /* +0x60 */
-};
-struct DNM_stDynamicsAdvancedBlock {
-    float m_xInertiaX; /* +0x0 */
-    float m_xInertiaY; /* +0x4 */
-    float m_xInertiaZ; /* +0x8 */
-    float m_xStreamPrority; /* +0xc */
-    float m_xStreamFactor; /* +0x10 */
-    float m_xSlideFactorX; /* +0x14 */
-    float m_xSlideFactorY; /* +0x18 */
-    float m_xSlideFactorZ; /* +0x1c */
-    float m_xPreviousSlide; /* +0x20 */
-    MTH3D_tdstVector_ m_stMaxSpeed; /* +0x24 */
-    MTH3D_tdstVector_ m_stStreamSpeed; /* +0x30 */
-    unsigned char _pad3c[0x90 - 0x3c]; /* +0x3c */
-};
+
 struct DNM_stDynamicsComplexBlock {
     float m_xTiltIntensity; /* +0x0 */
     float m_xTiltInertia; /* +0x4 */
@@ -1211,6 +936,7 @@ struct DNM_stDynamicsComplexBlock {
 struct DNM_stDynamics {
     DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock; /* +0x0 */
     DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock; /* +0x170 */
+    unsigned char _pad1f8[8]; /* +0x1f8 */
     DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock; /* +0x200 */
 };
 extern "C" tdstNodeInterpret_* fn_p_stSwapNextParameter(tdstNodeInterpret_*);
@@ -1662,9 +1388,9 @@ tdstNodeInterpret_* fn_p_stGetLastCollisionActor(HIE_tdstSuperObject_* p_SuperOb
     eFuncId = p_stTree[-1].uDummy.uId.eFuncId;
     if (eFuncId == eFunc_GetLastCollisionActor) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject(((tdstEngineObject_*)stParam.uParam.pValue)->h_StandardGame);
+        p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
         p_SuperObjCollidedActor = fn_hSuperObjectGetLastCollidedCharacter(p_SuperObjPersoTreated);
-        p_stValue->uParam.pValue = (p_SuperObjCollidedActor == NULL) ? NULL : ((p_SuperObjCollidedActor->ulTypeOfLinkedObject != 2) ? NULL : (void*)p_SuperObjCollidedActor->hLinkedObject.p_stCharacter);
+        p_stValue->uParam.p_stEngObjValue = (p_SuperObjCollidedActor == NULL) ? NULL : ((p_SuperObjCollidedActor->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjCollidedActor->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     }
@@ -1728,7 +1454,7 @@ tdstNodeInterpret_* fn_p_stGetCollision(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stValue->eType = E_vt_Vector;
         break;
     case eFunc_GetCollisionPerso:
-        p_stValue->uParam.pValue = (g_hSuperObjectHit == NULL) ? NULL : ((g_hSuperObjectHit->ulTypeOfLinkedObject != 2) ? NULL : (void*)g_hSuperObjectHit->hLinkedObject.p_stCharacter);
+        p_stValue->uParam.p_stEngObjValue = (g_hSuperObjectHit == NULL) ? NULL : ((g_hSuperObjectHit->ulTypeOfLinkedObject != 2) ? NULL : g_hSuperObjectHit->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         break;
     }
@@ -2201,7 +1927,7 @@ tdstNodeInterpret_* fn_p_GetCollidedSPO(HIE_tdstSuperObject_* p_SuperObjPerso, t
             break;
         }
     }
-    p_stValue->uParam.pValue = p_CollidedSPO;
+    p_stValue->uParam.hSuperObject = p_CollidedSPO;
     p_stValue->eType = E_vt_SuperObject;
     return p_stTree;
 }
@@ -2225,7 +1951,7 @@ tdstNodeInterpret_* fn_p_GetHierarchyLink(HIE_tdstSuperObject_* p_SuperObjPerso,
         do {
             hFather = hFather->hFatherDyn;
         } while (hFather != NULL && hFather->ulTypeOfLinkedObject != 2);
-        p_stValue->uParam.pValue = (hFather == NULL) ? NULL : ((hFather->ulTypeOfLinkedObject != 2) ? NULL : (void*)hFather->hLinkedObject.p_stCharacter);
+        p_stValue->uParam.p_stEngObjValue = (hFather == NULL) ? NULL : ((hFather->ulTypeOfLinkedObject != 2) ? NULL : hFather->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     default:
@@ -2492,7 +2218,7 @@ tdstNodeInterpret_* fn_p_stGetButtonName(HIE_tdstSuperObject_* p_SuperObjPerso, 
 {
     tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    p_stValue->uParam.pValue = IPT_fn_szGetStringOf((IPT_tdstEntryElement_*)stParam.uParam.pValue);
+    p_stValue->uParam.szString = (int)IPT_fn_szGetStringOf((IPT_tdstEntryElement_*)stParam.uParam.lValue);
     p_stValue->eType = E_vt_String;
     return p_stTree;
 }
@@ -2522,7 +2248,7 @@ tdstNodeInterpret_* fn_p_stGetLanguageText(HIE_tdstSuperObject_* p_SuperObjPerso
 {
     tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    p_stValue->uParam.pValue = g_stEngineStructure.p_stLanguageTable[stParam.uParam.lValue].szLanguageText;
+    p_stValue->uParam.szString = (int)g_stEngineStructure.p_stLanguageTable[stParam.uParam.lValue].szLanguageText;
     p_stValue->eType = E_vt_String;
     return p_stTree;
 }
@@ -2566,9 +2292,9 @@ tdstNodeInterpret_* fn_p_stGetNameResolution(HIE_tdstSuperObject_* p_SuperObjPer
     static char szName[60];
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     printf("jt : fn_p_stGetNameResolution non impl\xe9ment\xe9" "e dans functio1.cxx");
-    p_stValue->uParam.pValue = szName;
+    p_stValue->uParam.szString = (int)szName;
     p_stValue->eType = E_vt_String;
-    p_stValue->uParam.pValue = szName;
+    p_stValue->uParam.szString = (int)szName;
     p_stValue->eType = E_vt_String;
     return p_stTree;
 }

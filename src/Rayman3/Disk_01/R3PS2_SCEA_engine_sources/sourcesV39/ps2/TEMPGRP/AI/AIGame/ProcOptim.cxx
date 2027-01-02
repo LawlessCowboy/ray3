@@ -1,44 +1,18 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\AI\AIGame\ProcOptim.cxx */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
+#include "r3/DNM.h"
+#include "r3/HIE.h"
+#include "r3/COL.h"
 #include <stddef.h>
-#include "r3/AIIds.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
 typedef struct _tdstCheapCharacterList _tdstCheapCharacterList;
 typedef struct tdstGetSetParam_ tdstGetSetParam_;
 typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
 
-/* These declarations are used by the recovered local-variable records below.
- * The extractor retained the names but this TU did not receive the shared
- * engine header definitions.  Keep the records complete so MWCC can compile
- * the translation unit; their members will be recovered from the owning
- * shared types before these functions are decompiled. */
-struct MTH3D_tdstVector_ {
-    float x;
-    float y;
-    float z;
-};
-typedef struct MTH4D_tdstVector_ { float x; float y; float z; float w; } MTH4D_tdstVector_;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
-typedef struct tdstStandardGame_ tdstStandardGame_;
-typedef struct tdstEngineObject_ {
-    void* h3dData; /* +0x0 */
-    tdstStandardGame_* hStandardGame; /* +0x4 */
-} tdstEngineObject_;
-typedef union tduGetSetParam_ {
-    float xValue;
-    int lValue;
-    unsigned int ulValue;
-    char cValue;
-    unsigned char ucValue;
-    HIE_tdstSuperObject_* hSuperObject;
-    tdstEngineObject_* p_stEngObjValue;
-    GLI_tdstMaterial_* hVisualMaterial;
-    MTH3D_tdstVector_ stVectorValue;
-    void* pValue;
-} tduGetSetParam_;
 struct tdstGetSetParam_ {
     tduGetSetParam_ uParam; /* +0x0 */
     tdeVariableType_ eType; /* +0xc */
@@ -84,26 +58,12 @@ struct _tdstCheapCharacterList {
 extern _tdstCheapCharacterList g_aListOfCheapCharacterList[10];
 
 extern unsigned int g_lNbListOfCheapCharacterList;
-typedef struct tdstEngineTimerStructure_ {
-    unsigned char _pad[8];
-    unsigned int ulCurrentTimerCount; /* +0x8 */
-} tdstEngineTimerStructure_;
-typedef struct tdstEngineStructure_ {
-    unsigned char _pad[0x68];
-    tdstEngineTimerStructure_ stEngineTimer; /* +0x68 */
-} tdstEngineStructure_;
+
 extern tdstEngineStructure_ g_stEngineStructure;
 extern "C" float MTH_fn_xSqrAddSqrAddSqrOpt2(float a, float b, float c);
 /* sqrt.s has no C form under the baseline. */
 inline float MTH_xSqrt(float _x) { float _r; asm { sqrt.s _r, _x } return _r; }
-typedef struct MAT_tdstTransformation_ {
-    unsigned char _pad[0x40];
-    MTH3D_tdstVector_ stPos; /* +0x40 */
-} MAT_tdstTransformation_;
-struct HIE_tdstSuperObject_ {
-    unsigned char _pad[0x24];
-    MAT_tdstTransformation_* hGlobalMatrix; /* +0x24 */
-};
+
 extern "C" unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, HIE_tdstSuperObject_* hCharacter);
 extern "C" void HIE_fn_CleanAllListOfFakeInstanceToViewport(void);
 extern "C" HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGame);
@@ -191,12 +151,12 @@ extern "C" void AddCheapCharacter(unsigned int ulInd, MTH3D_tdstVector_* pPos)
     pCheapList = &g_aListOfCheapCharacterList[ulInd];
     if (pCheapList->NumberOfCheapCharacter < pCheapList->MaxNumberOfCheapCharacter) {
         if (pCheapList->NumberOfCheapCharacter < pCheapList->MaxNumberOfCheapCharacter) {
-            pCheapList->List[pCheapList->NumberOfCheapCharacter].stPosition.x = pPos->x;
-            pCheapList->List[pCheapList->NumberOfCheapCharacter].stPosition.y = pPos->y;
-            pCheapList->List[pCheapList->NumberOfCheapCharacter].stPosition.z = pPos->z;
-            pCheapList->List[pCheapList->NumberOfCheapCharacter].stDirection.x = 0.0f;
-            pCheapList->List[pCheapList->NumberOfCheapCharacter].stDirection.y = 0.0f;
-            pCheapList->List[pCheapList->NumberOfCheapCharacter].stDirection.z = 0.0f;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stPosition.xX = pPos->xX;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stPosition.xY = pPos->xY;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stPosition.xZ = pPos->xZ;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stDirection.xX = 0.0f;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stDirection.xY = 0.0f;
+            pCheapList->List[pCheapList->NumberOfCheapCharacter].stDirection.xZ = 0.0f;
             pCheapList->List[pCheapList->NumberOfCheapCharacter].cActivity = 1;
             pCheapList->List[pCheapList->NumberOfCheapCharacter].lTakenTime = 0;
             pCheapList->NumberOfCheapCharacter++;
@@ -209,18 +169,18 @@ void AddCheapCharacterListAura(unsigned int ulInd, GLI_tdstMaterial_* hVisualMat
 {
     _tdstCheapCharacterList* param0;
     param0 = &g_aListOfCheapCharacterList[ulInd];
-    if (pSizeParam->x - pSizeParam->z < 0.0f)
-        pSizeParam->z = pSizeParam->x;
-    if (pSizeParam->y - pSizeParam->z < 0.0f)
-        pSizeParam->z = pSizeParam->y;
+    if (pSizeParam->xX - pSizeParam->xZ < 0.0f)
+        pSizeParam->xZ = pSizeParam->xX;
+    if (pSizeParam->xY - pSizeParam->xZ < 0.0f)
+        pSizeParam->xZ = pSizeParam->xY;
     if (fTransparencyParam - fTransparencyBlinkParam < 0.0f)
         fTransparencyBlinkParam = fTransparencyParam;
     if (fTransparencyParam + fTransparencyBlinkParam > 255.0f)
         fTransparencyBlinkParam = 255.0f - fTransparencyParam;
     param0->hAuraVisualMaterial = hVisualMaterial;
-    param0->p_fAuraSizes[0] = pSizeParam->x;
-    param0->p_fAuraSizes[1] = pSizeParam->y;
-    param0->fAuraSizeBlinkRange = pSizeParam->z;
+    param0->p_fAuraSizes[0] = pSizeParam->xX;
+    param0->p_fAuraSizes[1] = pSizeParam->xY;
+    param0->fAuraSizeBlinkRange = pSizeParam->xZ;
     param0->fAuraTransparencyMidLevel = (1.0f / 255.0f) * fTransparencyParam;
     param0->fAuraTransparencyBlinkRange = (1.0f / 255.0f) * fTransparencyBlinkParam;
     param0->bAurasNeedToBeDrawn = 0;
@@ -248,12 +208,12 @@ unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, HIE_tdstSuperO
     pCheapList = &g_aListOfCheapCharacterList[ulIndList];
     pCheapList->lIndOfFurthestDesactivateCharacter = 40;
     pCheapList->lIndOfClosestDesactivateCharacter = 40;
-    pPos = &hCharacter->hGlobalMatrix->stPos;
+    pPos = (MTH3D_tdstVector_*)&hCharacter->hGlobalMatrix->stTransformMatrix.stCol_3;
     for (i = 0; i < pCheapList->NumberOfCheapCharacter; i++) {
         if (pCheapList->List[i].cActivity != 0) {
-            x = pCheapList->List[i].stPosition.x - pPos->x;
-            y = pCheapList->List[i].stPosition.y - pPos->y;
-            z = pCheapList->List[i].stPosition.z - pPos->z;
+            x = pCheapList->List[i].stPosition.xX - pPos->xX;
+            y = pCheapList->List[i].stPosition.xY - pPos->xY;
+            z = pCheapList->List[i].stPosition.xZ - pPos->xZ;
             fSquaredDistance = x * x + y * y + z * z;
             if (fSquaredDistance < fMinSqDistance) {
                 pCheapList->lIndOfClosestDesactivateCharacter = i;
@@ -337,7 +297,7 @@ tdstNodeInterpret_* fn_p_stTestCheapCharacterList(HIE_tdstSuperObject_* p_SuperO
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulInd = stParam.uParam.ulValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hCharacter = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->hStandardGame);
+    hCharacter = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
     ulTestRes = TestTimeOfCheapCharacter(ulInd);
     ulTestRes += TestPositionOfCheapCharacter(ulInd, hCharacter);
     p_stValue->uParam.ulValue = ulTestRes;
@@ -414,7 +374,7 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterRefObj(HIE_tdstSuperObject_* p_Super
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulInd = stParam.uParam.ulValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hCharacter = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->hStandardGame);
+    hCharacter = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
     g_aListOfCheapCharacterList[ulInd].pReferenceObject = hCharacter;
     return p_stTree;
 }
@@ -450,21 +410,21 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterPos(HIE_tdstSuperObject_* p_SuperObj
     if (pCheapList->NumberOfCheapCharacter < ulIndChar)
         return p_stTree;
     if (eProcedureId == eProc_SetCheapCharacterNewPos) {
-        pCheapList->List[ulIndChar].stPosition.x = stPosition.x;
-        pCheapList->List[ulIndChar].stPosition.y = stPosition.y;
-        pCheapList->List[ulIndChar].stPosition.z = stPosition.z;
+        pCheapList->List[ulIndChar].stPosition.xX = stPosition.xX;
+        pCheapList->List[ulIndChar].stPosition.xY = stPosition.xY;
+        pCheapList->List[ulIndChar].stPosition.xZ = stPosition.xZ;
     } else if (eProcedureId == eProc_SetCheapCharacterNewDir) {
         float fNorm;
 
-        pCheapList->List[ulIndChar].stDirection.x = stPosition.x;
-        pCheapList->List[ulIndChar].stDirection.y = stPosition.y;
-        pCheapList->List[ulIndChar].stDirection.z = stPosition.z;
-        fNorm = 1.0f / MTH_xSqrt(MTH_fn_xSqrAddSqrAddSqrOpt2(pCheapList->List[ulIndChar].stDirection.x,
-            pCheapList->List[ulIndChar].stDirection.y, pCheapList->List[ulIndChar].stDirection.z));
-        pCheapList->List[ulIndChar].stDirection.x = fNorm * pCheapList->List[ulIndChar].stDirection.x;
-        pCheapList->List[ulIndChar].stDirection.y = fNorm * pCheapList->List[ulIndChar].stDirection.y;
-        pCheapList->List[ulIndChar].stDirection.z = fNorm * pCheapList->List[ulIndChar].stDirection.z;
-        pCheapList->List[ulIndChar].stDirection.w = 1.0f;
+        pCheapList->List[ulIndChar].stDirection.xX = stPosition.xX;
+        pCheapList->List[ulIndChar].stDirection.xY = stPosition.xY;
+        pCheapList->List[ulIndChar].stDirection.xZ = stPosition.xZ;
+        fNorm = 1.0f / MTH_xSqrt(MTH_fn_xSqrAddSqrAddSqrOpt2(pCheapList->List[ulIndChar].stDirection.xX,
+            pCheapList->List[ulIndChar].stDirection.xY, pCheapList->List[ulIndChar].stDirection.xZ));
+        pCheapList->List[ulIndChar].stDirection.xX = fNorm * pCheapList->List[ulIndChar].stDirection.xX;
+        pCheapList->List[ulIndChar].stDirection.xY = fNorm * pCheapList->List[ulIndChar].stDirection.xY;
+        pCheapList->List[ulIndChar].stDirection.xZ = fNorm * pCheapList->List[ulIndChar].stDirection.xZ;
+        pCheapList->List[ulIndChar].stDirection.xW = 1.0f;
     }
     return p_stTree;
 }

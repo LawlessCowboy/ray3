@@ -1,41 +1,16 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMain.c */
 
-#include "r3/AIIds.h"
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
+#include "r3/DNM.h"
+#include "r3/HIE.h"
+#include "r3/COL.h"
 #include <stddef.h>
-#include "r3/MTH.h"
 #include "r3/DNMFlags.h"
 
-typedef struct tdstBrain_ tdstBrain_;
 typedef struct tdstAlways_ tdstAlways_;
-typedef struct tdst3dData_ tdst3dData_;
-typedef struct _stTimerCount _stTimerCount;
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
-typedef struct tdstEngineTimerStructure_ tdstEngineTimerStructure_;
-typedef struct tdstAnim3d_ tdstAnim3d_;
 typedef struct DNM_stDynamics DNM_stDynamics;
-typedef struct tdstFrame3d_ tdstFrame3d_;
-
-struct tdstFrame3d_ {
-    int p_stArrayOfElts3d; /* +0x0 */
-    int p_stAngularSpeedMatrix; /* +0x4 */
-    int p_stLinearSpeedVector; /* +0x8 */
-    int stHierarchy; /* +0xc */
-    unsigned char _extractor_padding_00[4]; /* explicit retail gap; +0x10..0x13 */
-    int stDeformation; /* +0x14 */
-    unsigned char _extractor_padding_01[4]; /* explicit retail gap; +0x18..0x1b */
-    int p_stAnim; /* +0x1c */
-    unsigned short uwFrameNumber; /* +0x20 */
-    unsigned char ucMatrixUpdated; /* +0x22 */
-    unsigned char ucCacheEntry; /* +0x23 */
-};
-
-struct tdstBrain_ {
-    int p_stMind; /* +0x0 */
-    int hLastCollidedGoThroughMaterial; /* +0x4 */
-    unsigned char bWarnMechanicsFlag; /* +0x8 */
-    unsigned char bActiveDuringTransition; /* +0x9 */
-};
 
 typedef struct LST2_tdstAnchorToALW_tdxHandleToModelListDyn {
     struct tdstAlwaysModelList_* hFirstElementDyn; /* +0x0 */
@@ -51,130 +26,6 @@ struct tdstAlways_ {
     int d_hAlwaysGenerator; /* +0x18 */
 };
 
-struct tdst3dData_ {
-    int h_InitialState; /* +0x0 */
-    struct tdstState_* h_CurrentState; /* +0x4 */
-    int h_FirstStateOfAction; /* +0x8 */
-    int h_InitialObjectsTable; /* +0xc */
-    int h_CurrentObjectsTable; /* +0x10 */
-    int h_Family; /* +0x14 */
-    unsigned char _extractor_padding_g0[0x8]; /* retail gap; +0x18..0x1f */
-    unsigned char stGLIObjectMatrix[0x60]; /* +0x20 (aggregate) */
-    int p_stGLIObjectAbsoluteMatrix; /* +0x80 */
-    float xCurrentFrame; /* +0x84 */
-    unsigned char ucRepeatAnimation; /* +0x88 */
-    unsigned char ucNextEvent; /* +0x89 */
-    unsigned char _extractor_padding_g1[0x2]; /* retail gap; +0x8a..0x8b */
-    int d_ucEventActivation; /* +0x8c */
-    int p_stCurrentHieCouples; /* +0x90 */
-    unsigned short wCurrentHieNbCouples; /* +0x94 */
-    unsigned short wSizeOfArrayOfElts3d; /* +0x96 */
-    int h_StateInLastFrame; /* +0x98 */
-    int h_WantedState; /* +0x9c */
-    float xForcedFrame; /* +0xa0 */
-    unsigned char ucFlagEndState; /* +0xa4 */
-    unsigned char ucFlagEndOfAnim; /* +0xa5 */
-    unsigned char _extractor_padding_g2[0x2]; /* retail gap; +0xa6..0xa7 */
-    int hArrayOfChannels; /* +0xa8 */
-    unsigned int ulNumberOfChannels; /* +0xac */
-    int hFirstActiveChannel; /* +0xb0 */
-    tdstFrame3d_ stFrame3d; /* +0xb4 */
-    int hMorphChannelList; /* +0xd8 */
-    unsigned int ulStartTime; /* +0xdc */
-    unsigned int ulTimeDelay; /* +0xe0 */
-    unsigned int ulTimePreviousFrame; /* +0xe4 */
-    float xLastFrame; /* +0xe8 */
-    unsigned char bStateJustModified; /* +0xec */
-    unsigned char bSkipCurrentFrame; /* +0xed */
-    unsigned char _extractor_padding_g3[0x2]; /* retail gap; +0xee..0xef */
-    int p_stShadowVisualMaterial; /* +0xf0 */
-    int p_stShadowTexture; /* +0xf4 */
-    float xShadowScaleX; /* +0xf8 */
-    float xShadowScaleY; /* +0xfc */
-    short xShadowQuality; /* +0x100 */
-    unsigned short uwNbEngineFrameSinceLastMechEvent; /* +0x102 */
-    unsigned char ucFrameRate; /* +0x104 */
-    unsigned char ucFlagModifState; /* +0x105 */
-    unsigned char _extractor_padding_g4[0x2]; /* retail gap; +0x106..0x107 */
-    int lDrawMaskInit; /* +0x108 */
-    int lDrawMask; /* +0x10c */
-    int lLastComputeFrame; /* +0x110 */
-    unsigned char _extractor_padding_g5[0xc]; /* retail gap; +0x114..0x11f */
-    unsigned char stLastEventGlobalPosition[0x60]; /* +0x120 (aggregate) */
-    unsigned char bAnimMatrixChanged; /* +0x180 */
-    unsigned char ucUserEventFlags; /* +0x181 */
-    unsigned char ucBrainComputationFrequency; /* +0x182 */
-    char cBrainCounter; /* +0x183 */
-    unsigned short uwBrainMainCounter; /* +0x184 */
-    unsigned char ucTransparency; /* +0x186 */
-    unsigned char bDiscreetSpeed; /* +0x187 */
-    unsigned char stLightDirForDynamicShadow[0xc]; /* +0x188 (aggregate) */
-    unsigned char ucIsShadowClosed; /* +0x194 */
-    unsigned char ucShadowRecLevel; /* +0x195 */
-    unsigned char ucLightComputationFrequency; /* +0x196 */
-    char cLightCounter; /* +0x197 */
-    unsigned char stSHWDeformationVector[0xc]; /* +0x198 (aggregate) */
-    float xSHWHeight; /* +0x1a4 */
-    float xDistNoInterpol; /* +0x1a8 */
-    float xDistNoMorphing; /* +0x1ac */
-    float xDistNoDEnv; /* +0x1b0 */
-    unsigned char hForSubAnimInUseArray[0xc]; /* +0x1b4 (aggregate) */
-    struct CINE_tdstCineActor_* h_CurrentCineActor; /* +0x1c0 */
-    unsigned char hSkinMaterial[0x10]; /* +0x1c4 (aggregate) */
-    unsigned int NbSkinMaterials; /* +0x1d4 */
-    short xSkinIndex[4]; /* +0x1d8 */
-};
-
-struct _stTimerCount {
-    unsigned long m_ulLowPart; /* +0x0 */
-    unsigned long m_ulHighPart; /* +0x8 */
-};
-
-union _SND_tduRefEvt {
-    unsigned int Id; /* +0x0 */
-    int pstPtr; /* +0x0 */
-};
-
-struct tdstEngineTimerStructure_ {
-    unsigned int ulTrameNumber; /* +0x0 */
-    short sTimerHandle; /* +0x4 */
-    unsigned int ulCurrentTimerCount; /* +0x8 */
-    unsigned int ulDeltaTimerCount; /* +0xc */
-    unsigned int a_ulCounter[16]; /* +0x10 */
-    unsigned int ulUsefulDeltaTime; /* +0x50 */
-    unsigned int ulPauseTime; /* +0x54 */
-    float xFrameLength; /* +0x58 */
-    _stTimerCount stRealTimeCount; /* +0x60 */
-    _stTimerCount stPauseTime; /* +0x70 */
-    unsigned int ulTickPerMS; /* +0x80 */
-};
-
-struct tdstAnim3d_ {
-    unsigned short uwNumberOfFrames; /* +0x0 */
-    unsigned char ucFrameRate; /* +0x2 */
-    unsigned char ucMaxNumberOfElements; /* +0x3 */
-    int d_stAnimEvent; /* +0x4 */
-    int d_stMorphDataArray; /* +0x8 */
-    unsigned short uwNumOfA3dGENERAL; /* +0xc */
-    unsigned char ucNumberOfEvents; /* +0xe */
-    unsigned char ucFlagMergeAnim; /* +0xf */
-};
-
-typedef struct DNM_stDynamicsBaseBlock DNM_stDynamicsBaseBlock;
-typedef struct DNM_stDynamicsAdvancedBlock DNM_stDynamicsAdvancedBlock;
-
-struct DNM_stDynamicsBaseBlock {
-    int m_lObjectType; /* +0x0 */
-    int m_pCurrentIdCard; /* +0x4 */
-    unsigned int ulFlags; /* +0x8 */
-    unsigned int ulEndFlags; /* +0xc */
-    unsigned char _pad_10[0x170 - 0x10];
-};
-
-struct DNM_stDynamicsAdvancedBlock {
-    unsigned char _pad_00[0x84];
-    char m_cCollideCounter; /* +0x84 */
-};
 
 struct DNM_stDynamics {
     DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock; /* +0x0 */
@@ -183,103 +34,7 @@ struct DNM_stDynamics {
 
 /* Layouts below are taken from the matched PS2MC_Messages.cpp/sndvolume.cpp
  * debug records; only the members this file touches are spelled out. */
-typedef struct tdstState_ tdstState_;
-typedef struct CINE_tdstCineActor_ CINE_tdstCineActor_;
-typedef struct tdstEngineObject_ tdstEngineObject_;
-typedef struct tdstStandardGame_ tdstStandardGame_;
 typedef struct tdstDynam_ tdstDynam_;
-typedef struct tdstCineinfo_ tdstCineinfo_;
-typedef struct tdstInternalStructurCineinfo_ tdstInternalStructurCineinfo_;
-typedef struct tdstSectInfo_ tdstSectInfo_;
-typedef struct tdstNodeMainCharacter_ tdstNodeMainCharacter_;
-typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
-typedef struct tdstEngineStructure_ tdstEngineStructure_;
-
-struct tdstState_ {
-    tdstAnim3d_* p_stAnim; /* +0x0 */
-};
-
-struct CINE_tdstCineActor_ {
-    unsigned char _pad_00[0x128];
-    unsigned char bPlayingAnim; /* +0x128 */
-};
-
-struct tdstEngineObject_ {
-    tdst3dData_* h_3dData; /* +0x0 */
-    tdstStandardGame_* h_StandardGame; /* +0x4 */
-    tdstDynam_* h_Dynam; /* +0x8 */
-    tdstBrain_* h_Brain; /* +0xc */
-    tdstCineinfo_* h_Cineinfo; /* +0x10 */
-    int h_CollSet; /* +0x14 */
-    int h_MSWay; /* +0x18 */
-    int h_MSLight; /* +0x1c */
-    tdstSectInfo_* h_SectInfo; /* +0x20 */
-    int h_Micro; /* +0x24 */
-    int h_MSSound; /* +0x28 */
-};
-
-struct tdstStandardGame_ {
-    int otObjectFamilyType; /* +0x0 */
-    int otObjectModelType; /* +0x4 */
-    int otObjectPersonalType; /* +0x8 */
-    HIE_tdstSuperObject_* h_SuperObject; /* +0xc */
-    unsigned char eInitFlagWhenOutOfZone; /* +0x10 */
-    unsigned char eInitFlagWhenDeadOrTaken; /* +0x11 */
-    unsigned int ulLastTrame; /* +0x14 */
-    unsigned int ubf32Capabilities; /* +0x18 */
-    unsigned char ucTractionFactor; /* +0x1c */
-    unsigned char ucHitPoints; /* +0x1d */
-    unsigned char ucHitPointsMax; /* +0x1e */
-    unsigned char ucHitPointsMaxMax; /* +0x1f */
-    unsigned int ulCustomBits; /* +0x20 */
-    unsigned int ulAICustomBits; /* +0x24 */
-    unsigned char ucPlatFormType; /* +0x28 */
-    unsigned char ucMiscFlags; /* +0x29 */
-};
-
-struct tdstInternalStructurCineinfo_ {
-    unsigned char _pad_00[0x70];
-    unsigned short uwDNMFlags; /* +0x70 */
-};
-
-struct tdstCineinfo_ {
-    tdstInternalStructurCineinfo_* hInit; /* +0x0 */
-    tdstInternalStructurCineinfo_* hCurrent; /* +0x4 */
-    tdstInternalStructurCineinfo_* hVisibility; /* +0x8 */
-    tdstInternalStructurCineinfo_* hWork; /* +0xc */
-};
-
-struct MAT_tdstTransformation_ {
-    int eType; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* +0x4..0xf */
-    float stCol_0[4]; /* +0x10 */
-    float stCol_1[4]; /* +0x20 */
-    float stCol_2[4]; /* +0x30 */
-    MTH3D_tdstVector_ stCol_3; /* +0x40 */
-};
-
-struct HIE_tdstSuperObject_ {
-    unsigned int ulTypeOfLinkedObject; /* +0x0 */
-    tdstEngineObject_* hLinkedObject; /* +0x4 */
-    HIE_tdstSuperObject_* hFirstElementDyn; /* +0x8 */
-    HIE_tdstSuperObject_* hLastElementDyn; /* +0xc */
-    int lNumberOfElementsDyn; /* +0x10 */
-    HIE_tdstSuperObject_* hNextBrotherDyn; /* +0x14 */
-    HIE_tdstSuperObject_* hPrevBrotherDyn; /* +0x18 */
-    HIE_tdstSuperObject_* hFatherDyn; /* +0x1c */
-    MAT_tdstTransformation_* hLocalMatrix; /* +0x20 */
-    MAT_tdstTransformation_* hGlobalMatrix; /* +0x24 */
-    int lLastComputeFrame; /* +0x28 */
-    int lDrawModeMask; /* +0x2c */
-    unsigned int ulFlags; /* +0x30 */
-};
-
-struct tdstEngineStructure_ {
-    unsigned char _pad_00[0x68];
-    tdstEngineTimerStructure_ stEngineTimer; /* +0x68 */
-    unsigned char _pad_01[0x1b76 - 0xf0];
-    char cCameraMode; /* +0x1b76 */
-};
 
 typedef struct tdstStructureHandleFunction_ {
     void (*p_fn_vCopyCloneMSFunction)(tdstEngineObject_*, tdstEngineObject_*); /* +0x0 */
@@ -474,9 +229,9 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
     tdstSectInfo_* h_MainSectInfo;
     tdstEngineObject_* h_EngineObject;
 
-    hCharacter->hLinkedObject->h_StandardGame->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber;
+    hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber;
     {
-        unsigned int* p = (unsigned int*)&hCharacter->hGlobalMatrix->stCol_3;
+        unsigned int* p = (unsigned int*)&hCharacter->hGlobalMatrix->stTransformMatrix.stCol_3;
         stOldV[0] = p[0];
         stOldV[1] = p[1];
         stOldV[2] = p[2];
@@ -486,15 +241,15 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
         return;
 
     if (g_DEMO_KeybTest != 2) {
-        h_Current3dData = hCharacter->hLinkedObject->h_3dData;
+        h_Current3dData = hCharacter->hLinkedObject.p_stCharacter->h_3dData;
         if (h_Current3dData != NULL) {
             p_stCurrentState = h_Current3dData->h_CurrentState;
-            ulCurrentBits = hCharacter->hLinkedObject->h_StandardGame->ulCustomBits;
+            ulCurrentBits = hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits;
             p_stCurrentAnim = p_stCurrentState ? fn_p_stGetAnimInState(p_stCurrentState) : NULL;
             bNoDisplay = (unsigned char)((p_stCurrentAnim == NULL)
                 || ((ulCurrentBits & 0x2000) && (hCharacter->lNumberOfElementsDyn > 0))
                 || ((ulCurrentBits & 0x800) && (ulCurrentBits & 0x1001))
-                || ((ulCurrentBits & 0x40000) && fn_bStandardGameIsTooFar(hCharacter->hLinkedObject->h_StandardGame)));
+                || ((ulCurrentBits & 0x40000) && fn_bStandardGameIsTooFar(hCharacter->hLinkedObject.p_stCharacter->h_StandardGame)));
             if (h_Current3dData->h_CurrentCineActor != NULL)
                 bNoDisplay = 0;
 
@@ -517,7 +272,7 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
                 bSkip = 1;
             }
             fn_vMakeCharacterReact(hCharacter);
-            if (hCharacter->hLinkedObject->h_StandardGame == NULL)
+            if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame == NULL)
                 return;
         }
     } else {
@@ -527,20 +282,20 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter)
     fn_vUpdateLight(hCharacter);
 
     if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(hCharacter)) {
-        h_MainSectInfo = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject->h_SectInfo;
-        h_EngineObject = hCharacter->hLinkedObject;
+        h_MainSectInfo = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter->h_SectInfo;
+        h_EngineObject = hCharacter->hLinkedObject.p_stCharacter;
         fn_vSectInfoSetCurrentSector(h_EngineObject->h_SectInfo, fn_h_SectInfoGetCurrentSector(h_MainSectInfo));
-        fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(hCharacter->hLinkedObject->h_SectInfo), hCharacter);
+        fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(hCharacter->hLinkedObject.p_stCharacter->h_SectInfo), hCharacter);
         return;
     }
 
     if ((unsigned char)(hCharacter->ulFlags & 0x20))
         return;
     if (CAM_fn_bSuperObjectIsACamera(hCharacter) && g_stEngineStructure.cCameraMode == 1
-        && (hCharacter->hLinkedObject->h_Cineinfo->hWork->uwDNMFlags & 0x40))
+        && (hCharacter->hLinkedObject.p_stCharacter->h_Cineinfo->hWork->uwDNMFlags & 0x40))
         return;
 
-    h_Dynam = hCharacter->hLinkedObject->h_Dynam;
+    h_Dynam = hCharacter->hLinkedObject.p_stCharacter->h_Dynam;
     if (h_Dynam != NULL) {
         p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
         if (p_stDynamic != NULL) {
