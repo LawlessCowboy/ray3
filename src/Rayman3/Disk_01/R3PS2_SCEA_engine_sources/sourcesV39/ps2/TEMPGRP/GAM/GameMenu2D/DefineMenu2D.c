@@ -2515,7 +2515,8 @@ void fn_vDisplayScrollTextMenu2D(float X, float Y, float W, char* szText, unsign
     }
 
     strncpy(szTmp, szText + g_NumFirstCharForScroll, N + 1);
-    *(char*)((int)szTmp + (N + 1)) = 0;
+    N++;
+    szTmp[N] = 0;
 
     TXT_fn_fComputePixelLengthOfString(szTmp, &fL, &fH);
 
@@ -2523,7 +2524,7 @@ void fn_vDisplayScrollTextMenu2D(float X, float Y, float W, char* szText, unsign
     fH = 100.0f * (fH / (float)g_p_stVpt->dwHeight);
 
     g_OffsetXForScroll = g_OffsetXForScroll - 10.0f * fL;
-    g_NumFirstCharForScroll += N + 1;
+    g_NumFirstCharForScroll += N;
 
     if (g_NumFirstCharForScroll > strlen(szText))
     {

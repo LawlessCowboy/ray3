@@ -41,3 +41,5 @@ src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/PLD/pld_cal
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/fmn/cdread.c
 # fmn/sceecd.c: added to spunfold (user-approved 2026-12-20) so work[j] needs no int cast; all 4 recorded matches rechecked, none lost (it stays in the 3.0.3 list for ReadDirInCache).
 src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/fmn/sceecd.c
+# GameMenu2D/DefineMenu2D.c: moved from unfold to spunfold (user-approved 2027-01-02): szTmp[N] in fn_vDisplayScrollTextMenu2D needs no int cast, and fn_vNextSelection, fn_vPreviousSelection and their NoWrap forms still keep retail's unfolded abGrayed offset; all 36 functions rechecked on Korea, USA and Europe, none lost.
+src/Rayman3/Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/ps2/TEMPGRP/GAM/GameMenu2D/DefineMenu2D.c
