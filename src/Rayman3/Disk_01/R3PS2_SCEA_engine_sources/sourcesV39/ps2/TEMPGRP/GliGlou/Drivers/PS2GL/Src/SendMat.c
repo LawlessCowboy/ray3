@@ -5,7 +5,7 @@
 #include "r3/GEO.h"
 #include "r3/GLI.h"
 #include "r3/PS2GL.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -1701,12 +1701,8 @@ void SEND_MAT_OPT_OPAQUE(GLI_tdstMaterial_* hVisualMaterial)
     if (Local_LastTextureMode != 1)
     {
         PS2glDepthMask(1);
-        g_PS2glContext.nEnableBits &= ~0x400;
-        g_gsContext.TEST_1.ATE = 0;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x100;
-        g_gsContext.PRMODE.ABE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineDisable(GL_ALPHA_TEST);
+        PS2glInlineDisable(GL_BLEND);
     }
     SET_FOGC();
     GLI_g_LastTextureMode = 1;
@@ -1762,13 +1758,9 @@ void SEND_MAT_OPT_NZ(GLI_tdstMaterial_* hVisualMaterial)
     if (Local_LastTextureMode != 2)
     {
         PS2glDepthMask(1);
-        g_PS2glContext.nEnableBits |= 0x400;
-        g_gsContext.TEST_1.ATE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineEnable(GL_ALPHA_TEST);
         PS2glAlphaFunc(GL_GREATER, 0.1f);
-        g_PS2glContext.nEnableBits &= ~0x100;
-        g_gsContext.PRMODE.ABE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineDisable(GL_BLEND);
     }
     SET_FOGC();
     GLI_g_LastTextureMode = 2;
@@ -1823,13 +1815,9 @@ void SEND_MAT_OPT_ADD(GLI_tdstMaterial_* hVisualMaterial)
     }
     if (Local_LastTextureMode != 4)
     {
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         PS2glSetGsRegister(0x42, 0x8000000068, 0);
-        g_PS2glContext.nEnableBits &= ~0x400;
-        g_gsContext.TEST_1.ATE = 0;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_ALPHA_TEST);
         SET_FOG(4, 3, g_fFogColorZero);
         PS2glDepthMask(0);
     }
@@ -1885,14 +1873,10 @@ void SEND_MAT_OPT_ALPHA(GLI_tdstMaterial_* hVisualMaterial)
     }
     if (Local_LastTextureMode != 3)
     {
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         PS2glDepthMask(0);
-        g_PS2glContext.nEnableBits &= ~0x400;
-        g_gsContext.TEST_1.ATE = 0;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_ALPHA_TEST);
     }
     GLI_g_LastTextureMode = 3;
     SET_FOGC();
@@ -1949,14 +1933,10 @@ void SEND_MAT_OPT_MULT_ALPHA(GLI_tdstMaterial_* hVisualMaterial)
     }
     if (Local_LastTextureMode != 3)
     {
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         PS2glDepthMask(0);
-        g_PS2glContext.nEnableBits &= ~0x400;
-        g_gsContext.TEST_1.ATE = 0;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_ALPHA_TEST);
     }
     GLI_g_LastTextureMode = 3;
     SET_FOGC();
@@ -2014,12 +1994,8 @@ void SEND_MAT_OPT_MULT_OPAQUE(GLI_tdstMaterial_* hVisualMaterial)
     if (Local_LastTextureMode != 1)
     {
         PS2glDepthMask(1);
-        g_PS2glContext.nEnableBits &= ~0x400;
-        g_gsContext.TEST_1.ATE = 0;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x100;
-        g_gsContext.PRMODE.ABE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineDisable(GL_ALPHA_TEST);
+        PS2glInlineDisable(GL_BLEND);
     }
     SET_FOGC();
     GLI_g_LastTextureMode = 1;
@@ -2077,13 +2053,9 @@ void SEND_MAT_OPT_MULT_NZ(GLI_tdstMaterial_* hVisualMaterial)
     if (Local_LastTextureMode != 2)
     {
         PS2glDepthMask(1);
-        g_PS2glContext.nEnableBits |= 0x400;
-        g_gsContext.TEST_1.ATE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineEnable(GL_ALPHA_TEST);
         PS2glAlphaFunc(GL_GREATER, 0.1f);
-        g_PS2glContext.nEnableBits &= ~0x100;
-        g_gsContext.PRMODE.ABE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineDisable(GL_BLEND);
     }
     SET_FOGC();
     GLI_g_LastTextureMode = 2;
@@ -2140,13 +2112,9 @@ void SEND_MAT_OPT_MULT_ADD(GLI_tdstMaterial_* hVisualMaterial)
     }
     if (Local_LastTextureMode != 4)
     {
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         PS2glSetGsRegister(0x42, 0x8000000048, 0);
-        g_PS2glContext.nEnableBits &= ~0x400;
-        g_gsContext.TEST_1.ATE = 0;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_ALPHA_TEST);
         PS2glDepthMask(0);
     }
     GLI_g_LastTextureMode = 4;

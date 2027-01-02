@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct anon_1 anon_1;
 typedef struct tagGLprimbuf tagGLprimbuf;
@@ -1101,7 +1101,6 @@ inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float
 
 void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float (*coordinates)[3], float (*uvs)[2], void* pVisualMaterial)
 {
-    unsigned char zTst;
     unsigned int xSaveDrawMsk;
     float a16_fWorldMatrix[16];
 
@@ -1135,25 +1134,8 @@ void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float
     PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf(a16_fWorldMatrix);
 
-    g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-    case GL_NEVER: zTst = 0; break;
-    case GL_ALWAYS: zTst = 1; break;
-    case GL_LEQUAL: zTst = 2; break;
-    case GL_LESS: zTst = 3; break;
-    case GL_EQUAL:
-    case GL_GREATER:
-    case GL_NOTEQUAL:
-    case GL_GEQUAL:
-        break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineDisable(GL_LIGHTING);
+    PS2glInlineEnable(GL_DEPTH_TEST);
 
     PS2glBegin(GL_TRIANGLES);
     PS2glColor4f(0.5f, 0.5f, 0.5f, GLI_BIG_GLOBALS_xGlobalAlpha);
@@ -1366,7 +1348,7 @@ void DrawAllIndexedSprites(void)
     PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadMatrixf(&GLI_BIG_GLOBALS_gs_st_CurrentMatrix->stTransformMatrix);
 
-    g_PS2glContext.nLightBits &= ~0x400;
+    PS2glInlineDisable(GL_LIGHTING);
     g_PS2glContext.nEnableBits |= 0x800;
     g_gsContext.TEST_1.ZTE = 1;
     g_gsContext.ModFlgs.TEST_1_Modified = 1;

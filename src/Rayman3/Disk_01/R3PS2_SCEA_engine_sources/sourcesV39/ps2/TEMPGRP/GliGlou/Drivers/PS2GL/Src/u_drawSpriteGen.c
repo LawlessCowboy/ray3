@@ -4,7 +4,7 @@
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
 #include "r3/MTH3DVec.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
@@ -2436,7 +2436,6 @@ void J_New_DrawSpriteGenList(GLI_tdstMaterial_* pMat, float (*pParticleList)[4],
 {
     float CosValAdd;
     float CosVal;
-    unsigned char zTst;
     void* pAnimaterTextureToUseSaved;
     int RemainingNbSprites;
     unsigned int i;
@@ -2478,25 +2477,8 @@ void J_New_DrawSpriteGenList(GLI_tdstMaterial_* pMat, float (*pParticleList)[4],
         GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
         GLI_g_AnimatedTextureToUse = (int)pAnimaterTextureToUseSaved;
 
-        g_PS2glContext.nEnableBits |= 0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        zTst = 1;
-        switch (g_PS2glContext.eDepthFunc)
-        {
-        case GL_NEVER: zTst = 0; break;
-        case GL_ALWAYS: zTst = 1; break;
-        case GL_LEQUAL: zTst = 2; break;
-        case GL_LESS: zTst = 3; break;
-        case GL_EQUAL:
-        case GL_GREATER:
-        case GL_NOTEQUAL:
-        case GL_GEQUAL:
-            break;
-        }
-        g_gsContext.TEST_1.ZTST = zTst;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nLightBits &= ~0x400;
+        PS2glInlineEnable(GL_DEPTH_TEST);
+        PS2glInlineDisable(GL_LIGHTING);
     }
 
     g_PS2glContext.eClippingFunction = 3;

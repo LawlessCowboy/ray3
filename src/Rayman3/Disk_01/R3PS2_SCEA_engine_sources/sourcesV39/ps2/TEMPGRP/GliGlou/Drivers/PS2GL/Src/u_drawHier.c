@@ -8,7 +8,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/PS2GL.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -1617,7 +1617,7 @@ void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstEle
     {
         KeepNormals = 1;
         PS2glEnable(0xB58);
-        g_PS2glContext.nLightBits &= ~0x400;
+        PS2glInlineDisable(GL_LIGHTING);
         g_PS2glContext.bPointLighting = 1;
     }
     else
@@ -1862,7 +1862,7 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
     {
         KeepNormals = 1;
         PS2glEnable(0xB58);
-        g_PS2glContext.nLightBits &= ~0x400;
+        PS2glInlineDisable(GL_LIGHTING);
         g_PS2glContext.bPointLighting = 1;
     }
     else

@@ -10,7 +10,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/PS2GL.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
@@ -1991,10 +1991,8 @@ void GLI_vSetProgressCallBack(unsigned int SizeToRead)
 void ClearScreenAfterInit(void)
 {
     PS2glDepthMask(1);
-    g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 0;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nLightBits &= ~0x400;
+    PS2glInlineDisable(GL_ALPHA_TEST);
+    PS2glInlineDisable(GL_LIGHTING);
     g_PS2glContext.nEnableBits &= ~0x80;
     g_gsContext.PRMODE.FGE = 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
@@ -2621,32 +2619,20 @@ void GLIPS2_vDisplayFirstLoadingBar(float Percent)
     PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
     PS2glMatrixMode(GL_MODELVIEW);
     PS2glLoadIdentity();
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.ZTST = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineDisable(GL_DEPTH_TEST);
     g_PS2glContext.nLightBits &= ~0x200;
     *(unsigned int*)g_PS2glContext.pnColorMatMasks &= ~1;
     g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200;
     g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 0;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits &= ~0x80;
-    g_gsContext.PRMODE.FGE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    *(unsigned char*)g_PS2glContext.pbFogging = 0;
-    g_PS2glContext.bCullfaceChanged = 1;
-    g_PS2glContext.nEnableBits &= ~0x2000;
+    PS2glInlineDisable(GL_ALPHA_TEST);
+    PS2glInlineDisable(GL_LIGHTING);
+    PS2glInlineDisable(GL_FOG);
+    PS2glInlineDisable(GL_CULL_FACE);
     PS2glColorMask(1, 1, 1, 1);
     PS2glDepthMask(0);
     PS2glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    g_PS2glContext.nEnableBits &= ~0x100;
-    g_gsContext.PRMODE.ABE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineDisable(GL_BLEND);
 
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     PS2glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

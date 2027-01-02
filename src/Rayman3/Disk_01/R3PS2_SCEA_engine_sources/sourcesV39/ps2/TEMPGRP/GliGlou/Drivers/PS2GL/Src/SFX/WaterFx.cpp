@@ -12,7 +12,7 @@
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
 #include "r3/MTH3DVec.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
@@ -1924,26 +1924,15 @@ void AE_Filter_BrightNess_n_Contrast(float* AE_Bright_Cont)
     unsigned int i;
     float Colors[3];
 
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     GLI_vSetFIXFullScreenOrthoProjection();
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
     g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x80;
-    g_gsContext.PRMODE.FGE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    *(unsigned char*)g_PS2glContext.pbFogging = 0;
-    g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.ZTST = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineDisable(GL_FOG);
+    PS2glInlineDisable(GL_LIGHTING);
+    PS2glInlineDisable(GL_DEPTH_TEST);
     PS2glDepthMask(0);
 
     Alpha = (unsigned int)(128.0f * AE_Bright_Cont[3]);

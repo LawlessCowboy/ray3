@@ -5,7 +5,7 @@
 #include "r3/GLIMat.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 extern "C" int CD_OpenFile(char* FileName);
 extern "C" unsigned int CD_Length(int FileHandle);
@@ -706,7 +706,7 @@ void C_VertexArrayContainer::UnAcquireAndDraw(unsigned int NbSprites)
             }
             g_gsContext.TEST_1.ZTST = zTst;
             g_gsContext.ModFlgs.TEST_1_Modified = 1;
-            g_PS2glContext.nLightBits &= ~0x400;
+            PS2glInlineDisable(GL_LIGHTING);
         }
         g_PS2glContext.eClippingFunction = 3;
         if (g_PS2glContext.uiDmaOmitDataBits & 0x600) {

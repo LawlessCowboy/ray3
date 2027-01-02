@@ -5,7 +5,7 @@
 #include "r3/GLIMat.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct aggregate aggregate;
 typedef struct CSpriteController CSpriteController;
@@ -762,26 +762,12 @@ void CSpriteController::Draw(void)
 
 void CSpriteController::EndDraw(void)
 {
-    unsigned char zTst;
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case GL_NEVER: zTst = 0; break;
-        case GL_ALWAYS: zTst = 1; break;
-        case GL_LEQUAL: zTst = 2; break;
-        case GL_LESS: zTst = 3; break;
-        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nLightBits &= 0xFFFFFBFF;
+    PS2glInlineEnable(GL_DEPTH_TEST);
+    PS2glInlineDisable(GL_LIGHTING);
     if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
     {
-        *(int*)g_PS2glContext.pnColorMatMasks &= 0xFFFFFDFF;
-        *(int*)g_PS2glContext.pnColorMatMasks &= 0xFFFFFEFF;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
     }
     g_PS2glContext.uiDmaOmitDataBits = 0;
     g_bTakeCareOfAnimationCoordination = 0;
@@ -820,7 +806,7 @@ void CSpriteController::SendMaterial(void)
     GLI_g_DontRefreshAnimated = 0;
     GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
 
-    g_PS2glContext.nLightBits &= ~0x400;
+    PS2glInlineDisable(GL_LIGHTING);
     if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200)
     {
         *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
@@ -871,7 +857,6 @@ extern "C" void PS2glHint(unsigned int target, unsigned int mode);
 
 void CSpriteController::InitSpritesForViewport(GLD_tdstViewportAttributes_* _p_stViewport)
 {
-    unsigned char zTst;
     GLI_tdstCamera_* p_stCam;
     MTH4D_tdstMatrix_* p_stWorldMatrix;
     float xPercent;
@@ -892,20 +877,7 @@ void CSpriteController::InitSpritesForViewport(GLD_tdstViewportAttributes_* _p_s
 
     GLI_g_ProjectionMode = 2;
     GLI_vInitGLProjectionMatrix();
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case GL_NEVER: zTst = 0; break;
-        case GL_ALWAYS: zTst = 1; break;
-        case GL_LEQUAL: zTst = 2; break;
-        case GL_LESS: zTst = 3; break;
-        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineEnable(GL_DEPTH_TEST);
     PS2glHint(0xF40, (unsigned int)myColorRange);
     PS2glHint(0xF41, (unsigned int)myColorRange);
 
@@ -931,7 +903,6 @@ extern "C" void PS2glDrawArrays(unsigned int mode, int first, unsigned int count
 
 void CSpriteController::Draw_Simple(void)
 {
-    unsigned char zTst;
     unsigned int NbVertices;
 
     NbVertices = m_NbVertices - m_CurrentSpriteListIndex;
@@ -962,9 +933,7 @@ void CSpriteController::Draw_Simple(void)
     }
     g_PS2glContext.uiDmaOmitDataBits = 0x341;
     g_PS2glContext.uiFastPathBits = 1;
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
 
     PS2glNormalPointer(GL_FLOAT, -2, (void*)(m_SpBufferVC[m_CurrentFrame] + m_CurrentSpriteListIndex * 4));
     PS2glColorPointer(NbVertices, GL_FLOAT, -2, (void*)(m_SpBufferVC[m_CurrentFrame] + m_CurrentSpriteListIndex * 4));
@@ -973,34 +942,16 @@ void CSpriteController::Draw_Simple(void)
 
     if (m_DepthTestWasDisabled)
     {
-        g_PS2glContext.nEnableBits &= ~0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.TEST_1.ZTST = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_DEPTH_TEST);
     }
     PS2glDrawArrays(0x1005, 0, NbVertices);
     m_DepthTestWasDisabled = 0;
 
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case GL_NEVER: zTst = 0; break;
-        case GL_ALWAYS: zTst = 1; break;
-        case GL_LEQUAL: zTst = 2; break;
-        case GL_LESS: zTst = 3; break;
-        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineEnable(GL_DEPTH_TEST);
 }
 
 void CSpriteController::Draw_Simple_Oriented(void)
 {
-    unsigned char zTst;
     unsigned int NbVertices;
 
     GLI_vInitGLProjectionMatrix();
@@ -1028,9 +979,7 @@ void CSpriteController::Draw_Simple_Oriented(void)
     }
     g_PS2glContext.uiDmaOmitDataBits = 0x341;
     g_PS2glContext.uiFastPathBits = 1;
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
 
     PS2glNormalPointer(GL_FLOAT, -2, (void*)(m_SpBufferVC[m_CurrentFrame] + m_CurrentSpriteListIndex * 4));
     PS2glColorPointer(NbVertices, GL_FLOAT, -2, (void*)(m_SpBufferVC[m_CurrentFrame] + m_CurrentSpriteListIndex * 4));
@@ -1039,34 +988,16 @@ void CSpriteController::Draw_Simple_Oriented(void)
 
     if (m_DepthTestWasDisabled)
     {
-        g_PS2glContext.nEnableBits &= ~0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.TEST_1.ZTST = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_DEPTH_TEST);
     }
     PS2glDrawArrays(0x2005, 0, NbVertices);
     m_DepthTestWasDisabled = 0;
 
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case GL_NEVER: zTst = 0; break;
-        case GL_ALWAYS: zTst = 1; break;
-        case GL_LEQUAL: zTst = 2; break;
-        case GL_LESS: zTst = 3; break;
-        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineEnable(GL_DEPTH_TEST);
 }
 
 void CSpriteController::Draw_SemiLookat(void)
 {
-    unsigned char zTst;
     unsigned int NbVertices;
 
     GLI_vInitGLProjectionMatrix();
@@ -1094,9 +1025,7 @@ void CSpriteController::Draw_SemiLookat(void)
     }
     g_PS2glContext.uiDmaOmitDataBits = 0x341;
     g_PS2glContext.uiFastPathBits = 1;
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
 
     PS2glNormalPointer(GL_FLOAT, -2, (void*)(m_SpBufferVC[m_CurrentFrame] + m_CurrentSpriteListIndex * 4));
     PS2glColorPointer(NbVertices, GL_FLOAT, -2, (void*)(m_SpBufferVC[m_CurrentFrame] + m_CurrentSpriteListIndex * 4));
@@ -1105,34 +1034,16 @@ void CSpriteController::Draw_SemiLookat(void)
 
     if (m_DepthTestWasDisabled)
     {
-        g_PS2glContext.nEnableBits &= ~0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.TEST_1.ZTST = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_DEPTH_TEST);
     }
     PS2glDrawArrays(0x3005, 0, NbVertices);
     m_DepthTestWasDisabled = 0;
 
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case GL_NEVER: zTst = 0; break;
-        case GL_ALWAYS: zTst = 1; break;
-        case GL_LEQUAL: zTst = 2; break;
-        case GL_LESS: zTst = 3; break;
-        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineEnable(GL_DEPTH_TEST);
 }
 
 void CSpriteController::Draw_3D(void)
 {
-    unsigned char zTst;
     unsigned int NbVertices;
 
     GLI_vInitGLProjectionMatrix();
@@ -1158,36 +1069,18 @@ void CSpriteController::Draw_3D(void)
 
     if (m_DepthTestWasDisabled)
     {
-        g_PS2glContext.nEnableBits &= ~0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.TEST_1.ZTST = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_DEPTH_TEST);
     }
     PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, NbVertices);
     m_DepthTestWasDisabled = 0;
 
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case GL_NEVER: zTst = 0; break;
-        case GL_ALWAYS: zTst = 1; break;
-        case GL_LEQUAL: zTst = 2; break;
-        case GL_LESS: zTst = 3; break;
-        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineEnable(GL_DEPTH_TEST);
 }
 
 extern "C" void GLI_vSetFullScreenOrthoProjection(void);
 
 void CSpriteController::Draw_2D(void)
 {
-    unsigned char zTst;
     unsigned int NbVertices;
 
     GLI_vSetFullScreenOrthoProjection();
@@ -1209,28 +1102,11 @@ void CSpriteController::Draw_2D(void)
     PS2glTexCoordPointer(NbVertices, GL_FLOAT, -2, (void*)(m_SpBufferVT[m_CurrentFrame] + m_CurrentSpriteListIndex * 4));
     PS2glVertexPointer(NbVertices, GL_FLOAT, -2, (void*)(m_SpBufferVP[m_CurrentFrame] + m_CurrentSpriteListIndex * 16));
 
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.ZTST = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineDisable(GL_DEPTH_TEST);
     PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, NbVertices);
     m_DepthTestWasDisabled = 0;
 
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case GL_NEVER: zTst = 0; break;
-        case GL_ALWAYS: zTst = 1; break;
-        case GL_LEQUAL: zTst = 2; break;
-        case GL_LESS: zTst = 3; break;
-        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineEnable(GL_DEPTH_TEST);
 }
 
 int CSpriteController::SimpleSprite(GLI_tdstMaterial_* pMaterial, MTH3D_tdstVector_* pPosition, float SizeX, float SizeY)

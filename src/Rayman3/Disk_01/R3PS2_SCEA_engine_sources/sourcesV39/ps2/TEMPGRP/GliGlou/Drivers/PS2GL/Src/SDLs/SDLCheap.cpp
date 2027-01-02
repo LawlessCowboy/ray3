@@ -11,7 +11,7 @@
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
 #include "r3/MTH3DVec.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
@@ -787,7 +787,6 @@ inline void PS2_M_vMulMatrixColumnsByVector(float (*_src)[4], float* _vec, float
 
 void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, float (*pParticleList)[4], unsigned int NbSprites, float* pSizes, float SizeRange)
 {
-    unsigned char zTst;
     void* pAnimaterTextureToUseSaved;
     int RemainingNbSprites;
     unsigned int i;
@@ -826,30 +825,8 @@ void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, f
         GLI_DRV_SendMaterialToViewport(pMat);
         GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
         GLI_g_AnimatedTextureToUse = (int)pAnimaterTextureToUseSaved;
-        g_PS2glContext.nEnableBits |= 0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        zTst = 1;
-        switch (g_PS2glContext.eDepthFunc)
-        {
-            case GL_NEVER:
-                zTst = 0;
-                break;
-            case GL_ALWAYS:
-                zTst = 1;
-                break;
-            case GL_LEQUAL:
-                zTst = 2;
-                break;
-            case GL_LESS:
-                zTst = 3;
-                break;
-            case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
-                break;
-        }
-        g_gsContext.TEST_1.ZTST = zTst;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nLightBits &= ~0x400;
+        PS2glInlineEnable(GL_DEPTH_TEST);
+        PS2glInlineDisable(GL_LIGHTING);
     }
 
     g_PS2glContext.eClippingFunction = 3;
@@ -1028,9 +1005,9 @@ void CHEAP_DrawActorInstance__FP24GEO_tdstGeometricObject_PP17MTH4D_tdstMatrix_P
             GLI_vSendStaticMaterialToViewport(pSDC->pArrayOfMaterials[iElement]);
             GLI_b_CreatingActorSDL = 0;
 
-            g_PS2glContext.nLightBits |= 0x400;
+            PS2glInlineEnable(GL_LIGHTING);
             GLI_vSetDummyLighting();
-            g_PS2glContext.nLightBits |= 0x400;
+            PS2glInlineEnable(GL_LIGHTING);
             g_PS2glContext.bLightsChanged = 1;
             g_PS2glContext.nLightBits |= 1;
             PS2glLightfv(GL_LIGHT0, GL_SPECULAR, light_specular0);
@@ -1110,9 +1087,9 @@ void CHEAP_DrawLastSDC__Fv(void)
     GLI_vSendStaticMaterialToViewport(pSDC->pArrayOfMaterials[0]);
     GLI_b_CreatingActorSDL = 0;
 
-    g_PS2glContext.nLightBits |= 0x400;
+    PS2glInlineEnable(GL_LIGHTING);
     GLI_vSetDummyLighting();
-    g_PS2glContext.nLightBits |= 0x400;
+    PS2glInlineEnable(GL_LIGHTING);
     g_PS2glContext.bLightsChanged = 1;
     g_PS2glContext.nLightBits |= 1;
     PS2glLightfv(GL_LIGHT0, GL_SPECULAR, light_specular0);

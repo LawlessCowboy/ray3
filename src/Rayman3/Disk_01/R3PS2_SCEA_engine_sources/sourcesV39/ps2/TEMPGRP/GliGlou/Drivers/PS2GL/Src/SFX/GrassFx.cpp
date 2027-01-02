@@ -5,7 +5,7 @@
 #include "r3/GLIMat.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct aggregate aggregate;
 typedef struct tagGsLoadImage tagGsLoadImage;
@@ -714,49 +714,27 @@ inline void GrassFx_vEnableTexture2D(void)
 
 inline void GrassFx_vEnableDepthTest(void)
 {
-    unsigned char zTst;
-    g_PS2glContext.nEnableBits |= 0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    zTst = 1;
-    switch (g_PS2glContext.eDepthFunc)
-    {
-        case GL_NEVER: zTst = 0; break;
-        case GL_ALWAYS: zTst = 1; break;
-        case GL_LEQUAL: zTst = 2; break;
-        case GL_LESS: zTst = 3; break;
-        case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL: break;
-    }
-    g_gsContext.TEST_1.ZTST = zTst;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineEnable(GL_DEPTH_TEST);
 }
 
 inline void GrassFx_vEnableAlphaTest(void)
 {
-    g_PS2glContext.nEnableBits |= 0x400;
-    g_gsContext.TEST_1.ATE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineEnable(GL_ALPHA_TEST);
 }
 
 inline void GrassFx_vDisableAlphaTest(void)
 {
-    g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 0;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineDisable(GL_ALPHA_TEST);
 }
 
 inline void GrassFx_vEnableBlend(void)
 {
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
 }
 
 inline void GrassFx_vDisableBlend(void)
 {
-    g_PS2glContext.nEnableBits &= ~0x100;
-    g_gsContext.PRMODE.ABE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineDisable(GL_BLEND);
 }
 
 void C_GrassFx::Display(void)
@@ -794,7 +772,7 @@ asm { .set reorder }
             *(unsigned int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
         }
         g_PS2glContext.uiDmaOmitDataBits = 0;
-        g_PS2glContext.nLightBits &= ~0x400;
+        PS2glInlineDisable(GL_LIGHTING);
         PS2glHint(0xF40, (unsigned int)myColorRange2);
         PS2glHint(0xF41, (unsigned int)(float*)myColorRange2);
         PS2glColorMask(1, 1, 1, 0);

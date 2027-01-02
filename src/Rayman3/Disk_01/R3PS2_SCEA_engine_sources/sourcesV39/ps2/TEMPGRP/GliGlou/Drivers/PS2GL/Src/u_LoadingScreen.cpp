@@ -6,7 +6,7 @@
 #include "r3/SECT.h"
 #include "r3/GS.h"
 #include "r3/PS2GL.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct aggregate aggregate;
@@ -696,9 +696,7 @@ void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fS
     g_gsContext.PRMODE.TME = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glBindTexture(GL_TEXTURE_2D, m_ModelTextureName);
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x42, 0x44, 0);
     PS2glBegin(GL_TRIANGLES);
     PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
@@ -777,18 +775,10 @@ void C_LoadingScreen::Display(void)
     g_gsContext.PRMODE.TME = 1;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glBindTexture(GL_TEXTURE_2D, m_BackGroundTextureName);
-    g_PS2glContext.nEnableBits &= ~0x100;
-    g_gsContext.PRMODE.ABE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.ZTST = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 0;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nLightBits &= ~0x400;
+    PS2glInlineDisable(GL_BLEND);
+    PS2glInlineDisable(GL_DEPTH_TEST);
+    PS2glInlineDisable(GL_ALPHA_TEST);
+    PS2glInlineDisable(GL_LIGHTING);
     PS2glDepthMask(0);
 
     DrawQuad(0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.5f, 0.5f, 0.5f, 1.0f);
@@ -814,9 +804,7 @@ void C_LoadingScreen::Display(void)
         g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200;
         g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         PS2glSetGsRegister(0x42, 0x44, 0);
 
         DrawQuad(0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, m_FadeValue);
@@ -848,9 +836,7 @@ void C_LoadingScreen::Display(void)
     g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200;
     g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x42, 0x44, 0);
 
     PS2MC_fn_vUpdateStatus();

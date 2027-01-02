@@ -11,7 +11,7 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 #include "r3/PS2GL.h"
-#include "r3/GLConst.h"
+#include "r3/PS2GLInline.h"
 
 typedef struct _sceDmaTag _sceDmaTag;
 typedef struct anon_3 anon_3;
@@ -1410,9 +1410,7 @@ void AE_BlackAndWhite(void);
 
 void GLI_vReduceBackBufferTo256x256(void)
 {
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     AE_Begin();
 
     PS2glColorMask(1, 1, 1, 0);
@@ -1669,15 +1667,9 @@ void AE_BlackAndWhite(void)
     xx = FRR(fA, fB);
 
     PS2glColorMask(1, 1, 1, 1);
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.ZTST = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineDisable(GL_DEPTH_TEST);
     PS2glDepthMask(0);
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     PS2glBegin(GL_TRIANGLES);
     PS2glEnd();
 
@@ -1699,14 +1691,9 @@ void AE_BlackAndWhite(void)
     g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
     g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x80;
-    g_gsContext.PRMODE.FGE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    *(unsigned char*)g_PS2glContext.pbFogging = 0;
-    g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineDisable(GL_FOG);
+    PS2glInlineDisable(GL_LIGHTING);
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x98, 0);
 
     PS2glColorMask(1, 1, 1, 0);
@@ -1726,9 +1713,7 @@ void AE_BlackAndWhite(void)
 
 
 
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
 
 
@@ -1749,9 +1734,7 @@ void AE_BlackAndWhite(void)
     }
 
 
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x28, 0);
 
     AE_Filter_Glow(xx * 0.25f, xx * 0.15f, xx * 0.05f, 0.5f);
@@ -1773,15 +1756,9 @@ void AE_BlackAndWhite(void)
 
     GLI_DRV_SendMaterialToViewport((void*)AGO_g_OldMovieMaterial);
 
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.ZTST = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineDisable(GL_DEPTH_TEST);
     PS2glDepthMask(0);
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
 
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
 
@@ -1808,9 +1785,7 @@ void AE_BlackAndWhite(void)
     startU = FRR(0.0f, 1.0f);
     startV = FRR(0.0f, 1.0f);
 
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x68, 0);
 
     PS2glBegin(GL_TRIANGLES);
@@ -1832,9 +1807,7 @@ void AE_BlackAndWhite(void)
 
     PS2glEnd();
 
-    g_PS2glContext.nEnableBits &= ~0x100;
-    g_gsContext.PRMODE.ABE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineDisable(GL_BLEND);
 
 
 
@@ -2023,16 +1996,9 @@ void GLI_vProcessFilters(void)
         GLI_g_HadHeatFx = 0;
 
         PS2glColorMask(1, 1, 1, 0);
-        g_PS2glContext.nEnableBits &= ~0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.TEST_1.ZTST = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nLightBits &= ~0x400;
-        g_PS2glContext.nEnableBits &= ~0x80;
-        g_gsContext.PRMODE.FGE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        *(unsigned char*)g_PS2glContext.pbFogging = 0;
+        PS2glInlineDisable(GL_DEPTH_TEST);
+        PS2glInlineDisable(GL_LIGHTING);
+        PS2glInlineDisable(GL_FOG);
         AE_Filter_BlurUsingDestAlpha2();
     }
 
@@ -2165,23 +2131,12 @@ void GLI_vClearSendMatStates(void);
 
 void AE_PostProcessShadow(void)
 {
-    g_PS2glContext.nEnableBits &= ~0x400;
-    g_gsContext.TEST_1.ATE = 0;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.ZTST = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineDisable(GL_ALPHA_TEST);
+    PS2glInlineDisable(GL_DEPTH_TEST);
     PS2glDepthMask(0);
-    g_PS2glContext.nEnableBits &= ~0x80;
-    g_gsContext.PRMODE.FGE = 0;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    *(unsigned char*)g_PS2glContext.pbFogging = 0;
-    g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineDisable(GL_FOG);
+    PS2glInlineDisable(GL_LIGHTING);
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x46, 1, 0);
 
     PS2glBegin(GL_TRIANGLES);
@@ -2896,7 +2851,6 @@ void GLIPS2_vProcessMatrixDeformations(void)
     unsigned int Found;
     float (*pPos2D)[4];
     float fInv;
-    unsigned char zTst;
 
     Found = 0;
     GLI_vClearCop0Register24();
@@ -2938,29 +2892,7 @@ void GLIPS2_vProcessMatrixDeformations(void)
     if (Found)
     {
         GLI_vClearCop0Register24();
-        g_PS2glContext.nEnableBits |= 0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        zTst = 1;
-        switch (g_PS2glContext.eDepthFunc)
-        {
-            case GL_NEVER:
-                zTst = 0;
-                break;
-            case GL_ALWAYS:
-                zTst = 1;
-                break;
-            case GL_LEQUAL:
-                zTst = 2;
-                break;
-            case GL_LESS:
-                zTst = 3;
-                break;
-            case GL_EQUAL: case GL_GREATER: case GL_NOTEQUAL: case GL_GEQUAL:
-                break;
-        }
-        g_gsContext.TEST_1.ZTST = zTst;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineEnable(GL_DEPTH_TEST);
         PS2glColorMask(1, 1, 1, 0);
         PS2glBegin(GL_TRIANGLES);
         PS2glEnd();
@@ -4060,21 +3992,15 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
         g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         g_PS2glContext.eClippingFunction = 3;
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x44, 0);
         PS2glDepthMask(0);
         PS2glColorMask(0, 0, 0, 1);
 
-        g_PS2glContext.nLightBits &= ~0x400;
+        PS2glInlineDisable(GL_LIGHTING);
 
-        g_PS2glContext.nEnableBits &= ~0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.TEST_1.ZTST = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_DEPTH_TEST);
         PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
         PS2glClear(GL_COLOR_BUFFER_BIT);
         g_PS2glContext.nEnableBits |= 0x800;
@@ -4114,14 +4040,8 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
 
         PS2glEnd();
 
-        g_PS2glContext.nEnableBits &= ~0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.TEST_1.ZTST = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineDisable(GL_DEPTH_TEST);
+        PS2glInlineEnable(GL_BLEND);
 
         AE_Begin();
         impPS2glColorMask(1, 1, 1, 1);
@@ -4449,9 +4369,7 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         {
             AE_End();
 
-            g_PS2glContext.nEnableBits |= 0x100;
-            g_gsContext.PRMODE.ABE = 1;
-            g_gsContext.ModFlgs.PRMODE_Modified = 1;
+            PS2glInlineEnable(GL_BLEND);
             PS2glColorMask(1, 1, 1, 0);
             PS2glDepthMask(0);
 
@@ -4508,18 +4426,11 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         PS2glTexCoordPointer(NbTri, GL_FLOAT, -2, (unsigned char*)WaterFXSecondPassVtx[WaterFrame]);
         PS2glVertexPointer(NbTri, GL_FLOAT, -2, (unsigned char*)WaterFXSecondPassVtx[WaterFrame]);
 
-        g_PS2glContext.nLightBits &= ~0x400;
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x400;
-        g_gsContext.TEST_1.ATE = 0;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_LIGHTING);
+        PS2glInlineEnable(GL_BLEND);
+        PS2glInlineDisable(GL_ALPHA_TEST);
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x49, 0);
-        g_PS2glContext.nEnableBits &= ~0x80;
-        g_gsContext.PRMODE.FGE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        *(unsigned char*)g_PS2glContext.pbFogging = 0;
+        PS2glInlineDisable(GL_FOG);
         PS2glDepthMask(0);
 
         PS2glDrawArrays(GL_TRIANGLE_STRIP, 0, NbTri);
@@ -4737,9 +4648,7 @@ void AE_Filter_Glow(float r, float g, float b, float Brightness)
 
     if ((r == 0.0f) && (g == 0.0f) && (b == 0.0f) && (Brightness == 1.0f)) return;
 
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     AE_Begin();
 
     PS2glColorMask(1, 1, 1, 0);
@@ -4765,22 +4674,13 @@ void AE_Filter_Glow(float r, float g, float b, float Brightness)
     if (Brightness != 1.0f)
     {
         GLI_vSetFIXFullScreenOrthoProjection();
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
         g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x80;
-        g_gsContext.PRMODE.FGE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        *(unsigned char*)g_PS2glContext.pbFogging = 0;
-        g_PS2glContext.nLightBits &= ~0x400;
-        g_PS2glContext.nEnableBits &= ~0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.TEST_1.ZTST = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_FOG);
+        PS2glInlineDisable(GL_LIGHTING);
+        PS2glInlineDisable(GL_DEPTH_TEST);
         PS2glDepthMask(0);
 
 
@@ -4830,9 +4730,7 @@ void AE_Filter_AutoGlow(float r, float g, float b, float Brightness)
      * they set MWCC 3.0.3's scheduling tie-breaks for the mov.s argument copies
      * of the AE_DrawWindow calls. */
     0;
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     0;
     AE_Begin();
 
@@ -5156,20 +5054,14 @@ void GLIPS2_vProcessWater2DEffect(void)
         g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
         g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         g_PS2glContext.eClippingFunction = 3;
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x44, 0);
         PS2glDepthMask(0);
         PS2glColorMask(0, 0, 0, 1);
 
-        g_PS2glContext.nLightBits &= ~0x400;
-        g_PS2glContext.nEnableBits &= ~0x800;
-        g_gsContext.TEST_1.ZTE = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_gsContext.TEST_1.ZTST = 1;
-        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        PS2glInlineDisable(GL_LIGHTING);
+        PS2glInlineDisable(GL_DEPTH_TEST);
         PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
         PS2glClear(GL_COLOR_BUFFER_BIT);
         g_PS2glContext.nEnableBits |= 0x800;
@@ -5195,10 +5087,7 @@ void GLIPS2_vProcessWater2DEffect(void)
         }
         g_gsContext.TEST_1.ZTST = zTst;
         g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x80;
-        g_gsContext.PRMODE.FGE = 0;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        *(unsigned char*)g_PS2glContext.pbFogging = 0;
+        PS2glInlineDisable(GL_FOG);
 
         PS2glColorMask(0, 0, 0, 1);
         PS2glBegin(GL_TRIANGLE_STRIP);
@@ -5216,9 +5105,7 @@ void GLIPS2_vProcessWater2DEffect(void)
 
         PS2glColorMask(1, 1, 1, 0);
 
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         PS2glColorMask(1, 1, 1, 0);
         PS2glDepthMask(0);
 
@@ -5232,10 +5119,7 @@ void GLIPS2_vProcessWater2DEffect(void)
 
         AE_End();
 
-        g_PS2glContext.nEnableBits |= 0x80;
-        g_gsContext.PRMODE.FGE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        *(unsigned char*)g_PS2glContext.pbFogging = 1;
+        PS2glInlineEnable(GL_FOG);
 
         g_PS2glContext.nEnableBits |= 0x800;
         g_gsContext.TEST_1.ZTE = 1;
@@ -5263,14 +5147,12 @@ void GLIPS2_vProcessWater2DEffect(void)
         g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 0x2 : 0x200;
         g_gsContext.PRMODE.TME = 1;
         g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100;
-        g_gsContext.PRMODE.ABE = 1;
-        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        PS2glInlineEnable(GL_BLEND);
         g_PS2glContext.eClippingFunction = 3;
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x68, 0);
         PS2glDepthMask(0);
 
-        g_PS2glContext.nLightBits &= ~0x400;
+        PS2glInlineDisable(GL_LIGHTING);
 
         GLI_DRV_SendMaterialToViewport((void*)AGO_g_WaterLightMaterial);
 
@@ -5463,15 +5345,9 @@ void GLI_vProcessMedalionAfterEffect(void)
         } while (0);
     }
     PS2glColorMask(1, 1, 1, 1);
-    g_PS2glContext.nEnableBits &= ~0x800;
-    g_gsContext.TEST_1.ZTE = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_gsContext.TEST_1.ZTST = 1;
-    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    PS2glInlineDisable(GL_DEPTH_TEST);
     PS2glDepthMask(0);
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     PS2glBegin(GL_TRIANGLES);
     PS2glEnd();
     AE_Begin();
@@ -5501,16 +5377,14 @@ void GLI_vProcessMedalionAfterEffect(void)
     g_gsContext.PRMODE.FGE = 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     *((unsigned char *) g_PS2glContext.pbFogging) = 0;
-    g_PS2glContext.nLightBits &= ~0x400;
+    PS2glInlineDisable(GL_LIGHTING);
     g_PS2glContext.nEnableBits |= 0x100;
     g_gsContext.PRMODE.ABE = 1;
     fSize = 100.0f;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x42, (((unsigned long) 0x80) << 32) | 0x98, 0);
     PS2glColorMask(1, 1, 1, 0);
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x42, (((unsigned long) 0xAF) << 32) | 0xA9, 0);
     PS2glBegin(GL_TRIANGLE_STRIP);
     PS2glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
@@ -5540,18 +5414,14 @@ void GLI_vProcessMedalionAfterEffect(void)
     g_gsContext.PRMODE.FGE = 0;
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
     *((unsigned char *) g_PS2glContext.pbFogging) = 0;
-    g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineDisable(GL_LIGHTING);
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x42, (((unsigned long) 0x80) << 32) | 0x98, 0);
     PS2glColorMask(1, 1, 1, lAlpha);
     g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? (~0x2) : (~0x200);
     g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? (1) : (0);
     g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits |= 0x100;
-    g_gsContext.PRMODE.ABE = 1;
-    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    PS2glInlineEnable(GL_BLEND);
     PS2glSetGsRegister(0x42, (((unsigned long) 0x40) << 32) | 0x12, 0);
     PS2glBegin(GL_TRIANGLE_STRIP);
     PS2glColor4f(0.3f, 0.4f, 0.5f, 1.0f);
