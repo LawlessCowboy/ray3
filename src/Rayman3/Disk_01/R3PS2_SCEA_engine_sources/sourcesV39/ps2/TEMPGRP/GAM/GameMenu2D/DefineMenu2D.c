@@ -560,10 +560,8 @@ void M2D_fn_vForbidExitFromMenu(void)
 
 unsigned int M2D_fn_ulGetRevisitEnvironmentNumber(void)
 {
-    if (g_RevisitMode != 0) {
-    } else {
+    if (g_RevisitMode == 0)
         return 0;
-    }
     return g_RevisitIndCurrentEnv;
 }
 
@@ -719,14 +717,8 @@ void fn_vR3SetNbCineOpen(unsigned int ulNum)
     g_NbCinematicOpen = ulNum;
 }
 
-void ActivateInGameMenu2DBonus(int WithExit)
+static inline void fn_vOpenInGameMenu2D(void)
 {
-    g_NotRight = 0;
-    g_NotLeft = 0;
-    g_NoBonusShortcut = 0;
-    g_NoGameShortcut = 0;
-    g_CurrentMenu2DPage = g_BonusPage;
-    g_IsSaveOK = 0;
     aMenu2DPages[g_GamePage].abGrayed[2] = 0;
     fn_vSaveEngineClock();
     g_CurrentActionMenu2D = eActionBeginOfPage;
@@ -739,6 +731,17 @@ void ActivateInGameMenu2DBonus(int WithExit)
     IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
     g_CurrentSelection = 0;
     PS2M2D_vReinitMenuTextures();
+}
+
+void ActivateInGameMenu2DBonus(int WithExit)
+{
+    g_NotRight = 0;
+    g_NotLeft = 0;
+    g_NoBonusShortcut = 0;
+    g_NoGameShortcut = 0;
+    g_CurrentMenu2DPage = g_BonusPage;
+    g_IsSaveOK = 0;
+    fn_vOpenInGameMenu2D();
     fn_vInitSoundInGameMenu2D(1);
     g_2DMenuID = 3;
     g_BonusWithExit = WithExit;
@@ -757,18 +760,7 @@ void M2D_fn_vDisplayEndOfGameRecapPage(void)
     g_NoGameShortcut = 1;
     g_CurrentMenu2DPage = g_RecapMenuPage;
     g_2DMenuID = 4;
-    aMenu2DPages[g_GamePage].abGrayed[2] = 0;
-    fn_vSaveEngineClock();
-    g_CurrentActionMenu2D = eActionBeginOfPage;
-    g_stEngineStructure.bEngineFrozen = 1;
-    g_CurrentIndSubMenu = -1;
-    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
-    g_InGameMenu2DActivated = 1;
-    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
-    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_CurrentSelection = 0;
-    PS2M2D_vReinitMenuTextures();
+    fn_vOpenInGameMenu2D();
     fn_vInitSoundInGameMenu2D(0);
     g_CurrentSelectedCharNumber = 0;
     g_XTextLeft = 39.0f;
@@ -778,7 +770,6 @@ void M2D_fn_vDisplayEndOfGameRecapPage(void)
 void ActivateInGameMenu2DPhoto(void)
 {
     unsigned int i;
-    char* p;
 
     g_NotRight = 1;
     g_NotLeft = 1;
@@ -786,18 +777,7 @@ void ActivateInGameMenu2DPhoto(void)
     g_NoGameShortcut = 1;
     g_CurrentMenu2DPage = g_PhotoMenuPage;
     g_2DMenuID = 2;
-    aMenu2DPages[g_GamePage].abGrayed[2] = 0;
-    fn_vSaveEngineClock();
-    g_CurrentActionMenu2D = eActionBeginOfPage;
-    g_stEngineStructure.bEngineFrozen = 1;
-    g_CurrentIndSubMenu = -1;
-    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
-    g_InGameMenu2DActivated = 1;
-    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
-    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_CurrentSelection = 0;
-    PS2M2D_vReinitMenuTextures();
+    fn_vOpenInGameMenu2D();
     fn_vInitSoundInGameMenu2D(0);
     g_CurrentSelectedCharNumber = 0;
     g_NbColForSelection = 10;
@@ -808,30 +788,8 @@ void ActivateInGameMenu2DPhoto(void)
     g_XTextLeft = 18.0f;
     g_XText = 18.0f;
 
-    i = 0;
-    do
-    {
-        p = g_CurrentNameForSavePage;
-        p[i] = 0;
-        p[i + 1] = 0;
-        p[i + 2] = 0;
-        p[i + 3] = 0;
-        p[i + 4] = 0;
-        p[i + 5] = 0;
-        p[i + 6] = 0;
-        p[i + 7] = 0;
-        i += 8;
-    } while (i < 2);
-
-    if (i < 10)
-    {
-        do
-        {
-            p = g_CurrentNameForSavePage;
-            p[i] = 0;
-            i++;
-        } while (i < 10);
-    }
+    for (i = 0; i < 10; i++)
+        g_CurrentNameForSavePage[i] = 0;
 
     PS2MC_vClearFlag(0);
     PS2MC_vClearFlag(5);
@@ -850,18 +808,7 @@ void ActivateInGameMenu2DStart(void)
     g_NoGameShortcut = 1;
     g_CurrentMenu2DPage = g_StartMenuPage;
     g_IsSaveOK = 0;
-    aMenu2DPages[g_GamePage].abGrayed[2] = 0;
-    fn_vSaveEngineClock();
-    g_CurrentActionMenu2D = eActionBeginOfPage;
-    g_stEngineStructure.bEngineFrozen = 1;
-    g_CurrentIndSubMenu = -1;
-    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
-    g_InGameMenu2DActivated = 1;
-    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
-    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_CurrentSelection = 0;
-    PS2M2D_vReinitMenuTextures();
+    fn_vOpenInGameMenu2D();
     fn_vInitSoundInGameMenu2D(1);
     g_XTextLeft = 39.0f;
     g_2DMenuID = 1;
@@ -878,18 +825,7 @@ void ActivateInGameMenu2D(void)
     g_NoBonusShortcut = 0;
     g_NoGameShortcut = 0;
     g_2DMenuID = 0;
-    aMenu2DPages[g_GamePage].abGrayed[2] = 0;
-    fn_vSaveEngineClock();
-    g_CurrentActionMenu2D = eActionBeginOfPage;
-    g_stEngineStructure.bEngineFrozen = 1;
-    g_CurrentIndSubMenu = -1;
-    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
-    g_InGameMenu2DActivated = 1;
-    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
-    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_CurrentSelection = 0;
-    PS2M2D_vReinitMenuTextures();
+    fn_vOpenInGameMenu2D();
     if (g_IndCurrentEnv > 0)
     {
         g_CurrentMenu2DPage = g_IndCurrentEnv - 1;
@@ -902,7 +838,7 @@ void ActivateInGameMenu2D(void)
     g_XTextLeft = 39.0f;
 }
 
-void CloseInGameMenu2D(void)
+static inline void fn_vInlineCloseInGameMenu2D(void)
 {
     unsigned int ulCurrentTime;
 
@@ -923,6 +859,11 @@ void CloseInGameMenu2D(void)
     {
         IPT_fn_vPauseAllConstantFFBEffectForAllDevices(ulCurrentTime);
     }
+}
+
+void CloseInGameMenu2D(void)
+{
+    fn_vInlineCloseInGameMenu2D();
 }
 
 void DesinitGameMenu2D(void)
@@ -956,6 +897,20 @@ void DesinitGameMenu2D(void)
     }
 }
 
+static inline GLI_tdstMaterial_* M2D_hCreateMenuMaterial(char* szTexture)
+{
+    GLI_tdstMaterial_* hMat;
+    GLI_tdstTexture_* hTex;
+
+    GLI_xCreateMaterial(&hMat);
+    GLI_xSetMaterialType(hMat, -9);
+    M2D_iLoadMenuTexture(&hTex, szTexture);
+    GLI_xSetMaterialTexture(hMat, hTex);
+    GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
+    EnableAlpha(hMat);
+    return hMat;
+}
+
 void fn_vInitMaterialForMenu(void)
 {
     InitPS2Menu2DTextures();
@@ -974,259 +929,31 @@ void fn_vInitMaterialForMenu(void)
         M2D_StartFixLoading();
     }
 
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_fix.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        g_hFixMaterialForMenu2D = (int)hMat;
-        M2D_StartTitlesLoading();
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_jard.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[0].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_fore.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[1].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_mara.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[2].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_land.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[3].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_dese.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[4].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_abra.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[5].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_mont.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[6].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_blac.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[7].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_donj.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[8].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_bonu.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[9].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_game.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[10].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_opti.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[11].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_sav.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[13].hMaterial = 0;
-        aMenu2DPages[12].hMaterial = hMat;
-        aMenu2DPages[14].hMaterial = aMenu2DPages[11].hMaterial;
-        aMenu2DPages[15].hMaterial = aMenu2DPages[14].hMaterial;
-        aMenu2DPages[16].hMaterial = aMenu2DPages[15].hMaterial;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_arca.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[17].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_flms.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[18].hMaterial = hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_phts.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        aMenu2DPages[19].hMaterial = hMat;
-        aMenu2DPages[20].hMaterial = aMenu2DPages[19].hMaterial;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_film.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        g_hFixMaterialForSelectedFilms = (int)hMat;
-    }
-
-    {
-        GLI_tdstTexture_* hTex;
-        GLI_tdstMaterial_* hMat;
-
-        GLI_xCreateMaterial(&hMat);
-        GLI_xSetMaterialType(hMat, -9);
-        M2D_iLoadMenuTexture(&hTex, "Menu\\mnu_bouc.tga");
-        GLI_xSetMaterialTexture(hMat, hTex);
-        GLI_Material_fn_lSetTextureOp(hMat, 0, 3);
-        EnableAlpha(hMat);
-        g_hFixMaterialForArcadeAndFilms = (int)hMat;
-    }
-
+    g_hFixMaterialForMenu2D = (int)M2D_hCreateMenuMaterial("Menu\\mnu_fix.tga");
+    M2D_StartTitlesLoading();
+    aMenu2DPages[0].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_jard.tga");
+    aMenu2DPages[1].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_fore.tga");
+    aMenu2DPages[2].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_mara.tga");
+    aMenu2DPages[3].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_land.tga");
+    aMenu2DPages[4].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_dese.tga");
+    aMenu2DPages[5].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_abra.tga");
+    aMenu2DPages[6].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_mont.tga");
+    aMenu2DPages[7].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_blac.tga");
+    aMenu2DPages[8].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_donj.tga");
+    aMenu2DPages[9].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_bonu.tga");
+    aMenu2DPages[10].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_game.tga");
+    aMenu2DPages[11].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_opti.tga");
+    aMenu2DPages[12].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_sav.tga");
+    aMenu2DPages[13].hMaterial = 0;
+    aMenu2DPages[14].hMaterial = aMenu2DPages[11].hMaterial;
+    aMenu2DPages[15].hMaterial = aMenu2DPages[14].hMaterial;
+    aMenu2DPages[16].hMaterial = aMenu2DPages[15].hMaterial;
+    aMenu2DPages[17].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_arca.tga");
+    aMenu2DPages[18].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_flms.tga");
+    aMenu2DPages[19].hMaterial = M2D_hCreateMenuMaterial("Menu\\mnu_phts.tga");
+    aMenu2DPages[20].hMaterial = aMenu2DPages[19].hMaterial;
+    g_hFixMaterialForSelectedFilms = (int)M2D_hCreateMenuMaterial("Menu\\mnu_film.tga");
+    g_hFixMaterialForArcadeAndFilms = (int)M2D_hCreateMenuMaterial("Menu\\mnu_bouc.tga");
 }
 
 void fn_vInitMenuPages(void)
@@ -1405,7 +1132,7 @@ void fn_vInitInGameMenu2D(void)
     GLI_vProcessRegisteredTextures();
 }
 
-void fn_vReinitGrayedEntries(int PageNumber)
+static inline void fn_vInlineReinitGrayedEntries(int PageNumber)
 {
     int i;
     tdstMenu2DPages_* p;
@@ -1439,14 +1166,17 @@ void fn_vReinitGrayedEntries(int PageNumber)
         aMenu2DPages[g_GamePage].abGrayed[2] = 1;
 
     if (!g_EndOfGameIsDone)
-    {
         aMenu2DPages[g_BonusPage].abGrayed[3] = 1;
-    }
 
     g_MustCheckMC = 1;
 }
 
-void fn_vNextSelectionNoWrap(void)
+void fn_vReinitGrayedEntries(int PageNumber)
+{
+    fn_vInlineReinitGrayedEntries(PageNumber);
+}
+
+static inline void fn_vInlineStepNextSelection(void)
 {
     unsigned int u32Sound2Play;
 
@@ -1477,36 +1207,15 @@ void fn_vNextSelectionNoWrap(void)
     }
 
     fn_vPlaySoundInGameMenu2D(u32Sound2Play);
+}
+
+void fn_vNextSelectionNoWrap(void)
+{
+    fn_vInlineStepNextSelection();
 
     if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
     {
-        u32Sound2Play = 2;
-
-        if (g_CurrentSelection == aMenu2DPages[g_CurrentMenu2DPage].NbSelection - 1)
-        {
-            if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection == aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            {
-                u32Sound2Play = 10;
-            }
-            else
-            {
-                if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry !=
-                    aMenu2DPages[g_CurrentMenu2DPage].NbEntry - aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
-                {
-                    aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry++;
-                }
-                else
-                {
-                    u32Sound2Play = 10;
-                }
-            }
-        }
-        else
-        {
-            g_CurrentSelection++;
-        }
-
-        fn_vPlaySoundInGameMenu2D(u32Sound2Play);
+        fn_vInlineStepNextSelection();
 
         if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
         {
@@ -1515,7 +1224,7 @@ void fn_vNextSelectionNoWrap(void)
     }
 }
 
-void fn_vPreviousSelectionNoWrap(void)
+static inline void fn_vInlineStepPreviousSelection(void)
 {
     unsigned int u32Sound2Play;
 
@@ -1545,35 +1254,15 @@ void fn_vPreviousSelectionNoWrap(void)
     }
 
     fn_vPlaySoundInGameMenu2D(u32Sound2Play);
+}
+
+void fn_vPreviousSelectionNoWrap(void)
+{
+    fn_vInlineStepPreviousSelection();
 
     if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
     {
-        u32Sound2Play = 2;
-
-        if (g_CurrentSelection == 0)
-        {
-            if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection == aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            {
-                u32Sound2Play = 10;
-            }
-            else
-            {
-                if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry == 0)
-                {
-                    u32Sound2Play = 10;
-                }
-                else
-                {
-                    aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry--;
-                }
-            }
-        }
-        else
-        {
-            g_CurrentSelection--;
-        }
-
-        fn_vPlaySoundInGameMenu2D(u32Sound2Play);
+        fn_vInlineStepPreviousSelection();
 
         if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
         {
@@ -1658,9 +1347,6 @@ void fn_vPreviousSelection(void)
 
 void fn_vGotoSubMenu(int SubPage)
 {
-    int i;
-    tdstMenu2DPages_* p;
-
     fn_vPlaySoundInGameMenu2D(4);
 
     if (g_CurrentIndSubMenu < 4)
@@ -1718,78 +1404,15 @@ void fn_vGotoSubMenu(int SubPage)
         }
 
 #if R3_VERSION == R3_EU
-        /* fn_vReinitGrayedEntries(g_NextPage), inlined as in ReturnFromSubMenu. */
-        {
-            int PageNumber = g_NextPage;
-            i = 0;
-            do
-            {
-                p = &aMenu2DPages[PageNumber];
-                p->abGrayed[i] = 0;
-                p->abGrayed[i + 1] = 0;
-                p->abGrayed[i + 2] = 0;
-                p->abGrayed[i + 3] = 0;
-                p->abGrayed[i + 4] = 0;
-                p->abGrayed[i + 5] = 0;
-                p->abGrayed[i + 6] = 0;
-                p->abGrayed[i + 7] = 0;
-                i += 8;
-            } while (i < 2);
-
-            if (i < 10)
-            {
-                do
-                {
-                    p = &aMenu2DPages[PageNumber];
-                    p->abGrayed[i] = 0;
-                    i++;
-                } while (i < 10);
-            }
-        }
+        fn_vInlineReinitGrayedEntries(g_NextPage);
 #else
-        i = 0;
-        do
-        {
-            p = &aMenu2DPages[SubPage];
-            p->abGrayed[i] = 0;
-            p->abGrayed[i + 1] = 0;
-            p->abGrayed[i + 2] = 0;
-            p->abGrayed[i + 3] = 0;
-            p->abGrayed[i + 4] = 0;
-            p->abGrayed[i + 5] = 0;
-            p->abGrayed[i + 6] = 0;
-            p->abGrayed[i + 7] = 0;
-            i += 8;
-        } while (i < 2);
-
-        if (i < 10)
-        {
-            do
-            {
-                p = &aMenu2DPages[SubPage];
-                p->abGrayed[i] = 0;
-                i++;
-            } while (i < 10);
-        }
-
+        fn_vInlineReinitGrayedEntries(SubPage);
 #endif
-        if (g_2DMenuID == 3)
-            aMenu2DPages[g_GamePage].abGrayed[2] = 1;
-
-        if (!g_EndOfGameIsDone)
-        {
-            aMenu2DPages[g_BonusPage].abGrayed[3] = 1;
-        }
-
-        g_MustCheckMC = 1;
     }
 }
 
 void ReturnFromSubMenu(void)
 {
-    int i;
-    tdstMenu2DPages_* p;
-    unsigned int ulResult;
     unsigned char bPlayVideo;
     char* szLevelName;
 
@@ -1821,9 +1444,9 @@ void ReturnFromSubMenu(void)
         if (bPlayVideo)
         {
             g_IsSaveOK = 0;
-            VID_fn_vNextVideoToPlay((char *)g_aCinematicName[0], 1, 0);
+            VID_fn_vNextVideoToPlay(g_aCinematicName[0], 1, 0);
             VID_fn_vPlayVideoAfterLevel();
-            szLevelName = (char *)g_aMapName[1];
+            szLevelName = g_aMapName[1];
             CloseInGameMenu2D();
             GAM_fn_vAskToChangeLevel(szLevelName, 0);
         }
@@ -1849,63 +1472,13 @@ void ReturnFromSubMenu(void)
 
         g_MustCheckMC = 1;
 
-        {
-            int PageNumber = g_NextPage;
-            i = 0;
-            do
-            {
-                p = &aMenu2DPages[PageNumber];
-                p->abGrayed[i] = 0;
-                p->abGrayed[i + 1] = 0;
-                p->abGrayed[i + 2] = 0;
-                p->abGrayed[i + 3] = 0;
-                p->abGrayed[i + 4] = 0;
-                p->abGrayed[i + 5] = 0;
-                p->abGrayed[i + 6] = 0;
-                p->abGrayed[i + 7] = 0;
-                i += 8;
-            } while (i < 2);
-            if (i < 10)
-            {
-                do
-                {
-                    p = &aMenu2DPages[PageNumber];
-                    p->abGrayed[i] = 0;
-                    i++;
-                } while (i < 10);
-            }
-            if (g_2DMenuID == 3)
-                aMenu2DPages[g_GamePage].abGrayed[2] = 1;
-            if (!g_EndOfGameIsDone)
-            {
-                aMenu2DPages[g_BonusPage].abGrayed[3] = 1;
-            }
-            g_MustCheckMC = 1;
-        }
+        fn_vInlineReinitGrayedEntries(g_NextPage);
     }
     else if (g_2DMenuID != 1 && !g_ExitForbidden)
     {
         if (g_2DMenuID != 3 || g_BonusWithExit == 1)
         {
-            DesinitGameMenu2D();
-
-            if (g_stEngineStructure.bEngineFrozen)
-            {
-                fn_vLoadEngineClock();
-            }
-
-            g_stEngineStructure.bEngineFrozen = 0;
-            g_InGameMenu2DActivated = 0;
-
-            ulResult = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
-            if (MENU_g_bVibration)
-            {
-                IPT_fn_vResumeAllConstantFFBEffectForAllDevices(ulResult);
-            }
-            else
-            {
-                IPT_fn_vPauseAllConstantFFBEffectForAllDevices(ulResult);
-            }
+            fn_vInlineCloseInGameMenu2D();
         }
     }
 
@@ -2033,19 +1606,19 @@ void fn_vManageMenu2D(void)
                         {
                         case 9:
                             {
-                                char* szLevelName = (char*)g_aBonusMapName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry];
+                                char* szLevelName = g_aBonusMapName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry];
                                 CloseInGameMenu2D();
                                 GAM_fn_vAskToChangeLevel(szLevelName, 0);
                             }
                             break;
                         case 10:
-                            VID_fn_vNextVideoToPlay((char*)g_aCinematicName[g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection], 1, 0);
+                            VID_fn_vNextVideoToPlay(g_aCinematicName[g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection], 1, 0);
                             VID_fn_vPlayVideoAfterLevel();
                             CloseInGameMenu2D();
                             GAM_fn_vAskToChangeLevel(g_szLevelForBonusMenu, 0);
                             break;
                         case 11:
-                            VID_fn_vNextVideoToPlay((char*)g_aXtraVideoName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry], 1, 0);
+                            VID_fn_vNextVideoToPlay(g_aXtraVideoName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry], 1, 0);
                             VID_fn_vPlayVideoAfterLevel();
                             CloseInGameMenu2D();
                             GAM_fn_vAskToChangeLevel(g_szLevelForBonusMenu, 0);
@@ -2100,7 +1673,7 @@ void fn_vManageMenu2D(void)
                                 g_RevisitIndCurrentEnv = g_CurrentMenu2DPage + 1;
                                 g_CurrentEnvScoreAtBeginingOfLevel = fn_ulR3InlineGetEnvScore(g_RevisitIndCurrentEnv);
                                 {
-                                    char* szLevelName = (char*)g_aMapName[g_CurrentMenu2DPage + 1];
+                                    char* szLevelName = g_aMapName[g_CurrentMenu2DPage + 1];
                                     CloseInGameMenu2D();
                                     GAM_fn_vAskToChangeLevel(szLevelName, 0);
                                 }
@@ -2132,7 +1705,7 @@ void fn_vManageMenu2D(void)
                             g_RevisitCurrentEnvScore = 0;
                             g_EndOfGameIsDone = 0;
                             {
-                                char* szLevelName = (char*)g_aMapName[0];
+                                char* szLevelName = g_aMapName[0];
                                 CloseInGameMenu2D();
                                 GAM_fn_vAskToChangeLevel(szLevelName, 0);
                             }
@@ -2461,7 +2034,7 @@ void fn_vManageMenu2D(void)
                                 }
                                 else
                                 {
-                                    VID_fn_vNextVideoToPlay((char*)g_aCinematicName[lIndex], 1, 0);
+                                    VID_fn_vNextVideoToPlay(g_aCinematicName[lIndex], 1, 0);
                                     VID_fn_vPlayVideoAfterLevel();
                                     CloseInGameMenu2D();
                                     GAM_fn_vAskToChangeLevel(g_szLevelForBonusMenu, 0);
@@ -2485,7 +2058,7 @@ void fn_vManageMenu2D(void)
                                 }
                                 else
                                 {
-                                    char* szLevelName = (char*)g_aBonusMapName[lIndex];
+                                    char* szLevelName = g_aBonusMapName[lIndex];
                                     CloseInGameMenu2D();
                                     GAM_fn_vAskToChangeLevel(szLevelName, 0);
                                 }
@@ -2505,7 +2078,7 @@ void fn_vManageMenu2D(void)
                                 }
                                 else
                                 {
-                                    VID_fn_vNextVideoToPlay((char*)g_aXtraVideoName[lIndex], 1, 0);
+                                    VID_fn_vNextVideoToPlay(g_aXtraVideoName[lIndex], 1, 0);
                                     VID_fn_vPlayVideoAfterLevel();
                                     CloseInGameMenu2D();
                                     GAM_fn_vAskToChangeLevel(g_szLevelForBonusMenu, 0);
@@ -2670,8 +2243,8 @@ void fn_vManageMenu2D(void)
                                     if (g_2DMenuID == 1)
                                     {
                                         fn_uiGetSomeBytes(g_aForKeyAlgo, 4, 0);
-                                        strcpy(g_stEngineStructure.szLevelName, (char*)g_aMapName[1]);
-                                        strcpy(SAV2_g_LevelNameToSave, (char*)g_aMapName[1]);
+                                        strcpy(g_stEngineStructure.szLevelName, g_aMapName[1]);
+                                        strcpy(SAV2_g_LevelNameToSave, g_aMapName[1]);
                                         g_IsSaveOK = 1;
                                     }
                                     {
