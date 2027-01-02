@@ -154,6 +154,7 @@ void GLI_vWaterplaneDisable2DSinus(void)
 
 void GLI_vInitWaterplaneModule(void)
 {
+    int i;
     int lCounter;
     static unsigned char lIsAlreadyInit = 1;
     /* The retail code loads the powf() constants left to right, so the
@@ -196,14 +197,16 @@ void GLI_vInitWaterplaneModule(void)
     a3_lSinEffectFreqRLI[0] = 1;
     a3_lSinEffectFreqMesh[1] = 0;
     a3_lSinEffectFreqMesh[2] = 0;
-    a3_xSinEffectBaseMesh[0] = 0;
-    a3_xSinEffectBaseMesh[1] = 0;
-    a3_xSinEffectBaseMesh[2] = 0;
+    for (i = 0; i < 3; i++)
+    {
+        a3_xSinEffectBaseMesh[i] = 0;
+    }
     a3_lSinEffectFreqRLI[1] = 0;
     a3_lSinEffectFreqRLI[2] = 0;
-    a3_xSinEffectBaseRLI[0] = 0;
-    a3_xSinEffectBaseRLI[1] = 0;
-    a3_xSinEffectBaseRLI[2] = 0;
+    for (i = 0; i < 3; i++)
+    {
+        a3_xSinEffectBaseRLI[i] = 0;
+    }
     xSinusEffectDepthStart.i = 0x41200000;
     g_cSinusEffectState = 0;
     g_cSinusEffectFlag = 0;

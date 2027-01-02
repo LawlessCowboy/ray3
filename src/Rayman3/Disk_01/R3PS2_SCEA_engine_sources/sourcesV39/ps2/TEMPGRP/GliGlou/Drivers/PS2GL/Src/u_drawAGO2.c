@@ -1837,18 +1837,11 @@ void GLI_vDisplaySerialLeaves(GLD_tdstViewportAttributes_* pViewport, AGO2_Leave
                 YVX = pParticleArray->UsedV2[0];
                 YVY = pParticleArray->UsedV2[1];
                 YVZ = pParticleArray->UsedV2[2];
-                pC[0][0] = pC[0][1] = pC[0][2] = 1.0f;
-                pC[0][3] = AlphaVal;
-                pC[1][0] = pC[1][1] = pC[1][2] = 1.0f;
-                pC[1][3] = AlphaVal;
-                pC[2][0] = pC[2][1] = pC[2][2] = 1.0f;
-                pC[2][3] = AlphaVal;
-                pC[3][0] = pC[3][1] = pC[3][2] = 1.0f;
-                pC[3][3] = AlphaVal;
-                pC[4][0] = pC[4][1] = pC[4][2] = 1.0f;
-                pC[4][3] = AlphaVal;
-                pC[5][0] = pC[5][1] = pC[5][2] = 1.0f;
-                pC[5][3] = AlphaVal;
+                for (i = 0; i < 6; i++)
+                {
+                    pC[i][0] = pC[i][1] = pC[i][2] = 1.0f;
+                    pC[i][3] = AlphaVal;
+                }
                 pC += 6;
                 pT[0][0] = 0.0f;
                 pT[0][1] = 1.0f;

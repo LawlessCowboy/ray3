@@ -648,9 +648,7 @@ void MEC_fn_vEdgeAnalysis(DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMecO
     if ((unsigned char)((p_stGround->m_eType & DNM_ObsType_DoubleEdge) == DNM_ObsType_DoubleEdge))
         return;
 
-    ((int*)&stContact)[0] = ((int*)&p_stGround->m_stContact)[0];
-    ((int*)&stContact)[1] = ((int*)&p_stGround->m_stContact)[1];
-    ((int*)&stContact)[2] = ((int*)&p_stGround->m_stContact)[2];
+    MTH3D_M_vCopyVectorIdx(&stContact, &p_stGround->m_stContact);
     MTH3D_M_vAddVector(&stEdgeVector, &p_stGround->m_stZonePosition, &p_stGround->m_stTranslation);
     stEdgeVector.xX -= stContact.xX;
     stEdgeVector.xY -= stContact.xY;
@@ -742,9 +740,7 @@ void MEC_fn_vEdgeAnalysis(DNM_stDynamics* p_stDynamic, int lObstacle, DNM_stMecO
             {
                 MTH3D_M_vNullVector(&stEdgeVector);
             }
-            ((int*)&p_stDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation)[0] = ((int*)&stEdgeVector)[0];
-            ((int*)&p_stDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation)[1] = ((int*)&stEdgeVector)[1];
-            ((int*)&p_stDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation)[2] = ((int*)&stEdgeVector)[2];
+            MTH3D_M_vCopyVectorIdx(&p_stDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation, &stEdgeVector);
         }
     }
 }
@@ -843,9 +839,7 @@ inline void MEC_vColSetTranslation(MAT_tdstTransformation_* hMatrix, MTH3D_tdstV
 {
     if (hMatrix->eType == MAT_eTransform_Identity)
         hMatrix->eType = MAT_eTransform_Translation;
-    ((int*)&hMatrix->stTransformMatrix.stCol_3)[0] = ((int*)p_stTrans)[0];
-    ((int*)&hMatrix->stTransformMatrix.stCol_3)[1] = ((int*)p_stTrans)[1];
-    ((int*)&hMatrix->stTransformMatrix.stCol_3)[2] = ((int*)p_stTrans)[2];
+    MTH3D_M_vCopyVectorIdx(&hMatrix->stTransformMatrix.stCol_3, p_stTrans);
     hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
@@ -1009,9 +1003,7 @@ void MEC_fn_vCollideBaseMechanic(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObjec
 
                     MTH3D_M_vSubVector(&stIncidentVector, p_stCurrentPosition, p_stPreviousPosition);
 
-                    ((int*)&stVector)[0] = ((int*)&p_stMobileObstacle->m_stTranslation)[0];
-                    ((int*)&stVector)[1] = ((int*)&p_stMobileObstacle->m_stTranslation)[1];
-                    ((int*)&stVector)[2] = ((int*)&p_stMobileObstacle->m_stTranslation)[2];
+                    MTH3D_M_vCopyVectorIdx(&stVector, &p_stMobileObstacle->m_stTranslation);
                     MTH3D_M_vAddVector(p_stCurrentPosition, p_stPreviousPosition, &stVector);
 
                     if (MEC_fn_bCollision(&lObstacle, g_a_stObstacle, p_stDynamic, hSupObj, hPreviousMatrix, hCurrentMatrix, 1))
@@ -1213,9 +1205,7 @@ void MEC_fn_vCollideBaseMechanic(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObjec
                     float xV;
                     float xN;
 
-                    ((int*)&stN)[0] = ((int*)p_stNormal)[0];
-                    ((int*)&stN)[1] = ((int*)p_stNormal)[1];
-                    ((int*)&stN)[2] = ((int*)p_stNormal)[2];
+                    MTH3D_M_vCopyVectorIdx(&stN, p_stNormal);
                     MEC_M_vColCrossProduct(&stU, &stVerticalVector, &stN)
                     MEC_M_vColCrossProduct(&stV, &stN, &stU)
 

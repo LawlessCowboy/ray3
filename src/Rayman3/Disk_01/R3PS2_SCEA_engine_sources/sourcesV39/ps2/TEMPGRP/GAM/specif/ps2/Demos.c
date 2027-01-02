@@ -353,6 +353,7 @@ void fn_vDecompressTransform(MAT_tdstTransformation_* hTransform, tdstDemoCompre
 
 inline void DEMO_vSetTranslation(MAT_tdstTransformation_* _hMatrix, tduDemoV* _p_stVector)
 {
+    int i;
     int* p_lDst;
 
     if (_hMatrix->eType == MAT_eTransform_Identity)
@@ -360,9 +361,10 @@ inline void DEMO_vSetTranslation(MAT_tdstTransformation_* _hMatrix, tduDemoV* _p
         _hMatrix->eType = MAT_eTransform_Translation;
     }
     p_lDst = (int*)&_hMatrix->stTransformMatrix.stCol_3;
-    p_lDst[0] = _p_stVector->i[0];
-    p_lDst[1] = _p_stVector->i[1];
-    p_lDst[2] = _p_stVector->i[2];
+    for (i = 0; i < 3; i++)
+    {
+        p_lDst[i] = _p_stVector->i[i];
+    }
     _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
@@ -540,6 +542,7 @@ inline void DEMO_vUncompressQuatToMatrix(MTH4D_tdstMatrix_* p_stMatrix, short* a
 
 void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompressedTransform)
 {
+    int i;
     short* p_coef;
     unsigned short uwFormerType;
 
@@ -585,9 +588,10 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* _p_stCompress
         _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
         memcpy(&p_coef[16], (void*)gp_DEMO_CurrentPosInMemory, 6);
         gp_DEMO_CurrentPosInMemory += 6;
-        p_coef[0] = p_coef[16];
-        p_coef[5] = p_coef[17];
-        p_coef[10] = p_coef[18];
+        for (i = 0; i < 3; i++)
+        {
+            p_coef[5 * i] = p_coef[i + 16];
+        }
         break;
     case 5:
     {
@@ -1808,9 +1812,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
     if (((Demo_Flag & 0x80) == 0x80 ? 1 : 0))
     {
         pSrc = (int*)&stNewlyReadTransform.stTransformMatrix.stCol_3;
-        stDeltaTranslation.i[0] = pSrc[0];
-        stDeltaTranslation.i[1] = pSrc[1];
-        stDeltaTranslation.i[2] = pSrc[2];
+        MTH3D_M_vCopyVectorIdx(stDeltaTranslation.i, pSrc);
         MTH3D_M_vAddVector(&stTranslation.v, &p_stListElement->_stTrs, &stDeltaTranslation.v);
     }
     *hMatrix = stNewlyReadTransform;

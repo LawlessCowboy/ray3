@@ -530,9 +530,7 @@ tdstNodeInterpret_* CAM_fn_p_stComputeTargetWithTgtPerso(HIE_tdstSuperObject_* p
         CAM_fn_vComputeReferencePoint(&stStruct);
         CAM_fn_vComputeTarget(&stStruct);
         stStruct.hCineinfoWork->uwIAFlags = uwMemoFlags;
-        ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)&stStruct.stCptPos.stTarget)[0];
-        ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)&stStruct.stCptPos.stTarget)[1];
-        ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)&stStruct.stCptPos.stTarget)[2];
+        MTH3D_M_vCopyVectorIdx(&p_stValue->uDummy.uParam.stVectorValue, &stStruct.stCptPos.stTarget);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
     }
@@ -585,7 +583,7 @@ tdstNodeInterpret_* CAM_fn_p_stGetBestPos(HIE_tdstSuperObject_* p_SuperObjPerso,
     if (stStruct.hCineinfoCurrent->hSuperObjectTargeted == 0)
         return p_stTree;
     CAM_fn_vForceFailureVisibility(&stStruct);
-    if (stStruct.hCineinfo->eState == 2)
+    if (stStruct.hCineinfo->eState == CAM_e_State_FailureVisibility)
     {
         MTH3D_M_vCopyVector(&stVec, &stStruct.hCineinfo->stLastFailedWanted);
         hCineinfo->bCanDoBestPos = 0;
@@ -594,7 +592,7 @@ tdstNodeInterpret_* CAM_fn_p_stGetBestPos(HIE_tdstSuperObject_* p_SuperObjPerso,
     {
         MTH3D_M_vNullVector(&stVec);
     }
-    stStruct.hCineinfo->eState = 0;
+    stStruct.hCineinfo->eState = CAM_e_State_GoToOptimal;
     MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVec);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;

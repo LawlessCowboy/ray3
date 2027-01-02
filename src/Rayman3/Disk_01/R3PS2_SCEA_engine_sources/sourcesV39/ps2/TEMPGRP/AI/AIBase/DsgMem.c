@@ -14,6 +14,7 @@
 #include "r3/MTH.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -259,11 +260,13 @@ unsigned char fn_ucGetDsgVarSOLinks(void* pMyVarAddr, void* param0, tdstGetSetPa
 
 unsigned char fn_ucGetDsgVarVector(void* pMyVarAddr, unsigned char ucIndex, tdstGetSetParam_* p_stGetSetParam)
 {
+    int i;
     unsigned int* pSrc = (unsigned int*)pMyVarAddr;
     unsigned int* pDst = (unsigned int*)&p_stGetSetParam->uDummy.uParam.stVectorValue;
-    pDst[0] = pSrc[0];
-    pDst[1] = pSrc[1];
-    pDst[2] = pSrc[2];
+    for (i = 0; i < 3; i++)
+    {
+        pDst[i] = pSrc[i];
+    }
     p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }
@@ -508,9 +511,7 @@ unsigned char fn_ucSetDsgVarVector(void* pMyVarAddr, void* param0, tdstGetSetPar
 {
     unsigned int* p_stVertex;
     p_stVertex = (unsigned int*)p_stGetSetParam;
-    ((unsigned int*)pMyVarAddr)[0] = p_stVertex[0];
-    ((unsigned int*)pMyVarAddr)[1] = p_stVertex[1];
-    ((unsigned int*)pMyVarAddr)[2] = p_stVertex[2];
+    MTH3D_M_vCopyVectorIdx(pMyVarAddr, p_stVertex);
     return 1;
 }
 

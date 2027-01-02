@@ -203,9 +203,7 @@ int MEC_fn_lComputeCall(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupO
  * the access and the pointed-to member's address held in a register. */
 inline void MEC_vCopyVectorWords(MTH3D_tdstVector_* _p_stDst, MTH3D_tdstVector_* _p_stSrc)
 {
-    ((int*)_p_stDst)[0] = ((int*)_p_stSrc)[0];
-    ((int*)_p_stDst)[1] = ((int*)_p_stSrc)[1];
-    ((int*)_p_stDst)[2] = ((int*)_p_stSrc)[2];
+    MTH3D_M_vCopyVectorIdx(_p_stDst, _p_stSrc);
 }
 
 /* R5900 accumulator and min.s/max.s forms have no C equivalent under the
@@ -1043,6 +1041,7 @@ DNM_stDynamics* MEC_p_stDynamicsBaseMechanics(DNM_stDynamics* p_stDynamic, HIE_t
 
 void MEC_vImposeRotationMatrix(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation_* hRotationMatrix)
 {
+    int i;
     typedef union { MTH3D_tdstVector_ v; unsigned int auWords[3]; } UV3;
     UV3 stDelta;
     unsigned int ulFlags;
@@ -1056,9 +1055,10 @@ void MEC_vImposeRotationMatrix(DNM_stDynamics* p_stDynamic, MAT_tdstTransformati
             MAT_fn_vGetRotationMatrix(hRotationMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix);
             MTH3D_M_vSubVector(&stDelta.v, &hRotationMatrix->stTransformMatrix.stCol_3,
                 &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3);
-            ((UV3*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation)->auWords[0] = stDelta.auWords[0];
-            ((UV3*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation)->auWords[1] = stDelta.auWords[1];
-            ((UV3*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation)->auWords[2] = stDelta.auWords[2];
+            for (i = 0; i < 3; i++)
+            {
+                ((UV3*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation)->auWords[i] = stDelta.auWords[i];
+            }
             if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) { MEC_fn_vCancelTilt(p_stDynamic); }
         }
     }
@@ -1094,6 +1094,7 @@ void MEC_vImposeRelativeRotation(DNM_stDynamics* p_stDynamic, MTH3D_tdstMatrix_*
 
 void MEC_vImposeTranslation(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVector)
 {
+    int i;
     typedef union { MTH3D_tdstVector_ v; unsigned int auWords[3]; } UV3;
     UV3 stDelta;
     unsigned int ulFlags;
@@ -1103,9 +1104,10 @@ void MEC_vImposeTranslation(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_st
         p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
         p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
         MTH3D_M_vSubVector(&stDelta.v, p_stVector, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3);
-        ((UV3*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation)->auWords[0] = stDelta.auWords[0];
-        ((UV3*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation)->auWords[1] = stDelta.auWords[1];
-        ((UV3*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation)->auWords[2] = stDelta.auWords[2];
+        for (i = 0; i < 3; i++)
+        {
+            ((UV3*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation)->auWords[i] = stDelta.auWords[i];
+        }
         MTH3D_M_vNullVector(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed);
     }
 }
@@ -1256,9 +1258,7 @@ void MEC_vTurnAbsolute(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVecto
     if (&stMatrix.stCol_1 == &stMatrix.stCol_2)
     {
         MEC_M_vCrossWithoutBuffer(&VectTmp, &stMatrix.stCol_2, &stMatrix.stCol_0);
-        ((int*)&stMatrix.stCol_1)[0] = ((int*)&VectTmp)[0];
-        ((int*)&stMatrix.stCol_1)[1] = ((int*)&VectTmp)[1];
-        ((int*)&stMatrix.stCol_1)[2] = ((int*)&VectTmp)[2];
+        MTH3D_M_vCopyVectorIdx(&stMatrix.stCol_1, &VectTmp);
     }
     else
     {

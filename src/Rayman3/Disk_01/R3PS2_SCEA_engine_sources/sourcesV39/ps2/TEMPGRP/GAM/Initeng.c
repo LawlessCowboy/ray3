@@ -366,10 +366,10 @@ void fn_vInitDeadLoop(void)
         }
 
         g_stEngineStructure.bResurection = 0;
-        g_a_hSOCurrentMainSector[0] = 0;
-        g_a_hSOCurrentMainSector[1] = 0;
-        g_a_hSOCurrentMainSector[2] = 0;
-        g_a_hSOCurrentMainSector[3] = 0;
+        for (i = 0; i < 4; i++)
+        {
+            g_a_hSOCurrentMainSector[i] = 0;
+        }
         GLI_cGlobalFogIsOn = 0;
         GLI_vInitWaterplaneModule();
     }
@@ -441,10 +441,10 @@ void fn_vReinitTheMap(void)
     GLI_cGlobalFogIsOn = 0;
     SPO_ReinitSuperimposedArray();
     iNumLoop = 0;
-    g_a_hSOCurrentMainSector[0] = 0;
-    g_a_hSOCurrentMainSector[1] = 0;
-    g_a_hSOCurrentMainSector[2] = 0;
-    g_a_hSOCurrentMainSector[3] = 0;
+    for (i = 0; i < 4; i++)
+    {
+        g_a_hSOCurrentMainSector[i] = 0;
+    }
 
     IPT_fn_vActivateAllEntryElements();
     TFMT_vInitTextAfficheStructure();

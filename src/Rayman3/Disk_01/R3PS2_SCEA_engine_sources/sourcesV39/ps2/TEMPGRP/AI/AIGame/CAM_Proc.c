@@ -384,15 +384,17 @@ void CAM_fn_vActivateCamera(tdstCineinfo_* _hCineInfo, int _lTypeOfChange, unsig
 
 void CAM_fn_vChangeAVectorParameter(tdstCineinfo_* _hCineInfo, MTH3D_tdstVector_* _p_stInitialValue, MTH3D_tdstVector_* _p_stCurrentValue, MTH3D_tdstVector_* _p_stVisibilityValue, MTH3D_tdstVector_* _p_stWorkValue, int _lTypeOfChange, int _lChangingMode, MTH3D_tdstVector_* _p_stValue)
 {
+    int i;
     union {
         struct { unsigned int uiX, uiY, uiZ; } stWords;
         struct { float fArray[3]; } stFloats;
         unsigned int uiArray[3];
     } stActualValue;
 
-    stActualValue.stFloats.fArray[0] = 0.0f;
-    stActualValue.stFloats.fArray[1] = 0.0f;
-    stActualValue.stFloats.fArray[2] = 0.0f;
+    for (i = 0; i < 3; i++)
+    {
+        stActualValue.stFloats.fArray[i] = 0.0f;
+    }
 
     if (_lTypeOfChange == 1)
     {
@@ -860,9 +862,9 @@ tdstNodeInterpret_* CAM_fn_p_stAssociateViewport(HIE_tdstSuperObject_* p_SuperOb
             {
                 if (lDeactived == 1)
                     CAM_fn_vActivateCamera(hOldCineInfo, 0, 0);
-                hOldCineInfo->hCurrent->eTypeOfViewport = -1;
-                hOldCineInfo->hVisibility->eTypeOfViewport = -1;
-                hOldCineInfo->hWork->eTypeOfViewport = -1;
+                hOldCineInfo->hCurrent->eTypeOfViewport = CAM_e_NoViewport;
+                hOldCineInfo->hVisibility->eTypeOfViewport = CAM_e_NoViewport;
+                hOldCineInfo->hWork->eTypeOfViewport = CAM_e_NoViewport;
             }
         }
     }
@@ -1314,7 +1316,7 @@ tdstNodeInterpret_* CAM_fn_p_stForceNormalState(HIE_tdstSuperObject_* p_SuperObj
         CAM_fn_vSetCineinfoCurrentFromVisibility(hCineinfo);
 
     hCineinfo->ucPerIAFlags &= ~8;
-    hCineinfo->eState = 0;
+    hCineinfo->eState = CAM_e_State_GoToOptimal;
 
     return p_stTree;
 }
@@ -1362,9 +1364,7 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
         cCas = 1;
     {
         MAT_tdstTransformation_* hMatrix = hCineinfo->hWork->hSuperObjectTargeted->hLocalMatrix;
-        ((int*)&stTargetPosition)[0] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[0];
-        ((int*)&stTargetPosition)[1] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[1];
-        ((int*)&stTargetPosition)[2] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[2];
+        MTH3D_M_vCopyVectorIdx(&stTargetPosition, &hMatrix->stTransformMatrix.stCol_3);
     }
     {
         xDist1 = CAM_xNorm3(stStruct.stCurrentCameraPos.xX - stTargetPosition.xX,
@@ -1377,9 +1377,7 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
         else
         {
             bWantedPositionIsAlreadyComputed = 1;
-            ((int*)&stWantedPosition)[0] = ((int*)&stStruct.stCurrentCameraPos)[0];
-            ((int*)&stWantedPosition)[1] = ((int*)&stStruct.stCurrentCameraPos)[1];
-            ((int*)&stWantedPosition)[2] = ((int*)&stStruct.stCurrentCameraPos)[2];
+            MTH3D_M_vCopyVectorIdx(&stWantedPosition, &stStruct.stCurrentCameraPos);
         }
     }
     else if (xDist1 < xDistMin)
@@ -1390,9 +1388,7 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
     {
         xDistWanted = xDistMax;
         bWantedPositionIsAlreadyComputed = 1;
-        ((int*)&stWantedPosition)[0] = ((int*)&stStruct.stCurrentCameraPos)[0];
-        ((int*)&stWantedPosition)[1] = ((int*)&stStruct.stCurrentCameraPos)[1];
-        ((int*)&stWantedPosition)[2] = ((int*)&stStruct.stCurrentCameraPos)[2];
+        MTH3D_M_vCopyVectorIdx(&stWantedPosition, &stStruct.stCurrentCameraPos);
     }
     *(int*)&stWantedPosition.xX = ((int*)&stStruct.stCurrentCameraPos)[0];
     *(int*)&stWantedPosition.xY = ((int*)&stStruct.stCurrentCameraPos)[1];
@@ -1537,9 +1533,7 @@ tdstNodeInterpret_* CAM_fn_p_stUpdatePosition2(HIE_tdstSuperObject_* _hSuperObjP
     CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
     CAM_vSetTranslation(hLocal, &hCineinfo->stForcePosition);
     CAM_vSetTranslation(hGlobal, &hCineinfo->stForcePosition);
-    ((int*)&stVertical)[0] = ((int*)&hCineinfo->stForceRefAxisZ)[0];
-    ((int*)&stVertical)[1] = ((int*)&hCineinfo->stForceRefAxisZ)[1];
-    ((int*)&stVertical)[2] = ((int*)&hCineinfo->stForceRefAxisZ)[2];
+    MTH3D_M_vCopyVectorIdx(&stVertical, &hCineinfo->stForceRefAxisZ);
     if ((stVertical.xX == 0.0f) && (stVertical.xY == 0.0f) && (stVertical.xZ == 0.0f))
     {
         stVertical.xY = 0.0f;

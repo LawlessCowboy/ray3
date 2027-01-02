@@ -1273,9 +1273,7 @@ void AGO3_Smoke::Init(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMat1, fl
     C_Vector Position;
     unsigned int i;
     AGO3Smoke_InternalData_* p;
-    ((MTH3D_tdstVector_*)&Position)->xX = pPosition->xX;
-    ((MTH3D_tdstVector_*)&Position)->xY = pPosition->xY;
-    ((MTH3D_tdstVector_*)&Position)->xZ = pPosition->xZ;
+    MTH3D_M_vCopyVectorFloats(((MTH3D_tdstVector_*)&Position), pPosition);
     Position.Vector[3] = 1.0f;
     m_Finished = 0;
     m_Position.Vector[0] = pPosition->xX;
@@ -1419,9 +1417,7 @@ void AGO3_WaveEnvelopedFist::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector
                           (150 - (int)(92.5f * fColor));
     pSpriteData->fSize = m_fMainSize;
     pSpriteData->fTransparency = 300.0f;
-    pSpriteData->stPosition.xX = pPosition->xX;
-    pSpriteData->stPosition.xY = pPosition->xY;
-    pSpriteData->stPosition.xZ = pPosition->xZ;
+    MTH3D_M_vCopyVectorFloats(&pSpriteData->stPosition, pPosition);
     AGO_Define_OrthogonalVectors(pDirection, &pSpriteData->stInitialPosition, &pSpriteData->stAdditionnalVector);
     pSpriteData->ulNbIntermediates = 0;
     m_a_ulFirstFree[ulFist] = (m_a_ulFirstFree[ulFist] + 1) & 63;
@@ -1598,9 +1594,7 @@ void AGO3_WaveEnvelopedFist2::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVecto
     else
         ulFist = 0;
     /* Word copy: retail moves the vector with lw/sw, not lwc1/swc1. */
-    ((unsigned int*)&m_a_stPosition[ulFist])[0] = ((unsigned int*)pPosition)[0];
-    ((unsigned int*)&m_a_stPosition[ulFist])[1] = ((unsigned int*)pPosition)[1];
-    ((unsigned int*)&m_a_stPosition[ulFist])[2] = ((unsigned int*)pPosition)[2];
+    MTH3D_M_vCopyVectorIdx(&m_a_stPosition[ulFist], pPosition);
     if (m_a_ulNbAGOs[ulFist] == 0)
     {
         m_Finished = 0;
@@ -1619,9 +1613,7 @@ void AGO3_WaveEnvelopedFist2::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVecto
                           (150 - (int)(92.5f * fColor));
     pSpriteData->fSize = m_fMainSize;
     pSpriteData->fTransparency = 300.0f;
-    pSpriteData->stPosition.xX = pPosition->xX;
-    pSpriteData->stPosition.xY = pPosition->xY;
-    pSpriteData->stPosition.xZ = pPosition->xZ;
+    MTH3D_M_vCopyVectorFloats(&pSpriteData->stPosition, pPosition);
     pSpriteData->ulNbIntermediates = 0;
     m_a_ulFirstFree[ulFist] = (m_a_ulFirstFree[ulFist] + 1) & 63;
     m_a_ulNbAGOs[ulFist]++;
@@ -2569,9 +2561,7 @@ void AGO3_Chain::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_
         }
         MTH3D_M_vSetVectorElements(&m_stIntermediateVector, -m_stIntermediateDirection.xZ, 0.0f, m_stIntermediateDirection.xX);
     }
-    m_stLastPosition.xX = p_stStartingPosition->xX;
-    m_stLastPosition.xY = p_stStartingPosition->xY;
-    m_stLastPosition.xZ = p_stStartingPosition->xZ;
+    MTH3D_M_vCopyVectorFloats(&m_stLastPosition, p_stStartingPosition);
     m_fLinkType = fLinkType;
     m_fMainSize = 0.2f;
     if (AGO_bPrevAGOWasExtraParam)
@@ -2943,9 +2933,7 @@ void AGO3_CanRipple::Display(GLD_tdstViewportAttributes_* hVp)
     unsigned int ulNumRipples;
     float fFirstPosition;
 
-    stposition.xX = m_Position.Vector[0];
-    stposition.xY = m_Position.Vector[1];
-    stposition.xZ = m_Position.Vector[2];
+    MTH3D_M_vSetVectorElements(&stposition, m_Position.Vector[0], m_Position.Vector[1], m_Position.Vector[2]);
     ulSprite = m_ulFirstSprite;
     pSpriteData = &m_a_stSprite[ulSprite];
     ulNumRipples = 2;
@@ -3015,9 +3003,7 @@ void AGO3_SwirlingBubbles::Process(void)
         else
         {
             ulNbRaws = 1;
-            stPosition.xX = m_Position.Vector[0];
-            stPosition.xY = m_Position.Vector[1];
-            stPosition.xZ = m_Position.Vector[2];
+            MTH3D_M_vSetVectorElements(&stPosition, m_Position.Vector[0], m_Position.Vector[1], m_Position.Vector[2]);
         }
         ulNbNewBubbles = ulNbRaws * 4;
         if (m_ulNbBubbles + ulNbNewBubbles >= 0x200)
@@ -4226,9 +4212,7 @@ void AGO3_Snowboard_SnowEffect::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdst
     m_pMat1 = pMat1;
     m_fCreationTime = g_ffFrameTime;
 
-    m_stLastPosition.xX = p_stPosition->xX;
-    m_stLastPosition.xY = p_stPosition->xY;
-    m_stLastPosition.xZ = p_stPosition->xZ;
+    MTH3D_M_vCopyVectorFloats(&m_stLastPosition, p_stPosition);
 
     {
         float xY = p_stDirection->xY;
@@ -4241,9 +4225,7 @@ void AGO3_Snowboard_SnowEffect::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdst
     }
     else
     {
-        m_stDirection.xX = p_stDirection->xX;
-        m_stDirection.xY = p_stDirection->xY;
-        m_stDirection.xZ = p_stDirection->xZ;
+        MTH3D_M_vCopyVectorFloats(&m_stDirection, p_stDirection);
     }
 
     m_fParameter = fParameter;
@@ -4492,9 +4474,7 @@ void AGO3_CustomRipple::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdst
         }
         else
         {
-            m_stDirection.xX = p_stDirection->xX;
-            m_stDirection.xY = p_stDirection->xY;
-            m_stDirection.xZ = p_stDirection->xZ;
+            MTH3D_M_vCopyVectorFloats(&m_stDirection, p_stDirection);
         }
         AGO_Define_OrthogonalVectors(&m_stDirection, &m_stInitialPosition, &m_stAdditionnalVector);
     }
@@ -4675,9 +4655,7 @@ void AGO3_OrientedTarget::Display(GLD_tdstViewportAttributes_* hVp)
 
     GLI_xGetCameraMatrix(*(GLI_tdstCamera_**)hVp->p_vSpecificToXD, &stCameraMatrix);
     MAT_fn_vInvert(&stInvCameraMatrix, &stCameraMatrix);
-    uCameraPosition.i[0] = ((int*)&stInvCameraMatrix.stTransformMatrix.stCol_3)[0];
-    uCameraPosition.i[1] = ((int*)&stInvCameraMatrix.stTransformMatrix.stCol_3)[1];
-    uCameraPosition.i[2] = ((int*)&stInvCameraMatrix.stTransformMatrix.stCol_3)[2];
+    MTH3D_M_vCopyVectorIdx(uCameraPosition.i, &stInvCameraMatrix.stTransformMatrix.stCol_3);
     AGO_GetMainCharacterPosition(&m_stDirection);
     {
     float fPX = m_Position.Vector[0];
@@ -4856,9 +4834,7 @@ void AGO3_LinkChainComputing::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3
     ulFist = fFist < 0.0f ? 1 : 0;
     if (p_stEndingDirection->xX == 0.0f && p_stEndingDirection->xY == 0.0f && p_stEndingDirection->xZ == 0.0f)
     {
-        m_stInitialFistPosition[ulFist].xX = p_stStartingPosition->xX;
-        m_stInitialFistPosition[ulFist].xY = p_stStartingPosition->xY;
-        m_stInitialFistPosition[ulFist].xZ = p_stStartingPosition->xZ;
+        MTH3D_M_vCopyVectorFloats(&m_stInitialFistPosition[ulFist], p_stStartingPosition);
         return;
     }
     fConst1 = p_stStartingPosition->xX - p_stEndingDirection->xX;
@@ -4868,9 +4844,7 @@ void AGO3_LinkChainComputing::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3
     if (fR > 0.0f)
         fR = AGO3_SQRT(fR);
     ulNbLinks2 = ulNbLinks = (unsigned int)(2.0f * fR);
-    v2.xX = p_stEndingDirection->xX;
-    v2.xY = p_stEndingDirection->xY;
-    v2.xZ = p_stEndingDirection->xZ;
+    MTH3D_M_vCopyVectorFloats(&v2, p_stEndingDirection);
     fNbLinks = (float)ulNbLinks;
     MTH3D_M_vSubVector(&v3, p_stStartingPosition, &m_stInitialFistPosition[ulFist]);
     fTemp = 0.5f * fNbLinks;
@@ -4890,9 +4864,7 @@ void AGO3_LinkChainComputing::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3
         fOneMinusCoef = fConst1 - fTemp;
         fOneMinusCoef = fOneMinusCoef * fOneMinusCoef;
         fOneMinusCoef = fLength * (fAverageLightningLength - fOneMinusCoef);
-        v1.xX = v3.xX * fOneMinusCoef;
-        v1.xY = v3.xY * fOneMinusCoef;
-        v1.xZ = v3.xZ * fOneMinusCoef;
+        MTH3D_M_vMulVectorScalar(&v1, &v3, fOneMinusCoef);
         fCoef = fConst1 * (1.0f / fNbLinks);
         fOneMinusCoef = 1.0f - fCoef;
         v1.xX += p_stStartingPosition->xX * fCoef + p_stEndingDirection->xX * fOneMinusCoef;
@@ -4946,15 +4918,11 @@ void AGO3_LinkChainComputing::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3
                 }
                 else
                 {
-                    m_a_stLLinkPos[m_ulNbLightnings].xX = m_a_stLinkPos[ulLLink].xX;
-                    m_a_stLLinkPos[m_ulNbLightnings].xY = m_a_stLinkPos[ulLLink].xY;
-                    m_a_stLLinkPos[m_ulNbLightnings].xZ = m_a_stLinkPos[ulLLink].xZ;
+                    MTH3D_M_vCopyVectorFloats(&m_a_stLLinkPos[m_ulNbLightnings], &m_a_stLinkPos[ulLLink]);
                 }
                 break;
             }
-            v0.xX = m_a_stLinkPos[ulLLink].xX - m_a_stLinkPos[ulLLink - 1u].xX;
-            v0.xY = m_a_stLinkPos[ulLLink].xY - m_a_stLinkPos[ulLLink - 1u].xY;
-            v0.xZ = m_a_stLinkPos[ulLLink].xZ - m_a_stLinkPos[ulLLink - 1u].xZ;
+            MTH3D_M_vSubVector(&v0, &m_a_stLinkPos[ulLLink], &m_a_stLinkPos[ulLLink - 1u]);
             AGO_Define_OrthogonalVectorsV1Flat(&v0, &v1, &v2);
             m_a_stLLinkPos[m_ulNbLightnings].xX = m_a_stLinkPos[ulLLink].xX
                 + v1.xX * (fXProgression * (float)rand() / 2147483648.0f)
@@ -5031,17 +4999,13 @@ void AGO3_LinkChainComputing::Display(GLD_tdstViewportAttributes_* hVp)
         {
             MAT_fn_vInvert(&TempMatrix, &((GLI_tdstCamera_*)*(int*)hVp->p_vSpecificToXD)->stMatrix);
 
-            v1.xX = m_a_stLLinkPos[0].xX;
-            v1.xY = m_a_stLLinkPos[0].xY;
-            v1.xZ = m_a_stLLinkPos[0].xZ;
+            MTH3D_M_vCopyVectorFloats(&v1, &m_a_stLLinkPos[0]);
 
             ulLLink = 1;
             ulSpriteType = 0;
             while (ulLLink <= m_ulNbLightnings)
             {
-                v2.xX = m_a_stLLinkPos[ulLLink].xX;
-                v2.xY = m_a_stLLinkPos[ulLLink].xY;
-                v2.xZ = m_a_stLLinkPos[ulLLink].xZ;
+                MTH3D_M_vCopyVectorFloats(&v2, &m_a_stLLinkPos[ulLLink]);
 
                 if (m_ulNbLightnings == 1)
                 {

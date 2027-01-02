@@ -106,6 +106,7 @@ extern "C" void PS2glMaterialfv(unsigned int face, unsigned int pname, float* pa
 
 void GLI_vSetDummyLighting(void)
 {
+    int i;
     float light_diffuse[4];
     float light_direction[4];
     /* Not original source, needs cleaning up: retail negates these at runtime (neg.s); debug lists only the two arrays. */
@@ -115,9 +116,10 @@ void GLI_vSetDummyLighting(void)
     light_direction[1] = -y;
     light_direction[2] = -z;
     light_direction[3] = 0.0f;
-    light_diffuse[0] = 0.4f;
-    light_diffuse[1] = 0.4f;
-    light_diffuse[2] = 0.4f;
+    for (i = 0; i < 3; i++)
+    {
+        light_diffuse[i] = 0.4f;
+    }
     light_diffuse[3] = 1.0f;
 
     PS2glLightfv(GL_LIGHT0, GL_AMBIENT, light_ambient0);
@@ -277,9 +279,7 @@ int GLI_vSetParaSphericalLight(GLI_tdstLight_* pLight, unsigned int LightID, flo
     else
         xDamp = pLight->OOSqDiv * (pLight->SqFar - fNorm);
 
-    ((int*)&stVect)[0] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[0];
-    ((int*)&stVect)[1] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[1];
-    ((int*)&stVect)[2] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[2];
+    MTH3D_M_vCopyVectorIdx(&stVect, &pLight->stMatrix.stTransformMatrix.stCol_2);
     (*LightPos)[LightID][0] = -stVect.xX;
     (*LightPos)[LightID][1] = -stVect.xY;
     (*LightPos)[LightID][2] = -stVect.xZ;
@@ -526,6 +526,7 @@ void GLI_vCalculateLightingMatrices(GLI_tdstMaterial_* pMat)
 
 void GLI_vCalculateLightingMatricesForCheap(HIE_tdstSuperObject_* _hSprObj, GLI_tdstMaterial_* pMat)
 {
+    int i;
     float Diffuse[4];
     float* pAmbient;
     float (*pPos)[4];
@@ -582,17 +583,19 @@ void GLI_vCalculateLightingMatricesForCheap(HIE_tdstSuperObject_* _hSprObj, GLI_
     }
     else
     {
-        pAmbient[0] += 0.1f;
-        pAmbient[1] += 0.1f;
-        pAmbient[2] += 0.1f;
+        for (i = 0; i < 3; i++)
+        {
+            pAmbient[i] += 0.1f;
+        }
         pAmbient[3] += 0.5f;
         pPos[0][0] = 0.0f;
         pPos[0][1] = 0.0f;
         pPos[0][2] = 1.0f;
         pPos[0][3] = 0.0f;
-        pCol[0][0] = 0.8f;
-        pCol[0][1] = 0.8f;
-        pCol[0][2] = 0.8f;
+        for (i = 0; i < 3; i++)
+        {
+            pCol[0][i] = 0.8f;
+        }
         pCol[0][3] = 1.0f;
         sceVu0ScaleVector(pCol[0], pCol[0], 0.5f);
     }

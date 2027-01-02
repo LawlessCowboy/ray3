@@ -1475,10 +1475,10 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
 
     strcpy(SAV2_g_stList.stListHeader.szLevelNameAfterRevisit, SAV2_g_LevelNameAfterReinitToSave);
 
-    SAV2_g_stList.stListHeader.aForKeyAlgo[0] = g_aForKeyAlgo[0];
-    SAV2_g_stList.stListHeader.aForKeyAlgo[1] = g_aForKeyAlgo[1];
-    SAV2_g_stList.stListHeader.aForKeyAlgo[2] = g_aForKeyAlgo[2];
-    SAV2_g_stList.stListHeader.aForKeyAlgo[3] = g_aForKeyAlgo[3];
+    for (i = 0; i < 4; i++)
+    {
+        SAV2_g_stList.stListHeader.aForKeyAlgo[i] = g_aForKeyAlgo[i];
+    }
 
     SAV2_g_stList.stListHeader.EndOfGameIsDone = g_EndOfGameIsDone;
 
@@ -1784,10 +1784,10 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
     fn_vUpdatePlayerGameName();
     for (i = 0; i < 10; i++) { g_aEnvValue[i] = SAV2_g_stList.stListHeader.aEnvValue[i]; }
     fn_vR3StoreInitScore();
-    g_aForKeyAlgo[0] = SAV2_g_stList.stListHeader.aForKeyAlgo[0];
-    g_aForKeyAlgo[1] = SAV2_g_stList.stListHeader.aForKeyAlgo[1];
-    g_aForKeyAlgo[2] = SAV2_g_stList.stListHeader.aForKeyAlgo[2];
-    g_aForKeyAlgo[3] = SAV2_g_stList.stListHeader.aForKeyAlgo[3];
+    for (i = 0; i < 4; i++)
+    {
+        g_aForKeyAlgo[i] = SAV2_g_stList.stListHeader.aForKeyAlgo[i];
+    }
     g_EndOfGameIsDone = SAV2_g_stList.stListHeader.EndOfGameIsDone;
     g_MaxIndCurrentEnv = SAV2_g_stList.stListHeader.MaxIndCurrentEnv;
     g_RevisitIndCurrentEnv = SAV2_g_stList.stListHeader.RevisitEnvironment;

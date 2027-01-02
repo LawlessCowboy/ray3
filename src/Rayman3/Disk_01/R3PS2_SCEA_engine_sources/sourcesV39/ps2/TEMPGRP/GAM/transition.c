@@ -1085,16 +1085,17 @@ void fn_vBeginTransition(void)
 
 void fn_vEndTransition(void)
 {
+    int i;
     tdstGraphChainedListNode_* p_GraphChainedListNode;
     HIE_tdstSuperObject_* hNextCharacter;
     HIE_tdstSuperObject_* hCharacter;
     g_bTransitionInProgress = 0;
     g_bEngineCallOneTrameWhileLoading = 0;
     PS2_fn_vFlipThreadsPriority();
-    g_a_hSOCurrentMainSector[0] = 0;
-    g_a_hSOCurrentMainSector[1] = 0;
-    g_a_hSOCurrentMainSector[2] = 0;
-    g_a_hSOCurrentMainSector[3] = 0;
+    for (i = 0; i < 4; i++)
+    {
+        g_a_hSOCurrentMainSector[i] = 0;
+    }
     GLI_vCleanAllSpecificData();
     fn_vRemoveAllMicros();
     hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn;

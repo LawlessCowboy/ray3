@@ -9,6 +9,7 @@
 #include "r3/MOR.h"
 #include "r3/SECT.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct FIL_tdstFileNameList_ FIL_tdstFileNameList_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -47,11 +48,8 @@ struct tdstGetSetParam_ {
 
 tdstEngineStructure_ g_stEngineStructure;
 
-#define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d).xX = *(int*)&(_s)->xX; *(int*)&(_d).xY = *(int*)&(_s)->xY; *(int*)&(_d).xZ = *(int*)&(_s)->xZ; }
 
-#define MTH3D_M_vSubVector(_d, _a, _b) { MTH3D_tdstVector_* _pd = (_d); MTH3D_tdstVector_* _pa = (_a); MTH3D_tdstVector_* _pb = (_b); _pd->xX = _pa->xX - _pb->xX; _pd->xY = _pa->xY - _pb->xY; _pd->xZ = _pa->xZ - _pb->xZ; }
-#define MTH3D_M_vSubVectorOld(_d, _a, _b) { (_d)->xX = (_a)->xX - (_b)->xX; (_d)->xY = (_a)->xY - (_b)->xY; (_d)->xZ = (_a)->xZ - (_b)->xZ; }
-#define MTH3D_M_vAddVector(_d, _s) { (_d)->xX += (_s)->xX; (_d)->xY += (_s)->xY; (_d)->xZ += (_s)->xZ; }
+#define CAM_M_vSubVector(_d, _a, _b) { MTH3D_tdstVector_* _pd = (_d); MTH3D_tdstVector_* _pa = (_a); MTH3D_tdstVector_* _pb = (_b); _pd->xX = _pa->xX - _pb->xX; _pd->xY = _pa->xY - _pb->xY; _pd->xZ = _pa->xZ - _pb->xZ; }
 
 #define MTH_SQR3_TO(_result, _x, _y, _z) \
     asm { mula.s _x, _x } \
@@ -138,9 +136,9 @@ void fnv_MoveAToB(HIE_tdstSuperObject_* param0, MTH3D_tdstVector_* _p_stSource, 
     MTH3D_tdstVector_ stTempVector;
     int lTime;
     float xSpeed;
-    MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
+    CAM_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
     MTH_VECTOR_NORM_TO(xNorm, stTempVector);
-    MTH3D_M_vSubVector(&stTempVector, _p_stCurrent, _p_stSource);
+    CAM_M_vSubVector(&stTempVector, _p_stCurrent, _p_stSource);
     MTH_VECTOR_NORM2_TO(xSpeed, stTempVector);
     xSpeed = xNorm / (float)_iTime;
     lTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - fn_lGetActionParamlValue(5, param0);
@@ -152,22 +150,16 @@ void fnv_MoveAToB(HIE_tdstSuperObject_* param0, MTH3D_tdstVector_* _p_stSource, 
     {
         xSpeed = (float)lTime * -(xSpeed / (float)_iAccel) + (float)_iTime * xSpeed / (float)_iAccel;
     }
-    MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
+    CAM_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
     MTH_VECTOR_NORM_SYNC_TO(xNorm, stTempVector);
     if (xNorm != 0.0f)
     {
         xNorm = 1.0f / xNorm;
-        stTempVector.xX = xNorm * stTempVector.xX;
-        stTempVector.xY = xNorm * stTempVector.xY;
-        stTempVector.xZ = xNorm * stTempVector.xZ;
+        MTH3D_M_vMulScalarVector(&stTempVector, xNorm, &stTempVector);
     }
     xSpeed = xSpeed * (float)fn_ulDetermineUsefulDT();
-    stTempVector.xX = xSpeed * stTempVector.xX;
-    stTempVector.xY = xSpeed * stTempVector.xY;
-    stTempVector.xZ = xSpeed * stTempVector.xZ;
-    _p_stDest->xX = stTempVector.xX + _p_stCurrent->xX;
-    _p_stDest->xY = stTempVector.xY + _p_stCurrent->xY;
-    _p_stDest->xZ = stTempVector.xZ + _p_stCurrent->xZ;
+    MTH3D_M_vMulScalarVector(&stTempVector, xSpeed, &stTempVector);
+    MTH3D_M_vAddVector(_p_stDest, &stTempVector, _p_stCurrent);
 }
 
 void fnv_TurnAWithB(HIE_tdstSuperObject_* p_SuperObjPerso, MTH3D_tdstVector_* _p_stSource, MTH3D_tdstVector_* _p_stPointAxis, MTH3D_tdstVector_* _p_stAxis, MTH3D_tdstVector_* _p_stCurrent, float _xAngle, int _iTime, int _iAccel)
@@ -177,9 +169,9 @@ void fnv_TurnAWithB(HIE_tdstSuperObject_* p_SuperObjPerso, MTH3D_tdstVector_* _p
     MTH3D_tdstVector_ stTempVector1;
     int lTime;
     float xSpeed;
-    MTH3D_M_vSubVector(&stTempVector, _p_stCurrent, _p_stPointAxis);
+    CAM_M_vSubVector(&stTempVector, _p_stCurrent, _p_stPointAxis);
     CAM_fn_vComputeProjection(&stTempVector, &stTempVector, _p_stAxis);
-    MTH3D_M_vSubVector(&stTempVector1, _p_stSource, _p_stPointAxis);
+    CAM_M_vSubVector(&stTempVector1, _p_stSource, _p_stPointAxis);
     CAM_fn_vComputeProjection(&stTempVector1, &stTempVector1, _p_stAxis);
     CAM_fn_xComputeRotation(&stTempVector1, &stTempVector, 0);
     xSpeed = _xAngle / (float)_iTime;
@@ -192,16 +184,12 @@ void fnv_TurnAWithB(HIE_tdstSuperObject_* p_SuperObjPerso, MTH3D_tdstVector_* _p
     {
         xSpeed = (float)lTime * -(xSpeed / (float)_iAccel) + (float)_iTime * xSpeed / (float)_iAccel;
     }
-    ((int*)&stRotation.m_stAxis)[0] = ((int*)_p_stAxis)[0];
-    ((int*)&stRotation.m_stAxis)[1] = ((int*)_p_stAxis)[1];
-    ((int*)&stRotation.m_stAxis)[2] = ((int*)_p_stAxis)[2];
+    MTH3D_M_vCopyVectorIdx(&stRotation.m_stAxis, _p_stAxis);
     xSpeed *= (float)fn_ulDetermineUsefulDT();
     stRotation.m_xAngle = xSpeed;
-    MTH3D_M_vSubVector(&stTempVector, _p_stCurrent, _p_stPointAxis);
+    CAM_M_vSubVector(&stTempVector, _p_stCurrent, _p_stPointAxis);
     MTH_p_stRotationMulVector(&stRotation, &stTempVector, _p_stSource);
-    _p_stSource->xX = _p_stSource->xX + _p_stPointAxis->xX;
-    _p_stSource->xY = _p_stSource->xY + _p_stPointAxis->xY;
-    _p_stSource->xZ = _p_stSource->xZ + _p_stPointAxis->xZ;
+    MTH3D_M_vAddVector(_p_stSource, _p_stSource, _p_stPointAxis);
 }
 
 tdstNodeInterpret_* fn_p_stCamCineInit(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
@@ -212,9 +200,7 @@ tdstNodeInterpret_* fn_p_stCamCineInit(HIE_tdstSuperObject_* p_SuperObjPerso, td
 
     eMetaActionId = (p_stTree - 1)->uDummy.uId.eMetaActionId;
     p_SuperObjPerso->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits |= 0x8000;
-    stTempVector.xX = 0.0f;
-    stTempVector.xY = 0.0f;
-    stTempVector.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stTempVector, 0.0f, 0.0f, 1.0f);
     switch (eMetaActionId)
     {
     case eMetaAction_CamCineMoveAToBTgtC:
@@ -292,28 +278,20 @@ unsigned char fn_ucCamCineMoveAToBTgtC(HIE_tdstSuperObject_* p_SuperObjPerso)
         p_SuperObjPerso) + fn_lGetActionParamlValue(3, p_SuperObjPerso)))
     {
         CAM_fn_vForceCameraPos(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
-        stTempVector.v.xX = 0.0f;
-        stTempVector.v.xY = 0.0f;
-        stTempVector.v.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&stTempVector.v, 0.0f, 0.0f, 1.0f);
         CAM_fn_vForceCameraTgt(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso), &stTempVector.v);
         p_SuperObjPerso->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits &= ~0x8000;
         return 4;
     }
     {
         int* pPos = (int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-        stCurrentCameraPos.i[0] = pPos[0];
-        stCurrentCameraPos.i[1] = pPos[1];
-        stCurrentCameraPos.i[2] = pPos[2];
+        MTH3D_M_vCopyVectorIdx(stCurrentCameraPos.i, pPos);
     }
-    stTempVector.i[0] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[0];
-    stTempVector.i[1] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[1];
-    stTempVector.i[2] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[2];
+    MTH3D_M_vCopyVectorIdx(stTempVector.i, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
     fnv_MoveAToB(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso), &stTempVector.v, &stCurrentCameraPos.v,
         fn_lGetActionParamlValue(3, p_SuperObjPerso), fn_lGetActionParamlValue(4, p_SuperObjPerso));
     CAM_fn_vForceCameraPos(p_SuperObjPerso, &stTempVector.v);
-    stTempVector.v.xX = 0.0f;
-    stTempVector.v.xY = 0.0f;
-    stTempVector.v.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stTempVector.v, 0.0f, 0.0f, 1.0f);
     CAM_fn_vForceCameraTgt(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso), &stTempVector.v);
     return 1;
 }
@@ -327,33 +305,25 @@ unsigned char fn_ucCamCineMoveAToBTgtAC(HIE_tdstSuperObject_* p_SuperObjPerso)
         p_SuperObjPerso) + fn_lGetActionParamlValue(3, p_SuperObjPerso)))
     {
         CAM_fn_vForceCameraPos(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
-        MTH3D_M_vSubVectorOld(&stTempVector, fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso),
+        MTH3D_M_vSubVector(&stTempVector, fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso),
             fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso));
-        MTH3D_M_vAddVector(&stTempVector, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
-        stTempVector1.v.xX = 0.0f;
-        stTempVector1.v.xY = 0.0f;
-        stTempVector1.v.xZ = 1.0f;
+        MTH3D_M_vAddVector(&stTempVector, &stTempVector, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
+        MTH3D_M_vSetVectorElements(&stTempVector1.v, 0.0f, 0.0f, 1.0f);
         CAM_fn_vForceCameraTgt(p_SuperObjPerso, &stTempVector, &stTempVector1.v);
         p_SuperObjPerso->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits &= ~0x8000;
         return 4;
     }
     {
         int* pPos = (int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-        stCurrentCameraPos.i[0] = pPos[0];
-        stCurrentCameraPos.i[1] = pPos[1];
-        stCurrentCameraPos.i[2] = pPos[2];
+        MTH3D_M_vCopyVectorIdx(stCurrentCameraPos.i, pPos);
     }
-    stTempVector1.i[0] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[0];
-    stTempVector1.i[1] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[1];
-    stTempVector1.i[2] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[2];
+    MTH3D_M_vCopyVectorIdx(stTempVector1.i, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
     fnv_MoveAToB(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso), &stTempVector1.v, &stCurrentCameraPos.v,
         fn_lGetActionParamlValue(3, p_SuperObjPerso), fn_lGetActionParamlValue(4, p_SuperObjPerso));
     CAM_fn_vForceCameraPos(p_SuperObjPerso, &stTempVector1.v);
-    MTH3D_M_vSubVectorOld(&stTempVector, fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso), fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso));
-    MTH3D_M_vAddVector(&stTempVector, &stTempVector1.v);
-    stTempVector1.v.xX = 0.0f;
-    stTempVector1.v.xY = 0.0f;
-    stTempVector1.v.xZ = 1.0f;
+    MTH3D_M_vSubVector(&stTempVector, fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso), fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso));
+    MTH3D_M_vAddVector(&stTempVector, &stTempVector, &stTempVector1.v);
+    MTH3D_M_vSetVectorElements(&stTempVector1.v, 0.0f, 0.0f, 1.0f);
     CAM_fn_vForceCameraTgt(p_SuperObjPerso, &stTempVector, &stTempVector1.v);
     return 1;
 }
@@ -377,24 +347,16 @@ unsigned char fn_ucCamCinePosAMoveTgtBToC(HIE_tdstSuperObject_* p_SuperObjPerso)
     if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >= (unsigned int)(fn_lGetActionParamlValue(5,
         p_SuperObjPerso) + fn_lGetActionParamlValue(3, p_SuperObjPerso)))
     {
-        stTempVector1.xX = 0.0f;
-        stTempVector1.xY = 0.0f;
-        stTempVector1.xZ = 1.0f;
+        MTH3D_M_vSetVectorElements(&stTempVector1, 0.0f, 0.0f, 1.0f);
         CAM_fn_vForceCameraTgt(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso), &stTempVector1);
         p_SuperObjPerso->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits &= ~0x8000;
         return 4;
     }
-    stTempVector.i[0] = ((int*)fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso))[0];
-    stTempVector.i[1] = ((int*)fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso))[1];
-    stTempVector.i[2] = ((int*)fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso))[2];
-    stCurrentTarget.i[0] = ((int*)fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso))[0];
-    stCurrentTarget.i[1] = ((int*)fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso))[1];
-    stCurrentTarget.i[2] = ((int*)fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso))[2];
+    MTH3D_M_vCopyVectorIdx(stTempVector.i, fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso));
+    MTH3D_M_vCopyVectorIdx(stCurrentTarget.i, fn_p_stGetActionParamp_stVertex(2, p_SuperObjPerso));
     fnv_MoveAToB(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso), &stCurrentTarget.v, &stTempVector.v,
         fn_lGetActionParamlValue(3, p_SuperObjPerso), fn_lGetActionParamlValue(4, p_SuperObjPerso));
-    stTempVector1.xX = 0.0f;
-    stTempVector1.xY = 0.0f;
-    stTempVector1.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stTempVector1, 0.0f, 0.0f, 1.0f);
     CAM_fn_vForceCameraTgt(p_SuperObjPerso, &stCurrentTarget.v, &stTempVector1);
     fn_vSetActionParamp_stVertex(0, p_SuperObjPerso, &stCurrentTarget.v);
     return 1;
@@ -413,21 +375,15 @@ unsigned char fn_ucCamCinePosATgtBTurnPosH(HIE_tdstSuperObject_* p_SuperObjPerso
     }
     {
         int* pPos = (int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-        stCurrentCameraPos.i[0] = pPos[0];
-        stCurrentCameraPos.i[1] = pPos[1];
-        stCurrentCameraPos.i[2] = pPos[2];
+        MTH3D_M_vCopyVectorIdx(stCurrentCameraPos.i, pPos);
     }
     MAT_fn_vGetRotationVectors(p_SuperObjPerso->hGlobalMatrix, &stTempVector.v, &stTempVector.v, &stAxis);
-    stTempVector.i[0] = ((int*)fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso))[0];
-    stTempVector.i[1] = ((int*)fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso))[1];
-    stTempVector.i[2] = ((int*)fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso))[2];
+    MTH3D_M_vCopyVectorIdx(stTempVector.i, fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso));
     fnv_TurnAWithB(p_SuperObjPerso, &stTempVector.v, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso), &stAxis,
         &stCurrentCameraPos.v, fn_xGetActionParamxValue(2, p_SuperObjPerso), fn_lGetActionParamlValue(3, p_SuperObjPerso),
         fn_lGetActionParamlValue(4, p_SuperObjPerso));
     CAM_fn_vForceCameraPos(p_SuperObjPerso, &stTempVector.v);
-    stTempVector.v.xX = 0.0f;
-    stTempVector.v.xY = 0.0f;
-    stTempVector.v.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stTempVector.v, 0.0f, 0.0f, 1.0f);
     CAM_fn_vForceCameraTgt(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso), &stTempVector.v);
     return 1;
 }
@@ -445,21 +401,15 @@ unsigned char fn_ucCamCinePosATgtBTurnPosV(HIE_tdstSuperObject_* p_SuperObjPerso
     }
     {
         int* pPos = (int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-        stCurrentCameraPos.i[0] = pPos[0];
-        stCurrentCameraPos.i[1] = pPos[1];
-        stCurrentCameraPos.i[2] = pPos[2];
+        MTH3D_M_vCopyVectorIdx(stCurrentCameraPos.i, pPos);
     }
     MAT_fn_vGetRotationVectors(p_SuperObjPerso->hGlobalMatrix, &stAxis, &stTempVector.v, &stTempVector.v);
-    stTempVector.i[0] = ((int*)fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso))[0];
-    stTempVector.i[1] = ((int*)fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso))[1];
-    stTempVector.i[2] = ((int*)fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso))[2];
+    MTH3D_M_vCopyVectorIdx(stTempVector.i, fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso));
     fnv_TurnAWithB(p_SuperObjPerso, &stTempVector.v, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso), &stAxis,
         &stCurrentCameraPos.v, fn_xGetActionParamxValue(2, p_SuperObjPerso), fn_lGetActionParamlValue(3, p_SuperObjPerso),
         fn_lGetActionParamlValue(4, p_SuperObjPerso));
     CAM_fn_vForceCameraPos(p_SuperObjPerso, &stTempVector.v);
-    stTempVector.v.xX = 0.0f;
-    stTempVector.v.xY = 0.0f;
-    stTempVector.v.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stTempVector.v, 0.0f, 0.0f, 1.0f);
     CAM_fn_vForceCameraTgt(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso), &stTempVector.v);
     return 1;
 }
@@ -478,20 +428,14 @@ unsigned char fn_ucCamCinePosATgtBTurnTgtH(HIE_tdstSuperObject_* p_SuperObjPerso
     }
     {
         int* pPos = (int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-        stCurrentCameraPos.i[0] = pPos[0];
-        stCurrentCameraPos.i[1] = pPos[1];
-        stCurrentCameraPos.i[2] = pPos[2];
+        MTH3D_M_vCopyVectorIdx(stCurrentCameraPos.i, pPos);
     }
     MAT_fn_vGetRotationVectors(p_SuperObjPerso->hGlobalMatrix, &stTempVector.v, &stTempVector.v, &stAxis);
-    stTempVector.i[0] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[0];
-    stTempVector.i[1] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[1];
-    stTempVector.i[2] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[2];
+    MTH3D_M_vCopyVectorIdx(stTempVector.i, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
     fnv_TurnAWithB(p_SuperObjPerso, &stTempVector.v, &stCurrentCameraPos.v, &stAxis,
         fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso), fn_xGetActionParamxValue(2, p_SuperObjPerso),
         fn_lGetActionParamlValue(3, p_SuperObjPerso), fn_lGetActionParamlValue(4, p_SuperObjPerso));
-    stTempVector1.xX = 0.0f;
-    stTempVector1.xY = 0.0f;
-    stTempVector1.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stTempVector1, 0.0f, 0.0f, 1.0f);
     CAM_fn_vForceCameraTgt(p_SuperObjPerso, &stTempVector.v, &stTempVector1);
     fn_vSetActionParamp_stVertex(0, p_SuperObjPerso, &stTempVector.v);
     return 1;
@@ -511,20 +455,14 @@ unsigned char fn_ucCamCinePosATgtBTurnTgtV(HIE_tdstSuperObject_* p_SuperObjPerso
     }
     {
         int* pPos = (int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-        stCurrentCameraPos.i[0] = pPos[0];
-        stCurrentCameraPos.i[1] = pPos[1];
-        stCurrentCameraPos.i[2] = pPos[2];
+        MTH3D_M_vCopyVectorIdx(stCurrentCameraPos.i, pPos);
     }
     MAT_fn_vGetRotationVectors(p_SuperObjPerso->hGlobalMatrix, &stAxis, &stTempVector.v, &stTempVector.v);
-    stTempVector.i[0] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[0];
-    stTempVector.i[1] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[1];
-    stTempVector.i[2] = ((int*)fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso))[2];
+    MTH3D_M_vCopyVectorIdx(stTempVector.i, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
     fnv_TurnAWithB(p_SuperObjPerso, &stTempVector.v, &stCurrentCameraPos.v, &stAxis,
         fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso), fn_xGetActionParamxValue(2, p_SuperObjPerso),
         fn_lGetActionParamlValue(3, p_SuperObjPerso), fn_lGetActionParamlValue(4, p_SuperObjPerso));
-    stTempVector1.xX = 0.0f;
-    stTempVector1.xY = 0.0f;
-    stTempVector1.xZ = 1.0f;
+    MTH3D_M_vSetVectorElements(&stTempVector1, 0.0f, 0.0f, 1.0f);
     CAM_fn_vForceCameraTgt(p_SuperObjPerso, &stTempVector.v, &stTempVector1);
     fn_vSetActionParamp_stVertex(0, p_SuperObjPerso, &stTempVector.v);
     return 1;

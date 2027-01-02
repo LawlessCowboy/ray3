@@ -313,12 +313,8 @@ void CAM_fn_vForceCameraTgt(HIE_tdstSuperObject_* _hSuperObjCamera, MTH3D_tdstVe
     p_stReport = fn_pstGetDNMReport(_hSuperObjCamera);
     p_stParsingDatas = fn_p_stDynamGetParsingDatas(h_Dynam);
     hMatrix = _hSuperObjCamera->hGlobalMatrix;
-    stCameraPosition.aiWords[0] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[0];
-    stCameraPosition.aiWords[1] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[1];
-    stCameraPosition.aiWords[2] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[2];
-    stZ.aiWords[0] = ((int*)_p_stRefAxisZ)[0];
-    stZ.aiWords[1] = ((int*)_p_stRefAxisZ)[1];
-    stZ.aiWords[2] = ((int*)_p_stRefAxisZ)[2];
+    MTH3D_M_vCopyVectorIdx(stCameraPosition.aiWords, &hMatrix->stTransformMatrix.stCol_3);
+    MTH3D_M_vCopyVectorIdx(stZ.aiWords, _p_stRefAxisZ);
     CAM_fn_vComputeCameraSystemAxis(fn_p_stDynamGetDynamics(h_Dynam), _hSuperObjCamera, &stCameraPosition.stVector, _p_stPosition,
         &stX.stVector, &stY.stVector, &stZ.stVector);
     MAT_fn_vSetRotationVectors(_hSuperObjCamera->hLocalMatrix, &stX.stVector, &stY.stVector, &stZ.stVector);
@@ -519,9 +515,7 @@ float CAM_fn_xComputeRotation(MTH3D_tdstVector_* _p_stDestVector, MTH3D_tdstVect
         if (_p_stAxisVector == _p_stSrcVector || _p_stAxisVector == _p_stDestVector)
         {
             MTH3D_M_vCrossProductVectorWithoutBuffer(&VectTmp, _p_stSrcVector, _p_stDestVector);
-            ((unsigned int*)_p_stAxisVector)[0] = ((unsigned int*)&VectTmp)[0];
-            ((unsigned int*)_p_stAxisVector)[1] = ((unsigned int*)&VectTmp)[1];
-            ((unsigned int*)_p_stAxisVector)[2] = ((unsigned int*)&VectTmp)[2];
+            MTH3D_M_vCopyVectorIdx(_p_stAxisVector, &VectTmp);
         }
         else
         {
@@ -718,9 +712,7 @@ float Cam_fn_xComputeProjectionRail(MTH3D_tdstVector_* _p_stTargetedPersoPos, MT
 
 inline void CAM_M_vCopyVectorRail(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stSrc)
 {
-    ((int*)_p_stDest)[0] = ((int*)_p_stSrc)[0];
-    ((int*)_p_stDest)[1] = ((int*)_p_stSrc)[1];
-    ((int*)_p_stDest)[2] = ((int*)_p_stSrc)[2];
+    MTH3D_M_vCopyVectorIdx(_p_stDest, _p_stSrc);
 }
 
 inline float CAM_M_xSqrDot(MTH3D_tdstVector_* _p_stA)

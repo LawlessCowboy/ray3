@@ -319,9 +319,7 @@ void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstS
     MAT_fn_vCompose(&stMatrix, hCurrentMatrix, hInvPreviousMatrix);
 
     p_stContact = &p_stDynamic->m_tdstDynamicsComplexBlock.m_stContact;
-    stVector.i[0] = ((unsigned int*)&hCurrentDynamicMatrix->stTransformMatrix.stCol_3)[0];
-    stVector.i[1] = ((unsigned int*)&hCurrentDynamicMatrix->stTransformMatrix.stCol_3)[1];
-    stVector.i[2] = ((unsigned int*)&hCurrentDynamicMatrix->stTransformMatrix.stCol_3)[2];
+    MTH3D_M_vCopyVectorIdx(stVector.i, &hCurrentDynamicMatrix->stTransformMatrix.stCol_3);
     MEC_vPfmSubVector(&stVector.v, &stVector.v, p_stContact);
     {
         MTH3D_tdstVector_* p = &stVector.v;

@@ -1800,10 +1800,12 @@ void impPS2glRasterPos3d(double x, double y, double z)
 
 void impPS2glRasterPos3dv(double* v)
 {
+    int i;
     float v1[4];
-    v1[0] = (float)v[0];
-    v1[1] = (float)v[1];
-    v1[2] = (float)v[2];
+    for (i = 0; i < 3; i++)
+    {
+        v1[i] = (float)v[i];
+    }
     v1[3] = 1.0f;
     impPS2glRasterPos4fv(v1);
 }
@@ -1820,10 +1822,12 @@ void impPS2glRasterPos3f(float x, float y, float z)
 
 void impPS2glRasterPos3fv(float* v)
 {
+    int i;
     float v1[4];
-    v1[0] = v[0];
-    v1[1] = v[1];
-    v1[2] = v[2];
+    for (i = 0; i < 3; i++)
+    {
+        v1[i] = v[i];
+    }
     v1[3] = 1.0f;
     impPS2glRasterPos4fv(v1);
 }
@@ -1840,10 +1844,12 @@ void impPS2glRasterPos3i(int x, int y, int z)
 
 void impPS2glRasterPos3iv(int* v)
 {
+    int i;
     float v1[4];
-    v1[0] = (float)v[0];
-    v1[1] = (float)v[1];
-    v1[2] = (float)v[2];
+    for (i = 0; i < 3; i++)
+    {
+        v1[i] = (float)v[i];
+    }
     v1[3] = 1.0f;
     impPS2glRasterPos4fv(v1);
 }
@@ -1860,10 +1866,12 @@ void impPS2glRasterPos3s(short x, short y, short z)
 
 void impPS2glRasterPos3sv(short* v)
 {
+    int i;
     float v1[4];
-    v1[0] = (float)v[0];
-    v1[1] = (float)v[1];
-    v1[2] = (float)v[2];
+    for (i = 0; i < 3; i++)
+    {
+        v1[i] = (float)v[i];
+    }
     v1[3] = 1.0f;
     impPS2glRasterPos4fv(v1);
 }
@@ -1880,11 +1888,12 @@ void impPS2glRasterPos4d(double x, double y, double z, double w)
 
 void impPS2glRasterPos4dv(double* v)
 {
+    int i;
     float v1[4];
-    v1[0] = (float)v[0];
-    v1[1] = (float)v[1];
-    v1[2] = (float)v[2];
-    v1[3] = (float)v[3];
+    for (i = 0; i < 4; i++)
+    {
+        v1[i] = (float)v[i];
+    }
     impPS2glRasterPos4fv(v1);
 }
 
@@ -2006,11 +2015,12 @@ void impPS2glRasterPos4i(int x, int y, int z, int w)
 
 void impPS2glRasterPos4iv(int* v)
 {
+    int i;
     float v1[4];
-    v1[0] = (float)v[0];
-    v1[1] = (float)v[1];
-    v1[2] = (float)v[2];
-    v1[3] = (float)v[3];
+    for (i = 0; i < 4; i++)
+    {
+        v1[i] = (float)v[i];
+    }
     impPS2glRasterPos4fv(v1);
 }
 
@@ -2026,11 +2036,12 @@ void impPS2glRasterPos4s(short x, short y, short z, short w)
 
 void impPS2glRasterPos4sv(short* v)
 {
+    int i;
     float v1[4];
-    v1[0] = (float)v[0];
-    v1[1] = (float)v[1];
-    v1[2] = (float)v[2];
-    v1[3] = (float)v[3];
+    for (i = 0; i < 4; i++)
+    {
+        v1[i] = (float)v[i];
+    }
     impPS2glRasterPos4fv(v1);
 }
 

@@ -1171,6 +1171,7 @@ inline signed char GLI_cGetUVSource(anon_2* pMat)
 
 void GLI_vSetFogParameters(float start, float end, float* color)
 {
+    int i;
     float val;
 
     g_fFogStart = start;
@@ -1178,22 +1179,25 @@ void GLI_vSetFogParameters(float start, float end, float* color)
 
     if (g_bForceWhiteFog)
     {
-        g_fFogColor[0] = 1.0f;
-        g_fFogColor[1] = 1.0f;
-        g_fFogColor[2] = 1.0f;
+        for (i = 0; i < 3; i++)
+        {
+            g_fFogColor[i] = 1.0f;
+        }
     }
     else
     {
-        g_fFogColor[0] = color[0];
-        g_fFogColor[1] = color[1];
-        g_fFogColor[2] = color[2];
+        for (i = 0; i < 3; i++)
+        {
+            g_fFogColor[i] = color[i];
+        }
 
         if ((GLI_g_AfterEffect == 5) || (GLI_g_AfterEffect == 4))
         {
             val = 0.3f * color[0] + 0.59f * color[1] + 0.11f * color[2];
-            g_fFogColor[0] = val;
-            g_fFogColor[1] = val;
-            g_fFogColor[2] = val;
+            for (i = 0; i < 3; i++)
+            {
+                g_fFogColor[i] = val;
+            }
         }
     }
 
@@ -1210,9 +1214,10 @@ void GLI_vSetFogParameters(float start, float end, float* color)
 
     if (!GLI_BIG_GLOBALS_xFogIsOn)
     {
-        g_fFogColor[0] = 1.0f;
-        g_fFogColor[1] = 1.0f;
-        g_fFogColor[2] = 1.0f;
+        for (i = 0; i < 3; i++)
+        {
+            g_fFogColor[i] = 1.0f;
+        }
         g_fFogStart = 4095.0f;
         g_fFogEnd = 4096.0f;
         GLI_g_OOStartMinusEnd = -1.0f;
@@ -2144,6 +2149,7 @@ int GLI_DRV_IsMaterialTransparent(GLI_tdstMaterial_* hVisualMaterial)
 
 void GLI_vAssignOptimizedFunctionToMaterial(GLI_tdstMaterial_* hVisualMaterial)
 {
+    int i;
     GLI_tdstTexturePS2GL_* p_stSpecParam;
     GLI_tdstTexture_* p_stTexture;
     int stage;
@@ -2153,10 +2159,10 @@ void GLI_vAssignOptimizedFunctionToMaterial(GLI_tdstMaterial_* hVisualMaterial)
     if (hVisualMaterial == NULL)
         return;
 
-    hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction = 0;
-    hVisualMaterial->a_stMultiMaterial[1].ulSetMaterialFunction = 0;
-    hVisualMaterial->a_stMultiMaterial[2].ulSetMaterialFunction = 0;
-    hVisualMaterial->a_stMultiMaterial[3].ulSetMaterialFunction = 0;
+    for (i = 0; i < 4; i++)
+    {
+        hVisualMaterial->a_stMultiMaterial[i].ulSetMaterialFunction = 0;
+    }
 
     p_stTexture = hVisualMaterial->p_stTexture;
     if ((hVisualMaterial->lNumberOfDisplayNode == 0) && (hVisualMaterial->ulNbTextureStages == 0)

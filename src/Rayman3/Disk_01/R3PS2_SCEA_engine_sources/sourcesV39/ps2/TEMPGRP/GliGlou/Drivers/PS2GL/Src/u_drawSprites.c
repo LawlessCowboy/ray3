@@ -4,6 +4,7 @@
 #include "r3/ENG.h"
 #include "r3/PS2GL.h"
 #include "r3/PS2GLInline.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct anon_1 anon_1;
 typedef struct tagGLprimbuf tagGLprimbuf;
@@ -1045,12 +1046,8 @@ inline void J_vAcquireSpriteVectors(GLI_tdstMaterial_* pMat, float sx, float sy)
         MAT_fn_vInvert(&TempMatrix, GLI_g_p_stCurrentCam + 0x10);
     }
     VAC_Acquire(GLI_g_hVAContainer, M, pMat);
-    GLI_g_stXVect.xX = TempMatrix.stTransformMatrix.stCol_0.xX * sx;
-    GLI_g_stXVect.xY = TempMatrix.stTransformMatrix.stCol_0.xY * sx;
-    GLI_g_stXVect.xZ = TempMatrix.stTransformMatrix.stCol_0.xZ * sx;
-    GLI_g_stYVect.xX = TempMatrix.stTransformMatrix.stCol_1.xX * sy;
-    GLI_g_stYVect.xY = TempMatrix.stTransformMatrix.stCol_1.xY * sy;
-    GLI_g_stYVect.xZ = TempMatrix.stTransformMatrix.stCol_1.xZ * sy;
+    MTH3D_M_vMulVectorScalar(&GLI_g_stXVect, &TempMatrix.stTransformMatrix.stCol_0, sx);
+    MTH3D_M_vMulVectorScalar(&GLI_g_stYVect, &TempMatrix.stTransformMatrix.stCol_1, sy);
 }
 
 void PS2glColor4f(float red, float green, float blue, float alpha);
@@ -1286,9 +1283,7 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
         MAT_fn_xGetYScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);
     }
 
-    CenterPoint.xX = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xX;
-    CenterPoint.xY = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xY;
-    CenterPoint.xZ = p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint].xZ;
+    MTH3D_M_vCopyVectorFloats(&CenterPoint, &p_stObj->d_stListOfPoints[p_stISpr->xCenterPoint]);
 
     MAT_fn_vApplyOnVertex_(&CameraCenterPoint, GLI_BIG_GLOBALS_gs_st_CurrentMatrix, &CenterPoint);
 

@@ -383,6 +383,7 @@ void GLIPS2_vPrepareDisplay(GLD_tdstViewportAttributes_* p_stVpt)
 
 void GLIPS2_vSendCharacterVisualSetToViewport(GEO_tdstVisualSet_* p_stVisualSet, int lDrawModeMask)
 {
+    int i;
     float* pScale;
     float* pMatrix;
     SDC_VertexArrays_* pSDC;
@@ -414,15 +415,12 @@ void GLIPS2_vSendCharacterVisualSetToViewport(GEO_tdstVisualSet_* p_stVisualSet,
                 {
                     pScale = (float*)&(*(MAT_tdstTransformation_**)(Global_CharacterModuleBeingDisplayed + 0x24))->stScaleVector;
                     pMatrix = (float*)&g_p_stCurrentMatrix->stTransformMatrix;
-                    pMatrix[0] *= pScale[0];
-                    pMatrix[1] *= pScale[0];
-                    pMatrix[2] *= pScale[0];
-                    pMatrix[4] *= pScale[1];
-                    pMatrix[5] *= pScale[1];
-                    pMatrix[6] *= pScale[1];
-                    pMatrix[8] *= pScale[2];
-                    pMatrix[9] *= pScale[2];
-                    pMatrix[10] *= pScale[2];
+                    for (i = 0; i < 3; i++)
+                    {
+                        pMatrix[4 * i] *= pScale[i];
+                        pMatrix[4 * i + 1] *= pScale[i];
+                        pMatrix[4 * i + 2] *= pScale[i];
+                    }
                 }
                 MAT_fn_vCompose(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix,
                     (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CameraMatrix,

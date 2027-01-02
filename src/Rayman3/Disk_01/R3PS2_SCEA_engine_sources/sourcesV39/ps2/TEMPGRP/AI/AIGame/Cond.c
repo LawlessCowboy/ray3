@@ -1999,9 +1999,7 @@ tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(HIE_tdstSuperObject_* p_SuperObjPers
         if ((*_p_lValue != 0) && (eCondId == eCond_UserEvent_IsSet3)) {
             MTH3D_M_vSetVectorElements(&stSighting, 0.0f, -1.0f, 0.0f);
             MAT_fn_vApplyOnVector(&stSighting, &stGlobalMatrix, &stSighting);
-            ((int*)&stParam.uDummy.uParam.vValue)[0] = ((int*)&stSighting)[0];
-            ((int*)&stParam.uDummy.uParam.vValue)[1] = ((int*)&stSighting)[1];
-            ((int*)&stParam.uDummy.uParam.vValue)[2] = ((int*)&stSighting)[2];
+            MTH3D_M_vCopyVectorIdx(&stParam.uDummy.uParam.vValue, &stSighting);
             stParam.eType = E_vt_Vector;
             if (fn_ucSetDsgVar(ucVarId, 0, p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind, &stParam) == 0)
                 *_p_lValue = 0;

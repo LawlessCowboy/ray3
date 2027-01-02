@@ -531,6 +531,7 @@ void fn_vInitEngineWhenInitApplication(void)
 
 void fn_vInitLevelLoop(void)
 {
+    int i;
     char cDoInit;
     unsigned char uc_ViewPortIndex;
     GLI_tdstCamera_* p_stCamera;
@@ -565,10 +566,10 @@ void fn_vInitLevelLoop(void)
     }
     if (fn_bLevelHasTransitionMemory() == 0)
     {
-        g_a_hSOCurrentMainSector[0] = 0;
-        g_a_hSOCurrentMainSector[1] = 0;
-        g_a_hSOCurrentMainSector[2] = 0;
-        g_a_hSOCurrentMainSector[3] = 0;
+        for (i = 0; i < 4; i++)
+        {
+            g_a_hSOCurrentMainSector[i] = 0;
+        }
     }
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
     LoadTextureBloc(1, HMU_fn_ucGetLevelNormalMemoryBlock() & 0xFF);
@@ -637,10 +638,10 @@ void fn_vInitLevelLoop(void)
     IPT_fn_vActivateAllEntryElements();
     IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
     IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_a_hSOCurrentMainSector[0] = 0;
-    g_a_hSOCurrentMainSector[1] = 0;
-    g_a_hSOCurrentMainSector[2] = 0;
-    g_a_hSOCurrentMainSector[3] = 0;
+    for (i = 0; i < 4; i++)
+    {
+        g_a_hSOCurrentMainSector[i] = 0;
+    }
     AGO_vInit();
     GLI_PS2GL_PrepareSpecificDataForLevel();
     g_bLoadNewLevel = 0;
@@ -756,7 +757,7 @@ void fn_vDesInitLevelLoop(void)
 
     if (fn_bDoTransition())
     {
-        GAM_fn_vPushAllocMode(2);
+        GAM_fn_vPushAllocMode(GAM_eTransitionLoading);
 
         fn_vInitTransitionHierarchy();
 

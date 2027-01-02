@@ -312,9 +312,7 @@ inline float MTH_xSqr3(float _x, float _y, float _z) { float _r; asm { mula.s _x
 inline float MTH_xSqrt(float _x) { float _r; asm { sqrt.s _r, _x } return _r; }
 inline void MTH3D_M_vMulScalar(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A, float k)
 {
-    R->xX = k * A->xX;
-    R->xY = k * A->xY;
-    R->xZ = k * A->xZ;
+    MTH3D_M_vMulScalarVector(R, k, A);
 }
 inline void MTH3D_M_vAbsSubVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A, MTH3D_tdstVector_* B)
 {
@@ -339,9 +337,7 @@ inline float MTH3D_xScalarProduct(MTH3D_tdstVector_* left, MTH3D_tdstVector_* ri
 }
 inline void MTH3D_M_vCopy(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
 {
-    R->xX = A->xX;
-    R->xY = A->xY;
-    R->xZ = A->xZ;
+    MTH3D_M_vCopyVectorFloats(R, A);
 }
 inline int MTH_M_xRealToLong(float _xValue)
 {
@@ -616,9 +612,7 @@ tdstNodeInterpret_* fn_p_stCode4VitessePadAnalogique(HIE_tdstSuperObject_* p_Sup
         MTH3D_M_vMulScalarVector(&stSpeedVector, xNorm, &stSpeedVector);
     }
     MTH3D_M_vMulScalarVector(&stSpeedVector, (float)lC, &stSpeedVector);
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = aSpeed[0];
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = aSpeed[1];
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = aSpeed[2];
+    MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, aSpeed);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
@@ -655,9 +649,7 @@ tdstNodeInterpret_* fn_p_stCode4LitCentreZDx(HIE_tdstSuperObject_* p_SuperObjPer
     if (hGeoObj != NULL) {
         switch (*hGeoObj->d_xListOfElementsTypes) {
         case 7:
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = ((unsigned int*)hGeoObj->d_stListOfPoints)[0];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = ((unsigned int*)hGeoObj->d_stListOfPoints)[1];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = ((unsigned int*)hGeoObj->d_stListOfPoints)[2];
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, hGeoObj->d_stListOfPoints);
             p_stValue->eType = E_vt_Vector;
             break;
         case 8:
@@ -666,24 +658,18 @@ tdstNodeInterpret_* fn_p_stCode4LitCentreZDx(HIE_tdstSuperObject_* p_SuperObjPer
             COL_vGetPointOfObject(hGeoObj, &stVectorMax, xMaxPoint);
             MTH3D_M_vAddVector(&stVectorMin, &stVectorMin, &stVectorMax);
             MTH3D_M_vMulScalar(&stVectorMin, &stVectorMin, 0.5f);
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = vectorBits[0];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = vectorBits[1];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = vectorBits[2];
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, vectorBits);
             p_stValue->eType = E_vt_Vector;
             break;
         default:
             MTH3D_M_vNullVector(&stVectorMin);
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = vectorBits[0];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = vectorBits[1];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = vectorBits[2];
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, vectorBits);
             p_stValue->eType = E_vt_Vector;
             break;
         }
     } else {
         MTH3D_M_vNullVector(&stVectorMin);
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = vectorBits[0];
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = vectorBits[1];
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = vectorBits[2];
+        MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, vectorBits);
         p_stValue->eType = E_vt_Vector;
     }
     return p_stTree;
@@ -738,9 +724,7 @@ tdstNodeInterpret_* fn_p_stCode4LitDimensionZDx(HIE_tdstSuperObject_* p_SuperObj
     } else {
         MTH3D_M_vNullVector(&stVectorMin);
     }
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = vectorBits[0];
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = vectorBits[1];
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = vectorBits[2];
+    MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, vectorBits);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
@@ -806,9 +790,7 @@ tdstNodeInterpret_* fn_p_stCode4LitAxeZDx(HIE_tdstSuperObject_* p_SuperObjPerso,
         MTH3D_M_vNullVector(&stVectorMin);
     }
     if (lLocalGlobal == 1) MAT_fn_vRotateVector(&stAxisVector, p_SuperObjPerso->hGlobalMatrix, &stAxisVector);
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = ((unsigned int*)&stAxisVector)[0];
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = ((unsigned int*)&stAxisVector)[1];
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = ((unsigned int*)&stAxisVector)[2];
+    MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, &stAxisVector);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
@@ -934,17 +916,13 @@ tdstNodeInterpret_* fn_p_stCode4LitPositionZDx(HIE_tdstSuperObject_* p_SuperObjP
     if (hGeoObj != NULL) {
         switch (*hGeoObj->d_xListOfElementsTypes) {
         case 7:
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = ((unsigned int*)hGeoObj->d_stListOfPoints)[0];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = ((unsigned int*)hGeoObj->d_stListOfPoints)[1];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = ((unsigned int*)hGeoObj->d_stListOfPoints)[2];
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, hGeoObj->d_stListOfPoints);
             p_stValue->eType = E_vt_Vector;
             return p_stTree;
         case 8:
             COL_vGetMinMaxPointOfIndexedAlignedBox(hGeoObj, 0, 0, &xMinPoint, &xMaxPoint);
             COL_vGetPointOfObject(hGeoObj, &stVectorMin, xMinPoint);
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = vectorBits[0];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = vectorBits[1];
-            ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = vectorBits[2];
+            MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, vectorBits);
             p_stValue->eType = E_vt_Vector;
             return p_stTree;
         }
@@ -989,9 +967,7 @@ tdstNodeInterpret_* fn_p_stGetDTFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
 extern "C" float acosf(float);
 inline void fn_vSetVertexParam(tdstGetSetParam_* p_stValue, MTH3D_tdstVector_* p_stVertex)
 {
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = ((unsigned int*)p_stVertex)[0];
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = ((unsigned int*)p_stVertex)[1];
-    ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = ((unsigned int*)p_stVertex)[2];
+    MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, p_stVertex);
     p_stValue->eType = E_vt_Vector;
 }
 /* R5900 accumulator a*b - c*d (mula.s/msub.s), which MWCC cannot emit from C. */
@@ -1250,9 +1226,7 @@ inline int DNM_M_bDynamicsIsFlag8(DNM_stDynamics* p_stDynamic)
 }
 inline void MTH3D_M_vCopyWords(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
 {
-    ((int*)_d)[0] = ((int*)_s)[0];
-    ((int*)_d)[1] = ((int*)_s)[1];
-    ((int*)_d)[2] = ((int*)_s)[2];
+    MTH3D_M_vCopyVectorIdx(_d, _s);
 }
 tdstNodeInterpret_* fn_p_st3DFunc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
@@ -2342,9 +2316,7 @@ tdstNodeInterpret_* fn_p_GetCustomValuesFunc(HIE_tdstSuperObject_* p_SuperObjPer
         break;
     case eFunc_GetOneCustomVector:
         fn_vStandardGameGetCustomVectorSO(hPerso, xIndex, &stTmpVec);
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = vectorBits[0];
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = vectorBits[1];
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = vectorBits[2];
+        MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, vectorBits);
         p_stValue->eType = E_vt_Vector;
         break;
     default:

@@ -35,14 +35,14 @@ void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void))
 
 unsigned char Erm_fn_ucInitErrMsg(void)
 {
+    int i;
     if (g_ucErmNbOfModule == 0)
     {
-        g_stErmTheLastErrorInfo[0].uwLastErr = 0;
-        g_stErmTheLastErrorInfo[0].ulChannelId = 0;
-        g_stErmTheLastErrorInfo[1].uwLastErr = 0;
-        g_stErmTheLastErrorInfo[1].ulChannelId = 0;
-        g_stErmTheLastErrorInfo[2].uwLastErr = 0;
-        g_stErmTheLastErrorInfo[2].ulChannelId = 0;
+        for (i = 0; i < 3; i++)
+        {
+            g_stErmTheLastErrorInfo[i].uwLastErr = 0;
+            g_stErmTheLastErrorInfo[i].ulChannelId = 0;
+        }
     }
     return g_ucErmNbOfModule++;
 }

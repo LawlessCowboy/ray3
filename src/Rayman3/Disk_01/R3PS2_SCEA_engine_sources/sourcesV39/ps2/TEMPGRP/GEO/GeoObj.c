@@ -248,6 +248,7 @@ void GEO_fn_vAddObjectToSphere(GEO_tdstGeometricObject_* hObject, MTH4D_tdstVect
 #pragma auto_inline on
 void GEO_xComputeIndexUsedByElements(GEO_tdstGeometricObject_* p_stObj)
 {
+    int i;
     unsigned char aDEF_ulCountBuffer[625];
     unsigned int xIndexCounter;
     unsigned int xObjIndex;
@@ -263,12 +264,11 @@ void GEO_xComputeIndexUsedByElements(GEO_tdstGeometricObject_* p_stObj)
             memset(aDEF_ulCountBuffer, 0, (p_stObj->xNbPoints + 7) >> 3);
             for (xTriangleIndex = 0; xTriangleIndex < p_stLocalElement->xNbFaces; xTriangleIndex++)
             {
-                xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[0];
-                ((unsigned char*)aDEF_ulCountBuffer)[xObjIndex / 8] |= (unsigned char)(1 << (xObjIndex & 7));
-                xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[1];
-                ((unsigned char*)aDEF_ulCountBuffer)[xObjIndex / 8] |= (unsigned char)(1 << (xObjIndex & 7));
-                xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[2];
-                ((unsigned char*)aDEF_ulCountBuffer)[xObjIndex / 8] |= (unsigned char)(1 << (xObjIndex & 7));
+                for (i = 0; i < 3; i++)
+                {
+                    xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[i];
+                    ((unsigned char*)aDEF_ulCountBuffer)[xObjIndex / 8] |= (unsigned char)(1 << (xObjIndex & 7));
+                }
             }
             p_stLocalElement->xNumberOfIndexsUsed = 0;
             for (xObjIndex = 0; xObjIndex < ((unsigned int)p_stObj->xNbPoints + 7) >> 3; xObjIndex++)

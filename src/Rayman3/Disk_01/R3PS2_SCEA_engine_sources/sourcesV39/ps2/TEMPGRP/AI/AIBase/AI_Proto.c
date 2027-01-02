@@ -306,7 +306,7 @@ void ReinitDesignerVariables(AI_tdstMind_* p_stMind)
             {
                 p_stDsgVarInfo = (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo + ucVarId;
                 eDsgVarType = p_stDsgVarInfo->eDsgVarTypeId;
-                if (p_stDsgVarInfo->eInitType == 0)
+                if (p_stDsgVarInfo->eInitType == OTI_WhenGameStart)
                     continue;
                 ulMyVarOffset = p_stDsgVarInfo->ulOffsetInDsgMem;
                 if (fn_GetDsgVarType(eDsgVarType) == 42)

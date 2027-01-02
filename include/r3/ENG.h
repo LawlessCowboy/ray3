@@ -2102,18 +2102,7 @@ typedef enum tdeFieldTypeId_ {
     eNbFieldType = 5,
 } tdeFieldTypeId_;
 
-typedef enum tdeSOL_ObjPersistence_ {
-    eSOL_UnknownPersistence = 0,
-    eSOL_Persistent = 1,
-    eSOL_NonPersistent = 2,
-} tdeSOL_ObjPersistence_;
-
-typedef enum tdeSOL_ObjType_ {
-    eSOL_Error = 0,
-    eSOL_SPO = 1,
-    eSOL_Character = 2,
-    eSOL_Waypoint = 3,
-} tdeSOL_ObjType_;
+#include "r3/SOLIds.h"
 
 struct tdstA3dGENERAL_ForTransitions_ {
     unsigned short uwPrevious; /* +0x0 */

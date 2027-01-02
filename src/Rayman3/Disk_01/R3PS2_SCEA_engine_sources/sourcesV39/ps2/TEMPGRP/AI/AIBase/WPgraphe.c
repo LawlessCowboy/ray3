@@ -98,7 +98,7 @@ void WPG_fn_vDestroy(WP_tdstGraph_* hGraph);
 
 void WPG_fn_vSetAllocMode(void)
 {
-    GAM_fn_vPushAllocMode(2);
+    GAM_fn_vPushAllocMode(GAM_eTransitionLoading);
 }
 
 /* Not original source, needs cleaning up: the retail inlines these node-level
@@ -123,7 +123,7 @@ inline WP_tdstGraph_* WPG_fn_hCreateGraph(void)
 {
     WP_tdstGraph_* hGraph;
 
-    GAM_fn_vPushAllocMode(2);
+    GAM_fn_vPushAllocMode(GAM_eTransitionLoading);
     hGraph = (WP_tdstGraph_*)HMU_fn_p_vMalloc(sizeof(WP_tdstGraph_), 1);
     if (hGraph != NULL)
     {
@@ -144,7 +144,7 @@ inline WP_tdstGraphNode_* WPG_fn_hCreateGraphNode(WP_tdstWayPoint_* hWayPoint, i
     WP_tdstGraphNode_* hNode;
 
     hNode = NULL;
-    GAM_fn_vPushAllocMode(2);
+    GAM_fn_vPushAllocMode(GAM_eTransitionLoading);
     if (hWayPoint != NULL)
     {
         hNode = (WP_tdstGraphNode_*)HMU_fn_p_vMalloc(sizeof(WP_tdstGraphNode_), 1);
@@ -167,7 +167,7 @@ inline void WPG_fn_vDestroyGraphNode(WP_tdstGraphNode_* hNode)
 {
     if (fn_bScriptTransitionDeallocationCondition())
     {
-        GAM_fn_vPushAllocMode(2);
+        GAM_fn_vPushAllocMode(GAM_eTransitionLoading);
         if (hNode != NULL)
         {
             WPARCLST_fn_vDestroy(hNode->m_hListOfArc);
@@ -190,7 +190,7 @@ void WPG_fn_vDestroy(WP_tdstGraph_* hGraph)
 
     if (fn_bScriptTransitionDeallocationCondition())
     {
-        GAM_fn_vPushAllocMode(2);
+        GAM_fn_vPushAllocMode(GAM_eTransitionLoading);
         for (hElement = hGraph->m_hListOfNode.hFirstElementDyn,
             hNextElement = hElement ? hElement->hNextBrotherDyn : NULL; hElement; hElement = hNextElement,
             hNextElement = hElement ? hElement->hNextBrotherDyn : NULL)

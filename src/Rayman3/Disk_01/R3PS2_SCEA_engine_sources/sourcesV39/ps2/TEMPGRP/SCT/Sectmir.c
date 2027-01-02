@@ -993,18 +993,10 @@ void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror)
     if (!hPortalCamera)
         return;
     memcpy(&stTransMatrix, hPortalCamera->hGlobalMatrix, sizeof(MAT_tdstTransformation_));
-    stPoint.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[0];
-    stPoint.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[1];
-    stPoint.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[2];
-    stNormal.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[0];
-    stNormal.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[1];
-    stNormal.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[2];
-    stVector.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[0];
-    stVector.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[1];
-    stVector.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[2];
-    stPosCam.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[0];
-    stPosCam.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[1];
-    stPosCam.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[2];
+    MTH3D_M_vCopyVectorIdx(stPoint.i, &stTransMatrix.stTransformMatrix.stCol_0);
+    MTH3D_M_vCopyVectorIdx(stNormal.i, &stTransMatrix.stTransformMatrix.stCol_1);
+    MTH3D_M_vCopyVectorIdx(stVector.i, &stTransMatrix.stTransformMatrix.stCol_2);
+    MTH3D_M_vCopyVectorIdx(stPosCam.i, &stTransMatrix.stTransformMatrix.stCol_3);
     hSprObjPortalSector = GAM_fn_hGetCurrentSector(hPortalCamera);
     for (hChild = hSprObjPortalSector->hFirstElementDyn, i = 0; hChild; hChild = hChild->hNextBrotherDyn, i++)
     {

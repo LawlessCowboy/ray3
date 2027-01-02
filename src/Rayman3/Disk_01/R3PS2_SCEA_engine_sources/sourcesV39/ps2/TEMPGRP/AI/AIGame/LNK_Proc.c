@@ -600,7 +600,7 @@ tdstNodeInterpret_* LNK_fn_p_Kill(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(p_stTree[-1].uDummy.uId.eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link) {
-        fn_ChangeState(p_link, 4);
+        fn_ChangeState(p_link, LS_Sleep);
         p_stValue->uDummy.uParam.lValue = 1;
         p_stValue->eType = E_vt_Integer;
         return p_stTree;
@@ -704,7 +704,7 @@ tdstNodeInterpret_* LNK_fn_SetUnlaunch(HIE_tdstSuperObject_* p_SuperObjPerso, td
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(p_stTree[-1].uDummy.uId.eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link) {
-        fn_ChangeState(p_link, 2);
+        fn_ChangeState(p_link, LS_Unlaunch);
     }
     return p_stTree;
 }
@@ -769,21 +769,17 @@ tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(HIE_tdstSuperObject_* p_SuperOb
                         xNorm = xNorm * (3.5f - xNorm / 2.0f);
                 }
                 xNorm = xSpeed / xNorm;
-                vDirection.xX = vDirection.xX * xNorm;
-                vDirection.xY = vDirection.xY * xNorm;
-                vDirection.xZ = vDirection.xZ * xNorm;
+                MTH3D_M_vMulVectorScalar(&vDirection, &vDirection, xNorm);
             } else {
                 if (cp > 2)
                     fn_DeleteCutPoint(p_link, cp - 2, cp - 2);
                 MTH3D_M_vNullVector(&vDirection);
             }
         } else {
-            fn_ChangeState(p_link, 2);
+            fn_ChangeState(p_link, LS_Unlaunch);
         }
     }
-    ((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue)->xX = ((tdstRawVector*)&vDirection)->xX;
-    ((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue)->xY = ((tdstRawVector*)&vDirection)->xY;
-    ((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue)->xZ = ((tdstRawVector*)&vDirection)->xZ;
+    MTH3D_M_vCopyVectorFloats(((tdstRawVector*)&p_stValue->uDummy.uParam.stVectorValue), ((tdstRawVector*)&vDirection));
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
@@ -937,9 +933,7 @@ void fn_DeleteCutPoint(LinkActorType_* p_link, unsigned char uiStart, unsigned c
                 for (k = uiStart; k < *p_uiCutPointNb; k++)
                     memcpy(&p_link->a_Cutpoint[k], &p_link->a_Cutpoint[nDeletedCutPoints + k], sizeof(LNK_CutPoint_));
 
-                p_link->a_Cutpoint[*p_uiCutPointNb].Position.xX = 0;
-                p_link->a_Cutpoint[*p_uiCutPointNb].Position.xY = 0;
-                p_link->a_Cutpoint[*p_uiCutPointNb].Position.xZ = 0;
+                MTH3D_M_vNullVector(&p_link->a_Cutpoint[*p_uiCutPointNb].Position);
             }
         }
     }
@@ -1270,17 +1264,13 @@ void fn_MoveCutPoint(LinkActorType_* p_link, unsigned short k)
 
         if (sumAngle > 0.125f)
         {
-            stSpeedB.xX = p_stSpeedB->xX;
-            stSpeedB.xY = p_stSpeedB->xY;
-            stSpeedB.xZ = p_stSpeedB->xZ;
+            MTH3D_M_vCopyVectorFloats(&stSpeedB, p_stSpeedB);
             LNK_vMoveCutPointAdd(&p_NewPointB, p_stPointB, 0.5f, stSpeedB.xX, stSpeedB.xY, stSpeedB.xZ);
             bMovePoint = 1;
         }
         else if (sumAngle < -0.125f)
         {
-            stSpeedB.xX = p_stSpeedB->xX;
-            stSpeedB.xY = p_stSpeedB->xY;
-            stSpeedB.xZ = p_stSpeedB->xZ;
+            MTH3D_M_vCopyVectorFloats(&stSpeedB, p_stSpeedB);
             LNK_vMoveCutPointSub(&p_NewPointB, p_stPointB, 0.5f, stSpeedB.xX, stSpeedB.xY, stSpeedB.xZ);
             bMovePoint = 1;
         }
@@ -1459,9 +1449,7 @@ int fn_DeleteLoops(LinkActorType_* p_link)
             LNK_vCopyVector(&p_link->a_Cutpoint[k + 1].Position, &Ipoint->Point);
             MTH3D_M_vAddVector(&p_link->a_Cutpoint[k + 1].Normal, &p_link->a_Cutpoint[k + 1].Normal, &p_link->a_Cutpoint[i].Normal);
             MTH3D_M_vMulScalarVector(&p_link->a_Cutpoint[k + 1].Normal, 0.5f, &p_link->a_Cutpoint[k + 1].Normal);
-            p_link->a_Cutpoint[k + 1].Speed.xX = 0.3f * p_link->a_Cutpoint[k + 1].Normal.xX;
-            p_link->a_Cutpoint[k + 1].Speed.xY = 0.3f * p_link->a_Cutpoint[k + 1].Normal.xY;
-            p_link->a_Cutpoint[k + 1].Speed.xZ = 0.3f * p_link->a_Cutpoint[k + 1].Normal.xZ;
+            MTH3D_M_vMulScalarVector(&p_link->a_Cutpoint[k + 1].Speed, 0.3f, &p_link->a_Cutpoint[k + 1].Normal);
 
             fn_DeleteCutPoint(p_link, k + 2, i);
 

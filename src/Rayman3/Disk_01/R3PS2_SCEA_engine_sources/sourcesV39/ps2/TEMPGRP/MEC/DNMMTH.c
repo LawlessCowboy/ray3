@@ -170,9 +170,7 @@ inline float MTH_xMulSubMul(float* _p_xA, float* _p_xB, float* _p_xC, float* _p_
 
 inline void MTH3D_vCopyVector(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stSrc)
 {
-    ((int*)_p_stDest)[0] = ((int*)_p_stSrc)[0];
-    ((int*)_p_stDest)[1] = ((int*)_p_stSrc)[1];
-    ((int*)_p_stDest)[2] = ((int*)_p_stSrc)[2];
+    MTH3D_M_vCopyVectorIdx(_p_stDest, _p_stSrc);
 }
 
 inline void MTH3D_vCrossProductVectorWithoutBuffer(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)

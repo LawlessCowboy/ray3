@@ -4668,6 +4668,7 @@ void recPS2glLighti(unsigned int light, unsigned int pname, int param)
 
 void recPS2glLightiv(unsigned int light, unsigned int pname, int* params)
 {
+    int i;
     float fparams[4];
     switch (pname)
     {
@@ -4676,10 +4677,10 @@ void recPS2glLightiv(unsigned int light, unsigned int pname, int* params)
     case 0x1202:
     case 0x1203:
     case 0x1204:
-        fparams[0] = (float)params[0];
-        fparams[1] = (float)params[1];
-        fparams[2] = (float)params[2];
-        fparams[3] = (float)params[3];
+        for (i = 0; i < 4; i++)
+        {
+            fparams[i] = (float)params[i];
+        }
         recPS2glLightfv(light, pname, fparams);
         return;
     default:

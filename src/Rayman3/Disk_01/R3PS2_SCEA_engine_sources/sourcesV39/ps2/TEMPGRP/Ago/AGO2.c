@@ -6,6 +6,7 @@
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/SECT.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct AI_tdstMind_ AI_tdstMind_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
@@ -170,10 +171,6 @@ extern int printf(const char*, ...);
 float PS2SQRTF(float x);
 float PS2_dl_cosf(float val);
 float PS2_dl_sinf(float val);
-#define MTH3D_M_vAddVector(p_stDst, p_stA, p_stB) { (p_stDst)->xX = (p_stA)->xX + (p_stB)->xX; (p_stDst)->xY = (p_stA)->xY + (p_stB)->xY; (p_stDst)->xZ = (p_stA)->xZ + (p_stB)->xZ; }
-#define MTH3D_M_vMulScalarVector(p_stDst, xScalar, p_stSrc) { (p_stDst)->xX = (xScalar) * (p_stSrc)->xX; (p_stDst)->xY = (xScalar) * (p_stSrc)->xY; (p_stDst)->xZ = (xScalar) * (p_stSrc)->xZ; }
-#define MTH3D_M_vSubVector(p_stDst, p_stA, p_stB) { (p_stDst)->xX = (p_stA)->xX - (p_stB)->xX; (p_stDst)->xY = (p_stA)->xY - (p_stB)->xY; (p_stDst)->xZ = (p_stA)->xZ - (p_stB)->xZ; }
-#define MTH3D_M_vSetVectorElements(p_stVector, x, y, z) { (p_stVector)->xX = (x); (p_stVector)->xY = (y); (p_stVector)->xZ = (z); }
 
 extern void AGO_Define_OrthogonalVectors(MTH3D_tdstVector_* p_stDirection, MTH3D_tdstVector_* p_stVector1, MTH3D_tdstVector_* p_stVector2);
 void DisplayIcePic(AGO2_Part_* p, float radius, float smallRadius, MTH3D_tdstVector_* Temp1, MTH3D_tdstVector_* Temp2, MTH3D_tdstVector_* Temp3);
@@ -556,6 +553,7 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
 
 AGO2_Part_* AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D_* Position, AGO_V4D_* Direction, AGO_V4D_* Vector1, AGO_V4D_* Vector2, AGO_V4D_* Vector3, AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
 {
+    int i;
     float* p2;
     float* p1;
     AGO2_Part_* p;
@@ -576,16 +574,16 @@ AGO2_Part_* AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D_* Position, AG
     p->ulBaseID = ulParticleType;
     p1 = (float*)&p->Position;
     p2 = (float*)Position;
-    p1[0] = p2[0];
-    p1[1] = p2[1];
-    p1[2] = p2[2];
-    p1[3] = p2[3];
+    for (i = 0; i < 4; i++)
+    {
+        p1[i] = p2[i];
+    }
     p1 = (float*)&p->Direction;
     p2 = (float*)Direction;
-    p1[0] = p2[0];
-    p1[1] = p2[1];
-    p1[2] = p2[2];
-    p1[3] = p2[3];
+    for (i = 0; i < 4; i++)
+    {
+        p1[i] = p2[i];
+    }
     p->pMaterial1 = (int)pMaterial1;
     p->pMaterial2 = (int)pMaterial2;
     p->pDisplayFnct = g_pAGO2Types[ulParticleType].pDisplayFunction;
@@ -864,9 +862,7 @@ unsigned char AGO2_CreateFlow(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4
         rand();
         rand();
         rand();
-        pParticleArray->Position.xX = Position->xX;
-        pParticleArray->Position.xY = Position->xY;
-        pParticleArray->Position.xZ = Position->xZ;
+        MTH3D_M_vCopyVectorFloats(&pParticleArray->Position, Position);
         pParticleArray->xTransparency = 255.0f;
         pParticleArray->Direction.xX = Direction->xX + (-5.0f + 10.0f * (float)rand() / 2147483648.0f);
         pParticleArray->Direction.xY = Direction->xY + (-5.0f + 10.0f * (float)rand() / 2147483648.0f);
@@ -904,9 +900,7 @@ void AGO2_ProcessFlow(AGO2_Part_* p)
         if (!(param0->Flags & 1))
         {
             param0->Direction.xZ -= LocalG;
-            param0->PreviousPosition.xX = param0->Position.xX;
-            param0->PreviousPosition.xY = param0->Position.xY;
-            param0->PreviousPosition.xZ = param0->Position.xZ;
+            MTH3D_M_vCopyVectorFloats(&param0->PreviousPosition, &param0->Position);
             param0->PreviousPosition.xX -= param0->Direction.xX * TimeDiff;
             param0->PreviousPosition.xY -= param0->Direction.xY * TimeDiff;
             param0->PreviousPosition.xZ -= param0->Direction.xZ * TimeDiff;
@@ -1470,9 +1464,7 @@ unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType,
         AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->V2);
         pParticleArray->UsedV1 = pParticleArray->V1;
         pParticleArray->UsedV2 = pParticleArray->V2;
-        pParticleArray->StillPosition.xX = pParticleArray->Position.xX;
-        pParticleArray->StillPosition.xY = pParticleArray->Position.xY;
-        pParticleArray->StillPosition.xZ = pParticleArray->Position.xZ;
+        MTH3D_M_vCopyVectorFloats(&pParticleArray->StillPosition, &pParticleArray->Position);
         pParticleArray->Flags = 0;
         pParticleArray++;
     }
@@ -1595,9 +1587,7 @@ void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AG
             AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->V2);
             pParticleArray->UsedV1 = pParticleArray->V1;
             pParticleArray->UsedV2 = pParticleArray->V2;
-            pParticleArray->StillPosition.xX = pParticleArray->Position.xX;
-            pParticleArray->StillPosition.xY = pParticleArray->Position.xY;
-            pParticleArray->StillPosition.xZ = pParticleArray->Position.xZ;
+            MTH3D_M_vCopyVectorFloats(&pParticleArray->StillPosition, &pParticleArray->Position);
         }
     }
 }
@@ -1638,10 +1628,10 @@ unsigned char AGO2_CreateBees(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4
     Position->xZ += 1.0f;
     p1 = (float*)&AGO_g_BeeTargetPosition;
     p2 = (float*)Position;
-    p1[0] = p2[0];
-    p1[1] = p2[1];
-    p1[2] = p2[2];
-    p1[3] = p2[3];
+    for (i = 0; i < 4; i++)
+    {
+        p1[i] = p2[i];
+    }
 
     if (AGO2_bIsTypeAlreadyExists(ulParticleType))
         return 0;
@@ -1749,9 +1739,7 @@ void AGO2_ProcessBees(AGO2_Part_* p)
             Val = AGO2_xSqrDistanceReuse((MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position) / 150.0f;
             Val = AGO2_xMin(Val, 3.0f);
             Val += 0.1f;
-            ((int*)&v2)[0] = ((int*)&AGO_g_BeeTargetPosition)[0];
-            ((int*)&v2)[1] = ((int*)&AGO_g_BeeTargetPosition)[1];
-            ((int*)&v2)[2] = ((int*)&AGO_g_BeeTargetPosition)[2];
+            MTH3D_M_vCopyVectorIdx(&v2, &AGO_g_BeeTargetPosition);
             v2.xX += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + (float)pParticleArray->Pads[0] * Val;
             v2.xY += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + (float)pParticleArray->Pads[1] * Val;
             v2.xZ += (0.3f + Val) * AGO2_M_xRand(-2.0f, 2.0f) + pParticleArray->xTransparency * Val;
@@ -1950,14 +1938,10 @@ unsigned char AGO2_CreateFireWall(int unused, AGO2_Part_* p, float xParam1)
         pp = &g_pAGO2Parts[i];
         p1 = (float*)&p->Position;
         p2 = (float*)&pp->Position;
-        p2[0] = p1[0];
-        p2[1] = p1[1];
-        p2[2] = p1[2];
-        p2[3] = p1[3];
-        p2[4] = p1[4];
-        p2[5] = p1[5];
-        p2[6] = p1[6];
-        p2[7] = p1[7];
+        for (i = 0; i < 8; i++)
+        {
+            p2[i] = p1[i];
+        }
         p = pp;
         p->ulType = 0;
     }
@@ -2024,9 +2008,7 @@ void AGO2_DisplayFireWall(AGO2_Part_* p)
             stCross.xX = AGO2_xMulSubMulCD(Pos.xZ, ((MTH3D_tdstVector_*)&pdir)->xY, Pos.xY, ((MTH3D_tdstVector_*)&pdir)->xZ);
             stCross.xY = AGO2_xMulSubMulCD(Pos.xX, ((MTH3D_tdstVector_*)&pdir)->xZ, Pos.xZ, ((MTH3D_tdstVector_*)&pdir)->xX);
             stCross.xZ = AGO2_xMulSubMulCD(Pos.xY, ((MTH3D_tdstVector_*)&pdir)->xX, Pos.xX, ((MTH3D_tdstVector_*)&pdir)->xY);
-            ((MTH3D_tdstVector_*)&v1)->xX = Pos.xX + stCross.xX;
-            ((MTH3D_tdstVector_*)&v1)->xY = Pos.xY + stCross.xY;
-            ((MTH3D_tdstVector_*)&v1)->xZ = Pos.xZ + stCross.xZ;
+            MTH3D_M_vAddVector(((MTH3D_tdstVector_*)&v1), &Pos, &stCross);
             ((MTH3D_tdstVector_*)&v2)->xX = Pos.xX - stCross.xX;
             ((MTH3D_tdstVector_*)&v2)->xY = Pos.xY - stCross.xY;
             ((MTH3D_tdstVector_*)&v2)->xZ = Pos.xZ + stCross.xZ;
@@ -2111,9 +2093,7 @@ void AGO2_DisplayFireWall2(AGO2_Part_* p)
             stCross.xX = AGO2_xMulSubMulCD(Pos.xZ, ((MTH3D_tdstVector_*)&pdir)->xY, Pos.xY, ((MTH3D_tdstVector_*)&pdir)->xZ);
             stCross.xY = AGO2_xMulSubMulCD(Pos.xX, ((MTH3D_tdstVector_*)&pdir)->xZ, Pos.xZ, ((MTH3D_tdstVector_*)&pdir)->xX);
             stCross.xZ = AGO2_xMulSubMulCD(Pos.xY, ((MTH3D_tdstVector_*)&pdir)->xX, Pos.xX, ((MTH3D_tdstVector_*)&pdir)->xY);
-            ((MTH3D_tdstVector_*)&v1)->xX = Pos.xX + stCross.xX;
-            ((MTH3D_tdstVector_*)&v1)->xY = Pos.xY + stCross.xY;
-            ((MTH3D_tdstVector_*)&v1)->xZ = Pos.xZ + stCross.xZ;
+            MTH3D_M_vAddVector(((MTH3D_tdstVector_*)&v1), &Pos, &stCross);
             ((MTH3D_tdstVector_*)&v2)->xX = Pos.xX - stCross.xX;
             ((MTH3D_tdstVector_*)&v2)->xY = Pos.xY - stCross.xY;
             ((MTH3D_tdstVector_*)&v2)->xZ = Pos.xZ + stCross.xZ;

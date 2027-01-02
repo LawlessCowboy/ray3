@@ -1562,9 +1562,11 @@ void GLI_vCleanInterpolData(void)
 
 void GLI_vDoCompleteFade(int bFadeOut, float* pRGBColor, float fTimeInSeconds)
 {
-    GLI_g_a3_fFadeColor[0] = pRGBColor[0];
-    GLI_g_a3_fFadeColor[1] = pRGBColor[1];
-    GLI_g_a3_fFadeColor[2] = pRGBColor[2];
+    int i;
+    for (i = 0; i < 3; i++)
+    {
+        GLI_g_a3_fFadeColor[i] = pRGBColor[i];
+    }
     if (bFadeOut)
     {
         GLI_g_fCurrentColoredFadeValue = 0.0f;

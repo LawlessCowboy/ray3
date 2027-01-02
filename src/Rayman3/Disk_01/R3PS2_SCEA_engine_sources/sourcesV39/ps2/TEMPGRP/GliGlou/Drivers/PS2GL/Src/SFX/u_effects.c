@@ -2455,14 +2455,16 @@ void AE_DrawMatrixDeformation(float Z, float x1, float y1f, float sx, float sy, 
     qwordcZero.u64Data[1] = 0;
     qwordcZero.u64Data[0] = 0;
 
-    qwordcZero.ubData[0] = 0xA0;
-    qwordcZero.ubData[1] = 0xA0;
-    qwordcZero.ubData[2] = 0xA0;
+    for (i = 0; i < 3; i++)
+    {
+        qwordcZero.ubData[i] = 0xA0;
+    }
     qwordcZero.ubData[3] = (int)(128.0f * AlphaCenter);
 
-    qwordcOne.ubData[0] = 0x80;
-    qwordcOne.ubData[1] = 0x80;
-    qwordcOne.ubData[2] = 0x80;
+    for (i = 0; i < 3; i++)
+    {
+        qwordcOne.ubData[i] = 0x80;
+    }
     qwordcOne.ubData[3] = 0x00;
 
     qword1.u64Data[1] = 0;

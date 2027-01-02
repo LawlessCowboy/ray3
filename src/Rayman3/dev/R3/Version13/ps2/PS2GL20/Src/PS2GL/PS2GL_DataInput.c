@@ -1445,10 +1445,11 @@ void impPS2glColor4dv(double* v)
 
 void impPS2glColor4fv(float* v)
 {
-    g_PS2glContext.vacurColor[0][0] = v[0];
-    g_PS2glContext.vacurColor[0][1] = v[1];
-    g_PS2glContext.vacurColor[0][2] = v[2];
-    g_PS2glContext.vacurColor[0][3] = v[3];
+    int i;
+    for (i = 0; i < 4; i++)
+    {
+        g_PS2glContext.vacurColor[0][i] = v[i];
+    }
 }
 
 void impPS2glColor4iv(int* v)
@@ -1716,9 +1717,11 @@ void impPS2glNormal3dv(double* v)
 
 void impPS2glNormal3fv(float* v)
 {
-    g_PS2glContext.vcurNormal[0] = v[0];
-    g_PS2glContext.vcurNormal[1] = v[1];
-    g_PS2glContext.vcurNormal[2] = v[2];
+    int i;
+    for (i = 0; i < 3; i++)
+    {
+        g_PS2glContext.vcurNormal[i] = v[i];
+    }
     g_PS2glContext.vcurNormal[3] = 0.0f;
 }
 
@@ -2110,12 +2113,13 @@ void impPS2glMaterialfv(unsigned int face, unsigned int pname, float* params)
 
 void impPS2glMaterialiv(unsigned int face, unsigned int pname, int* params)
 {
+    int i;
     float fparams[4];
 
-    fparams[0] = (float)params[0];
-    fparams[1] = (float)params[1];
-    fparams[2] = (float)params[2];
-    fparams[3] = (float)params[3];
+    for (i = 0; i < 4; i++)
+    {
+        fparams[i] = (float)params[i];
+    }
     impPS2glMaterialfv(face, pname, fparams);
 }
 
@@ -2293,6 +2297,7 @@ void impPS2glLightfv(unsigned int light, unsigned int pname, float* params)
 
 void impPS2glLightiv(unsigned int light, unsigned int pname, int* params)
 {
+    int i;
     float fparams[4];
 
     switch (pname)
@@ -2302,10 +2307,10 @@ void impPS2glLightiv(unsigned int light, unsigned int pname, int* params)
     case 0x1202:
     case 0x1203:
     case 0x1204:
-        fparams[0] = (float)params[0];
-        fparams[1] = (float)params[1];
-        fparams[2] = (float)params[2];
-        fparams[3] = (float)params[3];
+        for (i = 0; i < 4; i++)
+        {
+            fparams[i] = (float)params[i];
+        }
         impPS2glLightfv(light, pname, fparams);
         break;
     default:

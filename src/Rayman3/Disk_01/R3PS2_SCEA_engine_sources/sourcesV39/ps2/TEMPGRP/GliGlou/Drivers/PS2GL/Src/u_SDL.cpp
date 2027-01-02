@@ -3323,6 +3323,7 @@ void GLI_vProcessBigRain(void)
 
 void GLI_vRegisterUnoptimizedMapTransparentElements(unsigned int NbVertices, unsigned int stage, float* CurrentMatrix, GLI_tdstMaterial_* pMat, float* pColors, float* pUsedUV, float* pVOrg, unsigned int bUseStrips)
 {
+    int i;
     RegisteredTransparentUnoptimizedMap_* p;
 
     if (GLI_g_NbTransparentUnoptimizedMap < 256)
@@ -3340,10 +3341,10 @@ void GLI_vRegisterUnoptimizedMapTransparentElements(unsigned int NbVertices, uns
         p->iFogIsOn = GLI_BIG_GLOBALS_xFogIsOn;
         p->fFogStart = g_fFogStart;
         p->fFogEnd = g_fFogEnd;
-        p->fvFogColor[0] = g_fFogColor[0];
-        p->fvFogColor[1] = g_fFogColor[1];
-        p->fvFogColor[2] = g_fFogColor[2];
-        p->fvFogColor[3] = g_fFogColor[3];
+        for (i = 0; i < 4; i++)
+        {
+            p->fvFogColor[i] = g_fFogColor[i];
+        }
 
         /* VU0 macro-mode matrix copy (lqc2/sqc2 are not emitted by MWCC from C);
            the target line map has one line per instruction. */
@@ -4043,9 +4044,10 @@ void GLI_vProcessSinusEffectOnObject(GEO_tdstGeometricObject_* pObj)
             pInt = (unsigned int*)0x70000000;
             DestSin = (float (*)[4])0x70000010;
 
-            Freq[0] = GLI_fF2pow24 + a3_xSinEffectBaseMesh[0];
-            Freq[1] = GLI_fF2pow24 + a3_xSinEffectBaseMesh[1];
-            Freq[2] = GLI_fF2pow24 + a3_xSinEffectBaseMesh[2];
+            for (i = 0; i < 3; i++)
+            {
+                Freq[i] = GLI_fF2pow24 + a3_xSinEffectBaseMesh[i];
+            }
             Freq[3] = 0.0f;
 
             Amp[0] = stSinEffectAmp.xX;
@@ -4113,9 +4115,10 @@ void GLI_vProcessSinusEffectOnObject(GEO_tdstGeometricObject_* pObj)
                         sqc2 vf16, 0x0(pInt)
                     }
 
-                    DestSin[0][0] = *pVT * sintable[pInt[0] & 0x1FF];
-                    DestSin[0][1] = *pVT * sintable[pInt[1] & 0x1FF];
-                    DestSin[0][2] = *pVT * sintable[pInt[2] & 0x1FF];
+                    for (i = 0; i < 3; i++)
+                    {
+                        DestSin[0][i] = *pVT * sintable[pInt[i] & 0x1FF];
+                    }
 
                     pVT++;
 
@@ -4161,9 +4164,10 @@ void GLI_vProcessSinusEffectOnObject(GEO_tdstGeometricObject_* pObj)
                         sqc2 vf16, 0x0(pInt)
                     }
 
-                    DestSin[0][0] = sintable[pInt[0] & 0x1FF];
-                    DestSin[0][1] = sintable[pInt[1] & 0x1FF];
-                    DestSin[0][2] = sintable[pInt[2] & 0x1FF];
+                    for (i = 0; i < 3; i++)
+                    {
+                        DestSin[0][i] = sintable[pInt[i] & 0x1FF];
+                    }
 
                     asm
                     {
@@ -4224,9 +4228,10 @@ void GLI_vProcessSinusEffectOnObject(GEO_tdstGeometricObject_* pObj)
                     fFreq = g_ffFrameTime * GlobalMul;
                     fFreq -= 6.2831855f * (float)(int)(fFreq * 1.5707964f);
 
-                    Freq[0] = fFreq;
-                    Freq[1] = fFreq;
-                    Freq[2] = fFreq;
+                    for (i = 0; i < 3; i++)
+                    {
+                        Freq[i] = fFreq;
+                    }
                     Freq[3] = 0.0f;
 
                     Mulx[0] = 0.0f;

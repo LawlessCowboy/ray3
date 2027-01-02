@@ -1504,10 +1504,10 @@ void J_Draw3DSpriteGenList(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pParticle
             PosY = p->Pos[1];
             PosZ = p->Pos[2];
 
-            pColor[0][0] = pColor[1][0] = pColor[2][0] = pColor[3][0] = pColor[4][0] = pColor[5][0] = p->Color[0];
-            pColor[0][1] = pColor[1][1] = pColor[2][1] = pColor[3][1] = pColor[4][1] = pColor[5][1] = p->Color[1];
-            pColor[0][2] = pColor[1][2] = pColor[2][2] = pColor[3][2] = pColor[4][2] = pColor[5][2] = p->Color[2];
-            pColor[0][3] = pColor[1][3] = pColor[2][3] = pColor[3][3] = pColor[4][3] = pColor[5][3] = p->Color[3];
+            for (j = 0; j < 4; j++)
+            {
+                pColor[0][j] = pColor[1][j] = pColor[2][j] = pColor[3][j] = pColor[4][j] = pColor[5][j] = p->Color[j];
+            }
             pColor += 6;
 
             pUV[0][0] = pUV[0][1] = pUV[1][1] = pUV[3][0] = pUV[3][1] = pUV[5][0] = 0.0f;

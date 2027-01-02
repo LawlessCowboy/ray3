@@ -1340,6 +1340,7 @@ void TXT_vReinitStates(void)
 
 void TXT_vAfficheSpecial(char* String, float* a3_Pos)
 {
+    int i;
     _JFFTXT_ DummyString;
     _JFFTXT_* p;
     GLD_tdstViewportAttributes_ stVpt;
@@ -1359,9 +1360,10 @@ void TXT_vAfficheSpecial(char* String, float* a3_Pos)
         p->pString = (int)String;
         p->ucTransparency = 255;
         p->bOther = 8;
-        p->a3_Pos[0] = a3_Pos[0];
-        p->a3_Pos[1] = a3_Pos[1];
-        p->a3_Pos[2] = a3_Pos[2];
+        for (i = 0; i < 3; i++)
+        {
+            p->a3_Pos[i] = a3_Pos[i];
+        }
         p->ulColor = TXT_g_ulDefaultColor;
 
         g_fCurrentSizeFontW = 1.0f;
@@ -1515,6 +1517,7 @@ void TXT_vRedrawStringByNumber(int Num)
 
 void TXT_vAfficheSpecialWithTransparency(char* String, float* a3_Pos, float f0_255Transparency)
 {
+    int i;
     _JFFTXT_ DummyString;
     _JFFTXT_* p;
     GLD_tdstViewportAttributes_ stVpt;
@@ -1534,9 +1537,10 @@ void TXT_vAfficheSpecialWithTransparency(char* String, float* a3_Pos, float f0_2
         p->pString = (int)String;
         p->ucTransparency = (unsigned int)f0_255Transparency;
         p->bOther = 8;
-        p->a3_Pos[0] = a3_Pos[0];
-        p->a3_Pos[1] = a3_Pos[1];
-        p->a3_Pos[2] = a3_Pos[2];
+        for (i = 0; i < 3; i++)
+        {
+            p->a3_Pos[i] = a3_Pos[i];
+        }
         p->ulColor = TXT_g_ulDefaultColor;
 
         g_fCurrentSizeFontW = 1.0f;

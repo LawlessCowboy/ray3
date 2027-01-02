@@ -1282,6 +1282,7 @@ inline float MTH3D_M_xSqr3(float xX, float xY, float xZ)
 #pragma optimization_level 4
 void GLI_vDrawDynamicShadow(void)
 {
+    int i;
     short xElementCounter;
     unsigned int FirstPointOfShadowFront;
     unsigned int FirstPointOfShadowBack;
@@ -1317,10 +1318,10 @@ void GLI_vDrawDynamicShadow(void)
     GLI_gs_stShadowLightDirectionObjMulHigh[1] = GLI_gs_stShadowLightDirectionObj[1] * GLI_g_fDynShadowLenght;
     GLI_gs_stShadowLightDirectionObjMulHigh[2] = GLI_gs_stShadowLightDirectionObj[2] * GLI_g_fDynShadowLenght;
     GLI_gs_stShadowLightDirectionObjMulHigh[3] = GLI_gs_stShadowLightDirectionObj[3] * GLI_g_fDynShadowLenght;
-    GLI_gs_stShadowLightDirectionObjMulLow[0] = 0.0f;
-    GLI_gs_stShadowLightDirectionObjMulLow[1] = 0.0f;
-    GLI_gs_stShadowLightDirectionObjMulLow[2] = 0.0f;
-    GLI_gs_stShadowLightDirectionObjMulLow[3] = 0.0f;
+    for (i = 0; i < 4; i++)
+    {
+        GLI_gs_stShadowLightDirectionObjMulLow[i] = 0.0f;
+    }
     MTH3D_M_vMulScalarVector(&GLI_gs_stShadowLightDirectionObjF, GLI_g_fDynShadowLenght, &GLI_gs_stShadowLightDirectionObjN);
     MTH3D_M_vMulScalarVector(&GLI_gs_stShadowLightDirectionObjN, 0.5f, &GLI_gs_stShadowLightDirectionObjN);
     MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0((void*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint,

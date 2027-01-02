@@ -863,9 +863,7 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
         MTH3D_M_vNullVector(&stPickedPoint);
 
         hGlobalMatrixOfCharacter = _hHandleOfCharacter->hGlobalMatrix;
-        ((unsigned int*)&stStartPicking)[0] = ((unsigned int*)&hGlobalMatrixOfCharacter->stTransformMatrix.stCol_3)[0];
-        ((unsigned int*)&stStartPicking)[1] = ((unsigned int*)&hGlobalMatrixOfCharacter->stTransformMatrix.stCol_3)[1];
-        ((unsigned int*)&stStartPicking)[2] = ((unsigned int*)&hGlobalMatrixOfCharacter->stTransformMatrix.stCol_3)[2];
+        MTH3D_M_vCopyVectorIdx(&stStartPicking, &hGlobalMatrixOfCharacter->stTransformMatrix.stCol_3);
 
         hHandleOfGeometricShadowObject = (GEO_tdstGeometricObject_*)g_p_hHandleOfGeometricShadowObject[g_xIndexOfShadow];
         p_hHandleOfShadowedSuperObject[g_xIndexOfShadow] = (int)_hHandleOfCharacter;

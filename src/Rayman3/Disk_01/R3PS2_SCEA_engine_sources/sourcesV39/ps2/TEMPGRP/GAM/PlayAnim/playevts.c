@@ -9,6 +9,7 @@
 #include "r3/HIE.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 /* Recovered PS2 MTH scalar helpers used by the original vector macros. */
 #define MTH_SQR3_TO(_result, _x, _y, _z) \
@@ -1294,15 +1295,11 @@ unsigned char PLA_bCheckDistForMorph(HIE_tdstSuperObject_* p_stActorSO)
         hCam = CAM_fn_hGetActiveCamera(i);
         {
             int *pPos = (int *)&p_stActorSO->hGlobalMatrix->stTransformMatrix.stCol_3;
-            stDiff.i[0] = pPos[0];
-            stDiff.i[1] = pPos[1];
-            stDiff.i[2] = pPos[2];
+            MTH3D_M_vCopyVectorIdx(stDiff.i, pPos);
         }
         {
             int *pPos = (int *)&hCam->hGlobalMatrix->stTransformMatrix.stCol_3;
-            stCamPos.i[0] = pPos[0];
-            stCamPos.i[1] = pPos[1];
-            stCamPos.i[2] = pPos[2];
+            MTH3D_M_vCopyVectorIdx(stCamPos.i, pPos);
         }
         pY = &stDiff.v.xY;
         pZ = &stDiff.v.xZ;

@@ -474,7 +474,7 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName)
                         }
                     }
                     *(MAT_tdstTransformation_*)SAI_fn_p_vGetTableValuePointerOf(&hMaincharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix, 0x32) = *hNewPosition;
-                    fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stCharacter, 3);
+                    fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stCharacter, OTI_LoadSavedGame);
                     HIE_fn_vComputeNewRelativeMatrix(hMaincharacter);
                     MEC_fn_vImposeActorMatrix(hMaincharacter);
                     for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
@@ -560,7 +560,7 @@ void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName)
                             }
                         }
                         *(MAT_tdstTransformation_*)SAI_fn_p_vGetTableValuePointerOf(&hMaincharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix, 0x32) = *hNewPosition;
-                        fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stCharacter, 3);
+                        fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stCharacter, OTI_LoadSavedGame);
                         HIE_fn_vComputeNewRelativeMatrix(hMaincharacter);
                         MEC_fn_vImposeActorMatrix(hMaincharacter);
                         for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)

@@ -387,7 +387,7 @@ void CAM_fn_vInitCompleteCineinfo(tdstCineinfo_* _hCineinfo)
     _hCineinfo->xApexRatio = 0.0f;
     _hCineinfo->xLastDeltaCut = 0.0f;
 
-    _hCineinfo->eState = 0;
+    _hCineinfo->eState = CAM_e_State_GoToOptimal;
 
     _hCineinfo->xCounter1 = 0.0f;
     _hCineinfo->xCounter2 = 0.0f;

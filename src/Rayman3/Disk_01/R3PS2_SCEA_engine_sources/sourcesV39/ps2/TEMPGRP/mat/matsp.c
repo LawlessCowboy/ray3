@@ -169,9 +169,11 @@ inline float MTH_xAbs(float _x) { float _r; asm { abs.s _r, _x } return _r; }
 
 inline void MTH4D_fn_vCopy3DTo4DVector(MTH4D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
 {
-    ((MTH_tduVectorWords*)VectDest)->auWords[0] = ((MTH_tduVectorWords*)VectA)->auWords[0];
-    ((MTH_tduVectorWords*)VectDest)->auWords[1] = ((MTH_tduVectorWords*)VectA)->auWords[1];
-    ((MTH_tduVectorWords*)VectDest)->auWords[2] = ((MTH_tduVectorWords*)VectA)->auWords[2];
+    int i;
+    for (i = 0; i < 3; i++)
+    {
+        ((MTH_tduVectorWords*)VectDest)->auWords[i] = ((MTH_tduVectorWords*)VectA)->auWords[i];
+    }
     VectDest->xW = 1.0f;
 }
 
@@ -259,6 +261,7 @@ inline void MAT_vSetS(MTH4D_tdstVector_* d, float x, float y, float z)
 
 void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stSource)
 {
+    int i;
     switch (_hTransform->eType)
     {
     case MAT_eTransform_Identity:
@@ -285,9 +288,10 @@ void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_
             MTH_tduVectorWords uT;
             float* p_xY = &uT.stVector.xY;
             float* p_xZ = &uT.stVector.xZ;
-            uT.auWords[0] = ((MTH_tduVectorWords*)_p_stSource)->auWords[0];
-            uT.auWords[1] = ((MTH_tduVectorWords*)_p_stSource)->auWords[1];
-            uT.auWords[2] = ((MTH_tduVectorWords*)_p_stSource)->auWords[2];
+            for (i = 0; i < 3; i++)
+            {
+                uT.auWords[i] = ((MTH_tduVectorWords*)_p_stSource)->auWords[i];
+            }
             _p_stDest->xX = _hTransform->stTransformMatrix.stCol_0.xX * uT.stVector.xX
                 + _hTransform->stTransformMatrix.stCol_1.xX * *p_xY + _hTransform->stTransformMatrix.stCol_2.xX * *p_xZ;
             _p_stDest->xY = _hTransform->stTransformMatrix.stCol_0.xY * uT.stVector.xX
@@ -313,6 +317,7 @@ void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_
 
 void MAT_fn_vRotateVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stSource)
 {
+    int i;
     MAT_tdstTransformation_ stTemp;
     MTH4D_tdstMatrix_ TmpMat;
 
@@ -334,9 +339,10 @@ void MAT_fn_vRotateVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_*
             MTH_tduVector4Words uS;
             float* p_xY = &uS.st.xY;
             float* p_xZ = &uS.st.xZ;
-            uS.auWords[0] = ((MTH_tduVectorWords*)_p_stSource)->auWords[0];
-            uS.auWords[1] = ((MTH_tduVectorWords*)_p_stSource)->auWords[1];
-            uS.auWords[2] = ((MTH_tduVectorWords*)_p_stSource)->auWords[2];
+            for (i = 0; i < 3; i++)
+            {
+                uS.auWords[i] = ((MTH_tduVectorWords*)_p_stSource)->auWords[i];
+            }
             _p_stDest->xX = _hTransform->stTransformMatrix.stCol_0.xX * uS.st.xX
                 + _hTransform->stTransformMatrix.stCol_1.xX * *p_xY + _hTransform->stTransformMatrix.stCol_2.xX * *p_xZ;
             _p_stDest->xY = _hTransform->stTransformMatrix.stCol_0.xY * uS.st.xX
@@ -366,9 +372,10 @@ void MAT_fn_vRotateVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_*
             MTH_tduVector4Words uS;
             float* p_xY = &uS.st.xY;
             float* p_xZ = &uS.st.xZ;
-            uS.auWords[0] = ((MTH_tduVectorWords*)_p_stSource)->auWords[0];
-            uS.auWords[1] = ((MTH_tduVectorWords*)_p_stSource)->auWords[1];
-            uS.auWords[2] = ((MTH_tduVectorWords*)_p_stSource)->auWords[2];
+            for (i = 0; i < 3; i++)
+            {
+                uS.auWords[i] = ((MTH_tduVectorWords*)_p_stSource)->auWords[i];
+            }
             _p_stDest->xX = stTemp.stTransformMatrix.stCol_0.xX * uS.st.xX + stTemp.stTransformMatrix.stCol_1.xX * *p_xY
                 + stTemp.stTransformMatrix.stCol_2.xX * *p_xZ;
             _p_stDest->xY = stTemp.stTransformMatrix.stCol_0.xY * uS.st.xX + stTemp.stTransformMatrix.stCol_1.xY * *p_xY
@@ -395,9 +402,10 @@ void MAT_fn_vRotateVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_*
             MTH_tduVector4Words uS;
             float* p_xY = &uS.st.xY;
             float* p_xZ = &uS.st.xZ;
-            uS.auWords[0] = ((MTH_tduVectorWords*)_p_stSource)->auWords[0];
-            uS.auWords[1] = ((MTH_tduVectorWords*)_p_stSource)->auWords[1];
-            uS.auWords[2] = ((MTH_tduVectorWords*)_p_stSource)->auWords[2];
+            for (i = 0; i < 3; i++)
+            {
+                uS.auWords[i] = ((MTH_tduVectorWords*)_p_stSource)->auWords[i];
+            }
             _p_stDest->xX = TmpMat.stCol_0.xX * uS.st.xX + TmpMat.stCol_1.xX * *p_xY + TmpMat.stCol_2.xX * *p_xZ;
             _p_stDest->xY = TmpMat.stCol_0.xY * uS.st.xX + TmpMat.stCol_1.xY * *p_xY + TmpMat.stCol_2.xY * *p_xZ;
             _p_stDest->xZ = TmpMat.stCol_0.xZ * uS.st.xX + TmpMat.stCol_1.xZ * *p_xY + TmpMat.stCol_2.xZ * *p_xZ;
@@ -1601,13 +1609,15 @@ unsigned char MAT_fn_bAreEquivalentWithEps(MAT_tdstTransformation_* _hTransform1
 
 void MAT_fn_vInitTransformationWithNonDiagonalScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale, float* _a_xQuaternion)
 {
+    int i;
     MTH4D_tdstMatrix_ stTempMat;
     MTH4D_tdstMatrix_* p_stResult;
     union { MTH4D_tdstVector_ v; unsigned int auWords[4]; } st4DScaleVec;
 
-    st4DScaleVec.auWords[0] = ((MTH_tduVectorWords*)_p_stScale)->auWords[0];
-    st4DScaleVec.auWords[1] = ((MTH_tduVectorWords*)_p_stScale)->auWords[1];
-    st4DScaleVec.auWords[2] = ((MTH_tduVectorWords*)_p_stScale)->auWords[2];
+    for (i = 0; i < 3; i++)
+    {
+        st4DScaleVec.auWords[i] = ((MTH_tduVectorWords*)_p_stScale)->auWords[i];
+    }
     st4DScaleVec.v.xW = 1.0f;
 
     p_stResult = &_hTransform->stTransformMatrix;

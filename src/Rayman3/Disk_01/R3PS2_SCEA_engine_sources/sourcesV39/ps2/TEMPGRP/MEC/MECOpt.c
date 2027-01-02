@@ -203,9 +203,7 @@ inline unsigned char MEC_fn_bObstacleNotDeleted(DNM_stMecObstacle* p_stObstacle)
 
 static inline void MEC_vCopyVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
 {
-    ((int*)(_d))[0] = ((int*)(_s))[0];
-    ((int*)(_d))[1] = ((int*)(_s))[1];
-    ((int*)(_d))[2] = ((int*)(_s))[2];
+    MTH3D_M_vCopyVectorIdx(_d, _s);
 }
 
 static inline void MEC_vSubVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, MTH3D_tdstVector_* _b)

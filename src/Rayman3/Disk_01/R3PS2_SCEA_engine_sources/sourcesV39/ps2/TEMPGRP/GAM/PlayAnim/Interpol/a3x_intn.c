@@ -189,9 +189,7 @@ inline void MAT_fn_vSetTranslationVector(MAT_tdstTransformation_* _hMatrix, MTH3
 {
     if (_hMatrix->eType == MAT_eTransform_Identity)
         _hMatrix->eType = MAT_eTransform_Translation;
-    ((int*)&_hMatrix->stTransformMatrix.stCol_3)[0] = ((int*)_p_stTrans)[0];
-    ((int*)&_hMatrix->stTransformMatrix.stCol_3)[1] = ((int*)_p_stTrans)[1];
-    ((int*)&_hMatrix->stTransformMatrix.stCol_3)[2] = ((int*)_p_stTrans)[2];
+    MTH3D_M_vCopyVectorIdx(&_hMatrix->stTransformMatrix.stCol_3, _p_stTrans);
     _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 inline void MAT_fn_vSetTranslationSub(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)

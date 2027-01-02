@@ -10,6 +10,7 @@
 #include "r3/HIE.h"
 #include "r3/MOR.h"
 #include "r3/WP.h"
+#include "r3/MTH3DVec.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
@@ -1210,15 +1211,16 @@ void GAM_MultiVP_fn_vAutoAssociateMainPlayersForViewPorts(void)
 
 void GAM_MultiVP_fn_vInitMultiPlayerMode(void)
 {
+    int i;
     unsigned char uc_ViewPortIndex;
     tdstNodeMainCharacter_* hMCN;
     HIE_tdstSuperObject_* hCharacter;
     HIE_tdstSuperObject_* hCamera;
 
-    g_stEngineStructure.a_hSO_CurrentMainPlayers[0] = 0;
-    g_stEngineStructure.a_hSO_CurrentMainPlayers[1] = 0;
-    g_stEngineStructure.a_hSO_CurrentMainPlayers[2] = 0;
-    g_stEngineStructure.a_hSO_CurrentMainPlayers[3] = 0;
+    for (i = 0; i < 4; i++)
+    {
+        g_stEngineStructure.a_hSO_CurrentMainPlayers[i] = 0;
+    }
     if (g_stEngineStructure.h_DbgCamCharacter == NULL)
     {
         unsigned char ucNumberOfColumns = g_stEngineStructure.ucNumberOfColumnsInMultiMode;
@@ -1466,9 +1468,7 @@ void fn_vInitCameraMatrix(GLI_tdstCamera_* _p_tdstCamera)
     {
         stCameraMatrix.eType = MAT_eTransform_Translation;
     }
-    ((int*)&stCameraMatrix.stTransformMatrix.stCol_3)[0] = stTranslationVector.i[0];
-    ((int*)&stCameraMatrix.stTransformMatrix.stCol_3)[1] = stTranslationVector.i[1];
-    ((int*)&stCameraMatrix.stTransformMatrix.stCol_3)[2] = stTranslationVector.i[2];
+    MTH3D_M_vCopyVectorIdx(&stCameraMatrix.stTransformMatrix.stCol_3, stTranslationVector.i);
     stCameraMatrix.stTransformMatrix.stCol_3.xW = 1.0f;
     MAT_fn_vSetXRotation(&stCameraMatrix, 1.5707964f);
     MAT_fn_vSetIdentity(&stTransformMatrix);

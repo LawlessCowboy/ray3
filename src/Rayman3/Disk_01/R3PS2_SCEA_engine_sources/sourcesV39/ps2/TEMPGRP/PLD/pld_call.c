@@ -767,7 +767,7 @@ void PLD_fn_vLoadFix(void)
     GLI_PrintDebugString("Loading FIX");
     GLI_vSetProgressCallBack(24000000);
 
-    szFilename = PLD_szLocationFromAreaId(0, 0);
+    szFilename = PLD_szLocationFromAreaId(E_FixArea, 0);
     strcpy(szLastFixLoaded, szFilename);
     pcStartCMBAddress = pcCMBAddress = MNC_fn_pcLoadArea(szFilename, 0);
     printf("fix@%08x\n", pcStartCMBAddress);
@@ -1223,7 +1223,7 @@ void PLD_fn_vLoadLevel(char* _szLevelName)
         g_bLevelHasTransitionMemory = 0;
     }
 
-    printf("%s\n", PLD_szLocationFromAreaId(1, _szLevelName));
+    printf("%s\n", PLD_szLocationFromAreaId(E_LvlArea, _szLevelName));
     pcStartCMBAddress = pcCMBAddress = PLD_fn_pcLoadAreaInl((_tdeAreaName)1, _szLevelName);
     printf("level@%08x\n", pcStartCMBAddress);
 
@@ -1606,7 +1606,7 @@ void PLD_fn_vUnLoadTransition(void)
     if (fn_bDoTransition())
         TransitionNumber = (TransitionNumber == 1) ? 2 : 1;
 
-    eAreaToFree = 2;
+    eAreaToFree = E_TransitionAreaOdd;
     if (TransitionNumber == 2)
     {
         fn_vDeallocator = fn_vTransitionDeallocatorOdd;
@@ -1614,7 +1614,7 @@ void PLD_fn_vUnLoadTransition(void)
     }
     else
     {
-        eAreaToFree = 3;
+        eAreaToFree = E_TransitionAreaEven;
         fn_vDeallocator = fn_vTransitionDeallocatorEven;
         fn_vAllocatorReset = fn_vResetTransitionAllocatorEven;
     }

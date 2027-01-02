@@ -1616,6 +1616,7 @@ int CSpriteController::WorldPlanarSprite(MTH3D_tdstVector_* pPosition, GLI_tdstM
 
 void CSpriteController::WorldQuad(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4, GLI_tdstMaterial_* pMaterial)
 {
+    int i;
     union { int i; float f; } uW;
     uW.i = 0x8000;
     if (!StartSpriteList(pMaterial, 3, 4)) return;
@@ -1630,21 +1631,25 @@ void CSpriteController::WorldQuad(GLD_tdstViewportAttributes_* p_stViewport, flo
     pBuf[3] = 0x10001000;
     m_CurrentVT += 16;
     float (*pV)[4] = m_CurrentVP;
-    pV[0][0] = x1[0];
-    pV[0][1] = x1[1];
-    pV[0][2] = x1[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[0][i] = x1[i];
+    }
     pV[0][3] = uW.f;
-    pV[1][0] = x2[0];
-    pV[1][1] = x2[1];
-    pV[1][2] = x2[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[1][i] = x2[i];
+    }
     pV[1][3] = uW.f;
-    pV[2][0] = x4[0];
-    pV[2][1] = x4[1];
-    pV[2][2] = x4[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[2][i] = x4[i];
+    }
     pV[2][3] = 1.0f;
-    pV[3][0] = x3[0];
-    pV[3][1] = x3[1];
-    pV[3][2] = x3[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[3][i] = x3[i];
+    }
     pV[3][3] = 1.0f;
     m_CurrentVP += 4;
     m_NbVertices += 4;
@@ -1652,6 +1657,7 @@ void CSpriteController::WorldQuad(GLD_tdstViewportAttributes_* p_stViewport, flo
 
 void CSpriteController::WorldQuadWithUV(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4, float u1, float v1, float u2, float v2, GLI_tdstMaterial_* pMaterial)
 {
+    int i;
     union { int i; float f; } uW;
     uW.i = 0x8000;
     if (!StartSpriteList(pMaterial, 3, 4)) return;
@@ -1670,21 +1676,25 @@ void CSpriteController::WorldQuadWithUV(GLD_tdstViewportAttributes_* p_stViewpor
     pBuf[3] = nV2 | nU2;
     m_CurrentVT += 16;
     float (*pV)[4] = m_CurrentVP;
-    pV[0][0] = x1[0];
-    pV[0][1] = x1[1];
-    pV[0][2] = x1[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[0][i] = x1[i];
+    }
     pV[0][3] = uW.f;
-    pV[1][0] = x2[0];
-    pV[1][1] = x2[1];
-    pV[1][2] = x2[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[1][i] = x2[i];
+    }
     pV[1][3] = uW.f;
-    pV[2][0] = x4[0];
-    pV[2][1] = x4[1];
-    pV[2][2] = x4[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[2][i] = x4[i];
+    }
     pV[2][3] = 1.0f;
-    pV[3][0] = x3[0];
-    pV[3][1] = x3[1];
-    pV[3][2] = x3[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[3][i] = x3[i];
+    }
     pV[3][3] = 1.0f;
     m_CurrentVP += 4;
     m_NbVertices += 4;
@@ -1785,6 +1795,7 @@ void CSpriteController::WorldQuadWithUVAndFade(GLD_tdstViewportAttributes_* p_st
 
 void CSpriteController::DrawWorldQuadWithUVsAndAlpha(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4, float u1, float v1, float u2, float v2, float fAlpha1, float fAlpha2, float fAlpha3, float fAlpha4, GLI_tdstMaterial_* pMaterial)
 {
+    int i;
     float fADC;
     int VMax;
     int VMin;
@@ -1816,21 +1827,25 @@ void CSpriteController::DrawWorldQuadWithUVsAndAlpha(GLD_tdstViewportAttributes_
     m_CurrentVT += 16;
 
     pV = m_CurrentVP;
-    pV[0][0] = x1[0];
-    pV[0][1] = x1[1];
-    pV[0][2] = x1[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[0][i] = x1[i];
+    }
     pV[0][3] = fADC;
-    pV[1][0] = x2[0];
-    pV[1][1] = x2[1];
-    pV[1][2] = x2[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[1][i] = x2[i];
+    }
     pV[1][3] = fADC;
-    pV[2][0] = x4[0];
-    pV[2][1] = x4[1];
-    pV[2][2] = x4[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[2][i] = x4[i];
+    }
     pV[2][3] = 1.0f;
-    pV[3][0] = x3[0];
-    pV[3][1] = x3[1];
-    pV[3][2] = x3[2];
+    for (i = 0; i < 3; i++)
+    {
+        pV[3][i] = x3[i];
+    }
     pV[3][3] = 1.0f;
     m_CurrentVP += 4;
 

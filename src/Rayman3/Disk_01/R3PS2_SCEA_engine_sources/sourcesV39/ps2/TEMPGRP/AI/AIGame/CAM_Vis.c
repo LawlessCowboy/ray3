@@ -845,9 +845,7 @@ void CAM_fn_vForceFailureVisibility(CAM_tdstUpdateCamera_* _p_stStruct)
     if (CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector.v, cMode))
     {
         _p_stStruct->hCineinfo->eState = CAM_e_State_FailureVisibility;
-        ((unsigned int*)&_p_stStruct->hCineinfo->stLastFailedWanted)[0] = stComputeVector.a[0];
-        ((unsigned int*)&_p_stStruct->hCineinfo->stLastFailedWanted)[1] = stComputeVector.a[1];
-        ((unsigned int*)&_p_stStruct->hCineinfo->stLastFailedWanted)[2] = stComputeVector.a[2];
+        MTH3D_M_vCopyVectorIdx(&_p_stStruct->hCineinfo->stLastFailedWanted, stComputeVector.a);
     }
 }
 #pragma auto_inline reset
@@ -1006,9 +1004,7 @@ void CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera_* _p_stStruct)
         else
         {
             MTH3D_M_vNullVector(&stVectorNull);
-            ((int*)&stComputeVector)[0] = ((int*)&_p_stStruct->p_stReport->m_stAbsolutePrevSpeed.m_stLinear)[0];
-            ((int*)&stComputeVector)[1] = ((int*)&_p_stStruct->p_stReport->m_stAbsolutePrevSpeed.m_stLinear)[1];
-            ((int*)&stComputeVector)[2] = ((int*)&_p_stStruct->p_stReport->m_stAbsolutePrevSpeed.m_stLinear)[2];
+            MTH3D_M_vCopyVectorIdx(&stComputeVector, &_p_stStruct->p_stReport->m_stAbsolutePrevSpeed.m_stLinear);
             MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stTargetedPersoRealPos, &_p_stStruct->stCurrentCameraPos);
             if (!CAM_fn_bEqualVectorWithEpsilon(&stComputeVector, &stVectorNull, 0.0001f)
                 && !CAM_fn_bEqualVectorWithEpsilon(&stTempVector, &stVectorNull, 0.0001f))
@@ -1196,7 +1192,7 @@ void CAM_fn_vMakeAsNewIdealPosition(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_td
     _p_stStruct->hCineinfo->cLastCutAngleSens = 0;
     CAM_fn_vSetCineinfoVisibilityFromCurrent(_p_stStruct->hCineinfo);
     CAM_fn_vComputeCineinfoCurrentForAPosition(_p_stStruct, _p_stPosition);
-    _p_stStruct->hCineinfo->eState = 1;
+    _p_stStruct->hCineinfo->eState = CAM_e_State_GoToComputedOptimal;
     _p_stStruct->hCineinfo->ucPerIAFlags |= 4;
     _p_stStruct->hCineinfoWork->xAngleAlpha = _p_stStruct->hCineinfoCurrent->xAngleAlpha;
     _p_stStruct->hCineinfoWork->xAngleTheta = _p_stStruct->hCineinfoCurrent->xAngleTheta;
@@ -1212,7 +1208,7 @@ char CAM_fn_cCanResetConstraintMoveVisFailure(CAM_tdstUpdateCamera_* _p_stStruct
     MTH3D_tdstVector_ stTempVector, stTempVector1;
     float xNorm, xNorm1;
 
-    if (_p_stStruct->hCineinfo->eState == 0)
+    if (_p_stStruct->hCineinfo->eState == CAM_e_State_GoToOptimal)
         return 1;
 
     if (_p_stStruct->hCineinfo->xCounter4 >= 1000.0f * (float)CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove * g_stEngineStructure.stEngineTimer.xFrameLength)
@@ -1248,7 +1244,7 @@ void CAM_fn_vCheckForABetterPos(CAM_tdstUpdateCamera_* _p_stStruct)
         else if (cRes == 1)
         {
             /* The retail source keeps this whole block on one source line. */
-            _p_stStruct->hCineinfo->eState = 0;
+            _p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
             CAM_fn_vSetCineinfoCurrentFromVisibility(_p_stStruct->hCineinfo);
             CAM_fn_vSetCineinfoWorkFromVisibility(_p_stStruct->hCineinfo);
             _p_stStruct->hCineinfo->ucPerIAFlags |= 4;

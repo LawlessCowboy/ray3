@@ -217,9 +217,7 @@ typedef union { MTH3D_tdstVector_ v; int i[3]; } tduCamWordVector;
 
 inline void CAM_vWordCopy3(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
 {
-    ((int*)_d)[0] = ((int*)_s)[0];
-    ((int*)_d)[1] = ((int*)_s)[1];
-    ((int*)_d)[2] = ((int*)_s)[2];
+    MTH3D_M_vCopyVectorIdx(_d, _s);
 }
 
 inline float CAM_xCrossComponent(float _xA, float _xB, float _xC, float _xD)
@@ -408,9 +406,7 @@ void CAM_fn_vComputeTargetedPersoPos(CAM_tdstUpdateCamera_* _p_stStruct, HIE_tds
         CAM_fn_vAveragePosition(_p_stStruct->hCineinfo, CAM_g_stCameraConstants.xAverageForComputePos, _p_stTargetedPersoPos);
     }
 
-    stTempVector.i[0] = ((int*)&_p_stStruct->hCineinfoWork->stShiftPos)[0];
-    stTempVector.i[1] = ((int*)&_p_stStruct->hCineinfoWork->stShiftPos)[1];
-    stTempVector.i[2] = ((int*)&_p_stStruct->hCineinfoWork->stShiftPos)[2];
+    MTH3D_M_vCopyVectorIdx(stTempVector.i, &_p_stStruct->hCineinfoWork->stShiftPos);
     MAT_fn_vRotateVector(&stTempVector.v, _hPerso->hGlobalMatrix, &stTempVector.v);
     MTH3D_M_vAddVector(_p_stTargetedPersoPos, _p_stTargetedPersoPos, &stTempVector.v);
     MTH3D_M_vAddVector(_p_stTargetedPersoRealPos, _p_stTargetedPersoRealPos, &stTempVector.v);
@@ -480,9 +476,7 @@ void CAM_fn_vComputeTarget(CAM_tdstUpdateCamera_* _p_stStruct)
             : NULL;
     }
 
-    stTempLook.i[0] = ((int*)&_p_stStruct->hCineinfoWork->stShiftTarget)[0];
-    stTempLook.i[1] = ((int*)&_p_stStruct->hCineinfoWork->stShiftTarget)[1];
-    stTempLook.i[2] = ((int*)&_p_stStruct->hCineinfoWork->stShiftTarget)[2];
+    MTH3D_M_vCopyVectorIdx(stTempLook.i, &_p_stStruct->hCineinfoWork->stShiftTarget);
     MAT_fn_vRotateVector(&stTempLook.v, h_Perso->hGlobalMatrix, &stTempLook.v);
     MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook.v);
     MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook.v);
@@ -578,7 +572,7 @@ void CAM_fn_vComputeCameraAxisAngles(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_t
         _p_stStruct->cHasCutAlpha = 1;
 
     CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xVerAngle, &xTemp, &xTemp,
-        (_p_stStruct->hCineinfo->eState == 1) ? _p_stStruct->hCineinfoCurrent->xAngleTheta : _p_stStruct->hCineinfoWork->xAngleTheta,
+        (_p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal) ? _p_stStruct->hCineinfoCurrent->xAngleTheta : _p_stStruct->hCineinfoWork->xAngleTheta,
         xShiftTheta);
 }
 
@@ -588,9 +582,7 @@ void CAM_fn_vRotateCameraAxis(MTH3D_tdstVector_* _p_stCameraAxis, float _xHorAng
     MTH_stRotation stRotation;
 
     stRotation.m_xAngle = _xHorAngle;
-    ((int*)&stRotation.m_stAxis)[0] = ((int*)_p_stRefAxisZ)[0];
-    ((int*)&stRotation.m_stAxis)[1] = ((int*)_p_stRefAxisZ)[1];
-    ((int*)&stRotation.m_stAxis)[2] = ((int*)_p_stRefAxisZ)[2];
+    MTH3D_M_vCopyVectorIdx(&stRotation.m_stAxis, _p_stRefAxisZ);
     MTH_p_stRotationMulVector(&stRotation, _p_stCameraAxis, _p_stCameraAxis);
 
     stRotation.m_stAxis.xX = CAM_xCrossComponent(_p_stCameraAxis->xY, _p_stRefAxisZ->xZ, _p_stCameraAxis->xZ, _p_stRefAxisZ->xY);
@@ -961,16 +953,12 @@ void CAM_fn_vConstraintMoveAfterVisFailure(CAM_tdstUpdateCamera_* _p_stStruct)
         }
         else
         {
-            stTempVector1.i[0] = ((int*)&_p_stStruct->hCineinfo->stLastFailedWanted)[0];
-            stTempVector1.i[1] = ((int*)&_p_stStruct->hCineinfo->stLastFailedWanted)[1];
-            stTempVector1.i[2] = ((int*)&_p_stStruct->hCineinfo->stLastFailedWanted)[2];
+            MTH3D_M_vCopyVectorIdx(stTempVector1.i, &_p_stStruct->hCineinfo->stLastFailedWanted);
         }
     }
     else
     {
-        stTempVector1.i[0] = ((int*)&_p_stStruct->hCineinfo->stLastFailedWanted)[0];
-        stTempVector1.i[1] = ((int*)&_p_stStruct->hCineinfo->stLastFailedWanted)[1];
-        stTempVector1.i[2] = ((int*)&_p_stStruct->hCineinfo->stLastFailedWanted)[2];
+        MTH3D_M_vCopyVectorIdx(stTempVector1.i, &_p_stStruct->hCineinfo->stLastFailedWanted);
     }
 
     MTH3D_M_vSubVector(&_p_stStruct->stCptPos.stMovePos, &stTempVector1.v, &_p_stStruct->stCurrentCameraPos);
@@ -1033,7 +1021,7 @@ char CAM_fn_cConstraintMoveCutTestAngle(CAM_tdstUpdateCamera_* _p_stStruct, floa
     }
 
     cMode = 0;
-    if ((_p_stStruct->hCineinfo->ucPerIAFlags & 4) && _p_stStruct->hCineinfo->eState == 1)
+    if ((_p_stStruct->hCineinfo->ucPerIAFlags & 4) && _p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal)
     {
         cMode = 3;
         if (_p_stStruct->hCineinfoWork->uwIAFlags & 8)
@@ -1148,9 +1136,7 @@ void CAM_fn_vUpdateGeneralCamera(CAM_tdstUpdateCamera_* _p_stStruct)
 restart:
     cCanTestStatic = 1;
     CAM_fn_hGetFather(_p_stStruct->hCineinfoWork->hSuperObjectTargeted);
-    stMoveVector.i[0] = ((int*)&(*(DNM_stReport* volatile*)&_p_stStruct->p_stReport)->m_stAbsolutePrevSpeed.m_stLinear)[0];
-    stMoveVector.i[1] = ((int*)&(*(DNM_stReport* volatile*)&_p_stStruct->p_stReport)->m_stAbsolutePrevSpeed.m_stLinear)[1];
-    stMoveVector.i[2] = ((int*)&(*(DNM_stReport* volatile*)&_p_stStruct->p_stReport)->m_stAbsolutePrevSpeed.m_stLinear)[2];
+    MTH3D_M_vCopyVectorIdx(stMoveVector.i, &(*(DNM_stReport* volatile*)&_p_stStruct->p_stReport)->m_stAbsolutePrevSpeed.m_stLinear);
     xNorm = CAM_xNorm3(stMoveVector.v.xX, stMoveVector.v.xY, stMoveVector.v.xZ);
     if (xNorm < CAM_g_stCameraConstants.xMinLinearSpeedCamera)
     {
@@ -1177,14 +1163,14 @@ restart:
         _p_stStruct->hCineinfoWork->uwIAFlags = 0xA;
         _p_stStruct->hCineinfo->ucPerIAFlags = 0;
         _p_stStruct->hCineinfo->ucVolIAFlags = 0;
-        _p_stStruct->hCineinfo->eState = 4;
+        _p_stStruct->hCineinfo->eState = CAM_e_TempState_GhostMode;
     }
 
     if (_p_stStruct->hCineinfoWork->hSuperObjectTargeted != NULL && _p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted != NULL)
     {
         _p_stStruct->hCineinfo->ucPerIAFlags &= ~8;
         _p_stStruct->hCineinfoWork->uwIAFlags |= 8;
-        _p_stStruct->hCineinfo->eState = 5;
+        _p_stStruct->hCineinfo->eState = CAM_e_TempState_ApexMode;
     }
 
     cRefAxisIsAlreadyComputed = (_p_stStruct->hCineinfoWork->uwIAFlags & 0x4000) ? 1 : 0;
@@ -1256,7 +1242,7 @@ restart:
         }
     }
 
-    if ((CAM_g_stCameraConstants.wFlags & 0x10) && _p_stStruct->hCineinfo->eState == 1 && _p_stStruct->cTgtPersoIsMovingRelative &&
+    if ((CAM_g_stCameraConstants.wFlags & 0x10) && _p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal && _p_stStruct->cTgtPersoIsMovingRelative &&
         CAM_fn_bEqualVectorWithEpsilon(&_p_stStruct->stCurrentCameraPos, &_p_stStruct->stWantedCameraPos,
             CAM_g_stCameraConstants.xEpsilonForEqualVectors))
     {
@@ -1264,7 +1250,7 @@ restart:
             CAM_fn_vSetCineinfoCurrentFromVisibility(_p_stStruct->hCineinfo);
         _p_stStruct->hCineinfo->ucPerIAFlags &= ~8;
         _p_stStruct->hCineinfo->ucVolIAFlags &= ~1;
-        _p_stStruct->hCineinfo->eState = 0;
+        _p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
         goto restart;
     }
 
@@ -1291,17 +1277,17 @@ restart:
         CAM_fn_vComputeFailureVisibility(_p_stStruct);
         break;
     case 5:
-        _p_stStruct->hCineinfo->eState = 0;
+        _p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
         break;
     case 4:
-        _p_stStruct->hCineinfo->eState = 0;
+        _p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
         break;
     }
 
     CAM_fn_vComputeSpeed(_p_stStruct);
 
     if ((_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000)
-        || (_p_stStruct->hCineinfo->ucVolIAFlags & 2) || _p_stStruct->hCineinfo->eState == 0)
+        || (_p_stStruct->hCineinfo->ucVolIAFlags & 2) || _p_stStruct->hCineinfo->eState == CAM_e_State_GoToOptimal)
     {
         MTH3D_M_vNullVector(&_p_stStruct->hCineinfo->stLastFailedOrigin);
         MTH3D_M_vNullVector(&_p_stStruct->hCineinfo->stLastFailedWanted);

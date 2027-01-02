@@ -401,16 +401,18 @@ void GLI_vUpdateCharacterVARealInterp(float (*pDestPV)[4], GEO_tdstElementIndexe
 
 void InitNormalPacker(void)
 {
+    int i;
     float fadd;
 
     fadd = powf(2.0f, 23.0f);
-    GLI_g_NormalPacker[0] = fadd;
-    GLI_g_NormalPacker[1] = fadd;
-    GLI_g_NormalPacker[2] = fadd;
-    GLI_g_NormalPacker[3] = fadd;
-    GLI_g_MulVal[0] = 127.0f;
-    GLI_g_MulVal[1] = 127.0f;
-    GLI_g_MulVal[2] = 127.0f;
+    for (i = 0; i < 4; i++)
+    {
+        GLI_g_NormalPacker[i] = fadd;
+    }
+    for (i = 0; i < 3; i++)
+    {
+        GLI_g_MulVal[i] = 127.0f;
+    }
     GLI_g_MulVal[3] = 0.0f;
 }
 

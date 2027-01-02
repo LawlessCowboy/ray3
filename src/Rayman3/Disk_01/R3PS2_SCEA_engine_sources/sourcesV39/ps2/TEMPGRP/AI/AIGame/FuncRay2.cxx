@@ -173,9 +173,7 @@ extern void COL_vGetMinMaxPointOfIndexedAlignedBox(COL_tdstCollideObject_*, shor
 extern void COL_vGetPointOfObject(COL_tdstCollideObject_*, MTH3D_tdstVector_*, short);
 inline void MTH3D_M_vMulScalar(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A, float k)
 {
-    R->xX = k * A->xX;
-    R->xY = k * A->xY;
-    R->xZ = k * A->xZ;
+    MTH3D_M_vMulScalarVector(R, k, A);
 }
 
 extern HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_*);
@@ -362,9 +360,7 @@ inline void MTH3D_M_vNormalizeVector(MTH3D_tdstVector_* R, MTH3D_tdstVector_* A)
     float xNorm = MTH_xSqrt(MTH_xSqr3(A->xX, A->xY, A->xZ));
     if (xNorm != 0.0f) {
         float xInv = 1.0f / xNorm;
-        R->xX = xInv * A->xX;
-        R->xY = xInv * A->xY;
-        R->xZ = xInv * A->xZ;
+        MTH3D_M_vMulScalarVector(R, xInv, A);
     } else {
         *R = *A;
     }
@@ -1359,9 +1355,7 @@ tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject_* p_SuperO
     case eFunc_NearerActorInFieldOfVisionWithOffsetExtended:
         {
             MAT_tdstTransformation_* hMatrix = hNewSuperObjPerso->hGlobalMatrix;
-            ((unsigned int*)&stMyVector)[0] = ((unsigned int*)&hMatrix->stTransformMatrix.stCol_3)[0];
-            ((unsigned int*)&stMyVector)[1] = ((unsigned int*)&hMatrix->stTransformMatrix.stCol_3)[1];
-            ((unsigned int*)&stMyVector)[2] = ((unsigned int*)&hMatrix->stTransformMatrix.stCol_3)[2];
+            MTH3D_M_vCopyVectorIdx(&stMyVector, &hMatrix->stTransformMatrix.stCol_3);
             MAT_fn_vGetRotationVectorBaseJ(hMatrix, &stActorSighting);
             if (eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffset
                 || eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffsetExtended
@@ -1767,9 +1761,7 @@ tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject_* p_S
  * above gives the same code but a different FPR numbering here). */
 inline void MTH3D_M_vNullVectorReal(MTH3D_tdstVector_* _p_stV)
 {
-    _p_stV->xX = 0.0f;
-    _p_stV->xY = 0.0f;
-    _p_stV->xZ = 0.0f;
+    MTH3D_M_vNullVector(_p_stV);
 }
 
 tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
@@ -1860,9 +1852,7 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
         }
         {
             MAT_tdstTransformation_* p_stMat = hNewSuperObjPerso->hGlobalMatrix;
-            ((unsigned int*)&stPosPerso)[0] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[0];
-            ((unsigned int*)&stPosPerso)[1] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[1];
-            ((unsigned int*)&stPosPerso)[2] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[2];
+            MTH3D_M_vCopyVectorIdx(&stPosPerso, &p_stMat->stTransformMatrix.stCol_3);
         }
         hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_SectInfo);
         lNbWPInGraph = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
@@ -1943,9 +1933,7 @@ tdstNodeInterpret_* fn_p_stCloserWPInGraph(HIE_tdstSuperObject_* p_SuperObjPerso
         }
         {
             MAT_tdstTransformation_* p_stMat = hNewSuperObjPerso->hGlobalMatrix;
-            ((unsigned int*)&stPosPerso)[0] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[0];
-            ((unsigned int*)&stPosPerso)[1] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[1];
-            ((unsigned int*)&stPosPerso)[2] = ((unsigned int*)&p_stMat->stTransformMatrix.stCol_3)[2];
+            MTH3D_M_vCopyVectorIdx(&stPosPerso, &p_stMat->stTransformMatrix.stCol_3);
         }
         hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_SectInfo);
         lNbWPInGraph = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
@@ -2159,9 +2147,7 @@ tdstNodeInterpret_* fn_p_stMiscFuncOnTypeOfWP(HIE_tdstSuperObject_* p_SuperObjPe
 /* Translation of a matrix, copied as raw words (retail lw/sw, sp-direct). */
 inline void POS_fn_vGetTranslationVector(MAT_tdstTransformation_* h, MTH3D_tdstVector_* v)
 {
-    ((unsigned int*)v)[0] = ((unsigned int*)&h->stTransformMatrix.stCol_3)[0];
-    ((unsigned int*)v)[1] = ((unsigned int*)&h->stTransformMatrix.stCol_3)[1];
-    ((unsigned int*)v)[2] = ((unsigned int*)&h->stTransformMatrix.stCol_3)[2];
+    MTH3D_M_vCopyVectorIdx(v, &h->stTransformMatrix.stCol_3);
 }
 
 tdstNodeInterpret_* fn_p_stGetSituationOnRail(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
@@ -2244,9 +2230,7 @@ tdstNodeInterpret_* fn_p_stGetScrollSpeed(HIE_tdstSuperObject_* p_SuperObjPerso,
     if (eFuncId == eFunc_GetScrollSpeed) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         fn_vGetScrollSpeedMatCollided(hNewSuperObjPerso, &uVector.stVector, *(unsigned int*)&stParam, -1);
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = uVector.vectorBits[0];
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = uVector.vectorBits[1];
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = uVector.vectorBits[2];
+        MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, uVector.vectorBits);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
     }
@@ -2267,9 +2251,7 @@ tdstNodeInterpret_* fn_p_stMTGetScrollSpeed(HIE_tdstSuperObject_* p_SuperObjPers
         ulObstacleType = stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         fn_vGetScrollSpeedMatCollided(p_SuperObjPerso, &uVector.stVector, ulObstacleType, stParam.uParam.lValue);
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[0] = uVector.vectorBits[0];
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[1] = uVector.vectorBits[1];
-        ((unsigned int*)&p_stValue->uParam.stVectorValue)[2] = uVector.vectorBits[2];
+        MTH3D_M_vCopyVectorIdx(&p_stValue->uParam.stVectorValue, uVector.vectorBits);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
     }

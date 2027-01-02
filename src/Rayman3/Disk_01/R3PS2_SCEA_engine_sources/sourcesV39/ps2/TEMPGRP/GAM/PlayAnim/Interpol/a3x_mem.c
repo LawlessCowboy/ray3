@@ -96,6 +96,7 @@ tdstA3dGENERAL_ForTransitions_* fn_p_GetA3dGENERALForTransitions(unsigned short 
 
 void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2, tdstChannel_* _p_stChannel, stInterpolatedPosition* _p_stResult, float _xT)
 {
+    int i;
     float a4_xQuatS1[4];
     float a4_xQuatS2[4];
 
@@ -107,10 +108,10 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2
         }
         else
         {
-            _p_stResult->stRot[0] = a4_xQuater1[0];
-            _p_stResult->stRot[1] = a4_xQuater1[1];
-            _p_stResult->stRot[2] = a4_xQuater1[2];
-            _p_stResult->stRot[3] = a4_xQuater1[3];
+            for (i = 0; i < 4; i++)
+            {
+                _p_stResult->stRot[i] = a4_xQuater1[i];
+            }
         }
     }
     else
@@ -132,10 +133,10 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2
         {
             if (_p_stKey1->uwMask & 0x20)
             {
-                _p_stResult->stRotSca[0] = a4_xQuater1[0];
-                _p_stResult->stRotSca[1] = a4_xQuater1[1];
-                _p_stResult->stRotSca[2] = a4_xQuater1[2];
-                _p_stResult->stRotSca[3] = a4_xQuater1[3];
+                for (i = 0; i < 4; i++)
+                {
+                    _p_stResult->stRotSca[i] = a4_xQuater1[i];
+                }
             }
             else
             {
@@ -158,10 +159,10 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2
         }
         else
         {
-            _p_stResult->stRotSca[0] = a4_xQuater1[0];
-            _p_stResult->stRotSca[1] = a4_xQuater1[1];
-            _p_stResult->stRotSca[2] = a4_xQuater1[2];
-            _p_stResult->stRotSca[3] = a4_xQuater1[3];
+            for (i = 0; i < 4; i++)
+            {
+                _p_stResult->stRotSca[i] = a4_xQuater1[i];
+            }
             A3X_M_CopyVector3(&_p_stResult->stVecSca, &gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues]);
         }
     }

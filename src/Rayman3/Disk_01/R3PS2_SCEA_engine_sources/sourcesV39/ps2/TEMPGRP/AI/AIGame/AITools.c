@@ -219,9 +219,7 @@ void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject_* hPerso, MTH3D_tdstVecto
         MAT_fn_vApplyOnVertexInlined(p_stVertex, hPerso->hGlobalMatrix, (MTH3D_tdstVector_*)&hBoundingSphere->stCenterPoint);
     } else {
         unsigned int* p_ulPos = (unsigned int*)&hPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-        ((unsigned int*)p_stVertex)[0] = p_ulPos[0];
-        ((unsigned int*)p_stVertex)[1] = p_ulPos[1];
-        ((unsigned int*)p_stVertex)[2] = p_ulPos[2];
+        MTH3D_M_vCopyVectorIdx(p_stVertex, p_ulPos);
     }
 }
 
@@ -232,9 +230,7 @@ float fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject_* p_SuperObjPerso, WP_td
     float xX, xY, xZ, xSqr;
     float xDist;
     unsigned int* p_ulPos = (unsigned int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-    ((unsigned int*)&stVertex1)[0] = p_ulPos[0];
-    ((unsigned int*)&stVertex1)[1] = p_ulPos[1];
-    ((unsigned int*)&stVertex1)[2] = p_ulPos[2];
+    MTH3D_M_vCopyVectorIdx(&stVertex1, p_ulPos);
     WP_fnv_WayPoint_ComputeLocation(hWP, &stVertex2);
     xX = stVertex1.xX - stVertex2.xX;
     stVertex1.xX = xX;
@@ -302,29 +298,21 @@ float fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject_* param0, HIE_tdstSup
             MAT_fn_vApplyOnVertex(&stVertex1, param0->hGlobalMatrix, (MTH3D_tdstVector_*)&hBoundingSphere->stCenterPoint);
         } else {
             unsigned int* p_ulPos = (unsigned int*)&param0->hGlobalMatrix->stTransformMatrix.stCol_3;
-            ((unsigned int*)&stVertex1)[0] = p_ulPos[0];
-            ((unsigned int*)&stVertex1)[1] = p_ulPos[1];
-            ((unsigned int*)&stVertex1)[2] = p_ulPos[2];
+            MTH3D_M_vCopyVectorIdx(&stVertex1, p_ulPos);
         }
         hBoundingSphere = (COL_tdstBoundingSphere_*)p_SuperObjPerso2->hCollideBoundingVolume;
         if (hBoundingSphere) {
             MAT_fn_vApplyOnVertex(&stVertex2, p_SuperObjPerso2->hGlobalMatrix, (MTH3D_tdstVector_*)&hBoundingSphere->stCenterPoint);
         } else {
             unsigned int* p_ulPos = (unsigned int*)&p_SuperObjPerso2->hGlobalMatrix->stTransformMatrix.stCol_3;
-            ((unsigned int*)&stVertex2)[0] = p_ulPos[0];
-            ((unsigned int*)&stVertex2)[1] = p_ulPos[1];
-            ((unsigned int*)&stVertex2)[2] = p_ulPos[2];
+            MTH3D_M_vCopyVectorIdx(&stVertex2, p_ulPos);
         }
     } else {
         unsigned int* p_ulPos;
         p_ulPos = (unsigned int*)&param0->hGlobalMatrix->stTransformMatrix.stCol_3;
-        ((unsigned int*)&stVertex1)[0] = p_ulPos[0];
-        ((unsigned int*)&stVertex1)[1] = p_ulPos[1];
-        ((unsigned int*)&stVertex1)[2] = p_ulPos[2];
+        MTH3D_M_vCopyVectorIdx(&stVertex1, p_ulPos);
         p_ulPos = (unsigned int*)&p_SuperObjPerso2->hGlobalMatrix->stTransformMatrix.stCol_3;
-        ((unsigned int*)&stVertex2)[0] = p_ulPos[0];
-        ((unsigned int*)&stVertex2)[1] = p_ulPos[1];
-        ((unsigned int*)&stVertex2)[2] = p_ulPos[2];
+        MTH3D_M_vCopyVectorIdx(&stVertex2, p_ulPos);
     }
     xX = stVertex1.xX - stVertex2.xX;
     stVertex1.xX = xX;

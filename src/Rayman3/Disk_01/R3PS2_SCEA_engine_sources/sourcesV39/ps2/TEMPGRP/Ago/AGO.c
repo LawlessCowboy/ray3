@@ -1464,18 +1464,20 @@ AGO_Part_* AGO_vCreatePart(unsigned int parm_ulType, float* parm_a3_fPosition, f
     if ((parm_ulType & 0xff) == 18)
     {
         p->LimitParam.fTimeLimit = 0.0f;
-        p->a3_fInitialPosition[0] = (p->a3_fDirection[0] - p->a3_fPosition[0]) / 9.0f;
-        p->a3_fInitialPosition[1] = (p->a3_fDirection[1] - p->a3_fPosition[1]) / 9.0f;
-        p->a3_fInitialPosition[2] = (p->a3_fDirection[2] - p->a3_fPosition[2]) / 9.0f;
+        for (i = 0; i < 3; i++)
+        {
+            p->a3_fInitialPosition[i] = (p->a3_fDirection[i] - p->a3_fPosition[i]) / 9.0f;
+        }
     }
     if ((parm_ulType & 0xff) == 12)
     {
         MTH4D_tdstVector_ V1;
         MTH4D_tdstVector_ V2;
 
-        p->a3_fInitialPosition[0] = parm_a3_fPosition[0];
-        p->a3_fInitialPosition[1] = parm_a3_fPosition[1];
-        p->a3_fInitialPosition[2] = parm_a3_fPosition[2];
+        for (i = 0; i < 3; i++)
+        {
+            p->a3_fInitialPosition[i] = parm_a3_fPosition[i];
+        }
         AGO_Define_OrthogonalVectors((MTH3D_tdstVector_*)parm_a3_fDirection, (MTH3D_tdstVector_*)&V1, (MTH3D_tdstVector_*)&V2);
         Angle = 0.0f + (7.0f - 0.0f) * (float)rand() / 2147483648.0f;
         p->fAnimTimeScale = Angle;
@@ -2650,9 +2652,10 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             p->a3_fDirection[0] += 2.0f * (p->a3_fDirection[1] * g_fTimeDifference);
             p->fScale[0] += 3.0f * (p->a2_fScaleSpeed[0] * g_fTimeDifference);
             p->a3_fDirection[1] += 2.0f * (3.0f * g_fTimeDifference);
-            p->a3_fPosition[0] += g_fTimeDifference * (p->fAnimTimeScale * g_a3f_WindDirection[0]);
-            p->a3_fPosition[1] += g_fTimeDifference * (p->fAnimTimeScale * g_a3f_WindDirection[1]);
-            p->a3_fPosition[2] += g_fTimeDifference * (p->fAnimTimeScale * g_a3f_WindDirection[2]);
+            for (i = 0; i < 3; i++)
+            {
+                p->a3_fPosition[i] += g_fTimeDifference * (p->fAnimTimeScale * g_a3f_WindDirection[i]);
+            }
         }
         else if ((p->ulType & 0xff) == 0x17)
         {
@@ -2664,9 +2667,10 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             float x4[3];
             int i;
 
-            v1[0] = p->a3_fDirection[0];
-            v1[1] = p->a3_fDirection[1];
-            v1[2] = p->a3_fDirection[2];
+            for (i = 0; i < 3; i++)
+            {
+                v1[i] = p->a3_fDirection[i];
+            }
             v2[0] = -v1[1];
             v2[1] = v1[0];
             v2[2] = 0.0f;
@@ -2848,9 +2852,10 @@ void AGO_vProcessPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
 
     case 9:
         Val1 = -1.6f * g_fTimeDifference;
-        p->a3_fDirection[0] += Val1;
-        p->a3_fDirection[1] += Val1;
-        p->a3_fDirection[2] += Val1;
+        for (i = 0; i < 3; i++)
+        {
+            p->a3_fDirection[i] += Val1;
+        }
         AGO_M_vMovePart(p);
         break;
 
@@ -3702,6 +3707,7 @@ void CreateType1204AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stD
 
 void CreateType3AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
 {
+    int i;
     float* p2;
     float* p1;
     AGO_Part_* p;
@@ -3744,9 +3750,10 @@ void CreateType3AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDire
         {
             g_AGO_AnimTimeLag = 0.0f;
             g_AGO_AnimTimeScale = 1.0f;
-            Direction[0] = 0.0f;
-            Direction[1] = 0.0f;
-            Direction[2] = 0.0f;
+            for (i = 0; i < 3; i++)
+            {
+                Direction[i] = 0.0f;
+            }
             fScale *= AGO_gExtraParameter2[2];
             p = AGO_vCreatePart(0x100705, Pos, Direction, p_stDirection->xX, fScale, fScale, (void*)AGO_gExtraMaterial);
             if (p)
@@ -4012,6 +4019,7 @@ void CreateType22AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
 
 void CreateType24AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
 {
+    int i;
     unsigned int ulCpt;
     AGO_Part_* p;
     float fScale;
@@ -4025,9 +4033,10 @@ void CreateType24AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
         AGO_gExtraParameter1[1] = 8.0f;
         AGO_gExtraParameter1[2] = 0.5f;
         AGO_gExtraFloatParameter = 1.0f;
-        AGO_gExtraParameter2[0] = 0.5f;
-        AGO_gExtraParameter2[1] = 0.5f;
-        AGO_gExtraParameter2[2] = 0.5f;
+        for (i = 0; i < 3; i++)
+        {
+            AGO_gExtraParameter2[i] = 0.5f;
+        }
     }
 
     g_AGO_AnimTimeScale = AGO_gExtraFloatParameter;
@@ -4175,9 +4184,10 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         AGO_Part_* p;
 
         Copy_a3f_Array(a3_fPos, p_stPosition);
-        a3_fSpeed[0] = 0.0f;
-        a3_fSpeed[1] = 0.0f;
-        a3_fSpeed[2] = 0.0f;
+        for (i = 0; i < 3; i++)
+        {
+            a3_fSpeed[i] = 0.0f;
+        }
         g_AGO_AnimTimeScale = p_stDirection->xZ;
         p = AGO_vCreatePart(0x100705, a3_fPos, a3_fSpeed, parameter, p_stDirection->xX, p_stDirection->xX, hVisualMaterial);
         if (p) p->a2_fScaleSpeed[0] = p->a2_fScaleSpeed[1] = p_stDirection->xY;
@@ -4241,9 +4251,10 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         if (g_AGO_MustReinitStaticVars || NextBubble == 0.0f) NextBubble = AGO_G_fCurrentTime;
         if (NextBubble > AGO_G_fCurrentTime) return;
         NextBubble = 0.1f + AGO_G_fCurrentTime;
-        Direction[0] = 0.0f;
-        Direction[1] = 0.0f;
-        Direction[2] = 0.0f;
+        for (i = 0; i < 3; i++)
+        {
+            Direction[i] = 0.0f;
+        }
         scale = 0.4f;
         AGO_vCreatePart(0x1605, Pos, Direction, parameter, scale, scale, hVisualMaterial);
     }
@@ -5776,9 +5787,7 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
         AGO_V4D_ NPosition, NDirection;
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
 
-        NPosition.xX = p_stPosition->xX;
-        NPosition.xY = p_stPosition->xY;
-        NPosition.xZ = p_stPosition->xZ;
+        MTH3D_M_vCopyVectorFloats(&NPosition, p_stPosition);
         NPosition.xW = 1.0f;
 
         NDirection.xX = p_stDirection->xX;

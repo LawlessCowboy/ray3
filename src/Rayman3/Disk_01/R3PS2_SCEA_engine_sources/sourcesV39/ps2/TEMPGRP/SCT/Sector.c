@@ -105,12 +105,8 @@ inline int SECT_M_bIsInBorderBox(MTH3D_tdstVector_* _p_stPosition, SECT_tdstSect
 {
     MTH3D_tdstVector_ stMin;
     MTH3D_tdstVector_ stMax;
-    ((int*)&stMin)[0] = ((int*)&_hSector->stMinMaxPoints[0])[0];
-    ((int*)&stMin)[1] = ((int*)&_hSector->stMinMaxPoints[0])[1];
-    ((int*)&stMin)[2] = ((int*)&_hSector->stMinMaxPoints[0])[2];
-    ((int*)&stMax)[0] = ((int*)&_hSector->stMinMaxPoints[1])[0];
-    ((int*)&stMax)[1] = ((int*)&_hSector->stMinMaxPoints[1])[1];
-    ((int*)&stMax)[2] = ((int*)&_hSector->stMinMaxPoints[1])[2];
+    MTH3D_M_vCopyVectorIdx(&stMin, &_hSector->stMinMaxPoints[0]);
+    MTH3D_M_vCopyVectorIdx(&stMax, &_hSector->stMinMaxPoints[1]);
     if (_p_stPosition->xX < stMin.xX || _p_stPosition->xX > stMax.xX)
         return 0;
     if (_p_stPosition->xY < stMin.xY || _p_stPosition->xY > stMax.xY)
@@ -122,9 +118,7 @@ inline int SECT_M_bIsInBorderBox(MTH3D_tdstVector_* _p_stPosition, SECT_tdstSect
 
 void SECT_fn_vGetMaxPointInBorder(SECT_tdstSector_* _hSector, MTH3D_tdstVector_* _p_stMaxPoint)
 {
-    ((unsigned int*)_p_stMaxPoint)[0] = ((unsigned int*)&_hSector->stMinMaxPoints[1])[0];
-    ((unsigned int*)_p_stMaxPoint)[1] = ((unsigned int*)&_hSector->stMinMaxPoints[1])[1];
-    ((unsigned int*)_p_stMaxPoint)[2] = ((unsigned int*)&_hSector->stMinMaxPoints[1])[2];
+    MTH3D_M_vCopyVectorIdx(_p_stMaxPoint, &_hSector->stMinMaxPoints[1]);
 }
 
 SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void)

@@ -673,12 +673,8 @@ void MAT_fn_vGetRotationMatrix(MAT_tdstTransformation_* _hTransform, MTH3D_tdstM
         MAT_fn_vQuatToMatrix(&TmpMat, _hTransform->stScaleVector.xX, _hTransform->stScaleVector.xY, _hTransform->stScaleVector.xZ,
             _hTransform->stScaleVector.xW);
         MTH3D_M_vCopyVector(&_p_stRotationMatrix->stCol_0, &TmpMat.stCol_0);
-        ((unsigned int*)&_p_stRotationMatrix->stCol_1)[0] = ((unsigned int*)&TmpMat.stCol_1)[0];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_1)[1] = ((unsigned int*)&TmpMat.stCol_1)[1];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_1)[2] = ((unsigned int*)&TmpMat.stCol_1)[2];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_2)[0] = ((unsigned int*)&TmpMat.stCol_2)[0];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_2)[1] = ((unsigned int*)&TmpMat.stCol_2)[1];
-        ((unsigned int*)&_p_stRotationMatrix->stCol_2)[2] = ((unsigned int*)&TmpMat.stCol_2)[2];
+        MTH3D_M_vCopyVectorIdx(&_p_stRotationMatrix->stCol_1, &TmpMat.stCol_1);
+        MTH3D_M_vCopyVectorIdx(&_p_stRotationMatrix->stCol_2, &TmpMat.stCol_2);
         break;
     }
 }
@@ -714,12 +710,8 @@ void MAT_fn_vGetRotationVectors(MAT_tdstTransformation_* _hTransform, MTH3D_tdst
         MAT_fn_vQuatToMatrix(&TmpMat, _hTransform->stScaleVector.xX, _hTransform->stScaleVector.xY, _hTransform->stScaleVector.xZ,
             _hTransform->stScaleVector.xW);
         MTH3D_M_vCopyVector(_p_stVecI, &TmpMat.stCol_0);
-        ((unsigned int*)_p_stVecJ)[0] = ((unsigned int*)&TmpMat.stCol_1)[0];
-        ((unsigned int*)_p_stVecJ)[1] = ((unsigned int*)&TmpMat.stCol_1)[1];
-        ((unsigned int*)_p_stVecJ)[2] = ((unsigned int*)&TmpMat.stCol_1)[2];
-        ((unsigned int*)_p_stVecK)[0] = ((unsigned int*)&TmpMat.stCol_2)[0];
-        ((unsigned int*)_p_stVecK)[1] = ((unsigned int*)&TmpMat.stCol_2)[1];
-        ((unsigned int*)_p_stVecK)[2] = ((unsigned int*)&TmpMat.stCol_2)[2];
+        MTH3D_M_vCopyVectorIdx(_p_stVecJ, &TmpMat.stCol_1);
+        MTH3D_M_vCopyVectorIdx(_p_stVecK, &TmpMat.stCol_2);
         break;
     }
 }
@@ -769,9 +761,7 @@ void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation_* _hTransform, MTH3D_
     case MAT_eTransform_ComplexRotationScale:
         MAT_fn_vQuatToMatrix(&TmpMat, _hTransform->stScaleVector.xX, _hTransform->stScaleVector.xY, _hTransform->stScaleVector.xZ,
             _hTransform->stScaleVector.xW);
-        ((unsigned int*)_p_stVecJ)[0] = ((unsigned int*)&TmpMat.stCol_1)[0];
-        ((unsigned int*)_p_stVecJ)[1] = ((unsigned int*)&TmpMat.stCol_1)[1];
-        ((unsigned int*)_p_stVecJ)[2] = ((unsigned int*)&TmpMat.stCol_1)[2];
+        MTH3D_M_vCopyVectorIdx(_p_stVecJ, &TmpMat.stCol_1);
         break;
     }
 }

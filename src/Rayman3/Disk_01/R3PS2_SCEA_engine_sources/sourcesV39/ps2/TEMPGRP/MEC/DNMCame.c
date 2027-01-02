@@ -1143,6 +1143,7 @@ DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(DNM_stMecObstacle* _p_stObstac
 
 void CAM_fn_vComputeCameraSystemAxis(DNM_stDynamics* _p_stDynamics, HIE_tdstSuperObject_* _h_SupObj, MTH3D_tdstVector_* _p_stNewPosition, MTH3D_tdstVector_* _p_stNewTarget, MTH3D_tdstVector_* _p_stAxisX, MTH3D_tdstVector_* _p_stAxisY, MTH3D_tdstVector_* _p_stAxisZ)
 {
+    int i;
     float xYValue;
     float xZValue;
     float xValue;
@@ -1156,9 +1157,10 @@ void CAM_fn_vComputeCameraSystemAxis(DNM_stDynamics* _p_stDynamics, HIE_tdstSupe
     _p_stAxisY->xY = _p_stNewPosition->xY - _p_stNewTarget->xY;
     _p_stAxisY->xZ = _p_stNewPosition->xZ - _p_stNewTarget->xZ;
 
-    stYVector.auWords[0] = ((CAM_tduVectorCopy_*)_p_stAxisY)->auWords[0];
-    stYVector.auWords[1] = ((CAM_tduVectorCopy_*)_p_stAxisY)->auWords[1];
-    stYVector.auWords[2] = ((CAM_tduVectorCopy_*)_p_stAxisY)->auWords[2];
+    for (i = 0; i < 3; i++)
+    {
+        stYVector.auWords[i] = ((CAM_tduVectorCopy_*)_p_stAxisY)->auWords[i];
+    }
     xValue = _p_stAxisY->xX;
     p_stAxisY = _p_stAxisY;
     if (!CAM_M_bIsNullVector(p_stAxisY)) {

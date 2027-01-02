@@ -421,9 +421,7 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdstViewportAttributes_* _hVpt, HIE_t
 
     if (!bBoxBoundingVolume && hBoundingSphere)
     {
-        stSphereCenter.i[0] = ((int*)&hBoundingSphere->stCenterPoint)[0];
-        stSphereCenter.i[1] = ((int*)&hBoundingSphere->stCenterPoint)[1];
-        stSphereCenter.i[2] = ((int*)&hBoundingSphere->stCenterPoint)[2];
+        MTH3D_M_vCopyVectorIdx(stSphereCenter.i, &hBoundingSphere->stCenterPoint);
         xSphereRadius = hBoundingSphere->xRadius;
     }
 
@@ -484,9 +482,7 @@ void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSu
             hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hVisualBoundingVolume;
             if (hBoundingSphere)
             {
-                stSphereCenter.i[0] = ((int*)&hBoundingSphere->stCenterPoint)[0];
-                stSphereCenter.i[1] = ((int*)&hBoundingSphere->stCenterPoint)[1];
-                stSphereCenter.i[2] = ((int*)&hBoundingSphere->stCenterPoint)[2];
+                MTH3D_M_vCopyVectorIdx(stSphereCenter.i, &hBoundingSphere->stCenterPoint);
                 xSphereRadius = hBoundingSphere->xRadius;
             }
 

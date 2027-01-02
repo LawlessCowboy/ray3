@@ -1337,9 +1337,7 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox(COL_tdstGVForCollision_* p_
                 xIndex++;
             }
 
-            ((int*)&stPointBox)[0] = ((int*)&stHitPoint)[0];
-            ((int*)&stPointBox)[1] = ((int*)&stHitPoint)[1];
-            ((int*)&stPointBox)[2] = ((int*)&stHitPoint)[2];
+            MTH3D_M_vCopyVectorIdx(&stPointBox, &stHitPoint);
 
             if (xIndex == 3)
             {

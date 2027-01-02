@@ -292,7 +292,7 @@ void DNM_fn_vInitDynamic(DNM_stDynamics* p_stDynamic, void* hIdCard)
 void DNM_fn_vChangeIdCard(DNM_stDynamics* _p_stDynamics, void* _hNewIdCard)
 {
     DNM_stMecBaseIdCard* pIdCard = (DNM_stMecBaseIdCard*)_hNewIdCard;
-    if (pIdCard->m_eIdentity == 1)
+    if (pIdCard->m_eIdentity == DNM_eBase)
         DNM_fn_vInitDynamic(_p_stDynamics, _hNewIdCard);
     _p_stDynamics->m_tdstDynamicsBaseBlock.m_pCurrentIdCard = (int)_hNewIdCard;
 }

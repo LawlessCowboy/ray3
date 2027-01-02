@@ -1425,19 +1425,22 @@ void C_WaterFx::Perturb(float* WorldPosition, float Strength)
 
 void C_WaterFx::SetPosition(float* WorldPositionInWater, float* NewRelativePosition)
 {
+    int i;
     if (WorldPositionInWater[0] < m_OrgMaxPos[0] && WorldPositionInWater[0] > m_OrgMinPos[0]
         && WorldPositionInWater[1] < m_OrgMaxPos[1] && WorldPositionInWater[1] > m_OrgMinPos[1])
     {
         m_MinPos[0] = m_OrgMinPos[0] + NewRelativePosition[0];
         m_MinPos[1] = m_OrgMinPos[1] + NewRelativePosition[1];
         m_MinPos[2] = m_OrgMinPos[2] + NewRelativePosition[2];
-        m_MaxPos[0] = m_OrgMaxPos[0] + NewRelativePosition[0];
-        m_MaxPos[1] = m_OrgMaxPos[1] + NewRelativePosition[1];
-        m_MaxPos[2] = m_OrgMaxPos[2] + NewRelativePosition[2];
+        for (i = 0; i < 3; i++)
+        {
+            m_MaxPos[i] = m_OrgMaxPos[i] + NewRelativePosition[i];
+        }
 
-        m_LocalPosition[0] = NewRelativePosition[0];
-        m_LocalPosition[1] = NewRelativePosition[1];
-        m_LocalPosition[2] = NewRelativePosition[2];
+        for (i = 0; i < 3; i++)
+        {
+            m_LocalPosition[i] = NewRelativePosition[i];
+        }
 
         m_Position.stCol_3.xX = m_LocalPosition[0] + m_BasePosition[0];
         m_Position.stCol_3.xY = m_LocalPosition[1] + m_BasePosition[1];
@@ -1490,9 +1493,10 @@ void C_WaterFx::Init(void)
     if (*pSDC->pbIsTransparent & 1)
         m_bTransparent = 1;
 
-    m_MaxPos[0] = m_MinPos[0] = pVOrg[0][0];
-    m_MaxPos[1] = m_MinPos[1] = pVOrg[0][1];
-    m_MaxPos[2] = m_MinPos[2] = pVOrg[0][2];
+    for (i = 0; i < 3; i++)
+    {
+        m_MaxPos[i] = m_MinPos[i] = pVOrg[0][i];
+    }
     m_MaxPos[3] = m_MinPos[3] = 1.0f;
 
     for (i = 0; i < NbVerticesOrg; i++)
@@ -1506,12 +1510,14 @@ void C_WaterFx::Init(void)
     *(WaterFx_tdstVector4_*)m_OrgMinPos = *(WaterFx_tdstVector4_*)m_MinPos;
     *(WaterFx_tdstVector4_*)m_OrgMaxPos = *(WaterFx_tdstVector4_*)m_MaxPos;
 
-    m_OrgMinPos[0] += m_BasePosition[0];
-    m_OrgMinPos[1] += m_BasePosition[1];
-    m_OrgMinPos[2] += m_BasePosition[2];
-    m_OrgMaxPos[0] += m_BasePosition[0];
-    m_OrgMaxPos[1] += m_BasePosition[1];
-    m_OrgMaxPos[2] += m_BasePosition[2];
+    for (i = 0; i < 3; i++)
+    {
+        m_OrgMinPos[i] += m_BasePosition[i];
+    }
+    for (i = 0; i < 3; i++)
+    {
+        m_OrgMaxPos[i] += m_BasePosition[i];
+    }
 
     m_ulGridSize[0] = (unsigned int)(1.5384616f * (m_MaxPos[0] - m_MinPos[0]));
     m_ulGridSize[1] = (unsigned int)(1.5384616f * (m_MaxPos[1] - m_MinPos[1]));

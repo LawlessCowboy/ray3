@@ -9,6 +9,7 @@
 #include "r3/MOR.h"
 #include "r3/MTH3DVec.h"
 #include "r3/AIIds.h"
+#include "r3/SOLIds.h"
 
 typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct DNM_stDynamics DNM_stDynamics;
@@ -792,6 +793,7 @@ tdstNodeInterpret_* fn_p_stTextRealParameter(HIE_tdstSuperObject_* p_SuperObjPer
 
 tdstNodeInterpret_* fn_p_stCode4FormateTexte(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
+    int i;
     tdstGetSetParam_ stParam;
     tdeProcedureId_ eProcedureId;
     char* p_szStringFormat;
@@ -2172,6 +2174,7 @@ tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_Super
 
 tdstNodeInterpret_* fn_p_stSetSPOCoordinates(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
+    int i;
     tdeProcedureId_ eProcId;
     tdstGetSetParam_ stParam;
     HIE_tdstSuperObject_* hSpo;
@@ -2185,9 +2188,10 @@ tdstNodeInterpret_* fn_p_stSetSPOCoordinates(HIE_tdstSuperObject_* p_SuperObjPer
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     {
         MAT_tdstTransformation_* pMatrix = hSpo->hGlobalMatrix;
-        stCoordinatesBefore.auWords[0] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[0];
-        stCoordinatesBefore.auWords[1] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[1];
-        stCoordinatesBefore.auWords[2] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[2];
+        for (i = 0; i < 3; i++)
+        {
+            stCoordinatesBefore.auWords[i] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[i];
+        }
     }
     MTH3D_M_vSubVector(&stTranslation, &stParam.uParam.stVectorValue, &stCoordinatesBefore.stVector);
     {
@@ -2687,9 +2691,7 @@ void fn_v_TranslateSOL_FromWhere(tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector_
     MTH3D_tdstVector_ stPosition;
 
     MAT_tdstTransformation_* hMatrix = _hSOL->h_SPORef->hGlobalMatrix;
-    ((int*)&stPosition)[0] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[0];
-    ((int*)&stPosition)[1] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[1];
-    ((int*)&stPosition)[2] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[2];
+    MTH3D_M_vCopyVectorIdx(&stPosition, &hMatrix->stTransformMatrix.stCol_3);
     switch ((int)_eProcId)
     {
     case eProc_SetSOLFromWorldOrigin_SPOParam:
@@ -2698,9 +2700,7 @@ void fn_v_TranslateSOL_FromWhere(tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector_
         break;
     case eProc_SetSOLFromInit_SPOParam:
     case eProc_SetSOLFromInit_SOLParam:
-        ((int*)&stRealTranslation)[0] = ((int*)&_hSOL->POS_SPO_Init.stTransformMatrix.stCol_3)[0];
-        ((int*)&stRealTranslation)[1] = ((int*)&_hSOL->POS_SPO_Init.stTransformMatrix.stCol_3)[1];
-        ((int*)&stRealTranslation)[2] = ((int*)&_hSOL->POS_SPO_Init.stTransformMatrix.stCol_3)[2];
+        MTH3D_M_vCopyVectorIdx(&stRealTranslation, &_hSOL->POS_SPO_Init.stTransformMatrix.stCol_3);
         stRealTranslation.xX = stRealTranslation.xX + _p_stCoordinatesAfter->xX;
         stRealTranslation.xY = *(&stRealTranslation.xY) + _p_stCoordinatesAfter->xY;
         stRealTranslation.xZ = *(&stRealTranslation.xZ) + _p_stCoordinatesAfter->xZ;
@@ -2714,9 +2714,7 @@ void fn_v_TranslateSOL_FromWhere(tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector_
         break;
     case eProc_SetSOLToInit_SPOParam:
     case eProc_SetSOLToInit_SOLParam:
-        ((int*)&stRealTranslation)[0] = ((int*)&_hSOL->POS_SPO_Init.stTransformMatrix.stCol_3)[0];
-        ((int*)&stRealTranslation)[1] = ((int*)&_hSOL->POS_SPO_Init.stTransformMatrix.stCol_3)[1];
-        ((int*)&stRealTranslation)[2] = ((int*)&_hSOL->POS_SPO_Init.stTransformMatrix.stCol_3)[2];
+        MTH3D_M_vCopyVectorIdx(&stRealTranslation, &_hSOL->POS_SPO_Init.stTransformMatrix.stCol_3);
         stRealTranslation.xX = stRealTranslation.xX - stPosition.xX;
         stRealTranslation.xY = *(&stRealTranslation.xY) - stPosition.xY;
         stRealTranslation.xZ = *(&stRealTranslation.xZ) - stPosition.xZ;
@@ -2875,7 +2873,7 @@ tdstNodeInterpret_* fn_p_stSOLEdit(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNo
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject_*)stParam.uParam.pValue)->h_StandardGame);
         *(AI_tdstRawMatrix_*)&MatrixInit = *(AI_tdstRawMatrix_*)hPerso->hLocalMatrix;
-        GAM_fn_vAddObjetToSOLinks(hSOL, (void*)hPerso->hLinkedObject.p_stCharacter, 2, &MatrixInit, 2);
+        GAM_fn_vAddObjetToSOLinks(hSOL, (void*)hPerso->hLinkedObject.p_stCharacter, eSOL_Character, &MatrixInit, eSOL_NonPersistent);
         break;
     case eProc_SOLAddWaypoint:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2887,18 +2885,16 @@ tdstNodeInterpret_* fn_p_stSOLEdit(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNo
             MatrixInit.eType = MAT_eTransform_Translation;
         {
             int* piCol = (int*)&MatrixInit.stTransformMatrix.stCol_3;
-            piCol[0] = ((int*)&Vect)[0];
-            piCol[1] = ((int*)&Vect)[1];
-            piCol[2] = ((int*)&Vect)[2];
+            MTH3D_M_vCopyVectorIdx(piCol, &Vect);
         }
         MatrixInit.stTransformMatrix.stCol_3.xW = 1.0f;
-        GAM_fn_vAddObjetToSOLinks(hSOL, hWP, 3, &MatrixInit, 2);
+        GAM_fn_vAddObjetToSOLinks(hSOL, hWP, eSOL_Waypoint, &MatrixInit, eSOL_NonPersistent);
         break;
     case eProc_SOLAddObject:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hPerso = (HIE_tdstSuperObject_*)stParam.uParam.pValue;
         *(AI_tdstRawMatrix_*)&MatrixInit = *(AI_tdstRawMatrix_*)hPerso->hLocalMatrix;
-        GAM_fn_vAddObjetToSOLinks(hSOL, hPerso, 1, &MatrixInit, 2);
+        GAM_fn_vAddObjetToSOLinks(hSOL, hPerso, eSOL_SPO, &MatrixInit, eSOL_NonPersistent);
         break;
     case eProc_SOLDeleteCharacter:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3060,7 +3056,7 @@ tdstNodeInterpret_* fn_p_stCallSubRoutine(HIE_tdstSuperObject_* p_SuperObjPerso,
     p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
     ucVarId1 = p_stTree->uDummy.uParam.ucValue;
     eDsgVarType = DSG_VAR_INFO_FIELD(p_stMind, ucVarId1, eDsgVarTypeId, tdeDsgVarTypeId_);
-    if (eDsgVarType == 10) {
+    if (eDsgVarType == eDsgVarType_Comport) {
         pMyVarAddr = (char*)p_stMind->p_stDsgMem->p_cDsgMemBuffer + DSG_VAR_INFO_FIELD(p_stMind, ucVarId1, ulOffsetInDsgMem, unsigned int);
         fn_ucGetDsgVarComport(pMyVarAddr, (void*)ucVarId1, &stGetSetParam);
         p_stComportOrSubRoutine = *(void**)pMyVarAddr;

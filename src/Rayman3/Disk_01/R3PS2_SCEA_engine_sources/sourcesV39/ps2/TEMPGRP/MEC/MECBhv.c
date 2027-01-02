@@ -1110,9 +1110,7 @@ void MEC_fn_vOrient(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stNormal)
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     MAT_fn_vGetRotationVectorBaseK(hCurrentMatrix, &stZ);
     MTH3D_M_vMulScalarVector(&stOldZ, 0.7f, &stZ);
-    ((int*)&stY)[0] = ((int*)p_stNormal)[0];
-    ((int*)&stY)[1] = ((int*)p_stNormal)[1];
-    ((int*)&stY)[2] = ((int*)p_stNormal)[2];
+    MTH3D_M_vCopyVectorIdx(&stY, p_stNormal);
     stVertical.xZ = 1.0f;
     stX.xX = MEC_M_xCrossComponent(stY.xY, stVertical.xZ, stY.xZ, stVertical.xY);
     stX.xY = MEC_M_xCrossComponent(stY.xZ, stVertical.xX, stY.xX, stVertical.xZ);
@@ -1511,9 +1509,7 @@ void MEC_fn_vClimbObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperO
 
     if (g_lCallCounter == 1)
     {
-        ((int*)&g_stFirstMove)[0] = ((int*)&stTangentMove)[0];
-        ((int*)&g_stFirstMove)[1] = ((int*)&stTangentMove)[1];
-        ((int*)&g_stFirstMove)[2] = ((int*)&stTangentMove)[2];
+        MTH3D_M_vCopyVectorIdx(&g_stFirstMove, &stTangentMove);
     }
 
     if (!MEC_fn_bIsNullVectorWithEps(&stTangentMove, 0.001f))
@@ -2433,9 +2429,7 @@ void MEC_fn_vGroundGuess(DNM_stDynamics* p_stDynamic, float xDT)
     if (hCurrentMatrix->eType == MAT_eTransform_Identity) {
         hCurrentMatrix->eType = MAT_eTransform_Translation;
     }
-    ((int*)&hCurrentMatrix->stTransformMatrix.stCol_3)[0] = ((int*)&stResult)[0];
-    ((int*)&hCurrentMatrix->stTransformMatrix.stCol_3)[1] = ((int*)&stResult)[1];
-    ((int*)&hCurrentMatrix->stTransformMatrix.stCol_3)[2] = ((int*)&stResult)[2];
+    MTH3D_M_vCopyVectorIdx(&hCurrentMatrix->stTransformMatrix.stCol_3, &stResult);
     hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
     MEC_fn_vComputeSpeed(p_stDynamic, xDT);
 }
@@ -2472,9 +2466,7 @@ inline void MEC_vSwimSetTranslation(MAT_tdstTransformation_* hMatrix, MTH3D_tdst
 {
     if (hMatrix->eType == MAT_eTransform_Identity)
         hMatrix->eType = MAT_eTransform_Translation;
-    ((int*)&hMatrix->stTransformMatrix.stCol_3)[0] = ((int*)p_stTrans)[0];
-    ((int*)&hMatrix->stTransformMatrix.stCol_3)[1] = ((int*)p_stTrans)[1];
-    ((int*)&hMatrix->stTransformMatrix.stCol_3)[2] = ((int*)p_stTrans)[2];
+    MTH3D_M_vCopyVectorIdx(&hMatrix->stTransformMatrix.stCol_3, p_stTrans);
     hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
@@ -2783,9 +2775,7 @@ void MEC_fn_vSwimObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperOb
         if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
             MEC_vSwimSetTranslation(hAbsolutePreviousMatrix, p_stPreviousPosition);
 
-        ((int*)&stNormalObstacle)[0] = ((int*)&p_stObstacle->m_stNorm)[0];
-        ((int*)&stNormalObstacle)[1] = ((int*)&p_stObstacle->m_stNorm)[1];
-        ((int*)&stNormalObstacle)[2] = ((int*)&p_stObstacle->m_stNorm)[2];
+        MTH3D_M_vCopyVectorIdx(&stNormalObstacle, &p_stObstacle->m_stNorm);
 
         if (!bEdge && MEC_fn_bCollision(&lObstacle, g_a_stObstacle, p_stDynamic, hSupObj, hPreviousMatrix, hCurrentMatrix, 0))
         {

@@ -675,7 +675,7 @@ unsigned char MEC_fn_EdgeAnalysisForCliff(DNM_stDynamics* p_stDynamic, int lObst
         if (Ind < lObstacle)
         {
             p_stTmpObstacle = &p_stObstacle[Ind];
-            if ((p_stTmpObstacle->m_eType != 0) && !MEC_fn_bMaterialHasType(p_stTmpObstacle->hMyMaterial, 8)
+            if ((p_stTmpObstacle->m_eType != DNM_ObsType_Nothing) && !MEC_fn_bMaterialHasType(p_stTmpObstacle->hMyMaterial, 8)
                 && ((p_stTmpObstacle->m_stNorm.xZ >= p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope) ? 1 : 0))
             {
                 for (i = 0; i < COL_fn_iNbCollidedEdges(); i++)

@@ -6,6 +6,14 @@
 #include "r3/GEO.h"
 #include "r3/MAT.h"
 
+enum {
+    DNM_ObsType_Nothing = 0,
+    DNM_ObsType_Scenery = 1,
+    DNM_ObsType_Mobile = 2,
+    DNM_ObsType_DoubleEdge = 4,
+    DNM_ObsType_MobileWall = 9
+};
+
 typedef struct DNM_stMecObstacle DNM_stMecObstacle;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
@@ -88,7 +96,7 @@ int COL_lHaveITakeSThgIntoTheMug(DNM_stMecObstacle* _a_stResultObstacle, HIE_tds
     VU0_fn_vLoadPrgCollision();
     if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(_p_stSupObj))
     {
-        _a_stResultObstacle->m_eType = 0;
+        _a_stResultObstacle->m_eType = DNM_ObsType_Nothing;
         return 0;
     }
     if (_p_stSupObj->hLinkedObject.p_stCharacter->h_CollSet && CS_fn_hGetZdxList(1, _p_stSupObj))
@@ -104,9 +112,9 @@ int COL_lHaveITakeSThgIntoTheMug(DNM_stMecObstacle* _a_stResultObstacle, HIE_tds
         {
             lParameter2 = p_stCurrentResultObstacle->m_eType;
             if ((lParameter2 & 1) == 1)
-                p_stCurrentResultObstacle->m_eType = 2;
+                p_stCurrentResultObstacle->m_eType = DNM_ObsType_Mobile;
             else
-                p_stCurrentResultObstacle->m_eType = 1;
+                p_stCurrentResultObstacle->m_eType = DNM_ObsType_Scenery;
             if (lParameter2 & 2)
                 p_stCurrentResultObstacle->m_eType |= 4;
             p_stCurrentResultObstacle->m_stProperties.m_xSlide = xSlideCoef;

@@ -202,6 +202,7 @@ inline float MTH_xAbs(float _x) { float _r; asm { abs.s _r, _x } return _r; }
 typedef union { MTH3D_tdstVector_ v; int i[3]; } tduTfmtV;
 inline void TFMT_vSetTranslation(MAT_tdstTransformation_* _hMatrix, tduTfmtV* _p_stVector)
 {
+    int i;
     int* p_lDst;
 
     if (_hMatrix->eType == MAT_eTransform_Identity)
@@ -209,9 +210,10 @@ inline void TFMT_vSetTranslation(MAT_tdstTransformation_* _hMatrix, tduTfmtV* _p
         _hMatrix->eType = MAT_eTransform_Translation;
     }
     p_lDst = (int*)&_hMatrix->stTransformMatrix.stCol_3;
-    p_lDst[0] = _p_stVector->i[0];
-    p_lDst[1] = _p_stVector->i[1];
-    p_lDst[2] = _p_stVector->i[2];
+    for (i = 0; i < 3; i++)
+    {
+        p_lDst[i] = _p_stVector->i[i];
+    }
     _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 

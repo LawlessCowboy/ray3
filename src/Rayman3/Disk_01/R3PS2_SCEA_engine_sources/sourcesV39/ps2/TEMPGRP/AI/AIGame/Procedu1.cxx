@@ -1234,9 +1234,7 @@ void AI_vProcessSetPersoAtModulePosition(AI_tdstBatchOrder_* p_stBatchOrder)
         hMatrix = hPersoToMove->hGlobalMatrix;
         hDynam = ((tdstEngineObject_*)hPersoToMove->hLinkedObject.p_stCharacter)->h_Dynam;
         MAT_fn_vApplyOnVector(&stTempVector1, hRefMatrix, (MTH3D_tdstVector_*)&p_stBatchOrder->u.stOrientation.xZ);
-        ((unsigned int*)&stTempVector2)[0] = ((unsigned int*)&hRefMatrix->stData.stCol_4)[0];
-        ((unsigned int*)&stTempVector2)[1] = ((unsigned int*)&hRefMatrix->stData.stCol_4)[1];
-        ((unsigned int*)&stTempVector2)[2] = ((unsigned int*)&hRefMatrix->stData.stCol_4)[2];
+        MTH3D_M_vCopyVectorIdx(&stTempVector2, &hRefMatrix->stData.stCol_4);
         stTempVector1.xX = stTempVector1.xX + stTempVector2.xX;
         *(float*)&stTempVector1.xY = *(float*)&stTempVector1.xY + stTempVector2.xY;
         *(float*)&stTempVector1.xZ = *(float*)&stTempVector1.xZ + stTempVector2.xZ;
@@ -1244,18 +1242,14 @@ void AI_vProcessSetPersoAtModulePosition(AI_tdstBatchOrder_* p_stBatchOrder)
             MEC_vInitTranslation(fn_p_stDynamGetDynamics(hDynam), hPersoToMove, &stTempVector1);
             *hMatrix = *hRefMatrix;
         if (*(unsigned int*)hMatrix == 1) *(unsigned int*)hMatrix = 2;
-        ((unsigned int*)&hMatrix->stData.stCol_4)[0] = ((unsigned int*)&stTempVector1)[0];
-        ((unsigned int*)&hMatrix->stData.stCol_4)[1] = ((unsigned int*)&stTempVector1)[1];
-        ((unsigned int*)&hMatrix->stData.stCol_4)[2] = ((unsigned int*)&stTempVector1)[2];
+        MTH3D_M_vCopyVectorIdx(&hMatrix->stData.stCol_4, &stTempVector1);
         hMatrix->stData.stCol_4.xW = 1.0f;
             MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);
             HIE_fn_vComputeNewRelativeMatrix(hPersoToMove);
         } else {
             *hMatrix = *hRefMatrix;
         if (*(unsigned int*)hMatrix == 1) *(unsigned int*)hMatrix = 2;
-        ((unsigned int*)&hMatrix->stData.stCol_4)[0] = ((unsigned int*)&stTempVector1)[0];
-        ((unsigned int*)&hMatrix->stData.stCol_4)[1] = ((unsigned int*)&stTempVector1)[1];
-        ((unsigned int*)&hMatrix->stData.stCol_4)[2] = ((unsigned int*)&stTempVector1)[2];
+        MTH3D_M_vCopyVectorIdx(&hMatrix->stData.stCol_4, &stTempVector1);
         hMatrix->stData.stCol_4.xW = 1.0f;
             HIE_fn_vComputeNewRelativeMatrix(hPersoToMove);
         }
@@ -1425,9 +1419,7 @@ inline void AI_vGetCol4(MTH3D_tdstVector_* _p_stVector, MAT_tdstTransformation_*
 }
 inline void AI_vCopyVectorW(MTH3D_tdstVector_* _pDst, MTH4D_tdstVector_* _pSrc)
 {
-    ((unsigned int*)_pDst)[0] = ((unsigned int*)_pSrc)[0];
-    ((unsigned int*)_pDst)[1] = ((unsigned int*)_pSrc)[1];
-    ((unsigned int*)_pDst)[2] = ((unsigned int*)_pSrc)[2];
+    MTH3D_M_vCopyVectorIdx(_pDst, _pSrc);
 }
 #define AI_M_xGetRealParam(_st) ((_st).eType == E_vt_Float ? (_st).uParam.xValue : (float)(_st).uParam.lValue)
 #define AI_M_pChannelArray(_hSO) ((_hSO)->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels)
@@ -2059,9 +2051,7 @@ tdstNodeInterpret_* fn_p_SetMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso
     case eProc_SetMechanicCollide:
         AI_M_SetOption(pstDynamic->m_ulFlags, 0x2);
         if (stValue.uParam.lValue) {
-            pstDynamic->m_uCollisionTranslation.w[0] = pstDynamic->m_uCurrentTranslation.w[0];
-            pstDynamic->m_uCollisionTranslation.w[1] = pstDynamic->m_uCurrentTranslation.w[1];
-            pstDynamic->m_uCollisionTranslation.w[2] = pstDynamic->m_uCurrentTranslation.w[2];
+            MTH3D_M_vCopyVectorIdx(pstDynamic->m_uCollisionTranslation.w, pstDynamic->m_uCurrentTranslation.w);
         }
         break;
     case eProc_SetMechanicGravity:
@@ -2288,20 +2278,14 @@ tdstNodeInterpret_* fn_p_SetMechanicVectorParameter(HIE_tdstSuperObject_* p_Supe
         if (xTmp > 0.0f) stVector.xY = xTmp;
         xTmp = p_stVector->xZ;
         if (xTmp > 0.0f) stVector.xZ = xTmp;
-        pstDynamic->m_uMaxSpeed.w[0] = ((unsigned int*)&stVector)[0];
-        pstDynamic->m_uMaxSpeed.w[1] = ((unsigned int*)&stVector)[1];
-        pstDynamic->m_uMaxSpeed.w[2] = ((unsigned int*)&stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uMaxSpeed.w, &stVector);
         break;
     case eProc_SetMechanicStreamSpeed:
-        pstDynamic->m_uStreamSpeed.w[0] = ((unsigned int*)p_stVector)[0];
-        pstDynamic->m_uStreamSpeed.w[1] = ((unsigned int*)p_stVector)[1];
-        pstDynamic->m_uStreamSpeed.w[2] = ((unsigned int*)p_stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uStreamSpeed.w, p_stVector);
         break;
     case eProc_AddMechanicStreamSpeed:
         MTH3D_M_vAddVector(&stVector, &pstDynamic->m_uStreamSpeed.v, p_stVector);
-        pstDynamic->m_uStreamSpeed.w[0] = ((unsigned int*)&stVector)[0];
-        pstDynamic->m_uStreamSpeed.w[1] = ((unsigned int*)&stVector)[1];
-        pstDynamic->m_uStreamSpeed.w[2] = ((unsigned int*)&stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uStreamSpeed.w, &stVector);
         break;
     }
     return p_stTree;
@@ -2328,62 +2312,48 @@ tdstNodeInterpret_* fn_p_SetMechanicSpeedVector(HIE_tdstSuperObject_* p_SuperObj
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x400000, 1);
-        pstDynamic->m_uProposeSpeed.w[0] = ((unsigned int*)p_stVector)[0];
-        pstDynamic->m_uProposeSpeed.w[1] = ((unsigned int*)p_stVector)[1];
-        pstDynamic->m_uProposeSpeed.w[2] = ((unsigned int*)p_stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uProposeSpeed.w, p_stVector);
         break;
     case eProc_ImposeSpeed:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x80000, 1);
-        pstDynamic->m_uImposeSpeed.w[0] = ((unsigned int*)p_stVector)[0];
-        pstDynamic->m_uImposeSpeed.w[1] = ((unsigned int*)p_stVector)[1];
-        pstDynamic->m_uImposeSpeed.w[2] = ((unsigned int*)p_stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uImposeSpeed.w, p_stVector);
         break;
     case eProc_AddSpeed:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 0);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x2000000, 1);
-        pstDynamic->m_uAddSpeed.w[0] = ((unsigned int*)p_stVector)[0];
-        pstDynamic->m_uAddSpeed.w[1] = ((unsigned int*)p_stVector)[1];
-        pstDynamic->m_uAddSpeed.w[2] = ((unsigned int*)p_stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uAddSpeed.w, p_stVector);
         break;
     case eProc_ProposeAbsoluteSpeed:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x100000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x200000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x400000, 1);
-        pstDynamic->m_uProposeSpeed.w[0] = ((unsigned int*)p_stVector)[0];
-        pstDynamic->m_uProposeSpeed.w[1] = ((unsigned int*)p_stVector)[1];
-        pstDynamic->m_uProposeSpeed.w[2] = ((unsigned int*)p_stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uProposeSpeed.w, p_stVector);
         break;
     case eProc_ImposeAbsoluteSpeed:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x20000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x40000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x80000, 1);
-        pstDynamic->m_uImposeSpeed.w[0] = ((unsigned int*)p_stVector)[0];
-        pstDynamic->m_uImposeSpeed.w[1] = ((unsigned int*)p_stVector)[1];
-        pstDynamic->m_uImposeSpeed.w[2] = ((unsigned int*)p_stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uImposeSpeed.w, p_stVector);
         break;
     case eProc_AddAbsoluteSpeed:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x800000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x1000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x2000000, 1);
-        pstDynamic->m_uAddSpeed.w[0] = ((unsigned int*)p_stVector)[0];
-        pstDynamic->m_uAddSpeed.w[1] = ((unsigned int*)p_stVector)[1];
-        pstDynamic->m_uAddSpeed.w[2] = ((unsigned int*)p_stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uAddSpeed.w, p_stVector);
         break;
     case eProc_MoveLimit:
         M_vSetFlag(pstDynamic->m_ulFlags, 0x4000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x8000000, 1);
         M_vSetFlag(pstDynamic->m_ulFlags, 0x10000000, 1);
-        pstDynamic->m_uLimit.w[0] = ((unsigned int*)p_stVector)[0];
-        pstDynamic->m_uLimit.w[1] = ((unsigned int*)p_stVector)[1];
-        pstDynamic->m_uLimit.w[2] = ((unsigned int*)p_stVector)[2];
+        MTH3D_M_vCopyVectorIdx(pstDynamic->m_uLimit.w, p_stVector);
         break;
     }
     return p_stTree;
@@ -2904,9 +2874,7 @@ tdstNodeInterpret_* fn_p_SetMechanicListParameter(HIE_tdstSuperObject_* p_SuperO
                 return p_stTree;
             pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
             MTH3D_M_vAddVector(&stVector.v, &pstDynamic->m_uStreamSpeed.v, p_stVector);
-            pstDynamic->m_uStreamSpeed.w[0] = stVector.w[0];
-            pstDynamic->m_uStreamSpeed.w[1] = stVector.w[1];
-            pstDynamic->m_uStreamSpeed.w[2] = stVector.w[2];
+            MTH3D_M_vCopyVectorIdx(pstDynamic->m_uStreamSpeed.w, stVector.w);
         }
         break;
     }
@@ -3005,9 +2973,7 @@ tdstNodeInterpret_* fn_p_stShadow(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
         break;
     case eProc_ChangeShadowVector:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        ((int*)&((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData->stSHWDeformationVector)[0] = ((int*)&stValue.uParam)[0];
-        ((int*)&((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData->stSHWDeformationVector)[1] = ((int*)&stValue.uParam)[1];
-        ((int*)&((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData->stSHWDeformationVector)[2] = ((int*)&stValue.uParam)[2];
+        MTH3D_M_vCopyVectorIdx(&((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData->stSHWDeformationVector, &stValue.uParam);
         break;
     default:
         return p_stTree;
@@ -3293,9 +3259,7 @@ inline void AI_vMulColumnsVector(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _p
     _xKX = _pK->xX;
     _xKY = _pK->xY;
     _xKZ = _pK->xZ;
-    ((unsigned int*)&Vtmp)[0] = ((unsigned int*)_pDst)[0];
-    ((unsigned int*)&Vtmp)[1] = ((unsigned int*)_pDst)[1];
-    ((unsigned int*)&Vtmp)[2] = ((unsigned int*)_pDst)[2];
+    MTH3D_M_vCopyVectorIdx(&Vtmp, _pDst);
     _pDst->xX = AI_xDotProduct(_xIX, Vtmp.xX, _xJX, Vtmp.xY, _xKX, Vtmp.xZ);
     _pDst->xY = AI_xDotProduct(_xIY, Vtmp.xX, _xJY, Vtmp.xY, _xKY, Vtmp.xZ);
     _pDst->xZ = AI_xDotProduct(_xIZ, Vtmp.xX, _xJZ, Vtmp.xY, _xKZ, Vtmp.xZ);

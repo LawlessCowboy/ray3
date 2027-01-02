@@ -242,7 +242,7 @@ void fn_vKillAllAlwaysModel(void)
     {
         if (g_bMinimalLoading == 0 && fn_bIsInFix(h_AlwaysModelChild->p_stAlwaysObject))
         {
-            fn_vDesinitOneObject(h_AlwaysModelChild->p_stAlwaysObject, 1);
+            fn_vDesinitOneObject(h_AlwaysModelChild->p_stAlwaysObject, OTI_MapLoaded);
         }
         h_AlwaysModelChild = h_AlwaysModelNextChild;
         h_AlwaysModelNextChild = (h_AlwaysModelChild != NULL) ? h_AlwaysModelChild->hNextBrotherDyn : NULL;

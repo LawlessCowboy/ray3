@@ -2173,6 +2173,7 @@ void impPS2glTexEnvfv(unsigned int target, unsigned int pname, float* params)
 
 void impPS2glTexEnviv(unsigned int target, unsigned int pname, int* params)
 {
+    int i;
     int iValue;
     float* pfParams;
     tag_GLtexture_set* pTex;
@@ -2194,10 +2195,10 @@ void impPS2glTexEnviv(unsigned int target, unsigned int pname, int* params)
             pTex = g_PS2glContext.pCurTexture;
             pfParams = (float*)params;
             pq = (quad*)&pTex->vTexEnvColor;
-            pq[0].f[0] = params[0] / 2147483648.0f;
-            pq[1].f[0] = params[1] / 2147483648.0f;
-            pq[2].f[0] = params[2] / 2147483648.0f;
-            pq[3].f[0] = params[3] / 2147483648.0f;
+            for (i = 0; i < 4; i++)
+            {
+                pq[i].f[0] = params[i] / 2147483648.0f;
+            }
         }
     }
 }
@@ -4094,6 +4095,7 @@ void impPS2glTexParameterfv(unsigned int target, unsigned int pname, float* para
 
 void impPS2glTexParameteriv(unsigned int target, unsigned int pname, int* params)
 {
+    int i;
     tag_GLtexture* pTex;
 
     switch (pname)
@@ -4108,10 +4110,10 @@ void impPS2glTexParameteriv(unsigned int target, unsigned int pname, int* params
         pTex = PS2glGetTargetTexture(target);
         if (!pTex)
             return;
-        pTex->vTexBorderColor[0] = params[0] / 2147483648.0f;
-        pTex->vTexBorderColor[1] = params[1] / 2147483648.0f;
-        pTex->vTexBorderColor[2] = params[2] / 2147483648.0f;
-        pTex->vTexBorderColor[3] = params[3] / 2147483648.0f;
+        for (i = 0; i < 4; i++)
+        {
+            pTex->vTexBorderColor[i] = params[i] / 2147483648.0f;
+        }
         break;
     }
     PS2glTexMarkChanged(target);

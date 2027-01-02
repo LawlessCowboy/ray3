@@ -657,6 +657,7 @@ void impPS2glDepthRange(double zNear, double zFar);
 #pragma optimization_level 4
 void PS2glGenRotationMatrix(float angle, float x, float y, float z, float (*m)[4])
 {
+    int i;
     float mag, s, c;
     float xs, ys, zs, one_c;
 
@@ -690,9 +691,10 @@ void PS2glGenRotationMatrix(float angle, float x, float y, float z, float (*m)[4
     m[1][2] = y * z * one_c + xs;
     m[2][2] = c + z * z * one_c;
     m[3][2] = 0.0f;
-    m[0][3] = 0.0f;
-    m[1][3] = 0.0f;
-    m[2][3] = 0.0f;
+    for (i = 0; i < 3; i++)
+    {
+        m[i][3] = 0.0f;
+    }
     m[3][3] = 1.0f;
 }
 #pragma pop
@@ -789,11 +791,12 @@ void impPS2glScaled(double x, double y, double z)
 
 void impPS2glScalef(float x, float y, float z)
 {
+    int i;
     float* param0 = (float*)*g_PS2glContext.pCurMatrix;
-    param0[0] *= x; param0[4] *= y; param0[8] *= z;
-    param0[1] *= x; param0[5] *= y; param0[9] *= z;
-    param0[2] *= x; param0[6] *= y; param0[10] *= z;
-    param0[3] *= x; param0[7] *= y; param0[11] *= z;
+    for (i = 0; i < 4; i++)
+    {
+        param0[i] *= x; param0[i + 4] *= y; param0[i + 8] *= z;
+    }
     g_PS2glContext.bMatrixChanged = 1;
 }
 
@@ -957,6 +960,7 @@ void PS2glBoundingSphereParameters(float fov, float aspect, float zNear, float z
 
 void PS2glGenOrthoMatrix(float (*m)[4], float left, float right, float bottom, float top, float zNear, float zFar)
 {
+    int i;
     float fDivFN;
     float fDivTB;
     float fDivRL;
@@ -976,9 +980,10 @@ void PS2glGenOrthoMatrix(float (*m)[4], float left, float right, float bottom, f
     m[1][2] = 0.0f;
     m[2][2] = fDivFN + fDivFN;
     m[3][2] = fDivFN * (zFar + zNear);
-    m[0][3] = 0.0f;
-    m[1][3] = 0.0f;
-    m[2][3] = 0.0f;
+    for (i = 0; i < 3; i++)
+    {
+        m[i][3] = 0.0f;
+    }
     m[3][3] = 1.0f;
 }
 

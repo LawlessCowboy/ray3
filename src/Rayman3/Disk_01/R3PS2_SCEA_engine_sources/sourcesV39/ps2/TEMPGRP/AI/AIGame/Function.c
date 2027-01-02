@@ -1896,9 +1896,7 @@ inline void MTH3D_M_vCrossProductVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstV
 inline void MTH3D_M_vMulScalarVectorInPlace(MTH3D_tdstVector_* VectDest, float xScalar, MTH3D_tdstVector_* VectA)
 {
     float* p_xD = (float*)VectDest; /* unused: keeps the normalised vector in memory, as retail does */
-    VectDest->xX = xScalar * VectA->xX;
-    VectDest->xY = xScalar * VectA->xY;
-    VectDest->xZ = xScalar * VectA->xZ;
+    MTH3D_M_vMulScalarVector(VectDest, xScalar, VectA);
 }
 
 inline float MTH3D_M_xSqrVector(MTH3D_tdstVector_* VectA)
@@ -3338,7 +3336,7 @@ void fn_vReinitActors(HIE_tdstSuperObject_* hSuperObj)
     if (hSuperObj->ulTypeOfLinkedObject == 2)
     {
         tdstBrain_* hBrain = ((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_Brain; if (hBrain)
-            fn_vReinitAIWithFlags(hBrain->p_stMind, 0);
+            fn_vReinitAIWithFlags(hBrain->p_stMind, OTI_WhenGameStart);
     }
     else
         for (hChild = HIE_fn_hGetSuperObjectFirstChild(hSuperObj),
@@ -3719,9 +3717,7 @@ tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(HIE_tdstSuperObject_* p_Supe
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     uVector.stVector = p_stValue->uDummy.uParam.stVectorValue;
     GLI_vSinusEffetOn3DVertex(&uVector.stVector, &uVector.stVector);
-    ((unsigned int*)p_stValue)[0] = uVector.a3_ulWord[0];
-    ((unsigned int*)p_stValue)[1] = uVector.a3_ulWord[1];
-    ((unsigned int*)p_stValue)[2] = uVector.a3_ulWord[2];
+    MTH3D_M_vCopyVectorIdx(p_stValue, uVector.a3_ulWord);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
