@@ -1,5 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\tempgrp\SND_R3\src\snd3d.cpp */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
 #include "r3/PS2GL.h"
 #include "r3/SNDTypes.h"
@@ -10,7 +13,6 @@ typedef struct CVarAccess CVarAccess;
 typedef struct _SND_tdstBlockEvent _SND_tdstBlockEvent;
 typedef struct less less;
 typedef struct stree stree;
-typedef struct _RollOffParam _RollOffParam;
 typedef struct CResObjParams CResObjParams;
 typedef struct CExtraEventActor CExtraEventActor;
 typedef struct CLinkActor CLinkActor;
@@ -44,11 +46,9 @@ namespace usnd { struct CUUID; }
 typedef usnd::CEventResData CEventResData;
 typedef struct streebase streebase;
 typedef struct CLinkCallbackResObjCont CLinkCallbackResObjCont;
-typedef struct _stVector _stVector;
 namespace usnd { struct CVar; }
 typedef usnd::CVar CVar;
 typedef struct CLinkTypeActorCont CLinkTypeActorCont;
-typedef union _SND_tduRefEvt _SND_tduRefEvt;
 typedef struct CIdObj CIdObj;
 typedef struct CSndVarType CSndVarType;
 
@@ -100,12 +100,6 @@ struct streebase {
 struct stree : streebase {
     sallocator allocator; /* +0xc */
     less key_compare; /* +0xd */
-};
-
-struct _RollOffParam {
-    int rDistSatur; /* +0x0 */
-    int rDistBackGround; /* +0x4 */
-    unsigned char ucBackgroundVol; /* +0x8 */
 };
 
 struct CResObjParams {
@@ -554,12 +548,6 @@ struct CLinkTypeActorCont : usnd::smap<int, CLinkTypeActor*, usnd::less<int>, us
     CActorResData* m_poStandardActorResData; /* +0x10 */
     CActorResData* m_poMusicActorResData; /* +0x14 */
     CResData* m_poMusicProgramResData; /* +0x18 */
-};
-
-union _SND_tduRefEvt {
-    float fTheme; /* +0x0: MWCC copies a union through its first member */
-    unsigned int Id; /* +0x0 */
-    _SND_tdstBlockEvent* pstPtr; /* +0x0 */
 };
 
 /* usnd::CVar is polymorphic (its vtable pointer occupies +0x0); the value

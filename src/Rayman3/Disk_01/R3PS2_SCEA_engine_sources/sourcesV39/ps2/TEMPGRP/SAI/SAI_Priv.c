@@ -1,55 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\SAI\SAI_Priv.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
 
-typedef struct SAI_tdstInternalStructure_ SAI_tdstInternalStructure_;
-typedef struct tdstPointerData_ tdstPointerData_;
-typedef struct tdstArrayData_ tdstArrayData_;
-typedef struct tdstBooleanData_ tdstBooleanData_;
-typedef union SAI_tduData_ SAI_tduData_;
-typedef struct SAI_tdstListEntry_ SAI_tdstListEntry_;
-
-struct SAI_tdstInternalStructure_ {
-    SAI_tdstListEntry_* p_stFirstEntry; /* +0x0 */
-    SAI_tdstListEntry_* p_stLastEntry; /* +0x4 */
-};
-
-struct tdstPointerData_ {
-    int p_vPointer; /* +0x0 */
-    unsigned short uwBlocAndModuleID; /* +0x4 */
-};
-
-struct tdstArrayData_ {
-    int p_ucPointer; /* +0x0 */
-    unsigned int ulArraySize; /* +0x4 */
-};
-
-struct tdstBooleanData_ {
-    unsigned char ucBitPosition; /* +0x0 */
-    /* The retail code loads this byte with a SIGNED byte load (lb) in
-       SAI_fn_bRestoreAnElementFromList, so the member is a plain char here
-       (the shared r3/SAI.h copy keeps the extracted 'unsigned char'). */
-    char ucCharData; /* +0x1 */
-};
-
-union SAI_tduData_ {
-    unsigned char ucCharData; /* +0x0 */
-    unsigned short uwShortData; /* +0x0 */
-    unsigned int ulLongData; /* +0x0 */
-    long i64Long64Data; /* +0x0 */
-    tdstPointerData_ stPointerData; /* +0x0 */
-    tdstArrayData_ stArrayData; /* +0x0 */
-    tdstBooleanData_ stBooleanData; /* +0x0 */
-};
-
-struct SAI_tdstListEntry_ {
-    SAI_tdstListEntry_* p_stNextEntry; /* +0x0 */
-    int p_vDataPointer; /* +0x4 */
-    SAI_tduData_ uData; /* +0x8 */
-    unsigned short eFlags; /* +0x10 */
-    unsigned char ucMemoryLevel; /* +0x12 */
-    unsigned char ucDummy; /* +0x13 */
-};
 
 /* Defined by Sai_main.c; this private TU accesses the shared SAI state. */
 extern SAI_tdstInternalStructure_ SAI_g_stInternalStructure;

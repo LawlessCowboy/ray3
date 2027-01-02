@@ -1,19 +1,19 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\Ago\AGO2_Mem.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
+#include "r3/DNM.h"
+#include "r3/WP.h"
+#include "r3/HIE.h"
+#include "r3/COL.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
+#include "r3/GLIMat.h"
+#include "r3/GMT.h"
 #include <stddef.h>
 
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
-typedef struct AGO2_MEM_HandleDescriptors_ AGO2_MEM_HandleDescriptors_;
 typedef struct AGO2_MEM_FreeZone_ AGO2_MEM_FreeZone_;
-
-struct AGO2_MEM_HandleDescriptors_ {
-    unsigned int Handle; /* +0x0 */
-    unsigned int Size; /* +0x4 */
-    int Pointer; /* +0x8 */
-    unsigned int Shrinked; /* +0xc */
-};
 
 struct AGO2_MEM_FreeZone_ {
     /* The retail code builds the address "&g_AGO2_MEM_FreeZones + 1" as a
@@ -29,23 +29,6 @@ struct AGO2_MEM_FreeZone_ {
     unsigned int Size; /* +0x8 */
 };
 
-struct MTH3D_tdstVector_ {
-    float xX;
-    float xY;
-    float xZ;
-};
-
-struct MTH4D_tdstMatrix_ {
-    char _pad[0x40];
-    MTH3D_tdstVector_ stPos;
-};
-
-struct HIE_tdstSuperObject_ {
-    char _pad[0x24];
-    MTH4D_tdstMatrix_* hGlobalMatrix;
-};
-
-typedef struct tdstNodeMainCharacter_ tdstNodeMainCharacter_;
 extern tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(void);
 extern HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(tdstNodeMainCharacter_* hMainCharNode);
 extern int printf(const char* format, ...);

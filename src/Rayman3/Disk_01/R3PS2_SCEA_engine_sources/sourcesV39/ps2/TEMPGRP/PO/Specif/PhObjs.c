@@ -1,43 +1,16 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\PO\Specif\PhObjs.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
+#include "r3/COL.h"
 #include <stddef.h>
-#include "r3/GEO.h"
 #include "r3/MOR.h"
 #include "r3/GLIMat.h"
 #include "r3/MTH3DVec.h"
 
-typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct PIC_tdstPickedObject_ PIC_tdstPickedObject_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-typedef struct COL_tdstBoundingSphere_ COL_tdstBoundingSphere_;
-typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
 
-struct COL_tdstBoundingSphere_ {
-    MTH4D_tdstVector_ stCenterPoint; /* +0x0 */
-    float xRadius; /* +0x10 */
-};
-
-struct PO_tdstPhysicalObject_ {
-    GEO_tdstVisualSet_* _hVisualSet; /* +0x0 */
-    tdstPhysicalCollSet_* _hCollideSet; /* +0x4 */
-    COL_tdstBoundingSphere_* _hVisualBoundingVolume; /* +0x8 */
-    COL_tdstBoundingSphere_* _hCollideBoundingVolume; /* +0xc */
-};
-
-typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
-
-typedef enum PIC_tdeModePicking_ {
-    PIC_C_ModePickingFace = 0,
-    PIC_C_ModePickingEdge = 1,
-    PIC_C_ModePickingPoint = 2,
-} PIC_tdeModePicking_;
-
-struct MAT_tdstTransformation_ {
-    int eType; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-    MTH4D_tdstMatrix_ stTransformMatrix; /* +0x10 */
-    MTH4D_tdstVector_ stScaleVector; /* +0x50 */
-};
 
 struct PIC_tdstPickedObject_ {
     PIC_tdeModePicking_ xModePicking; /* +0x0 */

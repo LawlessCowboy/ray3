@@ -1,23 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\ToolMatr.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
-#include "r3/MAT.h"
-#include "r3/MTH.h"
 #include "r3/MTH3DVec.h"
 
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct tdstViewportManagement_ tdstViewportManagement_;
-typedef struct tdstEngineStructure_ tdstEngineStructure_;
-
-struct tdstViewportManagement_ {
-    HIE_tdstSuperObject_* hActiveCamera; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* implicitly added by extractor; +0x4..0xf */
-};
-
-struct tdstEngineStructure_ {
-    unsigned char _extractor_padding_01[0x5f4]; /* implicitly added by extractor; +0x0..0x5f3 */
-    tdstViewportManagement_* a_hViewportArray; /* +0x5f4 */
-};
 
 tdstEngineStructure_ g_stEngineStructure;
 

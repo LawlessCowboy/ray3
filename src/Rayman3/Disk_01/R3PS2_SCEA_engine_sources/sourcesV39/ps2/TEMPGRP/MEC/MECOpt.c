@@ -1,7 +1,9 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\MEC\MECOpt.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
-#include "r3/GEO.h"
 #include "r3/GMT.h"
 #include "r3/HIE.h"
 #include "r3/DNM.h"
@@ -10,11 +12,6 @@
 #include "r3/DNMFlags.h"
 
 typedef struct DNM_stMecObstacle DNM_stMecObstacle;
-typedef struct GLI_tdstLight_ GLI_tdstLight_;
-typedef struct IPO_tdstInstanciatedPhysicalObject_ IPO_tdstInstanciatedPhysicalObject_;
-typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
-typedef struct SECT_tdstSector_ SECT_tdstSector_;
-typedef struct tdstEngineObject_ tdstEngineObject_;
 typedef struct anon_0 anon_0;
 typedef struct anon_1 anon_1;
 typedef struct stMACDPID stMACDPID;
@@ -87,20 +84,6 @@ struct DNM_stDynamics {
     DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock; /* +0x0 */
     DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock; /* +0x170 */
     DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock; /* +0x200 */
-};
-
-struct tdstBrain_ {
-    void* p_stMind; /* +0x0 */
-    GMT_tdstGameMaterial_* hLastCollidedGoThroughMaterial; /* +0x4 */
-    unsigned char bWarnMechanicsFlag; /* +0x8 */
-    unsigned char bActiveDuringTransition; /* +0x9 */
-};
-
-struct tdstEngineObject_ {
-    void* h_3dData; /* +0x0 */
-    void* h_StandardGame; /* +0x4 */
-    void* h_Dynam; /* +0x8 */
-    struct tdstBrain_* h_Brain; /* +0xc */
 };
 
 extern MTH3D_tdstVector_ g_stPersoMoveForCollision;

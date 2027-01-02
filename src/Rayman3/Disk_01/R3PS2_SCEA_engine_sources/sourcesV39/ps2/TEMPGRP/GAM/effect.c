@@ -1,10 +1,10 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\effect.c */
 
+#include "r3/HIE.h"
 #include <stddef.h>
 #include "r3/DNM.h"
 #include "r3/ENG.h"
 #include "r3/GEO.h"
-#include "r3/MAT.h"
 
 enum {
     DNM_ObsType_Nothing = 0,
@@ -16,7 +16,6 @@ enum {
 
 typedef struct DNM_stMecObstacle DNM_stMecObstacle;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
 
 int g_p_stCurrentMatrix;
 int HIE_g_hCurrentMatrix;
@@ -24,32 +23,6 @@ int HIE_g_a_hMatrixStack[50];
 int HIE_g_lNbMatrixInStack;
 int gp_stLight;
 
-typedef union HIE_tduLinkedObject_ HIE_tduLinkedObject_;
-
-union HIE_tduLinkedObject_ {
-    HIE_tdstSuperObject_* p_stSuperObject; /* +0x0 */
-    GEO_tdstGeometricObject_* p_stGeometricObject; /* +0x0 */
-    struct PO_tdstPhysicalObject_* p_stPhysicalObject; /* +0x0 */
-    struct IPO_tdstInstanciatedPhysicalObject_* p_stInstanciatedPhysicalObject; /* +0x0 */
-    struct SECT_tdstSector_* p_stSector; /* +0x0 */
-    tdstEngineObject_* p_stCharacter; /* +0x0 */
-    struct GLI_tdstLight_* p_stLight; /* +0x0 */
-    struct HIE_tdstModifierObject_* p_stModifierObject; /* +0x0 */
-    int p_Void; /* +0x0 */
-};
-
-struct HIE_tdstSuperObject_ {
-    unsigned int ulTypeOfLinkedObject; /* +0x0 */
-    HIE_tduLinkedObject_ hLinkedObject; /* +0x4 */
-    HIE_tdstSuperObject_* hFirstElementDyn; /* +0x8 */
-    HIE_tdstSuperObject_* hLastElementDyn; /* +0xc */
-    int lNumberOfElementsDyn; /* +0x10 */
-    HIE_tdstSuperObject_* hNextBrotherDyn; /* +0x14 */
-    HIE_tdstSuperObject_* hPrevBrotherDyn; /* +0x18 */
-    HIE_tdstSuperObject_* hFatherDyn; /* +0x1c */
-    MAT_tdstTransformation_* hLocalMatrix; /* +0x20 */
-    MAT_tdstTransformation_* hGlobalMatrix; /* +0x24 */
-};
 
 struct DNM_stMecObstacle {
     float m_xRate; /* +0x0 */

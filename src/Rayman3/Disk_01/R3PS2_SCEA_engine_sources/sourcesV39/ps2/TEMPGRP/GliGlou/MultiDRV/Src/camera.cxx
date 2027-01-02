@@ -3,90 +3,29 @@
 /* The retail unit was built as C: its debug records say "Language: C" and its
  * symbols carry no C++ ABI suffix, so the .cxx extension is compiled with the
  * C++ mode switched off. */
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
+#include "r3/DNM.h"
+#include "r3/WP.h"
+#include "r3/HIE.h"
+#include "r3/COL.h"
+#include "r3/IPT.h"
+#include "r3/MOR.h"
+#include "r3/GLIMat.h"
+#include "r3/GMT.h"
+
 #pragma cplusplus off
 
 #include <stddef.h>
 #include "r3/MTH3DVec.h"
 
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
 typedef struct GLD_tdstDeviceAttributes_ GLD_tdstDeviceAttributes_;
-typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
-typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
-typedef struct GLI_tdst2DVertex_ GLI_tdst2DVertex_;
-typedef struct MAT_tdstTransformation_ MAT_tdstTransformation_;
-typedef struct MTH3D_tdstVector_ MTH3D_tdstVector_;
-typedef struct GLI_tdstAligned2DVector_ GLI_tdstAligned2DVector_;
-typedef struct MTH4D_tdstVector_ MTH4D_tdstVector_;
-typedef struct MTH4D_tdstMatrix_ MTH4D_tdstMatrix_;
 typedef struct stRECT stRECT;
 typedef struct stPOINT stPOINT;
 
 struct stPOINT { int x; int y; };
 struct stRECT { int left, top, right, bottom; };
-struct MTH3D_tdstVector_ { float xX, xY, xZ; };
-struct MTH4D_tdstVector_ { float xX, xY, xZ, xW; } __attribute__((aligned(16)));
-struct MTH4D_tdstMatrix_ {
-    MTH4D_tdstVector_ stCol_0;
-    MTH4D_tdstVector_ stCol_1;
-    MTH4D_tdstVector_ stCol_2;
-    MTH4D_tdstVector_ stCol_3;
-};
-struct MAT_tdstTransformation_ {
-    int eType;                                     /* +0x0 */
-    unsigned char _extractor_padding_00[12];       /* +0x4..0xf */
-    MTH4D_tdstMatrix_ stTransformMatrix;           /* +0x10 */
-    MTH4D_tdstVector_ stScaleVector;               /* +0x50 */
-};
-struct GLI_tdst2DVertex_ { float xX, xY, xOoZ; };
-struct GLI_tdstAligned2DVector_ {
-    float xX;                   /* +0x0 */
-    float xY;                   /* +0x4 */
-    float xOoZ;                 /* +0x8 */
-    unsigned int ulPackedColor; /* +0xc */
-};
-struct GEO_tdstGeometricObject_ {
-    struct MTH3D_tdstVector_* d_stListOfPoints;        /* +0x0 */
-    struct MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
-    int d_dfVertexTransparency;                        /* +0x8 */
-    int d_xListOfElementsTypes;                        /* +0xc */
-    int d_stListOfElements;                            /* +0x10 */
-    void* d_stListOfEdges;                             /* +0x14 */
-    void* d_stListOfParallelBoxes;                     /* +0x18 */
-    unsigned int ulType;                               /* +0x1c */
-    short xNbPoints;                                   /* +0x20 */
-};
-
-struct GLD_tdstViewportAttributes_ {
-    unsigned int dwInitialHeight;      /* +0x0 */
-    unsigned int dwInitialWidth;       /* +0x4 */
-    unsigned int dwHeight;             /* +0x8 */
-    unsigned int dwWidth;              /* +0xc */
-    unsigned int dwTopInPix;           /* +0x10 */
-    unsigned int dwBottomInPix;        /* +0x14 */
-    unsigned int dwLeftInPix;          /* +0x18 */
-    unsigned int dwRightInPix;         /* +0x1c */
-    unsigned int dwTopInPixForClip;    /* +0x20 */
-    unsigned int dwBottomInPixForClip; /* +0x24 */
-    unsigned int dwLeftInPixForClip;   /* +0x28 */
-    unsigned int dwRightInPixForClip;  /* +0x2c */
-    unsigned int dwWidthInPercent;     /* +0x30 */
-    unsigned int dwHeightInPercent;    /* +0x34 */
-    unsigned int dwClipTopInPix;       /* +0x38 */
-    unsigned int dwClipBottomInPix;    /* +0x3c */
-    unsigned int dwClipLeftInPix;      /* +0x40 */
-    unsigned int dwClipRightInPix;     /* +0x44 */
-    unsigned int dwClipTopInPerMille;  /* +0x48 */
-    unsigned int dwClipBottomInPerMille; /* +0x4c */
-    unsigned int dwClipLeftInPerMille; /* +0x50 */
-    unsigned int dwClipRightInPerMille; /* +0x54 */
-    int iOffsetPosX;                   /* +0x58 */
-    int iOffsetPosY;                   /* +0x5c */
-    int p_cVirtualScreen;              /* +0x60 */
-    int lPitch;                        /* +0x64 */
-    int p_vSpecificToXD;               /* +0x68 */
-    short hDevice;                     /* +0x6c */
-    short hViewport;                   /* +0x6e */
-};
 
 struct GLD_tdstDeviceAttributes_ {
     unsigned int dwHeight;             /* +0x0 */
@@ -106,33 +45,6 @@ struct GLD_tdstDeviceAttributes_ {
     stPOINT pClientOnPrimary;          /* +0x38 */
     stRECT rtClientRect;               /* +0x40 */
     stRECT rtWindowRect;               /* +0x50 */
-};
-
-struct GLI_tdstCamera_ {
-    int lCameraMode;                               /* +0x0 */
-    unsigned char _extractor_padding_00[12];       /* +0x4..0xf */
-    MAT_tdstTransformation_ stMatrix;              /* +0x10 */
-    float xAlphaX;                                 /* +0x70 */
-    float xAlphaY;                                 /* +0x74 */
-    float xNear;                                   /* +0x78 */
-    float xFar;                                    /* +0x7c */
-    float xScreen;                                 /* +0x80 */
-    GLI_tdst2DVertex_ stScale;                     /* +0x84 */
-    GLI_tdst2DVertex_ stTrans;                     /* +0x90 */
-    float xXProjectionRatio;                       /* +0x9c */
-    float xYProjectionRatio;                       /* +0xa0 */
-    MTH3D_tdstVector_ stNormPlaneLeft;             /* +0xa4 */
-    float xDistPlaneLeft;                          /* +0xb0 */
-    MTH3D_tdstVector_ stNormPlaneRight;            /* +0xb4 */
-    float xDistPlaneRight;                         /* +0xc0 */
-    MTH3D_tdstVector_ stNormPlaneUp;               /* +0xc4 */
-    float xDistPlaneUp;                            /* +0xd0 */
-    MTH3D_tdstVector_ stNormPlaneDown;             /* +0xd4 */
-    float xDistPlaneDown;                          /* +0xe0 */
-    float xRatio;                                  /* +0xe4 */
-    unsigned char ucCameraTransparency;            /* +0xe8 */
-    float xTranspDist;                             /* +0xec */
-    unsigned char bCameraIsMirrored;               /* +0xf0 */
 };
 
 /* External engine entry points used by this unit. */

@@ -1,100 +1,15 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\State.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
+#include "r3/WP.h"
+#include "r3/FIL.h"
 #include <stddef.h>
 
-typedef struct LST2_tdstAnchorTotdxHandleToTransitionOpt LST2_tdstAnchorTotdxHandleToTransitionOpt;
-typedef struct LST2_tdstAnchorTotdxHandleToProhibitOpt LST2_tdstAnchorTotdxHandleToProhibitOpt;
-typedef struct tdstState_ tdstState_;
-typedef struct tdstEvent_ tdstEvent_;
-typedef struct stMorphData stMorphData;
-typedef struct tdstEventInTable_ tdstEventInTable_;
-typedef struct tdstProhibit_ tdstProhibit_;
-typedef struct tdstAnim3d_ tdstAnim3d_;
-typedef struct tdstTransition_ tdstTransition_;
-
-struct LST2_tdstAnchorTotdxHandleToTransitionOpt {
-    tdstTransition_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct LST2_tdstAnchorTotdxHandleToProhibitOpt {
-    tdstProhibit_* hFirstElementOpt; /* +0x0 */
-    int lNumberOfElementsOpt; /* +0x4 */
-};
-
-struct tdstState_ {
-    tdstAnim3d_* p_stAnim; /* +0x0 */
-    LST2_tdstAnchorTotdxHandleToTransitionOpt hForTransitionArray; /* +0x4 */
-    LST2_tdstAnchorTotdxHandleToProhibitOpt hForProhibitArray; /* +0xc */
-    tdstState_* h_NextState; /* +0x14 */
-    int h_LinkedMechanicsIdCard; /* +0x18 */
-    int szLevelList; /* +0x1c */
-    int szAnimationSectionName; /* +0x20 */
-    unsigned char ucRepeatAnimation; /* +0x24 */
-    signed char scSpeedAnim; /* +0x25 */
-    unsigned char ucTransitionStatusFlag; /* +0x26 */
-    unsigned char ucCustomBits; /* +0x27 */
-};
-
-struct tdstEvent_ {
-    tdstEventInTable_* p_stfEventInTBL; /* +0x0 */
-    unsigned short usEventNumberInTBL; /* +0x4 */
-    unsigned short uwFrameNumber; /* +0x6 */
-    unsigned short uwChannelNumber; /* +0x8 */
-    unsigned short uwIsLocalized; /* +0xa */
-};
-
-struct stMorphData {
-    unsigned short uwChannelNumber; /* +0x0 */
-    unsigned short uwFrameNumber; /* +0x2 */
-    unsigned char ucNbTarget; /* +0x4 */
-    unsigned char ucAlign[3]; /* +0x5 */
-    short a_xIndexTargetMT[10]; /* +0x8 */
-    unsigned char a_ucMorphingAmountMT[10]; /* +0x1c */
-};
-
-struct tdstEventInTable_ {
-    int p_xEvent; /* +0x0 */
-    unsigned char ucTypeOfEvent; /* +0x4 */
-    unsigned char ucPriority; /* +0x5 */
-    unsigned char ucFirstCall; /* +0x6 */
-    unsigned char ucPeriod; /* +0x7 */
-    unsigned int u32SemaphoreId; /* +0x8 */
-};
-
-struct tdstProhibit_ {
-    tdstState_* h_ProhibitedState; /* +0x0 */
-};
-
-struct tdstAnim3d_ {
-    unsigned short uwNumberOfFrames; /* +0x0 */
-    unsigned char ucFrameRate; /* +0x2 */
-    unsigned char ucMaxNumberOfElements; /* +0x3 */
-    tdstEvent_* d_stAnimEvent; /* +0x4 */
-    stMorphData* d_stMorphDataArray; /* +0x8 */
-    unsigned short uwNumOfA3dGENERAL; /* +0xc */
-    unsigned char ucNumberOfEvents; /* +0xe */
-    unsigned char ucFlagMergeAnim; /* +0xf */
-};
-
-struct tdstTransition_ {
-    tdstState_* h_TargetState; /* +0x0 */
-    tdstState_* h_StateToGo; /* +0x4 */
-    unsigned char ucLinkingType; /* +0x8 */
-};
 
 /* g_stObjectTypes is defined in ObjType.c. */
-typedef struct tdstObjectTypeElement_ tdstObjectTypeElement_;
-typedef struct LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn {
-    tdstObjectTypeElement_* hFirstElementDyn; /* +0x0 */
-    tdstObjectTypeElement_* hLastElementDyn; /* +0x4 */
-    int lNumberOfElementsDyn; /* +0x8 */
-} LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn;
-typedef struct tdstObjectType_ {
-    LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn hFamilyType; /* +0x0 */
-    LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn hModelType; /* +0xc */
-    LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn hPersonalType; /* +0x18 */
-} tdstObjectType_;
+
 extern tdstObjectType_ g_stObjectTypes;
 
 /* The functions below are in their original source-line order (retail

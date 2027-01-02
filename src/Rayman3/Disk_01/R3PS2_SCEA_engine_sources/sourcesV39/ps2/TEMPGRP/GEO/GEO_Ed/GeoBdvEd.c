@@ -1,51 +1,15 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GEO\GEO_Ed\GeoBdvEd.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
-#include "r3/MAT.h"
 #include "r3/MTH3DVec.h"
 
-typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
-typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
-typedef struct GEO_tdstElementSprite_ GEO_tdstElementSprite_;
 typedef struct GEO_tdstSprite_ GEO_tdstSprite_;
 typedef struct MTH2D_tdstVector_ MTH2D_tdstVector_;
-typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
 typedef struct GEO_tdstIndexedSprite_ GEO_tdstIndexedSprite_;
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
-typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
-typedef struct GEO_tdstIndexedSphere_ GEO_tdstIndexedSphere_;
-typedef struct GEO_tdstElementSpheres_ GEO_tdstElementSpheres_;
-
-typedef struct GEO_tdstTripledIndex_ {
-    short a3_xIndex[3]; /* +0x0 */
-} GEO_tdstTripledIndex_;
-struct GEO_tdstElementIndexedTriangles_ {
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    short xNbElementUV; /* +0x6 */
-    short xNbUVStages; /* +0x8 */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripled; /* +0xc */
-};
-
-struct GEO_tdstEdge_ {
-    short xPoints[2]; /* +0x0 */
-    MTH3D_tdstVector_ st_VectorPoints[2]; /* +0x4 */
-};
-
-struct GEO_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct GEO_tdstElementSprite_ {
-    GEO_tdstIndexedSprite_* d_stListOfSprites; /* +0x0 */
-    short xNbSprites; /* +0x4 */
-    short xIndexOfParallelBox; /* +0x6 */
-    char cFastDraw; /* +0x8 */
-    int p_stOwnerObject; /* +0xc */
-};
 
 struct GEO_tdstSprite_ {
     short xNbSprites; /* +0x0 */
@@ -61,11 +25,6 @@ struct MTH2D_tdstVector_ {
     float xY; /* +0x4 */
 };
 
-struct ACP_tdst2DUVValues_ {
-    float xU; /* +0x0 */
-    float xV; /* +0x4 */
-};
-
 struct GEO_tdstIndexedSprite_ {
     GEO_tdstSprite_* hSprite; /* +0x0 */
     MTH2D_tdstVector_ stSize; /* +0x4 */
@@ -73,49 +32,6 @@ struct GEO_tdstIndexedSprite_ {
     ACP_tdst2DUVValues_ stUVpos; /* +0x18 */
     ACP_tdst2DUVValues_ stUVsize; /* +0x20 */
     short xCenterPoint; /* +0x28 */
-};
-
-struct GEO_tdstGeometricObject_ {
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
-    MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
-    int d_dfVertexTransparency; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    GEO_tdstElementIndexedTriangles_** d_stListOfElements; /* +0x10 */
-    GEO_tdstEdge_* d_stListOfEdges; /* +0x14 */
-    GEO_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    unsigned int ulType; /* +0x1c */
-    short xNbPoints; /* +0x20 */
-    short xNbElements; /* +0x22 */
-    short xNbEdges; /* +0x24 */
-    short xNbParallelBoxes; /* +0x26 */
-    float xBoudingSphereRadius; /* +0x28 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x2c..0x2f */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x30 */
-    GEO_tdstDoubledIndex_* d_stListOfEdgesDI; /* +0x40 */
-    short xNbEdgesDI; /* +0x44 */
-    short xNbOctreeEdges; /* +0x46 */
-    int bUsedForShadowDrawing; /* +0x48 */
-    int bUsedForShadowCreating; /* +0x4c */
-    int pSDC_Data; /* +0x50 */
-    unsigned int bIsStatic; /* +0x54 */
-    unsigned int glDisplayList; /* +0x58 */
-    unsigned char bVTForSinus; /* +0x5c */
-};
-
-struct GEO_tdstDoubledIndex_ {
-    short a2_xIndex[2]; /* +0x0 */
-};
-
-struct GEO_tdstIndexedSphere_ {
-    float xRadius; /* +0x0 */
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x4 */
-    short xCenterPoint; /* +0x8 */
-};
-
-struct GEO_tdstElementSpheres_ {
-    GEO_tdstIndexedSphere_* d_stListOfSpheres; /* +0x0 */
-    short xNbSpheres; /* +0x4 */
-    short xIndexOfParallelBox; /* +0x6 */
 };
 
 int gs_hVisualMaterial;

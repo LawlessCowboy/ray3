@@ -1,14 +1,12 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Menu.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
-#include "r3/GEO.h"
-#include "r3/MTH.h"
 
 typedef struct anon_1 anon_1;
 typedef struct anon_0 anon_0;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
-typedef struct GLI_tdstAnimatedTextureNode_ GLI_tdstAnimatedTextureNode_;
-typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 
 struct anon_1 {
@@ -30,43 +28,6 @@ struct anon_0 {
     unsigned int ulSetMaterialFunction; /* +0x44 */
     float fScaleU; /* +0x48 */
     float fScaleV; /* +0x4c */
-};
-
-struct GLI_tdstTexture_ {
-    int bIsAvailable; /* +0x0 */
-    int lTextureQuality; /* +0x4 */
-    int p_vBitMap; /* +0x8 */
-    int p_vColorTable; /* +0xc */
-    int p_stSpecParam; /* +0x10 */
-    int lTextureCaps; /* +0x14 */
-    unsigned short lHeight; /* +0x18 */
-    unsigned short lWidth; /* +0x1a */
-    unsigned short lRealHeight; /* +0x1c */
-    unsigned short lRealWidth; /* +0x1e */
-    float fAddU; /* +0x20 */
-    float fAddV; /* +0x24 */
-    int lIncrementIsEnable; /* +0x28 */
-    unsigned int lChromakeyColorRGBA; /* +0x2c */
-    unsigned int ulBlendColorRGBA; /* +0x30 */
-    int lNumberOfLod; /* +0x34 */
-    unsigned int lCompressionCounter; /* +0x38 */
-    unsigned int lTypeOfCompression; /* +0x3c */
-    unsigned int lTypeOfMipMapping; /* +0x40 */
-    GLI_tdstTexture_* p_TextureOfSubstitution; /* +0x44 */
-    unsigned char ucBilinearMode; /* +0x48 */
-    unsigned char ucCylingMode; /* +0x49 */
-    char a255_cFileName[128]; /* +0x4a */
-};
-
-struct GLI_tdstAnimatedTextureNode_ {
-    GLI_tdstTexture_* p_stTexture; /* +0x0 */
-    float xDisplayTime; /* +0x4 */
-    GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode; /* +0x8 */
-};
-
-struct ACP_tdst2DUVValues_ {
-    float xU; /* +0x0 */
-    float xV; /* +0x4 */
 };
 
 struct GLI_tdstMaterial_ {
@@ -100,13 +61,6 @@ int GLI_gp_stMenuBackgroundElement;
 float ga_fColor1_PC[3];
 float ga_fColor2_PC[3];
 float ga_fColor3_PC[3];
-
-typedef struct MAT_tdstTransformation_ {
-    int eType; /* +0x0 */
-    unsigned char _extractor_padding_00[12]; /* +0x4..0xf */
-    float stTransformMatrix[4][4]; /* +0x10 */
-    float stScaleVector[4]; /* +0x50 */
-} MAT_tdstTransformation_;
 
 extern MAT_tdstTransformation_ g_aDEF_stMatrixStack[1];
 extern int g_lNbMatrixInStack;

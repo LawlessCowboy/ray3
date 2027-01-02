@@ -1,53 +1,11 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\Tex.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
-#include "r3/MTH.h"
 #include "r3/GLIMat.h"
 
-typedef struct GLI_tdstCamera_ GLI_tdstCamera_;
-typedef struct GLI_tdstTexture_ GLI_tdstTexture_;
-typedef struct tdstGliCaps_ tdstGliCaps_;
-
-struct GLI_tdstTexture_ {
-    int bIsAvailable; /* +0x0 */
-    int lTextureQuality; /* +0x4 */
-    int p_vBitMap; /* +0x8 */
-    int p_vColorTable; /* +0xc */
-    int p_stSpecParam; /* +0x10 */
-    int lTextureCaps; /* +0x14 */
-    unsigned short lHeight; /* +0x18 */
-    unsigned short lWidth; /* +0x1a */
-    unsigned short lRealHeight; /* +0x1c */
-    unsigned short lRealWidth; /* +0x1e */
-    float fAddU; /* +0x20 */
-    float fAddV; /* +0x24 */
-    int lIncrementIsEnable; /* +0x28 */
-    unsigned int lChromakeyColorRGBA; /* +0x2c */
-    unsigned int ulBlendColorRGBA; /* +0x30 */
-    int lNumberOfLod; /* +0x34 */
-    unsigned int lCompressionCounter; /* +0x38 */
-    unsigned int lTypeOfCompression; /* +0x3c */
-    unsigned int lTypeOfMipMapping; /* +0x40 */
-    GLI_tdstTexture_* p_TextureOfSubstitution; /* +0x44 */
-    unsigned char ucBilinearMode; /* +0x48 */
-    unsigned char ucCylingMode; /* +0x49 */
-    char a255_cFileName[128]; /* +0x4a */
-};
-
-struct tdstGliCaps_ {
-    unsigned int ulSize; /* +0x0 */
-    unsigned int ulDriverCaps; /* +0x4 */
-    unsigned int ulTextureCaps; /* +0x8 */
-    unsigned int ulSurfaceCaps; /* +0xc */
-    unsigned int ulMemoryCaps; /* +0x10 */
-    unsigned int ulTextureMaxSize; /* +0x14 */
-    unsigned int ulTotalTextureMemory; /* +0x18 */
-    unsigned int ulTotalVideoMemory; /* +0x1c */
-    unsigned int ulTotalAGPMemory; /* +0x20 */
-    unsigned int ulTexturePerChannelMemory[4]; /* +0x24 */
-    unsigned char ucPrimarySurfacePixelFormat; /* +0x34 */
-    float fRefreshRate; /* +0x38 */
-};
 
 int g_lTextureMode = 6;
 GLI_tdstTexture_ gst_Texture;
@@ -64,24 +22,6 @@ int gs_aDEFTableOfTextureMemoryChannels;
 tdstGliCaps_ GLI_g_stCaps;
 int gs_lNumberOfTextureToCreate;
 unsigned char g_ucGEOModuleId;
-
-typedef struct GLI_tdst2DVertex_ {
-    float xX; /* +0x0 */
-    float xY; /* +0x4 */
-    float xOoZ; /* +0x8 */
-} GLI_tdst2DVertex_;
-
-struct GLI_tdstCamera_ {
-    int lCameraMode; /* +0x0 */
-    unsigned char _padding_04[0x6c]; /* +0x4..0x6f (stMatrix etc.) */
-    float xAlphaX; /* +0x70 */
-    float xAlphaY; /* +0x74 */
-    float xNear; /* +0x78 */
-    float xFar; /* +0x7c */
-    float xScreen; /* +0x80 */
-    GLI_tdst2DVertex_ stScale; /* +0x84 */
-    GLI_tdst2DVertex_ stTrans; /* +0x90 */
-};
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */

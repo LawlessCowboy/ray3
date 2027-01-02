@@ -2,13 +2,14 @@
 /* Language: C++ */
 /* Compiler: MW MIPS C Compiler */
 
+#include "r3/PS2GL.h"
+#include "r3/SNDTypes.h"
 #include <stddef.h>
 
 /* Recovered aggregate layouts from MWCC debug type records. */
 typedef struct CVarAccess CVarAccess;
 typedef struct CResObj CResObj;
 typedef struct _Node _Node;
-typedef struct V3Ds V3Ds;
 typedef struct CVolumeActorModifier CVolumeActorModifier;
 typedef struct CLinkCallbackResObj CLinkCallbackResObj;
 typedef struct CProgramContext CProgramContext;
@@ -22,7 +23,6 @@ typedef struct CResType CResType;
 typedef struct sstring sstring;
 typedef struct CResData CResData;
 typedef struct CUUID CUUID;
-typedef struct C2DParams C2DParams;
 typedef struct iterator iterator;
 typedef struct const_iterator const_iterator;
 typedef struct C3DDirection C3DDirection;
@@ -57,12 +57,6 @@ struct _Node {
     _Node* _pNext; /* +0x0 */
     _Node* _pPrev; /* +0x4 */
     CLinkCallbackResObj* _Value; /* +0x8 */
-};
-
-struct V3Ds {
-    float fX; /* +0x0 */
-    float fY; /* +0x4 */
-    float fZ; /* +0x8 */
 };
 
 struct CVolumeActorModifier {
@@ -143,13 +137,6 @@ struct sstring {
 struct CResData : CRefIdObj {
     unsigned int m_uiVersionId; /* +0x10 */
     sstring m_strName; /* +0x14 */
-};
-
-struct C2DParams {
-    float m_fPan; /* +0x0 */
-    float m_fPitch; /* +0x4 */
-    float m_fVol; /* +0x8 */
-    float m_fSpace; /* +0xc */
 };
 
 struct iterator {
