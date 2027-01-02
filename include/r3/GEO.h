@@ -57,7 +57,7 @@ struct GEO_tdstElementIndexedTriangles_ {
     struct ACP_tdst2DUVValues_* d_stListOfElementUV; /* +0x18 */
     GEO_tdstTripledIndex_* d_stListOfFacesEdges; /* +0x1c */
     GEO_tdstTripledIndex_* d_stListOfFacesAdjacent; /* +0x20 */
-    int d_stListOfIndexUsedByThisElement; /* +0x24 */
+    short* d_stListOfIndexUsedByThisElement; /* +0x24 */
     short xNumberOfIndexsUsed; /* +0x28 */
     short xIndexOfParallelBox; /* +0x2a */
     unsigned int glDisplayList; /* +0x2c */
@@ -70,8 +70,8 @@ struct GEO_tdstGeometricObject_ {
     MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
     MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
     int d_dfVertexTransparency; /* +0x8 */
-    int d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
+    short* d_xListOfElementsTypes; /* +0xc */
+    void** d_stListOfElements; /* +0x10 */
     GEO_tdstEdge_* d_stListOfEdges; /* +0x14 */
     GEO_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
     unsigned int ulType; /* +0x1c */
@@ -87,7 +87,7 @@ struct GEO_tdstGeometricObject_ {
     short xNbOctreeEdges; /* +0x46 */
     int bUsedForShadowDrawing; /* +0x48 */
     int bUsedForShadowCreating; /* +0x4c */
-    int pSDC_Data; /* +0x50 */
+    struct SDC_VertexArrays_* pSDC_Data; /* +0x50 */
     unsigned int bIsStatic; /* +0x54 */
     unsigned int glDisplayList; /* +0x58 */
     unsigned char bVTForSinus; /* +0x5c */
@@ -106,7 +106,7 @@ struct GEO_tdstVisualSet_ {
     float xLastDistance; /* +0x0 */
     short xNbLodDefinitions; /* +0x4 */
     short xType; /* +0x6 */
-    int d_xThresholdsTable; /* +0x8 */
+    float* d_xThresholdsTable; /* +0x8 */
     GEO_tduVSObject_* d_p_stLodDefinitions; /* +0xc */
     int d_hRLI; /* +0x10 */
     int lNumberOfRLI; /* +0x14 */

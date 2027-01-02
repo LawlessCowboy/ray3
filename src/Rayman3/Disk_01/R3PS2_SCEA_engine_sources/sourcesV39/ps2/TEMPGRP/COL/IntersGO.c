@@ -1,8 +1,11 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\IntersGO.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
+#include "r3/COL.h"
 #include <stddef.h>
 #include "r3/GMT.h"
-#include "r3/MAT.h"
 #include "r3/GLIMat.h"
 #include "r3/MTH3DVec.h"
 
@@ -40,82 +43,9 @@ inline float MTH_xDot3(float _x1, float _x2, float _y1, float _y2, float _z1, fl
 extern void* memcpy(void*, const void*, size_t);
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct GEO_tdstEdge_ GEO_tdstEdge_;
-typedef struct GEO_tdstElementAlignedBoxes_ GEO_tdstElementAlignedBoxes_;
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
-typedef struct GEO_tdstParallelBox_ GEO_tdstParallelBox_;
-typedef struct COL_tdstOctreeNode_ COL_tdstOctreeNode_;
-typedef struct COL_tdstTripledIndex_ COL_tdstTripledIndex_;
 typedef struct COL_tdstElementIndexedTriangles_ COL_tdstElementIndexedTriangles_;
 typedef struct COL_tdstElementSpheres_ COL_tdstElementSpheres_;
-typedef struct COL_tdstElementAlignedBoxes_ COL_tdstElementAlignedBoxes_;
-typedef struct GEO_tdstDoubledIndex_ GEO_tdstDoubledIndex_;
-typedef struct COL_tdstDoubledIndex_ COL_tdstDoubledIndex_;
-typedef struct GEO_tdstIndexedSphere_ GEO_tdstIndexedSphere_;
-typedef struct GEO_tdstIndexedAlignedBox_ GEO_tdstIndexedAlignedBox_;
-typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
-typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
-typedef struct GEO_tdstTripledIndex_ GEO_tdstTripledIndex_;
-typedef struct GEO_tdstElementSpheres_ GEO_tdstElementSpheres_;
 typedef struct COL_tdstIndexedSphere_ COL_tdstIndexedSphere_;
-typedef struct COL_tdstIndexedAlignedBox_ COL_tdstIndexedAlignedBox_;
-typedef struct ACP_tdst2DUVValues_ ACP_tdst2DUVValues_;
-typedef struct COL_tdstOctree_ COL_tdstOctree_;
-typedef struct COL_tdstParallelBox_ COL_tdstParallelBox_;
-
-struct GEO_tdstEdge_ {
-    short xPoints[2]; /* +0x0 */
-    MTH3D_tdstVector_ st_VectorPoints[2]; /* +0x4 */
-};
-
-struct GEO_tdstElementAlignedBoxes_ {
-    GEO_tdstIndexedAlignedBox_* d_stListOfAlignedBoxes; /* +0x0 */
-    short xNbAlignedBoxes; /* +0x4 */
-    short xIndexOfParallelBox; /* +0x6 */
-};
-
-struct GEO_tdstGeometricObject_ {
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x0 */
-    MTH3D_tdstVector_* d_stListOfPointsNormals; /* +0x4 */
-    int d_dfVertexTransparency; /* +0x8 */
-    short* d_xListOfElementsTypes; /* +0xc */
-    void** d_stListOfElements; /* +0x10 */
-    GEO_tdstEdge_* d_stListOfEdges; /* +0x14 */
-    GEO_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    unsigned int ulType; /* +0x1c */
-    short xNbPoints; /* +0x20 */
-    short xNbElements; /* +0x22 */
-    short xNbEdges; /* +0x24 */
-    short xNbParallelBoxes; /* +0x26 */
-    float xBoudingSphereRadius; /* +0x28 */
-    unsigned char _extractor_padding_00[4]; /* implicitly added by extractor; +0x2c..0x2f */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x30 */
-    GEO_tdstDoubledIndex_* d_stListOfEdgesDI; /* +0x40 */
-    short xNbEdgesDI; /* +0x44 */
-    short xNbOctreeEdges; /* +0x46 */
-    int bUsedForShadowDrawing; /* +0x48 */
-    int bUsedForShadowCreating; /* +0x4c */
-    int pSDC_Data; /* +0x50 */
-    unsigned int bIsStatic; /* +0x54 */
-    unsigned int glDisplayList; /* +0x58 */
-    unsigned char bVTForSinus; /* +0x5c */
-};
-
-struct GEO_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct COL_tdstOctreeNode_ {
-    MTH3D_tdstVector_ stMinPart; /* +0x0 */
-    MTH3D_tdstVector_ stMaxPart; /* +0xc */
-    COL_tdstOctreeNode_** p_pstChildList; /* +0x18 */
-    short* d_xFaceIndexList; /* +0x1c */
-};
-
-struct COL_tdstTripledIndex_ {
-    short a3_xIndex[3]; /* +0x0 */
-};
 
 struct COL_tdstElementIndexedTriangles_ {
     GMT_tdstGameMaterial_* hMaterial; /* +0x0 */
@@ -136,103 +66,10 @@ struct COL_tdstElementSpheres_ {
     short xIndexOfParallelBox; /* +0x6 */
 };
 
-struct COL_tdstElementAlignedBoxes_ {
-    COL_tdstIndexedAlignedBox_* d_stListOfAlignedBoxes; /* +0x0 */
-    short xNbAlignedBoxes; /* +0x4 */
-    short xIndexOfParallelBox; /* +0x6 */
-};
-
-struct GEO_tdstDoubledIndex_ {
-    short a2_xIndex[2]; /* +0x0 */
-};
-
-struct COL_tdstDoubledIndex_ {
-    short a2_xIndex[2]; /* +0x0 */
-};
-
-struct GEO_tdstIndexedSphere_ {
-    float xRadius; /* +0x0 */
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x4 */
-    short xCenterPoint; /* +0x8 */
-};
-
-struct GEO_tdstIndexedAlignedBox_ {
-    short xMinPoint; /* +0x0 */
-    short xMaxPoint; /* +0x2 */
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x4 */
-};
-
-struct GEO_tdstElementIndexedTriangles_ {
-    GLI_tdstMaterial_* hVisualMaterial; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    short xNbElementUV; /* +0x6 */
-    short xNbUVStages; /* +0x8 */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripled; /* +0xc */
-    GEO_tdstTripledIndex_* d_stListOfFacesTripledIndexUV; /* +0x10 */
-    MTH3D_tdstVector_* d_stListOfFacesNormals; /* +0x14 */
-    ACP_tdst2DUVValues_* d_stListOfElementUV; /* +0x18 */
-    GEO_tdstTripledIndex_* d_stListOfFacesEdges; /* +0x1c */
-    GEO_tdstTripledIndex_* d_stListOfFacesAdjacent; /* +0x20 */
-    int d_stListOfIndexUsedByThisElement; /* +0x24 */
-    short xNumberOfIndexsUsed; /* +0x28 */
-    short xIndexOfParallelBox; /* +0x2a */
-    unsigned int glDisplayList; /* +0x2c */
-    int p_xSpecialValue; /* +0x30 */
-    unsigned char bVisibleInPortal; /* +0x34 */
-    unsigned int pVertexArrays[4]; /* +0x38 */
-};
-
-struct COL_tdstCollideObject_ {
-    short xNbPoints; /* +0x0 */
-    short xNbElements; /* +0x2 */
-    short xNbParallelBoxes; /* +0x4 */
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x8 */
-    short* d_xListOfElementsTypes; /* +0xc */
-    void** d_stListOfElements; /* +0x10 */
-    COL_tdstOctree_* p_stOctree; /* +0x14 */
-    COL_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    float xBoudingSphereRadius; /* +0x1c */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x20 */
-};
-
-struct GEO_tdstTripledIndex_ {
-    short a3_xIndex[3]; /* +0x0 */
-};
-
-struct GEO_tdstElementSpheres_ {
-    GEO_tdstIndexedSphere_* d_stListOfSpheres; /* +0x0 */
-    short xNbSpheres; /* +0x4 */
-    short xIndexOfParallelBox; /* +0x6 */
-};
-
 struct COL_tdstIndexedSphere_ {
     float xRadius; /* +0x0 */
     GMT_tdstGameMaterial_* hMaterial; /* +0x4 */
     short xCenterPoint; /* +0x8 */
-};
-
-struct COL_tdstIndexedAlignedBox_ {
-    short xMinPoint; /* +0x0 */
-    short xMaxPoint; /* +0x2 */
-    GMT_tdstGameMaterial_* hMaterial; /* +0x4 */
-};
-
-struct ACP_tdst2DUVValues_ {
-    float xU; /* +0x0 */
-    float xV; /* +0x4 */
-};
-
-struct COL_tdstOctree_ {
-    COL_tdstOctreeNode_* p_stOctreeRoot; /* +0x0 */
-    short xNbFaces; /* +0x4 */
-    unsigned short* d_xElementBasesTable; /* +0x8 */
-    MTH3D_tdstVector_ stMinBoundingBox; /* +0xc */
-    MTH3D_tdstVector_ stMaxBoundingBox; /* +0x18 */
-};
-
-struct COL_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
 };
 
 unsigned int g_xMask;
@@ -421,8 +258,8 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVector_*
 
         for (xNodeIndex = 0; xNodeIndex < xNumberOfSelectedNodes; xNodeIndex++)
         {
-            xNbElements = *((short*)aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
-            p_xListIndex = (unsigned char*)(((short*)aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList) + 1);
+            xNbElements = *(aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
+            p_xListIndex = (unsigned char*)((aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList) + 1);
 
             for (xIndex = 0; xIndex < xNbElements; xIndex++)
             {
@@ -724,8 +561,8 @@ unsigned char INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(MTH3D_tdstVe
 
         for (xNodeIndex = 0; xNodeIndex < xNumberOfSelectedNodes; xNodeIndex++)
         {
-            xNbElements = *((short*)aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
-            p_xListIndex = (unsigned char*)(((short*)aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList) + 1);
+            xNbElements = *(aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
+            p_xListIndex = (unsigned char*)((aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList) + 1);
 
             for (xIndex = 0; xIndex < xNbElements; xIndex++)
             {

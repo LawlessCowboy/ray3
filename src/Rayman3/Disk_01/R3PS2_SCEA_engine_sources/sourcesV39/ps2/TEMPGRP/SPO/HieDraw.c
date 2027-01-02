@@ -274,7 +274,7 @@ void GLI_vPopLightsInViewport(int lUnused, unsigned int lNbLightsToPop);
 void fn_vSendOneModuleToViewPort(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSuperObject_* _hSprObj, int _lDrawMask);
 void GLIPS2_vSendCharacterVisualSetToViewport(GEO_tdstVisualSet_* p_stVisualSet, int lDrawModeMask);
 void GLI_lSendVisualSetToViewportWithRLI2(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstVisualSet_* p_stVisualSet, int lUnused, int lDrawModeMask, void* hISI);
-int IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
+void* IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
 
 inline void HIE_fn_vSendCharacterModuleToViewPortPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSuperObject_* _hSprObj, int _DrawMask)
 {
@@ -294,7 +294,7 @@ inline void HIE_fn_vSendCharacterModuleToViewPortPS2(GLD_tdstViewportAttributes_
                 GLIPS2_vSendCharacterVisualSetToViewport(PO_fn_hGetVisualSet(_hSprObj->hLinkedObject.p_stPhysicalObject), _DrawMask);
             else if (_hSprObj->ulTypeOfLinkedObject == 0x20)
             {
-                hRLI = (void*)IPO_fn_hGetRadiosity(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject);
+                hRLI = IPO_fn_hGetRadiosity(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject);
                 GLI_lSendVisualSetToViewportWithRLI2(_hVpt,
                     PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0,
                     _DrawMask, hRLI);
@@ -405,7 +405,7 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdstViewportAttributes_* _hVpt, HIE_t
     if (bBoxBoundingVolume)
         hParallelBox = (COL_tdstParallelBox_*)_hSprObj->hVisualBoundingVolume;
     else
-        hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hVisualBoundingVolume;
+        hBoundingSphere = _hSprObj->hVisualBoundingVolume;
 
     if (bBoxBoundingVolume && hParallelBox)
     {
@@ -480,7 +480,7 @@ void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSu
         if (_hSprObj->lNumberOfElementsDyn > 0)
         {
             hStdGame = _hSprObj->hLinkedObject.p_stCharacter->h_StandardGame;
-            hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hVisualBoundingVolume;
+            hBoundingSphere = _hSprObj->hVisualBoundingVolume;
             if (hBoundingSphere)
             {
                 MTH3D_M_vCopyVectorIdx(stSphereCenter.i, &hBoundingSphere->stCenterPoint);
@@ -745,7 +745,7 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
         GLI_g_NbSkinsForThisCharacter = 0;
     }
 
-    hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hVisualBoundingVolume;
+    hBoundingSphere = _hSprObj->hVisualBoundingVolume;
     if (hBoundingSphere != NULL)
     {
         p_stSphereCenter = (MTH3D_tdstVector_*)&hBoundingSphere->stCenterPoint;

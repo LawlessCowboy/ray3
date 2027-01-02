@@ -741,7 +741,7 @@ void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror)
             p_stObject = PO_fn_hGetVisualSet(hPO)->d_p_stLodDefinitions->p_stGeometricObject;
             for (i = 0; i < p_stObject->xNbElements; i++)
             {
-                switch (((short*)p_stObject->d_xListOfElementsTypes)[i])
+                switch (p_stObject->d_xListOfElementsTypes[i])
                 {
                 case 1:
                 {

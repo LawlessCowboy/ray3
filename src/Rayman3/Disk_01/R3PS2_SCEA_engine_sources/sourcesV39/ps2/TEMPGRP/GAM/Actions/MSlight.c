@@ -1,5 +1,6 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\Actions\MSlight.c */
 
+#include "r3/AIIds.h"
 #include <stddef.h>
 #include "r3/AI.h"
 #include "r3/LST2.h"
@@ -119,17 +120,6 @@ typedef enum MAT_tdeTranformationType_ {
     MAT_eTransform_ComplexRotationScale = 8,
     MAT_eTransform_Undefined = 9,
 } MAT_tdeTranformationType_;
-
-typedef enum tdeObjectTreeInit_ {
-    OTI_WhenGameStart = 0,
-    OTI_MapLoaded = 1,
-    OTI_ReinitTheMap = 2,
-    OTI_LoadSavedGame = 3,
-    OTI_PlayerDead = 4,
-    OTI_WhenGoOutOfZone = 4,
-    OTI_Always = 4,
-    OTI_AlwaysCreated = 5,
-} tdeObjectTreeInit_;
 
 struct tdstMSLight_ {
     unsigned char bLocalLight; /* +0x0 */

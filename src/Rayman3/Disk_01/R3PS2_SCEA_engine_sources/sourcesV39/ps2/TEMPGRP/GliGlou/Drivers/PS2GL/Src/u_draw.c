@@ -2123,7 +2123,7 @@ void GLI_v_DrawMirrorSuperObject(GLD_tdstViewportAttributes_* p_stVpt, HIE_tdstS
                         GLI_BIG_GLOBALS_p_stObj = (int)pObj;
                         for (j = 0; j < pObj->xNbElements; j++)
                         {
-                            if (((short*)pObj->d_xListOfElementsTypes)[j] == 1)
+                            if (pObj->d_xListOfElementsTypes[j] == 1)
                             {
                                 p_stEIT = ((GEO_tdstElementIndexedTriangles_**)pObj->d_stListOfElements)[j];
                                 if (p_stEIT)

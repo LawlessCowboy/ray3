@@ -369,7 +369,7 @@ int GLD_bCreateViewport(short hDev, GLD_tdstViewportAttributes_* pstViewAttrib, 
     fn_vUpdateViewportSizesInPixels(pstDev, pstView);
     pstView->stViewAttrib.dwInitialHeight = pstView->stViewAttrib.dwHeight;
     pstView->stViewAttrib.dwInitialWidth = pstView->stViewAttrib.dwWidth;
-    pstView->stViewAttrib.p_vSpecificToXD = 0;
+    pstView->stViewAttrib.p_vSpecificToXD = NULL;
     pstView->stViewAttrib.p_cVirtualScreen = 0;
     pstView->stViewAttrib.lPitch = -1;
 
@@ -531,7 +531,7 @@ int GLD_bGiveSpecificAttributesToViewport(short hDev, short hVP, void* p_vSpecAt
     pstDev = g_pstGLDDevices[hDev];
     lVP = hVP % 16;
     pstVP = ((GLD_stViewport**)&pstDev->pstViewports[0])[(short)lVP];
-    pstVP->stViewAttrib.p_vSpecificToXD = (int)p_vSpecAttrib;
+    pstVP->stViewAttrib.p_vSpecificToXD = p_vSpecAttrib;
     return 1;
 }
 

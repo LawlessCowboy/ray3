@@ -41,7 +41,7 @@ void GLI_lSendVisualSetToViewportWithRLI2Flag(GLD_tdstViewportAttributes_* p_stV
 void* GLI_hComputeBlendRLI(GEO_tdstVisualSet_* hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, short xNumISILOD, float xPercent);
 void ISI_fn_vFreeISI(void* _hISI);
 void GLI_lSendVisualSetToViewport2(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstVisualSet_* p_stVisualSet, int lUnused, int lDrawModeMask);
-int IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
+void* IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
 PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
 void GLI_lSendVisualSetToViewportWithRLI2(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstVisualSet_* p_stVisualSet, int lUnused, int lDrawModeMask, void* hISI);
 void GLI_fn_vDrawMirror(int bMirror);
@@ -108,7 +108,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSup
     {
         hIPO = _hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject;
         g_lDisplayPriority = _hSprObj->lDisplayPrioriry;
-        hRad = (void*)IPO_fn_hGetRadiosity(hIPO);
+        hRad = IPO_fn_hGetRadiosity(hIPO);
         GLI_lSendVisualSetToViewportWithRLI2(_hVpt,
             PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0,
             _lDrawMask, hRad);
@@ -117,7 +117,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSup
     {
         if (bViewingInMirror)
         {
-            hRad = (void*)IPO_fn_hGetRadiosity(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject);
+            hRad = IPO_fn_hGetRadiosity(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject);
             GLI_fn_vDrawMirror(1);
             GLI_lSendVisualSetToViewportWithRLI2(_hVpt,
                 PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0,

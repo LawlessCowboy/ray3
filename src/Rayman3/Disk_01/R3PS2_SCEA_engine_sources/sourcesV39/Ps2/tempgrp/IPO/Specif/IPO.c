@@ -31,14 +31,14 @@ extern int scePadInfoMode(int, int, int, int);
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void fn_vUpdateIsFfbTable(unsigned char _ucJoyNb);
 HIE_tdstSuperObject_* fn_hGetPortalCamera(IPO_tdstInstanciatedPhysicalObject_* hIPO);
-int IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
+void* IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
 
 PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
 {
     return _hInstanciatedPhysicalObject->_hPhysicalObject;
 }
 
-int IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
+void* IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
 {
     return _hInstanciatedPhysicalObject->_hCurrentRadiosity;
 }

@@ -1,5 +1,6 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\GameMain.c */
 
+#include "r3/AIIds.h"
 #include <stddef.h>
 #include "r3/MTH.h"
 #include "r3/DNMFlags.h"
@@ -279,17 +280,6 @@ struct tdstEngineStructure_ {
     unsigned char _pad_01[0x1b76 - 0xf0];
     char cCameraMode; /* +0x1b76 */
 };
-
-typedef enum tdeObjectTreeInit_ {
-    OTI_WhenGameStart = 0,
-    OTI_MapLoaded = 1,
-    OTI_ReinitTheMap = 2,
-    OTI_LoadSavedGame = 3,
-    OTI_PlayerDead = 4,
-    OTI_WhenGoOutOfZone = 4,
-    OTI_Always = 4,
-    OTI_AlwaysCreated = 5,
-} tdeObjectTreeInit_;
 
 typedef struct tdstStructureHandleFunction_ {
     void (*p_fn_vCopyCloneMSFunction)(tdstEngineObject_*, tdstEngineObject_*); /* +0x0 */

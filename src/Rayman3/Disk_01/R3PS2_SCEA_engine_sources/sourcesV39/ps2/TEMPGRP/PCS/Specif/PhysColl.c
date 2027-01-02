@@ -1,83 +1,13 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\PCS\Specif\PhysColl.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
+#include "r3/HIE.h"
 #include <stddef.h>
 #include "r3/COL.h"
 #include "r3/MOR.h"
 
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct PO_tdstPhysicalObject_ PO_tdstPhysicalObject_;
-typedef struct tdstPhysicalCollSet_ tdstPhysicalCollSet_;
-typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
-typedef struct tdstEngineObject_ tdstEngineObject_;
-typedef struct tdst3dData_ tdst3dData_;
-typedef struct tdstObjectsTablesList_ tdstObjectsTablesList_;
-typedef struct tdstObjectsTableElement_ tdstObjectsTableElement_;
-typedef struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn;
-typedef union HIE_tduLinkedObject_ HIE_tduLinkedObject_;
-
-struct tdstPhysicalCollSet_ {
-    COL_tdstCollideObject_* hZdm; /* +0x0 */
-    COL_tdstCollideObject_* hZdd; /* +0x4 */
-    COL_tdstCollideObject_* hZde; /* +0x8 */
-    COL_tdstCollideObject_* hZdr; /* +0xc */
-};
-
-struct GEO_tdstVisualSet_ {
-    float xLastDistance; /* +0x0 */
-    short xNbLodDefinitions; /* +0x4 */
-    short xType; /* +0x6 */
-    float* d_xThresholdsTable; /* +0x8 */
-    GEO_tdstGeometricObject_** d_p_stLodDefinitions; /* +0xc */
-};
-
-struct GEO_tdstGeometricObject_ {
-    unsigned char _extractor_padding_00[0x20]; /* implicitly added by extractor; +0x0..0x1f */
-    short xNbPoints; /* +0x20 */
-};
-
-struct tdstObjectsTableElement_ {
-    MTH3D_tdstVector_* p_stCustomZoom; /* +0x0 */
-    int h_Target; /* +0x4 */
-    unsigned int uwChannelNumber; /* +0x8 */
-    unsigned short wTypeOfTarget; /* +0xc */
-    unsigned char ucPhoneme; /* +0xe */
-    unsigned char ucIntensity; /* +0xf */
-    unsigned char ucExpression; /* +0x10 */
-};
-
-struct tdstObjectsTablesList_ {
-    tdstObjectsTableElement_* d_stObjectsTable; /* +0x0 */
-};
-
-struct tdst3dData_ {
-    unsigned char _extractor_padding_00[0x10]; /* implicitly added by extractor; +0x0..0xf */
-    tdstObjectsTablesList_* h_CurrentObjectsTable; /* +0x10 */
-    unsigned char _extractor_padding_01[0xc4]; /* implicitly added by extractor; +0x14..0xd7 */
-    LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphChannelList; /* +0xd8 */
-};
-
-struct tdstEngineObject_ {
-    tdst3dData_* h_3dData; /* +0x0 */
-};
-
-union HIE_tduLinkedObject_ {
-    PO_tdstPhysicalObject_* p_stPhysicalObject; /* +0x0 */
-    tdstEngineObject_* p_stCharacter; /* +0x0 */
-    int p_Void; /* +0x0 */
-};
-
-struct HIE_tdstSuperObject_ {
-    unsigned int ulTypeOfLinkedObject; /* +0x0 */
-    HIE_tduLinkedObject_ hLinkedObject; /* +0x4 */
-};
-
-struct PO_tdstPhysicalObject_ {
-    GEO_tdstVisualSet_* _hVisualSet; /* +0x0 */
-    tdstPhysicalCollSet_* _hCollideSet; /* +0x4 */
-    COL_tdstBoundingSphere_* _hVisualBoundingVolume; /* +0x8 */
-    COL_tdstBoundingSphere_* _hCollideBoundingVolume; /* +0xc */
-};
 
 extern MOR_stMorphStruct_ g_MorphTasksList[50];
 
@@ -214,8 +144,8 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xSta
                 (float)j)->xNbPoints)
             {
                 printf("***** MORPHING IMPOSSIBLE : %d != %d *******\n",
-                    pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j]->xNbPoints,
-                    pEndPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j]->xNbPoints);
+                    pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints,
+                    pEndPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints);
                 return -1;
             }
         }
@@ -286,7 +216,7 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xSta
     for (j = 0; j < GLI_lGetVisualSetNumbertOfLOD(pNewPhysicalObject->_hVisualSet); j++)
     {
         pNewPhysicalObject->_hVisualSet->d_xThresholdsTable[j] = mp->pOriginalPhysicalObject->_hVisualSet->d_xThresholdsTable[j];
-        pNewPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j] = MOR_fn_xCopyGeometricObjectForMorph(mp->pOriginalPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j]);
+        pNewPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject = MOR_fn_xCopyGeometricObjectForMorph(mp->pOriginalPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject);
     }
 
     fn_vPutMorphElementInChannel(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,

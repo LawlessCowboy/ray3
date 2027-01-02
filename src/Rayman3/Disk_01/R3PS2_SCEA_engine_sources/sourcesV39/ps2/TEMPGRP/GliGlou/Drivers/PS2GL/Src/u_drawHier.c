@@ -655,7 +655,7 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
 void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, unsigned int Index);
 int GLI_vDMAObjectIsCompliant(GEO_tdstGeometricObject_* pObj);
 void GLI_vDMAPreparePO();
-int IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
+void* IPO_fn_hGetRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
 void IPO_fn_vComputeRadiosity(IPO_tdstInstanciatedPhysicalObject_* _hIPO);
 ISI_tdstColor_* ISI_fn_dGetVertexRLILOD(void* _hISI, short _xNumISILOD);
 int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD);
@@ -765,7 +765,7 @@ void GLI_PS2GL_BuildSpecifForPO(PO_tdstPhysicalObject_* PO)
             pObj->bIsStatic = 0;
             GLI_BIG_GLOBALS_p_stObj = (int)pObj;
             for (j = 0; j < pObj->xNbElements; j++) {
-                if (((short*)pObj->d_xListOfElementsTypes)[j] != 1) {
+                if (pObj->d_xListOfElementsTypes[j] != 1) {
                     continue;
                 }
                 p_stEIT = ((GEO_tdstElementIndexedTriangles_**)pObj->d_stListOfElements)[j];
@@ -802,7 +802,7 @@ void GLI_vInspectObjectForShadow(GEO_tdstGeometricObject_* p_stObj)
 
     HasShadowLOD = 0;
     for (xElementCounter = 0; xElementCounter < p_stObj->xNbElements; xElementCounter++) {
-        if (((short*)p_stObj->d_xListOfElementsTypes)[xElementCounter] == 1) {
+        if (p_stObj->d_xListOfElementsTypes[xElementCounter] == 1) {
             GLI_tdstMaterial_* hMat = ((GEO_tdstElementIndexedTriangles_**)p_stObj->d_stListOfElements)[xElementCounter]->hVisualMaterial;
             if (GLI_bIsShadowMaterial(hMat)) {
                 HasShadowLOD = 1;
@@ -867,7 +867,7 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
                             }
                             for (iNbElement = 0; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
                                 if (p_ObjectsTableElement->wTypeOfTarget == 0) {
-                                    hVisualSet = PO_fn_hGetVisualSet((PO_tdstPhysicalObject_*)p_ObjectsTableElement->h_Target);
+                                    hVisualSet = PO_fn_hGetVisualSet(p_ObjectsTableElement->h_Target);
                                     if (hVisualSet != NULL) {
                                         if (hVisualSet->xType == 0) {
                                             if (hVisualSet->xNbLodDefinitions == 0) {
@@ -933,10 +933,10 @@ void GLI_vCleanGeoObj(GEO_tdstGeometricObject_* pObj)
         for (j = 0, iTypeOffset = 0, iElementOffset = 0;
              j < pObj->xNbElements;
              iTypeOffset += 2, iElementOffset += 4, j++) {
-            if (*(short*)(pObj->d_xListOfElementsTypes + iTypeOffset) != 1) {
+            if (*(short*)((int)pObj->d_xListOfElementsTypes + iTypeOffset) != 1) {
                 continue;
             }
-            p_stEIT = *(GEO_tdstElementIndexedTriangles_**)(pObj->d_stListOfElements + iElementOffset);
+            p_stEIT = *(GEO_tdstElementIndexedTriangles_**)((int)pObj->d_stListOfElements + iElementOffset);
             if (p_stEIT == NULL) {
                 continue;
             }
@@ -962,10 +962,10 @@ int GLI_fn_vInitGeometricObjectFromArray(GEO_tdstGeometricObject_* pObj)
         for (j = 0, iTypeOffset = 0, iElementOffset = 0;
              j < pObj->xNbElements;
              iTypeOffset += 2, iElementOffset += 4, j++) {
-            if (*(short*)(pObj->d_xListOfElementsTypes + iTypeOffset) != 1) {
+            if (*(short*)((int)pObj->d_xListOfElementsTypes + iTypeOffset) != 1) {
                 continue;
             }
-            p_stEIT = *(GEO_tdstElementIndexedTriangles_**)(pObj->d_stListOfElements + iElementOffset);
+            p_stEIT = *(GEO_tdstElementIndexedTriangles_**)((int)pObj->d_stListOfElements + iElementOffset);
             if (p_stEIT == NULL) {
                 continue;
             }
@@ -1038,7 +1038,7 @@ void GLI_vCleanDispTemporaryDataSPO(HIE_tdstSuperObject_* _hSprObj)
                         }
                         for (iNbElement = 0; iNbElement < p_stObjectTable->wNumberOfElement; iNbElement++) {
                             if (p_ObjectsTableElement->wTypeOfTarget == 0) {
-                                hVisualSet = PO_fn_hGetVisualSet((PO_tdstPhysicalObject_*)p_ObjectsTableElement->h_Target);
+                                hVisualSet = PO_fn_hGetVisualSet(p_ObjectsTableElement->h_Target);
                                 if (hVisualSet != NULL) {
                                     if (hVisualSet->xType == 0) {
                                         if (hVisualSet->xNbLodDefinitions == 0) {
@@ -1338,7 +1338,7 @@ void GLI_vDMABufferParseTreeForThisSector(HIE_tdstSuperObject_* pSO)
             PO = hIPO->_hPhysicalObject;
             if (PO != NULL)
             {
-                hISI = (void*)IPO_fn_hGetRadiosity(hIPO);
+                hISI = IPO_fn_hGetRadiosity(hIPO);
                 IPO_fn_vComputeRadiosity(hIPO);
                 if (hISI != NULL)
                 {
@@ -1454,7 +1454,7 @@ void GLI_vDMAPreparePO(HIE_tdstSuperObject_* pSO, PO_tdstPhysicalObject_* PO)
 
         for (j = 0; j < pObj->xNbElements; j++)
         {
-            if (((short*)pObj->d_xListOfElementsTypes)[j] != 1)
+            if (pObj->d_xListOfElementsTypes[j] != 1)
                 continue;
             p_stEIT = ((GEO_tdstElementIndexedTriangles_**)pObj->d_stListOfElements)[j];
             if (p_stEIT == NULL)
@@ -1542,8 +1542,8 @@ int GLI_vDMAObjectIsCompliant(GEO_tdstGeometricObject_* pObj)
     for (j = 0, iTypeOffset = 0, iElementOffset = 0;
          j < pObj->xNbElements;
          iTypeOffset += 2, iElementOffset += 4, j++) {
-        if (*(short*)(pObj->d_xListOfElementsTypes + iTypeOffset) == 1) {
-            p_stEIT = *(GEO_tdstElementIndexedTriangles_**)(pObj->d_stListOfElements + iElementOffset);
+        if (*(short*)((int)pObj->d_xListOfElementsTypes + iTypeOffset) == 1) {
+            p_stEIT = *(GEO_tdstElementIndexedTriangles_**)((int)pObj->d_stListOfElements + iElementOffset);
             if ((p_stEIT != NULL) && (p_stEIT->hVisualMaterial != NULL) &&
                 ((p_stEIT->hVisualMaterial->lNumberOfDisplayNode >= 2) ||
                  (p_stEIT->hVisualMaterial->lMaterialAdditionnalType & 6))) {

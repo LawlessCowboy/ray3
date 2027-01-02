@@ -1,23 +1,15 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\MultiDRV\Src\WatrPlan.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
-#include "r3/MTH.h"
 #include "r3/MTH3DVec.h"
 
-typedef struct GEO_tdstGeometricObject_ GEO_tdstGeometricObject_;
-typedef struct GEO_tdstVisualSet_ GEO_tdstVisualSet_;
-typedef struct GEO_tdstColor_ GEO_tdstColor_;
 typedef union GLI_tdstSinEffectAmp_ GLI_tdstSinEffectAmp_;
 typedef union GLI_tdstWaterPlaneColor_ GLI_tdstWaterPlaneColor_;
 typedef union GLI_tdstWaterPlaneNormale_ GLI_tdstWaterPlaneNormale_;
 typedef union GLI_tdstFloatInt_ GLI_tdstFloatInt_;
-
-struct GEO_tdstColor_ {
-    float xR; /* +0x0 */
-    float xG; /* +0x4 */
-    float xB; /* +0x8 */
-    float xA; /* +0xc */
-};
 
 /* A scalar with both an int and a float view: the retail code stores raw
  * float bit patterns with integer stores. */
@@ -99,16 +91,6 @@ char g_cSinusEffectState;
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 float powf(float x, float y);
 float cosf(float x);
-
-struct GEO_tdstVisualSet_ {
-    float xLastDistance;                            /* +0x0 */
-    short xNbLodDefinitions;                        /* +0x4 */
-    short xType;                                    /* +0x6 */
-    GEO_tdstGeometricObject_** d_xThresholdsTable;  /* +0x8 */
-    void** d_p_stLodDefinitions;                    /* +0xc */
-    void* d_hRLI;                                   /* +0x10 */
-    int lNumberOfRLI;                               /* +0x14 */
-};
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
@@ -368,22 +350,22 @@ void GLI_vRestoreSinusContext(void)
 
 GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(int lNbLOD)
 {
-    GEO_tdstGeometricObject_** ppGeo;
+    float* pxThreshold;
     short xLodCounter;
     GEO_tdstVisualSet_* p_stLocalVS;
-    void** ppLod;
+    GEO_tduVSObject_* p_stLod;
 
     p_stLocalVS = (GEO_tdstVisualSet_*)HMU_fn_p_vMalloc(sizeof(GEO_tdstVisualSet_), 1);
     if (p_stLocalVS == NULL)
         return NULL;
 
-    ppGeo = (GEO_tdstGeometricObject_**)HMU_fn_p_vMalloc(lNbLOD * sizeof(GEO_tdstGeometricObject_*), 1);
-    p_stLocalVS->d_xThresholdsTable = ppGeo;
+    pxThreshold = (float*)HMU_fn_p_vMalloc(lNbLOD * sizeof(float), 1);
+    p_stLocalVS->d_xThresholdsTable = pxThreshold;
     if (p_stLocalVS->d_xThresholdsTable == NULL)
         return NULL;
 
-    ppLod = (void**)HMU_fn_p_vMalloc(lNbLOD * sizeof(void*), 1);
-    p_stLocalVS->d_p_stLodDefinitions = ppLod;
+    p_stLod = (GEO_tduVSObject_*)HMU_fn_p_vMalloc(lNbLOD * sizeof(GEO_tduVSObject_), 1);
+    p_stLocalVS->d_p_stLodDefinitions = p_stLod;
 
     if (p_stLocalVS->d_p_stLodDefinitions == NULL)
         return NULL;

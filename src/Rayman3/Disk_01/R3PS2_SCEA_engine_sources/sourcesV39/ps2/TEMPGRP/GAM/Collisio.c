@@ -130,8 +130,8 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject_* hCharacter, CO
             return;
     }
 
-    hBoundingVolumeCharacter = (COL_tdstBoundingSphere_*)hCharacter->hCollideBoundingVolume;
-    hBoundingVolumeStaticCharacter = (COL_tdstBoundingSphere_*)hStaticCharacter->hCollideBoundingVolume;
+    hBoundingVolumeCharacter = hCharacter->hCollideBoundingVolume;
+    hBoundingVolumeStaticCharacter = hStaticCharacter->hCollideBoundingVolume;
     if (hBoundingVolumeCharacter && hBoundingVolumeStaticCharacter)
     {
         if (!COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(hBoundingVolumeCharacter, p_stEndMatrix,
@@ -222,7 +222,7 @@ void COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject_* _hCharacter, H
     }
     else
     {
-        hBoundingSphereStatic = (COL_tdstBoundingSphere_*)_hCharacter->hCollideBoundingVolume;
+        hBoundingSphereStatic = _hCharacter->hCollideBoundingVolume;
         xBackupSphereRadius = hBoundingSphereStatic->xRadius;
         hBoundingSphereStatic->xRadius = xBackupSphereRadius + MTH3D_M_xNorm3(xDX, xDY, xDZ);
     }
@@ -276,7 +276,7 @@ void COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject_* _hCharacter, H
     if ((unsigned char)(_hCharacter->ulFlags & 0x10))
         memcpy((COL_tdstParallelBox_*)_hCharacter->hCollideBoundingVolume, &stBackupParallelBox, sizeof(COL_tdstParallelBox_));
     else
-        ((COL_tdstBoundingSphere_*)_hCharacter->hCollideBoundingVolume)->xRadius = xBackupSphereRadius;
+        _hCharacter->hCollideBoundingVolume->xRadius = xBackupSphereRadius;
 }
 
 void COL_fn_vStaticCollisionWithPartOfTreeForSector(HIE_tdstSuperObject_* _p_stEngineObj, HIE_tdstSuperObject_* _p_stSuperObj, COL_tdstCollideObject_* _p_stDynamicGeoColl, MAT_tdstTransformation_* _p_stStartMatrix, MAT_tdstTransformation_* _p_stEndMatrix)
@@ -291,7 +291,7 @@ void COL_fn_vStaticCollisionWithPartOfTreeForSector(HIE_tdstSuperObject_* _p_stE
     if (_p_stSuperObj->ulFlags & 0x1)
         return;
 
-    hBoundingVolumeCharacter = (COL_tdstBoundingSphere_*)_p_stEngineObj->hCollideBoundingVolume;
+    hBoundingVolumeCharacter = _p_stEngineObj->hCollideBoundingVolume;
     if ((unsigned char)(_p_stSuperObj->ulFlags & 0x10))
     {
         hBoundingVolumeStatic = (void*)_p_stSuperObj->hCollideBoundingVolume;

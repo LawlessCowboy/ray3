@@ -1,34 +1,15 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\COL\CollElts.c */
 
+#include "r3/COL.h"
 #include <stddef.h>
 #include "r3/ENG.h"
 #include "r3/GEO.h"
 #include "r3/GMT.h"
-#include "r3/MTH.h"
 
-typedef struct COL_tdstOctree_ COL_tdstOctree_;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
-typedef struct COL_tdstCollideObject_ COL_tdstCollideObject_;
 typedef struct COL_tdstElementSpheres_ COL_tdstElementSpheres_;
 typedef struct COL_tdstElementIndexedTriangles_ COL_tdstElementIndexedTriangles_;
-typedef struct COL_tdstParallelBox_ COL_tdstParallelBox_;
-typedef struct COL_tdstElementAlignedBoxes_ COL_tdstElementAlignedBoxes_;
-typedef struct COL_tdstTripledIndex_ COL_tdstTripledIndex_;
 typedef struct COL_tdstIndexedSphere_ COL_tdstIndexedSphere_;
-typedef struct COL_tdstIndexedAlignedBox_ COL_tdstIndexedAlignedBox_;
-
-struct COL_tdstCollideObject_ {
-    short xNbPoints; /* +0x0 */
-    short xNbElements; /* +0x2 */
-    short xNbParallelBoxes; /* +0x4 */
-    MTH3D_tdstVector_* d_stListOfPoints; /* +0x8 */
-    short* d_xListOfElementsTypes; /* +0xc */
-    int d_stListOfElements; /* +0x10 */
-    COL_tdstOctree_* p_stOctree; /* +0x14 */
-    COL_tdstParallelBox_* d_stListOfParallelBoxes; /* +0x18 */
-    float xBoudingSphereRadius; /* +0x1c */
-    MTH4D_tdstVector_ xBoudingSphereCenter; /* +0x20 */
-};
 
 struct COL_tdstElementSpheres_ {
     COL_tdstIndexedSphere_* d_stListOfSpheres; /* +0x0 */
@@ -49,31 +30,10 @@ struct COL_tdstElementIndexedTriangles_ {
     short xNbEdges; /* +0x20 */
 };
 
-struct COL_tdstParallelBox_ {
-    MTH4D_tdstVector_ stMinPoint; /* +0x0 */
-    MTH4D_tdstVector_ stMaxPoint; /* +0x10 */
-};
-
-struct COL_tdstElementAlignedBoxes_ {
-    COL_tdstIndexedAlignedBox_* d_stListOfAlignedBoxes; /* +0x0 */
-    short xNbAlignedBoxes; /* +0x4 */
-    short xIndexOfParallelBox; /* +0x6 */
-};
-
-struct COL_tdstTripledIndex_ {
-    short a3_xIndex[3]; /* +0x0 */
-};
-
 struct COL_tdstIndexedSphere_ {
     float xRadius; /* +0x0 */
     GMT_tdstGameMaterial_* hMaterial; /* +0x4 */
     short xCenterPoint; /* +0x8 */
-};
-
-struct COL_tdstIndexedAlignedBox_ {
-    short xMinPoint; /* +0x0 */
-    short xMaxPoint; /* +0x2 */
-    GMT_tdstGameMaterial_* hMaterial; /* +0x4 */
 };
 
 extern void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);

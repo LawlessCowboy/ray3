@@ -1,22 +1,16 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GAM\PlayAnim\Interpol\a3x_cach.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
 #include "r3/HIEMacros.h"
 
 typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject_;
-typedef struct tdst3dData_ tdst3dData_;
-typedef struct tdstAnim3d_ tdstAnim3d_;
-typedef struct tdstEvent_ tdstEvent_;
 
 int p_uwLastA3dGENERAL;
 int gp_stA3dGENERAL;
 
-typedef struct tdstEngineObject_ tdstEngineObject_;
-typedef struct tdstEventInTable_ tdstEventInTable_;
-
-struct tdstEngineObject_ {
-    tdst3dData_* h_3dData; /* +0x0 */
-};
 
 struct HIE_tdstSuperObject_ {
     unsigned int ulTypeOfLinkedObject; /* +0x0 */
@@ -24,47 +18,6 @@ struct HIE_tdstSuperObject_ {
         tdstEngineObject_* p_stCharacter; /* +0x0 */
         int p_Void; /* +0x0 */
     } hLinkedObject; /* +0x4 */
-};
-
-struct tdst3dData_ {
-    struct tdstState_* h_InitialState; /* +0x0 */
-    struct tdstState_* h_CurrentState; /* +0x4 */
-    struct tdstState_* h_FirstStateOfAction; /* +0x8 */
-    struct tdstObjectsTablesList_* h_InitialObjectsTable; /* +0xc */
-    struct tdstObjectsTablesList_* h_CurrentObjectsTable; /* +0x10 */
-    struct tdstFamilyList_* h_Family; /* +0x14 */
-    unsigned char _padding_18[0x70]; /* +0x18..0x87 */
-    unsigned char ucRepeatAnimation; /* +0x88 */
-    unsigned char ucNextEvent; /* +0x89 */
-    unsigned char* d_ucEventActivation; /* +0x8c */
-};
-
-struct tdstEventInTable_ {
-    int p_xEvent; /* +0x0 */
-    unsigned char ucTypeOfEvent; /* +0x4 */
-    unsigned char ucPriority; /* +0x5 */
-    unsigned char ucFirstCall; /* +0x6 */
-    unsigned char ucPeriod; /* +0x7 */
-    unsigned int u32SemaphoreId; /* +0x8 */
-};
-
-struct tdstEvent_ {
-    tdstEventInTable_* p_stfEventInTBL; /* +0x0 */
-    unsigned short usEventNumberInTBL; /* +0x4 */
-    unsigned short uwFrameNumber; /* +0x6 */
-    unsigned short uwChannelNumber; /* +0x8 */
-    unsigned short uwIsLocalized; /* +0xa */
-};
-
-struct tdstAnim3d_ {
-    unsigned short uwNumberOfFrames; /* +0x0 */
-    unsigned char ucFrameRate; /* +0x2 */
-    unsigned char ucMaxNumberOfElements; /* +0x3 */
-    tdstEvent_* d_stAnimEvent; /* +0x4 */
-    struct stMorphData* d_stMorphDataArray; /* +0x8 */
-    unsigned short uwNumOfA3dGENERAL; /* +0xc */
-    unsigned char ucNumberOfEvents; /* +0xe */
-    unsigned char ucFlagMergeAnim; /* +0xf */
 };
 
 int fn_bIsInFix(tdstEngineObject_* p_stObject);

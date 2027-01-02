@@ -147,7 +147,7 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject_* hObject, short xParal
     {
         if (COL_xGetParallelBoxIndexOfElement(hObject, xIndexElement) == xParallelBox)
         {
-            switch (((short*)hObject->d_xListOfElementsTypes)[xIndexElement])
+            switch (hObject->d_xListOfElementsTypes[xIndexElement])
             {
             case 1:
                 p_stETIT = ((COL_tdstElementIndexedTriangles_**)hObject->d_stListOfElements)[xIndexElement];
@@ -233,7 +233,7 @@ void COL_vEndModifyObject(COL_tdstCollideObject_* hObject)
 
 short COL_xGetElementType(COL_tdstCollideObject_* hObject, short xElement)
 {
-    return *(short*)(hObject->d_xListOfElementsTypes + xElement * 2);
+    return hObject->d_xListOfElementsTypes[xElement];
 }
 
 void COL_vSetPointOfObject(COL_tdstCollideObject_* hObject, MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint)
@@ -253,8 +253,8 @@ static inline COL_tdstCollideObject_* COL_fn_p_stAllocCollideObject(short xNbPoi
     hObject = (COL_tdstCollideObject_*)HMU_fn_p_vMalloc(sizeof(COL_tdstCollideObject_), 0);
     hObject->xNbElements = xNbElements;
     hObject->xNbPoints = xNbPoints;
-    hObject->d_xListOfElementsTypes = (int)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 0);
-    hObject->d_stListOfElements = (int)HMU_fn_p_vMalloc(xNbElements * 4, 0);
+    hObject->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 0);
+    hObject->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 0);
     hObject->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 0);
     return hObject;
 }
@@ -267,7 +267,7 @@ static inline void COL_fn_vInitCollideObject(COL_tdstCollideObject_* hObject)
     xNb = hObject->xNbElements;
     for (i = 0; i < xNb; i++)
     {
-        ((short*)hObject->d_xListOfElementsTypes)[i] = 0;
+        hObject->d_xListOfElementsTypes[i] = 0;
     }
     hObject->p_stOctree = NULL;
     hObject->xNbParallelBoxes = 0;
@@ -298,7 +298,7 @@ short COL_xGetCollideObjectNumberOfElementsMax(COL_tdstCollideObject_* hObject)
 #pragma auto_inline on
 short COL_xGetParallelBoxIndexOfElement(COL_tdstCollideObject_* hObject, short xIndexElement)
 {
-    switch (((short*)hObject->d_xListOfElementsTypes)[xIndexElement])
+    switch (hObject->d_xListOfElementsTypes[xIndexElement])
     {
     case 1:
         return ((COL_tdstElementIndexedTriangles_**)hObject->d_stListOfElements)[xIndexElement]->xIndexOfParallelBox;
@@ -317,9 +317,9 @@ void COL_vGetNormalOfGeometricObjectElement(COL_tdstCollideObject_* hObject, sho
 
     MTH3D_M_vNullVector(p_stNormal);
 
-    switch (*(short*)(hObject->d_xListOfElementsTypes + xElementIndex * 2)) {
+    switch (hObject->d_xListOfElementsTypes[xElementIndex]) {
         case 1:
-            param0 = *(COL_tdstElementIndexedTriangles_**)(hObject->d_stListOfElements + xElementIndex * 4);
+            param0 = (COL_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[xElementIndex];
             MTH3D_M_vCopyVector(p_stNormal, &param0->d_stListOfFacesNormals[xDataElementIndex]);
             break;
     }
@@ -422,7 +422,7 @@ void COL_fn_vAddObjectToSphere(COL_tdstCollideObject_* _hGeometricObject, MTH4D_
 
     for (lElementCounter = 0; lElementCounter < _hGeometricObject->xNbElements; lElementCounter++)
     {
-        if (((short*)_hGeometricObject->d_xListOfElementsTypes)[lElementCounter] == 7)
+        if (_hGeometricObject->d_xListOfElementsTypes[lElementCounter] == 7)
         {
             p_stLocalElementSphere = ((COL_tdstElementSpheres_**)_hGeometricObject->d_stListOfElements)[lElementCounter];
             for (i = 0; i < p_stLocalElementSphere->xNbSpheres; i++)
@@ -476,7 +476,7 @@ COL_tdstCollideObject_* COL_fn_hTransformTableOfObjectInOneObjectForGAM(COL_tdst
 
             p_hCurrentElementSource = (void**)(*p_hGeoObjInTableAtIndex)->d_stListOfElements;
             p_hCurrentElementSourceEnd = p_hCurrentElementSource + (*p_hGeoObjInTableAtIndex)->xNbElements;
-            p_xCurrentElementTypeSource = (short*)(*p_hGeoObjInTableAtIndex)->d_xListOfElementsTypes;
+            p_xCurrentElementTypeSource = (*p_hGeoObjInTableAtIndex)->d_xListOfElementsTypes;
 
             for (; p_hCurrentElementSource < p_hCurrentElementSourceEnd; p_hCurrentElementSource++, p_xCurrentElementTypeSource++)
             {

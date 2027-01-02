@@ -214,7 +214,7 @@ char* fn_szGetStringFromTextOrStringParam(tdstGetSetParam_* p_stValue)
 void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject_* hPerso, MTH3D_tdstVector_* p_stVertex)
 {
     COL_tdstBoundingSphere_* hBoundingSphere;
-    hBoundingSphere = (COL_tdstBoundingSphere_*)hPerso->hCollideBoundingVolume;
+    hBoundingSphere = hPerso->hCollideBoundingVolume;
     if (hBoundingSphere) {
         MAT_fn_vApplyOnVertexInlined(p_stVertex, hPerso->hGlobalMatrix, (MTH3D_tdstVector_*)&hBoundingSphere->stCenterPoint);
     } else {
@@ -293,14 +293,14 @@ float fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject_* param0, HIE_tdstSup
     COL_tdstBoundingSphere_* hBoundingSphere;
     float xX, xY, xZ;
     if (ucFlags & 0x80) {
-        hBoundingSphere = (COL_tdstBoundingSphere_*)param0->hCollideBoundingVolume;
+        hBoundingSphere = param0->hCollideBoundingVolume;
         if (hBoundingSphere) {
             MAT_fn_vApplyOnVertex(&stVertex1, param0->hGlobalMatrix, (MTH3D_tdstVector_*)&hBoundingSphere->stCenterPoint);
         } else {
             unsigned int* p_ulPos = (unsigned int*)&param0->hGlobalMatrix->stTransformMatrix.stCol_3;
             MTH3D_M_vCopyVectorIdx(&stVertex1, p_ulPos);
         }
-        hBoundingSphere = (COL_tdstBoundingSphere_*)p_SuperObjPerso2->hCollideBoundingVolume;
+        hBoundingSphere = p_SuperObjPerso2->hCollideBoundingVolume;
         if (hBoundingSphere) {
             MAT_fn_vApplyOnVertex(&stVertex2, p_SuperObjPerso2->hGlobalMatrix, (MTH3D_tdstVector_*)&hBoundingSphere->stCenterPoint);
         } else {

@@ -20,7 +20,7 @@ void GLI_DRV_vFreeVertexBuffersForElementsInObject(GEO_tdstGeometricObject_* pOb
 extern void* memcpy(void*, const void*, size_t);
 extern void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 typedef struct { float x, y, z, w; } MOR_tdstUnalignedVector4;
-#define MOR_M_CopyElement(size) ((void**)hObject2->d_stListOfElements)[hElement] = HMU_fn_p_vMalloc(size, 1); if (((void**)hObject2->d_stListOfElements)[hElement] == NULL) return NULL; ((short*)hObject2->d_xListOfElementsTypes)[hElement] = ((short*)hObject1->d_xListOfElementsTypes)[hElement]; memcpy(((void**)hObject2->d_stListOfElements)[hElement], ((void**)hObject1->d_stListOfElements)[hElement], size); break;
+#define MOR_M_CopyElement(size) ((void**)hObject2->d_stListOfElements)[hElement] = HMU_fn_p_vMalloc(size, 1); if (((void**)hObject2->d_stListOfElements)[hElement] == NULL) return NULL; hObject2->d_xListOfElementsTypes[hElement] = hObject1->d_xListOfElementsTypes[hElement]; memcpy(((void**)hObject2->d_stListOfElements)[hElement], ((void**)hObject1->d_stListOfElements)[hElement], size); break;
 void GEO_vCreateTMPGeometricObjectWithEdges(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements, short xNbEdges);
 void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements);
 int GLI_fn_vInitGeometricObjectFromArray(GEO_tdstGeometricObject_* pObj, int a, int b);
@@ -57,7 +57,7 @@ GEO_tdstGeometricObject_* MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricO
         memcpy(hObject2->d_stListOfEdges, hObject1->d_stListOfEdges, xNbEdges * 28);
 
     for (hElement = 0; hElement < xNbElements; hElement++) {
-        switch (((short*)hObject1->d_xListOfElementsTypes)[hElement]) {
+        switch (hObject1->d_xListOfElementsTypes[hElement]) {
         case 0:
             break;
         case 5: MOR_M_CopyElement(0x10)
@@ -74,7 +74,7 @@ GEO_tdstGeometricObject_* MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricO
         default:
             ((void**)hObject2->d_stListOfElements)[hElement] = NULL;
         }
-        if (((short*)hObject1->d_xListOfElementsTypes)[hElement] == 1) {
+        if (hObject1->d_xListOfElementsTypes[hElement] == 1) {
             ((int*)((void**)hObject2->d_stListOfElements)[hElement])[11] = 0;
             ((int*)((void**)hObject2->d_stListOfElements)[hElement])[12] = 0;
             ((int*)((void**)hObject2->d_stListOfElements)[hElement])[7] = ((int*)((void**)hObject1->d_stListOfElements)[hElement])[7];
@@ -97,7 +97,7 @@ void MOR_fn_vDeleteGeometricObject(GEO_tdstGeometricObject_** p_hObj)
     GLI_DRV_vFreeVertexBuffersForElementsInObject(p_hObject, 0);
     for (lElementCounter = 0; lElementCounter < p_hObject->xNbElements; lElementCounter++)
     {
-        switch (((short*)p_hObject->d_xListOfElementsTypes)[lElementCounter])
+        switch (p_hObject->d_xListOfElementsTypes[lElementCounter])
         {
         case 5:
             HMU_fn_vFree(&((void**)p_hObject->d_stListOfElements)[lElementCounter], 1);

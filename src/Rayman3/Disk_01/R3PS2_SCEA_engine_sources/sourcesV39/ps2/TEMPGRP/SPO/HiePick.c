@@ -158,7 +158,7 @@ unsigned char HIE_bIntersectSegmentWithFirstSuperObject(MTH3D_tdstVector_* _p_st
         }
         MTH3D_M_vCopyVector(_p_stHit, &p_stDataOfElement->stHit);
 
-        if (_p_hSprObjHit && ((short*)p_stCollObject->d_xListOfElementsTypes)[p_stDataOfElement->xElements] == 7)
+        if (_p_hSprObjHit && p_stCollObject->d_xListOfElementsTypes[p_stDataOfElement->xElements] == 7)
         {
             MAT_fn_vApplyOnVertex(&stSphereCenter, HIE_fn_hGetSuperObjectGlobalMatrix(*_p_hSprObjHit),
                 &p_stCollObject->d_stListOfPoints[((COL_tdstElementSpheres_*)((int*)p_stCollObject->d_stListOfElements)[p_stDataOfElement->xElements])->d_stListOfSpheres[p_stDataOfElement->xIndexOfFace].xCenterPoint]);
@@ -315,7 +315,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVer
     }
     else
     {
-        hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hVisualBoundingVolume;
+        hBoundingSphere = _hSprObj->hVisualBoundingVolume;
     }
 
     if (!hBoundingSphere && !hParallelBox)

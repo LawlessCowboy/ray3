@@ -1,5 +1,8 @@
 /* E:\Rayman3\Disk_01\R3PS2_SCEA_engine_sources\sourcesV39\ps2\TEMPGRP\GliGlou\Drivers\PS2GL\Src\u_texture.c */
 
+#include "r3/SECT.h"
+#include "r3/SAI.h"
+#include "r3/CINE.h"
 #include <stddef.h>
 #include "r3/COL.h"
 #include "r3/DNM.h"
@@ -9,20 +12,6 @@
 #include "r3/MOR.h"
 #include "r3/WP.h"
 
-typedef struct GEO_tdstElementIndexedTriangles_ GEO_tdstElementIndexedTriangles_;
-typedef struct S_TXR_Header_ S_TXR_Header_;
-
-struct S_TXR_Header_ {
-    unsigned int VersionID; /* +0x0 */
-    unsigned int Flags; /* +0x4 */
-    unsigned int SizeX; /* +0x8 */
-    unsigned int SizeY; /* +0xc */
-};
-
-struct GEO_tdstElementIndexedTriangles_ {
-    void* p_stFields[8]; /* +0x0 .. +0x1f */
-    unsigned short* pusIndexTable; /* +0x20 */
-};
 
 extern int gs_keepit;
 extern void SyncDCache(void*, void*);
@@ -299,7 +288,7 @@ void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTrian
     GLI_vSyncAround(pDestPV + NbDestPoints);
     InvalidDCache(pDestPV - 1, pDestPV + NbDestPoints + 1);
 
-    pusTable = p_stEIT->pusIndexTable;
+    pusTable = (unsigned short*)p_stEIT->d_stListOfFacesAdjacent;
     if (pusTable == NULL)
     {
         printf("Ouch no index table!\n");

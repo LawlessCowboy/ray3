@@ -230,15 +230,15 @@ struct GLD_tdstViewportAttributes_ {
     int iOffsetPosY; /* +0x5c */
     int p_cVirtualScreen; /* +0x60 */
     int lPitch; /* +0x64 */
-    int p_vSpecificToXD; /* +0x68 */
+    void* p_vSpecificToXD; /* +0x68 */
     short hDevice; /* +0x6c */
     short hViewport; /* +0x6e */
 };
 
 struct IPO_tdstInstanciatedPhysicalObject_ {
     PO_tdstPhysicalObject_* _hPhysicalObject; /* +0x0 */
-    int _hCurrentRadiosity; /* +0x4 */
-    int a_hRadiosity; /* +0x8 */
+    void* _hCurrentRadiosity; /* +0x4 */
+    void** a_hRadiosity; /* +0x8 */
     struct HIE_tdstSuperObject_* hPortalCamera; /* +0xc */
     unsigned int ulLastTransitionID; /* +0x10 */
     float fLastRatioUsed; /* +0x14 */
@@ -467,7 +467,7 @@ struct tag_GLtexture_image {
     int height; /* +0xc */
     unsigned int format; /* +0x10 */
     int pixels; /* +0x14 */
-    int pixelsAux; /* +0x18 */
+    void* pixelsAux; /* +0x18 */
     int cbPixels; /* +0x1c */
     int cbPixelsAux; /* +0x20 */
     unsigned char pixelsChanged; /* +0x24 */
@@ -533,7 +533,7 @@ struct tdst3dData_ {
     float xCurrentFrame; /* +0x84 */
     unsigned char ucRepeatAnimation; /* +0x88 */
     unsigned char ucNextEvent; /* +0x89 */
-    int d_ucEventActivation; /* +0x8c */
+    unsigned char* d_ucEventActivation; /* +0x8c */
     tdstCouple_* p_stCurrentHieCouples; /* +0x90 */
     unsigned short wCurrentHieNbCouples; /* +0x94 */
     unsigned short wSizeOfArrayOfElts3d; /* +0x96 */
@@ -874,11 +874,11 @@ struct tdstEngineStructure_ {
     short hGLDDevice; /* +0x104 */
     short a_hGLDViewport[5]; /* +0x106 */
     GLD_tdstViewportAttributes_ a_stViewportAttr[5]; /* +0x110 */
-    int a_p_stGameViewportCamera[5]; /* +0x340 */
+    struct GLI_tdstCamera_* a_p_stGameViewportCamera[5]; /* +0x340 */
     short a_hGLDFixViewport[5]; /* +0x354 */
     GLD_tdstViewportAttributes_ a_stFixViewportAttr[5]; /* +0x360 */
     GLI_tdstSpecificAttributesFor3D_ a_stFixAttributes3D[5]; /* +0x590 */
-    int a_p_stFixCamera[5]; /* +0x5b8 */
+    struct GLI_tdstCamera_* a_p_stFixCamera[5]; /* +0x5b8 */
     GLI_tdstSpecificAttributesFor3D_ a_stGameAttributes3D[5]; /* +0x5cc */
     tdstViewportManagement_* a_hViewportArray; /* +0x5f4 */
     LST2_tdstAnchorTotdxHandleToNodeCameraDyn hCameraList; /* +0x5f8 */
@@ -1127,7 +1127,7 @@ struct tdstObjectType_ {
 
 struct tdstObjectsTableElement_ {
     MTH3D_tdstVector_* p_stCustomZoom; /* +0x0 */
-    int h_Target; /* +0x4 */
+    struct PO_tdstPhysicalObject_* h_Target; /* +0x4 */
     unsigned int uwChannelNumber; /* +0x8 */
     unsigned short wTypeOfTarget; /* +0xc */
     unsigned char ucPhoneme; /* +0xe */
@@ -1223,7 +1223,7 @@ struct tdstSubAnimInUse_ {
     tdstSubAnimInUse_* hPrevBrotherDyn; /* +0x4 */
     LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn* hFatherDyn; /* +0x8 */
     tdstSubAnim_* p_stTheSubAnim; /* +0xc */
-    int d_ucEventActivation; /* +0x10 */
+    unsigned char* d_ucEventActivation; /* +0x10 */
     unsigned int ulStartFrame; /* +0x14 */
     unsigned int ulCustombit; /* +0x18 */
     unsigned int ulLoop; /* +0x1c */

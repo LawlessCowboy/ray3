@@ -148,7 +148,7 @@ void GEO_fn_vAddObjectToSphere(GEO_tdstGeometricObject_* _hGeometricObject, MTH3
 
     for (lElementCounter = 0; lElementCounter < _hGeometricObject->xNbElements; lElementCounter++)
     {
-        switch (((short*)_hGeometricObject->d_xListOfElementsTypes)[lElementCounter])
+        switch (_hGeometricObject->d_xListOfElementsTypes[lElementCounter])
         {
         case 3:
             p_stLocalElementSprite = ((GEO_tdstElementSprite_**)_hGeometricObject->d_stListOfElements)[lElementCounter];

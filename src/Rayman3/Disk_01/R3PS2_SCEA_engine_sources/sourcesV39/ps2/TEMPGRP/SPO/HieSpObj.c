@@ -674,7 +674,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector_* p_stVe
             MTH3D_M_vAddVector(&stMaxPoint, p_stMaxPoint, p_stTranslation);
         }
     } else {
-        hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hCollideBoundingVolume;
+        hBoundingSphere = _hSprObj->hCollideBoundingVolume;
     }
 
     if (!hBoundingSphere && !hParallelBox) {

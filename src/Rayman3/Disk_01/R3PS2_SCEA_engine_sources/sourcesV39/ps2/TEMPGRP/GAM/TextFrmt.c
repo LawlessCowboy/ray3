@@ -869,7 +869,7 @@ void fn_vImplementChannelUpdate(HIE_tdstSuperObject_* _hSuperObjPerso, short _wC
     p_stChannel->hSupObject = p_stSO_Child;
 
     p_stSO_Child->ulTypeOfLinkedObject = d_stCurrentObjectsTable[_wSourceObject].h_Target ? 8 : 1;
-    p_stSO_Child->hLinkedObject.p_stPhysicalObject = (PO_tdstPhysicalObject_*)d_stCurrentObjectsTable[_wSourceObject].h_Target;
+    p_stSO_Child->hLinkedObject.p_stPhysicalObject = d_stCurrentObjectsTable[_wSourceObject].h_Target;
     p_stSO_Child->fTransparenceLevel = 255.0f;
 
     if (_wCurrentChar4Channels)
@@ -1013,7 +1013,7 @@ void TFMT_vChangeLetter(HIE_tdstSuperObject_* hSuperObjPerso, unsigned char ucPo
     {
         p_stChannel = &hChannelArray[ucPosLetter];
         p_stChannel->hSupObject->ulTypeOfLinkedObject = d_stCurrentObjectsTable[wSourceObject].h_Target ? 8 : 1;
-        p_stChannel->hSupObject->hLinkedObject.p_Void = d_stCurrentObjectsTable[wSourceObject].h_Target;
+        p_stChannel->hSupObject->hLinkedObject.p_stPhysicalObject = d_stCurrentObjectsTable[wSourceObject].h_Target;
     }
 }
 

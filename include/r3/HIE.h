@@ -41,8 +41,8 @@ struct HIE_tdstSuperObject_ {
     int lLastComputeFrame; /* +0x28 */
     int lDrawModeMask; /* +0x2c */
     unsigned int ulFlags; /* +0x30 */
-    int hVisualBoundingVolume; /* +0x34 */
-    int hCollideBoundingVolume; /* +0x38 */
+    struct COL_tdstBoundingSphere_* hVisualBoundingVolume; /* +0x34 */
+    struct COL_tdstBoundingSphere_* hCollideBoundingVolume; /* +0x38 */
     MTH3D_tdstVector_ stSemiLookAtVector; /* +0x3c */
     float fTransparenceLevel; /* +0x48 */
     unsigned int ulOutlineColor; /* +0x4c */

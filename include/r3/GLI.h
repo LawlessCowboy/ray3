@@ -73,7 +73,7 @@ struct GLI_tdstTexture_ {
     int lTextureQuality; /* +0x4 */
     int p_vBitMap; /* +0x8 */
     int p_vColorTable; /* +0xc */
-    int p_stSpecParam; /* +0x10 */
+    struct GLI_tdstTexturePS2GL_* p_stSpecParam; /* +0x10 */
     int lTextureCaps; /* +0x14 */
     unsigned short lHeight; /* +0x18 */
     unsigned short lWidth; /* +0x1a */

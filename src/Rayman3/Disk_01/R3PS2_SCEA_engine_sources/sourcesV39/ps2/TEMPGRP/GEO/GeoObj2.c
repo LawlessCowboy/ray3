@@ -112,7 +112,7 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
         for (xIndexElement = 0; xIndexElement < hObject->xNbElements; xIndexElement++) {
             if (GEO_xGetParallelBoxIndexOfElement(hObject, xIndexElement) != xParallelBox)
                 continue;
-            switch (((short*)hObject->d_xListOfElementsTypes)[xIndexElement]) {
+            switch (hObject->d_xListOfElementsTypes[xIndexElement]) {
             case 1:
                 p_stETIT = ((GEO_tdstElementIndexedTriangles_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stETIT->xNbFaces) {
@@ -316,7 +316,7 @@ void GEO_xComputeObjectNormals(GEO_tdstGeometricObject_* p_stObj)
 
     for (xIndex = 0; xIndex < p_stObj->xNbElements; xIndex++)
     {
-        if (((short*)p_stObj->d_xListOfElementsTypes)[xIndex] == 1)
+        if (p_stObj->d_xListOfElementsTypes[xIndex] == 1)
         {
             p_stLocalElement = ((GEO_tdstElementIndexedTriangles_**)p_stObj->d_stListOfElements)[xIndex];
 
@@ -342,7 +342,7 @@ void GEO_xComputeObjectNormals(GEO_tdstGeometricObject_* p_stObj)
                 }
             }
         }
-        else if (((short*)p_stObj->d_xListOfElementsTypes)[xIndex] == 2)
+        else if (p_stObj->d_xListOfElementsTypes[xIndex] == 2)
         {
             p_stLocalElementFMD = ((GEO_tdstElementFaceMapDescriptors_**)p_stObj->d_stListOfElements)[xIndex];
 
