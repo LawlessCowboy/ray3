@@ -17,7 +17,8 @@ typedef struct tdstFileEntry_ {
     unsigned int ulNbCage; /* +0x30 */
 } tdstFileEntry_;
 
-typedef enum anon_enum_009454b5 {
+/* Menu enums: same definitions as in DefineMenu2D.c. */
+typedef enum tdeMenu2DPageType_ {
     eSaveFileTypePage = 0,
     eLoadFileTypePage = 1,
     eLevelTypePage = 2,
@@ -41,11 +42,32 @@ typedef enum anon_enum_009454b5 {
     eProgressive_2_TypePage = 20,
     eProgressive_3_TypePage = 21,
     eEndOfGamePage = 22
-} anon_enum_009454b5;
+} tdeMenu2DPageType_;
+
+typedef enum tdeMenu2DAction_ {
+    eActionNothing = 0,
+    eActionWait = 1,
+    eActionEndOfPage = 2,
+    eActionBeginOfPage = 3,
+    eActionAnimeStamp = 4,
+    eActionShakeCamera = 5,
+    eActionValidateSelection = 6,
+    eActionAreYouSure = 7,
+    eActionHelp = 8,
+} tdeMenu2DAction_;
+
+/* Values of g_2DMenuID. The debug record has it as a plain int, so these names are not original. */
+typedef enum tdeMenu2DID_ {
+    eMenuInGame = 0,
+    eMenuStart = 1,
+    eMenuPhoto = 2,
+    eMenuBonus = 3,
+    eMenuRecap = 4,
+} tdeMenu2DID_;
 
 typedef struct tdstMenu2DPages_ {
     struct GLI_tdstMaterial_* hMaterial; /* +0x0 */
-    anon_enum_009454b5 eTypePage; /* +0x4 */
+    tdeMenu2DPageType_ eTypePage; /* +0x4 */
     char Title[50]; /* +0x8 */
     char aText[10][50]; /* +0x3a */
     char abGrayed[10]; /* +0x22e */
@@ -69,11 +91,6 @@ typedef struct anon_2 {
     unsigned int ulNbCage; /* +0x0 */
     unsigned int ulScore; /* +0x4 */
 } anon_2;
-
-typedef struct tdstEnvValue_ {
-    float fNbCage;
-    float fScore;
-} tdstEnvValue_;
 
 typedef struct SAV2_tdstHeader_ {
     anon_2 aEnvValue[10]; /* +0x0 */
@@ -105,7 +122,7 @@ extern SAV2_tdstList_ SAV2_g_stList;
 extern int g_AlbumPage;
 extern int g_MustCheckMC;
 extern int g_CurrentMenu2DPage;
-extern int g_CurrentActionMenu2D;
+extern tdeMenu2DAction_ g_CurrentActionMenu2D;
 extern int g_AlbumHadMemoryCardAtInit;
 extern int g_Menu2D_IsInterrupted;
 extern int g_LoadingGame;
@@ -166,7 +183,6 @@ void fn_vR3RecomputeGlobalScore(void);
 void CloseInGameMenu2D(void);
 void GAM_fn_vAskToChangeLevel(char* szNewLevelName, int i);
 void fn_vPreviousSelection(void);
-void fn_vGetScreenShotDefaultName(void);
 int GLI_bLoadSnapShotTexture(char* pFileName, int* p_hMaterial);
 void GLI_vUncompressScreenShotIntoMaterial(int* p_hMaterial);
 void GLI_fn_vSwitchTo50Hz(void);
@@ -186,13 +202,78 @@ int fn_dwFindNextSnappedPicture(int lSnapID, char* _szFileName);
 int fn_dwFindPreviousSnappedPicture(int lSnapID, char* _szFileName);
 int fn_vSpecificManageMenu2D(void);
 
-#define M_vGrayLoadEntry(_Page) { aMenu2DPages[_Page].abGrayed[1] = 1; if (g_CurrentSelection == 1) fn_vPreviousSelection(); }
 
 extern char g_CurrentNameForSavePage[10];
 extern int g_CurrentSelectedCharNumber;
 int sprintf(char* s, const char* format, ...);
 int strcmp(const char* s1, const char* s2);
 size_t strlen(const char* s);
+
+static inline void fn_vR3InlineRecomputeGlobalScore(void)
+{
+    int i;
+
+    g_aEnvValue[0].ulScore = 0;
+    for (i = 1; i < 10; i++)
+    {
+        g_aEnvValue[0].ulScore += g_aEnvValue[i].ulScore;
+    }
+    g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
+}
+
+static inline unsigned int M2D_fn_ulGetEnvScore(unsigned int ulIndE)
+{
+    fn_vR3RecomputeGlobalScore();
+    if (ulIndE < 10)
+        return g_aEnvValue[ulIndE].ulScore;
+    return 0;
+}
+
+static inline void M2D_fn_vSetEnvScore(unsigned int ulIndE, unsigned int ulScore)
+{
+    if (ulIndE < 10)
+        g_aEnvValue[ulIndE].ulScore = ulScore;
+    fn_vR3RecomputeGlobalScore();
+}
+
+static inline void fn_vR3InlineStoreInitScore(void)
+{
+    fn_vR3InlineRecomputeGlobalScore();
+    if (g_RevisitMode != 0)
+    {
+        g_RevisitEnvScoreAtBeginingOfLevel = g_RevisitCurrentEnvScore;
+        g_RevisitGlobalScoreAtBeginingOfLevel = g_RevisitCurrentGlobalScore;
+        if (g_RevisitEnvScoreAtBeginingOfLevel > M2D_fn_ulGetEnvScore(g_IndCurrentEnv))
+            M2D_fn_vSetEnvScore(g_IndCurrentEnv, g_RevisitEnvScoreAtBeginingOfLevel);
+        if (M2D_fn_ulGetEnvScore(0) < g_RevisitGlobalScoreAtBeginingOfLevel)
+            M2D_fn_vSetEnvScore(0, g_RevisitGlobalScoreAtBeginingOfLevel);
+    }
+    g_GlobalScoreAtBeginingOfLevel = M2D_fn_ulGetEnvScore(0);
+    g_CurrentEnvScoreAtBeginingOfLevel = M2D_fn_ulGetEnvScore(g_IndCurrentEnv);
+    g_CurrentEnvInit = g_IndCurrentEnv;
+}
+
+#define M_vSetNbFilesInPage(_Page) \
+{ \
+    aMenu2DPages[_Page].NbSelection = (PS2MC_g_NbFilesFound > 3) ? 3 : PS2MC_g_NbFilesFound; \
+    aMenu2DPages[_Page].NbEntry = PS2MC_g_NbFilesFound; \
+}
+
+static inline void fn_vReadFileHeadersForLoadPage(void)
+{
+    PS2MC_g_NbFilesFound = 0;
+    PS2MC_fn_vGetMemoryCardFileHeaders(g_aFileEntryArray, 100, &PS2MC_g_NbFilesFound, 1);
+    aMenu2DPages[g_LoadPage].NbSelection = 0;
+    aMenu2DPages[g_LoadPage].NbEntry = 0;
+    aMenu2DPages[g_LoadPage].CurrentFirstEntry = 0;
+}
+
+static inline void fn_vGrayLoadEntry(int Page)
+{
+    aMenu2DPages[Page].abGrayed[1] = 1;
+    if (g_CurrentSelection == 1)
+        fn_vPreviousSelection();
+}
 
 void fn_vGetScreenShotDefaultName(void)
 {
@@ -230,13 +311,7 @@ void fn_vGetScreenShotDefaultName(void)
 
 int fn_vSpecificManageMenu2D(void)
 {
-    int i;
-    int offset;
     unsigned int uiIndex;
-    unsigned int ulIndE;
-    anon_2* p;
-    tdstEnvValue_* p_fEnvValue;
-    tdstEnvValue_* p_fSav2EnvValue;
 
     if (PS2MC_GetCurrentMemoryCardStatus() == 0)
     {
@@ -245,7 +320,7 @@ int fn_vSpecificManageMenu2D(void)
 
     if (g_CurrentMenu2DPage == g_AlbumPage)
     {
-        if (g_CurrentActionMenu2D != 2)
+        if (g_CurrentActionMenu2D != eActionEndOfPage)
         {
             if (g_AlbumHadMemoryCardAtInit != PS2MC_GetCurrentMemoryCardStatus())
             {
@@ -288,7 +363,7 @@ int fn_vSpecificManageMenu2D(void)
 
     if (g_CurrentMenu2DPage == g_LoadPage)
     {
-        if (!((PS2MC_GetCurrentMemoryCardStatus() != 0 && g_MustCheckMC < 2) || g_CurrentActionMenu2D == 2))
+        if (!((PS2MC_GetCurrentMemoryCardStatus() != 0 && g_MustCheckMC < 2) || g_CurrentActionMenu2D == eActionEndOfPage))
         {
             ReturnFromSubMenu();
             return 0;
@@ -300,8 +375,11 @@ int fn_vSpecificManageMenu2D(void)
             case 1:
                 g_LoadingGame = 0;
                 SAV2_fn_bUpdateAllDataFromLoadedFile();
-                for (uiIndex = 0; uiIndex < 10; uiIndex++) { p_fEnvValue = (tdstEnvValue_*)((char*)g_aEnvValue + uiIndex * 8); p_fSav2EnvValue = (tdstEnvValue_*)((char*)&SAV2_g_stList.stListHeader.aEnvValue[0] + uiIndex * 8); p_fEnvValue[0] = p_fSav2EnvValue[0]; }
-                g_aEnvValue[0].ulScore = 0; i = 1; offset = 8; do { p = (anon_2 *)((char *)g_aEnvValue + offset); g_aEnvValue[0].ulScore += p[0].ulScore; g_aEnvValue[0].ulScore += p[1].ulScore; g_aEnvValue[0].ulScore += p[2].ulScore; g_aEnvValue[0].ulScore += p[3].ulScore; g_aEnvValue[0].ulScore += p[4].ulScore; g_aEnvValue[0].ulScore += p[5].ulScore; g_aEnvValue[0].ulScore += p[6].ulScore; g_aEnvValue[0].ulScore += p[7].ulScore; i += 8; offset += 64; } while (i < 2); offset = i * 8; if (i < 10) { do { p = (anon_2 *)((char *)g_aEnvValue + offset); g_aEnvValue[0].ulScore += p->ulScore; i++; offset += 8; } while (i < 10); } g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore; if (g_RevisitMode != 0) { ulIndE = g_IndCurrentEnv; g_RevisitEnvScoreAtBeginingOfLevel = g_RevisitCurrentEnvScore; g_RevisitGlobalScoreAtBeginingOfLevel = g_RevisitCurrentGlobalScore; fn_vR3RecomputeGlobalScore(); if (g_RevisitEnvScoreAtBeginingOfLevel > (ulIndE < 10 ? g_aEnvValue[ulIndE].ulScore : 0)) { if (g_IndCurrentEnv < 10) { g_aEnvValue[g_IndCurrentEnv].ulScore = g_RevisitEnvScoreAtBeginingOfLevel; } fn_vR3RecomputeGlobalScore(); } fn_vR3RecomputeGlobalScore(); if (g_aEnvValue[0].ulScore < g_RevisitGlobalScoreAtBeginingOfLevel) { g_aEnvValue[0].ulScore = g_RevisitGlobalScoreAtBeginingOfLevel; fn_vR3RecomputeGlobalScore(); } } fn_vR3RecomputeGlobalScore(); ulIndE = g_IndCurrentEnv; g_GlobalScoreAtBeginingOfLevel = g_aEnvValue[0].ulScore; fn_vR3RecomputeGlobalScore(); g_CurrentEnvScoreAtBeginingOfLevel = (ulIndE < 10) ? g_aEnvValue[ulIndE].ulScore : 0; g_CurrentEnvInit = g_IndCurrentEnv;
+                for (uiIndex = 0; uiIndex < 10; uiIndex++)
+                {
+                    g_aEnvValue[uiIndex] = SAV2_g_stList.stListHeader.aEnvValue[uiIndex];
+                }
+                fn_vR3InlineStoreInitScore();
                 CloseInGameMenu2D();
                 GAM_fn_vAskToChangeLevel(SAV2_g_stList.stListHeader.szLevelName, 0);
                 break;
@@ -313,7 +391,7 @@ int fn_vSpecificManageMenu2D(void)
     }
     else if (g_CurrentMenu2DPage == g_AlbumPage)
     {
-        if (g_CurrentActionMenu2D != 2)
+        if (g_CurrentActionMenu2D != eActionEndOfPage)
         {
             if (g_AlbumHadMemoryCardAtInit != PS2MC_GetCurrentMemoryCardStatus())
             {
@@ -328,7 +406,7 @@ int fn_vSpecificManageMenu2D(void)
                 g_stAlbum.bMoveForward = 0;
                 g_stAlbum.bMoveBackward = 0;
                 g_bCurrentMaterialBuffer = 0;
-                aMenu2DPages[g_AlbumPage].NbSelection = (PS2MC_g_NbFilesFound > 3) ? 3 : PS2MC_g_NbFilesFound; aMenu2DPages[g_AlbumPage].NbEntry = PS2MC_g_NbFilesFound;
+                M_vSetNbFilesInPage(g_AlbumPage);
                 g_bAlbumInitialized = 1;
                 strcpy(g_stAlbum.szFileName, g_aFileEntryArray[0].Name);
                 g_stAlbum.lSnapID = 0;
@@ -367,30 +445,29 @@ int fn_vSpecificManageMenu2D(void)
                     }
                 }
             }
-            }
+        }
     }
     else if (g_CurrentMenu2DPage == g_StartMenuPage)
     {
         if (PS2MC_GetCurrentMemoryCardStatus() == 0)
         {
-            M_vGrayLoadEntry(g_StartMenuPage);
+            fn_vGrayLoadEntry(g_StartMenuPage);
         }
-        else if (g_CurrentActionMenu2D != 2)
+        else if (g_CurrentActionMenu2D != eActionEndOfPage)
         {
             if (g_MustCheckMC == 1)
             {
-                M_vGrayLoadEntry(g_StartMenuPage);
-                PS2MC_g_NbFilesFound = 0; PS2MC_fn_vGetMemoryCardFileHeaders(g_aFileEntryArray, 100, &PS2MC_g_NbFilesFound, 1); aMenu2DPages[g_LoadPage].NbSelection = 0; aMenu2DPages[g_LoadPage].NbEntry = 0; aMenu2DPages[g_LoadPage].CurrentFirstEntry = 0;
+                fn_vGrayLoadEntry(g_StartMenuPage);
+                fn_vReadFileHeadersForLoadPage();
                 g_MustCheckMC = 0;
             }
             switch (PS2MC_fn_iGetFunctionResult(2))
             {
             case 1:
-                aMenu2DPages[g_LoadPage].NbSelection = (PS2MC_g_NbFilesFound > 3) ? 3 : PS2MC_g_NbFilesFound;
-                aMenu2DPages[g_LoadPage].NbEntry = PS2MC_g_NbFilesFound;
+                M_vSetNbFilesInPage(g_LoadPage);
                 if (aMenu2DPages[g_LoadPage].NbEntry == 0)
                 {
-                    M_vGrayLoadEntry(g_StartMenuPage);
+                    fn_vGrayLoadEntry(g_StartMenuPage);
                 }
                 else
                 {
@@ -398,7 +475,7 @@ int fn_vSpecificManageMenu2D(void)
                 }
                 break;
             case 2:
-                M_vGrayLoadEntry(g_StartMenuPage);
+                fn_vGrayLoadEntry(g_StartMenuPage);
                 break;
             }
         }
@@ -407,24 +484,23 @@ int fn_vSpecificManageMenu2D(void)
     {
         if (PS2MC_GetCurrentMemoryCardStatus() == 0)
         {
-            M_vGrayLoadEntry(g_GamePage);
+            fn_vGrayLoadEntry(g_GamePage);
         }
-        else if (g_CurrentActionMenu2D != 2)
+        else if (g_CurrentActionMenu2D != eActionEndOfPage)
         {
             if (g_MustCheckMC == 1)
             {
-                M_vGrayLoadEntry(g_GamePage);
-                PS2MC_g_NbFilesFound = 0; PS2MC_fn_vGetMemoryCardFileHeaders(g_aFileEntryArray, 100, &PS2MC_g_NbFilesFound, 1); aMenu2DPages[g_LoadPage].NbSelection = 0; aMenu2DPages[g_LoadPage].NbEntry = 0; aMenu2DPages[g_LoadPage].CurrentFirstEntry = 0;
+                fn_vGrayLoadEntry(g_GamePage);
+                fn_vReadFileHeadersForLoadPage();
                 g_MustCheckMC = 0;
             }
             switch (PS2MC_fn_iGetFunctionResult(2))
             {
             case 1:
-                aMenu2DPages[g_LoadPage].NbSelection = (PS2MC_g_NbFilesFound > 3) ? 3 : PS2MC_g_NbFilesFound;
-                aMenu2DPages[g_LoadPage].NbEntry = PS2MC_g_NbFilesFound;
+                M_vSetNbFilesInPage(g_LoadPage);
                 if (aMenu2DPages[g_LoadPage].NbEntry == 0)
                 {
-                    M_vGrayLoadEntry(g_GamePage);
+                    fn_vGrayLoadEntry(g_GamePage);
                 }
                 else
                 {
@@ -432,7 +508,7 @@ int fn_vSpecificManageMenu2D(void)
                 }
                 break;
             case 2:
-                M_vGrayLoadEntry(g_GamePage);
+                fn_vGrayLoadEntry(g_GamePage);
                 break;
             }
         }
@@ -456,11 +532,11 @@ int fn_vSpecificManageMenu2D(void)
         }
     }
 
-    if (g_CurrentActionMenu2D == 1)
+    if (g_CurrentActionMenu2D == eActionWait)
     {
         if (g_CurrentMenu2DPage == g_SavePage)
         {
-            if (g_2DMenuID == 2)
+            if (g_2DMenuID == eMenuPhoto)
             {
                 switch (PS2MC_fn_iGetFunctionResult(5))
                 {
@@ -470,7 +546,7 @@ int fn_vSpecificManageMenu2D(void)
                     PS2MC_vClearFlag(5);
                     break;
                 case 2:
-                    g_CurrentActionMenu2D = 0;
+                    g_CurrentActionMenu2D = eActionNothing;
                     PS2MC_vClearFlag(0);
                     PS2MC_vClearFlag(5);
                     break;
@@ -486,7 +562,7 @@ int fn_vSpecificManageMenu2D(void)
                     PS2MC_vClearFlag(5);
                     break;
                 case 2:
-                    g_CurrentActionMenu2D = 0;
+                    g_CurrentActionMenu2D = eActionNothing;
                     PS2MC_vClearFlag(0);
                     PS2MC_vClearFlag(5);
                     break;
@@ -498,13 +574,12 @@ int fn_vSpecificManageMenu2D(void)
             switch (PS2MC_fn_iGetFunctionResult(2))
             {
             case 1:
-                aMenu2DPages[g_LoadPage].NbSelection = (PS2MC_g_NbFilesFound > 3) ? 3 : PS2MC_g_NbFilesFound;
-                aMenu2DPages[g_LoadPage].NbEntry = PS2MC_g_NbFilesFound;
-                g_CurrentActionMenu2D = 3;
+                M_vSetNbFilesInPage(g_LoadPage);
+                g_CurrentActionMenu2D = eActionBeginOfPage;
                 break;
             case 2:
                 ReturnFromSubMenu();
-                g_CurrentActionMenu2D = 3;
+                g_CurrentActionMenu2D = eActionBeginOfPage;
                 break;
             }
         }
@@ -513,19 +588,17 @@ int fn_vSpecificManageMenu2D(void)
             switch (PS2MC_fn_iGetFunctionResult(3))
             {
             case 1:
-                aMenu2DPages[g_AlbumPage].NbSelection = (PS2MC_g_NbFilesFound > 3) ? 3 : PS2MC_g_NbFilesFound;
-                aMenu2DPages[g_AlbumPage].NbEntry = PS2MC_g_NbFilesFound;
-                g_CurrentActionMenu2D = 3;
+                M_vSetNbFilesInPage(g_AlbumPage);
+                g_CurrentActionMenu2D = eActionBeginOfPage;
                 break;
             case 2:
                 aMenu2DPages[g_AlbumPage].NbSelection = 0;
                 aMenu2DPages[g_AlbumPage].NbEntry = 0;
                 g_stAlbum.lSnapID = 0;
-                g_CurrentActionMenu2D = 3;
+                g_CurrentActionMenu2D = eActionBeginOfPage;
                 break;
             }
         }
-
     }
 
     return 1;
@@ -673,10 +746,10 @@ void fn_vManagePalAndProgressiveVideoPage(void)
             g_CurrentSelection = 2;
             switch (g_PreviousVideoMode)
             {
-            case 0x32:
+            case 50:
                 GLI_fn_vSwitchTo50Hz();
                 break;
-            case 0x46:
+            case 70:
                 GLI_fn_vSwitchToProgressive60Hz();
                 break;
             }
@@ -690,10 +763,10 @@ void fn_vManagePalAndProgressiveVideoPage(void)
             g_CurrentSelection = 2;
             switch (g_PreviousVideoMode)
             {
-            case 0x32:
+            case 50:
                 GLI_fn_vSwitchTo50Hz();
                 break;
-            case 0x3C:
+            case 60:
                 GLI_fn_vSwitchTo60Hz();
                 break;
             }
@@ -709,10 +782,10 @@ void fn_vInterruptPalAndProgressiveVideoPages(void)
         g_CurrentSelection = 2;
         switch (g_PreviousVideoMode)
         {
-        case 0x32:
+        case 50:
             GLI_fn_vSwitchTo50Hz();
             break;
-        case 0x46:
+        case 70:
             GLI_fn_vSwitchToProgressive60Hz();
             break;
         }
@@ -724,10 +797,10 @@ void fn_vInterruptPalAndProgressiveVideoPages(void)
         g_CurrentSelection = 2;
         switch (g_PreviousVideoMode)
         {
-        case 0x32:
+        case 50:
             GLI_fn_vSwitchTo50Hz();
             break;
-        case 0x3C:
+        case 60:
             GLI_fn_vSwitchTo60Hz();
             break;
         }
@@ -737,15 +810,10 @@ void fn_vInterruptPalAndProgressiveVideoPages(void)
 
 void GAM_fn_vSaveGameAfterVideoIfNeeded(void)
 {
-    int i;
-    int offset;
-    unsigned int ulIndE;
-    anon_2* p;
-
     if (GLI_g_PerformAutosaveAfterVideo)
     {
         SAV2_fn_bSaveAllOnDisk(g_CurrentSaveName);
-        g_aEnvValue[0].ulScore = 0; i = 1; offset = 8; do { p = (anon_2 *)((char *)g_aEnvValue + offset); g_aEnvValue[0].ulScore += p[0].ulScore; g_aEnvValue[0].ulScore += p[1].ulScore; g_aEnvValue[0].ulScore += p[2].ulScore; g_aEnvValue[0].ulScore += p[3].ulScore; g_aEnvValue[0].ulScore += p[4].ulScore; g_aEnvValue[0].ulScore += p[5].ulScore; g_aEnvValue[0].ulScore += p[6].ulScore; g_aEnvValue[0].ulScore += p[7].ulScore; i += 8; offset += 64; } while (i < 2); offset = i * 8; if (i < 10) { do { p = (anon_2 *)((char *)g_aEnvValue + offset); g_aEnvValue[0].ulScore += p->ulScore; i++; offset += 8; } while (i < 10); } g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore; if (g_RevisitMode != 0) { ulIndE = g_IndCurrentEnv; g_RevisitEnvScoreAtBeginingOfLevel = g_RevisitCurrentEnvScore; g_RevisitGlobalScoreAtBeginingOfLevel = g_RevisitCurrentGlobalScore; fn_vR3RecomputeGlobalScore(); if (g_RevisitEnvScoreAtBeginingOfLevel > (ulIndE < 10 ? g_aEnvValue[ulIndE].ulScore : 0)) { if (g_IndCurrentEnv < 10) { g_aEnvValue[g_IndCurrentEnv].ulScore = g_RevisitEnvScoreAtBeginingOfLevel; } fn_vR3RecomputeGlobalScore(); } fn_vR3RecomputeGlobalScore(); if (g_aEnvValue[0].ulScore < g_RevisitGlobalScoreAtBeginingOfLevel) { g_aEnvValue[0].ulScore = g_RevisitGlobalScoreAtBeginingOfLevel; fn_vR3RecomputeGlobalScore(); } } fn_vR3RecomputeGlobalScore(); ulIndE = g_IndCurrentEnv; g_GlobalScoreAtBeginingOfLevel = g_aEnvValue[0].ulScore; fn_vR3RecomputeGlobalScore(); g_CurrentEnvScoreAtBeginingOfLevel = (ulIndE < 10) ? g_aEnvValue[ulIndE].ulScore : 0; g_CurrentEnvInit = g_IndCurrentEnv;
+        fn_vR3InlineStoreInitScore();
     }
     GLI_g_PerformAutosaveAfterVideo = 0;
 }
