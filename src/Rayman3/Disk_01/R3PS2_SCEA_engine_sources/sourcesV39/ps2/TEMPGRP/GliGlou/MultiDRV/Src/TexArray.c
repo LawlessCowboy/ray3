@@ -49,19 +49,14 @@ int GLI_lGetBigestSizeOfTexture(void)
 void GLI_vUnCompressExistantTexture(void)
 {
     int lTextureCounter;
-    int lTextureOffset;
 
-    lTextureCounter = 0;
-    lTextureOffset = 0;
-    do {
-        if (*((int *)((char *)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset)) != 0xC0DE0005) {
-            if (*((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset)) != NULL) {
-                (*((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset)))->lHeight = (*((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset)))->lRealHeight;
-                (*((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset)))->lWidth = (*((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset)))->lRealWidth;
-                (*((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset)))->lCompressionCounter = 0;
-            }
+    for (lTextureCounter = 0; lTextureCounter < 400; lTextureCounter++)
+    {
+        if (gs_aDEFTableOfTextureMemoryChannels[lTextureCounter] != 0xC0DE0005 && gs_aDEFTableOfTextureAlreadyRead[lTextureCounter] != NULL)
+        {
+            gs_aDEFTableOfTextureAlreadyRead[lTextureCounter]->lHeight = gs_aDEFTableOfTextureAlreadyRead[lTextureCounter]->lRealHeight;
+            gs_aDEFTableOfTextureAlreadyRead[lTextureCounter]->lWidth = gs_aDEFTableOfTextureAlreadyRead[lTextureCounter]->lRealWidth;
+            gs_aDEFTableOfTextureAlreadyRead[lTextureCounter]->lCompressionCounter = 0;
         }
-        lTextureCounter++;
-        lTextureOffset += 4;
-    } while (lTextureCounter < 0x190);
+    }
 }
