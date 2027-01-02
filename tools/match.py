@@ -764,8 +764,8 @@ def target_entries(refresh: bool = False) -> list[dict]:
     information, so ``line_map`` is empty and ``lines`` reports n/a.
     """
     _, symbols, main = korean_context()
-    korean_manifest = load_manifest(KOREAN_MANIFEST_PATH)
-    korean = [prefer_recorded_owner(entry, korean_manifest)
+    sources = recorded_sources(load_manifest(KOREAN_MANIFEST_PATH))
+    korean = [prefer_recorded_owner(entry, sources)
               for entry in korean_source_index(symbols, main, refresh)]
     functions, _, _, extras = target_tables()
     entries = []
@@ -924,7 +924,15 @@ def find_entry(query: str, entries: list[dict]) -> dict:
     return prefer_recorded_owner(matches[0])
 
 
-def prefer_recorded_owner(entry: dict, manifest: dict | None = None) -> dict:
+def recorded_sources(manifest: dict) -> dict[int, str | None]:
+    """Recorded source by function address; the first record of an address wins."""
+    sources: dict[int, str | None] = {}
+    for record in manifest.get('functions', {}).values():
+        sources.setdefault(int(record['address'], 16), record.get('source'))
+    return sources
+
+
+def prefer_recorded_owner(entry: dict, sources: dict[int, str | None] | None = None) -> dict:
     """Point an entry at the file that actually produced its recorded match.
 
     The extractor sometimes writes the retail's address comment into a second
@@ -932,17 +940,16 @@ def prefer_recorded_owner(entry: dict, manifest: dict | None = None) -> dict:
     in a file without any address comment.  The source index then resolves
     the function to the stub.  The manifest records where a verified match was
     actually produced, so prefer that source when it exists.
+
+    ``sources`` is ``recorded_sources`` of a manifest; pass it when resolving
+    many entries, so the manifest is not scanned again for each one.
     """
-    if manifest is None:
-        manifest = load_manifest()
-    for record in manifest.get('functions', {}).values():
-        if int(record['address'], 16) != entry['address']:
-            continue
-        source = record.get('source')
-        if source and (ROOT / source).exists() and source != entry.get('source'):
-            entry = dict(entry)
-            entry['source'] = source
-        break
+    if sources is None:
+        sources = recorded_sources(load_manifest())
+    source = sources.get(entry['address'])
+    if source and source != entry.get('source') and (ROOT / source).exists():
+        entry = dict(entry)
+        entry['source'] = source
     return entry
 
 
