@@ -32,7 +32,8 @@ typedef struct tdstMenu2DPages_ tdstMenu2DPages_;
 typedef struct SAV2_tdstHeader_ SAV2_tdstHeader_;
 typedef struct SAV2_tdstList_ SAV2_tdstList_;
 
-typedef enum anon_enum_0094d4e0 {
+/* The value names of the next two enums are from the debug record; their type names are not. */
+typedef enum tdeMenu2DPageType_ {
     eSaveFileTypePage = 0,
     eLoadFileTypePage = 1,
     eLevelTypePage = 2,
@@ -56,9 +57,9 @@ typedef enum anon_enum_0094d4e0 {
     eProgressive_2_TypePage = 20,
     eProgressive_3_TypePage = 21,
     eEndOfGamePage = 22,
-} anon_enum_0094d4e0;
+} tdeMenu2DPageType_;
 
-typedef enum anon_enum_00956429 {
+typedef enum tdeMenu2DAction_ {
     eActionNothing = 0,
     eActionWait = 1,
     eActionEndOfPage = 2,
@@ -68,7 +69,16 @@ typedef enum anon_enum_00956429 {
     eActionValidateSelection = 6,
     eActionAreYouSure = 7,
     eActionHelp = 8,
-} anon_enum_00956429;
+} tdeMenu2DAction_;
+
+/* Values of g_2DMenuID. The debug record has it as a plain int, so these names are not original. */
+typedef enum tdeMenu2DID_ {
+    eMenuInGame = 0,
+    eMenuStart = 1,
+    eMenuPhoto = 2,
+    eMenuBonus = 3,
+    eMenuRecap = 4,
+} tdeMenu2DID_;
 
 typedef enum anon_enum_00958841 {
     DNM_eMIC_Error = -1,
@@ -162,7 +172,7 @@ struct anon_2 {
 
 struct tdstMenu2DPages_ {
     GLI_tdstMaterial_* hMaterial; /* +0x0 */
-    anon_enum_0094d4e0 eTypePage; /* +0x4 */
+    tdeMenu2DPageType_ eTypePage; /* +0x4 */
     char Title[50]; /* +0x8 */
     char aText[10][50]; /* +0x3a */
     char abGrayed[10]; /* +0x22e */
@@ -222,7 +232,7 @@ int g_NextPage;
 int g_IndCurrentEnv = 1;
 int g_MaxIndCurrentEnv = 1;
 int g_EndRevisit;
-anon_enum_00956429 g_CurrentActionMenu2D;
+tdeMenu2DAction_ g_CurrentActionMenu2D;
 unsigned int g_CurrentSelection;
 int g_RevisitMode;
 int g_RevisitEnvScoreAtBeginingOfLevel;
@@ -698,7 +708,7 @@ void ActivateInGameMenu2DBonus(int WithExit)
     g_IsSaveOK = 0;
     fn_vOpenInGameMenu2D();
     fn_vInitSoundInGameMenu2D(1);
-    g_2DMenuID = 3;
+    g_2DMenuID = eMenuBonus;
     g_BonusWithExit = WithExit;
     g_XTextLeft = 39.0f;
     g_MaxIndCurrentEnv = 1;
@@ -714,7 +724,7 @@ void M2D_fn_vDisplayEndOfGameRecapPage(void)
     g_NoBonusShortcut = 1;
     g_NoGameShortcut = 1;
     g_CurrentMenu2DPage = g_RecapMenuPage;
-    g_2DMenuID = 4;
+    g_2DMenuID = eMenuRecap;
     fn_vOpenInGameMenu2D();
     fn_vInitSoundInGameMenu2D(0);
     g_CurrentSelectedCharNumber = 0;
@@ -731,7 +741,7 @@ void ActivateInGameMenu2DPhoto(void)
     g_NoBonusShortcut = 1;
     g_NoGameShortcut = 1;
     g_CurrentMenu2DPage = g_PhotoMenuPage;
-    g_2DMenuID = 2;
+    g_2DMenuID = eMenuPhoto;
     fn_vOpenInGameMenu2D();
     fn_vInitSoundInGameMenu2D(0);
     g_CurrentSelectedCharNumber = 0;
@@ -766,7 +776,7 @@ void ActivateInGameMenu2DStart(void)
     fn_vOpenInGameMenu2D();
     fn_vInitSoundInGameMenu2D(1);
     g_XTextLeft = 39.0f;
-    g_2DMenuID = 1;
+    g_2DMenuID = eMenuStart;
     aMenu2DPages[g_StartMenuPage].abGrayed[1] = 1;
     if (g_CurrentSelection == 1)
         fn_vPreviousSelection();
@@ -779,7 +789,7 @@ void ActivateInGameMenu2D(void)
     g_NotLeft = 0;
     g_NoBonusShortcut = 0;
     g_NoGameShortcut = 0;
-    g_2DMenuID = 0;
+    g_2DMenuID = eMenuInGame;
     fn_vOpenInGameMenu2D();
     if (g_IndCurrentEnv > 0)
     {
@@ -845,7 +855,7 @@ void DesinitGameMenu2D(void)
     g_EndRevisit = 0;
     g_ExitForbidden = 0;
 
-    fn_vDeinitSoundInGameMenu2D((g_2DMenuID != 2) ? 1 : 0);
+    fn_vDeinitSoundInGameMenu2D((g_2DMenuID != eMenuPhoto) ? 1 : 0);
 
     if (g_CurrentMenu2DPage == g_AudioOptionPage)
     {
@@ -1131,7 +1141,7 @@ static inline void fn_vInlineReinitGrayedEntries(int PageNumber)
         } while (i < 10);
     }
 
-    if (g_2DMenuID == 3)
+    if (g_2DMenuID == eMenuBonus)
         aMenu2DPages[g_GamePage].abGrayed[2] = 1;
 
     if (!g_EndOfGameIsDone)
@@ -1358,7 +1368,7 @@ void fn_vGotoSubMenu(int SubPage)
 #endif
         if (SubPage == g_VideoOptionPage)
         {
-            if (g_2DMenuID == 1)
+            if (g_2DMenuID == eMenuStart)
             {
 #if R3_VERSION == R3_EU
                 aMenu2DPages[g_VideoOptionPage].NbEntry = aMenu2DPages[g_VideoOptionPage].NbSelection = 4;
@@ -1402,7 +1412,7 @@ void ReturnFromSubMenu(void)
         fn_vApplyAudioOptions();
     }
 
-    if (g_2DMenuID == 1 && g_CurrentMenu2DPage == g_SavePage)
+    if (g_2DMenuID == eMenuStart && g_CurrentMenu2DPage == g_SavePage)
     {
         bPlayVideo = fn_bIsSaveOK();
 
@@ -1426,7 +1436,7 @@ void ReturnFromSubMenu(void)
 
         if (g_CurrentIndSubMenu == -1)
         {
-            if (g_2DMenuID == 0 || g_2DMenuID == 3)
+            if (g_2DMenuID == eMenuInGame || g_2DMenuID == eMenuBonus)
             {
                 g_NotRight = 0;
                 g_NotLeft = 0;
@@ -1439,9 +1449,9 @@ void ReturnFromSubMenu(void)
 
         fn_vInlineReinitGrayedEntries(g_NextPage);
     }
-    else if (g_2DMenuID != 1 && !g_ExitForbidden)
+    else if (g_2DMenuID != eMenuStart && !g_ExitForbidden)
     {
-        if (g_2DMenuID != 3 || g_BonusWithExit == 1)
+        if (g_2DMenuID != eMenuBonus || g_BonusWithExit == 1)
         {
             fn_vInlineCloseInGameMenu2D();
         }
@@ -1692,7 +1702,7 @@ void fn_vManageMenu2D(void)
             {
                 if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_Display) == 1)
                 {
-                    if (g_2DMenuID != 1 && !g_ExitForbidden)
+                    if (g_2DMenuID != eMenuStart && !g_ExitForbidden)
                     {
                         fn_vInlineCloseInGameMenu2D();
                     }
@@ -1821,7 +1831,7 @@ void fn_vManageMenu2D(void)
                             g_NextPage = g_CurrentMenu2DPage - 1;
                         if (g_NextPage > g_MaxIndCurrentEnv - 1 && g_NextPage < 9)
                         {
-                            if (g_2DMenuID == 3)
+                            if (g_2DMenuID == eMenuBonus)
                                 g_NextPage = g_GamePage;
                             else
                                 g_NextPage = g_MaxIndCurrentEnv - 1;
@@ -1838,7 +1848,7 @@ void fn_vManageMenu2D(void)
                         g_GotoRight = 0;
                         if (g_CurrentMenu2DPage == g_NbMenu2DPages - 1)
                         {
-                            if (g_2DMenuID == 3)
+                            if (g_2DMenuID == eMenuBonus)
                                 g_NextPage = g_BonusPage;
                             else
                                 g_NextPage = 0;
@@ -2013,7 +2023,7 @@ void fn_vManageMenu2D(void)
                         }
                         break;
                     case eLoadFileTypePage:
-                        if (g_2DMenuID == 1)
+                        if (g_2DMenuID == eMenuStart)
                         {
                             SAV2_fn_bReadAllFromDisk(g_aFileEntryArray[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry].Name, 1);
                             g_LoadingGame = 1;
@@ -2135,13 +2145,13 @@ void fn_vManageMenu2D(void)
                         }
                         else
                         {
-                            if (g_2DMenuID == 0 || g_2DMenuID == 1)
+                            if (g_2DMenuID == eMenuInGame || g_2DMenuID == eMenuStart)
                             {
                                 strcpy(g_CurrentSaveName, g_CurrentNameForSavePage);
                                 if (strlen(g_CurrentSaveName) != 0)
                                 {
                                     fn_vPlaySoundInGameMenu2D(3);
-                                    if (g_2DMenuID == 1)
+                                    if (g_2DMenuID == eMenuStart)
                                     {
                                         fn_uiGetSomeBytes(g_aForKeyAlgo, 4, 0);
                                         strcpy(g_stEngineStructure.szLevelName, g_aMapName[1]);
@@ -2170,7 +2180,7 @@ void fn_vManageMenu2D(void)
                                     fn_vPlaySoundInGameMenu2D(10);
                                 }
                             }
-                            else if (g_2DMenuID == 2)
+                            else if (g_2DMenuID == eMenuPhoto)
                             {
                                 if (strlen(g_CurrentNameForSavePage) != 0)
                                 {
