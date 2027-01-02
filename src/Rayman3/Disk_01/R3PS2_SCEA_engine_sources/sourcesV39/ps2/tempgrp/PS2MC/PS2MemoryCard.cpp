@@ -143,7 +143,7 @@ struct C_PS2MC_Manager {
     unsigned int m_bMemoryCardWasRemovedWhilePromptWasOff; /* +0x20 */
     unsigned int m_bNeedToWarnUserAboutAutoSaveDisabled; /* +0x24 */
     int m_bNeedToCheckAndWarnForMCFull; /* +0x28 */
-    unsigned int m_Flags[8]; /* +0x2c */
+    unsigned int m_Flags[FFlag_End]; /* +0x2c */
     int m_dirFound; /* +0x4c */
     int m_IPausedTheEngine; /* +0x50 */
     int m_bWillHaveToRestoreMenu2D; /* +0x54 */
@@ -331,9 +331,9 @@ extern "C" size_t strlen(const char*);
 
 C_PS2MC_Manager::C_PS2MC_Manager()
 {
-    m_uiNextState = 2;
-    m_uiState = 0;
-    m_uiIdleState = 2;
+    m_uiNextState = STATE_IDLE;
+    m_uiState = STATE_DO_NOTHING;
+    m_uiIdleState = STATE_IDLE;
     m_bAutoSaveEnabled = 0;
     m_bWillHaveToRestoreMenu2D = 0;
     m_bMCChangedSinceLastSave = 0;
@@ -382,7 +382,8 @@ extern "C" void* malloc(unsigned int);
  * the copy goes through a char view of the field and an inline helper. */
 static inline void PS2MC_vReturnToState(C_PS2MC_Manager* p, char cState)
 {
-    p->m_MemoryCardInternalStatus.type = -10; p->m_uiState = cState;
+    p->m_MemoryCardInternalStatus.type = -10;
+    p->m_uiState = cState;
 }
 
 static inline void PS2MC_vFillTestPattern(char* pBuffer, unsigned int ulSize)
@@ -444,6 +445,50 @@ extern "C" void PS2MC_DisableAutoSave(void);
 extern "C" int fn_bAutoSaveFinished(void);
 extern "C" int PS2MC_fn_bHasBootCheckBeenDoneYet(void);
 
+static inline void PS2MC_vPauseEngine(C_PS2MC_Manager* p)
+{
+    g_EngineHasBeenPausedBecauseOfMC = 1;
+    p->m_IPausedTheEngine++;
+    if (p->m_IPausedTheEngine == 1)
+    {
+        fn_vPauseFromMemoryCard();
+        fn_vInterruptMenu2D(1);
+    }
+}
+
+static inline void PS2MC_vUnpauseEngine(C_PS2MC_Manager* p)
+{
+    if (p->m_IPausedTheEngine == 1)
+    {
+        g_EngineHasBeenPausedBecauseOfMC = 0;
+        p->m_IPausedTheEngine = 0;
+        fn_vUnpauseFromMemoryCard();
+        p->m_bWillHaveToRestoreMenu2D = 2;
+    }
+    else
+    {
+        p->m_IPausedTheEngine--;
+    }
+}
+
+/* szType is "S" for saved games and "P" for photos. */
+static inline void PS2MC_vSetFileName(C_PS2MC_Manager* p, char* szType, char* szName)
+{
+    strcpy(p->m_aGameName, szName);
+    strcpy(p->m_aDirExtension, szType);
+    Strcat(p->m_aDirExtension, szName);
+    strcpy(p->m_aFullFileName, p->m_aFilePrefix);
+    Strcat(p->m_aFullFileName, szType);
+    Strcat(p->m_aFullFileName, szName);
+}
+
+/* Enter a state at its first step, with the state to go to afterwards. */
+#define M_vSetState(eState, eNext) \
+    m_MemoryCardInternalStatus.type = -10; \
+    m_uiState = eState; \
+    m_uiSubState = 0; \
+    m_uiNextState = eNext
+
 unsigned int C_PS2MC_Manager::Init(unsigned int _Port, unsigned int _Slot)
 {
     ESceeResult RetValue;
@@ -453,7 +498,7 @@ unsigned int C_PS2MC_Manager::Init(unsigned int _Port, unsigned int _Slot)
 
     m_uiPort = _Port;
     m_uiSlot = _Slot;
-    m_uiState = 0;
+    m_uiState = STATE_DO_NOTHING;
     m_uiSubState = 0;
 #if R3_VERSION == R3_EU
     RetValue = sceeMemCardInit("BE", "SLES-51222");
@@ -497,7 +542,7 @@ unsigned int C_PS2MC_Manager::Init(unsigned int _Port, unsigned int _Slot)
     {
         m_Flags[i] = -1;
     }
-    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+    M_vSetState(STATE_IDLE, STATE_IDLE);
     return RetValue;
 }
 
@@ -529,6 +574,19 @@ void C_PS2MC_Manager::FillIconSys(char* _szTitleName, char bPhoto)
     strcpy((char*)m_iconSys.FnameDel, (char*)PS2MC_g_IconDesc[0].szFileNameSave);
 }
 
+#define M_vSetIconVertex(i, x, y, s, t) \
+    pIconVtx[i].Pos[0] = x; \
+    pIconVtx[i].Pos[1] = y; \
+    pIconVtx[i].Pos[2] = 0; \
+    pIconVtx[i].Pos[3] = 1024; \
+    pIconVtx[i].Normal[0] = 716; \
+    pIconVtx[i].Normal[1] = 716; \
+    pIconVtx[i].Normal[2] = 716; \
+    pIconVtx[i].Normal[3] = 0; \
+    pIconVtx[i].ST[0] = s; \
+    pIconVtx[i].ST[1] = t; \
+    pIconVtx[i].Color = 0xA0A0A0A0
+
 void C_PS2MC_Manager::CreateIconFile(void)
 {
     PS2MC_tdstIconAnimSection_* pIconAnimation;
@@ -553,19 +611,18 @@ void C_PS2MC_Manager::CreateIconFile(void)
     pIconAnimation->uiNBKF = 1;
     pIconAnimation->uiKEYS[0] = 1;
     pIconAnimation->uiKEYS[1] = 1;
-        pIconVtx[0].Pos[0] = -10240; pIconVtx[0].Pos[1] = -1536; pIconVtx[0].Pos[2] = 0; pIconVtx[0].Pos[3] = 1024; pIconVtx[0].Normal[0] = 716; pIconVtx[0].Normal[1] = 716; pIconVtx[0].Normal[2] = 716; pIconVtx[0].Normal[3] = 0; pIconVtx[0].ST[0] = 0; pIconVtx[0].ST[1] = 4096; pIconVtx[0].Color = 0xA0A0A0A0;
-        pIconVtx[1].Pos[0] = 10240; pIconVtx[1].Pos[1] = -1536; pIconVtx[1].Pos[2] = 0; pIconVtx[1].Pos[3] = 1024; pIconVtx[1].Normal[0] = 716; pIconVtx[1].Normal[1] = 716; pIconVtx[1].Normal[2] = 716; pIconVtx[1].Normal[3] = 0; pIconVtx[1].ST[0] = 4096; pIconVtx[1].ST[1] = 4096; pIconVtx[1].Color = 0xA0A0A0A0;
-        pIconVtx[2].Pos[0] = 10240; pIconVtx[2].Pos[1] = -18944; pIconVtx[2].Pos[2] = 0; pIconVtx[2].Pos[3] = 1024; pIconVtx[2].Normal[0] = 716; pIconVtx[2].Normal[1] = 716; pIconVtx[2].Normal[2] = 716; pIconVtx[2].Normal[3] = 0; pIconVtx[2].ST[0] = 4096; pIconVtx[2].ST[1] = 0; pIconVtx[2].Color = 0xA0A0A0A0;
-        pIconVtx[3].Pos[0] = -10240; pIconVtx[3].Pos[1] = -1536; pIconVtx[3].Pos[2] = 0; pIconVtx[3].Pos[3] = 1024; pIconVtx[3].Normal[0] = 716; pIconVtx[3].Normal[1] = 716; pIconVtx[3].Normal[2] = 716; pIconVtx[3].Normal[3] = 0; pIconVtx[3].ST[0] = 0; pIconVtx[3].ST[1] = 4096; pIconVtx[3].Color = 0xA0A0A0A0;
-        pIconVtx[4].Pos[0] = 10240; pIconVtx[4].Pos[1] = -18944; pIconVtx[4].Pos[2] = 0; pIconVtx[4].Pos[3] = 1024; pIconVtx[4].Normal[0] = 716; pIconVtx[4].Normal[1] = 716; pIconVtx[4].Normal[2] = 716; pIconVtx[4].Normal[3] = 0; pIconVtx[4].ST[0] = 4096; pIconVtx[4].ST[1] = 0; pIconVtx[4].Color = 0xA0A0A0A0;
-        pIconVtx[5].Pos[0] = -10240; pIconVtx[5].Pos[1] = -18944; pIconVtx[5].Pos[2] = 0; pIconVtx[5].Pos[3] = 1024; pIconVtx[5].Normal[0] = 716; pIconVtx[5].Normal[1] = 716; pIconVtx[5].Normal[2] = 716; pIconVtx[5].Normal[3] = 0; pIconVtx[5].ST[0] = 0; pIconVtx[5].ST[1] = 0; pIconVtx[5].Color = 0xA0A0A0A0;
-        pIconVtx[6].Pos[0] = -10240; pIconVtx[6].Pos[1] = -1536; pIconVtx[6].Pos[2] = 0; pIconVtx[6].Pos[3] = 1024; pIconVtx[6].Normal[0] = 716; pIconVtx[6].Normal[1] = 716; pIconVtx[6].Normal[2] = 716; pIconVtx[6].Normal[3] = 0; pIconVtx[6].ST[0] = 4096; pIconVtx[6].ST[1] = 4096; pIconVtx[6].Color = 0xA0A0A0A0;
-        pIconVtx[7].Pos[0] = -10240; pIconVtx[7].Pos[1] = -18944; pIconVtx[7].Pos[2] = 0; pIconVtx[7].Pos[3] = 1024; pIconVtx[7].Normal[0] = 716; pIconVtx[7].Normal[1] = 716; pIconVtx[7].Normal[2] = 716; pIconVtx[7].Normal[3] = 0; pIconVtx[7].ST[0] = 4096; pIconVtx[7].ST[1] = 0; pIconVtx[7].Color = 0xA0A0A0A0;
-        pIconVtx[8].Pos[0] = 10240; pIconVtx[8].Pos[1] = -18944; pIconVtx[8].Pos[2] = 0; pIconVtx[8].Pos[3] = 1024; pIconVtx[8].Normal[0] = 716; pIconVtx[8].Normal[1] = 716; pIconVtx[8].Normal[2] = 716; pIconVtx[8].Normal[3] = 0; pIconVtx[8].ST[0] = 0; pIconVtx[8].ST[1] = 0; pIconVtx[8].Color = 0xA0A0A0A0;
-        pIconVtx[9].Pos[0] = -10240; pIconVtx[9].Pos[1] = -1536; pIconVtx[9].Pos[2] = 0; pIconVtx[9].Pos[3] = 1024; pIconVtx[9].Normal[0] = 716; pIconVtx[9].Normal[1] = 716; pIconVtx[9].Normal[2] = 716; pIconVtx[9].Normal[3] = 0; pIconVtx[9].ST[0] = 4096; pIconVtx[9].ST[1] = 4096; pIconVtx[9].Color = 0xA0A0A0A0;
-        pIconVtx[10].Pos[0] = 10240; pIconVtx[10].Pos[1] = -18944; pIconVtx[10].Pos[2] = 0; pIconVtx[10].Pos[3] = 1024; pIconVtx[10].Normal[0] = 716; pIconVtx[10].Normal[1] = 716; pIconVtx[10].Normal[2] = 716; pIconVtx[10].Normal[3] = 0; pIconVtx[10].ST[0] = 0; pIconVtx[10].ST[1] = 0; pIconVtx[10].Color = 0xA0A0A0A0;
-        pIconVtx[11].Pos[0] = 10240; pIconVtx[11].Pos[1] = -1536; pIconVtx[11].Pos[2] = 0; pIconVtx[11].Pos[3] = 1024; pIconVtx[11].Normal[0] = 716; pIconVtx[11].Normal[1] = 716; pIconVtx[11].Normal[2] = 716; pIconVtx[11].Normal[3] = 0; pIconVtx[11].ST[0] = 0; pIconVtx[11].ST[1] = 4096;
-        pIconVtx[11].Color = 0xA0A0A0A0;
+        M_vSetIconVertex(0, -10240, -1536, 0, 4096);
+        M_vSetIconVertex(1, 10240, -1536, 4096, 4096);
+        M_vSetIconVertex(2, 10240, -18944, 4096, 0);
+        M_vSetIconVertex(3, -10240, -1536, 0, 4096);
+        M_vSetIconVertex(4, 10240, -18944, 4096, 0);
+        M_vSetIconVertex(5, -10240, -18944, 0, 0);
+        M_vSetIconVertex(6, -10240, -1536, 4096, 4096);
+        M_vSetIconVertex(7, -10240, -18944, 4096, 0);
+        M_vSetIconVertex(8, 10240, -18944, 0, 0);
+        M_vSetIconVertex(9, -10240, -1536, 4096, 4096);
+        M_vSetIconVertex(10, 10240, -18944, 0, 0);
+        M_vSetIconVertex(11, 10240, -1536, 0, 4096);
 }
 
 void C_PS2MC_Manager::UpdateStatus(void)
@@ -604,7 +661,7 @@ void C_PS2MC_Manager::UpdateStatus(void)
         case STATE_DO_NOTHING:
             break;
         case STATE_ENTERING_IDLE:
-            m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+            M_vSetState(STATE_IDLE, STATE_IDLE);
             break;
         case STATE_IDLE:
             if (m_MemoryCardInternalStatus.type == -10) break;
@@ -628,7 +685,7 @@ void C_PS2MC_Manager::UpdateStatus(void)
                             PS2MC_SetDisplayMessage(MC_eChangedMC_AutoSaveDisabled, m_RequiredGameDataSize);
                         }
                         m_bCurrentlyWarningAboutMCRemoval = 1;
-                        m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 2;
+                        M_vSetState(STATE_WARNING, STATE_IDLE);
                     }
                     else
                     {
@@ -643,7 +700,7 @@ void C_PS2MC_Manager::UpdateStatus(void)
                     {
                         m_bCurrentlyWarningAboutMCRemoval = 1;
                         PS2MC_SetDisplayMessage(MC_eRemovedMC_AutoSaveDisabled, m_RequiredGameDataSize);
-                        m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 2;
+                        M_vSetState(STATE_WARNING, STATE_IDLE);
                     }
                     else
                     {
@@ -652,31 +709,39 @@ void C_PS2MC_Manager::UpdateStatus(void)
                 }
                 else
                 {
-                    PS2MC_vReturnToState(this, *(char*)&m_uiIdleState); m_uiSubState = 0; m_uiNextState = 2; m_uiIdleState = 2;
+                    PS2MC_vReturnToState(this, *(char*)&m_uiIdleState);
+                    m_uiSubState = 0;
+                    m_uiNextState = STATE_IDLE;
+                    m_uiIdleState = STATE_IDLE;
                 }
             }
             else if (m_bNeedToCheckAndWarnForMCFull && m_bPromptIsOn)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 5; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_BOOT_CHECK, STATE_IDLE);
             }
             else
             {
-                PS2MC_vReturnToState(this, *(char*)&m_uiIdleState); m_uiSubState = 0; m_uiNextState = 2; m_uiIdleState = 2;
+                PS2MC_vReturnToState(this, *(char*)&m_uiIdleState);
+                m_uiSubState = 0;
+                m_uiNextState = STATE_IDLE;
+                m_uiIdleState = STATE_IDLE;
             }
             break;
         case STATE_WARNING:
             switch (m_uiSubState)
             {
                 case 0:
-                    g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                    PS2MC_vPauseEngine(this);
                     m_uiSubState++;
                     break;
                 case 1:
                     if (PS2MC_GetCurrentMessageAnswer())
                     {
                         m_bCurrentlyWarningAboutMCRemoval = 0;
-                        if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
-                        PS2MC_vReturnToState(this, *(char*)&m_uiNextState); m_uiSubState = 0; m_uiNextState = 2;
+                        PS2MC_vUnpauseEngine(this);
+                        PS2MC_vReturnToState(this, *(char*)&m_uiNextState);
+                        m_uiSubState = 0;
+                        m_uiNextState = STATE_IDLE;
                     }
                     break;
             }
@@ -722,11 +787,11 @@ void C_PS2MC_Manager::UpdateStatus(void)
             ManageSaveScreenShot();
             break;
         case STATE_PROMPT_LAST_ERROR:
-            if (m_Flags[1] == 2)
+            if (m_Flags[FFlag_AutoSave] == 2)
             {
                 PS2MC_SetDisplayMessage(*(char*)&m_AutoSaveErrorMessage, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[1] = 0;
+                M_vSetState(STATE_WARNING, STATE_IDLE);
+                m_Flags[FFlag_AutoSave] = 0;
             }
             else if (m_bMemoryCardWasRemovedWhilePromptWasOff)
             {
@@ -739,17 +804,17 @@ void C_PS2MC_Manager::UpdateStatus(void)
                     PS2MC_SetDisplayMessage(MC_eChangedMC_AutoSaveDisabled, m_RequiredGameDataSize);
                 }
                 m_bMemoryCardWasRemovedWhilePromptWasOff = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_WARNING, STATE_IDLE);
             }
-            else if (m_Flags[1] == 1 && !g_UserWarnedAboutAutoSave && !m_bAutoSaveWasntEvenTried)
+            else if (m_Flags[FFlag_AutoSave] == 1 && !g_UserWarnedAboutAutoSave && !m_bAutoSaveWasntEvenTried)
             {
                 g_UserWarnedAboutAutoSave = 1;
             }
             else
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
-            m_Flags[1] = -1;
+            m_Flags[FFlag_AutoSave] = -1;
             break;
     }
 }
@@ -764,7 +829,9 @@ void C_PS2MC_Manager::ManageCheckOneDirectory(void)
 
     if (m_MemoryCardInternalStatus.type == 0)
     {
-        m_uiState = *(char*)&m_uiCheckDirReturnState; m_uiSubState = m_uiCheckDirReturnSubState; m_uiCheckDirReturnedSize = -1;
+        m_uiState = *(char*)&m_uiCheckDirReturnState;
+        m_uiSubState = m_uiCheckDirReturnSubState;
+        m_uiCheckDirReturnedSize = -1;
         return;
     }
     TotalDirectorySize = 0;
@@ -776,7 +843,9 @@ void C_PS2MC_Manager::ManageCheckOneDirectory(void)
             returnVal = sceeMemCardFindDir(m_uiPort, m_uiSlot, m_aDirExtension, &m_dirFound, 0);
             if (returnVal == E_FAIL)
             {
-                m_uiState = *(char*)&m_uiCheckDirReturnState; m_uiSubState = m_uiCheckDirReturnSubState; m_uiCheckDirReturnedSize = -1;
+                m_uiState = *(char*)&m_uiCheckDirReturnState;
+                m_uiSubState = m_uiCheckDirReturnSubState;
+                m_uiCheckDirReturnedSize = -1;
                 return;
             }
             m_uiSubState++;
@@ -791,7 +860,9 @@ void C_PS2MC_Manager::ManageCheckOneDirectory(void)
             }
             else if (functionResult.success == E_FAIL)
             {
-                m_uiState = *(char*)&m_uiCheckDirReturnState; m_uiSubState = m_uiCheckDirReturnSubState; m_uiCheckDirReturnedSize = -1;
+                m_uiState = *(char*)&m_uiCheckDirReturnState;
+                m_uiSubState = m_uiCheckDirReturnSubState;
+                m_uiCheckDirReturnedSize = -1;
             }
             break;
         }
@@ -802,14 +873,18 @@ void C_PS2MC_Manager::ManageCheckOneDirectory(void)
                 returnVal = sceeMemCardGetNumFilesInDir(m_uiPort, m_uiSlot, &m_dirFound, m_aDirExtension);
                 if (returnVal == E_FAIL)
                 {
-                    m_uiState = *(char*)&m_uiCheckDirReturnState; m_uiSubState = m_uiCheckDirReturnSubState; m_uiCheckDirReturnedSize = -1;
+                    m_uiState = *(char*)&m_uiCheckDirReturnState;
+                    m_uiSubState = m_uiCheckDirReturnSubState;
+                    m_uiCheckDirReturnedSize = -1;
                     return;
                 }
                 m_uiSubState++;
             }
             else
             {
-                m_uiState = *(char*)&m_uiCheckDirReturnState; m_uiSubState = m_uiCheckDirReturnSubState; m_uiCheckDirReturnedSize = -1;
+                m_uiState = *(char*)&m_uiCheckDirReturnState;
+                m_uiSubState = m_uiCheckDirReturnSubState;
+                m_uiCheckDirReturnedSize = -1;
             }
             break;
         }
@@ -822,7 +897,9 @@ void C_PS2MC_Manager::ManageCheckOneDirectory(void)
             }
             else if (functionResult.success == E_FAIL)
             {
-                m_uiState = *(char*)&m_uiCheckDirReturnState; m_uiSubState = m_uiCheckDirReturnSubState; m_uiCheckDirReturnedSize = -1;
+                m_uiState = *(char*)&m_uiCheckDirReturnState;
+                m_uiSubState = m_uiCheckDirReturnSubState;
+                m_uiCheckDirReturnedSize = -1;
             }
             break;
         }
@@ -835,7 +912,9 @@ void C_PS2MC_Manager::ManageCheckOneDirectory(void)
             returnVal = sceMcGetDir(m_uiPort, m_uiSlot, TempString, 0, 20, PS2MC_fileListTable);
             if (returnVal < 0)
             {
-                m_uiState = *(char*)&m_uiCheckDirReturnState; m_uiSubState = m_uiCheckDirReturnSubState; m_uiCheckDirReturnedSize = -1;
+                m_uiState = *(char*)&m_uiCheckDirReturnState;
+                m_uiSubState = m_uiCheckDirReturnSubState;
+                m_uiCheckDirReturnedSize = -1;
                 return;
             }
             while (!sceMcSync(1, 0, &returnVal));
@@ -848,7 +927,8 @@ void C_PS2MC_Manager::ManageCheckOneDirectory(void)
             }
             TotalDirectorySize += (returnVal - 1) / 2;
             m_uiCheckDirReturnedSize = TotalDirectorySize + 2;
-            m_uiState = *(char*)&m_uiCheckDirReturnState; m_uiSubState = m_uiCheckDirReturnSubState;
+            m_uiState = *(char*)&m_uiCheckDirReturnState;
+            m_uiSubState = m_uiCheckDirReturnSubState;
             break;
         }
     }
@@ -869,7 +949,10 @@ void C_PS2MC_Manager::ManageGetSavedGamesEntries(void)
 
     if (m_MemoryCardInternalStatus.type == 0)
     {
-        m_Flags[2] = 2; m_bWillHaveToRestoreMenu2D = 2; PS2MC_RemoveCurrentMessage(); m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+        m_Flags[FFlag_GetSavedGamesHeaders] = 2;
+        m_bWillHaveToRestoreMenu2D = 2;
+        PS2MC_RemoveCurrentMessage();
+        M_vSetState(STATE_IDLE, STATE_IDLE);
         return;
     }
     switch (m_uiSubState)
@@ -880,7 +963,10 @@ void C_PS2MC_Manager::ManageGetSavedGamesEntries(void)
             Result = sceeMemCardGetDirList(m_uiPort, m_uiSlot, "S", 0, m_uiCurrentNbEntriesInArray, &m_iTotalNumberOfFilesInMC, m_pDirInfo);
             if (Result == E_FAIL)
             {
-                m_Flags[2] = 2; m_bWillHaveToRestoreMenu2D = 2; PS2MC_RemoveCurrentMessage(); m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                m_Flags[FFlag_GetSavedGamesHeaders] = 2;
+                m_bWillHaveToRestoreMenu2D = 2;
+                PS2MC_RemoveCurrentMessage();
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             else
             {
@@ -899,14 +985,20 @@ void C_PS2MC_Manager::ManageGetSavedGamesEntries(void)
             {
                 if (m_iTotalNumberOfFilesInMC < 0)
                 {
-                    m_Flags[2] = 2; m_bWillHaveToRestoreMenu2D = 2; PS2MC_RemoveCurrentMessage(); m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    m_Flags[FFlag_GetSavedGamesHeaders] = 2;
+                    m_bWillHaveToRestoreMenu2D = 2;
+                    PS2MC_RemoveCurrentMessage();
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                     return;
                 }
                 m_uiSubState++;
             }
             else if (functionResult.success == E_FAIL)
             {
-                m_Flags[2] = 2; m_bWillHaveToRestoreMenu2D = 2; PS2MC_RemoveCurrentMessage(); m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                m_Flags[FFlag_GetSavedGamesHeaders] = 2;
+                m_bWillHaveToRestoreMenu2D = 2;
+                PS2MC_RemoveCurrentMessage();
+                M_vSetState(STATE_IDLE, STATE_IDLE);
                 return;
             }
             break;
@@ -960,7 +1052,10 @@ void C_PS2MC_Manager::ManageGetSavedGamesEntries(void)
             if (m_FastGetSavedGamesHeaders)
             {
                 *(unsigned int*)m_p_uiNbFilesFound = m_iTotalNumberOfFilesInMC;
-                m_Flags[2] = 1; m_bWillHaveToRestoreMenu2D = 2; PS2MC_RemoveCurrentMessage(); m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                m_Flags[FFlag_GetSavedGamesHeaders] = 1;
+                m_bWillHaveToRestoreMenu2D = 2;
+                PS2MC_RemoveCurrentMessage();
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             else
             {
@@ -988,7 +1083,10 @@ void C_PS2MC_Manager::ManageGetSavedGamesEntries(void)
                 if (CurrentEntry == m_iTotalNumberOfFilesInMC)
                 {
                     *(unsigned int*)m_p_uiNbFilesFound = m_iTotalNumberOfFilesInMC;
-                    m_Flags[2] = 1; m_bWillHaveToRestoreMenu2D = 2; m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2; PS2MC_RemoveCurrentMessage();
+                    m_Flags[FFlag_GetSavedGamesHeaders] = 1;
+                    m_bWillHaveToRestoreMenu2D = 2;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
+                    PS2MC_RemoveCurrentMessage();
                 }
                 else
                 {
@@ -1022,7 +1120,10 @@ void C_PS2MC_Manager::ManageGetSavedGamesEntries(void)
             if (CurrentEntry == m_iTotalNumberOfFilesInMC)
             {
                 *(unsigned int*)m_p_uiNbFilesFound = m_iTotalNumberOfFilesInMC;
-                m_Flags[2] = 1; m_bWillHaveToRestoreMenu2D = 2; PS2MC_RemoveCurrentMessage(); m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                m_Flags[FFlag_GetSavedGamesHeaders] = 1;
+                m_bWillHaveToRestoreMenu2D = 2;
+                PS2MC_RemoveCurrentMessage();
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             else
             {
@@ -1046,7 +1147,9 @@ void C_PS2MC_Manager::ManageGetScreenshotsEntries(void)
 
     if (m_MemoryCardInternalStatus.type == 0)
     {
-        m_Flags[3] = 2; m_bWillHaveToRestoreMenu2D = 2; m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+        m_Flags[FFlag_GetScreenShotsHeaders] = 2;
+        m_bWillHaveToRestoreMenu2D = 2;
+        M_vSetState(STATE_IDLE, STATE_IDLE);
         return;
     }
     switch (m_uiSubState)
@@ -1057,7 +1160,9 @@ void C_PS2MC_Manager::ManageGetScreenshotsEntries(void)
             Result = sceeMemCardGetDirList(m_uiPort, m_uiSlot, "P", 0, m_uiCurrentNbEntriesInArray, &m_iTotalNumberOfFilesInMC, m_pDirInfo);
             if (Result == E_FAIL)
             {
-                m_Flags[3] = 2; m_bWillHaveToRestoreMenu2D = 2; m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                m_Flags[FFlag_GetScreenShotsHeaders] = 2;
+                m_bWillHaveToRestoreMenu2D = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
                 return;
             }
             m_uiSubState++;
@@ -1070,14 +1175,18 @@ void C_PS2MC_Manager::ManageGetScreenshotsEntries(void)
             {
                 if (m_iTotalNumberOfFilesInMC < 0)
                 {
-                    m_Flags[3] = 2; m_bWillHaveToRestoreMenu2D = 2; m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    m_Flags[FFlag_GetScreenShotsHeaders] = 2;
+                    m_bWillHaveToRestoreMenu2D = 2;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                     return;
                 }
                 m_uiSubState++;
             }
             else if (functionResult.success == E_FAIL)
             {
-                m_Flags[3] = 2; m_bWillHaveToRestoreMenu2D = 2; m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                m_Flags[FFlag_GetScreenShotsHeaders] = 2;
+                m_bWillHaveToRestoreMenu2D = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
                 return;
             }
             break;
@@ -1125,7 +1234,9 @@ void C_PS2MC_Manager::ManageGetScreenshotsEntries(void)
                 }
             } while (bSwapped);
             *(unsigned int*)m_p_uiNbFilesFound = m_iTotalNumberOfFilesInMC;
-            m_Flags[3] = 1; m_bWillHaveToRestoreMenu2D = 2; m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+            m_Flags[FFlag_GetScreenShotsHeaders] = 1;
+            m_bWillHaveToRestoreMenu2D = 2;
+            M_vSetState(STATE_IDLE, STATE_IDLE);
             break;
         }
     }
@@ -1135,12 +1246,16 @@ void C_PS2MC_Manager::ManagePreBootCheck(void)
 {
     static int LoopCount;
     static signed char init;
-    if (!init) { LoopCount = 0; init = 1; }
+    if (!init)
+    {
+        LoopCount = 0;
+        init = 1;
+    }
     switch (m_uiSubState)
     {
         case 0:
         {
-            g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+            PS2MC_vPauseEngine(this);
             m_MemoryCardInternalStatus.type = -10;
             m_uiSubState = 100;
             LoopCount = 0;
@@ -1168,9 +1283,9 @@ void C_PS2MC_Manager::ManagePreBootCheck(void)
                 {
                     m_bPreBootCheckWasDone = 1;
                     m_bPreBootCheckHadNoMC = 1;
-                    if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
-                    m_Flags[4] = 1;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    PS2MC_vUnpauseEngine(this);
+                    m_Flags[FFlag_BootCheck] = 1;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                     m_bFirstBootCheckHasBeenDone = 1;
                     m_bNeedToCheckAndWarnForMCFull = 0;
                 }
@@ -1179,7 +1294,8 @@ void C_PS2MC_Manager::ManagePreBootCheck(void)
                     m_bPreBootCheckWasDone = 1;
                     m_bPreBootCheckHadNoMC = 0;
                     g_GameHasNotStartedTheFirstBootCheck = 0;
-                    m_Flags[4] = 0; m_uiIdleState = 5;
+                    m_Flags[FFlag_BootCheck] = 0;
+                    m_uiIdleState = STATE_BOOT_CHECK;
                 }
             }
             break;
@@ -1207,11 +1323,11 @@ void C_PS2MC_Manager::ManageBootCheck(void)
         if (b_InWarningMode)
         {
             PS2MC_RemoveCurrentMessage();
-            if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
+            PS2MC_vUnpauseEngine(this);
             b_InWarningMode = 0;
         }
-        m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-        m_Flags[4] = 1;
+        M_vSetState(STATE_IDLE, STATE_IDLE);
+        m_Flags[FFlag_BootCheck] = 1;
         return;
     }
     switch (m_uiSubState)
@@ -1248,22 +1364,27 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (FirstBootCheck)
                 {
                     PS2MC_SetDisplayMessage(MC_eNoMCAtBoot, m_RequiredGameDataSize);
-                    b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                    b_InWarningMode = 1;
+                    PS2MC_vPauseEngine(this);
                     m_uiSubState = 20;
                 }
                 else
                 {
-                    m_Flags[4] = 1;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    m_Flags[FFlag_BootCheck] = 1;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                     m_bFirstBootCheckHasBeenDone = 1;
                 }
             }
             else if (m_MemoryCardInternalStatus.formatStatus == 0)
             {
-                m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                if (FirstBootCheck) { if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; } }
+                m_Flags[FFlag_BootCheck] = 1;
+                m_bFirstBootCheckHasBeenDone = 1;
+                if (FirstBootCheck)
+                {
+                    PS2MC_vUnpauseEngine(this);
+                }
                 FirstBootCheck = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             else if (m_MemoryCardInternalStatus.numFreeClusters < m_RequiredGameDataSize && (Copy_m_bNeedToCheckAndWarnForMCFull & 1))
             {
@@ -1271,10 +1392,14 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 Result = sceeMemCardGetDirList(m_uiPort, m_uiSlot, "S", 0, 120, &m_iTotalNumberOfFilesInMC, m_pDirInfo);
                 if (Result == E_FAIL)
                 {
-                    m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                    if (FirstBootCheck) { if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; } }
+                    m_Flags[FFlag_BootCheck] = 1;
+                    m_bFirstBootCheckHasBeenDone = 1;
+                    if (FirstBootCheck)
+                    {
+                        PS2MC_vUnpauseEngine(this);
+                    }
                     FirstBootCheck = 0;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                 }
                 else
                 {
@@ -1297,13 +1422,15 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                     if (FirstBootCheck)
                     {
                         PS2MC_SetDisplayMessage(MC_eNoMCAtBoot, m_RequiredGameDataSize);
-                        b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                        b_InWarningMode = 1;
+                        PS2MC_vPauseEngine(this);
                         m_uiSubState = 20;
                     }
                     else
                     {
-                        m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                        m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                        m_Flags[FFlag_BootCheck] = 1;
+                        m_bFirstBootCheckHasBeenDone = 1;
+                        M_vSetState(STATE_IDLE, STATE_IDLE);
                     }
                 }
                 else
@@ -1316,15 +1443,20 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (FirstBootCheck && m_MemoryCardInternalStatus.type == 0)
                 {
                     PS2MC_SetDisplayMessage(MC_eNoMCAtBoot, m_RequiredGameDataSize);
-                    b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                    b_InWarningMode = 1;
+                    PS2MC_vPauseEngine(this);
                     m_uiSubState = 20;
                 }
                 else
                 {
-                    m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                    if (FirstBootCheck) { if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; } }
+                    m_Flags[FFlag_BootCheck] = 1;
+                    m_bFirstBootCheckHasBeenDone = 1;
+                    if (FirstBootCheck)
+                    {
+                        PS2MC_vUnpauseEngine(this);
+                    }
                     FirstBootCheck = 0;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                 }
             }
             break;
@@ -1334,7 +1466,8 @@ void C_PS2MC_Manager::ManageBootCheck(void)
             if (m_iTotalNumberOfFilesInMC == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eFullMCForSavedGame, m_RequiredGameDataSize);
-                b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                b_InWarningMode = 1;
+                PS2MC_vPauseEngine(this);
                 m_uiSubState = 5;
             }
             else
@@ -1349,7 +1482,11 @@ void C_PS2MC_Manager::ManageBootCheck(void)
             strcpy(m_aFullFileName, (char*)m_pDirInfo[m_uiBC_CurrentIndex].EntryName);
             NameIndex = strlen(m_aFilePrefix);
             strcpy(m_aDirExtension, (char*)&m_pDirInfo[m_uiBC_CurrentIndex].EntryName[NameIndex]);
-            m_uiCheckDirReturnState = *(char*)&m_uiState; m_uiCheckDirReturnedSize = -1; m_uiCheckDirReturnSubState = 4; m_uiState = 4; m_uiSubState = 0;
+            m_uiCheckDirReturnState = *(char*)&m_uiState;
+            m_uiCheckDirReturnedSize = -1;
+            m_uiCheckDirReturnSubState = 4;
+            m_uiState = STATE_MANAGE_CHECK_ONE_DIRECTORY;
+            m_uiSubState = 0;
             break;
         }
         case 4:
@@ -1357,7 +1494,8 @@ void C_PS2MC_Manager::ManageBootCheck(void)
             if (m_uiCheckDirReturnedSize + m_MemoryCardInternalStatus.numFreeClusters >= m_RequiredGameDataSize)
             {
                 PS2MC_SetDisplayMessage(MC_eFullMCWithSG, m_RequiredGameDataSize);
-                b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                b_InWarningMode = 1;
+                PS2MC_vPauseEngine(this);
                 m_uiSubState = 5;
             }
             else
@@ -1366,7 +1504,8 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (m_uiBC_CurrentIndex == m_iTotalNumberOfFilesInMC)
                 {
                     PS2MC_SetDisplayMessage(MC_eFullMCForSavedGame, m_RequiredGameDataSize);
-                    b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                    b_InWarningMode = 1;
+                    PS2MC_vPauseEngine(this);
                     m_uiSubState = 5;
                 }
                 else
@@ -1383,21 +1522,26 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (FirstBootCheck)
                 {
                     PS2MC_SetDisplayMessage(MC_eNoMCAtBoot, m_RequiredGameDataSize);
-                    if (!b_InWarningMode) { b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); } }
+                    if (!b_InWarningMode)
+                    {
+                        b_InWarningMode = 1;
+                        PS2MC_vPauseEngine(this);
+                    }
                     m_uiSubState = 20;
                 }
                 else
                 {
                     PS2MC_RemoveCurrentMessage();
-                    if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
+                    PS2MC_vUnpauseEngine(this);
                     b_InWarningMode = 0;
-                    m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    m_Flags[FFlag_BootCheck] = 1;
+                    m_bFirstBootCheckHasBeenDone = 1;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                 }
             }
             else if (PS2MC_GetCurrentMessageAnswer())
             {
-                if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
+                PS2MC_vUnpauseEngine(this);
                 b_InWarningMode = 0;
                 m_uiSubState = 10;
             }
@@ -1407,23 +1551,29 @@ void C_PS2MC_Manager::ManageBootCheck(void)
         {
             if (!(Copy_m_bNeedToCheckAndWarnForMCFull & 2))
             {
-                m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                if (FirstBootCheck) { if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; } }
+                m_Flags[FFlag_BootCheck] = 1;
+                m_bFirstBootCheckHasBeenDone = 1;
+                if (FirstBootCheck)
+                {
+                    PS2MC_vUnpauseEngine(this);
+                }
                 FirstBootCheck = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             else if (m_MemoryCardInternalStatus.type == 0)
             {
                 if (FirstBootCheck)
                 {
                     PS2MC_SetDisplayMessage(MC_eNoMCAtBoot, m_RequiredGameDataSize);
-                    b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                    b_InWarningMode = 1;
+                    PS2MC_vPauseEngine(this);
                     m_uiSubState = 20;
                 }
                 else
                 {
-                    m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    m_Flags[FFlag_BootCheck] = 1;
+                    m_bFirstBootCheckHasBeenDone = 1;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                 }
             }
             else if (m_MemoryCardInternalStatus.numFreeClusters < m_RequiredPhotoSize)
@@ -1432,10 +1582,14 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 Result = sceeMemCardGetDirList(m_uiPort, m_uiSlot, "P", 0, 120, &m_iTotalNumberOfFilesInMC, m_pDirInfo);
                 if (Result == E_FAIL)
                 {
-                    m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                    if (FirstBootCheck) { if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; } }
+                    m_Flags[FFlag_BootCheck] = 1;
+                    m_bFirstBootCheckHasBeenDone = 1;
+                    if (FirstBootCheck)
+                    {
+                        PS2MC_vUnpauseEngine(this);
+                    }
                     FirstBootCheck = 0;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                 }
                 else
                 {
@@ -1444,10 +1598,14 @@ void C_PS2MC_Manager::ManageBootCheck(void)
             }
             else
             {
-                m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                if (FirstBootCheck) { if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; } }
+                m_Flags[FFlag_BootCheck] = 1;
+                m_bFirstBootCheckHasBeenDone = 1;
+                if (FirstBootCheck)
+                {
+                    PS2MC_vUnpauseEngine(this);
+                }
                 FirstBootCheck = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             break;
         }
@@ -1459,7 +1617,8 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (m_iTotalNumberOfFilesInMC == 0)
                 {
                     PS2MC_SetDisplayMessage(MC_eFullMCForPhotos, m_RequiredPhotoSize);
-                    b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                    b_InWarningMode = 1;
+                    PS2MC_vPauseEngine(this);
                     m_uiSubState = 21;
                 }
                 else
@@ -1471,7 +1630,8 @@ void C_PS2MC_Manager::ManageBootCheck(void)
             else if (functionResult.success == E_FAIL)
             {
                 PS2MC_SetDisplayMessage(MC_eFullMCForPhotos, m_RequiredPhotoSize);
-                b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                b_InWarningMode = 1;
+                PS2MC_vPauseEngine(this);
                 m_uiSubState = 21;
             }
             break;
@@ -1481,7 +1641,11 @@ void C_PS2MC_Manager::ManageBootCheck(void)
             strcpy(m_aFullFileName, (char*)m_pDirInfo[m_uiBC_CurrentIndex].EntryName);
             NameIndex = strlen(m_aFilePrefix);
             strcpy(m_aDirExtension, (char*)&m_pDirInfo[m_uiBC_CurrentIndex].EntryName[NameIndex]);
-            m_uiCheckDirReturnState = *(char*)&m_uiState; m_uiCheckDirReturnedSize = -1; m_uiCheckDirReturnSubState = 13; m_uiState = 4; m_uiSubState = 0;
+            m_uiCheckDirReturnState = *(char*)&m_uiState;
+            m_uiCheckDirReturnedSize = -1;
+            m_uiCheckDirReturnSubState = 13;
+            m_uiState = STATE_MANAGE_CHECK_ONE_DIRECTORY;
+            m_uiSubState = 0;
             break;
         }
         case 13:
@@ -1491,19 +1655,25 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (FirstBootCheck)
                 {
                     PS2MC_SetDisplayMessage(MC_eNoMCAtBoot, m_RequiredGameDataSize);
-                    if (!b_InWarningMode) { b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); } }
+                    if (!b_InWarningMode)
+                    {
+                        b_InWarningMode = 1;
+                        PS2MC_vPauseEngine(this);
+                    }
                     m_uiSubState = 20;
                 }
                 else
                 {
-                    m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    m_Flags[FFlag_BootCheck] = 1;
+                    m_bFirstBootCheckHasBeenDone = 1;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                 }
             }
             else if (m_uiCheckDirReturnedSize + m_MemoryCardInternalStatus.numFreeClusters >= m_RequiredPhotoSize)
             {
                 PS2MC_SetDisplayMessage(MC_eFullMCForPhotosWithPhotos, m_RequiredPhotoSize);
-                b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                b_InWarningMode = 1;
+                PS2MC_vPauseEngine(this);
                 m_uiSubState = 21;
             }
             else
@@ -1512,7 +1682,8 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (m_uiBC_CurrentIndex == m_iTotalNumberOfFilesInMC)
                 {
                     PS2MC_SetDisplayMessage(MC_eFullMCForPhotos, m_RequiredPhotoSize);
-                    b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); }
+                    b_InWarningMode = 1;
+                    PS2MC_vPauseEngine(this);
                     m_uiSubState = 21;
                 }
                 else
@@ -1529,7 +1700,7 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (FirstBootCheck)
                 {
                     PS2MC_RemoveCurrentMessage();
-                    if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
+                    PS2MC_vUnpauseEngine(this);
                     b_InWarningMode = 0;
                     m_uiSubState = 0;
                 }
@@ -1548,7 +1719,7 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (FirstBootCheck)
                 {
                     PS2MC_RemoveCurrentMessage();
-                    if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
+                    PS2MC_vUnpauseEngine(this);
                     b_InWarningMode = 0;
                     m_uiSubState = 0;
                 }
@@ -1556,12 +1727,16 @@ void C_PS2MC_Manager::ManageBootCheck(void)
             else if (PS2MC_GetCurrentMessageAnswer() == 1)
             {
                 PS2MC_RemoveCurrentMessage();
-                if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
-                if (FirstBootCheck) { if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; } }
+                PS2MC_vUnpauseEngine(this);
+                if (FirstBootCheck)
+                {
+                    PS2MC_vUnpauseEngine(this);
+                }
                 FirstBootCheck = 0;
                 b_InWarningMode = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_BootCheck] = 1;
+                m_bFirstBootCheckHasBeenDone = 1;
             }
             break;
         }
@@ -1572,27 +1747,36 @@ void C_PS2MC_Manager::ManageBootCheck(void)
                 if (FirstBootCheck)
                 {
                     PS2MC_SetDisplayMessage(MC_eNoMCAtBoot, m_RequiredGameDataSize);
-                    if (!b_InWarningMode) { b_InWarningMode = 1; g_EngineHasBeenPausedBecauseOfMC = 1; m_IPausedTheEngine++; if (m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); } }
+                    if (!b_InWarningMode)
+                    {
+                        b_InWarningMode = 1;
+                        PS2MC_vPauseEngine(this);
+                    }
                     m_uiSubState = 20;
                 }
                 else
                 {
                     PS2MC_RemoveCurrentMessage();
-                    if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
+                    PS2MC_vUnpauseEngine(this);
                     b_InWarningMode = 0;
-                    m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    m_Flags[FFlag_BootCheck] = 1;
+                    m_bFirstBootCheckHasBeenDone = 1;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                 }
             }
             else if (PS2MC_GetCurrentMessageAnswer())
             {
                 PS2MC_RemoveCurrentMessage();
-                if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; }
+                PS2MC_vUnpauseEngine(this);
                 b_InWarningMode = 0;
-                if (FirstBootCheck) { if (m_IPausedTheEngine == 1) { g_EngineHasBeenPausedBecauseOfMC = 0; m_IPausedTheEngine = 0; fn_vUnpauseFromMemoryCard(); m_bWillHaveToRestoreMenu2D = 2; } else { m_IPausedTheEngine--; } }
+                if (FirstBootCheck)
+                {
+                    PS2MC_vUnpauseEngine(this);
+                }
                 FirstBootCheck = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[4] = 1; m_bFirstBootCheckHasBeenDone = 1;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_BootCheck] = 1;
+                m_bFirstBootCheckHasBeenDone = 1;
             }
             break;
         }
@@ -1612,7 +1796,7 @@ void C_PS2MC_Manager::ManageFormatting(void)
             if (m_MemoryCardInternalStatus.type != -10 && (m_MemoryCardInternalStatus.type != 2 || m_MemoryCardInternalStatus.formatStatus))
             {
                 PS2MC_RemoveCurrentMessage();
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
                 m_bMCChanged = 1;
                 break;
             }
@@ -1634,14 +1818,14 @@ void C_PS2MC_Manager::ManageFormatting(void)
             Value = PS2MC_GetCurrentMessageAnswer();
             if (Value == 1)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
                 if (m_uiCurrentSavingProcedure == STATE_SAVE_GAME)
                 {
-                    m_Flags[0] = 2;
+                    m_Flags[FFlag_Save] = 2;
                 }
                 else if (m_uiCurrentSavingProcedure == STATE_SAVE_SCREENSHOT)
                 {
-                    m_Flags[5] = 2;
+                    m_Flags[FFlag_SaveScreenShot] = 2;
                 }
                 else
                 {
@@ -1652,18 +1836,18 @@ void C_PS2MC_Manager::ManageFormatting(void)
             }
             else if (Value == 2)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
             }
             else if (Value == 3)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
                 if (m_uiCurrentSavingProcedure == STATE_SAVE_GAME)
                 {
-                    m_Flags[0] = 1;
+                    m_Flags[FFlag_Save] = 1;
                 }
                 else if (m_uiCurrentSavingProcedure == STATE_SAVE_SCREENSHOT)
                 {
-                    m_Flags[5] = 1;
+                    m_Flags[FFlag_SaveScreenShot] = 1;
                 }
                 else
                 {
@@ -1679,7 +1863,7 @@ void C_PS2MC_Manager::ManageFormatting(void)
             if (m_MemoryCardInternalStatus.type != -10 && (m_MemoryCardInternalStatus.type != 2 || m_MemoryCardInternalStatus.formatStatus))
             {
                 PS2MC_RemoveCurrentMessage();
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
                 m_bMCChanged = 1;
                 break;
             }
@@ -1700,7 +1884,7 @@ void C_PS2MC_Manager::ManageFormatting(void)
             if (m_MemoryCardInternalStatus.type == -10) break;
             if (m_MemoryCardInternalStatus.formatStatus == 1)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
                 m_bMCChanged = 1;
                 break;
             }
@@ -1708,7 +1892,7 @@ void C_PS2MC_Manager::ManageFormatting(void)
             if (sceeMemCardFormat(m_uiPort, m_uiSlot) == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileFormatting, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -1727,7 +1911,7 @@ void C_PS2MC_Manager::ManageFormatting(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileFormatting, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -1742,7 +1926,9 @@ void C_PS2MC_Manager::ManageFormatting(void)
         {
             if (m_MemoryCardInternalStatus.type == -10) break;
             PS2MC_RemoveCurrentMessage();
-            PS2MC_vReturnToState(this, *(char*)&m_uiCurrentSavingProcedure); m_uiSubState = 0; m_uiNextState = 2;
+            PS2MC_vReturnToState(this, *(char*)&m_uiCurrentSavingProcedure);
+            m_uiSubState = 0;
+            m_uiNextState = STATE_IDLE;
             break;
         }
     }
@@ -1757,10 +1943,10 @@ void C_PS2MC_Manager::ManageAutoSaveGame(void)
     {
         m_AutoSaveErrorMessage = MC_eRemovedMC_AutoSaveDisabled;
         PS2MC_RemoveCurrentMessage();
-        m_Flags[1] = 2;
+        m_Flags[FFlag_AutoSave] = 2;
         m_bMCChangedSinceLastSave = 1;
         m_bAutoSaveEnabled = 0;
-        m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+        M_vSetState(STATE_IDLE, STATE_IDLE);
         return;
     }
     switch (m_uiSubState)
@@ -1779,10 +1965,10 @@ void C_PS2MC_Manager::ManageAutoSaveGame(void)
             {
                 m_AutoSaveErrorMessage = MC_eAutoSaveFailed;
                 PS2MC_RemoveCurrentMessage();
-                m_Flags[1] = 2;
+                m_Flags[FFlag_AutoSave] = 2;
                 m_bMCChangedSinceLastSave = 1;
                 m_bAutoSaveEnabled = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             else
             {
@@ -1801,10 +1987,10 @@ void C_PS2MC_Manager::ManageAutoSaveGame(void)
             {
                 m_AutoSaveErrorMessage = MC_eAutoSaveFailed;
                 PS2MC_RemoveCurrentMessage();
-                m_Flags[1] = 2;
+                m_Flags[FFlag_AutoSave] = 2;
                 m_bMCChangedSinceLastSave = 1;
                 m_bAutoSaveEnabled = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             break;
         }
@@ -1816,10 +2002,10 @@ void C_PS2MC_Manager::ManageAutoSaveGame(void)
             {
                 m_AutoSaveErrorMessage = MC_eAutoSaveFailed;
                 PS2MC_RemoveCurrentMessage();
-                m_Flags[1] = 2;
+                m_Flags[FFlag_AutoSave] = 2;
                 m_bMCChangedSinceLastSave = 1;
                 m_bAutoSaveEnabled = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             else
             {
@@ -1834,17 +2020,17 @@ void C_PS2MC_Manager::ManageAutoSaveGame(void)
             {
                 PS2MC_RemoveCurrentMessage();
                 printf("Auto-Saved with success\n");
-                m_Flags[1] = 1;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                m_Flags[FFlag_AutoSave] = 1;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 m_AutoSaveErrorMessage = MC_eAutoSaveFailed;
                 PS2MC_RemoveCurrentMessage();
-                m_Flags[1] = 2;
+                m_Flags[FFlag_AutoSave] = 2;
                 m_bMCChangedSinceLastSave = 1;
                 m_bAutoSaveEnabled = 0;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             break;
         }
@@ -1858,7 +2044,9 @@ void C_PS2MC_Manager::ManageAreYouSureBeforeSave(void)
     if (m_MemoryCardInternalStatus.type == 0)
     {
         PS2MC_RemoveCurrentMessage();
-        PS2MC_vReturnToState(this, *(char*)&m_uiCurrentSavingProcedure); m_uiSubState = 0; m_uiNextState = 2;
+        PS2MC_vReturnToState(this, *(char*)&m_uiCurrentSavingProcedure);
+        m_uiSubState = 0;
+        m_uiNextState = STATE_IDLE;
         return;
     }
     switch (m_uiSubState)
@@ -1876,10 +2064,10 @@ void C_PS2MC_Manager::ManageAreYouSureBeforeSave(void)
             {
                 if (m_uiCurrentSavingProcedure == STATE_SAVE_SCREENSHOT)
                 {
-                    m_Flags[5] = 2;
+                    m_Flags[FFlag_SaveScreenShot] = 2;
                     m_bWillHaveToRestoreMenu2D = 2;
                     PS2MC_RemoveCurrentMessage();
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                 }
                 else
                 {
@@ -1890,7 +2078,9 @@ void C_PS2MC_Manager::ManageAreYouSureBeforeSave(void)
             else if (Value == 1)
             {
                 PS2MC_RemoveCurrentMessage();
-                PS2MC_vReturnToState(this, *(char*)&m_uiCurrentSavingProcedure); m_uiSubState = 0; m_uiNextState = 2;
+                PS2MC_vReturnToState(this, *(char*)&m_uiCurrentSavingProcedure);
+                m_uiSubState = 0;
+                m_uiNextState = STATE_IDLE;
             }
             break;
         }
@@ -1899,8 +2089,8 @@ void C_PS2MC_Manager::ManageAreYouSureBeforeSave(void)
             Value = PS2MC_GetCurrentMessageAnswer();
             if (Value == 2)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[0] = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_Save] = 2;
                 m_bAutoSaveEnabled = 0;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
@@ -1920,8 +2110,8 @@ void C_PS2MC_Manager::ManageAreYouSureBeforeSave(void)
             }
             else if (Value == 1)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[0] = 1;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_Save] = 1;
                 m_bAutoSaveEnabled = 0;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
@@ -1951,11 +2141,15 @@ void C_PS2MC_Manager::ManageSaveGame(void)
                 PS2MC_SetDisplayMessage(MC_eUnformatted, m_RequiredGameDataSize);
                 m_uiSubState = 0;
                 m_uiCurrentSavingProcedure = STATE_SAVE_GAME;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 9; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_MANAGE_FORMATTING, STATE_IDLE);
             }
             else
             {
-                m_uiCheckDirReturnState = *(char*)&m_uiState; m_uiCheckDirReturnedSize = -1; m_uiCheckDirReturnSubState = 2; m_uiState = 4; m_uiSubState = 0;
+                m_uiCheckDirReturnState = *(char*)&m_uiState;
+                m_uiCheckDirReturnedSize = -1;
+                m_uiCheckDirReturnSubState = 2;
+                m_uiState = STATE_MANAGE_CHECK_ONE_DIRECTORY;
+                m_uiSubState = 0;
             }
             break;
         }
@@ -1989,7 +2183,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
         {
             if (m_MemoryCardInternalStatus.type != 2)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 7; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_GAME, STATE_IDLE);
                 break;
             }
             Value = PS2MC_GetCurrentMessageAnswer();
@@ -2000,8 +2194,8 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             }
             else if (Value == 2)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[0] = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_Save] = 2;
                 m_bWillHaveToRestoreMenu2D = 2;
                 m_bAutoSaveEnabled = 0;
             }
@@ -2014,7 +2208,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
                 m_bMCChanged = 1;
                 m_uiSubState = 0;
                 PS2MC_RemoveCurrentMessage();
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
             }
             else if (PS2MC_GetCurrentMessageAnswer() == 1)
             {
@@ -2028,15 +2222,15 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             Value = PS2MC_GetCurrentMessageAnswer();
             if (Value == 1)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[0] = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_Save] = 2;
                 m_bAutoSaveEnabled = 0;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             else if (Value == 2)
             {
                 PS2MC_RemoveCurrentMessage();
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
             }
             else if (Value == 3)
             {
@@ -2049,7 +2243,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
         {
             if (m_MemoryCardInternalStatus.type != 2)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 7; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_GAME, STATE_IDLE);
                 break;
             }
             if (PS2MC_GetCurrentMessageAnswer() == 1)
@@ -2064,15 +2258,15 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             Value = PS2MC_GetCurrentMessageAnswer();
             if (Value == 1)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[0] = 1;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_Save] = 1;
                 m_bAutoSaveEnabled = 0;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             else if (Value == 2)
             {
                 PS2MC_RemoveCurrentMessage();
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
             }
             break;
         }
@@ -2083,7 +2277,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             if (sceeMemCardFindDir(m_uiPort, m_uiSlot, m_aDirExtension, &m_dirFound, 0) == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2101,7 +2295,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2128,7 +2322,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2138,7 +2332,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, m_aFullFileName, (void*)m_pDataToSave, 0x3DE) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2156,7 +2350,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2166,7 +2360,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[0].szFileNameSave, (void*)PS2MC_g_IconDesc[0].pData, PS2MC_g_IconDesc[0].u32Size) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2184,7 +2378,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2194,7 +2388,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[1].szFileNameSave, (void*)PS2MC_g_IconDesc[1].pData, PS2MC_g_IconDesc[1].u32Size) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2212,7 +2406,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2222,7 +2416,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[2].szFileNameSave, (void*)PS2MC_g_IconDesc[2].pData, PS2MC_g_IconDesc[2].u32Size) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2240,7 +2434,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2251,7 +2445,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, "icon.sys", &m_iconSys, 0x3C4) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2270,7 +2464,7 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2280,11 +2474,11 @@ void C_PS2MC_Manager::ManageSaveGame(void)
             {
                 PS2MC_RemoveCurrentMessage();
                 printf("Saved with success\n");
-                m_Flags[0] = 1;
+                m_Flags[FFlag_Save] = 1;
                 m_bMCChangedSinceLastSave = 0;
                 m_bAutoSaveEnabled = 1;
                 m_bNeedToCheckAndWarnForMCFull &= ~1;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             break;
@@ -2306,8 +2500,8 @@ void C_PS2MC_Manager::ManageLoadGame(void)
             if (m_MemoryCardInternalStatus.type == -10) break;
             if (m_MemoryCardInternalStatus.type == 0)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[6] = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_LoadGame] = 2;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             else
@@ -2322,8 +2516,8 @@ void C_PS2MC_Manager::ManageLoadGame(void)
             if (Value == 2 || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_RemoveCurrentMessage();
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[6] = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_LoadGame] = 2;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             else if (Value == 1)
@@ -2357,8 +2551,8 @@ void C_PS2MC_Manager::ManageLoadGame(void)
             Value = PS2MC_GetCurrentMessageAnswer();
             if (Value == 1)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[6] = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_LoadGame] = 2;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             break;
@@ -2442,10 +2636,10 @@ void C_PS2MC_Manager::ManageLoadGame(void)
             if (Value == 1)
             {
                 PS2MC_RemoveCurrentMessage();
-                m_Flags[6] = 1;
+                m_Flags[FFlag_LoadGame] = 1;
                 m_bMCChangedSinceLastSave = 0;
                 m_bAutoSaveEnabled = 1;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             break;
@@ -2467,8 +2661,8 @@ void C_PS2MC_Manager::ManageLoadScreenShot(void)
             if (m_MemoryCardInternalStatus.type == -10) break;
             if (m_MemoryCardInternalStatus.type == 0)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[7] = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_LoadScreenShot] = 2;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             else
@@ -2502,8 +2696,8 @@ void C_PS2MC_Manager::ManageLoadScreenShot(void)
             Value = PS2MC_GetCurrentMessageAnswer();
             if (Value == 1)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[7] = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_LoadScreenShot] = 2;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             break;
@@ -2535,8 +2729,8 @@ void C_PS2MC_Manager::ManageLoadScreenShot(void)
                 unsigned int ulStored = (pData[0x14000] << 24) | (pData[0x14001] << 16) | (pData[0x14002] << 8) | pData[0x14003]; if (ulStored == m_ulCheckSum)
                 {
                     PS2MC_RemoveCurrentMessage();
-                    m_Flags[7] = 1;
-                    m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                    m_Flags[FFlag_LoadScreenShot] = 1;
+                    M_vSetState(STATE_IDLE, STATE_IDLE);
                     m_bWillHaveToRestoreMenu2D = 2;
                 }
                 else if (m_MemoryCardInternalStatus.type == 0)
@@ -2612,11 +2806,15 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
                 PS2MC_SetDisplayMessage(MC_eUnformatted, m_RequiredPhotoSize);
                 m_uiSubState = 0;
                 m_uiCurrentSavingProcedure = STATE_SAVE_SCREENSHOT;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 9; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_MANAGE_FORMATTING, STATE_IDLE);
             }
             else
             {
-                m_uiCheckDirReturnState = *(char*)&m_uiState; m_uiCheckDirReturnedSize = -1; m_uiCheckDirReturnSubState = 2; m_uiState = 4; m_uiSubState = 0;
+                m_uiCheckDirReturnState = *(char*)&m_uiState;
+                m_uiCheckDirReturnedSize = -1;
+                m_uiCheckDirReturnSubState = 2;
+                m_uiState = STATE_MANAGE_CHECK_ONE_DIRECTORY;
+                m_uiSubState = 0;
             }
             break;
         }
@@ -2650,7 +2848,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
         {
             if (m_MemoryCardInternalStatus.type != 2)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 12; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_SCREENSHOT, STATE_IDLE);
                 break;
             }
             Value = PS2MC_GetCurrentMessageAnswer();
@@ -2673,7 +2871,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
                 m_bMCChanged = 1;
                 m_uiSubState = 0;
                 PS2MC_RemoveCurrentMessage();
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
             }
             else if (PS2MC_GetCurrentMessageAnswer() == 1)
             {
@@ -2687,14 +2885,14 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             Value = PS2MC_GetCurrentMessageAnswer();
             if (Value == 1)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[5] = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_SaveScreenShot] = 2;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             else if (Value == 2)
             {
                 PS2MC_RemoveCurrentMessage();
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
             }
             else if (Value == 3)
             {
@@ -2707,7 +2905,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
         {
             if (m_MemoryCardInternalStatus.type != 2)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 12; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_SCREENSHOT, STATE_IDLE);
                 break;
             }
             if (PS2MC_GetCurrentMessageAnswer() == 1)
@@ -2722,14 +2920,14 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             Value = PS2MC_GetCurrentMessageAnswer();
             if (Value == 1)
             {
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
-                m_Flags[5] = 1;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
+                m_Flags[FFlag_SaveScreenShot] = 1;
                 m_bWillHaveToRestoreMenu2D = 2;
             }
             else if (Value == 2)
             {
                 PS2MC_RemoveCurrentMessage();
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 6; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_SAVE_ARE_YOU_SURE, STATE_IDLE);
             }
             break;
         }
@@ -2740,7 +2938,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             if (sceeMemCardFindDir(m_uiPort, m_uiSlot, m_aDirExtension, &m_dirFound, 0) == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2758,7 +2956,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2785,7 +2983,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2795,7 +2993,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, m_aFullFileName, (void*)m_pDataToSave, 0x14004) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2813,7 +3011,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2824,7 +3022,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[0].szFileNameSave, m_pUserIconFile, 0x8158) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2842,7 +3040,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2853,7 +3051,7 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, "icon.sys", &m_iconSys, 0x3C4) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             else
             {
@@ -2868,14 +3066,14 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
             {
                 PS2MC_RemoveCurrentMessage();
                 printf("Saved with success\n");
-                m_Flags[5] = 1;
+                m_Flags[FFlag_SaveScreenShot] = 1;
                 m_bWillHaveToRestoreMenu2D = 2;
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 2; m_uiSubState = 0; m_uiNextState = 2;
+                M_vSetState(STATE_IDLE, STATE_IDLE);
             }
             else if (functionResult.success == E_FAIL || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
-                m_MemoryCardInternalStatus.type = -10; m_uiState = 3; m_uiSubState = 0; m_uiNextState = 6;
+                M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
             }
             break;
         }
@@ -2898,49 +3096,48 @@ void C_PS2MC_Manager::CalculateCheckSum(char* pDataOrg, unsigned int ulSize)
 
 void C_PS2MC_Manager::SaveGame(char* _pData, char* _pFileName)
 {
-    if (!strcmp(_pFileName, "PSONE")) GLI_g_ChristianSlaterMode = 1; else GLI_g_ChristianSlaterMode = 0;
+    if (!strcmp(_pFileName, "PSONE"))
+        GLI_g_ChristianSlaterMode = 1;
+    else
+        GLI_g_ChristianSlaterMode = 0;
     m_pDataToSave = (int)m_pLoadSaveBuffer;
     memcpy(m_pLoadSaveBuffer, _pData, 0x3DA);
-    unsigned char* pSum = m_pLoadSaveBuffer; m_ulCheckSum = 0; int i = 0x3DA; if (i != 0) { do { m_ulCheckSum = m_ulCheckSum * 3 + ((i & 1) + 1) * (*pSum++ + (i & 1)); } while (--i != 0); }
-    char* pData = (char*)m_pLoadSaveBuffer; pData[0x3DA] = m_ulCheckSum >> 24; pData[0x3DB] = m_ulCheckSum >> 16; pData[0x3DC] = m_ulCheckSum >> 8; pData[0x3DD] = m_ulCheckSum;
-    m_Flags[0] = 0;
-    strcpy(m_aGameName, _pFileName);
-    strcpy(m_aDirExtension, "S");
-    Strcat(m_aDirExtension, _pFileName);
-    strcpy(m_aFullFileName, m_aFilePrefix);
-    Strcat(m_aFullFileName, "S");
-    Strcat(m_aFullFileName, _pFileName);
+    PS2MC_vComputeCheckSum(this, (char*)m_pLoadSaveBuffer, 0x3DE);
+    char* pData = (char*)m_pLoadSaveBuffer;
+    pData[0x3DA] = m_ulCheckSum >> 24;
+    pData[0x3DB] = m_ulCheckSum >> 16;
+    pData[0x3DC] = m_ulCheckSum >> 8;
+    pData[0x3DD] = m_ulCheckSum;
+    m_Flags[FFlag_Save] = 0;
+    PS2MC_vSetFileName(this, "S", _pFileName);
     fn_vInterruptMenu2D(1);
-    m_uiCurrentSavingProcedure = (unsigned char)STATE_SAVE_GAME;
-    m_uiIdleState = (unsigned char)STATE_SAVE_ARE_YOU_SURE;
+    m_uiCurrentSavingProcedure = STATE_SAVE_GAME;
+    m_uiIdleState = STATE_SAVE_ARE_YOU_SURE;
 }
 
 void C_PS2MC_Manager::AutoSaveGame(char* _pData, char* _pFileName)
 {
-    unsigned char* pData;
     char* pBuffer;
-    int i;
     if (m_bAutoSaveEnabled)
     {
         m_bAutoSaveWasntEvenTried = 0;
         printf("Auto-Saving\n");
         m_pDataToSave = (int)m_pLoadSaveBuffer;
         memcpy(m_pLoadSaveBuffer, _pData, 0x3DA);
-        pData = m_pLoadSaveBuffer; m_ulCheckSum = 0; i = 0x3DA; if (i != 0) { do { m_ulCheckSum = m_ulCheckSum * 3 + ((i & 1) + 1) * (*pData++ + (i & 1)); } while (--i != 0); }
-        pBuffer = (char*)m_pLoadSaveBuffer; pBuffer[0x3DA] = (unsigned char)(m_ulCheckSum >> 24); pBuffer[0x3DB] = (unsigned char)(m_ulCheckSum >> 16); pBuffer[0x3DC] = (unsigned char)(m_ulCheckSum >> 8); pBuffer[0x3DD] = (unsigned char)m_ulCheckSum;
-        m_Flags[1] = 0;
-        strcpy(m_aGameName, _pFileName);
-        strcpy(m_aDirExtension, "S");
-        Strcat(m_aDirExtension, _pFileName);
-        strcpy(m_aFullFileName, m_aFilePrefix);
-        Strcat(m_aFullFileName, "S");
-        Strcat(m_aFullFileName, _pFileName);
-        m_uiIdleState = (unsigned char)STATE_AUTO_SAVE_GAME;
+        PS2MC_vComputeCheckSum(this, (char*)m_pLoadSaveBuffer, 0x3DE);
+        pBuffer = (char*)m_pLoadSaveBuffer;
+        pBuffer[0x3DA] = (unsigned char)(m_ulCheckSum >> 24);
+        pBuffer[0x3DB] = (unsigned char)(m_ulCheckSum >> 16);
+        pBuffer[0x3DC] = (unsigned char)(m_ulCheckSum >> 8);
+        pBuffer[0x3DD] = (unsigned char)m_ulCheckSum;
+        m_Flags[FFlag_AutoSave] = 0;
+        PS2MC_vSetFileName(this, "S", _pFileName);
+        m_uiIdleState = STATE_AUTO_SAVE_GAME;
     }
     else
     {
         printf("Not-AutoSaving\n");
-        m_Flags[1] = 1;
+        m_Flags[FFlag_AutoSave] = 1;
         m_bAutoSaveWasntEvenTried = 1;
     }
 }
@@ -2961,16 +3158,16 @@ void PS2MC_fn_vStartMachine(void)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
     pManager->m_MemoryCardInternalStatus.type = -10;
-    pManager->m_uiState = (unsigned char)STATE_IDLE;
+    pManager->m_uiState = STATE_IDLE;
     pManager->m_uiSubState = 0;
-    pManager->m_uiNextState = (unsigned char)STATE_IDLE;
+    pManager->m_uiNextState = STATE_IDLE;
 }
 
 void PS2MC_fn_vDoBootCheck(void)
 {
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
-    pManager->m_Flags[4] = 0;
-    pManager->m_uiIdleState = 5;
+    pManager->m_Flags[FFlag_BootCheck] = 0;
+    pManager->m_uiIdleState = STATE_BOOT_CHECK;
 }
 
 void PS2MC_fn_vSaveGame(char* _pData, char* _pFileName, unsigned int SaveGameSizeInBytes)
@@ -2986,12 +3183,29 @@ void PS2MC_fn_vSaveGame(char* _pData, char* _pFileName, unsigned int SaveGameSiz
 
 void PS2MC_fn_vGetMemoryCardFileHeaders(MC_tdstFileEntry* _p_stEntryArray, unsigned int _NbMaxEntries, unsigned int* _p_uiNbFilesFound, int bFast)
 {
-    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; pManager->m_FastGetSavedGamesHeaders = bFast; pManager->m_pCurrentFileEntryArray = _p_stEntryArray; pManager->m_uiCurrentNbEntriesInArray = _NbMaxEntries; pManager->m_uiNextEntry = 0; pManager->m_Flags[2] = 0; pManager->m_p_uiNbFilesFound = (int)_p_uiNbFilesFound; *(unsigned int*)pManager->m_p_uiNbFilesFound = 0; fn_vInterruptMenu2D(1); pManager->m_uiIdleState = (unsigned char)STATE_GET_SAVED_GAMES_ENTRIES;
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    pManager->m_FastGetSavedGamesHeaders = bFast;
+    pManager->m_pCurrentFileEntryArray = _p_stEntryArray;
+    pManager->m_uiCurrentNbEntriesInArray = _NbMaxEntries;
+    pManager->m_uiNextEntry = 0;
+    pManager->m_Flags[FFlag_GetSavedGamesHeaders] = 0;
+    pManager->m_p_uiNbFilesFound = (int)_p_uiNbFilesFound;
+    *(unsigned int*)pManager->m_p_uiNbFilesFound = 0;
+    fn_vInterruptMenu2D(1);
+    pManager->m_uiIdleState = STATE_GET_SAVED_GAMES_ENTRIES;
 }
 
 void PS2MC_fn_vGetMemoryCardScreenShotsHeaders(MC_tdstFileEntry* _p_stEntryArray, unsigned int _NbMaxEntries, unsigned int* _p_uiNbFilesFound)
 {
-    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; pManager->m_pCurrentFileEntryArray = _p_stEntryArray; pManager->m_uiCurrentNbEntriesInArray = _NbMaxEntries; pManager->m_uiNextEntry = 0; pManager->m_Flags[3] = 0; pManager->m_p_uiNbFilesFound = (int)_p_uiNbFilesFound; *(unsigned int*)pManager->m_p_uiNbFilesFound = 0; fn_vInterruptMenu2D(1); pManager->m_uiIdleState = (unsigned char)STATE_GET_SCREENSHOTS_ENTRIES;
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    pManager->m_pCurrentFileEntryArray = _p_stEntryArray;
+    pManager->m_uiCurrentNbEntriesInArray = _NbMaxEntries;
+    pManager->m_uiNextEntry = 0;
+    pManager->m_Flags[FFlag_GetScreenShotsHeaders] = 0;
+    pManager->m_p_uiNbFilesFound = (int)_p_uiNbFilesFound;
+    *(unsigned int*)pManager->m_p_uiNbFilesFound = 0;
+    fn_vInterruptMenu2D(1);
+    pManager->m_uiIdleState = STATE_GET_SCREENSHOTS_ENTRIES;
 }
 
 unsigned int PS2MC_fn_iGetFunctionResult(PS2MC_tdstFunctionFlags FlagID)
@@ -3002,17 +3216,44 @@ unsigned int PS2MC_fn_iGetFunctionResult(PS2MC_tdstFunctionFlags FlagID)
 
 void PS2MC_fn_vStopPrompts(void)
 {
-    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; PS2MC_RemoveCurrentMessage(); pManager->m_bPromptIsOn = 0; if (pManager->m_bCurrentlyWarningAboutMCRemoval) { pManager->m_bCurrentlyWarningAboutMCRemoval = 0; pManager->m_bMemoryCardWasRemovedWhilePromptWasOff = 1; }
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    PS2MC_RemoveCurrentMessage();
+    pManager->m_bPromptIsOn = 0;
+    if (pManager->m_bCurrentlyWarningAboutMCRemoval)
+    {
+        pManager->m_bCurrentlyWarningAboutMCRemoval = 0;
+        pManager->m_bMemoryCardWasRemovedWhilePromptWasOff = 1;
+    }
 }
 
 void PS2MC_fn_vEnablePrompts(void)
 {
-    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; if (!pManager->m_bPromptIsOn) { pManager->m_bPromptIsOn = 1; pManager->m_MemoryCardInternalStatus.type = -10; pManager->m_uiState = (unsigned char)STATE_PROMPT_LAST_ERROR; pManager->m_uiSubState = 0; pManager->m_uiNextState = (unsigned char)STATE_IDLE; }
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    if (!pManager->m_bPromptIsOn)
+    {
+        pManager->m_bPromptIsOn = 1;
+        pManager->m_MemoryCardInternalStatus.type = -10;
+        pManager->m_uiState = STATE_PROMPT_LAST_ERROR;
+        pManager->m_uiSubState = 0;
+        pManager->m_uiNextState = STATE_IDLE;
+    }
 }
 
 void PS2MC_fn_vSaveScreenShot(char* _pData, char* _pFileName)
 {
-    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; pManager->m_pDataToSave = (int)_pData; pManager->CalculateCheckSum((char*)pManager->m_pDataToSave, 0x14004); char* pData = (char*)pManager->m_pDataToSave; pData[0x14000] = pManager->m_ulCheckSum >> 24; pData[0x14001] = pManager->m_ulCheckSum >> 16; pData[0x14002] = pManager->m_ulCheckSum >> 8; pData[0x14003] = pManager->m_ulCheckSum; pManager->m_Flags[5] = 0; strcpy(pManager->m_aGameName, _pFileName); strcpy(pManager->m_aDirExtension, "P"); Strcat(pManager->m_aDirExtension, _pFileName); strcpy(pManager->m_aFullFileName, pManager->m_aFilePrefix); Strcat(pManager->m_aFullFileName, "P"); Strcat(pManager->m_aFullFileName, _pFileName); fn_vInterruptMenu2D(1); pManager->m_uiCurrentSavingProcedure = (unsigned char)STATE_SAVE_SCREENSHOT; pManager->m_uiIdleState = (unsigned char)STATE_SAVE_ARE_YOU_SURE;
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    pManager->m_pDataToSave = (int)_pData;
+    pManager->CalculateCheckSum((char*)pManager->m_pDataToSave, 0x14004);
+    char* pData = (char*)pManager->m_pDataToSave;
+    pData[0x14000] = pManager->m_ulCheckSum >> 24;
+    pData[0x14001] = pManager->m_ulCheckSum >> 16;
+    pData[0x14002] = pManager->m_ulCheckSum >> 8;
+    pData[0x14003] = pManager->m_ulCheckSum;
+    pManager->m_Flags[FFlag_SaveScreenShot] = 0;
+    PS2MC_vSetFileName(pManager, "P", _pFileName);
+    fn_vInterruptMenu2D(1);
+    pManager->m_uiCurrentSavingProcedure = STATE_SAVE_SCREENSHOT;
+    pManager->m_uiIdleState = STATE_SAVE_ARE_YOU_SURE;
 }
 
 void* PS2MC_GetScreenShotPreviewData(void)
@@ -3022,12 +3263,25 @@ void* PS2MC_GetScreenShotPreviewData(void)
 
 void PS2MC_fn_vLoadGame(char* _pFileName)
 {
-    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; if (!strcmp(_pFileName, "PSONE")) GLI_g_ChristianSlaterMode = 1; else GLI_g_ChristianSlaterMode = 0; pManager->m_Flags[6] = 0; strcpy(pManager->m_aGameName, _pFileName); strcpy(pManager->m_aDirExtension, "S"); Strcat(pManager->m_aDirExtension, _pFileName); strcpy(pManager->m_aFullFileName, pManager->m_aFilePrefix); Strcat(pManager->m_aFullFileName, "S"); Strcat(pManager->m_aFullFileName, _pFileName); fn_vInterruptMenu2D(1); pManager->m_uiIdleState = (unsigned char)STATE_LOAD_GAME;
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    if (!strcmp(_pFileName, "PSONE"))
+        GLI_g_ChristianSlaterMode = 1;
+    else
+        GLI_g_ChristianSlaterMode = 0;
+    pManager->m_Flags[FFlag_LoadGame] = 0;
+    PS2MC_vSetFileName(pManager, "S", _pFileName);
+    fn_vInterruptMenu2D(1);
+    pManager->m_uiIdleState = STATE_LOAD_GAME;
 }
 
 void PS2MC_fn_vLoadScreenShot(char* _pFileName, char* _pBuffer)
 {
-    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; pManager->m_Flags[7] = 0; strcpy(pManager->m_aGameName, _pFileName); strcpy(pManager->m_aDirExtension, "P"); Strcat(pManager->m_aDirExtension, _pFileName); strcpy(pManager->m_aFullFileName, pManager->m_aFilePrefix); Strcat(pManager->m_aFullFileName, "P"); Strcat(pManager->m_aFullFileName, _pFileName); pManager->m_pScreenShotLoadBuffer = (int)_pBuffer; fn_vInterruptMenu2D(1); pManager->m_uiIdleState = (unsigned char)STATE_LOAD_SCREENSHOT;
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    pManager->m_Flags[FFlag_LoadScreenShot] = 0;
+    PS2MC_vSetFileName(pManager, "P", _pFileName);
+    pManager->m_pScreenShotLoadBuffer = (int)_pBuffer;
+    fn_vInterruptMenu2D(1);
+    pManager->m_uiIdleState = STATE_LOAD_SCREENSHOT;
 }
 
 void* PS2MC_fn_pGetLoadGameBuffer(void)
@@ -3037,7 +3291,9 @@ void* PS2MC_fn_pGetLoadGameBuffer(void)
 
 int PS2MC_GetCurrentMemoryCardStatus(void)
 {
-    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; if (*(int*)&pManager->m_MemoryCardInternalStatus != -10) return pManager->m_MemoryCardInternalStatus.type; else return pManager->m_PreviousMemoryCardInternalStatus.type;
+    C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+    if (*(int*)&pManager->m_MemoryCardInternalStatus != -10) return pManager->m_MemoryCardInternalStatus.type;
+    else return pManager->m_PreviousMemoryCardInternalStatus.type;
 }
 
 int PS2MC_HasToCheckMCFull(void)
@@ -3066,7 +3322,7 @@ void PS2MC_DisableAutoSave(void)
 
 int fn_bAutoSaveFinished(void)
 {
-    return ((C_PS2MC_Manager*)PS2MC_g_Manager)->m_Flags[1] != 0;
+    return ((C_PS2MC_Manager*)PS2MC_g_Manager)->m_Flags[FFlag_AutoSave] != 0;
 }
 
 int PS2MC_fn_bHasBootCheckBeenDoneYet(void)
@@ -3074,7 +3330,17 @@ int PS2MC_fn_bHasBootCheckBeenDoneYet(void)
     if (g_GameHasNotStartedTheFirstBootCheck)
     {
         g_GameHasNotStartedTheFirstBootCheck = 0;
-        C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager; if (pManager->m_bPreBootCheckWasDone) { if (pManager->m_bPreBootCheckHadNoMC) { pManager->m_bNeedToCheckAndWarnForMCFull = 3; g_EngineHasBeenPausedBecauseOfMC = 1; pManager->m_IPausedTheEngine++; if (pManager->m_IPausedTheEngine == 1) { fn_vPauseFromMemoryCard(); fn_vInterruptMenu2D(1); } pManager->m_Flags[4] = 0; pManager->m_uiIdleState = 5; } }
+        C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
+        if (pManager->m_bPreBootCheckWasDone)
+        {
+            if (pManager->m_bPreBootCheckHadNoMC)
+            {
+                pManager->m_bNeedToCheckAndWarnForMCFull = 3;
+                PS2MC_vPauseEngine(pManager);
+                pManager->m_Flags[FFlag_BootCheck] = 0;
+                pManager->m_uiIdleState = STATE_BOOT_CHECK;
+            }
+        }
         return 0;
     }
     return ((C_PS2MC_Manager*)PS2MC_g_Manager)->m_bFirstBootCheckHasBeenDone;
