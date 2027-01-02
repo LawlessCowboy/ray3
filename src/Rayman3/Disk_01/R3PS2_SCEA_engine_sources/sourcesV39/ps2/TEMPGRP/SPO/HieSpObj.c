@@ -134,7 +134,6 @@ void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject_* _hSprObj);
 void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj);
 void HIE_fn_vChangeFather(HIE_tdstSuperObject_* _hSprObj, HIE_tdstSuperObject_* _hNewFather, unsigned char _bAtHead);
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* _hSprObj);
-void HIE_fn_vPushMatrix(HIE_tdstSuperObject_* _hSprObj);
 void HIE_fn_vInitGlobalMatrixFrameCounter(int lValue);
 void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject_* _hSprObj);
 void HIE_fn_vInvalidateAllGlobalMatrices(void);
@@ -153,14 +152,12 @@ void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject_* _hSO);
 void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject_* _hSO);
 HIE_tdstSuperObject_* HIE_fn_hGetElementFormFixViewport(short xIndex);
 
-MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrixFastPS2(void);
 
 /* Retail inlines the recursive walkers HIE_fn_vInvalidateHierarchy and
    HIE_fn_vRefreshHierarchy two levels deep, with their per-node helper inlined
    at the first two levels: auto-inlining with an inline depth of 2. */
 #pragma auto_inline on
 #pragma inline_depth(2)
-void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject_* _hSprObj);
 #define HIE_M_vInvalidateOneGlobalMatrix(p_stSprObj) \
     if ((p_stSprObj)->lLastComputeFrame != -1) { \
         if (HIE_gs_lCurrentFrame != 0) \
@@ -169,13 +166,9 @@ void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject_* _hSprObj);
             (p_stSprObj)->lLastComputeFrame = HIE_gs_lCurrentFrame - 2; \
     }
 
-void HIE_fn_vPushMatrix(HIE_tdstSuperObject_* _hSprObj);
 
-void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSource);
 void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
-void HIE_fn_vIsolate(HIE_tdstSuperObject_* _hSprObj);
 
-int HIE_fn_vRecUpdateGlobalMatrix(HIE_tdstSuperObject_* hSO);
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void);

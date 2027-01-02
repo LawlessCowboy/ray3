@@ -109,7 +109,6 @@ int fn_bIsInFix(tdstEngineObject_* p_stObject);
 void fn_vSectInfoFree(tdstEngineObject_* p_stObject);
 void fn_vSectInfoAlloc(tdstEngineObject_* p_stObject);
 
-void fn_vSectInfoInitForSingleCharacter(HIE_tdstSuperObject_* hCharacter, MTH3D_tdstVector_* hPosition);
 
 unsigned int fn_ulSectInfoSizeOf(void)
 {
@@ -132,7 +131,6 @@ unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stEngineObject);
 unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(HIE_tdstSuperObject_* hCharacter);
 unsigned char MC_fn_ucIsCharacterInMainCharacterList(HIE_tdstSuperObject_* hCharacter);
 void fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject_* hCharacter, HIE_tdstSuperObject_* hSector, HIE_tdstSuperObject_* hPreviousSector);
-void fn_vInsertLightInSectorList(HIE_tdstSuperObject_* hSector, HIE_tdstSuperObject_* hCharacter);
 
 #pragma auto_inline on
 

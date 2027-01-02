@@ -647,7 +647,6 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
 void fn_vLightFree(tdstEngineObject_* p_stObject);
 void fn_vLightAlloc(tdstEngineObject_* p_stObject);
 unsigned int fn_ulLightSizeOf(void);
-GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRadius);
 
 void* memcpy(void*, const void*, unsigned int);
 void GLI_vCopyLight(GLI_tdstLight_* p_stDest, GLI_tdstLight_* p_stSrc);

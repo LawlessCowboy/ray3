@@ -967,12 +967,6 @@ struct sstring {
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
-extern "C" stMusicMarkerSlot* SND_fn_p_stGetMusicMarkerSlots(void);
-extern "C" int SND_fn_iGetNbMusicMarkerSlots(void);
-extern "C" void SND_fn_p_stSetMusicMarkerSlots(stMusicMarkerSlot* p_stPointer);
-extern "C" void SND_fn_iSetNbMusicMarkerSlots(int iNB);
-extern "C" int SND_fn_iGetSwitchMaterial(void);
-extern "C" void SND_fn_vSetSwitchMaterial(int iNB);
 
 #pragma defer_codegen off
 

@@ -44,13 +44,10 @@ void GLIPS2_vActualizeClock(void);
 void fn_vInitCSOList(tdstAChannel_** p_hChannelArray, unsigned int ulNumberOfChannels);
 void fn_vInitFrameLenght(void);
 void fn_vReinitEngineClock(void);
-unsigned int fn_ulDetermineUsefulDT(void);
 void fn_vStartEngineClock(void);
-void fn_vFakeTimer(_stTimerCount* pstCurrentTimerCount);
 void fn_vActualizeEngineClock(void);
 void fn_vSaveEngineClock(void);
 void fn_vLoadEngineClock(void);
-
 
 
 short TMR_fn_wInitLibrary(void);
@@ -77,10 +74,6 @@ inline int MTH_M_xRealToLong(float _xValue)
     }
     return _lResult;
 }
-
-
-
-
 
 
 void fn_vInitFrameLenght(void)

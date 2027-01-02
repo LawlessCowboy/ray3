@@ -241,13 +241,8 @@ void TXT_vAfficheSpecial(char* String, float* a3_Pos);
 void TXT_vReinitStates(void);
 void TXT_GetBoundingBox2(GLD_tdstViewportAttributes_* p_stVpt, unsigned char* String, int* x1, int* y1f, int* x2, int* y2, int XPosText, int YPosText);
 void TXT_GetBoundingBox(int Index, int* x1, int* y1f, int* x2, int* y2);
-void TXT_vDrawString(GLD_tdstViewportAttributes_* p_stVpt, _JFFTXT_* p);
-void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
-void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, _JFFTXT_* p);
 void TXT_fn_fComputePixelLengthOfString(char* _szText, float* W, float* H);
 float fn_fDrawAChar(float fX, float fY, unsigned char cChar);
-void TXT_ChangeDefaultColor(float xR, float xG, float xB);
-void TXT_vInit(void);
 void TXT_vAffiche(GLD_tdstViewportAttributes_* p_stVpt, float fFrameLenght);
 void JFFTXT_vModifyCaracter(int StringNumber, int Position, int newcar);
 void JFFTXT_vExtendText(int StringNumber, int ID, float xParameter);
@@ -351,7 +346,6 @@ int sprintf(char* szBuffer, const char* szFormat, ...);
 int Erm_fn_iMessageBox(char* _szText, char* _szTitle, int _iType);
 float atoff(const char* _szString);
 float sinf(float _xValue);
-float fn_fDrawAChar(float fX, float fY, unsigned char cChar);
 
 int rand(void);
 #define RAND_MAX 0x7fffffff

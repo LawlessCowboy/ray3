@@ -100,7 +100,6 @@ int GLD_bCreateViewport(short hDev, GLD_tdstViewportAttributes_* pstViewAttrib, 
 int GLD_bGetDeviceAttributes(short hDev, GLD_tdstDeviceAttributes_* pstDevAttrib);
 int GLD_bCreateDevice(GLD_tdstDeviceAttributes_* pstDevAttrib, short* phDev);
 int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice);
-void fn_vUpdateViewportSizesInPixels(GLD_stDevice* p_stDev, GLD_stViewport* p_stVP);
 
 #define GLD_M_vCloseAll()                \
     {                                    \

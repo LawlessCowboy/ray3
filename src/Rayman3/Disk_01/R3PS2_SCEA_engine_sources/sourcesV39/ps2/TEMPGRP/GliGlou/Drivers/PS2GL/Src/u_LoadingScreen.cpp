@@ -603,11 +603,6 @@ extern unsigned int GLI_g_LifeBarIsInit;
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 extern "C" void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, GLI_tdstMaterial_* pMat, float fAlpha);
-extern "C" int LS_fn_iRemainingSizeToLoad(void);
-extern "C" void LS_FinallyIThinkIOnlyHaveThisSizeLeftToLoad(int SizeLeft);
-extern "C" void LS_Process(void* pData);
-extern "C" void LS_Destroy(void);
-extern "C" void LS_Create(void);
 
 C_LoadingScreen::C_LoadingScreen(void)
 {

@@ -637,9 +637,6 @@ void fn_vUnlockSound(void)
     return usnd_vLeaveCritSect(gs_uiCritSect);
 }
 
-extern "C" unsigned int usnd_uiCreateCritSect(void);
-extern "C" unsigned int usnd_uiTryToEnterCritSect(unsigned int);
-extern "C" void usnd_vEnterCritSect(unsigned int);
 
 unsigned char fn_bLockSound(bool bIgnoreIfCantAccess)
 {

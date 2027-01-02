@@ -110,15 +110,12 @@ GLI_tdstCamera_* GLI_xGetViewportCamera(short, short, GLI_tdstCamera_**);
 GLI_tdstCamera_* GLI_xCreateCamera(GLI_tdstCamera_**, int);
 void GLI_xSetCameraAspectAndRatio(GLI_tdstCamera_*, float, float);
 void GLI_xSetViewportCamera(short, short, GLI_tdstCamera_*);
-int fn_bLevelHasTransitionMemory(void);
-int HMU_fn_ucGetLevelNormalMemoryBlock(void);
 void LoadTextureBloc(int, int);
 void GAM_fn_vSetEngineInTransitionMode(void);
 int HMU_fn_ucGetTransition2NormalMemoryBlock(void);
 int HMU_fn_ucGetTransition1NormalMemoryBlock(void);
 void GAM_fn_vSetEngineInLevelMode(void);
 void GLI_vProcessRegisteredTextures(void);
-int fn_bDoTransition(void);
 void fn_vEndTransitionSynchro(void);
 void fn_vEndTransition(void);
 void GLI_v_InformJustLoadedLevel(void);
@@ -141,10 +138,7 @@ void GLI_vInitWaterplaneModule(void);
 void SCT_fn_vInitMirrorFlagForAllSectors(HIE_tdstSuperObject_*);
 void IPT_fn_vActivateAllEntryElements(void);
 void IPT_fn_vReadInput(int);
-void AGO_vInit(void);
-void GLI_PS2GL_PrepareSpecificDataForLevel(void);
 int fn_bLevelHadTransitionMemory(void);
-HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(void*);
 void MEC_fn_vImposeActorMatrix(HIE_tdstSuperObject_*);
 void DEMO_fn_vLoadDemoIfNeeded(void);
 
@@ -157,7 +151,6 @@ void fn_vFirstInitEngine(void);
 void fn_vTVS(void);
 void GAM_fn_vLoadTextures(void);
 
-extern tdstEngineStructure_ g_stEngineStructure;
 extern unsigned char g_ucGameModuleId;
 extern unsigned int g_FixMemHasBeenSet;
 

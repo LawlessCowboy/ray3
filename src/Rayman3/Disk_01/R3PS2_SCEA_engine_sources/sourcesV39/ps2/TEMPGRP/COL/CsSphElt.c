@@ -206,12 +206,7 @@ unsigned char COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes(COL_t
 void COL_fn_vCollideStaticElementSpheresWithStaticElements(COL_tdstGVForCollision_* p_stGV);
 void COL_fn_vCollideStaticElementSpheresWithStaticOctree(COL_tdstGVForCollision_* p_stGV);
 void COL_fn_vCollideStaticElementSpheresWithStaticElementSpheres(COL_tdstGVForCollision_* p_stGV);
-void COL_fn_vCollideStaticSphereWithStaticSphere(COL_tdstGVForCollision_* p_stGV);
 void COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(COL_tdstGVForCollision_* p_stGV);
-unsigned char COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(COL_tdstGVForCollision_* p_stGV, short xIndex);
-unsigned char COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(COL_tdstGVForCollision_* p_stGV);
-void COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision_* p_stGV, MTH3D_tdstVector_* p_stNormal);
-void COL_fn_vEnlargeSphereIfNecessary(COL_tdstGVForCollision_* p_stGV);
 
 /* Recovered PS2 MTH scalar helpers: sqrt.s and the R5900 accumulator ops
    have no C form under the baseline. */
@@ -737,7 +732,6 @@ unsigned char COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(COL_tdstGVFor
     }
 }
 
-inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA);
 
 void COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(COL_tdstGVForCollision_* p_stGV)
 {

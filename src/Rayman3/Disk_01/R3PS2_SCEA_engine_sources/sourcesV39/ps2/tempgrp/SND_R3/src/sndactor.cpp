@@ -472,7 +472,6 @@ extern "C" void SND_fn_vResumeAllObjectTypeSound(int s32_TypeId);
 extern "C" void SND_fn_vPauseAllObjectTypeSound(int s32_TypeId);
 extern "C" void SND_fn_vKillAllObjectTypeSound(int s32_TypeId);
 extern "C" void SND_fn_vKillObjectSound2(int s32_ObjectId, int s32_TypeId);
-void SND_fn_vScanActor(void);
 
 void SND_fn_vScanActor(void)
 {

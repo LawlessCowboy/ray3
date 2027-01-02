@@ -260,7 +260,6 @@ void GLI_vRemovePointLightsAfterProcessing(void);
 void GLI_vRemoveLights(void);
 void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars);
 
-void GLI_vRecomputeCharacterNormalsReal(unsigned int* pInstanceNormals, GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* pPoints, unsigned int xNbPoints, unsigned int NbVertices, unsigned int* pVBLWait);
 
 extern int sceGsSyncPath(int path, int count);
 

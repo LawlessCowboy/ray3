@@ -401,14 +401,11 @@ extern "C" int SND_fn_bLoadBank(char* pch_NameWithoutExt);
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void fs_vUppercase(char* p);
-void fn_vUpdateSwitches(const char* pIdStr);
 void fn_vLoadSwitches(CBankDesc* po_BankDesc);
 extern "C" void SND_fn_vFinishLoad(char* pIdStr);
 extern "C" void SND_fn_vStartLoad(void);
 extern "C" _SND_tdstBlockEvent* SND_fn_pstGetBlockEventFromId(unsigned int u32_EvtId);
 extern "C" int SND_fn_bUnloadBank(char* pIdStr);
-extern "C" int SND_fn_bLoadBank(char* pch_NameWithoutExt);
-unsigned char fn_s8Digit(unsigned char s8_Digit);
 extern "C" int SND_fn_bDesInitDataLoadSnd(void);
 extern "C" int SND_fn_bInitDataLoadSnd(void);
 

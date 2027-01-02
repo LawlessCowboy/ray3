@@ -90,13 +90,10 @@ void Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucMode, tdstBloc
    debug declaration drops the module id and the malloc-count limit (unused here). */
 void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModuleId, tdstBlockInfoPriv_* _p_stMyBlocksInfo, unsigned int _ulSize, unsigned int _ulMaxNbOfMalloc, unsigned char _ucAlignment, unsigned char _ucMode);
 
-void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 void PS2_fn_vEnterCriticalSection(_stCriticalSection* p_stCS);
 void PS2_fn_vLeaveCriticalSection(_stCriticalSection* p_stCS);
 void free(void* ptr);
 
-void* fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel);
-unsigned long long* fn_p_vDynAlloc(unsigned int ulSize);
 
 /* Overflow-key helpers, inlined into Mmg_fn_vInitSpecificBlock and
  * fn_p_vStaAlloc (retail emits no out-of-line copy). */

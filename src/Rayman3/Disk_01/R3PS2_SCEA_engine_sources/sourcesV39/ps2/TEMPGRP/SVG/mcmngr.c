@@ -130,8 +130,6 @@ int SVG_fn_s32ReadNextName(int _iPort, int _iSlot, char* _szFileName, int _not_f
 
 extern size_t strlen(const char*);
 
-extern unsigned int fn_ulTimerWaitTicksPerSecond(void);
-extern void fn_vTimerWait(unsigned int ulTicksToWait);
 extern int sceMcFormat();
 
 /* Retries a libmc request up to three times, waiting a millisecond between tries. */
@@ -145,7 +143,6 @@ extern int sceMcFormat();
 #pragma peephole reset
 
 extern int sceMcGetDir();
-extern int sceMcSync();
 
 #pragma peephole on
 
@@ -200,8 +197,6 @@ extern int sceMcMkdir();
 
 #pragma peephole reset
 
-extern int sceMcGetDir();
-extern int sceMcSync();
 
 #pragma peephole on
 

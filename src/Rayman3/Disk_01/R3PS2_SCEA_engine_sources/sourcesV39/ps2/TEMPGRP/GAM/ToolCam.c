@@ -926,7 +926,6 @@ void CAM_fn_vReInitCameras(void);
 void CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, HIE_tdstSuperObject_* _hCamera);
 
 void fn_vTreatCameraHierarchy(HIE_tdstSuperObject_* hSuperObj, unsigned char bForcedActivity, tdstInternalStructurCineinfo_* hIntCineinfo);
-void CAM_fn_vActualizeAViewport(int _lViewport);
 
 unsigned char CAM_fn_bCineInfoGetIsDebugCamera(tdstInternalStructurCineinfo_* _hIntCineinfo);
 
@@ -952,7 +951,6 @@ void HMU_fn_vSetMemoriesInTransition1Mode(void);
 void HMU_fn_vSetMemoriesInLevelMode(void);
 void CAM_fn_vLoadCameraConstants(void);
 void GAM_fn_vSetEngineInLevelMode(void);
-void CAM_fn_vReInitCameras(void);
 
 static inline tdstViewportManagement_* CAM_fn_p_stGetViewportManagement(int _lViewportNumber)
 {

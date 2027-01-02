@@ -688,15 +688,8 @@ void GLI_PS2GL_BuildSpecifForPO(PO_tdstPhysicalObject_* PO);
 void BuildAllSDLs(void);
 
 void GLI_vCleanDispTemporaryDataSPO(HIE_tdstSuperObject_* h_SuperObject);
-void GLI_vCleanGeoObj(GEO_tdstGeometricObject_* pObj);
-void GLI_vInspectObjectForShadow(GEO_tdstGeometricObject_* p_stObj);
-void GLI_PS2GL_BuildSpecifForPO(PO_tdstPhysicalObject_* PO);
-void GLI_PS2GL_CleanSpecifForPO(PO_tdstPhysicalObject_* PO);
 GEO_tdstVisualSet_* PO_fn_hGetVisualSet(PO_tdstPhysicalObject_* hPhysicalObject);
 void HIE_fn_vPushMatrix(HIE_tdstSuperObject_* pSO);
-void GLI_vUpdateFogFromSector(SECT_tdstSector_* hSectorObject);
-void GLI_vDMABufferParseTreeForThisSector(HIE_tdstSuperObject_* pSO);
-void GLI_vDMABufferParseTree(HIE_tdstSuperObject_* pSO);
 void GLI_vFogOn(void);
 void GLI_vSetFog2(float xBlendStart, float xDepthStart, float xBlendEnd, float xDepthEnd, float xInfinite, GEO_tdstColor_* p_stFogColor);
 unsigned short GLI_lGetLightType(GLI_tdstLight_* p_stLight);

@@ -190,7 +190,6 @@ void TXT_vAfficheSpecial(char* String, float* a3_Pos);
 void GLI_vRestoreSavedFrameBuffer(void);
 void MC_SwapBuffers(void);
 
-int MC_HasEnoughtSpace(void);
 
 /* Everything but the frame size matches: the retail reserves one extra
  * 16-byte local slot (0x30 instead of 0x20) that its code never addresses.
@@ -201,15 +200,12 @@ int INOPS2_fn_wJoyCheckConnection(int _wJoystickNum);
 void* memset();
 
 int SVG_fn_s32SaveGameReal(int _iPort, int _iSlot, char* _szSonyCompliantName, char* _szTitle, void* _pData, unsigned int _u32DataSize);
-int MC_Present(void);
 
 int SVG_fn_s32LoadGameReal(int _iPort, int _iSlot, char* _szSonyCompliantName, char* _szTitle, void* _pData, unsigned int _u32DataSize);
-int MC_Present(void);
 
 int SVG_fn_s32Query(int _iPort, int _iSlot, int* _pFormatted);
 int SVG_fn_s32QueryAndCheckSpace(int _iPort, int _iSlot, int* _pFormatted, int _bCheckSpace, int _iNeeded);
 
-int MC_Present(void);
 int SVG_fn_iGetChangeInMC0(void);
 
 /* One instruction short: the retail keeps the dead 'daddu s0,zero,zero' that

@@ -233,8 +233,6 @@ void DNM_fn_vChangeIdCard(DNM_stDynamics* _p_stDynamics, void* _hNewIdCard);
 void DNM_fn_vInitDynamic(DNM_stDynamics* p_stDynamic, void* hIdCard);
 void DNM_fn_vInitBaseMechanic(DNM_stDynamics* p_stDynamic);
 
-void DNM_fn_vInitDynamic(DNM_stDynamics* p_stDynamic, void* hIdCard);
-
 
 void DNM_fn_vInitBaseMechanic(DNM_stDynamics* p_stDynamic)
 {

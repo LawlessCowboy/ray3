@@ -681,7 +681,6 @@ extern "C" void GLIPS2_vSetNoInterpolationForSPO(HIE_tdstSuperObject_* _hLinkedS
 extern "C" void GLIPS2_vRecurseRemoveInterpolationForSPOs(HIE_tdstSuperObject_* _hLinkedSpo, C_Sdl* pOpaqueSDL, C_Sdl* pTranspSDL);
 extern "C" void GLI_vSetOptimizedSDC(int flag);
 
-extern "C" void GLIPS2_vRecurseRemoveInterpolationForSPOs(HIE_tdstSuperObject_* _hLinkedSpo, C_Sdl* pOpaqueSDL, C_Sdl* pTranspSDL);
 
 extern "C" void MyglDeleteLists(unsigned int DisplayList);
 extern "C" void impPS2glPartialDeleteLists(unsigned int list);
@@ -724,7 +723,6 @@ extern "C" void GLI_DRV_vSetCommonGLRenderStates(void);
 extern "C" void PS2glAlphaFunc(unsigned int func, float ref);
 extern "C" unsigned int PS2glGenLists(int range);
 extern "C" void PS2glNewList(unsigned int list, unsigned int mode);
-extern "C" void PS2glTexParameteri(unsigned int target, unsigned int pname, int param);
 
 void C_Sdl::operator delete(void* ptr)
 {

@@ -127,7 +127,6 @@ void fn_vInitCSOList(tdstAChannel_** p_hChannelArray, unsigned int ulNumberOfCha
     }
 }
 
-void* HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char ucChannel);
 
 void fn_vFreeCSOList(tdstAChannel_** p_hChannelArray)
 {

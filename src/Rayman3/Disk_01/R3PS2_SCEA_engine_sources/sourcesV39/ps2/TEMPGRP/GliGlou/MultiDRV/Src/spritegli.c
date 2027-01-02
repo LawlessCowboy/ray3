@@ -104,8 +104,6 @@ void GLI_vSetGlobalAlpha(float Alpha);
 void GLI_vEndWorldSprites(void);
 void GLI_vDraw2DSpriteWithPercent(GLD_tdstViewportAttributes_* p_stVpt, float xMinX, float xMinY, float xMaxX, float xMaxY, GLI_tdstMaterial_* hMaterial);
 void GLI_vEndNewSprite(void);
-float GLI_vGetGlobalAlpha(void);
-void GLI_vSetGlobalAlpha(float Alpha);
 
 void GLI_vInitLensFlare(void)
 {

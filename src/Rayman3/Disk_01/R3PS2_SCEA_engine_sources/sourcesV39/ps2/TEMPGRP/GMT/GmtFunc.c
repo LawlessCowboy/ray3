@@ -38,8 +38,6 @@ void GMT_fn_vCopyFor3DOS(GMT_tdstGameMaterial_* hDst, GMT_tdstGameMaterial_* hSr
 GMT_tdstGameMaterial_* GMT_fn_hCreateFor3DOS(void);
 void GMT_fn_vInitFor3DOS(void);
 void GMT_fn_vResetEntireMask(unsigned short* p_xMask);
-int GMT_fn_xMultipleTestCollideIdentifier(GMT_tdstCollideMaterial_* hCollideMaterial, unsigned short xMask);
-int GMT_fn_xTestCollideMaterialTypeOfIdentifier(GMT_tdstCollideMaterial_* hCollideMaterial, short wType);
 unsigned short GMT_fn_wGetCollideMaterialTypeForAi(GMT_tdstCollideMaterial_* hCollideMaterial);
 float GMT_fn_xGetCollideMaterialCoeff(GMT_tdstCollideMaterial_* hCollideMaterial);
 MTH3D_tdstVector_* GMT_fn_p_stGetCollideMaterialDirectionHandle(GMT_tdstCollideMaterial_* hCollideMaterial);

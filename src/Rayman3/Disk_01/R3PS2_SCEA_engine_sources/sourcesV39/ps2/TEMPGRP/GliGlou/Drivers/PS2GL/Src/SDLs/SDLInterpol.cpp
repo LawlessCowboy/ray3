@@ -141,7 +141,6 @@ extern "C" void GLI_vUpdateAllMatricesOutSDL(void);
 extern "C" void GLI_vAddMatriceOutSDL(void);
 extern "C" void InterpolAndSaveCameraMatrix(unsigned int Mirror);
 extern "C" void InterpolateMatrixAndStoreWithThreshold(float* pDest, float* pSrc, float* pDest2);
-int InterpolateMatrixAndTest(float* pDest, float* pSrc);
 
 /* The retail body is flagged as hand-written assembly (one debug line per
  * instruction and a hand-written "add v0,zero,zero" that MWCC would spell

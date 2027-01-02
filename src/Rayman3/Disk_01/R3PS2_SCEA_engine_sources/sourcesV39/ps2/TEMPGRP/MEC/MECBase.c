@@ -302,19 +302,12 @@ inline void MEC_vSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVec
     _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
-extern void MAT_fn_vInitTransformationAndType(MAT_tdstTransformation_* _hTransform, MAT_tdeTranformationType_ _eType, MTH3D_tdstVector_* _p_stI, MTH3D_tdstVector_* _p_stJ, MTH3D_tdstVector_* _p_stK, MTH3D_tdstVector_* _p_stTranslation);
-extern void MAT_fn_vCompose(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
-extern void MAT_fn_vGetRotationMatrix(MAT_tdstTransformation_* _hTransform, MTH3D_tdstMatrix_* _p_stRotationMatrix);
-extern void MEC_fn_vCancelTilt(DNM_stDynamics* p_stDynamic);
 
-extern void MAT_fn_vSetIdentity(MAT_tdstTransformation_* _hTransform);
 extern void MAT_fn_vSetRotationMatrix(MAT_tdstTransformation_* _hTransform, MTH3D_tdstMatrix_* _p_stRotationMatrix);
 extern void MAT_fn_vGetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScaleVector);
-extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVecJ);
 extern void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSource);
 extern void MAT_fn_vRotateVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stSource);
 extern int MAT_fn_bAreEquivalent(MAT_tdstTransformation_* _hA, MAT_tdstTransformation_* _hB);
-extern void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* _hSprObj);
 extern void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj);
 extern unsigned char fn_bGetCharacterForceCollisionWhenNotMoving(HIE_tdstSuperObject_* _hSuperObject);
 extern unsigned char fn_bStandardGameIsAPlatform(HIE_tdstSuperObject_* _hSupObj);
@@ -331,7 +324,6 @@ extern void MEC_fn_vAdjustScaleData(DNM_stDynamics* p_stDynamic, MAT_tdstTransfo
 extern void MEC_fn_vAdjustSpeed(DNM_stDynamics* p_stDynamic, float xDT);
 extern void MEC_fn_vBaseObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, float xDT);
 extern unsigned char MEC_fn_vBasePlatformManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj);
-extern void MEC_fn_vCancelTilt(DNM_stDynamics* p_stDynamic);
 extern void MEC_fn_vClimbObstacleManagement(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, float xDT);
 extern void MEC_fn_vComputeInertiaTranslation(DNM_stDynamics* p_stDynamic, float xDT);
 extern void MEC_fn_vComputeSpeed(DNM_stDynamics* p_stDynamic, float xDT);

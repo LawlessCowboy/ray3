@@ -1269,7 +1269,6 @@ inline void GLI_vAllocTextureOfMaterial(GLI_tdstMaterial_* pMaterial)
     }
 }
 
-void GLI_vFreeTempTexture(GLI_tdstTexture_* p_stTexture);
 
 void PS2_fn_vEnterGLCriticalSection(void);
 void PS2_fn_vLeaveGLCriticalSection(void);
@@ -1277,8 +1276,6 @@ void PS2_fn_vLeaveGLCriticalSection(void);
 void GLI_vUnLockAnimatedTexture(GLI_tdstMaterial_* p_stMaterial);
 void GLI_Material_fn_vInitMultiTexturePart(GLI_tdstMaterial_* p_stMaterial);
 
-void PS2_fn_vEnterGLCriticalSection(void);
-void PS2_fn_vLeaveGLCriticalSection(void);
 void fn_vFreeInBinaryPreservingTheCurrentMode(void* pointer);
 void (*fn_pfnCurrentTransitionDeallocator(void))(void*);
 
@@ -1346,7 +1343,6 @@ void GLI_vLoadRasterFontMaterial(void);
 
 extern char* PLD_szPrependGamedataName(char*);
 extern int sprintf(char* buffer, const char* format, ...);
-int toupper(char c);
 extern unsigned int fn_uiOpenStream(char* szName);
 extern int fn_bStreamSize(unsigned int uiStream);
 extern void FlushCache(int mode);
@@ -1354,7 +1350,6 @@ extern void InvalidDCache(void* start, void* end);
 extern int fn_uiReadStream(unsigned int uiStream, int lOffset, void* pDest, int lSize, int lFlag);
 extern int fn_bSyncStream(int hRead);
 extern void fn_vCloseStream(unsigned int uiStream);
-extern int printf(const char* format, ...);
 inline void GLI_vRegisterLoadedTexture(int pTextureData, unsigned int TextureName, unsigned int Bpp, GLI_tdstTexture_* p_stTexture)
 {
     if (GLI_g_NbTexturesToRegister >= 500)
@@ -1384,15 +1379,10 @@ void GLI_vOpenTXCFile(void);
 void TBF_vCreateEmptyTexture(void);
 void TBF_vWriteTexture(int pData, unsigned int SizeX, unsigned int SizeY, unsigned int Flags);
 
-extern char* PLD_szPrependGamedataName(char*);
-extern int CD_OpenFileWithNameConversion(char*);
 void ReadFromBufferedCD(int MyFile, char* Dest, unsigned int Size);
-char* strstr(const char* s1, const char* s2);
 
 void CTL_Load_Ini_File(void);
 
-int toupper(char c);
-char* strstr(const char* s1, const char* s2);
 
 /* Not original source, needs cleaning up: one-character read from the INI buffer
    (retail expands it on a single line). */
@@ -1413,7 +1403,6 @@ static inline int CTL_iReadChar(char* pc)
 void GLI_vLoadTBF_File(int DestBlocId, int SourceBlocId);
 void GLI_vProcessRegisteredTextures(void);
 
-void GLI_vLoadTBF_File(int DestBlocId, int SourceBlocId);
 
 extern int TBF_pReadFix(void);
 extern int TBF_pReadLevel(char* szLevelName);
@@ -1424,7 +1413,6 @@ extern void TBF_vCreateLevelTRSBloc(char* szLevelName, int SourceBlocId);
 extern void TBF_vClose(void);
 
 void LS_Destroy(void);
-void PS2glBindTexture(unsigned int target, unsigned int texture);
 
 unsigned int GAM_fn_uwGetEngineLoading(void);
 void* HMU_fn_p_vMalloc(unsigned int size, int iExtra);
@@ -1442,9 +1430,6 @@ void GAM_fn_vSetEngineInTransitionMode(void);
 void GLI_vClearSendMatStates(void);
 int GLI_iGetOneMenuTextureNames(void);
 void GLI_vUncompressScreenShotIntoMaterial(GLI_tdstMaterial_** ppMaterial);
-void GLI_vFreeTempMaterial(GLI_tdstMaterial_** ppMaterial);
-void GLI_vFreeTempTexture(GLI_tdstTexture_* p_stTexture);
-void GLI_xCreateMaterialPS2GL(GLI_tdstMaterial_** hMaterial);
 int GLI_bLoadSnapShotTexture(char* _pFileName);
 void ProcessSky(void);
 void GLI_vFreeTextureBloc(unsigned int TextureBlocId);
@@ -1455,23 +1440,15 @@ void EnableAlpha(GLI_tdstMaterial_* p_stMaterial);
 int GLI_iLoadMenuTexture(GLI_tdstTexture_** pp_stTexture, char* TxrName);
 void GLI_vReloadMenuTextureData(GLI_tdstMaterial_* pMaterial, void* pWhereToLoad, int TextureName, unsigned int MaxSize);
 int GLI_iLoadTexture(GLI_tdstTexture_* p_stTexture, void* pWhereDoIPutTheData, int MaxFileSize);
-void GLI_vLoadRasterFontMaterial(void);
 int GLI_xLoadTextureTXR(GLI_tdstTexture_* p_stTexture, char* FileName);
-void GLI_vOpenTXCFile(void);
-void ReadFromBufferedCD(int MyFile, char* Dest, unsigned int Size);
 void CTL_SetCurrentMap(char* Map);
-void CTL_Load_Ini_File(void);
 int CTL_ReadLine(int MyFile, char* TempLine);
 void GLI_v_SendTextureBitmapToPS2GL(GLI_tdstTexture_* p_stTexture, unsigned int ulUnused, unsigned int uTexFormat);
 void GLI_DRV_vUnLoadTextures(void);
 void GLI_vUnloadTexturePartial(unsigned char ucChannel);
 void GLI_DRV_vDownLoadTextures(void);
 void LoadTextureBloc(int DestTextureBlocID, int ChannelId);
-void GLI_vLoadTBF_File(int DestBlocId, int SourceBlocId);
-void GLI_vProcessRegisteredTextures(void);
 void GLI_vSetLoadingFix(int BoolVal);
-void fn_vFreeInBinaryPreservingTheCurrentMode(void* pointer);
-void* fn_pvMallocInBinaryPreservingTheCurrentMode(unsigned int size);
 
 #pragma auto_inline on
 void* fn_pvMallocInBinaryPreservingTheCurrentMode(unsigned int size)

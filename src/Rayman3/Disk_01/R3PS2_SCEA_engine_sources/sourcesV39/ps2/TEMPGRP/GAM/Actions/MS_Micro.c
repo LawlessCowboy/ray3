@@ -161,37 +161,16 @@ void fn_vMicroInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
 void fn_vMicroFree(tdstEngineObject_* p_stObject);
 void fn_vMicroAlloc(tdstEngineObject_* p_stObject);
 
-int fn_rGetMicroCoordinateX(int s32_ObjectId);
-int fn_rGetMicroCoordinateY(int s32_ObjectId);
-int fn_rGetMicroCoordinateZ(int s32_ObjectId);
-int fn_rGetMicroVelocityX(int s32_ObjectId);
-int fn_rGetMicroVelocityY(int s32_ObjectId);
-int fn_rGetMicroVelocityZ(int s32_ObjectId);
-int fn_rGetMicroNormalX(int s32_ObjectId);
-int fn_rGetMicroNormalY(int s32_ObjectId);
-int fn_rGetMicroNormalZ(int s32_ObjectId);
-int fn_rGetMicroTangentX(int s32_ObjectId);
-int fn_rGetMicroTangentY(int s32_ObjectId);
-int fn_rGetMicroTangentZ(int s32_ObjectId);
-int RetMicroSonoreFILTRE(void);
-int fn_bGetMicroVelocity(int s32_ObjectId, _stVector* pst_Vector);
-int fn_bGetMicroNormal(int s32_ObjectId, _stVector* pst_Vector);
-int fn_bGetMicroTangent(int s32_ObjectId, _stVector* pst_Vector);
-static inline int fn_bGetMicroPosition(int s32_ObjectId, _stVector* pst_Vector);
 void SND_fn_vSetRetMicroSound(_tdstAllRetMicroSound* pst_IMicro);
 void SND_fn_vDestroyMicroSound(int s32_MicroId);
 int SND_fn_lCreateMicroSound(void);
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
-tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex);
 HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* p_stStandardGame);
 void MAT_fn_vGetRotationVectors(MAT_tdstTransformation_* p_stMatrix, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, MTH3D_tdstVector_* p_stV3);
 
-tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex);
-HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* p_stStandardGame);
 
 DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_*);
-float fn_rClampValue(float r_Value);
 unsigned int fn_ulMicroSizeOf(void)
 {
     return sizeof(tdstMicro_);
@@ -212,7 +191,6 @@ static inline MTH3D_tdstVector_ fn_stClampVector(MTH3D_tdstVector_* p_stVector)
 }
 
 
-void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void);
 void MAT_fn_vSetRotationVectors(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stI, MTH3D_tdstVector_* _p_stJ, MTH3D_tdstVector_* _p_stK);
 

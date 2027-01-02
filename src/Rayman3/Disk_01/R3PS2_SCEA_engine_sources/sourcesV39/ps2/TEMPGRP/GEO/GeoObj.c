@@ -243,9 +243,7 @@ void GLI_xGetMaterialTextureScrollingCoef(GLI_tdstMaterial_* hMaterial, int lUnu
 void GEO_xComputeObjectNormals(GEO_tdstGeometricObject_* hObject);
 void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xIndex);
 void GEO_fn_vAddObjectToSphere(GEO_tdstGeometricObject_* hObject, MTH4D_tdstVector_* p_stCenter, float* p_xRadius);
-void GEO_xComputeIndexUsedByElements(GEO_tdstGeometricObject_* p_stObj);
 
-void GEO_vInitGeometricObject(GEO_tdstGeometricObject_* p_stObjectToCreate, short xNbPoints, short xNbElements);
 
 #pragma auto_inline on
 void GEO_xComputeIndexUsedByElements(GEO_tdstGeometricObject_* p_stObj)

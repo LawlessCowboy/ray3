@@ -118,9 +118,7 @@ void M2D_StartFixLoading(void);
 void M2D_StartBGLoading(void);
 void FreeMenu2DTextures(void);
 
-void GLI_vReloadMenuTextureData(GLI_tdstMaterial_* pMaterial, void* pWhereToLoad, int TextureName, unsigned int MaxSize);
 
-void* PS2GL_fn_pvEndOfDMABuffer(int BufferNb);
 int GLI_iGetOneMenuTextureNames(void);
 
 int GLI_iLoadMenuTexture(GLI_tdstTexture_** pp_stTexture, char* TxrName, int TextureSpace, int MaxSize);

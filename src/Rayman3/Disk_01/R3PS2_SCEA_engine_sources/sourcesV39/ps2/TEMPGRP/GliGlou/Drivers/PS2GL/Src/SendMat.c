@@ -1161,7 +1161,6 @@ void SEND_MAT_OPT_ADD(GLI_tdstMaterial_* hVisualMaterial);
 void SEND_MAT_OPT_NZ(GLI_tdstMaterial_* hVisualMaterial);
 void SEND_MAT_OPT_OPAQUE(GLI_tdstMaterial_* hVisualMaterial);
 void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial);
-void SetFogc(void);
 void GLI_vSetFogParameters(float start, float end, float* color);
 
 inline signed char GLI_cGetUVSource(anon_2* pMat)

@@ -970,8 +970,6 @@ void fn_vR3StoreInitScore(void);
 int SVG_fn_s32Query(int _iPort, int _iSlot, int* _p_iFreeClusters);
 
 void* PS2MC_fn_pGetLoadGameBuffer(void);
-void SAV2_fn_vFreeAnElement(SAV2_tdstElement_* p_stElement);
-void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave);
 static SAV2_tdstElement_* SAV2_fn_p_stFindElementByNameExpanded(char* p_szElementName);
 extern void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel);
 extern void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel);
@@ -1021,25 +1019,15 @@ void PS2MC_fn_vSaveGame(char* _pData, char* _pFileName, unsigned int SaveGameSiz
 /* The trace format is empty in this build. */
 #define SAV2_M_WriteData(p_vSource, ulSize) if (((int)pData - (int)pStartAddress) < 0x1000) { memcpy(pData, (p_vSource), (ulSize)); pData += (ulSize); printf("", (int)pData - (int)pStartAddress); }
 
-SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType_ _eIAType);
 /* ucType is decoded as SAV2_tdeDataType_, but callers narrow it to a byte
  * (andi 0xff), matching its uc prefix. */
-void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave);
-void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
-extern void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel);
-extern void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel);
-void SAV2_fn_vFreeAnElement(SAV2_tdstElement_* p_stElement);
 /* The element lookup is expanded into its callers by the retail compiler, but
  * SAV2_fn_vDeleteAllPipeline still calls the out-of-line copy, so the
  * expandable copy is a separate static helper. */
-SAV2_tdstElement_* SAV2_fn_p_stFindElementByName(char* p_szElementName);
-static SAV2_tdstElement_* SAV2_fn_p_stFindElementByNameExpanded(char* p_szElementName);
 char* fn_szGetStringFromTextOrStringParam(tdstGetSetParam_* p_stValue);
 extern void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel);
 char* Strchr(char* p_cString, int cChar);
 
-void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
-void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
 
 #pragma auto_inline on
 static SAV2_tdeDataType_ SAV2_fn_eGetType(SAV2_tdstElement_* p_stElement)
@@ -1068,11 +1056,9 @@ static SAV2_tdstElement_* SAV2_fn_p_stFindElementByNameExpanded(char* p_szElemen
 }
 #pragma auto_inline reset
 
-extern void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel);
 
 /* Debug info says void; the element type is returned in $v0. */
 
-char* Strchr(char* p_cString, int cChar);
 
 void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, SAV2_tdeDataType_* p_ucType, unsigned char* p_bStatic, unsigned char* p_bSave)
 {

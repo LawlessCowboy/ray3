@@ -129,7 +129,6 @@ extern void qsort(void* base, unsigned int n, unsigned int size, int (*cmp)(void
 int VMS_lInitFilenameList(int drive, int* lListSize);
 int VMS_lGetFilenameInList(int lFileIndex, char* pcFilename);
 int VMS_lGetVmsCommentFromFile(int drive, char* fileName, char* comment);
-int fn_iCompareSlotDate(void* p_v1, void* p_v2);
 
 /* Not original source, needs cleaning up: helper names are invented; the
  * target inlines both bodies into GAM_fn_bUpdateSavingFile on line 517. */

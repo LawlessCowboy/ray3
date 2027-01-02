@@ -79,11 +79,7 @@ void* MNC_fn_pvDefaultAllocator(unsigned int u32Size);
 unsigned int MNC_fn_ulGetAreaChecksum(void);
 
 void HMU_fn_vSetMemoriesInBinaryMode(void);
-void MNC_fn_vDefaultDeallocator(void* pvPointer);
-void MNC_fn_vUnLoadAreaWithDeallocator(unsigned int _u32AreaId, void (*_fn_vDeallocator)(void*));
 
-char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId, MNC_tfnAllocator_ _pfnAllocator);
-void* MNC_fn_pvDefaultAllocator(unsigned int u32Size);
 
 unsigned char fn_bLevelHasTransitionMemory(void);
 

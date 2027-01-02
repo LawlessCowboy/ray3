@@ -1348,7 +1348,6 @@ void GLI_vReduceBackBufferTo256x256(void);
 
 void AE_DrawWindow(float x1, float y1, float x2, float y2, float r, float g, float b, float a, float u1, float v1, float u2, float v2);
 
-void GLIPS2_vWaterFXProcess(void);
 
 float FRR(float param0, float param1);
 void GLI_vSetFIXFullScreenOrthoProjection(void);
@@ -1364,7 +1363,6 @@ void GsSendData(unsigned int reg, anon_1* pdata);
 void GsFlushBuffer(void);
 
 void GsUpdate(void);
-void GsSendData(unsigned int reg, anon_1* pdata);
 
 void AE_Begin(void);
 void AE_End(void);
@@ -1376,36 +1374,13 @@ void PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, 
 void PS2glDepthMask(unsigned char flag);
 void PS2glDisable(unsigned int cap);
 void PS2glEnable(unsigned int cap);
-void AE_DrawDeformedScreen(float (*Points)[2], float (*UVs)[2]);
 float cosf(float x);
 float sinf(float x);
 
-void AE_Begin(void);
-void AE_End(void);
-void AE_SetGS(int vA, int vB, int vC, int vD, unsigned int vFIX);
-void AE_CopyScreen(void);
-void AE_SetTexture(int BufferID);
-void AE_SetDrawTarget(int BufferID);
-void PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
-void PS2glDepthMask(unsigned char flag);
-void PS2glDisable(unsigned int cap);
-void PS2glEnable(unsigned int cap);
-
-void AE_Begin(void);
-void AE_End(void);
-void AE_SetGS(int vA, int vB, int vC, int vD, unsigned int vFIX);
-void AE_CopyScreen(void);
-void AE_SetTexture(int BufferID);
-void AE_SetDrawTarget(int BufferID);
-void PS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
-void PS2glDepthMask(unsigned char flag);
-void PS2glDisable(unsigned int cap);
 
 void AE_SetTextureNoBilinear(int BufferID);
 
 void AE_DrawWindowWithoutOptimization(float x1, float y1, float x2, float y2, float r, float g, float b, float a, float u1, float v1, float u2, float v2);
-
-void AE_BlackAndWhite(void);
 
 
 void GLI_vReduceBackBufferTo256x256(void)
@@ -1470,9 +1445,6 @@ void ProcessOldTV(void)
         startV = FRR(0.0f, 1.0f);
 
 
-
-
-
         GLI_vSetFIXFullScreenOrthoProjection();
 
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x89, 0);
@@ -1499,7 +1471,6 @@ void ProcessOldTV(void)
         GLI_vSetFIXFullScreenOrthoProjection();
 
         GLI_DRV_SendMaterialToViewport((void*)GLI_g_OldTV);
-
 
 
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
@@ -1680,9 +1651,7 @@ void AE_BlackAndWhite(void)
     AE_End();
 
 
-
     PS2glColorMask(1, 1, 1, 0);
-
 
 
     GLI_vSetFIXFullScreenOrthoProjection();
@@ -1709,8 +1678,6 @@ void AE_BlackAndWhite(void)
     PS2glVertex2f(0.0f, 100.0f);
 
     PS2glEnd();
-
-
 
 
     PS2glInlineEnable(GL_BLEND);
@@ -1740,18 +1707,13 @@ void AE_BlackAndWhite(void)
     AE_Filter_Glow(xx * 0.25f, xx * 0.15f, xx * 0.05f, 0.5f);
 
 
-
-
     ((unsigned int*)AGO_g_OldMovieMaterial)[0x24] |= 3;
-
-
 
 
     xx2 = FRR(0.4f, 0.55f);
 
     startU = FRR(0.0f, 1.0f);
     startV = FRR(0.0f, 1.0f);
-
 
 
     GLI_DRV_SendMaterialToViewport((void*)AGO_g_OldMovieMaterial);
@@ -1808,28 +1770,6 @@ void AE_BlackAndWhite(void)
     PS2glEnd();
 
     PS2glInlineDisable(GL_BLEND);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 }
@@ -1905,9 +1845,7 @@ void GLI_vProcessPSX_FX(void)
 
 unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void);
 void ProcessSky(void);
-void AE_Filter_BrightNess_n_Contrast(float* pParams);
 void PS2glClearColor(float red, float green, float blue, float alpha);
-void PS2glClear(unsigned int mask);
 
 static inline void AE_Filter_MotionBlur(void)
 {
@@ -1971,12 +1909,6 @@ void GLI_vProcessFilters(void)
 {
 
 
-
-
-
-
-
-
     if (GLI_g_ChristianSlaterMode)
         GLI_vProcessPSX_FX();
 
@@ -1988,7 +1920,6 @@ void GLI_vProcessFilters(void)
 
 
     GLIPS2_vProcessMatrixDeformations();
-
 
 
     if (GLI_g_HadHeatFx)
@@ -2007,33 +1938,13 @@ void GLI_vProcessFilters(void)
         DoFullScreenWaterEffect();
 
 
-
-
-
-
-
-
-
-
-
-
     if (GAM_MultiVP_fn_ucGetNumberOfPlayers() < 2)
     {
-
 
 
         ProcessSky();
 
         AE_Filter_MotionBlur();
-
-
-
-
-
-
-
-
-
 
 
         switch (GLI_g_AfterEffect)
@@ -2158,11 +2069,8 @@ void AE_PostProcessShadow(void)
     AE_SetTexture(2);
 
 
-
-
     AE_SetGS(2, 1, 2, 0, 0x40);
     AE_CopyScreen();
-
 
 
     AE_End();
@@ -4942,11 +4850,6 @@ void GLIPS2_vSetMirrorAE_Blur(unsigned int bOnOff, float fVal)
     AE_Blur_M = fVal;
 }
 
-void PS2glHint(unsigned int target, unsigned int mode);
-void PS2glMatrixMode(unsigned int mode);
-void PS2glLoadMatrixf(float* m);
-void PS2glVertex4f(float x, float y, float z, float w);
-void impPS2glColorMask(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
 
 void GLIPS2_vProcessWater2DEffect(void)
 {

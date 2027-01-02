@@ -23,9 +23,7 @@ typedef struct tdstLipsSynchroTable_ tdstLipsSynchroTable_;
 typedef struct tdstParticleGenerator_ tdstParticleGenerator_;
 typedef struct tdstSuperObjectLinks_ tdstSuperObjectLinks_;
 typedef union anon_0 anon_0;
-typedef struct tdstNodeInterpret_ tdstNodeInterpret_;
 typedef struct anon_1 anon_1;
-typedef struct tdstGetSetParam_ tdstGetSetParam_;
 typedef struct tdstFunctionEntry_ tdstFunctionEntry_;
 
 union anon_0 {

@@ -1165,8 +1165,6 @@ void AddIconeWithUVs(float* V1, float* V2, float Num, void* Mat, float* UV1, flo
 void AddIcone(float* V1, float* V2, float Num, void* Mat);
 void AGO_vSetIcon(int NumeroVp, int Num, float* V1, float* V2, float xTransparency, void* Mat);
 void AGO_vSetGauge(int NumeroVp, int NumeroGauge, float* V1, float* V2, float xNiveau, float xTransparency, void* hVisualMaterial1, void* hVisualMaterial2);
-void AGO_vDestroyAllParts(void);
-AGO_Part_* AGO_vCreatePart(unsigned int parm_ulType, float* parm_a3_fPosition, float* parm_a3_fDirection, float TimeLimit, float fScaleX, float fScaleY, void* pVisualMaterial);
 int AGO_ulGetElderOne(void);
 void AGO_vInit(void);
 
@@ -1197,32 +1195,10 @@ void AGO3_vAddPart(unsigned int PartNumber, MTH3D_tdstVector_* pPosition, MTH3D_
 void AGO2_vFirstInitAndRegisterAGO2Types(void);
 extern float PS2_dl_cosf(float val);
 extern float PS2_dl_sinf(float val);
-void CreateType3AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType5AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType6AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType8AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType13AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType15AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType17AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType18AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType21AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType22AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType24AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType25AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType28AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType35AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType52AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType60AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType62AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType65AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType67AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 
-extern float PS2_dl_cosf(float val);
-extern float PS2_dl_sinf(float val);
 
 extern float INT_fn_xDistancePointToLine(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stVertexA, MTH3D_tdstVector_* p_stVectAB, float* p_xT, MTH3D_tdstVector_* p_stHit);
 
-void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p_stViewport);
 
 float powf(float x, float y);
 
@@ -1266,8 +1242,6 @@ extern int fn_bIsEngineInPause(void);
 extern int EngineIsFrozen(void);
 extern void GLI_vRemoveLights(void);
 extern float GLI_vGetGlobalAlpha(void);
-extern int GLI_vDrawWorldOrthoPlanarSprite(MTH3D_tdstVector_* param0, GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, int param8);
-extern int GLI_vDrawWorldSpriteOpt(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime);
 extern void GLI_vEndWorldSprites(void);
 extern void GLI_v_DisplayTobies(GLD_tdstViewportAttributes_* p_stViewport);
 extern int GLI_xRefreshAnimatedTextureIfNeeded(int hMaterial);
@@ -1276,7 +1250,6 @@ extern void AGO3_vDisplayAll(GLD_tdstViewportAttributes_* p_stViewport);
 
 extern void PS2GL_SetDestinationFrame(unsigned int ulFrame);
 extern void GLI_vProcessFilters(void);
-void AGO_vReDisplayAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport);
 
 extern void AGO2_vProcessAllParts(void);
 extern void AGO3_vBurryDiedParts(void);
@@ -1284,7 +1257,6 @@ extern void AGO3_vProcessAll(void);
 
 extern int MC_fn_hGetFirstMainCharNode(void);
 extern HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(int hNode);
-void AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport);
 
 inline void AGO_vGetMainCharacterPosition(MTH3D_tdstVector_* p_stPos)
 {
@@ -1300,7 +1272,6 @@ extern void GLI_vDraw2DSpriteWithPercent(GLD_tdstViewportAttributes_* p_stVpt, f
 extern void GLI_vEndNewSprite(void);
 extern void TXT_vAffiche(GLD_tdstViewportAttributes_* p_stVpt, float xTimeDifference);
 extern void ProcessOldMovieEffect(void);
-void AGO_vDisplayIcones(GLD_tdstViewportAttributes_* p_stVpt);
 
 extern void GAM_fn_vClipFixObject(GLD_tdstViewportAttributes_* p_stVpt);
 extern void GAM_fn_vResetClipFixObject(GLD_tdstViewportAttributes_* p_stVpt);

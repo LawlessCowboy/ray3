@@ -124,21 +124,18 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor);
 void CINE_fn_pResetCineList(void);
 CINE_tdstCine_* CINE_fn_pFindCine(char* szName);
 
-void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor);
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 extern unsigned int g_ulMode;
 void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSuperObject);
 void MEC_vImposeRotationMatrix(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation_* hRotationMatrix);
 extern DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_* h_Dynam);
 unsigned char fn_ucChangeComportIntell(tdstIntelligence_* p_stIntelligence, tdstComport_* p_stComport);
-void CINE_SendRequestsEndSounds(CINE_tdstCineActor_* hElement);
 HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGame);
 void fn_vDesInitAllSubEvents(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hNewSubAnimInUse);
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
 unsigned char PLA_fn_bSetNewState(HIE_tdstSuperObject_* p_stSuperObject, tdstState_* h_WantedState, unsigned char _bForce, unsigned char _bHandleSkippedEventsIfRelevant, unsigned char _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, float xNLParameter, unsigned char bProportionnal);
 void fn_vInternalChangeComportProcedure(tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, tdstComport_* p_stComport, unsigned char _bContinueExecution);
 
-void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSuperObject);
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* hSuperObject);
 void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject_* hSuperObject);
 void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject_* hSuperObject);
@@ -150,7 +147,6 @@ void fn_vSetSpeedInState(tdstState_* hState, signed char scSpeed);
 
 void SND_fn_vSetPan(int b_pan);
 int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
-HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGame);
 
 int strcasecmp(const char*, const char*);
 

@@ -265,7 +265,6 @@ float fn_fUncompressNumber(short n);
 
 void* memcpy(void* dst, const void* src, size_t n);
 void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform_* p_stCompressedTransform);
-float fn_fUncompressNumber(short n);
 void fn_vDecompressTransform(MAT_tdstTransformation_* p_stTransform, tdstDemoCompressedTransform_* p_stCompressedTransform);
 unsigned char CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject_* hSO);
 float MTH4D_fn_xSqrVector(MTH4D_tdstVector_* p_stVector);
@@ -275,10 +274,7 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject_* p_stSuperOb
 void PLA_fn_vSetCurrFrame(HIE_tdstSuperObject_* p_stSuperObject, int lFrame);
 void PLA_fn_vUpdateTransparencyForModules(HIE_tdstSuperObject_* p_stSuperObject);
 void MAT_fn_vQuatToMatrix(MTH4D_tdstMatrix_* p_stMatrix, float xX, float xY, float xZ, float xW);
-void DEMO_fn_vPrepareForReadNow(void);
 void DEMO_fn_vStopEventFlow(void);
-void DEMO_fn_vMoveModuleDelayedHandling(void);
-void DEMO_fn_vReadOneCompleteStateUpdate(void);
 void GAM_fn_vAskToChangeLevel(char* szNewLevelName, int lParameter);
 void fn_vKillAllAlways(void);
 void fn_vReinitTheMap(void);
@@ -380,9 +376,6 @@ void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject_* hSO);
 void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject_* hSO);
 void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject_* hSO);
 
-void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag);
-void DEMO_fn_vReadAlwaysActivationDesactivation(HIE_tdstSuperObject_* hSO);
-void DEMO_fn_vReadAndChangeActivationDesactivation(HIE_tdstSuperObject_* hSO);
 void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject_* hSO);
 void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter);
 
@@ -447,20 +440,14 @@ void fn_vKillEngineObjectOrAlwaysByPointer(tdstEngineObject_* p_stObject);
 
 void PLA_fn_vDesInitAllChildOfCharacter(HIE_tdstSuperObject_* p_stSuperObject, tdstEngineObject_* p_stObject);
 
-void DEMO_fn_vLoadFromFile(char* szDemoName);
 
-char* DEMO_fn_pcBuildDemoPath(char* szFilename);
 unsigned char DEMO_bInitEventFlow(char* szFileName);
 char* DEMO_pcGetNextFlowSegment(void);
-void* memcpy(void* dst, const void* src, size_t n);
-int printf(const char* fmt, ...);
 
 int fn_lGetSubMapNumber(void);
 char* fn_p_szGetLevelName(void);
-char* FMN_SCE_ConvertPath2DVD(char* buffer);
 char* FMN_SCE_AddBaseDirectory(char* buffer);
 char* strstr(const char* s1, const char* s2);
-unsigned int strlen(const char* s);
 
 void AGO_vInit(void);
 void CreateType28AGO(MTH3D_tdstVector_* p_stPos, MTH3D_tdstVector_* p_stDir, int lParam, float fParam);

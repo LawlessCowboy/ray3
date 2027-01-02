@@ -79,7 +79,6 @@ void GLI_xCreateLight(GLI_tdstLight_** h_stLight, int lTypeOfLight);
 void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
 void GLI_vClearListOfLightInViewport(void);
 void GLI_vPopLightsInViewport(int lUnused, unsigned int lNbLightsToPop);
-void GLI_vAddLightToViewport(int lUnused, GLI_tdstLight_* p_stLight);
 
 float tanf(float x);
 

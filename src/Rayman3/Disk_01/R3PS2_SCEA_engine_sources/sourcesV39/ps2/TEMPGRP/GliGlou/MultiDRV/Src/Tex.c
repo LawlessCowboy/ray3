@@ -96,7 +96,6 @@ void GLI_TEX_vKillMemoryChannel(unsigned char ucCurrentChannel);
 
 void GLI_DRV_vUnLoadTextures(void);
 void GLI_vUnCompressExistantTexture(void);
-void GLI_vRealyComputeLod(GLI_tdstTexture_* p_stTexture);
 int GLI_lGetBigestSizeOfTexture(void);
 /* Called with three arguments here; the driver definition's debug record
  * drops its unreferenced parameters. */
@@ -104,7 +103,6 @@ void GLI_DRV_vDownLoadTextures(int bRestore, int lTextureMode, int bReloading);
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
 
-int GLI_lGetLog2n(int ln);
 
 void GLI_vUnloadTexturePartial(unsigned char ucChannel);
 void GLI_fn_vUnallocTextureInChannel(unsigned char _ucChannel);

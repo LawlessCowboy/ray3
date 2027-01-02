@@ -95,15 +95,10 @@ extern "C" void GLI_vAddInternalLightToViewportGhost(GLD_tdstViewportAttributes_
 
 extern "C" void sceVu0ScaleVector(float* v0, float* v1, float s);
 extern "C" void sceVu0TransposeMatrix(float (*m0)[4], float (*m1)[4]);
-int GLI_vSetSphericalLight(GLI_tdstLight_* pLight, unsigned int LightID, float (*LightPos)[4][4], float (*LightColor)[4][4], float (*AmbientLight)[4]);
-int GLI_vSetParaSphericalLight(GLI_tdstLight_* pLight, unsigned int LightID, float (*LightPos)[4][4], float (*LightColor)[4][4], float (*AmbientLight)[4]);
-extern "C" void sceVu0TransposeMatrix(float (*m0)[4], float (*m1)[4]);
 
 extern "C" void MAT_fn_vInvert(MAT_tdstTransformation_* _p_stDest, MAT_tdstTransformation_* _p_stSrc);
 extern "C" void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_* _p_stTransform, MTH3D_tdstVector_* _p_stSrc);
-extern "C" void sceVu0TransposeMatrix(float (*m0)[4], float (*m1)[4]);
 
-extern "C" void sceVu0ScaleVector(float* v0, float* v1, float s);
 
 extern "C" void PS2glLightfv(unsigned int light, unsigned int pname, float* params);
 extern "C" void PS2glLighti(unsigned int light, unsigned int pname, int param);

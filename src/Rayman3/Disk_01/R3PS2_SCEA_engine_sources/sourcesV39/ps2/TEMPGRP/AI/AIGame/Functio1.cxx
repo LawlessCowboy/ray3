@@ -2032,7 +2032,6 @@ tdstNodeInterpret_* fn_p_stComputeRebondVector(HIE_tdstSuperObject_* p_SuperObjP
 
 /* fn_p_stVectorAndAngle helpers */
 extern "C" tdstNodeInterpret_* fn_p_stSkipThisArgument(tdstNodeInterpret_*);
-extern "C" float acosf(float);
 #define VA_M_bIsNullWithEpsilon(A, EPS) (MTH_xAbs(A) < (EPS))
 #define VectorNul(v) (VA_M_bIsNullWithEpsilon((&v)->xX, 1.0e-5f) && VA_M_bIsNullWithEpsilon((&v)->xY, 1.0e-5f) && VA_M_bIsNullWithEpsilon((&v)->xZ, 1.0e-5f))
 #define VA_M_vNormalizeVector(VectDest, VectA) { register float xNorm = MTH_xSqrt(MTH_xSqr3((VectA)->xX, (VectA)->xY, (VectA)->xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; (VectDest)->xX = xNorm * (VectA)->xX; (VectDest)->xY = xNorm * (VectA)->xY; (VectDest)->xZ = xNorm * (VectA)->xZ; } }
@@ -2446,7 +2445,6 @@ tdstNodeInterpret_* fn_p_GetCustomValuesFunc(HIE_tdstSuperObject_* p_SuperObjPer
 }
 
 inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s) { *_d = *_s; }
-extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 inline void* operator new(unsigned int, void* p) { return p; }
 inline MTH3D_tdstVector_ fn_stGetVectorParam(tdstGetSetParam_* p) { return p->uParam.stVectorValue; }

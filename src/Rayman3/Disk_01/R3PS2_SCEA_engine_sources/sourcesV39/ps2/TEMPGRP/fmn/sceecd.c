@@ -59,9 +59,6 @@ int SCEECdSearchFile(anon_0* fp, char* name);
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
-void CD_SetCallBack(void* FunctionPointer);
-int SCEECdSearchFile(anon_0* fp, char* name);
-int ReadDirInCache(stFile_* pLevel);
 
 /* Old-style definition: callers pass unsigned char buffers. */
 int SearchSectorCache(sectornumber, pBuffer)

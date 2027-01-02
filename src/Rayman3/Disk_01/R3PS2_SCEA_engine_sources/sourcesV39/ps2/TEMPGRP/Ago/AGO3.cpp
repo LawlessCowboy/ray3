@@ -879,7 +879,6 @@ int AGO3_LinkChainComputing::m_hHandle;
  * definition record only lists the referenced ones, but the target ABI shows
  * seven integer/pointer arguments (a0-a3, t0-t2) and two float arguments
  * (f12, f13). */
-extern "C" void AGO3_vAddPart(unsigned int PartNumber, MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParam1, float fParam2, MTH3D_tdstVector_* V1, MTH3D_tdstVector_* V2, MTH3D_tdstVector_* V3);
 
 extern unsigned int AGO_G_CurrentVU1Frame;
 
@@ -896,7 +895,6 @@ MTH3D_tdstVector_ AGO3_Chain::m_stLastPosition;
 int AGO3_WaveEnvelopedFist::m_hHandle;
 
 /* This caller preserves the viewport/time arguments omitted from the callee's debug definition. */
-extern "C" int GLI_vDrawWorldSpriteOpt(MTH3D_tdstVector_* Pos, GLI_tdstMaterial_* Material, float SizeX, float SizeY, GLD_tdstViewportAttributes_* viewport, int AnimTime);
 
 int AGO3_Transition::m_hHandle;
 

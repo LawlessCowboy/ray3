@@ -140,9 +140,7 @@ extern "C" void SND_VID_fn_vResumeVideoSound(void);
 extern "C" int SND_VID_fn_iAddIOPData(void* SoundData, unsigned int uiSize);
 unsigned int fn_iTransferIOPData(void* pvData, unsigned int uiSize);
 
-extern "C" void* fn_pvMallocInBinaryPreservingTheCurrentMode(unsigned int uiSize);
 extern "C" unsigned int usnd_uiCreateCritSect(void);
-unsigned int fn_iTransferIOPData(void* pvData, unsigned int uiSize);
 
 extern "C" void FlushCache(int operation);
 extern "C" unsigned int sceSifSetDma(sceSifDmaData* sdd, int len);

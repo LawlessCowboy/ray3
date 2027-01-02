@@ -174,7 +174,6 @@ void fn_vCollSetFree(tdstEngineObject_* p_stObject);
 tdstCollSet_* fn_h_CollSetRealAlloc(void);
 void fn_vCollSetAlloc(tdstEngineObject_* p_stObject);
 
-unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, tdstCollSet_* _hCollSet);
 int fn_bHadToCorrectActivationList(tdstCsaList_* _p_stCsaList, int _lNumberOfState);
 
 unsigned int fn_ulCollSetSizeOf(void)
@@ -223,7 +222,6 @@ int SAI_fn_bRemoveValueFromTable(void* _p_vValue, int _eFlags);
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
-tdstCollSet_* fn_h_CollSetRealAlloc(void);
 int SAI_fn_bInsertCharInTable(void* _p_vValue, int _eFlags);
 
 inline void fn_vCollSetInsertInSAI(tdstCollSet_* hCollSet)

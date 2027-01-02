@@ -1968,7 +1968,6 @@ void GLI_v_DrawMirrorSuperObject(GLD_tdstViewportAttributes_* p_stVpt, HIE_tdstS
 void GLI_DRV_SendAllTransparentEITs(void);
 void GLI_vDisplayAllShadows(void);
 void GLI_SendShadowElementToViewport(int param0, GEO_tdstGeometricObject_* p_stObj);
-void GLI_vAddShadowObject(float* p1, float* p2, float* p3, float* p4, GLI_tdstMaterial_* ShadowMat);
 void GLI_vInitSimpleShadowArrays(void);
 void GLI_DRV_xSendElementTIToClip_TRIANGLES(void);
 void GLI_CalculateBoundingBoxForElement(GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_stMax);
@@ -2005,7 +2004,6 @@ extern void PS2glOrtho(float left, float right, float bottom, float top, float z
 extern void PS2glScissor(int x, int y, int width, int height);
 extern void impPS2glScissor(int x, int y, int width, int height);
 
-void GLI_DRV_vSetCommonGLRenderStates(void);
 extern void GLI_vClearSendMatStates(void);
 
 extern void sceVu0MulMatrix(float dest[4][4], float left[4][4], float right[4][4]);
@@ -2735,12 +2733,7 @@ void GLI_SendShadowElementToViewport(int param0, GEO_tdstGeometricObject_* p_stO
 }
 
 extern void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* pMat);
-extern void PS2glSetGsRegister(int reg, unsigned long data, unsigned long mask);
-extern void PS2glNormalPointer(unsigned int type, int stride, void* ptr);
-extern void PS2glTexCoordPointer(unsigned int size, unsigned int type, int stride, void* ptr);
 extern void impPS2glColorPointer(unsigned int size, unsigned int type, int stride, void* ptr);
-extern void PS2glVertexPointer(unsigned int size, unsigned int type, int stride, void* ptr);
-extern void PS2glDrawArrays(unsigned int mode, int first, unsigned int count);
 extern void WAT_vTest(float (*pPos)[4]);
 void GLI_vDisplayAllShadows(void)
 {

@@ -1913,7 +1913,6 @@ void PLA_fn_vRefreshFrameNumber(HIE_tdstSuperObject_* p_stSuperObject)
     }
 }
 
-tdstA3dGENERAL_* fn_p_GetA3dGENERAL(unsigned short uwNum, unsigned int ulFrame);
 void fn_vPlayLastEventsBeforeRestart(HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vPlayLastSubEventsBeforeRestart(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hNewSubAnimInUse);
 void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* hNewSubAnimInUse);
@@ -3465,7 +3464,6 @@ void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars);
 unsigned char MOR_fn_bIsCharacterMorphed(HIE_tdstSuperObject_* _hActorSuperObject);
 short MOR_fn_xGetMorphTaskIndex(HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex);
 void MOR_fn_vDoMorph(short _xIndex);
-PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(short _xIndex);
 void GLI_vApplyChangesToObjectVertices(GEO_tdstGeometricObject_* p_stObject, unsigned char bWithShadow);
 void GLI_vSetObjectDeformed(GEO_tdstGeometricObject_* pObj);
 void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned int ulChannelNumber, tdstPLA_Deformation_* p_stDeformation, GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo);

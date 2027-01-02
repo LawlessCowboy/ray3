@@ -77,7 +77,6 @@ short INOPS2_fn_wInit(void);
 short fn_wJoyGetJoystickState(short _wJoystickNum, stJoystickState* _p_stJoyState, stJoystickCaps* _p_stJoyCaps);
 
 void* memcpy(void* dst, const void* src, size_t n);
-short fn_wJoyGetJoystickState(short _wJoystickNum, stJoystickState* _p_stJoyState, stJoystickCaps* _p_stJoyCaps);
 
 int fn_bIsEngineInPause(void);
 int scePadRead(int port, int slot, unsigned char* rdata);
@@ -290,11 +289,9 @@ short INOPS2_fn_wJoyGetJoystickCaps(int _unused, stJoystickCaps* _p_stJoyCaps)
     return 1;
 }
 
-int scePadGetState(int port, int slot);
 int scePadSetMainMode(int port, int slot, int offs, int lock);
 int scePadSetActAlign(int port, int slot, const unsigned char* data);
 int scePadGetReqState(int port, int slot);
-int scePadRead(int port, int slot, unsigned char* rdata);
 int INOPS2_fn_iWaitCmd(int _iPort, int _iSlot, int time_to_wait);
 unsigned int fn_ulTimerWaitTicksPerSecond(void);
 void fn_vTimerWait(unsigned int ulTicksToWait);

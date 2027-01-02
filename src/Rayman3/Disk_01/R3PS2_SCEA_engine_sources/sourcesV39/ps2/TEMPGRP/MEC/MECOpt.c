@@ -252,12 +252,7 @@ void MEC_fn_vAddTiltSpeed(DNM_stDynamics* p_stDynamic);
 void MEC_fn_vInertia(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix);
 void MEC_fn_vGravitySpeed(DNM_stDynamics* p_stDynamic, float xDT);
 
-extern void MAT_fn_vInvert(MAT_tdstTransformation_*, MAT_tdstTransformation_*);
-extern void MAT_fn_vRotateVector(MTH3D_tdstVector_*, MAT_tdstTransformation_*, MTH3D_tdstVector_*);
 extern void MEC_fn_vAdjustScaleVector(DNM_stDynamics*, MTH3D_tdstVector_*);
-
-extern void MAT_fn_vInvert(MAT_tdstTransformation_*, MAT_tdstTransformation_*);
-extern void MAT_fn_vRotateVector(MTH3D_tdstVector_*, MAT_tdstTransformation_*, MTH3D_tdstVector_*);
 
 
 /* R5900 min.s/max.s; MWCC compiles the C comparison as compare-and-branch.
@@ -288,12 +283,9 @@ extern void MAT_fn_vSetRotationMatrix(MAT_tdstTransformation_*, MTH3D_tdstMatrix
 
 extern void MEC_fn_vComputeStream(MTH3D_tdstVector_* p_stStream, DNM_stDynamics* p_stDynamic, float xDT, unsigned char bSlide);
 
-extern void MAT_fn_vInvert(MAT_tdstTransformation_*, MAT_tdstTransformation_*);
-extern void MAT_fn_vRotateVector(MTH3D_tdstVector_*, MAT_tdstTransformation_*, MTH3D_tdstVector_*);
 
 extern void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation_*, MTH3D_tdstVector_*);
 extern void MAT_fn_vGetRotationVectorBaseI(MAT_tdstTransformation_*, MTH3D_tdstVector_*);
-extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation_*, MTH3D_tdstVector_*);
 extern void MAT_fn_vRotateAroundAxis(MAT_tdstTransformation_*, MTH3D_tdstVector_*, float);
 
 /* R5900 accumulator helpers (MWCC cannot contract these from plain C). */

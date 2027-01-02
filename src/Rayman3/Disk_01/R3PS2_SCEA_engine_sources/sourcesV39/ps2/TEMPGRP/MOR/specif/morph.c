@@ -766,9 +766,6 @@ inline unsigned char MOR_fn_bReplaceMorphedObjectInHierarchy(HIE_tdstSuperObject
     return 0;
 }
 
-void MOR_fn_vMorphTo2(MOR_stMorphStruct_* mp);
-void MOR_fn_vMorphTo(MOR_stMorphStruct_* mp);
-int MOR_fn_bRemoveMorphedObjectFromHierarchy(HIE_tdstSuperObject_* hSuperObject, PO_tdstPhysicalObject_* p_stPhysicalObjectToRemove, PO_tdstPhysicalObject_* p_stPhysicalObjectToPut);
 
 inline unsigned int MOR_fn_bIsMorphOver(MOR_stMorphStruct_* mp, float* axRate)
 {

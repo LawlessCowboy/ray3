@@ -120,8 +120,6 @@ void GAM_fn_vSetVolumeMusic(int iVolume);
 void GAM_fn_vSetVolumeAmbiance(int iVolume);
 void GAM_fn_vSetVolumeMenu(int iVolume);
 
-unsigned char fn_ucGetProcedureUltraOperator(tdeProcedureId_ eProcedureId);
-void fn_vGetUltraOperatorPerso(unsigned char bYouHaveRightToUseThisFunction, HIE_tdstSuperObject_* hCurrentSuperObjPerso, HIE_tdstSuperObject_** hNewSuperObjPerso);
 void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
 
 int SND_fn_bRemoveSemaphoreSound(int s32_SemaphoreId);

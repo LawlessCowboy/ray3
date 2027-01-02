@@ -76,8 +76,6 @@ MTH3D_tdstVector_* SECT_fn_p_stGetMinPointInBorder(SECT_tdstSector_* _hSector);
 float fn_xGetSectorZFar(HIE_tdstSuperObject_* _hSprObjSector);
 void SECT_fn_vInitActivationSector(HIE_tdstSuperObject_* hSectorRoot);
 HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(HIE_tdstSuperObject_* _hSectorObject);
-int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject_* _hSectorObject);
-int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject_* _hSectorObject);
 int SECT_fn_cSetWantedActivity(HIE_tdstSuperObject_* _hSectorObject, char _cWantedActivity);
 char fn_cGetSectorCameraType(HIE_tdstSuperObject_* _hSprObjSector);
 unsigned char SECT_fn_bIsThisSectorVirtual(HIE_tdstSuperObject_* _hSprObjSector);
@@ -87,7 +85,6 @@ void SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject_* hSector, SECT_tdstListOf
 void SECT_fn_vAddTailCharListNode(HIE_tdstSuperObject_* hSector, SECT_tdstListOfSOCharacters_* hNode);
 void SECT_fn_vIsolateCharListNode(SECT_tdstListOfSOCharacters_* hNode);
 void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, MTH3D_tdstVector_* _p_stAfterAbsolutePosition, HIE_tdstSuperObject_** _p_hSectorSOWhereIWas);
-HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject_* SECT_hFatherSector, MTH3D_tdstVector_* p_stAbsolutePosition);
 int SECT_fn_bIsInBorderBox(MTH3D_tdstVector_* _p_stPosition, SECT_tdstSector_* _hSector);
 void SECT_fn_vSetHandleOfLightsInDNMLightsList(SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdstLight_* hDNMLights);
 SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void);

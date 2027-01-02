@@ -253,7 +253,6 @@ void InitGlDevice(void);
 int CreateThread(ThreadParam* param);
 int StartThread(int th, void* arg);
 int strFileOpen(anon_8* file, char* filename);
-void fn_vAllocBuffers64(void);
 
 void* fn_pvMallocInBinaryPreservingTheCurrentMode(unsigned int size);
 

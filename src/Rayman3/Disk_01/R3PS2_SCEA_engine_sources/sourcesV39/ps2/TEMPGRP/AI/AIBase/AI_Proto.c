@@ -76,7 +76,6 @@ unsigned char fn_bDoIntelligencePerso(HIE_tdstSuperObject_* p_SuperObjPerso);
 void AI_fn_vFirstInit(void);
 AI_tdstMind_* fn_pstAllocMind(void);
 
-tdstActionTable_* fn_p_stSimulateAllocActionTable(char** p_ptr, unsigned char ucActionTableNbEntry);
 
 void fn_vTestUnusedComport(void)
 {
@@ -129,8 +128,6 @@ inline tdstDsgMem_* fn_p_stSimulateAllocDsgMem(char** p_ptr, tdstDsgVar_** p_p_s
 
 void fn_vSetUltraOperatorPerso(HIE_tdstSuperObject_* hCurrentSuperObjPerso, HIE_tdstSuperObject_* hNewCurrentSuperObjPerso);
 void fn_vReinitComport(tdstIntelligence_* p_stIntelligence);
-void ReinitDesignerVariables(AI_tdstMind_* p_stMind);
-void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind_* p_stMind, tdeObjectTreeInit_ eObjIniType);
 
 /* Inlined into fn_vReinitAIWithFlags and fn_vReinitAI: each call site
  * attributes the whole block to one line (1421 and 1390). */

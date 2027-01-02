@@ -230,30 +230,16 @@ void fn_vReInitAllDynamicAlwaysActiveState(void);
 void IPO_fn_vLevelReInitRLI(void);
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
 
-void fn_vDestructAllFatherSonLinks(void);
-void fn_vKillAllAlways(void);
-void AGO_vInit(void);
 
 void GLI_HysteresisLevelStart(char* szLevelName);
-void InitListOfCheapCharacterList(void);
-void fn_vStartEngineClock(void);
-void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSO);
-void CAM_fn_vActualizeAViewport(int lViewport);
-void SECT_fn_vInitActivationSector(HIE_tdstSuperObject_* hSectorRoot);
 tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(void);
 HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(tdstNodeMainCharacter_* hMainCharNode);
-int SAI_fn_bInitAllWhen(int eUserFlags);
 void fn_vInitAllObjectsWhenPlayerDead(void);
-void IPT_fn_vActivateAllEntryElements(void);
 void fn_vInitAllObjectsWhenMapJustLoaded(void);
 void* SAI_fn_p_vGetTableValuePointerOf(void* p_vValue, unsigned short eFlags);
-void GLI_vInitWaterplaneModule(void);
 void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdstSuperObject_* h_SupObject);
 _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index);
-int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 void GAM_MultiVP_fn_vInitMultiPlayerMode(void);
-void IPO_fn_vLevelReInitRLI(void);
-void CAM_fn_vAssignCameraToAViewport(int lViewportNumber, HIE_tdstSuperObject_* hCamera);
 
 void GAM_fn_vSetEngineInLevelMode(void);
 void fn_vReinitEngineClock(void);
@@ -264,12 +250,9 @@ void fn_vSetLevelName(char* szLevelName);
 void fn_vFreeNextLevelName(void);
 char* fn_p_szGetFirstLevelName(void);
 void fn_vInitAllObjectsWhenNewGameStart(void);
-int SAI_fn_bInitAllWhen(int eUserFlags);
 void fn_vChangeEngineMode(unsigned char eNewMode);
 void fn_vInitLevelLoop(void);
 void fn_vTestUnusedComport(void);
-void TFMT_vInitTextAfficheStructure(void);
-void GAM_MultiVP_fn_vInitMultiPlayerMode(void);
 
 void fn_vLastDesinitEngine(void)
 {

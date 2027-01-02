@@ -751,16 +751,12 @@ void CHEAP_SendModulesToViewport(HIE_tdstSuperObject_* _hSprObj, MTH4D_tdstMatri
 void HIE_fn_vFastPS2ForcedRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj);
 
 /* Not original source, needs cleaning up: the extractor spells this C++ function by its mangled name. */
-extern "C" void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, float (*pParticleList)[4], unsigned int NbSprites, float* pSizes, float SizeRange);
 extern "C" void GLI_vInitGLProjectionMatrix(void);
 extern "C" void GLI_AddNormalInterpolation(void* pMatrix);
 extern "C" unsigned char GLI_DRV_IsMaterialTransparent(GLI_tdstMaterial_* pMat);
 extern "C" void GLI_vClearSendMatStates(void);
 extern "C" void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* pMat);
 extern "C" void PS2glInternalDrawSpriteArray(unsigned int NbSprites);
-extern "C" void PS2glMatrixMode(unsigned int mode);
-extern "C" void PS2glLoadMatrixf(const float* m);
-extern "C" void PS2glVertexPointer(int size, unsigned int type, int stride, void* pointer);
 
 /* Multiplies each column of a 4x4 matrix by a vector on VU0 (macro mode);
    the VU0 instructions have no C form (same helper as u_drawAGO2.c). */
@@ -949,7 +945,6 @@ extern "C" void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_td
 extern "C" void CHEAP_DrawActorInstance__FP24GEO_tdstGeometricObject_PP17MTH4D_tdstMatrix_Pc(GEO_tdstGeometricObject_* p_stObj, MTH4D_tdstMatrix_** ppCurrentMatrix, char* p_cActivity);
 
 /* Not original source, needs cleaning up: the extractor spells this C++ function by its mangled name. */
-extern "C" void CHEAP_DrawActorInstance__FP24GEO_tdstGeometricObject_PP17MTH4D_tdstMatrix_Pc(GEO_tdstGeometricObject_* p_stObj, MTH4D_tdstMatrix_** ppCurrentMatrix, char* p_cActivity);
 extern "C" void PS2glEnable(unsigned int cap);
 extern "C" void PS2glDrawArrays(unsigned int mode, int first, int count);
 
@@ -1125,8 +1120,6 @@ void CHEAP_DrawLastSDC__Fv(void)
 }
 
 /* Not original source, needs cleaning up: the extractor spells these C++ functions by their mangled names. */
-extern "C" void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj);
-void HIE_fn_vFastPS2ForcedRefreshHierarchy(HIE_tdstSuperObject_* _hSprObj);
 
 void HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(HIE_tdstSuperObject_* _hSprObj)
 {

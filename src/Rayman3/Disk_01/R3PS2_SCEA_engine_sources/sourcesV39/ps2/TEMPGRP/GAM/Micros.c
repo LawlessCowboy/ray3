@@ -695,7 +695,6 @@ void fn_s32ObjectTypeAnimationExtraCoef(int s32_ObjectId, _SND_tduRefEvt u_RefEv
 int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId);
 int fn_bObjectTypeAnimationLink(int s32_ObjectId, int s32_MicroId);
 int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
-int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
 int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId);
 int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, _RollOffParam* pst_RollOff);
 int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
@@ -734,31 +733,10 @@ unsigned char MC_fn_ucIsCharacterInMainCharacterList(HIE_tdstSuperObject_* hChar
 _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index);
 void GAM_fn_vSaveBlockEventSlotMemory(_SND_tdstBlockEvent* pst_BlockEvent, int s32_Index);
 int GAM_fn_bInitSoundTypes(void);
-int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size);
-int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
-int fn_bObjectTypeVoiceInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
-int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
-int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, _RollOffParam* pst_RollOff);
-int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId);
 int fn_bObjectTypeAnimationLink(int objet, int micro);
-int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId);
-void fn_s32ObjectTypeAnimationExtraCoef(int s32_ObjectId, _SND_tduRefEvt u_RefEvt, int* pr_Pitch, int* pr_Pan, int* pr_Vol);
-int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationVY(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationVX(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationZ(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationY(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationX(int s32_ObjectId);
-int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
-int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
-HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId);
 int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, _RollOffParam* pst_RollOff);
-int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId);
 int fn_bObjectPositionNull(int s32_Unused0, int s32_Unused1, _stVector* pst_Vector);
-int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId);
-int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId);
 void fn_vRetObjectExtraCoefNull(int s32_Unused, _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol);
-unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId);
 
 unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId)
 {

@@ -130,11 +130,8 @@ extern "C" tdstNodeInterpret_* fn_p_stSetCheapCharacterDistance(HIE_tdstSuperObj
 extern "C" tdstNodeInterpret_* fn_p_stGetCheapCharacter(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
 extern "C" tdstNodeInterpret_* fn_p_stTestCheapCharacterList(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
 extern "C" tdstNodeInterpret_* fn_p_stCreateCheapCharacterList(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
-extern "C" unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, HIE_tdstSuperObject_* hCharacter);
 extern "C" void ActivateCheapCharacter(unsigned int ulInd, unsigned int ulIndChar, unsigned char bActivate);
 extern "C" void AddCheapCharacterListAura(unsigned int ulInd, GLI_tdstMaterial_* hVisualMaterial, MTH3D_tdstVector_* pSizeParam, float fTransparencyParam, float fTransparencyBlinkParam);
-extern "C" int lCreateCheapCharacterList(unsigned int ulMax, HIE_tdstSuperObject_* pRefObj);
-extern "C" void InitCheapCharacterList(unsigned int ulInd, unsigned int ulMax, HIE_tdstSuperObject_* pRefObj);
 extern "C" void InitListOfCheapCharacterList(void);
 
 extern "C" void AddCheapCharacterListAura(unsigned int, GLI_tdstMaterial_*, MTH3D_tdstVector_*, float, float);

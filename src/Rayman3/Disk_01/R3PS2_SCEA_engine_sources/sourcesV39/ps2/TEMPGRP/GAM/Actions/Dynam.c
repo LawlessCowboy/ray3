@@ -108,9 +108,6 @@ void fn_v_DynamicFree(tdstDynam_* h_Dynam);
 void fn_v_DynamicAlloc(tdstDynam_* h_Dynam, eDynamicSize_ eSize, unsigned char bCollision, unsigned char bAlways);
 void fn_vDynamAlloc(tdstEngineObject_* p_stObject);
 
-void fn_v_DynamicFree(tdstDynam_* h_Dynam);
-
-void fn_v_DynamicAlloc(tdstDynam_* h_Dynam, eDynamicSize_ eSize, unsigned char bCollision, unsigned char bAlways);
 
 unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stEngineObject);
 

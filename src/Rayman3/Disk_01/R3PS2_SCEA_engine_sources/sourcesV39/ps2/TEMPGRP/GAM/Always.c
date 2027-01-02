@@ -220,20 +220,6 @@ void fn_vKillAllAlwaysModel(void);
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
-HIE_tdstSuperObject_* fn_hGetCharacterInAlwaysActiveCharacterNode(tdstAlwaysActiveCharacter_* hCharNode);
-void fn_vKillAllAlwaysModel(void);
-void fn_vInitAlwaysModel(tdeObjectTreeInit_ eObjIniType);
-unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stEngineObject);
-unsigned char fn_ucIsAnAlwaysModel(tdstEngineObject_* p_stEngineObject);
-HIE_tdstSuperObject_* fn_p_stDemoAllocateAlways(int otObjectModelType, HIE_tdstSuperObject_* p_stFatherSuperObject, HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, MAT_tdstTransformation_* p_stMatrix, short wAlwaysNumber);
-HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, HIE_tdstSuperObject_* p_stFatherSuperObject, HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, MAT_tdstTransformation_* p_stMatrix);
-void fn_vKillAlwaysByPersonalType(int otPersonalType);
-void fn_vKillAllAlwaysSDLs(void);
-void fn_vKillAllAlways(void);
-unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject_* _hGenerator);
-void fn_vKillAllAlwaysInNonActiveSectors(void);
-unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdstSuperObject_* _hAlways, HIE_tdstSuperObject_* _hGenerator);
-void fn_vClearUnusedAlwaysInDemoMode(void);
 
 void fn_vLastDesinitAlwaysStructure(void)
 {

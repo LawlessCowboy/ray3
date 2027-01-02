@@ -62,7 +62,6 @@ static AGO2_MEM_FreeZone_ g_AGO2_MEM_FreeZones[1000];
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void AGO_GetMainCharacterPosition(MTH3D_tdstVector_* pPos);
 void AGO2_MEM_FreeFromHandle(unsigned int Handle);
-void AGO2_MEM_Shrink(void);
 void AGO2_MEM_Init(void);
 char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle);
 

@@ -1088,9 +1088,6 @@ inline void GLI_vPrefetch(void* pPrefetch)
     asm { pref 0x0, 0x0(pPrefetch) }
 }
 
-void GLI_v_CalculateVectorsFor3DSpriteGenVU0(MAT_tdstTransformation_* pInvertedCam, J_ParticleSprite_* p, float sx, float sy);
-
-void GLI_v_CalculateVectorsFor3DSpriteGen(MAT_tdstTransformation_* param0, J_ParticleSprite_* p, float sx, float sy);
 
 /* sqrt.s and the R5900 accumulator ops have no C form under MWCC; only
  * those instructions are asm. */

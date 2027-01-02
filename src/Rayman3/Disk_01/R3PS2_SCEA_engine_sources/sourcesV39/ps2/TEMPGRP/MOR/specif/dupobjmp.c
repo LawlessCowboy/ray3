@@ -14,7 +14,6 @@ void MOR_fn_vDeleteGeometricObject(GEO_tdstGeometricObject_** p_hObj);
 
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
 
-void MOR_fn_vDeleteGeometricObject(GEO_tdstGeometricObject_** p_hObj);
 
 void GLI_DRV_vFreeVertexBuffersForElementsInObject(GEO_tdstGeometricObject_* pObj, int lFlag);
 

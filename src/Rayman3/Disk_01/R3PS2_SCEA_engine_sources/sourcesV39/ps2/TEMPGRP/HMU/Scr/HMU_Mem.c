@@ -64,7 +64,6 @@ void GLI_vGsStoreFrameBufferInto128x128x16__FPUssiis(unsigned short* _Destinatio
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void HMU_fn_vSndFree(void** p_vPointer);
 void* HMU_fn_pvSndMalloc(unsigned int u32Size);
-void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
 
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc)
 {

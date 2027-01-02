@@ -522,7 +522,6 @@ void MNC_fn_vUnLoadAreaWithDeallocator(_tdeAreaName eArea, void (*fn_vDeallocato
 
 void HMU_fn_vDeleteLevelMemories(void);
 
-void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks);
 unsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask);
 unsigned char fn_ucFindPersonalIdOfPersonalType(int otType);
 unsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);
@@ -544,10 +543,8 @@ void GLI_vLoadCarton(char* levelname);
 void CheckPS2GLMem(void);
 void SetAllocMode(int Mode);
 void CheckAllocMode(int Mode);
-unsigned char fn_bDoTransition(void);
 void LS_Create(void);
 char* PLD_szLocationFromAreaId(_tdeAreaName eAreaId, char* szName);
-int fn_lGetTransitionBloc(void);
 MNC_tfnAllocator_ fn_pfnCurrentTransitionAllocator(void);
 char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId, MNC_tfnAllocator_ _pfnAllocator);
 char* MNC_fn_pcLoadArea(char* _szAreaName, unsigned int _u32AreaId);
@@ -562,8 +559,6 @@ void HMU_fn_vInitNormalTransition1Memory(unsigned int _ulNormalMemSize);
 void HMU_fn_vInitTempTransition1Memory(unsigned int _ulTempMemSize);
 void HMU_fn_vInitNormalTransition2Memory(unsigned int _ulNormalMemSize);
 void HMU_fn_vInitTempTransition2Memory(unsigned int _ulTempMemSize);
-unsigned char HMU_fn_ucGetTransition1NormalMemoryBlock(void);
-unsigned char HMU_fn_ucGetTransition2NormalMemoryBlock(void);
 void fn_vTVS(void);
 HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject_* _hSprObj);
 void fn_v3dDataInitValueSAI(tdst3dData_* h_3dData);
@@ -574,19 +569,11 @@ char* Strcat(char* s1, char* s2);
 char* Strrchr(char* string, int ch);
 int SND_fn_bLoadBank(char* pch_NameWithoutExt);
 void SND_fn_vFinishLoad(char* pIdStr);
-unsigned char fn_bGetFamilyProperty(tdstFamilyList_* h_Family, unsigned char ucPropertyMask);
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType);
 unsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId);
-unsigned char fn_ucFindPersonalIdOfPersonalType(int otType);
-unsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);
 _SND_tdstBlockEvent* SND_fn_pstGetBlockEventFromId(unsigned int u32_EvtId);
 void* memcpy(void* dst, const void* src, size_t n);
 int printf(const char* format, ...);
-int sprintf(char* s, const char* format, ...);
-void CheckForTutorial(char* Name);
-char* PLD_fn_pcLoadArea(_tdeAreaName _eAreaId, char* _szAreaName);
-void PLD_fn_vReadAnimationsBanks(char** _ppcCMBAddress, int iStartBank, int iNumberOfBanks);
-void fn_v_Transition_CorrectTextureChannelTable(void);
 
 /* The target writes COP0 register 24 (mtc0 zero, $24); C cannot express it.
  * Spelled with the R5900 alias mtbpc, MWCC schedules it like an ordinary
@@ -700,9 +687,6 @@ inline void PLD_vClearCop0Register24Plain(void)
     asm volatile { mtc0 zero, $24 }
 }
 
-void fn_v_Transition_CorrectTextureChannel(GLI_tdstTexture_* p_stTexture);
-
-void debug_printf(char* format, ...);
 
 int toupper(char c);
 char* strstr(const char* s1, const char* s2);

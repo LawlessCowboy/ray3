@@ -42,8 +42,6 @@ extern stLensFlareTab_ g_stLensFlare;
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void GLI_vInitLensFlare(void);
 unsigned int J_CreateParticlesOnFace(J_ParticleSprite_* pGeneratedSprites, unsigned int MaxParticles, J_ParticleFace_* pFace, float _fU, float _fV, float NoiseLevel);
-void J_GetInterpolPointOnEdge(J_ParticleFace_* pFace, J_InterpolPoint_* pPoint, unsigned int Edge, float U);
-void J_GetParticleSpriteFromInterpolatedPoints(J_ParticleSprite_* p, J_InterpolPoint_* p1, J_InterpolPoint_* p2, float V);
 
 void J_RemoveRedundantSprites(J_ParticleSprite_* pList, unsigned int NbSprites)
 {

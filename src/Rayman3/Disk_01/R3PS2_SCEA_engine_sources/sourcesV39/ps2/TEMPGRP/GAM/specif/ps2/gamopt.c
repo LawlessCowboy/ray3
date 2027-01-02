@@ -137,8 +137,6 @@ extern void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
 
 unsigned char GAM_fn_bUpdateSavingFile(void);
 
-extern void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
-extern void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
 
 void fn_vValidateAllOption(void)
 {

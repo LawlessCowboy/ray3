@@ -273,7 +273,6 @@ unsigned char AGO2_CreateCylinder(int unused, AGO2_Part_* p, float xParam1, floa
 void AGO2_ProcessForceField(AGO2_Part_* p);
 unsigned char AGO2_CreateForceField(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4D_* Position, AGO_V4D_* Direction, AGO_V4D_* Vector1, AGO_V4D_* Vector2, AGO_V4D_* Vector3, AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 void AGO2_DisplayIce(AGO2_Part_* p);
-void DisplayIcePic(AGO2_Part_* p, float radius, float smallRadius, MTH3D_tdstVector_* Temp1, MTH3D_tdstVector_* Temp2, MTH3D_tdstVector_* Temp3);
 void AGO2_ProcessIce(AGO2_Part_* p);
 unsigned char AGO2_CreateIce(int unused, AGO2_Part_* p, float xParam1);
 void AGO2_DisplayBalloon(AGO2_Part_* p);
@@ -318,7 +317,6 @@ void AGO2_ProcessSimpleParticleWithSpeedAndGravity(AGO2_Part_* p);
 void AGO2_DisplayOrdinarySprite(AGO2_Part_* p);
 void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned int Channel);
 void AGO2_vClearParticlesOfThatType(unsigned int PartType);
-AGO2_Part_* AGO2_bIsTypeAlreadyExists(unsigned int PartType);
 void AGO2_vDisplayAllParts(GLD_tdstViewportAttributes_* _p_stViewport);
 void AGO2_vProcessAllParts(void);
 void AGO2_vDestroyAllParts(void);
@@ -327,7 +325,6 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void);
 
 extern int GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector_* param0, GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, float U1, float V1, float U2, float V2, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime);
 
-extern char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle);
 /* Callers pass the viewport first and the two sizes in f12/f13; the recovered
    GLI_vDisplaySerialLeaves definition drops them (Bees/Flow keep them). */
 extern void GLI_vDisplaySerialLeaves(GLD_tdstViewportAttributes_* pViewport, AGO2_LeavesParticle_* pParticleArray, int NumberOfParticles, void* pMaterial, float sx, float sy);
@@ -357,16 +354,13 @@ static inline float AGO2_xSqrDistance(MTH3D_tdstVector_* p_stA, MTH3D_tdstVector
 /* Retail callers pass the viewport (a2) and animation time (a3) as well as the
    four parameters in VUSprites.cpp's recovered definition. */
 extern int GLI_vDrawWorldSpriteOpt(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime);
-extern void GLI_vSetGlobalAlpha(float Alpha);
 
 float GLI_vGetGlobalAlpha(void);
 void GLI_vEndWorldSprites(void);
 /* Called with the viewport and the wall; the recovered definition takes none. */
 extern void AGO2_vDisplayWall(GLD_tdstViewportAttributes_* p_stViewport, AGO2_WallExplosion_* p);
 
-void AGO2_vDestroyAllParts(void);
 
-void AGO2_MEM_Init(void);
 void GLI_v_StartDrawingRain(GLD_tdstViewportAttributes_* p_stViewport);
 void GLI_v_StopDrawingRain(GLD_tdstViewportAttributes_* p_stViewport);
 

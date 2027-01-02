@@ -87,9 +87,7 @@ inline void MAT_vCopyVec4(MTH4D_tdstVector_* _p_stDest, MTH4D_tdstVector_* _p_st
 }
 
 void MAT_fn_vZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor);
-void MAT_fn_vSetZoom(MAT_tdstTransformation_* _hTransform, float _xZoomFactor);
 void MAT_fn_vQuatToMatrix(MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
-void MAT_fn_vRemoveScale(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSource);
 
 /* R5900 accumulator ops have no C form under the baseline. */
 inline float MTH4D_xSqr3(float xX, float yY, float zZ)

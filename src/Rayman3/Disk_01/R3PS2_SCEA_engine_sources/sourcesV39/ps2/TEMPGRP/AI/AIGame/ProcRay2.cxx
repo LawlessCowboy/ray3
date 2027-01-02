@@ -494,7 +494,6 @@ extern "C" tdstNodeInterpret_* fn_p_stSPORotate(HIE_tdstSuperObject_* p_SuperObj
 extern "C" void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, MTH3D_tdstVector_* pstAxis, MAT_tdstTransformation_* hRotationMatrix);
 extern "C" tdstNodeInterpret_* fn_p_stSetSPOCoordinates(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);
 extern "C" tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stParam, MAT_tdstTransformation_* p_stLocalSPORotation, HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays);
-extern "C" tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stParam, MTH3D_tdstVector_* _p_stTranslation, HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays);
 extern "C" tdstNodeInterpret_* fn_p_stSaveSinusEffectContext(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);
 extern "C" tdstNodeInterpret_* fn_p_stBaseFrequenceForMenu(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);
 extern "C" tdstNodeInterpret_* fn_p_stSetTransparencyZone(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree);
@@ -578,8 +577,6 @@ extern "C" void MAT_fn_vGetRotationVectorBaseI(MAT_tdstTransformation_*, MTH3D_t
 extern "C" void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation_*, MTH3D_tdstVector_*);
 extern "C" void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation_*, MTH3D_tdstVector_*);
 extern "C" void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSrc);
-extern "C" void MAT_fn_vSetIdentity(MAT_tdstTransformation_*);
-extern "C" void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_*);
 
 inline float SPO_xAbs(float _xValue)
 {
@@ -612,8 +609,6 @@ inline float SPO_xCross(float _xA, float _xB, float _xC, float _xD)
 
 extern "C" float cosf(float);
 extern "C" float sinf(float);
-extern "C" void MAT_fn_vSetIdentity(MAT_tdstTransformation_*);
-extern "C" void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSrc);
 
 inline float AI_xAbs(float _xValue)
 {
@@ -641,9 +636,7 @@ extern "C" void fn_v_RotateOneSpoLinkedToOneSPO(HIE_tdstSuperObject_*, MAT_tdstT
 extern "C" void fn_v_RotateOneWayPointLinkedToOneSPO(WP_tdstWayPoint_*, MAT_tdstTransformation_*);
 extern "C" void fn_v_RotateOneCharacterLinkedToOneSPO(HIE_tdstSuperObject_*, MAT_tdstTransformation_*);
 
-extern "C" char* fn_szGetStringFromTextOrStringParam(tdstGetSetParam_*);
 extern "C" int fn_lGetSubMapNumber(void);
-extern "C" char* fn_p_szGetLevelName(void);
 extern "C" char* Strchr(const char*, int);
 extern "C" char* strcpy(char*, const char*);
 extern "C" int strcasecmp(const char*, const char*);
@@ -651,9 +644,6 @@ extern "C" long atol(const char*);
 extern "C" int sprintf(char*, const char*, ...);
 extern "C" void DEMO_fn_vAllocateMemory(void);
 extern "C" void DEMO_fn_vLoadFromFile(char*);
-extern "C" void DEMO_fn_vSetTestInputDuringDemo(int);
-extern "C" void DEMO_fn_vSetMapToLoadWhenDemoFinished(char*);
-extern "C" void DEMO_fn_vPrepareForRead(int);
 
 /* The tree is passed in a1; debug recovery omitted the unused a0 character. */
 
@@ -715,7 +705,6 @@ struct WP_tdstWayPoint_ {
 };
 extern "C" unsigned char WP_fnb_WayPoint_IsDynamic(WP_tdstWayPoint_* _hWayPoint);
 extern "C" void WP_fnv_WayPoint_SetVertex(WP_tdstWayPoint_* _hWayPoint, MTH3D_tdstVector_* _p_stVertex);
-extern "C" void MAT_fn_vInvert(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSrc);
 
 /* MatSp.h inline (as in WPWayPt.c): the VU0 macro-mode instructions have no C form. */
 inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
@@ -759,13 +748,8 @@ extern "C" void HIE_fn_SO_SwitchSuperImposedTab(int);
 extern "C" void HIE_fn_SO_SetSuperImposedClipping(HIE_tdstSuperObject_*, int, int, int, int);
 extern "C" void HIE_fn_SO_UnsetSuperImposedClipping(HIE_tdstSuperObject_*);
 extern "C" void MEC_vInitTranslation(DNM_stDynamics*, HIE_tdstSuperObject_*, MTH3D_tdstVector_*);
-extern "C" void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_*);
 extern "C" DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_*);
 
-extern "C" char* fn_szGetStringFromTextOrStringParam(tdstGetSetParam_*);
-extern "C" char* strcpy(char*, const char*);
-extern "C" int strcasecmp(const char*, const char*);
-extern "C" int sprintf(char*, const char*, ...);
 extern "C" char* Strcat(char*, const char*);
 
 tdstNodeInterpret_* fn_p_stTextSuperImposed(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)

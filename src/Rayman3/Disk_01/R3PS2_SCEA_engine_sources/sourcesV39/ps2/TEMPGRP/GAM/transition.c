@@ -965,7 +965,6 @@ extern unsigned char HMU_fn_ucGetActualNormalMemoryBlockUsed(void);
 extern unsigned char HMU_fn_ucGetActualTempMemoryBlockUsed(void);
 extern void PS2_fn_vLeaveGLCriticalSection(void);
 extern void PS2_fn_vTriggerTransitionOn(void);
-extern void PS2_fn_vFlipThreadsPriority(void);
 
 extern void fn_vMicroInit(tdstEngineObject_*, tdeObjectTreeInit_);
 

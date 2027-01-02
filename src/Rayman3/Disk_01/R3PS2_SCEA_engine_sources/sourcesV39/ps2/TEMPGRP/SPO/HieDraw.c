@@ -181,7 +181,6 @@ char GLI_fn_SinusEffect_cIsSecondViewportAffected(void);
 unsigned char HIE_fn_bInitCameraMatrixStack(GLD_tdstViewportAttributes_* p_stViewportAttr);
 void GAM_fn_vClipFixObject(GLD_tdstViewportAttributes_* p_stViewportAttr);
 void GAM_fn_vResetClipFixObject(GLD_tdstViewportAttributes_* p_stViewportAttr);
-void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSuperObject_* _hSprObj, int _DrawMask, int _lCullingResult);
 
 void GLI_vDrawVisualSetDynamicShadow(GEO_tdstVisualSet_* p_stVisualSet);
 

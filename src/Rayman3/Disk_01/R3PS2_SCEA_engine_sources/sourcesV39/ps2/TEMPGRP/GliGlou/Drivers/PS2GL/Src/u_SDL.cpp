@@ -1957,22 +1957,12 @@ extern "C" void PS2glDrawArrays(unsigned int mode, int first, int count);
 
 extern "C" void impPS2glColorPointer(int size, unsigned int type, int stride, void* pointer);
 
-extern "C" void PS2glMatrixMode(unsigned int mode);
-extern "C" void PS2glLoadMatrixf(float* m);
-extern "C" void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* pMat);
-extern "C" void GLI_AddNormalInterpolation(void* pMatrix);
-extern "C" void impPS2glColorPointer(int size, unsigned int type, int stride, void* pointer);
-extern "C" void PS2glTexCoordPointer(int size, unsigned int type, int stride, void* pointer);
-extern "C" void PS2glVertexPointer(int size, unsigned int type, int stride, void* pointer);
-extern "C" void PS2glDrawArrays(unsigned int mode, int first, int count);
 
 extern "C" void GLI_vSendEITToSpriteGeneratorNew(GEO_tdstElementIndexedTriangles_* p_stEIT, ISI_tdstColor_* pRLIs, float* LightMaps, float (*pV1)[4], float (*pU1)[4], float** pVertexTransparency);
 
-extern "C" void GLI_vRemoveCharacterVAFromProcessList(float (*pDest)[4]);
 
 extern "C" void GLI_vUpdateAllSPORefs(void);
 extern "C" void CHEAP_UpdateAllRefs(void);
-extern "C" void GLI_vUpdateAllVAs(void);
 extern "C" int printf(const char* format, ...);
 
 extern "C" void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTriangles_* p_stEIT, MTH3D_tdstVector_* p_stPoints, unsigned int NbPoints, unsigned int NbDestPoints);
@@ -3280,7 +3270,6 @@ void GLI_vProcessBigRain(void)
         ValeurALaCon2 = ValeurALaCon2 - (float)(long)ValeurALaCon2;
 
 
-
         U3 = -8.0f + ValeurALaCon1;
         V1 = 8.0f + ValeurALaCon1;
         U4 = -4.0f + ValeurALaCon2;
@@ -3468,7 +3457,6 @@ extern "C" void GrassFx_vAddEITToDisplay(GEO_tdstElementIndexedTriangles_* p_stE
 extern "C" void WaterFx_vAddEITToDisplay(GEO_tdstElementIndexedTriangles_* p_stEIT);
 extern "C" char* strupr(char* s);
 extern "C" char* strstr(const char* s1, const char* s2);
-extern "C" void* memcpy(void* dst, const void* src, size_t n);
 
 /* At this inline depth MWCC calls the vector operator= instead of expanding it. */
 inline void MTH4D_M_vCopyMatrix(MTH4D_tdstMatrix_* d, MTH4D_tdstMatrix_* s) { *d = *s; }
@@ -3969,7 +3957,6 @@ void GLI_vFreeAllSinusCopies(void)
 
 extern "C" void GLI_vGetVertexPointersFromSDCStructureForSinus(SDC_VertexArrays_* pSDC, unsigned int iElement, float (**pVOrg)[4], float** pVTSinus);
 extern "C" float PS2_dl_cosf(float x);
-extern "C" void* memcpy(void* dst, const void* src, size_t n);
 
 inline _Sinus_Copy_* GLI_pFindSinusCopy(float (*pVDest)[4])
 {

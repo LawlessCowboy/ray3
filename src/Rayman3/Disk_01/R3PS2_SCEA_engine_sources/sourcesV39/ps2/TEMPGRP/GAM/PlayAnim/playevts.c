@@ -798,14 +798,10 @@ void fn_vInitAllSubEvents(HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse_* 
 unsigned char GAM_fn_ucGetFirstCallOfEvent(tdstEvent_* _p_stEvent);
 unsigned char GAM_fn_ucGetTypeOfEvent(tdstEvent_* _p_stEvent);
 unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(HIE_tdstSuperObject_* p_stSuperObject);
-void fn_vPlayEvent(tdstEvent_* p_stEvent, int iMode, HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vPlayLastEventsBeforeRestart(HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vPlayEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vDesInitAllEvents(HIE_tdstSuperObject_* p_stSuperObject, tdstState_* hNextState, int bStopEvents);
 
-void fn_vPlayEvent(tdstEvent_* p_stEvent, int iMode, HIE_tdstSuperObject_* p_stSuperObject);
-tdstEvent_* fn_p_GetEventsAddress(tdstAnim3d_* _p_stAnim3d, int lParam1, tdstObjectsTablesList_* p_stObjectsTable);
-tdstAnim3d_* fn_p_stGetAnimInState(tdstState_* p_stState);
 void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc);
 
 unsigned char fn_bIsInFix(tdstEngineObject_* p_stObject);

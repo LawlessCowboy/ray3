@@ -182,8 +182,6 @@ static inline unsigned short fn_uwGetBrainMainCounter(tdstEngineObject_* p_stObj
     return uwCounter;
 }
 
-int fn_hGetStateMechanicsIdCard(tdstState_* h_State);
-
 
 void InitArrayOfDynamicFunction(DNM_stDynamics* (**p_fnDynamicFunction)(DNM_stDynamics*, HIE_tdstSuperObject_*, DNM_stParsingDatas*, void*, float))
 {

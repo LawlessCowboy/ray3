@@ -1106,8 +1106,6 @@ void GLIPS2_vChangeResolutionPAL(void);
 void GLI_fn_vSwitchToProgressive60Hz(void);
 void GLI_fn_vSwitchTo60Hz(void);
 void GLIPS2_vInitOtherVideoStuff(void);
-void GLIPS2_vChangeResolutionNTSCProgressive(void);
-void GLIPS2_vChangeResolutionNTSC(void);
 void GLIPS2_vCleanReinitForResChange(void);
 void MC_SwapBuffers(void);
 void GLI_HysteresisLevelStart(char* levelname);
@@ -1139,10 +1137,7 @@ void PS2glMatrixMode(unsigned int mode);
 void PS2glLoadIdentity(void);
 void PS2glOrtho(float left, float right, float bottom, float top, float zNear, float zFar);
 void GLI_DRV_vSetCommonGLRenderStates(void);
-void GLI_fn_vEndOfDisplay(void);
-void GLI_vEndOfAI(void);
 
-void GLIPS2_vChangeResolutionNTSC(void);
 
 extern void PS2glDepthRange(double zNear, double zFar);
 extern void PS2glEnable(unsigned int cap);
@@ -1154,13 +1149,11 @@ void GLI_vUpdateAllRefs(int iMode);
 void GLI_vReinitFrame(unsigned int SwapBuffers);
 void GLI_vUpdateAllMatricesOutSDL(void);
 void GLI_vFinalUpdateAllNormalMatrix(void);
-void GLIPS2_vInitOtherVideoStuff(void);
 void PS2GL_SetProgressiveScanMode(int bOnOff);
 void PS2auxInitDisplayMode(unsigned int eMode);
 void PS2auxInitPosition(int x, int y, int w, int h);
 void PS2glViewport(int x, int y, int width, int height);
 void PS2auxInitWindow(const char* title);
-void GLIPS2_vCleanReinitForResChange(void);
 
 void PS2glFinish(void);
 void GLI_vCleanAllSDLs(void);
@@ -1177,8 +1170,6 @@ void WaterFx_vInit(void);
 void TXT_vAfficheSimple(int stVpt, char *String, float x, float y, float z);
 void AGO3_DisplayTransitionMessage(int hVp);
 void PS2glInternalSetScreenCalebration(unsigned int target, unsigned int uiNewValue);
-void TR_Report(void);
-void GLI_vManageStuffForRasters(void);
 
 void GLI_fn_vTimerPS2Counter(unsigned int* pCount)
 {
@@ -1234,7 +1225,6 @@ extern void PS2glVertex2f(float x, float y);
 extern void GLI_vDisplayLogo(void);
 extern int scePadRead(int port, int slot, unsigned char* rdata);
 extern char* AskForLevelStartWithName(void);
-void GLI_vProcessColoredFade(void);
 
 static inline unsigned int TR_ulDeltaSE(unsigned int s, unsigned int e)
 {
@@ -1261,14 +1251,12 @@ static inline unsigned int TR_ulDiff(unsigned int e, unsigned int s)
 }
 
 extern int GLI_xIsGliInit(void);
-extern void PS2glDepthMask(unsigned char flag);
 
 extern unsigned int PS2glGenLists(int range);
 extern void GLI_vAllocateTempLists(void);
 extern void ClearScreenAfterInit(void);
 extern void PS2glSwapBufferNotifyFunc(void (*Func)(void));
 extern void GLI_fn_vInitRenderParameters(void);
-void GLI_fn_vSwapBufferCallback(void);
 
 /* COP0 Count read: mfc0 has no C form under MWCC; only that instruction is asm. */
 
@@ -1282,8 +1270,6 @@ extern void PS2glHint(unsigned int target, unsigned int mode);
 extern int AddDmacHandler(int channel, int (*handler)(int), int next);
 extern int EnableDmac(int channel);
 extern int printf(const char* format, ...);
-int DummyDMAHandler(void);
-int MyDMAInterruptHandler(void);
 
 /* mfc0 (COP0 Count), sync and ei have no C form under MWCC; only those
  * instructions are asm. */

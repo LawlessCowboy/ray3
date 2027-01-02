@@ -189,8 +189,6 @@ tdstTypeEntry_ a_stTypeTable[44] =
 unsigned char fn_ucIsRuleInActionTable(tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule);
 tdstNodeInterpret_* fn_p_stGetTableAction(tdstIntelligence_* p_stIntelligence, unsigned char ucNEntry);
 void fn_vUnuseAllRulesFromSchedule(tdstIntelligence_* p_stIntelligence);
-unsigned char fn_ucIntelligenceRulesEngine(HIE_tdstSuperObject_* p_SuperObjPerso, tdstIntelligence_* p_stIntelligence);
-unsigned char fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject_* p_SuperObjPerso, tdstIntelligence_* p_stIntelligence);
 int printf(const char* fmt, ...);
 
 static inline void fn_vSetScheduleFromActionTable(tdstIntelligence_* p_stIntelligence)
@@ -205,8 +203,6 @@ static inline void fn_vSetScheduleFromActionTable(tdstIntelligence_* p_stIntelli
     }
 }
 
-tdstNodeInterpret_* fn_p_stEvalTree(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
-tdstNodeInterpret_* fn_p_stIntelligenceEvalTreeEngine(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue);
 
 void fn_vUnuseCurrentActionTableEntry(tdstIntelligence_* p_stIntelligence);
 void fn_vUnuseAllRulesWhichHaveGreaterNumRule(tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule);
@@ -258,7 +254,6 @@ tdstNodeInterpret_* (*fn_p_fn_pGetProcedureFunctionPtr(tdeProcedureId_ eProcedur
 tdstNodeInterpret_* (*fn_p_fn_pGetFunctionFunctionPtr(tdeFuncId_ eFuncId))(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*);
 
 unsigned char fn_ucGetFieldValue(tdeFieldId_ eFieldId, HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam);
-void fn_vOnAIErm_M_UpdateLastError(int FatalErrorNum, char* szMsg);
 
 tdstNodeInterpret_* fn_p_stEvalSubRoutine(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue, tdstMacro_* p_stMacro)
 {

@@ -152,7 +152,6 @@ void CAM_fn_vAverageSpeed(tdstCineinfo_* _hCineinfo, float xTimeWindow, MTH3D_td
 void CAM_fn_vRemindTime(tdstCineinfo_* _hCineinfo, float _dt);
 void CAM_fn_vRemindPos(tdstCineinfo_* _hCineinfo, MTH_stMove* _p_Pos);
 void CAM_fn_vRemindSpeed(tdstCineinfo_* _hCineinfo, MTH_stMove* _p_Speed);
-void fn_vInitAveragePositionDatasIfNecessary(tdstCineinfo_* _hCineinfo);
 void fn_vGetPersoSightAxisSystem(tdstCineinfo_* _hCineinfo, MTH3D_tdstVector_* _p_stSightAxis, MTH3D_tdstVector_* _p_stFirstComplementaryAxis, MTH3D_tdstVector_* _p_stSecondComplementaryAxis);
 void CAM_fn_vSetCameraInList(HIE_tdstSuperObject_* _hSupObjectCamera);
 void CAM_fn_vSetCineinfoWorkFromVisibility(tdstCineinfo_* param0);
@@ -183,7 +182,6 @@ unsigned int CAM_fn_ulCineinfoSizeOf(void);
 
 void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
-void CAM_fn_vInitCompleteCineinfo(tdstCineinfo_* _hCineinfo);
 HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* _hStdGame);
 void* MC_fn_hGetFirstMainCharNode(void);
 HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(void* hMainCharNode);
@@ -191,7 +189,6 @@ HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(void* hMainCharNode
 #define MTH3D_M_vSetVectorElements(_p, _x, _y, _z) { (_p)->xX = (_x); (_p)->xY = (_y); (_p)->xZ = (_z); }
 #define MTH3D_M_vCopyVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
 void* memset(void* dst, int c, unsigned int n);
-void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
 
 void CAM_fn_vLoadCameraConstants(void)
 {

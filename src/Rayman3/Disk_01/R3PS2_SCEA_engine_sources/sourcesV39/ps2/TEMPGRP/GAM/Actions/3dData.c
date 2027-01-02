@@ -164,11 +164,8 @@ int RND_fn_lGetLongRandomValue(unsigned int ulChannel, int lMin, int lMax);
 void* memset(void* p_vDest, int c, size_t n);
 
 int SAI_fn_bRemoveValueFromTable(void* _p_vValue, int _eFlags);
-void PLA_fn_vDesInitAllChildOfCharacter(HIE_tdstSuperObject_* p_stSuperObject, tdstEngineObject_* p_stObject);
-void fn_vFreeMorphList(LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn** p_hMorphList);
 
 void MAT_fn_vSetIdentity(MAT_tdstTransformation_* p_stMatrix);
-int RND_fn_lGetLongRandomValue(unsigned int ulChannel, int lMin, int lMax);
 
 void Erm_fn_ClearLastError(unsigned int ulChannelId);
 void Erm_fn_v_UpdateLastError();

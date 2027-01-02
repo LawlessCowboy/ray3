@@ -1339,14 +1339,6 @@ void GLI_vDisplayLifeBars(void)
 #pragma pop
 
 /* Callees of GLI_vDisplayBigBossLifeBars (PS2GL API and GLI driver). */
-void GLI_vSetFullScreenOrthoProjection(void);
-void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* p_stMaterial);
-void PS2glSetGsRegister(int address, unsigned long value, unsigned long mask);
-void PS2glBegin(unsigned int mode);
-void PS2glEnd(void);
-void PS2glColor4f(float red, float green, float blue, float alpha);
-void PS2glTexCoord2f(float s, float t);
-void PS2glVertex4f(float x, float y, float z, float w);
 
 /* optimization_level 4 sets retail's FP temporary register order here. */
 #pragma push
@@ -1423,7 +1415,6 @@ void GLI_vDisplayBigBossLifeBars(void)
         fYTopNew = fYBottom - fExtendScreenSize * ((20.0f * (BBLB_Horizontal[3] - BBLB_Horizontal[1])) / (LB_MainPart[3] - LB_MainPart[1]));
 
 
-
         fX2 = fXLeft - fX2;
 
         PS2glTexCoord2f(BBLB_Horizontal[0], BBLB_Horizontal[1]);
@@ -1434,12 +1425,6 @@ void GLI_vDisplayBigBossLifeBars(void)
         PS2glVertex4f(fXLeft, fYTopNew, 1.0f, 1.0f);
         PS2glTexCoord2f(BBLB_Horizontal[2], BBLB_Horizontal[3]);
         PS2glVertex4f(fXLeft, fYBottom, 1.0f, 1.0f);
-
-
-
-
-
-
 
 
         fX3 = fX2 - fExtendScreenSize * ((BBLB_MainSizeX * (BBLB_LowerCorner[2] - BBLB_LowerCorner[0])) / (BBLB_MainPart[2] - BBLB_MainPart[0]));
@@ -1454,7 +1439,6 @@ void GLI_vDisplayBigBossLifeBars(void)
         PS2glVertex4f(fX2, fYBottom, 1.0f, 1.0f);
 
 
-
         if (iCurrentIcon)
         {
 
@@ -1463,7 +1447,6 @@ void GLI_vDisplayBigBossLifeBars(void)
             fX4b = fXLeft + fTexToScreenX * (BBLB_IconPosition[2] - BBLB_MainPart[0]);
             fY4a = fYTop + fTexToScreenY * (BBLB_MainPart[1] - BBLB_IconPosition[1]);
             fY4b = fYTop + fTexToScreenY * (BBLB_MainPart[1] - BBLB_IconPosition[3]);
-
 
 
             iCurrentIcon--;
@@ -1476,17 +1459,6 @@ void GLI_vDisplayBigBossLifeBars(void)
             PS2glTexCoord2f(BBLB_Icones[iCurrentIcon][2], BBLB_Icones[iCurrentIcon][3]);
             PS2glVertex4f(fX4b, fY4b, 1.0f, 1.0f);
         }
-
-
-
-
-
-
-
-
-
-
-
 
 
         {

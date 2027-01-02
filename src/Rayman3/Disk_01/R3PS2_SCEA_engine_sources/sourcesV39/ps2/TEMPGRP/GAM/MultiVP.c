@@ -1074,7 +1074,6 @@ void GLI_fn_vSetCameraMirrorMode(GLI_tdstCamera_* p_stCam, int bMode);
 int fn_s32RetObjectCoordinateNull(void);
 void GAM_fn_vActualizeAllGameViewportSize(void);
 void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned int ulMode, float xRatio);
-void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, unsigned int _ulWhat, unsigned int _ulWidth, unsigned int _ulHeight, unsigned int _ulClipTop, unsigned int _ulClipLeft, unsigned int _ulClipBottom, unsigned int _ulClipRight, int _iPosX, int _iPosY);
 void fn_vReputGameViewportCamera(void);
 void GAM_fn_vDestroyGameDeviceAndViewPorts(void);
 void fn_vInitCameraMatrix(GLI_tdstCamera_* _p_tdstCamera);

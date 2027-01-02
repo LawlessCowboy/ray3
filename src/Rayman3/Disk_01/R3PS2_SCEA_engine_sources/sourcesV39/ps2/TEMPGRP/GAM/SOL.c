@@ -172,7 +172,6 @@ inline void MAT_vSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVec
 #define MTH3D_M_vAddVector(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; }
 
 
-
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 void GAM_fn_vWriteStringInUbiIniFile(void);
@@ -201,8 +200,6 @@ void GAM_fn_vReAllocSOL(tdstSuperObjectLinks_* _hSOL, unsigned int Increment);
 unsigned char GAM_fn_bIsMovedOne(HIE_tdstSuperObject_* _hSpo, MTH3D_tdstVector_* _p_stMove);
 void GAM_fn_vAddMovedOneToTable(HIE_tdstSuperObject_* _hSpo, MTH3D_tdstVector_* _p_stMove);
 
-void fn_vReinitSOLRotation(tdstSuperObjectLinks_* _hSOL);
-void fn_vReinitSOLTranslation(tdstSuperObjectLinks_* _hSOL);
 
 /* MatSp.h inline: the VU0 macro-mode instructions have no C form. */
 inline void MAT_vApplyOnVertexOnVU0(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA)
@@ -233,8 +230,6 @@ inline void MAT_vApplyOnVertexOnVU0(MTH3D_tdstVector_* VectDest, MAT_tdstTransfo
     MTH3D_M_vCopyVector(VectDest, (MTH3D_tdstVector_*)&Vtmp);
 }
 
-unsigned int GAM_AlreadyReferencedInSOLinks(tdstSuperObjectLinks_* _hSOL, void* _pLinkedObj);
-void GAM_fn_vReAllocSOL(tdstSuperObjectLinks_* _hSOL, unsigned int Increment);
 
 #pragma auto_inline on
 void GAM_fn_vAddMovedOneToTable(HIE_tdstSuperObject_* _hSpo, MTH3D_tdstVector_* _p_stMove)

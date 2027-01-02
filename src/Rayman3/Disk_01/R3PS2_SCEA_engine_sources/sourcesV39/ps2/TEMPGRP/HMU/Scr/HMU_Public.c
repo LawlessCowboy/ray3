@@ -42,8 +42,6 @@ void HMU_fn_vInitTempTransition1Memory(unsigned int _ulTempMemSize);
 void HMU_fn_vInitNormalTransition1Memory(unsigned int _ulNormalMemSize);
 unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);
 unsigned char HMU_fn_ucGetFixNormalMemoryBlock(void);
-unsigned char HMU_fn_ucGetActualTempMemoryBlockUsed(void);
-unsigned char HMU_fn_ucGetActualNormalMemoryBlockUsed(void);
 void HMU_fn_vSetActualTempMemoryBlock(unsigned char ucBlocNumber);
 void HMU_fn_vSetActualNormalMemoryBlock(unsigned char ucBlocNumber);
 void HMU_fn_vSetMemoriesInLevelMode(void);

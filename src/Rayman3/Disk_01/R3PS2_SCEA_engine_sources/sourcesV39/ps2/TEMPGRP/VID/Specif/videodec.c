@@ -151,7 +151,6 @@ int mpegRestartDMA(void);
 int mpegStopDMA(void);
 int mpegNodata(anon_2* mp, anon_3* cbdata, void* anyData);
 int mpegError(anon_2* mp, anon_5* cberror, void* anyData);
-int decBs0(anon_0* vd);
 void videoDecMain(anon_0* vd);
 int videoDecIsFlushed(anon_0* vd);
 int videoDecFlush(anon_0* vd);

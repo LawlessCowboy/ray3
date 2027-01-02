@@ -1311,13 +1311,7 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
     GLI_vAddIndexedSprite_((float(*)[3])(int)coords, *p_stISpr->hSprite->d_hVisualMaterial, p_stVpt);
 }
 
-extern void PS2glMatrixMode(unsigned int mode);
-extern void PS2glLoadMatrixf(const void* matrix);
 extern void GLI_AddNormalInterpolation(void* pMatrix);
-extern void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* pMat);
-extern void PS2glBegin(unsigned int mode);
-extern void PS2glTexCoord2f(float u, float v);
-extern void PS2glVertex3f(float x, float y, float z);
 extern void GLI_vClearSendMatStates(void);
 
 /* Reconstructed from the retail disassembly (asm/.../u_drawSprites.s,

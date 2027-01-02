@@ -937,7 +937,6 @@ void MEC_fn_vWallObstacleManagement(MTH3D_tdstVector_* pstResultMove,
                                     MTH3D_tdstVector_* pstWallNormal,
                                     float xDT,
                                     unsigned char bAngleLimit);
-void MEC_fn_vComputeSpeed(DNM_stDynamics* p_stDynamic, float xDT);
 void MEC_fn_vCollideBaseMechanic(DNM_stDynamics* p_stDynamic,
                                  HIE_tdstSuperObject_* hSupObj,
                                  int lObstacle,

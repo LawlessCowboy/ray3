@@ -197,11 +197,6 @@ extern int MC_fn_hGetFirstMainCharNode(void);
 extern int MC_fn_hGetNextMainCharNode(int hNode);
 extern HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(int hNode);
 extern unsigned char fn_bIsTransitionInProgress(void);
-void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
-void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
-void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
-void fn_vDesinitInactivePerso(void);
-void fn_vClearDynamicHierarchy(HIE_tdstSuperObject_* _hSOCurrentSector);
 inline void GAM_vSetSectorActivity(HIE_tdstSuperObject_* hSector, char cActivity)
 {
     SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
@@ -219,7 +214,6 @@ extern void SND_fn_vKillObjectSound2(HIE_tdstSuperObject_* p_stSuperObject, int 
 
 int MC_fn_hGetFirstMainCharNode(void);
 HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(int);
-HIE_tdstSuperObject_* fn_h_SectInfoGetCurrentSector(tdstSectInfo_*);
 
 inline int GAM_fn_lGetNbPersoActiveInSector(SECT_tdstSector_* hSector)
 {
@@ -235,7 +229,6 @@ inline int GAM_fn_lGetNbPersoActiveInSector(SECT_tdstSector_* hSector)
     return lCount;
 }
 
-extern HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject_* hSuperObject);
 extern void HIE_fn_vChangeFather(HIE_tdstSuperObject_* hSuperObject, HIE_tdstSuperObject_* hNewFather, int lFlag);
 inline void fn_vDestructFatherSonLinksOfWorld(HIE_tdstSuperObject_* hWorld)
 {
@@ -267,11 +260,9 @@ void GAM_fn_vInitTableOfMovedOnes(void);
 void SND_fn_vSynchroSound(void);
 int fn_bIsEngineInPause(void);
 void HIE_fn_vInvalidateAllGlobalMatrices(void);
-int MC_fn_hGetFirstMainCharNode(void);
 int MC_fn_hGetNewMainCharacter(int);
 void MC_fn_vSetCharacterInMainCharacterNode(int, int);
 void MC_fn_vSetNewMainCharacter(int, int);
-HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(int);
 unsigned char fn_bIsTransitionInProgress(void);
 void fn_vKillAllAlwaysInNonActiveSectors(void);
 void fn_vClearUnusedAlwaysInDemoMode(void);
@@ -279,12 +270,8 @@ void HIE_fn_vInitMatrixStack(void);
 int DEMO_fn_bUpdateDynamicHierarchy(void);
 HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int);
 HIE_tdstSuperObject_* CAM_fn_hCineInfoGetSuperObjectTargeted(tdstInternalStructurCineinfo_*);
-void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject_* hSuperObj);
-void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject_* hSuperObj, HIE_tdstSuperObject_* hMainChar, MTH3D_tdstVector_* p_stMainCharTranslation);
 void MAT_fn_vCompose(MAT_tdstTransformation_*, MAT_tdstTransformation_*, MAT_tdstTransformation_*);
-int CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject_*);
 void fn_vSectInfoSetCurrentSector(tdstSectInfo_*, HIE_tdstSuperObject_*);
-HIE_tdstSuperObject_* fn_h_SectInfoGetCurrentSector(tdstSectInfo_*);
 void fn_vInsertObjectInSectorList(HIE_tdstSuperObject_*, HIE_tdstSuperObject_*);
 DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_*);
 void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject_*);
@@ -323,7 +310,6 @@ static inline void GAM_vCopyCurrentSector(tdstEngineObject_* p_stDest, HIE_tdstS
 extern void HIE_fn_vPushMatrix(HIE_tdstSuperObject_* hSuperObject);
 extern HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(HIE_tdstSuperObject_* hSuperObject);
 extern void fn_vTreatCharactersInSector(HIE_tdstSuperObject_* hCharacter);
-void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject_* _hSO);
 inline unsigned char GAM_ucTestMiscFlag(tdstStandardGame_* p_stGame, unsigned char ucMask)
 {
     return (p_stGame->ucMiscFlags & ucMask) ? 1 : 0;
@@ -337,7 +323,6 @@ inline float GAM_xAbs(float x)
     return r;
 }
 
-extern int MC_fn_hGetNextMainCharNode(int hNode);
 
 void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject_* _hSO)
 {

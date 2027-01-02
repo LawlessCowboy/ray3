@@ -165,7 +165,6 @@ void GLI_xSerialLinearOp(int lNbOfVertex, MTH3D_tdstVector_* p_stSource, GLI_tds
 void GLI_fnvPrecalculateStuffForAllMaterials(void);
 int GLI_Precalc_IsMaterialTransparent(GLI_tdstMaterial_* hVisualMaterial);
 
-int GLI_Precalc_IsMaterialTransparent(GLI_tdstMaterial_* hVisualMaterial);
 void GLI_vAssignOptimizedFunctionToMaterial(GLI_tdstMaterial_* hVisualMaterial);
 
 int GLI_Precalc_IsMaterialTransparent(GLI_tdstMaterial_* hVisualMaterial)

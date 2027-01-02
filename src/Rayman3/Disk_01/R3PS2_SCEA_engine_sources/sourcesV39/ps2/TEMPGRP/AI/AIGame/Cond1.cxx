@@ -329,7 +329,6 @@ struct tdst3dData_ {
 struct AI_tdstAIModel_;
 struct tdstIntelligence_;
 struct tdstDsgMem_;
-struct GMT_tdstGameMaterial_;
 extern "C" unsigned char fn_ucSetDsgVar(unsigned char, unsigned char, AI_tdstMind_*, tdstGetSetParam_*);
 extern "C" tdstNodeInterpret_* fn_p_stOperatorGetPerso(HIE_tdstSuperObject_*, tdstNodeInterpret_*, HIE_tdstSuperObject_**);
 extern "C" tdstNodeInterpret_* fn_p_stSkipThisArgument(tdstNodeInterpret_*);

@@ -176,7 +176,6 @@ void fn_vUpdateFrameMatrix(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tds
 void fn_vUpdateFrame(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);
 tdstEvent_* fn_p_GetEventsAddress(tdstAnim3d_* _p_stAnim3d);
 
-int fn_v_MergePositions(tdstChannel_* p_stChannel, tdstAChannel_* p_stCurrentChannel, unsigned char bHierarchized);
 inline unsigned int fn_ulFrameFromFloat(float xFrame)
 {
     return (unsigned int)xFrame;

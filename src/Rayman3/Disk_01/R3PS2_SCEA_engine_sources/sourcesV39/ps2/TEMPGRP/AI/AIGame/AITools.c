@@ -158,7 +158,6 @@ inline long MTH_M_xRealToLong(float _xValue)
     return _lResult;
 }
 
-DNM_stDynamics* fn_p_stDynamGetDynamics(tdstDynam_* h_Dynam);
 
 static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* VectA);
 void MAT_fn_vInvertRotation(MAT_tdstTransformation_* _hDest, MAT_tdstTransformation_* _hSource);

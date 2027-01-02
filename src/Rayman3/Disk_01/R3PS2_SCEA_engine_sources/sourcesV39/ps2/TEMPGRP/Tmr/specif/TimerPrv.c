@@ -35,7 +35,6 @@ unsigned int fn_ulTimerEventTickPerSecond(short wTimerType);
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
 short TMR_fn_wInitLibrary(void);
-unsigned int fn_ulTimerEventTickPerSecond(short wTimerType);
 void fn_vTimerGetCounter(void* unused, _stTimerCount* p_stValue);
 unsigned int TMR_fn_ulFastGetInternalCounter(void);
 unsigned int fn_ulTimerWaitTicksPerSecond(void);

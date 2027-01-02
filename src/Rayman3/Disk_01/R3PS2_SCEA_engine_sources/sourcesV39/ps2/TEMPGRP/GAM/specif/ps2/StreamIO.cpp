@@ -22,7 +22,6 @@ extern "C" unsigned int fn_uiReadStream(unsigned int u32FileHandle, unsigned int
 extern "C" unsigned char DEMO_bInitEventFlow(char* szFileName);
 extern "C" unsigned int fn_bStreamSize(unsigned int u32FileHandle);
 extern "C" unsigned char fn_bSyncStream(unsigned int u32RequestHandle);
-extern "C" unsigned int fn_uiReadStream(unsigned int u32FileHandle, unsigned int u32FilePos, char* pcBuffer, unsigned int u32Size, unsigned int u32Priority);
 extern "C" void fn_vCloseStream(unsigned int u32FileHandle);
 
 extern "C" void fn_vCloseStream(unsigned int u32FileHandle)

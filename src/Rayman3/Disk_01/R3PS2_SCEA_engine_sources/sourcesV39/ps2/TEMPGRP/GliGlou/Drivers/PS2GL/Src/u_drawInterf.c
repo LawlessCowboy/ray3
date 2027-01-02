@@ -1058,7 +1058,6 @@ void GLI_vLoadCarton(char* levelname);
 void GLI_vShowVignetteFromHandle(int FileHandle);
 void ChangeClippingMode(void);
 char* AskForLevelStartWithName(void);
-void AskForLevelStart(void);
 void GLI_PrintDebugString(void);
 void ClearScreenAfterInit(void);
 void GLI_vSetProgressCallBack(unsigned int SizeToRead);
@@ -1066,7 +1065,6 @@ void GLI_vProgressCallBack(unsigned int NbBytesReadThisTime);
 void GLI_vShowVignette(char* FileName);
 
 void CD_SetCallBack(void* FunctionPointer);
-void GLI_vProgressCallBack(unsigned int NbBytesReadThisTime);
 
 
 /* PS2GL's inline state API (bodies as in PS2GL_EnableDisable.c). The two
@@ -2604,11 +2602,6 @@ static inline void GLIPS2_vDrawBarQuad(float x0, float y0, float x1, float y1)
     PS2glVertex2f(x1, y1);
     PS2glVertex2f(x0, y1);
 }
-
-
-
-
-
 
 
 void GLIPS2_vDisplayFirstLoadingBar(float Percent)

@@ -227,7 +227,6 @@ unsigned char MEC_fn_bMainActor(HIE_tdstSuperObject_* hSupObj);
 void MEC_fn_vComputeInertiaTranslation(DNM_stDynamics* p_stDynamic, float xDT);
 void MEC_fn_vComputeStream(MTH3D_tdstVector_* p_stStream, DNM_stDynamics* p_stDynamic, float xDT, unsigned char bSlide);
 void MEC_fn_vSetInitialFrameTranslation(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stVector);
-HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(HIE_tdstSuperObject_* hSupObj);
 void MEC_fn_vDeleteNullTranslationObstacle(int lObstacle, DNM_stMecObstacle* a_stObstacle);
 void MEC_fn_vDeleteHangingObstacle(int lObstacle, DNM_stMecObstacle* p_stObstacle, DNM_stDynamics* p_stDynamic);
 void MEC_fn_vDeleteNoCollidedGroundFace(int lObstacle, DNM_stMecObstacle* p_stObstacle, DNM_stDynamics* p_stDynamic);
@@ -256,22 +255,10 @@ float MEC_fn_xGetRebound(DNM_stDynamics* p_stDynamic, DNM_stMecObstacle* p_stObs
 float MEC_fn_xGetSlide(DNM_stDynamics* p_stDynamic, DNM_stMecObstacle* p_stObstacle);
 int MEC_fn_bDynamicsNeedCollide(DNM_stDynamics* p_stDynamic);
 unsigned char MEC_fn_bCanCrashActor(DNM_stMecObstacle* p_stCollideObstacle);
-int MEC_fn_bCeilObstacle(DNM_stDynamics* p_stDynamic, DNM_stMecObstacle* p_stObstacle);
-int MEC_fn_bGroundNormal(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stNormal);
 
 DNM_stDynamics* fn_p_stDynamGetDynamicsSO(HIE_tdstSuperObject_* hSupObj);
-int DNM_fn_eIdentityCardGetType(void* _hCurrent);
 void MEC_fn_vDynamicComputeAbsoluteMatrix(DNM_stDynamics* p_stDynamic, HIE_tdstSuperObject_* hSupObj, MAT_tdstTransformation_* hPreviousMatrix, MAT_tdstTransformation_* hInvPreviousMatrix, MAT_tdstTransformation_* hCurrentMatrix);
 float powf(float _xBase, float _xExponent);
-
-
-
-
-
-
-
-
-
 
 
 /* abs.s has no C form under MWCC; only that instruction is asm. */
@@ -348,8 +335,6 @@ inline unsigned char MEC_fn_bMaterialsHaveType(DNM_stMecObstacle* p_stObstacle, 
 void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stVector);
 
 
-
-
 /* Truncation through the engine's $f30 conversion: retail keeps the integer
  * in $f30 and converts it straight back ("cvt.w.s $f30, x; mfc1 r, $f30;
  * cvt.s.w y, $f30"), which only hand-written asm produces. */
@@ -365,9 +350,6 @@ inline float MTH_M_xTruncate(float _xValue)
     }
     return _xResult;
 }
-
-
-
 
 
 /* Engine float-to-int macro: retail converts through f30. */
@@ -388,23 +370,10 @@ void MAT_fn_vNormalize(MAT_tdstTransformation_* _hTransform);
 void MAT_fn_vSetScale(MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stScale);
 
 
-
-
-
-
 int printf(const char* _format, ...);
 unsigned short GMT_fn_hGetCollideMaterialIdentifier(GMT_tdstCollideMaterial_* _hCollideMaterial);
 int COL_fn_iNbCollidedEdges(void);
 void COL_fn_vGetCollidedEgde(int Ind, MTH3D_tdstVector_* _pV1, MTH3D_tdstVector_* _pV2, int* i);
-unsigned char fn_bIsOneEdgeInCommon(int i1, int i2);
-unsigned char fn_bIsTheSameCollidedEdge(int i, MTH3D_tdstVector_* pV1, MTH3D_tdstVector_* pV2, int* Ind);
-
-
-
-
-
-
-
 
 
 inline HIE_tdstSuperObject_* MEC_fn_hFA(HIE_tdstSuperObject_* h)
@@ -418,7 +387,6 @@ inline HIE_tdstSuperObject_* MEC_fn_hFA(HIE_tdstSuperObject_* h)
     }
     return h;
 }
-
 
 
 int MEC_fn_bGroundNormal(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stNormal)

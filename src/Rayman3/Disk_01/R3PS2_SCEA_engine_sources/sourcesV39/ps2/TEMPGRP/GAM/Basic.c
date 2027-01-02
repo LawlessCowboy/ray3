@@ -181,21 +181,14 @@ void HMU_fn_vSetMemoriesInLevelMode(void);
 int HMU_fn_ucGetFixNormalMemoryBlock(void);
 int HMU_fn_ucGetLevelNormalMemoryBlock(void);
 void GLI_vSignalCurrentMemoryChannel(int ucCurrentChannel);
-void GAM_fn_vSetEngineInTransitionMode(void);
 
 int fn_lGetTransitionBloc(void);
 void HMU_fn_vSetMemoriesInTransition1Mode(void);
 void HMU_fn_vSetMemoriesInTransition2Mode(void);
 int HMU_fn_ucGetTransition1NormalMemoryBlock(void);
 int HMU_fn_ucGetTransition2NormalMemoryBlock(void);
-void GLI_vSignalCurrentMemoryChannel(int ucCurrentChannel);
 
-void HMU_fn_vSetMemoriesInLevelMode(void);
-void HMU_fn_vSetMemoriesInFixMode(void);
 /* Declared without a narrow return type here: retail passes the result on without an andi. */
-int HMU_fn_ucGetLevelNormalMemoryBlock(void);
-int HMU_fn_ucGetFixNormalMemoryBlock(void);
-void GLI_vSignalCurrentMemoryChannel(int ucCurrentChannel);
 
 void Erm_fn_ClearLastError(unsigned int ulChannelId);
 void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char ucModuleId, unsigned int ulChannelId, unsigned short uwErrNum, int lDebugInfo, unsigned char ucOpenInfoWindow, unsigned char ucStopForDebug, char* szPersonalMsg);
@@ -206,7 +199,6 @@ void fn_vSetDoTransition(int bDoTransition);
 void fn_vReInitAllDynamicActors(void);
 char* strcpy(char* p_cDst, const char* p_cSrc);
 char* Strchr(char* p_cString, int cChar);
-int strcasecmp(const char* p_cS1, const char* p_cS2);
 void AskForLevelStart(void);
 int atoi(const char* p_cString);
 void fn_vChangeEngineMode(int eMode);
@@ -218,7 +210,6 @@ void fn_vInitOneObject(tdstEngineObject_* p_stObject, int eObjIniType);
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject_* p_stObject);
 void MEC_fn_vImposeActorMatrix(HIE_tdstSuperObject_* p_stObject);
 void fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject_* p_stObject, HIE_tdstSuperObject_* hSector, HIE_tdstSuperObject_* hOldSector);
-void fn_vSetLevelName(char* szName);
 HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int iIndex);
 void CAM_fn_vUpdateTargetPosition(tdstCineinfo_* hCineinfo);
 void fn_vInitAveragePositionDatasIfNecessary(tdstCineinfo_* hCineinfo);

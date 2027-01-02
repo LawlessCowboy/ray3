@@ -144,10 +144,6 @@ void CAM_fn_vForceFailureVisibility(CAM_tdstUpdateCamera_* _p_stStruct);
 
 DNM_stParsingDatas* fn_p_stDynamGetParsingDatas(tdstDynam_* _hDynam);
 
-void CAM_fn_vSetCineinfoWorkFromCurrent(tdstCineinfo_* _hCineinfo);
-void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject_* _hSuperObjPerso, CAM_tdstUpdateCamera_* _p_stStruct);
-void CAM_fn_vComputeReferencePoint(CAM_tdstUpdateCamera_* _p_stStruct);
-void CAM_fn_vComputeTarget(CAM_tdstUpdateCamera_* _p_stStruct);
 
 HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int lViewportNumber);
 void fn_vOnAIErm_M_UpdateLastError(int FatalErrorNum, char* szMsg);

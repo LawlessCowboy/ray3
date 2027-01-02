@@ -1041,7 +1041,6 @@ void GLI_vComputeEdges(void);
 void GLI_vSetDynShadowParam(unsigned char bOnOff, void* pUnused, float fNewLenght, unsigned int ulNewLevel, unsigned char bCloseState);
 void GLI_vSetDynShadowState(unsigned char bOnOff);
 
-void GLI_vDrawDynamicShadow(void);
 MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrix(void);
 
 void GLI_vSetModifierIntensity(void)
@@ -1073,7 +1072,6 @@ static inline void GLI_vDrawObjectDynamicShadow(int p_stObj)
 void MAT_fn_vApplyOnVector(MTH3D_tdstVector_* _p_stDest, MAT_tdstTransformation_* _hTransform, MTH3D_tdstVector_* _p_stSource);
 void MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0(void* _p_stDest, void* _p_stMatrix, MTH3D_tdstVector_* _p_stVector, long _sNbVertex);
 void GLI_vAddShadowVolumeDisplayList(unsigned int _ulFront, unsigned int _ulBack, float* _p_stMatrix);
-void GLI_vStartDrawingShadowVolume(void);
 void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_* _p_stEIT, int _unused, GEO_tdstGeometricObject_* _p_stObj);
 
 /* Search the global edge list for the edge (iA,iB); append it when missing. */

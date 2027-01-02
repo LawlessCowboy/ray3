@@ -312,8 +312,6 @@ extern void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject_* _hSprObj);
 extern void fn_vDynamInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjIniType);
 extern void Erm_fn_ClearLastError();
 extern void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char ucModuleId, unsigned int ulChannelId, unsigned short uwErrNum, int lDebugInfo, unsigned char ucOpenInfoWindow, unsigned char ucStopForDebug, char* szPersonalMsg);
-void fn_vInitOneObject(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjIniType);
-void fn_vDesinitOneObject(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjIniType);
 
 void HIE_fn_vInitMatrixStack(void);
 void fn_vInitAlwaysModel(tdeObjectTreeInit_ eObjIniType);
@@ -326,19 +324,15 @@ extern void fn_vChangeEngineMode(unsigned char eNewMode);
 
 extern void MAT_fn_vSetIdentity(MAT_tdstTransformation_* _hTransform);
 extern void SND_fn_vKillAllObjectSound(void);
-extern void fn_vChangeEngineMode(unsigned char eNewMode);
 
 extern void CAM_fn_vReInitCameras(void);
 
-void fn_vReInitActorsWhenSectorBecomesActive(HIE_tdstSuperObject_* _hSector);
 
 extern HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(tdstStandardGame_* h_StdGame);
 extern void PLA_fn_vDesInitAllChildOfCharacter(HIE_tdstSuperObject_* p_stSuperObject, tdstEngineObject_* p_stObject);
 extern void SND_fn_vKillObjectSound2(HIE_tdstSuperObject_* p_stSuperObject, int s32_TypeId);
 extern unsigned char fn_ucIsAnAlwaysObject(tdstEngineObject_* p_stObject);
 extern void fn_vKillAlwaysByPersonalType(int otObjectPersonalType);
-extern void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char ucModuleId, unsigned int ulChannelId, unsigned short uwErrNum, int lDebugInfo, unsigned char ucOpenInfoWindow, unsigned char ucStopForDebug, char* szPersonalMsg);
-void fn_vInitOneObject(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjIniType);
 
 unsigned char fn_bLevelHadTransitionMemory(void);
 
@@ -397,7 +391,6 @@ inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation
     return (MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3;
 }
 
-extern void Erm_fn_ClearLastError();
 
 static inline void fn_vFreeOneObject(HIE_tdstSuperObject_* p_stSuperObject)
 {
