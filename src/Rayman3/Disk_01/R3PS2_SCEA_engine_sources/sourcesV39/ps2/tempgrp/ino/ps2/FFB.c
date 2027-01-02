@@ -119,9 +119,33 @@ signed char INO_fn_cPreCreateConstantFFBEffect(stDevice* hDev, float xFadeInStar
 
     p_stUsedForceFeedBack = &INO_g_a_stDIDevice[wDev].m_stForceFeedBackPrecreated[wEffectNumber];
 
-    p_stUsedForceFeedBack->m_ulInUseSince = 0; p_stUsedForceFeedBack->m_ulInUseUntil = 0; p_stUsedForceFeedBack->m_ucFadeInStartValue = 0; p_stUsedForceFeedBack->m_ulFadeInTime = 0; p_stUsedForceFeedBack->m_ucConstantValue = 0; p_stUsedForceFeedBack->m_lConstantTime = 0; p_stUsedForceFeedBack->m_ucFadeOutStopValue = 0; p_stUsedForceFeedBack->m_ulFadeOutTime = 0; p_stUsedForceFeedBack->m_ulInUseSince = 0xFFFFFFFF;
+    p_stUsedForceFeedBack->m_ulInUseSince = 0;
+    p_stUsedForceFeedBack->m_ulInUseUntil = 0;
+    p_stUsedForceFeedBack->m_ucFadeInStartValue = 0;
+    p_stUsedForceFeedBack->m_ulFadeInTime = 0;
+    p_stUsedForceFeedBack->m_ucConstantValue = 0;
+    p_stUsedForceFeedBack->m_lConstantTime = 0;
+    p_stUsedForceFeedBack->m_ucFadeOutStopValue = 0;
+    p_stUsedForceFeedBack->m_ulFadeOutTime = 0;
+    p_stUsedForceFeedBack->m_ulInUseSince = 0xFFFFFFFF;
 
-    if (xFadeInStartValue > 1.0f) { ucSmallActuator |= 2; xFadeInStartValue -= 2.0f; } xFadeInStartValue = MAXF(0.0f, MINF(1.0f, xFadeInStartValue)); xFadeInTime = MAXF(0.0f, xFadeInTime); if (xConstantValue > 1.0f) { ucSmallActuator |= 4; xConstantValue -= 2.0f; } xConstantValue = MAXF(0.0f, MINF(1.0f, xConstantValue)); if (xFadeOutStopValue > 1.0f) { ucSmallActuator |= 8; xFadeOutStopValue -= 2.0f; } xFadeOutStopValue = MAXF(0.0f, MINF(1.0f, xFadeOutStopValue)); xFadeOutTime = MAXF(0.0f, xFadeOutTime);
+    if (xFadeInStartValue > 1.0f) {
+        ucSmallActuator |= 2;
+        xFadeInStartValue -= 2.0f;
+    }
+    xFadeInStartValue = MAXF(0.0f, MINF(1.0f, xFadeInStartValue));
+    xFadeInTime = MAXF(0.0f, xFadeInTime);
+    if (xConstantValue > 1.0f) {
+        ucSmallActuator |= 4;
+        xConstantValue -= 2.0f;
+    }
+    xConstantValue = MAXF(0.0f, MINF(1.0f, xConstantValue));
+    if (xFadeOutStopValue > 1.0f) {
+        ucSmallActuator |= 8;
+        xFadeOutStopValue -= 2.0f;
+    }
+    xFadeOutStopValue = MAXF(0.0f, MINF(1.0f, xFadeOutStopValue));
+    xFadeOutTime = MAXF(0.0f, xFadeOutTime);
     p_stUsedForceFeedBack->m_ucFadeInStartValue = (unsigned char)(xFadeInStartValue * 255.0f);
     p_stUsedForceFeedBack->m_ulFadeInTime = (unsigned int)(xFadeInTime * 1000.0f);
     p_stUsedForceFeedBack->m_ucConstantValue = (unsigned char)(xConstantValue * 255.0f);
@@ -212,7 +236,8 @@ void INO_fn_vStartPreCreatedFFBEffect(unsigned int ulCurrentTime, stDevice* hDev
     p_stUsedForceFeedBack = &INO_g_a_stDIDevice[hDev->m_wPort].m_stForceFeedBackPrecreated[cEffectNumber];
     p_stUsedForceFeedBack->m_ulInUseSince = ulCurrentTime;
     if (p_stUsedForceFeedBack->m_lConstantTime >= 0) {
-        p_stUsedForceFeedBack->m_ulInUseUntil = p_stUsedForceFeedBack->m_ulInUseSince + p_stUsedForceFeedBack->m_ulFadeInTime + p_stUsedForceFeedBack->m_lConstantTime + p_stUsedForceFeedBack->m_ulFadeOutTime;
+        p_stUsedForceFeedBack->m_ulInUseUntil = p_stUsedForceFeedBack->m_ulInUseSince + p_stUsedForceFeedBack->m_ulFadeInTime
+            + p_stUsedForceFeedBack->m_lConstantTime + p_stUsedForceFeedBack->m_ulFadeOutTime;
     } else {
         p_stUsedForceFeedBack->m_ulInUseUntil = -1;
     }
@@ -258,9 +283,33 @@ signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime,
 
     p_stUsedForceFeedBack = &INO_g_a_stDIDevice[wDev].m_stForceFeedBack[wEffectNumber];
 
-    p_stUsedForceFeedBack->m_ulInUseSince = 0; p_stUsedForceFeedBack->m_ulInUseUntil = 0; p_stUsedForceFeedBack->m_ucFadeInStartValue = 0; p_stUsedForceFeedBack->m_ulFadeInTime = 0; p_stUsedForceFeedBack->m_ucConstantValue = 0; p_stUsedForceFeedBack->m_lConstantTime = 0; p_stUsedForceFeedBack->m_ucFadeOutStopValue = 0; p_stUsedForceFeedBack->m_ulFadeOutTime = 0; p_stUsedForceFeedBack->m_ulInUseSince = 0xFFFFFFFF;
+    p_stUsedForceFeedBack->m_ulInUseSince = 0;
+    p_stUsedForceFeedBack->m_ulInUseUntil = 0;
+    p_stUsedForceFeedBack->m_ucFadeInStartValue = 0;
+    p_stUsedForceFeedBack->m_ulFadeInTime = 0;
+    p_stUsedForceFeedBack->m_ucConstantValue = 0;
+    p_stUsedForceFeedBack->m_lConstantTime = 0;
+    p_stUsedForceFeedBack->m_ucFadeOutStopValue = 0;
+    p_stUsedForceFeedBack->m_ulFadeOutTime = 0;
+    p_stUsedForceFeedBack->m_ulInUseSince = 0xFFFFFFFF;
 
-    if (xFadeInStartValue > 1.0f) { ucSmallActuator |= 2; xFadeInStartValue -= 2.0f; } xFadeInStartValue = MAXF(0.0f, MINF(1.0f, xFadeInStartValue)); xFadeInTime = MAXF(0.0f, xFadeInTime); if (xConstantValue > 1.0f) { ucSmallActuator |= 4; xConstantValue -= 2.0f; } xConstantValue = MAXF(0.0f, MINF(1.0f, xConstantValue)); if (xFadeOutStopValue > 1.0f) { ucSmallActuator |= 8; xFadeOutStopValue -= 2.0f; } xFadeOutStopValue = MAXF(0.0f, MINF(1.0f, xFadeOutStopValue)); xFadeOutTime = MAXF(0.0f, xFadeOutTime);
+    if (xFadeInStartValue > 1.0f) {
+        ucSmallActuator |= 2;
+        xFadeInStartValue -= 2.0f;
+    }
+    xFadeInStartValue = MAXF(0.0f, MINF(1.0f, xFadeInStartValue));
+    xFadeInTime = MAXF(0.0f, xFadeInTime);
+    if (xConstantValue > 1.0f) {
+        ucSmallActuator |= 4;
+        xConstantValue -= 2.0f;
+    }
+    xConstantValue = MAXF(0.0f, MINF(1.0f, xConstantValue));
+    if (xFadeOutStopValue > 1.0f) {
+        ucSmallActuator |= 8;
+        xFadeOutStopValue -= 2.0f;
+    }
+    xFadeOutStopValue = MAXF(0.0f, MINF(1.0f, xFadeOutStopValue));
+    xFadeOutTime = MAXF(0.0f, xFadeOutTime);
     p_stUsedForceFeedBack->m_ucFadeInStartValue = (unsigned char)(xFadeInStartValue * 255.0f);
     p_stUsedForceFeedBack->m_ulFadeInTime = (unsigned int)(xFadeInTime * 1000.0f);
     p_stUsedForceFeedBack->m_ucConstantValue = (unsigned char)(xConstantValue * 255.0f);
@@ -278,7 +327,8 @@ signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime,
 
     p_stUsedForceFeedBack->m_ulInUseSince = ulCurrentTime;
     if (p_stUsedForceFeedBack->m_lConstantTime >= 0) {
-        p_stUsedForceFeedBack->m_ulInUseUntil = p_stUsedForceFeedBack->m_ulInUseSince + p_stUsedForceFeedBack->m_ulFadeInTime + p_stUsedForceFeedBack->m_lConstantTime + p_stUsedForceFeedBack->m_ulFadeOutTime;
+        p_stUsedForceFeedBack->m_ulInUseUntil = p_stUsedForceFeedBack->m_ulInUseSince + p_stUsedForceFeedBack->m_ulFadeInTime
+            + p_stUsedForceFeedBack->m_lConstantTime + p_stUsedForceFeedBack->m_ulFadeOutTime;
     } else {
         p_stUsedForceFeedBack->m_ulInUseUntil = 0xFFFFFFFF;
     }
@@ -405,7 +455,8 @@ unsigned char fn_ucFFBIntensityAtTime(INO_stForceFeedBack* _p_stFFB, unsigned in
 
     return (unsigned char)(((float)_ulCurrentTime - (float)(_p_stFFB->m_lConstantTime + (_p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime))) *
                            ((float)_p_stFFB->m_ucFadeOutStopValue - (float)_p_stFFB->m_ucConstantValue) /
-                           ((float)_p_stFFB->m_ulInUseUntil - (float)(_p_stFFB->m_lConstantTime + (_p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime))) +
+                           ((float)_p_stFFB->m_ulInUseUntil
+                               - (float)(_p_stFFB->m_lConstantTime + (_p_stFFB->m_ulInUseSince + _p_stFFB->m_ulFadeInTime))) +
                            (float)_p_stFFB->m_ucConstantValue);
 }
 
@@ -469,7 +520,8 @@ void INO_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime, stDevice* hDev)
     scePadSetActDirect(g_axPadMapping[wPort].iPort, g_axPadMapping[wPort].iSlot, act_direct);
 
     for (i = 0; i < 3; i++) {
-        if ((INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i].m_ulInUseUntil < ulCurrentTime) && (INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i].m_ulInUseSince != 0)) {
+        if ((INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i].m_ulInUseUntil < ulCurrentTime)
+            && (INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i].m_ulInUseSince != 0)) {
             INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i].m_ulInUseSince = 0;
             INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i].m_ulInUseUntil = 0;
             INO_g_a_stDIDevice[wDev].m_stForceFeedBack[i].m_ucFadeInStartValue = 0;

@@ -450,7 +450,8 @@ int SND_fn_iInitSound(void)
 
 
 
-    sprintf(buffer, "Sound initialised : %d.%d.%d", (f_uiHxGetVersion() & 0xFF000000) >> 24, (f_uiHxGetVersion() & 0xFF0000) >> 16, f_uiHxGetVersion() & 0xFFFF);
+    sprintf(buffer, "Sound initialised : %d.%d.%d", (f_uiHxGetVersion() & 0xFF000000) >> 24,
+        (f_uiHxGetVersion() & 0xFF0000) >> 16, f_uiHxGetVersion() & 0xFFFF);
 
 
 
@@ -481,12 +482,14 @@ int SND_fn_iDesInitSound(void)
 
 void SND_fn_vGetDefaultRollOff(_RollOffParam* pst_RollOff)
 {
-    CLinkTypeActorCont::mfn_roGetInstance(); *pst_RollOff = CLinkTypeActorCont::moACPRolloff;
+    CLinkTypeActorCont::mfn_roGetInstance();
+    *pst_RollOff = CLinkTypeActorCont::moACPRolloff;
 }
 
 void SND_fn_vSetDefaultRollOff(_RollOffParam* pst_RollOff)
 {
-    CLinkTypeActorCont* p_Instance = CLinkTypeActorCont::mfn_roGetInstance(); p_Instance->mfn_vSetDefaultRolloff(pst_RollOff);
+    CLinkTypeActorCont* p_Instance = CLinkTypeActorCont::mfn_roGetInstance();
+    p_Instance->mfn_vSetDefaultRolloff(pst_RollOff);
 }
 
 void SND_fn_p_stPS2ChangeReverb(int s32_Channels, int s32_Mode, int s32_Vol, int s32_Delay, int s32_FeedBack)

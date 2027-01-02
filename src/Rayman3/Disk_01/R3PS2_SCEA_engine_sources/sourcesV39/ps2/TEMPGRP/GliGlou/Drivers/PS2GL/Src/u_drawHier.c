@@ -734,7 +734,12 @@ void BuildAllSDLs(void)
     }
     g_PS2glContext.uiStaticDisplayListMaxSize = 30000;
 
-    GLI_g_StaticVertexArraySizePrevision = 0; HIE_fn_vInitMatrixStack(); GLI_g_DMA_PreparingOpaque = 1; GLI_vDMABufferParseTree((HIE_tdstSuperObject_*)gp_stActualWorld); GLI_g_DMA_PreparingOpaque = 0; GLI_vDMABufferParseTree((HIE_tdstSuperObject_*)gp_stActualWorld);
+    GLI_g_StaticVertexArraySizePrevision = 0;
+    HIE_fn_vInitMatrixStack();
+    GLI_g_DMA_PreparingOpaque = 1;
+    GLI_vDMABufferParseTree((HIE_tdstSuperObject_*)gp_stActualWorld);
+    GLI_g_DMA_PreparingOpaque = 0;
+    GLI_vDMABufferParseTree((HIE_tdstSuperObject_*)gp_stActualWorld);
 
     g_PS2glContext.uiStaticDisplayListMaxSize = 5000;
 }
@@ -875,7 +880,8 @@ void GLI_PS2GL_PrepareSpecificDataForSPO(HIE_tdstSuperObject_* _hSO)
                                                 GLI_vInspectObjectForShadow(hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject);
                                             } else {
                                                 for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iOffset += 4, iNbLod++) {
-                                                    GLI_vInspectObjectForShadow(((GEO_tduVSObject_*)((char*)hVisualSet->d_p_stLodDefinitions + iOffset))->p_stGeometricObject);
+                                                    GLI_vInspectObjectForShadow(((GEO_tduVSObject_*)((char*)hVisualSet->d_p_stLodDefinitions
+                                                        + iOffset))->p_stGeometricObject);
                                                 }
                                             }
                                         }
@@ -1045,7 +1051,8 @@ void GLI_vCleanDispTemporaryDataSPO(HIE_tdstSuperObject_* _hSprObj)
                                             GLI_vCleanGeoObj(hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject);
                                         } else {
                                             for (iNbLod = 0, iOffset = 0; iNbLod < hVisualSet->xNbLodDefinitions; iOffset += 4, iNbLod++) {
-                                                GLI_vCleanGeoObj(((GEO_tduVSObject_*)((char*)hVisualSet->d_p_stLodDefinitions + iOffset))->p_stGeometricObject);
+                                                GLI_vCleanGeoObj(((GEO_tduVSObject_*)((char*)hVisualSet->d_p_stLodDefinitions
+                                                    + iOffset))->p_stGeometricObject);
                                             }
                                         }
                                     }
@@ -1214,14 +1221,18 @@ void GLI_vUpdateFogFromSector(SECT_tdstSector_* hSectorObject)
 
     if (hSectorObject)
     {
-        for (xI = 0, hStaticLightsElement = hSectorObject->stListOfStaticLights.hFirstElementOpt; xI < hSectorObject->stListOfStaticLights.lNumberOfElementsOpt; xI++, hStaticLightsElement++)
+        for (xI = 0,
+            hStaticLightsElement = hSectorObject->stListOfStaticLights.hFirstElementOpt; xI < hSectorObject->stListOfStaticLights.lNumberOfElementsOpt; xI++,
+            hStaticLightsElement++)
         {
             hStaticLight = hStaticLightsElement->hStaticLights;
             if (GLI_lGetLightType(hStaticLight) == 6)
             {
                 GLI_xGetLightColor(hStaticLight, &stColor);
                 GLI_BIG_GLOBALS_xFogIsOn = 1;
-                GLI_vSetFog2(GLI_fn_xFogGetBlendNear(hStaticLight), GLI_fn_xFogGetNear(hStaticLight), GLI_fn_xFogGetBlendFar(hStaticLight), GLI_fn_xFogGetFar(hStaticLight), GLI_fn_xFogGetInfinite(hStaticLight), &stColor);
+                GLI_vSetFog2(GLI_fn_xFogGetBlendNear(hStaticLight), GLI_fn_xFogGetNear(hStaticLight),
+                    GLI_fn_xFogGetBlendFar(hStaticLight), GLI_fn_xFogGetFar(hStaticLight), GLI_fn_xFogGetInfinite(hStaticLight),
+                    &stColor);
                 GLI_BIG_GLOBALS_xFogIsOn = 1;
                 return;
             }
@@ -1375,12 +1386,16 @@ void GLI_g_CheckForFire(GEO_tdstGeometricObject_* pObj)
     strupr(p_stTexture->a255_cFileName);
     if (strstr(p_stTexture->a255_cFileName, "_FIREFX"))
     {
-        Position.xX = (pObj->d_stListOfPoints[0].xX + pObj->d_stListOfPoints[1].xX + pObj->d_stListOfPoints[2].xX + pObj->d_stListOfPoints[3].xX) * 0.25f;
+        Position.xX = (pObj->d_stListOfPoints[0].xX + pObj->d_stListOfPoints[1].xX + pObj->d_stListOfPoints[2].xX
+            + pObj->d_stListOfPoints[3].xX) * 0.25f;
 
-        Position.xY = (pObj->d_stListOfPoints[0].xY + pObj->d_stListOfPoints[1].xY + pObj->d_stListOfPoints[2].xY + pObj->d_stListOfPoints[3].xY) * 0.25f;
+        Position.xY = (pObj->d_stListOfPoints[0].xY + pObj->d_stListOfPoints[1].xY + pObj->d_stListOfPoints[2].xY
+            + pObj->d_stListOfPoints[3].xY) * 0.25f;
 
-        Position.xZ = ((pObj->d_stListOfPoints[0].xZ + pObj->d_stListOfPoints[1].xZ + pObj->d_stListOfPoints[2].xZ + pObj->d_stListOfPoints[3].xZ) * 0.25f
-            + M_MIN(pObj->d_stListOfPoints[0].xZ, M_MIN(pObj->d_stListOfPoints[1].xZ, M_MIN(pObj->d_stListOfPoints[2].xZ, pObj->d_stListOfPoints[3].xX)))) * 0.5f;
+        Position.xZ = ((pObj->d_stListOfPoints[0].xZ + pObj->d_stListOfPoints[1].xZ + pObj->d_stListOfPoints[2].xZ
+            + pObj->d_stListOfPoints[3].xZ) * 0.25f
+            + M_MIN(pObj->d_stListOfPoints[0].xZ,
+                M_MIN(pObj->d_stListOfPoints[1].xZ, M_MIN(pObj->d_stListOfPoints[2].xZ, pObj->d_stListOfPoints[3].xX)))) * 0.5f;
 
         Position.xX += ((HIE_tdstSuperObject_*)G_pSO)->hLocalMatrix->stTransformMatrix.stCol_3.xX;
         Position.xY += ((HIE_tdstSuperObject_*)G_pSO)->hLocalMatrix->stTransformMatrix.stCol_3.xY;
@@ -1601,7 +1616,8 @@ void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstEle
     {
         KeepNormals = 1;
         PS2glEnable(0xB58);
-        g_PS2glContext.nLightBits &= ~0x400; g_PS2glContext.bPointLighting = 1;
+        g_PS2glContext.nLightBits &= ~0x400;
+        g_PS2glContext.bPointLighting = 1;
     }
     else
     {
@@ -1652,12 +1668,24 @@ void GLI_vDMABufferDrawEITWithStrips(GEO_tdstGeometricObject_* pObj, GEO_tdstEle
     pT2 = NULL;
     pTCh = NULL;
 
-    if (LayerTypes & 1) { pT1 = (unsigned int*)DestpVA; DestpVA += NbVtxTotalForUVs; }
-    if (LayerTypes & 2) { pT2 = (unsigned int*)DestpVA; DestpVA += NbVtxTotalForUVs; }
-    if (LayerTypes & 4) { pTCh = (unsigned int*)DestpVA; DestpVA += NbVtxTotal; }
+    if (LayerTypes & 1) {
+        pT1 = (unsigned int*)DestpVA;
+        DestpVA += NbVtxTotalForUVs;
+    }
+    if (LayerTypes & 2) {
+        pT2 = (unsigned int*)DestpVA;
+        DestpVA += NbVtxTotalForUVs;
+    }
+    if (LayerTypes & 4) {
+        pTCh = (unsigned int*)DestpVA;
+        DestpVA += NbVtxTotal;
+    }
 
     pN = NULL;
-    if (KeepNormals) { pN = DestpVA; DestpVA += NbVtxTotalForUVs; }
+    if (KeepNormals) {
+        pN = DestpVA;
+        DestpVA += NbVtxTotalForUVs;
+    }
 
     pVs = param0 + 1;
 
@@ -1833,7 +1861,8 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
     {
         KeepNormals = 1;
         PS2glEnable(0xB58);
-        g_PS2glContext.nLightBits &= ~0x400; g_PS2glContext.bPointLighting = 1;
+        g_PS2glContext.nLightBits &= ~0x400;
+        g_PS2glContext.bPointLighting = 1;
     }
     else
     {
@@ -1898,11 +1927,23 @@ void GLI_vDMABufferDrawEIT(GEO_tdstGeometricObject_* pObj, GEO_tdstElementIndexe
     else
         LayerTypes = 1;
 
-    if (LayerTypes & 1) { pTC1 = pVA; pVA += NbVerticesAlignedUVs; }
-    if (LayerTypes & 2) { pTC2 = pVA; pVA += NbVerticesAlignedUVs; }
-    if (LayerTypes & 4) { pTChrome = pVA; pVA += NbVertices; }
+    if (LayerTypes & 1) {
+        pTC1 = pVA;
+        pVA += NbVerticesAlignedUVs;
+    }
+    if (LayerTypes & 2) {
+        pTC2 = pVA;
+        pVA += NbVerticesAlignedUVs;
+    }
+    if (LayerTypes & 4) {
+        pTChrome = pVA;
+        pVA += NbVertices;
+    }
 
-    if (KeepNormals) { pN = pVA; pVA += NbVerticesAlignedColors; }
+    if (KeepNormals) {
+        pN = pVA;
+        pVA += NbVerticesAlignedColors;
+    }
 
     for (stage = 0; stage < NbStages; stage++)
     {

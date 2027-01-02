@@ -241,10 +241,12 @@ inline void fn_vCollSetRemoveFromSAI(tdstCollSet_* hCollSet)
 void fn_vCollSetAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (p_stObject->h_CollSet) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
     p_stObject->h_CollSet = fn_h_CollSetRealAlloc();
@@ -281,10 +283,12 @@ tdstCollSet_* fn_h_CollSetRealAlloc(void)
 void fn_vCollSetFree(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_CollSet) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
     fn_vCollSetRemoveFromSAI(p_stObject->h_CollSet);
@@ -293,10 +297,12 @@ void fn_vCollSetFree(tdstEngineObject_* p_stObject)
 void fn_vCollSetInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_CollSet) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
     switch (eObjectInit)
@@ -327,10 +333,12 @@ void fn_vCollSetInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
 void fn_vCollSetDesinit(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_CollSet) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 }
 
@@ -544,7 +552,10 @@ void fn_vCorrectAllActivationLists(tdstEngineObject_* _p_stObject)
 
     hCollSet = _p_stObject->h_CollSet; if (hCollSet)
     {
-        bWarningZdd = 0; bWarningZde = 0; bWarningZdm = 0; bWarningZdr = 0;
+        bWarningZdd = 0;
+        bWarningZde = 0;
+        bWarningZdm = 0;
+        bWarningZdr = 0;
         lNumberOfState = _p_stObject->h_3dData->h_Family->hForStateArray.lNumberOfElementsOpt;
         if (hCollSet->hZddActivationList)
         {

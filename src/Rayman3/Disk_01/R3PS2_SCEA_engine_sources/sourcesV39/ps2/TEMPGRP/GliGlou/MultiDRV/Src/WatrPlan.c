@@ -267,9 +267,17 @@ void GLI_vUpdateEffectData(unsigned int _ulDeltaT)
     float xFactor;
 
     /* Both tests share one exit block, so they stay on a single source line. */
-    if (fn_bIsEngineInPause()) { return; } if (EngineIsFrozen()) { return; }
+    if (fn_bIsEngineInPause())
+    {
+        return;
+    }
+    if (EngineIsFrozen())
+    {
+        return;
+    }
 
-    xFactor = 0.0128f * (float)_ulDeltaT; gs_xFactor = xFactor;
+    xFactor = 0.0128f * (float)_ulDeltaT;
+    gs_xFactor = xFactor;
 
     a3_xSinEffectBaseMesh[0] += (float)a3_lSinEffectFreqMesh[0] * xFactor;
     a3_xSinEffectBaseMesh[1] += (float)a3_lSinEffectFreqMesh[1] * xFactor;
@@ -368,7 +376,8 @@ GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(int lNbLOD)
     if (p_stLocalVS == NULL)
         return NULL;
 
-    ppGeo = (GEO_tdstGeometricObject_**)HMU_fn_p_vMalloc(lNbLOD * sizeof(GEO_tdstGeometricObject_*), 1); p_stLocalVS->d_xThresholdsTable = ppGeo;
+    ppGeo = (GEO_tdstGeometricObject_**)HMU_fn_p_vMalloc(lNbLOD * sizeof(GEO_tdstGeometricObject_*), 1);
+    p_stLocalVS->d_xThresholdsTable = ppGeo;
     if (p_stLocalVS->d_xThresholdsTable == NULL)
         return NULL;
 

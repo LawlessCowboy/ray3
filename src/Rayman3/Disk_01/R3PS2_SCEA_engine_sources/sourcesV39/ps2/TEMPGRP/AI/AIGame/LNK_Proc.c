@@ -315,7 +315,10 @@ tdstNodeInterpret_* LNK_fn_p_Init(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
 
         p_link->ui_CutPointNb = cp = 2;
 
-        LNK_M_vCopyRawVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3); p_link->a_Cutpoint[0].Position.xZ += 1.2f; LNK_M_vCopyRawVector(&p_link->a_Cutpoint[cp - 1].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3); p_link->a_Cutpoint[1].Position.xZ += 0.05f;
+        LNK_M_vCopyRawVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3);
+        p_link->a_Cutpoint[0].Position.xZ += 1.2f;
+        LNK_M_vCopyRawVector(&p_link->a_Cutpoint[cp - 1].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3);
+        p_link->a_Cutpoint[1].Position.xZ += 0.05f;
 
         p_link->bStraightLink = 0;
 
@@ -485,7 +488,10 @@ tdstNodeInterpret_* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject_* p_SuperObjPerso, 
         cp = p_link->ui_CutPointNb;
         switch (p_link->State) {
         case LS_CheckCollision:
-            LNK_M_vCopyRawVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3); p_link->a_Cutpoint[0].Position.xZ += 1.2f; LNK_M_vCopyRawVector(&p_link->a_Cutpoint[cp - 1].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3); p_link->a_Cutpoint[cp - 1].Position.xZ += 0.05f;
+            LNK_M_vCopyRawVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[0].Position.xZ += 1.2f;
+            LNK_M_vCopyRawVector(&p_link->a_Cutpoint[cp - 1].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[cp - 1].Position.xZ += 0.05f;
 
             if (!p_link->bIsGhost) {
 
@@ -506,7 +512,10 @@ tdstNodeInterpret_* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject_* p_SuperObjPerso, 
             break;
 
         case LS_Launch:
-            LNK_M_vCopyRawVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3); p_link->a_Cutpoint[0].Position.xZ += 1.2f; MTH3D_M_vCopyVector(&p_link->a_Cutpoint[1].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3); p_link->a_Cutpoint[1].Position.xZ += 0.05f;
+            LNK_M_vCopyRawVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[0].Position.xZ += 1.2f;
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[1].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[1].Position.xZ += 0.05f;
             k = fn_Launch(p_link);
             switch (k) {
             case 0:
@@ -527,7 +536,8 @@ tdstNodeInterpret_* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject_* p_SuperObjPerso, 
             break;
 
         case LS_Unlaunch:
-            LNK_M_vCopyRawVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3); p_link->a_Cutpoint[0].Position.xZ += 1.2f;
+            LNK_M_vCopyRawVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[0].Position.xZ += 1.2f;
             if (fn_CrunchLink(p_link)) {
                 p_link->ui_CutPointNb = 0;
                 fn_ChangeState(p_link, LS_Sleep);
@@ -537,7 +547,8 @@ tdstNodeInterpret_* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject_* p_SuperObjPerso, 
             break;
 
         case LS_Destroying:
-            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3); p_link->a_Cutpoint[0].Position.xZ += 0.05f;
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[0].Position.xZ += 0.05f;
             if (fn_CrunchLink(p_link)) {
                 p_link->ui_CutPointNb = 0;
                 fn_ChangeState(p_link, LS_Sleep);
@@ -703,7 +714,9 @@ tdstNodeInterpret_* LNK_fn_SetUnlaunch(HIE_tdstSuperObject_* p_SuperObjPerso, td
 inline float LNK_xVectorGap(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
     float xX, xY, xZ, xSq, xResult;
-    xX = _p_stA->xX - _p_stB->xX; xY = _p_stA->xY - _p_stB->xY; xZ = _p_stA->xZ - _p_stB->xZ;
+    xX = _p_stA->xX - _p_stB->xX;
+    xY = _p_stA->xY - _p_stB->xY;
+    xZ = _p_stA->xZ - _p_stB->xZ;
     asm { mula.s xX, xX }
     asm { madda.s xY, xY }
     asm { madd.s xSq, xZ, xZ }
@@ -866,14 +879,18 @@ void fn_InsertCutPoint(LinkActorType_* p_link, MTH3D_tdstVector_* p_vPosition, M
         {
             if (uc_index > 0)
             {
-                xDx = p_vPosition->xX - p_link->a_Cutpoint[uc_index - 1].Position.xX; xDy = p_vPosition->xY - p_link->a_Cutpoint[uc_index - 1].Position.xY; xDz = p_vPosition->xZ - p_link->a_Cutpoint[uc_index - 1].Position.xZ;
+                xDx = p_vPosition->xX - p_link->a_Cutpoint[uc_index - 1].Position.xX;
+                xDy = p_vPosition->xY - p_link->a_Cutpoint[uc_index - 1].Position.xY;
+                xDz = p_vPosition->xZ - p_link->a_Cutpoint[uc_index - 1].Position.xZ;
                 xNorm = LNK_xNorm3f(xDx, xDy, xDz);
                 bAddPoint = (xNorm > 0.001f);
             }
 
             if (bAddPoint)
             {
-                xDx = p_vPosition->xX - p_link->a_Cutpoint[uc_index].Position.xX; xDy = p_vPosition->xY - p_link->a_Cutpoint[uc_index].Position.xY; xDz = p_vPosition->xZ - p_link->a_Cutpoint[uc_index].Position.xZ;
+                xDx = p_vPosition->xX - p_link->a_Cutpoint[uc_index].Position.xX;
+                xDy = p_vPosition->xY - p_link->a_Cutpoint[uc_index].Position.xY;
+                xDz = p_vPosition->xZ - p_link->a_Cutpoint[uc_index].Position.xZ;
                 xNorm = LNK_xNorm3f(xDx, xDy, xDz);
                 bAddPoint = (xNorm > 0.001f);
             }
@@ -922,7 +939,9 @@ void fn_DeleteCutPoint(LinkActorType_* p_link, unsigned char uiStart, unsigned c
                 for (k = uiStart; k < *p_uiCutPointNb; k++)
                     memcpy(&p_link->a_Cutpoint[k], &p_link->a_Cutpoint[nDeletedCutPoints + k], sizeof(LNK_CutPoint_));
 
-                p_link->a_Cutpoint[*p_uiCutPointNb].Position.xX = 0; p_link->a_Cutpoint[*p_uiCutPointNb].Position.xY = 0; p_link->a_Cutpoint[*p_uiCutPointNb].Position.xZ = 0;
+                p_link->a_Cutpoint[*p_uiCutPointNb].Position.xX = 0;
+                p_link->a_Cutpoint[*p_uiCutPointNb].Position.xY = 0;
+                p_link->a_Cutpoint[*p_uiCutPointNb].Position.xZ = 0;
             }
         }
     }
@@ -1167,19 +1186,29 @@ int fn_CheckDeletedCutPoint(LinkActorType_* p_link, int k)
 
 static inline void LNK_vMoveCutPointCopy(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
 {
-    ((int*)_d)[0] = ((int*)_s)[0]; ((int*)_d)[1] = ((int*)_s)[1]; ((int*)_d)[2] = ((int*)_s)[2];
+    ((int*)_d)[0] = ((int*)_s)[0];
+    ((int*)_d)[1] = ((int*)_s)[1];
+    ((int*)_d)[2] = ((int*)_s)[2];
 }
 
 static inline void LNK_vMoveCutPointAdd(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, float _k, float _x, float _y, float _z)
 {
-    float _mx = _k * _x; float _my = _k * _y; float _mz = _k * _z;
-    _d->xX = _a->xX + _mx; _d->xY = _a->xY + _my; _d->xZ = _a->xZ + _mz;
+    float _mx = _k * _x;
+    float _my = _k * _y;
+    float _mz = _k * _z;
+    _d->xX = _a->xX + _mx;
+    _d->xY = _a->xY + _my;
+    _d->xZ = _a->xZ + _mz;
 }
 
 static inline void LNK_vMoveCutPointSub(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, float _k, float _x, float _y, float _z)
 {
-    float _mx = _k * _x; float _my = _k * _y; float _mz = _k * _z;
-    _d->xX = _a->xX - _mx; _d->xY = _a->xY - _my; _d->xZ = _a->xZ - _mz;
+    float _mx = _k * _x;
+    float _my = _k * _y;
+    float _mz = _k * _z;
+    _d->xX = _a->xX - _mx;
+    _d->xY = _a->xY - _my;
+    _d->xZ = _a->xZ - _mz;
 }
 
 static inline void LNK_vMoveCutPointSubSub(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, MTH3D_tdstVector_* _b, MTH3D_tdstVector_* _c)
@@ -1187,13 +1216,19 @@ static inline void LNK_vMoveCutPointSubSub(MTH3D_tdstVector_* _d, MTH3D_tdstVect
     float _x = _a->xX - _b->xX;
     float _y = _a->xY - _b->xY;
     float _z = _a->xZ - _b->xZ;
-    _d->xX = _x - _c->xX; _d->xY = _y - _c->xY; _d->xZ = _z - _c->xZ;
+    _d->xX = _x - _c->xX;
+    _d->xY = _y - _c->xY;
+    _d->xZ = _z - _c->xZ;
 }
 
 static inline void LNK_vMoveCutPointRayCast(LinkActorType_* p_link, MTH3D_tdstVector_* p_vPoint, MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
-    ((int*)&g_stCollideParameterPoint)[0] = ((int*)p_vPoint)[0]; ((int*)&g_stCollideParameterPoint)[1] = ((int*)p_vPoint)[1]; ((int*)&g_stCollideParameterPoint)[2] = ((int*)p_vPoint)[2];
-    ((int*)&g_stCollideParameterVector)[0] = ((int*)p_vDirection)[0]; ((int*)&g_stCollideParameterVector)[1] = ((int*)p_vDirection)[1]; ((int*)&g_stCollideParameterVector)[2] = ((int*)p_vDirection)[2];
+    ((int*)&g_stCollideParameterPoint)[0] = ((int*)p_vPoint)[0];
+    ((int*)&g_stCollideParameterPoint)[1] = ((int*)p_vPoint)[1];
+    ((int*)&g_stCollideParameterPoint)[2] = ((int*)p_vPoint)[2];
+    ((int*)&g_stCollideParameterVector)[0] = ((int*)p_vDirection)[0];
+    ((int*)&g_stCollideParameterVector)[1] = ((int*)p_vDirection)[1];
+    ((int*)&g_stCollideParameterVector)[2] = ((int*)p_vDirection)[2];
     g_ulMode = ulMode;
     g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     g_hSuperObjectHit = 0;
@@ -1237,13 +1272,17 @@ void fn_MoveCutPoint(LinkActorType_* p_link, unsigned short k)
 
         if (sumAngle > 0.125f)
         {
-            stSpeedB.xX = p_stSpeedB->xX; stSpeedB.xY = p_stSpeedB->xY; stSpeedB.xZ = p_stSpeedB->xZ;
+            stSpeedB.xX = p_stSpeedB->xX;
+            stSpeedB.xY = p_stSpeedB->xY;
+            stSpeedB.xZ = p_stSpeedB->xZ;
             LNK_vMoveCutPointAdd(&p_NewPointB, p_stPointB, 0.5f, stSpeedB.xX, stSpeedB.xY, stSpeedB.xZ);
             bMovePoint = 1;
         }
         else if (sumAngle < -0.125f)
         {
-            stSpeedB.xX = p_stSpeedB->xX; stSpeedB.xY = p_stSpeedB->xY; stSpeedB.xZ = p_stSpeedB->xZ;
+            stSpeedB.xX = p_stSpeedB->xX;
+            stSpeedB.xY = p_stSpeedB->xY;
+            stSpeedB.xZ = p_stSpeedB->xZ;
             LNK_vMoveCutPointSub(&p_NewPointB, p_stPointB, 0.5f, stSpeedB.xX, stSpeedB.xY, stSpeedB.xZ);
             bMovePoint = 1;
         }
@@ -1356,7 +1395,8 @@ IntersectionPoint_* fn_stSegmentDistance(LinkActorType_* p_link, unsigned short 
             MTH3D_M_vAddVector(&u, p0, &u);
             MTH3D_M_vAddVector(&v, p2, &v);
 
-            MTH3D_M_vAddVector(&DP.Point, &u, &v); MTH3D_M_vMulScalarVector(&DP.Point, 0.5f, &DP.Point);
+            MTH3D_M_vAddVector(&DP.Point, &u, &v);
+            MTH3D_M_vMulScalarVector(&DP.Point, 0.5f, &DP.Point);
         }
         else
         {
@@ -1421,7 +1461,9 @@ int fn_DeleteLoops(LinkActorType_* p_link)
             LNK_vCopyVector(&p_link->a_Cutpoint[k + 1].Position, &Ipoint->Point);
             MTH3D_M_vAddVector(&p_link->a_Cutpoint[k + 1].Normal, &p_link->a_Cutpoint[k + 1].Normal, &p_link->a_Cutpoint[i].Normal);
             MTH3D_M_vMulScalarVector(&p_link->a_Cutpoint[k + 1].Normal, 0.5f, &p_link->a_Cutpoint[k + 1].Normal);
-            p_link->a_Cutpoint[k + 1].Speed.xX = 0.3f * p_link->a_Cutpoint[k + 1].Normal.xX; p_link->a_Cutpoint[k + 1].Speed.xY = 0.3f * p_link->a_Cutpoint[k + 1].Normal.xY; p_link->a_Cutpoint[k + 1].Speed.xZ = 0.3f * p_link->a_Cutpoint[k + 1].Normal.xZ;
+            p_link->a_Cutpoint[k + 1].Speed.xX = 0.3f * p_link->a_Cutpoint[k + 1].Normal.xX;
+            p_link->a_Cutpoint[k + 1].Speed.xY = 0.3f * p_link->a_Cutpoint[k + 1].Normal.xY;
+            p_link->a_Cutpoint[k + 1].Speed.xZ = 0.3f * p_link->a_Cutpoint[k + 1].Normal.xZ;
 
             fn_DeleteCutPoint(p_link, k + 2, i);
 
@@ -1445,7 +1487,9 @@ inline float LNK_xSqrt(float _x)
 static inline void LNK_vCollisionRayCastInline(LinkActorType_* p_link, MTH3D_tdstVector_* p_vPoint, MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
     *(int*)&g_stCollideParameterPoint.xX = *(int*)&p_vPoint->xX; *(int*)&g_stCollideParameterPoint.xY = *(int*)&p_vPoint->xY; *(int*)&g_stCollideParameterPoint.xZ = *(int*)&p_vPoint->xZ;
-    ((int*)&g_stCollideParameterVector)[0] = ((int*)p_vDirection)[0]; ((int*)&g_stCollideParameterVector)[1] = ((int*)p_vDirection)[1]; ((int*)&g_stCollideParameterVector)[2] = ((int*)p_vDirection)[2];
+    ((int*)&g_stCollideParameterVector)[0] = ((int*)p_vDirection)[0];
+    ((int*)&g_stCollideParameterVector)[1] = ((int*)p_vDirection)[1];
+    ((int*)&g_stCollideParameterVector)[2] = ((int*)p_vDirection)[2];
     g_ulMode = ulMode;
     g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     g_hSuperObjectHit = 0;
@@ -1477,7 +1521,10 @@ unsigned char fn_Launch(LinkActorType_* p_link)
 
     xScale = (float)(p_link->ulCurrentTime - p_link->ulPrevFrameTime);
 
-    if (xScale > 0.0f) xScale = p_link->xLaunchSpeed * xScale / 1000.0f; else xScale = 1.0f;
+    if (xScale > 0.0f)
+        xScale = p_link->xLaunchSpeed * xScale / 1000.0f;
+    else
+        xScale = 1.0f;
 
     MTH3D_M_vSubVector(&stDiff, &p_link->a_Cutpoint[1].Position, &p_link->a_Cutpoint[2].Position);
     LNK_vCollisionRayCastInline(p_link, &p_link->a_Cutpoint[0].Position, &stDiff, 0);
@@ -1486,10 +1533,15 @@ unsigned char fn_Launch(LinkActorType_* p_link)
         if (stDiff.xX != 0.0f || stDiff.xY != 0.0f || stDiff.xZ != 0.0f)
         {
             xNorm = LNK_xNorm3(stDiff.xX, stDiff.xY, stDiff.xZ);
-            if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&stDiff, xNorm, &stDiff); }
+            if (xNorm != 0.0f) {
+                xNorm = 1.0f / xNorm;
+                MTH3D_M_vMulScalarVector(&stDiff, xNorm, &stDiff);
+            }
             MTH3D_M_vMulScalarVector(&stDiff, xScale, &stDiff);
 
-            p_link->a_Cutpoint[2].Position.xX += stDiff.xX; p_link->a_Cutpoint[2].Position.xY += stDiff.xY; p_link->a_Cutpoint[2].Position.xZ += stDiff.xZ;
+            p_link->a_Cutpoint[2].Position.xX += stDiff.xX;
+            p_link->a_Cutpoint[2].Position.xY += stDiff.xY;
+            p_link->a_Cutpoint[2].Position.xZ += stDiff.xZ;
             MTH3D_M_vSubVector(&stDiff, &p_link->a_Cutpoint[1].Position, &p_link->a_Cutpoint[2].Position);
             xNorm = LNK_xNorm3(stDiff.xX, stDiff.xY, stDiff.xZ);
             return (xNorm < xScale) ? 1 : 0;
@@ -1532,7 +1584,10 @@ int fn_CrunchLink(LinkActorType_* p_link)
     cp = p_link->ui_CutPointNb;
     xScale = (float)(p_link->ulCurrentTime - p_link->ulPrevFrameTime);
 
-    if (xScale > 0.0f) xScale = p_link->xLaunchSpeed * xScale / 1000.0f; else xScale = 1.0f;
+    if (xScale > 0.0f)
+        xScale = p_link->xLaunchSpeed * xScale / 1000.0f;
+    else
+        xScale = 1.0f;
 
     MTH3D_M_vNullVector(&stSegment);
     if (cp > 1)
@@ -1551,11 +1606,15 @@ int fn_CrunchLink(LinkActorType_* p_link)
 
         if (xScale > 0.0f)
         {
-            xScale = (xTempLength - (xCurrentLength - LNK_xSqrt(LNK_xDot3(stSegment.xX, stSegment.xX, stSegment.xY, stSegment.xY, stSegment.xZ, stSegment.xZ)))) / xScale;
+            xScale = (xTempLength - (xCurrentLength - LNK_xSqrt(LNK_xDot3(stSegment.xX, stSegment.xX, stSegment.xY, stSegment.xY,
+                stSegment.xZ, stSegment.xZ)))) / xScale;
 
-            stSegment.xX *= xScale; p_link->a_Cutpoint[cp - 1].Position.xX = stSegment.xX + p_link->a_Cutpoint[cp - 2].Position.xX;
-            stSegment.xY *= xScale; p_link->a_Cutpoint[cp - 1].Position.xY = stSegment.xY + p_link->a_Cutpoint[cp - 2].Position.xY;
-            stSegment.xZ *= xScale; p_link->a_Cutpoint[cp - 1].Position.xZ = stSegment.xZ + p_link->a_Cutpoint[cp - 2].Position.xZ;
+            stSegment.xX *= xScale;
+            p_link->a_Cutpoint[cp - 1].Position.xX = stSegment.xX + p_link->a_Cutpoint[cp - 2].Position.xX;
+            stSegment.xY *= xScale;
+            p_link->a_Cutpoint[cp - 1].Position.xY = stSegment.xY + p_link->a_Cutpoint[cp - 2].Position.xY;
+            stSegment.xZ *= xScale;
+            p_link->a_Cutpoint[cp - 1].Position.xZ = stSegment.xZ + p_link->a_Cutpoint[cp - 2].Position.xZ;
         }
     }
     else
@@ -1773,7 +1832,9 @@ inline void LNK_vDisplaySegment(LinkActorType_* p_link, unsigned char a, unsigne
 
     if (agoType == 21) xParam = floorf(0.1f + LNK_xVectorGap(&p_link->a_Cutpoint[b].Position, &p_link->a_Cutpoint[a].Position) / 1.5f);
     else xParam = agoXParam;
-    if (p_link->bIsGhost || !p_link->p_GhostLinkSPO) AGO_vAddParticle(agoType, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
+    if (p_link->bIsGhost || !p_link->p_GhostLinkSPO)
+        AGO_vAddParticle(agoType, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position,
+            hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
     else AGO_vAddParticle(51, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
 }
 

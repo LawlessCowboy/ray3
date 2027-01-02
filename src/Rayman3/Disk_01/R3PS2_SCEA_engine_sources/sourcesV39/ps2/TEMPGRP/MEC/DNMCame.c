@@ -439,14 +439,18 @@ void DNM_fn_vDynamicsCameraPositionParsing(float _xSpeed, float _xIncSpeed, floa
     xNormSrc = xNorm;
     if (_cIgnoreParsing || xNorm <= 0.001f)
     {
-        _p_stDestPos->xX = _p_stActualPos->xX + _p_stShiftingSrc->xX; _p_stDestPos->xY = _p_stActualPos->xY + _p_stShiftingSrc->xY; _p_stDestPos->xZ = _p_stActualPos->xZ + _p_stShiftingSrc->xZ;
+        _p_stDestPos->xX = _p_stActualPos->xX + _p_stShiftingSrc->xX;
+        _p_stDestPos->xY = _p_stActualPos->xY + _p_stShiftingSrc->xY;
+        _p_stDestPos->xZ = _p_stActualPos->xZ + _p_stShiftingSrc->xZ;
         MTH_COPY_VECTOR_WORDS(_p_stShiftingResult, _p_stShiftingSrc);
         return;
     }
     if (_xSpeed == 0.0f)
     {
         MTH_COPY_VECTOR_WORDS(_p_stDestPos, _p_stActualPos);
-        _p_stShiftingSrc->xX = 0.0f; _p_stShiftingSrc->xY = 0.0f; _p_stShiftingSrc->xZ = 0.0f;
+        _p_stShiftingSrc->xX = 0.0f;
+        _p_stShiftingSrc->xY = 0.0f;
+        _p_stShiftingSrc->xZ = 0.0f;
         return;
     }
     MTH_COPY_VECTOR_WORDS(_p_stShiftingResult, _p_stShiftingSrc);
@@ -480,9 +484,14 @@ void DNM_fn_vDynamicsCameraPositionParsing(float _xSpeed, float _xIncSpeed, floa
     }
     if (bNormWantedIsModified)
     {
-        xScale = xNormSrc / xNorm; _p_stShiftingResult->xX = _p_stShiftingResult->xX * xScale; _p_stShiftingResult->xY = _p_stShiftingResult->xY * xScale; _p_stShiftingResult->xZ = _p_stShiftingResult->xZ * xScale;
+        xScale = xNormSrc / xNorm;
+        _p_stShiftingResult->xX = _p_stShiftingResult->xX * xScale;
+        _p_stShiftingResult->xY = _p_stShiftingResult->xY * xScale;
+        _p_stShiftingResult->xZ = _p_stShiftingResult->xZ * xScale;
     }
-    _p_stDestPos->xX = _p_stActualPos->xX + _p_stShiftingResult->xX; _p_stDestPos->xY = _p_stActualPos->xY + _p_stShiftingResult->xY; _p_stDestPos->xZ = _p_stActualPos->xZ + _p_stShiftingResult->xZ;
+    _p_stDestPos->xX = _p_stActualPos->xX + _p_stShiftingResult->xX;
+    _p_stDestPos->xY = _p_stActualPos->xY + _p_stShiftingResult->xY;
+    _p_stDestPos->xZ = _p_stActualPos->xZ + _p_stShiftingResult->xZ;
 }
 
 float DNM_fn_xDynamicsCameraAngleParsing(float _xSpeed, float _xIncSpeed, float _xDecSpeed, float _xRequestAngle, float _xLastAngle, char _cIgnoreParsing, char _cIgnoreInertia)
@@ -560,7 +569,9 @@ DNM_stDynamics* DNM_p_stDynamicsCameraParsing(DNM_stDynamics* _p_stDynamics, HIE
     xSpeed *= _xDT;
     DNM_M_vCopyVectorWords(&stTempVector, &p_stReport->m_stAbsolutePrevSpeed.m_stLinear);
     DNM_M_vCopyVectorWords(&stTempVector1, &_p_stExternData->stPosition);
-    DNM_fn_vDynamicsCameraPositionParsing(xSpeed, p_stDNMMACDPID->m_stData6.m_stAxis.xY, p_stDNMMACDPID->m_stData6.m_stAxis.xZ, DNM_M_xNormVector(&stTempVector), (char)(p_stDNMMACDPID->m_uwData9 & 1), (char)(p_stDNMMACDPID->m_uwData9 & 2), &stPreviousPos, &stShiftingSrc, &stTempVector1, &stShiftingResult);
+    DNM_fn_vDynamicsCameraPositionParsing(xSpeed, p_stDNMMACDPID->m_stData6.m_stAxis.xY, p_stDNMMACDPID->m_stData6.m_stAxis.xZ,
+        DNM_M_xNormVector(&stTempVector), (char)(p_stDNMMACDPID->m_uwData9 & 1), (char)(p_stDNMMACDPID->m_uwData9 & 2),
+        &stPreviousPos, &stShiftingSrc, &stTempVector1, &stShiftingResult);
     DNM_M_vCopyVectorWords(&_p_stExternData->stPosition, &stTempVector1);
 
     if (!(p_stDNMMACDPID->m_uwData9 & 4))
@@ -595,7 +606,9 @@ DNM_stDynamics* DNM_p_stDynamicsCameraParsing(DNM_stDynamics* _p_stDynamics, HIE
             }
         }
         MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stTempVector, &stTempVector1);
-        _p_stExternData->xOutAlpha = DNM_fn_xDynamicsCameraAngleParsing(xSpeed, p_stDNMMACDPID->m_stData7.m_stAxis.xY, p_stDNMMACDPID->m_stData7.m_stAxis.xZ, stRotation.m_xAngle, _p_stExternData->xOutAlpha, (char)(p_stDNMMACDPID->m_uwData9 & 4), (char)(p_stDNMMACDPID->m_uwData9 & 8));
+        _p_stExternData->xOutAlpha = DNM_fn_xDynamicsCameraAngleParsing(xSpeed, p_stDNMMACDPID->m_stData7.m_stAxis.xY,
+            p_stDNMMACDPID->m_stData7.m_stAxis.xZ, stRotation.m_xAngle, _p_stExternData->xOutAlpha,
+            (char)(p_stDNMMACDPID->m_uwData9 & 4), (char)(p_stDNMMACDPID->m_uwData9 & 8));
         if (_p_stExternData->xOutAlpha)
         {
             stRotation.m_xAngle = _p_stExternData->xOutAlpha;
@@ -634,7 +647,8 @@ DNM_stDynamics* DNM_p_stDynamicsCameraParsing(DNM_stDynamics* _p_stDynamics, HIE
         stShiftingResult.xX = 0.0f;
         stShiftingResult.xY = 0.0f;
         stShiftingResult.xZ = 0.0f;
-        DNM_M_vCopyVectorWords(&stDNMTempVector, &stShiftingResult); DNM_M_vCopyVectorWords(&p_stReport->m_stAbsolutePrevPosition.m_stLinear, &stDNMTempVector);
+        DNM_M_vCopyVectorWords(&stDNMTempVector, &stShiftingResult);
+        DNM_M_vCopyVectorWords(&p_stReport->m_stAbsolutePrevPosition.m_stLinear, &stDNMTempVector);
     }
     else
     {
@@ -646,7 +660,9 @@ DNM_stDynamics* DNM_p_stDynamicsCameraParsing(DNM_stDynamics* _p_stDynamics, HIE
         xSpeed *= _xDT;
         DNM_M_vCopyVectorWords(&stTempVector, &p_stReport->m_stAbsolutePrevPosition.m_stLinear);
         DNM_M_vCopyVectorWords(&stTempVector1, &_p_stExternData->stVector);
-        DNM_fn_vDynamicsCameraPositionParsing(xSpeed, p_stDNMMACDPID->m_stData3.xY, p_stDNMMACDPID->m_stData3.xZ, DNM_M_xNormVector(&stTempVector), (char)(p_stDNMMACDPID->m_uwData9 & 0x10), (char)(p_stDNMMACDPID->m_uwData9 & 0x20), &stPreviousPos, &stShiftingSrc, &stTempVector1, &stShiftingResult);
+        DNM_fn_vDynamicsCameraPositionParsing(xSpeed, p_stDNMMACDPID->m_stData3.xY, p_stDNMMACDPID->m_stData3.xZ,
+            DNM_M_xNormVector(&stTempVector), (char)(p_stDNMMACDPID->m_uwData9 & 0x10), (char)(p_stDNMMACDPID->m_uwData9 & 0x20),
+            &stPreviousPos, &stShiftingSrc, &stTempVector1, &stShiftingResult);
         DNM_fn_vDynamicsTakeCareOfLastMove(&stShiftingResult, &p_stReport->m_stAbsolutePrevPosition.m_stLinear, p_stDNMMACDPID->m_xData13);
         _p_stExternData->stVector.xX = stShiftingResult.xX + stPreviousPos.xX;
         _p_stExternData->stVector.xY = stShiftingResult.xY + stPreviousPos.xY;
@@ -858,7 +874,9 @@ inline char CAM_fn_cNormalHere(MTH3D_tdstVector_* _p_stArray, MTH3D_tdstVector_*
 
     for (uiIndex = 0; uiIndex < _uiNum; uiIndex++)
     {
-        if (_p_stVector->xX == ((MTH3D_tdstVector_*)_p_stArray + uiIndex)->xX && _p_stVector->xY == ((MTH3D_tdstVector_*)_p_stArray + uiIndex)->xY && _p_stVector->xZ == ((MTH3D_tdstVector_*)_p_stArray + uiIndex)->xZ)
+        if (_p_stVector->xX == ((MTH3D_tdstVector_*)_p_stArray + uiIndex)->xX
+            && _p_stVector->xY == ((MTH3D_tdstVector_*)_p_stArray + uiIndex)->xY
+            && _p_stVector->xZ == ((MTH3D_tdstVector_*)_p_stArray + uiIndex)->xZ)
         {
             return 1;
         }

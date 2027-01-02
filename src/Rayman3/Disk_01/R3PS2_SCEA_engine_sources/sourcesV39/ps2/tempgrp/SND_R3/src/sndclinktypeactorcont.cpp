@@ -92,8 +92,17 @@ struct stree : streebase {
         iterator(sTreeNode* po_Node) : iterator_base(po_Node) {}
         iterator(const iterator& ro_It) : iterator_base(ro_It._Ptr) {}
         V& operator*(void) const { return _Mynode()->m_oValue; }
-        iterator& operator++(void) { _Inc(); return *this; }
-        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
+        iterator& operator++(void)
+        {
+            _Inc();
+            return *this;
+        }
+        iterator operator++(int)
+        {
+            iterator oTmp = *this;
+            ++*this;
+            return oTmp;
+        }
         bool operator!=(const iterator& ro_It) const { return !(*this == ro_It); }
         sTreeNode* _Mynode(void) const { return (sTreeNode*)_Ptr; }
     };
@@ -235,8 +244,17 @@ template <class T, class ALLOC> struct slist {
         iterator(void) {}
         iterator(_Node* po_Node) : const_iterator(po_Node) {}
         T& operator*(void) const { return _Ptr->_Value; }
-        iterator& operator++(void) { _Ptr = _Ptr->_pNext; return *this; }
-        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
+        iterator& operator++(void)
+        {
+            _Ptr = _Ptr->_pNext;
+            return *this;
+        }
+        iterator operator++(int)
+        {
+            iterator oTmp = *this;
+            ++*this;
+            return oTmp;
+        }
     };
     slist(const ALLOC& ro_Alloc = ALLOC()) : m_oAllocator(ro_Alloc), _Head(_Buynode()), _Size(0) {}
     ~slist()
@@ -550,7 +568,9 @@ struct CLinkTypeActorCont : usnd::smap<int, CLinkTypeActor*, usnd::less<int>, us
     unsigned char mfn_bInitActorResData(void);
     unsigned char mfn_bExecuteActorType(int s32_CmdId, int s32_TypeId);
     typedef usnd::slist<int, usnd::sallocator<int> > CTypeIdList;
-    CLinkTypeActorCont(void) : m_poStandardActorResData(NULL), m_poMusicActorResData(NULL), m_poMusicProgramResData(NULL) {}
+    CLinkTypeActorCont(void) : m_poStandardActorResData(NULL), m_poMusicActorResData(NULL), m_poMusicProgramResData(NULL)
+    {
+    }
     void mfn_vSynchroActorInstance(void);
     static CLinkTypeActorCont& mfn_roGetInstance(void);
     void operator delete(void* pv_Ptr) { usnd_free(pv_Ptr); }
@@ -746,7 +766,9 @@ struct CPS2IdObjLoader {
 
 struct CBankDescCont : usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> > {
     usnd::CPS2IdObjLoader moLoader; /* +0x10 */
-    CBankDescCont(void) : usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> >() {}
+    CBankDescCont(void) : usnd::smap<usnd::sstring, CBankDesc*, usnd::less<usnd::sstring>, usnd::sallocator<CBankDesc*> >()
+    {
+    }
     ~CBankDescCont();
     static CBankDescCont& mfn_roGetInstance(void)
     {

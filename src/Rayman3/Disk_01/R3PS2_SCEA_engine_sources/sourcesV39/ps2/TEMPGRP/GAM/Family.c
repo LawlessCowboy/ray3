@@ -113,7 +113,8 @@ void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority)
     tdstFamilyList_* p_stThisFamily;
     tdstFamilyList_* p_stNextFamily;
 
-    for (p_stThisFamily = g_stEngineStructure.hFamilyList.hFirstElementDyn, p_stNextFamily = p_stThisFamily ? p_stThisFamily->hNextBrotherDyn : NULL; p_stThisFamily;
+    for (p_stThisFamily = g_stEngineStructure.hFamilyList.hFirstElementDyn,
+        p_stNextFamily = p_stThisFamily ? p_stThisFamily->hNextBrotherDyn : NULL; p_stThisFamily;
          p_stThisFamily = p_stNextFamily, p_stNextFamily = p_stThisFamily ? p_stThisFamily->hNextBrotherDyn : NULL)
     {
         if (p_stThisFamily->ucPriority == ucPriority)

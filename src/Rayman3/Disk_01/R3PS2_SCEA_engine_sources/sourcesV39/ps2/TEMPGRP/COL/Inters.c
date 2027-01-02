@@ -185,8 +185,15 @@ unsigned char INT_fn_bIntersectSphereWithBox(MTH3D_tdstVector_* p_stCenter, floa
 
 unsigned char INT_fn_bIntersectSphereWithSphere(MTH3D_tdstVector_* p_stCenter1, float xRadius1, MTH3D_tdstVector_* p_stCenter2, float xRadius2)
 {
-    float xDX; float xDY; float xDZ; float xDist;
-    xDZ = p_stCenter1->xZ - p_stCenter2->xZ; xDY = p_stCenter1->xY - p_stCenter2->xY; xDX = p_stCenter1->xX - p_stCenter2->xX; MTH_SQR3_TO(xDist, xDX, xDY, xDZ); return xDist <= (xRadius1 + xRadius2) * (xRadius1 + xRadius2);
+    float xDX;
+    float xDY;
+    float xDZ;
+    float xDist;
+    xDZ = p_stCenter1->xZ - p_stCenter2->xZ;
+    xDY = p_stCenter1->xY - p_stCenter2->xY;
+    xDX = p_stCenter1->xX - p_stCenter2->xX;
+    MTH_SQR3_TO(xDist, xDX, xDY, xDZ);
+    return xDist <= (xRadius1 + xRadius2) * (xRadius1 + xRadius2);
 }
 
 unsigned int INT_fn_ulGetPositionPointWithBox(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint)
@@ -607,31 +614,37 @@ unsigned char INT_fn_bFastRejectIntersectSegmentWithTriangle(MTH3D_tdstVector_* 
 
     bGreaterZero = p_stVectAB->xX > 0.0f;
     xSegment = bGreaterZero ? p_stVertexA->xX : stVertexB.xX;
-    xTriangle = ((p_stVertex1->xX > p_stVertex2->xX && p_stVertex1->xX > p_stVertex3->xX) ? p_stVertex1->xX : (p_stVertex2->xX > p_stVertex3->xX ? p_stVertex2->xX : p_stVertex3->xX));
+    xTriangle = ((p_stVertex1->xX > p_stVertex2->xX
+        && p_stVertex1->xX > p_stVertex3->xX) ? p_stVertex1->xX : (p_stVertex2->xX > p_stVertex3->xX ? p_stVertex2->xX : p_stVertex3->xX));
     if (xTriangle < xSegment)
         return 0;
     xSegment = bGreaterZero ? stVertexB.xX : p_stVertexA->xX;
-    xTriangle = ((p_stVertex1->xX < p_stVertex2->xX && p_stVertex1->xX < p_stVertex3->xX) ? p_stVertex1->xX : (p_stVertex2->xX < p_stVertex3->xX ? p_stVertex2->xX : p_stVertex3->xX));
+    xTriangle = ((p_stVertex1->xX < p_stVertex2->xX
+        && p_stVertex1->xX < p_stVertex3->xX) ? p_stVertex1->xX : (p_stVertex2->xX < p_stVertex3->xX ? p_stVertex2->xX : p_stVertex3->xX));
     if (xSegment < xTriangle)
         return 0;
 
     bGreaterZero = p_stVectAB->xY > 0.0f;
     xSegment = bGreaterZero ? p_stVertexA->xY : stVertexB.xY;
-    xTriangle = ((p_stVertex1->xY > p_stVertex2->xY && p_stVertex1->xY > p_stVertex3->xY) ? p_stVertex1->xY : (p_stVertex2->xY > p_stVertex3->xY ? p_stVertex2->xY : p_stVertex3->xY));
+    xTriangle = ((p_stVertex1->xY > p_stVertex2->xY
+        && p_stVertex1->xY > p_stVertex3->xY) ? p_stVertex1->xY : (p_stVertex2->xY > p_stVertex3->xY ? p_stVertex2->xY : p_stVertex3->xY));
     if (xTriangle < xSegment)
         return 0;
     xSegment = bGreaterZero ? stVertexB.xY : p_stVertexA->xY;
-    xTriangle = ((p_stVertex1->xY < p_stVertex2->xY && p_stVertex1->xY < p_stVertex3->xY) ? p_stVertex1->xY : (p_stVertex2->xY < p_stVertex3->xY ? p_stVertex2->xY : p_stVertex3->xY));
+    xTriangle = ((p_stVertex1->xY < p_stVertex2->xY
+        && p_stVertex1->xY < p_stVertex3->xY) ? p_stVertex1->xY : (p_stVertex2->xY < p_stVertex3->xY ? p_stVertex2->xY : p_stVertex3->xY));
     if (xSegment < xTriangle)
         return 0;
 
     bGreaterZero = p_stVectAB->xZ > 0.0f;
     xSegment = bGreaterZero ? p_stVertexA->xZ : stVertexB.xZ;
-    xTriangle = ((p_stVertex1->xZ > p_stVertex2->xZ && p_stVertex1->xZ > p_stVertex3->xZ) ? p_stVertex1->xZ : (p_stVertex2->xZ > p_stVertex3->xZ ? p_stVertex2->xZ : p_stVertex3->xZ));
+    xTriangle = ((p_stVertex1->xZ > p_stVertex2->xZ
+        && p_stVertex1->xZ > p_stVertex3->xZ) ? p_stVertex1->xZ : (p_stVertex2->xZ > p_stVertex3->xZ ? p_stVertex2->xZ : p_stVertex3->xZ));
     if (xTriangle < xSegment)
         return 0;
     xSegment = bGreaterZero ? stVertexB.xZ : p_stVertexA->xZ;
-    xTriangle = ((p_stVertex1->xZ < p_stVertex2->xZ && p_stVertex1->xZ < p_stVertex3->xZ) ? p_stVertex1->xZ : (p_stVertex2->xZ < p_stVertex3->xZ ? p_stVertex2->xZ : p_stVertex3->xZ));
+    xTriangle = ((p_stVertex1->xZ < p_stVertex2->xZ
+        && p_stVertex1->xZ < p_stVertex3->xZ) ? p_stVertex1->xZ : (p_stVertex2->xZ < p_stVertex3->xZ ? p_stVertex2->xZ : p_stVertex3->xZ));
     if (xSegment < xTriangle)
         return 0;
 
@@ -679,7 +692,9 @@ unsigned char INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_stVertex
         {
             xT = -(xDivid / xDotProdPara);
 
-            p_stHit->xX = p_stVertexA->xX + xT * p_stVectAB->xX; p_stHit->xY = p_stVertexA->xY + xT * p_stVectAB->xY; p_stHit->xZ = p_stVertexA->xZ + xT * p_stVectAB->xZ;
+            p_stHit->xX = p_stVertexA->xX + xT * p_stVectAB->xX;
+            p_stHit->xY = p_stVertexA->xY + xT * p_stVectAB->xY;
+            p_stHit->xZ = p_stVertexA->xZ + xT * p_stVectAB->xZ;
 
             if (INT_fn_bGetPointInTriangle(p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal))
             {
@@ -777,7 +792,11 @@ unsigned char INT_fn_bDetectIntersectSegmentWithTriangle(MTH3D_tdstVector_* p_st
 unsigned char INT_fn_bGetInclusionPointInSphere(MTH3D_tdstVector_* p_stPoint, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
 {
     float xDx, xDy, xDz, xSqrNorm;
-    xDz = p_stPoint->xZ - p_stSphereCenter->xZ; xDy = p_stPoint->xY - p_stSphereCenter->xY; xDx = p_stPoint->xX - p_stSphereCenter->xX; MTH_SQR3_TO(xSqrNorm, xDx, xDy, xDz); return (xSqrNorm <= xSphereRadius * xSphereRadius);
+    xDz = p_stPoint->xZ - p_stSphereCenter->xZ;
+    xDy = p_stPoint->xY - p_stSphereCenter->xY;
+    xDx = p_stPoint->xX - p_stSphereCenter->xX;
+    MTH_SQR3_TO(xSqrNorm, xDx, xDy, xDz);
+    return (xSqrNorm <= xSphereRadius * xSphereRadius);
 }
 
 /* Scoped optimization_level 4 gives retail's FPRs for p_stVect12->xZ (f9) and
@@ -872,7 +891,9 @@ unsigned char INT_fn_bIntersectSegmentWithSphere(MTH3D_tdstVector_* p_stVertex1,
         if (xT >= 0.0f && xT <= 1.0f)
         {
             *p_xT = xT;
-            p_stHit->xX = p_stVertex1->xX + xT * p_stVect12->xX; p_stHit->xY = p_stVertex1->xY + xT * p_stVect12->xY; p_stHit->xZ = p_stVertex1->xZ + xT * p_stVect12->xZ;
+            p_stHit->xX = p_stVertex1->xX + xT * p_stVect12->xX;
+            p_stHit->xY = p_stVertex1->xY + xT * p_stVect12->xY;
+            p_stHit->xZ = p_stVertex1->xZ + xT * p_stVect12->xZ;
             MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
             xInvR = 1.0f / xSphereRadius;
             MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
@@ -883,7 +904,9 @@ unsigned char INT_fn_bIntersectSegmentWithSphere(MTH3D_tdstVector_* p_stVertex1,
         if (xT1 >= 0.0f && xT1 <= 1.0f)
         {
             *p_xT = xT1;
-            p_stHit->xX = p_stVertex1->xX + xT1 * p_stVect12->xX; p_stHit->xY = p_stVertex1->xY + xT1 * p_stVect12->xY; p_stHit->xZ = p_stVertex1->xZ + xT1 * p_stVect12->xZ;
+            p_stHit->xX = p_stVertex1->xX + xT1 * p_stVect12->xX;
+            p_stHit->xY = p_stVertex1->xY + xT1 * p_stVect12->xY;
+            p_stHit->xZ = p_stVertex1->xZ + xT1 * p_stVect12->xZ;
             MTH3D_M_vSubVector(p_stNormal, p_stHit, p_stSphereCenter);
             xInvR = 1.0f / xSphereRadius;
             MTH3D_M_vMulScalarVector(p_stNormal, xInvR, p_stNormal);
@@ -1057,11 +1080,15 @@ unsigned char INT_fn_bIntersectSegmentWithCylinder(MTH3D_tdstVector_* p_stVertex
     if (!(stVertex2.xX == p_stVect12->xX && stVertex2.xY == p_stVect12->xY && stVertex2.xZ == p_stVect12->xZ))
     {
 
-        stVertex2.xX -= p_stVect12->xX; stVertex2.xY -= p_stVect12->xY; stVertex2.xZ -= p_stVect12->xZ;
+        stVertex2.xX -= p_stVect12->xX;
+        stVertex2.xY -= p_stVect12->xY;
+        stVertex2.xZ -= p_stVect12->xZ;
 
         xM = xDotV1A * xInvNorm;
         MTH3D_M_vMulScalarVector(&stW, xM, p_stVectAB);
-        stW.xX -= stVertexB.xX; stW.xY -= stVertexB.xY; stW.xZ -= stVertexB.xZ;
+        stW.xX -= stVertexB.xX;
+        stW.xY -= stVertexB.xY;
+        stW.xZ -= stVertexB.xZ;
 
         xA = MTH_xDot3R(stVertex2.xX, stVertex2.xX, stVertex2.xY, stVertex2.xY, stVertex2.xZ, stVertex2.xZ);
         xB = MTH_xDot3R(stVertex2.xX, stW.xX, stVertex2.xY, stW.xY, stVertex2.xZ, stW.xZ);

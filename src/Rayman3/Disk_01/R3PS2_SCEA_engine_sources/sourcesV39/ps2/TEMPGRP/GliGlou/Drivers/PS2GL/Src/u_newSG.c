@@ -79,7 +79,8 @@ void J_New_GetParticleSpriteFromInterpolatedPoints(float (*pParticles)[4], J_New
 
 /* The functions below are in their original source-line order (retail
  * emits them in reverse); these prototypes keep earlier calls valid. */
-unsigned int J_New_CreateParticlesOnFace(float (*pParticles)[4], unsigned int MaxParticles, J_New_ParticleFace_* pFace, float _fU, float _fV, float NoiseLevel);
+unsigned int J_New_CreateParticlesOnFace(float (*pParticles)[4], unsigned int MaxParticles, J_New_ParticleFace_* pFace, float _fU,
+    float _fV, float NoiseLevel);
 void J_New_GetInterpolPointOnEdge(J_New_ParticleFace_* pFace, J_New_InterpolPoint_* pPoint, unsigned int Edge, float U);
 
 void J_New_GetInterpolPointOnEdge(J_New_ParticleFace_* pFace, J_New_InterpolPoint_* pPoint, unsigned int Edge, float U)
@@ -97,10 +98,26 @@ void J_New_GetInterpolPointOnEdge(J_New_ParticleFace_* pFace, J_New_InterpolPoin
     float* pUV1;
 
     /* Edge selects the (p1, p2) vertex pair of the triangle face. */
-    if (Edge == 0) { p1 = 0; p2 = 1; }
-    else if (Edge == 1) { p1 = 1; p2 = 2; }
-    else if (Edge == 2) { p1 = 2; p2 = 0; }
-    else { p1 = 0; p2 = 1; }
+    if (Edge == 0)
+    {
+        p1 = 0;
+        p2 = 1;
+    }
+    else if (Edge == 1)
+    {
+        p1 = 1;
+        p2 = 2;
+    }
+    else if (Edge == 2)
+    {
+        p1 = 2;
+        p2 = 0;
+    }
+    else
+    {
+        p1 = 0;
+        p2 = 1;
+    }
 
     /* Retail keeps the unfolded pUVs base (addiu a2,a0,0x60) and computes
      * pUV1 after the VU0 block, as in J_GetInterpolPointOnEdge (jparticle.c);
@@ -183,7 +200,8 @@ inline void J_New_LoadNoise(float* pNoise)
         lqc2 vf25, 0(pNoise)
     }
 }
-unsigned int J_New_CreateParticlesOnFace(float (*pParticles)[4], unsigned int MaxParticles, J_New_ParticleFace_* pFace, float _fU, float _fV, float NoiseLevel)
+unsigned int J_New_CreateParticlesOnFace(float (*pParticles)[4], unsigned int MaxParticles, J_New_ParticleFace_* pFace, float _fU,
+    float _fV, float NoiseLevel)
 {
     float MinV;
     float V;

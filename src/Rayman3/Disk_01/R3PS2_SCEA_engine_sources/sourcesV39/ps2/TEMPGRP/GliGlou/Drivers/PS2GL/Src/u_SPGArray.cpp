@@ -622,12 +622,30 @@ extern "C" void* VAC_Create(unsigned int NbSprites);
 
 C_VertexArrayContainer::~C_VertexArrayContainer()
 {
-    if (m_pV[0] != 0) { PS2glLiberator((void*)m_pV[0]); m_pV[0] = 0; }
-    if (m_pV[1] != 0) { PS2glLiberator((void*)m_pV[1]); m_pV[1] = 0; }
-    if (m_pC[0] != 0) { PS2glLiberator((void*)m_pC[0]); m_pC[0] = 0; }
-    if (m_pC[1] != 0) { PS2glLiberator((void*)m_pC[1]); m_pC[1] = 0; }
-    if (m_pT[0] != 0) { PS2glLiberator((void*)m_pT[0]); m_pT[0] = 0; }
-    if (m_pT[1] != 0) { PS2glLiberator((void*)m_pT[1]); m_pT[1] = 0; }
+    if (m_pV[0] != 0) {
+        PS2glLiberator((void*)m_pV[0]);
+        m_pV[0] = 0;
+    }
+    if (m_pV[1] != 0) {
+        PS2glLiberator((void*)m_pV[1]);
+        m_pV[1] = 0;
+    }
+    if (m_pC[0] != 0) {
+        PS2glLiberator((void*)m_pC[0]);
+        m_pC[0] = 0;
+    }
+    if (m_pC[1] != 0) {
+        PS2glLiberator((void*)m_pC[1]);
+        m_pC[1] = 0;
+    }
+    if (m_pT[0] != 0) {
+        PS2glLiberator((void*)m_pT[0]);
+        m_pT[0] = 0;
+    }
+    if (m_pT[1] != 0) {
+        PS2glLiberator((void*)m_pT[1]);
+        m_pT[1] = 0;
+    }
 }
 
 void C_VertexArrayContainer::SetMatrix(float (*pMatrix)[4][4])

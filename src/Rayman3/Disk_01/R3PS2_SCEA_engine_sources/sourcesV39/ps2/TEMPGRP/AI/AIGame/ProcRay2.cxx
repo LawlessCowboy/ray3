@@ -724,7 +724,8 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstVector_* p_stVtmp;
     MTH4D_tdstMatrix_* p_stMatrix;
 
-    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
     *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
@@ -743,7 +744,9 @@ asm {
         sqc2 vf6, 0x0(p_stVtmp)
     }
 asm { .set reorder }
-    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX;
+    ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY;
+    ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
 }
 
 extern "C" void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject_*);
@@ -849,7 +852,9 @@ tdstNodeInterpret_* fn_p_stCode4FormateTexte(HIE_tdstSuperObject_* p_SuperObjPer
         {
             if (*p_szStringFormat == '%')
             {
-                if (((p_szStringFormat[1] == 'y') || (p_szStringFormat[1] == 'Y')) && ((p_szStringFormat[2] == 'y') || (p_szStringFormat[2] == 'Y')) && ((p_szStringFormat[3] == 'y') || (p_szStringFormat[3] == 'Y')))
+                if (((p_szStringFormat[1] == 'y') || (p_szStringFormat[1] == 'Y'))
+                    && ((p_szStringFormat[2] == 'y') || (p_szStringFormat[2] == 'Y'))
+                    && ((p_szStringFormat[3] == 'y') || (p_szStringFormat[3] == 'Y')))
                 {
                     sprintf(szTempString, "%04d", ulYear);
                     p_szStringFormat[0] = szTempString[0];
@@ -895,7 +900,8 @@ tdstNodeInterpret_* fn_p_stCode4FormateTexte(HIE_tdstSuperObject_* p_SuperObjPer
                 }
                 else
                 {
-                    if (((p_szStringFormat[1] == 'i') || (p_szStringFormat[1] == 'I')) && ((p_szStringFormat[2] == 'i') || (p_szStringFormat[2] == 'I')))
+                    if (((p_szStringFormat[1] == 'i') || (p_szStringFormat[1] == 'I'))
+                        && ((p_szStringFormat[2] == 'i') || (p_szStringFormat[2] == 'I')))
                     {
                         sprintf(szTempString, "%03d", ulMilliSecond);
                         p_szStringFormat[0] = szTempString[0];
@@ -1383,7 +1389,8 @@ tdstNodeInterpret_* fn_p_stSPOSuperimpoed(HIE_tdstSuperObject_* p_SuperObjPerso,
         {
             float xX = (float)lX / 1000.0f;
             float xY = (float)lY / 1000.0f;
-            GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[ViewportIndex], &stVertex, xX, xY, (float)stParam.uParam.lValue / 1000.0f);
+            GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[ViewportIndex], &stVertex, xX, xY,
+                (float)stParam.uParam.lValue / 1000.0f);
         }
         if (hMatrix->eType == MAT_eTransform_Identity)
             hMatrix->eType = MAT_eTransform_Translation;
@@ -1431,12 +1438,16 @@ tdstNodeInterpret_* fn_p_stSPOSuperimpoed(HIE_tdstSuperObject_* p_SuperObjPerso,
         lBottom = stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         fRate = (float)lLeft / 1000.0f;
-        lLeft = (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight * fRate);
+        lLeft = (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix
+            + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight * fRate);
         fRate = (float)lBottom / 1000.0f;
-        lBottom = (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight * fRate);
-        lTop = (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth * ((float)lTop / 1000.0f) + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix);
+        lBottom = (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix
+            + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight * fRate);
+        lTop = (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth * ((float)lTop / 1000.0f)
+            + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix);
         fRate = (float)stParam.uParam.lValue / 1000.0f;
-        HIE_fn_SO_SetSuperImposedClipping(hNewSuperObjPerso, lLeft, lTop, lBottom, (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth * fRate));
+        HIE_fn_SO_SetSuperImposedClipping(hNewSuperObjPerso, lLeft, lTop, lBottom,
+            (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth * fRate));
         return p_stTree;
     case eProc_ResetSuperimposedClipping:
         HIE_fn_SO_UnsetSuperImposedClipping(hNewSuperObjPerso);
@@ -1631,10 +1642,16 @@ tdstNodeInterpret_* fn_p_stTurnToPosition(HIE_tdstSuperObject_* p_SuperObjPerso,
         float xSq;
         xAngle = AI_xDot3(stRef.xX, xX, stRef.xY, xY, stRef.xZ, xZ);
         xSq = AI_xNorm3(xX, xY, xZ);
-        xAngle = xAngle / xSq; xAngle = acosf(xAngle);
+        xAngle = xAngle / xSq;
+        xAngle = acosf(xAngle);
     }
     if ((int)eProcId == eProc_TurnToPositionSpeed)
-        { float xK; float xK2; xK = xK2 = 0.001f; xMaxAngle = xMaxAngle * (xK * (float)g_stEngineStructure.ulUsefulDeltaTime); }
+        {
+            float xK;
+            float xK2;
+            xK = xK2 = 0.001f;
+            xMaxAngle = xMaxAngle * (xK * (float)g_stEngineStructure.ulUsefulDeltaTime);
+        }
     xAngle = AI_xMin(xAngle, xMaxAngle);
     {
         float xZ;
@@ -1731,7 +1748,8 @@ tdstNodeInterpret_* fn_p_stSortArray(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
     int lType;
     int (*p_fnCompare)(void*, void*);
     tdstDsgMem_* p_stDsgMem = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem;
-    p_stArray = (tdstArray_*)((char*)p_stDsgMem->p_cDsgMemBuffer + (*p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[p_stTree->uDummy.uParam.ucValue].ulOffsetInDsgMem);
+    p_stArray = (tdstArray_*)((char*)p_stDsgMem->p_cDsgMemBuffer
+        + (*p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[p_stTree->uDummy.uParam.ucValue].ulOffsetInDsgMem);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree + 1, &stParam);
     lNbElements = stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2016,7 +2034,8 @@ tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_Su
     {
         ucVarId = p_stTree->uDummy.uParam.ucValue;
         p_stTree++;
-        p_stArray = (tdstArray_*)((char*)p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
+        p_stArray = (tdstArray_*)((char*)p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer
+            + (*p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
         ulMyVarSize = p_stArray->ucMaxSize;
         eDsgVarTypeId = p_stArray->eType;
         for (ul = 0; ul < ulMyVarSize; ul++)
@@ -2108,7 +2127,8 @@ tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_Super
     {
         ucVarId = p_stTree->uDummy.uParam.ucValue;
         p_stTree++;
-        p_stArray = (tdstArray_*)((char*)p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
+        p_stArray = (tdstArray_*)((char*)p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer
+            + (*p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
         ulMyVarSize = p_stArray->ucMaxSize;
         eDsgVarTypeId = p_stArray->eType;
         for (ul = 0; ul < ulMyVarSize; ul++)
@@ -2179,9 +2199,21 @@ tdstNodeInterpret_* fn_p_stSetSPOCoordinates(HIE_tdstSuperObject_* p_SuperObjPer
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hSpo = (HIE_tdstSuperObject_*)stParam.uParam.pValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    { MAT_tdstTransformation_* pMatrix = hSpo->hGlobalMatrix; stCoordinatesBefore.auWords[0] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[0]; stCoordinatesBefore.auWords[1] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[1]; stCoordinatesBefore.auWords[2] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[2]; }
+    {
+        MAT_tdstTransformation_* pMatrix = hSpo->hGlobalMatrix;
+        stCoordinatesBefore.auWords[0] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[0];
+        stCoordinatesBefore.auWords[1] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[1];
+        stCoordinatesBefore.auWords[2] = ((tduVectorWords_*)&pMatrix->stTransformMatrix.stCol_3)->auWords[2];
+    }
     MTH3D_M_vSubVector(&stTranslation, &stParam.uParam.stVectorValue, &stCoordinatesBefore.stVector);
-    { MAT_tdstTransformation_* pMatrix = hSpo->hGlobalMatrix; p_stCoordinatesAfter = (MTH3D_tdstVector_*)&stParam.uParam.stVectorValue; if (pMatrix->eType == MAT_eTransform_Identity) pMatrix->eType = MAT_eTransform_Translation; MTH3D_M_vCopyVector((MTH3D_tdstVector_*)&pMatrix->stTransformMatrix.stCol_3, p_stCoordinatesAfter); pMatrix->stTransformMatrix.stCol_3.xW = 1.0f; }
+    {
+        MAT_tdstTransformation_* pMatrix = hSpo->hGlobalMatrix;
+        p_stCoordinatesAfter = (MTH3D_tdstVector_*)&stParam.uParam.stVectorValue;
+        if (pMatrix->eType == MAT_eTransform_Identity)
+            pMatrix->eType = MAT_eTransform_Translation;
+        MTH3D_M_vCopyVector((MTH3D_tdstVector_*)&pMatrix->stTransformMatrix.stCol_3, p_stCoordinatesAfter);
+        pMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    }
     hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(hSpo);
     GAM_fn_vAddMovedOneToTable(hSpo, &stTranslation);
@@ -2250,28 +2282,32 @@ void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, MTH3D_tdstVect
     xSin = sinf(xRelativeAngle);
     switch (iProcId)
     {
-    case eProc_RotateSPOAroundX: case eProc_RotateSPOAroundXType1: case eProc_RotateSPOAroundXType2: case eProc_RotateSPOAroundXType3: case eProc_RotateSPOAroundXType4:
+    case eProc_RotateSPOAroundX:
+        case eProc_RotateSPOAroundXType1: case eProc_RotateSPOAroundXType2: case eProc_RotateSPOAroundXType3: case eProc_RotateSPOAroundXType4:
         MTH3D_M_vSetVectorElements(&stV1, 1.0f, 0.0f, 0.0f);
         MTH3D_M_vSetVectorElements(&stV2, 0.0f, xCos, xSin);
         MTH3D_M_vSetVectorElements(&stV3, 0.0f, -xSin, xCos);
         MAT_fn_vSetIdentity(hRotationMatrix);
         MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
         break;
-    case eProc_RotateSPOAroundY: case eProc_RotateSPOAroundYType1: case eProc_RotateSPOAroundYType2: case eProc_RotateSPOAroundYType3: case eProc_RotateSPOAroundYType4:
+    case eProc_RotateSPOAroundY:
+        case eProc_RotateSPOAroundYType1: case eProc_RotateSPOAroundYType2: case eProc_RotateSPOAroundYType3: case eProc_RotateSPOAroundYType4:
         MTH3D_M_vSetVectorElements(&stV1, xCos, 0.0f, -xSin);
         MTH3D_M_vSetVectorElements(&stV2, 0.0f, 1.0f, 0.0f);
         MTH3D_M_vSetVectorElements(&stV3, xSin, 0.0f, xCos);
         MAT_fn_vSetIdentity(hRotationMatrix);
         MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
         break;
-    case eProc_RotateSPOAroundZ: case eProc_RotateSPOAroundZType1: case eProc_RotateSPOAroundZType2: case eProc_RotateSPOAroundZType3: case eProc_RotateSPOAroundZType4:
+    case eProc_RotateSPOAroundZ:
+        case eProc_RotateSPOAroundZType1: case eProc_RotateSPOAroundZType2: case eProc_RotateSPOAroundZType3: case eProc_RotateSPOAroundZType4:
         MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, 0.0f);
         MTH3D_M_vSetVectorElements(&stV2, -xSin, xCos, 0.0f);
         MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
         MAT_fn_vSetIdentity(hRotationMatrix);
         MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
         break;
-    case eProc_RotateSPOAroundAxis: case eProc_RotateSPOAroundAxisType1: case eProc_RotateSPOAroundAxisType2: case eProc_RotateSPOAroundAxisType3: case eProc_RotateSPOAroundAxisType4:
+    case eProc_RotateSPOAroundAxis:
+        case eProc_RotateSPOAroundAxisType1: case eProc_RotateSPOAroundAxisType2: case eProc_RotateSPOAroundAxisType3: case eProc_RotateSPOAroundAxisType4:
         a = pstAxis->xX;
         b = pstAxis->xY;
         c = pstAxis->xZ;
@@ -2294,8 +2330,12 @@ void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, MTH3D_tdstVect
         }
         else
         {
-            stAxis2.xX = b; stAxis2.xY = AI_xNeg(a); stAxis2.xZ = 0.0f;
-            stAxis3.xZ = -(a * a + b * b); stAxis3.xY = b * c; stAxis3.xX = a * c;
+            stAxis2.xX = b;
+            stAxis2.xY = AI_xNeg(a);
+            stAxis2.xZ = 0.0f;
+            stAxis3.xZ = -(a * a + b * b);
+            stAxis3.xY = b * c;
+            stAxis3.xX = a * c;
             MAT_fn_vSetIdentity(&stAxisToLocalMatrix);
             MAT_fn_vSetRotationVectors(&stAxisToLocalMatrix, &stAxis2, &stAxis3, pstAxis);
             MAT_fn_vNormalize(&stAxisToLocalMatrix);
@@ -2355,7 +2395,19 @@ extern "C" tdstNodeInterpret_* fn_p_stSPORotate(HIE_tdstSuperObject_* p_SuperObj
     case eProc_RotateSPOAroundAxisType4:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         AI_vCopyVectorV(&stAxis, &stParam.uParam.stVectorValue);
-        { float x = stAxis.xX; float y = stAxis.xY; float z = stAxis.xZ; float xS; MTH_SQR3_TO(xS, x, y, z); MTH_SQRT_TO(xNorm, xS); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&stAxis, xNorm, &stAxis); } }
+        {
+            float x = stAxis.xX;
+            float y = stAxis.xY;
+            float z = stAxis.xZ;
+            float xS;
+            MTH_SQR3_TO(xS, x, y, z);
+            MTH_SQRT_TO(xNorm, xS);
+            if (xNorm != 0.0f)
+            {
+                xNorm = 1.0f / xNorm;
+                MTH3D_M_vMulScalarVector(&stAxis, xNorm, &stAxis);
+            }
+        }
         break;
     }
     fn_vComputeRotationMatrix(eProcId, xRelativeAngle, &stAxis, &stRotationMatrix);
@@ -2465,7 +2517,8 @@ tdstNodeInterpret_* fn_p_stSPOChangeSighting(HIE_tdstSuperObject_* p_SuperObjPer
     *(AI_tdstRawMatrix_*)&stMatrixBefore = *(AI_tdstRawMatrix_*)hMatrix;
     switch (eProcedureId)
     {
-    case eProc_ChangeSPOSighting: case eProc_ChangeSPOSightingType1: case eProc_ChangeSPOSightingType2: case eProc_ChangeSPOSightingType3: case eProc_ChangeSPOSightingType4:
+    case eProc_ChangeSPOSighting:
+        case eProc_ChangeSPOSightingType1: case eProc_ChangeSPOSightingType2: case eProc_ChangeSPOSightingType3: case eProc_ChangeSPOSightingType4:
         stSightVector.xZ = 0.0f;
         if ((stSightVector.xX == 0.0f) && (stSightVector.xY == 0.0f) && (stSightVector.xZ == 0.0f))
         {
@@ -2500,7 +2553,8 @@ tdstNodeInterpret_* fn_p_stSPOChangeSighting(HIE_tdstSuperObject_* p_SuperObjPer
         hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
         HIE_fn_vComputeNewRelativeMatrix(hSpo);
         break;
-    case eProc_ChangeSPOAnySighting: case eProc_ChangeSPOAnySightingType1: case eProc_ChangeSPOAnySightingType2: case eProc_ChangeSPOAnySightingType3: case eProc_ChangeSPOAnySightingType4:
+    case eProc_ChangeSPOAnySighting:
+        case eProc_ChangeSPOAnySightingType1: case eProc_ChangeSPOAnySightingType2: case eProc_ChangeSPOAnySightingType3: case eProc_ChangeSPOAnySightingType4:
         if ((stSightVector.xX == 0.0f) && (stSightVector.xY == 0.0f) && (stSightVector.xZ == 0.0f))
         {
             stSightVector.xX = AI_xNeg(stV2.xX);

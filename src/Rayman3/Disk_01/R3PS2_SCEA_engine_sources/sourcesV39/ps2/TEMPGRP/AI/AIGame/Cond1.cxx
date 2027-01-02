@@ -560,7 +560,9 @@ tdstNodeInterpret_* fn_p_stNullVector(HIE_tdstSuperObject_* p_SuperObjPerso, tds
 /* Word-copy of a vector through a union, as in Procedu1.cxx: MWCC loads all
  * three floats before storing them (a plain struct copy interleaves). */
 union tduVector3Words { MTH3D_tdstVector_ v; unsigned int w[3]; };
-inline void AI_vCopyVectorF(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pSrc) { *(tduVector3Words*)_pDst = *(tduVector3Words*)_pSrc; }
+inline void AI_vCopyVectorF(MTH3D_tdstVector_* _pDst, MTH3D_tdstVector_* _pSrc) {
+    *(tduVector3Words*)_pDst = *(tduVector3Words*)_pSrc;
+}
 
 tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
@@ -640,7 +642,17 @@ tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso,
             AI_tdstMind_* p_stMind;
             unsigned char ucVectorId;
 
-            { HIE_tdstSuperObject_* p_stResultOwnerPerso; if (p_stTree->eType == 2) { p_stTree++; p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &p_stResultOwnerPerso); } else p_stResultOwnerPerso = p_SuperObjPerso; p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; ucVectorId = p_stTree->uDummy.uParam.ucValue; p_stTree++; }
+            {
+                HIE_tdstSuperObject_* p_stResultOwnerPerso;
+                if (p_stTree->eType == 2) {
+                    p_stTree++;
+                    p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &p_stResultOwnerPerso);
+                } else
+                    p_stResultOwnerPerso = p_SuperObjPerso;
+                p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+                ucVectorId = p_stTree->uDummy.uParam.ucValue;
+                p_stTree++;
+            }
 
             AI_vCopyVectorF(&stParam.uParam.stVectorValue, &pstDynamic->m_tdstDynamicsComplexBlock.m_stFallTranslation);
             stParam.eType = E_vt_Vector;

@@ -107,7 +107,10 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2
         }
         else
         {
-            _p_stResult->stRot[0] = a4_xQuater1[0]; _p_stResult->stRot[1] = a4_xQuater1[1]; _p_stResult->stRot[2] = a4_xQuater1[2]; _p_stResult->stRot[3] = a4_xQuater1[3];
+            _p_stResult->stRot[0] = a4_xQuater1[0];
+            _p_stResult->stRot[1] = a4_xQuater1[1];
+            _p_stResult->stRot[2] = a4_xQuater1[2];
+            _p_stResult->stRot[3] = a4_xQuater1[3];
         }
     }
     else
@@ -119,12 +122,20 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2
 
     if ((_xT != 0.0f) || !(_p_stKey1->uwMask & 0x40) || !(_p_stKey1->uwMask & 0x2000))
     {
-        _p_stResult->stVecSca.xX = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[0] + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfScaleValues])[0] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[0]); _p_stResult->stVecSca.xY = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[1] + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfScaleValues])[1] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[1]); _p_stResult->stVecSca.xZ = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[2] + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfScaleValues])[2] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[2]);
+        _p_stResult->stVecSca.xX = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[0]
+            + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfScaleValues])[0] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[0]);
+        _p_stResult->stVecSca.xY = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[1]
+            + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfScaleValues])[1] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[1]);
+        _p_stResult->stVecSca.xZ = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[2]
+            + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfScaleValues])[2] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues])[2]);
         if ((_xT == 0.0f) || (_p_stKey1->uwMask & 0x2))
         {
             if (_p_stKey1->uwMask & 0x20)
             {
-                _p_stResult->stRotSca[0] = a4_xQuater1[0]; _p_stResult->stRotSca[1] = a4_xQuater1[1]; _p_stResult->stRotSca[2] = a4_xQuater1[2]; _p_stResult->stRotSca[3] = a4_xQuater1[3];
+                _p_stResult->stRotSca[0] = a4_xQuater1[0];
+                _p_stResult->stRotSca[1] = a4_xQuater1[1];
+                _p_stResult->stRotSca[2] = a4_xQuater1[2];
+                _p_stResult->stRotSca[3] = a4_xQuater1[3];
             }
             else
             {
@@ -147,7 +158,10 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2
         }
         else
         {
-            _p_stResult->stRotSca[0] = a4_xQuater1[0]; _p_stResult->stRotSca[1] = a4_xQuater1[1]; _p_stResult->stRotSca[2] = a4_xQuater1[2]; _p_stResult->stRotSca[3] = a4_xQuater1[3];
+            _p_stResult->stRotSca[0] = a4_xQuater1[0];
+            _p_stResult->stRotSca[1] = a4_xQuater1[1];
+            _p_stResult->stRotSca[2] = a4_xQuater1[2];
+            _p_stResult->stRotSca[3] = a4_xQuater1[3];
             A3X_M_CopyVector3(&_p_stResult->stVecSca, &gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues]);
         }
     }
@@ -155,11 +169,20 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame_* _p_stKey1, tdstKeyFrame_* _p_stKey2
     if ((_xT == 0.0f) || (_p_stKey1->uwNumOfPosition == _p_stKey2->uwNumOfPosition) || ((_p_stKey1->uwMask & 0x2000) == 0x2000))
     {
         A3X_M_CopyVector3(&_p_stResult->stPos, &gp_a3_xVectors[_p_stKey1->uwNumOfPosition]);
-        _p_stResult->stPos.xX += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[0]; _p_stResult->stPos.xY += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[1]; _p_stResult->stPos.xZ += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[2];
+        _p_stResult->stPos.xX += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[0];
+        _p_stResult->stPos.xY += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[1];
+        _p_stResult->stPos.xZ += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[2];
     }
     else
     {
-        _p_stResult->stPos.xX = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[0] + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfPosition])[0] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[0]); _p_stResult->stPos.xY = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[1] + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfPosition])[1] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[1]); _p_stResult->stPos.xZ = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[2] + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfPosition])[2] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[2]);
-        _p_stResult->stPos.xX += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[0]; _p_stResult->stPos.xY += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[1]; _p_stResult->stPos.xZ += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[2];
+        _p_stResult->stPos.xX = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[0]
+            + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfPosition])[0] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[0]);
+        _p_stResult->stPos.xY = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[1]
+            + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfPosition])[1] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[1]);
+        _p_stResult->stPos.xZ = ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[2]
+            + _xT * (((float*)&gp_a3_xVectors[_p_stKey2->uwNumOfPosition])[2] - ((float*)&gp_a3_xVectors[_p_stKey1->uwNumOfPosition])[2]);
+        _p_stResult->stPos.xX += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[0];
+        _p_stResult->stPos.xY += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[1];
+        _p_stResult->stPos.xZ += ((float*)&gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos])[2];
     }
 }

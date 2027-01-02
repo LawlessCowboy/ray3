@@ -1075,7 +1075,8 @@ void CAM_fn_vInvalidateViewports(void)
     for (i = 3; i >= 0; i--)
     {
         p_stViewport = CAM_fn_p_stGetViewportManagement(i);
-        if (p_stViewport->hCamera && !fn_bIsInFix(p_stViewport->hCamera->ulTypeOfLinkedObject != 2 ? NULL : p_stViewport->hCamera->hLinkedObject.p_stCharacter))
+        if (p_stViewport->hCamera
+            && !fn_bIsInFix(p_stViewport->hCamera->ulTypeOfLinkedObject != 2 ? NULL : p_stViewport->hCamera->hLinkedObject.p_stCharacter))
             p_stViewport->bValid = 0;
     }
 }
@@ -1094,7 +1095,10 @@ void CAM_fn_vActualizeAViewport(int _lViewport)
     GLI_tdstCamera_* p_Camera;
     MAT_tdstTransformation_* p_stGlobalMatrix;
 
-    if ((_lViewport >= 5) || (_lViewport < 0)) p_stViewport = NULL; else p_stViewport = &g_stEngineStructure.a_hViewportArray[_lViewport];
+    if ((_lViewport >= 5) || (_lViewport < 0))
+        p_stViewport = NULL;
+    else
+        p_stViewport = &g_stEngineStructure.a_hViewportArray[_lViewport];
     hCamera = p_stViewport->hCamera;
     if (hCamera)
     {
@@ -1152,14 +1156,19 @@ void CAM_fn_vCameraManagement(void)
 
     if (g_DEMO_KeybTest != 2)
     {
-        p_stNodeCamera = g_stEngineStructure.hCameraList.hFirstElementDyn; i = 0; if (p_stNodeCamera)
+        p_stNodeCamera = g_stEngineStructure.hCameraList.hFirstElementDyn;
+        i = 0;
+        if (p_stNodeCamera)
         {
             do
             {
                 if (p_stNodeCamera)
                 {
                     hCamera = p_stNodeCamera->p_stSuperObjectCamera;
-                    if (hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->ucVolIAFlags & 1) hIntCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hWork; else hIntCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent;
+                    if (hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->ucVolIAFlags & 1)
+                        hIntCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hWork;
+                    else
+                        hIntCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent;
                     if (hIntCineinfo->bIsActive || hIntCineinfo->eTypeOfViewport != CAM_e_NoViewport)
                     {
                         if (hIntCineinfo->eTypeOfViewport != CAM_e_NoViewport)

@@ -102,7 +102,8 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
     *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
@@ -118,7 +119,9 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
-    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX;
+    ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY;
+    ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
 }
 
 inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
@@ -213,7 +216,8 @@ inline void MAT_M_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransforma
     MTH4D_tdstVector_* p_stVtmp;
     MTH4D_tdstMatrix_* p_stMatrix;
 
-    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
     *(unsigned int*)&Vtmp.xX = *(unsigned int*)&VectA->xX; *(unsigned int*)&Vtmp.xY = *(unsigned int*)&VectA->xY; *(unsigned int*)&Vtmp.xZ = *(unsigned int*)&VectA->xZ;
     asm { .set noreorder }
     asm {
@@ -231,7 +235,9 @@ inline void MAT_M_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransforma
         sqc2 vf6, 0x0(p_stVtmp)
     }
     asm { .set reorder }
-    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX;
+    ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY;
+    ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
 }
 
 inline unsigned char HIE_fn_SO_bHasABoxBoundingVolume(HIE_tdstSuperObject_* _hSprObj)
@@ -241,7 +247,8 @@ inline unsigned char HIE_fn_SO_bHasABoxBoundingVolume(HIE_tdstSuperObject_* _hSp
 
 inline float MAT_M_xGetMaxScale(MAT_tdstTransformation_* _hTransform)
 {
-    if (_hTransform->eType == MAT_eTransform_Identity || _hTransform->eType == MAT_eTransform_Translation || _hTransform->eType == MAT_eTransform_Rotation)
+    if (_hTransform->eType == MAT_eTransform_Identity || _hTransform->eType == MAT_eTransform_Translation
+        || _hTransform->eType == MAT_eTransform_Rotation)
         return 1.0f;
     return MAT_fn_xGetMaxScaleNonOpt(_hTransform);
 }
@@ -309,8 +316,12 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVer
             p_stMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
             p_stMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
 
-            stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX; stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY; stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
-            stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX; stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY; stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
+            stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX;
+            stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY;
+            stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
+            stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX;
+            stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY;
+            stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
         }
     }
     else
@@ -403,7 +414,8 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector_* p_stVer
         {
             if (hChild->ulTypeOfLinkedObject != 2)
             {
-                cTempResult = HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, hChild, cTypeOfSearch, a_lTempHandleOnResult, &TempNb);
+                cTempResult = HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, hChild, cTypeOfSearch,
+                    a_lTempHandleOnResult, &TempNb);
                 if (cTypeOfSearch == 0)
                 {
                     if (cTempResult != 0)

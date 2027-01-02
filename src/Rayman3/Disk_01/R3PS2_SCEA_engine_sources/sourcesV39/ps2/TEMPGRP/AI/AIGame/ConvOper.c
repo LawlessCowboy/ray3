@@ -94,5 +94,6 @@ tdstOperatorEntry_ a_stOperatorTable[29] = {
 
 tdstNodeInterpret_* fn_p_stEvalOperator(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    return a_stOperatorTable[p_stTree->uDummy.uId.eOperatorId].p_fn_p_stOperatorFunction(p_SuperObjPerso, (tdstNodeInterpret_ *)((unsigned char *)p_stTree + 8), p_stValue);
+    return a_stOperatorTable[p_stTree->uDummy.uId.eOperatorId].p_fn_p_stOperatorFunction(p_SuperObjPerso,
+        (tdstNodeInterpret_ *)((unsigned char *)p_stTree + 8), p_stValue);
 }

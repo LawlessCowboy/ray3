@@ -63,14 +63,18 @@ inline float MTH_M_xMax(float _xA, float _xB)
 
 void COL_fn_vMinMaxBox2VerticesBox(MTH3D_tdstVector_* a8_stBoxDest, MTH3D_tdstVector_* p_stMinPoint, MTH3D_tdstVector_* p_stMaxPoint)
 {
-    a8_stBoxDest[0].xX = p_stMinPoint->xX; a8_stBoxDest[0].xY = p_stMinPoint->xY; a8_stBoxDest[0].xZ = p_stMinPoint->xZ;
+    a8_stBoxDest[0].xX = p_stMinPoint->xX;
+    a8_stBoxDest[0].xY = p_stMinPoint->xY;
+    a8_stBoxDest[0].xZ = p_stMinPoint->xZ;
     MTH3D_M_vSetVectorElements(&a8_stBoxDest[1], p_stMinPoint->xX, p_stMinPoint->xY, p_stMaxPoint->xZ);
     MTH3D_M_vSetVectorElements(&a8_stBoxDest[2], p_stMinPoint->xX, p_stMaxPoint->xY, p_stMinPoint->xZ);
     MTH3D_M_vSetVectorElements(&a8_stBoxDest[3], p_stMinPoint->xX, p_stMaxPoint->xY, p_stMaxPoint->xZ);
     MTH3D_M_vSetVectorElements(&a8_stBoxDest[4], p_stMaxPoint->xX, p_stMinPoint->xY, p_stMinPoint->xZ);
     MTH3D_M_vSetVectorElements(&a8_stBoxDest[5], p_stMaxPoint->xX, p_stMinPoint->xY, p_stMaxPoint->xZ);
     MTH3D_M_vSetVectorElements(&a8_stBoxDest[6], p_stMaxPoint->xX, p_stMaxPoint->xY, p_stMinPoint->xZ);
-    a8_stBoxDest[7].xX = p_stMaxPoint->xX; a8_stBoxDest[7].xY = p_stMaxPoint->xY; a8_stBoxDest[7].xZ = p_stMaxPoint->xZ;
+    a8_stBoxDest[7].xX = p_stMaxPoint->xX;
+    a8_stBoxDest[7].xY = p_stMaxPoint->xY;
+    a8_stBoxDest[7].xZ = p_stMaxPoint->xZ;
 }
 
 void COL_fn_vComputeBoundingBoxOfSphere(MTH3D_tdstVector_* p_stMinBounding, MTH3D_tdstVector_* p_stMaxBounding, MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
@@ -102,7 +106,9 @@ void COL_fn_vComputeBoundingBoxOfSphereAndBox(MTH3D_tdstVector_* p_stMinBounding
 
 unsigned char COL_fn_bDetectCollisionBetweenTwoParallelBoxes(MTH3D_tdstVector_* _p_stFirstBoxMaxPoint, MTH3D_tdstVector_* _p_stFirstBoxMinPoint, MTH3D_tdstVector_* _p_stSecondBoxMaxPoint, MTH3D_tdstVector_* _p_stSecondBoxMinPoint)
 {
-    if ((_p_stSecondBoxMaxPoint->xX > _p_stFirstBoxMinPoint->xX) && (_p_stSecondBoxMinPoint->xX < _p_stFirstBoxMaxPoint->xX) && (_p_stSecondBoxMaxPoint->xY > _p_stFirstBoxMinPoint->xY) && (_p_stSecondBoxMinPoint->xY < _p_stFirstBoxMaxPoint->xY) && (_p_stSecondBoxMaxPoint->xZ > _p_stFirstBoxMinPoint->xZ) && (_p_stSecondBoxMinPoint->xZ < _p_stFirstBoxMaxPoint->xZ))
+    if ((_p_stSecondBoxMaxPoint->xX > _p_stFirstBoxMinPoint->xX) && (_p_stSecondBoxMinPoint->xX < _p_stFirstBoxMaxPoint->xX)
+        && (_p_stSecondBoxMaxPoint->xY > _p_stFirstBoxMinPoint->xY) && (_p_stSecondBoxMinPoint->xY < _p_stFirstBoxMaxPoint->xY)
+        && (_p_stSecondBoxMaxPoint->xZ > _p_stFirstBoxMinPoint->xZ) && (_p_stSecondBoxMinPoint->xZ < _p_stFirstBoxMaxPoint->xZ))
     {
         return 1;
     }

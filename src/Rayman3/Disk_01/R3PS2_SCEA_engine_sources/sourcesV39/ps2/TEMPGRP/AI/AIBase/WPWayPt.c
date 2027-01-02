@@ -69,7 +69,8 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
     MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm {
         lqc2 vf1, 0x0(p_stVtmp)

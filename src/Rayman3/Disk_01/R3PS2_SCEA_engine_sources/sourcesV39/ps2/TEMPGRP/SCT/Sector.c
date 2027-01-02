@@ -100,7 +100,9 @@ void SECT_fn_vGetMaxPointInBorder(SECT_tdstSector_* _hSector, MTH3D_tdstVector_*
 inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* _p_stV)
 {
     float xX, xY, xZ, xResult;
-    xX = _p_stV->xX; xY = _p_stV->xY; xZ = _p_stV->xZ;
+    xX = _p_stV->xX;
+    xY = _p_stV->xY;
+    xZ = _p_stV->xZ;
     asm { mula.s xX, xX }
     asm { madda.s xY, xY }
     asm { madd.s xResult, xZ, xZ }
@@ -112,8 +114,12 @@ inline int SECT_M_bIsInBorderBox(MTH3D_tdstVector_* _p_stPosition, SECT_tdstSect
 {
     MTH3D_tdstVector_ stMin;
     MTH3D_tdstVector_ stMax;
-    ((int*)&stMin)[0] = ((int*)&_hSector->stMinMaxPoints[0])[0]; ((int*)&stMin)[1] = ((int*)&_hSector->stMinMaxPoints[0])[1]; ((int*)&stMin)[2] = ((int*)&_hSector->stMinMaxPoints[0])[2];
-    ((int*)&stMax)[0] = ((int*)&_hSector->stMinMaxPoints[1])[0]; ((int*)&stMax)[1] = ((int*)&_hSector->stMinMaxPoints[1])[1]; ((int*)&stMax)[2] = ((int*)&_hSector->stMinMaxPoints[1])[2];
+    ((int*)&stMin)[0] = ((int*)&_hSector->stMinMaxPoints[0])[0];
+    ((int*)&stMin)[1] = ((int*)&_hSector->stMinMaxPoints[0])[1];
+    ((int*)&stMin)[2] = ((int*)&_hSector->stMinMaxPoints[0])[2];
+    ((int*)&stMax)[0] = ((int*)&_hSector->stMinMaxPoints[1])[0];
+    ((int*)&stMax)[1] = ((int*)&_hSector->stMinMaxPoints[1])[1];
+    ((int*)&stMax)[2] = ((int*)&_hSector->stMinMaxPoints[1])[2];
     if (_p_stPosition->xX < stMin.xX || _p_stPosition->xX > stMax.xX)
         return 0;
     if (_p_stPosition->xY < stMin.xY || _p_stPosition->xY > stMax.xY)
@@ -162,8 +168,12 @@ int SECT_fn_bIsInBorderBox(MTH3D_tdstVector_* _p_stPosition, SECT_tdstSector_* _
 {
     SECT_tduVectorWords_ stMin;
     SECT_tduVectorWords_ stMax;
-    stMin.i[0] = *(unsigned int*)&_hSector->stMinMaxPoints[0].xX; stMin.i[1] = *(unsigned int*)&_hSector->stMinMaxPoints[0].xY; stMin.i[2] = *(unsigned int*)&_hSector->stMinMaxPoints[0].xZ;
-    stMax.i[0] = *(unsigned int*)&_hSector->stMinMaxPoints[1].xX; stMax.i[1] = *(unsigned int*)&_hSector->stMinMaxPoints[1].xY; stMax.i[2] = *(unsigned int*)&_hSector->stMinMaxPoints[1].xZ;
+    stMin.i[0] = *(unsigned int*)&_hSector->stMinMaxPoints[0].xX;
+    stMin.i[1] = *(unsigned int*)&_hSector->stMinMaxPoints[0].xY;
+    stMin.i[2] = *(unsigned int*)&_hSector->stMinMaxPoints[0].xZ;
+    stMax.i[0] = *(unsigned int*)&_hSector->stMinMaxPoints[1].xX;
+    stMax.i[1] = *(unsigned int*)&_hSector->stMinMaxPoints[1].xY;
+    stMax.i[2] = *(unsigned int*)&_hSector->stMinMaxPoints[1].xZ;
     if (_p_stPosition->xX < stMin.v.xX || _p_stPosition->xX > stMax.v.xX)
         return 0;
     if (_p_stPosition->xY < stMin.v.xY || _p_stPosition->xY > stMax.v.xY)
@@ -257,7 +267,9 @@ void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, MTH3D_tdstVector_* _p_s
 
     if (SECT_M_bIsInBorderBox(_p_stAfterAbsolutePosition, hCurrentSectorObject) && !hCurrentSectorObject->xVirtual)
     {
-        for (iInd = param0->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.lNumberOfElementsOpt, hCollisionNode = param0->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.hFirstElementOpt; iInd > 0; iInd--, hCollisionNode++)
+        for (iInd = param0->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.lNumberOfElementsOpt,
+            hCollisionNode = param0->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.hFirstElementOpt; iInd > 0; iInd--,
+            hCollisionNode++)
         {
             HIE_tdstSuperObject_* hSectorSO = hCollisionNode->hPointerOfSectorSO;
             hSectorObject = hSectorSO->hLinkedObject.p_stSector;
@@ -272,7 +284,9 @@ void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, MTH3D_tdstVector_* _p_s
         return;
     }
 
-    for (iInd = param0->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.lNumberOfElementsOpt, hCollisionNode = param0->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.hFirstElementOpt; iInd > 0; iInd--, hCollisionNode++)
+    for (iInd = param0->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.lNumberOfElementsOpt,
+        hCollisionNode = param0->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.hFirstElementOpt; iInd > 0; iInd--,
+        hCollisionNode++)
     {
         HIE_tdstSuperObject_* hSectorSO = hCollisionNode->hPointerOfSectorSO;
         hSectorObject = hSectorSO->hLinkedObject.p_stSector;

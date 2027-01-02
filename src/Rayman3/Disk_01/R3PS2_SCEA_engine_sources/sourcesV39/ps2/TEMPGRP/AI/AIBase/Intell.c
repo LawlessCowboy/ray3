@@ -673,7 +673,8 @@ tdstNodeInterpret_* fn_p_stEvalMetaAction(HIE_tdstSuperObject_* p_SuperObjPerso,
     tdeMetaActionId_ eMetaActionId;
 
     p_stTreeInit = g_ucIsInMacro ? g_p_stTreeMacro : p_stTree;
-    if ((g_p_stIntelligence->p_stActionTable->ucCurrentEntry = fn_ucIsRuleAndNodeInActionTable(g_p_stIntelligence, g_ucNRule, p_stTreeInit)) < g_p_stIntelligence->p_stActionTable->ucNbEntries)
+    if ((g_p_stIntelligence->p_stActionTable->ucCurrentEntry = fn_ucIsRuleAndNodeInActionTable(g_p_stIntelligence, g_ucNRule,
+        p_stTreeInit)) < g_p_stIntelligence->p_stActionTable->ucNbEntries)
     {
         eMetaActionId = p_stTree->uDummy.uId.eMetaActionId;
         if (p_stTree->uwNodeToSkip)
@@ -686,7 +687,8 @@ tdstNodeInterpret_* fn_p_stEvalMetaAction(HIE_tdstSuperObject_* p_SuperObjPerso,
             p_stTree = fn_p_stSkipArgumentInline(p_stTree);
             p_stTreeInit->uwNodeToSkip = p_stTree - p_stTreeInit;
         }
-        p_stValue->uDummy.uParam.ulValue = fn_ucCallMetaActionFunction(p_SuperObjPerso, eMetaActionId); p_stValue->eType = E_vt_MetaActionReturn;
+        p_stValue->uDummy.uParam.ulValue = fn_ucCallMetaActionFunction(p_SuperObjPerso, eMetaActionId);
+        p_stValue->eType = E_vt_MetaActionReturn;
         bSomethingDone = 1;
         return p_stTree;
     }
@@ -706,7 +708,8 @@ tdstNodeInterpret_* fn_p_stEvalMetaAction(HIE_tdstSuperObject_* p_SuperObjPerso,
         else
         {
             fn_vOnAIErm_M_UpdateLastError(0x18, 0);
-            p_stValue->uDummy.uParam.ulValue = 0; p_stValue->eType = E_vt_MetaActionReturn;
+            p_stValue->uDummy.uParam.ulValue = 0;
+            p_stValue->eType = E_vt_MetaActionReturn;
             return NULL;
         }
     }

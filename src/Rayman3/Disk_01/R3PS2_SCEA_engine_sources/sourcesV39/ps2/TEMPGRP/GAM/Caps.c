@@ -765,7 +765,8 @@ void fn_vChangeEngineMode(unsigned char eNewMode)
     if (eNewMode == 0 || eNewMode >= 12)
 
     {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 19, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 19, -1, 255, 255, NULL);
     }
 
     g_stEngineStructure.eEngineMode = eNewMode;

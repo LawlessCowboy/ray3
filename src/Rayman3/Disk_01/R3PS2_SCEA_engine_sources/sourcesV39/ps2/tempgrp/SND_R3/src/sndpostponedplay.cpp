@@ -128,7 +128,8 @@ struct PostponedPlay {
     static unsigned char fs_bIsSoundPlaying(usnd::CResData* po_ResData, CExtraEventActor* pEActor);
     static void fs_vSynchro(void);
     static unsigned char fs_bPlay(const CEventResData& ro_EventResData, int s32_Handle, void (*pfn_Proc)(int), CExtraEventActor* pEActor);
-    void f_vSet(const CEventResData& ro_EventResData, int s32_Handle, void (*pfn_Proc)(int), CExtraEventActor* pEActor, PostponedPlay* pNext, PostponedPlay* pPrev);
+    void f_vSet(const CEventResData& ro_EventResData, int s32_Handle, void (*pfn_Proc)(int), CExtraEventActor* pEActor,
+        PostponedPlay* pNext, PostponedPlay* pPrev);
 };
 
 unsigned int PostponedPlay::ms_uiMaxPlay = 4;
@@ -560,7 +561,35 @@ unsigned char PostponedPlay::fs_bPlay(const CEventResData& ro_EventResData, int 
     else
     {
         /* retail reloads ms_pFirst before ms_pLast = ms_pFirst (volatile read reproduces it) */
-        e = ms_pFree; if (e) { PostponedPlay* pFirst = ms_pFirst; ms_pFree = e->m_pNext; e->m_pData = &ro_EventResData; e->m_pNext = pFirst; e->m_pPrev = NULL; e->m_pEActor = pEActor; e->m_s32Handle = s32_Handle; e->m_s32LastCmd = -1; e->m_pProc = pfn_Proc; } else { e = (PostponedPlay*)usnd_malloc(0x20); if (e) { e->f_vSet(ro_EventResData, s32_Handle, pfn_Proc, pEActor, ms_pFirst, NULL); } } e->m_u32EngineContext = g_bUseMarkersForNextRequest; if (ms_pFirst) ms_pFirst->m_pPrev = e; ms_pFirst = e; if (!ms_pLast) { ms_pLast = *(PostponedPlay* volatile*)&ms_pFirst; }
+        e = ms_pFree;
+        if (e)
+        {
+            PostponedPlay* pFirst = ms_pFirst;
+            ms_pFree = e->m_pNext;
+            e->m_pData = &ro_EventResData;
+            e->m_pNext = pFirst;
+            e->m_pPrev = NULL;
+            e->m_pEActor = pEActor;
+            e->m_s32Handle = s32_Handle;
+            e->m_s32LastCmd = -1;
+            e->m_pProc = pfn_Proc;
+        }
+        else
+        {
+            e = (PostponedPlay*)usnd_malloc(0x20);
+            if (e)
+            {
+                e->f_vSet(ro_EventResData, s32_Handle, pfn_Proc, pEActor, ms_pFirst, NULL);
+            }
+        }
+        e->m_u32EngineContext = g_bUseMarkersForNextRequest;
+        if (ms_pFirst)
+            ms_pFirst->m_pPrev = e;
+        ms_pFirst = e;
+        if (!ms_pLast)
+        {
+            ms_pLast = *(PostponedPlay* volatile*)&ms_pFirst;
+        }
     }
 
     ms_uiCount++;

@@ -143,7 +143,9 @@ inline void MAT_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVec
 
 inline void MTH3D_vAddVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
-    VectDest->xX = VectA->xX + VectB->xX; VectDest->xY = VectA->xY + VectB->xY; VectDest->xZ = VectA->xZ + VectB->xZ;
+    VectDest->xX = VectA->xX + VectB->xX;
+    VectDest->xY = VectA->xY + VectB->xY;
+    VectDest->xZ = VectA->xZ + VectB->xZ;
 }
 
 inline void MAT_vSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
@@ -209,7 +211,8 @@ inline void MAT_vApplyOnVertexOnVU0(MTH3D_tdstVector_* VectDest, MAT_tdstTransfo
     MTH4D_tdstVector_* p_stVtmp;
     MTH4D_tdstMatrix_* p_stMatrix;
 
-    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
     MTH3D_M_vCopyVector((MTH3D_tdstVector_*)&Vtmp, VectA);
     asm { .set noreorder }
     asm {
@@ -729,7 +732,8 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
     MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm {
         lqc2 vf1, 0x0(p_stVtmp)

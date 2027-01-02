@@ -77,8 +77,17 @@ struct stree : streebase {
         iterator(sTreeNode* po_Node) : iterator_base(po_Node) {}
         iterator(const iterator& ro_It) : iterator_base(ro_It._Ptr) {}
         V& operator*(void) const { return _Mynode()->m_oValue; }
-        iterator& operator++(void) { _Inc(); return *this; }
-        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
+        iterator& operator++(void)
+        {
+            _Inc();
+            return *this;
+        }
+        iterator operator++(int)
+        {
+            iterator oTmp = *this;
+            ++*this;
+            return oTmp;
+        }
         bool operator!=(const iterator_base& ro_It) const { return !(*this == ro_It); }
         sTreeNode* _Mynode(void) const { return (sTreeNode*)_Ptr; }
     };
@@ -246,7 +255,11 @@ struct sstring {
             usnd_memcpy(m_pcData, (void*)pch_Str, ui_Len + 1);
         }
     }
-    sstring(const sstring& ro_Str) { const char* pch = ro_Str.m_pcData; _Init(pch, ro_Str.length()); }
+    sstring(const sstring& ro_Str)
+    {
+        const char* pch = ro_Str.m_pcData;
+        _Init(pch, ro_Str.length());
+    }
     ~sstring() { if (m_pcData != ms_czNil) usnd_free(m_pcData); }
     unsigned short length(void) const { return m_pcData ? (unsigned short)strlen(m_pcData) : 0; }
     bool operator<(const sstring& ro_Other) const;
@@ -590,7 +603,13 @@ struct CTextFile {
     unsigned char m_bOpened; /* +0x2c */
     int eState; /* +0x30 */
     CTextFile(const char* pch_FilePath);
-    inline bool f_bRead(char* p) { bool b = false; if (m_bOpened) b = m_File.fv_uiRead(p, 1, 0x400) == 0x400; return b; }
+    inline bool f_bRead(char* p)
+    {
+        bool b = false;
+        if (m_bOpened)
+            b = m_File.fv_uiRead(p, 1, 0x400) == 0x400;
+        return b;
+    }
 };
 
 struct CTextFileSrc : CTextFile {
@@ -615,7 +634,11 @@ CBankDescCont::~CBankDescCont()
     clear();
 }
 
-inline CBankDesc::CBankDesc(CPS2IdObjLoader* ro_Loader, const char* pch_Name) { mroLoader = ro_Loader; mostringName._Init(pch_Name, strlen(pch_Name)); }
+inline CBankDesc::CBankDesc(CPS2IdObjLoader* ro_Loader, const char* pch_Name)
+{
+    mroLoader = ro_Loader;
+    mostringName._Init(pch_Name, strlen(pch_Name));
+}
 
 CBankDesc* CBankDescCont::mfn_poAddBankDesc(const char* pch_FileName)
 {

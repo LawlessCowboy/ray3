@@ -392,7 +392,8 @@ void GLI_vUpdateCharacterVARealInterp(float (*pDestPV)[4], GEO_tdstElementIndexe
         {
             counter--;
             offset = *pIndexArray++ & 0x7FFF;
-            pV = pDestPV + offset; pV[0][0] = 0.5f * (x + pV[0][0]);
+            pV = pDestPV + offset;
+            pV[0][0] = 0.5f * (x + pV[0][0]);
             pV[0][1] = 0.5f * (y + pV[0][1]);
             pV[0][2] = 0.5f * (z + pV[0][2]);
         }
@@ -602,7 +603,8 @@ void GLI_vRecomputeAllCharacterNormalsAndWaitForSyncPath(void)
     while (GLI_g_CurrentNormalToRecompute < GLI_g_NbNormalsToRecompute && sceGsSyncPath(1, 0))
     {
         p = &GLI_g_NormalsToRecomputeArray[GLI_g_CurrentNormalToRecompute];
-        GLI_vRecomputeCharacterNormalsReal((unsigned int*)p->pInstanceNormals, p->p_stEIT, p->pPoints, p->xNbPoints, p->NbVertices, (unsigned int*)&fakevblwait);
+        GLI_vRecomputeCharacterNormalsReal((unsigned int*)p->pInstanceNormals, p->p_stEIT, p->pPoints, p->xNbPoints,
+            p->NbVertices, (unsigned int*)&fakevblwait);
         GLI_g_CurrentNormalToRecompute++;
     }
     sceGsSyncPath(0, 0);
@@ -621,7 +623,8 @@ void GLI_vRecomputeNormalsWhileWaitingForVBL(void)
     while (GLI_g_CurrentNormalToRecompute < GLI_g_NbNormalsToRecompute && g_waiting)
     {
         p = &GLI_g_NormalsToRecomputeArray[GLI_g_CurrentNormalToRecompute];
-        GLI_vRecomputeCharacterNormalsReal((unsigned int*)p->pInstanceNormals, p->p_stEIT, p->pPoints, p->xNbPoints, p->NbVertices, (unsigned int*)&g_waiting);
+        GLI_vRecomputeCharacterNormalsReal((unsigned int*)p->pInstanceNormals, p->p_stEIT, p->pPoints, p->xNbPoints,
+            p->NbVertices, (unsigned int*)&g_waiting);
         GLI_g_CurrentNormalToRecompute++;
     }
 }

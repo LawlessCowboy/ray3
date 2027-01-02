@@ -95,7 +95,12 @@ struct CExtraEventActor {
     void f_vInit(const CLinkTypeActor& ro_Type, int s32_ObjectId, int s32_ChannelId, const usnd::CEventResData* po_ResData);
     void f_vInsertAfter(CExtraEventActor* po_Previous);
     /* Inlined validity test (original name unknown). */
-    unsigned char mfn_bIsValid(void) { if (ms32ACPObjectId == -1) return 1; return (mstRollOff.rDistBackGround != 0) && (mstRollOff.rDistSatur != 0); }
+    unsigned char mfn_bIsValid(void)
+    {
+        if (ms32ACPObjectId == -1)
+            return 1;
+        return (mstRollOff.rDistBackGround != 0) && (mstRollOff.rDistSatur != 0);
+    }
 };
 
 struct CExtraEventActorPool {
@@ -123,7 +128,11 @@ struct CLinkActor {
     void f_vInit(CLinkTypeActor& ro_Type, int s32_ObjectId);
     static void operator delete(void* pv) { usnd_free(pv); }
     static void* operator new(unsigned int uiSize) { return usnd_malloc(uiSize); }
-    CLinkActor() : mpoType(0) { m_poNext = 0; m_poPrevious = 0; }
+    CLinkActor() : mpoType(0)
+    {
+        m_poNext = 0;
+        m_poPrevious = 0;
+    }
 };
 
 struct CLinkActorPool {
@@ -135,7 +144,11 @@ struct CLinkActorPool {
 struct CResObj {
     virtual ~CResObj();
     virtual void fv_vExecCmd(unsigned int ui_CmdId, void* pv_Data);
-    bool f_bExecCmd(unsigned int ui_CmdId, void* pv_Data) { fv_vExecCmd(ui_CmdId, pv_Data); return true; }
+    bool f_bExecCmd(unsigned int ui_CmdId, void* pv_Data)
+    {
+        fv_vExecCmd(ui_CmdId, pv_Data);
+        return true;
+    }
     CResType* m_roType; /* +0x4 */
     CResData* m_poResData; /* +0x8 */
 };

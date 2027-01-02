@@ -1439,11 +1439,17 @@ AGO_Part_* AGO_vCreatePart(unsigned int parm_ulType, float* parm_a3_fPosition, f
     }
 
     p->ulType = parm_ulType;
-    p->a3_fPosition[0] = parm_a3_fPosition[0]; p->a3_fPosition[1] = parm_a3_fPosition[1]; p->a3_fPosition[2] = parm_a3_fPosition[2];
-    p->a3_fInitialPosition[0] = parm_a3_fPosition[0]; p->a3_fInitialPosition[1] = parm_a3_fPosition[1]; p->a3_fInitialPosition[2] = parm_a3_fPosition[2];
+    p->a3_fPosition[0] = parm_a3_fPosition[0];
+    p->a3_fPosition[1] = parm_a3_fPosition[1];
+    p->a3_fPosition[2] = parm_a3_fPosition[2];
+    p->a3_fInitialPosition[0] = parm_a3_fPosition[0];
+    p->a3_fInitialPosition[1] = parm_a3_fPosition[1];
+    p->a3_fInitialPosition[2] = parm_a3_fPosition[2];
     if (parm_a3_fDirection)
     {
-        p->a3_fDirection[0] = parm_a3_fDirection[0]; p->a3_fDirection[1] = parm_a3_fDirection[1]; p->a3_fDirection[2] = parm_a3_fDirection[2];
+        p->a3_fDirection[0] = parm_a3_fDirection[0];
+        p->a3_fDirection[1] = parm_a3_fDirection[1];
+        p->a3_fDirection[2] = parm_a3_fDirection[2];
     }
 
     g_ffFrameTime = AGO_G_fCurrentTime;
@@ -1500,7 +1506,9 @@ AGO_Part_* AGO_vCreatePart(unsigned int parm_ulType, float* parm_a3_fPosition, f
         MTH4D_tdstVector_ V1;
         MTH4D_tdstVector_ V2;
 
-        p->a3_fInitialPosition[0] = parm_a3_fPosition[0]; p->a3_fInitialPosition[1] = parm_a3_fPosition[1]; p->a3_fInitialPosition[2] = parm_a3_fPosition[2];
+        p->a3_fInitialPosition[0] = parm_a3_fPosition[0];
+        p->a3_fInitialPosition[1] = parm_a3_fPosition[1];
+        p->a3_fInitialPosition[2] = parm_a3_fPosition[2];
         AGO_Define_OrthogonalVectors((MTH3D_tdstVector_*)parm_a3_fDirection, (MTH3D_tdstVector_*)&V1, (MTH3D_tdstVector_*)&V2);
         Angle = 0.0f + (7.0f - 0.0f) * (float)rand() / 2147483648.0f;
         p->fAnimTimeScale = Angle;
@@ -1514,7 +1522,8 @@ AGO_Part_* AGO_vCreatePart(unsigned int parm_ulType, float* parm_a3_fPosition, f
 
     if ((parm_ulType & 0xf0000000) == 0x20000000)
     {
-        AGO_Define_OrthogonalVectors((MTH3D_tdstVector_*)p->a3_fDirection, (MTH3D_tdstVector_*)p->a3_fInitialPosition, (MTH3D_tdstVector_*)p->a3_fAdditionnalVector);
+        AGO_Define_OrthogonalVectors((MTH3D_tdstVector_*)p->a3_fDirection, (MTH3D_tdstVector_*)p->a3_fInitialPosition,
+            (MTH3D_tdstVector_*)p->a3_fAdditionnalVector);
     }
     else if ((parm_ulType & 0xf0000000) == 0x90000000)
     {
@@ -1735,17 +1744,21 @@ void AGO_vDisplayGAUGES(GLD_tdstViewportAttributes_* p_stVpt)
                 {
                     position = g_TheGauges[i].Coords[0] + diffx * g_TheGauges[i].Position / 100.0f;
                     GLI_vSetGlobalAlpha((float)g_TheGauges[i].Transparency);
-                    GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], g_TheGauges[i].Coords[1], position, g_TheGauges[i].Coords[3], (void*)g_TheGauges[i].FullMaterial);
+                    GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], g_TheGauges[i].Coords[1], position,
+                        g_TheGauges[i].Coords[3], (void*)g_TheGauges[i].FullMaterial);
                     if (g_TheGauges[i].Position < 100.0f)
-                        GLI_vDraw2DSpriteWithPercent(p_stVpt, position, g_TheGauges[i].Coords[1], g_TheGauges[i].Coords[2], g_TheGauges[i].Coords[3], (void*)g_TheGauges[i].EmptyMaterial);
+                        GLI_vDraw2DSpriteWithPercent(p_stVpt, position, g_TheGauges[i].Coords[1], g_TheGauges[i].Coords[2],
+                            g_TheGauges[i].Coords[3], (void*)g_TheGauges[i].EmptyMaterial);
                 }
                 else
                 {
                     position = g_TheGauges[i].Coords[3] - diffy * g_TheGauges[i].Position / 100.0f;
                     GLI_vSetGlobalAlpha((float)g_TheGauges[i].Transparency);
-                    GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], position, g_TheGauges[i].Coords[2], g_TheGauges[i].Coords[3], (void*)g_TheGauges[i].FullMaterial);
+                    GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], position, g_TheGauges[i].Coords[2],
+                        g_TheGauges[i].Coords[3], (void*)g_TheGauges[i].FullMaterial);
                     if (g_TheGauges[i].Position < 100.0f)
-                        GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], g_TheGauges[i].Coords[1], g_TheGauges[i].Coords[2], position, (void*)g_TheGauges[i].EmptyMaterial);
+                        GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], g_TheGauges[i].Coords[1],
+                            g_TheGauges[i].Coords[2], position, (void*)g_TheGauges[i].EmptyMaterial);
                 }
             }
         }
@@ -1809,7 +1822,9 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
         AGO_g_PreviousCurrentFrame_Saved = AGO_g_PreviousCurrentFrame;
         AGO_g_CurrentFrame_Saved = AGO_g_CurrentFrame;
         AGO_G_fCurrentTime_Saved = AGO_G_fCurrentTime;
-        AGO_g_PreviousCurrentFrame = AGO_g_CurrentFrame; AGO_g_CurrentFrame = FrameTime; AGO_G_fCurrentTime = 0.001f * AGO_g_CurrentFrame;
+        AGO_g_PreviousCurrentFrame = AGO_g_CurrentFrame;
+        AGO_g_CurrentFrame = FrameTime;
+        AGO_G_fCurrentTime = 0.001f * AGO_g_CurrentFrame;
     }
 
     for (AGO_G_CurrentVU1Frame = 1; AGO_G_CurrentVU1Frame < 3; AGO_G_CurrentVU1Frame++)
@@ -1828,7 +1843,8 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
             g_stEngineStructure.stEngineTimer.ulCurrentTimerCount = FrameTime;
             AGO_g_CurrentFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
             AGO_G_fCurrentTime = 0.001f * AGO_g_CurrentFrame;
-            MTH3D_M_vSetVectorElements(&AGO_g_stMainCharacterCurrentPosition, AGO_g_stMainCharacterFinalPosition.xX, AGO_g_stMainCharacterFinalPosition.xY, AGO_g_stMainCharacterFinalPosition.xZ);
+            MTH3D_M_vSetVectorElements(&AGO_g_stMainCharacterCurrentPosition, AGO_g_stMainCharacterFinalPosition.xX,
+                AGO_g_stMainCharacterFinalPosition.xY, AGO_g_stMainCharacterFinalPosition.xZ);
         }
 
         PS2GL_SetDestinationFrame(AGO_G_CurrentVU1Frame);
@@ -1866,7 +1882,9 @@ static inline void AGO_vDisplayFootStepsInline(GLD_tdstViewportAttributes_* _p_s
         if (pFootStep->fAlpha > 0.0f)
         {
             GLI_vSetGlobalAlpha(255.0f * pFootStep->fAlpha);
-            GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)pFootStep, (GLI_tdstMaterial_*)pFootStep->hVisualMaterial, 0.75f, 0.75f, _p_stViewport, 1, (MTH3D_tdstVector_*)&pFootStep->Direction2, (MTH3D_tdstVector_*)&pFootStep->Direction1, 0);
+            GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)pFootStep, (GLI_tdstMaterial_*)pFootStep->hVisualMaterial, 0.75f,
+                0.75f, _p_stViewport, 1, (MTH3D_tdstVector_*)&pFootStep->Direction2, (MTH3D_tdstVector_*)&pFootStep->Direction1,
+                0);
         }
     }
     GLI_vSetGlobalAlpha(255.0f);
@@ -1969,7 +1987,8 @@ void AGO_vProcessAllPartsREAL(GLD_tdstViewportAttributes_* _p_stViewport)
             {
                 if (LUM_g_LumActivity[k] != 0)
                 {
-                    GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)LUM_g_LumPositions[k], (GLI_tdstMaterial_*)LUM_g_pMaterial, 1.0f, 1.0f, _p_stViewport, 1);
+                    GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)LUM_g_LumPositions[k], (GLI_tdstMaterial_*)LUM_g_pMaterial, 1.0f,
+                        1.0f, _p_stViewport, 1);
                 }
             }
             GLI_vEndWorldSprites();
@@ -2128,7 +2147,9 @@ void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
 
     if (AGO_g_PreviousCurrentFrame != FrameTime)
     {
-        AGO_g_PreviousCurrentFrame = AGO_g_CurrentFrame; AGO_g_CurrentFrame = FrameTime; AGO_G_fCurrentTime = 0.001f * AGO_g_CurrentFrame;
+        AGO_g_PreviousCurrentFrame = AGO_g_CurrentFrame;
+        AGO_g_CurrentFrame = FrameTime;
+        AGO_G_fCurrentTime = 0.001f * AGO_g_CurrentFrame;
     }
 
     for (AGO_G_CurrentVU1Frame = 1; AGO_G_CurrentVU1Frame < 3; AGO_G_CurrentVU1Frame++)
@@ -2147,7 +2168,8 @@ void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes_* _p_stViewport)
             g_stEngineStructure.stEngineTimer.ulCurrentTimerCount = FrameTime;
             AGO_g_CurrentFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
             AGO_G_fCurrentTime = 0.001f * AGO_g_CurrentFrame;
-            MTH3D_M_vSetVectorElements(&AGO_g_stMainCharacterCurrentPosition, AGO_g_stMainCharacterFinalPosition.xX, AGO_g_stMainCharacterFinalPosition.xY, AGO_g_stMainCharacterFinalPosition.xZ);
+            MTH3D_M_vSetVectorElements(&AGO_g_stMainCharacterCurrentPosition, AGO_g_stMainCharacterFinalPosition.xX,
+                AGO_g_stMainCharacterFinalPosition.xY, AGO_g_stMainCharacterFinalPosition.xZ);
         }
 
         PS2GL_SetDestinationFrame(AGO_G_CurrentVU1Frame);
@@ -2357,7 +2379,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 stV1.xZ = 0.0f;
                 stV2.xX *= fNorm;
                 stV2.xY *= fNorm;
-                if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, &stV1, &stV2, 0))
+                if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial,
+                    p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, &stV1, &stV2, 0))
                     p->ulType |= 0x1000000;
             }
             else
@@ -2365,11 +2388,13 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
         }
         else if ((p->ulType & 0xF0000000) == 0x70000000)
         {
-            GLI_vDrawWorldSemiLookatSprite((MTH3D_tdstVector_*)p->a3_fPosition, (MTH3D_tdstVector_*)p->a3_fDirection, (GLI_tdstMaterial_*)p->VisualMaterial, (int)_p_stViewport, p->fScale[0], (float)p->AnimTime, 1, 0.0f, 0.0f);
+            GLI_vDrawWorldSemiLookatSprite((MTH3D_tdstVector_*)p->a3_fPosition, (MTH3D_tdstVector_*)p->a3_fDirection,
+                (GLI_tdstMaterial_*)p->VisualMaterial, (int)_p_stViewport, p->fScale[0], (float)p->AnimTime, 1, 0.0f, 0.0f);
         }
         else if ((p->ulType & 0xF0000000) == 0x80000000)
         {
-            if (GLI_vDrawWorldSpriteWithUVAnimation((GLI_tdstMaterial_*)p->VisualMaterial, (MTH3D_tdstVector_*)p->a3_fPosition, p->fScale[0], p->fScale[1], (float)p->AnimTime))
+            if (GLI_vDrawWorldSpriteWithUVAnimation((GLI_tdstMaterial_*)p->VisualMaterial, (MTH3D_tdstVector_*)p->a3_fPosition,
+                p->fScale[0], p->fScale[1], (float)p->AnimTime))
                 p->ulType |= 0x1000000;
         }
         else if ((p->ulType & 0xff) == 0x20)
@@ -2427,7 +2452,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                     Scale = 2.0f * p->fScale[0] - p->fScale[0] * (float)(i - 5) / 5.0f;
                 }
                 GLI_vSetGlobalAlpha(Alpha);
-                GLI_vDrawWorldOrthoPlanarSprite(&NewPos, (GLI_tdstMaterial_*)p->VisualMaterial, Scale, Scale, _p_stViewport, p->AnimTime, &VX, &VY, 0);
+                GLI_vDrawWorldOrthoPlanarSprite(&NewPos, (GLI_tdstMaterial_*)p->VisualMaterial, Scale, Scale, _p_stViewport,
+                    p->AnimTime, &VX, &VY, 0);
             }
         }
         else if ((p->ulType & 0xff) == 0x19)
@@ -2493,7 +2519,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 NewPos.xX += dx * VX.xX + dy * VY.xX;
                 NewPos.xY += dx * VX.xY + dy * VY.xY;
                 NewPos.xZ += dx * VX.xZ + dy * VY.xZ;
-                GLI_vDrawWorldSemiLookatSprite(&OldModifiedPos, &NewPos, (GLI_tdstMaterial_*)(unsigned int)p->VisualMaterial, (int)_p_stViewport, p->fScale[0], (float)p->AnimTime, 0, (i == 0) ? 0.0f : Alpha, A2);
+                GLI_vDrawWorldSemiLookatSprite(&OldModifiedPos, &NewPos, (GLI_tdstMaterial_*)(unsigned int)p->VisualMaterial,
+                    (int)_p_stViewport, p->fScale[0], (float)p->AnimTime, 0, (i == 0) ? 0.0f : Alpha, A2);
                 AGO_MTH3D_M_vCopyVector(&OldModifiedPos, &NewPos);
             }
         }
@@ -2532,26 +2559,31 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 if ((p->ulType & 0xF0000000) == 0x60000000)
                 {
                     if (!g_bInGameMenu)
-                        GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.4f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
+                        GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.4f, p->fScale[0],
+                            _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
                 }
                 else if ((p->ulType & 0xF0000000) == 0x50000000)
                 {
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.3f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.3f, p->fScale[0],
+                        _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
                     stV3.xX = stV1.xY * stV2.xZ - stV1.xZ * stV2.xY;
                     stV3.xY = stV1.xZ * stV2.xX - stV1.xX * stV2.xZ;
                     stV3.xZ = stV1.xX * stV2.xY - stV1.xY * stV2.xX;
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.3f, p->fScale[0], _p_stViewport, p->AnimTime, &stV3, &stV1, 0);
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.3f, p->fScale[0],
+                        _p_stViewport, p->AnimTime, &stV3, &stV1, 0);
                 }
                 else if (AGO_g_OddFrame)
                 {
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.1f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.1f, p->fScale[0],
+                        _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
                 }
                 else
                 {
                     stV3.xX = stV1.xY * stV2.xZ - stV1.xZ * stV2.xY;
                     stV3.xY = stV1.xZ * stV2.xX - stV1.xX * stV2.xZ;
                     stV3.xZ = stV1.xX * stV2.xY - stV1.xY * stV2.xX;
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.1f, p->fScale[0], _p_stViewport, p->AnimTime, &stV3, &stV1, 0);
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (GLI_tdstMaterial_*)p->VisualMaterial, 0.1f, p->fScale[0],
+                        _p_stViewport, p->AnimTime, &stV3, &stV1, 0);
                 }
             }
         }
@@ -2596,7 +2628,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 x4[2] = x3[2] - zz2;
                 GLI_vSetGlobalAlpha(FragTransparency);
                 FragTransparency -= dt;
-                GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector_*)x3, (MTH3D_tdstVector_*)x1, (MTH3D_tdstVector_*)x2, (MTH3D_tdstVector_*)x4, (GLI_tdstMaterial_*)p->VisualMaterial);
+                GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector_*)x3, (MTH3D_tdstVector_*)x1, (MTH3D_tdstVector_*)x2,
+                    (MTH3D_tdstVector_*)x4, (GLI_tdstMaterial_*)p->VisualMaterial);
                 i--;
             }
             GLI_vSetGlobalAlpha(p->Transparency * (float)rand() / 2147483648.0f);
@@ -2643,7 +2676,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 x4[2] = x3[2] - zz2;
                 GLI_vSetGlobalAlpha(FragTransparency);
                 FragTransparency -= dt;
-                GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector_*)x3, (MTH3D_tdstVector_*)x1, (MTH3D_tdstVector_*)x2, (MTH3D_tdstVector_*)x4, (GLI_tdstMaterial_*)p->VisualMaterial);
+                GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector_*)x3, (MTH3D_tdstVector_*)x1, (MTH3D_tdstVector_*)x2,
+                    (MTH3D_tdstVector_*)x4, (GLI_tdstMaterial_*)p->VisualMaterial);
                 i--;
             }
             p->a3_fDirection[0] += 2.0f * (p->a3_fDirection[1] * g_fTimeDifference);
@@ -2677,7 +2711,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
                 x4[i] = x1[i] + p->fScale[1] * v2[i];
             }
             GLI_vSetGlobalAlpha(p->Transparency);
-            GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector_*)x1, (MTH3D_tdstVector_*)x2, (MTH3D_tdstVector_*)x3, (MTH3D_tdstVector_*)x4, (GLI_tdstMaterial_*)p->VisualMaterial);
+            GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector_*)x1, (MTH3D_tdstVector_*)x2, (MTH3D_tdstVector_*)x3,
+                (MTH3D_tdstVector_*)x4, (GLI_tdstMaterial_*)p->VisualMaterial);
             p->a3_fPosition[0] += p->a3_fAdditionnalVector[0] * (p->a3_fDirection[0] * g_fTimeDifference);
             p->a3_fPosition[1] += p->a3_fAdditionnalVector[0] * (p->a3_fDirection[1] * g_fTimeDifference);
             if (p->a3_fAdditionnalVector[1] == 1.0f)
@@ -2701,19 +2736,23 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
         }
         else if ((p->ulType & 0xF0000000) == 0x20000000)
         {
-            if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, (MTH3D_tdstVector_*)p->a3_fInitialPosition, (MTH3D_tdstVector_*)p->a3_fAdditionnalVector, 0))
+            if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial,
+                p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, (MTH3D_tdstVector_*)p->a3_fInitialPosition,
+                (MTH3D_tdstVector_*)p->a3_fAdditionnalVector, 0))
                 p->ulType |= 0x1000000;
         }
         else if ((p->ulType & 0xF0000000) == 0x10000000)
         {
-            if (GLI_vDrawWorldPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
+            if (GLI_vDrawWorldPlanarSprite((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial,
+                p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
                 p->ulType |= 0x1000000;
         }
         else
         {
             if (p->ulType & 0x8000000)
                 p->a3_fPosition[2] += p->fScale[1];
-            if (GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
+            if (GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)p->a3_fPosition, (GLI_tdstMaterial_*)p->VisualMaterial, p->fScale[0],
+                p->fScale[1], _p_stViewport, p->AnimTime))
                 p->ulType |= 0x1000000;
             if (p->ulType & 0x8000000)
                 p->a3_fPosition[2] -= p->fScale[1];
@@ -2929,9 +2968,12 @@ void AGO_vProcessPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes_* _p
             pos1 = p->a3_fInitialPosition[1] * g_ffFrameTime;
             pos2 = p->a3_fInitialPosition[2] * g_ffFrameTime;
 
-            cosx = PS2_dl_cosf(pos0); sinx = PS2_dl_sinf(pos0);
-            cosy = PS2_dl_cosf(pos1); siny = PS2_dl_sinf(pos1);
-            cosz = PS2_dl_cosf(pos2); sinz = PS2_dl_sinf(pos2);
+            cosx = PS2_dl_cosf(pos0);
+            sinx = PS2_dl_sinf(pos0);
+            cosy = PS2_dl_cosf(pos1);
+            siny = PS2_dl_sinf(pos1);
+            cosz = PS2_dl_cosf(pos2);
+            sinz = PS2_dl_sinf(pos2);
 
             p->a3_fPosition[0] = p->a3_fDirection[0] + (p->LimitParam.fTimeLimit) * (
                 (cosy * cosz) * X +
@@ -3217,12 +3259,14 @@ void CreateType8AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDire
     Copy_a3f_Array(Pos2, Pos);
     Copy_a3f_Array(Direction, p_stDirection);
 
-    vx = -Direction[1]; vy = Direction[0];
+    vx = -Direction[1];
+    vy = Direction[0];
     fNorm = AGO_MTH_xSqrt(vx * vx + vy * vy);
     if (fNorm >= 0.01f)
     {
         fNorm = 0.4f / fNorm;
-        vx *= fNorm; vy *= fNorm;
+        vx *= fNorm;
+        vy *= fNorm;
 
         fNorm = FLOAT_RANGED_RANDOM(-0.9f, 0.0f);
 
@@ -3248,7 +3292,10 @@ void CreateType72AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     float Pos[3];
     float Direction[3];
 
-    p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+    p2 = (float*)&Direction;
+    p2[0] = p_stDirection->xX;
+    p2[1] = p_stDirection->xY;
+    p2[2] = p_stDirection->xZ;
 
     for (i = 0; i < 3; i++)
     {
@@ -3270,12 +3317,19 @@ void CreateType52AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     float Pos[3];
     float Direction[3];
 
-    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
-    p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+    p1 = (float*)&Pos;
+    p1[0] = p_stPosition->xX;
+    p1[1] = p_stPosition->xY;
+    p1[2] = p_stPosition->xZ;
+    p2 = (float*)&Direction;
+    p2[0] = p_stDirection->xX;
+    p2[1] = p_stDirection->xY;
+    p2[2] = p_stDirection->xZ;
 
     for (i = 0; i < 3; i++)
     {
-        ((float*)&Pos)[i] = ((float*)p_stPosition)[i] + 4.0f * ((float*)p_stDirection)[i] + (-4.0f + (4.0f - -4.0f) * (float)rand() / 2147483648.0f) + 0.3f * AGO_gExtraParameter1[i];
+        ((float*)&Pos)[i] = ((float*)p_stPosition)[i] + 4.0f * ((float*)p_stDirection)[i]
+            + (-4.0f + (4.0f - -4.0f) * (float)rand() / 2147483648.0f) + 0.3f * AGO_gExtraParameter1[i];
         ((float*)&Direction)[i] = AGO_gExtraParameter1[i] + (-0.2f + (0.2f - -0.2f) * (float)rand() / 2147483648.0f);
     }
 
@@ -3295,8 +3349,14 @@ void CreateType60AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     if (g_DoSmallPlouf)
         return;
 
-    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
-    p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+    p1 = (float*)&Pos;
+    p1[0] = p_stPosition->xX;
+    p1[1] = p_stPosition->xY;
+    p1[2] = p_stPosition->xZ;
+    p2 = (float*)&Direction;
+    p2[0] = p_stDirection->xX;
+    p2[1] = p_stDirection->xY;
+    p2[2] = p_stDirection->xZ;
 
     for (i = 0; i < 10; i++)
     {
@@ -3318,8 +3378,14 @@ void CreateType62AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     float Pos[3];
     float Direction[3];
 
-    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
-    p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+    p1 = (float*)&Pos;
+    p1[0] = p_stPosition->xX;
+    p1[1] = p_stPosition->xY;
+    p1[2] = p_stPosition->xZ;
+    p2 = (float*)&Direction;
+    p2[0] = p_stDirection->xX;
+    p2[1] = p_stDirection->xY;
+    p2[2] = p_stDirection->xZ;
 
     for (i = 0; i < 10; i++)
     {
@@ -3392,9 +3458,12 @@ void CreateType15AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
         offset2 = parameter * (0.5f + (2.2f - 0.5f) * (float)rand() / 2147483648.0f);
         scale = 0.8f + (1.5f - 0.8f) * (float)rand() / 2147483648.0f;
 
-        Direction[0] = offset2 * p_stDirection->xX; Pos[0] = p_stPosition->xX + offset * p_stDirection->xX;
-        Direction[1] = offset2 * p_stDirection->xY; Pos[1] = p_stPosition->xY + offset * p_stDirection->xY;
-        Direction[2] = offset2 * p_stDirection->xZ; Pos[2] = p_stPosition->xZ + offset * p_stDirection->xZ;
+        Direction[0] = offset2 * p_stDirection->xX;
+        Pos[0] = p_stPosition->xX + offset * p_stDirection->xX;
+        Direction[1] = offset2 * p_stDirection->xY;
+        Pos[1] = p_stPosition->xY + offset * p_stDirection->xY;
+        Direction[2] = offset2 * p_stDirection->xZ;
+        Pos[2] = p_stPosition->xZ + offset * p_stDirection->xZ;
 
         AGO_vCreatePart(0x3009, Pos, Direction, offset2, scale, scale, hVisualMaterial);
     }
@@ -3432,8 +3501,14 @@ void CreateType65AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     float Pos[3];
     float Direction[3];
 
-    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
-    p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+    p1 = (float*)&Pos;
+    p1[0] = p_stPosition->xX;
+    p1[1] = p_stPosition->xY;
+    p1[2] = p_stPosition->xZ;
+    p2 = (float*)&Direction;
+    p2[0] = p_stDirection->xX;
+    p2[1] = p_stDirection->xY;
+    p2[2] = p_stDirection->xZ;
 
     Direction[0] = 0.0f;
     Direction[1] = 1.0f;
@@ -3536,8 +3611,14 @@ void CreateType104AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDi
     float Pos[3];
     float Direction[3];
 
-    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
-    p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+    p1 = (float*)&Pos;
+    p1[0] = p_stPosition->xX;
+    p1[1] = p_stPosition->xY;
+    p1[2] = p_stPosition->xZ;
+    p2 = (float*)&Direction;
+    p2[0] = p_stDirection->xX;
+    p2[1] = p_stDirection->xY;
+    p2[2] = p_stDirection->xZ;
 
     for (i = 0; i < 10; i++)
     {
@@ -3564,7 +3645,10 @@ void CreateType1202AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stD
 
     for (i = 0; i < 2; i++)
     {
-        p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+        p1 = (float*)&Pos;
+        p1[0] = p_stPosition->xX;
+        p1[1] = p_stPosition->xY;
+        p1[2] = p_stPosition->xZ;
         Pos[0] += -20.0f + (20.0f - -20.0f) * (float)rand() / 2147483648.0f;
         Pos[1] += -20.0f + (20.0f - -20.0f) * (float)rand() / 2147483648.0f;
         Pos[2] += 2.2f + (6.6f - 2.2f) * (float)rand() / 2147483648.0f;
@@ -3608,7 +3692,10 @@ void CreateType1203AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stD
 
     for (i = 0; i < 1; i++)
     {
-        p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+        p1 = (float*)&Pos;
+        p1[0] = p_stPosition->xX;
+        p1[1] = p_stPosition->xY;
+        p1[2] = p_stPosition->xZ;
         Pos[2] += -0.2f + (0.2f - -0.2f) * (float)rand() / 2147483648.0f;
 
         Direction[0] = 0.0f + (0.3f - 0.0f) * (float)rand() / 2147483648.0f;
@@ -3652,7 +3739,10 @@ void CreateType1204AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stD
 
     for (i = 0; i < 1; i++)
     {
-        p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+        p1 = (float*)&Pos;
+        p1[0] = p_stPosition->xX;
+        p1[1] = p_stPosition->xY;
+        p1[2] = p_stPosition->xZ;
         Pos[2] = 0.0f + (0.3f - 0.0f) * (float)rand() / 2147483648.0f;
 
         Direction[0] = 0.0f + (0.3f - 0.0f) * (float)rand() / 2147483648.0f;
@@ -3697,16 +3787,21 @@ void CreateType3AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDire
     ulCpt = (unsigned int)parameter;
     while (ulCpt--)
     {
-        p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+        p1 = (float*)&Pos;
+        p1[0] = p_stPosition->xX;
+        p1[1] = p_stPosition->xY;
+        p1[2] = p_stPosition->xZ;
         Pos[0] += -p_stDirection->xY + (p_stDirection->xY - -p_stDirection->xY) * (float)rand() / 2147483648.0f;
         Pos[1] += -p_stDirection->xY + (p_stDirection->xY - -p_stDirection->xY) * (float)rand() / 2147483648.0f;
         Direction[0] = 0.0f;
         Direction[1] = 0.0f;
         Direction[2] = p_stDirection->xZ * (float)rand() / 2147483648.0f;
 
-        fScale = AGO_gExtraParameter1[0] + (-AGO_gExtraParameter1[1] + (AGO_gExtraParameter1[1] - -AGO_gExtraParameter1[1]) * (float)rand() / 2147483648.0f);
+        fScale = AGO_gExtraParameter1[0]
+            + (-AGO_gExtraParameter1[1] + (AGO_gExtraParameter1[1] - -AGO_gExtraParameter1[1]) * (float)rand() / 2147483648.0f);
         g_AGO_AnimTimeLag = 60.0f * (-AGO_gExtraParameter1[2] + AGO_gExtraParameter1[2] * (float)rand() / 2147483648.0f);
-        g_AGO_AnimTimeScale = AGO_gExtraParameter2[0] + (-AGO_gExtraParameter2[1] + (AGO_gExtraParameter2[1] - -AGO_gExtraParameter2[1]) * (float)rand() / 2147483648.0f);
+        g_AGO_AnimTimeScale = AGO_gExtraParameter2[0]
+            + (-AGO_gExtraParameter2[1] + (AGO_gExtraParameter2[1] - -AGO_gExtraParameter2[1]) * (float)rand() / 2147483648.0f);
         AGO_vCreatePart(0x04100001, Pos, Direction, p_stDirection->xX, fScale, fScale, hVisualMaterial);
 
         if (AGO_gExtraMaterial)
@@ -3770,13 +3865,17 @@ void CreateType6AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDire
         Direction[0] = p_stDirection->xX;
         Direction[1] = p_stDirection->xY;
         Direction[2] = p_stDirection->xZ;
-        fTime = AGO_gExtraParameter1[0] + (-AGO_gExtraParameter2[0] + (AGO_gExtraParameter2[0] - -AGO_gExtraParameter2[0]) * (float)rand() / 2147483648.0f);
+        fTime = AGO_gExtraParameter1[0]
+            + (-AGO_gExtraParameter2[0] + (AGO_gExtraParameter2[0] - -AGO_gExtraParameter2[0]) * (float)rand() / 2147483648.0f);
         scale = AGO_gExtraParameter1[1];
         do
         {
-            Pos[0] = p_stPosition->xX + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
-            Pos[1] = p_stPosition->xY + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
-            Pos[2] = p_stPosition->xZ + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
+            Pos[0] = p_stPosition->xX
+                + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
+            Pos[1] = p_stPosition->xY
+                + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
+            Pos[2] = p_stPosition->xZ
+                + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
             fDist = AGO_MTH3D_xVectorGap((MTH3D_tdstVector_*)Pos, p_stPosition);
         } while (fDist > AGO_gExtraParameter1[2]);
 
@@ -3804,8 +3903,12 @@ void CreateType13AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
         AGO_gExtraParameter1[1] = p_stDirection->xZ;
     }
 
-    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
-    p2 = Direction; p2[0] = p_stDirection->xX;
+    p1 = (float*)&Pos;
+    p1[0] = p_stPosition->xX;
+    p1[1] = p_stPosition->xY;
+    p1[2] = p_stPosition->xZ;
+    p2 = Direction;
+    p2[0] = p_stDirection->xX;
     p2[1] = p_stDirection->xY;
     p2[2] = 0.0f;
 
@@ -3876,7 +3979,8 @@ void CreateType17AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
         Pos[0] = p_stPosition->xX - fPosAlea * Direction2.xY;
         Pos[1] = p_stPosition->xY + fPosAlea * Direction2.xX;
         Pos[2] = p_stPosition->xZ;
-        fScale = AGO_gExtraParameter1[1] + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
+        fScale = AGO_gExtraParameter1[1]
+            + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
         p = AGO_vCreatePart(0xc703, Pos, Direction, 2.0f, fScale, fScale, hVisualMaterial);
         if (p)
         {
@@ -3920,7 +4024,8 @@ void CreateType18AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
         angle = 6.2832f * (float)i / (float)Number;
         cos1 = PS2_dl_cosf(angle);
         sin1 = PS2_dl_sinf(angle);
-        g_AGO_AnimTimeScale = AGO_gExtraParameter1[0] + (-AGO_gExtraParameter1[1] + (AGO_gExtraParameter1[1] - -AGO_gExtraParameter1[1]) * (float)rand() / 2147483648.0f);
+        g_AGO_AnimTimeScale = AGO_gExtraParameter1[0]
+            + (-AGO_gExtraParameter1[1] + (AGO_gExtraParameter1[1] - -AGO_gExtraParameter1[1]) * (float)rand() / 2147483648.0f);
         Pos[0] = p_stPosition->xX + fRadius * cos1;
         Pos[1] = p_stPosition->xY + fRadius * sin1;
         Pos[2] = p_stPosition->xZ;
@@ -4001,7 +4106,8 @@ void CreateType24AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
         Direction[0] = p_stDirection->xX;
         Direction[1] = p_stDirection->xY;
         Direction[2] = p_stDirection->xZ;
-        fTime = AGO_gExtraParameter1[0] + (-AGO_gExtraParameter1[1] + (AGO_gExtraParameter1[1] - -AGO_gExtraParameter1[1]) * (float)rand() / 2147483648.0f);
+        fTime = AGO_gExtraParameter1[0]
+            + (-AGO_gExtraParameter1[1] + (AGO_gExtraParameter1[1] - -AGO_gExtraParameter1[1]) * (float)rand() / 2147483648.0f);
         fScale = AGO_gExtraParameter2[0];
         Pos[0] = p_stPosition->xX + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
         Pos[1] = p_stPosition->xY + (-AGO_gExtraParameter1[2] + (AGO_gExtraParameter1[2] - -AGO_gExtraParameter1[2]) * (float)rand() / 2147483648.0f);
@@ -4041,7 +4147,10 @@ void CreateType25AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     ulCpt = (unsigned int)parameter;
     while (ulCpt--)
     {
-        p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+        p1 = (float*)&Pos;
+        p1[0] = p_stPosition->xX;
+        p1[1] = p_stPosition->xY;
+        p1[2] = p_stPosition->xZ;
         Pos[2] += AGO_gExtraParameter1[1] * (-0.2f + (0.2f - -0.2f) * (float)rand() / 2147483648.0f);
 
         Direction[0] = AGO_gExtraParameter1[2] * (0.0f + (0.3f - 0.0f) * (float)rand() / 2147483648.0f);
@@ -4094,7 +4203,9 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         if (AGO_bPrevAGOWasExtraParam)
         {
             /* The (unsigned int) step makes MWCC load AGO_gExtraMaterial first, as retail does. */
-            AGO3_vAddPart(PartType - 10000, p_stPosition, p_stDirection, (GLI_tdstMaterial_*)hVisualMaterial, parameter, AGO_gExtraFloatParameter, (MTH3D_tdstVector_*)AGO_gExtraParameter1, (MTH3D_tdstVector_*)AGO_gExtraParameter2, (MTH3D_tdstVector_*)(unsigned int)AGO_gExtraMaterial);
+            AGO3_vAddPart(PartType - 10000, p_stPosition, p_stDirection, (GLI_tdstMaterial_*)hVisualMaterial, parameter,
+                AGO_gExtraFloatParameter, (MTH3D_tdstVector_*)AGO_gExtraParameter1, (MTH3D_tdstVector_*)AGO_gExtraParameter2,
+                (MTH3D_tdstVector_*)(unsigned int)AGO_gExtraMaterial);
             AGO_bPrevAGOWasExtraParam = 0;
         }
         else
@@ -4135,7 +4246,12 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         float a3_fPos[3];
         AGO_Part_* p;
 
-        Copy_a3f_Array(a3_fPos, p_stPosition); a3_fSpeed[0] = 0.0f; a3_fSpeed[1] = 0.0f; a3_fSpeed[2] = 0.0f; g_AGO_AnimTimeScale = p_stDirection->xZ; p = AGO_vCreatePart(0x100705, a3_fPos, a3_fSpeed, parameter, p_stDirection->xX, p_stDirection->xX, hVisualMaterial);
+        Copy_a3f_Array(a3_fPos, p_stPosition);
+        a3_fSpeed[0] = 0.0f;
+        a3_fSpeed[1] = 0.0f;
+        a3_fSpeed[2] = 0.0f;
+        g_AGO_AnimTimeScale = p_stDirection->xZ;
+        p = AGO_vCreatePart(0x100705, a3_fPos, a3_fSpeed, parameter, p_stDirection->xX, p_stDirection->xX, hVisualMaterial);
         if (p) p->a2_fScaleSpeed[0] = p->a2_fScaleSpeed[1] = p_stDirection->xY;
         break;
     }
@@ -4197,7 +4313,9 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         if (g_AGO_MustReinitStaticVars || NextBubble == 0.0f) NextBubble = AGO_G_fCurrentTime;
         if (NextBubble > AGO_G_fCurrentTime) return;
         NextBubble = 0.1f + AGO_G_fCurrentTime;
-        Direction[0] = 0.0f; Direction[1] = 0.0f; Direction[2] = 0.0f;
+        Direction[0] = 0.0f;
+        Direction[1] = 0.0f;
+        Direction[2] = 0.0f;
         scale = 0.4f;
         AGO_vCreatePart(0x1605, Pos, Direction, parameter, scale, scale, hVisualMaterial);
     }
@@ -4214,8 +4332,12 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
             cos1 = PS2_dl_cosf(angle);
             sin1 = PS2_dl_sinf(angle);
             g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(0.2f, 3.0f);
-            Pos[0] = p_stPosition->xX + fRadius * cos1; Pos[1] = p_stPosition->xY + fRadius * sin1; Pos[2] = p_stPosition->xZ;
-            Direction[0] = fRadius * cos1; Direction[1] = fRadius * sin1; Direction[2] = 1.53f;
+            Pos[0] = p_stPosition->xX + fRadius * cos1;
+            Pos[1] = p_stPosition->xY + fRadius * sin1;
+            Pos[2] = p_stPosition->xZ;
+            Direction[0] = fRadius * cos1;
+            Direction[1] = fRadius * sin1;
+            Direction[2] = 1.53f;
             scale = FLOAT_RANGED_RANDOM(0.2f, 1.2f);
             AGO_vCreatePart(0x3303, Pos, Direction, parameter, scale, scale, hVisualMaterial);
         }
@@ -4241,7 +4363,11 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         float a3_fSpeed[3];
         float a3_fPos[3];
 
-        Copy_a3f_Array(a3_fPos, p_stPosition); a3_fSpeed[0] = p_stDirection->xX; a3_fSpeed[1] = p_stDirection->xY; a3_fSpeed[2] = 0.0f; AGO_vCreatePart(0x30200000, a3_fPos, a3_fSpeed, 1.0f, parameter, parameter, hVisualMaterial);
+        Copy_a3f_Array(a3_fPos, p_stPosition);
+        a3_fSpeed[0] = p_stDirection->xX;
+        a3_fSpeed[1] = p_stDirection->xY;
+        a3_fSpeed[2] = 0.0f;
+        AGO_vCreatePart(0x30200000, a3_fPos, a3_fSpeed, 1.0f, parameter, parameter, hVisualMaterial);
         break;
     }
 
@@ -4266,7 +4392,9 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         fNorm = p_stDirection->xX * p_stDirection->xX + p_stDirection->xY * p_stDirection->xY + p_stDirection->xZ * p_stDirection->xZ;
         if (fNorm <= 0.001f) return;
         fNorm = 1.0f / AGO_MTH_xSqrt(fNorm);
-        p_stDirection->xX *= fNorm; p_stDirection->xY *= fNorm; p_stDirection->xZ *= fNorm;
+        p_stDirection->xX *= fNorm;
+        p_stDirection->xY *= fNorm;
+        p_stDirection->xZ *= fNorm;
         Copy_a3f_Array(Direction, p_stDirection);
         scale = 0.5f;
         AGO_vCreatePart(0x20002100, Pos, Direction, parameter, scale, scale, hVisualMaterial);
@@ -4279,7 +4407,9 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         fNorm = p_stDirection->xX * p_stDirection->xX + p_stDirection->xY * p_stDirection->xY + p_stDirection->xZ * p_stDirection->xZ;
         if (fNorm <= 0.001f) return;
         fNorm = 1.0f / AGO_MTH_xSqrt(fNorm);
-        p_stDirection->xX *= fNorm; p_stDirection->xY *= fNorm; p_stDirection->xZ *= fNorm;
+        p_stDirection->xX *= fNorm;
+        p_stDirection->xY *= fNorm;
+        p_stDirection->xZ *= fNorm;
         Copy_a3f_Array(Direction, p_stDirection);
         scale = 0.5f;
         AGO_vCreatePart(0x20005400, Pos, Direction, parameter, scale, scale, hVisualMaterial);
@@ -4324,10 +4454,12 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         Direction[1] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
         Direction[2] = FLOAT_RANGED_RANDOM(1.0f, 4.0f);
         AGO_vCreatePart(0x40807, Pos, Direction, parameter, scale, scale, hVisualMaterial);
-        Pos[1] += 0.2f; Pos[2] += 0.2f;
+        Pos[1] += 0.2f;
+        Pos[2] += 0.2f;
         if (Pos[2] < parameter)
             AGO_vCreatePart(0x40807, Pos, Direction, parameter, scale, scale, hVisualMaterial);
-        Pos[1] -= 0.5f; Pos[2] += 0.1f;
+        Pos[1] -= 0.5f;
+        Pos[2] += 0.1f;
         if (Pos[2] < parameter)
             AGO_vCreatePart(0x40807, Pos, Direction, parameter, scale, scale, hVisualMaterial);
     }
@@ -4342,9 +4474,11 @@ void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector_* p_stPosition, MT
         Direction[1] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
         Direction[2] = FLOAT_RANGED_RANDOM(2.0f, 4.0f);
         AGO_vCreatePart(0x10807, Pos, Direction, parameter, scale, scale, hVisualMaterial);
-        Pos[1] += 0.2f; Pos[2] += 0.2f;
+        Pos[1] += 0.2f;
+        Pos[2] += 0.2f;
         AGO_vCreatePart(0x10807, Pos, Direction, parameter, scale, scale, hVisualMaterial);
-        Pos[1] -= 0.5f; Pos[2] += 0.1f;
+        Pos[1] -= 0.5f;
+        Pos[2] += 0.1f;
         AGO_vCreatePart(0x10807, Pos, Direction, parameter, scale, scale, hVisualMaterial);
     }
     break;
@@ -4715,8 +4849,14 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
 
     g_AGO_AnimTimeScale = 1.0f;
 
-    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
-    p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+    p1 = (float*)&Pos;
+    p1[0] = p_stPosition->xX;
+    p1[1] = p_stPosition->xY;
+    p1[2] = p_stPosition->xZ;
+    p2 = (float*)&Direction;
+    p2[0] = p_stDirection->xX;
+    p2[1] = p_stDirection->xY;
+    p2[2] = p_stDirection->xZ;
 
     switch (PartType)
     {
@@ -4853,8 +4993,10 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
         scale = FLOAT_RANGED_RANDOM(0.6f * parameter, 0.8f * parameter);
 
         Direction[0] = 0.5773502691896f * PS2_dl_cosf(XAngle) - 0.5773502691896f * PS2_dl_sinf(YAngle);
-        Direction[1] = 0.5773502691896f * PS2_dl_sinf(XAngle) + 0.5773502691896f * PS2_dl_cosf(YAngle) + 0.5773502691896f * PS2_dl_cosf(ZAngle) - 0.5773502691896f * PS2_dl_sinf(XAngle);
-        Direction[2] = 0.5773502691896f * PS2_dl_cosf(XAngle) - 0.5773502691896f * PS2_dl_cosf(YAngle) + 0.5773502691896f * PS2_dl_sinf(ZAngle) - 0.5773502691896f * PS2_dl_cosf(YAngle);
+        Direction[1] = 0.5773502691896f * PS2_dl_sinf(XAngle) + 0.5773502691896f * PS2_dl_cosf(YAngle)
+            + 0.5773502691896f * PS2_dl_cosf(ZAngle) - 0.5773502691896f * PS2_dl_sinf(XAngle);
+        Direction[2] = 0.5773502691896f * PS2_dl_cosf(XAngle) - 0.5773502691896f * PS2_dl_cosf(YAngle)
+            + 0.5773502691896f * PS2_dl_sinf(ZAngle) - 0.5773502691896f * PS2_dl_cosf(YAngle);
 
         XAngle += g_fTimeDifference * 1.0f;
         YAngle += g_fTimeDifference * 6.9f;
@@ -4983,7 +5125,8 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
                 fNorm1 = 0.0f;
                 for (i = 0; i < 3; i++)
                 {
-                    ((float*)(int)V3)[i] = ((float*)(int)&V1)[i] * FLOAT_RANGED_RANDOM(-8.0f, 8.0f) + ((float*)(int)&V2)[i] * FLOAT_RANGED_RANDOM(-8.0f, 8.0f);
+                    ((float*)(int)V3)[i] = ((float*)(int)&V1)[i] * FLOAT_RANGED_RANDOM(-8.0f,
+                        8.0f) + ((float*)(int)&V2)[i] * FLOAT_RANGED_RANDOM(-8.0f, 8.0f);
                     fNorm1 += ((float*)(int)V3)[i] * ((float*)(int)V3)[i];
                 }
 
@@ -5160,7 +5303,8 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
 
         g_AGO_AnimTimeScale = 10.0f;
 
-        p = AGO_vCreatePart(0x4010000, Pos, Direction, 0.15f, FLOAT_RANGED_RANDOM(parameter, 2.0f * parameter), FLOAT_RANGED_RANDOM(parameter, 2.0f * parameter), hVisualMaterial);
+        p = AGO_vCreatePart(0x4010000, Pos, Direction, 0.15f, FLOAT_RANGED_RANDOM(parameter, 2.0f * parameter),
+            FLOAT_RANGED_RANDOM(parameter, 2.0f * parameter), hVisualMaterial);
         if (p)
         {
             p->Transparency = 50.0f;
@@ -5197,7 +5341,9 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
 
         AGO2_vClearParticlesOfThatTypeWithChannel(15, can);
 
-        p = AGO2_vCreatePart(15, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        p = AGO2_vCreatePart(15, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL,
+            (unsigned int)p_stDirection->xX);
         if (p)
         {
             p->Channel = can;
@@ -5237,7 +5383,9 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
 
         AGO2_vClearParticlesOfThatTypeWithChannel(16, can);
 
-        p = AGO2_vCreatePart(16, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        p = AGO2_vCreatePart(16, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL,
+            (unsigned int)p_stDirection->xX);
         if (p)
         {
             p->Channel = can;
@@ -5373,7 +5521,8 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
             break;
         }
 
-        AGO2_vCreatePart(2, &NPosition, &NDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(2, &NPosition, &NDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f,
+            0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
 
@@ -5402,14 +5551,16 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
     case 3004:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(4, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(4, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
 
     case 3005:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(5, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(5, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
 
@@ -5421,7 +5572,8 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
             AGO2_vClearParticlesOfThatType(6);
             break;
         }
-        AGO2_vCreatePart(6, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(6, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
 
@@ -5433,21 +5585,24 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
             AGO2_vClearParticlesOfThatType(7);
             break;
         }
-        AGO2_vCreatePart(7, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(7, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
 
     case 3100:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(10, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+        AGO2_vCreatePart(10, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
     }
     break;
 
     case 3101:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(13, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+        AGO2_vCreatePart(13, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
     }
     break;
 
@@ -5477,7 +5632,9 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
             if (!AGO2_bIsTypeAlreadyExists(15))
             {
                 can = (unsigned int)p_stDirection->xX;
-                AGO2_vCreatePart(15, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 1.2f, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, can);
+                AGO2_vCreatePart(15, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+                    hVisualMaterial, NULL, 1.2f, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL,
+                    can);
             }
         }
     }
@@ -5495,7 +5652,9 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
         if (AGO_bPrevAGOWasExtraParam)
         {
-            AGO2_vCreatePart(15, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+            AGO2_vCreatePart(15, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+                hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2],
+                NULL, (unsigned int)p_stDirection->xX);
         }
     }
     break;
@@ -5507,7 +5666,9 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
         {
             if ((void*)AGO_gExtraMaterial != hVisualMaterial)
                 AGO_vCreatePart(0x10000, (float*)p_stPosition, NULL, 2.0f, 1.5f * parameter, 1.5f * parameter, (void*)AGO_gExtraMaterial);
-            AGO2_vCreatePart(14, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+            AGO2_vCreatePart(14, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+                hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2],
+                NULL, (unsigned int)p_stDirection->xX);
         }
     }
     break;
@@ -5515,14 +5676,16 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
     case 3200:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(11, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+        AGO2_vCreatePart(11, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
     }
     break;
 
     case 3201:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(12, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+        AGO2_vCreatePart(12, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
     }
     break;
 
@@ -5532,7 +5695,8 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
     case 3009:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(8, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, (void*)AGO_gExtraMaterial, 0.0f, 0.0f, 0.0f, 0.0f, NULL, 10);
+        AGO2_vCreatePart(8, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, (void*)AGO_gExtraMaterial, 0.0f, 0.0f, 0.0f, 0.0f, NULL, 10);
     }
     break;
 
@@ -5623,9 +5787,14 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
         if (fNorm > 0.001f)
         {
             fNorm = 1.0f / AGO_MTH_xSqrt(fNorm);
-            p_stDirection->xX *= fNorm; p_stDirection->xY *= fNorm; p_stDirection->xZ *= fNorm;
+            p_stDirection->xX *= fNorm;
+            p_stDirection->xY *= fNorm;
+            p_stDirection->xZ *= fNorm;
 
-            p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+            p2 = (float*)&Direction;
+            p2[0] = p_stDirection->xX;
+            p2[1] = p_stDirection->xY;
+            p2[2] = p_stDirection->xZ;
 
             p = AGO_vCreatePart(0x9000F000, Pos, Direction, AGO_gExtraFloatParameter, parameter, parameter, hVisualMaterial);
             if (p)
@@ -5650,9 +5819,14 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
         if (fNorm > 0.001f)
         {
             fNorm = 1.0f / AGO_MTH_xSqrt(fNorm);
-            p_stDirection->xX *= fNorm; p_stDirection->xY *= fNorm; p_stDirection->xZ *= fNorm;
+            p_stDirection->xX *= fNorm;
+            p_stDirection->xY *= fNorm;
+            p_stDirection->xZ *= fNorm;
 
-            p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+            p2 = (float*)&Direction;
+            p2[0] = p_stDirection->xX;
+            p2[1] = p_stDirection->xY;
+            p2[2] = p_stDirection->xZ;
 
             AGO_vCreatePart(0x20003100, Pos, Direction, parameter, 0.01f, 0.01f, hVisualMaterial);
         }
@@ -5690,7 +5864,8 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
             break;
         }
 
-        AGO2_vCreatePart(19, &NPosition, &NDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(19, &NPosition, &NDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f,
+            0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
 
@@ -5709,21 +5884,24 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
     case 4003:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(17, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 20);
+        AGO2_vCreatePart(17, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 20);
     }
     break;
 
     case 4010:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(18, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 0);
+        AGO2_vCreatePart(18, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 0);
     }
     break;
 
     case 4011:
     {
         AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(18, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 1.0f, 0.0f, 0.0f, NULL, 0);
+        AGO2_vCreatePart(18, (AGO_V4D_*)p_stPosition, (AGO_V4D_*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4,
+            hVisualMaterial, NULL, parameter, 1.0f, 0.0f, 0.0f, NULL, 0);
     }
     break;
 
@@ -5864,17 +6042,29 @@ void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector_* p_stPositio
     break;
 
     case 5000: GLIPS2_vReinitAfterEffects(); break;
-    case 5001: GLIPS2_vSetAE_DepthBlur((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ); break;
-    case 5002: GLIPS2_vSetAE_Glow((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ, p_stDirection->xX); break;
+    case 5001:
+        GLIPS2_vSetAE_DepthBlur((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ);
+        break;
+    case 5002:
+        GLIPS2_vSetAE_Glow((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ, p_stDirection->xX);
+        break;
     case 5003: GLIPS2_vSetAE_ZoomBlur((unsigned int)parameter, p_stPosition->xX); break;
-    case 5004: GLIPS2_vSetAE_ColorCorrection((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ, p_stDirection->xX); break;
+    case 5004:
+        GLIPS2_vSetAE_ColorCorrection((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ, p_stDirection->xX);
+        break;
     case 5005: GLIPS2_vSetAE_WaterFX((unsigned int)parameter); break;
     case 5006: GLIPS2_vSetAE_MotionBlur((unsigned int)parameter, p_stPosition->xX); break;
     case 5007: GLIPS2_vSetMirrorAE_NoFx(); break;
-    case 5008: GLIPS2_vSetMirrorAE_ColorCorrection((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ, p_stDirection->xX); break;
-    case 5009: GLIPS2_vSetMirrorAE_WaterFx((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY); break;
+    case 5008:
+        GLIPS2_vSetMirrorAE_ColorCorrection((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ, p_stDirection->xX);
+        break;
+    case 5009:
+        GLIPS2_vSetMirrorAE_WaterFx((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY);
+        break;
     case 5010: GLIPS2_vSetMirrorAE_Blur((unsigned int)parameter, p_stPosition->xX); break;
-    case 5011: GLIPS2_vSetAE_AutoGlow((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ, p_stDirection->xX, p_stDirection->xY); break;
+    case 5011:
+        GLIPS2_vSetAE_AutoGlow((unsigned int)parameter, p_stPosition->xX, p_stPosition->xY, p_stPosition->xZ, p_stDirection->xX, p_stDirection->xY);
+        break;
 
     case 5012: GLIPS2_vAE_PushPop((unsigned int)parameter); break;
 
@@ -5996,9 +6186,12 @@ void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float
         p->c[2][i] = c3[i];
     }
 
-    p->uv[0][0] = U1; p->uv[0][1] = V1;
-    p->uv[1][0] = U2; p->uv[1][1] = V2;
-    p->uv[2][0] = U3; p->uv[2][1] = V3;
+    p->uv[0][0] = U1;
+    p->uv[0][1] = V1;
+    p->uv[1][0] = U2;
+    p->uv[1][1] = V2;
+    p->uv[2][0] = U3;
+    p->uv[2][1] = V3;
 
     p->fTransparency = 255.0f;
     p->VisualMaterial = (int)VisualMat;

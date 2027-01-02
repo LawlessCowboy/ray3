@@ -136,7 +136,8 @@ void fn_vDisplayFix(unsigned char _ucIndex)
 
     LVL_vClearCop0Register24();
     GLI_xClearViewingList();
-    if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixViewportAttr[_ucIndex], &bCanWrite))
+    if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex],
+        &g_stEngineStructure.a_stFixViewportAttr[_ucIndex], &bCanWrite))
     {
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 42, -1, 255, 255, 0);

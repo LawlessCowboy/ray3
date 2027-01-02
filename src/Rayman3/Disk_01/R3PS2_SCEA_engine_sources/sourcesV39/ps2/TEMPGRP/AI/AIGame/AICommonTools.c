@@ -211,7 +211,9 @@ int fn_bIsValidObject(HIE_tdstSuperObject_* pPerso)
 void fn_GetPersoSighting(MTH3D_tdstVector_* p_stDest, HIE_tdstSuperObject_* hSuperObjPerso)
 {
     MAT_fn_vGetRotationVectorBaseJ(hSuperObjPerso->hGlobalMatrix, p_stDest);
-    p_stDest->xX = -p_stDest->xX; p_stDest->xY = -p_stDest->xY; p_stDest->xZ = -p_stDest->xZ;
+    p_stDest->xX = -p_stDest->xX;
+    p_stDest->xY = -p_stDest->xY;
+    p_stDest->xZ = -p_stDest->xZ;
 }
 
 void fn_GetPersoNegativeSighting(MTH3D_tdstVector_* p_stDest, HIE_tdstSuperObject_* hSuperObjPerso)
@@ -242,11 +244,15 @@ void fn_GetPersoBanking(MTH3D_tdstVector_* p_stDest, HIE_tdstSuperObject_* hSupe
         p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
         if (p_stDynamic && ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 8) ? 1 : 0))
         {
-            p_stDest->xX = 0.0f; p_stDest->xY = 0.0f; p_stDest->xZ = 1.0f;
+            p_stDest->xX = 0.0f;
+            p_stDest->xY = 0.0f;
+            p_stDest->xZ = 1.0f;
         }
         else
         {
-            p_stDest->xX = 0.0f; p_stDest->xY = 0.0f; p_stDest->xZ = 0.0f;
+            p_stDest->xX = 0.0f;
+            p_stDest->xY = 0.0f;
+            p_stDest->xZ = 0.0f;
         }
     }
 

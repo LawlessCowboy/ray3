@@ -141,21 +141,42 @@ void MEC_fn_vInertiaCoeff(DNM_stDynamics* p_stDynamic, float xDT, float xInertia
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     p_stPreviousPosition = (MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3;
-    stMove.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX; stMove.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY; stMove.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0) { MAT_fn_vInvert(hInvMatrix, hMatrix); ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; }
-    stPreviousTranslation.xX = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX; stPreviousTranslation.xY = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY; stPreviousTranslation.xZ = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x10) ? 1 : 0)) { stPreviousTranslation.xX = stPreviousTranslation.xX - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xX; stPreviousTranslation.xY = stPreviousTranslation.xY - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xY; stPreviousTranslation.xZ = stPreviousTranslation.xZ - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xZ; }
+    stMove.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX;
+    stMove.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY;
+    stMove.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0)
+    {
+        MAT_fn_vInvert(hInvMatrix, hMatrix);
+        ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF;
+        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+    }
+    stPreviousTranslation.xX = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX;
+    stPreviousTranslation.xY = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY;
+    stPreviousTranslation.xZ = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
+    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x10) ? 1 : 0))
+    {
+        stPreviousTranslation.xX = stPreviousTranslation.xX - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xX;
+        stPreviousTranslation.xY = stPreviousTranslation.xY - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xY;
+        stPreviousTranslation.xZ = stPreviousTranslation.xZ - p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xZ;
+    }
     MAT_fn_vRotateVector(&stMove, hInvMatrix, &stMove);
     MAT_fn_vRotateVector(&stPreviousTranslation, hInvMatrix, &stPreviousTranslation);
-    Uy = stMove.xY; Uz = stMove.xZ;
-    Vy = stPreviousTranslation.xY; Vz = stPreviousTranslation.xZ;
+    Uy = stMove.xY;
+    Uz = stMove.xZ;
+    Vy = stPreviousTranslation.xY;
+    Vz = stPreviousTranslation.xZ;
     Vy = (xInertiaY * (Vy - Uy)) + Uy;
     Vz = (xInertiaZ * (Vz - Uz)) + Uz;
-    stTranslation.xX = (xInertiaX * (stPreviousTranslation.xX - stMove.xX)) + stMove.xX; stTranslation.xY = Vy; stTranslation.xZ = Vz;
+    stTranslation.xX = (xInertiaX * (stPreviousTranslation.xX - stMove.xX)) + stMove.xX;
+    stTranslation.xY = Vy;
+    stTranslation.xZ = Vz;
     xHz = 1.0f / xDT;
     MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
     MEC_fn_vRoundVector(&stTranslation, 1e-6f * (xHz - 60.0f) / 140.0f + 1e-4f * (200.0f - xHz) / 140.0f);
-    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ;
+    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX;
+    stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY;
+    stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ;
     if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation;
     *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2];
     hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
@@ -182,13 +203,36 @@ inline float MTH_M_xAbs(float _xA)
 }
 
 /* Obstacles discarded by the filters have their collided entity set to 99. */
-inline unsigned char MEC_fn_bObstacleNotDeleted(DNM_stMecObstacle* p_stObstacle) { return p_stObstacle->m_xCollidedEntity != 99; }
+inline unsigned char MEC_fn_bObstacleNotDeleted(DNM_stMecObstacle* p_stObstacle)
+{
+    return p_stObstacle->m_xCollidedEntity != 99;
+}
 
-static inline void MEC_vCopyVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s) { ((int*)(_d))[0] = ((int*)(_s))[0]; ((int*)(_d))[1] = ((int*)(_s))[1]; ((int*)(_d))[2] = ((int*)(_s))[2]; }
+static inline void MEC_vCopyVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
+{
+    ((int*)(_d))[0] = ((int*)(_s))[0];
+    ((int*)(_d))[1] = ((int*)(_s))[1];
+    ((int*)(_d))[2] = ((int*)(_s))[2];
+}
 
-static inline void MEC_vSubVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, MTH3D_tdstVector_* _b) { _d->xX = _a->xX - _b->xX; _d->xY = _a->xY - _b->xY; _d->xZ = _a->xZ - _b->xZ; }
-static inline void MEC_vAddVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, MTH3D_tdstVector_* _b) { _d->xX = _a->xX + _b->xX; _d->xY = _a->xY + _b->xY; _d->xZ = _a->xZ + _b->xZ; }
-static inline void MEC_vDivScalarVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, float _s) { (_d)->xX = (_a)->xX / _s; (_d)->xY = (_a)->xY / _s; (_d)->xZ = (_a)->xZ / _s; }
+static inline void MEC_vSubVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, MTH3D_tdstVector_* _b)
+{
+    _d->xX = _a->xX - _b->xX;
+    _d->xY = _a->xY - _b->xY;
+    _d->xZ = _a->xZ - _b->xZ;
+}
+static inline void MEC_vAddVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, MTH3D_tdstVector_* _b)
+{
+    _d->xX = _a->xX + _b->xX;
+    _d->xY = _a->xY + _b->xY;
+    _d->xZ = _a->xZ + _b->xZ;
+}
+static inline void MEC_vDivScalarVector(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _a, float _s)
+{
+    (_d)->xX = (_a)->xX / _s;
+    (_d)->xY = (_a)->xY / _s;
+    (_d)->xZ = (_a)->xZ / _s;
+}
 inline float MTH_xDot3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2) { float _r; asm { mula.s _x1, _x2 } asm { madda.s _y1, _y2 } asm { madd.s _r, _z1, _z2 } return _r; }
 
 /* The functions below are in their original source-line order (retail
@@ -291,7 +335,9 @@ void MEC_fn_vGravitySpeed(DNM_stDynamics* p_stDynamic, float xDT)
     xZ = xZ * xDT;
 
     xZ = p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xZ + xZ;
-    if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; hCurrentMatrix->stTransformMatrix.stCol_3.xZ = xZ;
+    if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+        hCurrentMatrix->eType = MAT_eTransform_Translation;
+    hCurrentMatrix->stTransformMatrix.stCol_3.xZ = xZ;
 }
 
 void MEC_fn_vInertia(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
@@ -363,7 +409,8 @@ void MEC_fn_vAddTiltSpeed(DNM_stDynamics* p_stDynamic)
     MAT_fn_vGetRotationVectorBaseJ(hCurrentMatrix, &stCurrentJ);
     MAT_fn_vGetRotationVectorBaseK(hCurrentMatrix, &stCurrentK);
     xTiltAngle = MTH_xDot3(stPreviousI.xX, stCurrentJ.xX, stPreviousI.xY, stCurrentJ.xY, stPreviousI.xZ, stCurrentJ.xZ);
-    xTiltAngle = xTiltAngle * p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltIntensity * MEC_M_xSqrt(MEC_M_xSqr3(p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ));
+    xTiltAngle = xTiltAngle * p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltIntensity * MEC_M_xSqrt(MEC_M_xSqr3(p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX,
+        p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY, p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ));
     xTiltAngle = xTiltAngle / 10.0f;
     xInitTiltAngle = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltAngle;
     xTiltAngle = xTiltAngle * (1.0f - xInertia) + xInitTiltAngle * xInertia;
@@ -371,8 +418,12 @@ void MEC_fn_vAddTiltSpeed(DNM_stDynamics* p_stDynamic)
     if (xAngle != 0.0f)
     {
         p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltAngle = xTiltAngle;
-        stVector.xX = 0.0f; stVector.xY = 1.0f; stVector.xZ = 0.0f;
-        stOriginTranslation.xX = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xX; stOriginTranslation.xY = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xY; stOriginTranslation.xZ = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xZ;
+        stVector.xX = 0.0f;
+        stVector.xY = 1.0f;
+        stVector.xZ = 0.0f;
+        stOriginTranslation.xX = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xX;
+        stOriginTranslation.xY = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xY;
+        stOriginTranslation.xZ = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xZ;
         MEC_vCopyVector(&stInitialTranslation, (MTH3D_tdstVector_*)&hCurrentMatrix->stTransformMatrix.stCol_3);
         p_stTrans = (MTH3D_tdstVector_*)&hCurrentMatrix->stTransformMatrix.stCol_3;
         MEC_vSetTranslationVector(hCurrentMatrix, &stOriginTranslation);
@@ -399,12 +450,21 @@ void MEC_fn_vCancelTilt(DNM_stDynamics* p_stDynamic)
     {
         hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
         MAT_fn_vGetRotationVectorBaseK(hCurrentMatrix, &stCurrentK);
-        stVector.xX = 0.0f; stVector.xY = 1.0f; stVector.xZ = 0.0f;
-        xTiltX = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xX; xTiltY = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xY; xTiltZ = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xZ;
+        stVector.xX = 0.0f;
+        stVector.xY = 1.0f;
+        stVector.xZ = 0.0f;
+        xTiltX = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xX;
+        xTiltY = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xY;
+        xTiltZ = p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltOrigin * stCurrentK.xZ;
         MTH3D_M_vCopyVector(&stInitialTranslation, (MTH3D_tdstVector_*)&hCurrentMatrix->stTransformMatrix.stCol_3);
-        hCurrentMatrix->stTransformMatrix.stCol_3.xX -= xTiltX; hCurrentMatrix->stTransformMatrix.stCol_3.xY -= xTiltY; hCurrentMatrix->stTransformMatrix.stCol_3.xZ -= xTiltZ;
+        hCurrentMatrix->stTransformMatrix.stCol_3.xX -= xTiltX;
+        hCurrentMatrix->stTransformMatrix.stCol_3.xY -= xTiltY;
+        hCurrentMatrix->stTransformMatrix.stCol_3.xZ -= xTiltZ;
         MAT_fn_vRotateAroundAxis(hCurrentMatrix, &stVector, -xAngle);
-        if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; MTH3D_M_vCopyVector(&hCurrentMatrix->stTransformMatrix.stCol_3, &stInitialTranslation); hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+        if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+            hCurrentMatrix->eType = MAT_eTransform_Translation;
+        MTH3D_M_vCopyVector(&hCurrentMatrix->stTransformMatrix.stCol_3, &stInitialTranslation);
+        hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
         p_stDynamic->m_tdstDynamicsComplexBlock.m_xTiltAngle = 0.0f;
     }
 }
@@ -422,19 +482,40 @@ void MEC_fn_vImposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransfo
     unsigned int ulEndFlags;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
-    xSpeedX = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX; xSpeedY = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY; xSpeedZ = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xZ;
+    xSpeedX = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX;
+    xSpeedY = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY;
+    xSpeedZ = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xZ;
     p_stPreviousPosition = (MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3;
-    stTranslation.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX; stTranslation.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY; stTranslation.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x4000) ? 0 : 1) if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ))
+    stTranslation.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX;
+    stTranslation.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY;
+    stTranslation.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x4000) ? 0 : 1)
+        if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ))
     {
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0) { MAT_fn_vInvert(hInvMatrix, hMatrix); ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; }
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0)
+        {
+            MAT_fn_vInvert(hInvMatrix, hMatrix);
+            ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+        }
         MAT_fn_vRotateVector(&stTranslation, hInvMatrix, &stTranslation);
     }
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x20000) ? 1 : 0) stTranslation.xX = xSpeedX;
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000) ? 1 : 0) stTranslation.xY = xSpeedY;
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x80000) ? 1 : 0) stTranslation.xZ = xSpeedZ;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x4000) ? 0 : 1) if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ)) MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
-    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ; if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2]; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x4000) ? 0 : 1)
+        if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ))
+            MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
+    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX;
+    stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY;
+    stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ;
+    if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+        hCurrentMatrix->eType = MAT_eTransform_Translation;
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0];
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1];
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2];
+    hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
 void MEC_fn_vAddSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
@@ -450,19 +531,40 @@ void MEC_fn_vAddSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransforma
     unsigned int ulEndFlags;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
-    xSpeedX = xDT * p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xX; xSpeedY = xDT * p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xY; xSpeedZ = xDT * p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xZ;
+    xSpeedX = xDT * p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xX;
+    xSpeedY = xDT * p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xY;
+    xSpeedZ = xDT * p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xZ;
     p_stPreviousPosition = (MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3;
-    stTranslation.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX; stTranslation.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY; stTranslation.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10000) ? 0 : 1) if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ))
+    stTranslation.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX;
+    stTranslation.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY;
+    stTranslation.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10000) ? 0 : 1)
+        if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ))
     {
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0) { MAT_fn_vInvert(hInvMatrix, hMatrix); ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; }
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0)
+        {
+            MAT_fn_vInvert(hInvMatrix, hMatrix);
+            ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+        }
         MAT_fn_vRotateVector(&stTranslation, hInvMatrix, &stTranslation);
     }
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x800000) ? 1 : 0) stTranslation.xX += xSpeedX;
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x1000000) ? 1 : 0) stTranslation.xY += xSpeedY;
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x2000000) ? 1 : 0) stTranslation.xZ += xSpeedZ;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10000) ? 0 : 1) if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ)) MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
-    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ; if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2]; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x10000) ? 0 : 1)
+        if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ))
+            MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
+    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX;
+    stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY;
+    stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ;
+    if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+        hCurrentMatrix->eType = MAT_eTransform_Translation;
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0];
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1];
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2];
+    hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
 void MEC_fn_vProposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
@@ -479,20 +581,41 @@ void MEC_fn_vProposeSpeed(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransf
     unsigned int ulRotateFlag;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
-    xSpeedX = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xX; xSpeedY = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xY; xSpeedZ = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xZ;
+    xSpeedX = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xX;
+    xSpeedY = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xY;
+    xSpeedZ = xDT * p_stDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xZ;
     p_stPreviousPosition = (MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3;
-    stTranslation.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX; stTranslation.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY; stTranslation.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
+    stTranslation.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX;
+    stTranslation.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY;
+    stTranslation.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
     ulRotateFlag = 0x8000;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & ulRotateFlag) ? 0 : 1) if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ))
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & ulRotateFlag) ? 0 : 1)
+        if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ))
     {
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0) { MAT_fn_vInvert(hInvMatrix, hMatrix); ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; }
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0)
+        {
+            MAT_fn_vInvert(hInvMatrix, hMatrix);
+            ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+        }
         MAT_fn_vRotateVector(&stTranslation, hInvMatrix, &stTranslation);
     }
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x100000) ? 1 : 0) stTranslation.xX = xSpeedX;
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x200000) ? 1 : 0) stTranslation.xY = xSpeedY;
     if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x400000) ? 1 : 0) stTranslation.xZ = xSpeedZ;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & ulRotateFlag) ? 0 : 1) if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ)) MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
-    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ; if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2]; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & ulRotateFlag) ? 0 : 1)
+        if ((0.0f != stTranslation.xX) || (0.0f != stTranslation.xY) || (0.0f != stTranslation.xZ))
+            MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
+    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX;
+    stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY;
+    stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ;
+    if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+        hCurrentMatrix->eType = MAT_eTransform_Translation;
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0];
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1];
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2];
+    hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
 void MEC_fn_vAddStream(DNM_stDynamics* p_stDynamic, float xDT, unsigned char bSlide)
@@ -514,7 +637,9 @@ void MEC_fn_vAdditionnalTranslation(DNM_stDynamics* p_stDynamic)
 {
     MTH3D_tdstVector_* p_stAdditionnalTranslation;
     p_stAdditionnalTranslation = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation;
-    MTH3D_AddVector((MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3, (MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3, p_stAdditionnalTranslation);
+    MTH3D_AddVector((MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3,
+        (MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3,
+        p_stAdditionnalTranslation);
 }
 
 void MEC_fn_vPositionLimit(DNM_stDynamics* p_stDynamic, MTH3D_tdstVector_* p_stSafePreviousPosition)
@@ -604,7 +729,12 @@ inline float MTH_M_xSign(float _xValue)
     return uSign.f;
 }
 
-static inline void MEC_vMulScalarVector(MTH3D_tdstVector_* _d, float _s, MTH3D_tdstVector_* _a) { _d->xX = _s * _a->xX; _d->xY = _s * _a->xY; _d->xZ = _s * _a->xZ; }
+static inline void MEC_vMulScalarVector(MTH3D_tdstVector_* _d, float _s, MTH3D_tdstVector_* _a)
+{
+    _d->xX = _s * _a->xX;
+    _d->xY = _s * _a->xY;
+    _d->xZ = _s * _a->xZ;
+}
 void MEC_fn_vSpeedLimit(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
 {
     MAT_tdstTransformation_* hCurrentMatrix;
@@ -617,8 +747,16 @@ void MEC_fn_vSpeedLimit(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransfor
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     p_stPreviousPosition = (MTH3D_tdstVector_*)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3;
-    stMove.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX; stMove.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY; stMove.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0) { MAT_fn_vInvert(hInvMatrix, hMatrix); ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; }
+    stMove.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - p_stPreviousPosition->xX;
+    stMove.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - p_stPreviousPosition->xY;
+    stMove.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - p_stPreviousPosition->xZ;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0)
+    {
+        MAT_fn_vInvert(hInvMatrix, hMatrix);
+        ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF;
+        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+    }
     MAT_fn_vRotateVector(&stMove, hInvMatrix, &stMove);
     MEC_vCopyVector(&stMaxMove, &p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stMaxSpeed);
     MEC_vMulScalarVector(&stMaxMove, xDT, &stMaxMove);
@@ -627,7 +765,8 @@ void MEC_fn_vSpeedLimit(DNM_stDynamics* p_stDynamic, float xDT, MAT_tdstTransfor
     if (MTH_M_xAbs(stMove.xY) > stMaxMove.xY) stCorrectMove.v.xY = stMaxMove.xY * MTH_M_xSign(stMove.xY);
     if (MTH_M_xAbs(stMove.xZ) > stMaxMove.xZ) stCorrectMove.v.xZ = stMaxMove.xZ * MTH_M_xSign(stMove.xZ);
     MAT_fn_vRotateVector(&stCorrectMove.v, hMatrix, &stCorrectMove.v);
-    MEC_vAddVector(&stPosition, p_stPreviousPosition, &stCorrectMove.v); MEC_vSetTranslationVector(hCurrentMatrix, &stPosition);
+    MEC_vAddVector(&stPosition, p_stPreviousPosition, &stCorrectMove.v);
+    MEC_vSetTranslationVector(hCurrentMatrix, &stPosition);
 }
 
 void MEC_fn_vAdjustScaleData(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation_* hMatrix, MAT_tdstTransformation_* hInvMatrix)
@@ -642,13 +781,29 @@ void MEC_fn_vAdjustScaleData(DNM_stDynamics* p_stDynamic, MAT_tdstTransformation
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     hPreviousMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
 
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0) { MAT_fn_vInvert(hInvMatrix, hMatrix); ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags; }
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x800) ? 1 : 0)
+    {
+        MAT_fn_vInvert(hInvMatrix, hMatrix);
+        ulEndFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFFFF7FF;
+        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+    }
     p_stPreviousPosition = (MTH3D_tdstVector_*)&hPreviousMatrix->stTransformMatrix.stCol_3;
-    stTranslation.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - hPreviousMatrix->stTransformMatrix.stCol_3.xX; stTranslation.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - hPreviousMatrix->stTransformMatrix.stCol_3.xY; stTranslation.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - hPreviousMatrix->stTransformMatrix.stCol_3.xZ;
+    stTranslation.xX = hCurrentMatrix->stTransformMatrix.stCol_3.xX - hPreviousMatrix->stTransformMatrix.stCol_3.xX;
+    stTranslation.xY = hCurrentMatrix->stTransformMatrix.stCol_3.xY - hPreviousMatrix->stTransformMatrix.stCol_3.xY;
+    stTranslation.xZ = hCurrentMatrix->stTransformMatrix.stCol_3.xZ - hPreviousMatrix->stTransformMatrix.stCol_3.xZ;
     MAT_fn_vRotateVector(&stTranslation, hInvMatrix, &stTranslation);
     MEC_fn_vAdjustScaleVector(p_stDynamic, &stTranslation);
     MAT_fn_vRotateVector(&stTranslation, hMatrix, &stTranslation);
-    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX; stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY; stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ; if (hCurrentMatrix->eType == MAT_eTransform_Identity) hCurrentMatrix->eType = MAT_eTransform_Translation; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1]; *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2]; hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    stPosition.v.xX = p_stPreviousPosition->xX + stTranslation.xX;
+    stPosition.v.xY = p_stPreviousPosition->xY + stTranslation.xY;
+    stPosition.v.xZ = p_stPreviousPosition->xZ + stTranslation.xZ;
+    if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+        hCurrentMatrix->eType = MAT_eTransform_Translation;
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xX = stPosition.i[0];
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xY = stPosition.i[1];
+    *(int*)&hCurrentMatrix->stTransformMatrix.stCol_3.xZ = stPosition.i[2];
+    hCurrentMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 
     MEC_vCopyVector(&stTranslation, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed);
     if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x4000) ? 0 : 1)) MAT_fn_vRotateVector(&stTranslation, hInvMatrix, &stTranslation);
@@ -690,9 +845,12 @@ unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacl
     COL_fn_vResetNbCollidedEdges();
     *p_lObstacle = COL_lHaveITakeSThgIntoTheMug(p_stObstacle, p_stSupObj, p_stStartPosition, p_stEndPosition);
 
-    g_stPersoMoveForCollision.xX = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xX - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xX;
-    g_stPersoMoveForCollision.xY = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xY - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xY;
-    g_stPersoMoveForCollision.xZ = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xZ - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xZ;
+    g_stPersoMoveForCollision.xX = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xX
+        - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xX;
+    g_stPersoMoveForCollision.xY = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xY
+        - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xY;
+    g_stPersoMoveForCollision.xZ = p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3.xZ
+        - p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix.stTransformMatrix.stCol_3.xZ;
 
     MEC_fn_EdgeAnalysisForCliff(p_stDynamic, *p_lObstacle, p_stObstacle);
     if (!bBackFace)
@@ -746,7 +904,9 @@ unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacl
                     if (!bWaterFace)
                     {
                         float xDot;
-                        xDot = MTH_xDot3(p_stTmpObstacle->m_stNorm.xX, p_stTmpObstacle->m_stZoneMove.xX, p_stTmpObstacle->m_stNorm.xY, p_stTmpObstacle->m_stZoneMove.xY, p_stTmpObstacle->m_stNorm.xZ, p_stTmpObstacle->m_stZoneMove.xZ);
+                        xDot = MTH_xDot3(p_stTmpObstacle->m_stNorm.xX, p_stTmpObstacle->m_stZoneMove.xX,
+                            p_stTmpObstacle->m_stNorm.xY, p_stTmpObstacle->m_stZoneMove.xY, p_stTmpObstacle->m_stNorm.xZ,
+                            p_stTmpObstacle->m_stZoneMove.xZ);
                         if (MTH_M_xAbs(p_stTmpObstacle->m_stZoneMove.xZ) > 0.03f)
                         {
                             if (xDot < 0.0f)
@@ -761,9 +921,14 @@ unsigned char MEC_fn_bCollision(int* p_lObstacle, DNM_stMecObstacle* p_stObstacl
                         else
                         {
                             MTH3D_tdstVector_ stZoneVector;
-                            stZoneVector.xX = p_stTmpObstacle->m_stContact.xX - p_stTmpObstacle->m_stZonePosition.xX; stZoneVector.xY = p_stTmpObstacle->m_stContact.xY - p_stTmpObstacle->m_stZonePosition.xY; stZoneVector.xZ = p_stTmpObstacle->m_stContact.xZ - p_stTmpObstacle->m_stZonePosition.xZ;
-                            stZoneVector.xX = stZoneVector.xX + p_stTmpObstacle->m_stZoneMove.xX; stZoneVector.xY = stZoneVector.xY + p_stTmpObstacle->m_stZoneMove.xY; stZoneVector.xZ = stZoneVector.xZ + p_stTmpObstacle->m_stZoneMove.xZ;
-                            xDot = MTH_xDot3(p_stTmpObstacle->m_stNorm.xX, stZoneVector.xX, p_stTmpObstacle->m_stNorm.xY, stZoneVector.xY, p_stTmpObstacle->m_stNorm.xZ, stZoneVector.xZ);
+                            stZoneVector.xX = p_stTmpObstacle->m_stContact.xX - p_stTmpObstacle->m_stZonePosition.xX;
+                            stZoneVector.xY = p_stTmpObstacle->m_stContact.xY - p_stTmpObstacle->m_stZonePosition.xY;
+                            stZoneVector.xZ = p_stTmpObstacle->m_stContact.xZ - p_stTmpObstacle->m_stZonePosition.xZ;
+                            stZoneVector.xX = stZoneVector.xX + p_stTmpObstacle->m_stZoneMove.xX;
+                            stZoneVector.xY = stZoneVector.xY + p_stTmpObstacle->m_stZoneMove.xY;
+                            stZoneVector.xZ = stZoneVector.xZ + p_stTmpObstacle->m_stZoneMove.xZ;
+                            xDot = MTH_xDot3(p_stTmpObstacle->m_stNorm.xX, stZoneVector.xX, p_stTmpObstacle->m_stNorm.xY,
+                                stZoneVector.xY, p_stTmpObstacle->m_stNorm.xZ, stZoneVector.xZ);
                             if (xDot <= 0.0f)
                             {
                                 MEC_fn_vReportCollision(p_stDynamic, p_stSupObj, 1, p_stTmpObstacle, 0);

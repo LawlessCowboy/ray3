@@ -74,7 +74,8 @@ void CD_Init(void)
 {
     int Handle;
 
-    CD_ProgressCallBack = 0; InitSectorCache();
+    CD_ProgressCallBack = 0;
+    InitSectorCache();
     sceCdInit(0);
     sceSifInitRpc(0);
     sceCdMmode(2);
@@ -232,7 +233,8 @@ int CD_Read(int FileHandle, char* Buffer, int Size)
                 Toto = 1;
             } else {
                 SizeOfTheChunkIHaveJustRead = NbSectorsToReadThisTime * 2048 - OffsetInSectorBuffer;
-                SizeOfTheChunkIHaveJustRead = (SizeIHaveRead + SizeOfTheChunkIHaveJustRead < SizeToRead ? SizeIHaveRead + SizeOfTheChunkIHaveJustRead : SizeToRead) - SizeIHaveRead;
+                SizeOfTheChunkIHaveJustRead = (SizeIHaveRead + SizeOfTheChunkIHaveJustRead < SizeToRead ? SizeIHaveRead + SizeOfTheChunkIHaveJustRead : SizeToRead)
+                    - SizeIHaveRead;
                 if (CD_ProgressCallBack != 0)
                     ((void (*)(int))CD_ProgressCallBack)(SizeOfTheChunkIHaveJustRead);
                 while (sceCdSync(1) != 0)

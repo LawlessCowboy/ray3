@@ -402,7 +402,12 @@ void fn_vFirstInitEngine(void)
 
     fn_vFirstInitEngineClock();
 
-    if (g_a_stStructureHandleFunction[11].p_fn_vCopyCloneMSFunction != (void*)1 || g_a_stStructureHandleFunction[11].p_fn_ulSizeOfFunction != (void*)2 || g_a_stStructureHandleFunction[11].p_fn_vAllocFunction != (void*)3 || g_a_stStructureHandleFunction[11].p_fn_vFreeFunction != (void*)4 || g_a_stStructureHandleFunction[11].p_fn_vInitFunction != (void*)5 || g_a_stStructureHandleFunction[11].p_fn_vDesinitFunction != (void*)6)
+    if (g_a_stStructureHandleFunction[11].p_fn_vCopyCloneMSFunction != (void*)1
+        || g_a_stStructureHandleFunction[11].p_fn_ulSizeOfFunction != (void*)2
+        || g_a_stStructureHandleFunction[11].p_fn_vAllocFunction != (void*)3
+        || g_a_stStructureHandleFunction[11].p_fn_vFreeFunction != (void*)4
+        || g_a_stStructureHandleFunction[11].p_fn_vInitFunction != (void*)5
+        || g_a_stStructureHandleFunction[11].p_fn_vDesinitFunction != (void*)6)
     {
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x15, -1, 0xFF, 0xFF, NULL);
@@ -567,7 +572,10 @@ void fn_vInitLevelLoop(void)
     }
     if (fn_bLevelHasTransitionMemory() == 0)
     {
-        g_a_hSOCurrentMainSector[0] = 0; g_a_hSOCurrentMainSector[1] = 0; g_a_hSOCurrentMainSector[2] = 0; g_a_hSOCurrentMainSector[3] = 0;
+        g_a_hSOCurrentMainSector[0] = 0;
+        g_a_hSOCurrentMainSector[1] = 0;
+        g_a_hSOCurrentMainSector[2] = 0;
+        g_a_hSOCurrentMainSector[3] = 0;
     }
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
     LoadTextureBloc(1, HMU_fn_ucGetLevelNormalMemoryBlock() & 0xFF);
@@ -636,7 +644,10 @@ void fn_vInitLevelLoop(void)
     IPT_fn_vActivateAllEntryElements();
     IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
     IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-    g_a_hSOCurrentMainSector[0] = 0; g_a_hSOCurrentMainSector[1] = 0; g_a_hSOCurrentMainSector[2] = 0; g_a_hSOCurrentMainSector[3] = 0;
+    g_a_hSOCurrentMainSector[0] = 0;
+    g_a_hSOCurrentMainSector[1] = 0;
+    g_a_hSOCurrentMainSector[2] = 0;
+    g_a_hSOCurrentMainSector[3] = 0;
     AGO_vInit();
     GLI_PS2GL_PrepareSpecificDataForLevel();
     g_bLoadNewLevel = 0;
@@ -665,7 +676,9 @@ void fn_vDesInitLevelLoop(void)
 
     Toby_DestroyAll();
 
-    fn_vDestructAllFatherSonLinks(); fn_vKillAllAlways(); AGO_vInit();
+    fn_vDestructAllFatherSonLinks();
+    fn_vKillAllAlways();
+    AGO_vInit();
 
     SPO_ReinitSuperimposedArray();
 
@@ -685,7 +698,10 @@ void fn_vDesInitLevelLoop(void)
     {
         CAM_fn_vInvalidateViewports();
 
-        i = 0; hCharacter = gp_stDynamicWorld->hFirstElementDyn; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); while (hCharacter != NULL)
+        i = 0;
+        hCharacter = gp_stDynamicWorld->hFirstElementDyn;
+        hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);
+        while (hCharacter != NULL)
         {
             if (hCharacter->ulTypeOfLinkedObject == 2)
             {
@@ -708,7 +724,9 @@ void fn_vDesInitLevelLoop(void)
 
         for (i = 0; i < g_iNbPersoOfFixInDynamicHierarchy; i++)
         {
-            HIE_tdstSuperObject_* p_stWorld = gp_stDynamicWorld; HIE_tdstSuperObject_* p_stPerso = gp_stPersoInDynamicHierarchy[i]; LST2_M_DynamicAddTail(p_stWorld, p_stPerso);
+            HIE_tdstSuperObject_* p_stWorld = gp_stDynamicWorld;
+            HIE_tdstSuperObject_* p_stPerso = gp_stPersoInDynamicHierarchy[i];
+            LST2_M_DynamicAddTail(p_stWorld, p_stPerso);
         }
 
         hMainChar = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());

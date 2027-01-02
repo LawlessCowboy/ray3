@@ -123,7 +123,9 @@ void Toby_Allocate(unsigned int IDNumber, unsigned int NumberOfSegments)
         Toby_InitAll();
     }
 
-    iIndex = IDNumber * sizeof(_Toby_); if (*(int*)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex)) Toby_FreeOne(IDNumber);
+    iIndex = IDNumber * sizeof(_Toby_);
+    if (*(int*)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex))
+        Toby_FreeOne(IDNumber);
 
     *(void**)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex) = HMU_fn_p_vMalloc(NumberOfSegments * 32, 1);
     *(int*)((char*)Toby_g_Container + iIndex) = NumberOfSegments;
@@ -140,7 +142,8 @@ void Toby_AddSegment(unsigned int IDNumber, MTH3D_tdstVector_* pPos1, MTH3D_tdst
     iIndex = IDNumber * sizeof(_Toby_);
     if (*(unsigned int*)((char*)&((_Toby_*)Toby_g_Container)->NbActualSegments + iIndex) < *(unsigned int*)((char*)Toby_g_Container + iIndex))
     {
-        param0 = *(_Toby_Part_**)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex) + (*(unsigned int*)((char*)&((_Toby_*)Toby_g_Container)->NbActualSegments + iIndex))++;
+        param0 = *(_Toby_Part_**)((char*)&((_Toby_*)Toby_g_Container)->pSegments + iIndex)
+            + (*(unsigned int*)((char*)&((_Toby_*)Toby_g_Container)->NbActualSegments + iIndex))++;
         param0->pStart[0] = pPos1->xX;
         param0->pStart[1] = pPos1->xY;
         param0->pStart[2] = pPos1->xZ;

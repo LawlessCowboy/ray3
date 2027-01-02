@@ -1161,9 +1161,23 @@ void GLI_v_CalculateVectorsFor3DRain(MAT_tdstTransformation_* param0, float* pDi
     GLI_g_stYVect.xY = pDirection[1];
     GLI_g_stYVect.xZ = pDirection[2];
 
-    xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(GLI_g_stYVect.xX, GLI_g_stYVect.xY, GLI_g_stYVect.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&GLI_g_stYVect, xNorm, &GLI_g_stYVect); }
+    xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(GLI_g_stYVect.xX, GLI_g_stYVect.xY, GLI_g_stYVect.xZ));
+    if (xNorm != 0.0f)
+    {
+        xNorm = 1.0f / xNorm;
+        MTH3D_M_vMulScalarVector(&GLI_g_stYVect, xNorm, &GLI_g_stYVect);
+    }
     MTH3D_M_vCrossProductVector(&V3, &GLI_g_stYVect, &V2);
-    xNorm = MTH3D_M_xNorm3(V3.xX, V3.xY, V3.xZ); if (xNorm != 0.0f) { float xInv = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&GLI_g_stXVect, xInv, &V3); } else { GLI_g_stXVect = V3; }
+    xNorm = MTH3D_M_xNorm3(V3.xX, V3.xY, V3.xZ);
+    if (xNorm != 0.0f)
+    {
+        float xInv = 1.0f / xNorm;
+        MTH3D_M_vMulScalarVector(&GLI_g_stXVect, xInv, &V3);
+    }
+    else
+    {
+        GLI_g_stXVect = V3;
+    }
 
     GLI_g_stXVect.xX *= sx;
     GLI_g_stXVect.xY *= sx;
@@ -1246,7 +1260,8 @@ void GLI_v_StartDrawingRain(GLD_tdstViewportAttributes_* pViewport)
     float ModelView[4][4];
 
     GLI_g_p_stCurrentCam = *(int*)pViewport->p_vSpecificToXD;
-    PS2_M_vMulMatrixColumnsByVector((float (*)[4])&((GLI_tdstCamera_*)GLI_g_p_stCurrentCam)->stMatrix.stTransformMatrix, GLI_g_NegVect, ModelView); ModelView[3][3] = 1.0f;
+    PS2_M_vMulMatrixColumnsByVector((float (*)[4])&((GLI_tdstCamera_*)GLI_g_p_stCurrentCam)->stMatrix.stTransformMatrix, GLI_g_NegVect, ModelView);
+    ModelView[3][3] = 1.0f;
     VAC_Acquire((void*)GLI_g_hVAContainer, &ModelView, NULL);
 }
 
@@ -1288,10 +1303,22 @@ void GLI_vDisplaySerialParticleRain(GLD_tdstViewportAttributes_* param0, AGO2_Ra
         GLI_v_CalculateVectorsFor3DRainVU0(&InvertedCam, pParticleArray->Direction, sx, sy);
         Color[0] = Color[1] = Color[2] = 1.0f;
         Pos[3] = 1.0f;
-        Uv1[0] = 0.0f; Uv1[1] = 1.0f; Uv1[2] = 0.0f; Uv1[3] = 0.0f;
-        Uv2[0] = 1.0f; Uv2[1] = 1.0f; Uv2[2] = 0.0f; Uv2[3] = 0.0f;
-        Uv3[0] = 1.0f; Uv3[1] = 0.0f; Uv3[2] = 0.0f; Uv3[3] = 0.0f;
-        Uv4[0] = 0.0f; Uv4[1] = 0.0f; Uv4[2] = 0.0f; Uv4[3] = 0.0f;
+        Uv1[0] = 0.0f;
+        Uv1[1] = 1.0f;
+        Uv1[2] = 0.0f;
+        Uv1[3] = 0.0f;
+        Uv2[0] = 1.0f;
+        Uv2[1] = 1.0f;
+        Uv2[2] = 0.0f;
+        Uv2[3] = 0.0f;
+        Uv3[0] = 1.0f;
+        Uv3[1] = 0.0f;
+        Uv3[2] = 0.0f;
+        Uv3[3] = 0.0f;
+        Uv4[0] = 0.0f;
+        Uv4[1] = 0.0f;
+        Uv4[2] = 0.0f;
+        Uv4[3] = 0.0f;
         {
             float* pXV = GLI_g_stXVecta;
             float* pYV = GLI_g_stYVecta;
@@ -1358,7 +1385,11 @@ void GLI_vDisplaySerialParticleRain(GLD_tdstViewportAttributes_* param0, AGO2_Ra
             pParticleArray++;
             i--;
         }
-        VAC_g_NbSpritesLefts -= NbSpritesReal; VAC_g_CurrentNbSprites += NbSpritesReal; VAC_g_CurrentpV = (int)((unsigned char*)VAC_g_CurrentpV + 96 * NbSpritesReal); VAC_g_CurrentpC = (int)((unsigned char*)VAC_g_CurrentpC + 96 * NbSpritesReal); VAC_g_CurrentpT = (int)((unsigned char*)VAC_g_CurrentpT + 96 * NbSpritesReal);
+        VAC_g_NbSpritesLefts -= NbSpritesReal;
+        VAC_g_CurrentNbSprites += NbSpritesReal;
+        VAC_g_CurrentpV = (int)((unsigned char*)VAC_g_CurrentpV + 96 * NbSpritesReal);
+        VAC_g_CurrentpC = (int)((unsigned char*)VAC_g_CurrentpC + 96 * NbSpritesReal);
+        VAC_g_CurrentpT = (int)((unsigned char*)VAC_g_CurrentpT + 96 * NbSpritesReal);
     }
 }
 
@@ -1385,16 +1416,29 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes_* pViewport, MTH3D_tdstVe
     Direction.xX = pDestination->xX - pSource->xX;
     Direction.xY = pDestination->xY - pSource->xY;
     Direction.xZ = pDestination->xZ - pSource->xZ;
-    ((int*)&DirectionStep)[0] = ((int*)&Direction)[0]; ((int*)&DirectionStep)[1] = ((int*)&Direction)[1]; ((int*)&DirectionStep)[2] = ((int*)&Direction)[2];
+    ((int*)&DirectionStep)[0] = ((int*)&Direction)[0];
+    ((int*)&DirectionStep)[1] = ((int*)&Direction)[1];
+    ((int*)&DirectionStep)[2] = ((int*)&Direction)[2];
     DirectionStep.xX /= 7.0f;
     DirectionStep.xY /= 7.0f;
     DirectionStep.xZ /= 7.0f;
     Length = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction.xX, Direction.xY, Direction.xZ));
     Length *= 1.0f / 14.0f;
-    xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction.xX, Direction.xY, Direction.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; Direction.xX = xNorm * Direction.xX; Direction.xY = xNorm * Direction.xY; Direction.xZ = xNorm * Direction.xZ; }
+    xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction.xX, Direction.xY, Direction.xZ));
+    if (xNorm != 0.0f)
+    {
+        xNorm = 1.0f / xNorm;
+        Direction.xX = xNorm * Direction.xX;
+        Direction.xY = xNorm * Direction.xY;
+        Direction.xZ = xNorm * Direction.xZ;
+    }
     GLI_v_CalculateInverseCamMat(&InvertedCam, pViewport);
-    ((int*)&Pos1)[0] = ((int*)pSource)[0]; ((int*)&Pos1)[1] = ((int*)pSource)[1]; ((int*)&Pos1)[2] = ((int*)pSource)[2];
-    ((int*)&PosCurrent)[0] = ((int*)pSource)[0]; ((int*)&PosCurrent)[1] = ((int*)pSource)[1]; ((int*)&PosCurrent)[2] = ((int*)pSource)[2];
+    ((int*)&Pos1)[0] = ((int*)pSource)[0];
+    ((int*)&Pos1)[1] = ((int*)pSource)[1];
+    ((int*)&Pos1)[2] = ((int*)pSource)[2];
+    ((int*)&PosCurrent)[0] = ((int*)pSource)[0];
+    ((int*)&PosCurrent)[1] = ((int*)pSource)[1];
+    ((int*)&PosCurrent)[2] = ((int*)pSource)[2];
 
     xAlpha = GLI_xRandom(0.0f, 1.0f);
     GLI_BIG_GLOBALS_xGlobalAlpha = xAlpha;
@@ -1408,7 +1452,9 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes_* pViewport, MTH3D_tdstVe
         Pos2.xX = PosCurrent.xX + DirectionStep.xX;
         Pos2.xY = PosCurrent.xY + DirectionStep.xY;
         Pos2.xZ = PosCurrent.xZ + DirectionStep.xZ;
-        ((int*)&PosCurrent)[0] = ((int*)&Pos2)[0]; ((int*)&PosCurrent)[1] = ((int*)&Pos2)[1]; ((int*)&PosCurrent)[2] = ((int*)&Pos2)[2];
+        ((int*)&PosCurrent)[0] = ((int*)&Pos2)[0];
+        ((int*)&PosCurrent)[1] = ((int*)&Pos2)[1];
+        ((int*)&PosCurrent)[2] = ((int*)&Pos2)[2];
         if (i != 6)
         {
             Pos2.xX += -Length + (Length - -Length) * ((float)rand() / 2147483648.0f);
@@ -1418,7 +1464,12 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes_* pViewport, MTH3D_tdstVe
         Direction2.xX = Pos2.xX - Pos1.xX;
         Direction2.xY = Pos2.xY - Pos1.xY;
         Direction2.xZ = Pos2.xZ - Pos1.xZ;
-        xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction2.xX, Direction2.xY, Direction2.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&Direction2, xNorm, &Direction2); }
+        xNorm = MTH_M_xSqrt(MTH_M_xSqrNorm(Direction2.xX, Direction2.xY, Direction2.xZ));
+        if (xNorm != 0.0f)
+        {
+            xNorm = 1.0f / xNorm;
+            MTH3D_M_vMulScalarVector(&Direction2, xNorm, &Direction2);
+        }
 
         GLI_v_CalculateVectorsFor3DRain(&InvertedCam, (float*)&Direction2, xSize, 1.0f);
 
@@ -1443,7 +1494,9 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes_* pViewport, MTH3D_tdstVe
 
         if (i != 6)
         {
-            ((int*)&Pos3)[0] = ((int*)&Pos2)[0]; ((int*)&Pos3)[1] = ((int*)&Pos2)[1]; ((int*)&Pos3)[2] = ((int*)&Pos2)[2];
+            ((int*)&Pos3)[0] = ((int*)&Pos2)[0];
+            ((int*)&Pos3)[1] = ((int*)&Pos2)[1];
+            ((int*)&Pos3)[2] = ((int*)&Pos2)[2];
             Pos3.xX += 2.0f * -Length + (2.0f * Length - 2.0f * -Length) * ((float)rand() / 2147483648.0f);
             Pos3.xY += 2.0f * -Length + (2.0f * Length - 2.0f * -Length) * ((float)rand() / 2147483648.0f);
             Pos3.xZ += 2.0f * -Length + (-Length - 2.0f * -Length) * ((float)rand() / 2147483648.0f);
@@ -1473,7 +1526,9 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes_* pViewport, MTH3D_tdstVe
         }
 
         i++;
-        ((int*)&Pos1)[0] = ((int*)&Pos2)[0]; ((int*)&Pos1)[1] = ((int*)&Pos2)[1]; ((int*)&Pos1)[2] = ((int*)&Pos2)[2];
+        ((int*)&Pos1)[0] = ((int*)&Pos2)[0];
+        ((int*)&Pos1)[1] = ((int*)&Pos2)[1];
+        ((int*)&Pos1)[2] = ((int*)&Pos2)[2];
     } while (i < 7);
 
     PS2glEnd();
@@ -1541,12 +1596,30 @@ void GLI_vDisplaySerialFlow(GLD_tdstViewportAttributes_* param0, AGO2_FlowPartic
                 pC[5][0] = pC[5][1] = pC[5][2] = 1.0f;
                 pC[5][3] = AlphaVal;
                 pC += 6;
-                pT[0][0] = 0.0f; pT[0][1] = 1.0f; pT[0][2] = 0.0f; pT[0][3] = 0.0f;
-                pT[1][0] = 1.0f; pT[1][1] = 1.0f; pT[1][2] = 0.0f; pT[1][3] = 0.0f;
-                pT[2][0] = 1.0f; pT[2][1] = 0.0f; pT[2][2] = 0.0f; pT[2][3] = 0.0f;
-                pT[3][0] = 0.0f; pT[3][1] = 1.0f; pT[3][2] = 0.0f; pT[3][3] = 0.0f;
-                pT[4][0] = 1.0f; pT[4][1] = 0.0f; pT[4][2] = 0.0f; pT[4][3] = 0.0f;
-                pT[5][0] = 0.0f; pT[5][1] = 0.0f; pT[5][2] = 0.0f; pT[5][3] = 0.0f;
+                pT[0][0] = 0.0f;
+                pT[0][1] = 1.0f;
+                pT[0][2] = 0.0f;
+                pT[0][3] = 0.0f;
+                pT[1][0] = 1.0f;
+                pT[1][1] = 1.0f;
+                pT[1][2] = 0.0f;
+                pT[1][3] = 0.0f;
+                pT[2][0] = 1.0f;
+                pT[2][1] = 0.0f;
+                pT[2][2] = 0.0f;
+                pT[2][3] = 0.0f;
+                pT[3][0] = 0.0f;
+                pT[3][1] = 1.0f;
+                pT[3][2] = 0.0f;
+                pT[3][3] = 0.0f;
+                pT[4][0] = 1.0f;
+                pT[4][1] = 0.0f;
+                pT[4][2] = 0.0f;
+                pT[4][3] = 0.0f;
+                pT[5][0] = 0.0f;
+                pT[5][1] = 0.0f;
+                pT[5][2] = 0.0f;
+                pT[5][3] = 0.0f;
                 pT += 6;
                 pV[0][0] = PosX - XVX - YVX;
                 pV[0][1] = PosY - XVY - YVY;
@@ -1654,12 +1727,30 @@ void GLI_vDisplaySerialFlowBlured(GLD_tdstViewportAttributes_* param0, AGO2_Flow
                 pC[5][0] = pC[5][1] = pC[5][2] = 1.0f;
                 pC[5][3] = 0.0f;
                 pC += 6;
-                pT[0][0] = 0.0f; pT[0][1] = 1.0f; pT[0][2] = 0.0f; pT[0][3] = 0.0f;
-                pT[1][0] = 1.0f; pT[1][1] = 1.0f; pT[1][2] = 0.0f; pT[1][3] = 0.0f;
-                pT[2][0] = 1.0f; pT[2][1] = 0.0f; pT[2][2] = 0.0f; pT[2][3] = 0.0f;
-                pT[3][0] = 0.0f; pT[3][1] = 1.0f; pT[3][2] = 0.0f; pT[3][3] = 0.0f;
-                pT[4][0] = 1.0f; pT[4][1] = 0.0f; pT[4][2] = 0.0f; pT[4][3] = 0.0f;
-                pT[5][0] = 0.0f; pT[5][1] = 0.0f; pT[5][2] = 0.0f; pT[5][3] = 0.0f;
+                pT[0][0] = 0.0f;
+                pT[0][1] = 1.0f;
+                pT[0][2] = 0.0f;
+                pT[0][3] = 0.0f;
+                pT[1][0] = 1.0f;
+                pT[1][1] = 1.0f;
+                pT[1][2] = 0.0f;
+                pT[1][3] = 0.0f;
+                pT[2][0] = 1.0f;
+                pT[2][1] = 0.0f;
+                pT[2][2] = 0.0f;
+                pT[2][3] = 0.0f;
+                pT[3][0] = 0.0f;
+                pT[3][1] = 1.0f;
+                pT[3][2] = 0.0f;
+                pT[3][3] = 0.0f;
+                pT[4][0] = 1.0f;
+                pT[4][1] = 0.0f;
+                pT[4][2] = 0.0f;
+                pT[4][3] = 0.0f;
+                pT[5][0] = 0.0f;
+                pT[5][1] = 0.0f;
+                pT[5][2] = 0.0f;
+                pT[5][3] = 0.0f;
                 pT += 6;
                 pV[0][0] = PosX - XVX - YVX;
                 pV[0][1] = PosY - XVY - YVY;
@@ -1758,12 +1849,30 @@ void GLI_vDisplaySerialLeaves(GLD_tdstViewportAttributes_* pViewport, AGO2_Leave
                 pC[5][0] = pC[5][1] = pC[5][2] = 1.0f;
                 pC[5][3] = AlphaVal;
                 pC += 6;
-                pT[0][0] = 0.0f; pT[0][1] = 1.0f; pT[0][2] = 0.0f; pT[0][3] = 0.0f;
-                pT[1][0] = 1.0f; pT[1][1] = 1.0f; pT[1][2] = 0.0f; pT[1][3] = 0.0f;
-                pT[2][0] = 1.0f; pT[2][1] = 0.0f; pT[2][2] = 0.0f; pT[2][3] = 0.0f;
-                pT[3][0] = 0.0f; pT[3][1] = 1.0f; pT[3][2] = 0.0f; pT[3][3] = 0.0f;
-                pT[4][0] = 1.0f; pT[4][1] = 0.0f; pT[4][2] = 0.0f; pT[4][3] = 0.0f;
-                pT[5][0] = 0.0f; pT[5][1] = 0.0f; pT[5][2] = 0.0f; pT[5][3] = 0.0f;
+                pT[0][0] = 0.0f;
+                pT[0][1] = 1.0f;
+                pT[0][2] = 0.0f;
+                pT[0][3] = 0.0f;
+                pT[1][0] = 1.0f;
+                pT[1][1] = 1.0f;
+                pT[1][2] = 0.0f;
+                pT[1][3] = 0.0f;
+                pT[2][0] = 1.0f;
+                pT[2][1] = 0.0f;
+                pT[2][2] = 0.0f;
+                pT[2][3] = 0.0f;
+                pT[3][0] = 0.0f;
+                pT[3][1] = 1.0f;
+                pT[3][2] = 0.0f;
+                pT[3][3] = 0.0f;
+                pT[4][0] = 1.0f;
+                pT[4][1] = 0.0f;
+                pT[4][2] = 0.0f;
+                pT[4][3] = 0.0f;
+                pT[5][0] = 0.0f;
+                pT[5][1] = 0.0f;
+                pT[5][2] = 0.0f;
+                pT[5][3] = 0.0f;
                 pT += 6;
                 pV[0][0] = PosX - XVX - YVX;
                 pV[0][1] = PosY - XVY - YVY;
@@ -1838,7 +1947,14 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
     VAC_Acquire((void*)GLI_g_hVAContainer, &M, NULL);
     if ((NbParticles = ((NumberOfParticles * 3 < VAC_g_NbSpritesLefts) ? NumberOfParticles * 3 : VAC_g_NbSpritesLefts) / 3) == 0)
     {
-        { float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha; GLI_BIG_GLOBALS_xGlobalAlpha = 0.5f; GLI_g_CurrentStage = 0; VAC_SetMaterial((void*)GLI_g_hVAContainer, (GLI_tdstMaterial_*)GLI_g_RainMaterial); GLI_BIG_GLOBALS_xGlobalAlpha = savedalpha; VAC_UnAcquireAndDraw((void*)GLI_g_hVAContainer, 0); }
+        {
+            float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha;
+            GLI_BIG_GLOBALS_xGlobalAlpha = 0.5f;
+            GLI_g_CurrentStage = 0;
+            VAC_SetMaterial((void*)GLI_g_hVAContainer, (GLI_tdstMaterial_*)GLI_g_RainMaterial);
+            GLI_BIG_GLOBALS_xGlobalAlpha = savedalpha;
+            VAC_UnAcquireAndDraw((void*)GLI_g_hVAContainer, 0);
+        }
         return;
     }
 
@@ -1880,12 +1996,30 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
             pC[5][0] = pC[5][1] = pC[5][2] = 1.0f;
             pC[5][3] = 1.0f;
             pC += 6;
-            pT[0][0] = 0.0f; pT[0][1] = 1.0f; pT[0][2] = 0.0f; pT[0][3] = 0.0f;
-            pT[1][0] = 1.0f; pT[1][1] = 1.0f; pT[1][2] = 0.0f; pT[1][3] = 0.0f;
-            pT[2][0] = 1.0f; pT[2][1] = 0.0f; pT[2][2] = 0.0f; pT[2][3] = 0.0f;
-            pT[3][0] = 0.0f; pT[3][1] = 1.0f; pT[3][2] = 0.0f; pT[3][3] = 0.0f;
-            pT[4][0] = 1.0f; pT[4][1] = 0.0f; pT[4][2] = 0.0f; pT[4][3] = 0.0f;
-            pT[5][0] = 0.0f; pT[5][1] = 0.0f; pT[5][2] = 0.0f; pT[5][3] = 0.0f;
+            pT[0][0] = 0.0f;
+            pT[0][1] = 1.0f;
+            pT[0][2] = 0.0f;
+            pT[0][3] = 0.0f;
+            pT[1][0] = 1.0f;
+            pT[1][1] = 1.0f;
+            pT[1][2] = 0.0f;
+            pT[1][3] = 0.0f;
+            pT[2][0] = 1.0f;
+            pT[2][1] = 0.0f;
+            pT[2][2] = 0.0f;
+            pT[2][3] = 0.0f;
+            pT[3][0] = 0.0f;
+            pT[3][1] = 1.0f;
+            pT[3][2] = 0.0f;
+            pT[3][3] = 0.0f;
+            pT[4][0] = 1.0f;
+            pT[4][1] = 0.0f;
+            pT[4][2] = 0.0f;
+            pT[4][3] = 0.0f;
+            pT[5][0] = 0.0f;
+            pT[5][1] = 0.0f;
+            pT[5][2] = 0.0f;
+            pT[5][3] = 0.0f;
             pT += 6;
             pV[0][0] = PosX - XVX - YVX;
             pV[0][1] = PosY - XVY - YVY;
@@ -1921,7 +2055,14 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
     VAC_g_CurrentpV = (int)((unsigned char*)VAC_g_CurrentpV + 96 * NbSpritesReal);
     VAC_g_CurrentpC = (int)((unsigned char*)VAC_g_CurrentpC + 96 * NbSpritesReal);
     VAC_g_CurrentpT = (int)((unsigned char*)VAC_g_CurrentpT + 96 * NbSpritesReal);
-    { float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha; GLI_BIG_GLOBALS_xGlobalAlpha = 0.5f; GLI_g_CurrentStage = 0; VAC_SetMaterial((void*)GLI_g_hVAContainer, (GLI_tdstMaterial_*)GLI_g_RainMaterial); GLI_BIG_GLOBALS_xGlobalAlpha = savedalpha; VAC_UnAcquireAndDraw((void*)GLI_g_hVAContainer, 0); }
+    {
+        float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha;
+        GLI_BIG_GLOBALS_xGlobalAlpha = 0.5f;
+        GLI_g_CurrentStage = 0;
+        VAC_SetMaterial((void*)GLI_g_hVAContainer, (GLI_tdstMaterial_*)GLI_g_RainMaterial);
+        GLI_BIG_GLOBALS_xGlobalAlpha = savedalpha;
+        VAC_UnAcquireAndDraw((void*)GLI_g_hVAContainer, 0);
+    }
 
     GLI_g_p_stCurrentCam = *(int*)pViewport->p_vSpecificToXD;
     GLI_vTransformToGLMatrix((float*)M2, (MTH4D_tdstMatrix_*)(GLI_g_p_stCurrentCam + 0x20));
@@ -1940,7 +2081,9 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
             asm {
                 pref 0x0, 0x0(pPrefetch)
             }
-            stUp.xX = 0.0f; stUp.xY = 0.0f; stUp.xZ = -1.0f;
+            stUp.xX = 0.0f;
+            stUp.xY = 0.0f;
+            stUp.xZ = -1.0f;
             NbSpritesReal += 2;
             PosX = _pParticleArray_->Position[0];
             PosY = _pParticleArray_->Position[1];
@@ -1953,31 +2096,79 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
             stCross.xX *= 3.0f * sx;
             stCross.xY *= 3.0f * sx;
             stCross.xZ *= 3.0f * sx;
-            pC[0][0] = pC[0][1] = pC[0][2] = 1.0f; pC[0][3] = 1.0f;
-            pC[1][0] = pC[1][1] = pC[1][2] = 1.0f; pC[1][3] = 1.0f;
-            pC[2][0] = pC[2][1] = pC[2][2] = 1.0f; pC[2][3] = 1.0f;
-            pC[3][0] = pC[3][1] = pC[3][2] = 1.0f; pC[3][3] = 1.0f;
-            pC[4][0] = pC[4][1] = pC[4][2] = 1.0f; pC[4][3] = 1.0f;
-            pC[5][0] = pC[5][1] = pC[5][2] = 1.0f; pC[5][3] = 1.0f;
-            pC[6][0] = pC[6][1] = pC[6][2] = 1.0f; pC[6][3] = 1.0f;
-            pC[7][0] = pC[7][1] = pC[7][2] = 1.0f; pC[7][3] = 1.0f;
-            pC[8][0] = pC[8][1] = pC[8][2] = 1.0f; pC[8][3] = 1.0f;
-            pC[9][0] = pC[9][1] = pC[9][2] = 1.0f; pC[9][3] = 1.0f;
-            pC[10][0] = pC[10][1] = pC[10][2] = 1.0f; pC[10][3] = 1.0f;
-            pC[11][0] = pC[11][1] = pC[11][2] = 1.0f; pC[11][3] = 1.0f;
+            pC[0][0] = pC[0][1] = pC[0][2] = 1.0f;
+            pC[0][3] = 1.0f;
+            pC[1][0] = pC[1][1] = pC[1][2] = 1.0f;
+            pC[1][3] = 1.0f;
+            pC[2][0] = pC[2][1] = pC[2][2] = 1.0f;
+            pC[2][3] = 1.0f;
+            pC[3][0] = pC[3][1] = pC[3][2] = 1.0f;
+            pC[3][3] = 1.0f;
+            pC[4][0] = pC[4][1] = pC[4][2] = 1.0f;
+            pC[4][3] = 1.0f;
+            pC[5][0] = pC[5][1] = pC[5][2] = 1.0f;
+            pC[5][3] = 1.0f;
+            pC[6][0] = pC[6][1] = pC[6][2] = 1.0f;
+            pC[6][3] = 1.0f;
+            pC[7][0] = pC[7][1] = pC[7][2] = 1.0f;
+            pC[7][3] = 1.0f;
+            pC[8][0] = pC[8][1] = pC[8][2] = 1.0f;
+            pC[8][3] = 1.0f;
+            pC[9][0] = pC[9][1] = pC[9][2] = 1.0f;
+            pC[9][3] = 1.0f;
+            pC[10][0] = pC[10][1] = pC[10][2] = 1.0f;
+            pC[10][3] = 1.0f;
+            pC[11][0] = pC[11][1] = pC[11][2] = 1.0f;
+            pC[11][3] = 1.0f;
             pC += 12;
-            pT[0][0] = 0.0f; pT[0][1] = 0.0f; pT[0][2] = 0.0f; pT[0][3] = 0.0f;
-            pT[1][0] = 0.0f; pT[1][1] = 1.0f; pT[1][2] = 0.0f; pT[1][3] = 0.0f;
-            pT[2][0] = 1.0f; pT[2][1] = 1.0f; pT[2][2] = 0.0f; pT[2][3] = 0.0f;
-            pT[3][0] = 0.0f; pT[3][1] = 0.0f; pT[3][2] = 0.0f; pT[3][3] = 0.0f;
-            pT[4][0] = 1.0f; pT[4][1] = 1.0f; pT[4][2] = 0.0f; pT[4][3] = 0.0f;
-            pT[5][0] = 1.0f; pT[5][1] = 0.0f; pT[5][2] = 0.0f; pT[5][3] = 0.0f;
-            pT[6][0] = 0.0f; pT[6][1] = 0.0f; pT[6][2] = 0.0f; pT[6][3] = 0.0f;
-            pT[7][0] = 0.0f; pT[7][1] = 1.0f; pT[7][2] = 0.0f; pT[7][3] = 0.0f;
-            pT[8][0] = 1.0f; pT[8][1] = 1.0f; pT[8][2] = 0.0f; pT[8][3] = 0.0f;
-            pT[9][0] = 0.0f; pT[9][1] = 0.0f; pT[9][2] = 0.0f; pT[9][3] = 0.0f;
-            pT[10][0] = 1.0f; pT[10][1] = 1.0f; pT[10][2] = 0.0f; pT[10][3] = 0.0f;
-            pT[11][0] = 1.0f; pT[11][1] = 0.0f; pT[11][2] = 0.0f; pT[11][3] = 0.0f;
+            pT[0][0] = 0.0f;
+            pT[0][1] = 0.0f;
+            pT[0][2] = 0.0f;
+            pT[0][3] = 0.0f;
+            pT[1][0] = 0.0f;
+            pT[1][1] = 1.0f;
+            pT[1][2] = 0.0f;
+            pT[1][3] = 0.0f;
+            pT[2][0] = 1.0f;
+            pT[2][1] = 1.0f;
+            pT[2][2] = 0.0f;
+            pT[2][3] = 0.0f;
+            pT[3][0] = 0.0f;
+            pT[3][1] = 0.0f;
+            pT[3][2] = 0.0f;
+            pT[3][3] = 0.0f;
+            pT[4][0] = 1.0f;
+            pT[4][1] = 1.0f;
+            pT[4][2] = 0.0f;
+            pT[4][3] = 0.0f;
+            pT[5][0] = 1.0f;
+            pT[5][1] = 0.0f;
+            pT[5][2] = 0.0f;
+            pT[5][3] = 0.0f;
+            pT[6][0] = 0.0f;
+            pT[6][1] = 0.0f;
+            pT[6][2] = 0.0f;
+            pT[6][3] = 0.0f;
+            pT[7][0] = 0.0f;
+            pT[7][1] = 1.0f;
+            pT[7][2] = 0.0f;
+            pT[7][3] = 0.0f;
+            pT[8][0] = 1.0f;
+            pT[8][1] = 1.0f;
+            pT[8][2] = 0.0f;
+            pT[8][3] = 0.0f;
+            pT[9][0] = 0.0f;
+            pT[9][1] = 0.0f;
+            pT[9][2] = 0.0f;
+            pT[9][3] = 0.0f;
+            pT[10][0] = 1.0f;
+            pT[10][1] = 1.0f;
+            pT[10][2] = 0.0f;
+            pT[10][3] = 0.0f;
+            pT[11][0] = 1.0f;
+            pT[11][1] = 0.0f;
+            pT[11][2] = 0.0f;
+            pT[11][3] = 0.0f;
             pT += 12;
             pV[0][0] = PosX - XVX;
             pV[0][1] = PosY - XVY;
@@ -2037,7 +2228,14 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes_* pViewport, AGO2_BeePart
     VAC_g_CurrentpV = (int)((unsigned char*)VAC_g_CurrentpV + 96 * NbSpritesReal);
     VAC_g_CurrentpC = (int)((unsigned char*)VAC_g_CurrentpC + 96 * NbSpritesReal);
     VAC_g_CurrentpT = (int)((unsigned char*)VAC_g_CurrentpT + 96 * NbSpritesReal);
-    { float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha; GLI_BIG_GLOBALS_xGlobalAlpha = 0.5f; GLI_g_CurrentStage = 0; VAC_SetMaterial((void*)GLI_g_hVAContainer, (GLI_tdstMaterial_*)GLI_g_RainMaterial); GLI_BIG_GLOBALS_xGlobalAlpha = savedalpha; VAC_UnAcquireAndDraw((void*)GLI_g_hVAContainer, 0); }
+    {
+        float savedalpha = GLI_BIG_GLOBALS_xGlobalAlpha;
+        GLI_BIG_GLOBALS_xGlobalAlpha = 0.5f;
+        GLI_g_CurrentStage = 0;
+        VAC_SetMaterial((void*)GLI_g_hVAContainer, (GLI_tdstMaterial_*)GLI_g_RainMaterial);
+        GLI_BIG_GLOBALS_xGlobalAlpha = savedalpha;
+        VAC_UnAcquireAndDraw((void*)GLI_g_hVAContainer, 0);
+    }
 }
 #pragma pop
 

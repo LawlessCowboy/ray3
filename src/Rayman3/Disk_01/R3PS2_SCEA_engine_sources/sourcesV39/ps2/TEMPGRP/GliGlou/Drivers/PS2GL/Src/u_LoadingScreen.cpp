@@ -614,8 +614,10 @@ C_LoadingScreen::C_LoadingScreen(void)
     m_FadeValue = 1.0f;
     m_Finished = 0;
     m_bDataIsValid = 0;
-    m_BackGroundTextureData = 0; m_ModelTextureData = 0;
-    m_BackGroundTextureName = 0; m_ModelTextureName = 0;
+    m_BackGroundTextureData = 0;
+    m_ModelTextureData = 0;
+    m_BackGroundTextureName = 0;
+    m_ModelTextureName = 0;
     m_SemaPhore = -1;
     m_fTime = 0;
     if (g_iLoadingScreenBackgroundNumber == 0)
@@ -704,10 +706,14 @@ void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fS
     size = (640.0f * fSize) / 100.0f;
     s1 = sinf(m_fTime * fSpeed);
     c1 = cosf(m_fTime * fSpeed);
-    Coords[0][0] = -size; Coords[0][1] = -size;
-    Coords[1][0] = size; Coords[1][1] = -size;
-    Coords[2][0] = size; Coords[2][1] = size;
-    Coords[3][0] = -size; Coords[3][1] = size;
+    Coords[0][0] = -size;
+    Coords[0][1] = -size;
+    Coords[1][0] = size;
+    Coords[1][1] = -size;
+    Coords[2][0] = size;
+    Coords[2][1] = size;
+    Coords[3][0] = -size;
+    Coords[3][1] = size;
     i = 0;
     do {
         float fTemp = s1 * Coords[i][0] - c1 * Coords[i][1];
@@ -715,12 +721,18 @@ void C_LoadingScreen::DisplayWheelWork(float XX, float YY, float fSize, float fS
         Coords[i][1] = fTemp;
         i++;
     } while (i < 4);
-    PS2glTexCoord2f(0.0f, 0.0f); PS2glVertex2f(x + Coords[0][0], y + Coords[0][1]);
-    PS2glTexCoord2f(1.0f, 0.0f); PS2glVertex2f(x + Coords[1][0], y + Coords[1][1]);
-    PS2glTexCoord2f(1.0f, 1.0f); PS2glVertex2f(x + Coords[2][0], y + Coords[2][1]);
-    PS2glTexCoord2f(0.0f, 0.0f); PS2glVertex2f(x + Coords[0][0], y + Coords[0][1]);
-    PS2glTexCoord2f(1.0f, 1.0f); PS2glVertex2f(x + Coords[2][0], y + Coords[2][1]);
-    PS2glTexCoord2f(0.0f, 1.0f); PS2glVertex2f(x + Coords[3][0], y + Coords[3][1]);
+    PS2glTexCoord2f(0.0f, 0.0f);
+    PS2glVertex2f(x + Coords[0][0], y + Coords[0][1]);
+    PS2glTexCoord2f(1.0f, 0.0f);
+    PS2glVertex2f(x + Coords[1][0], y + Coords[1][1]);
+    PS2glTexCoord2f(1.0f, 1.0f);
+    PS2glVertex2f(x + Coords[2][0], y + Coords[2][1]);
+    PS2glTexCoord2f(0.0f, 0.0f);
+    PS2glVertex2f(x + Coords[0][0], y + Coords[0][1]);
+    PS2glTexCoord2f(1.0f, 1.0f);
+    PS2glVertex2f(x + Coords[2][0], y + Coords[2][1]);
+    PS2glTexCoord2f(0.0f, 1.0f);
+    PS2glVertex2f(x + Coords[3][0], y + Coords[3][1]);
     PS2glEnd();
 }
 
@@ -760,11 +772,21 @@ void C_LoadingScreen::Display(void)
     PS2glLoadIdentity();
     PS2glMatrixMode(0x1702);
     PS2glLoadIdentity();
-    g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
+    g_gsContext.PRMODE.TME = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glBindTexture(0xDE1, m_BackGroundTextureName);
-    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x100;
+    g_gsContext.PRMODE.ABE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.ZTST = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x400;
+    g_gsContext.TEST_1.ATE = 0;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     g_PS2glContext.nLightBits &= ~0x400;
     PS2glDepthMask(0);
 
@@ -788,8 +810,12 @@ void C_LoadingScreen::Display(void)
 
     if ((m_FadeValue > 0.0f && LoadingInProgress) || (m_FadeValue <= 1.0f && !LoadingInProgress))
     {
-        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200;
+        g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
         PS2glSetGsRegister(0x42, 0x44, 0);
 
         DrawQuad(0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, m_FadeValue);
@@ -818,8 +844,12 @@ void C_LoadingScreen::Display(void)
     }
 
     m_fTime += 1.0f / 60.0f;
-    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200;
+    g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x42, 0x44, 0);
 
     PS2MC_fn_vUpdateStatus();
@@ -840,12 +870,38 @@ void LS_Create(void)
     (pLS) = (C_LoadingScreen*)(new C_LoadingScreen);
     if (!pLS->m_bDataIsValid)
     {
-        LoadingInProgress = 0; if (pLS) { WaitSema(pLS->m_SemaPhore); TerminateThread(LS_iThreadID); DeleteThread(LS_iThreadID); PS2auxSwapBuffers(); PS2auxSwapBuffers(); { C_LoadingScreen* q = pLS; if (q) { q->m_bDataIsValid = 0; DeleteSema(q->m_SemaPhore); q->FreeTexture(&q->m_ModelTextureData, &q->m_ModelTextureName); q->FreeTexture(&q->m_BackGroundTextureData, &q->m_BackGroundTextureName); PS2MC_RemoveCurrentMessage(); PS2glLiberator(q); } } pLS = NULL; PS2glGsSyncPath(); }
+        LoadingInProgress = 0;
+        if (pLS)
+        {
+            WaitSema(pLS->m_SemaPhore);
+            TerminateThread(LS_iThreadID);
+            DeleteThread(LS_iThreadID);
+            PS2auxSwapBuffers();
+            PS2auxSwapBuffers();
+            {
+                C_LoadingScreen* q = pLS;
+                if (q)
+                {
+                    q->m_bDataIsValid = 0;
+                    DeleteSema(q->m_SemaPhore);
+                    q->FreeTexture(&q->m_ModelTextureData, &q->m_ModelTextureName);
+                    q->FreeTexture(&q->m_BackGroundTextureData, &q->m_BackGroundTextureName);
+                    PS2MC_RemoveCurrentMessage();
+                    PS2glLiberator(q);
+                }
+            }
+            pLS = NULL;
+            PS2glGsSyncPath();
+        }
         return;
     }
     {
         LoadingInProgress = 1;
-        Thread.entry = LS_Process; Thread.stack = (int)stack; Thread.stackSize = 0x1000; Thread.initPriority = 10; Thread.gpReg = (int)(&_gp);
+        Thread.entry = LS_Process;
+        Thread.stack = (int)stack;
+        Thread.stackSize = 0x1000;
+        Thread.initPriority = 10;
+        Thread.gpReg = (int)(&_gp);
         LS_iThreadID = CreateThread(&Thread);
         StartThread(LS_iThreadID, 0);
         Semaphore.initCount = 0;
@@ -860,11 +916,42 @@ void LS_Destroy(void)
     if (pLS)
     {
         WaitSema(pLS->m_SemaPhore);
-        TerminateThread(LS_iThreadID); DeleteThread(LS_iThreadID);
+        TerminateThread(LS_iThreadID);
+        DeleteThread(LS_iThreadID);
         PS2auxSwapBuffers();
         PS2auxSwapBuffers();
-        { C_LoadingScreen* p = pLS; if (p) { p->m_bDataIsValid = 0; DeleteSema(p->m_SemaPhore); if (p->m_ModelTextureName) { PS2glDeleteTextures(1, &p->m_ModelTextureName); p->m_ModelTextureName = 0; } if (p->m_ModelTextureData) { PS2glLiberator(p->m_ModelTextureData); p->m_ModelTextureData = 0; } if (p->m_BackGroundTextureName) { PS2glDeleteTextures(1, &p->m_BackGroundTextureName); p->m_BackGroundTextureName = 0; } if (p->m_BackGroundTextureData) { PS2glLiberator(p->m_BackGroundTextureData); p->m_BackGroundTextureData = 0; } PS2MC_RemoveCurrentMessage(); PS2glLiberator(p); } }
-        pLS = NULL; PS2glGsSyncPath();
+        {
+            C_LoadingScreen* p = pLS;
+            if (p)
+            {
+                p->m_bDataIsValid = 0;
+                DeleteSema(p->m_SemaPhore);
+                if (p->m_ModelTextureName)
+                {
+                    PS2glDeleteTextures(1, &p->m_ModelTextureName);
+                    p->m_ModelTextureName = 0;
+                }
+                if (p->m_ModelTextureData)
+                {
+                    PS2glLiberator(p->m_ModelTextureData);
+                    p->m_ModelTextureData = 0;
+                }
+                if (p->m_BackGroundTextureName)
+                {
+                    PS2glDeleteTextures(1, &p->m_BackGroundTextureName);
+                    p->m_BackGroundTextureName = 0;
+                }
+                if (p->m_BackGroundTextureData)
+                {
+                    PS2glLiberator(p->m_BackGroundTextureData);
+                    p->m_BackGroundTextureData = 0;
+                }
+                PS2MC_RemoveCurrentMessage();
+                PS2glLiberator(p);
+            }
+        }
+        pLS = NULL;
+        PS2glGsSyncPath();
     }
 }
 

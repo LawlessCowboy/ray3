@@ -846,17 +846,33 @@ int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, _stVect
     if (pst_Vector != NULL)
     {
         h_Object = NULL;
-        if (s32_ObjectId != 0 && s32_ObjectId != -1) { for (h_Loop = (HIE_tdstSuperObject_*)s32_ObjectId; h_Loop != NULL; h_Loop = h_Loop->hFatherDyn) { if (h_Loop->ulTypeOfLinkedObject == 2) { h_Object = h_Loop; break; } } }
+        if (s32_ObjectId != 0 && s32_ObjectId != -1) {
+            for (h_Loop = (HIE_tdstSuperObject_*)s32_ObjectId; h_Loop != NULL; h_Loop = h_Loop->hFatherDyn) {
+                if (h_Loop->ulTypeOfLinkedObject == 2) {
+                    h_Object = h_Loop;
+                    break;
+                }
+            }
+        }
         if (h_Object != NULL)
         {
             h_Channel = NULL;
-            if (s32_ChannelId != 0 && s32_ChannelId != -1) { for (h_Loop = (HIE_tdstSuperObject_*)s32_ChannelId; h_Loop != NULL; h_Loop = h_Loop->hFatherDyn) { if (h_Loop->ulTypeOfLinkedObject == 2) { h_Channel = h_Loop; break; } } }
+            if (s32_ChannelId != 0 && s32_ChannelId != -1) {
+                for (h_Loop = (HIE_tdstSuperObject_*)s32_ChannelId; h_Loop != NULL; h_Loop = h_Loop->hFatherDyn) {
+                    if (h_Loop->ulTypeOfLinkedObject == 2) {
+                        h_Channel = h_Loop;
+                        break;
+                    }
+                }
+            }
             if (h_Channel != NULL) {
             h_Object = h_Channel; }
             h_Matrix = h_Object->hGlobalMatrix;
             if (h_Matrix != NULL)
             {
-                st_Vertex.i[0] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xX; st_Vertex.i[1] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xY; st_Vertex.i[2] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xZ;
+                st_Vertex.i[0] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xX;
+                st_Vertex.i[1] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xY;
+                st_Vertex.i[2] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xZ;
                 pst_Vector->f32x = st_Vertex.v.xX;
                 pst_Vector->f32y = st_Vertex.v.xY;
                 pst_Vector->f32z = st_Vertex.v.xZ;
@@ -880,11 +896,25 @@ int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVect
     if (pst_Vector != NULL)
     {
         h_Object = NULL;
-        if (s32_ObjectId != 0 && s32_ObjectId != -1) { for (h_Loop = (HIE_tdstSuperObject_*)s32_ObjectId; h_Loop != NULL; h_Loop = h_Loop->hFatherDyn) { if (h_Loop->ulTypeOfLinkedObject == 2) { h_Object = h_Loop; break; } } }
+        if (s32_ObjectId != 0 && s32_ObjectId != -1) {
+            for (h_Loop = (HIE_tdstSuperObject_*)s32_ObjectId; h_Loop != NULL; h_Loop = h_Loop->hFatherDyn) {
+                if (h_Loop->ulTypeOfLinkedObject == 2) {
+                    h_Object = h_Loop;
+                    break;
+                }
+            }
+        }
         if (h_Object != NULL)
         {
             h_Channel = NULL;
-            if (s32_ChannelId != 0 && s32_ChannelId != -1) { for (h_Loop = (HIE_tdstSuperObject_*)s32_ChannelId; h_Loop != NULL; h_Loop = h_Loop->hFatherDyn) { if (h_Loop->ulTypeOfLinkedObject == 2) { h_Channel = h_Loop; break; } } }
+            if (s32_ChannelId != 0 && s32_ChannelId != -1) {
+                for (h_Loop = (HIE_tdstSuperObject_*)s32_ChannelId; h_Loop != NULL; h_Loop = h_Loop->hFatherDyn) {
+                    if (h_Loop->ulTypeOfLinkedObject == 2) {
+                        h_Channel = h_Loop;
+                        break;
+                    }
+                }
+            }
             if (h_Channel != NULL) {
             h_Object = h_Channel; }
             h_Engine = h_Object->hLinkedObject.p_stCharacter;
@@ -894,7 +924,9 @@ int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVect
                 pst_Dynamics = fn_p_stDynamGetDynamics(h_Dynamic);
                 if (pst_Dynamics != NULL)
                 {
-                    st_Vertex.i[0] = *(int*)&pst_Dynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX; st_Vertex.i[1] = *(int*)&pst_Dynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY; st_Vertex.i[2] = *(int*)&pst_Dynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
+                    st_Vertex.i[0] = *(int*)&pst_Dynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX;
+                    st_Vertex.i[1] = *(int*)&pst_Dynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY;
+                    st_Vertex.i[2] = *(int*)&pst_Dynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
                     pst_Vector->f32x = st_Vertex.v.xX;
                     pst_Vector->f32y = st_Vertex.v.xY;
                     pst_Vector->f32z = st_Vertex.v.xZ;
@@ -914,7 +946,25 @@ int fn_s32ObjectTypeAnimationX(int s32_ObjectId)
     HIE_tdstSuperObject_* h_Other;
     MAT_tdstTransformation_* h_Matrix;
     _stVector* pst_Answer = &st_Answer;
-    st_Answer.f32x = 0.0f; if (pst_Answer != NULL) { h_Object = fn_hGetSuperObjectActorHandle(s32_ObjectId); if (h_Object != NULL) { h_Other = fn_hGetSuperObjectActorHandle(-1); if (h_Other != NULL) { h_Object = h_Other; } h_Matrix = h_Object->hGlobalMatrix; if (h_Matrix != NULL) { st_Vertex.i[0] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xX; st_Vertex.i[1] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xY; st_Vertex.i[2] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xZ; st_Answer.f32x = st_Vertex.v.xX; st_Answer.f32y = st_Vertex.v.xY; st_Answer.f32z = st_Vertex.v.xZ; } } }
+    st_Answer.f32x = 0.0f;
+    if (pst_Answer != NULL) {
+        h_Object = fn_hGetSuperObjectActorHandle(s32_ObjectId);
+        if (h_Object != NULL) {
+            h_Other = fn_hGetSuperObjectActorHandle(-1);
+            if (h_Other != NULL) {
+                h_Object = h_Other;
+            }
+            h_Matrix = h_Object->hGlobalMatrix;
+            if (h_Matrix != NULL) {
+                st_Vertex.i[0] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xX;
+                st_Vertex.i[1] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xY;
+                st_Vertex.i[2] = *(int*)&h_Matrix->stTransformMatrix.stCol_3.xZ;
+                st_Answer.f32x = st_Vertex.v.xX;
+                st_Answer.f32y = st_Vertex.v.xY;
+                st_Answer.f32z = st_Vertex.v.xZ;
+            }
+        }
+    }
     return (int)(st_Answer.f32x * 65536.0f);
 }
 
@@ -1172,7 +1222,22 @@ int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_Mic
 
 int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, _RollOffParam* pst_RollOff)
 {
-    HIE_tdstSuperObject_* h_Object; tdstMSSound_* h_MSSound; int b_Answer = 0; h_Object = fn_hGetSuperObjectActorHandle(s32_ObjectId); if (h_Object != NULL) { h_MSSound = h_Object->hLinkedObject.p_stCharacter->h_MSSound; if (h_MSSound != NULL) { pst_RollOff->rDistSatur = h_MSSound->stRollOff.rDistSatur; pst_RollOff->rDistBackGround = h_MSSound->stRollOff.rDistBackGround; pst_RollOff->ucBackgroundVol = h_MSSound->stRollOff.ucBackgroundVol; } else { SND_fn_vGetDefaultRollOff(pst_RollOff); } b_Answer = 1; } return b_Answer;
+    HIE_tdstSuperObject_* h_Object;
+    tdstMSSound_* h_MSSound;
+    int b_Answer = 0;
+    h_Object = fn_hGetSuperObjectActorHandle(s32_ObjectId);
+    if (h_Object != NULL) {
+        h_MSSound = h_Object->hLinkedObject.p_stCharacter->h_MSSound;
+        if (h_MSSound != NULL) {
+            pst_RollOff->rDistSatur = h_MSSound->stRollOff.rDistSatur;
+            pst_RollOff->rDistBackGround = h_MSSound->stRollOff.rDistBackGround;
+            pst_RollOff->ucBackgroundVol = h_MSSound->stRollOff.ucBackgroundVol;
+        } else {
+            SND_fn_vGetDefaultRollOff(pst_RollOff);
+        }
+        b_Answer = 1;
+    }
+    return b_Answer;
 }
 
 int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)

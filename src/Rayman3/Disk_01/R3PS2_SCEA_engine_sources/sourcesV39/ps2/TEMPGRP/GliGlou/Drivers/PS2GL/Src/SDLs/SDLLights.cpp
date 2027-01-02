@@ -281,7 +281,9 @@ int GLI_vSetParaSphericalLight(GLI_tdstLight_* pLight, unsigned int LightID, flo
     else
         xDamp = pLight->OOSqDiv * (pLight->SqFar - fNorm);
 
-    ((int*)&stVect)[0] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[0]; ((int*)&stVect)[1] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[1]; ((int*)&stVect)[2] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[2];
+    ((int*)&stVect)[0] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[0];
+    ((int*)&stVect)[1] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[1];
+    ((int*)&stVect)[2] = ((int*)&pLight->stMatrix.stTransformMatrix.stCol_2)[2];
     (*LightPos)[LightID][0] = -stVect.xX;
     (*LightPos)[LightID][1] = -stVect.xY;
     (*LightPos)[LightID][2] = -stVect.xZ;
@@ -738,7 +740,8 @@ void GLIPS2_vManageLightsForThisCharacter(GLD_tdstViewportAttributes_* _hVpt, HI
             GhostAmbient[3] = _hSprObj->stIL_AmbientColor.xX;
             GhostParallel1[3] = _hSprObj->stIL_ParallelColor.xX;
             GhostParallel2[3] = _hSprObj->stIL_ParallelColor.xY;
-            GLI_vAddInternalLightToViewportGhost(_hVpt, &_hSprObj->stIL_AmbientColor, &_hSprObj->stIL_ParallelDirection, &_hSprObj->stIL_ParallelColor);
+            GLI_vAddInternalLightToViewportGhost(_hVpt, &_hSprObj->stIL_AmbientColor, &_hSprObj->stIL_ParallelDirection,
+                &_hSprObj->stIL_ParallelColor);
         }
         else
         {
@@ -782,8 +785,17 @@ void GLI_vGetVertexPointersFromSDCStructure(SDC_VertexArrays_* pSDC, unsigned in
     pVA += NbVerticesAligned;
     hVisualMaterial = pSDC->pArrayOfMaterials[iElement];
 
-    if (hVisualMaterial && hVisualMaterial->ulNbTextureStages) NbStages = hVisualMaterial->ulNbTextureStages; else NbStages = 0;
-    if (NbStages == 0) { NbStages++; bMultiTexture = 0; } else bMultiTexture = 1;
+    if (hVisualMaterial && hVisualMaterial->ulNbTextureStages)
+        NbStages = hVisualMaterial->ulNbTextureStages;
+    else
+        NbStages = 0;
+    if (NbStages == 0)
+    {
+        NbStages++;
+        bMultiTexture = 0;
+    }
+    else
+        bMultiTexture = 1;
 
     LayerTypes = 0;
     if (bMultiTexture)
@@ -807,9 +819,21 @@ void GLI_vGetVertexPointersFromSDCStructure(SDC_VertexArrays_* pSDC, unsigned in
     else
         LayerTypes = 1;
 
-    if (LayerTypes & 1) { *pUV1 = pVA; pVA += NbVerticesAlignedUVs; }
-    if (LayerTypes & 2) { *pUV2 = pVA; pVA += NbVerticesAlignedUVs; }
-    if (LayerTypes & 4) { *pUVChrome = pVA; pVA += NbVerticesAligned; }
+    if (LayerTypes & 1)
+    {
+        *pUV1 = pVA;
+        pVA += NbVerticesAlignedUVs;
+    }
+    if (LayerTypes & 2)
+    {
+        *pUV2 = pVA;
+        pVA += NbVerticesAlignedUVs;
+    }
+    if (LayerTypes & 4)
+    {
+        *pUVChrome = pVA;
+        pVA += NbVerticesAligned;
+    }
 
     *pNormals = pVA;
 }

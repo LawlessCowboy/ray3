@@ -154,7 +154,8 @@ inline void fn_vManageCinemascope(void)
 {
     if (g_bCinemascopeOn)
     {
-        g_a2_ulSize[1] = (unsigned int)((float)g_a2_ulSize[1] - 0.1f * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (float)g_bCinemascopeOn);
+        g_a2_ulSize[1] = (unsigned int)((float)g_a2_ulSize[1]
+            - 0.1f * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (float)g_bCinemascopeOn);
         if (g_a2_ulSize[1] < g_ulMinSize)
             g_a2_ulSize[1] = g_ulMinSize;
         if (g_a2_ulSize[1] > 100)
@@ -193,7 +194,8 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
     if (g_ucDebugCamera && !_ucViewPortIndex)
     {
         j = 0;
-        for (p_stNodeCamera = g_stEngineStructure.hCameraList.hFirstElementDyn, i = 0; p_stNodeCamera; p_stNodeCamera = p_stNodeCamera->hNextBrotherDyn, i++)
+        for (p_stNodeCamera = g_stEngineStructure.hCameraList.hFirstElementDyn,
+            i = 0; p_stNodeCamera; p_stNodeCamera = p_stNodeCamera->hNextBrotherDyn, i++)
         {
             h_CineInfo = p_stNodeCamera->p_stSuperObjectCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
             if (CAM_fn_bCineInfoGetIsDebugCamera(h_CineInfo->hCurrent))
@@ -214,7 +216,8 @@ void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
     GLI_xSendListToViewport(p_stVpt);
     if (!GLD_bWriteToViewportFinished(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex]))
     {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 43, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 43, -1, 255, 255, NULL);
     }
     SCT_g_ulDisplayingAgos = 1;
     if (_ucIndex == 0)

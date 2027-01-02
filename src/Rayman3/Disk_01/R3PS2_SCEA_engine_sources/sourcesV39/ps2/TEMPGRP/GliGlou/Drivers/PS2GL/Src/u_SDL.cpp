@@ -156,7 +156,14 @@ struct MTH4D_tdstVector_ {
     float xW; /* +0xc */
     /* Retail emits __as__17MTH4D_tdstVector_FRC17MTH4D_tdstVector_ out of line in this
        unit and GLI_c_DrawUnoptimizedMap calls it four times for a matrix copy. */
-    MTH4D_tdstVector_& operator=(const MTH4D_tdstVector_& v) { xX = v.xX; xY = v.xY; xZ = v.xZ; xW = v.xW; return *this; }
+    MTH4D_tdstVector_& operator=(const MTH4D_tdstVector_& v)
+    {
+        xX = v.xX;
+        xY = v.xY;
+        xZ = v.xZ;
+        xW = v.xW;
+        return *this;
+    }
 } __attribute__((aligned(16)));
 
 struct GEO_tdstGeometricObject_ {
@@ -917,7 +924,8 @@ struct C_InstanceList {
     void DeleteInstance(_SDC_Instance_* pInstance);
     void SearchAndDestroyInstanceForThisSPO(HIE_tdstSuperObject_* pSPO);
     _SDC_Instance_* SearchInstance(HIE_tdstSuperObject_* pSPO, unsigned int ulElementNumber);
-    _SDC_Instance_* AddInstance(HIE_tdstSuperObject_* pSPO, float (*pVertexArray)[4], unsigned int* pInstanceNormals, C_Sdl* pSDL, unsigned int ulElementNumber);
+    _SDC_Instance_* AddInstance(HIE_tdstSuperObject_* pSPO, float (*pVertexArray)[4], unsigned int* pInstanceNormals, C_Sdl* pSDL,
+        unsigned int ulElementNumber);
     C_InstanceList()
     {
         m_pList = NULL;
@@ -2002,7 +2010,16 @@ void MyglDeleteLists(unsigned int DisplayList)
 {
     unsigned int i;
 
-    if (!DelayedFreesInit) { unsigned int j; DelayedFreesInit = 1; for (j = 0; j < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]); j++) { GLI_g_DelayedFrees[j].Pointer = 0; GLI_g_DelayedFrees[j].DisplayList = 0; } }
+    if (!DelayedFreesInit)
+    {
+        unsigned int j;
+        DelayedFreesInit = 1;
+        for (j = 0; j < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]); j++)
+        {
+            GLI_g_DelayedFrees[j].Pointer = 0;
+            GLI_g_DelayedFrees[j].DisplayList = 0;
+        }
+    }
     i = 0;
     while (i < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]) && (GLI_g_DelayedFrees[i].DisplayList || GLI_g_DelayedFrees[i].Pointer))
         i++;
@@ -2020,7 +2037,16 @@ void MyDelayedFree(void* p)
 {
     unsigned int i;
 
-    if (!DelayedFreesInit) { unsigned int j; DelayedFreesInit = 1; for (j = 0; j < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]); j++) { GLI_g_DelayedFrees[j].Pointer = 0; GLI_g_DelayedFrees[j].DisplayList = 0; } }
+    if (!DelayedFreesInit)
+    {
+        unsigned int j;
+        DelayedFreesInit = 1;
+        for (j = 0; j < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]); j++)
+        {
+            GLI_g_DelayedFrees[j].Pointer = 0;
+            GLI_g_DelayedFrees[j].DisplayList = 0;
+        }
+    }
     i = 0;
     while (i < sizeof(GLI_g_DelayedFrees) / sizeof(GLI_g_DelayedFrees[0]) && (GLI_g_DelayedFrees[i].DisplayList || GLI_g_DelayedFrees[i].Pointer))
         i++;
@@ -2122,7 +2148,8 @@ void GLI_vDrawAllActors(unsigned int bTransparent)
         g_PS2glContext.nLightBits |= 0x400;
         GLI_vSetDummyLighting();
         g_PS2glContext.nLightBits |= 0x400;
-        g_PS2glContext.bLightsChanged = 1; g_PS2glContext.nLightBits |= 1;
+        g_PS2glContext.bLightsChanged = 1;
+        g_PS2glContext.nLightBits |= 1;
         PS2glLightfv(0x4000, 0x1202, light_specular0);
         GLIPS2_vDummySDL->End();
         GLIPS2_vDummySDL->Preprocess();
@@ -2493,7 +2520,8 @@ void GLI_c_DrawActorInstance(GEO_tdstGeometricObject_* pObj)
                     g_PS2glContext.nLightBits |= 0x400;
                     GLI_vSetDummyLighting();
                     g_PS2glContext.nLightBits |= 0x400;
-                    g_PS2glContext.bLightsChanged = 1; g_PS2glContext.nLightBits |= 1;
+                    g_PS2glContext.bLightsChanged = 1;
+                    g_PS2glContext.nLightBits |= 1;
                     PS2glLightfv(0x4000, 0x1202, light_specular0);
 
                     for (stage = 0; stage < NbStages; stage++)
@@ -2602,8 +2630,10 @@ void GLI_c_DrawActorInstance(GEO_tdstGeometricObject_* pObj)
                      * array pointer into a spare pointer local before the call; pRef is
                      * the one whose reuse reproduces its register allocation. */
                     pRef = (C_SdlRef*)pSDC->pArrayOfVertexArrays[iActualElement];
-                    GLI_vUpdateCharacterVA(pInstance->pVertexArray, p_stEIT, pObj->d_stListOfPoints, pObj->xNbPoints, *(unsigned int*)pRef, Teleported);
-                    GLI_vRecomputeCharacterNormals(pInstance, (unsigned int*)pInstance->pInstanceNormals, p_stEIT, pObj->d_stListOfPoints, pObj->xNbPoints,
+                    GLI_vUpdateCharacterVA(pInstance->pVertexArray, p_stEIT, pObj->d_stListOfPoints, pObj->xNbPoints,
+                        *(unsigned int*)pRef, Teleported);
+                    GLI_vRecomputeCharacterNormals(pInstance, (unsigned int*)pInstance->pInstanceNormals, p_stEIT,
+                        pObj->d_stListOfPoints, pObj->xNbPoints,
                                                    (pSDC->OptType & 0xf) == 6 ? *(unsigned int*)pSDC->pArrayOfVertexArrays[iActualElement]
                                                                               : 3 * pSDC->pNbTrianglesPerElement[iActualElement]);
                 }
@@ -2743,7 +2773,12 @@ void GLI_vDisplayAllTransparentSpriteGens(void)
     unsigned int i;
     int LightMapU;
 
-    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x341;
+    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0x341;
     g_PS2glContext.nLightBits &= ~0x400;
 
     GLI_vInitGLProjectionMatrix();
@@ -2751,17 +2786,39 @@ void GLI_vDisplayAllTransparentSpriteGens(void)
     for (i = 0; i < GLI_g_NbTransparentSpriteGens; i++)
     {
         p = &GLI_g_TransparentSpriteGens[i];
-        pDst = (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix; pDst->stTransformMatrix.stCol_0.xX = p->Matrix.stCol_0.xX; pDst->stTransformMatrix.stCol_0.xY = p->Matrix.stCol_0.xY; pDst->stTransformMatrix.stCol_0.xZ = p->Matrix.stCol_0.xZ; pDst->stTransformMatrix.stCol_0.xW = p->Matrix.stCol_0.xW; pDst->stTransformMatrix.stCol_1.xX = p->Matrix.stCol_1.xX; pDst->stTransformMatrix.stCol_1.xY = p->Matrix.stCol_1.xY; pDst->stTransformMatrix.stCol_1.xZ = p->Matrix.stCol_1.xZ; pDst->stTransformMatrix.stCol_1.xW = p->Matrix.stCol_1.xW; pDst->stTransformMatrix.stCol_2.xX = p->Matrix.stCol_2.xX; pDst->stTransformMatrix.stCol_2.xY = p->Matrix.stCol_2.xY; pDst->stTransformMatrix.stCol_2.xZ = p->Matrix.stCol_2.xZ; pDst->stTransformMatrix.stCol_2.xW = p->Matrix.stCol_2.xW; pDst->stTransformMatrix.stCol_3.xX = p->Matrix.stCol_3.xX; pDst->stTransformMatrix.stCol_3.xY = p->Matrix.stCol_3.xY; pDst->stTransformMatrix.stCol_3.xZ = p->Matrix.stCol_3.xZ; pDst->stTransformMatrix.stCol_3.xW = p->Matrix.stCol_3.xW;
+        pDst = (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix;
+        pDst->stTransformMatrix.stCol_0.xX = p->Matrix.stCol_0.xX;
+        pDst->stTransformMatrix.stCol_0.xY = p->Matrix.stCol_0.xY;
+        pDst->stTransformMatrix.stCol_0.xZ = p->Matrix.stCol_0.xZ;
+        pDst->stTransformMatrix.stCol_0.xW = p->Matrix.stCol_0.xW;
+        pDst->stTransformMatrix.stCol_1.xX = p->Matrix.stCol_1.xX;
+        pDst->stTransformMatrix.stCol_1.xY = p->Matrix.stCol_1.xY;
+        pDst->stTransformMatrix.stCol_1.xZ = p->Matrix.stCol_1.xZ;
+        pDst->stTransformMatrix.stCol_1.xW = p->Matrix.stCol_1.xW;
+        pDst->stTransformMatrix.stCol_2.xX = p->Matrix.stCol_2.xX;
+        pDst->stTransformMatrix.stCol_2.xY = p->Matrix.stCol_2.xY;
+        pDst->stTransformMatrix.stCol_2.xZ = p->Matrix.stCol_2.xZ;
+        pDst->stTransformMatrix.stCol_2.xW = p->Matrix.stCol_2.xW;
+        pDst->stTransformMatrix.stCol_3.xX = p->Matrix.stCol_3.xX;
+        pDst->stTransformMatrix.stCol_3.xY = p->Matrix.stCol_3.xY;
+        pDst->stTransformMatrix.stCol_3.xZ = p->Matrix.stCol_3.xZ;
+        pDst->stTransformMatrix.stCol_3.xW = p->Matrix.stCol_3.xW;
         PS2glMatrixMode(0x1700);
         PS2glLoadMatrixf((float*)p->CurrentMatrix);
-        LightMapU = p->LightMapU; g_p_stLightMapUForNextObjectToDraw = LightMapU;
+        LightMapU = p->LightMapU;
+        g_p_stLightMapUForNextObjectToDraw = LightMapU;
         GLI_g_SpriteGenNorme = p->Norme;
         GLI_vSendEITToSpriteGeneratorNew(p->p_stEIT, p->pRLIs, (float*)LightMapU, p->pV1, p->pU1, p->pVT);
     }
     g_p_stLightMapUForNextObjectToDraw = 0;
     GLI_g_NbTransparentSpriteGens = 0;
 
-    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0;
 }
 
 /* Retail gives each vertex-array pointer its own 16-byte stack slot. Retail
@@ -2795,14 +2852,47 @@ void GT3_DisplayAllReflections(void)
     if (GLI_g_NbGT3_Reflections)
     {
         PS2glColorMask(0, 0, 0, 1);
-        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_gsContext.TEST_1.ZTST = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
         PS2glDepthMask(0);
         PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
         PS2glClear(0x4000);
 
-        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; { unsigned char zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1; }
+        g_PS2glContext.nEnableBits |= 0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        {
+            unsigned char zTst = 1;
+            switch (g_PS2glContext.eDepthFunc)
+            {
+                case 0x200:
+                    zTst = 0;
+                    break;
+                case 0x207:
+                    zTst = 1;
+                    break;
+                case 0x203:
+                    zTst = 2;
+                    break;
+                case 0x201:
+                    zTst = 3;
+                    break;
+                case 0x202: case 0x204: case 0x205: case 0x206:
+                    break;
+            }
+            g_gsContext.TEST_1.ZTST = zTst;
+            g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        }
 
-        if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x341;
+        if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200)
+        {
+            *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
+            *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+        }
+        g_PS2glContext.uiDmaOmitDataBits = 0x341;
         g_PS2glContext.nLightBits &= ~0x400;
 
         GLI_vInitGLProjectionMatrix();
@@ -2814,7 +2904,8 @@ void GT3_DisplayAllReflections(void)
                 unsigned int bUsingStrips;
                 SDC_VertexArrays_* pSDC;
                 unsigned int iElement;
-                GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f; GlobalAlphaVal = 1.0f;
+                GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
+                GlobalAlphaVal = 1.0f;
                 GLI_g_CurrentStage = 1;
                 GLI_g_LastCyclingMode = 0xff;
                 GLI_DRV_SendMaterialToViewport(GLI_g_GT3_Reflections[i].p_stEIT->hVisualMaterial);
@@ -2844,10 +2935,17 @@ void GT3_DisplayAllReflections(void)
 
                 GLI_AddNormalInterpolation(GLI_g_GT3_Reflections[i].Matrix);
 
-                g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-                g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+                g_PS2glContext.nEnableBits |= 0x100;
+                g_gsContext.PRMODE.ABE = 1;
+                g_gsContext.ModFlgs.PRMODE_Modified = 1;
+                g_PS2glContext.nEnableBits &= ~0x400;
+                g_gsContext.TEST_1.ATE = 0;
+                g_gsContext.ModFlgs.TEST_1_Modified = 1;
                 PS2glSetGsRegister(0x42, 0x44 | ((unsigned long)0x80 << 32), 0);
-                g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+                g_PS2glContext.nEnableBits &= ~0x80;
+                g_gsContext.PRMODE.FGE = 0;
+                g_gsContext.ModFlgs.PRMODE_Modified = 1;
+                *(unsigned char*)g_PS2glContext.pbFogging = 0;
                 PS2glDepthMask(0);
 
                 PS2glTexParameteri(0xde1, 0x2802, 0x2901);
@@ -2916,7 +3014,8 @@ void GT3_DisplayAllReflections(void)
                 unsigned int bUsingStrips;
                 SDC_VertexArrays_* pSDC;
                 unsigned int iElement;
-                GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f; GlobalAlphaVal = 1.0f;
+                GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
+                GlobalAlphaVal = 1.0f;
                 GLI_g_CurrentStage = 0;
                 GLI_g_LastCyclingMode = 0xff;
                 GLI_DRV_SendMaterialToViewport(GLI_g_GT3_Reflections[i].p_stEIT->hVisualMaterial);
@@ -2946,12 +3045,23 @@ void GT3_DisplayAllReflections(void)
 
                 GLI_AddNormalInterpolation(GLI_g_GT3_Reflections[i].Matrix);
 
-                g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-                g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+                g_PS2glContext.nEnableBits |= 0x100;
+                g_gsContext.PRMODE.ABE = 1;
+                g_gsContext.ModFlgs.PRMODE_Modified = 1;
+                g_PS2glContext.nEnableBits &= ~0x400;
+                g_gsContext.TEST_1.ATE = 0;
+                g_gsContext.ModFlgs.TEST_1_Modified = 1;
                 PS2glSetGsRegister(0x42, 0x58 | ((unsigned long)0x80 << 32), 0);
-                g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+                g_PS2glContext.nEnableBits &= ~0x80;
+                g_gsContext.PRMODE.FGE = 0;
+                g_gsContext.ModFlgs.PRMODE_Modified = 1;
+                *(unsigned char*)g_PS2glContext.pbFogging = 0;
                 PS2glDepthMask(0);
-                g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+                g_PS2glContext.nEnableBits &= ~0x800;
+                g_gsContext.TEST_1.ZTE = 1;
+                g_gsContext.ModFlgs.TEST_1_Modified = 1;
+                g_gsContext.TEST_1.ZTST = 1;
+                g_gsContext.ModFlgs.TEST_1_Modified = 1;
 
                 if (bUsingStrips)
                 {
@@ -2962,12 +3072,41 @@ void GT3_DisplayAllReflections(void)
                     PS2glDrawArrays(4, 0, NbVertices);
                 }
 
-                g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; { unsigned char zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1; }
+                g_PS2glContext.nEnableBits |= 0x800;
+                g_gsContext.TEST_1.ZTE = 1;
+                g_gsContext.ModFlgs.TEST_1_Modified = 1;
+                {
+                    unsigned char zTst = 1;
+                    switch (g_PS2glContext.eDepthFunc)
+                    {
+                        case 0x200:
+                            zTst = 0;
+                            break;
+                        case 0x207:
+                            zTst = 1;
+                            break;
+                        case 0x203:
+                            zTst = 2;
+                            break;
+                        case 0x201:
+                            zTst = 3;
+                            break;
+                        case 0x202: case 0x204: case 0x205: case 0x206:
+                            break;
+                    }
+                    g_gsContext.TEST_1.ZTST = zTst;
+                    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+                }
             }
         }
 
         g_PS2glContext.nLightBits &= ~0x400;
-        if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+        {
+            *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+            *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+        }
+        g_PS2glContext.uiDmaOmitDataBits = 0;
 
         GLI_vInitGLProjectionMatrix();
 
@@ -2977,7 +3116,12 @@ void GT3_DisplayAllReflections(void)
     }
     else
     {
-        if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+        {
+            *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+            *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+        }
+        g_PS2glContext.uiDmaOmitDataBits = 0;
 
         GLI_vInitGLProjectionMatrix();
 
@@ -3068,7 +3212,9 @@ void GLI_vProcessBigRain(void)
     GLI_vInitGLProjectionMatrix();
 
     PS2glMatrixMode(0x1700);
-    PS2_M_vMulMatrixColumnsByVector(GLI_g_NegVect, (float (*)[4])&((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CameraMatrix)->stTransformMatrix, CurrentCamMatrix); CurrentCamMatrix[3][3] = 1.0f;
+    PS2_M_vMulMatrixColumnsByVector(GLI_g_NegVect,
+        (float (*)[4])&((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CameraMatrix)->stTransformMatrix, CurrentCamMatrix);
+    CurrentCamMatrix[3][3] = 1.0f;
     PS2glLoadMatrixf(&CurrentCamMatrix[0][0]);
 
     g_PS2glContext.nLightBits &= ~0x400;
@@ -3076,7 +3222,29 @@ void GLI_vProcessBigRain(void)
     GLI_DRV_SendMaterialToViewport((GLI_tdstMaterial_*)AGO_g_BigRainMaterial);
 
     g_PS2glContext.eClippingFunction = 3;
-    g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    zTst = 1;
+    switch (g_PS2glContext.eDepthFunc)
+    {
+        case 0x200:
+            zTst = 0;
+            break;
+        case 0x207:
+            zTst = 1;
+            break;
+        case 0x203:
+            zTst = 2;
+            break;
+        case 0x201:
+            zTst = 3;
+            break;
+        case 0x202: case 0x204: case 0x205: case 0x206:
+            break;
+    }
+    g_gsContext.TEST_1.ZTST = zTst;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glDepthMask(0);
 
     PS2glBegin(5);
@@ -3265,7 +3433,12 @@ void GLI_vDisplayAllTransparentUnoptimizedMapElements(void)
     RegisteredTransparentUnoptimizedMap_* p;
     float fFogColor0, fFogColor1, fFogColor2, fFogColor3;
 
-    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x341;
+    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0x341;
     g_PS2glContext.nLightBits &= ~0x400;
 
     GLI_vInitGLProjectionMatrix();
@@ -3322,7 +3495,12 @@ void GLI_vDisplayAllTransparentUnoptimizedMapElements(void)
     g_fFogColor[3] = fFogColor3;
     GLI_g_CurrentFogMode = 0;
 
-    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0;
 }
 
 extern "C" GLI_SpecificPS2GL_Structure_* GLI_pstGetSpecificStructureFromEIT(GEO_tdstElementIndexedTriangles_* p_stEIT);
@@ -3353,7 +3531,8 @@ inline void GLI_vAddTransparentSpriteGen(float (*CurrentMatrix)[4], GEO_tdstElem
         GLI_g_TransparentSpriteGens[n].pU1 = pU1;
         GLI_g_TransparentSpriteGens[n].Norme = GLI_g_SpriteGenNorme;
         GLI_g_TransparentSpriteGens[n].pVT = pVT;
-        MTH4D_M_vCopyMatrix(&GLI_g_TransparentSpriteGens[n].Matrix, &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
+        MTH4D_M_vCopyMatrix(&GLI_g_TransparentSpriteGens[n].Matrix,
+            &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
         GLI_g_NbTransparentSpriteGens++;
     }
 }
@@ -3418,7 +3597,12 @@ void GLI_c_DrawUnoptimizedMap(GEO_tdstGeometricObject_* pObj)
 
     pSDC = pObj->pSDC;
 
-    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x341;
+    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0x341;
     g_PS2glContext.nLightBits &= ~0x400;
 
     GLI_vInitGLProjectionMatrix();
@@ -3447,17 +3631,25 @@ void GLI_c_DrawUnoptimizedMap(GEO_tdstGeometricObject_* pObj)
 
                 if (pSDC->pbIsTransparent[iElement])
                 {
-                    PS2_M_vMulMatrixColumnsByVectorNV(GLI_g_NegVect, (float (*)[4])&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix, CurrentMatrix); CurrentMatrix[3][3] = 1.0f;
+                    PS2_M_vMulMatrixColumnsByVectorNV(GLI_g_NegVect,
+                        (float (*)[4])&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix,
+                        CurrentMatrix);
+                    CurrentMatrix[3][3] = 1.0f;
                     GLI_vGetVertexPointersFromSDCStructureSpriteGens(pSDC, iElement, &pVOrg, &pUV1, &pUV2, &pUVChrome, &pColors);
-                    GLI_vAddTransparentSpriteGen(CurrentMatrix, p_stEIT, (ISI_tdstColor_*)g_p_stRawRLIsForThisObject, g_p_stLightMapUForNextObjectToDraw, pVOrg, pUV1, (float**)pObj->d_dfVertexTransparency);
+                    GLI_vAddTransparentSpriteGen(CurrentMatrix, p_stEIT, (ISI_tdstColor_*)g_p_stRawRLIsForThisObject,
+                        g_p_stLightMapUForNextObjectToDraw, pVOrg, pUV1, (float**)pObj->d_dfVertexTransparency);
                 }
                 else
                 {
                     PS2glMatrixMode(0x1700);
-                    PS2_M_vMulMatrixColumnsByVectorNV(GLI_g_NegVect, (float (*)[4])&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix, CurrentMatrix); CurrentMatrix[3][3] = 1.0f;
+                    PS2_M_vMulMatrixColumnsByVectorNV(GLI_g_NegVect,
+                        (float (*)[4])&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix,
+                        CurrentMatrix);
+                    CurrentMatrix[3][3] = 1.0f;
                     PS2glLoadMatrixf(&CurrentMatrix[0][0]);
                     GLI_vGetVertexPointersFromSDCStructureSpriteGens(pSDC, iElement, &pVOrg, &pUV1, &pUV2, &pUVChrome, &pColors);
-                    GLI_vSendEITToSpriteGeneratorNew(p_stEIT, (ISI_tdstColor_*)g_p_stRawRLIsForThisObject, (float*)g_p_stLightMapUForNextObjectToDraw, pVOrg, pUV1, (float**)pObj->d_dfVertexTransparency);
+                    GLI_vSendEITToSpriteGeneratorNew(p_stEIT, (ISI_tdstColor_*)g_p_stRawRLIsForThisObject,
+                        (float*)g_p_stLightMapUForNextObjectToDraw, pVOrg, pUV1, (float**)pObj->d_dfVertexTransparency);
                 }
                 return;
             }
@@ -3507,12 +3699,14 @@ void GLI_c_DrawUnoptimizedMap(GEO_tdstGeometricObject_* pObj)
                         strupr(p_stTexture->a255_cFileName);
                         if (strstr(p_stTexture->a255_cFileName, "_REFLECT1"))
                         {
-                            GT3_vAddReflection(p_stEIT, pSDC, iElement, 1, &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
+                            GT3_vAddReflection(p_stEIT, pSDC, iElement, 1,
+                                &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
                             return;
                         }
                         else if (strstr(p_stTexture->a255_cFileName, "_REFLECT2"))
                         {
-                            GT3_vAddReflection(p_stEIT, pSDC, iElement, 2, &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
+                            GT3_vAddReflection(p_stEIT, pSDC, iElement, 2,
+                                &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
                             return;
                         }
                         else if (strstr(p_stTexture->a255_cFileName, "_HEATFX"))
@@ -3534,7 +3728,9 @@ void GLI_c_DrawUnoptimizedMap(GEO_tdstGeometricObject_* pObj)
 
                 if (pSDC->pbIsTransparent[iElement])
                 {
-                    GLI_vRegisterUnoptimizedMapTransparentElements(NbVertices, stage, &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix.stCol_0.xX, pSDC->pArrayOfMaterials[iElement], (float*)pColors, (float*)pUsedUV, (float*)pVOrg, bUsingStrips);
+                    GLI_vRegisterUnoptimizedMapTransparentElements(NbVertices, stage,
+                        &((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix.stCol_0.xX,
+                        pSDC->pArrayOfMaterials[iElement], (float*)pColors, (float*)pUsedUV, (float*)pVOrg, bUsingStrips);
                 }
                 else
                 {
@@ -3559,7 +3755,12 @@ void GLI_c_DrawUnoptimizedMap(GEO_tdstGeometricObject_* pObj)
         }
     }
 
-    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0;
 }
 
 /* Not original source, needs cleaning up: 16-byte vertex-pointer slots (see SDLCheap.cpp CHEAP_UpdateDeformation). */
@@ -3582,7 +3783,12 @@ void DisplayAllUnOptChar(void)
     float (*pUVChrome)[4] __attribute__((aligned(16)));
     float (*pNormals)[4] __attribute__((aligned(16)));
 
-    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x600) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks |= 0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x644;
+    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x600)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks |= 0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0x644;
     g_PS2glContext.nLightBits |= 0x400;
 
     for (i = 0; i < GLI_g_NbUnOptChars; i++)
@@ -3633,13 +3839,23 @@ void DisplayAllUnOptChar(void)
             PS2glVertexPointer(NbVertices, 0x1406, -2, pVOrg);
             if (p->p_stEIT->hVisualMaterial->a_stMultiMaterial[stage].ulTextureProperties & 0x20)
             {
-                if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x341;
+                if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200)
+                {
+                    *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
+                    *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+                }
+                g_PS2glContext.uiDmaOmitDataBits = 0x341;
                 g_PS2glContext.nLightBits &= ~0x400;
                 impPS2glColorPointer(NbVertices, 0x1406, -2, pNormals);
             }
             else
             {
-                if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x600) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks |= 0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x644;
+                if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x600)
+                {
+                    *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
+                    *(int*)g_PS2glContext.pnColorMatMasks |= 0x100;
+                }
+                g_PS2glContext.uiDmaOmitDataBits = 0x644;
                 g_PS2glContext.nLightBits |= 0x400;
             }
             PS2glMatrixMode(0x1700);
@@ -3654,7 +3870,12 @@ void DisplayAllUnOptChar(void)
 
     GLI_g_NbUnOptChars = 0;
     g_PS2glContext.nLightBits &= ~0x400;
-    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0;
 }
 
 /* Line 2456 covers the whole transparent-character registration: an inlined helper. */
@@ -3690,7 +3911,12 @@ void GLI_c_DrawUnoptimizedCharacter(GEO_tdstGeometricObject_* pObj)
     unsigned int bUsingStrips;
 
     pSDC = pObj->pSDC;
-    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x600) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks |= 0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x644;
+    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x600)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks |= 0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0x644;
     g_PS2glContext.nLightBits |= 0x400;
 
     for (iElement = 0; iElement < pObj->xNbElements; iElement++)
@@ -3701,7 +3927,8 @@ void GLI_c_DrawUnoptimizedCharacter(GEO_tdstGeometricObject_* pObj)
             p_stEIT = pObj->d_stListOfElements[iElement];
             if (pSDC->pbIsTransparent[iElement])
             {
-                GLI_vAddUnOptChar(pObj, p_stEIT, iElement, (float (*)[4])&((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
+                GLI_vAddUnOptChar(pObj, p_stEIT, iElement,
+                    (float (*)[4])&((MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CurrentMatrix)->stTransformMatrix);
             }
             else
             {
@@ -3764,7 +3991,12 @@ void GLI_c_DrawUnoptimizedCharacter(GEO_tdstGeometricObject_* pObj)
         }
     }
 
-    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0;
 }
 
 void GLI_vFreeAllSinusCopies(void)

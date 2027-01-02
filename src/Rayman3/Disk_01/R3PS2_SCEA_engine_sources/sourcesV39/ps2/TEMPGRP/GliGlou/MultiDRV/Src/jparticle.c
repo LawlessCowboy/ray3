@@ -61,7 +61,12 @@ void J_RemoveRedundantSprites(J_ParticleSprite_* pList, unsigned int NbSprites)
             {
                 if (pList[j].Flags == 1)
                 {
-                    if (J_M_xAbs(pList[j].Pos[0] - pList[i].Pos[0]) < xEps && J_M_xAbs(pList[j].Pos[1] - pList[i].Pos[1]) < xEps && J_M_xAbs(pList[j].Pos[2] - pList[i].Pos[2]) < xEps) bSame = 1; else bSame = 0; if (bSame)
+                    if (J_M_xAbs(pList[j].Pos[0] - pList[i].Pos[0]) < xEps && J_M_xAbs(pList[j].Pos[1] - pList[i].Pos[1]) < xEps
+                        && J_M_xAbs(pList[j].Pos[2] - pList[i].Pos[2]) < xEps)
+                        bSame = 1;
+                    else
+                        bSame = 0;
+                    if (bSame)
                     {
                         pList[j].Flags = 2;
                     }
@@ -139,10 +144,26 @@ void J_GetInterpolPointOnEdge(J_ParticleFace_* pFace, J_InterpolPoint_* pPoint, 
     float* pUV0;
     float* pUV1;
 
-    if (Edge == 0) { p1 = 0; p2 = 1; }
-    else if (Edge == 1) { p1 = 1; p2 = 2; }
-    else if (Edge == 2) { p1 = 2; p2 = 0; }
-    else { p1 = 0; p2 = 1; }
+    if (Edge == 0)
+    {
+        p1 = 0;
+        p2 = 1;
+    }
+    else if (Edge == 1)
+    {
+        p1 = 1;
+        p2 = 2;
+    }
+    else if (Edge == 2)
+    {
+        p1 = 2;
+        p2 = 0;
+    }
+    else
+    {
+        p1 = 0;
+        p2 = 1;
+    }
 
     A[1] = (U - pFace->pUVs[p1][0]) / (pFace->pUVs[p2][0] - pFace->pUVs[p1][0]);
     A[0] = 1.0f - A[1];

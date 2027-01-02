@@ -797,7 +797,11 @@ struct stree : streebase {
         iterator(void) {}
         iterator(sTreeLink* po_Link) : iterator_base(po_Link) {}
         V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
-        iterator& operator++(void) { _Inc(); return *this; }
+        iterator& operator++(void)
+        {
+            _Inc();
+            return *this;
+        }
         bool operator==(const iterator& ro_It) const { return _Ptr == ro_It._Ptr; }
         bool operator!=(const iterator& ro_It) const { return !(_Ptr == ro_It._Ptr); }
     };
@@ -994,8 +998,10 @@ void CMusicMarkerNotifTarget::fv_vVarChanged(CVar& roVar)
                 strncpy((char*)SND_g_a_tdstMusicMarkerSlots[i].szBuffer, szMarker.m_pcData, SND_g_a_tdstMusicMarkerSlots[i].iBufferSize - 1);
             }
         }
-        memset(*(void**)(((int)SND_g_a_tdstMusicMarkerSlots - 8) + SND_g_iNbMusicMarkerSlots * 40), 0, *(int*)(((int)SND_g_a_tdstMusicMarkerSlots - 4) + SND_g_iNbMusicMarkerSlots * 40));
-        strncpy(*(char**)(((int)SND_g_a_tdstMusicMarkerSlots - 8) + SND_g_iNbMusicMarkerSlots * 40), szMarker.m_pcData, *(int*)(((int)SND_g_a_tdstMusicMarkerSlots - 4) + SND_g_iNbMusicMarkerSlots * 40) - 1);
+        memset(*(void**)(((int)SND_g_a_tdstMusicMarkerSlots - 8) + SND_g_iNbMusicMarkerSlots * 40), 0,
+            *(int*)(((int)SND_g_a_tdstMusicMarkerSlots - 4) + SND_g_iNbMusicMarkerSlots * 40));
+        strncpy(*(char**)(((int)SND_g_a_tdstMusicMarkerSlots - 8) + SND_g_iNbMusicMarkerSlots * 40), szMarker.m_pcData,
+            *(int*)(((int)SND_g_a_tdstMusicMarkerSlots - 4) + SND_g_iNbMusicMarkerSlots * 40) - 1);
     }
 }
 
@@ -1180,7 +1186,8 @@ unsigned char CExtraEventActor::mfn_bApplySectorActivation(void)
     {
         b_Answer = 0;
         for (it = CLinkMicroCont::mfn_roGetInstance().begin(); !b_Answer && it != CLinkMicroCont::mfn_roGetInstance().end(); ++it)
-            b_Answer = (char)b_Answer | (char)(unsigned char)(mpoActorType->mstIActor.pfnMicroLink(ms32ACPObjectId, ms32ACPChannelId, (*it).first) ? 1 : 0);
+            b_Answer = (char)b_Answer | (char)(unsigned char)(mpoActorType->mstIActor.pfnMicroLink(ms32ACPObjectId,
+                ms32ACPChannelId, (*it).first) ? 1 : 0);
 
         if (CLinkMicroCont::mfn_roGetInstance().begin() == CLinkMicroCont::mfn_roGetInstance().end())
             b_Answer = 1;
@@ -1279,7 +1286,8 @@ unsigned char CExtraEventActor::mfn_bApplyPositionAndVelocity(void)
     {
         if (fn_bDiffers(ro_Params->m_oSpeed, stVelocity.f32x, stVelocity.f32y, stVelocity.f32z))
         {
-            float fDist = usnd::FASTPS2SQRTF(stVelocity.f32x * stVelocity.f32x + stVelocity.f32y * stVelocity.f32y + stVelocity.f32z * stVelocity.f32z);
+            float fDist = usnd::FASTPS2SQRTF(stVelocity.f32x * stVelocity.f32x + stVelocity.f32y * stVelocity.f32y
+                + stVelocity.f32z * stVelocity.f32z);
             f32_Value = mfCoeffB + mfCoeffA * fDist;
             switch (meExtraCoeff)
             {

@@ -108,7 +108,9 @@ asm {
         sqc2 vf6, 0x0(p_stVtmp)
     }
 asm { .set reorder }
-    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX;
+    ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY;
+    ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
 }
 
 /* The functions below are in their original source-line order (retail
@@ -133,13 +135,15 @@ int PIC_bIntersectSegmentWithCollideObject(MTH3D_tdstVector_* p_stCameraPos, MTH
 
     MTH3D_M_vAddVector(&stSouris3D, p_stCameraPos, p_stVertex12);
     bReturn = 0;
-    bTest = INT_fn_bIntersectSegmentWithFaceOfCollideObject(p_stCameraPos, &stSouris3D, p_stVertex12, p_stObject, 3, &xNbElements, p_stPickedObject->aDEF_stDataOfElement);
+    bTest = INT_fn_bIntersectSegmentWithFaceOfCollideObject(p_stCameraPos, &stSouris3D, p_stVertex12, p_stObject, 3, &xNbElements,
+        p_stPickedObject->aDEF_stDataOfElement);
     if (bTest)
     {
         MAT_fn_vApplyOnVertex(&stTemp, g_p_stCurrentMatrix, p_stCameraPos);
         for (i = 0; i < xNbElements; i++)
         {
-            MAT_fn_vApplyOnVertex(&p_stPickedObject->aDEF_stDataOfElement[i].stHit, g_p_stCurrentMatrix, &p_stPickedObject->aDEF_stDataOfElement[i].stHit);
+            MAT_fn_vApplyOnVertex(&p_stPickedObject->aDEF_stDataOfElement[i].stHit, g_p_stCurrentMatrix,
+                &p_stPickedObject->aDEF_stDataOfElement[i].stHit);
             p_stPickedObject->aDEF_stDataOfElement[i].xDistance = MTH3D_M_xVectorGap(&stTemp, &p_stPickedObject->aDEF_stDataOfElement[i].stHit);
         }
         p_stPickedObject->xNbElements = xNbElements;

@@ -792,7 +792,8 @@ inline float MTH3D_M_xNorm3(float xX, float xY, float xZ)
     }
 inline float SHW_fn_xComputeZofShadowPoint(MTH3D_tdstVector_* _p_stPickedPoint, MTH3D_tdstVector_* _p_stGlobalNormalOfPickedFace, float _xInvGlobalNormalxZ, float _xOffsetX, float _xOffsetY)
 {
-    return _p_stPickedPoint->xZ - _xInvGlobalNormalxZ * (_p_stGlobalNormalOfPickedFace->xX * (_xOffsetX - _p_stPickedPoint->xX) + _p_stGlobalNormalOfPickedFace->xY * (_xOffsetY - _p_stPickedPoint->xY));
+    return _p_stPickedPoint->xZ
+        - _xInvGlobalNormalxZ * (_p_stGlobalNormalOfPickedFace->xX * (_xOffsetX - _p_stPickedPoint->xX) + _p_stGlobalNormalOfPickedFace->xY * (_xOffsetY - _p_stPickedPoint->xY));
 }
 
 void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject_* _hHandleOfCharacter, HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask)
@@ -826,7 +827,8 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
             if ((HIE_tdstSuperObject_*)p_hHandleOfShadowedSuperObject[i] == _hHandleOfCharacter)
             {
                 SHW_g_bCurrentlyDrawingShadow = 1;
-                SHW_fn_vSentToViewPort(_p_stVpt, _hHandleOfCharacter, _hSprObjSector, _lSectorDrawmask, (GEO_tdstGeometricObject_*)g_p_hHandleOfGeometricShadowObject[i]);
+                SHW_fn_vSentToViewPort(_p_stVpt, _hHandleOfCharacter, _hSprObjSector, _lSectorDrawmask,
+                    (GEO_tdstGeometricObject_*)g_p_hHandleOfGeometricShadowObject[i]);
                 SHW_g_bCurrentlyDrawingShadow = 0;
                 return;
             }
@@ -834,7 +836,8 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
         }
     }
 
-    if ((unsigned char)(_hHandleOfCharacter->ulFlags & 0x20) || !M_bGetFlag(_hHandleOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
+    if ((unsigned char)(_hHandleOfCharacter->ulFlags & 0x20)
+        || !M_bGetFlag(_hHandleOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
         return;
 
     if ((fn_ulStandardGameGetCustomBitsSO(_hHandleOfCharacter) & 0x200000) && (GEO_xGetZFarTransparencyLevel() == 0.0f))
@@ -883,9 +886,11 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
         hHandleOfFather = _hHandleOfCharacter->hFatherDyn;
         if (hHandleOfFather->ulTypeOfLinkedObject & 2)
         {
-            if ((fn_ulStandardGameGetCustomBitsSO(hHandleOfFather) & 0x200) && M_bGetFlag(hHandleOfFather->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
+            if ((fn_ulStandardGameGetCustomBitsSO(hHandleOfFather) & 0x200)
+                && M_bGetFlag(hHandleOfFather->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
             {
-                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hHandleOfFather, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hHandleOfFather, &stPickedPoint,
+                    &stGlobalNormalOfPickedFace, &hTest, NULL))
                 {
                     bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
                 }
@@ -898,9 +903,11 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
                 HIE_tdstSuperObject_* hCurrentPerso = hCharacterList->hPointerOfCharacter;
                 if (hCurrentPerso != _hHandleOfCharacter)
                 {
-                    if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200) && M_bGetFlag(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
+                    if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200)
+                        && M_bGetFlag(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
                     {
-                        if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+                        if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso, &stPickedPoint,
+                            &stGlobalNormalOfPickedFace, &hTest, NULL))
                         {
                             bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
                         }
@@ -909,13 +916,16 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
             }
 
             g_ulSpoMask = 0x80;
-            if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, _hSprObjSector, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+            if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, _hSprObjSector, &stPickedPoint,
+                &stGlobalNormalOfPickedFace, &hTest, NULL))
             {
                 bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
             }
 
             g_ulSpoMask = 0;
-            for (i = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt, hInteractionElement = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; hInteractionElement++, i--)
+            for (i = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt,
+                hInteractionElement = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; hInteractionElement++,
+                i--)
             {
                 MTH3D_tdstVector_ stMin;
                 MTH3D_tdstVector_ stMax;
@@ -931,9 +941,11 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
                     for (hCharacterList = hSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacterList != NULL; hCharacterList = hCharacterList->hNextBrotherDyn)
                     {
                         HIE_tdstSuperObject_* hCurrentPerso = hCharacterList->hPointerOfCharacter;
-                        if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200) && M_bGetFlag(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
+                        if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x200)
+                            && M_bGetFlag(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4))
                         {
-                            if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+                            if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCurrentPerso,
+                                &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
                             {
                                 bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
                             }
@@ -943,9 +955,12 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
             }
 
             g_ulSpoMask = 0x80;
-            for (i = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.lNumberOfElementsOpt, hCollisionElement = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.hFirstElementOpt; i > 0; hCollisionElement++, i--)
+            for (i = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.lNumberOfElementsOpt,
+                hCollisionElement = _hSprObjSector->hLinkedObject.p_stSector->stListOfSectorsInCollisionInteraction.hFirstElementOpt; i > 0; hCollisionElement++,
+                i--)
             {
-                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCollisionElement->hPointerOfSectorSO, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
+                if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hCollisionElement->hPointerOfSectorSO,
+                    &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
                 {
                     bFound |= stGlobalNormalOfPickedFace.xZ > 0.5f;
                 }
@@ -997,7 +1012,8 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
 
             stPointOfShadowRectangle.xX = stPickedPoint.xX + (xAX - xBY);
             stPointOfShadowRectangle.xY = stPickedPoint.xY + (xBX + xAY);
-            stPointOfShadowRectangle.xZ = SHW_fn_xComputeZofShadowPoint(&stPickedPoint, &stGlobalNormalOfPickedFace, xInvGlobalNormalxZ, stPointOfShadowRectangle.xX, stPointOfShadowRectangle.xY);
+            stPointOfShadowRectangle.xZ = SHW_fn_xComputeZofShadowPoint(&stPickedPoint, &stGlobalNormalOfPickedFace,
+                xInvGlobalNormalxZ, stPointOfShadowRectangle.xX, stPointOfShadowRectangle.xY);
 
             GEO_vSetPointOfObject(hHandleOfGeometricShadowObject, &stPointOfShadowRectangle, 0);
             stUV.xU = 0.0f;
@@ -1019,7 +1035,8 @@ void shw_fn_vInternalDrawShadow(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
 
             stPointOfShadowRectangle.xX = stPickedPoint.xX + (xAX + xBY);
             stPointOfShadowRectangle.xY = stPickedPoint.xY + (xBX - xAY);
-            stPointOfShadowRectangle.xZ = SHW_fn_xComputeZofShadowPoint(&stPickedPoint, &stGlobalNormalOfPickedFace, xInvGlobalNormalxZ, stPointOfShadowRectangle.xX, stPointOfShadowRectangle.xY);
+            stPointOfShadowRectangle.xZ = SHW_fn_xComputeZofShadowPoint(&stPickedPoint, &stGlobalNormalOfPickedFace,
+                xInvGlobalNormalxZ, stPointOfShadowRectangle.xX, stPointOfShadowRectangle.xY);
 
             GEO_vSetPointOfObject(hHandleOfGeometricShadowObject, &stPointOfShadowRectangle, 1);
             stUV.xU = 1.0f;

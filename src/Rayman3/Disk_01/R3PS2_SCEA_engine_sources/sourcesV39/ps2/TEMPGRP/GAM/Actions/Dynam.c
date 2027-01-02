@@ -145,10 +145,12 @@ inline tdstDynam_* fn_h_DynamRealAlloc(void)
 void fn_vDynamAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (p_stObject->h_Dynam) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
     p_stObject->h_Dynam = fn_h_DynamRealAlloc();
@@ -165,11 +167,13 @@ void fn_v_DynamicAlloc(tdstDynam_* h_Dynam, eDynamicSize_ eSize, unsigned char b
         {
         case eDynamicSizeBase:
             p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(sizeof(DNM_stDynamicsBaseBlock), 1);
-            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 1;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 1;
             break;
         case eDynamicSizeAdvanced:
             p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(0x200, 1);
-            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 3;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 3;
             break;
         case eDynamicSizeComplex:
             p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(sizeof(DNM_stDynamics), 1);
@@ -183,11 +187,13 @@ void fn_v_DynamicAlloc(tdstDynam_* h_Dynam, eDynamicSize_ eSize, unsigned char b
         {
         case eDynamicSizeBase:
             p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(sizeof(DNM_stDynamicsBaseBlock), 0);
-            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 1;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 1;
             break;
         case eDynamicSizeAdvanced:
             p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(0x200, 0);
-            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7; p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 3;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~7;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 3;
             break;
         case eDynamicSizeComplex:
             p_stDynamic = (DNM_stDynamics*)HMU_fn_p_vMalloc(sizeof(DNM_stDynamics), 0);
@@ -239,10 +245,12 @@ void fn_v_DynamicFree(tdstDynam_* h_Dynam)
 void fn_vDynamFree(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_Dynam) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
     fn_v_DynamicFree(p_stObject->h_Dynam);
 }
@@ -274,10 +282,12 @@ void fn_vDynamInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
 void fn_vDynamDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_Dynam) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
     switch (eObjectInit)
@@ -352,7 +362,10 @@ void fn_vDynamCopyClone(tdstEngineObject_* _p_stObjectDest, tdstEngineObject_* _
         if (bAlloc) { fn_v_DynamicFree(hDest); }
     }
 
-    if (bAlloc) { fn_v_DynamicAlloc(hDest, eSize, M_bGetFlag(p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x4000), bAlways); }
+    if (bAlloc)
+    {
+        fn_v_DynamicAlloc(hDest, eSize, M_bGetFlag(p_stSrcDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, 0x4000), bAlways);
+    }
 
     DNM_fn_vDynamicsCopyClone(hDest->p_stDynamics, hSrc->p_stDynamics);
     memcpy(hDest->p_stParsingDatas, hSrc->p_stParsingDatas, sizeof(DNM_stParsingDatas));

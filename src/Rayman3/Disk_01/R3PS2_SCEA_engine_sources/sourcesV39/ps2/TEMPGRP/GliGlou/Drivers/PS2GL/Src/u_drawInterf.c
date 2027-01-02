@@ -1498,7 +1498,8 @@ static inline void PS2glEnable(unsigned int cap)
         break;
     case 0xC11:
         g_PS2glContext.nEnableBits |= 0x20;
-        impPS2glScissor((int)g_PS2glContext.vScissorBox[0], (int)g_PS2glContext.vScissorBox[1], (int)g_PS2glContext.vScissorBox[2], (int)g_PS2glContext.vScissorBox[3]);
+        impPS2glScissor((int)g_PS2glContext.vScissorBox[0], (int)g_PS2glContext.vScissorBox[1],
+            (int)g_PS2glContext.vScissorBox[2], (int)g_PS2glContext.vScissorBox[3]);
         break;
     case 0xB90:
         g_PS2glContext.nEnableBits |= 0x40;
@@ -2619,17 +2620,32 @@ void GLIPS2_vDisplayFirstLoadingBar(float Percent)
     PS2glOrtho(0.0f, 100.0f, 100.0f, 0.0f, -1.0f, 1.0f);
     PS2glMatrixMode(0x1700);
     PS2glLoadIdentity();
-    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nLightBits &= ~0x200; *(unsigned int*)g_PS2glContext.pnColorMatMasks &= ~1;
-    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.ZTST = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nLightBits &= ~0x200;
+    *(unsigned int*)g_PS2glContext.pnColorMatMasks &= ~1;
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200;
+    g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x400;
+    g_gsContext.TEST_1.ATE = 0;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
-    g_PS2glContext.bCullfaceChanged = 1; g_PS2glContext.nEnableBits &= ~0x2000;
+    g_PS2glContext.nEnableBits &= ~0x80;
+    g_gsContext.PRMODE.FGE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.bCullfaceChanged = 1;
+    g_PS2glContext.nEnableBits &= ~0x2000;
     PS2glColorMask(1, 1, 1, 1);
     PS2glDepthMask(0);
     PS2glBlendFunc(0x302, 0x303);
-    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x100;
+    g_gsContext.PRMODE.ABE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
 
     PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     PS2glClear(0x4100);
@@ -2651,7 +2667,9 @@ void GLIPS2_vDisplayFirstLoadingBar(float Percent)
         GLIPS2_vDrawBarQuad(BAR_POS[2] - fBorder, BAR_POS[1], BAR_POS[2], BAR_POS[3]);
 
         PS2glColor4f(0.0f, 0.0f, 0.75f, 1.0f);
-        GLIPS2_vDrawBarQuad(BAR_POS[0] + fBorder, BAR_POS[1] + fBorder, fBorder + (BAR_POS[0] + ((Percent * ((BAR_POS[2] - fBorder) - (BAR_POS[0] + fBorder))) / 100.0f)), BAR_POS[3] - fBorder);
+        GLIPS2_vDrawBarQuad(BAR_POS[0] + fBorder, BAR_POS[1] + fBorder,
+            fBorder + (BAR_POS[0] + ((Percent * ((BAR_POS[2] - fBorder) - (BAR_POS[0] + fBorder))) / 100.0f)),
+            BAR_POS[3] - fBorder);
     }
 
     PS2glEnd();

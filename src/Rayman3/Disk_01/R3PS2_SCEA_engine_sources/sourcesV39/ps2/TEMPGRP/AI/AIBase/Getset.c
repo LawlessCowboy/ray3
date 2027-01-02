@@ -161,7 +161,8 @@ void fn_vGetFieldTypeInteger(tdstGetSetParam_* p_stGetSetParam)
 void fn_vGetFieldType0To255(tdstGetSetParam_* p_stGetSetParam)
 {
     if (p_stGetSetParam->eType == E_vt_Float) {
-        p_stGetSetParam->uDummy.lValue = MTH_M_xRealToLong(p_stGetSetParam->uDummy.xValue); p_stGetSetParam->eType = E_vt_Integer;
+        p_stGetSetParam->uDummy.lValue = MTH_M_xRealToLong(p_stGetSetParam->uDummy.xValue);
+        p_stGetSetParam->eType = E_vt_Integer;
     }
 }
 

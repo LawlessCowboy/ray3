@@ -372,8 +372,16 @@ void CAM_fn_vComputeRefAxis(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector
         {
             float xNorm;
             float xDiffZ;
-            _p_stRefAxis->xX = _p_stStruct->stSecondTargetedPersoPos.xX - _p_stStruct->stTargetedPersoPos.xX; _p_stRefAxis->xY = _p_stStruct->stSecondTargetedPersoPos.xY - _p_stStruct->stTargetedPersoPos.xY; xDiffZ = _p_stStruct->stSecondTargetedPersoPos.xZ - _p_stStruct->stTargetedPersoPos.xZ; _p_stRefAxis->xZ = xDiffZ;
-            CAM_MTH_NORM3X_TO(xNorm, _p_stRefAxis->xX, _p_stRefAxis->xY, xDiffZ); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(_p_stRefAxis, xNorm, _p_stRefAxis); }
+            _p_stRefAxis->xX = _p_stStruct->stSecondTargetedPersoPos.xX - _p_stStruct->stTargetedPersoPos.xX;
+            _p_stRefAxis->xY = _p_stStruct->stSecondTargetedPersoPos.xY - _p_stStruct->stTargetedPersoPos.xY;
+            xDiffZ = _p_stStruct->stSecondTargetedPersoPos.xZ - _p_stStruct->stTargetedPersoPos.xZ;
+            _p_stRefAxis->xZ = xDiffZ;
+            CAM_MTH_NORM3X_TO(xNorm, _p_stRefAxis->xX, _p_stRefAxis->xY, xDiffZ);
+            if (xNorm != 0.0f)
+            {
+                xNorm = 1.0f / xNorm;
+                MTH3D_M_vMulScalarVector(_p_stRefAxis, xNorm, _p_stRefAxis);
+            }
             MTH3D_M_vSetVectorElements(&_p_stStruct->stCptPos.stRefAxisZ, 0.0f, 0.0f, 1.0f);
         }
         else
@@ -432,15 +440,27 @@ void CAM_fn_vComputeReferencePoint(CAM_tdstUpdateCamera_* _p_stStruct)
         _p_stStruct->hCineinfoWork->uwIAFlags |= 2;
     }
 
-    CAM_fn_vComputeTargetedPersoPos(_p_stStruct, _p_stStruct->hCineinfoWork->hSuperObjectTargeted, &_p_stStruct->stTargetedPersoPos, &_p_stStruct->stTargetedPersoRealPos);
+    CAM_fn_vComputeTargetedPersoPos(_p_stStruct, _p_stStruct->hCineinfoWork->hSuperObjectTargeted,
+        &_p_stStruct->stTargetedPersoPos, &_p_stStruct->stTargetedPersoRealPos);
 
     if (_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted != NULL)
     {
-        CAM_fn_vComputeTargetedPersoPos(_p_stStruct, _p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted, &_p_stStruct->stSecondTargetedPersoPos, &_p_stStruct->stSecondTargetedPersoRealPos);
+        CAM_fn_vComputeTargetedPersoPos(_p_stStruct, _p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted,
+            &_p_stStruct->stSecondTargetedPersoPos, &_p_stStruct->stSecondTargetedPersoRealPos);
 
-        _p_stStruct->stTargetedPersoPos.xX = _p_stStruct->stTargetedPersoPos.xX + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xX - _p_stStruct->stTargetedPersoPos.xX); _p_stStruct->stTargetedPersoPos.xY = _p_stStruct->stTargetedPersoPos.xY + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xY - _p_stStruct->stTargetedPersoPos.xY); _p_stStruct->stTargetedPersoPos.xZ = _p_stStruct->stTargetedPersoPos.xZ + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xZ - _p_stStruct->stTargetedPersoPos.xZ);
+        _p_stStruct->stTargetedPersoPos.xX = _p_stStruct->stTargetedPersoPos.xX
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xX - _p_stStruct->stTargetedPersoPos.xX);
+        _p_stStruct->stTargetedPersoPos.xY = _p_stStruct->stTargetedPersoPos.xY
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xY - _p_stStruct->stTargetedPersoPos.xY);
+        _p_stStruct->stTargetedPersoPos.xZ = _p_stStruct->stTargetedPersoPos.xZ
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xZ - _p_stStruct->stTargetedPersoPos.xZ);
 
-        _p_stStruct->stTargetedPersoRealPos.xX = _p_stStruct->stTargetedPersoRealPos.xX + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xX - _p_stStruct->stTargetedPersoRealPos.xX); _p_stStruct->stTargetedPersoRealPos.xY = _p_stStruct->stTargetedPersoRealPos.xY + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xY - _p_stStruct->stTargetedPersoRealPos.xY); _p_stStruct->stTargetedPersoRealPos.xZ = _p_stStruct->stTargetedPersoRealPos.xZ + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xZ - _p_stStruct->stTargetedPersoRealPos.xZ);
+        _p_stStruct->stTargetedPersoRealPos.xX = _p_stStruct->stTargetedPersoRealPos.xX
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xX - _p_stStruct->stTargetedPersoRealPos.xX);
+        _p_stStruct->stTargetedPersoRealPos.xY = _p_stStruct->stTargetedPersoRealPos.xY
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xY - _p_stStruct->stTargetedPersoRealPos.xY);
+        _p_stStruct->stTargetedPersoRealPos.xZ = _p_stStruct->stTargetedPersoRealPos.xZ
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xZ - _p_stStruct->stTargetedPersoRealPos.xZ);
     }
 }
 
@@ -510,7 +530,8 @@ void CAM_fn_vBoundAngleWithTolerance(CAM_tdstUpdateCamera_* _p_stStruct, float* 
         if (xAngleMax > 6.2831855f)
             xAngleMax = xAngleMax - 6.2831855f;
 
-        bInTolerance = (xAngleMax > xAngleMin) ? (*_p_xAngleToBound >= xAngleMin && *_p_xAngleToBound <= xAngleMax) : !(*_p_xAngleToBound > xAngleMax && *_p_xAngleToBound < xAngleMin);
+        bInTolerance = (xAngleMax > xAngleMin) ? (*_p_xAngleToBound >= xAngleMin
+            && *_p_xAngleToBound <= xAngleMax) : !(*_p_xAngleToBound > xAngleMax && *_p_xAngleToBound < xAngleMin);
 
         if (!bInTolerance)
         {
@@ -553,7 +574,8 @@ void CAM_fn_vComputeCameraAxisAngles(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_t
     float xShiftAlpha;
     float xTemp;
 
-    CAM_fn_vComputeAnglesBetweenTwoVectors(_p_stStruct->hCineinfoWork, _p_stCameraAxis, _p_stCamTargetAxis, _p_xHorAngle, _p_xVerAngle, &_p_stStruct->stCptPos.stRefAxisZ);
+    CAM_fn_vComputeAnglesBetweenTwoVectors(_p_stStruct->hCineinfoWork, _p_stCameraAxis, _p_stCamTargetAxis, _p_xHorAngle,
+        _p_xVerAngle, &_p_stStruct->stCptPos.stRefAxisZ);
 
     if ((_p_stStruct->hCineinfo->ucPerIAFlags & 4) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x40))
     {
@@ -567,11 +589,14 @@ void CAM_fn_vComputeCameraAxisAngles(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_t
     }
 
     _p_stStruct->cHasCutAlpha = 0;
-    CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xHorAngle, &_p_stStruct->xAngleAlphaCut, &_p_stStruct->xAngleDeltaAlphaCut, _p_stStruct->hCineinfoWork->xAngleAlpha, xShiftAlpha);
+    CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xHorAngle, &_p_stStruct->xAngleAlphaCut, &_p_stStruct->xAngleDeltaAlphaCut,
+        _p_stStruct->hCineinfoWork->xAngleAlpha, xShiftAlpha);
     if (*_p_xHorAngle != _p_stStruct->xAngleAlphaCut)
         _p_stStruct->cHasCutAlpha = 1;
 
-    CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xVerAngle, &xTemp, &xTemp, (_p_stStruct->hCineinfo->eState == 1) ? _p_stStruct->hCineinfoCurrent->xAngleTheta : _p_stStruct->hCineinfoWork->xAngleTheta, xShiftTheta);
+    CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xVerAngle, &xTemp, &xTemp,
+        (_p_stStruct->hCineinfo->eState == 1) ? _p_stStruct->hCineinfoCurrent->xAngleTheta : _p_stStruct->hCineinfoWork->xAngleTheta,
+        xShiftTheta);
 }
 
 void CAM_fn_vRotateCameraAxis(MTH3D_tdstVector_* _p_stCameraAxis, float _xHorAngle, float _xVerAngle, MTH3D_tdstVector_* _p_stRefAxisZ)
@@ -589,7 +614,12 @@ void CAM_fn_vRotateCameraAxis(MTH3D_tdstVector_* _p_stCameraAxis, float _xHorAng
     stRotation.m_stAxis.xY = CAM_xCrossComponent(_p_stCameraAxis->xZ, _p_stRefAxisZ->xX, _p_stCameraAxis->xX, _p_stRefAxisZ->xZ);
     stRotation.m_stAxis.xZ = CAM_xCrossComponent(_p_stCameraAxis->xX, _p_stRefAxisZ->xY, _p_stCameraAxis->xY, _p_stRefAxisZ->xX);
 
-    xNorm = CAM_xNorm3(stRotation.m_stAxis.xX, stRotation.m_stAxis.xY, stRotation.m_stAxis.xZ); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&stRotation.m_stAxis, xNorm, &stRotation.m_stAxis); }
+    xNorm = CAM_xNorm3(stRotation.m_stAxis.xX, stRotation.m_stAxis.xY, stRotation.m_stAxis.xZ);
+    if (xNorm != 0.0f)
+    {
+        xNorm = 1.0f / xNorm;
+        MTH3D_M_vMulScalarVector(&stRotation.m_stAxis, xNorm, &stRotation.m_stAxis);
+    }
 
     stRotation.m_xAngle = _xVerAngle;
     MTH_p_stRotationMulVector(&stRotation, _p_stCameraAxis, _p_stCameraAxis);
@@ -643,7 +673,12 @@ char CAM_fn_cDynChangeTheta(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector
     {
         CAM_fn_vComputeRefAxis(_p_stStruct, &stSightAxis);
         CAM_fn_vComputeProjection(&stMove, &stSightAxis, &stNormal);
-        CAM_MTH_NORM3_TO(xNorm, &stMove); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; MTH3D_M_vMulScalarVector(&stMove, xNorm, &stMove); }
+        CAM_MTH_NORM3_TO(xNorm, &stMove);
+        if (xNorm != 0.0f)
+        {
+            xNorm = 1.0f / xNorm;
+            MTH3D_M_vMulScalarVector(&stMove, xNorm, &stMove);
+        }
         MTH3D_M_vSetVectorElements(&stRef, 0.0f, 0.0f, 1.0f);
         xAngle = CAM_fn_xComputeRotation(&stRef, &stMove, NULL);
         xThetaAngle = 1.5707964f;
@@ -652,7 +687,12 @@ char CAM_fn_cDynChangeTheta(CAM_tdstUpdateCamera_* _p_stStruct, MTH3D_tdstVector
         stRef.xY = _p_stStruct->stTargetedPersoPos.xY - _p_stTestedPos->xY;
         xDiffZ = _p_stStruct->stTargetedPersoPos.xZ - _p_stTestedPos->xZ;
         stRef.xZ = xDiffZ;
-        CAM_MTH_NORM3X_TO(xNorm2, stRef.xX, stRef.xY, xDiffZ); if (xNorm2 != 0.0f) { xNorm2 = 1.0f / xNorm2; MTH3D_M_vMulScalarVector(&stRef, xNorm2, &stRef); }
+        CAM_MTH_NORM3X_TO(xNorm2, stRef.xX, stRef.xY, xDiffZ);
+        if (xNorm2 != 0.0f)
+        {
+            xNorm2 = 1.0f / xNorm2;
+            MTH3D_M_vMulScalarVector(&stRef, xNorm2, &stRef);
+        }
         CAM_MTH_DOT3_TO(xNorm, &stRef, &stMove);
         xAngle = xAngle * xNorm;
         if (_p_stStruct->hCineinfo->ucPerIAFlags & 2)
@@ -876,7 +916,8 @@ void CAM_fn_vComputeSpeed(CAM_tdstUpdateCamera_* _p_stStruct)
         MTH3D_M_vNullVector(&stMoveTgt);
         if (!(_p_stStruct->hCineinfoWork->uwDNMFlags & 0x10))
         {
-            CAM_SPD_COPY(&stTempVector, (MTH3D_tdstVector_*)((char*)fn_p_stDynamGetParsingDatas(_p_stStruct->hSuperObjCamera->hLinkedObject.p_stCharacter->h_Dynam) + 0x10));
+            CAM_SPD_COPY(&stTempVector,
+                (MTH3D_tdstVector_*)((char*)fn_p_stDynamGetParsingDatas(_p_stStruct->hSuperObjCamera->hLinkedObject.p_stCharacter->h_Dynam) + 0x10));
             CAM_SPD_SUB(&stTempVector, &_p_stStruct->stCptPos.stTarget, &stTempVector);
             xNorm = CAM_SPD_NORM(&stTempVector);
             CAM_SPD_COPY(&stMoveTgt, &stTempVector);
@@ -927,9 +968,12 @@ void CAM_fn_vConstraintMoveAfterVisFailure(CAM_tdstUpdateCamera_* _p_stStruct)
             !(0.0f == stTempVector.v.xX && 0.0f == stTempVector.v.xY && 0.0f == stTempVector.v.xZ))
         {
             CAM_MTH_NORMALIZE(&stTempVector.v, &stTempVector.v);
-            stTempVector1.v.xX = stTempVector.v.xX * CAM_xDot3(stTempVector1.v.xX, stTempVector.v.xX, stTempVector1.v.xY, stTempVector.v.xY, stTempVector1.v.xZ, stTempVector.v.xZ);
-            stTempVector1.v.xY = stTempVector.v.xY * CAM_xDot3(stTempVector1.v.xX, stTempVector.v.xX, stTempVector1.v.xY, stTempVector.v.xY, stTempVector1.v.xZ, stTempVector.v.xZ);
-            stTempVector1.v.xZ = stTempVector.v.xZ * CAM_xDot3(stTempVector1.v.xX, stTempVector.v.xX, stTempVector1.v.xY, stTempVector.v.xY, stTempVector1.v.xZ, stTempVector.v.xZ);
+            stTempVector1.v.xX = stTempVector.v.xX * CAM_xDot3(stTempVector1.v.xX, stTempVector.v.xX, stTempVector1.v.xY,
+                stTempVector.v.xY, stTempVector1.v.xZ, stTempVector.v.xZ);
+            stTempVector1.v.xY = stTempVector.v.xY * CAM_xDot3(stTempVector1.v.xX, stTempVector.v.xX, stTempVector1.v.xY,
+                stTempVector.v.xY, stTempVector1.v.xZ, stTempVector.v.xZ);
+            stTempVector1.v.xZ = stTempVector.v.xZ * CAM_xDot3(stTempVector1.v.xX, stTempVector.v.xX, stTempVector1.v.xY,
+                stTempVector.v.xY, stTempVector1.v.xZ, stTempVector.v.xZ);
             MTH3D_M_vAddVector(&stTempVector1.v, &stTempVector1.v, &_p_stStruct->hCineinfo->stLastFailedWanted);
         }
         else
@@ -971,12 +1015,24 @@ char CAM_fn_cConstraintMoveCutTestAngle(CAM_tdstUpdateCamera_* _p_stStruct, floa
     stStruct.hCineinfoWork = &stTemp;
     if (stStruct.hCineinfoWork->hSecondSuperObjectTargeted != NULL)
         stStruct.hCineinfoWork->uwIAFlags |= 2;
-    CAM_fn_vComputeTargetedPersoPos(&stStruct, stStruct.hCineinfoWork->hSuperObjectTargeted, &stStruct.stTargetedPersoPos, &stStruct.stTargetedPersoRealPos);
+    CAM_fn_vComputeTargetedPersoPos(&stStruct, stStruct.hCineinfoWork->hSuperObjectTargeted, &stStruct.stTargetedPersoPos,
+        &stStruct.stTargetedPersoRealPos);
     if (stStruct.hCineinfoWork->hSecondSuperObjectTargeted != NULL)
     {
-        CAM_fn_vComputeTargetedPersoPos(&stStruct, stStruct.hCineinfoWork->hSecondSuperObjectTargeted, &stStruct.stSecondTargetedPersoPos, &stStruct.stSecondTargetedPersoRealPos);
-        stStruct.stTargetedPersoPos.xX = stStruct.stTargetedPersoPos.xX + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoPos.xX - stStruct.stTargetedPersoPos.xX); stStruct.stTargetedPersoPos.xY = stStruct.stTargetedPersoPos.xY + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoPos.xY - stStruct.stTargetedPersoPos.xY); stStruct.stTargetedPersoPos.xZ = stStruct.stTargetedPersoPos.xZ + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoPos.xZ - stStruct.stTargetedPersoPos.xZ);
-        stStruct.stTargetedPersoRealPos.xX = stStruct.stTargetedPersoRealPos.xX + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoRealPos.xX - stStruct.stTargetedPersoRealPos.xX); stStruct.stTargetedPersoRealPos.xY = stStruct.stTargetedPersoRealPos.xY + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoRealPos.xY - stStruct.stTargetedPersoRealPos.xY); stStruct.stTargetedPersoRealPos.xZ = stStruct.stTargetedPersoRealPos.xZ + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoRealPos.xZ - stStruct.stTargetedPersoRealPos.xZ);
+        CAM_fn_vComputeTargetedPersoPos(&stStruct, stStruct.hCineinfoWork->hSecondSuperObjectTargeted,
+            &stStruct.stSecondTargetedPersoPos, &stStruct.stSecondTargetedPersoRealPos);
+        stStruct.stTargetedPersoPos.xX = stStruct.stTargetedPersoPos.xX
+            + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoPos.xX - stStruct.stTargetedPersoPos.xX);
+        stStruct.stTargetedPersoPos.xY = stStruct.stTargetedPersoPos.xY
+            + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoPos.xY - stStruct.stTargetedPersoPos.xY);
+        stStruct.stTargetedPersoPos.xZ = stStruct.stTargetedPersoPos.xZ
+            + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoPos.xZ - stStruct.stTargetedPersoPos.xZ);
+        stStruct.stTargetedPersoRealPos.xX = stStruct.stTargetedPersoRealPos.xX
+            + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoRealPos.xX - stStruct.stTargetedPersoRealPos.xX);
+        stStruct.stTargetedPersoRealPos.xY = stStruct.stTargetedPersoRealPos.xY
+            + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoRealPos.xY - stStruct.stTargetedPersoRealPos.xY);
+        stStruct.stTargetedPersoRealPos.xZ = stStruct.stTargetedPersoRealPos.xZ
+            + stStruct.hCineinfo->xApexRatio * (stStruct.stSecondTargetedPersoRealPos.xZ - stStruct.stTargetedPersoRealPos.xZ);
     }
     CAM_fn_vComputeMovePos(&stStruct);
     if (((stStruct.hCineinfo->ucVolIAFlags & 2) == 0) && (stStruct.hCineinfoWork->hSuperObjectTargeted != NULL) && (cNoDynChangeTheta == 0) &&
@@ -1084,7 +1140,8 @@ void CAM_fn_vConstraintMoveCutAngles(CAM_tdstUpdateCamera_* _p_stStruct)
 
 void CAM_fn_vConstraintMove(CAM_tdstUpdateCamera_* _p_stStruct)
 {
-    if ((_p_stStruct->hCineinfo->ucVolIAFlags & 2) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || _p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
+    if ((_p_stStruct->hCineinfo->ucVolIAFlags & 2) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000)
+        || _p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
         return;
 
     if (CAM_fn_cCanResetConstraintMoveVisFailure(_p_stStruct, &_p_stStruct->stWantedCameraPos))
@@ -1152,12 +1209,24 @@ restart:
 
     if (_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted != NULL)
         _p_stStruct->hCineinfoWork->uwIAFlags |= 2;
-    CAM_fn_vComputeTargetedPersoPos(_p_stStruct, _p_stStruct->hCineinfoWork->hSuperObjectTargeted, &_p_stStruct->stTargetedPersoPos, &_p_stStruct->stTargetedPersoRealPos);
+    CAM_fn_vComputeTargetedPersoPos(_p_stStruct, _p_stStruct->hCineinfoWork->hSuperObjectTargeted,
+        &_p_stStruct->stTargetedPersoPos, &_p_stStruct->stTargetedPersoRealPos);
     if (_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted != NULL)
     {
-        CAM_fn_vComputeTargetedPersoPos(_p_stStruct, _p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted, &_p_stStruct->stSecondTargetedPersoPos, &_p_stStruct->stSecondTargetedPersoRealPos);
-        _p_stStruct->stTargetedPersoPos.xX = _p_stStruct->stTargetedPersoPos.xX + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xX - _p_stStruct->stTargetedPersoPos.xX); _p_stStruct->stTargetedPersoPos.xY = _p_stStruct->stTargetedPersoPos.xY + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xY - _p_stStruct->stTargetedPersoPos.xY); _p_stStruct->stTargetedPersoPos.xZ = _p_stStruct->stTargetedPersoPos.xZ + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xZ - _p_stStruct->stTargetedPersoPos.xZ);
-        _p_stStruct->stTargetedPersoRealPos.xX = _p_stStruct->stTargetedPersoRealPos.xX + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xX - _p_stStruct->stTargetedPersoRealPos.xX); _p_stStruct->stTargetedPersoRealPos.xY = _p_stStruct->stTargetedPersoRealPos.xY + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xY - _p_stStruct->stTargetedPersoRealPos.xY); _p_stStruct->stTargetedPersoRealPos.xZ = _p_stStruct->stTargetedPersoRealPos.xZ + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xZ - _p_stStruct->stTargetedPersoRealPos.xZ);
+        CAM_fn_vComputeTargetedPersoPos(_p_stStruct, _p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted,
+            &_p_stStruct->stSecondTargetedPersoPos, &_p_stStruct->stSecondTargetedPersoRealPos);
+        _p_stStruct->stTargetedPersoPos.xX = _p_stStruct->stTargetedPersoPos.xX
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xX - _p_stStruct->stTargetedPersoPos.xX);
+        _p_stStruct->stTargetedPersoPos.xY = _p_stStruct->stTargetedPersoPos.xY
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xY - _p_stStruct->stTargetedPersoPos.xY);
+        _p_stStruct->stTargetedPersoPos.xZ = _p_stStruct->stTargetedPersoPos.xZ
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoPos.xZ - _p_stStruct->stTargetedPersoPos.xZ);
+        _p_stStruct->stTargetedPersoRealPos.xX = _p_stStruct->stTargetedPersoRealPos.xX
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xX - _p_stStruct->stTargetedPersoRealPos.xX);
+        _p_stStruct->stTargetedPersoRealPos.xY = _p_stStruct->stTargetedPersoRealPos.xY
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xY - _p_stStruct->stTargetedPersoRealPos.xY);
+        _p_stStruct->stTargetedPersoRealPos.xZ = _p_stStruct->stTargetedPersoRealPos.xZ
+            + _p_stStruct->hCineinfo->xApexRatio * (_p_stStruct->stSecondTargetedPersoRealPos.xZ - _p_stStruct->stTargetedPersoRealPos.xZ);
     }
     CAM_fn_vComputeTarget(_p_stStruct);
     memcpy(&stTempStruct, _p_stStruct, sizeof(CAM_tdstUpdateCamera_));
@@ -1192,8 +1261,10 @@ restart:
 
     if ((_p_stStruct->hCineinfo->ucPerIAFlags & 4) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x40))
     {
-        if ((_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || (_p_stStruct->hCineinfo->ucVolIAFlags & 2) ||
-            CAM_fn_bEqualVectorWithEpsilon(&_p_stStruct->stCurrentCameraPos, &_p_stStruct->stWantedCameraPos, CAM_g_stCameraConstants.xEpsilonForEqualVectors))
+        if ((_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000)
+            || (_p_stStruct->hCineinfo->ucVolIAFlags & 2) ||
+            CAM_fn_bEqualVectorWithEpsilon(&_p_stStruct->stCurrentCameraPos, &_p_stStruct->stWantedCameraPos,
+                CAM_g_stCameraConstants.xEpsilonForEqualVectors))
         {
             _p_stStruct->hCineinfoCurrent->uwIAFlags &= (unsigned short)~0x40;
             _p_stStruct->hCineinfoWork->uwIAFlags &= ~0x40;
@@ -1203,7 +1274,8 @@ restart:
     }
 
     if ((CAM_g_stCameraConstants.wFlags & 0x10) && _p_stStruct->hCineinfo->eState == 1 && _p_stStruct->cTgtPersoIsMovingRelative &&
-        CAM_fn_bEqualVectorWithEpsilon(&_p_stStruct->stCurrentCameraPos, &_p_stStruct->stWantedCameraPos, CAM_g_stCameraConstants.xEpsilonForEqualVectors))
+        CAM_fn_bEqualVectorWithEpsilon(&_p_stStruct->stCurrentCameraPos, &_p_stStruct->stWantedCameraPos,
+            CAM_g_stCameraConstants.xEpsilonForEqualVectors))
     {
         if (_p_stStruct->hCineinfo->ucPerIAFlags & 2)
             CAM_fn_vSetCineinfoCurrentFromVisibility(_p_stStruct->hCineinfo);
@@ -1245,7 +1317,8 @@ restart:
 
     CAM_fn_vComputeSpeed(_p_stStruct);
 
-    if ((_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || (_p_stStruct->hCineinfo->ucVolIAFlags & 2) || _p_stStruct->hCineinfo->eState == 0)
+    if ((_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000)
+        || (_p_stStruct->hCineinfo->ucVolIAFlags & 2) || _p_stStruct->hCineinfo->eState == 0)
     {
         MTH3D_M_vNullVector(&_p_stStruct->hCineinfo->stLastFailedOrigin);
         MTH3D_M_vNullVector(&_p_stStruct->hCineinfo->stLastFailedWanted);

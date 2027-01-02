@@ -266,7 +266,8 @@ void DNM_fn_vInitDynamic(DNM_stDynamics* p_stDynamic, void* hIdCard)
     DNM_M_vSetEndFlags(&p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags | 0x10);
     DNM_M_vSetEndFlags(&p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFFDFFFFF);
     DNM_M_vSetEndFlags(&p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags, p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0xFDFFFFFF);
-    p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope = MTH_xSqrt(1.0f / (1.0f + p_stDynamic->m_tdstDynamicsBaseBlock.m_xSlopeLimit * p_stDynamic->m_tdstDynamicsBaseBlock.m_xSlopeLimit));
+    p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope = MTH_xSqrt(1.0f / (1.0f
+        + p_stDynamic->m_tdstDynamicsBaseBlock.m_xSlopeLimit * p_stDynamic->m_tdstDynamicsBaseBlock.m_xSlopeLimit));
     if ((0x2 & p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags) ? 1 : 0)
     {
         p_stDynamic->m_tdstDynamicsBaseBlock.m_xSlide = p_IdCard->m_xSlide;
@@ -276,7 +277,8 @@ void DNM_fn_vInitDynamic(DNM_stDynamics* p_stDynamic, void* hIdCard)
         p_stDynamic->m_tdstDynamicsAdvancedBlock.m_xInertiaZ = p_IdCard->m_xInertiaZ;
         MTH3D_M_vCopyVector(&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stMaxSpeed, &p_IdCard->m_stMaxSpeed);
         /* the collision translation is the current matrix translation */
-        MTH3D_M_vCopyVector(&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3);
+        MTH3D_M_vCopyVector(&p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stCollisionTranslation,
+            &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3);
     }
     else
     {
@@ -305,8 +307,14 @@ void DNM_fn_vDynamicsCopyClone(DNM_stDynamics* _p_stDst, DNM_stDynamics* _p_stSr
         /* the destination owns the report buffer */
         p_stReport = _p_stDst->m_tdstDynamicsBaseBlock.m_pstReport;
     }
-    if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0) { memcpy(_p_stDst, _p_stSrc, sizeof(DNM_stDynamics)); }
-    else if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0) { memcpy(_p_stDst, _p_stSrc, sizeof(DNM_stDynamics) - sizeof(DNM_stDynamicsComplexBlock)); }
+    if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+    {
+        memcpy(_p_stDst, _p_stSrc, sizeof(DNM_stDynamics));
+    }
+    else if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
+    {
+        memcpy(_p_stDst, _p_stSrc, sizeof(DNM_stDynamics) - sizeof(DNM_stDynamicsComplexBlock));
+    }
     else { memcpy(_p_stDst, _p_stSrc, sizeof(DNM_stDynamicsBaseBlock)); }
     if (p_stReport)
     {

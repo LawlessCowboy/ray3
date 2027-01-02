@@ -68,7 +68,8 @@ void CAM_fn_vRestoreTransparencyOnSuperObject(int h_Cineinfo);
 void IPO_fn_vFrameInitForRLITables(void);
 void IPO_fn_vFrameEndForRLITables(void);
 void SHW_fn_vInitShadowCounter(void);
-void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* p_stPos, short hDevice, short hViewport, GLD_tdstViewportAttributes_* p_stAttr, HIE_tdstSuperObject_* hSector, int _lDrawMask);
+void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* p_stPos, short hDevice, short hViewport,
+    GLD_tdstViewportAttributes_* p_stAttr, HIE_tdstSuperObject_* hSector, int _lDrawMask);
 }
 typedef unsigned char BYTE;
 typedef unsigned short WORD;
@@ -112,7 +113,8 @@ extern "C" char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
     cReturn = 1;
     GLD_bBeginWriteToDevice(g_stEngineStructure.hGLDDevice);
     GLI_xClearViewingList();
-    if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], &bWriteEnabled))
+    if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex],
+        &g_stEngineStructure.a_stViewportAttr[_ucIndex], &bWriteEnabled))
     {
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 42, -1, 255, 255, NULL);
@@ -137,7 +139,8 @@ extern "C" char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
                 {
                     GLI_xGetLightBackgroundColor(*p_hLight, &stColor);
                     stColor = stColor;
-                    GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), RGB((char)(stColor.xR*255), (char)(stColor.xG*255), (char)(stColor.xB*255)));
+                    GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0),
+                        RGB((char)(stColor.xR*255), (char)(stColor.xG*255), (char)(stColor.xB*255)));
                     break;
                 }
             }
@@ -145,7 +148,9 @@ extern "C" char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
             GAM_vClearCop0Register24();
             IPO_fn_vFrameInitForRLITables();
             SHW_fn_vInitShadowCounter();
-            SCT_fn_vSendSectorWhereIAmToViewportWithMirror(&stAbsolutePositionOfCamera, g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], hCamCurrentSector, g_stEngineStructure.ulDisplayMode);
+            SCT_fn_vSendSectorWhereIAmToViewportWithMirror(&stAbsolutePositionOfCamera, g_stEngineStructure.hGLDDevice,
+                g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], hCamCurrentSector,
+                g_stEngineStructure.ulDisplayMode);
             IPO_fn_vFrameEndForRLITables();
             GAM_vClearCop0Register24();
             CAM_fn_vRestoreTransparencyOnSuperObject(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo);

@@ -140,12 +140,26 @@ void GLI_xCreateMaterial(GLI_tdstMaterial_** hMaterial)
     (*hMaterial)->lActualRefreshNumber = gs_lActualRefreshNumberForScolledTextures;
     (*hMaterial)->xIsLocked = 0;
 
-    { GLI_tdstMaterial_* p_stMat = *hMaterial; anon_0* p_stLast; anon_0* p_stMulti; memset(p_stMat->a_stMultiMaterial, 0, sizeof(p_stMat->a_stMultiMaterial)); p_stMat->ulNbTextureStages = 0; for (p_stMulti = p_stMat->a_stMultiMaterial, p_stLast = p_stMulti + 4; p_stMulti < p_stLast; p_stMulti++) { p_stMulti->st_UVStaticPos.stMat[0][0] = 1.0f; p_stMulti->st_UVStaticPos.stMat[1][1] = 1.0f; p_stMulti->st_UVDynamicPos.stMat[0][0] = 1.0f; p_stMulti->st_UVDynamicPos.stMat[1][1] = 1.0f; } }
+    {
+        GLI_tdstMaterial_* p_stMat = *hMaterial;
+        anon_0* p_stLast;
+        anon_0* p_stMulti;
+        memset(p_stMat->a_stMultiMaterial, 0, sizeof(p_stMat->a_stMultiMaterial));
+        p_stMat->ulNbTextureStages = 0;
+        for (p_stMulti = p_stMat->a_stMultiMaterial, p_stLast = p_stMulti + 4; p_stMulti < p_stLast; p_stMulti++)
+        {
+            p_stMulti->st_UVStaticPos.stMat[0][0] = 1.0f;
+            p_stMulti->st_UVStaticPos.stMat[1][1] = 1.0f;
+            p_stMulti->st_UVDynamicPos.stMat[0][0] = 1.0f;
+            p_stMulti->st_UVDynamicPos.stMat[1][1] = 1.0f;
+        }
+    }
 }
 
 void GLI_xSetMaterialAmbientCoef(GLI_tdstMaterial_* hMaterial, GEO_tdstColor_* p_stColor)
 {
-    if (hMaterial->stAmbient.xR != p_stColor->xR || hMaterial->stAmbient.xG != p_stColor->xG || hMaterial->stAmbient.xB != p_stColor->xB || hMaterial->stAmbient.xA != p_stColor->xA)
+    if (hMaterial->stAmbient.xR != p_stColor->xR || hMaterial->stAmbient.xG != p_stColor->xG
+        || hMaterial->stAmbient.xB != p_stColor->xB || hMaterial->stAmbient.xA != p_stColor->xA)
     {
         hMaterial->stAmbient = *p_stColor;
         GLI_xSetUpdateGeometricForMaterialCoefChange();
@@ -252,7 +266,8 @@ void GLI_xGetMaterialTextureScrollingCoef(GLI_tdstMaterial_* hMaterial, int lUnu
 void GLI_xSetMaterialTextureScrollingOnOff(GLI_tdstMaterial_* hMaterial, int bSwitch)
 {
     /* Retail tests the same U-translation value twice. */
-    if (!bSwitch || hMaterial->a_stMultiMaterial[0].st_UVDynamicPos.stTrans[0] != 0.0f || hMaterial->a_stMultiMaterial[0].st_UVDynamicPos.stTrans[0] != 0.0f)
+    if (!bSwitch || hMaterial->a_stMultiMaterial[0].st_UVDynamicPos.stTrans[0] != 0.0f
+        || hMaterial->a_stMultiMaterial[0].st_UVDynamicPos.stTrans[0] != 0.0f)
         hMaterial->lIncrementIsEnable = bSwitch;
 }
 
@@ -373,7 +388,19 @@ void GLI_xRefreshAnimatedTexture(GLI_tdstMaterial_* hMaterial)
                     hMaterial->p_stTexture = hMaterial->p_stActualAnimatedTExtureNode->p_stTexture;
                 }
                 lSaveType = hMaterial->xMaterialType;
-                p_stTexture = hMaterial->p_stActualAnimatedTExtureNode->p_stTexture; hMaterial->p_stTexture = p_stTexture; if (p_stTexture != NULL) { if (p_stTexture->lTextureCaps & 0x8) hMaterial->xMaterialType &= ~0x400; if (p_stTexture->lTextureCaps & 0x40) hMaterial->xMaterialType &= 0xF7FFFFFF; else hMaterial->xMaterialType |= 0x08000000; } else hMaterial->xMaterialType |= 0x08000000;
+                p_stTexture = hMaterial->p_stActualAnimatedTExtureNode->p_stTexture;
+                hMaterial->p_stTexture = p_stTexture;
+                if (p_stTexture != NULL)
+                {
+                    if (p_stTexture->lTextureCaps & 0x8)
+                        hMaterial->xMaterialType &= ~0x400;
+                    if (p_stTexture->lTextureCaps & 0x40)
+                        hMaterial->xMaterialType &= 0xF7FFFFFF;
+                    else
+                        hMaterial->xMaterialType |= 0x08000000;
+                }
+                else
+                    hMaterial->xMaterialType |= 0x08000000;
                 hMaterial->xMaterialType = lSaveType;
             }
         }

@@ -1536,7 +1536,9 @@ void GLI_vProcessRegisteredTextures(void)
     GLI_st_RegisteredTexture_* pReg;
 
     LS_Destroy();
-    g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200;
+    g_gsContext.PRMODE.TME = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     for (i = 0; i < GLI_g_NbTexturesToRegister; i++)
     {
         pReg = &GLI_g_RegisteredTextures[i];
@@ -1620,7 +1622,17 @@ void GLI_DRV_vDownLoadTextures(void)
 }
 
 void GLI_vUnloadTexturePartial(unsigned char ucChannel) { int i; int channel; int offset = 0;
-    channel = ucChannel; i = 0; do { if ((unsigned char)(channel & 0xFE) == *(int*)((char*)GLI_g_BaseChannelForThisBloc + offset)) { GLI_vFreeTextureBloc(i); } i++; offset += 4; } while (i < 4);
+    channel = ucChannel;
+    i = 0;
+    do
+    {
+        if ((unsigned char)(channel & 0xFE) == *(int*)((char*)GLI_g_BaseChannelForThisBloc + offset))
+        {
+            GLI_vFreeTextureBloc(i);
+        }
+        i++;
+        offset += 4;
+    } while (i < 4);
 }
 
 void GLI_DRV_vUnLoadTextures(void)
@@ -2146,7 +2158,8 @@ void LoadTextureBlocInternal(int DestTextureBlocID, int ChannelId)
         {
             if (((GLI_tdstTexture_**)gs_aDEFTableOfTextureAlreadyRead)[lTextureCounter] != NULL)
             {
-                if (ChannelLow == ((unsigned int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] || ChannelHigh == ((unsigned int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter])
+                if (ChannelLow == ((unsigned int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter]
+                    || ChannelHigh == ((unsigned int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter])
                     NbTexturesInBloc++;
             }
         }
@@ -2174,14 +2187,16 @@ void LoadTextureBlocInternal(int DestTextureBlocID, int ChannelId)
     {
         if (((unsigned int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] != 0xC0DE0005)
         {
-            if (ChannelLow == ((unsigned int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] || ChannelHigh == ((unsigned int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter])
+            if (ChannelLow == ((unsigned int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter]
+                || ChannelHigh == ((unsigned int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter])
             {
                 if (((GLI_tdstTexture_**)gs_aDEFTableOfTextureAlreadyRead)[lTextureCounter] != NULL)
                 {
                     p_stTexture = ((GLI_tdstTexture_**)gs_aDEFTableOfTextureAlreadyRead)[lTextureCounter];
                     if (ChannelLow >= 4)
                     {
-                        GLI_g_TransitionTextureInformation[(ChannelLow - 4) >> 1][GLI_g_NbTransitionTextures[(ChannelLow - 4) >> 1]++] = (int)p_stTexture;
+                        GLI_g_TransitionTextureInformation[(ChannelLow
+                            - 4) >> 1][GLI_g_NbTransitionTextures[(ChannelLow - 4) >> 1]++] = (int)p_stTexture;
                     }
                     PS2_fn_vEnterGLCriticalSection();
                     p_stTexture->p_stSpecParam = (GLI_tdstTexturePS2GL_*)PS2glAllocator64(4);
@@ -2277,7 +2292,8 @@ void GLI_vFreeTextureBloc(unsigned int TextureBlocId)
     {
         for (lTextureCounter = 0; lTextureCounter < 400; lTextureCounter++)
         {
-            if (((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] != 0xC0DE0005 && (((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] == ChannelLow || ((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] == ChannelHigh))
+            if (((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] != 0xC0DE0005
+                && (((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] == ChannelLow || ((int*)gs_aDEFTableOfTextureMemoryChannels)[lTextureCounter] == ChannelHigh))
             {
                 p_stTexture = ((GLI_tdstTexture_**)gs_aDEFTableOfTextureAlreadyRead)[lTextureCounter];
                 if (p_stTexture)
@@ -2410,7 +2426,9 @@ void GLI_vUncompressScreenShotIntoMaterial(GLI_tdstMaterial_** ppMaterial)
         GLI_xCreateMaterialPS2GL(ppMaterial);
     if (*ppMaterial == NULL)
         return;
-    g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200;
+    g_gsContext.PRMODE.TME = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     pMaterial = *ppMaterial;
     if (pMaterial->p_stTexture == NULL)
     {
@@ -2456,7 +2474,9 @@ int GLI_iGetOneMenuTextureNames(void)
     int TexName;
 
     TexName = GLI_g_TextureNames[0][GLI_g_NbTexturesForThisBloc[0]++];
-    g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200;
+    g_gsContext.PRMODE.TME = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glBindTexture(0xDE1, TexName);
     g_PS2glContext.eTexUserMaintainMode = 2;
     g_PS2glContext.eTexConvMode = 3;

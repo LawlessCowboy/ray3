@@ -288,14 +288,46 @@ void GEO_xComputeIndexUsedByElements(GEO_tdstGeometricObject_* p_stObj)
             xIndexCounter = 0;
             for (xObjIndex = 0; xObjIndex < ((unsigned int)p_stObj->xNbPoints + 7) >> 3; xObjIndex++)
             {
-                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 1) { p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8; xIndexCounter++; }
-                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 2) { p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 1; xIndexCounter++; }
-                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 4) { p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 2; xIndexCounter++; }
-                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 8) { p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 3; xIndexCounter++; }
-                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 0x10) { p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 4; xIndexCounter++; }
-                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 0x20) { p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 5; xIndexCounter++; }
-                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 0x40) { p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 6; xIndexCounter++; }
-                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 0x80) { p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 7; xIndexCounter++; }
+                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 1)
+                {
+                    p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8;
+                    xIndexCounter++;
+                }
+                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 2)
+                {
+                    p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 1;
+                    xIndexCounter++;
+                }
+                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 4)
+                {
+                    p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 2;
+                    xIndexCounter++;
+                }
+                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 8)
+                {
+                    p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 3;
+                    xIndexCounter++;
+                }
+                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 0x10)
+                {
+                    p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 4;
+                    xIndexCounter++;
+                }
+                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 0x20)
+                {
+                    p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 5;
+                    xIndexCounter++;
+                }
+                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 0x40)
+                {
+                    p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 6;
+                    xIndexCounter++;
+                }
+                if (((unsigned char*)aDEF_ulCountBuffer)[xObjIndex] & 0x80)
+                {
+                    p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter] = xObjIndex * 8 + 7;
+                    xIndexCounter++;
+                }
             }
         }
     }
@@ -323,7 +355,18 @@ void GEO_vInitGeometricObject(GEO_tdstGeometricObject_* p_stObjectToCreate, shor
 
 void GEO_vCreateGeometricObject(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements)
 {
-    GEO_tdstGeometricObject_* p_stObj; p_stObj = (GEO_tdstGeometricObject_*)HMU_fn_p_vMalloc(sizeof(GEO_tdstGeometricObject_), 0); p_stObj->xNbElements = xNbElements; p_stObj->xNbPoints = xNbPoints; p_stObj->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 0); p_stObj->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 0); p_stObj->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 0); p_stObj->d_stListOfPointsNormals = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 0); p_stObj->d_stListOfEdges = NULL; p_stObj->bIsStatic = 0; p_stObj->glDisplayList = 0; *p_hObject = p_stObj;
+    GEO_tdstGeometricObject_* p_stObj;
+    p_stObj = (GEO_tdstGeometricObject_*)HMU_fn_p_vMalloc(sizeof(GEO_tdstGeometricObject_), 0);
+    p_stObj->xNbElements = xNbElements;
+    p_stObj->xNbPoints = xNbPoints;
+    p_stObj->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 0);
+    p_stObj->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 0);
+    p_stObj->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 0);
+    p_stObj->d_stListOfPointsNormals = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 0);
+    p_stObj->d_stListOfEdges = NULL;
+    p_stObj->bIsStatic = 0;
+    p_stObj->glDisplayList = 0;
+    *p_hObject = p_stObj;
     GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
     (*p_hObject)->xNbEdges = 0;
 }
@@ -364,7 +407,9 @@ void GEO_vGetNormalOfGeometricObjectElement(GEO_tdstGeometricObject_* hObject, s
     GEO_tdstElementFaceMapDescriptors_* param0;
     GEO_tdstElementIndexedTriangles_* param1;
 
-    p_stNormal->xX = 0.0f; p_stNormal->xY = 0.0f; p_stNormal->xZ = 0.0f;
+    p_stNormal->xX = 0.0f;
+    p_stNormal->xY = 0.0f;
+    p_stNormal->xZ = 0.0f;
 
     switch (hObject->d_xListOfElementsTypes[xElementIndex]) {
         case 1:

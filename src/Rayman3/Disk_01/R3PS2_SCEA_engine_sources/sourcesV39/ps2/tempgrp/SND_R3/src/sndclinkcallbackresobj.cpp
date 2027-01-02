@@ -190,8 +190,17 @@ template <class T, class ALLOC> struct slist {
         const_iterator(void) {}
         const_iterator(_Node* po_Node) : _Ptr(po_Node) {}
         const T& operator*(void) const { return _Ptr->_Value; }
-        const_iterator& operator++(void) { _Ptr = _Ptr->_Next; return *this; }
-        const_iterator operator++(int) { const_iterator oTmp = *this; ++*this; return oTmp; }
+        const_iterator& operator++(void)
+        {
+            _Ptr = _Ptr->_Next;
+            return *this;
+        }
+        const_iterator operator++(int)
+        {
+            const_iterator oTmp = *this;
+            ++*this;
+            return oTmp;
+        }
         bool operator!=(const const_iterator& ro_It) const { return !(_Ptr == ro_It._Ptr); }
         bool operator!=(_Node* po_Node) const { return !(_Ptr == po_Node); }
         _Node* _Mynode(void) const { return _Ptr; }
@@ -201,8 +210,17 @@ template <class T, class ALLOC> struct slist {
         iterator(void) {}
         iterator(_Node* po_Node) : const_iterator(po_Node) {}
         T& operator*(void) const { return _Ptr->_Value; }
-        iterator& operator++(void) { _Ptr = _Ptr->_Next; return *this; }
-        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
+        iterator& operator++(void)
+        {
+            _Ptr = _Ptr->_Next;
+            return *this;
+        }
+        iterator operator++(int)
+        {
+            iterator oTmp = *this;
+            ++*this;
+            return oTmp;
+        }
     };
     iterator begin(void) { return iterator(_Head->_Next); }
     iterator end(void) { return iterator(_Head); }

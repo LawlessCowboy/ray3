@@ -599,17 +599,30 @@ void GLI_vGsStoreFrameBufferIntoCompressed256x256(unsigned char* _pDestinationBu
     pUV = _pDestinationBuffer + 0x10000;
     pTempLine = (unsigned char*)malloc(640 * 4);
 
-    V1[0] = 0.0f; V1[1] = 128.0f; V1[2] = 128.0f; V1[3] = 0.0f;
-    V5[0] = 255.0f; V5[1] = 255.0f; V5[2] = 255.0f; V5[3] = 255.0f;
+    V1[0] = 0.0f;
+    V1[1] = 128.0f;
+    V1[2] = 128.0f;
+    V1[3] = 0.0f;
+    V5[0] = 255.0f;
+    V5[1] = 255.0f;
+    V5[2] = 255.0f;
+    V5[3] = 255.0f;
     V2[0] = 0.299f;
     V2[1] = -0.169f;
     V2[2] = 0.5f;
-    V3[0] = 0.587f; V4[0] = 0.114f;
-    V3[1] = -0.332f; V4[1] = 0.5f;
-    V3[2] = -0.419f; V4[2] = -0.0813f;
+    V3[0] = 0.587f;
+    V4[0] = 0.114f;
+    V3[1] = -0.332f;
+    V4[1] = 0.5f;
+    V3[2] = -0.419f;
+    V4[2] = -0.0813f;
 
     {
-        float* p1 = V1; float* p2 = V2; float* p3 = V3; float* p4 = V4; float* p5 = V5;
+        float* p1 = V1;
+        float* p2 = V2;
+        float* p3 = V3;
+        float* p4 = V4;
+        float* p5 = V5;
         asm {
             lqc2 vf1, 0(p1)
             lqc2 vf2, 0(p2)
@@ -640,7 +653,8 @@ void GLI_vGsStoreFrameBufferIntoCompressed256x256(unsigned char* _pDestinationBu
             VYUV[2] = (unsigned int)pRam[0];
 
             {
-                float* p1 = VYUV; float* p2 = VRGB;
+                float* p1 = VYUV;
+                float* p2 = VRGB;
                 asm {
                     lqc2 vf6, 0(p1)
                     vmulax.xyzw ACC, vf2, vf6x
@@ -680,17 +694,32 @@ void GLI_vUncompress_256x256_Screenshot(unsigned char* pUncompressed, unsigned c
     pSrcY = pCompressed;
     pDest = pUncompressed;
 
-    V1[0] = 0.0f; V1[1] = 128.0f; V1[2] = 128.0f; V1[3] = 0.0f;
-    V5[0] = 255.0f; V5[1] = 255.0f; V5[2] = 255.0f; V5[3] = 255.0f;
-    V2[0] = 1.0f; V2[1] = 1.0f; V2[2] = 1.0f;
-    V3[0] = -0.0009267f; V4[0] = 1.4016868f;
-    V3[1] = -0.3436954f; V4[1] = -0.714169f;
-    V3[2] = 1.7721604f; V4[2] = 0.0009902f;
+    V1[0] = 0.0f;
+    V1[1] = 128.0f;
+    V1[2] = 128.0f;
+    V1[3] = 0.0f;
+    V5[0] = 255.0f;
+    V5[1] = 255.0f;
+    V5[2] = 255.0f;
+    V5[3] = 255.0f;
+    V2[0] = 1.0f;
+    V2[1] = 1.0f;
+    V2[2] = 1.0f;
+    V3[0] = -0.0009267f;
+    V4[0] = 1.4016868f;
+    V3[1] = -0.3436954f;
+    V4[1] = -0.714169f;
+    V3[2] = 1.7721604f;
+    V4[2] = 0.0009902f;
 
     /* VU0 macro-mode YUV->RGB: MWCC cannot emit lqc2/sqc2/v* from C.
        The (unsigned) float conversions below need MWCC 3.0.3 (3.0.1 calls fptoui). */
     {
-        float* p1 = V1; float* p2 = V2; float* p3 = V3; float* p4 = V4; float* p5 = V5;
+        float* p1 = V1;
+        float* p2 = V2;
+        float* p3 = V3;
+        float* p4 = V4;
+        float* p5 = V5;
         asm {
             lqc2 vf1, 0(p1)
             lqc2 vf2, 0(p2)
@@ -711,7 +740,8 @@ void GLI_vUncompress_256x256_Screenshot(unsigned char* pUncompressed, unsigned c
             VYUV[2] = (U & 0x0F) << 4;
             VYUV[1] = U & 0xF0;
             {
-                float* p1 = VYUV; float* p2 = VRGB;
+                float* p1 = VYUV;
+                float* p2 = VRGB;
                 asm {
                     lqc2 vf6, 0(p1)
                     vsub.xyzw vf6, vf6, vf1

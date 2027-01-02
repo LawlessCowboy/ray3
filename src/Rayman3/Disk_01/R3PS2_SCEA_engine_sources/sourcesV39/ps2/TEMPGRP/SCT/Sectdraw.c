@@ -180,14 +180,17 @@ void SECT_fn_vSendFogToViewport(GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstS
         return;
     }
     hSectorObject = _hSprObjSector->hLinkedObject.p_stSector;
-    for (hStaticLightsElement = hSectorObject->stListOfStaticLights.hFirstElementOpt, xI = 0; xI < hSectorObject->stListOfStaticLights.lNumberOfElementsOpt; xI++, hStaticLightsElement++)
+    for (hStaticLightsElement = hSectorObject->stListOfStaticLights.hFirstElementOpt,
+        xI = 0; xI < hSectorObject->stListOfStaticLights.lNumberOfElementsOpt; xI++, hStaticLightsElement++)
     {
         hStaticLight = hStaticLightsElement->hStaticLights;
         if (GLI_lGetLightType(hStaticLight) == 6)
         {
             GLI_vFogOn();
             GLI_xGetLightColor(hStaticLight, &stColor);
-            GLI_vSetFog2(GLI_fn_xFogGetBlendNear(hStaticLight), GLI_fn_xFogGetNear(hStaticLight), GLI_fn_xFogGetBlendFar(hStaticLight), GLI_fn_xFogGetFar(hStaticLight), GLI_fn_xFogGetInfinite(hStaticLight), &stColor);
+            GLI_vSetFog2(GLI_fn_xFogGetBlendNear(hStaticLight), GLI_fn_xFogGetNear(hStaticLight),
+                GLI_fn_xFogGetBlendFar(hStaticLight), GLI_fn_xFogGetFar(hStaticLight), GLI_fn_xFogGetInfinite(hStaticLight),
+                &stColor);
             return;
         }
     }
@@ -287,7 +290,9 @@ inline short SECT_fn_xSendStaticLightsToViewportForChar(GLD_tdstViewportAttribut
     SECT_tdstListOfStaticLights_* hStaticLightsElement;
     GLI_tdstLight_* hStaticLight;
     hSectorObject = (SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
-    for (hStaticLightsElement = hSectorObject->stListOfStaticLights.hFirstElementOpt, xI = 0; xI < hSectorObject->stListOfStaticLights.lNumberOfElementsOpt; xI++, hStaticLightsElement = hStaticLightsElement + 1)
+    for (hStaticLightsElement = hSectorObject->stListOfStaticLights.hFirstElementOpt,
+        xI = 0; xI < hSectorObject->stListOfStaticLights.lNumberOfElementsOpt; xI++,
+        hStaticLightsElement = hStaticLightsElement + 1)
     {
         hStaticLight = hStaticLightsElement->hStaticLights;
         if (GLI_ucGetObjectLighted(hStaticLight) & 2)
@@ -324,7 +329,8 @@ void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector_* _p_stAbsolutePositio
         {
             GEO_vSetZFar(fn_xGetSectorZFar(_hSprObjSector));
             GEO_vSetZFarTransparencyZone(0.0f);
-            for (xI = 0, hCharacter = hSectorObject->stListOfCharacters.hFirstElementDyn; hCharacter != NULL; xI++, hCharacter = hCharacter->hNextBrotherDyn)
+            for (xI = 0, hCharacter = hSectorObject->stListOfCharacters.hFirstElementDyn; hCharacter != NULL; xI++,
+                hCharacter = hCharacter->hNextBrotherDyn)
             {
                 hCharacterSO = hCharacter->hPointerOfCharacter;
                 lDrawmaskOfCharacter = HIE_fn_lGetSuperObjectDrawMask(hCharacterSO);
@@ -383,7 +389,8 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
         {
             SCT_vClearCop0Register24Sched();
             GLI_vSetOptimizedSDC(1);
-            if (hSectorObject->FogIntensity == 0 || (!SCT_g_DrawingMirrored && hSectorObject->FogIntensity == 1) || (SCT_g_DrawingMirrored == 1 && ((volatile SECT_tdstSector_*)hSectorObject)->FogIntensity == 2))
+            if (hSectorObject->FogIntensity == 0 || (!SCT_g_DrawingMirrored && hSectorObject->FogIntensity == 1)
+                || (SCT_g_DrawingMirrored == 1 && ((volatile SECT_tdstSector_*)hSectorObject)->FogIntensity == 2))
             {
                 GLI_vUpdateFogFromSector(hSectorObject);
                 if (hSectorObject->glOpaqueDisplayList)
@@ -401,7 +408,9 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
                         hNeighbourSectorObject = hGraphicInteractionChild->hPointerOfSectorSO->hLinkedObject.p_stSector;
                         if (hNeighbourSectorObject)
                         {
-                            if (hNeighbourSectorObject->FogIntensity == 0 || (!SCT_g_DrawingMirrored && hNeighbourSectorObject->FogIntensity == 1) || (SCT_g_DrawingMirrored == 1 && ((volatile SECT_tdstSector_*)hNeighbourSectorObject)->FogIntensity == 2))
+                            if (hNeighbourSectorObject->FogIntensity == 0
+                                || (!SCT_g_DrawingMirrored && hNeighbourSectorObject->FogIntensity == 1)
+                                || (SCT_g_DrawingMirrored == 1 && ((volatile SECT_tdstSector_*)hNeighbourSectorObject)->FogIntensity == 2))
                             {
                                 GLI_vUpdateFogFromSector(hNeighbourSectorObject);
                                 if (hNeighbourSectorObject->glOpaqueDisplayList)
@@ -443,7 +452,9 @@ void SCT_fn_vSendSectorWhereIAmToViewport(MTH3D_tdstVector_* _p_stAbsolutePositi
         for (xI = 0; xI < hSectorObject->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt; xI++)
         {
             if ((g_bInGameMenu || g_stEngineStructure.cCameraMode == 1 || hGraphicInteractionChild->cDisplayMode != 2) && cDrawPerso)
-                SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera, _p_stVpt, hGraphicInteractionChild->hPointerOfSectorSO, _lDrawMask, *(int*)((int)(a_lCullingResultArray + 1) + (int)((short)xI * sizeof(int))));
+                SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera, _p_stVpt,
+                    hGraphicInteractionChild->hPointerOfSectorSO, _lDrawMask,
+                    *(int*)((int)(a_lCullingResultArray + 1) + (int)((short)xI * sizeof(int))));
             hGraphicInteractionChild++;
         }
     }

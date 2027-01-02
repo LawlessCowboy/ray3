@@ -1029,9 +1029,11 @@ void C_PS2MC_Manager::ManageGetSavedGamesEntries(void)
                 LocalTime.year = btoi(LocalTime.year);
                 m_pDirInfo[i]._Modify.Year = LocalTime.year + Century;
                 m_pCurrentFileEntryArray[i].Reserved_Key2 = m_pDirInfo[i]._Modify.Year;
-                m_pCurrentFileEntryArray[i].Reserved_Key = LocalTime.day * 86400 + LocalTime.month * 2678400 + LocalTime.hour * 3600 + LocalTime.minute * 60 + LocalTime.second;
+                m_pCurrentFileEntryArray[i].Reserved_Key = LocalTime.day * 86400 + LocalTime.month * 2678400
+                    + LocalTime.hour * 3600 + LocalTime.minute * 60 + LocalTime.second;
                 strcpy(m_pCurrentFileEntryArray[i].Name, (char*)&m_pDirInfo[i].EntryName[NameIndex]);
-                sprintf(m_pCurrentFileEntryArray[i].DateTime, "%02d/%02d/%04d %02d:%02d:%02d", LocalTime.day, LocalTime.month, m_pDirInfo[i]._Modify.Year, LocalTime.hour, LocalTime.minute, LocalTime.second);
+                sprintf(m_pCurrentFileEntryArray[i].DateTime, "%02d/%02d/%04d %02d:%02d:%02d", LocalTime.day, LocalTime.month,
+                    m_pDirInfo[i]._Modify.Year, LocalTime.hour, LocalTime.minute, LocalTime.second);
                 m_pCurrentFileEntryArray[i].ulNbCage = 0;
                 m_pCurrentFileEntryArray[i].ulScore = 0;
             }
@@ -1215,9 +1217,11 @@ void C_PS2MC_Manager::ManageGetScreenshotsEntries(void)
                 LocalTime.year = btoi(LocalTime.year);
                 m_pDirInfo[i]._Modify.Year = LocalTime.year + Century;
                 m_pCurrentFileEntryArray[i].Reserved_Key2 = m_pDirInfo[i]._Modify.Year;
-                m_pCurrentFileEntryArray[i].Reserved_Key = LocalTime.day * 86400 + LocalTime.month * 2678400 + LocalTime.hour * 3600 + LocalTime.minute * 60 + LocalTime.second;
+                m_pCurrentFileEntryArray[i].Reserved_Key = LocalTime.day * 86400 + LocalTime.month * 2678400
+                    + LocalTime.hour * 3600 + LocalTime.minute * 60 + LocalTime.second;
                 strcpy(m_pCurrentFileEntryArray[i].Name, (char*)&m_pDirInfo[i].EntryName[NameIndex]);
-                sprintf(m_pCurrentFileEntryArray[i].DateTime, "%02d/%02d/%04d %02d:%02d:%02d", LocalTime.day, LocalTime.month, m_pDirInfo[i]._Modify.Year, LocalTime.hour, LocalTime.minute, LocalTime.second);
+                sprintf(m_pCurrentFileEntryArray[i].DateTime, "%02d/%02d/%04d %02d:%02d:%02d", LocalTime.day, LocalTime.month,
+                    m_pDirInfo[i]._Modify.Year, LocalTime.hour, LocalTime.minute, LocalTime.second);
             }
             do
             {
@@ -1961,7 +1965,8 @@ void C_PS2MC_Manager::ManageAutoSaveGame(void)
         case 10:
         {
             FlushCache(0);
-            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, m_aFullFileName, (void*)m_pDataToSave, 0x3DE) == 0L || m_MemoryCardInternalStatus.type == 0)
+            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, m_aFullFileName, (void*)m_pDataToSave, 0x3DE) == 0L
+                || m_MemoryCardInternalStatus.type == 0)
             {
                 m_AutoSaveErrorMessage = MC_eAutoSaveFailed;
                 PS2MC_RemoveCurrentMessage();
@@ -2329,7 +2334,8 @@ void C_PS2MC_Manager::ManageSaveGame(void)
         case 14:
         {
             FlushCache(0);
-            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, m_aFullFileName, (void*)m_pDataToSave, 0x3DE) == 0L || m_MemoryCardInternalStatus.type == 0)
+            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, m_aFullFileName, (void*)m_pDataToSave, 0x3DE) == 0L
+                || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
                 M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
@@ -2357,7 +2363,8 @@ void C_PS2MC_Manager::ManageSaveGame(void)
         case 16:
         {
             FlushCache(0);
-            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[0].szFileNameSave, (void*)PS2MC_g_IconDesc[0].pData, PS2MC_g_IconDesc[0].u32Size) == 0L || m_MemoryCardInternalStatus.type == 0)
+            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[0].szFileNameSave,
+                (void*)PS2MC_g_IconDesc[0].pData, PS2MC_g_IconDesc[0].u32Size) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
                 M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
@@ -2385,7 +2392,8 @@ void C_PS2MC_Manager::ManageSaveGame(void)
         case 18:
         {
             FlushCache(0);
-            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[1].szFileNameSave, (void*)PS2MC_g_IconDesc[1].pData, PS2MC_g_IconDesc[1].u32Size) == 0L || m_MemoryCardInternalStatus.type == 0)
+            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[1].szFileNameSave,
+                (void*)PS2MC_g_IconDesc[1].pData, PS2MC_g_IconDesc[1].u32Size) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
                 M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
@@ -2413,7 +2421,8 @@ void C_PS2MC_Manager::ManageSaveGame(void)
         case 20:
         {
             FlushCache(0);
-            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[2].szFileNameSave, (void*)PS2MC_g_IconDesc[2].pData, PS2MC_g_IconDesc[2].u32Size) == 0L || m_MemoryCardInternalStatus.type == 0)
+            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[2].szFileNameSave,
+                (void*)PS2MC_g_IconDesc[2].pData, PS2MC_g_IconDesc[2].u32Size) == 0L || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredGameDataSize);
                 M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
@@ -2990,7 +2999,8 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
         case 14:
         {
             FlushCache(0);
-            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, m_aFullFileName, (void*)m_pDataToSave, 0x14004) == 0L || m_MemoryCardInternalStatus.type == 0)
+            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, m_aFullFileName, (void*)m_pDataToSave, 0x14004) == 0L
+                || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
                 M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
@@ -3019,7 +3029,8 @@ void C_PS2MC_Manager::ManageSaveScreenShot(void)
         {
             CreateIconFile();
             FlushCache(0);
-            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[0].szFileNameSave, m_pUserIconFile, 0x8158) == 0L || m_MemoryCardInternalStatus.type == 0)
+            if (sceeMemCardSaveFile(m_uiPort, m_uiSlot, m_aDirExtension, (char*)PS2MC_g_IconDesc[0].szFileNameSave, m_pUserIconFile, 0x8158) == 0L
+                || m_MemoryCardInternalStatus.type == 0)
             {
                 PS2MC_SetDisplayMessage(MC_eErrorWhileSaving, m_RequiredPhotoSize);
                 M_vSetState(STATE_WARNING, STATE_SAVE_ARE_YOU_SURE);
@@ -3173,7 +3184,8 @@ void PS2MC_fn_vDoBootCheck(void)
 void PS2MC_fn_vSaveGame(char* _pData, char* _pFileName, unsigned int SaveGameSizeInBytes)
 {
     if (SaveGameSizeInBytes != 986)
-        printf("\n\n************************\nPS2MC -> CAN'T SAVE !!!\nWrong SaveGame Size\nPlease redifine PS2MC_ACTUAL_SAVED_GAME_SIZE in PS2MC\\PS2MemoryCard.cpp to %d\n\n\n", SaveGameSizeInBytes);
+        printf("\n\n************************\nPS2MC -> CAN'T SAVE !!!\nWrong SaveGame Size\nPlease redifine PS2MC_ACTUAL_SAVED_GAME_SIZE in PS2MC\\PS2MemoryCard.cpp to %d\n\n\n",
+            SaveGameSizeInBytes);
     C_PS2MC_Manager* pManager = (C_PS2MC_Manager*)PS2MC_g_Manager;
     if (!pManager->m_bPromptIsOn)
         pManager->AutoSaveGame(_pData, _pFileName);

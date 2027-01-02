@@ -358,7 +358,9 @@ void fn_vUpdateFrameMatrix(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tds
 
     for (uwCnt1 = 0; uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels; uwCnt1++)
     {
-        if ((p_stCurrentChannel->uwChannelNumber != 0xFFFF) && !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bControlledChannel && !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bLipsChannel)
+        if ((p_stCurrentChannel->uwChannelNumber != 0xFFFF)
+            && !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bControlledChannel
+            && !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bLipsChannel)
         {
             p_CurrentFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwNumOfSavedFrame];
             p_stOldKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stCurrentChannel->ulNumOfFirstFrameKF + uwFrameOffset]];
@@ -368,7 +370,8 @@ void fn_vUpdateFrameMatrix(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tds
                 if (p_stOldKeyFrame->uwMask & 0x200)
                 {
                     p_stCurrentKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stCurrentChannel->ulNumOfFirstFrameKF]];
-                    xDT = (_xFrame - p_stOldKeyFrame->uwFrameNumber) / (float)(p_stCurrentA3dGENERAL->uwNumberOfFrames + p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber);
+                    xDT = (_xFrame - p_stOldKeyFrame->uwFrameNumber) / (float)(p_stCurrentA3dGENERAL->uwNumberOfFrames
+                        + p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber);
                 }
                 else
                 {
@@ -393,7 +396,8 @@ void fn_vUpdateFrameMatrix(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame, tds
 
             xDT *= xNoInterpol;
             bHierarchized = (gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject != 0xFFFF) ? (unsigned char)(gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject & 0x800) : 0;
-            fn_v_InterpolBetweenKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel, &d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0], xDT, bHierarchized);
+            fn_v_InterpolBetweenKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel,
+                &d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0], xDT, bHierarchized);
 
             d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 1.0f;
             d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ucNbInterpolatedPositions = 1;
@@ -620,7 +624,9 @@ void fn_vUpdateFrameMatrixForInterAnim(void* _p_stSuperObject, tdstFrame3d_* _p_
 
     for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
     {
-        if ((p_stPreviousChannel->uwChannelNumber != 0xFFFF) && !d_stChannelArray[p_stPreviousChannel->uwChannelNumber].bControlledChannel && !d_stChannelArray[p_stPreviousChannel->uwChannelNumber].bLipsChannel)
+        if ((p_stPreviousChannel->uwChannelNumber != 0xFFFF)
+            && !d_stChannelArray[p_stPreviousChannel->uwChannelNumber].bControlledChannel
+            && !d_stChannelArray[p_stPreviousChannel->uwChannelNumber].bLipsChannel)
         {
             p_PreviousFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO];
             p_NextFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stNextChannel->uwNumOfFirstFrame + uwNextT_NTTO];
@@ -660,7 +666,8 @@ void fn_vUpdateFrameMatrixForInterAnim(void* _p_stSuperObject, tdstFrame3d_* _p_
             OldKeyFrame2.uwMask = 0x380;
             CurrentKeyFrame2.uwMask = 0x380;
 
-            fn_v_InterpolBetweenKeys(&OldKeyFrame2, &CurrentKeyFrame2, p_stPreviousChannel, &d_stChannelArray[p_stPreviousChannel->uwChannelNumber].ax_InterpolatedPositions[0], xDT, bHierarchized);
+            fn_v_InterpolBetweenKeys(&OldKeyFrame2, &CurrentKeyFrame2, p_stPreviousChannel,
+                &d_stChannelArray[p_stPreviousChannel->uwChannelNumber].ax_InterpolatedPositions[0], xDT, bHierarchized);
 
             d_stChannelArray[p_stPreviousChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 1.0f;
             d_stChannelArray[p_stPreviousChannel->uwChannelNumber].ucNbInterpolatedPositions = 1;
@@ -729,7 +736,8 @@ tdstAnim3d_* fn_p_stCreateIntermediateAnimation(tdstAnim3d_* p_stPreviousAnim, t
     {
         p_CurrentFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwT_CurrentNTTO];
         p_NextFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stNextChannel->uwNumOfFirstFrame + uwT_NextNTTO];
-        if (((unsigned char)gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject == 0) && ((unsigned char)gp_stNTTO[*p_NextFrameNumOfNTTO].uwTypeOfObject == 0)
+        if (((unsigned char)gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject == 0)
+            && ((unsigned char)gp_stNTTO[*p_NextFrameNumOfNTTO].uwTypeOfObject == 0)
             && (gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucNumberInTable != gp_stNTTO[*p_NextFrameNumOfNTTO].ucNumberInTable))
         {
             tdstNTTO_* p_stNTTO = gp_stNTTO;
@@ -866,12 +874,16 @@ int fn_bTestSamePosition(tdstAnim3d_* p_stPreviousAnim, tdstAnim3d_* p_stNextAni
 
     for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
     {
-        if (memcmp(&gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfPosition], &gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfPosition], sizeof(MTH3D_tdstVector_)))
+        if (memcmp(&gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfPosition],
+            &gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfPosition], sizeof(MTH3D_tdstVector_)))
             return 0;
-        if (memcmp(&gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfQuatOri], &gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfQuatOri], 8))
+        if (memcmp(&gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfQuatOri],
+            &gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfQuatOri], 8))
             return 0;
-        if (memcmp(&gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfScaleValues], &gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfScaleValues], sizeof(MTH3D_tdstVector_)) ||
-            memcmp(&gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfQuatSca], &gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfQuatSca], 8))
+        if (memcmp(&gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfScaleValues],
+            &gp_a3_xVectors[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfScaleValues], sizeof(MTH3D_tdstVector_)) ||
+            memcmp(&gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stPrevKeyFrames[uwCnt1])->uwNumOfQuatSca],
+                &gp_a4_xQuaternions[((tdstKeyFrame_*)a256_p_stNextKeyFrames[uwCnt1])->uwNumOfQuatSca], 8))
             return 0;
     }
 
@@ -902,7 +914,8 @@ void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, tdstFrame3d_* _p_stFrame,
             {
                 if (*p_CurrentFrameNumOfNTTO != 0xFFFF)
                 {
-                    p_stCurrentElement3d = (p_stCurrentElement3d[uwCnt2].wElement = gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucNumberInTable, &p_stCurrentElement3d[uwCnt2]);
+                    p_stCurrentElement3d = (p_stCurrentElement3d[uwCnt2].wElement = gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucNumberInTable,
+                        &p_stCurrentElement3d[uwCnt2]);
                     p_stCurrentElement3d->ucChannelNumber = p_stCurrentChannel->uwChannelNumber;
                     p_stCurrentElement3d->bf1ActiveStatus = 1;
                     p_stCurrentElement3d->eTypeOfElement = gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject;
@@ -944,17 +957,21 @@ void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, tdstFrame3d_* _p_st
 
     for (uwCnt1 = 0; uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels; uwCnt1++)
     {
-        if ((p_stCurrentChannel->uwChannelNumber != 0xFFFF) && !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bControlledChannel && !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bLipsChannel)
+        if ((p_stCurrentChannel->uwChannelNumber != 0xFFFF)
+            && !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bControlledChannel
+            && !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bLipsChannel)
         {
             p_CurrentFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwT_NTTO];
-            p_stOldKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stCurrentChannel->ulNumOfFirstFrameKF + (unsigned short)fn_ulFrameFromFloat(_xFrame)]];
+            p_stOldKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stCurrentChannel->ulNumOfFirstFrameKF
+                + (unsigned short)fn_ulFrameFromFloat(_xFrame)]];
 
             if (p_stOldKeyFrame->uwMask & 0x80)
             {
                 if (p_stOldKeyFrame->uwMask & 0x200)
                 {
                     p_stCurrentKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stCurrentChannel->ulNumOfFirstFrameKF]];
-                    xDT = (_xFrame - p_stOldKeyFrame->uwFrameNumber) / (float)(p_stCurrentA3dGENERAL->uwNumberOfFrames + p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber);
+                    xDT = (_xFrame - p_stOldKeyFrame->uwFrameNumber) / (float)(p_stCurrentA3dGENERAL->uwNumberOfFrames
+                        + p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber);
                 }
                 else
                 {
@@ -982,7 +999,8 @@ void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, tdstFrame3d_* _p_st
             if (!PLA_bCheckDistForInterpol((HIE_tdstSuperObject_*)_p_stSuperObject))
                 xDT = 0.0f;
 
-            fn_v_InterpolBetweenKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel, &d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1], xDT, bHierarchized);
+            fn_v_InterpolBetweenKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel,
+                &d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1], xDT, bHierarchized);
 
             if (bMergeWithMainAnim & 1)
             {
@@ -1060,60 +1078,90 @@ int fn_v_MergePositions(tdstChannel_* p_stChannel, tdstAChannel_* p_stCurrentCha
     unsigned char i;
 
     if (p_stCurrentChannel->ucNbInterpolatedPositions == 1)
-        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->ax_InterpolatedPositions[0].stRot);
+        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix,
+            p_stCurrentChannel->ax_InterpolatedPositions[0].stRot);
     else if (p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent == 0.0f)
-        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->ax_InterpolatedPositions[1].stRot);
+        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix,
+            p_stCurrentChannel->ax_InterpolatedPositions[1].stRot);
     else
     {
-        fn_v_QuatSlerp(a4_xQuat, p_stCurrentChannel->ax_InterpolatedPositions[0].stRot, p_stCurrentChannel->ax_InterpolatedPositions[1].stRot, p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent);
+        fn_v_QuatSlerp(a4_xQuat, p_stCurrentChannel->ax_InterpolatedPositions[0].stRot,
+            p_stCurrentChannel->ax_InterpolatedPositions[1].stRot, p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent);
         MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix, a4_xQuat);
     }
 
     if (p_stCurrentChannel->ucNbInterpolatedPositions == 1)
     {
-        if (!((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX - 1.0f) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xY - 1.0f) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ - 1.0f) < 0.005f)))
+        if (!((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX - 1.0f) < 0.005f)
+            && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xY - 1.0f) < 0.005f)
+            && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ - 1.0f) < 0.005f)))
         {
-            if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xY) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ) < 0.005f))
+            if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xY) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ) < 0.005f))
                 MAT_fn_vZoom(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX);
-            else if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[0]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[1]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[2]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[3] - 1.0f) < 0.005f))
+            else if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[0]) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[1]) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[2]) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[3] - 1.0f) < 0.005f))
                 MAT_fn_vSetScale(p_stCurrentChannel->hSupObject->hLocalMatrix, &p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca);
             else
             {
-                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform, &p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca, p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca);
+                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform,
+                    &p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca,
+                    p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca);
                 MAT_fn_vCompose(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->hSupObject->hLocalMatrix, &stTempTransform);
             }
         }
     }
     else if (p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent == 0.0f)
     {
-        if (!((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX - 1.0f) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY - 1.0f) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ - 1.0f) < 0.005f)))
+        if (!((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX - 1.0f) < 0.005f)
+            && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY - 1.0f) < 0.005f)
+            && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ - 1.0f) < 0.005f)))
         {
-            if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ) < 0.005f))
+            if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX - p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ) < 0.005f))
                 MAT_fn_vZoom(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX);
-            else if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[0]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[1]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[2]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[3] - 1.0f) < 0.005f))
+            else if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[0]) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[1]) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[2]) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[3] - 1.0f) < 0.005f))
                 MAT_fn_vSetScale(p_stCurrentChannel->hSupObject->hLocalMatrix, &p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca);
             else
             {
-                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform, &p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca, p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca);
+                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform,
+                    &p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca,
+                    p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca);
                 MAT_fn_vCompose(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->hSupObject->hLocalMatrix, &stTempTransform);
             }
         }
     }
     else
     {
-        stVector.xX = p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX * p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent + p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX * p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent;
-        stVector.xY = p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xY * p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent + p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY * p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent;
-        stVector.xZ = p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ * p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent + p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ * p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent;
+        stVector.xX = p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xX * p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent
+            + p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xX * p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent;
+        stVector.xY = p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xY * p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent
+            + p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xY * p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent;
+        stVector.xZ = p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca.xZ * p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent
+            + p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca.xZ * p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent;
         if (!((MTH_xAbs(stVector.xX - 1.0f) < 0.005f) && (MTH_xAbs(stVector.xY - 1.0f) < 0.005f) && (MTH_xAbs(stVector.xZ - 1.0f) < 0.005f)))
         {
             if ((MTH_xAbs(stVector.xX - stVector.xY) < 0.005f) && (MTH_xAbs(stVector.xX - stVector.xZ) < 0.005f))
                 MAT_fn_vZoom(p_stCurrentChannel->hSupObject->hLocalMatrix, stVector.xX);
-            else if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[0]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[1]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[2]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[3] - 1.0f) < 0.005f)
-                  && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[0]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[1]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[2]) < 0.005f) && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[3] - 1.0f) < 0.005f))
+            else if ((MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[0]) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[1]) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[2]) < 0.005f)
+                && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca[3] - 1.0f) < 0.005f)
+                  && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[0]) < 0.005f)
+                      && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[1]) < 0.005f)
+                      && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[2]) < 0.005f)
+                      && (MTH_xAbs(p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca[3] - 1.0f) < 0.005f))
                 MAT_fn_vSetScale(p_stCurrentChannel->hSupObject->hLocalMatrix, &stVector);
             else
             {
-                fn_v_QuatSlerp(a4_xQuat, p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca, p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca, p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent);
+                fn_v_QuatSlerp(a4_xQuat, p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca,
+                    p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca,
+                    p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent);
                 MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform, &stVector, a4_xQuat);
                 MAT_fn_vCompose(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->hSupObject->hLocalMatrix, &stTempTransform);
             }
@@ -1172,9 +1220,13 @@ void fn_vComputeFinalFrameMatrix(HIE_tdstSuperObject_* p_stSuperObject, tdstAnim
 
     for (uwCnt1 = 0; uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels; uwCnt1++)
     {
-        if ((p_stCurrentChannel->uwChannelNumber != 0xFFFF) && !hArrayOfChannels[p_stCurrentChannel->uwChannelNumber].bControlledChannel && !hArrayOfChannels[p_stCurrentChannel->uwChannelNumber].bLipsChannel)
+        if ((p_stCurrentChannel->uwChannelNumber != 0xFFFF)
+            && !hArrayOfChannels[p_stCurrentChannel->uwChannelNumber].bControlledChannel
+            && !hArrayOfChannels[p_stCurrentChannel->uwChannelNumber].bLipsChannel)
         {
-            bHierarchized = (gp_stNTTO[gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwT_NTTO]].uwTypeOfObject != 0xFFFF) ? (unsigned char)(gp_stNTTO[gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwT_NTTO]].uwTypeOfObject & 0x800) : 0;
+            bHierarchized = (gp_stNTTO[gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame
+                + uwT_NTTO]].uwTypeOfObject != 0xFFFF) ? (unsigned char)(gp_stNTTO[gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame
+                + uwT_NTTO]].uwTypeOfObject & 0x800) : 0;
 
             fn_v_MergePositions(p_stCurrentChannel, &hArrayOfChannels[p_stCurrentChannel->uwChannelNumber], bHierarchized);
         }
@@ -1222,11 +1274,15 @@ void fn_vComputeFinalFrameMatrixForInterAnim(HIE_tdstSuperObject_* p_stSuperObje
 
     for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
     {
-        if ((p_stPreviousChannel->uwChannelNumber != 0xFFFF) && !hArrayOfChannels[p_stPreviousChannel->uwChannelNumber].bControlledChannel && !hArrayOfChannels[p_stPreviousChannel->uwChannelNumber].bLipsChannel)
+        if ((p_stPreviousChannel->uwChannelNumber != 0xFFFF)
+            && !hArrayOfChannels[p_stPreviousChannel->uwChannelNumber].bControlledChannel
+            && !hArrayOfChannels[p_stPreviousChannel->uwChannelNumber].bLipsChannel)
         {
             p_NextFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stNextChannel->uwNumOfFirstFrame + uwNextT_NTTO];
 
-            bHierarchized = (gp_stNTTO[gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO]].uwTypeOfObject != 0xFFFF) ? (unsigned char)(gp_stNTTO[gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO]].uwTypeOfObject & 0x800) : 0;
+            bHierarchized = (gp_stNTTO[gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame
+                + uwPreviousT_NTTO]].uwTypeOfObject != 0xFFFF) ? (unsigned char)(gp_stNTTO[gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame
+                + uwPreviousT_NTTO]].uwTypeOfObject & 0x800) : 0;
 
             fn_v_MergePositions(p_stPreviousChannel, &hArrayOfChannels[p_stPreviousChannel->uwChannelNumber], bHierarchized);
         }

@@ -123,8 +123,17 @@ void GLI_vGetVertexPointersFromSDCStructureForSinus(SDC_VertexArrays_* pSDC, uns
     pVA += NbVerticesAligned;
     hVisualMaterial = pSDC->pArrayOfMaterials[iElement];
 
-    if (hVisualMaterial && hVisualMaterial->ulNbTextureStages) NbStages = hVisualMaterial->ulNbTextureStages; else NbStages = 0;
-    if (NbStages == 0) { NbStages++; bMultiTexture = 0; } else bMultiTexture = 1;
+    if (hVisualMaterial && hVisualMaterial->ulNbTextureStages)
+        NbStages = hVisualMaterial->ulNbTextureStages;
+    else
+        NbStages = 0;
+    if (NbStages == 0)
+    {
+        NbStages++;
+        bMultiTexture = 0;
+    }
+    else
+        bMultiTexture = 1;
 
     LayerTypes = 0;
     if (bMultiTexture)

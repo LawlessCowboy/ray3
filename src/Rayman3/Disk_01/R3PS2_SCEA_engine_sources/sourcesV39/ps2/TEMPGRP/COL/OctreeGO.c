@@ -96,14 +96,22 @@ void COL_fn_vExploreRecursiveOctreeWithBox(COL_tdstOctreeNode_* p_stNodeToBeExpl
     {
         if (p_stNodeToBeExplored->p_pstChildList)
         {
-            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[0], p_stMinSituation, p_stMaxSituation, d_pstSelectedNode, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[1], p_stMinSituation, p_stMaxSituation, d_pstSelectedNode, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[2], p_stMinSituation, p_stMaxSituation, d_pstSelectedNode, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[3], p_stMinSituation, p_stMaxSituation, d_pstSelectedNode, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[4], p_stMinSituation, p_stMaxSituation, d_pstSelectedNode, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[5], p_stMinSituation, p_stMaxSituation, d_pstSelectedNode, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[6], p_stMinSituation, p_stMaxSituation, d_pstSelectedNode, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[7], p_stMinSituation, p_stMaxSituation, d_pstSelectedNode, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[0], p_stMinSituation, p_stMaxSituation,
+                d_pstSelectedNode, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[1], p_stMinSituation, p_stMaxSituation,
+                d_pstSelectedNode, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[2], p_stMinSituation, p_stMaxSituation,
+                d_pstSelectedNode, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[3], p_stMinSituation, p_stMaxSituation,
+                d_pstSelectedNode, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[4], p_stMinSituation, p_stMaxSituation,
+                d_pstSelectedNode, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[5], p_stMinSituation, p_stMaxSituation,
+                d_pstSelectedNode, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[6], p_stMinSituation, p_stMaxSituation,
+                d_pstSelectedNode, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithBox(p_stNodeToBeExplored->p_pstChildList[7], p_stMinSituation, p_stMaxSituation,
+                d_pstSelectedNode, p_xNumberOfSelectedNodes);
         }
         else if (p_stNodeToBeExplored->d_xFaceIndexList)
         {
@@ -138,14 +146,22 @@ void COL_fn_vExploreRecursiveOctreeWithSegment(COL_tdstOctreeNode_* p_stNodeToBe
     {
         if (p_stNodeToBeExplored->p_pstChildList)
         {
-            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[0], p_stVertexA, p_stVectAB, d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[1], p_stVertexA, p_stVectAB, d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[2], p_stVertexA, p_stVectAB, d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[3], p_stVertexA, p_stVectAB, d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[4], p_stVertexA, p_stVectAB, d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[5], p_stVertexA, p_stVectAB, d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[6], p_stVertexA, p_stVectAB, d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
-            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[7], p_stVertexA, p_stVectAB, d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[0], p_stVertexA, p_stVectAB,
+                d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[1], p_stVertexA, p_stVectAB,
+                d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[2], p_stVertexA, p_stVectAB,
+                d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[3], p_stVertexA, p_stVectAB,
+                d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[4], p_stVertexA, p_stVectAB,
+                d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[5], p_stVertexA, p_stVectAB,
+                d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[6], p_stVertexA, p_stVectAB,
+                d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
+            COL_fn_vExploreRecursiveOctreeWithSegment(p_stNodeToBeExplored->p_pstChildList[7], p_stVertexA, p_stVectAB,
+                d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
         }
         else if (p_stNodeToBeExplored->d_xFaceIndexList)
         {
@@ -163,5 +179,6 @@ void COL_fn_vExploreOctreeWithSegment(COL_tdstOctree_* p_stOctree, MTH3D_tdstVec
     COL_g_xSelectedDepth = 0;
     COL_g_xDepth = 0;
     if (p_stOctree != NULL)
-        COL_fn_vExploreRecursiveOctreeWithSegment(p_stOctree->p_stOctreeRoot, p_stVertexA, p_stVectAB, d_pstSelectedNode, d_xSelectedT, p_xNumberOfSelectedNodes);
+        COL_fn_vExploreRecursiveOctreeWithSegment(p_stOctree->p_stOctreeRoot, p_stVertexA, p_stVectAB, d_pstSelectedNode,
+            d_xSelectedT, p_xNumberOfSelectedNodes);
 }

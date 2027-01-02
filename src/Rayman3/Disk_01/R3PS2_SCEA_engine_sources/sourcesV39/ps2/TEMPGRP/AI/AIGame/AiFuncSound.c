@@ -130,7 +130,8 @@ tdstNodeInterpret_* fn_p_stOptionGetHandleState(HIE_tdstSuperObject_* p_SuperObj
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
 
-    p_stValue->uDummy.uParam.lValue = SND_fn_s32GetSoundHandleState(s32_ObjectId, s32_TypeId, st_Param.uDummy.uParam.lValue); p_stValue->eType = E_vt_Integer;
+    p_stValue->uDummy.uParam.lValue = SND_fn_s32GetSoundHandleState(s32_ObjectId, s32_TypeId, st_Param.uDummy.uParam.lValue);
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -163,7 +164,8 @@ tdstNodeInterpret_* fn_p_stOptionGetTypeVolume(HIE_tdstSuperObject_* p_SuperObjP
             break;
     }
 
-    p_stValue->uDummy.uParam.lValue = SND_fn_s32GetVolumeLineSound(s32_LineId); p_stValue->eType = E_vt_Integer;
+    p_stValue->uDummy.uParam.lValue = SND_fn_s32GetVolumeLineSound(s32_LineId);
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -199,7 +201,8 @@ tdstNodeInterpret_* fn_p_stMusicMarkerSlotControlFunction(HIE_tdstSuperObject_* 
             if (lSlotId < SND_fn_iGetNbMusicMarkerSlots() && lSlotId >= 0)
             {
                 p_stMarkerSlots = SND_fn_p_stGetMusicMarkerSlots();
-                p_stValue->uDummy.uParam.szString = p_stMarkerSlots[lSlotId].szBuffer; p_stValue->eType = E_vt_String;
+                p_stValue->uDummy.uParam.szString = p_stMarkerSlots[lSlotId].szBuffer;
+                p_stValue->eType = E_vt_String;
 
             }
             break;

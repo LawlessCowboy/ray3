@@ -337,11 +337,19 @@ HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, HIE_tdstSuper
 
                 if (h_AlwaysModelChild->p_stAlwaysObject->h_3dData != NULL)
                 {
-                    for (BetterInstNb = 0, h_stBetterSuperObject = g_stAlways.d_stAlwaysSuperObject; BetterInstNb < g_stAlways.ulMaxNumberOfAlways; BetterInstNb++, h_stBetterSuperObject++)
+                    for (BetterInstNb = 0,
+                        h_stBetterSuperObject = g_stAlways.d_stAlwaysSuperObject; BetterInstNb < g_stAlways.ulMaxNumberOfAlways; BetterInstNb++,
+                        h_stBetterSuperObject++)
                     {
-                        if (g_stAlways.d_hAlwaysGenerator[BetterInstNb] != NULL) continue; if (h_stBetterSuperObject->hNextBrotherDyn != NULL) continue;
+                        if (g_stAlways.d_hAlwaysGenerator[BetterInstNb] != NULL)
+                            continue;
+                        if (h_stBetterSuperObject->hNextBrotherDyn != NULL)
+                            continue;
                         p_stBetterEngineObject = h_stBetterSuperObject->hLinkedObject.p_stCharacter;
-                        if (p_stBetterEngineObject == NULL) continue; if (p_stBetterEngineObject->h_3dData == NULL) continue;
+                        if (p_stBetterEngineObject == NULL)
+                            continue;
+                        if (p_stBetterEngineObject->h_3dData == NULL)
+                            continue;
                         if (p_stBetterEngineObject->h_3dData->h_Family != h_AlwaysModelChild->p_stAlwaysObject->h_3dData->h_Family)
                             continue;
                         MsNb = BetterInstNb;
@@ -381,7 +389,11 @@ HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, HIE_tdstSuper
                 h_3dData = h_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
                 if (h_3dData != NULL)
                 {
-                    if (h_3dData->d_ucEventActivation != 0) { HMU_fn_vFree((void **)&h_3dData->d_ucEventActivation, 1); h_3dData->d_ucEventActivation = 0; }
+                    if (h_3dData->d_ucEventActivation != 0)
+                    {
+                        HMU_fn_vFree((void **)&h_3dData->d_ucEventActivation, 1);
+                        h_3dData->d_ucEventActivation = 0;
+                    }
                 }
             }
 
@@ -389,7 +401,9 @@ HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, HIE_tdstSuper
             for (InstNb = 0; InstNb < 11; InstNb++) { if (((void **)h_AlwaysModelChild->p_stAlwaysObject)[InstNb] != NULL)
                 {
                     if (((void **)&g_stAlways.d_stAlwaysEngineObjectInit[MsNb])[InstNb] == NULL)
-                    { g_a_stStructureHandleFunction[InstNb].p_fn_vAllocFunction(&g_stAlways.d_stAlwaysEngineObjectInit[MsNb]); }
+                    {
+                        g_a_stStructureHandleFunction[InstNb].p_fn_vAllocFunction(&g_stAlways.d_stAlwaysEngineObjectInit[MsNb]);
+                    }
                     ((void **)p_stEngineObject)[InstNb] = ((void **)&g_stAlways.d_stAlwaysEngineObjectInit[MsNb])[InstNb];
                     g_a_stStructureHandleFunction[InstNb].p_fn_vCopyCloneMSFunction(p_stEngineObject, h_AlwaysModelChild->p_stAlwaysObject);
                 }
@@ -520,7 +534,8 @@ void fn_vKillAllAlwaysSDLs(void)
         p_stAlways = &g_stAlways.d_stAlwaysSuperObject[i];
         GLI_fnv_CleanAlwaysSO(p_stAlways);
         if (p_stAlways->hLinkedObject.p_stCharacter->h_StandardGame != NULL)
-            GLI_fnv_CleanAlwaysSO(&g_stAlways.d_stAlwaysSuperObject[p_stAlways->hLinkedObject.p_stCharacter->h_StandardGame->otObjectPersonalType - 0x10000]);
+            GLI_fnv_CleanAlwaysSO(&g_stAlways.d_stAlwaysSuperObject[p_stAlways->hLinkedObject.p_stCharacter->h_StandardGame->otObjectPersonalType
+                - 0x10000]);
     }
 }
 #pragma opt_strength_reduction reset
@@ -562,8 +577,10 @@ void fn_vKillAllAlways(void)
         if ((unsigned char)(p_stAlwaysSuperObject->ulFlags & 0x20))
         {
             HIE_fn_SO_vClearSuperimposedFlag(p_stAlwaysSuperObject);
-            fn_vSectInfoSetCurrentSector(HIE_fn_hGetSuperObjectObject(p_stAlwaysSuperObject)->h_SectInfo, fn_h_SectInfoGetCurrentSector(HIE_fn_hGetSuperObjectObject(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))->h_SectInfo));
-            fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(p_stAlwaysSuperObject->hLinkedObject.p_stCharacter->h_SectInfo), p_stAlwaysSuperObject);
+            fn_vSectInfoSetCurrentSector(HIE_fn_hGetSuperObjectObject(p_stAlwaysSuperObject)->h_SectInfo,
+                fn_h_SectInfoGetCurrentSector(HIE_fn_hGetSuperObjectObject(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))->h_SectInfo));
+            fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(p_stAlwaysSuperObject->hLinkedObject.p_stCharacter->h_SectInfo),
+                p_stAlwaysSuperObject);
         }
         p_stEngineObject = p_stAlwaysSuperObject->hLinkedObject.p_stCharacter;
         if (p_stEngineObject->h_StandardGame != NULL)
@@ -617,7 +634,8 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
         p_stAlwaysEngObj = hAlwaysSuperObject->hLinkedObject.p_stCharacter;
         if (p_stAlwaysEngObj->h_StandardGame != NULL && p_stAlwaysEngObj->h_StandardGame->otObjectFamilyType != -1)
         {
-            if (((p_stAlwaysEngObj->h_StandardGame->eInitFlagWhenOutOfZone == 7) && (M_bGetFlag((*p_hGenerator)->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) != 1)) ||
+            if (((p_stAlwaysEngObj->h_StandardGame->eInitFlagWhenOutOfZone == 7) && (M_bGetFlag((*p_hGenerator)->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags, 4) != 1))
+                ||
                 ((p_stAlwaysEngObj->h_StandardGame->ulCustomBits & 0x20000) && PLA_fn_bTestIfEndOfAction(hAlwaysSuperObject)))
             {
                 fn_vKillEngineObjectOrAlwaysByPointer(p_stAlwaysEngObj);
@@ -637,7 +655,8 @@ inline HIE_tdstSuperObject_* fn_hGetAlwaysGenerator(HIE_tdstSuperObject_* _hAlwa
     tdstEngineObject_* p_stEngineObject;
     unsigned int ulRank;
 
-    if (_hAlways == NULL || _hAlways->hLinkedObject.p_stCharacter->h_StandardGame == NULL || (p_stEngineObject = _hAlways->hLinkedObject.p_stCharacter) == NULL)
+    if (_hAlways == NULL || _hAlways->hLinkedObject.p_stCharacter->h_StandardGame == NULL
+        || (p_stEngineObject = _hAlways->hLinkedObject.p_stCharacter) == NULL)
         return NULL;
     ulRank = p_stEngineObject->h_StandardGame->otObjectPersonalType - 0x10000;
     return g_stAlways.d_hAlwaysGenerator[ulRank];

@@ -93,7 +93,8 @@ void fn_vInitAllEvents(HIE_tdstSuperObject_* p_stSuperObject, unsigned short uwF
 
     bBTLevel = 0;
     ucMemoryType = 0;
-    if (fn_bIsInFix((p_stSuperObject->ulTypeOfLinkedObject != 2) ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+    if (fn_bIsInFix((p_stSuperObject->ulTypeOfLinkedObject != 2) ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter)
+        && !GAM_fn_bIsEngineInFixMode())
     {
         ucMemoryType = HMU_fn_ucGetActualNormalMemoryBlockUsed();
         HMU_fn_vSetMemoriesInFixMode();
@@ -123,7 +124,10 @@ void fn_vInitAllEvents(HIE_tdstSuperObject_* p_stSuperObject, unsigned short uwF
                 h_3dData->ucNextEvent = p_stAnim->ucNumberOfEvents - 1;
             }
             for (i = 0; i < p_stAnim->ucNumberOfEvents; i++)
-            { h_3dData->d_ucEventActivation[i] = p_stEvent->p_stfEventInTBL->ucFirstCall; p_stEvent++; }
+            {
+                h_3dData->d_ucEventActivation[i] = p_stEvent->p_stfEventInTBL->ucFirstCall;
+                p_stEvent++;
+            }
         }
         if (bBTLevel)
         {

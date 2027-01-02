@@ -174,7 +174,8 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xSta
         _axEndIndexInObjectTable[uc]--;
     }
 
-    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, _xChannelIndex);
+    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+        _xChannelIndex);
     if ((xMorphListIndex != -1) && (g_MorphTasksList[xMorphListIndex].bInUse == 1))
     {
         return -1;
@@ -207,9 +208,13 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xSta
 
         for (j = 0; j < GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet); j++)
         {
-            if (GLI_hGetVisualSetGeometricForADistance(pStartPhysicalObject->_hVisualSet, (float)j)->xNbPoints != GLI_hGetVisualSetGeometricForADistance(pEndPhysicalObject->_hVisualSet, (float)j)->xNbPoints)
+            if (GLI_hGetVisualSetGeometricForADistance(pStartPhysicalObject->_hVisualSet,
+                (float)j)->xNbPoints != GLI_hGetVisualSetGeometricForADistance(pEndPhysicalObject->_hVisualSet,
+                (float)j)->xNbPoints)
             {
-                printf("***** MORPHING IMPOSSIBLE : %d != %d *******\n", pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j]->xNbPoints, pEndPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j]->xNbPoints);
+                printf("***** MORPHING IMPOSSIBLE : %d != %d *******\n",
+                    pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j]->xNbPoints,
+                    pEndPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j]->xNbPoints);
                 return -1;
             }
         }
@@ -281,7 +286,8 @@ short MOR_fn_xPrepareMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xSta
         pNewPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j] = MOR_fn_xCopyGeometricObjectForMorph(mp->pOriginalPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j]);
     }
 
-    fn_vPutMorphElementInChannel(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, _xChannelIndex, xFreePosition);
+    fn_vPutMorphElementInChannel(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+        _xChannelIndex, xFreePosition);
     GAM_fn_vPopAllocMode();
 
     return xFreePosition;

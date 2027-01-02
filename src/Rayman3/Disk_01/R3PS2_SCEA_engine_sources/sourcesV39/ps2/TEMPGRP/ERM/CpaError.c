@@ -94,7 +94,8 @@ void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char 
 
     if (p_stLastErrorInfo == NULL)
     {
-        Erm_fn_v_PrintErrMsg("Error in the Erm:", "There is no more Channel error to raise the new error.\nPerhaps the constant C_ucErmNbOfErrorChannel is too low.");
+        Erm_fn_v_PrintErrMsg("Error in the Erm:",
+            "There is no more Channel error to raise the new error.\nPerhaps the constant C_ucErmNbOfErrorChannel is too low.");
         if (p_fn_ExitAppliCallBack)
             ((void (*)(void))p_fn_ExitAppliCallBack)();
         for (;;)

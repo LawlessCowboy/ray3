@@ -326,7 +326,8 @@ void C_SdlRef_LocalMatrix::ProcessWithInterpol(void)
     }
     else
     {
-        InterpolateMatrixAndStoreWithThreshold((float*)m_vpDestinationPointer, (float*)&((HIE_tdstSuperObject_*)m_vpOriginPointer)->hGlobalMatrix->stTransformMatrix, &OldMat[0][0]);
+        InterpolateMatrixAndStoreWithThreshold((float*)m_vpDestinationPointer,
+            (float*)&((HIE_tdstSuperObject_*)m_vpOriginPointer)->hGlobalMatrix->stTransformMatrix, &OldMat[0][0]);
         if (GLI_g_SDLIsBlinking || ((((HIE_tdstSuperObject_*)m_vpOriginPointer)->ulFlags & 2) == 2))
             ((float (*)[4])m_vpDestinationPointer)[3][2] -= 50000.0f;
     }
@@ -382,7 +383,8 @@ void C_SdlRef_TextureMatrix::Process(void)
     {
         float* pDest = (float*)m_vpDestinationPointer;
         float* pCamera = &GLI_g_SDL_pInterpolatedCameraMatrix[0][0];
-        float* pHalf = GLI_g_SDL_pHalfVect; float* pObject = (float*)&((HIE_tdstSuperObject_*)m_vpOriginPointer)->hGlobalMatrix->stTransformMatrix;
+        float* pHalf = GLI_g_SDL_pHalfVect;
+        float* pObject = (float*)&((HIE_tdstSuperObject_*)m_vpOriginPointer)->hGlobalMatrix->stTransformMatrix;
         asm
         {
             lqc2 vf5, 0x0(pHalf)

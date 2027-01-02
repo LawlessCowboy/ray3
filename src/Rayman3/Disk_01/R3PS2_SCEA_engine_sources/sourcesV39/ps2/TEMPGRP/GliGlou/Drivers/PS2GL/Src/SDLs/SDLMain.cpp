@@ -973,7 +973,8 @@ void C_Sdl::Preprocess(void)
             }
             break;
         case 8:
-            if (!m_ppRefs[i]->m_vpDestinationPointer || !((C_SdlRef_TextureMatrix*)m_ppRefs[i])->m_fpOffsetU || !((C_SdlRef_TextureMatrix*)m_ppRefs[i])->m_fpOffsetV)
+            if (!m_ppRefs[i]->m_vpDestinationPointer || !((C_SdlRef_TextureMatrix*)m_ppRefs[i])->m_fpOffsetU
+                || !((C_SdlRef_TextureMatrix*)m_ppRefs[i])->m_fpOffsetV)
             {
                 delete m_ppRefs[i];
                 m_ppRefs[i] = NULL;
@@ -1111,21 +1112,53 @@ void C_Sdl::Start(void)
 
     g_PS2glContext.bPointLighting = 0;
     g_PS2glContext.uiBoundingSphereBits = 10;
-    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200) { *g_PS2glContext.pnColorMatMasks |= 0x200; *g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x341;
+    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200)
+    {
+        *g_PS2glContext.pnColorMatMasks |= 0x200;
+        *g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0x341;
     g_PS2glContext.usDontUpdateBits = 0;
     g_PS2glContext.eClippingFunction = 3;
     g_PS2glContext.uiFastPathBits = 1;
-    g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000; g_PS2glContext.uiStaticDisplayListBits |= 0x103;
+    g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000;
+    g_PS2glContext.uiStaticDisplayListBits |= 0x103;
     g_fBSMultiplicator = GLI_g_fBSMultiplicatorMap;
 
     GLI_DRV_vSetCommonGLRenderStates();
     g_PS2glContext.nLightBits &= ~0x400;
     PS2glDepthMask(1);
-    g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    zTst = 1;
+    switch (g_PS2glContext.eDepthFunc)
+    {
+        case 0x200:
+            zTst = 0;
+            break;
+        case 0x207:
+            zTst = 1;
+            break;
+        case 0x203:
+            zTst = 2;
+            break;
+        case 0x201:
+            zTst = 3;
+            break;
+        case 0x202: case 0x204: case 0x205: case 0x206:
+            break;
+    }
+    g_gsContext.TEST_1.ZTST = zTst;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glDepthMask(1);
-    g_PS2glContext.nEnableBits |= 0x400; g_gsContext.TEST_1.ATE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x400;
+    g_gsContext.TEST_1.ATE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glAlphaFunc(0x204, 0.1f);
-    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0 & 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x100;
+    g_gsContext.PRMODE.ABE = 0 & 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
 
     PS2GL_g_DontReallocSDLs = 0;
     PS2GL_SDL_DataBufferToUse = 0;
@@ -1153,11 +1186,17 @@ void C_CharacterSdl::Start(void)
 
     g_PS2glContext.bPointLighting = 0;
     g_PS2glContext.uiBoundingSphereBits = 2;
-    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x600) { *g_PS2glContext.pnColorMatMasks |= 0x200; *g_PS2glContext.pnColorMatMasks |= 0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x644;
+    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x600)
+    {
+        *g_PS2glContext.pnColorMatMasks |= 0x200;
+        *g_PS2glContext.pnColorMatMasks |= 0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0x644;
     g_PS2glContext.usDontUpdateBits = 0;
     g_PS2glContext.eClippingFunction = 3;
     g_PS2glContext.uiFastPathBits = 1;
-    g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000; g_PS2glContext.uiStaticDisplayListBits |= 0x103;
+    g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000;
+    g_PS2glContext.uiStaticDisplayListBits |= 0x103;
     g_fBSMultiplicator = GLI_g_fBSMultiplicatorActor;
 
     g_PS2glContext.uiStaticDisplayListMaxSize = m_SDL_InitSize;
@@ -1181,11 +1220,37 @@ void C_CharacterSdl::Start(void)
     GLI_DRV_vSetCommonGLRenderStates();
     g_PS2glContext.nLightBits &= ~0x400;
     PS2glDepthMask(1);
-    g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    zTst = 1;
+    switch (g_PS2glContext.eDepthFunc)
+    {
+        case 0x200:
+            zTst = 0;
+            break;
+        case 0x207:
+            zTst = 1;
+            break;
+        case 0x203:
+            zTst = 2;
+            break;
+        case 0x201:
+            zTst = 3;
+            break;
+        case 0x202: case 0x204: case 0x205: case 0x206:
+            break;
+    }
+    g_gsContext.TEST_1.ZTST = zTst;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glDepthMask(1);
-    g_PS2glContext.nEnableBits |= 0x400; g_gsContext.TEST_1.ATE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x400;
+    g_gsContext.TEST_1.ATE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glAlphaFunc(0x204, 0.1f);
-    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0 & 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x100;
+    g_gsContext.PRMODE.ABE = 0 & 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
 
     m_DisplayList = PS2glGenLists(1);
     PS2glNewList(m_DisplayList, 0x1300);
@@ -1215,7 +1280,8 @@ void C_CharacterSdl::PreprocessLighting(HIE_tdstSuperObject_* pSPO)
     tag_stVU1Parameters** ppP;
 
     ppP = (tag_stVU1Parameters**)m_ppP;
-    pMTinSDL = (tag_stVU1MatriceTinSDL*)((char*)ppP[0] + 0x110); pNextPointer = (char*)pMTinSDL + sizeof(tag_stVU1MatriceTinSDL);
+    pMTinSDL = (tag_stVU1MatriceTinSDL*)((char*)ppP[0] + 0x110);
+    pNextPointer = (char*)pMTinSDL + sizeof(tag_stVU1MatriceTinSDL);
     if ((unsigned int)ppP[1] & 0x02000000)
         pNextPointer += 0x70;
     pNextPointer += 0x20;
@@ -1226,7 +1292,8 @@ void C_CharacterSdl::PreprocessLighting(HIE_tdstSuperObject_* pSPO)
         {
             float (*pNormal)[4];
 
-            pNormal = pMTinSDL->mNormal; pMatrix = (float (*)[4][4])&pSPO->hGlobalMatrix->stTransformMatrix;
+            pNormal = pMTinSDL->mNormal;
+            pMatrix = (float (*)[4][4])&pSPO->hGlobalMatrix->stTransformMatrix;
             asm {
                 lqc2 vf1, 0x0(pMatrix)
                 lqc2 vf2, 0x10(pMatrix)
@@ -1250,8 +1317,14 @@ void C_CharacterSdl::PreprocessLighting(HIE_tdstSuperObject_* pSPO)
 
             coeff = 0.4f;
             invcoeff = 0.6f;
-            pAmbientDst = ((tag_stVU1Parameters**)m_ppP)[0]->vAmbient; pColorDst = pMatriceLighting->mDiffuseLightColor; pAmbient = GLI_g_AmbientLight; pColors = GLI_g_LightColors; pPositions = GLI_g_LightPositions; pPositionDst = pMatriceLighting->mDiffuseLightPosition;
-            iCoeff = *(int*)&coeff; iInvCoeff = *(int*)&invcoeff;
+            pAmbientDst = ((tag_stVU1Parameters**)m_ppP)[0]->vAmbient;
+            pColorDst = pMatriceLighting->mDiffuseLightColor;
+            pAmbient = GLI_g_AmbientLight;
+            pColors = GLI_g_LightColors;
+            pPositions = GLI_g_LightPositions;
+            pPositionDst = pMatriceLighting->mDiffuseLightPosition;
+            iCoeff = *(int*)&coeff;
+            iInvCoeff = *(int*)&invcoeff;
             asm {
                 qmtc2 iInvCoeff, vf10
                 qmtc2 iCoeff, vf11
@@ -1328,7 +1401,12 @@ void C_CharacterSdl::PreprocessLighting(HIE_tdstSuperObject_* pSPO)
             float (*pPositions)[4];
 
             m_LastFrameUsed = GLI_g_FrameNumber;
-            pAmbientDst = ((tag_stVU1Parameters**)m_ppP)[0]->vAmbient; pColorDst = pMatriceLighting->mDiffuseLightColor; pAmbient = GLI_g_AmbientLight; pColors = GLI_g_LightColors; pPositions = GLI_g_LightPositions; pPositionDst = pMatriceLighting->mDiffuseLightPosition;
+            pAmbientDst = ((tag_stVU1Parameters**)m_ppP)[0]->vAmbient;
+            pColorDst = pMatriceLighting->mDiffuseLightColor;
+            pAmbient = GLI_g_AmbientLight;
+            pColors = GLI_g_LightColors;
+            pPositions = GLI_g_LightPositions;
+            pPositionDst = pMatriceLighting->mDiffuseLightPosition;
             asm {
                 lqc2 vf1, 0x0(pAmbient)
 
@@ -1391,7 +1469,8 @@ void C_CharacterSdl::PreprocessLightingForCheap(HIE_tdstSuperObject_* pSPO)
         {
             float (*pNormal)[4];
 
-            pMatrix = (float (*)[4][4])&pSPO->hGlobalMatrix->stTransformMatrix; pNormal = pMTinSDL->mNormal;
+            pMatrix = (float (*)[4][4])&pSPO->hGlobalMatrix->stTransformMatrix;
+            pNormal = pMTinSDL->mNormal;
             asm {
                 lqc2 vf1, 0x0(pMatrix)
                 lqc2 vf2, 0x10(pMatrix)
@@ -1409,8 +1488,12 @@ void C_CharacterSdl::PreprocessLightingForCheap(HIE_tdstSuperObject_* pSPO)
             float (*pColors)[4];
             float (*pPositions)[4];
 
-            pAmbientDst = ppP[0]->vAmbient; pAmbient = GLI_g_AmbientLight; pColors = GLI_g_LightColors; pPositions = GLI_g_LightPositions;
-            pPositionDst = pMatriceLighting->mDiffuseLightPosition; pColorDst = pMatriceLighting->mDiffuseLightColor;
+            pAmbientDst = ppP[0]->vAmbient;
+            pAmbient = GLI_g_AmbientLight;
+            pColors = GLI_g_LightColors;
+            pPositions = GLI_g_LightPositions;
+            pPositionDst = pMatriceLighting->mDiffuseLightPosition;
+            pColorDst = pMatriceLighting->mDiffuseLightColor;
             asm {
                 lqc2 vf1, 0x0(pAmbient)
 
@@ -1459,9 +1542,19 @@ void C_Sdl::End(void)
     g_PS2glContext.usDontUpdateBits = 0;
     g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000;
     g_PS2glContext.uiBoundingSphereBits = 0;
-    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *g_PS2glContext.pnColorMatMasks &= ~0x200; *g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+    {
+        *g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0;
     g_fBSMultiplicator = GLI_g_fBSMultiplicatorMap;
-    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *g_PS2glContext.pnColorMatMasks &= ~0x200; *g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+    {
+        *g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0;
     g_PS2glContext.uiBoundingSphereBits = 0;
     g_PS2glContext.eClippingFunction = 3;
     PS2GL_g_DontReallocSDLs = 0;
@@ -1499,20 +1592,28 @@ void C_Sdl::Draw(int bProcessRefs)
         {
             if (SCT_g_DrawingMirrored)
             {
-                PS2_M_vMulMatrixColumnsByVector((float (*)[4])(GLI_BIG_GLOBALS_gs_st_CameraMatrix + 0x10), GLI_g_NegVect, GLI_g_SDL_pInterpolatedCameraMatrixMirror); GLI_g_SDL_pInterpolatedCameraMatrixMirror[3][3] = 1.0f;
+                PS2_M_vMulMatrixColumnsByVector((float (*)[4])(GLI_BIG_GLOBALS_gs_st_CameraMatrix + 0x10), GLI_g_NegVect,
+                    GLI_g_SDL_pInterpolatedCameraMatrixMirror);
+                GLI_g_SDL_pInterpolatedCameraMatrixMirror[3][3] = 1.0f;
                 InterpolAndSaveCameraMatrix(SCT_g_DrawingMirrored);
                 PS2glLoadMatrixf(&GLI_g_SDL_pInterpolatedCameraMatrixMirror[0][0]);
             }
             else
             {
-                PS2_M_vMulMatrixColumnsByVector((float (*)[4])(GLI_BIG_GLOBALS_gs_st_CameraMatrix + 0x10), GLI_g_NegVect, GLI_g_SDL_pInterpolatedCameraMatrix); GLI_g_SDL_pInterpolatedCameraMatrix[3][3] = 1.0f;
+                PS2_M_vMulMatrixColumnsByVector((float (*)[4])(GLI_BIG_GLOBALS_gs_st_CameraMatrix + 0x10), GLI_g_NegVect,
+                    GLI_g_SDL_pInterpolatedCameraMatrix);
+                GLI_g_SDL_pInterpolatedCameraMatrix[3][3] = 1.0f;
                 InterpolAndSaveCameraMatrix(SCT_g_DrawingMirrored);
                 PS2glLoadMatrixf(&GLI_g_SDL_pInterpolatedCameraMatrix[0][0]);
             }
         }
 
-        g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits &= (uiMask = ~0x100); g_gsContext.PRMODE.ABE = 0 & 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nTextureEnableBits |= g_PS2glContext.iCurTextureSet == 0 ? 2 : 0x200;
+        g_gsContext.PRMODE.TME = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= (uiMask = ~0x100);
+        g_gsContext.PRMODE.ABE = 0 & 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
         PS2glSetGsRegister(0x42, 0x80000000a8, 0);
         g_PS2glContext.nLightBits &= ~0x400;
         GLI_vClearSendMatStates();
@@ -1534,7 +1635,12 @@ void C_Sdl::Draw(int bProcessRefs)
         g_PS2glContext.usDontUpdateBits = 0;
         g_PS2glContext.eClippingFunction = 3;
         g_PS2glContext.uiFastPathBits = 1;
-        if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *g_PS2glContext.pnColorMatMasks &= ~0x200; *g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+        {
+            *g_PS2glContext.pnColorMatMasks &= ~0x200;
+            *g_PS2glContext.pnColorMatMasks &= ~0x100;
+        }
+        g_PS2glContext.uiDmaOmitDataBits = 0;
         g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000;
         PS2glColorMask(1, 1, 1, 1);
     }
@@ -1545,7 +1651,8 @@ void C_Sdl::Draw(int bProcessRefs)
     {
         GLI_vAddMatriceOutSDL();
         SDL_g_HasDrawn = 1;
-        g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000; g_PS2glContext.uiStaticDisplayListBits |= 0x7000;
+        g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000;
+        g_PS2glContext.uiStaticDisplayListBits |= 0x7000;
     }
 }
 
@@ -1588,8 +1695,14 @@ void GLI_vSetOptimizedSDC(int flag)
     else
     {
         SDL_g_HasDrawn = 0;
-        g_PS2glContext.uiBoundingSphereBits = 0; SDL_g_OptimizedSDC = 0;
-        if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *g_PS2glContext.pnColorMatMasks &= ~0x200; *g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+        g_PS2glContext.uiBoundingSphereBits = 0;
+        SDL_g_OptimizedSDC = 0;
+        if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+        {
+            *g_PS2glContext.pnColorMatMasks &= ~0x200;
+            *g_PS2glContext.pnColorMatMasks &= ~0x100;
+        }
+        g_PS2glContext.uiDmaOmitDataBits = 0;
         g_PS2glContext.uiStaticDisplayListBits &= 0xFF000000;
         GLI_vClearSendMatStates();
         PS2glMatrixMode(0x1700);
@@ -1608,14 +1721,48 @@ extern "C" void GLIPS2_vRecurseRemoveInterpolationForSPOs(HIE_tdstSuperObject_* 
     if (_hLinkedSpo != NULL)
     {
 
-    if (pTranspSDL != NULL && pTranspSDL->m_NbReservedRefs) { for (i = 0; i < pTranspSDL->m_NbRefs; i++) { if (pTranspSDL->m_ppRefs[i] && pTranspSDL->m_ppRefs[i]->m_uRefType == 1) { pRef = (C_SdlRef_LocalMatrix*)pTranspSDL->m_ppRefs[i]; if (pRef->m_vpOriginPointer == (int)_hLinkedSpo) pRef->m_bNoInterpolation = 1; } } }
+    if (pTranspSDL != NULL && pTranspSDL->m_NbReservedRefs)
+    {
+        for (i = 0; i < pTranspSDL->m_NbRefs; i++)
+        {
+            if (pTranspSDL->m_ppRefs[i] && pTranspSDL->m_ppRefs[i]->m_uRefType == 1)
+            {
+                pRef = (C_SdlRef_LocalMatrix*)pTranspSDL->m_ppRefs[i];
+                if (pRef->m_vpOriginPointer == (int)_hLinkedSpo)
+                    pRef->m_bNoInterpolation = 1;
+            }
+        }
+    }
 
-    if (pOpaqueSDL != NULL && pOpaqueSDL->m_NbReservedRefs) { for (j = 0; j < pOpaqueSDL->m_NbRefs; j++) { if (pOpaqueSDL->m_ppRefs[j] && pOpaqueSDL->m_ppRefs[j]->m_uRefType == 1) { pRef = (C_SdlRef_LocalMatrix*)pOpaqueSDL->m_ppRefs[j]; if (pRef->m_vpOriginPointer == (int)_hLinkedSpo) pRef->m_bNoInterpolation = 1; } } }
+    if (pOpaqueSDL != NULL && pOpaqueSDL->m_NbReservedRefs)
+    {
+        for (j = 0; j < pOpaqueSDL->m_NbRefs; j++)
+        {
+            if (pOpaqueSDL->m_ppRefs[j] && pOpaqueSDL->m_ppRefs[j]->m_uRefType == 1)
+            {
+                pRef = (C_SdlRef_LocalMatrix*)pOpaqueSDL->m_ppRefs[j];
+                if (pRef->m_vpOriginPointer == (int)_hLinkedSpo)
+                    pRef->m_bNoInterpolation = 1;
+            }
+        }
+    }
 
     hChild = _hLinkedSpo->hFirstElementDyn; while (hChild != NULL) {
         /* The redundant inner test reproduces the retail's extra branch at
          * the loop head. */
-        if (hChild != NULL) { if (pTranspSDL != NULL) pTranspSDL->RemoveSPOInterpol(hChild); if (pOpaqueSDL != NULL) pOpaqueSDL->RemoveSPOInterpol(hChild); hSub = hChild->hFirstElementDyn; while (hSub != NULL) { GLIPS2_vRecurseRemoveInterpolationForSPOs(hSub, pOpaqueSDL, pTranspSDL); hSub = hSub->hNextBrotherDyn; } }
+        if (hChild != NULL)
+        {
+            if (pTranspSDL != NULL)
+                pTranspSDL->RemoveSPOInterpol(hChild);
+            if (pOpaqueSDL != NULL)
+                pOpaqueSDL->RemoveSPOInterpol(hChild);
+            hSub = hChild->hFirstElementDyn;
+            while (hSub != NULL)
+            {
+                GLIPS2_vRecurseRemoveInterpolationForSPOs(hSub, pOpaqueSDL, pTranspSDL);
+                hSub = hSub->hNextBrotherDyn;
+            }
+        }
         hChild = hChild->hNextBrotherDyn; }
     }
 }
@@ -1635,8 +1782,17 @@ void GLIPS2_vSetNoInterpolationForSPO(HIE_tdstSuperObject_* _hLinkedSpo)
     if (!hFatherSpo) return;
     if (hFatherSpo->ulTypeOfLinkedObject != 4) return;
     hSectorObject = hFatherSpo->hLinkedObject.p_stSector;
-    pOpaqueSDL = (C_Sdl*)hSectorObject->glOpaqueDisplayList; pTranspSDL = (C_Sdl*)hSectorObject->glTransparentDisplayList;
-    if (_hLinkedSpo) { if (pTranspSDL) pTranspSDL->RemoveSPOInterpol(_hLinkedSpo); if (pOpaqueSDL) pOpaqueSDL->RemoveSPOInterpol(_hLinkedSpo); for (hChild = _hLinkedSpo->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn) GLIPS2_vRecurseRemoveInterpolationForSPOs(hChild, pOpaqueSDL, pTranspSDL); }
+    pOpaqueSDL = (C_Sdl*)hSectorObject->glOpaqueDisplayList;
+    pTranspSDL = (C_Sdl*)hSectorObject->glTransparentDisplayList;
+    if (_hLinkedSpo)
+    {
+        if (pTranspSDL)
+            pTranspSDL->RemoveSPOInterpol(_hLinkedSpo);
+        if (pOpaqueSDL)
+            pOpaqueSDL->RemoveSPOInterpol(_hLinkedSpo);
+        for (hChild = _hLinkedSpo->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
+            GLIPS2_vRecurseRemoveInterpolationForSPOs(hChild, pOpaqueSDL, pTranspSDL);
+    }
 }
 
 void GLI_vPrintSDLStatsBefore(void)

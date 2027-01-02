@@ -301,31 +301,57 @@ void fn_vDecompressTransform(MAT_tdstTransformation_* hTransform, tdstDemoCompre
     p_stVector = &_p_stMatrix->stCol_0;
     {
         float fX, fY, fZ, fW;
-        p = _p_stCompressedTransform->a_sCoef; fW = fn_fUncompressNumber(p[3]); fZ = fn_fUncompressNumber(p[2]); fY = fn_fUncompressNumber(p[1]); fX = fn_fUncompressNumber(p[0]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
+        p = _p_stCompressedTransform->a_sCoef;
+        fW = fn_fUncompressNumber(p[3]);
+        fZ = fn_fUncompressNumber(p[2]);
+        fY = fn_fUncompressNumber(p[1]);
+        fX = fn_fUncompressNumber(p[0]);
+        MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ);
+        p_stVector->xW = fW;
     }
 
     p_stVector = &_p_stMatrix->stCol_1;
     {
         float fX, fY, fZ, fW;
-        fW = fn_fUncompressNumber(p[7]); fZ = fn_fUncompressNumber(p[6]); fY = fn_fUncompressNumber(p[5]); fX = fn_fUncompressNumber(p[4]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
+        fW = fn_fUncompressNumber(p[7]);
+        fZ = fn_fUncompressNumber(p[6]);
+        fY = fn_fUncompressNumber(p[5]);
+        fX = fn_fUncompressNumber(p[4]);
+        MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ);
+        p_stVector->xW = fW;
     }
 
     p_stVector = &_p_stMatrix->stCol_2;
     {
         float fX, fY, fZ, fW;
-        fW = fn_fUncompressNumber(p[11]); fZ = fn_fUncompressNumber(p[10]); fY = fn_fUncompressNumber(p[9]); fX = fn_fUncompressNumber(p[8]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
+        fW = fn_fUncompressNumber(p[11]);
+        fZ = fn_fUncompressNumber(p[10]);
+        fY = fn_fUncompressNumber(p[9]);
+        fX = fn_fUncompressNumber(p[8]);
+        MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ);
+        p_stVector->xW = fW;
     }
 
     p_stVector = &_p_stMatrix->stCol_3;
     {
         float fX, fY, fZ, fW;
-        fW = fn_fUncompressNumber(p[15]); fZ = fn_fUncompressNumber(p[14]); fY = fn_fUncompressNumber(p[13]); fX = fn_fUncompressNumber(p[12]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
+        fW = fn_fUncompressNumber(p[15]);
+        fZ = fn_fUncompressNumber(p[14]);
+        fY = fn_fUncompressNumber(p[13]);
+        fX = fn_fUncompressNumber(p[12]);
+        MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ);
+        p_stVector->xW = fW;
     }
 
     p_stVector = &hTransform->stScaleVector;
     {
         float fX, fY, fZ, fW;
-        fW = fn_fUncompressNumber(p[19]); fZ = fn_fUncompressNumber(p[18]); fY = fn_fUncompressNumber(p[17]); fX = fn_fUncompressNumber(p[16]); MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ); p_stVector->xW = fW;
+        fW = fn_fUncompressNumber(p[19]);
+        fZ = fn_fUncompressNumber(p[18]);
+        fY = fn_fUncompressNumber(p[17]);
+        fX = fn_fUncompressNumber(p[16]);
+        MTH3D_M_vSetVectorElements(p_stVector, fX, fY, fZ);
+        p_stVector->xW = fW;
     }
 }
 
@@ -964,7 +990,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
             MTH3D_tdstVector_ stTranslationVector;
             tdstDemoCompressedTransform_ stCompressedTransform;
 
-            g_aRemindedMoveModule[g_iNbMoveModule] = gp_DEMO_CurrentPosInMemory - 2; g_iNbMoveModule++;
+            g_aRemindedMoveModule[g_iNbMoveModule] = gp_DEMO_CurrentPosInMemory - 2;
+            g_iNbMoveModule++;
             if (g_iNbMoveModule >= 20)
             {
                 g_iNbMoveModule--;
@@ -1166,7 +1193,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
             M_DEMO_READ(&uwTableIndex, 2);
             p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
             p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable =
-                fn_hGetObjectsTableOfFamilyByIndex(p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->h_Family, uwTableIndex);
+                fn_hGetObjectsTableOfFamilyByIndex(p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->h_Family,
+                    uwTableIndex);
         }
         break;
     case 35:
@@ -1337,14 +1365,20 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
             if (bLocal)
             {
                 SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(h_MSLight));
-                if (bOnlyLocal) p_SuperObjPersoTreated->ulFlags |= 0x20000; else p_SuperObjPersoTreated->ulFlags &= ~0x20000;
+                if (bOnlyLocal)
+                    p_SuperObjPersoTreated->ulFlags |= 0x20000;
+                else
+                    p_SuperObjPersoTreated->ulFlags &= ~0x20000;
                 fn_vMSLightSetLocalLight(h_MSLight, 1);
                 fn_vMSLightSetOnlyLocalLight(h_MSLight, bOnlyLocal);
             }
             else
             {
                 hSector = GAM_fn_hGetCurrentSector(p_SuperObjPersoTreated);
-                if (bOnlyLocal) p_SuperObjPersoTreated->ulFlags |= 0x20000; else p_SuperObjPersoTreated->ulFlags &= ~0x20000;
+                if (bOnlyLocal)
+                    p_SuperObjPersoTreated->ulFlags |= 0x20000;
+                else
+                    p_SuperObjPersoTreated->ulFlags &= ~0x20000;
                 if (hSector)
                 {
                     SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(h_MSLight));
@@ -1416,7 +1450,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
             M_DEMO_READ(&u16LoopAndFlags, 2);
             M_DEMO_READ(&s16Frame, 2);
             p_stListElement = M_DEMO_SO_ELEMENT(wSO_Number);
-            if (u16LoopAndFlags & 0x4000) bMerge = 1; else bMerge = 0;
+            if (u16LoopAndFlags & 0x4000)
+                bMerge = 1;
+            else
+                bMerge = 0;
             ulLoop = u16LoopAndFlags & 0x3FFF;
             fn_vAddSubAnimation(p_stListElement->hCharacterSupObject, u16SubAnim, 0, ulLoop, bMerge, fn_fUncompressNumberInline(s16Frame));
         }
@@ -1535,7 +1572,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
 
             M_DEMO_READ(&wSO_Number, 2);
             M_DEMO_READ(&ucIndex, 1);
-            fn_vUpdateCharacterSkinList(M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData, hSkinVisualMaterial, (short)ucIndex);
+            fn_vUpdateCharacterSkinList(M_DEMO_SO_ELEMENT(wSO_Number)->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData,
+                hSkinVisualMaterial, (short)ucIndex);
         }
         break;
     case 45:
@@ -1577,7 +1615,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
             ulNbFramesForIntermAnim = u16NbFrames;
             xNLParameter = fn_fUncompressNumberInline(s16CompressedNLParameter);
             fn_vChangeStorageBank(hSO->hLinkedObject.p_stCharacter->h_3dData->h_Family->ucStorageBank);
-            h_ResultState = fn_hMergeAnimForInterpolation(fn_p_stGetAnimInState(h_PreviousState), uwPreviousFrame, h_WantedState, uwFirstFrameInWantedState, hSO, ulNbFramesForIntermAnim, xNLParameter);
+            h_ResultState = fn_hMergeAnimForInterpolation(fn_p_stGetAnimInState(h_PreviousState), uwPreviousFrame, h_WantedState,
+                uwFirstFrameInWantedState, hSO, ulNbFramesForIntermAnim, xNLParameter);
             a_hTemporaryStateCorrespondance[u16TmpStateId] = (int)h_ResultState;
             printf("-> tmp st %08x\n", h_ResultState);
         }
@@ -1686,7 +1725,8 @@ void DEMO_fn_vReadAlwaysActivationDesactivation(HIE_tdstSuperObject_* hSO)
             memcpy(&stTempVector, (void*)gp_DEMO_CurrentPosInMemory, 12);
             gp_DEMO_CurrentPosInMemory += 12;
             DEMO_vSetTranslation(&p_stPosMatrix, &stTempVector);
-            fn_p_stDemoAllocateAlways(otObjectModelType, gp_stDynamicWorld, MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), 0, &p_stPosMatrix, wAlwaysNumber);
+            fn_p_stDemoAllocateAlways(otObjectModelType, gp_stDynamicWorld,
+                MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), 0, &p_stPosMatrix, wAlwaysNumber);
             hSO->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags |= 2;
         }
         if ((Demo_Flag & 0x200) == 0x200 ? 1 : 0)
@@ -1803,13 +1843,19 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject_* hSO)
         xInvNorm = 1.0f / MTH_fn_xSqrtOpt2(MTH4D_fn_xSqrVector(&hMatrix->stTransformMatrix.stCol_1));
         MTH3D_M_vMulScalarVector(&hMatrix->stTransformMatrix.stCol_1, xInvNorm, &hMatrix->stTransformMatrix.stCol_1);
         hMatrix->stTransformMatrix.stCol_1.xW = 1.0f;
-        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_2.xX, hMatrix->stTransformMatrix.stCol_0.xY, hMatrix->stTransformMatrix.stCol_1.xZ, hMatrix->stTransformMatrix.stCol_0.xZ, hMatrix->stTransformMatrix.stCol_1.xY)
-        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_2.xY, hMatrix->stTransformMatrix.stCol_0.xZ, hMatrix->stTransformMatrix.stCol_1.xX, hMatrix->stTransformMatrix.stCol_0.xX, hMatrix->stTransformMatrix.stCol_1.xZ)
-        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_2.xZ, hMatrix->stTransformMatrix.stCol_0.xX, hMatrix->stTransformMatrix.stCol_1.xY, hMatrix->stTransformMatrix.stCol_0.xY, hMatrix->stTransformMatrix.stCol_1.xX)
+        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_2.xX, hMatrix->stTransformMatrix.stCol_0.xY,
+            hMatrix->stTransformMatrix.stCol_1.xZ, hMatrix->stTransformMatrix.stCol_0.xZ, hMatrix->stTransformMatrix.stCol_1.xY)
+        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_2.xY, hMatrix->stTransformMatrix.stCol_0.xZ,
+            hMatrix->stTransformMatrix.stCol_1.xX, hMatrix->stTransformMatrix.stCol_0.xX, hMatrix->stTransformMatrix.stCol_1.xZ)
+        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_2.xZ, hMatrix->stTransformMatrix.stCol_0.xX,
+            hMatrix->stTransformMatrix.stCol_1.xY, hMatrix->stTransformMatrix.stCol_0.xY, hMatrix->stTransformMatrix.stCol_1.xX)
         hMatrix->stTransformMatrix.stCol_2.xW = 1.0f;
-        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_1.xX, hMatrix->stTransformMatrix.stCol_2.xY, hMatrix->stTransformMatrix.stCol_0.xZ, hMatrix->stTransformMatrix.stCol_2.xZ, hMatrix->stTransformMatrix.stCol_0.xY)
-        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_1.xY, hMatrix->stTransformMatrix.stCol_2.xZ, hMatrix->stTransformMatrix.stCol_0.xX, hMatrix->stTransformMatrix.stCol_2.xX, hMatrix->stTransformMatrix.stCol_0.xZ)
-        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_1.xZ, hMatrix->stTransformMatrix.stCol_2.xX, hMatrix->stTransformMatrix.stCol_0.xY, hMatrix->stTransformMatrix.stCol_2.xY, hMatrix->stTransformMatrix.stCol_0.xX)
+        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_1.xX, hMatrix->stTransformMatrix.stCol_2.xY,
+            hMatrix->stTransformMatrix.stCol_0.xZ, hMatrix->stTransformMatrix.stCol_2.xZ, hMatrix->stTransformMatrix.stCol_0.xY)
+        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_1.xY, hMatrix->stTransformMatrix.stCol_2.xZ,
+            hMatrix->stTransformMatrix.stCol_0.xX, hMatrix->stTransformMatrix.stCol_2.xX, hMatrix->stTransformMatrix.stCol_0.xZ)
+        DEMO_M_CROSS(hMatrix->stTransformMatrix.stCol_1.xZ, hMatrix->stTransformMatrix.stCol_2.xX,
+            hMatrix->stTransformMatrix.stCol_0.xY, hMatrix->stTransformMatrix.stCol_2.xY, hMatrix->stTransformMatrix.stCol_0.xX)
         hMatrix->stTransformMatrix.stCol_1.xW = 1.0f;
     }
     if (((Demo_Flag & 0x2) == 0x2 ? 1 : 0))
@@ -1958,7 +2004,8 @@ void DEMO_fn_vReadOneCompleteStateUpdate(void)
             {
                 HIE_fn_SO_vSetSuperimposedFlag(p_stListElement->hCharacterSupObject);
             }
-            if (((Demo_Flag & 0x100) == 0x100 ? 1 : 0) || ((Demo_Flag & 0x200) == 0x200 ? 1 : 0) || ((Demo_Flag & 0x400) == 0x400 ? 1 : 0) || ((Demo_Flag & 0x800) == 0x800 ? 1 : 0))
+            if (((Demo_Flag & 0x100) == 0x100 ? 1 : 0) || ((Demo_Flag & 0x200) == 0x200 ? 1 : 0)
+                || ((Demo_Flag & 0x400) == 0x400 ? 1 : 0) || ((Demo_Flag & 0x800) == 0x800 ? 1 : 0))
             {
                 if ((Demo_Flag & 0x1000) == 0x1000 ? 1 : 0)
                 {
@@ -2062,9 +2109,15 @@ unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
         return 1;
     }
 
-    if (!(gl_DEMO_CurrentFrame < gl_DEMO_NumberOfFrames) || (g_bTestInputDuringDemo && gl_DEMO_CurrentFrame > 0x3C && (unsigned char)IPT_fn_bIsValidated(g_st_3DOS_EntryActions.hFlyingModeDoubleSpeed) == 1))
+    if (!(gl_DEMO_CurrentFrame < gl_DEMO_NumberOfFrames)
+        || (g_bTestInputDuringDemo && gl_DEMO_CurrentFrame > 0x3C && (unsigned char)IPT_fn_bIsValidated(g_st_3DOS_EntryActions.hFlyingModeDoubleSpeed) == 1))
     {
-        g_DEMO_KeybTest = 0; if (g_DEMO_AutoPlay == 1) { g_DEMO_AutoPlay = 0; printf("fn_vChangeEngineMode() comment\351 pour tests\n"); }
+        g_DEMO_KeybTest = 0;
+        if (g_DEMO_AutoPlay == 1)
+        {
+            g_DEMO_AutoPlay = 0;
+            printf("fn_vChangeEngineMode() comment\351 pour tests\n");
+        }
         if (g_DEMO_u32PlayMode == 2)
         {
             DEMO_fn_vStopEventFlow();

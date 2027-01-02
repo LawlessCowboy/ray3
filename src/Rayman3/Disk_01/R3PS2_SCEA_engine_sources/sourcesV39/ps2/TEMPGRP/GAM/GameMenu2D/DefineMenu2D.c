@@ -1200,7 +1200,8 @@ void fn_vNextSelection(void)
         }
         else
         {
-            if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry == aMenu2DPages[g_CurrentMenu2DPage].NbEntry - aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
+            if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry == aMenu2DPages[g_CurrentMenu2DPage].NbEntry
+                - aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
             {
                 aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry = 0;
                 g_CurrentSelection = 0;
@@ -1239,7 +1240,8 @@ void fn_vPreviousSelection(void)
         {
             if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry == 0)
             {
-                aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry = aMenu2DPages[g_CurrentMenu2DPage].NbEntry - aMenu2DPages[g_CurrentMenu2DPage].NbSelection;
+                aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry = aMenu2DPages[g_CurrentMenu2DPage].NbEntry
+                    - aMenu2DPages[g_CurrentMenu2DPage].NbSelection;
                 g_CurrentSelection = aMenu2DPages[g_CurrentMenu2DPage].NbSelection - 1;
             }
             else
@@ -1455,7 +1457,8 @@ void fn_vChangeCurrentValue(char Value)
                     }
 
                     IPT_fn_vResumeAllConstantFFBEffectForAllDevices(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-                    g_MenuVibrationEffect = IPT_fn_cCreateAndLaunchConstantFFBEffect(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount, 0, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f);
+                    g_MenuVibrationEffect = IPT_fn_cCreateAndLaunchConstantFFBEffect(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount,
+                        0, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f);
                 }
                 else
                 {
@@ -1553,7 +1556,8 @@ void fn_vManageMenu2D(void)
                             }
                             break;
                         case eCinematicTypePage:
-                            VID_fn_vNextVideoToPlay(g_aCinematicName[g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection], 1, 0);
+                            VID_fn_vNextVideoToPlay(g_aCinematicName[g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection],
+                                1, 0);
                             VID_fn_vPlayVideoAfterLevel();
                             CloseInGameMenu2D();
                             GAM_fn_vAskToChangeLevel(g_szLevelForBonusMenu, 0);
@@ -1599,7 +1603,8 @@ void fn_vManageMenu2D(void)
                             }
                             break;
                         case eLoadFileTypePage:
-                            SAV2_fn_bReadAllFromDisk(g_aFileEntryArray[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry].Name, 1);
+                            SAV2_fn_bReadAllFromDisk(g_aFileEntryArray[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry].Name,
+                                1);
                             g_LoadingGame = 1;
                             break;
                         case eGameTypePage:
@@ -1965,7 +1970,8 @@ void fn_vManageMenu2D(void)
                     case eLoadFileTypePage:
                         if (g_2DMenuID == eMenuStart)
                         {
-                            SAV2_fn_bReadAllFromDisk(g_aFileEntryArray[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry].Name, 1);
+                            SAV2_fn_bReadAllFromDisk(g_aFileEntryArray[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry].Name,
+                                1);
                             g_LoadingGame = 1;
                         }
                         else

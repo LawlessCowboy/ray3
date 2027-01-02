@@ -373,7 +373,8 @@ int SVG_fn_s32DestroySaveGame(int _iPort, int _iSlot, char* _szSonyCompliantDirN
     {
         for (s32Count = 0; s32Count < iResult; s32Count++)
         {
-            SVG_M_vRetrySceMcOperationScoped(sceMcDelete(_iPort, _iSlot, (char*)((anon_0*)((unsigned int)a18_stGetDirTable + s32Count * sizeof(anon_0)))->EntryName));
+            SVG_M_vRetrySceMcOperationScoped(sceMcDelete(_iPort, _iSlot,
+                (char*)((anon_0*)((unsigned int)a18_stGetDirTable + s32Count * sizeof(anon_0)))->EntryName));
 
             if (gs_bSceMcOpIsSuccessful)
             {
@@ -462,9 +463,11 @@ int SVG_fn_s32CreateIconFilesForSave(int _iPort, int _iSlot, char* _szSonyCompli
         {
             sprintf(szFileName, "%s/%s", _szSonyCompliantDirName, SVG_gs_a3_stIconDesc[s32Count].szFileNameSave);
 
-            if (!SVG_fn_s32ReadNextName(_iPort, _iSlot, szFileName, 0, 0) || SVG_gs_a3_stIconDesc[s32Count].u32Size != SVG_fn_s32GetFileSize(_iPort, _iSlot, szFileName))
+            if (!SVG_fn_s32ReadNextName(_iPort, _iSlot, szFileName, 0, 0)
+                || SVG_gs_a3_stIconDesc[s32Count].u32Size != SVG_fn_s32GetFileSize(_iPort, _iSlot, szFileName))
             {
-                if (SVG_fn_s32WriteToFile(_iPort, _iSlot, szFileName, (void*)SVG_gs_a3_stIconDesc[s32Count].pData, SVG_gs_a3_stIconDesc[s32Count].u32Size) != 1)
+                if (SVG_fn_s32WriteToFile(_iPort, _iSlot, szFileName, (void*)SVG_gs_a3_stIconDesc[s32Count].pData,
+                    SVG_gs_a3_stIconDesc[s32Count].u32Size) != 1)
                     return 0;
             }
         }
@@ -789,7 +792,9 @@ int SVG_fn_s32GetFileCoherence2(int _iPort, int _iSlot, char* _szFileName)
 
     if (SVG_fn_s32GetFileInfo(_iPort, _iSlot, CompleteFilename, &Res) == 1)
     {
-        if (gFileInfo2._Create.Sec == Res._Create.Sec && gFileInfo2._Create.Min == Res._Create.Min && gFileInfo2._Create.Hour == Res._Create.Hour && gFileInfo2._Create.Day == Res._Create.Day && gFileInfo2._Create.Month == Res._Create.Month && gFileInfo2._Create.Year == Res._Create.Year)
+        if (gFileInfo2._Create.Sec == Res._Create.Sec && gFileInfo2._Create.Min == Res._Create.Min
+            && gFileInfo2._Create.Hour == Res._Create.Hour && gFileInfo2._Create.Day == Res._Create.Day
+            && gFileInfo2._Create.Month == Res._Create.Month && gFileInfo2._Create.Year == Res._Create.Year)
         {
             return 1;
         }
@@ -807,7 +812,8 @@ int SVG_fn_s32GetFileCoherence(int _iPort, int _iSlot, char* _szFileName)
 
     sprintf(CompleteFilename, "%s", _szFileName, _szFileName);
 
-    if (gFileInfo._Create.Sec == 0 && gFileInfo._Create.Min == 0 && gFileInfo._Create.Hour == 0 && gFileInfo._Create.Day == 0 && gFileInfo._Create.Month == 0 && gFileInfo._Create.Year == 0)
+    if (gFileInfo._Create.Sec == 0 && gFileInfo._Create.Min == 0 && gFileInfo._Create.Hour == 0 && gFileInfo._Create.Day == 0
+        && gFileInfo._Create.Month == 0 && gFileInfo._Create.Year == 0)
     {
 
         return 1;
@@ -815,7 +821,9 @@ int SVG_fn_s32GetFileCoherence(int _iPort, int _iSlot, char* _szFileName)
 
     if (SVG_fn_s32GetFileInfo(_iPort, _iSlot, CompleteFilename, &Res) == 1)
     {
-        if (gFileInfo._Create.Sec == Res._Create.Sec && gFileInfo._Create.Min == Res._Create.Min && gFileInfo._Create.Hour == Res._Create.Hour && gFileInfo._Create.Day == Res._Create.Day && gFileInfo._Create.Month == Res._Create.Month && gFileInfo._Create.Year == Res._Create.Year)
+        if (gFileInfo._Create.Sec == Res._Create.Sec && gFileInfo._Create.Min == Res._Create.Min
+            && gFileInfo._Create.Hour == Res._Create.Hour && gFileInfo._Create.Day == Res._Create.Day
+            && gFileInfo._Create.Month == Res._Create.Month && gFileInfo._Create.Year == Res._Create.Year)
         {
             return 1;
         }

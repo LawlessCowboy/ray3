@@ -101,9 +101,11 @@ tdstNodeInterpret_* fn_p_stPrepareMorph(HIE_tdstSuperObject_* p_SuperObjPerso, t
     xStart = 0.0f;
     xEnd = 1.0f;
 
-    if (MOR_fn_xPrepareMorph(p_SuperObjPerso, stValue[0].uDummy.uParam.wValue, &xEndIndexInObjectTable, 1, stValue[2].uDummy.uParam.lValue, &xStart, &xEnd, stValue[3].uDummy.uParam.cValue, stValue[4].uDummy.uParam.wValue) == -1)
+    if (MOR_fn_xPrepareMorph(p_SuperObjPerso, stValue[0].uDummy.uParam.wValue, &xEndIndexInObjectTable, 1,
+        stValue[2].uDummy.uParam.lValue, &xStart, &xEnd, stValue[3].uDummy.uParam.cValue, stValue[4].uDummy.uParam.wValue) == -1)
     {
-        Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires two objects with the same number of points"); Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires two objects with the same number of points");
+        Erm_fn_ClearLastError(0);
     }
 
     return p_stTree;
@@ -168,7 +170,8 @@ tdstNodeInterpret_* fn_p_stPrepareMorphMT(HIE_tdstSuperObject_* p_SuperObjPerso,
     xChannelIndex = stValue[3].uDummy.uParam.wValue;
     xStartIndexInObjectTable = stValue[0].uDummy.uParam.wValue;
 
-    iMaxArraySize = (unsigned char)(((tdstArray_ *)((char *)p_stMind->p_stDsgMem->p_cDsgMemBuffer + p_stMind->p_stDsgMem->p_p_stDsgVar[0]->p_stDsgVarInfo[ucArrayId_EndObject].ulOffsetInDsgMem))->ucMaxSize);
+    iMaxArraySize = (unsigned char)(((tdstArray_ *)((char *)p_stMind->p_stDsgMem->p_cDsgMemBuffer
+        + p_stMind->p_stDsgMem->p_p_stDsgVar[0]->p_stDsgVarInfo[ucArrayId_EndObject].ulOffsetInDsgMem))->ucMaxSize);
 
     if (iMaxArraySize > 10)
     {
@@ -190,9 +193,11 @@ tdstNodeInterpret_* fn_p_stPrepareMorphMT(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
     }
 
-    if (MOR_fn_xPrepareMorph(p_SuperObjPerso, xStartIndexInObjectTable, &axEndIndexInObjectTable[0], iMaxArraySize, iNbMillisecond, &axStart[0], &axEnd[0], ucMorphType, xChannelIndex) == -1)
+    if (MOR_fn_xPrepareMorph(p_SuperObjPerso, xStartIndexInObjectTable, &axEndIndexInObjectTable[0], iMaxArraySize,
+        iNbMillisecond, &axStart[0], &axEnd[0], ucMorphType, xChannelIndex) == -1)
     {
-        Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Multi target Morphing failed"); Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Multi target Morphing failed");
+        Erm_fn_ClearLastError(0);
     }
 
     return p_stTree;
@@ -221,7 +226,9 @@ tdstNodeInterpret_* fn_p_stStopMorph(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
         break;
 
     case eProc_StopAllMorph:
-        for (p_stMorph = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList->hFirstElementDyn, p_stMorph_Next = p_stMorph ? p_stMorph->hNextBrotherDyn : NULL; p_stMorph; p_stMorph = p_stMorph_Next, p_stMorph_Next = p_stMorph ? p_stMorph->hNextBrotherDyn : NULL)
+        for (p_stMorph = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList->hFirstElementDyn,
+            p_stMorph_Next = p_stMorph ? p_stMorph->hNextBrotherDyn : NULL; p_stMorph; p_stMorph = p_stMorph_Next,
+            p_stMorph_Next = p_stMorph ? p_stMorph->hNextBrotherDyn : NULL)
         {
             MOR_fn_xStopMorph(p_SuperObjPerso, p_stMorph->uwChannelNumber);
         }
@@ -251,7 +258,9 @@ tdstNodeInterpret_* fn_p_stMorphing(HIE_tdstSuperObject_* p_SuperObjPerso, tdstN
        without narrowing it to short (as for short arguments elsewhere, the retail
        compiler omits the conversion our MWCC emits), while fn_p_stMorphingMT needs
        the true short parameter declared above. */
-    short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, int _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType);
+    short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, int _xStartIndexInObjectTable,
+        short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex,
+        unsigned char _ucMorphType);
     tdstGetSetParam_ stValue[4];
     float xRatio;
     HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -281,7 +290,8 @@ tdstNodeInterpret_* fn_p_stMorphing(HIE_tdstSuperObject_* p_SuperObjPerso, tdstN
 
     if (MOR_fn_xMorphing(p_SuperObjPerso, xStartIndexInObjectTable - 1, &xEndIndexInObjectTable, 1, &xRatio, xChannelIndex, 2) == -1)
     {
-        Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires two objects with the same number of points"); Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires two objects with the same number of points");
+        Erm_fn_ClearLastError(0);
     }
 
     return p_stTree;
@@ -339,7 +349,8 @@ tdstNodeInterpret_* fn_p_stMorphingMT(HIE_tdstSuperObject_* p_SuperObjPerso, tds
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree + 1, &stValue[1]);
 
-    p_stArray = (tdstArray_ *)((char *)p_stMind1->p_stDsgMem->p_cDsgMemBuffer + p_stMind1->p_stDsgMem->p_p_stDsgVar[0]->p_stDsgVarInfo[ucArrayId1].ulOffsetInDsgMem);
+    p_stArray = (tdstArray_ *)((char *)p_stMind1->p_stDsgMem->p_cDsgMemBuffer
+        + p_stMind1->p_stDsgMem->p_p_stDsgVar[0]->p_stDsgVarInfo[ucArrayId1].ulOffsetInDsgMem);
     xChannelIndex = stValue[1].uDummy.uParam.wValue;
     j = p_stArray->ucMaxSize;
     iMaxArraySize = j;
@@ -366,7 +377,8 @@ tdstNodeInterpret_* fn_p_stMorphingMT(HIE_tdstSuperObject_* p_SuperObjPerso, tds
 
     if (MOR_fn_xMorphing(p_SuperObjPerso, xStartIndexInObjectTable, axEndIndexInObjectTable, iMaxArraySize, axRatio, xChannelIndex, 2) == -1)
     {
-        Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires objects with the same number of points"); Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires objects with the same number of points");
+        Erm_fn_ClearLastError(0);
     }
 
     return p_stTree;

@@ -76,7 +76,13 @@ void MTH_fn_vVectorPlaneProjection(MTH3D_tdstVector_* _p_stResult, MTH3D_tdstVec
     if (_p_stProjDirection != _p_stPlaneNorm)
     {
         float xAX, xBX, xAY, xBY, xAZ, xBZ;
-        xBX = _p_stPlaneNorm->xX; xAX = _p_stProjDirection->xX; xBY = _p_stPlaneNorm->xY; xAY = _p_stProjDirection->xY; xBZ = _p_stPlaneNorm->xZ; xAZ = _p_stProjDirection->xZ; MTH_DOT3_TO(xDotProduct, xAX, xBX, xAY, xBY, xAZ, xBZ)
+        xBX = _p_stPlaneNorm->xX;
+        xAX = _p_stProjDirection->xX;
+        xBY = _p_stPlaneNorm->xY;
+        xAY = _p_stProjDirection->xY;
+        xBZ = _p_stPlaneNorm->xZ;
+        xAZ = _p_stProjDirection->xZ;
+        MTH_DOT3_TO(xDotProduct, xAX, xBX, xAY, xBY, xAZ, xBZ)
     }
     else
         xDotProduct = 1.0f;
@@ -86,7 +92,13 @@ void MTH_fn_vVectorPlaneProjection(MTH3D_tdstVector_* _p_stResult, MTH3D_tdstVec
         {
             float xAX, xBX, xAY, xBY, xAZ, xBZ;
             float xDot;
-            xBX = _p_stPlaneNorm->xX; xAX = _p_stSource->xX; xBY = _p_stPlaneNorm->xY; xAY = _p_stSource->xY; xBZ = _p_stPlaneNorm->xZ; xAZ = _p_stSource->xZ; MTH_DOT3_TO(xDot, xAX, xBX, xAY, xBY, xAZ, xBZ) xAlpha = -xDot;
+            xBX = _p_stPlaneNorm->xX;
+            xAX = _p_stSource->xX;
+            xBY = _p_stPlaneNorm->xY;
+            xAY = _p_stSource->xY;
+            xBZ = _p_stPlaneNorm->xZ;
+            xAZ = _p_stSource->xZ;
+            MTH_DOT3_TO(xDot, xAX, xBX, xAY, xBY, xAZ, xBZ) xAlpha = -xDot;
         }
         xAlpha /= xDotProduct;
 
@@ -120,7 +132,9 @@ inline float MTH_xSqrt(float _xValue)
 inline float MTH3D_xSqrVector(MTH3D_tdstVector_* _p_stV)
 {
     float xX, xY, xZ, xResult;
-    xX = _p_stV->xX; xY = _p_stV->xY; xZ = _p_stV->xZ;
+    xX = _p_stV->xX;
+    xY = _p_stV->xY;
+    xZ = _p_stV->xZ;
     asm { mula.s xX, xX }
     asm { madda.s xY, xY }
     asm { madd.s xResult, xZ, xZ }
@@ -130,7 +144,12 @@ inline float MTH3D_xSqrVector(MTH3D_tdstVector_* _p_stV)
 inline float MTH3D_xDotProductVector(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
     float xResult, xBZ, xAZ, xBY, xAY, xBX, xAX;
-    xBX = _p_stB->xX; xAX = _p_stA->xX; xBY = _p_stB->xY; xAY = _p_stA->xY; xBZ = _p_stB->xZ; xAZ = _p_stA->xZ;
+    xBX = _p_stB->xX;
+    xAX = _p_stA->xX;
+    xBY = _p_stB->xY;
+    xAY = _p_stA->xY;
+    xBZ = _p_stB->xZ;
+    xAZ = _p_stA->xZ;
     asm { mula.s xAX, xBX }
     asm { madda.s xAY, xBY }
     asm { madd.s xResult, xAZ, xBZ }
@@ -140,7 +159,10 @@ inline float MTH3D_xDotProductVector(MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector
 inline float MTH_xMulSubMul(float* _p_xA, float* _p_xB, float* _p_xC, float* _p_xD)
 {
     float xResult, xD, xC, xB, xA;
-    xB = *_p_xB; xA = *_p_xA; xD = *_p_xD; xC = *_p_xC;
+    xB = *_p_xB;
+    xA = *_p_xA;
+    xD = *_p_xD;
+    xC = *_p_xC;
     asm { mula.s xA, xB }
     asm { msub.s xResult, xC, xD }
     return xResult;
@@ -188,7 +210,8 @@ MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_s
           && MTH_xAbs(_p_stSrcUnitVector->xZ - _p_stImaUnitVector->xZ) < 1.0e-5f
           )
         {
-            _p_stResult->m_xAngle = 0.0f; MTH3D_M_vNullVector(&_p_stResult->m_stAxis);
+            _p_stResult->m_xAngle = 0.0f;
+            MTH3D_M_vNullVector(&_p_stResult->m_stAxis);
         }
         else
         {
@@ -213,7 +236,8 @@ MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(MTH_stRotation* _p_s
         }
         else if (xCos >= 1.0f)
         {
-            _p_stResult->m_xAngle = 0.0f; MTH3D_M_vNullVector(&_p_stResult->m_stAxis);
+            _p_stResult->m_xAngle = 0.0f;
+            MTH3D_M_vNullVector(&_p_stResult->m_stAxis);
         }
         else
         {
@@ -241,12 +265,21 @@ MTH3D_tdstVector_* MTH_p_stRotationMulVector(MTH_stRotation* _p_stRotation, MTH3
     xSin = sinf(xAngle);
     p_stAxis = &_p_stRotation->m_stAxis;
 
-    if (&VectTmp == p_stAxis || &VectTmp == _p_stSource) { MTH3D_vCrossProductVectorWithoutBuffer(&stTmp1, p_stAxis, _p_stSource); MTH3D_vCopyVector(&VectTmp, &stTmp1); } else { MTH3D_vCrossProductVectorWithoutBuffer(&VectTmp, p_stAxis, _p_stSource); }
+    if (&VectTmp == p_stAxis || &VectTmp == _p_stSource)
+    {
+        MTH3D_vCrossProductVectorWithoutBuffer(&stTmp1, p_stAxis, _p_stSource);
+        MTH3D_vCopyVector(&VectTmp, &stTmp1);
+    }
+    else
+    {
+        MTH3D_vCrossProductVectorWithoutBuffer(&VectTmp, p_stAxis, _p_stSource);
+    }
     MTH3D_M_vMulScalarVector(&VectTmp, xSin, &VectTmp);
 
     xValue = MTH3D_xDotProductVector(p_stAxis, _p_stSource);
     xValue = (1.0f - xCos) * xValue;
-    MTH3D_vCopyVector(&stTmp0, p_stAxis); MTH3D_M_vMulScalarVector(&stTmp0, xValue, &stTmp0);
+    MTH3D_vCopyVector(&stTmp0, p_stAxis);
+    MTH3D_M_vMulScalarVector(&stTmp0, xValue, &stTmp0);
 
     if (_p_stSource != _p_stResult)
         MTH3D_vCopyVector(_p_stResult, _p_stSource);

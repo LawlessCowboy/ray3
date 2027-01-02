@@ -382,7 +382,10 @@ void fn_vInitDeadLoop(void)
         }
 
         g_stEngineStructure.bResurection = 0;
-        g_a_hSOCurrentMainSector[0] = 0; g_a_hSOCurrentMainSector[1] = 0; g_a_hSOCurrentMainSector[2] = 0; g_a_hSOCurrentMainSector[3] = 0;
+        g_a_hSOCurrentMainSector[0] = 0;
+        g_a_hSOCurrentMainSector[1] = 0;
+        g_a_hSOCurrentMainSector[2] = 0;
+        g_a_hSOCurrentMainSector[3] = 0;
         GLI_cGlobalFogIsOn = 0;
         GLI_vInitWaterplaneModule();
     }
@@ -454,13 +457,17 @@ void fn_vReinitTheMap(void)
     GLI_cGlobalFogIsOn = 0;
     SPO_ReinitSuperimposedArray();
     iNumLoop = 0;
-    g_a_hSOCurrentMainSector[0] = 0; g_a_hSOCurrentMainSector[1] = 0; g_a_hSOCurrentMainSector[2] = 0; g_a_hSOCurrentMainSector[3] = 0;
+    g_a_hSOCurrentMainSector[0] = 0;
+    g_a_hSOCurrentMainSector[1] = 0;
+    g_a_hSOCurrentMainSector[2] = 0;
+    g_a_hSOCurrentMainSector[3] = 0;
 
     IPT_fn_vActivateAllEntryElements();
     TFMT_vInitTextAfficheStructure();
     AGO_vInit();
 
-    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++) GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], 1);
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++)
+        GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], 1);
 
     fn_vStartEngineClock();
     if (g_bFrozenWhenStart)
@@ -502,12 +509,16 @@ unsigned char EngineIsFrozen(void)
 
 inline void MTH3D_M_vAddVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
-    VectDest->xX = VectA->xX + VectB->xX; VectDest->xY = VectA->xY + VectB->xY; VectDest->xZ = VectA->xZ + VectB->xZ;
+    VectDest->xX = VectA->xX + VectB->xX;
+    VectDest->xY = VectA->xY + VectB->xY;
+    VectDest->xZ = VectA->xZ + VectB->xZ;
 }
 
 inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
-    VectDest->xX = VectA->xX - VectB->xX; VectDest->xY = VectA->xY - VectB->xY; VectDest->xZ = VectA->xZ - VectB->xZ;
+    VectDest->xX = VectA->xX - VectB->xX;
+    VectDest->xY = VectA->xY - VectB->xY;
+    VectDest->xZ = VectA->xZ - VectB->xZ;
 }
 
 void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject_* p_stSuperObj, MTH3D_tdstVector_* p_stVector, unsigned int ulObstacleType, int ulMTIndex)

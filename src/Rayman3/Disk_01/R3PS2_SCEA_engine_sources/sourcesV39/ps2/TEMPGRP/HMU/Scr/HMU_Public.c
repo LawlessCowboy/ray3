@@ -102,7 +102,8 @@ void HMU_fn_vInitNormalFixMemory(unsigned int _ulNormalMemSize)
 {
     HMU_fn_vEnterCriticalSection();
 
-    Mmg_fn_vInitSpecificBlock(E_ucHMUFixNormalMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId], _ulNormalMemSize, 100000, 4, 13);
+    Mmg_fn_vInitSpecificBlock(E_ucHMUFixNormalMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId],
+        _ulNormalMemSize, 100000, 4, 13);
 
     HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUFixNormalMemoryBlock] = 0;
     HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUFixNormalMemoryBlock] = 1;
@@ -114,7 +115,8 @@ void HMU_fn_vInitTempFixMemory(unsigned int _ulTempMemSize)
 {
     HMU_fn_vEnterCriticalSection();
 
-    Mmg_fn_vInitSpecificBlock(E_ucHMUFixTempMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId], _ulTempMemSize, 100000, 4, 12);
+    Mmg_fn_vInitSpecificBlock(E_ucHMUFixTempMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId],
+        _ulTempMemSize, 100000, 4, 12);
 
     HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUFixTempMemoryBlock] = 0;
     HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUFixTempMemoryBlock] = 1;
@@ -126,7 +128,8 @@ void HMU_fn_vInitNormalLevelMemory(unsigned int _ulNormalMemSize)
 {
     HMU_fn_vEnterCriticalSection();
 
-    Mmg_fn_vInitSpecificBlock(E_ucHMULevelNormalMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId], _ulNormalMemSize, 100000, 4, 13);
+    Mmg_fn_vInitSpecificBlock(E_ucHMULevelNormalMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId],
+        _ulNormalMemSize, 100000, 4, 13);
 
     HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMULevelNormalMemoryBlock] = 0;
     HMU_g_stMemoryStructure.bIsInitialized[E_ucHMULevelNormalMemoryBlock] = 1;
@@ -138,7 +141,8 @@ void HMU_fn_vInitTempLevelMemory(unsigned int _ulTempMemSize)
 {
     HMU_fn_vEnterCriticalSection();
 
-    Mmg_fn_vInitSpecificBlock(E_ucHMULevelTempMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId], _ulTempMemSize, 100000, 4, 12);
+    Mmg_fn_vInitSpecificBlock(E_ucHMULevelTempMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId],
+        _ulTempMemSize, 100000, 4, 12);
 
     HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMULevelTempMemoryBlock] = 0;
     HMU_g_stMemoryStructure.bIsInitialized[E_ucHMULevelTempMemoryBlock] = 1;
@@ -225,7 +229,8 @@ void HMU_fn_vInitNormalTransition1Memory(unsigned int _ulNormalMemSize)
 {
     HMU_fn_vEnterCriticalSection();
 
-    Mmg_fn_vInitSpecificBlock(E_ucHMUTransition1NormalMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId], _ulNormalMemSize, 100000, 4, 13);
+    Mmg_fn_vInitSpecificBlock(E_ucHMUTransition1NormalMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId],
+        _ulNormalMemSize, 100000, 4, 13);
 
     HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUTransition1NormalMemoryBlock] = 0;
     HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUTransition1NormalMemoryBlock] = 1;
@@ -237,7 +242,8 @@ void HMU_fn_vInitTempTransition1Memory(unsigned int _ulTempMemSize)
 {
     HMU_fn_vEnterCriticalSection();
 
-    Mmg_fn_vInitSpecificBlock(E_ucHMUTransition1TempMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId], _ulTempMemSize, 100000, 4, 12);
+    Mmg_fn_vInitSpecificBlock(E_ucHMUTransition1TempMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId],
+        _ulTempMemSize, 100000, 4, 12);
 
     HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUTransition1TempMemoryBlock] = 0;
     HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUTransition1TempMemoryBlock] = 1;
@@ -249,7 +255,8 @@ void HMU_fn_vInitNormalTransition2Memory(unsigned int _ulNormalMemSize)
 {
     HMU_fn_vEnterCriticalSection();
 
-    Mmg_fn_vInitSpecificBlock(E_ucHMUTransition2NormalMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId], _ulNormalMemSize, 100000, 4, 13);
+    Mmg_fn_vInitSpecificBlock(E_ucHMUTransition2NormalMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId],
+        _ulNormalMemSize, 100000, 4, 13);
 
     HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUTransition2NormalMemoryBlock] = 0;
     HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUTransition2NormalMemoryBlock] = 1;
@@ -261,7 +268,8 @@ void HMU_fn_vInitTempTransition2Memory(unsigned int _ulTempMemSize)
 {
     HMU_fn_vEnterCriticalSection();
 
-    Mmg_fn_vInitSpecificBlock(E_ucHMUTransition2TempMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId], _ulTempMemSize, 100000, 4, 12);
+    Mmg_fn_vInitSpecificBlock(E_ucHMUTransition2TempMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId],
+        _ulTempMemSize, 100000, 4, 12);
 
     HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUTransition2TempMemoryBlock] = 0;
     HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUTransition2TempMemoryBlock] = 1;
@@ -329,7 +337,8 @@ void HMU_fn_vInitBinaryMemory(unsigned int _ulNormalMemSize)
 {
     HMU_fn_vEnterCriticalSection();
 
-    Mmg_fn_vInitSpecificBlock(E_ucHMUBinaryMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId], _ulNormalMemSize, 100000, 4, 12);
+    Mmg_fn_vInitSpecificBlock(E_ucHMUBinaryMemoryBlock, g_ucHMUModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucHMUModuleId],
+        _ulNormalMemSize, 100000, 4, 12);
 
     HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUBinaryMemoryBlock] = 0;
     HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUBinaryMemoryBlock] = 1;
@@ -360,7 +369,8 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc)
     }
     if (u32Size == 0)
     {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(10, g_ucHMUModuleId, 0, 4, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(10, g_ucHMUModuleId, 0, 4, -1, 255, 255, NULL);
     }
     if (bTempMalloc)
     {
@@ -380,12 +390,14 @@ void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc)
             p_vReturn = fn_p_vGenAlloc(u32Size, 0);
             if (p_vReturn == NULL)
             {
-                Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(10, g_ucHMUModuleId, 0, 6, -1, 255, 255, NULL);
+                Erm_fn_ClearLastError(0);
+                Erm_fn_v_UpdateLastError(10, g_ucHMUModuleId, 0, 6, -1, 255, 255, NULL);
             }
         }
         else
         {
-            Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(10, g_ucHMUModuleId, 0, 8, -1, 255, 255, NULL);
+            Erm_fn_ClearLastError(0);
+            Erm_fn_v_UpdateLastError(10, g_ucHMUModuleId, 0, 8, -1, 255, 255, NULL);
         }
     }
     Mmg_fn_vEnableAllocationError();

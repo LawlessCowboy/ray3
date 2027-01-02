@@ -307,7 +307,8 @@ void ClearVRAM(unsigned char r, unsigned char g, unsigned char b, unsigned char 
     sceGifPkAddGsData(&gif_pkt, 6);
     sceGifPkAddGsData(&gif_pkt, 0);
 
-    sceGifPkAddGsData(&gif_pkt, (unsigned long)r | ((unsigned long)g << 8) | ((unsigned long)b << 16) | ((unsigned long)a << 24) | ((unsigned long)0x3f800000 << 32));
+    sceGifPkAddGsData(&gif_pkt,
+        (unsigned long)r | ((unsigned long)g << 8) | ((unsigned long)b << 16) | ((unsigned long)a << 24) | ((unsigned long)0x3f800000 << 32));
     sceGifPkAddGsData(&gif_pkt, 1);
 
     sceGifPkAddGsData(&gif_pkt, 0);

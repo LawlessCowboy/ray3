@@ -147,7 +147,8 @@ void fn_vSetActionParamp_stVertex(unsigned char ucN, HIE_tdstSuperObject_* p_Sup
         p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stIntelligence;
     else
         p_stIntelligence = fn_p_stGetMindOfPerso(p_SuperObjPerso)->p_stReflex;
-    MTH3D_M_vCopyVector(&p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].stVectorValue, p_stVertex);
+    MTH3D_M_vCopyVector(&p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].stVectorValue,
+        p_stVertex);
 }
 
 MTH3D_tdstVector_* fn_p_stGetActionParamp_stVertex(unsigned char ucN, HIE_tdstSuperObject_* p_SuperObjPerso)

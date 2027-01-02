@@ -397,7 +397,8 @@ int MC_SaveSettingsOnLock(int _iPort, int _iSlot, char* _szSonyCompliantName, ch
     char str[512];
     Bidon = 0;
     ulValue = 0;
-    Exit = 0; Retry = 0;
+    Exit = 0;
+    Retry = 0;
     sprintf(str, "%s/%s", _szSonyCompliantName, _szSonyCompliantName);
     do
     {
@@ -470,7 +471,8 @@ int MC_SaveSettingsOnEmpty(int _iPort, int _iSlot, char* _szSonyCompliantName, c
     unsigned int ulValue;
     int ReturnValue;
     ulValue = 0;
-    Exit = 0; Retry = 0;
+    Exit = 0;
+    Retry = 0;
     do
     {
         Exit = 0;
@@ -538,7 +540,8 @@ int MC_SaveSettingsPart1(int _iPort, int _iSlot, char* _szSonyCompliantName, cha
     unsigned int ulValue;
     int ReturnValue;
     ulValue = 0;
-    Exit = 0; Retry = 0;
+    Exit = 0;
+    Retry = 0;
     do
     {
         Exit = 0;
@@ -602,7 +605,8 @@ int MC_LoadSettings(int _iPort, int _iSlot, char* _szSonyCompliantName, char* _s
     unsigned int ulValue;
     int ReturnValue;
     ulValue = 0;
-    Exit = 0; Retry = 0;
+    Exit = 0;
+    Retry = 0;
     do
     {
         Exit = 0;
@@ -684,7 +688,8 @@ int MC_LoadGame(int _iPort, int _iSlot, char* _szSonyCompliantName, char* _szTit
     unsigned int ulValue;
     int ReturnValue;
     ulValue = 0;
-    Exit = 0; Retry = 0;
+    Exit = 0;
+    Retry = 0;
     do
     {
         Exit = 0;
@@ -777,7 +782,8 @@ int MC_NewGameSaveOnEmpty(int _iPort, int _iSlot, char* _szSonyCompliantName, ch
     unsigned int ulValue;
     int ReturnValue;
     ulValue = 0;
-    Exit = 0; Retry = 0;
+    Exit = 0;
+    Retry = 0;
     sprintf(str, "%s/%s", _szSonyCompliantName, _szSonyCompliantName);
     do
     {
@@ -851,7 +857,8 @@ int MC_NewGameSaveOnLock(int _iPort, int _iSlot, char* _szSonyCompliantName, cha
     unsigned int ulValue;
     int ReturnValue;
     ulValue = 0;
-    Exit = 0; Retry = 0;
+    Exit = 0;
+    Retry = 0;
     sprintf(str, "%s/%s", _szSonyCompliantName, _szSonyCompliantName);
     do
     {
@@ -931,7 +938,8 @@ int MC_NewGameLoad(int _iPort, int _iSlot, char* _szSonyCompliantName, char* _sz
     char str[255];
     Bidon = 0;
     ulValue = 0;
-    Exit = 0; Retry = 0;
+    Exit = 0;
+    Retry = 0;
     sprintf(str, "%s/%s", _szSonyCompliantName, _szSonyCompliantName);
     do
     {

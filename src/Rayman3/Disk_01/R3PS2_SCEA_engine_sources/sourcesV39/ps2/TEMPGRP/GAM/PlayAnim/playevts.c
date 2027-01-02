@@ -958,7 +958,8 @@ void fn_vPlayEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* p_stSuperObject)
     {
         if (fn_scGetSpeedInState(h_State) > 0)
         {
-            while (p_stAnim->ucNumberOfEvents != h_3dData->ucNextEvent && p_stEvent[h_3dData->ucNextEvent].uwFrameNumber <= (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame))
+            while (p_stAnim->ucNumberOfEvents != h_3dData->ucNextEvent
+                && p_stEvent[h_3dData->ucNextEvent].uwFrameNumber <= (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame))
             {
                 if (((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] == 0)
                 {
@@ -967,14 +968,16 @@ void fn_vPlayEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* p_stSuperObject)
                 }
                 else if (((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] != 0xFF)
                 {
-                    ((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] = (char)((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] - 1;
+                    ((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] = (char)((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent]
+                        - 1;
                 }
                 h_3dData->ucNextEvent = (char)h_3dData->ucNextEvent + 1;
             }
         }
         else
         {
-            while (h_3dData->ucNextEvent != 0xFF && p_stEvent[h_3dData->ucNextEvent].uwFrameNumber >= (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame))
+            while (h_3dData->ucNextEvent != 0xFF
+                && p_stEvent[h_3dData->ucNextEvent].uwFrameNumber >= (unsigned short)MTH_M_xRealToLong(h_3dData->xCurrentFrame))
             {
                 if (((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] == 0)
                 {
@@ -983,7 +986,8 @@ void fn_vPlayEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* p_stSuperObject)
                 }
                 else if (((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] != 0xFF)
                 {
-                    ((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] = (char)((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] - 1;
+                    ((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent] = (char)((unsigned char*)h_3dData->d_ucEventActivation)[h_3dData->ucNextEvent]
+                        - 1;
                 }
                 h_3dData->ucNextEvent = (char)h_3dData->ucNextEvent - 1;
             }
@@ -1122,7 +1126,8 @@ void fn_vPlayEvent(tdstEvent_* p_stEvent, int iMode, HIE_tdstSuperObject_* p_stS
         int lEvent = (unsigned char)p_stEvent->p_stfEventInTBL->p_xEvent;
         if (lEvent >= 6 && lEvent < 14)
         {
-            HIE_tdstSuperObject_* hChannelSO = fn_hGetChannelSuperObject(p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData, p_stEvent->uwChannelNumber);
+            HIE_tdstSuperObject_* hChannelSO = fn_hGetChannelSuperObject(p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData,
+                p_stEvent->uwChannelNumber);
             if (hChannelSO != NULL)
             {
                 ulCustomBits = fn_ulStandardGameGetCustomBitsSO(p_stSuperObject);
@@ -1132,7 +1137,8 @@ void fn_vPlayEvent(tdstEvent_* p_stEvent, int iMode, HIE_tdstSuperObject_* p_stS
                     PLA_fn_vRefreshGlobalMatrixUnderCharacter(p_stSuperObject);
                     fn_vStandardGameSetCustomBitsSO(p_stSuperObject, ulCustomBits);
                 }
-                fn_v3dDataSetUserEventFlag(p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData, (unsigned char)(lEvent - 6), 1, hChannelSO->hGlobalMatrix);
+                fn_v3dDataSetUserEventFlag(p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData, (unsigned char)(lEvent - 6), 1,
+                    hChannelSO->hGlobalMatrix);
             }
         }
     }
@@ -1238,7 +1244,8 @@ void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdstSuperObject_* _hCharacter, tdst
             }
             else if (hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] != 0xFF)
             {
-                hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] = hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] - 1;
+                hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] = hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent]
+                    - 1;
             }
             hNewSubAnimInUse->ucNextEvent = (signed char)(hNewSubAnimInUse->ucNextEvent + 1);
         }
@@ -1306,7 +1313,9 @@ unsigned char PLA_bCheckDistForMorph(HIE_tdstSuperObject_* p_stActorSO)
         stDiff.v.xX -= stCamPos.v.xX;
         *pY -= stCamPos.v.xY;
         *pZ -= stCamPos.v.xZ;
-        xZ = *pZ; xY = *pY; xX = stDiff.v.xX;
+        xZ = *pZ;
+        xY = *pY;
+        xX = stDiff.v.xX;
         MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
         if (xNorm < xResult)
             xResult = xNorm;

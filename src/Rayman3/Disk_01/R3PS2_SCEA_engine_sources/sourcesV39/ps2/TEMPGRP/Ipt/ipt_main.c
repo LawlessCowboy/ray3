@@ -389,7 +389,10 @@ void IPT_fn_vActivateAllEntryElements(void)
     for (ulI = 0, hEntryElement = IPT_g_hInputStructure.d_stEntryElementArray;
          ulI < IPT_g_hInputStructure.ulNumberOfEntryElement;
          ulI++, hEntryElement++) {
-        if (hEntryElement != NULL) { hEntryElement->bIsActivate = 1; hEntryElement->lState = -2; }
+        if (hEntryElement != NULL) {
+            hEntryElement->bIsActivate = 1;
+            hEntryElement->lState = -2;
+        }
     }
 }
 
@@ -492,7 +495,8 @@ unsigned char IPT_fn_bChangeIPTValue(IPT_tdstEntryElement_* _hElement, unsigned 
         hPad = IPT_g_hInputStructure.a_stDevice[swPadNumber + 2].hDeviceHandle;
         if (hPad)
         {
-            for (i = 12; i < 28 && !(((IPT_g_ulPadAndJoyButtonFlag[i - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[i - 12]) && !((IPT_g_ulPadAndJoyButtonFlag[i - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[i - 12])); i++)
+            for (i = 12; i < 28 && !(((IPT_g_ulPadAndJoyButtonFlag[i - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[i - 12])
+                && !((IPT_g_ulPadAndJoyButtonFlag[i - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[i - 12])); i++)
                 ;
             if (i < 28)
             {
@@ -639,7 +643,8 @@ unsigned char IPT_fn_ucScanForAnASCIIKey(void)
 
 signed char IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
 {
-    return INO_fn_cPreCreateConstantFFBEffect(IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue, xFadeInTime, xConstantValue, xConstantTime, xFadeOutStopValue, xFadeOutTime);
+    return INO_fn_cPreCreateConstantFFBEffect(IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue,
+        xFadeInTime, xConstantValue, xConstantTime, xFadeOutStopValue, xFadeOutTime);
 }
 
 void IPT_fn_vDeletePreCreatedConstantFFBEffect(unsigned char ucPadNumber, signed char cEffectNumber)
@@ -669,7 +674,9 @@ void IPT_fn_vStopPreCreatedFFBEffect(unsigned int ulCurrentTime, unsigned char u
 
 signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
 {
-    return INO_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue, xFadeInTime, xConstantValue, xConstantTime, xFadeOutStopValue, xFadeOutTime);
+    return INO_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime,
+        IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue, xFadeInTime, xConstantValue,
+        xConstantTime, xFadeOutStopValue, xFadeOutTime);
 }
 
 void IPT_fn_vStopFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
@@ -689,7 +696,8 @@ void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
 
 signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime)
 {
-    return INO_fn_cStopFFBEffectWithFade(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber, xFadeOutStopValue, xFadeOutTime);
+    return INO_fn_cStopFFBEffectWithFade(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle,
+        cEffectNumber, xFadeOutStopValue, xFadeOutTime);
 }
 
 void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)

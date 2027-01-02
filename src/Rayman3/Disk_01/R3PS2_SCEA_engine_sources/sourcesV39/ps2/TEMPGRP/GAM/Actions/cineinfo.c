@@ -283,10 +283,12 @@ inline void CAM_fn_vInitArrayOfTransparentSuperObject(tdstCineinfo_* _hCineinfo)
 void CAM_fn_vCineinfoAlloc(tdstEngineObject_* _p_stObject)
 {
     if (!_p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (_p_stObject->h_Cineinfo) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
     _p_stObject->h_Cineinfo = fn_h_CineinfoRealAlloc();
     _p_stObject->h_Cineinfo->hInit = fn_h_InternalCineinfoRealAlloc();
@@ -336,22 +338,28 @@ void CAM_fn_vCineinfoAlloc(tdstEngineObject_* _p_stObject)
 void CAM_fn_vCineinfoFree(tdstEngineObject_* _p_stObject)
 {
     if (!_p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!_p_stObject->h_Cineinfo) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
     if (!_p_stObject->h_Cineinfo->hInit) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
     if (!_p_stObject->h_Cineinfo->hCurrent) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
     if (!_p_stObject->h_Cineinfo->hVisibility) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
     if (!_p_stObject->h_Cineinfo->hWork) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 }
 
@@ -431,12 +439,14 @@ void CAM_fn_vCineinfoInit(tdstEngineObject_* _p_stObject, tdeObjectTreeInit_ eOb
 
     if (!_p_stObject)
     {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     hCineinfo = _p_stObject->h_Cineinfo;
     if (!hCineinfo)
     {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
     switch (eObjectInit)
@@ -457,7 +467,8 @@ void CAM_fn_vCineinfoInit(tdstEngineObject_* _p_stObject, tdeObjectTreeInit_ eOb
         hSupObjectCamera = fn_h_StandardGameGetSuperObject(_p_stObject->h_StandardGame);
         if (!hSupObjectCamera)
         {
-            Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 16, -1, 255, 255, NULL);
+            Erm_fn_ClearLastError(0);
+            Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 16, -1, 255, 255, NULL);
         }
         CAM_fn_vSetCameraInList(hSupObjectCamera);
 
@@ -471,10 +482,12 @@ void CAM_fn_vCineinfoInit(tdstEngineObject_* _p_stObject, tdeObjectTreeInit_ eOb
 void CAM_fn_vCineinfoDesinit(tdstEngineObject_* _p_stObject)
 {
     if (!_p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!_p_stObject->h_Cineinfo) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 }
 
@@ -561,7 +574,9 @@ void fn_vInitAveragePositionDatasIfNecessary(tdstCineinfo_* _hCineinfo)
     for (ulIndex = 0; ulIndex < 8; ulIndex++)
     {
         _hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = xBaseTime;
-        _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f; _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f; _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
+        _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f;
+        _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f;
+        _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
         CAM_M_vCopyHistoryVector(_hCineinfo->AveragePosition.a_CheckedPos[ulIndex], *p_stVectorPos);
     }
 }
@@ -595,7 +610,9 @@ void CAM_fn_vAverageSpeed(tdstCineinfo_* _hCineinfo, float xTimeWindow, MTH3D_td
     fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
 
     xCurrentTime = 0;
-    p_result->xX = 0; p_result->xY = 0; p_result->xZ = 0;
+    p_result->xX = 0;
+    p_result->xY = 0;
+    p_result->xZ = 0;
 
     for (ulIndex = 0; ulIndex < 8; ulIndex++)
     {
@@ -634,7 +651,9 @@ void CAM_fn_vAveragePosition(tdstCineinfo_* _hCineinfo, float xTimeWindow, MTH3D
     fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
 
     xCurrentTime = 0;
-    p_result->xX = 0; p_result->xY = 0; p_result->xZ = 0;
+    p_result->xX = 0;
+    p_result->xY = 0;
+    p_result->xZ = 0;
 
     for (ulIndex = 0; ulIndex < 8; ulIndex++)
     {

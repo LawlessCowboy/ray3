@@ -98,9 +98,18 @@ void GLI_vSetFog2(float xBlendStart, float xDepthStart, float xBlendEnd, float x
         xZDepthEnd = xDepthEnd;
     }
 
-    if (p_stFogColor->xR < 0.0f) p_stFogColor->xR = 0.0f; else if (p_stFogColor->xR > 1.0f) p_stFogColor->xR = 1.0f;
-    if (p_stFogColor->xG < 0.0f) p_stFogColor->xG = 0.0f; else if (p_stFogColor->xG > 1.0f) p_stFogColor->xG = 1.0f;
-    if (p_stFogColor->xB < 0.0f) p_stFogColor->xB = 0.0f; else if (p_stFogColor->xB > 1.0f) p_stFogColor->xB = 1.0f;
+    if (p_stFogColor->xR < 0.0f)
+        p_stFogColor->xR = 0.0f;
+    else if (p_stFogColor->xR > 1.0f)
+        p_stFogColor->xR = 1.0f;
+    if (p_stFogColor->xG < 0.0f)
+        p_stFogColor->xG = 0.0f;
+    else if (p_stFogColor->xG > 1.0f)
+        p_stFogColor->xG = 1.0f;
+    if (p_stFogColor->xB < 0.0f)
+        p_stFogColor->xB = 0.0f;
+    else if (p_stFogColor->xB > 1.0f)
+        p_stFogColor->xB = 1.0f;
 
     GLI_vSetFogParameters(xZDepthStart2, xZDepthEnd, (float*)p_stFogColor);
 

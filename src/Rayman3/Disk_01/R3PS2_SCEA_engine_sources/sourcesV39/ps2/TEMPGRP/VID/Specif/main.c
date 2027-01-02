@@ -292,7 +292,20 @@ unsigned int movie(char* name, int interruptable, float fVolume)
 
     initAll(name, fVolume);
     readMpeg(&videoDec, readBuf, &infile, interruptable);
-    vagStop(); readBufDelete(readBuf); TerminateThread(videoDecTh); DeleteThread(videoDecTh); TerminateThread(defaultTh); DeleteThread(defaultTh); videoDecDelete(&videoDec); DesinitGlDevice(); strFileClose(&infile); for (i = 0; i < 8; i++) { if (a7_p_vBuffers64_Pointers[i]) fn_vFreeInBinaryPreservingTheCurrentMode(a7_p_vBuffers64_Pointers[i]); }
+    vagStop();
+    readBufDelete(readBuf);
+    TerminateThread(videoDecTh);
+    DeleteThread(videoDecTh);
+    TerminateThread(defaultTh);
+    DeleteThread(defaultTh);
+    videoDecDelete(&videoDec);
+    DesinitGlDevice();
+    strFileClose(&infile);
+    for (i = 0; i < 8; i++)
+    {
+        if (a7_p_vBuffers64_Pointers[i])
+            fn_vFreeInBinaryPreservingTheCurrentMode(a7_p_vBuffers64_Pointers[i]);
+    }
     return controller_val;
 }
 
@@ -340,7 +353,8 @@ int readMpeg(anon_2* vd, anon_0* rb, anon_8* file, int interruptable)
             count = strFileRead(file, put_ptr, 0x8000);
             if (count >= 0 && SND_g_iEnoughSound)
             {
-                readBufEndPut(rb, count); readrest -= count;
+                readBufEndPut(rb, count);
+                readrest -= count;
             }
             else if (g_start_it)
             {
@@ -418,9 +432,17 @@ void initAll(char* bsfilename, float fVolume)
     videoDecSetStream(&videoDec, 0, 0, videoCallback, readBuf);
     VID_g_iHasAudio = 0;
     lang = GAM_fn_iGetCurrentLanguageNb();
-    switch (lang) { case 0: case 1: case 2: case 3: case 4: break; default: lang = 1; break; }
+    switch (lang)
+    {
+        case 0: case 1: case 2: case 3: case 4:
+            break;
+        default:
+            lang = 1;
+            break;
+    }
     videoDecSetStream(&videoDec, 4, lang, vagCallbackLeft, readBuf);
-    vagInit(fVolume); InitGlDevice();
+    vagInit(fVolume);
+    InitGlDevice();
     ReferThreadStatus(GetThreadId(), &th_param);
     th_param.initPriority = th_param.currentPriority;
     th_param.entry = (void (*)(void*))defMain;
@@ -439,7 +461,8 @@ void initAll(char* bsfilename, float fVolume)
     th_param.status = 0x10;
     videoDecTh = CreateThread(&th_param);
     StartThread(videoDecTh, &videoDec);
-    while (strFileOpen(&infile, bsfilename) == 0) ; g_start_it = 0;
+    while (strFileOpen(&infile, bsfilename) == 0);
+    g_start_it = 0;
 }
 
 void defMain(void)
@@ -448,7 +471,8 @@ void defMain(void)
 
     while (1)
     {
-        ReferThreadStatus(GetThreadId(), &th_param); RotateThreadReadyQueue(th_param.currentPriority);
+        ReferThreadStatus(GetThreadId(), &th_param);
+        RotateThreadReadyQueue(th_param.currentPriority);
     }
 }
 

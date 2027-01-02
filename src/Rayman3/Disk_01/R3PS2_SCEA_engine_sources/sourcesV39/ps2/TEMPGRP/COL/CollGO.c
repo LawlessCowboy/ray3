@@ -190,7 +190,9 @@ inline float MTH4D_xSqrVector3(MTH4D_tdstVector_* p_stV)
 {
     float xX, xY, xZ, xResult;
 
-    xZ = p_stV->xZ; xY = p_stV->xY; xX = p_stV->xX;
+    xZ = p_stV->xZ;
+    xY = p_stV->xY;
+    xX = p_stV->xX;
     asm { mula.s xX, xX }
     asm { madda.s xY, xY }
     asm { madd.s xResult, xZ, xZ }
@@ -312,7 +314,8 @@ unsigned char COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(COL_tdstBoun
 
     xRadiusDinG = GEO_fn_xGetBoundingSphereRadius(_hDynamicGeometricObject) * MAT_fn_xGetMaxScaleTest(_p_stDynamicGeometricObjectMatrix);
     pResult = (MTH4D_tdstVector_*)0x70000000;
-    p_stTranslation = &_p_stStaticGeometricObjectMatrix->stTransformMatrix.stCol_3; p_stMax = &((COL_tdstParallelBox_*)_hStaticGeometricObject)->stMaxPoint;
+    p_stTranslation = &_p_stStaticGeometricObjectMatrix->stTransformMatrix.stCol_3;
+    p_stMax = &((COL_tdstParallelBox_*)_hStaticGeometricObject)->stMaxPoint;
     asm {
         .set noreorder
         mfc1 v0, xRadiusDinG
@@ -427,7 +430,8 @@ void COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(COL_tdstCollideObject_* _hG
     COL_g_stGVForCol.sParameter2 = _sParameter2;
 
 
-    if (_hGeometricObject1 == NULL || _hGeometricObject2 == NULL || _hGeometricObject1->xNbPoints == 0 || _hGeometricObject2->xNbPoints == 0 || _hGeometricObject1->xNbElements == 0 || _hGeometricObject2->xNbElements == 0)
+    if (_hGeometricObject1 == NULL || _hGeometricObject2 == NULL || _hGeometricObject1->xNbPoints == 0
+        || _hGeometricObject2->xNbPoints == 0 || _hGeometricObject1->xNbElements == 0 || _hGeometricObject2->xNbElements == 0)
         return;
 
 

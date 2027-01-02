@@ -72,8 +72,17 @@ struct stree : streebase {
         iterator(sTreeNode* po_Node) : iterator_base(po_Node) {}
         iterator(const iterator& ro_It) : iterator_base(ro_It._Ptr) {}
         V& operator*(void) const { return _Mynode()->m_oValue; }
-        iterator& operator++(void) { _Inc(); return *this; }
-        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
+        iterator& operator++(void)
+        {
+            _Inc();
+            return *this;
+        }
+        iterator operator++(int)
+        {
+            iterator oTmp = *this;
+            ++*this;
+            return oTmp;
+        }
         bool operator!=(const iterator& ro_It) const { return !(*this == ro_It); }
         sTreeNode* _Mynode(void) const { return (sTreeNode*)_Ptr; }
     };
@@ -198,7 +207,10 @@ struct smap {
 }
 
 struct CSoundSemaphoreInfo {
-    CSoundSemaphoreInfo(int s32_ObjectId, int s32_TypeId, int s32_HandleId) : ms32ObjectId(s32_ObjectId), ms32TypeId(s32_TypeId), ms32HandleId(s32_HandleId) {}
+    CSoundSemaphoreInfo(int s32_ObjectId, int s32_TypeId,
+        int s32_HandleId) : ms32ObjectId(s32_ObjectId), ms32TypeId(s32_TypeId), ms32HandleId(s32_HandleId)
+    {
+    }
     void* operator new(size_t ui_Size) { return usnd_malloc(ui_Size); }
     void operator delete(void* pv_Ptr) { usnd_free(pv_Ptr); }
     int ms32ObjectId; /* +0x0 */

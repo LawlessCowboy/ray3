@@ -288,11 +288,14 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor_* hCineActor)
                     PLA_fn_bSetNewState(hCharacter, h_Current3dData->h_CurrentCineActor->p_stStateAfterCine, 1, 0, 0, 0, 0.0f, 0);
                     if ((h_Current3dData->h_CurrentCineActor->bChangeComportEnd != 0) && (h_Current3dData->h_CurrentCineActor->p_stIntelEnd != NULL))
                     {
-                        CINE_fn_vChangeComport(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stIntelligence, h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
+                        CINE_fn_vChangeComport(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stIntelligence,
+                            h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
                     }
-                    if ((h_Current3dData->h_CurrentCineActor->bChangeReflexEnd != 0) && (h_Current3dData->h_CurrentCineActor->p_stReflexBegin != NULL))
+                    if ((h_Current3dData->h_CurrentCineActor->bChangeReflexEnd != 0)
+                        && (h_Current3dData->h_CurrentCineActor->p_stReflexBegin != NULL))
                     {
-                        CINE_fn_vChangeComport(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stReflex, h_Current3dData->h_CurrentCineActor->p_stReflexEnd);
+                        CINE_fn_vChangeComport(((tdstEngineObject_*)hCharacter->hLinkedObject.p_stCharacter)->h_Brain->p_stMind->p_stReflex,
+                            h_Current3dData->h_CurrentCineActor->p_stReflexEnd);
                     }
                 }
             }

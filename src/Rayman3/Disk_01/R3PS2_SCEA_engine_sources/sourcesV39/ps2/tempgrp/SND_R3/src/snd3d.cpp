@@ -201,7 +201,11 @@ struct stree : streebase {
         iterator(void) {}
         iterator(sTreeLink* po_Link) : iterator_base(po_Link) {}
         V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
-        iterator& operator++(void) { _Inc(); return *this; }
+        iterator& operator++(void)
+        {
+            _Inc();
+            return *this;
+        }
         bool operator==(const iterator& ro_It) const { return _Ptr == ro_It._Ptr; }
         bool operator!=(const iterator& ro_It) const { return !(*this == ro_It); }
     };
@@ -245,7 +249,10 @@ struct smap {
 };
 
 struct CStringIsLess {
-    bool operator()(const char* const& rpc_Left, const char* const& rpc_Right) const { return strcmp(rpc_Left, rpc_Right) < 0; }
+    bool operator()(const char* const& rpc_Left, const char* const& rpc_Right) const
+    {
+        return strcmp(rpc_Left, rpc_Right) < 0;
+    }
 };
 
 template <class T> struct CIdObjPtr {
@@ -593,7 +600,11 @@ struct TTypedVar : CVar {
     void f_vSetValue(T oValue);
 };
 
-template <> void TTypedVar<int>::f_vSetValue(int oValue) { m_oValue = oValue; f_vValueChanged(); }
+template <> void TTypedVar<int>::f_vSetValue(int oValue)
+{
+    m_oValue = oValue;
+    f_vValueChanged();
+}
 }
 
 /* The functions below are in their original source-line order (retail
@@ -711,7 +722,8 @@ int SND_fn_bGetLastTheme(_SND_tduRefEvt* p_RefEvt)
     bRet = 0;
     if (g_oLastSavedTheme.Id && p_RefEvt) {
         *p_RefEvt = g_oLastSavedTheme;
-        g_oLastTheme.Id = 0; g_oLastSavedTheme.Id = 0;
+        g_oLastTheme.Id = 0;
+        g_oLastSavedTheme.Id = 0;
         bRet = 1;
     }
     return bRet;
@@ -1049,7 +1061,8 @@ void SND_fn_vSetStereoSound(int b_Stereo)
 
 void SND_fn_vSetPan(int b_pan)
 {
-    usnd::CMicroManager::fs_roGetInst(); usnd::CMicroManager::fs_vSetPanOn(b_pan == 1);
+    usnd::CMicroManager::fs_roGetInst();
+    usnd::CMicroManager::fs_vSetPanOn(b_pan == 1);
 }
 
 int SND_fn_bGetStereoSound(void)

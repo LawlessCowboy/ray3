@@ -71,7 +71,8 @@ static inline void MAT_M_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTra
     MTH4D_tdstVector_* p_stVtmp;
     MTH4D_tdstMatrix_* p_stMatrix;
 
-    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
     MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm { .set noreorder }
     asm {
@@ -94,7 +95,8 @@ static inline void MAT_M_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTra
 
 inline float MAT_M_xGetMaxScale(MAT_tdstTransformation_* _hTransform)
 {
-    if (_hTransform->eType == MAT_eTransform_Identity || _hTransform->eType == MAT_eTransform_Translation || _hTransform->eType == MAT_eTransform_Rotation)
+    if (_hTransform->eType == MAT_eTransform_Identity || _hTransform->eType == MAT_eTransform_Translation
+        || _hTransform->eType == MAT_eTransform_Rotation)
         return 1.0f;
     return MAT_fn_xGetMaxScaleNonOpt(_hTransform);
 }
@@ -328,7 +330,9 @@ HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize)
         hNewSuperObject->lLastComputeFrame = 0;
         HIE_M_vInvalidateOneGlobalMatrix(hNewSuperObject);
 
-        hNewSuperObject->stSemiLookAtVector.xX = 0.0f; hNewSuperObject->stSemiLookAtVector.xY = 0.0f; hNewSuperObject->stSemiLookAtVector.xZ = 0.0f;
+        hNewSuperObject->stSemiLookAtVector.xX = 0.0f;
+        hNewSuperObject->stSemiLookAtVector.xY = 0.0f;
+        hNewSuperObject->stSemiLookAtVector.xZ = 0.0f;
 
         hNewSuperObject->fTransparenceLevel = 255.0f;
 
@@ -342,9 +346,15 @@ HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize)
 
         hNewSuperObject->lIL_Status = 0;
 
-        hNewSuperObject->stIL_AmbientColor.xX = 0.0f; hNewSuperObject->stIL_AmbientColor.xY = 0.0f; hNewSuperObject->stIL_AmbientColor.xZ = 0.0f;
-        hNewSuperObject->stIL_ParallelDirection.xX = 0.0f; hNewSuperObject->stIL_ParallelDirection.xY = 0.0f; hNewSuperObject->stIL_ParallelDirection.xZ = 0.0f;
-        hNewSuperObject->stIL_ParallelColor.xX = 0.0f; hNewSuperObject->stIL_ParallelColor.xY = 0.0f; hNewSuperObject->stIL_ParallelColor.xZ = 0.0f;
+        hNewSuperObject->stIL_AmbientColor.xX = 0.0f;
+        hNewSuperObject->stIL_AmbientColor.xY = 0.0f;
+        hNewSuperObject->stIL_AmbientColor.xZ = 0.0f;
+        hNewSuperObject->stIL_ParallelDirection.xX = 0.0f;
+        hNewSuperObject->stIL_ParallelDirection.xY = 0.0f;
+        hNewSuperObject->stIL_ParallelDirection.xZ = 0.0f;
+        hNewSuperObject->stIL_ParallelColor.xX = 0.0f;
+        hNewSuperObject->stIL_ParallelColor.xY = 0.0f;
+        hNewSuperObject->stIL_ParallelColor.xZ = 0.0f;
 
         hNewSuperObject->ucSuperImposedOnWhichViewport = 0;
     }
@@ -378,7 +388,22 @@ int HIE_fn_vRecUpdateGlobalMatrix(HIE_tdstSuperObject_* hSO)
 
     hFather = hSO->hFatherDyn;
     if (hFather) {
-        hGrandFather = hFather->hFatherDyn; if (hGrandFather) { hGreatGrandFather = hGrandFather->hFatherDyn; if (hGreatGrandFather) { hGreatGreatGrandFather = hGreatGrandFather->hFatherDyn; if (hGreatGreatGrandFather) { HIE_fn_vRecUpdateGlobalMatrix(hGreatGreatGrandFather); MAT_fn_vCompose(hGreatGreatGrandFather->hGlobalMatrix, g_pstMatrix, hGreatGreatGrandFather->hLocalMatrix); g_pstMatrix = hGreatGreatGrandFather->hGlobalMatrix; } MAT_fn_vCompose(hGreatGrandFather->hGlobalMatrix, g_pstMatrix, hGreatGrandFather->hLocalMatrix); g_pstMatrix = hGreatGrandFather->hGlobalMatrix; } MAT_fn_vCompose(hGrandFather->hGlobalMatrix, g_pstMatrix, hGrandFather->hLocalMatrix); g_pstMatrix = hGrandFather->hGlobalMatrix; }
+        hGrandFather = hFather->hFatherDyn;
+        if (hGrandFather) {
+            hGreatGrandFather = hGrandFather->hFatherDyn;
+            if (hGreatGrandFather) {
+                hGreatGreatGrandFather = hGreatGrandFather->hFatherDyn;
+                if (hGreatGreatGrandFather) {
+                    HIE_fn_vRecUpdateGlobalMatrix(hGreatGreatGrandFather);
+                    MAT_fn_vCompose(hGreatGreatGrandFather->hGlobalMatrix, g_pstMatrix, hGreatGreatGrandFather->hLocalMatrix);
+                    g_pstMatrix = hGreatGreatGrandFather->hGlobalMatrix;
+                }
+                MAT_fn_vCompose(hGreatGrandFather->hGlobalMatrix, g_pstMatrix, hGreatGrandFather->hLocalMatrix);
+                g_pstMatrix = hGreatGrandFather->hGlobalMatrix;
+            }
+            MAT_fn_vCompose(hGrandFather->hGlobalMatrix, g_pstMatrix, hGrandFather->hLocalMatrix);
+            g_pstMatrix = hGrandFather->hGlobalMatrix;
+        }
         MAT_fn_vCompose(hFather->hGlobalMatrix, g_pstMatrix, hFather->hLocalMatrix);
         g_pstMatrix = hFather->hGlobalMatrix;
     }
@@ -393,7 +418,22 @@ void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject_* hSO)
     HIE_tdstSuperObject_* hGreatGrandFather;
 
     g_pstMatrix = HIE_g_a_hMatrixStack[0];
-    hFather = hSO->hFatherDyn; if (hFather) { hGrandFather = hFather->hFatherDyn; if (hGrandFather) { hGreatGrandFather = hGrandFather->hFatherDyn; if (hGreatGrandFather) { HIE_fn_vRecUpdateGlobalMatrix(hGreatGrandFather); MAT_fn_vCompose(hGreatGrandFather->hGlobalMatrix, g_pstMatrix, hGreatGrandFather->hLocalMatrix); g_pstMatrix = hGreatGrandFather->hGlobalMatrix; } MAT_fn_vCompose(hGrandFather->hGlobalMatrix, g_pstMatrix, hGrandFather->hLocalMatrix); g_pstMatrix = hGrandFather->hGlobalMatrix; } MAT_fn_vCompose(hFather->hGlobalMatrix, g_pstMatrix, hFather->hLocalMatrix); g_pstMatrix = hFather->hGlobalMatrix; }
+    hFather = hSO->hFatherDyn;
+    if (hFather) {
+        hGrandFather = hFather->hFatherDyn;
+        if (hGrandFather) {
+            hGreatGrandFather = hGrandFather->hFatherDyn;
+            if (hGreatGrandFather) {
+                HIE_fn_vRecUpdateGlobalMatrix(hGreatGrandFather);
+                MAT_fn_vCompose(hGreatGrandFather->hGlobalMatrix, g_pstMatrix, hGreatGrandFather->hLocalMatrix);
+                g_pstMatrix = hGreatGrandFather->hGlobalMatrix;
+            }
+            MAT_fn_vCompose(hGrandFather->hGlobalMatrix, g_pstMatrix, hGrandFather->hLocalMatrix);
+            g_pstMatrix = hGrandFather->hGlobalMatrix;
+        }
+        MAT_fn_vCompose(hFather->hGlobalMatrix, g_pstMatrix, hFather->hLocalMatrix);
+        g_pstMatrix = hFather->hGlobalMatrix;
+    }
     MAT_fn_vCompose(hSO->hGlobalMatrix, g_pstMatrix, hSO->hLocalMatrix);
 }
 #pragma auto_inline reset
@@ -485,7 +525,8 @@ void HIE_fn_vChangeFather(HIE_tdstSuperObject_* _hSprObj, HIE_tdstSuperObject_* 
         else {
             LST2_M_DynamicAddTail(_hNewFather, _hSprObj);
         }
-    MAT_fn_vInvert(&stLocalMatrix, _hSprObj->hFatherDyn->hGlobalMatrix); MAT_fn_vCompose(_hSprObj->hLocalMatrix, &stLocalMatrix, _hSprObj->hGlobalMatrix);
+    MAT_fn_vInvert(&stLocalMatrix, _hSprObj->hFatherDyn->hGlobalMatrix);
+    MAT_fn_vCompose(_hSprObj->hLocalMatrix, &stLocalMatrix, _hSprObj->hGlobalMatrix);
 }
 #pragma auto_inline reset
 
@@ -646,8 +687,12 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector_* p_stVe
             p_stMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
             p_stMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
             p_stTranslation = (MTH3D_tdstVector_*)&_hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3;
-            stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX; stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY; stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
-            stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX; stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY; stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
+            stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX;
+            stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY;
+            stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
+            stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX;
+            stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY;
+            stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
         }
     } else {
         hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hCollideBoundingVolume;
@@ -725,7 +770,8 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstVector_* p_stVtmp;
 
     MTH3D_M_vCopyVector(&Vtmp, VectA);
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)

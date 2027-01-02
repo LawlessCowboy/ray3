@@ -460,7 +460,8 @@ tdstNodeInterpret_* fn_p_stSetCheapCharacterPos(HIE_tdstSuperObject_* p_SuperObj
         pCheapList->List[ulIndChar].stDirection.x = stPosition.x;
         pCheapList->List[ulIndChar].stDirection.y = stPosition.y;
         pCheapList->List[ulIndChar].stDirection.z = stPosition.z;
-        fNorm = 1.0f / MTH_xSqrt(MTH_fn_xSqrAddSqrAddSqrOpt2(pCheapList->List[ulIndChar].stDirection.x, pCheapList->List[ulIndChar].stDirection.y, pCheapList->List[ulIndChar].stDirection.z));
+        fNorm = 1.0f / MTH_xSqrt(MTH_fn_xSqrAddSqrAddSqrOpt2(pCheapList->List[ulIndChar].stDirection.x,
+            pCheapList->List[ulIndChar].stDirection.y, pCheapList->List[ulIndChar].stDirection.z));
         pCheapList->List[ulIndChar].stDirection.x = fNorm * pCheapList->List[ulIndChar].stDirection.x;
         pCheapList->List[ulIndChar].stDirection.y = fNorm * pCheapList->List[ulIndChar].stDirection.y;
         pCheapList->List[ulIndChar].stDirection.z = fNorm * pCheapList->List[ulIndChar].stDirection.z;

@@ -109,7 +109,8 @@ unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
 {
     tdstObjectTypeElement_* hHandleToObjectTypeElement;
     unsigned int i;
-    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hFamilyType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
+    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hFamilyType.hFirstElementDyn; i < (unsigned int)otType; i++,
+        hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
     return hHandleToObjectTypeElement->ucPermanentId;
 }
 
@@ -135,7 +136,8 @@ char* fn_szFindModelTypeNameOfModelType(int otType)
 {
     tdstObjectTypeElement_* hHandleToObjectTypeElement;
     unsigned int i;
-    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hModelType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
+    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hModelType.hFirstElementDyn; i < (unsigned int)otType; i++,
+        hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
     if (hHandleToObjectTypeElement)
         return (char*)hHandleToObjectTypeElement->szName;
     return NULL;
@@ -145,7 +147,8 @@ unsigned char fn_ucFindPersonalIdOfPersonalType(int otType)
 {
     tdstObjectTypeElement_* hHandleToObjectTypeElement;
     unsigned int i;
-    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hPersonalType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
+    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hPersonalType.hFirstElementDyn; i < (unsigned int)otType; i++,
+        hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
     return hHandleToObjectTypeElement->ucPermanentId;
 }
 
@@ -153,7 +156,8 @@ char* fn_szFindPersonalTypeNameOfPersonalType(int otType)
 {
     tdstObjectTypeElement_* hHandleToObjectTypeElement;
     unsigned int i;
-    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hPersonalType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
+    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hPersonalType.hFirstElementDyn; i < (unsigned int)otType; i++,
+        hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
     if (hHandleToObjectTypeElement)
         return (char*)hHandleToObjectTypeElement->szName;
     return NULL;

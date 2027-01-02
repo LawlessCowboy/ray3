@@ -84,7 +84,8 @@ unsigned short SAI_fn_eVerifyFlags(unsigned short eFlags)
 
     if (((eFlags & 0x40) && (eFlags & 0x80)) || ((eFlags & 0x100) && (eFlags & 0x200)))
     {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(8, g_ucSAIModuleId, 0, 5, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(8, g_ucSAIModuleId, 0, 5, -1, 255, 255, NULL);
     }
 
     if ((eFlags & 0x40) || (eFlags & 0x80))

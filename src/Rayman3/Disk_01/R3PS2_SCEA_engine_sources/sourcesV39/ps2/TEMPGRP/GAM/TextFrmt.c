@@ -288,7 +288,8 @@ char* TFMT_pszReadNextChar(stTfmtStatus_* _p_stStatus, HIE_tdstSuperObject_* _hS
                 case 'C':
                 case 'c':
                     _pszCurrentChar++;
-                    _p_stStatus->hSourceObjectTable = fn_hGetObjectsTableOfFamilyByIndex(fn_h3dDataGetFamily(_hSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData), (short)atoi(_pszCurrentChar));
+                    _p_stStatus->hSourceObjectTable = fn_hGetObjectsTableOfFamilyByIndex(fn_h3dDataGetFamily(_hSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData),
+                        (short)atoi(_pszCurrentChar));
                     break;
 
                 case 'o':
@@ -386,7 +387,8 @@ unsigned short TFMT_uwGetNbCharsFillingALine(stTfmtStatus_* p_stStatus, HIE_tdst
 
         wCharIndex = 0;
 
-        xScreenWidth = p_stStatus->xScreenWidth; xCurrentWidth = 0.0f;
+        xScreenWidth = p_stStatus->xScreenWidth;
+        xCurrentWidth = 0.0f;
 
         stTfmtStatusSave = *p_stStatus;
 
@@ -498,9 +500,11 @@ short TFMT_wPositionModulesAccordingToText(stTfmtStatus_* _p_stStatus, HIE_tdstS
                     {
                         MAT_tdstTransformation_* hMatrix = hChild->hLocalMatrix;
 
-                        stTransformation.xX = xJustificationShift + (_p_stStatus->xBaseCharX + RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, -_p_stStatus->xRandomPosRadius, _p_stStatus->xRandomPosRadius));
+                        stTransformation.xX = xJustificationShift + (_p_stStatus->xBaseCharX + RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT,
+                            -_p_stStatus->xRandomPosRadius, _p_stStatus->xRandomPosRadius));
                         stTransformation.xY = 0.0f;
-                        stTransformation.xZ = _p_stStatus->xBaseCharZ + RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, -_p_stStatus->xRandomPosRadius, _p_stStatus->xRandomPosRadius);
+                        stTransformation.xZ = _p_stStatus->xBaseCharZ + RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT,
+                            -_p_stStatus->xRandomPosRadius, _p_stStatus->xRandomPosRadius);
 
                         TFMT_vSetTranslation(hMatrix, (tduTfmtV*)&stTransformation);
 
@@ -869,7 +873,8 @@ void fn_vImplementChannelUpdate(HIE_tdstSuperObject_* _hSuperObjPerso, short _wC
 
     p_stChannel->hSupObject = p_stSO_Child;
 
-    p_stSO_Child->ulTypeOfLinkedObject = d_stCurrentObjectsTable[_wSourceObject].h_Target ? 8 : 1; p_stSO_Child->hLinkedObject.p_stPhysicalObject = (PO_tdstPhysicalObject_*)d_stCurrentObjectsTable[_wSourceObject].h_Target;
+    p_stSO_Child->ulTypeOfLinkedObject = d_stCurrentObjectsTable[_wSourceObject].h_Target ? 8 : 1;
+    p_stSO_Child->hLinkedObject.p_stPhysicalObject = (PO_tdstPhysicalObject_*)d_stCurrentObjectsTable[_wSourceObject].h_Target;
     p_stSO_Child->fTransparenceLevel = 255.0f;
 
     if (_wCurrentChar4Channels)
@@ -881,7 +886,8 @@ void fn_vImplementChannelUpdate(HIE_tdstSuperObject_* _hSuperObjPerso, short _wC
     {
         MAT_tdstTransformation_* hMatrix = p_stSO_Child->hLocalMatrix;
 
-        stTransformation.xX = _xBaseCharX + RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, -_xRandomPosRadius, _xRandomPosRadius) + 0.5f * _xCurCharWidth;
+        stTransformation.xX = _xBaseCharX + RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, -_xRandomPosRadius,
+            _xRandomPosRadius) + 0.5f * _xCurCharWidth;
         stTransformation.xY = 0.0f;
         /* Not original source, needs cleaning up: the self-assignment stops MWCC
            reusing -_xRandomPosRadius across the call; retail negates it again. */
@@ -946,7 +952,8 @@ unsigned int TFMT_wPositionModulesAccordingToText2(stTfmtStatus_* _p_stStatus, H
     {
         while (_pszText < pszEndText)
         {
-            _pszText = TFMT_pszReadNextChar2(_p_stStatus, _hSuperObjPerso, _pszText, &ucChar, &bLineBreak, bDisplayFullString, &wCurrentChar, &ulEvent, &ulDelay, &wCurrentChar4Channels, &uwIndexOfChar);
+            _pszText = TFMT_pszReadNextChar2(_p_stStatus, _hSuperObjPerso, _pszText, &ucChar, &bLineBreak, bDisplayFullString,
+                &wCurrentChar, &ulEvent, &ulDelay, &wCurrentChar4Channels, &uwIndexOfChar);
 
             wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements(_p_stStatus->hSourceObjectTable);
             if (ucChar < 32)
@@ -976,7 +983,8 @@ unsigned int TFMT_wPositionModulesAccordingToText2(stTfmtStatus_* _p_stStatus, H
                 *bFirstTimeZ = 0;
             }
 
-            fn_vImplementChannelUpdate(_hSuperObjPerso, wCurrentChar4Channels, wSourceObject, _p_stStatus->xBaseCharX, _p_stStatus->xBaseCharZ, _p_stStatus->xCurCharWidth, _p_stStatus->xRandomPosRadius, _p_stStatus->xCurCharZoom);
+            fn_vImplementChannelUpdate(_hSuperObjPerso, wCurrentChar4Channels, wSourceObject, _p_stStatus->xBaseCharX,
+                _p_stStatus->xBaseCharZ, _p_stStatus->xCurCharWidth, _p_stStatus->xRandomPosRadius, _p_stStatus->xCurCharZoom);
 
             wCurrentChar4Channels++;
             *pwCurrentChar = ++wCurrentChar;
@@ -1086,7 +1094,8 @@ void TFMT_vUpdateSpacingTable(char* szText)
         szCur = strtok(NULL, ":");
         if (szCur != NULL)
         {
-            TFMT_ga_fLetterSpacing[i] = (float)atol(szCur) / 1000.0f; i++;
+            TFMT_ga_fLetterSpacing[i] = (float)atol(szCur) / 1000.0f;
+            i++;
             szCur[-1] = ':';
         }
     }
@@ -1105,7 +1114,8 @@ void TFMT_vUpdateScaleTable(char* szText)
         szCur = strtok(NULL, ":");
         if (szCur != NULL)
         {
-            TFMT_ga_fLetterScale[i] = (float)atol(szCur) / 1000.0f; i++;
+            TFMT_ga_fLetterScale[i] = (float)atol(szCur) / 1000.0f;
+            i++;
             szCur[-1] = ':';
         }
     }

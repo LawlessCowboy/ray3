@@ -195,7 +195,8 @@ unsigned char fn_ucGetDsgVarPerso(void* pMyVarAddr, unsigned char unused, tdstGe
 {
     HIE_tdstSuperObject_* param0;
     param0 = *(HIE_tdstSuperObject_**)pMyVarAddr;
-    p_stGetSetParam->uDummy.uParam.p_stEngObjValue = param0 == 0 ? 0 : (param0->ulTypeOfLinkedObject != 2 ? 0 : param0->hLinkedObject.p_stCharacter); p_stGetSetParam->eType = E_vt_Perso;
+    p_stGetSetParam->uDummy.uParam.p_stEngObjValue = param0 == 0 ? 0 : (param0->ulTypeOfLinkedObject != 2 ? 0 : param0->hLinkedObject.p_stCharacter);
+    p_stGetSetParam->eType = E_vt_Perso;
     if (!param0)
         return 0;
     return 1;
@@ -207,7 +208,9 @@ unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, void* param0, tdstGetSetPara
 
     *(IPT_tdstEntryElement_**)&p_stGetSetParam->uDummy.uParam = hEntryElement; p_stGetSetParam->eType = E_vt_Button;
 
-    if (hEntryElement == NULL) return 0; return 1;
+    if (hEntryElement == NULL)
+        return 0;
+    return 1;
 }
 
 unsigned char fn_ucGetDsgVarSoundEvent(void* pMyVarAddr, void* param0, tdstGetSetParam_* p_stGetSetParam)
@@ -289,9 +292,12 @@ unsigned char fn_ucGetDsgVarWayPoint(void* pMyVarAddr, void* param0, tdstGetSetP
 unsigned char fn_ucGetDsgVarAction(void* pMyVarAddr, void* param0, tdstGetSetParam_* p_stGetSetParam)
 {
     tdstState_* hAction = *(tdstState_**)pMyVarAddr;
-    p_stGetSetParam->uDummy.uParam.tdxstHandleToState = hAction; p_stGetSetParam->eType = E_vt_Action;
+    p_stGetSetParam->uDummy.uParam.tdxstHandleToState = hAction;
+    p_stGetSetParam->eType = E_vt_Action;
 
-    if (hAction == NULL) return 0; return 1;
+    if (hAction == NULL)
+        return 0;
+    return 1;
 }
 
 unsigned char fn_ucGetDsgVarComport(void* pMyVarAddr, void* param0, tdstGetSetParam_* p_stGetSetParam)
@@ -309,9 +315,12 @@ unsigned char fn_ucGetDsgVarText(void* pMyVarAddr, void* param0, tdstGetSetParam
 {
     int hText = *(int*)pMyVarAddr;
 
-    p_stGetSetParam->uDummy.uParam.hText = hText; p_stGetSetParam->eType = E_vt_Text;
+    p_stGetSetParam->uDummy.uParam.hText = hText;
+    p_stGetSetParam->eType = E_vt_Text;
 
-    if (hText == -1) return 0; return 1;
+    if (hText == -1)
+        return 0;
+    return 1;
 }
 
 unsigned char fn_ucGetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, tdstGetSetParam_* p_stGetSetParam)
@@ -628,5 +637,6 @@ unsigned char fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex, AI_tdstM
 {
     unsigned char (*p_fn_ucSetDsgVar)(void*, unsigned char, tdstGetSetParam_*);
     p_fn_ucSetDsgVar = fn_p_fn_pGetDsgVarSetFunctionPtr(DSG_VAR_INFO_FIELD(p_stPerso, ucId, eDsgVarTypeId, tdeDsgVarTypeId_));
-    return p_fn_ucSetDsgVar((void*)(p_stPerso->p_stDsgMem->p_cDsgMemBuffer + DSG_VAR_INFO_FIELD(p_stPerso, ucId, ulOffsetInDsgMem, unsigned int)), ucIndex, p_stGetSetParam);
+    return p_fn_ucSetDsgVar((void*)(p_stPerso->p_stDsgMem->p_cDsgMemBuffer + DSG_VAR_INFO_FIELD(p_stPerso, ucId, ulOffsetInDsgMem, unsigned int)),
+        ucIndex, p_stGetSetParam);
 }

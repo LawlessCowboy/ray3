@@ -162,7 +162,8 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
     *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
     asm {
         .set noreorder
@@ -185,22 +186,30 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
 
 inline void MTH3D_M_vSetVectorElements(MTH3D_tdstVector_* VectDest, float x, float y, float z)
 {
-    VectDest->xX = x; VectDest->xY = y; VectDest->xZ = z;
+    VectDest->xX = x;
+    VectDest->xY = y;
+    VectDest->xZ = z;
 }
 
 inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
-    VectDest->xX = VectA->xX - VectB->xX; VectDest->xY = VectA->xY - VectB->xY; VectDest->xZ = VectA->xZ - VectB->xZ;
+    VectDest->xX = VectA->xX - VectB->xX;
+    VectDest->xY = VectA->xY - VectB->xY;
+    VectDest->xZ = VectA->xZ - VectB->xZ;
 }
 
 inline void MTH3D_M_vMulScalarVector(MTH3D_tdstVector_* VectDest, float a, MTH3D_tdstVector_* VectA)
 {
-    VectDest->xX = a * VectA->xX; VectDest->xY = a * VectA->xY; VectDest->xZ = a * VectA->xZ;
+    VectDest->xX = a * VectA->xX;
+    VectDest->xY = a * VectA->xY;
+    VectDest->xZ = a * VectA->xZ;
 }
 
 inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
 {
-    ((unsigned int*)VectDest)[0] = ((unsigned int*)VectA)[0]; ((unsigned int*)VectDest)[1] = ((unsigned int*)VectA)[1]; ((unsigned int*)VectDest)[2] = ((unsigned int*)VectA)[2];
+    ((unsigned int*)VectDest)[0] = ((unsigned int*)VectA)[0];
+    ((unsigned int*)VectDest)[1] = ((unsigned int*)VectA)[1];
+    ((unsigned int*)VectDest)[2] = ((unsigned int*)VectA)[2];
 }
 
 inline void POS_fn_vGetTranslationVector(MAT_tdstTransformation_* hMatrix, MTH3D_tdstVector_* p_stTrans)
@@ -220,13 +229,15 @@ unsigned char fn_ucSetFieldDefaultFunction(void)
 
 unsigned char fn_ucGetFieldPrevComportIntell(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
-    p_stGetSetParam->uDummy.uParam.pComport = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence->p_stPrevComport; p_stGetSetParam->eType = E_vt_Comport;
+    p_stGetSetParam->uDummy.uParam.pComport = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence->p_stPrevComport;
+    p_stGetSetParam->eType = E_vt_Comport;
     return 1;
 }
 
 unsigned char fn_ucGetFieldPrevComportReflex(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSetParam_* p_stGetSetParam)
 {
-    p_stGetSetParam->uDummy.uParam.pComport = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex->p_stPrevComport; p_stGetSetParam->eType = E_vt_Comport;
+    p_stGetSetParam->uDummy.uParam.pComport = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex->p_stPrevComport;
+    p_stGetSetParam->eType = E_vt_Comport;
     return 1;
 }
 
@@ -293,10 +304,13 @@ unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject_* hSuperObjPerso, tds
     POS_fn_vGetTranslationVector(hSuperObjPerso->hGlobalMatrix, &stVertex);
 
     MTH3D_M_vSubVector(&stVertexDirection, &stVertexDirection, &stVertex);
-    xNorm = MTH_xSqrt(MTH_xSqr3(stVertexDirection.xX, stVertexDirection.xY, stVertexDirection.xZ)); if (xNorm != 0.0f) MTH3D_M_vMulScalarVector(&stVertexDirection, 1.0f / xNorm, &stVertexDirection);
+    xNorm = MTH_xSqrt(MTH_xSqr3(stVertexDirection.xX, stVertexDirection.xY, stVertexDirection.xZ));
+    if (xNorm != 0.0f)
+        MTH3D_M_vMulScalarVector(&stVertexDirection, 1.0f / xNorm, &stVertexDirection);
 
 
-    MTH3D_M_vCopyVector((MTH3D_tdstVector_*)p_stGetSetParam, &stVertexDirection); p_stGetSetParam->eType = E_vt_Vector;
+    MTH3D_M_vCopyVector((MTH3D_tdstVector_*)p_stGetSetParam, &stVertexDirection);
+    p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }
 #pragma optimization_level reset
@@ -322,7 +336,9 @@ unsigned char fn_ucGetFieldSpeed(HIE_tdstSuperObject_* hSuperObjPerso, tdstGetSe
         }
     }
 
-    ((MTH3D_tdstVector_*)p_stGetSetParam)->xX = 0.0f; ((MTH3D_tdstVector_*)p_stGetSetParam)->xY = 0.0f; ((MTH3D_tdstVector_*)p_stGetSetParam)->xZ = 0.0f;
+    ((MTH3D_tdstVector_*)p_stGetSetParam)->xX = 0.0f;
+    ((MTH3D_tdstVector_*)p_stGetSetParam)->xY = 0.0f;
+    ((MTH3D_tdstVector_*)p_stGetSetParam)->xZ = 0.0f;
     return 1;
 }
 
@@ -343,7 +359,8 @@ unsigned char fn_ucGetFieldNormSpeed(HIE_tdstSuperObject_* hSuperObjPerso, tdstG
         if (pstDynamic)
         {
 
-            p_stCurrSpeed = &pstDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed; p_stGetSetParam->uDummy.uParam.xValue = MTH_xSqrt(MTH_xSqr3(p_stCurrSpeed->xX, p_stCurrSpeed->xY, p_stCurrSpeed->xZ));
+            p_stCurrSpeed = &pstDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed;
+            p_stGetSetParam->uDummy.uParam.xValue = MTH_xSqrt(MTH_xSqr3(p_stCurrSpeed->xX, p_stCurrSpeed->xY, p_stCurrSpeed->xZ));
             return 1;
         }
     }
@@ -399,7 +416,10 @@ unsigned char fn_ucGetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam_* 
     union { MTH3D_tdstVector_ stVector; unsigned int a3_ulWord[3]; } uVector;
 
     IPT_fn_vGetGlobalVectorForPadNumber(AI_g_ucLastMarioPadUsed, &uVector.stVector);
-    ((unsigned int*)p_stGetSetParam)[0] = uVector.a3_ulWord[0]; ((unsigned int*)p_stGetSetParam)[1] = uVector.a3_ulWord[1]; ((unsigned int*)p_stGetSetParam)[2] = uVector.a3_ulWord[2]; p_stGetSetParam->eType = E_vt_Vector;
+    ((unsigned int*)p_stGetSetParam)[0] = uVector.a3_ulWord[0];
+    ((unsigned int*)p_stGetSetParam)[1] = uVector.a3_ulWord[1];
+    ((unsigned int*)p_stGetSetParam)[2] = uVector.a3_ulWord[2];
+    p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }
 
@@ -411,7 +431,8 @@ unsigned char fn_ucSetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam_* 
 
 unsigned char fn_ucGetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
-    p_stGetSetParam->uDummy.uParam.lValue = IPT_fn_vGetHAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
+    p_stGetSetParam->uDummy.uParam.lValue = IPT_fn_vGetHAxisForPadNumber(AI_g_ucLastMarioPadUsed);
+    p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 
@@ -423,7 +444,8 @@ unsigned char fn_ucSetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam_
 
 unsigned char fn_ucGetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam_* p_stGetSetParam)
 {
-    p_stGetSetParam->uDummy.uParam.lValue = IPT_fn_wGetVAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
+    p_stGetSetParam->uDummy.uParam.lValue = IPT_fn_wGetVAxisForPadNumber(AI_g_ucLastMarioPadUsed);
+    p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 

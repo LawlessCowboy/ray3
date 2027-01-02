@@ -1197,7 +1197,8 @@ void GLI_vSetFogParameters(float start, float end, float* color)
         }
     }
 
-    GLI_g_CurrentSDLFogColor = (unsigned char)(int)(255.0f * g_fFogColor[0]) + ((unsigned char)(int)(255.0f * g_fFogColor[1]) << 8) + ((unsigned char)(int)(255.0f * g_fFogColor[2]) << 16);
+    GLI_g_CurrentSDLFogColor = (unsigned char)(int)(255.0f * g_fFogColor[0])
+        + ((unsigned char)(int)(255.0f * g_fFogColor[1]) << 8) + ((unsigned char)(int)(255.0f * g_fFogColor[2]) << 16);
 
     if (start != end)
         GLI_g_OOStartMinusEnd = 1.0f / (start - end);
@@ -1314,7 +1315,9 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                         {
                             M_ENABLE_BLEND();
                             PS2glDepthMask(0);
-                            PS2glSetGsRegister(0x42, 0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32), 0);
+                            PS2glSetGsRegister(0x42,
+                                0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
+                                0);
                             SET_FOGC();
                         }
                         else
@@ -1341,7 +1344,9 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                             M_ENABLE_BLEND();
                             PS2glDepthMask(0);
                             PS2glBlendFunc(0x302, 0x303);
-                            PS2glSetGsRegister(0x42, 0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32), 0);
+                            PS2glSetGsRegister(0x42,
+                                0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
+                                0);
                             SET_FOGC();
                         }
                         else
@@ -1391,7 +1396,9 @@ void GLI_DRV_SendMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                             M_ENABLE_BLEND();
                             PS2glDepthMask(0);
                             PS2glBlendFunc(0x302, 0x303);
-                            PS2glSetGsRegister(0x42, 0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32), 0);
+                            PS2glSetGsRegister(0x42,
+                                0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
+                                0);
                         }
                         else
                         {
@@ -2184,7 +2191,9 @@ void GLI_vAssignOptimizedFunctionToMaterial(GLI_tdstMaterial_* hVisualMaterial)
     hVisualMaterial->a_stMultiMaterial[3].ulSetMaterialFunction = 0;
 
     p_stTexture = hVisualMaterial->p_stTexture;
-    if ((hVisualMaterial->lNumberOfDisplayNode == 0) && (hVisualMaterial->ulNbTextureStages == 0) && (hVisualMaterial->lIncrementIsEnable == 0) && (p_stTexture != NULL) && !(hVisualMaterial && (hVisualMaterial->lMaterialAdditionnalType & 2)))
+    if ((hVisualMaterial->lNumberOfDisplayNode == 0) && (hVisualMaterial->ulNbTextureStages == 0)
+        && (hVisualMaterial->lIncrementIsEnable == 0) && (p_stTexture != NULL)
+        && !(hVisualMaterial && (hVisualMaterial->lMaterialAdditionnalType & 2)))
     {
         p_stSpecParam = (GLI_tdstTexturePS2GL_*)p_stTexture->p_stSpecParam;
         pMat = hVisualMaterial->a_stMultiMaterial;
@@ -2300,7 +2309,8 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
     {
         if (hVisualMaterial != NULL)
         {
-            if (!GLI_b_CreatingActorSDL && (GLI_g_HasVertexTransparency || ((GLI_BIG_GLOBALS_xGlobalAlpha < 0.98f) && !(GLI_BIG_GLOBALS_lCurrentDrawMask & 8))))
+            if (!GLI_b_CreatingActorSDL
+                && (GLI_g_HasVertexTransparency || ((GLI_BIG_GLOBALS_xGlobalAlpha < 0.98f) && !(GLI_BIG_GLOBALS_lCurrentDrawMask & 8))))
                 bUseAlpha = 1;
             else
                 bUseAlpha = 0;
@@ -2358,7 +2368,9 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                             {
                                 PS2glEnable(0xBE2);
                                 PS2glDepthMask(0);
-                                PS2glSetGsRegister(0x42, 0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32), 0);
+                                PS2glSetGsRegister(0x42,
+                                    0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
+                                    0);
                                 SetStaticFog();
                             }
                             else
@@ -2385,7 +2397,9 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                                 PS2glEnable(0xBE2);
                                 PS2glDepthMask(0);
                                 PS2glBlendFunc(0x302, 0x303);
-                                PS2glSetGsRegister(0x42, 0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32), 0);
+                                PS2glSetGsRegister(0x42,
+                                    0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
+                                    0);
                                 SetStaticFog();
                             }
                             else
@@ -2435,7 +2449,9 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                                 PS2glEnable(0xBE2);
                                 PS2glDepthMask(0);
                                 PS2glBlendFunc(0x302, 0x303);
-                                PS2glSetGsRegister(0x42, 0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32), 0);
+                                PS2glSetGsRegister(0x42,
+                                    0x64 | ((unsigned long)(unsigned int)MTH_M_xRealToLong(GLI_BIG_GLOBALS_xGlobalAlpha * 128.0f) << 32),
+                                    0);
                             }
                             else
                             {
@@ -2485,7 +2501,8 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                         }
                         g_TextMatrixIsIdentity = 0;
                         GLI_g_ThisLayerHasScrolling = 1;
-                        hRef = SDL_REF_GetNewTextureOffsetRef(pMat->st_UVDynamicPos.stTrans[0], pMat->st_UVDynamicPos.stTrans[1], GLI_g_NumberInList, hVisualMaterial);
+                        hRef = SDL_REF_GetNewTextureOffsetRef(pMat->st_UVDynamicPos.stTrans[0], pMat->st_UVDynamicPos.stTrans[1],
+                            GLI_g_NumberInList, hVisualMaterial);
                         SDL_AddRef(hCurrentSDL, hRef);
                     }
                     else
@@ -2525,7 +2542,8 @@ void GLI_vSendStaticMaterialToViewport(GLI_tdstMaterial_* hVisualMaterial)
                         PS2glTranslatef(3.0f, 0.1f, 1.5f);
                         g_TextMatrixIsIdentity = 0;
                         GLI_g_ThisLayerHasScrolling = 1;
-                        hRef = SDL_REF_GetNewTextureOffsetRef(hVisualMaterial->fConstantAddU, hVisualMaterial->fConstantAddV, GLI_g_NumberInList, hVisualMaterial);
+                        hRef = SDL_REF_GetNewTextureOffsetRef(hVisualMaterial->fConstantAddU, hVisualMaterial->fConstantAddV,
+                            GLI_g_NumberInList, hVisualMaterial);
                         SDL_AddRef(hCurrentSDL, hRef);
                     }
                     else

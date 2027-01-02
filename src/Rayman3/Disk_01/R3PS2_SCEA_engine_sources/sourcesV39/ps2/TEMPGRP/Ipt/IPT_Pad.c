@@ -295,7 +295,8 @@ unsigned char IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsign
 
     if (hPadButton && param0)
     {
-        return (((hPadButton->lState == 1) && (param0->lState <= 0)) || ((hPadButton->lState <= 0) && (param0->lState == 1))) ? (unsigned char)1 : (unsigned char)0;
+        return (((hPadButton->lState == 1) && (param0->lState <= 0))
+            || ((hPadButton->lState <= 0) && (param0->lState == 1))) ? (unsigned char)1 : (unsigned char)0;
     }
     else if (hPadButton != NULL)
     {
@@ -329,7 +330,8 @@ unsigned char IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsi
 
     if (hPadButton && param0)
     {
-        return (((hPadButton->lState == -1) && (param0->lState < 0)) || ((hPadButton->lState < 0) && (param0->lState == -1))) ? (unsigned char)1 : (unsigned char)0;
+        return (((hPadButton->lState == -1) && (param0->lState < 0))
+            || ((hPadButton->lState < 0) && (param0->lState == -1))) ? (unsigned char)1 : (unsigned char)0;
     }
     else if (hPadButton != NULL)
     {

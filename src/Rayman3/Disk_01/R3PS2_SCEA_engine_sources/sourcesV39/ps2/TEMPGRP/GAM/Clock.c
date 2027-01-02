@@ -261,7 +261,8 @@ void fn_vSaveEngineClock(void)
 
     g_stEngineStructure.stEngineTimer.stPauseTime = stCurrentTimerCount;
 
-    g_stEngineStructure.stEngineTimer.ulPauseTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + ulDeltaTime / g_stEngineStructure.stEngineTimer.ulTickPerMS;
+    g_stEngineStructure.stEngineTimer.ulPauseTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount
+        + ulDeltaTime / g_stEngineStructure.stEngineTimer.ulTickPerMS;
 }
 
 void fn_vLoadEngineClock(void)

@@ -109,7 +109,9 @@ void fn_vSendOneModuleToViewPort(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSup
         hIPO = _hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject;
         g_lDisplayPriority = _hSprObj->lDisplayPrioriry;
         hRad = (void*)IPO_fn_hGetRadiosity(hIPO);
-        GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0, _lDrawMask, hRad);
+        GLI_lSendVisualSetToViewportWithRLI2(_hVpt,
+            PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0,
+            _lDrawMask, hRad);
     }
     else if (lType == 0x40)
     {
@@ -117,7 +119,9 @@ void fn_vSendOneModuleToViewPort(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSup
         {
             hRad = (void*)IPO_fn_hGetRadiosity(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject);
             GLI_fn_vDrawMirror(1);
-            GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0, _lDrawMask, hRad);
+            GLI_lSendVisualSetToViewportWithRLI2(_hVpt,
+                PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0,
+                _lDrawMask, hRad);
             GLI_fn_vDrawMirror(0);
         }
     }

@@ -68,12 +68,20 @@ int viBufCreate(anon_3* f, long double* data, long double* tag, int size, anon_2
 
 static inline void setD3_CHCR(unsigned int val)
 {
-    DIntr(); *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000; *(volatile unsigned int*)0x1000B000 = val; *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF; EIntr();
+    DIntr();
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000;
+    *(volatile unsigned int*)0x1000B000 = val;
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF;
+    EIntr();
 }
 
 static inline void setD4_CHCR(unsigned int val)
 {
-    DIntr(); *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000; *(volatile unsigned int*)0x1000B400 = val; *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF; EIntr();
+    DIntr();
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000;
+    *(volatile unsigned int*)0x1000B400 = val;
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF;
+    EIntr();
 }
 
 int CreateSema(SemaParam* param);
@@ -129,7 +137,11 @@ int viBufReset(anon_3* f)
     *(volatile unsigned int*)0x1000B420 = 0;
     *(volatile unsigned int*)0x1000B410 = (unsigned int)f->data & 0x0fffffff;
     *(volatile unsigned int*)0x1000B430 = (unsigned int)f->tag & 0x0fffffff;
-    DIntr(); *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000; *(volatile unsigned int*)0x1000B400 = 5; *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF; EIntr();
+    DIntr();
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000;
+    *(volatile unsigned int*)0x1000B400 = 5;
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF;
+    EIntr();
 
     return 1;
 }
@@ -199,10 +211,15 @@ int viBufAddDMA(anon_3* f)
         return 0;
     }
 
-    DIntr(); *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000; *(volatile unsigned int*)0x1000B400 = 5; *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF; EIntr();
+    DIntr();
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000;
+    *(volatile unsigned int*)0x1000B400 = 5;
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF;
+    EIntr();
     d4chcr = *(volatile unsigned int*)0x1000B400;
 
-    index = (*(unsigned int*)0x1000B410 == ((unsigned int)(f->tag + (f->n + 1) * 16) & 0x0fffffff)) ? 0 : (*(unsigned int*)0x1000B410 - f->data) / 2048;
+    index = (*(unsigned int*)0x1000B410 == ((unsigned int)(f->tag + (f->n + 1) * 16) & 0x0fffffff)) ? 0 : (*(unsigned int*)0x1000B410
+        - f->data) / 2048;
     consume = (index + f->n - f->dmaStart) % f->n;
     f->dmaStart = (f->dmaStart + consume) % f->n;
     f->dmaN -= consume;
@@ -233,7 +250,11 @@ int viBufAddDMA(anon_3* f)
         {
             d4chcr = (d4chcr & 0x0fffffff) | 0x30000000;
         }
-        DIntr(); *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000; *(volatile unsigned int*)0x1000B400 = d4chcr | 0x100; *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF; EIntr();
+        DIntr();
+        *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000;
+        *(volatile unsigned int*)0x1000B400 = d4chcr | 0x100;
+        *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF;
+        EIntr();
     }
 
     SignalSema(f->sema);
@@ -247,7 +268,11 @@ int viBufStopDMA(anon_3* f)
 
     f->isActive = 0;
 
-    DIntr(); *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000; *(volatile unsigned int*)0x1000B400 = 5; *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF; EIntr();
+    DIntr();
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000;
+    *(volatile unsigned int*)0x1000B400 = 5;
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF;
+    EIntr();
 
     f->env.d4madr = *(volatile unsigned int*)0x1000B410;
     f->env.d4tadr = *(volatile unsigned int*)0x1000B430;
@@ -257,7 +282,11 @@ int viBufStopDMA(anon_3* f)
     while (*(volatile unsigned int*)0x10002010 & 0xF0)
         ;
 
-    DIntr(); *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000; *(volatile unsigned int*)0x1000B000 = 0; *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF; EIntr();
+    DIntr();
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000;
+    *(volatile unsigned int*)0x1000B000 = 0;
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF;
+    EIntr();
     f->env.d3madr = *(volatile unsigned int*)0x1000B010;
     f->env.d3qwc = *(volatile unsigned int*)0x1000B020;
     f->env.d3chcr = *(volatile unsigned int*)0x1000B000;
@@ -373,7 +402,11 @@ int viBufRestartDMA(anon_3* f)
 
 int viBufDelete(anon_3* f)
 {
-    DIntr(); *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000; *(volatile unsigned int*)0x1000B400 = 5; *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF; EIntr();
+    DIntr();
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000;
+    *(volatile unsigned int*)0x1000B400 = 5;
+    *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF;
+    EIntr();
     *(volatile unsigned int*)0x1000B420 = 0;
     *(volatile unsigned int*)0x1000B410 = 0;
     *(volatile unsigned int*)0x1000B430 = 0;

@@ -149,7 +149,9 @@ void GEO_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedS
     float xSqrNorm;
     float xNorm;
 
-    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX; xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY; xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
+    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX;
+    xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY;
+    xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
     MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
     if (xNorm + _xFirstSphereRadius <= _xSecondSphereRadius)
     {
@@ -166,7 +168,9 @@ void GEO_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedS
     else
     {
         xAlpha = (1.0f - (_xFirstSphereRadius - _xSecondSphereRadius) / xNorm) / 2.0f;
-        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX); _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY); _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
+        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX);
+        _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY);
+        _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
         *_p_xReturnedSphereRadius = (xNorm + _xFirstSphereRadius + _xSecondSphereRadius) / 2.0f;
     }
 }
@@ -178,7 +182,9 @@ void GEO_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(MTH3D_tdstVector_* _p_s
     float xSqrNorm;
     float xNorm;
 
-    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX; xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY; xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
+    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX;
+    xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY;
+    xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
     MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
     if (xNorm <= _xFirstSphereRadius)
     {
@@ -189,7 +195,9 @@ void GEO_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(MTH3D_tdstVector_* _p_s
     else
     {
         xAlpha = (1.0f - _xFirstSphereRadius / xNorm) / 2.0f;
-        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX); _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY); _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
+        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX);
+        _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY);
+        _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
         *_p_xReturnedSphereRadius = (xNorm + _xFirstSphereRadius) / 2.0f;
     }
 }
@@ -199,8 +207,10 @@ inline void GEO_fn_vComputeBoundingSphereOfSprite(GEO_tdstIndexedSprite_* p_stIn
     float xLocalValueX, xLocalValueY;
     float xSqrNorm;
     float xRadius;
-    xLocalValueX = p_stIndexedSprite->stSize.xX * (p_stIndexedSprite->hSprite->d_xSizeOfSprite[0].xX + p_stIndexedSprite->hSprite->d_xDisplacementOfSprite[0].xX);
-    xLocalValueY = p_stIndexedSprite->stSize.xY * (p_stIndexedSprite->hSprite->d_xSizeOfSprite[0].xY + p_stIndexedSprite->hSprite->d_xDisplacementOfSprite[0].xY);
+    xLocalValueX = p_stIndexedSprite->stSize.xX * (p_stIndexedSprite->hSprite->d_xSizeOfSprite[0].xX
+        + p_stIndexedSprite->hSprite->d_xDisplacementOfSprite[0].xX);
+    xLocalValueY = p_stIndexedSprite->stSize.xY * (p_stIndexedSprite->hSprite->d_xSizeOfSprite[0].xY
+        + p_stIndexedSprite->hSprite->d_xDisplacementOfSprite[0].xY);
     xSqrNorm = xLocalValueX * xLocalValueX + xLocalValueY * xLocalValueY;
     MTH_SQRT_TO(xRadius, xSqrNorm)
     *p_stSphereRadius = xRadius;
@@ -231,7 +241,8 @@ void GEO_fn_vAddObjectToSphere(GEO_tdstGeometricObject_* _hGeometricObject, MTH3
             {
                 GEO_fn_vComputeBoundingSphereOfSprite(&p_stLocalElementSprite->d_stListOfSprites[i], &xSphereRadiusLocal);
                 stSphereCenterLocal = *(_hGeometricObject->d_stListOfPoints + p_stLocalElementSprite->d_stListOfSprites[i].xCenterPoint);
-                GEO_fn_vComputeBoundingSphereOfTwoSpheres(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, &stSphereCenterLocal, xSphereRadiusLocal);
+                GEO_fn_vComputeBoundingSphereOfTwoSpheres(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter,
+                    *_p_xSphereRadius, &stSphereCenterLocal, xSphereRadiusLocal);
             }
             break;
         case 7:
@@ -239,7 +250,8 @@ void GEO_fn_vAddObjectToSphere(GEO_tdstGeometricObject_* _hGeometricObject, MTH3
             for (i = 0; i < p_stLocalElementSphere->xNbSpheres; i++)
             {
                 stSphereCenterLocal = _hGeometricObject->d_stListOfPoints[p_stLocalElementSphere->d_stListOfSpheres[i].xCenterPoint];
-                GEO_fn_vComputeBoundingSphereOfTwoSpheres(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, &stSphereCenterLocal, p_stLocalElementSphere->d_stListOfSpheres[i].xRadius);
+                GEO_fn_vComputeBoundingSphereOfTwoSpheres(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter,
+                    *_p_xSphereRadius, &stSphereCenterLocal, p_stLocalElementSphere->d_stListOfSpheres[i].xRadius);
             }
             break;
         case 8:

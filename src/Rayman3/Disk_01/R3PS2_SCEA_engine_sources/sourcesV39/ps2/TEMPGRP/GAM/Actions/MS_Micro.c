@@ -232,23 +232,33 @@ void fn_vMicroAlloc(tdstEngineObject_* p_stObject)
     MTH3D_tdstVector_ stK;
 
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (p_stObject->h_Micro) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
     p_stObject->h_Micro = fn_h_MicroRealAlloc();
 
-    stJ.xX = -1.0f; stJ.xY = 0.0f; stJ.xZ = 0.0f;
-    stK.xX = 0.0f; stK.xY = 0.0f; stK.xZ = 1.0f;
+    stJ.xX = -1.0f;
+    stJ.xY = 0.0f;
+    stJ.xZ = 0.0f;
+    stK.xX = 0.0f;
+    stK.xY = 0.0f;
+    stK.xZ = 1.0f;
     if (p_stObject->h_Cineinfo)
     {
-        stI.xX = 0.0f; stI.xY = -1.0f; stI.xZ = 0.0f;
+        stI.xX = 0.0f;
+        stI.xY = -1.0f;
+        stI.xZ = 0.0f;
     }
     else
     {
-        stI.xX = 0.0f; stI.xY = 1.0f; stI.xZ = 0.0f;
+        stI.xX = 0.0f;
+        stI.xY = 1.0f;
+        stI.xZ = 0.0f;
     }
 
     MAT_fn_vSetRotationVectors(p_stObject->h_Micro->hMicroMatrix, &stI, &stJ, &stK);
@@ -257,20 +267,24 @@ void fn_vMicroAlloc(tdstEngineObject_* p_stObject)
 void fn_vMicroFree(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_Micro) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 }
 
 void fn_vMicroInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_Micro) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
     switch (eObjectInit)
@@ -291,10 +305,12 @@ void fn_vMicroInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
 void fn_vMicroDesinit(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_Micro) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 }
 
@@ -351,7 +367,9 @@ static inline int fn_bGetMicroPosition(int s32_ObjectId, _stVector* pst_Vector)
             h_SuperObj = fn_h_StandardGameGetSuperObject(h_Micro->h_StandardGame);
             if (h_SuperObj != NULL)
             {
-                st_Vertex.i[0] = ((int*)&h_SuperObj->hGlobalMatrix->stTransformMatrix.stCol_3)[0]; st_Vertex.i[1] = ((int*)&h_SuperObj->hGlobalMatrix->stTransformMatrix.stCol_3)[1]; st_Vertex.i[2] = ((int*)&h_SuperObj->hGlobalMatrix->stTransformMatrix.stCol_3)[2];
+                st_Vertex.i[0] = ((int*)&h_SuperObj->hGlobalMatrix->stTransformMatrix.stCol_3)[0];
+                st_Vertex.i[1] = ((int*)&h_SuperObj->hGlobalMatrix->stTransformMatrix.stCol_3)[1];
+                st_Vertex.i[2] = ((int*)&h_SuperObj->hGlobalMatrix->stTransformMatrix.stCol_3)[2];
                 pst_Vector->f32x = st_Vertex.v.xX;
                 pst_Vector->f32y = st_Vertex.v.xY;
                 pst_Vector->f32z = st_Vertex.v.xZ;
@@ -689,7 +707,9 @@ void fn_vRemoveAllMicros(void)
     tdstIndexMicros_* hNextElement;
     tdstIndexMicros_* hMicro;
 
-    for (hMicro = g_stIndexMicrosList.hMicrosList.hFirstElementDyn, hNextElement = (hMicro != NULL) ? hMicro->hNextBrotherDyn : NULL; hMicro != NULL; hMicro = hNextElement, hNextElement = (hNextElement != NULL) ? hNextElement->hNextBrotherDyn : NULL)
+    for (hMicro = g_stIndexMicrosList.hMicrosList.hFirstElementDyn,
+        hNextElement = (hMicro != NULL) ? hMicro->hNextBrotherDyn : NULL; hMicro != NULL; hMicro = hNextElement,
+        hNextElement = (hNextElement != NULL) ? hNextElement->hNextBrotherDyn : NULL)
     {
         SND_fn_vDestroyMicroSound(hMicro->lIndex);
         LST2_M_DynamicIsolate(hMicro);

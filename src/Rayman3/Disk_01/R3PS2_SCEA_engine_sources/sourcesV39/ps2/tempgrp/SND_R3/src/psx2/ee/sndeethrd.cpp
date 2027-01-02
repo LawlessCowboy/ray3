@@ -118,7 +118,10 @@ unsigned int usnd_uiComputeAbsolutePath(char* szAbsFP, char* szRelFP, char* szRe
         cRecursDir++;
     }
     pAbs = (signed char*)szAbsFP + strlen(szAbsFP);
-    do { pAbs--; } while ((*pAbs != '\\') && (*pAbs != '/') && (pAbs >= (signed char*)szAbsFP));
+    do
+    {
+        pAbs--;
+    } while ((*pAbs != '\\') && (*pAbs != '/') && (pAbs >= (signed char*)szAbsFP));
     while (cRecursDir)
     {
         pAbs--;
@@ -128,7 +131,10 @@ unsigned int usnd_uiComputeAbsolutePath(char* szAbsFP, char* szRelFP, char* szRe
     if ((unsigned int)(pAbs + 1) < (unsigned int)szAbsFP) return (unsigned int)-1;
     strncpy(szResFP, szAbsFP, uiLen);
     pRes = (signed char*)szResFP + strlen(szResFP);
-    do { pRes--; } while ((*pRes != '\\') && (*pRes != '/') && (pRes >= (signed char*)szAbsFP));
+    do
+    {
+        pRes--;
+    } while ((*pRes != '\\') && (*pRes != '/') && (pRes >= (signed char*)szAbsFP));
     *++pRes = '\0';
     strcat(szResFP, (const char*)(p - 1));
     fs_vCleanTheString(szResFP);
@@ -143,8 +149,10 @@ unsigned int usnd_uiComputeRelativePath(char* szAbsFP1, char* szAbsFP2, char* sz
     signed char cRecursDir;
     signed char cIndexFirstDifferentCar;
 
-    p1 = (signed char*)szAbsFP1; p2 = (signed char*)szAbsFP2;
-    cRecursDir = 0; cIndexFirstDifferentCar = 0;
+    p1 = (signed char*)szAbsFP1;
+    p2 = (signed char*)szAbsFP2;
+    cRecursDir = 0;
+    cIndexFirstDifferentCar = 0;
     memset(szResFP, 0, uiResStringSize);
     while (*p1++ == *p2++)
     {

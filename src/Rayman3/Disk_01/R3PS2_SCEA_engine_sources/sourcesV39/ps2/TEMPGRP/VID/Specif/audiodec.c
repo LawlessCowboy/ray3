@@ -32,7 +32,9 @@ int vagUpdateSound(void)
 {
     unsigned int ulTimer;
 
-    GLI_fn_vTimerPS2Counter(&ulTimer); g_s_fStartedSince += (float)(ulTimer - g_s_TimerSnd) / 294912000.0f; g_s_TimerSnd = ulTimer;
+    GLI_fn_vTimerPS2Counter(&ulTimer);
+    g_s_fStartedSince += (float)(ulTimer - g_s_TimerSnd) / 294912000.0f;
+    g_s_TimerSnd = ulTimer;
 
     g_s_CurrentFrame += 2;
 

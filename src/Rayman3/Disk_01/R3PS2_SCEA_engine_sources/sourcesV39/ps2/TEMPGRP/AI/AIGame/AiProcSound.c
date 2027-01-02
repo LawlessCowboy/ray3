@@ -240,7 +240,8 @@ tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(HIE_tdstSuperObject_* p_Sup
         if (h_Family->ulLipsChannel != (unsigned int)-1)
         {
             fn_vTakeControlOfLipChannel(h_UltraAbleObject->hLinkedObject.p_stCharacter, (unsigned short)h_Family->ulLipsChannel);
-            s32_ChannelId = (int)fn_hGetChannelSuperObject(h_UltraAbleObject->hLinkedObject.p_stCharacter->h_3dData, (unsigned short)h_Family->ulLipsChannel);
+            s32_ChannelId = (int)fn_hGetChannelSuperObject(h_UltraAbleObject->hLinkedObject.p_stCharacter->h_3dData,
+                (unsigned short)h_Family->ulLipsChannel);
             if (s32_ChannelId == 0)
                 s32_ChannelId = -1;
         }
@@ -372,7 +373,11 @@ tdstNodeInterpret_* fn_p_stSoundProcedurePause(HIE_tdstSuperObject_* p_SuperObjP
         s32_TypeId = -1;
     }
 
-    if (s32_TypeId == -2) { SND_fn_vPauseSound(); return p_stTree; }
+    if (s32_TypeId == -2)
+    {
+        SND_fn_vPauseSound();
+        return p_stTree;
+    }
     SND_fn_vPauseAllObjectTypeSound(s32_TypeId);
     return p_stTree;
 }
@@ -411,7 +416,11 @@ tdstNodeInterpret_* fn_p_stSoundProcedureResume(HIE_tdstSuperObject_* p_SuperObj
         s32_TypeId = -1;
     }
 
-    if (s32_TypeId == -2) { SND_fn_vResumeSound(); return p_stTree; }
+    if (s32_TypeId == -2)
+    {
+        SND_fn_vResumeSound();
+        return p_stTree;
+    }
     SND_fn_vResumeAllObjectTypeSound(s32_TypeId);
     return p_stTree;
 }

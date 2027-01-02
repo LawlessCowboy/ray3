@@ -1201,10 +1201,22 @@ void J_DrawSpriteGenList(GLI_tdstMaterial_* pMat, J_ParticleSprite_* pParticleLi
         AddColor[0] = AddColor[1] = AddColor[2] = AddColor[3] = 0.0f;
     }
 
-    Uv1[0] = 0.0f; Uv1[1] = 0.0f; Uv1[2] = 0.0f; Uv1[3] = 0.0f;
-    Uv2[0] = 1.0f; Uv2[1] = 0.0f; Uv2[2] = 0.0f; Uv2[3] = 0.0f;
-    Uv3[0] = 1.0f; Uv3[1] = 1.0f; Uv3[2] = 0.0f; Uv3[3] = 0.0f;
-    Uv4[0] = 0.0f; Uv4[1] = 1.0f; Uv4[2] = 0.0f; Uv4[3] = 0.0f;
+    Uv1[0] = 0.0f;
+    Uv1[1] = 0.0f;
+    Uv1[2] = 0.0f;
+    Uv1[3] = 0.0f;
+    Uv2[0] = 1.0f;
+    Uv2[1] = 0.0f;
+    Uv2[2] = 0.0f;
+    Uv2[3] = 0.0f;
+    Uv3[0] = 1.0f;
+    Uv3[1] = 1.0f;
+    Uv3[2] = 0.0f;
+    Uv3[3] = 0.0f;
+    Uv4[0] = 0.0f;
+    Uv4[1] = 1.0f;
+    Uv4[2] = 0.0f;
+    Uv4[3] = 0.0f;
 
     GLI_g_stXVecta[0] = GLI_g_stXVect.xX;
     GLI_g_stXVecta[1] = GLI_g_stXVect.xY;
@@ -1889,7 +1901,8 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstVector_* p_stVtmp;
     MTH4D_tdstMatrix_* p_stMatrix;
 
-    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
     MTH3D_M_vCopyVector(&Vtmp, VectA);
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
@@ -1931,19 +1944,40 @@ float SpriteGenCalculateNorm(MTH3D_tdstVector_* p_stMin, MTH3D_tdstVector_* p_st
 
 
     MTH3D_M_vSetVectorElements(&SourceVect, p_stMax->xX, p_stMax->xY, p_stMax->xZ);
-    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect);
+    Norme = MTH3D_M_xSqrNormVector(&DistVect);
+    if (Norme < MinNorme)
+        MinNorme = Norme;
     MTH3D_M_vSetVectorElements(&SourceVect, p_stMin->xX, p_stMax->xY, p_stMax->xZ);
-    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect);
+    Norme = MTH3D_M_xSqrNormVector(&DistVect);
+    if (Norme < MinNorme)
+        MinNorme = Norme;
     MTH3D_M_vSetVectorElements(&SourceVect, p_stMin->xX, p_stMin->xY, p_stMax->xZ);
-    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect);
+    Norme = MTH3D_M_xSqrNormVector(&DistVect);
+    if (Norme < MinNorme)
+        MinNorme = Norme;
     MTH3D_M_vSetVectorElements(&SourceVect, p_stMin->xX, p_stMax->xY, p_stMin->xZ);
-    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect);
+    Norme = MTH3D_M_xSqrNormVector(&DistVect);
+    if (Norme < MinNorme)
+        MinNorme = Norme;
     MTH3D_M_vSetVectorElements(&SourceVect, p_stMax->xX, p_stMin->xY, p_stMax->xZ);
-    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect);
+    Norme = MTH3D_M_xSqrNormVector(&DistVect);
+    if (Norme < MinNorme)
+        MinNorme = Norme;
     MTH3D_M_vSetVectorElements(&SourceVect, p_stMax->xX, p_stMax->xY, p_stMin->xZ);
-    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect);
+    Norme = MTH3D_M_xSqrNormVector(&DistVect);
+    if (Norme < MinNorme)
+        MinNorme = Norme;
     MTH3D_M_vSetVectorElements(&SourceVect, p_stMax->xX, p_stMin->xY, p_stMin->xZ);
-    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect); Norme = MTH3D_M_xSqrNormVector(&DistVect); if (Norme < MinNorme) MinNorme = Norme;
+    MAT_fn_vApplyOnVertex(&DistVect, &GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &SourceVect);
+    Norme = MTH3D_M_xSqrNormVector(&DistVect);
+    if (Norme < MinNorme)
+        MinNorme = Norme;
 
     MinNorme = MTH_M_xSqrt(MinNorme);
 
@@ -2009,7 +2043,8 @@ void GLI_vSendEITToSpriteGeneratorNew(GEO_tdstElementIndexedTriangles_* p_stEIT,
         else
             g_AnimatedSpriteGen = 0;
         GLI_BIG_GLOBALS_hCurrentMaterial = (int)p_stEIT->hVisualMaterial;
-        if (((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU == 0.0f && ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV == 0.0f)
+        if (((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU == 0.0f
+            && ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV == 0.0f)
             NoScroll = 1;
 
         if (!GLI_g_Generate3DSpriteGens && !g_AnimatedSpriteGen)
@@ -2209,7 +2244,8 @@ void GLI_vSendEITToSpriteGeneratorNewSimple(GEO_tdstElementIndexedTriangles_* p_
     GLI_vClearCop0Register24();
     bAdditive = GLI_bIsMaterialAdditive(p_stEIT->hVisualMaterial);
     GLI_BIG_GLOBALS_hCurrentMaterial = (int)p_stEIT->hVisualMaterial;
-    if (((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU == 0.0f && ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV == 0.0f)
+    if (((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddU == 0.0f
+        && ((GLI_tdstMaterial_*)GLI_BIG_GLOBALS_hCurrentMaterial)->fConstantAddV == 0.0f)
         NoScroll = 1;
 
     if (!pSpecif->SpriteGenArray || !NoScroll)
@@ -2279,9 +2315,18 @@ void GLI_vSendEITToSpriteGeneratorNewSimple(GEO_tdstElementIndexedTriangles_* p_
 
             if (!pRLIs || pRLIs == NULL)
             {
-                Face.pColors[0][0] = 1.0f; Face.pColors[0][1] = 1.0f; Face.pColors[0][2] = 1.0f; Face.pColors[0][3] = 0.1f;
-                Face.pColors[1][0] = 1.0f; Face.pColors[1][1] = 1.0f; Face.pColors[1][2] = 1.0f; Face.pColors[1][3] = 0.1f;
-                Face.pColors[2][0] = 1.0f; Face.pColors[2][1] = 1.0f; Face.pColors[2][2] = 1.0f; Face.pColors[2][3] = 0.1f;
+                Face.pColors[0][0] = 1.0f;
+                Face.pColors[0][1] = 1.0f;
+                Face.pColors[0][2] = 1.0f;
+                Face.pColors[0][3] = 0.1f;
+                Face.pColors[1][0] = 1.0f;
+                Face.pColors[1][1] = 1.0f;
+                Face.pColors[1][2] = 1.0f;
+                Face.pColors[1][3] = 0.1f;
+                Face.pColors[2][0] = 1.0f;
+                Face.pColors[2][1] = 1.0f;
+                Face.pColors[2][2] = 1.0f;
+                Face.pColors[2][3] = 0.1f;
             }
             else
             {
@@ -2414,7 +2459,8 @@ void J_New_DrawSpriteGenList(GLI_tdstMaterial_* pMat, float (*pParticleList)[4],
     GLI_vInitGLProjectionMatrix();
     PS2glMatrixMode(0x1700);
 
-    PS2_M_vMulMatrixColumnsByVector((float (*)[4])(GLI_BIG_GLOBALS_gs_st_CurrentMatrix + 0x10), GLI_g_NegVect, ModelView); ModelView[3][3] = 1.0f;
+    PS2_M_vMulMatrixColumnsByVector((float (*)[4])(GLI_BIG_GLOBALS_gs_st_CurrentMatrix + 0x10), GLI_g_NegVect, ModelView);
+    ModelView[3][3] = 1.0f;
     PS2glLoadMatrixf(ModelView);
     GLI_AddNormalInterpolation(GLI_BIG_GLOBALS_gs_st_CurrentMatrix + 0x10);
 

@@ -152,7 +152,8 @@ asm { .set reorder }
                 return 0;
             }
             if (xDotProduct > GEO_g_xZFar - GEO_g_xZFarTransparencyZone)
-                GEO_g_xZFarTransparencyLevel = 1.0f - GEO_g_xOoZFarTransparencyZone * (stCenter.xZ - xRadius - GEO_g_xZFar + GEO_g_xZFarTransparencyZone);
+                GEO_g_xZFarTransparencyLevel = 1.0f
+                    - GEO_g_xOoZFarTransparencyZone * (stCenter.xZ - xRadius - GEO_g_xZFar + GEO_g_xZFarTransparencyZone);
             else
             {
                 _lCullingResult |= 0x20;
@@ -170,7 +171,8 @@ asm { .set reorder }
 
     if (!(_lCullingResult & 1))
     {
-        xDotProduct = MTH_xDot3(stCenter.xX, param0->stNormPlaneRight.xX, stCenter.xY, param0->stNormPlaneRight.xY, stCenter.xZ, param0->stNormPlaneRight.xZ);
+        xDotProduct = MTH_xDot3(stCenter.xX, param0->stNormPlaneRight.xX, stCenter.xY, param0->stNormPlaneRight.xY, stCenter.xZ,
+            param0->stNormPlaneRight.xZ);
         if (xDotProduct > xRadius + param0->xDistPlaneLeft)
             return 0;
         if (xDotProduct < param0->xDistPlaneLeft - xRadius)
@@ -179,7 +181,8 @@ asm { .set reorder }
 
     if (!(_lCullingResult & 2))
     {
-        xDotProduct = MTH_xDot3(stCenter.xX, param0->stNormPlaneLeft.xX, stCenter.xY, param0->stNormPlaneLeft.xY, stCenter.xZ, param0->stNormPlaneLeft.xZ);
+        xDotProduct = MTH_xDot3(stCenter.xX, param0->stNormPlaneLeft.xX, stCenter.xY, param0->stNormPlaneLeft.xY, stCenter.xZ,
+            param0->stNormPlaneLeft.xZ);
         if (xDotProduct > xRadius + param0->xDistPlaneRight)
             return 0;
         if (xDotProduct < param0->xDistPlaneRight - xRadius)
@@ -197,7 +200,8 @@ asm { .set reorder }
 
     if (!(_lCullingResult & 8))
     {
-        xDotProduct = MTH_xDot3(stCenter.xX, param0->stNormPlaneDown.xX, stCenter.xY, param0->stNormPlaneDown.xY, stCenter.xZ, param0->stNormPlaneDown.xZ);
+        xDotProduct = MTH_xDot3(stCenter.xX, param0->stNormPlaneDown.xX, stCenter.xY, param0->stNormPlaneDown.xY, stCenter.xZ,
+            param0->stNormPlaneDown.xZ);
         if (xDotProduct > xRadius + param0->xDistPlaneDown)
             return 0;
         if (xDotProduct < param0->xDistPlaneDown - xRadius)
@@ -249,8 +253,12 @@ int GEO_lCullingBox(GLD_tdstViewportAttributes_* p_stVpt, MTH3D_tdstVector_* p_s
     xCompute = 0.0f;
     hCamera = *(GLI_tdstCamera_**)p_stVpt->p_vSpecificToXD;
 
-    xMinX = p_stMin->xX - gs_stCameraPosInGlobal.xX; xMinY = p_stMin->xY - gs_stCameraPosInGlobal.xY; xMinZ = p_stMin->xZ - gs_stCameraPosInGlobal.xZ;
-    xMaxX = p_stMax->xX - gs_stCameraPosInGlobal.xX; xMaxY = p_stMax->xY - gs_stCameraPosInGlobal.xY; xMaxZ = p_stMax->xZ - gs_stCameraPosInGlobal.xZ;
+    xMinX = p_stMin->xX - gs_stCameraPosInGlobal.xX;
+    xMinY = p_stMin->xY - gs_stCameraPosInGlobal.xY;
+    xMinZ = p_stMin->xZ - gs_stCameraPosInGlobal.xZ;
+    xMaxX = p_stMax->xX - gs_stCameraPosInGlobal.xX;
+    xMaxY = p_stMax->xY - gs_stCameraPosInGlobal.xY;
+    xMaxZ = p_stMax->xZ - gs_stCameraPosInGlobal.xZ;
 
     _lCullingResult |= 0x40;
 

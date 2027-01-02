@@ -151,7 +151,8 @@ unsigned char IPT_fn_bAKeyJustPressed(void)
     while (p_hScriptKeyValue->swKeyValue != -1)
     {
         uwKeyCode = p_hScriptKeyValue->swKeyValue;
-        if (hKeyboard->m_p_stState->a_ucKeys[hKeyboard->m_p_stState->m_wCurrent][p_hScriptKeyValue->swKeyValue] && !hKeyboard->m_p_stState->a_ucKeys[1 - hKeyboard->m_p_stState->m_wCurrent][p_hScriptKeyValue->swKeyValue])
+        if (hKeyboard->m_p_stState->a_ucKeys[hKeyboard->m_p_stState->m_wCurrent][p_hScriptKeyValue->swKeyValue]
+            && !hKeyboard->m_p_stState->a_ucKeys[1 - hKeyboard->m_p_stState->m_wCurrent][p_hScriptKeyValue->swKeyValue])
         {
             p_stKeyAndPadDefine = IPT_gd_hKeyAndPadDefine;
             while (p_stKeyAndPadDefine->uwBasedKey != 0xFFFF)
@@ -180,7 +181,8 @@ unsigned char IPT_fn_bAButtonPadJustPressed(void)
             hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
             do
             {
-                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
+                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & ((IPT_tdstJoystickState_*)hPad->m_p_stState)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12])
+                    &&
                     !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                 {
                     return 1;

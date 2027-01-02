@@ -162,9 +162,12 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject_* hObject, short xParal
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stETIT->xNbFaces; xIndexInElement++)
                 {
-                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[0]]);
-                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[1]]);
-                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[2]]);
+                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[0]]);
+                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[1]]);
+                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[2]]);
                 }
                 break;
 
@@ -178,7 +181,8 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject_* hObject, short xParal
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stES->xNbSpheres; xIndexInElement++)
                 {
-                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[xIndexInElement].xCenterPoint]);
+                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[xIndexInElement].xCenterPoint]);
                 }
                 break;
 
@@ -192,8 +196,10 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject_* hObject, short xParal
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEAB->xNbAlignedBoxes; xIndexInElement++)
                 {
-                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMinPoint]);
-                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMaxPoint]);
+                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMinPoint]);
+                    COL_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMaxPoint]);
                 }
                 break;
             }
@@ -351,7 +357,9 @@ void COL_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(MTH3D_tdstVector_* _p_s
     float xSqrNorm;
     float xNorm;
 
-    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX; xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY; xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
+    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX;
+    xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY;
+    xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
     MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
     if (xNorm <= _xFirstSphereRadius)
     {
@@ -362,7 +370,9 @@ void COL_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(MTH3D_tdstVector_* _p_s
     else
     {
         xAlpha = (1.0f - _xFirstSphereRadius / xNorm) / 2.0f;
-        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX); _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY); _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
+        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX);
+        _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY);
+        _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
         *_p_xReturnedSphereRadius = (xNorm + _xFirstSphereRadius) / 2.0f;
     }
 }
@@ -374,7 +384,9 @@ void COL_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedS
     float xSqrNorm;
     float xNorm;
 
-    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX; xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY; xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
+    xX = _p_stFirstSphereCenter->xX - _p_stSecondSphereCenter->xX;
+    xY = _p_stFirstSphereCenter->xY - _p_stSecondSphereCenter->xY;
+    xZ = _p_stFirstSphereCenter->xZ - _p_stSecondSphereCenter->xZ;
     MTH_SQR3_TO(xSqrNorm, xX, xY, xZ) MTH_SQRT_TO(xNorm, xSqrNorm)
     if (xNorm + _xFirstSphereRadius <= _xSecondSphereRadius)
     {
@@ -391,7 +403,9 @@ void COL_fn_vComputeBoundingSphereOfTwoSpheres(MTH3D_tdstVector_* _p_stReturnedS
     else
     {
         xAlpha = (1.0f - (_xFirstSphereRadius - _xSecondSphereRadius) / xNorm) / 2.0f;
-        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX); _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY); _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
+        _p_stReturnedSphereCenter->xX = _p_stFirstSphereCenter->xX + xAlpha * (_p_stSecondSphereCenter->xX - _p_stFirstSphereCenter->xX);
+        _p_stReturnedSphereCenter->xY = _p_stFirstSphereCenter->xY + xAlpha * (_p_stSecondSphereCenter->xY - _p_stFirstSphereCenter->xY);
+        _p_stReturnedSphereCenter->xZ = _p_stFirstSphereCenter->xZ + xAlpha * (_p_stSecondSphereCenter->xZ - _p_stFirstSphereCenter->xZ);
         *_p_xReturnedSphereRadius = (xNorm + _xFirstSphereRadius + _xSecondSphereRadius) / 2.0f;
     }
 }
@@ -407,7 +421,8 @@ void COL_fn_vAddObjectToSphere(COL_tdstCollideObject_* _hGeometricObject, MTH4D_
     p_stVertex = _hGeometricObject->d_stListOfPoints;
     for (i = 0; i < _hGeometricObject->xNbPoints; i++, p_stVertex++)
     {
-        COL_fn_vComputeBoundingSphereOfOneSphereAndOnePoint((MTH3D_tdstVector_*)_p_stSphereCenter, _p_xSphereRadius, (MTH3D_tdstVector_*)_p_stSphereCenter, *_p_xSphereRadius, p_stVertex);
+        COL_fn_vComputeBoundingSphereOfOneSphereAndOnePoint((MTH3D_tdstVector_*)_p_stSphereCenter, _p_xSphereRadius,
+            (MTH3D_tdstVector_*)_p_stSphereCenter, *_p_xSphereRadius, p_stVertex);
     }
 
     for (lElementCounter = 0; lElementCounter < _hGeometricObject->xNbElements; lElementCounter++)
@@ -418,7 +433,9 @@ void COL_fn_vAddObjectToSphere(COL_tdstCollideObject_* _hGeometricObject, MTH4D_
             for (i = 0; i < p_stLocalElementSphere->xNbSpheres; i++)
             {
                 stSphereCenterLocal = _hGeometricObject->d_stListOfPoints[p_stLocalElementSphere->d_stListOfSpheres[i].xCenterPoint];
-                COL_fn_vComputeBoundingSphereOfTwoSpheres((MTH3D_tdstVector_*)_p_stSphereCenter, _p_xSphereRadius, (MTH3D_tdstVector_*)_p_stSphereCenter, *_p_xSphereRadius, &stSphereCenterLocal, p_stLocalElementSphere->d_stListOfSpheres[i].xRadius);
+                COL_fn_vComputeBoundingSphereOfTwoSpheres((MTH3D_tdstVector_*)_p_stSphereCenter, _p_xSphereRadius,
+                    (MTH3D_tdstVector_*)_p_stSphereCenter, *_p_xSphereRadius, &stSphereCenterLocal,
+                    p_stLocalElementSphere->d_stListOfSpheres[i].xRadius);
             }
         }
     }
@@ -472,7 +489,8 @@ COL_tdstCollideObject_* COL_fn_hTransformTableOfObjectInOneObjectForGAM(COL_tdst
                 {
                 case 7:
                     xNbSubElt = ((COL_tdstElementSpheres_*)*p_hCurrentElementSource)->xNbSpheres;
-                    memcpy(p_stISTarget, ((COL_tdstElementSpheres_*)*p_hCurrentElementSource)->d_stListOfSpheres, xNbSubElt * sizeof(COL_tdstIndexedSphere_));
+                    memcpy(p_stISTarget, ((COL_tdstElementSpheres_*)*p_hCurrentElementSource)->d_stListOfSpheres,
+                        xNbSubElt * sizeof(COL_tdstIndexedSphere_));
                     if (xNbPoints)
                     {
                         p_stISTargetEnd = p_stISTarget + xNbSubElt;
@@ -489,7 +507,8 @@ COL_tdstCollideObject_* COL_fn_hTransformTableOfObjectInOneObjectForGAM(COL_tdst
 
                 case 8:
                     xNbSubElt = ((COL_tdstElementAlignedBoxes_*)*p_hCurrentElementSource)->xNbAlignedBoxes;
-                    memcpy(p_stIBTarget, ((COL_tdstElementAlignedBoxes_*)*p_hCurrentElementSource)->d_stListOfAlignedBoxes, xNbSubElt * sizeof(COL_tdstIndexedAlignedBox_));
+                    memcpy(p_stIBTarget, ((COL_tdstElementAlignedBoxes_*)*p_hCurrentElementSource)->d_stListOfAlignedBoxes,
+                        xNbSubElt * sizeof(COL_tdstIndexedAlignedBox_));
                     if (xNbPoints)
                     {
                         p_stIBTargetEnd = p_stIBTarget + xNbSubElt;

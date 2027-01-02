@@ -1409,7 +1409,9 @@ void AE_BlackAndWhite(void);
 
 void GLI_vReduceBackBufferTo256x256(void)
 {
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     AE_Begin();
 
     PS2glColorMask(1, 1, 1, 0);
@@ -1666,9 +1668,15 @@ void AE_BlackAndWhite(void)
     xx = FRR(fA, fB);
 
     PS2glColorMask(1, 1, 1, 1);
-    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.ZTST = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glDepthMask(0);
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glBegin(4);
     PS2glEnd();
 
@@ -1687,10 +1695,17 @@ void AE_BlackAndWhite(void)
     GLI_vSetFIXFullScreenOrthoProjection();
 
 
-    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
+    g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x80;
+    g_gsContext.PRMODE.FGE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    *(unsigned char*)g_PS2glContext.pbFogging = 0;
     g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x98, 0);
 
     PS2glColorMask(1, 1, 1, 0);
@@ -1710,7 +1725,9 @@ void AE_BlackAndWhite(void)
 
 
 
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
 
 
@@ -1731,7 +1748,9 @@ void AE_BlackAndWhite(void)
     }
 
 
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x28, 0);
 
     AE_Filter_Glow(xx * 0.25f, xx * 0.15f, xx * 0.05f, 0.5f);
@@ -1753,9 +1772,15 @@ void AE_BlackAndWhite(void)
 
     GLI_DRV_SendMaterialToViewport((void*)AGO_g_OldMovieMaterial);
 
-    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.ZTST = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glDepthMask(0);
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
 
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x62, 0);
 
@@ -1782,7 +1807,9 @@ void AE_BlackAndWhite(void)
     startU = FRR(0.0f, 1.0f);
     startV = FRR(0.0f, 1.0f);
 
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x68, 0);
 
     PS2glBegin(4);
@@ -1804,7 +1831,9 @@ void AE_BlackAndWhite(void)
 
     PS2glEnd();
 
-    g_PS2glContext.nEnableBits &= ~0x100; g_gsContext.PRMODE.ABE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x100;
+    g_gsContext.PRMODE.ABE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
 
 
 
@@ -1993,9 +2022,16 @@ void GLI_vProcessFilters(void)
         GLI_g_HadHeatFx = 0;
 
         PS2glColorMask(1, 1, 1, 0);
-        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_gsContext.TEST_1.ZTST = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
         g_PS2glContext.nLightBits &= ~0x400;
-        g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+        g_PS2glContext.nEnableBits &= ~0x80;
+        g_gsContext.PRMODE.FGE = 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        *(unsigned char*)g_PS2glContext.pbFogging = 0;
         AE_Filter_BlurUsingDestAlpha2();
     }
 
@@ -2128,12 +2164,23 @@ void GLI_vClearSendMatStates(void);
 
 void AE_PostProcessShadow(void)
 {
-    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x400;
+    g_gsContext.TEST_1.ATE = 0;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.ZTST = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glDepthMask(0);
-    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.nEnableBits &= ~0x80;
+    g_gsContext.PRMODE.FGE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    *(unsigned char*)g_PS2glContext.pbFogging = 0;
     g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x46, 1, 0);
 
     PS2glBegin(4);
@@ -2167,7 +2214,23 @@ void AE_PostProcessShadow(void)
 
     GLI_g_ProjectionMode = 2;
     GLI_vInitGLProjectionMatrix();
-    g_PS2glContext.nEnableBits &= ~0x20; g_gsContext.SCISSOR_1.SCAX0 = 0; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1; g_gsContext.SCISSOR_1.SCAX1 = g_stBufferInfo.iScreenWidth - 1; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1; g_gsContext.SCISSOR_1.SCAY0 = 0; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1; if (g_PS2glContext.bFrameMode == 1) { g_gsContext.SCISSOR_1.SCAY1 = (g_stBufferInfo.iScreenHeight >> 1) - 1; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1; } else { g_gsContext.SCISSOR_1.SCAY1 = g_stBufferInfo.iScreenHeight - 1; g_gsContext.ModFlgs.SCISSOR_1_Modified = 1; }
+    g_PS2glContext.nEnableBits &= ~0x20;
+    g_gsContext.SCISSOR_1.SCAX0 = 0;
+    g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    g_gsContext.SCISSOR_1.SCAX1 = g_stBufferInfo.iScreenWidth - 1;
+    g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    g_gsContext.SCISSOR_1.SCAY0 = 0;
+    g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    if (g_PS2glContext.bFrameMode == 1)
+    {
+        g_gsContext.SCISSOR_1.SCAY1 = (g_stBufferInfo.iScreenHeight >> 1) - 1;
+        g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    }
+    else
+    {
+        g_gsContext.SCISSOR_1.SCAY1 = g_stBufferInfo.iScreenHeight - 1;
+        g_gsContext.ModFlgs.SCISSOR_1_Modified = 1;
+    }
     GLI_vClearSendMatStates();
 }
 
@@ -2457,7 +2520,10 @@ void DoFullScreenWaterEffect(void)
 
 void GLIPS2_vSetDepthBlurMode(float Near, float Far, float Intensity)
 {
-    if (Intensity <= 0.0f) GLI_g_AfterEffect = 0; else GLI_g_AfterEffect = 1;
+    if (Intensity <= 0.0f)
+        GLI_g_AfterEffect = 0;
+    else
+        GLI_g_AfterEffect = 1;
     if (!(Intensity <= 1.0f)) Intensity = 1.0f;
     G_DEPTH_BLUR_DISTNEAR = Near;
     G_DEPTH_BLUR_DISTFAR = Far;
@@ -2520,8 +2586,10 @@ void AE_DrawMatrixDeformation(float Z, float x1, float y1f, float sx, float sy, 
     cos1 = cosf(Angle);
     sin1 = sinf(Angle);
 
-    qwordcOne.u64Data[1] = 0; qwordcOne.u64Data[0] = 0;
-    qwordcZero.u64Data[1] = 0; qwordcZero.u64Data[0] = 0;
+    qwordcOne.u64Data[1] = 0;
+    qwordcOne.u64Data[0] = 0;
+    qwordcZero.u64Data[1] = 0;
+    qwordcZero.u64Data[0] = 0;
 
     qwordcZero.ubData[0] = 0xA0;
     qwordcZero.ubData[1] = 0xA0;
@@ -2533,15 +2601,21 @@ void AE_DrawMatrixDeformation(float Z, float x1, float y1f, float sx, float sy, 
     qwordcOne.ubData[2] = 0x80;
     qwordcOne.ubData[3] = 0x00;
 
-    qword1.u64Data[1] = 0; qword1.u64Data[0] = 0;
-    qword2.u64Data[1] = 0; qword2.u64Data[0] = 0;
-    qworduv.u64Data[1] = 0; qworduv.u64Data[0] = 0;
+    qword1.u64Data[1] = 0;
+    qword1.u64Data[0] = 0;
+    qword2.u64Data[1] = 0;
+    qword2.u64Data[0] = 0;
+    qworduv.u64Data[1] = 0;
+    qworduv.u64Data[0] = 0;
 
     ((anon_35*)&qword1)->Z = (unsigned int)Z;
     ((anon_35*)&qword2)->Z = (unsigned int)Z;
 
     uMul = (float)(g_stBufferInfo.iScreenWidth * 16);
-    if (g_stBufferInfo.bPlainBufferMode) vMul = (float)(g_stBufferInfo.iScreenHeight * 16); else vMul = (float)(g_stBufferInfo.iScreenHeight * 8);
+    if (g_stBufferInfo.bPlainBufferMode)
+        vMul = (float)(g_stBufferInfo.iScreenHeight * 16);
+    else
+        vMul = (float)(g_stBufferInfo.iScreenHeight * 8);
 
     y1f = 100.0f - y1f;
     VX2 = 16.0f * (0.01f * g_PS2glContext.ViewPort[2]);
@@ -2580,90 +2654,127 @@ void AE_DrawMatrixDeformation(float Z, float x1, float y1f, float sx, float sy, 
     V[i] = (unsigned int)(v1 * vMul);
 
     qworduv.u64Data[0] = (long)U[i0] | ((long)V[i0] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcOne.ubData[8] = 1;
+    GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[i0];
     qword1.usData[1] = Y[i0];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[1] | ((long)V[1] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcOne.ubData[8] = 1;
+    GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[1];
     qword1.usData[1] = Y[1];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[4] | ((long)V[4] << 16);
-    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcZero.ubData[8] = 1;
+    GsSendData(0xE, &qwordcZero);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[4];
     qword1.usData[1] = Y[4];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[1] | ((long)V[1] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcOne.ubData[8] = 1;
+    GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[1];
     qword1.usData[1] = Y[1];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[2] | ((long)V[2] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcOne.ubData[8] = 1;
+    GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[2];
     qword1.usData[1] = Y[2];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[4] | ((long)V[4] << 16);
-    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcZero.ubData[8] = 1;
+    GsSendData(0xE, &qwordcZero);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[4];
     qword1.usData[1] = Y[4];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[2] | ((long)V[2] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcOne.ubData[8] = 1;
+    GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[2];
     qword1.usData[1] = Y[2];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[3] | ((long)V[3] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcOne.ubData[8] = 1;
+    GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[3];
     qword1.usData[1] = Y[3];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[4] | ((long)V[4] << 16);
-    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcZero.ubData[8] = 1;
+    GsSendData(0xE, &qwordcZero);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[4];
     qword1.usData[1] = Y[4];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[3] | ((long)V[3] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcOne.ubData[8] = 1;
+    GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[3];
     qword1.usData[1] = Y[3];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[i0] | ((long)V[i0] << 16);
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcOne.ubData[8] = 1;
+    GsSendData(0xE, &qwordcOne);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[i0];
     qword1.usData[1] = Y[i0];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
     qworduv.u64Data[0] = (long)U[4] | ((long)V[4] << 16);
-    qwordcZero.ubData[8] = 1; GsSendData(0xE, &qwordcZero);
-    qworduv.ubData[8] = 3; GsSendData(0xE, &qworduv);
+    qwordcZero.ubData[8] = 1;
+    GsSendData(0xE, &qwordcZero);
+    qworduv.ubData[8] = 3;
+    GsSendData(0xE, &qworduv);
     qword1.usData[0] = X[4];
     qword1.usData[1] = Y[4];
-    qword1.ubData[8] = 5; GsSendData(0xE, &qword1);
+    qword1.ubData[8] = 5;
+    GsSendData(0xE, &qword1);
 
-    qwordcOne.ubData[8] = 1; GsSendData(0xE, &qwordcOne);
+    qwordcOne.ubData[8] = 1;
+    GsSendData(0xE, &qwordcOne);
 }
 
 void AE_EndMatrixEffect(void)
@@ -2814,7 +2925,8 @@ void GLIPS2_vProcessMatrixDeformations(void)
             }
             (*pPos2D)[0] = 50.0f + 50.0f * (*pPos2D)[0];
             (*pPos2D)[1] = 50.0f + -50.0f * (*pPos2D)[1];
-            (*pPos2D)[2] = g_PS2glContext.DepthRange[0] + 0.5f * ((1.0f + (*pPos2D)[2]) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
+            (*pPos2D)[2] = g_PS2glContext.DepthRange[0]
+                + 0.5f * ((1.0f + (*pPos2D)[2]) * (g_PS2glContext.DepthRange[1] - g_PS2glContext.DepthRange[0]));
         }
     }
 
@@ -2825,7 +2937,29 @@ void GLIPS2_vProcessMatrixDeformations(void)
     if (Found)
     {
         GLI_vClearCop0Register24();
-        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        zTst = 1;
+        switch (g_PS2glContext.eDepthFunc)
+        {
+            case 0x200:
+                zTst = 0;
+                break;
+            case 0x207:
+                zTst = 1;
+                break;
+            case 0x203:
+                zTst = 2;
+                break;
+            case 0x201:
+                zTst = 3;
+                break;
+            case 0x202: case 0x204: case 0x205: case 0x206:
+                break;
+        }
+        g_gsContext.TEST_1.ZTST = zTst;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
         PS2glColorMask(1, 1, 1, 0);
         PS2glBegin(4);
         PS2glEnd();
@@ -2844,7 +2978,9 @@ void GLIPS2_vProcessMatrixDeformations(void)
                 fSizey = 1.333333f * fSizex;
                 fUvSizex = 1.1f * (0.01f * fSizex);
                 fUvSizey = 1.1f * (0.01f * fSizey);
-                AE_DrawMatrixDeformation(GLI_g_MatrixDeformations[i].Pos2D[2], GLI_g_MatrixDeformations[i].Pos2D[0], GLI_g_MatrixDeformations[i].Pos2D[1], fSizex, fSizey, UVs[0], UVs[1], fUvSizex, fUvSizey, GLI_g_MatrixDeformations[i].AlphaVal, g_ffFrameTime * GLI_g_MatrixDeformations[i].AngleSpeed);
+                AE_DrawMatrixDeformation(GLI_g_MatrixDeformations[i].Pos2D[2], GLI_g_MatrixDeformations[i].Pos2D[0],
+                    GLI_g_MatrixDeformations[i].Pos2D[1], fSizex, fSizey, UVs[0], UVs[1], fUvSizex, fUvSizey,
+                    GLI_g_MatrixDeformations[i].AlphaVal, g_ffFrameTime * GLI_g_MatrixDeformations[i].AngleSpeed);
                 GLI_g_MatrixDeformations[i].AlphaVal -= 0.025f;
                 if (GLI_g_MatrixDeformations[i].Type == 1)
                     GLI_g_MatrixDeformations[i].AlphaVal = 0.0f;
@@ -3134,9 +3270,18 @@ void ClipTriangleOverYHigh(float* Pos0, float* Pos1, float* Pos2, float* U0, flo
     float Pos2x[4];
     float DirU[4];
 
-    if (((int*)U0)[1] > 0x3F800000) p0 = 1; else p0 = 0;
-    if (((int*)U1)[1] > 0x3F800000) p1 = 1; else p1 = 0;
-    if (((int*)U2)[1] > 0x3F800000) p2 = 1; else p2 = 0;
+    if (((int*)U0)[1] > 0x3F800000)
+        p0 = 1;
+    else
+        p0 = 0;
+    if (((int*)U1)[1] > 0x3F800000)
+        p1 = 1;
+    else
+        p1 = 0;
+    if (((int*)U2)[1] > 0x3F800000)
+        p2 = 1;
+    else
+        p2 = 0;
 
     Total = p0 + p1 + p2;
 
@@ -3228,9 +3373,18 @@ void ClipTriangleOverYLow(float* Pos0, float* Pos1, float* Pos2, float* U0, floa
     float Pos2x[4];
     float DirU[4];
 
-    if (((int*)U0)[1] < 0) p0 = 1; else p0 = 0;
-    if (((int*)U1)[1] < 0) p1 = 1; else p1 = 0;
-    if (((int*)U2)[1] < 0) p2 = 1; else p2 = 0;
+    if (((int*)U0)[1] < 0)
+        p0 = 1;
+    else
+        p0 = 0;
+    if (((int*)U1)[1] < 0)
+        p1 = 1;
+    else
+        p1 = 0;
+    if (((int*)U2)[1] < 0)
+        p2 = 1;
+    else
+        p2 = 0;
 
     Total = p0 + p1 + p2;
 
@@ -3322,9 +3476,18 @@ void ClipTriangleOverXHigh(float* Pos0, float* Pos1, float* Pos2, float* U0, flo
     float Pos2x[4];
     float DirU[4];
 
-    if (*(int*)U0 > 0x3F800000) p0 = 1; else p0 = 0;
-    if (*(int*)U1 > 0x3F800000) p1 = 1; else p1 = 0;
-    if (*(int*)U2 > 0x3F800000) p2 = 1; else p2 = 0;
+    if (*(int*)U0 > 0x3F800000)
+        p0 = 1;
+    else
+        p0 = 0;
+    if (*(int*)U1 > 0x3F800000)
+        p1 = 1;
+    else
+        p1 = 0;
+    if (*(int*)U2 > 0x3F800000)
+        p2 = 1;
+    else
+        p2 = 0;
 
     Total = p0 + p1 + p2;
 
@@ -3416,9 +3579,18 @@ void ClipTriangleOverXLow(float* Pos0, float* Pos1, float* Pos2, float* U0, floa
     float Pos2x[4];
     float DirU[4];
 
-    if (*(int*)U0 < 0) p0 = 1; else p0 = 0;
-    if (*(int*)U1 < 0) p1 = 1; else p1 = 0;
-    if (*(int*)U2 < 0) p2 = 1; else p2 = 0;
+    if (*(int*)U0 < 0)
+        p0 = 1;
+    else
+        p0 = 0;
+    if (*(int*)U1 < 0)
+        p1 = 1;
+    else
+        p1 = 0;
+    if (*(int*)U2 < 0)
+        p2 = 1;
+    else
+        p2 = 0;
 
     Total = p0 + p1 + p2;
 
@@ -3509,7 +3681,9 @@ void GLIPS2_Water2D_DisplayNearClippedTriangle(float* Pos0, float* Pos1, float* 
 
     /* Hand-written VU0 code (one line-map entry per instruction): project the
      * three positions and three UVs with the matrix preloaded in vf22-vf25. */
-    p0 = Pos2D0; p1 = Pos2D1; p2 = Pos2D2;
+    p0 = Pos2D0;
+    p1 = Pos2D1;
+    p2 = Pos2D2;
     asm {
         lqc2 $vf1, 0x0(Pos0)
         lqc2 $vf2, 0x0(Pos1)
@@ -3557,7 +3731,9 @@ void GLIPS2_Water2D_DisplayNearClippedTriangle(float* Pos0, float* Pos1, float* 
         sqc2 $vf3, 0x0(p2)
     }
 
-    p0u = Pos2D0u; p1u = Pos2D1u; p2u = Pos2D2u;
+    p0u = Pos2D0u;
+    p1u = Pos2D1u;
+    p2u = Pos2D2u;
     asm {
         lqc2 $vf1, 0x0(U0)
         lqc2 $vf2, 0x0(U1)
@@ -3825,7 +4001,8 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
 
         NbTri = 0;
 
-        qwordcZero.u64Data[1] = 0; qwordcZero.u64Data[0] = 0;
+        qwordcZero.u64Data[1] = 0;
+        qwordcZero.u64Data[0] = 0;
 
         uMul = (float)(g_stBufferInfo.iScreenWidth * 16);
         if (g_stBufferInfo.bPlainBufferMode)
@@ -3845,7 +4022,8 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         VY1 = 16.0f * (g_PS2glContext.ViewPort[1] - 0.5f);
         VY2 = 16.0f * (0.01f * g_PS2glContext.ViewPort[3]);
 
-        GLI_vMulMatrixByNegVect((float*)a16_fWorldMatrix, (float*)(*(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD + 0x20));
+        GLI_vMulMatrixByNegVect((float*)a16_fWorldMatrix,
+            (float*)(*(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD + 0x20));
         a16_fWorldMatrix[3][3] = 1.0f;
         GLI_g_ProjectionMode = 11;
         GLI_vInitGLProjectionMatrix();
@@ -3855,9 +4033,35 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         PS2glMatrixMode(0x1700);
         PS2glLoadMatrixf((float*)a16_fWorldMatrix);
 
-        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        zTst = 1;
+        switch (g_PS2glContext.eDepthFunc)
+        {
+            case 0x200:
+                zTst = 0;
+                break;
+            case 0x207:
+                zTst = 1;
+                break;
+            case 0x203:
+                zTst = 2;
+                break;
+            case 0x201:
+                zTst = 3;
+                break;
+            case 0x202: case 0x204: case 0x205: case 0x206:
+                break;
+        }
+        g_gsContext.TEST_1.ZTST = zTst;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
+        g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
         g_PS2glContext.eClippingFunction = 3;
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x44, 0);
         PS2glDepthMask(0);
@@ -3865,10 +4069,36 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
 
         g_PS2glContext.nLightBits &= ~0x400;
 
-        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_gsContext.TEST_1.ZTST = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
         PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
         PS2glClear(0x4000);
-        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        zTst = 1;
+        switch (g_PS2glContext.eDepthFunc)
+        {
+            case 0x200:
+                zTst = 0;
+                break;
+            case 0x207:
+                zTst = 1;
+                break;
+            case 0x203:
+                zTst = 2;
+                break;
+            case 0x201:
+                zTst = 3;
+                break;
+            case 0x202: case 0x204: case 0x205: case 0x206:
+                break;
+        }
+        g_gsContext.TEST_1.ZTST = zTst;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
 
         PS2glBegin(5);
 
@@ -3883,8 +4113,14 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
 
         PS2glEnd();
 
-        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_gsContext.TEST_1.ZTST = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
 
         AE_Begin();
         impPS2glColorMask(1, 1, 1, 1);
@@ -3976,9 +4212,12 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
             }
         }
 
-        ((anon_1*)0x700000c0)->u64Data[1] = 0; ((anon_1*)0x700000c0)->u64Data[0] = 0;
-        ((anon_1*)0x700000d0)->u64Data[1] = 0; ((anon_1*)0x700000d0)->u64Data[0] = 0;
-        ((anon_1*)0x700000b0)->u64Data[1] = 0; ((anon_1*)0x700000b0)->u64Data[0] = 0;
+        ((anon_1*)0x700000c0)->u64Data[1] = 0;
+        ((anon_1*)0x700000c0)->u64Data[0] = 0;
+        ((anon_1*)0x700000d0)->u64Data[1] = 0;
+        ((anon_1*)0x700000d0)->u64Data[0] = 0;
+        ((anon_1*)0x700000b0)->u64Data[1] = 0;
+        ((anon_1*)0x700000b0)->u64Data[0] = 0;
 
         ((anon_1*)0x700000b0)->ubData[8] = 1;
         ((anon_1*)0x700000d0)->ubData[8] = 3;
@@ -4198,7 +4437,10 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
             }
         }
 
-        g_gsContext.iBufCount = *(int*)0x70000000; g_gsContext.pCurTag = *(anon_3**)0x70000008; g_gsContext.pqCurrent = *(anon_1**)0x70000004; g_gsContext.iRegs = *(signed char*)0x7000000c;
+        g_gsContext.iBufCount = *(int*)0x70000000;
+        g_gsContext.pCurTag = *(anon_3**)0x70000008;
+        g_gsContext.pqCurrent = *(anon_1**)0x70000004;
+        g_gsContext.iRegs = *(signed char*)0x7000000c;
 
         AE_EndMatrixEffect();
 
@@ -4206,7 +4448,9 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         {
             AE_End();
 
-            g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+            g_PS2glContext.nEnableBits |= 0x100;
+            g_gsContext.PRMODE.ABE = 1;
+            g_gsContext.ModFlgs.PRMODE_Modified = 1;
             PS2glColorMask(1, 1, 1, 0);
             PS2glDepthMask(0);
 
@@ -4227,8 +4471,32 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         GLI_g_ProjectionMode = 11;
         GLI_vInitGLProjectionMatrix();
 
-        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
+        g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        zTst = 1;
+        switch (g_PS2glContext.eDepthFunc)
+        {
+            case 0x200:
+                zTst = 0;
+                break;
+            case 0x207:
+                zTst = 1;
+                break;
+            case 0x203:
+                zTst = 2;
+                break;
+            case 0x201:
+                zTst = 3;
+                break;
+            case 0x202: case 0x204: case 0x205: case 0x206:
+                break;
+        }
+        g_gsContext.TEST_1.ZTST = zTst;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
         PS2glDepthMask(0);
         PS2glMatrixMode(0x1700);
         PS2glLoadIdentity();
@@ -4240,10 +4508,17 @@ void GLIPS2_vProcessWater2DEffectOLD(void)
         PS2glVertexPointer(NbTri, 0x1406, -2, (unsigned char*)WaterFXSecondPassVtx[WaterFrame]);
 
         g_PS2glContext.nLightBits &= ~0x400;
-        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x400;
+        g_gsContext.TEST_1.ATE = 0;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x49, 0);
-        g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+        g_PS2glContext.nEnableBits &= ~0x80;
+        g_gsContext.PRMODE.FGE = 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        *(unsigned char*)g_PS2glContext.pbFogging = 0;
         PS2glDepthMask(0);
 
         PS2glDrawArrays(5, 0, NbTri);
@@ -4315,24 +4590,30 @@ void AE_SimpleBlurWINDOWEDNoOpt(int Counter)
     v1 = u1 = 10.0f * 0.01f;
     u2 = v2 = 60.0f * 0.01f;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 1.0f * 100.0f / 224.0f, 60.0f, 60.0f - 1.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 1.0f * 100.0f / 224.0f, 60.0f, 60.0f - 1.0f * 100.0f / 224.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f - 1.0f * 100.0f / 320.0f, 10.0f, 60.0f - 1.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f - 1.0f * 100.0f / 320.0f, 10.0f, 60.0f - 1.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
     Counter--;
     if (!Counter)
         return;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 2.0f * 100.0f / 224.0f, 60.0f, 60.0f - 2.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 2.0f * 100.0f / 224.0f, 60.0f, 60.0f - 2.0f * 100.0f / 224.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f - 2.0f * 100.0f / 320.0f, 10.0f, 60.0f - 2.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f - 2.0f * 100.0f / 320.0f, 10.0f, 60.0f - 2.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
     if (!--Counter)
         return;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 3.0f * 100.0f / 224.0f, 60.0f, 60.0f + 3.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 3.0f * 100.0f / 224.0f, 60.0f, 60.0f + 3.0f * 100.0f / 224.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f + 3.0f * 100.0f / 320.0f, 10.0f, 60.0f + 3.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f + 3.0f * 100.0f / 320.0f, 10.0f, 60.0f + 3.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 }
 
 void AE_SimpleBlurWINDOWEDNoOptPAL(int Counter)
@@ -4346,24 +4627,30 @@ void AE_SimpleBlurWINDOWEDNoOptPAL(int Counter)
     v1 = u1 = 10.0f * 0.01f;
     u2 = v2 = 60.0f * 0.01f;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 1.0f * 100.0f / 256.0f, 60.0f, 60.0f - 1.0f * 100.0f / 256.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 1.0f * 100.0f / 256.0f, 60.0f, 60.0f - 1.0f * 100.0f / 256.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f - 1.0f * 100.0f / 256.0f, 10.0f, 60.0f - 1.0f * 100.0f / 256.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f - 1.0f * 100.0f / 256.0f, 10.0f, 60.0f - 1.0f * 100.0f / 256.0f, 60.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
     Counter--;
     if (!Counter)
         return;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 2.0f * 100.0f / 256.0f, 60.0f, 60.0f - 2.0f * 100.0f / 256.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f - 2.0f * 100.0f / 256.0f, 60.0f, 60.0f - 2.0f * 100.0f / 256.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f - 2.0f * 100.0f / 256.0f, 10.0f, 60.0f - 2.0f * 100.0f / 256.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f - 2.0f * 100.0f / 256.0f, 10.0f, 60.0f - 2.0f * 100.0f / 256.0f, 60.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
     if (!--Counter)
         return;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 3.0f * 100.0f / 256.0f, 60.0f, 60.0f + 3.0f * 100.0f / 256.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 3.0f * 100.0f / 256.0f, 60.0f, 60.0f + 3.0f * 100.0f / 256.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f + 3.0f * 100.0f / 256.0f, 10.0f, 60.0f + 3.0f * 100.0f / 256.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f + 3.0f * 100.0f / 256.0f, 10.0f, 60.0f + 3.0f * 100.0f / 256.0f, 60.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 }
 
 void AE_SimpleBlurWINDOWEDNoOptWithDirection(int Counter)
@@ -4377,24 +4664,30 @@ void AE_SimpleBlurWINDOWEDNoOptWithDirection(int Counter)
     v1 = u1 = 10.0f * 0.01f;
     u2 = v2 = 60.0f * 0.01f;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 1.0f * 100.0f / 224.0f, 60.0f, 60.0f + 1.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 1.0f * 100.0f / 224.0f, 60.0f, 60.0f + 1.0f * 100.0f / 224.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f + 1.0f * 100.0f / 320.0f, 10.0f, 60.0f + 1.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f + 1.0f * 100.0f / 320.0f, 10.0f, 60.0f + 1.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
     Counter--;
     if (!Counter)
         return;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 2.0f * 100.0f / 224.0f, 60.0f, 60.0f + 2.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 2.0f * 100.0f / 224.0f, 60.0f, 60.0f + 2.0f * 100.0f / 224.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f + 2.0f * 100.0f / 320.0f, 10.0f, 60.0f + 2.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f + 2.0f * 100.0f / 320.0f, 10.0f, 60.0f + 2.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
     if (!--Counter)
         return;
 
-    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 3.0f * 100.0f / 224.0f, 60.0f, 60.0f + 3.0f * 100.0f / 224.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f, 10.0f + 3.0f * 100.0f / 224.0f, 60.0f, 60.0f + 3.0f * 100.0f / 224.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 
-    AE_DrawWindowWithoutOptimization(10.0f + 3.0f * 100.0f / 320.0f, 10.0f, 60.0f + 3.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f, 0.5f, 0.5f, u1, v1, u2, v2);
+    AE_DrawWindowWithoutOptimization(10.0f + 3.0f * 100.0f / 320.0f, 10.0f, 60.0f + 3.0f * 100.0f / 320.0f, 60.0f, 0.5f, 0.5f,
+        0.5f, 0.5f, u1, v1, u2, v2);
 }
 
 void AE_SimpleBlurWINDOWEDNoOptWithDirectionPAL(int Counter)
@@ -4443,7 +4736,9 @@ void AE_Filter_Glow(float r, float g, float b, float Brightness)
 
     if ((r == 0.0f) && (g == 0.0f) && (b == 0.0f) && (Brightness == 1.0f)) return;
 
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     AE_Begin();
 
     PS2glColorMask(1, 1, 1, 0);
@@ -4469,11 +4764,22 @@ void AE_Filter_Glow(float r, float g, float b, float Brightness)
     if (Brightness != 1.0f)
     {
         GLI_vSetFIXFullScreenOrthoProjection();
-        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
+        g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x80;
+        g_gsContext.PRMODE.FGE = 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        *(unsigned char*)g_PS2glContext.pbFogging = 0;
         g_PS2glContext.nLightBits &= ~0x400;
-        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_gsContext.TEST_1.ZTST = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
         PS2glDepthMask(0);
 
 
@@ -4523,7 +4829,9 @@ void AE_Filter_AutoGlow(float r, float g, float b, float Brightness)
      * they set MWCC 3.0.3's scheduling tie-breaks for the mov.s argument copies
      * of the AE_DrawWindow calls. */
     0;
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     0;
     AE_Begin();
 
@@ -4627,7 +4935,10 @@ void GLIPS2_vSetAE_DepthBlur(unsigned int bOnOff, float fNear, float fFar, float
 
 void GLIPS2_vSetAE_CartoonEmboss(unsigned int bOnOff, float Blend)
 {
-    if (bOnOff) GLI_g_AfterEffect = 10; else GLI_g_AfterEffect = 0;
+    if (bOnOff)
+        GLI_g_AfterEffect = 10;
+    else
+        GLI_g_AfterEffect = 0;
     if (Blend < 0.0f) Blend = 0.0f;
     if (!(Blend <= 1.0f)) Blend = 1.0f;
     GLI_g_CartoonBlendVal = Blend;
@@ -4702,7 +5013,10 @@ void GLIPS2_vSetMirrorAE_NoFx(void)
 
 void GLIPS2_vSetMirrorAE_ColorCorrection(unsigned int bOnOff, float fPreContrast, float fR, float fG, float fB)
 {
-    if (bOnOff) AE_MirrorFX |= 4; else AE_MirrorFX &= ~4;
+    if (bOnOff)
+        AE_MirrorFX |= 4;
+    else
+        AE_MirrorFX &= ~4;
     AE_Bright_Cont_M[0] = fR;
     AE_Bright_Cont_M[1] = fG;
     AE_Bright_Cont_M[2] = fB;
@@ -4815,20 +5129,75 @@ void GLIPS2_vProcessWater2DEffect(void)
         PS2glMatrixMode(0x1700);
         PS2glLoadMatrixf((float*)a16_fWorldMatrix);
 
-        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        zTst = 1;
+        switch (g_PS2glContext.eDepthFunc)
+        {
+            case 0x200:
+                zTst = 0;
+                break;
+            case 0x207:
+                zTst = 1;
+                break;
+            case 0x203:
+                zTst = 2;
+                break;
+            case 0x201:
+                zTst = 3;
+                break;
+            case 0x202: case 0x204: case 0x205: case 0x206:
+                break;
+        }
+        g_gsContext.TEST_1.ZTST = zTst;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
+        g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
         g_PS2glContext.eClippingFunction = 3;
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x44, 0);
         PS2glDepthMask(0);
         PS2glColorMask(0, 0, 0, 1);
 
         g_PS2glContext.nLightBits &= ~0x400;
-        g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_gsContext.TEST_1.ZTST = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
         PS2glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
         PS2glClear(0x4000);
-        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+        g_PS2glContext.nEnableBits |= 0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        zTst = 1;
+        switch (g_PS2glContext.eDepthFunc)
+        {
+            case 0x200:
+                zTst = 0;
+                break;
+            case 0x207:
+                zTst = 1;
+                break;
+            case 0x203:
+                zTst = 2;
+                break;
+            case 0x201:
+                zTst = 3;
+                break;
+            case 0x202: case 0x204: case 0x205: case 0x206:
+                break;
+        }
+        g_gsContext.TEST_1.ZTST = zTst;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x80;
+        g_gsContext.PRMODE.FGE = 0;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        *(unsigned char*)g_PS2glContext.pbFogging = 0;
 
         PS2glColorMask(0, 0, 0, 1);
         PS2glBegin(5);
@@ -4846,7 +5215,9 @@ void GLIPS2_vProcessWater2DEffect(void)
 
         PS2glColorMask(1, 1, 1, 0);
 
-        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
         PS2glColorMask(1, 1, 1, 0);
         PS2glDepthMask(0);
 
@@ -4860,11 +5231,40 @@ void GLIPS2_vProcessWater2DEffect(void)
 
         AE_End();
 
-        g_PS2glContext.nEnableBits |= 0x80; g_gsContext.PRMODE.FGE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 1;
+        g_PS2glContext.nEnableBits |= 0x80;
+        g_gsContext.PRMODE.FGE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        *(unsigned char*)g_PS2glContext.pbFogging = 1;
 
-        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 0x2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        zTst = 1;
+        switch (g_PS2glContext.eDepthFunc)
+        {
+            case 0x200:
+                zTst = 0;
+                break;
+            case 0x207:
+                zTst = 1;
+                break;
+            case 0x203:
+                zTst = 2;
+                break;
+            case 0x201:
+                zTst = 3;
+                break;
+            case 0x202: case 0x204: case 0x205: case 0x206:
+                break;
+        }
+        g_gsContext.TEST_1.ZTST = zTst;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 0x2 : 0x200;
+        g_gsContext.PRMODE.TME = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
         g_PS2glContext.eClippingFunction = 3;
         PS2glSetGsRegister(0x42, ((unsigned long)0x80 << 32) | 0x68, 0);
         PS2glDepthMask(0);
@@ -4894,7 +5294,11 @@ void GLIPS2_vProcessWater2DEffect(void)
                 fSizeX = param0->fSizeX;
                 fSizeY = param0->fSizeY;
 
-                p0 = Pos0; p1 = Pos1; p2 = Pos2; p3 = Pos3; p4 = Pos4;
+                p0 = Pos0;
+                p1 = Pos1;
+                p2 = Pos2;
+                p3 = Pos3;
+                p4 = Pos4;
 
                 asm
                 {
@@ -5052,7 +5456,10 @@ void GLI_vProcessMedalionAfterEffect(void)
     long lAlpha;
     if (GLI_g_CartoonBlendVal == 0)
     {
-        do { return; } while (0);
+        do
+        {
+            return;
+        } while (0);
     }
     PS2glColorMask(1, 1, 1, 1);
     g_PS2glContext.nEnableBits &= ~0x800;

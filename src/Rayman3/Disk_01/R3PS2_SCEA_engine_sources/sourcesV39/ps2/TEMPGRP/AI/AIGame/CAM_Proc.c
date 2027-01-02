@@ -315,7 +315,9 @@ tdstNodeInterpret_* CAM_fn_p_stUpdatePosition(HIE_tdstSuperObject_* _hSuperObjPe
     if (!hCineinfo->bCanDoBestPos && ((p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags & 0x1000000) ? 1 : 0))
         hCineinfo->bCanDoBestPos = 1;
     p_stReport = p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
-    if ((p_stReport->m_stAbsoluteCurrPosition.m_stLinear.xX != 0.0f) || (p_stReport->m_stAbsoluteCurrPosition.m_stLinear.xY != 0.0f) || (p_stReport->m_stAbsoluteCurrPosition.m_stLinear.xZ != 0.0f))
+    if ((p_stReport->m_stAbsoluteCurrPosition.m_stLinear.xX != 0.0f)
+        || (p_stReport->m_stAbsoluteCurrPosition.m_stLinear.xY != 0.0f)
+        || (p_stReport->m_stAbsoluteCurrPosition.m_stLinear.xZ != 0.0f))
     {
         CAM_fn_vRemindSpeed(hCineinfo, &p_stReport->m_stAbsoluteCurrSpeed);
         CAM_fn_vRemindPos(stStruct.hCineinfo, &p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport->m_stAbsoluteCurrPosition.m_stLinear);
@@ -406,7 +408,9 @@ void CAM_fn_vChangeAVectorParameter(tdstCineinfo_* _hCineInfo, MTH3D_tdstVector_
         unsigned int uiArray[3];
     } stActualValue;
 
-    stActualValue.stFloats.fArray[0] = 0.0f; stActualValue.stFloats.fArray[1] = 0.0f; stActualValue.stFloats.fArray[2] = 0.0f;
+    stActualValue.stFloats.fArray[0] = 0.0f;
+    stActualValue.stFloats.fArray[1] = 0.0f;
+    stActualValue.stFloats.fArray[2] = 0.0f;
 
     if (_lTypeOfChange == 1)
     {
@@ -416,26 +420,36 @@ void CAM_fn_vChangeAVectorParameter(tdstCineinfo_* _hCineInfo, MTH3D_tdstVector_
     switch (_lChangingMode)
     {
     case -1:
-        stActualValue.stWords.uiX = ((unsigned int*)_p_stInitialValue)[0]; stActualValue.stWords.uiY = ((unsigned int*)_p_stInitialValue)[1]; stActualValue.stWords.uiZ = ((unsigned int*)_p_stInitialValue)[2];
+        stActualValue.stWords.uiX = ((unsigned int*)_p_stInitialValue)[0];
+        stActualValue.stWords.uiY = ((unsigned int*)_p_stInitialValue)[1];
+        stActualValue.stWords.uiZ = ((unsigned int*)_p_stInitialValue)[2];
         break;
     case 0:
         if (_hCineInfo->ucVolIAFlags & 1)
         {
-            stActualValue.stFloats.fArray[0] = _p_stWorkValue->xX + _p_stValue->xX; stActualValue.stFloats.fArray[1] = _p_stWorkValue->xY + _p_stValue->xY; stActualValue.stFloats.fArray[2] = _p_stWorkValue->xZ + _p_stValue->xZ;
+            stActualValue.stFloats.fArray[0] = _p_stWorkValue->xX + _p_stValue->xX;
+            stActualValue.stFloats.fArray[1] = _p_stWorkValue->xY + _p_stValue->xY;
+            stActualValue.stFloats.fArray[2] = _p_stWorkValue->xZ + _p_stValue->xZ;
         }
         else
         {
-            stActualValue.stFloats.fArray[0] = _p_stCurrentValue->xX + _p_stValue->xX; stActualValue.stFloats.fArray[1] = _p_stCurrentValue->xY + _p_stValue->xY; stActualValue.stFloats.fArray[2] = _p_stCurrentValue->xZ + _p_stValue->xZ;
+            stActualValue.stFloats.fArray[0] = _p_stCurrentValue->xX + _p_stValue->xX;
+            stActualValue.stFloats.fArray[1] = _p_stCurrentValue->xY + _p_stValue->xY;
+            stActualValue.stFloats.fArray[2] = _p_stCurrentValue->xZ + _p_stValue->xZ;
         }
         break;
     case 1:
-        stActualValue.stWords.uiX = ((unsigned int*)_p_stValue)[0]; stActualValue.stWords.uiY = ((unsigned int*)_p_stValue)[1]; stActualValue.stWords.uiZ = ((unsigned int*)_p_stValue)[2];
+        stActualValue.stWords.uiX = ((unsigned int*)_p_stValue)[0];
+        stActualValue.stWords.uiY = ((unsigned int*)_p_stValue)[1];
+        stActualValue.stWords.uiZ = ((unsigned int*)_p_stValue)[2];
         break;
     }
     ((unsigned int*)_p_stCurrentValue)[0] = stActualValue.uiArray[0];
     *(int*)&_p_stCurrentValue->xY = *(int*)&stActualValue.stWords.uiY; *(int*)&_p_stCurrentValue->xZ = *(int*)&stActualValue.stWords.uiZ;
     if (_lTypeOfChange != 1) {
-        ((unsigned int*)_p_stVisibilityValue)[0] = stActualValue.uiArray[0]; *(int*)&_p_stVisibilityValue->xY = *(int*)&stActualValue.stWords.uiY; *(int*)&_p_stVisibilityValue->xZ = *(int*)&stActualValue.stWords.uiZ;
+        ((unsigned int*)_p_stVisibilityValue)[0] = stActualValue.uiArray[0];
+        *(int*)&_p_stVisibilityValue->xY = *(int*)&stActualValue.stWords.uiY;
+        *(int*)&_p_stVisibilityValue->xZ = *(int*)&stActualValue.stWords.uiZ;
         ((unsigned int*)_p_stWorkValue)[0] = stActualValue.uiArray[0]; *(int*)&_p_stWorkValue->xY = *(int*)&stActualValue.stWords.uiY; *(int*)&_p_stWorkValue->xZ = *(int*)&stActualValue.stWords.uiZ; }
 }
 
@@ -484,7 +498,8 @@ tdstNodeInterpret_* CAM_fn_p_stChangeVectorParameter(HIE_tdstSuperObject_* p_Sup
     default:
         return p_stTree;
     }
-    CAM_fn_vChangeAVectorParameter(hCineInfo, p_stInitialValue, p_stCurrentValue, p_stVisibilityValue, p_stWorkValue, lTypeOfChange, lChangingMode, p_stValue);
+    CAM_fn_vChangeAVectorParameter(hCineInfo, p_stInitialValue, p_stCurrentValue, p_stVisibilityValue, p_stWorkValue,
+        lTypeOfChange, lChangingMode, p_stValue);
 
     return p_stTree;
 }
@@ -976,7 +991,8 @@ tdstNodeInterpret_* CAM_fn_p_stSetIAFlags(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
         break;
     }
-    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags, &hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, uwFlag);
+    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags,
+        &hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, uwFlag);
     return p_stTree;
 }
 
@@ -1094,7 +1110,8 @@ tdstNodeInterpret_* CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject_* p_SuperObjPerso
         }
         break;
     }
-    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwDNMFlags, &hCineInfo->hVisibility->uwDNMFlags, &hCineInfo->hWork->uwDNMFlags, lTypeOfChange, lChangingMode, uwFlag);
+    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwDNMFlags, &hCineInfo->hVisibility->uwDNMFlags,
+        &hCineInfo->hWork->uwDNMFlags, lTypeOfChange, lChangingMode, uwFlag);
     return p_stTree;
 }
 
@@ -1252,7 +1269,8 @@ tdstNodeInterpret_* CAM_fn_p_stSetForce(HIE_tdstSuperObject_* p_SuperObjPerso, t
     default:
         break;
     }
-    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags, &hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, uwFlag);
+    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags,
+        &hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, uwFlag);
     return p_stTree;
 }
 
@@ -1278,7 +1296,8 @@ tdstNodeInterpret_* CAM_fn_p_stForceBestPos(HIE_tdstSuperObject_* p_SuperObjPers
     if (!hCineinfo->bCanDoBestPos)
     {
         MTH3D_M_vCopyVector(&hCineinfo->stForcePosition, &hCamera->hGlobalMatrix->stTransformMatrix.stCol_3);
-        CAM_fn_vSetResetInternalFlag(hCineinfo, &hCineinfo->hCurrent->uwIAFlags, &hCineinfo->hVisibility->uwIAFlags, &hCineinfo->hWork->uwIAFlags, 1, 1, 0x2000);
+        CAM_fn_vSetResetInternalFlag(hCineinfo, &hCineinfo->hCurrent->uwIAFlags, &hCineinfo->hVisibility->uwIAFlags,
+            &hCineinfo->hWork->uwIAFlags, 1, 1, 0x2000);
         return p_stTree;
     }
     CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
@@ -1366,7 +1385,8 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
         ((int*)&stTargetPosition)[2] = ((int*)&hMatrix->stTransformMatrix.stCol_3)[2];
     }
     {
-        xDist1 = CAM_xNorm3(stStruct.stCurrentCameraPos.xX - stTargetPosition.xX, stStruct.stCurrentCameraPos.xY - stTargetPosition.xY, stStruct.stCurrentCameraPos.xZ - stTargetPosition.xZ);
+        xDist1 = CAM_xNorm3(stStruct.stCurrentCameraPos.xX - stTargetPosition.xX,
+            stStruct.stCurrentCameraPos.xY - stTargetPosition.xY, stStruct.stCurrentCameraPos.xZ - stTargetPosition.xZ);
     }
     if (cCas)
     {
@@ -1459,7 +1479,8 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
                 }
                 else if (xDist1 <= xDist2)
                     Cam_fn_vComputeMovingOnRail(&stStruct, &stWantedPosition, &stWpPosition, &stPreviousWpPosition, xDistWanted);
-                else if (CAM_fn_bEqualVectorWithEpsilon(&stPreviousWpPosition, &stStruct.stCurrentCameraPos, WP_fnx_WayPoint_GetRadius(hPreviousWayPoint)))
+                else if (CAM_fn_bEqualVectorWithEpsilon(&stPreviousWpPosition, &stStruct.stCurrentCameraPos,
+                    WP_fnx_WayPoint_GetRadius(hPreviousWayPoint)))
                 {
                     Cam_fn_vComputeMovingOnRail(&stStruct, &stWantedPosition, &stPreviousWpPosition, &stOldPreviousWpPosition, xDistWanted);
                     lSens = -lSens;
@@ -1472,7 +1493,8 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
             }
             else if (xDist1 <= xDist2)
                 Cam_fn_vComputeMovingOnRail(&stStruct, &stWantedPosition, &stWpPosition, &stPreviousWpPosition, xDistWanted);
-            else if (CAM_fn_bEqualVectorWithEpsilon(&stPreviousWpPosition, &stStruct.stCurrentCameraPos, WP_fnx_WayPoint_GetRadius(hPreviousWayPoint)))
+            else if (CAM_fn_bEqualVectorWithEpsilon(&stPreviousWpPosition, &stStruct.stCurrentCameraPos,
+                WP_fnx_WayPoint_GetRadius(hPreviousWayPoint)))
             {
                 lSens = -lSens;
                 MSWay_fn_lIncrementCurrentIndexInPath(h_MSWay, lSens);
@@ -1485,7 +1507,8 @@ tdstNodeInterpret_* CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject_* p_SuperOb
         }
     }
     MTH3D_M_vCopyVector(&hCineinfo->stForcePosition, &stWantedPosition);
-    CAM_fn_vSetResetInternalFlag(hCineinfo, &hCineinfo->hCurrent->uwIAFlags, &hCineinfo->hVisibility->uwIAFlags, &hCineinfo->hWork->uwIAFlags, 1, 1, 0x2000);
+    CAM_fn_vSetResetInternalFlag(hCineinfo, &hCineinfo->hCurrent->uwIAFlags, &hCineinfo->hVisibility->uwIAFlags,
+        &hCineinfo->hWork->uwIAFlags, 1, 1, 0x2000);
     return p_stTree;
 }
 

@@ -1061,7 +1061,9 @@ void fn_vInitTransitionHierarchy(void)
     hTransitionSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt = 0;
     HIE_fn_vApplyFunctionOnHierarchy((HIE_tdstSuperObject_*)gp_stDynamicWorld, fn_vPlugMicroOnSO);
     SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeAmbiance, hTransitionSector->hTransitionSoundEvent, 0, 0);
-    ((HIE_tdstSuperObject_*)gp_stActualWorld)->hFirstElementDyn = 0; ((HIE_tdstSuperObject_*)gp_stActualWorld)->hLastElementDyn = 0; ((HIE_tdstSuperObject_*)gp_stActualWorld)->lNumberOfElementsDyn = 0;
+    ((HIE_tdstSuperObject_*)gp_stActualWorld)->hFirstElementDyn = 0;
+    ((HIE_tdstSuperObject_*)gp_stActualWorld)->hLastElementDyn = 0;
+    ((HIE_tdstSuperObject_*)gp_stActualWorld)->lNumberOfElementsDyn = 0;
     TRA_vChangeFather((HIE_tdstSuperObject_*)gp_stActualWorld, (HIE_tdstSuperObject_*)gp_stDynamicWorld);
     TRA_vChangeFather((HIE_tdstSuperObject_*)gp_stActualWorld, (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld);
     hActualWorld = (HIE_tdstSuperObject_*)gp_stActualWorld;
@@ -1074,7 +1076,12 @@ void fn_vBeginTransition(void)
     g_bTransitionIsRunning = 1;
     g_bLoadInProgress = 1;
     g_bEngineCallOneTrameWhileLoading = 1;
-    g_bLoadingIsFinished = 0; ucCurrentNormalMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualNormalMemoryBlockUsed(); ucCurrentTempMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualTempMemoryBlockUsed(); PS2_fn_vLeaveGLCriticalSection(); PS2_fn_vTriggerTransitionOn(); PS2_fn_vFlipThreadsPriority();
+    g_bLoadingIsFinished = 0;
+    ucCurrentNormalMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualNormalMemoryBlockUsed();
+    ucCurrentTempMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualTempMemoryBlockUsed();
+    PS2_fn_vLeaveGLCriticalSection();
+    PS2_fn_vTriggerTransitionOn();
+    PS2_fn_vFlipThreadsPriority();
 }
 
 void fn_vEndTransition(void)
@@ -1085,19 +1092,27 @@ void fn_vEndTransition(void)
     g_bTransitionInProgress = 0;
     g_bEngineCallOneTrameWhileLoading = 0;
     PS2_fn_vFlipThreadsPriority();
-    g_a_hSOCurrentMainSector[0] = 0; g_a_hSOCurrentMainSector[1] = 0; g_a_hSOCurrentMainSector[2] = 0; g_a_hSOCurrentMainSector[3] = 0;
+    g_a_hSOCurrentMainSector[0] = 0;
+    g_a_hSOCurrentMainSector[1] = 0;
+    g_a_hSOCurrentMainSector[2] = 0;
+    g_a_hSOCurrentMainSector[3] = 0;
     GLI_vCleanAllSpecificData();
     fn_vRemoveAllMicros();
-    hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);
+    hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn;
+    hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);
     while (hCharacter) {
         if (hCharacter->ulTypeOfLinkedObject == 2) {
             hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hNodeInSector->hPrevBrotherDyn = 0;
             hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hNodeInSector->hNextBrotherDyn = 0;
             hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hNodeInSector->hFatherDyn = 0;
             fn_vDesinitOneObject(hCharacter->ulTypeOfLinkedObject != 2 ? 0 : hCharacter->hLinkedObject.p_stCharacter, OTI_MapLoaded);
-            { HIE_tdstSuperObject_* hFather = (HIE_tdstSuperObject_*)gp_stNewDynamicWorld; LST2_M_DynamicAddTail(hFather, hCharacter); }
+            {
+                HIE_tdstSuperObject_* hFather = (HIE_tdstSuperObject_*)gp_stNewDynamicWorld;
+                LST2_M_DynamicAddTail(hFather, hCharacter);
+            }
         }
-        hCharacter = hNextCharacter; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);
+        hCharacter = hNextCharacter;
+        hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);
     }
     gp_stActualWorld = gp_stNewActualWorld;
     gp_stDynamicWorld = gp_stNewDynamicWorld;
@@ -1142,6 +1157,11 @@ void fn_vPushAllocModeAccordingToObject(void* _p_stSuperObject)
     if (_p_stSuperObject == 0)
         GAM_fn_vPushAllocMode(GAM_eFixLoading);
     else {
-        tdstEngineObject_* p_stObject = ((HIE_tdstSuperObject_*)_p_stSuperObject)->ulTypeOfLinkedObject != 2 ? 0 : ((HIE_tdstSuperObject_*)_p_stSuperObject)->hLinkedObject.p_stCharacter; GAM_eLoadingMode eCurrentMode = GAM_fn_uwGetEngineLoading(); if (fn_bIsInFix(p_stObject)) GAM_fn_vPushAllocMode(GAM_eFixLoading); else GAM_fn_vPushAllocMode(eCurrentMode);
+        tdstEngineObject_* p_stObject = ((HIE_tdstSuperObject_*)_p_stSuperObject)->ulTypeOfLinkedObject != 2 ? 0 : ((HIE_tdstSuperObject_*)_p_stSuperObject)->hLinkedObject.p_stCharacter;
+        GAM_eLoadingMode eCurrentMode = GAM_fn_uwGetEngineLoading();
+        if (fn_bIsInFix(p_stObject))
+            GAM_fn_vPushAllocMode(GAM_eFixLoading);
+        else
+            GAM_fn_vPushAllocMode(eCurrentMode);
     }
 }

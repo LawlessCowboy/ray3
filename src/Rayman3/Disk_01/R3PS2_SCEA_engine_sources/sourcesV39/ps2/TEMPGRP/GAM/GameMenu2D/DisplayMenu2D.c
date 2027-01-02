@@ -627,7 +627,8 @@ void fn_vChangeCurrentSelectedChar(void)
 
     if (N == strlen(szTmp) - 1)
     {
-        if (g_CurrentSelectedCharNumber > 0 && (g_CurrentSelectedCharNumber != g_NbCharForSaveName - 1 || g_CurrentNameForSavePage[g_CurrentSelectedCharNumber] == 0))
+        if (g_CurrentSelectedCharNumber > 0
+            && (g_CurrentSelectedCharNumber != g_NbCharForSaveName - 1 || g_CurrentNameForSavePage[g_CurrentSelectedCharNumber] == 0))
         {
             g_CurrentSelectedCharNumber--;
         }
@@ -773,9 +774,12 @@ static inline void fn_vFillerA(void)
     if (aMenu2DPages[g_CurrentMenu2DPage].NbEntry >= aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
     {
         if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry)
-            (*GLI_vDraw2DSpriteWithPercentAndUVs)(M_p_stVpt, 37.0f, 26.0f, 42.0f, 30.0f, 0.31f, 0.41f, 0.12f, 0.19f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 37.0f, 79.0f, 42.0f, 83.0f, 0.3f, 0.41f, 0.007f, 0.086f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            (*GLI_vDraw2DSpriteWithPercentAndUVs)(M_p_stVpt, 37.0f, 26.0f, 42.0f, 30.0f, 0.31f, 0.41f, 0.12f, 0.19f,
+                (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry
+            + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
+            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 37.0f, 79.0f, 42.0f, 83.0f, 0.3f, 0.41f, 0.007f, 0.086f,
+                (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     }
 }
 
@@ -784,9 +788,12 @@ static inline void fn_vFillerB(void)
     if (aMenu2DPages[g_CurrentMenu2DPage].NbEntry >= aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
     {
         if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry != 0)
-            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, sizeof(int), 26.0f, 42.0f, 30.0f, sizeof(int), sizeof(int), 0.12f, sizeof(int), (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, sizeof(int), 79.0f, sizeof(int), sizeof(int), 0.3f, 0.41f, 0.007f, 0.086f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, sizeof(int), 26.0f, 42.0f, 30.0f, sizeof(int), sizeof(int), 0.12f,
+                sizeof(int), (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry
+            + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
+            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, sizeof(int), 79.0f, sizeof(int), sizeof(int), 0.3f, 0.41f, 0.007f,
+                0.086f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     }
 }
 
@@ -795,9 +802,12 @@ static inline void fn_vDrawScrollArrows(void)
     if (aMenu2DPages[g_CurrentMenu2DPage].NbEntry >= aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
     {
         if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry != 0)
-            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 37.0f, 26.0f, 42.0f, 30.0f, 0.31f, 0.41f, 0.12f, 0.19f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 37.0f, 79.0f, 42.0f, 83.0f, 0.3f, 0.41f, 0.007f, 0.086f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 37.0f, 26.0f, 42.0f, 30.0f, 0.31f, 0.41f, 0.12f, 0.19f,
+                (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry
+            + aMenu2DPages[g_CurrentMenu2DPage].NbSelection < aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
+            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 37.0f, 79.0f, 42.0f, 83.0f, 0.3f, 0.41f, 0.007f, 0.086f,
+                (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     }
 }
 
@@ -808,13 +818,15 @@ void fn_vDrawArcadePage(void)
     unsigned int i;
 
     i = 0;
-    for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++, j++)
+    for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++,
+        j++)
     {
         if (j < g_NbArcadeOpen)
         {
             if (i == g_CurrentSelection)
             {
-                fn_vDrawSelectedText(10.0f * g_XText, 380 + 100 * i, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[g_FirstArcadeNameText + j].hText));
+                fn_vDrawSelectedText(10.0f * g_XText, 380 + 100 * i,
+                    FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[g_FirstArcadeNameText + j].hText));
             }
             else
             {
@@ -906,7 +918,8 @@ void fn_vDrawCinematicPage(void)
 
     if (g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection < g_NbCinematicOpen)
     {
-        fn_vDrawUnselectedText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[g_FirstCineNameText + g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection].hText), 120.0f, 825.0f);
+        fn_vDrawUnselectedText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[g_FirstCineNameText + g_CurrentColForSelection
+            + g_NbColForSelection * g_CurrentLineForSelection].hText), 120.0f, 825.0f);
     }
     else
     {
@@ -926,7 +939,8 @@ void fn_vDrawXTraPage(void)
     if (N > 9)
         N = 9;
 
-    for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++, j++)
+    for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++,
+        j++)
     {
         if (j < N)
         {
@@ -973,7 +987,8 @@ void fn_vDrawRecapPage(void)
             g_szHallOfFameKeyString[i] = '|';
     }
 
-    sprintf(szTmp, "\\jc%s\\l\\l%s\\l\\l%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[102].hText), g_szHallOfFameKeyString, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[103].hText));
+    sprintf(szTmp, "\\jc%s\\l\\l%s\\l\\l%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[102].hText),
+        g_szHallOfFameKeyString, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[103].hText));
 
     TXT_vAfficheSimpleWithShadow(M_p_stVpt, (char*)szTmp, 500.0f, 160.0f, 0.0f, 0xFFF5E9CF);
 }
@@ -1271,8 +1286,10 @@ static inline void fn_vFillerDrawAlbumPageA(void)
 {
     char szMsg[512];
 
-    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f,
+        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f,
+        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 
     if (!g_bAlbumLoadInProgress)
     {
@@ -1284,7 +1301,8 @@ static inline void fn_vFillerDrawAlbumPageA(void)
         {
             if (g_hFixMaterialForAlbum[0] && g_bAlbumLoadSucess && 1)
             {
-                GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 17.3f, 30.4f, 62.0f, 75.1f, 0.0f, 1.0f, 1.0f, 0.0f, (GLI_tdstMaterial_*)g_hFixMaterialForAlbum[0]);
+                GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 17.3f, 30.4f, 62.0f, 75.1f, 0.0f, 1.0f, 1.0f, 0.0f,
+                    (GLI_tdstMaterial_*)g_hFixMaterialForAlbum[0]);
             }
         }
     }
@@ -1294,8 +1312,10 @@ static inline void fn_vFillerDrawAlbumPageB(void)
 {
     char szMsg[512];
 
-    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f,
+        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f,
+        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 
     if (!g_bAlbumLoadInProgress)
     {
@@ -1307,7 +1327,8 @@ static inline void fn_vFillerDrawAlbumPageB(void)
         {
             if (g_hFixMaterialForAlbum[0] && g_bAlbumLoadSucess)
             {
-                GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 17.3f, sizeof(int), 62.0f, sizeof(int), 0.0f, 1.0f, 1.0f, 0.0f, (GLI_tdstMaterial_*)g_hFixMaterialForAlbum[0]);
+                GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 17.3f, sizeof(int), 62.0f, sizeof(int), 0.0f, 1.0f, 1.0f, 0.0f,
+                    (GLI_tdstMaterial_*)g_hFixMaterialForAlbum[0]);
             }
         }
     }
@@ -1317,8 +1338,10 @@ static inline void fn_vDrawAlbumPage(void)
 {
     char szMsg[512];
 
-    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f,
+        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f,
+        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 
     if (!g_bAlbumLoadInProgress)
     {
@@ -1330,14 +1353,16 @@ static inline void fn_vDrawAlbumPage(void)
         {
             if (g_hFixMaterialForAlbum[0] && g_bAlbumLoadSucess)
             {
-                GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 17.3f, 30.4f, 62.0f, 75.1f, 0.0f, 1.0f, 1.0f, 0.0f, (GLI_tdstMaterial_*)g_hFixMaterialForAlbum[0]);
+                GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 17.3f, 30.4f, 62.0f, 75.1f, 0.0f, 1.0f, 1.0f, 0.0f,
+                    (GLI_tdstMaterial_*)g_hFixMaterialForAlbum[0]);
             }
             else if (!g_bAlbumLoadSucess)
             {
                 fn_vDrawUnselectedText(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[85].hText), 390.0f, 500.0f);
             }
 
-            sprintf(szMsg, "\\jc%s %2d/%2d", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[84].hText), g_stAlbum.lSnapID + 1, aMenu2DPages[g_AlbumPage].NbEntry);
+            sprintf(szMsg, "\\jc%s %2d/%2d", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[84].hText), g_stAlbum.lSnapID + 1,
+                aMenu2DPages[g_AlbumPage].NbEntry);
             fn_vDrawUnselectedText(szMsg, 390.0f, 800.0f);
         }
     }
@@ -1352,7 +1377,8 @@ static inline void fn_vDrawLoadPage(void)
     unsigned int i;
 
     i = 0;
-    for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++, j++)
+    for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++,
+        j++)
     {
         if (i == g_CurrentSelection)
         {
@@ -1388,7 +1414,10 @@ void DrawCurrentPage(void)
     {
         case eLevelTypePage:
             /* unused block local: constant-load tie-break for DrawTitle's title frame */
-            { int iUnused; fn_vDrawLevelPage(); }
+            {
+                int iUnused;
+                fn_vDrawLevelPage();
+            }
             break;
         case eAudioOptionTypePage:
             fn_vDrawAudioPage();
@@ -1409,7 +1438,10 @@ void DrawCurrentPage(void)
             fn_vDrawCinematicPage();
             break;
         case eAlbumTypePage:
-            { int iUnused; fn_vDrawAlbumPage(); }
+            {
+                int iUnused;
+                fn_vDrawAlbumPage();
+            }
             break;
         case eHallOfFameTypePage:
             fn_vDrawHallOfFamePage();
@@ -1453,7 +1485,8 @@ void TXT_GetBoundingBox2(GLD_tdstViewportAttributes_* p_stVpt, unsigned char* St
 
 static inline void fn_vDrawFramePart(float xXMin, float xYMin, float xXMax, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax)
 {
-    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, xXMin, xYMin, xXMax, xYMax, xUMin, xUMax, xVMin, xVMax, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, xXMin, xYMin, xXMax, xYMax, xUMin, xUMax, xVMin, xVMax,
+        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 
 static inline void fn_vDrawTitleFrame(float xX1, float xY1, float xX2, float xY2)
@@ -1528,7 +1561,8 @@ void DrawTitle(void)
         }
 
         if (aMenu2DPages[g_CurrentMenu2DPage].hMaterial)
-            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, D + 29, g_YTitle, D + 39, g_YTitle + 13.0f, 0.0f, 1.0f, 0.0f, 1.0f, aMenu2DPages[g_CurrentMenu2DPage].hMaterial);
+            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, D + 29, g_YTitle, D + 39, g_YTitle + 13.0f, 0.0f, 1.0f, 0.0f, 1.0f,
+                aMenu2DPages[g_CurrentMenu2DPage].hMaterial);
     }
 }
 
@@ -1579,7 +1613,9 @@ static inline void fn_vFillerDrawForegroundA(void)
     GLI_Material_fn_lSetTextureOp((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D, 0, 3);
     EnableAlphaTest((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
     { GLI_vSetGlobalAlpha(255.0f); }
-    { GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, (GLI_tdstMaterial_*)g_hBGMaterialForMenu2D); }
+    {
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, (GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
+    }
     GLI_vEnd2DSpritesWithUVs();
 }
 
@@ -1588,7 +1624,8 @@ static inline void fn_vFillerDrawForegroundB(void)
     GLI_Material_fn_lSetTextureOp((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D, 0, 3);
     EnableAlphaTest((GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
     GLI_vSetGlobalAlpha(255.0f);
-    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, sizeof(int), 1.0f, 0.0f, sizeof(int), (GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
+    GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, sizeof(int), 1.0f, 0.0f, sizeof(int),
+        (GLI_tdstMaterial_*)g_hBGMaterialForMenu2D);
     GLI_vEnd2DSpritesWithUVs();
 }
 
@@ -1737,18 +1774,26 @@ static inline void fn_vDrawHelpPage(void)
 static inline void fn_vFillerDrawStampA(void)
 {
     if (fn_ulR3GetEnvScore(g_CurrentMenu2DPage + 1) > g_aMaxHappyScoreByLevel[g_CurrentMenu2DPage])
-        (*GLI_vDraw2DSpriteWithPercentAndUVs)(M_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp, g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp, 0.0f, 0.28f, 0.28f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        (*GLI_vDraw2DSpriteWithPercentAndUVs)(M_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp,
+            g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp,
+            0.0f, 0.28f, 0.28f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     else
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp, g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp, 0.0f, 0.28f, 0.0f, 0.28f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp, g_YCenterStamp - 6.0f * g_ScaleStamp,
+            g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp, 0.0f, 0.28f, 0.0f, 0.28f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 static inline void fn_vDrawStamp(void)
 {
     if (g_hFixMaterialForMenu2D)
     {
         if (fn_ulR3GetEnvScore(g_CurrentMenu2DPage + 1) > g_aMaxHappyScoreByLevel[g_CurrentMenu2DPage])
-            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp, g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp, 0.0f, 0.28f, 0.28f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp,
+                g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp,
+                0.0f, 0.28f, 0.28f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
         else
-            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp, g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp, 0.0f, 0.28f, 0.0f, 0.28f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, g_XCenterStamp - 6.0f * g_ScaleStamp,
+                g_YCenterStamp - 6.0f * g_ScaleStamp, g_XCenterStamp + 6.0f * g_ScaleStamp, g_YCenterStamp + 6.0f * g_ScaleStamp,
+                0.0f, 0.28f, 0.0f, 0.28f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     }
 }
 
@@ -1757,25 +1802,41 @@ static inline void fn_vDrawStamp(void)
  * editing one filler changes the literals of every later helper, so recheck fn_vDisplayInGameMenu2D and all matches in this file. */
 static inline void fn_vFillerDrawArrowsA(void)
 {
-        { { { (*GLI_vDraw2DSpriteWithPercentAndUVs)(M_p_stVpt, 7.05f, 45.9f, 12.91f, 53.32f, 0.67f, 0.82f, 0.43f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } } }
+        {
+            {
+                {
+                    (*GLI_vDraw2DSpriteWithPercentAndUVs)(M_p_stVpt, 7.05f, 45.9f, 12.91f, 53.32f, 0.67f, 0.82f, 0.43f, 0.56f,
+                        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+                }
+            }
+        }
     if (g_NotRight)
-        { { GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.62f, 51.17f, 71.48f, 58.0f, 0.83f, 1.0f, 0.42f, 0.55f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } }
+        {
+            {
+                GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.62f, 51.17f, 71.48f, 58.0f, 0.83f, 1.0f, 0.42f, 0.55f,
+                    (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            }
+        }
 }
 
 static inline void fn_vFillerDrawArrowsB(void)
 {
     if (g_NotLeft)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, sizeof(int), 45.9f, sizeof(int), sizeof(int), 0.67f, 0.82f, sizeof(int), 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, sizeof(int), 45.9f, sizeof(int), sizeof(int), 0.67f, 0.82f, sizeof(int),
+            0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NotRight)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.62f, 51.17f, sizeof(int), 58.0f, sizeof(int), 1.0f, 0.42f, 0.55f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.62f, 51.17f, sizeof(int), 58.0f, sizeof(int), 1.0f, 0.42f, 0.55f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 
 static inline void fn_vDrawArrows(void)
 {
     if (g_NotLeft)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 7.05f, 45.9f, 12.91f, 53.32f, 0.67f, 0.82f, 0.43f, 0.56f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 7.05f, 45.9f, 12.91f, 53.32f, 0.67f, 0.82f, 0.43f, 0.56f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NotRight)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.62f, 51.17f, 71.48f, 58.0f, 0.83f, 1.0f, 0.42f, 0.55f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 65.62f, 51.17f, 71.48f, 58.0f, 0.83f, 1.0f, 0.42f, 0.55f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 
 /* FILLER (user-approved fallback, 2026-12-20): unused static inline copies (A shifted, B with sizeof(int)) placed before the helper they steer. They emit
@@ -1785,36 +1846,56 @@ static inline void fn_vFillerDrawButtonsA(void)
 {
     int iPad0;
     if (g_CurrentMenu2DPage == g_StartMenuPage || (g_ExitForbidden && g_CurrentIndSubMenu == -1))
-        { { GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.82f, 61.32f, 77.14f, 66.79f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } }
+        {
+            {
+                GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.82f, 61.32f, 77.14f, 66.79f, 0.85f, 0.98f, 0.57f, 0.7f,
+                    (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            }
+        }
     if (g_NoBonusShortcut)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 72.85f, 77.14f, 76.36f, 82.81f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.43f, 85.15f, 77.14f, 91.01f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 72.85f, 77.14f, 76.36f, 82.81f, 0.85f, 0.98f, 0.57f, 0.7f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.43f, 85.15f, 77.14f, 91.01f, 0.85f, 0.98f, 0.57f, 0.7f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NoValidate)
-        { { GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.04f, 69.14f, 76.56f, 74.8f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } }
+        {
+            {
+                GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.04f, 69.14f, 76.56f, 74.8f, 0.85f, 0.98f, 0.57f, 0.7f,
+                    (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+            }
+        }
 }
 
 static inline void fn_vFillerDrawButtonsB(void)
 {
     if (g_CurrentMenu2DPage == g_StartMenuPage || (g_ExitForbidden && g_CurrentIndSubMenu == -1))
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.82f, 61.32f, 77.14f, sizeof(int), sizeof(int), 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.82f, 61.32f, 77.14f, sizeof(int), sizeof(int), 0.98f, 0.57f, 0.7f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NoBonusShortcut)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, sizeof(int), 77.14f, 76.36f, 82.81f, sizeof(int), 0.98f, sizeof(int), sizeof(int), (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, sizeof(int), 77.14f, 76.36f, 82.81f, sizeof(int), 0.98f, sizeof(int),
+            sizeof(int), (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NoGameShortcut)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.43f, 85.15f, sizeof(int), sizeof(int), sizeof(int), 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.43f, 85.15f, sizeof(int), sizeof(int), sizeof(int), 0.98f, 0.57f, 0.7f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NoValidate)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.04f, 69.14f, 76.56f, sizeof(int), sizeof(int), sizeof(int), sizeof(int), 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.04f, 69.14f, 76.56f, sizeof(int), sizeof(int), sizeof(int), sizeof(int),
+            0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 
 static inline void fn_vDrawButtons(void)
 {
     if (g_CurrentMenu2DPage == g_StartMenuPage || (g_ExitForbidden && g_CurrentIndSubMenu == -1))
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.82f, 61.32f, 77.14f, 66.79f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.82f, 61.32f, 77.14f, 66.79f, 0.85f, 0.98f, 0.57f, 0.7f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NoBonusShortcut)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 72.85f, 77.14f, 76.36f, 82.81f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 72.85f, 77.14f, 76.36f, 82.81f, 0.85f, 0.98f, 0.57f, 0.7f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NoGameShortcut)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.43f, 85.15f, 77.14f, 91.01f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.43f, 85.15f, 77.14f, 91.01f, 0.85f, 0.98f, 0.57f, 0.7f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     if (g_NoValidate)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.04f, 69.14f, 76.56f, 74.8f, 0.85f, 0.98f, 0.57f, 0.7f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 73.04f, 69.14f, 76.56f, 74.8f, 0.85f, 0.98f, 0.57f, 0.7f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 
 /* FILLER (user-approved fallback, 2026-12-20): unused static inline copies (A shifted, B with sizeof(int)) placed before the helper they steer. They emit
@@ -1823,17 +1904,25 @@ static inline void fn_vDrawButtons(void)
 static inline void fn_vFillerDrawGearsA(void)
 {
     GLI_vEnd2DSpritesWithUVs();
-    { GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 48.5f, 84.0f, 63.0f, 103.5f, 0.5f, 0.83f, 0.63f, 0.98f, g_AngleGear1, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); }
-    GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 37.9f, 84.6f, 49.4f, 98.4f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-    GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 24.41f, 94.33f, 35.91f, 108.13f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    {
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 48.5f, 84.0f, 63.0f, 103.5f, 0.5f, 0.83f, 0.63f, 0.98f,
+            g_AngleGear1, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    }
+    GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 37.9f, 84.6f, 49.4f, 98.4f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2,
+        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+    GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 24.41f, 94.33f, 35.91f, 108.13f, 0.22f, 0.49f, 0.75f, 0.99f,
+        g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
 }
 static inline void fn_vFillerDrawGearsB(void)
 {
     if (g_hFixMaterialForMenu2D)
     {
-        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, sizeof(int), 84.0f, sizeof(int), sizeof(int), 0.5f, 0.83f, sizeof(int), 0.98f, g_AngleGear1, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, sizeof(int), 84.6f, sizeof(int), 98.4f, 0.22f, 0.49f, sizeof(int), 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 24.41f, sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, sizeof(int), 84.0f, sizeof(int), sizeof(int), 0.5f, 0.83f,
+            sizeof(int), 0.98f, g_AngleGear1, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, sizeof(int), 84.6f, sizeof(int), 98.4f, 0.22f, 0.49f, sizeof(int),
+            0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 24.41f, sizeof(int), sizeof(int), sizeof(int), sizeof(int),
+            sizeof(int), sizeof(int), sizeof(int), g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     }
 }
 
@@ -1841,9 +1930,12 @@ static inline void fn_vDrawGears(void)
 {
     if (g_hFixMaterialForMenu2D)
     {
-        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 48.5f, 84.0f, 63.0f, 103.5f, 0.5f, 0.83f, 0.63f, 0.98f, g_AngleGear1, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 37.9f, 84.6f, 49.4f, 98.4f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
-        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 24.41f, 94.33f, 35.91f, 108.13f, 0.22f, 0.49f, 0.75f, 0.99f, g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 48.5f, 84.0f, 63.0f, 103.5f, 0.5f, 0.83f, 0.63f, 0.98f,
+            g_AngleGear1, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 37.9f, 84.6f, 49.4f, 98.4f, 0.22f, 0.49f, 0.75f, 0.99f,
+            g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(M_p_stVpt, 24.41f, 94.33f, 35.91f, 108.13f, 0.22f, 0.49f, 0.75f, 0.99f,
+            g_AngleGear2, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     }
 }
 
@@ -1864,7 +1956,14 @@ static inline void fn_vDrawAreYouSureFrame(float fHalfWidth, float fRight, float
  * editing one filler changes the literals of every later helper, so recheck fn_vDisplayInGameMenu2D and all matches in this file. */
 static inline void fn_vFillerDrawQuitPageA(void)
 {
-        { { { (*GLI_vDraw2DSpriteWithPercentAndUVs)(M_p_stVpt, 8.0f, 20.0f, 60.0f, 60.0f, 0.0f, 1.0f, 0.05f, 0.625f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D); } } }
+        {
+            {
+                {
+                    (*GLI_vDraw2DSpriteWithPercentAndUVs)(M_p_stVpt, 8.0f, 20.0f, 60.0f, 60.0f, 0.0f, 1.0f, 0.05f, 0.625f,
+                        (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+                }
+            }
+        }
     { { { fn_vDrawUnselectedText("\\jcDo you really want", 400.0f, 380.0f); } } }
     fn_vDrawUnselectedText("\\jcto quit", 400.0f, 460.0f);
     if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eSaveFileTypePage)
@@ -1876,7 +1975,8 @@ static inline void fn_vFillerDrawQuitPageA(void)
 static inline void fn_vFillerDrawQuitPageB(void)
 {
     if (g_hFixMaterialForMenu2D)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 8.0f, sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int), 0.625f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 8.0f, sizeof(int), sizeof(int), sizeof(int), sizeof(int), sizeof(int),
+            sizeof(int), 0.625f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     fn_vDrawUnselectedText("\\jcDo you really want", 400.0f, 380.0f);
     fn_vDrawUnselectedText("\\jcto quit", sizeof(int), 460.0f);
     if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eSaveFileTypePage)
@@ -1888,7 +1988,8 @@ static inline void fn_vFillerDrawQuitPageB(void)
 static inline void fn_vDrawQuitPage(void)
 {
     if (g_hFixMaterialForMenu2D)
-        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 8.0f, 20.0f, 60.0f, 60.0f, 0.0f, 1.0f, 0.05f, 0.625f, (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(M_p_stVpt, 8.0f, 20.0f, 60.0f, 60.0f, 0.0f, 1.0f, 0.05f, 0.625f,
+            (GLI_tdstMaterial_*)g_hFixMaterialForMenu2D);
     fn_vDrawUnselectedText("\\jcDo you really want", 400.0f, 380.0f);
     fn_vDrawUnselectedText("\\jcto quit", 400.0f, 460.0f);
     if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eSaveFileTypePage)
@@ -1955,7 +2056,8 @@ void fn_vDisplayInGameMenu2D(GLD_tdstViewportAttributes_* p_stVpt)
 
             GLI_vEndWorldSprites();
 
-            if ((g_CurrentActionMenu2D == eActionNothing || g_CurrentActionMenu2D == eActionShakeCamera) && aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
+            if ((g_CurrentActionMenu2D == eActionNothing || g_CurrentActionMenu2D == eActionShakeCamera)
+                && aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
                 fn_vDrawStamp();
 
             GLI_vEndWorldSprites();

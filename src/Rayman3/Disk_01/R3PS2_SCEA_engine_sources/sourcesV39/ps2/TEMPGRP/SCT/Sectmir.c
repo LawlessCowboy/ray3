@@ -333,7 +333,9 @@ void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror);
 #define MTH3D_M_xDotProductVector(_a, _b) MTH3D_M_xDotProduct((_a)->xX, (_b)->xX, (_a)->xY, (_b)->xY, (_a)->xZ, (_b)->xZ)
 inline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
 {
-    ((int*)_p_stTrans)[0] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; ((int*)_p_stTrans)[1] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; ((int*)_p_stTrans)[2] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
+    ((int*)_p_stTrans)[0] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX;
+    ((int*)_p_stTrans)[1] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY;
+    ((int*)_p_stTrans)[2] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
 }
 inline void MAT_M_vSetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
 {
@@ -433,7 +435,8 @@ void SCT_fn_vFindAllMirrorsInVisibleSector(GLD_tdstViewportAttributes_* _p_stVpt
     {
         shTempNbOfMirrors = *p_shNbOfMirrors;
         if (!(hGraphicElement->hPointerOfSectorSO->lDrawModeMask & 0x10000000))
-            HIE_fn_hFindAllMirrorsInHierarchy(_p_stVpt, hGraphicElement->hPointerOfSectorSO, p_hHandleOfMirror, p_hHandleOfGometricMirror, p_shNbOfMirrors, 6);
+            HIE_fn_hFindAllMirrorsInHierarchy(_p_stVpt, hGraphicElement->hPointerOfSectorSO, p_hHandleOfMirror,
+                p_hHandleOfGometricMirror, p_shNbOfMirrors, 6);
 
         for (i = shTempNbOfMirrors; i < *p_shNbOfMirrors; i++)
             p_hSectorOfMirror[i] = hGraphicElement->hPointerOfSectorSO;
@@ -554,7 +557,8 @@ inline void SCT_vMirApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstVector_* p_stVtmp;
     MTH4D_tdstMatrix_* p_stMatrix;
 
-    p_stVtmp = &Vtmp; p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
     MTH3D_M_vCopyVector(&Vtmp, VectA);
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
@@ -725,13 +729,16 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                     GLI_vCopyCamera(&stSymCam, p_stCpyCam);
                     GLI_vCopyCamera(&stCopyCam, p_stCpyCam);
                     GLI_xGetCameraMatrix(&stSymCam, &stTransMatrix);
-                    SCT_fn_vGetSymMatrixOfCameraInMirror(&stTransMatrix, &stTransMatrix, &stGlobalPositionOfSymCamera, &stNormalOfMirror, &stPointOfMirror);
+                    SCT_fn_vGetSymMatrixOfCameraInMirror(&stTransMatrix, &stTransMatrix, &stGlobalPositionOfSymCamera,
+                        &stNormalOfMirror, &stPointOfMirror);
                     GLI_xSetCameraMatrix(&stSymCam, &stTransMatrix);
                     GLI_xSetViewportCamera(_hDevice, _hViewport, &stSymCam);
-                    if (!GLI_vAdjustCameraToMirror(p_hHandleOfGeometricMirror[i], p_hGlobalMatrixOfMirror[i], &stTransMatrix, &stSymCam, _p_stVpt, _lDrawMask))
+                    if (!GLI_vAdjustCameraToMirror(p_hHandleOfGeometricMirror[i], p_hGlobalMatrixOfMirror[i], &stTransMatrix,
+                        &stSymCam, _p_stVpt, _lDrawMask))
                         bRejected[i] = 1;
                     GLI_xAdjustCameraToViewport2(&stDevAttrib, _p_stVpt, &stSymCam);
-                    if (!GLI_vAdjustCameraToMirror(p_hHandleOfGeometricMirror[i], p_hGlobalMatrixOfMirror[i], &stTransMatrix, &stSymCam, _p_stVpt, _lDrawMask))
+                    if (!GLI_vAdjustCameraToMirror(p_hHandleOfGeometricMirror[i], p_hGlobalMatrixOfMirror[i], &stTransMatrix,
+                        &stSymCam, _p_stVpt, _lDrawMask))
                         bRejected[i] = 1;
                     GLI_xAdjustCameraToViewport2(&stDevAttrib, _p_stVpt, &stSymCam);
                     GEO_fn_vComputeCameraParametersForCulling(_p_stVpt, fn_xGetSectorZFar(_hSprObjSector));
@@ -855,7 +862,8 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                         SCT_vMirGetTranslation(hPortalCamera->hGlobalMatrix, &stGlobalPositionOfSymCamera);
                         SCT_vMirGetRotationVectors(hPortalCamera->hGlobalMatrix, &stICam, &stJCam, &stKCam);
                     }
-                    SCT_vMirSetCameraPosition(hMainCamera, stGlobalPositionOfSymCamera.xX, stGlobalPositionOfSymCamera.xY, stGlobalPositionOfSymCamera.xZ);
+                    SCT_vMirSetCameraPosition(hMainCamera, stGlobalPositionOfSymCamera.xX, stGlobalPositionOfSymCamera.xY,
+                        stGlobalPositionOfSymCamera.xZ);
                     fn_v_SetRotationOneCharacterImmediateTeleportation(hMainCamera, &stICam, &stJCam, &stKCam);
                     CAM_fn_vActualizeAViewport(0);
                     GLD_fn_vD3DUpdateViewMatrixFromCamera(_p_stVpt);
@@ -865,9 +873,11 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                         hSectorObject = hSprObjPortalSector->hLinkedObject.p_stSector;
                         SCT_vMirClearCop0Register24();
                         if (hSectorObject->xVirtual)
-                            SCT_fn_vSendSectorWhereIAmToViewport(&stGlobalPositionOfSymCamera, _p_stVpt, hSprObjPortalSector, _lDrawMask + 0xFDF00000);
+                            SCT_fn_vSendSectorWhereIAmToViewport(&stGlobalPositionOfSymCamera, _p_stVpt, hSprObjPortalSector,
+                                _lDrawMask + 0xFDF00000);
                         else
-                            SCT_fn_vSendSectorWhereIAmToViewport(&stGlobalPositionOfSymCamera, _p_stVpt, hSprObjPortalSector, _lDrawMask + 0xFDF00000);
+                            SCT_fn_vSendSectorWhereIAmToViewport(&stGlobalPositionOfSymCamera, _p_stVpt, hSprObjPortalSector,
+                                _lDrawMask + 0xFDF00000);
                     }
                     SCT_vMirClearCop0Register24();
                     GLI_DRV_SendAllTransparentEITs();
@@ -926,7 +936,11 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector_* _p_stAbso
                 GLI_DRV_SendAllTransparentEITs();
                 SCT_vMirClearCop0Register24();
                 GLI_vClearListOfLightInViewport(_p_stVpt);
-                if (HIE_g_lNbMatrixInStack) { HIE_g_lNbMatrixInStack--; g_p_stCurrentMatrix = HIE_g_hCurrentMatrix = HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1]; }
+                if (HIE_g_lNbMatrixInStack)
+                {
+                    HIE_g_lNbMatrixInStack--;
+                    g_p_stCurrentMatrix = HIE_g_hCurrentMatrix = HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1];
+                }
                 bViewingInMirror = 0;
             }
         }
@@ -989,10 +1003,18 @@ void SCT_fn_vPreClippingForOnePortal(HIE_tdstSuperObject_* _hIPOMirror)
     if (!hPortalCamera)
         return;
     memcpy(&stTransMatrix, hPortalCamera->hGlobalMatrix, sizeof(MAT_tdstTransformation_));
-    stPoint.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[0]; stPoint.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[1]; stPoint.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[2];
-    stNormal.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[0]; stNormal.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[1]; stNormal.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[2];
-    stVector.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[0]; stVector.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[1]; stVector.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[2];
-    stPosCam.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[0]; stPosCam.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[1]; stPosCam.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[2];
+    stPoint.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[0];
+    stPoint.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[1];
+    stPoint.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_0)[2];
+    stNormal.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[0];
+    stNormal.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[1];
+    stNormal.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_1)[2];
+    stVector.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[0];
+    stVector.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[1];
+    stVector.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_2)[2];
+    stPosCam.i[0] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[0];
+    stPosCam.i[1] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[1];
+    stPosCam.i[2] = ((int*)&stTransMatrix.stTransformMatrix.stCol_3)[2];
     hSprObjPortalSector = GAM_fn_hGetCurrentSector(hPortalCamera);
     for (hChild = hSprObjPortalSector->hFirstElementDyn, i = 0; hChild; hChild = hChild->hNextBrotherDyn, i++)
     {

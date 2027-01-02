@@ -186,7 +186,8 @@ tdstNodeInterpret_* fn_p_stScalarOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
         return p_stTree;
     case eOperator_ScalarDivScalar:
-        if ((ucIsThereFloat && MTH_xAbsInPlace(stParam2.uDummy.uParam.xValue) > 1.1754951e-38f) || (!ucIsThereFloat && stParam2.uDummy.uParam.lValue != 0))
+        if ((ucIsThereFloat && MTH_xAbsInPlace(stParam2.uDummy.uParam.xValue) > 1.1754951e-38f)
+            || (!ucIsThereFloat && stParam2.uDummy.uParam.lValue != 0))
         {
             if (ucIsThereFloat)
             {
@@ -370,13 +371,16 @@ tdstNodeInterpret_* fn_p_stVectorDotOperator(HIE_tdstSuperObject_* p_SuperObjPer
         switch (eOperatorId)
         {
         case eOperator_GetVectorX:
-            p_stValue->uDummy.uParam.xValue = p_stValue->uDummy.uParam.stVectorValue.xX; p_stValue->eType = E_vt_Float;
+            p_stValue->uDummy.uParam.xValue = p_stValue->uDummy.uParam.stVectorValue.xX;
+            p_stValue->eType = E_vt_Float;
             return p_stNext;
         case eOperator_GetVectorY:
-            p_stValue->uDummy.uParam.xValue = p_stValue->uDummy.uParam.stVectorValue.xY; p_stValue->eType = E_vt_Float;
+            p_stValue->uDummy.uParam.xValue = p_stValue->uDummy.uParam.stVectorValue.xY;
+            p_stValue->eType = E_vt_Float;
             return p_stNext;
         case eOperator_GetVectorZ:
-            p_stValue->uDummy.uParam.xValue = p_stValue->uDummy.uParam.stVectorValue.xZ; p_stValue->eType = E_vt_Float;
+            p_stValue->uDummy.uParam.xValue = p_stValue->uDummy.uParam.stVectorValue.xZ;
+            p_stValue->eType = E_vt_Float;
             return p_stNext;
         default:
             break;
@@ -740,7 +744,8 @@ tdstNodeInterpret_* fn_p_stAffectOperator(HIE_tdstSuperObject_* p_SuperObjPerso,
                 }
                 break;
             case eOperator_DivAffect:
-                if ((ucIsThereFloat && MTH_xAbsInPlace(stParam2.uDummy.uParam.xValue) > 1.1754951e-38f) || (!ucIsThereFloat && stParam2.uDummy.uParam.lValue != 0))
+                if ((ucIsThereFloat && MTH_xAbsInPlace(stParam2.uDummy.uParam.xValue) > 1.1754951e-38f)
+                    || (!ucIsThereFloat && stParam2.uDummy.uParam.lValue != 0))
                 {
                     if (ucIsThereFloat)
                     {
@@ -799,9 +804,13 @@ tdstNodeInterpret_* fn_p_stUltraOperator(HIE_tdstSuperObject_* hCurrentSuperObjP
     struct { tdstEngineObject_* p_stEngObjValue; unsigned char pad[12]; } stValue;
     tdstNodeInterpret_* p_stNext;
 
-    p_stNext = fn_p_stEvalTree(hCurrentSuperObjPerso, p_stTree, (tdstGetSetParam_ *)&stValue); hNewCurrentSuperObjPerso = fn_h_StandardGameGetSuperObject(stValue.p_stEngObjValue->h_StandardGame);
+    p_stNext = fn_p_stEvalTree(hCurrentSuperObjPerso, p_stTree, (tdstGetSetParam_ *)&stValue);
+    hNewCurrentSuperObjPerso = fn_h_StandardGameGetSuperObject(stValue.p_stEngObjValue->h_StandardGame);
 
-    if (hCurrentSuperObjPerso == hNewCurrentSuperObjPerso) g_hCurrentSuperObjPerso = NULL; else g_hCurrentSuperObjPerso = hNewCurrentSuperObjPerso;
+    if (hCurrentSuperObjPerso == hNewCurrentSuperObjPerso)
+        g_hCurrentSuperObjPerso = NULL;
+    else
+        g_hCurrentSuperObjPerso = hNewCurrentSuperObjPerso;
     return fn_p_stEvalTree(hCurrentSuperObjPerso, p_stNext, p_stValue);
 
 }
@@ -813,6 +822,7 @@ tdstNodeInterpret_* fn_p_stModelCastOperator(HIE_tdstSuperObject_* p_SuperObjPer
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &hSuperObjPersoToCast);
 
-    p_stValue->uDummy.uParam.p_stEngObjValue = hSuperObjPersoToCast == 0 ? 0 : (hSuperObjPersoToCast->ulTypeOfLinkedObject != 2 ? 0 : hSuperObjPersoToCast->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+    p_stValue->uDummy.uParam.p_stEngObjValue = hSuperObjPersoToCast == 0 ? 0 : (hSuperObjPersoToCast->ulTypeOfLinkedObject != 2 ? 0 : hSuperObjPersoToCast->hLinkedObject.p_stCharacter);
+    p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }

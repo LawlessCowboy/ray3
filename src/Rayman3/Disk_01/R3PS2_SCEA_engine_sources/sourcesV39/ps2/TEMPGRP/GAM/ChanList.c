@@ -347,7 +347,9 @@ void fn_vRemoveChannelFromMorphList(LST2_tdstAnchorToCHN_tdxHandleToMorphElement
     if (hMorphList == NULL)
         return;
 
-    for (p_stMorph = hMorphList->hFirstElementDyn, p_stMorph_Next = p_stMorph ? p_stMorph->hNextBrotherDyn : NULL; p_stMorph != NULL; p_stMorph = p_stMorph_Next, p_stMorph_Next = p_stMorph ? p_stMorph->hNextBrotherDyn : NULL)
+    for (p_stMorph = hMorphList->hFirstElementDyn,
+        p_stMorph_Next = p_stMorph ? p_stMorph->hNextBrotherDyn : NULL; p_stMorph != NULL; p_stMorph = p_stMorph_Next,
+        p_stMorph_Next = p_stMorph ? p_stMorph->hNextBrotherDyn : NULL)
     {
         if (p_stMorph->uwChannelNumber == uwChannel)
         {

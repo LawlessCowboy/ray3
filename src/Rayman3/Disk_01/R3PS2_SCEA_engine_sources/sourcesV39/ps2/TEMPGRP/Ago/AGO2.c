@@ -138,7 +138,9 @@ struct AGO2_BeeParticle_ {
 };
 
 struct AGO2_Types_ {
-    unsigned char (*pCreationFunction)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int); /* +0x0 */
+    /* +0x0 */
+    unsigned char (*pCreationFunction)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int);
     void (*pStartDisplayFunction)(GLD_tdstViewportAttributes_*); /* +0x4 */
     void (*pDisplayFunction)(AGO2_Part_*); /* +0x8 */
     void (*pEndDisplayFunction)(GLD_tdstViewportAttributes_*); /* +0xc */
@@ -191,7 +193,15 @@ void AGO2_vReInit(void)
 {
     g_ulNumberOfAgos2 = 0;
     AGO2_MEM_Init();
-    { int i; float fAngle = 0.0f; for (i = 0; i < 512; i++) { AGO2_g_pfCosTable[i] = PS2_dl_cosf(fAngle); fAngle += 6.2831855f / 512.0f; } }
+    {
+        int i;
+        float fAngle = 0.0f;
+        for (i = 0; i < 512; i++)
+        {
+            AGO2_g_pfCosTable[i] = PS2_dl_cosf(fAngle);
+            fAngle += 6.2831855f / 512.0f;
+        }
+    }
 }
 
 static inline float AGO2_xSqrNorm(float xX, float xY, float xZ)
@@ -389,7 +399,9 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[1].pProcessFunction = AGO2_ProcessSimpleParticleWithSpeedAndGravity;
     g_pAGO2Types[1].pTransparencyFunction = AGO2_FadeNormal;
     g_pAGO2Types[1].pSizingFunction = AGO2_ShrinkNormal;
-    g_pAGO2Types[1].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateOrdinaryParticle;
+    g_pAGO2Types[1].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*,
+        unsigned int))AGO2_CreateOrdinaryParticle;
 
     g_pAGO2Types[2].pStartDisplayFunction = GLI_v_StartDrawingRain;
     g_pAGO2Types[2].pDisplayFunction = AGO2_DisplayRainParticleSpriteGroup;
@@ -405,7 +417,9 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[3].pProcessFunction = (void (*)(AGO2_Part_*))AGO2_ProcessLightning;
     g_pAGO2Types[3].pTransparencyFunction = NULL;
     g_pAGO2Types[3].pSizingFunction = NULL;
-    g_pAGO2Types[3].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateLightning;
+    g_pAGO2Types[3].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*,
+        unsigned int))AGO2_CreateLightning;
 
     g_pAGO2Types[4].pStartDisplayFunction = GLI_v_StartDrawingRain;
     g_pAGO2Types[4].pDisplayFunction = AGO2_DisplayFlow;
@@ -437,7 +451,9 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[7].pProcessFunction = AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit;
     g_pAGO2Types[7].pTransparencyFunction = NULL;
     g_pAGO2Types[7].pSizingFunction = NULL;
-    g_pAGO2Types[7].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateSerialCameraParticleLeaves;
+    g_pAGO2Types[7].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*,
+        unsigned int))AGO2_CreateSerialCameraParticleLeaves;
 
     g_pAGO2Types[8].pStartDisplayFunction = NULL;
     g_pAGO2Types[8].pDisplayFunction = AGO2_DisplayBees;
@@ -461,7 +477,8 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[10].pProcessFunction = (void (*)(AGO2_Part_*))AGO2_ProcessEmpty;
     g_pAGO2Types[10].pTransparencyFunction = NULL;
     g_pAGO2Types[10].pSizingFunction = NULL;
-    g_pAGO2Types[10].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateFireWall;
+    g_pAGO2Types[10].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateFireWall;
 
     g_pAGO2Types[11].pStartDisplayFunction = NULL;
     g_pAGO2Types[11].pDisplayFunction = AGO2_DisplayFFRing;
@@ -469,7 +486,8 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[11].pProcessFunction = (void (*)(AGO2_Part_*))AGO2_ProcessEmpty;
     g_pAGO2Types[11].pTransparencyFunction = NULL;
     g_pAGO2Types[11].pSizingFunction = NULL;
-    g_pAGO2Types[11].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateFFRing;
+    g_pAGO2Types[11].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateFFRing;
 
     g_pAGO2Types[12].pStartDisplayFunction = NULL;
     g_pAGO2Types[12].pDisplayFunction = AGO2_DisplayFFWhirl;
@@ -477,7 +495,8 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[12].pProcessFunction = (void (*)(AGO2_Part_*))AGO2_ProcessEmpty;
     g_pAGO2Types[12].pTransparencyFunction = NULL;
     g_pAGO2Types[12].pSizingFunction = NULL;
-    g_pAGO2Types[12].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateFFRing;
+    g_pAGO2Types[12].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateFFRing;
 
     g_pAGO2Types[13].pStartDisplayFunction = NULL;
     g_pAGO2Types[13].pDisplayFunction = AGO2_DisplayFireWall2;
@@ -485,7 +504,8 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[13].pProcessFunction = (void (*)(AGO2_Part_*))AGO2_ProcessEmpty;
     g_pAGO2Types[13].pTransparencyFunction = NULL;
     g_pAGO2Types[13].pSizingFunction = NULL;
-    g_pAGO2Types[13].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateFireWall;
+    g_pAGO2Types[13].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateFireWall;
 
     g_pAGO2Types[14].pStartDisplayFunction = NULL;
     g_pAGO2Types[14].pDisplayFunction = AGO2_DisplayBalloon;
@@ -493,7 +513,8 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[14].pProcessFunction = AGO2_ProcessBalloon;
     g_pAGO2Types[14].pTransparencyFunction = NULL;
     g_pAGO2Types[14].pSizingFunction = NULL;
-    g_pAGO2Types[14].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateBalloon;
+    g_pAGO2Types[14].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateBalloon;
 
     g_pAGO2Types[15].pStartDisplayFunction = NULL;
     g_pAGO2Types[15].pDisplayFunction = AGO2_DisplayForceField;
@@ -509,7 +530,8 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[16].pProcessFunction = AGO2_ProcessIce;
     g_pAGO2Types[16].pTransparencyFunction = NULL;
     g_pAGO2Types[16].pSizingFunction = NULL;
-    g_pAGO2Types[16].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateIce;
+    g_pAGO2Types[16].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateIce;
 
     g_pAGO2Types[17].pStartDisplayFunction = NULL;
     g_pAGO2Types[17].pDisplayFunction = AGO2_DisplayCylinder;
@@ -517,7 +539,8 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[17].pProcessFunction = AGO2_ProcessDieAtOnce;
     g_pAGO2Types[17].pTransparencyFunction = NULL;
     g_pAGO2Types[17].pSizingFunction = NULL;
-    g_pAGO2Types[17].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateCylinder;
+    g_pAGO2Types[17].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateCylinder;
 
     g_pAGO2Types[18].pStartDisplayFunction = NULL;
     g_pAGO2Types[18].pDisplayFunction = AGO2_DisplayAuraStorm;
@@ -525,7 +548,8 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[18].pProcessFunction = AGO2_ProcessDieAtOnce;
     g_pAGO2Types[18].pTransparencyFunction = NULL;
     g_pAGO2Types[18].pSizingFunction = NULL;
-    g_pAGO2Types[18].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateCylinder;
+    g_pAGO2Types[18].pCreationFunction = (unsigned char (*)(unsigned int, AGO2_Part_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*, AGO_V4D_*,
+        AGO_V4D_*, AGO_V4D_*, void*, void*, float, float, float, float, HIE_tdstSuperObject_*, unsigned int))AGO2_CreateCylinder;
 
     g_pAGO2Types[19].pStartDisplayFunction = GLI_v_StartDrawingRain;
     g_pAGO2Types[19].pDisplayFunction = AGO2_DisplayRainParticleSpriteGroup;
@@ -545,7 +569,8 @@ AGO2_Part_* AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D_* Position, AG
     if (g_ulNumberOfAgos2 == 300 || ulParticleType >= 50)
         return NULL;
 
-    if (!g_pAGO2Types[ulParticleType].pDisplayFunction || !g_pAGO2Types[ulParticleType].pProcessFunction || !g_pAGO2Types[ulParticleType].pCreationFunction)
+    if (!g_pAGO2Types[ulParticleType].pDisplayFunction || !g_pAGO2Types[ulParticleType].pProcessFunction
+        || !g_pAGO2Types[ulParticleType].pCreationFunction)
         return NULL;
 
     p = &g_pAGO2Parts[g_ulNumberOfAgos2];
@@ -555,8 +580,18 @@ AGO2_Part_* AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D_* Position, AG
     p->AnimTime = (unsigned int)g_ffFrameTime;
     p->fAnimTimeScale = 1.0f;
     p->ulBaseID = ulParticleType;
-    p1 = (float*)&p->Position; p2 = (float*)Position; p1[0] = p2[0]; p1[1] = p2[1]; p1[2] = p2[2]; p1[3] = p2[3];
-    p1 = (float*)&p->Direction; p2 = (float*)Direction; p1[0] = p2[0]; p1[1] = p2[1]; p1[2] = p2[2]; p1[3] = p2[3];
+    p1 = (float*)&p->Position;
+    p2 = (float*)Position;
+    p1[0] = p2[0];
+    p1[1] = p2[1];
+    p1[2] = p2[2];
+    p1[3] = p2[3];
+    p1 = (float*)&p->Direction;
+    p2 = (float*)Direction;
+    p1[0] = p2[0];
+    p1[1] = p2[1];
+    p1[2] = p2[2];
+    p1[3] = p2[3];
     p->pMaterial1 = (int)pMaterial1;
     p->pMaterial2 = (int)pMaterial2;
     p->pDisplayFnct = g_pAGO2Types[ulParticleType].pDisplayFunction;
@@ -570,7 +605,8 @@ AGO2_Part_* AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D_* Position, AG
     p->xLimit = 0.0f;
     p->Channel = 0;
 
-    if (g_pAGO2Types[ulParticleType].pCreationFunction(ulParticleType, p, Position, Direction, Vector1, Vector2, Vector3, Vector4, pMaterial1, pMaterial2, xParam1, xParam2, xParam3, xParam4, pLaunchingCharacter, ParticleNumber))
+    if (g_pAGO2Types[ulParticleType].pCreationFunction(ulParticleType, p, Position, Direction, Vector1, Vector2, Vector3, Vector4,
+        pMaterial1, pMaterial2, xParam1, xParam2, xParam3, xParam4, pLaunchingCharacter, ParticleNumber))
         g_ulNumberOfAgos2++;
 
     return p;
@@ -763,7 +799,8 @@ void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned i
 void AGO2_DisplayOrdinarySprite(AGO2_Part_* p)
 {
     GLI_vSetGlobalAlpha(p->xTransparency);
-    if (GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)&p->Position, (GLI_tdstMaterial_*)p->pMaterial1, p->xSize[0], p->xSize[1], (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime))
+    if (GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)&p->Position, (GLI_tdstMaterial_*)p->pMaterial1, p->xSize[0], p->xSize[1],
+        (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime))
 
         p->ulType |= 1;
 }
@@ -900,7 +937,8 @@ void AGO2_DisplayFlow(AGO2_Part_* p)
             printf("AGO2MEM DECONNE UN MAX !!!\n");
             return;
         }
-        GLI_vDisplaySerialFlow((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+        GLI_vDisplaySerialFlow((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber,
+            (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
     }
 }
 
@@ -916,7 +954,8 @@ void AGO2_DisplayFlowMotionBlur(AGO2_Part_* p)
             printf("AGO2MEM DECONNE UN MAX !!!\n");
             return;
         }
-        GLI_vDisplaySerialFlowBlured((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+        GLI_vDisplaySerialFlowBlured((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber,
+            (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
     }
 }
 
@@ -1004,9 +1043,16 @@ unsigned char AGO2_CreateSerialCameraParticleRain(unsigned int ulParticleType, A
     float* p1;
     float* p2;
 
-    p1 = (float*)&AGO_g_CameraCoordinatesForRain; p2 = (float*)&AGO_g_CameraDirectionForRain;
-    p1[0] = Position->xX; p1[1] = Position->xY; p1[2] = Position->xZ; p1[3] = Position->xW;
-    p2[0] = Direction->xX; p2[1] = Direction->xY; p2[2] = Direction->xZ; p2[3] = Direction->xW;
+    p1 = (float*)&AGO_g_CameraCoordinatesForRain;
+    p2 = (float*)&AGO_g_CameraDirectionForRain;
+    p1[0] = Position->xX;
+    p1[1] = Position->xY;
+    p1[2] = Position->xZ;
+    p1[3] = Position->xW;
+    p2[0] = Direction->xX;
+    p2[1] = Direction->xY;
+    p2[2] = Direction->xZ;
+    p2[3] = Direction->xW;
 
     if (AGO2_bIsTypeAlreadyExists(ulParticleType))
         return 0;
@@ -1110,7 +1156,8 @@ void AGO2_ProcessRainParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
         pParticleArray->Position.xZ += pParticleArray->Direction.xZ * TimeDiff;
         MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
         AGO2_vNormalizeV4D(&v1);
-        xNorm = AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ);
+        xNorm = AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ,
+            AGO_g_CameraDirectionForRain.xZ);
         if (pParticleArray->Position.xZ < p->xLimit || xNorm < 0.85f)
         {
             RandomValue = AGO2_M_xRand(10.0f, 100.0f);
@@ -1165,7 +1212,8 @@ void AGO2_ProcessRainNearCameraParticleGroupWithSpeedAndGravityAndKillWithLowerZ
         pParticleArray->Position.xZ += pParticleArray->Direction.xZ * TimeDiff;
         MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
         AGO2_vNormalizeV4D(&v1);
-        xNorm = AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ);
+        xNorm = AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ,
+            AGO_g_CameraDirectionForRain.xZ);
         if (pParticleArray->Position.xZ < p->xLimit || xNorm < 0.85f)
         {
             RandomValue = AGO2_M_xRand(3.0f, 50.0f);
@@ -1196,7 +1244,8 @@ void AGO2_DisplayRainParticleSpriteGroup(AGO2_Part_* p)
             return;
         }
         if (p->GroupNumber)
-            GLI_vDisplaySerialParticleRain((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+            GLI_vDisplaySerialParticleRain((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber,
+                (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
     }
 }
 
@@ -1217,9 +1266,16 @@ unsigned char AGO2_CreateSerialCameraParticleSnow(unsigned int ulParticleType, A
     if (ParticleNumber > 200)
         ParticleNumber = 200;
 
-    p1 = (float*)&AGO_g_CameraCoordinatesForRain; p2 = (float*)&AGO_g_CameraDirectionForRain;
-    p1[0] = Position->xX; p1[1] = Position->xY; p1[2] = Position->xZ; p1[3] = Position->xW;
-    p2[0] = Direction->xX; p2[1] = Direction->xY; p2[2] = Direction->xZ; p2[3] = Direction->xW;
+    p1 = (float*)&AGO_g_CameraCoordinatesForRain;
+    p2 = (float*)&AGO_g_CameraDirectionForRain;
+    p1[0] = Position->xX;
+    p1[1] = Position->xY;
+    p1[2] = Position->xZ;
+    p1[3] = Position->xW;
+    p2[0] = Direction->xX;
+    p2[1] = Direction->xY;
+    p2[2] = Direction->xZ;
+    p2[3] = Direction->xW;
 
     if (AGO2_bIsTypeAlreadyExists(ulParticleType))
         return 0;
@@ -1307,7 +1363,8 @@ void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
         pParticleArray->Position.xZ += pParticleArray->Direction.xZ * TimeDiff;
         MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
         AGO2_vNormalizeV4D(&v1);
-        if (pParticleArray->Position.xZ < p->xLimit || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ) < 0.8f)
+        if (pParticleArray->Position.xZ < p->xLimit
+            || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ) < 0.8f)
         {
             RandomValue = AGO2_M_xRand(10.0f, 100.0f);
             RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
@@ -1340,9 +1397,16 @@ unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType,
     float xNorm;
     float* p2;
 
-    p1 = (float*)&AGO_g_CameraCoordinatesForRain; p2 = (float*)&AGO_g_CameraDirectionForRain;
-    p1[0] = Position->xX; p1[1] = Position->xY; p1[2] = Position->xZ; p1[3] = Position->xW;
-    p2[0] = Direction->xX; p2[1] = Direction->xY; p2[2] = Direction->xZ; p2[3] = Direction->xW;
+    p1 = (float*)&AGO_g_CameraCoordinatesForRain;
+    p2 = (float*)&AGO_g_CameraDirectionForRain;
+    p1[0] = Position->xX;
+    p1[1] = Position->xY;
+    p1[2] = Position->xZ;
+    p1[3] = Position->xW;
+    p2[0] = Direction->xX;
+    p2[1] = Direction->xY;
+    p2[2] = Direction->xZ;
+    p2[3] = Direction->xW;
 
     if (AGO2_bIsTypeAlreadyExists(ulParticleType))
         return 0;
@@ -1494,7 +1558,8 @@ void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AG
         AGO2_vNormalizeVector((MTH3D_tdstVector_*)&pParticleArray->UsedV2);
         MTH3D_M_vSubVector(&v1, &pParticleArray->Position, &AGO_g_CameraCoordinatesForRain);
         AGO2_vNormalizeV4D(&v1);
-        if (pParticleArray->Position.xZ < p->xLimit || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ) < 0.8f)
+        if (pParticleArray->Position.xZ < p->xLimit
+            || AGO2_xDotProduct(v1.xX, AGO_g_CameraDirectionForRain.xX, v1.xY, AGO_g_CameraDirectionForRain.xY, v1.xZ, AGO_g_CameraDirectionForRain.xZ) < 0.8f)
         {
             float RandomValue;
             float RandomValueX;
@@ -1556,7 +1621,8 @@ void AGO2_DisplayLeaves(AGO2_Part_* p)
             printf("AGO2MEM DECONNE UN MAX !!!\n");
             return;
         }
-        GLI_vDisplaySerialLeaves((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+        GLI_vDisplaySerialLeaves((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber,
+            (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
     }
 }
 
@@ -1576,7 +1642,12 @@ unsigned char AGO2_CreateBees(unsigned int ulParticleType, AGO2_Part_* p, AGO_V4
     float* p2;
 
     Position->xZ += 1.0f;
-    p1 = (float*)&AGO_g_BeeTargetPosition; p2 = (float*)Position; p1[0] = p2[0]; p1[1] = p2[1]; p1[2] = p2[2]; p1[3] = p2[3];
+    p1 = (float*)&AGO_g_BeeTargetPosition;
+    p2 = (float*)Position;
+    p1[0] = p2[0];
+    p1[1] = p2[1];
+    p1[2] = p2[2];
+    p1[3] = p2[3];
 
     if (AGO2_bIsTypeAlreadyExists(ulParticleType))
         return 0;
@@ -1695,7 +1766,8 @@ void AGO2_ProcessBees(AGO2_Part_* p)
                 MTH3D_M_vSubVector(&stTemp, &v2, (MTH3D_tdstVector_*)&pParticleArray->Position);
                 MTH3D_M_vAddVector((MTH3D_tdstVector_*)&pParticleArray->Direction, &stTemp, (MTH3D_tdstVector_*)&pParticleArray->Direction);
             }
-            MTH3D_M_vSubVector((MTH3D_tdstVector_*)&pParticleArray->PreviousPosition, (MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position);
+            MTH3D_M_vSubVector((MTH3D_tdstVector_*)&pParticleArray->PreviousPosition,
+                (MTH3D_tdstVector_*)&AGO_g_BeeTargetPosition, (MTH3D_tdstVector_*)&pParticleArray->Position);
             pParticleArray->Position.xX += pParticleArray->Parameters.xX * (pParticleArray->Direction.xX * TimeDiff);
             pParticleArray->Position.xY += pParticleArray->Parameters.xX * (pParticleArray->Direction.xY * TimeDiff);
             pParticleArray->Position.xZ += pParticleArray->Parameters.xX * (pParticleArray->Direction.xZ * TimeDiff);
@@ -1718,7 +1790,8 @@ void AGO2_DisplayBees(AGO2_Part_* p)
             printf("AGO2MEM DECONNE UN MAX !!!\n");
             return;
         }
-        GLI_vDisplaySerialBees((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (AGO2_BeeParticle_*)pParticleArray, p->GroupNumber, (void*)p->pMaterial1, (void*)p->pMaterial2, p->xSize[0], p->xSize[1]);
+        GLI_vDisplaySerialBees((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (AGO2_BeeParticle_*)pParticleArray,
+            p->GroupNumber, (void*)p->pMaterial1, (void*)p->pMaterial2, p->xSize[0], p->xSize[1]);
     }
 }
 
@@ -1998,7 +2071,8 @@ void AGO2_DisplayFireWall(AGO2_Part_* p)
 
                     GLI_vSetGlobalAlpha(xAlpha);
                 }
-                GLI_vDrawWorldSpriteWithUVsOpt(&stSprite, (GLI_tdstMaterial_*)p->pMaterial1, 1.0f, 2.0f, U1, V1, 0.25f + U1, 0.25f + V1, (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime);
+                GLI_vDrawWorldSpriteWithUVsOpt(&stSprite, (GLI_tdstMaterial_*)p->pMaterial1, 1.0f, 2.0f, U1, V1, 0.25f + U1,
+                    0.25f + V1, (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime);
                 CurrentAnim += i + 10;
                 while (CurrentAnim >= 16)
                     CurrentAnim -= 16;
@@ -2080,7 +2154,8 @@ void AGO2_DisplayFireWall2(AGO2_Part_* p)
                 U1 = (float)(CurrentAnim - (y << 2)) / 4.0f;
                 V1 = (float)y / 4.0f;
                 GLI_vSetGlobalAlpha(255.0f);
-                GLI_vDrawWorldSpriteWithUVsOpt(&stSprite, (GLI_tdstMaterial_*)p->pMaterial1, 3.0f, 3.0f, U1, V1, 0.25f + U1, 0.25f + V1, (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime);
+                GLI_vDrawWorldSpriteWithUVsOpt(&stSprite, (GLI_tdstMaterial_*)p->pMaterial1, 3.0f, 3.0f, U1, V1, 0.25f + U1,
+                    0.25f + V1, (GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime);
                 CurrentAnim += i + 10;
                 while (CurrentAnim >= 16)
                     CurrentAnim -= 16;
@@ -2403,9 +2478,12 @@ unsigned char AGO2_CreateBalloon(unsigned int ulParticleType, AGO2_Part_* p, AGO
                 pParticleArray->CenterPosition.xZ = 0.5f * (pParticleArray->Points[0].xZ + pParticleArray->Points[2].xZ);
                 for (j = 0; j < 4; j++)
                 {
-                    pParticleArray->Points[j].xX = pParticleArray->CenterPosition.xX + Direction->xY * (pParticleArray->Points[j].xX - pParticleArray->CenterPosition.xX);
-                    pParticleArray->Points[j].xY = pParticleArray->CenterPosition.xY + Direction->xY * (pParticleArray->Points[j].xY - pParticleArray->CenterPosition.xY);
-                    pParticleArray->Points[j].xZ = pParticleArray->CenterPosition.xZ + Direction->xY * (pParticleArray->Points[j].xZ - pParticleArray->CenterPosition.xZ);
+                    pParticleArray->Points[j].xX = pParticleArray->CenterPosition.xX
+                        + Direction->xY * (pParticleArray->Points[j].xX - pParticleArray->CenterPosition.xX);
+                    pParticleArray->Points[j].xY = pParticleArray->CenterPosition.xY
+                        + Direction->xY * (pParticleArray->Points[j].xY - pParticleArray->CenterPosition.xY);
+                    pParticleArray->Points[j].xZ = pParticleArray->CenterPosition.xZ
+                        + Direction->xY * (pParticleArray->Points[j].xZ - pParticleArray->CenterPosition.xZ);
                 }
                 if (xParam2 == 0.0f)
                 {
@@ -2670,8 +2748,10 @@ void DisplayIcePic(AGO2_Part_* p, float radius, float smallRadius, MTH3D_tdstVec
     DestVtx.xY = p->Position.xY + radius * R1.xY;
     DestVtx.xZ = p->Position.xZ + radius * ICE_FZ(x1, R1.xZ);
 
-    GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&SourceVtx1, (float*)&SourceVtx2, (float*)&SourceVtx3, (float*)&DestVtx, 0.0f, 0.0f, 1.0f, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
-    GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&SourceVtx2, (float*)&SourceVtx1, (float*)&DestVtx, (float*)&SourceVtx3, 0.0f, 0.0f, 1.0f, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
+    GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&SourceVtx1, (float*)&SourceVtx2,
+        (float*)&SourceVtx3, (float*)&DestVtx, 0.0f, 0.0f, 1.0f, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
+    GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&SourceVtx2, (float*)&SourceVtx1,
+        (float*)&DestVtx, (float*)&SourceVtx3, 0.0f, 0.0f, 1.0f, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
 }
 #pragma pop
 
@@ -2908,7 +2988,8 @@ void AGO2_DisplayCylinder(AGO2_Part_* p)
     MTH3D_M_vSubVector(&DirVect, &p->Direction, &p->Position);
     AGO2_vNormalizeVector((MTH3D_tdstVector_*)&DirVect);
     AGO_Define_OrthogonalVectors((MTH3D_tdstVector_*)&DirVect, (MTH3D_tdstVector_*)&V1, (MTH3D_tdstVector_*)&V2);
-    c1 = radius * PS2_dl_cosf(0.0f); s1 = radius * PS2_dl_sinf(0.0f);
+    c1 = radius * PS2_dl_cosf(0.0f);
+    s1 = radius * PS2_dl_sinf(0.0f);
     FirstP1.xX = P1.xX = p->Position.xX + c1 * V1.xX + s1 * V2.xX;
     FirstP1.xY = P1.xY = p->Position.xY + c1 * V1.xY + s1 * V2.xY;
     FirstP1.xZ = P1.xZ = p->Position.xZ + c1 * V1.xZ + s1 * V2.xZ;
@@ -2920,20 +3001,25 @@ void AGO2_DisplayCylinder(AGO2_Part_* p)
     while (angle < 6.0f)
     {
         CurrentV += 0.1f;
-        c1 = radius * PS2_dl_cosf(angle); s1 = radius * PS2_dl_sinf(angle);
+        c1 = radius * PS2_dl_cosf(angle);
+        s1 = radius * PS2_dl_sinf(angle);
         P3.xX = p->Position.xX + c1 * V1.xX + s1 * V2.xX;
         P3.xY = p->Position.xY + c1 * V1.xY + s1 * V2.xY;
         P3.xZ = p->Position.xZ + c1 * V1.xZ + s1 * V2.xZ;
         P4.xX = p->Direction.xX + c1 * V1.xX + s1 * V2.xX;
         P4.xY = p->Direction.xY + c1 * V1.xY + s1 * V2.xY;
         P4.xZ = p->Direction.xZ + c1 * V1.xZ + s1 * V2.xZ;
-        GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&P3, (float*)&P1, (float*)&P2, (float*)&P4, CurrentV, 0.0f, OldV, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
+        GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&P3, (float*)&P1, (float*)&P2,
+            (float*)&P4, CurrentV, 0.0f, OldV, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
         MTH3D_M_vSetVectorElements(&P1, P3.xX, P3.xY, P3.xZ);
         MTH3D_M_vSetVectorElements(&P2, P4.xX, P4.xY, P4.xZ);
         OldV = CurrentV;
         angle += 0.628f;
     }
-    xNorm = CurrentV; xNorm += 0.1f; GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&FirstP1, (float*)&P1, (float*)&P2, (float*)&FirstP2, xNorm, 0.0f, CurrentV, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
+    xNorm = CurrentV;
+    xNorm += 0.1f;
+    GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (float*)&FirstP1, (float*)&P1, (float*)&P2,
+        (float*)&FirstP2, xNorm, 0.0f, CurrentV, 1.0f, (GLI_tdstMaterial_*)p->pMaterial1);
 }
 
 extern void GLI_vDrawWorldTwoTrianglesWithUVs(GLD_tdstViewportAttributes_* p_stViewport, float* p1, float* p2, float* p3, float* p4, float* p5, float* p6, float U1, float V1, float U2, float V2, float U3, float V3, float U4, float V4, GLI_tdstMaterial_* pMaterial);
@@ -3046,7 +3132,8 @@ void AGO2_DisplayAuraStorm(AGO2_Part_* p)
         anglex *= 128.0f;
         GLI_vSetGlobalAlpha(anglex);
 
-        GLI_vDrawWorldTwoTrianglesWithUVs((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, &P3.xX, &PMIDHIGH.xX, &PMID.xX, &PMIDHIGH.xX, &P4.xX, &PMID.xX, 0.0f, 1.0f, 0.5f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f, (GLI_tdstMaterial_*)p->pMaterial1);
+        GLI_vDrawWorldTwoTrianglesWithUVs((GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, &P3.xX, &PMIDHIGH.xX, &PMID.xX,
+            &PMIDHIGH.xX, &P4.xX, &PMID.xX, 0.0f, 1.0f, 0.5f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f, (GLI_tdstMaterial_*)p->pMaterial1);
 
         fi += 1.0f;
     }

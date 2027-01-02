@@ -1104,13 +1104,23 @@ void GLI_vDisplayWorldTriangle(GLD_tdstViewportAttributes_* _p_stViewport, float
     unsigned int xSaveDrawMsk;
     float a16_fWorldMatrix[16];
 
-    GLI_vEndNewSprite(); if (PS2_gs_glBeginPending2) { PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f); PS2glEnd(); PS2_gs_CurrentSpriteMaterial = 0; PS2_gs_glBeginPending2 = 0; PS2_gs_glBeginPendingCounter2 = 0; }
+    GLI_vEndNewSprite();
+    if (PS2_gs_glBeginPending2)
+    {
+        PS2glColor4f(0.5f, 0.5f, 0.5f, 1.0f);
+        PS2glEnd();
+        PS2_gs_CurrentSpriteMaterial = 0;
+        PS2_gs_glBeginPending2 = 0;
+        PS2_gs_glBeginPendingCounter2 = 0;
+    }
     g_bTakeCareOfAnimationCoordination = 1;
     g_bHasTextureAnimationFinished = 0;
     g_bOneShotAnim = 1;
     GLI_vInitGLProjectionMatrix();
 
-    PS2_M_vMulMatrixColumnsByVector((float (*)[4])((char*)*(void**)_p_stViewport->p_vSpecificToXD + 0x20), GLI_g_NegVect, (float (*)[4])a16_fWorldMatrix); a16_fWorldMatrix[15] = 1.0f;
+    PS2_M_vMulMatrixColumnsByVector((float (*)[4])((char*)*(void**)_p_stViewport->p_vSpecificToXD + 0x20), GLI_g_NegVect,
+        (float (*)[4])a16_fWorldMatrix);
+    a16_fWorldMatrix[15] = 1.0f;
 
     g_bTakeCareOfAnimationCoordination = 1;
     g_bOneShotAnim = 1;
@@ -1229,7 +1239,9 @@ asm { .set noreorder }
         sqc2 vf6, 0x0(p_stVtmp)
     }
 asm { .set reorder }
-    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX; ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY; ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
+    ((unsigned int*)VectDest)[0] = *(unsigned int*)&Vtmp.xX;
+    ((unsigned int*)VectDest)[1] = *(unsigned int*)&Vtmp.xY;
+    ((unsigned int*)VectDest)[2] = *(unsigned int*)&Vtmp.xZ;
 }
 
 inline void GLI_vAddIndexedSprite_(float (*c)[3], GLI_tdstMaterial_* hMat, GLD_tdstViewportAttributes_* pVpt)

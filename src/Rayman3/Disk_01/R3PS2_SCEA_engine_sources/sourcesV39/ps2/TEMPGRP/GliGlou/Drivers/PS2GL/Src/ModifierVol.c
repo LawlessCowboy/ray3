@@ -1154,7 +1154,8 @@ void GLI_vComputeEdges(void)
             }
         }
     }
-    ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfEdgesDI = (GEO_tdstDoubledIndex_*)HMU_fn_p_vMalloc(ulNbrEdge * sizeof(GEO_tdstDoubledIndexDWORD_), 1);
+    ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfEdgesDI = (GEO_tdstDoubledIndex_*)HMU_fn_p_vMalloc(ulNbrEdge * sizeof(GEO_tdstDoubledIndexDWORD_),
+        1);
     memcpy(((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfEdgesDI, p_stListOfEdges, ulNbrEdge * sizeof(GEO_tdstDoubledIndexDWORD_));
     ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbEdgesDI = (short)ulNbrEdge;
 }
@@ -1307,7 +1308,8 @@ void GLI_vDrawDynamicShadow(void)
 
     MTH3D_M_vSetVectorElements(&GLI_gs_stShadowLightDirectionWorld, 0.0f, 0.0f, -1.0f);
     MTH3D_M_vNormalizeVector(&GLI_gs_stShadowLightDirectionWorld, &GLI_gs_stShadowLightDirectionWorld);
-    MAT_fn_vApplyOnVector(&GLI_gs_stShadowLightDirectionObjN, (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CameraMatrix, &GLI_gs_stShadowLightDirectionWorld);
+    MAT_fn_vApplyOnVector(&GLI_gs_stShadowLightDirectionObjN, (MAT_tdstTransformation_*)GLI_BIG_GLOBALS_gs_st_CameraMatrix,
+        &GLI_gs_stShadowLightDirectionWorld);
     GLI_gs_stShadowLightDirectionObj[0] = GLI_gs_stShadowLightDirectionObjN.xX;
     GLI_gs_stShadowLightDirectionObj[1] = GLI_gs_stShadowLightDirectionObjN.xY;
     GLI_gs_stShadowLightDirectionObj[2] = GLI_gs_stShadowLightDirectionObjN.xZ;
@@ -1323,10 +1325,16 @@ void GLI_vDrawDynamicShadow(void)
     GLI_gs_stShadowLightDirectionObjMulLow[3] = 0.0f;
     MTH3D_M_vMulScalarVector(&GLI_gs_stShadowLightDirectionObjF, GLI_g_fDynShadowLenght, &GLI_gs_stShadowLightDirectionObjN);
     MTH3D_M_vMulScalarVector(&GLI_gs_stShadowLightDirectionObjN, 0.5f, &GLI_gs_stShadowLightDirectionObjN);
-    MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0((void*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint, (void*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix, ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfPoints, ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbPoints);
-    GLI_g_EndOfCone[0] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_0.xX + GLI_gs_stShadowLightDirectionObjMulHigh[0];
-    GLI_g_EndOfCone[1] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_1.xY + GLI_gs_stShadowLightDirectionObjMulHigh[1];
-    GLI_g_EndOfCone[2] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_2.xZ + GLI_gs_stShadowLightDirectionObjMulHigh[2];
+    MTH4D_fn_vSerialMul4DMatrix3DVertexTo4DAlignedDest_VU0((void*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint,
+        (void*)&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stTransformMatrix,
+        ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->d_stListOfPoints,
+        ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbPoints);
+    GLI_g_EndOfCone[0] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_0.xX
+        + GLI_gs_stShadowLightDirectionObjMulHigh[0];
+    GLI_g_EndOfCone[1] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_1.xY
+        + GLI_gs_stShadowLightDirectionObjMulHigh[1];
+    GLI_g_EndOfCone[2] = ((MTH4D_tdstMatrix_*)GLI_BIG_GLOBALS_GLI_TurnedScaledDisplecedPoint)->stCol_2.xZ
+        + GLI_gs_stShadowLightDirectionObjMulHigh[2];
     GLI_g_EndOfCone[3] = 1.0f;
     GLI_gs_xShadowNumber = 0;
     for (xElementCounter = 0; xElementCounter < ((GEO_tdstGeometricObject_*)GLI_BIG_GLOBALS_p_stObj)->xNbElements; xElementCounter++)
@@ -1519,9 +1527,18 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
         xIndexE2 = p_stPointIndexDW[1];
         xIndexE3 = p_stPointIndexDW[2];
 
-        if (p_ObjEdges[xIndexE1].a2_xIndex[0] != xIndexA) p_cEdgeListFlags[xIndexE1]--; else p_cEdgeListFlags[xIndexE1]++;
-        if (p_ObjEdges[xIndexE2].a2_xIndex[0] != xIndexB) p_cEdgeListFlags[xIndexE2]--; else p_cEdgeListFlags[xIndexE2]++;
-        if (p_ObjEdges[xIndexE3].a2_xIndex[0] != xIndexC) p_cEdgeListFlags[xIndexE3]--; else p_cEdgeListFlags[xIndexE3]++;
+        if (p_ObjEdges[xIndexE1].a2_xIndex[0] != xIndexA)
+            p_cEdgeListFlags[xIndexE1]--;
+        else
+            p_cEdgeListFlags[xIndexE1]++;
+        if (p_ObjEdges[xIndexE2].a2_xIndex[0] != xIndexB)
+            p_cEdgeListFlags[xIndexE2]--;
+        else
+            p_cEdgeListFlags[xIndexE2]++;
+        if (p_ObjEdges[xIndexE3].a2_xIndex[0] != xIndexC)
+            p_cEdgeListFlags[xIndexE3]--;
+        else
+            p_cEdgeListFlags[xIndexE3]++;
 
     lNextFace:
         p_stPointIndex += 3;
@@ -1560,7 +1577,8 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
             }
 
             {
-                float* pDst = (float*)a4_stVecTable; float* pLow = Local_GLI_gs_stShadowLightDirectionObjMulLow;
+                float* pDst = (float*)a4_stVecTable;
+                float* pLow = Local_GLI_gs_stShadowLightDirectionObjMulLow;
                 asm
                 {
                     .set noreorder
@@ -1576,7 +1594,8 @@ void GLI_vDrawDynamicShadowElem_OnlyLonelyEdges(GEO_tdstElementIndexedTriangles_
             }
 
             {
-            float* pE = a4_stVecTable[1]; float* pCone = Local_GLI_g_EndOfCone;
+            float* pE = a4_stVecTable[1];
+            float* pCone = Local_GLI_g_EndOfCone;
             pPointB = &a4_stVecTable[0];
 
             asm

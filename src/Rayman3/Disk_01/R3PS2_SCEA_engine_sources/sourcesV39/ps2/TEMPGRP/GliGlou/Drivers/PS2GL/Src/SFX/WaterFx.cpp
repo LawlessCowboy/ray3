@@ -1113,10 +1113,14 @@ void JR_GetABCForInterpolation(float* p1, float* p2, float* p3, float* pInterpol
    mul.s operand order and colour load order. */
 inline unsigned int JR_ulInterpColor(unsigned int* pC1, unsigned int* pC2, unsigned int* pC3, float* pABC)
 {
-    return (((unsigned int)((float)((*pC1 & 0xFF000000) >> 24) * pABC[0] + (float)((*pC2 & 0xFF000000) >> 24) * pABC[1] + (float)((*pC3 & 0xFF000000) >> 24) * pABC[2]) & 0xFF) << 24)
-         | (((unsigned int)((float)((*pC1 & 0x00FF0000) >> 16) * pABC[0] + (float)((*pC2 & 0x00FF0000) >> 16) * pABC[1] + (float)((*pC3 & 0x00FF0000) >> 16) * pABC[2]) & 0xFF) << 16)
-         | (((unsigned int)((float)((*pC1 & 0x0000FF00) >> 8) * pABC[0] + (float)((*pC2 & 0x0000FF00) >> 8) * pABC[1] + (float)((*pC3 & 0x0000FF00) >> 8) * pABC[2]) & 0xFF) << 8)
-         | (((unsigned int)((float)((*pC1 & 0x000000FF) >> 0) * pABC[0] + (float)((*pC2 & 0x000000FF) >> 0) * pABC[1] + (float)((*pC3 & 0x000000FF) >> 0) * pABC[2]) & 0xFF) << 0);
+    return (((unsigned int)((float)((*pC1 & 0xFF000000) >> 24) * pABC[0] + (float)((*pC2 & 0xFF000000) >> 24) * pABC[1]
+        + (float)((*pC3 & 0xFF000000) >> 24) * pABC[2]) & 0xFF) << 24)
+         | (((unsigned int)((float)((*pC1 & 0x00FF0000) >> 16) * pABC[0] + (float)((*pC2 & 0x00FF0000) >> 16) * pABC[1]
+             + (float)((*pC3 & 0x00FF0000) >> 16) * pABC[2]) & 0xFF) << 16)
+         | (((unsigned int)((float)((*pC1 & 0x0000FF00) >> 8) * pABC[0] + (float)((*pC2 & 0x0000FF00) >> 8) * pABC[1]
+             + (float)((*pC3 & 0x0000FF00) >> 8) * pABC[2]) & 0xFF) << 8)
+         | (((unsigned int)((float)((*pC1 & 0x000000FF) >> 0) * pABC[0] + (float)((*pC2 & 0x000000FF) >> 0) * pABC[1]
+             + (float)((*pC3 & 0x000000FF) >> 0) * pABC[2]) & 0xFF) << 0);
 }
 
 inline float JR_xSub(float a, float b)
@@ -1156,7 +1160,8 @@ unsigned int GetInterpolatedColor(float* Pos, float (*pVOrg)[4], unsigned int* p
     {
         if (pVOrg[i][3] == 1.0f)
         {
-            B = i - 1; C = i - 2;
+            B = i - 1;
+            C = i - 2;
             fX1 = pVOrg[B][0] - pVOrg[i][0];
             fY1 = pVOrg[B][1] - pVOrg[i][1];
             xB = pVOrg[B][0];
@@ -1175,8 +1180,11 @@ unsigned int GetInterpolatedColor(float* Pos, float (*pVOrg)[4], unsigned int* p
             Normal2Z = fX1 * fY3 - fY1 * fX3;
             if ((NormalZ > 0.0f && Normal2Z >= 0.0f) || (NormalZ < 0.0f && Normal2Z <= 0.0f))
             {
-                fX3 = JR_xSub(Pos[0], xB); fY3 = JR_xSub(Pos[1], yB);
-                fX1 = xB - px; fY1 = yB - py; Normal2Z = fX1 * fY2 - fY1 * fX2;
+                fX3 = JR_xSub(Pos[0], xB);
+                fY3 = JR_xSub(Pos[1], yB);
+                fX1 = xB - px;
+                fY1 = yB - py;
+                Normal2Z = fX1 * fY2 - fY1 * fX2;
                 if ((NormalZ > 0.0f && Normal2Z >= 0.0f) || (NormalZ < 0.0f && Normal2Z <= 0.0f))
                 {
                     Normal2Z = (xC - px) * (yA - yC) - (yC - py) * (xA - xC);
@@ -1416,7 +1424,8 @@ void C_WaterFx::Perturb(float* WorldPosition, float Strength)
 
 void C_WaterFx::SetPosition(float* WorldPositionInWater, float* NewRelativePosition)
 {
-    if (WorldPositionInWater[0] < m_OrgMaxPos[0] && WorldPositionInWater[0] > m_OrgMinPos[0] && WorldPositionInWater[1] < m_OrgMaxPos[1] && WorldPositionInWater[1] > m_OrgMinPos[1])
+    if (WorldPositionInWater[0] < m_OrgMaxPos[0] && WorldPositionInWater[0] > m_OrgMinPos[0]
+        && WorldPositionInWater[1] < m_OrgMaxPos[1] && WorldPositionInWater[1] > m_OrgMinPos[1])
     {
         m_MinPos[0] = m_OrgMinPos[0] + NewRelativePosition[0];
         m_MinPos[1] = m_OrgMinPos[1] + NewRelativePosition[1];
@@ -1732,7 +1741,14 @@ void C_WaterFx::DisplayInSDL(void)
     unsigned int hRef;
 
     GLI_vInitGLProjectionMatrix();
-    MTH3D_M_vSetVectorElements(&m_Position.stCol_0, 1.0f, 0.0f, 0.0f); m_Position.stCol_0.xW = 0.0f; MTH3D_M_vSetVectorElements(&m_Position.stCol_1, 0.0f, 1.0f, 0.0f); m_Position.stCol_1.xW = 0.0f; MTH3D_M_vSetVectorElements(&m_Position.stCol_2, 0.0f, 0.0f, 1.0f); m_Position.stCol_2.xW = 0.0f; MTH3D_M_vNullVector(&m_Position.stCol_3); m_Position.stCol_3.xW = 1.0f;
+    MTH3D_M_vSetVectorElements(&m_Position.stCol_0, 1.0f, 0.0f, 0.0f);
+    m_Position.stCol_0.xW = 0.0f;
+    MTH3D_M_vSetVectorElements(&m_Position.stCol_1, 0.0f, 1.0f, 0.0f);
+    m_Position.stCol_1.xW = 0.0f;
+    MTH3D_M_vSetVectorElements(&m_Position.stCol_2, 0.0f, 0.0f, 1.0f);
+    m_Position.stCol_2.xW = 0.0f;
+    MTH3D_M_vNullVector(&m_Position.stCol_3);
+    m_Position.stCol_3.xW = 1.0f;
     m_Position.stCol_3.xZ = 0.001f;
     PS2glMatrixMode(0x1700);
     PS2glLoadMatrixf(&m_Position.stCol_0.xX);
@@ -1757,13 +1773,23 @@ void C_WaterFx::DisplayInSDL(void)
     }
 
     PS2glHint(0xf10, 0x341);
-    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200) { *(int*)g_PS2glContext.pnColorMatMasks |= 0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0x341;
+    if ((g_PS2glContext.uiDmaOmitDataBits & 0x600) != 0x200)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks |= 0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0x341;
     PS2glTexCoordPointer(m_NbVertices, 0x1406, -2, (void*)m_pT);
     impPS2glColorPointer(m_NbVertices, 0x1406, -2, (void*)m_pC);
     PS2glVertexPointer(m_NbVertices, 0x1406, -2, m_pV);
     PS2glDrawArrays(5, 0, m_NbVertices);
     PS2glHint(0xf10, 0);
-    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0;
 }
 
 void WaterFx_vProcessAndDisplay(int bTransparent)
@@ -1897,13 +1923,26 @@ void AE_Filter_BrightNess_n_Contrast(float* AE_Bright_Cont)
     unsigned int i;
     float Colors[3];
 
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     GLI_vSetFIXFullScreenOrthoProjection();
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits &= ~0x80; g_gsContext.PRMODE.FGE = 0; g_gsContext.ModFlgs.PRMODE_Modified = 1; *(unsigned char*)g_PS2glContext.pbFogging = 0;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~0x2 : ~0x200;
+    g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x80;
+    g_gsContext.PRMODE.FGE = 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    *(unsigned char*)g_PS2glContext.pbFogging = 0;
     g_PS2glContext.nLightBits &= ~0x400;
-    g_PS2glContext.nEnableBits &= ~0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; g_gsContext.TEST_1.ZTST = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x800;
+    g_gsContext.TEST_1.ZTE = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_gsContext.TEST_1.ZTST = 1;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
     PS2glDepthMask(0);
 
     Alpha = (unsigned int)(128.0f * AE_Bright_Cont[3]);
@@ -1936,7 +1975,11 @@ void AE_Filter_BrightNess_n_Contrast(float* AE_Bright_Cont)
     for (i = 0; i < 3; i++)
     {
         ((float*)Colors)[i] = -AE_Bright_Cont[i];
-        if (((float*)Colors)[i] <= 0.0f) { ((float*)Colors)[i] = 0.0f; Found++; }
+        if (((float*)Colors)[i] <= 0.0f)
+        {
+            ((float*)Colors)[i] = 0.0f;
+            Found++;
+        }
         if (((float*)Colors)[i] > 1.0f) ((float*)Colors)[i] = 1.0f;
     }
     if (Found < 3)

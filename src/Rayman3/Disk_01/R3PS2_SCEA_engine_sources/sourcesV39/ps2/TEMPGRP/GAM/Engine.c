@@ -263,7 +263,8 @@ void fn_vChooseTheGoodInit(void)
         GLI_fn_vInitInstantFadeIn(4);
         break;
     default:
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 17, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 17, -1, 255, 255, NULL);
         break;
     }
 }
@@ -291,7 +292,8 @@ void fn_vChooseTheGoodDesInit(void)
         break;
 
     default:
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 18, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 18, -1, 255, 255, NULL);
         break;
     }
 }

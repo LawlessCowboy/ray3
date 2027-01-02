@@ -713,9 +713,13 @@ GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRa
     GEO_tdstColor_ stColor;
 
     GEO_vCreateGeometricObject(&p_stSphere, 2, 1);
-    stCenter.xX = xS; stCenter.xY = yS; stCenter.xZ = zS;
+    stCenter.xX = xS;
+    stCenter.xY = yS;
+    stCenter.xZ = zS;
     GEO_vSetPointOfObject(p_stSphere, &stCenter, 0);
-    stCenter.xX = xS - 0.1f; stCenter.xY = yS; stCenter.xZ = zS;
+    stCenter.xX = xS - 0.1f;
+    stCenter.xY = yS;
+    stCenter.xZ = zS;
     GEO_vSetPointOfObject(p_stSphere, &stCenter, 1);
     GEO_vCreateElementCones(p_stSphere, &hElement, 1);
     GEO_vSetPointsOfIndexedCone(p_stSphere, hElement, 0, 1, 0);
@@ -801,10 +805,12 @@ void fn_vLightAlloc(tdstEngineObject_* p_stObject)
 {
 
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (p_stObject->h_MSLight) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
     p_stObject->h_MSLight = fn_h_MSLightRealAlloc();
     fn_vMSLightInsertInSAI(p_stObject->h_MSLight);
@@ -813,10 +819,12 @@ void fn_vLightAlloc(tdstEngineObject_* p_stObject)
 void fn_vLightFree(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_MSLight) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
     fn_vMSLightRemoveFromSAI(p_stObject->h_MSLight);
@@ -835,10 +843,12 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
     MAT_tdstTransformation_ stMatrix2;
 
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_MSLight) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
     switch (eObjectInit)
     {
@@ -847,11 +857,13 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
         case OTI_WhenGameStart:
             if (3 != GLI_lGetLightType(p_stObject->h_MSLight->p_stLight))
             {
-                p_stObject->h_MSLight->p_stVisuLight = fn_pCreateSphere(p_stObject->h_MSLight->stOffsetVect.xX, p_stObject->h_MSLight->stOffsetVect.xY, fn_xMSLightGetOffsetZ(p_stObject->h_MSLight), 0.2f);
+                p_stObject->h_MSLight->p_stVisuLight = fn_pCreateSphere(p_stObject->h_MSLight->stOffsetVect.xX,
+                    p_stObject->h_MSLight->stOffsetVect.xY, fn_xMSLightGetOffsetZ(p_stObject->h_MSLight), 0.2f);
             }
             else
             {
-                p_stObject->h_MSLight->p_stVisuLight = fn_pCreateCone(p_stObject->h_MSLight->stOffsetVect.xX, p_stObject->h_MSLight->stOffsetVect.xY, fn_xMSLightGetOffsetZ(p_stObject->h_MSLight), 1.0f);
+                p_stObject->h_MSLight->p_stVisuLight = fn_pCreateCone(p_stObject->h_MSLight->stOffsetVect.xX,
+                    p_stObject->h_MSLight->stOffsetVect.xY, fn_xMSLightGetOffsetZ(p_stObject->h_MSLight), 1.0f);
             }
         case OTI_ReinitTheMap:
         case OTI_LoadSavedGame:
@@ -873,10 +885,12 @@ void fn_vLightInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit
 void fn_vLightDesinit(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_MSLight) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 }
 

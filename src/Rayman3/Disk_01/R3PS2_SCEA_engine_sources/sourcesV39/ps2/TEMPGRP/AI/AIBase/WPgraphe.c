@@ -198,7 +198,9 @@ void WPG_fn_vDestroy(WP_tdstGraph_* hGraph)
     if (fn_bScriptTransitionDeallocationCondition())
     {
         GAM_fn_vPushAllocMode(2);
-        for (hElement = hGraph->m_hListOfNode.hFirstElementDyn, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL; hElement; hElement = hNextElement, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL)
+        for (hElement = hGraph->m_hListOfNode.hFirstElementDyn,
+            hNextElement = hElement ? hElement->hNextBrotherDyn : NULL; hElement; hElement = hNextElement,
+            hNextElement = hElement ? hElement->hNextBrotherDyn : NULL)
         {
             LST2_M_DynamicIsolate(hElement);
             WPG_fn_vDestroyGraphNode(hElement);
@@ -572,9 +574,12 @@ WP_tdstGraph_* WPG_fn_lShortestPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSr
             d_iWayOfExplored[iNbElementInExplored] = d_iWayOfReached[iCurrentWayPointInReached];
             iNbElementInExplored++;
 
-            memmove(&d_iValuationOfReached[iCurrentWayPointInReached], &d_iValuationOfReached[iCurrentWayPointInReached] + 1, (iNbElementInReached - iCurrentWayPointInReached) * sizeof(int));
-            memmove(&d_iWayOfReached[iCurrentWayPointInReached], &d_iWayOfReached[iCurrentWayPointInReached] + 1, (iNbElementInReached - iCurrentWayPointInReached) * sizeof(int));
-            memmove(&d_hReached[iCurrentWayPointInReached], &d_hReached[iCurrentWayPointInReached] + 1, (iNbElementInReached - iCurrentWayPointInReached) * sizeof(WP_tdstGraphNode_*));
+            memmove(&d_iValuationOfReached[iCurrentWayPointInReached], &d_iValuationOfReached[iCurrentWayPointInReached] + 1,
+                (iNbElementInReached - iCurrentWayPointInReached) * sizeof(int));
+            memmove(&d_iWayOfReached[iCurrentWayPointInReached], &d_iWayOfReached[iCurrentWayPointInReached] + 1,
+                (iNbElementInReached - iCurrentWayPointInReached) * sizeof(int));
+            memmove(&d_hReached[iCurrentWayPointInReached], &d_hReached[iCurrentWayPointInReached] + 1,
+                (iNbElementInReached - iCurrentWayPointInReached) * sizeof(WP_tdstGraphNode_*));
             iNbElementInReached--;
 
             if (d_hExplored[iCurrentWayPointInExplored]->m_hWayPoint == hDstWayPoint)
@@ -582,7 +587,8 @@ WP_tdstGraph_* WPG_fn_lShortestPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSr
                 iDone = 1;
             }
 
-            for (hArc = d_hExplored[iCurrentWayPointInExplored]->m_hListOfArc->m_hArc.hFirstElementDyn, i = 0; hArc != NULL; hArc = hArc->hNextBrotherDyn, i++)
+            for (hArc = d_hExplored[iCurrentWayPointInExplored]->m_hListOfArc->m_hArc.hFirstElementDyn,
+                i = 0; hArc != NULL; hArc = hArc->hNextBrotherDyn, i++)
             {
                 hNeighbor = hArc->m_hNode;
                 if (hArc->m_ulCapability & ulCapability)
@@ -630,9 +636,12 @@ WP_tdstGraph_* WPG_fn_lShortestPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_* hSr
 
             while (iCurrentWayPointInExplored != 0)
             {
-                WPG_fn_lGetLinkCapabilities(hGraph, d_hExplored[d_iWayOfExplored[iCurrentWayPointInExplored]]->m_hWayPoint, d_hExplored[iCurrentWayPointInExplored]->m_hWayPoint, &ulCapability);
-                WPG_fn_lGetLinkWeight(hGraph, d_hExplored[d_iWayOfExplored[iCurrentWayPointInExplored]]->m_hWayPoint, d_hExplored[iCurrentWayPointInExplored]->m_hWayPoint, &lWeight);
-                WPG_fn_lAddArcToWayPoint(tdhShortestPath, d_hExplored[d_iWayOfExplored[iCurrentWayPointInExplored]]->m_hWayPoint, d_hExplored[iCurrentWayPointInExplored]->m_hWayPoint, lWeight, ulCapability);
+                WPG_fn_lGetLinkCapabilities(hGraph, d_hExplored[d_iWayOfExplored[iCurrentWayPointInExplored]]->m_hWayPoint,
+                    d_hExplored[iCurrentWayPointInExplored]->m_hWayPoint, &ulCapability);
+                WPG_fn_lGetLinkWeight(hGraph, d_hExplored[d_iWayOfExplored[iCurrentWayPointInExplored]]->m_hWayPoint,
+                    d_hExplored[iCurrentWayPointInExplored]->m_hWayPoint, &lWeight);
+                WPG_fn_lAddArcToWayPoint(tdhShortestPath, d_hExplored[d_iWayOfExplored[iCurrentWayPointInExplored]]->m_hWayPoint,
+                    d_hExplored[iCurrentWayPointInExplored]->m_hWayPoint, lWeight, ulCapability);
                 iCurrentWayPointInExplored = d_iWayOfExplored[iCurrentWayPointInExplored];
             }
         }
@@ -673,7 +682,8 @@ int WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(WP_tdstGraphNode_* _hStartingN
         }
     }
 
-    if ((WPG_fn_lGetNodeLinkCapabilities(_hStartingNode, _hEndingNode, &ulCapability) != -1) && (WPG_fn_lGetNodeLinkWeight(_hStartingNode, _hEndingNode, &lWeight) != -1))
+    if ((WPG_fn_lGetNodeLinkCapabilities(_hStartingNode, _hEndingNode, &ulCapability) != -1)
+        && (WPG_fn_lGetNodeLinkWeight(_hStartingNode, _hEndingNode, &lWeight) != -1))
     {
         lSizeOfResult = 1;
     }
@@ -692,7 +702,9 @@ int WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(WP_tdstGraphNode_* _hStartingN
                         {
                             ulCapability = hElement->m_ulCapability;
                             lWeight = hElement->m_lWeight;
-                            lSizeOfResultForNextNode = WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(_p_hListOfUsefulNodes[i], _hEndingNode, _p_hListOfUsefulNodes, _iNbOfElementInTheGraph, ap_hListOfTmpResultNodes, bIsRandom);
+                            lSizeOfResultForNextNode = WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(_p_hListOfUsefulNodes[i],
+                                _hEndingNode, _p_hListOfUsefulNodes, _iNbOfElementInTheGraph, ap_hListOfTmpResultNodes,
+                                bIsRandom);
                             if (lSizeOfResultForNextNode)
                             {
                                 if (bIsRandom)
@@ -753,7 +765,8 @@ WP_tdstGraph_* WPG_fn_hBuildOrderedPathFromAtoB(WP_tdstGraph_* _hGraph, WP_tdstG
 
     _hGraph = WPG_fn_hCreateGraph();
 
-    lSizeOfResult = WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(_hStartingNode, _hEndingNode, p_hListOfUsefulNodes, iNbElementInTheGraph, p_hListOfResultNodes, bIsRandom);
+    lSizeOfResult = WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(_hStartingNode, _hEndingNode, p_hListOfUsefulNodes,
+        iNbElementInTheGraph, p_hListOfResultNodes, bIsRandom);
 
     if (lSizeOfResult)
     {
@@ -764,13 +777,16 @@ WP_tdstGraph_* WPG_fn_hBuildOrderedPathFromAtoB(WP_tdstGraph_* _hGraph, WP_tdstG
             WPG_fn_lAddWayPoint(_hGraph, p_hListOfResultNodes[lIndex]->m_hWayPoint, p_hListOfResultNodes[lIndex]->m_lTypeOfWP);
             WPG_fn_lGetNodeLinkCapabilities(p_hListOfResultNodes[lIndex], p_hListOfResultNodes[lIndex - 1], &ulCapability);
             WPG_fn_lGetNodeLinkWeight(p_hListOfResultNodes[lIndex], p_hListOfResultNodes[lIndex - 1], &lWeight);
-            WPG_fn_lAddArcToWayPoint(_hGraph, p_hListOfResultNodes[lIndex]->m_hWayPoint, p_hListOfResultNodes[lIndex - 1]->m_hWayPoint, lWeight, ulCapability);
+            WPG_fn_lAddArcToWayPoint(_hGraph, p_hListOfResultNodes[lIndex]->m_hWayPoint,
+                p_hListOfResultNodes[lIndex - 1]->m_hWayPoint, lWeight, ulCapability);
         }
         /* Not original source, needs cleaning up: int-address form keeps the
          * retail's unfolded -4 base offset (see fn_p_stGetPersoInList). */
-        WPG_fn_lGetNodeLinkCapabilities(p_hListOfResultNodes[0], *(WP_tdstGraphNode_**)((int)p_hListOfResultNodes - 4 + (lOffset = lSizeOfResult * 4)), &ulCapability);
+        WPG_fn_lGetNodeLinkCapabilities(p_hListOfResultNodes[0],
+            *(WP_tdstGraphNode_**)((int)p_hListOfResultNodes - 4 + (lOffset = lSizeOfResult * 4)), &ulCapability);
         WPG_fn_lGetNodeLinkWeight(p_hListOfResultNodes[0], *(WP_tdstGraphNode_**)((int)p_hListOfResultNodes - 4 + lOffset), &lWeight);
-        WPG_fn_lAddArcToWayPoint(_hGraph, p_hListOfResultNodes[0]->m_hWayPoint, (*(WP_tdstGraphNode_**)((int)p_hListOfResultNodes - 4 + lOffset))->m_hWayPoint, lWeight, ulCapability);
+        WPG_fn_lAddArcToWayPoint(_hGraph, p_hListOfResultNodes[0]->m_hWayPoint,
+            (*(WP_tdstGraphNode_**)((int)p_hListOfResultNodes - 4 + lOffset))->m_hWayPoint, lWeight, ulCapability);
     }
 
     HMU_fn_vFree((void**)&p_hListOfUsefulNodes, 1);
@@ -832,7 +848,9 @@ WP_tdstGraph_* WPG_fn_lBuildOrderedPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_*
         iCurrentIndex = iStartingIndex + 1;
         while (iCurrentIndex != -1)
         {
-            for (iIndex = 0, hCurrentNode = hGraph->m_hListOfNode.hFirstElementDyn; iIndex < iCurrentIndex % iNbElementInTheGraph; iIndex++, hCurrentNode = hCurrentNode->hNextBrotherDyn) ;
+            for (iIndex = 0,
+                hCurrentNode = hGraph->m_hListOfNode.hFirstElementDyn; iIndex < iCurrentIndex % iNbElementInTheGraph; iIndex++,
+                hCurrentNode = hCurrentNode->hNextBrotherDyn) ;
             d_hListOfWPNode[(iCurrentIndex - iStartingIndex) % iNbElementInTheGraph] = hCurrentNode;
             if (++iCurrentIndex % iNbElementInTheGraph == iStartingIndex)
                 iCurrentIndex = -1;
@@ -852,7 +870,8 @@ WP_tdstGraph_* WPG_fn_lBuildOrderedPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_*
             {
                 if (i != iCurrentIndex)
                 {
-                    if ((WPG_fn_lGetNodeLinkCapabilities(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[i], &ulCapability) != -1) && (WPG_fn_lGetNodeLinkWeight(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[i], &lRealArcWeight) != -1))
+                    if ((WPG_fn_lGetNodeLinkCapabilities(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[i], &ulCapability) != -1)
+                        && (WPG_fn_lGetNodeLinkWeight(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[i], &lRealArcWeight) != -1))
                     {
                         lPonderationTmp = bIsRandom ? rand() % 0x7FFFFFFF : lRealArcWeight;
                         if (lPonderationTmp < lPonderationMin)
@@ -867,7 +886,8 @@ WP_tdstGraph_* WPG_fn_lBuildOrderedPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_*
             }
             if (bIsRandom)
             {
-                if ((WPG_fn_lGetNodeLinkCapabilities(d_hListOfWPNode[iCurrentIndex], hFirstNode, &ulCapability) != -1) && (WPG_fn_lGetNodeLinkWeight(d_hListOfWPNode[iCurrentIndex], hFirstNode, &lRealArcWeight) != -1))
+                if ((WPG_fn_lGetNodeLinkCapabilities(d_hListOfWPNode[iCurrentIndex], hFirstNode, &ulCapability) != -1)
+                    && (WPG_fn_lGetNodeLinkWeight(d_hListOfWPNode[iCurrentIndex], hFirstNode, &lRealArcWeight) != -1))
                 {
                     if (rand() % 0x7FFFFFFF < lPonderationMin)
                     {
@@ -889,7 +909,8 @@ WP_tdstGraph_* WPG_fn_lBuildOrderedPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_*
 
         d_hListOfDestCaps[0] = 0;
         d_hListOfDestWeight[0] = 0;
-        if ((WPG_fn_lGetNodeLinkCapabilities(d_hListOfWPNode[iCurrentIndex], hFirstNode, &ulCapability) != -1) && (WPG_fn_lGetNodeLinkWeight(d_hListOfWPNode[iCurrentIndex], hFirstNode, &lRealArcWeight) != -1))
+        if ((WPG_fn_lGetNodeLinkCapabilities(d_hListOfWPNode[iCurrentIndex], hFirstNode, &ulCapability) != -1)
+            && (WPG_fn_lGetNodeLinkWeight(d_hListOfWPNode[iCurrentIndex], hFirstNode, &lRealArcWeight) != -1))
         {
             d_hListOfDestCaps[0] = ulCapability;
             d_hListOfDestWeight[0] = lRealArcWeight;
@@ -910,10 +931,12 @@ WP_tdstGraph_* WPG_fn_lBuildOrderedPath(WP_tdstGraph_* hGraph, WP_tdstWayPoint_*
         while (iCount >= 0)
         {
             WPG_fn_lAddWayPoint(tdhNewPath, d_hListOfDestWP[iCount], d_hListOfTypeOfWP[iCount]);
-            WPG_fn_lAddArcToWayPoint(tdhNewPath, d_hListOfDestWP[iCount], d_hListOfDestWP[iCount + 1], d_hListOfDestWeight[iCount + 1], d_hListOfDestCaps[iCount + 1]);
+            WPG_fn_lAddArcToWayPoint(tdhNewPath, d_hListOfDestWP[iCount], d_hListOfDestWP[iCount + 1],
+                d_hListOfDestWeight[iCount + 1], d_hListOfDestCaps[iCount + 1]);
             iCount--;
         }
-        WPG_fn_lAddArcToWayPoint(tdhNewPath, d_hListOfWPNode[iCurrentIndex]->m_hWayPoint, d_hListOfDestWP[0], d_hListOfDestWeight[0], d_hListOfDestCaps[0]);
+        WPG_fn_lAddArcToWayPoint(tdhNewPath, d_hListOfWPNode[iCurrentIndex]->m_hWayPoint, d_hListOfDestWP[0],
+            d_hListOfDestWeight[0], d_hListOfDestCaps[0]);
     }
 
     HMU_fn_vFree((void**)&d_hListOfWPNode, 1);

@@ -151,10 +151,12 @@ inline void fn_vStdGameSaveValues(tdstStandardGame_* hStdGame)
 void fn_vStdGameAlloc(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (p_stObject->h_StandardGame) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 13, -1, 255, 255, NULL);
     }
 
     p_stObject->h_StandardGame = fn_h_StdGameRealAlloc();
@@ -177,10 +179,12 @@ inline void fn_vStdGameRemoveHitPointsFromSAI(tdstStandardGame_* hStdGame)
 void fn_vStdGameFree(tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_StandardGame) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
     fn_vStdGameRemoveMiscFlagsFromSAI(p_stObject->h_StandardGame);
@@ -233,10 +237,12 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
     MTH3D_tdstVector_ hPosition;
 
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_StandardGame) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
     p_stObject->h_StandardGame->ulLastTrame = 0;
@@ -271,7 +277,8 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
         break;
 
     case OTI_PlayerDead:
-        if (!fn_ucIsAnAlwaysModel(p_stObject) && (!M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1) || M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 2)))
+        if (!fn_ucIsAnAlwaysModel(p_stObject)
+            && (!M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 1) || M_bGetFlag(p_stObject->h_StandardGame->ucMiscFlags, 2)))
         {
             p_stObject->h_StandardGame->ucMiscFlags &= ~1;
             p_stObject->h_StandardGame->ucMiscFlags |= 2;
@@ -325,10 +332,12 @@ void fn_vStdGameInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIn
 void fn_vStdGameDesinit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (!p_stObject->h_StandardGame) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
     switch (eObjectInit)
@@ -409,9 +418,16 @@ float fn_xStandardGameGetCustomFloatSO(HIE_tdstSuperObject_* _hSO, long _lIndex)
     float xValue;
     if ((_lIndex < 2) && (_lIndex >= 0))
 
-    { p_stObject = _hSO->hLinkedObject.p_stCharacter; p_stStandardGame = p_stObject->h_StandardGame; p_xCustomFloat = &p_stStandardGame->a_xCustomFloats[_lIndex]; xValue = *p_xCustomFloat; }
+    {
+        p_stObject = _hSO->hLinkedObject.p_stCharacter;
+        p_stStandardGame = p_stObject->h_StandardGame;
+        p_xCustomFloat = &p_stStandardGame->a_xCustomFloats[_lIndex];
+        xValue = *p_xCustomFloat;
+    }
 
-    else xValue = 0.0f; return xValue;
+    else
+        xValue = 0.0f;
+    return xValue;
 }
 
 void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject_* _hSO, long _lIndex, float _xValue)
@@ -421,7 +437,9 @@ void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject_* _hSO, long _lIndex, 
     if ((_lIndex < 2) && (_lIndex >= 0))
     {
         float* p_xCustomFloat;
-        p_stStandardGame = _hSO->hLinkedObject.p_stCharacter->h_StandardGame; p_xCustomFloat = &p_stStandardGame->a_xCustomFloats[_lIndex]; *p_xCustomFloat = _xValue;
+        p_stStandardGame = _hSO->hLinkedObject.p_stCharacter->h_StandardGame;
+        p_xCustomFloat = &p_stStandardGame->a_xCustomFloats[_lIndex];
+        *p_xCustomFloat = _xValue;
     }
 }
 
@@ -446,7 +464,9 @@ void fn_vStandardGameSetCustomLongSO(HIE_tdstSuperObject_* _hSO, long _lIndex, i
     if ((_lIndex < 2) && (_lIndex >= 0))
     {
         int* p_lCustomLong;
-        p_stStandardGame = _hSO->hLinkedObject.p_stCharacter->h_StandardGame; p_lCustomLong = &p_stStandardGame->a_lCustomLongs[_lIndex]; *p_lCustomLong = _lValue;
+        p_stStandardGame = _hSO->hLinkedObject.p_stCharacter->h_StandardGame;
+        p_lCustomLong = &p_stStandardGame->a_lCustomLongs[_lIndex];
+        *p_lCustomLong = _lValue;
     }
 }
 

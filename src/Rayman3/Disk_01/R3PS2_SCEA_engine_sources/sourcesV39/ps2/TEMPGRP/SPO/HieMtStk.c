@@ -97,7 +97,9 @@ void HIE_fn_vFastPS2PushMatrix(HIE_tdstSuperObject_* _hSprObj)
         MTH4D_tdstMatrix_* p_stSource;
         MTH4D_tdstMatrix_* p_stDestination;
 
-        p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stSource = &_hSprObj->hGlobalMatrix->stTransformMatrix; p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
+        p_stMatrix = &PS2_MatStack[PS2_MatStackIndex];
+        p_stSource = &_hSprObj->hGlobalMatrix->stTransformMatrix;
+        p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
         asm {
             lqc2 vf1, 0x0(p_stSource)
             lqc2 vf2, 0x10(p_stSource)
@@ -108,7 +110,8 @@ void HIE_fn_vFastPS2PushMatrix(HIE_tdstSuperObject_* _hSprObj)
             sqc2 vf3, 0x20(p_stDestination)
             sqc2 vf4, 0x30(p_stDestination)
         }
-        HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = p_stMatrix;
+        HIE_g_hCurrentMatrix = (int)p_stMatrix;
+        g_p_stCurrentMatrix = p_stMatrix;
         _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;
         PS2_MatStackIndex++;
     }
@@ -116,13 +119,20 @@ void HIE_fn_vFastPS2PushMatrix(HIE_tdstSuperObject_* _hSprObj)
     {
         unsigned char bCopyMatrix;
 
-        bCopyMatrix = (_hSprObj->lLastComputeFrame == HIE_gs_lCurrentFrame); if (!bCopyMatrix) { bCopyMatrix = (_hSprObj->lLastComputeFrame == -1); } if (bCopyMatrix != 0)
+        bCopyMatrix = (_hSprObj->lLastComputeFrame == HIE_gs_lCurrentFrame);
+        if (!bCopyMatrix)
+        {
+            bCopyMatrix = (_hSprObj->lLastComputeFrame == -1);
+        }
+        if (bCopyMatrix != 0)
         {
             MAT_tdstTransformation_* p_stMatrix;
             MTH4D_tdstMatrix_* p_stSource;
             MTH4D_tdstMatrix_* p_stDestination;
 
-            p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stSource = &_hSprObj->hGlobalMatrix->stTransformMatrix; p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
+            p_stMatrix = &PS2_MatStack[PS2_MatStackIndex];
+            p_stSource = &_hSprObj->hGlobalMatrix->stTransformMatrix;
+            p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
             asm {
                 lqc2 vf1, 0x0(p_stSource)
                 lqc2 vf2, 0x10(p_stSource)
@@ -133,7 +143,8 @@ void HIE_fn_vFastPS2PushMatrix(HIE_tdstSuperObject_* _hSprObj)
                 sqc2 vf3, 0x20(p_stDestination)
                 sqc2 vf4, 0x30(p_stDestination)
             }
-            HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = p_stMatrix;
+            HIE_g_hCurrentMatrix = (int)p_stMatrix;
+            g_p_stCurrentMatrix = p_stMatrix;
             PS2_MatStackIndex++;
         }
         else
@@ -145,7 +156,12 @@ void HIE_fn_vFastPS2PushMatrix(HIE_tdstSuperObject_* _hSprObj)
             MTH4D_tdstMatrix_* p_stPreviousMatrix;
             MTH4D_tdstMatrix_* p_stLocalMatrix;
 
-            p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stPrevious = &PS2_MatStack[PS2_MatStackIndex - 1]; p_stGlobalMatrix = &_hSprObj->hGlobalMatrix->stTransformMatrix; p_stPreviousMatrix = &p_stPrevious->stTransformMatrix; p_stStackMatrix = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix; p_stLocalMatrix = &_hSprObj->hLocalMatrix->stTransformMatrix;
+            p_stMatrix = &PS2_MatStack[PS2_MatStackIndex];
+            p_stPrevious = &PS2_MatStack[PS2_MatStackIndex - 1];
+            p_stGlobalMatrix = &_hSprObj->hGlobalMatrix->stTransformMatrix;
+            p_stPreviousMatrix = &p_stPrevious->stTransformMatrix;
+            p_stStackMatrix = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
+            p_stLocalMatrix = &_hSprObj->hLocalMatrix->stTransformMatrix;
             asm {
                 lqc2 vf1, 0x0(p_stPreviousMatrix)
                 lqc2 vf2, 0x10(p_stPreviousMatrix)
@@ -182,7 +198,8 @@ void HIE_fn_vFastPS2PushMatrix(HIE_tdstSuperObject_* _hSprObj)
                 sqc2 vf11, 0x20(p_stStackMatrix)
                 sqc2 vf12, 0x30(p_stStackMatrix)
             }
-            HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = p_stMatrix;
+            HIE_g_hCurrentMatrix = (int)p_stMatrix;
+            g_p_stCurrentMatrix = p_stMatrix;
             PS2_MatStackIndex++;
             _hSprObj->hGlobalMatrix->eType = MAT_eTransform_Rotation;
             _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;

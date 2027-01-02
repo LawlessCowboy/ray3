@@ -76,7 +76,8 @@ void GLI_vGsStoreFrameBufferInto128x128x16__FPUssiis(unsigned short* _Destinatio
             G = p_ucPixel[1];
             R = p_ucPixel[0];
             p_ucPixel += 8;
-            _DestinationBuffer[iColumn + iOffset] = ((unsigned int)R >> 3) + ((((unsigned int)B >> 3) << 10) + 0x8000 + (((unsigned int)G >> 3) << 5));
+            _DestinationBuffer[iColumn + iOffset] = ((unsigned int)R >> 3)
+                + ((((unsigned int)B >> 3) << 10) + 0x8000 + (((unsigned int)G >> 3) << 5));
         }
     }
     free(p_ucLine);

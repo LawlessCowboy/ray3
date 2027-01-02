@@ -1124,8 +1124,12 @@ void GLI_vDisplayLifeBars(void)
     GLI_vSetFullScreenOrthoProjection();
     GLI_g_AnimatedTextureToUse = 0;
     GLI_DRV_SendMaterialToViewport(GLI_g_TheLifeBar.pMat);
-    g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits &= ~0x400;
+    g_gsContext.TEST_1.ATE = 0;
+    g_gsContext.ModFlgs.TEST_1_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glSetGsRegister(0x42, 0x44, 0);
 
     fTexToScreenX = 14.0f / (LB_MainPart[2] - LB_MainPart[0]);
@@ -1218,8 +1222,12 @@ void GLI_vDisplayLifeBars(void)
     fY4a = fYTop + fTexToScreenY * (LB_MainPart[1] - LB_CirclePos[1]);
     fY4b = fYTop + fTexToScreenY * (LB_MainPart[1] - LB_CirclePos[3]);
 
-    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200; g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nTextureEnableBits &= (g_PS2glContext.iCurTextureSet == 0) ? ~2 : ~0x200;
+    g_gsContext.PRMODE.TME = (g_PS2glContext.nTextureEnableBits & 0xF) ? 1 : 0;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glColorMask(0, 0, 0, 1);
     PS2glHint(0xF40, (unsigned int)myColorRange2);
     PS2glHint(0xF41, (unsigned int)myColorRange2);
@@ -1281,8 +1289,12 @@ void GLI_vDisplayLifeBars(void)
 
     PS2glEnd();
 
-    g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200; g_gsContext.PRMODE.TME = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
-    g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nTextureEnableBits |= (g_PS2glContext.iCurTextureSet == 0) ? 2 : 0x200;
+    g_gsContext.PRMODE.TME = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
+    g_PS2glContext.nEnableBits |= 0x100;
+    g_gsContext.PRMODE.ABE = 1;
+    g_gsContext.ModFlgs.PRMODE_Modified = 1;
     PS2glColorMask(1, 1, 1, 0);
     PS2glHint(0xF40, (unsigned int)myColorRange);
     PS2glHint(0xF41, (unsigned int)myColorRange);
@@ -1381,8 +1393,12 @@ void GLI_vDisplayBigBossLifeBars(void)
         GLI_vSetFullScreenOrthoProjection();
         GLI_g_AnimatedTextureToUse = 0;
         GLI_DRV_SendMaterialToViewport(GLI_g_TheLifeBar.pMat);
-        g_PS2glContext.nEnableBits &= ~0x400; g_gsContext.TEST_1.ATE = 0; g_gsContext.ModFlgs.TEST_1_Modified = 1;
-        g_PS2glContext.nEnableBits |= 0x100; g_gsContext.PRMODE.ABE = 1; g_gsContext.ModFlgs.PRMODE_Modified = 1;
+        g_PS2glContext.nEnableBits &= ~0x400;
+        g_gsContext.TEST_1.ATE = 0;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x100;
+        g_gsContext.PRMODE.ABE = 1;
+        g_gsContext.ModFlgs.PRMODE_Modified = 1;
         PS2glSetGsRegister(0x42, 0x44, 0);
 
         BBLB_MainSizeX = 20.0f * (LB_MainPart[2] - LB_MainPart[0]) / (LB_MainPart[1] - LB_MainPart[3]);
@@ -1490,7 +1506,8 @@ void GLI_vDisplayBigBossLifeBars(void)
             {
                 a_bLifeBar[0] = 1;
                 a_fLifeBar[0][0] = Life_fXCurrent;
-                a_fLifeBar[0][1] = BBLB_BarRight[2] - ((BBLB_BarRight[2] - BBLB_BarRight[0]) * (Life_fX4b - Life_fXCurrent)) / (Life_fX4b - Life_fX4a);
+                a_fLifeBar[0][1] = BBLB_BarRight[2]
+                    - ((BBLB_BarRight[2] - BBLB_BarRight[0]) * (Life_fX4b - Life_fXCurrent)) / (Life_fX4b - Life_fX4a);
             }
             if (Life_fXCurrent < Life_fX4a)
             {
@@ -1498,7 +1515,8 @@ void GLI_vDisplayBigBossLifeBars(void)
                 a_fLifeBar[0][0] = Life_fX4a;
                 a_fLifeBar[1][0] = Life_fXCurrent;
                 a_fLifeBar[0][1] = BBLB_BarRight[0];
-                a_fLifeBar[1][1] = BBLB_BarMiddle[2] - ((BBLB_BarMiddle[2] - BBLB_BarMiddle[0]) * (Life_fX4a - Life_fXCurrent)) / (Life_fX4a - Life_fX6a);
+                a_fLifeBar[1][1] = BBLB_BarMiddle[2]
+                    - ((BBLB_BarMiddle[2] - BBLB_BarMiddle[0]) * (Life_fX4a - Life_fXCurrent)) / (Life_fX4a - Life_fX6a);
             }
             if (Life_fXCurrent < Life_fX6a)
             {

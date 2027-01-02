@@ -1165,13 +1165,15 @@ void GAM_MultiVP_fn_vSetAspectRatio(unsigned char _ucRatio)
 {
     if (_ucRatio != g_stEngineStructure.ucMiniScreenRatioInMultiMode) {
         g_stEngineStructure.ucMiniScreenRatioInMultiMode = _ucRatio;
-        GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
+        GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode,
+            g_stEngineStructure.ucNumberOfColumnsInMultiMode);
     }
 }
 
 void GAM_MultiVP_fn_vInvertViewPorts(unsigned char _ucVPIndex1, unsigned char _ucVPIndex2)
 {
-    if ((_ucVPIndex1 >= g_stEngineStructure.ucNumberOfPlayersInMultiMode) || (_ucVPIndex2 >= g_stEngineStructure.ucNumberOfPlayersInMultiMode) || (_ucVPIndex1 == _ucVPIndex2))
+    if ((_ucVPIndex1 >= g_stEngineStructure.ucNumberOfPlayersInMultiMode)
+        || (_ucVPIndex2 >= g_stEngineStructure.ucNumberOfPlayersInMultiMode) || (_ucVPIndex1 == _ucVPIndex2))
 
         return;
 
@@ -1190,7 +1192,16 @@ void GAM_MultiVP_fn_vAutoAssociateMainPlayersForViewPorts(void)
     for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
     {
         if (hMCN == NULL) { break; }
-        hCharacter = MC_fn_hGetCharacterInMainCharacterNode(hMCN); if (uc_ViewPortIndex <= g_stEngineStructure.ucNumberOfPlayersInMultiMode) { hCamera = CAM_fn_hGetActiveCamera(uc_ViewPortIndex); if (hCamera) { CAM_fn_vCineInfoSetSuperObjectTargeted(hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent, hCharacter); } g_stEngineStructure.a_hSO_CurrentMainPlayers[uc_ViewPortIndex] = (int)hCharacter; }
+        hCharacter = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
+        if (uc_ViewPortIndex <= g_stEngineStructure.ucNumberOfPlayersInMultiMode)
+        {
+            hCamera = CAM_fn_hGetActiveCamera(uc_ViewPortIndex);
+            if (hCamera)
+            {
+                CAM_fn_vCineInfoSetSuperObjectTargeted(hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent, hCharacter);
+            }
+            g_stEngineStructure.a_hSO_CurrentMainPlayers[uc_ViewPortIndex] = (int)hCharacter;
+        }
         if (g_stEngineStructure.h_DbgCamCharacter == NULL)
         {
             hMCN = MC_fn_hGetNextMainCharNode(hMCN);
@@ -1205,7 +1216,10 @@ void GAM_MultiVP_fn_vInitMultiPlayerMode(void)
     HIE_tdstSuperObject_* hCharacter;
     HIE_tdstSuperObject_* hCamera;
 
-    g_stEngineStructure.a_hSO_CurrentMainPlayers[0] = 0; g_stEngineStructure.a_hSO_CurrentMainPlayers[1] = 0; g_stEngineStructure.a_hSO_CurrentMainPlayers[2] = 0; g_stEngineStructure.a_hSO_CurrentMainPlayers[3] = 0;
+    g_stEngineStructure.a_hSO_CurrentMainPlayers[0] = 0;
+    g_stEngineStructure.a_hSO_CurrentMainPlayers[1] = 0;
+    g_stEngineStructure.a_hSO_CurrentMainPlayers[2] = 0;
+    g_stEngineStructure.a_hSO_CurrentMainPlayers[3] = 0;
     if (g_stEngineStructure.h_DbgCamCharacter == NULL)
     {
         unsigned char ucNumberOfColumns = g_stEngineStructure.ucNumberOfColumnsInMultiMode;
@@ -1217,7 +1231,27 @@ void GAM_MultiVP_fn_vInitMultiPlayerMode(void)
         GAM_MultiVP_fn_vSetNumberOfPlayers(2, 1);
     }
     hMCN = MC_fn_hGetFirstMainCharNode();
-    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++) { if (hMCN == NULL) { break; } hCharacter = MC_fn_hGetCharacterInMainCharacterNode(hMCN); if (uc_ViewPortIndex <= g_stEngineStructure.ucNumberOfPlayersInMultiMode) { hCamera = CAM_fn_hGetActiveCamera(uc_ViewPortIndex); if (hCamera) { CAM_fn_vCineInfoSetSuperObjectTargeted(hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent, hCharacter); } g_stEngineStructure.a_hSO_CurrentMainPlayers[uc_ViewPortIndex] = (int)hCharacter; } if (g_stEngineStructure.h_DbgCamCharacter == NULL) { hMCN = MC_fn_hGetNextMainCharNode(hMCN); } }
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+    {
+        if (hMCN == NULL)
+        {
+            break;
+        }
+        hCharacter = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
+        if (uc_ViewPortIndex <= g_stEngineStructure.ucNumberOfPlayersInMultiMode)
+        {
+            hCamera = CAM_fn_hGetActiveCamera(uc_ViewPortIndex);
+            if (hCamera)
+            {
+                CAM_fn_vCineInfoSetSuperObjectTargeted(hCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent, hCharacter);
+            }
+            g_stEngineStructure.a_hSO_CurrentMainPlayers[uc_ViewPortIndex] = (int)hCharacter;
+        }
+        if (g_stEngineStructure.h_DbgCamCharacter == NULL)
+        {
+            hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+        }
+    }
 }
 
 void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns)
@@ -1338,7 +1372,13 @@ void GAM_fn_vCreateGameDeviceAndViewPorts(void)
 {
     unsigned char ucIndex;
 
-    for (ucIndex = 0; ucIndex < 4; ucIndex++) { g_stEngineStructure.a_p_stFixCamera[ucIndex] = 0; fn_vCreateViewPort(ucIndex); } g_stEngineStructure.a_p_stFixCamera[4] = 0; fn_vCreateViewPort(4);
+    for (ucIndex = 0; ucIndex < 4; ucIndex++)
+    {
+        g_stEngineStructure.a_p_stFixCamera[ucIndex] = 0;
+        fn_vCreateViewPort(ucIndex);
+    }
+    g_stEngineStructure.a_p_stFixCamera[4] = 0;
+    fn_vCreateViewPort(4);
 }
 
 void fn_vCreateViewPort(unsigned char _ucIndex)
@@ -1353,17 +1393,33 @@ void fn_vCreateViewPort(unsigned char _ucIndex)
     g_stEngineStructure.a_stFixViewportAttr[_ucIndex].dwClipRightInPerMille = 1000;
     g_stEngineStructure.a_stFixViewportAttr[_ucIndex].iOffsetPosX = 0;
     g_stEngineStructure.a_stFixViewportAttr[_ucIndex].iOffsetPosY = 0;
-    if (!GLD_bCreateViewport(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stFixViewportAttr[_ucIndex], &g_stEngineStructure.a_hGLDFixViewport[_ucIndex]))
-    { Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL); }
-    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixAttributes3D[_ucIndex]))
-    { Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL); }
-    GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
+    if (!GLD_bCreateViewport(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stFixViewportAttr[_ucIndex],
+        &g_stEngineStructure.a_hGLDFixViewport[_ucIndex]))
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL);
+    }
+    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex],
+        &g_stEngineStructure.a_stFixAttributes3D[_ucIndex]))
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL);
+    }
+    GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex],
+        &g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
     if (g_stEngineStructure.a_p_stFixCamera[_ucIndex] == 0)
     {
-        GLI_xCreateCamera(p_stCam, 0x67); g_stEngineStructure.a_p_stFixCamera[_ucIndex] = p_stCam[0]; GLI_xSetCameraAspectAndRatio(p_stCam[0], 1.5f, 0.75f); GLI_xSetCameraNearFar(p_stCam[0], 0.1f, 1000.0f); fn_vInitCameraMatrix(p_stCam[0]); *g_stEngineStructure.a_stFixViewportAttr[_ucIndex].p_vSpecificToXD = (int)p_stCam[0];
+        GLI_xCreateCamera(p_stCam, 0x67);
+        g_stEngineStructure.a_p_stFixCamera[_ucIndex] = p_stCam[0];
+        GLI_xSetCameraAspectAndRatio(p_stCam[0], 1.5f, 0.75f);
+        GLI_xSetCameraNearFar(p_stCam[0], 0.1f, 1000.0f);
+        fn_vInitCameraMatrix(p_stCam[0]);
+        *g_stEngineStructure.a_stFixViewportAttr[_ucIndex].p_vSpecificToXD = (int)p_stCam[0];
     }
-    GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
-    GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
+    GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex],
+        g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
+    GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex],
+        g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
     GLI_fn_vSetCameraMirrorMode(g_stEngineStructure.a_p_stFixCamera[_ucIndex], 0);
     fn_vCreateGameViewPort(_ucIndex);
 }
@@ -1378,13 +1434,22 @@ void fn_vCreateGameViewPort(unsigned char _ucIndex)
     g_stEngineStructure.a_stViewportAttr[_ucIndex].dwClipRightInPerMille = 1000;
     g_stEngineStructure.a_stViewportAttr[_ucIndex].iOffsetPosX = 0;
     g_stEngineStructure.a_stViewportAttr[_ucIndex].iOffsetPosY = 0;
-    if (!GLD_bCreateViewport(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stViewportAttr[_ucIndex], &g_stEngineStructure.a_hGLDViewport[_ucIndex], 100))
-    { Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL); }
+    if (!GLD_bCreateViewport(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stViewportAttr[_ucIndex],
+        &g_stEngineStructure.a_hGLDViewport[_ucIndex], 100))
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL);
+    }
     g_stEngineStructure.a_stGameAttributes3D[_ucIndex].p_stCam = 0;
     g_stEngineStructure.a_stGameAttributes3D[_ucIndex].xNear = 0;
-    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stGameAttributes3D[_ucIndex]))
-    { Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL); }
-    GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex],
+        &g_stEngineStructure.a_stGameAttributes3D[_ucIndex]))
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x28, -1, 255, 255, NULL);
+    }
+    GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex],
+        &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
 }
 
 void fn_vInitCameraMatrix(GLI_tdstCamera_* _p_tdstCamera)
@@ -1394,9 +1459,18 @@ void fn_vInitCameraMatrix(GLI_tdstCamera_* _p_tdstCamera)
     union { MTH3D_tdstVector_ v; int i[3]; } stTranslationVector;
 
     GLI_xGetCameraMatrix(_p_tdstCamera, &stCameraMatrix);
-    stTranslationVector.v.xZ = 5.0f; stTranslationVector.v.xX = 0.0f; stTranslationVector.v.xY = 0.0f;
+    stTranslationVector.v.xZ = 5.0f;
+    stTranslationVector.v.xX = 0.0f;
+    stTranslationVector.v.xY = 0.0f;
     MAT_fn_vSetIdentity(&stCameraMatrix);
-    if (stCameraMatrix.eType == MAT_eTransform_Identity) { stCameraMatrix.eType = MAT_eTransform_Translation; } ((int*)&stCameraMatrix.stTransformMatrix.stCol_3)[0] = stTranslationVector.i[0]; ((int*)&stCameraMatrix.stTransformMatrix.stCol_3)[1] = stTranslationVector.i[1]; ((int*)&stCameraMatrix.stTransformMatrix.stCol_3)[2] = stTranslationVector.i[2]; stCameraMatrix.stTransformMatrix.stCol_3.xW = 1.0f;
+    if (stCameraMatrix.eType == MAT_eTransform_Identity)
+    {
+        stCameraMatrix.eType = MAT_eTransform_Translation;
+    }
+    ((int*)&stCameraMatrix.stTransformMatrix.stCol_3)[0] = stTranslationVector.i[0];
+    ((int*)&stCameraMatrix.stTransformMatrix.stCol_3)[1] = stTranslationVector.i[1];
+    ((int*)&stCameraMatrix.stTransformMatrix.stCol_3)[2] = stTranslationVector.i[2];
+    stCameraMatrix.stTransformMatrix.stCol_3.xW = 1.0f;
     MAT_fn_vSetXRotation(&stCameraMatrix, 1.5707964f);
     MAT_fn_vSetIdentity(&stTransformMatrix);
     MAT_fn_vSetZRotation(&stTransformMatrix, 3.1415927f);
@@ -1418,7 +1492,9 @@ void fn_vReputGameViewportCamera(void)
 {
     unsigned char uc_ViewPortIndex;
 
-    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++) GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], g_stEngineStructure.a_p_stGameViewportCamera[uc_ViewPortIndex]);
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+        GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex],
+            g_stEngineStructure.a_p_stGameViewportCamera[uc_ViewPortIndex]);
 }
 
 void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, unsigned int _ulWhat, unsigned int _ulWidth, unsigned int _ulHeight, unsigned int _ulClipTop, unsigned int _ulClipLeft, unsigned int _ulClipBottom, unsigned int _ulClipRight, int _iPosX, int _iPosY)
@@ -1509,7 +1585,19 @@ void GAM_fn_vActualizeAllGameViewportSize(void)
     unsigned char uc_ViewPortIndex;
     GLI_tdstCamera_* p_stCam;
 
-    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++) { GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], &p_stCam); if (p_stCam) { GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], p_stCam); } GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[uc_ViewPortIndex], &p_stCam); if (p_stCam) { GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[uc_ViewPortIndex], p_stCam); } }
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+    {
+        GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], &p_stCam);
+        if (p_stCam)
+        {
+            GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], p_stCam);
+        }
+        GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[uc_ViewPortIndex], &p_stCam);
+        if (p_stCam)
+        {
+            GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[uc_ViewPortIndex], p_stCam);
+        }
+    }
 }
 
 int fn_s32RetObjectCoordinateNull(void)

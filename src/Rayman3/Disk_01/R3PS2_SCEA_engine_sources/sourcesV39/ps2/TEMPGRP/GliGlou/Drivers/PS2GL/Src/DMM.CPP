@@ -1249,7 +1249,8 @@ void DMMBloc::add_FreeBloc(DMM_tdstFreeBloc_* pFreeBloc)
 
     {
         unsigned int HashTableIndex;
-        for (HashTableIndex = ((unsigned int)pFreeBloc - (unsigned int)m_pMemoryBloc) >> 10; m_pHashTable[HashTableIndex] == NULL || m_pHashTable[HashTableIndex] > pFreeBloc; HashTableIndex--);
+        for (HashTableIndex = ((unsigned int)pFreeBloc - (unsigned int)m_pMemoryBloc) >> 10; m_pHashTable[HashTableIndex] == NULL
+            || m_pHashTable[HashTableIndex] > pFreeBloc; HashTableIndex--);
         pBloc = m_pHashTable[HashTableIndex];
     }
     if (pBloc != NULL)
@@ -1409,7 +1410,11 @@ void DMMBloc::reduce(void* _pointer, unsigned int _size)
 
     AlignedNewSize = (_size + (m_BlocAlignment - 1)) & ~(m_BlocAlignment - 1);
     pAllocInfo = (DMM_tdstAllocInfo_*)((char*)_pointer - 16);
-    if ((unsigned int)pAllocInfo >= (unsigned int)m_pMemoryBloc && (unsigned int)pAllocInfo < (unsigned int)m_pMemoryBloc + m_MemoryBlocSize) nInRange = 1; else nInRange = 0; if (!nInRange || pAllocInfo->PADMarker1 != 0xBABEBABE || pAllocInfo->PADMarker2 != 0xBABEBABE)
+    if ((unsigned int)pAllocInfo >= (unsigned int)m_pMemoryBloc && (unsigned int)pAllocInfo < (unsigned int)m_pMemoryBloc + m_MemoryBlocSize)
+        nInRange = 1;
+    else
+        nInRange = 0;
+    if (!nInRange || pAllocInfo->PADMarker1 != 0xBABEBABE || pAllocInfo->PADMarker2 != 0xBABEBABE)
     {
         printf("********************* DMM : Invalid Bloc in reduce ****\n");
         return;
@@ -1421,8 +1426,11 @@ void DMMBloc::reduce(void* _pointer, unsigned int _size)
     if (NewFreeSize > 16)
     {
         pAllocInfo->AllocSize -= NewFreeSize;
-        pFreeBloc->PADMarker1 = 0xC0DEC0DE; pFreeBloc->BlocSize = NewFreeSize; pFreeBloc->pNext = NULL;
-        pFreeBloc->pPrevious = NULL; add_FreeBloc(pFreeBloc);
+        pFreeBloc->PADMarker1 = 0xC0DEC0DE;
+        pFreeBloc->BlocSize = NewFreeSize;
+        pFreeBloc->pNext = NULL;
+        pFreeBloc->pPrevious = NULL;
+        add_FreeBloc(pFreeBloc);
     }
     m_UsedMemory += pAllocInfo->AllocSize;
 }
@@ -1443,7 +1451,11 @@ void* DMMBloc::realloc_nofail(void* _pointer, unsigned int _size, unsigned int* 
     }
 
     pAllocInfo = (DMM_tdstAllocInfo_*)((char*)_pointer - 16);
-    if ((unsigned int)pAllocInfo >= (unsigned int)m_pMemoryBloc && (unsigned int)pAllocInfo < (unsigned int)m_pMemoryBloc + m_MemoryBlocSize) bInRange = 1; else bInRange = 0; if (!bInRange || pAllocInfo->PADMarker1 != 0xBABEBABE || pAllocInfo->PADMarker2 != 0xBABEBABE)
+    if ((unsigned int)pAllocInfo >= (unsigned int)m_pMemoryBloc && (unsigned int)pAllocInfo < (unsigned int)m_pMemoryBloc + m_MemoryBlocSize)
+        bInRange = 1;
+    else
+        bInRange = 0;
+    if (!bInRange || pAllocInfo->PADMarker1 != 0xBABEBABE || pAllocInfo->PADMarker2 != 0xBABEBABE)
     {
         *p_bCouldntDoIt = 1;
         return _pointer;
@@ -1498,7 +1510,25 @@ extern "C" void PS2GL_free(void* p)
     if (p == NULL) { return; }
     {
     DMMBloc* pBloc = PS2GL_pMemoryBloc; unsigned int uiBase = (unsigned int)pBloc->m_pMemoryBloc; DMM_tdstAllocInfo_* pInfo; DMM_tdstFreeBloc_* pOrgBloc; unsigned int uiAllocSize; int bInRange; int bInRange2; if (((unsigned int)p >= uiBase) && ((unsigned int)p < uiBase + pBloc->m_MemoryBlocSize)) bInRange = 1; else bInRange = 0; if (bInRange) { pInfo = (DMM_tdstAllocInfo_*)((char*)p - 16);
-        if (((unsigned int)pInfo >= uiBase) && ((unsigned int)pInfo < uiBase + pBloc->m_MemoryBlocSize)) bInRange2 = 1; else bInRange2 = 0; if (!(bInRange2 && (pInfo->PADMarker1 == 0xBABEBABE) && (pInfo->PADMarker2 == 0xBABEBABE))) { printf("********************* DMM : Invalid Bloc in free ****\n"); } else { pBloc->m_UsedMemory -= pInfo->AllocSize; uiAllocSize = pInfo->AllocSize; pOrgBloc = pInfo->OrgPointer; pOrgBloc->PADMarker1 = 0xC0DEC0DE; pOrgBloc->BlocSize = uiAllocSize; pOrgBloc->pNext = NULL; pOrgBloc->pPrevious = NULL; pBloc->add_FreeBloc(pOrgBloc); }
+        if (((unsigned int)pInfo >= uiBase) && ((unsigned int)pInfo < uiBase + pBloc->m_MemoryBlocSize))
+            bInRange2 = 1;
+        else
+            bInRange2 = 0;
+        if (!(bInRange2 && (pInfo->PADMarker1 == 0xBABEBABE) && (pInfo->PADMarker2 == 0xBABEBABE)))
+        {
+            printf("********************* DMM : Invalid Bloc in free ****\n");
+        }
+        else
+        {
+            pBloc->m_UsedMemory -= pInfo->AllocSize;
+            uiAllocSize = pInfo->AllocSize;
+            pOrgBloc = pInfo->OrgPointer;
+            pOrgBloc->PADMarker1 = 0xC0DEC0DE;
+            pOrgBloc->BlocSize = uiAllocSize;
+            pOrgBloc->pNext = NULL;
+            pOrgBloc->pPrevious = NULL;
+            pBloc->add_FreeBloc(pOrgBloc);
+        }
     }
     }
 }
@@ -1523,9 +1553,23 @@ extern "C" void CheckPS2GLMem(void)
 {
     static unsigned int PreviousOne = 0;
     unsigned int uiMaxMalloc;
-    { char* pCur = (char*)PS2GL_pMemoryBloc->m_pFreeBlocsChain; unsigned int uiAlign = PS2GL_pMemoryBloc->m_BlocAlignment; uiMaxMalloc = 0; while (pCur != NULL) { unsigned int uiSize = (unsigned int)(pCur + ((DMM_tdstFreeBloc_*)pCur)->BlocSize) - (((unsigned int)(pCur + 16) + (uiAlign - 1)) & ~(uiAlign - 1)); if (uiSize > uiMaxMalloc) uiMaxMalloc = uiSize; pCur = (char*)((DMM_tdstFreeBloc_*)pCur)->pNext; } }
+    {
+        char* pCur = (char*)PS2GL_pMemoryBloc->m_pFreeBlocsChain;
+        unsigned int uiAlign = PS2GL_pMemoryBloc->m_BlocAlignment;
+        uiMaxMalloc = 0;
+        while (pCur != NULL)
+        {
+            unsigned int uiSize = (unsigned int)(pCur + ((DMM_tdstFreeBloc_*)pCur)->BlocSize)
+                - (((unsigned int)(pCur + 16) + (uiAlign - 1)) & ~(uiAlign - 1));
+            if (uiSize > uiMaxMalloc)
+                uiMaxMalloc = uiSize;
+            pCur = (char*)((DMM_tdstFreeBloc_*)pCur)->pNext;
+        }
+    }
     PreviousOne = PS2GL_pMemoryBloc->m_UsedMemory;
-    printf("m_UsedMemory = %d,%03d,%03d bytes, MaxMalloc=%d\n", PS2GL_pMemoryBloc->m_UsedMemory / (1024 * 1024), (PS2GL_pMemoryBloc->m_UsedMemory - (PS2GL_pMemoryBloc->m_UsedMemory / (1024 * 1024)) * (1024 * 1024)) / 1024, PS2GL_pMemoryBloc->m_UsedMemory - (PS2GL_pMemoryBloc->m_UsedMemory / 1024) * 1024, uiMaxMalloc);
+    printf("m_UsedMemory = %d,%03d,%03d bytes, MaxMalloc=%d\n", PS2GL_pMemoryBloc->m_UsedMemory / (1024 * 1024),
+        (PS2GL_pMemoryBloc->m_UsedMemory - (PS2GL_pMemoryBloc->m_UsedMemory / (1024 * 1024)) * (1024 * 1024)) / 1024,
+        PS2GL_pMemoryBloc->m_UsedMemory - (PS2GL_pMemoryBloc->m_UsedMemory / 1024) * 1024, uiMaxMalloc);
 }
 
 void SetAllocMode(int mode)
@@ -1549,7 +1593,8 @@ void J_New_GetParticleSpriteFromInterpolatedPoints(float (*pParticles)[4], J_New
 
     vA[1] = (V - p1->UVs[1]) / (p2->UVs[1] - p1->UVs[1]);
     U = p1->UVs[0];
-    index = (int)(1024.0f * (U * 1.5564321f + V * 3.4659879f));    vA[0] = 1.0f - vA[1];
+    index = (int)(1024.0f * (U * 1.5564321f + V * 3.4659879f));
+    vA[0] = 1.0f - vA[1];
 
     pNoise = J_New_g_pNoiseTable + (((index & 0x7FF) + 3) & ~3u);
     pCol1 = &p1->Color[0];

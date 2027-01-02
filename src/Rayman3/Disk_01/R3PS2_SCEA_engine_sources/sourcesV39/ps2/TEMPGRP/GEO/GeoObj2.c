@@ -121,9 +121,12 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stETIT->xNbFaces; xIndexInElement++) {
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[0]]);
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[1]]);
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[2]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[0]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[1]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[2]]);
                 }
                 break;
                     case 2:
@@ -134,9 +137,12 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEFMD->xNbFaces; xIndexInElement++) {
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[xIndexInElement].stFaceTripled.a3_xIndex[0]]);
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[xIndexInElement].stFaceTripled.a3_xIndex[1]]);
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[xIndexInElement].stFaceTripled.a3_xIndex[2]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[xIndexInElement].stFaceTripled.a3_xIndex[0]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[xIndexInElement].stFaceTripled.a3_xIndex[1]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[xIndexInElement].stFaceTripled.a3_xIndex[2]]);
                 }
                 break;
                     case 3:
@@ -147,7 +153,8 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stESt->xNbSprites; xIndexInElement++) {
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[xIndexInElement].xCenterPoint]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[xIndexInElement].xCenterPoint]);
                 }
                 break;
                     case 5:
@@ -158,7 +165,8 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEIP->xNbPoints; xIndexInElement++) {
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[((short*)p_stEIP->d_xListOfPointIndex)[xIndexInElement]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[((short*)p_stEIP->d_xListOfPointIndex)[xIndexInElement]]);
                 }
                 break;
                     case 6:
@@ -169,8 +177,10 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEL->xNbLines; xIndexInElement++) {
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[xIndexInElement].a2_xIndex[0]]);
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[xIndexInElement].a2_xIndex[1]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[xIndexInElement].a2_xIndex[0]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[xIndexInElement].a2_xIndex[1]]);
                 }
                 break;
                     case 7:
@@ -181,7 +191,8 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stES->xNbSpheres; xIndexInElement++) {
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[xIndexInElement].xCenterPoint]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[xIndexInElement].xCenterPoint]);
                 }
                 break;
                     case 8:
@@ -192,8 +203,10 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEAB->xNbAlignedBoxes; xIndexInElement++) {
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMinPoint]);
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMaxPoint]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMinPoint]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMaxPoint]);
                 }
                 break;
                     case 9:
@@ -204,8 +217,10 @@ void GEO_vComputeObjectParallelBox(GEO_tdstGeometricObject_* hObject, short xPar
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEC->xNbCones; xIndexInElement++) {
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEC->d_stListOfCones[xIndexInElement].xTopPoint]);
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEC->d_stListOfCones[xIndexInElement].xBasePoint]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEC->d_stListOfCones[xIndexInElement].xTopPoint]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint,
+                        &hObject->d_stListOfPoints[p_stEC->d_stListOfCones[xIndexInElement].xBasePoint]);
                 }
                 break;
             }
@@ -309,15 +324,21 @@ void GEO_xComputeObjectNormals(GEO_tdstGeometricObject_* p_stObj)
             p_stITLast = p_stITStart + p_stLocalElement->xNbFaces;
             for (xTriangleIndex = 0; p_stITStart < p_stITLast; p_stITStart++, xTriangleIndex++)
             {
-                GEO_xComputeNormalWeightedBySurf(&stNormalResult, p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[0], p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[1], p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[2]);
+                GEO_xComputeNormalWeightedBySurf(&stNormalResult, p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[0],
+                    p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[1],
+                    p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[2]);
                 p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex] = stNormalResult;
 
                 if (!MTH3D_M_bIsNullVector(&stNormalResult))
                 {
-                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0], p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0], &stNormalResult);
-                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1], p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1], &stNormalResult);
-                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2], p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2], &stNormalResult);
-                    MTH3D_M_vNormalizeVector(&p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex], &p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex]);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0],
+                        p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1],
+                        p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2],
+                        p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2], &stNormalResult);
+                    MTH3D_M_vNormalizeVector(&p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex],
+                        &p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex]);
                 }
             }
         }
@@ -329,15 +350,22 @@ void GEO_xComputeObjectNormals(GEO_tdstGeometricObject_* p_stObj)
             p_stITLastFMD = p_stITStartFMD + p_stLocalElementFMD->xNbFaces;
             for (xTriangleIndex = 0; p_stITStartFMD < p_stITLastFMD; p_stITStartFMD++, xTriangleIndex++)
             {
-                GEO_xComputeNormalWeightedBySurf(&stNormalResult, p_stObj->d_stListOfPoints + p_stITStartFMD->stFaceTripled.a3_xIndex[0], p_stObj->d_stListOfPoints + p_stITStartFMD->stFaceTripled.a3_xIndex[1], p_stObj->d_stListOfPoints + p_stITStartFMD->stFaceTripled.a3_xIndex[2]);
+                GEO_xComputeNormalWeightedBySurf(&stNormalResult,
+                    p_stObj->d_stListOfPoints + p_stITStartFMD->stFaceTripled.a3_xIndex[0],
+                    p_stObj->d_stListOfPoints + p_stITStartFMD->stFaceTripled.a3_xIndex[1],
+                    p_stObj->d_stListOfPoints + p_stITStartFMD->stFaceTripled.a3_xIndex[2]);
                 p_stLocalElementFMD->d_stListOfFacesNormals[xTriangleIndex] = stNormalResult;
 
                 if (!MTH3D_M_bIsNullVector(&stNormalResult))
                 {
-                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[0], p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[0], &stNormalResult);
-                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[1], p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[1], &stNormalResult);
-                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[2], p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[2], &stNormalResult);
-                    MTH3D_M_vNormalizeVector(&p_stLocalElementFMD->d_stListOfFacesNormals[xTriangleIndex], &p_stLocalElementFMD->d_stListOfFacesNormals[xTriangleIndex]);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[0],
+                        p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[0], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[1],
+                        p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[1], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[2],
+                        p_stObj->d_stListOfPointsNormals + p_stITStartFMD->stFaceTripled.a3_xIndex[2], &stNormalResult);
+                    MTH3D_M_vNormalizeVector(&p_stLocalElementFMD->d_stListOfFacesNormals[xTriangleIndex],
+                        &p_stLocalElementFMD->d_stListOfFacesNormals[xTriangleIndex]);
                 }
             }
         }

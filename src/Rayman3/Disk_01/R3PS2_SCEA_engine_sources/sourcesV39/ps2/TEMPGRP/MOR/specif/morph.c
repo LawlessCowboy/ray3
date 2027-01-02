@@ -792,7 +792,8 @@ short MOR_fn_xStopMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xChanne
 
     mp = NULL;
     uwChannelNumber = (unsigned short)_xChannelIndex;
-    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, _xChannelIndex);
+    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+        _xChannelIndex);
     if (xMorphListIndex == -1 || !g_MorphTasksList[xMorphListIndex].bInUse)
         return -1;
 
@@ -814,7 +815,8 @@ short MOR_fn_xStopMorph(HIE_tdstSuperObject_* _hActorSuperObject, short _xChanne
 
     mp->bInUse = 0;
     fn_vPushAllocModeAccordingToObject(_hActorSuperObject);
-    fn_vRemoveChannelFromMorphList(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, uwChannelNumber);
+    fn_vRemoveChannelFromMorphList(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+        uwChannelNumber);
     GAM_fn_vPopAllocMode();
     return 0;
 }
@@ -843,13 +845,16 @@ short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIn
         {
             if (pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints != pEndPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints)
             {
-                printf("***** MORPHING IMPOSSIBLE : %d != %d *******\n", pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints, pEndPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints);
+                printf("***** MORPHING IMPOSSIBLE : %d != %d *******\n",
+                    pStartPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints,
+                    pEndPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject->xNbPoints);
                 return -1;
             }
         }
     }
 
-    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, uwChannelNumber = _xChannelIndex);
+    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+        uwChannelNumber = _xChannelIndex);
 
     if (xMorphListIndex == -1 || !g_MorphTasksList[xMorphListIndex].bInUse)
     {
@@ -960,7 +965,8 @@ short MOR_fn_xMorphing(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIn
     if (bNewMorph)
     {
         fn_vPushAllocModeAccordingToObject(_hActorSuperObject);
-        fn_vPutMorphElementInChannel(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, uwChannelNumber, xMorphListIndex);
+        fn_vPutMorphElementInChannel(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+            uwChannelNumber, xMorphListIndex);
         GAM_fn_vPopAllocMode();
     }
     return xMorphListIndex;
@@ -982,15 +988,18 @@ short MOR_fn_xMorphing2(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartI
     uwChannelNumber = (unsigned short)_xChannelIndex;
     bCreateObject = 0;
     pStartPhysicalObject = *(PO_tdstPhysicalObject_**)(void*)((char*)&((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[0].h_Target + _xStartIndexInObjectTable * sizeof(tdstObjectsTableElement_));
-    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, _xChannelIndex);
+    xMorphListIndex = fn_hMorphListIndex(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+        _xChannelIndex);
 
-    if (xMorphListIndex == -1 || !g_MorphTasksList[xMorphListIndex].bInUse || g_MorphTasksList[xMorphListIndex].pOriginalPhysicalObject != pStartPhysicalObject)
+    if (xMorphListIndex == -1 || !g_MorphTasksList[xMorphListIndex].bInUse
+        || g_MorphTasksList[xMorphListIndex].pOriginalPhysicalObject != pStartPhysicalObject)
     {
         xMorphListIndex = -1;
         bNewMorph = 1;
         for (j = 0; j < 50; j++)
         {
-            if (!g_MorphTasksList[j].bInUse && g_MorphTasksList[j].pOriginalPhysicalObject == pStartPhysicalObject && !g_MorphTasksList[j].ucbMarkedForTermination)
+            if (!g_MorphTasksList[j].bInUse && g_MorphTasksList[j].pOriginalPhysicalObject == pStartPhysicalObject
+                && !g_MorphTasksList[j].ucbMarkedForTermination)
             {
                 xMorphListIndex = j;
                 bCreateObject = 0;
@@ -1091,7 +1100,8 @@ short MOR_fn_xMorphing2(HIE_tdstSuperObject_* _hActorSuperObject, short _xStartI
     if (bNewMorph)
     {
         fn_vPushAllocModeAccordingToObject(_hActorSuperObject);
-        fn_vPutMorphElementInChannel(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, uwChannelNumber, xMorphListIndex);
+        fn_vPutMorphElementInChannel(((tdstEngineObject_*)_hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+            uwChannelNumber, xMorphListIndex);
         GAM_fn_vPopAllocMode();
     }
     return xMorphListIndex;
@@ -1139,7 +1149,8 @@ void MOR_fn_vMorphTo(MOR_stMorphStruct_* mp)
             for (i = 0; i < GLI_lGetVisualSetNumbertOfLOD(phy1->_hVisualSet); i++)
             {
                 geo3 = hMorphedPO->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject;
-                memcpy(geo3->d_stListOfPoints, phy1->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject->d_stListOfPoints, geo3->xNbPoints * 3 * sizeof(float));
+                memcpy(geo3->d_stListOfPoints, phy1->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject->d_stListOfPoints,
+                    geo3->xNbPoints * 3 * sizeof(float));
             }
             return;
         }
@@ -1163,9 +1174,15 @@ void MOR_fn_vMorphTo(MOR_stMorphStruct_* mp)
             {
                 MTH3D_tdstVector_ stTmp;
 
-                stTmp.xX = geo2->xBoudingSphereCenter.xX - geo1->xBoudingSphereCenter.xX; stTmp.xY = geo2->xBoudingSphereCenter.xY - geo1->xBoudingSphereCenter.xY; stTmp.xZ = geo2->xBoudingSphereCenter.xZ - geo1->xBoudingSphereCenter.xZ;
-                stTmp.xX = xMorphRatio * stTmp.xX; stTmp.xY = xMorphRatio * stTmp.xY; stTmp.xZ = xMorphRatio * stTmp.xZ;
-                geo3->xBoudingSphereCenter.xX = geo3->xBoudingSphereCenter.xX + stTmp.xX; geo3->xBoudingSphereCenter.xY = geo3->xBoudingSphereCenter.xY + stTmp.xY; geo3->xBoudingSphereCenter.xZ = geo3->xBoudingSphereCenter.xZ + stTmp.xZ;
+                stTmp.xX = geo2->xBoudingSphereCenter.xX - geo1->xBoudingSphereCenter.xX;
+                stTmp.xY = geo2->xBoudingSphereCenter.xY - geo1->xBoudingSphereCenter.xY;
+                stTmp.xZ = geo2->xBoudingSphereCenter.xZ - geo1->xBoudingSphereCenter.xZ;
+                stTmp.xX = xMorphRatio * stTmp.xX;
+                stTmp.xY = xMorphRatio * stTmp.xY;
+                stTmp.xZ = xMorphRatio * stTmp.xZ;
+                geo3->xBoudingSphereCenter.xX = geo3->xBoudingSphereCenter.xX + stTmp.xX;
+                geo3->xBoudingSphereCenter.xY = geo3->xBoudingSphereCenter.xY + stTmp.xY;
+                geo3->xBoudingSphereCenter.xZ = geo3->xBoudingSphereCenter.xZ + stTmp.xZ;
             }
 
             NbVects = geo3->xNbPoints * 3;
@@ -1247,7 +1264,12 @@ void MOR_fn_vMorphTo2(MOR_stMorphStruct_* mp)
             xMorphRatio = mp->axCurrent[k];
             for (j = 0; j < param0->ulNbVectors; j++)
             {
-                geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xX = xMorphRatio * param0->d_stMorphVector[j].stDeformationVector.xX + geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xX; geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xY = xMorphRatio * param0->d_stMorphVector[j].stDeformationVector.xY + geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xY; geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xZ = xMorphRatio * param0->d_stMorphVector[j].stDeformationVector.xZ + geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xZ;
+                geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xX = xMorphRatio * param0->d_stMorphVector[j].stDeformationVector.xX
+                    + geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xX;
+                geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xY = xMorphRatio * param0->d_stMorphVector[j].stDeformationVector.xY
+                    + geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xY;
+                geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xZ = xMorphRatio * param0->d_stMorphVector[j].stDeformationVector.xZ
+                    + geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex].xZ;
             }
         }
     }
@@ -1284,7 +1306,8 @@ void GEO_fn_vMorphAddInMainLoop(void)
             if (MOR_fn_bIsMorphOver(mp, axRate))
             {
                 fn_vPushAllocModeAccordingToObject(mp->hActorSuperObject);
-                fn_vRemoveChannelFromMorphList(((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, mp->xChannelIndex);
+                fn_vRemoveChannelFromMorphList(((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+                    mp->xChannelIndex);
                 GAM_fn_vPopAllocMode();
                 MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
                 MOR_fn_vFreeMorphTask(mp);
@@ -1410,7 +1433,8 @@ void MOR_fn_vRemoveAllMorphedObjects(void)
             fn_vPushAllocModeAccordingToObject(mp->hActorSuperObject);
             if (((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_StandardGame != NULL)
             {
-                fn_vRemoveChannelFromMorphList(((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, mp->xChannelIndex);
+                fn_vRemoveChannelFromMorphList(((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+                    mp->xChannelIndex);
             }
             GAM_fn_vPopAllocMode();
             MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
@@ -1456,7 +1480,8 @@ void MOR_fn_vDoMorph(short _xIndex)
 void MOR_fn_vTerminateMorphsForThisFrame(void)
 { unsigned int i; int lOffset = 0; MOR_stMorphStruct_* mp;
     i = 0;
-    for (; i < 50; i++, lOffset += sizeof(MOR_stMorphStruct_)) { mp = (MOR_stMorphStruct_ *)((char *)g_MorphTasksList + lOffset); if (!mp->bInUse) { if (mp->ucbMarkedForTermination && mp->pMorphedPhysicalObject) {
+    for (; i < 50; i++, lOffset += sizeof(MOR_stMorphStruct_)) { mp = (MOR_stMorphStruct_ *)((char *)g_MorphTasksList + lOffset); if (!mp->bInUse) { if (mp->ucbMarkedForTermination
+        && mp->pMorphedPhysicalObject) {
 
         MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
         memset(mp, 0, sizeof(MOR_stMorphStruct_));
@@ -1479,9 +1504,11 @@ void MOR_fn_vRemoveMorph2(HIE_tdstSuperObject_* hSuperObject)
         if (mp->bInUse && mp->hActorSuperObject == hSuperObject && mp->ucMorphType == 5)
         {
             mp->bInUse = 0;
-            fn_vRemoveChannelFromMorphList(((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, mp->xChannelIndex);
+            fn_vRemoveChannelFromMorphList(((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList,
+                mp->xChannelIndex);
 
-            MOR_fn_bReplaceMorphedObjectInHierarchy(mp->hActorSuperObject, mp->pMorphedPhysicalObject, ((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[mp->xStartIndexInObjectTable].h_Target);
+            MOR_fn_bReplaceMorphedObjectInHierarchy(mp->hActorSuperObject, mp->pMorphedPhysicalObject,
+                ((tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[mp->xStartIndexInObjectTable].h_Target);
         }
     }
 }

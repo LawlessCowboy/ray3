@@ -42,7 +42,8 @@ char* DEMO_pcGetNextFlowSegment(void)
     case 1:
         u32CurrentOffset = DEMO_fn_u32GetCurrentEventOffset();
 
-        if ((u32CurrentOffset & 0x1FFFF) && (u32CurrentOffset & 0x1FFFF) && (0x20000 - (u32CurrentOffset & 0x1FFFF)) < 0x20000) u32CurrentOffset += 0x20000 - (u32CurrentOffset & 0x1FFFF);
+        if ((u32CurrentOffset & 0x1FFFF) && (u32CurrentOffset & 0x1FFFF) && (0x20000 - (u32CurrentOffset & 0x1FFFF)) < 0x20000)
+            u32CurrentOffset += 0x20000 - (u32CurrentOffset & 0x1FFFF);
 
         return DEMO_fn_pcGetAddressForEventOffset(u32CurrentOffset);
 
@@ -52,7 +53,8 @@ char* DEMO_pcGetNextFlowSegment(void)
         g_DEMO_u32StreamFileOffset += 0x20000;
         g_DEMO_u32ActiveBuffer ^= 1;
 
-        g_DEMO_u32StreamRequestHandle = fn_uiReadStream(g_DEMO_u32StreamFileHandle, g_DEMO_u32StreamFileOffset, g_DEMO_aEventBuffer[g_DEMO_u32ActiveBuffer ^ 1], 0x20000, 0x7F);
+        g_DEMO_u32StreamRequestHandle = fn_uiReadStream(g_DEMO_u32StreamFileHandle, g_DEMO_u32StreamFileOffset,
+            g_DEMO_aEventBuffer[g_DEMO_u32ActiveBuffer ^ 1], 0x20000, 0x7F);
 
         return g_DEMO_aEventBuffer[g_DEMO_u32ActiveBuffer];
 

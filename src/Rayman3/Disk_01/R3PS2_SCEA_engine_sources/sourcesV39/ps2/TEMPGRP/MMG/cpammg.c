@@ -177,7 +177,8 @@ void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModule
             *(p_uaPtr + 1) = (tdstFreeCell_)0;
 
             if (_ucMode & 2) {
-                for (p_uaPtr = ((tdstFreeCell_*)(p_cBegin)) + 2, _ulSize -= (ucAlignment << 1); _ulSize > 0; _ulSize = _ulSize - ucAlignment, p_uaPtr++) {
+                for (p_uaPtr = ((tdstFreeCell_*)(p_cBegin)) + 2,
+                    _ulSize -= (ucAlignment << 1); _ulSize > 0; _ulSize = _ulSize - ucAlignment, p_uaPtr++) {
                     *p_uaPtr = 0xAAAAAAAA;
                 }
             }
@@ -260,7 +261,8 @@ unsigned long long* fn_p_vDynAlloc(unsigned int ulSize)
 
 void* fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel)
 {
-    tdstBlockInfoPriv_* p_stMyBlockInfo = *((tdstBlockInfoPriv_**)&((tdstCurrentModeInfo_*)g_d_stCurrentModeInfo)->p_vTdstBlockInfoOrTdstDynInfo + ucChannel * 2);
+    tdstBlockInfoPriv_* p_stMyBlockInfo = *((tdstBlockInfoPriv_**)&((tdstCurrentModeInfo_*)g_d_stCurrentModeInfo)->p_vTdstBlockInfoOrTdstDynInfo
+        + ucChannel * 2);
 
     if (ulSize == 0) {
         return NULL;

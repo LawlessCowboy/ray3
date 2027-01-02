@@ -71,8 +71,17 @@ struct stree : streebase {
         iterator(const iterator& ro_It) : iterator_base(ro_It._Ptr) {}
         iterator(iterator& ro_It) { _Ptr = ro_It._Ptr; }
         V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
-        iterator& operator++(void) { _Inc(); return *this; }
-        iterator operator++(int) { const iterator oTmp(_Ptr); ++*this; return oTmp; }
+        iterator& operator++(void)
+        {
+            _Inc();
+            return *this;
+        }
+        iterator operator++(int)
+        {
+            const iterator oTmp(_Ptr);
+            ++*this;
+            return oTmp;
+        }
         bool operator!=(const iterator& ro_It) const { return !(_Ptr == ro_It._Ptr); }
         sTreeNode* _Mynode(void) const;
     };
@@ -216,7 +225,8 @@ void CSoundSemaphoreCont::mfn_vDelete(void)
     for (i = 0; (begin() != end()) && (i < 30000); )
     {
         delete ((_Tree::sTreeNode*)_Tr._GetHead()->m_poLeft)->m_oValue.second;
-        it = begin(); erase(it);
+        it = begin();
+        erase(it);
         i++;
     }
 }

@@ -384,7 +384,15 @@ short INOPS2_fn_wReadJoystick(stDevice* _p_stDev)
 
     memcpy(_p_stDev->m_p_stLastState, p_stState, sizeof(stJoystickState));
     wReturn = fn_wJoyGetJoystickState(wPort, p_stState, p_stCaps);
-    p_stState->m_uwDirections = 0; if (p_stState->m_a_fAxisValue[0] < -0.1f) p_stState->m_uwDirections |= 1; else if (p_stState->m_a_fAxisValue[0] > 0.1f) p_stState->m_uwDirections |= 2; if (p_stState->m_a_fAxisValue[1] > 0.1f) p_stState->m_uwDirections |= 8; else if (p_stState->m_a_fAxisValue[1] < -0.1f) p_stState->m_uwDirections |= 4;
+    p_stState->m_uwDirections = 0;
+    if (p_stState->m_a_fAxisValue[0] < -0.1f)
+        p_stState->m_uwDirections |= 1;
+    else if (p_stState->m_a_fAxisValue[0] > 0.1f)
+        p_stState->m_uwDirections |= 2;
+    if (p_stState->m_a_fAxisValue[1] > 0.1f)
+        p_stState->m_uwDirections |= 8;
+    else if (p_stState->m_a_fAxisValue[1] < -0.1f)
+        p_stState->m_uwDirections |= 4;
 
     return wReturn;
 }

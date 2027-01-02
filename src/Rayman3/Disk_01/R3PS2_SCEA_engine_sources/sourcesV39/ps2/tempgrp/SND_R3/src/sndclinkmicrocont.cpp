@@ -193,8 +193,17 @@ struct stree : streebase {
         iterator(sTreeNode* po_Node);
         iterator(const iterator& ro_It) : iterator_base(ro_It._Ptr) {}
         V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
-        iterator& operator++(void) { _Inc(); return *this; }
-        iterator operator++(int) { iterator oTmp = *this; ++*this; return oTmp; }
+        iterator& operator++(void)
+        {
+            _Inc();
+            return *this;
+        }
+        iterator operator++(int)
+        {
+            iterator oTmp = *this;
+            ++*this;
+            return oTmp;
+        }
         bool operator!=(const iterator& ro_It) const { return !(_Ptr == ro_It._Ptr); }
         sTreeNode* _Mynode(void) const;
     };

@@ -607,8 +607,11 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
-    ((unsigned int*)&Vtmp)[0] = ((unsigned int*)VectA)[0]; ((unsigned int*)&Vtmp)[1] = ((unsigned int*)VectA)[1]; ((unsigned int*)&Vtmp)[2] = ((unsigned int*)VectA)[2];
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
+    ((unsigned int*)&Vtmp)[0] = ((unsigned int*)VectA)[0];
+    ((unsigned int*)&Vtmp)[1] = ((unsigned int*)VectA)[1];
+    ((unsigned int*)&Vtmp)[2] = ((unsigned int*)VectA)[2];
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
         lqc2 vf2, 0x0(p_stMatrix)
@@ -623,22 +626,30 @@ inline void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
         nop
         sqc2 vf6, 0x0(p_stVtmp)
     }
-    ((unsigned int*)VectDest)[0] = ((unsigned int*)&Vtmp)[0]; ((unsigned int*)VectDest)[1] = ((unsigned int*)&Vtmp)[1]; ((unsigned int*)VectDest)[2] = ((unsigned int*)&Vtmp)[2];
+    ((unsigned int*)VectDest)[0] = ((unsigned int*)&Vtmp)[0];
+    ((unsigned int*)VectDest)[1] = ((unsigned int*)&Vtmp)[1];
+    ((unsigned int*)VectDest)[2] = ((unsigned int*)&Vtmp)[2];
 }
 
 inline void MTH3D_M_vSetVectorElements(MTH3D_tdstVector_* VectDest, float x, float y, float z)
 {
-    VectDest->xX = x; VectDest->xY = y; VectDest->xZ = z;
+    VectDest->xX = x;
+    VectDest->xY = y;
+    VectDest->xZ = z;
 }
 
 inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
-    VectDest->xX = VectA->xX - VectB->xX; VectDest->xY = VectA->xY - VectB->xY; VectDest->xZ = VectA->xZ - VectB->xZ;
+    VectDest->xX = VectA->xX - VectB->xX;
+    VectDest->xY = VectA->xY - VectB->xY;
+    VectDest->xZ = VectA->xZ - VectB->xZ;
 }
 
 inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
 {
-    ((int*)VectDest)[0] = ((int*)VectA)[0]; ((int*)VectDest)[1] = ((int*)VectA)[1]; ((int*)VectDest)[2] = ((int*)VectA)[2];
+    ((int*)VectDest)[0] = ((int*)VectA)[0];
+    ((int*)VectDest)[1] = ((int*)VectA)[1];
+    ((int*)VectDest)[2] = ((int*)VectA)[2];
 }
 
 inline MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(MAT_tdstTransformation_* hMatrix)
@@ -774,7 +785,8 @@ tdstNodeInterpret_* fn_p_stMiscUltraProcedure(HIE_tdstSuperObject_* p_SuperObjPe
 
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         p_stCharacter = hNewSuperObjPerso->hLinkedObject.p_stCharacter;
-        CS_fn_vSetCharacterPriority(p_stCharacter->h_CollSet, (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+        CS_fn_vSetCharacterPriority(p_stCharacter->h_CollSet,
+            (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
         return p_stTree;
     }
     case eProc_EraseLastGoThroughMaterial:
@@ -786,7 +798,8 @@ tdstNodeInterpret_* fn_p_stMiscUltraProcedure(HIE_tdstSuperObject_* p_SuperObjPe
 
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         p_stCharacter = hNewSuperObjPerso->hLinkedObject.p_stCharacter;
-        fn_v3dDataFactorFrameRate(p_stCharacter->h_3dData, (stParam.eType == E_vt_Float) ? (unsigned int)MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.ulValue);
+        fn_v3dDataFactorFrameRate(p_stCharacter->h_3dData,
+            (stParam.eType == E_vt_Float) ? (unsigned int)MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.ulValue);
         return p_stTree;
     }
     case eProc_SetGoThroughMechanicsHandling:
@@ -978,7 +991,8 @@ tdstNodeInterpret_* fn_p_stMiscProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, 
                             p_stDynamic = fn_p_stDynamGetDynamics(hDynam);
                             if (p_stDynamic)
                             {
-                                if ((unsigned char)(p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard && DNM_fn_eIdentityCardGetType((void*)p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) == 1))
+                                if ((unsigned char)(p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard
+                                    && DNM_fn_eIdentityCardGetType((void*)p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) == 1))
                                     MEC_fn_vFreePlatformLink(p_stDynamic, hChild);
                             }
                         }
@@ -992,7 +1006,8 @@ tdstNodeInterpret_* fn_p_stMiscProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, 
         return p_stTree;
 
     case eProc_SetMainActor:
-        MC_fn_vSetNewMainCharacter(MC_fn_hGetFirstMainCharNode(), fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame));
+        MC_fn_vSetNewMainCharacter(MC_fn_hGetFirstMainCharNode(),
+            fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame));
         return p_stTree;
 
     case eProc_ActivateObject:
@@ -1087,7 +1102,9 @@ tdstNodeInterpret_* fn_p_stDynamProcedure(HIE_tdstSuperObject_* p_SuperObjPerso,
                 for (ulIndex = 0; ulIndex < 8; ulIndex++)
                 {
                     hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = 0.03f;
-                    hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f; hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f; hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
+                    hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f;
+                    hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f;
+                    hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
                     MTH3D_M_vCopyVector(&hCineinfo->AveragePosition.a_CheckedPos[ulIndex], p_stPos);
                 }
             }
@@ -1349,7 +1366,9 @@ tdstNodeInterpret_* fn_p_stListProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, 
     case eProc_AddPersoInListAt:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
-        fn_vInsertPersoAtPositionInList(p_stList, fn_h_StandardGameGetSuperObject(stParam1.uDummy.uParam.p_stEngObjValue->h_StandardGame), stParam2.uDummy.uParam.ucValue);
+        fn_vInsertPersoAtPositionInList(p_stList,
+            fn_h_StandardGameGetSuperObject(stParam1.uDummy.uParam.p_stEngObjValue->h_StandardGame),
+            stParam2.uDummy.uParam.ucValue);
         return p_stTree;
 
     case eProc_DeletePersoAtInList:
@@ -1800,7 +1819,8 @@ tdstNodeInterpret_* fn_p_stPersoLightProcedure(HIE_tdstSuperObject_* p_SuperObjP
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         bOnOff = stParam.uDummy.uParam.lValue ? 1 : 0;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        fn_vMSLightSetGiroPhare(h_MSLight, bOnOff, (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
+        fn_vMSLightSetGiroPhare(h_MSLight, bOnOff,
+            (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
         return p_stTree;
 
     case eProc_SetPersoLightPulse:
@@ -1812,7 +1832,8 @@ tdstNodeInterpret_* fn_p_stPersoLightProcedure(HIE_tdstSuperObject_* p_SuperObjP
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xStep = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        fn_vMSLightSetPulse(h_MSLight, bOnOff, xStep, (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
+        fn_vMSLightSetPulse(h_MSLight, bOnOff, xStep,
+            (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
         return p_stTree;
     }
 
@@ -2144,7 +2165,8 @@ tdstNodeInterpret_* fn_p_stChangeActionProcedure(HIE_tdstSuperObject_* p_SuperOb
         bHandleSkippedEventsIfRelevant = stParam.uDummy.uParam.ucValue;
     }
 
-    if (PLA_fn_bSetNewState(hNewSuperObjPerso, h_WantedState, eProcedureId == eProc_ChangeActionForce, bHandleSkippedEventsIfRelevant, 0, ulNbFramesForMerging, xNLParameter, bProportional))
+    if (PLA_fn_bSetNewState(hNewSuperObjPerso, h_WantedState, eProcedureId == eProc_ChangeActionForce,
+        bHandleSkippedEventsIfRelevant, 0, ulNbFramesForMerging, xNLParameter, bProportional))
     {
         h_Dynam = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
         if (h_Dynam)
@@ -2370,7 +2392,9 @@ tdstNodeInterpret_* fn_p_stVisualMaterialProcedure(HIE_tdstSuperObject_* p_Super
     case eProc_SetVMTSpecularExponent:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         GLI_xGetMaterialSpecularCoef(hVisualMaterial, &lValue, &stColor);
-        GLI_xSetMaterialSpecularCoef(hVisualMaterial, lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue, &stColor);
+        GLI_xSetMaterialSpecularCoef(hVisualMaterial,
+            lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue,
+            &stColor);
         return p_stTree;
 
     case eProc_SetVMTSpecularCoef:
@@ -2420,7 +2444,8 @@ tdstNodeInterpret_* fn_p_stVisualMaterialProcedure(HIE_tdstSuperObject_* p_Super
 
     case eProc_SetVMTFrame:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        GLI_vSetCurrentAnimatedTextureNumber(hVisualMaterial, (stParam.eType == E_vt_Float) ? (int)MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+        GLI_vSetCurrentAnimatedTextureNumber(hVisualMaterial,
+            (stParam.eType == E_vt_Float) ? (int)MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
         return p_stTree;
 
     case eProc_DoNotLoadMaterialTextures:
@@ -2821,9 +2846,11 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NumeroIcone = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stV1, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stV1, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stV2, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stV2, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xTransparency = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2844,9 +2871,11 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NumeroGauge = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stV1, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stV1, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stV2, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stV2, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xNiveau = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2854,7 +2883,8 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hVisualMaterial1 = stParam.uDummy.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        AGO_vSetGauge(NumeroVp, NumeroGauge, (float*)&stV1, (float*)&stV2, xNiveau, xTransparency, hVisualMaterial1, stParam.uDummy.uParam.hVisualMaterial);
+        AGO_vSetGauge(NumeroVp, NumeroGauge, (float*)&stV1, (float*)&stV2, xNiveau, xTransparency, hVisualMaterial1,
+            stParam.uDummy.uParam.hVisualMaterial);
         return p_stTree;
     }
 
@@ -2872,9 +2902,11 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NumeroBitmap = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stVect1, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stVect1, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stVect2, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stVect2, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         if (eProcedureId == eProc_MultiPlayer_LanceBitmapFile)
             p_ucFilenameOrMemoryAddress = fn_szGetStringFromTextOrStringParam(&stParam);
@@ -2894,9 +2926,11 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         PartType = stParam.uDummy.uParam.ulValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stDirection, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stDirection, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hVisualMaterial = stParam.uDummy.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2922,7 +2956,8 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         fRate = lLeft / 1000.0f;
         lLeft = (int)((&g_stEngineStructure.a_stFixViewportAttr[0])->dwLeftInPix + (&g_stEngineStructure.a_stFixViewportAttr[0])->dwWidth * fRate);
         AGO_g_iIndexOfClippedSprite = NumeroVp;
-        GAM_fn_vSetFixClippingCoordinates(lTop, lLeft, lBottom, (int)((&g_stEngineStructure.a_stFixViewportAttr[0])->dwLeftInPix + (&g_stEngineStructure.a_stFixViewportAttr[0])->dwWidth * (fRate = stParam.uDummy.uParam.lValue / 1000.0f)));
+        GAM_fn_vSetFixClippingCoordinates(lTop, lLeft, lBottom, (int)((&g_stEngineStructure.a_stFixViewportAttr[0])->dwLeftInPix
+            + (&g_stEngineStructure.a_stFixViewportAttr[0])->dwWidth * (fRate = stParam.uDummy.uParam.lValue / 1000.0f)));
         return p_stTree;
 
     case eProc_MultiPlayer_LanceMask:
@@ -2965,13 +3000,16 @@ tdstNodeInterpret_* fn_p_stAGOProcedure(HIE_tdstSuperObject_* p_SuperObjPerso, t
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         dwPartNumber = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stDirection, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stDirection, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hVisualMaterial = stParam.uDummy.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        AGO3_ReInit(dwHandle, dwPartNumber, &stPosition, &stDirection, hVisualMaterial, (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
+        AGO3_ReInit(dwHandle, dwPartNumber, &stPosition, &stDirection, hVisualMaterial,
+            (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
         return p_stTree;
     }
     }
@@ -3050,7 +3088,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         StringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         pszString = fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3072,7 +3111,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         if (StringNumber < 0 || StringNumber > 60)
             StringNumber = 0;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xSize = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3080,7 +3120,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xParameter = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stOffset, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stOffset, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, xSize, (unsigned char*)pszString, xParameter, &stOffset);
         return p_stTree;
 
@@ -3103,7 +3144,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         if (StringNumber < 0 || StringNumber > 60)
             StringNumber = 0;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         stCameraPosition.xX = stParam.uDummy.uParam.stVectorValue.xX;
         stCameraPosition.xY = stParam.uDummy.uParam.stVectorValue.xY;
@@ -3113,13 +3155,16 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         pszString = fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stOffset, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stOffset, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xNear = stParam.uDummy.uParam.stVectorValue.xX;
         xFar = stParam.uDummy.uParam.stVectorValue.xY;
         xParameter = stParam.uDummy.uParam.stVectorValue.xZ;
 
-        xSqDistance = (stCameraPosition.xX - stPosition.xX) * (stCameraPosition.xX - stPosition.xX) + (stCameraPosition.xY - stPosition.xY) * (stCameraPosition.xY - stPosition.xY) + (stCameraPosition.xZ - stPosition.xZ) * (stCameraPosition.xZ - stPosition.xZ);
+        xSqDistance = (stCameraPosition.xX - stPosition.xX) * (stCameraPosition.xX - stPosition.xX)
+            + (stCameraPosition.xY - stPosition.xY) * (stCameraPosition.xY - stPosition.xY)
+            + (stCameraPosition.xZ - stPosition.xZ) * (stCameraPosition.xZ - stPosition.xZ);
         xFar = xFar * xFar;
         xNear = xNear * xNear;
 
@@ -3147,7 +3192,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.iVmsStringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&myMenuPause.stVmsPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&myMenuPause.stVmsPosition, stParam.uDummy.uParam.stVectorValue.xX,
+            stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.pszVmsString = (int)fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3160,7 +3206,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.iPadStringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&myMenuPause.stPadPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&myMenuPause.stPadPosition, stParam.uDummy.uParam.stVectorValue.xX,
+            stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         strcpy(myMenuPause.pszPadString, fn_szGetStringFromTextOrStringParam(&stParam));
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3173,7 +3220,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.iPadStringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&myMenuPause.stPadPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&myMenuPause.stPadPosition, stParam.uDummy.uParam.stVectorValue.xX,
+            stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.pszMultitapString = (int)fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3186,7 +3234,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.iDemoStringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&myMenuPause.stDemoPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&myMenuPause.stDemoPosition, stParam.uDummy.uParam.stVectorValue.xX,
+            stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         myMenuPause.pszDemoString = (int)fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3223,7 +3272,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTProcedure(HIE_tdstSuperObject_* p_SuperObjPerso
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         StringNumber = stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY, stParam.uDummy.uParam.stVectorValue.xZ);
+        MTH3D_M_vSetVectorElements(&stPosition, stParam.uDummy.uParam.stVectorValue.xX, stParam.uDummy.uParam.stVectorValue.xY,
+            stParam.uDummy.uParam.stVectorValue.xZ);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         pszString = fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3260,20 +3310,25 @@ void PS2_fn_vSetControllerMessage(void)
         switch (g_stEngineStructure.ucCurrentLanguage)
         {
         case 0:
-            strcpy(myMenuPause.pszPadString, "\\jcLa manette est débranchée.\\lVeuillez rebrancher la manette\\ldans le port de manette 1 et appuyez\\lsur la touche START pour continuer.");
+            strcpy(myMenuPause.pszPadString,
+                "\\jcLa manette est débranchée.\\lVeuillez rebrancher la manette\\ldans le port de manette 1 et appuyez\\lsur la touche START pour continuer.");
             break;
         case 1:
-            strcpy(myMenuPause.pszPadString, "\\jcController disconnected.\\lPlease reconnect the controller\\lin the controller port 1 and\\lpress the START button to continue.");
+            strcpy(myMenuPause.pszPadString,
+                "\\jcController disconnected.\\lPlease reconnect the controller\\lin the controller port 1 and\\lpress the START button to continue.");
             break;
         case 2:
 #if R3_VERSION == R3_EU
-            strcpy(myMenuPause.pszPadString, "\\jcNo hay ningún mando conectado.\\lVuelve a conectar el mando\\len el puerto de mando 1\\ly pulsa el botón START para continuar.");
+            strcpy(myMenuPause.pszPadString,
+                "\\jcNo hay ningún mando conectado.\\lVuelve a conectar el mando\\len el puerto de mando 1\\ly pulsa el botón START para continuar.");
 #else
-            strcpy(myMenuPause.pszPadString, "\\jcNo hay ningún control conectado.\\lVuelve a conectar el control\\len el puerto de control 1\\ly pulsa el botón START para continuar.");
+            strcpy(myMenuPause.pszPadString,
+                "\\jcNo hay ningún control conectado.\\lVuelve a conectar el control\\len el puerto de control 1\\ly pulsa el botón START para continuar.");
 #endif
             break;
         case 3:
-            strcpy(myMenuPause.pszPadString, "\\jcController scollegato.\\lRicollega il controller\\lnell'ingresso controller 1 e premi\\lil tasto START per continuare.");
+            strcpy(myMenuPause.pszPadString,
+                "\\jcController scollegato.\\lRicollega il controller\\lnell'ingresso controller 1 e premi\\lil tasto START per continuare.");
             break;
         case 4:
             strcpy(myMenuPause.pszPadString, "\\jcDer Controller wurde entfernt.\\lSchließen Sie bitte den Controller\\lin Controller-Anschluss 1 an und\\ldrücken Sie die START-Taste, um mit\\ldem Spiel fortzufahren. ");
@@ -3344,7 +3399,8 @@ void fn_vTXTAffichePause(int _lVMSOrPad, int DeconenctedPadId)
         sprintf(myMenuPause.szVmsStringToDraw, (char*)myMenuPause.pszVmsString, cPort, (char)((lPad % 2) ? 1 : 2));
         myMenuPause.xVmsParameter = myMenuPause.xXXXTransparency;
         TXT_vSetTransparence(myMenuPause.iVmsStringNumber, (unsigned long)myMenuPause.xXXXTransparency);
-        MJ_JFFTXT_vAddText(myMenuPause.NumeroVp, myMenuPause.iVmsStringNumber, &myMenuPause.stVmsPosition, (unsigned char*)myMenuPause.szVmsStringToDraw, myMenuPause.xVmsParameter);
+        MJ_JFFTXT_vAddText(myMenuPause.NumeroVp, myMenuPause.iVmsStringNumber, &myMenuPause.stVmsPosition,
+            (unsigned char*)myMenuPause.szVmsStringToDraw, myMenuPause.xVmsParameter);
         break;
 
     case 1:
@@ -3359,7 +3415,8 @@ void fn_vTXTAffichePause(int _lVMSOrPad, int DeconenctedPadId)
             sprintf(myMenuPause.szPadStringToDraw, myMenuPause.pszPadString, PadStr, PadStr);
         myMenuPause.xPadParameter = myMenuPause.xXXXTransparency;
         TXT_vSetTransparence(myMenuPause.iPadStringNumber, (unsigned long)myMenuPause.xXXXTransparency);
-        MJ_JFFTXT_vAddText(myMenuPause.NumeroVp, myMenuPause.iPadStringNumber, &myMenuPause.stPadPosition, (unsigned char*)myMenuPause.szPadStringToDraw, myMenuPause.xPadParameter);
+        MJ_JFFTXT_vAddText(myMenuPause.NumeroVp, myMenuPause.iPadStringNumber, &myMenuPause.stPadPosition,
+            (unsigned char*)myMenuPause.szPadStringToDraw, myMenuPause.xPadParameter);
         JFFTXT_vExtendText(myMenuPause.iPadStringNumber, 6, 1.0f);
         TXT_PauseGameIWantToDrawThisStringNumber(myMenuPause.iPadStringNumber);
         break;
@@ -3368,7 +3425,8 @@ void fn_vTXTAffichePause(int _lVMSOrPad, int DeconenctedPadId)
         sprintf(myMenuPause.szDemoStringToDraw, (char*)myMenuPause.pszDemoString);
         myMenuPause.xDemoParameter = myMenuPause.xXXXTransparency;
         TXT_vSetTransparence(myMenuPause.iDemoStringNumber, (unsigned long)myMenuPause.xXXXTransparency);
-        MJ_JFFTXT_vAddText(myMenuPause.NumeroVp, myMenuPause.iDemoStringNumber, &myMenuPause.stDemoPosition, (unsigned char*)myMenuPause.szDemoStringToDraw, myMenuPause.xDemoParameter);
+        MJ_JFFTXT_vAddText(myMenuPause.NumeroVp, myMenuPause.iDemoStringNumber, &myMenuPause.stDemoPosition,
+            (unsigned char*)myMenuPause.szDemoStringToDraw, myMenuPause.xDemoParameter);
         break;
     }
 }
@@ -3446,7 +3504,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTGetBdBox(HIE_tdstSuperObject_* p_SuperObjPerso,
         ucVarId = p_stTree->uDummy.uParam.ucValue;
         p_stTree++;
 
-        x1 = (int*)(p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
+        x1 = (int*)(p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer
+            + (*p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
     }
     {
         HIE_tdstSuperObject_* p_stResultOwnerPerso;
@@ -3459,7 +3518,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTGetBdBox(HIE_tdstSuperObject_* p_SuperObjPerso,
         ucVarId = p_stTree->uDummy.uParam.ucValue;
         p_stTree++;
 
-        y1f = (int*)(p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
+        y1f = (int*)(p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer
+            + (*p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
     }
     {
         HIE_tdstSuperObject_* p_stResultOwnerPerso;
@@ -3472,7 +3532,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTGetBdBox(HIE_tdstSuperObject_* p_SuperObjPerso,
         ucVarId = p_stTree->uDummy.uParam.ucValue;
         p_stTree++;
 
-        x2 = (int*)(p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
+        x2 = (int*)(p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer
+            + (*p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
     }
     {
         HIE_tdstSuperObject_* p_stResultOwnerPerso;
@@ -3482,7 +3543,8 @@ tdstNodeInterpret_* fn_p_stJFFTXTGetBdBox(HIE_tdstSuperObject_* p_SuperObjPerso,
         else
             p_stResultOwnerPerso = p_SuperObjPerso;
 
-        TXT_GetBoundingBox(StringNumber, x1, y1f, x2, (int*)(p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[p_stTree->uDummy.uParam.ucValue].ulOffsetInDsgMem));
+        TXT_GetBoundingBox(StringNumber, x1, y1f, x2, (int*)(p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_cDsgMemBuffer
+            + (*p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[p_stTree->uDummy.uParam.ucValue].ulOffsetInDsgMem));
     }
     return p_stTree + 1;
 }
@@ -3566,7 +3628,8 @@ tdstNodeInterpret_* fn_p_stMultiPlayerProcedure(HIE_tdstSuperObject_* p_SuperObj
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         unNumberOfColumns = stParam.uDummy.uParam.ucValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        GAM_MultiVP_fn_vSetPlayerForViewPort(unNumberOfColumns, fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame));
+        GAM_MultiVP_fn_vSetPlayerForViewPort(unNumberOfColumns,
+            fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame));
         return p_stTree;
 
     case eProc_MultiPlayer_InvertViewports:
@@ -3597,7 +3660,8 @@ tdstNodeInterpret_* fn_p_stRLIProcedure2(HIE_tdstSuperObject_* p_SuperObjPerso, 
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ulDuration = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        IPO_fn_vSetChangeOfRLITable(ucValue, ulDuration, (unsigned char)(char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue));
+        IPO_fn_vSetChangeOfRLITable(ucValue, ulDuration,
+            (unsigned char)(char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue));
         return p_stTree;
     case eProc_AjoutDeRLI:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3605,7 +3669,8 @@ tdstNodeInterpret_* fn_p_stRLIProcedure2(HIE_tdstSuperObject_* p_SuperObjPerso, 
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ulDuration = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        IPO_fn_vSetAddRLITable(ucValue, ulDuration, (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
+        IPO_fn_vSetAddRLITable(ucValue, ulDuration,
+            (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
         return p_stTree;
     case eProc_BlockingRLITransitions:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3634,12 +3699,14 @@ tdstNodeInterpret_* fn_p_stVideoProcedure(HIE_tdstSuperObject_* p_SuperObjPerso,
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         cCanInterrupt = (char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        VID_fn_vNextVideoToPlay(p_szVideoName, cCanInterrupt, (char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue));
+        VID_fn_vNextVideoToPlay(p_szVideoName, cCanInterrupt,
+            (char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue));
         VID_fn_vPlayVideoAfterLevel();
         return p_stTree;
     case eProc_VideoQuality:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        VID_fn_vSetVideoQuality(32, (char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue));
+        VID_fn_vSetVideoQuality(32,
+            (char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue));
         return p_stTree;
     case eProc_PlayVideo:
         VID_fn_vPlayVideoNow();
@@ -3857,7 +3924,9 @@ tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(HIE_tdstSuperObject_* p_SuperObjPer
     SAV2_tdeDataType_ eDataType;
     HIE_tdstSuperObject_* p_stResultOwnerPerso;
 
-    if (eProcedureId != eProc_SAV2_DeleteAllPipeline && eProcedureId != eProc_SAV2_DeleteAll && eProcedureId != eProc_SAV2_ActualizeExistingSave && eProcedureId != eProc_SAV2_GetSaveNameFromSaveNumber && eProcedureId != eProc_SAV2_AutoSaveOnDisk)
+    if (eProcedureId != eProc_SAV2_DeleteAllPipeline && eProcedureId != eProc_SAV2_DeleteAll
+        && eProcedureId != eProc_SAV2_ActualizeExistingSave && eProcedureId != eProc_SAV2_GetSaveNameFromSaveNumber
+        && eProcedureId != eProc_SAV2_AutoSaveOnDisk)
     {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         p_szElementName = fn_szGetStringFromTextOrStringParam(&stParam);
@@ -3911,7 +3980,8 @@ tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(HIE_tdstSuperObject_* p_SuperObjPer
             p_stResultOwnerPerso = p_SuperObjPerso;
         ucArrayId = p_stTree->uDummy.uParam.ucValue;
         p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-        p_stArray = (tdstArray_*)(p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucArrayId].ulOffsetInDsgMem);
+        p_stArray = (tdstArray_*)(p_stMind->p_stDsgMem->p_cDsgMemBuffer
+            + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucArrayId].ulOffsetInDsgMem);
         ulMyVarSize = p_stArray->ucMaxSize;
         fn_ucGetDsgVar(ucArrayId, 0, p_stMind, &stParam);
         ucType = SAV2_fn_eGiveElementTypeFromAIType(stParam.eType);
@@ -3963,7 +4033,8 @@ tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(HIE_tdstSuperObject_* p_SuperObjPer
             p_stOwner = p_SuperObjPerso;
         ucOwnerArrayId = p_stTree->uDummy.uParam.ucValue;
         p_stOwnerMind = p_stOwner->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-        p_stArray = (tdstArray_*)(p_stOwnerMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stOwnerMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucOwnerArrayId].ulOffsetInDsgMem);
+        p_stArray = (tdstArray_*)(p_stOwnerMind->p_stDsgMem->p_cDsgMemBuffer
+            + (*p_stOwnerMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucOwnerArrayId].ulOffsetInDsgMem);
         ulMyVarSize = p_stArray->ucMaxSize;
         for (i = 0; i < ulMyVarSize; i++)
         {
@@ -4076,7 +4147,8 @@ tdstNodeInterpret_* fn_p_stFFBProcedures(HIE_tdstSuperObject_* p_SuperObjPerso, 
     ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     ucPadNumber = 0;
 
-    if (eProcedureId != eProc_FFBDeleteAllPreCreatedEffectForAllPad && eProcedureId != eProc_FFBStopAllEffectForAllPad && eProcedureId != eProc_FFBPauseAllEffectForAllPad && eProcedureId != eProc_FFBResumeAllEffectForAllPad)
+    if (eProcedureId != eProc_FFBDeleteAllPreCreatedEffectForAllPad && eProcedureId != eProc_FFBStopAllEffectForAllPad
+        && eProcedureId != eProc_FFBPauseAllEffectForAllPad && eProcedureId != eProc_FFBResumeAllEffectForAllPad)
     {
         /* Not original source, needs cleaning up (temp defers the p_stTree move after the pad check) */
         tdstNodeInterpret_* p_stNext;

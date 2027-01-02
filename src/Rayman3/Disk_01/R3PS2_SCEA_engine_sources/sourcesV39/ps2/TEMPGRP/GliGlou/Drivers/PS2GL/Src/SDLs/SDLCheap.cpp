@@ -229,7 +229,11 @@ struct C_SdlRef_TextureMatrix : C_SdlRef {
 struct C_SdlRef_LocalMatrixForCheap : C_SdlRef {
     char* m_pcActivity; /* +0x14 */
     float OldMat[4][4] __attribute__((aligned(16))); /* +0x20 */
-    C_SdlRef_LocalMatrixForCheap(unsigned int uIndex, void* pOrigin, char* pcActivity) : C_SdlRef(pOrigin, uIndex) { m_pcActivity = pcActivity; m_uRefType = 1; }
+    C_SdlRef_LocalMatrixForCheap(unsigned int uIndex, void* pOrigin, char* pcActivity) : C_SdlRef(pOrigin, uIndex)
+    {
+        m_pcActivity = pcActivity;
+        m_uRefType = 1;
+    }
     void Process(void);
     void ProcessWithInterpol(void);
     void ProcessNoInterpol(void);
@@ -802,7 +806,8 @@ void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, f
     GLI_vInitGLProjectionMatrix();
 
     PS2glMatrixMode(0x1700);
-    PS2_M_vMulMatrixColumnsByVector((float (*)[4])(*(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD + 0x20), GLI_g_NegVect, ModelView);
+    PS2_M_vMulMatrixColumnsByVector((float (*)[4])(*(int*)((GLD_tdstViewportAttributes_*)g_p_stCurrentViewport)->p_vSpecificToXD + 0x20),
+        GLI_g_NegVect, ModelView);
     ModelView[3][3] = 1.0f;
     PS2glLoadMatrixf(&ModelView[0][0]);
 
@@ -820,12 +825,39 @@ void CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(GLI_tdstMaterial_* pMat, f
         GLI_DRV_SendMaterialToViewport(pMat);
         GLI_BIG_GLOBALS_xGlobalAlpha = 1.0f;
         GLI_g_AnimatedTextureToUse = (int)pAnimaterTextureToUseSaved;
-        g_PS2glContext.nEnableBits |= 0x800; g_gsContext.TEST_1.ZTE = 1; g_gsContext.ModFlgs.TEST_1_Modified = 1; zTst = 1; switch (g_PS2glContext.eDepthFunc) { case 0x200: zTst = 0; break; case 0x207: zTst = 1; break; case 0x203: zTst = 2; break; case 0x201: zTst = 3; break; case 0x202: case 0x204: case 0x205: case 0x206: break; } g_gsContext.TEST_1.ZTST = zTst; g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        g_PS2glContext.nEnableBits |= 0x800;
+        g_gsContext.TEST_1.ZTE = 1;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
+        zTst = 1;
+        switch (g_PS2glContext.eDepthFunc)
+        {
+            case 0x200:
+                zTst = 0;
+                break;
+            case 0x207:
+                zTst = 1;
+                break;
+            case 0x203:
+                zTst = 2;
+                break;
+            case 0x201:
+                zTst = 3;
+                break;
+            case 0x202: case 0x204: case 0x205: case 0x206:
+                break;
+        }
+        g_gsContext.TEST_1.ZTST = zTst;
+        g_gsContext.ModFlgs.TEST_1_Modified = 1;
         g_PS2glContext.nLightBits &= ~0x400;
     }
 
     g_PS2glContext.eClippingFunction = 3;
-    if (g_PS2glContext.uiDmaOmitDataBits & 0x600) { *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200; *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100; } g_PS2glContext.uiDmaOmitDataBits = 0;
+    if (g_PS2glContext.uiDmaOmitDataBits & 0x600)
+    {
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x200;
+        *(int*)g_PS2glContext.pnColorMatMasks &= ~0x100;
+    }
+    g_PS2glContext.uiDmaOmitDataBits = 0;
     g_PS2glContext.uiFastPathBits = 1;
 
     pParticleList[0][3] = sx * XRESf;
@@ -998,7 +1030,8 @@ void CHEAP_DrawActorInstance__FP24GEO_tdstGeometricObject_PP17MTH4D_tdstMatrix_P
             g_PS2glContext.nLightBits |= 0x400;
             GLI_vSetDummyLighting();
             g_PS2glContext.nLightBits |= 0x400;
-            g_PS2glContext.bLightsChanged = 1; g_PS2glContext.nLightBits |= 1;
+            g_PS2glContext.bLightsChanged = 1;
+            g_PS2glContext.nLightBits |= 1;
             PS2glLightfv(0x4000, 0x1202, light_specular0);
 
             if (GLI_g_bChromeEffectOnThisLayer)
@@ -1079,7 +1112,8 @@ void CHEAP_DrawLastSDC__Fv(void)
     g_PS2glContext.nLightBits |= 0x400;
     GLI_vSetDummyLighting();
     g_PS2glContext.nLightBits |= 0x400;
-    g_PS2glContext.bLightsChanged = 1; g_PS2glContext.nLightBits |= 1;
+    g_PS2glContext.bLightsChanged = 1;
+    g_PS2glContext.nLightBits |= 1;
     PS2glLightfv(0x4000, 0x1202, light_specular0);
 
     impPS2glHint(0xf10, 0x644);
@@ -1124,7 +1158,11 @@ void HIE_fn_vFastPS2ForcedPushMatrixRT__FP20HIE_tdstSuperObject_(HIE_tdstSuperOb
     MTH4D_tdstMatrix_* pPrev;
     MTH4D_tdstMatrix_* pLocal;
 
-    p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stPrevious = &PS2_MatStack[PS2_MatStackIndex - 1]; pDst = &p_stMatrix->stTransformMatrix; pPrev = &p_stPrevious->stTransformMatrix; pLocal = &_hSprObj->hLocalMatrix->stTransformMatrix;
+    p_stMatrix = &PS2_MatStack[PS2_MatStackIndex];
+    p_stPrevious = &PS2_MatStack[PS2_MatStackIndex - 1];
+    pDst = &p_stMatrix->stTransformMatrix;
+    pPrev = &p_stPrevious->stTransformMatrix;
+    pLocal = &_hSprObj->hLocalMatrix->stTransformMatrix;
     /* .set noreorder pins the block so the pDst address is finished before pPrev, as in retail. */
     asm {
         .set noreorder
@@ -1172,7 +1210,10 @@ void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObje
         MTH4D_tdstMatrix_* p_stSource;
         MTH4D_tdstMatrix_* p_stGlobalMatrix;
 
-        p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix; p_stSource = &_hSprObj->hLocalMatrix->stTransformMatrix; p_stGlobalMatrix = &_hSprObj->hGlobalMatrix->stTransformMatrix;
+        p_stMatrix = &PS2_MatStack[PS2_MatStackIndex];
+        p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
+        p_stSource = &_hSprObj->hLocalMatrix->stTransformMatrix;
+        p_stGlobalMatrix = &_hSprObj->hGlobalMatrix->stTransformMatrix;
         asm {
             lqc2 vf1, 0x0(p_stSource)
             lqc2 vf2, 0x10(p_stSource)
@@ -1187,7 +1228,8 @@ void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObje
             sqc2 vf3, 0x20(p_stGlobalMatrix)
             sqc2 vf4, 0x30(p_stGlobalMatrix)
         }
-        HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = (int)p_stMatrix;
+        HIE_g_hCurrentMatrix = (int)p_stMatrix;
+        g_p_stCurrentMatrix = (int)p_stMatrix;
         _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;
         PS2_MatStackIndex++;
     }
@@ -1200,7 +1242,12 @@ void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObje
         MTH4D_tdstMatrix_* p_stPreviousMatrix;
         MTH4D_tdstMatrix_* p_stLocalMatrix;
 
-        p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stPrevious = &PS2_MatStack[PS2_MatStackIndex - 1]; p_stGlobalMatrix = &_hSprObj->hGlobalMatrix->stTransformMatrix; p_stPreviousMatrix = &p_stPrevious->stTransformMatrix; p_stStackMatrix = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix; p_stLocalMatrix = &_hSprObj->hLocalMatrix->stTransformMatrix;
+        p_stMatrix = &PS2_MatStack[PS2_MatStackIndex];
+        p_stPrevious = &PS2_MatStack[PS2_MatStackIndex - 1];
+        p_stGlobalMatrix = &_hSprObj->hGlobalMatrix->stTransformMatrix;
+        p_stPreviousMatrix = &p_stPrevious->stTransformMatrix;
+        p_stStackMatrix = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
+        p_stLocalMatrix = &_hSprObj->hLocalMatrix->stTransformMatrix;
         asm {
             lqc2 vf1, 0x0(p_stPreviousMatrix)
             lqc2 vf2, 0x10(p_stPreviousMatrix)
@@ -1237,7 +1284,8 @@ void HIE_fn_vFastPS2ForcedPushMatrix__FP20HIE_tdstSuperObject_(HIE_tdstSuperObje
             sqc2 vf11, 0x20(p_stStackMatrix)
             sqc2 vf12, 0x30(p_stStackMatrix)
         }
-        HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = (int)p_stMatrix;
+        HIE_g_hCurrentMatrix = (int)p_stMatrix;
+        g_p_stCurrentMatrix = (int)p_stMatrix;
         PS2_MatStackIndex++;
         _hSprObj->hGlobalMatrix->eType = MAT_eTransform_Rotation;
         _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;
@@ -1773,7 +1821,8 @@ void CHEAP_DisplayAllAuras(void)
                 }
             }
             if (Num - StartNum >= 4)
-                CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(pl->hAuraVisualMaterial, &CHEAP_AuraVertexArrays[StartNum * 2], Num - StartNum, pl->p_fAuraSizes, pl->fAuraSizeBlinkRange);
+                CHEAP_DrawAuras__FP17GLI_tdstMaterial_PA4_fUiPff(pl->hAuraVisualMaterial, &CHEAP_AuraVertexArrays[StartNum * 2],
+                    Num - StartNum, pl->p_fAuraSizes, pl->fAuraSizeBlinkRange);
         }
     }
 }

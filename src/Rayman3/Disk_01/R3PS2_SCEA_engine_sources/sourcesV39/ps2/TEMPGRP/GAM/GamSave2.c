@@ -1208,9 +1208,15 @@ void SAV2_fn_vDeleteAllPipeline(void)
     SAV2_tdstElement_* p_stNextElement;
     SAV2_tdstElement_* p_stElement;
     SAV2_tdstElement_* p_stFound;
-    p_stElement = SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn; p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL; while (p_stElement != NULL)
+    p_stElement = SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn;
+    p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL;
+    while (p_stElement != NULL)
     {
-        p_stFound = SAV2_fn_p_stFindElementByName((char*)p_stElement->p_szElementName); if ((p_stFound != NULL) && ((p_stFound->ucDataInformation & 0x10) == 0)) { SAV2_fn_vFreeAnElement(p_stFound); }
+        p_stFound = SAV2_fn_p_stFindElementByName((char*)p_stElement->p_szElementName);
+        if ((p_stFound != NULL) && ((p_stFound->ucDataInformation & 0x10) == 0))
+        {
+            SAV2_fn_vFreeAnElement(p_stFound);
+        }
         p_stElement = p_stNextElement; p_stNextElement = (p_stNextElement != NULL) ? p_stNextElement->hNextBrotherDyn : NULL; }
 }
 
@@ -1227,7 +1233,9 @@ void SAV2_fn_vDeleteAllList(void)
     SAV2_tdstElement_* p_stNextElement;
     SAV2_tdstElement_* p_stElement;
     memset(&SAV2_g_stList.stListHeader, 0, sizeof(SAV2_tdstHeader_));
-    p_stElement = SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn; p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL; while (p_stElement != NULL)
+    p_stElement = SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn;
+    p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL;
+    while (p_stElement != NULL)
     {
         SAV2_fn_vFreeAnElement(p_stElement);
         p_stElement = p_stNextElement; p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL; }
@@ -1306,7 +1314,8 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
                     ((float*)p_stElement->uData.p_vArray)[ulElementNumber] = p_stParamAI->uDummy.uParam.xValue;
                     break;
                 case SAV2_eVector:
-                    if (((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber] != NULL) SAV2_M_Free(((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber]);
+                    if (((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber] != NULL)
+                        SAV2_M_Free(((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber]);
                     ((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber] = (MTH3D_tdstVector_*)SAV2_fn_p_vMalloc(sizeof(MTH3D_tdstVector_));
                     *((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber] = *(MTH3D_tdstVector_*)&p_stParamAI->uDummy;
                     break;
@@ -1460,9 +1469,17 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
         strcpy(p_szSaveName, "ODI");
 
     pStartAddress = (unsigned char*)PS2_g_SaveBloc;
-    pData = (signed char*)pStartAddress; memset(pStartAddress, 0, 0x1000);
+    pData = (signed char*)pStartAddress;
+    memset(pStartAddress, 0, 0x1000);
 
-    p = &SAV2_g_stList.stListHeader.stMenuOptions; p->fCenteringX = GLI_g_ScreenPos_DX; p->fCenteringY = GLI_g_ScreenPos_DY; p->bWideScreen = GLI_g_bWideScreenMode; p->bVibration = MENU_g_bVibration; p->bInversionHor = MENU_g_bInversionHor; p->bInversionVert = MENU_g_bInversionVert; g_stGameOptions.s32VolumeMenu = SND_fn_bGetStereoSound();
+    p = &SAV2_g_stList.stListHeader.stMenuOptions;
+    p->fCenteringX = GLI_g_ScreenPos_DX;
+    p->fCenteringY = GLI_g_ScreenPos_DY;
+    p->bWideScreen = GLI_g_bWideScreenMode;
+    p->bVibration = MENU_g_bVibration;
+    p->bInversionHor = MENU_g_bInversionHor;
+    p->bInversionVert = MENU_g_bInversionVert;
+    g_stGameOptions.s32VolumeMenu = SND_fn_bGetStereoSound();
     SAV2_g_stList.stListHeader.ulWarnedUserAboutAutoSave = g_UserWarnedAboutAutoSave;
 
     for (i = 0; i < 10; i++)
@@ -1472,7 +1489,10 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
 
     strcpy(SAV2_g_stList.stListHeader.szLevelNameAfterRevisit, SAV2_g_LevelNameAfterReinitToSave);
 
-    SAV2_g_stList.stListHeader.aForKeyAlgo[0] = g_aForKeyAlgo[0]; SAV2_g_stList.stListHeader.aForKeyAlgo[1] = g_aForKeyAlgo[1]; SAV2_g_stList.stListHeader.aForKeyAlgo[2] = g_aForKeyAlgo[2]; SAV2_g_stList.stListHeader.aForKeyAlgo[3] = g_aForKeyAlgo[3];
+    SAV2_g_stList.stListHeader.aForKeyAlgo[0] = g_aForKeyAlgo[0];
+    SAV2_g_stList.stListHeader.aForKeyAlgo[1] = g_aForKeyAlgo[1];
+    SAV2_g_stList.stListHeader.aForKeyAlgo[2] = g_aForKeyAlgo[2];
+    SAV2_g_stList.stListHeader.aForKeyAlgo[3] = g_aForKeyAlgo[3];
 
     SAV2_g_stList.stListHeader.EndOfGameIsDone = g_EndOfGameIsDone;
 
@@ -1542,7 +1562,8 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
                 case SAV2_eVector:
                     for (ucTempU8 = 0; ucTempU8 < p_stElement->ucNumberOfData; ucTempU8++)
                     {
-                        SAV2_M_WriteData(((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ucTempU8], sizeof(MTH3D_tdstVector_) * p_stElement->ucNumberOfData);
+                        SAV2_M_WriteData(((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ucTempU8],
+                            sizeof(MTH3D_tdstVector_) * p_stElement->ucNumberOfData);
                     }
                     break;
                 case SAV2_eString:
@@ -1592,9 +1613,20 @@ unsigned char SAV2_fn_bUpdateAllDataFromLoadedFile(void)
 
     pData = (signed char*)PS2MC_fn_pGetLoadGameBuffer();
 
-    p_stElement = SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn; p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL; while (p_stElement != NULL) { if ((unsigned char)(p_stElement->ucDataInformation & 0x20)) SAV2_fn_vFreeAnElement(p_stElement); else printf("\nVar name: %s", (char*)p_stElement->p_szElementName); p_stElement = p_stNextElement; p_stNextElement = (p_stNextElement != NULL) ? p_stNextElement->hNextBrotherDyn : NULL; }
+    p_stElement = SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn;
+    p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL;
+    while (p_stElement != NULL)
+    {
+        if ((unsigned char)(p_stElement->ucDataInformation & 0x20))
+            SAV2_fn_vFreeAnElement(p_stElement);
+        else
+            printf("\nVar name: %s", (char*)p_stElement->p_szElementName);
+        p_stElement = p_stNextElement;
+        p_stNextElement = (p_stNextElement != NULL) ? p_stNextElement->hNextBrotherDyn : NULL;
+    }
 
-    pStartAddress = (unsigned char*)pData; SAV2_M_ReadData(&SAV2_g_stList.stListHeader, sizeof(SAV2_tdstHeader_));
+    pStartAddress = (unsigned char*)pData;
+    SAV2_M_ReadData(&SAV2_g_stList.stListHeader, sizeof(SAV2_tdstHeader_));
 
     g_UserWarnedAboutAutoSave = SAV2_g_stList.stListHeader.ulWarnedUserAboutAutoSave;
 
@@ -1658,7 +1690,8 @@ unsigned char SAV2_fn_bUpdateAllDataFromLoadedFile(void)
                 for (ucTempU8 = 0; ucTempU8 < p_stElement->ucNumberOfData; ucTempU8++)
                 {
                     ((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ucTempU8] = (MTH3D_tdstVector_*)SAV2_fn_p_vMalloc(sizeof(MTH3D_tdstVector_));
-                    SAV2_M_ReadData(((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ucTempU8], sizeof(MTH3D_tdstVector_) * p_stElement->ucNumberOfData);
+                    SAV2_M_ReadData(((MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ucTempU8],
+                        sizeof(MTH3D_tdstVector_) * p_stElement->ucNumberOfData);
                 }
                 break;
             case SAV2_eString:
@@ -1871,7 +1904,9 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
     int f2;
     int f3;
 
-    pref3 = 0; pref2 = 0; pref1 = 0;
+    pref3 = 0;
+    pref2 = 0;
+    pref1 = 0;
 
     VU0_fn_vLoadPrgPlayAnim();
 
@@ -1884,7 +1919,10 @@ void fn_vComputeDeformationPS2(GEO_tdstGeometricObject_* p_stGeoObj, unsigned in
 
     MAT_fn_vFastInvert((MAT_tdstTransformation_*)0x70000100, p_stObjectGlobalMatrix);
 
-    SPR_fn_vCopyColumn(0); SPR_fn_vCopyColumn(1); SPR_fn_vCopyColumn(2); SPR_fn_vCopyColumn(3);
+    SPR_fn_vCopyColumn(0);
+    SPR_fn_vCopyColumn(1);
+    SPR_fn_vCopyColumn(2);
+    SPR_fn_vCopyColumn(3);
 
     VU0_fn_vWaitEndLoadVU0();
 

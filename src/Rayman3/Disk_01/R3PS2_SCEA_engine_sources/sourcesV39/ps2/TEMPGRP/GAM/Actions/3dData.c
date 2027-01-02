@@ -295,15 +295,18 @@ void fn_v3dDataInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIni
     fn_vPushAllocModeAccordingToEngineObject(p_stObject);
     if (p_stObject == NULL)
     {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
     }
     if (p_stObject->h_3dData == NULL)
     {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
     if (eObjectInit == OTI_LoadSavedGame || eObjectInit == OTI_PlayerDead)
     {
-        p_stObject->h_3dData->stGLIObjectMatrix = *(MAT_tdstTransformation_*)SAI_fn_p_vGetTableValuePointerOf(&p_stObject->h_3dData->stGLIObjectMatrix, 0x32);
+        p_stObject->h_3dData->stGLIObjectMatrix = *(MAT_tdstTransformation_*)SAI_fn_p_vGetTableValuePointerOf(&p_stObject->h_3dData->stGLIObjectMatrix,
+            0x32);
         h_SupObject = fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame);
         if (h_SupObject && h_SupObject->hFatherDyn)
         {
@@ -355,7 +358,13 @@ void fn_v3dDataInit(tdstEngineObject_* p_stObject, tdeObjectTreeInit_ eObjectIni
     case OTI_AlwaysCreated:
         fn_vInitMorphList(&p_stObject->h_3dData->hMorphChannelList);
         hObjectsTable = p_stObject->h_3dData->h_InitialObjectsTable;
-        if (hObjectsTable) { if (fn_d_hGetInitObjectsTable(hObjectsTable) != NULL) { fn_vReInitObjectTable(hObjectsTable); } }
+        if (hObjectsTable)
+        {
+            if (fn_d_hGetInitObjectsTable(hObjectsTable) != NULL)
+            {
+                fn_vReInitObjectTable(hObjectsTable);
+            }
+        }
         p_stObject->h_3dData->uwBrainMainCounter = (unsigned short)RND_fn_lGetLongRandomValue(0, 1, 17);
         fn_v3dDataSetBrainComputationFrequency(p_stObject->h_3dData, 1);
         break;
@@ -763,7 +772,8 @@ int fn_bTestSubAnimNearEnd(HIE_tdstSuperObject_* _hCharacter, unsigned int ulNum
     {
         if (param0->p_stTheSubAnim == hSubAnimInFamily)
         {
-            return ((((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + g_stEngineStructure.stEngineTimer.ulDeltaTimerCount - param0->ulStartFrame) / 1000.0f)
+            return ((((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount
+                + g_stEngineStructure.stEngineTimer.ulDeltaTimerCount - param0->ulStartFrame) / 1000.0f)
                        * ((float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)
                    > (float)(unsigned int)param0->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames) != 0);
         }

@@ -193,7 +193,9 @@ int GLI_Precalc_IsMaterialTransparent(GLI_tdstMaterial_* hVisualMaterial)
                 pMat = hVisualMaterial->a_stMultiMaterial;
                 if (pMat)
                 {
-                    if ((hVisualMaterial->p_stTexture->lTextureCaps & 2) == 2 || (hVisualMaterial->p_stTexture->lTextureCaps & 0x100) == 0x100 || (hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & 0x40))
+                    if ((hVisualMaterial->p_stTexture->lTextureCaps & 2) == 2
+                        || (hVisualMaterial->p_stTexture->lTextureCaps & 0x100) == 0x100
+                        || (hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & 0x40))
                         ReturnValue = 0;
                     else if ((hVisualMaterial->p_stTexture->lTextureCaps & 8) == 8 || (hVisualMaterial->p_stTexture->lTextureCaps & 0x20) == 0x20)
                         ReturnValue = 1;
@@ -222,19 +224,35 @@ void GLI_fnvPrecalculateStuffForAllMaterials(void)
             {
                 pMat->lMaterialAdditionnalType |= 1;
             }
-            if (pMat && pMat->p_stTexture && (pMat->uiFlags & 4)) bOk = 1; else bOk = 0; if (bOk)
+            if (pMat && pMat->p_stTexture && (pMat->uiFlags & 4))
+                bOk = 1;
+            else
+                bOk = 0;
+            if (bOk)
             {
                 pMat->lMaterialAdditionnalType |= 2;
             }
-            if (pMat && pMat->p_stTexture && (pMat->uiFlags & 8)) bOk = 1; else bOk = 0; if (bOk)
+            if (pMat && pMat->p_stTexture && (pMat->uiFlags & 8))
+                bOk = 1;
+            else
+                bOk = 0;
+            if (bOk)
             {
                 pMat->lMaterialAdditionnalType |= 4;
             }
-            if (pMat && pMat->p_stTexture && strstr(pMat->p_stTexture->a255_cFileName, "SHADOWLOD")) bOk = 1; else bOk = 0; if (bOk)
+            if (pMat && pMat->p_stTexture && strstr(pMat->p_stTexture->a255_cFileName, "SHADOWLOD"))
+                bOk = 1;
+            else
+                bOk = 0;
+            if (bOk)
             {
                 pMat->lMaterialAdditionnalType |= 8;
             }
-            if (pMat && pMat->p_stTexture && strstr(pMat->p_stTexture->a255_cFileName, "EVILSHADOW")) bOk = 1; else bOk = 0; if (bOk)
+            if (pMat && pMat->p_stTexture && strstr(pMat->p_stTexture->a255_cFileName, "EVILSHADOW"))
+                bOk = 1;
+            else
+                bOk = 0;
+            if (bOk)
             {
                 pMat->lMaterialAdditionnalType |= 0x10;
             }

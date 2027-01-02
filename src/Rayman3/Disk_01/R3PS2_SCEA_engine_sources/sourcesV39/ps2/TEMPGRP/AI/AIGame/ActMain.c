@@ -800,7 +800,8 @@ tdstNodeInterpret_* fn_p_stExecuteActionInit(HIE_tdstSuperObject_* p_SuperObjPer
             break;
         case eMetaAction_ExecuteActionSmooth:
             lNbFrame = fn_lGetActionParamlValue(1, p_SuperObjPerso);
-            fn_vSetActionParamlValue(0, p_SuperObjPerso, (unsigned char)PLA_fn_bSetNewState(p_SuperObjPerso, h_WantedState, 0, 0, 0, lNbFrame, 0.0f, 0));
+            fn_vSetActionParamlValue(0, p_SuperObjPerso,
+                (unsigned char)PLA_fn_bSetNewState(p_SuperObjPerso, h_WantedState, 0, 0, 0, lNbFrame, 0.0f, 0));
             break;
     }
     fn_vSetActionParamStateValue(1, p_SuperObjPerso, h_WantedState);
@@ -832,7 +833,8 @@ int fn_ucWaitEndOfAnim(HIE_tdstSuperObject_* p_SuperObjPerso)
 tdstNodeInterpret_* fn_p_stFrozenWaitInit(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
 {
     p_stTree = fn_p_stDefaultActionInit(p_SuperObjPerso, p_stTree);
-    fn_vSetActionParamlValue(0, p_SuperObjPerso, g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + fn_lGetActionParamlValue(0, p_SuperObjPerso));
+    fn_vSetActionParamlValue(0, p_SuperObjPerso,
+        g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + fn_lGetActionParamlValue(0, p_SuperObjPerso));
     return p_stTree;
 }
 

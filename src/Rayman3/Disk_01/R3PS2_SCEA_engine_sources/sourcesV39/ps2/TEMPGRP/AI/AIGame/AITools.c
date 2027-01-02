@@ -180,7 +180,8 @@ static inline void MAT_fn_vApplyOnVertexInlined(MTH3D_tdstVector_* VectDest, MAT
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
     MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
@@ -231,10 +232,22 @@ float fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject_* p_SuperObjPerso, WP_td
     MTH3D_tdstVector_ stVertex2;
     float xX, xY, xZ, xSqr;
     float xDist;
-    unsigned int* p_ulPos = (unsigned int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3; ((unsigned int*)&stVertex1)[0] = p_ulPos[0]; ((unsigned int*)&stVertex1)[1] = p_ulPos[1]; ((unsigned int*)&stVertex1)[2] = p_ulPos[2];
+    unsigned int* p_ulPos = (unsigned int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
+    ((unsigned int*)&stVertex1)[0] = p_ulPos[0];
+    ((unsigned int*)&stVertex1)[1] = p_ulPos[1];
+    ((unsigned int*)&stVertex1)[2] = p_ulPos[2];
     WP_fnv_WayPoint_ComputeLocation(hWP, &stVertex2);
-    xX = stVertex1.xX - stVertex2.xX; stVertex1.xX = xX; xY = stVertex1.xY - stVertex2.xY; stVertex1.xY = xY; xZ = stVertex1.xZ - stVertex2.xZ; stVertex1.xZ = xZ;
-    xZ = stVertex1.xZ; xX = stVertex1.xX; xY = stVertex1.xY; MTH_SQR3_TO(xSqr, xX, xY, xZ); MTH_SQRT_TO(xDist, xSqr);
+    xX = stVertex1.xX - stVertex2.xX;
+    stVertex1.xX = xX;
+    xY = stVertex1.xY - stVertex2.xY;
+    stVertex1.xY = xY;
+    xZ = stVertex1.xZ - stVertex2.xZ;
+    stVertex1.xZ = xZ;
+    xZ = stVertex1.xZ;
+    xX = stVertex1.xX;
+    xY = stVertex1.xY;
+    MTH_SQR3_TO(xSqr, xX, xY, xZ);
+    MTH_SQRT_TO(xDist, xSqr);
     return xDist;
 }
 
@@ -246,7 +259,9 @@ float fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject_* p_SuperObjPerso, WP_td
 static inline float fn_xSpecificNorm(MTH3D_tdstVector_* p_stVector, unsigned char ucFlags)
 {
     float xX, xY, xZ;
-    xX = p_stVector->xX; xY = p_stVector->xY; xZ = p_stVector->xZ;
+    xX = p_stVector->xX;
+    xY = p_stVector->xY;
+    xZ = p_stVector->xZ;
     switch (ucFlags) {
     case 1:
         return xX;
@@ -312,7 +327,12 @@ float fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject_* param0, HIE_tdstSup
         ((unsigned int*)&stVertex2)[1] = p_ulPos[1];
         ((unsigned int*)&stVertex2)[2] = p_ulPos[2];
     }
-    xX = stVertex1.xX - stVertex2.xX; stVertex1.xX = xX; xY = stVertex1.xY - stVertex2.xY; stVertex1.xY = xY; xZ = stVertex1.xZ - stVertex2.xZ; stVertex1.xZ = xZ;
+    xX = stVertex1.xX - stVertex2.xX;
+    stVertex1.xX = xX;
+    xY = stVertex1.xY - stVertex2.xY;
+    stVertex1.xY = xY;
+    xZ = stVertex1.xZ - stVertex2.xZ;
+    stVertex1.xZ = xZ;
     ucFlags &= 7;
     if (ucFlags != 7) {
         MAT_fn_vInvertRotation(&stMatrix, p_SuperObjPerso2->hGlobalMatrix);
@@ -327,7 +347,8 @@ static void MAT_fn_vApplyOnVertex(MTH3D_tdstVector_* VectDest, MAT_tdstTransform
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
     MTH3D_M_vCopyVector(&Vtmp, VectA);
     asm {
         lqc2 vf1, 0x0(p_stVtmp)
@@ -397,7 +418,8 @@ DNM_stReport* fn_pstGetDNMReport(HIE_tdstSuperObject_* p_SuperObjPerso)
     if (!(h_Dynam = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam))
         return NULL;
 
-    p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam); return (p_stDynamics == NULL) ? NULL : p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
+    p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+    return (p_stDynamics == NULL) ? NULL : p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
 }
 
 float fn_xRealModuloAround(float xFrom, float xModulus, float xValue)

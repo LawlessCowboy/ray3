@@ -3357,7 +3357,10 @@ void C_PS2MC_Message::Display(void)
         Strcat(TempString, PS2MC_g_Buttons[g_CurrentLanguage][m_pCurrentMessage->cChoice1]);
         if (m_pCurrentMessage->cChoice2 != 0)
         {
-            if (m_pCurrentMessage->cChoice3 != 0 || m_iCurrentMessage == (unsigned char)MC_eAreYouSureSaveNo) { Strcat(TempString, "\\l"); }
+            if (m_pCurrentMessage->cChoice3 != 0 || m_iCurrentMessage == (unsigned char)MC_eAreYouSureSaveNo)
+            {
+                Strcat(TempString, "\\l");
+            }
             else { Strcat(TempString, "    "); }
             if (m_iCurrentChoice == 2) { Strcat(TempString, "\\c255:255:0:"); }
             else { Strcat(TempString, "\\c125:125:125:"); }
@@ -3432,7 +3435,8 @@ void C_PS2MC_Message::CalculateMessagePosition(void)
         pString = strstr(pString, "\\l");
         while (pString != NULL)
         {
-            NbLines++; pString = strstr(pString + 1, "\\l");
+            NbLines++;
+            pString = strstr(pString + 1, "\\l");
         }
         if (m_pCurrentMessage->iNbChoice)
         {
@@ -3444,7 +3448,12 @@ void C_PS2MC_Message::CalculateMessagePosition(void)
 
 void PS2MC_SetDisplayMessage(PS2MC_tdeMessageID _MessageID, unsigned int _RequiredDataSize)
 {
-    g_CurrentLanguage = g_stEngineStructure.ucCurrentLanguage; PS2MC_g_MessageHandler.m_pCurrentMessage = &PS2MC_g_MessageTable[g_CurrentLanguage][(unsigned char)_MessageID]; PS2MC_g_MessageHandler.m_iCurrentMessage = (unsigned char)_MessageID; PS2MC_g_MessageHandler.m_iCurrentChoice = PS2MC_g_MessageHandler.m_pCurrentMessage->iDefaultChoice; PS2MC_g_MessageHandler.m_uiSaveGameRequiredSize = _RequiredDataSize; PS2MC_g_MessageHandler.CalculateMessagePosition();
+    g_CurrentLanguage = g_stEngineStructure.ucCurrentLanguage;
+    PS2MC_g_MessageHandler.m_pCurrentMessage = &PS2MC_g_MessageTable[g_CurrentLanguage][(unsigned char)_MessageID];
+    PS2MC_g_MessageHandler.m_iCurrentMessage = (unsigned char)_MessageID;
+    PS2MC_g_MessageHandler.m_iCurrentChoice = PS2MC_g_MessageHandler.m_pCurrentMessage->iDefaultChoice;
+    PS2MC_g_MessageHandler.m_uiSaveGameRequiredSize = _RequiredDataSize;
+    PS2MC_g_MessageHandler.CalculateMessagePosition();
 }
 
 #pragma exceptions off

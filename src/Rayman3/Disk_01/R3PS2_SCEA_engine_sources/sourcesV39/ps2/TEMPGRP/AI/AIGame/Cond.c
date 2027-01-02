@@ -1881,7 +1881,8 @@ unsigned char fn_bPerso1Point1IntersectPerso2Point2(HIE_tdstSuperObject_* hPerso
     i = hSector1->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction.lNumberOfElementsOpt;
     hList = hSector1->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction.hFirstElementOpt;
     for (; i > 0; i--, hList++) {
-        if (hList->hPointerOfSectorSO != hSector2 && HIE_bDetectIntersectSegmentWithSuperObject(p_stVertex1, &stTempVector, hList->hPointerOfSectorSO))
+        if (hList->hPointerOfSectorSO != hSector2
+            && HIE_bDetectIntersectSegmentWithSuperObject(p_stVertex1, &stTempVector, hList->hPointerOfSectorSO))
             return 1;
     }
     return 0;
@@ -2038,7 +2039,14 @@ tdstNodeInterpret_* fn_p_stAlw_IsMine(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     /* The retail line table puts the whole conditional and the store on one
        source line (target line 1569), so the statement is kept on one line
        here to reproduce the statement boundaries. */
-    if (hAlwaysObject) { if (hAlwaysObject->h_StandardGame == NULL) lValue = 0; else lValue = fn_ucIsAlwaysGeneratedByMe(fn_h_StandardGameGetSuperObject(hAlwaysObject->h_StandardGame), hNewSuperObjPerso); } else lValue = 0; *p_lValue = lValue;
+    if (hAlwaysObject) {
+        if (hAlwaysObject->h_StandardGame == NULL)
+            lValue = 0;
+        else
+            lValue = fn_ucIsAlwaysGeneratedByMe(fn_h_StandardGameGetSuperObject(hAlwaysObject->h_StandardGame), hNewSuperObjPerso);
+    } else
+        lValue = 0;
+    *p_lValue = lValue;
     return p_stTree;
 }
 

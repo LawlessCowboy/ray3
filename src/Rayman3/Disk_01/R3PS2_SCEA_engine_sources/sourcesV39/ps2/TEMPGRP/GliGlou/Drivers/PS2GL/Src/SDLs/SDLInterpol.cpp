@@ -297,7 +297,8 @@ extern "C" void GLI_vAddMatriceOutSDL(void)
         if (GLI_gNumberOfMatricesOutSDL < 1000)
         {
             GLI_g_TheMatricesOutSDL[GLI_gNumberOfMatricesOutSDL].bDrawingMirrored = SCT_g_DrawingMirrored;
-            GLI_g_TheMatricesOutSDL[GLI_gNumberOfMatricesOutSDL].p = pst_LastUpdatedMatriceToutSDL; GLI_gNumberOfMatricesOutSDL++;
+            GLI_g_TheMatricesOutSDL[GLI_gNumberOfMatricesOutSDL].p = pst_LastUpdatedMatriceToutSDL;
+            GLI_gNumberOfMatricesOutSDL++;
         }
         pst_LastUpdatedMatriceToutSDL = 0;
     }
@@ -386,7 +387,8 @@ extern "C" void GLI_vInterpolAllNormalMatrix(void)
             {
                 if (p->bStore)
                 {
-                    PS2_M_vMulNegMatrix((float*)&GLI_g_NegVect[0], (float*)&GLI_g_SDL_pInterpolatedCameraMatrixDifference[0][0], (float*)&p->OriginalModelView[0][0]);
+                    PS2_M_vMulNegMatrix((float*)&GLI_g_NegVect[0], (float*)&GLI_g_SDL_pInterpolatedCameraMatrixDifference[0][0],
+                        (float*)&p->OriginalModelView[0][0]);
                     p->OriginalModelView[3][3] = 1.0f;
                 }
                 else

@@ -96,7 +96,9 @@ int COL_lHaveITakeSThgIntoTheMug(DNM_stMecObstacle* _a_stResultObstacle, HIE_tds
         COL_g_stCollisionCaseReal = _a_stResultObstacle;
         COL_g_lNbElementsInTable = 0;
         COL_fn_vResetNbCollidedEdges();
-        COL_fn_vNewStaticCollisionForCharacter(_p_stSupObj, fn_h_SectInfoGetCurrentSector(_p_stSupObj->hLinkedObject.p_stCharacter->h_SectInfo), _p_stStartPosition, _p_stEndPosition);
+        COL_fn_vNewStaticCollisionForCharacter(_p_stSupObj,
+            fn_h_SectInfoGetCurrentSector(_p_stSupObj->hLinkedObject.p_stCharacter->h_SectInfo), _p_stStartPosition,
+            _p_stEndPosition);
         p_stCurrentResultObstacle = _a_stResultObstacle;
         for (i = 0; i < COL_g_lNbElementsInTable; i++)
         {

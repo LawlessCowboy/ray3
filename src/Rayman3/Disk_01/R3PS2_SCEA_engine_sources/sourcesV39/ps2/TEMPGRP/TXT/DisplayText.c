@@ -289,7 +289,8 @@ void TXT_PauseGameIWantToDrawThisStringNumber(int _iStringNumber)
     _JFFTXT_* p;
     if (_iStringNumber < 0 || _iStringNumber >= 200)
         return;
-    p = &g_JFFTXT[_iStringNumber]; p->ucDrawThisStringDuringPauseGame = 1;
+    p = &g_JFFTXT[_iStringNumber];
+    p->ucDrawThisStringDuringPauseGame = 1;
 }
 
 inline float MTH_M_xMul(float _xA, float _xB)
@@ -389,7 +390,8 @@ void TXT_PauseInvIWantToDrawThisStringNumber(int _iStringNumber)
     _JFFTXT_* p;
     if (_iStringNumber < 0 || _iStringNumber >= 200)
         return;
-    p = &g_JFFTXT[_iStringNumber]; p->ucDrawThisStringDuringPauseInventory = 1;
+    p = &g_JFFTXT[_iStringNumber];
+    p->ucDrawThisStringDuringPauseInventory = 1;
 }
 
 void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter)
@@ -621,13 +623,21 @@ void TXT_vAffiche(GLD_tdstViewportAttributes_* p_stVpt, float fFrameLenght)
                 if (p->bOther & 1)
                 {
                     trsp = p->ucTransparency + (int)(200.0f * fFrameLenght);
-                    if (trsp >= 255) { trsp = 255; p->bOther &= 0xFE; }
+                    if (trsp >= 255)
+                    {
+                        trsp = 255;
+                        p->bOther &= 0xFE;
+                    }
                     p->ucTransparency = trsp;
                 }
                 else if (p->bOther & 2)
                 {
                     trsp = p->ucTransparency - (int)(200.0f * fFrameLenght);
-                    if (trsp <= 0) { trsp = 0; p->bOther &= 0xFD; }
+                    if (trsp <= 0)
+                    {
+                        trsp = 0;
+                        p->bOther &= 0xFD;
+                    }
                     p->ucTransparency = trsp;
                 }
 
@@ -641,14 +651,24 @@ void TXT_vAffiche(GLD_tdstViewportAttributes_* p_stVpt, float fFrameLenght)
 
                     x1[0] = p->a3_Pos[0] * (float)p_stVpt->dwWidth * 0.001f;
                     x1[1] = p->a3_Pos[1] * (float)p_stVpt->dwHeight * 0.001f;
-                    TXT_g_StringExtents[2] = x1[0]; TXT_g_StringExtents[0] = x1[0];
-                    TXT_g_StringExtents[3] = x1[1]; TXT_g_StringExtents[1] = x1[1];
-                    g_ucCurrentNumTextureFont = 50; g_fCurrentSizeFontW = 1.0f; g_fCurrentSizeFontH = 1.0f; g_fInterLetterRatio = 1.0f; g_ucCurrentNumFont = 0;
+                    TXT_g_StringExtents[2] = x1[0];
+                    TXT_g_StringExtents[0] = x1[0];
+                    TXT_g_StringExtents[3] = x1[1];
+                    TXT_g_StringExtents[1] = x1[1];
+                    g_ucCurrentNumTextureFont = 50;
+                    g_fCurrentSizeFontW = 1.0f;
+                    g_fCurrentSizeFontH = 1.0f;
+                    g_fInterLetterRatio = 1.0f;
+                    g_ucCurrentNumFont = 0;
                     TXT_g_GettingExtents = 1;
                     TXT_vDrawString(p_stVpt, p);
 
                     TXT_g_GettingExtents = 0;
-                    g_ucCurrentNumTextureFont = 50; g_fCurrentSizeFontW = 1.0f; g_fCurrentSizeFontH = 1.0f; g_fInterLetterRatio = 1.0f; g_ucCurrentNumFont = 0;
+                    g_ucCurrentNumTextureFont = 50;
+                    g_fCurrentSizeFontW = 1.0f;
+                    g_fCurrentSizeFontH = 1.0f;
+                    g_fInterLetterRatio = 1.0f;
+                    g_ucCurrentNumFont = 0;
 
                     x1[0] = TXT_g_StringExtents[0] * 100.0f / (float)p_stVpt->dwWidth - 1.0f;
                     x1[1] = TXT_g_StringExtents[1] * 100.0f / (float)p_stVpt->dwHeight - 1.0f;
@@ -749,7 +769,8 @@ float fn_fDrawAChar(float fX, float fY, unsigned char cChar)
         fKerning = TXT_fn_fGetKerning(g_ucPreviousChar, cChar, &stDefC);
     fX += g_fCurrentSizeFontW * fKerning;
 
-    fY -= fHeight; fY += TXT_g_CurrentHeightRatio * (0.0020833f * ((float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight * (g_fCurrentSizeFontH * (float)stDefC.wYBaseLine)));
+    fY -= fHeight;
+    fY += TXT_g_CurrentHeightRatio * (0.0020833f * ((float)((GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight * (g_fCurrentSizeFontH * (float)stDefC.wYBaseLine)));
 
     if (!TXT_g_GettingExtents)
     {
@@ -763,13 +784,16 @@ float fn_fDrawAChar(float fX, float fY, unsigned char cChar)
             alphaval = GLI_vGetGlobalAlpha();
             GLI_vSetGlobalAlpha(80.0f + 120.0f * rand() / RAND_MAX);
 
-            GLI_vDraw2DSpriteWithUVWithOptimization((GLD_tdstViewportAttributes_*)g_p_stVpt, fX + dx1, fX + fWidth + dx2, fY + dy1, fY + fHeight + dy2, fUorigin, fUorigin + fU, 1.0f - fVorigin, 1.0f - (fVorigin + fV), g_hMaterialForText);
+            GLI_vDraw2DSpriteWithUVWithOptimization((GLD_tdstViewportAttributes_*)g_p_stVpt, fX + dx1, fX + fWidth + dx2,
+                fY + dy1, fY + fHeight + dy2, fUorigin, fUorigin + fU, 1.0f - fVorigin, 1.0f - (fVorigin + fV),
+                g_hMaterialForText);
 
             GLI_vSetGlobalAlpha(alphaval);
         }
         else
         {
-            GLI_vDraw2DSpriteWithUVWithOptimization((GLD_tdstViewportAttributes_*)g_p_stVpt, fX, fX + fWidth, fY, fY + fHeight, fUorigin, fUorigin + fU, 1.0f - fVorigin, 1.0f - (fVorigin + fV), g_hMaterialForText);
+            GLI_vDraw2DSpriteWithUVWithOptimization((GLD_tdstViewportAttributes_*)g_p_stVpt, fX, fX + fWidth, fY, fY + fHeight,
+                fUorigin, fUorigin + fU, 1.0f - fVorigin, 1.0f - (fVorigin + fV), g_hMaterialForText);
         }
     }
     else
@@ -1236,7 +1260,9 @@ void TXT_vDrawString(GLD_tdstViewportAttributes_* p_stVpt, _JFFTXT_* p)
             }
             TXT_vDrawAStringOnLine(fX, fY, szDisplayString, p);
 
-            fY += (4.0f + g_fCurrentSizeFontH * (float)g_ListOfFonts[g_ucCurrentNumFont].TabOfCharacter['a'].uwH > 4.0f + g_fLetterHeightMax) ? 4.0f + g_fCurrentSizeFontH * (float)g_ListOfFonts[g_ucCurrentNumFont].TabOfCharacter['a'].uwH : 4.0f + g_fLetterHeightMax;
+            fY += (4.0f + g_fCurrentSizeFontH * (float)g_ListOfFonts[g_ucCurrentNumFont].TabOfCharacter['a'].uwH > 4.0f + g_fLetterHeightMax) ? 4.0f
+                + g_fCurrentSizeFontH * (float)g_ListOfFonts[g_ucCurrentNumFont].TabOfCharacter['a'].uwH : 4.0f
+                + g_fLetterHeightMax;
         } while (pDest);
     }
 
@@ -1355,17 +1381,27 @@ void TXT_vAfficheSpecial(char* String, float* a3_Pos)
         else
             g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
 
-        g_ucCurrentNumFont = 0; g_ucCurrentNumTextureFont = 50; g_fCurrentSizeFontW = 1.0f; g_fCurrentSizeFontH = 1.0f; g_fInterLetterRatio = 1.0f;
+        g_ucCurrentNumFont = 0;
+        g_ucCurrentNumTextureFont = 50;
+        g_fCurrentSizeFontW = 1.0f;
+        g_fCurrentSizeFontH = 1.0f;
+        g_fInterLetterRatio = 1.0f;
 
         x1[0] = p->a3_Pos[0] * (float)p_stVpt->dwWidth * 0.001f;
         x1[1] = p->a3_Pos[1] * (float)p_stVpt->dwHeight * 0.001f;
-        TXT_g_StringExtents[2] = x1[0]; TXT_g_StringExtents[0] = x1[0];
-        TXT_g_StringExtents[3] = x1[1]; TXT_g_StringExtents[1] = x1[1];
+        TXT_g_StringExtents[2] = x1[0];
+        TXT_g_StringExtents[0] = x1[0];
+        TXT_g_StringExtents[3] = x1[1];
+        TXT_g_StringExtents[1] = x1[1];
         TXT_g_GettingExtents = 1;
         TXT_vDrawString(p_stVpt, p);
 
         TXT_g_GettingExtents = 0;
-        g_ucCurrentNumTextureFont = 50; g_fCurrentSizeFontW = 1.0f; g_fCurrentSizeFontH = 1.0f; g_fInterLetterRatio = 1.0f; g_ucCurrentNumFont = 0;
+        g_ucCurrentNumTextureFont = 50;
+        g_fCurrentSizeFontW = 1.0f;
+        g_fCurrentSizeFontH = 1.0f;
+        g_fInterLetterRatio = 1.0f;
+        g_ucCurrentNumFont = 0;
 
         x1[0] = TXT_g_StringExtents[0] * 100.0f / (float)p_stVpt->dwWidth - 1.0f;
         x1[1] = TXT_g_StringExtents[1] * 100.0f / (float)p_stVpt->dwHeight - 1.0f;
@@ -1413,8 +1449,12 @@ void TXT_vAfficheSimpleWithColor(GLD_tdstViewportAttributes_* stVpt, char* Strin
 
 void TXT_vAfficheSimpleWithShadow(GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z, unsigned int ulTextColor)
 {
-    unsigned int ulOldDefaultColor = TXT_g_ulDefaultColor; TXT_g_ulDefaultColor = 0xFF010101; TXT_vAfficheSimple(stVpt, String, x + 2.0f, y + 2.0f, z);
-    TXT_g_ulDefaultColor = ulTextColor; TXT_vAfficheSimple(stVpt, String, x, y, z); TXT_g_ulDefaultColor = ulOldDefaultColor;
+    unsigned int ulOldDefaultColor = TXT_g_ulDefaultColor;
+    TXT_g_ulDefaultColor = 0xFF010101;
+    TXT_vAfficheSimple(stVpt, String, x + 2.0f, y + 2.0f, z);
+    TXT_g_ulDefaultColor = ulTextColor;
+    TXT_vAfficheSimple(stVpt, String, x, y, z);
+    TXT_g_ulDefaultColor = ulOldDefaultColor;
 }
 
 void TXT_vRedrawStringByNumber(int Num)
@@ -1443,17 +1483,27 @@ void TXT_vRedrawStringByNumber(int Num)
     else
         g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
 
-    g_ucCurrentNumFont = 0; g_ucCurrentNumTextureFont = 50; g_fCurrentSizeFontW = 1.0f; g_fCurrentSizeFontH = 1.0f; g_fInterLetterRatio = 1.0f;
+    g_ucCurrentNumFont = 0;
+    g_ucCurrentNumTextureFont = 50;
+    g_fCurrentSizeFontW = 1.0f;
+    g_fCurrentSizeFontH = 1.0f;
+    g_fInterLetterRatio = 1.0f;
 
     x1[0] = p->a3_Pos[0] * (float)p_stVpt->dwWidth * 0.001f;
     x1[1] = p->a3_Pos[1] * (float)p_stVpt->dwHeight * 0.001f;
-    TXT_g_StringExtents[2] = x1[0]; TXT_g_StringExtents[0] = x1[0];
-    TXT_g_StringExtents[3] = x1[1]; TXT_g_StringExtents[1] = x1[1];
+    TXT_g_StringExtents[2] = x1[0];
+    TXT_g_StringExtents[0] = x1[0];
+    TXT_g_StringExtents[3] = x1[1];
+    TXT_g_StringExtents[1] = x1[1];
     TXT_g_GettingExtents = 1;
     TXT_vDrawString(p_stVpt, p);
 
     TXT_g_GettingExtents = 0;
-    g_ucCurrentNumTextureFont = 50; g_fCurrentSizeFontW = 1.0f; g_fCurrentSizeFontH = 1.0f; g_fInterLetterRatio = 1.0f; g_ucCurrentNumFont = 0;
+    g_ucCurrentNumTextureFont = 50;
+    g_fCurrentSizeFontW = 1.0f;
+    g_fCurrentSizeFontH = 1.0f;
+    g_fInterLetterRatio = 1.0f;
+    g_ucCurrentNumFont = 0;
 
     x1[0] = TXT_g_StringExtents[0] * 100.0f / (float)p_stVpt->dwWidth - 1.0f;
     x1[1] = TXT_g_StringExtents[1] * 100.0f / (float)p_stVpt->dwHeight - 1.0f;
@@ -1506,17 +1556,27 @@ void TXT_vAfficheSpecialWithTransparency(char* String, float* a3_Pos, float f0_2
         else
             g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
 
-        g_ucCurrentNumFont = 0; g_ucCurrentNumTextureFont = 50; g_fCurrentSizeFontW = 1.0f; g_fCurrentSizeFontH = 1.0f; g_fInterLetterRatio = 1.0f;
+        g_ucCurrentNumFont = 0;
+        g_ucCurrentNumTextureFont = 50;
+        g_fCurrentSizeFontW = 1.0f;
+        g_fCurrentSizeFontH = 1.0f;
+        g_fInterLetterRatio = 1.0f;
 
         x1[0] = p->a3_Pos[0] * (float)p_stVpt->dwWidth * 0.001f;
         x1[1] = p->a3_Pos[1] * (float)p_stVpt->dwHeight * 0.001f;
-        TXT_g_StringExtents[2] = x1[0]; TXT_g_StringExtents[0] = x1[0];
-        TXT_g_StringExtents[3] = x1[1]; TXT_g_StringExtents[1] = x1[1];
+        TXT_g_StringExtents[2] = x1[0];
+        TXT_g_StringExtents[0] = x1[0];
+        TXT_g_StringExtents[3] = x1[1];
+        TXT_g_StringExtents[1] = x1[1];
         TXT_g_GettingExtents = 1;
         TXT_vDrawString(p_stVpt, p);
 
         TXT_g_GettingExtents = 0;
-        g_ucCurrentNumTextureFont = 50; g_fCurrentSizeFontW = 1.0f; g_fCurrentSizeFontH = 1.0f; g_fInterLetterRatio = 1.0f; g_ucCurrentNumFont = 0;
+        g_ucCurrentNumTextureFont = 50;
+        g_fCurrentSizeFontW = 1.0f;
+        g_fCurrentSizeFontH = 1.0f;
+        g_fInterLetterRatio = 1.0f;
+        g_ucCurrentNumFont = 0;
 
         x1[0] = TXT_g_StringExtents[0] * 100.0f / (float)p_stVpt->dwWidth - 1.0f;
         x1[1] = TXT_g_StringExtents[1] * 100.0f / (float)p_stVpt->dwHeight - 1.0f;

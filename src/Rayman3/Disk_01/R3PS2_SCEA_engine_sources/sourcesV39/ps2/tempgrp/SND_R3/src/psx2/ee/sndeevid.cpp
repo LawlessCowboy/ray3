@@ -272,7 +272,9 @@ void SND_VID_fn_vStopVideoSound(void)
 void SND_VID_fn_vInitVideoSound(unsigned int _nbVoices, unsigned int _iFrequency, float _fLinearVolume)
 {
     g_pxBufferAudio = (int)fn_pvMallocInBinaryPreservingTheCurrentMode(0x40000);
-    gs_PosRead = 0; gs_NbBytesInBuffer = 0; gs_TotalSizeReceived = 0;
+    gs_PosRead = 0;
+    gs_NbBytesInBuffer = 0;
+    gs_TotalSizeReceived = 0;
     gs_SoundStarted = 0;
     while (gv_iCD_Opened)
         SND_VID_vClearCop0Register24();
@@ -290,7 +292,8 @@ void SND_VID_fn_vDesinitVideoSound(void)
     gs_SoundStarted = 0;
     delete gs_poRenderer;
     gs_poRenderer = 0;
-    gs_poBox->~CPS2IOPPullDMA(); usnd_free(gs_poBox);
+    gs_poBox->~CPS2IOPPullDMA();
+    usnd_free(gs_poBox);
     gs_poBox = 0;
     usnd_vDeleteCritSect(gs_uiSndVidCritSect);
     fn_vFreeInBinaryPreservingTheCurrentMode((void*)g_pxBufferAudio);

@@ -167,7 +167,8 @@ inline void GAM_vActivateActor(HIE_tdstSuperObject_* hActor, unsigned char bIsAn
     p_stCharacter = hActor->hLinkedObject.p_stCharacter;
     if ((M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 2)) == 1
         && p_stCharacter->h_StandardGame->ucImportance <= g_stEngineStructure.ucCurrentImportance
-        && !((!bIsAnInit || ((M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 1)) && p_stCharacter->h_StandardGame->eInitFlagWhenDeadOrTaken >= 2))
+        && !((!bIsAnInit
+            || ((M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 1)) && p_stCharacter->h_StandardGame->eInitFlagWhenDeadOrTaken >= 2))
              && (M_bGetFlag(p_stCharacter->h_StandardGame->ucMiscFlags, 1)))
         && hActor->hFatherDyn == (HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)
     {
@@ -207,7 +208,9 @@ inline void GAM_vSetSectorActivity(HIE_tdstSuperObject_* hSector, char cActivity
     int i;
 
     SECT_fn_cSetWantedActivity(hSector, cActivity);
-    for (i = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt, hActivityList = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; i--, hActivityList++)
+    for (i = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt,
+        hActivityList = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; i--,
+        hActivityList++)
         SECT_fn_cSetWantedActivity(hActivityList->hPointerOfSectorSO, cActivity);
 }
 
@@ -241,13 +244,17 @@ inline void fn_vDestructFatherSonLinksOfWorld(HIE_tdstSuperObject_* hWorld)
     HIE_tdstSuperObject_* hGrandChild;
     HIE_tdstSuperObject_* hNextGrandChild;
 
-    for (hChild = hWorld->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
+    for (hChild = hWorld->hFirstElementDyn,
+        hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild,
+        hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
     {
         if (hChild->ulTypeOfLinkedObject == 2)
         {
             if (!hChild->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
                 break;
-            for (hGrandChild = hChild->hFirstElementDyn, hNextGrandChild = HIE_fn_hForceGetSuperObjectNextBrother(hGrandChild); hGrandChild != NULL; hGrandChild = hNextGrandChild, hNextGrandChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextGrandChild))
+            for (hGrandChild = hChild->hFirstElementDyn,
+                hNextGrandChild = HIE_fn_hForceGetSuperObjectNextBrother(hGrandChild); hGrandChild != NULL; hGrandChild = hNextGrandChild,
+                hNextGrandChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextGrandChild))
             {
                 if (hGrandChild->ulTypeOfLinkedObject == 2)
                     HIE_fn_vChangeFather(hGrandChild, hWorld, 0);
@@ -412,7 +419,9 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject_* hSuperObj, HIE_tdstSuperObj
             HIE_fn_vPushMatrix(hSuperObj);
             if (hSuperObj == MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))
             {
-                for (hChild = hSuperObj->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
+                for (hChild = hSuperObj->hFirstElementDyn,
+                    hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild,
+                    hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
                 {
                     if (hChild->ulTypeOfLinkedObject == 2)
                     {
@@ -424,7 +433,9 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject_* hSuperObj, HIE_tdstSuperObj
         }
         else
         {
-            for (hChild = hSuperObj->hLastElementDyn, hPrevChild = HIE_fn_hForceGetSuperObjectPrevBrother(hChild); hChild != NULL; hChild = hPrevChild, hPrevChild = HIE_fn_hForceGetSuperObjectPrevBrother(hPrevChild))
+            for (hChild = hSuperObj->hLastElementDyn,
+                hPrevChild = HIE_fn_hForceGetSuperObjectPrevBrother(hChild); hChild != NULL; hChild = hPrevChild,
+                hPrevChild = HIE_fn_hForceGetSuperObjectPrevBrother(hPrevChild))
             {
                 if (hChild->ulTypeOfLinkedObject == 2)
                 {
@@ -437,7 +448,9 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject_* hSuperObj, HIE_tdstSuperObj
     else
     {
         HIE_fn_vPushMatrix(hSuperObj);
-        for (hChild = hSuperObj->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
+        for (hChild = hSuperObj->hFirstElementDyn,
+            hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild,
+            hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
         {
             if (hChild->ulTypeOfLinkedObject == 2)
             {
@@ -474,7 +487,9 @@ void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject_* hSuperObj)
     if (hSprObjCamera != NULL)
         hMainChar = CAM_fn_hCineInfoGetSuperObjectTargeted(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent);
     HIE_fn_vPushMatrix(hSuperObj);
-    for (hChild = hSuperObj->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
+    for (hChild = hSuperObj->hFirstElementDyn,
+        hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild,
+        hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
     {
         if (hChild->ulTypeOfLinkedObject == 2)
         {
@@ -598,7 +613,8 @@ void fn_vEngine(void)
             GAM_vClearCop0Register24();
             hMainChar = CAM_fn_hCineInfoGetSuperObjectTargeted(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent);
             fn_vTreatDynamicHierarchyOfPlatForms((HIE_tdstSuperObject_*)gp_stDynamicWorld);
-            fn_vTreatDynamicHierarchy((HIE_tdstSuperObject_*)gp_stDynamicWorld, hMainChar, (MTH3D_tdstVector_*)&hMainChar->hGlobalMatrix->stTransformMatrix.stCol_3);
+            fn_vTreatDynamicHierarchy((HIE_tdstSuperObject_*)gp_stDynamicWorld, hMainChar,
+                (MTH3D_tdstVector_*)&hMainChar->hGlobalMatrix->stTransformMatrix.stCol_3);
             GAM_vClearCop0Register24();
             if (hSprObjCamera != NULL)
             {
@@ -617,10 +633,14 @@ void fn_vEngine(void)
                     MAT_fn_vCompose(hSprObjCamera->hGlobalMatrix, &g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix, &stTransform);
                     if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(hSprObjCamera))
                     {
-                        GAM_vCopyCurrentSector(hSprObjCamera->hLinkedObject.p_stCharacter, MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()));
-                        fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(hSprObjCamera->hLinkedObject.p_stCharacter->h_SectInfo), hSprObjCamera);
+                        GAM_vCopyCurrentSector(hSprObjCamera->hLinkedObject.p_stCharacter,
+                            MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()));
+                        fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(hSprObjCamera->hLinkedObject.p_stCharacter->h_SectInfo),
+                            hSprObjCamera);
                     }
-                    else if (!(unsigned char)(hSprObjCamera->ulFlags & 0x20) && (!CAM_fn_bSuperObjectIsACamera(hSprObjCamera) || g_stEngineStructure.cCameraMode != 1 || !(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hWork->uwDNMFlags & 0x40)))
+                    else if (!(unsigned char)(hSprObjCamera->ulFlags & 0x20) && (!CAM_fn_bSuperObjectIsACamera(hSprObjCamera)
+                        || g_stEngineStructure.cCameraMode != 1
+                        || !(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hWork->uwDNMFlags & 0x40)))
                     {
                         h_Dynam = hSprObjCamera->hLinkedObject.p_stCharacter->h_Dynam;
                         if (h_Dynam != NULL)
@@ -690,10 +710,13 @@ void fn_vDestructAllFatherSonLinks(void)
     HIE_tdstSuperObject_* hChild;
 
     hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
-    for (hChild = hMainCharacter->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
+    for (hChild = hMainCharacter->hFirstElementDyn,
+        hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild,
+        hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
     {
         if (hChild->ulTypeOfLinkedObject == 2)
-            HIE_fn_vChangeFather(hChild, (HIE_tdstSuperObject_*)gp_stDynamicWorld, hChild->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType);
+            HIE_fn_vChangeFather(hChild, (HIE_tdstSuperObject_*)gp_stDynamicWorld,
+                hChild->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType);
     }
     fn_vDestructFatherSonLinksOfWorld((HIE_tdstSuperObject_*)gp_stDynamicWorld);
     fn_vDestructFatherSonLinksOfWorld((HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld);
@@ -709,7 +732,9 @@ int GAM_fn_lGetNbPersoActive(void)
     hActiveSector = fn_h_SectInfoGetCurrentSector(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter->h_SectInfo);
     lNbPerso = GAM_fn_lGetNbPersoActiveInSector(hActiveSector->hLinkedObject.p_stSector);
     /* permuter: the doubled assignment to i gives retail register allocation */
-    for (i = (i = hActiveSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt), hActivityList = hActiveSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; i--, hActivityList++)    {
+    for (i = (i = hActiveSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt),
+        hActivityList = hActiveSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; i--,
+        hActivityList++)    {
         lNbPerso += GAM_fn_lGetNbPersoActiveInSector(hActivityList->hPointerOfSectorSO->hLinkedObject.p_stSector);
     }
     return lNbPerso;
@@ -720,7 +745,8 @@ unsigned char GAM_fn_bIsCharacterActive(HIE_tdstSuperObject_* hSuperObj)
     /* hFather is not in the debug locals (probably a macro temporary); the cached
        father load is what gives retail's register order. */
     HIE_tdstSuperObject_* hFather = hSuperObj->hFatherDyn;
-    return ((hFather == (HIE_tdstSuperObject_*)gp_stDynamicWorld || hFather->hFatherDyn == (HIE_tdstSuperObject_*)gp_stDynamicWorld) && (M_bGetFlag(((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags, 4) == 1));
+    return ((hFather == (HIE_tdstSuperObject_*)gp_stDynamicWorld || hFather->hFatherDyn == (HIE_tdstSuperObject_*)gp_stDynamicWorld)
+        && (M_bGetFlag(((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags, 4) == 1));
 }
 
 void fn_vClearDynamicHierarchy(HIE_tdstSuperObject_* _hSOCurrentSector)
@@ -732,7 +758,9 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject_* _hSOCurrentSector)
     HIE_tdstSuperObject_* hCharacter;
 
     i = 0;
-    for (hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; i++, hCharacter = hNextCharacter, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
+    for (hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn,
+        hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; i++,
+        hCharacter = hNextCharacter, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
     {
         if (hCharacter->ulTypeOfLinkedObject == 2 && !CAM_fn_bSuperObjectIsACamera(hCharacter))
         {
@@ -753,7 +781,9 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject_* _hSOCurrentSector)
     {
         cCounter = (char)g_stEngineStructure.stEngineTimer.ulTrameNumber;
         _hSOCurrentSector->hLinkedObject.p_stSector->cCounter = cCounter;
-        for (i = _hSOCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt, param0 = _hSOCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; i--, param0++)
+        for (i = _hSOCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsOpt,
+            param0 = _hSOCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementOpt; i > 0; i--,
+            param0++)
             param0->hPointerOfSectorSO->hLinkedObject.p_stSector->cCounter = cCounter;
     }
 }
@@ -858,7 +888,9 @@ void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void)
     HIE_tdstSuperObject_* hNextCharacter;
     HIE_tdstSuperObject_* hCharacter;
 
-    for (hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; hCharacter = hNextCharacter, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
+    for (hCharacter = ((HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn,
+        hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; hCharacter = hNextCharacter,
+        hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
     {
         if (hCharacter->ulTypeOfLinkedObject == 2 && !CAM_fn_bSuperObjectIsACamera(hCharacter))
         {
@@ -911,7 +943,8 @@ void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit)
     HIE_tdstSuperObject_* hCharacter;
 
     cCounter = (char)g_stEngineStructure.stEngineTimer.ulTrameNumber;
-    for (hCharAlwaysActiveNode = fn_hGetFirstAlwaysActiveCharNode(); hCharAlwaysActiveNode != NULL; hCharAlwaysActiveNode = fn_hGetNextAlwaysActiveCharNode(hCharAlwaysActiveNode, 1))
+    for (hCharAlwaysActiveNode = fn_hGetFirstAlwaysActiveCharNode(); hCharAlwaysActiveNode != NULL; hCharAlwaysActiveNode = fn_hGetNextAlwaysActiveCharNode(hCharAlwaysActiveNode,
+        1))
         GAM_vActivateActor(fn_hGetCharacterInAlwaysActiveCharacterNode(hCharAlwaysActiveNode), _bIsAnInit);
     hCharacter = g_stAlways.d_stAlwaysSuperObject;
     p_hGenerator = g_stAlways.d_hAlwaysGenerator;

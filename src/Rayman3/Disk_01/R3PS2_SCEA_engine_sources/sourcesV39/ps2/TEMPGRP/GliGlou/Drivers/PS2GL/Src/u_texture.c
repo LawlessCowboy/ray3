@@ -92,7 +92,15 @@ void TBF_vCreateLevelTRSBloc(void)
 
 void TBF_vClose(void) {
     int Result; Result = -1; if (TBF_g_CurrentFile >= 0) {
-        if (TBF_g_CurrentFile >= 0) { if (TBF_g_UseTBFWriteCache != 0 && TBF_g_CurrentFileBuffer != 0) { sceWrite(TBF_g_CurrentFile, (void*)TBF_g_CurrentFileBuffer, TBF_g_CurrentFileSize); free((void*)TBF_g_CurrentFileBuffer); TBF_g_CurrentFileBuffer = 0; TBF_g_CurrentFileAllocation = 0; TBF_g_CurrentFileSize = 0; } }
+        if (TBF_g_CurrentFile >= 0) {
+            if (TBF_g_UseTBFWriteCache != 0 && TBF_g_CurrentFileBuffer != 0) {
+                sceWrite(TBF_g_CurrentFile, (void*)TBF_g_CurrentFileBuffer, TBF_g_CurrentFileSize);
+                free((void*)TBF_g_CurrentFileBuffer);
+                TBF_g_CurrentFileBuffer = 0;
+                TBF_g_CurrentFileAllocation = 0;
+                TBF_g_CurrentFileSize = 0;
+            }
+        }
         sceClose(TBF_g_CurrentFile);
         Result = -1; } TBF_g_CurrentFile = Result;
 }
@@ -129,9 +137,25 @@ void TBF_vWriteTexture(void* pTextureData, unsigned int SizeX, unsigned int Size
     Header.Flags = Flags;
     Header.SizeX = SizeX;
     Header.SizeY = SizeY;
-    if (TBF_g_UseTBFWriteCache != 0) { TBF_ChangeCacheSize(0x10); } if (TBF_g_UseTBFWriteCache != 0) { memcpy((char*)TBF_g_CurrentFileBuffer + TBF_g_CurrentFileSize, &Header, 0x10); TBF_g_CurrentFileSize += 0x10; } else { sceWrite(TBF_g_CurrentFile, &Header, 0x10); }
+    if (TBF_g_UseTBFWriteCache != 0) {
+        TBF_ChangeCacheSize(0x10);
+    }
+    if (TBF_g_UseTBFWriteCache != 0) {
+        memcpy((char*)TBF_g_CurrentFileBuffer + TBF_g_CurrentFileSize, &Header, 0x10);
+        TBF_g_CurrentFileSize += 0x10;
+    } else {
+        sceWrite(TBF_g_CurrentFile, &Header, 0x10);
+    }
     iDataSize += iPaletteSize;
-    if (TBF_g_UseTBFWriteCache != 0) { TBF_ChangeCacheSize(iDataSize); } if (TBF_g_UseTBFWriteCache != 0) { memcpy((char*)TBF_g_CurrentFileBuffer + TBF_g_CurrentFileSize, pTextureData, iDataSize); TBF_g_CurrentFileSize += iDataSize; } else { sceWrite(TBF_g_CurrentFile, pTextureData, iDataSize); }
+    if (TBF_g_UseTBFWriteCache != 0) {
+        TBF_ChangeCacheSize(iDataSize);
+    }
+    if (TBF_g_UseTBFWriteCache != 0) {
+        memcpy((char*)TBF_g_CurrentFileBuffer + TBF_g_CurrentFileSize, pTextureData, iDataSize);
+        TBF_g_CurrentFileSize += iDataSize;
+    } else {
+        sceWrite(TBF_g_CurrentFile, pTextureData, iDataSize);
+    }
 }
 
 void TBF_vCreateEmptyTexture(void)
@@ -142,7 +166,15 @@ void TBF_vCreateEmptyTexture(void)
         Header.Flags = 0;
         Header.SizeX = 0;
         Header.SizeY = 0;
-        if (TBF_g_UseTBFWriteCache != 0) { TBF_ChangeCacheSize(0x10); } if (TBF_g_UseTBFWriteCache != 0) { memcpy((char*)TBF_g_CurrentFileBuffer + TBF_g_CurrentFileSize, &Header, 0x10); TBF_g_CurrentFileSize += 0x10; } else { sceWrite(TBF_g_CurrentFile, &Header, 0x10); }
+        if (TBF_g_UseTBFWriteCache != 0) {
+            TBF_ChangeCacheSize(0x10);
+        }
+        if (TBF_g_UseTBFWriteCache != 0) {
+            memcpy((char*)TBF_g_CurrentFileBuffer + TBF_g_CurrentFileSize, &Header, 0x10);
+            TBF_g_CurrentFileSize += 0x10;
+        } else {
+            sceWrite(TBF_g_CurrentFile, &Header, 0x10);
+        }
     }
 }
 
@@ -295,7 +327,10 @@ void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTrian
 
     RemainingNbPointsNext = NbPoints;
     pSprDest = (char*)0x70000200 + (CurrentBuffer << 13);
-    if (RemainingNbPointsNext < 60) NbPointsToProcessNext = RemainingNbPointsNext; else NbPointsToProcessNext = 60;
+    if (RemainingNbPointsNext < 60)
+        NbPointsToProcessNext = RemainingNbPointsNext;
+    else
+        NbPointsToProcessNext = 60;
     RemainingNbPointsNext -= NbPointsToProcessNext;
     NbPointsToTransfert = (NbPointsToProcessNext + 3) & ~3;
     GLI_M_DMA_TO_SPR(p_stPoints, pSprDest, NbPointsToTransfert);
@@ -314,7 +349,10 @@ void GLI_vUpdateCharacterVAReal(float (*pDestPV)[4], GEO_tdstElementIndexedTrian
         if (RemainingNbPointsNext)
         {
             pSprDest = (char*)0x70000200 + (CurrentBuffer << 13);
-            if (RemainingNbPointsNext < 60) NbPointsToProcessNext = RemainingNbPointsNext; else NbPointsToProcessNext = 60;
+            if (RemainingNbPointsNext < 60)
+                NbPointsToProcessNext = RemainingNbPointsNext;
+            else
+                NbPointsToProcessNext = 60;
             RemainingNbPointsNext -= NbPointsToProcessNext;
             NbPointsToTransfert = (NbPointsToProcessNext + 3) & ~3;
             GLI_M_DMA_TO_SPR(p_stPoints, pSprDest, NbPointsToTransfert);

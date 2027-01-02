@@ -1485,22 +1485,30 @@ float fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject_* p_SuperObjPerso, WP_td
 
 inline void MAT_M_vGetTranslation(MAT_tdstTransformation_* _hMatrix, MTH3D_tdstVector_* _p_stTrans)
 {
-    ((int*)_p_stTrans)[0] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; ((int*)_p_stTrans)[1] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; ((int*)_p_stTrans)[2] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
+    ((int*)_p_stTrans)[0] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX;
+    ((int*)_p_stTrans)[1] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY;
+    ((int*)_p_stTrans)[2] = *(int*)&((MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
 }
 
 inline void MTH3D_M_vCopyVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
 {
-    ((int*)VectDest)[0] = ((int*)VectA)[0]; ((int*)VectDest)[1] = ((int*)VectA)[1]; ((int*)VectDest)[2] = ((int*)VectA)[2];
+    ((int*)VectDest)[0] = ((int*)VectA)[0];
+    ((int*)VectDest)[1] = ((int*)VectA)[1];
+    ((int*)VectDest)[2] = ((int*)VectA)[2];
 }
 
 inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
-    VectDest->xX = VectA->xX - VectB->xX; VectDest->xY = VectA->xY - VectB->xY; VectDest->xZ = VectA->xZ - VectB->xZ;
+    VectDest->xX = VectA->xX - VectB->xX;
+    VectDest->xY = VectA->xY - VectB->xY;
+    VectDest->xZ = VectA->xZ - VectB->xZ;
 }
 
 inline void MTH3D_M_vSetVectorElements(MTH3D_tdstVector_* VectDest, float x, float y, float z)
 {
-    VectDest->xX = x; VectDest->xY = y; VectDest->xZ = z;
+    VectDest->xX = x;
+    VectDest->xY = y;
+    VectDest->xZ = z;
 }
 
 tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(void);
@@ -1611,7 +1619,8 @@ static inline void MAT_fn_vApplyOnVertexInlined(MTH3D_tdstVector_* VectDest, MAT
     MTH4D_tdstMatrix_* p_stMatrix;
     MTH4D_tdstVector_* p_stVtmp;
 
-    p_stMatrix = &_hTransform->stTransformMatrix; p_stVtmp = &Vtmp;
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    p_stVtmp = &Vtmp;
     *(unsigned int*)&Vtmp.xX = ((unsigned int*)VectA)[0]; *(unsigned int*)&Vtmp.xY = ((unsigned int*)VectA)[1]; *(unsigned int*)&Vtmp.xZ = ((unsigned int*)VectA)[2];
     /* noreorder pins the VU0 block to retail's schedule. */
 asm { .set noreorder }
@@ -1645,7 +1654,8 @@ tdstNodeInterpret_* fn_p_stDistanceToPersoCenter(HIE_tdstSuperObject_* p_SuperOb
     /*type_0x83*/ int hNewSuperObjPerso;
     float xX, xY, xZ;
 
-    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator((p_stTree - 1)->uDummy.uId.eFuncId), p_SuperObjPerso, (HIE_tdstSuperObject_**)&hNewSuperObjPerso);
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator((p_stTree - 1)->uDummy.uId.eFuncId), p_SuperObjPerso,
+        (HIE_tdstSuperObject_**)&hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     p_SuperObjTarget = fn_h_StandardGameGetSuperObject(p_stValue->uDummy.uParam.p_stEngObjValue->h_StandardGame);
     {
@@ -1663,13 +1673,16 @@ tdstNodeInterpret_* fn_p_stDistanceToPersoCenter(HIE_tdstSuperObject_* p_SuperOb
         if (hBoundingSphere2)
         {
             param0 = &stCenter2;
-            MAT_fn_vApplyOnVertexInlined(param0, ((HIE_tdstSuperObject_*)hNewSuperObjPerso)->hGlobalMatrix, (MTH3D_tdstVector_*)&hBoundingSphere2->stCenterPoint);
+            MAT_fn_vApplyOnVertexInlined(param0, ((HIE_tdstSuperObject_*)hNewSuperObjPerso)->hGlobalMatrix,
+                (MTH3D_tdstVector_*)&hBoundingSphere2->stCenterPoint);
         }
         else
         {
             param0 = (MTH3D_tdstVector_*)&((HIE_tdstSuperObject_*)hNewSuperObjPerso)->hGlobalMatrix->stTransformMatrix.stCol_3;
         }
-        xX = p_stCenter1->xX - param0->xX; xY = p_stCenter1->xY - param0->xY; xZ = p_stCenter1->xZ - param0->xZ;
+        xX = p_stCenter1->xX - param0->xX;
+        xY = p_stCenter1->xY - param0->xY;
+        xZ = p_stCenter1->xZ - param0->xZ;
         asm { mula.s xX, xX } asm { madda.s xY, xY } asm { madd.s xZ, xZ, xZ } p_stValue->uDummy.uParam.xValue = MTH_xSqrt(xZ);
         p_stValue->eType = E_vt_Float;
     }
@@ -1689,7 +1702,8 @@ tdstNodeInterpret_* fn_p_stDistanceToPerso(HIE_tdstSuperObject_* p_SuperObjPerso
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     if (p_stValue->uDummy.uParam.xValue == 0)
     {
-        p_stValue->uDummy.uParam.xValue = 3.402822e+38f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = 3.402822e+38f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
     else
@@ -1697,7 +1711,9 @@ tdstNodeInterpret_* fn_p_stDistanceToPerso(HIE_tdstSuperObject_* p_SuperObjPerso
         p_SuperObjTarget = fn_h_StandardGameGetSuperObject(p_stValue->uDummy.uParam.p_stEngObjValue->h_StandardGame);
         p_stVector1 = &p_SuperObjTarget->hGlobalMatrix->stTransformMatrix.stCol_3;
         p_stVector2 = &hNewSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-        xX = p_stVector1->xX - p_stVector2->xX; xY = p_stVector1->xY - p_stVector2->xY; xZ = p_stVector1->xZ - p_stVector2->xZ;
+        xX = p_stVector1->xX - p_stVector2->xX;
+        xY = p_stVector1->xY - p_stVector2->xY;
+        xZ = p_stVector1->xZ - p_stVector2->xZ;
         asm { mula.s xX, xX } asm { madda.s xY, xY } asm { madd.s xZ, xZ, xZ } xDistance = MTH_xSqrt(xZ); p_stValue->uDummy.uParam.xValue = xDistance; p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
@@ -1735,7 +1751,9 @@ void WP_fnv_WayPoint_GetVertex(WP_tdstWayPoint_* _hWayPoint, MTH3D_tdstVector_* 
 
 inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* VectA)
 {
-    float xZ = VectA->xZ; float xX = VectA->xX; float xY = VectA->xY;
+    float xZ = VectA->xZ;
+    float xX = VectA->xX;
+    float xY = VectA->xY;
     asm { mula.s xX, xX } asm { madda.s xY, xY } asm { madd.s xZ, xZ, xZ }
     return MTH_xSqrt(xZ);
 #pragma push
@@ -1789,19 +1807,22 @@ tdstNodeInterpret_* fn_p_stBezierBt3WP(HIE_tdstSuperObject_* p_SuperObjPerso, td
 
     if (xU < 0.0f || xU >= 1.0f)
     {
-        p_stValue->uDummy.uParam.xValue = -1.0f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = -1.0f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
     if (xIncrementStepOfU <= 0.0f || xU >= 1.0f)
     {
-        p_stValue->uDummy.uParam.xValue = -2.0f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = -2.0f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
     if (hNext == NULL || hPrevious == NULL || hCurrent == NULL)
     {
-        p_stValue->uDummy.uParam.xValue = -3.0f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = -3.0f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
@@ -1809,8 +1830,12 @@ tdstNodeInterpret_* fn_p_stBezierBt3WP(HIE_tdstSuperObject_* p_SuperObjPerso, td
     WP_fnv_WayPoint_GetVertex(hCurrent, &stP1);
     WP_fnv_WayPoint_GetVertex(hNext, &stPosNext);
 
-    stP0.xX = stPosPrevious.xX + (stP1.xX - stPosPrevious.xX) / 2.0f; stP0.xY = stPosPrevious.xY + (stP1.xY - stPosPrevious.xY) / 2.0f; stP0.xZ = stPosPrevious.xZ + (stP1.xZ - stPosPrevious.xZ) / 2.0f;
-    stP2.xX = stP1.xX + (stPosNext.xX - stP1.xX) / 2.0f; stP2.xY = stP1.xY + (stPosNext.xY - stP1.xY) / 2.0f; stP2.xZ = stP1.xZ + (stPosNext.xZ - stP1.xZ) / 2.0f;
+    stP0.xX = stPosPrevious.xX + (stP1.xX - stPosPrevious.xX) / 2.0f;
+    stP0.xY = stPosPrevious.xY + (stP1.xY - stPosPrevious.xY) / 2.0f;
+    stP0.xZ = stPosPrevious.xZ + (stP1.xZ - stPosPrevious.xZ) / 2.0f;
+    stP2.xX = stP1.xX + (stPosNext.xX - stP1.xX) / 2.0f;
+    stP2.xY = stP1.xY + (stPosNext.xY - stP1.xY) / 2.0f;
+    stP2.xZ = stP1.xZ + (stPosNext.xZ - stP1.xZ) / 2.0f;
 
     xA = 1.0f - xU;
     xB = 2.0f * xU * xA;
@@ -1838,12 +1863,15 @@ tdstNodeInterpret_* fn_p_stBezierBt3WP(HIE_tdstSuperObject_* p_SuperObjPerso, td
     { xNorm = MTH3D_M_xNormVector(&p_stDirection); if
  (xNorm != 0.0f) { xNorm = 1.0f / xNorm; p_stDirection.xX = xNorm * p_stDirection.xX; p_stDirection.xY = xNorm * p_stDirection.xY; p_stDirection.xZ = xNorm * p_stDirection.xZ; } }
 
-    MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &p_stResult); stParam.eType = E_vt_Vector;
+    MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &p_stResult);
+    stParam.eType = E_vt_Vector;
     fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
-    MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &p_stDirection); stParam.eType = E_vt_Vector;
+    MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &p_stDirection);
+    stParam.eType = E_vt_Vector;
     fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
 
-    p_stValue->uDummy.uParam.xValue = xU; p_stValue->eType = E_vt_Float;
+    p_stValue->uDummy.uParam.xValue = xU;
+    p_stValue->eType = E_vt_Float;
     return p_stTree;
 }
 #pragma pop
@@ -1853,25 +1881,42 @@ float acosf(float x);
 
 inline float MTH3D_M_xDotProductVector(MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
-    float xResult; float xAZ; float xAY; float xBZ; float xBY; float xBX; float xAX;
-    xBZ = VectB->xZ; xAZ = VectA->xZ; xBX = VectB->xX; xBY = VectB->xY; xAY = VectA->xY; xAX = VectA->xX;
+    float xResult;
+    float xAZ;
+    float xAY;
+    float xBZ;
+    float xBY;
+    float xBX;
+    float xAX;
+    xBZ = VectB->xZ;
+    xAZ = VectA->xZ;
+    xBX = VectB->xX;
+    xBY = VectB->xY;
+    xAY = VectA->xY;
+    xAX = VectA->xX;
     asm { mula.s xAX, xBX } asm { madda.s xAY, xBY } asm { madd.s xResult, xAZ, xBZ }
     return xResult;
 }
 
 inline void MTH3D_M_vAddVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA, MTH3D_tdstVector_* VectB)
 {
-    VectDest->xX = VectA->xX + VectB->xX; VectDest->xY = VectA->xY + VectB->xY; VectDest->xZ = VectA->xZ + VectB->xZ;
+    VectDest->xX = VectA->xX + VectB->xX;
+    VectDest->xY = VectA->xY + VectB->xY;
+    VectDest->xZ = VectA->xZ + VectB->xZ;
 }
 
 inline void MTH3D_M_vMulScalarVector(MTH3D_tdstVector_* VectDest, float xScalar, MTH3D_tdstVector_* VectA)
 {
-    VectDest->xX = xScalar * VectA->xX; VectDest->xY = xScalar * VectA->xY; VectDest->xZ = xScalar * VectA->xZ;
+    VectDest->xX = xScalar * VectA->xX;
+    VectDest->xY = xScalar * VectA->xY;
+    VectDest->xZ = xScalar * VectA->xZ;
 }
 
 inline void MTH3D_M_vNegVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstVector_* VectA)
 {
-    VectDest->xX = -VectA->xX; VectDest->xY = -VectA->xY; VectDest->xZ = -VectA->xZ;
+    VectDest->xX = -VectA->xX;
+    VectDest->xY = -VectA->xY;
+    VectDest->xZ = -VectA->xZ;
 }
 
 inline float MTH_xMulSubMul(float _xA, float _xB, float _xC, float _xD)
@@ -1892,12 +1937,20 @@ inline void MTH3D_M_vCrossProductVector(MTH3D_tdstVector_* VectDest, MTH3D_tdstV
 inline void MTH3D_M_vMulScalarVectorInPlace(MTH3D_tdstVector_* VectDest, float xScalar, MTH3D_tdstVector_* VectA)
 {
     float* p_xD = (float*)VectDest; /* unused: keeps the normalised vector in memory, as retail does */
-    VectDest->xX = xScalar * VectA->xX; VectDest->xY = xScalar * VectA->xY; VectDest->xZ = xScalar * VectA->xZ;
+    VectDest->xX = xScalar * VectA->xX;
+    VectDest->xY = xScalar * VectA->xY;
+    VectDest->xZ = xScalar * VectA->xZ;
 }
 
 inline float MTH3D_M_xSqrVector(MTH3D_tdstVector_* VectA)
 {
-    float xX; float xZ; float xY; float xResult; xZ = VectA->xZ; xX = VectA->xX; xY = VectA->xY;
+    float xX;
+    float xZ;
+    float xY;
+    float xResult;
+    xZ = VectA->xZ;
+    xX = VectA->xX;
+    xY = VectA->xY;
     asm { mula.s xX, xX } asm { madda.s xY, xY } asm { madd.s xResult, xZ, xZ }
     return xResult;
 }
@@ -1965,7 +2018,8 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
 
     if (hNext == NULL || hPrevious == NULL || hCurrent == NULL)
     {
-        p_stValue->uDummy.uParam.xValue = -10.0f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = -10.0f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
@@ -2014,39 +2068,48 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
 
     if (xDP1 < xRadiusPrevious)
     {
-        p_stValue->uDummy.uParam.xValue = -3.0f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = -3.0f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
     if (xDC2 < xRadiusNext)
     {
-        p_stValue->uDummy.uParam.xValue = 3.0f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = 3.0f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
     if ((xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 > xRadius) || (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 > xRadius))
     {
-        p_stValue->uDummy.uParam.xValue = 4.0f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = 4.0f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
     if (xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 < xRadius)
     {
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV1); stParam.eType = E_vt_Vector;
+        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV1);
+        stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stV1); stParam.eType = E_vt_Vector;
+        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stV1);
+        stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
-        p_stValue->uDummy.uParam.xValue = -2.0f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = -2.0f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
     if (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 < xRadius)
     {
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV2); stParam.eType = E_vt_Vector;
+        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV2);
+        stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stV2); stParam.eType = E_vt_Vector;
+        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stV2);
+        stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
-        p_stValue->uDummy.uParam.xValue = 2.0f; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = 2.0f;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 
@@ -2069,7 +2132,8 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
         }
         else
         {
-            p_stValue->uDummy.uParam.xValue = -11.0f; p_stValue->eType = E_vt_Float;
+            p_stValue->uDummy.uParam.xValue = -11.0f;
+            p_stValue->eType = E_vt_Float;
             return p_stTree;
         }
 
@@ -2096,19 +2160,23 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
         }
         else
         {
-            p_stValue->uDummy.uParam.xValue = -12.0f; p_stValue->eType = E_vt_Float;
+            p_stValue->uDummy.uParam.xValue = -12.0f;
+            p_stValue->eType = E_vt_Float;
             return p_stTree;
         }
 
         MTH3D_M_vMulScalarVector(&stRadiusVec, xTimeParameter, &stRadiusVec);
         MTH3D_M_vAddVector(&stProjCharPos, &stCenter, &stRadiusVec);
 
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stProjCharPos); stParam.eType = E_vt_Vector;
+        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stProjCharPos);
+        stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stSighting); stParam.eType = E_vt_Vector;
+        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stSighting);
+        stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
 
-        p_stValue->uDummy.uParam.xValue = xReturnValue; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = xReturnValue;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
     else
@@ -2121,18 +2189,22 @@ tdstNodeInterpret_* fn_p_stInterpolationBt3WP(HIE_tdstSuperObject_* p_SuperObjPe
             xReturnValue = xDP1 / (2.0f * xRadius);
             MTH3D_M_vMulScalarVector(&stPV1, xRadius, &stV1);
             MTH3D_M_vAddVector(&stPV1, &stPV1, &stPosCurrent);
-            MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV1); stParam.eType = E_vt_Vector;
+            MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPV1);
+            stParam.eType = E_vt_Vector;
             fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
         }
         else
         {
-            MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPosCurrent); stParam.eType = E_vt_Vector;
+            MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stPosCurrent);
+            stParam.eType = E_vt_Vector;
             fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
         }
-        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stV1); stParam.eType = E_vt_Vector;
+        MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &stV1);
+        stParam.eType = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
 
-        p_stValue->uDummy.uParam.xValue = xReturnValue; p_stValue->eType = E_vt_Float;
+        p_stValue->uDummy.uParam.xValue = xReturnValue;
+        p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
 }
@@ -2153,12 +2225,16 @@ tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(HIE_tdstSuperObject_* p_SuperOb
         }
         else
         {
-            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &hWP->m_stVertex); p_stValue->eType = E_vt_Vector;
+            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &hWP->m_stVertex);
+            p_stValue->eType = E_vt_Vector;
         }
     }
     else
     {
-        p_stValue->uDummy.uParam.stVectorValue.xX = 0.0f; p_stValue->uDummy.uParam.stVectorValue.xY = 0.0f; p_stValue->uDummy.uParam.stVectorValue.xZ = 0.0f; p_stValue->eType = E_vt_Vector;
+        p_stValue->uDummy.uParam.stVectorValue.xX = 0.0f;
+        p_stValue->uDummy.uParam.stVectorValue.xY = 0.0f;
+        p_stValue->uDummy.uParam.stVectorValue.xZ = 0.0f;
+        p_stValue->eType = E_vt_Vector;
     }
     return p_stTree;
 }
@@ -2211,7 +2287,8 @@ tdstNodeInterpret_* fn_p_stDistanceFunction(HIE_tdstSuperObject_* p_SuperObjPers
 
     case eFunc_DistanceToWP:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        p_stValue->uDummy.uParam.xValue = fn_xDistanceBetweenPersoAndWP((HIE_tdstSuperObject_*)hNewSuperObjPerso, p_stValue->uDummy.uParam.m_hWayPoint);
+        p_stValue->uDummy.uParam.xValue = fn_xDistanceBetweenPersoAndWP((HIE_tdstSuperObject_*)hNewSuperObjPerso,
+            p_stValue->uDummy.uParam.m_hWayPoint);
         p_stValue->eType = E_vt_Float;
         return p_stTree;
 
@@ -2313,14 +2390,16 @@ tdstNodeInterpret_* fn_p_stMathFunctionInt(HIE_tdstSuperObject_* p_SuperObjPerso
         break;
     case eFunc_RandomInt:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lFirstValue = RND_fn_lGetLongRandomValue(0, lFirstValue, (p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue);
+        lFirstValue = RND_fn_lGetLongRandomValue(0, lFirstValue,
+            (p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue);
         break;
     default:
         p_stValue->uDummy.uParam.lValue = lFirstValue;
         p_stValue->eType = E_vt_Integer;
         return p_stTree;
     }
-    p_stValue->uDummy.uParam.lValue = lFirstValue; p_stValue->eType = E_vt_Integer;
+    p_stValue->uDummy.uParam.lValue = lFirstValue;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -2364,7 +2443,8 @@ tdstNodeInterpret_* fn_p_stMathFunctionReal(HIE_tdstSuperObject_* p_SuperObjPers
         break;
     case eFunc_RandomReal:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        xFirstReal = RND_fn_xGetRealRandomValue(0, xFirstReal, (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue);
+        xFirstReal = RND_fn_xGetRealRandomValue(0, xFirstReal,
+            (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue);
         break;
     case eFunc_Sign:
         xFirstReal = (xFirstReal < 0.0f) ? -1.0f : ((xFirstReal > 0.0f) ? 1.0f : 0.0f);
@@ -2391,11 +2471,13 @@ tdstNodeInterpret_* fn_p_stMathFunctionReal(HIE_tdstSuperObject_* p_SuperObjPers
         break;
     case eFunc_MinimumReal:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        xFirstReal = MTH_M_xMin(xFirstReal, (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue);
+        xFirstReal = MTH_M_xMin(xFirstReal,
+            (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue);
         break;
     case eFunc_MaximumReal:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        xFirstReal = MTH_M_xMax(xFirstReal, (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue);
+        xFirstReal = MTH_M_xMax(xFirstReal,
+            (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue);
         break;
     case eFunc_DegreeToRadian:
         xFirstReal = 0.017453292f * xFirstReal;
@@ -2424,7 +2506,8 @@ tdstNodeInterpret_* fn_p_stMathFunctionReal(HIE_tdstSuperObject_* p_SuperObjPers
         p_stValue->eType = E_vt_Float;
         return p_stTree;
     }
-    p_stValue->uDummy.uParam.xValue = xFirstReal; p_stValue->eType = E_vt_Float;
+    p_stValue->uDummy.uParam.xValue = xFirstReal;
+    p_stValue->eType = E_vt_Float;
     return p_stTree;
 }
 
@@ -2510,15 +2593,23 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
         if (xAngle != 0.0f)
         {
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-            { float xHalf = 0.5f; xTmp = -xHalf; xAngle = (0.017453292f * xAngle) * xTmp; }
-            p_stValue->uDummy.uParam.stVectorValue.xX = p_stValue->uDummy.uParam.stVectorValue.xX * sinf(xAngle); p_stValue->uDummy.uParam.stVectorValue.xY = p_stValue->uDummy.uParam.stVectorValue.xY * sinf(xAngle); p_stValue->uDummy.uParam.stVectorValue.xZ = p_stValue->uDummy.uParam.stVectorValue.xZ * sinf(xAngle);
-            MAT_fn_vQuatToMatrix(&stMatrix, p_stValue->uDummy.uParam.stVectorValue.xX, p_stValue->uDummy.uParam.stVectorValue.xY, p_stValue->uDummy.uParam.stVectorValue.xZ, cosf(xAngle));
+            {
+                float xHalf = 0.5f;
+                xTmp = -xHalf;
+                xAngle = (0.017453292f * xAngle) * xTmp;
+            }
+            p_stValue->uDummy.uParam.stVectorValue.xX = p_stValue->uDummy.uParam.stVectorValue.xX * sinf(xAngle);
+            p_stValue->uDummy.uParam.stVectorValue.xY = p_stValue->uDummy.uParam.stVectorValue.xY * sinf(xAngle);
+            p_stValue->uDummy.uParam.stVectorValue.xZ = p_stValue->uDummy.uParam.stVectorValue.xZ * sinf(xAngle);
+            MAT_fn_vQuatToMatrix(&stMatrix, p_stValue->uDummy.uParam.stVectorValue.xX, p_stValue->uDummy.uParam.stVectorValue.xY,
+                p_stValue->uDummy.uParam.stVectorValue.xZ, cosf(xAngle));
             MTH3D_M_vMulMatrixVector(&p_stValue->uDummy.uParam.stVectorValue, &stMatrix, &stRotated);
         }
         else
         {
             p_stTree = fn_p_stSkipThisArgument(p_stTree);
-            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stRotated); p_stValue->eType = E_vt_Vector;
+            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stRotated);
+            p_stValue->eType = E_vt_Vector;
         }
         return p_stTree;
 
@@ -2533,7 +2624,8 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
         else
         {
-                switch (MTH_M_xRealToLong(0.5f + (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (1000.0f * g_stEngineStructure.stEngineTimer.xFrameLength)))
+                switch (MTH_M_xRealToLong(0.5f
+                    + (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (1000.0f * g_stEngineStructure.stEngineTimer.xFrameLength)))
                 {
                 case 1:
                     break;
@@ -2562,18 +2654,35 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
         }
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         MTH3D_M_vSubVector(&stV1, &stV1, &p_stValue->uDummy.uParam.stVectorValue);
-        stV1.xX = xScalar * stV1.xX; stV1.xY = xScalar * stV1.xY; stV1.xZ = xScalar * stV1.xZ;
-        p_stValue->uDummy.uParam.stVectorValue.xX = stV1.xX + p_stValue->uDummy.uParam.stVectorValue.xX; p_stValue->uDummy.uParam.stVectorValue.xY = stV1.xY + p_stValue->uDummy.uParam.stVectorValue.xY; p_stValue->uDummy.uParam.stVectorValue.xZ = stV1.xZ + p_stValue->uDummy.uParam.stVectorValue.xZ;
+        stV1.xX = xScalar * stV1.xX;
+        stV1.xY = xScalar * stV1.xY;
+        stV1.xZ = xScalar * stV1.xZ;
+        p_stValue->uDummy.uParam.stVectorValue.xX = stV1.xX + p_stValue->uDummy.uParam.stVectorValue.xX;
+        p_stValue->uDummy.uParam.stVectorValue.xY = stV1.xY + p_stValue->uDummy.uParam.stVectorValue.xY;
+        p_stValue->uDummy.uParam.stVectorValue.xZ = stV1.xZ + p_stValue->uDummy.uParam.stVectorValue.xZ;
         return p_stTree;
 
     case eFunc_VectorContribution:
         stProjectedVector = p_stValue->uDummy.uParam.stVectorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        if (p_stValue->uDummy.uParam.stVectorValue.xX != 0.0f || p_stValue->uDummy.uParam.stVectorValue.xY != 0.0f || p_stValue->uDummy.uParam.stVectorValue.xZ != 0.0f)
+        if (p_stValue->uDummy.uParam.stVectorValue.xX != 0.0f || p_stValue->uDummy.uParam.stVectorValue.xY != 0.0f
+            || p_stValue->uDummy.uParam.stVectorValue.xZ != 0.0f)
         {
-            xNorm = MTH_xSqrt(MTH_xSqr3(p_stValue->uDummy.uParam.stVectorValue.xX, p_stValue->uDummy.uParam.stVectorValue.xY, p_stValue->uDummy.uParam.stVectorValue.xZ)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; p_stValue->uDummy.uParam.stVectorValue.xX = xNorm * p_stValue->uDummy.uParam.stVectorValue.xX; p_stValue->uDummy.uParam.stVectorValue.xY = xNorm * p_stValue->uDummy.uParam.stVectorValue.xY; p_stValue->uDummy.uParam.stVectorValue.xZ = xNorm * p_stValue->uDummy.uParam.stVectorValue.xZ; }
-            xScalar = MTH_xDot3(p_stValue->uDummy.uParam.stVectorValue.xX, stProjectedVector.xX, p_stValue->uDummy.uParam.stVectorValue.xY, stProjectedVector.xY, p_stValue->uDummy.uParam.stVectorValue.xZ, stProjectedVector.xZ);
-            p_stValue->uDummy.uParam.stVectorValue.xX = xScalar * p_stValue->uDummy.uParam.stVectorValue.xX; p_stValue->uDummy.uParam.stVectorValue.xY = xScalar * p_stValue->uDummy.uParam.stVectorValue.xY; p_stValue->uDummy.uParam.stVectorValue.xZ = xScalar * p_stValue->uDummy.uParam.stVectorValue.xZ;
+            xNorm = MTH_xSqrt(MTH_xSqr3(p_stValue->uDummy.uParam.stVectorValue.xX, p_stValue->uDummy.uParam.stVectorValue.xY,
+                p_stValue->uDummy.uParam.stVectorValue.xZ));
+            if (xNorm != 0.0f)
+            {
+                xNorm = 1.0f / xNorm;
+                p_stValue->uDummy.uParam.stVectorValue.xX = xNorm * p_stValue->uDummy.uParam.stVectorValue.xX;
+                p_stValue->uDummy.uParam.stVectorValue.xY = xNorm * p_stValue->uDummy.uParam.stVectorValue.xY;
+                p_stValue->uDummy.uParam.stVectorValue.xZ = xNorm * p_stValue->uDummy.uParam.stVectorValue.xZ;
+            }
+            xScalar = MTH_xDot3(p_stValue->uDummy.uParam.stVectorValue.xX, stProjectedVector.xX,
+                p_stValue->uDummy.uParam.stVectorValue.xY, stProjectedVector.xY, p_stValue->uDummy.uParam.stVectorValue.xZ,
+                stProjectedVector.xZ);
+            p_stValue->uDummy.uParam.stVectorValue.xX = xScalar * p_stValue->uDummy.uParam.stVectorValue.xX;
+            p_stValue->uDummy.uParam.stVectorValue.xY = xScalar * p_stValue->uDummy.uParam.stVectorValue.xY;
+            p_stValue->uDummy.uParam.stVectorValue.xZ = xScalar * p_stValue->uDummy.uParam.stVectorValue.xZ;
         }
         else
         {
@@ -2585,14 +2694,19 @@ tdstNodeInterpret_* fn_p_stVectorFunction(HIE_tdstSuperObject_* p_SuperObjPerso,
         stVertex = p_stValue->uDummy.uParam.stVectorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         xScalar = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
-        stVertex.xX = xScalar * stVertex.xX; stVertex.xY = xScalar * stVertex.xY; stVertex.xZ = xScalar * stVertex.xZ;
-        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVertex); p_stValue->eType = E_vt_Vector;
+        stVertex.xX = xScalar * stVertex.xX;
+        stVertex.xY = xScalar * stVertex.xY;
+        stVertex.xZ = xScalar * stVertex.xZ;
+        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVertex);
+        p_stValue->eType = E_vt_Vector;
         return p_stTree;
 
     case eFunc_GetVectorNorm:
         {
             float xX, xY, xZ;
-            xX = p_stValue->uDummy.uParam.stVectorValue.xX; xY = p_stValue->uDummy.uParam.stVectorValue.xY; xZ = p_stValue->uDummy.uParam.stVectorValue.xZ;
+            xX = p_stValue->uDummy.uParam.stVectorValue.xX;
+            xY = p_stValue->uDummy.uParam.stVectorValue.xY;
+            xZ = p_stValue->uDummy.uParam.stVectorValue.xZ;
             asm { mula.s xX, xX } asm { madda.s xY, xY } asm { madd.s xX, xZ, xZ } p_stValue->uDummy.uParam.xValue = MTH_xSqrt(xX);
             p_stValue->eType = E_vt_Float;
         }
@@ -2615,7 +2729,8 @@ tdstNodeInterpret_* fn_p_stRealFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     xValue2 = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
 
-    iNbFrames = MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (g_stEngineStructure.stEngineTimer.xFrameLength * 1000.0f) + 0.5f);
+    iNbFrames = MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (g_stEngineStructure.stEngineTimer.xFrameLength * 1000.0f)
+        + 0.5f);
     switch (iNbFrames)
     {
     case 1:
@@ -2666,13 +2781,15 @@ tdstNodeInterpret_* fn_p_stHitPointsAndHitPointsMaxFunction(HIE_tdstSuperObject_
 
     case eFunc_AddAndGetHitPoints:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        fn_vAddHitPoints(p_stObject, (unsigned char)((p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue));
+        fn_vAddHitPoints(p_stObject,
+            (unsigned char)((p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue));
         lValue = fn_ucGetHitPoints(p_stObject);
         break;
 
     case eFunc_SubAndGetHitPoints:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lValue = fn_ucSubHitPoints(p_stObject, (unsigned char)((p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue));
+        lValue = fn_ucSubHitPoints(p_stObject,
+            (unsigned char)((p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue));
         break;
 
     case eFunc_GetHitPointsMax:
@@ -2681,13 +2798,15 @@ tdstNodeInterpret_* fn_p_stHitPointsAndHitPointsMaxFunction(HIE_tdstSuperObject_
 
     case eFunc_AddAndGetHitPointsMax:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        fn_vAddHitPointsMax(p_stObject, (unsigned char)((p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue));
+        fn_vAddHitPointsMax(p_stObject,
+            (unsigned char)((p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue));
         lValue = fn_ucGetHitPointsMax(p_stObject);
         break;
 
     case eFunc_SubAndGetHitPointsMax:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lValue = fn_ucSubHitPointsMax(p_stObject, (unsigned char)((p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue));
+        lValue = fn_ucSubHitPointsMax(p_stObject,
+            (unsigned char)((p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue));
         break;
 
     default:
@@ -2741,7 +2860,8 @@ tdstNodeInterpret_* fn_p_stListFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
     {
     case eFunc_GivePersoInList:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        p_stValue->uDummy.uParam.p_stEngObjValue = (fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue) == NULL) ? NULL : ((fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue)->ulTypeOfLinkedObject != 2) ? NULL : fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue)->hLinkedObject.p_stCharacter);
+        p_stValue->uDummy.uParam.p_stEngObjValue = (fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue) == NULL) ? NULL : ((fn_p_stGetPersoInList(p_stList,
+            p_stValue->uDummy.uParam.ucValue)->ulTypeOfLinkedObject != 2) ? NULL : fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue)->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     case eFunc_ListSize:
@@ -2776,7 +2896,8 @@ tdstNodeInterpret_* fn_p_stInputFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
     case eFunc_InputAnalogicValueV:
     case eFunc_InputRealAnalogicValueV:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue),
+            &hJoystickAxeX, &hJoystickAxeY);
         if (eFuncId == eFunc_InputAnalogicValueV)
         {
             p_stValue->uDummy.uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
@@ -2791,7 +2912,8 @@ tdstNodeInterpret_* fn_p_stInputFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
     case eFunc_InputAnalogicValueZ:
     case eFunc_InputRealAnalogicValueZ:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue),
+            &hJoystickAxeX, &hJoystickAxeY);
         if (eFuncId == eFunc_InputAnalogicValueZ)
         {
             p_stValue->uDummy.uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
@@ -2805,12 +2927,14 @@ tdstNodeInterpret_* fn_p_stInputFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
         break;
     case eFunc_InputAnalogicValue2:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue),
+            &hJoystickAxeX, &hJoystickAxeY);
         break;
     case eFunc_InputAnalogicValueX:
     case eFunc_InputRealAnalogicValueX:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue),
+            &hJoystickAxeX, &hJoystickAxeY);
         if (eFuncId == eFunc_InputAnalogicValueX)
         {
             p_stValue->uDummy.uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
@@ -2825,7 +2949,8 @@ tdstNodeInterpret_* fn_p_stInputFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
     case eFunc_InputAnalogicValueY:
     case eFunc_InputRealAnalogicValueY:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
+        IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue),
+            &hJoystickAxeX, &hJoystickAxeY);
         if (eFuncId == eFunc_InputAnalogicValueY)
         {
             p_stValue->uDummy.uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
@@ -2877,7 +3002,8 @@ tdstNodeInterpret_* fn_p_stMiscFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
     switch (eFuncId)
     {
     case eFunc_GetSubMapId:
-        p_stValue->uDummy.uParam.lValue = (fn_lGetSubMapNumber() & 0xFFFF0000) >> 16; p_stValue->eType = E_vt_Integer;
+        p_stValue->uDummy.uParam.lValue = (fn_lGetSubMapNumber() & 0xFFFF0000) >> 16;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     case eFunc_GetGlobalCounter:
         p_stValue->uDummy.uParam.lValue = g_stEngineStructure.ucLevelGlobalCounter;
@@ -2886,7 +3012,8 @@ tdstNodeInterpret_* fn_p_stMiscFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
     case eFunc_CountGeneratedObjects:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lNbAlways = fn_ulGetNumberOfAlwaysBelongingToMe(fn_h_StandardGameGetSuperObject(p_stValue->uDummy.uParam.p_stEngObjValue->h_StandardGame));
-        p_stValue->uDummy.uParam.lValue = lNbAlways; p_stValue->eType = E_vt_Integer;
+        p_stValue->uDummy.uParam.lValue = lNbAlways;
+        p_stValue->eType = E_vt_Integer;
         return p_stTree;
     case eFunc_CastIntegerToChannel:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
@@ -2903,7 +3030,10 @@ tdstNodeInterpret_* fn_p_stMiscFunction(HIE_tdstSuperObject_* p_SuperObjPerso, t
             {
                 int otModel = p_stEngineObject->h_StandardGame->otObjectModelType;
                 MAT_fn_vSetIdentity(&stMatrix);
-                if (stMatrix.eType == MAT_eTransform_Identity) stMatrix.eType = MAT_eTransform_Translation; MAT_M_vSetTranslation(&stMatrix.stTransformMatrix.stCol_3, &p_stValue->uDummy.uParam.stVectorValue); stMatrix.stTransformMatrix.stCol_3.xW = 1.0f;
+                if (stMatrix.eType == MAT_eTransform_Identity)
+                    stMatrix.eType = MAT_eTransform_Translation;
+                MAT_M_vSetTranslation(&stMatrix.stTransformMatrix.stCol_3, &p_stValue->uDummy.uParam.stVectorValue);
+                stMatrix.stTransformMatrix.stCol_3.xW = 1.0f;
                 p_SuperObjPersoGenerated = fn_p_stAllocateAlways(otModel, gp_stDynamicWorld, p_SuperObjPerso, 0, &stMatrix);
             }
         }
@@ -2944,7 +3074,8 @@ tdstNodeInterpret_* fn_p_stGameMaterialFunction(HIE_tdstSuperObject_* p_SuperObj
                     xMask = 0;
                     if ((int)hMaterialCollide != -1)
                         xMask = GMT_fn_hGetCollideMaterialIdentifier(hMaterialCollide);
-                    p_stValue->uDummy.uParam.ulValue = xMask; p_stValue->eType = E_vt_Mask;
+                    p_stValue->uDummy.uParam.ulValue = xMask;
+                    p_stValue->eType = E_vt_Mask;
                 }
             }
             else
@@ -2993,7 +3124,8 @@ tdstNodeInterpret_* fn_p_stVisualMaterialFunction(HIE_tdstSuperObject_* p_SuperO
             return p_stTree;
         case eFunc_GetVMTSpecularExponent:
             GLI_xGetMaterialSpecularCoef(hVisualMaterial, &lValue, &stColor);
-            p_stValue->uDummy.uParam.lValue = lValue; p_stValue->eType = E_vt_Integer;
+            p_stValue->uDummy.uParam.lValue = lValue;
+            p_stValue->eType = E_vt_Integer;
             return p_stTree;
         case eFunc_GetVMTDiffuseCoef:
             GLI_xGetMaterialDiffuseCoef(hVisualMaterial, &stColor);
@@ -3005,11 +3137,13 @@ tdstNodeInterpret_* fn_p_stVisualMaterialFunction(HIE_tdstSuperObject_* p_SuperO
             return p_stTree;
         case eFunc_GetVMTTextureScrollingCoefU:
             GLI_xGetMaterialTextureScrollingCoef(hVisualMaterial, 0, &lValue, &fU, &fV);
-            p_stValue->uDummy.uParam.xValue = fU; p_stValue->eType = E_vt_Float;
+            p_stValue->uDummy.uParam.xValue = fU;
+            p_stValue->eType = E_vt_Float;
             return p_stTree;
         case eFunc_GetVMTTextureScrollingCoefV:
             GLI_xGetMaterialTextureScrollingCoef(hVisualMaterial, 0, &lValue, &fU, &fV);
-            p_stValue->uDummy.uParam.xValue = fV; p_stValue->eType = E_vt_Float;
+            p_stValue->uDummy.uParam.xValue = fV;
+            p_stValue->eType = E_vt_Float;
             return p_stTree;
         case eFunc_GetVMTFrame:
             p_stValue->uDummy.uParam.lValue = GLI_lGetCurrentAnimatedTextureNumber(hVisualMaterial);
@@ -3022,7 +3156,8 @@ tdstNodeInterpret_* fn_p_stVisualMaterialFunction(HIE_tdstSuperObject_* p_SuperO
         }
     }
 
-    p_stValue->uDummy.uParam.lValue = 0; p_stValue->eType = E_vt_Integer;
+    p_stValue->uDummy.uParam.lValue = 0;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -3056,10 +3191,22 @@ int fn_lAddColor(int color1, int color2)
     b = c1.Component.Blue + c2.Component.Green;
     a = c1.Component.Alpha + c2.Component.Alpha;
 
-    if (r < 0) r = 0; else if (r > 100) r = 100;
-    if (g < 0) g = 0; else if (g > 100) g = 100;
-    if (b < 0) b = 0; else if (b > 100) b = 100;
-    if (a < 0) a = 0; else if (a > 100) a = 100;
+    if (r < 0)
+        r = 0;
+    else if (r > 100)
+        r = 100;
+    if (g < 0)
+        g = 0;
+    else if (g > 100)
+        g = 100;
+    if (b < 0)
+        b = 0;
+    else if (b > 100)
+        b = 100;
+    if (a < 0)
+        a = 0;
+    else if (a > 100)
+        a = 100;
 
     c3.Component.Red = r;
     c3.Component.Green = g;
@@ -3118,33 +3265,43 @@ tdstNodeInterpret_* fn_p_stColorFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
         p_stTree = fn_p_stEvalRGB(p_SuperObjPerso, p_stTree, p_stValue);
         return p_stTree;
     case eFunc_AddColor:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue); color1 = p_stValue->uDummy.uParam.ColorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, p_stValue->uDummy.uParam.ColorValue); p_stValue->eType = E_vt_Color;
+        color1 = p_stValue->uDummy.uParam.ColorValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, p_stValue->uDummy.uParam.ColorValue);
+        p_stValue->eType = E_vt_Color;
         return p_stTree;
     case eFunc_AddRed:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue); color1 = p_stValue->uDummy.uParam.ColorValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        color1 = p_stValue->uDummy.uParam.ColorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         rgba.Component.Red = (p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue;
-        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, rgba.Color); p_stValue->eType = E_vt_Color;
+        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, rgba.Color);
+        p_stValue->eType = E_vt_Color;
         return p_stTree;
     case eFunc_AddGreen:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue); color1 = p_stValue->uDummy.uParam.ColorValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        color1 = p_stValue->uDummy.uParam.ColorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         rgba.Component.Green = (p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue;
-        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, rgba.Color); p_stValue->eType = E_vt_Color;
+        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, rgba.Color);
+        p_stValue->eType = E_vt_Color;
         return p_stTree;
     case eFunc_AddBlue:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue); color1 = p_stValue->uDummy.uParam.ColorValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        color1 = p_stValue->uDummy.uParam.ColorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         rgba.Component.Blue = (p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue;
-        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, rgba.Color); p_stValue->eType = E_vt_Color;
+        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, rgba.Color);
+        p_stValue->eType = E_vt_Color;
         return p_stTree;
     case eFunc_AddAlpha:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue); color1 = p_stValue->uDummy.uParam.ColorValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        color1 = p_stValue->uDummy.uParam.ColorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         rgba.Component.Alpha = (p_stValue->eType == E_vt_Float) ? MTH_M_xRealToLong(p_stValue->uDummy.uParam.xValue) : p_stValue->uDummy.uParam.lValue;
-        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, rgba.Color); p_stValue->eType = E_vt_Color;
+        p_stValue->uDummy.uParam.ColorValue = fn_lAddColor(color1, rgba.Color);
+        p_stValue->eType = E_vt_Color;
         return p_stTree;
     case eFunc_ColorRed:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
@@ -3164,8 +3321,12 @@ tdstNodeInterpret_* fn_p_stColorFunction(HIE_tdstSuperObject_* p_SuperObjPerso, 
         break;
     }
 
-    if (lValue < 0) lValue = 0; else if (lValue > 100) lValue = 100;
-    p_stValue->uDummy.uParam.lValue = lValue; p_stValue->eType = E_vt_Integer;
+    if (lValue < 0)
+        lValue = 0;
+    else if (lValue > 100)
+        lValue = 100;
+    p_stValue->uDummy.uParam.lValue = lValue;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -3193,7 +3354,8 @@ tdstNodeInterpret_* fn_p_st_SPO_GetDrawFlag(HIE_tdstSuperObject_* p_SuperObjPers
 
 tdstNodeInterpret_* fn_p_stGetFrameLength(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.xValue = g_stEngineStructure.stEngineTimer.xFrameLength; p_stValue->eType = E_vt_Float;
+    p_stValue->uDummy.uParam.xValue = g_stEngineStructure.stEngineTimer.xFrameLength;
+    p_stValue->eType = E_vt_Float;
     return p_stTree;
 }
 
@@ -3222,7 +3384,9 @@ void fn_vReinitActors(HIE_tdstSuperObject_* hSuperObj)
             fn_vReinitAIWithFlags(hBrain->p_stMind, 0);
     }
     else
-        for (hChild = HIE_fn_hGetSuperObjectFirstChild(hSuperObj), hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild))
+        for (hChild = HIE_fn_hGetSuperObjectFirstChild(hSuperObj),
+            hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild,
+            hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild))
             fn_vReinitActors(hChild);
 }
 #pragma auto_inline reset
@@ -3268,7 +3432,10 @@ int fn_iGetActiveMainActors(HIE_tdstSuperObject_** pp_SuperObjArray)
         hMainChar = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
         if (hMainChar)
         {
-            if (hMainChar->ulTypeOfLinkedObject != 2) p_stEngObj = NULL; else p_stEngObj = hMainChar->hLinkedObject.p_stCharacter;
+            if (hMainChar->ulTypeOfLinkedObject != 2)
+                p_stEngObj = NULL;
+            else
+                p_stEngObj = hMainChar->hLinkedObject.p_stCharacter;
             if (p_stEngObj && M_bGetFlag(p_stEngObj->h_StandardGame->ucMiscFlags, 4) == 1)
             {
                 pp_SuperObjArray[i++] = hMainChar;
@@ -3298,9 +3465,14 @@ tdstNodeInterpret_* fn_p_st_GetActiveMainActors(HIE_tdstSuperObject_* p_SuperObj
 
         for (i = 0; i < 4; i++)
         {
-            if (p_stTree->eType == 2) p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso); else p_stResultOwnerPerso = p_SuperObjPerso;
+            if (p_stTree->eType == 2)
+                p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
+            else
+                p_stResultOwnerPerso = p_SuperObjPerso;
 
-            p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; ucVarId = p_stTree->uDummy.uParam.ucValue; p_stTree++;
+            p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+            ucVarId = p_stTree->uDummy.uParam.ucValue;
+            p_stTree++;
             if (fn_ucGetDsgVar(ucVarId, 0, p_stMind, &stParam) == 1)
             {
                 if (((int*)pp_SuperObjArray)[i] == 0)
@@ -3467,7 +3639,8 @@ tdstNodeInterpret_* fn_p_stSAV2SaveFunction(HIE_tdstSuperObject_* p_SuperObjPers
 
 tdstNodeInterpret_* fn_p_stGetTransitionSectorIDFunction(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.lValue = GAM_fn_hGetCurrentSector(g_stEngineStructure.h_StdCamCaracter)->hLinkedObject.p_stSector->xTransition; p_stValue->eType = E_vt_Integer;
+    p_stValue->uDummy.uParam.lValue = GAM_fn_hGetCurrentSector(g_stEngineStructure.h_StdCamCaracter)->hLinkedObject.p_stSector->xTransition;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -3499,7 +3672,8 @@ tdstNodeInterpret_* fn_p_stFFBFunctions(HIE_tdstSuperObject_* p_SuperObjPerso, t
         stConstant = stParam.uDummy.uParam.stVectorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         stFadeOut = stParam.uDummy.uParam.stVectorValue;
-        cEffectNumber = IPT_fn_cPreCreateConstantFFBEffect(ucPadNumber, stFadeIn.xX, stFadeIn.xY, stConstant.xX, stConstant.xY, stFadeOut.xX, stFadeOut.xY);
+        cEffectNumber = IPT_fn_cPreCreateConstantFFBEffect(ucPadNumber, stFadeIn.xX, stFadeIn.xY, stConstant.xX, stConstant.xY,
+            stFadeOut.xX, stFadeOut.xY);
         break;
 
     case eFunc_FFBCreateAndLaunchConstantEffect:
@@ -3509,7 +3683,8 @@ tdstNodeInterpret_* fn_p_stFFBFunctions(HIE_tdstSuperObject_* p_SuperObjPerso, t
         stConstant = stParam.uDummy.uParam.stVectorValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         stFadeOut = stParam.uDummy.uParam.stVectorValue;
-        cEffectNumber = IPT_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, ucPadNumber, stFadeIn.xX, stFadeIn.xY, stConstant.xX, stConstant.xY, stFadeOut.xX, stFadeOut.xY);
+        cEffectNumber = IPT_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, ucPadNumber, stFadeIn.xX, stFadeIn.xY,
+            stConstant.xX, stConstant.xY, stFadeOut.xX, stFadeOut.xY);
         break;
 
     case eFunc_FFBStopEffectWithFade:
@@ -3533,7 +3708,8 @@ tdstNodeInterpret_* fn_p_stScreenFunctions(HIE_tdstSuperObject_* p_SuperObjPerso
     switch (eFuncId)
     {
         case eFunc_GetScreenDisplayFrequency:
-            p_stValue->uDummy.uParam.lValue = GLI_g_50_or_60_HzMode; p_stValue->eType = E_vt_Integer;
+            p_stValue->uDummy.uParam.lValue = GLI_g_50_or_60_HzMode;
+            p_stValue->eType = E_vt_Integer;
             break;
     }
     return p_stTree;
@@ -3546,7 +3722,8 @@ tdstNodeInterpret_* fn_p_stMCFunc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
     switch (eFuncId)
     {
         case eFunc_GetLastSaveGameOperationResult:
-            p_stValue->uDummy.uParam.lValue = 0; p_stValue->eType = E_vt_Integer;
+            p_stValue->uDummy.uParam.lValue = 0;
+            p_stValue->eType = E_vt_Integer;
             break;
     }
     return p_stTree;
@@ -3571,7 +3748,8 @@ tdstNodeInterpret_* fn_p_stMonitoringSetVariable(HIE_tdstSuperObject_* p_SuperOb
         p_stResultOwnerPerso = p_SuperObjPerso;
     }
     p_stDsgMem = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem;
-    lChannel = fn_wBbDeclareVariable2Monitor((void*)(p_stDsgMem->p_cDsgMemBuffer + (*p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[p_stTree->uDummy.uParam.ucValue].ulOffsetInDsgMem), 4, szVarName, 1);
+    lChannel = fn_wBbDeclareVariable2Monitor((void*)(p_stDsgMem->p_cDsgMemBuffer + (*p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[p_stTree->uDummy.uParam.ucValue].ulOffsetInDsgMem),
+        4, szVarName, 1);
     p_stValue->uDummy.uParam.lValue = lChannel;
     p_stValue->eType = E_vt_Integer;
     return p_stTree + 1;
@@ -3640,11 +3818,13 @@ tdstNodeInterpret_* fn_p_st_GetPadInversions(HIE_tdstSuperObject_* p_SuperObjPer
     {
 
         case eFunc_PAD_GetHorizontalInvertion:
-            p_stValue->uDummy.uParam.xValue = MENU_g_bInversionHor ? -1.0f : 1.0f; p_stValue->eType = E_vt_Float;
+            p_stValue->uDummy.uParam.xValue = MENU_g_bInversionHor ? -1.0f : 1.0f;
+            p_stValue->eType = E_vt_Float;
             break;
 
         case eFunc_PAD_GetVerticalInvertion:
-            p_stValue->uDummy.uParam.xValue = MENU_g_bInversionVert ? -1.0f : 1.0f; p_stValue->eType = E_vt_Float;
+            p_stValue->uDummy.uParam.xValue = MENU_g_bInversionVert ? -1.0f : 1.0f;
+            p_stValue->eType = E_vt_Float;
             break;
 
     }

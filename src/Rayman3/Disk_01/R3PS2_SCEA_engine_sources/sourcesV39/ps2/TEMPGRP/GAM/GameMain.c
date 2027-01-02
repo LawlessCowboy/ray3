@@ -462,7 +462,9 @@ inline void GAM_vClearCop0Register24Sync(void)
 #define MTH3D_M_vCopyVector(VectDest, VectSrc) \
     { (VectDest)->xX = (VectSrc)->xX; (VectDest)->xY = (VectSrc)->xY; (VectDest)->xZ = (VectSrc)->xZ; }
 
-inline unsigned char fn_bStandardGameIsTooFar(tdstStandardGame_* p) { return (unsigned char)(p->ucMiscFlags & 0x80 ? 1 : 0); }
+inline unsigned char fn_bStandardGameIsTooFar(tdstStandardGame_* p) {
+    return (unsigned char)(p->ucMiscFlags & 0x80 ? 1 : 0);
+}
 inline int DNM_bIsEnd(DNM_stDynamics* p) { return (p->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0; }
 inline int DNM_bIsFlag(DNM_stDynamics* p) { return (p->m_tdstDynamicsBaseBlock.ulFlags & 2) ? 1 : 0; }
 

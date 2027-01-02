@@ -449,7 +449,11 @@ struct stree : streebase {
         iterator(void) {}
         iterator(sTreeLink* po_Link) : iterator_base(po_Link) {}
         V& operator*(void) const { return ((sTreeNode*)_Ptr)->m_oValue; }
-        iterator& operator++(void) { _Inc(); return *this; }
+        iterator& operator++(void)
+        {
+            _Inc();
+            return *this;
+        }
         bool operator==(const iterator& ro_It) const { return _Ptr == ro_It._Ptr; }
         bool operator!=(const iterator& ro_It) const { return !(*this == ro_It); }
     };

@@ -48,23 +48,38 @@ struct CSpriteController {
     void Draw2DRectangleWithColor(float xXMin, float xXMax, float xYMin, float xYMax, GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
     void Icon2D_Percent(float xXMin, float xYMin, float xXMax, float xYMax, GLI_tdstMaterial_* hMaterial);
     void Icon2D_Percent(GLD_tdstViewportAttributes_* p_stViewport, float xXMin, float xYMin, float xXMax, float xYMax, GLI_tdstMaterial_* hMaterial);
-    void Icon2D_Rotate_Percent_and_UVs(GLD_tdstViewportAttributes_* p_stViewport, float xXMin, float xXMax, float xYMin, float xYMax, float xU1, float xU2, float xV1, float xV2, float xAngle, GLI_tdstMaterial_* hMaterial);
-    void Sprite2DWithUV(float xXMin, float xXMax, float xYMin, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, GLI_tdstMaterial_* hMaterial);
-    void Sprite2DWithUV(GLD_tdstViewportAttributes_* p_stViewport, float xXMin, float xXMax, float xYMin, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, GLI_tdstMaterial_* hMaterial);
-    void DrawWorldQuadWithUVsAndAlpha(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4, float u1, float v1, float u2, float v2, float fAlpha1, float fAlpha2, float fAlpha3, float fAlpha4, GLI_tdstMaterial_* pMaterial);
-    void WorldQuadWithUVAndFade(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4, float u1, float v1, float u2, float v2, GLI_tdstMaterial_* pMaterial, float fAlpha, float fPercentage);
-    void WorldQuadWithUV(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4, float u1, float v1, float u2, float v2, GLI_tdstMaterial_* pMaterial);
+    void Icon2D_Rotate_Percent_and_UVs(GLD_tdstViewportAttributes_* p_stViewport, float xXMin, float xXMax, float xYMin,
+        float xYMax, float xU1, float xU2, float xV1, float xV2, float xAngle, GLI_tdstMaterial_* hMaterial);
+    void Sprite2DWithUV(float xXMin, float xXMax, float xYMin, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax,
+        GLI_tdstMaterial_* hMaterial);
+    void Sprite2DWithUV(GLD_tdstViewportAttributes_* p_stViewport, float xXMin, float xXMax, float xYMin, float xYMax,
+        float xUMin, float xUMax, float xVMin, float xVMax, GLI_tdstMaterial_* hMaterial);
+    void DrawWorldQuadWithUVsAndAlpha(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4,
+        float u1, float v1, float u2, float v2, float fAlpha1, float fAlpha2, float fAlpha3, float fAlpha4,
+        GLI_tdstMaterial_* pMaterial);
+    void WorldQuadWithUVAndFade(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4, float u1,
+        float v1, float u2, float v2, GLI_tdstMaterial_* pMaterial, float fAlpha, float fPercentage);
+    void WorldQuadWithUV(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4, float u1,
+        float v1, float u2, float v2, GLI_tdstMaterial_* pMaterial);
     void WorldQuad(GLD_tdstViewportAttributes_* p_stViewport, float* x1, float* x2, float* x3, float* x4, GLI_tdstMaterial_* pMaterial);
     int WorldPlanarSprite(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float fSizeX, float fSizeY);
-    int WorldPlanarSprite(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float fSizeX, float fSizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime);
+    int WorldPlanarSprite(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float fSizeX, float fSizeY,
+        GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime);
     /* The target mangling includes the viewport between sizes and vectors. */
-    void WorldOrthoPlanarOriented(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, float fAngle);
-    int WorldOrthoPlanarSpriteColor(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, unsigned int ulColor);
-    int WorldOrthoPlanarSprite(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2);
+    void WorldOrthoPlanarOriented(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY,
+        GLD_tdstViewportAttributes_* p_stViewport, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, float fAngle);
+    int WorldOrthoPlanarSpriteColor(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY,
+        GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2,
+        unsigned int ulColor);
+    int WorldOrthoPlanarSprite(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY,
+        GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2);
     /* Retail mangling ends fiff: size, fade flag, and two alpha values. */
-    void SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_tdstVector_* a3_fPosition2, GLI_tdstMaterial_* pMaterial, float fSizeX, int bFade, float Alpha1, float Alpha2);
-    int SimpleSpriteOriented_WithUVs(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, float U1, float V1, float U2, float V2, float fAngle);
-    int SimpleSpriteOriented_WithUVs(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, float U1, float V1, float U2, float V2, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime, float fAngle);
+    void SemiLookatSprite(MTH3D_tdstVector_* a3_fPosition, MTH3D_tdstVector_* a3_fPosition2, GLI_tdstMaterial_* pMaterial,
+        float fSizeX, int bFade, float Alpha1, float Alpha2);
+    int SimpleSpriteOriented_WithUVs(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY,
+        float U1, float V1, float U2, float V2, float fAngle);
+    int SimpleSpriteOriented_WithUVs(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY,
+        float U1, float V1, float U2, float V2, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime, float fAngle);
     int SimpleSprite_UVAnim(GLI_tdstMaterial_* pMaterial, MTH3D_tdstVector_* pPosition, float SizeX, float SizeY, float AnimTime);
     int SimpleSpriteColor(GLI_tdstMaterial_* pMaterial, MTH3D_tdstVector_* pPosition, float SizeX, float SizeY, unsigned int ulColor);
     void DrawFireSpriteGroup(GLI_tdstMaterial_* pMaterial, float (*pData)[4], unsigned int NbParticles);
@@ -677,7 +692,8 @@ int CSpriteController::StartSpriteList(GLI_tdstMaterial_* pMaterial, unsigned in
 {
     GLI_tdstTexture_* pAnimatedTexture = (GLI_tdstTexture_*)GLI_g_AnimatedTextureToUse;
     if (m_NbVertices + NbVertices >= m_MaxNbSpritesVertices) return 0;
-    if (m_CurrentSpriteListIndex == -1 || SpriteType != m_CurrentSpriteType || pMaterial != m_pCurrentMaterial || m_DepthTestWasDisabled != m_DepthTestDisabled || (pMaterial && pMaterial->p_stTexture != m_pCurrentTexture))
+    if (m_CurrentSpriteListIndex == -1 || SpriteType != m_CurrentSpriteType || pMaterial != m_pCurrentMaterial
+        || m_DepthTestWasDisabled != m_DepthTestDisabled || (pMaterial && pMaterial->p_stTexture != m_pCurrentTexture))
     {
         if (m_CurrentSpriteListIndex != -1)
         {
@@ -2240,12 +2256,37 @@ extern "C" void GLI_vInitSpriteController(void)
 
 extern "C" void GLI_vEndNewSprite(void)
 {
-    CSpriteController* pCtrl = pSpriteController; if (pCtrl->m_CurrentSpriteListIndex != -1) { pCtrl->m_NbVertices = (pCtrl->m_NbVertices + 3) & ~3; if (pCtrl->m_NbVertices - pCtrl->m_CurrentSpriteListIndex) pCtrl->Draw(); pCtrl->m_CurrentVP = 0; pCtrl->m_CurrentVC = 0; pCtrl->m_CurrentVT = 0; pCtrl->m_pCurrentMaterial = 0; pCtrl->m_pCurrentTexture = 0; pCtrl->m_pCurrentAnimTexture = 0; pCtrl->m_CurrentSpriteListIndex = -1; pCtrl->m_CurrentSpriteType = 0; pCtrl->EndDraw(); }
+    CSpriteController* pCtrl = pSpriteController;
+    if (pCtrl->m_CurrentSpriteListIndex != -1)
+    {
+        pCtrl->m_NbVertices = (pCtrl->m_NbVertices + 3) & ~3;
+        if (pCtrl->m_NbVertices - pCtrl->m_CurrentSpriteListIndex)
+            pCtrl->Draw();
+        pCtrl->m_CurrentVP = 0;
+        pCtrl->m_CurrentVC = 0;
+        pCtrl->m_CurrentVT = 0;
+        pCtrl->m_pCurrentMaterial = 0;
+        pCtrl->m_pCurrentTexture = 0;
+        pCtrl->m_pCurrentAnimTexture = 0;
+        pCtrl->m_CurrentSpriteListIndex = -1;
+        pCtrl->m_CurrentSpriteType = 0;
+        pCtrl->EndDraw();
+    }
 }
 
 extern "C" void GLI_vReinitSprites(void)
 {
-    CSpriteController* pCtrl = pSpriteController; if (pCtrl->m_CurrentSpriteListIndex != -1) { pCtrl->m_NbVertices = (pCtrl->m_NbVertices + 3) & ~3; if (pCtrl->m_NbVertices - pCtrl->m_CurrentSpriteListIndex) pCtrl->Draw(); pCtrl->StopSpriteList(); } pCtrl->m_CurrentFrame ^= 1; pCtrl->m_NbVertices = 0; pCtrl->m_CurrentSpriteListIndex = -1;
+    CSpriteController* pCtrl = pSpriteController;
+    if (pCtrl->m_CurrentSpriteListIndex != -1)
+    {
+        pCtrl->m_NbVertices = (pCtrl->m_NbVertices + 3) & ~3;
+        if (pCtrl->m_NbVertices - pCtrl->m_CurrentSpriteListIndex)
+            pCtrl->Draw();
+        pCtrl->StopSpriteList();
+    }
+    pCtrl->m_CurrentFrame ^= 1;
+    pCtrl->m_NbVertices = 0;
+    pCtrl->m_CurrentSpriteListIndex = -1;
 }
 
 extern "C" int GLI_vDrawWorldSpriteOpt(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY)
@@ -2308,7 +2349,14 @@ extern "C" void GLI_xSetMaterialTextureForTXT(GLI_tdstMaterial_* pMat, GLI_tdstT
 {
     if (pMat->p_stTexture != pTex)
     {
-        CSpriteController* pCtrl = pSpriteController; if (pCtrl->m_CurrentSpriteListIndex != -1) { pCtrl->m_NbVertices = (pCtrl->m_NbVertices + 3) & ~3; if (pCtrl->m_NbVertices - pCtrl->m_CurrentSpriteListIndex) pCtrl->Draw(); pCtrl->StopSpriteList(); }
+        CSpriteController* pCtrl = pSpriteController;
+        if (pCtrl->m_CurrentSpriteListIndex != -1)
+        {
+            pCtrl->m_NbVertices = (pCtrl->m_NbVertices + 3) & ~3;
+            if (pCtrl->m_NbVertices - pCtrl->m_CurrentSpriteListIndex)
+                pCtrl->Draw();
+            pCtrl->StopSpriteList();
+        }
         pMat->p_stTexture = pTex;
     }
 }
@@ -2359,7 +2407,8 @@ extern "C" int GLI_vDrawWorldOrthoPlanarSpriteColor(MTH3D_tdstVector_* param0, G
 
 extern "C" void GLI_vDrawWorldOrthoPlanarOrientedSprite(float* param0, void* pMaterial, float fscaleX, float fscaleY, GLD_tdstViewportAttributes_* _p_stViewport, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, float fAngle)
 {
-    pSpriteController->WorldOrthoPlanarOriented((MTH3D_tdstVector_*)param0, (GLI_tdstMaterial_*)pMaterial, fscaleX, fscaleY, _p_stViewport, p_stV1, p_stV2, fAngle);
+    pSpriteController->WorldOrthoPlanarOriented((MTH3D_tdstVector_*)param0, (GLI_tdstMaterial_*)pMaterial, fscaleX, fscaleY,
+        _p_stViewport, p_stV1, p_stV2, fAngle);
 }
 
 extern "C" void GLI_vDrawWorldQuadOpt(GLD_tdstViewportAttributes_* param0, float* x1, float* x2, float* x3, float* x4, GLI_tdstMaterial_* pMaterial)

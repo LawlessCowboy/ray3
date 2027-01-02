@@ -133,5 +133,8 @@ char* PLD_szPrependGamedataName(char* szName)
 
 char* PLD_szLocationFromAreaId(_tdeAreaName eAreaId, char* szName)
 {
-    char* str = a_p_fn_szNameFunction[eAreaId](szName); if (GAM_fn_vGetLoadingLevel(2)) Strcat(str, "MP"); return PLD_szPrependGamedataName(str);
+    char* str = a_p_fn_szNameFunction[eAreaId](szName);
+    if (GAM_fn_vGetLoadingLevel(2))
+        Strcat(str, "MP");
+    return PLD_szPrependGamedataName(str);
 }

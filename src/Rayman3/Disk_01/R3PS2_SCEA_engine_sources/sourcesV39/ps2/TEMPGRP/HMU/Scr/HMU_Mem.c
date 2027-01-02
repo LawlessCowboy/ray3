@@ -129,7 +129,8 @@ void* HMU_fn_pvSndMalloc(unsigned int u32Size)
         }
         else
         {
-            Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(10, g_ucHMUModuleId, 0, 9, -1, 255, 255, 0);
+            Erm_fn_ClearLastError(0);
+            Erm_fn_v_UpdateLastError(10, g_ucHMUModuleId, 0, 9, -1, 255, 255, 0);
         }
     }
     else

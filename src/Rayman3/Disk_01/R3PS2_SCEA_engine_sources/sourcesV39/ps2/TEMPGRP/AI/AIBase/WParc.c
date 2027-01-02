@@ -92,7 +92,9 @@ void WPARCLST_fn_vDestroy(WP_tdstListOfArc_* hList)
         WPG_fn_vSetAllocMode();
         if (hList != NULL)
         {
-            for (hElement = hList->m_hArc.hFirstElementDyn, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL; hElement; hElement = hNextElement, hNextElement = hElement ? hElement->hNextBrotherDyn : NULL)
+            for (hElement = hList->m_hArc.hFirstElementDyn,
+                hNextElement = hElement ? hElement->hNextBrotherDyn : NULL; hElement; hElement = hNextElement,
+                hNextElement = hElement ? hElement->hNextBrotherDyn : NULL)
             {
                 LST2_M_DynamicIsolate(hElement);
                 WPARC_fn_vDestroy(hElement);

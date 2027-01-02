@@ -51,12 +51,16 @@ void GLI_ClearZBufferRegion(void)
 
 void fn_RemoveTextureFromMaterial(void)
 {
-    static int start = 0; if (start++ < 10) printf("function %s not implemented\n", "fn_RemoveTextureFromMaterial");
+    static int start = 0;
+    if (start++ < 10)
+        printf("function %s not implemented\n", "fn_RemoveTextureFromMaterial");
 }
 
 void fn_vSetUnusedTextures(void)
 {
-    static int start = 0; if (start++ < 10) printf("function %s not implemented\n", "fn_vSetUnusedTextures");
+    static int start = 0;
+    if (start++ < 10)
+        printf("function %s not implemented\n", "fn_vSetUnusedTextures");
 }
 
 void GLI_fn_vFreeSurfaceForBlit(void)

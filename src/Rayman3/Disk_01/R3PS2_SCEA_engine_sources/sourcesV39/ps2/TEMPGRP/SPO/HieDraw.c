@@ -195,9 +195,12 @@ inline void HIE_fn_vFastPS2PushMatrix(HIE_tdstSuperObject_* _hSprObj)
         MTH4D_tdstMatrix_* p_stSource;
         MTH4D_tdstMatrix_* p_stDestination;
 
-        p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stSource = &_hSprObj->hGlobalMatrix->stTransformMatrix; p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
+        p_stMatrix = &PS2_MatStack[PS2_MatStackIndex];
+        p_stSource = &_hSprObj->hGlobalMatrix->stTransformMatrix;
+        p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
         HIE_VU_COPY_MATRIX(p_stSource, p_stDestination);
-        HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = (int)p_stMatrix;
+        HIE_g_hCurrentMatrix = (int)p_stMatrix;
+        g_p_stCurrentMatrix = (int)p_stMatrix;
         _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;
         PS2_MatStackIndex++;
     }
@@ -205,15 +208,23 @@ inline void HIE_fn_vFastPS2PushMatrix(HIE_tdstSuperObject_* _hSprObj)
     {
         unsigned char bCopyMatrix;
 
-        bCopyMatrix = (_hSprObj->lLastComputeFrame == HIE_gs_lCurrentFrame); if (!bCopyMatrix) { bCopyMatrix = (_hSprObj->lLastComputeFrame == -1); } if (bCopyMatrix != 0)
+        bCopyMatrix = (_hSprObj->lLastComputeFrame == HIE_gs_lCurrentFrame);
+        if (!bCopyMatrix)
+        {
+            bCopyMatrix = (_hSprObj->lLastComputeFrame == -1);
+        }
+        if (bCopyMatrix != 0)
         {
             MAT_tdstTransformation_* p_stMatrix;
             MTH4D_tdstMatrix_* p_stSource;
             MTH4D_tdstMatrix_* p_stDestination;
 
-            p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stSource = &_hSprObj->hGlobalMatrix->stTransformMatrix; p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
+            p_stMatrix = &PS2_MatStack[PS2_MatStackIndex];
+            p_stSource = &_hSprObj->hGlobalMatrix->stTransformMatrix;
+            p_stDestination = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
             HIE_VU_COPY_MATRIX(p_stSource, p_stDestination);
-            HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = (int)p_stMatrix;
+            HIE_g_hCurrentMatrix = (int)p_stMatrix;
+            g_p_stCurrentMatrix = (int)p_stMatrix;
             PS2_MatStackIndex++;
         }
         else
@@ -225,9 +236,15 @@ inline void HIE_fn_vFastPS2PushMatrix(HIE_tdstSuperObject_* _hSprObj)
             MTH4D_tdstMatrix_* p_stPreviousMatrix;
             MTH4D_tdstMatrix_* p_stLocalMatrix;
 
-            p_stMatrix = &PS2_MatStack[PS2_MatStackIndex]; p_stPrevious = &PS2_MatStack[PS2_MatStackIndex - 1]; p_stGlobalMatrix = &_hSprObj->hGlobalMatrix->stTransformMatrix; p_stPreviousMatrix = &p_stPrevious->stTransformMatrix; p_stStackMatrix = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix; p_stLocalMatrix = &_hSprObj->hLocalMatrix->stTransformMatrix;
+            p_stMatrix = &PS2_MatStack[PS2_MatStackIndex];
+            p_stPrevious = &PS2_MatStack[PS2_MatStackIndex - 1];
+            p_stGlobalMatrix = &_hSprObj->hGlobalMatrix->stTransformMatrix;
+            p_stPreviousMatrix = &p_stPrevious->stTransformMatrix;
+            p_stStackMatrix = &PS2_MatStack[PS2_MatStackIndex].stTransformMatrix;
+            p_stLocalMatrix = &_hSprObj->hLocalMatrix->stTransformMatrix;
             HIE_VU_MULTIPLY_MATRIX(p_stPreviousMatrix, p_stLocalMatrix, p_stGlobalMatrix, p_stStackMatrix);
-            HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = (int)p_stMatrix;
+            HIE_g_hCurrentMatrix = (int)p_stMatrix;
+            g_p_stCurrentMatrix = (int)p_stMatrix;
             PS2_MatStackIndex++;
             _hSprObj->hGlobalMatrix->eType = MAT_eTransform_Rotation;
             _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;
@@ -242,7 +259,8 @@ inline void HIE_fn_vFastPS2PopMatrix(void)
         MAT_tdstTransformation_* p_stMatrix;
 
         p_stMatrix = &PS2_MatStack[--PS2_MatStackIndex];
-        HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = (int)p_stMatrix;
+        HIE_g_hCurrentMatrix = (int)p_stMatrix;
+        g_p_stCurrentMatrix = (int)p_stMatrix;
     }
 }
 
@@ -277,7 +295,9 @@ inline void HIE_fn_vSendCharacterModuleToViewPortPS2(GLD_tdstViewportAttributes_
             else if (_hSprObj->ulTypeOfLinkedObject == 0x20)
             {
                 hRLI = (void*)IPO_fn_hGetRadiosity(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject);
-                GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0, _DrawMask, hRLI);
+                GLI_lSendVisualSetToViewportWithRLI2(_hVpt,
+                    PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0,
+                    _DrawMask, hRLI);
             }
         }
     }
@@ -394,14 +414,20 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdstViewportAttributes_* _hVpt, HIE_t
         p_stMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
         p_stMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
         p_stTranslation = (MTH3D_tdstVector_*)&_hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3;
-        stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX; stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY; stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
-        stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX; stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY; stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
+        stMinPoint.xX = p_stMinPoint->xX + p_stTranslation->xX;
+        stMinPoint.xY = p_stMinPoint->xY + p_stTranslation->xY;
+        stMinPoint.xZ = p_stMinPoint->xZ + p_stTranslation->xZ;
+        stMaxPoint.xX = p_stMaxPoint->xX + p_stTranslation->xX;
+        stMaxPoint.xY = p_stMaxPoint->xY + p_stTranslation->xY;
+        stMaxPoint.xZ = p_stMaxPoint->xZ + p_stTranslation->xZ;
         MAT_fn_vSetIdentity(&stIdentityMatrix);
     }
 
     if (!bBoxBoundingVolume && hBoundingSphere)
     {
-        stSphereCenter.i[0] = ((int*)&hBoundingSphere->stCenterPoint)[0]; stSphereCenter.i[1] = ((int*)&hBoundingSphere->stCenterPoint)[1]; stSphereCenter.i[2] = ((int*)&hBoundingSphere->stCenterPoint)[2];
+        stSphereCenter.i[0] = ((int*)&hBoundingSphere->stCenterPoint)[0];
+        stSphereCenter.i[1] = ((int*)&hBoundingSphere->stCenterPoint)[1];
+        stSphereCenter.i[2] = ((int*)&hBoundingSphere->stCenterPoint)[2];
         xSphereRadius = hBoundingSphere->xRadius;
     }
 
@@ -462,12 +488,15 @@ void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSu
             hBoundingSphere = (COL_tdstBoundingSphere_*)_hSprObj->hVisualBoundingVolume;
             if (hBoundingSphere)
             {
-                stSphereCenter.i[0] = ((int*)&hBoundingSphere->stCenterPoint)[0]; stSphereCenter.i[1] = ((int*)&hBoundingSphere->stCenterPoint)[1]; stSphereCenter.i[2] = ((int*)&hBoundingSphere->stCenterPoint)[2];
+                stSphereCenter.i[0] = ((int*)&hBoundingSphere->stCenterPoint)[0];
+                stSphereCenter.i[1] = ((int*)&hBoundingSphere->stCenterPoint)[1];
+                stSphereCenter.i[2] = ((int*)&hBoundingSphere->stCenterPoint)[2];
                 xSphereRadius = hBoundingSphere->xRadius;
             }
 
             if (_lCullingResult != 0x7F && hBoundingSphere)
-                _lCullingResult = GEO_lMainCullingSphere(_hVpt, &stSphereCenter.v, xSphereRadius, HIE_fn_pGetCurrentInCamCoordsMatrix(), _hSprObj->hGlobalMatrix, _lCullingResult);
+                _lCullingResult = GEO_lMainCullingSphere(_hVpt, &stSphereCenter.v, xSphereRadius,
+                    HIE_fn_pGetCurrentInCamCoordsMatrix(), _hSprObj->hGlobalMatrix, _lCullingResult);
             else
                 _lCullingResult = 0x7F;
 
@@ -475,7 +504,8 @@ void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSu
             _DrawMask &= _hSprObj->lDrawModeMask;
             ulCustomBit = fn_ulStandardGameGetCustomBitsSO(_hSprObj);
 
-            if ((((_DrawMask & 0x800000) && (_DrawMask & 0x2000000)) || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000))) && !(unsigned char)(_hSprObj->ulFlags & 2) && _lCullingResult)
+            if ((((_DrawMask & 0x800000) && (_DrawMask & 0x2000000)) || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000)))
+                && !(unsigned char)(_hSprObj->ulFlags & 2) && _lCullingResult)
             {
                 ulCustomBit &= ~0x800;
                 bDisplayed = 1;
@@ -492,7 +522,11 @@ void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSu
 
             if (bDisplayed)
             {
-                if ((unsigned char)((_hSprObj->ulFlags & 0x20000) >> 16)) GLI_xSetViewportLightsOnOff(0); hLight = HIE_fn_hGetSuperObjectLight(_hSprObj); if (hLight) GLI_vAddLightToViewport((int)_hVpt, hLight);
+                if ((unsigned char)((_hSprObj->ulFlags & 0x20000) >> 16))
+                    GLI_xSetViewportLightsOnOff(0);
+                hLight = HIE_fn_hGetSuperObjectLight(_hSprObj);
+                if (hLight)
+                    GLI_vAddLightToViewport((int)_hVpt, hLight);
                 ucNbRLIUse = fn_ucGetNumberOfRLIFromCharacter(_hSprObj, &ucIndex1, &ucIndex2, &xPercent);
                 HIE_vSetCharactereRLI(ucNbRLIUse, ucIndex1, ucIndex2, xPercent);
 
@@ -505,7 +539,10 @@ void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes_* _hVpt, HIE_tdstSu
                     }
                 }
 
-                if (hLight) GLI_vPopLightsInViewport((int)_hVpt, 1); if ((unsigned char)((_hSprObj->ulFlags & 0x20000) >> 16)) GLI_xSetViewportLightsOnOff(1);
+                if (hLight)
+                    GLI_vPopLightsInViewport((int)_hVpt, 1);
+                if ((unsigned char)((_hSprObj->ulFlags & 0x20000) >> 16))
+                    GLI_xSetViewportLightsOnOff(1);
                 HIE_vSetCharactereRLI(0, 0, 0, 0.0f);
             }
         }
@@ -639,8 +676,10 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
     _tdstCheapCharacterList* pCharList;
     _tdstCheapCharacterList* pCharListArray;
 
-    xTransparencyZoneLevel = 0.0f; xMaxZone = 0.0f;
-    ulFlags = 0; ulDrawMask = 0;
+    xTransparencyZoneLevel = 0.0f;
+    xMaxZone = 0.0f;
+    ulFlags = 0;
+    ulDrawMask = 0;
     p_stSphereCenter = NULL;
     xSphereRadius = 0.0f;
     bDynamicShadowOn = 0;
@@ -649,7 +688,8 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
     for (i = 0; i < g_lNbListOfCheapCharacterList; i++)
     {
         pCharList = &pCharListArray[i];
-        if (pCharList->NumberOfCheapCharacter != 0 && pCharList->pReferenceObject == _hSprObj && (SCT_g_DrawingMirrored == 0 || !(pCharList->ulOptionFlags & 1)))
+        if (pCharList->NumberOfCheapCharacter != 0 && pCharList->pReferenceObject == _hSprObj
+            && (SCT_g_DrawingMirrored == 0 || !(pCharList->ulOptionFlags & 1)))
             HIE_fn_SendListOfFakeInstanceToViewport(_hVpt, pCharList);
     }
 
@@ -738,13 +778,15 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
     }
 
     if (_lCullingResult != 0x7F && hBoundingSphere)
-        _lCullingResult = GEO_lMainCullingSphere(_hVpt, p_stSphereCenter, xSphereRadius, HIE_fn_pGetCurrentInCamCoordsMatrix(), _hSprObj->hGlobalMatrix, _lCullingResult);
+        _lCullingResult = GEO_lMainCullingSphere(_hVpt, p_stSphereCenter, xSphereRadius, HIE_fn_pGetCurrentInCamCoordsMatrix(),
+            _hSprObj->hGlobalMatrix, _lCullingResult);
     else
         _lCullingResult = 0x7F;
 
     _DrawMask |= 0xFC67F7FB;
     _DrawMask &= _hSprObj->lDrawModeMask;
-    if ((((_DrawMask & 0x800000) && (_DrawMask & 0x2000000)) || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000))) && !(unsigned char)(_hSprObj->ulFlags & 2) && (_lCullingResult || bOnPlatform))
+    if ((((_DrawMask & 0x800000) && (_DrawMask & 0x2000000)) || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000)))
+        && !(unsigned char)(_hSprObj->ulFlags & 2) && (_lCullingResult || bOnPlatform))
     {
         ulCustomBit &= ~0x800;
         bDisplayed = 1;
@@ -760,7 +802,9 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
     _hSprObj->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits = ulCustomBit;
 
     h_Current3dData = _hSprObj->hLinkedObject.p_stCharacter->h_3dData;
-    if (h_Current3dData->xShadowQuality == 3 && (((_DrawMask & 0x800000) && (_DrawMask & 0x2000000)) || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000))) && (ulCustomBit & 0x100) && !(unsigned char)(_hSprObj->ulFlags & 2))
+    if (h_Current3dData->xShadowQuality == 3
+        && (((_DrawMask & 0x800000) && (_DrawMask & 0x2000000)) || ((_DrawMask & 0x1000000) && !(_DrawMask & 0x2000000)))
+        && (ulCustomBit & 0x100) && !(unsigned char)(_hSprObj->ulFlags & 2))
     {
         xHeight = h_Current3dData->xSHWHeight;
         p_stLightDir = &h_Current3dData->stLightDirForDynamicShadow;
@@ -774,7 +818,8 @@ void HIE_fn_vSendCharacterToViewportPS2(GLD_tdstViewportAttributes_* _hVpt, HIE_
             stShadowCenter.xX = p_stSphereCenter->xX + stShadowCenter.xX;
             stShadowCenter.xY = p_stSphereCenter->xY + stShadowCenter.xY;
             stShadowCenter.xZ = p_stSphereCenter->xZ + stShadowCenter.xZ;
-            lShadowCullingResult = GEO_lMainCullingSphere(_hVpt, &stShadowCenter, xShadowRadius, HIE_fn_pGetCurrentInCamCoordsMatrix(), _hSprObj->hGlobalMatrix, 0);
+            lShadowCullingResult = GEO_lMainCullingSphere(_hVpt, &stShadowCenter, xShadowRadius,
+                HIE_fn_pGetCurrentInCamCoordsMatrix(), _hSprObj->hGlobalMatrix, 0);
             if (lShadowCullingResult)
             {
                 GLI_vSetDynShadowParam(0, p_stLightDir, xHeight, h_Current3dData->ucShadowRecLevel, h_Current3dData->ucIsShadowClosed);

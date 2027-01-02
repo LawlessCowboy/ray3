@@ -163,14 +163,26 @@ void GEO_vCreateTMPGeometricObject(GEO_tdstGeometricObject_** p_hObject, short x
 {
     GEO_tdstGeometricObject_* p_stObj;
 
-    p_stObj = (GEO_tdstGeometricObject_*)HMU_fn_p_vMalloc(sizeof(GEO_tdstGeometricObject_), 1); p_stObj->xNbElements = xNbElements; p_stObj->xNbPoints = xNbPoints; p_stObj->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 1); p_stObj->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 1); p_stObj->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 1); memset(p_stObj->d_stListOfPoints, 0, xNbPoints * sizeof(MTH3D_tdstVector_)); p_stObj->d_stListOfPointsNormals = NULL; p_stObj->d_dfVertexTransparency = 0; p_stObj->d_stListOfEdges = NULL; *p_hObject = p_stObj;
+    p_stObj = (GEO_tdstGeometricObject_*)HMU_fn_p_vMalloc(sizeof(GEO_tdstGeometricObject_), 1);
+    p_stObj->xNbElements = xNbElements;
+    p_stObj->xNbPoints = xNbPoints;
+    p_stObj->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 1);
+    p_stObj->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 1);
+    p_stObj->d_stListOfPoints = (MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(MTH3D_tdstVector_), 1);
+    memset(p_stObj->d_stListOfPoints, 0, xNbPoints * sizeof(MTH3D_tdstVector_));
+    p_stObj->d_stListOfPointsNormals = NULL;
+    p_stObj->d_dfVertexTransparency = 0;
+    p_stObj->d_stListOfEdges = NULL;
+    *p_hObject = p_stObj;
     GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
     (*p_hObject)->xNbEdges = 0;
 }
 
 void GEO_vCreateTMPGeometricObjectWithEdges(GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements, short xNbEdges)
 {
-    GEO_tdstGeometricObject_* p_stObj = GEO_hAllocTMPGeometricObject(xNbPoints, xNbElements); p_stObj->d_stListOfEdges = (GEO_tdstEdge_*)HMU_fn_p_vMalloc(xNbEdges * sizeof(GEO_tdstEdge_), 1); *p_hObject = p_stObj;
+    GEO_tdstGeometricObject_* p_stObj = GEO_hAllocTMPGeometricObject(xNbPoints, xNbElements);
+    p_stObj->d_stListOfEdges = (GEO_tdstEdge_*)HMU_fn_p_vMalloc(xNbEdges * sizeof(GEO_tdstEdge_), 1);
+    *p_hObject = p_stObj;
     GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
     (*p_hObject)->xNbEdges = xNbEdges;
 }
@@ -194,7 +206,9 @@ inline float MTH3D_M_xNormVector(MTH3D_tdstVector_* _p_stV)
 
 inline void MTH3D_M_vSubVector(MTH3D_tdstVector_* _p_stDest, MTH3D_tdstVector_* _p_stA, MTH3D_tdstVector_* _p_stB)
 {
-    _p_stDest->xX = _p_stA->xX - _p_stB->xX; _p_stDest->xY = _p_stA->xY - _p_stB->xY; _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
+    _p_stDest->xX = _p_stA->xX - _p_stB->xX;
+    _p_stDest->xY = _p_stA->xY - _p_stB->xY;
+    _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
 }
 
 #define MTH3D_M_vNormalizeVector(VectDest, VectA) \
@@ -245,8 +259,13 @@ void GEO_vTurnLookAt(GEO_tdstGeometricObject_* p_stObj, GLD_tdstViewportAttribut
     MTH3D_tdstVector_ stY;
     MTH3D_tdstVector_ stZ;
 
-    if (_pstCameraFromPushBuffer == NULL) { _pstCameraFromPushBuffer = *hVpt->p_vSpecificToXD; } MAT_fn_vInvertRotation(&hCameraPosInv, &_pstCameraFromPushBuffer->stMatrix);
-    MTH3D_M_vSubVector(&stX, (MTH3D_tdstVector_*)&hCameraPosInv.stTransformMatrix.stCol_3, (MTH3D_tdstVector_*)&p_stCurrentMatrix->stTransformMatrix.stCol_3);
+    if (_pstCameraFromPushBuffer == NULL)
+    {
+        _pstCameraFromPushBuffer = *hVpt->p_vSpecificToXD;
+    }
+    MAT_fn_vInvertRotation(&hCameraPosInv, &_pstCameraFromPushBuffer->stMatrix);
+    MTH3D_M_vSubVector(&stX, (MTH3D_tdstVector_*)&hCameraPosInv.stTransformMatrix.stCol_3,
+        (MTH3D_tdstVector_*)&p_stCurrentMatrix->stTransformMatrix.stCol_3);
     if (stX.xX == 0.0f && stX.xY == 0.0f && stX.xZ == 0.0f) { return; }
     MTH3D_M_vNormalizeVector(&stX, &stX)
     if (p_stObj->ulType == 3)

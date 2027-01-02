@@ -144,7 +144,18 @@ void GLI_xSetViewportCamera(short hDevice, short hViewport, GLI_tdstCamera_* p_s
         if (p_stCam != p_stSpecific->p_stCam)
         {
             p_stSpecific->p_stCam = p_stCam;
-            p_stCamUsed = p_stCam; if (GLD_bGetDeviceAttributes(hDevice, &stDevAttrib)) { if (GLD_bGetViewportAttributes(hDevice, hViewport, &stViewAttrib2)) { if (p_stCam == NULL) p_stCamUsed = p_stCamAntiBug; else p_stCamAntiBug = p_stCam; GLI_xAdjustCameraToViewport2(&stDevAttrib, &stViewAttrib2, p_stCamUsed); } }
+            p_stCamUsed = p_stCam;
+            if (GLD_bGetDeviceAttributes(hDevice, &stDevAttrib))
+            {
+                if (GLD_bGetViewportAttributes(hDevice, hViewport, &stViewAttrib2))
+                {
+                    if (p_stCam == NULL)
+                        p_stCamUsed = p_stCamAntiBug;
+                    else
+                        p_stCamAntiBug = p_stCam;
+                    GLI_xAdjustCameraToViewport2(&stDevAttrib, &stViewAttrib2, p_stCamUsed);
+                }
+            }
         }
         if (p_stCam) { GLI_g_fCurrentCameraxAngle = 0.75f * (180.0f * p_stCam->xAlphaX) / 3.1415927f; }
     }
@@ -167,6 +178,7 @@ void GLI_fn_vSetCameraMirrorMode(GLI_tdstCamera_* p_stCam, unsigned char _bMirro
 void GLD_fn_vD3DUpdateViewMatrixFromCamera(GLD_tdstViewportAttributes_* _p_stVpt)
 {
     GLI_vReinitViewport(_p_stVpt);
-    if (*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD) GLI_g_fCurrentCameraxAngle = 0.75f * (180.0f * (*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD)->xAlphaX) / 3.1415927f;
+    if (*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD)
+        GLI_g_fCurrentCameraxAngle = 0.75f * (180.0f * (*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD)->xAlphaX) / 3.1415927f;
     GLI_BIG_GLOBALS_gs_st_CameraMatrix = (int)&(*(GLI_tdstCamera_**)_p_stVpt->p_vSpecificToXD)->stMatrix;
 }

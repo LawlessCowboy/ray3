@@ -244,7 +244,8 @@ void fn_vMakeCharacterThink(HIE_tdstSuperObject_* p_stSuperObj)
             {
                 if (h_Brain->bActiveDuringTransition || !fn_bIsTransitionInProgress())
                 {
-                    if (p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData != NULL) p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->uwBrainMainCounter++;
+                    if (p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData != NULL)
+                        p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->uwBrainMainCounter++;
                     gcGlobAleat = (p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData != NULL ? p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->uwBrainMainCounter : 0) & 0xffff;
                     GAM_vClearCop0Register24Sync();
                     fn_vInitDistanceWaypoint();

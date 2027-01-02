@@ -163,7 +163,8 @@ char fn_bFindModelInList(tdstList_* p_List, AI_tdstAIModel_* _p_stModel)
     if (p_List->ucNbElt == 0)
         return 0;
 
-    for (; (ucPosition < p_List->ucNbElt) && (p_List->p_hTabElt[ucPosition]->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stAIModel != _p_stModel); ucPosition++)
+    for (; (ucPosition < p_List->ucNbElt)
+        && (p_List->p_hTabElt[ucPosition]->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stAIModel != _p_stModel); ucPosition++)
         ;
 
     return ucPosition < p_List->ucNbElt;
@@ -177,7 +178,8 @@ char fn_bFindFamilyInList(tdstList_* p_List, tdstFamilyList_* hFamily)
     if (p_List->ucNbElt == 0)
         return 0;
 
-    for (; (ucPosition < p_List->ucNbElt) && (p_List->p_hTabElt[ucPosition]->hLinkedObject.p_stCharacter->h_3dData->h_Family != hFamily); ucPosition++)
+    for (; (ucPosition < p_List->ucNbElt)
+        && (p_List->p_hTabElt[ucPosition]->hLinkedObject.p_stCharacter->h_3dData->h_Family != hFamily); ucPosition++)
         ;
 
     return ucPosition < p_List->ucNbElt;
@@ -261,7 +263,8 @@ void fn_vSortListByModel(tdstList_* p_stList, AI_tdstAIModel_* _p_stModel)
     hPerso = fn_p_stGetPersoInListInline(p_stList, 0);
     while (hPerso != NULL)
     {
-        if ((hPerso->hLinkedObject.p_stCharacter->h_Brain != NULL) && (hPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stAIModel == _p_stModel))
+        if ((hPerso->hLinkedObject.p_stCharacter->h_Brain != NULL)
+            && (hPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stAIModel == _p_stModel))
             p_hSupObjElt[ucJ++] = hPerso;
         ucPos++;
         hPerso = fn_p_stGetPersoInListInline(p_stList, ucPos);
@@ -402,7 +405,8 @@ void fn_vAffectZdeInList(tdstList_* p_List, HIE_tdstSuperObject_* p_stPerso, uns
 
     p_List->ucNbElt = 0;
     uwNbDetectedPerso = p_List->ucMaxSize;
-    fn_vGetAllCharactersInContactWithThisZde(p_stPerso, ucModulOrCharact, xZoneId, (HIE_tdstSuperObject_**)g_a_hPersoInZone, &uwNbDetectedPerso, xMask);
+    fn_vGetAllCharactersInContactWithThisZde(p_stPerso, ucModulOrCharact, xZoneId, (HIE_tdstSuperObject_**)g_a_hPersoInZone,
+        &uwNbDetectedPerso, xMask);
     for (uwI = 0; uwI < uwNbDetectedPerso; uwI++)
     {
         HIE_tdstSuperObject_* p_stFound = (HIE_tdstSuperObject_*)g_a_hPersoInZone[uwI];
@@ -443,7 +447,8 @@ unsigned char fn_ucAtLeastOnePersoInZde(HIE_tdstSuperObject_* p_stPerso, unsigne
 {
     unsigned short uwNbDetectedPerso;
     uwNbDetectedPerso = 1;
-    fn_vGetAllCharactersInContactWithThisZde(p_stPerso, ucModulOrCharact, xZoneId, (HIE_tdstSuperObject_**)g_a_hPersoInZone, &uwNbDetectedPerso, xMask);
+    fn_vGetAllCharactersInContactWithThisZde(p_stPerso, ucModulOrCharact, xZoneId, (HIE_tdstSuperObject_**)g_a_hPersoInZone,
+        &uwNbDetectedPerso, xMask);
     return uwNbDetectedPerso != 0;
 }
 

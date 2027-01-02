@@ -273,7 +273,8 @@ void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind_* p_stMind, tdeObjectTreeI
 
                         if (fn_GetDsgVarType(eDsgVarType) == 42)
                         {
-                            tdstArray_* p_stArray = (tdstArray_*)((char*)p_stMind->p_stAIModel->p_stDsgVar->p_cDsgMemDefaultInit + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
+                            tdstArray_* p_stArray = (tdstArray_*)((char*)p_stMind->p_stAIModel->p_stDsgVar->p_cDsgMemDefaultInit
+                                + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
                             ulMyVarSize = fn_ulSizeOfDsgVar(eDsgVarType, p_stArray->ucMaxSize);
                         }
                         else
@@ -313,7 +314,8 @@ void ReinitDesignerVariables(AI_tdstMind_* p_stMind)
                 ulMyVarOffset = p_stDsgVarInfo->ulOffsetInDsgMem;
                 if (fn_GetDsgVarType(eDsgVarType) == 42)
                 {
-                    ulMyVarSize = fn_ulSizeOfDsgVar(eDsgVarType, *(unsigned char*)((char*)p_stMind->p_stAIModel->p_stDsgVar->p_cDsgMemDefaultInit + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem + 4));
+                    ulMyVarSize = fn_ulSizeOfDsgVar(eDsgVarType, *(unsigned char*)((char*)p_stMind->p_stAIModel->p_stDsgVar->p_cDsgMemDefaultInit
+                        + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem + 4));
                 }
                 else
                 {
@@ -337,7 +339,8 @@ void AI_fn_vInsertDsgVarInSAI(AI_tdstMind_* p_stMind)
                 int eFlags = (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].eSaveType;
                 if (eFlags != 0)
                 {
-                    char* p_MyVarAddr = (char*)p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
+                    char* p_MyVarAddr = (char*)p_stMind->p_stDsgMem->p_cDsgMemBuffer
+                        + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
                     tdeDsgVarTypeId_ eDsgVarType = (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].eDsgVarTypeId;
                     if (fn_GetDsgVarType(eDsgVarType) == 42)
                     {
@@ -474,13 +477,15 @@ void fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind_* p_stMindSrc, AI_tds
     {
         if (p_stMindDst->p_stAIModel->p_stDsgVar->ulSize != 0)
         {
-            p_stMindDst->p_stDsgMem = fn_p_stSimulateAllocDsgMem(&ptr, &p_stMindDst->p_stAIModel->p_stDsgVar, p_stMindDst->p_stAIModel->p_stDsgVar->ulSize);
+            p_stMindDst->p_stDsgMem = fn_p_stSimulateAllocDsgMem(&ptr, &p_stMindDst->p_stAIModel->p_stDsgVar,
+                p_stMindDst->p_stAIModel->p_stDsgVar->ulSize);
             *p_stMindDst->p_stDsgMem->p_p_stDsgVar = *p_stMindSrc->p_stDsgMem->p_p_stDsgVar;
             if (p_stMindSrc->p_stDsgMem->p_cDsgMemBufferInit != 0)
             {
                 p_cBuffer = fn_p_cSimulateAllocBuffer(&ptr, p_stMindDst->p_stAIModel->p_stDsgVar->ulSize);
                 p_stMindDst->p_stDsgMem->p_cDsgMemBufferInit = (int)p_cBuffer;
-                memcpy((char*)p_stMindDst->p_stDsgMem->p_cDsgMemBufferInit, (char*)p_stMindSrc->p_stDsgMem->p_cDsgMemBufferInit, p_stMindDst->p_stAIModel->p_stDsgVar->ulSize);
+                memcpy((char*)p_stMindDst->p_stDsgMem->p_cDsgMemBufferInit, (char*)p_stMindSrc->p_stDsgMem->p_cDsgMemBufferInit,
+                    p_stMindDst->p_stAIModel->p_stDsgVar->ulSize);
             }
         }
     }
@@ -502,7 +507,8 @@ void fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind_* p_stMindSrc, AI_tds
     if (p_stDsgMem != NULL)
     {
         if (p_stDsgMem->p_cDsgMemBufferInit == 0)
-            memcpy((char*)p_stDsgMem->p_cDsgMemBuffer, (char*)p_stMindDst->p_stAIModel->p_stDsgVar->p_cDsgMemDefaultInit, p_stMindDst->p_stAIModel->p_stDsgVar->ulSize);
+            memcpy((char*)p_stDsgMem->p_cDsgMemBuffer, (char*)p_stMindDst->p_stAIModel->p_stDsgVar->p_cDsgMemDefaultInit,
+                p_stMindDst->p_stAIModel->p_stDsgVar->ulSize);
         else
             memcpy((char*)p_stDsgMem->p_cDsgMemBuffer, (char*)p_stDsgMem->p_cDsgMemBufferInit, p_stMindDst->p_stAIModel->p_stDsgVar->ulSize);
     }
