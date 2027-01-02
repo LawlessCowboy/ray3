@@ -19,47 +19,26 @@ void GLI_fn_vUnallocAllTextures(void);
 void GLI_fn_vUnallocTextureInChannel(unsigned char _ucChannel)
 {
     int lTextureCounter;
-    int lTextureOffset;
 
-    lTextureCounter = 0;
-    lTextureOffset = 0;
-    do {
-        if (*(int*)((char*)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset) == _ucChannel) {
-            *(int*)((char*)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset) = 0xC0DE0005;
-            *(int*)((char*)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset) = 0;
+    for (lTextureCounter = 0; lTextureCounter < 400; lTextureCounter++)
+    {
+        if (gs_aDEFTableOfTextureMemoryChannels[lTextureCounter] == _ucChannel)
+        {
+            gs_aDEFTableOfTextureMemoryChannels[lTextureCounter] = 0xC0DE0005;
+            gs_aDEFTableOfTextureAlreadyRead[lTextureCounter] = 0;
         }
-        lTextureCounter++;
-        lTextureOffset += 4;
-    } while (lTextureCounter < 0x190);
+    }
 }
 
 void GLI_fn_vUnallocAllTextures(void)
 {
     int lTextureCounter;
-    int lTextureOffset;
 
-    lTextureCounter = 0;
-    lTextureOffset = 0;
-    do {
-        *((int *)((char *)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset + 0)) = 0xC0DE0005;
-        *((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset + 0)) = NULL;
-        *((int *)((char *)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset + 4)) = 0xC0DE0005;
-        *((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset + 4)) = NULL;
-        *((int *)((char *)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset + 8)) = 0xC0DE0005;
-        *((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset + 8)) = NULL;
-        *((int *)((char *)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset + 12)) = 0xC0DE0005;
-        *((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset + 12)) = NULL;
-        *((int *)((char *)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset + 16)) = 0xC0DE0005;
-        *((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset + 16)) = NULL;
-        *((int *)((char *)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset + 20)) = 0xC0DE0005;
-        *((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset + 20)) = NULL;
-        *((int *)((char *)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset + 24)) = 0xC0DE0005;
-        *((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset + 24)) = NULL;
-        *((int *)((char *)gs_aDEFTableOfTextureMemoryChannels + lTextureOffset + 28)) = 0xC0DE0005;
-        *((GLI_tdstTexture_ **)((char *)gs_aDEFTableOfTextureAlreadyRead + lTextureOffset + 28)) = NULL;
-        lTextureCounter += 8;
-        lTextureOffset += 32;
-    } while (lTextureCounter < 0x190);
+    for (lTextureCounter = 0; lTextureCounter < 400; lTextureCounter++)
+    {
+        gs_aDEFTableOfTextureMemoryChannels[lTextureCounter] = 0xC0DE0005;
+        gs_aDEFTableOfTextureAlreadyRead[lTextureCounter] = NULL;
+    }
 }
 
 int GLI_lGetBigestSizeOfTexture(void)
