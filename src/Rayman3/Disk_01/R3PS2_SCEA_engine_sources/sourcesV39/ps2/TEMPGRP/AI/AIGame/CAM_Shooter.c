@@ -900,7 +900,7 @@ tdstNodeInterpret_* fn_p_BackMode(HIE_tdstSuperObject_* hCamera, tdstNodeInterpr
     hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
     *(int *)p_stValue = (long)fn_BackMode(pcs);
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -922,7 +922,7 @@ tdstNodeInterpret_* fn_p_MarioMode(HIE_tdstSuperObject_* hCamera, tdstNodeInterp
     hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
     *(int *)p_stValue = fn_MarioMode(pcs);
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -947,7 +947,7 @@ tdstNodeInterpret_* fn_p_StrafeLockMode(HIE_tdstSuperObject_* hCamera, tdstNodeI
     hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
     *(int *)p_stValue = fn_StrafeLockMode(pcs);
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -1032,7 +1032,7 @@ tdstNodeInterpret_* fn_p_RegisterDesignVar(HIE_tdstSuperObject_* p_SuperObjPerso
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
 
     iCSVarId = stValue.uDummy.uParam.ucValue;
-    if (p_stTree->eType == 2)
+    if (p_stTree->eType == E_ti_Operator)
         p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
     else
         p_stResultOwnerPerso = p_SuperObjPerso;

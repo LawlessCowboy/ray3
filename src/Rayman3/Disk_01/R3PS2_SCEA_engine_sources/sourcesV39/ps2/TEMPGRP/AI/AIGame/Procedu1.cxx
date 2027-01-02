@@ -3793,7 +3793,7 @@ tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(HIE_tdstSuperObject_* p_SuperOb
         IPT_fn_vGetCenterForPadNumber(ucPadNumber, &cJoystickXcenter, &cJoystickYcenter);
         {
             HIE_tdstSuperObject_* p_stResultOwnerPerso;
-            if (p_stTree->eType == 2)
+            if (p_stTree->eType == E_ti_Operator)
                 p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
             else
                 p_stResultOwnerPerso = p_SuperObjPerso;
@@ -3806,7 +3806,7 @@ tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(HIE_tdstSuperObject_* p_SuperOb
         fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
         {
             HIE_tdstSuperObject_* p_stResultOwnerPerso;
-            if (p_stTree->eType == 2)
+            if (p_stTree->eType == E_ti_Operator)
                 p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
             else
                 p_stResultOwnerPerso = p_SuperObjPerso;
@@ -4039,7 +4039,7 @@ tdstNodeInterpret_* fn_p_stSetBooleanInArray(HIE_tdstSuperObject_* p_SuperObjPer
     unsigned int ulPos;
     unsigned int ulBit;
     unsigned int ulValue;
-    if (p_stTree->eType == 2)
+    if (p_stTree->eType == E_ti_Operator)
         p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
     else
         p_stResultOwnerPerso = p_SuperObjPerso;

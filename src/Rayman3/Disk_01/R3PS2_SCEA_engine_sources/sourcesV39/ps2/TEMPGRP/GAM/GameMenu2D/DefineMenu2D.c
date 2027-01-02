@@ -13,6 +13,7 @@
 #include "r3/SECT.h"
 #include "r3/WP.h"
 #include "r3/Version.h"
+#include "r3/PS2MC.h"
 
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct IPT_tdstEntryElement_ IPT_tdstEntryElement_;
@@ -429,13 +430,13 @@ extern void GLI_vFreeTempMaterial(int* ppMaterial);
 
 static inline unsigned char fn_bIsSaveOK(void)
 {
-    switch (PS2MC_fn_iGetFunctionResult(0))
+    switch (PS2MC_fn_iGetFunctionResult(FFlag_Save))
     {
     case 1:
-        PS2MC_vClearFlag(0);
+        PS2MC_vClearFlag(FFlag_Save);
         return 1;
     case 2:
-        PS2MC_vClearFlag(0);
+        PS2MC_vClearFlag(FFlag_Save);
         return 0;
     default:
         printf("ERROR ! fn_bIsSaveOK called when save still in progress \n");
@@ -696,8 +697,8 @@ void ActivateInGameMenu2DPhoto(void)
     for (i = 0; i < 10; i++)
         g_CurrentNameForSavePage[i] = 0;
 
-    PS2MC_vClearFlag(0);
-    PS2MC_vClearFlag(5);
+    PS2MC_vClearFlag(FFlag_Save);
+    PS2MC_vClearFlag(FFlag_SaveScreenShot);
     g_CurrentNameForSavePage[0] = 0;
     PS2MC_g_NbFilesFound = 0;
     PS2MC_fn_vGetMemoryCardScreenShotsHeaders(g_aFileEntryArray, 100, &PS2MC_g_NbFilesFound);
@@ -1996,7 +1997,7 @@ void fn_vManageMenu2D(void)
                             fn_vGotoSubMenu(g_OptionsPage);
                             break;
                         case 1:
-                            PS2MC_vClearFlag(6);
+                            PS2MC_vClearFlag(FFlag_LoadGame);
                             PS2MC_g_NbFilesFound = 0;
                             PS2MC_fn_vGetMemoryCardFileHeaders(g_aFileEntryArray, 100, &PS2MC_g_NbFilesFound, 0);
                             aMenu2DPages[g_LoadPage].NbSelection = 0;
@@ -2011,8 +2012,8 @@ void fn_vManageMenu2D(void)
                             g_NbLineForSelection = 5;
                             g_NbCharForSaveName = 5;
                             g_CurrentSelectedCharNumber = 0;
-                            PS2MC_vClearFlag(0);
-                            PS2MC_vClearFlag(5);
+                            PS2MC_vClearFlag(FFlag_Save);
+                            PS2MC_vClearFlag(FFlag_SaveScreenShot);
                             fn_vGotoSubMenu(g_SavePage);
                             {
                                 unsigned int i;
@@ -2208,8 +2209,8 @@ void fn_vManageMenu2D(void)
                         switch (g_CurrentSelection)
                         {
                         case 0:
-                            PS2MC_vClearFlag(0);
-                            PS2MC_vClearFlag(5);
+                            PS2MC_vClearFlag(FFlag_Save);
+                            PS2MC_vClearFlag(FFlag_SaveScreenShot);
                             g_CurrentColForSelection = 0;
                             g_NbColForSelection = 10;
                             g_CurrentLineForSelection = 0;
@@ -2221,12 +2222,12 @@ void fn_vManageMenu2D(void)
                                     g_CurrentNameForSavePage[i] = 0;
                             }
                             g_CurrentSelectedCharNumber = 0;
-                            PS2MC_vClearFlag(0);
-                            PS2MC_vClearFlag(5);
+                            PS2MC_vClearFlag(FFlag_Save);
+                            PS2MC_vClearFlag(FFlag_SaveScreenShot);
                             fn_vGotoSubMenu(g_SavePage);
                             break;
                         case 1:
-                            PS2MC_vClearFlag(6);
+                            PS2MC_vClearFlag(FFlag_LoadGame);
                             PS2MC_g_NbFilesFound = 0;
                             PS2MC_fn_vGetMemoryCardFileHeaders(g_aFileEntryArray, 100, &PS2MC_g_NbFilesFound, 0);
                             aMenu2DPages[g_LoadPage].NbSelection = 0;

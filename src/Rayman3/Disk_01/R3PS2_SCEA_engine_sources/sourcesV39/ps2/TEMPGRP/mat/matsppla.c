@@ -13,7 +13,7 @@ void MAT_fn_vInitTransformationWithNormQuaternion(MAT_tdstTransformation_* _hTra
 
 void MAT_fn_vInitTransformationWithNormQuaternion(MAT_tdstTransformation_* _hTransform, float* _a_xQuaternion)
 {
-    _hTransform->eType = 5;
+    _hTransform->eType = MAT_eTransform_Rotation;
     MTH3D_M_vSetVectorElements(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f);
     _hTransform->stScaleVector.xW = 1.0f;
     MAT_fn_vNormQuatToMatrix(&_hTransform->stTransformMatrix, _a_xQuaternion[0], _a_xQuaternion[1], _a_xQuaternion[2], _a_xQuaternion[3]);

@@ -1745,7 +1745,7 @@ tdstNodeInterpret_* fn_p_stGetRadiusWP(HIE_tdstSuperObject_* p_SuperObjPerso, td
     return p_stTree;
 }
 
-#define M_GetDsgVarOwnerAndId(_ucVarId) { HIE_tdstSuperObject_* p_stResultOwnerPerso; if (p_stTree->eType == 2) p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso); else p_stResultOwnerPerso = p_SuperObjPerso; p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; _ucVarId = p_stTree->uDummy.uParam.ucValue; p_stTree++; }
+#define M_GetDsgVarOwnerAndId(_ucVarId) { HIE_tdstSuperObject_* p_stResultOwnerPerso; if (p_stTree->eType == E_ti_Operator) p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso); else p_stResultOwnerPerso = p_SuperObjPerso; p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind; _ucVarId = p_stTree->uDummy.uParam.ucValue; p_stTree++; }
 
 void WP_fnv_WayPoint_GetVertex(WP_tdstWayPoint_* _hWayPoint, MTH3D_tdstVector_* _p_stVertex);
 
@@ -3465,7 +3465,7 @@ tdstNodeInterpret_* fn_p_st_GetActiveMainActors(HIE_tdstSuperObject_* p_SuperObj
 
         for (i = 0; i < 4; i++)
         {
-            if (p_stTree->eType == 2)
+            if (p_stTree->eType == E_ti_Operator)
                 p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
             else
                 p_stResultOwnerPerso = p_SuperObjPerso;
@@ -3739,7 +3739,7 @@ tdstNodeInterpret_* fn_p_stMonitoringSetVariable(HIE_tdstSuperObject_* p_SuperOb
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     szVarName = fn_szGetStringFromTextOrStringParam(&stValue);
-    if (p_stTree->eType == 2)
+    if (p_stTree->eType == E_ti_Operator)
     {
         p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
     }

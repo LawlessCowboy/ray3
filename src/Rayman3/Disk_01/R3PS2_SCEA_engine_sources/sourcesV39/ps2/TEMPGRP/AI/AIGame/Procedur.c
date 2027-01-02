@@ -890,7 +890,7 @@ tdstNodeInterpret_* fn_p_stKillPersoAndClearVariableProcedure(HIE_tdstSuperObjec
     switch (eProcedureId)
     {
     case eProc_KillPersoAndClearVariable:
-        if (p_stTree->eType == 2)
+        if (p_stTree->eType == E_ti_Operator)
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
         else
             p_stResultOwnerPerso = p_SuperObjPerso;
@@ -2739,8 +2739,8 @@ tdstNodeInterpret_* fn_p_stSkipLoop(tdstNodeInterpret_* p_stTreeInit)
     if (p_stTreeInit->uwNodeToSkip) {
         p_stTree = p_stTreeInit + p_stTreeInit->uwNodeToSkip;
     } else {
-        while (p_stTree->eType != 8) {
-            if (p_stTree->eType == 4) {
+        while (p_stTree->eType != E_ti_EndTree) {
+            if (p_stTree->eType == E_ti_Procedure) {
                 if (p_stTree->uDummy.uId.eKeyWordId == eKeyWord_Boucle)
                     iLevel++;
                 else if (p_stTree->uDummy.uId.eKeyWordId == eKeyWord_FinBoucle) {
@@ -3496,7 +3496,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTGetBdBox(HIE_tdstSuperObject_* p_SuperObjPerso,
     {
         HIE_tdstSuperObject_* p_stResultOwnerPerso;
 
-        if (p_stTree->eType == 2)
+        if (p_stTree->eType == E_ti_Operator)
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
         else
             p_stResultOwnerPerso = p_SuperObjPerso;
@@ -3510,7 +3510,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTGetBdBox(HIE_tdstSuperObject_* p_SuperObjPerso,
     {
         HIE_tdstSuperObject_* p_stResultOwnerPerso;
 
-        if (p_stTree->eType == 2)
+        if (p_stTree->eType == E_ti_Operator)
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
         else
             p_stResultOwnerPerso = p_SuperObjPerso;
@@ -3524,7 +3524,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTGetBdBox(HIE_tdstSuperObject_* p_SuperObjPerso,
     {
         HIE_tdstSuperObject_* p_stResultOwnerPerso;
 
-        if (p_stTree->eType == 2)
+        if (p_stTree->eType == E_ti_Operator)
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
         else
             p_stResultOwnerPerso = p_SuperObjPerso;
@@ -3538,7 +3538,7 @@ tdstNodeInterpret_* fn_p_stJFFTXTGetBdBox(HIE_tdstSuperObject_* p_SuperObjPerso,
     {
         HIE_tdstSuperObject_* p_stResultOwnerPerso;
 
-        if (p_stTree->eType == 2)
+        if (p_stTree->eType == E_ti_Operator)
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
         else
             p_stResultOwnerPerso = p_SuperObjPerso;
@@ -3974,7 +3974,7 @@ tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(HIE_tdstSuperObject_* p_SuperObjPer
 
     case eProc_SAV2_AddArrayInPipeline:
     case eProc_SAV2_AddArrayForSave:
-        if (p_stTree->eType == 2)
+        if (p_stTree->eType == E_ti_Operator)
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
         else
             p_stResultOwnerPerso = p_SuperObjPerso;
@@ -4027,7 +4027,7 @@ tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(HIE_tdstSuperObject_* p_SuperObjPer
         AI_tdstMind_* p_stOwnerMind;
         unsigned char ucOwnerArrayId;
 
-        if (p_stTree->eType == 2)
+        if (p_stTree->eType == E_ti_Operator)
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stOwner);
         else
             p_stOwner = p_SuperObjPerso;
@@ -4442,7 +4442,7 @@ tdstNodeInterpret_* fn_p_stSetCurrentValueAsInit(HIE_tdstSuperObject_* p_SuperOb
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator((p_stTree - 1)->uDummy.uId.eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
 
-    if (p_stTree->eType == 2)
+    if (p_stTree->eType == E_ti_Operator)
         p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
     else
         p_stResultOwnerPerso = p_SuperObjPerso;

@@ -1279,7 +1279,7 @@ void GLI_vDrawIndexedSprite(GLD_tdstViewportAttributes_* p_stVpt, GEO_tdstGeomet
         return;
 
     pM = GLI_BIG_GLOBALS_gs_st_CurrentMatrix;
-    bNoScale = (pM->eType == 4 || pM->eType == 3 || pM->eType == 7 || pM->eType == 6 || pM->eType == 8);
+    bNoScale = (pM->eType == MAT_eTransform_Scale || pM->eType == MAT_eTransform_Zoom || pM->eType == MAT_eTransform_RotationScale || pM->eType == MAT_eTransform_RotationZoom || pM->eType == MAT_eTransform_ComplexRotationScale);
     if (!bNoScale)
     {
         MAT_fn_xGetXScale(&GLI_BIG_GLOBALS_gs_st_CurrentMatrixMultiplyedWithCameraMatrix);

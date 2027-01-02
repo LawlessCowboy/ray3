@@ -359,9 +359,9 @@ inline void DEMO_vSetTranslation(MAT_tdstTransformation_* _hMatrix, tduDemoV* _p
 {
     int* p_lDst;
 
-    if (_hMatrix->eType == 1)
+    if (_hMatrix->eType == MAT_eTransform_Identity)
     {
-        _hMatrix->eType = 2;
+        _hMatrix->eType = MAT_eTransform_Translation;
     }
     p_lDst = (int*)&_hMatrix->stTransformMatrix.stCol_3;
     p_lDst[0] = _p_stVector->i[0];

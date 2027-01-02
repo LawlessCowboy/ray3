@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "r3/Version.h"
 #include "r3/MC.h"
+#include "r3/PS2MC.h"
 /* The whole unit builds at optimization_level 4: at level 3 the inlined
  * PS2MC_vFillTestPattern loop in C_PS2MC_Manager::ManageLoadGame takes
  * li at,0xa515 where retail uses li v0,0xa515; addu a0,s0,v0. All 42
@@ -44,82 +45,6 @@ typedef enum ESceeMemCardState {
     EMEMCARD_STATE_NUM_STATES = 10,
 } ESceeMemCardState;
 #pragma enumsalwaysint reset
-
-typedef enum PS2MC_tdstState {
-    STATE_DO_NOTHING = 0,
-    STATE_ENTERING_IDLE = 1,
-    STATE_IDLE = 2,
-    STATE_WARNING = 3,
-    STATE_MANAGE_CHECK_ONE_DIRECTORY = 4,
-    STATE_BOOT_CHECK = 5,
-    STATE_SAVE_ARE_YOU_SURE = 6,
-    STATE_SAVE_GAME = 7,
-    STATE_AUTO_SAVE_GAME = 8,
-    STATE_MANAGE_FORMATTING = 9,
-    STATE_GET_SAVED_GAMES_ENTRIES = 10,
-    STATE_GET_SCREENSHOTS_ENTRIES = 11,
-    STATE_SAVE_SCREENSHOT = 12,
-    STATE_PROMPT_LAST_ERROR = 13,
-    STATE_LOAD_GAME = 14,
-    STATE_LOAD_SCREENSHOT = 15,
-    STATE_END = 16,
-} PS2MC_tdstState;
-
-typedef enum PS2MC_tdeMessageID {
-    MC_eFullMCForSavedGame = 0,
-    MC_eFullMCForPhotos = 1,
-    MC_eFullMCCancelSave = 2,
-    MC_eFullMCWithSG = 3,
-    MC_eFullMCForPhotosWithPhotos = 4,
-    MC_eFullMCForPhotosCancelSave = 5,
-    MC_eNoMC = 6,
-    MC_eNoGameInMC = 7,
-    MC_eUnformatted = 8,
-    MC_eFormatting = 9,
-    MC_eErrorWhileFormatting = 10,
-    MC_eSavingGame = 11,
-    MC_eAutoSaveFailed = 12,
-    MC_eAutoSaving = 13,
-    MC_eNoMCAtBoot = 14,
-    MC_eNoMCAtBootScreenShots = 15,
-    MC_eNoMCForSave = 16,
-    MC_eNoMCForPhotos = 17,
-    MC_eCancelSave = 18,
-    MC_eCancelSaveYesNo = 19,
-    MC_eErrorWhileSaving = 20,
-    MC_eErrorWhileSavingMCRemoved = 21,
-    MC_eAutoSaveExplanation = 22,
-    MC_eRemovedMC_AutoSaveDisabled = 23,
-    MC_eChangedMC_AutoSaveDisabled = 24,
-    MC_eOverwriteWarning = 25,
-    MC_eOverwriteWarningPhotos = 26,
-    MC_eCorruptedFile = 27,
-    MC_eLoadingData = 28,
-    MC_eErrorWhileLoading = 29,
-    MC_eErrorWhileLoadingBecauseMCRemoved = 30,
-    MC_eErrorWhileLoadingBecauseMCRemovedForPhotos = 31,
-    MC_eLoadingAreYouSure = 32,
-    MC_eAutoSavingIconOnly = 33,
-    MC_eAccessingMemoryCard = 34,
-    MC_eAreYouSureFormat = 35,
-    MC_eAreYouSureSave = 36,
-    MC_eAreYouSureSaveNo = 37,
-    MC_eSaveOk = 38,
-    MC_eLoadOk = 39,
-    MC_eEndMessage = 40,
-} PS2MC_tdeMessageID;
-
-typedef enum PS2MC_tdstFunctionFlags {
-    FFlag_Save = 0,
-    FFlag_AutoSave = 1,
-    FFlag_GetSavedGamesHeaders = 2,
-    FFlag_GetScreenShotsHeaders = 3,
-    FFlag_BootCheck = 4,
-    FFlag_SaveScreenShot = 5,
-    FFlag_LoadGame = 6,
-    FFlag_LoadScreenShot = 7,
-    FFlag_End = 8,
-} PS2MC_tdstFunctionFlags;
 
 #pragma enumsalwaysint off
 typedef enum ESceeResult {

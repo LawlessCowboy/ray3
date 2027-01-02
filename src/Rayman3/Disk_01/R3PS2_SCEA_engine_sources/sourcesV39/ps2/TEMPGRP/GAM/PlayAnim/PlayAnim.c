@@ -1787,7 +1787,7 @@ void PLA_fn_vDoFrame(tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, HIE_tdst
         g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stTransformMatrix.stCol_0.xX /= g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
         g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stTransformMatrix.stCol_0.xY /= g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
         g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stTransformMatrix.stCol_0.xZ /= g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
-        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.eType = 5;
+        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.eType = MAT_eTransform_Rotation;
         g_stEngineStructure.stCineManager->gp_stSPOHandleCamera = p_stSuperObject;
     }
     else

@@ -135,7 +135,7 @@ tdstNodeInterpret_* fn_p_stPrepareMorphMT(HIE_tdstSuperObject_* p_SuperObjPerso,
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[0]);
 
-    if (p_stTree->eType == 2)
+    if (p_stTree->eType == E_ti_Operator)
     {
         p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
     }
@@ -148,7 +148,7 @@ tdstNodeInterpret_* fn_p_stPrepareMorphMT(HIE_tdstSuperObject_* p_SuperObjPerso,
 
     p_stTree++;
 
-    if (p_stTree->eType == 2)
+    if (p_stTree->eType == E_ti_Operator)
     {
         p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso2);
     }
@@ -321,7 +321,7 @@ tdstNodeInterpret_* fn_p_stMorphingMT(HIE_tdstSuperObject_* p_SuperObjPerso, tds
 
     {
         HIE_tdstSuperObject_* p_stResultOwnerPerso;
-        if (p_stTree->eType == 2)
+        if (p_stTree->eType == E_ti_Operator)
         {
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
         }
@@ -335,7 +335,7 @@ tdstNodeInterpret_* fn_p_stMorphingMT(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     }
     {
         HIE_tdstSuperObject_* p_stResultOwnerPerso;
-        if (p_stTree->eType == 2)
+        if (p_stTree->eType == E_ti_Operator)
         {
             p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
         }

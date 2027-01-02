@@ -314,7 +314,7 @@ tdstNodeInterpret_* fn_p_stArrayOperator(HIE_tdstSuperObject_* p_SuperObjPerso, 
     tdeTypeInterpret_ eTypeInterpret;
 
     hSuperObjPerso = p_SuperObjPerso;
-    if (p_stTree->eType == 2)
+    if (p_stTree->eType == E_ti_Operator)
     {
         p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &hSuperObjPerso);
     }

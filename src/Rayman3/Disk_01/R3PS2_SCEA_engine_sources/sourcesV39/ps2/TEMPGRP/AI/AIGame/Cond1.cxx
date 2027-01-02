@@ -644,7 +644,7 @@ tdstNodeInterpret_* fn_p_stMechanicOption(HIE_tdstSuperObject_* p_SuperObjPerso,
 
             {
                 HIE_tdstSuperObject_* p_stResultOwnerPerso;
-                if (p_stTree->eType == 2) {
+                if (p_stTree->eType == E_ti_Operator) {
                     p_stTree++;
                     p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &p_stResultOwnerPerso);
                 } else

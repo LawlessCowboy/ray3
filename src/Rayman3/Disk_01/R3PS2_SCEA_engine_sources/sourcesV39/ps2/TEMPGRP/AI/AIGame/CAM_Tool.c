@@ -218,7 +218,7 @@ void fn_vSectInfoInitForSingleCharacter(HIE_tdstSuperObject_* hCharacter, MTH3D_
  * helper twice; the float* component view keeps its copy addresses. */
 inline void CAM_fn_vSetTranslationInline(MAT_tdstTransformation_* hMatrix, float* p_stTrs)
 {
-    if (hMatrix->eType == 1) hMatrix->eType = 2;
+    if (hMatrix->eType == MAT_eTransform_Identity) hMatrix->eType = MAT_eTransform_Translation;
     *(int*)&hMatrix->stTransformMatrix.stCol_3.xX = *(int*)&p_stTrs[0];
     *(int*)&hMatrix->stTransformMatrix.stCol_3.xY = *(int*)&p_stTrs[1];
     *(int*)&hMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&p_stTrs[2];

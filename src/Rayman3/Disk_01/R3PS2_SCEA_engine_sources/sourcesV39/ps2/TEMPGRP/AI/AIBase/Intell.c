@@ -247,7 +247,7 @@ static inline tdstNodeInterpret_* fn_p_stSkipArgumentInline(tdstNodeInterpret_* 
     unsigned char ucDepth;
     p_stTree++;
     ucDepth = (p_stTree - 1)->ucDepth;
-    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != 8) {
+    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != E_ti_EndTree) {
         p_stTree++;
     }
     return p_stTree;
@@ -285,7 +285,7 @@ tdstNodeInterpret_* fn_p_stEvalSubRoutine(HIE_tdstSuperObject_* p_SuperObjPerso,
     {
         p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
         p_stValue->uDummy.uParam.lValue = 0;
-        p_stValue->eType = 20;
+        p_stValue->eType = E_vt_MetaActionReturn;
         g_p_stTreeMacro = p_stTreeSave;
         return ++p_stTree;
     }
@@ -301,7 +301,7 @@ tdstNodeInterpret_* fn_p_stEvalSubRoutine(HIE_tdstSuperObject_* p_SuperObjPerso,
     if (ucIndTabAction < g_p_stIntelligence->p_stActionTable->ucNbEntries)
     {
         p_stTreeTmp = fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction);
-        if (p_stTreeTmp->eType != 41)
+        if (p_stTreeTmp->eType != E_ti_MacroRef)
         {
             p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stTreeTmp;
             fn_vUnuseCurrentActionTableEntry(g_p_stIntelligence);
@@ -635,7 +635,7 @@ tdstNodeInterpret_* fn_p_stSwapNextParameter(tdstNodeInterpret_* p_stTree)
     unsigned char ucDepth;
     ucDepth = p_stTree->ucDepth;
     p_stTree++;
-    while (p_stTree->ucDepth >= ucDepth && p_stTree->eType != 8) {
+    while (p_stTree->ucDepth >= ucDepth && p_stTree->eType != E_ti_EndTree) {
         p_stTree++;
     }
     return p_stTree;
@@ -645,7 +645,7 @@ tdstNodeInterpret_* fn_p_stSwapNextParameter2(tdstNodeInterpret_* p_stTree)
 {
     unsigned char ucDepth;
     ucDepth = (p_stTree - 1)->ucDepth;
-    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != 8) {
+    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != E_ti_EndTree) {
         p_stTree++;
     }
     return p_stTree;
@@ -656,7 +656,7 @@ tdstNodeInterpret_* fn_p_stSkipThisArgument(tdstNodeInterpret_* p_stTree)
     unsigned char ucDepth;
     ucDepth = p_stTree->ucDepth;
     p_stTree++;
-    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != 8) {
+    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != E_ti_EndTree) {
         p_stTree++;
     }
     return p_stTree;
@@ -751,7 +751,7 @@ tdstNodeInterpret_* fn_p_stIntelligenceEvalTreeEngine(HIE_tdstSuperObject_* p_Su
             break;
         }
 
-        if (p_stTree->eType == 8)
+        if (p_stTree->eType == E_ti_EndTree)
         {
             ucActionReturn = 0x10;
             break;
@@ -841,7 +841,7 @@ unsigned char fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject_* p_SuperObjPe
         p_stTree = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
     }
 
-    if (p_stTree->eType == 8)
+    if (p_stTree->eType == E_ti_EndTree)
     {
         p_stTree = p_stIntelligence->p_stCurrentComport->p_stSchedule->p_stNodeInterpret;
     }

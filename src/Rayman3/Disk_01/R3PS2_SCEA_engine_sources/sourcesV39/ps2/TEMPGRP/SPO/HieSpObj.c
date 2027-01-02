@@ -624,7 +624,7 @@ MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrixFastPS2(void)
         sqc2 vf12, 0x30(p_stResultMatrix)
     }
 
-    Global_tempCamStackMatrix.eType = 5;
+    Global_tempCamStackMatrix.eType = MAT_eTransform_Rotation;
 
     return &Global_tempCamStackMatrix;
 }

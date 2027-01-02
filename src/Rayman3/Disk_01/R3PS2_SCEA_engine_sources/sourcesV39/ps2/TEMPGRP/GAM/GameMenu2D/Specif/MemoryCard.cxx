@@ -5,6 +5,7 @@
 
 #include "r3/ENG.h"
 #include "r3/Menu2D.h"
+#include "r3/PS2MC.h"
 
 #pragma cplusplus off
 
@@ -294,7 +295,7 @@ int fn_vSpecificManageMenu2D(void)
             g_MustCheckMC--;
             break;
         case 2:
-            if (PS2MC_fn_iGetFunctionResult(4))
+            if (PS2MC_fn_iGetFunctionResult(FFlag_BootCheck))
             {
                 g_MustCheckMC--;
             }
@@ -311,7 +312,7 @@ int fn_vSpecificManageMenu2D(void)
         }
         if (g_LoadingGame)
         {
-            switch (PS2MC_fn_iGetFunctionResult(6))
+            switch (PS2MC_fn_iGetFunctionResult(FFlag_LoadGame))
             {
             case 1:
                 g_LoadingGame = 0;
@@ -339,7 +340,7 @@ int fn_vSpecificManageMenu2D(void)
                 ReturnFromSubMenu();
                 return 0;
             }
-            if (!g_bAlbumInitialized && PS2MC_fn_iGetFunctionResult(3) == 1)
+            if (!g_bAlbumInitialized && PS2MC_fn_iGetFunctionResult(FFlag_GetScreenShotsHeaders) == 1)
             {
                 g_stAlbum.lSnapID = 1;
                 g_stAlbum.lSnapID2 = 1;
@@ -362,7 +363,7 @@ int fn_vSpecificManageMenu2D(void)
             {
                 if (g_bAlbumLoadInProgress == 1)
                 {
-                    switch (PS2MC_fn_iGetFunctionResult(7))
+                    switch (PS2MC_fn_iGetFunctionResult(FFlag_LoadScreenShot))
                     {
                     case 1:
                         GLI_vUncompressScreenShotIntoMaterial(g_hFixMaterialForAlbum);
@@ -402,7 +403,7 @@ int fn_vSpecificManageMenu2D(void)
                 fn_vReadFileHeadersForLoadPage();
                 g_MustCheckMC = 0;
             }
-            switch (PS2MC_fn_iGetFunctionResult(2))
+            switch (PS2MC_fn_iGetFunctionResult(FFlag_GetSavedGamesHeaders))
             {
             case 1:
                 M_vSetNbFilesInPage(g_LoadPage);
@@ -435,7 +436,7 @@ int fn_vSpecificManageMenu2D(void)
                 fn_vReadFileHeadersForLoadPage();
                 g_MustCheckMC = 0;
             }
-            switch (PS2MC_fn_iGetFunctionResult(2))
+            switch (PS2MC_fn_iGetFunctionResult(FFlag_GetSavedGamesHeaders))
             {
             case 1:
                 M_vSetNbFilesInPage(g_LoadPage);
@@ -457,18 +458,18 @@ int fn_vSpecificManageMenu2D(void)
 
     if (MNU_g_SavingScreenshot && g_CurrentMenu2DPage == g_SavePage)
     {
-        switch (PS2MC_fn_iGetFunctionResult(3))
+        switch (PS2MC_fn_iGetFunctionResult(FFlag_GetScreenShotsHeaders))
         {
         case 1:
             fn_vGetScreenShotDefaultName();
             MNU_g_SavingScreenshot = 0;
-            PS2MC_vClearFlag(3);
+            PS2MC_vClearFlag(FFlag_GetScreenShotsHeaders);
             break;
         case 2:
             PS2MC_g_NbFilesFound = 0;
             fn_vGetScreenShotDefaultName();
             MNU_g_SavingScreenshot = 0;
-            PS2MC_vClearFlag(3);
+            PS2MC_vClearFlag(FFlag_GetScreenShotsHeaders);
             break;
         }
     }
@@ -479,40 +480,40 @@ int fn_vSpecificManageMenu2D(void)
         {
             if (g_2DMenuID == eMenuPhoto)
             {
-                switch (PS2MC_fn_iGetFunctionResult(5))
+                switch (PS2MC_fn_iGetFunctionResult(FFlag_SaveScreenShot))
                 {
                 case 1:
                     ReturnFromSubMenu();
-                    PS2MC_vClearFlag(0);
-                    PS2MC_vClearFlag(5);
+                    PS2MC_vClearFlag(FFlag_Save);
+                    PS2MC_vClearFlag(FFlag_SaveScreenShot);
                     break;
                 case 2:
                     g_CurrentActionMenu2D = eActionNothing;
-                    PS2MC_vClearFlag(0);
-                    PS2MC_vClearFlag(5);
+                    PS2MC_vClearFlag(FFlag_Save);
+                    PS2MC_vClearFlag(FFlag_SaveScreenShot);
                     break;
                 }
             }
             else
             {
-                switch (PS2MC_fn_iGetFunctionResult(0))
+                switch (PS2MC_fn_iGetFunctionResult(FFlag_Save))
                 {
                 case 1:
                     ReturnFromSubMenu();
-                    PS2MC_vClearFlag(0);
-                    PS2MC_vClearFlag(5);
+                    PS2MC_vClearFlag(FFlag_Save);
+                    PS2MC_vClearFlag(FFlag_SaveScreenShot);
                     break;
                 case 2:
                     g_CurrentActionMenu2D = eActionNothing;
-                    PS2MC_vClearFlag(0);
-                    PS2MC_vClearFlag(5);
+                    PS2MC_vClearFlag(FFlag_Save);
+                    PS2MC_vClearFlag(FFlag_SaveScreenShot);
                     break;
                 }
             }
         }
         else if (g_CurrentMenu2DPage == g_LoadPage)
         {
-            switch (PS2MC_fn_iGetFunctionResult(2))
+            switch (PS2MC_fn_iGetFunctionResult(FFlag_GetSavedGamesHeaders))
             {
             case 1:
                 M_vSetNbFilesInPage(g_LoadPage);
@@ -526,7 +527,7 @@ int fn_vSpecificManageMenu2D(void)
         }
         else if (g_CurrentMenu2DPage == g_AlbumPage)
         {
-            switch (PS2MC_fn_iGetFunctionResult(3))
+            switch (PS2MC_fn_iGetFunctionResult(FFlag_GetScreenShotsHeaders))
             {
             case 1:
                 M_vSetNbFilesInPage(g_AlbumPage);

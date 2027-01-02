@@ -3067,9 +3067,9 @@ tdstNodeInterpret_* fn_p_stCallSubRoutine(HIE_tdstSuperObject_* p_SuperObjPerso,
     void* p_stComportOrSubRoutine;
     tdstListOfMacro_* param0;
     unsigned char i;
-    if (p_stTree->eType != 11)
+    if (p_stTree->eType != E_ti_DsgVarRef)
         return p_stTree + 1;
-    if (p_stTree->eType == 2)
+    if (p_stTree->eType == E_ti_Operator)
         p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
     else
         p_stResultOwnerPerso = p_SuperObjPerso;

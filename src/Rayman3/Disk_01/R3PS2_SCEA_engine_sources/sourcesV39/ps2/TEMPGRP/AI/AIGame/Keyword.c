@@ -388,9 +388,9 @@ tdstNodeInterpret_* fn_p_stIfKeyWord(HIE_tdstSuperObject_* p_SuperObjPerso, tdst
     }
     else
     {
-        if (p_stTree->eType != 8)
+        if (p_stTree->eType != E_ti_EndTree)
             p_stTree = fn_p_stSkipNode(p_stTreeInit, p_stTree + 1);
-        if (p_stTree->ucDepth == p_stTreeInit->ucDepth && p_stTree->eType == 0 && p_stTree->uDummy.uId.eKeyWordId == eKeyWord_Else)
+        if (p_stTree->ucDepth == p_stTreeInit->ucDepth && p_stTree->eType == E_ti_KeyWord && p_stTree->uDummy.uId.eKeyWordId == eKeyWord_Else)
             p_stTree++;
     }
     p_stValue->uDummy.uParam.lValue = 0;
@@ -406,9 +406,9 @@ tdstNodeInterpret_* fn_p_stSkipWhile(tdstNodeInterpret_* p_stTreeInit)
     iLevel = 0;
     p_stTree = p_stTreeInit;
     if (p_stTreeInit->uwNodeToSkip) return p_stTreeInit + p_stTreeInit->uwNodeToSkip;
-    while (p_stTree->eType != 8)
+    while (p_stTree->eType != E_ti_EndTree)
     {
-        if (p_stTree->eType == 0)
+        if (p_stTree->eType == E_ti_KeyWord)
         {
             if (p_stTree->uDummy.uId.eKeyWordId == eKeyWord_While)
             {
@@ -511,7 +511,7 @@ tdstNodeInterpret_* fn_p_stEngineGotoKeyWord(HIE_tdstSuperObject_* p_SuperObjPer
         p_stTempTree = p_stTree;
         for (i = 0; i < lJump; i++, p_stTempTree++)
         {
-            if (p_stTempTree->eType == 8)
+            if (p_stTempTree->eType == E_ti_EndTree)
             {
                 sprintf(szForErrorString, "out of interpret tree (positive) in %s",
                     fn_szFindPersonalTypeNameOfPersonalType(M_GetEngineObject(p_SuperObjPerso)->h_StandardGame->otObjectPersonalType));

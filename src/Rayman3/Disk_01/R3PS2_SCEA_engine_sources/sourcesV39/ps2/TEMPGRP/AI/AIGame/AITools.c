@@ -463,15 +463,15 @@ unsigned char fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam_* p_stParam1, t
 {
     unsigned char ucIsThereFloat;
 
-    ucIsThereFloat = (p_stParam1->eType == 8);
+    ucIsThereFloat = (p_stParam1->eType == E_vt_Float);
     if (ucIsThereFloat)
     {
-        if (p_stParam2->eType != 8)
+        if (p_stParam2->eType != E_vt_Float)
             p_stParam2->uDummy.uParam.xValue = (float)p_stParam2->uDummy.uParam.lValue;
     }
     else
     {
-        ucIsThereFloat = (p_stParam2->eType == 8);
+        ucIsThereFloat = (p_stParam2->eType == E_vt_Float);
         if (ucIsThereFloat)
             p_stParam1->uDummy.uParam.xValue = (float)p_stParam1->uDummy.uParam.lValue;
     }
