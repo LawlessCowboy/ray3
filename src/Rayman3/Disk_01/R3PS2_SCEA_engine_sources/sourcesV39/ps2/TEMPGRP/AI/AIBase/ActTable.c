@@ -141,14 +141,25 @@ inline void fn_vSetActionTableEntry(tdstIntelligence_* p_stIntelligence, unsigne
     memset(&p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry].stActionParam, 0, sizeof(tdstActionParam_));
 }
 
+/* p_stEntry[ucN].xField. Retail adds the member offset before the index, which
+ * this compiler does not do for the plain member form. */
+#define M_EntryField(xType, ucN, xField) \
+    (*(xType*)((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + (int)&((tdstActionTableEntry_*)0)->xField) \
+        + (ucN) * sizeof(tdstActionTableEntry_)))
+
 void fn_vUseCurrentActionTableEntry(tdstIntelligence_* p_stIntelligence, unsigned char ucNRule, tdstNodeInterpret_* p_stNode)
 {
     unsigned char ucCurrentEntry;
 
     ucCurrentEntry = p_stIntelligence->p_stActionTable->ucCurrentEntry;
-    /* p_stEntry[i].field: retail keeps the member offset unfolded (addiu then addu), which only the unfold compiler gives from member syntax */ if (!*((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x64) + ucCurrentEntry * sizeof(tdstActionTableEntry_)))
+    if (!M_EntryField(unsigned char, ucCurrentEntry, bUsed))
     {
-        *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x66) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = g_ucUseDefaultActionReturn; *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x67) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = g_ucNewActionReturn; *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x64) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = 1; *(tdstNodeInterpret_**)((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x60) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = p_stNode; *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x65) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = ucNRule; memset((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + ucCurrentEntry * sizeof(tdstActionTableEntry_), 0, sizeof(tdstActionParam_));
+        M_EntryField(unsigned char, ucCurrentEntry, bUseDefaultActionReturn) = g_ucUseDefaultActionReturn;
+        M_EntryField(unsigned char, ucCurrentEntry, ucNewActionReturn) = g_ucNewActionReturn;
+        M_EntryField(unsigned char, ucCurrentEntry, bUsed) = 1;
+        M_EntryField(tdstNodeInterpret_*, ucCurrentEntry, p_stNode) = p_stNode;
+        M_EntryField(unsigned char, ucCurrentEntry, ucNumRule) = ucNRule;
+        memset(&p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].stActionParam, 0, sizeof(tdstActionParam_));
         p_stIntelligence->p_stActionTable->ucNbEntriesUsed++;
     }
 }
@@ -158,9 +169,14 @@ void fn_vUnuseCurrentActionTableEntry(tdstIntelligence_* p_stIntelligence)
     unsigned char ucCurrentEntry;
 
     ucCurrentEntry = p_stIntelligence->p_stActionTable->ucCurrentEntry;
-    /* p_stEntry[i].field: retail keeps the member offset unfolded (addiu then addu), which only the unfold compiler gives from member syntax */ if (*((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x64) + ucCurrentEntry * sizeof(tdstActionTableEntry_)))
+    if (M_EntryField(unsigned char, ucCurrentEntry, bUsed))
     {
-        *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x66) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = g_ucUseDefaultActionReturn; *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x67) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = g_ucNewActionReturn; *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x64) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = 0; *(tdstNodeInterpret_**)((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x60) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = 0; *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x65) + ucCurrentEntry * sizeof(tdstActionTableEntry_)) = 0; memset((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + ucCurrentEntry * sizeof(tdstActionTableEntry_), 0, sizeof(tdstActionParam_));
+        M_EntryField(unsigned char, ucCurrentEntry, bUseDefaultActionReturn) = g_ucUseDefaultActionReturn;
+        M_EntryField(unsigned char, ucCurrentEntry, ucNewActionReturn) = g_ucNewActionReturn;
+        M_EntryField(unsigned char, ucCurrentEntry, bUsed) = 0;
+        M_EntryField(tdstNodeInterpret_*, ucCurrentEntry, p_stNode) = 0;
+        M_EntryField(unsigned char, ucCurrentEntry, ucNumRule) = 0;
+        memset(&p_stIntelligence->p_stActionTable->p_stEntry[ucCurrentEntry].stActionParam, 0, sizeof(tdstActionParam_));
         p_stIntelligence->p_stActionTable->ucNbEntriesUsed--;
     }
 }
@@ -231,7 +247,7 @@ void fn_vInitActionTable(tdstIntelligence_* p_stIntelligence)
 
 tdstNodeInterpret_* fn_p_stGetTableAction(tdstIntelligence_* p_stIntelligence, unsigned char ucNEntry)
 {
-    /* p_stEntry[i].field unfolded, see above */ g_ucUseDefaultActionReturn = *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x66) + ucNEntry * sizeof(tdstActionTableEntry_));
-    g_ucNewActionReturn = *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x67) + ucNEntry * sizeof(tdstActionTableEntry_));
-    return *(tdstNodeInterpret_**)((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x60) + ucNEntry * sizeof(tdstActionTableEntry_));
+    g_ucUseDefaultActionReturn = M_EntryField(unsigned char, ucNEntry, bUseDefaultActionReturn);
+    g_ucNewActionReturn = M_EntryField(unsigned char, ucNEntry, ucNewActionReturn);
+    return M_EntryField(tdstNodeInterpret_*, ucNEntry, p_stNode);
 }

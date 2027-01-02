@@ -46,6 +46,14 @@ typedef union tduGetSetParam_ {
     unsigned short usValue;
     signed char scValue;
 } tduGetSetParam_;
+/* Start of the collision object; names and offsets as in r3/COL.h. */
+struct COL_tdstCollideObject_ {
+    short xNbPoints; /* +0x0 */
+    short xNbElements; /* +0x2 */
+    short xNbParallelBoxes; /* +0x4 */
+    MTH3D_tdstVector_* d_stListOfPoints; /* +0x8 */
+    short* d_xListOfElementsTypes; /* +0xc */
+};
 struct tdstGetSetParam_ { tduGetSetParam_ uParam; tdeVariableType_ eType; };
 
 union tduIdInterpret_ { tdeProcedureId_ eProcedureId; };
@@ -134,7 +142,21 @@ extern "C" void GLI_fn_vSetBrightness(int);
 extern "C" unsigned char fn_ucGetProcedureUltraOperator(tdeProcedureId_);
 extern "C" void fn_vGetUltraOperatorPerso(unsigned char, HIE_tdstSuperObject_*, HIE_tdstSuperObject_**);
 extern "C" float MEC_g_xClimbSpeedLimit;
-struct tdst3dData_;
+/* The fields used here; names and offsets as in r3/ENG.h. */
+struct tdstAChannel_ {
+    HIE_tdstSuperObject_* hSupObject; /* +0x0 */
+    unsigned char _pad_00[0x8c - 0x4];
+};
+struct tdst3dData_ {
+    unsigned char _pad_00[0xa8];
+    tdstAChannel_* hArrayOfChannels; /* +0xa8 */
+    unsigned int ulNumberOfChannels; /* +0xac */
+    unsigned char _pad_01[0x180 - 0xb0];
+    unsigned char bAnimMatrixChanged; /* +0x180 */
+    unsigned char _pad_02[0x198 - 0x181];
+    MTH3D_tdstVector_ stSHWDeformationVector; /* +0x198 */
+    float xSHWHeight; /* +0x1a4 */
+};
 struct tdstStandardGame_ { int aPad[8]; unsigned int ulCustomBits; unsigned int ulCustomBits2; };
 struct tdstEngineObject_ { tdst3dData_* h_3dData; tdstStandardGame_* h_StandardGame; tdstDynam_* h_Dynam; void* h_Brain; tdstCineinfo_* h_Cineinfo; tdstCollSet_* h_CollSet; void* h_MSWay; tdstMSLight_* h_MSLight; };
 extern "C" void MEC_fn_vForcePlatformLink(DNM_stDynamics*, HIE_tdstSuperObject_*, HIE_tdstSuperObject_*);
@@ -264,7 +286,32 @@ extern "C" void MEC_vInitTranslation(DNM_stDynamics*, HIE_tdstSuperObject_*, MTH
 extern "C" void GLIPS2_vSetNoInterpolationForThisCharacter(HIE_tdstSuperObject_*);
 extern "C" void MAT_fn_vApplyOnVector(MTH3D_tdstVector_*, MAT_tdstTransformation_*, MTH3D_tdstVector_*);
 extern "C" char* strcpy(char*, const char*);
-extern "C" unsigned char g_stEngineStructure[];
+/* The fields of the engine structure used here; names and offsets as in
+ * r3/ENG.h. */
+struct tdstLanguageStructure_ { char szLanguageCode[20]; char szLanguageText[20]; };
+struct tdstEngineTimerStructure_ {
+    unsigned int ulTrameNumber; /* +0x0 */
+    short sTimerHandle; /* +0x4 */
+    unsigned int ulCurrentTimerCount; /* +0x8 */
+    unsigned int ulDeltaTimerCount; /* +0xc */
+    unsigned int a_ulCounter[16]; /* +0x10 */
+    unsigned int ulUsefulDeltaTime; /* +0x50 */
+    unsigned int ulPauseTime; /* +0x54 */
+    float xFrameLength; /* +0x58 */
+};
+struct tdstEngineStructure_ {
+    unsigned char _pad_00[0x68];
+    tdstEngineTimerStructure_ stEngineTimer; /* +0x68 */
+    unsigned char _pad_01[0x634 - 0xc4];
+    tdstLanguageStructure_* p_stLanguageTable; /* +0x634 */
+    unsigned char _pad_02[0x1b6e - 0x638];
+    unsigned char ucPreviousLevel; /* +0x1b6e */
+    unsigned char ucExitIdToQuitPrevLevel; /* +0x1b6f */
+    unsigned char ucLevelGlobalCounter; /* +0x1b70 */
+    unsigned char xDemoMode; /* +0x1b71 */
+    unsigned char ucCurrentLanguage; /* +0x1b72 */
+};
+extern "C" tdstEngineStructure_ g_stEngineStructure;
 extern "C" void AI_vComputeNewRotationMatrix(MAT_tdstTransformation_*, MTH3D_tdstVector_, MTH3D_tdstVector_, unsigned short);
 extern "C" tdstNodeInterpret_* fn_p_stOperatorGetPerso(HIE_tdstSuperObject_*, tdstNodeInterpret_*, HIE_tdstSuperObject_**);
 extern "C" DNM_stReport* fn_pstGetDNMReport(HIE_tdstSuperObject_*);
@@ -576,7 +623,7 @@ tdstNodeInterpret_* fn_p_stStringProc(HIE_tdstSuperObject_* p_SuperObjPerso, tds
     wAffectedPos = (short)stParam.uParam.lValue;
     switch ((int)eProcedureId) {
     case eProc_ChangeLanguage:
-        GAM_fn_vWriteStringInUbiIniFile("Rayman3", "Language", *(char**)(g_stEngineStructure + 0x634) + g_stEngineStructure[0x1b72] * 40);
+        GAM_fn_vWriteStringInUbiIniFile("Rayman3", "Language", g_stEngineStructure.p_stLanguageTable[g_stEngineStructure.ucCurrentLanguage].szLanguageCode);
         break;
     case eProc_StringAddChar:
     case eProc_StringReplaceChar:
@@ -933,16 +980,16 @@ tdstNodeInterpret_* fn_p_st3DProc_ForReorientation(HIE_tdstSuperObject_* p_Super
     switch (eProcedureId) {
     case eProc_SetFullModuleOrientation:
     case eProc_SetFullModuleOrientationWithOffset: {
-        char* p3dData;
+        tdst3dData_* p3dData;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         uwChannel = stParam.uParam.ucValue;
         if (uwChannel == 0xff)
             return fn_p_stSwapNextParameter(p_stTree);
-        p3dData = (char*)((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData;
-        if (*(unsigned int*)(p3dData + 0xac) < uwChannel)
+        p3dData = ((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData;
+        if (p3dData->ulNumberOfChannels < uwChannel)
             hChannelSuperObject = 0;
         else
-            hChannelSuperObject = *(char**)(p3dData + 0xa8) ? *(HIE_tdstSuperObject_**)(*(char**)(p3dData + 0xa8) + (unsigned short)uwChannel * 0x8c) : 0;
+            hChannelSuperObject = p3dData->hArrayOfChannels ? p3dData->hArrayOfChannels[(unsigned short)uwChannel].hSupObject : 0;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         bGlobalVectors = stParam.uParam.ucValue;
         bTranslationChanged |= (eProcedureId == eProc_SetFullModuleOrientationWithOffset);
@@ -1001,7 +1048,7 @@ tdstNodeInterpret_* fn_p_st3DProc_ForReorientation(HIE_tdstSuperObject_* p_Super
         HIE_fn_vInvalidateHierarchy(hChild);
     }
     if (uwChannel != 0xff)
-        *(unsigned char*)((char*)((tdstEngineObject_*)hCharSO->hLinkedObject.p_stCharacter)->h_3dData + 0x180) = 1;
+        ((tdstEngineObject_*)hCharSO->hLinkedObject.p_stCharacter)->h_3dData->bAnimMatrixChanged = 1;
     return p_stTree;
 }
 
@@ -1161,8 +1208,8 @@ void AI_vProcessSetPersoAtModulePosition(AI_tdstBatchOrder_* p_stBatchOrder)
     MAT_tdstTransformation_* hRefMatrix;
     MAT_tdstTransformation_* hMatrix;
     unsigned short uwChannel = p_stBatchOrder->u.stPerso.ucRefChannel;
-    char* pTable = *(char**)((char*)((tdstEngineObject_*)p_stBatchOrder->u.stPerso.hRefPerso->hLinkedObject.p_stCharacter)->h_3dData + 0xa8);
-    if (pTable) hChannelSO = *(HIE_tdstSuperObject_**)(pTable + uwChannel * 0x8c);
+    tdstAChannel_* pTable = ((tdstEngineObject_*)p_stBatchOrder->u.stPerso.hRefPerso->hLinkedObject.p_stCharacter)->h_3dData->hArrayOfChannels;
+    if (pTable) hChannelSO = pTable[uwChannel].hSupObject;
     else hChannelSO = 0;
     if (hChannelSO) {
         hPersoToMove = p_stBatchOrder->hPersoToMove;
@@ -1362,7 +1409,7 @@ inline void AI_vCopyVectorW(MTH3D_tdstVector_* _pDst, MTH4D_tdstVector_* _pSrc)
     ((unsigned int*)_pDst)[2] = ((unsigned int*)_pSrc)[2];
 }
 #define AI_M_xGetRealParam(_st) ((_st).eType == E_vt_Float ? (_st).uParam.xValue : (float)(_st).uParam.lValue)
-#define AI_M_pChannelArray(_hSO) (*(char**)((char*)(_hSO)->hLinkedObject.p_stCharacter->h_3dData + 0xa8))
+#define AI_M_pChannelArray(_hSO) ((_hSO)->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels)
 inline void AI_vNormalizeVectorToP(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
 {
     float _xNorm = AI_xSqrt(AI_xSquareNorm(_s->xX, _s->xY, _s->xZ));
@@ -1375,7 +1422,7 @@ inline void AI_vNormalizeVectorToP(MTH3D_tdstVector_* _d, MTH3D_tdstVector_* _s)
         AI_vCopyVectorHV(_d, _s);
     }
 }
-#define AI_M_hChannelSO(_hSO, _uc) (*(HIE_tdstSuperObject_**)(AI_M_pChannelArray(_hSO) + (unsigned short)(_uc) * 0x8c))
+#define AI_M_hChannelSO(_hSO, _uc) (AI_M_pChannelArray(_hSO)[(unsigned short)(_uc)].hSupObject)
 
 #pragma bool off
 tdstNodeInterpret_* fn_p_st3DProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree)
@@ -1725,7 +1772,7 @@ tdstNodeInterpret_* fn_p_st3DProc(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
     }
 End:
     if (ucChannel != 0xff)
-        *(unsigned char*)((char*)hCharSO->hLinkedObject.p_stCharacter->h_3dData + 0x180) = 1;
+        hCharSO->hLinkedObject.p_stCharacter->h_3dData->bAnimMatrixChanged = 1;
     return p_stTree;
 }
 
@@ -1737,36 +1784,36 @@ tdstNodeInterpret_* fn_p_stWorldMapProc(HIE_tdstSuperObject_* p_SuperObjPerso, t
     switch ((int)eProcedureId) {
     case eProc_SetGlobalCounter:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        g_stEngineStructure[0x1b70] = stParam.uParam.ucValue;
+        g_stEngineStructure.ucLevelGlobalCounter = stParam.uParam.ucValue;
         break;
     case eProc_GetUsedExitIdentifier:
         ucVarId = p_stTree->uDummy.uParam.ucValue;
-        if (g_stEngineStructure[0x1b71]) {
-            g_stEngineStructure[0x1b6e] = 0;
+        if (g_stEngineStructure.xDemoMode) {
+            g_stEngineStructure.ucPreviousLevel = 0;
             stParam.eType = E_vt_Integer;
-            stParam.uParam.lValue = g_stEngineStructure[0x1b6e];
+            stParam.uParam.lValue = g_stEngineStructure.ucPreviousLevel;
         } else {
-            stParam.uParam.lValue = g_stEngineStructure[0x1b6e];
+            stParam.uParam.lValue = g_stEngineStructure.ucPreviousLevel;
         }
         stParam.eType = E_vt_Integer;
         fn_ucSetDsgVar(ucVarId, 0, *(AI_tdstMind_**)((tdstEngineObject_*)p_SuperObjPerso->hLinkedObject.p_stCharacter)->h_Brain, &stParam);
         ucVarId = p_stTree[1].uDummy.uParam.ucValue;
         p_stTree += 2;
-        if (g_stEngineStructure[0x1b71]) {
-            g_stEngineStructure[0x1b6f] = 0;
-            stParam.uParam.lValue = g_stEngineStructure[0x1b6f];
+        if (g_stEngineStructure.xDemoMode) {
+            g_stEngineStructure.ucExitIdToQuitPrevLevel = 0;
+            stParam.uParam.lValue = g_stEngineStructure.ucExitIdToQuitPrevLevel;
             stParam.eType = E_vt_Integer;
         } else {
-            stParam.uParam.lValue = g_stEngineStructure[0x1b6f];
+            stParam.uParam.lValue = g_stEngineStructure.ucExitIdToQuitPrevLevel;
         }
         stParam.eType = E_vt_Integer;
         fn_ucSetDsgVar(ucVarId, 0, *(AI_tdstMind_**)((tdstEngineObject_*)p_SuperObjPerso->hLinkedObject.p_stCharacter)->h_Brain, &stParam);
         break;
     case eProc_SetUsedExitIdentifier:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (g_stEngineStructure[0x1b71] == 0) g_stEngineStructure[0x1b6e] = stParam.uParam.ucValue;
+        if (g_stEngineStructure.xDemoMode == 0) g_stEngineStructure.ucPreviousLevel = stParam.uParam.ucValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (g_stEngineStructure[0x1b71] == 0) g_stEngineStructure[0x1b6f] = stParam.uParam.ucValue;
+        if (g_stEngineStructure.xDemoMode == 0) g_stEngineStructure.ucExitIdToQuitPrevLevel = stParam.uParam.ucValue;
         break;
     }
     return p_stTree;
@@ -1791,9 +1838,9 @@ tdstNodeInterpret_* fn_p_stOptionChangerProc(HIE_tdstSuperObject_* p_SuperObjPer
         IPT_xHandle = (IPT_tdstEntryElement_*)stParam.uParam.pValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ucWhichTest = stParam.uParam.ucValue;
-        IPT_fn_vReadInput(*(unsigned int*)(g_stEngineStructure + 0x70));
+        IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
         while (!IPT_fn_bChangeIPTValue(IPT_xHandle, ucWhichTest))
-            IPT_fn_vReadInput(*(unsigned int*)(g_stEngineStructure + 0x70));
+            IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
         break;
     case eProc_OptionResetKeyValueToDefault:
         IPT_fn_vResetIPTValueToDefault((IPT_tdstEntryElement_*)stParam.uParam.pValue);
@@ -1960,7 +2007,7 @@ tdstNodeInterpret_* fn_p_stFixePositionZDx(HIE_tdstSuperObject_* p_SuperObjPerso
         return p_stTree;
     }
     if (hGeoObj) {
-        switch ((int)**(short**)((char*)hGeoObj + 0xc)) {
+        switch (*hGeoObj->d_xListOfElementsTypes) {
         case 7:
             COL_vSetPointOfObject(hGeoObj, p_stVector, 0);
             break;
@@ -2969,13 +3016,13 @@ tdstNodeInterpret_* fn_p_stShadow(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNod
         break;
     case eProc_ChangeShadowHeight:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        *(float*)((char*)((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData + 0x1a4) = stValue.uParam.xValue;
+        ((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData->xSHWHeight = stValue.uParam.xValue;
         break;
     case eProc_ChangeShadowVector:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        *(int*)((char*)((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData + 0x198) = ((int*)&stValue.uParam)[0];
-        *(int*)((char*)((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData + 0x19c) = ((int*)&stValue.uParam)[1];
-        *(int*)((char*)((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData + 0x1a0) = ((int*)&stValue.uParam)[2];
+        ((int*)&((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData->stSHWDeformationVector)[0] = ((int*)&stValue.uParam)[0];
+        ((int*)&((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData->stSHWDeformationVector)[1] = ((int*)&stValue.uParam)[1];
+        ((int*)&((tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_3dData->stSHWDeformationVector)[2] = ((int*)&stValue.uParam)[2];
         break;
     default:
         return p_stTree;
@@ -3345,8 +3392,8 @@ tdstNodeInterpret_* fn_p_stReadAnalogJoystickMario(HIE_tdstSuperObject_* p_Super
     iComputeStrafeSector = stParam.uParam.lValue;
 
     if (iMovementPlane) {
-        iDt = *(int*)(g_stEngineStructure + 0xb8);
-        iDeltaFrame = AI_M_iRealToInt(MTH_C_Inv2 + (float)iDt / (1000.0f * *(float*)(g_stEngineStructure + 0xc0)));
+        iDt = g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
+        iDeltaFrame = AI_M_iRealToInt(MTH_C_Inv2 + (float)iDt / (1000.0f * g_stEngineStructure.stEngineTimer.xFrameLength));
 
         if (hKeyUp && IPT_fn_bIsValidated(hKeyUp)) {
             xKeyYValue = -100.0f;
@@ -4039,7 +4086,7 @@ tdstNodeInterpret_* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject_* p_SuperO
     if (xValue == 0.0f) {
         xScalar = xValue;
     } else {
-        switch (MTH_M_xRealToLong((float)*(unsigned int*)(g_stEngineStructure + 0xb8) / (1000.0f * *(float*)(g_stEngineStructure + 0xc0)) + 0.5f)) {
+        switch (MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (1000.0f * g_stEngineStructure.stEngineTimer.xFrameLength) + 0.5f)) {
         case 1:
             xScalar = xValue;
             break;

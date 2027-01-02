@@ -385,19 +385,46 @@ extern "C" void fn_vComputeRotationMatrix(int, float, MTH3D_tdstVector_*, MAT_td
 extern "C" tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject_*, tdstNodeInterpret_*, tdstGetSetParam_*, MAT_tdstTransformation_*, HIE_tdstSuperObject_*, unsigned char);
 extern "C" tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject_* p_SuperObjPerso, tdstNodeInterpret_* p_stTree, tdstGetSetParam_* p_stParam, MTH3D_tdstVector_* _p_stTranslation, HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays);
 extern "C" void fn_vMSLightSetOnOff(tdstMSLight_*, unsigned char);
-struct GLD_tdstViewportAttributes_;
-struct tdstEngineStructureFade_ {
-    char _pad_00[0x360];
-    char stViewport[0xc];
-    unsigned int ulWidth;
-    char _pad_370[0x528 - 0x370];
-    unsigned int ulViewportWidth; /* +0x528 */
-    unsigned int ulViewportHeight; /* +0x52c */
-    unsigned int ulViewportX; /* +0x530 */
-    unsigned int _pad_534; /* +0x534 */
-    unsigned int ulViewportY; /* +0x538 */
+struct GLD_tdstViewportAttributes_ {
+    unsigned int dwInitialHeight; /* +0x0 */
+    unsigned int dwInitialWidth; /* +0x4 */
+    unsigned int dwHeight; /* +0x8 */
+    unsigned int dwWidth; /* +0xc */
+    unsigned int dwTopInPix; /* +0x10 */
+    unsigned int dwBottomInPix; /* +0x14 */
+    unsigned int dwLeftInPix; /* +0x18 */
+    unsigned int dwRightInPix; /* +0x1c */
+    unsigned int dwTopInPixForClip; /* +0x20 */
+    unsigned int dwBottomInPixForClip; /* +0x24 */
+    unsigned int dwLeftInPixForClip; /* +0x28 */
+    unsigned int dwRightInPixForClip; /* +0x2c */
+    unsigned int dwWidthInPercent; /* +0x30 */
+    unsigned int dwHeightInPercent; /* +0x34 */
+    unsigned int dwClipTopInPix; /* +0x38 */
+    unsigned int dwClipBottomInPix; /* +0x3c */
+    unsigned int dwClipLeftInPix; /* +0x40 */
+    unsigned int dwClipRightInPix; /* +0x44 */
+    unsigned int dwClipTopInPerMille; /* +0x48 */
+    unsigned int dwClipBottomInPerMille; /* +0x4c */
+    unsigned int dwClipLeftInPerMille; /* +0x50 */
+    unsigned int dwClipRightInPerMille; /* +0x54 */
+    int iOffsetPosX; /* +0x58 */
+    int iOffsetPosY; /* +0x5c */
+    int p_cVirtualScreen; /* +0x60 */
+    int lPitch; /* +0x64 */
+    int p_vSpecificToXD; /* +0x68 */
+    short hDevice; /* +0x6c */
+    short hViewport; /* +0x6e */
 };
-extern "C" tdstEngineStructureFade_ g_stEngineStructure;
+/* The fields of the engine structure used here; names and offsets as in
+ * r3/ENG.h. */
+struct tdstEngineStructure_ {
+    unsigned char _pad_00[0xb8];
+    unsigned int ulUsefulDeltaTime; /* stEngineTimer.ulUsefulDeltaTime; +0xb8 */
+    unsigned char _pad_01[0x360 - 0xbc];
+    GLD_tdstViewportAttributes_ a_stFixViewportAttr[5]; /* +0x360 */
+};
+extern "C" tdstEngineStructure_ g_stEngineStructure;
 extern "C" void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject_*);
 extern "C" void fn_vRemoveObjectInSectorList(HIE_tdstSuperObject_*);
 extern "C" void MAT_fn_vScale(MAT_tdstTransformation_*, MTH3D_tdstVector_*);
@@ -1321,11 +1348,11 @@ tdstNodeInterpret_* fn_p_stSPOSuperimpoed(HIE_tdstSuperObject_* p_SuperObjPerso,
         HIE_fn_SO_vClearSuperimposedFlag(hNewSuperObjPerso);
         {
             HIE_tdstSuperObject_* hMain = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
-            char* pOwner = (char*)hNewSuperObjPerso->hLinkedObject.p_stCharacter;
-            void* hSector = fn_h_SectInfoGetCurrentSector(*(void**)((char*)hMain->hLinkedObject.p_stCharacter + 0x20));
-            fn_vSectInfoSetCurrentSector(*(void**)(pOwner + 0x20), hSector);
+            tdstEngineObject_* pOwner = hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+            void* hSector = fn_h_SectInfoGetCurrentSector(hMain->hLinkedObject.p_stCharacter->h_SectInfo);
+            fn_vSectInfoSetCurrentSector(pOwner->h_SectInfo, hSector);
         }
-        fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(*(void**)((char*)hNewSuperObjPerso->hLinkedObject.p_stCharacter + 0x20)), hNewSuperObjPerso);
+        fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_SectInfo), hNewSuperObjPerso);
         return p_stTree;
     case eProc_MJ_SetSuperimposed:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1344,8 +1371,8 @@ tdstNodeInterpret_* fn_p_stSPOSuperimpoed(HIE_tdstSuperObject_* p_SuperObjPerso,
     case eProc_SetSuperimposed:
         h_Dynam = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
         HIE_fn_SO_vSetSuperimposedFlag(hNewSuperObjPerso);
-        *((unsigned char*)p_SuperObjPerso + 0x7c) = DestinationViewport;
-        *((unsigned char*)hNewSuperObjPerso + 0x7c) = DestinationViewport;
+        p_SuperObjPerso->ucSuperImposedOnWhichViewport = DestinationViewport;
+        hNewSuperObjPerso->ucSuperImposedOnWhichViewport = DestinationViewport;
         fn_vRemoveObjectInSectorList(hNewSuperObjPerso);
         hMatrix = hNewSuperObjPerso->hGlobalMatrix;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1356,7 +1383,7 @@ tdstNodeInterpret_* fn_p_stSPOSuperimpoed(HIE_tdstSuperObject_* p_SuperObjPerso,
         {
             float xX = (float)lX / 1000.0f;
             float xY = (float)lY / 1000.0f;
-            GLI_vGet3DVertexFromScreenPos((GLD_tdstViewportAttributes_*)((char*)&g_stEngineStructure + ViewportIndex * 0x70 + 0x360), &stVertex, xX, xY, (float)stParam.uParam.lValue / 1000.0f);
+            GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[ViewportIndex], &stVertex, xX, xY, (float)stParam.uParam.lValue / 1000.0f);
         }
         if (hMatrix->eType == MAT_eTransform_Identity)
             hMatrix->eType = MAT_eTransform_Translation;
@@ -1404,12 +1431,12 @@ tdstNodeInterpret_* fn_p_stSPOSuperimpoed(HIE_tdstSuperObject_* p_SuperObjPerso,
         lBottom = stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         fRate = (float)lLeft / 1000.0f;
-        lLeft = (int)((float)g_stEngineStructure.ulViewportX + (float)g_stEngineStructure.ulViewportWidth * fRate);
+        lLeft = (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight * fRate);
         fRate = (float)lBottom / 1000.0f;
-        lBottom = (int)((float)g_stEngineStructure.ulViewportX + (float)g_stEngineStructure.ulViewportWidth * fRate);
-        lTop = (int)((float)g_stEngineStructure.ulViewportHeight * ((float)lTop / 1000.0f) + (float)g_stEngineStructure.ulViewportY);
+        lBottom = (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight * fRate);
+        lTop = (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth * ((float)lTop / 1000.0f) + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix);
         fRate = (float)stParam.uParam.lValue / 1000.0f;
-        HIE_fn_SO_SetSuperImposedClipping(hNewSuperObjPerso, lLeft, lTop, lBottom, (int)((float)g_stEngineStructure.ulViewportY + (float)g_stEngineStructure.ulViewportHeight * fRate));
+        HIE_fn_SO_SetSuperImposedClipping(hNewSuperObjPerso, lLeft, lTop, lBottom, (int)((float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix + (float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth * fRate));
         return p_stTree;
     case eProc_ResetSuperimposedClipping:
         HIE_fn_SO_UnsetSuperImposedClipping(hNewSuperObjPerso);
@@ -1607,7 +1634,7 @@ tdstNodeInterpret_* fn_p_stTurnToPosition(HIE_tdstSuperObject_* p_SuperObjPerso,
         xAngle = xAngle / xSq; xAngle = acosf(xAngle);
     }
     if ((int)eProcId == eProc_TurnToPositionSpeed)
-        { float xK; float xK2; xK = xK2 = 0.001f; xMaxAngle = xMaxAngle * (xK * (float)*(unsigned int*)((char*)&g_stEngineStructure + 0xb8)); }
+        { float xK; float xK2; xK = xK2 = 0.001f; xMaxAngle = xMaxAngle * (xK * (float)g_stEngineStructure.ulUsefulDeltaTime); }
     xAngle = AI_xMin(xAngle, xMaxAngle);
     {
         float xZ;
@@ -1664,13 +1691,13 @@ tdstNodeInterpret_* fn_p_stFixePositionFade(HIE_tdstSuperObject_* p_SuperObjPers
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     xX = (float)lX / 100.0f;
     xY = (float)lY / 100.0f;
-    GLI_vGet3DVertexFromScreenPos((GLD_tdstViewportAttributes_*)g_stEngineStructure.stViewport, &stVertex, xX, xY, (float)stParam.uParam.lValue / 1000.0f);
+    GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[0], &stVertex, xX, xY, (float)stParam.uParam.lValue / 1000.0f);
     if (hMatrix->eType == MAT_eTransform_Identity)
         hMatrix->eType = MAT_eTransform_Translation;
     /* Not original source: retail copies the vertex as three integer words. */
     MTH3D_M_vCopyVector(&hMatrix->stTransformMatrix.stCol_3, &stVertex);
     hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-    xX = (float)g_stEngineStructure.ulWidth / 640.0f;
+    xX = (float)g_stEngineStructure.a_stFixViewportAttr[0].dwWidth / 640.0f;
     MTH3D_M_vSetVectorElements(&stScale, xX, 1.0f, xX);
     MAT_fn_vScale(hMatrix, &stScale);
     return p_stTree;
