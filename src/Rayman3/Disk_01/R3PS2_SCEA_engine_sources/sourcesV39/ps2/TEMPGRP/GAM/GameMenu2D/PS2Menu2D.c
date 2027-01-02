@@ -9,13 +9,13 @@ typedef struct anon_1 anon_1;
 typedef struct anon_2 anon_2;
 typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct tdstMenuCacheEntry_ tdstMenuCacheEntry_;
-typedef struct tdstMenu2DPages_ tdstMenu2DPages_;
 
-typedef enum anon_enum_0095d68a {
+/* The value names are from the debug record; the type name is not. */
+typedef enum tdeMenu2DTextureType_ {
     eM2D_BG = 0,
     eM2D_FIX = 1,
     eM2D_TITLE = 2,
-} anon_enum_0095d68a;
+} tdeMenu2DTextureType_;
 
 struct anon_0 {
     int TextureSpace; /* +0x0 */
@@ -78,18 +78,6 @@ struct tdstMenuCacheEntry_ {
     unsigned int MaxSize; /* +0x10 */
 };
 
-struct tdstMenu2DPages_ {
-    GLI_tdstMaterial_* hMaterial; /* +0x0 */
-    tdeMenu2DPageType_ eTypePage; /* +0x4 */
-    char Title[50]; /* +0x8 */
-    char aText[10][50]; /* +0x3a */
-    char abGrayed[10]; /* +0x22e */
-    char aValue[10]; /* +0x238 */
-    unsigned int NbSelection; /* +0x244 */
-    unsigned int NbEntry; /* +0x248 */
-    unsigned int CurrentFirstEntry; /* +0x24c */
-};
-
 static int gs_M2DInitDone;
 unsigned int gs_ulTextureCacheFrameNumber;
 char g_BackgroundPalette[1024];
@@ -100,7 +88,7 @@ anon_0 g_ax_stTPFix[2];
 anon_0 g_stTPBackground;
 static int gs_iNbTitleTextures;
 static int gs_iNbFixTextures;
-static anon_enum_0095d68a gs_eTextureType;
+static tdeMenu2DTextureType_ gs_eTextureType;
 int g_hFixMaterialForArcadeAndFilms;
 int g_hFixMaterialForSelectedFilms;
 int g_CinematicPage;

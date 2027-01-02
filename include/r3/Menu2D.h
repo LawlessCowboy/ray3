@@ -1,4 +1,4 @@
-/* Shared 2D menu enums (GAM/GameMenu2D). */
+/* Shared 2D menu types (GAM/GameMenu2D). */
 #ifndef R3_MENU2D_H
 #define R3_MENU2D_H
 
@@ -49,5 +49,17 @@ typedef enum tdeMenu2DID_ {
     eMenuBonus = 3,
     eMenuRecap = 4,
 } tdeMenu2DID_;
+
+typedef struct tdstMenu2DPages_ {
+    struct GLI_tdstMaterial_* hMaterial; /* +0x0 */
+    tdeMenu2DPageType_ eTypePage; /* +0x4 */
+    char Title[50]; /* +0x8 */
+    char aText[10][50]; /* +0x3a */
+    char abGrayed[10]; /* +0x22e */
+    char aValue[10]; /* +0x238 */
+    unsigned int NbSelection; /* +0x244 */
+    unsigned int NbEntry; /* +0x248 */
+    unsigned int CurrentFirstEntry; /* +0x24c */
+} tdstMenu2DPages_;
 
 #endif

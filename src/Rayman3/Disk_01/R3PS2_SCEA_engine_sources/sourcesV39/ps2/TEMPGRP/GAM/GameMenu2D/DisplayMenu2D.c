@@ -8,7 +8,6 @@ typedef struct GLI_tdstMaterial_ GLI_tdstMaterial_;
 typedef struct _tdstBinarizedDataForMenu _tdstBinarizedDataForMenu;
 typedef struct GLD_tdstViewportAttributes_ GLD_tdstViewportAttributes_;
 typedef struct anon_0 anon_0;
-typedef struct tdstMenu2DPages_ tdstMenu2DPages_;
 typedef struct tdst_Album_ tdst_Album_;
 
 struct _tdstBinarizedDataForMenu {
@@ -54,18 +53,6 @@ struct anon_0 {
     char DateTime[26]; /* +0x10 */
     unsigned int ulScore; /* +0x2c */
     unsigned int ulNbCage; /* +0x30 */
-};
-
-struct tdstMenu2DPages_ {
-    GLI_tdstMaterial_* hMaterial; /* +0x0 */
-    tdeMenu2DPageType_ eTypePage; /* +0x4 */
-    char Title[50]; /* +0x8 */
-    char aText[10][50]; /* +0x3a */
-    char abGrayed[10]; /* +0x22e */
-    char aValue[10]; /* +0x238 */
-    unsigned int NbSelection; /* +0x244 */
-    unsigned int NbEntry; /* +0x248 */
-    unsigned int CurrentFirstEntry; /* +0x24c */
 };
 
 struct tdst_Album_ {

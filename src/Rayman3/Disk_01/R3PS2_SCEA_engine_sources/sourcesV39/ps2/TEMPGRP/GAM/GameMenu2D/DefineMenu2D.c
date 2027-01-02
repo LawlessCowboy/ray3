@@ -29,7 +29,6 @@ typedef struct tdst_Album_ tdst_Album_;
 typedef struct anon_1 anon_1;
 typedef struct _tdstBinarizedDataForMenu _tdstBinarizedDataForMenu;
 typedef struct anon_2 anon_2;
-typedef struct tdstMenu2DPages_ tdstMenu2DPages_;
 typedef struct SAV2_tdstHeader_ SAV2_tdstHeader_;
 typedef struct SAV2_tdstList_ SAV2_tdstList_;
 
@@ -121,18 +120,6 @@ struct _tdstBinarizedDataForMenu {
 struct anon_2 {
     unsigned int ulNbCage; /* +0x0 */
     unsigned int ulScore; /* +0x4 */
-};
-
-struct tdstMenu2DPages_ {
-    GLI_tdstMaterial_* hMaterial; /* +0x0 */
-    tdeMenu2DPageType_ eTypePage; /* +0x4 */
-    char Title[50]; /* +0x8 */
-    char aText[10][50]; /* +0x3a */
-    char abGrayed[10]; /* +0x22e */
-    char aValue[10]; /* +0x238 */
-    unsigned int NbSelection; /* +0x244 */
-    unsigned int NbEntry; /* +0x248 */
-    unsigned int CurrentFirstEntry; /* +0x24c */
 };
 
 struct SAV2_tdstHeader_ {

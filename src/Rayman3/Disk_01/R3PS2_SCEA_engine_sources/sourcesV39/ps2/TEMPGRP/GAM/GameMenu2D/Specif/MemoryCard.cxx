@@ -18,18 +18,6 @@ typedef struct tdstFileEntry_ {
     unsigned int ulNbCage; /* +0x30 */
 } tdstFileEntry_;
 
-typedef struct tdstMenu2DPages_ {
-    struct GLI_tdstMaterial_* hMaterial; /* +0x0 */
-    tdeMenu2DPageType_ eTypePage; /* +0x4 */
-    char Title[50]; /* +0x8 */
-    char aText[10][50]; /* +0x3a */
-    char abGrayed[10]; /* +0x22e */
-    char aValue[10]; /* +0x238 */
-    unsigned int NbSelection; /* +0x244 */
-    unsigned int NbEntry; /* +0x248 */
-    unsigned int CurrentFirstEntry; /* +0x24c */
-} tdstMenu2DPages_;
-
 typedef struct tdst_Album_ {
     float fPicturePercentage; /* +0x0 */
     int bMoveForward; /* +0x4 */
