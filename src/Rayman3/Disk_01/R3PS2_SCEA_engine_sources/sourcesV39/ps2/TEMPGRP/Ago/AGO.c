@@ -3208,6 +3208,7 @@ void CreateType5AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDire
     *(p1++) = *(p2++); \
     *(p1) = *(p2); \
 }
+#define AGO_M_vVectorToArray(_a, _v) { (_a)[0] = (_v)->xX; (_a)[1] = (_v)->xY; (_a)[2] = (_v)->xZ; }
 
 void CreateType8AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
 {
@@ -3260,9 +3261,7 @@ void CreateType72AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     float Direction[3];
 
     p2 = (float*)&Direction;
-    p2[0] = p_stDirection->xX;
-    p2[1] = p_stDirection->xY;
-    p2[2] = p_stDirection->xZ;
+    AGO_M_vVectorToArray(p2, p_stDirection);
 
     for (i = 0; i < 3; i++)
     {
@@ -3285,13 +3284,9 @@ void CreateType52AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     float Direction[3];
 
     p1 = (float*)&Pos;
-    p1[0] = p_stPosition->xX;
-    p1[1] = p_stPosition->xY;
-    p1[2] = p_stPosition->xZ;
+    AGO_M_vVectorToArray(p1, p_stPosition);
     p2 = (float*)&Direction;
-    p2[0] = p_stDirection->xX;
-    p2[1] = p_stDirection->xY;
-    p2[2] = p_stDirection->xZ;
+    AGO_M_vVectorToArray(p2, p_stDirection);
 
     for (i = 0; i < 3; i++)
     {
@@ -3317,13 +3312,9 @@ void CreateType60AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
         return;
 
     p1 = (float*)&Pos;
-    p1[0] = p_stPosition->xX;
-    p1[1] = p_stPosition->xY;
-    p1[2] = p_stPosition->xZ;
+    AGO_M_vVectorToArray(p1, p_stPosition);
     p2 = (float*)&Direction;
-    p2[0] = p_stDirection->xX;
-    p2[1] = p_stDirection->xY;
-    p2[2] = p_stDirection->xZ;
+    AGO_M_vVectorToArray(p2, p_stDirection);
 
     for (i = 0; i < 10; i++)
     {
@@ -3346,13 +3337,9 @@ void CreateType62AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     float Direction[3];
 
     p1 = (float*)&Pos;
-    p1[0] = p_stPosition->xX;
-    p1[1] = p_stPosition->xY;
-    p1[2] = p_stPosition->xZ;
+    AGO_M_vVectorToArray(p1, p_stPosition);
     p2 = (float*)&Direction;
-    p2[0] = p_stDirection->xX;
-    p2[1] = p_stDirection->xY;
-    p2[2] = p_stDirection->xZ;
+    AGO_M_vVectorToArray(p2, p_stDirection);
 
     for (i = 0; i < 10; i++)
     {
@@ -3403,9 +3390,7 @@ void CreateType35AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     Pos[0] = p_stDirection->xX + Mul2 * stV1.xX;
     Pos[1] = p_stDirection->xY + Mul2 * stV1.xY;
     Pos[2] = p_stDirection->xZ + Mul2 * stV1.xZ;
-    Direction[0] = p_stPosition->xX;
-    Direction[1] = p_stPosition->xY;
-    Direction[2] = p_stPosition->xZ;
+    AGO_M_vVectorToArray(Direction, p_stPosition);
     AGO_vCreatePart(0x4000000a, Pos, Direction, 2.0f, 0.9f, 0.9f, hVisualMaterial);
 }
 
@@ -3469,13 +3454,9 @@ void CreateType65AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     float Direction[3];
 
     p1 = (float*)&Pos;
-    p1[0] = p_stPosition->xX;
-    p1[1] = p_stPosition->xY;
-    p1[2] = p_stPosition->xZ;
+    AGO_M_vVectorToArray(p1, p_stPosition);
     p2 = (float*)&Direction;
-    p2[0] = p_stDirection->xX;
-    p2[1] = p_stDirection->xY;
-    p2[2] = p_stDirection->xZ;
+    AGO_M_vVectorToArray(p2, p_stDirection);
 
     Direction[0] = 0.0f;
     Direction[1] = 1.0f;
@@ -3579,13 +3560,9 @@ void CreateType104AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDi
     float Direction[3];
 
     p1 = (float*)&Pos;
-    p1[0] = p_stPosition->xX;
-    p1[1] = p_stPosition->xY;
-    p1[2] = p_stPosition->xZ;
+    AGO_M_vVectorToArray(p1, p_stPosition);
     p2 = (float*)&Direction;
-    p2[0] = p_stDirection->xX;
-    p2[1] = p_stDirection->xY;
-    p2[2] = p_stDirection->xZ;
+    AGO_M_vVectorToArray(p2, p_stDirection);
 
     for (i = 0; i < 10; i++)
     {
@@ -3613,9 +3590,7 @@ void CreateType1202AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stD
     for (i = 0; i < 2; i++)
     {
         p1 = (float*)&Pos;
-        p1[0] = p_stPosition->xX;
-        p1[1] = p_stPosition->xY;
-        p1[2] = p_stPosition->xZ;
+        AGO_M_vVectorToArray(p1, p_stPosition);
         Pos[0] += -20.0f + (20.0f - -20.0f) * (float)rand() / 2147483648.0f;
         Pos[1] += -20.0f + (20.0f - -20.0f) * (float)rand() / 2147483648.0f;
         Pos[2] += 2.2f + (6.6f - 2.2f) * (float)rand() / 2147483648.0f;
@@ -3660,9 +3635,7 @@ void CreateType1203AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stD
     for (i = 0; i < 1; i++)
     {
         p1 = (float*)&Pos;
-        p1[0] = p_stPosition->xX;
-        p1[1] = p_stPosition->xY;
-        p1[2] = p_stPosition->xZ;
+        AGO_M_vVectorToArray(p1, p_stPosition);
         Pos[2] += -0.2f + (0.2f - -0.2f) * (float)rand() / 2147483648.0f;
 
         Direction[0] = 0.0f + (0.3f - 0.0f) * (float)rand() / 2147483648.0f;
@@ -3707,9 +3680,7 @@ void CreateType1204AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stD
     for (i = 0; i < 1; i++)
     {
         p1 = (float*)&Pos;
-        p1[0] = p_stPosition->xX;
-        p1[1] = p_stPosition->xY;
-        p1[2] = p_stPosition->xZ;
+        AGO_M_vVectorToArray(p1, p_stPosition);
         Pos[2] = 0.0f + (0.3f - 0.0f) * (float)rand() / 2147483648.0f;
 
         Direction[0] = 0.0f + (0.3f - 0.0f) * (float)rand() / 2147483648.0f;
@@ -3755,9 +3726,7 @@ void CreateType3AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDire
     while (ulCpt--)
     {
         p1 = (float*)&Pos;
-        p1[0] = p_stPosition->xX;
-        p1[1] = p_stPosition->xY;
-        p1[2] = p_stPosition->xZ;
+        AGO_M_vVectorToArray(p1, p_stPosition);
         Pos[0] += -p_stDirection->xY + (p_stDirection->xY - -p_stDirection->xY) * (float)rand() / 2147483648.0f;
         Pos[1] += -p_stDirection->xY + (p_stDirection->xY - -p_stDirection->xY) * (float)rand() / 2147483648.0f;
         Direction[0] = 0.0f;
@@ -3829,9 +3798,7 @@ void CreateType6AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDire
     ulCpt = (unsigned int)parameter;
     while (ulCpt--)
     {
-        Direction[0] = p_stDirection->xX;
-        Direction[1] = p_stDirection->xY;
-        Direction[2] = p_stDirection->xZ;
+        AGO_M_vVectorToArray(Direction, p_stDirection);
         fTime = AGO_gExtraParameter1[0]
             + (-AGO_gExtraParameter2[0] + (AGO_gExtraParameter2[0] - -AGO_gExtraParameter2[0]) * (float)rand() / 2147483648.0f);
         scale = AGO_gExtraParameter1[1];
@@ -3871,9 +3838,7 @@ void CreateType13AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     }
 
     p1 = (float*)&Pos;
-    p1[0] = p_stPosition->xX;
-    p1[1] = p_stPosition->xY;
-    p1[2] = p_stPosition->xZ;
+    AGO_M_vVectorToArray(p1, p_stPosition);
     p2 = Direction;
     p2[0] = p_stDirection->xX;
     p2[1] = p_stDirection->xY;
@@ -4070,9 +4035,7 @@ void CreateType24AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     ulCpt = (unsigned int)parameter;
     while (ulCpt--)
     {
-        Direction[0] = p_stDirection->xX;
-        Direction[1] = p_stDirection->xY;
-        Direction[2] = p_stDirection->xZ;
+        AGO_M_vVectorToArray(Direction, p_stDirection);
         fTime = AGO_gExtraParameter1[0]
             + (-AGO_gExtraParameter1[1] + (AGO_gExtraParameter1[1] - -AGO_gExtraParameter1[1]) * (float)rand() / 2147483648.0f);
         fScale = AGO_gExtraParameter2[0];
@@ -4115,9 +4078,7 @@ void CreateType25AGO(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDir
     while (ulCpt--)
     {
         p1 = (float*)&Pos;
-        p1[0] = p_stPosition->xX;
-        p1[1] = p_stPosition->xY;
-        p1[2] = p_stPosition->xZ;
+        AGO_M_vVectorToArray(p1, p_stPosition);
         Pos[2] += AGO_gExtraParameter1[1] * (-0.2f + (0.2f - -0.2f) * (float)rand() / 2147483648.0f);
 
         Direction[0] = AGO_gExtraParameter1[2] * (0.0f + (0.3f - 0.0f) * (float)rand() / 2147483648.0f);
